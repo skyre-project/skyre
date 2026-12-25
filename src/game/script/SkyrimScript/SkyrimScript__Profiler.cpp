@@ -345,10 +345,10 @@ SkyrimScript__Profiler* SkyrimScript__Profiler::Destruct_1409c55a0(char flags /*
     SKD_FN(1409c55a0);
     (*(void**)this) = SkyrimScript_Profiler_vftable;
     this->Clear();  // Clear (base state)
-    sub_140ce3e00(&this->timer);  // Script::ReleaseCompiledBuffer on unkA0
-    SkyrimScript_Profiler_ClearEntries_c5400((char*)SCATTER_BODY(&this->objectLogs));  // ClearEntries on unk70 table
-    SkyrimScript_Profiler_Clear_c5340((char*)SCATTER_BODY(&this->scriptLogs));  // Clear on unk40 table
-    SkyrimScript_Profiler_ClearEntries_c5280((char*)SCATTER_BODY(&this->stackLogs));  // ClearEntries on unk10 table
+    sub_140ce3e00(&this->timer);  // Script::ReleaseCompiledBuffer on timer
+    SkyrimScript_Profiler_ClearEntries_c5400((char*)SCATTER_BODY(&this->objectLogs));  // ClearEntries on objectLogs table
+    SkyrimScript_Profiler_Clear_c5340((char*)SCATTER_BODY(&this->scriptLogs));  // Clear on scriptLogs table
+    SkyrimScript_Profiler_ClearEntries_c5280((char*)SCATTER_BODY(&this->stackLogs));  // ClearEntries on stackLogs table
     BSScript_IProfilePolicy_dtor((void**)this);  // src: GUESS (low)
     // bit 0 of flags requests freeing the object's memory after destruction
     if ((flags & 1) != 0)

@@ -176,8 +176,8 @@ NiVectorExtraData* NiVectorExtraData::Construct_140f1a320(void* v__p) {
     float y = v->y;  // src: GUESS (high) copied vec3 component
     float z = v->z;  // src: GUESS (high) copied vec3 component
     this->vectorX = x;
-    this->vectorY = y;  // unk1C is typed as uint32, so the float store stays a raw write
-    *(float*)&this->vectorZ = z;  // unk20 is typed as uint32, so the float store stays a raw write
+    this->vectorY = y;  // vectorY is typed as uint32, so the float store stays a raw write
+    *(float*)&this->vectorZ = z;  // vectorZ is typed as uint32, so the float store stays a raw write
     this->vectorW = 0;
     return this;
 }

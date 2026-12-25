@@ -189,7 +189,7 @@ BSImagespaceShaderISIBLensFlares* BSImagespaceShaderISIBLensFlares::Construct() 
         if (idx != 0xFFFFFFFFu)
             ((char**)arr->unk00)[idx] = str_Masks;
     }
-    // 16-bit store covers unk1A0 and isComputeShader together
+    // 16-bit store covers skipsGeometrySetup and isComputeShader together
     *(unsigned short*)&this->skipsGeometrySetup = 0x1;
     this->BSImagespaceShader::LoadShaders();
     return this;

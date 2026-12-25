@@ -66,7 +66,7 @@ RealArrayImplementation* RealArrayImplementation::DeletingDtor(char flags /* src
 // sub_140c62da0: ensure capacity for n elements (grow to max(n, 2*cap)), set count=n, tail-copy n*4 bytes from src.
 void RealArrayImplementation::setAll(char* src /* src: GUESS (high) */, int count /* src: GUESS (medium) */) {
     SKD_FN(140c62da0);
-    Struct_140c62da0_arr* arr = (Struct_140c62da0_arr*)&this->elements;  // src: GUESS (medium)  // array header lives at unk10
+    Struct_140c62da0_arr* arr = (Struct_140c62da0_arr*)&this->elements;  // src: GUESS (medium)  // array header lives at elements
     int capacity = this->capacityAndFlags & 0x3fffffff;  // src: GUESS (medium)  // low 30 bits hold capacity
     int newCount = count;  // src: GUESS (medium)
     if (capacity < count) {

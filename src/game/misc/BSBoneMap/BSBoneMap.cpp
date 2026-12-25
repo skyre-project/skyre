@@ -257,7 +257,7 @@ BSBoneMap* BSBoneMap::Construct_140ff39b0() {
     NiExtraData_ctor_f9aa0(reinterpret_cast<char*>(this), BSBoneMap_TagS);
     (*(void**)this) = BSBoneMap_vftable;
     this->sentinel = BSTScatterTableKernel_QTerminatorAddr_deadbeef_18;  // inside _pad_30, not a named member
-    *(uint64_t*)&this->capacity = 0;  // 8-byte store covers unk24 and unk28
+    *(uint64_t*)&this->capacity = 0;  // 8-byte store covers capacity and freeCount
     this->lastFreeIndex = 0;
     this->entries = nullptr;
     return this;

@@ -71,7 +71,7 @@ struct Coll {
     void** vt;
     void* h;
     char* a1;  // src: GUESS (medium) (owner handles pointer)
-    int flags;  // src: GUESS (medium) (high byte of unk10)
+    int flags;  // src: GUESS (medium) (high byte of taskKey)
     Coll(char* p /* src: GUESS (medium) */, int f /* src: GUESS (medium) */) : vt((void**)BSAutoQueuedResourceCollection_BShkbHkxDB_QueuedHandles_vftable), h(0), a1(p), flags(f) {}
     ~Coll() {
         vt = (void**)BSAutoQueuedResourceCollection_BShkbHkxDB_QueuedHandles_vftable;

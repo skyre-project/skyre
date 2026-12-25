@@ -435,7 +435,7 @@ unsigned char BSNavmeshSearchFilters::CanCrossEdge(char* arTraversalData /* name
 long long BSNavmeshSearchFilters::DeletingDtor(char freeMemory /* src: GUESS (high) */) {
     SKD_FN(1411ff560);
     sub_1404ee980(&this->avoidNodeArray, (long long*)this->avoidNodeArray);
-    char* ownerPtr = (char*)&this->triangleCostStorage;  // src: GUESS (low) slot address, replaced by pointer value when unk158 >= 0
+    char* ownerPtr = (char*)&this->triangleCostStorage;  // src: GUESS (low) slot address, replaced by pointer value when triangleCostCapacity >= 0
     if (this->triangleCostCapacity >= 0)
         ownerPtr = (char*)this->triangleCostStorage;
     if (ownerPtr) {

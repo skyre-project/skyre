@@ -51,7 +51,7 @@ BSXAudio2DataSrc* BSXAudio2DataSrc::Construct() {
     *(uint64_t*)&this->dataOffset = 0;
     *(uint64_t*)&this->seekTableOffset = 0;
     this->loopRange = 0;
-    *(uint32_t*)&this->headerFlags = 0;  // one dword store: unk78 and the 3 pad bytes after it
+    *(uint32_t*)&this->headerFlags = 0;  // one dword store: headerFlags and the 3 pad bytes after it
     this->unk80 = 0;
     this->audioBufferSize = 0;
     this->audioBuffer = 0;

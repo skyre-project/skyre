@@ -252,7 +252,7 @@ long long IOManager::Destruct() {
 // sub_140fc6b30: conditional byte clear, vtbl[0x38] dispatch, then loop calling sub_140fc2c50 with a locked counter bump into a2+0x10.
 char IOManager::AddTask(char* request /* src: GUESS (low) */) {
     SKD_FN(140fc6b30);
-    int ioPriority = this->loadQueuedPriority;  // src: GUESS (medium) (copy of unkE8)
+    int ioPriority = this->loadQueuedPriority;  // src: GUESS (medium) (copy of loadQueuedPriority)
     // Priority 6 is a sentinel; otherwise clear the request flag when the level is at or below it.
     if (ioPriority != 6 && (int)(unsigned char)(*(unsigned int*)((Struct_140fc6b30_request*)request)->unk10 >> 16) <= ioPriority)
         ((Struct_140fc6b30_request*)request)->unk12 = 0;

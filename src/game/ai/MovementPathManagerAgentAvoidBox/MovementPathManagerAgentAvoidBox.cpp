@@ -376,7 +376,7 @@ void MovementPathManagerAgentAvoidBox::Destruct() {
     CombatSearchLockData* unk98Tail = (CombatSearchLockData*)this->lastDoor;  // src: GUESS (low) (second read of unk98) [retyped unk98Tail -> CombatSearchLockData: GUESS (confidence: medium), read off the code]
     if (unk98Tail && _InterlockedExchangeAdd((volatile long*)&unk98Tail->_refCount, -1) == 1)
         ((PolymorphicObject*)unk98Tail)->DeletingDtor(1);
-    Struct_14122f430_unk80Ref* unk80Ref = (Struct_14122f430_unk80Ref*)this->queryResultDoor;  // src: GUESS (low) (refcounted copy of unk80)
+    Struct_14122f430_unk80Ref* unk80Ref = (Struct_14122f430_unk80Ref*)this->queryResultDoor;  // src: GUESS (low) (refcounted copy of queryResultDoor)
     if (unk80Ref) {
         int prevCount = _InterlockedExchangeAdd((volatile long*)&unk80Ref->unk08, -1);  // src: GUESS (high) (value returned by InterlockedExchangeAdd)
         if (prevCount == 1)

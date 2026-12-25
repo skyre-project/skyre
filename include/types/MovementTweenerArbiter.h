@@ -82,10 +82,10 @@ struct MovementTweenerArbiter {
     uint32_t unkB8;                           // B8  std::uint32_t
     uint32_t unkBC;                           // BC  std::uint32_t
     uint32_t unkC0;                           // C0  std::uint32_t
-    float tweenVelocityX;                     // C4  // src: GUESS (confidence: medium) (from its uses)
-    float tweenVelocityY;                     // C8  // src: GUESS (confidence: medium) (from its uses)
-    float tweenVelocityZ;                     // CC  // src: GUESS (confidence: medium) (from its uses)
-    float tweenYawRate;                       // D0  // src: GUESS (confidence: medium) (from its uses)
+    float tweenVelocityX;                     // C4  // src: GUESS (confidence: medium) (x of the agents' summed offset divided by the time step in Update)
+    float tweenVelocityY;                     // C8  // src: GUESS (confidence: medium) (y of the agents' summed offset divided by the time step in Update)
+    float tweenVelocityZ;                     // CC  // src: GUESS (confidence: medium) (z of the agents' summed offset divided by the time step in Update)
+    float tweenYawRate;                       // D0  // src: GUESS (confidence: medium) (summed z rotation offset of the agents divided by the time step)
     uint8_t unkD4[136];                       // D4  std::uint8_t [0x88]
     uint32_t myID;                            // 15C  std::uint32_t  // src: FO4_PDB +0x15C (old: unk15C)
     clib::BSTArray<void> agentsA;             // 160  BSTArray<void>  // src: FO4_PDB +0x160 (old: unk160)

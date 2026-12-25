@@ -526,7 +526,7 @@ BGSPackageDataObjectList* BGSPackageDataObjectList::DeletingDtor(char flags /* s
     (*(const BGSPackageDataObjectList_vtbl**)this) = (const BGSPackageDataObjectList_vtbl*)BGSPackageDataObjectList_vftable;
     this->unk08 = (int64_t)BGSPackageDataObjectList_vftable_IPackageData;
     sub_140453100(&this->objectListItem);  // src: GUESS (low)
-    // clear low tag bits of unk10
+    // clear low tag bits of dataName
     *(uintptr_t*)&this->dataName &= ~(uintptr_t)3;
     (*(const BGSPackageDataObjectList_vtbl**)this) = (const BGSPackageDataObjectList_vtbl*)BGSNamedPackageData_IAITarget_vftable;
     this->unk08 = (int64_t)BGSNamedPackageData_IAITarget_vftable_IPackageData;

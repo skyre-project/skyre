@@ -451,7 +451,7 @@ void BSFaceGenAnimationData::ResetKeyFrames(float f /* src: GUESS (low) */, unsi
 // sub_140423d40  name: BSFaceGenAnimationData::SetEnabled  // src: GUESS (confidence: medium) (toggles flag at 0x21B; on activation resets timers to 0 and enables three keyframes)
 void BSFaceGenAnimationData::SetEnabled(char state /* src: GUESS (medium) */) {
     SKD_FN(140423d40);
-    // Byte at 0x21B (unk21B in the header) is kept as a raw char access: the code compares it as signed char.
+    // Byte at 0x21B (isExternalOverrideEnabled in the header) is kept as a raw char access: the code compares it as signed char.
     if (state != *((char*)&this->isExternalOverrideEnabled)) {
         if (state) {
             // Reset and activate the three keyframes at 0x40, 0x60, 0x80 (expressionKeyFrame2, modifierKeyFrame, phenomeKeyFrame).
@@ -1012,7 +1012,7 @@ unsigned BSFaceGenAnimationData::Update_140424ae0(float seconds, unsigned char i
         this->eyesBlinkingTimer = 0.0f;
     }
     if (seconds > 0.0f) {
-        // What is set from outside is taken over only while there is something set, and once more when `unk21B` has just been set.
+        // What is set from outside is taken over only while there is something set, and once more when `isExternalOverrideEnabled` has just been set.
         const bool takesAll = this->isExternalOverrideEnabled && !this->unk21C;
 
         const bool hasExpression = Methods(this->expressionKeyFrame)->TransitionUpdate(seconds, this->transitionTargetKeyFrame);

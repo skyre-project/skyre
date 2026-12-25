@@ -133,7 +133,7 @@ BSImagespaceShaderISSAORawAONoTemporal* BSImagespaceShaderISSAORawAONoTemporal::
         if (idx != 0xFFFFFFFFu)
             ((char**)arr->unk00)[idx] = str_CSZBufferMip0;
     }
-    *(unsigned short*)&this->skipsGeometrySetup = 0x1;  // writes unk1A0 and isComputeShader together
+    *(unsigned short*)&this->skipsGeometrySetup = 0x1;  // writes skipsGeometrySetup and isComputeShader together
     this->BSImagespaceShader::LoadShaders();
     return this;
 }

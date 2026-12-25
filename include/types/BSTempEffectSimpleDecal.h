@@ -135,13 +135,13 @@ struct BSTempEffectSimpleDecal : public BSTempEffect {
     clib::NiPoint3 direction2;                // 8C  NiPoint3
     clib::NiFrustumPlanes planes;             // 98  NiFrustumPlanes
     void* vertexPositions;                    // 108  // src: GUESS (confidence: medium) (final array of 12 bytes per vertex, passed to tangent space generation)
-    uint64_t buildNormals;                    // 110  std::uint64_t  // src: GUESS (confidence: medium) (from its uses)
-    void* vertexNormals;                      // 118  // src: GUESS (confidence: medium) (from its uses)
-    uint64_t buildUVs;                        // 120  std::uint64_t  // src: GUESS (confidence: medium) (from its uses)
+    uint64_t buildNormals;                    // 110  std::uint64_t  // src: GUESS (confidence: medium) (scratch buffer AddPolygon writes vertex normals into, copied to 118)
+    void* vertexNormals;                      // 118  // src: GUESS (confidence: medium) (final copy of the normal scratch buffer, passed to tangent space generation)
+    uint64_t buildUVs;                        // 120  std::uint64_t  // src: GUESS (confidence: medium) (scratch buffer ProcessGeometry writes texture coordinates into, copied to 128)
     void* vertexUVs;                          // 128  // src: GUESS (confidence: medium) (final copy of the texture coordinate buffer, passed to tangent space generation)
-    uint64_t buildColors;                     // 130  std::uint64_t  // src: GUESS (confidence: medium) (from its uses)
+    uint64_t buildColors;                     // 130  std::uint64_t  // src: GUESS (confidence: medium) (scratch buffer of one RGBA per vertex, filled from the decal color)
     void* unk138;                             // 138
-    uint64_t buildTriangleIndices;            // 140  std::uint64_t  // src: GUESS (confidence: medium) (from its uses)
+    uint64_t buildTriangleIndices;            // 140  std::uint64_t  // src: GUESS (confidence: medium) (scratch buffer of 6 bytes per triangle, copied to 148)
     void* triangleIndices;                    // 148  // src: GUESS (confidence: medium) (final index array passed to tangent space generation with the triangle count)
     uint64_t vertexRemap;                     // 150  std::uint64_t  // src: GUESS (confidence: high) (int16 per source vertex, filled with -1, maps to the new vertex index)
     clib::BSTArray<void*> weldVertices;       // 158  BSTArray<void*>  // src: GUESS (confidence: medium) (position and index nodes that AddPolygon searches to merge close vertices)

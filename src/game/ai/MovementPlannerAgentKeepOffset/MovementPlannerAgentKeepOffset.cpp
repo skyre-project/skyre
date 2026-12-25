@@ -101,7 +101,7 @@ MovementPlannerAgentKeepOffset* MovementPlannerAgentKeepOffset::Construct_1407a8
     this->offsetAngleX = NiPoint3_ZERO;
     this->offsetAngleY = g_HighProcessData_ctor_float;
     this->offsetAngleZ = g_HighProcessData_ctor_float_2;
-    // zero-fills unk54 and unk58 with one 8-byte store
+    // zero-fills catchUpRadius and followRadius with one 8-byte store
     *(unsigned long long*)(&this->catchUpRadius) = 0;
     return this;
 }

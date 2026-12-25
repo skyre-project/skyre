@@ -33,6 +33,6 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatApproachTargetSpeedController(
     _InterlockedIncrement((volatile long*)NiRefObject_ms_uiObjects);
     *(void**)obj = CombatApproachTargetSpeedController_vftable;
     obj->refHandle = 0;
-    *(unsigned long long*)&obj->updateTimerStart = 0;  // one 8-byte store clears unk24 and the dword at +0x28
+    *(unsigned long long*)&obj->updateTimerStart = 0;  // one 8-byte store clears updateTimerStart and the dword at +0x28
     return obj;  // src: GUESS (low)
 }

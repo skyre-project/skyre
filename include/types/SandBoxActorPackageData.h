@@ -47,7 +47,7 @@ struct SandBoxActorPackageData : public ActorPackageData {
     uint32_t procedureState;                  // 08  std::uint32_t  // src: GUESS (confidence: high) (state 0..3 switched on and advanced by ProcessSandBox_MiddleHigh)
     int32_t currentActivity;                  // 0C  std::int32_t  // src: GUESS (confidence: medium) (set in PickProcedure from the chosen place; -1 none; picks the procedure in ProcessSandBox)
     int32_t activityDuration;                 // 10  std::int32_t  // src: GUESS (confidence: high) (set from ComputeRandomSandboxSubProcessDuration; compared with elapsed game time)
-    uint32_t locationHandle;                  // 14  std::uint32_t  // src: GUESS (confidence: high) (from its uses)
+    uint32_t locationHandle;                  // 14  std::uint32_t  // src: GUESS (confidence: high) (InitLocation stores the package location's ref handle here; it centers the place search)
     int64_t unk18;                            // 18  std::int64_t
     uint32_t nextLocationTime;                // 20  std::uint32_t  // src: GUESS (confidence: medium) (appTimer plus patrol idle time; MoveToNextLocation moves to linked ref once passed)
     unsigned char _pad_24[0x4];

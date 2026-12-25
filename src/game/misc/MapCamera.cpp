@@ -609,17 +609,17 @@ MapCamera* MapCamera::DeletingDtor(char flags /* src: GUESS (medium) */) {
     SKD_FN(140997240);
     (*(void**)this) = MapCamera_vftable;
 
-    // Release the transition state ref (unk80) if we hold the last reference.
+    // Release the transition state ref (transitionState) if we hold the last reference.
     Struct_140997240_transitionState* transitionState = (Struct_140997240_transitionState*)this->transitionState;  // src: GUESS (medium)
     if (transitionState && _InterlockedExchangeAdd((volatile long*)&transitionState->unk08, -1) == 1)
         ((PolymorphicObject*)transitionState)->DeletingDtor(1);
 
-    // Release the exit state ref (unk78) if we hold the last reference.
+    // Release the exit state ref (exitState) if we hold the last reference.
     Struct_140997240_exitState* exitState = (Struct_140997240_exitState*)this->exitState;  // src: GUESS (medium)
     if (exitState && _InterlockedExchangeAdd((volatile long*)&exitState->unk08, -1) == 1)
         ((PolymorphicObject*)exitState)->DeletingDtor(1);
 
-    // CRT_EHVectorDestructorIterator: destroys the 2-element unk68 array.
+    // CRT_EHVectorDestructorIterator: destroys the 2-element worldStates array.
     CRT_EHVectorDestructorIterator(this->worldStates, 8, 2, sub_1409971a0);
     this->Destruct();
     if (flags & 1)

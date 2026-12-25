@@ -149,7 +149,7 @@ struct BSFadeNode : public NiNode {
     float meshLODFadeAmount;                  // 14C  // src: GUESS (confidence: medium) (0 to 1 progress stepped by the mesh LOD fade time in DetermineMeshLODLevel)
     uint16_t unk150;                          // 150  std::uint16_t
     uint8_t meshLODLevels;                    // 152  std::uint8_t  // src: GUESS (confidence: medium) (current mesh LOD level in the low nibble, the other level in the high nibble)
-    uint8_t fadeStateFlags;                   // 153  std::uint8_t  // src: GUESS (confidence: medium) (from its uses)
+    uint8_t fadeStateFlags;                   // 153  std::uint8_t  // src: GUESS (confidence: medium) (packed bits: node fade type, mesh LOD blend state and blend-finished bit)
     uint8_t canStippleFade;                   // 154  std::uint8_t  // src: GUESS (confidence: medium) (set in Init, cleared for actors; stipple fade is used only when nonzero)
     uint8_t unk155;                           // 155  std::uint8_t
     uint16_t unk156;                          // 156  std::uint16_t

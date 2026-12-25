@@ -228,7 +228,7 @@ MovementHandlerAgentDirectControl* MovementHandlerAgentDirectControl::Construct_
         this->movementRotationSpeedMultX = NiPoint3_ZERO;
         this->movementRotationSpeedMultY = g_HighProcessData_ctor_float;
         this->movementRotationSpeedMultZ = g_HighProcessData_ctor_float_2;
-        *(unsigned long long*)&this->directionRampTime = 0;  // 8-byte store spans unk3C and padding
+        *(unsigned long long*)&this->directionRampTime = 0;  // 8-byte store spans directionRampTime and padding
         this->rotationSpeedRampTime = 0;
         this->registerInterface = nullptr;  // 8-byte store, keeps the original width
         BSReadWriteLock_ctor((unsigned int*)&this->lock[0]);  // sub-object at +0x50
@@ -454,7 +454,7 @@ float MovementHandlerAgentDirectControl::GetMovementSpeed() {
     try {
         void* lock = &this->lock[0];  // src: GUESS (medium) lock sits in the 0x50 padding
         ((void (*)(void* lock))BSReadWriteLock_LockForRead)(lock);
-        float value = this->movementSpeed;  // src: GUESS (medium) unk2C is uint32 in header; read as float here
+        float value = this->movementSpeed;  // src: GUESS (medium) movementSpeed is uint32 in header; read as float here
         if (lock)
             BSReadWriteLock_UnlockForRead(lock);
         return value;  // src: GUESS (low)

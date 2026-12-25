@@ -16,10 +16,10 @@ struct ConditionEvalContext {
     void* unk08;                              // 08
     void* quest;                              // 10  // src: GUESS (confidence: medium) (set to the owning quest; used to resolve quest alias references)
     void* startEventData;                     // 18  // src: GUESS (confidence: medium) (copied from the quest's start event data when a quest is set)
-    void* packageActor;                       // 20  // src: GUESS (confidence: medium) (from its uses)
+    void* packageActor;                       // 20  // src: GUESS (confidence: medium) (if set, replaces the subject when resolving a package data target)
     char unk28;                               // 28
     unsigned char _pad_29[0x7];
-    Struct_14044bcd0* packageData;            // 30  // src: GUESS (confidence: medium) (from its uses)
+    Struct_14044bcd0* packageData;            // 30  // src: GUESS (confidence: medium) (package data list searched by UID to resolve run-on package data)
     void* unk38;                              // 38
     void* unk40;                              // 40
     void* unk48;                              // 48

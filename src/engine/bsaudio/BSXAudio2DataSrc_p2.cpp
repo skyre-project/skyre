@@ -134,7 +134,7 @@ LABEL_11: {
     }
     unsigned divisor = this->stream->unk18;  // src: GUESS (low) (alignment divisor)
     unsigned bucketSize = size + 2 * divisor - size % divisor;  // src: GUESS (medium) (rounded allocation size)
-    this->audioBufferSize = bucketSize;  // src: GUESS (confidence: medium) (read off the code: member BSXAudio2DataSrc members unk88 (uint32_t) and unk80 (uint64_t))
+    this->audioBufferSize = bucketSize;  // src: GUESS (confidence: medium) (read off the code: member BSXAudio2DataSrc members audioBufferSize (uint32_t) and unk80 (uint64_t))
     if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     (*(void**)&this->audioBuffer) = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, bucketSize, 0, false);
 

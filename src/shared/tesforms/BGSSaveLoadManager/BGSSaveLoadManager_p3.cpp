@@ -1080,7 +1080,7 @@ __int64 BGSSaveLoadManager::WriteSaveFile(int* params /* src: GUESS (low) */) {
 }
 
 // sub_140623930  name: BGSSaveLoadManager::ClearSaveEntries  // src: GUESS (confidence: medium) (frees each held entry via sized free 0x78, clears the array, resets saveCount and unk118)
-// sub_140623930: release loop over holder array at entries, then reset self->unk118/saveCount.
+// sub_140623930: release loop over holder array at entries, then reset self->isSaveListBuilt/saveCount.
 long long BGSSaveLoadManager::ClearSaveEntries(clib::BSTArray<void>* entries /* src: GUESS (medium) */) {
     SKD_FN(140623930);
     unsigned count = entries->size;  // src: GUESS (high) from entries->size
@@ -1865,11 +1865,11 @@ long long BGSSaveLoadManager::ProcessPendingRequests() {
 }
 
 // sub_1406273f0  name: BGSSaveLoadManager::LoadSaveFiles  // src: GUESS (confidence: medium) (loops the name list, constructs TESFile per save, then clears the list)
-// Iterates self->unk2D8 (count at unk2D8.size): resolves each name, else builds "<dir>data/" path and opens it; then releases the list.
+// Iterates self->pendingPluginNames (count at pendingPluginNames.size): resolves each name, else builds "<dir>data/" path and opens it; then releases the list.
 void* BGSSaveLoadManager::LoadSaveFiles() {
     SKD_FN(1406273f0);
     TESFile* lastResult = 0;  // src: GUESS (medium) (returned value of last open/ref call)
-    unsigned int index;  // src: GUESS (high) (loop index over unk2D8)
+    unsigned int index;  // src: GUESS (high) (loop index over pendingPluginNames)
     // splitlocal_fix: retail stack record rsp+0x40..0x154 {pathRec +0x0, pathLen +0x110} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v13[0x0 + 0x120];
     using slf_v13_t0 = char[264];

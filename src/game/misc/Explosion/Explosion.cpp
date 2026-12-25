@@ -1082,7 +1082,7 @@ void** Explosion::ReleaseMembers() {
     (*(void**)&static_cast<IAnimationGraphManagerHolder&>(*this)) = Explosion_vftable_IAnimationGraphManagerHolder;
     {
         TagScope tag;  // src: GUESS (low)
-        // list head lives at unkC8; drained below
+        // list head lives at firstTarget; drained below
         unsigned long long* listHead = (unsigned long long*)&this->firstTarget;  // src: GUESS (medium)
     LABEL_2:
         while (this->nextTargetNode || *listHead) {

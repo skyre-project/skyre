@@ -207,7 +207,7 @@ struct ImpactView {  // Projectile::ImpactData, the fields used here; src: SHAPE
 };
 static_assert(sizeof(ImpactView) == 0x1C, "ImpactView layout");
 
-struct TwoFloats {  // Projectile::unk1B0 as retail writes it; src: SHAPE
+struct TwoFloats {  // Projectile::spreadAngles as retail writes it; src: SHAPE
     float first;
     float second;
 };
@@ -431,7 +431,7 @@ __forceinline void InitPhantomInfo(PhantomInfo& info, unsigned int filterInfo, b
     info.shape = shape->referencedObject;
 }
 
-// The Havok phantom the test projectile moves with (NiPointer assignment to Projectile::unk0E8).
+// The Havok phantom the test projectile moves with (NiPointer assignment to Projectile::phantom).
 __forceinline void MakePhantom(Projectile* projectile, PhantomInfo& info) {
     TagScope_1406cf490 tag(kPhantomTag);
     void* phantom = MemoryManager_Allocate_0b9f0(0x30);  // src: GUESS (confidence: high)

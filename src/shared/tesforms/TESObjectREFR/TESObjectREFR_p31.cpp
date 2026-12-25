@@ -501,7 +501,7 @@ void TESObjectREFR::AttachSound(bool attach) {
     if (attach) {
         if ((this->formFlags & 0x800800) == 0) {
             Struct_1402f4cc0_desc* desc = 0;  // src: GUESS (medium) (form-type specific sound/desc pointer)
-            BGSPrimitiveBox* ofs = 0;  // src: GUESS (high) (fields unk0C/unk10/unk14 read as ofs[3..5])
+            BGSPrimitiveBox* ofs = 0;  // src: GUESS (high) (fields halfExtentX/halfExtentY/halfExtentZ read as ofs[3..5])
             float px = this->data.location.x;  // src: GUESS (medium) (position copy of location.x)
             float py = this->data.location.y;  // src: GUESS (medium) (position copy of location.y)
             float pz = this->data.location.z;  // src: GUESS (medium) (position copy of location.z)

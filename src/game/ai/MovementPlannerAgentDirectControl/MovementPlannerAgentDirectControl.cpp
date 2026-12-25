@@ -168,7 +168,7 @@ void MovementPlannerAgentDirectControl::SetTargetDirection(unsigned int* src /* 
         // +0x28 is padding in the header; it holds the lock object
         unsigned int* lock = (unsigned int*)this + 0xA;  // src: GUESS (medium)
         BSReadWriteLock_LockForWrite(lock);
-        // copies the three dwords into unk30, unk34, unk38
+        // copies the three dwords into targetDirectionX, targetDirectionY, targetDirectionZ
         MovementPlannerAgentDirectControl* fields = this;  // src: GUESS (medium)
         *(unsigned int*)&fields->targetDirectionX = src[0];
         *(unsigned int*)&fields->targetDirectionY = src[1];

@@ -142,7 +142,7 @@ unsigned int MovementPostUpdateArbiter::UpdateLargeDelta(unsigned int* arUpdateD
     this->unk30 = NiPoint3_ZERO;
     this->unk34 = g_HighProcessData_ctor_float;
     this->unk38 = g_HighProcessData_ctor_float_2;
-    // Calls into the sub-object at unk10 with the two inline float triples (unk3C, unk48).
+    // Calls into the sub-object at unk10 with the two inline float triples (unk3C, angleX).
     this->movementState->DoGetLocation((clib::NiPoint3*)&this->unk3C);
     this->movementState->DoGetEulerAngles((clib::NiPoint3*)&this->angleX);
     unsigned int value = *arUpdateData;  // src: GUESS (medium)

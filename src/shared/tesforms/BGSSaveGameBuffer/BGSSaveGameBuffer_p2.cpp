@@ -167,7 +167,7 @@ unsigned BGSSaveGameBuffer::StartVariableSizedValue() {
     unsigned pos = this->bufferPosition;  // src: GUESS (medium) write offset, returned to caller
     unsigned end = pos + 1;  // src: GUESS (medium) new buffer position after the byte
     ((void (*)(BGSSaveGameBuffer*, unsigned))BGSSaveGameBuffer_ExpandBuffer)(this, end);
-    // Byte is written only when the manager's unk120 flag is clear.
+    // Byte is written only when the manager's isMeasuringSaveSize flag is clear.
     if (((BGSSaveLoadManager*)pSaveLoadManager)->isMeasuringSaveSize == 0)
         *(char*)((unsigned long long)pos + (unsigned long long)this->buffer) = 0x23;
     if (end > this->bufferPosition) this->bufferPosition = end;

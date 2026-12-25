@@ -148,7 +148,7 @@ struct HighProcessData {
     uint32_t expressionOverride;              // 368  std::uint32_t  // src: GUESS (confidence: medium) (when non-zero ProcessEmotions maps it to a face expression before the scene's)
     uint32_t refHandle;                       // 36C  RefHandle  // src: GUESS (confidence: high) +0x36C (old: unk36C)
     clib::ModelDBHandle faceGenGeomHandle;    // 370  ModelDBHandle
-    uint64_t packageTimeLimit;                // 378  std::uint64_t  // src: GUESS (confidence: medium) (from its uses)
+    uint64_t packageTimeLimit;                // 378  std::uint64_t  // src: GUESS (confidence: medium) (UpdateHigh compares game time spent in the package with it; 0 means none)
     NiBillboardNode* healthBarNode;           // 380  NiPointer<NiBillboardNode>
     float actorHealthPercentage;              // 388  // src: FO4_PDB +0x388 (old: unk388)
     uint32_t healthBarEmittanceValue;         // 38C  std::uint32_t  // src: FO4_PDB +0x38C (old: unk38C)

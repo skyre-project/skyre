@@ -54,14 +54,14 @@ struct MovementControllerAI : public BSIntrusiveRefCounted {
     uint32_t unk00C;                          // 0C  std::uint32_t
     int32_t arbiterCapacity;                  // 10  std::int32_t  // src: GUESS (confidence: medium) (small array header at 0x10: sign bit selects inline entries; entries are arbiters)
     unsigned char _pad_14[0x4];
-    uint64_t arbiterStorage;                  // 18  std::uint64_t  // src: GUESS (confidence: medium) (from its uses)
+    uint64_t arbiterStorage;                  // 18  std::uint64_t  // src: GUESS (confidence: medium) (inline entries or heap pointer; DestroyAllAgents calls MovementArbiter slots on them)
     uint64_t unk020;                          // 20  std::uint64_t
-    uint32_t arbiterCount;                    // 28  std::uint32_t  // src: GUESS (confidence: high) (from its uses)
+    uint32_t arbiterCount;                    // 28  std::uint32_t  // src: GUESS (confidence: high) (loop bound over the arbiter entries in Update, DestroyAllAgents, ActivateSet)
     unsigned char _pad_2C[0x4];
     uint32_t agentCapacity;                   // 30  std::uint32_t  // src: GUESS (confidence: medium) (header of second small array: sign bit selects inline storage; entries get Kill)
     unsigned char _pad_34[0x4];
     uint64_t unk038;                          // 38  std::uint64_t
-    uint32_t agentCount;                      // 40  std::uint32_t  // src: GUESS (confidence: medium) (from its uses)
+    uint32_t agentCount;                      // 40  std::uint32_t  // src: GUESS (confidence: medium) (loop bound over the second array, whose entries DestroyAllAgents shuts down)
     unsigned char _pad_44[0x4];
     int32_t interfaceCapacity;                // 48  std::int32_t  // src: GUESS (confidence: medium) (sign bit selects inline storage for the name/interface pairs in GetInterface)
     unsigned char _pad_4C[0x4];

@@ -40,7 +40,7 @@ struct BSXAudio2DataSrc : public BSAudioDataSrc {
     uint32_t dataOffset;                      // 60  std::uint32_t  // src: GUESS (confidence: high) (offset of the audio data from the start of the loaded wave block)
     uint32_t sourceBytes;                     // 64  std::uint32_t
     uint32_t seekTableOffset;                 // 68  std::uint32_t  // src: GUESS (confidence: high) (offset in the wave block the seek table is copied from)
-    uint32_t seekTableEntryCount;             // 6C  std::uint32_t  // src: GUESS (confidence: high) (from its uses)
+    uint32_t seekTableEntryCount;             // 6C  std::uint32_t  // src: GUESS (confidence: high) (sizes the decoded packet byte table; its last entry gives the total length)
     uint64_t loopRange;                       // 70  std::uint64_t  // src: GUESS (confidence: medium) (loop start and end dwords, used by GetLoopRange when the loop bit is set)
     uint8_t headerFlags;                      // 78  std::uint8_t  // src: GUESS (confidence: medium) (filled by wave header parse: bit 0 checked for success, bit 2 for a loop)
     unsigned char _pad_79[0x3];

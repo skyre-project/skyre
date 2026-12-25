@@ -840,7 +840,7 @@ struct Struct_14096a1e0_entry {
     unsigned char _pad_134[0x4];
 };
 static_assert(sizeof(Struct_14096a1e0_entry) == 0x138, "Struct_14096a1e0_entry layout");
-// Struct_14096a1e0_group: a record only this function uses (0x28-byte elements of RaceSexMenu::unk140[page]); fields as it accesses them (unk<offset>), size is the known prefix; src: SHAPE (class not known)
+// Struct_14096a1e0_group: a record only this function uses (0x28-byte elements of RaceSexMenu::racesBySex[page]); fields as it accesses them (unk<offset>), size is the known prefix; src: SHAPE (class not known)
 struct Struct_14096a1e0_group {
     unsigned char _pad_0[0x8];
     Struct_14096a1e0_entry* unk08;  // 08

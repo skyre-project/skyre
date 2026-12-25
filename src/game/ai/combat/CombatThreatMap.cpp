@@ -400,7 +400,7 @@ struct Threat {
 CombatThreat* CombatThreatMap::Construct() {
     SKD_FN(140864150);
     CombatThreat* self = (CombatThreat*)this;
-    *(u64*)&self->unk0C = 0;  // one 8-byte store clearing 0x0C..0x13 (_pad0C and unk10); src: GUESS (confidence: medium) (read off the code: member CombatThreat)
+    *(u64*)&self->unk0C = 0;  // one 8-byte store clearing 0x0C..0x13 (_pad0C and sourceFormID); src: GUESS (confidence: medium) (read off the code: member CombatThreat)
     self->sourceHandle = 0;
     *(char**)&self->positionX = g_CombatThreatMap_ctor_data;
     *(unsigned long long*)&self->angleY = 0;

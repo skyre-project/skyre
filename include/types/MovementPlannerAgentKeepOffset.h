@@ -52,7 +52,7 @@ struct MovementPlannerAgentKeepOffset : public MovementPlannerAgent, public IMov
     void* movementController;                 // 28  // src: GUESS (confidence: high) (set in RegisterWithController, used to unregister, cleared after)
     uint32_t dataLock;                        // 30  std::uint32_t  // src: SHAPE (gap member: 1 accesses in 1 functions, width from our code; no class evidence)  // src: GUESS (confidence: high) (read write lock built in the constructor, held while the update reads)
     unsigned char _pad_34[0x4];
-    uint32_t targetHandle;                    // 38  std::uint32_t  // src: GUESS (confidence: high) (from its uses)
+    uint32_t targetHandle;                    // 38  std::uint32_t  // src: GUESS (confidence: high) (actor handle saved and loaded; the update places the agent beside it)
     float offsetX;                            // 3C  // src: GUESS (confidence: high) (first of the offset from the target, transformed by the target's transform)
     float offsetY;                            // 40  // src: GUESS (confidence: high) (second of the offset from the target, saved and loaded in order)
     float offsetZ;                            // 44  // src: GUESS (confidence: high) (third of the offset from the target, saved and loaded in order)

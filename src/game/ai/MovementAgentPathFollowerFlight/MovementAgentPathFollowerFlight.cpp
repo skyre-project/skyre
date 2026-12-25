@@ -452,7 +452,7 @@ MovementAgentPathFollowerFlight* MovementAgentPathFollowerFlight::Construct() {
     this->__vftable_IMovementQueryPathFollowing_ = MovementAgentPathFollowerFlight_vftable_IMovementQueryPathFollowing;
     this->__vftable_IMovementQueryFlight_ = MovementAgentPathFollowerFlight_vftable_IMovementQueryFlight;
     // 8-byte zero stores below span the 32-bit field plus its neighbour, so they stay as written
-    *(u64*)&this->unk38 = 0;  // src: GUESS (confidence: medium) (read off the code: member MovementAgentPathFollowerFlight members unk38, unk50, unk58, written thro)
+    *(u64*)&this->unk38 = 0;  // src: GUESS (confidence: medium) (read off the code: member MovementAgentPathFollowerFlight members unk38, totalPathDistance, unk58, written thro)
     this->pathingRequest = 0;
     this->path = 0;
     *(u64*)&this->totalPathDistance = 0;

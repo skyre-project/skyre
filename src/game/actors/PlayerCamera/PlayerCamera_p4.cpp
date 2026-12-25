@@ -321,7 +321,7 @@ void PlayerCamera::StopAnimatedMode() {
 // sub_1408fa270 -- if the dirty byte at +0x165 is set, refresh via sub_140558f90((TESCamera*)self, sub_1408fc8a0((PlayerCamera*)())) and clear it.
 void PlayerCamera::RefreshCameraState_1408fa270() {
     SKD_FN(1408fa270);
-    // unk165 is the dirty flag; a set flag means the camera state must be refreshed
+    // isStatePopPending is the dirty flag; a set flag means the camera state must be refreshed
     if ((char)this->isStatePopPending != 0) {
         TESCameraState* refreshed = this->PopState();  // src: GUESS (low)
         this->SetState(refreshed);

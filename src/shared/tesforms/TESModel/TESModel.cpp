@@ -688,7 +688,7 @@ void TESModel::QueueChildData(QueuedReference* ref /* src: GUESS (medium) */, in
     if (!ref)
         return;
 
-    // priority is taken from the high 16 bits of unk10
+    // priority is taken from the high 16 bits of taskKey
     unsigned int texPrio = (unsigned char)(ref->taskKey >> 16);  // src: GUESS (medium)
     AutoQueuedTex texCol((char*)ref, texPrio);
     TESModel_QueueTextures((char*)this, (char*)&texCol, arg);

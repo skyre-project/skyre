@@ -195,7 +195,7 @@ Struct_1407f1040* Projectile::GetImpactData(Actor* p2 /* src: GUESS (medium) */)
 }
 
 // sub_1407fe510  name: Projectile::HandleNew3D  // src: FO4_PDB (order: between 1407fd020 and 1407fe7b0; bytes partly alike, no other candidate close, 2 direct neighbours paired; FO4 size 70, here 69)
-// sub_1407fe510: forwards to bhkRefObject::ApplyHavokProperty on this->unk0E8, then Actor::PostHavokStateEvent and NiAVObject::SetMotionType on target.
+// sub_1407fe510: forwards to bhkRefObject::ApplyHavokProperty on this->phantom, then Actor::PostHavokStateEvent and NiAVObject::SetMotionType on target.
 bool Projectile::HandleNew3D(BSFadeNode* target /* src: GUESS (low) */) {
     SKD_FN(1407fe510);
     sub_141047f70(this->phantom, target, 0);

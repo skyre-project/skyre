@@ -194,7 +194,7 @@ int64_t BasicArrayImplementation::setSize_UChar(int newCount /* src: GUESS (medi
     SKD_FN(140c63600);
     ByteArrayImplementation* self = (ByteArrayImplementation*)this;
     Struct_140c63600_arr* arr = (Struct_140c63600_arr*)&self->elements;  // src: GUESS (medium) (array header at +0x10: data ptr, count at +8)
-    int capacity = self->capacityAndFlags & 0x3fffffff;  // src: GUESS (high) (low 30 bits of unk1C are capacity)
+    int capacity = self->capacityAndFlags & 0x3fffffff;  // src: GUESS (high) (low 30 bits of capacityAndFlags are capacity)
     if (capacity < newCount) {
         void*** allocator = (void***)self->allocator;  // src: GUESS (medium) (allocator object used for growth)
         int doubled = 2 * capacity;  // src: GUESS (medium) (doubling growth policy)

@@ -174,7 +174,7 @@ extern "C" unsigned int DAT_14219e55c;
 extern "C" char* DAT_1431a5730;
 namespace {
 
-// Values of BGSProcedureShoutExecState::unk14; src: GUESS (medium) (how this function moves between them)
+// Values of BGSProcedureShoutExecState::shoutState; src: GUESS (medium) (how this function moves between them)
 enum ShoutState {
     kShoutState_WaitForIdle = 0,
     kShoutState_Position = 1,
@@ -186,7 +186,7 @@ enum ShoutState {
     kShoutState_NoShoutFound = 7,
 };
 
-// Values of BGSProcedureShoutExecState::unk10; src: GUESS (medium)
+// Values of BGSProcedureShoutExecState::shoutPosition; src: GUESS (medium)
 enum ShoutPosition {
     kShoutPosition_Moving = 0,
     kShoutPosition_Turning = 1,

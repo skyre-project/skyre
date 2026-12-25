@@ -230,7 +230,7 @@ StatsNode* StatsNode::DeletingDtor(char freeFlags /* src: GUESS (low) */) {
     NiNode* unk50Again = this->node3D;  // src: GUESS (medium)
     if (unk50Again && _InterlockedExchangeAdd((volatile long*)unk50Again + 2, -1) == 1)
         unk50Again->DeleteThis();
-    // array teardown of unk28 (BSTArrayBase::ReleaseElementsAndFree)
+    // array teardown of linkLines (BSTArrayBase::ReleaseElementsAndFree)
     sub_140981b10(&this->linkLines);  // src: GUESS (low)
     this->__vftable_BSTEventSink_ = BSTEventSink_BSAnimationGraphEvent_vftable;
     // base-class dtor (SimpleAnimationGraphManagerHolder)

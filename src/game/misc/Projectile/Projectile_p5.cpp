@@ -1087,7 +1087,7 @@ unsigned Projectile::Move(float* offset /* src: GUESS (medium) */) {
     try {
         // BSSpinLock at +0xF0 guards the phantom update
         result = (unsigned)(uintptr_t)((void** (*)(void** guard, volatile unsigned long* lock))BSAutoLock_BSSpinLock_ctor)((void**)&guard, (volatile unsigned long*)&this->phantomLock);
-        bhkRefObject* phantom = this->phantom;  // src: GUESS (medium) bhkSimpleShapePhantom from unk0E8
+        bhkRefObject* phantom = this->phantom;  // src: GUESS (medium) bhkSimpleShapePhantom from phantom
         if (phantom) {
             Out pos;  // src: GUESS (medium) sampled position
             *(unsigned long long*)&pos.v[0] = 0;

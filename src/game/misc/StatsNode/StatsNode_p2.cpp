@@ -51,9 +51,9 @@ bool StatsNode::IsValidated() {
     SKD_FN(140980760);
     // byte 0x60 is a cached "validated" flag; set once all children pass
     if (!((char*)this)[0x60] && SimpleAnimationGraphManagerHolder_IsAnimationLoadingComplete(this)) {
-        unsigned int i = 0;  // src: GUESS (high) loop index over unk28
+        unsigned int i = 0;  // src: GUESS (high) loop index over linkLines
         for (; i < this->linkLines.size; ++i) {
-            char* child = ((char**)this->linkLines.data)[i];  // src: GUESS (medium) child entry of unk28
+            char* child = ((char**)this->linkLines.data)[i];  // src: GUESS (medium) child entry of linkLines
             if (child && !SimpleAnimationGraphManagerHolder_IsAnimationLoadingComplete((SimpleAnimationGraphManagerHolder*)child)) {
                 return ((char*)this)[0x60];
             }

@@ -788,7 +788,7 @@ struct AllocationTagScope {
     __forceinline ~AllocationTagScope() { core1_tlsAllocTag = old; }
 };
 
-// BSFadeNode::unk152 and unk153
+// BSFadeNode::meshLODLevels and fadeStateFlags
 __forceinline uint8_t LODMode(const BSFadeNode* node) { return node->meshLODLevels & 0xF; }
 __forceinline uint8_t OtherLODMode(const BSFadeNode* node) { return LODMode(node) | 0x80; }
 __forceinline bool IsBlendingLOD(const BSFadeNode* node) { return (node->fadeStateFlags & 0x70) != 0x20; }

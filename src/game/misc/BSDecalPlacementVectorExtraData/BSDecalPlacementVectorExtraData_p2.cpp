@@ -180,7 +180,7 @@ unsigned short* BSDecalPlacementVectorExtraData::CopyMembers(BSDecalPlacementVec
 void BSDecalPlacementVectorExtraData::Destruct() {
     SKD_FN(1410010e0);
     (*(void**)this) = BSDecalPlacementVectorExtraData_vftable;
-    void** slots = &this->groups;  // src: GUESS (medium) 8-slot pointer array unk28..unk58
+    void** slots = &this->groups;  // src: GUESS (medium) 8-slot pointer array groups..unk58
     size_t remaining = 8;  // src: GUESS (medium) loop counter for the slot array
     do {
         if (*slots) ((FreeFn)operator_delete_sized)(*slots, 0xc4);

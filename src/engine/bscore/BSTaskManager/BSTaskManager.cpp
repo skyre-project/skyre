@@ -429,7 +429,7 @@ void BSTaskManager::ProcessTasks() {
 char BSTaskManager::RequeueTask(BSTask* task /* src: GUESS (medium) */, void* payload /* src: GUESS (medium) */) {
     SKD_FN(140fc3390);
     IOManager* self /* src: GUESS (low) */ = (IOManager*)this;
-    // unk0C holds the task state: 0 = idle, 1 = queued, 2 = running (CAS-guarded)
+    // taskState holds the task state: 0 = idle, 1 = queued, 2 = running (CAS-guarded)
     int prevState = task->taskState;  // src: GUESS (medium)
     if (!prevState) {
         *(void**)&task->unk10 = payload;

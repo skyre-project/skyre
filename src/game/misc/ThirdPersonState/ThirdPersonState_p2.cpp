@@ -161,7 +161,7 @@ long long ThirdPersonState::UpdateTranslation() {
 // present/absent, and +0xcc to 1.0/0.0 (or just clear it when `keep`).
 void ThirdPersonState::SetAnimatedBone(char* newRef /* src: GUESS (medium) */, unsigned char clearOnly /* src: GUESS (medium) */) {
     SKD_FN(1408fdfe0);
-    // Swap the ref-counted pointer at +0xa0 (ThirdPersonState::unkA0): add-ref new, release old.
+    // Swap the ref-counted pointer at +0xa0 (ThirdPersonState::animatedBoneNode): add-ref new, release old.
     Struct_1408fdfe0_old* old = (Struct_1408fdfe0_old*)(*(char**)&this->animatedBoneNode);  // src: GUESS (medium)
     if ((char*)old != newRef) {
         if (newRef) _InterlockedIncrement((volatile long*)&((NiRefObject*)newRef)->_refCount);

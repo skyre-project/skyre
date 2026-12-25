@@ -73,7 +73,7 @@ struct Hole {
     List<Edge*> edges;                  // 28
     BSNavmesh* navmesh;                 // 40
     void* unk48;
-    BSNavmeshObstacleUndoData* undo;  // 50  its unk30: the triangles that the obstacle touches
+    BSNavmeshObstacleUndoData* undo;  // 50  its touchedTriangles: the triangles that the obstacle touches
 };
 static_assert(offsetof(Hole, edges) == 0x28 && offsetof(Hole, undo) == 0x50, "hole layout");
 

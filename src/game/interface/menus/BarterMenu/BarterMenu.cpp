@@ -1159,7 +1159,7 @@ BarterMenu* BarterMenu::Create() {
         self->unk78 = 0;
         ((char* (*)(void* sub /* src: GUESS (low) */))BSTArrayHeapAllocator_ctor)(&self->pendingRefreshItems);
         ((char* (*)(void* sub /* src: GUESS (low) */))BSTArrayBase_ctor)(&self->playerGold);
-        *(void**)&self->playerLevel = 0;  // src: GUESS (confidence: medium) (read off the code: member BarterMenu (member `unk98`, written through a `void*` view))
+        *(void**)&self->playerLevel = 0;  // src: GUESS (confidence: medium) (read off the code: member BarterMenu (member `playerLevel`, written through a `void*` view))
         self->sortMode = 0;
         self->pcControlsReady = 0;
         self->menuFlags = 0xA489;

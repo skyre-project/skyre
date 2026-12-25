@@ -1823,7 +1823,7 @@ void BGSScene::Revert(BGSLoadFormBuffer* buf /* src: COMMONLIB (Revert arg a_buf
     uint32_t actionIdx;  // src: GUESS (medium) loop index over actions
     uint32_t phaseIdx;  // src: GUESS (medium) loop index over phases
     TESForm_Revert();
-    *(unsigned short*)&this->isPlaying = 0;  // spans isPlaying + unkB1, no single member
+    *(unsigned short*)&this->isPlaying = 0;  // spans isPlaying + arePhaseActionsComplete, no single member
     this->startPhase = 0xFFFFFFFFu;  // in _pad_BC, no member
     this->isPaused = 0;
     for (actionIdx = 0; actionIdx < this->actions.size; ++actionIdx) {

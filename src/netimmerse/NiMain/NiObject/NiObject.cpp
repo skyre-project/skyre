@@ -1409,7 +1409,7 @@ uint32_t NiObject::sub_14105c060(__int64 userData /* src: GUESS (low) */) {
                     RefObj* obj = ((RefObj**)rigidBody->constraints.data)[i];  // src: GUESS (medium)
                     (*(void (**)(RefObj*))((Struct_14105c060_vtbl*)obj->vtbl)->unk150)(obj);
                 }
-                // unk28 array: release each entry, then free the storage
+                // constraints array: release each entry, then free the storage
                 Struct_14105c060_arrayData* arrayData = (Struct_14105c060_arrayData*)&rigidBody->constraints;  // src: GUESS (medium)
                 RefObj** arr = (RefObj**)*(void**)arrayData;
                 if (arr) {

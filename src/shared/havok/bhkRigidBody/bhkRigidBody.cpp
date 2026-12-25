@@ -1000,7 +1000,7 @@ void* bhkRigidBody::DestroyBase() {
             TagScope33 tagScope;
             RefObj** refArray = (RefObj**)this->constraints.data;  // src: GUESS (medium) (array of ref-counted entries)
             if (refArray) {
-                unsigned count = this->constraints.size;  // src: GUESS (medium) (element count of unk28)
+                unsigned count = this->constraints.size;  // src: GUESS (medium) (element count of constraints)
                 if (count) {
                     u64 remaining = count;  // src: GUESS (medium) (loop counter)
                     do {

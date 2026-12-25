@@ -779,7 +779,7 @@ char BSFadeNode::CopyMembers_1414e58d0(BSFadeNode* dst /* src: GUESS (medium) */
     dst->flags &= 0xfffd3fffu;  // clears flag bits 14, 15 and 17 on dst
     dst->fadeNodeMinNearDistance = this->fadeNodeMinNearDistance;
     dst->farDistSqr = this->farDistSqr;
-    char flagBits = (dst->fadeStateFlags ^ this->fadeStateFlags) & 0xf;  // this: GUESS (low) (low nibble of unk153 xor-merged)
+    char flagBits = (dst->fadeStateFlags ^ this->fadeStateFlags) & 0xf;  // this: GUESS (low) (low nibble of fadeStateFlags xor-merged)
     *((char*)&dst->fadeStateFlags) ^= flagBits;
     return flagBits;  // this: GUESS (low)
 }
@@ -826,7 +826,7 @@ float* BSFadeNode::GetMeshLODFadeDistances(float* outA /* src: GUESS (medium) */
     }
     float* baseWeight;  // src: GUESS (low)
     float* selectedTable;  // src: GUESS (medium)
-    // Table choice depends on the object's type and the low nibble of unk153
+    // Table choice depends on the object's type and the low nibble of fadeStateFlags
     if (((this->fadeStateFlags) & 0xF) == 4 &&
         (char*)this->GetRTTI() == BSTreeNode_ms_RTTI) {
         baseWeight = &g_BSFadeNode_float_5;

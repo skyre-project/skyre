@@ -1815,7 +1815,7 @@ struct Furniture {
         return true;
     }
 
-    struct Idles {                              // of MiddleHighProcessData::unk1B8
+    struct Idles {                              // of MiddleHighProcessData::animationSets
         unsigned char unk00[0x80];
         unsigned long long next;                // the idle to be played
         unsigned char unk88[0x10];

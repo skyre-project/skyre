@@ -719,7 +719,7 @@ long long MovementPathManagerAgentStaticAvoider::SaveGame(PathingStreamSaveGame*
     if (count) {
         u64 elemOffset = 0;  // src: GUESS (medium) byte offset into the element array, stride 0x24
         do {
-            char* elements = (char*)&this->avoidNodes;  // src: GUESS (medium) inline array, or heap array when unk70 >= 0
+            char* elements = (char*)&this->avoidNodes;  // src: GUESS (medium) inline array, or heap array when avoidNodeCapacity >= 0
             if (this->avoidNodeCapacity >= 0)
                 elements = (char*)this->avoidNodes;
             BSPathingAvoidNode_Write(elements + elemOffset, archive);

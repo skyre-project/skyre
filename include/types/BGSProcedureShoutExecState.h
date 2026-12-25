@@ -53,7 +53,7 @@ struct BGSProcedureShoutExecState : public BGSTypedItem, public BSTEventSinkT<TE
     void* shoutLocation;                      // 18  // src: GUESS (confidence: medium) (world location from AllocateLocation; travel destination before shouting)
     void* travelState;                        // 20  // src: GUESS (confidence: high) (holds the BGSProcedureTravelExecState created to walk to the location)
     TESShout* unk28;                          // 28  (retail code: TESShout)
-    uint32_t shoutObjectType;                 // 30  std::uint32_t  // src: GUESS (confidence: medium) (from its uses)
+    uint32_t shoutObjectType;                 // 30  std::uint32_t  // src: GUESS (confidence: medium) (package target object type, used to pick a shout when none is set)
     uint32_t targetHandle;                    // 34  std::uint32_t  // src: GUESS (confidence: high) (handle from the target selector, passed to SetTarget and Shout)
     void* unk38;                              // 38
     uint32_t shouterHandle;                   // 40  std::uint32_t  // src: GUESS (confidence: medium) (set from the owning actor's handle; spell cast event compares its object with it)

@@ -82,8 +82,8 @@ bool BGSSynchronizedAnimationInstance::ContainsCharacterRefr(int* key /* src: GU
     if (count == 0) {
         it = 0;
     } else {
-        char* base = (char*)&this->charactersData;  // src: GUESS (medium) inline storage starts at the unk28 slot
-        if (this->charactersCapacity >= 0) base = (char*)this->charactersData;  // heap storage when unk20 >= 0
+        char* base = (char*)&this->charactersData;  // src: GUESS (medium) inline storage starts at the charactersData slot
+        if (this->charactersCapacity >= 0) base = (char*)this->charactersData;  // heap storage when charactersCapacity >= 0
         it = (int*)base;
     }
     for (;;) {
