@@ -75,7 +75,7 @@ struct VecArrayImplementation : public hkDataArrayImpl {
     void* components;                         // 10  // src: GUESS (confidence: medium) (element buffer that setVec writes at row * stride + column; freed if owned)
     int32_t componentCount;                   // 18  std::int32_t  // src: GUESS (confidence: high) (element total: getSize divides it by the stride, clear zeroes it)
     uint32_t capacityAndFlags;                // 1C  std::uint32_t  // src: GUESS (confidence: high) (low 30 bits compared as capacity; top bit marks a buffer that is not freed)
-    void* world;                              // 20  // src: FO4_PDB +0x20 (old: unk20)
+    void* allocator;                          // 20  // src: GUESS (confidence: high) (passed to the array reserve as allocator; the destructor calls bufFree on it) (old: world)
     int32_t stride;                           // 28  std::int32_t  // src: GUESS (confidence: high) (elements per vector: multiplies the count in setSize, divides it in getSize)
     unsigned char _pad_2C[0x4];
 
@@ -91,5 +91,5 @@ static_assert(offsetof(VecArrayImplementation, hkDataRefCounted::memSize) == 0x0
 static_assert(offsetof(VecArrayImplementation, components) == 0x10, "VecArrayImplementation layout");
 static_assert(offsetof(VecArrayImplementation, componentCount) == 0x18, "VecArrayImplementation layout");
 static_assert(offsetof(VecArrayImplementation, capacityAndFlags) == 0x1C, "VecArrayImplementation layout");
-static_assert(offsetof(VecArrayImplementation, world) == 0x20, "VecArrayImplementation layout");
+static_assert(offsetof(VecArrayImplementation, allocator) == 0x20, "VecArrayImplementation layout");
 static_assert(offsetof(VecArrayImplementation, stride) == 0x28, "VecArrayImplementation layout");

@@ -818,9 +818,9 @@ void PlayerCamera::UpdateTargetLooking() {
                 }
             } else {
                 PlayerControls* inp = PlayerControls_pInstance;
-                float delta = -(((*(float*)&inp->data.unk20) + inp->data.lookInputVec.y) * fLookingSpeed_Camera * factor);  // src: GUESS (low)
+                float delta = -(((*(float*)&inp->data.pendingLookPitchInput) + inp->data.lookInputVec.y) * fLookingSpeed_Camera * factor);  // src: GUESS (low)
                 actorPtr->AdjustLookPitch(delta);
-                (PlayerControls_pInstance)->data.unk20 = 0;
+                (PlayerControls_pInstance)->data.pendingLookPitchInput = 0;
             }
         }
     }

@@ -2213,8 +2213,8 @@ BSIMusicTrack* BSTDerivedCreator::CreateImpl_BGSMusicSingleTrack() {
         BGSMusicSingleTrack* track = (BGSMusicSingleTrack*)g.p;  // src: GUESS (medium) new BGSMusicSingleTrack instance
         track->Construct();  // src: GUESS (low)
         *(void**)track = BGSMusicSingleTrack_vftable;
-        *(void**)&track->trackID.dir = 0;
-        *(void**)&track->trackID.unk08 = 0;
+        *(void**)&track->trackID.fileCRC = 0;
+        *(void**)&track->trackID.dirCRC = 0;
         *(void**)&track->finaleID.ext = 0;
         BSTArrayHeapAllocator_ctor((char*)&track->cuePoints);  // src: GUESS (low)
         BSTArrayBase_ctor((char*)&track->cuePoints.size);  // src: GUESS (low)
@@ -2230,8 +2230,8 @@ BSIMusicTrack* BSTDerivedCreator::CreateImpl_BGSMusicSingleTrack() {
         track->trackHandle.assumeSuccess = 0;
         track->trackHandle.state = 0;
         track->finaleSoundHandle = -1;
-        track->finaleHandle.unk00 = 0;
-        track->finaleHandle.unk04 = 0;
+        track->unk78.unk00 = 0;
+        track->unk78.unk04 = 0;
         return track;  // src: GUESS (low)
     } else {
         return 0;

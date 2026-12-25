@@ -80,9 +80,9 @@ extern "C" void sub_140437990(FaceGenMorphEntry* morphData /* src: GUESS (low) *
 
     Guard g2;  // src: GUESS (low)
     unsigned int idx = 0;  // src: GUESS (high)
-    unsigned int indexCount = morphData->morphType;  // src: GUESS (medium)
+    unsigned int indexCount = morphData->vertexIndexCount;  // src: GUESS (medium)
     int* indices = indexCount ? (int*)morphData->vertexIndices : nullptr;  // src: GUESS (medium)
-    int offset = morphData->morphIndex;  // src: GUESS (medium)
+    int offset = morphData->sourceVertexOffset;  // src: GUESS (medium)
     if (indexCount) {
         float* src = (float*)morphVerts;  // src: GUESS (medium)
         do {
@@ -96,7 +96,7 @@ extern "C" void sub_140437990(FaceGenMorphEntry* morphData /* src: GUESS (low) *
             vertBuf[vertOff + 1] = dy + vertBuf[vertOff + 1];
             vertBuf[vertOff + 2] = dz + vertBuf[vertOff + 2];
             ++idx;
-        } while (idx < morphData->morphType);
+        } while (idx < morphData->vertexIndexCount);
     }
 
     BSDynamicTriShape_UpdateDynamicPositions(mesh, vertBuf, 0);

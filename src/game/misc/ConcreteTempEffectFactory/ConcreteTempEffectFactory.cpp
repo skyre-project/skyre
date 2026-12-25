@@ -417,8 +417,8 @@ BSTerrainEffect* ConcreteTempEffectFactory::Create_BSTerrainEffect() {
         BSTArrayHeapAllocator_ctor((char*)part);
         BSTArrayBase_ctor((char*)&part->unk10);
         p->model = 0;
-        *(unsigned long long*)&p->modelID.dir = 0;
-        *(unsigned long long*)&p->modelID.unk08 = 0;
+        *(unsigned long long*)&p->modelID.fileCRC = 0;
+        *(unsigned long long*)&p->modelID.dirCRC = 0;
         p->physicsWorld = 0;
         p->collisionFilter = 0;
         p->followNode = 0;

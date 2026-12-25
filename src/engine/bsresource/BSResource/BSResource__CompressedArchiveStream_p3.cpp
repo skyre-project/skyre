@@ -84,6 +84,6 @@ int BSResource__CompressedArchiveStream::AllocateDecompressBuffer(int baseOffset
     ctxBuf->buffer = ((Struct_140ec71d0_ctxBuf*)ctxBuf)->unk20;
     ctxBuf->bufferCapacity = size32;
     ctxBuf->endOffset = bufOffset;
-    *(long long*)&ctxBuf->remainingSize = 0;
+    *(long long*)&ctxBuf->bufferOffset = 0;
     return 0;
 }

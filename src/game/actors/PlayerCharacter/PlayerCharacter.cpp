@@ -2188,7 +2188,7 @@ char* PlayerCharacter::Construct() {
     this->thirdPersonLight = nullptr;
     this->autoAimActor = BSUntypedPointerHandle_16_10_hNull;
     this->lockedTargetHandle = BSUntypedPointerHandle_16_10_hNull;
-    this->unk9D0 = 0;
+    this->targetCycleDirection = 0;
     this->targeted3D = nullptr;
 
     new ((char*)&a1->unk9E8) BSTArr();

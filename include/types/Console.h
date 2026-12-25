@@ -38,7 +38,7 @@ struct Console : public IMenu {
 
     // flat union member was: const Console_vtbl* vtbl;                     // classhdr: vtable access
 
-    void* opcode;                             // 30
+    void* pickRefHandles;                     // 30  // src: GUESS (confidence: high) (CalculateConsolePickRefs rebuilds this array; pick next and previous read handles from it) (old: opcode)
     uint64_t unk38;                           // 38  std::uint64_t
     int32_t pickRefCount;                     // 40  std::int32_t  // src: GUESS (confidence: high) (bound that the selected pick index is checked against)
     unsigned char _pad_44[0x4];
@@ -78,7 +78,7 @@ static_assert(offsetof(Console, menuFlags) == 0x1C, "Console layout");
 static_assert(offsetof(Console, inputContext) == 0x20, "Console layout");
 static_assert(offsetof(Console, pad24) == 0x24, "Console layout");
 static_assert(offsetof(Console, fxDelegate) == 0x28, "Console layout");
-static_assert(offsetof(Console, opcode) == 0x30, "Console layout");
+static_assert(offsetof(Console, pickRefHandles) == 0x30, "Console layout");
 static_assert(offsetof(Console, unk38) == 0x38, "Console layout");
 static_assert(offsetof(Console, pickRefCount) == 0x40, "Console layout");
 static_assert(offsetof(Console, selectedPickIndex) == 0x48, "Console layout");

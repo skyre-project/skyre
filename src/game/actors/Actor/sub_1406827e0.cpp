@@ -207,7 +207,7 @@ extern "C" void sub_1406827e0(Actor* self /* src: GUESS (medium) */, TESForm* of
     Actor_AddFactionMinorCrime((long long)criminal, 1);
 
     TESFaction* crimeFaction = Actor_GetCrimeTrackingFaction(victimActor);  // src: GUESS (medium)
-    crimeRecord->victimActor = crimeFaction;
+    crimeRecord->crimeFaction = crimeFaction;
 
     // Bit 15 marks an active theft stamp; refresh it when the stored time differs
     unsigned flags = victimActor->boolBits;  // src: GUESS (medium)
@@ -265,7 +265,7 @@ extern "C" void sub_1406827e0(Actor* self /* src: GUESS (medium) */, TESForm* of
                         (int)witness->RequestDetectionLevel((Actor*)g_pPlayer, 3) > 0) {
                         if (((witness->boolBits >> 30) & 1) != 0) {
                             crimeFaction = Actor_GetCrimeTrackingFaction(witness);
-                            crimeRecord->victimActor = crimeFaction;
+                            crimeRecord->crimeFaction = crimeFaction;
                             factionSet = 1;
                         } else {
                             witnessFaction = Actor_GetCrimeTrackingFaction(witness);
@@ -279,13 +279,13 @@ extern "C" void sub_1406827e0(Actor* self /* src: GUESS (medium) */, TESForm* of
             } while (i < witnesses.size);
 
             if (witnessFaction && !factionSet) {
-                crimeRecord->victimActor = witnessFaction;
+                crimeRecord->crimeFaction = witnessFaction;
             }
         }
     }
 
     criminal->AddCrimeTrackingFactionCrimeGold((Struct_14068fb70*)crimeRecord);
-    if (crimeRecord->victimActor) {
+    if (crimeRecord->crimeFaction) {
         AIProcess_CallforHelp((char*)victimActor->currentProcess, victimActor, (char*)crimeRecord);
     }
     if (((criminal->boolBits >> 30) & 1) == 0) {

@@ -277,13 +277,13 @@ NiObject* BSPSysSimpleColorModifier::CreateClone(void* kCloning /* name src: FO4
     BSPSysSimpleColorModifier_14157cd10* clone = new BSPSysSimpleColorModifier_14157cd10();  // src: GUESS (high) (returned as result)
     Struct_14157cd10_dst* dst = (Struct_14157cd10_dst*)clone;  // src: GUESS (medium) (base address of clone for raw copies)
     this->CopyMembers((NiPSysModifier*)dst, cloning);
-    *(ColorBlock*)dst->unk30 = *(const ColorBlock*)&this->unk30;  // src: GUESS (confidence: medium) (read off the code: member none)
-    dst->unk60 = *(uint32_t*)&this->color3A;
-    dst->unk64 = *(uint32_t*)&this->fadeInPct;
-    dst->unk68 = *(uint32_t*)&this->fadeOutPct;
-    dst->unk6C = *(uint32_t*)&this->color1EndPct;
-    dst->unk70 = *(uint32_t*)&this->color2StartPct;
-    dst->unk74 = *(uint32_t*)&this->color2EndPct;
+    *(ColorBlock*)dst->unk30 = *(const ColorBlock*)&this->color1R;  // src: GUESS (confidence: medium) (read off the code: member none)
+    dst->unk60 = *(uint32_t*)&this->fadeInPct;
+    dst->unk64 = *(uint32_t*)&this->fadeOutPct;
+    dst->unk68 = *(uint32_t*)&this->color1EndPct;
+    dst->unk6C = *(uint32_t*)&this->color2StartPct;
+    dst->unk70 = *(uint32_t*)&this->color2EndPct;
+    dst->unk74 = *(uint32_t*)&this->color3StartPct;
     return (NiObject*)(clone);
 }
 
@@ -295,30 +295,30 @@ void BSPSysSimpleColorModifier::LoadBinary(NiStream* kStream /* name src: FO4_PD
     this->NiPSysModifier::LoadBinary(kStream);
     NiBinaryStream* ioStr = kStream->iStr;  // src: GUESS (medium)
     int xferSize = 4;  // src: GUESS (medium)
-    int written = ((XferFn)ioStr->_readFn)(ioStr, &this->color3A, 4, &xferSize, 1);  // src: GUESS (medium)
+    int written = ((XferFn)ioStr->_readFn)(ioStr, &this->fadeInPct, 4, &xferSize, 1);  // src: GUESS (medium)
     xferSize = 4;
     *(int*)&ioStr->_absoluteCurrentPos += written;
     NiBinaryStream* ioStr2 = kStream->iStr;  // src: GUESS (medium)
-    int written2 = ((XferFn)ioStr2->_readFn)(ioStr2, &this->fadeInPct, 4, &xferSize, 1);  // src: GUESS (medium)
+    int written2 = ((XferFn)ioStr2->_readFn)(ioStr2, &this->fadeOutPct, 4, &xferSize, 1);  // src: GUESS (medium)
     xferSize = 4;
     *(int*)&ioStr2->_absoluteCurrentPos += written2;
     NiBinaryStream* ioStr3 = kStream->iStr;  // src: GUESS (medium)
-    int written3 = ((XferFn)ioStr3->_readFn)(ioStr3, &this->fadeOutPct, 4, &xferSize, 1);  // src: GUESS (medium)
+    int written3 = ((XferFn)ioStr3->_readFn)(ioStr3, &this->color1EndPct, 4, &xferSize, 1);  // src: GUESS (medium)
     xferSize = 4;
     *(int*)&ioStr3->_absoluteCurrentPos += written3;
     NiBinaryStream* ioStr4 = kStream->iStr;  // src: GUESS (medium)
-    int written4 = ((XferFn)ioStr4->_readFn)(ioStr4, &this->color1EndPct, 4, &xferSize, 1);  // src: GUESS (medium)
+    int written4 = ((XferFn)ioStr4->_readFn)(ioStr4, &this->color2StartPct, 4, &xferSize, 1);  // src: GUESS (medium)
     xferSize = 4;
     *(int*)&ioStr4->_absoluteCurrentPos += written4;
     NiBinaryStream* ioStr5 = kStream->iStr;  // src: GUESS (medium)
-    int written5 = ((XferFn)ioStr5->_readFn)(ioStr5, &this->color2StartPct, 4, &xferSize, 1);  // src: GUESS (medium)
+    int written5 = ((XferFn)ioStr5->_readFn)(ioStr5, &this->color2EndPct, 4, &xferSize, 1);  // src: GUESS (medium)
     xferSize = 4;
     *(int*)&ioStr5->_absoluteCurrentPos += written5;
     NiBinaryStream* ioStr6 = kStream->iStr;  // src: GUESS (medium)
-    *(int*)&ioStr6->_absoluteCurrentPos += ((XferFn)ioStr6->_readFn)(ioStr6, &this->color2EndPct, 4, &xferSize, 1);
-    NiColorA_LoadBinary_f31c0(&this->unk30, kStream);
-    NiColorA_LoadBinary_f31c0(&this->color1A, kStream);
-    return (void)(NiColorA_LoadBinary_f31c0(&this->color2A, kStream));
+    *(int*)&ioStr6->_absoluteCurrentPos += ((XferFn)ioStr6->_readFn)(ioStr6, &this->color3StartPct, 4, &xferSize, 1);
+    NiColorA_LoadBinary_f31c0(&this->color1R, kStream);
+    NiColorA_LoadBinary_f31c0(&this->color2R, kStream);
+    return (void)(NiColorA_LoadBinary_f31c0(&this->color3R, kStream));
 }
 
 // sub_14157d040  name: BSPSysSimpleColorModifier::SaveBinary  // src: FO4_PDB (BSPSysSimpleColorModifier::SaveBinary, Diaphora partial match (Local affinity, ratio 0.703), agrees with candidate rank 1)
@@ -333,11 +333,6 @@ void BSPSysSimpleColorModifier::SaveBinary(NiStream* kStream /* name src: FO4_PD
     // each field is written through the stream's oStr vfunc at +0x18; the byte count goes into the stream's counter at +8
     oStream = kStream->oStr;
     len = 4;
-    written = (((int (*)(char*, char*, unsigned int, int*, int))oStream->_writeFn))((char*)oStream, (char*)&this->color3A, 4, &len, 1);
-    len = 4;
-    *(int*)&oStream->_absoluteCurrentPos += written;
-
-    oStream = kStream->oStr;
     written = (((int (*)(char*, char*, unsigned int, int*, int))oStream->_writeFn))((char*)oStream, (char*)&this->fadeInPct, 4, &len, 1);
     len = 4;
     *(int*)&oStream->_absoluteCurrentPos += written;
@@ -359,12 +354,17 @@ void BSPSysSimpleColorModifier::SaveBinary(NiStream* kStream /* name src: FO4_PD
 
     oStream = kStream->oStr;
     written = (((int (*)(char*, char*, unsigned int, int*, int))oStream->_writeFn))((char*)oStream, (char*)&this->color2EndPct, 4, &len, 1);
+    len = 4;
     *(int*)&oStream->_absoluteCurrentPos += written;
 
-    // three sub-objects serialized in turn (unk30, unk40, unk50 blocks)
-    NiColorA_SaveBinary_f32b0(&this->unk30, kStream);
-    NiColorA_SaveBinary_f32b0(&this->color1A, kStream);
-    NiColorA_SaveBinary_f32b0(&this->color2A, kStream);
+    oStream = kStream->oStr;
+    written = (((int (*)(char*, char*, unsigned int, int*, int))oStream->_writeFn))((char*)oStream, (char*)&this->color3StartPct, 4, &len, 1);
+    *(int*)&oStream->_absoluteCurrentPos += written;
+
+    // three sub-objects serialized in turn (the color1, color2 and color3 blocks)
+    NiColorA_SaveBinary_f32b0(&this->color1R, kStream);
+    NiColorA_SaveBinary_f32b0(&this->color2R, kStream);
+    NiColorA_SaveBinary_f32b0(&this->color3R, kStream);
 }
 
 // sub_14157d1b0  name: BSPSysSimpleColorModifier::IsEqual  // src: FO4_PDB (BSPSysSimpleColorModifier::IsEqual, vttail_end sim 0.98)
@@ -374,15 +374,15 @@ bool BSPSysSimpleColorModifier::IsEqual(NiObject* pkObject /* name src: FO4_PDB 
     float* other = (float*)pkObject;
     // base check first (NiPSysModifier::IsEqual), then the scalar fields
     if (!this->NiPSysModifier::IsEqual((NiObject*)other)) return false;
-    if (this->color3A != other[0x18]) return false;
-    if (this->fadeInPct != other[0x19]) return false;
-    if (this->fadeOutPct != other[0x1A]) return false;
-    if (this->color1EndPct != other[0x1B]) return false;
-    if (this->color2StartPct != other[0x1C]) return false;
-    if (this->color2EndPct != other[0x1D]) return false;
-    if (!NiColorA_IsEqual(other + 0xC, &this->unk30)) return false;
-    if (!NiColorA_IsEqual(other + 0x10, &this->color1A)) return false;
-    if (!NiColorA_IsEqual(other + 0x14, &this->color2A)) return false;
+    if (this->fadeInPct != other[0x18]) return false;
+    if (this->fadeOutPct != other[0x19]) return false;
+    if (this->color1EndPct != other[0x1A]) return false;
+    if (this->color2StartPct != other[0x1B]) return false;
+    if (this->color2EndPct != other[0x1C]) return false;
+    if (this->color3StartPct != other[0x1D]) return false;
+    if (!NiColorA_IsEqual(other + 0xC, &this->color1R)) return false;
+    if (!NiColorA_IsEqual(other + 0x10, &this->color2R)) return false;
+    if (!NiColorA_IsEqual(other + 0x14, &this->color3R)) return false;
     return true;
 }
 
@@ -400,15 +400,15 @@ BSPSysSimpleColorModifier* BSPSysSimpleColorModifier::Construct_14157d340(const 
         this->Construct_140fa12f0(nameHandle, 0xBB8);
     }
     (*(const BSPSysSimpleColorModifier_vtbl**)(this)) = (const BSPSysSimpleColorModifier_vtbl*)BSPSysSimpleColorModifier_vftable;
-    *(__m128i*)&this->unk30 = *colorA;
-    *(__m128i*)&this->color1A = *colorB;  // src: GUESS (confidence: medium) (read off the code: member none)
-    *(__m128i*)&this->color2A = *colorC;
-    this->color3A = value60;
-    this->fadeInPct = value64;
-    this->fadeOutPct = value68;
-    this->color1EndPct = value6C;
-    this->color2StartPct = value70;
-    this->color2EndPct = value74;
+    *(__m128i*)&this->color1R = *colorA;
+    *(__m128i*)&this->color2R = *colorB;  // src: GUESS (confidence: medium) (read off the code: member none)
+    *(__m128i*)&this->color3R = *colorC;
+    this->fadeInPct = value60;
+    this->fadeOutPct = value64;
+    this->color1EndPct = value68;
+    this->color2StartPct = value6C;
+    this->color2EndPct = value70;
+    this->color3StartPct = value74;
     this->setupSystem = 0;
     return this;
 }
@@ -443,12 +443,12 @@ BSPSysSimpleColorModifier* BSPSysSimpleColorModifier::Construct_14157d740() {
     SKD_FN(14157d740);
     this->Construct_140fa12b0();
     (*(void**)this) = BSPSysSimpleColorModifier_vftable;
-    *(uint64_t*)&this->unk30 = 0;
-    *(uint64_t*)&this->color1G = 0;  // src: GUESS (confidence: medium) (read off the code: member BSPSysSimpleColorModifier)
-    *(uint64_t*)&this->color1A = 0;
-    *(uint64_t*)&this->color2G = 0;
-    *(uint64_t*)&this->color2A = 0;
-    *(uint64_t*)&this->color3G = 0;
+    *(uint64_t*)&this->color1R = 0;
+    *(uint64_t*)&this->color1B = 0;  // src: GUESS (confidence: medium) (read off the code: member BSPSysSimpleColorModifier)
+    *(uint64_t*)&this->color2R = 0;
+    *(uint64_t*)&this->color2B = 0;
+    *(uint64_t*)&this->color3R = 0;
+    *(uint64_t*)&this->color3B = 0;
     this->setupSystem = 0;
     return this;
 }
@@ -468,16 +468,16 @@ void** BSPSysSimpleColorModifier::DeletingDtor(char flags /* src: GUESS (medium)
 unsigned int BSPSysSimpleColorModifier::CopyMembers_14157ce40(BSPSysSimpleColorModifier* dst /* src: GUESS (high) */, NiCloningProcess* cloning /* src: GUESS (medium) */) {
     SKD_FN(14157ce40);
     this->CopyMembers(dst, cloning);
-    _mm_storeu_ps(&dst->unk30, _mm_loadu_ps(&this->unk30));
-    _mm_storeu_ps(&dst->color1A, _mm_loadu_ps(&this->color1A));
-    _mm_storeu_ps(&dst->color2A, _mm_loadu_ps(&this->color2A));
-    dst->color3A = this->color3A;
+    _mm_storeu_ps(&dst->color1R, _mm_loadu_ps(&this->color1R));
+    _mm_storeu_ps(&dst->color2R, _mm_loadu_ps(&this->color2R));
+    _mm_storeu_ps(&dst->color3R, _mm_loadu_ps(&this->color3R));
     dst->fadeInPct = this->fadeInPct;
     dst->fadeOutPct = this->fadeOutPct;
     dst->color1EndPct = this->color1EndPct;
     dst->color2StartPct = this->color2StartPct;
-    unsigned int lastWord = *(unsigned int*)&this->color2EndPct;  // this: GUESS (medium)
-    *(unsigned int*)&dst->color2EndPct = lastWord;
+    dst->color2EndPct = this->color2EndPct;
+    unsigned int lastWord = *(unsigned int*)&this->color3StartPct;  // this: GUESS (medium)
+    *(unsigned int*)&dst->color3StartPct = lastWord;
     return lastWord;  // this: GUESS (low)
 }
 
@@ -578,12 +578,12 @@ BSPSysSimpleColorModifier* BSPSysSimpleColorModifier::Create() {
     if (modifier) {
         modifier->Construct_140fa12b0();
         (*(void**)modifier) = BSPSysSimpleColorModifier_vftable;
-        *(uint64_t*)&modifier->unk30 = 0;
-        *(uint64_t*)&modifier->color1G = 0;  // src: GUESS (confidence: medium) (read off the code: member BSPSysSimpleColorModifier)
-        *(uint64_t*)&modifier->color1A = 0;
-        *(uint64_t*)&modifier->color2G = 0;
-        *(uint64_t*)&modifier->color2A = 0;
-        *(uint64_t*)&modifier->color3G = 0;
+        *(uint64_t*)&modifier->color1R = 0;
+        *(uint64_t*)&modifier->color1B = 0;  // src: GUESS (confidence: medium) (read off the code: member BSPSysSimpleColorModifier)
+        *(uint64_t*)&modifier->color2R = 0;
+        *(uint64_t*)&modifier->color2B = 0;
+        *(uint64_t*)&modifier->color3R = 0;
+        *(uint64_t*)&modifier->color3B = 0;
         modifier->setupSystem = 0;
     }
     return modifier;

@@ -1800,7 +1800,7 @@ bool CombatInventory::IsItemEquipped(CombatInventoryItem* key_arg /* src: GUESS 
     SKD_FN(140824770);
     CombatCandidateContext* self /* src: GUESS (high) */ = (CombatCandidateContext*)this;
     CombatInventoryItem* key = key_arg;  // src: GUESS (medium) search key, compared against entry qword [retyped key -> CombatInventoryItem: GUESS (confidence: low), read off the code]
-    unsigned int count = self->handle;  // src: GUESS (high) element count at +0x188
+    unsigned int count = self->equippedItemCount;  // src: GUESS (high) element count at +0x188
     unsigned int i = 0;  // src: GUESS (high) loop index
     unsigned int found = 0xFFFFFFFF;  // src: GUESS (high) matched index, sentinel -1
     if (count) {
@@ -1826,7 +1826,7 @@ float CombatInventory::CalculateDesiredEquipmentScore(CombatInventoryItem* comba
     if (0.0f < combatItem->itemScore && CombatInventory_CheckMinimumRange(controller, combatItem)) {
         score = combatItem->itemScore;
         // gate at +0x188: skip the extra check when it is zero
-        if (!controller->handle || CombatInventory_IsItemEquipped(controller, combatItem))
+        if (!controller->equippedItemCount || CombatInventory_IsItemEquipped(controller, combatItem))
             bonus = fCombatInventoryEquippedScoreBonus;
         score = score + bonus;
     }
@@ -3758,12 +3758,12 @@ bool CombatInventory::CheckMinimumRange(CombatInventoryItem* item /* src: GUESS 
         int typeBit = ((int (*)(void*))(*(CombatInventoryItem_vtbl**)(item))->GetType)(item);  // src: GUESS (medium) -- bit index from item type
         if ((1 << typeBit) & self->unk190) return false;
     }
-    float minRange = self->score;  // src: GUESS (medium)
+    float minRange = self->attackerTargetExtents;  // src: GUESS (medium)
     float optimalEnd = item->GetOptimalRange() + minRange;  // src: GUESS (medium)
     if (optimalEnd <= minRange) return true;
     if (optimalEnd > self->unk1C0) return true;
     float rangeEnd = self->unk1AC;  // src: GUESS (low)
-    float maxEnd = item->GetMaxRange() + self->score;  // src: GUESS (low)
+    float maxEnd = item->GetMaxRange() + self->attackerTargetExtents;  // src: GUESS (low)
     rangeEnd = rangeEnd < maxEnd ? rangeEnd : maxEnd;
     return rangeEnd >= self->unk1C0;
 }

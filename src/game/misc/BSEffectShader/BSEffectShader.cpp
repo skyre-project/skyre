@@ -620,7 +620,7 @@ int64_t BSEffectShader::SetupGeometry(char* a2__p) {
         this->SetupGeometryMembrane((uint64_t)v2, v159, v160, v161, (uint64_t)v137->alphaProperty, (uint64_t)vsCB, (uint64_t)psCB, v23);
     } else {
         float v24 = 1.0f;
-        if ((v11 & 0x10000) != 0 && v5->flags != 0) {
+        if ((v11 & 0x10000) != 0 && v5->numLights != 0) {
             float* psBuf = (float*)psCB->unk08;
             size_t dIdx = v4->unk4B;
             Struct_141549550* dLight = (Struct_141549550*)((Struct_141557090_unk38*)(*(char**)v5->lights))->unk48;
@@ -639,7 +639,7 @@ int64_t BSEffectShader::SetupGeometry(char* a2__p) {
             size_t radOff = v4->unk47;
             float* pRad = pBase + radOff;
 
-            uint8_t rawCount = v5->flags;
+            uint8_t rawCount = v5->numLights;
             uint32_t clamped = (rawCount <= 5u) ? rawCount : 5u;
             uint32_t idx = 0;
             uint32_t numPt = clamped - 1;

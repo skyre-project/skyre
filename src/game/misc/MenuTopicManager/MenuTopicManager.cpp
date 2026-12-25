@@ -1174,7 +1174,7 @@ long long MenuTopicManager::sub_1405efdf0(char flag /* src: GUESS (low) */, long
                 DialogueSoundQueueNode* nextNode = nextSlot->nextNode;  // src: GUESS (medium)
                 child->topicRecord = nextNode;
                 if (nextNode) {
-                    if (nextNode->next && (!parent || (long long)parent->topic == (long long)child->unk50))
+                    if (nextNode->unk00 && (!parent || (long long)parent->topic == (long long)child->unk50))
                         return sub_1402e0620();
                 }
             }

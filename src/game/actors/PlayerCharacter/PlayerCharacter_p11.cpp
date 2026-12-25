@@ -21,7 +21,7 @@ extern "C" bool TutorialMenu_ShowTutorialOrQueue(int, float, float, int);  // 14
 // call sub_14076ae90(kind, amount, tuning-float, 0xfd/0xfe/0xff) and store its result into that bit.
 void PlayerCharacter::HandleAttributeDamaged(int kind /* src: GUESS (high) */, float amount /* src: GUESS (high) */) {
     SKD_FN(14075c140);
-    if (!Bit_(((BGSSaveLoadGame*)pSaveLoadGame)->globalFlags, 1) && Bit_(*(unsigned*)&((ControlMap*)ControlMap_pInstance)->textEntryCount, 8)) {
+    if (!Bit_(((BGSSaveLoadGame*)pSaveLoadGame)->globalFlags, 1) && Bit_(*(unsigned*)&((ControlMap*)ControlMap_pInstance)->enabledControls, 8)) {
         switch (kind) {
         case 0x18:
             if (((unsigned char)this->playerFlags.goToJailQueued & 8) == 0) {

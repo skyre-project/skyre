@@ -208,7 +208,7 @@ unsigned long long* GHeapAllocLite::InitSegment(GHeapTreeSeg* node /* src: GUESS
     unsigned long long* headSlot = &this->AddrTree;  // src: GUESS (medium)
     newNode->addrRightChild = 0;
     newNode->addrLeftChild = 0;
-    newNode->key = 0;
+    newNode->addrParent = 0;
     unsigned long long* current = (unsigned long long*)this->AddrTree;  // src: GUESS (medium)
     if (current) {
         unsigned long long probe = (unsigned long long)newNode;  // src: GUESS (low)
@@ -226,11 +226,11 @@ unsigned long long* GHeapAllocLite::InitSegment(GHeapTreeSeg* node /* src: GUESS
                     goto done;
             }
             slot->addrLeftChild = (unsigned long long)newNode;
-            newNode->key = (unsigned long long)current;
+            newNode->addrParent = (unsigned long long)current;
         }
     } else {
         *headSlot = (unsigned long long)newNode;
-        newNode->key = (unsigned long long)headSlot;
+        newNode->addrParent = (unsigned long long)headSlot;
     }
 done:
     this->FreeBlocks += keyBits;  // running total kept in this[5]
@@ -623,7 +623,7 @@ void GHeapAllocLite::splitNode(Struct_1411b1340* node /* src: GUESS (medium) */,
         tail->addrRightChild = 0;
         rootSlot2 = (char**)&self->unk20;
         tail->addrLeftChild = 0;
-        *(void**)&tail->key = 0;
+        *(void**)&tail->addrParent = 0;
         cur2 = (char*)self->unk20;
         if (cur2) {
             key2 = (uintptr_t)tail;
@@ -640,11 +640,11 @@ void GHeapAllocLite::splitNode(Struct_1411b1340* node /* src: GUESS (medium) */,
                         goto LABEL_18;
                 }
                 link2->unk30 = tail;
-                *(void**)&tail->key = cur2;
+                *(void**)&tail->addrParent = cur2;
             }
         } else {
             *rootSlot2 = (char*)tail;
-            *(void**)&tail->key = rootSlot2;
+            *(void**)&tail->addrParent = rootSlot2;
         }
     LABEL_18:
         self->unk28 += tailUnits;

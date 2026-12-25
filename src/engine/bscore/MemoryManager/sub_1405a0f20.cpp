@@ -32,10 +32,10 @@ extern "C" volatile int DAT_14369ac98;  // one-time init state; 2 = initialised
 
 // Calls MemoryManager::Deallocate (known name, see note above).
 extern "C" void* sub_1405a0f20(JPEGDecoder* owner /* src: GUESS (low) */) {
-    Struct_1405a0f20_hdr* hdr = (Struct_1405a0f20_hdr*)owner->vtable;  // src: GUESS (low)
+    Struct_1405a0f20_hdr* hdr = (Struct_1405a0f20_hdr*)owner->context;  // src: GUESS (low)
     int i = 0;  // src: GUESS (high)
     if (hdr->unk08 > 0) {
-        void** slot = (void**)&owner->scanBuffer;  // src: GUESS (medium)
+        void** slot = (void**)&owner->component0RawData;  // src: GUESS (medium)
         do {
             Opaque_1405a0f20_entry0* entry0 = (Opaque_1405a0f20_entry0*)*slot;  // src: GUESS (medium)
             if (entry0) {
@@ -61,7 +61,7 @@ extern "C" void* sub_1405a0f20(JPEGDecoder* owner /* src: GUESS (low) */) {
                 MemoryManager_Instance_cbuffer.Deallocate(entry2, false);
                 slot[2] = 0;
             }
-            hdr = (Struct_1405a0f20_hdr*)owner->vtable;
+            hdr = (Struct_1405a0f20_hdr*)owner->context;
             ++i;
             slot += 0xC;
         } while (i < hdr->unk08);

@@ -18,9 +18,9 @@ struct ActorCrimeRecord {
     unsigned char _pad_10[0x8];
     void* unk18;                              // 18
     unsigned char _pad_20[0x2C];
-    uint8_t isWitnessed;                      // 4C  std::uint8_t  // src: GUESS (confidence: medium) +0x4C (old: unk4C)
+    uint8_t isWitnessed;                      // 4C  std::uint8_t  // src: GUESS (confidence: medium) +0x4C
     unsigned char _pad_4D[0x13];
-    void* victimActor;                        // 60  // src: GUESS (confidence: medium) +0x60 (old: unk60)
+    void* crimeFaction;                       // 60  // src: GUESS (confidence: high) (assigned from GetCrimeTrackingFaction and saved as a form) (old: victimActor)
 };
 
 static_assert(sizeof(ActorCrimeRecord) == 0x68, "ActorCrimeRecord layout");
@@ -29,4 +29,4 @@ static_assert(offsetof(ActorCrimeRecord, victimHandle) == 0x08, "ActorCrimeRecor
 static_assert(offsetof(ActorCrimeRecord, criminalHandle) == 0x0C, "ActorCrimeRecord layout");
 static_assert(offsetof(ActorCrimeRecord, unk18) == 0x18, "ActorCrimeRecord layout");
 static_assert(offsetof(ActorCrimeRecord, isWitnessed) == 0x4C, "ActorCrimeRecord layout");
-static_assert(offsetof(ActorCrimeRecord, victimActor) == 0x60, "ActorCrimeRecord layout");
+static_assert(offsetof(ActorCrimeRecord, crimeFaction) == 0x60, "ActorCrimeRecord layout");

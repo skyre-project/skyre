@@ -1805,7 +1805,7 @@ void PlayerCharacter::Revert(BGSLoadFormBuffer* buf__p /* src: GUESS (medium) */
 
     *(uint8_t*)&this->playerFlags.dragonRideTargetLocked &= 0xfb;
     this->lockedTargetHandle = BSUntypedPointerHandle_16_10_hNull;
-    this->unk9D0 = 0;
+    this->targetCycleDirection = 0;
 
     return (void)(sub_140763f20(buf));
 }

@@ -305,7 +305,7 @@ run:
     if (!sub_140285a30(g_pPlayer))
         Actor_AdjustLookPitch(g_pPlayer, x);
     Actor_ModHeading(g_pPlayer, y);
-    data->unk26 = 1;
+    data->hasUserInput = 1;
     this->activeSixaxisID = ev->mouseInputX;
     sub_1407b1790((char*)&this->sixaxisEvent, (char*)ev);
     ++*(int*)&this->sixaxisSampleCount;

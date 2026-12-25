@@ -449,7 +449,7 @@ bool CombatInventory::CanEquip(int bitIndex /* src: GUESS (medium) */, CombatInv
     bool found = sub_1406cbd70(list);  // src: GUESS (medium) result of container check
     if (found) {
         unsigned bitMask = filter ? filter->itemSlot.unk08 : (1u << bitIndex);  // src: GUESS (medium) flag mask to test
-        if (holder->handle) {
+        if (holder->equippedItemCount) {
             do {
                 char* entries = (char*)holder->equippedItems;  // src: GUESS (medium) entry array base
                 CombatInventoryItem* entry = (CombatInventoryItem*)((Struct_140824480_entries_el*)entries)[index].unk00;  // src: GUESS (medium) current entry
@@ -466,7 +466,7 @@ bool CombatInventory::CanEquip(int bitIndex /* src: GUESS (medium) */, CombatInv
                     }
                 }
                 ++index;
-            } while (index < (unsigned int)(int)holder->handle);
+            } while (index < (unsigned int)(int)holder->equippedItemCount);
         }
     }
     return found;  // src: GUESS (low)
@@ -484,16 +484,16 @@ float CombatInventory::CalculateCurrentEquipmentScore(CombatInventoryItem* targe
     if (target->itemScore > 0.0f && CombatInventory_CheckMinimumRange(self, target)) {
         weight = target->itemScore;
         // gate passes when self has no handle-group flag, or the target is in the combat group (CombatGroup::ContainsHandle)
-        gated = (int)self->handle == 0 || CombatInventory_IsItemEquipped(self, target);
+        gated = (int)self->equippedItemCount == 0 || CombatInventory_IsItemEquipped(self, target);
         float baseValue = target->GetEquipRange();  // src: GUESS (low)
-        float total = baseValue + self->score;  // src: GUESS (low)
+        float total = baseValue + self->attackerTargetExtents;  // src: GUESS (low)
         float offset = gated ? *(float*)fCombatInventoryMaxRangeEquippedBonus : 0.0f;  // src: GUESS (low)
-        float limit = self->maxRange;  // src: GUESS (low)
+        float limit = self->effectiveDistanceMin;  // src: GUESS (low)
         if (limit <= offset + total) {
             float rangeVal = target->GetMinRange();  // src: GUESS (low)
             if (rangeVal > 0.0f) {
                 float adj = gated ? 0.0f : *(float*)fCombatInventoryMinRangeUnequippedBonus;  // src: GUESS (low)
-                if ((adj + self->score) + rangeVal > self->minRange)
+                if ((adj + self->attackerTargetExtents) + rangeVal > self->effectiveDistanceMax)
                     weight = weight * *(float*)fCombatInventoryMinRangeScoreMult;
             }
         } else {

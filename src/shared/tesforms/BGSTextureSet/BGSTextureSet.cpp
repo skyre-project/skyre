@@ -43,17 +43,17 @@ BGSTextureSet* BGSTextureSet::Construct() {
     char* textures = (char*)this->textures;  // src: GUESS (high) TESTexture array at 0x40
     EHVectorConstructorIterator(textures, 0x10, 8, (void*)TESTexture_ctor, (void*)TESTexture_dtor_f2a20);
     // zero the textureFileIDs block (0xCC..0x12C)
-    *(long long*)&this->textureFileIDs[0].dir = 0;  // src: GUESS (confidence: medium) (read off the code: member BGSTextureSet)
-    *(long long*)&this->textureFileIDs[0].unk08[0] = 0;
+    *(long long*)&this->textureFileIDs[0].fileCRC = 0;  // src: GUESS (confidence: medium) (read off the code: member BGSTextureSet)
+    *(long long*)&this->textureFileIDs[0].dirCRC[0] = 0;
     *(long long*)&this->textureFileIDs[1].ext = 0;
-    *(long long*)&this->textureFileIDs[2].dir = 0;
-    *(long long*)&this->textureFileIDs[2].unk08[0] = 0;
+    *(long long*)&this->textureFileIDs[2].fileCRC = 0;
+    *(long long*)&this->textureFileIDs[2].dirCRC[0] = 0;
     *(long long*)&this->textureFileIDs[3].ext = 0;
-    *(long long*)&this->textureFileIDs[4].dir = 0;
-    *(long long*)&this->textureFileIDs[4].unk08[0] = 0;
+    *(long long*)&this->textureFileIDs[4].fileCRC = 0;
+    *(long long*)&this->textureFileIDs[4].dirCRC[0] = 0;
     *(long long*)&this->textureFileIDs[5].ext = 0;
-    *(long long*)&this->textureFileIDs[6].dir = 0;
-    *(long long*)&this->textureFileIDs[6].unk08[0] = 0;
+    *(long long*)&this->textureFileIDs[6].fileCRC = 0;
+    *(long long*)&this->textureFileIDs[6].dirCRC[0] = 0;
     *(long long*)&this->textureFileIDs[7].ext = 0;
     char* slot = textures;  // src: GUESS (medium) iterator over the 8 slots
     s64 remaining = 8;  // src: GUESS (high) loop count of 8 slots

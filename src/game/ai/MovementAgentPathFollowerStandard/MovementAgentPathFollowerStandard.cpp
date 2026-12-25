@@ -1709,7 +1709,7 @@ char MovementAgentPathFollowerStandard::CalculateMaximumSpeedToFollowPath(float 
     if ((unsigned)(state - 1) > 7 && state != 0xd)
         return 0;
     MovementPathRecord* pathData = outer->path;  // src: GUESS (low) path pointer
-    if (!pathData || (int)pathData->goalIndex == 0)
+    if (!pathData || (int)pathData->pathNodeCount == 0)
         return 0;
     IMovementState* subobject = *(IMovementState**)&((Struct_1411cea10_raw*)raw)[-1].unk00;  // src: GUESS (medium) subobject lives before this class's base area
     float timeEstimate = subobject->DoGetMovementSpeed();  // src: GUESS (low) float returned in xmm0
@@ -1867,7 +1867,7 @@ char MovementAgentPathFollowerStandard::IterateOverNextNodes(char* callback /* s
     if ((unsigned)(mode - 1) > 7 && mode != 0xD)
         return 0;
     MovementPathRecord* table = outer->path;  // src: GUESS (medium)
-    if (!table || (int)table->goalIndex == 0)
+    if (!table || (int)table->pathNodeCount == 0)
         return 0;
     float orig = outer->lastParameter;  // src: GUESS (low)
     int truncated = orig;  // src: GUESS (medium)

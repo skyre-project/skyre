@@ -24,8 +24,8 @@ struct TaskPoolQueueState {
     uint32_t unk1BC;                          // 1BC  std::uint32_t
     void* unk1C0;                             // 1C0
     unsigned char _pad_1C8[0x8];
-    void* pendingHead;                        // 1D0  // src: GUESS (confidence: medium) +0x1D0 (old: unk1D0)
-    void* pendingTail;                        // 1D8  // src: GUESS (confidence: medium) +0x1D8 (old: unk1D8)
+    void* mapEntries;                         // 1D0  // src: GUESS (confidence: high) (bucket array of the hash map: indexed by hash & (capacity - 1), walked to the sentinel) (old: pendingHead)
+    void* pendingTasks;                       // 1D8  // src: GUESS (confidence: high) (data pointer of the task array: tasks are stored at [new index] and searched by index) (old: pendingTail)
     uint32_t unk1E0;                          // 1E0  std::uint32_t
     unsigned char _pad_1E4[0x4];
     uint32_t pendingTaskCount;                // 1E8  std::uint32_t  // src: GUESS (confidence: high) (size of the task array that PushTask and QueueTasks append to)
@@ -43,8 +43,8 @@ static_assert(offsetof(TaskPoolQueueState, unk1B4) == 0x1B4, "TaskPoolQueueState
 static_assert(offsetof(TaskPoolQueueState, unk1B8) == 0x1B8, "TaskPoolQueueState layout");
 static_assert(offsetof(TaskPoolQueueState, unk1BC) == 0x1BC, "TaskPoolQueueState layout");
 static_assert(offsetof(TaskPoolQueueState, unk1C0) == 0x1C0, "TaskPoolQueueState layout");
-static_assert(offsetof(TaskPoolQueueState, pendingHead) == 0x1D0, "TaskPoolQueueState layout");
-static_assert(offsetof(TaskPoolQueueState, pendingTail) == 0x1D8, "TaskPoolQueueState layout");
+static_assert(offsetof(TaskPoolQueueState, mapEntries) == 0x1D0, "TaskPoolQueueState layout");
+static_assert(offsetof(TaskPoolQueueState, pendingTasks) == 0x1D8, "TaskPoolQueueState layout");
 static_assert(offsetof(TaskPoolQueueState, unk1E0) == 0x1E0, "TaskPoolQueueState layout");
 static_assert(offsetof(TaskPoolQueueState, pendingTaskCount) == 0x1E8, "TaskPoolQueueState layout");
 static_assert(offsetof(TaskPoolQueueState, pendingLock) == 0x208, "TaskPoolQueueState layout");

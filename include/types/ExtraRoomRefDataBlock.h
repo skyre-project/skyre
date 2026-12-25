@@ -16,9 +16,9 @@
 struct ExtraRoomRefDataBlock {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
 
-    uint32_t count;                           // 00  std::uint32_t  // src: GUESS (confidence: medium) +0x0 (old: unk00)
+    uint32_t item;                            // 00  std::uint32_t  // src: GUESS (confidence: high) (Zeroed after the list nodes are freed; same slot of each 0x10-byte node, a list head) (old: count)
     unsigned char _pad_4[0x4];
-    void* data;                               // 08  // src: GUESS (confidence: medium) +0x8 (old: unk08)
+    void* next;                               // 08  // src: GUESS (confidence: high) (ClearNodes follows it from node to node, detaching and freeing each one) (old: data)
     uint32_t linkedRooms;                     // 10  std::uint32_t  // src: SHAPE (gap member: 2 accesses in 2 functions, width from our code; no class evidence)  // src: GUESS (confidence: high) (head of the handle list that GetRoomIsLinked searches)
     unsigned char _pad_14[0x4];
     uint64_t unk18;                           // 18  std::uint64_t  // src: SHAPE (gap member: 1 accesses in 1 functions, width from our code; no class evidence)
@@ -32,8 +32,8 @@ struct ExtraRoomRefDataBlock {
 };
 
 static_assert(sizeof(ExtraRoomRefDataBlock) == 0x38, "ExtraRoomRefDataBlock layout");
-static_assert(offsetof(ExtraRoomRefDataBlock, count) == 0x00, "ExtraRoomRefDataBlock layout");
-static_assert(offsetof(ExtraRoomRefDataBlock, data) == 0x08, "ExtraRoomRefDataBlock layout");
+static_assert(offsetof(ExtraRoomRefDataBlock, item) == 0x00, "ExtraRoomRefDataBlock layout");
+static_assert(offsetof(ExtraRoomRefDataBlock, next) == 0x08, "ExtraRoomRefDataBlock layout");
 static_assert(offsetof(ExtraRoomRefDataBlock, linkedRooms) == 0x10, "ExtraRoomRefDataBlock layout");
 static_assert(offsetof(ExtraRoomRefDataBlock, unk18) == 0x18, "ExtraRoomRefDataBlock layout");
 static_assert(offsetof(ExtraRoomRefDataBlock, isMasterRoom) == 0x20, "ExtraRoomRefDataBlock layout");

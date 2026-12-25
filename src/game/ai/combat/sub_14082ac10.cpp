@@ -110,7 +110,7 @@ extern "C" void sub_14082ac10(Struct_14082ac10_list* list /* src: GUESS (medium)
         if (item->itemScore > 0.0f && CombatInventory_CheckMinimumRange(ctx, item)) {
             float score = item->itemScore;
             float bonus;
-            if (ctx->handle == 0 || CombatInventory_IsItemEquipped(ctx, item))
+            if (ctx->equippedItemCount == 0 || CombatInventory_IsItemEquipped(ctx, item))
                 bonus = fCombatInventoryEquippedScoreBonus;
             else
                 bonus = 0.0f;

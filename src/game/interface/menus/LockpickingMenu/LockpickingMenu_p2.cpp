@@ -684,7 +684,7 @@ void LockpickingMenu::CleanupMenu() {
         Rumble_ModifyContinuous(LockpickingMenu_uiPickDamageRumbleID_S, 0.0f);
         Rumble_ModifyContinuous(LockpickingMenu_uiRotateLockRumbleID_S, 0.0f);
         SendHUDMessage_PopHUDMode(str_InventoryMode);
-        BSSoundHandle_NonForwardingRelease((int*)&this->partialPickAngle);
+        BSSoundHandle_NonForwardingRelease((int*)&this->pickTensionSound);
         Struct_14094e2d0_node50* node50 = (Struct_14094e2d0_node50*)*(char**)&this->pickModel.entry;  // src: GUESS (medium) (child node at +0x50)
         if (node50)
             UI3DSceneManager_pInstance->DetachChild((BSFadeNode*)node50->unk28);
@@ -946,10 +946,10 @@ void LockpickingMenu::DamageLockpick() {
     float funbreakable /* name src: FO4_PDB */ = 0.0f;  // name was: unbreakable (GUESS medium)
     BGSEntryPoint_HandleEntryPoint(0x41, g_pPlayer, &funbreakable);
     if (funbreakable == 0.0f) {
-        if (this->sweetSpotAngle == 0.0f)
+        if (this->pickBreakSeconds == 0.0f)
             LockpickingMenu_fPickHealth_S = 0.0f;
         else
-            LockpickingMenu_fPickHealth_S = LockpickingMenu_fPickHealth_S + -100.0f / this->sweetSpotAngle * (*(float*)&g_TweenMenuCameraState_Update_float);
+            LockpickingMenu_fPickHealth_S = LockpickingMenu_fPickHealth_S + -100.0f / this->pickBreakSeconds * (*(float*)&g_TweenMenuCameraState_Update_float);
     }
     if (LockpickingMenu_fPickHealth_S > 100.0f)
         LockpickingMenu_fPickHealth_S = 100.0f;
@@ -961,7 +961,7 @@ void LockpickingMenu::DamageLockpick() {
     ((void (*)(void* movie, const char* name, void* args))FxValue_AssignAndInvokeCall)(this->uiMovie, "UpdatePickHealth", &args);
 
     if (LockpickingMenu_fPickHealth_S == 0.0f) {
-        BSSoundHandle_Stop((int*)&this->partialPickAngle);
+        BSSoundHandle_Stop((int*)&this->pickTensionSound);
         UIUtils_PlayMenuSound_920a0("UILockpickingPickBreak");
         NiControllerSequence* sequence = this->pickDamage;  // src: GUESS (high) NiControllerSequence
         ((void (*)(void*, float, int))(*(const NiControllerSequence_vtbl**)sequence)->Deactivate)(sequence, 0.0f, 0);
@@ -969,9 +969,9 @@ void LockpickingMenu::DamageLockpick() {
         Rumble_ModifyContinuous(LockpickingMenu_uiPickDamageRumbleID_S, 0.0f);
         Rumble_ModifyContinuous(LockpickingMenu_uiRotateLockRumbleID_S, 0.0f);
         *(uint32_t*)&this->pickAngle = 0;
-        *(uint64_t*)&this->pickBreakSeconds = 0;
-        *(uint16_t*)&this->pickTensionSound.state = 0;
-        *(uint32_t*)&this->sweetSpotCenter = 0;
+        *(uint64_t*)&this->unkE8 = 0;
+        *(uint16_t*)&this->unkEC.state = 0;
+        *(uint32_t*)&this->unkF8 = 0;
         if (LockpickingMenu_pLockTarget_S) {
             PlayerCharacter* player = g_pPlayer;  // src: GUESS (high)
             ((void (*)(void*, int, float, void*, int))(*(const PlayerCharacter_vtbl**)player)->UseSkill)(player, 0xe, fSkillUsageLockPickBroken, LockpickingMenu_pLockTarget_S, 4);
@@ -1106,7 +1106,7 @@ void LockpickingMenu::RotateLock(float delta /* src: GUESS (high) */) {
     } else if (angle == this->damagePickAngle) {
         if (before != angle)
             UIUtils_PlayMenuSound_920a0("UILockpickingCylinderStop");
-        BSSoundHandle_Play(&this->partialPickAngle);
+        BSSoundHandle_Play(&this->pickTensionSound);
         this->DamageLockpick();
     } else {
         this->RotateLockModel(angle);
@@ -1167,7 +1167,7 @@ void LockpickingMenu::RotateLockInputHelper(float turnInput /* src: GUESS (mediu
         // only the first turn of a new cylinder position plays the sound
         if (!base->isTurningLock) {
             float tolerance = base->sweetSpotWidth * kFloat_0p5_copy3;  // src: GUESS (low)
-            float turnDelta = fabsf(base->pickAngle - *(float*)&base->animationFinished);  // src: GUESS (low)
+            float turnDelta = fabsf(base->pickAngle - *(float*)&base->sweetSpotCenter);  // src: GUESS (low)
             if (turnDelta > tolerance) {
                 if (turnDelta > (base->partialPickWidth + tolerance))
                     *(int*)&base->damagePickAngle = 0;
@@ -1182,7 +1182,7 @@ void LockpickingMenu::RotateLockInputHelper(float turnInput /* src: GUESS (mediu
         base->isTurningLock = 1;
     } else {
         // zero input: stop the cylinder sound and reset the lock state
-        BSSoundHandle_Stop((int*)&base->partialPickAngle);  // BSSoundHandle::Stop
+        BSSoundHandle_Stop((int*)&base->pickTensionSound);  // BSSoundHandle::Stop
         Rumble_ModifyContinuous(LockpickingMenu_uiPickDamageRumbleID_S, 0.0f);  // SetRecordValueByKey
         base->isTurningLock = 0;
     }

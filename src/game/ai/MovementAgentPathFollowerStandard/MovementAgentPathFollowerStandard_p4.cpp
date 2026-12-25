@@ -247,7 +247,7 @@ bool MovementAgentPathFollowerStandard::PickPathEndIdle() {
     if (!selector) return false;
     void* const path = (void*)this->path;
     float endOfPath = this->pointOnRadiusParameter;  // a parameter: the number of the point and a part of the way to the next one
-    if (this->request && IsGoalAnArea(this->request)) endOfPath = (float)(unsigned long long)(unsigned)((int)this->path->goalIndex - 1);
+    if (this->request && IsGoalAnArea(this->request)) endOfPath = (float)(unsigned long long)(unsigned)((int)this->path->pathNodeCount - 1);
 
     Point3 end = {0.0f, 0.0f, 0.0f}, direction = {0.0f, 0.0f, 0.0f}, goal = {0.0f, 0.0f, 0.0f};
     float distance = 0.0f;
@@ -429,7 +429,7 @@ char MovementAgentPathFollowerStandard::GetCurrentGoalFaceTarget(Struct_1411d1ff
     if ((unsigned)(state - 1) <= 7 || state == 0xD) {
         MovementPathRecord* pathData = this->path;  // src: GUESS (low)
         if (pathData) {
-            int pathIndex = pathData->goalIndex;  // src: GUESS (low)
+            int pathIndex = pathData->pathNodeCount;  // src: GUESS (low)
             if (pathIndex) {
                 pathNode = (Struct_1411d1ff0_pathNode*)ARRAY_ELEMENT(Struct_1411d1ff0_unk90_el, pathData->pathNodes, (unsigned)(pathIndex - 1));
                 // a door on the way; with unkA8 set any point will do

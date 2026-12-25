@@ -867,9 +867,9 @@ unsigned int Console::ProcessMessage_1409092d0(UIMessage* message /* src: GUESS 
             if (idx < 0 || (unsigned int)idx >= (unsigned int)this->pickRefCount)
                 curHandle = defHandle;
             else
-                curHandle = ((int*)this->opcode)[idx];
+                curHandle = ((int*)this->pickRefHandles)[idx];
             if ((unsigned int)curHandle != Console_hPickRef && idx >= 0 && (unsigned int)idx < (unsigned int)this->pickRefCount)
-                defHandle = ((int*)this->opcode)[idx];
+                defHandle = ((int*)this->pickRefHandles)[idx];
             int v61 = defHandle;
             this->SetSelectedRef_Impl(&v61);
             return result;
@@ -898,7 +898,7 @@ unsigned int Console::ProcessMessage_1409092d0(UIMessage* message /* src: GUESS 
             if (nextIdx < 0 || (unsigned int)nextIdx >= count)
                 v59_h = BSUntypedPointerHandle_16_10_hNull;
             else
-                v59_h = ((int*)this->opcode)[nextIdx];
+                v59_h = ((int*)this->pickRefHandles)[nextIdx];
             pHandle = &v59_h;
         } else {
             if (v41 != (void*)idHolder->pickPrevious.data)
@@ -911,7 +911,7 @@ unsigned int Console::ProcessMessage_1409092d0(UIMessage* message /* src: GUESS 
             if (prevIdx < 0 || (unsigned int)prevIdx >= (unsigned int)this->pickRefCount)
                 v60_h = BSUntypedPointerHandle_16_10_hNull;
             else
-                v60_h = ((int*)this->opcode)[prevIdx];
+                v60_h = ((int*)this->pickRefHandles)[prevIdx];
             pHandle = &v60_h;
         }
         this->SetSelectedRef_Impl(pHandle);
@@ -1078,15 +1078,15 @@ void* Console::DeletingDtor(char flags /* src: GUESS (medium) */) {
     char* slot;  // src: GUESS (medium)
     {
         Guard g(obj);  // src: GUESS (low)
-        if (self->opcode) {
-            BSTArrayHeapAllocator_Deallocate(&self->opcode);
+        if (self->pickRefHandles) {
+            BSTArrayHeapAllocator_Deallocate(&self->pickRefHandles);
             slot = (char*)&self->pickRefCount;
             self->pickRefCount = 0;
         } else {
             slot = (char*)&self->pickRefCount;
         }
         BSTArrayBase_dtor_e0ca0(slot);
-        BSTArrayHeapAllocator_dtor(&self->opcode);
+        BSTArrayHeapAllocator_dtor(&self->pickRefHandles);
     }
     if (flags & 1) {
         if (!(flags & 4)) {

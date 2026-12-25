@@ -397,11 +397,11 @@ extern "C" unsigned char sub_1414a5420(BSScript__CompiledScriptLoader* self, Com
                                 ins = BSTScatterTable_Insert_a7560(&vars, &vname, &ve, &d1);
                             }
                             if (!ins) {
-                                crt_sprintf_s_18990(bufDupVar, 0x400, str_DuplicateVariableSInObjectS, vname.h, (const char*)out->states);
+                                crt_sprintf_s_18990(bufDupVar, 0x400, str_DuplicateVariableSInObjectS, vname.h, (const char*)out->name);
                                 Log((char*)self, bufDupVar, 2);
                             } else if (val.tag) {
                                 if (val.tag == 1) {
-                                    crt_sprintf_s_18990(bufNonConst, 0x400, str_VariableSInObjectSCannotHaveANonConstant, vname.h, (const char*)out->states);
+                                    crt_sprintf_s_18990(bufNonConst, 0x400, str_VariableSInObjectSCannotHaveANonConstant, vname.h, (const char*)out->name);
                                     Log((char*)self, bufNonConst, 2);
                                 } else {
                                     BSTScatterTable_InsertOrAssign_a7e20(((Struct_1414a5420_out*)out)->unk1A0, &vname, &val, &d2);
@@ -433,7 +433,7 @@ extern "C" unsigned char sub_1414a5420(BSScript__CompiledScriptLoader* self, Com
                 if (i >= nProps) break;
                 if (BSScript_CompiledScriptLoader_ReadProperty(self, &sname, &propSlot)) {
                     if (!BSTScatterTable_Insert_a73c0(&props, &sname, &propSlot, &d3)) {
-                        crt_sprintf_s_18990(bufDupProp, 0x400, str_DuplicatePropertySInObjectS, sname.h, (const char*)out->states);
+                        crt_sprintf_s_18990(bufDupProp, 0x400, str_DuplicatePropertySInObjectS, sname.h, (const char*)out->name);
                         Log((char*)self, bufDupProp, 2);
                     }
                 } else {
@@ -474,7 +474,7 @@ extern "C" unsigned char sub_1414a5420(BSScript__CompiledScriptLoader* self, Com
                 if (self->ReadState(&sname, (char*)&inst, (char*)&glob)) {
                     if (sname.h == g_BSScript_CompiledScriptLoader_BSFixedString) {
                         if (sawEmpty) {
-                            crt_sprintf_s_18990(bufDupEmpty, 0x400, str_DuplicateEmptyStateInObjectS, (const char*)out->states);
+                            crt_sprintf_s_18990(bufDupEmpty, 0x400, str_DuplicateEmptyStateInObjectS, (const char*)out->name);
                             Log((char*)self, bufDupEmpty, 2);
                         } else {
                             sawEmpty = 1;
@@ -497,7 +497,7 @@ extern "C" unsigned char sub_1414a5420(BSScript__CompiledScriptLoader* self, Com
                             }
                         }
                         if (found) {
-                            crt_sprintf_s_18990(bufDupState, 0x400, str_DuplicateStateSInObjectS, sname.h, (const char*)out->states);
+                            crt_sprintf_s_18990(bufDupState, 0x400, str_DuplicateStateSInObjectS, sname.h, (const char*)out->name);
                             Log((char*)self, bufDupState, 2);
                         } else {
                             ScrapHeap* mm = (ScrapHeap*)GetMM();
@@ -533,7 +533,7 @@ extern "C" unsigned char sub_1414a5420(BSScript__CompiledScriptLoader* self, Com
     SwapTab(&states.t, (clib::BSTScatterTableBody*)&out->namedStates);
     if (ok) {
         if (!sawEmpty) {
-            crt_sprintf_s_18990(bufNoEmpty, 0x400, str_ObjectSMustHaveAtLeastTheEmptyState, (const char*)out->states);
+            crt_sprintf_s_18990(bufNoEmpty, 0x400, str_ObjectSMustHaveAtLeastTheEmptyState, (const char*)out->name);
             Log((char*)self, bufNoEmpty, 2);
         }
         BSScript_CompiledScriptLoader_VerifyFunctionSignatures(self, out);

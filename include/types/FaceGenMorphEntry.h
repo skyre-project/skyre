@@ -14,17 +14,17 @@ struct FaceGenMorphEntry {
     void* unk00;                              // 00
     char unk08;                               // 08
     unsigned char _pad_9[0x7];
-    uint32_t morphIndex;                      // 10  std::uint32_t  // src: GUESS (confidence: medium) +0x10 (old: unk10)
+    uint32_t sourceVertexOffset;              // 10  std::uint32_t  // src: GUESS (confidence: high) (added to the loop index to pick the source vertex in both morph functions) (old: morphIndex)
     unsigned char _pad_14[0x4];
     void* vertexIndices;                      // 18  // src: GUESS (confidence: high) (int table of destination vertices that the morph deltas are applied to)
     unsigned char _pad_20[0x8];
-    uint32_t morphType;                       // 28  std::uint32_t  // src: GUESS (confidence: medium) +0x28 (old: unk28)
+    uint32_t vertexIndexCount;                // 28  std::uint32_t  // src: GUESS (confidence: high) (bounds the loop over vertexIndices; zero means no table) (old: morphType)
     unsigned char _pad_2C[0x4];
 };
 
 static_assert(sizeof(FaceGenMorphEntry) == 0x30, "FaceGenMorphEntry layout");
 static_assert(offsetof(FaceGenMorphEntry, unk00) == 0x00, "FaceGenMorphEntry layout");
 static_assert(offsetof(FaceGenMorphEntry, unk08) == 0x08, "FaceGenMorphEntry layout");
-static_assert(offsetof(FaceGenMorphEntry, morphIndex) == 0x10, "FaceGenMorphEntry layout");
+static_assert(offsetof(FaceGenMorphEntry, sourceVertexOffset) == 0x10, "FaceGenMorphEntry layout");
 static_assert(offsetof(FaceGenMorphEntry, vertexIndices) == 0x18, "FaceGenMorphEntry layout");
-static_assert(offsetof(FaceGenMorphEntry, morphType) == 0x28, "FaceGenMorphEntry layout");
+static_assert(offsetof(FaceGenMorphEntry, vertexIndexCount) == 0x28, "FaceGenMorphEntry layout");

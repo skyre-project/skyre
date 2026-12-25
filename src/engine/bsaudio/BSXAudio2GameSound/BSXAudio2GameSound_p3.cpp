@@ -110,8 +110,8 @@ void BSXAudio2GameSound::UnregisterFromTable(unsigned char notifyListeners /* sr
     SKD_FN(140cd32d0);
     unsigned int flagBits = 0;  // src: GUESS (low)
     unsigned int typeKey = this->sourceID;  // src: GUESS (low)
-    unsigned int resIdHi = *(unsigned int*)&this->resourceID.unk08;  // src: GUESS (low)
-    unsigned int resIdLo = this->resourceID.dir;  // src: GUESS (low)
+    unsigned int resIdHi = *(unsigned int*)&this->resourceID.dirCRC;  // src: GUESS (low)
+    unsigned int resIdLo = this->resourceID.fileCRC;  // src: GUESS (low)
     bool found = false;  // src: GUESS (high)
 
     char* tableBase = PendingIOA;  // src: GUESS (medium)

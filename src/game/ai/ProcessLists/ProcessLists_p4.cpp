@@ -1837,20 +1837,20 @@ char* ProcessLists::UpdateTheCrimeList() {
                 if (!cursor->unk00)
                     break;
                 if (Crime_ShouldCrimeBeRemoved(entry)) {
-                    unsigned entryKey = entry->crimeFactionId;  // src: GUESS (medium) // handle id
+                    unsigned entryKey = entry->criminalHandle;  // src: GUESS (medium) // handle id
                     s64* handleRef = nullptr;  // src: GUESS (low) // handle resolved from entryKey
                     BSPointerHandleManagerInterface_GetSmartPointer_676c0(&entryKey, (char**)&handleRef);
-                    Struct_140782900_entryTarget* entryTarget = (Struct_140782900_entryTarget*)entry->timestamp;  // src: GUESS (low) // target object
+                    Struct_140782900_entryTarget* entryTarget = (Struct_140782900_entryTarget*)entry->crimeFaction;  // src: GUESS (low) // target object
                     volatile Struct_140782900_handleObj* handleObj = (Struct_140782900_handleObj*)handleRef;  // src: GUESS (medium) // refcounted handle object
                     if (entryTarget) {
                         if (handleRef) {
                             long long vtblPtr = *handleRef;  // src: GUESS (low) // handle vtable
-                            unsigned negCount = -entry->crimeType;  // src: GUESS (low) // negated count
+                            unsigned negCount = -entry->crimeGold;  // src: GUESS (low) // negated count
                             unsigned char flagByte = sub_1407b7810((char*)entry);  // src: GUESS (low) // flags of entry
                             ((void (*)(volatile long*, long long, unsigned char, unsigned int))((const Actor_vtbl*)vtblPtr)->RemoveCrimeGoldValue)((volatile long*)handleObj, (long long)entryTarget, flagByte, negCount);  // class: GUESS (confidence: medium) (read, not recorded)
-                            lastTarget = (Struct_140782900_entryTarget*)entry->timestamp;
-                            if (entry->actorHandleCount || entry->formId == 3)
-                                releasedSum += entry->crimeType;
+                            lastTarget = (Struct_140782900_entryTarget*)entry->crimeFaction;
+                            if (entry->actorHandleCount || entry->crimeType == 3)
+                                releasedSum += entry->crimeGold;
                         }
                     }
                     Crime_ClearActorKnowList((char*)entry);

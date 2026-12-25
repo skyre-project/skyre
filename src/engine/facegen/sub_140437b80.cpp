@@ -41,7 +41,7 @@ struct Vec3 {
 extern "C" void sub_140437b80(FaceGenMorphEntry* morph /* src: GUESS (low) */, NiObjectNET* target /* src: GUESS (medium) */, float weight /* src: GUESS (high) */) {
     if (weight >= -1.0f && weight <= 1.0f) {
         Struct_140437b80_obj* obj = (Struct_140437b80_obj*)(target ? (char*)target->GetExtraData(&BSFaceGenBaseMorphExtraData_sTag) : nullptr);  // src: GUESS (low) resolved target data owner
-        unsigned int count = morph->morphType;  // src: GUESS (medium) number of morph entries
+        unsigned int count = morph->vertexIndexCount;  // src: GUESS (medium) number of morph entries
         if (obj->unk24 < count)
             count = obj->unk24;
 
@@ -49,8 +49,8 @@ extern "C" void sub_140437b80(FaceGenMorphEntry* morph /* src: GUESS (low) */, N
         Vec3* verts = (Vec3*)BSFaceGenBaseMorphExtraData_AccessBaseVerts((char*)obj);  // src: GUESS (medium) vertex array of target
         Guard g2;  // src: GUESS (medium) scope guard around the blend loop
 
-        const int* indices = (morph->morphType != 0) ? (const int*)morph->vertexIndices : nullptr;  // src: GUESS (medium) destination vertex index table
-        unsigned int base = morph->morphIndex;  // src: GUESS (medium) offset of source vertices
+        const int* indices = (morph->vertexIndexCount != 0) ? (const int*)morph->vertexIndices : nullptr;  // src: GUESS (medium) destination vertex index table
+        unsigned int base = morph->sourceVertexOffset;  // src: GUESS (medium) offset of source vertices
 
         for (unsigned int i = 0; i < count; ++i) {  // src: GUESS (high) loop index
             int dstIdx = indices[i];  // src: GUESS (medium) destination vertex index

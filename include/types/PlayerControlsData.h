@@ -12,14 +12,14 @@ struct PlayerControlsData {
     clib::NiPoint2 lookInputVec;              // 08  NiPoint2
     clib::NiPoint2 prevMoveVec;               // 10  NiPoint2
     clib::NiPoint2 prevLookVec;               // 18  NiPoint2
-    uint32_t unk20;                           // 20  std::uint32_t
+    uint32_t pendingLookPitchInput;           // 20  std::uint32_t  // src: GUESS (confidence: medium) (added to the look Y input for AdjustLookPitch, then zeroed)
     bool autoMove;                            // 24
     bool running;                             // 25
-    uint8_t unk26;                            // 26  std::uint8_t
+    uint8_t hasUserInput;                     // 26  std::uint8_t  // src: GUESS (confidence: medium) (cleared then set by ProcessEvent on input; the camera then leaves its current state)
     bool fovSlideMode;                        // 27
     bool povScriptMode;                       // 28
     bool povBeastMode;                        // 29
-    uint8_t checkHeldStates;                  // 2A  std::uint8_t  // src: FO4_PDB +0x2A (old: unk2A)
+    uint8_t checkHeldStates;                  // 2A  std::uint8_t  // src: FO4_PDB +0x2A
     bool setupHeldStatesForRelease;           // 2B
     bool remapMode;                           // 2C
     uint8_t unk2D;                            // 2D  std::uint8_t
@@ -31,10 +31,10 @@ static_assert(offsetof(PlayerControlsData, moveInputVec) == 0x00, "PlayerControl
 static_assert(offsetof(PlayerControlsData, lookInputVec) == 0x08, "PlayerControlsData layout");
 static_assert(offsetof(PlayerControlsData, prevMoveVec) == 0x10, "PlayerControlsData layout");
 static_assert(offsetof(PlayerControlsData, prevLookVec) == 0x18, "PlayerControlsData layout");
-static_assert(offsetof(PlayerControlsData, unk20) == 0x20, "PlayerControlsData layout");
+static_assert(offsetof(PlayerControlsData, pendingLookPitchInput) == 0x20, "PlayerControlsData layout");
 static_assert(offsetof(PlayerControlsData, autoMove) == 0x24, "PlayerControlsData layout");
 static_assert(offsetof(PlayerControlsData, running) == 0x25, "PlayerControlsData layout");
-static_assert(offsetof(PlayerControlsData, unk26) == 0x26, "PlayerControlsData layout");
+static_assert(offsetof(PlayerControlsData, hasUserInput) == 0x26, "PlayerControlsData layout");
 static_assert(offsetof(PlayerControlsData, fovSlideMode) == 0x27, "PlayerControlsData layout");
 static_assert(offsetof(PlayerControlsData, povScriptMode) == 0x28, "PlayerControlsData layout");
 static_assert(offsetof(PlayerControlsData, povBeastMode) == 0x29, "PlayerControlsData layout");

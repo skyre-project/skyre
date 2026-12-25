@@ -338,9 +338,9 @@ struct SoundMessageList {
 static_assert(sizeof(SoundMessageList) == 0x10, "SoundMessageList layout");
 
 struct BSResource__ID {
-    uint32_t dir;  // 00
-    uint32_t ext;  // 04  // src: FO4_PDB +0x4 (old: unk04)
-    uint8_t unk08[4];  // 08
+    uint32_t fileCRC;  // 00  // src: GUESS (confidence: high) (GenerateFromPath stores the CRC of the file name here) (old: dir)
+    uint32_t ext;  // 04  // src: FO4_PDB +0x4
+    uint8_t dirCRC[4];  // 08  // src: GUESS (confidence: high) (GenerateFromPath stores the CRC of the directory part of the path here)
 };
 static_assert(sizeof(BSResource__ID) == 0xC, "BSResource__ID layout");
 
@@ -843,7 +843,7 @@ struct MapCamera {
     unsigned char unk40[0xC];  // 40
     uint32_t unk4C;  // 4C
     TESWorldSpace* worldSpace;  // 50
-    void* mapCameraCallbacks;  // 58  // src: GUESS (confidence: medium) +0x58 (old: unk58)
+    void* mapCameraCallbacks;  // 58  // src: GUESS (confidence: medium) +0x58
     uint32_t unk60;  // 60
     uint32_t unk64;  // 64
     void* unk68[2];  // 68
@@ -1091,14 +1091,14 @@ struct PlayerControlsData {
     clib::NiPoint2 lookInputVec;  // 08
     clib::NiPoint2 prevMoveVec;  // 10
     clib::NiPoint2 prevLookVec;  // 18
-    uint32_t unk20;  // 20
+    uint32_t pendingLookPitchInput;  // 20  // src: GUESS (confidence: medium) (added to the look Y input for AdjustLookPitch, then zeroed)
     bool autoMove;  // 24
     bool running;  // 25
-    uint8_t unk26;  // 26
+    uint8_t hasUserInput;  // 26  // src: GUESS (confidence: medium) (cleared then set by ProcessEvent on input; the camera then leaves its current state)
     bool fovSlideMode;  // 27
     bool povScriptMode;  // 28
     bool povBeastMode;  // 29
-    uint8_t checkHeldStates;  // 2A  // src: FO4_PDB +0x2A (old: unk2A)
+    uint8_t checkHeldStates;  // 2A  // src: FO4_PDB +0x2A
     bool setupHeldStatesForRelease;  // 2B
     bool remapMode;  // 2C
     uint8_t unk2D;  // 2D
@@ -1532,9 +1532,9 @@ struct BSTCommonScrapHeapMessageQueue {
     void* __vftable;  // 00
     uint32_t lock;  // 08
     uint32_t pad0C;  // 0C
-    void* scrapHeap;  // 10  // src: GUESS (confidence: medium) +0x10 (old: unk10)
-    void* head;  // 18  // src: FO4_PDB +0x18 (old: unk18)
-    uint64_t tail;  // 20  // src: FO4_PDB +0x20 (old: unk20)
+    void* scrapHeap;  // 10  // src: GUESS (confidence: medium) +0x10
+    void* head;  // 18  // src: FO4_PDB +0x18
+    uint64_t tail;  // 20  // src: FO4_PDB +0x20
 };
 static_assert(sizeof(BSTCommonScrapHeapMessageQueue) == 0x28, "BSTCommonScrapHeapMessageQueue layout");
 
@@ -2729,7 +2729,7 @@ struct SkyrimScript__ObjectBindPolicy {
     void* bindInterface;  // 10
     clib::BSSpinLock attachedScriptsLock;  // 18
     clib::BSTScatterTable attachedScripts;  // 20
-    clib::BSSpinLock lock;  // 50  // src: GUESS (confidence: high) +0x50 (old: unk50)
+    clib::BSSpinLock lock;  // 50  // src: GUESS (confidence: high) +0x50
     unsigned char unk58;  // 58
     unsigned char unk59;  // 59
     unsigned char unk5A;  // 5A
@@ -2756,7 +2756,7 @@ static_assert(sizeof(SkyrimScript__FragmentSystem) == 0x118, "SkyrimScript__Frag
 
 struct SkyrimScript__Profiler {
     void* __vftable;  // 00
-    clib::BSSpinLock lock;  // 08  // src: GUESS (confidence: high) +0x8 (old: unk08)
+    clib::BSSpinLock lock;  // 08  // src: GUESS (confidence: high) +0x8
     clib::BSTScatterTable unk10;  // 10
     clib::BSTScatterTable unk40;  // 40
     clib::BSTScatterTable unk70;  // 70
@@ -2963,7 +2963,7 @@ struct BGSAnimationSequencer {
 static_assert(sizeof(BGSAnimationSequencer) == 0x38, "BGSAnimationSequencer layout");
 
 struct BSTimer {
-    uint64_t highPrecisionInitTime;  // 00  // src: FO4_PDB +0x0 (old: unk00)
+    uint64_t highPrecisionInitTime;  // 00  // src: FO4_PDB +0x0
     uint32_t lastPerformanceCount;  // 08
     uint32_t pad0C;  // 0C
     float clamp;  // 10
@@ -2975,7 +2975,7 @@ struct BSTimer {
     float unk28;  // 28
     uint32_t unk2C;  // 2C
     uint32_t unk30;  // 30
-    uint32_t disableCounter;  // 34  // src: FO4_PDB +0x34 (old: unk34)
+    uint32_t disableCounter;  // 34  // src: FO4_PDB +0x34
     uint8_t unk38;  // 38
     uint8_t unk39;  // 39
     bool useGlobalTimeMultiplierTarget;  // 3A
@@ -3304,23 +3304,23 @@ struct BV_NiThread_affinity {
 static_assert(sizeof(BV_NiThread_affinity) == 0x8, "BV_NiThread_affinity layout");
 
 struct TESRegionObject__REGION_OBJECT_DATA {
-    float density;  // 00  // src: FNV_XBOX_PDB +0x0 (old: unk00)
-    uint8_t cluster;  // 04  // src: FNV_XBOX_PDB +0x4 (old: unk04)
-    uint8_t minSlopeDegrees;  // 05  // src: FNV_XBOX_PDB +0x5 (old: unk05)
-    uint8_t maxSlopeDegrees;  // 06  // src: FNV_XBOX_PDB +0x6 (old: unk06)
-    uint8_t objectFlags;  // 07  // src: FNV_XBOX_PDB +0x7 (old: unk07)
-    uint16_t parentRadius;  // 08  // src: FNV_XBOX_PDB +0x8 (old: unk08)
-    uint16_t generateNearRadius;  // 0A  // src: FNV_XBOX_PDB +0xA (old: unk0A)
-    float minimumZ;  // 0C  // src: FNV_XBOX_PDB +0xC (old: unk0C)
-    float maximumZ;  // 10  // src: FNV_XBOX_PDB +0x10 (old: unk10)
-    float sinkBase;  // 14  // src: FNV_XBOX_PDB +0x14 (old: unk14)
-    float sinkVariance;  // 18  // src: FNV_XBOX_PDB +0x18 (old: unk18)
-    float scaleVariance;  // 1C  // src: FNV_XBOX_PDB +0x1C (old: unk1C)
-    int16_t xAngleVariance;  // 20  // src: FNV_XBOX_PDB +0x20 (old: unk20)
-    int16_t yAngleVariance;  // 22  // src: FNV_XBOX_PDB +0x22 (old: unk22)
-    int16_t zAngleVariance;  // 24  // src: FNV_XBOX_PDB +0x24 (old: unk24)
+    float density;  // 00  // src: FNV_XBOX_PDB +0x0
+    uint8_t cluster;  // 04  // src: FNV_XBOX_PDB +0x4
+    uint8_t minSlopeDegrees;  // 05  // src: FNV_XBOX_PDB +0x5
+    uint8_t maxSlopeDegrees;  // 06  // src: FNV_XBOX_PDB +0x6
+    uint8_t objectFlags;  // 07  // src: FNV_XBOX_PDB +0x7
+    uint16_t parentRadius;  // 08  // src: FNV_XBOX_PDB +0x8
+    uint16_t generateNearRadius;  // 0A  // src: FNV_XBOX_PDB +0xA
+    float minimumZ;  // 0C  // src: FNV_XBOX_PDB +0xC
+    float maximumZ;  // 10  // src: FNV_XBOX_PDB +0x10
+    float sinkBase;  // 14  // src: FNV_XBOX_PDB +0x14
+    float sinkVariance;  // 18  // src: FNV_XBOX_PDB +0x18
+    float scaleVariance;  // 1C  // src: FNV_XBOX_PDB +0x1C
+    int16_t xAngleVariance;  // 20  // src: FNV_XBOX_PDB +0x20
+    int16_t yAngleVariance;  // 22  // src: FNV_XBOX_PDB +0x22
+    int16_t zAngleVariance;  // 24  // src: FNV_XBOX_PDB +0x24
     unsigned char _pad_26[0x2];
-    uint32_t vertexColor;  // 28  // src: FNV_XBOX_PDB +0x28 (old: unk28)
+    uint32_t vertexColor;  // 28  // src: FNV_XBOX_PDB +0x28
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(TESRegionObject__REGION_OBJECT_DATA) == 0x30, "TESRegionObject__REGION_OBJECT_DATA layout");

@@ -6,6 +6,6 @@
 extern "C" DialogueSoundQueueNode* sub_1405edf10(DialogueSpeakerRecord* a1) {
     DialogueSoundQueueNode* p = a1->topicRecord;
     if (p)
-        return p->next;
+        return p->unk00;
     return p;
 }

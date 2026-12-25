@@ -49,12 +49,12 @@ static __forceinline uint8_t get8(char* s /* src: GUESS (medium) */) {
 }  // namespace
 
 extern "C" int sub_1405a6ed0(JPEGDecoder* jpeg /* src: GUESS (medium) */) {
-    int segLen = ReadBigEndianUInt16((MemoryManager*)jpeg->vtable);  // src: GUESS (medium)
-    unsigned int numComps = get8((char*)jpeg->vtable);  // src: GUESS (high)
-    jpeg->unk4748 = numComps;
+    int segLen = ReadBigEndianUInt16((MemoryManager*)jpeg->context);  // src: GUESS (medium)
+    unsigned int numComps = get8((char*)jpeg->context);  // src: GUESS (high)
+    jpeg->scanComponentCount = numComps;
 
     // Scan must reference between 1 and 4 components that exist in the frame header.
-    if (numComps < 1 || numComps > 4 || (int)numComps > ((Struct_1405a6ed0_vtable*)jpeg->vtable)->unk08) {
+    if (numComps < 1 || numComps > 4 || (int)numComps > ((Struct_1405a6ed0_vtable*)jpeg->context)->unk08) {
         g_LoadJpegImage_a01a0_ptr = "bad SOS component count";
         return 0;
     }
@@ -65,11 +65,11 @@ extern "C" int sub_1405a6ed0(JPEGDecoder* jpeg /* src: GUESS (medium) */) {
 
     JpegComp* comps = (JpegComp*)&jpeg->unk45A0;  // src: GUESS (medium)
     int* compOrder = &jpeg->unk474C;  // src: GUESS (medium)
-    for (int i = 0; i < jpeg->unk4748; ++i) {
-        int compId = get8((char*)jpeg->vtable);  // src: GUESS (medium)
-        unsigned int packed = get8((char*)jpeg->vtable);  // src: GUESS (medium)
+    for (int i = 0; i < jpeg->scanComponentCount; ++i) {
+        int compId = get8((char*)jpeg->context);  // src: GUESS (medium)
+        unsigned int packed = get8((char*)jpeg->context);  // src: GUESS (medium)
         int idx = 0;  // src: GUESS (medium)
-        int numImageComps = ((Struct_1405a6ed0_vtable*)jpeg->vtable)->unk08;  // src: GUESS (medium)
+        int numImageComps = ((Struct_1405a6ed0_vtable*)jpeg->context)->unk08;  // src: GUESS (medium)
         for (; idx < numImageComps; ++idx) {
             if (comps[idx].id == compId)
                 break;
@@ -93,18 +93,18 @@ extern "C" int sub_1405a6ed0(JPEGDecoder* jpeg /* src: GUESS (medium) */) {
         compOrder[i] = idx;
     }
 
-    jpeg->restartInterval = get8((char*)jpeg->vtable);
-    jpeg->scanComponentCount = get8((char*)jpeg->vtable);
-    unsigned int aa = get8((char*)jpeg->vtable);
+    jpeg->spectralStart = get8((char*)jpeg->context);
+    jpeg->spectralEnd = get8((char*)jpeg->context);
+    unsigned int aa = get8((char*)jpeg->context);
     unsigned int succ_high = aa >> 4;
     unsigned int succ_low = aa & 0xf;
-    int spec_start = jpeg->restartInterval;
-    jpeg->imageWidth = succ_high;
-    jpeg->imageHeight = succ_low;
+    int spec_start = jpeg->spectralStart;
+    jpeg->successiveHigh = succ_high;
+    jpeg->successiveLow = succ_low;
 
     // Progressive scans validate the spectral range; baseline scans must use the fixed values.
-    if (jpeg->componentCount != 0) {
-        int spec_end = jpeg->scanComponentCount;
+    if (jpeg->isProgressive != 0) {
+        int spec_end = jpeg->spectralEnd;
         if (spec_start > 63 || spec_end > 63 || spec_start > spec_end || succ_high > 13 || succ_low > 13) {
             g_LoadJpegImage_a01a0_ptr = "bad SOS";
             return 0;
@@ -114,7 +114,7 @@ extern "C" int sub_1405a6ed0(JPEGDecoder* jpeg /* src: GUESS (medium) */) {
             g_LoadJpegImage_a01a0_ptr = "bad SOS";
             return 0;
         }
-        jpeg->scanComponentCount = 63;
+        jpeg->spectralEnd = 63;
     }
 
     return 1;
