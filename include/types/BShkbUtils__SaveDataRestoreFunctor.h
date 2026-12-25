@@ -42,7 +42,7 @@ struct BShkbUtils__SaveDataRestoreFunctor : public BShkbUtils__GraphInspectionFu
 
     // flat union member was: const BShkbUtils__SaveDataRestoreFunctor_vtbl* vtbl; // classhdr: vtable access
 
-    void* unk08;                              // 08
+    void* saveData;                           // 08  // src: GUESS (confidence: high) (saved states, clips and transitions that the restore operators read back)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD char RestoreModifier(uintptr_t record /* src: GUESS (low) */, uintptr_t target /* src: GUESS (low) */); // sub_140c3f7c0
@@ -56,4 +56,4 @@ struct BShkbUtils__SaveDataRestoreFunctor : public BShkbUtils__GraphInspectionFu
 };
 
 static_assert(sizeof(BShkbUtils__SaveDataRestoreFunctor) == 0x10, "BShkbUtils__SaveDataRestoreFunctor layout");
-static_assert(offsetof(BShkbUtils__SaveDataRestoreFunctor, unk08) == 0x08, "BShkbUtils__SaveDataRestoreFunctor layout");
+static_assert(offsetof(BShkbUtils__SaveDataRestoreFunctor, saveData) == 0x08, "BShkbUtils__SaveDataRestoreFunctor layout");

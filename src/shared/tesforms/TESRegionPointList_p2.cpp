@@ -430,32 +430,32 @@ char TESRegionPointList::Add(float* point /* src: GUESS (medium) */, float minDi
     Struct_140259d60* removed;  // src: GUESS (low)
     if (!point)
         return 0;
-    firstPoint = (float*)list->unk00;
+    firstPoint = (float*)list->regionPoint;
     if (!firstPoint)
         goto LABEL_11;
     // reject points closer than minDist to the current head
     if (TESRegionPoint_GetDistanceSquared(firstPoint, point) < (float)(minDist * minDist))
         return 0;
-    if (list->unk00) {
+    if (list->regionPoint) {
         if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
         node = (Struct_140259d60_newNode*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
         newNode = node;
         if (node) {
-            *(long long*)node = (long long)list->unk00;
+            *(long long*)node = (long long)list->regionPoint;
             ((long long*)node)[1] = 0;
         } else {
             newNode = nullptr;
         }
-        newNode->unk08 = (long long)list->unk08;
-        list->unk08 = newNode;
+        newNode->unk08 = (long long)list->next;
+        list->next = newNode;
     }
 LABEL_11:
-    list->unk00 = point;
+    list->regionPoint = point;
     count = list->count;
     if (count >= 4) {
         cursorHead = (float**)list;
-        cursorNode = (Struct_140259d60*)list->unk08;
+        cursorNode = (Struct_140259d60*)list->next;
         cursorNext = (Struct_140259d60*)&*(long long*)&cursorNode->unk08;
         nodeA = cursorNode->unk08;
         if (nodeA) {
@@ -486,32 +486,32 @@ LABEL_11:
                 }
             }
             // prune: unlink the head node and free it
-            removed = (Struct_140259d60*)list->unk08;
+            removed = (Struct_140259d60*)list->next;
             if (removed) {
-                list->unk08 = removed->unk08;
-                list->unk00 = removed->unk00;
+                list->next = removed->unk08;
+                list->regionPoint = removed->unk00;
                 removed->unk08 = 0;
                 sub_14025b490(removed, 0, 0);
                 operator_delete_sized(removed, 0x10);
                 return 0;
             }
-            list->unk00 = 0;
+            list->regionPoint = 0;
             return 0;
         }
     }
 LABEL_28:
     list->count = count + 1;
     // grow bbox: min x @0x1C, min y @0x20, max x @0x24, max y @0x28
-    if (point[0] < list->unk1C)
-        list->unk1C = point[0];
+    if (point[0] < list->minX)
+        list->minX = point[0];
     pointY = point[1];
-    if (pointY < list->unk20)
-        list->unk20 = pointY;
-    if (point[0] > list->unk24)
-        list->unk24 = point[0];
+    if (pointY < list->minY)
+        list->minY = pointY;
+    if (point[0] > list->maxX)
+        list->maxX = point[0];
     pointY2 = point[1];
-    if (pointY2 > list->unk28)
-        list->unk28 = pointY2;
+    if (pointY2 > list->maxY)
+        list->maxY = pointY2;
     return 1;
 }
 
@@ -725,13 +725,13 @@ void* TESRegionPointList::Copy(void* existingNode__p) {
     // walk the item list, adding each entry to the node
     while (itemList) {
         if (node->unk18) {
-            void* item = TESRegionPoint_Copy(itemList->unk00, 0);  // src: GUESS (medium)
+            void* item = TESRegionPoint_Copy(itemList->regionPoint, 0);  // src: GUESS (medium)
             if (!TESRegionPointList_Add(node, item, 0.0f))  // src: GUESS (low)
                 operator_delete_sized(item, 8);
         } else {
-            TESRegionPointList_Add(node, itemList->unk00, 0.0f);  // src: GUESS (low)
+            TESRegionPointList_Add(node, itemList->regionPoint, 0.0f);  // src: GUESS (low)
         }
-        itemList = (TESRegionPointList*)itemList->unk08;
+        itemList = (TESRegionPointList*)itemList->next;
     }
     return node;  // src: GUESS (low)
 }
@@ -773,7 +773,7 @@ bool TESRegionPointList::IsInsideRegion(float* pt /* src: GUESS (medium) */) {
         float ptX = pt[0];  // src: GUESS (high)
         float ptY = pt[1];  // src: GUESS (high)
         long long* node = (long long*)this;  // src: GUESS (medium)
-        float minX = this->unk1C;  // src: GUESS (medium)
+        float minX = this->minX;  // src: GUESS (medium)
         if (FMAXV <= minX) {
             do {
                 float* p = (float*)*node;  // src: GUESS (medium)
@@ -789,7 +789,7 @@ bool TESRegionPointList::IsInsideRegion(float* pt /* src: GUESS (medium) */) {
             running = FMINV;
             float maxX = FMINV;  // src: GUESS (medium)
             node = (long long*)this;
-            float maxXOut = this->unk24;  // src: GUESS (medium)
+            float maxXOut = this->maxX;  // src: GUESS (medium)
             if (maxXOut <= FMINV) {
                 do {
                     float* p = (float*)*node;  // src: GUESS (medium)
@@ -804,7 +804,7 @@ bool TESRegionPointList::IsInsideRegion(float* pt /* src: GUESS (medium) */) {
             if (ptX <= maxXOut) {
                 node = (long long*)this;
                 float minYRun = FMAXV;  // running min of Y over the ring (src: GUESS (medium))
-                float minY = this->unk20;  // src: GUESS (medium)
+                float minY = this->minY;  // src: GUESS (medium)
                 if (FMAXV <= minY) {
                     do {
                         float* p = (float*)*node;  // src: GUESS (medium) [retyped p -> float*: GUESS (confidence: low), read off the code]
@@ -818,7 +818,7 @@ bool TESRegionPointList::IsInsideRegion(float* pt /* src: GUESS (medium) */) {
                 }
                 if (minY <= ptY) {
                     node = (long long*)this;
-                    float maxY = this->unk28;  // src: GUESS (medium)
+                    float maxY = this->maxY;  // src: GUESS (medium)
                     if (maxY <= FMINV) {
                         long long* nextNode;  // src: GUESS (medium)
                         do {
@@ -949,17 +949,17 @@ float* TESRegionPointList::GetNearestPoint(float* target /* src: GUESS (medium) 
         return 0;
     if (list) {
         do {
-            float* node = (float*)cursor->unk00;  // src: GUESS (medium) current list node
+            float* node = (float*)cursor->regionPoint;  // src: GUESS (medium) current list node
             if (!node)
                 break;
             if (node != target) {
                 float dist = TESRegionPoint_GetDistanceSquared(node, target);  // src: GUESS (medium) distance to target
                 if (dist < bestDist) {
-                    best = (float*)cursor->unk00;
+                    best = (float*)cursor->regionPoint;
                     bestDist = dist;
                 }
             }
-            cursor = (TESRegionPointList*)cursor->unk08;  // next pointer at +8
+            cursor = (TESRegionPointList*)cursor->next;  // next pointer at +8
         } while (cursor);
     }
     return best;  // src: GUESS (low)

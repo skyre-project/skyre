@@ -31,17 +31,17 @@ extern "C" long long sub_1411982a0(PngReadContext* self /* src: GUESS (low) */) 
     if (self) {
         PngReadContext* selfPtr = self;  // src: GUESS (medium) — holds the same object pointer
         char msg[80];  // src: GUESS (medium) — scratch buffer for formatted strings
-        self->unk108 = 0;
+        self->warningHandler = 0;
         crt_sprintf(msg, str_ApplicationWasCompiledWithPngHFromLibpngS, str_1_0_6OrEarlier);
         png_warning_a16f0(self, msg);
         crt_sprintf(msg, str_ApplicationIsRunningWithPngCFromLibpngS, DAT_141ab8100);
         png_warning_a16f0(self, msg);
         // reset the state fields before each string step
-        self->unk100 = 0;
-        self->unk150 = 0;
+        self->errorHandler = 0;
+        self->flags = 0;
         png_error(self, str_ThePngStructAllocatedByTheApplicationFor);
-        self->unk100 = 0;
-        self->unk150 = 0;
+        self->errorHandler = 0;
+        self->flags = 0;
         png_error(self, str_TheInfoStructAllocatedByApplicationFor);
         png_read_init_3_984e0(&selfPtr, str_1_0_6OrEarlier, 0);
     }

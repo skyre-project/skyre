@@ -27,14 +27,14 @@ char* BSScript__UnlinkedTypes__InstructionStream::InstructionStream(unsigned cou
     if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     self->scrapHeap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);
     self->numInstructions = count64;
-    (*(unsigned long long*)&self->unk0C) = 0;
+    (*(unsigned long long*)&self->argumentCount) = 0;
     self->unk14 = 0;
     MemoryManager_AutoScrapBuffer_ctor(&self->scrapBuffer, count64 * 12, 8);
     char* slotBuf = (char*)self->scrapBuffer;  // src: GUESS (medium) slot buffer just allocated at +0x18
     self->unk20 = slotBuf;
     self->unk28 = slotBuf;
-    self->unk30 = 0;
-    self->tail = &self->unk30;
+    self->firstArgumentBlock = 0;
+    self->tail = &self->firstArgumentBlock;
     self->current = 0;
     return (char*)self;
 }

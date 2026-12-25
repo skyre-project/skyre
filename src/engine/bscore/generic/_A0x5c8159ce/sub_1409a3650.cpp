@@ -15,12 +15,12 @@ typedef void (*FnThisSz)(void*, unsigned int);
 extern "C" FavoriteItemHandler* sub_1409a3650(FavoriteItemHandler* obj /* src: GUESS (medium) */, char flags /* src: GUESS (low) */) {
     FavoriteItemHandler* self = obj;  // src: GUESS (medium)
     try {
-        if (obj->unk08.data) {
-            BSTArrayHeapAllocator_Deallocate(&self->unk08);
-            obj->unk08.size = 0;
+        if (obj->recentItems.data) {
+            BSTArrayHeapAllocator_Deallocate(&self->recentItems);
+            obj->recentItems.size = 0;
         }
-        BSTArrayBase_dtor_e0ca0(&self->unk08.size);
-        BSTArrayHeapAllocator_dtor(&self->unk08);
+        BSTArrayBase_dtor_e0ca0(&self->recentItems.size);
+        BSTArrayHeapAllocator_dtor(&self->recentItems);
         obj->__vftable = BSTEventSink_SpellAttack_Event_vftable;  // reset vtable to this class's before member teardown
         if (flags & 1)
             ((FnThisSz)operator_delete_sized)(self, 0x20u);

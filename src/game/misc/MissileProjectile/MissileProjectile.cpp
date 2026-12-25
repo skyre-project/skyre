@@ -566,7 +566,7 @@ void MissileProjectile::UpdateImpl(float dt) {
         MissileImpactRecord* launcher = (MissileImpactRecord*)this->impacts.item;  // src: GUESS (medium) -- launching reference
         NiAVObject* xformSrc = 0;  // src: GUESS (low) -- transform source node
         char* launchRefOut = 0;  // src: GUESS (low)
-        BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)&launcher->unk18, &launchRefOut);  // src: GUESS (low)
+        BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)&launcher->hitRefHandle, &launchRefOut);  // src: GUESS (low)
         Struct_1407f2310_launchRef* launchRef = (Struct_1407f2310_launchRef*)launchRefOut;  // src: GUESS (medium) -- resolved launcher ref
         bool expire = false;
         if (launchRef) {
@@ -584,12 +584,12 @@ void MissileProjectile::UpdateImpl(float dt) {
         if (expire) {
             Projectile_Kill(self);
         } else if (this->flags & 0x80) {
-            Struct_1407f2310_v12* v12 = (Struct_1407f2310_v12*)launcher->unk20;
+            Struct_1407f2310_v12* v12 = (Struct_1407f2310_v12*)launcher->hitHavokObject;
             if (v12) {
                 Struct_1407f2310* v13 = (Struct_1407f2310*)v12->unk10;
                 if (v13 && v13->unk430) {
                     bhkWorld_LockForRead((char*)v13->unk430);
-                    v12 = (Struct_1407f2310_v12*)launcher->unk20;
+                    v12 = (Struct_1407f2310_v12*)launcher->hitHavokObject;
                 }
                 xformSrc = (NiAVObject*)TESHavokUtilities_FindCollidableObject((char*)&v12->unk20);
                 if (v13) {
@@ -600,7 +600,7 @@ void MissileProjectile::UpdateImpl(float dt) {
             Struct_1407f2310_v17* v17 = (Struct_1407f2310_v17*)Node(self);
             if (xformSrc && v17) {
                 XformTmp t;
-                NiTransform_times((float*)&xformSrc->world, t.m, (float*)&((MissileProjectile*)self)->unk0B0.rotate.entry[0][0]);
+                NiTransform_times((float*)&xformSrc->world, t.m, (float*)&((MissileProjectile*)self)->stickTransform.rotate.entry[0][0]);
                 (*(__m128*)&v17->unk48) = *(__m128*)&t.m[0];
                 (*(__m128*)&v17->unk58) = *(__m128*)&t.m[4];
                 v17->unk68 = t.m[8];
@@ -626,7 +626,7 @@ void MissileProjectile::UpdateImpl(float dt) {
         v42[0] = 0.0f;
         v42[1] = 0.0f;
         v42[2] = 0.0f;
-        Opaque_1407f2310_v22* v22 = (Opaque_1407f2310_v22*)this->unk148;
+        Opaque_1407f2310_v22* v22 = (Opaque_1407f2310_v22*)this->aimTarget;
         if (v22) {
             Actor_GetLOSPosition(v22, (char*)target, v42);
             Projectile_AimAtPoint(self, v42);
@@ -654,8 +654,8 @@ void MissileProjectile::UpdateImpl(float dt) {
                 }
             }
         } else {
-            if (this->unk148) {
-                Actor_GetLOSPosition(this->unk148, (char*)target, v42);
+            if (this->aimTarget) {
+                Actor_GetLOSPosition(this->aimTarget, (char*)target, v42);
                 float az = this->data.location.z;
                 float ay = this->data.location.y;
                 float dz = v42[2] - az;

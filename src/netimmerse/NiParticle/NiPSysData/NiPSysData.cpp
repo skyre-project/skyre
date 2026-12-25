@@ -282,7 +282,7 @@ bool NiPSysData::IsEqual(NiObject* object) {
     } while (i < this->active);
 final_cmp:
     return this->addedParticleCount == other->addedParticleCount &&
-           this->unkA2 == other->unkA2;  // src: GUESS (confidence: medium) (read off the code: member none)
+           this->addedParticleBaseIndex == other->addedParticleBaseIndex;  // src: GUESS (confidence: medium) (read off the code: member none)
 }
 
 // sub_140fab280  name: NiPSysData::~NiPSysData  // src: LE_MAP (??1NiPSysData@@UAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
@@ -330,11 +330,11 @@ __int64 NiPSysData::RemoveParticle_140fab3c0(unsigned short usParticle /* name s
 }
 
 // sub_140fab490  name: NiPSysData::ResolveAddedParticles  // src: FO4_PDB (by vtable slot, confidence: high: slot 0x2a of NiPSysData; Fallout 4's order of the class's own methods, which LE's shorter table has too; CommonLib counts one more slot)
-// Appends the waiting new particles to the live ones. unkA2 is the end of the particles that are initialised already:
+// Appends the waiting new particles to the live ones. addedParticleBaseIndex is the end of the particles that are initialised already:
 // when particles died since, the slots from the live count up to there are initialised one by one (slot 0x27).
 int NiPSysData::ResolveAddedParticles() {
     SKD_FN(140fab490);
-    uint16_t& initialisedEnd = this->unkA2;
+    uint16_t& initialisedEnd = this->addedParticleBaseIndex;
     uint16_t particle = this->active;
     if (particle < initialisedEnd) {
         this->active = initialisedEnd + this->addedParticleCount;

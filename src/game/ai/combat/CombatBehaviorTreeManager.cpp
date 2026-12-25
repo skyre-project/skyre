@@ -77,10 +77,10 @@ long long CombatBehaviorTreeManager::InitializeTrees() {
     Struct_1408748a0_cur* cur = 0;  // src: GUESS (medium) iterator over entries
     char* end = 0;  // src: GUESS (medium) one past the last entry
     char found = 0;  // src: GUESS (medium) set once a live entry is found
-    char* begin = (char*)self->unk28;  // src: GUESS (low)
+    char* begin = (char*)self->treeEntries;  // src: GUESS (low)
     if (begin) {
         cur = (Struct_1408748a0_cur*)begin;
-        end = begin + 0x18LL * self->unk0C;
+        end = begin + 0x18LL * self->treeCapacity;
         do {
             if ((char*)cur >= end)
                 break;
@@ -92,8 +92,8 @@ long long CombatBehaviorTreeManager::InitializeTrees() {
     }
     long long arrayEnd;  // src: GUESS (medium) one past the array end, recomputed each pass
     for (;;) {
-        char* base = (char*)self->unk28;  // src: GUESS (medium) array base, reloaded each pass
-        arrayEnd = base ? (long long)(base + 0x18LL * self->unk0C) : 0LL;
+        char* base = (char*)self->treeEntries;  // src: GUESS (medium) array base, reloaded each pass
+        arrayEnd = base ? (long long)(base + 0x18LL * self->treeCapacity) : 0LL;
         if ((long long)cur == arrayEnd)
             break;
         char* target = 0;  // src: GUESS (medium) object held by the current entry
@@ -117,10 +117,10 @@ void* CombatBehaviorTreeManager::ValidateTrees() {
     Struct_140874950_cursor* cursor = 0;  // src: GUESS (medium)
     char* limit = 0;  // src: GUESS (medium)
     unsigned char found = 0;  // src: GUESS (medium)
-    char* table = (char*)base->unk28;  // src: GUESS (medium)
+    char* table = (char*)base->treeEntries;  // src: GUESS (medium)
     if (table) {
         cursor = (Struct_140874950_cursor*)table;
-        limit = table + 0x18 * (size_t)base->unk0C;
+        limit = table + 0x18 * (size_t)base->treeCapacity;
         do {
             if ((char*)cursor >= limit)
                 break;
@@ -132,8 +132,8 @@ void* CombatBehaviorTreeManager::ValidateTrees() {
     }
     char* tableEnd;  // src: GUESS (medium)
     for (;;) {
-        char* tableNow = (char*)base->unk28;  // src: GUESS (medium)
-        tableEnd = tableNow ? tableNow + 0x18 * (size_t)base->unk0C : 0;
+        char* tableNow = (char*)base->treeEntries;  // src: GUESS (medium)
+        tableEnd = tableNow ? tableNow + 0x18 * (size_t)base->treeCapacity : 0;
         if ((char*)cursor == tableEnd)
             break;
         CombatBehaviorTree_ValidateTree(cursor ? cursor->unk08 : 0);

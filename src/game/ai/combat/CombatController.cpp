@@ -453,7 +453,7 @@ float CombatController::CallState_140560f50() {
 // sub_140561bf0  name: CombatController::ForceStance  // src: FO4_PDB (?ForceStance@CombatController@@QEAAXW4COMBAT_STANCE@@@Z, best candidate within its source file (tools: small pool), confidence: medium: score 8.5, 2.5 above the next one)
 void CombatController::ForceStance(unsigned char b) {
     SKD_FN(140561bf0);
-    this->unk34 = b;
+    this->forcedStance = b;
 }
 
 // sub_1408d0ed0  name: CombatController::IsCurrentTargetInvalid  // src: GUESS (confidence: low) (resolves a TLS context's handle via BSPointerHandle::get, then returns a boolean test on the resolve)

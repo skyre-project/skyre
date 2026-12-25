@@ -48,10 +48,10 @@ struct NavMeshSearchLOS : public AStarSearch {
     unsigned char _pad_1B4[0x4];
     uint8_t unk1B8;                           // 1B8  std::uint8_t
     unsigned char _pad_1B9[0x7];
-    void* unk1C0;                             // 1C0
+    void* firstNodeNearPoint;                 // 1C0  // src: GUESS (confidence: medium) (first node with a negative LOS byte rejected for lying within a request point's radius)
     void* unk1C8;                             // 1C8
-    void* unk1D0;                             // 1D0
-    float unk1D8;                             // 1D8
+    void* closestNode;                        // 1D0  // src: GUESS (confidence: high) (candidate with the smallest squared distance so far)
+    float closestNodeDistanceSq;              // 1D8  // src: GUESS (confidence: high) (starts at FLT_MAX; holds the smallest squared distance to the LOS map center)
     unsigned char _pad_1DC[0x4];
 
     // ---- class methods (classhdr.py) ----
@@ -100,7 +100,7 @@ static_assert(offsetof(NavMeshSearchLOS, hasGoalNode) == 0x190, "NavMeshSearchLO
 static_assert(offsetof(NavMeshSearchLOS, unk1A8) == 0x1A8, "NavMeshSearchLOS layout");
 static_assert(offsetof(NavMeshSearchLOS, unk1B0) == 0x1B0, "NavMeshSearchLOS layout");
 static_assert(offsetof(NavMeshSearchLOS, unk1B8) == 0x1B8, "NavMeshSearchLOS layout");
-static_assert(offsetof(NavMeshSearchLOS, unk1C0) == 0x1C0, "NavMeshSearchLOS layout");
+static_assert(offsetof(NavMeshSearchLOS, firstNodeNearPoint) == 0x1C0, "NavMeshSearchLOS layout");
 static_assert(offsetof(NavMeshSearchLOS, unk1C8) == 0x1C8, "NavMeshSearchLOS layout");
-static_assert(offsetof(NavMeshSearchLOS, unk1D0) == 0x1D0, "NavMeshSearchLOS layout");
-static_assert(offsetof(NavMeshSearchLOS, unk1D8) == 0x1D8, "NavMeshSearchLOS layout");
+static_assert(offsetof(NavMeshSearchLOS, closestNode) == 0x1D0, "NavMeshSearchLOS layout");
+static_assert(offsetof(NavMeshSearchLOS, closestNodeDistanceSq) == 0x1D8, "NavMeshSearchLOS layout");

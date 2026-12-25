@@ -82,22 +82,22 @@ unsigned* ProcessLists::GetOwnerIfStealingIsCrime(unsigned* out /* src: GUESS (h
         float weight = TESWeightForm_GetFormWeight((char*)crime->unk18);  // src: GUESS (medium) the stolen form
         if (weight > 0.0f)
             weight *= ((Struct_14077fe30_DAT_1420a0560*)Setting_fObjectWeightPickupDetectionMult)->unk08;
-        unsigned handle1 = crime->unk0C;  // src: GUESS (medium)
+        unsigned handle1 = crime->criminalHandle;  // src: GUESS (medium)
         Ref ref1;  // src: GUESS (low)
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handle1, &ref1.p);
         unsigned count = 0;  // src: GUESS (low)
         const int detection = ProcessLists_pInstance->RequestHighestDetectionLevelAgainstActor((TESObjectREFR*)g_pPlayer, (int*)&count);  // src: GUESS (high)
         if (byPlayer) {
-            unsigned handle2 = crime->unk0C;  // src: GUESS (medium)
+            unsigned handle2 = crime->criminalHandle;  // src: GUESS (medium)
             Ref thief;  // src: GUESS (low)
             BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handle2, &thief.p);
-            unsigned handle3 = crime->unk08;  // src: GUESS (medium)
+            unsigned handle3 = crime->victimHandle;  // src: GUESS (medium)
             Ref target;  // src: GUESS (low)
             BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&handle3, &target.p);
-            const int type = crime->unk04;  // src: GUESS (medium)
+            const int type = crime->crimeType;  // src: GUESS (medium)
             if (a->GetIgnoreCrime(type, (long long)thief.p, (long long*)target.p, (unsigned)Crime_CalculateValueofStolenItem((char*)crime))) {
                 if (detection > 0)
-                    a->SayCrimeDialogue(crime->unk04, (TESObjectREFR*)thief.p, (TESForm*)target.p, 0x2f);
+                    a->SayCrimeDialogue(crime->crimeType, (TESObjectREFR*)thief.p, (TESForm*)target.p, 0x2f);
             } else if ((float)detection + weight > 0.0f) {
                 *out = ((unsigned*)this->highActorHandles.data)[i];
                 return out;

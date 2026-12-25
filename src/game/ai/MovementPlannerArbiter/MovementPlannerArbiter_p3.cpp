@@ -9,7 +9,7 @@
 // sub_141224be0  name: MovementPlannerArbiter::Init  // src: FO4_PDB (order: between 141224ac0 and 141224bf0; same size, bytes nearly identical, no other candidate close, 2 direct neighbours paired; FO4 size 8, here 8)
 void MovementPlannerArbiter::Init() {
     SKD_FN(141224be0);
-    this->unk20 = 0.0f;
+    this->translationModifiedTime = 0.0f;
 }
 
 // sub_141225060  name: MovementPlannerArbiter::SaveGame  // src: FO4_PDB (MovementPlannerArbiter::SaveGame, grow rv6 G2)

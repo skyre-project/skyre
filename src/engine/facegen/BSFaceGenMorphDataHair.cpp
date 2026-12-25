@@ -84,9 +84,9 @@ void* BSFaceGenMorphDataHair::ApplyMorph(BSDynamicTriShape* target /* src: GUESS
     if (idx >= 0xb0) {
         if (idx >= 0xff)
             return CompactingStore_Accessor_dtor(buf);
-        result = (Struct_140437020*)FffTriFileDataS_GetStatMorph(owner->unk10, buf, idx - 0xb0);
+        result = (Struct_140437020*)FffTriFileDataS_GetStatMorph(owner->triFileData, buf, idx - 0xb0);
     } else {
-        result = (Struct_140437020*)FffTriFileDataS_GetDiffMorph(owner->unk10, buf, idx);
+        result = (Struct_140437020*)FffTriFileDataS_GetDiffMorph(owner->triFileData, buf, idx);
     }
     if (result)
         sub_140436ff0(result, target, scale);

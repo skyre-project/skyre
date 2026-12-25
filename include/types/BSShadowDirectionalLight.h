@@ -85,7 +85,7 @@ struct BSShadowDirectionalLight {
     uint32_t unk064;                          // 64  std::uint32_t
     void* geomListFence;                      // 68  NiTListItem<NiPointer<BSTriShape>>*
     uint8_t unk070[96];                       // 70  std::uint8_t [96]
-    uint8_t unk0D0;                           // D0  std::uint8_t
+    uint8_t cullingPlanesTransformed;         // D0  std::uint8_t  // src: GUESS (confidence: high) (TransformClipSpacePlanes runs once while clear; UpdateCamerasI clears it)
     uint8_t pad0D1;                           // D1  std::uint8_t
     uint16_t pad0D2;                          // D2  std::uint16_t
     uint32_t pad0D4;                          // D4  std::uint32_t
@@ -107,7 +107,7 @@ struct BSShadowDirectionalLight {
     float shadowBiasScale;                    // 540
     clib::BV_BSShadowLight_projectedBoundingBox projectedBoundingBox; // 544  NiRect<std::uint32_t> (view: our accesses)
     uint32_t sceneGraphIndex;                 // 554  std::uint32_t
-    uint8_t unk558;                           // 558  std::uint8_t
+    uint8_t hasFocusShadows;                  // 558  std::uint8_t  // src: GUESS (confidence: high) (set from hasFocusShadows before UpdateCamera; Render draws the extra maps if set)
     uint8_t pad559;                           // 559  std::uint8_t
     uint8_t pad55A;                           // 55A  std::uint8_t
     unsigned char pad55B[0x5];                        // 55B  std::uint32_t
@@ -115,7 +115,7 @@ struct BSShadowDirectionalLight {
     clib::NiPoint3 lastSunVector;             // 56C  NiPoint3
     NiCamera* fullFrustumCamera;              // 578  NiPointer<NiCamera>
     clib::BSTArray<BSGeometryListCullingProcess*> fullFrustumCullingProcessArray; // 580  BSTArray<BSGeometryListCullingProcess*>
-    uint8_t unk598[24];                       // 598  std::uint8_t [24]
+    uint8_t shadowMapSplitDistances[24];      // 598  std::uint8_t [24]  // src: GUESS (confidence: medium) (UpdateCamerasI writes split near and far distances; volumetric lighting reads them)
     float sunUpdate;                          // 5B0
     uint32_t sunUpdateMode;                   // 5B4  std::uint32_t
 
@@ -151,7 +151,7 @@ static_assert(offsetof(BSShadowDirectionalLight, lodFade) == 0x63, "BSShadowDire
 static_assert(offsetof(BSShadowDirectionalLight, unk064) == 0x64, "BSShadowDirectionalLight layout");
 static_assert(offsetof(BSShadowDirectionalLight, geomListFence) == 0x68, "BSShadowDirectionalLight layout");
 static_assert(offsetof(BSShadowDirectionalLight, unk070) == 0x70, "BSShadowDirectionalLight layout");
-static_assert(offsetof(BSShadowDirectionalLight, unk0D0) == 0xD0, "BSShadowDirectionalLight layout");
+static_assert(offsetof(BSShadowDirectionalLight, cullingPlanesTransformed) == 0xD0, "BSShadowDirectionalLight layout");
 static_assert(offsetof(BSShadowDirectionalLight, pad0D1) == 0xD1, "BSShadowDirectionalLight layout");
 static_assert(offsetof(BSShadowDirectionalLight, pad0D2) == 0xD2, "BSShadowDirectionalLight layout");
 static_assert(offsetof(BSShadowDirectionalLight, pad0D4) == 0xD4, "BSShadowDirectionalLight layout");
@@ -173,7 +173,7 @@ static_assert(offsetof(BSShadowDirectionalLight, sceneAccumArray) == 0x528, "BSS
 static_assert(offsetof(BSShadowDirectionalLight, shadowBiasScale) == 0x540, "BSShadowDirectionalLight layout");
 static_assert(offsetof(BSShadowDirectionalLight, projectedBoundingBox) == 0x544, "BSShadowDirectionalLight layout");
 static_assert(offsetof(BSShadowDirectionalLight, sceneGraphIndex) == 0x554, "BSShadowDirectionalLight layout");
-static_assert(offsetof(BSShadowDirectionalLight, unk558) == 0x558, "BSShadowDirectionalLight layout");
+static_assert(offsetof(BSShadowDirectionalLight, hasFocusShadows) == 0x558, "BSShadowDirectionalLight layout");
 static_assert(offsetof(BSShadowDirectionalLight, pad559) == 0x559, "BSShadowDirectionalLight layout");
 static_assert(offsetof(BSShadowDirectionalLight, pad55A) == 0x55A, "BSShadowDirectionalLight layout");
 static_assert(offsetof(BSShadowDirectionalLight, pad55B) == 0x55B, "BSShadowDirectionalLight layout");
@@ -181,6 +181,6 @@ static_assert(offsetof(BSShadowDirectionalLight, sunVector) == 0x560, "BSShadowD
 static_assert(offsetof(BSShadowDirectionalLight, lastSunVector) == 0x56C, "BSShadowDirectionalLight layout");
 static_assert(offsetof(BSShadowDirectionalLight, fullFrustumCamera) == 0x578, "BSShadowDirectionalLight layout");
 static_assert(offsetof(BSShadowDirectionalLight, fullFrustumCullingProcessArray) == 0x580, "BSShadowDirectionalLight layout");
-static_assert(offsetof(BSShadowDirectionalLight, unk598) == 0x598, "BSShadowDirectionalLight layout");
+static_assert(offsetof(BSShadowDirectionalLight, shadowMapSplitDistances) == 0x598, "BSShadowDirectionalLight layout");
 static_assert(offsetof(BSShadowDirectionalLight, sunUpdate) == 0x5B0, "BSShadowDirectionalLight layout");
 static_assert(offsetof(BSShadowDirectionalLight, sunUpdateMode) == 0x5B4, "BSShadowDirectionalLight layout");

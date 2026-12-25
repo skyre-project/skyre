@@ -16,7 +16,7 @@ struct MagicTargetRefHandle {
     uint32_t unk10;                           // 10  std::uint32_t  // src: SHAPE (gap member: 1 accesses in 1 functions, width from our code; no class evidence)
     unsigned char _pad_14[0x4];
     void* unk18;                              // 18
-    void* unk20;                              // 20
+    void* magicItem;                          // 20  // src: GUESS (confidence: medium) (passed to the perk entry point; its spell type is checked for disarm)
     char unk28;                               // 28
     unsigned char _pad_29[0x3];
     uint32_t unk2C;                           // 2C  std::uint32_t
@@ -27,6 +27,6 @@ static_assert(offsetof(MagicTargetRefHandle, target) == 0x00, "MagicTargetRefHan
 static_assert(offsetof(MagicTargetRefHandle, handle) == 0x08, "MagicTargetRefHandle layout");
 static_assert(offsetof(MagicTargetRefHandle, unk10) == 0x10, "MagicTargetRefHandle layout");
 static_assert(offsetof(MagicTargetRefHandle, unk18) == 0x18, "MagicTargetRefHandle layout");
-static_assert(offsetof(MagicTargetRefHandle, unk20) == 0x20, "MagicTargetRefHandle layout");
+static_assert(offsetof(MagicTargetRefHandle, magicItem) == 0x20, "MagicTargetRefHandle layout");
 static_assert(offsetof(MagicTargetRefHandle, unk28) == 0x28, "MagicTargetRefHandle layout");
 static_assert(offsetof(MagicTargetRefHandle, unk2C) == 0x2C, "MagicTargetRefHandle layout");

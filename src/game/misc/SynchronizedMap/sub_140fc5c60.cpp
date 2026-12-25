@@ -57,17 +57,17 @@ extern "C" char sub_140fc5c60(SynchronizedMapEntry* ctx /* src: GUESS (medium) *
             goto L12;
         }
         // Retry until the head-link CAS succeeds (tag bit 0 masked off).
-        expected = ctx->unk30 & 0xFFFFFFFFFFFFFFFEULL;
+        expected = ctx->nextNode & 0xFFFFFFFFFFFFFFFEULL;
         prevHead = _InterlockedCompareExchange64(
-            (volatile long long*)&((Struct_140fc5c60_xFFFFFFFFFFFFFFFEULL*)(ctx->unk28 & 0xFFFFFFFFFFFFFFFEULL))->unk10[0],
+            (volatile long long*)&((Struct_140fc5c60_xFFFFFFFFFFFFFFFEULL*)(ctx->currentNode & 0xFFFFFFFFFFFFFFFEULL))->unk10[0],
             expected | 1, expected);
         _mm_mfence();
     } while (expected != prevHead);
-    current = ctx->unk28 & 0xFFFFFFFFFFFFFFFEULL;
-    swapped = _InterlockedCompareExchange64((volatile long long*)ctx->unk20, expected, current);
+    current = ctx->currentNode & 0xFFFFFFFFFFFFFFFEULL;
+    swapped = _InterlockedCompareExchange64((volatile long long*)ctx->previousLink, expected, current);
     _mm_mfence();
     if (current == swapped) {
-        node = (Struct_140fc5c60_node*)(ctx->unk28 & 0xFFFFFFFFFFFFFFFEULL);
+        node = (Struct_140fc5c60_node*)(ctx->currentNode & 0xFFFFFFFFFFFFFFFEULL);
         nodeRef = node->unk08;
         if (nodeRef) {
             // Drop the node's reference; last owner runs the object's release slot.
@@ -76,9 +76,9 @@ extern "C" char sub_140fc5c60(SynchronizedMapEntry* ctx /* src: GUESS (medium) *
                 ((PolymorphicObject*)nodeRef)->DeletingDtor(1);
         }
         // Push the node onto the recycle list.
-        node->unk08 = ctx->unk38;
+        node->unk08 = ctx->retiredList;
         ++ctx->state;
-        ctx->unk38 = (unsigned long long)node;
+        ctx->retiredList = (unsigned long long)node;
         if (ctx->state == (ctx->next->pruneThreshold)) {
             BSSynchronizedMap_PruneStaleNodes(ctx);
             ctx->next->vfF();
@@ -92,8 +92,8 @@ extern "C" char sub_140fc5c60(SynchronizedMapEntry* ctx /* src: GUESS (medium) *
     ctx->next->vfF();
     ret = 1;
 L12:
-    *(unsigned long long*)ctx->unk08 = 0;
-    *(unsigned long long*)ctx->unk10 = 0;
-    *(unsigned long long*)ctx->unk18 = 0;
+    *(unsigned long long*)ctx->nextHazard = 0;
+    *(unsigned long long*)ctx->currentHazard = 0;
+    *(unsigned long long*)ctx->previousHazard = 0;
     return ret;  // src: GUESS (low)
 }

@@ -66,7 +66,7 @@ struct MovementPlannerArbiter : public MovementArbiter, public IMovementPlannerS
 
     // flat union member was: const MovementPlannerArbiter_vtbl* vtbl;      // classhdr: vtable access
 
-    float unk20;                              // 20
+    float translationModifiedTime;            // 20  // src: GUESS (confidence: medium) (adds frame time while obstacles alter the movement, reset otherwise)
     uint8_t unk24;                            // 24  std::uint8_t
     unsigned char _pad_25[0x3];
     int32_t myID;                             // 28  std::int32_t  // src: FO4_PDB +0x28 (old: unk28)
@@ -100,7 +100,7 @@ static_assert(sizeof(MovementPlannerArbiter) == 0x70, "MovementPlannerArbiter la
 static_assert(offsetof(MovementPlannerArbiter, _refCount) == 0x08, "MovementPlannerArbiter layout");
 static_assert(offsetof(MovementPlannerArbiter, movementState) == 0x10, "MovementPlannerArbiter layout");
 // inherit.py: base IMovementPlannerSetArbitration at 0x18 (was offsetof(MovementPlannerArbiter, __vftable_IMovementPlannerSetArbitration_); `inherit.py verify` checks it)
-static_assert(offsetof(MovementPlannerArbiter, unk20) == 0x20, "MovementPlannerArbiter layout");
+static_assert(offsetof(MovementPlannerArbiter, translationModifiedTime) == 0x20, "MovementPlannerArbiter layout");
 static_assert(offsetof(MovementPlannerArbiter, unk24) == 0x24, "MovementPlannerArbiter layout");
 static_assert(offsetof(MovementPlannerArbiter, myID) == 0x28, "MovementPlannerArbiter layout");
 static_assert(offsetof(MovementPlannerArbiter, agentsA) == 0x30, "MovementPlannerArbiter layout");

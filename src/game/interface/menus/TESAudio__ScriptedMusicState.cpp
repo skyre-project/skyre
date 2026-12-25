@@ -42,7 +42,7 @@ struct PairArg {
 __int64 TESAudio__ScriptedMusicState::sub_1405e9f70(BGSMusicType* item /* src: GUESS (low) */) {
     SKD_FN(1405e9f70);
     try {
-        Struct_1405e9f70_arrayField* arrayField = (Struct_1405e9f70_arrayField*)&this->unk10;  // src: GUESS (low) (BSTArray block at this+0x10)
+        Struct_1405e9f70_arrayField* arrayField = (Struct_1405e9f70_arrayField*)&this->musicTypeCapacity;  // src: GUESS (low) (BSTArray block at this+0x10)
         // splitlocal_fix: retail stack record rsp+0x28..0x38 {v9 +0x0, v10 +0x8} as ONE object (were separate locals)
         alignas(16) unsigned char slf_v9[0x8 + 0x10];
         using slf_v9_t0 = void**;
@@ -52,10 +52,10 @@ __int64 TESAudio__ScriptedMusicState::sub_1405e9f70(BGSMusicType* item /* src: G
         slf_v9_t1& headerPtr = *reinterpret_cast<slf_v9_t1*>(slf_v9 + 0x8 + 0x8);  // src: GUESS (low)
         static_assert(sizeof(slf_v9_t1) <= 0x8, "splitlocal_fix: v10 overruns its retail slot");
         allocFunctor = (void**)BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_16_vftable;
-        headerPtr = (__int64)(&this->unk10);
+        headerPtr = (__int64)(&this->musicTypeCapacity);
         // high bit of the header word is a flag, only the low 31 bits are the capacity
-        unsigned capacity = this->unk10 & 0x7FFFFFFF;  // src: GUESS (medium) (high bit masked, used as capacity)
-        unsigned insertIndex = BSTArrayBase_AddUninitialized(&this->unk28, &allocFunctor, capacity, 8);  // src: GUESS (medium)
+        unsigned capacity = this->musicTypeCapacity & 0x7FFFFFFF;  // src: GUESS (medium) (high bit masked, used as capacity)
+        unsigned insertIndex = BSTArrayBase_AddUninitialized(&this->musicTypeCount, &allocFunctor, capacity, 8);  // src: GUESS (medium)
         if (insertIndex != 0xFFFFFFFF) {
             char* dataPtr;  // src: GUESS (medium) (array data pointer, inline or heap)
             // high bit clear means the data is heap-allocated; set means it sits inline
@@ -84,23 +84,23 @@ unsigned TESAudio__ScriptedMusicState::LoadGame(BGSLoadGameBuffer* source /* src
     unsigned count = outValue;  // src: GUESS (medium)
     bool ok = true;  // src: GUESS (medium)
     // Grow the array only when the stored count differs from the new one.
-    if (count && count != this->unk28) {
-        outValue = this->unk10 & 0x7FFFFFFFu;
+    if (count && count != this->musicTypeCount) {
+        outValue = this->musicTypeCapacity & 0x7FFFFFFFu;
         if (count > outValue) {
             if (outValue)
-                ok = BSTSmallArrayHeapAllocatorCore_Reallocate(&this->unk10, count, this->unk28, 0, 0, 8, 0x10);
+                ok = BSTSmallArrayHeapAllocatorCore_Reallocate(&this->musicTypeCapacity, count, this->musicTypeCount, 0, 0, 8, 0x10);
             else
-                ok = BSTSmallArrayHeapAllocatorCore_Allocate(&this->unk10, count, 8, 0x10);
+                ok = BSTSmallArrayHeapAllocatorCore_Allocate(&this->musicTypeCapacity, count, 8, 0x10);
         }
     }
     if (ok)
-        this->unk28 = count;
+        this->musicTypeCount = count;
 
     unsigned index = 0;  // src: GUESS (medium)
     if (count) {
         do {
-            void** slots = (void**)&this->unk18;  // src: GUESS (low)
-            if (*(int*)&this->unk10 >= 0)
+            void** slots = (void**)&this->musicTypes;  // src: GUESS (low)
+            if (*(int*)&this->musicTypeCapacity >= 0)
                 slots = *(void***)slots;
             unsigned key = 0;  // src: GUESS (low)
             source->ReadTag3((int*)&key);
@@ -109,20 +109,20 @@ unsigned TESAudio__ScriptedMusicState::LoadGame(BGSLoadGameBuffer* source /* src
             slots[index] = musicType;
             // Failed or already-flagged entries are removed by shifting the tail down.
             if (!musicType || (musicType[0x28] & 1)) {
-                outValue = this->unk28;
-                void** slotBase = (void**)&this->unk18;  // src: GUESS (low)
-                int capFlag = this->unk10;  // src: GUESS (low)
+                outValue = this->musicTypeCount;
+                void** slotBase = (void**)&this->musicTypes;  // src: GUESS (low)
+                int capFlag = this->musicTypeCapacity;  // src: GUESS (low)
                 if (outValue == 1) {
                     if (capFlag >= 0)
                         slotBase = *(void***)slotBase;
                     if (slotBase)
-                        this->unk28 = 0;
+                        this->musicTypeCount = 0;
                 } else {
                     int tail = outValue - index - 1;  // src: GUESS (low)
                     if (capFlag >= 0)
                         slotBase = *(void***)slotBase;
-                    BSTArrayBase_MoveItems(&this->unk28, slotBase, index, index + 1, tail, 8);
-                    --*(int*)&this->unk28;
+                    BSTArrayBase_MoveItems(&this->musicTypeCount, slotBase, index, index + 1, tail, 8);
+                    --*(int*)&this->musicTypeCount;
                 }
                 --count;
                 --index;

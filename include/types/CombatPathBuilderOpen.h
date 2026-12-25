@@ -31,10 +31,10 @@ struct CombatPathBuilderOpen : public CombatPathBuilder {
 
     // flat union member was: const CombatPathBuilderOpen_vtbl* vtbl;       // classhdr: vtable access
 
-    CombatPathingRequest* unk50;              // 50  (retail code: CombatPathingRequest)
+    CombatPathingRequest* rayCastPath;        // 50  (retail code: CombatPathingRequest)  // src: GUESS (confidence: medium) (built as a ray cast path object and polled for the ray cast result)
     uint8_t unk58[48];                        // 58  std::uint8_t [0x30]
     uint8_t unk88[56];                        // 88  std::uint8_t [0x38]
-    clib::BSTArray<void> unkC0;               // C0  BSTArray<void>
+    clib::BSTArray<void> knownPlaces;         // C0  BSTArray<void>  // src: GUESS (confidence: medium) (path locations turned into nodes by the step that adds known places)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD CombatPathBuilderOpen* Construct(void** initArg /* src: GUESS (low) */, volatile long** ownerRef /* src: GUESS (low) */);           // sub_1408e1620
@@ -51,7 +51,7 @@ static_assert(offsetof(CombatPathBuilderOpen, startLocation) == 0x18, "CombatPat
 static_assert(offsetof(CombatPathBuilderOpen, unk28) == 0x28, "CombatPathBuilderOpen layout");
 static_assert(offsetof(CombatPathBuilderOpen, state) == 0x48, "CombatPathBuilderOpen layout");
 static_assert(offsetof(CombatPathBuilderOpen, stage) == 0x4C, "CombatPathBuilderOpen layout");
-static_assert(offsetof(CombatPathBuilderOpen, unk50) == 0x50, "CombatPathBuilderOpen layout");
+static_assert(offsetof(CombatPathBuilderOpen, rayCastPath) == 0x50, "CombatPathBuilderOpen layout");
 static_assert(offsetof(CombatPathBuilderOpen, unk58) == 0x58, "CombatPathBuilderOpen layout");
 static_assert(offsetof(CombatPathBuilderOpen, unk88) == 0x88, "CombatPathBuilderOpen layout");
-static_assert(offsetof(CombatPathBuilderOpen, unkC0) == 0xC0, "CombatPathBuilderOpen layout");
+static_assert(offsetof(CombatPathBuilderOpen, knownPlaces) == 0xC0, "CombatPathBuilderOpen layout");

@@ -667,14 +667,14 @@ void MapCameraStates__World::UpdateCameraAngles() {
     } else {
         angleA = asinf(sinA);
     }
-    this->unk50 = angleA;
+    this->cameraYaw = angleA;
 
     if (sinB <= -1.0f) {
         piOver2 = *(float*)&neg_pi2_bits;
     } else if (sinB < 1.0f) {
         piOver2 = asinf(sinB);
     }
-    this->unk54 = -piOver2;
+    this->cameraPitch = -piOver2;
 
     if (((Struct_140997f50_this*)this)->unk70) {
         void* subObj = ((Struct_140997f50_camera*)this->camera)->unk58;  // src: GUESS (low)
@@ -891,8 +891,8 @@ void MapCameraStates__World::ResetDefaultVectorsAndScalars() {
     this->unk44.y = g_HighProcessData_ctor_float;
     this->unk44.z = g_HighProcessData_ctor_float_2;
 
-    this->unk50 = g_PlayerCamera_SetCameraRoot_float;
-    this->unk54 = g_MapMenu_UpdateEdgePan_float;
+    this->cameraYaw = g_PlayerCamera_SetCameraRoot_float;
+    this->cameraPitch = g_MapMenu_UpdateEdgePan_float;
 
     *(uint64_t*)&this->multiplierOfUnk44 = 0x3E800000ULL;
     ((Struct_1409984b0_self*)this)->unk60 = 0;

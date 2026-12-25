@@ -385,8 +385,8 @@ void BSShader::LoadShaderRecords(BSIStream* stream /* src: GUESS (medium) */) {
     unsigned secondCount = 0;  // src: GUESS (medium) count read from stream, second loop bound
     char flag;  // src: GUESS (low) out-param for the handlers
     if (*(((Struct_141578f50_stream*)stream)->unk10)) {
-        BSIOStreamTraits_Read(&stream->unk08, &firstCount, 4);
-        BSIOStreamTraits_Read(&stream->unk08, &secondCount, 4);
+        BSIOStreamTraits_Read(&stream->resourceStream, &firstCount, 4);
+        BSIOStreamTraits_Read(&stream->resourceStream, &secondCount, 4);
         for (unsigned i = 0; i < firstCount; ++i) {
             void* record = sub_14100fc10(BSGraphics_gRenderer, stream, ((BSBloodSplatterShader*)this));  // src: GUESS (medium) record read from stream
             void* handle = record;  // src: GUESS (low) slot pointer passed by address

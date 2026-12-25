@@ -151,9 +151,9 @@ long long BSGeometryListCullingProcess::AppendNonAccum(NiAVObject* object) {
             if (object)
                 _InterlockedIncrement((volatile long*)&object->_refCount);  // addref the stored object
         }
-        if (this->unk301F8) {
+        if (this->appendLightState) {
             void* slotObj = ((Struct_140ff5bf0_object*)object)->unk128;  // src: GUESS (low)
-            return ((long long (*)(void*, int))(*(const BSShaderProperty_vtbl**)slotObj)->SetLightState)(slotObj, *(int*)&this->unk301F8);  // class: GUESS (confidence: medium) (read, not recorded)
+            return ((long long (*)(void*, int))(*(const BSShaderProperty_vtbl**)slotObj)->SetLightState)(slotObj, *(int*)&this->appendLightState);  // class: GUESS (confidence: medium) (read, not recorded)
         }
         return result;
     } catch (...) {

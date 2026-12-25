@@ -345,9 +345,9 @@ void UI3DSceneManager::Destruct_140989240() {
     char** owner30 = (char**)this->shadowSceneNode;  // src: GUESS (medium)
     if (owner30) ((PolymorphicObject*)owner30)->DeletingDtor(1);
     this->shadowSceneNode = 0;
-    volatile long* ref10 = (volatile long*)this->unk10;  // src: GUESS (medium)
+    volatile long* ref10 = (volatile long*)this->shaderAccumulator;  // src: GUESS (medium)
     if (ref10) {
-        this->unk10 = 0;
+        this->shaderAccumulator = 0;
         RelRef(ref10);
     }
     volatile long* ref18 = (volatile long*)this->sp3dInterfaceAccum;  // src: GUESS (medium)
@@ -374,7 +374,7 @@ void UI3DSceneManager::Destruct_140989240() {
     if (ref20) RelRef(ref20);
     ref18 = (volatile long*)this->sp3dInterfaceAccum;
     if (ref18) RelRef(ref18);
-    ref10 = (volatile long*)this->unk10;
+    ref10 = (volatile long*)this->shaderAccumulator;
     if (ref10) RelRef(ref10);
     UI3DSceneManager_pInstance = 0;
 }

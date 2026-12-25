@@ -188,9 +188,9 @@ struct SyncObjB {
 void TESObjectREFRSync__REFRSyncController::ApplySyncedTransform() {
     SKD_FN(140305230);
     TESObjectREFR* ref = 0;  // src: GUESS (medium)
-    BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)&this->unk48, (char**)&ref);
+    BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)&this->refHandle, (char**)&ref);
     Opaque_140305230_ref2* ref2 = 0;  // src: GUESS (medium)
-    BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)&this->unk4C, (char**)&ref2);
+    BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)&this->sourceRefHandle, (char**)&ref2);
     if (ref && ((char (*)(void*))(*(TESObjectREFR_vtbl**)ref)->QCanUpdateSync)(ref)) {
         Struct_140305230_dst* dst = (Struct_140305230_dst*)this->target;  // src: GUESS (medium)
         Xf T;  // src: GUESS (medium)
@@ -221,7 +221,7 @@ void TESObjectREFRSync__REFRSyncController::ApplySyncedTransform() {
             in.pos[0] = p0 * 69.991249f;
             in.pos[1] = p1 * 69.991249f;
             in.pos[2] = p2 * 69.991249f;
-            src = (Xf*)NiTransform_times((float*)&in, (float*)&outA, (float*)&this->unk60);
+            src = (Xf*)NiTransform_times((float*)&in, (float*)&outA, (float*)&this->offsetTransform);
         } else {
             Struct_140305230_n50* n50 = (Struct_140305230_n50*)this->sourceObject;  // src: GUESS (medium)
             if (n50) {
@@ -234,7 +234,7 @@ void TESObjectREFRSync__REFRSyncController::ApplySyncedTransform() {
                 _mm_storeu_ps(&in.m[4], q1);
                 in.m[8] = n50->unk9C;
                 in.scale = 1.0f;
-                src = (Xf*)NiTransform_times((float*)&in, (float*)&outB, (float*)&this->unk60);
+                src = (Xf*)NiTransform_times((float*)&in, (float*)&outB, (float*)&this->offsetTransform);
             } else {
                 have = false;
             }
@@ -276,8 +276,8 @@ TESObjectREFRSync__REFRSyncController* TESObjectREFRSync__REFRSyncController::RE
     SKD_FN(140305860);
     this->Construct();
     *(void**)this = TESObjectREFRSync_REFRSyncController_vftable;
-    this->unk48 = *keyA;
-    this->unk4C = *flagsB;
+    this->refHandle = *keyA;
+    this->sourceRefHandle = *flagsB;
     this->sourceObject = ownerA;
     if (ownerA)
         _InterlockedIncrement((volatile long*)&ownerA->_refCount);
@@ -285,7 +285,7 @@ TESObjectREFRSync__REFRSyncController* TESObjectREFRSync__REFRSyncController::RE
     if (ownerB)
         _InterlockedIncrement((volatile long*)(ownerB + 8));
     // copy 0x30-byte block from src in two 16-byte moves plus five dwords
-    _mm_storeu_si128((__m128i*)&this->unk60, _mm_loadu_si128((const __m128i*)src));
+    _mm_storeu_si128((__m128i*)&this->offsetTransform, _mm_loadu_si128((const __m128i*)src));
     _mm_storeu_si128((__m128i*)&this->unk70, _mm_loadu_si128((const __m128i*)((Struct_140305860_src*)src)->unk10));
     this->unk80 = src->unk20;
     this->unk84 = src->unk24;

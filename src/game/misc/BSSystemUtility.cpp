@@ -158,7 +158,7 @@ void* BSSystemUtility::Destroy() {
     ((unsigned char*)&this->unk060[22])[4] = 0;
     ((Struct_141599550_this*)((long long*)this))->unk118 = 0;
     ((unsigned*)&this->unk060[23])[1] = 0x1000000;
-    *(unsigned char*)&this->unk121 = 0;
+    *(unsigned char*)&this->isNonAsianRegion = 0;
     // zero the 0x80-byte block at +0x60
     crt_memset((long long*)this + 0xc, 0, 0x80);  // src: GUESS (low)
     return this;  // src: GUESS (low)

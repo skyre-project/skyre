@@ -65,11 +65,11 @@ struct FirstPersonState : public TESCameraState {
     float currentPitchOffset;                 // 74
     float targetPitchOffset;                  // 78
     float unk7C;                              // 7C
-    float unk80;                              // 80
+    float dampeningBlend;                     // 80  // src: GUESS (confidence: medium) (ramps between 0 and 1 and scales the camera dampening offset)
     uint32_t dampeningWeight;                 // 84  std::uint32_t  // src: FO4_PDB +0x84 (old: unk84)
     bool cameraOverride;                      // 88
     bool cameraPitchOverride;                 // 89
-    uint8_t unk8A;                            // 8A  std::uint8_t
+    uint8_t usingPitchOffsetTarget;           // 8A  std::uint8_t  // src: GUESS (confidence: medium) (set while the offset heads to fPitchOffsetTarget, cleared when it heads to 1)
     int8_t unk8B;                             // 8B  std::int8_t
     uint8_t unk8C;                            // 8C  src: SHAPE (gap member)
     unsigned char _pad_8D[0x3];
@@ -115,11 +115,11 @@ static_assert(offsetof(FirstPersonState, prevPitchOffsetMult) == 0x70, "FirstPer
 static_assert(offsetof(FirstPersonState, currentPitchOffset) == 0x74, "FirstPersonState layout");
 static_assert(offsetof(FirstPersonState, targetPitchOffset) == 0x78, "FirstPersonState layout");
 static_assert(offsetof(FirstPersonState, unk7C) == 0x7C, "FirstPersonState layout");
-static_assert(offsetof(FirstPersonState, unk80) == 0x80, "FirstPersonState layout");
+static_assert(offsetof(FirstPersonState, dampeningBlend) == 0x80, "FirstPersonState layout");
 static_assert(offsetof(FirstPersonState, dampeningWeight) == 0x84, "FirstPersonState layout");
 static_assert(offsetof(FirstPersonState, cameraOverride) == 0x88, "FirstPersonState layout");
 static_assert(offsetof(FirstPersonState, cameraPitchOverride) == 0x89, "FirstPersonState layout");
-static_assert(offsetof(FirstPersonState, unk8A) == 0x8A, "FirstPersonState layout");
+static_assert(offsetof(FirstPersonState, usingPitchOffsetTarget) == 0x8A, "FirstPersonState layout");
 static_assert(offsetof(FirstPersonState, unk8B) == 0x8B, "FirstPersonState layout");
 static_assert(offsetof(FirstPersonState, unk8C) == 0x8C, "FirstPersonState layout");
 static_assert(offsetof(FirstPersonState, unk90) == 0x90, "FirstPersonState layout");

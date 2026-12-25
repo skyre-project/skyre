@@ -28,7 +28,7 @@ struct NamedObjectRecord {
     unsigned char _pad_48[0x8];
     uint64_t unk50;                           // 50  std::uint64_t
     uint64_t unk58;                           // 58  std::uint64_t
-    void* unk60;                              // 60
+    void* name;                               // 60  // src: GUESS (confidence: high) (string used as the lookup key of the named object, with a default when empty)
     unsigned char _pad_68[0x8];
     int32_t handle;                           // 70  std::int32_t  // src: GUESS (confidence: medium) +0x70 (old: unk70)
     unsigned char _pad_74[0x4];
@@ -72,7 +72,7 @@ static_assert(offsetof(NamedObjectRecord, unk38) == 0x38, "NamedObjectRecord lay
 static_assert(offsetof(NamedObjectRecord, unk40) == 0x40, "NamedObjectRecord layout");
 static_assert(offsetof(NamedObjectRecord, unk50) == 0x50, "NamedObjectRecord layout");
 static_assert(offsetof(NamedObjectRecord, unk58) == 0x58, "NamedObjectRecord layout");
-static_assert(offsetof(NamedObjectRecord, unk60) == 0x60, "NamedObjectRecord layout");
+static_assert(offsetof(NamedObjectRecord, name) == 0x60, "NamedObjectRecord layout");
 static_assert(offsetof(NamedObjectRecord, handle) == 0x70, "NamedObjectRecord layout");
 static_assert(offsetof(NamedObjectRecord, unk78) == 0x78, "NamedObjectRecord layout");
 static_assert(offsetof(NamedObjectRecord, unk88) == 0x88, "NamedObjectRecord layout");

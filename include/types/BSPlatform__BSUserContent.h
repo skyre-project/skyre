@@ -22,8 +22,8 @@ struct BSPlatform__BSUserContent {
     clib::BSString unk58;                     // 58  BSString
     clib::BSString unk68;                     // 68  BSString
     clib::BSString unk78;                     // 78  BSString
-    clib::BSString unk88;                     // 88  BSString
-    uint8_t unk98[24];                        // 98  std::uint8_t [0x18]
+    clib::BSString downloadFilePath;          // 88  BSString  // src: GUESS (confidence: medium) (filled from download info and checked for a complete downloaded file)
+    uint8_t version[24];                      // 98  std::uint8_t [0x18]  // src: GUESS (confidence: medium) (filled from download info and compared as newer than the installed entry)
     clib::BSString unkB0;                     // B0  BSString
     uint64_t unkC0;                           // C0  std::uint64_t
     uint64_t unkC8;                           // C8  std::uint64_t
@@ -84,7 +84,7 @@ struct BSPlatform__BSUserContent {
     clib::BSTArray<void> unk228;              // 228  BSTArray<void>
     clib::BSTArray<void> unk240;              // 240  BSTArray<void>
     uint8_t unk258;                           // 258  std::uint8_t
-    uint8_t unk259;                           // 259  std::uint8_t
+    uint8_t isBundle;                         // 259  std::uint8_t  // src: GUESS (confidence: medium) (passed to the bundle view event; when set, the listed contents are checked)
     unsigned char _pad_25A[0x6];
     clib::BSString unk260;                    // 260  BSString
     clib::BSString unk270;                    // 270  BSString
@@ -116,8 +116,8 @@ static_assert(offsetof(BSPlatform__BSUserContent, unk48) == 0x48, "BSPlatform__B
 static_assert(offsetof(BSPlatform__BSUserContent, unk58) == 0x58, "BSPlatform__BSUserContent layout");
 static_assert(offsetof(BSPlatform__BSUserContent, unk68) == 0x68, "BSPlatform__BSUserContent layout");
 static_assert(offsetof(BSPlatform__BSUserContent, unk78) == 0x78, "BSPlatform__BSUserContent layout");
-static_assert(offsetof(BSPlatform__BSUserContent, unk88) == 0x88, "BSPlatform__BSUserContent layout");
-static_assert(offsetof(BSPlatform__BSUserContent, unk98) == 0x98, "BSPlatform__BSUserContent layout");
+static_assert(offsetof(BSPlatform__BSUserContent, downloadFilePath) == 0x88, "BSPlatform__BSUserContent layout");
+static_assert(offsetof(BSPlatform__BSUserContent, version) == 0x98, "BSPlatform__BSUserContent layout");
 static_assert(offsetof(BSPlatform__BSUserContent, unkB0) == 0xB0, "BSPlatform__BSUserContent layout");
 static_assert(offsetof(BSPlatform__BSUserContent, unkC0) == 0xC0, "BSPlatform__BSUserContent layout");
 static_assert(offsetof(BSPlatform__BSUserContent, unkC8) == 0xC8, "BSPlatform__BSUserContent layout");
@@ -173,7 +173,7 @@ static_assert(offsetof(BSPlatform__BSUserContent, unk210) == 0x210, "BSPlatform_
 static_assert(offsetof(BSPlatform__BSUserContent, unk228) == 0x228, "BSPlatform__BSUserContent layout");
 static_assert(offsetof(BSPlatform__BSUserContent, unk240) == 0x240, "BSPlatform__BSUserContent layout");
 static_assert(offsetof(BSPlatform__BSUserContent, unk258) == 0x258, "BSPlatform__BSUserContent layout");
-static_assert(offsetof(BSPlatform__BSUserContent, unk259) == 0x259, "BSPlatform__BSUserContent layout");
+static_assert(offsetof(BSPlatform__BSUserContent, isBundle) == 0x259, "BSPlatform__BSUserContent layout");
 static_assert(offsetof(BSPlatform__BSUserContent, unk260) == 0x260, "BSPlatform__BSUserContent layout");
 static_assert(offsetof(BSPlatform__BSUserContent, unk270) == 0x270, "BSPlatform__BSUserContent layout");
 static_assert(offsetof(BSPlatform__BSUserContent, unk280) == 0x280, "BSPlatform__BSUserContent layout");

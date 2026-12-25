@@ -351,7 +351,7 @@ void TESObjectCELL::TestObjectAgainstMultibounds(TESObjectREFR* param_2, char pa
                                             _InterlockedExchangeAdd((long*)&_DAT_14331f568, 1);
                                             *(long long*)&task->unk10 = (*(long long*)&task->unk10 & 0xffffffffff00ffffULL) + 0x40000;
                                             ((long long*)task)[0] = (long long)vtbl_141824040;
-                                            task->unk18 = local_134;
+                                            task->refHandle = local_134;
                                             task->sp3D = local_128;
                                             _InterlockedExchangeAdd((long*)&local_128->_refCount, 1);
                                             task->bound = 0;

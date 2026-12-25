@@ -40,12 +40,12 @@ struct PlayerCameraTransitionState : public TESCameraState {
 
     // flat union member was: const PlayerCameraTransitionState_vtbl* vtbl; // classhdr: vtable access
 
-    uint32_t unk20;                           // 20  std::uint32_t
+    uint32_t startTime;                       // 20  std::uint32_t  // src: GUESS (confidence: high) (app timer minus this, divided by the duration, gives the elapsed fraction)
     int32_t unk24;                            // 24  std::int32_t
     TESCameraState* transitionFrom;           // 28
     TESCameraState* transitionTo;             // 30
-    int32_t unk38;                            // 38  std::int32_t
-    uint8_t unk3C;                            // 3C  std::uint8_t
+    int32_t blendCurveType;                   // 38  std::int32_t  // src: GUESS (confidence: medium) (value 1 runs the blend fraction through a smoothstep curve)
+    uint8_t updatesFromState;                 // 3C  std::uint8_t  // src: GUESS (confidence: high) (when set, the transition calls Update on the from state each step)
     uint8_t unk3D;                            // 3D  std::uint8_t
     unsigned char _pad_3E[0x2];
 
@@ -62,10 +62,10 @@ static_assert(offsetof(PlayerCameraTransitionState, pad0C) == 0x0C, "PlayerCamer
 static_assert(offsetof(PlayerCameraTransitionState, camera) == 0x10, "PlayerCameraTransitionState layout");
 static_assert(offsetof(PlayerCameraTransitionState, id) == 0x18, "PlayerCameraTransitionState layout");
 static_assert(offsetof(PlayerCameraTransitionState, pad1C) == 0x1C, "PlayerCameraTransitionState layout");
-static_assert(offsetof(PlayerCameraTransitionState, unk20) == 0x20, "PlayerCameraTransitionState layout");
+static_assert(offsetof(PlayerCameraTransitionState, startTime) == 0x20, "PlayerCameraTransitionState layout");
 static_assert(offsetof(PlayerCameraTransitionState, unk24) == 0x24, "PlayerCameraTransitionState layout");
 static_assert(offsetof(PlayerCameraTransitionState, transitionFrom) == 0x28, "PlayerCameraTransitionState layout");
 static_assert(offsetof(PlayerCameraTransitionState, transitionTo) == 0x30, "PlayerCameraTransitionState layout");
-static_assert(offsetof(PlayerCameraTransitionState, unk38) == 0x38, "PlayerCameraTransitionState layout");
-static_assert(offsetof(PlayerCameraTransitionState, unk3C) == 0x3C, "PlayerCameraTransitionState layout");
+static_assert(offsetof(PlayerCameraTransitionState, blendCurveType) == 0x38, "PlayerCameraTransitionState layout");
+static_assert(offsetof(PlayerCameraTransitionState, updatesFromState) == 0x3C, "PlayerCameraTransitionState layout");
 static_assert(offsetof(PlayerCameraTransitionState, unk3D) == 0x3D, "PlayerCameraTransitionState layout");

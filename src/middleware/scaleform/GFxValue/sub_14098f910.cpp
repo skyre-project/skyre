@@ -136,7 +136,7 @@ extern "C" void sub_14098f910(UISaveLoadManager* a1, void** a2, bool a3) {
     BGSSaveLoadManager* mgr = (BGSSaveLoadManager*)pSaveLoadManager;
     unsigned int v3 = mgr->displayCharacterID;
     bool v4 = (*(unsigned char*)&mgr->displayCharacterModded & 1) != 0;
-    a1->unk50 = 0;
+    a1->nextSaveIndex = 0;
 
     if (a3) {
         struct {

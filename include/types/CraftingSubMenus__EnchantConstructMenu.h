@@ -98,7 +98,7 @@ static_assert(offsetof(CraftingSubMenus__EnchantConstructMenu, bottomBarInfo) ==
 static_assert(offsetof(CraftingSubMenus__EnchantConstructMenu, additionalDescription) == 0xB0, "CraftingSubMenus__EnchantConstructMenu layout");
 static_assert(offsetof(CraftingSubMenus__EnchantConstructMenu, menuName) == 0xC8, "CraftingSubMenus__EnchantConstructMenu layout");
 static_assert(offsetof(CraftingSubMenus__EnchantConstructMenu, buttonText) == 0xE0, "CraftingSubMenus__EnchantConstructMenu layout");
-static_assert(offsetof(CraftingSubMenus__EnchantConstructMenu, unk0F8) == 0xF8, "CraftingSubMenus__EnchantConstructMenu layout");
+static_assert(offsetof(CraftingSubMenus__EnchantConstructMenu, showsItemCardName) == 0xF8, "CraftingSubMenus__EnchantConstructMenu layout");
 static_assert(offsetof(CraftingSubMenus__EnchantConstructMenu, pad0F9) == 0xF9, "CraftingSubMenus__EnchantConstructMenu layout");
 static_assert(offsetof(CraftingSubMenus__EnchantConstructMenu, pad0FA) == 0xFA, "CraftingSubMenus__EnchantConstructMenu layout");
 static_assert(offsetof(CraftingSubMenus__EnchantConstructMenu, pad0FC) == 0xFC, "CraftingSubMenus__EnchantConstructMenu layout");

@@ -264,7 +264,7 @@ __forceinline void WorkOutInBackground(CellMopp* cell, unsigned index, hkReferen
         void* vtable;
         BackgroundTask* data;
     } tasklet = {vtbl_141866280, task};
-    BSTaskletManager_AttachTask(Tasklets(), (char*)&cell->unk10, &tasklet, 0);
+    BSTaskletManager_AttachTask(Tasklets(), (char*)&cell->taskGroup, &tasklet, 0);
     BSTasklet_dtor(&tasklet);
 }
 
@@ -366,14 +366,14 @@ void** CellMopp::Destruct() {
     (*(void**)(this)) = CellMopp_vftable;
     --g_CellMopp_count;
     BSWin32TaskletManager* lockCtx = (BSWin32TaskletManager*)BSTaskletManager_QInstance();  // src: GUESS (low) context returned by helper
-    BSTaskletManager_DestroyTaskGroup(lockCtx, &this->unk10, true);
-    if (this->unkEC) {
-        bhkSerializable* child = (bhkSerializable*)((char**)this->unkE0)[0];  // src: GUESS (medium) first child entry
+    BSTaskletManager_DestroyTaskGroup(lockCtx, &this->taskGroup, true);
+    if (this->rigidBodyCount) {
+        bhkSerializable* child = (bhkSerializable*)((char**)this->rigidBodyEntries)[0];  // src: GUESS (medium) first child entry
         if (child) {
             Struct_1403fa4e0_childShape* childShape = (Struct_1403fa4e0_childShape*)child->GetWorld1();  // src: GUESS (low) shape queried from child
             if (childShape ? childShape->unk430 : (void*)0) {
-                for (unsigned int i = 0; i < this->unkEC; ++i) {
-                    bhkSerializable* entry = (bhkSerializable*)((char**)this->unkE0)[i];  // src: GUESS (medium) i-th child entry
+                for (unsigned int i = 0; i < this->rigidBodyCount; ++i) {
+                    bhkSerializable* entry = (bhkSerializable*)((char**)this->rigidBodyEntries)[i];  // src: GUESS (medium) i-th child entry
                     if (entry)
                         entry->RemoveFromCurrentWorld();
                 }
@@ -383,8 +383,8 @@ void** CellMopp::Destruct() {
     int* tlsFlag = (int*)(*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768);  // src: GUESS (low) TLS scope flag
     int savedFlag = *tlsFlag;  // src: GUESS (low) value restored at end of scope
     *tlsFlag = 0x33;
-    for (unsigned short j = 0; j < this->unkEA; ++j) {
-        volatile long** slot = (volatile long**)this->unkE0 + j;
+    for (unsigned short j = 0; j < this->rigidBodySlotCount; ++j) {
+        volatile long** slot = (volatile long**)this->rigidBodyEntries + j;
         NiRefObject* ref = (NiRefObject*)*slot;  // src: GUESS (medium) refcounted child reference
         if (ref) {
             *slot = nullptr;
@@ -392,10 +392,10 @@ void** CellMopp::Destruct() {
                 ref->DeleteThis();
         }
     }
-    *(unsigned int*)&this->unkEA = 0;
+    *(unsigned int*)&this->rigidBodySlotCount = 0;
     *tlsFlag = savedFlag;
     *(void**)&this->rigidBodies = NiTArray_NiPointer_bhkRigidBody_NiTNewInterface_NiPointer_bhkRigidBody_vftable;
-    char* childArray = (char*)this->unkE0;  // src: GUESS (medium) child array pointer
+    char* childArray = (char*)this->rigidBodyEntries;  // src: GUESS (medium) child array pointer
     if (childArray) {
         char* arrayHeader = childArray - 8;  // src: GUESS (medium) allocation header preceding array
         CRT_EHVectorDestructorIterator(childArray, 8, *(unsigned long long*)(childArray - 8), (void (*)(void*))ReleaseRefCountedSlot_b5ff0);
@@ -426,7 +426,7 @@ char CellMopp::Create(void* heightFields__p) {
     Struct_1403fa6a0_hfData* heightFields /* src: GUESS (high) */ = (Struct_1403fa6a0_hfData*)heightFields__p;
     const MemoryTag tag(kShapeTag);
     const HeightFields& fields = *(const HeightFields*)heightFields;
-    if (this->unkEC != 0) return false;  // it has its bodies already
+    if (this->rigidBodyCount != 0) return false;  // it has its bodies already
     if (!fields.shapes) return true;
     alignas(16) BodyInfo bodyInfo;
     const char kFixed = 5;  // src: COMMONLIB (hkpMotion::MotionType)
@@ -436,7 +436,7 @@ char CellMopp::Create(void* heightFields__p) {
     bodyInfo.filter = fields.filter;
     bodyInfo.filterForHavok = fields.filter;
     const bool isInBackground = fields.count <= kInBackground;
-    char* const group = (char*)&this->unk10;  // of tasks
+    char* const group = (char*)&this->taskGroup;  // of tasks
     if (isInBackground) {
         if (char* const old = *(char**)group) {
             typedef void (*Wait)(char*, char);
@@ -462,7 +462,7 @@ char CellMopp::Create(void* heightFields__p) {
 unsigned char CellMopp::Make(bhkWorld* callbackArg /* src: GUESS (low) */, float* center /* src: GUESS (medium) */, void* unusedA4__p, float* step /* src: GUESS (medium) */) {
     SKD_FN(1403faf70);
     Opaque_1403faf70_unusedA4* unusedA4 /* src: GUESS (low) */ = (Opaque_1403faf70_unusedA4*)unusedA4__p;
-    if (!callbackArg || !this->unkEC) return 0;
+    if (!callbackArg || !this->rigidBodyCount) return 0;
     u64 childIndex = 0;  // src: GUESS (medium)
     unsigned slot = 0;  // src: GUESS (medium)
     float stepX = *step;  // src: GUESS (medium)
@@ -470,7 +470,7 @@ unsigned char CellMopp::Make(bhkWorld* callbackArg /* src: GUESS (low) */, float
     for (int outer = 2; outer; --outer) {  // src: GUESS (medium)
         float offX = -stepX;  // src: GUESS (medium)
         for (int inner = 2; inner; --inner) {  // src: GUESS (medium)
-            char* child = ((char**)this->unkE0)[slot++];  // src: GUESS (medium)
+            char* child = ((char**)this->rigidBodyEntries)[slot++];  // src: GUESS (medium)
             float scaledPos[4];  // src: GUESS (medium)
             scaledPos[3] = 0.0f;
             scaledPos[0] = (offX + *center) * 0.0142875f;
@@ -495,21 +495,21 @@ unsigned char CellMopp::Make(bhkWorld* callbackArg /* src: GUESS (low) */, float
         }
         offY = offY + step[1];
     }
-    void** childArr = (void**)*(char***)&this->unkE0;  // src: GUESS (medium)
+    void** childArr = (void**)*(char***)&this->rigidBodyEntries;  // src: GUESS (medium)
     bhkSerializable* firstChild;  // src: GUESS (medium)
     Struct_1403faf70_firstRec* firstRec;  // src: GUESS (medium)
-    if (!this->unkEC || (firstChild = (bhkSerializable*)*childArr) == 0 ||
+    if (!this->rigidBodyCount || (firstChild = (bhkSerializable*)*childArr) == 0 ||
         (firstRec = (Struct_1403faf70_firstRec*)firstChild->GetWorld1()) == 0 ||
         !firstRec->unk430) {
-        if (this->unkEC) {
+        if (this->rigidBodyCount) {
             do {
-                bhkRefObject* childObj = (bhkRefObject*)((char**)this->unkE0)[childIndex];  // src: GUESS (medium)
+                bhkRefObject* childObj = (bhkRefObject*)((char**)this->rigidBodyEntries)[childIndex];  // src: GUESS (medium)
                 if (childObj) ((void (*)(char*, char*))(*(const bhkRigidBody_vtbl**)((char*)childObj))->MoveToWorld)((char*)childObj, (char*)callbackArg);  // class: GUESS (confidence: medium) (read, not recorded)
                 Opaque_1403faf70_childField* childField = (Opaque_1403faf70_childField*)*(char**)&childObj->referencedObject;  // src: GUESS (medium)
                 unsigned colour = hkColor_rgbFromChars((void*)0xdc, (void*)0x96, (void*)0x28, (void*)0xff);  // src: GUESS (medium)
                 EmptyFunction_824a0(childField, colour);
                 childIndex = (unsigned)(childIndex + 1);
-            } while ((unsigned)childIndex < this->unkEC);
+            } while ((unsigned)childIndex < this->rigidBodyCount);
         }
     }
     return 0;
@@ -519,15 +519,15 @@ unsigned char CellMopp::Make(bhkWorld* callbackArg /* src: GUESS (low) */, float
 // Clears and releases two ref-counted pointer arrays on an object (counts at +0xEC/+0xEA), guarded by a TLS tag word.
 unsigned int CellMopp::ClearRefArrays() {
     SKD_FN(1403fadb0);
-    if (this->unkEC) {
-        bhkSerializable* holder = (bhkSerializable*)*(char**)(this->unkE0);  // src: GUESS (low)
+    if (this->rigidBodyCount) {
+        bhkSerializable* holder = (bhkSerializable*)*(char**)(this->rigidBodyEntries);  // src: GUESS (low)
         if (holder) {
             // Virtual slot 0x138 yields a manager; its +0x430 field is the list to notify.
             Struct_1403fadb0_manager* manager = (Struct_1403fadb0_manager*)((void* (*)(void*))(*(bhkSerializable_vtbl**)holder)->GetWorld1)(holder);  // src: GUESS (low)
             Opaque_1403fadb0_notifyList* notifyList = (Opaque_1403fadb0_notifyList*)(manager ? manager->unk430 : (void*)0);  // src: GUESS (low)
             if (notifyList) {
-                for (unsigned int i = 0; i < this->unkEC; ++i) {  // src: GUESS (medium)
-                    char* item = *ARRAY_ELEMENT(char*, this->unkE0, i);  // src: GUESS (medium)
+                for (unsigned int i = 0; i < this->rigidBodyCount; ++i) {  // src: GUESS (medium)
+                    char* item = *ARRAY_ELEMENT(char*, this->rigidBodyEntries, i);  // src: GUESS (medium)
                     if (item)
                         ((bhkWorldObject*)item)->RemoveFromCurrentWorld();  // class: GUESS (confidence: medium) (read, not recorded)
                 }
@@ -538,9 +538,9 @@ unsigned int CellMopp::ClearRefArrays() {
     unsigned int* tagSlot = (unsigned int*)(*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768);  // src: GUESS (medium)
     TagScope ts(tagSlot);  // src: GUESS (low)
     unsigned short idx = 0;  // src: GUESS (high)
-    if (this->unkEA) {
+    if (this->rigidBodySlotCount) {
         do {
-            Struct_1403fadb0_slotPtr* slotPtr = &((Struct_1403fadb0_slotPtr*)this->unkE0)[idx];  // src: GUESS (medium)
+            Struct_1403fadb0_slotPtr* slotPtr = &((Struct_1403fadb0_slotPtr*)this->rigidBodyEntries)[idx];  // src: GUESS (medium)
             NiRefObject* refObj = (NiRefObject*)slotPtr->unk00;  // src: GUESS (medium)
             if (refObj) {
                 slotPtr->unk00 = nullptr;
@@ -549,8 +549,8 @@ unsigned int CellMopp::ClearRefArrays() {
                     refObj->DeleteThis();
             }
             ++idx;
-        } while (idx < this->unkEA);
+        } while (idx < this->rigidBodySlotCount);
     }
-    *(unsigned int*)&this->unkEA = 0;
+    *(unsigned int*)&this->rigidBodySlotCount = 0;
     return ts.old;
 }

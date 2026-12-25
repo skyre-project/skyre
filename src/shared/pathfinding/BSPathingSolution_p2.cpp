@@ -536,7 +536,7 @@ bool BSPathingSolution::IsValid() {
     int count = self->unk80;  // src: GUESS (medium)
     bool ok = count != 0;  // src: GUESS (low)
     if (count == 0) return false;
-    if ((self->unk88) != -1 && self->unk8C != -1) ok = (int)self->goalIndex != 0;
+    if ((self->unk88) != -1 && self->lastLoadedVirtualNodeIndex != -1) ok = (int)self->goalIndex != 0;
     unsigned long long idx = 0;  // src: GUESS (medium)
     if (count == 1) return ok;
     do {

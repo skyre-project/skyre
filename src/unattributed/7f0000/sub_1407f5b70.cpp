@@ -57,11 +57,11 @@ extern "C" void sub_1407f5b70(ReferenceEffectLightAttachment* self /* src: GUESS
                 if (ownerNode) {
                     // Build the light on the owner node, then swap it into the slot at +0x20 with refcounting.
                     Struct_1407f5b70_newRef* newRef = (Struct_1407f5b70_newRef*)TESObjectLIGH_GenDynamic((TESObjectLIGH*)ownerNode, 0, target, 1, 0, 0);  // src: GUESS (medium)
-                    NiRefObject* oldRef = (NiRefObject*)self->unk20;  // src: GUESS (medium)
+                    NiRefObject* oldRef = (NiRefObject*)self->pointLight;  // src: GUESS (medium)
                     if ((long long*)oldRef != (long long*)newRef) {
                         if (newRef)
                             _InterlockedIncrement((volatile long*)&newRef->unk08);
-                        self->unk20 = newRef;
+                        self->pointLight = newRef;
                         if (oldRef) {
                             if (_InterlockedExchangeAdd((volatile long*)&oldRef->_refCount, -1) == 1)
                                 oldRef->DeleteThis();

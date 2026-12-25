@@ -15,23 +15,23 @@ struct CombatBehaviorContext {
     void* unk10;                              // 10
     void* unk18;                              // 18
     unsigned char _pad_20[0x8];
-    uint32_t unk28;                           // 28  std::uint32_t
-    uint32_t unk2C;                           // 2C  std::uint32_t
+    uint32_t attackerHandle;                  // 28  std::uint32_t  // src: GUESS (confidence: medium) (actor handle resolved as the acting actor when no cached pointer is used)
+    uint32_t targetHandle;                    // 2C  std::uint32_t  // src: GUESS (confidence: medium) (handle of the second actor, the one the first backs away from)
     unsigned char _pad_30[0x68];
     void* unk98;                              // 98
     unsigned char _pad_A0[0x28];
     uint32_t state;                           // C8  std::uint32_t  // src: GUESS (confidence: medium) +0xC8 (old: unkC8)
     unsigned char _pad_CC[0x4];
-    void* unkD0;                              // D0
-    void* unkD8;                              // D8
+    void* cachedAttacker;                     // D0  // src: GUESS (confidence: medium) (actor pointer used instead of the first handle when state is nonzero)
+    void* cachedTarget;                       // D8  // src: GUESS (confidence: medium) (actor pointer used instead of the second handle when state is nonzero)
 };
 
 static_assert(sizeof(CombatBehaviorContext) == 0xE0, "CombatBehaviorContext layout");
 static_assert(offsetof(CombatBehaviorContext, unk10) == 0x10, "CombatBehaviorContext layout");
 static_assert(offsetof(CombatBehaviorContext, unk18) == 0x18, "CombatBehaviorContext layout");
-static_assert(offsetof(CombatBehaviorContext, unk28) == 0x28, "CombatBehaviorContext layout");
-static_assert(offsetof(CombatBehaviorContext, unk2C) == 0x2C, "CombatBehaviorContext layout");
+static_assert(offsetof(CombatBehaviorContext, attackerHandle) == 0x28, "CombatBehaviorContext layout");
+static_assert(offsetof(CombatBehaviorContext, targetHandle) == 0x2C, "CombatBehaviorContext layout");
 static_assert(offsetof(CombatBehaviorContext, unk98) == 0x98, "CombatBehaviorContext layout");
 static_assert(offsetof(CombatBehaviorContext, state) == 0xC8, "CombatBehaviorContext layout");
-static_assert(offsetof(CombatBehaviorContext, unkD0) == 0xD0, "CombatBehaviorContext layout");
-static_assert(offsetof(CombatBehaviorContext, unkD8) == 0xD8, "CombatBehaviorContext layout");
+static_assert(offsetof(CombatBehaviorContext, cachedAttacker) == 0xD0, "CombatBehaviorContext layout");
+static_assert(offsetof(CombatBehaviorContext, cachedTarget) == 0xD8, "CombatBehaviorContext layout");

@@ -57,7 +57,7 @@ MovementHandlerAgentLargeDeltaIdle* MovementHandlerAgentLargeDeltaIdle::Construc
     (*(void**)this) = MovementHandlerAgentLargeDeltaIdle_vftable;
     this->__vftable_IMovementHandlerAgent_ = MovementHandlerAgentLargeDeltaIdle_vftable_IMovementHandlerAgent;
     this->movementControllerNPC = 0;
-    this->unk28 = 0;
+    this->hasTriggeredIdle = 0;
     return this;
 }
 
@@ -65,7 +65,7 @@ MovementHandlerAgentLargeDeltaIdle* MovementHandlerAgentLargeDeltaIdle::Construc
 // sub_14122cef0: if state(+0x28)==1, release obj(+0x20)->vt[3](&DAT_143350a30)->vt[4](), then state=0.
 void MovementHandlerAgentLargeDeltaIdle::Exit() {
     SKD_FN(14122cef0);
-    if ((int)this->unk28 == 1) {
+    if ((int)this->hasTriggeredIdle == 1) {
         MovementControllerNPC* controller = this->movementControllerNPC;  // src: GUESS (medium) holds the controller at +0x20
         if (controller) {
             // vtbl slot 3 returns a sub-object keyed by DAT_143350a30
@@ -73,7 +73,7 @@ void MovementHandlerAgentLargeDeltaIdle::Exit() {
             if (handle)
                 handle->FlushIdle();
         }
-        this->unk28 = 0;
+        this->hasTriggeredIdle = 0;
     }
 }
 
@@ -123,7 +123,7 @@ unsigned int MovementHandlerAgentLargeDeltaIdle::LoadGame(PathingStreamLoadGame*
     unsigned int value;  // src: GUESS (medium) out-param filled by the virtual getter in slot 4
     ((void (*)(void*, unsigned int*))(*(PathingStreamLoadGame_vtbl**)(obj))->DoRead_4)(obj, &value);
     unsigned int result = value;  // src: GUESS (medium) copy of the fetched value
-    this->unk28 = result;
+    this->hasTriggeredIdle = result;
     return result;
 }
 

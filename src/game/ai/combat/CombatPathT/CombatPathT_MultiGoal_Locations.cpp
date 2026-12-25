@@ -75,7 +75,7 @@ void* CombatPathT_MultiGoal_Locations::SaveGame_1408eac80(BGSSaveGameBuffer* buf
     SKD_FN(1408eac80);
     ((CombatPath*)this)->CombatPath::SaveGame(buf);
     sub_1408f0e30(&this->request, buf);
-    return CombatPathDestinationLocations_SaveGame((char*)&this->unk48, buf);
+    return CombatPathDestinationLocations_SaveGame((char*)&this->destination, buf);
 }
 // sub_1408eacc0  name: CombatPathT<CombatPathRequestMultiGoal,CombatPathDestinationLocations>::LoadGame  // src: LE_MAP (?LoadGame@?$CombatPathT@VCombatPathRequestMultiGoal@@VCombatPathDestinationLocations@@@@UAEXPAVBGSLoadGameBuffer@@@Z, matched by vtable slot 0x4 of ?$CombatPathT@VCombatPathRequestMultiGoal@@VCombatPathDestinationLocations@@)
 // sub_1408eacc0: dispatch init on sub-objects at +0x38/+0x48, then finalize if state==6
@@ -83,7 +83,7 @@ long long CombatPathT_MultiGoal_Locations::Load(BGSLoadGameBuffer* reader /* src
     SKD_FN(1408eacc0);
     ((CombatPath*)this)->CombatPath::LoadGame(reader);
     sub_1408f0bb0(&this->request, reader);
-    s64 subInitResult = CombatPathDestinationLocations_LoadGame(&this->unk48, reader);  // src: GUESS (medium)
+    s64 subInitResult = CombatPathDestinationLocations_LoadGame(&this->destination, reader);  // src: GUESS (medium)
     if ((int)this->state == 6) {
         CombatPath_Queue(this);
     }
@@ -108,8 +108,8 @@ long long CombatPathT_MultiGoal_Locations::Destruct_1408eade0(char deleteSelf /*
     (*(void**)self) = CombatPathT_CombatPathRequestMultiGoal_CombatPathDestinationLocations_vftable;
     // CombatPath::Stop
     ((CombatPath*)this)->Stop();  // src: GUESS (low)
-    if (self->unk48) {
-        BSTArrayHeapAllocator_Deallocate(&*(void**)&self->unk48);
+    if (self->destination) {
+        BSTArrayHeapAllocator_Deallocate(&*(void**)&self->destination);
         self->unk58 = 0;
     }
     BSTArrayBase_dtor_e0ca0();

@@ -371,7 +371,7 @@ Clouds* Clouds::Construct_14040bc90() {
     volatile long** slot = (volatile long**)this->clouds;  // src: GUESS (medium)
     int remaining = 0x20;  // src: GUESS (high)
     EHVectorConstructorIterator(this->clouds, 8, 0x20, sub_14040d220, (void(__cdecl*)(void*))sub_14040d230);  // src: GUESS (low)
-    EHVectorConstructorIterator(this->unk110, 8, 0x20, sub_14024da50, (void(__cdecl*)(void*))BSTSmartPointer_Release_4da80);  // src: GUESS (low)
+    EHVectorConstructorIterator(this->transTextureHandles, 8, 0x20, sub_14024da50, (void(__cdecl*)(void*))BSTSmartPointer_Release_4da80);  // src: GUESS (low)
     EHVectorConstructorIterator(this->transTexture, 8, 0x20, NiPointer_InitNull, (void(__cdecl*)(void*))NiPointer_Release_b29d0);  // src: GUESS (low)
     *(unsigned long long*)&this->colors[0].red = 0;
     *(unsigned long long*)&this->colors[0].blue = 0;
@@ -456,7 +456,7 @@ void Clouds::Destruct_14040bef0() {
     } while (remaining);
     this->ClearTransTextures();
     CRT_EHVectorDestructorIterator(this->transTexture, 8, 0x20, (void (*)(void*))NiPointer_Release_b29d0);
-    CRT_EHVectorDestructorIterator(this->unk110, 8, 0x20, (void (*)(void*))BSTSmartPointer_Release_4da80);
+    CRT_EHVectorDestructorIterator(this->transTextureHandles, 8, 0x20, (void (*)(void*))BSTSmartPointer_Release_4da80);
     CRT_EHVectorDestructorIterator(this->clouds, 8, 0x20, sub_14040d230);
     this->Destruct();
 }
@@ -694,14 +694,14 @@ void Clouds::Update(Sky* sky /* src: GUESS (high) */, float arg2 /* src: GUESS (
                 if (!f7) {
                     if (!f8) {
                         if (!*slotPtr)
-                            BSTextureDB_GetTextureFromHandle(&((volatile signed __int32**)this)[((int64_t)idx + 0x42)], &((__int64*)(&this->unk110[0]))[(int64_t)idx]);
+                            BSTextureDB_GetTextureFromHandle(&((volatile signed __int32**)this)[((int64_t)idx + 0x42)], &((__int64*)(&this->transTextureHandles[0]))[(int64_t)idx]);
                         if (*slotPtr) {
                             AssignRefNonNull((volatile signed __int32**)&((Struct_14040c220_prop_2*)prop)->unkA0, *slotPtr);
                             prop->unk34 = 0x7FFFFFFF;
                         }
                     } else {
                         if (!*slotPtr)
-                            BSTextureDB_GetTextureFromHandle(&((volatile signed __int32**)this)[((int64_t)idx + 0x42)], &((__int64*)(&this->unk110[0]))[(int64_t)idx]);
+                            BSTextureDB_GetTextureFromHandle(&((volatile signed __int32**)this)[((int64_t)idx + 0x42)], &((__int64*)(&this->transTextureHandles[0]))[(int64_t)idx]);
                         if (*slotPtr) {
                             AssignRef((volatile signed __int32**)&((Struct_14040c220_prop_2*)prop)->unk98, g_pNiSourceTexture_11);
                             AssignRef((volatile signed __int32**)&((Struct_14040c220_prop_2*)prop)->unkA0, *slotPtr);
@@ -720,9 +720,9 @@ void Clouds::Update(Sky* sky /* src: GUESS (high) */, float arg2 /* src: GUESS (
                     prop->unkB8 = (v > 0.0000099999997f) ? v : 0.0000099999997f;
                 }
             } else {
-                if (arg2 != 0.0f || *(uint8_t*)&this->unk513 != 0) {
+                if (arg2 != 0.0f || *(uint8_t*)&this->needsTransTextureLoad != 0) {
                     if (!*slotPtr)
-                        BSTextureDB_GetTextureFromHandle(&((volatile signed __int32**)this)[((int64_t)idx + 0x42)], &((__int64*)(&this->unk110[0]))[(int64_t)idx]);
+                        BSTextureDB_GetTextureFromHandle(&((volatile signed __int32**)this)[((int64_t)idx + 0x42)], &((__int64*)(&this->transTextureHandles[0]))[(int64_t)idx]);
                     if (*slotPtr) {
                         AssignRefNonNull((volatile signed __int32**)&((Struct_14040c220_prop_2*)prop)->unk98, *slotPtr);
                         NiRefObject* handleNode = (NiRefObject*)((Struct_14040c220_slotPtr*)slotPtr)[-1].unk100;
@@ -753,5 +753,5 @@ void Clouds::Update(Sky* sky /* src: GUESS (high) */, float arg2 /* src: GUESS (
     }
 
     *(char**)&this->lastWeather = (char*)lastWeather;
-    *(uint8_t*)&this->unk513 = 0;
+    *(uint8_t*)&this->needsTransTextureLoad = 0;
 }

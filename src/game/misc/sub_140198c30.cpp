@@ -39,7 +39,7 @@ extern "C" void sub_140198c30(QueuedActor* self /* src: GUESS (medium) */, Opaqu
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(handle, &ref, resolveArg3, resolveArg4);
 
     if (ref != 0) {
-        QueuedHead* attach = (QueuedHead*)*(long long*)&self->unk2E0;  // src: GUESS (medium) skeleton attach point
+        QueuedHead* attach = (QueuedHead*)*(long long*)&self->queuedHead;  // src: GUESS (medium) skeleton attach point
         if (attach != 0) {
             TagScope ts(0x51);  // src: GUESS (low) alloc tag scope
             TESActorBase* node = (TESActorBase*)ref->data.objectReference;  // src: GUESS (medium) ref's 3D node
@@ -53,11 +53,11 @@ extern "C" void sub_140198c30(QueuedActor* self /* src: GUESS (medium) */, Opaqu
                 z->refHandle = *pp;
             }
             if (((node->actorData.actorBaseFlags >> 5) & 1) == 0)  // not yet animating
-                Actor_CallCurrentProcess_96ba0(ref, &attach->unk48);
+                Actor_CallCurrentProcess_96ba0(ref, &attach->faceGenGeomEntry);
         }
 
-        if (self->unk2E8 != nullptr)  // havok world notify
-            QueuedHelmet_PostProcess_92880(self->unk2E8);  // retail 0x140198d26: rcx = self+0x2e8
+        if (self->queuedHelmet != nullptr)  // havok world notify
+            QueuedHelmet_PostProcess_92880(self->queuedHelmet);  // retail 0x140198d26: rcx = self+0x2e8
 
         long long* ch = ((char)ref->formType == '>') ? (long long*)ref : 0;  // src: GUESS (medium) '>'-type ref
         if (ch != 0 && TESObjectREFR_GetEditorDead((TESObjectREFR*)ch) == 0) {

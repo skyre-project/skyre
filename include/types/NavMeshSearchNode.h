@@ -28,7 +28,7 @@ struct NavMeshSearchNode {
     unsigned char _pad_3C[0xC];
     NavMeshSearchNode* next;                  // 48  // src: GUESS (confidence: medium) +0x48 (old: unk48)
     Struct_1404ea080* navVertex;              // 50  // src: GUESS (confidence: medium) +0x50 (old: unk50)
-    NavMeshSearchNode* unk58;                 // 58
+    NavMeshSearchNode* bucketNext;            // 58  // src: GUESS (confidence: medium) (next node in the same open-list bucket, popped as the new bucket head)
 };
 
 static_assert(sizeof(NavMeshSearchNode) == 0x60, "NavMeshSearchNode layout");
@@ -44,4 +44,4 @@ static_assert(offsetof(NavMeshSearchNode, unk30) == 0x30, "NavMeshSearchNode lay
 static_assert(offsetof(NavMeshSearchNode, unk38) == 0x38, "NavMeshSearchNode layout");
 static_assert(offsetof(NavMeshSearchNode, next) == 0x48, "NavMeshSearchNode layout");
 static_assert(offsetof(NavMeshSearchNode, navVertex) == 0x50, "NavMeshSearchNode layout");
-static_assert(offsetof(NavMeshSearchNode, unk58) == 0x58, "NavMeshSearchNode layout");
+static_assert(offsetof(NavMeshSearchNode, bucketNext) == 0x58, "NavMeshSearchNode layout");

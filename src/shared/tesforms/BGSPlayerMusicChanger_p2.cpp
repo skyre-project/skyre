@@ -78,7 +78,7 @@ int BGSPlayerMusicChanger::Revert() {
         request.k = 2;
         request.p = handle + 0x20;
         // +0x10 is the BSTEventSource subobject that receives the request
-        result = BSTEventSource_SendEvent_44ca0(&this->unk10, &request);
+        result = BSTEventSource_SendEvent_44ca0(&this->musicEventSource, &request);
         // clear the cached handle once the call has consumed it
         this->lastCellMusic = nullptr;
     }
@@ -98,11 +98,11 @@ void BGSPlayerMusicChanger::LoadGame(BGSLoadGameBuffer* idString /* src: GUESS (
         MusicArg arg;  // src: GUESS (medium)
         arg.flag = 2;
         arg.ptr = oldMusicType ? (char*)&oldMusicType->unk20 : nullptr;
-        BSTEventSource_SendEvent_44ca0(&this->unk10, &arg);
+        BSTEventSource_SendEvent_44ca0(&this->musicEventSource, &arg);
 
         arg.ptr = musicType ? (char*)&musicType->unk20 : nullptr;
         arg.flag = 0;
-        BSTEventSource_SendEvent_44ca0(&this->unk10, &arg);
+        BSTEventSource_SendEvent_44ca0(&this->musicEventSource, &arg);
 
         this->lastCellMusic = (BGSMusicType*)musicType;
     }

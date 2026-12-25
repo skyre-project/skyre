@@ -105,11 +105,11 @@ void BShkbHkxDB__DBTraits::Create(void* loadParam__p, void* unusedArg__p, void* 
             dbData->unk18 = 0;
             dbData->unk1C = 0x80000000u;
             *(void**)dbData = vtbl_141a05f70;
-            *(void**)&dbData->unk20 = 0;
+            *(void**)&dbData->resource = 0;
         }
         if (dbData) {
             ((void (*)(void*, void*))(*(const BShkbHkxDB__DBData_vtbl**)dbData)->PlatformLoad)(dbData, loadParam);
-            Opaque_140bc4800_child* child = (Opaque_140bc4800_child*)dbData->unk20;  // src: GUESS (medium)
+            Opaque_140bc4800_child* child = (Opaque_140bc4800_child*)dbData->resource;  // src: GUESS (medium)
             if (child) {
                 resultOut->unk00 = dbData;
                 *resultCode = 0;

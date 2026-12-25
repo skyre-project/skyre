@@ -12,9 +12,9 @@
 
 struct JpegInputStream {
     unsigned char _pad_0[0x10];
-    void* unk10;                              // 10
+    void* readCallback;                       // 10  // src: GUESS (confidence: high) (called with user data, buffer and size to refill input; returns bytes read)
     unsigned char _pad_18[0x8];
-    void* unk20;                              // 20
+    void* eofCallback;                        // 20  // src: GUESS (confidence: medium) (asked with user data whether input is exhausted before decoding continues)
     void* unk28;                              // 28
     int32_t bufferPos;                        // 30  std::int32_t  // src: GUESS (confidence: medium) +0x30 (old: unk30)
     uint32_t unk34;                           // 34  std::uint32_t
@@ -24,8 +24,8 @@ struct JpegInputStream {
 };
 
 static_assert(sizeof(JpegInputStream) == 0xC8, "JpegInputStream layout");
-static_assert(offsetof(JpegInputStream, unk10) == 0x10, "JpegInputStream layout");
-static_assert(offsetof(JpegInputStream, unk20) == 0x20, "JpegInputStream layout");
+static_assert(offsetof(JpegInputStream, readCallback) == 0x10, "JpegInputStream layout");
+static_assert(offsetof(JpegInputStream, eofCallback) == 0x20, "JpegInputStream layout");
 static_assert(offsetof(JpegInputStream, unk28) == 0x28, "JpegInputStream layout");
 static_assert(offsetof(JpegInputStream, bufferPos) == 0x30, "JpegInputStream layout");
 static_assert(offsetof(JpegInputStream, unk34) == 0x34, "JpegInputStream layout");

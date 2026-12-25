@@ -419,7 +419,7 @@ L11:
     }
 L13:
     BGSVisitProceduresInitActorLocation_SetInitialLocation((char*)outRec, (char*)rec->location);
-    outRec->unk1C = 1;
+    outRec->shouldRandomizeLocation = 1;
     ret = (rec->unkAF[0]);
     outRec->unk1D = ret;
 L14:

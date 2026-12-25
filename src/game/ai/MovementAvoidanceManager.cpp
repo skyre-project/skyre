@@ -221,13 +221,13 @@ unsigned int MovementAvoidanceManager::GetNClosestActorsWithinRangeOfPoint(float
     char ctx[8];
 
     {
-        LockHold hold((char*)&this->unk0C);
-        unsigned count = this->unk28;
+        LockHold hold((char*)&this->trackedActorsLock);
+        unsigned count = this->trackedActorCount;
         Functor f0;
         f0.vt = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
         f0.arr = &arr;
         BSTArrayBase_SetAllocSize(&arr.size, &f0, arr.cap, count, 0x30);
-        Struct_140793730_rec* rec = (Struct_140793730_rec*)(*(void**)&this->unk18);
+        Struct_140793730_rec* rec = (Struct_140793730_rec*)(*(void**)&this->trackedActors);
         for (unsigned i = 0; i < count; ++i, ++rec) {
             float x = rec->unk00;
             float y = rec->unk04;
@@ -333,12 +333,12 @@ MovementAvoidanceManager* MovementAvoidanceManager::DeletingDtor(char flags /* s
     SKD_FN(140794a90);
     // Base vtable is installed first; the derived one is restored before the delete path.
     (*(void**)this) = MovementAvoidanceManager_vftable;
-    if (*(void**)&this->unk18) {
-        BSTArrayHeapAllocator_Deallocate((void**)&this->unk18);
-        this->unk28 = 0;
+    if (*(void**)&this->trackedActors) {
+        BSTArrayHeapAllocator_Deallocate((void**)&this->trackedActors);
+        this->trackedActorCount = 0;
     }
-    BSTArrayBase_dtor_e0ca0(&this->unk28);
-    BSTArrayHeapAllocator_dtor(&this->unk18);
+    BSTArrayBase_dtor_e0ca0(&this->trackedActorCount);
+    BSTArrayHeapAllocator_dtor(&this->trackedActors);
     g_pMovementAvoidanceManager = 0;
     (*(void**)this) = IMovementAvoidanceManager_vftable;
     IMovementAvoidanceManager_pInstance = 0;
@@ -380,12 +380,12 @@ void** MovementAvoidanceManager::Destruct() {
     try {
         // install the derived vtable first, then release members before the base vtable
         (*(void**)(self)) = MovementAvoidanceManager_vftable;
-        if (*(void**)&self->unk18) {
-            ((void (*)(void* holder))BSTArrayHeapAllocator_Deallocate)(&self->unk18);
-            self->unk28 = 0;
+        if (*(void**)&self->trackedActors) {
+            ((void (*)(void* holder))BSTArrayHeapAllocator_Deallocate)(&self->trackedActors);
+            self->trackedActorCount = 0;
         }
-        BSTArrayBase_dtor_e0ca0(&self->unk28);
-        BSTArrayHeapAllocator_dtor(&self->unk18);
+        BSTArrayBase_dtor_e0ca0(&self->trackedActorCount);
+        BSTArrayHeapAllocator_dtor(&self->trackedActors);
         (*(void**)&g_pMovementAvoidanceManager) = 0;
         (*(void**)(self)) = IMovementAvoidanceManager_vftable;
         (*(void**)&IMovementAvoidanceManager_pInstance) = 0;
@@ -420,8 +420,8 @@ void MovementAvoidanceManager::Update() {
     unsigned int flags = hPlayer;  // src: GUESS (low)
     sub_1407948d0(&arrHandle, &flags);
     Struct_1407935f0_owner* guardOwner = 0;  // src: GUESS (low)
-    ((void* (*)(void* guard, void* lock))BSAutoLock_BSSpinLock_ctor)(&guardOwner, &this->unk0C);
-    BSTArray_Assign_94390(scrapArr, &this->unk18);
+    ((void* (*)(void* guard, void* lock))BSAutoLock_BSSpinLock_ctor)(&guardOwner, &this->trackedActorsLock);
+    BSTArray_Assign_94390(scrapArr, &this->trackedActors);
     Struct_1407935f0_owner* owner = guardOwner;  // src: GUESS (medium)
     if (owner) {
         _mm_lfence();

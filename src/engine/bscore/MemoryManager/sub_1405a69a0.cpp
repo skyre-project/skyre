@@ -76,7 +76,7 @@ extern "C" int sub_1405a69a0(JPEGDecoder* state /* src: GUESS (medium) */, int m
     case 0xDD:
         if (ReadBigEndianUInt16((MemoryManager*)state->vtable) != 4)
             return err("bad DRI len");
-        state->unk475C = ReadBigEndianUInt16((MemoryManager*)state->vtable);
+        state->mcusPerRestart = ReadBigEndianUInt16((MemoryManager*)state->vtable);
         return 1;
 
     case 0xDB:

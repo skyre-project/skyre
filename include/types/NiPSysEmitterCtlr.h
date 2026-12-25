@@ -200,9 +200,9 @@ struct NiPSysEmitterCtlr {
     float fracParticle;                       // 74  // src: FO4_PDB +0x74 (old: unk74)
     uint8_t lastActive;                       // 78  std::uint8_t  // src: FO4_PDB +0x78 (old: unk78)
     unsigned char _pad_79[0x7];
-    void* unk80;                              // 80
-    uint32_t unk88;                           // 88  std::uint32_t
-    uint32_t unk8C;                           // 8C  std::uint32_t
+    void* emitTimes;                          // 80  // src: GUESS (confidence: high) (float array of per-particle time offsets passed to the modifier's EmitParticles)
+    uint32_t emitTimeCapacity;                // 88  std::uint32_t  // src: GUESS (confidence: high) (allocated size of the float array, doubled when full)
+    uint32_t emitTimeCount;                   // 8C  std::uint32_t  // src: GUESS (confidence: high) (zeroed before emission and incremented for each time appended)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD __int64 ForwardToHandler(NiStream* handler /* src: GUESS (low) */); // sub_140f9a8d0
@@ -243,6 +243,6 @@ static_assert(offsetof(NiPSysEmitterCtlr, lastBirthRateInterpolator) == 0x68, "N
 static_assert(offsetof(NiPSysEmitterCtlr, lastScaledTime) == 0x70, "NiPSysEmitterCtlr layout");
 static_assert(offsetof(NiPSysEmitterCtlr, fracParticle) == 0x74, "NiPSysEmitterCtlr layout");
 static_assert(offsetof(NiPSysEmitterCtlr, lastActive) == 0x78, "NiPSysEmitterCtlr layout");
-static_assert(offsetof(NiPSysEmitterCtlr, unk80) == 0x80, "NiPSysEmitterCtlr layout");
-static_assert(offsetof(NiPSysEmitterCtlr, unk88) == 0x88, "NiPSysEmitterCtlr layout");
-static_assert(offsetof(NiPSysEmitterCtlr, unk8C) == 0x8C, "NiPSysEmitterCtlr layout");
+static_assert(offsetof(NiPSysEmitterCtlr, emitTimes) == 0x80, "NiPSysEmitterCtlr layout");
+static_assert(offsetof(NiPSysEmitterCtlr, emitTimeCapacity) == 0x88, "NiPSysEmitterCtlr layout");
+static_assert(offsetof(NiPSysEmitterCtlr, emitTimeCount) == 0x8C, "NiPSysEmitterCtlr layout");

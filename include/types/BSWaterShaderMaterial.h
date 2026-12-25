@@ -84,7 +84,7 @@ struct BSWaterShaderMaterial : public BSShaderMaterial {
     float aboveWaterFogRange;                 // 15C  // src: COMMUNITY +0x15C (old: unk15C)
     float aboveWaterFogAmount;                // 160  // src: COMMUNITY +0x160 (old: unk160)
     float underwaterFogDistFar;               // 164
-    float unk168;                             // 168
+    float underwaterFogRange;                 // 168  // src: GUESS (confidence: high) (UpdateWaterMaterial sets it to underwater fog far distance minus near)
     float underwaterFogAmount;                // 16C
     float fresnelAmount;                      // 170
     uint32_t unk174;                          // 174  std::uint32_t
@@ -151,7 +151,7 @@ static_assert(offsetof(BSWaterShaderMaterial, aboveWaterFogDistFar) == 0x158, "B
 static_assert(offsetof(BSWaterShaderMaterial, aboveWaterFogRange) == 0x15C, "BSWaterShaderMaterial layout");
 static_assert(offsetof(BSWaterShaderMaterial, aboveWaterFogAmount) == 0x160, "BSWaterShaderMaterial layout");
 static_assert(offsetof(BSWaterShaderMaterial, underwaterFogDistFar) == 0x164, "BSWaterShaderMaterial layout");
-static_assert(offsetof(BSWaterShaderMaterial, unk168) == 0x168, "BSWaterShaderMaterial layout");
+static_assert(offsetof(BSWaterShaderMaterial, underwaterFogRange) == 0x168, "BSWaterShaderMaterial layout");
 static_assert(offsetof(BSWaterShaderMaterial, underwaterFogAmount) == 0x16C, "BSWaterShaderMaterial layout");
 static_assert(offsetof(BSWaterShaderMaterial, fresnelAmount) == 0x170, "BSWaterShaderMaterial layout");
 static_assert(offsetof(BSWaterShaderMaterial, unk174) == 0x174, "BSWaterShaderMaterial layout");

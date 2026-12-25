@@ -666,7 +666,7 @@ unsigned PathManagerImpl::GetRayCastPath(u64* keyPtr /* src: GUESS (medium) */, 
     RefObj* raw = nullptr;  // src: GUESS (medium)
     {
         // lock held for the whole table walk; released by guard destructor
-        LockGuard_1411f5e60 guard((unsigned*)&self->unk1090);  // src: GUESS (medium)
+        LockGuard_1411f5e60 guard((unsigned*)&self->dataMapLock);  // src: GUESS (medium)
         uint64_t key = *keyPtr;  // src: GUESS (medium)
         unsigned hash;  // src: GUESS (medium)
         BSCRC32_CRC_8Bytes(&hash, key);
@@ -700,7 +700,7 @@ unsigned int PathManagerImpl::GetRayCastPathToNavmesh(u64* keyPtr /* src: GUESS 
     PathManagerImpl* self /* src: GUESS (medium) */ = this;  // src: GUESS (confidence: low) (read off the code: ctxB -> Struct_141207fd0)
     PathingTaskData* entryObj = 0;  // src: GUESS (medium)
     unsigned int result = 2;  // src: GUESS (medium)
-    char* lockWord = (char*)&self->unk1090;  // src: GUESS (medium)
+    char* lockWord = (char*)&self->dataMapLock;  // src: GUESS (medium)
     BSReadWriteLock_LockForRead(lockWord);
     {
         LockGuard_1411f5f80 guard{lockWord};  // src: GUESS (high)
@@ -718,7 +718,7 @@ unsigned int PathManagerImpl::GetRayCastPathToNavmesh(u64* keyPtr /* src: GUESS 
                         entryObj = (PathingTaskData*)entry->unk08;
                         if (entryObj) {
                             _InterlockedIncrement((volatile long*)&entryObj->_refCount);
-                            lockWord = (char*)&self->unk1090;
+                            lockWord = (char*)&self->dataMapLock;
                         }
                         result = PathingTaskData_GetRayCastPathToNavmesh(entryObj, (void*)ctxA, ctxB, ctxC, flag);
                         break;
@@ -859,7 +859,7 @@ char PathManagerImpl::CancelCurrentPathsAndPause() {
         if (owner && !owner[8])
             ((BSTaskletGroupData*)owner)->WaitForCompletion(false);
         sub_1411f6910(self);
-        char* lock1090 = (char*)&self->unk1090;  // src: GUESS (medium)
+        char* lock1090 = (char*)&self->dataMapLock;  // src: GUESS (medium)
         BSReadWriteLock_LockForWrite(lock1090);
         ClearDataMapFunctor_call(&self->unk10A0, &outBuf, 0);
         if (lock1090)

@@ -303,7 +303,7 @@ long long CombatPathingGoalPolicySearchWander::Destruct_1408ce880() {
     SKD_FN(1408ce880);
     CombatPathingGoalPolicySearchWander* self /* src: GUESS (low) */ = this;
     long long result = 0;  // src: GUESS (medium) value of the last refcount decrement
-    Struct_141202c70* subA = (Struct_141202c70*)self->unk20;  // src: GUESS (low) first refcounted sub-object
+    Struct_141202c70* subA = (Struct_141202c70*)self->losMap;  // src: GUESS (low) first refcounted sub-object
     if (subA) {
         result = (unsigned int)_InterlockedExchangeAdd((volatile long*)&subA->unk70, -1);
         if ((int)result == 1) {
@@ -311,7 +311,7 @@ long long CombatPathingGoalPolicySearchWander::Destruct_1408ce880() {
             operator_delete_sized(subA, 0x7a);  // retail frees (p, size); this was sub_1415a743c() with no arguments
         }
     }
-    BSPathingLOSGridMap* subB = (BSPathingLOSGridMap*)self->unk08;  // src: GUESS (low) second refcounted sub-object [retyped subB -> BSPathingLOSGridMap: GUESS (confidence: medium), read off the code]
+    BSPathingLOSGridMap* subB = (BSPathingLOSGridMap*)self->searchVolume;  // src: GUESS (low) second refcounted sub-object [retyped subB -> BSPathingLOSGridMap: GUESS (confidence: medium), read off the code]
     if (subB) {
         // last reference: tail-call the object's virtual slot 0 (destructor-style release)
         if (_InterlockedExchangeAdd((volatile long*)&subB->refCount, -1) == 1)
@@ -327,24 +327,24 @@ char* CombatPathingGoalPolicySearchWander::sub_1408ce940(void* src__p) {
     CombatPathingGoalPolicySearchWander* src /* src: GUESS (high) */ = (CombatPathingGoalPolicySearchWander*)src__p;
     long neg = -1;  // src: GUESS (high) (decrement delta for _InterlockedExchangeAdd)
     dst->unk00 = src->unk00;
-    Struct_1408ce940_srcRc* srcRc = (Struct_1408ce940_srcRc*)src->unk08;  // src: GUESS (medium)
-    Struct_1408ce940_dstRc* dstRc = (Struct_1408ce940_dstRc*)dst->unk08;  // src: GUESS (medium)
+    Struct_1408ce940_srcRc* srcRc = (Struct_1408ce940_srcRc*)src->searchVolume;  // src: GUESS (medium)
+    Struct_1408ce940_dstRc* dstRc = (Struct_1408ce940_dstRc*)dst->searchVolume;  // src: GUESS (medium)
     if ((char*)srcRc != (char*)dstRc) {
         if (srcRc)
             _InterlockedIncrement((volatile long*)&srcRc->unk80);
-        dst->unk08 = srcRc;
+        dst->searchVolume = srcRc;
         if (dstRc && _InterlockedExchangeAdd((volatile long*)&dstRc->unk80, neg) == 1)
             ((PolymorphicObject*)dstRc)->DeletingDtor(1);
     }
     dst->unk10 = src->unk10;
     dst->unk14 = src->unk14;
     dst->unk18 = src->unk18;
-    Struct_141202c70* srcRc2 = (Struct_141202c70*)src->unk20;  // src: GUESS (medium)
-    Struct_141202c70* dstRc2 = (Struct_141202c70*)dst->unk20;  // src: GUESS (medium)
+    Struct_141202c70* srcRc2 = (Struct_141202c70*)src->losMap;  // src: GUESS (medium)
+    Struct_141202c70* dstRc2 = (Struct_141202c70*)dst->losMap;  // src: GUESS (medium)
     if (srcRc2 != dstRc2) {
         if (srcRc2)
             _InterlockedIncrement((volatile long*)&srcRc2->unk70);
-        dst->unk20 = srcRc2;
+        dst->losMap = srcRc2;
         if (dstRc2 && _InterlockedExchangeAdd((volatile long*)&dstRc2->unk70, neg) == 1) {
             BSPathingLOSMap_dtor(dstRc2);
             int code = neg + 0x77;  // src: GUESS (low) (constant offset passed to callee)

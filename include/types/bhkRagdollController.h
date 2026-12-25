@@ -139,7 +139,7 @@ struct bhkRagdollController : public hkaRaycastInterface {
     uint64_t shareDataName;                   // 350  std::uint64_t  // src: GUESS (confidence: medium) (string set from Init's name argument or node name; key of the share data map)
     uint64_t shareData;                       // 358  std::uint64_t  // src: GUESS (confidence: medium) (ref-counted object cached by name in a map; holds the skeleton and mappers)
     uint64_t feedbackStartTime;               // 360  std::uint64_t  // src: GUESS (confidence: medium) (set to the timer when feedback starts; elapsed time is measured from it)
-    uint64_t unk368;                          // 368  std::uint64_t
+    uint64_t feedbackDuration;                // 368  std::uint64_t  // src: GUESS (confidence: high) (timer ticks; ragdoll is disabled once the time since feedbackStartTime exceeds it)
     uint64_t unk370;                          // 370  std::uint64_t
     uint32_t isRagdollEnabled;                // 378  std::uint32_t  // src: GUESS (confidence: medium) (stores the enable flag after constraints are added or removed)
     uint32_t unk37C;                          // 37C  std::uint32_t
@@ -269,7 +269,7 @@ static_assert(offsetof(bhkRagdollController, unk340) == 0x340, "bhkRagdollContro
 static_assert(offsetof(bhkRagdollController, shareDataName) == 0x350, "bhkRagdollController layout");
 static_assert(offsetof(bhkRagdollController, shareData) == 0x358, "bhkRagdollController layout");
 static_assert(offsetof(bhkRagdollController, feedbackStartTime) == 0x360, "bhkRagdollController layout");
-static_assert(offsetof(bhkRagdollController, unk368) == 0x368, "bhkRagdollController layout");
+static_assert(offsetof(bhkRagdollController, feedbackDuration) == 0x368, "bhkRagdollController layout");
 static_assert(offsetof(bhkRagdollController, unk370) == 0x370, "bhkRagdollController layout");
 static_assert(offsetof(bhkRagdollController, isRagdollEnabled) == 0x378, "bhkRagdollController layout");
 static_assert(offsetof(bhkRagdollController, unk37C) == 0x37C, "bhkRagdollController layout");

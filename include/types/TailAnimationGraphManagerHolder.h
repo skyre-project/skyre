@@ -49,7 +49,7 @@ struct TailAnimationGraphManagerHolder : public WeaponAnimationGraphManagerHolde
 
     // flat union member was: const TailAnimationGraphManagerHolder_vtbl* vtbl; // classhdr: vtable access
 
-    clib::BSTArray<void> unk18;               // 18  BSTArray<void>
+    clib::BSTArray<void> dependentManagers;   // 18  BSTArray<void>  // src: GUESS (confidence: medium) (array passed when adding and removing dependent animation managers)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD TailAnimationGraphManagerHolder* Construct(char* src);           // sub_140556e70
@@ -63,4 +63,4 @@ static_assert(sizeof(TailAnimationGraphManagerHolder) == 0x30, "TailAnimationGra
 static_assert(offsetof(TailAnimationGraphManagerHolder, _refCount) == 0x08, "TailAnimationGraphManagerHolder layout");
 static_assert(offsetof(TailAnimationGraphManagerHolder, pad0C) == 0x0C, "TailAnimationGraphManagerHolder layout");
 static_assert(offsetof(TailAnimationGraphManagerHolder, animationGraphManager) == 0x10, "TailAnimationGraphManagerHolder layout");
-static_assert(offsetof(TailAnimationGraphManagerHolder, unk18) == 0x18, "TailAnimationGraphManagerHolder layout");
+static_assert(offsetof(TailAnimationGraphManagerHolder, dependentManagers) == 0x18, "TailAnimationGraphManagerHolder layout");

@@ -173,7 +173,7 @@ static_assert(offsetof(NiParticleMeshes, alphaProperty) == 0x120, "NiParticleMes
 static_assert(offsetof(NiParticleMeshes, shaderProperty) == 0x128, "NiParticleMeshes layout");
 static_assert(offsetof(NiParticleMeshes, skinInstance) == 0x130, "NiParticleMeshes layout");
 static_assert(offsetof(NiParticleMeshes, rendererData) == 0x138, "NiParticleMeshes layout");
-static_assert(offsetof(NiParticleMeshes, unk140) == 0x140, "NiParticleMeshes layout");
+static_assert(offsetof(NiParticleMeshes, particleDataBlock) == 0x140, "NiParticleMeshes layout");
 static_assert(offsetof(NiParticleMeshes, vertexDesc) == 0x148, "NiParticleMeshes layout");
 static_assert(offsetof(NiParticleMeshes, type) == 0x150, "NiParticleMeshes layout");
 static_assert(offsetof(NiParticleMeshes, pad151) == 0x151, "NiParticleMeshes layout");

@@ -59,15 +59,15 @@ int BGSScene__SetCurrentActionCompleteFunctor::sub_1403a97a0(BGSSceneAction* act
             refPtr->SetCurrentScene((BGSScene*)ctx->owner);
     }
     if ((int)MenuTopicManager_pInstance->speaker == refHandle) return 1;
-    if (!(action->unk14 & 1)) goto L16;
+    if (!(action->runStateFlags & 1)) goto L16;
     if (!action->GetInPhaseRange(ctx->id)) {
         ((void (*)(void*, void*))(*(const BGSSceneAction_vtbl**)action)->EndAction)(action, ctx->owner);
         action->CleanUpActionActor((BGSScene*)ctx->owner);
         goto L22;
     }
-    if (!(action->unk14 & 1)) {
+    if (!(action->runStateFlags & 1)) {
     L16:
-        if (action->GetInPhaseRange(ctx->id) && !(action->unk14 & 2)) {
+        if (action->GetInPhaseRange(ctx->id) && !(action->runStateFlags & 2)) {
             char* newOwner;  // src: GUESS (low)
             if (refPtr && (char*)refPtr->GetCurrentScene() &&
                 (newOwner = ctx->owner, (char*)refPtr->GetCurrentScene() != newOwner)) {
@@ -78,7 +78,7 @@ int BGSScene__SetCurrentActionCompleteFunctor::sub_1403a97a0(BGSSceneAction* act
         }
     }
 L22: {
-    unsigned char actorFlags = action->unk14;  // src: GUESS (medium)
+    unsigned char actorFlags = action->runStateFlags;  // src: GUESS (medium)
     if (actorFlags & 1) {
         if (!(actorFlags & 2)) {
             if (!action->GetInPhaseRange(ctx->id + 1) && !action->Loops())

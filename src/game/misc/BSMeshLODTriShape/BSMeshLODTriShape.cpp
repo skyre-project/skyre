@@ -109,9 +109,9 @@ NiObject* BSMeshLODTriShape::CreateClone(void* cloningProcess /* src: GUESS (med
     TagScope scope(0x3D);  // src: GUESS (medium)
     Struct_14156f970_clone* clone = (Struct_14156f970_clone*)new BSMeshLODTriShape_14156f970();  // src: GUESS (high)
     BSTriShape_CopyMembers((char*)self, (char*)clone, cloningProcess);
-    clone->unk160 = this->unk160;
-    clone->unk164 = this->unk164;
-    clone->unk168 = this->unk168;
+    clone->unk160 = this->lod0TriangleCount;
+    clone->unk164 = this->lod1TriangleCount;
+    clone->unk168 = this->lod2TriangleCount;
     clone->unk108 = this->lodMode;
     return (NiObject*)(clone);
 }
@@ -123,7 +123,7 @@ void BSMeshLODTriShape::LoadBinary(NiStream* stream /* src: GUESS (high) */) {
     this->LoadBinary_140ef1c30(stream);
     NiBinaryStream* binStream = stream->iStr;  // src: GUESS (medium) (the stream's binary stream pointer)
     int bufferCount = 4;  // src: GUESS (low) (in/out count passed by pointer)
-    int bytesRead = (((int (*)(void*, void*, int, int*, int))binStream->_readFn))(binStream, &this->unk160, 0xC, &bufferCount, 1);  // src: GUESS (medium) (return value added to stream counter)
+    int bytesRead = (((int (*)(void*, void*, int, int*, int))binStream->_readFn))(binStream, &this->lod0TriangleCount, 0xC, &bufferCount, 1);  // src: GUESS (medium) (return value added to stream counter)
     *(int*)&binStream->_absoluteCurrentPos += bytesRead;
     return;  // src: GUESS (low)
 }
@@ -136,7 +136,7 @@ void BSMeshLODTriShape::SaveBinary(NiStream* ctx /* src: GUESS (medium) */) {
     NiBinaryStream* target = ctx->oStr;  // src: GUESS (low) object at ctx+0x2A0 (oStr)
     int version = 4;  // src: GUESS (low) value passed by address to the callee
     // target+0x18 is a raw function pointer slot in the stream object, not a vtable entry
-    int written = (*(int (**)(void*, void*, int, int*, int))(&target->_writeFn))(target, &this->unk160, 0xC, &version, 1);  // src: GUESS (low)
+    int written = (*(int (**)(void*, void*, int, int*, int))(&target->_writeFn))(target, &this->lod0TriangleCount, 0xC, &version, 1);  // src: GUESS (low)
     *(int*)&target->_absoluteCurrentPos += written;  // accumulate written count into the stream's counter
     return;  // src: GUESS (low)
 }
@@ -229,7 +229,7 @@ unsigned BSMeshLODTriShape::GetStartIndex() {
     if (flags & 0x80) {
         unsigned n = flags & ~0x80u;  // src: GUESS (medium)
         // per-LOD triangle counts start at +0x160
-        const uint32_t* counts = &this->unk160;  // src: GUESS (medium)
+        const uint32_t* counts = &this->lod0TriangleCount;  // src: GUESS (medium)
         for (unsigned i = 0; i < n; ++i)  // src: GUESS (high)
             total += counts[i];
     }
@@ -249,7 +249,7 @@ unsigned int BSMeshLODTriShape::GetNumPrimitivesAtLodMode(unsigned int countOrSl
     int pairSumB = 0;  // src: GUESS (low)
     unsigned int pairedCount = 0;  // src: GUESS (medium) entries covered by the paired loop
     if (countOrSlot >= 2) {
-        unsigned int* entry = &this->unk164;  // src: GUESS (medium)
+        unsigned int* entry = &this->lod1TriangleCount;  // src: GUESS (medium)
         s64 pairIterations = ((countOrSlot - 2) >> 1) + 1;  // src: GUESS (medium)
         pairedCount = 2 * (unsigned int)pairIterations;
         do {

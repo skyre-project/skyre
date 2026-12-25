@@ -14,7 +14,7 @@ extern "C" void* sub_1411a6f40(PngReadContext* ctx, unsigned size) {
             p = hook(ctx, size);
         else
             p = crt_malloc(size);
-        if (!p && (ctx->unk150 & 0x100000) == 0)
+        if (!p && (ctx->flags & 0x100000) == 0)
             png_error(ctx, "Out of Memory!");
         return p;
     }

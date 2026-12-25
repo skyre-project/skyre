@@ -567,7 +567,7 @@ static __forceinline char* NewProc() {
     if (p) {
         BSCullingProcess_ctor(p, 0);
         *(void**)p = vtbl_141868af8;
-        p->unk301F8 = 0;
+        p->appendLightState = 0;
         ((BSCullingProcess*)p)->Reset();
         BSCullingProcess_ReserveObjectArray(p);
     }
@@ -1175,7 +1175,7 @@ Main* Main::Construct(long long hwnd /* src: GUESS (medium) */, long long hInsta
     RefSwap(g_pBSShaderAccumulator_6, NewObj180(0x64));
     ((Struct_1406514e0_DAT_143436250*)g_pBSShaderAccumulator_6)->unk150 = 0x17;
     RefSwap(g_pBSShaderAccumulator_7, NewObj180(0x63));
-    this->unk1D8 = 0;
+    this->isDrawingFrozenWorld = 0;
     {
         void* p = MMAlloc(0x188);
         RefSwap(g_pNiCamera_2, p ? (char*)NiCamera_ctor(p) : 0);

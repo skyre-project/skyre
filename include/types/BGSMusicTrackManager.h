@@ -12,7 +12,7 @@
 
 struct BGSMusicTrackManager {
     unsigned char _pad_0[0xC];
-    uint32_t unk0C;                           // 0C  std::uint32_t
+    uint32_t listenerMapCapacity;             // 0C  std::uint32_t  // src: GUESS (confidence: high) (hash of the key is masked with this minus one to pick a listenerMap bucket)
     unsigned char _pad_10[0x8];
     void* trackTable;                         // 18  // src: GUESS (confidence: medium) +0x18 (old: unk18)
     unsigned char _pad_20[0xC0];
@@ -20,6 +20,6 @@ struct BGSMusicTrackManager {
 };
 
 static_assert(sizeof(BGSMusicTrackManager) == 0xE8, "BGSMusicTrackManager layout");
-static_assert(offsetof(BGSMusicTrackManager, unk0C) == 0x0C, "BGSMusicTrackManager layout");
+static_assert(offsetof(BGSMusicTrackManager, listenerMapCapacity) == 0x0C, "BGSMusicTrackManager layout");
 static_assert(offsetof(BGSMusicTrackManager, trackTable) == 0x18, "BGSMusicTrackManager layout");
 static_assert(offsetof(BGSMusicTrackManager, listenerMap) == 0xE0, "BGSMusicTrackManager layout");

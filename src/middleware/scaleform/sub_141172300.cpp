@@ -18,10 +18,10 @@ extern "C" void* DAT_14333bca8;
 
 extern "C" _A0x3b91968a__BSScaleformAllocatorPaged* sub_141172300(_A0x3b91968a__BSScaleformAllocatorPaged* self, char a2) {
     *(void**)self = BSScaleformAllocatorPaged_vftable;
-    Struct_141172300_v* v = (Struct_141172300_v*)self->unk18;
+    Struct_141172300_v* v = (Struct_141172300_v*)self->sysAlloc;
     if (v) {
         (*(void (**)(void*, int))(v->unk00))(v, 1);
-        self->unk18 = 0;
+        self->sysAlloc = 0;
     }
     self->unk10 = GSysMemoryMap_vftable;
     g_pBSScaleformAllocatorPaged = 0;

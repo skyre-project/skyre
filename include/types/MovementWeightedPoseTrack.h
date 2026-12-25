@@ -14,10 +14,10 @@ struct MovementWeightedPoseTrack {
     unsigned char _pad_0[0x8];
     void* poseData;                           // 08  // src: GUESS (confidence: medium) +0x8 (old: unk08)
     unsigned char _pad_10[0x8];
-    uint32_t unk18;                           // 18  std::uint32_t
+    uint32_t clipCount;                       // 18  std::uint32_t  // src: GUESS (confidence: high) (loop bound over the clip records in poseData)
     unsigned char _pad_1C[0x4];
 };
 
 static_assert(sizeof(MovementWeightedPoseTrack) == 0x20, "MovementWeightedPoseTrack layout");
 static_assert(offsetof(MovementWeightedPoseTrack, poseData) == 0x08, "MovementWeightedPoseTrack layout");
-static_assert(offsetof(MovementWeightedPoseTrack, unk18) == 0x18, "MovementWeightedPoseTrack layout");
+static_assert(offsetof(MovementWeightedPoseTrack, clipCount) == 0x18, "MovementWeightedPoseTrack layout");

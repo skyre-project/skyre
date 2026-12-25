@@ -519,7 +519,7 @@ char BGSProcedureSandboxExecState::EvaluateReferenceforUse(TESObjectREFR* self, 
                         NiAVObject* node3D = self_->Get3D2();  // src: GUESS (medium) (3D root used for marker lookup)
                         if (node3D) {
                             BSFurnitureMarkerNode* marker = BSFurnitureMarkerNode_FindBSFurnitureMarkerNode((char*)node3D);  // src: GUESS (medium) (furniture marker node)
-                            if (marker && marker->unk28 != 0) {
+                            if (marker && marker->markerCount != 0) {
                                 TESFurniture* baseObj = (TESFurniture*)(self_->data.objectReference);  // src: GUESS (medium)
                                 if (TESObjectACTI_GetCanInteract(baseObj, candidate) && self_->IsAnOwner((long long*)candidate, 1, 0)) {
                                     if (TESFurniture_CanSleepOn(baseObj)) {

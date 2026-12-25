@@ -225,7 +225,7 @@ long long BSTreeNode::UpdateParticleOrientations(float* params /* src: GUESS (me
             float sel = (d > 0.0f) ? params[6] : params[7];
             float a25 = params[5];
             int ti = (int)(v12 * 81.487328f) & 0x1ff;
-            float v33 = (g_UpdateBranchAnimations_Impl_data[ti] + this->unk164) * timeScale;
+            float v33 = (g_UpdateBranchAnimations_Impl_data[ti] + this->windPhaseOffset) * timeScale;
             float r1 = GetWindNoise(v33 * sel, 2);
             float r2 = GetWindNoise(v33 * params[8], 2);
             Vec4 outA, outB;

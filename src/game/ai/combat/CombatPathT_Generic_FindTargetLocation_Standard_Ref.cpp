@@ -189,8 +189,8 @@ long long CombatPathT_Generic_FindTargetLocation_Standard_Ref::SaveGame_14085e63
         ((PolymorphicObject*)refPtr)->DeletingDtor(1);
     PathingStreamSaveGame_dtor(holder);
     CombatObject_Save(stream, (VObj*)this->unk60);
-    CombatPathingSearchPolicyStandard_SaveGame((char*)&this->unk70, stream);
-    return CombatPathT_Save((char*)&this->unk88, stream);
+    CombatPathingSearchPolicyStandard_SaveGame((char*)&this->searchPolicy, stream);
+    return CombatPathT_Save((char*)&this->destination, stream);
 }
 // sub_14085e6f0  name: CombatPathT<CombatPathRequestGeneric<CombatPathingGoalPolicyFindTargetLocation,CombatPathingSearchPolicyStandard>,CombatPathDestinationRef>::LoadGame  // src: LE_MAP (?LoadGame@?$CombatPathT@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyFindTargetLocation@@VCombatPathingSearchPolicyStandard@@@@VCombatPathDestinationRef@@@@UAEXPAVBGSLoadGameBuffer@@@Z, matched by vtable slot 0x4 of ?$CombatPathT@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyFindTargetLocation@@VCombatPathingSearchPolicyStandard@@@@VCombatPathDestinationRef@@)
 // sub_14085e6f0: refresh cached refcounted refs at a1+0x38/+0x60 from a2, init subobjects, call sub_1408d8fd0 if state==6
@@ -226,8 +226,8 @@ long long CombatPathT_Generic_FindTargetLocation_Standard_Ref::LoadGame_14085e6f
         if (oldRef60 && _InterlockedExchangeAdd((volatile long*)&oldRef60->_refCount, -1) == 1)
             oldRef60->DeleteThis();
     }
-    CombatPathingSearchPolicyStandard_LoadGame(&this->unk70, src);
-    CombatPathDestinationRef_LoadGame(&this->unk88, src);
+    CombatPathingSearchPolicyStandard_LoadGame(&this->searchPolicy, src);
+    CombatPathDestinationRef_LoadGame(&this->destination, src);
     if ((int)this->state == 6)
         CombatPath_Queue((CombatPath*)this);
     return ret;  // src: GUESS (low)
@@ -236,7 +236,7 @@ long long CombatPathT_Generic_FindTargetLocation_Standard_Ref::LoadGame_14085e6f
 // sub_14085e850: dispatches on sub_1408dbeb0 result; stores 5 at +0x14 or runs cleanup/tail-call.
 void CombatPathT_Generic_FindTargetLocation_Standard_Ref::UpdateState_14085e850() {
     SKD_FN(14085e850);
-    int branch = CombatPathDestinationRef_Update((char*)&this->unk88, this) - 1;  // src: GUESS (low)
+    int branch = CombatPathDestinationRef_Update((char*)&this->destination, this) - 1;  // src: GUESS (low)
     if (branch == 0) {
         this->state = 5;
         return;
@@ -325,7 +325,7 @@ void* CombatPathT_Generic_FindTargetLocation_Standard_Ref::UpdatePathingRequest_
             _InterlockedIncrement((volatile long*)&ref->_refCount);
         request->unk138 = ref;
         request->unk140 = (void*)this->unk68;
-        _mm_storeu_si128((__m128i*)&request->unk148, _mm_loadu_si128((__m128i*)&this->unk70[0]));
+        _mm_storeu_si128((__m128i*)&request->unk148, _mm_loadu_si128((__m128i*)&this->searchPolicy[0]));
     } else {
         request = 0;
     }

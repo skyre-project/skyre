@@ -77,7 +77,7 @@ static_assert(offsetof(BGSSceneActionTimer, actorID) == 0x08, "BGSSceneActionTim
 static_assert(offsetof(BGSSceneActionTimer, startPhase) == 0x0C, "BGSSceneActionTimer layout");
 static_assert(offsetof(BGSSceneActionTimer, endPhase) == 0x0E, "BGSSceneActionTimer layout");
 static_assert(offsetof(BGSSceneActionTimer, flags) == 0x10, "BGSSceneActionTimer layout");
-static_assert(offsetof(BGSSceneActionTimer, unk14) == 0x14, "BGSSceneActionTimer layout");
+static_assert(offsetof(BGSSceneActionTimer, runStateFlags) == 0x14, "BGSSceneActionTimer layout");
 static_assert(offsetof(BGSSceneActionTimer, unk15) == 0x15, "BGSSceneActionTimer layout");
 static_assert(offsetof(BGSSceneActionTimer, unk16) == 0x16, "BGSSceneActionTimer layout");
 static_assert(offsetof(BGSSceneActionTimer, index) == 0x18, "BGSSceneActionTimer layout");

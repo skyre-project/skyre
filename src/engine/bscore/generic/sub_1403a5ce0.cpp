@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_1403a5ce0_found) == 0xB8, "Struct_1403a5ce0_found la
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned int key);  // 1401e5860
 
 extern "C" TESForm* sub_1403a5ce0(_A0x01a9fa1f__SceneResultsCallBack* self /* src: GUESS (medium) */) {
-    TESForm* found = TESForm_GetFormByNumericID(self->unk10);  // src: GUESS (medium)
+    TESForm* found = TESForm_GetFormByNumericID(self->sceneFormID);  // src: GUESS (medium)
     if (found) {
         // Byte at +0xB0 is an unnamed flag; when set, mark +0xB3.
         if (*((char*)&((BGSScene*)found)->isPlaying))

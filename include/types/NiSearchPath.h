@@ -27,7 +27,7 @@ struct NiSearchPath {
     // flat union member was: const NiSearchPath_vtbl* vtbl;                // classhdr: vtable access
 
     int32_t nextPath;                         // 08  std::int32_t  // src: FO4_PDB +0x8 (old: unk08)
-    uint8_t unk0C[260];                       // 0C  std::uint8_t [0x104]
+    uint8_t referencePath[260];               // 0C  std::uint8_t [0x104]  // src: GUESS (confidence: medium) (path string that GetNextSearchPath copies out and splits)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD bool GetNextSearchPath(void* outList /* src: GUESS (low) */, unsigned mode /* src: GUESS (low) */); // sub_140eaf0d0
@@ -38,4 +38,4 @@ struct NiSearchPath {
 
 static_assert(sizeof(NiSearchPath) == 0x110, "NiSearchPath layout");
 static_assert(offsetof(NiSearchPath, nextPath) == 0x08, "NiSearchPath layout");
-static_assert(offsetof(NiSearchPath, unk0C) == 0x0C, "NiSearchPath layout");
+static_assert(offsetof(NiSearchPath, referencePath) == 0x0C, "NiSearchPath layout");

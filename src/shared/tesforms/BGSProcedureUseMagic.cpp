@@ -170,10 +170,10 @@ void BGSProcedureUseMagic::Process(long long* arContext /* name src: FO4_PDB */)
         return;
 
     ProcedureMagicCastSlot* slot = (ProcedureMagicCastSlot*)((Struct_14048efa0_arContext*)arContext)->unk08;  // src: GUESS (low)
-    BGSAIWorldLocationRefRadius* handler = (BGSAIWorldLocationRefRadius*)slot->unk20;  // src: GUESS (low)
+    BGSAIWorldLocationRefRadius* handler = (BGSAIWorldLocationRefRadius*)slot->castLocation;  // src: GUESS (low)
     if (!handler || !handler->IsValid()) {
         ((void (*)(void*, long long*))(*(const BGSProcedureUseMagic_vtbl**)this)->InitExecState)(this, arContext);
-        handler = (BGSAIWorldLocationRefRadius*)slot->unk20;
+        handler = (BGSAIWorldLocationRefRadius*)slot->castLocation;
     }
 
     if (!handler || !handler->IsValid()) {
@@ -182,7 +182,7 @@ void BGSProcedureUseMagic::Process(long long* arContext /* name src: FO4_PDB */)
     }
 
     if (!((IAIWorldLocation*)handler)->IsInSameSpaceAs(actorRef)) {
-        long long cached = (long long)slot->unk30;  // src: GUESS (medium)
+        long long cached = (long long)slot->travelState;  // src: GUESS (medium)
         if (!cached) {
             long long newObj = 0;  // src: GUESS (medium)
             Opaque_14048efa0_mgr* mgr = (Opaque_14048efa0_mgr*)sub_14045adc0();  // src: GUESS (low)
@@ -190,9 +190,9 @@ void BGSProcedureUseMagic::Process(long long* arContext /* name src: FO4_PDB */)
             if (fac) {
                 newObj = (long long)((BSTDerivedCreator*)fac)->CreateImpl();
             }
-            *(long long*)&slot->unk30 = newObj;
+            *(long long*)&slot->travelState = newObj;
             BGSProcedureTravelExecState_Init((void*)newObj, handler);
-            cached = (long long)slot->unk30;
+            cached = (long long)slot->travelState;
             if (!cached)
                 return;
         }

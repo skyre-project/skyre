@@ -526,7 +526,7 @@ void* ExtraDataList::GetActivateData(TESForm* form /* src: GUESS (high) */) {
                 BSReadWriteLock_LockForRead(lock);
                 unsigned char needsPrompt = 0;  // src: GUESS (low) -- prompt-enabled flag
                 if (self->presence != nullptr)
-                    needsPrompt = (self->presence->unk16 >> 3) & 1;
+                    needsPrompt = (self->presence->presenceBits176To183 >> 3) & 1;
                 if (lock) BSReadWriteLock_UnlockForRead(lock);
                 if (needsPrompt != 0) {
                     Struct_1401680a0_promptList* promptList = (Struct_1401680a0_promptList*)self->GetExtraByType(0xb3);  // src: GUESS (medium) -- prompt table

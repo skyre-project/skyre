@@ -32,8 +32,8 @@ struct _A0x705fd51e__StoreEnchantedItemsVisitor : public InventoryChanges__IItem
 
     // flat union member was: const _A0x705fd51e__StoreEnchantedItemsVisitor_vtbl* vtbl; // classhdr: vtable access
 
-    clib::BSTScatterTable unk08;              // 08  BSTScatterTable
+    clib::BSTScatterTable enchantedItems;     // 08  BSTScatterTable  // src: GUESS (confidence: medium) (hash table of visited entries keyed by form ID)
 };
 
 static_assert(sizeof(_A0x705fd51e__StoreEnchantedItemsVisitor) == 0x38, "_A0x705fd51e__StoreEnchantedItemsVisitor layout");
-static_assert(offsetof(_A0x705fd51e__StoreEnchantedItemsVisitor, unk08) == 0x08, "_A0x705fd51e__StoreEnchantedItemsVisitor layout");
+static_assert(offsetof(_A0x705fd51e__StoreEnchantedItemsVisitor, enchantedItems) == 0x08, "_A0x705fd51e__StoreEnchantedItemsVisitor layout");

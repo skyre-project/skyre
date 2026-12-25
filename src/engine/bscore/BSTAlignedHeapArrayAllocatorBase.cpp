@@ -30,7 +30,7 @@ bool BSTAlignedHeapArrayAllocatorBase::Allocate(unsigned char alignment /* src: 
     Opaque_140ce1250_buffer* buffer = (Opaque_140ce1250_buffer*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, (unsigned long long)(unsigned int)(elemSize * (int)count), alignment, true);  // src: GUESS (medium)
     out->buffer = buffer;
     if (buffer)
-        out->unk08 = count;
+        out->capacity = count;
     return buffer != 0;
 }
 
@@ -40,8 +40,8 @@ bool BSTAlignedHeapArrayAllocatorBase::Reallocate(unsigned char align /* src: GU
     SKD_FN(140ce12e0);
     BSTAlignedHeapArrayAllocatorBase* buf /* src: GUESS (medium) */ = this;
     unsigned int newCap = minCount;  // src: GUESS (medium)
-    if (buf->unk08 * 2 > minCount)
-        newCap = buf->unk08 * 2;
+    if (buf->capacity * 2 > minCount)
+        newCap = buf->capacity * 2;
     if (buf->buffer == 0) {
         unsigned int minCap = 4;  // src: GUESS (medium)
         if (newCap > minCap)
@@ -51,7 +51,7 @@ bool BSTAlignedHeapArrayAllocatorBase::Reallocate(unsigned char align /* src: GU
         void* newPtr = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, (unsigned long long)(unsigned int)(elemSize * minCap), align, 1);  // src: GUESS (medium)
         buf->buffer = newPtr;
         if (newPtr)
-            buf->unk08 = minCap;
+            buf->capacity = minCap;
         return newPtr != 0;
     } else {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -75,7 +75,7 @@ bool BSTAlignedHeapArrayAllocatorBase::Reallocate(unsigned char align /* src: GU
                 MemoryManager_Instance_cbuffer.Deallocate(oldPtr, 1);
             }
             buf->buffer = newData;
-            buf->unk08 = newCap;
+            buf->capacity = newCap;
         }
         return ok;  // src: GUESS (low)
     }

@@ -125,7 +125,7 @@ struct TempStr {
 void BSSaveDataSystemUtility__Entry::Destruct() {
     SKD_FN(14062c140);
     try {
-        Opaque_140629280_blob* slotData = (Opaque_140629280_blob*)this->unk160;  // src: GUESS (low)
+        Opaque_140629280_blob* slotData = (Opaque_140629280_blob*)this->headerData;  // src: GUESS (low)
         if (slotData) {
             // one-time init guard before releasing through the global memory manager
             if (MemoryManager_Instance_uiinitFence != 2)
@@ -134,7 +134,7 @@ void BSSaveDataSystemUtility__Entry::Destruct() {
         }
         // release the embedded string/pointer members (FreeBlockAndNull on each slot)
         FreeBlockAndNull((void**)&this->characterName);
-        FreeBlockAndNull((void**)&this->unk140);
+        FreeBlockAndNull((void**)&this->playTimeText);
         FreeBlockAndNull((void**)&this->locationName);
         FreeBlockAndNull((void**)&this->unk120);
         if (this->fileNamePtr.data)
@@ -261,7 +261,7 @@ check_valid:
         uint32_t szAfterDate = --arr.base.size;  // src: GUESS (medium) token count after date
 
         const char* pLoc = arr.data[szAfterDate - 1].data;  // src: GUESS (medium) location token
-        BSString_Set_0d710((BSStr*)&this->unk140, pLoc ? pLoc : def, 0);
+        BSString_Set_0d710((BSStr*)&this->playTimeText, pLoc ? pLoc : def, 0);
         FreeBlockAndNull((void**)&arr.data[arr.base.size - 1]);
         uint32_t szAfterLoc = --arr.base.size;  // src: GUESS (medium) token count after location
 

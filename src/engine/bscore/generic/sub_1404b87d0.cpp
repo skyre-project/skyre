@@ -56,7 +56,7 @@ extern "C" void bhkRigidBody_SetAngularVelocity(bhkRigidBody* self, void* arg); 
 extern "C" char sub_1404b87d0(_A0xfb1f2ecb__PhysicsWorldHandler* owner /* src: GUESS (low) */, Struct_1404b87d0_list* list /* src: GUESS (low) */, float* linVel /* src: GUESS (medium) */, float* angVel /* src: GUESS (medium) */) {
     typedef char (*FnC)(char*, void*);
     char retVal = (char)(uintptr_t)((char*)owner);  // src: GUESS (medium)
-    char* child = (char*)owner->unk08;  // src: GUESS (medium)
+    char* child = (char*)owner->physicsWorld;  // src: GUESS (medium)
     if (child) {
         retVal = (*(char (**)(char*, char*, unsigned int, unsigned int, int, char))(*(char**)child + 0x1a8))(
             child, (char*)list, 1, 1, owner->unk10, 1);

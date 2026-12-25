@@ -306,7 +306,7 @@ void MistMenu::RotateModel(float angleDelta /* src: GUESS (medium) */) {
         _mm_storeu_ps((float*)&node->unk48, _mm_loadu_ps((float*)outXform));
         _mm_storeu_ps((float*)&node->unk58, _mm_loadu_ps((float*)outXform + 4));
         node->unk68 = outXform->unk20;
-        bhkNiCollisionObject_ResetSim(((BSResourceEntry*)this->loadScreenModelHandle.entry)->unk28, 1);
+        bhkNiCollisionObject_ResetSim(((BSResourceEntry*)this->loadScreenModelHandle.entry)->loadedObject, 1);
         ctrlHandle = (Struct_140965490*)*(char**)&this->loadScreenModelHandle.entry;
         callbackArg = 0;
         NiAVObject_Update((void**)ctrlHandle->unk28, &callbackArg);

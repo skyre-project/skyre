@@ -37,7 +37,7 @@ extern "C" unsigned int sub_1407f8400(ProjectileManagerState* refData /* src: GU
     unsigned* threadFlag = (unsigned*)(*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768);  // src: GUESS (medium)
     TagScope scope(threadFlag);  // src: GUESS (high)
     Struct_1407f8400_lockObj* lockGuard = 0;  // src: GUESS (medium)
-    unsigned int status = (unsigned int)(size_t)BSAutoLock_BSSpinLock_ctor(&lockGuard, &refData->unk50);  // src: GUESS (low)
+    unsigned int status = (unsigned int)(size_t)BSAutoLock_BSSpinLock_ctor(&lockGuard, &refData->projectileListLock);  // src: GUESS (low)
     unsigned i = 0;  // src: GUESS (high)
     if (self_->unk48 != 0) {
         for (;;) {
@@ -51,7 +51,7 @@ extern "C" unsigned int sub_1407f8400(ProjectileManagerState* refData /* src: GU
             if (!(entry->formFlags & 0x200000)) {
                 status = entry->Check3DLoaded();  // src: GUESS (low)
                 if ((unsigned char)status) {
-                    BSTArray_PushBack_04e50(&refData->unk08, base + byteOff);
+                    BSTArray_PushBack_04e50(&refData->unlimitedProjectiles, base + byteOff);
                     goto LABEL_7;
                 }
             }

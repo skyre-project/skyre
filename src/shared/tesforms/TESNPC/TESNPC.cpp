@@ -1105,7 +1105,7 @@ void TESNPC::InitializeData() {
     ((Struct_1403bbd80_playerSkills*)(&this->playerSkills))->unk10 = 0x505;
     ((Struct_1403bbd80_playerSkills*)(&this->playerSkills))->unk22 = 0;
     ((Struct_1403bbd80_playerSkills*)(&this->playerSkills))->unk2A = 0;
-    this->unk241 = 1;
+    this->gearedUpWeaponCount = 1;
     this->ClearHeadParts();  // FreeHeadParts
     this->originalRace = nullptr;
     this->faceNPC = nullptr;
@@ -1238,7 +1238,7 @@ void TESNPC::Copy(TESForm* apCopy /* name src: FO4_PDB */) {
     BGSPerkRankArray_CopyComponent((char*)&(*(void**)&static_cast<BGSPerkRankArray&>(*this)), apCopy);
 
     *(Block2C*)&this->playerSkills.values[0] = *(const Block2C*)((Struct_1403bdd00_apCopy*)apCopy)->unk190;
-    this->unk241 = ((TESNPC*)apCopy)->unk241;
+    this->gearedUpWeaponCount = ((TESNPC*)apCopy)->gearedUpWeaponCount;
     BSFixedString_assign_b11e0((char**)&this->shortName, (char**)&((TESNPC*)apCopy)->shortName);
 
     char* vtbl = *(char**)this;  // src: GUESS (medium)
@@ -2283,7 +2283,7 @@ void TESNPC::InitDefaultWorn(Actor* ref /* src: GUESS (high) */, Opaque_1403c444
         }
 
         if (equipBest && !ref->IsDead(true)) {
-            u8 maxEquip = this->unk241;  // src: GUESS (medium) (a1+0x241 equip count)
+            u8 maxEquip = this->gearedUpWeaponCount;  // src: GUESS (medium) (a1+0x241 equip count)
             float score[10];
             char** cand[10];
             char** sorted[10];

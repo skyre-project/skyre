@@ -21,7 +21,7 @@ struct BGSAutoWater {
     uint8_t pad0001;                          // 01  std::uint8_t
     uint16_t pad0002;                         // 02  std::uint16_t
     uint32_t pad0004;                         // 04  std::uint32_t
-    uint8_t unk0008[8224];                    // 08  std::uint8_t [0x2020]
+    uint8_t flowMapSlotPool[8224];            // 08  std::uint8_t [0x2020]  // src: GUESS (confidence: medium) (pool of 128 chunks with a free queue, popped when loading a flow map)
     clib::BSTArray<BSMultiBoundAABB*> multiBounds; // 2028  BSTArray<NiPointer<BSMultiBoundAABB>>
     NiAVObject* defaultCellWaterObject;       // 2040  NiPointer<NiAVObject>
     NiAVObject* defaultCellWaterRipplesObject; // 2048  NiPointer<NiAVObject>
@@ -38,7 +38,7 @@ static_assert(sizeof(BGSAutoWater) == 0x2050, "BGSAutoWater layout");
 static_assert(offsetof(BGSAutoWater, pad0001) == 0x01, "BGSAutoWater layout");
 static_assert(offsetof(BGSAutoWater, pad0002) == 0x02, "BGSAutoWater layout");
 static_assert(offsetof(BGSAutoWater, pad0004) == 0x04, "BGSAutoWater layout");
-static_assert(offsetof(BGSAutoWater, unk0008) == 0x08, "BGSAutoWater layout");
+static_assert(offsetof(BGSAutoWater, flowMapSlotPool) == 0x08, "BGSAutoWater layout");
 static_assert(offsetof(BGSAutoWater, multiBounds) == 0x2028, "BGSAutoWater layout");
 static_assert(offsetof(BGSAutoWater, defaultCellWaterObject) == 0x2040, "BGSAutoWater layout");
 static_assert(offsetof(BGSAutoWater, defaultCellWaterRipplesObject) == 0x2048, "BGSAutoWater layout");

@@ -31,9 +31,9 @@ struct TagScope {
 __int64 BSLODTriShape::CopyMembers(BSLODTriShape* dest /* src: GUESS (medium) */, __int64 context /* src: GUESS (low) */) {
     SKD_FN(140f1b2d0);
     sub_140f17b80(this, dest, context);
-    dest->unk138 = this->unk138;
-    dest->unk13C = this->unk13C;
-    dest->unk140 = this->unk140;
+    dest->lod0TriangleCount = this->lod0TriangleCount;
+    dest->lod1TriangleCount = this->lod1TriangleCount;
+    dest->lod2TriangleCount = this->lod2TriangleCount;
     unsigned char value = this->lodMode;  // src: GUESS (medium)
     dest->lodMode = value;
     return value;  // src: GUESS (low)
@@ -52,7 +52,7 @@ int BSLODTriShape::GetStartIndex() {
         unsigned pairedCount = 0;  // src: GUESS (low)
         if (segmentCount >= 2) {
             // walk the dword pairs at 0x138/0x13c two at a time
-            int* ptr = &this->unk13C;  // src: GUESS (medium)
+            int* ptr = &this->lod1TriangleCount;  // src: GUESS (medium)
             u64 remaining = ((segmentCount - 2) >> 1) + 1;  // src: GUESS (low)
             pairedCount = 2 * (unsigned)remaining;
             do {

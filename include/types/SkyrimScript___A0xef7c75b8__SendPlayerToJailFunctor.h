@@ -17,8 +17,8 @@ struct SkyrimScript___A0xef7c75b8__SendPlayerToJailFunctor {
 
     uint32_t _refCount;                       // 08  mutable volatile std::uint32_t
     uint32_t stackID;                         // 0C  VMStackID
-    uint32_t unk10;                           // 10  std::uint32_t
-    uint8_t unk14;                            // 14  std::uint8_t
+    uint32_t factionFormID;                   // 10  std::uint32_t  // src: GUESS (confidence: high) (looked up with GetFormByNumericID, checked as a faction, passed to GoToPrison)
+    uint8_t jailFlags;                        // 14  std::uint8_t  // src: GUESS (confidence: medium) (bits 1 and 2 are passed as the two bool arguments of GoToPrison)
     unsigned char _pad_15[0x3];
     void* vm;                                 // 18  // src: EXE +0x18 (old: unk18)
 
@@ -32,6 +32,6 @@ struct SkyrimScript___A0xef7c75b8__SendPlayerToJailFunctor {
 static_assert(sizeof(SkyrimScript___A0xef7c75b8__SendPlayerToJailFunctor) == 0x20, "SkyrimScript___A0xef7c75b8__SendPlayerToJailFunctor layout");
 static_assert(offsetof(SkyrimScript___A0xef7c75b8__SendPlayerToJailFunctor, _refCount) == 0x08, "SkyrimScript___A0xef7c75b8__SendPlayerToJailFunctor layout");
 static_assert(offsetof(SkyrimScript___A0xef7c75b8__SendPlayerToJailFunctor, stackID) == 0x0C, "SkyrimScript___A0xef7c75b8__SendPlayerToJailFunctor layout");
-static_assert(offsetof(SkyrimScript___A0xef7c75b8__SendPlayerToJailFunctor, unk10) == 0x10, "SkyrimScript___A0xef7c75b8__SendPlayerToJailFunctor layout");
-static_assert(offsetof(SkyrimScript___A0xef7c75b8__SendPlayerToJailFunctor, unk14) == 0x14, "SkyrimScript___A0xef7c75b8__SendPlayerToJailFunctor layout");
+static_assert(offsetof(SkyrimScript___A0xef7c75b8__SendPlayerToJailFunctor, factionFormID) == 0x10, "SkyrimScript___A0xef7c75b8__SendPlayerToJailFunctor layout");
+static_assert(offsetof(SkyrimScript___A0xef7c75b8__SendPlayerToJailFunctor, jailFlags) == 0x14, "SkyrimScript___A0xef7c75b8__SendPlayerToJailFunctor layout");
 static_assert(offsetof(SkyrimScript___A0xef7c75b8__SendPlayerToJailFunctor, vm) == 0x18, "SkyrimScript___A0xef7c75b8__SendPlayerToJailFunctor layout");

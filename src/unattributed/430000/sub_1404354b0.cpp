@@ -60,11 +60,11 @@ extern "C" char sub_1404354b0(BSFaceGenModel* faceGenModel /* src: GUESS (medium
     if (!sub_140427f00(modelPath, &holder, &v17)) {
         char* newHandle = (char*)holder->unk58;  // src: GUESS (medium)
         FaceGenHeadMeshRecord* meshData = (FaceGenHeadMeshRecord*)faceGenModel->modelMeshData;  // src: GUESS (medium)
-        NiRefObject* oldHandle = (NiRefObject*)meshData->unk20;  // src: GUESS (medium)
+        NiRefObject* oldHandle = (NiRefObject*)meshData->dynamicMorphData;  // src: GUESS (medium)
         if ((char*)oldHandle != newHandle) {
             if (newHandle)
                 _InterlockedIncrement((volatile long*)&((NiRefObject*)newHandle)->_refCount);
-            meshData->unk20 = newHandle;
+            meshData->dynamicMorphData = newHandle;
             if (oldHandle && _InterlockedExchangeAdd((volatile long*)&oldHandle->_refCount, -1) == 1)
                 oldHandle->DeleteThis();
         }

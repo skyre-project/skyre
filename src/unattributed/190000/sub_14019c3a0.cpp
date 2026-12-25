@@ -28,7 +28,7 @@ extern "C" void sub_14019c3a0(Struct_140195980* owner /* src: GUESS (low) */, Qu
     QueuedReference* refPtr = ref;  // copy of ref whose address is passed on (src: GUESS (low))
     if (ref)
         _InterlockedIncrement((volatile long*)&ref->refCount);
-    SynchronizedPriorityQueue* mgr = ctx->unk70;  // src: GUESS (low)
+    SynchronizedPriorityQueue* mgr = ctx->taskQueue;  // src: GUESS (low)
     unsigned int flags = ref->taskKey;  // src: GUESS (low)
     SynchronizedQueue* slot = (SynchronizedQueue*)((char**)mgr->queues)[(unsigned char)(flags >> 16)];  // src: GUESS (low)
     Struct_14019c3a0_lockRec* lockState;  // src: GUESS (low)

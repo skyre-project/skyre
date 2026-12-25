@@ -328,7 +328,7 @@ MovementPlannerAgentNavmeshBounds* MovementPlannerAgentNavmeshBounds::Construct(
   this->pendingObstacles = nullptr;
   this->unk58 = 0x80000000;
   cur = (char*)&this->unk58;
-  CALL(BSTArrayBase_ctor((char*)&this->unk300));
+  CALL(BSTArrayBase_ctor((char*)&this->boundPolygonCount));
   this->path = nullptr;
   this->normalizedPathSpeed = 0x3F800000;
   // lazy one-time init of the memory manager guard
@@ -605,14 +605,14 @@ __int64 MovementPlannerAgentNavmeshBounds::SaveGame(PathingStreamSaveGame* visit
   ((void (*)(void*, unsigned int))(*(const PathingStreamSaveGame_vtbl**)(visitor))->DoWrite_4)(visitor, this->state);
   ((void (*)(void*, float))(*(const PathingStreamSaveGame_vtbl**)(visitor))->DoWrite_1)(visitor, this->normalizedDeceleration);
   ((void (*)(void*, float))(*(const PathingStreamSaveGame_vtbl**)(visitor))->DoWrite_1)(visitor, this->timeSinceLastRequest);
-  unsigned int count = this->unk300;  // src: GUESS (medium) element count for the loop
+  unsigned int count = this->boundPolygonCount;  // src: GUESS (medium) element count for the loop
   ((void (*)(void*, unsigned int))(*(const PathingStreamSaveGame_vtbl**)(visitor))->DoWrite_4)(visitor, count);
   if (count) {
     ptrdiff_t stride_off = 0;  // src: GUESS (medium) byte offset into the element array
     do {
-      char* elem = (char*)&this->unk60;  // src: GUESS (low) inline element array base
+      char* elem = (char*)&this->boundPolygons;  // src: GUESS (low) inline element array base
       if (this->unk58 >= 0)
-        elem = (char*)this->unk60;
+        elem = (char*)this->boundPolygons;
       sub_141248320(elem + stride_off, visitor);
       stride_off += 0xA8;
       --count;

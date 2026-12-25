@@ -5032,9 +5032,9 @@ unsigned int TESObjectREFR::DetachHavok() {
         *tagSlot = 0x34;
         LOADED_REF_DATA* loadedRelease = self->loadedData;  // src: GUESS (low)
         if (loadedRelease) {
-            NiRefObject* refHeld = (NiRefObject*)loadedRelease->unk70;  // src: GUESS (medium) refcounted object
+            NiRefObject* refHeld = (NiRefObject*)loadedRelease->triggerPhantom;  // src: GUESS (medium) refcounted object
             if (refHeld) {
-                loadedRelease->unk70 = 0;
+                loadedRelease->triggerPhantom = 0;
                 if (_InterlockedExchangeAdd((volatile long*)&refHeld->_refCount, -1) == 1) {
                     refHeld->DeleteThis();
                 }
@@ -6154,7 +6154,7 @@ void TESObjectREFR::InitHavokForPlaceableWater() {
           v6 = (bhkSerializable*)v12;
         }
         ((BaseExtraList*)&this->extraList)->SetWaterData((BGSWaterCollisionManager__bhkAutoWater*)v12);
-        Struct_1402ebd20_v25* v25 = (Struct_1402ebd20_v25*)&this->parentCell->unk0D8;
+        Struct_1402ebd20_v25* v25 = (Struct_1402ebd20_v25*)&this->parentCell->autoWaterObjects;
         unsigned v26 = PushSlot((char*)v25);
         if (v26 != 0xffffffffu)
           ((char**)v25->unk00)[v26] = (char*)v12;

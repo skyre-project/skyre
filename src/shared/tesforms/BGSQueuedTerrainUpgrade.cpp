@@ -294,7 +294,7 @@ void BGSQueuedTerrainUpgrade::ReleaseSlots() {
         ++slotPtr;
         --slotsLeft;
     } while (slotsLeft);
-    this->unk14 = 1;
+    this->isCancelled = 1;
 }
 
 // sub_14051c4b0  name: BGSQueuedTerrainUpgrade::`scalar deleting destructor'  // src: LE_MAP (??_GBGSQueuedTerrainUpgrade@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSQueuedTerrainUpgrade)

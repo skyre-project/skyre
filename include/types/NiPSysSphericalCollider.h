@@ -106,13 +106,13 @@ struct NiPSysSphericalCollider : public NiPSysCollider {
     float positionX;                          // 54  // src: FNV_XBOX_PDB +0x54 (old: unk54)
     float positionY;                          // 58  // src: FNV_XBOX_PDB +0x58 (old: unk58)
     float positionZ;                          // 5C  // src: FNV_XBOX_PDB +0x5C (old: unk5C)
-    uint8_t unk60[32];                        // 60  std::uint8_t [0x20]
+    uint8_t cachedColliderWorld[32];          // 60  std::uint8_t [0x20]  // src: GUESS (confidence: high) (compared by UpdateCachedTransforms with the collider object's world transform)
     uint32_t unk80;                           // 80  std::uint32_t
     uint32_t unk84;                           // 84  std::uint32_t
     uint32_t unk88;                           // 88  std::uint32_t
     uint32_t unk8C;                           // 8C  std::uint32_t
     uint32_t unk90;                           // 90  std::uint32_t
-    uint8_t unk94[32];                        // 94  std::uint8_t [0x20]
+    uint8_t cachedSystemWorld[32];            // 94  std::uint8_t [0x20]  // src: GUESS (confidence: high) (compared by UpdateCachedTransforms with the particle system's world transform)
     uint32_t unkB4;                           // B4  std::uint32_t
     uint32_t unkB8;                           // B8  std::uint32_t
     uint32_t unkBC;                           // BC  std::uint32_t
@@ -155,13 +155,13 @@ static_assert(offsetof(NiPSysSphericalCollider, radiusSq) == 0x50, "NiPSysSpheri
 static_assert(offsetof(NiPSysSphericalCollider, positionX) == 0x54, "NiPSysSphericalCollider layout");
 static_assert(offsetof(NiPSysSphericalCollider, positionY) == 0x58, "NiPSysSphericalCollider layout");
 static_assert(offsetof(NiPSysSphericalCollider, positionZ) == 0x5C, "NiPSysSphericalCollider layout");
-static_assert(offsetof(NiPSysSphericalCollider, unk60) == 0x60, "NiPSysSphericalCollider layout");
+static_assert(offsetof(NiPSysSphericalCollider, cachedColliderWorld) == 0x60, "NiPSysSphericalCollider layout");
 static_assert(offsetof(NiPSysSphericalCollider, unk80) == 0x80, "NiPSysSphericalCollider layout");
 static_assert(offsetof(NiPSysSphericalCollider, unk84) == 0x84, "NiPSysSphericalCollider layout");
 static_assert(offsetof(NiPSysSphericalCollider, unk88) == 0x88, "NiPSysSphericalCollider layout");
 static_assert(offsetof(NiPSysSphericalCollider, unk8C) == 0x8C, "NiPSysSphericalCollider layout");
 static_assert(offsetof(NiPSysSphericalCollider, unk90) == 0x90, "NiPSysSphericalCollider layout");
-static_assert(offsetof(NiPSysSphericalCollider, unk94) == 0x94, "NiPSysSphericalCollider layout");
+static_assert(offsetof(NiPSysSphericalCollider, cachedSystemWorld) == 0x94, "NiPSysSphericalCollider layout");
 static_assert(offsetof(NiPSysSphericalCollider, unkB4) == 0xB4, "NiPSysSphericalCollider layout");
 static_assert(offsetof(NiPSysSphericalCollider, unkB8) == 0xB8, "NiPSysSphericalCollider layout");
 static_assert(offsetof(NiPSysSphericalCollider, unkBC) == 0xBC, "NiPSysSphericalCollider layout");

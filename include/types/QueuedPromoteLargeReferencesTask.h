@@ -38,7 +38,7 @@ struct QueuedPromoteLargeReferencesTask : public QueuedPromoteReferencesTask {
 
     // flat union member was: const QueuedPromoteLargeReferencesTask_vtbl* vtbl; // classhdr: vtable access
 
-    int32_t unk50;                            // 50  std::int32_t
+    int32_t gridKey;                          // 50  std::int32_t  // src: GUESS (confidence: medium) (given the grid key on creation, stored in each ref's owner cell data)
     unsigned char _pad_54[0x4];
 
     // ---- class methods (classhdr.py) ----
@@ -56,4 +56,4 @@ static_assert(offsetof(QueuedPromoteLargeReferencesTask, unk10) == 0x10, "Queued
 static_assert(offsetof(QueuedPromoteLargeReferencesTask, refDataArray) == 0x18, "QueuedPromoteLargeReferencesTask layout");
 static_assert(offsetof(QueuedPromoteLargeReferencesTask, promotedRefsArray) == 0x30, "QueuedPromoteLargeReferencesTask layout");
 static_assert(offsetof(QueuedPromoteLargeReferencesTask, owner) == 0x48, "QueuedPromoteLargeReferencesTask layout");
-static_assert(offsetof(QueuedPromoteLargeReferencesTask, unk50) == 0x50, "QueuedPromoteLargeReferencesTask layout");
+static_assert(offsetof(QueuedPromoteLargeReferencesTask, gridKey) == 0x50, "QueuedPromoteLargeReferencesTask layout");

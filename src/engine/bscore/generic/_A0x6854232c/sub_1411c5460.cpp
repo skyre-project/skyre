@@ -18,11 +18,11 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" _A0x6854232c__PathSmootherRayCastBuildNodesForLargeZDelta* sub_1411c5460(_A0x6854232c__PathSmootherRayCastBuildNodesForLargeZDelta* self /* src: GUESS (high) */, char flags /* src: GUESS (medium) */) {
     Guard g{((char*)self)};  // src: GUESS (low)
     *(void**)self = PathSmootherRayCastBuildNodesForLargeZDelta_vftable;
-    if (self->unk18) {
-        BSScrapArrayAllocator_Deallocate(&self->unk10);  // BSScrapArray::Clear
-        self->unk28 = 0;
+    if (self->nodeData) {
+        BSScrapArrayAllocator_Deallocate(&self->nodes);  // BSScrapArray::Clear
+        self->nodeCount = 0;
     }
-    BSTArrayBase_dtor_e0ca0(&self->unk28);
+    BSTArrayBase_dtor_e0ca0(&self->nodeCount);
     IPathSmootherRayCast_dtor_0aa60(self);  // src: GUESS (low)
     if ((flags & 1) != 0)
         operator_delete_sized(self, 0x60);

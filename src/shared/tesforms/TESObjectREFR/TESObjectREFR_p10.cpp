@@ -1032,7 +1032,7 @@ void TESObjectREFR::InitHavokForPrimitiveTrigger() {
                         ++bhkAabbPhantom_iCount;
                         aabbPhantom->unk28 = 0;
                     }
-                    BSTSmartPointer_assign_f8720(&this->loadedData->unk70, aabbPhantom);
+                    BSTSmartPointer_assign_f8720(&this->loadedData->triggerPhantom, aabbPhantom);
                     FreeArr((int*)&((Struct_1402ec7b0_aabbCinfo*)aabbCinfo)->unk20, (int*)&((Struct_1402ec7b0_aabbCinfo*)aabbCinfo)->unk24, (void*)((Struct_1402ec7b0_aabbCinfo*)aabbCinfo)->unk18);
                 }
             }
@@ -1123,11 +1123,11 @@ void TESObjectREFR::InitHavokForPrimitiveTrigger() {
         _mm_store_ps(&xform4x4[12], translation);
         shapePhantom->SetTransform(xform4x4);
         LOADED_REF_DATA* loadedBlk = this->loadedData;  // src: GUESS (medium)
-        NiRefObject* oldShape = (NiRefObject*)loadedBlk->unk70;  // src: GUESS (medium)
+        NiRefObject* oldShape = (NiRefObject*)loadedBlk->triggerPhantom;  // src: GUESS (medium)
         if (((char*)oldShape) != (char*)shapePhantom) {
             if (shapePhantom)
                 _InterlockedIncrement((volatile long*)&shapePhantom->_refCount);
-            loadedBlk->unk70 = shapePhantom;
+            loadedBlk->triggerPhantom = shapePhantom;
             if (oldShape && _InterlockedExchangeAdd((volatile long*)&oldShape->_refCount, -1) == 1)
                 oldShape->DeleteThis();
         }
@@ -1142,9 +1142,9 @@ void TESObjectREFR::InitHavokForPrimitiveTrigger() {
         *(unsigned int*)&helper->value |= 2u;
         NiObjectNET_AddExtraData_ead40(this->Get3D2(), helper);
     }
-    bhkWorldObject* slotBody = (bhkWorldObject*)(*(char**)&this->loadedData->unk70);  // src: GUESS (medium)
+    bhkWorldObject* slotBody = (bhkWorldObject*)(*(char**)&this->loadedData->triggerPhantom);  // src: GUESS (medium)
     this->GetOrCreateHavokLink(slotBody, (NiNode*)this->Get3D2());
-    bhkSerializable* body = ((bhkSerializable*)this->loadedData->unk70);  // src: GUESS (medium)
+    bhkSerializable* body = ((bhkSerializable*)this->loadedData->triggerPhantom);  // src: GUESS (medium)
     if (body)
         body->MoveToWorld(world);
 }

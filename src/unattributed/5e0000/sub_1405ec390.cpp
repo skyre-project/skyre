@@ -31,9 +31,9 @@ extern "C" void sub_1405ec390(Struct_1405ec390_list* list /* src: GUESS (medium)
             // list->tail: detach and free the next node in the chain
             LinkedNodeListEntry* next = (LinkedNodeListEntry*)list->unk08;  // src: GUESS (medium)
             if (next) {
-                list->unk08 = next->unk08;
+                list->unk08 = next->next;
                 list->unk00 = next->unk00;
-                next->unk08 = 0;
+                next->next = 0;
                 sub_1403f0b00(next, 0, 0);
                 operator_delete_sized(next, 0x10);
             } else {

@@ -45,15 +45,15 @@ extern "C" bool sub_140584230(BSPlatformNamedEntryMap* owner /* src: GUESS (medi
         } else if (recCount) {
             do {
                 BSPlatform__BSUserContent* elem = &((BSPlatform__BSUserContent*)recs->unk00)[idx];  // src: GUESS (medium)
-                if (sub_14125d340(elem) || elem->unk259)
+                if (sub_14125d340(elem) || elem->isBundle)
                     BSTArray_AppendAndInitElement(&self->unk28, elem);
                 ++idx;
             } while (idx < recs->unk10);
         }
     }
 
-    char** it = (char**)self->unk10;  // src: GUESS (medium)
-    char** end = (char**)self->unk18;  // src: GUESS (medium)
+    char** it = (char**)self->entriesBegin;  // src: GUESS (medium)
+    char** end = (char**)self->entriesEnd;  // src: GUESS (medium)
     if (it != end) {
         // a null key stands for the empty string (DAT_141b58020)
         for (;;) {
@@ -67,7 +67,7 @@ extern "C" bool sub_140584230(BSPlatformNamedEntryMap* owner /* src: GUESS (medi
                 goto done;
         }
         // shift the following name/value pairs down over the erased one
-        char** last = (char**)self->unk18;  // src: GUESS (medium)
+        char** last = (char**)self->entriesEnd;  // src: GUESS (medium)
         char** next = it + 2;  // src: GUESS (medium)
         if (next != last) {
             do {
@@ -76,12 +76,12 @@ extern "C" bool sub_140584230(BSPlatformNamedEntryMap* owner /* src: GUESS (medi
                 BSString_Set_0d710(next - 2, nextStr, 0);
                 next += 2;
             } while (next != last);
-            last = (char**)self->unk18;
+            last = (char**)self->entriesEnd;
         }
         FreeBlockAndNull((char*)last - 0x10);
-        *(char**)&self->unk18 -= 0x10;
+        *(char**)&self->entriesEnd -= 0x10;
     }
     // falls through to the emptiness check when the name is not found
 done:
-    return self->unk10 == self->unk18;
+    return self->entriesBegin == self->entriesEnd;
 }

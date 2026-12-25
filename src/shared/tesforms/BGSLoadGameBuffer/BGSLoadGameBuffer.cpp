@@ -544,7 +544,7 @@ void BGSLoadGameBuffer::Destruct() {
             ((ScrapHeap*)this->scrapHeap)->Deallocate((unsigned long long)this->buffer);
             this->buffer = 0;
             this->scrapHeap = nullptr;
-            ((BGSLoadGameBuffer*)((void**)this))->unk18 = 0;  // unk18 cleared as an int
+            ((BGSLoadGameBuffer*)((void**)this))->bufferCapacity = 0;  // bufferCapacity cleared as an int
         }
     } catch (...) { throw; }
 }
@@ -595,7 +595,7 @@ BGSLoadGameBuffer* BGSLoadGameBuffer::DeletingDtor(char flags /* src: GUESS (med
             ((ScrapHeap*)this->scrapHeap)->Deallocate(size);
             this->buffer = 0;
             this->scrapHeap = 0;
-            this->unk18 = 0;
+            this->bufferCapacity = 0;
         }
         if (flags & 1)
             operator_delete_sized(this, 0x28);
@@ -873,9 +873,9 @@ unsigned char BGSLoadGameBuffer::TryStartAnimationRequest(int flags /* src: GUES
 // sub_1406379f0: store a 24-byte block at +8 and two dwords at +0x20/+0x24
 void BGSLoadGameBuffer::SetBuffer(char* src /* src: GUESS (medium) */, int value /* src: GUESS (low) */, int position /* src: GUESS (medium) */) {
     SKD_FN(1406379f0);
-    // 16 bytes from src land on buffer+unk10; 8 bytes from src+0x10 land on unk18+unk1C
+    // 16 bytes from src land on buffer+unk10; 8 bytes from src+0x10 land on bufferCapacity+unk1C
     _mm_storeu_ps((float*)&this->buffer, _mm_loadu_ps((const float*)src));
-    _mm_store_sd((double*)&this->unk18, _mm_load_sd((const double*)&((Struct_1406379f0_a1*)src)->unk10[0]));
+    _mm_store_sd((double*)&this->bufferCapacity, _mm_load_sd((const double*)&((Struct_1406379f0_a1*)src)->unk10[0]));
     this->bufferSize = value;
     this->bufferPosition = position;
 }

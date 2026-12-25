@@ -176,7 +176,7 @@ UISaveLoadManager* UISaveLoadManager::Shutdown() {
     this->entryList.objectInterface = nullptr;
     this->entryList.type = 0;
     BSFixedString_ctor_b0f90(&self->menuName, nullptr);
-    this->unk50 = 0;
+    this->nextSaveIndex = 0;
     this->lastBatchUpdateTime = 0;
     *(unsigned short*)&self->batchSize = 0;
     BSWin32SaveDataSystemUtility* utility = BSWin32SaveDataSystemUtility::GetSingleton();  // src: GUESS (medium)
@@ -190,8 +190,8 @@ void UISaveLoadManager::ResetSaveList() {
     SKD_FN(14098f410);
     BGSSaveLoadManager_QueueSaveLoadTask(pSaveLoadManager, 0x10008000u);
     this->lastBatchUpdateTime = 0;
-    this->unk50 = 0;
-    *(uint8_t*)&this->unk61 = 0;
+    this->nextSaveIndex = 0;
+    *(uint8_t*)&this->isListLoading = 0;
     // Flag bit 6 of the word at +0x38 marks the GFxValue at +0x30 as holding a managed object; release it.
     if ((unsigned char)(this->entryList.type >> 6) & 1) {
         GFxValue_ObjectInterface_ObjectRelease(this->entryList.objectInterface, &this->entryList, (int*)this->entryList.value);

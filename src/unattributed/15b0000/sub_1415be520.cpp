@@ -30,7 +30,7 @@ extern "C" void sub_1415be520(Opaque_1415be520_out* out /* src: GUESS (low) */, 
     if (skip)
         return;
     NamedObjectRecord* obj = (NamedObjectRecord*)*(long long*)objRef->unk00;  // src: GUESS (medium)
-    char* name = (char*)obj->unk60;  // src: GUESS (medium)
+    char* name = (char*)obj->name;  // src: GUESS (medium)
     BSStr bstr;  // src: GUESS (medium)
     bstr.p = 0;
     bstr.n = 0;
@@ -39,7 +39,7 @@ extern "C" void sub_1415be520(Opaque_1415be520_out* out /* src: GUESS (low) */, 
     NamedObjectRecord* result = (NamedObjectRecord*)sub_1415becb0(&bstr);  // src: GUESS (medium)
     if (!result) {
         // Retry with the alternate lookup, reloading the field.
-        char* name2 = (char*)obj->unk60;  // src: GUESS (medium)
+        char* name2 = (char*)obj->name;  // src: GUESS (medium)
         bstr.p = 0;
         bstr.n = 0;
         BSString_Set_0d710(&bstr, name2 ? name2 : str_Empty_19, 0);

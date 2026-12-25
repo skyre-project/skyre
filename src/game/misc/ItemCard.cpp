@@ -164,10 +164,10 @@ __forceinline void SetShout(ItemCard* card, Struct_140948740_form* shout, CardVa
     const long long highest = TESShout_GetHighestKnownVariation(shout);  // src: GUESS (high)
     void* spell = (unsigned long long)highest <= kLastVariation ? shout->variations[highest].spell : nullptr;  // src: GUESS (high)
     bool hasWords = false;  // src: GUESS (high)
-    BSString_Set_0d710(&card->unk28, str_Empty_19, 0);
+    BSString_Set_0d710(&card->shoutRecoveryText, str_Empty_19, 0);
     unsigned int index = 0;  // src: GUESS (high)
     for (long long i = 0; i <= highest; ++i, ++index) {
-        if (hasWords) BSString_Append_497e0(&card->unk28, " ");
+        if (hasWords) BSString_Append_497e0(&card->shoutRecoveryText, " ");
         const char* text = TESShout_GetWordText(shout, index, nullptr);  // src: GUESS (high)
         Struct_140948740_word* word = shout->variations[i].word;  // src: GUESS (high)
         if (!text || !*text || !word->IsKnown()) continue;
@@ -191,11 +191,11 @@ __forceinline void SetShout(ItemCard* card, Struct_140948740_form* shout, CardVa
         const float recovery = index <= kLastVariation ? shout->variations[i].recoveryTime : 0.0f;  // src: GUESS (high)
         char time[16];  // src: GUESS (high)
         crt_sprintf_s_18990(time, sizeof(time), hasWords ? ", %.0f" : "%.0f", (double)(g_pPlayer->actorValues.GetActorValue(kShoutRecoveryMult) * recovery));
-        BSString_Append_497e0(&card->unk28, time);
+        BSString_Append_497e0(&card->shoutRecoveryText, time);
         hasWords = true;
     }
     SetEffectsText(card, shout->shoutDescription, spell);
-    value.SetText(Text(card->unk28));
+    value.SetText(Text(card->shoutRecoveryText));
     SetMember(card, "spellCost", value);
 }
 

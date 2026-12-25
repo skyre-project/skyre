@@ -62,8 +62,8 @@ extern "C" void sub_1407b2320(Struct_1407b2320_state* state /* src: GUESS (mediu
         savedValue = state->unk80;
         state->unk68 = 0;
         state->unk58 = 0;
-        out->unk34 = savedValue;
-        *(unsigned char*)&out->unk30 = 1;
+        out->acceleration = savedValue;
+        *(unsigned char*)&out->isPressed = 1;
         state->unk80 = 0;
         state->unk94 = 0xFFFFFFFF;
         goto L16;
@@ -93,8 +93,8 @@ extern "C" void sub_1407b2320(Struct_1407b2320_state* state /* src: GUESS (mediu
     L18:
         if (state->unk58 != 0) {
             BSFixedString_assign_b11e0(&out->userEvent, &g_pUserEvents->dualAttack);
-            out->unk34 = state->unk80;
-            *(unsigned char*)&out->unk30 = 1;
+            out->acceleration = state->unk80;
+            *(unsigned char*)&out->isPressed = 1;
             state->unk80 = 0;
             state->unk58 = 0;
         }

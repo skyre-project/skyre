@@ -52,7 +52,7 @@ void CombatTargetLocation::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium
     int value = this->ownerHandle;  // src: GUESS (medium) copied to stack so its address can be passed
     buf->WriteObjectHandle((unsigned*)&value, 0);
     BGSSaveGameBuffer_SaveFormID_39a80(buf, this->targetID, 0);
-    sub_140858930(&this->unk18, buf);
+    sub_140858930(&this->angle, buf);
     buf->SaveDataEndian(&this->locationOffset[0], 12);
 }
 
@@ -62,7 +62,7 @@ long long CombatTargetLocation::Load(BGSLoadGameBuffer* buf /* src: GUESS (low) 
     SKD_FN(140858d30);
     buf->LoadFormID_140442b40((unsigned int*)&this->ownerHandle);
     buf->ReadTag3(&this->targetID);  // ReadTag3: reads an int into unk14
-    CombatTargetLocationAngle_LoadGame(&this->unk18, buf);
+    CombatTargetLocationAngle_LoadGame(&this->angle, buf);
     buf->LoadDataEndian(&this->locationOffset[0], 12u);  // LoadDataEndian: 12-byte vector
     return sub_14085c4d0(((Struct_140858a40_pCombatManager*)pCombatManager)->unk38, this);
 }

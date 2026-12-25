@@ -117,7 +117,7 @@ extern "C" ActorAmmoRecord* sub_1402355e0(InventoryChanges* inventory /* src: GU
             do {
                 InventoryChangesEntry* item /* src: GUESS (medium) */ = (InventoryChangesEntry*)*slot;
                 if (item) {
-                    TESBoundObject* ammo = (TESBoundObject*)AsAmmo(item->unk08);
+                    TESBoundObject* ammo = (TESBoundObject*)AsAmmo(item->object);
                     if (ammo) {
                         bool bit = (((Struct_1402355e0_ammo*)ammo)->unk118 & 4) != 0;
                         unsigned char t = weapon->weaponData.animationType;
@@ -138,7 +138,7 @@ extern "C" ActorAmmoRecord* sub_1402355e0(InventoryChanges* inventory /* src: GU
                                 if (node && !dl) {
                                     Struct_1402355e0_d* d = (Struct_1402355e0_d*)*(char**)node;
                                     if (d) {
-                                        int ec = item->unk00;
+                                        int ec = item->count;
                                         int sum = (unsigned)d->unk10 + (unsigned)ec;
                                         if (!(sum > 0) && !(ec < 0))
                                             eval = false;

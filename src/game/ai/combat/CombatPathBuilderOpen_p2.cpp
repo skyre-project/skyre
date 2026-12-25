@@ -137,8 +137,8 @@ __forceinline bool AllowsIncompletePath(CombatPathBuilderOpen* builder) {
 
 // The places on the way that were found before, all but the last, begin the solution.
 __forceinline void AddKnownPlaces(CombatPathBuilderOpen* builder) {
-    const PathLocation* const* const places = (const PathLocation* const*)&builder->unkC0.data;
-    for (int i = 0; i < (int)builder->unkC0.size - 1; ++i) {
+    const PathLocation* const* const places = (const PathLocation* const*)&builder->knownPlaces.data;
+    for (int i = 0; i < (int)builder->knownPlaces.size - 1; ++i) {
         Nodes& nodes = NodesOf(builder);
         PathLocation place((*places)[(unsigned int)i]);
         const clib::NiPoint3 direction = {NiPoint3_ZERO, g_HighProcessData_ctor_float, g_HighProcessData_ctor_float_2};  // NiPoint3::ZERO; src: GUESS (medium) (what the node takes it for)

@@ -205,7 +205,7 @@ void CombatBehaviorDynamicConditionalNode::Update() {
     }
 
     float now = AITimer_fTimer;  // src: GUESS (medium) (current game time)
-    if (now - node->unk08 > node->unk0C) {
+    if (now - node->timerStartTime > node->unk0C) {
         Struct_140870ce0_tls* tls = (Struct_140870ce0_tls*)((char**)__readgsqword(0x58))[_tls_index];  // src: GUESS (medium) (thread-local storage block)
         Struct_140870ce0_ctx* ctx = (Struct_140870ce0_ctx*)tls->unk6A0;  // src: GUESS (medium) (thread context from TLS +0x6a0)
         void* obj = ctx->unk138;  // src: GUESS (low) (sub-object of context)
@@ -216,7 +216,7 @@ void CombatBehaviorDynamicConditionalNode::Update() {
             ctx2->unk150 |= 1u;
         }
         float interval = node->unk0C;  // src: GUESS (low) (saved interval value)
-        node->unk08 = AITimer_fTimer;
+        node->timerStartTime = AITimer_fTimer;
         node->unk0C = interval;
     }
 }
@@ -241,7 +241,7 @@ long long CombatBehaviorDynamicConditionalNode::LoadGame(BGSLoadGameBuffer* ctx 
     SKD_FN(140870e80);
     CombatBehaviorDynamicConditionalNode* self /* src: GUESS (medium) */ = this;
     try {
-        AITimer_LoadGame(&self->unk08, ctx);
+        AITimer_LoadGame(&self->timerStartTime, ctx);
         char* tls = (char*)__readgsqword(0x58);  // src: GUESS (medium) TLS array base (retail: mov rax,gs:[0x58]; blk = [rax+idx*8])
         Struct_140870e80_threadBlock* threadBlock = (Struct_140870e80_threadBlock*)*(char**)(tls + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)
         Struct_140870e80_subsystem* subsystem = (Struct_140870e80_subsystem*)threadBlock->unk6A0;  // src: GUESS (medium)

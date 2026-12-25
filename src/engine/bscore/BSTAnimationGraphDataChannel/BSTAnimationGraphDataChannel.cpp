@@ -60,8 +60,8 @@ BSTAnimationGraphDataChannel* BSTAnimationGraphDataChannel::DeletingDtor_Actor_F
 unsigned int BSTAnimationGraphDataChannel::PollChannelUpdateImpl_Actor_Float_ActorCopyGraphVariableChannel(unsigned char flag /* src: GUESS (medium) */) {
     SKD_FN(14021fca0);
     unsigned int result;  // src: GUESS (high)
-    sub_1407c70d0((char*)&this->unk20, (char*)&this->channelName, (char*)(unsigned long long)flag,
-                  (char*)this->unk20, (unsigned long long)&result);
+    sub_1407c70d0((char*)&this->sourceActor, (char*)&this->channelName, (char*)(unsigned long long)flag,
+                  (char*)this->sourceActor, (unsigned long long)&result);
     this->value = result;
     return result;
 }
@@ -84,7 +84,7 @@ BSTAnimationGraphDataChannel* BSTAnimationGraphDataChannel::DeletingDtor_Actor_F
 unsigned int BSTAnimationGraphDataChannel::PollChannelUpdateImpl_Actor_Float_ActorWardHealthChannel(bool flag /* src: GUESS (low) */) {
     SKD_FN(1405c2f50);
     float outValue;  // src: GUESS (medium) out-param filled by sub_1407c7060
-    ActorWardHealthChannel_Actor_float_call(&this->unk20, &this->channelName, flag, this->unk20, &outValue);
+    ActorWardHealthChannel_Actor_float_call(&this->sourceActor, &this->channelName, flag, this->sourceActor, &outValue);
     float copy = outValue;  // src: GUESS (low) local copy, kept as in original
     outValue = copy;
     unsigned int bits = *(unsigned int*)&outValue;  // src: GUESS (medium) float bits of the result
@@ -238,8 +238,8 @@ BSTAnimationGraphDataChannel* BSTAnimationGraphDataChannel::DeletingDtor_Actor_B
 unsigned long long BSTAnimationGraphDataChannel::PollChannelUpdateImpl_Actor_Int_ActorWantBlockChannel(unsigned char arg /* src: GUESS (low) */) {
     SKD_FN(1406c06c0);
     unsigned int outValue;  // src: GUESS (medium) out-param filled by sub_1407c6fd0
-    sub_1407c6fd0((char*)&this->unk20, (char*)&this->channelName, (char*)(unsigned long long)arg,
-                  (char*)this->unk20, (unsigned long long)&outValue);
+    sub_1407c6fd0((char*)&this->sourceActor, (char*)&this->channelName, (char*)(unsigned long long)arg,
+                  (char*)this->sourceActor, (unsigned long long)&outValue);
     // Callee writes the result through outValue; cache it in the object at +0x18.
     u64 retValue = outValue;  // src: GUESS (medium)
     this->value = outValue;
@@ -251,7 +251,7 @@ unsigned long long BSTAnimationGraphDataChannel::PollChannelUpdateImpl_Actor_Int
 unsigned int BSTAnimationGraphDataChannel::PollChannelUpdateImpl_Actor_Float_ActorDirectionChannel(unsigned char flag /* src: GUESS (medium) */) {
     SKD_FN(1406c0700);
     float out;  // src: GUESS (medium)
-    ActorDirectionChannel_Actor_float_call(&this->unk20, &this->channelName, flag, ((Struct_1406c0700_this*)this)->unk28, &out);
+    ActorDirectionChannel_Actor_float_call(&this->sourceActor, &this->channelName, flag, ((Struct_1406c0700_this*)this)->unk28, &out);
     float t = out;  // src: GUESS (low)
     out = t;
     unsigned int bits = *(unsigned int*)&out;  // src: GUESS (medium)
@@ -264,7 +264,7 @@ unsigned int BSTAnimationGraphDataChannel::PollChannelUpdateImpl_Actor_Float_Act
 unsigned int BSTAnimationGraphDataChannel::PollChannelUpdateImpl_Actor_Float_ActorLeftWeaponSpeedChannel(unsigned char flag /* src: GUESS (low) */) {
     SKD_FN(1406c0750);
     float outFloat;  // src: GUESS (medium)
-    ActorLeftWeaponSpeedChannel_Actor_float_call(&this->unk20, &this->channelName, flag, (long long)this->unk20, &outFloat);
+    ActorLeftWeaponSpeedChannel_Actor_float_call(&this->sourceActor, &this->channelName, flag, (long long)this->sourceActor, &outFloat);
     unsigned int resultBits = *(unsigned int*)&outFloat;  // src: GUESS (medium)
     this->value = resultBits;
     return resultBits;  // src: GUESS (low)
@@ -275,7 +275,7 @@ unsigned int BSTAnimationGraphDataChannel::PollChannelUpdateImpl_Actor_Float_Act
 unsigned long long BSTAnimationGraphDataChannel::PollChannelUpdateImpl_Actor_Float_ActorPitchChannel(unsigned char flag /* src: GUESS (low) */) {
     SKD_FN(1406c07a0);
     unsigned int result;  // src: GUESS (medium) out-param of sub_1407c6b70
-    ActorPitchChannel_Actor_float_call(&this->unk20, &this->channelName, flag, this->unk20, &result);
+    ActorPitchChannel_Actor_float_call(&this->sourceActor, &this->channelName, flag, this->sourceActor, &result);
     this->value = result;
     return result;
 }
@@ -285,7 +285,7 @@ unsigned long long BSTAnimationGraphDataChannel::PollChannelUpdateImpl_Actor_Flo
 unsigned int BSTAnimationGraphDataChannel::PollChannelUpdateImpl_Actor_Float_ActorPitchDeltaChannel(unsigned char mode /* src: GUESS (low) */) {
     SKD_FN(1406c07f0);
     unsigned int outDword;  // src: GUESS (medium) (holds the out-param of sub_1407c6d20)
-    ActorPitchDeltaChannel_Actor_float_call(&this->unk20, &this->channelName, mode, this->unk20, &outDword);  // src: GUESS (low)
+    ActorPitchDeltaChannel_Actor_float_call(&this->sourceActor, &this->channelName, mode, this->sourceActor, &outDword);  // src: GUESS (low)
     this->value = outDword;
     return outDword;  // src: GUESS (low)
 }
@@ -295,7 +295,7 @@ unsigned int BSTAnimationGraphDataChannel::PollChannelUpdateImpl_Actor_Float_Act
 unsigned __int64 BSTAnimationGraphDataChannel::PollChannelUpdateImpl_Actor_Float_ActorRollChannel(unsigned char flag /* src: GUESS (low) */) {
     SKD_FN(1406c0840);
     unsigned int outValue;  // src: GUESS (medium)
-    ActorRollChannel_Actor_float_call(&this->unk20, &this->channelName, flag, this->unk20, &outValue);
+    ActorRollChannel_Actor_float_call(&this->sourceActor, &this->channelName, flag, this->sourceActor, &outValue);
     u64 widened = outValue;  // src: GUESS (medium)
     this->value = outValue;
     return widened;  // src: GUESS (low)
@@ -306,7 +306,7 @@ unsigned __int64 BSTAnimationGraphDataChannel::PollChannelUpdateImpl_Actor_Float
 unsigned int BSTAnimationGraphDataChannel::PollChannelUpdateImpl_Actor_Float_ActorSpeedChannel(unsigned char flag /* src: GUESS (low) */) {
     SKD_FN(1406c0890);
     float value;  // src: GUESS (medium)
-    ActorSpeedChannel_Actor_float_call(&this->unk20, &this->channelName, flag, ((Struct_1406c0700_this*)this)->unk28, &value);
+    ActorSpeedChannel_Actor_float_call(&this->sourceActor, &this->channelName, flag, ((Struct_1406c0700_this*)this)->unk28, &value);
     __m128 x = _mm_load_ss(&value);
     _mm_store_ss(&value, x);
     unsigned int bits;  // src: GUESS (medium)
@@ -320,7 +320,7 @@ unsigned int BSTAnimationGraphDataChannel::PollChannelUpdateImpl_Actor_Float_Act
 unsigned int BSTAnimationGraphDataChannel::PollChannelUpdateImpl_Actor_Float_ActorTargetSpeedChannel(unsigned char flag /* src: GUESS (low) */) {
     SKD_FN(1406c08e0);
     float outValue;  // src: GUESS (low)
-    ActorTargetSpeedChannel_Actor_float_call(&this->unk20, &this->channelName, flag, (unsigned long long)this->unk20, &outValue);
+    ActorTargetSpeedChannel_Actor_float_call(&this->sourceActor, &this->channelName, flag, (unsigned long long)this->sourceActor, &outValue);
     unsigned int bits = *(unsigned int*)&outValue;  // src: GUESS (medium)
     this->value = bits;
     return bits;  // src: GUESS (low)
@@ -330,9 +330,9 @@ unsigned int BSTAnimationGraphDataChannel::PollChannelUpdateImpl_Actor_Float_Act
 // sub_1406c0930: forwards this+0x20/+0x10 and a2 to sub_1407c7010, stores float out-param into this+0x18
 unsigned int BSTAnimationGraphDataChannel::PollChannelUpdateImpl_Actor_Float_ActorTimeDeltaChannel(unsigned char flag /* src: GUESS (low) */) {
     SKD_FN(1406c0930);
-    Actor* target = (Actor*)this->unk20;  // src: GUESS (medium)
+    Actor* target = (Actor*)this->sourceActor;  // src: GUESS (medium)
     float outValue;  // src: GUESS (medium)
-    ActorTimeDeltaChannel_Actor_float_call(&this->unk20, &this->channelName, flag, target, &outValue);
+    ActorTimeDeltaChannel_Actor_float_call(&this->sourceActor, &this->channelName, flag, target, &outValue);
     float value = outValue;  // src: GUESS (medium)
     unsigned int bits = *(unsigned int*)&value;  // src: GUESS (medium)
     this->value = bits;
@@ -343,7 +343,7 @@ unsigned int BSTAnimationGraphDataChannel::PollChannelUpdateImpl_Actor_Float_Act
 unsigned int BSTAnimationGraphDataChannel::PollChannelUpdateImpl_Actor_Float_ActorTurnDeltaChannel(unsigned char flags /* src: GUESS (low) */) {
     SKD_FN(1406c0980);
     float value;  // src: GUESS (medium)
-    ActorTurnDeltaChannel_Actor_float_call(&this->unk20, &this->channelName, flags, ((Struct_1406c0700_this*)this)->unk28, &value);
+    ActorTurnDeltaChannel_Actor_float_call(&this->sourceActor, &this->channelName, flags, ((Struct_1406c0700_this*)this)->unk28, &value);
     unsigned int bits = *(unsigned int*)&value;  // src: GUESS (high)
     this->value = bits;
     return bits;
@@ -354,7 +354,7 @@ unsigned int BSTAnimationGraphDataChannel::PollChannelUpdateImpl_Actor_Float_Act
 unsigned int BSTAnimationGraphDataChannel::PollChannelUpdateImpl_Actor_Float_ActorWeaponSpeedChannel(unsigned char flag /* src: GUESS (low) */) {
     SKD_FN(1406c09d0);
     float outFloat;  // src: GUESS (medium)
-    ActorWeaponSpeedChannel_Actor_float_call(&this->unk20, &this->channelName, flag, (long long)this->unk20, &outFloat);
+    ActorWeaponSpeedChannel_Actor_float_call(&this->sourceActor, &this->channelName, flag, (long long)this->sourceActor, &outFloat);
     // Round-trip through an xmm register; keeps the emitted code identical to the original.
     _mm_store_ss(&outFloat, _mm_load_ss(&outFloat));
     unsigned int bits = *(unsigned int*)&outFloat;  // src: GUESS (medium)
@@ -367,7 +367,7 @@ unsigned int BSTAnimationGraphDataChannel::PollChannelUpdateImpl_Actor_Float_Act
 unsigned int BSTAnimationGraphDataChannel::PollChannelUpdateImpl_Actor_Bool(unsigned char flag /* src: GUESS (low) */) {
     SKD_FN(1406c0a20);
     char out;  // src: GUESS (low) - filled by sub_1407c6ff0, consumed by sub_140bec830
-    sub_1407c6ff0((char*)&this->unk20, (char*)&this->channelName, flag, (long long)this->unk20, &out);
+    sub_1407c6ff0((char*)&this->sourceActor, (char*)&this->channelName, flag, (long long)this->sourceActor, &out);
     return sub_140bec830((char*)this, &out);
 }
 
@@ -387,8 +387,8 @@ BSTAnimationGraphDataChannel* BSTAnimationGraphDataChannel::DeletingDtor_Actor_I
 unsigned long long BSTAnimationGraphDataChannel::PollChannelUpdateImpl_Actor_Int_ActorCopyGraphVariableChannel(unsigned char flag /* src: GUESS (medium) */) {
     SKD_FN(14073de50);
     unsigned int outValue;  // src: GUESS (medium) (out param written by callee)
-    Opaque_14073de50_inner* inner = (Opaque_14073de50_inner*)this->unk20;  // src: GUESS (medium) (pointer loaded from +0x20, passed as 4th arg)
-    sub_1407c70f0((char*)&this->unk20, (char*)&this->channelName, (char*)(uintptr_t)flag, (char*)inner, (unsigned long long)&outValue);
+    Opaque_14073de50_inner* inner = (Opaque_14073de50_inner*)this->sourceActor;  // src: GUESS (medium) (pointer loaded from +0x20, passed as 4th arg)
+    sub_1407c70f0((char*)&this->sourceActor, (char*)&this->channelName, (char*)(uintptr_t)flag, (char*)inner, (unsigned long long)&outValue);
     u64 result = outValue;
     this->value = outValue;
     return result;

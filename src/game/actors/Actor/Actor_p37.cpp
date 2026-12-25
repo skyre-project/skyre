@@ -401,7 +401,7 @@ void Actor::InitiateImmediateWarningGuardPackage(unsigned* formId /* src: GUESS 
 
         PackageProcedureNodeState* procEntry = sub_1407220d0(this->currentProcess);  // src: GUESS (low)
         TESPackage* procPackage;  // src: GUESS (low)
-        if (procEntry && (procPackage = (TESPackage*)procEntry->unk08) != nullptr && procPackage->packData.packType == 0xE) {
+        if (procEntry && (procPackage = (TESPackage*)procEntry->package) != nullptr && procPackage->packData.packType == 0xE) {
             Struct_1406804d0_packDataPtr* packDataPtr = (Struct_1406804d0_packDataPtr*)procEntry->ownerNode;  // src: GUESS (low)
             packDataPtr->unk08 = 1;
             unsigned srcId2 = *formId;  // src: GUESS (low)

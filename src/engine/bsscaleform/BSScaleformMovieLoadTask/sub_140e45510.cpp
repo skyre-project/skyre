@@ -43,7 +43,7 @@ extern "C" void sub_140e45510(
         do {
             long long half = n >> 1;  // src: GUESS (medium) binary search midpoint
             StyledTextBuffer* c = (StyledTextBuffer*)(*tbl)[half + lo];  // src: GUESS (medium) chunk at midpoint [retyped c -> StyledTextBuffer: GUESS (confidence: medium), read off the code]
-            unsigned long long base = (unsigned long long)c->unk38;  // src: GUESS (medium) chunk start position
+            unsigned long long base = (unsigned long long)c->startIndex;  // src: GUESS (medium) chunk start position
             if (((pos < base) || (c->unk08 + base <= pos)) && (int)base - (int)pos < 0) {
                 lo = half + lo + 1;
                 half = n + (-1 - half);
@@ -53,7 +53,7 @@ extern "C" void sub_140e45510(
     }
     if (lo < (unsigned long long)self->unk20) {
         StyledTextBuffer* c = (StyledTextBuffer*)(*tbl)[lo];  // src: GUESS (medium) candidate chunk
-        unsigned long long base = (unsigned long long)c->unk38;  // src: GUESS (medium) candidate chunk start
+        unsigned long long base = (unsigned long long)c->startIndex;  // src: GUESS (medium) candidate chunk start
         if (((base <= pos) && (pos < c->unk08 + base)) || (int)base == (int)pos) {
             idx = (long long)(int)lo;
             off = pos - ((Struct_140e45510_idx*)((*tbl)[idx]))->unk38;

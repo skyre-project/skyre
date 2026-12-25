@@ -17,7 +17,7 @@ void** QueuedNamedFile::Destruct() {
     SKD_FN(140fc7f80);
     // first qword is the vtable pointer
     (*(void**)(this)) = QueuedNamedFile_vftable;
-    BSFixedString_Release(&this->unk38);
+    BSFixedString_Release(&this->fileName);
     return (void**)QueuedFile_dtor_c79a0(this);
 }
 
@@ -25,7 +25,7 @@ void** QueuedNamedFile::Destruct() {
 // sub_140fc7fd0: copy queued file name (or "Unnamed QueuedNamedFile") into dst; returns whether name was set
 unsigned int QueuedNamedFile::GetName(char* dst /* src: GUESS (medium) */, unsigned int maxCount /* src: GUESS (medium) */) {
     SKD_FN(140fc7fd0);
-    const char* name = (const char*)(*(void**)&this->unk38);  // src: GUESS (medium) name pointer from unk38
+    const char* name = (const char*)(*(void**)&this->fileName);  // src: GUESS (medium) name pointer from fileName
     bool hasName = name != 0;  // src: GUESS (high) true when a name is stored
     name = hasName ? name : "Unnamed QueuedNamedFile";  // fall back to a placeholder when no name is set
     strncpy_s(dst, (size_t)maxCount + 1, name, maxCount);
@@ -36,7 +36,7 @@ unsigned int QueuedNamedFile::GetName(char* dst /* src: GUESS (medium) */, unsig
 QueuedNamedFile* QueuedNamedFile::DeletingDtor(char freeFlag /* src: GUESS (high) */) {
     SKD_FN(140fc8100);
     (*(void**)(this)) = QueuedNamedFile_vftable;
-    BSFixedString_Release(&this->unk38);  // releases the member string at 0x38
+    BSFixedString_Release(&this->fileName);  // releases the member string at 0x38
     QueuedFile_dtor_c79a0(this);  // src: GUESS (low)
     if ((freeFlag & 1) != 0)
         operator_delete_sized(this, 0x40);

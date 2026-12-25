@@ -157,7 +157,7 @@ static_assert(offsetof(BSSubIndexLandTriShape, alphaProperty) == 0x120, "BSSubIn
 static_assert(offsetof(BSSubIndexLandTriShape, shaderProperty) == 0x128, "BSSubIndexLandTriShape layout");
 static_assert(offsetof(BSSubIndexLandTriShape, skinInstance) == 0x130, "BSSubIndexLandTriShape layout");
 static_assert(offsetof(BSSubIndexLandTriShape, rendererData) == 0x138, "BSSubIndexLandTriShape layout");
-static_assert(offsetof(BSSubIndexLandTriShape, unk140) == 0x140, "BSSubIndexLandTriShape layout");
+static_assert(offsetof(BSSubIndexLandTriShape, particleDataBlock) == 0x140, "BSSubIndexLandTriShape layout");
 static_assert(offsetof(BSSubIndexLandTriShape, vertexDesc) == 0x148, "BSSubIndexLandTriShape layout");
 static_assert(offsetof(BSSubIndexLandTriShape, type) == 0x150, "BSSubIndexLandTriShape layout");
 static_assert(offsetof(BSSubIndexLandTriShape, pad151) == 0x151, "BSSubIndexLandTriShape layout");
@@ -169,6 +169,6 @@ static_assert(offsetof(BSSubIndexLandTriShape, pad15C) == 0x15C, "BSSubIndexLand
 static_assert(offsetof(BSSubIndexLandTriShape, segmentData) == 0x160, "BSSubIndexLandTriShape layout");
 static_assert(offsetof(BSSubIndexLandTriShape, numSegments) == 0x168, "BSSubIndexLandTriShape layout");
 static_assert(offsetof(BSSubIndexLandTriShape, unkSegCount) == 0x16C, "BSSubIndexLandTriShape layout");
-static_assert(offsetof(BSSubIndexLandTriShape, unk170) == 0x170, "BSSubIndexLandTriShape layout");
+static_assert(offsetof(BSSubIndexLandTriShape, needsSegmentUpdate) == 0x170, "BSSubIndexLandTriShape layout");
 static_assert(offsetof(BSSubIndexLandTriShape, nonSegmented) == 0x171, "BSSubIndexLandTriShape layout");
 static_assert(offsetof(BSSubIndexLandTriShape, unk178) == 0x178, "BSSubIndexLandTriShape layout");

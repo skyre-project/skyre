@@ -19,8 +19,8 @@ BGSProcedureTreeStackedExecState* BGSProcedureTreeStackedExecState::DeletingDtor
     SKD_FN(140459320);
     try {
         *(void**)this = BGSProcedureTreeOneChildExecState_vftable;
-        BGSProcedureTreeExecStateFactory_DestroySafe(this->unk08);  // src: GUESS (low)
-        this->unk08 = 0;
+        BGSProcedureTreeExecStateFactory_DestroySafe(this->childState);  // src: GUESS (low)
+        this->childState = 0;
         *(void**)this = IProcedureTreeExecState_vftable;
         if (flags & 1)  // scalar-deleting dtor: bit 0 requests the sized delete
             operator_delete_sized(this, 0x18);

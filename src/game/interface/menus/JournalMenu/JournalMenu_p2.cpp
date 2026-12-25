@@ -440,14 +440,14 @@ unsigned int JournalMenu::ProcessMessage_1409abe30(UIMessage* a2) {
             } else {
                 sub_1409ad230((char*)this);
             }
-            sub_14095f6f0((*(char**)&g_pMenuControls), (char*)&this->unkD8, (char*)((Struct_1409abe30_self*)this)->unkDC);
+            sub_14095f6f0((*(char**)&g_pMenuControls), (char*)&this->previousShortRepeatRate, (char*)((Struct_1409abe30_self*)this)->unkDC);
             sub_14095f710((*(char**)&g_pMenuControls), fJournalShortRepeatRate_Interface, fJournalLongRepeatRate_Interface);
             EmptyFunction_a6450(&this->systemTab);
         }
         return result;
     }
     case 3: {
-        if (!this->unkE0) {
+        if (!this->isClosing) {
             FxResponseArgs<1> resp(vtbl_14196f5d8);
             {
                 GFxValue tmp(GFxValue::Raw{}, true);
@@ -541,8 +541,8 @@ __int64 JournalMenu::Create() {
         journalMenu->statsTab.unk00 = Journal_StatsTab_vftable;
         Journal_SystemTab_ctor((Journal_SystemTab*)&journalMenu->systemTab);
         *(void**)&journalMenu->unkD0 = 0;
-        *(void**)&journalMenu->unkD8 = 0;
-        *(unsigned short*)&journalMenu->unkE0 = 0;
+        *(void**)&journalMenu->previousShortRepeatRate = 0;
+        *(unsigned short*)&journalMenu->isClosing = 0;
         journalMenu->menuFlags = 0xF29;
         float alpha = 0.0f;
         if (BSScaleformManager_pInstance->LoadMovie(journalMenu, &journalMenu->uiMovie, str_QuestJournal, 2, alpha)) {

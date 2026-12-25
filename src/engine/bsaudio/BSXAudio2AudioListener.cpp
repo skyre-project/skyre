@@ -46,7 +46,7 @@ BSXAudio2AudioListener* BSXAudio2AudioListener::Construct() {
         pt[2] = g_HighProcessData_ctor_float_2;
     }
     *(void**)this = vtbl_141a20e70;
-    *(void**)&this->unk38 = 0;
+    *(void**)&this->lastPositionTick = 0;
     *(void**)&this->unk70 = 0;
     return this;
 }
@@ -58,7 +58,7 @@ __int64 BSXAudio2AudioListener::SetPosition(float* newPos /* src: GUESS (high) *
     float dx = newPos[0] - this->listenerPosition.x;
     float dy = newPos[1] - this->listenerPosition.y;
     float dz = newPos[2] - this->listenerPosition.z;
-    int elapsedMs = (tick - this->unk38) * 1000u;  // src: GUESS (medium)
+    int elapsedMs = (tick - this->lastPositionTick) * 1000u;  // src: GUESS (medium)
     float distSq = dy * dy;  // src: GUESS (medium)
     distSq = distSq + dx * dx;
     distSq = distSq + dz * dz;
@@ -68,7 +68,7 @@ __int64 BSXAudio2AudioListener::SetPosition(float* newPos /* src: GUESS (high) *
     *(unsigned*)&this->listenerPosition.x = *(unsigned*)newPos;
     *(unsigned*)&this->listenerPosition.y = ((Struct_140cd8c90_newPos*)newPos)->unk04;
     *(unsigned*)&this->listenerPosition.z = ((Struct_140cd8c90_newPos*)newPos)->unk08;
-    this->unk38 = tick;
+    this->lastPositionTick = tick;
     *(unsigned int*)&this->unk58 = *(unsigned*)newPos;
     ((Struct_140cd8c90_this*)this)->unk5C = ((Struct_140cd8c90_newPos*)newPos)->unk08;
     unsigned yBits = *((unsigned*)newPos + 1);  // src: GUESS (medium) raw bits of newPos[1]

@@ -98,7 +98,7 @@ extern "C" __int64 sub_14160e5f0(Struct_14160e5f0_a1* a1) {
         sub_1415d3280(node);
         UIMenuItemNode* cursor2 = (UIMenuItemNode*)g_pPictureRecord;  // src: GUESS (medium) linked-list walk
         if (cursor2) {
-            while (cursor2->unk00 != 2) {
+            while (cursor2->imageId != 2) {
                 cursor2 = cursor2->next;
                 if (!cursor2)
                     goto l22;

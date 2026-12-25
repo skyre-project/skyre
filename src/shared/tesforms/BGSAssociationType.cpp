@@ -30,7 +30,7 @@ BGSAssociationType* BGSAssociationType::Construct() {
 
     this->TESForm::Construct();
     *(char**)this = BGSAssociationType_vftable;
-    slot = (char*)&this->unk20[0];
+    slot = (char*)&this->maleParentLabel[0];
     EHVectorConstructorIterator(slot, 8, 4,
                                 (void(__cdecl*)(void*))BSFixedString_ctor_9a7d0,
                                 (void(__cdecl*)(void*))BSFixedString_Release);
@@ -75,7 +75,7 @@ void BGSAssociationType::InitializeData() {
     char* fixedStr;  // src: GUESS (low) scratch BSFixedString filled by sub_140eb0f90
     long long ret;  // src: GUESS (low) return value carried out of the loop
     this->flags = 0;
-    char* slot = (char*)&this->unk20[0];  // src: GUESS (medium) walks the 2x2 array at 0x20
+    char* slot = (char*)&this->maleParentLabel[0];  // src: GUESS (medium) walks the 2x2 array at 0x20
     int outerCount = 2;  // src: GUESS (medium) outer loop of 2
     do {
         int innerCount = 2;  // src: GUESS (medium) inner loop of 2
@@ -140,7 +140,7 @@ bool BGSAssociationType::Load(TESFile* mod) {
                         if (tagDelta2 != 7) goto next;
                         mod->ReadData(buf, 0x104);
                         FsTmp t(buf);  // src: GUESS (medium) temporary fixed string wrapper
-                        BSFixedString_MoveAssign((char*)&this->unk20[0], (char*)&t.h);
+                        BSFixedString_MoveAssign((char*)&this->maleParentLabel[0], (char*)&t.h);
                     } else {
                         mod->ReadData(buf, 0x104);
                         FsTmp t(buf);  // src: GUESS (medium) temporary fixed string wrapper
@@ -169,7 +169,7 @@ BGSAssociationType* BGSAssociationType::DeletingDtor(char deleteFlags /* src: GU
     *vptr = BGSAssociationType_vftable;
     TESForm_ClearData();  // base-class dtor chain (BGSAssociationType -> TESForm)
     // array of 8-byte elements at +0x20, 4 entries; each element released with BSFixedString::Release
-    CRT_EHVectorDestructorIterator(this->unk20, 8, 4, (void (*)(void*))BSFixedString_Release);
+    CRT_EHVectorDestructorIterator(this->maleParentLabel, 8, 4, (void (*)(void*))BSFixedString_Release);
     TESForm_dtor_e3350(vptr);  // TESForm::~TESForm
     if (deleteFlags & 1)
         operator_delete_sized(this, 0x48);  // free(this) when deleting

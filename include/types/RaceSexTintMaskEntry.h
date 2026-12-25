@@ -12,13 +12,13 @@
 
 struct RaceSexTintMaskEntry {
     unsigned char _pad_0[0x8];
-    uint32_t unk08;                           // 08  std::uint32_t
-    uint32_t unk0C;                           // 0C  std::uint32_t
+    uint32_t color;                           // 08  std::uint32_t  // src: GUESS (confidence: medium) (set from the chosen preset color entry for this tint mask)
+    uint32_t alpha;                           // 0C  std::uint32_t  // src: GUESS (confidence: medium) (set from the preset's value list; zeroed to drop the other blended mask)
     int32_t unk10;                            // 10  std::int32_t
     unsigned char _pad_14[0x4];
 };
 
 static_assert(sizeof(RaceSexTintMaskEntry) == 0x18, "RaceSexTintMaskEntry layout");
-static_assert(offsetof(RaceSexTintMaskEntry, unk08) == 0x08, "RaceSexTintMaskEntry layout");
-static_assert(offsetof(RaceSexTintMaskEntry, unk0C) == 0x0C, "RaceSexTintMaskEntry layout");
+static_assert(offsetof(RaceSexTintMaskEntry, color) == 0x08, "RaceSexTintMaskEntry layout");
+static_assert(offsetof(RaceSexTintMaskEntry, alpha) == 0x0C, "RaceSexTintMaskEntry layout");
 static_assert(offsetof(RaceSexTintMaskEntry, unk10) == 0x10, "RaceSexTintMaskEntry layout");

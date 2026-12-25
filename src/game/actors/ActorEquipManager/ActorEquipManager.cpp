@@ -898,13 +898,13 @@ void ActorEquipManager::ProcessEquipChange(Actor* actor /* src: GUESS (medium) *
         unsigned int raceFlags = ((TESRace*)actor->race)->data.flags;  // src: GUESS (low)
         if (((unsigned char)(raceFlags >> 0x1e) & 1) &&
             (target == (BGSEquipSlot*)((void* (*)())BGSEquipSlot_GetLeftHandSlot)() || target == (BGSEquipSlot*)((void* (*)())BGSEquipSlot_GetRightHandSlot)()) &&
-            item->formType == 0x29 && cache->unk10 != nullptr) {
-            target = (BGSEquipSlot*)cache->unk10;
+            item->formType == 0x29 && cache->equipSlot != nullptr) {
+            target = (BGSEquipSlot*)cache->equipSlot;
         } else if (!((unsigned char)target->flags & 1) && target->parentSlots.size != 0 &&
-                   cache->unk10 != nullptr) {
-            target = (BGSEquipSlot*)cache->unk10;
+                   cache->equipSlot != nullptr) {
+            target = (BGSEquipSlot*)cache->equipSlot;
         } else {
-            cache->unk10 = target;
+            cache->equipSlot = target;
         }
 
         AIProcess* process = actor->currentProcess;  // src: GUESS (medium)

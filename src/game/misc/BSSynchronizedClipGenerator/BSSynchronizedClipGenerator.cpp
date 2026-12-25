@@ -264,15 +264,15 @@ BSSynchronizedClipGenerator* BSSynchronizedClipGenerator::CopyFrom(BSSynchronize
         hkReferencedObject_AddReference((char*)refObj);
     this->syncScene = src->syncScene;
     // 16-byte blocks at 0x80..0x100 have no named members
-    *(__m128*)&this->unk80 = *(__m128*)&src->unk80;
-    *(__m128*)&this->unk90 = *(__m128*)&src->unk90;
-    *(__m128*)&this->unkA0 = *(__m128*)&src->unkA0;
-    *(__m128*)&this->unkB0 = *(__m128*)&src->unkB0;
-    *(__m128*)&this->unkB0[16] = *(__m128*)&src->unkB0[16];
-    *(__m128*)&this->unkB0[32] = *(__m128*)&src->unkB0[32];
-    *(__m128*)&this->unkE0 = *(__m128*)&src->unkE0;
-    *(__m128*)&this->unkE0[16] = *(__m128*)&src->unkE0[16];
-    *(__m128*)&this->unkE0[32] = *(__m128*)&src->unkE0[32];
+    *(__m128*)&this->startMarkWorldTranslation = *(__m128*)&src->startMarkWorldTranslation;
+    *(__m128*)&this->startMarkWorldRotation = *(__m128*)&src->startMarkWorldRotation;
+    *(__m128*)&this->startMarkWorldScale = *(__m128*)&src->startMarkWorldScale;
+    *(__m128*)&this->endMarkWorld = *(__m128*)&src->endMarkWorld;
+    *(__m128*)&this->endMarkWorld[16] = *(__m128*)&src->endMarkWorld[16];
+    *(__m128*)&this->endMarkWorld[32] = *(__m128*)&src->endMarkWorld[32];
+    *(__m128*)&this->startMarkModel = *(__m128*)&src->startMarkModel;
+    *(__m128*)&this->startMarkModel[16] = *(__m128*)&src->startMarkModel[16];
+    *(__m128*)&this->startMarkModel[32] = *(__m128*)&src->startMarkModel[32];
     this->currentLerp = src->currentLerp;
     this->localSyncBinding = 0;
     this->eventMap = 0;
@@ -369,19 +369,19 @@ void BSSynchronizedClipGenerator::Activate(void** ctxRef /* src: GUESS (low) */)
         *(char**)&this->syncScene = (char*)newObj;
     }
 
-    if (!BSSynchronizedClipGenerator_computeStartMarkMS(this, (char*)ctxRef, (long long)(&this->unkE0[0]))) {
-        *(__m128*)&this->unkE0 = _mm_setzero_ps();
-        *(__m128*)&this->unkE0[16] = kVec4_0_0_0_1_copy2;
-        *(__m128*)&this->unkE0[32] = kVec4_1;
+    if (!BSSynchronizedClipGenerator_computeStartMarkMS(this, (char*)ctxRef, (long long)(&this->startMarkModel[0]))) {
+        *(__m128*)&this->startMarkModel = _mm_setzero_ps();
+        *(__m128*)&this->startMarkModel[16] = kVec4_0_0_0_1_copy2;
+        *(__m128*)&this->startMarkModel[32] = kVec4_1;
     }
 
     __m128* srcPose = *(__m128**)((char*)*ctxRef + 0x88);  // src: GUESS (medium)
-    *(__m128*)&this->unk80 = srcPose[0];
-    *(__m128*)&this->unk90 = srcPose[1];
-    *(__m128*)&this->unkA0 = srcPose[2];
-    *(__m128*)&this->unkB0 = *(__m128*)&this->unk80;
-    *(__m128*)((Struct_140bb0910_this*)this)->unkC0 = *(__m128*)&this->unk90;
-    *(__m128*)((Struct_140bb0910_this*)this)->unkD0 = *(__m128*)&this->unkA0;
+    *(__m128*)&this->startMarkWorldTranslation = srcPose[0];
+    *(__m128*)&this->startMarkWorldRotation = srcPose[1];
+    *(__m128*)&this->startMarkWorldScale = srcPose[2];
+    *(__m128*)&this->endMarkWorld = *(__m128*)&this->startMarkWorldTranslation;
+    *(__m128*)((Struct_140bb0910_this*)this)->unkC0 = *(__m128*)&this->startMarkWorldRotation;
+    *(__m128*)((Struct_140bb0910_this*)this)->unkD0 = *(__m128*)&this->startMarkWorldScale;
 
     if (this->getToMarkTime == 0.0f)
         this->currentLerp = 1.0f;
@@ -444,10 +444,10 @@ __forceinline bool IsCloseToMark(BSSynchronizedClipGenerator* self, const hkbCon
     void* place = context->character->worldFromModel;
     if (self->reorientSupportChar) {
         bool isEqual;
-        return *NiTransform_IsApproximatelyEqual(self->unkB0, &isEqual, place, self->markErrorThreshold) != 0;
+        return *NiTransform_IsApproximatelyEqual(self->endMarkWorld, &isEqual, place, self->markErrorThreshold) != 0;
     }
     const int kXyz = 7;
-    const __m128 offset = _mm_sub_ps(*(const __m128*)self->unkB0, *(const __m128*)place);
+    const __m128 offset = _mm_sub_ps(*(const __m128*)self->endMarkWorld, *(const __m128*)place);
     const __m128 distance = _mm_and_ps(offset, *(const __m128*)kMask_AllA_copy2);  // without the signs
     return (_mm_movemask_ps(_mm_cmple_ps(distance, _mm_set1_ps(self->markErrorThreshold))) & kXyz) == kXyz;
 }

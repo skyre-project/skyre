@@ -48,10 +48,10 @@ extern "C" void sub_1411b1340(unsigned long long* root_head /* src: GUESS (mediu
     }
     if (successor) {
         for (;;) {
-            unsigned long long* child = (unsigned long long*)((BSFreeBlockTreeNode*)successor)->unk38;  // src: GUESS (medium)
+            unsigned long long* child = (unsigned long long*)((BSFreeBlockTreeNode*)successor)->rightChild;  // src: GUESS (medium)
             unsigned long long* child_slot = successor + 7;  // src: GUESS (medium)
             if (!child) {
-                child = (unsigned long long*)((BSFreeBlockTreeNode*)successor)->unk30;
+                child = (unsigned long long*)((BSFreeBlockTreeNode*)successor)->leftChild;
                 child_slot = successor + 6;
                 if (!child)
                     break;
@@ -78,12 +78,12 @@ extern "C" void sub_1411b1340(unsigned long long* root_head /* src: GUESS (mediu
             ((BSFreeBlockTreeNode*)successor)->blockKey = (unsigned long long)parent;
             left = (Struct_1411b1340_left*)node->unk30;
             if (left) {
-                ((BSFreeBlockTreeNode*)successor)->unk30 = (unsigned long long)left;
+                ((BSFreeBlockTreeNode*)successor)->leftChild = (unsigned long long)left;
                 left->unk28 = (unsigned long long)successor;
             }
             right = (Struct_1411b1340_right*)node->unk38;
             if (right) {
-                ((BSFreeBlockTreeNode*)successor)->unk38 = (unsigned long long)right;
+                ((BSFreeBlockTreeNode*)successor)->rightChild = (unsigned long long)right;
                 right->unk28 = (unsigned long long)successor;
             }
         }

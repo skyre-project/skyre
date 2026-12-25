@@ -46,7 +46,7 @@ struct CombatMagicItemData : public MagicItemTraversalFunctor {
     unsigned char _pad_3C[0x4];
     void* bestEffectData;                     // 40  // src: FO4_PDB +0x40 (old: unk40)
     float totalScore;                         // 48  // src: FO4_PDB +0x48 (old: unk48)
-    bool unk4C;                               // 4C
+    bool isSelfDelivery;                      // 4C  // src: GUESS (confidence: high) (set when the magic item's delivery type is zero, self)
     bool concentration;                       // 4D  // src: FO4_PDB +0x4D (old: unk4D)
     unsigned char _pad_4E[0x2];
 
@@ -74,5 +74,5 @@ static_assert(offsetof(CombatMagicItemData, bestEffect) == 0x30, "CombatMagicIte
 static_assert(offsetof(CombatMagicItemData, bestEffectScore) == 0x38, "CombatMagicItemData layout");
 static_assert(offsetof(CombatMagicItemData, bestEffectData) == 0x40, "CombatMagicItemData layout");
 static_assert(offsetof(CombatMagicItemData, totalScore) == 0x48, "CombatMagicItemData layout");
-static_assert(offsetof(CombatMagicItemData, unk4C) == 0x4C, "CombatMagicItemData layout");
+static_assert(offsetof(CombatMagicItemData, isSelfDelivery) == 0x4C, "CombatMagicItemData layout");
 static_assert(offsetof(CombatMagicItemData, concentration) == 0x4D, "CombatMagicItemData layout");

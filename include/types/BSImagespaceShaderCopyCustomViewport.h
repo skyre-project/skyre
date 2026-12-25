@@ -51,7 +51,7 @@ struct BSImagespaceShaderCopyCustomViewport : public BSImagespaceShader {
 
     // flat union member was: const BSImagespaceShaderCopyCustomViewport_vtbl* vtbl; // classhdr: vtable access
 
-    int32_t unk1A8;                           // 1A8  std::int32_t
+    int32_t viewportRect;                     // 1A8  std::int32_t  // src: GUESS (confidence: medium) (four floats passed on at geometry setup, reset on restore)
     int32_t unk1AC;                           // 1AC  std::int32_t
     int64_t unk1B0;                           // 1B0  std::int64_t
 
@@ -95,6 +95,6 @@ static_assert(offsetof(BSImagespaceShaderCopyCustomViewport, uavNames) == 0x180,
 static_assert(offsetof(BSImagespaceShaderCopyCustomViewport, computeShader) == 0x198, "BSImagespaceShaderCopyCustomViewport layout");
 static_assert(offsetof(BSImagespaceShaderCopyCustomViewport, skipsGeometrySetup) == 0x1A0, "BSImagespaceShaderCopyCustomViewport layout");
 static_assert(offsetof(BSImagespaceShaderCopyCustomViewport, isComputeShader) == 0x1A1, "BSImagespaceShaderCopyCustomViewport layout");
-static_assert(offsetof(BSImagespaceShaderCopyCustomViewport, unk1A8) == 0x1A8, "BSImagespaceShaderCopyCustomViewport layout");
+static_assert(offsetof(BSImagespaceShaderCopyCustomViewport, viewportRect) == 0x1A8, "BSImagespaceShaderCopyCustomViewport layout");
 static_assert(offsetof(BSImagespaceShaderCopyCustomViewport, unk1AC) == 0x1AC, "BSImagespaceShaderCopyCustomViewport layout");
 static_assert(offsetof(BSImagespaceShaderCopyCustomViewport, unk1B0) == 0x1B0, "BSImagespaceShaderCopyCustomViewport layout");

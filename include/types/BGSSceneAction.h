@@ -71,7 +71,7 @@ struct BGSSceneAction {
     uint16_t startPhase;                      // 0C  std::uint16_t
     uint16_t endPhase;                        // 0E  std::uint16_t
     uint32_t flags;                           // 10  REX::TEnumSet<Flag, std::uint32_t>
-    uint8_t unk14;                            // 14  std::uint8_t
+    uint8_t runStateFlags;                    // 14  std::uint8_t  // src: GUESS (confidence: high) (bit 0 marks a running action, bit 1 a completed one; both are saved)
     uint8_t unk15;                            // 15  std::uint8_t
     uint16_t unk16;                           // 16  std::uint16_t
     uint32_t index;                           // 18  std::uint32_t
@@ -88,7 +88,7 @@ static_assert(offsetof(BGSSceneAction, actorID) == 0x08, "BGSSceneAction layout"
 static_assert(offsetof(BGSSceneAction, startPhase) == 0x0C, "BGSSceneAction layout");
 static_assert(offsetof(BGSSceneAction, endPhase) == 0x0E, "BGSSceneAction layout");
 static_assert(offsetof(BGSSceneAction, flags) == 0x10, "BGSSceneAction layout");
-static_assert(offsetof(BGSSceneAction, unk14) == 0x14, "BGSSceneAction layout");
+static_assert(offsetof(BGSSceneAction, runStateFlags) == 0x14, "BGSSceneAction layout");
 static_assert(offsetof(BGSSceneAction, unk15) == 0x15, "BGSSceneAction layout");
 static_assert(offsetof(BGSSceneAction, unk16) == 0x16, "BGSSceneAction layout");
 static_assert(offsetof(BGSSceneAction, index) == 0x18, "BGSSceneAction layout");

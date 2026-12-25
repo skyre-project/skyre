@@ -71,7 +71,7 @@ PathingRequestFly* PathingRequestFly::Construct_1404f5230() {
     this->refHandle = 0;
     this->idle = nullptr;
     this->idleTargetSpeed = 0;
-    this->unk114 = 0;
+    this->keepsGroundClearance = 0;
     *(unsigned long long*)&this->heightOffsetMin = 0;  // zeroes unk118 and unk11C together
     this->useHeightOffset = 0;
     this->searchParameters.flags |= 0x50;
@@ -88,7 +88,7 @@ PathingRequestFly* PathingRequestFly::Construct_1404f5290(PathingRequestFlyOrbit
     this->refHandle = s->refHandle;
     this->idle = s->idle;
     this->idleTargetSpeed = s->idleTargetSpeed;
-    this->unk114 = s->unk114;
+    this->keepsGroundClearance = s->keepsGroundClearance;
     this->heightOffsetMin = s->heightOffsetMin;
     this->heightOffsetMax = s->heightOffsetMax;
     this->useHeightOffset = s->useHeightOffset;
@@ -126,7 +126,7 @@ long long PathingRequestFly::Write(char* visitor /* src: GUESS (medium) */) {
         (*(void (**)(void*, unsigned))(*(char**)visitor + 0x58))(visitor, ((Struct_1404f5440_idle*)this->idle)->unk14);
     // retail: movss xmm1,[rbp+0x110] (the float argument of vslot 8)
     ((BSPathingStreamWrite*)visitor)->DoWrite_1(this->idleTargetSpeed);
-    (*(void (**)(void*, unsigned int))(*(char**)visitor + 0x50))(visitor, (unsigned char)this->unk114);
+    (*(void (**)(void*, unsigned int))(*(char**)visitor + 0x50))(visitor, (unsigned char)this->keepsGroundClearance);
     // retail: movss xmm1,[rbp+0x118]
     ((BSPathingStreamWrite*)visitor)->DoWrite_1(this->heightOffsetMin);
     // retail: movss xmm1,[rbp+0x11c]
@@ -176,7 +176,7 @@ long long PathingRequestFly::Read(long long* reader /* src: GUESS (low) */) {
     }
     ((BSPathingStreamRead*)reader)->DoRead_1((void*)&this->idleTargetSpeed);
     if ((*(unsigned (**)(long long*))(*reader + 0x98))(reader) >= 0x3C) {
-        ((BSPathingStreamRead*)reader)->DoRead_A((void*)&this->unk114);
+        ((BSPathingStreamRead*)reader)->DoRead_A((void*)&this->keepsGroundClearance);
         ((BSPathingStreamRead*)reader)->DoRead_1((void*)&this->heightOffsetMin);
         ((BSPathingStreamRead*)reader)->DoRead_1((void*)&this->heightOffsetMax);
     }

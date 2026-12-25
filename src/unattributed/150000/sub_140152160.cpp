@@ -54,17 +54,17 @@ struct Obj {
 };
 }
 extern "C" char* sub_140152160(BSAutoQueuedResourceCollection* self) {
-    if (self->unk08 == nullptr) {
+    if (self->queuedHandles == nullptr) {
         char* newObj = (char*)new Obj((((Struct_140152160_self_2*)self)->priority), (((Struct_140152160_self_2*)self)->parent));  // src: GUESS (medium)
-        char* oldObj = (char*)self->unk08;  // src: GUESS (medium)
+        char* oldObj = (char*)self->queuedHandles;  // src: GUESS (medium)
         if (newObj != oldObj) {
             if (newObj) _InterlockedIncrement((volatile long*)&((Struct_140152160_newObj*)newObj)->unk08[0]);  // addref new
-            self->unk08 = newObj;
+            self->queuedHandles = newObj;
             if (oldObj) {
                 // release old; destroy it via vtbl[0] when this was the last reference
                 if (_InterlockedExchangeAdd((volatile long*)&((Struct_140152160_oldObj*)oldObj)->unk08[0], -1) == 1) ((PolymorphicObject*)oldObj)->DeletingDtor(1);
             }
         }
     }
-    return (char*)&self->unk08;
+    return (char*)&self->queuedHandles;
 }

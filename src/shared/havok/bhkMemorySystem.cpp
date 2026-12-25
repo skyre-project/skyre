@@ -79,15 +79,15 @@ char* bhkMemorySystem::mainInit(const int* info /* src: GUESS (medium) */, unsig
     this->unk770 = &this->threadMemory;
     typedef void (*InitFn)(void*, void*, const char*, unsigned);
     // vfunc slot 3 (+0x18) is the init entry; the header lists it as void*, so it is cast here
-    ((InitFn)(*(const bhkMemorySystem_vtbl**)this)->threadInit)(this, &this->unk700[0], str_main, flags);
-    return (char*)&this->unk700[0];
+    ((InitFn)(*(const bhkMemorySystem_vtbl**)this)->threadInit)(this, &this->mainRouter[0], str_main, flags);
+    return (char*)&this->mainRouter[0];
 }
 
 // sub_1410a16e0  name: bhkMemorySystem::mainQuit  // src: FO4_PDB (order: between 1410a14f0 and 1410a1750; bytes partly alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 143, here 101)
 // sub_1410a16e0: vtable-dispatched refresh, then conditional VirtualFree(MEM_DECOMMIT) of buffer at +0xE8 and sub_1410e0820(+0xE0).
 __int64 bhkMemorySystem::mainQuit(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1410a16e0);
-    ((void (*)(void*, void*, unsigned int))(*(const bhkMemorySystem_vtbl**)this)->threadQuit)(this, &this->unk700[0], flags);
+    ((void (*)(void*, void*, unsigned int))(*(const bhkMemorySystem_vtbl**)this)->threadQuit)(this, &this->mainRouter[0], flags);
     // bit 1 of flags requests decommit when the two counters differ
     if (((unsigned char)flags & 2) != 0 && this->unkF0 != this->baseAddress) {
         VirtualFree(*(LPVOID*)&this->baseAddress, 0, 0x8000);
@@ -146,7 +146,7 @@ long long bhkMemorySystem::threadQuit(char* gcState /* src: GUESS (low) */, char
 bhkMemorySystem* bhkMemorySystem::DeletingDtor(char flags /* src: GUESS (low) */) {
     SKD_FN(1410a1950);
     *((void**)this) = bhkMemorySystem_vftable;
-    hkMemoryAllocator_dtor_aa700((void**)&this->unk700[0]);  // src: GUESS (low)
+    hkMemoryAllocator_dtor_aa700((void**)&this->mainRouter[0]);  // src: GUESS (low)
     *(void**)&this->threadMemory = hkThreadMemory_vftable;
     hkThreadMemory_releaseCachedMemory((char*)&this->threadMemory);  // src: GUESS (low)
     hkMemoryAllocator_dtor_aa700((void**)&this->threadMemory);  // src: GUESS (low)
@@ -180,7 +180,7 @@ void bhkMemorySystem::Destruct_1410a1570() {
     bhkMemorySystem* bytes = this;  // src: GUESS (medium)
     // Offset 0 holds the vtable pointer for this class.
     *(void**)bytes = bhkMemorySystem_vftable;
-    ((void (*)(void* obj /* src: GUESS (medium) */))hkMemoryAllocator_dtor_aa700)(&bytes->unk700[0]);
+    ((void (*)(void* obj /* src: GUESS (medium) */))hkMemoryAllocator_dtor_aa700)(&bytes->mainRouter[0]);
     *(void**)&bytes->threadMemory = hkThreadMemory_vftable;
     ((void (*)(void* member /* src: GUESS (medium) */))hkThreadMemory_releaseCachedMemory)(&bytes->threadMemory);
     ((void (*)(void* obj /* src: GUESS (medium) */))hkMemoryAllocator_dtor_aa700)(&bytes->threadMemory);

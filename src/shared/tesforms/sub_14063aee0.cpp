@@ -32,8 +32,8 @@ extern "C" char* sub_14063aee0(Struct_14063aee0_recordOut* recordOut /* src: GUE
     char buf[0x1000];
     char* srcBuf;  // src: GUESS (medium) (source data pointer, freed at end if heap)
     char* srcData = (char*)srcRecord->buffer;  // src: GUESS (medium)
-    char flagByte = *(char*)&srcRecord->unk20;  // src: GUESS (medium)
-    unsigned flagValue = BGSSaveLoadFormInfo_GetFormType(&srcRecord->unk1F);  // src: GUESS (medium)
+    char flagByte = *(char*)&srcRecord->formVersion;  // src: GUESS (medium)
+    unsigned flagValue = BGSSaveLoadFormInfo_GetFormType(&srcRecord->formInfo);  // src: GUESS (medium)
     unsigned srcLen = srcRecord->bufferPosition;  // src: GUESS (medium)
     unsigned lenBits = sub_1406141a0((char*)(uintptr_t)srcLen);  // src: GUESS (low)
     unsigned lenWidth = sub_1406141c0((char*)(uintptr_t)lenBits);  // src: GUESS (low)

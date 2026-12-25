@@ -37,9 +37,9 @@ void BSResource___A0x5f811faa__LooseFileStreamBase::Destruct_140ed5610() {
         BSSystemFile_assign(((Struct_140ed5610_this*)this)->unk20, newHandle);
     }
     BSSystemFile_dtor(((Struct_140ed5610_this*)this)->unk20);
-    BSFixedString_Release(&this->unk18);
-    BSFixedString_Release(&this->unk10);
-    BSFixedString_Release(&this->unk08);
+    BSFixedString_Release(&this->fileName);
+    BSFixedString_Release(&this->pathDirectory);
+    BSFixedString_Release(&this->pathPrefix);
 }
 
 // sub_140ed58c0  name: LooseFileStreamBase::~LooseFileStreamBase  // src: GUESS (confidence: high) (calls base dtor sub_140ed5610, then frees 0x30-byte object when flag bit 0 is set)

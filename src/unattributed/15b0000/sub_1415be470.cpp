@@ -34,13 +34,13 @@ extern "C" void sub_1415be470(Opaque_1415be470_ctx* ctx /* src: GUESS (low) */, 
     BSStr s;  // src: GUESS (medium) (BSString scratch, filled by sub_14010d710 = BSString::Set)
     s.data = 0;
     s.len = 0;
-    if (obj->unk60)
-        name = (char*)obj->unk60;
+    if (obj->name)
+        name = (char*)obj->name;
     BSString_Set_0d710(&s, name, 0);
     NamedObjectRecord* result = (NamedObjectRecord*)sub_1415becb0(&s);  // src: GUESS (medium)
     if (!result) {
         // fall back to the name at obj+0x60, or Default if it is unset
-        char* nameAtOffset = (char*)obj->unk60;  // src: GUESS (medium)
+        char* nameAtOffset = (char*)obj->name;  // src: GUESS (medium)
         s.data = 0;
         s.len = 0;
         if (nameAtOffset)

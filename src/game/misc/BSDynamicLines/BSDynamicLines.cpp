@@ -169,8 +169,8 @@ NiObject* BSDynamicLines::CreateClone(void* cloning /* src: GUESS (low) */) {
         newRes = this->rendererData;
     }
     clone->rendererData = newRes;
-    clone->unk158 = this->unk158;
-    clone->unk15A = this->unk15A;
+    clone->lineCount = this->lineCount;
+    clone->vertexCount = this->vertexCount;
 
     uint32_t newCount = this->dynamicDataSize;  // src: GUESS (medium)
     if (newCount != clone->dynamicDataSize) {
@@ -211,8 +211,8 @@ void BSDynamicLines::LoadBinary(NiStream* nifStream /* src: GUESS (high) */) {
         binStream2, this->dynamicData, this->dynamicDataSize, &readSize, 1);
     BSShaderResourceManager* obj = (BSShaderResourceManager*)IRendererResourceManager_pInstance;  // src: GUESS (low) (global whose vtbl slot 0x15 is called)
     long long result = ((long long (*)(void*, void*, void*, unsigned short, unsigned int))(*(BSShaderResourceManager_vtbl**)(obj))->vf15)(  // src: GUESS (low) (return value stored into rendererData)
-        obj, nifStream, (void*)this->vertexDesc.desc, this->unk15A,
-        2u * (unsigned int)this->unk158);
+        obj, nifStream, (void*)this->vertexDesc.desc, this->vertexCount,
+        2u * (unsigned int)this->lineCount);
     *(long long*)&this->rendererData = result;
     return;
 }
@@ -285,8 +285,8 @@ void BSDynamicLines::CopyMembers_141570f10(BSDynamicLines* dst /* src: GUESS (me
         renderer = this->rendererData;
     }
     dst->rendererData = renderer;
-    dst->unk158 = this->unk158;
-    dst->unk15A = this->unk15A;
+    dst->lineCount = this->lineCount;
+    dst->vertexCount = this->vertexCount;
     uint32_t count = this->dynamicDataSize;  // src: GUESS (medium)
     if (count != dst->dynamicDataSize) {
         ((void (*)(const char* a))crt_NiFree)((char*)dst->dynamicData);
@@ -370,13 +370,13 @@ long long BSDynamicLines::UpdateDynamicPositions(char* dst /* src: GUESS (low) *
     unsigned int srcFlags = (*(unsigned int*)&this->vertexDesc.desc >> 2) & 0x3C;  // src: GUESS (low)
     // Copy the x, y, z floats of each point, one component per dispatch.
     (*(void (**)(void*, void*, unsigned int, void*, int, unsigned int, void*))(*(char**)IRendererResourceManager_pInstance + 0x78))(
-        IRendererResourceManager_pInstance, srcBase, srcFlags, dst, 0xC, this->unk15A, 0);
+        IRendererResourceManager_pInstance, srcBase, srcFlags, dst, 0xC, this->vertexCount, 0);
     (*(void (**)(void*, void*, unsigned int, void*, int, unsigned int, void*))(*(char**)IRendererResourceManager_pInstance + 0x78))(
-        IRendererResourceManager_pInstance, &srcBase->unk04, srcFlags, dst + 4, 0xC, this->unk15A, 0);
+        IRendererResourceManager_pInstance, &srcBase->unk04, srcFlags, dst + 4, 0xC, this->vertexCount, 0);
     long long callResult = (*(long long (**)(void*, void*, unsigned int, void*, int, unsigned int, void*))(*(char**)IRendererResourceManager_pInstance + 0x78))(
-        IRendererResourceManager_pInstance, &srcBase->unk08, srcFlags, dst + 8, 0xC, this->unk15A, 0);  // src: GUESS (medium)
+        IRendererResourceManager_pInstance, &srcBase->unk08, srcFlags, dst + 8, 0xC, this->vertexCount, 0);  // src: GUESS (medium)
     if (computeBound) {
-        NiBound_ComputeFromData(&this->modelBound, this->unk15A, dst);
+        NiBound_ComputeFromData(&this->modelBound, this->vertexCount, dst);
         return callResult;  // src: GUESS (low)
     }
     return callResult;  // src: GUESS (low)
@@ -390,10 +390,10 @@ long long BSDynamicLines::UpdateDynamicColors(char* outBuffer /* src: GUESS (low
     unsigned long long vertexDescBits = *(unsigned long long*)(&this->vertexDesc);  // src: GUESS (medium)
     char* tableBase = (char*)(((vertexDescBits >> 0x16) & 0x3C) + (unsigned long long)this->dynamicData);  // src: GUESS (low)
     unsigned int stride = (vertexDescBits >> 2) & 0x3C;  // src: GUESS (low)
-    BSGraphics_PackFloatChannelToBytes(tableBase, stride, outBuffer, 0x10u, this->unk15A, 0.0f, 1.0f, nullptr);
-    BSGraphics_PackFloatChannelToBytes(tableBase + 1, stride, outBuffer + 4, 0x10u, this->unk15A, 0.0f, 1.0f, nullptr);
-    BSGraphics_PackFloatChannelToBytes(tableBase + 2, stride, outBuffer + 8, 0x10u, this->unk15A, 0.0f, 1.0f, nullptr);
-    return BSGraphics_PackFloatChannelToBytes(tableBase + 3, stride, outBuffer + 0xC, 0x10u, this->unk15A, 0.0f, 1.0f, nullptr);
+    BSGraphics_PackFloatChannelToBytes(tableBase, stride, outBuffer, 0x10u, this->vertexCount, 0.0f, 1.0f, nullptr);
+    BSGraphics_PackFloatChannelToBytes(tableBase + 1, stride, outBuffer + 4, 0x10u, this->vertexCount, 0.0f, 1.0f, nullptr);
+    BSGraphics_PackFloatChannelToBytes(tableBase + 2, stride, outBuffer + 8, 0x10u, this->vertexCount, 0.0f, 1.0f, nullptr);
+    return BSGraphics_PackFloatChannelToBytes(tableBase + 3, stride, outBuffer + 0xC, 0x10u, this->vertexCount, 0.0f, 1.0f, nullptr);
 }
 
 // sub_1415717b0  name: BSDynamicLines::AllocateAndConstruct  // src: GUESS (confidence: medium) (allocates 0x178-byte object via MemoryManager, runs constructor, sets vtable and type 0xd, called by)

@@ -180,7 +180,7 @@ BGSMusicSingleTrack* BGSMusicSingleTrack::Construct_140325f50() {
     this->trackHandle.soundID = 0xFFFFFFFF;  // trackHandle
     *(uint8_t*)&this->trackHandle.assumeSuccess = 0;
     this->trackHandle.state = 0;
-    this->unk74 = 0xFFFFFFFF;
+    this->finaleSoundHandle = 0xFFFFFFFF;
     this->finaleHandle.unk00 = 0;  // finaleHandle
     this->finaleHandle.unk04 = 0;
 
@@ -354,7 +354,7 @@ long long BGSMusicSingleTrack::DoUpdate_1403264b0() {
     unsigned nextCueTime;  // src: GUESS (low)
     unsigned loopEndTime;  // src: GUESS (low)
     unsigned loopStartTime;  // src: GUESS (low)
-    if ((vt40((char*)this) != 1 && vt40((char*)this) != 3) || BSSoundHandle_IsValid((int*)&this->trackHandle) || BSSoundHandle_IsValid((int*)&this->unk74)) {
+    if ((vt40((char*)this) != 1 && vt40((char*)this) != 3) || BSSoundHandle_IsValid((int*)&this->trackHandle) || BSSoundHandle_IsValid((int*)&this->finaleSoundHandle)) {
         if (vt40((char*)this) == 3) {
             bool handleValid = BSSoundHandle_IsValid((int*)&this->trackHandle);  // src: GUESS (medium)
             returnValue = handleValid;
@@ -370,7 +370,7 @@ long long BGSMusicSingleTrack::DoUpdate_1403264b0() {
                             unsigned short fadeOutVol = BSAudioUtil_ClampFadeTimeSeconds(*(float*)fMusicFinaleCrossFadeTimeOut_Audio);  // src: GUESS (low)
                             BSSoundHandle_FadeOutAndRelease((int*)&this->trackHandle, fadeOutVol);
                             unsigned short fadeInVol = BSAudioUtil_ClampFadeTimeSeconds(*(float*)fMusicFinaleCrossFadeTimeIn_Audio);  // src: GUESS (low)
-                            BSSoundHandle_FadeInPlay(&this->unk74, fadeInVol);
+                            BSSoundHandle_FadeInPlay(&this->finaleSoundHandle, fadeInVol);
                             this->lastKnownPlaybackPosition = cueEndTime;
                         } else {
                             BSSoundHandle_Seek(&this->trackHandle, cueEndTime);
@@ -466,7 +466,7 @@ void BGSMusicSingleTrack::DoFinish(bool immediate /* src: GUESS (medium) */, flo
         BSSoundHandle_FadeOutAndRelease((int*)&this->trackHandle, primaryFade);
         if (!immediate)
             secondaryFade = BSAudioUtil_ClampFadeTimeSeconds(fadeTime);
-        BSSoundHandle_FadeOutAndRelease((int*)&this->unk74, secondaryFade);
+        BSSoundHandle_FadeOutAndRelease((int*)&this->finaleSoundHandle, secondaryFade);
         return;
     }
     this->trackStatus = 3;
@@ -497,12 +497,12 @@ void BGSMusicSingleTrack::DoFinish(bool immediate /* src: GUESS (medium) */, flo
         this->nextCuePoint = bestIndex;
         if (count && *(int*)&this->finaleID && lastCueMs > (unsigned)playbackMs) {
             BSAudioManager* audioManager = (BSAudioManager*)BSAudioManager_GetSingleton_ca610();  // src: GUESS (medium)
-            audioManager->GetSoundHandleByFile((int*)&this->unk74, &this->finaleID, 0xB2, 0x40);
+            audioManager->GetSoundHandleByFile((int*)&this->finaleSoundHandle, &this->finaleID, 0xB2, 0x40);
             TESForm* sound = BGSDefaultObjectManager_GetDefaultObject(0x8E);  // src: GUESS (medium)
             long long soundArg = 0;  // src: GUESS (medium)
             if (sound)
                 soundArg = (long long)((Struct_140326690_musicForm*)sound)->unk30;
-            BSSoundHandle_SetSoundCategory((int*)&this->unk74, soundArg, 0x3E8);
+            BSSoundHandle_SetSoundCategory((int*)&this->finaleSoundHandle, soundArg, 0x3E8);
             return;
         }
     }

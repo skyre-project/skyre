@@ -288,7 +288,7 @@ unsigned int MenuOpenHandler::ProcessButton_140961580(ButtonEvent* event /* src:
     const bool justPressed = event->value != 0.0f && event->heldDownSecs == 0.0f;
     bool handled = false;
     if (justPressed && (!IsMenuOpen(g_pInterfaceStrings->faderMenu) || IsMenuOpen(g_pInterfaceStrings->statsMenu)))
-        handled = OpenMenuFor(event, this->unk10 && !g_pMenuControls->beastForm);
+        handled = OpenMenuFor(event, this->canOpenMenus && !g_pMenuControls->beastForm);
     g_MenuControls_ProcessEvent_5f020_flag_2 = handled;
     return handled;
 }
@@ -307,7 +307,7 @@ unsigned long long MenuOpenHandler::ProcessKinect(Opaque_140961a90_event* event 
         PlayerCharacter* player = g_pPlayer;  // src: GUESS (medium)
         bool sitting = (((player->actorState1.lifeState & 0x1E00000) - 0x200000) & 0xFFDFFFFF) == 0;  // src: GUESS (low) ; furniture state bits
         bool allowed;  // src: GUESS (medium) ; player controls flags check
-        if (*(char*)&this->unk10 && !*(char*)&g_pMenuControls->beastForm &&
+        if (*(char*)&this->canOpenMenus && !*(char*)&g_pMenuControls->beastForm &&
             (((Struct_140961a90_DAT_1431a5690*)ControlMap_pInstance)->unk120 & 0x908) == 0x908)
             allowed = true;
         else

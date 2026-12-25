@@ -18,6 +18,6 @@ struct CombatBehaviorWaitBehindCover {
     void* aimController;                     // 00  // src: FO4_PDB (confidence: medium) (CombatBehaviorWaitBehindCover::spAimController)
     void* path;                              // 08  // src: FO4_PDB (confidence: medium) (CombatBehaviorWaitBehindCover::spPath)
     float waitTimer;                         // 10  // src: FO4_PDB (confidence: medium) (CombatBehaviorWaitBehindCover::WaitTimer)
-    float unk14;                             // 14
+    float waitDuration;                      // 14  // src: GUESS (confidence: medium) (computed on Enter with the wait timer start, kept when the timer restarts)
 };
-static_assert(offsetof(CombatBehaviorWaitBehindCover, unk14) == 0x14, "CombatBehaviorWaitBehindCover layout");
+static_assert(offsetof(CombatBehaviorWaitBehindCover, waitDuration) == 0x14, "CombatBehaviorWaitBehindCover layout");

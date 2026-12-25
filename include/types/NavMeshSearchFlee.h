@@ -40,15 +40,15 @@ struct NavMeshSearchFlee : public AStarSearch {
     uint64_t unk178;                          // 178  std::uint64_t
     uint32_t unk180;                          // 180  std::uint32_t
     unsigned char _pad_184[0x4];
-    float unk188;                             // 188
-    float unk18C;                             // 18C
-    float unk190;                             // 190
+    float avoidCenterX;                       // 188  // src: GUESS (confidence: high) (X of the avoid node array center; search direction points from the node to it)
+    float avoidCenterY;                       // 18C  // src: GUESS (confidence: high) (Y of the avoid node array center computed when the search starts)
+    float avoidCenterZ;                       // 190  // src: GUESS (confidence: high) (Z of the avoid node array center computed when the search starts)
     float distanceUpperBound;                 // 194  // src: FO4_PDB (confidence: high) NavMeshSearchFlee::fDistanceUpperBound (old: unk194)
     uint8_t favorGoingTowardsGoal;            // 198  std::uint8_t  // src: FO4_PDB (confidence: medium) NavMeshSearchFlee::bFavorGoingTowardsGoal (old: unk198)
     unsigned char _pad_199[0x3];
-    float unk19C;                             // 19C
-    float unk1A0;                             // 1A0
-    float unk1A4;                             // 1A4
+    float goalX;                              // 19C  // src: GUESS (confidence: high) (copied from the request when favoring the goal; distance to it is added to the node cost)
+    float goalY;                              // 1A0  // src: GUESS (confidence: high) (Y of the goal point used when favorGoingTowardsGoal is set)
+    float goalZ;                              // 1A4  // src: GUESS (confidence: high) (Z of the goal point used when favorGoingTowardsGoal is set)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD NavMeshSearchFlee* Construct();           // sub_1404ecdf0
@@ -89,11 +89,11 @@ static_assert(offsetof(NavMeshSearchFlee, unk158) == 0x158, "NavMeshSearchFlee l
 static_assert(offsetof(NavMeshSearchFlee, currentRequest) == 0x160, "NavMeshSearchFlee layout");
 static_assert(offsetof(NavMeshSearchFlee, unk178) == 0x178, "NavMeshSearchFlee layout");
 static_assert(offsetof(NavMeshSearchFlee, unk180) == 0x180, "NavMeshSearchFlee layout");
-static_assert(offsetof(NavMeshSearchFlee, unk188) == 0x188, "NavMeshSearchFlee layout");
-static_assert(offsetof(NavMeshSearchFlee, unk18C) == 0x18C, "NavMeshSearchFlee layout");
-static_assert(offsetof(NavMeshSearchFlee, unk190) == 0x190, "NavMeshSearchFlee layout");
+static_assert(offsetof(NavMeshSearchFlee, avoidCenterX) == 0x188, "NavMeshSearchFlee layout");
+static_assert(offsetof(NavMeshSearchFlee, avoidCenterY) == 0x18C, "NavMeshSearchFlee layout");
+static_assert(offsetof(NavMeshSearchFlee, avoidCenterZ) == 0x190, "NavMeshSearchFlee layout");
 static_assert(offsetof(NavMeshSearchFlee, distanceUpperBound) == 0x194, "NavMeshSearchFlee layout");
 static_assert(offsetof(NavMeshSearchFlee, favorGoingTowardsGoal) == 0x198, "NavMeshSearchFlee layout");
-static_assert(offsetof(NavMeshSearchFlee, unk19C) == 0x19C, "NavMeshSearchFlee layout");
-static_assert(offsetof(NavMeshSearchFlee, unk1A0) == 0x1A0, "NavMeshSearchFlee layout");
-static_assert(offsetof(NavMeshSearchFlee, unk1A4) == 0x1A4, "NavMeshSearchFlee layout");
+static_assert(offsetof(NavMeshSearchFlee, goalX) == 0x19C, "NavMeshSearchFlee layout");
+static_assert(offsetof(NavMeshSearchFlee, goalY) == 0x1A0, "NavMeshSearchFlee layout");
+static_assert(offsetof(NavMeshSearchFlee, goalZ) == 0x1A4, "NavMeshSearchFlee layout");

@@ -18,10 +18,10 @@ extern "C" long long sub_1405be8a0(_A0xfba8dc38__CollectUsedUniqueIDsFunctor* se
             if (uniqueId) {
                 void* allocFunctor[4];  // src: GUESS (medium)
                 allocFunctor[0] = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-                allocFunctor[1] = self->unk08;
-                unsigned slot = BSTArrayBase_AddUninitialized(&self->unk10.size, allocFunctor,  // src: GUESS (low)
-                                                              self->unk10.capacity, 2);  // src: GUESS (low)
-                unsigned short* scrapArray = (unsigned short*)(*(void**)&self->unk10);  // src: GUESS (low)
+                allocFunctor[1] = self->usedUniqueIDsAllocator;
+                unsigned slot = BSTArrayBase_AddUninitialized(&self->usedUniqueIDs.size, allocFunctor,  // src: GUESS (low)
+                                                              self->usedUniqueIDs.capacity, 2);  // src: GUESS (low)
+                unsigned short* scrapArray = (unsigned short*)(*(void**)&self->usedUniqueIDs);  // src: GUESS (low)
                 scrapArray[slot] = uniqueId;
             }
         }

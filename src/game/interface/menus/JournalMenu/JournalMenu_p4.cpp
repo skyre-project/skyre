@@ -75,8 +75,8 @@ JournalMenu* JournalMenu::Construct() {
     this->statsTab.unk00 = Journal_StatsTab_vftable;
     Journal_SystemTab_ctor((Journal_SystemTab*)&this->systemTab);  // Journal_SystemTab ctor
     *(void**)&this->unkD0 = 0;
-    *(void**)&this->unkD8 = 0;
-    *(short*)&this->unkE0 = 0;
+    *(void**)&this->previousShortRepeatRate = 0;
+    *(short*)&this->isClosing = 0;
     this->menuFlags = 0xF29;
     if (BSScaleformManager_pInstance->LoadMovie(this, &this->uiMovie, str_QuestJournal, 2, 0.0f)) {
         if (UI_QPauseMenuDisabled(UI_pInstance)) {

@@ -50,7 +50,7 @@ struct BGSProcedureUseWeaponExecState : public BGSTypedItem {
     BGSProcedureTravelExecState* travelExecState;  // 18  // src: FO4_PDB +0x18 (old: unk18)
     TESBoundObject* weaponObject;             // 20  (retail code: TESBoundObject)  // src: FO4_PDB +0x20 (old: unk20)
     uint8_t unk28[4];                         // 28  std::uint8_t [0x4]
-    uint32_t unk2C;                           // 2C  std::uint32_t
+    uint32_t targetHandle;                    // 2C  std::uint32_t  // src: GUESS (confidence: high) (InitExecState stores CurrentTarget here; resolved to the object when saving)
     uint32_t unk30;                           // 30  std::uint32_t
     uint8_t unk34[2];                         // 34  std::uint8_t [0x2]
     uint8_t unk36[2];                         // 36  std::uint8_t [0x2]
@@ -72,7 +72,7 @@ static_assert(offsetof(BGSProcedureUseWeaponExecState, targetLocation) == 0x10, 
 static_assert(offsetof(BGSProcedureUseWeaponExecState, travelExecState) == 0x18, "BGSProcedureUseWeaponExecState layout");
 static_assert(offsetof(BGSProcedureUseWeaponExecState, weaponObject) == 0x20, "BGSProcedureUseWeaponExecState layout");
 static_assert(offsetof(BGSProcedureUseWeaponExecState, unk28) == 0x28, "BGSProcedureUseWeaponExecState layout");
-static_assert(offsetof(BGSProcedureUseWeaponExecState, unk2C) == 0x2C, "BGSProcedureUseWeaponExecState layout");
+static_assert(offsetof(BGSProcedureUseWeaponExecState, targetHandle) == 0x2C, "BGSProcedureUseWeaponExecState layout");
 static_assert(offsetof(BGSProcedureUseWeaponExecState, unk30) == 0x30, "BGSProcedureUseWeaponExecState layout");
 static_assert(offsetof(BGSProcedureUseWeaponExecState, unk34) == 0x34, "BGSProcedureUseWeaponExecState layout");
 static_assert(offsetof(BGSProcedureUseWeaponExecState, unk36) == 0x36, "BGSProcedureUseWeaponExecState layout");

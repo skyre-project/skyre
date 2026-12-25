@@ -59,20 +59,20 @@ extern "C" void* sub_1406de040(void* unused /* src: GUESS (high) */, Actor* acto
     if (actor && form)
         lookupList = (InventoryChanges*)TESObjectREFR_GetInventoryChanges((char*)actor);
     // cache slots used below: +0 record, +0x10 match key, +0x18 tls value, +0x20 flag, +0x24 dispatch result
-    Struct_1406de040_cached* cached = (Struct_1406de040_cached*)cache->unk00;  // src: GUESS (medium)
+    Struct_1406de040_cached* cached = (Struct_1406de040_cached*)cache->extraList;  // src: GUESS (medium)
     char* record = (char*)cached;  // src: GUESS (medium)
     if (cached && cached->unk08 == 0) {
-        cache->unk00 = 0;
+        cache->extraList = 0;
         record = 0;
     }
     if (!record) {
         if (lookupList) {
-            bool matchesFlag = cache->unk10 == ((RetPtrFn)BGSEquipSlot_GetLeftHandSlot)();  // src: GUESS (low)
+            bool matchesFlag = cache->equipSlot == ((RetPtrFn)BGSEquipSlot_GetLeftHandSlot)();  // src: GUESS (low)
             record = (char*)InventoryChanges_WearingObject(lookupList, form, 0, matchesFlag);  // src: GUESS (low)
         } else {
             record = 0;
         }
-        cache->unk00 = record;
+        cache->extraList = record;
     }
     if (!record)
         return record;  // src: GUESS (low)
@@ -87,25 +87,25 @@ extern "C" void* sub_1406de040(void* unused /* src: GUESS (high) */, Actor* acto
         if (dispatchResult) {
             AIProcess* process = actor->currentProcess;  // src: GUESS (medium)
             if (process)
-                process->RemoveQueuedItemWithDeletedExtra(actor, cache->unk00);
+                process->RemoveQueuedItemWithDeletedExtra(actor, cache->extraList);
         }
         if ((char)form->formType == 0x29 && (((TESObjectWEAP*)form)->weaponData.flags2 & 0x2000) != 0) {
             BaseExtraList* extraFormPtr = 0;  // src: GUESS (low)
             if (!cache->unk24)
-                extraFormPtr = (BaseExtraList*)cache->unk00;
+                extraFormPtr = (BaseExtraList*)cache->extraList;
             char unusedBuf;  // src: GUESS (low)
             actor->RemoveItem((unsigned int*)&unusedBuf, form, 1, 0, (long long)extraFormPtr, 0, 0, 0);
         }
     }
-    if ((char)form->formType != 0x17 || cache->unk10 == 0)
+    if ((char)form->formType != 0x17 || cache->equipSlot == 0)
         return ((RetPtrFn2)SendUIMessage_SendInventoryUpdateMessage)((char*)actor, (char*)form);
     BGSEquipSlot* sentinelA = (BGSEquipSlot*)(((RetPtrFn)BGSEquipSlot_GetLeftHandSlot)());  // src: GUESS (low)
     int mode;  // src: GUESS (low)
-    if (BGSEquipSlot_CheckForSlotConflict((BGSEquipSlot*)cache->unk10, sentinelA)) {
+    if (BGSEquipSlot_CheckForSlotConflict((BGSEquipSlot*)cache->equipSlot, sentinelA)) {
         mode = 0;
     } else {
         BGSEquipSlot* sentinelB = (BGSEquipSlot*)(((RetPtrFn)BGSEquipSlot_GetRightHandSlot)());  // src: GUESS (low)
-        if (!BGSEquipSlot_CheckForSlotConflict((BGSEquipSlot*)cache->unk10, sentinelB))
+        if (!BGSEquipSlot_CheckForSlotConflict((BGSEquipSlot*)cache->equipSlot, sentinelB))
             return ((RetPtrFn2)SendUIMessage_SendInventoryUpdateMessage)((char*)actor, (char*)form);
         mode = 1;
     }

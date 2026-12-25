@@ -7,8 +7,8 @@ extern "C" __declspec(dllimport) int _stricmp(const char* a, const char* b);
 extern "C" char DAT_141b58020[];
 
 extern "C" char sub_1405841b0(BSPlatformNamedEntryMap* self /* src: GUESS (medium) */, const char* name /* src: GUESS (medium) */) {
-    const char** entry = (const char**)self->unk10;  // src: GUESS (medium)
-    if (entry == (const char**)self->unk18)
+    const char** entry = (const char**)self->entriesBegin;  // src: GUESS (medium)
+    if (entry == (const char**)self->entriesEnd)
         return 0;
     for (;;) {
         const char* entryName = str_Empty_19;  // src: GUESS (medium)
@@ -17,7 +17,7 @@ extern "C" char sub_1405841b0(BSPlatformNamedEntryMap* self /* src: GUESS (mediu
         if (name ? _stricmp(entryName, name) == 0 : *entry == nullptr)
             break;
         entry += 2;
-        if (entry == (const char**)self->unk18)
+        if (entry == (const char**)self->entriesEnd)
             return 0;
     }
     return 1;

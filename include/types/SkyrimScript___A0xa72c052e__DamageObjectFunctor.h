@@ -16,9 +16,9 @@ struct SkyrimScript___A0xa72c052e__DamageObjectFunctor {
 
     uint32_t _refCount;                       // 08  mutable volatile std::uint32_t
     uint32_t stackID;                         // 0C  VMStackID
-    uint8_t unk10[4];                         // 10  std::uint8_t [0x4]
+    uint8_t targetHandle[4];                  // 10  std::uint8_t [0x4]  // src: GUESS (confidence: high) (resolved to the reference that gets damaged)
     float damage;                             // 14  // src: COMMUNITY +0x14 (old: unk14)
-    void* unk18;                              // 18
+    void* virtualMachine;                     // 18  // src: GUESS (confidence: high) (the virtual machine from GameVM, used to post errors)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD unsigned long long* DamageObject(unsigned long long* out /* src: GUESS (medium) */); // sub_140a42590
@@ -30,6 +30,6 @@ struct SkyrimScript___A0xa72c052e__DamageObjectFunctor {
 static_assert(sizeof(SkyrimScript___A0xa72c052e__DamageObjectFunctor) == 0x20, "SkyrimScript___A0xa72c052e__DamageObjectFunctor layout");
 static_assert(offsetof(SkyrimScript___A0xa72c052e__DamageObjectFunctor, _refCount) == 0x08, "SkyrimScript___A0xa72c052e__DamageObjectFunctor layout");
 static_assert(offsetof(SkyrimScript___A0xa72c052e__DamageObjectFunctor, stackID) == 0x0C, "SkyrimScript___A0xa72c052e__DamageObjectFunctor layout");
-static_assert(offsetof(SkyrimScript___A0xa72c052e__DamageObjectFunctor, unk10) == 0x10, "SkyrimScript___A0xa72c052e__DamageObjectFunctor layout");
+static_assert(offsetof(SkyrimScript___A0xa72c052e__DamageObjectFunctor, targetHandle) == 0x10, "SkyrimScript___A0xa72c052e__DamageObjectFunctor layout");
 static_assert(offsetof(SkyrimScript___A0xa72c052e__DamageObjectFunctor, damage) == 0x14, "SkyrimScript___A0xa72c052e__DamageObjectFunctor layout");
-static_assert(offsetof(SkyrimScript___A0xa72c052e__DamageObjectFunctor, unk18) == 0x18, "SkyrimScript___A0xa72c052e__DamageObjectFunctor layout");
+static_assert(offsetof(SkyrimScript___A0xa72c052e__DamageObjectFunctor, virtualMachine) == 0x18, "SkyrimScript___A0xa72c052e__DamageObjectFunctor layout");

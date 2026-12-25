@@ -70,7 +70,7 @@ struct BGSSceneActionDialogue : public BGSSceneAction {
     int32_t headtrackActorID;                 // 28  std::int32_t
     float loopingMax;                         // 2C
     float loopingMin;                         // 30
-    float unk34;                              // 34
+    float loopTimer;                          // 34  // src: GUESS (confidence: high) (counted down by frame time while a looping action waits, and saved)
     uint32_t emotionType;                     // 38  EmotionType
     uint32_t emotionValue;                    // 3C  std::uint32_t
 
@@ -87,7 +87,7 @@ static_assert(offsetof(BGSSceneActionDialogue, actorID) == 0x08, "BGSSceneAction
 static_assert(offsetof(BGSSceneActionDialogue, startPhase) == 0x0C, "BGSSceneActionDialogue layout");
 static_assert(offsetof(BGSSceneActionDialogue, endPhase) == 0x0E, "BGSSceneActionDialogue layout");
 static_assert(offsetof(BGSSceneActionDialogue, flags) == 0x10, "BGSSceneActionDialogue layout");
-static_assert(offsetof(BGSSceneActionDialogue, unk14) == 0x14, "BGSSceneActionDialogue layout");
+static_assert(offsetof(BGSSceneActionDialogue, runStateFlags) == 0x14, "BGSSceneActionDialogue layout");
 static_assert(offsetof(BGSSceneActionDialogue, unk15) == 0x15, "BGSSceneActionDialogue layout");
 static_assert(offsetof(BGSSceneActionDialogue, unk16) == 0x16, "BGSSceneActionDialogue layout");
 static_assert(offsetof(BGSSceneActionDialogue, index) == 0x18, "BGSSceneActionDialogue layout");
@@ -96,6 +96,6 @@ static_assert(offsetof(BGSSceneActionDialogue, topic) == 0x20, "BGSSceneActionDi
 static_assert(offsetof(BGSSceneActionDialogue, headtrackActorID) == 0x28, "BGSSceneActionDialogue layout");
 static_assert(offsetof(BGSSceneActionDialogue, loopingMax) == 0x2C, "BGSSceneActionDialogue layout");
 static_assert(offsetof(BGSSceneActionDialogue, loopingMin) == 0x30, "BGSSceneActionDialogue layout");
-static_assert(offsetof(BGSSceneActionDialogue, unk34) == 0x34, "BGSSceneActionDialogue layout");
+static_assert(offsetof(BGSSceneActionDialogue, loopTimer) == 0x34, "BGSSceneActionDialogue layout");
 static_assert(offsetof(BGSSceneActionDialogue, emotionType) == 0x38, "BGSSceneActionDialogue layout");
 static_assert(offsetof(BGSSceneActionDialogue, emotionValue) == 0x3C, "BGSSceneActionDialogue layout");

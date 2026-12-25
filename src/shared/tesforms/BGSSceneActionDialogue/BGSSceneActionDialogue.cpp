@@ -232,14 +232,14 @@ BGSBaseAlias* BGSSceneActionDialogue::InitItem(BGSScene* scene /* src: GUESS (me
 void BGSSceneActionDialogue::StartAction(BGSScene* apParentScene /* name src: FO4_PDB */) {
     SKD_FN(1403ab540);
     if (this->Loops()) {
-        float loopTimer = this->unk34;  // src: GUESS (medium)
+        float loopTimer = this->loopTimer;  // src: GUESS (medium)
         if (loopTimer > 0.0f) {
-            this->unk34 = loopTimer - appTimer_2;
+            this->loopTimer = loopTimer - appTimer_2;
             return;
         }
     }
 
-    this->unk14 |= 1u;
+    this->runStateFlags |= 1u;
     this->flags &= ~0x4000u;
 
     TESQuest* quest = (TESQuest*)(*(char**)&apParentScene->parentQuest);  // src: GUESS (medium)
@@ -260,13 +260,13 @@ void BGSSceneActionDialogue::StartAction(BGSScene* apParentScene /* name src: FO
                         (actor->formFlags & 0x820) == 0 &&
                         actor->currentProcess != nullptr) {
                         if (Actor_IsTalking(actor)) {
-                            this->unk14 &= ~1u;
-                            unsigned char flagsSnapshot = this->unk14;  // src: GUESS (low)
+                            this->runStateFlags &= ~1u;
+                            unsigned char flagsSnapshot = this->runStateFlags;  // src: GUESS (low)
                             if (this->topic != nullptr) {
                                 actor->StopCurrentDialogue();
-                                flagsSnapshot = this->unk14;
+                                flagsSnapshot = this->runStateFlags;
                             }
-                            this->unk14 = flagsSnapshot | 1u;
+                            this->runStateFlags = flagsSnapshot | 1u;
                         }
                         if ((unsigned char)(this->flags >> 17) & 1) {
                             sub_1406fe6d0((char*)process, g_pPlayer);
@@ -313,7 +313,7 @@ void BGSSceneActionDialogue::StartAction(BGSScene* apParentScene /* name src: FO
                         }
                     }
                     unsigned rnd = BSRandom_UnsignedInt((unsigned*)g_MersenneTwister, 0xFFFFFFFFu);  // src: GUESS (medium)
-                    this->unk34 = ((float)rnd * kFloat_2p328306em10) * (loopMax - loopMin) + loopMin;
+                    this->loopTimer = ((float)rnd * kFloat_2p328306em10) * (loopMax - loopMin) + loopMin;
                 }
                 return;
             }
@@ -336,7 +336,7 @@ char BGSSceneActionDialogue::EndAction(BGSScene* scene /* src: GUESS (medium) */
     if (resolved) {
         if (((TESForm*)resolved)->formType == 0x3E)
             target = (char*)resolved;
-        if (!target && (this->unk14 & 2) != 0) {
+        if (!target && (this->runStateFlags & 2) != 0) {
             Struct_1402e6e50* notify = (Struct_1402e6e50*)ExtraDataList_GetExtraDataByType((char*)((Struct_1403ab8b0_resolved_2*)resolved)->unk70);  // src: GUESS (low)
             if (notify) {
                 notify->unk18 = 1;
@@ -345,9 +345,9 @@ char BGSSceneActionDialogue::EndAction(BGSScene* scene /* src: GUESS (medium) */
         }
     }
     if (!this->Loops())
-        this->unk14 |= 2;
-    char state = this->unk14 & 0xFE;  // src: GUESS (low)
-    this->unk14 = state;
+        this->runStateFlags |= 2;
+    char state = this->runStateFlags & 0xFE;  // src: GUESS (low)
+    this->runStateFlags = state;
     this->flags &= ~0x4000u;
     if (resolved) {
         long refs = _InterlockedDecrement((volatile long*)((Struct_1403ab8b0_resolved_2*)resolved)->unk28);  // src: GUESS (low)
@@ -405,9 +405,9 @@ char BGSSceneActionDialogue::UpdateAction(BGSScene* apParentScene /* name src: F
         } else if (advance) {
             AIProcess* actorProcess = (AIProcess*)(*(char**)&actor->currentProcess);  // src: GUESS (medium)
             if (Actor_IsTalking(actor)) {
-                this->unk14 &= 0xFE;
+                this->runStateFlags &= 0xFE;
                 actor->StopCurrentDialogue();
-                this->unk14 |= 1;
+                this->runStateFlags |= 1;
             } else if (!ModelLoader_IsReferenceQueued(ModelLoader_pInstance, (char*)actor)) {
                 TESTopicInfo* topicResult = (TESTopicInfo*)TESTopic_GetMatchingInfo_ef350((long long)this->topic, actor, targetRef);  // src: GUESS (low)
                 if (!topicResult || !actorProcess ||
@@ -434,10 +434,10 @@ char BGSSceneActionDialogue::UpdateAction(BGSScene* apParentScene /* name src: F
 }
 
 // sub_1403abc50  name: BGSSceneActionDialogue::LoadBuffer  // src: COMMONLIB (vtable slot 0x9: void LoadBuffer(void* a_arg1, BGSLoadGameBuffer* a_buf) override)
-// sub_1403abc50: copy 4 bytes from self->unk34 into buf via sub_140637e70, then tail-call sub_1403aafa0((BGSSceneAction*)self, arg1, buf)
+// sub_1403abc50: copy 4 bytes from self->loopTimer into buf via sub_140637e70, then tail-call sub_1403aafa0((BGSSceneAction*)self, arg1, buf)
 unsigned int BGSSceneActionDialogue::LoadBuffer(BGSScene* arg1, BGSLoadGameBuffer* buf) {
     SKD_FN(1403abc50);
-    buf->LoadDataEndian(&this->unk34, 4);
+    buf->LoadDataEndian(&this->loopTimer, 4);
     return (unsigned int)(unsigned char)(this->BGSSceneAction::LoadBuffer(arg1, buf));
 }
 
@@ -446,8 +446,8 @@ unsigned int BGSSceneActionDialogue::LoadBuffer(BGSScene* arg1, BGSLoadGameBuffe
 void BGSSceneActionDialogue::SaveGame(BGSSaveGameBuffer* dst /* src: GUESS (medium) */) {
     SKD_FN(1403abca0);
     typedef void (*Fn4)(char*, const void*, unsigned, unsigned);
-    // copy the 4-byte unk34 field into the caller's buffer (BGSSaveGameBuffer::SaveDataEndian), then forward to the base implementation
-    ((Fn4)BGSSaveGameBuffer_SaveDataEndian)((char*)dst, &this->unk34, 4u, 0u);
+    // copy the 4-byte loopTimer field into the caller's buffer (BGSSaveGameBuffer::SaveDataEndian), then forward to the base implementation
+    ((Fn4)BGSSaveGameBuffer_SaveDataEndian)((char*)dst, &this->loopTimer, 4u, 0u);
     // BGSSceneAction::Unk_0A
     return (void)(BGSSceneAction_SaveGame(this, dst));
 }
@@ -456,7 +456,7 @@ void BGSSceneActionDialogue::SaveGame(BGSSaveGameBuffer* dst /* src: GUESS (medi
 // sub_1403abd10: flag-gated lookup via sub_1403d8590/sub_14017ed00, then guarded release of the held refcounted object at +0x20.
 char BGSSceneActionDialogue::InitLoadGame(BGSScene* scene /* src: GUESS (medium) */) {
     SKD_FN(1403abd10);
-    unsigned char flags = this->unk14;  // src: GUESS (medium) flag byte gating the lookup
+    unsigned char flags = this->runStateFlags;  // src: GUESS (medium) flag byte gating the lookup
     char r = flags;  // src: GUESS (medium) return value, echoes flag byte
     if ((flags & 1) && !(flags & 2)) {
         char buf[8];  // src: GUESS (low) out-buffer for the lookup handle

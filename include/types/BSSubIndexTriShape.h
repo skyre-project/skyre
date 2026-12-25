@@ -128,7 +128,7 @@ struct BSSubIndexTriShape : public BSTriShape {
     SegmentData* segmentData;                 // 160
     uint32_t numSegments;                     // 168  std::uint32_t
     uint32_t unkSegCount;                     // 16C  std::uint32_t
-    bool unk170;                              // 170
+    bool needsSegmentUpdate;                  // 170  // src: GUESS (confidence: high) (set when a segment's active flag is written; UpdateSegmentFlags returns early if clear)
     bool nonSegmented;                        // 171
     unsigned char _pad_172[0x6];
 
@@ -174,7 +174,7 @@ static_assert(offsetof(BSSubIndexTriShape, alphaProperty) == 0x120, "BSSubIndexT
 static_assert(offsetof(BSSubIndexTriShape, shaderProperty) == 0x128, "BSSubIndexTriShape layout");
 static_assert(offsetof(BSSubIndexTriShape, skinInstance) == 0x130, "BSSubIndexTriShape layout");
 static_assert(offsetof(BSSubIndexTriShape, rendererData) == 0x138, "BSSubIndexTriShape layout");
-static_assert(offsetof(BSSubIndexTriShape, unk140) == 0x140, "BSSubIndexTriShape layout");
+static_assert(offsetof(BSSubIndexTriShape, particleDataBlock) == 0x140, "BSSubIndexTriShape layout");
 static_assert(offsetof(BSSubIndexTriShape, vertexDesc) == 0x148, "BSSubIndexTriShape layout");
 static_assert(offsetof(BSSubIndexTriShape, type) == 0x150, "BSSubIndexTriShape layout");
 static_assert(offsetof(BSSubIndexTriShape, pad151) == 0x151, "BSSubIndexTriShape layout");
@@ -186,5 +186,5 @@ static_assert(offsetof(BSSubIndexTriShape, pad15C) == 0x15C, "BSSubIndexTriShape
 static_assert(offsetof(BSSubIndexTriShape, segmentData) == 0x160, "BSSubIndexTriShape layout");
 static_assert(offsetof(BSSubIndexTriShape, numSegments) == 0x168, "BSSubIndexTriShape layout");
 static_assert(offsetof(BSSubIndexTriShape, unkSegCount) == 0x16C, "BSSubIndexTriShape layout");
-static_assert(offsetof(BSSubIndexTriShape, unk170) == 0x170, "BSSubIndexTriShape layout");
+static_assert(offsetof(BSSubIndexTriShape, needsSegmentUpdate) == 0x170, "BSSubIndexTriShape layout");
 static_assert(offsetof(BSSubIndexTriShape, nonSegmented) == 0x171, "BSSubIndexTriShape layout");

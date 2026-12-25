@@ -75,7 +75,7 @@ struct NiStream {
 
     clib::BSStreamHeader header;              // 08  BSStreamHeader
     clib::BV_NiStream_groups groups;          // D0  BSTSmallArray<NiObjectGroup> (view: our accesses)
-    clib::BSTArray<void> unkE8;               // E8  BSTArray<void>
+    clib::BSTArray<void> objectGroups;        // E8  BSTArray<void>  // src: GUESS (confidence: medium) (UpdateObjectGroups fills it with each distinct group of the stream objects)
     uint32_t nifMaxVersion;                   // 100  std::uint32_t
     uint32_t nifMaxUserDefinedVersion;        // 104  std::uint32_t
     char inputFilePath[260];                  // 108
@@ -104,7 +104,7 @@ struct NiStream {
     uint32_t postLink;                        // 2E8  std::uint32_t
     unsigned char _pad_2EC[0x4];
     void* unk2F0;                             // 2F0
-    void* unk2F8;                             // 2F8
+    void* backgroundLoadProcedure;            // 2F8  // src: GUESS (confidence: high) (holds the NiStream BackgroundLoadProcedure created for the load thread)
     uint32_t unk300;                          // 300  std::uint32_t
     uint32_t unk304;                          // 304  std::uint32_t
     int32_t unk308;                           // 308  std::int32_t
@@ -175,7 +175,7 @@ struct NiStream {
 static_assert(sizeof(NiStream) == 0x620, "NiStream layout");
 static_assert(offsetof(NiStream, header) == 0x08, "NiStream layout");
 static_assert(offsetof(NiStream, groups) == 0xD0, "NiStream layout");
-static_assert(offsetof(NiStream, unkE8) == 0xE8, "NiStream layout");
+static_assert(offsetof(NiStream, objectGroups) == 0xE8, "NiStream layout");
 static_assert(offsetof(NiStream, nifMaxVersion) == 0x100, "NiStream layout");
 static_assert(offsetof(NiStream, nifMaxUserDefinedVersion) == 0x104, "NiStream layout");
 static_assert(offsetof(NiStream, inputFilePath) == 0x108, "NiStream layout");
@@ -201,7 +201,7 @@ static_assert(offsetof(NiStream, load) == 0x2E0, "NiStream layout");
 static_assert(offsetof(NiStream, link) == 0x2E4, "NiStream layout");
 static_assert(offsetof(NiStream, postLink) == 0x2E8, "NiStream layout");
 static_assert(offsetof(NiStream, unk2F0) == 0x2F0, "NiStream layout");
-static_assert(offsetof(NiStream, unk2F8) == 0x2F8, "NiStream layout");
+static_assert(offsetof(NiStream, backgroundLoadProcedure) == 0x2F8, "NiStream layout");
 static_assert(offsetof(NiStream, unk300) == 0x300, "NiStream layout");
 static_assert(offsetof(NiStream, unk304) == 0x304, "NiStream layout");
 static_assert(offsetof(NiStream, unk308) == 0x308, "NiStream layout");

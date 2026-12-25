@@ -109,7 +109,7 @@ struct NiMeshPSysData : public NiPSysData {
     bool fillPoolsOnLoad;                     // B0  // src: FNV_XBOX_PDB
     unsigned char _pad_B1[0x3];
     uint32_t defaultPoolSize;                 // B4  std::uint32_t  // src: FNV_XBOX_PDB
-    clib::NiTArray<void> unkB8;               // B8  NiTArray<void>
+    clib::NiTArray<void> meshPools;           // B8  NiTArray<void>  // src: GUESS (confidence: medium) (LoadBinary sizes it by poolCount; ReturnMeshToPool indexes it by pool index)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void* CreateClone(char* a2 /* src: GUESS (low) (second arg passed through to init and vcall) */); // sub_140fa2b70
@@ -152,15 +152,15 @@ static_assert(offsetof(NiMeshPSysData, speedToAspectSpeed2) == 0x78, "NiMeshPSys
 static_assert(offsetof(NiMeshPSysData, active) == 0x7C, "NiMeshPSysData layout");
 static_assert(offsetof(NiMeshPSysData, pad7E) == 0x7E, "NiMeshPSysData layout");
 static_assert(offsetof(NiMeshPSysData, textureIndices) == 0x80, "NiMeshPSysData layout");
-static_assert(offsetof(NiMeshPSysData, unk88) == 0x88, "NiMeshPSysData layout");
+static_assert(offsetof(NiMeshPSysData, velocityAlignStretchFlags) == 0x88, "NiMeshPSysData layout");
 static_assert(offsetof(NiMeshPSysData, pad8A) == 0x8A, "NiMeshPSysData layout");
 static_assert(offsetof(NiMeshPSysData, pad8C) == 0x8C, "NiMeshPSysData layout");
 static_assert(offsetof(NiMeshPSysData, particleInfo) == 0x90, "NiMeshPSysData layout");
 static_assert(offsetof(NiMeshPSysData, rotationSpeeds) == 0x98, "NiMeshPSysData layout");
 static_assert(offsetof(NiMeshPSysData, addedParticleCount) == 0xA0, "NiMeshPSysData layout");
-static_assert(offsetof(NiMeshPSysData, unkA2) == 0xA2, "NiMeshPSysData layout");
+static_assert(offsetof(NiMeshPSysData, addedParticleBaseIndex) == 0xA2, "NiMeshPSysData layout");
 static_assert(offsetof(NiMeshPSysData, padA4) == 0xA4, "NiMeshPSysData layout");
 static_assert(offsetof(NiMeshPSysData, particleMeshes) == 0xA8, "NiMeshPSysData layout");
 static_assert(offsetof(NiMeshPSysData, fillPoolsOnLoad) == 0xB0, "NiMeshPSysData layout");
 static_assert(offsetof(NiMeshPSysData, defaultPoolSize) == 0xB4, "NiMeshPSysData layout");
-static_assert(offsetof(NiMeshPSysData, unkB8) == 0xB8, "NiMeshPSysData layout");
+static_assert(offsetof(NiMeshPSysData, meshPools) == 0xB8, "NiMeshPSysData layout");

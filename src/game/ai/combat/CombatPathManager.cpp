@@ -278,7 +278,7 @@ char* CombatPathManager::Construct_1408dc950() {
     CombatPathManager* self /* src: GUESS (medium) */ = this;
     try {
         CombatPathManager_pInstance = self;
-        BSReadWriteLock_ctor(&self->unk04);  // src: GUESS (low)
+        BSReadWriteLock_ctor(&self->queuedPathDataLock);  // src: GUESS (low)
         *(long long*)((Struct_1408dc950_self_2*)self)->unk1C = 0;
         self->unk24 = 0;
         self->unk28 = BSTScatterTableKernel_QTerminatorAddr_deadbeef_15;
@@ -294,7 +294,7 @@ char* CombatPathManager::Construct_1408dc950() {
 long long CombatPathManager::Destruct_1408dc9a0() {
     SKD_FN(1408dc9a0);
     CombatPathManager* self /* src: GUESS (low) */ = this;
-    long long calleeResult = CombatPathManager_QueuedPathData_dtor(&self->unk18);  // src: GUESS (medium)
+    long long calleeResult = CombatPathManager_QueuedPathData_dtor(&self->queuedPathData);  // src: GUESS (medium)
     (*(long long*)&CombatPathManager_pInstance) = 0;
     return calleeResult;  // src: GUESS (low)
 }
@@ -395,8 +395,8 @@ bool CombatPathManager::GetPath_1408dcdd0(CombatPath* key /* src: GUESS (low) */
     bool res = false;  // src: GUESS (medium)
     SmartTuple tup;  // src: GUESS (medium)
     {
-        LockGuard lg((unsigned*)&self->unk04);  // src: GUESS (medium)
-        unsigned char ok = sub_1408dda00(&self->unk18, &key, &tup);  // src: GUESS (medium)
+        LockGuard lg((unsigned*)&self->queuedPathDataLock);  // src: GUESS (medium)
+        unsigned char ok = sub_1408dda00(&self->queuedPathData, &key, &tup);  // src: GUESS (medium)
         lg.~LockGuard();  // early unlock; the guard must not unlock again at scope end
         lg.lock = nullptr;
         if (ok) {
@@ -449,8 +449,8 @@ __int64 CombatPathManager::UpdatePath(CombatPath* key /* src: GUESS (low) */) {
     } popped;  // src: GUESS (medium) 0x10: sub_1411f29d0 writes +8, sub_1411f2cc0 fills both
     int& popStatus = popped.v;  // src: GUESS (medium) nonzero means no element
     // The popped element pointer is read directly at popped.q ([rbp-0x28]) in retail.
-    char* lockA = (char*)&self->unk04;  // src: GUESS (medium) lock at +4
-    clib::BSTScatterTableBody* pairObj = (clib::BSTScatterTableBody*)&self->unk18;  // src: GUESS (medium) pair object at +0x18 [retyped pairObj -> clib::BSTScatterTableBody: GUESS (confidence: medium), read off the code]
+    char* lockA = (char*)&self->queuedPathDataLock;  // src: GUESS (medium) lock at +4
+    clib::BSTScatterTableBody* pairObj = (clib::BSTScatterTableBody*)&self->queuedPathData;  // src: GUESS (medium) pair object at +0x18 [retyped pairObj -> clib::BSTScatterTableBody: GUESS (confidence: medium), read off the code]
     char ok;  // src: GUESS (medium) acquire result
     PairGuard guard = {0, 0, 0};  // src: GUESS (low)
 
@@ -505,11 +505,11 @@ unsigned char CombatPathManager::GetPathData(s64 inValue /* src: GUESS (low) */,
     SKD_FN(1408dd320);
     CombatPathManager* self /* src: GUESS (medium) */ = this;
     unsigned char result;  // src: GUESS (medium)
-    void* rwLock = &self->unk04;  // src: GUESS (medium) BSReadWriteLock embedded at +4
+    void* rwLock = &self->queuedPathDataLock;  // src: GUESS (medium) BSReadWriteLock embedded at +4
     try {
         s64 argCopy = inValue;  // src: GUESS (low) passed by address to callee
         BSReadWriteLock_LockForRead(rwLock);  // BSReadWriteLock::LockForRead
-        result = sub_1408dda00(&self->unk18, &argCopy, ctx);
+        result = sub_1408dda00(&self->queuedPathData, &argCopy, ctx);
     } catch (...) {
         throw;
     }

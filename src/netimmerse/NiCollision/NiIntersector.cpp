@@ -37,7 +37,7 @@ void NiIntersector::Find(float* pointA /* src: GUESS (low) */, float* pointB /* 
     SKD_FN(140f43710);
     float t = 0.0f;  // src: GUESS (medium) current root parameter
     float fa = Eval((char*)this, pointA, pointB, 0.0f);  // src: GUESS (medium) evaluator value at t
-    if (fa <= -this->unk14) {
+    if (fa <= -this->tolerance) {
         *(long long*)&this->intersectionType = 3;
         Apply((char*)this, pointA, pointB);
         return;
@@ -48,29 +48,29 @@ void NiIntersector::Find(float* pointA /* src: GUESS (low) */, float* pointB /* 
         return;
     }
     if (pointB[0] != pointA[0] || pointB[1] != pointA[1] || pointB[2] != pointA[2]) {
-        float slope = (fa - Eval((char*)this, pointA, pointB, -this->unk0C)) * this->unk10;  // src: GUESS (medium) finite-difference slope
+        float slope = (fa - Eval((char*)this, pointA, pointB, -this->derivativeStep)) * this->unk10;  // src: GUESS (medium) finite-difference slope
         if (slope < 0.0f) {
-            float fb = Eval((char*)this, pointA, pointB, this->unk08);  // src: GUESS (medium) evaluator at upper bound
+            float fb = Eval((char*)this, pointA, pointB, this->maxTime);  // src: GUESS (medium) evaluator at upper bound
             if (fb <= 0.0f ||
-                (fb - Eval((char*)this, pointA, pointB, this->unk08 - this->unk0C)) * this->unk10 >= 0.0f) {
+                (fb - Eval((char*)this, pointA, pointB, this->maxTime - this->derivativeStep)) * this->unk10 >= 0.0f) {
                 int iter = 1;  // src: GUESS (medium) Newton iteration counter
-                if (this->unk18 < 1)
+                if (this->maxIterations < 1)
                     goto LABEL_16;
                 for (;;) {
                     t = t - fa / slope;
-                    if (t > this->unk08)
+                    if (t > this->maxTime)
                         goto FALLBACK;
                     fa = Eval((char*)this, pointA, pointB, t);
-                    if (fa <= this->unk14) {
+                    if (fa <= this->tolerance) {
                         this->contactTime = t;
                         this->intersectionType = 2;
                         Apply((char*)this, pointA, pointB);
                         return;
                     }
-                    slope = (fa - Eval((char*)this, pointA, pointB, t - this->unk0C)) * this->unk10;
+                    slope = (fa - Eval((char*)this, pointA, pointB, t - this->derivativeStep)) * this->unk10;
                     if (slope >= 0.0f)
                         goto FALLBACK;
-                    if (++iter > this->unk18)
+                    if (++iter > this->maxIterations)
                         goto LABEL_16;
                 }
             }
@@ -109,12 +109,12 @@ NiIntersector* NiIntersector::Construct_140f43660(float value0 /* src: GUESS (lo
     ((Struct_140f43660_p*)p)->unk34 = 0x7F7FFFFFu;
     ((Struct_140f43660_p*)p)->unk38 = 0x7F7FFFFFu;
     float inv = 1.0f / value1;
-    p->unk18 = a5;
+    p->maxIterations = a5;
     p->intersectionType = 0;
     *(uint32_t*)&p->contactTime = 0x7F7FFFFFu;
-    p->unk08 = value0;
+    p->maxTime = value0;
     p->unk10 = inv;
-    p->unk0C = value1;
-    p->unk14 = value2;
+    p->derivativeStep = value1;
+    p->tolerance = value2;
     return this;
 }

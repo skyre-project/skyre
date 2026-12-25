@@ -52,10 +52,10 @@ long long BSScript__Internal__NativeFunctionStub::GetParamInfo(unsigned int inde
     SKD_FN(1414acc90);
     char** entry;  // src: GUESS (medium)
     // Out-of-range index falls back to a default entry.
-    if (index >= this->unk38)
+    if (index >= this->paramCount)
         entry = (char**)sub_1414aa440();
     else
-        entry = (char**)&((Struct_Holder_cap_el*)this->unk30)[(unsigned long long)index];
+        entry = (char**)&((Struct_Holder_cap_el*)this->varDescriptors)[(unsigned long long)index];
     // Copies the entry's string into dest (BSFixedString::operator=).
     BSFixedString_assign_b11e0(dest, entry);
     long long result = (long long)entry[1];  // src: GUESS (high)
@@ -116,7 +116,7 @@ unsigned int BSScript__Internal__NativeFunctionStub::GetSlot(unsigned int idx /*
     if (inBounds) {
         _ReadWriteBarrier();  // re-read the count after the barrier
         if (idx < this->unk3A)
-            slot = (char**)((char*)this->unk30 + ((unsigned long long)idx << 4));
+            slot = (char**)((char*)this->varDescriptors + ((unsigned long long)idx << 4));
         else
             slot = (char**)sub_1414aa440();
     } else {
@@ -131,7 +131,7 @@ BSScript__Internal__NativeFunctionStub* BSScript__Internal__NativeFunctionStub::
     SKD_FN(1414dc930);
     // Tear down embedded subobjects before resetting the vtable.
     BSFixedString_Release(&this->docString);
-    BSScript_Internal_VDescTable_RemoveTable(&this->unk30);  // src: GUESS (low)
+    BSScript_Internal_VDescTable_RemoveTable(&this->varDescriptors);  // src: GUESS (low)
     BSFixedString_Release(&this->stateName);
     BSFixedString_Release(&this->objName);
     BSFixedString_Release(&this->name);
@@ -158,11 +158,11 @@ void** BSScript__Internal__NativeFunctionStub::Destruct_1414e36c0_1414e36c0() {
 // sub_1414acc80  name: BSScript__Internal__NativeFunctionStub::GetParamCount  // src: COMMONLIB (vtable slot 0x5)
 unsigned short BSScript__Internal__NativeFunctionStub::GetParamCount_1414acc80() {
     SKD_FN(1414acc80);
-    return this->unk38;
+    return this->paramCount;
 }
 
 // sub_1414accf0  name: BSScript__Internal__NativeFunctionStub::GetStackFrameSize  // src: COMMONLIB (vtable slot 0x7)
 unsigned short BSScript__Internal__NativeFunctionStub::GetStackFrameSize_1414accf0() {
     SKD_FN(1414accf0);
-    return this->unk38;
+    return this->paramCount;
 }

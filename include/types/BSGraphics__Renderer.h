@@ -68,7 +68,7 @@ struct BSGraphics__Renderer {
     unsigned char _pad_31[0x1];
     char unk32;                              // 32
     unsigned char _pad_33[0x15];
-    void* unk48;                             // 48
+    void* device;                            // 48  // src: GUESS (confidence: high) (used as the ID3D11Device for CreateBuffer and texture creation)
     void* unk50;                             // 50
     uint64_t unk58;                          // 58
     unsigned char _pad_60[0x10];

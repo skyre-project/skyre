@@ -440,7 +440,7 @@ bool ExtraDataList::HasLeveledCreatureExtra() {
     bool hasFlag = false;  // src: GUESS (medium)
     ExtraPresenceBits* presenceBits = ((BaseExtraList*)this)->presence;  // src: GUESS (medium)
     if (presenceBits)
-        hasFlag = (presenceBits->unk05 >> 5) & 1;
+        hasFlag = (presenceBits->presenceBits40To47 >> 5) & 1;
     return hasFlag;  // src: GUESS (low)
 }
 // sub_1401696d0  name: ExtraDataList::SetLeveledCreature  // src: LE_MAP (?SetLeveledCreature@ExtraDataList@@QAEXPAVTESActorBase@@0@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)

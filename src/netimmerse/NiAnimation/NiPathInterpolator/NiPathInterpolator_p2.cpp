@@ -618,7 +618,7 @@ NiPathInterpolator* NiPathInterpolator::Create() {
             inst->pfPartialLength = nullptr;
             inst->totalLength = -1.0f;
             inst->flags = 3;
-            inst->unk74 = 0xFF7FFFFF;
+            inst->lastComputedTime = 0xFF7FFFFF;
         }
         return inst;  // src: GUESS (low)
     } catch (...) {

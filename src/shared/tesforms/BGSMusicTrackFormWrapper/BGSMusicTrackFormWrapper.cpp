@@ -134,7 +134,7 @@ long long BGSMusicTrackFormWrapper::Load_140327210(TESFile* mod /* src: GUESS (h
                 BSCRC32_CRC_4Bytes(&hashKey, lookupKey);  // CRC32Calculator::Hash32
                 char* buckets = (char*)trackTable->listenerMap;  // src: GUESS (low) hash bucket array
                 if (buckets) {
-                    unsigned long long idx = hashKey & (trackTable->unk0C - 1);  // src: GUESS (low) bucket index
+                    unsigned long long idx = hashKey & (trackTable->listenerMapCapacity - 1);  // src: GUESS (low) bucket index
                     Struct_140327210_node* node = &((Struct_140327210_node*)buckets)[idx];  // src: GUESS (low) bucket chain node
                     if (node->unk10) {
                         while (node->unk00 != lookupKey) {
@@ -194,7 +194,7 @@ void BGSMusicTrackFormWrapper::ClearData() {
         BSCRC32_CRC_4Bytes(&hash, key);
         char* table = (char*)mgr->listenerMap;  // src: GUESS (medium)
         if (table) {
-            unsigned long long idx = (unsigned)(mgr->unk0C - 1);  // src: GUESS (medium)
+            unsigned long long idx = (unsigned)(mgr->listenerMapCapacity - 1);  // src: GUESS (medium)
             idx &= (unsigned long long)hash;
             Struct_140327210_node* entry = &((Struct_140327210_node*)table)[idx];  // src: GUESS (medium)
             if (entry->unk10) {
@@ -228,7 +228,7 @@ BGSMusicTrackFormWrapper* BGSMusicTrackFormWrapper::DeletingDtor(char deleteFlag
         BSCRC32_CRC_4Bytes(&hashKey, trackType);
         char* bucketArray = (char*)musicMgr->listenerMap;  // src: GUESS (low) (hash bucket array)
         if (bucketArray) {
-            Struct_140327210_node* node = &((Struct_140327210_node*)bucketArray)[((size_t)hashKey & (size_t)(musicMgr->unk0C - 1))];  // src: GUESS (low) (bucket node chain walk)
+            Struct_140327210_node* node = &((Struct_140327210_node*)bucketArray)[((size_t)hashKey & (size_t)(musicMgr->listenerMapCapacity - 1))];  // src: GUESS (low) (bucket node chain walk)
             bool atEnd = node->unk10 == 0;  // src: GUESS (low) (chain end test)
             for (; !atEnd; atEnd = (char*)node == (char*)musicMgr->trackTable) {
                 if (node->unk00 == trackType) {

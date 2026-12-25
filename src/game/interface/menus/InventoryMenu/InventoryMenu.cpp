@@ -784,7 +784,7 @@ long long InventoryMenu::Construct() {
     BSTArrayHeapAllocator_ctor((char*)&this->pendingUpdateObjects);
     BSTArrayBase_ctor((char*)&this->pendingUpdateObjects.size);
     this->unk78 = 0;
-    this->unk7C = 0;
+    this->sortMode = 0;
     *(short*)&this->pcControlsReady = 0;
     this->menuFlags = 0xA481;
     BSScaleformManager_pInstance->LoadMovie((IMenu*)this, &this->uiMovie, str_InventoryMenu, 2, 0.0f);
@@ -992,8 +992,8 @@ void InventoryMenu::RefreshItemList() {
         }
     }
 
-    // sort mode selected by unk7C; cases 0-2, 3-4, 5-6 differ in the comparator
-    int sortMode = this->unk7C;  // src: GUESS (medium)
+    // sort mode selected by sortMode; cases 0-2, 3-4, 5-6 differ in the comparator
+    int sortMode = this->sortMode;  // src: GUESS (medium)
     switch (sortMode) {
     case 0:
     case 1:
@@ -1609,7 +1609,7 @@ InventoryMenu* InventoryMenu::Create() {
         ((char* (*)(void* a))BSTArrayHeapAllocator_ctor)(&menu->pendingUpdateObjects);
         ((char* (*)(void* a))BSTArrayBase_ctor)(&menu->pendingUpdateObjects.size);
         menu->unk78 = 0;
-        menu->unk7C = 0;
+        menu->sortMode = 0;
         *(unsigned short*)&menu->pcControlsReady = 0;
         menu->menuFlags = 0xa481;
         // loads the menu SWF into the movie slot at +0x10

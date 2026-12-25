@@ -41,4 +41,4 @@ struct BSSearchPath : public NiSearchPath {
 
 static_assert(sizeof(BSSearchPath) == 0x218, "BSSearchPath layout");
 static_assert(offsetof(BSSearchPath, nextPath) == 0x08, "BSSearchPath layout");
-static_assert(offsetof(BSSearchPath, unk0C) == 0x0C, "BSSearchPath layout");
+static_assert(offsetof(BSSearchPath, referencePath) == 0x0C, "BSSearchPath layout");

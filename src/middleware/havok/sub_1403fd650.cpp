@@ -88,7 +88,7 @@ extern "C" void sub_1403fd650() {
         m = crt_strstr_a97e6(Buffer, str_141866e44);
     if (m) {
         unsigned long long n = m - Buffer;
-        strncpy_s((char*)&s->unk30, n + 1, Buffer, n);
+        strncpy_s((char*)&s->tes4RootPath, n + 1, Buffer, n);
         ((char*)s)[0x30 + n] = 0;
     }
 

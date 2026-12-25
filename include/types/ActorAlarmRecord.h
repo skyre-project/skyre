@@ -18,7 +18,7 @@ struct ActorAlarmRecord {
     unsigned char _pad_10[0x18];
     void* unk28;                              // 28
     unsigned char _pad_30[0x8];
-    uint32_t unk38;                           // 38  std::uint32_t
+    uint32_t actorHandleCount;                // 38  std::uint32_t  // src: GUESS (confidence: medium) (loop bound over actor handles checked for death)
     unsigned char _pad_3C[0x18];
     float timeRemaining;                      // 54  // src: GUESS (confidence: medium) +0x54 (old: unk54)
     uint32_t crimeType;                       // 58  std::uint32_t  // src: GUESS (confidence: medium) +0x58 (old: unk58)
@@ -34,7 +34,7 @@ static_assert(offsetof(ActorAlarmRecord, formId) == 0x04, "ActorAlarmRecord layo
 static_assert(offsetof(ActorAlarmRecord, unk08) == 0x08, "ActorAlarmRecord layout");
 static_assert(offsetof(ActorAlarmRecord, crimeFactionId) == 0x0C, "ActorAlarmRecord layout");
 static_assert(offsetof(ActorAlarmRecord, unk28) == 0x28, "ActorAlarmRecord layout");
-static_assert(offsetof(ActorAlarmRecord, unk38) == 0x38, "ActorAlarmRecord layout");
+static_assert(offsetof(ActorAlarmRecord, actorHandleCount) == 0x38, "ActorAlarmRecord layout");
 static_assert(offsetof(ActorAlarmRecord, timeRemaining) == 0x54, "ActorAlarmRecord layout");
 static_assert(offsetof(ActorAlarmRecord, crimeType) == 0x58, "ActorAlarmRecord layout");
 static_assert(offsetof(ActorAlarmRecord, timestamp) == 0x60, "ActorAlarmRecord layout");

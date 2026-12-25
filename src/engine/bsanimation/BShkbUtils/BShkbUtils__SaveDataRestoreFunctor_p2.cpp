@@ -139,7 +139,7 @@ char BShkbUtils__SaveDataRestoreFunctor::sub_140c3f510(void* ctx /* src: GUESS (
         Opaque_140c3f510_fallback* fallback = (Opaque_140c3f510_fallback*)InputEvent_QUserEvent_7eed0();  // src: GUESS (medium)
         BSFixedString_assign_b11e0(&s.h, fallback);
     }
-    Struct_140c3f510_table* table = ((Struct_140c3f510_unk08*)this->unk08)->unk10;  // src: GUESS (medium)
+    Struct_140c3f510_table* table = ((Struct_140c3f510_unk08*)this->saveData)->unk10;  // src: GUESS (medium)
     unsigned hash;  // src: GUESS (medium)
     BSCRC32_CRC_8Bytes(&hash, s.h);
     char* buckets = (char*)table->unk28;  // src: GUESS (medium)
@@ -172,7 +172,7 @@ char BShkbUtils__SaveDataRestoreFunctor::sub_140c40660(char* ctx /* src: GUESS (
         Opaque_140c40660_fallback* fallback = (Opaque_140c40660_fallback*)InputEvent_QUserEvent_7eed0();  // src: GUESS (low)
         BSFixedString_assign_b11e0(keyStr.h, fallback);
     }
-    Struct_140c3f510_table* hashTable = ((Struct_140c40660_unk08*)this->unk08)->unk08;  // src: GUESS (medium)
+    Struct_140c3f510_table* hashTable = ((Struct_140c40660_unk08*)this->saveData)->unk08;  // src: GUESS (medium)
     int hash;  // src: GUESS (medium)
     BSCRC32_CRC_8Bytes(&hash, (unsigned long long)keyStr.h[0]);
     char* buckets = (char*)hashTable->unk28;  // src: GUESS (medium)

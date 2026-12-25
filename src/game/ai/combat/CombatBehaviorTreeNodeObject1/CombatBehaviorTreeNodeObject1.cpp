@@ -556,7 +556,7 @@ void CombatBehaviorTreeNodeObject1::Enter_CombatBehaviorDynamicSelector(char* ap
     ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
     Struct_140879080_tls* perThread = (Struct_140879080_tls*)tls[(g_tls_index)];  // src: GUESS (medium)
     unsigned r = ConditionalChildSelector_SelectChild((char*)((Struct_1408b0230_slot*)slot)->unk01, ((Struct_1408b0230_unk6A0*)perThread->unk6A0)->unk138, 0xFFFFFFFF);  // src: GUESS (low)
-    slot->unk10 = r;
+    slot->selectedChildIndex = r;
     if (r == 0xFFFFFFFF) {
         // Failure path: ascend the thread object and clean up
         Opaque_1408b0230_childThread* childThread = (Opaque_1408b0230_childThread*)perThread->unk6A0;  // src: GUESS (medium)
@@ -564,7 +564,7 @@ void CombatBehaviorTreeNodeObject1::Enter_CombatBehaviorDynamicSelector(char* ap
         CombatBehaviorThread_Ascend((char*)childThread);
     } else {
         // Success path: create a child thread and store it
-        slot->unk08 = CombatBehavior_CreateChildThread((char*)slot, r, true);
+        slot->childThread = CombatBehavior_CreateChildThread((char*)slot, r, true);
     }
 }
 

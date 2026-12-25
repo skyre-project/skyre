@@ -12,12 +12,12 @@
 
 struct CombatPathDesc {
     unsigned char _pad_0[0x8];
-    void* unk08;                              // 08
+    void* goals;                              // 08  // src: GUESS (confidence: medium) (array of handle and float pairs that CreatePath builds a path to)
     unsigned char _pad_10[0x8];
     uint32_t flags;                           // 18  std::uint32_t  // src: GUESS (confidence: medium) +0x18 (old: unk18)
     unsigned char _pad_1C[0x4];
 };
 
 static_assert(sizeof(CombatPathDesc) == 0x20, "CombatPathDesc layout");
-static_assert(offsetof(CombatPathDesc, unk08) == 0x08, "CombatPathDesc layout");
+static_assert(offsetof(CombatPathDesc, goals) == 0x08, "CombatPathDesc layout");
 static_assert(offsetof(CombatPathDesc, flags) == 0x18, "CombatPathDesc layout");

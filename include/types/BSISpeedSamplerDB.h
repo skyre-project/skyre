@@ -26,8 +26,8 @@ struct BSISpeedSamplerDB {
     // flat union member was: const BSISpeedSamplerDB_vtbl* vtbl;           // classhdr: vtable access
 
     uint8_t unk08[8];                         // 08  std::uint8_t [0x8]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)
-    clib::BSTScatterTable unk10;              // 10  BSTScatterTable
-    uint64_t unk40;                           // 40  std::uint64_t
+    clib::BSTScatterTable speedSampleMap;     // 10  BSTScatterTable  // src: GUESS (confidence: medium) (hash map searched by key, loaded speed sampler entries are inserted)
+    uint64_t speedSampleMapLock;              // 40  std::uint64_t  // src: GUESS (confidence: high) (spin lock taken around lookup and insert in that map)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void** sub_140bdd620();                  // sub_140bdd620
@@ -36,5 +36,5 @@ struct BSISpeedSamplerDB {
 
 static_assert(sizeof(BSISpeedSamplerDB) == 0x48, "BSISpeedSamplerDB layout");
 static_assert(offsetof(BSISpeedSamplerDB, unk08) == 0x08, "BSISpeedSamplerDB layout");
-static_assert(offsetof(BSISpeedSamplerDB, unk10) == 0x10, "BSISpeedSamplerDB layout");
-static_assert(offsetof(BSISpeedSamplerDB, unk40) == 0x40, "BSISpeedSamplerDB layout");
+static_assert(offsetof(BSISpeedSamplerDB, speedSampleMap) == 0x10, "BSISpeedSamplerDB layout");
+static_assert(offsetof(BSISpeedSamplerDB, speedSampleMapLock) == 0x40, "BSISpeedSamplerDB layout");

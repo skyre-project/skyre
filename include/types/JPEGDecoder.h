@@ -56,7 +56,7 @@ struct JPEGDecoder {
     int32_t unk4748;                          // 4748  std::int32_t
     int32_t unk474C;                          // 474C  std::int32_t
     unsigned char _pad_4750[0xC];
-    int32_t unk475C;                          // 475C  std::int32_t
+    int32_t mcusPerRestart;                   // 475C  std::int32_t  // src: GUESS (confidence: high) (read from the JPEG DRI marker, reloads the restart countdown while decoding)
     int32_t unk4760;                          // 4760  std::int32_t
     unsigned char _pad_4764[0x4];
     void* userData;                           // 4768  // src: GUESS (confidence: high) +0x4768 (old: unk4768)
@@ -96,6 +96,6 @@ static_assert(offsetof(JPEGDecoder, imageHeight) == 0x4740, "JPEGDecoder layout"
 static_assert(offsetof(JPEGDecoder, unk4744) == 0x4744, "JPEGDecoder layout");
 static_assert(offsetof(JPEGDecoder, unk4748) == 0x4748, "JPEGDecoder layout");
 static_assert(offsetof(JPEGDecoder, unk474C) == 0x474C, "JPEGDecoder layout");
-static_assert(offsetof(JPEGDecoder, unk475C) == 0x475C, "JPEGDecoder layout");
+static_assert(offsetof(JPEGDecoder, mcusPerRestart) == 0x475C, "JPEGDecoder layout");
 static_assert(offsetof(JPEGDecoder, unk4760) == 0x4760, "JPEGDecoder layout");
 static_assert(offsetof(JPEGDecoder, userData) == 0x4768, "JPEGDecoder layout");

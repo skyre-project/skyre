@@ -309,7 +309,7 @@ void* CombatPathT_Generic_FindCover_Standard_None::CopyCombatPathingRequest_1408
         *(void**)clone = CombatPathingRequest_vftable;
         clone->actorHandle = (int)src->actorHandle;
         clone->flags = (int)src->flags;
-        clone->unk108 = (int)src->unk108;
+        clone->searchRadius = (int)src->searchRadius;
         clone->updatingPath = src->updatingPath;
         volatile long* rc = (volatile long*)src->updatingPath;  // src: GUESS (low)
         if (rc)

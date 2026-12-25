@@ -45,7 +45,7 @@ struct CraftingSubMenus__AlchemyMenu : public CraftingSubMenus__CraftingSubMenu 
 
     clib::BSTArray<void> ingredientEntries;   // 100  BSTArray<MenuIngredientEntry>
     unsigned char selectedIndexes[0x18];               // 118  BSTSmallArray<std::uint32_t, 4>
-    uint32_t unk130;                          // 130  std::uint32_t
+    uint32_t selectedIndexCount;              // 130  std::uint32_t  // src: GUESS (confidence: high) (number of entries in selectedIndexes; a potion needs at least two)
     unsigned char _pad_134[0x4];
     clib::CraftingSubMenus__AlchemyMenu__PotionCreationData potionCreationData; // 138  PotionCreationData
     clib::GFxValue categories;                // 158  GFxValue
@@ -87,13 +87,13 @@ static_assert(offsetof(CraftingSubMenus__AlchemyMenu, bottomBarInfo) == 0x98, "C
 static_assert(offsetof(CraftingSubMenus__AlchemyMenu, additionalDescription) == 0xB0, "CraftingSubMenus__AlchemyMenu layout");
 static_assert(offsetof(CraftingSubMenus__AlchemyMenu, menuName) == 0xC8, "CraftingSubMenus__AlchemyMenu layout");
 static_assert(offsetof(CraftingSubMenus__AlchemyMenu, buttonText) == 0xE0, "CraftingSubMenus__AlchemyMenu layout");
-static_assert(offsetof(CraftingSubMenus__AlchemyMenu, unk0F8) == 0xF8, "CraftingSubMenus__AlchemyMenu layout");
+static_assert(offsetof(CraftingSubMenus__AlchemyMenu, showsItemCardName) == 0xF8, "CraftingSubMenus__AlchemyMenu layout");
 static_assert(offsetof(CraftingSubMenus__AlchemyMenu, pad0F9) == 0xF9, "CraftingSubMenus__AlchemyMenu layout");
 static_assert(offsetof(CraftingSubMenus__AlchemyMenu, pad0FA) == 0xFA, "CraftingSubMenus__AlchemyMenu layout");
 static_assert(offsetof(CraftingSubMenus__AlchemyMenu, pad0FC) == 0xFC, "CraftingSubMenus__AlchemyMenu layout");
 static_assert(offsetof(CraftingSubMenus__AlchemyMenu, ingredientEntries) == 0x100, "CraftingSubMenus__AlchemyMenu layout");
 static_assert(offsetof(CraftingSubMenus__AlchemyMenu, selectedIndexes) == 0x118, "CraftingSubMenus__AlchemyMenu layout");
-static_assert(offsetof(CraftingSubMenus__AlchemyMenu, unk130) == 0x130, "CraftingSubMenus__AlchemyMenu layout");
+static_assert(offsetof(CraftingSubMenus__AlchemyMenu, selectedIndexCount) == 0x130, "CraftingSubMenus__AlchemyMenu layout");
 static_assert(offsetof(CraftingSubMenus__AlchemyMenu, potionCreationData) == 0x138, "CraftingSubMenus__AlchemyMenu layout");
 static_assert(offsetof(CraftingSubMenus__AlchemyMenu, categories) == 0x158, "CraftingSubMenus__AlchemyMenu layout");
 static_assert(offsetof(CraftingSubMenus__AlchemyMenu, resultPotionEntry) == 0x170, "CraftingSubMenus__AlchemyMenu layout");

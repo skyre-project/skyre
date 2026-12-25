@@ -72,11 +72,11 @@ struct VecArrayImplementation : public hkDataArrayImpl {
 
     // flat union member was: const VecArrayImplementation_vtbl* vtbl;      // classhdr: vtable access
 
-    void* unk10;                              // 10
-    int32_t unk18;                            // 18  std::int32_t
-    uint32_t unk1C;                           // 1C  std::uint32_t
+    void* components;                         // 10  // src: GUESS (confidence: medium) (element buffer that setVec writes at row * stride + column; freed if owned)
+    int32_t componentCount;                   // 18  std::int32_t  // src: GUESS (confidence: high) (element total: getSize divides it by the stride, clear zeroes it)
+    uint32_t capacityAndFlags;                // 1C  std::uint32_t  // src: GUESS (confidence: high) (low 30 bits compared as capacity; top bit marks a buffer that is not freed)
     void* world;                              // 20  // src: FO4_PDB +0x20 (old: unk20)
-    int32_t unk28;                            // 28  std::int32_t
+    int32_t stride;                           // 28  std::int32_t  // src: GUESS (confidence: high) (elements per vector: multiplies the count in setSize, divides it in getSize)
     unsigned char _pad_2C[0x4];
 
     // ---- class methods (classhdr.py) ----
@@ -88,8 +88,8 @@ struct VecArrayImplementation : public hkDataArrayImpl {
 
 static_assert(sizeof(VecArrayImplementation) == 0x30, "VecArrayImplementation layout");
 static_assert(offsetof(VecArrayImplementation, hkDataRefCounted::memSize) == 0x08, "VecArrayImplementation layout");
-static_assert(offsetof(VecArrayImplementation, unk10) == 0x10, "VecArrayImplementation layout");
-static_assert(offsetof(VecArrayImplementation, unk18) == 0x18, "VecArrayImplementation layout");
-static_assert(offsetof(VecArrayImplementation, unk1C) == 0x1C, "VecArrayImplementation layout");
+static_assert(offsetof(VecArrayImplementation, components) == 0x10, "VecArrayImplementation layout");
+static_assert(offsetof(VecArrayImplementation, componentCount) == 0x18, "VecArrayImplementation layout");
+static_assert(offsetof(VecArrayImplementation, capacityAndFlags) == 0x1C, "VecArrayImplementation layout");
 static_assert(offsetof(VecArrayImplementation, world) == 0x20, "VecArrayImplementation layout");
-static_assert(offsetof(VecArrayImplementation, unk28) == 0x28, "VecArrayImplementation layout");
+static_assert(offsetof(VecArrayImplementation, stride) == 0x28, "VecArrayImplementation layout");

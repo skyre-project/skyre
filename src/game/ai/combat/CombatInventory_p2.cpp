@@ -451,7 +451,7 @@ bool CombatInventory::CanEquip(int bitIndex /* src: GUESS (medium) */, CombatInv
         unsigned bitMask = filter ? filter->itemSlot.unk08 : (1u << bitIndex);  // src: GUESS (medium) flag mask to test
         if (holder->handle) {
             do {
-                char* entries = (char*)holder->unk178;  // src: GUESS (medium) entry array base
+                char* entries = (char*)holder->equippedItems;  // src: GUESS (medium) entry array base
                 CombatInventoryItem* entry = (CombatInventoryItem*)((Struct_140824480_entries_el*)entries)[index].unk00;  // src: GUESS (medium) current entry
                 if (entry == (void*)filter)
                     break;
@@ -488,12 +488,12 @@ float CombatInventory::CalculateCurrentEquipmentScore(CombatInventoryItem* targe
         float baseValue = target->GetEquipRange();  // src: GUESS (low)
         float total = baseValue + self->score;  // src: GUESS (low)
         float offset = gated ? *(float*)fCombatInventoryMaxRangeEquippedBonus : 0.0f;  // src: GUESS (low)
-        float limit = self->unk1B0;  // src: GUESS (low)
+        float limit = self->maxRange;  // src: GUESS (low)
         if (limit <= offset + total) {
             float rangeVal = target->GetMinRange();  // src: GUESS (low)
             if (rangeVal > 0.0f) {
                 float adj = gated ? 0.0f : *(float*)fCombatInventoryMinRangeUnequippedBonus;  // src: GUESS (low)
-                if ((adj + self->score) + rangeVal > self->unk1B4)
+                if ((adj + self->score) + rangeVal > self->minRange)
                     weight = weight * *(float*)fCombatInventoryMinRangeScoreMult;
             }
         } else {

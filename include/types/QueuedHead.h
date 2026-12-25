@@ -49,7 +49,7 @@ struct QueuedHead : public QueuedFile {
     uint32_t refHandle;                       // 38  std::uint32_t  // src: GUESS (confidence: high) +0x38 (old: unk38)
     unsigned char _pad_3C[0x4];
     BSFaceGenNiNode* faceGenNiNode;           // 40  (run time: BSFaceGenNiNode)  // src: GUESS (confidence: medium) +0x40 (old: unk40)
-    void* unk48;                              // 48
+    void* faceGenGeomEntry;                   // 48  // src: GUESS (confidence: medium) (third argument of head init, where another caller passes the geometry entry)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD QueuedHead* Construct(unsigned int* srcValue /* src: GUESS (low) */, unsigned int prio /* src: GUESS (medium) */, QueuedReference* arg /* src: GUESS (low) */);           // sub_140197ea0
@@ -69,4 +69,4 @@ static_assert(offsetof(QueuedHead, children) == 0x28, "QueuedHead layout");
 static_assert(offsetof(QueuedHead, additionalParents) == 0x30, "QueuedHead layout");
 static_assert(offsetof(QueuedHead, refHandle) == 0x38, "QueuedHead layout");
 static_assert(offsetof(QueuedHead, faceGenNiNode) == 0x40, "QueuedHead layout");
-static_assert(offsetof(QueuedHead, unk48) == 0x48, "QueuedHead layout");
+static_assert(offsetof(QueuedHead, faceGenGeomEntry) == 0x48, "QueuedHead layout");

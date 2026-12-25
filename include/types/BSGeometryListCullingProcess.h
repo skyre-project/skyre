@@ -81,7 +81,7 @@ struct BSGeometryListCullingProcess : public BSCullingProcess {
 
     // flat union member was: const BSGeometryListCullingProcess_vtbl* vtbl; // classhdr: vtable access
 
-    uint32_t unk301F8;                        // 301F8  std::uint32_t
+    uint32_t appendLightState;                // 301F8  std::uint32_t  // src: GUESS (confidence: medium) (when nonzero, AppendNonAccum passes it to the appended shader's SetLightState)
     unsigned char _pad_301FC[0x4];
 
     // ---- class methods (classhdr.py) ----
@@ -122,4 +122,4 @@ static_assert(offsetof(BSGeometryListCullingProcess, unk301D6) == 0x301D6, "BSGe
 static_assert(offsetof(BSGeometryListCullingProcess, alphaGroups) == 0x301D8, "BSGeometryListCullingProcess layout");
 static_assert(offsetof(BSGeometryListCullingProcess, alphaGroupIndex) == 0x301F0, "BSGeometryListCullingProcess layout");
 static_assert(offsetof(BSGeometryListCullingProcess, alphaGroupStopIndex) == 0x301F4, "BSGeometryListCullingProcess layout");
-static_assert(offsetof(BSGeometryListCullingProcess, unk301F8) == 0x301F8, "BSGeometryListCullingProcess layout");
+static_assert(offsetof(BSGeometryListCullingProcess, appendLightState) == 0x301F8, "BSGeometryListCullingProcess layout");

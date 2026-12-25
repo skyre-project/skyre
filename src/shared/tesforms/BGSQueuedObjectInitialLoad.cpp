@@ -70,18 +70,18 @@ unsigned int BGSQueuedObjectInitialLoad::IsQueuedObjectTypeValid() {
 void* BGSQueuedObjectInitialLoad::Perform(long long arg2 /* src: GUESS (low) unused */, long long attachArg /* src: GUESS (low) forwarded to Attach */) {
     SKD_FN(14051b460);
     long long linkTarget = (int64_t)this->newBlock;  // src: GUESS (medium) value being relinked into the owner
-    BGSQueuedObjectLoadEntry* owner = this->unk08;  // src: GUESS (medium) object at +0x08
+    BGSQueuedObjectLoadEntry* owner = this->loadEntry;  // src: GUESS (medium) object at +0x08
     long long oldLink = owner->loadState;  // src: GUESS (medium) previous link at +0x10
     if (linkTarget != oldLink) {
         this->newBlock = nullptr;
         owner->loadState = linkTarget;
         BSResource_ReleaseEntry_09980(oldLink);
-        owner = this->unk08;
+        owner = this->loadEntry;
     }
     owner->flags &= 0xFFFFFE9Fu;
     owner->flags |= 0x80u;
-    BGSDistantObjectBlock_Attach(((Struct_14051b460_loadState*)this->unk08->loadState)->unk28, linkTarget, attachArg);
-    BGSQueuedObjectLoadEntry* resultNode = this->unk08;  // src: GUESS (medium) returned object
+    BGSDistantObjectBlock_Attach(((Struct_14051b460_loadState*)this->loadEntry->loadState)->unk28, linkTarget, attachArg);
+    BGSQueuedObjectLoadEntry* resultNode = this->loadEntry;  // src: GUESS (medium) returned object
     Struct_14051c5b0* chain = resultNode->resultNode;  // src: GUESS (medium) chain walked via +0x38
     while (chain) {
         unsigned int flags = chain->unk40;  // src: GUESS (medium) state flags at +0x40
@@ -124,7 +124,7 @@ LABEL_6:
 // sub_14051c5b0: false if the secondary record has flag 0x80; otherwise true only when all four 0x50-byte entries carry none of 0x120
 unsigned int BGSQueuedObjectInitialLoad::AreAllEntriesFlagged() {
     SKD_FN(14051c5b0);
-    BGSQueuedObjectLoadEntry* owner = this->unk08;  // src: GUESS (low) holder reached through unk08
+    BGSQueuedObjectLoadEntry* owner = this->loadEntry;  // src: GUESS (low) holder reached through loadEntry
     Struct_14051c5b0* secondary = owner->resultNode;  // src: GUESS (medium) secondary record per the header comment
     if (secondary && ((Flags*)&secondary->unk40)->b7) return 0;
     char* entries = (char*)owner->owner;  // src: GUESS (medium) base of four 0x50-byte entries

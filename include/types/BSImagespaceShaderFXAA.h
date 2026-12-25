@@ -50,7 +50,7 @@ struct BSImagespaceShaderFXAA : public BSImagespaceShader {
 
     // flat union member was: const BSImagespaceShaderFXAA_vtbl* vtbl;      // classhdr: vtable access
 
-    uint8_t unk1A8[128];                      // 1A8  std::uint8_t [0x80]
+    uint8_t shaderParam[128];                 // 1A8  std::uint8_t [0x80]  // src: GUESS (confidence: medium) (ImageSpaceShaderParam constructed and destroyed in place)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSImagespaceShaderFXAA* Construct();           // sub_1414f9440
@@ -92,4 +92,4 @@ static_assert(offsetof(BSImagespaceShaderFXAA, uavNames) == 0x180, "BSImagespace
 static_assert(offsetof(BSImagespaceShaderFXAA, computeShader) == 0x198, "BSImagespaceShaderFXAA layout");
 static_assert(offsetof(BSImagespaceShaderFXAA, skipsGeometrySetup) == 0x1A0, "BSImagespaceShaderFXAA layout");
 static_assert(offsetof(BSImagespaceShaderFXAA, isComputeShader) == 0x1A1, "BSImagespaceShaderFXAA layout");
-static_assert(offsetof(BSImagespaceShaderFXAA, unk1A8) == 0x1A8, "BSImagespaceShaderFXAA layout");
+static_assert(offsetof(BSImagespaceShaderFXAA, shaderParam) == 0x1A8, "BSImagespaceShaderFXAA layout");

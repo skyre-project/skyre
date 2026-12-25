@@ -16,6 +16,6 @@ struct Projectile__WobbleControl {
     unsigned char unk10[0x10];               // 10
     uint32_t unk20;                          // 20
     unsigned char projectileHandle[0x4];     // 24  // src: FO4_PDB (confidence: medium) (Projectile::WobbleControl::hProjectile)
-    float unk28;                             // 28
+    float elapsedTime;                       // 28  // src: GUESS (confidence: high) (grows by the frame time, divided by the wobble duration)
 };
-static_assert(offsetof(Projectile__WobbleControl, unk28) == 0x28, "Projectile__WobbleControl layout");
+static_assert(offsetof(Projectile__WobbleControl, elapsedTime) == 0x28, "Projectile__WobbleControl layout");

@@ -130,8 +130,8 @@ struct NiBSplineCompFloatInterpolator : public NiBSplineFloatInterpolator {
 
     // flat union member was: const NiBSplineCompFloatInterpolator_vtbl* vtbl; // classhdr: vtable access
 
-    float unk38;                              // 38
-    float unk3C;                              // 3C
+    float compactOffset;                      // 38  // src: GUESS (confidence: high) (passed with the next float as the offset for decompressing compact control points)
+    float compactRange;                       // 3C  // src: GUESS (confidence: high) (passed after the offset as the range for decompressing compact control points)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD int SaveBinary_140f78d00(NiStream* stream /* src: GUESS (medium) */); // sub_140f78d00
@@ -152,9 +152,9 @@ static_assert(offsetof(NiBSplineCompFloatInterpolator, lastTime) == 0x10, "NiBSp
 static_assert(offsetof(NiBSplineCompFloatInterpolator, pad14) == 0x14, "NiBSplineCompFloatInterpolator layout");
 static_assert(offsetof(NiBSplineCompFloatInterpolator, startTime) == 0x18, "NiBSplineCompFloatInterpolator layout");
 static_assert(offsetof(NiBSplineCompFloatInterpolator, endTime) == 0x1C, "NiBSplineCompFloatInterpolator layout");
-static_assert(offsetof(NiBSplineCompFloatInterpolator, unk20) == 0x20, "NiBSplineCompFloatInterpolator layout");
+static_assert(offsetof(NiBSplineCompFloatInterpolator, splineData) == 0x20, "NiBSplineCompFloatInterpolator layout");
 static_assert(offsetof(NiBSplineCompFloatInterpolator, unk28) == 0x28, "NiBSplineCompFloatInterpolator layout");
 static_assert(offsetof(NiBSplineCompFloatInterpolator, floatValue) == 0x30, "NiBSplineCompFloatInterpolator layout");
 static_assert(offsetof(NiBSplineCompFloatInterpolator, floatCPHandle) == 0x34, "NiBSplineCompFloatInterpolator layout");
-static_assert(offsetof(NiBSplineCompFloatInterpolator, unk38) == 0x38, "NiBSplineCompFloatInterpolator layout");
-static_assert(offsetof(NiBSplineCompFloatInterpolator, unk3C) == 0x3C, "NiBSplineCompFloatInterpolator layout");
+static_assert(offsetof(NiBSplineCompFloatInterpolator, compactOffset) == 0x38, "NiBSplineCompFloatInterpolator layout");
+static_assert(offsetof(NiBSplineCompFloatInterpolator, compactRange) == 0x3C, "NiBSplineCompFloatInterpolator layout");

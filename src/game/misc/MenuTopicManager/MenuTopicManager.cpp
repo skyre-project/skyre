@@ -1171,10 +1171,10 @@ long long MenuTopicManager::sub_1405efdf0(char flag /* src: GUESS (low) */, long
         if (child) {
             DialogueSoundQueueNode* nextSlot = child->topicRecord;  // src: GUESS (medium)
             if (nextSlot) {
-                DialogueSoundQueueNode* nextNode = nextSlot->unk08;  // src: GUESS (medium)
+                DialogueSoundQueueNode* nextNode = nextSlot->nextNode;  // src: GUESS (medium)
                 child->topicRecord = nextNode;
                 if (nextNode) {
-                    if (nextNode->next && (!parent || (long long)parent->unk50 == (long long)child->unk50))
+                    if (nextNode->next && (!parent || (long long)parent->topic == (long long)child->unk50))
                         return sub_1402e0620();
                 }
             }
@@ -1422,7 +1422,7 @@ void MenuTopicManager::sub_1405f0820() {
         if (refObj && (char)refObj->formType == 0x3e)
             refTarget = refObj;
         // Owner-flag test; falls through to the state machine below when it fails.
-        if ((ownerBase && ((ownerBase->unk3C >> 6) & 1)) || (self->lastSelectedDialogue && self->lastSelectedDialogue->topicRecord && self->lastSelectedDialogue->topicRecord->unk08)) {
+        if ((ownerBase && ((ownerBase->unk3C >> 6) & 1)) || (self->lastSelectedDialogue && self->lastSelectedDialogue->topicRecord && self->lastSelectedDialogue->topicRecord->nextNode)) {
             if (refObj && ((refTarget && Actor_IsTalking((char*)refTarget)) || (ExtraDataList_GetExtraDataByType((char*)&refObj->extraList) && !((Struct_1402e6e50*)(ExtraDataList_GetExtraDataByType((char*)&refObj->extraList)))->unk18))) {
                 ((void (*)(char*))(*(const Actor_vtbl**)refObj)->StopCurrentDialogue)((char*)refObj);
                 *(short*)&self->topicListPending = 0;
@@ -1543,15 +1543,15 @@ void* MenuTopicManager::CreateMenuTopic(TESTopic* topic /* src: GUESS (medium) *
     else
         newObj = 0;
     Struct_1405f1560_head* head = (Struct_1405f1560_head*)this->dialogueList;  // src: GUESS (medium) -- inline list head
-    newObj->unk40 = &newObj->unk18;
-    if ((&newObj->unk18) == nullptr || !newObj->unk18) {
+    newObj->currentResponse = &newObj->responses;
+    if ((&newObj->responses) == nullptr || !newObj->responses) {
         goto L38;
     }
     if (!head) goto L51;
     for (Struct_1405f1560_head* node = head; node; node = (Struct_1405f1560_head*)node->unk08)
         if ((unsigned long long*)node->unk00 == (unsigned long long*)newObj) goto L38;
     {
-        TESTopic* unkRef = (TESTopic*)newObj->unk50;  // src: GUESS (low)
+        TESTopic* unkRef = (TESTopic*)newObj->topic;  // src: GUESS (low)
         if ((tailFlag || unkRef == 0 || ((Struct_1403ef3c0_DAT_14209ce58_el*)g_BGSTopicSubtypeUnion_GetTopicInfo_pTopicSubtype)[unkRef->data.subtype].unk00 != 1) && !g_MenuTopicManager_flag) {
             if (head->unk00) {
                 unsigned long long* nn = (unsigned long long*)allocBytes(0x10);
@@ -1906,9 +1906,9 @@ noTalk: {
     DialogueSpeakerRecord* scene = this->lastSelectedDialogue;  // src: GUESS (medium) (last selected dialogue)
     DialogueResponseNode* cur = (DialogueResponseNode*)(this->selectedResponseNode ? *((char**)this->selectedResponseNode) : 0);  // src: GUESS (low) (current response node payload)
     if (scene && scene->topicRecord) {
-        char* nx = *(char**)&scene->topicRecord->unk08;  // src: GUESS (low) (next dialogue in chain)
+        char* nx = *(char**)&scene->topicRecord->nextNode;  // src: GUESS (low) (next dialogue in chain)
         *(char**)&scene->topicRecord = nx;
-        if (nx && *(void**)nx && (!cur || cur->unk50 == scene->unk50)) {
+        if (nx && *(void**)nx && (!cur || cur->topic == scene->unk50)) {
             ((void (*)())sub_1402e0620)();
             goto talked;
         }

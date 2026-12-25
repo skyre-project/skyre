@@ -30,9 +30,9 @@ struct PathTmp {
 
 extern "C" unsigned sub_140ed6b20(BSResource___A0x5f811faa__LooseFileStreamBase* self, bool isDir /* src: GUESS (high) */, bool c /* src: GUESS (medium) */) {
     PathTmp tmpPath;  // src: GUESS (low)
-    const char* suffix = self->unk18.data;  // src: GUESS (medium)
-    const char* middle = self->unk10.data;  // src: GUESS (medium)
-    const char* prefix = self->unk08.data;  // src: GUESS (medium)
+    const char* suffix = self->fileName.data;  // src: GUESS (medium)
+    const char* middle = self->pathDirectory.data;  // src: GUESS (medium)
+    const char* prefix = self->pathPrefix.data;  // src: GUESS (medium)
     char path[272];  // src: GUESS (medium)
     path[0] = 0;
     if (prefix) strcat_s(path, 0x103, prefix);

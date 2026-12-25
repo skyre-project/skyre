@@ -341,14 +341,14 @@ void* TESContainer::AddObject(unsigned int* record /* src: GUESS (medium) */) {
         InventoryChangesEntry* newRec = alloc;  // src: GUESS (medium)
         unsigned int copyIdx = 0;  // src: GUESS (low)
         if (alloc) {
-            alloc->unk00 = 1;
-            alloc->unk08 = 0;
-            alloc->unk10 = 0;
+            alloc->count = 1;
+            alloc->object = 0;
+            alloc->itemExtra = 0;
         } else {
             newRec = 0;
         }
-        *(unsigned long long*)&newRec->unk08 = record[0];
-        newRec->unk00 = record[1];
+        *(unsigned long long*)&newRec->object = record[0];
+        newRec->count = record[1];
         char found = 0;  // src: GUESS (medium)
         unsigned int scanIdx = 0;  // src: GUESS (medium)
         unsigned int count = this->numContainerObjects;  // src: GUESS (medium)

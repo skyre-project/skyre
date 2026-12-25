@@ -185,9 +185,9 @@ FutBinaryFileC* FutBinaryFileC::Construct_14159fbf0(char* a_fileId /* name src: 
     SKD_FN(14159fbf0);
   (*(void**)(this)) = vtbl_1418bde90;
   this->unk18 = 0;
-  this->unk20 = 0xF;
-  this->unk08 = 0;
-  Struct_14159fbf0_s2* s2 = (Struct_14159fbf0_s2*)&this->unk28;  // src: GUESS (medium) second string member at +0x28
+  this->fileNameCapacity = 0xF;
+  this->fileName = 0;
+  Struct_14159fbf0_s2* s2 = (Struct_14159fbf0_s2*)&this->fileId;  // src: GUESS (medium) second string member at +0x28
   s2->unk10 = 0;
   s2->unk18 = 0xF;
   *(char*)s2 = 0;
@@ -215,7 +215,7 @@ long long* FutBinaryFileC::changeFileId(void* other__p) {
         EmptyFunction_a6bb0(str_EBuildagentWorkF683c548f9575350Scripts_copy5, 0x2c);
     if (this->fptr)
         EmptyFunction_a6bb0(str_EBuildagentWorkF683c548f9575350Scripts_copy5, 0x2d);
-    Struct_14159fcb0_strBuf* strBuf = (Struct_14159fcb0_strBuf*)&this->unk28;  // src: GUESS (medium) inline string member at +0x28 (within padding)
+    Struct_14159fcb0_strBuf* strBuf = (Struct_14159fcb0_strBuf*)&this->fileId;  // src: GUESS (medium) inline string member at +0x28 (within padding)
     if ((unsigned long long*)strBuf != (unsigned long long*)other) {
         const void* src = other;  // src: GUESS (medium) source pointer, the inline buffer if the string is long
         if (other->unk18 >= 0x10u)
@@ -348,16 +348,16 @@ char FutBinaryFileC::openForOverwrite(Struct_1415a0260* a_fname /* name src: FO4
     void* file = fopen(pathStr, "wb");  // src: GUESS (high) (fopen result)
     self->fptr = file;
     if (file) {
-        char* data = (char*)&this->unk28;  // src: GUESS (medium) (buffer, inline or heap)
+        char* data = (char*)&this->fileId;  // src: GUESS (medium) (buffer, inline or heap)
         if ((unsigned long long)self->unk40 >= 0x10)
             data = *(char**)data;
         unsigned int size = *(uint32_t*)&self->unk38;  // src: GUESS (medium) (byte count written)
         if (((char (*)(void*, void*, unsigned int, int))(*(const FutBinaryFileC_vtbl**)(self))->writeHeader)(this, data, size, 1)) {
-            if ((long long*)&this->unk08 != (long long*)a_fname) {
+            if ((long long*)&this->fileName != (long long*)a_fname) {
                 const void* src = a_fname;  // src: GUESS (medium) (source string data for assign)
                 if (a_fname->unk18 >= 0x10)
                     src = a_fname->unk00;
-                std_string_assign_0d1b0(&this->unk08, src, a_fname->unk10);
+                std_string_assign_0d1b0(&this->fileName, src, a_fname->unk10);
             }
             return 1;
         } else {
@@ -385,7 +385,7 @@ char FutBinaryFileC::readHeader_1415a0890(void* buf__p, unsigned int size /* src
         return 0;
     if (fread(buf, size, count, file) != (size_t)count) {
         uint64_t tmp[5];  // src: GUESS (low) scratch buffer for sub_14010cbc0
-        uint64_t* msg = ((unsigned long long* (*)(void* self, void* other))std_string_ctor_0cbc0)(tmp, &this->unk08);  // src: GUESS (low) error string
+        uint64_t* msg = ((unsigned long long* (*)(void* self, void* other))std_string_ctor_0cbc0)(tmp, &this->fileName);  // src: GUESS (low) error string
         Opaque_1415a0890_arg3* arg3;  // src: GUESS (low) uninitialised extra argument, passed through
         Opaque_1415a0890_arg4* arg4;  // src: GUESS (low) uninitialised extra argument, passed through
         ((void (*)(int code, void* s, void* a3, void* a4))futSetLastError)(1, msg, arg3, arg4);

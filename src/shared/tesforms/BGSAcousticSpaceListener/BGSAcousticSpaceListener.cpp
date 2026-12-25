@@ -16,10 +16,10 @@ BGSAcousticSpaceListener* BGSAcousticSpaceListener::Construct() {
     (*(void**)this) = vtbl_141863d98;
     this->unk08 = 0;
     this->isEnabled = 1;
-    this->unk20.sentinel = g_BGSAcousticSpaceListener_data;
-    *(unsigned long long*)&this->unk20.capacity = 0;
-    this->unk20.good = 0;
-    this->unk20.entries = nullptr;
-    this->unk18 = 1;
+    this->pendingRemovals.sentinel = g_BGSAcousticSpaceListener_data;
+    *(unsigned long long*)&this->pendingRemovals.capacity = 0;
+    this->pendingRemovals.good = 0;
+    this->pendingRemovals.entries = nullptr;
+    this->shouldQueueRemovals = 1;
     return this;
 }

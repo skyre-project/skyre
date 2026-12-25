@@ -151,7 +151,7 @@ static_assert(offsetof(BSSkinnedDecalTriShape, alphaProperty) == 0x120, "BSSkinn
 static_assert(offsetof(BSSkinnedDecalTriShape, shaderProperty) == 0x128, "BSSkinnedDecalTriShape layout");
 static_assert(offsetof(BSSkinnedDecalTriShape, skinInstance) == 0x130, "BSSkinnedDecalTriShape layout");
 static_assert(offsetof(BSSkinnedDecalTriShape, rendererData) == 0x138, "BSSkinnedDecalTriShape layout");
-static_assert(offsetof(BSSkinnedDecalTriShape, unk140) == 0x140, "BSSkinnedDecalTriShape layout");
+static_assert(offsetof(BSSkinnedDecalTriShape, particleDataBlock) == 0x140, "BSSkinnedDecalTriShape layout");
 static_assert(offsetof(BSSkinnedDecalTriShape, vertexDesc) == 0x148, "BSSkinnedDecalTriShape layout");
 static_assert(offsetof(BSSkinnedDecalTriShape, type) == 0x150, "BSSkinnedDecalTriShape layout");
 static_assert(offsetof(BSSkinnedDecalTriShape, pad151) == 0x151, "BSSkinnedDecalTriShape layout");

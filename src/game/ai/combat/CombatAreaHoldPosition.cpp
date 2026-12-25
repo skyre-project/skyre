@@ -111,7 +111,7 @@ CombatAreaHoldPosition* CombatAreaHoldPosition::Construct_14080f590(char* owner 
     this->combatAreaStandardRadius = radius;
     *(void**)self = CombatAreaReference_vftable;
     *(void**)&self->refHandle = 0;
-    *(uint32_t*)&this->unk58 = 0;
+    *(uint32_t*)&this->refreshInterval = 0;
     unsigned* srcPtr = src->GetHandle(&tmpVal);  // src: GUESS (medium)
     this->refHandle = *srcPtr;
     *(unsigned int*)&self->updateTimer = AITimer_fTimer;
@@ -127,7 +127,7 @@ CombatAreaHoldPosition* CombatAreaHoldPosition::Construct_14080f590(char* owner 
 __int64 CombatAreaHoldPosition::Update_14080f730() {
     SKD_FN(14080f730);
     float now = (*(float*)&AITimer_fTimer);  // src: GUESS (medium) -- timestamp for the refresh gate
-    if (((*(float*)&AITimer_fTimer) - this->unk54) > this->unk58) {
+    if (((*(float*)&AITimer_fTimer) - this->refreshStartTime) > this->refreshInterval) {
         if (this->refHandle) {
             char* handle = 0;  // src: GUESS (medium) -- resolved ref from unk50 handle
             BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)&this->refHandle, &handle);
@@ -148,8 +148,8 @@ __int64 CombatAreaHoldPosition::Update_14080f730() {
             }
             now = (*(float*)&AITimer_fTimer);
         }
-        this->unk54 = now;
-        *(uint32_t*)&this->unk58 = 0x3e800000u;
+        this->refreshStartTime = now;
+        *(uint32_t*)&this->refreshInterval = 0x3e800000u;
     }
     Struct_14080f730_result* result = (Struct_14080f730_result*)CombatController_IsFleeing((char*)this->combatController);  // src: GUESS (low) -- flag test on the cached ref
     if ((char)(__int64)result ||

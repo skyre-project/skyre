@@ -68,7 +68,7 @@ void CombatPathT_WeightedMultiGoal_Refs::SaveGame_1408eb330(BGSSaveGameBuffer* b
     SKD_FN(1408eb330);
     ((CombatPath*)this)->CombatPath::SaveGame(buf);
     CombatPathRequestWeightedMultiGoal_SaveGame((long long*)&this->request, buf);
-    CombatPathDestinationRefs_SaveGame((int*)&this->unk58, buf);
+    CombatPathDestinationRefs_SaveGame((int*)&this->destination, buf);
 }
 // sub_1408eb370  name: CombatPathT<CombatPathRequestWeightedMultiGoal,CombatPathDestinationRefs>::LoadGame  // src: LE_MAP (?LoadGame@?$CombatPathT@VCombatPathRequestWeightedMultiGoal@@VCombatPathDestinationRefs@@@@UAEXPAVBGSLoadGameBuffer@@@Z, matched by vtable slot 0x4 of ?$CombatPathT@VCombatPathRequestWeightedMultiGoal@@VCombatPathDestinationRefs@@)
 // sub_1408eb370: calls 9df0, da930(a1+0x38), dc7e0(a1+0x58); if a1->+0x14 == 6 calls 8fd0(a1)
@@ -76,7 +76,7 @@ long long CombatPathT_WeightedMultiGoal_Refs::LoadGame_1408eb370(BGSLoadGameBuff
     SKD_FN(1408eb370);
     ((CombatPath*)this)->CombatPath::LoadGame(reader);
     sub_1408da930(&this->request, reader);
-    s64 result = ((long long (*)(void* self, BGSLoadGameBuffer* r))CombatPathDestinationRefs_LoadGame)(&this->unk58, reader);  // src: GUESS (high)
+    s64 result = ((long long (*)(void* self, BGSLoadGameBuffer* r))CombatPathDestinationRefs_LoadGame)(&this->destination, reader);  // src: GUESS (high)
     if ((int)this->state == 6)
         CombatPath_Queue((CombatPath*)this);
     return result;

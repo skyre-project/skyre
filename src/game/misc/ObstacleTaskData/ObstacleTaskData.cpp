@@ -333,10 +333,10 @@ void* ObstacleTaskData::Construct(uint64_t value /* src: GUESS (low) */) {
 void ObstacleTaskData::Destruct_1404d55d0() {
     SKD_FN(1404d55d0);
     (*(void**)this) = ObstacleTaskData_vftable;
-    ((ObstacleTaskData*)&this->unk58)->ReleaseMembers();
-    BSTArray_Clear_d6960((ObstacleTaskData*)&this->unk40, 1);
-    BSTArrayBase_dtor_e0ca0(&this->unk40.size);
-    BSTArrayHeapAllocator_dtor(&this->unk40);
+    ((ObstacleTaskData*)&this->portalSwaps)->ReleaseMembers();
+    BSTArray_Clear_d6960((ObstacleTaskData*)&this->operations, 1);
+    BSTArrayBase_dtor_e0ca0(&this->operations.size);
+    BSTArrayHeapAllocator_dtor(&this->operations);
     {
         RefRelease r30((char*)this->srcMesh, -1);  // src: GUESS (low)
         RefRelease r38((char*)this->newNavMesh, 1);  // src: GUESS (low)
@@ -442,7 +442,7 @@ struct MeshPointer {
 char ObstacleTaskData::AddOperation(Struct_1404cdfb0* key /* src: GUESS (high) */, int kind /* src: GUESS (high) */) {
     SKD_FN(1404d5680);
     using namespace obstacle_operations;
-    Operations& operations = *(Operations*)&this->unk40;
+    Operations& operations = *(Operations*)&this->operations;
     char* const& obstacle = *(char**)&key->unk00;
     switch (kind) {
     case kAdd:
@@ -497,25 +497,25 @@ unsigned int ObstacleTaskData::Process_1404d5d20() {
         if (pathRef)
             _InterlockedIncrement((volatile long*)&pathRef->unk30);
         NavMesh_CopyFrom(p30 ? p30 - 0x28 : 0, (char**)&pathRef);
-        unsigned entryCount = this->unk40.size;  // src: GUESS (medium)
+        unsigned entryCount = this->operations.size;  // src: GUESS (medium)
         if (entryCount > 1)
-            QuickSortRecords_d65d0((long long*)&this->unk40, ObstacleTaskData_SortOperationsFunction, 0, entryCount - 1);
+            QuickSortRecords_d65d0((long long*)&this->operations, ObstacleTaskData_SortOperationsFunction, 0, entryCount - 1);
         for (unsigned i = 0; i < this->unk80; ++i)
             ((Struct_1404d5d20_unk70_el*)this->unk70)[i].unk00 = 0;
-        for (unsigned j = 0; j < this->unk58.size; ++j)
-            *(uint64_t*)&((Struct_ObstacleTaskData_unk58_el*)(*(void**)&this->unk58))[j] = 0;
-        for (unsigned k = 0; k < this->unk40.size; ++k) {
+        for (unsigned j = 0; j < this->portalSwaps.size; ++j)
+            *(uint64_t*)&((Struct_ObstacleTaskData_unk58_el*)(*(void**)&this->portalSwaps))[j] = 0;
+        for (unsigned k = 0; k < this->operations.size; ++k) {
             size_t off = 0x18ull * k;
-            Struct_1404d5d20_entry* entry = (Struct_1404d5d20_entry*)((char*)(*(void**)&this->unk40) + off);  // src: GUESS (medium)
+            Struct_1404d5d20_entry* entry = (Struct_1404d5d20_entry*)((char*)(*(void**)&this->operations) + off);  // src: GUESS (medium)
             unsigned char ok;  // src: GUESS (low)
             switch (entry->unk08) {
             case 0x10:
             case 0x11:
-                ok = BSNavmesh_AddObstacle(this->newNavMesh, entry, &this->unk58);
+                ok = BSNavmesh_AddObstacle(this->newNavMesh, entry, &this->portalSwaps);
                 break;
             case 0x20:
             case 0x21:
-                ok = BSNavmesh_RemoveObstacle_e5fa0(this->newNavMesh, entry, &this->unk58);
+                ok = BSNavmesh_RemoveObstacle_e5fa0(this->newNavMesh, entry, &this->portalSwaps);
                 break;
             case 0x30: {
                 Struct_1404d5680_entries* owner = entry->unk00;  // src: GUESS (medium)
@@ -523,8 +523,8 @@ unsigned int ObstacleTaskData::Process_1404d5d20() {
                 v30 = (char*)formRef;
                 if (formRef)
                     _InterlockedIncrement((volatile long*)&formRef->_refCount);
-                ok = BSNavmesh_AddClosedDoor(this->newNavMesh, &v30, (char*)(*(void**)&this->unk40) + off);
-                ((Struct_1404d5d20_unk40*)((char*)(*(void**)&this->unk40) + off))->unk0C = (ok == 0);
+                ok = BSNavmesh_AddClosedDoor(this->newNavMesh, &v30, (char*)(*(void**)&this->operations) + off);
+                ((Struct_1404d5d20_unk40*)((char*)(*(void**)&this->operations) + off))->unk0C = (ok == 0);
                 if (v30)
                     relObj(v30, offsetof(NiRefObject, _refCount));
                 continue;
@@ -537,21 +537,21 @@ unsigned int ObstacleTaskData::Process_1404d5d20() {
             default:
                 continue;
             }
-            ((Struct_1404d5d20_unk40*)((char*)(*(void**)&this->unk40) + off))->unk0C = (ok == 0);
+            ((Struct_1404d5d20_unk40*)((char*)(*(void**)&this->operations) + off))->unk0C = (ok == 0);
         }
         for (unsigned m = 0; m < this->unk80; ++m)
             ((Struct_1404d5d20_unk70_el*)this->unk70)[m].unk00 = (uint64_t)this->info;
-        if (this->unk58.size) {
+        if (this->portalSwaps.size) {
             unsigned q = 0;
             do {
-                *(uint64_t*)&((Struct_ObstacleTaskData_unk58_el*)(*(void**)&this->unk58))[q++].unk00 = (uint64_t)this->info;
-            } while (q < this->unk58.size);
+                *(uint64_t*)&((Struct_ObstacleTaskData_unk58_el*)(*(void**)&this->portalSwaps))[q++].unk00 = (uint64_t)this->info;
+            } while (q < this->portalSwaps.size);
         }
         if (pathRef)
             relObj((char*)pathRef, offsetof(Struct_ObstacleTaskData_counted, refCount));
     } else {
-        for (unsigned q = 0; q < this->unk40.size; ++q)
-            *(uint32_t*)&((Struct_1404d5d20_unk40_el*)(*(void**)&this->unk40))[q].unk0C[0] = 1;
+        for (unsigned q = 0; q < this->operations.size; ++q)
+            *(uint32_t*)&((Struct_1404d5d20_unk40_el*)(*(void**)&this->operations))[q].unk0C[0] = 1;
     }
     NavMeshObstacleManager_AddProcessedTask(NavMeshObstacleManager_pInstance, this);
     core1_tlsAllocTag = savedTag;
@@ -562,10 +562,10 @@ unsigned int ObstacleTaskData::Process_1404d5d20() {
 ObstacleTaskData* ObstacleTaskData::DeletingDtor(char flags /* src: GUESS (medium) */) {
     SKD_FN(1404d6860);
     (*(void**)this) = ObstacleTaskData_vftable;
-    ((ObstacleTaskData*)&this->unk58)->ReleaseMembers();
-    BSTArray_Clear_d6960((ObstacleTaskData*)&this->unk40, 1);
-    BSTArrayBase_dtor_e0ca0(&this->unk40.size);
-    BSTArrayHeapAllocator_dtor(&this->unk40);
+    ((ObstacleTaskData*)&this->portalSwaps)->ReleaseMembers();
+    BSTArray_Clear_d6960((ObstacleTaskData*)&this->operations, 1);
+    BSTArrayBase_dtor_e0ca0(&this->operations.size);
+    BSTArrayHeapAllocator_dtor(&this->operations);
     Struct_1404d6860_ownerA* ownerA = (Struct_1404d6860_ownerA*)this->newNavMesh;  // src: GUESS (low)
     // interlocked release of a refcounted owner; last reference triggers its vfunc 0
     if (ownerA && _InterlockedExchangeAdd((volatile long*)&ownerA->unk08, -1) == 1)

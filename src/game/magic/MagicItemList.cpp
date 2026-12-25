@@ -66,7 +66,7 @@ struct Holder {
 long long MagicItemList::Update_Impl(TESObjectREFR* updateTarget /* src: GUESS (low) */) {
     SKD_FN(140956ef0);
     TagScope t(&core1_tlsAllocTag, 0x46);
-    this->unk50 = true;
+    this->isUpdatePending = true;
     return SendUIMessage_SendInventoryUpdateMessage(updateTarget, 0);
 }
 

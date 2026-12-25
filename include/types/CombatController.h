@@ -46,7 +46,7 @@ struct CombatController {
     uint32_t attackerHandle;                  // 28  ActorHandle
     uint32_t targetHandle;                    // 2C  ActorHandle
     uint32_t previousTargetHandle;            // 30  ActorHandle
-    uint8_t unk34;                            // 34  std::uint8_t
+    uint8_t forcedStance;                     // 34  std::uint8_t  // src: GUESS (confidence: medium) (Written by ForceStance with its argument, saved and loaded with the controller)
     bool startedCombat;                       // 35
     uint8_t unk36;                            // 36  std::uint8_t
     uint8_t unk37;                            // 37  std::uint8_t
@@ -134,7 +134,7 @@ static_assert(offsetof(CombatController, behaviorController) == 0x20, "CombatCon
 static_assert(offsetof(CombatController, attackerHandle) == 0x28, "CombatController layout");
 static_assert(offsetof(CombatController, targetHandle) == 0x2C, "CombatController layout");
 static_assert(offsetof(CombatController, previousTargetHandle) == 0x30, "CombatController layout");
-static_assert(offsetof(CombatController, unk34) == 0x34, "CombatController layout");
+static_assert(offsetof(CombatController, forcedStance) == 0x34, "CombatController layout");
 static_assert(offsetof(CombatController, startedCombat) == 0x35, "CombatController layout");
 static_assert(offsetof(CombatController, unk36) == 0x36, "CombatController layout");
 static_assert(offsetof(CombatController, unk37) == 0x37, "CombatController layout");

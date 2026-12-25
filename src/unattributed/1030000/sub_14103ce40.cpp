@@ -20,7 +20,7 @@ extern "C" uint8_t DAT_141a7a7d3[];
 extern "C" void sub_14103ce40(Opaque_14103b290_self* ctx /* src: GUESS (low) */, const BC7BlockEncodeParams* block /* src: GUESS (medium) */, const int32_t* colors /* src: GUESS (medium) */, uint64_t* indices /* src: GUESS (medium) */, float* errors /* src: GUESS (medium) */) {
     int32_t palette[2][16][3];  // src: GUESS (medium) per-subset palette entries
 
-    size_t partition_mode = (const uint8_t)block->unk05;  // src: GUESS (medium)
+    size_t partition_mode = (const uint8_t)block->mode;  // src: GUESS (medium)
     size_t subset_count_minus_1 = g_AIProcess_EvaluateAndApplyCandidates_data[partition_mode * 20];  // src: GUESS (medium)
     uint8_t entry_count = 1 << g_ComputeBlockPaletteError_data[partition_mode * 20];  // src: GUESS (medium)
 

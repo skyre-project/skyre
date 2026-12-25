@@ -41,6 +41,6 @@ extern "C" int sub_14066f520(_A0x76ca921f__ActorKillToMiscStatHandler* tableEntr
     return 1;
 notify:
     sub_14024a2a0(key, 0);
-    tableEntry->unk08 = 1;
+    tableEntry->hasCountedKill = 1;
     return 1;
 }

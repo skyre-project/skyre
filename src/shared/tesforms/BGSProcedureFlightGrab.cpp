@@ -343,7 +343,7 @@ char BGSProcedureFlightGrab::InitActorLocation(void** ctx /* src: GUESS (low) */
     PackageProcedureState* holder = (PackageProcedureState*)ctx[1];  // src: GUESS (medium) (owns refcounted handle at +0x10)
     BGSProcedureFlightGrab_UpdateExecState(this, ctx);
     TESObjectREFR* targetRef = 0;  // src: GUESS (medium) (object with position at +0x54)
-    BSPointerHandleManagerInterface_GetSmartPointer(&holder->unk08, (char**)&targetRef);
+    BSPointerHandleManagerInterface_GetSmartPointer(&holder->targetHandle, (char**)&targetRef);
     guard.p = (char*)targetRef;
     if (targetRef) {
         Actor* actor = (Actor*)(*(char**)*ctx);  // src: GUESS (low) (object moved to the target position)
@@ -455,7 +455,7 @@ void BGSProcedureFlightGrab::InitSDM() {
 long long BGSProcedureFlightGrab::UpdateExecState(Struct_14045c070* args /* src: GUESS (low) */) {
     SKD_FN(14046d870);
     PackageProcedureState* rec = (PackageProcedureState*)args->execState;  // src: GUESS (medium) (record pointer, +8 holds type key)
-    unsigned hi = rec->unk08;  // src: GUESS (medium) (type key word)
+    unsigned hi = rec->targetHandle;  // src: GUESS (medium) (type key word)
     unsigned idx = hi & 0xfffff;  // src: GUESS (medium) (table index from low 20 bits)
     hi &= 0x3f00000;
     Ent* slot = (Ent*)BSPointerHandleManager_5_HandleEntries + idx;  // src: GUESS (medium) (table entry)
@@ -475,7 +475,7 @@ long long BGSProcedureFlightGrab::UpdateExecState(Struct_14045c070* args /* src:
                 for (char* outBuf = (char*)&tmpA;; outBuf = (char*)&tmpB) {  // src: GUESS (low) (alternating out buffer)
                     int* keyPtr = ((int* (*)(char*, char*, void*))(*(const IAITarget_vtbl**)iface)->GetObjectA)(iface, outBuf, key);  // src: GUESS (medium) (returned key pointer); class: GUESS (confidence: medium) (read, not recorded)
                     unsigned bits = *keyPtr;  // src: GUESS (medium) (new type key)
-                    rec->unk08 = bits;
+                    rec->targetHandle = bits;
                     unsigned idx2 = bits & 0xfffff;  // src: GUESS (medium) (table index)
                     unsigned maskBits = bits & 0x3f00000;  // src: GUESS (medium) (masked type bits)
                     Ent* slot2 = (Ent*)BSPointerHandleManager_5_HandleEntries + idx2;  // src: GUESS (medium) (table entry)
@@ -491,7 +491,7 @@ long long BGSProcedureFlightGrab::UpdateExecState(Struct_14045c070* args /* src:
         }
     }
     Struct_14046d870_entry* entryOut = 0;  // src: GUESS (medium) (out param for lookup)
-    BSPointerHandleManagerInterface_GetSmartPointer(&rec->unk08, (char**)&entryOut);
+    BSPointerHandleManagerInterface_GetSmartPointer(&rec->targetHandle, (char**)&entryOut);
     Struct_14046d870_entry* entry = entryOut;  // src: GUESS (medium) (refcounted entry)
     long long retVal = 0;  // src: GUESS (medium) (return value)
     if (!entry || ((entry->unk10 >> 11) & 1) ||
@@ -543,7 +543,7 @@ void BGSProcedureFlightGrab::ProcessHigh(Struct_14045c070* args /* src: GUESS (l
     ((long long (*)(char* a1, void** a2))BGSProcedureFlightGrab_UpdateExecState)((char*)this, (void**)args);
 
     HandleGuard_14046da20 handleGuard;  // src: GUESS (low)
-    BSPointerHandleManagerInterface_GetSmartPointer(&state->unk08, &handleGuard.p);  // src: GUESS (low)
+    BSPointerHandleManagerInterface_GetSmartPointer(&state->targetHandle, &handleGuard.p);  // src: GUESS (low)
 
     if (handleGuard.p && Actor_DoesFly((char*)actor)) {
         if (state->flags) {
@@ -693,7 +693,7 @@ void BGSProcedureFlightGrab::ProcessLow(Struct_14045c070* args /* src: GUESS (lo
 
     ((long long (*)(BGSProcedureFlightGrab* a1, void** a2))BGSProcedureFlightGrab_UpdateExecState)(this, (void**)args);
 
-    HandleGuard_14046de80 hg((unsigned*)&pkgData->unk08);
+    HandleGuard_14046de80 hg((unsigned*)&pkgData->targetHandle);
     if (hg.p && Actor_DoesFly((char*)actor)) {
         unsigned flags = actor->actorState1.lifeState & 0x1C0000;  // src: GUESS (medium)
         if (flags == 0 || flags == 0x140000) {

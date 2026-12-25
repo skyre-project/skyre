@@ -147,7 +147,7 @@ SynchronizedQueue* SynchronizedQueue::Construct_14019a310(int cap /* src: GUESS 
     *(void**)((char*)this + 8) = node;
     *(void**)((char*)this + 0x10) = node;
     *(int*)((char*)this + 0x18) = prio;
-    this->unk20 = MMAlloc(arrBytes8((u32)(cap * 2)));
+    this->interfaceSlots = MMAlloc(arrBytes8((u32)(cap * 2)));
     Struct_14019a5f0* inner = 0;  // src: GUESS (low) result of the helper call
     struct Big : MMObj {
         char d[0x18];
@@ -205,7 +205,7 @@ void** SynchronizedQueue::Destruct() {
     SKD_FN(14019b180);
     *(char**)this = SynchronizedQueue_NiPointer_IOTask_vftable;
     sub_14019e400((char*)this, true);
-    Opaque_14019b100_allocBlock* payload = (Opaque_14019b100_allocBlock*)this->unk20;  // src: GUESS (medium) queued-object pointer at +0x20, freed below
+    Opaque_14019b100_allocBlock* payload = (Opaque_14019b100_allocBlock*)this->interfaceSlots;  // src: GUESS (medium) queued-object pointer at +0x20, freed below
     if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
     MemoryManager_Instance_cbuffer.Deallocate(payload, false);  // MemoryManager::Deallocate
@@ -220,7 +220,7 @@ SynchronizedQueue* SynchronizedQueue::DeletingDtor_AttachDistant3DTask(unsigned 
     // first vtable (base class state)
     (*(void**)this) = SynchronizedQueue_NiPointer_AttachDistant3DTask_vftable;
     SynchronizedQueue_Reset_9e1a0(this, true);
-    Opaque_14019b100_allocBlock* buffer = (Opaque_14019b100_allocBlock*)this->unk20;  // src: GUESS (low) buffer owned at offset 0x20
+    Opaque_14019b100_allocBlock* buffer = (Opaque_14019b100_allocBlock*)this->interfaceSlots;  // src: GUESS (low) buffer owned at offset 0x20
     // one-time init of the memory manager before freeing
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
@@ -239,7 +239,7 @@ SynchronizedQueue* SynchronizedQueue::DeletingDtor_IOTask(unsigned int flags /* 
     char freeFlags = flags;  // src: GUESS (medium) (low byte of flags, tested for bit 0)
     (*(void**)this) = SynchronizedQueue_NiPointer_IOTask_vftable;
     ((void (*)(void* p, bool b))sub_14019e400)(this, true);
-    Opaque_14019b100_allocBlock* item = (Opaque_14019b100_allocBlock*)(*(int64_t*)&this->unk20);  // src: GUESS (low) (member at 0x20 read before the drain call)
+    Opaque_14019b100_allocBlock* item = (Opaque_14019b100_allocBlock*)(*(int64_t*)&this->interfaceSlots);  // src: GUESS (low) (member at 0x20 read before the drain call)
     if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
     MemoryManager_Instance_cbuffer.Deallocate(item, false);
@@ -269,8 +269,8 @@ void* SynchronizedQueue::AllocateRecord(int index /* src: GUESS (medium) */) {
     if (!record)
         return 0;
     unsigned slot = 2 * index;  // src: GUESS (medium)
-    Opaque_14019c710_endPtr* endPtr = (Opaque_14019c710_endPtr*)(&((unsigned long long*)this->unk20)[(unsigned long long)(unsigned)(slot + 1)]);  // src: GUESS (medium)
-    Opaque_14019c710_beginPtr* beginPtr = (Opaque_14019c710_beginPtr*)(&((unsigned long long*)this->unk20)[(unsigned long long)slot]);  // src: GUESS (medium)
+    Opaque_14019c710_endPtr* endPtr = (Opaque_14019c710_endPtr*)(&((unsigned long long*)this->interfaceSlots)[(unsigned long long)(unsigned)(slot + 1)]);  // src: GUESS (medium)
+    Opaque_14019c710_beginPtr* beginPtr = (Opaque_14019c710_beginPtr*)(&((unsigned long long*)this->interfaceSlots)[(unsigned long long)slot]);  // src: GUESS (medium)
     record->unk00 = this;
     record->unk08 = beginPtr;
     record->unk10 = endPtr;

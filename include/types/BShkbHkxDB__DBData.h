@@ -56,7 +56,7 @@ struct BShkbHkxDB__DBData {
     uint64_t unk10;                           // 10  std::uint64_t
     uint32_t unk18;                           // 18  std::uint32_t
     uint32_t unk1C;                           // 1C  std::uint32_t
-    int64_t unk20;                            // 20  std::int64_t
+    int64_t resource;                         // 20  std::int64_t  // src: GUESS (confidence: medium) (result of the Havok loader on the stream in PlatformLoad)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD long long sub_140bc4590(long long* srcHandle /* src: GUESS (medium) */); // sub_140bc4590
@@ -69,4 +69,4 @@ static_assert(offsetof(BShkbHkxDB__DBData, unk0C) == 0x0C, "BShkbHkxDB__DBData l
 static_assert(offsetof(BShkbHkxDB__DBData, unk10) == 0x10, "BShkbHkxDB__DBData layout");
 static_assert(offsetof(BShkbHkxDB__DBData, unk18) == 0x18, "BShkbHkxDB__DBData layout");
 static_assert(offsetof(BShkbHkxDB__DBData, unk1C) == 0x1C, "BShkbHkxDB__DBData layout");
-static_assert(offsetof(BShkbHkxDB__DBData, unk20) == 0x20, "BShkbHkxDB__DBData layout");
+static_assert(offsetof(BShkbHkxDB__DBData, resource) == 0x20, "BShkbHkxDB__DBData layout");

@@ -16,9 +16,9 @@ struct CombatBehaviorFallback {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     void* path;                              // 00  // src: FO4_PDB (confidence: medium) (CombatBehaviorFallback::spPath)
-    float unk08;                             // 08
+    float lastUpdateTime;                    // 08  // src: GUESS (confidence: high) (AI timer value; checks wait until more than the interval has passed)
     float unk0C;                             // 0C
-    float unk10;                             // 10
+    float waitStartTime;                     // 10  // src: GUESS (confidence: high) (set to the AI timer with the fallback wait time; Update ascends once it elapses)
     float unk14;                             // 14
 };
 static_assert(offsetof(CombatBehaviorFallback, unk14) == 0x14, "CombatBehaviorFallback layout");

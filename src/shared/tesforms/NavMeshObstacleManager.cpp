@@ -2639,7 +2639,7 @@ unsigned char NavMeshObstacleManager::PushTask(ObstacleTaskData* task /* src: GU
     SKD_FN(1404ce800);
     TaskPoolQueueState* self = (TaskPoolQueueState*)this;
     BSTasklet tasklet((void*)task);  // src: GUESS (medium)
-    char* arrLock = (char*)&self->unk208;  // src: GUESS (medium)
+    char* arrLock = (char*)&self->pendingLock;  // src: GUESS (medium)
     void** taskArr = &self->pendingTail;  // src: GUESS (medium)
     unsigned spinCount = 0;  // src: GUESS (medium)
     unsigned foundIdx = 0;  // src: GUESS (medium)
@@ -2653,7 +2653,7 @@ unsigned char NavMeshObstacleManager::PushTask(ObstacleTaskData* task /* src: GU
     ((void (*)(void* lock, unsigned int spins))BSRecursiveLock_Lock)(arrLock, 0);
     allocator.vt = (void**)((char*)vtbl_1417e16e8);
     allocator.p = (char*)taskArr;
-    freeSlot = ((unsigned int (*)(void* size, void* alloc, unsigned int cap, unsigned int arg))BSTArrayBase_AddUninitialized)(&self->unk1E8, &allocator, self->unk1E0, 8);
+    freeSlot = ((unsigned int (*)(void* size, void* alloc, unsigned int cap, unsigned int arg))BSTArrayBase_AddUninitialized)(&self->pendingTaskCount, &allocator, self->unk1E0, 8);
     if (freeSlot != 0xFFFFFFFF) {
         void** slots = (void**)*taskArr;  // src: GUESS (low)
         slots[freeSlot] = task;
@@ -2672,7 +2672,7 @@ unsigned char NavMeshObstacleManager::PushTask(ObstacleTaskData* task /* src: GU
     // Not claimed in time: locate our entry and remove it from the array.
     ((void (*)(void* lock, unsigned int spins))BSRecursiveLock_Lock)(arrLock, 0);
     foundIdx = 0xFFFFFFFF;
-    taskCount = self->unk1E8;
+    taskCount = self->pendingTaskCount;
     idx = 0;
     if (taskCount) {
         while (foundIdx == 0xFFFFFFFF) {
@@ -2687,10 +2687,10 @@ unsigned char NavMeshObstacleManager::PushTask(ObstacleTaskData* task /* src: GU
         }
         if (taskCount == 1) {
             if (*taskArr)
-                self->unk1E8 = 0;
+                self->pendingTaskCount = 0;
         } else {
-            ((void (*)(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize))BSTArrayBase_MoveItems)(&self->unk1E8, *taskArr, foundIdx, foundIdx + 1, taskCount - foundIdx - 1, 8);
-            --self->unk1E8;
+            ((void (*)(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize))BSTArrayBase_MoveItems)(&self->pendingTaskCount, *taskArr, foundIdx, foundIdx + 1, taskCount - foundIdx - 1, 8);
+            --self->pendingTaskCount;
         }
     }
 LABEL_22:
@@ -3108,7 +3108,7 @@ void NavMeshObstacleManager::QueueTasks() {
             DWORD tid = GetCurrentThreadId();  // src: GUESS (medium)
             _mm_lfence();
             volatile long* lockCount = (volatile long*)&self->unk20C;  // src: GUESS (high)
-            if ((DWORD)self->unk208 == tid) {
+            if ((DWORD)self->pendingLock == tid) {
                 _InterlockedIncrement(lockCount);
             } else {
                 unsigned spins = 0;  // src: GUESS (medium)
@@ -3127,19 +3127,19 @@ void NavMeshObstacleManager::QueueTasks() {
                     }
                     _mm_lfence();
                 }
-                self->unk208 = tid;
+                self->pendingLock = tid;
                 _mm_sfence();
             }
             AllocFunctor_1404cb8f0 f;  // src: GUESS (medium)
             f.vtbl = ((char*)vtbl_1417e16e8);
             f.arr = &self->pendingTail;
-            unsigned slotIdx = ((unsigned (*)(unsigned* size, IAllocatorFunctor_1404cb8f0* alloc, unsigned cap, unsigned arg))BSTArrayBase_AddUninitialized)(&self->unk1E8, (IAllocatorFunctor_1404cb8f0*)&f, self->unk1E0, 8);  // src: GUESS (medium)
+            unsigned slotIdx = ((unsigned (*)(unsigned* size, IAllocatorFunctor_1404cb8f0* alloc, unsigned cap, unsigned arg))BSTArrayBase_AddUninitialized)(&self->pendingTaskCount, (IAllocatorFunctor_1404cb8f0*)&f, self->unk1E0, 8);  // src: GUESS (medium)
             if (slotIdx != 0xFFFFFFFFu)
                 ((char**)self->pendingTail)[slotIdx] = val;
             _mm_lfence();
-            if ((DWORD)self->unk208 == GetCurrentThreadId()) {
+            if ((DWORD)self->pendingLock == GetCurrentThreadId()) {
                 if (self->unk20C == 1) {
-                    self->unk208 = 0;
+                    self->pendingLock = 0;
                     _mm_mfence();
                     _InterlockedCompareExchange(lockCount, 0, 1);
                 } else {

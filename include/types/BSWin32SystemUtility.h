@@ -93,7 +93,7 @@ static_assert(offsetof(BSWin32SystemUtility, pad52) == 0x5A, "BSWin32SystemUtili
 static_assert(offsetof(BSWin32SystemUtility, pad54) == 0x5C, "BSWin32SystemUtility layout");
 static_assert(offsetof(BSWin32SystemUtility, unk060) == 0x60, "BSWin32SystemUtility layout");
 static_assert(offsetof(BSWin32SystemUtility, unk120) == 0x120, "BSWin32SystemUtility layout");
-static_assert(offsetof(BSWin32SystemUtility, unk121) == 0x121, "BSWin32SystemUtility layout");
+static_assert(offsetof(BSWin32SystemUtility, isNonAsianRegion) == 0x121, "BSWin32SystemUtility layout");
 static_assert(offsetof(BSWin32SystemUtility, pad122) == 0x122, "BSWin32SystemUtility layout");
 static_assert(offsetof(BSWin32SystemUtility, pad124) == 0x124, "BSWin32SystemUtility layout");
 static_assert(offsetof(BSWin32SystemUtility, steamcallback_GameOverlayActivated) == 0x128, "BSWin32SystemUtility layout");

@@ -153,7 +153,7 @@ QueuedPromoteLargeReferencesTask* QueuedPromoteLargeReferencesTask::Construct(TE
     BSTArrayBase_ctor((char*)&this->promotedRefsArray.size);
     this->owner = src;
     *(void**)this = vtbl_14181c080;
-    this->unk50 = size;
+    this->gridKey = size;
     return this;
 }
 
@@ -259,7 +259,7 @@ void QueuedPromoteLargeReferencesTask::PostProcess_1402942a0() {
         TESObjectREFR* obj = (TESObjectREFR*)(ref.p);
         if (obj) {
             BGSLargeRefData::IsLargeRef(obj);
-            ExtraDataList_AddLargeRefOwnerCell((char*)&obj->extraList, cell, this->unk50);
+            ExtraDataList_AddLargeRefOwnerCell((char*)&obj->extraList, cell, this->gridKey);
             if (world && (obj->formFlags & 0x820) != 0 && uLargeRefLODGridSize_General > uGridsToLoad_General) {
                 ExtraLargeRefOwnerCells* extra = (ExtraLargeRefOwnerCells*)(BaseExtraList_GetExtraByType((long long)(&obj->extraList), 0xA5));  // src: GUESS (medium) extra data of ref
                 if (extra) {
@@ -303,7 +303,7 @@ void QueuedPromoteLargeReferencesTask::PostProcess_1402942a0() {
     }
 
     if (world) {
-        int key = this->unk50;  // src: GUESS (low) lookup key
+        int key = this->gridKey;  // src: GUESS (low) lookup key
         TagScope tag(0x6B);
         BSTHashMap_Erase_951b0((char*)&world->unk2E8, &key);
     }

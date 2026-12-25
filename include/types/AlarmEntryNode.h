@@ -11,10 +11,10 @@
 
 
 struct AlarmEntryNode {
-    void* unk00;                              // 00
-    AlarmEntryNode* unk08;                    // 08
+    void* crime;                              // 00  // src: GUESS (confidence: high) (receives the crime record pointer and is matched when removing)
+    AlarmEntryNode* next;                     // 08  // src: GUESS (confidence: high) (walked as the link to the following node of the alarm list)
 };
 
 static_assert(sizeof(AlarmEntryNode) == 0x10, "AlarmEntryNode layout");
-static_assert(offsetof(AlarmEntryNode, unk00) == 0x00, "AlarmEntryNode layout");
-static_assert(offsetof(AlarmEntryNode, unk08) == 0x08, "AlarmEntryNode layout");
+static_assert(offsetof(AlarmEntryNode, crime) == 0x00, "AlarmEntryNode layout");
+static_assert(offsetof(AlarmEntryNode, next) == 0x08, "AlarmEntryNode layout");

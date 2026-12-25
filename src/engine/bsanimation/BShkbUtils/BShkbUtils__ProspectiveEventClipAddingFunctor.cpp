@@ -158,7 +158,7 @@ extern "C" char DAT_141a08db8[];
 unsigned int BShkbUtils__ProspectiveEventClipAddingFunctor::VisitNodeTargets(char* cursor /* src: GUESS (low) */, char* query /* src: GUESS (low) */, char* node /* src: GUESS (low) */, char* leafSink /* src: GUESS (low) */) {
     SKD_FN(140be3ac0);
     unsigned char anyHit = 0;  // src: GUESS (medium) accumulated "found a hit" result
-    if (this->unk1C || this->unk18 >= ((Struct_140be3ac0_unk10*)this->unk10)->unk18)
+    if (this->hasReachedTargetDepth || this->unk18 >= ((Struct_140be3ac0_unk10*)this->unk10)->unk18)
         return (unsigned int)(unsigned char)(anyHit);
     Scrap candidates;  // src: GUESS (medium) BSScrapArray of pending candidates
     candidates.alloc = 0;
@@ -180,7 +180,7 @@ unsigned int BShkbUtils__ProspectiveEventClipAddingFunctor::VisitNodeTargets(cha
             do {
                 Struct_140be3ac0_entry* entry = (Struct_140be3ac0_entry*)&((Struct_140be3ac0_data_el*)candidates.data)[i];  // src: GUESS (medium) current 0x18-byte candidate
                 if (this->unk18 == ((Struct_140be3ac0_unk10*)this->unk10)->unk18) {
-                    this->unk1C = 1;
+                    this->hasReachedTargetDepth = 1;
                     hkbStateMachine* stateMachine = (hkbStateMachine*)(entry->unk00);  // src: GUESS (medium)
                     if (stateMachine) {
                         int stateIndex = hkbStateMachine_getStateIndex(stateMachine, entry->unk08);  // src: GUESS (low)
@@ -237,7 +237,7 @@ unsigned int BShkbUtils__ProspectiveEventClipAddingFunctor::VisitNodeTargets(cha
 // a3 arrives in xmm2 (third argument slot); a5 is the fifth (stack) argument.
 char BShkbUtils__ProspectiveEventClipAddingFunctor::AppendClipRecord(void* unusedArg /* src: GUESS (low) */, float timeOffset /* src: GUESS (low) */, hkbClipGenerator* clip /* src: GUESS (medium) */, float* params /* src: GUESS (medium) */) {
     SKD_FN(140be3d20);
-    if (!((Struct_140be3d20_params*)params)->unk08 || !this->unk1C)
+    if (!((Struct_140be3d20_params*)params)->unk08 || !this->hasReachedTargetDepth)
         return 0;
     float localTimeOffset = 0.0f;  // src: GUESS (low)
     hkaDefaultAnimationControl* animControl = clip->animationControl;  // src: GUESS (low)
@@ -249,7 +249,7 @@ char BShkbUtils__ProspectiveEventClipAddingFunctor::AppendClipRecord(void* unuse
     float playbackSpeed = clip->playbackSpeed;
     char* fixedName = 0;  // src: GUESS (medium)
     BSFixedString_ctor_b0f90(&fixedName, (const char*)((unsigned long long)clip->name._data & ~1ull));
-    Struct_140be3d20_holder* holder = (Struct_140be3d20_holder*)this->unk08;  // src: GUESS (medium)
+    Struct_140be3d20_holder* holder = (Struct_140be3d20_holder*)this->clips;  // src: GUESS (medium)
     Functor_140be3d20 functor;  // src: GUESS (medium)
     functor.vtbl = vtbl_1417efb40;
     functor.arr = holder;

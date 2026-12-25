@@ -2671,19 +2671,19 @@ char* SkyrimVM::Construct() {
     *(void**)log = vtbl_14198b170;
     BSFixedString_ctor_b0f90((char**)&log->logName, "Papyrus");
     BSFixedString_ctor_b0f90((char**)&log->logPath, "Logs/Script");
-    log->unkA8 = 0;
+    log->log = 0;
 
     SkyrimScript__HandlePolicy* v3 = (SkyrimScript__HandlePolicy*)&self->unk338;
     (*(void**)v3) = vtbl_141990f30;
-    v3->unk08 = 0;
-    *(uint64_t*)&v3->unk10.capacity = 0;
-    v3->unk10.good = 0;
-    v3->unk10.sentinel = g_SkyrimVM_ctor_data_8;
-    v3->unk10.entries = 0;
-    *(uint64_t*)&v3->unk40.capacity = 0;
-    v3->unk40.good = 0;
-    v3->unk40.sentinel = g_SkyrimScript_HandlePolicy_UpdatePersistence_data;
-    v3->unk40.entries = 0;
+    v3->handleLock = 0;
+    *(uint64_t*)&v3->handleRefCounts.capacity = 0;
+    v3->handleRefCounts.good = 0;
+    v3->handleRefCounts.sentinel = g_SkyrimVM_ctor_data_8;
+    v3->handleRefCounts.entries = 0;
+    *(uint64_t*)&v3->pendingPersistChanges.capacity = 0;
+    v3->pendingPersistChanges.good = 0;
+    v3->pendingPersistChanges.sentinel = g_SkyrimScript_HandlePolicy_UpdatePersistence_data;
+    v3->pendingPersistChanges.entries = 0;
 
     SkyrimScript__ObjectBindPolicy* v4 = (SkyrimScript__ObjectBindPolicy*)&self->unk3A8;
     *(uint64_t*)&v4->attachedScriptsLock.owningThread = 0;
@@ -2847,7 +2847,7 @@ char* SkyrimVM::Construct() {
             v15->streamBuffer = 0;
             v15->useStreamBuffer = 0;
             (*(void**)v15) = vtbl_14198cf18;
-            v15->unk20 = 0;
+            v15->filePosition = 0;
             v15->stream = 0;
             void* const* v17 = (void* const*)InputEvent_QUserEvent_7eed0();
             BSFixedString_ctor_b1040((void**)&v16->relPath, v17);
@@ -3198,26 +3198,26 @@ char SkyrimVM::LoadStackCallback(BSMemStorage* source /* src: GUESS (low) */, vo
         // Adapter layout: +0 vtable, +8 refcount, +0x10 owner (points into SkyrimVM at +0x3A0), +0x18/+0x20 held refs.
         adapter->_refCount = 0;
         *(void**)adapter = vtbl_141991d38;
-        adapter->unk10 = &this->handlePolicy.unk40.entries;
-        adapter->unk18 = 0;
-        adapter->unk20 = 0;
+        adapter->bindPolicy = &this->handlePolicy.unk40.entries;
+        adapter->eventCallback = 0;
+        adapter->objectToUnbind = 0;
     } else {
         adapter = 0;
     }
     saveLoad = (BSScript__IVirtualMachine*)*(void**)(bool*)&((SkyrimVM*)&((Struct_1409d7250_this*)this)[-1].unk00[0])->impl;
     debugIface = (BSScript__IVMSaveLoadInterface*)((SkyrimVM*)&((Struct_1409d7250_this*)this)[-1].unk00[0])->saveLoadInterface;
     // States 1 and 2..3 need the callback path; other states go straight to the query below.
-    if (((stateCopy - 1) & 0xFD) != 0 || REFREventCallbacks_IEventCallback_LoadAndCreate(source, &adapter->unk18)) {
+    if (((stateCopy - 1) & 0xFD) != 0 || REFREventCallbacks_IEventCallback_LoadAndCreate(source, &adapter->eventCallback)) {
         if (stateCopy == 2 || (result = 1, stateCopy == 3)) {
             VarGuard g;
             result = BSScript_Variable_ReadVariable(g.d, source, debugIface, saveLoad, extra);
             unsigned* resultRef = sub_141490780((unsigned*)g.d);  // src: GUESS (low)
             BSScript__Object* newRef = (BSScript__Object*)*(void**)resultRef;  // src: GUESS (low)
-            BSScript__Object* oldRef = (BSScript__Object*)adapter->unk20;  // src: GUESS (low)
+            BSScript__Object* oldRef = (BSScript__Object*)adapter->objectToUnbind;  // src: GUESS (low)
             if (newRef != oldRef) {
                 if (newRef)
                     BSScript_Object_IncRef((char*)newRef);  // src: GUESS (low)
-                adapter->unk20 = newRef;
+                adapter->objectToUnbind = newRef;
                 BSScript_Object_ReleaseAndFree((char*)oldRef);  // src: GUESS (low)
             }
         }
@@ -3573,7 +3573,7 @@ bool SkyrimVM::GetOrCreateScriptLogger(const char** key /* src: GUESS (medium) *
             *(void**)createdPtr = SkyrimScript_Logger_vftable;
             BSFixedString_ctor_b0f90((char**)&createdPtr->logName, keyStr);
             BSFixedString_ctor_b0f90((char**)&createdPtr->logPath, str_LogsScriptUser);
-            createdPtr->unkA8 = 0;
+            createdPtr->log = 0;
         } else {
             createdPtr = nullptr;
         }
@@ -4523,11 +4523,11 @@ long long SkyrimVM::ProcessEvent(unsigned* req /* src: GUESS (low) */) {
         if (allocated) {
             allocated->_refCount = 0;
             *(void**)allocated = EventCallbackAdapter_vftable;
-            allocated->unk10 = &this->logger.sinks;
-            allocated->unk18 = *(void**)req;
+            allocated->bindPolicy = &this->logger.sinks;
+            allocated->eventCallback = *(void**)req;
             if (*(void**)req)
                 _InterlockedIncrement((volatile long*)&((Struct_1409dee70_req*)(*(char**)req))->unk08[0]);
-            allocated->unk20 = 0;
+            allocated->objectToUnbind = 0;
             _InterlockedIncrement((volatile long*)&allocated->_refCount);
         } else {
             newRef = 0;

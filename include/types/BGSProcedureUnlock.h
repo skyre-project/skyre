@@ -75,6 +75,6 @@ struct BGSProcedureUnlock : public BGSProcedureTyped {
 
 static_assert(sizeof(BGSProcedureUnlock) == 0x38, "BGSProcedureUnlock layout");
 static_assert(offsetof(BGSProcedureUnlock, parameters) == 0x08, "BGSProcedureUnlock layout");
-static_assert(offsetof(BGSProcedureUnlock, unk20) == 0x20, "BGSProcedureUnlock layout");
+static_assert(offsetof(BGSProcedureUnlock, parametersArePointers) == 0x20, "BGSProcedureUnlock layout");
 static_assert(offsetof(BGSProcedureUnlock, flags) == 0x28, "BGSProcedureUnlock layout");
 static_assert(offsetof(BGSProcedureUnlock, flagOverrides) == 0x30, "BGSProcedureUnlock layout");

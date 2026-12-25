@@ -56,9 +56,9 @@ void PlayerControls::ProcessLookInput(float* stick /* src: GUESS (medium) */) {
         if (bGamepadLookApplyMaxedOutAcceleration_Controls) {
             float radiusErr = fabsf((stick[0] * stick[0] + stick[1] * stick[1]) - 1.0f);  // src: GUESS (medium)
             if (radiusErr > 0.000099999997f)
-                this->unk1DC = 0;
+                this->gamepadLookMaxedTime = 0;
             else
-                *(float*)&this->unk1DC = g_TweenMenuCameraState_Update_float + (*(float*)&this->unk1DC);
+                *(float*)&this->gamepadLookMaxedTime = g_TweenMenuCameraState_Update_float + (*(float*)&this->gamepadLookMaxedTime);
         }
         if (bGamepadLookApplySnapToAxis_Controls) {
             float deadZone = fLookSnapToAxisStrength_Controls;  // src: GUESS (medium)
@@ -103,14 +103,14 @@ void PlayerControls::ProcessLookInput(float* stick /* src: GUESS (medium) */) {
         float outY = shapedY;  // src: GUESS (medium)
         if (bGamepadLookApplyMaxedOutAcceleration_Controls) {
             if (this->lookHandler) {
-                float lookRamp = *(float*)&this->unk1DC;  // src: GUESS (medium)
+                float lookRamp = *(float*)&this->gamepadLookMaxedTime;  // src: GUESS (medium)
                 if (lookRamp > 0.0f) {
                     float ratio = fGamepadHeadingSensitivityDefault_Controls / fGamepadHeadingSensitivity_Controls;  // src: GUESS (medium)
                     float rampMax = fGamepadLookAccelSec_Controls * ratio;  // src: GUESS (medium)
                     float inv = 1.0f / rampMax;  // src: GUESS (medium)
                     outX = ((maxss(fGamepadLookAccelYawMult_Controls * ratio, 1.0f) - 1.0f) * (minss(lookRamp, rampMax) * inv) + 1.0f) * shapedX;
                     stick[0] = outX;
-                    outY = ((maxss(fGamepadLookAccelPitchMult_Controls * ratio, 1.0f) - 1.0f) * (minss(rampMax, (*(float*)&this->unk1DC)) * inv) + 1.0f) * shapedY;
+                    outY = ((maxss(fGamepadLookAccelPitchMult_Controls * ratio, 1.0f) - 1.0f) * (minss(rampMax, (*(float*)&this->gamepadLookMaxedTime)) * inv) + 1.0f) * shapedY;
                     stick[1] = outY;
                 }
             }

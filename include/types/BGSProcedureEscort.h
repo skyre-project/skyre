@@ -86,6 +86,6 @@ struct BGSProcedureEscort : public BGSProcedureTyped {
 
 static_assert(sizeof(BGSProcedureEscort) == 0x38, "BGSProcedureEscort layout");
 static_assert(offsetof(BGSProcedureEscort, parameters) == 0x08, "BGSProcedureEscort layout");
-static_assert(offsetof(BGSProcedureEscort, unk20) == 0x20, "BGSProcedureEscort layout");
+static_assert(offsetof(BGSProcedureEscort, parametersArePointers) == 0x20, "BGSProcedureEscort layout");
 static_assert(offsetof(BGSProcedureEscort, flags) == 0x28, "BGSProcedureEscort layout");
 static_assert(offsetof(BGSProcedureEscort, flagOverrides) == 0x30, "BGSProcedureEscort layout");

@@ -25,7 +25,7 @@ static_assert(sizeof(Struct_140ed5130_functor) == 0x18, "Struct_140ed5130_functo
 }
 
 extern "C" long long sub_140ed5130(BSResource___A0x5f811faa__LooseFileAsyncChild* self) {
-    Struct_140ed5130_functor* functor = (Struct_140ed5130_functor*)((Struct_140ed5130_unk60*)self->unk60)->unk30;  // src: GUESS (medium) (embedded functor at parent+0x30)
+    Struct_140ed5130_functor* functor = (Struct_140ed5130_functor*)((Struct_140ed5130_unk60*)self->parentStream)->unk30;  // src: GUESS (medium) (embedded functor at parent+0x30)
     _m_prefetchw(&functor->unk10);
     volatile long* flags = (volatile long*)&functor->unk10;
     long expected;  // src: GUESS (high) (last value read before the CAS)

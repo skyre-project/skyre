@@ -73,7 +73,7 @@ struct Visitor {
 void LoadingMenu::PopulateLoadScreens() {
     SKD_FN(14094bee0);
     char dummy;
-    if (*(unsigned char*)&this->unk50) {
+    if (*(unsigned char*)&this->isInterior) {
         float x = NiPoint3_ZERO;
         float y = g_HighProcessData_ctor_float;
         float z = g_HighProcessData_ctor_float_2;
@@ -96,7 +96,7 @@ void LoadingMenu::PopulateLoadScreens() {
         tls->currentLocation = this->currentLocation;
     }
 
-    *(void**)&this->unk78 = nullptr;
+    *(void**)&this->currentLoadScreen = nullptr;
     void** arr = (void**)&this->loadScreens;
     if (*arr) {
         BSTArrayHeapAllocator_Deallocate(arr);
@@ -107,7 +107,7 @@ void LoadingMenu::PopulateLoadScreens() {
 
     Visitor vis;
     vis.owner = (char*)this;
-    vis.field70 = (char*)&this->unk70;
+    vis.field70 = (char*)&this->nonDefaultScreenCount;
     vis.scrapArr = &scrap;
     vis.mainArr = arr;
     vis.count = 0;
@@ -174,7 +174,7 @@ void LoadingMenu::PopulateLoadScreens() {
             TESModelTextureSwap* ctx = (TESModelTextureSwap*)sub_140341680(screen);  // src: GUESS (low)
             MistMenu_SetLogoNIF(ctx, f6, &v28.x, &v23.x, str, f8, f7);
 
-            *(char**)&this->unk78 = (char*)screen;
+            *(char**)&this->currentLoadScreen = (char*)screen;
 
             unsigned found = 0xFFFFFFFF;
             unsigned count = this->loadScreens.size;

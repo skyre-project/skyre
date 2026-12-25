@@ -159,7 +159,7 @@ struct NiPathInterpolator : public NiKeyBasedInterpolator {
     float positionX;                          // 68  // src: GAMEBRYO_SRC +0x68 (old: unk68)
     float positionY;                          // 6C  // src: GAMEBRYO_SRC +0x6C (old: unk6C)
     float positionZ;                          // 70  // src: GAMEBRYO_SRC +0x70 (old: unk70)
-    uint32_t unk74;                           // 74  std::uint32_t
+    uint32_t lastComputedTime;                // 74  std::uint32_t  // src: GUESS (confidence: medium) (holds the time of the last computed position, reset to minus FLT_MAX)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD NiPathInterpolator* CreateClone(char* cloning /* src: GUESS (low) */); // sub_140f64540
@@ -209,4 +209,4 @@ static_assert(offsetof(NiPathInterpolator, rotation) == 0x58, "NiPathInterpolato
 static_assert(offsetof(NiPathInterpolator, positionX) == 0x68, "NiPathInterpolator layout");
 static_assert(offsetof(NiPathInterpolator, positionY) == 0x6C, "NiPathInterpolator layout");
 static_assert(offsetof(NiPathInterpolator, positionZ) == 0x70, "NiPathInterpolator layout");
-static_assert(offsetof(NiPathInterpolator, unk74) == 0x74, "NiPathInterpolator layout");
+static_assert(offsetof(NiPathInterpolator, lastComputedTime) == 0x74, "NiPathInterpolator layout");

@@ -51,7 +51,7 @@ bool AnimationClipDataSingleton::GetProjectRootBehavior(void* key__p, void* out_
     Opaque_14053f9d0_out* out /* src: GUESS (medium) */ = (Opaque_14053f9d0_out*)out__p;
     bool found = false;  // src: GUESS (medium) (result flag returned to the caller)
     NodeRef ref;
-    if (sub_1405414f0(&this->unk10, key, &ref.node) && ((Struct_14053f9d0_node*)ref.node)->unk60 != 0) {
+    if (sub_1405414f0(&this->projects, key, &ref.node) && ((Struct_14053f9d0_node*)ref.node)->unk60 != 0) {
         BSFixedString_assign_b11e0(out, ((Struct_14053f9d0_node*)ref.node)->unk50);
         found = true;
     }

@@ -54,7 +54,7 @@ struct BGSProcedureAcquireExecState : public BGSTypedItem {
     uint64_t packageDataRef;                  // 28  std::uint64_t  // src: GUESS (confidence: high) +0x28 (old: unk28)
     uint64_t unk30;                           // 30  std::uint64_t
     int64_t unk38;                            // 38  std::int64_t
-    void* unk40;                              // 40
+    void* packageTarget;                      // 40  // src: GUESS (confidence: medium) (InitLoadGame sets its target type and reference handle)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BGSProcedureAcquireExecState* Construct();           // sub_14045e110
@@ -76,4 +76,4 @@ static_assert(offsetof(BGSProcedureAcquireExecState, activateExecState) == 0x20,
 static_assert(offsetof(BGSProcedureAcquireExecState, packageDataRef) == 0x28, "BGSProcedureAcquireExecState layout");
 static_assert(offsetof(BGSProcedureAcquireExecState, unk30) == 0x30, "BGSProcedureAcquireExecState layout");
 static_assert(offsetof(BGSProcedureAcquireExecState, unk38) == 0x38, "BGSProcedureAcquireExecState layout");
-static_assert(offsetof(BGSProcedureAcquireExecState, unk40) == 0x40, "BGSProcedureAcquireExecState layout");
+static_assert(offsetof(BGSProcedureAcquireExecState, packageTarget) == 0x40, "BGSProcedureAcquireExecState layout");

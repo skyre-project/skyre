@@ -46,7 +46,7 @@ struct PathingRequestFly : public PathingRequest {
     unsigned char _pad_104[0x4];
     void* idle;                               // 108  // src: FO4_PDB +0x108 (old: unk108)
     float idleTargetSpeed;                    // 110  // src: FO4_PDB +0x110 (old: unk110)
-    uint8_t unk114;                           // 114  std::uint8_t
+    uint8_t keepsGroundClearance;             // 114  std::uint8_t  // src: GUESS (confidence: medium) (flight path keeps a random height in the offset range above ground hits)
     unsigned char _pad_115[0x3];
     float heightOffsetMin;                    // 118  // src: FO4_PDB +0x118 (old: unk118)
     float heightOffsetMax;                    // 11C  // src: FO4_PDB +0x11C (old: unk11C)
@@ -76,7 +76,7 @@ static_assert(offsetof(PathingRequestFly, defaultParameters) == 0xF8, "PathingRe
 static_assert(offsetof(PathingRequestFly, refHandle) == 0x100, "PathingRequestFly layout");
 static_assert(offsetof(PathingRequestFly, idle) == 0x108, "PathingRequestFly layout");
 static_assert(offsetof(PathingRequestFly, idleTargetSpeed) == 0x110, "PathingRequestFly layout");
-static_assert(offsetof(PathingRequestFly, unk114) == 0x114, "PathingRequestFly layout");
+static_assert(offsetof(PathingRequestFly, keepsGroundClearance) == 0x114, "PathingRequestFly layout");
 static_assert(offsetof(PathingRequestFly, heightOffsetMin) == 0x118, "PathingRequestFly layout");
 static_assert(offsetof(PathingRequestFly, heightOffsetMax) == 0x11C, "PathingRequestFly layout");
 static_assert(offsetof(PathingRequestFly, useHeightOffset) == 0x120, "PathingRequestFly layout");

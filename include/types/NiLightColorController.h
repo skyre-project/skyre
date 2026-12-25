@@ -123,7 +123,7 @@ struct NiLightColorController : public NiPoint3InterpController {
 
     // flat union member was: const NiLightColorController_vtbl* vtbl;      // classhdr: vtable access
 
-    uint8_t unk50;                            // 50  std::uint8_t
+    uint8_t targetColorFlags;                 // 50  std::uint8_t  // src: GUESS (confidence: medium) (bit 0 chooses whether the light's ambient or diffuse colour is animated)
     unsigned char _pad_51[0x7];
 
     // ---- class methods (classhdr.py) ----
@@ -157,4 +157,4 @@ static_assert(offsetof(NiLightColorController, unk34) == 0x34, "NiLightColorCont
 static_assert(offsetof(NiLightColorController, target) == 0x38, "NiLightColorController layout");
 static_assert(offsetof(NiLightColorController, next) == 0x40, "NiLightColorController layout");
 static_assert(offsetof(NiLightColorController, interpolator) == 0x48, "NiLightColorController layout");
-static_assert(offsetof(NiLightColorController, unk50) == 0x50, "NiLightColorController layout");
+static_assert(offsetof(NiLightColorController, targetColorFlags) == 0x50, "NiLightColorController layout");

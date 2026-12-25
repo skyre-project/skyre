@@ -16,11 +16,11 @@ struct SkyrimScript___A0xa72c052e__SetAngleFunctor {
 
     uint32_t _refCount;                       // 08  mutable volatile std::uint32_t
     uint32_t stackID;                         // 0C  VMStackID
-    uint8_t unk10[4];                         // 10  std::uint8_t [0x4]
-    float unk14;                              // 14
-    float unk18;                              // 18
-    float unk1C;                              // 1C
-    void* unk20;                              // 20
+    uint8_t targetHandle[4];                  // 10  std::uint8_t [0x4]  // src: GUESS (confidence: high) (resolves to the reference that is rotated)
+    float angleX;                             // 14  // src: GUESS (confidence: high) (X of the rotation passed to MoveTo_Impl as the new angle)
+    float angleY;                             // 18  // src: GUESS (confidence: high) (second component of the rotation saved, loaded and applied)
+    float angleZ;                             // 1C  // src: GUESS (confidence: high) (third component of the rotation saved, loaded and applied)
+    void* virtualMachine;                     // 20  // src: GUESS (confidence: high) (IVirtualMachine used to post script errors, reloaded from the GameVM's implementation)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD unsigned long long* RotateTo(unsigned long long* out /* src: GUESS (medium) */); // sub_140a43200
@@ -32,8 +32,8 @@ struct SkyrimScript___A0xa72c052e__SetAngleFunctor {
 static_assert(sizeof(SkyrimScript___A0xa72c052e__SetAngleFunctor) == 0x28, "SkyrimScript___A0xa72c052e__SetAngleFunctor layout");
 static_assert(offsetof(SkyrimScript___A0xa72c052e__SetAngleFunctor, _refCount) == 0x08, "SkyrimScript___A0xa72c052e__SetAngleFunctor layout");
 static_assert(offsetof(SkyrimScript___A0xa72c052e__SetAngleFunctor, stackID) == 0x0C, "SkyrimScript___A0xa72c052e__SetAngleFunctor layout");
-static_assert(offsetof(SkyrimScript___A0xa72c052e__SetAngleFunctor, unk10) == 0x10, "SkyrimScript___A0xa72c052e__SetAngleFunctor layout");
-static_assert(offsetof(SkyrimScript___A0xa72c052e__SetAngleFunctor, unk14) == 0x14, "SkyrimScript___A0xa72c052e__SetAngleFunctor layout");
-static_assert(offsetof(SkyrimScript___A0xa72c052e__SetAngleFunctor, unk18) == 0x18, "SkyrimScript___A0xa72c052e__SetAngleFunctor layout");
-static_assert(offsetof(SkyrimScript___A0xa72c052e__SetAngleFunctor, unk1C) == 0x1C, "SkyrimScript___A0xa72c052e__SetAngleFunctor layout");
-static_assert(offsetof(SkyrimScript___A0xa72c052e__SetAngleFunctor, unk20) == 0x20, "SkyrimScript___A0xa72c052e__SetAngleFunctor layout");
+static_assert(offsetof(SkyrimScript___A0xa72c052e__SetAngleFunctor, targetHandle) == 0x10, "SkyrimScript___A0xa72c052e__SetAngleFunctor layout");
+static_assert(offsetof(SkyrimScript___A0xa72c052e__SetAngleFunctor, angleX) == 0x14, "SkyrimScript___A0xa72c052e__SetAngleFunctor layout");
+static_assert(offsetof(SkyrimScript___A0xa72c052e__SetAngleFunctor, angleY) == 0x18, "SkyrimScript___A0xa72c052e__SetAngleFunctor layout");
+static_assert(offsetof(SkyrimScript___A0xa72c052e__SetAngleFunctor, angleZ) == 0x1C, "SkyrimScript___A0xa72c052e__SetAngleFunctor layout");
+static_assert(offsetof(SkyrimScript___A0xa72c052e__SetAngleFunctor, virtualMachine) == 0x20, "SkyrimScript___A0xa72c052e__SetAngleFunctor layout");

@@ -31,7 +31,7 @@ struct ExtraWaterData : public BSExtraData {
 
     // flat union member was: const ExtraWaterData_vtbl* vtbl;              // classhdr: vtable access
 
-    uint64_t unk10;                           // 10  std::uint64_t
+    uint64_t waterUpdate;                     // 10  std::uint64_t  // src: GUESS (confidence: medium) (set by SetWaterData, returned by the getter FO4 names GetWater)
     void* water;                              // 18  // src: FO4_PDB +0x18 (old: unk18)
     void* currentArray;                       // 20  BSCurrent::ActionArray*
 
@@ -43,6 +43,6 @@ struct ExtraWaterData : public BSExtraData {
 
 static_assert(sizeof(ExtraWaterData) == 0x28, "ExtraWaterData layout");
 static_assert(offsetof(ExtraWaterData, next) == 0x08, "ExtraWaterData layout");
-static_assert(offsetof(ExtraWaterData, unk10) == 0x10, "ExtraWaterData layout");
+static_assert(offsetof(ExtraWaterData, waterUpdate) == 0x10, "ExtraWaterData layout");
 static_assert(offsetof(ExtraWaterData, water) == 0x18, "ExtraWaterData layout");
 static_assert(offsetof(ExtraWaterData, currentArray) == 0x20, "ExtraWaterData layout");

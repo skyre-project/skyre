@@ -44,7 +44,7 @@ __int64 AudioLoadForPlaybackTask::Execute() {
     TagScope scope(0x2C);  // src: GUESS (medium)
     __int64 result = (__int64)tManagerInstanceS;  // src: GUESS (low)
     if ((((Struct_140cd0e00_DAT_143273930*)tManagerInstanceS)->unk16C & 1) != 0) {
-        BSGameSound* obj = this->unk38;  // src: GUESS (medium)
+        BSGameSound* obj = this->sound;  // src: GUESS (medium)
         result = ((__int64 (*)(void*))(*(const BSGameSound_vtbl**)obj)->SyncOpen)(obj);
     }
     return result;
@@ -54,14 +54,14 @@ __int64 AudioLoadForPlaybackTask::Execute() {
 unsigned long long AudioLoadForPlaybackTask::Cancel() {
     SKD_FN(140cd0e70);
     unsigned long long ret = 0;  // src: GUESS (low)
-    BSGameSound* sound = this->unk38;  // src: GUESS (medium)
+    BSGameSound* sound = this->sound;  // src: GUESS (medium)
     if (sound) {
         ret = (unsigned long long)(*(char**)&tManagerInstanceS);
         if (((char*)ret)[0x16c] & 1) {
             BSGameSound_OpenResult(sound, 0);
             // clear bit 9 of the sound's flags field
-            this->unk38->flags &= 0xfffffdffu;
-            BSGameSound* vsound = this->unk38;  // src: GUESS (medium)
+            this->sound->flags &= 0xfffffdffu;
+            BSGameSound* vsound = this->sound;  // src: GUESS (medium)
             return ((unsigned long long (*)(void*, unsigned char))(*(const BSGameSound_vtbl**)vsound)->SetSoundFinished)(vsound, 1);
         }
     }

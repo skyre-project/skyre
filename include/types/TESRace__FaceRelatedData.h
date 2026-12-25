@@ -23,6 +23,6 @@ struct TESRace__FaceRelatedData {
     void* unkB0;                             // B0
     uint32_t unkB8;                          // B8
     unsigned char _pad_BC[0x4];
-    void* unkC0;                             // C0
+    void* headParts;                         // C0  // src: GUESS (confidence: high) (array whose head part IDs InitItem resolves and ValidateData checks)
 };
-static_assert(offsetof(TESRace__FaceRelatedData, unkC0) == 0xC0, "TESRace__FaceRelatedData layout");
+static_assert(offsetof(TESRace__FaceRelatedData, headParts) == 0xC0, "TESRace__FaceRelatedData layout");

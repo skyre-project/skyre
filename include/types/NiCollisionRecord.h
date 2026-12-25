@@ -13,7 +13,7 @@ struct CollisionBvhNode;
 
 struct NiCollisionRecord {
     unsigned char _pad_0[0x40];
-    CollisionBvhNode* unk40;                  // 40
+    CollisionBvhNode* bvhRoot;                // 40  // src: GUESS (confidence: medium) (collision bounding volume node tested in the OBB against ABV traversal)
     unsigned char _pad_48[0x34];
     uint8_t unk7C[16];                        // 7C  std::uint8_t [0x10]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)
     uint8_t unk8C[16];                        // 8C  std::uint8_t [0x10]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)
@@ -21,7 +21,7 @@ struct NiCollisionRecord {
 };
 
 static_assert(sizeof(NiCollisionRecord) == 0xA0, "NiCollisionRecord layout");
-static_assert(offsetof(NiCollisionRecord, unk40) == 0x40, "NiCollisionRecord layout");
+static_assert(offsetof(NiCollisionRecord, bvhRoot) == 0x40, "NiCollisionRecord layout");
 static_assert(offsetof(NiCollisionRecord, unk7C) == 0x7C, "NiCollisionRecord layout");
 static_assert(offsetof(NiCollisionRecord, unk8C) == 0x8C, "NiCollisionRecord layout");
 static_assert(offsetof(NiCollisionRecord, unk9C) == 0x9C, "NiCollisionRecord layout");

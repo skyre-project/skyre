@@ -6062,8 +6062,8 @@ void Actor::CalculateDetectionFormula(Actor* target /* src: GUESS (high) */, int
 
         {
             ProjectileManagerState* mgr = (ProjectileManagerState*)Projectile_Manager_pInstance;
-            SpinLockGuard_1406a33b0 guard((volatile unsigned long*)&mgr->unk50);
-            CollectNearbyRefs_b79c0((char*)&mgr->unk08, &q.field_0);
+            SpinLockGuard_1406a33b0 guard((volatile unsigned long*)&mgr->projectileListLock);
+            CollectNearbyRefs_b79c0((char*)&mgr->unlimitedProjectiles, &q.field_0);
         }
 
         if (q.arr_size) {
@@ -6544,7 +6544,7 @@ __int64 Actor::OnPlayIdle(MovementMessagePlayIdle* msg /* src: GUESS (medium) */
     sub_14023fea0(reqName);
     reqFlags = 0;
     reqBase[0] = TESActionData_vftable;
-    BSFixedString_assign_b11e0((char**)reqName, (char**)&msg->unk10);
+    BSFixedString_assign_b11e0((char**)reqName, (char**)&msg->animEventName);
     unsigned char actionOk /* src: GUESS (medium) */ = ((unsigned char (*)(char*))TESActionData_Process)((char*)&req);
     __int64 movementCtrl /* src: GUESS (medium) */ = (long long)this->movementController;
     IMovementSetTweener* playIdleAction /* src: GUESS (medium) */;
@@ -6563,9 +6563,9 @@ __int64 Actor::OnPlayIdle(MovementMessagePlayIdle* msg /* src: GUESS (medium) */
     MovementControllerNPC* movementCtrl2 = this->movementController;  // src: GUESS (low)
     if (movementCtrl2)
         selectIdle = (IMovementSelectIdle*)((IMovementControllerRegisterInterface*)movementCtrl2)->GetInterface_3(IMovementSelectIdle_TypeString);
-    IMovementPlayIdleResult* playIdleResult = (IMovementPlayIdleResult*)*(__int64*)&msg->unkA0;  // src: GUESS (confidence: medium)
+    IMovementPlayIdleResult* playIdleResult = (IMovementPlayIdleResult*)*(__int64*)&msg->playIdleResult;  // src: GUESS (confidence: medium)
     if (playIdleResult)
-        ((void (*)(long long, long long, unsigned int))(*(const IMovementPlayIdleResult_vtbl**)playIdleResult)->OnPlayIdleResult)((__int64)playIdleResult, (__int64)(&msg->unk10), actionOk);
+        ((void (*)(long long, long long, unsigned int))(*(const IMovementPlayIdleResult_vtbl**)playIdleResult)->OnPlayIdleResult)((__int64)playIdleResult, (__int64)(&msg->animEventName), actionOk);
     if (!actionOk && selectIdle)
         selectIdle->FlushIdle();
     reqBase[0] = BGSActionData_vftable;
@@ -7550,7 +7550,7 @@ __forceinline bool StaysOnBody(Actor* actor, TESObjectWEAP* weapon, const Params
     const BodyPointer body(*(volatile long**)actor->GetBiped2());
     if (!body.p)
         return false;
-    const unsigned char numWeaponsToWear = ((TESNPC*)actor->data.objectReference)->unk241;  // src: GUESS (medium)
+    const unsigned char numWeaponsToWear = ((TESNPC*)actor->data.objectReference)->gearedUpWeaponCount;  // src: GUESS (medium)
     return sub_14021ac70((void*)body.p) < numWeaponsToWear;
 }
 

@@ -258,7 +258,7 @@ void BSScript__Array::PreSave(BSScript__IVMSaveLoadInterface* context /* src: GU
             }
         }
     }
-    for (unsigned i = 0; i < self->unk10; ++i)  // src: GUESS (medium) (loop index over count at +0x10)
+    for (unsigned i = 0; i < self->elementCount; ++i)  // src: GUESS (medium) (loop index over count at +0x10)
         BSScript_Variable_PreSave((char*)self + 0x10 * (i + 2), context);
 }
 
@@ -270,7 +270,7 @@ bool BSScript__Array::SaveArray(SaveStorageWrapper* storage /* src: GUESS (low) 
     bool ok = true;  // result of the last element write (src: GUESS (low))
     unsigned int index = 0;  // src: GUESS (high)
     do {
-        if (index >= array->unk10)  // element count
+        if (index >= array->elementCount)  // element count
             break;
         // elements start at +0x20 with stride 16; the first two slots are header entries
         ok = BSScript_Variable_WriteVariable((char*)array + ((unsigned long long)(index + 2) << 4), storage, serializer);  // src: GUESS (low)

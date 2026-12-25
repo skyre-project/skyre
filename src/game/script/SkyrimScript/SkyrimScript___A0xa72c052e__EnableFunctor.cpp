@@ -79,14 +79,14 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 // sub_140a427a0  name: SkyrimScript::`anonymous namespace'::EnableFunctor::operator()  // src: LE_MAP (by vtable slot, confidence: high: slot 0x1 of SkyrimScript::DelayFunctor; 15 of 15 other functions with a known name in this slot have it; the LE vtable of the class too)
 unsigned long long* SkyrimScript___A0xa72c052e__EnableFunctor::LatentEnableWhenReady(unsigned long long* out /* src: GUESS (medium) */) {
     SKD_FN(140a427a0);
-    bool notReady = GameScript_GetFadeStatus(this->unk14) != 1;  // src: GUESS (low)
-    TESForm* form = TESForm_GetFormByNumericID(this->unk14);  // src: GUESS (medium)
+    bool notReady = GameScript_GetFadeStatus(this->referenceFormID) != 1;  // src: GUESS (low)
+    TESForm* form = TESForm_GetFormByNumericID(this->referenceFormID);  // src: GUESS (medium)
     unsigned char flags;  // src: GUESS (medium)
     if (form) {
         if (((form->formFlags >> 11) & 1) != 0) {
             TESObjectREFR_Enable((void**)form);
         } else {
-            unsigned elapsed = appTimer - this->unk10;  // src: GUESS (low)
+            unsigned elapsed = appTimer - this->startTime;  // src: GUESS (low)
             bool inRange = sub_140275530((char*)form, (float)(long long)elapsed * kFloat_0p001, 1);  // src: GUESS (low)
             NiObject* child = ((TESObjectREFR*)form)->Get3D2();  // src: GUESS (low)
             bool allowed = true;  // src: GUESS (low)
@@ -104,7 +104,7 @@ unsigned long long* SkyrimScript___A0xa72c052e__EnableFunctor::LatentEnableWhenR
         if ((flags & 1) == 0) {
             if (!notReady) {
                 sub_1402754e0((char*)form);
-                SkyrimScript_RemoveMatchingEntries(this->unk14);
+                SkyrimScript_RemoveMatchingEntries(this->referenceFormID);
                 goto done;
             }
             this->flags = flags & 0xFEu;
@@ -132,7 +132,7 @@ done:
 char SkyrimScript___A0xa72c052e__EnableFunctor::sub_140a42900(BSMemStorage* writer /* src: GUESS (low) */) {
     SKD_FN(140a42900);
     unsigned char byteValue;  // src: GUESS (medium)
-    if (((SkyrimScript__DelayFunctor*)this)->Save(writer) && sub_1409cf9b0(writer, this->unk14)) {
+    if (((SkyrimScript__DelayFunctor*)this)->Save(writer) && sub_1409cf9b0(writer, this->referenceFormID)) {
         byteValue = this->flags;
         // Writer has no direct buffer (or buffer is null): go through the vfunc slot 0x28.
         // The byte at writer+0x18 is read raw: the header's unk18 is a uint64_t, not a char.
@@ -159,7 +159,7 @@ unsigned int SkyrimScript___A0xa72c052e__EnableFunctor::sub_140a429b0(BSMemStora
     if (((SkyrimScript__DelayFunctor*)this)->ReadFormID(stream) == 0) {  // (dest, stream): retail passes rcx/rdx through unchanged (were swapped)
         goto fail;
     }
-    if (SkyrimScript_ReadFormIDFromSave(stream, &this->unk14) == 0) {
+    if (SkyrimScript_ReadFormIDFromSave(stream, &this->referenceFormID) == 0) {
         goto fail;
     }
     if ((unsigned int)stream->Read(1, &outValue) != 0) {
@@ -190,7 +190,7 @@ clamp:
             }
         }
     }
-    this->unk10 = (appTimer);
+    this->startTime = (appTimer);
     return (unsigned int)(unsigned char)(okFlag);
 }
 

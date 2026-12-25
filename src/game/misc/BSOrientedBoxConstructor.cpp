@@ -89,7 +89,7 @@ unsigned int BSOrientedBoxConstructor::CreateTriangleData(Struct_141590170* vtxB
         ny = 0.0f;
     }
 
-    float hw = this->unk20;  // src: GUESS (medium)
+    float hw = this->halfWidth;  // src: GUESS (medium)
     float ox = nx * hw;  // src: GUESS (medium)
     float oy = ny * hw;  // src: GUESS (medium)
     float h = this->depth;  // src: GUESS (medium)
@@ -199,8 +199,8 @@ unsigned int BSOrientedBoxConstructor::CreateWireData_141590530(void* a2__p, voi
         ny = 0.0f;
     }
 
-    float ox = nx * this->unk20;
-    float oy = ny * this->unk20;
+    float ox = nx * this->halfWidth;
+    float oy = ny * this->halfWidth;
     float oz = this->depth;
 
     BSScrapArray_Resize_93c70(a2, 0x10);

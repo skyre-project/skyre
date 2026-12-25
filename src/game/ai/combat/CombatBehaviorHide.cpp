@@ -93,10 +93,10 @@ void CombatBehaviorHide::Update() {
         Character* target1;  // src: GUESS (medium) [retyped target1 -> Character: GUESS (confidence: medium), read off the code]
         unsigned int handle1;  // src: GUESS (medium)
         if (ctx->state != 0) {
-            target1 = (Character*)ctx->unkD0;
+            target1 = (Character*)ctx->cachedAttacker;
             handle1 = 0;
         } else {
-            handle1 = ctx->unk28;
+            handle1 = ctx->attackerHandle;
             target1 = nullptr;
         }
 
@@ -119,10 +119,10 @@ void CombatBehaviorHide::Update() {
         char* target2;  // src: GUESS (medium)
         unsigned int handle2;  // src: GUESS (medium)
         if (ctx2->state != 0) {
-            target2 = (char*)ctx2->unkD8;
+            target2 = (char*)ctx2->cachedTarget;
             handle2 = 0;
         } else {
-            handle2 = ctx2->unk2C;
+            handle2 = ctx2->targetHandle;
             target2 = nullptr;
         }
 

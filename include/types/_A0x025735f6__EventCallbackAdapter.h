@@ -32,14 +32,14 @@ struct _A0x025735f6__EventCallbackAdapter : public BSScript__IStackCallbackFunct
 
     // flat union member was: const _A0x025735f6__EventCallbackAdapter_vtbl* vtbl; // classhdr: vtable access
 
-    void* unk10;                              // 10
-    void* unk18;                              // 18
-    void* unk20;                              // 20
+    void* bindPolicy;                         // 10  // src: GUESS (confidence: high) (passed to ObjectBindPolicy UnbindObject as the policy)
+    void* eventCallback;                      // 18  // src: GUESS (confidence: medium) (refcounted IEventCallback invoked when the stack returns)
+    void* objectToUnbind;                     // 20  // src: GUESS (confidence: high) (set by SetObjectToUnbind, unbound and released when the functor runs)
 };
 
 static_assert(sizeof(_A0x025735f6__EventCallbackAdapter) == 0x28, "_A0x025735f6__EventCallbackAdapter layout");
 static_assert(offsetof(_A0x025735f6__EventCallbackAdapter, _refCount) == 0x08, "_A0x025735f6__EventCallbackAdapter layout");
 static_assert(offsetof(_A0x025735f6__EventCallbackAdapter, pad0C) == 0x0C, "_A0x025735f6__EventCallbackAdapter layout");
-static_assert(offsetof(_A0x025735f6__EventCallbackAdapter, unk10) == 0x10, "_A0x025735f6__EventCallbackAdapter layout");
-static_assert(offsetof(_A0x025735f6__EventCallbackAdapter, unk18) == 0x18, "_A0x025735f6__EventCallbackAdapter layout");
-static_assert(offsetof(_A0x025735f6__EventCallbackAdapter, unk20) == 0x20, "_A0x025735f6__EventCallbackAdapter layout");
+static_assert(offsetof(_A0x025735f6__EventCallbackAdapter, bindPolicy) == 0x10, "_A0x025735f6__EventCallbackAdapter layout");
+static_assert(offsetof(_A0x025735f6__EventCallbackAdapter, eventCallback) == 0x18, "_A0x025735f6__EventCallbackAdapter layout");
+static_assert(offsetof(_A0x025735f6__EventCallbackAdapter, objectToUnbind) == 0x20, "_A0x025735f6__EventCallbackAdapter layout");

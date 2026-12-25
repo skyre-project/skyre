@@ -100,11 +100,11 @@ extern "C" char sub_141076e20(char* unusedArg /* src: GUESS (high) */, Struct_14
         rec->unk08 = 0x30;
         RagdollConstraintMotorRecord* record = hkpPositionConstraintMotor_ctor(rec);  // src: GUESS (low) initialised record
         // float tuning constants stored into the record
-        record->unk20 = 0x3F4CCCCD;
-        record->unk1C = 0x447A0000;
-        record->unk28 = 0x40000000;
-        record->unk2C = 0x3F800000;
-        record->unk24 = 0x3DCCCCCD;
+        record->tau = 0x3F4CCCCD;
+        record->maxForce = 0x447A0000;
+        record->proportionalRecoveryVelocity = 0x40000000;
+        record->constantRecoveryVelocity = 0x3F800000;
+        record->damping = 0x3DCCCCCD;
         int kindAfterInit = (*(int (**)(char*))(*(char**)obj + 0x58))(obj);  // src: GUESS (medium) re-query kind
         if (kindAfterInit == 2) {
             hkpLimitedHingeConstraintData_setMotor(obj, (char*)record);

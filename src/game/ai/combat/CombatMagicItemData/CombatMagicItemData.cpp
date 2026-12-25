@@ -269,7 +269,7 @@ CombatMagicItemData* CombatMagicItemData::Construct(MagicItem* apMagic /* name s
     *(uint32_t*)&this->totalScore = 0;
     // vfuncs at slots 0x55 and 0x57, beyond MagicItem_vtbl's declared range
     this->concentration = (unsigned)this->magic->GetCastingType() == 2;
-    this->unk4C = (unsigned)this->magic->GetDelivery() == 0;
+    this->isSelfDelivery = (unsigned)this->magic->GetDelivery() == 0;
     return this;
 }
 
@@ -282,7 +282,7 @@ long long CombatMagicItemData::operator()(Effect* apEffect /* name src: FO4_PDB 
     unsigned itemIdx = (cfg->data).archetype;  // src: GUESS (medium)
     bool hasSecond = ((g_EffectSetting_InitItemImpl_data[6 * itemIdx] >> 1) & 1) != 0;  // src: GUESS (medium)
     unsigned slotIdx = hasSecond ? (cfg->data).primaryAV : 0xFFFFFFFFu;  // src: GUESS (low)
-    unsigned char flags = *(unsigned char*)&this->unk4C;  // src: GUESS (low)
+    unsigned char flags = *(unsigned char*)&this->isSelfDelivery;  // src: GUESS (low)
     unsigned char subKey = EffectItem_IsHostile((char*)ctx);  // src: GUESS (low)
     unsigned long long key1 = (unsigned long long)flags  // src: GUESS (low)
                               | (unsigned long long)(unsigned)((((itemIdx << 8) | (unsigned char)slotIdx)) << 8) | (2ULL * subKey);
@@ -293,7 +293,7 @@ long long CombatMagicItemData::operator()(Effect* apEffect /* name src: FO4_PDB 
     unsigned slot2 = ((unsigned*)cfg)[0x38];  // src: GUESS (low)
     if (slot2 == 0xFFFFFFFFu) return 1;
     unsigned itemIdx2 = (cfg->data).archetype;  // src: GUESS (low)
-    unsigned char flags2 = *(unsigned char*)&this->unk4C;  // src: GUESS (low)
+    unsigned char flags2 = *(unsigned char*)&this->isSelfDelivery;  // src: GUESS (low)
     unsigned char subKey2 = EffectItem_IsHostile((char*)ctx);  // src: GUESS (low)
     unsigned long long key2 = (unsigned long long)flags2  // src: GUESS (low)
                               | (unsigned long long)(unsigned)((((itemIdx2 << 8) | (unsigned char)slot2)) << 8) | (2ULL * subKey2);

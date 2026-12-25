@@ -143,7 +143,7 @@ L6:
                 buf->cursor = dst;
                 if ((unsigned int)len2) {
                     u64 len3 = (unsigned int)len2;  // src: GUESS (low)
-                    crt_memcpy_s_0c240(dst, (size_t)buf->unk00 + (size_t)buf->buffer - (size_t)dst, str, (unsigned int)len2);
+                    crt_memcpy_s_0c240(dst, (size_t)buf->bufferSize + (size_t)buf->buffer - (size_t)dst, str, (unsigned int)len2);
                     *(unsigned long long*)&buf->cursor += len3;
                 }
             }
@@ -155,7 +155,7 @@ L6:
         SaveBufferedWriter* link = (SaveBufferedWriter*)&nextArr->unk100;  // src: GUESS (low)
         ok = (err == 0);
         if ((char*)++cur >= (char*)&nextArr->unk100) {
-            nextArr = (Struct_1414ab360_nextArr*)link->unk00;
+            nextArr = (Struct_1414ab360_nextArr*)link->bufferSize;
             if (nextArr)
                 cur = (char**)nextArr;
         }

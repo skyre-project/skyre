@@ -92,16 +92,16 @@ struct StatsMenu : public IMenu {
     float unk248;                             // 248
     float unk24C;                             // 24C
     float cameraStartPosX;                    // 250  // src: GUESS (confidence: high) (camera world x saved in StartCameraAnimating, lerp start in InterpolateCamera)
-    float unk254;                             // 254
+    float cameraStartPosY;                    // 254  // src: GUESS (confidence: high) (camera world y saved at start, lerp start for the camera y)
     float cameraStartPosZ;                    // 258  // src: GUESS (confidence: high) (camera world z saved in StartCameraAnimating, lerp start in InterpolateCamera)
-    float unk25C;                             // 25C
+    float cameraEndRotation;                  // 25C  // src: GUESS (confidence: high) (quaternion built from the target matrix, used as the slerp end)
     float unk260;                             // 260
     float unk264;                             // 264
     float unk268;                             // 268
     float cameraEndPosX;                      // 26C  // src: GUESS (confidence: high) (x of the target position in StartCameraAnimating, lerp end for the camera x)
     float cameraEndPosY;                      // 270  // src: GUESS (confidence: high) (y of the target position in StartCameraAnimating, lerp end for the camera y)
     float cameraEndPosZ;                      // 274  // src: GUESS (confidence: high) (z of the target position in StartCameraAnimating, lerp end for the camera z)
-    uint32_t unk278;                          // 278  std::uint32_t
+    uint32_t cameraAnimStartTime;             // 278  std::uint32_t  // src: GUESS (confidence: high) (set to the app timer at start; plus duration it ends the animation)
     float cameraAnimDuration;                 // 27C  // src: GUESS (confidence: high) (duration argument of StartCameraAnimating, added to the start time)
     float horizontalAcceleration;             // 280
     uint32_t unk284;                          // 284  std::uint32_t
@@ -214,16 +214,16 @@ static_assert(offsetof(StatsMenu, unk244) == 0x244, "StatsMenu layout");
 static_assert(offsetof(StatsMenu, unk248) == 0x248, "StatsMenu layout");
 static_assert(offsetof(StatsMenu, unk24C) == 0x24C, "StatsMenu layout");
 static_assert(offsetof(StatsMenu, cameraStartPosX) == 0x250, "StatsMenu layout");
-static_assert(offsetof(StatsMenu, unk254) == 0x254, "StatsMenu layout");
+static_assert(offsetof(StatsMenu, cameraStartPosY) == 0x254, "StatsMenu layout");
 static_assert(offsetof(StatsMenu, cameraStartPosZ) == 0x258, "StatsMenu layout");
-static_assert(offsetof(StatsMenu, unk25C) == 0x25C, "StatsMenu layout");
+static_assert(offsetof(StatsMenu, cameraEndRotation) == 0x25C, "StatsMenu layout");
 static_assert(offsetof(StatsMenu, unk260) == 0x260, "StatsMenu layout");
 static_assert(offsetof(StatsMenu, unk264) == 0x264, "StatsMenu layout");
 static_assert(offsetof(StatsMenu, unk268) == 0x268, "StatsMenu layout");
 static_assert(offsetof(StatsMenu, cameraEndPosX) == 0x26C, "StatsMenu layout");
 static_assert(offsetof(StatsMenu, cameraEndPosY) == 0x270, "StatsMenu layout");
 static_assert(offsetof(StatsMenu, cameraEndPosZ) == 0x274, "StatsMenu layout");
-static_assert(offsetof(StatsMenu, unk278) == 0x278, "StatsMenu layout");
+static_assert(offsetof(StatsMenu, cameraAnimStartTime) == 0x278, "StatsMenu layout");
 static_assert(offsetof(StatsMenu, cameraAnimDuration) == 0x27C, "StatsMenu layout");
 static_assert(offsetof(StatsMenu, horizontalAcceleration) == 0x280, "StatsMenu layout");
 static_assert(offsetof(StatsMenu, unk284) == 0x284, "StatsMenu layout");

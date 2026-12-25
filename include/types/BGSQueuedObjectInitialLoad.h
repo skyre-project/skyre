@@ -38,7 +38,7 @@ struct BGSQueuedObjectInitialLoad : public BGSQueuedTerrainUpdate {
 
     // flat union member was: const BGSQueuedObjectInitialLoad_vtbl* vtbl;  // classhdr: vtable access
 
-    BGSQueuedObjectLoadEntry* unk08;          // 08  (retail code: BGSQueuedObjectLoadEntry)
+    BGSQueuedObjectLoadEntry* loadEntry;      // 08  (retail code: BGSQueuedObjectLoadEntry)  // src: GUESS (confidence: medium) (load entry whose state and entries Perform and CheckValid use)
     unsigned char _pad_10[0x8];
     Struct_14051b430* newBlock;               // 18  (retail code: Struct_14051b430)  // src: FO4_PDB +0x18 (old: unk18)
 
@@ -50,5 +50,5 @@ struct BGSQueuedObjectInitialLoad : public BGSQueuedTerrainUpdate {
 };
 
 static_assert(sizeof(BGSQueuedObjectInitialLoad) == 0x20, "BGSQueuedObjectInitialLoad layout");
-static_assert(offsetof(BGSQueuedObjectInitialLoad, unk08) == 0x08, "BGSQueuedObjectInitialLoad layout");
+static_assert(offsetof(BGSQueuedObjectInitialLoad, loadEntry) == 0x08, "BGSQueuedObjectInitialLoad layout");
 static_assert(offsetof(BGSQueuedObjectInitialLoad, newBlock) == 0x18, "BGSQueuedObjectInitialLoad layout");

@@ -429,7 +429,7 @@ void CombatBehaviorFallback::Update() {
     CombatBehaviorFallback* self /* src: GUESS (medium) */ = this;
     RefObj* target = (RefObj*)self->path;  // src: GUESS (medium) stored ref at offset 0
     if (!target) {
-        if (AITimer_fTimer - self->unk10 <= self->unk14) {
+        if (AITimer_fTimer - self->waitStartTime <= self->unk14) {
             return;
         }
         CombatBehaviorThread_Ascend(get_tls_6a0());
@@ -480,12 +480,12 @@ void CombatBehaviorFallback::Update() {
         guard.ptr = ptr;
 
         float res = CombatAIFormulas_CalcFallbackWaitTime((Actor*)ptr);  // src: GUESS (low)
-        self->unk10 = AITimer_fTimer;
+        self->waitStartTime = AITimer_fTimer;
         self->unk14 = res;
         return;
     }
 
-    if (AITimer_fTimer - self->unk08 <= self->unk0C) {
+    if (AITimer_fTimer - self->lastUpdateTime <= self->unk0C) {
         return;
     }
 
@@ -550,13 +550,13 @@ void CombatBehaviorFallback::Update() {
                 !CombatUtilities_CheckMovementAngle(&ptr1->data.location.x, buf.data, &ptr2->data.location.x, fCombatFallbackMaxAngle * kFloat_0p01745329)) {
                 release_ref_obj((RefObj**)self);
                 float val = fCombatFallbackWaitTimeMin;  // src: GUESS (low)
-                self->unk10 = AITimer_fTimer;
+                self->waitStartTime = AITimer_fTimer;
                 self->unk14 = val;
             }
         }
     }
 
-    self->unk08 = AITimer_fTimer;
+    self->lastUpdateTime = AITimer_fTimer;
     *(uint32_t*)&self->unk0C = 0x3DCCCCCDu;
 }
 
@@ -566,8 +566,8 @@ __int64 CombatBehaviorFallback::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS
     SKD_FN(1408842c0);
     CombatBehaviorFallback* obj /* src: GUESS (low) */ = this;
     CombatBehaviorFallback* self = obj;
-    AITimer_LoadGame(&self->unk08, stream);
-    AITimer_LoadGame(&self->unk10, stream);
+    AITimer_LoadGame(&self->lastUpdateTime, stream);
+    AITimer_LoadGame(&self->waitStartTime, stream);
     CombatProjectileAimController* newPtr = sub_140855090(stream);  // src: GUESS (medium) [retyped newPtr -> CombatProjectileAimController: GUESS (confidence: medium), read off the code]
     volatile long* oldObj = (volatile long*)self->path;  // src: GUESS (medium)
     if ((long long)self->path != (__int64)newPtr) {

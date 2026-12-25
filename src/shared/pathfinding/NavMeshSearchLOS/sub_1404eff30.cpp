@@ -37,7 +37,7 @@ extern "C" char sub_1404eff30(NavMeshSearchContext* self /* src: GUESS (medium) 
     BSWin32TaskletManager* tlsObj = BSTaskletManager_QInstance();  // src: GUESS (low)
     DWORD tid = GetCurrentThreadId();  // src: GUESS (high)
     char threadOk = tlsObj->IsTaskletThread(tid);  // src: GUESS (low)
-    self->unk158 = threadOk;
+    self->isTaskletThread = threadOk;
     unsigned i = 0;  // src: GUESS (medium)
     char* slot = (char*)((Struct_1404eff30_self*)self)->unk78;  // src: GUESS (medium)
     NavMeshSearchNode* node = 0;  // src: GUESS (medium)
@@ -59,7 +59,7 @@ extern "C" char sub_1404eff30(NavMeshSearchContext* self /* src: GUESS (medium) 
         }
         *(char**)slot = newHead;
         node->navVertex = 0;
-        node->unk58 = 0;
+        node->bucketNext = 0;
     }
 LABEL_9:
     self->frontierNode = node;
@@ -69,7 +69,7 @@ LABEL_9:
     do {
         // poll CombatNavmeshSearchT::AdvanceSearch (sub_1404ea080)
         done = CombatNavmeshSearchT_AdvanceSearch(self);
-        if (self->unk158) {
+        if (self->isTaskletThread) {
             if (++spin == 0x32) {
                 spin = 0;
                 Sleep(1);

@@ -53,7 +53,7 @@ TESModelLODList* TESModelLODList::Construct() {
     SKD_FN(1401ec530);
     try {
         (*(void**)this) = TESModelLODList_vftable;  // vtable pointer store at offset 0x0
-        Struct_1401ec530_member8* member8 = (Struct_1401ec530_member8*)&this->unk08;  // src: GUESS (medium) sub-object at +0x8, constructed first
+        Struct_1401ec530_member8* member8 = (Struct_1401ec530_member8*)&this->lodModels;  // src: GUESS (medium) sub-object at +0x8, constructed first
         BSTArrayHeapAllocator_ctor((char*)member8);
         BSTArrayBase_ctor((char*)&member8->unk10);
     } catch (...) {
@@ -68,12 +68,12 @@ void** TESModelLODList::Destruct() {
     try {
         *(void**)this = TESModelLODList_vftable;
         this->Clear();
-        if (*(void**)&this->unk08) {
-            BSTArrayHeapAllocator_Deallocate((void**)&this->unk08);
-            this->unk08.size = 0;
+        if (*(void**)&this->lodModels) {
+            BSTArrayHeapAllocator_Deallocate((void**)&this->lodModels);
+            this->lodModels.size = 0;
         }
-        BSTArrayBase_dtor_e0ca0(&this->unk08.size);
-        BSTArrayHeapAllocator_dtor(&this->unk08);
+        BSTArrayBase_dtor_e0ca0(&this->lodModels.size);
+        BSTArrayHeapAllocator_dtor(&this->lodModels);
         *(void**)this = BaseFormComponent_vftable;
         return (void**)BaseFormComponent_vftable;
     } catch (...) {
@@ -91,27 +91,27 @@ long long TESModelLODList::CopyFrom(void* input /* src: GUESS (low) */) {
     if (!srcList)
         return 0;
     long long lastResult = this->Clear();  // src: GUESS (medium)
-    unsigned count = srcList->unk08.size;  // src: GUESS (medium)
+    unsigned count = srcList->lodModels.size;  // src: GUESS (medium)
     bool ok = false;  // src: GUESS (medium)
     if (count == 0) {
         ok = true;
     } else {
-        unsigned oldCount = this->unk08.size;  // src: GUESS (medium)
+        unsigned oldCount = this->lodModels.size;  // src: GUESS (medium)
         if (count == oldCount) {
             ok = true;
         } else {
-            unsigned cap = this->unk08.capacity;  // src: GUESS (medium)
+            unsigned cap = this->lodModels.capacity;  // src: GUESS (medium)
             if (count <= cap) {
                 ok = true;
             } else if (cap) {
-                ok = BSTArrayHeapAllocator_Reallocate((void**)&this->unk08, count, oldCount, 0, 0, 8);
+                ok = BSTArrayHeapAllocator_Reallocate((void**)&this->lodModels, count, oldCount, 0, 0, 8);
             } else {
-                ok = BSTArrayHeapAllocator_Allocate((void**)&this->unk08, count, 8);
+                ok = BSTArrayHeapAllocator_Allocate((void**)&this->lodModels, count, 8);
             }
         }
     }
     if (ok)
-        this->unk08.size = count;
+        this->lodModels.size = count;
     if (count) {
         long long byteOff = 0;  // src: GUESS (medium)
         do {
@@ -119,9 +119,9 @@ long long TESModelLODList::CopyFrom(void* input /* src: GUESS (low) */) {
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             TESModelTextureSwap* newAlloc = (TESModelTextureSwap*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, 0);  // src: GUESS (medium)
             TESModelTextureSwap* newObj = newAlloc ? ((BGSModelMaterialSwap*)newAlloc)->Construct() : 0;  // src: GUESS (medium)
-            *(void**)(byteOff + (char*)(*(void**)&this->unk08)) = newObj;
-            void* obj = *(void**)(byteOff + (char*)(*(void**)&this->unk08));  // src: GUESS (medium)
-            void* srcItem = *(void**)(byteOff + (char*)srcList->unk08.data);  // src: GUESS (medium)
+            *(void**)(byteOff + (char*)(*(void**)&this->lodModels)) = newObj;
+            void* obj = *(void**)(byteOff + (char*)(*(void**)&this->lodModels));  // src: GUESS (medium)
+            void* srcItem = *(void**)(byteOff + (char*)srcList->lodModels.data);  // src: GUESS (medium)
             lastResult = (*(long long (**)(void*, void*))(*(char**)obj + 0x18))(obj, srcItem);
             byteOff += 8;
             --count;
@@ -137,12 +137,12 @@ TESModelLODList* TESModelLODList::DeletingDtor(char flags /* src: GUESS (medium)
     // reset vptr to the base-class vtable before cleaning up bases
     (*(void**)this) = TESModelLODList_vftable;
     this->Clear();
-    if (*(void**)&this->unk08) {
-        BSTArrayHeapAllocator_Deallocate((void**)&this->unk08);
-        this->unk08.size = 0;
+    if (*(void**)&this->lodModels) {
+        BSTArrayHeapAllocator_Deallocate((void**)&this->lodModels);
+        this->lodModels.size = 0;
     }
-    BSTArrayBase_dtor_e0ca0(&this->unk08.size);
-    BSTArrayHeapAllocator_dtor(&this->unk08);
+    BSTArrayBase_dtor_e0ca0(&this->lodModels.size);
+    BSTArrayHeapAllocator_dtor(&this->lodModels);
     // final vptr for the dtor's own class
     (*(void**)this) = BaseFormComponent_vftable;
     // bit 0 of flags requests freeing the object (size 0x20)

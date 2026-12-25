@@ -113,9 +113,9 @@ struct BSPSysArrayEmitter : public NiPSysVolumeEmitter {
     uint32_t type;                            // 78  std::uint32_t  // src: FO4_PDB +0x78 (old: unk78)
     unsigned char _pad_7C[0x4];
     void* avObjects;                          // 80  // src: GUESS (confidence: high) +0x80 (old: unk80)
-    void* unk88;                              // 88
+    void* avObjectData;                       // 88  // src: GUESS (confidence: high) (Element storage of the avObjects array, read per entry when cloning and freed on delete)
     uint16_t unk90;                           // 90  std::uint16_t
-    uint16_t unk92;                           // 92  std::uint16_t
+    uint16_t avObjectCount;                   // 92  std::uint16_t  // src: GUESS (confidence: high) (Number of avObjects entries: loop bound in clone and copy, next index in Add)
     uint16_t unk94;                           // 94  std::uint16_t  // src: SHAPE (gap member: 3 accesses in 1 functions, width from our code; no class evidence)
     uint16_t unk96;                           // 96  std::uint16_t
 
@@ -159,8 +159,8 @@ static_assert(offsetof(BSPSysArrayEmitter, scale) == 0x6C, "BSPSysArrayEmitter l
 static_assert(offsetof(BSPSysArrayEmitter, emitterObj) == 0x70, "BSPSysArrayEmitter layout");
 static_assert(offsetof(BSPSysArrayEmitter, type) == 0x78, "BSPSysArrayEmitter layout");
 static_assert(offsetof(BSPSysArrayEmitter, avObjects) == 0x80, "BSPSysArrayEmitter layout");
-static_assert(offsetof(BSPSysArrayEmitter, unk88) == 0x88, "BSPSysArrayEmitter layout");
+static_assert(offsetof(BSPSysArrayEmitter, avObjectData) == 0x88, "BSPSysArrayEmitter layout");
 static_assert(offsetof(BSPSysArrayEmitter, unk90) == 0x90, "BSPSysArrayEmitter layout");
-static_assert(offsetof(BSPSysArrayEmitter, unk92) == 0x92, "BSPSysArrayEmitter layout");
+static_assert(offsetof(BSPSysArrayEmitter, avObjectCount) == 0x92, "BSPSysArrayEmitter layout");
 static_assert(offsetof(BSPSysArrayEmitter, unk94) == 0x94, "BSPSysArrayEmitter layout");
 static_assert(offsetof(BSPSysArrayEmitter, unk96) == 0x96, "BSPSysArrayEmitter layout");

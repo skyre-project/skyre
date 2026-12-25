@@ -39,9 +39,9 @@ struct BGSQueuedObjectDowngrade : public BGSQueuedTerrainUpdate {
 
     // flat union member was: const BGSQueuedObjectDowngrade_vtbl* vtbl;    // classhdr: vtable access
 
-    Struct_14051b280* unk08;                  // 08  (retail code: Struct_14051b280)
+    Struct_14051b280* terrainNode;            // 08  (retail code: Struct_14051b280)  // src: GUESS (confidence: high) (ctor stores its BGSTerrainNode argument; Perform updates that node)
     int32_t unk10;                            // 10  std::int32_t
-    uint8_t unk14;                            // 14  std::uint8_t
+    uint8_t isCancelled;                      // 14  std::uint8_t  // src: GUESS (confidence: high) (false in ctor, set to 1 by Cancel)
     unsigned char _pad_15[0x3];
     Struct_14051b2f0* newBlock;               // 18  (retail code: Struct_14051b2f0)  // src: FO4_PDB +0x18 (old: unk18)
 
@@ -54,7 +54,7 @@ struct BGSQueuedObjectDowngrade : public BGSQueuedTerrainUpdate {
 };
 
 static_assert(sizeof(BGSQueuedObjectDowngrade) == 0x20, "BGSQueuedObjectDowngrade layout");
-static_assert(offsetof(BGSQueuedObjectDowngrade, unk08) == 0x08, "BGSQueuedObjectDowngrade layout");
+static_assert(offsetof(BGSQueuedObjectDowngrade, terrainNode) == 0x08, "BGSQueuedObjectDowngrade layout");
 static_assert(offsetof(BGSQueuedObjectDowngrade, unk10) == 0x10, "BGSQueuedObjectDowngrade layout");
-static_assert(offsetof(BGSQueuedObjectDowngrade, unk14) == 0x14, "BGSQueuedObjectDowngrade layout");
+static_assert(offsetof(BGSQueuedObjectDowngrade, isCancelled) == 0x14, "BGSQueuedObjectDowngrade layout");
 static_assert(offsetof(BGSQueuedObjectDowngrade, newBlock) == 0x18, "BGSQueuedObjectDowngrade layout");

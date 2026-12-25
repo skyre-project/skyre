@@ -69,7 +69,7 @@ BGSPackageDataTopic* BGSPackageDataTopic::Copy(BGSPackageDataTopic* apSource /* 
     // RTDynamicCast to the BGSPackageDataTopic type descriptor; NULL if the type does not match
     BGSPackageDataTopic* castResult = (BGSPackageDataTopic*)RTDynamicCast_a97da(apSource, 0, desc_1420ee670, desc_1420eebd8, 0);  // src: GUESS (medium)
     if (castResult)
-        return (BGSPackageDataTopic*)(sub_1403ae7d0(&this->unk10[0], &castResult->unk10[0]));
+        return (BGSPackageDataTopic*)(sub_1403ae7d0(&this->topicOrSubtype[0], &castResult->topicOrSubtype[0]));
     return castResult;
 }
 
@@ -78,12 +78,12 @@ BGSPackageDataTopic* BGSPackageDataTopic::Copy(BGSPackageDataTopic* apSource /* 
 char BGSPackageDataTopic::Compare(BGSPackageDataTopic* apCompare /* name src: FO4_PDB */) {
     SKD_FN(140454450);
     Struct_140454450_topicData* topicData = (Struct_140454450_topicData*)RTDynamicCast_a97da(apCompare, 0, IPackageData_TypeDescriptor, TypeDescriptor_BGSNamedPackageData_IPackageData, 0);  // src: GUESS (medium)
-    if (!topicData || ((*(uint64_t*)&this->unk08 ^ topicData->unk08) & ~3ull) != 0)
+    if (!topicData || ((*(uint64_t*)&this->dataName ^ topicData->unk08) & ~3ull) != 0)
         return 1;
     // second RTTI lookup selects the delegate target when the first match succeeds
     BGSPackageDataTopic* otherData = (BGSPackageDataTopic*)RTDynamicCast_a97da(apCompare, 0, IPackageData_TypeDescriptor, BGSPackageDataTopic_TypeDescriptor, 0);  // src: GUESS (medium)
     if (otherData)
-        return BGSTopicOrSubtype_differs(&this->unk10[0], &otherData->unk10[0]);
+        return BGSTopicOrSubtype_differs(&this->topicOrSubtype[0], &otherData->topicOrSubtype[0]);
     return 1;
 }
 
@@ -93,9 +93,9 @@ char BGSPackageDataTopic::Compare(BGSPackageDataTopic* apCompare /* name src: FO
 // virtual: its callers may test eax). The value in al is unchanged.
 unsigned int BGSPackageDataTopic::Validate() {
     SKD_FN(140454500);
-    int kind = *(int*)&this->unk10;  // src: GUESS (medium)
-    if (kind == 0) return (unsigned int)(unsigned char)(*(long long*)&this->unk10[8] != 0);
-    if (kind != 1 || *(int*)&this->unk10[8] >= 0x67) return 0;
+    int kind = *(int*)&this->topicOrSubtype;  // src: GUESS (medium)
+    if (kind == 0) return (unsigned int)(unsigned char)(*(long long*)&this->topicOrSubtype[8] != 0);
+    if (kind != 1 || *(int*)&this->topicOrSubtype[8] >= 0x67) return 0;
     return 1;
 }
 
@@ -103,16 +103,16 @@ unsigned int BGSPackageDataTopic::Validate() {
 // sub_140454550: parses a record's BNAM/PNAM/ITPC/PDTO sub-records into the object at a1.
 void BGSPackageDataTopic::LoadPackage(TESFile* file /* src: GUESS (medium) */) {
     SKD_FN(140454550);
-    // BNAM: name string, stored in the bits above the low two flag bits of unk08
+    // BNAM: name string, stored in the bits above the low two flag bits of dataName
     if (file->GetCurrentSubRecordType() == 0x4D414E42) {
         char buf[280];  // src: GUESS (medium)
         file->ReadData(buf, 0x104);
         file->NextChunk();
-        uint64_t value = *(uint64_t*)&this->unk08 & 0xFFFFFFFFFFFFFFFCULL;  // src: GUESS (low)
+        uint64_t value = *(uint64_t*)&this->dataName & 0xFFFFFFFFFFFFFFFCULL;  // src: GUESS (low)
         BSFixedString_write(&value, buf);
-        *(uint64_t*)&this->unk08 = value | (*(unsigned*)&this->unk08.data & 3);
+        *(uint64_t*)&this->dataName = value | (*(unsigned*)&this->dataName.data & 3);
     }
-    // PNAM: single flag in bit 0 of unk08
+    // PNAM: single flag in bit 0 of dataName
     if (file->GetCurrentSubRecordType() == 0x4D414E50) {
         unsigned flag = 0;  // src: GUESS (medium)
         file->ReadData(&flag, 4);
@@ -120,13 +120,13 @@ void BGSPackageDataTopic::LoadPackage(TESFile* file /* src: GUESS (medium) */) {
         if (*((char*)&file->isBigEndian))
             flag = _byteswap_ulong(flag);
         file->NextChunk();
-        uint64_t bits = *(uint64_t*)&this->unk08;  // src: GUESS (low)
+        uint64_t bits = *(uint64_t*)&this->dataName;  // src: GUESS (low)
         uint64_t newBits;  // src: GUESS (low)
         if (flag)
             newBits = bits | 1;
         else
             newBits = bits & 0xFFFFFFFFFFFFFFFEULL;
-        *(uint64_t*)&this->unk08 = newBits;
+        *(uint64_t*)&this->dataName = newBits;
     }
     int subType = file->GetCurrentSubRecordType();  // src: GUESS (medium)
     // ITPC: pointer-sized payload passed to sub_1403ae600; PDTO: handled by sub_1403ae730
@@ -136,9 +136,9 @@ void BGSPackageDataTopic::LoadPackage(TESFile* file /* src: GUESS (medium) */) {
         if (*((char*)&file->isBigEndian))
             dataPtr = _byteswap_ulong(dataPtr);
         file->NextChunk();
-        BGSTopicSubtypeUnion_SetTopic((char*)&this->unk10[0], (char*)(uintptr_t)dataPtr);
+        BGSTopicSubtypeUnion_SetTopic((char*)&this->topicOrSubtype[0], (char*)(uintptr_t)dataPtr);
     } else if (subType == 0x4F544450) {
-        BGSTopicSubtypeUnion_Load((char*)&this->unk10[0], file);
+        BGSTopicSubtypeUnion_Load((char*)&this->topicOrSubtype[0], file);
         file->NextChunk();
     }
 }
@@ -147,10 +147,10 @@ void BGSPackageDataTopic::LoadPackage(TESFile* file /* src: GUESS (medium) */) {
 // sub_140454920: BGSNamedPackageData-style dtor (member dtor, base dtor, optional free of 0x20-byte object)
 BGSPackageDataTopic* BGSPackageDataTopic::DeletingDtor(char freeFlag /* src: GUESS (medium) */) {
     SKD_FN(140454920);
-    BGSTopicSubtypeUnion_dtor((char*)&this->unk10[0]);  // src: GUESS (low)
-    *(unsigned long long*)&this->unk08.data &= 0xFFFFFFFFFFFFFFFCull;
+    BGSTopicSubtypeUnion_dtor((char*)&this->topicOrSubtype[0]);  // src: GUESS (low)
+    *(unsigned long long*)&this->dataName.data &= 0xFFFFFFFFFFFFFFFCull;
     *((void**)this) = BGSNamedPackageData_IPackageData_vftable;
-    BSFixedString_Release((clib::BSFixedString*)&this->unk08);
+    BSFixedString_Release((clib::BSFixedString*)&this->dataName);
     *((void**)this) = IPackageData_vftable;
     if ((freeFlag & 1) != 0)
         ((void (*)(void*, int))operator_delete_sized)(this, 0x20);

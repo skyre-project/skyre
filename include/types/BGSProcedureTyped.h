@@ -101,6 +101,6 @@ struct BGSProcedureTyped : public BGSProcedureBase {
 
 static_assert(sizeof(BGSProcedureTyped) == 0x38, "BGSProcedureTyped layout");
 static_assert(offsetof(BGSProcedureTyped, parameters) == 0x08, "BGSProcedureTyped layout");
-static_assert(offsetof(BGSProcedureTyped, unk20) == 0x20, "BGSProcedureTyped layout");
+static_assert(offsetof(BGSProcedureTyped, parametersArePointers) == 0x20, "BGSProcedureTyped layout");
 static_assert(offsetof(BGSProcedureTyped, flags) == 0x28, "BGSProcedureTyped layout");
 static_assert(offsetof(BGSProcedureTyped, flagOverrides) == 0x30, "BGSProcedureTyped layout");

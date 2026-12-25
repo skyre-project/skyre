@@ -351,7 +351,7 @@ void CombatBehaviorPerchAttack::Update() {
 void CombatBehaviorPerchAttack::SaveGame(BGSSaveGameBuffer* stream /* src: GUESS (medium) */) {
     SKD_FN(1408ac530);
     CombatBehaviorPerchAttack* self /* src: GUESS (medium) */ = this;
-    CombatObject_Save(stream, self->unk00);
+    CombatObject_Save(stream, self->perchPath);
     CombatObject_Save(stream, self->unk08);
     AITimer_SaveGame(&self->waitTimer, stream);
     return AITimer_SaveGame(&self->checkTargetTimer, stream);
@@ -362,11 +362,11 @@ void CombatBehaviorPerchAttack::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS
     SKD_FN(1408ac580);
     CombatBehaviorPerchAttack* self /* src: GUESS (medium) */ = this;
     CombatProjectileAimController* newRef0 = sub_140855090(stream);  // src: GUESS (medium) new object for slot +0
-    NiRefObject* oldRef0 = (NiRefObject*)self->unk00;  // src: GUESS (medium) previous object in slot +0
-    if (self->unk00 != (void*)newRef0) {
+    NiRefObject* oldRef0 = (NiRefObject*)self->perchPath;  // src: GUESS (medium) previous object in slot +0
+    if (self->perchPath != (void*)newRef0) {
         if (newRef0)
             _InterlockedIncrement((volatile long*)(&newRef0->_refCount));
-        self->unk00 = newRef0;
+        self->perchPath = newRef0;
         // Release the old object's reference; destroy it when the count hits zero.
         if (oldRef0 && _InterlockedExchangeAdd((volatile long*)&oldRef0->_refCount, -1) == 1)
             oldRef0->DeleteThis();

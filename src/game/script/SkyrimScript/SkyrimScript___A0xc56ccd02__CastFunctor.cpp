@@ -121,7 +121,7 @@ unsigned long long* SkyrimScript___A0xc56ccd02__CastFunctor::Execute(unsigned lo
     SKD_FN(140a329d0);
     if (this->spell) {
         RefGuard gSource;
-        BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)&this->unk18[0], &gSource.p);
+        BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)&this->sourceHandle[0], &gSource.p);
         RefGuard gTarget;
         BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)&this->unk1C[0], &gTarget.p);
         RefGuard gBlame;
@@ -203,7 +203,7 @@ unsigned int SkyrimScript___A0xc56ccd02__CastFunctor::IsValidFor(SaveStorageWrap
     TESForm* child = (TESForm*)this->spell;  // src: GUESS (medium)
     if (child)
         level = child->formID;
-    bool passedChecks = firstOk && sub_1409cf9b0(target, level) && sub_1409d1ad0(target, (int*)&this->unk18[0]) && sub_1409d1ad0(target, (int*)&this->unk1C[0]);  // src: GUESS (medium)
+    bool passedChecks = firstOk && sub_1409cf9b0(target, level) && sub_1409d1ad0(target, (int*)&this->sourceHandle[0]) && sub_1409d1ad0(target, (int*)&this->unk1C[0]);  // src: GUESS (medium)
     Struct_140a32c80_refPtr* refPtr = 0;  // src: GUESS (medium)
     BSPointerHandleManagerInterface_GetSmartPointer_676c0(&this->refHandle, (char**)&refPtr);
     hold.p = (char*)refPtr;
@@ -236,7 +236,7 @@ unsigned int SkyrimScript___A0xc56ccd02__CastFunctor::Load(void** stream /* src:
             goto L14;
         this->spell = linkedForm;
     }
-    if (!SkyrimScript_LoadObjectReferenceHandle(stream, (unsigned*)&this->unk18[0]) || !SkyrimScript_LoadObjectReferenceHandle(stream, (unsigned*)&this->unk1C[0]))
+    if (!SkyrimScript_LoadObjectReferenceHandle(stream, (unsigned*)&this->sourceHandle[0]) || !SkyrimScript_LoadObjectReferenceHandle(stream, (unsigned*)&this->unk1C[0]))
         goto L14;
     formId = 0;
     if (SkyrimScript_ReadFormIDFromSave(stream, &formId)) {

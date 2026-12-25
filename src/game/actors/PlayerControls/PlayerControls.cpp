@@ -550,7 +550,7 @@ PlayerControls* PlayerControls::Ctor() {
     new (&o->m1) ArrMember();
     new (&o->m2) ArrMember();
     new (&o->m3) ArrMember();
-    this->unk0A0[0] = 0;
+    this->isHandlerListLocked[0] = 0;
     new (&o->m4) ArrMember();
 
     *(long long*)&this->actorArrayLock.owningThread = 0;
@@ -569,7 +569,7 @@ PlayerControls* PlayerControls::Ctor() {
     this->sneakHandler = nullptr;
     this->togglePOVHandler = nullptr;
     *(char*)&this->notifyingHandlers = 0;
-    this->unk1DC = 0;
+    this->gamepadLookMaxedTime = 0;
 
     BSTEventSource_RegisterSink_44f40(g_Main_ctor_ptr, this);
     sub_1403ccde0(UI_pInstance + 8, &static_cast<BSTEventSinkT<MenuOpenCloseEvent>&>(*this));
@@ -633,16 +633,16 @@ __forceinline bool IsInputIgnored(const PlayerControls* self) {
 }
 
 __forceinline void AddAndRemoveHandlers(PlayerControls* self) {
-    for (unsigned i = 0; i < self->unk088.size; ++i) {
-        const HandlerRequest& request = ((const HandlerRequest*)self->unk088.data)[i];
+    for (unsigned i = 0; i < self->pendingHandlerChanges.size; ++i) {
+        const HandlerRequest& request = ((const HandlerRequest*)self->pendingHandlerChanges.data)[i];
         if (request.isAdded)
             PlayerControls_RegisterHandler(self, request.handler, request.isFirst);
         else
             self->UpdateHandlerList((char*)request.handler);
     }
-    if (self->unk088.data) {
-        BSTArrayHeapAllocator_Deallocate((void**)&self->unk088);
-        self->unk088.size = 0;
+    if (self->pendingHandlerChanges.data) {
+        BSTArrayHeapAllocator_Deallocate((void**)&self->pendingHandlerChanges);
+        self->pendingHandlerChanges.size = 0;
     }
 }
 __forceinline void ProcessEvents(PlayerControls* self, InputEvent* events) {
@@ -656,7 +656,7 @@ __forceinline void ProcessEvents(PlayerControls* self, InputEvent* events) {
 }
 
 __forceinline void MarkHeldButtons(PlayerControls* self) {
-    if (!self->unk0A0[0]) {
+    if (!self->isHandlerListLocked[0]) {
         for (unsigned i = 0; i < self->heldStateHandlers.size; ++i) {
             HeldStateHandler* const handler = ((HeldStateHandler* const*)self->heldStateHandlers.data)[i];
             if (handler->heldStateActive) handler->triggerReleaseEvent = true;
@@ -803,7 +803,7 @@ void* PlayerControls::UpdateHandlerList(char* a2 /* src: GUESS (medium) handler 
     SKD_FN(1407af3e0);
     PlayerControls* const self_ = this;
     void* result = 0;
-    if (!this->unk0A0[0]) {
+    if (!this->isHandlerListLocked[0]) {
         unsigned handlerMatch = 0xFFFFFFFFu;  // src: GUESS (medium) index of a2 in handlers, or -1
         unsigned handlerCount = self_->handlers.size;  // src: GUESS (high) count of handlers
         unsigned heldIdx = 0;  // src: GUESS (medium) scan index for heldStateHandlers
@@ -848,12 +848,12 @@ void* PlayerControls::UpdateHandlerList(char* a2 /* src: GUESS (medium) handler 
         char record[16];  // src: GUESS (medium) 16-byte record: handler pointer plus flag
         *(char**)record = a2;
         record[9] = 0;
-        AllocFunctor allocator((char*)&this->unk088);  // src: GUESS (medium) allocator over the array at +0x88
-        unsigned allocIdx = BSTArrayBase_AddUninitialized(&this->unk088.size, (IAllocatorFunctor*)&allocator,  // src: GUESS (low)
-                                                          self_->unk088.capacity, 0x10);
+        AllocFunctor allocator((char*)&this->pendingHandlerChanges);  // src: GUESS (medium) allocator over the array at +0x88
+        unsigned allocIdx = BSTArrayBase_AddUninitialized(&this->pendingHandlerChanges.size, (IAllocatorFunctor*)&allocator,  // src: GUESS (low)
+                                                          self_->pendingHandlerChanges.capacity, 0x10);
         result = (void*)(uintptr_t)allocIdx;
         if (allocIdx != 0xFFFFFFFFu) {
-            result = ARRAY_ELEMENT(Struct_1407af3e0_unk088_data_el, self_->unk088.data, allocIdx);
+            result = ARRAY_ELEMENT(Struct_1407af3e0_unk088_data_el, self_->pendingHandlerChanges.data, allocIdx);
             _mm_storeu_si128((__m128i*)result, _mm_loadu_si128((__m128i*)record));
         }
     }
@@ -976,7 +976,7 @@ char PlayerControls::ResetCastingState() {
 void PlayerControls::RegisterHandler(PlayerInputHandler* item /* src: GUESS (medium) */, bool addToSecond /* src: GUESS (medium) */) {
     SKD_FN(1407af240);
     if (!item) return;
-    if (!this->unk0A0[0]) {
+    if (!this->isHandlerListLocked[0]) {
         Arr* primary = (Arr*)&this->handlers;  // src: GUESS (medium)
         unsigned foundIdx = 0xFFFFFFFF;  // src: GUESS (medium)
         unsigned i = 0;  // src: GUESS (high)
@@ -1025,7 +1025,7 @@ void PlayerControls::RegisterHandler(PlayerInputHandler* item /* src: GUESS (med
         r.p = item;
         r.b = 1;
         r.a = addToSecond;
-        Arr* recs = (Arr*)&this->unk088;  // src: GUESS (medium)
+        Arr* recs = (Arr*)&this->pendingHandlerChanges;  // src: GUESS (medium)
         Functor f;
         f.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         f.arr = recs;
@@ -1079,7 +1079,7 @@ unsigned PlayerControls::RegisterActor(unsigned* value /* src: GUESS (medium) */
 // sub_1407b02f0: drains and frees the 16-byte entry array at a1 + 0x88
 void PlayerControls::ClearEntryArray() {
     SKD_FN(1407b02f0);
-    EntryArray* arr = (EntryArray*)&this->unk088;  // src: GUESS (medium)
+    EntryArray* arr = (EntryArray*)&this->pendingHandlerChanges;  // src: GUESS (medium)
     Entry* it = arr->size ? arr->data : nullptr;  // src: GUESS (medium)
 
     for (;;) {
@@ -1250,7 +1250,7 @@ float PlayerControls::GetLerpGraphValue(int useAltPairs /* src: GUESS (medium) *
 // (count at +0x80) and for every element whose byte +0x10 is set, set its byte +0x11.
 void PlayerControls::SetupHeldStatesForForceRelease() {
     SKD_FN(1407ae8b0);
-    if (this->unk0A0[0]) {
+    if (this->isHandlerListLocked[0]) {
         this->data.setupHeldStatesForRelease = true;
         return;
     }
@@ -1317,7 +1317,7 @@ bool PlayerControls::ShouldProcessPlayerInput() {
 void PlayerControls::NotifyHandlers(InputEvent* a2) {
     SKD_FN(1407b0130);
     TagScope tag(0x69);
-    this->unk0A0[0] = 1;
+    this->isHandlerListLocked[0] = 1;
 
     HandlerArray* list1 = (HandlerArray*)&this->handlers;  // src: GUESS (confidence: low) (read off the code: member none)
     HandlerArray* list2 = (HandlerArray*)&this->heldStateHandlers;
@@ -1355,7 +1355,7 @@ void PlayerControls::NotifyHandlers(InputEvent* a2) {
         }
     }
 
-    this->unk0A0[0] = 0;
+    this->isHandlerListLocked[0] = 0;
 }
 
 // sub_1407ae170  name: PlayerControls::IsActivateDisabled  // src: GUESS (confidence: medium) (reads activateHandler at +0x1a0, returns true if null or flag byte +0x1b is zero; callers are contro)
@@ -1386,7 +1386,7 @@ float PlayerControls::GetLookHandlerSpeed() {
     SKD_FN(1407ae110);
     LookHandler* p = this->lookHandler;
     if (p)
-        return p->unkA8;
+        return p->smoothedPitchDelta;
     return 0.0f;
 }
 
@@ -1396,7 +1396,7 @@ float PlayerControls::GetLookSensitivity() {
     SKD_FN(1407ae130);
     LookHandler* p = this->lookHandler;
     if (p)
-        return p->unkAC;
+        return p->smoothedHeadingDelta;
     return 0.0f;
 }
 
@@ -1424,14 +1424,14 @@ bool PlayerControls::AddPointPair(int which, float x, float y) {
 long long PlayerControls::RemoveFlaggedEntriesByKey(s64 key) {
     SKD_FN(1407af580);
     PlayerControls* self = this;
-    long long count = self->unk088.size;  // src: GUESS (medium) record count, also the return value
+    long long count = self->pendingHandlerChanges.size;  // src: GUESS (medium) record count, also the return value
     Struct_1407af580_cur* cur = 0;  // src: GUESS (high) cursor into record array
     if ((unsigned int)count)
-        cur = (Struct_1407af580_cur*)self->unk088.data;
+        cur = (Struct_1407af580_cur*)self->pendingHandlerChanges.data;
     while (1) {
         long long end;  // src: GUESS (high) one past last record
         if ((unsigned int)count) {
-            end = (long long)self->unk088.data + 0x10LL * (unsigned int)count;
+            end = (long long)self->pendingHandlerChanges.data + 0x10LL * (unsigned int)count;
         } else {
             end = 0;
             count = 0;
@@ -1439,27 +1439,27 @@ long long PlayerControls::RemoveFlaggedEntriesByKey(s64 key) {
         if ((long long)cur == end)
             break;
         if (*(long long*)cur == key && cur->unk09) {
-            long long base = (long long)self->unk088.data;  // src: GUESS (high) array start
+            long long base = (long long)self->pendingHandlerChanges.data;  // src: GUESS (high) array start
             long long idx = ((long long)cur - base) >> 4;  // src: GUESS (high) index of matched record
             if ((unsigned int)count == 1) {
                 if (base) {
-                    self->unk088.size = 0;
+                    self->pendingHandlerChanges.size = 0;
                     count = 0;
                 }
             } else {
                 // shift the tail down over the matched record
-                ((void (*)(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize))BSTArrayBase_MoveItems)(&self->unk088.size, (char*)base, idx, idx + 1,
-                                                                                                                            (int)self->unk088.size - (int)idx - 1, 0x10);
-                count = (unsigned int)--self->unk088.size;
+                ((void (*)(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize))BSTArrayBase_MoveItems)(&self->pendingHandlerChanges.size, (char*)base, idx, idx + 1,
+                                                                                                                            (int)self->pendingHandlerChanges.size - (int)idx - 1, 0x10);
+                count = (unsigned int)--self->pendingHandlerChanges.size;
             }
             if ((unsigned int)count) {
-                cur = &((Struct_1407af580_cur*)self->unk088.data)[(unsigned int)idx];
+                cur = &((Struct_1407af580_cur*)self->pendingHandlerChanges.data)[(unsigned int)idx];
             } else {
                 count = 0;
                 cur = 0;
             }
         } else {
-            count = self->unk088.size;
+            count = self->pendingHandlerChanges.size;
             ++cur;
         }
     }

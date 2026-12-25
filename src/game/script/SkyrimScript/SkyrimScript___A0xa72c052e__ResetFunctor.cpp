@@ -65,9 +65,9 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 unsigned long long* SkyrimScript___A0xa72c052e__ResetFunctor::Reset(unsigned long long* result /* src: GUESS (low) */) {
     SKD_FN(140a44130);
     RefGuard selfGuard;  // src: GUESS (low)
-    BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)&this->unk10[0], &selfGuard.p);  // src: GUESS (low)
+    BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)&this->refHandle[0], &selfGuard.p);  // src: GUESS (low)
     RefGuard targetGuard;  // src: GUESS (low)
-    BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)&this->unk14[0], &targetGuard.p);  // src: GUESS (low)
+    BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)&this->targetHandle[0], &targetGuard.p);  // src: GUESS (low)
 
     TESObjectREFR* target = (TESObjectREFR*)(targetGuard.p);  // src: GUESS (medium)
     TESObjectREFR* self = (TESObjectREFR*)(selfGuard.p);  // src: GUESS (medium)
@@ -136,9 +136,9 @@ bool SkyrimScript___A0xa72c052e__ResetFunctor::sub_140a443e0(void* other /* src:
     // Each check short-circuits: any failure returns false immediately.
     if (!((SkyrimScript__DelayFunctor*)this)->Save(other))
         return false;
-    if (!sub_1409d1ad0(other, &this->unk10[0]))
+    if (!sub_1409d1ad0(other, &this->refHandle[0]))
         return false;
-    if (!sub_1409d1ad0(other, &this->unk14[0]))
+    if (!sub_1409d1ad0(other, &this->targetHandle[0]))
         return false;
     return true;
 }
@@ -146,7 +146,7 @@ bool SkyrimScript___A0xa72c052e__ResetFunctor::sub_140a443e0(void* other /* src:
 // sub_140a44440  name: SkyrimScript::`anonymous namespace'::ResetFunctor::Load  // src: LE_MAP (order: between 140a44130 and 140a446e0, callees or strings agree)
 unsigned int SkyrimScript___A0xa72c052e__ResetFunctor::Matches(void* a2) {
     SKD_FN(140a44440);
-    bool matched = ((SkyrimScript__DelayFunctor*)this)->ReadFormID((BSStorage*)a2) && SkyrimScript_LoadObjectReferenceHandle(a2, &this->unk10[0]) && SkyrimScript_LoadObjectReferenceHandle(a2, &this->unk14[0]);  // src: GUESS (medium)
+    bool matched = ((SkyrimScript__DelayFunctor*)this)->ReadFormID((BSStorage*)a2) && SkyrimScript_LoadObjectReferenceHandle(a2, &this->refHandle[0]) && SkyrimScript_LoadObjectReferenceHandle(a2, &this->targetHandle[0]);  // src: GUESS (medium)
     // Swap the cached debug interface at +0x18 for the VM's current one, keeping refcounts balanced.
     BSScript__IVirtualMachine* cachedInterface = (BSScript__IVirtualMachine*)this->virtualMachine;  // src: GUESS (medium)
     BSScript__IVirtualMachine* currentInterface = GameVM_pInstance->impl;  // src: GUESS (medium)

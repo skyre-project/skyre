@@ -361,7 +361,7 @@ __forceinline void HandleUserEvent(BookMenu* menu, const UIMessage* message) {
 __forceinline void FitViewport(BookMenu* menu) {
     if (!menu->bookInitialized)
         return;
-    const auto& part = menu->unk98;  // left, right, top and bottom, as parts of the buffer
+    const auto& part = menu->viewportRect;  // left, right, top and bottom, as parts of the buffer
     const float width = static_cast<float>(g_BookMenu_int_3);
     const float height = static_cast<float>(g_BookMenu_int_4);
     Viewport viewport = {};

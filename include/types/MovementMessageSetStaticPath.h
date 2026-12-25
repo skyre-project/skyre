@@ -36,7 +36,7 @@ struct MovementMessageSetStaticPath : public MovementMessage {
 
     // flat union member was: const MovementMessageSetStaticPath_vtbl* vtbl; // classhdr: vtable access
 
-    uint8_t unk10[8];                         // 10  std::uint8_t [0x8]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)
+    uint8_t isStaticPath[8];                  // 10  std::uint8_t [0x8]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)  // src: GUESS (confidence: medium) (byte of a SetStaticPath message, stored in the movement controller)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD unsigned int GetType_14121b050();        // sub_14121b050
@@ -49,4 +49,4 @@ struct MovementMessageSetStaticPath : public MovementMessage {
 
 static_assert(sizeof(MovementMessageSetStaticPath) == 0x18, "MovementMessageSetStaticPath layout");
 static_assert(offsetof(MovementMessageSetStaticPath, _refCount) == 0x08, "MovementMessageSetStaticPath layout");
-static_assert(offsetof(MovementMessageSetStaticPath, unk10) == 0x10, "MovementMessageSetStaticPath layout");
+static_assert(offsetof(MovementMessageSetStaticPath, isStaticPath) == 0x10, "MovementMessageSetStaticPath layout");

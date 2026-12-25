@@ -3175,7 +3175,7 @@ BGSLocation* TESQuest::FindLocForAlias(BGSLocAlias* alias /* src: GUESS (high) *
         return nullptr;
     }
     case 2: {
-        unsigned id = alias->unk30;
+        unsigned id = alias->fromRefAliasID;
         if (id != 0xffffffffu) {
             unsigned handle = (BSUntypedPointerHandle_16_10_hNull);
             unsigned h;
@@ -3214,9 +3214,9 @@ BGSLocation* TESQuest::FindLocForAlias(BGSLocAlias* alias /* src: GUESS (high) *
     }
     case 3: {
         if (!hint) return result;
-        if (hint->unk04 != alias->unk40) return result;
-        if (alias->unk44 == 0xffffffffu) return result;
-        result = (BGSLocation*)BGSStoryEvent_QLocation((char*)hint, alias->unk44);
+        if (hint->unk04 != alias->fromEventIndex) return result;
+        if (alias->fromEventDataIndex == 0xffffffffu) return result;
+        result = (BGSLocation*)BGSStoryEvent_QLocation((char*)hint, alias->fromEventDataIndex);
         if (!result) return result;
         if ((result->formFlags >> 5) & 1) return nullptr;
         if (*(unsigned long long*)alias->conditions) {
@@ -3249,7 +3249,7 @@ BGSLocation* TESQuest::FindLocForAlias(BGSLocAlias* alias /* src: GUESS (high) *
         return result;
     }
     case 4: {
-        unsigned key = alias->unk50;
+        unsigned key = alias->externalAliasID;
         if (key != 0xffffffffu) {
             TESQuest* owner = (TESQuest*)(*(char**)&alias->externalQuest);
             if (owner) {

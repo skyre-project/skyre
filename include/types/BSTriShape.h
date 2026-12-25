@@ -166,7 +166,7 @@ static_assert(offsetof(BSTriShape, alphaProperty) == 0x120, "BSTriShape layout")
 static_assert(offsetof(BSTriShape, shaderProperty) == 0x128, "BSTriShape layout");
 static_assert(offsetof(BSTriShape, skinInstance) == 0x130, "BSTriShape layout");
 static_assert(offsetof(BSTriShape, rendererData) == 0x138, "BSTriShape layout");
-static_assert(offsetof(BSTriShape, unk140) == 0x140, "BSTriShape layout");
+static_assert(offsetof(BSTriShape, particleDataBlock) == 0x140, "BSTriShape layout");
 static_assert(offsetof(BSTriShape, vertexDesc) == 0x148, "BSTriShape layout");
 static_assert(offsetof(BSTriShape, type) == 0x150, "BSTriShape layout");
 static_assert(offsetof(BSTriShape, pad151) == 0x151, "BSTriShape layout");

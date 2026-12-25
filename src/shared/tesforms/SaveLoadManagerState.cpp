@@ -136,8 +136,8 @@ void SaveLoadManagerState::LoadGameFormData(BSSaveDataSystemUtilityFile* stream 
 
     stream->seek_6((unsigned int)(hdr.height * width * channels), kInt32_1);
 
-    unsigned char savedByte = *(unsigned char*)&this->unk344;  // src: GUESS (medium) saved flag, restored at end
-    NiBinaryStream_Read(stream, (long long)&this->unk344, 1);
+    unsigned char savedByte = *(unsigned char*)&this->loadingFileVersion;  // src: GUESS (medium) saved flag, restored at end
+    NiBinaryStream_Read(stream, (long long)&this->loadingFileVersion, 1);
 
     uint64_t buf[6];  // src: GUESS (low) read buffer
     buf[0] = 0;
@@ -187,8 +187,8 @@ void SaveLoadManagerState::LoadGameFormData(BSSaveDataSystemUtilityFile* stream 
     ((Actor*)form)->CreateMovementController();
     (*(void (**)(char*, unsigned int))(*(char**)form + 0x50))(form, loadBuf.flags);
 
-    BGSSaveLoadQueuedSubBufferMap_LoadAllQueuedSubBuffers(&this->unk208);
-    *(unsigned char*)&this->unk344 = savedByte;
+    BGSSaveLoadQueuedSubBufferMap_LoadAllQueuedSubBuffers(&this->queuedSubBuffers);
+    *(unsigned char*)&this->loadingFileVersion = savedByte;
 }
 
 // sub_140616ce0  name: BGSSaveLoadGame::AddChange  // src: LE_MAP (?AddChange@BGSSaveLoadGame@@QAE_NPAVTESForm@@VBGSChangeFlags@@_N@Z, matched within its source file (tools: small pool), confidence: medium: score 10.3, gap 6.4)

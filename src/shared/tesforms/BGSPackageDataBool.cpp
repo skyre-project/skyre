@@ -60,11 +60,11 @@ unsigned long long BGSPackageDataBool::Copy(BGSPackageDataBool* apSource /* name
     unsigned long long prevFlags = 0;  // src: GUESS (medium) (value of this+8 before the mirror, returned to caller)
     if (castObj) {
         unsigned char srcFlags = castObj->unk08;  // src: GUESS (medium)
-        prevFlags = (unsigned long long)this->unk08.data & 0xFFFFFFFFFFFFFFFDULL;
-        unsigned long long newFlags = (unsigned long long)this->unk08.data | 2ULL;  // src: GUESS (medium)
+        prevFlags = (unsigned long long)this->nameAndValue.data & 0xFFFFFFFFFFFFFFFDULL;
+        unsigned long long newFlags = (unsigned long long)this->nameAndValue.data | 2ULL;  // src: GUESS (medium)
         if ((srcFlags & 2) == 0)
-            newFlags = (unsigned long long)this->unk08.data & 0xFFFFFFFFFFFFFFFDULL;
-        *(unsigned long long*)&this->unk08.data = newFlags;
+            newFlags = (unsigned long long)this->nameAndValue.data & 0xFFFFFFFFFFFFFFFDULL;
+        *(unsigned long long*)&this->nameAndValue.data = newFlags;
     }
     return prevFlags;  // src: GUESS (low)
 }
@@ -76,10 +76,10 @@ bool BGSPackageDataBool::Compare(BGSPackageDataBool* apCompare /* name src: FO4_
     // RTTI-cast other to the package-data class before comparing flags
     Struct_14044d840_otherData* otherData = (Struct_14044d840_otherData*)RTDynamicCast_a97da(apCompare, 0, IPackageData_TypeDescriptor, TypeDescriptor_BGSNamedPackageData_IPackageData, 0);  // src: GUESS (low)
     if (otherData) {
-        if (((((unsigned long long)this->unk08.data) ^ otherData->unk08) & 0xFFFFFFFFFFFFFFFCull) == 0) {
+        if (((((unsigned long long)this->nameAndValue.data) ^ otherData->unk08) & 0xFFFFFFFFFFFFFFFCull) == 0) {
             Struct_14044d7e0_castObj* otherFlag = (Struct_14044d7e0_castObj*)RTDynamicCast_a97da(apCompare, 0, IPackageData_TypeDescriptor, BGSPackageDataBool_TypeDescriptor, 0);  // src: GUESS (low)
             if (otherFlag) {
-                if ((((*(unsigned char*)&this->unk08.data >> 1) ^ (otherFlag->unk08 >> 1)) & 1) == 0)
+                if ((((*(unsigned char*)&this->nameAndValue.data >> 1) ^ (otherFlag->unk08 >> 1)) & 1) == 0)
                     return false;
             }
         }
@@ -98,12 +98,12 @@ long long BGSPackageDataBool::Load(TESFile* file /* src: GUESS (high) */) {
         char dataStruct /* name src: FO4_PDB */ = 0;  // name was: readFlag (GUESS medium)
         file->ReadData(&dataStruct, 1u);
         file->NextChunk();
-        unsigned long long oldFlags = (unsigned long long)this->unk08.data;  // src: GUESS (medium)
+        unsigned long long oldFlags = (unsigned long long)this->nameAndValue.data;  // src: GUESS (medium)
         unsigned long long newFlags = oldFlags & ~2ULL;  // src: GUESS (medium)
         resultBits = oldFlags | 2;
         if (dataStruct)
             newFlags = resultBits;
-        *(unsigned long long*)&this->unk08.data = newFlags;
+        *(unsigned long long*)&this->nameAndValue.data = newFlags;
     }
     return resultBits;
 }
@@ -112,7 +112,7 @@ long long BGSPackageDataBool::Load(TESFile* file /* src: GUESS (high) */) {
 // Writes ((data >> 1) & 1) as one byte to the save buffer.
 void BGSPackageDataBool::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */) {
     SKD_FN(14044d980);
-    unsigned char flag = (*(unsigned char*)&this->unk08.data >> 1) & 1;  // src: GUESS (medium)
+    unsigned char flag = (*(unsigned char*)&this->nameAndValue.data >> 1) & 1;  // src: GUESS (medium)
     BGSSaveGameBuffer_SaveDataEndian(buf, &flag, 1, 1, 0);
 }
 
@@ -121,24 +121,24 @@ void BGSPackageDataBool::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) 
 unsigned long long BGSPackageDataBool::LoadGame(BGSLoadGameBuffer* buffer /* src: GUESS (medium) */) {
     SKD_FN(14044d9c0);
     // bit1 of the flags qword at +8 is read as a bool, passed through the loader, then written back
-    bool flag = ((unsigned char)*((char*)&this->unk08)) >> 1 & 1;  // src: GUESS (medium)
+    bool flag = ((unsigned char)*((char*)&this->nameAndValue)) >> 1 & 1;  // src: GUESS (medium)
     buffer->LoadDataEndian(&flag, 1);
-    unsigned long long flags = (unsigned long long)this->unk08.data;  // src: GUESS (medium)
+    unsigned long long flags = (unsigned long long)this->nameAndValue.data;  // src: GUESS (medium)
     unsigned long long newFlags;  // src: GUESS (medium)
     if (flag)
         newFlags = flags | 2ULL;
     else
         newFlags = flags & ~2ULL;
-    *(unsigned long long*)&this->unk08.data = newFlags;
+    *(unsigned long long*)&this->nameAndValue.data = newFlags;
     return newFlags;  // src: GUESS (low)
 }
 
 // sub_14044e660  name: BGSPackageDataBool::~BGSPackageDataBool  // src: COMMONLIB (vtable slot 0x0: ~BGSPackageDataBool() override)
 BGSPackageDataBool* BGSPackageDataBool::DeletingDtor(char freeFlag /* src: GUESS (medium) */) {
     SKD_FN(14044e660);
-    *(unsigned long long*)(&this->unk08) &= 0xFFFFFFFFFFFFFFFCULL;
+    *(unsigned long long*)(&this->nameAndValue) &= 0xFFFFFFFFFFFFFFFCULL;
     (*(void**)this) = BGSNamedPackageData_IPackageData_vftable;
-    BSFixedString_Release(&this->unk08);
+    BSFixedString_Release(&this->nameAndValue);
     (*(void**)this) = IPackageData_vftable;
     // bit 0 of the flag requests the 0x10-byte deallocation
     if ((freeFlag & 1) != 0)

@@ -45,8 +45,8 @@ struct MapCameraStates__World : public TESCameraState {
     clib::NiPoint3 currentPositionScrollOffset; // 2C  NiPoint3
     clib::NiPoint3 unk38;                     // 38  NiPoint3
     clib::NiPoint3 unk44;                     // 44  NiPoint3
-    float unk50;                              // 50
-    float unk54;                              // 54
+    float cameraYaw;                          // 50  // src: GUESS (confidence: medium) (Begin stores asin of the camera root's forward X here)
+    float cameraPitch;                        // 54  // src: GUESS (confidence: medium) (Begin stores minus asin of the camera root's forward Z here)
     unsigned char multiplierOfUnk44[0x10];             // 58  std::float_t
     void* mapData;                            // 68  MapData*
 
@@ -75,7 +75,7 @@ static_assert(offsetof(MapCameraStates__World, currentPosition) == 0x20, "MapCam
 static_assert(offsetof(MapCameraStates__World, currentPositionScrollOffset) == 0x2C, "MapCameraStates__World layout");
 static_assert(offsetof(MapCameraStates__World, unk38) == 0x38, "MapCameraStates__World layout");
 static_assert(offsetof(MapCameraStates__World, unk44) == 0x44, "MapCameraStates__World layout");
-static_assert(offsetof(MapCameraStates__World, unk50) == 0x50, "MapCameraStates__World layout");
-static_assert(offsetof(MapCameraStates__World, unk54) == 0x54, "MapCameraStates__World layout");
+static_assert(offsetof(MapCameraStates__World, cameraYaw) == 0x50, "MapCameraStates__World layout");
+static_assert(offsetof(MapCameraStates__World, cameraPitch) == 0x54, "MapCameraStates__World layout");
 static_assert(offsetof(MapCameraStates__World, multiplierOfUnk44) == 0x58, "MapCameraStates__World layout");
 static_assert(offsetof(MapCameraStates__World, mapData) == 0x68, "MapCameraStates__World layout");

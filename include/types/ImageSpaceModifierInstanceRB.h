@@ -92,7 +92,7 @@ struct ImageSpaceModifierInstanceRB : public ImageSpaceModifierInstanceTemp {
 
     // flat union member was: const ImageSpaceModifierInstanceRB_vtbl* vtbl; // classhdr: vtable access
 
-    int64_t unk30;                            // 30  std::int64_t
+    int64_t modData;                          // 30  std::int64_t  // src: GUESS (confidence: medium) (block passed to ImageSpaceManager ApplyModData)
     int64_t unk38;                            // 38  std::int64_t
     int64_t unk40;                            // 40  std::int64_t
     float unk48;                              // 48
@@ -100,8 +100,8 @@ struct ImageSpaceModifierInstanceRB : public ImageSpaceModifierInstanceTemp {
     float start;                              // 50  // src: EXE +0x50 (old: unk50)
     float rampDown;                           // 54  // src: EXE +0x54 (old: unk54)
     float downStart;                          // 58  // src: EXE +0x58 (old: unk58)
-    float unk5C;                              // 5C
-    float unk60;                              // 60
+    float blurCenterX;                        // 5C  // src: GUESS (confidence: high) (first value of the radial blur center, refreshed from the target's bound)
+    float blurCenterY;                        // 60  // src: GUESS (confidence: high) (second value of the radial blur center, refreshed from the target's bound)
     unsigned char _pad_64[0x4];
     int64_t unk68;                            // 68  std::int64_t
     int64_t unk70;                            // 70  std::int64_t
@@ -124,7 +124,7 @@ static_assert(offsetof(ImageSpaceModifierInstanceRB, age) == 0x20, "ImageSpaceMo
 static_assert(offsetof(ImageSpaceModifierInstanceRB, flags) == 0x24, "ImageSpaceModifierInstanceRB layout");
 static_assert(offsetof(ImageSpaceModifierInstanceRB, duration) == 0x28, "ImageSpaceModifierInstanceRB layout");
 static_assert(offsetof(ImageSpaceModifierInstanceRB, pad3C) == 0x2C, "ImageSpaceModifierInstanceRB layout");
-static_assert(offsetof(ImageSpaceModifierInstanceRB, unk30) == 0x30, "ImageSpaceModifierInstanceRB layout");
+static_assert(offsetof(ImageSpaceModifierInstanceRB, modData) == 0x30, "ImageSpaceModifierInstanceRB layout");
 static_assert(offsetof(ImageSpaceModifierInstanceRB, unk38) == 0x38, "ImageSpaceModifierInstanceRB layout");
 static_assert(offsetof(ImageSpaceModifierInstanceRB, unk40) == 0x40, "ImageSpaceModifierInstanceRB layout");
 static_assert(offsetof(ImageSpaceModifierInstanceRB, unk48) == 0x48, "ImageSpaceModifierInstanceRB layout");
@@ -132,7 +132,7 @@ static_assert(offsetof(ImageSpaceModifierInstanceRB, rampUp) == 0x4C, "ImageSpac
 static_assert(offsetof(ImageSpaceModifierInstanceRB, start) == 0x50, "ImageSpaceModifierInstanceRB layout");
 static_assert(offsetof(ImageSpaceModifierInstanceRB, rampDown) == 0x54, "ImageSpaceModifierInstanceRB layout");
 static_assert(offsetof(ImageSpaceModifierInstanceRB, downStart) == 0x58, "ImageSpaceModifierInstanceRB layout");
-static_assert(offsetof(ImageSpaceModifierInstanceRB, unk5C) == 0x5C, "ImageSpaceModifierInstanceRB layout");
-static_assert(offsetof(ImageSpaceModifierInstanceRB, unk60) == 0x60, "ImageSpaceModifierInstanceRB layout");
+static_assert(offsetof(ImageSpaceModifierInstanceRB, blurCenterX) == 0x5C, "ImageSpaceModifierInstanceRB layout");
+static_assert(offsetof(ImageSpaceModifierInstanceRB, blurCenterY) == 0x60, "ImageSpaceModifierInstanceRB layout");
 static_assert(offsetof(ImageSpaceModifierInstanceRB, unk68) == 0x68, "ImageSpaceModifierInstanceRB layout");
 static_assert(offsetof(ImageSpaceModifierInstanceRB, unk70) == 0x70, "ImageSpaceModifierInstanceRB layout");

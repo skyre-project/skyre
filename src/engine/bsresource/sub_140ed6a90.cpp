@@ -9,8 +9,8 @@ extern "C" int BSSystemFile_DoSeek(unsigned* state, long long off, unsigned how,
 
 extern "C" unsigned sub_140ed6a90(LooseFileBlockCache* pos /* src: GUESS (medium) */, unsigned* state /* src: GUESS (high) */, ptrdiff_t off /* src: GUESS (medium) */, int64_t* posField /* src: GUESS (medium) */) {
     if ((unsigned char)(*state >> 0x1f)) {
-        unsigned long long aligned = (off + pos->unk00) & 0xFFFFFFFFFFFFF000ull;  // src: GUESS (medium)
-        pos->unk00 = aligned;
+        unsigned long long aligned = (off + pos->filePosition) & 0xFFFFFFFFFFFFF000ull;  // src: GUESS (medium)
+        pos->filePosition = aligned;
         *posField = aligned;
         return 0;
     }

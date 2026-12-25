@@ -18,7 +18,7 @@ struct TESRegionDataList {
     SKD_METHOD char RemoveItem(TESRegionData* apData /* name src: FO4_PDB */); // sub_140251000
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    void* unk00;                             // 00
+    void* regionData;                        // 00  // src: GUESS (confidence: medium) (list item that Validate checks and Copy merges)
     void* unk08;                             // 08
     char unk10;                              // 10
 };

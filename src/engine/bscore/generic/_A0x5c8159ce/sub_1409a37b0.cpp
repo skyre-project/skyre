@@ -34,18 +34,18 @@ struct AllocFunctor {
 
 extern "C" BSEventNotifyControl sub_1409a37b0(FavoriteItemHandler* self /* src: GUESS (medium) */, ShoutAttack__Event* item /* src: GUESS (medium) */) {
     try {
-        int count = self->unk08.size;  // src: GUESS (medium)
-        if (count == (int)self->unk08.capacity) {
+        int count = self->recentItems.size;  // src: GUESS (medium)
+        if (count == (int)self->recentItems.capacity) {
             // Full: drop the front element when the array is at capacity.
             if (count == 1) {
-                if (self->unk08.data)
-                    self->unk08.size = 0;
+                if (self->recentItems.data)
+                    self->recentItems.size = 0;
             } else {
-                BSTArrayBase_MoveItems(&self->unk08.size, self->unk08.data, 0, 1, count - 1, 8);
-                --*(int*)&self->unk08.size;
+                BSTArrayBase_MoveItems(&self->recentItems.size, self->recentItems.data, 0, 1, count - 1, 8);
+                --*(int*)&self->recentItems.size;
             }
         }
-        Struct_1409a37b0_arrHdr* arrHdr = (Struct_1409a37b0_arrHdr*)&self->unk08;  // src: GUESS (low)
+        Struct_1409a37b0_arrHdr* arrHdr = (Struct_1409a37b0_arrHdr*)&self->recentItems;  // src: GUESS (low)
         AllocFunctor allocFn;  // src: GUESS (low)
         allocFn.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         allocFn.arr = (char*)arrHdr;

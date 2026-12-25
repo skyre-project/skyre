@@ -45,7 +45,7 @@ struct BSEffectShader : public BSShader {
 
     // flat union member was: const BSEffectShader_vtbl* vtbl;              // classhdr: vtable access
 
-    uint32_t unk90;                           // 90  std::uint32_t
+    uint32_t currentTechnique;                // 90  std::uint32_t  // src: GUESS (confidence: high) (stored during technique setup, later tested for texture and soft bits)
     unsigned char _pad_94[0x4];
 
     // ---- class methods (classhdr.py) ----
@@ -70,4 +70,4 @@ static_assert(offsetof(BSEffectShader, shaderType) == 0x20, "BSEffectShader layo
 static_assert(offsetof(BSEffectShader, vertexShaders) == 0x28, "BSEffectShader layout");
 static_assert(offsetof(BSEffectShader, pixelShaders) == 0x58, "BSEffectShader layout");
 static_assert(offsetof(BSEffectShader, fxpFilename) == 0x88, "BSEffectShader layout");
-static_assert(offsetof(BSEffectShader, unk90) == 0x90, "BSEffectShader layout");
+static_assert(offsetof(BSEffectShader, currentTechnique) == 0x90, "BSEffectShader layout");

@@ -60,7 +60,7 @@ struct MovementControllerAI : public BSIntrusiveRefCounted {
     unsigned char _pad_2C[0x4];
     uint32_t agentCapacity;                   // 30  std::uint32_t  // src: GUESS (confidence: medium) (header of second small array: sign bit selects inline storage; entries get Kill)
     unsigned char _pad_34[0x4];
-    uint64_t unk038;                          // 38  std::uint64_t
+    uint64_t agents;                          // 38  std::uint64_t  // src: GUESS (confidence: medium) (inline or heap array of the agents that DestroyAllAgents kills)
     uint32_t agentCount;                      // 40  std::uint32_t  // src: GUESS (confidence: medium) (loop bound over the second array, whose entries DestroyAllAgents shuts down)
     unsigned char _pad_44[0x4];
     int32_t interfaceCapacity;                // 48  std::int32_t  // src: GUESS (confidence: medium) (sign bit selects inline storage for the name/interface pairs in GetInterface)
@@ -116,7 +116,7 @@ static_assert(offsetof(MovementControllerAI, arbiterStorage) == 0x18, "MovementC
 static_assert(offsetof(MovementControllerAI, unk020) == 0x20, "MovementControllerAI layout");
 static_assert(offsetof(MovementControllerAI, arbiterCount) == 0x28, "MovementControllerAI layout");
 static_assert(offsetof(MovementControllerAI, agentCapacity) == 0x30, "MovementControllerAI layout");
-static_assert(offsetof(MovementControllerAI, unk038) == 0x38, "MovementControllerAI layout");
+static_assert(offsetof(MovementControllerAI, agents) == 0x38, "MovementControllerAI layout");
 static_assert(offsetof(MovementControllerAI, agentCount) == 0x40, "MovementControllerAI layout");
 static_assert(offsetof(MovementControllerAI, interfaceCapacity) == 0x48, "MovementControllerAI layout");
 static_assert(offsetof(MovementControllerAI, interfaceStorage) == 0x50, "MovementControllerAI layout");

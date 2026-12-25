@@ -97,9 +97,9 @@ bool BGSQuestPerkEntry::Load(TESFile* apFile /* name src: FO4_PDB */) {
             unsigned int* afterWord = (unsigned int*)&cur->unk02;  // src: GUESS (medium) (position after a word)
             if ((unsigned long long)&cur->unk02 <= end) {
                 bool zf = (reader.flip == 0);  // src: GUESS (low) (byte-order flag test)
-                self_->unk18 = *(unsigned short*)cur;
+                self_->stage = *(unsigned short*)cur;
                 if (!zf)
-                    self_->unk18 = _rotr16(self_->unk18, 8);
+                    self_->stage = _rotr16(self_->stage, 8);
                 cur = (Struct_140395c00_cur*)&cur->unk02;
                 reader.cur = afterWord;
             }
@@ -110,7 +110,7 @@ bool BGSQuestPerkEntry::Load(TESFile* apFile /* name src: FO4_PDB */) {
                 cur = (Struct_140395c00_cur*)&cur->unk01;
                 reader.cur = afterFirstByte;
             }
-            self_->unk18 = (short)lastByte;
+            self_->stage = (short)lastByte;
             unsigned int* afterSecondByte = (unsigned int*)&cur->unk01;  // src: GUESS (medium) (position after a byte)
             if ((unsigned long long)&cur->unk01 <= end) {
                 lastByte = *(char*)cur;
@@ -146,7 +146,7 @@ void BGSQuestPerkEntry::ApplyPerkEntry() {
     if (quest) {
         unsigned char bdelayed /* name src: FO4_PDB */ = 0;  // name was: started (GUESS low) out flag written by TESQuest::EnsureQuestStarted
         if (quest->EnsureQuestStarted(&bdelayed, true))
-            this->quest->SetStage(this->unk18);
+            this->quest->SetStage(this->stage);
     }
 }
 

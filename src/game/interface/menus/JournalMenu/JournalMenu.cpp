@@ -225,7 +225,7 @@ void JournalMenu::AdvanceMovie(float interval, unsigned int currentTime) {
     JournalMenu* self /* src: GUESS (high) */ = this;
     int result = IMenu_AdvanceMovie(self, interval, currentTime);  // src: GUESS (high)
     UISaveLoadManager* menuGlobal = UISaveLoadManager_pInstance;  // src: GUESS (medium) (global singleton read at DAT_1431e0140)
-    if (menuGlobal->unk61)
+    if (menuGlobal->isListLoading)
         return (void)(UISaveLoadManager_UpdateSaveLoadListLoading((char*)menuGlobal, (char*)&self->uiMovie, true));  // uiMovie sits at +0x10
     return;
 }

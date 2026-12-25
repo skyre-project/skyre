@@ -41,9 +41,9 @@ long long BSBodyMorphOffsetsExtraData::LoadBinary_140fea960(NiStream* stream /* 
     this->NiExtraData::LoadBinary(stream);
     NiBinaryStream* binStream = stream->iStr;  // iStr: NiBinaryStream*, used via its vtbl (src: GUESS (low))
     int elemSize = 4;  // stride passed to the read callback (src: GUESS (low))
-    unsigned bytesRead = ((unsigned (*)(char*, char*, unsigned, int*, int))(binStream->_readFn))((char*)binStream, (char*)&this->unk18, 4, &elemSize, 1);  // src: GUESS (medium)
+    unsigned bytesRead = ((unsigned (*)(char*, char*, unsigned, int*, int))(binStream->_readFn))((char*)binStream, (char*)&this->morphOffsetCount, 4, &elemSize, 1);  // src: GUESS (medium)
     binStream->_absoluteCurrentPos += bytesRead;
-    unsigned count = this->unk18;  // src: GUESS (low)
+    unsigned count = this->morphOffsetCount;  // src: GUESS (low)
     if (count) {
         unsigned long long hi;  // high half of the 128-bit product (src: GUESS (medium))
         unsigned long long lo = _umul128(2ULL, 3u * count, &hi);  // src: GUESS (medium)
@@ -51,14 +51,14 @@ long long BSBodyMorphOffsetsExtraData::LoadBinary_140fea960(NiStream* stream /* 
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         Opaque_140fea960_buffer* buffer = (Opaque_140fea960_buffer*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, bufSize, 0, false);  // src: GUESS (medium)
-        this->unk20 = buffer;
+        this->morphOffsets = buffer;
         NiBinaryStream* readStream = stream->iStr;  // src: GUESS (low)
         elemSize = 2;
-        unsigned bytesRead2 = ((unsigned (*)(char*, void*, unsigned, int*, int))(readStream->_readFn))((char*)readStream, buffer, 6u * this->unk18, &elemSize, 1);  // src: GUESS (low)
+        unsigned bytesRead2 = ((unsigned (*)(char*, void*, unsigned, int*, int))(readStream->_readFn))((char*)readStream, buffer, 6u * this->morphOffsetCount, &elemSize, 1);  // src: GUESS (low)
         readStream->_absoluteCurrentPos += bytesRead2;
         return bytesRead2;
     }
-    this->unk20 = 0;
+    this->morphOffsets = 0;
     return 0;
 }
 
@@ -71,13 +71,13 @@ void BSBodyMorphOffsetsExtraData::SaveBinary(NiStream* context /* src: GUESS (lo
     NiBinaryStream* obj = ctx->oStr;  // src: GUESS (low)
     int mode = 4;  // src: GUESS (low)
     int written = (((int (*)(void*, void*, unsigned int, int*, int))obj->_writeFn))(  // src: GUESS (low)
-        obj, &this->unk18, 4u, &mode, 1);  // src: GUESS (low)
+        obj, &this->morphOffsetCount, 4u, &mode, 1);  // src: GUESS (low)
     mode = 2;
     *(int*)&obj->_absoluteCurrentPos += written;
     NiBinaryStream* obj2 = ctx->oStr;  // src: GUESS (low)
-    unsigned int byteCount = 6u * (unsigned int)(int)this->unk18;  // src: GUESS (low)
+    unsigned int byteCount = 6u * (unsigned int)(int)this->morphOffsetCount;  // src: GUESS (low)
     int res = (((int (*)(void*, void*, unsigned int, int*, int))obj2->_writeFn))(  // src: GUESS (low)
-        obj2, this->unk20, byteCount, &mode, 1);
+        obj2, this->morphOffsets, byteCount, &mode, 1);
     *(int*)&obj2->_absoluteCurrentPos += res;
     return;
 }
@@ -87,12 +87,12 @@ void BSBodyMorphOffsetsExtraData::SaveBinary(NiStream* context /* src: GUESS (lo
 BSBodyMorphOffsetsExtraData* BSBodyMorphOffsetsExtraData::Construct(unsigned int flag /* src: GUESS (high) */, Opaque_140feac00_data* data /* src: GUESS (medium) */) {
     SKD_FN(140feac00);
     this->Construct_140ef9a70();
-    this->unk18 = flag;
+    this->morphOffsetCount = flag;
     (*(void**)this) = BSBodyMorphOffsetsExtraData_vftable;
     // data is only kept when the flag is set
     if (!flag)
         data = 0;
-    this->unk20 = data;
+    this->morphOffsets = data;
     return this;
 }
 
@@ -117,7 +117,7 @@ BSBodyMorphOffsetsExtraData* BSBodyMorphOffsetsExtraData::DeletingDtor(char flag
     try {
         // Reset the vptr to this class's vtable before releasing members.
         (*(void**)this) = BSBodyMorphOffsetsExtraData_vftable;
-        Opaque_140fea960_buffer* buffer = (Opaque_140fea960_buffer*)this->unk20;  // src: GUESS (medium)
+        Opaque_140fea960_buffer* buffer = (Opaque_140fea960_buffer*)this->morphOffsets;  // src: GUESS (medium)
         if (buffer) {
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
@@ -146,8 +146,8 @@ BSBodyMorphOffsetsExtraData* BSBodyMorphOffsetsExtraData::Allocate() {
     if (obj) {
         obj->Construct_140ef9a70();  // src: GUESS (low)
         (*(void**)obj) = BSBodyMorphOffsetsExtraData_vftable;
-        obj->unk18 = 0;
-        obj->unk20 = nullptr;
+        obj->morphOffsetCount = 0;
+        obj->morphOffsets = nullptr;
         return obj;  // src: GUESS (low)
     }
     return nullptr;
@@ -168,8 +168,8 @@ BSBodyMorphOffsetsExtraData* BSBodyMorphOffsetsExtraData::Create() {
     if (obj) {
         obj->Construct_140ef9a70();  // src: GUESS (low)
         (*(void**)obj) = BSBodyMorphOffsetsExtraData_vftable;
-        obj->unk18 = 0;
-        obj->unk20 = nullptr;
+        obj->morphOffsetCount = 0;
+        obj->morphOffsets = nullptr;
         return obj;  // src: GUESS (low)
     }
     return nullptr;

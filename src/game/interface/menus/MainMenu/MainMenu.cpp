@@ -898,9 +898,9 @@ MainMenu* MainMenu::StartMenu() {
     self->unk38 = MainMenu_vftable_BSTEventSink_2;
     self->unk40 = MainMenu_vftable_GFxFunctionHandler;
     sub_14116f410((char*)&self->unk50);
-    this->unk68 = 0;
+    this->dlcLoadState = 0;
     self->unk6C = 0;
-    this->unk6E = 0;
+    this->isPressStartStateShown = 0;
     MessageOfTheDay_Register(0);
     BSString_Assign_9ebc0(g_nsMainMenu_TriggerMainMenuMusic_data, (const char*)sMainMenuMusic_General, 0);
     nsMainMenu_MainMusicAttenuation = uMainMenuMusicAttnmB_General;
@@ -1105,7 +1105,7 @@ unsigned MainMenu::ProcessMessage_140959f90(UIMessage* msg /* src: GUESS (high) 
                 this->unk6D = 0;
             }
         }
-        if (((UISaveLoadManager*)UISaveLoadManager_pInstance)->unk61) UISaveLoadManager_UpdateSaveLoadListLoading(((char*)UISaveLoadManager_pInstance), &this->uiMovie, 0);
+        if (((UISaveLoadManager*)UISaveLoadManager_pInstance)->isListLoading) UISaveLoadManager_UpdateSaveLoadListLoading(((char*)UISaveLoadManager_pInstance), &this->uiMovie, 0);
         if (!MainMenu_bMenuFadingOut && !(unsigned)sub_1406003c0()) {
             MainMenu_bMenuFadingOut = 1;
             if (pMainMenu_G) MainMenu_SendMenuProperties((IMenu*)(*(char**)&pMainMenu_G));
@@ -1121,7 +1121,7 @@ unsigned MainMenu::ProcessMessage_140959f90(UIMessage* msg /* src: GUESS (high) 
             MistMenu_Show(1);
             char v8 = *(char*)((BSUIMessageData*)msg->data)->data;
             this->unk6C = v8;
-            this->unk6E = v8;
+            this->isPressStartStateShown = v8;
             MainMenu_SendMenuProperties(this);
             if (!bFreebiesSeen_General && !sub_140611be0((MainMenu*)(*(char**)&g_ReleaseHeldObjectAndClearGlobal_pMainMenu))) MainMenu_ShowAnniversaryEditionMessage();
             if (sub_140611540(g_Main_Init_ptr_3)) {
@@ -1189,7 +1189,7 @@ unsigned MainMenu::ProcessMessage_140959f90(UIMessage* msg /* src: GUESS (high) 
                 installFunc(f);
             }
             ((void (*)())nsMainMenu_TriggerMainMenuMusic)();
-            if (!this->unk6E) {
+            if (!this->isPressStartStateShown) {
                 sub_1415993f0(BSWin32SystemUtility_func());
                 StdFunc f;
                 installFunc(f);
@@ -1207,7 +1207,7 @@ unsigned MainMenu::ProcessMessage_140959f90(UIMessage* msg /* src: GUESS (high) 
         return 0;
     }
     case 6:
-        if (!(g_MainMenu_flag) && this->unk68 != 1) return this->IMenu::ProcessMessage(msg);
+        if (!(g_MainMenu_flag) && this->dlcLoadState != 1) return this->IMenu::ProcessMessage(msg);
         return 0;
     case 9: {
         Struct_140959f90_payload* payload = (Struct_140959f90_payload*)*(char**)&msg->data;  // src: GUESS (low) message payload
@@ -1215,10 +1215,10 @@ unsigned MainMenu::ProcessMessage_140959f90(UIMessage* msg /* src: GUESS (high) 
             if (payload->unk20) {
                 this->ProcessStartButtonPress();
             } else {
-                if (this->unk6E) {
+                if (this->isPressStartStateShown) {
                     EmptyFunction_f9870(g_Main_ctor_ptr);
                 } else {
-                    this->unk6E = 1;
+                    this->isPressStartStateShown = 1;
                     FxArgs0 obj;
                     FxValue_AssignAndInvokeCall(this->uiMovie, "ShowPressStartState", &obj, 0);
                     g_MainMenu_ProcessMessage_flag = 1;

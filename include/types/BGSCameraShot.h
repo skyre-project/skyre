@@ -108,12 +108,12 @@ struct BGSCameraShot : public TESForm, public TESModel, public TESImageSpaceModi
     uint32_t pad84;                           // 84  std::uint32_t
     BGSCameraShotTarget* locationNode;        // 88  (retail code: BGSCameraShotTarget)  // src: FNV_XBOX_PDB
     NiNode* targetNode;                       // 90  (retail code: NiNode)  // src: FNV_XBOX_PDB
-    uint32_t unk98;                           // 98  RefHandle
+    uint32_t targetRefHandle;                 // 98  RefHandle  // src: GUESS (confidence: high) (InitCamera stores a ref handle of targetRef; Update resolves it as the subject)
     uint32_t unk9C;                           // 9C  std::uint32_t
     NiNode* cameraNode;                       // A0  NiPointer<NiNode>
     NiAVObject* avObject;                     // A8  NiPointer<NiAVObject>  // src: GUESS (confidence: medium) +0xA8 (old: unkA8)
-    uint8_t unkB0;                            // B0  std::uint8_t
-    bool unkB1;                               // B1
+    uint8_t hasAnimatedRotation;              // B0  std::uint8_t  // src: GUESS (confidence: medium) (set to 1 for a data or path interpolator; then the node rotation drives the camera)
+    bool isCameraTooClose;                    // B1  // src: GUESS (confidence: high) (set when the target is within the cut away distance; Update then goes to 1st person)
     uint16_t padB2;                           // B2  std::uint16_t
     uint32_t padB4;                           // B4  std::uint32_t
     clib::ModelDBHandle cameraHandle;         // B8  ModelDBHandle
@@ -153,12 +153,12 @@ static_assert(offsetof(BGSCameraShot, data) == 0x58, "BGSCameraShot layout");
 static_assert(offsetof(BGSCameraShot, pad84) == 0x84, "BGSCameraShot layout");
 static_assert(offsetof(BGSCameraShot, locationNode) == 0x88, "BGSCameraShot layout");
 static_assert(offsetof(BGSCameraShot, targetNode) == 0x90, "BGSCameraShot layout");
-static_assert(offsetof(BGSCameraShot, unk98) == 0x98, "BGSCameraShot layout");
+static_assert(offsetof(BGSCameraShot, targetRefHandle) == 0x98, "BGSCameraShot layout");
 static_assert(offsetof(BGSCameraShot, unk9C) == 0x9C, "BGSCameraShot layout");
 static_assert(offsetof(BGSCameraShot, cameraNode) == 0xA0, "BGSCameraShot layout");
 static_assert(offsetof(BGSCameraShot, avObject) == 0xA8, "BGSCameraShot layout");
-static_assert(offsetof(BGSCameraShot, unkB0) == 0xB0, "BGSCameraShot layout");
-static_assert(offsetof(BGSCameraShot, unkB1) == 0xB1, "BGSCameraShot layout");
+static_assert(offsetof(BGSCameraShot, hasAnimatedRotation) == 0xB0, "BGSCameraShot layout");
+static_assert(offsetof(BGSCameraShot, isCameraTooClose) == 0xB1, "BGSCameraShot layout");
 static_assert(offsetof(BGSCameraShot, padB2) == 0xB2, "BGSCameraShot layout");
 static_assert(offsetof(BGSCameraShot, padB4) == 0xB4, "BGSCameraShot layout");
 static_assert(offsetof(BGSCameraShot, cameraHandle) == 0xB8, "BGSCameraShot layout");

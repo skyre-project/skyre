@@ -22,9 +22,9 @@ struct VelocityObstacle__Polygon {
     float unk0C;                             // 0C
     float unk10;                             // 10
     float unk14;                             // 14
-    int32_t unk18;                           // 18
+    int32_t vertices;                        // 18  // src: GUESS (confidence: medium) (start of the small point array, resized on load; its sign selects the storage)
     unsigned char _pad_1C[0x4];
-    char* unk20;                             // 20
+    char* vertexData;                        // 20  // src: GUESS (confidence: medium) (inline or heap storage of the point array, chosen by the sign of +0x18)
     unsigned char _pad_28[0x70];
     uint32_t unk98;                          // 98
 };

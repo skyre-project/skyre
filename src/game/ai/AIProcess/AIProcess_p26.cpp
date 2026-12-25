@@ -271,13 +271,13 @@ char* AIProcess::SetTargetData(Actor* target /* src: GUESS (medium) */, TESPacka
                 char* form = PackageTarget_GetTargObject(criteria);  // src: GUESS (medium) criteria form
                 unsigned char formType = ((Struct_14072a6a0_form*)form)->unk1A;
                 if (formType == 0x5B) {
-                    char* cur = (char*)this->unk120;  // src: GUESS (low) cached search cursor
+                    char* cur = (char*)this->targetFormList;  // src: GUESS (low) cached search cursor
                     short idx;  // src: GUESS (low) cursor index
                     if (cur) {
                         idx = ++*(short*)&this->formListNumb;
                         form = cur;
                     } else {
-                        *(char**)&this->unk120 = form;
+                        *(char**)&this->targetFormList = form;
                         this->formListNumb = 0;
                         idx = 0;
                     }
@@ -421,9 +421,9 @@ char* AIProcess::SetTargetData(Actor* target /* src: GUESS (medium) */, TESPacka
                     cursor->unk08 = nullptr;
                     BSSimpleList_delete_35990((long long*)cursor, 1);  // src: GUESS (low)
                 } else if (listNext) {
-                    *(char**)&this->objects.next = (char*)listNext->unk08;
-                    listHead->unk00 = listNext->unk00;
-                    listNext->unk08 = nullptr;
+                    *(char**)&this->objects.next = (char*)listNext->next;
+                    listHead->unk00 = listNext->item;
+                    listNext->next = nullptr;
                     BSSimpleList_delete_35990((long long*)listNext, 1);  // src: GUESS (low)
                 } else {
                     listHead->unk00 = nullptr;

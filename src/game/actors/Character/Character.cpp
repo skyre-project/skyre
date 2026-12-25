@@ -500,7 +500,7 @@ bool Character::InitiateTresPassPackage(TrespassPackage* trespassPackage) {
         return 0;
     if ((self_->boolFlags & 0x1000) != 0)
         return 0;
-    if (trespassPackage && *(int*)&trespassPackage->unkF8 > 1)
+    if (trespassPackage && *(int*)&trespassPackage->initiationCount > 1)
         return 0;
     if ((self_->boolBits & 8) == 0)
         goto LABEL_12;
@@ -529,7 +529,7 @@ LABEL_12:
     AIProcess_ComputeLastTimeProcessed((char*)self_->currentProcess);
     self_->currentProcess->SavePackageToExtraData(this);
     ((void (*)(void*, void*, int, int))(*(const Actor_vtbl**)(self_))->PutCreatedPackage)(this, trespassPackage, 0, 0);
-    ++*(int*)&trespassPackage->unkF8;
+    ++*(int*)&trespassPackage->initiationCount;
     self_->currentProcess->SetProcedureIndexRunning(0);
     return 1;
 }

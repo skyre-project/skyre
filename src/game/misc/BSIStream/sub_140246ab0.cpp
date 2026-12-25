@@ -73,7 +73,7 @@ extern "C" uint32_t sub_140246ab0(Struct_140245e00* owner /* src: GUESS (low) */
     if (mode == 0x10000000) {
         result = BSResource_AcquireOrCreateEntry(owner, stream, nameSrc, owner->unk160, &outRef.p);  // src: GUESS (low)
     } else {
-        RefObj* heldRef = (RefObj*)stream->unk20;  // src: GUESS (medium) ref at stream+0x20
+        RefObj* heldRef = (RefObj*)stream->resourceStream;  // src: GUESS (medium) ref at stream+0x20
         RefObj* heldCopy = heldRef;  // src: GUESS (medium) copy handed to callee
         if (heldRef) {
             long eax = heldRef->refCount;
@@ -106,7 +106,7 @@ extern "C" uint32_t sub_140246ab0(Struct_140245e00* owner /* src: GUESS (low) */
         }
         {
             FeGuard bufTmp((long long**)&outRef.p);  // src: GUESS (low) scoped buffer guard
-            stream->unk28 = LipSynchAnim_LoadFromStream(bufTmp.buf);
+            stream->loadedObject = LipSynchAnim_LoadFromStream(bufTmp.buf);
         }
         result = 0;
     }

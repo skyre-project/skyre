@@ -21,15 +21,15 @@ extern "C" char sub_1403acbb0(_A0x77e528f2__SceneActionResultsCallBack* self /* 
     idFlag = 0;
     // src vtable slot 0x20 fills a 3-keyed record; success gates the second read
     bool readOk = featureOk && !((int (*)(void*, unsigned, void*))(*(BSStorage_vtbl**)src)->Read)(src, 3, &numericId);  // src: GUESS (medium)
-    self->unk10 = BGSNumericIDIndex_func(&numericId);
+    self->sceneFormID = BGSNumericIDIndex_func(&numericId);
     int value;  // src: GUESS (medium)
     if (!readOk || ((int (*)(void*, unsigned, int*))(*(BSStorage_vtbl**)src)->Read)(src, 4, &value)) {
         return 0;
     }
-    self->unk14 = value;
+    self->actionIndex = value;
     // flag at src+0xc requests big-endian to host swap
     if (src->swapBytes) {
-        self->unk14 = (int)_byteswap_ulong(self->unk14);
+        self->actionIndex = (int)_byteswap_ulong(self->actionIndex);
     }
     return 1;
 }

@@ -15,6 +15,6 @@ struct BSTAlignedScrapArrayAllocatorBase {
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     void* scrapHeap;                         // 00  // src: FO4_PDB (confidence: high) (BSTAlignedScrapArrayAllocatorBase::pScrapHeap)
     void* buffer;                            // 08  // src: FO4_PDB (confidence: high) (BSTAlignedScrapArrayAllocatorBase::pBuffer)
-    uint32_t unk10;                          // 10
+    uint32_t capacity;                       // 10  // src: GUESS (confidence: high) (set to the element count allocated; Reallocate doubles it; cleared on Deallocate)
 };
-static_assert(offsetof(BSTAlignedScrapArrayAllocatorBase, unk10) == 0x10, "BSTAlignedScrapArrayAllocatorBase layout");
+static_assert(offsetof(BSTAlignedScrapArrayAllocatorBase, capacity) == 0x10, "BSTAlignedScrapArrayAllocatorBase layout");

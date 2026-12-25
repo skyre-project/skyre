@@ -14,10 +14,10 @@ struct BSScript__UnlinkedTypes___A0xe61fef15__npackInstructionsFunctor {
     int32_t unk18;                            // 18  std::int32_t
     unsigned char _pad_1C[0x4];
     void* unk20;                              // 20
-    void* unk28;                              // 28
-    int32_t unk30;                            // 30  std::int32_t
-    uint32_t unk34;                           // 34  std::uint32_t
-    int32_t unk38;                            // 38  std::int32_t
+    void* instructionBuilder;                 // 28  // src: GUESS (confidence: high) (InstructionBuilder allocated per instruction; arguments are appended to it)
+    int32_t instructionCount;                 // 30  std::int32_t  // src: GUESS (confidence: high) (incremented per instruction; used to turn a jump target into a relative offset)
+    uint32_t currentOpcode;                   // 34  std::uint32_t  // src: GUESS (confidence: high) (set from the instruction kind; opcodes 0x14-0x16 get their last argument remapped)
+    int32_t argumentIndex;                    // 38  std::int32_t  // src: GUESS (confidence: high) (zeroed for each instruction and incremented after each argument)
     int32_t unk3C;                            // 3C  std::int32_t
 };
 
@@ -27,8 +27,8 @@ static_assert(offsetof(BSScript__UnlinkedTypes___A0xe61fef15__npackInstructionsF
 static_assert(offsetof(BSScript__UnlinkedTypes___A0xe61fef15__npackInstructionsFunctor, unk10) == 0x10, "BSScript__UnlinkedTypes___A0xe61fef15__npackInstructionsFunctor layout");
 static_assert(offsetof(BSScript__UnlinkedTypes___A0xe61fef15__npackInstructionsFunctor, unk18) == 0x18, "BSScript__UnlinkedTypes___A0xe61fef15__npackInstructionsFunctor layout");
 static_assert(offsetof(BSScript__UnlinkedTypes___A0xe61fef15__npackInstructionsFunctor, unk20) == 0x20, "BSScript__UnlinkedTypes___A0xe61fef15__npackInstructionsFunctor layout");
-static_assert(offsetof(BSScript__UnlinkedTypes___A0xe61fef15__npackInstructionsFunctor, unk28) == 0x28, "BSScript__UnlinkedTypes___A0xe61fef15__npackInstructionsFunctor layout");
-static_assert(offsetof(BSScript__UnlinkedTypes___A0xe61fef15__npackInstructionsFunctor, unk30) == 0x30, "BSScript__UnlinkedTypes___A0xe61fef15__npackInstructionsFunctor layout");
-static_assert(offsetof(BSScript__UnlinkedTypes___A0xe61fef15__npackInstructionsFunctor, unk34) == 0x34, "BSScript__UnlinkedTypes___A0xe61fef15__npackInstructionsFunctor layout");
-static_assert(offsetof(BSScript__UnlinkedTypes___A0xe61fef15__npackInstructionsFunctor, unk38) == 0x38, "BSScript__UnlinkedTypes___A0xe61fef15__npackInstructionsFunctor layout");
+static_assert(offsetof(BSScript__UnlinkedTypes___A0xe61fef15__npackInstructionsFunctor, instructionBuilder) == 0x28, "BSScript__UnlinkedTypes___A0xe61fef15__npackInstructionsFunctor layout");
+static_assert(offsetof(BSScript__UnlinkedTypes___A0xe61fef15__npackInstructionsFunctor, instructionCount) == 0x30, "BSScript__UnlinkedTypes___A0xe61fef15__npackInstructionsFunctor layout");
+static_assert(offsetof(BSScript__UnlinkedTypes___A0xe61fef15__npackInstructionsFunctor, currentOpcode) == 0x34, "BSScript__UnlinkedTypes___A0xe61fef15__npackInstructionsFunctor layout");
+static_assert(offsetof(BSScript__UnlinkedTypes___A0xe61fef15__npackInstructionsFunctor, argumentIndex) == 0x38, "BSScript__UnlinkedTypes___A0xe61fef15__npackInstructionsFunctor layout");
 static_assert(offsetof(BSScript__UnlinkedTypes___A0xe61fef15__npackInstructionsFunctor, unk3C) == 0x3C, "BSScript__UnlinkedTypes___A0xe61fef15__npackInstructionsFunctor layout");

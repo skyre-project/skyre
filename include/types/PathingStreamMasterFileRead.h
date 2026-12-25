@@ -64,7 +64,7 @@ struct PathingStreamMasterFileRead : public BSPathingStreamRead {
     // flat union member was: const PathingStreamMasterFileRead_vtbl* vtbl; // classhdr: vtable access
 
     unsigned char _pad_8[0x8];
-    Struct_1404e3af0* unk10;                  // 10  (retail code: Struct_1404e3af0)
+    Struct_1404e3af0* readCursor;             // 10  (retail code: Struct_1404e3af0)  // src: GUESS (confidence: high) (every read method copies the next value out of the buffer it points to)
     PathingStreamReadContext* file;           // 18  (retail code: PathingStreamReadContext)  // src: FO4_PDB (confidence: medium) PathingStreamMasterFileRead::pFile (old: unk18)
 
     // ---- class methods (classhdr.py) ----
@@ -86,5 +86,5 @@ struct PathingStreamMasterFileRead : public BSPathingStreamRead {
 };
 
 static_assert(sizeof(PathingStreamMasterFileRead) == 0x20, "PathingStreamMasterFileRead layout");
-static_assert(offsetof(PathingStreamMasterFileRead, unk10) == 0x10, "PathingStreamMasterFileRead layout");
+static_assert(offsetof(PathingStreamMasterFileRead, readCursor) == 0x10, "PathingStreamMasterFileRead layout");
 static_assert(offsetof(PathingStreamMasterFileRead, file) == 0x18, "PathingStreamMasterFileRead layout");

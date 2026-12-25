@@ -39,7 +39,7 @@ struct CheckWithinMultiBoundTask : public IOTask {
 
     // flat union member was: const CheckWithinMultiBoundTask_vtbl* vtbl;   // classhdr: vtable access
 
-    uint32_t unk18;                           // 18  std::uint32_t
+    uint32_t refHandle;                       // 18  std::uint32_t  // src: GUESS (confidence: high) (handle resolved to the reference tested in Run and PostProcess)
     unsigned char _pad_1C[0x4];
     NiAVObject* sp3D;                         // 20  (retail code: NiAVObject)  // src: FNV_XBOX_PDB +0x20 (old: unk20)
     void* bound;                              // 28  // src: FNV_XBOX_PDB +0x28 (old: unk28)
@@ -56,7 +56,7 @@ static_assert(sizeof(CheckWithinMultiBoundTask) == 0x38, "CheckWithinMultiBoundT
 static_assert(offsetof(CheckWithinMultiBoundTask, refCount) == 0x08, "CheckWithinMultiBoundTask layout");
 static_assert(offsetof(CheckWithinMultiBoundTask, taskState) == 0x0C, "CheckWithinMultiBoundTask layout");
 static_assert(offsetof(CheckWithinMultiBoundTask, unk10) == 0x10, "CheckWithinMultiBoundTask layout");
-static_assert(offsetof(CheckWithinMultiBoundTask, unk18) == 0x18, "CheckWithinMultiBoundTask layout");
+static_assert(offsetof(CheckWithinMultiBoundTask, refHandle) == 0x18, "CheckWithinMultiBoundTask layout");
 static_assert(offsetof(CheckWithinMultiBoundTask, sp3D) == 0x20, "CheckWithinMultiBoundTask layout");
 static_assert(offsetof(CheckWithinMultiBoundTask, bound) == 0x28, "CheckWithinMultiBoundTask layout");
 static_assert(offsetof(CheckWithinMultiBoundTask, within) == 0x30, "CheckWithinMultiBoundTask layout");

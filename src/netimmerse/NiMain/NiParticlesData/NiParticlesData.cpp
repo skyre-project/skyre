@@ -213,7 +213,7 @@ void NiParticlesData::LoadBinary(NiStream* stream /* src: COMMONLIB */) {
     }
 
     ni_stream::Read(file, this->aspectRatio);
-    unsigned char* const flags = (unsigned char*)&this->unk88;
+    unsigned char* const flags = (unsigned char*)&this->velocityAlignStretchFlags;
     ni_stream::Read(file, flags[0]);
     ni_stream::Read(file, flags[1]);
     ni_stream::Read(file, this->speedToAspectAspect2);
@@ -268,7 +268,7 @@ void NiParticlesData::SaveBinary(NiStream* stream /* src: GUESS (high) */) {
     }
 
     StreamWrite((char*)stream, *(uint32_t*)&this->aspectRatio);
-    StreamWrite((char*)stream, *(uint8_t*)&this->unk88);
+    StreamWrite((char*)stream, *(uint8_t*)&this->velocityAlignStretchFlags);
     StreamWrite((char*)stream, ((Struct_140f14060_this*)this)->unk89);
     StreamWrite((char*)stream, *(uint32_t*)&this->speedToAspectAspect2);
     StreamWrite((char*)stream, *(uint32_t*)&this->speedToAspectAspect1);
@@ -298,8 +298,8 @@ NiParticlesData* NiParticlesData::Construct() {
     this->subTextureOffsetsCount = 0;
     this->active = 0;
     this->textureIndices = nullptr;
-    // unk88/unk89 are cleared as one 16-bit store
-    this->unk88 = 0;
+    // velocityAlignStretchFlags/unk89 are cleared as one 16-bit store
+    this->velocityAlignStretchFlags = 0;
     this->hasRotations = false;
     // float defaults written as raw bits (1.0f)
     this->aspectRatio = 1.0f;

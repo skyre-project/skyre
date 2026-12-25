@@ -157,8 +157,8 @@ void TESObjectCELL::ProcessAttachedObjects() {
     SKD_FN(1402be380);
     CellMopp* holder = (CellMopp*)ExtraDataList_GetCellHfCollision(&this->extraList);  // src: GUESS (low)
     if (holder) {
-        for (unsigned i = 0; i < holder->unkEA; i++)
-            sub_141047f70(((void**)holder->unkE0)[i], 0, 0);
+        for (unsigned i = 0; i < holder->rigidBodySlotCount; i++)
+            sub_141047f70(((void**)holder->rigidBodyEntries)[i], 0, 0);
         Ref r((char*)holder);
         sub_140eec430(&r.p);
     }

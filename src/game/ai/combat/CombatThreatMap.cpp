@@ -508,7 +508,7 @@ void CombatThreatMap::RemoveThreat(TESForm* form /* src: GUESS (high) */) {
     unsigned h;  // src: GUESS (medium) hash of key
     BSCRC32_CRC_4Bytes(&h, key);
     Ref* rp = &r;  // src: GUESS (low) out-ref slot
-    if (BSTHashMap_Pop_65270(&self->unk08, self->unk28, h, &key, &rp)) ((Struct_140864490_p*)r.p)->unk10 = 0;
+    if (BSTHashMap_Pop_65270(&self->threats, self->unk28, h, &key, &rp)) ((Struct_140864490_p*)r.p)->unk10 = 0;
 }
 
 // sub_140864600  name: CombatThreatMap::AddThreat  // src: LE_MAP (?AddThreat@CombatThreatMap@@QAEXPAVProjectile@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
@@ -770,7 +770,7 @@ void CombatThreatMap::AddThreat_140864fc0(int* key /* src: GUESS (medium) */, fl
                 held_ref = (char*)fresh;
             }
             int map_key = key[5];  // src: GUESS (medium)
-            BSTHashMap_Insert_65990(&this->unk08, &map_key, &held_ref, &weight);
+            BSTHashMap_Insert_65990(&this->threats, &map_key, &held_ref, &weight);
         }
     found:
         this->unk38 = (*(float*)&AITimer_fTimer);

@@ -76,7 +76,7 @@ BSShaderTextureSet* BSShaderTextureSet::DeletingDtor(char flags /* src: GUESS (h
     SKD_FN(14032df20);
     try {
         // destroys the 9-element array of 8-byte entries at +0x10 (BSFixedString::Release each)
-        CRT_EHVectorDestructorIterator(&this->unk10[0], 8, 9, (void (*)(void*))BSFixedString_Release);
+        CRT_EHVectorDestructorIterator(&this->texturePaths[0], 8, 9, (void (*)(void*))BSFixedString_Release);
         *(void**)this = NiRefObject_vftable;
         _InterlockedDecrement(&NiRefObject_ms_uiObjects);
         if ((flags & 1) != 0)
@@ -100,7 +100,7 @@ long long BSShaderTextureSet::LoadBinary_14153b1b0(NiStream* stream /* src: GUES
     *(int*)&binaryStream->_absoluteCurrentPos += (int)result;
     if (count > 0) {
         do {
-            result = NiStream_LoadCStringAsFixedString(stream, &((void**)this->unk10)[i]);  // src: GUESS (low)
+            result = NiStream_LoadCStringAsFixedString(stream, &((void**)this->texturePaths)[i]);  // src: GUESS (low)
             i++;
         } while (i < count);
     }
@@ -183,7 +183,7 @@ char BSShaderTextureSet::SetTexture(int requestMode /* src: GUESS (low) */, NiSo
 void BSShaderTextureSet::SetTexturePath(int slot /* src: GUESS (medium) */, const char* path /* src: GUESS (high) */) {
     SKD_FN(14153b4c0);
     FixedStr s;  // src: GUESS (medium) temporary fixed string for path
-    BSFixedString_MoveAssign((char**)(&this->unk10[0]) + (long long)slot, BSFixedString_ctor_b0f90(&s.h, path));
+    BSFixedString_MoveAssign((char**)(&this->texturePaths[0]) + (long long)slot, BSFixedString_ctor_b0f90(&s.h, path));
 }
 
 // sub_14153b520  name: BSShaderTextureSet::Create  // src: COMMONLIB (CommonLibSSE-po3)

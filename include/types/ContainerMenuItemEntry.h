@@ -15,7 +15,7 @@ struct Struct_140cf5a40;
 
 struct ContainerMenuItemEntry {
     unsigned char _pad_0[0x8];
-    ContainerItemEntry* unk08;                // 08
+    ContainerItemEntry* inventoryEntry;       // 08  // src: GUESS (confidence: high) (inventory entry whose bound object and extra list the menu reads)
     unsigned char _pad_10[0x8];
     Struct_140cf5a40* unk18;                  // 18
     uint32_t refHandle;                       // 20  std::uint32_t  // src: GUESS (confidence: medium) +0x20 (old: unk20)
@@ -24,7 +24,7 @@ struct ContainerMenuItemEntry {
 };
 
 static_assert(sizeof(ContainerMenuItemEntry) == 0x30, "ContainerMenuItemEntry layout");
-static_assert(offsetof(ContainerMenuItemEntry, unk08) == 0x08, "ContainerMenuItemEntry layout");
+static_assert(offsetof(ContainerMenuItemEntry, inventoryEntry) == 0x08, "ContainerMenuItemEntry layout");
 static_assert(offsetof(ContainerMenuItemEntry, unk18) == 0x18, "ContainerMenuItemEntry layout");
 static_assert(offsetof(ContainerMenuItemEntry, refHandle) == 0x20, "ContainerMenuItemEntry layout");
 static_assert(offsetof(ContainerMenuItemEntry, unk28) == 0x28, "ContainerMenuItemEntry layout");

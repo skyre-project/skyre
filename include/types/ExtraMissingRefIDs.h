@@ -34,7 +34,7 @@ struct ExtraMissingRefIDs : public BSExtraData {
     ActivateParentID* IDs;                    // 10
     uint32_t numIDs;                          // 18  std::uint32_t
     uint32_t unk1C;                           // 1C  std::uint32_t
-    uint64_t unk20;                           // 20  std::uint64_t
+    uint64_t enableParentFormID;              // 20  std::uint64_t  // src: GUESS (confidence: medium) (GetEnableStateParent looks it up; set to the parent's form ID)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD ExtraMissingRefIDs* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14017d220
@@ -46,4 +46,4 @@ static_assert(offsetof(ExtraMissingRefIDs, next) == 0x08, "ExtraMissingRefIDs la
 static_assert(offsetof(ExtraMissingRefIDs, IDs) == 0x10, "ExtraMissingRefIDs layout");
 static_assert(offsetof(ExtraMissingRefIDs, numIDs) == 0x18, "ExtraMissingRefIDs layout");
 static_assert(offsetof(ExtraMissingRefIDs, unk1C) == 0x1C, "ExtraMissingRefIDs layout");
-static_assert(offsetof(ExtraMissingRefIDs, unk20) == 0x20, "ExtraMissingRefIDs layout");
+static_assert(offsetof(ExtraMissingRefIDs, enableParentFormID) == 0x20, "ExtraMissingRefIDs layout");

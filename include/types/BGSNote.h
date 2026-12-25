@@ -144,7 +144,7 @@ struct BGSNote : public TESBoundObject, public TESModel, public TESFullName, pub
     TESTopic* topic;                          // 90  // src: GUESS (confidence: medium) +0x90 (old: unk90)
     TESActorBase* actorBase;                  // 98  // src: GUESS (confidence: medium) +0x98 (old: unk98)
     clib::BSSimpleList<TESQuest*> quests;     // A0  BSSimpleList<TESQuest*>  // src: GUESS (confidence: high) +0xA0 (old: unkA0)
-    int8_t unkB0;                             // B0  std::int8_t
+    int8_t noteType;                          // B0  std::int8_t  // src: GUESS (confidence: high) (compared with kSound and kVoice; set by SetNoteType)
     uint8_t hasBeenRead;                      // B1  std::uint8_t  // src: FO4_PDB +0xB1 (old: unkB1)
     unsigned char _pad_B2[0x6];
 
@@ -183,5 +183,5 @@ static_assert(offsetof(BGSNote, putdownSound) == 0x88, "BGSNote layout");
 static_assert(offsetof(BGSNote, topic) == 0x90, "BGSNote layout");
 static_assert(offsetof(BGSNote, actorBase) == 0x98, "BGSNote layout");
 static_assert(offsetof(BGSNote, quests) == 0xA0, "BGSNote layout");
-static_assert(offsetof(BGSNote, unkB0) == 0xB0, "BGSNote layout");
+static_assert(offsetof(BGSNote, noteType) == 0xB0, "BGSNote layout");
 static_assert(offsetof(BGSNote, hasBeenRead) == 0xB1, "BGSNote layout");

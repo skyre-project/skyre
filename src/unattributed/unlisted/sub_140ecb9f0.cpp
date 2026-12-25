@@ -7,7 +7,7 @@
 #include <intrin.h>
 
 extern "C" void* sub_140ecb9f0(BSResource___A0x30629cf1__AsyncArchiveStream* self) {
-    Struct_140ecb950* inner = (Struct_140ecb950*)*(char**)&self->unk20;  // src: GUESS (medium) (wrapped stream object at +0x20)
+    Struct_140ecb950* inner = (Struct_140ecb950*)*(char**)&self->sourceStream;  // src: GUESS (medium) (wrapped stream object at +0x20)
     volatile long* st = (volatile long*)&inner->unk10;  // src: GUESS (medium) (state word at +0x10)
     _m_prefetchw(st);
     long old;  // src: GUESS (high) (value read before CAS)

@@ -297,7 +297,7 @@ void CombatBehaviorAcquireItem::Enter() {
 
     ((void (*)(char*, void*))(*(Actor_vtbl**)actor)->DrawWeaponMagicHands)((char*)actor, nullptr);
 
-    unsigned targetHandle = pathState->unk08;  // src: GUESS (medium) (target handle from input block)
+    unsigned targetHandle = pathState->itemHandle;  // src: GUESS (medium) (target handle from input block)
     RefGuard targetRef;  // src: GUESS (medium) (ref-counted target)
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&targetHandle, &targetRef.p);
 
@@ -308,12 +308,12 @@ void CombatBehaviorAcquireItem::Enter() {
         float boundRadius = actor->GetBoundRadius();  // src: GUESS (high) (Actor::GetBoundRadius)
         long long newPathRef = CombatPathUtilities_CreatePath_ecc80(actor, target, boundRadius + extraOffset + globalOffset, 3);  // src: GUESS (medium) (result of path start)
 
-        long long oldPathRef = (long long)pathState->unk00;  // src: GUESS (medium) (previously stored ref)
+        long long oldPathRef = (long long)pathState->path;  // src: GUESS (medium) (previously stored ref)
         if (oldPathRef != newPathRef) {
             if (newPathRef) {
                 _InterlockedIncrement((volatile long*)(newPathRef + 8));
             }
-            *(long long*)&pathState->unk00 = newPathRef;
+            *(long long*)&pathState->path = newPathRef;
             if (oldPathRef) {
                 if (_InterlockedExchangeAdd((volatile long*)(oldPathRef + 8), -1) == 1) {
                     ((NiRefObject*)oldPathRef)->DeleteThis();
@@ -321,10 +321,10 @@ void CombatBehaviorAcquireItem::Enter() {
             }
         }
 
-        CombatPath* curPathRef = (CombatPath*)pathState->unk00;  // src: GUESS (medium) (current stored ref)
+        CombatPath* curPathRef = (CombatPath*)pathState->path;  // src: GUESS (medium) (current stored ref)
         Struct_140877130_pathObj* pathObj = (Struct_140877130_pathObj*)curPathRef->GetRequest();  // src: GUESS (low) (object behind path ref)
         pathObj->unk104 |= 0x20u;
-        CombatPath_Start(pathState->unk00);  // src: GUESS (high) (CombatPath::Start)
+        CombatPath_Start(pathState->path);  // src: GUESS (high) (CombatPath::Start)
     } else {
         Struct_140882010* combatCtx = (Struct_140882010*)tls_6a0;  // src: GUESS (medium) (TLS context reloaded for the no-target path)
         CombatBehaviorThread_SetStatus(combatCtx, (char*)1);
@@ -345,17 +345,17 @@ void CombatBehaviorAcquireItem::Enter() {
 void CombatBehaviorAcquireItem::Update() {
     SKD_FN(140877320);
     CombatBehaviorAcquireItem* thread /* src: GUESS (medium) */ = this;
-    CombatPath* path = (CombatPath*)thread->unk00;  // src: GUESS (medium)
+    CombatPath* path = (CombatPath*)thread->path;  // src: GUESS (medium)
     if (path) {
         path->Update();
-        NiRefObject* pathObj = (NiRefObject*)thread->unk00;  // src: GUESS (medium)
+        NiRefObject* pathObj = (NiRefObject*)thread->path;  // src: GUESS (medium)
         int pathState = ((Struct_140877320_pathObj*)pathObj)->unk14;  // src: GUESS (medium)
         if (pathState == 5) {
             Opaque_140877320_behaviorThread* behaviorThread = (Opaque_140877320_behaviorThread*)get_tls_6a0();  // src: GUESS (medium)
             ((void (*)(char* a, char* b))CombatBehaviorThread_SetStatus)((char*)behaviorThread, (char*)1);
             ((void (*)(char* a))CombatBehaviorThread_Ascend)((char*)behaviorThread);
         } else if ((unsigned int)(pathState - 1) > 2 && pathObj) {
-            thread->unk00 = nullptr;
+            thread->path = nullptr;
             if (pathObj) {
                 if (_InterlockedExchangeAdd((volatile long*)&pathObj->_refCount, -1) == 1) {
                     pathObj->DeleteThis();
@@ -426,7 +426,7 @@ void CombatBehaviorAcquireItem::Update() {
         }
         (void)keep;
 
-        unsigned weaponHandle = thread->unk08;  // src: GUESS (medium)
+        unsigned weaponHandle = thread->itemHandle;  // src: GUESS (medium)
         HandleRef weaponRef;  // src: GUESS (low)
         ((bool (*)(unsigned* handle, char** out))BSPointerHandleManagerInterface_GetSmartPointer_7ed00)(&weaponHandle, &weaponRef.p);  // src: GUESS (low)
         TESObjectREFR* weaponRefPtr = (TESObjectREFR*)weaponRef.p;  // src: GUESS (medium) [retyped weaponRefPtr -> TESObjectREFR: GUESS (confidence: medium), read off the code]
@@ -457,7 +457,7 @@ void CombatBehaviorAcquireItem::Update() {
         if (thread->unk18 < 0.0f) {
             ((void (*)(char* a))CombatBehaviorThread_Ascend)(get_tls_6a0());
         } else {
-            unsigned h = thread->unk08;  // src: GUESS (medium)
+            unsigned h = thread->itemHandle;  // src: GUESS (medium)
             HandleRef ref_target;
             ((bool (*)(unsigned* handle, char** out))BSPointerHandleManagerInterface_GetSmartPointer_7ed00)(&h, &ref_target.p);
             TESObjectREFR* weaponRefPtr = (TESObjectREFR*)ref_target.p;  // src: GUESS (medium)

@@ -32,7 +32,7 @@ struct BGSStoryManager : public BSTSingletonSDM {
     unsigned char unk08[0x8];                 // 08
     uint64_t root;                            // 10  std::uint64_t  // src: FO4_PDB +0x10 (old: unk10)
     unsigned char _pad_18[0x8];
-    uint8_t unk20[4];                         // 20  std::uint8_t [0x4]
+    uint8_t eventNodeMap[4];                  // 20  std::uint8_t [0x4]  // src: GUESS (confidence: high) (hash table from event to event node: filled by AddEventNode, read by NodeForEvent)
     uint32_t unk24;                           // 24  std::uint32_t
     uint32_t unk28;                           // 28
     uint32_t unk2C;                           // 2C  std::uint32_t
@@ -58,7 +58,7 @@ struct BGSStoryManager : public BSTSingletonSDM {
 
 static_assert(sizeof(BGSStoryManager) == 0x60, "BGSStoryManager layout");
 static_assert(offsetof(BGSStoryManager, root) == 0x10, "BGSStoryManager layout");
-static_assert(offsetof(BGSStoryManager, unk20) == 0x20, "BGSStoryManager layout");
+static_assert(offsetof(BGSStoryManager, eventNodeMap) == 0x20, "BGSStoryManager layout");
 static_assert(offsetof(BGSStoryManager, unk24) == 0x24, "BGSStoryManager layout");
 static_assert(offsetof(BGSStoryManager, unk2C) == 0x2C, "BGSStoryManager layout");
 static_assert(offsetof(BGSStoryManager, unk30) == 0x30, "BGSStoryManager layout");

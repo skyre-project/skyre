@@ -1849,7 +1849,7 @@ char* ProcessLists::UpdateTheCrimeList() {
                             unsigned char flagByte = sub_1407b7810((char*)entry);  // src: GUESS (low) // flags of entry
                             ((void (*)(volatile long*, long long, unsigned char, unsigned int))((const Actor_vtbl*)vtblPtr)->RemoveCrimeGoldValue)((volatile long*)handleObj, (long long)entryTarget, flagByte, negCount);  // class: GUESS (confidence: medium) (read, not recorded)
                             lastTarget = (Struct_140782900_entryTarget*)entry->timestamp;
-                            if (entry->unk38 || entry->formId == 3)
+                            if (entry->actorHandleCount || entry->formId == 3)
                                 releasedSum += entry->crimeType;
                         }
                     }
@@ -2077,7 +2077,7 @@ void ProcessLists::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */) {
     buf->SaveDataEndian(&this->playerActionCommentTimer, 4u);
     buf->SaveDataEndian(&this->playerKnockObjectCommentTimer, 4u);
     buf->SaveDataEndian(&this->crimeUpdateTimer, 4u);
-    buf->SaveDataEndian(&this->unk018, 4u);
+    buf->SaveDataEndian(&this->nextCrimeNumber, 4u);
     void** slotIt = (void**)&this->globalCrimes[0];  // src: GUESS (medium) walks 7 list-head slots
     ptrdiff_t remaining = 7;  // src: GUESS (medium) loop counter
     do {
@@ -2104,7 +2104,7 @@ void ProcessLists::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */) {
 void ProcessLists::Revert() {
     SKD_FN(140786c50);
     *(long long*)&this->playerActionCommentTimer = 0;
-    this->unk018 = 0;
+    this->nextCrimeNumber = 0;
     long long** listSlot = (long long**)&this->globalCrimes[0];  // src: GUESS (medium) pointer walks the seven list heads
     s64 remaining = 7;  // src: GUESS (high) loop counter for seven heads
     do {

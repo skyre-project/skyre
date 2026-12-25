@@ -20,7 +20,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 
 extern "C" _A0xf5a7a308__PrintPapyrusObjectsOnMagicEffectToConsole* sub_140384c10(_A0xf5a7a308__PrintPapyrusObjectsOnMagicEffectToConsole* self /* src: GUESS (medium) */, char freeFlags /* src: GUESS (medium) */) {
     // Drop the held object's refcount (at +8); destroy it when this was the last reference.
-    Struct_140384c10_refObj* refObj = (Struct_140384c10_refObj*)self->unk08;  // src: GUESS (medium)
+    Struct_140384c10_refObj* refObj = (Struct_140384c10_refObj*)self->virtualMachine;  // src: GUESS (medium)
     if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->unk08, -1) == 1)
         ((PolymorphicObject*)refObj)->DeletingDtor(1);
     // Reset the vtable pointer to this class's.

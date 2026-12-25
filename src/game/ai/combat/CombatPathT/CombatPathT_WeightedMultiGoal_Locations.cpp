@@ -72,7 +72,7 @@ void* CombatPathT_WeightedMultiGoal_Locations::SaveGame_1408eb120(BGSSaveGameBuf
     SKD_FN(1408eb120);
     ((CombatPath*)this)->CombatPath::SaveGame(w);
     CombatPathRequestWeightedMultiGoal_SaveGame(&this->request, w);
-    return ((void* (*)(void* self, void* w))CombatPathDestinationLocations_SaveGame)(&this->unk58, w);
+    return ((void* (*)(void* self, void* w))CombatPathDestinationLocations_SaveGame)(&this->destination, w);
 }
 // sub_1408eb160  name: CombatPathT<CombatPathRequestWeightedMultiGoal,CombatPathDestinationLocations>::LoadGame  // src: LE_MAP (?LoadGame@?$CombatPathT@VCombatPathRequestWeightedMultiGoal@@VCombatPathDestinationLocations@@@@UAEXPAVBGSLoadGameBuffer@@@Z, matched by vtable slot 0x4 of ?$CombatPathT@VCombatPathRequestWeightedMultiGoal@@VCombatPathDestinationLocations@@)
 // sub_1408eb160: dispatch three sub-objects; if state at +0x14 == 6, run sub_1408d8fd0 on self.
@@ -81,7 +81,7 @@ void* CombatPathT_WeightedMultiGoal_Locations::LoadGame_1408eb160(BGSLoadGameBuf
     SKD_FN(1408eb160);
     ((CombatPath*)this)->CombatPath::LoadGame(buf);
     sub_1408da930(&this->request, buf);
-    Opaque_1408eb160_subResult* subResult = (Opaque_1408eb160_subResult*)(((void* (*)(void* self, BGSLoadGameBuffer* buf /* src: GUESS (medium) */))CombatPathDestinationLocations_LoadGame)(&this->unk58, buf));  // src: GUESS (low)
+    Opaque_1408eb160_subResult* subResult = (Opaque_1408eb160_subResult*)(((void* (*)(void* self, BGSLoadGameBuffer* buf /* src: GUESS (medium) */))CombatPathDestinationLocations_LoadGame)(&this->destination, buf));  // src: GUESS (low)
     // state 6 needs an extra hook on the owner
     if ((int)this->state == 6) {
         CombatPath_Queue((CombatPath*)this);
@@ -108,12 +108,12 @@ long long CombatPathT_WeightedMultiGoal_Locations::Destruct_1408eb280(char flags
     (*(void**)self) = CombatPathT_CombatPathRequestWeightedMultiGoal_CombatPathDestinationLocations_vftable;
     CombatPath_Stop((CombatPath*)self);
     // +0x58 holds a buffer (BSTArrayBase); free it only if allocated
-    if (self->unk58) {
-        BSTArrayHeapAllocator_Deallocate((void**)&*(long long*)&self->unk58);
+    if (self->destination) {
+        BSTArrayHeapAllocator_Deallocate((void**)&*(long long*)&self->destination);
         self->unk68 = 0;
     }
     BSTArrayBase_dtor_e0ca0(&*(int*)&self->unk68);
-    BSTArrayHeapAllocator_dtor(&*(long long*)&self->unk58);
+    BSTArrayHeapAllocator_dtor(&*(long long*)&self->destination);
     CombatPathT_Reset(&(*(unsigned char(*)[32])(&self->request)));
     // base dtor (CombatPath::~CombatPath)
     ((void (*)(void*))CombatPath_dtor_d8c20)(self);

@@ -16,7 +16,7 @@ struct BSResourceCacheSlot {
     int32_t unk0C;                            // 0C  std::int32_t
     void* payload;                            // 10  // src: GUESS (confidence: medium) +0x10 (old: unk10)
     void* node;                               // 18  // src: GUESS (confidence: medium) +0x18 (old: unk18)
-    void* unk20;                              // 20
+    void* name;                               // 20  // src: GUESS (confidence: high) (string released on recycle and used as the file name of the pending load)
 };
 
 static_assert(sizeof(BSResourceCacheSlot) == 0x28, "BSResourceCacheSlot layout");
@@ -25,4 +25,4 @@ static_assert(offsetof(BSResourceCacheSlot, refCount) == 0x08, "BSResourceCacheS
 static_assert(offsetof(BSResourceCacheSlot, unk0C) == 0x0C, "BSResourceCacheSlot layout");
 static_assert(offsetof(BSResourceCacheSlot, payload) == 0x10, "BSResourceCacheSlot layout");
 static_assert(offsetof(BSResourceCacheSlot, node) == 0x18, "BSResourceCacheSlot layout");
-static_assert(offsetof(BSResourceCacheSlot, unk20) == 0x20, "BSResourceCacheSlot layout");
+static_assert(offsetof(BSResourceCacheSlot, name) == 0x20, "BSResourceCacheSlot layout");

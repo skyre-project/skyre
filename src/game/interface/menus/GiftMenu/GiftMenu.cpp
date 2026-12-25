@@ -319,8 +319,8 @@ GiftMenu* GiftMenu::Construct() {
     this->root.type = 0;
     this->itemList = 0;
     this->itemCard = 0;
-    BSTArrayHeapAllocator_ctor((char*)&this->unk58);
-    BSTArrayBase_ctor((char*)&this->unk58.size);
+    BSTArrayHeapAllocator_ctor((char*)&this->changedObjects);
+    BSTArrayBase_ctor((char*)&this->changedObjects.size);
     *(void**)&this->totalValueTransferred = 0;
     this->pcControlsReady = false;
     this->menuFlags = 0xa489;
@@ -351,9 +351,9 @@ void GiftMenu::Destruct() {
     (*(void**)this) = GiftMenu_vftable;
     SendHUDMessage_PopHUDMode(str_InventoryMode);
     UIBlurManager_DecrementBlurCount((char*)g_pUIBlurManager);
-    if (this->unk58.data) {
-        BSTArrayHeapAllocator_Deallocate((void**)&this->unk58);
-        this->unk58.size = 0;
+    if (this->changedObjects.data) {
+        BSTArrayHeapAllocator_Deallocate((void**)&this->changedObjects);
+        this->changedObjects.size = 0;
     }
     BSTArrayBase_dtor_e0ca0();
     BSTArrayHeapAllocator_dtor();
@@ -532,7 +532,7 @@ __int64 GiftMenu::ProcessMessage(UIMessage* a2 /* src: GUESS (medium) message pa
             void* innerObj = itemCardPtr->view;  // src: GUESS (low) nested object
             if (innerObj)
                 (*(void(__fastcall**)(void*))(*(uint64_t*)innerObj + 0x228))(innerObj);
-            FreeBlockAndNull((void**)&itemCardPtr->unk28);
+            FreeBlockAndNull((void**)&itemCardPtr->shoutRecoveryText);
             FreeBlockAndNull((void**)&itemCardPtr->infoText);
             if ((itemCardPtr->obj.type & 0x40) != 0) {
                 GFxValue_ObjectInterface_ObjectRelease(itemCardPtr->obj.objectInterface, (char*)itemCardPtr, (int*)itemCardPtr->obj.value);
@@ -581,7 +581,7 @@ __int64 GiftMenu::ProcessMessage(UIMessage* a2 /* src: GUESS (medium) message pa
                 GiftMenu_UpdatePlayerInfo(this);
                 break;
             }
-            Struct_14092ed20_keyArray* keyArray = (Struct_14092ed20_keyArray*)&this->unk58;  // src: GUESS (medium) sorted key array
+            Struct_14092ed20_keyArray* keyArray = (Struct_14092ed20_keyArray*)&this->changedObjects;  // src: GUESS (medium) sorted key array
             bool found = false;
             uint32_t pos = 0xFFFFFFFF;  // src: GUESS (medium) binary search result
             int count = keyArray->unk10;
@@ -673,18 +673,18 @@ __int64 GiftMenu::ProcessMessage(UIMessage* a2 /* src: GUESS (medium) message pa
             Menu_SendUserEvent(((Struct_14092ed20_evtData_2*)evtData)->unk18, flagResult);
             break;
         }
-        uint32_t newState;  // src: GUESS (medium) next unk74 state
+        uint32_t newState;  // src: GUESS (medium) next sortType state
         if (targetId == g_strSortABC_3) {
-            newState = (self_->unk74 == 1) + 1;
+            newState = (self_->sortType == 1) + 1;
         } else if (targetId == g_strSortWeight_3) {
-            newState = (self_->unk74 != 4) + 3;
+            newState = (self_->sortType != 4) + 3;
         } else if (targetId == g_strSortValue_3) {
-            newState = (self_->unk74 != 6) + 5;
+            newState = (self_->sortType != 6) + 5;
         } else {
             Menu_SendUserEvent(((Struct_14092ed20_evtData_2*)evtData)->unk18, flagResult);
             break;
         }
-        self_->unk74 = newState;
+        self_->sortType = newState;
         GiftMenu_UpdateItemList((char*)this);
         Menu_SendUserEvent(((Struct_14092ed20_evtData_2*)evtData)->unk18, flagResult);
         break;
@@ -827,8 +827,8 @@ GiftMenu* GiftMenu::Create() {
         gift->root.type = 0;
         gift->itemList = nullptr;
         gift->itemCard = nullptr;
-        ((char* (*)(void* a))BSTArrayHeapAllocator_ctor)(&gift->unk58);  // src: GUESS (low)
-        ((char* (*)(void* a))BSTArrayBase_ctor)(&gift->unk58.size);  // src: GUESS (low)
+        ((char* (*)(void* a))BSTArrayHeapAllocator_ctor)(&gift->changedObjects);  // src: GUESS (low)
+        ((char* (*)(void* a))BSTArrayBase_ctor)(&gift->changedObjects.size);  // src: GUESS (low)
         *(void**)&gift->totalValueTransferred = nullptr;
         gift->pcControlsReady = 0;
         gift->menuFlags = 0xA489;

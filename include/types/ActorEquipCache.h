@@ -11,9 +11,9 @@
 
 
 struct ActorEquipCache {
-    void* unk00;                              // 00
+    void* extraList;                          // 00  // src: GUESS (confidence: medium) (cached worn item data, passed to RemoveItem as the extra data list)
     unsigned char _pad_8[0x8];
-    void* unk10;                              // 10
+    void* equipSlot;                          // 10  // src: GUESS (confidence: high) (compared with left hand slot and tested for slot conflicts)
     void* unk18;                              // 18
     char unk20;                               // 20
     unsigned char _pad_21[0x3];
@@ -22,8 +22,8 @@ struct ActorEquipCache {
 };
 
 static_assert(sizeof(ActorEquipCache) == 0x28, "ActorEquipCache layout");
-static_assert(offsetof(ActorEquipCache, unk00) == 0x00, "ActorEquipCache layout");
-static_assert(offsetof(ActorEquipCache, unk10) == 0x10, "ActorEquipCache layout");
+static_assert(offsetof(ActorEquipCache, extraList) == 0x00, "ActorEquipCache layout");
+static_assert(offsetof(ActorEquipCache, equipSlot) == 0x10, "ActorEquipCache layout");
 static_assert(offsetof(ActorEquipCache, unk18) == 0x18, "ActorEquipCache layout");
 static_assert(offsetof(ActorEquipCache, unk20) == 0x20, "ActorEquipCache layout");
 static_assert(offsetof(ActorEquipCache, unk24) == 0x24, "ActorEquipCache layout");

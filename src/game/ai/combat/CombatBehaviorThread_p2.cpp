@@ -456,13 +456,13 @@ void CombatBehaviorThread::Destruct_140872c20() {
         }
     }
 
-    void** ownedA = &self->unk170;  // src: GUESS (medium) owned BSTArray at +0x170
-    if (self->unk168 >= 0) ownedA = (void**)self->unk170;
+    void** ownedA = &self->childrenStorage;  // src: GUESS (medium) owned BSTArray at +0x170
+    if (self->childrenCapacity >= 0) ownedA = (void**)self->childrenStorage;
     if (ownedA != 0) {
-        BSTSmallArrayHeapAllocatorCore_Deallocate(&self->unk168);
-        self->unk190 = 0;
+        BSTSmallArrayHeapAllocatorCore_Deallocate(&self->childrenCapacity);
+        self->childCount = 0;
     }
-    BSTArrayBase_dtor_e0ca0(&self->unk190);
+    BSTArrayBase_dtor_e0ca0(&self->childCount);
 
     void** ownedB = &self->unk18;  // src: GUESS (medium) owned BSTArray at +0x18
     if (self->unk10 >= 0) ownedB = (void**)self->unk18;

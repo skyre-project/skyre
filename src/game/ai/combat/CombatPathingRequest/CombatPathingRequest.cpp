@@ -75,7 +75,7 @@ CombatPathingRequest* CombatPathingRequest::Construct_140887c50(CombatPathingReq
     *(void**)this = CombatPathingRequest_vftable;
     this->actorHandle = other->actorHandle;
     this->flags = other->flags;
-    this->unk108 = other->unk108;
+    this->searchRadius = other->searchRadius;
     this->updatingPath = other->updatingPath;
     // the copied pointer at +0x110 gains a reference
     volatile long* refPtr = (volatile long*)other->updatingPath;  // src: GUESS (medium)
@@ -94,7 +94,7 @@ CombatPathingRequest* CombatPathingRequest::Construct() {
     // 8-byte clear of the target slot at 0x100 (unk100 + unk104)
     *(void**)&this->actorHandle = 0;
     // 0x7f7fffff is FLT_MAX as float bits (search radius)
-    this->unk108 = 0x7f7fffff;
+    this->searchRadius = 0x7f7fffff;
     this->updatingPath = 0;
     return this;
 }
@@ -119,7 +119,7 @@ long long CombatPathingRequest::CopyTo(CombatPathingRequest* apRequest /* name s
     this->BSPathingRequest::CopyTo(apRequest);
     apRequest->actorHandle = this->actorHandle;
     apRequest->flags = this->flags;
-    apRequest->unk108 = this->unk108;
+    apRequest->searchRadius = this->searchRadius;
     long long retval = (long long)this->updatingPath;  // this: GUESS (medium) (value returned on exit)
     volatile long* oldRef = *(volatile long**)&apRequest->updatingPath;  // this: GUESS (medium) (ref previously held by dst)
     if ((volatile long*)retval != oldRef) {
@@ -180,7 +180,7 @@ void CombatPathingRequest::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer /* name 
         }
     }
     ((void (*)(char*, char*, unsigned, unsigned, unsigned))BGSSaveGameBuffer_SaveDataEndian)((char*)apSaveGameBuffer, (char*)&this->flags, 4, 4, 0);
-    ((void (*)(char*, char*, unsigned, unsigned, unsigned))BGSSaveGameBuffer_SaveDataEndian)((char*)apSaveGameBuffer, (char*)&this->unk108, 4, 4, 0);
+    ((void (*)(char*, char*, unsigned, unsigned, unsigned))BGSSaveGameBuffer_SaveDataEndian)((char*)apSaveGameBuffer, (char*)&this->searchRadius, 4, 4, 0);
     (*(void (**)(void*, char*))(*(char**)g.v + 0x68))(g.v, (char*)&this->updatingPath);
     CombatObject_Save(apSaveGameBuffer, nullptr);
 }
@@ -205,7 +205,7 @@ void CombatPathingRequest::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer /* name 
     }
     this->actorHandle = unk100Value;
     apLoadGameBuffer->LoadDataEndian(&this->flags, 4);
-    apLoadGameBuffer->LoadDataEndian(&this->unk108, 4);
+    apLoadGameBuffer->LoadDataEndian(&this->searchRadius, 4);
     (*(void (**)(void*, void*))(*(char**)g.v + 0x70))(g.v, &this->updatingPath);
     CombatProjectileAimController* held = 0;  // src: GUESS (low)
     CombatProjectileAimController* heldCopy = 0;  // src: GUESS (low)

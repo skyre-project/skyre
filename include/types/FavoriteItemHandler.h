@@ -11,9 +11,9 @@
 
 struct FavoriteItemHandler {
     void* __vftable;                          // 00
-    clib::BSTArray<void> unk08;               // 08  BSTArray<void>
+    clib::BSTArray<void> recentItems;         // 08  BSTArray<void>  // src: GUESS (confidence: medium) (each attack event appends its item; the oldest is dropped when the array is full)
 };
 
 static_assert(sizeof(FavoriteItemHandler) == 0x20, "FavoriteItemHandler layout");
 static_assert(offsetof(FavoriteItemHandler, __vftable) == 0x00, "FavoriteItemHandler layout");
-static_assert(offsetof(FavoriteItemHandler, unk08) == 0x08, "FavoriteItemHandler layout");
+static_assert(offsetof(FavoriteItemHandler, recentItems) == 0x08, "FavoriteItemHandler layout");

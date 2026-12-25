@@ -205,12 +205,12 @@ void* BSTweenerModifier::modify(hkbContext* unusedArg /* src: FO4_PDB */ /* src:
         __m128 blendSplat = _mm_shuffle_ps(blend, blend, 0);  // src: GUESS (medium) (blend broadcast to all lanes)
         Struct_140bbc1b0_buf* buf = (Struct_140bbc1b0_buf*)*(char**)inOut;  // src: GUESS (medium) (output buffer base)
         *(__m128*)((char*)buf + buf->unk14) = _mm_add_ps(
-            _mm_mul_ps(_mm_sub_ps(*(__m128*)kVec4_1_copy2, blendSplat), *(__m128*)&this->unk90),
+            _mm_mul_ps(_mm_sub_ps(*(__m128*)kVec4_1_copy2, blendSplat), *(__m128*)&this->startPosition),
             _mm_mul_ps(*(__m128*)&this->targetPosition, blendSplat));
     }
     if (this->tweenRotation) {
         __m128 blendOut;  // src: GUESS (medium) (secondary blend result)
-        ::sub_140bbc2e0(this, (char*)&this->unkA0[0], (char*)&this->targetRotation[0], _mm_cvtss_f32(blend), &blendOut);  // retail: the blend factor in xmm3 (was the TLS pointer)
+        ::sub_140bbc2e0(this, (char*)&this->startRotation[0], (char*)&this->targetRotation[0], _mm_cvtss_f32(blend), &blendOut);  // retail: the blend factor in xmm3 (was the TLS pointer)
         Struct_140bbc1b0_buf* buf = (Struct_140bbc1b0_buf*)*(char**)inOut;  // src: GUESS (low)
         *(__m128*)&((Struct_140bbc1b0_buf_b*)((char*)buf + buf->unk14))->unk10[0] = blendOut;
     }

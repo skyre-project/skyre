@@ -1472,7 +1472,7 @@ void AIProcess::AddQueuedItem(Actor* ctx /* src: GUESS (low) */, bool flag /* sr
     if (node) {
         while (!found) {
             found = node->unk40 == flag && node->unk08 == ((void*)key) &&
-                    (long long)id->unk00 == node->unk10 && (long long)id->unk10 == node->unk20;
+                    (long long)id->extraList == node->unk10 && (long long)id->equipSlot == node->unk20;
             link = (char**)node;
             node = (Struct_140720f80_node*)node->unk00;
             if (!node) {
@@ -1486,7 +1486,7 @@ void AIProcess::AddQueuedItem(Actor* ctx /* src: GUESS (low) */, bool flag /* sr
         newNode->p8 = key;
         newNode->c40 = flag;
         *(__m128i*)((char*)newNode + 0x10) = _mm_loadu_si128((__m128i*)id);
-        *(__m128i*)((char*)newNode + 0x20) = _mm_loadu_si128((__m128i*)&id->unk10);
+        *(__m128i*)((char*)newNode + 0x20) = _mm_loadu_si128((__m128i*)&id->equipSlot);
         *(double*)((char*)newNode + 0x30) = *(double*)((char*)id + 0x20);
         QueuedItem_QueueFiles(newNode, ctx);
         *link = (char*)newNode;

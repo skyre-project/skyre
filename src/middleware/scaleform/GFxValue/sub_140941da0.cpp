@@ -72,9 +72,9 @@ static __forceinline void** PlaceForWeapon(BestItems* self, const Form* weapon) 
 }
 
 extern "C" int sub_140941da0(BestItems* self, ContainerMenuItemEntry* item) {
-    if (!item->unk08)
+    if (!item->inventoryEntry)
         return 1;
-    auto* form = (const Form*)item->unk08->boundObject;
+    auto* form = (const Form*)item->inventoryEntry->boundObject;
     void** place = nullptr;
     if (form->formType == kFormArmor)
         place = PlaceForArmor(self, form);

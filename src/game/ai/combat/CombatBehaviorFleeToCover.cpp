@@ -451,8 +451,8 @@ void CombatBehaviorFleeToCover::Update() {
 void* CombatBehaviorFleeToCover::SaveGame(BGSSaveGameBuffer* stream /* src: GUESS (medium) */) {
     SKD_FN(1408a07a0);
     CombatBehaviorFleeToCover* items /* src: GUESS (medium) */ = this;
-    CombatObject_Save(stream, items->unk00);
-    CombatObject_Save(stream, items->unk08);
+    CombatObject_Save(stream, items->combatPath);
+    CombatObject_Save(stream, items->coverSearch);
     CombatObject_Save(stream, items->coverSearchResult);
     return 0;  // the helper results are discarded; the return value is always 0
 }
@@ -461,8 +461,8 @@ void* CombatBehaviorFleeToCover::SaveGame(BGSSaveGameBuffer* stream /* src: GUES
 CombatProjectileAimController* CombatBehaviorFleeToCover::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */) {
     SKD_FN(1408a07f0);
     CombatBehaviorFleeToCover* slots /* src: GUESS (medium) */ = this;
-    RefSwap(&*(char**)&slots->unk00, (char*)sub_140855090(stream));
-    RefSwap(&*(char**)&slots->unk08, (char*)sub_140855090(stream));
+    RefSwap(&*(char**)&slots->combatPath, (char*)sub_140855090(stream));
+    RefSwap(&*(char**)&slots->coverSearch, (char*)sub_140855090(stream));
     CombatProjectileAimController* result = sub_140855090(stream);  // src: GUESS (medium) third value is returned to the caller
     RefSwap(&*(char**)&slots->coverSearchResult, (char*)result);
     return result;

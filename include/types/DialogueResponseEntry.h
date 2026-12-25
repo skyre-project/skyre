@@ -18,17 +18,17 @@ struct DialogueResponseEntry {
     uint8_t unk11;                            // 11  std::uint8_t
     uint8_t unk12;                            // 12  std::uint8_t
     unsigned char _pad_13[0x5];
-    void* unk18;                              // 18
+    void* responses;                          // 18  // src: GUESS (confidence: high) (Head of the list the constructor fills with a DialogueResponse per response text)
     void* unk20;                              // 20
     void* unk28;                              // 28
     void* unk30;                              // 30
     void* unk38;                              // 38
-    void* unk40;                              // 40
+    void* currentResponse;                    // 40  // src: GUESS (confidence: medium) (Set to the head of the response list; PlayNext code reads the response through it)
     uint8_t flags;                            // 48  std::uint8_t  // src: GUESS (confidence: medium) +0x48 (old: unk48)
     uint8_t unk49;                            // 49  std::uint8_t
     uint8_t unk4A;                            // 4A  std::uint8_t
     unsigned char _pad_4B[0x5];
-    void* unk50;                              // 50
+    void* topic;                              // 50  // src: GUESS (confidence: medium) (Constructor stores its TESTopic argument; CreateMenuTopic reads the topic subtype)
 };
 
 static_assert(sizeof(DialogueResponseEntry) == 0x58, "DialogueResponseEntry layout");
@@ -37,13 +37,13 @@ static_assert(offsetof(DialogueResponseEntry, formId) == 0x08, "DialogueResponse
 static_assert(offsetof(DialogueResponseEntry, unk10) == 0x10, "DialogueResponseEntry layout");
 static_assert(offsetof(DialogueResponseEntry, unk11) == 0x11, "DialogueResponseEntry layout");
 static_assert(offsetof(DialogueResponseEntry, unk12) == 0x12, "DialogueResponseEntry layout");
-static_assert(offsetof(DialogueResponseEntry, unk18) == 0x18, "DialogueResponseEntry layout");
+static_assert(offsetof(DialogueResponseEntry, responses) == 0x18, "DialogueResponseEntry layout");
 static_assert(offsetof(DialogueResponseEntry, unk20) == 0x20, "DialogueResponseEntry layout");
 static_assert(offsetof(DialogueResponseEntry, unk28) == 0x28, "DialogueResponseEntry layout");
 static_assert(offsetof(DialogueResponseEntry, unk30) == 0x30, "DialogueResponseEntry layout");
 static_assert(offsetof(DialogueResponseEntry, unk38) == 0x38, "DialogueResponseEntry layout");
-static_assert(offsetof(DialogueResponseEntry, unk40) == 0x40, "DialogueResponseEntry layout");
+static_assert(offsetof(DialogueResponseEntry, currentResponse) == 0x40, "DialogueResponseEntry layout");
 static_assert(offsetof(DialogueResponseEntry, flags) == 0x48, "DialogueResponseEntry layout");
 static_assert(offsetof(DialogueResponseEntry, unk49) == 0x49, "DialogueResponseEntry layout");
 static_assert(offsetof(DialogueResponseEntry, unk4A) == 0x4A, "DialogueResponseEntry layout");
-static_assert(offsetof(DialogueResponseEntry, unk50) == 0x50, "DialogueResponseEntry layout");
+static_assert(offsetof(DialogueResponseEntry, topic) == 0x50, "DialogueResponseEntry layout");

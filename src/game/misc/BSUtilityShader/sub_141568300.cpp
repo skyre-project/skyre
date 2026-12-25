@@ -119,11 +119,11 @@ extern "C" void sub_141568300(Struct_1415673f0* self /* src: GUESS (medium) */,
         D3DXMatrixTranspose_a9c78(dstBase, mtx);
     }
 
-    if (entry->unk558) {
+    if (entry->hasFocusShadows) {
         float* dst = buf + shaderCfg->unk45;  // src: GUESS (medium)
         unsigned int cnt = g_ProcessPendingHandleQueue_BSTArrayBase;  // src: GUESS (medium)
         for (matIdx = 0; matIdx < cnt; ++matIdx) {
-            memcpy(mtx, (char*)&((Struct_141568300_unk160_el*)(&entry->unk160[0]))[(size_t)matIdx], 0x40);
+            memcpy(mtx, (char*)&((Struct_141568300_unk160_el*)(&entry->focusShadowMaps[0]))[(size_t)matIdx], 0x40);
             translateRow3(mtx, tx, ty, tz);
             D3DXMatrixTranspose_a9c78(tmp, mtx);
             copy30(dst, tmp);

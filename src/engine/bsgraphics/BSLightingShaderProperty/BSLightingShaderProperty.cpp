@@ -405,8 +405,8 @@ void BSLightingShaderProperty::LoadBinary(NiStream* stream /* src: GUESS (high) 
     NiColor_LoadBinary(&color, stream);
     BSLightingEmissiveSettings* emissive = (BSLightingEmissiveSettings*)this->emissiveColor;  // src: GUESS (medium) (NiColor written from the stream)
     if (emissive && (*(unsigned int*)&this->flags & 0x400000) != 0) {
-        emissive->unk00 = color.rg;
-        emissive->unk08 = color.b;
+        emissive->redGreen = color.rg;
+        emissive->blue = color.b;
     }
     NiBinaryStream* binStream2 = stream->iStr;  // src: GUESS (low) (second read of the same binary stream)
     readSize = 4;
@@ -448,7 +448,7 @@ unsigned int BSLightingShaderProperty::LinkObject_141518970(NiStream* kStream /*
                 memset(mem, 0, 0x58u);
                 NiObject_ctor((void**)newObj);
                 *(void**)newObj = BSShaderTextureSet_vftable;
-                EHVectorConstructorIterator(&newObj->unk10[0], 8, 9,
+                EHVectorConstructorIterator(&newObj->texturePaths[0], 8, 9,
                                             (void(__cdecl*)(void*))BSFixedString_ctor_9a7d0,
                                             (void(__cdecl*)(void*))BSFixedString_Release);
             } else {
@@ -551,14 +551,14 @@ BSLightingShaderProperty* BSLightingShaderProperty::Construct() {
     *(unsigned long long*)&self->emissiveMult = 0x3F800000u;
     *(unsigned*)&self->specularLODFade = 0x3F800000u;
     *(unsigned*)&self->envmapLODFade = 0x3F800000u;
-    *(unsigned long long*)&self->unk108 = 0x3F800000u;
+    *(unsigned long long*)&self->landBlendFade = 0x3F800000u;
     *(unsigned long long*)&self->projectedUVParams.green = 0;
     *(unsigned int*)&self->projectedUVParams.alpha = 0;
     *(unsigned int*)&self->projectedUVColor.red = 0x3F19999Au;
     *(unsigned int*)&self->projectedUVColor.green = 0x3F333333u;
     *(unsigned int*)&self->projectedUVColor.blue = 0x3F4CCCCDu;
     *(unsigned int*)&self->projectedUVColor.alpha = 0x3F800000u;
-    self->unk12C = -1;
+    self->pendingTechniqueID = -1;
     // pad130 and the two queue indices are written as one dword
     *(unsigned*)&self->pad130 = 0x201FFFFu;
     clib::BSShaderPropertyLightData* lightingLightData = &self->lightingLightData;  // src: GUESS (medium)
@@ -1291,7 +1291,7 @@ __forceinline PassList* GetShadowMapPasses(BSLightingShaderProperty* property, B
     const bool isDecal = (flags & kAnyDecal) != 0;
     const bool isHairDecal = isDecal && (flags & kHairTint);
     const bool isStippled = bEnableStippleFade_Display && isDepth && fadeNode->canStippleFade && fadeNode->currentFade < 1.0f && !isBlended && !(flags & kScreendoorAlphaFade);
-    const bool isLandBlending = (flags & (kMultiTextureLandscape | kNoLODLandBlend)) && property->unk108 < 1.0f && isDepth;
+    const bool isLandBlending = (flags & (kMultiTextureLandscape | kNoLODLandBlend)) && property->landBlendFade < 1.0f && isDepth;
     if (isHairDecal && (!(flags & kZBufferWrite) || !isBlended))
         return nullptr;
     if (fadeNode->currentFade * MaterialAlpha(property) < 1.0f && !isStippled)
@@ -1773,8 +1773,8 @@ unsigned int BSLightingShaderProperty::CopyMembers_141518700(BSLightingShaderPro
     if (*(unsigned int*)&this->flags & 0x400000) {
         // flag set on this: copy payload into dst's existing buffer
         BSLightingEmissiveSettings* dstData = (BSLightingEmissiveSettings*)dst->emissiveColor;  // this: GUESS (medium)
-        dstData->unk00 = *(double*)emissiveData;
-        dstData->unk08 = ((Struct_141518700_emissiveData*)emissiveData)->unk08;
+        dstData->redGreen = *(double*)emissiveData;
+        dstData->blue = ((Struct_141518700_emissiveData*)emissiveData)->unk08;
     } else {
         // flag not set on this: release dst's buffer if it owns one, then take this's pointer
         if (*(unsigned int*)&dstBytes->flags & 0x400000)

@@ -59,7 +59,7 @@ unsigned long long* SkyrimScript___A0xbceaf3ce__ScrollCastFunctor::Cast(unsigned
     SKD_FN(140a31a70);
     if (this->scrollItem != nullptr) {
         HandleGuard src;  // src: GUESS (medium)
-        BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)&this->unk18[0], &src.p);
+        BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)&this->sourceHandle[0], &src.p);
         HandleGuard tgt;  // src: GUESS (medium)
         BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)&this->unk1C[0], &tgt.p);
         char* targetRef = tgt.p;  // src: GUESS (medium)
@@ -127,7 +127,7 @@ bool SkyrimScript___A0xbceaf3ce__ScrollCastFunctor::sub_140a31d10(SaveStorageWra
     unsigned int childId = 0;  // src: GUESS (medium) (value read from child at +0x14, zero if no child)
     if (child)
         childId = child->formID;
-    return baseValid && sub_1409cf9b0(target, childId) && sub_1409d1ad0(target, (int*)&this->unk18[0]) && sub_1409d1ad0(target, (int*)&this->unk1C[0]);
+    return baseValid && sub_1409cf9b0(target, childId) && sub_1409d1ad0(target, (int*)&this->sourceHandle[0]) && sub_1409d1ad0(target, (int*)&this->unk1C[0]);
 }
 
 // sub_140a31d90  name: SkyrimScript::`anonymous namespace'::ScrollCastFunctor::Load  // src: LE_MAP (by vtable slot, confidence: high: slot 0x6 of SkyrimScript::DelayFunctor; the LE vtables of the classes with this slot have it there)
@@ -145,7 +145,7 @@ unsigned int SkyrimScript___A0xbceaf3ce__ScrollCastFunctor::Load(BSMemStorage* s
             goto L10;
         this->scrollItem = form;
     }
-    if (SkyrimScript_LoadObjectReferenceHandle(source, (int*)&this->unk18[0]) && SkyrimScript_LoadObjectReferenceHandle(source, (int*)&this->unk1C[0])) {
+    if (SkyrimScript_LoadObjectReferenceHandle(source, (int*)&this->sourceHandle[0]) && SkyrimScript_LoadObjectReferenceHandle(source, (int*)&this->unk1C[0])) {
         result = 1;
         goto L11;
     }

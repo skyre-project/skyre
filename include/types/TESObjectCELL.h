@@ -154,11 +154,11 @@ struct TESObjectCELL : public TESForm, public TESFullName {
     unsigned char _pad_7C[0x4];
     NavMeshArray* navMeshes;                  // 80
     clib::BSTScatterTable references;         // 88  BSTSet<NiPointer<TESObjectREFR>>
-    TESForm* unk0B8;                          // B8
+    TESForm* firstReference;                  // B8  // src: GUESS (confidence: medium) (reference-counted pointer set when the cell's reference set first gets one entry)
     clib::BSTArray<TESObjectREFR*> objectList; // C0  BSTArray<TESObjectREFR*>
-    clib::BSTArray<void*> unk0D8;             // D8  BSTArray<void*>
+    clib::BSTArray<void*> autoWaterObjects;   // D8  BSTArray<void*>  // src: GUESS (confidence: high) (InitHavokForPlaceableWater appends the auto water objects here)
     clib::BSTArray<void*> waterObjects;       // F0  BSTArray<BGSWaterCollisionManager::BGSWaterUpdateI*>
-    clib::BSTArray<void*> unk108;             // 108  BSTArray<void*>
+    clib::BSTArray<void*> waterfallObjects;   // 108  BSTArray<void*>  // src: GUESS (confidence: high) (InitHavokForWaterfall appends here; DetachWaterfallHavok searches it)
     clib::BSSpinLock spinLock;                // 120  mutable BSSpinLock
     TESWorldSpace* worldSpace;                // 128
     LOADED_CELL_DATA* loadedData;             // 130
@@ -457,11 +457,11 @@ static_assert(offsetof(TESObjectCELL, cellLand) == 0x70, "TESObjectCELL layout")
 static_assert(offsetof(TESObjectCELL, waterHeight) == 0x78, "TESObjectCELL layout");
 static_assert(offsetof(TESObjectCELL, navMeshes) == 0x80, "TESObjectCELL layout");
 static_assert(offsetof(TESObjectCELL, references) == 0x88, "TESObjectCELL layout");
-static_assert(offsetof(TESObjectCELL, unk0B8) == 0xB8, "TESObjectCELL layout");
+static_assert(offsetof(TESObjectCELL, firstReference) == 0xB8, "TESObjectCELL layout");
 static_assert(offsetof(TESObjectCELL, objectList) == 0xC0, "TESObjectCELL layout");
-static_assert(offsetof(TESObjectCELL, unk0D8) == 0xD8, "TESObjectCELL layout");
+static_assert(offsetof(TESObjectCELL, autoWaterObjects) == 0xD8, "TESObjectCELL layout");
 static_assert(offsetof(TESObjectCELL, waterObjects) == 0xF0, "TESObjectCELL layout");
-static_assert(offsetof(TESObjectCELL, unk108) == 0x108, "TESObjectCELL layout");
+static_assert(offsetof(TESObjectCELL, waterfallObjects) == 0x108, "TESObjectCELL layout");
 static_assert(offsetof(TESObjectCELL, spinLock) == 0x120, "TESObjectCELL layout");
 static_assert(offsetof(TESObjectCELL, worldSpace) == 0x128, "TESObjectCELL layout");
 static_assert(offsetof(TESObjectCELL, loadedData) == 0x130, "TESObjectCELL layout");

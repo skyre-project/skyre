@@ -150,12 +150,12 @@ extern "C" long long sub_14151d030(BSLightingShaderProperty* a1, int a2);
 // Clears pending flags in the object at +0x12c, calling sub_14154acd0 on the global manager for each change.
 void BSLightingShaderProperty::FlushPendingFlags() {
     SKD_FN(141519380);
-    if (BSLightingShader_pInstance && this->unk12C != 0xFFFFFFFFu) {
-        sub_14154acd0(BSLightingShader_pInstance, this->unk12C);
-        unsigned int flags = this->unk12C;  // src: GUESS (medium)
+    if (BSLightingShader_pInstance && this->pendingTechniqueID != 0xFFFFFFFFu) {
+        sub_14154acd0(BSLightingShader_pInstance, this->pendingTechniqueID);
+        unsigned int flags = this->pendingTechniqueID;  // src: GUESS (medium)
         if (flags & 0x200) {
             sub_14154acd0(BSLightingShader_pInstance, flags & 0xFFFFFDFFu);
-            flags = this->unk12C;
+            flags = this->pendingTechniqueID;
         }
         if ((flags & 0x3F000000u) == 0x1000000u) {
             unsigned int maskedFlags = flags & 0xC0FFFFFFu;  // src: GUESS (medium)
@@ -164,7 +164,7 @@ void BSLightingShaderProperty::FlushPendingFlags() {
                 sub_14154acd0(BSLightingShader_pInstance, maskedFlags & 0xFFFFFDFFu);
         }
         // Reset the pending-flags slot to its "nothing pending" sentinel.
-        this->unk12C = 0xFFFFFFFFu;
+        this->pendingTechniqueID = 0xFFFFFFFFu;
     }
 }
 

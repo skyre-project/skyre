@@ -40,9 +40,9 @@ struct Console : public IMenu {
 
     void* opcode;                             // 30
     uint64_t unk38;                           // 38  std::uint64_t
-    int32_t unk40;                            // 40  std::int32_t
+    int32_t pickRefCount;                     // 40  std::int32_t  // src: GUESS (confidence: high) (bound that the selected pick index is checked against)
     unsigned char _pad_44[0x4];
-    uint32_t unk48;                           // 48  std::uint32_t
+    uint32_t selectedPickIndex;               // 48  std::uint32_t  // src: GUESS (confidence: high) (stepped by pick next and previous, indexes the pick ref handles)
     uint8_t unk4c;                            // 4C  std::uint8_t
     bool showAchievementWarning;              // 4D
     bool ctrlKeyHeld;                         // 4E
@@ -80,8 +80,8 @@ static_assert(offsetof(Console, pad24) == 0x24, "Console layout");
 static_assert(offsetof(Console, fxDelegate) == 0x28, "Console layout");
 static_assert(offsetof(Console, opcode) == 0x30, "Console layout");
 static_assert(offsetof(Console, unk38) == 0x38, "Console layout");
-static_assert(offsetof(Console, unk40) == 0x40, "Console layout");
-static_assert(offsetof(Console, unk48) == 0x48, "Console layout");
+static_assert(offsetof(Console, pickRefCount) == 0x40, "Console layout");
+static_assert(offsetof(Console, selectedPickIndex) == 0x48, "Console layout");
 static_assert(offsetof(Console, unk4c) == 0x4C, "Console layout");
 static_assert(offsetof(Console, showAchievementWarning) == 0x4D, "Console layout");
 static_assert(offsetof(Console, ctrlKeyHeld) == 0x4E, "Console layout");

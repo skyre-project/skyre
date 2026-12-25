@@ -14,7 +14,7 @@ struct SkyrimScript___A0x967a6c5b__FindExactObjectFunctor {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~SkyrimScript___A0x967a6c5b__FindExactObjectFunctor(); // slot 000 (no vtable struct)
 
-    clib::BSFixedString unk08;                // 08  BSFixedString
+    clib::BSFixedString scriptName;           // 08  BSFixedString  // src: GUESS (confidence: medium) (compared with each script object's type name to find the exact one)
     int8_t unk10;                             // 10  std::int8_t
     unsigned char _pad_11[0x7];
 
@@ -24,5 +24,5 @@ struct SkyrimScript___A0x967a6c5b__FindExactObjectFunctor {
 };
 
 static_assert(sizeof(SkyrimScript___A0x967a6c5b__FindExactObjectFunctor) == 0x18, "SkyrimScript___A0x967a6c5b__FindExactObjectFunctor layout");
-static_assert(offsetof(SkyrimScript___A0x967a6c5b__FindExactObjectFunctor, unk08) == 0x08, "SkyrimScript___A0x967a6c5b__FindExactObjectFunctor layout");
+static_assert(offsetof(SkyrimScript___A0x967a6c5b__FindExactObjectFunctor, scriptName) == 0x08, "SkyrimScript___A0x967a6c5b__FindExactObjectFunctor layout");
 static_assert(offsetof(SkyrimScript___A0x967a6c5b__FindExactObjectFunctor, unk10) == 0x10, "SkyrimScript___A0x967a6c5b__FindExactObjectFunctor layout");

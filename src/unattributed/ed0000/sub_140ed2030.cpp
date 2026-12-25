@@ -27,11 +27,11 @@ struct Node {
 }
 
 extern "C" void sub_140ed2030(BSResource___A0xac99f91c__GlobalLocations* self /* src: GUESS (high) */) {
-    if (!self->unk28) return;
-    Node** sortedList = (Node**)&self->unk20;  // src: GUESS (medium)
-    Node** pendingList = (Node**)&self->unk28;  // src: GUESS (medium)
-    Node** freeList = (Node**)&self->unk30;  // src: GUESS (medium)
-    LockGuard outerLock((char*)&self->unk14[0]);  // src: GUESS (low)
+    if (!self->pendingLocations) return;
+    Node** sortedList = (Node**)&self->sortedLocations;  // src: GUESS (medium)
+    Node** pendingList = (Node**)&self->pendingLocations;  // src: GUESS (medium)
+    Node** freeList = (Node**)&self->freeNodes;  // src: GUESS (medium)
+    LockGuard outerLock((char*)&self->listLock[0]);  // src: GUESS (low)
     Node* node = *pendingList;  // src: GUESS (medium)
     *pendingList = 0;
     if (node) {
@@ -42,7 +42,7 @@ extern "C" void sub_140ed2030(BSResource___A0xac99f91c__GlobalLocations* self /*
             unsigned key = node->key;  // src: GUESS (medium)
             char* obj = node->obj;  // src: GUESS (medium)
             {
-                LockGuard innerLock((char*)&self->unk14[0]);  // src: GUESS (low)
+                LockGuard innerLock((char*)&self->listLock[0]);  // src: GUESS (low)
                 Node* match = 0;  // src: GUESS (medium)
                 Node** linkSlot = sortedList;  // src: GUESS (medium)
                 Node* cursor = *sortedList;  // src: GUESS (medium)

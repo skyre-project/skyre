@@ -69,21 +69,21 @@ bool StealthMeter::ProcessMessage(UIMessage* message__p /* src: GUESS (high) */)
     char stealthOn = *(char*)&((HUDData*)payload)->show;  // src: GUESS (medium)
     if ((this->stealthMeter.type & 0x8F) == 8 && (this->sneakAnim.type & 0x8F) == 8) {
         // Only fire the fade/StealthMode event when the flag actually changed.
-        if (stealthOn != (char)this->unk90) {
+        if (stealthOn != (char)this->isStealthModeOn) {
             Opaque_14093a700_fadeTarget* fadeTarget = (Opaque_14093a700_fadeTarget*)*(void**)&this->stealthMeter.value;  // src: GUESS (low)
             Opaque_14093a700_fadeObject* fadeObject = (Opaque_14093a700_fadeObject*)this->stealthMeter.objectInterface;  // src: GUESS (low)
             if (stealthOn) {
                 GFxValue_ObjectInterface_GotoAndPlay_f5e50((void**)fadeObject, fadeTarget, "FadeIn", 0);
                 HUDData_GenerateHUDMessage("StealthMode", true);
-                this->unk88 = fadeState;
+                this->currentPercent = fadeState;
             } else {
                 GFxValue_ObjectInterface_GotoAndPlay_f5e50((void**)fadeObject, fadeTarget, "FadeOut", 0);
                 HUDData_GenerateHUDMessage("StealthMode", false);
             }
         }
-        this->unk8C = fadeState;
-        this->unk90 = stealthOn;
-        this->unk91 = stealthOn;
+        this->targetPercent = fadeState;
+        this->isStealthModeOn = stealthOn;
+        this->forceUpdate = stealthOn;
     }
     return 1;
 }
@@ -92,9 +92,9 @@ bool StealthMeter::ProcessMessage(UIMessage* message__p /* src: GUESS (high) */)
 // sub_14093a7e0: updates stealth meter value and Scaleform state labels.
 char StealthMeter::Update_14093a7e0() {
     SKD_FN(14093a7e0);
-    int cur = this->unk88;  // src: GUESS (medium) current displayed value
-    int target = this->unk8C;  // src: GUESS (medium) target value
-    if (cur != target || this->unk91 != 0) {
+    int cur = this->currentPercent;  // src: GUESS (medium) current displayed value
+    int target = this->targetPercent;  // src: GUESS (medium) target value
+    if (cur != target || this->forceUpdate != 0) {
         float delta = ((float)cur - (float)target) * 0.30000001f;  // src: GUESS (medium) step toward target
         int next;  // src: GUESS (medium) value after this tick
         if (fabsf(delta) >= 1.0f)
@@ -104,7 +104,7 @@ char StealthMeter::Update_14093a7e0() {
 
         // Low flag bits of the sneak text holder; 0x8F masks the state field.
         uint8_t stateBits = *(uint8_t*)&this->sneakTextHolder.type & 0x8F;  // src: GUESS (low) state flags
-        this->unk88 = next;
+        this->currentPercent = next;
         if (stateBits == 8 && (*(uint8_t*)&this->sneakText.type & 0x8F) == 8 && cur != target && next == target) {
             // Target reached: show the matching label and play the sneak anim.
             if (target == 0) {
@@ -117,7 +117,7 @@ char StealthMeter::Update_14093a7e0() {
                 g_pPlayer->StealthMeterChanged(0);
             }
         }
-        int frame = (int)(long long)((float)(int)this->unk88 * 1.01f);  // src: GUESS (medium) anim frame from value
+        int frame = (int)(long long)((float)(int)this->currentPercent * 1.01f);  // src: GUESS (medium) anim frame from value
         return GFxValue_ObjectInterface_GotoAndPlay_f5dc0((void**)this->sneakAnim.objectInterface, (void*)this->sneakAnim.value, frame, 1);
     }
     return 0;
@@ -166,21 +166,21 @@ char StealthMeter::ShowStealthMeter(int frameStamp /* src: GUESS (low) */, bool 
         ret = base->sneakAnim.type & 0x8F;
         if (ret == 8) {
             // Only act when the stealth flag actually changes.
-            if (stealthOn != *(bool*)&base->unk90) {
+            if (stealthOn != *(bool*)&base->isStealthModeOn) {
                 Opaque_14093a700_fadeTarget* hudMenu = (Opaque_14093a700_fadeTarget*)*(void**)&base->stealthMeter.value;  // src: GUESS (low)
                 Opaque_14093a700_fadeObject* hudMovie = (Opaque_14093a700_fadeObject*)base->stealthMeter.objectInterface;  // src: GUESS (low)
                 if (stealthOn) {
                     ((unsigned char (*)(void*, void*, const void*, unsigned char))GFxValue_ObjectInterface_GotoAndPlay_f5e50)(hudMovie, hudMenu, str_FadeIn, 0);
                     ret = ((long long (*)(HUDData* message /* src: GUESS (low) */, char show /* src: GUESS (low) */))HUDData_GenerateHUDMessage)((HUDData*)str_StealthMode, true);  // src: GUESS (low)
-                    base->unk88 = frameStamp;
+                    base->currentPercent = frameStamp;
                 } else {
                     ((unsigned char (*)(void*, void*, const void*, unsigned char))GFxValue_ObjectInterface_GotoAndPlay_f5e50)(hudMovie, hudMenu, str_141976e88, 0);
                     ret = ((long long (*)(HUDData* message /* src: GUESS (low) */, char show /* src: GUESS (low) */))HUDData_GenerateHUDMessage)((HUDData*)str_StealthMode, false);  // src: GUESS (low)
                 }
             }
-            base->unk8C = frameStamp;
-            *(bool*)&base->unk90 = stealthOn;
-            *(bool*)&base->unk91 = stealthOn;
+            base->targetPercent = frameStamp;
+            *(bool*)&base->isStealthModeOn = stealthOn;
+            *(bool*)&base->forceUpdate = stealthOn;
         }
     }
     return ret;  // src: GUESS (low)

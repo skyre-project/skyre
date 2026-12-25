@@ -64,7 +64,7 @@ extern "C" void sub_140870380(Struct_140870380_self* self /* src: GUESS (high) *
         }
         if (cursor == end) break;
         CombatTreeNodeObject* child = (CombatTreeNodeObject*)*cursor;  // src: GUESS (medium) (child node instance)
-        if (child->unk138) {
+        if (child->currentNode) {
             ++cursor;
             continue;
         }

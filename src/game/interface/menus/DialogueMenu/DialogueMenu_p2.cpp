@@ -428,7 +428,7 @@ void DialogueMenu::Construct_14092a530() {
         (*(void**)this) = DialogueMenu_vftable;
         (*(void**)((char*)(this) + 0x30)) = DialogueMenu_vftable_BSTEventSink;
         ::sub_1403cd9e0(UI_pInstance + 8, &(*(void**)((char*)(this) + 0x30)));
-        BSTArray_BSString_dtor((char*)&this->unk38);
+        BSTArray_BSString_dtor((char*)&this->lastTopicTexts);
         (*(void**)((char*)(this) + 0x30)) = BSTEventSink_MenuOpenCloseEvent_vftable;
     } catch (...) {
         throw;
@@ -539,16 +539,16 @@ void DialogueMenu::ShowTopicList(bool resetSelection /* src: GUESS (low) */) {
         if ((uint32_t)argsList.arr.size <= 1) {
             *(uint8_t*)&MenuTopicManager_pInstance->shutMenu = 1;
         } else {
-            uint32_t oldSize = this->unk38.size;  // src: GUESS (medium)
+            uint32_t oldSize = this->lastTopicTexts.size;  // src: GUESS (medium)
             bool same = (oldSize != 0);  // src: GUESS (medium)
-            BSStr* cur = oldSize ? (BSStr*)this->unk38.data : nullptr;  // src: GUESS (medium)
+            BSStr* cur = oldSize ? (BSStr*)this->lastTopicTexts.data : nullptr;  // src: GUESS (medium)
 
             while (true) {
                 bool cond = false;  // src: GUESS (medium)
                 if (same) {
                     stateFlags |= 1;
-                    uint32_t sz = this->unk38.size;  // src: GUESS (medium)
-                    BSStr* end = sz ? ((BSStr*)this->unk38.data + sz) : nullptr;  // src: GUESS (medium)
+                    uint32_t sz = this->lastTopicTexts.size;  // src: GUESS (medium)
+                    BSStr* end = sz ? ((BSStr*)this->lastTopicTexts.data + sz) : nullptr;  // src: GUESS (medium)
                     if (cur != end) {
                         cond = true;
                     }
@@ -595,16 +595,16 @@ void DialogueMenu::ShowTopicList(bool resetSelection /* src: GUESS (low) */) {
             }
 
             uint32_t tmpSize = strArr.size;  // src: GUESS (medium)
-            strArr.size = this->unk38.size;
-            this->unk38.size = tmpSize;
+            strArr.size = this->lastTopicTexts.size;
+            this->lastTopicTexts.size = tmpSize;
 
             uint32_t tmpCap = strArr.cap;  // src: GUESS (medium)
-            strArr.cap = this->unk38.capacity;
-            this->unk38.capacity = tmpCap;
+            strArr.cap = this->lastTopicTexts.capacity;
+            this->lastTopicTexts.capacity = tmpCap;
 
             BSStr* tmpData = strArr.data;  // src: GUESS (medium)
-            strArr.data = (BSStr*)this->unk38.data;
-            this->unk38.data = tmpData;
+            strArr.data = (BSStr*)this->lastTopicTexts.data;
+            this->lastTopicTexts.data = tmpData;
 
             {
                 GFxVal v(resetSelection);

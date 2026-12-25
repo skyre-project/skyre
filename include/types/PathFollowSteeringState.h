@@ -17,7 +17,7 @@ struct PathFollowSteeringState {
     float unk08;                              // 08
     unsigned char _pad_C[0xC];
     void* unk18;                              // 18
-    void* unk20;                              // 20
+    void* pathingSolution;                    // 20  // src: GUESS (confidence: high) (passed to BSPathingSolution functions to find points on the path)
     IMovementState* unk28;                    // 28  (run time: IMovementState)
     unsigned char _pad_30[0x8];
     void* unk38;                              // 38
@@ -30,7 +30,7 @@ static_assert(offsetof(PathFollowSteeringState, unk00) == 0x00, "PathFollowSteer
 static_assert(offsetof(PathFollowSteeringState, unk04) == 0x04, "PathFollowSteeringState layout");
 static_assert(offsetof(PathFollowSteeringState, unk08) == 0x08, "PathFollowSteeringState layout");
 static_assert(offsetof(PathFollowSteeringState, unk18) == 0x18, "PathFollowSteeringState layout");
-static_assert(offsetof(PathFollowSteeringState, unk20) == 0x20, "PathFollowSteeringState layout");
+static_assert(offsetof(PathFollowSteeringState, pathingSolution) == 0x20, "PathFollowSteeringState layout");
 static_assert(offsetof(PathFollowSteeringState, unk28) == 0x28, "PathFollowSteeringState layout");
 static_assert(offsetof(PathFollowSteeringState, unk38) == 0x38, "PathFollowSteeringState layout");
 static_assert(offsetof(PathFollowSteeringState, speedScale) == 0x40, "PathFollowSteeringState layout");

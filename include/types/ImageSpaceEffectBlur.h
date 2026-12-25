@@ -49,7 +49,7 @@ struct ImageSpaceEffectBlur : public ImageSpaceEffect {
 
     // flat union member was: const ImageSpaceEffectBlur_vtbl* vtbl;        // classhdr: vtable access
 
-    int32_t unk90;                            // 90  std::int32_t
+    int32_t blurRadius;                       // 90  std::int32_t  // src: GUESS (confidence: high) (picks the weight table up to 7 and blur shader; compared with fBlurRadius)
     uint8_t brightPass;                       // 94  std::uint8_t  // src: FO4_PDB (confidence: medium) ImageSpaceEffectBlur::bBrightPass (old: unk94)
     uint8_t unk95;                            // 95  std::uint8_t
     unsigned char _pad_96[0x2];
@@ -78,6 +78,6 @@ static_assert(offsetof(ImageSpaceEffectBlur, unk88) == 0x88, "ImageSpaceEffectBl
 static_assert(offsetof(ImageSpaceEffectBlur, pad89) == 0x89, "ImageSpaceEffectBlur layout");
 static_assert(offsetof(ImageSpaceEffectBlur, pad8A) == 0x8A, "ImageSpaceEffectBlur layout");
 static_assert(offsetof(ImageSpaceEffectBlur, pad8C) == 0x8C, "ImageSpaceEffectBlur layout");
-static_assert(offsetof(ImageSpaceEffectBlur, unk90) == 0x90, "ImageSpaceEffectBlur layout");
+static_assert(offsetof(ImageSpaceEffectBlur, blurRadius) == 0x90, "ImageSpaceEffectBlur layout");
 static_assert(offsetof(ImageSpaceEffectBlur, brightPass) == 0x94, "ImageSpaceEffectBlur layout");
 static_assert(offsetof(ImageSpaceEffectBlur, unk95) == 0x95, "ImageSpaceEffectBlur layout");

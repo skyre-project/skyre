@@ -15,9 +15,9 @@ struct CombatBehaviorStalk {
     SKD_METHOD void* LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */); // sub_140898a20
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    void* unk00;                             // 00
+    void* path;                              // 00  // src: GUESS (confidence: high) (Update stores a new combat path here, updates it and releases it)
     uint32_t stalkTimer;                     // 08  // src: FO4_PDB (confidence: medium) (CombatBehaviorStalk::StalkTimer)
     float unk0C;                             // 0C
-    void* unk10;                             // 10
+    void* aimController;                     // 10  // src: GUESS (confidence: high) (Enter stores a new track target aim controller here)
 };
-static_assert(offsetof(CombatBehaviorStalk, unk10) == 0x10, "CombatBehaviorStalk layout");
+static_assert(offsetof(CombatBehaviorStalk, aimController) == 0x10, "CombatBehaviorStalk layout");

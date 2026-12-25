@@ -63,7 +63,7 @@ struct MovementAgentActorAvoider : public MovementAgent {
     MovementControllerNPC* registerInterface; // 38  (run time: MovementControllerNPC)  // src: FO4_PDB +0x38 (old: movementControllerNPC)
     PathingRequest* pathingRequest;           // 40  (run time: PathingRequest)  // src: GUESS (confidence: medium) +0x40 (old: unk40)
     clib::BSTArray<void> avoidActorsA;        // 48  BSTArray<void>  // src: FO4_PDB +0x48 (old: unk48)
-    int32_t unk60;                            // 60  std::int32_t
+    int32_t avoidancePriority;                // 60  std::int32_t  // src: GUESS (confidence: high) (saved and loaded by MovementAvoidancePriority Write/Read; starts at -1)
     int32_t unk64;                            // 64  std::int32_t
     uint32_t state;                           // 68  std::uint32_t  // src: FO4_PDB +0x68 (old: unk68)
     unsigned char _pad_6C[0x4];
@@ -100,6 +100,6 @@ static_assert(offsetof(MovementAgentActorAvoider, myID) == 0x30, "MovementAgentA
 static_assert(offsetof(MovementAgentActorAvoider, registerInterface) == 0x38, "MovementAgentActorAvoider layout");
 static_assert(offsetof(MovementAgentActorAvoider, pathingRequest) == 0x40, "MovementAgentActorAvoider layout");
 static_assert(offsetof(MovementAgentActorAvoider, avoidActorsA) == 0x48, "MovementAgentActorAvoider layout");
-static_assert(offsetof(MovementAgentActorAvoider, unk60) == 0x60, "MovementAgentActorAvoider layout");
+static_assert(offsetof(MovementAgentActorAvoider, avoidancePriority) == 0x60, "MovementAgentActorAvoider layout");
 static_assert(offsetof(MovementAgentActorAvoider, unk64) == 0x64, "MovementAgentActorAvoider layout");
 static_assert(offsetof(MovementAgentActorAvoider, state) == 0x68, "MovementAgentActorAvoider layout");

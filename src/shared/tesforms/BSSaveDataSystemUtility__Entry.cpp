@@ -14,13 +14,13 @@ BSSaveDataSystemUtility__Entry* BSSaveDataSystemUtility__Entry::Entry() {
     this->unk128 = 0;
     this->locationName.data = 0;
     *(unsigned int*)&this->locationName.size = 0;
-    this->unk140.data = 0;
-    *(unsigned int*)&this->unk140.size = 0;
+    this->playTimeText.data = 0;
+    *(unsigned int*)&this->playTimeText.size = 0;
     this->characterName.data = 0;
     *(unsigned int*)&this->characterName.size = 0;
-    this->unk160 = 0;
+    this->headerData = 0;
     this->unk170 = 0;
-    this->unk184 = 0;
+    this->headerDataSize = 0;
     *(unsigned short*)&this->fileNameValid = 0;
     this->unk18A = 0;
     this->saveTypeName.data = 0;

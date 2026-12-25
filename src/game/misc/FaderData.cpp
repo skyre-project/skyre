@@ -21,7 +21,7 @@ extern "C" char DAT_1418eec18[];
 FaderData* FaderData::DeletingDtor(char flag /* src: GUESS (medium) */) {
     SKD_FN(14098d840);
     // refcounted helper at +0x10; release it and destroy when the count hits zero
-    Struct_14098d840_refObj* refObj = (Struct_14098d840_refObj*)this->unk10;  // src: GUESS (medium)
+    Struct_14098d840_refObj* refObj = (Struct_14098d840_refObj*)this->fadeDoneCallback;  // src: GUESS (medium)
     if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->unk08, -1) == 1)
         ((PolymorphicObject*)refObj)->DeletingDtor(1);
     (*(void**)this) = IUIMessageData_vftable;

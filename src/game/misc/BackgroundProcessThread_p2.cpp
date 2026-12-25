@@ -22,7 +22,7 @@ void BackgroundProcessThread::QueueObjectToBucket(clib::BSTArray<void>* obj /* s
     SKD_FN(1401951d0);
     volatile long* refCount = (volatile long*)&obj->capacity;  // src: GUESS (medium)
     if (obj != 0) _InterlockedIncrement(refCount);
-    long long* mgr = (long long*)this->unk70;  // src: GUESS (medium)
+    long long* mgr = (long long*)this->taskQueue;  // src: GUESS (medium)
     // bucket table lookup keyed by bits 16..23 of the object's header word
     SynchronizedQueue* bucket = (SynchronizedQueue*)((char**)*(long long*)&((SynchronizedPriorityQueue*)mgr)->queues)[((unsigned long long)(obj->size >> 0x10 & 0xffU))];  // src: GUESS (low)
     Opaque_1401951d0_objSlot* objSlot = (Opaque_1401951d0_objSlot*)obj;  // src: GUESS (low)

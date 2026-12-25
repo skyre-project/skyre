@@ -42,7 +42,7 @@ struct BGSProcedureGuardExecState : public BGSTypedItem {
 
     // flat union member was: const BGSProcedureGuardExecState_vtbl* vtbl;  // classhdr: vtable access
 
-    IAIWorldLocation* unk08;                  // 08  (run time: IAIWorldLocation)
+    IAIWorldLocation* childExecState;         // 08  (run time: IAIWorldLocation)  // src: GUESS (confidence: high) (created by type name on load, saved, recycled and destroyed here)
     unsigned char _pad_10[0x8];
 
     // ---- class methods (classhdr.py) ----
@@ -54,4 +54,4 @@ struct BGSProcedureGuardExecState : public BGSTypedItem {
 };
 
 static_assert(sizeof(BGSProcedureGuardExecState) == 0x18, "BGSProcedureGuardExecState layout");
-static_assert(offsetof(BGSProcedureGuardExecState, unk08) == 0x08, "BGSProcedureGuardExecState layout");
+static_assert(offsetof(BGSProcedureGuardExecState, childExecState) == 0x08, "BGSProcedureGuardExecState layout");

@@ -80,7 +80,7 @@ void BSPSysMultiTargetEmitterCtlr::EmitParticles(float weight /* src: GUESS (low
     if (slotCount * numSamples < maxCount * numSamples)
         stepCount = slotCount;
 
-    this->unk8C = 0;
+    this->emitTimeCount = 0;
     unsigned int scaledCount = (stepCount * numSamples) / maxCount;  // src: GUESS (low)
     if (scaledCount <= sampleBudget)
         sampleBudget = scaledCount;
@@ -93,26 +93,26 @@ void BSPSysMultiTargetEmitterCtlr::EmitParticles(float weight /* src: GUESS (low
         do {
             ++firstIndex;
             float sampleTime = span - ((float)(long long)firstIndex * invRate);  // src: GUESS (medium)
-            unsigned int capacity = this->unk88;  // src: GUESS (medium)
+            unsigned int capacity = this->emitTimeCapacity;  // src: GUESS (medium)
             if (idx == capacity) {
                 unsigned int newCapacity = capacity ? (2 * capacity) : 1;  // src: GUESS (medium)
                 if (newCapacity != capacity) {
                     float* newBuf = nullptr;  // src: GUESS (medium)
                     if (newCapacity) {
                         newBuf = (float*)crt_NiMalloc(4ULL * newCapacity);
-                        for (unsigned int i = 0; i < this->unk8C; ++i)  // src: GUESS (medium)
+                        for (unsigned int i = 0; i < this->emitTimeCount; ++i)  // src: GUESS (medium)
                         {
-                            newBuf[i] = ((float*)this->unk80)[i];
+                            newBuf[i] = ((float*)this->emitTimes)[i];
                         }
                     }
-                    crt_NiFree((char*)this->unk80);
-                    idx = this->unk8C;
-                    this->unk80 = newBuf;
-                    this->unk88 = newCapacity;
+                    crt_NiFree((char*)this->emitTimes);
+                    idx = this->emitTimeCount;
+                    this->emitTimes = newBuf;
+                    this->emitTimeCapacity = newCapacity;
                 }
             }
-            ((float*)this->unk80)[idx] = sampleTime;
-            idx = ++(this->unk8C);
+            ((float*)this->emitTimes)[idx] = sampleTime;
+            idx = ++(this->emitTimeCount);
             --remaining;
         } while (remaining);
     }
@@ -122,7 +122,7 @@ void BSPSysMultiTargetEmitterCtlr::EmitParticles(float weight /* src: GUESS (low
     NiNode* savedData = emitterObj->emitterObj;  // src: GUESS (low)
     float savedScale = emitterObj->scale;  // src: GUESS (low)
 
-    BSMasterParticleSystem_EmitParticles(this->masterParticleSystem, emitterObj, weight, sampleBudget, this->unk80, slots);  // a5: the full pointer (retail [rsp+0x20] = qword)
+    BSMasterParticleSystem_EmitParticles(this->masterParticleSystem, emitterObj, weight, sampleBudget, this->emitTimes, slots);  // a5: the full pointer (retail [rsp+0x20] = qword)
     ((void (*)(char*, void*))(*(NiPSysVolumeEmitter_vtbl**)(emitterObj))->SetEmitterObj)((char*)emitterObj, savedData);
     emitterObj->scale = savedScale;
 }

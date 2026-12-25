@@ -22,9 +22,9 @@ struct Rec {
 }
 
 extern "C" __int64 sub_1403e1120(_A0xa5eef477__StageItemFinishedCallback* keyRec /* src: GUESS (low) */) {
-    char key_b = keyRec->unk16;  // src: GUESS (medium)
-    short key_w = keyRec->unk14;  // src: GUESS (medium)
-    int key_v = keyRec->unk10;  // src: GUESS (medium)
+    char key_b = keyRec->itemIndex;  // src: GUESS (medium)
+    short key_w = keyRec->stage;  // src: GUESS (medium)
+    int key_v = keyRec->questFormID;  // src: GUESS (medium)
     Struct_1403e1120_singleton* singleton = (Struct_1403e1120_singleton*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (medium)  // holder singleton, subobject at +0xAA8
     Rec rec;  // src: GUESS (medium)  // packed copy of the key fields
     rec.v = key_v;

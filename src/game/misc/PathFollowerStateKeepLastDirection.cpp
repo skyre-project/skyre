@@ -59,9 +59,9 @@ PathFollowerStateKeepLastDirection* PathFollowerStateKeepLastDirection::Construc
     SKD_FN(141246af0);
     IPathFollowerState_ctor((void**)this);  // src: GUESS (low)
     *(void**)this = PathFollowerStateKeepLastDirection_vftable;
-    this->unk08 = NiPoint3_ZERO;
-    this->unk0C = g_HighProcessData_ctor_float;
-    this->unk10 = g_HighProcessData_ctor_float_2;
+    this->lastDirectionX = NiPoint3_ZERO;
+    this->lastDirectionY = g_HighProcessData_ctor_float;
+    this->lastDirectionZ = g_HighProcessData_ctor_float_2;
     *(unsigned int*)&this->lastSpeed = 0;
     this->checkEndReachedFunctor = 0;
     return this;  // src: GUESS (low)
@@ -70,7 +70,7 @@ PathFollowerStateKeepLastDirection* PathFollowerStateKeepLastDirection::Construc
 // sub_141246ba0  name: PathFollowerStateKeepLastDirection::Update  // src: FO4_PDB (PathFollowerStateKeepLastDirection::Update, grow rv6 G2)
 long long PathFollowerStateKeepLastDirection::Update(Struct_141246ba0* owner /* src: GUESS (medium) */, char* outState /* src: GUESS (medium) */) {
     SKD_FN(141246ba0);
-    __m128i stateCopy = _mm_loadu_si128((__m128i*)&this->unk08);  // src: GUESS (low)
+    __m128i stateCopy = _mm_loadu_si128((__m128i*)&this->lastDirectionX);  // src: GUESS (low)
     *(int*)outState = 0x3F800000;
     _mm_storeu_si128((__m128i*)&((Struct_141246ba0_outState*)outState)->unk04[0], stateCopy);
     BSPathingRequest* ownerRef = (BSPathingRequest*)owner->unk18;  // src: GUESS (low)
@@ -101,11 +101,11 @@ long long PathFollowerStateKeepLastDirection::Update(Struct_141246ba0* owner /* 
 long long PathFollowerStateKeepLastDirection::SaveGame(PathingStreamSaveGame* arStream /* name src: FO4_PDB */, void* arFunctorMapper /* name src: FO4_PDB */) {
     SKD_FN(141246c80);
     char* targetVtbl = *(char**)arStream;  // src: GUESS (medium)  // target's vtable pointer, reloaded before each vcall
-    (*(void (**)(void*, float))(targetVtbl + 0x8))(arStream, this->unk08);
+    (*(void (**)(void*, float))(targetVtbl + 0x8))(arStream, this->lastDirectionX);
     targetVtbl = *(char**)arStream;
-    (*(void (**)(void*, float))(targetVtbl + 0x8))(arStream, this->unk0C);
+    (*(void (**)(void*, float))(targetVtbl + 0x8))(arStream, this->lastDirectionY);
     targetVtbl = *(char**)arStream;
-    (*(void (**)(void*, float))(targetVtbl + 0x8))(arStream, this->unk10);
+    (*(void (**)(void*, float))(targetVtbl + 0x8))(arStream, this->lastDirectionZ);
     targetVtbl = *(char**)arStream;
     (*(void (**)(void*, float))(targetVtbl + 0x8))(arStream, this->lastSpeed);
     char* getterVtbl = *(char**)arFunctorMapper;  // src: GUESS (medium)  // getter's vtable pointer
@@ -119,9 +119,9 @@ long long PathFollowerStateKeepLastDirection::SaveGame(PathingStreamSaveGame* ar
 void* PathFollowerStateKeepLastDirection::LoadGame(PathingStreamLoadGame* stream /* src: GUESS (high) */, void* ctx /* src: GUESS (low) */) {
     SKD_FN(141246d00);
     // stream vtbl slot 0x08: read a 32-bit value into each field at +0x08..+0x14
-    ((void (*)(void*, void*))(*(PathingStreamLoadGame_vtbl**)(stream))->DoRead_1)(stream, &this->unk08);
-    ((void (*)(void*, void*))(*(PathingStreamLoadGame_vtbl**)(stream))->DoRead_1)(stream, &this->unk0C);
-    ((void (*)(void*, void*))(*(PathingStreamLoadGame_vtbl**)(stream))->DoRead_1)(stream, &this->unk10);
+    ((void (*)(void*, void*))(*(PathingStreamLoadGame_vtbl**)(stream))->DoRead_1)(stream, &this->lastDirectionX);
+    ((void (*)(void*, void*))(*(PathingStreamLoadGame_vtbl**)(stream))->DoRead_1)(stream, &this->lastDirectionY);
+    ((void (*)(void*, void*))(*(PathingStreamLoadGame_vtbl**)(stream))->DoRead_1)(stream, &this->lastDirectionZ);
     ((void (*)(void*, void*))(*(PathingStreamLoadGame_vtbl**)(stream))->DoRead_1)(stream, &this->lastSpeed);
     uint32_t index = 0xFFFFFFFFu;  // src: GUESS (medium) -- sentinel "no index" default, then read from stream
     stream->DoRead_4(&index);

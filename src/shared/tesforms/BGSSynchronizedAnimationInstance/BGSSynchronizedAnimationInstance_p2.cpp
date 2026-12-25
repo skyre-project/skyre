@@ -367,8 +367,8 @@ struct Marks {
     clib::hkQsTransformf end;           // 30  where it has to be, in the world
     clib::hkQsTransformf startLocal;    // 60  its place in the scene as the animation has it
 };
-static_assert(offsetof(BSSynchronizedClipGenerator, unkB0) == 0x80 + offsetof(Marks, end), "Marks layout");
-static_assert(offsetof(BSSynchronizedClipGenerator, unkE0) == 0x80 + offsetof(Marks, startLocal), "Marks layout");
+static_assert(offsetof(BSSynchronizedClipGenerator, endMarkWorld) == 0x80 + offsetof(Marks, end), "Marks layout");
+static_assert(offsetof(BSSynchronizedClipGenerator, startMarkModel) == 0x80 + offsetof(Marks, startLocal), "Marks layout");
 
 __forceinline Marks& MarksOf(BSSynchronizedClipGenerator* clip) { return *(Marks*)((char*)clip + 0x80); }
 

@@ -24,7 +24,7 @@ struct CrosshairPickData {
     bhkRigidBody* targetCollider;             // 20
     void* pickCollider;                       // 28  NiPointer<bhkSimpleShapePhantom>
     uint32_t collisionInfo;                   // 30  std::uint32_t
-    uint8_t unk34;                            // 34  std::uint8_t
+    uint8_t isCollisionPointOnNavmesh;        // 34  std::uint8_t  // src: GUESS (confidence: medium) (result of finding a navmesh point near the collision point)
     uint8_t unk35;                            // 35  std::uint8_t
     uint16_t unk36;                           // 36  std::uint16_t
 
@@ -41,6 +41,6 @@ static_assert(offsetof(CrosshairPickData, pad1C) == 0x1C, "CrosshairPickData lay
 static_assert(offsetof(CrosshairPickData, targetCollider) == 0x20, "CrosshairPickData layout");
 static_assert(offsetof(CrosshairPickData, pickCollider) == 0x28, "CrosshairPickData layout");
 static_assert(offsetof(CrosshairPickData, collisionInfo) == 0x30, "CrosshairPickData layout");
-static_assert(offsetof(CrosshairPickData, unk34) == 0x34, "CrosshairPickData layout");
+static_assert(offsetof(CrosshairPickData, isCollisionPointOnNavmesh) == 0x34, "CrosshairPickData layout");
 static_assert(offsetof(CrosshairPickData, unk35) == 0x35, "CrosshairPickData layout");
 static_assert(offsetof(CrosshairPickData, unk36) == 0x36, "CrosshairPickData layout");

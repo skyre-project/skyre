@@ -89,7 +89,7 @@ int CXAPOBase::QueryInterface(unsigned long long* riid /* src: GUESS (high) */, 
 unsigned int CXAPOBase::Release() {
     SKD_FN(140cd89b0);
     MonitorAPO* self = (MonitorAPO*)this;
-    unsigned int newCount = (unsigned int)_InterlockedExchangeAdd((volatile long*)&self->unk2C, -1) - 1;  // src: GUESS (medium)
+    unsigned int newCount = (unsigned int)_InterlockedExchangeAdd((volatile long*)&self->refCount, -1) - 1;  // src: GUESS (medium)
     if (!newCount && self)
         ((void (*)(void*, int))(*(const MonitorAPO_vtbl**)self)->__vecDelDtor)(self, 1);
     return newCount;  // src: GUESS (low)

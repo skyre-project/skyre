@@ -79,7 +79,7 @@ struct Light : Base {
         BSShadowLight* p = (BSShadowLight*)this;
         *(long long*)&p->projectedBoundingBox.unk00 = 0;
         *(long long*)&p->projectedBoundingBox.unk08 = 0;
-        p->unk558 = 0;
+        p->hasFocusShadows = 0;
         p->shadowMapCount = 0;
         p->maskIndex = 0xff;
         p->shadowBiasScale = fShadowBiasScale_Display;
@@ -112,7 +112,7 @@ void* BSShadowLight::Destruct_14155c590() {
         this->ClearShadowMapData(shadowMapIdx);
     BSTSmartPointerArray_dtor_22980(&this->sceneAccumArray);
     // destroys the 0xF0-byte shadow map data block (array of 0x161-based entries)
-    CRT_EHVectorDestructorIterator(&this->unk160[0], 0xF0, 4, BSShadowLight_ReleaseRefs);
+    CRT_EHVectorDestructorIterator(&this->focusShadowMaps[0], 0xF0, 4, BSShadowLight_ReleaseRefs);
     BSShadowLight_ClearShadowEntries(&this->shadowMapDataList, true);
     BSTArrayBase_dtor_e0ca0();
     ((void (*)())BSTArrayHeapAllocator_dtor)();
@@ -165,7 +165,7 @@ BSShadowLight* BSShadowLight::DeletingDtor(char flags /* src: GUESS (medium) */)
     for (unsigned i = 0; i < this->shadowMapCount; ++i)  // src: GUESS (high)
         this->ClearShadowMapData(i);
     BSTSmartPointerArray_dtor_22980(&this->sceneAccumArray);
-    CRT_EHVectorDestructorIterator(&this->unk160[0], 0xF0, 4, BSShadowLight_ReleaseRefs);
+    CRT_EHVectorDestructorIterator(&this->focusShadowMaps[0], 0xF0, 4, BSShadowLight_ReleaseRefs);
     BSShadowLight_ClearShadowEntries(&this->shadowMapDataList, true);
     ((void (*)(char*))BSTArrayBase_dtor_e0ca0)((char*)&this->shadowMapDataList.size);
     BSTArrayHeapAllocator_dtor(&this->shadowMapDataList);

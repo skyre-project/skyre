@@ -114,7 +114,7 @@ char MapMenu::ShowCurrentLocation() {
         LocalMapCamera_Reset((char*)((Struct_14099ec70_this*)this)->unk30300);
         return 1;
     }
-    if (!this->unk3058D)
+    if (!this->hasPlayerMapPosition)
         return 0;
     MapCamera_TransitionToTarget((char*)&this->camera, (char*)&this->playerMarkerPosition, fMapWorldTargetTransitionTime);
     return 1;
@@ -175,7 +175,7 @@ char MapMenu::ResetState() {
             ++handlerPtr;
             --remaining;
         } while (remaining);
-        menu->lookHandler->unk18 = 0;
+        menu->lookHandler->isLookModeHeld = 0;
         if (!*((unsigned char*)((Struct_14099ee30_DAT_14219e5c0*)UI_pInstance)->unk1C1))
             result = ShowFaderMenu(true, true, fMapTransitionSpeed_MapMenu * 0.5f, true, 0.0f);
         if (MapMenu_bPrevLocalMap) {

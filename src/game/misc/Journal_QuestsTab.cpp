@@ -136,7 +136,7 @@ Journal_QuestsTab* Journal_QuestsTab::Construct() {
         *(void**)self = Journal_QuestsTab_vftable;
         this->titleList.objectInterface = 0;
         this->titleList.type = 0;
-        *(char*)&self->unk30 = MapMarker_CreatePlayerMarker();  // src: GUESS (low)
+        *(char*)&self->ownsPlayerMarker = MapMarker_CreatePlayerMarker();  // src: GUESS (low)
     } catch (...) {
         throw;
     }
@@ -151,7 +151,7 @@ void Journal_QuestsTab::Destruct() {
     Journal_QuestsTab* self = this;
     try {
         *(void**)self = Journal_QuestsTab_vftable;
-        if (self->unk30)
+        if (self->ownsPlayerMarker)
             sub_14099a280();
         // flag 0x40 marks an owned GFxValue; release it before clearing the slot
         if ((int)self->titleList.type & 0x40) {

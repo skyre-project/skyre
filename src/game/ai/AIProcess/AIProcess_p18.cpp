@@ -538,9 +538,9 @@ postSwitch:
                                 if (nxt == 0) {
                                     head->unk00 = 0;
                                 } else {
-                                    *(long long*)&this->objects.next = (long long)nxt->unk08;
-                                    head->unk00 = (long long)nxt->unk00;
-                                    nxt->unk08 = 0;
+                                    *(long long*)&this->objects.next = (long long)nxt->next;
+                                    head->unk00 = (long long)nxt->item;
+                                    nxt->next = 0;
                                     ClearIntrusiveListNodes(nxt, 0, 0);
                                     operator_delete_sized(nxt, 0x10);
                                 }

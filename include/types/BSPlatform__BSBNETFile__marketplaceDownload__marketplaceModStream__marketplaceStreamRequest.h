@@ -16,16 +16,16 @@ struct BSPlatform__BSBNETFile__marketplaceDownload__marketplaceModStream__market
 
     uint8_t unk08[16];                        // 08  std::uint8_t [0x10]
     unsigned char _pad_18[0x30];
-    uint8_t unk48[56];                        // 48  std::uint8_t [0x38]
+    uint8_t completionCallback[56];           // 48  std::uint8_t [0x38]  // src: GUESS (confidence: medium) (function object that cancel moves out and destroys around the async cancel)
     void* unk80;                              // 80
     void* unk88;                              // 88
-    uint8_t unk90;                            // 90  std::uint8_t
+    uint8_t isCancelled;                      // 90  std::uint8_t  // src: GUESS (confidence: medium) (set after the pending operation is cancelled; the completion callback checks it)
     unsigned char _pad_91[0x7];
 };
 
 static_assert(sizeof(BSPlatform__BSBNETFile__marketplaceDownload__marketplaceModStream__marketplaceStreamRequest) == 0x98, "BSPlatform__BSBNETFile__marketplaceDownload__marketplaceModStream__marketplaceStreamRequest layout");
 static_assert(offsetof(BSPlatform__BSBNETFile__marketplaceDownload__marketplaceModStream__marketplaceStreamRequest, unk08) == 0x08, "BSPlatform__BSBNETFile__marketplaceDownload__marketplaceModStream__marketplaceStreamRequest layout");
-static_assert(offsetof(BSPlatform__BSBNETFile__marketplaceDownload__marketplaceModStream__marketplaceStreamRequest, unk48) == 0x48, "BSPlatform__BSBNETFile__marketplaceDownload__marketplaceModStream__marketplaceStreamRequest layout");
+static_assert(offsetof(BSPlatform__BSBNETFile__marketplaceDownload__marketplaceModStream__marketplaceStreamRequest, completionCallback) == 0x48, "BSPlatform__BSBNETFile__marketplaceDownload__marketplaceModStream__marketplaceStreamRequest layout");
 static_assert(offsetof(BSPlatform__BSBNETFile__marketplaceDownload__marketplaceModStream__marketplaceStreamRequest, unk80) == 0x80, "BSPlatform__BSBNETFile__marketplaceDownload__marketplaceModStream__marketplaceStreamRequest layout");
 static_assert(offsetof(BSPlatform__BSBNETFile__marketplaceDownload__marketplaceModStream__marketplaceStreamRequest, unk88) == 0x88, "BSPlatform__BSBNETFile__marketplaceDownload__marketplaceModStream__marketplaceStreamRequest layout");
-static_assert(offsetof(BSPlatform__BSBNETFile__marketplaceDownload__marketplaceModStream__marketplaceStreamRequest, unk90) == 0x90, "BSPlatform__BSBNETFile__marketplaceDownload__marketplaceModStream__marketplaceStreamRequest layout");
+static_assert(offsetof(BSPlatform__BSBNETFile__marketplaceDownload__marketplaceModStream__marketplaceStreamRequest, isCancelled) == 0x90, "BSPlatform__BSBNETFile__marketplaceDownload__marketplaceModStream__marketplaceStreamRequest layout");

@@ -147,7 +147,7 @@ struct BSGeometry : public NiAVObject {
     BSShaderProperty* shaderProperty;         // 128  NiPointer<BSShaderProperty>
     NiSkinInstance* skinInstance;             // 130  NiPointer<NiSkinInstance>
     BSGeometryRendererData* rendererData;     // 138  BSGraphics::TriShape*  (retail code: BSGeometryRendererData)
-    void* unk140;                             // 140
+    void* particleDataBlock;                  // 140  // src: GUESS (confidence: high) (ref-counted block that SaveBinary writes as the particle data, filled by LoadBinary)
     clib::BSGraphics__VertexDesc vertexDesc;  // 148  BSGraphics::VertexDesc
     uint8_t type;                             // 150  REX::TEnumSet<Type, std::uint8_t>
     uint8_t pad151;                           // 151  std::uint8_t
@@ -208,7 +208,7 @@ static_assert(offsetof(BSGeometry, alphaProperty) == 0x120, "BSGeometry layout")
 static_assert(offsetof(BSGeometry, shaderProperty) == 0x128, "BSGeometry layout");
 static_assert(offsetof(BSGeometry, skinInstance) == 0x130, "BSGeometry layout");
 static_assert(offsetof(BSGeometry, rendererData) == 0x138, "BSGeometry layout");
-static_assert(offsetof(BSGeometry, unk140) == 0x140, "BSGeometry layout");
+static_assert(offsetof(BSGeometry, particleDataBlock) == 0x140, "BSGeometry layout");
 static_assert(offsetof(BSGeometry, vertexDesc) == 0x148, "BSGeometry layout");
 static_assert(offsetof(BSGeometry, type) == 0x150, "BSGeometry layout");
 static_assert(offsetof(BSGeometry, pad151) == 0x151, "BSGeometry layout");

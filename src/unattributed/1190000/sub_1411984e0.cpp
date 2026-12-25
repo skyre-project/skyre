@@ -53,7 +53,7 @@ extern "C" void sub_1411984e0(s64* png_slot /* src: GUESS (medium) */,
                 goto LABEL_7;
         }
         // version mismatch: flag the struct and emit the version error
-        ((PngReadContext*)png)->unk108 = 0;  // src: GUESS (confidence: medium) (read off the code: member PngReadContext)
+        ((PngReadContext*)png)->warningHandler = 0;  // src: GUESS (confidence: medium) (read off the code: member PngReadContext)
         png_warning_a16f0((PngReadContext*)png, str_ApplicationUsesDeprecatedPngReadInitAnd);
     LABEL_7:
         // save the first 256 bytes of the struct
@@ -88,11 +88,11 @@ extern "C" void sub_1411984e0(s64* png_slot /* src: GUESS (medium) */,
             } while (--n);
         }
         PngReadContext* state = (PngReadContext*)png;  // src: GUESS (medium)
-        *(unsigned long long*)&state->unk1B8 = 0x2000;
-        unsigned buf_size = state->unk1B8;  // src: GUESS (medium)
+        *(unsigned long long*)&state->zbufSize = 0x2000;
+        unsigned buf_size = state->zbufSize;  // src: GUESS (medium)
         state->unk45C = 0xf4240;
         state->unk460 = 0xf4240;
-        state->unk1B0 = png_malloc(state, buf_size);
+        state->zbuf = png_malloc(state, buf_size);
         state->unk198 = state;
         state->unk188 = (void*)png_zalloc;
         state->unk190 = (void*)png_free_Thunk;
@@ -105,8 +105,8 @@ extern "C" void sub_1411984e0(s64* png_slot /* src: GUESS (medium) */,
         } else if (zret) {
             png_error(state, str_UnknownZlibError);
         }
-        state->unk168 = state->unk1B0;
-        state->unk170 = state->unk1B8;
+        state->zstreamNextOut = state->zbuf;
+        state->zstreamAvailOut = state->zbufSize;
         png_set_read_fn(state, 0, 0);
     }
 }

@@ -15,8 +15,8 @@ struct MissileImpactRecord {
     float impactY;                            // 04  // src: GUESS (confidence: medium) +0x4 (old: unk04)
     float impactZ;                            // 08  // src: GUESS (confidence: medium) +0x8 (old: unk08)
     unsigned char _pad_C[0xC];
-    uint8_t unk18[8];                         // 18  std::uint8_t [0x8]  // src: SHAPE (embedded object: its address taken at 2 sites in 2 functions, never read at +0; extent up to the next offset our code touches; no type evidence)
-    void* unk20;                              // 20
+    uint8_t hitRefHandle[8];                  // 18  std::uint8_t [0x8]  // src: SHAPE (embedded object: its address taken at 2 sites in 2 functions, never read at +0; extent up to the next offset our code touches; no type evidence)  // src: GUESS (confidence: high) (resolved to the ref that was hit; checked for being an actor)
+    void* hitHavokObject;                     // 20  // src: GUESS (confidence: medium) (its world is locked and its collidable gives the 3D node that was hit)
     unsigned char _pad_28[0x10];
     void* unk38;                              // 38
     unsigned char _pad_40[0x8];
@@ -28,7 +28,7 @@ static_assert(sizeof(MissileImpactRecord) == 0x50, "MissileImpactRecord layout")
 static_assert(offsetof(MissileImpactRecord, impactX) == 0x00, "MissileImpactRecord layout");
 static_assert(offsetof(MissileImpactRecord, impactY) == 0x04, "MissileImpactRecord layout");
 static_assert(offsetof(MissileImpactRecord, impactZ) == 0x08, "MissileImpactRecord layout");
-static_assert(offsetof(MissileImpactRecord, unk18) == 0x18, "MissileImpactRecord layout");
-static_assert(offsetof(MissileImpactRecord, unk20) == 0x20, "MissileImpactRecord layout");
+static_assert(offsetof(MissileImpactRecord, hitRefHandle) == 0x18, "MissileImpactRecord layout");
+static_assert(offsetof(MissileImpactRecord, hitHavokObject) == 0x20, "MissileImpactRecord layout");
 static_assert(offsetof(MissileImpactRecord, unk38) == 0x38, "MissileImpactRecord layout");
 static_assert(offsetof(MissileImpactRecord, settled) == 0x48, "MissileImpactRecord layout");

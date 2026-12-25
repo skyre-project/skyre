@@ -274,7 +274,7 @@ extern "C" unsigned int sub_140507d00(Struct_140507d00_a1_2* a1, const char* a2,
                     a3->unk10 = nullptr;
                     Struct_140507d00_poolBase* poolBase = (Struct_140507d00_poolBase*)a1->unk168;
                     if ((uintptr_t)subNode >= (uintptr_t)poolBase && (uintptr_t)subNode < (uintptr_t)&poolBase->unk5000) {
-                        BSFixedString_Release((char**)&subNode->unk20);
+                        BSFixedString_Release((char**)&subNode->name);
                         ReleasePooledNodeRef((char*)subNode->node);
                         ReleasePooledNodeRef((char*)subNode->payload);
                         unsigned int qSpin = 0;

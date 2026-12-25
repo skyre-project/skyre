@@ -70,6 +70,6 @@ struct BGSProcedureDialogue : public BGSProcedureTyped {
 
 static_assert(sizeof(BGSProcedureDialogue) == 0x38, "BGSProcedureDialogue layout");
 static_assert(offsetof(BGSProcedureDialogue, parameters) == 0x08, "BGSProcedureDialogue layout");
-static_assert(offsetof(BGSProcedureDialogue, unk20) == 0x20, "BGSProcedureDialogue layout");
+static_assert(offsetof(BGSProcedureDialogue, parametersArePointers) == 0x20, "BGSProcedureDialogue layout");
 static_assert(offsetof(BGSProcedureDialogue, flags) == 0x28, "BGSProcedureDialogue layout");
 static_assert(offsetof(BGSProcedureDialogue, flagOverrides) == 0x30, "BGSProcedureDialogue layout");

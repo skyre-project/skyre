@@ -994,7 +994,7 @@ __forceinline unsigned onScaleformEvent(char* self, char* msg) {
                 ((LegendarySkillResetConfirmCallback*)cb)->_refCount = 0;
                 *(void**)cb = vtbl_1419803d8;  // LegendarySkillResetConfirmCallback (RTTI)
                 *(char**)&((LegendarySkillResetConfirmCallback*)cb)->menu = self;
-                ((LegendarySkillResetConfirmCallback*)cb)->unk18 = 1;
+                ((LegendarySkillResetConfirmCallback*)cb)->needsSecondConfirm = 1;
                 ((LegendarySkillResetConfirmCallback*)cb)->skill = a;
             } else {
                 cb = nullptr;
@@ -2847,14 +2847,14 @@ void StatsMenu::StartCameraAnimating(Opaque_140980280_a2* a2, unsigned int* blen
     SKD_FN(140980280);
     this->cameraAnimDuration = value;
     float* startRotation = &this->cameraStartRotation;
-    *(float*)&this->unk278 = appTimer;
+    *(float*)&this->cameraAnimStartTime = appTimer;
     NiQuaternion_FromRotation(&this->cameraStartRotation, (const float*)&this->camera->world);
     NiCamera* camera = this->camera;
-    float* endRotation = &this->unk25C;
+    float* endRotation = &this->cameraEndRotation;
     this->cameraStartPosX = camera->world.translate.x;
-    this->unk254 = camera->world.translate.y;
+    this->cameraStartPosY = camera->world.translate.y;
     this->cameraStartPosZ = camera->world.translate.z;
-    NiQuaternion_FromRotation(&this->unk25C, (const float*)a2);
+    NiQuaternion_FromRotation(&this->cameraEndRotation, (const float*)a2);
     *(unsigned int*)&this->cameraEndPosX = blendColor[0];
     *(unsigned int*)&this->cameraEndPosY = blendColor[1];
     *(unsigned int*)&this->cameraEndPosZ = blendColor[2];
@@ -2867,10 +2867,10 @@ void StatsMenu::StartCameraAnimating(Opaque_140980280_a2* a2, unsigned int* blen
     __m128 inv2 = _mm_div_ss(_mm_set_ss(1.0f), _mm_sqrt_ss(_mm_set_ss(t)));
     _mm_storeu_ps(endRotation, _mm_mul_ps(_mm_shuffle_ps(inv2, inv2, 0), _mm_loadu_ps(endRotation)));
 
-    float d = ((this->unk260 * startRotation[1] + this->unk25C * startRotation[0]) + this->unk264 * startRotation[2]) + this->unk268 * startRotation[3];
+    float d = ((this->unk260 * startRotation[1] + this->cameraEndRotation * startRotation[0]) + this->unk264 * startRotation[2]) + this->unk268 * startRotation[3];
     if (d < 0.0f) {
         char buf[16];
-        _mm_storeu_ps(endRotation, _mm_loadu_ps((float*)NiQuaternion_Conjugate(&this->unk25C, buf)));
+        _mm_storeu_ps(endRotation, _mm_loadu_ps((float*)NiQuaternion_Conjugate(&this->cameraEndRotation, buf)));
     }
     this->InterpolateCamera(0.0f);  // retail: xorps xmm1, xmm1; jmp
 }

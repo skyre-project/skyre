@@ -35,8 +35,8 @@ struct ObstacleTaskData : public BSWin32TaskletData {
     void* info;                               // 28  // src: FO4_PDB (confidence: high) ObstacleTaskData::pInfo (old: unk28)
     void* srcMesh;                            // 30  // src: FO4_PDB (confidence: medium) ObstacleTaskData::spSrcMesh (old: unk30)
     void* newNavMesh;                         // 38  // src: FO4_PDB (confidence: medium) ObstacleTaskData::spNewNavMesh (old: unk38)
-    clib::BSTArray<void> unk40;               // 40  BSTArray<void>
-    clib::BSTArray<void> unk58;               // 58  BSTArray<void>
+    clib::BSTArray<void> operations;          // 40  BSTArray<void>  // src: GUESS (confidence: high) (filled by AddOperation, sorted and then executed by Process)
+    clib::BSTArray<void> portalSwaps;         // 58  BSTArray<void>  // src: GUESS (confidence: medium) (TaskPortalSwap output of BSNavmesh AddObstacle and RemoveObstacle)
     void* unk70;                              // 70
     unsigned char _pad_78[0x8];
     uint32_t unk80;                           // 80  std::uint32_t
@@ -69,8 +69,8 @@ static_assert(offsetof(ObstacleTaskData, link) == 0x20, "ObstacleTaskData layout
 static_assert(offsetof(ObstacleTaskData, info) == 0x28, "ObstacleTaskData layout");
 static_assert(offsetof(ObstacleTaskData, srcMesh) == 0x30, "ObstacleTaskData layout");
 static_assert(offsetof(ObstacleTaskData, newNavMesh) == 0x38, "ObstacleTaskData layout");
-static_assert(offsetof(ObstacleTaskData, unk40) == 0x40, "ObstacleTaskData layout");
-static_assert(offsetof(ObstacleTaskData, unk58) == 0x58, "ObstacleTaskData layout");
+static_assert(offsetof(ObstacleTaskData, operations) == 0x40, "ObstacleTaskData layout");
+static_assert(offsetof(ObstacleTaskData, portalSwaps) == 0x58, "ObstacleTaskData layout");
 static_assert(offsetof(ObstacleTaskData, unk70) == 0x70, "ObstacleTaskData layout");
 static_assert(offsetof(ObstacleTaskData, unk80) == 0x80, "ObstacleTaskData layout");
 static_assert(offsetof(ObstacleTaskData, unk88) == 0x88, "ObstacleTaskData layout");

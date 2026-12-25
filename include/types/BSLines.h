@@ -117,8 +117,8 @@ struct BSLines : public BSGeometry {
 
     // flat union member was: const BSLines_vtbl* vtbl;                     // classhdr: vtable access
 
-    uint16_t unk158;                          // 158  std::uint16_t
-    uint16_t unk15A;                          // 15A  std::uint16_t
+    uint16_t lineCount;                       // 158  std::uint16_t  // src: GUESS (confidence: high) (passed as the line count when drawing; the index count is twice this)
+    uint16_t vertexCount;                     // 15A  std::uint16_t  // src: GUESS (confidence: high) (number of points copied and packed, and the vertex count of the dynamic buffer)
     unsigned char _pad_15C[0x4];
 
     // ---- class methods (classhdr.py) ----
@@ -160,11 +160,11 @@ static_assert(offsetof(BSLines, alphaProperty) == 0x120, "BSLines layout");
 static_assert(offsetof(BSLines, shaderProperty) == 0x128, "BSLines layout");
 static_assert(offsetof(BSLines, skinInstance) == 0x130, "BSLines layout");
 static_assert(offsetof(BSLines, rendererData) == 0x138, "BSLines layout");
-static_assert(offsetof(BSLines, unk140) == 0x140, "BSLines layout");
+static_assert(offsetof(BSLines, particleDataBlock) == 0x140, "BSLines layout");
 static_assert(offsetof(BSLines, vertexDesc) == 0x148, "BSLines layout");
 static_assert(offsetof(BSLines, type) == 0x150, "BSLines layout");
 static_assert(offsetof(BSLines, pad151) == 0x151, "BSLines layout");
 static_assert(offsetof(BSLines, pad152) == 0x152, "BSLines layout");
 static_assert(offsetof(BSLines, pad154) == 0x154, "BSLines layout");
-static_assert(offsetof(BSLines, unk158) == 0x158, "BSLines layout");
-static_assert(offsetof(BSLines, unk15A) == 0x15A, "BSLines layout");
+static_assert(offsetof(BSLines, lineCount) == 0x158, "BSLines layout");
+static_assert(offsetof(BSLines, vertexCount) == 0x15A, "BSLines layout");

@@ -79,6 +79,6 @@ struct BGSProcedureLock : public BGSProcedureTyped {
 
 static_assert(sizeof(BGSProcedureLock) == 0x38, "BGSProcedureLock layout");
 static_assert(offsetof(BGSProcedureLock, parameters) == 0x08, "BGSProcedureLock layout");
-static_assert(offsetof(BGSProcedureLock, unk20) == 0x20, "BGSProcedureLock layout");
+static_assert(offsetof(BGSProcedureLock, parametersArePointers) == 0x20, "BGSProcedureLock layout");
 static_assert(offsetof(BGSProcedureLock, flags) == 0x28, "BGSProcedureLock layout");
 static_assert(offsetof(BGSProcedureLock, flagOverrides) == 0x30, "BGSProcedureLock layout");

@@ -70,7 +70,7 @@ struct BSSystemUtility {
     uint32_t pad54;                           // 5C  std::uint32_t
     uint64_t unk060[24];                      // 60  std::uint64_t [24]
     uint8_t unk120;                           // 120  std::uint8_t
-    uint8_t unk121;                           // 121  std::uint8_t
+    uint8_t isNonAsianRegion;                 // 121  std::uint8_t  // src: GUESS (confidence: medium) (set from the Steam country code, false for a list of Asian countries)
     uint16_t pad122;                          // 122  std::uint16_t
     uint32_t pad124;                          // 124  std::uint32_t
 
@@ -96,6 +96,6 @@ static_assert(offsetof(BSSystemUtility, pad52) == 0x5A, "BSSystemUtility layout"
 static_assert(offsetof(BSSystemUtility, pad54) == 0x5C, "BSSystemUtility layout");
 static_assert(offsetof(BSSystemUtility, unk060) == 0x60, "BSSystemUtility layout");
 static_assert(offsetof(BSSystemUtility, unk120) == 0x120, "BSSystemUtility layout");
-static_assert(offsetof(BSSystemUtility, unk121) == 0x121, "BSSystemUtility layout");
+static_assert(offsetof(BSSystemUtility, isNonAsianRegion) == 0x121, "BSSystemUtility layout");
 static_assert(offsetof(BSSystemUtility, pad122) == 0x122, "BSSystemUtility layout");
 static_assert(offsetof(BSSystemUtility, pad124) == 0x124, "BSSystemUtility layout");

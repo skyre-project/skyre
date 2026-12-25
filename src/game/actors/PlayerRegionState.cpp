@@ -129,9 +129,9 @@ __forceinline TESRegionDataSound* UseSounds(PlayerRegionState* state, const TESR
         return best;
     const bool isOverride = sounds->dataHeader.flags != 0;
     if (isOverride && (!best || (best != sounds && best->dataHeader.priority < sounds->dataHeader.priority))) {
-        if (state->unk10.data) {
-            BSTArrayHeapAllocator_Deallocate((void**)&state->unk10);
-            state->unk10.size = 0;
+        if (state->regionSounds.data) {
+            BSTArrayHeapAllocator_Deallocate((void**)&state->regionSounds);
+            state->regionSounds.size = 0;
         }
         best = sounds;
         if (sounds->music)
@@ -139,10 +139,10 @@ __forceinline TESRegionDataSound* UseSounds(PlayerRegionState* state, const TESR
     }
     if (best && best != sounds)
         return best;
-    Allocator growing = {vtbl_1417e16e8, &state->unk10};
-    BSTArrayBase_SetAllocSize((unsigned*)&state->unk10.size, (void***)&growing, state->unk10.capacity, state->unk10.size + sounds->sounds.size, sizeof(void*));
+    Allocator growing = {vtbl_1417e16e8, &state->regionSounds};
+    BSTArrayBase_SetAllocSize((unsigned*)&state->regionSounds.size, (void***)&growing, state->regionSounds.capacity, state->regionSounds.size + sounds->sounds.size, sizeof(void*));
     for (unsigned int i = 0; i < sounds->sounds.size; ++i)
-        Add(state->unk10, ((void**)sounds->sounds.data)[i]);
+        Add(state->regionSounds, ((void**)sounds->sounds.data)[i]);
     if (sounds->music && (!state->musicType || sounds->music->priority < state->musicType->priority))
         state->musicType = sounds->music;  // the lower number wins
     return best;
@@ -194,9 +194,9 @@ BSEventNotifyControl PlayerRegionState::ProcessEvent(BGSActorCellEvent* event_) 
     using namespace player_region;
     const CellEvent* const event = (const CellEvent*)event_;
     if (event->flags != CellEvent::kEnter) {
-        if (this->unk10.data) this->unk10.size = 0;
-        this->unk40 = this->unk41 = false;
-        if (this->unk28.data) this->unk28.size = 0;
+        if (this->regionSounds.data) this->regionSounds.size = 0;
+        this->isCellWithinBorder = this->isInBorderRegion = false;
+        if (this->borderRegions.data) this->borderRegions.size = 0;
         return BSEventNotifyControl::kContinue;
     }
     const unsigned char kCell = 0x3C;  // src: COMMONLIB (FormType)
@@ -221,12 +221,12 @@ BSEventNotifyControl PlayerRegionState::ProcessEvent(BGSActorCellEvent* event_) 
         if (long long* const area = FindArea(areas, place)) {
             sounds = UseSounds(this, region, sounds);
             if (region->formFlags & kBorderRegion) {
-                this->unk41 = true;
-                if (corners.AreAllIn(area)) this->unk40 = true;
+                this->isInBorderRegion = true;
+                if (corners.AreAllIn(area)) this->isCellWithinBorder = true;
             }
             if (HasBetterWeather(region, this->lastKnownWeatherRegion)) this->lastKnownWeatherRegion = region;
         }
-        if (region->formFlags & kBorderRegion) Add(this->unk28, region);
+        if (region->formFlags & kBorderRegion) Add(this->borderRegions, region);
     }
     return BSEventNotifyControl::kContinue;
 }
@@ -239,18 +239,18 @@ PlayerRegionState* PlayerRegionState::DeletingDtor(char flags) {
     BSTEventSource* eventSource = (BSTEventSource*)this->eventSource;
     if (eventSource)
         BSTEventSource_RemoveEventSink_eba40(eventSource, this);
-    if (this->unk28.data) {
-        BSTArrayHeapAllocator_Deallocate((void**)&this->unk28);
-        this->unk28.size = 0;
+    if (this->borderRegions.data) {
+        BSTArrayHeapAllocator_Deallocate((void**)&this->borderRegions);
+        this->borderRegions.size = 0;
     }
-    BSTArrayBase_dtor_e0ca0(&this->unk28.size);
-    BSTArrayHeapAllocator_dtor(&this->unk28);
-    if (this->unk10.data) {
-        BSTArrayHeapAllocator_Deallocate((void**)&this->unk10);
-        this->unk10.size = 0;
+    BSTArrayBase_dtor_e0ca0(&this->borderRegions.size);
+    BSTArrayHeapAllocator_dtor(&this->borderRegions);
+    if (this->regionSounds.data) {
+        BSTArrayHeapAllocator_Deallocate((void**)&this->regionSounds);
+        this->regionSounds.size = 0;
     }
-    BSTArrayBase_dtor_e0ca0(&this->unk10.size);
-    BSTArrayHeapAllocator_dtor(&this->unk10);
+    BSTArrayBase_dtor_e0ca0(&this->regionSounds.size);
+    BSTArrayHeapAllocator_dtor(&this->regionSounds);
     PlayerRegionState_pInstance = 0;
     (*(void**)this) = BSTEventSink_BGSActorCellEvent_vftable;
     if ((flags & 1) != 0)
@@ -277,10 +277,10 @@ bool PlayerRegionState::TestPointInRegions(void* a2__p) {
     Opaque_1407798f0_a2* a2 = (Opaque_1407798f0_a2*)a2__p;
     float pt[2];
     ((char* (*)(void* a, void* b))sub_1402591e0)(pt, a2);
-    uint32_t count = this->unk28.size;
+    uint32_t count = this->borderRegions.size;
     bool res = false;
     if (count) {
-        Elem** it = (Elem**)this->unk28.data;
+        Elem** it = (Elem**)this->borderRegions.data;
         Elem** end = it + count;
         for (; it != end; ++it) {
             Elem* e = *it;
@@ -297,6 +297,6 @@ bool PlayerRegionState::TestPointInRegions(void* a2__p) {
         }
     }
 done:
-    this->unk41 = res;
+    this->isInBorderRegion = res;
     return res;
 }

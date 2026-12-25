@@ -74,8 +74,8 @@ struct ImageSpaceEffectNoise : public ImageSpaceEffect {
     uint32_t unk104;                          // 104  std::uint32_t
     uint8_t unk108;                           // 108  std::uint8_t
     unsigned char _pad_109[0x7];
-    uint8_t unk110[256];                      // 110  std::uint8_t [0x100]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)
-    uint8_t unk210[288];                      // 210  std::uint8_t [0x120]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)
+    uint8_t permutationTable[256];            // 110  std::uint8_t [0x100]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)  // src: GUESS (confidence: high) (filled from the permutation source and indexed by ImprovedNoise2)
+    uint8_t permutationTableRepeat[288];      // 210  std::uint8_t [0x120]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)  // src: GUESS (confidence: medium) (second copy of the same 256 entries, directly after the first table)
     uint8_t isLoaded;                         // 330  std::uint8_t  // src: FNV_XBOX_PDB +0x330 (old: unk330)
     unsigned char _pad_331[0x7];
 
@@ -124,6 +124,6 @@ static_assert(offsetof(ImageSpaceEffectNoise, unkF8) == 0xF8, "ImageSpaceEffectN
 static_assert(offsetof(ImageSpaceEffectNoise, unkFC) == 0xFC, "ImageSpaceEffectNoise layout");
 static_assert(offsetof(ImageSpaceEffectNoise, unk104) == 0x104, "ImageSpaceEffectNoise layout");
 static_assert(offsetof(ImageSpaceEffectNoise, unk108) == 0x108, "ImageSpaceEffectNoise layout");
-static_assert(offsetof(ImageSpaceEffectNoise, unk110) == 0x110, "ImageSpaceEffectNoise layout");
-static_assert(offsetof(ImageSpaceEffectNoise, unk210) == 0x210, "ImageSpaceEffectNoise layout");
+static_assert(offsetof(ImageSpaceEffectNoise, permutationTable) == 0x110, "ImageSpaceEffectNoise layout");
+static_assert(offsetof(ImageSpaceEffectNoise, permutationTableRepeat) == 0x210, "ImageSpaceEffectNoise layout");
 static_assert(offsetof(ImageSpaceEffectNoise, isLoaded) == 0x330, "ImageSpaceEffectNoise layout");

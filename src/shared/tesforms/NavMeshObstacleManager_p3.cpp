@@ -894,8 +894,8 @@ bool NavMeshObstacleManager::UpdateObstacleData(BSNavmeshObstacleData* self) {
     const float mxy = aabb[5] * kScale;  // src: GUESS (medium) (AABB max y, world)
     const float mxz = aabb[6] * kScale;  // src: GUESS (medium) (AABB max z, world)
 
-    *(float*)&self->unk20 = M.t[0];
-    *(float*)&self->unk28 = M.t[2];
+    *(float*)&self->positionX = M.t[0];
+    *(float*)&self->positionZ = M.t[2];
     ((Struct_1404cf4a0_this*)self)->unk24 = M.t[1];
     memcpy(&self->unk30, &body->unk1E0, 16);
 
@@ -991,12 +991,12 @@ bool NavMeshObstacleManager::UpdateObstacleData(BSNavmeshObstacleData* self) {
     float W[8][3];  // corners in world space   // src: GUESS (medium)
     memset(W, 0, sizeof(W));
     {
-        const float tx = *(float*)&self->unk20;  // src: GUESS (medium) (box origin x)
+        const float tx = *(float*)&self->positionX;  // src: GUESS (medium) (box origin x)
         for (int j = 0; j < 8; ++j) {  // src: GUESS (high) (corner index)
             float kx = K[j][0], ky = K[j][1], kz = K[j][2];  // src: GUESS (low) (frame B corner)
             W[j][0] = ((ky * b1 + B[0] * kx) + kz * b2) + tx;
             W[j][1] = ((kx * b3 + ky * b4) + kz * b5) + ((Struct_1404cf4a0_this*)self)->unk24;
-            W[j][2] = ((kx * b6 + ky * b7) + kz * b8) + (*(float*)&self->unk28);
+            W[j][2] = ((kx * b6 + ky * b7) + kz * b8) + (*(float*)&self->positionZ);
         }
     }
 
@@ -1006,9 +1006,9 @@ bool NavMeshObstacleManager::UpdateObstacleData(BSNavmeshObstacleData* self) {
                 float v = W[j][axis];  // src: GUESS (low) (coordinate being tested)
                 if (nearBorder(v)) {
                     W[j][axis] = v + 30.0f;
-                    float dx = W[j][0] - *(float*)&self->unk20;  // src: GUESS (low) (offset from origin)
+                    float dx = W[j][0] - *(float*)&self->positionX;  // src: GUESS (low) (offset from origin)
                     float dy = W[j][1] - ((Struct_1404cf4a0_this*)self)->unk24;  // src: GUESS (low) (offset from origin)
-                    float dz = W[j][2] - (*(float*)&self->unk28);  // src: GUESS (low) (offset from origin)
+                    float dz = W[j][2] - (*(float*)&self->positionZ);  // src: GUESS (low) (offset from origin)
                     K[j][0] = (dy * b3 + B[0] * dx) + dz * b6;
                     K[j][1] = (dy * b4 + b1 * dx) + dz * b7;
                     K[j][2] = (dy * b5 + b2 * dx) + dz * B[8];
@@ -1079,7 +1079,7 @@ bool NavMeshObstacleManager::UpdateObstacleData(BSNavmeshObstacleData* self) {
         for (int j = 0; j < 8; ++j) v = maxss(v, W[j][2]);  // src: GUESS (high) (corner index)
         o[0x90 / 4] = v;
     }
-    self->unk94 = *(unsigned*)appTimer;
+    self->lastUpdateTime = *(unsigned*)appTimer;
     return true;
 }
 

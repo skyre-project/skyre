@@ -98,14 +98,14 @@ int BSScript__UnlinkedTypes___A0xe61fef15__UnpackInstructionsFunctor::EnterScope
     (void)unused;
     ScrapHeap* heap = (ScrapHeap*)*(char**)&self->unk20;  // src: GUESS (medium)
     if (heap) {
-        if (self->unk28) {
+        if (self->instructionBuilder) {
             // release the previous node before allocating a new one
-            BSScript_UnlinkedTypes_InstructionBuilder_dtor(self->unk28);
-            ((ScrapHeap*)*(char**)&self->unk20)->Deallocate((u64)self->unk28);
+            BSScript_UnlinkedTypes_InstructionBuilder_dtor(self->instructionBuilder);
+            ((ScrapHeap*)*(char**)&self->unk20)->Deallocate((u64)self->instructionBuilder);
             heap = (ScrapHeap*)*(char**)&self->unk20;
         }
         Struct_1414dbda0_node* node = (Struct_1414dbda0_node*)heap->Allocate(0x40, 8);  // src: GUESS (medium)
-        self->unk28 = node;
+        self->instructionBuilder = node;
         *(u64*)&node->unk00 = *(u64*)&self->unk08;
         node->unk08 = kind;
         node->unk0C = 0;
@@ -119,9 +119,9 @@ int BSScript__UnlinkedTypes___A0xe61fef15__UnpackInstructionsFunctor::EnterScope
         node->unk18 = base->unk28;
         base->unk28 += 0xC;
     }
-    ++self->unk30;
-    self->unk34 = kind;
-    self->unk38 = 0;
+    ++self->instructionCount;
+    self->currentOpcode = kind;
+    self->argumentIndex = 0;
     self->unk3C = extra;
     return 1;
 }
@@ -131,11 +131,11 @@ int BSScript__UnlinkedTypes___A0xe61fef15__UnpackInstructionsFunctor::EnterScope
 long long BSScript__UnlinkedTypes___A0xe61fef15__UnpackInstructionsFunctor::sub_1414dbe90(unsigned* in /* src: GUESS (low) */) {
     SKD_FN(1414dbe90);
     BSScript__UnlinkedTypes___A0xe61fef15__npackInstructionsFunctor* self /* src: GUESS (medium) */ = (BSScript__UnlinkedTypes___A0xe61fef15__npackInstructionsFunctor*)this;
-    Struct_1414d8fc0* node = (Struct_1414d8fc0*)self->unk28;  // src: GUESS (low)
+    Struct_1414d8fc0* node = (Struct_1414d8fc0*)self->instructionBuilder;  // src: GUESS (low)
     int value;  // src: GUESS (medium)
     if (node) {
-        unsigned kindOffset = self->unk34 - 0x14;  // src: GUESS (low)
-        if (kindOffset <= 2 && self->unk38 == self->unk3C - 1) {
+        unsigned kindOffset = self->currentOpcode - 0x14;  // src: GUESS (low)
+        if (kindOffset <= 2 && self->argumentIndex == self->unk3C - 1) {
             unsigned key = 0;  // src: GUESS (medium)
             BSScript_Variable_GetInt(in, &key);
             unsigned formKey = key;  // src: GUESS (medium)
@@ -158,15 +158,15 @@ long long BSScript__UnlinkedTypes___A0xe61fef15__UnpackInstructionsFunctor::sub_
         LABEL_11:
             int status;  // src: GUESS (low)
             char buf[28];  // src: GUESS (low)
-            Struct_1414a2300* result = (Struct_1414a2300*)BSScript_ByteCode_Argument_CreateIntLiteral(&status, value - self->unk30 + 1);  // src: GUESS (low)
-            InstructionStream_AppendArg(self->unk28, result);
+            Struct_1414a2300* result = (Struct_1414a2300*)BSScript_ByteCode_Argument_CreateIntLiteral(&status, value - self->instructionCount + 1);  // src: GUESS (low)
+            InstructionStream_AppendArg(self->instructionBuilder, result);
             if ((unsigned)(status - 1) <= 1)
                 BSFixedString_Release(buf);
         } else {
             InstructionStream_AppendArg(node, in);
         }
     }
-    ++self->unk38;
+    ++self->argumentIndex;
     return 1;
 }
 

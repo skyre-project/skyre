@@ -2151,7 +2151,7 @@ void PlayerCharacter::CheckBorderRegion() {
         return;
     bool skipUpdate = false;  // src: GUESS (medium)
     if (!this->IsOnMount()) {
-        if (*((char*)&PlayerRegionState_pInstance->unk40) || !this->GetWorldSpace() ||
+        if (*((char*)&PlayerRegionState_pInstance->isCellWithinBorder) || !this->GetWorldSpace() ||
             !TESWorldSpace_TestFlagsBit2((char*)this->GetWorldSpace()))
             skipUpdate = true;
     }

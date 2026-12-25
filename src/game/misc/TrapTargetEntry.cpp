@@ -188,7 +188,7 @@ TrapTargetEntry* TrapTargetEntry::DeletingDtor(unsigned char flags) {
 char TrapTargetEntry::Run(char* other /* src: GUESS (low) */, char* outFailed /* src: GUESS (low) */) {
     SKD_FN(140405eb0);
     TESObjectREFR* handleObj = 0;  // src: GUESS (medium)
-    unsigned handle = this->unk20;  // src: GUESS (medium)
+    unsigned handle = this->targetHandle;  // src: GUESS (medium)
     char result = BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&handle, (char**)&handleObj);  // src: GUESS (low)
     if (handleObj) {
         Struct_140405eb0_otherRef* otherRef = (Struct_140405eb0_otherRef*)((Struct_140405eb0_other*)other)->unk18;  // src: GUESS (low)
@@ -209,7 +209,7 @@ char TrapTargetEntry::Run(char* other /* src: GUESS (low) */, char* outFailed /*
             unsigned otherHandle = ((Struct_140405eb0_other*)other)->unk20;  // src: GUESS (medium)
             char* otherObj = 0;  // src: GUESS (medium)
             BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&otherHandle, &otherObj);
-            unsigned char flags = this->unk08 & 1;  // src: GUESS (low)
+            unsigned char flags = this->isHitProcessed & 1;  // src: GUESS (low)
             int counter = this->materialAtHit;  // src: GUESS (low)
             Struct_140405eb0_manager* manager = (Struct_140405eb0_manager*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (medium)
             Pay pay;
@@ -252,7 +252,7 @@ void TrapTargetEntry::DataSetupFinished(char* apZone /* name src: FO4_PDB */, ch
         return;
 
     RefPtr refA;  // src: GUESS (medium) (handle-resolved object A)
-    unsigned handleA /* src: GUESS (medium) */ = this->unk20;
+    unsigned handleA /* src: GUESS (medium) */ = this->targetHandle;
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&handleA, &refA.p);
 
     if (refA.p) {
@@ -269,7 +269,7 @@ void TrapTargetEntry::DataSetupFinished(char* apZone /* name src: FO4_PDB */, ch
         unsigned handleB /* src: GUESS (medium) */ = ((Struct_140405eb0_other*)apZone)->unk20;
         BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&handleB, &refB.p);
 
-        char flag08 /* src: GUESS (medium) */ = (this->unk08) & 1;
+        char flag08 /* src: GUESS (medium) */ = (this->isHitProcessed) & 1;
         int val50 /* src: GUESS (medium) */ = this->materialAtHit;
         Struct_1404060e0_eventHolder* eventHolder /* src: GUESS (medium) */ = (Struct_1404060e0_eventHolder*)ScriptEventSourceHolder::GetSingleton();
 

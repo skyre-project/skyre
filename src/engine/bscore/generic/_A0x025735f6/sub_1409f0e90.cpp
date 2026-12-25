@@ -6,7 +6,7 @@ extern "C" void BSScript_IFunctionArguments_dtor(void* a);  // 141496cd0
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 
 extern "C" _A0x025735f6__TrackedStatsEventFunctor* sub_1409f0e90(_A0x025735f6__TrackedStatsEventFunctor* self /* src: GUESS (high) */, int flags /* src: GUESS (high) */) {
-    BSFixedString_Release(&self->unk08);
+    BSFixedString_Release(&self->statName);
     BSScript_IFunctionArguments_dtor(self);  // src: GUESS (low)
     if ((flags & 1) != 0)
         ((void (*)(void*, int))operator_delete_sized)(self, 0x20);

@@ -94,33 +94,33 @@ void NiPSysEmitterCtlr::EmitParticles(float time /* src: GUESS (medium) */, floa
     if (count > NiPSysEmitterCtlr_sLimitParticlesS)
         count = NiPSysEmitterCtlr_sLimitParticlesS;
 
-    this->unk8C = 0;
+    this->emitTimeCount = 0;
     for (uint16_t i = 0; i < count; ++i) {  // src: GUESS (medium)
         float item = (float)i * invScaledRate1;  // src: GUESS (medium)
-        uint32_t size = this->unk8C;  // src: GUESS (medium)
-        uint32_t cap = this->unk88;  // src: GUESS (medium)
+        uint32_t size = this->emitTimeCount;  // src: GUESS (medium)
+        uint32_t cap = this->emitTimeCapacity;  // src: GUESS (medium)
         if (size == cap) {
             uint32_t newCap = cap ? (cap * 2) : 1;  // src: GUESS (medium)
             if (newCap != cap) {
                 float* newBuf = nullptr;  // src: GUESS (medium)
                 if (newCap) {
                     newBuf = (float*)crt_NiMalloc(4LL * newCap);
-                    for (uint32_t j = 0; j < this->unk8C; ++j) {  // src: GUESS (medium)
-                        newBuf[j] = ((float*)this->unk80)[j];
+                    for (uint32_t j = 0; j < this->emitTimeCount; ++j) {  // src: GUESS (medium)
+                        newBuf[j] = ((float*)this->emitTimes)[j];
                     }
                 }
-                crt_NiFree((char*)this->unk80);
-                this->unk80 = newBuf;
-                this->unk88 = newCap;
-                size = this->unk8C;
+                crt_NiFree((char*)this->emitTimes);
+                this->emitTimes = newBuf;
+                this->emitTimeCapacity = newCap;
+                size = this->emitTimeCount;
             }
         }
-        ((float*)this->unk80)[size] = item;
-        this->unk8C = size + 1;
+        ((float*)this->emitTimes)[size] = item;
+        this->emitTimeCount = size + 1;
     }
 
     // unk58 is already typed NiPSysMeshEmitter*; the dispatch goes through its vtbl slot 0x150
     NiPSysMeshEmitter* target = this->modifier;  // src: GUESS (medium)
     ((void (*)(void*, float, uint32_t, void*))(*(NiPSysMeshEmitter_vtbl**)(target))->EmitParticles)(
-        target, time, count, this->unk80);
+        target, time, count, this->emitTimes);
 }

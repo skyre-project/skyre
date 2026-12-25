@@ -49,8 +49,8 @@ NiObject* BSPlayerDistanceCheckController::CreateClone(void* kCloning /* name sr
     if (mem) {
         mem->NiTimeController::Construct();  // NiTimeController::Construct
         (*(void**)(clone)) = BSPlayerDistanceCheckController_vftable;
-        *(uint32_t*)&clone->unk48 = 0xBF800000u;
-        clone->unk4C = 0xBF800000u;
+        *(uint32_t*)&clone->firstDistanceThreshold = 0xBF800000u;
+        clone->secondDistanceThreshold = 0xBF800000u;
         *(unsigned*)&clone->checkDistance = 0xBF800000u;  // float bit pattern -1.0f
         clone->pfnCallback = 0;
         clone->flags |= 0x100u;
@@ -58,8 +58,8 @@ NiObject* BSPlayerDistanceCheckController::CreateClone(void* kCloning /* name sr
         clone = 0;
     }
     clone->pfnCallback = this->pfnCallback;
-    clone->unk48 = this->unk48;
-    clone->unk4C = this->unk4C;
+    clone->firstDistanceThreshold = this->firstDistanceThreshold;
+    clone->secondDistanceThreshold = this->secondDistanceThreshold;
     this->CopyMembers(clone, (clib::BSTScatterTable*)kCloning);  // src: GUESS (low)
     return clone;  // src: GUESS (low)
 }
@@ -69,8 +69,8 @@ BSPlayerDistanceCheckController* BSPlayerDistanceCheckController::Construct() {
     SKD_FN(140738050);
     this->NiTimeController::Construct();
     *(void**)this = BSPlayerDistanceCheckController_vftable;
-    *(uint32_t*)&this->unk48 = 0xBF800000u;
-    this->unk4C = 0xBF800000u;
+    *(uint32_t*)&this->firstDistanceThreshold = 0xBF800000u;
+    this->secondDistanceThreshold = 0xBF800000u;
     this->flags |= 0x100;
     return this;
 }

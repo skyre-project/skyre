@@ -30,7 +30,7 @@ struct RagDollData {
     unsigned char _pad_1[0x7];
     void* boneArray;                         // 08  // src: FO4_PDB (confidence: medium) (RagDollData::pBoneArray)
     float bip01Rot;                          // 10  // src: FO4_PDB (confidence: medium) (RagDollData::Bip01Rot)
-    float unk14;                             // 14
+    float bip01RotY;                         // 14  // src: GUESS (confidence: high) (second Euler angle written after bip01Rot and applied as the Y rotation delta)
     float unk18;                             // 18
 };
 static_assert(offsetof(RagDollData, unk18) == 0x18, "RagDollData layout");

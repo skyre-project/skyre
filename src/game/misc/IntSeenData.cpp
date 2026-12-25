@@ -87,9 +87,9 @@ void IntSeenData::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer /* name src: FO4_
     unsigned bufOffset = apSaveGameBuffer->StartVariableSizedValue();  // src: GUESS (low)
     // each node emits two 1-byte fields (+0x28, +0x29) and one 32-byte block (+0x8)
     for (IntSeenData* node = this; node; ++recordCount, node = (IntSeenData*)node->nextSection) {  // src: GUESS (medium)
-        ((Emit5)&BGSSaveGameBuffer_SaveDataEndian)((char*)apSaveGameBuffer, &node->unk28, 1u, 1u, 0u);
-        ((Emit5)&BGSSaveGameBuffer_SaveDataEndian)((char*)apSaveGameBuffer, &node->unk29, 1u, 1u, 0u);
-        ((Emit5)&BGSSaveGameBuffer_SaveDataEndian)((char*)apSaveGameBuffer, &node->unk08, 0x20u, 4u, 0u);
+        ((Emit5)&BGSSaveGameBuffer_SaveDataEndian)((char*)apSaveGameBuffer, &node->sectionX, 1u, 1u, 0u);
+        ((Emit5)&BGSSaveGameBuffer_SaveDataEndian)((char*)apSaveGameBuffer, &node->sectionY, 1u, 1u, 0u);
+        ((Emit5)&BGSSaveGameBuffer_SaveDataEndian)((char*)apSaveGameBuffer, &node->seenBits, 0x20u, 4u, 0u);
     }
     return apSaveGameBuffer->WriteVariableSizedInt(recordCount, bufOffset);
 }
@@ -104,9 +104,9 @@ void IntSeenData::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer /* name src: FO4_
     if (count) {
         unsigned last = count - 1;  // src: GUESS (high) last valid index
         do {
-            apLoadGameBuffer->LoadDataEndian(&list->unk28, 1u);
-            apLoadGameBuffer->LoadDataEndian(&list->unk29, 1u);
-            apLoadGameBuffer->LoadDataEndian(&list->unk08, 0x20u);
+            apLoadGameBuffer->LoadDataEndian(&list->sectionX, 1u);
+            apLoadGameBuffer->LoadDataEndian(&list->sectionY, 1u);
+            apLoadGameBuffer->LoadDataEndian(&list->seenBits, 0x20u);
             if (i < last) {
                 // Allocate a new node for every entry except the last one
                 IntSeenData_1406669c0* node = new IntSeenData_1406669c0();  // src: GUESS (medium)

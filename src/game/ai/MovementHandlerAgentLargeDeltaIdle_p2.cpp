@@ -22,6 +22,6 @@ void MovementHandlerAgentLargeDeltaIdle::UnregisterWithController() {
 // sub_14122d140: forwards *(unsigned int*)(a1 + 0x28) to a2's vtable +0x20.
 uint64_t MovementHandlerAgentLargeDeltaIdle::SaveGame_14122d140(PathingStreamSaveGame* a2) {
     SKD_FN(14122d140);
-    unsigned int val = this->unk28;
+    unsigned int val = this->hasTriggeredIdle;
     return ((uint64_t (*)(void*, unsigned int))(*(PathingStreamSaveGame_vtbl**)(a2))->DoWrite_4)(a2, val);
 }

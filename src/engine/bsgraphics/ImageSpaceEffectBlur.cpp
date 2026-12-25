@@ -108,7 +108,7 @@ ImageSpaceEffectBlur* ImageSpaceEffectBlur::Construct() {
     (*(void**)this) = ImageSpaceEffectBlur_vftable;
     // effectTextures sits at +0x40; the reserve call takes it as a raw array
     NiTArray_SetSize(&this->effectTextures, 4u);
-    this->unk90 = -1;
+    this->blurRadius = -1;
     *(short*)&this->brightPass = 0x100;
     return this;
 }
@@ -159,7 +159,7 @@ void ImageSpaceEffectBlur::Setup(ImageSpaceManager* srcTargets__p /* src: GUESS 
     unsigned texIdx = 4;  // src: GUESS (medium) selects pass texture set from unk94
     if (!this->brightPass) texIdx = 3;
     NiTArray_SetSize(&this->effectTextures, texIdx);
-    int baseIdx = this->unk90;  // src: GUESS (medium) field unk90 used as base index
+    int baseIdx = this->blurRadius;  // src: GUESS (medium) field blurRadius used as base index
     int idxBase = 0x48;  // src: GUESS (low)
     if (this->unk95) idxBase = 0x41;
     int idxSel = idxBase;  // src: GUESS (low)
@@ -228,7 +228,7 @@ char ImageSpaceEffectBlur::UpdateParams() {
     int hSlot[2];  // src: GUESS (medium)
     sub_141555030(((Struct_1415836d0_data*)this->effectTextures.data)->unk10, wSlot, hSlot);
 
-    int level = this->unk90;  // src: GUESS (medium)
+    int level = this->blurRadius;  // src: GUESS (medium)
     int rowB = level > 7 ? 7 : level;  // src: GUESS (medium)
     int rowA = 1;  // src: GUESS (medium)
     if (level - 1 >= rowA)
@@ -345,5 +345,5 @@ void ImageSpaceEffectBlur::SetField95(unsigned char b) {
 // sub_141584ce0  name: ImageSpaceEffectBlur::SetField90  // src: GUESS (confidence: low) (writes the field at that offset; nothing else happens)
 void ImageSpaceEffectBlur::SetField90(unsigned int b) {
     SKD_FN(141584ce0);
-    this->unk90 = b;
+    this->blurRadius = b;
 }

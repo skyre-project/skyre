@@ -438,10 +438,10 @@ BSEventNotifyControl MapMenu::ProcessEvent(const MenuOpenCloseEvent* a_event_ /*
 // sub_14099ea50: decrements owner counter, refreshes scrap-handle state and cached float triple
 unsigned long long MapMenu::ExecutePick() {
     SKD_FN(14099ea50);
-    unsigned long long result = *(unsigned int*)&this->unk30580;
+    unsigned long long result = *(unsigned int*)&this->markerPickCountdown;
     if ((unsigned)result) {
         result = (unsigned)(result - 1);
-        *(unsigned int*)&this->unk30580 = result;
+        *(unsigned int*)&this->markerPickCountdown = result;
         TESWorldSpace* worldSpace = this->worldSpace;  // src: GUESS (high) (field read)
         if (worldSpace) {
             result = (unsigned long long)TESWorldSpace_GetTerrainManager(worldSpace);
@@ -465,7 +465,7 @@ unsigned long long MapMenu::ExecutePick() {
                     s.d[3] = 1;
                     char* pickDirection = (char*)&this->cameraPickDirection;  // src: GUESS (high) (cameraPickDirection)
                     char* pickOrigin = (char*)&this->cameraPickOrigin;  // src: GUESS (high) (cameraPickOrigin)
-                    if (*(unsigned int*)&this->unk30580) {
+                    if (*(unsigned int*)&this->markerPickCountdown) {
                         NiPick_PickObjects((int*)&s, pickOrigin, pickDirection, 0);
                     } else if ((unsigned char)NiPick_PickObjects((int*)&s, pickOrigin, pickDirection, 0)) {
                         Struct_14099ea50_pickRecord* pickRecord = (Struct_14099ea50_pickRecord*)*s.q;  // src: GUESS (low) (NiPick result record)

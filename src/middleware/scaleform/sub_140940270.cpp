@@ -25,8 +25,8 @@ extern "C" unsigned int ItemList_Item_GetFilterFlag(ContainerMenuItemEntry* p); 
 
 extern "C" void sub_140940270(Struct_140940270_a1* object /* src: GUESS (low) */, ContainerMenuItemEntry* containerMenuItemEntry) {
     if (containerMenuItemEntry) {
-        object->unk00 = *(void**)(containerMenuItemEntry->unk08);
-        Struct_140940270_w* w = (Struct_140940270_w*)*(void**)&containerMenuItemEntry->unk08->extraList;
+        object->unk00 = *(void**)(containerMenuItemEntry->inventoryEntry);
+        Struct_140940270_w* w = (Struct_140940270_w*)*(void**)&containerMenuItemEntry->inventoryEntry->extraList;
         if (w)
             w = (Struct_140940270_w*)w->unk00;
         object->unk08 = w;

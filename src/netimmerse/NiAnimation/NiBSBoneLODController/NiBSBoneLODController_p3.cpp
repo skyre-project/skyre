@@ -189,8 +189,8 @@ char NiBSBoneLODController::SetBoneLOD(int a2 /* src: GUESS (medium) */) {
         (a2 != -1 && (a2 <= -1 || (unsigned)a2 >= numLODs)))
         return 0;
     bool reachedTarget = false;  // set once the loop hits the requested index (src: GUESS (low))
-    for (unsigned i = 0; i < this->unk50.freeIdx; ++i) {  // src: GUESS (high)
-        Struct_140febae0_entry* entry = (Struct_140febae0_entry*)*(char**)(((char*)this->unk50.data) + 8 * i);  // src: GUESS (low)
+    for (unsigned i = 0; i < this->lodBoneArrays.freeIdx; ++i) {  // src: GUESS (high)
+        Struct_140febae0_entry* entry = (Struct_140febae0_entry*)*(char**)(((char*)this->lodBoneArrays.data) + 8 * i);  // src: GUESS (low)
         if (entry) {
             unsigned childIdx = 0;  // src: GUESS (low)
             if ((int)i == a2)
@@ -240,10 +240,10 @@ unsigned char NiBSBoneLODController::ProcessScene() {
                 (*(void**)obj) = NiBSBoneLODController_vftable;
                 obj->LOD = -1;
                 obj->numLODs = 0;
-                *(unsigned int*)&obj->unk50.capacity = 0;  // src: GUESS (confidence: medium) (read off the code: member NiBSBoneLODController)
-                *(unsigned int*)&obj->unk50.size = 0x10000;
-                obj->unk50.data = 0;
-                obj->unk50.__vftable = NiTPrimitiveArray_NiTPrimitiveSet_NiNode_Ptr_Ptr_vftable;
+                *(unsigned int*)&obj->lodBoneArrays.capacity = 0;  // src: GUESS (confidence: medium) (read off the code: member NiBSBoneLODController)
+                *(unsigned int*)&obj->lodBoneArrays.size = 0x10000;
+                obj->lodBoneArrays.data = 0;
+                obj->lodBoneArrays.__vftable = NiTPrimitiveArray_NiTPrimitiveSet_NiNode_Ptr_Ptr_vftable;
             } else {
                 obj = 0;
             }
@@ -318,17 +318,17 @@ loop2_start:
 
     unsigned int newCount = maxVal + 1;
     this->numLODs = newCount;
-    NiBSBoneLODController_ResizeBoneArray((char*)&this->unk50, newCount);
+    NiBSBoneLODController_ResizeBoneArray((char*)&this->lodBoneArrays, newCount);
 
     for (unsigned int i = 0; i < this->numLODs; ++i) {
         ArrElem** base;
-        if (i < this->unk50.freeIdx) {
-            base = ((ArrElem**)this->unk50.data);
+        if (i < this->lodBoneArrays.freeIdx) {
+            base = ((ArrElem**)this->lodBoneArrays.data);
             if (base[i])
-                this->unk50.size += 0xFFFF;
+                this->lodBoneArrays.size += 0xFFFF;
         } else {
-            this->unk50.freeIdx = i + 1;
-            base = ((ArrElem**)this->unk50.data);
+            this->lodBoneArrays.freeIdx = i + 1;
+            base = ((ArrElem**)this->lodBoneArrays.data);
         }
         base[i] = nullptr;
     }
@@ -370,24 +370,24 @@ loop1_start:
                 }
             }
 
-            ArrElem* elem = (((ArrElem**)this->unk50.data))[slotIdx];
+            ArrElem* elem = (((ArrElem**)this->lodBoneArrays.data))[slotIdx];
             if (!elem) {
                 elem = new ArrElem();
                 ArrElem** base;
-                if (slotIdx < this->unk50.freeIdx) {
-                    base = ((ArrElem**)this->unk50.data);
+                if (slotIdx < this->lodBoneArrays.freeIdx) {
+                    base = ((ArrElem**)this->lodBoneArrays.data);
                     if (elem) {
                         if (!base[slotIdx])
-                            ++this->unk50.size;
+                            ++this->lodBoneArrays.size;
                     } else {
                         if (base[slotIdx])
-                            this->unk50.size += 0xFFFF;
+                            this->lodBoneArrays.size += 0xFFFF;
                     }
                 } else {
-                    this->unk50.freeIdx = slotIdx + 1;
+                    this->lodBoneArrays.freeIdx = slotIdx + 1;
                     if (elem)
-                        ++this->unk50.size;
-                    base = ((ArrElem**)this->unk50.data);
+                        ++this->lodBoneArrays.size;
+                    base = ((ArrElem**)this->lodBoneArrays.data);
                 }
                 base[slotIdx] = elem;
             }
@@ -431,22 +431,22 @@ void NiBSBoneLODController::ClearBoneLODEntries() {
     SKD_FN(140fec2d0);
     CountZero guard = {this};  // src: GUESS (medium) zeroes count in dtor
     unsigned entryIndex = 0;  // src: GUESS (medium) walks the entry table
-    if (this->unk50.freeIdx) {
+    if (this->lodBoneArrays.freeIdx) {
         do {
             // each table slot points to a pointer to a 0x10-byte entry
-            Struct_140fec2d0_entry* entry = (Struct_140fec2d0_entry*)*(char***)(((char*)this->unk50.data) + 8 * entryIndex);  // src: GUESS (medium)
+            Struct_140fec2d0_entry* entry = (Struct_140fec2d0_entry*)*(char***)(((char*)this->lodBoneArrays.data) + 8 * entryIndex);  // src: GUESS (medium)
             if (entry) {
                 crt_NiFree((char*)entry->unk00);
                 operator_delete_sized(entry, 0x10);
             }
             ++entryIndex;
-        } while (entryIndex < this->unk50.freeIdx);
+        } while (entryIndex < this->lodBoneArrays.freeIdx);
     }
     unsigned short clearIndex = 0;  // src: GUESS (medium) nulls every table slot
-    if (this->unk50.freeIdx) {
+    if (this->lodBoneArrays.freeIdx) {
         do {
-            *(void**)(((char*)this->unk50.data) + 8 * clearIndex++) = 0;
-        } while (clearIndex < this->unk50.freeIdx);
+            *(void**)(((char*)this->lodBoneArrays.data) + 8 * clearIndex++) = 0;
+        } while (clearIndex < this->lodBoneArrays.freeIdx);
     }
 }
 

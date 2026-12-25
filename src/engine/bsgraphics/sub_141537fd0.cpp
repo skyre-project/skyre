@@ -295,7 +295,7 @@ extern "C" void sub_141537fd0(volatile long* newRef /* src: GUESS (medium) */) {
     ShadowSceneNode* sceneNode = g_pMainShadowSceneNode;  // src: GUESS (medium)
     if (!g_BSShaderManager_RenderShadowAndFirstPersonPass_flag) {
         BSShadowLight* shadowLight = (BSShadowLight*)(*(char**)&sceneNode->sunShadowDirLight);  // src: GUESS (medium)
-        *(bool*)&shadowLight->unk558 = shadowEnabled;
+        *(bool*)&shadowLight->hasFocusShadows = shadowEnabled;
         shadowLight->UpdateCamera(viewCamera);
         if (shadowEnabled) {
             shadowLight->UpdateShadowMapCameras((float*)viewCamera);

@@ -161,7 +161,7 @@ extern "C" void sub_1405838b0(Manager* self /* src: GUESS (medium) */,
                     if (input->size > 0) {
                         do {
                             BSPlatform__BSUserContent* elem = (BSPlatform__BSUserContent*)(input->data + (uintptr_t)i * 0x2A8);
-                            if (sub_14125d340((uintptr_t)elem) || elem->unk259) {
+                            if (sub_14125d340((uintptr_t)elem) || elem->isBundle) {
                                 AllocFunctorScope fn(&curr->arrData);
                                 unsigned idx = BSTArrayBase_AddUninitialized(&curr->arrSize, &fn.base, curr->arrCap, 0x2A8);
                                 if (idx != 0xFFFFFFFFu) {

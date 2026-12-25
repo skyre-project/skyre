@@ -268,11 +268,11 @@ void QueuedActor::QueueAdditionalAnimations(void* param_2 /* src: GUESS (low) */
 void QueuedActor::Destruct() {
     SKD_FN(14019b5e0);
     // Release the primary refcounted member; last reference calls its virtual dtor (slot 0).
-    Struct_14019b5e0_primaryRef* primaryRef = (Struct_14019b5e0_primaryRef*)this->unk2E8;  // src: GUESS (low)
+    Struct_14019b5e0_primaryRef* primaryRef = (Struct_14019b5e0_primaryRef*)this->queuedHelmet;  // src: GUESS (low)
     if (primaryRef && _InterlockedExchangeAdd((volatile long*)&primaryRef->unk08, -1) == 1)
         ((PolymorphicObject*)primaryRef)->DeletingDtor(1);
     // Same release pattern for the secondary refcounted member.
-    QueuedHead* secondaryRef = (QueuedHead*)this->unk2E0;  // src: GUESS (low)
+    QueuedHead* secondaryRef = (QueuedHead*)this->queuedHead;  // src: GUESS (low)
     if (secondaryRef && _InterlockedExchangeAdd((volatile long*)&secondaryRef->refCount, -1) == 1)
         ((void (*)(void*, int))(*(const QueuedHead_vtbl**)secondaryRef)->__vecDelDtor)(secondaryRef, 1);
     // Base class destructor (QueuedReference).

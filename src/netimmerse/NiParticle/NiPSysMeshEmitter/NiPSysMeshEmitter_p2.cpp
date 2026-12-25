@@ -82,7 +82,7 @@ char NiPSysMeshEmitter::SampleMeshTriangle(BSTriShape* triShape, float* position
     enum { kAlongNormals = 0 };  // src: GUESS (high) (initVelocityType)
     enum { kFromTriangleSurface = 3 };  // src: GUESS (high) (emissionType)
     if (!triShape) return false;
-    const PackedMesh mesh(*(const char**)&triShape->unk140, triShape->vertexCount);
+    const PackedMesh mesh(*(const char**)&triShape->particleDataBlock, triShape->vertexCount);
     if (!mesh.data) return false;
 
     const unsigned short* const corners = mesh.indices + 3 * ((unsigned)rand() % triShape->triangleCount);

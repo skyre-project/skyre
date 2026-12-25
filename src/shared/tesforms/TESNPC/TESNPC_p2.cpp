@@ -1317,7 +1317,7 @@ char TESNPC::Load_1403bc130(TESFile* mod) {
                 s.d2c = _byteswap_ulong(s.d2c);
             }
             sub_1403bb6e0((char*)&this->playerSkills, (const char*)&s);
-            this->unk241 = (char)s.b30;
+            this->gearedUpWeaponCount = (char)s.b30;
             break;
         }
         case 0x4d414e46:  // FNAM (read and dropped)
@@ -1601,7 +1601,7 @@ void TESNPC::LoadGame(BGSLoadFormBuffer* buf /* src: GUESS (high) */) {
         TempBuf54 tmp;
         buf->LoadDataEndian(&tmp, 0x34);
         sub_1403bb6e0((char*)&this->playerSkills, (const char*)&tmp);
-        this->unk241 = tmp.b30;
+        this->gearedUpWeaponCount = tmp.b30;
         flags = buf->changeFlags;
     }
     if ((flags >> 10) & 1) {
@@ -1809,10 +1809,10 @@ void TESNPC::PrepareHeadGeometry(NiObject* object /* src: GUESS (medium) */, BGS
     FaceGenHeadMeshRecord* mem2 = (FaceGenHeadMeshRecord*)MMAlloc_1403c36c0(0x28);
     FaceGenHeadMeshRecord* morphData = (FaceGenHeadMeshRecord*)(mem2 ? BSFaceGenModelMeshData_ctor((char*)mem2) : nullptr);  // src: GUESS (medium)
 
-    NiRefObject* oldShape = (NiRefObject*)morphData->unk10;  // src: GUESS (medium)
+    NiRefObject* oldShape = (NiRefObject*)morphData->baseMesh;  // src: GUESS (medium)
     if (((char*)oldShape) != (char*)triShape) {
         _InterlockedIncrement((volatile long*)&triShape->_refCount);
-        morphData->unk10 = triShape;
+        morphData->baseMesh = triShape;
         if (oldShape) {
             if (_InterlockedExchangeAdd((volatile long*)&oldShape->_refCount, -1) == 1)
                 oldShape->DeleteThis();
@@ -1825,14 +1825,14 @@ void TESNPC::PrepareHeadGeometry(NiObject* object /* src: GUESS (medium) */, BGS
             const char* name = ((TESModel*)ownerSub)->GetModel();  // src: GUESS (medium)
             BSFaceGenUtils_LoadFaceGenMorphData(morphData, name, flag);
         }
-        Struct_1403c36c0* geomSlot = morphData->unk18;  // src: GUESS (low)
+        Struct_1403c36c0* geomSlot = morphData->triHandle;  // src: GUESS (low)
         if (geomSlot) {
             if ((((geomSlot->unk0C & 0x70000000u) + 0xD0000000u) & 0xEFFFFFFFu) == 0) {
-                Struct_1403c36c0_geomData* geomData = (Struct_1403c36c0_geomData*)((Struct_1403c36c0_unk18*)morphData->unk18)->unk28;  // src: GUESS (low)
+                Struct_1403c36c0_geomData* geomData = (Struct_1403c36c0_geomData*)((Struct_1403c36c0_unk18*)morphData->triHandle)->unk28;  // src: GUESS (low)
                 if (geomData && geomData->unk58) {
                     BSFaceGenBaseMorphExtraData* mem3 = (BSFaceGenBaseMorphExtraData*)MMAlloc_1403c36c0(0x28);
                     BSFaceGenBaseMorphExtraData* cloned = mem3  // src: GUESS (low)
-                                                              ? mem3->Construct((BSDynamicTriShape*)morphData->unk10, ((Struct_1403c36c0_unk18*)morphData->unk18)->unk28 + 0x10)
+                                                              ? mem3->Construct((BSDynamicTriShape*)morphData->baseMesh, ((Struct_1403c36c0_unk18*)morphData->triHandle)->unk28 + 0x10)
                                                               : nullptr;
                     if (cloned)
                         NiObjectNET_AddExtraData_ead40((long long)object, (long long*)cloned);
@@ -2444,7 +2444,7 @@ void TESNPC::SaveGame_1403c7640(BGSSaveGameBuffer* a2) {
         data.magicka = this->playerSkills.magicka;
         data.stamina = this->playerSkills.stamina;
         data.farAwayModelDistance = *reinterpret_cast<uint16_t*>((char*)((Struct_1403c7640_a1*)this)->unk1BA);
-        data.gearedUpWeapons = this->unk241;
+        data.gearedUpWeapons = this->gearedUpWeaponCount;
 
         for (int i = 0; i < 18; ++i) {
             data.values[i] = *reinterpret_cast<uint8_t*>((char*)&this->playerSkills + i);

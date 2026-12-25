@@ -97,7 +97,7 @@ struct Sky {
     ImageSpaceModifierInstanceForm* currentWeatherImageSpaceMod2; // 1E8
     ImageSpaceModifierInstanceForm* lastWeatherImageSpaceMod; // 1F0
     ImageSpaceModifierInstanceForm* lastWeatherImageSpaceMod2; // 1F8
-    uint64_t unk200;                          // 200  std::uint64_t
+    uint64_t directionalAmbientColors;        // 200  std::uint64_t  // src: GUESS (confidence: high) (used as the colour array by the directional ambient blend and template getters)
     uint64_t unk208;                          // 208  std::uint64_t
     uint64_t unk210;                          // 210  std::uint64_t
     uint64_t unk218;                          // 218  std::uint64_t
@@ -239,7 +239,7 @@ static_assert(offsetof(Sky, currentWeatherImageSpaceMod) == 0x1E0, "Sky layout")
 static_assert(offsetof(Sky, currentWeatherImageSpaceMod2) == 0x1E8, "Sky layout");
 static_assert(offsetof(Sky, lastWeatherImageSpaceMod) == 0x1F0, "Sky layout");
 static_assert(offsetof(Sky, lastWeatherImageSpaceMod2) == 0x1F8, "Sky layout");
-static_assert(offsetof(Sky, unk200) == 0x200, "Sky layout");
+static_assert(offsetof(Sky, directionalAmbientColors) == 0x200, "Sky layout");
 static_assert(offsetof(Sky, unk208) == 0x208, "Sky layout");
 static_assert(offsetof(Sky, unk210) == 0x210, "Sky layout");
 static_assert(offsetof(Sky, unk218) == 0x218, "Sky layout");

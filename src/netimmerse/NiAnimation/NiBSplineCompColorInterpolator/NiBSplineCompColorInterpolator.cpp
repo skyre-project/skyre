@@ -89,8 +89,8 @@ NiObject* NiBSplineCompColorInterpolator::CreateClone(void* cloningProcess /* sr
     TagScope scope(0x3F);  // src: GUESS (medium) -- RAII restore of the TLS alloc tag
     Interpolator50* clone = new Interpolator50();  // src: GUESS (high) -- the new copy returned to the caller
     NiBSplineColorInterpolator_CopyMembers(self, clone, cloningProcess);
-    clone->f48 = *(uint32_t*)&self->unk48;
-    clone->f4c = *(uint32_t*)&self->unk4C;
+    clone->f48 = *(uint32_t*)&self->compactOffset;
+    clone->f4c = *(uint32_t*)&self->compactRange;
     return (NiObject*)(clone);
 }
 
@@ -101,7 +101,7 @@ void NiBSplineCompColorInterpolator::LoadBinary(NiStream* stream /* src: GUESS (
     NiBinaryStream* binStream = stream->iStr;  // src: GUESS (medium)
     int elemSize /* src: GUESS (low) */ = 4;
     int readResult /* src: GUESS (low) */ = ((int (*)(void*, char*, unsigned int, int*, int))binStream->_readFn)(
-        binStream, (char*)&this->unk48, 8, &elemSize, 1);
+        binStream, (char*)&this->compactOffset, 8, &elemSize, 1);
     *(int*)&binStream->_absoluteCurrentPos += readResult;
     return;  // src: GUESS (low)
 }
@@ -122,7 +122,7 @@ void NiBSplineCompColorInterpolator::SaveBinary(NiStream* stream /* src: GUESS (
     NiBinaryStream* oStream = stream->oStr;  // src: GUESS (medium)
     int size = 4;  // src: GUESS (low)
     int delta = ((int (*)(void*, void*, unsigned, int*, int))oStream->_writeFn)(  // src: GUESS (low)
-        oStream, &this->unk48, 8, &size, 1);
+        oStream, &this->compactOffset, 8, &size, 1);
     *(int*)&oStream->_absoluteCurrentPos += delta;
     return;  // src: GUESS (low)
 }
@@ -135,7 +135,7 @@ bool NiBSplineCompColorInterpolator::IsEqual(NiObject* other__p /* src: GUESS (m
     // Base-class compare first; then the two floats at +0x48/+0x4C.
     if (this->NiBSplineColorInterpolator::IsEqual(other)) {
         unsigned int matched = 0;  // src: GUESS (medium)
-        float* cur = &other->unk48;  // src: GUESS (medium)
+        float* cur = &other->compactOffset;  // src: GUESS (medium)
         s64 delta = ((char*)this) - (char*)other;  // src: GUESS (medium)
         while (*cur == *(float*)((char*)cur + delta)) {
             ++matched;
@@ -153,8 +153,8 @@ NiBSplineCompColorInterpolator* NiBSplineCompColorInterpolator::Construct_140f78
     this->Construct_140f781a0(initArg2, initArg3, initArg4);
     (*(const NiBSplineCompColorInterpolator_vtbl**)this) = (const NiBSplineCompColorInterpolator_vtbl*)NiBSplineCompColorInterpolator_vftable;
     // FLT_MAX bit patterns written as raw dwords
-    *(unsigned*)&this->unk48 = 0x7F7FFFFF;
-    *(unsigned*)&this->unk4C = 0x7F7FFFFF;
+    *(unsigned*)&this->compactOffset = 0x7F7FFFFF;
+    *(unsigned*)&this->compactRange = 0x7F7FFFFF;
     return this;
 }
 
@@ -165,8 +165,8 @@ NiBSplineCompColorInterpolator* NiBSplineCompColorInterpolator::Construct_140f78
     this->Construct_140f781f0(kPoseValue);
     (*(void**)this) = NiBSplineCompColorInterpolator_vftable;
     // FLT_MAX bit pattern is stored as an integer, so the write goes through an unsigned*.
-    *(unsigned*)&this->unk48 = 0x7F7FFFFF;
-    *(unsigned*)&this->unk4C = 0x7F7FFFFF;
+    *(unsigned*)&this->compactOffset = 0x7F7FFFFF;
+    *(unsigned*)&this->compactRange = 0x7F7FFFFF;
     return this;
 }
 
@@ -182,9 +182,9 @@ char NiBSplineCompColorInterpolator::Update(float t /* src: GUESS (medium) */, v
     if (key != 0xFFFF) {
         // cache slot is recomputed only when the key is valid
         __declspec(align(16)) float recomputed[4];  // src: GUESS (medium)
-        NiBSplineData_GetCompactedValueDegree3(this->unk20, (t - this->startTime) / (this->endTime - this->startTime), recomputed, 4u,
+        NiBSplineData_GetCompactedValueDegree3(this->splineData, (t - this->startTime) / (this->endTime - this->startTime), recomputed, 4u,
                                                this->unk28, key,
-                                               this->unk48, this->unk4C);
+                                               this->compactOffset, this->compactRange);
         _mm_storeu_ps(&this->colorAValueR, _mm_load_ps(recomputed));
     }
     _mm_storeu_ps(outValue, _mm_loadu_ps(&this->colorAValueR));
@@ -215,9 +215,9 @@ NiBSplineCompColorInterpolator* NiBSplineCompColorInterpolator::CreateObject_140
     if (interp) {
         interp->Construct_140f781a0(0, 0xFFFF, 0);  // src: GUESS (low)
         (*(void**)interp) = NiBSplineCompColorInterpolator_vftable;
-        // FLT_MAX bit pattern written to the two float fields (unk48, unk4C)
-        *(unsigned int*)&interp->unk48 = 0x7F7FFFFF;
-        *(unsigned int*)&interp->unk4C = 0x7F7FFFFF;
+        // FLT_MAX bit pattern written to the two float fields (compactOffset, compactRange)
+        *(unsigned int*)&interp->compactOffset = 0x7F7FFFFF;
+        *(unsigned int*)&interp->compactRange = 0x7F7FFFFF;
         return interp;  // src: GUESS (low)
     }
     return nullptr;
@@ -237,9 +237,9 @@ NiBSplineCompColorInterpolator* NiBSplineCompColorInterpolator::Create() {
     if (mem) {
         mem->Construct_140f781a0(0, 0xFFFF, 0);
         (*(void**)obj) = NiBSplineCompColorInterpolator_vftable;
-        // 0x7F7FFFFF is FLT_MAX bit pattern, written to the two float fields unk48/unk4C
-        *(unsigned*)&obj->unk48 = 0x7F7FFFFF;
-        *(unsigned*)&obj->unk4C = 0x7F7FFFFF;
+        // 0x7F7FFFFF is FLT_MAX bit pattern, written to the two float fields compactOffset/compactRange
+        *(unsigned*)&obj->compactOffset = 0x7F7FFFFF;
+        *(unsigned*)&obj->compactRange = 0x7F7FFFFF;
     } else {
         obj = nullptr;
     }

@@ -164,11 +164,11 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 // sub_140a43770: adds or removes an object reference's ragdoll to/from the world via its animation graph manager
 unsigned long long* SkyrimScript___A0xa72c052e__ForceAddRemoveRagdollFunctor::sub_140a43770(unsigned long long* a2 /* src: GUESS (low) (out result buffer) */) {
     SKD_FN(140a43770);
-    RefGuard ref((unsigned*)&this->unk10[0]);  // src: GUESS (medium) (object reference guard)
+    RefGuard ref((unsigned*)&this->objectRefHandle[0]);  // src: GUESS (medium) (object reference guard)
     if (ref.p) {
         TESObjectCELL* cell = (TESObjectCELL*)((Struct_140a43770_p*)ref.p)->unk60;  // src: GUESS (medium) (parent cell)
         bhkWorld* world = cell ? cell->GetbhkWorld() : nullptr;  // src: GUESS (high) (cell's bhkWorld)
-        if (this->unk20 && world) {
+        if (this->isAddingRagdoll && world) {
             RagdollAddCtx addCtx;  // src: GUESS (medium) (add-ragdoll visitor context)
             addCtx.world = (long long)world;
             addCtx.flag = 0;
@@ -217,8 +217,8 @@ unsigned long long* SkyrimScript___A0xa72c052e__ForceAddRemoveRagdollFunctor::su
 // sub_140a43b40: gated byte-append to a stream buffer, with vtable fallback when the stream is not direct
 char SkyrimScript___A0xa72c052e__ForceAddRemoveRagdollFunctor::SaveBoolValue(char* stream /* src: GUESS (medium) */) {
     SKD_FN(140a43b40);
-    if (((SkyrimScript__DelayFunctor*)this)->Save(stream) && sub_1409d1ad0(stream, (int*)&this->unk10[0])) {
-        bool flag = this->unk20 != 0;  // src: GUESS (medium) byte flag at this+0x20 becomes the appended value
+    if (((SkyrimScript__DelayFunctor*)this)->Save(stream) && sub_1409d1ad0(stream, (int*)&this->objectRefHandle[0])) {
+        bool flag = this->isAddingRagdoll != 0;  // src: GUESS (medium) byte flag at this+0x20 becomes the appended value
         if (*(stream + 0x18) && ((Struct_140a43b40_stream*)stream)->unk10) {
             if (!BSStorage_PrepareStreamBuffer((Stream*)stream, 1)) {
                 Struct_140a23420* buf = (Struct_140a23420*)((Struct_140a43b40_stream*)stream)->unk10;  // src: GUESS (medium) buffer owned by the stream
@@ -242,7 +242,7 @@ __int64 SkyrimScript___A0xa72c052e__ForceAddRemoveRagdollFunctor::sub_140a43bf0(
     Struct_140a43bf0_oldPtr* oldPtr;  // src: GUESS (medium)
     Struct_140a43bf0_newPtr* newPtr;  // src: GUESS (medium)
     char predResult;  // src: GUESS (medium)
-    if (((SkyrimScript__DelayFunctor*)this)->ReadFormID((BSStorage*)target) && SkyrimScript_LoadObjectReferenceHandle(target, &this->unk10[0]) && !((BSStorage*)target)->Read(1, (void*)&predResult)) {
+    if (((SkyrimScript__DelayFunctor*)this)->ReadFormID((BSStorage*)target) && SkyrimScript_LoadObjectReferenceHandle(target, &this->objectRefHandle[0]) && !((BSStorage*)target)->Read(1, (void*)&predResult)) {
         flag = predResult;
         ok = 1;
     } else {
@@ -250,7 +250,7 @@ __int64 SkyrimScript___A0xa72c052e__ForceAddRemoveRagdollFunctor::sub_140a43bf0(
         flag = 0;
     }
     // stores the probe result as a byte flag
-    this->unk20 = flag != 0;
+    this->isAddingRagdoll = flag != 0;
     oldPtr = (Struct_140a43bf0_oldPtr*)this->vm;
     newPtr = (Struct_140a43bf0_newPtr*)*(char**)(*(char**)GameVM_pInstance + 0x210);
     if ((char*)newPtr != (char*)oldPtr) {

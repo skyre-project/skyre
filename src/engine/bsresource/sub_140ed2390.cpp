@@ -66,9 +66,9 @@ struct Node {
 }
 extern "C" void sub_140ed2390(BSResource___A0xac99f91c__GlobalLocations* self /* src: GUESS (medium) */, BSResource__LooseFileLocation* loc /* src: GUESS (medium) */, unsigned pri /* src: GUESS (medium) */) {
     // Hold the node lock for the whole list update.
-    LockGuard g((char*)&self->unk14[0]);
+    LockGuard g((char*)&self->listLock[0]);
     Struct_140ed2390_found* found = 0;  // src: GUESS (medium) entry removed for `loc`, reused below
-    void** link = &self->unk20;  // src: GUESS (medium) slot that points at the current entry
+    void** link = &self->sortedLocations;  // src: GUESS (medium) slot that points at the current entry
     Struct_140ed2390_found* cur = (Struct_140ed2390_found*)*link;  // src: GUESS (medium) entry being scanned
     while (cur) {
         if (cur->unk10 >= pri) break;
@@ -94,9 +94,9 @@ extern "C" void sub_140ed2390(BSResource___A0xac99f91c__GlobalLocations* self /*
             if (found) goto L22;
         }
         // No match in the list: reuse a free node, or allocate one.
-        found = (Struct_140ed2390_found*)(self->unk30);
+        found = (Struct_140ed2390_found*)(self->freeNodes);
         if (found) {
-            self->unk30 = found->unk00;
+            self->freeNodes = found->unk00;
         } else {
             found = (Struct_140ed2390_found*)new Node();
         }
@@ -111,7 +111,7 @@ extern "C" void sub_140ed2390(BSResource___A0xac99f91c__GlobalLocations* self /*
             probeOk = ((int (*)(char*))(*(BSResource__LooseFileLocation_vtbl**)(loc))->DoMount)((char*)loc);
             if (!probeOk) loc->mounted = true;
         }
-        void** head = &self->unk28;  // src: GUESS (medium) secondary queue head
+        void** head = &self->pendingLocations;  // src: GUESS (medium) secondary queue head
         if (!probeOk) head = insertAfter;
         found->unk08 = loc;
         found->unk10 = pri;

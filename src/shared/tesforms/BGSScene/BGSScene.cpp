@@ -1354,7 +1354,7 @@ void BGSScene::SetSceneActive(char enable /* src: GUESS (high) */, BGSScene* arg
             int tag = bytes->formID;  // src: GUESS (medium) scene form ID copied into the callback
             obj->_refCount = 0;
             *(void**)obj = SceneResultsCallBack_vftable;
-            obj->unk10 = tag;
+            obj->sceneFormID = tag;
         }
         if (obj != 0) _InterlockedIncrement((long*)&obj->_refCount);
         int formID = bytes->formID;  // src: GUESS (medium) scene form ID copied into the event
@@ -1489,7 +1489,7 @@ long long BGSScene::ForceSceneStart() {
         selfId = this->formID;
         callback->_refCount = 0;
         *(void**)callback = SceneResultsCallBack_vftable;
-        callback->unk10 = selfId;
+        callback->sceneFormID = selfId;
     } else {
         callback = 0;
     }
@@ -1914,10 +1914,10 @@ int BGSScene::RestartActiveActionForAlias(unsigned key) {
                 BGSSceneAction* entry = (BGSSceneAction*)*entryBegin;  // src: GUESS (medium)
                 if (entry) {
                     // flag bit 0x1 on entry+0x14 bypasses the per-entry check
-                    if (((char)entry->unk14 & 1) != 0 || (ok = BGSSceneAction_GetInPhaseRange(*entryBegin, filterKey), ok /* src: GUESS (low) */)) {
+                    if (((char)entry->runStateFlags & 1) != 0 || (ok = BGSSceneAction_GetInPhaseRange(*entryBegin, filterKey), ok /* src: GUESS (low) */)) {
                         if (key == entry->actorID) {
                             entry->StartAction(this);  // src: GUESS (confidence: low) (read off the code: vcall none)
-                            *(char*)&entry->unk14 &= ~2;
+                            *(char*)&entry->runStateFlags &= ~2;
                         }
                     }
                 }

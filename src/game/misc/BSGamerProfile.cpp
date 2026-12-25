@@ -158,7 +158,7 @@ BSGamerProfile* BSGamerProfile::DeletingDtor(char deleteFlag /* src: GUESS (medi
     (*(void**)this) = BSGamerProfile_vftable;
     BSWin32SaveDataSystemUtility* saveUtil = (BSWin32SaveDataSystemUtility*)((void* (*)(void*))BSWin32SaveDataSystemUtility_GetSingleton)(this);  // src: GUESS (medium)
     sub_1406309a0(&saveUtil->sinks, this);
-    sub_140d02f90(&this->unk08);
+    sub_140d02f90(&this->profileEventSource);
     (*(void**)this) = BSTEventSink_BSSaveDataEvent_vftable;
     if ((deleteFlag & 1) != 0)
         operator_delete_sized(this, 0xc8);
@@ -218,7 +218,7 @@ BSEventNotifyControl BSGamerProfile::ProcessEvent_140d02b90(char* a2) {
 
         char evt[8];
         sub_140cfac30(evt, (char*)(uintptr_t)v8, (char*)(uintptr_t)v6, (char*)(uintptr_t)v9);
-        BSTEventSource_SendEvent_03100(&this->unk08, evt);
+        BSTEventSource_SendEvent_03100(&this->profileEventSource, evt);
     }
     return BSEventNotifyControl::kContinue;
 }

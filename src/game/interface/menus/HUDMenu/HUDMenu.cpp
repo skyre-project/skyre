@@ -263,7 +263,7 @@ HUDMenu* HUDMenu::Construct() {
 
     this->root.objectInterface = nullptr;
     this->root.type = 0;
-    this->unk90 = 0;
+    this->wasSwimming = 0;
 
     unsigned oldTag1 = core1_tlsAllocTag;  // src: GUESS (medium)
     core1_tlsAllocTag = 0x46;
@@ -331,12 +331,12 @@ HUDMenu* HUDMenu::Construct() {
             *(void**)item5 = vtbl_1419768f0;
             item5->lastHit = BSUntypedPointerHandle_16_10_hNull;
             *(uint64_t*)&item5->lastShown = 0;
-            item5->unk34 = 0;
-            item5->unk38 = 0;
+            item5->targetState = 0;
+            item5->healthMeter = 0;
             item5->unk40 = 0;
-            item5->unk50 = 0;
+            item5->nameFrame = 0;
             item5->unk58 = 0;
-            item5->unk68 = 0;
+            item5->nameText = 0;
             item5->unk70 = 0;
             item5->isNewEnemy = 0;
             AssignMovieView((char*)item5, (char*)this);
@@ -397,8 +397,8 @@ HUDMenu* HUDMenu::Construct() {
             item8->sneakTextHolder.type = 0;
             item8->sneakText.objectInterface = 0;
             item8->sneakText.type = 0;
-            *(uint64_t*)&item8->unk88 = 0;
-            *(uint16_t*)&item8->unk90 = 0;
+            *(uint64_t*)&item8->currentPercent = 0;
+            *(uint16_t*)&item8->isStealthModeOn = 0;
             AssignMovieView((char*)item8, (char*)this);
             if ((item8->root.type >> 6) & 1) {
                 GFxValue_ObjectInterface_ObjectRelease(item8->root.objectInterface, (char*)&item8->root, (int*)item8->root.value);
@@ -417,8 +417,8 @@ HUDMenu* HUDMenu::Construct() {
             item9->root.type = 0;
             *(void**)item9 = vtbl_141976890;
             AssignMovieView((char*)item9, (char*)this);
-            item9->unk28 = 100.0f;
-            item9->unk2C = 100.0f;
+            item9->leftChargePercent = 100.0f;
+            item9->rightChargePercent = 100.0f;
         } else {
             item9 = nullptr;
         }
@@ -432,8 +432,8 @@ HUDMenu* HUDMenu::Construct() {
             *(void**)item10 = vtbl_141976920;
             item10->unk88 = 0;
             item10->unk90 = 0;
-            BSTArrayHeapAllocator_ctor((char*)&item10->unkA0);
-            BSTArrayBase_ctor((char*)&item10->unkA0.size);
+            BSTArrayHeapAllocator_ctor((char*)&item10->markerClips);
+            BSTArrayBase_ctor((char*)&item10->markerClips.size);
             AssignMovieView((char*)item10, (char*)this);
             if ((item10->root.type >> 6) & 1) {
                 GFxValue_ObjectInterface_ObjectRelease(item10->root.objectInterface, (char*)&item10->root, (int*)item10->root.value);

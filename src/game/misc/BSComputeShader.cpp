@@ -125,7 +125,7 @@ void BSComputeShader::ReloadShaders(BSIStream* a_stream /* src: COMMONLIB (vtabl
     if (((char*)a_stream)[0x10]) {
         unsigned index = 0;  // src: GUESS (high) loop index
         unsigned count = 0;  // src: GUESS (high) count read from stream
-        BSIOStreamTraits_Read(&a_stream->unk08, &count, 4);
+        BSIOStreamTraits_Read(&a_stream->resourceStream, &count, 4);
         if (count) {
             do {
                 Struct_1410102d0* entry = (Struct_1410102d0*)BSGraphics_Renderer_CreateComputeShaderFromStream(BSGraphics_gRenderer, a_stream, (BSComputeShader*)base);  // src: GUESS (medium)
@@ -187,7 +187,7 @@ unsigned int BSComputeShader::LoadTechniquesFromStream(BSIStream* stream /* src:
         unsigned int i = 0;  // src: GUESS (high) loop index
         unsigned int n = 0;  // src: GUESS (medium) entry count read from stream+8
         char scratch;  // src: GUESS (low) out slot passed to sub_141589f40
-        BSIOStreamTraits_Read(&stream->unk08, &n, 4);
+        BSIOStreamTraits_Read(&stream->resourceStream, &n, 4);
         if (n) {
             do {
                 Struct_1410102d0* entry = (Struct_1410102d0*)BSGraphics_Renderer_CreateComputeShaderFromStream(BSGraphics_gRenderer, stream, this);  // src: GUESS (medium)

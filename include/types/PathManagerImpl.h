@@ -36,7 +36,7 @@ struct PathManagerImpl {
     unsigned char unk40[0x8];                // 40
     uint32_t unk48;                          // 48
     unsigned char _pad_4C[0x1044];
-    uint32_t unk1090;                        // 1090
+    uint32_t dataMapLock;                    // 1090  // src: GUESS (confidence: medium) (read/write lock held around walks and clears of the path data table)
     unsigned char _pad_1094[0xC];
     unsigned char unk10A0[0x4];              // 10A0
     int32_t unk10A4;                         // 10A4

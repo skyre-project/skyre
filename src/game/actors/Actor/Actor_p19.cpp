@@ -546,13 +546,13 @@ char Actor::MurderAlarm(TESForm* killer) {
         }
         TESFaction* faction = (TESFaction*)Actor_GetCrimeTrackingFaction(this);  // src: GUESS (medium) [retyped faction -> TESFaction: GUESS (confidence: medium), read off the code]
         crime->victimActor = faction;
-        unsigned victimHandle = crime->unk08;  // src: GUESS (medium)
+        unsigned victimHandle = crime->victimHandle;  // src: GUESS (medium)
         Opaque_140683550_victimRef* victimRef = nullptr;  // src: GUESS (medium)
         BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&victimHandle, (char**)&victimRef);
-        unsigned criminalHandle = crime->unk0C;  // src: GUESS (medium)
+        unsigned criminalHandle = crime->criminalHandle;  // src: GUESS (medium)
         TESObjectREFR* criminal = nullptr;  // src: GUESS (medium)
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&criminalHandle, (char**)&criminal);
-        unsigned checkHandle = crime->unk0C;  // src: GUESS (medium)
+        unsigned checkHandle = crime->criminalHandle;  // src: GUESS (medium)
         Struct_140683550_criminalRef* criminalRef = nullptr;  // src: GUESS (medium)
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&checkHandle, (char**)&criminalRef);
         bool valid = true;  // src: GUESS (medium)
@@ -569,10 +569,10 @@ char Actor::MurderAlarm(TESForm* killer) {
             BSTArrayBase_ctor((char*)&witnesses.size);
             WitnessCtx ctx;  // src: GUESS (medium)
             ctx.out = &witnesses;
-            unsigned hc = crime->unk0C;  // src: GUESS (medium)
+            unsigned hc = crime->criminalHandle;  // src: GUESS (medium)
             ctx.criminal = nullptr;
             BSPointerHandleManagerInterface_GetSmartPointer_676c0(&hc, &ctx.criminal);
-            unsigned hv = crime->unk08;  // src: GUESS (medium)
+            unsigned hv = crime->victimHandle;  // src: GUESS (medium)
             ctx.victim = nullptr;
             BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&hv, &ctx.victim);
             ProcessLists_AlertWitnesses((char*)ProcessLists_pInstance, &ctx);

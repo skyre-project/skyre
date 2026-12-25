@@ -100,8 +100,8 @@ struct BSPlayerDistanceCheckController : public NiTimeController {
 
     // flat union member was: const BSPlayerDistanceCheckController_vtbl* vtbl; // classhdr: vtable access
 
-    float unk48;                              // 48
-    uint32_t unk4C;                           // 4C  std::uint32_t
+    float firstDistanceThreshold;             // 48  // src: GUESS (confidence: medium) (player distance crossing it fires the callback with index 0; starts disabled at -1)
+    uint32_t secondDistanceThreshold;         // 4C  std::uint32_t  // src: GUESS (confidence: medium) (player distance crossing it fires the callback with index 1; starts disabled at -1)
     float checkDistance;                      // 50  // src: FNV_XBOX_PDB +0x50 (old: unk50)
     unsigned char _pad_54[0x4];
     void* pfnCallback;                        // 58  // src: FNV_XBOX_PDB +0x58 (old: unk58)
@@ -128,7 +128,7 @@ static_assert(offsetof(BSPlayerDistanceCheckController, scaledTime) == 0x30, "BS
 static_assert(offsetof(BSPlayerDistanceCheckController, unk34) == 0x34, "BSPlayerDistanceCheckController layout");
 static_assert(offsetof(BSPlayerDistanceCheckController, target) == 0x38, "BSPlayerDistanceCheckController layout");
 static_assert(offsetof(BSPlayerDistanceCheckController, next) == 0x40, "BSPlayerDistanceCheckController layout");
-static_assert(offsetof(BSPlayerDistanceCheckController, unk48) == 0x48, "BSPlayerDistanceCheckController layout");
-static_assert(offsetof(BSPlayerDistanceCheckController, unk4C) == 0x4C, "BSPlayerDistanceCheckController layout");
+static_assert(offsetof(BSPlayerDistanceCheckController, firstDistanceThreshold) == 0x48, "BSPlayerDistanceCheckController layout");
+static_assert(offsetof(BSPlayerDistanceCheckController, secondDistanceThreshold) == 0x4C, "BSPlayerDistanceCheckController layout");
 static_assert(offsetof(BSPlayerDistanceCheckController, checkDistance) == 0x50, "BSPlayerDistanceCheckController layout");
 static_assert(offsetof(BSPlayerDistanceCheckController, pfnCallback) == 0x58, "BSPlayerDistanceCheckController layout");

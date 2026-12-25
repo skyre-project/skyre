@@ -87,9 +87,9 @@ extern "C" void sub_1407f7ab0(ProjectileManagerState* self /* src: GUESS (high) 
     else
         BSPointerHandleManagerInterface_CreateHandle(&handle, ref);
     if (handle == BSUntypedPointerHandle_16_10_hNull) return;
-    RecLockGuard lockGuard((char*)&self->unk50);  // recursive lock at self+0x50 (src: GUESS (low))
-    HArr* listA = (HArr*)&self->unk08;  // src: GUESS (medium) -- first handle list
-    HArr* listB = (HArr*)&self->unk20;  // src: GUESS (medium) -- second handle list
+    RecLockGuard lockGuard((char*)&self->projectileListLock);  // recursive lock at self+0x50 (src: GUESS (low))
+    HArr* listA = (HArr*)&self->unlimitedProjectiles;  // src: GUESS (medium) -- first handle list
+    HArr* listB = (HArr*)&self->limitedProjectiles;  // src: GUESS (medium) -- second handle list
     HArr* listC = (HArr*)((Struct_1407f7ab0_self*)self)->unk38;  // src: GUESS (medium) -- third handle list, append target
     if (listA->contains(handle)) return;
     if (listB->contains(handle)) return;

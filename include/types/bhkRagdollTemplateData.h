@@ -88,9 +88,9 @@ struct bhkRagdollTemplateData : public NiObject {
 
     // flat union member was: const bhkRagdollTemplateData_vtbl* vtbl;      // classhdr: vtable access
 
-    clib::BSFixedString unk10;                // 10  BSFixedString
-    clib::BSTArray<void> unk18;               // 18  BSTArray<void>
-    clib::BSTArray<void> unk30;               // 30  BSTArray<void>
+    clib::BSFixedString name;                 // 10  BSFixedString  // src: GUESS (confidence: medium) (fixed string that LoadBinary, RegisterStreamables and SaveBinary stream first)
+    clib::BSTArray<void> constraintCinfos;    // 18  BSTArray<void>  // src: GUESS (confidence: medium) (LoadBinary news one Cinfo per type code and loads it from the stream)
+    clib::BSTArray<void> constraintTypes;     // 30  BSTArray<void>  // src: GUESS (confidence: medium) (read per entry from the stream; LoadBinary switches on it to pick the Cinfo class)
     uint8_t unk48[4];                         // 48  std::uint8_t [0x4]
     uint8_t unk4C[4];                         // 4C  std::uint8_t [0x4]
     uint8_t unk50[4];                         // 50  std::uint8_t [0x4]
@@ -107,9 +107,9 @@ struct bhkRagdollTemplateData : public NiObject {
 static_assert(sizeof(bhkRagdollTemplateData) == 0x60, "bhkRagdollTemplateData layout");
 static_assert(offsetof(bhkRagdollTemplateData, _refCount) == 0x08, "bhkRagdollTemplateData layout");
 static_assert(offsetof(bhkRagdollTemplateData, unk0C) == 0x0C, "bhkRagdollTemplateData layout");
-static_assert(offsetof(bhkRagdollTemplateData, unk10) == 0x10, "bhkRagdollTemplateData layout");
-static_assert(offsetof(bhkRagdollTemplateData, unk18) == 0x18, "bhkRagdollTemplateData layout");
-static_assert(offsetof(bhkRagdollTemplateData, unk30) == 0x30, "bhkRagdollTemplateData layout");
+static_assert(offsetof(bhkRagdollTemplateData, name) == 0x10, "bhkRagdollTemplateData layout");
+static_assert(offsetof(bhkRagdollTemplateData, constraintCinfos) == 0x18, "bhkRagdollTemplateData layout");
+static_assert(offsetof(bhkRagdollTemplateData, constraintTypes) == 0x30, "bhkRagdollTemplateData layout");
 static_assert(offsetof(bhkRagdollTemplateData, unk48) == 0x48, "bhkRagdollTemplateData layout");
 static_assert(offsetof(bhkRagdollTemplateData, unk4C) == 0x4C, "bhkRagdollTemplateData layout");
 static_assert(offsetof(bhkRagdollTemplateData, unk50) == 0x50, "bhkRagdollTemplateData layout");

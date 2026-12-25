@@ -226,7 +226,7 @@ bool MarketplaceDataProducer::sub_140593a00(void* refs__p) {
         if (obj->unk28)
             keyStr = (const char*)obj->unk28;
         sub_140ce7d10((int*)keyRec, obj->unk24, (char*)keyStr);
-        Rec_ctor_e7ac0((Rec*)otherRec, (const Rec*)&subobj->unk98[0]);
+        Rec_ctor_e7ac0((Rec*)otherRec, (const Rec*)&subobj->version[0]);
         bool matched = sub_140ce8260(otherRec, keyRec);  // src: GUESS (medium)
         FreeBlockAndNull_Member08(otherRec);
         if (matched)

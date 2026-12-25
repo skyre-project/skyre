@@ -18,18 +18,18 @@ struct BSJobs__JobListLocal {
     void* unk00;                             // 00
     uint32_t unk08;                          // 08
     unsigned char _pad_C[0x4];
-    uint32_t unk10;                          // 10
+    uint32_t jobCount;                       // 10  // src: GUESS (confidence: high) (size of the job entry array; InsertSyncPoint counts entries since last signal)
     unsigned char _pad_14[0x4];
-    void* unk18;                             // 18
+    void* signalGroupJobCounts;              // 18  // src: GUESS (confidence: medium) (gets the number of jobs since the last signal; counted down when jobs run)
     uint32_t unk20;                          // 20
     unsigned char _pad_24[0x4];
-    unsigned char unk28[0x8];                // 28
+    unsigned char signalGroupCount[0x8];     // 28  // src: GUESS (confidence: medium) (element count of the per-signal job count array)
     unsigned char unk30[0x10];               // 30
     unsigned char unk40[0x8];                // 40
-    unsigned int* unk48;                     // 48
+    unsigned int* syncPointFlags;            // 48  // src: GUESS (confidence: medium) (one dword pushed per synchronize entry, waited on while running)
     uint32_t unk50;                          // 50
     unsigned char _pad_54[0x4];
-    unsigned char unk58[0x8];                // 58
+    unsigned char syncPointFlagCount[0x8];   // 58  // src: GUESS (confidence: medium) (element count of the per-synchronize flag array)
     unsigned char unk60[0x8];                // 60
     uint64_t threadSignOffEvent;             // 68  // src: FO4_PDB (confidence: medium) (BSJobs::JobListLocal::ThreadSignOffEvent)
     uint64_t unk70;                          // 70
@@ -41,7 +41,7 @@ struct BSJobs__JobListLocal {
     uint64_t unkA0;                          // A0
     uint64_t unkA8;                          // A8
     void* unkB0;                             // B0
-    uint32_t unkB8;                          // B8
+    uint32_t syncPointCount;                 // B8  // src: GUESS (confidence: medium) (incremented for each synchronize entry inserted)
     int32_t unkBC;                           // BC
     int32_t unkC0;                           // C0
     uint32_t lastSignalJob;                  // C4  // src: FO4_PDB (confidence: medium) (BSJobs::JobListLocal::LastSignalJob)

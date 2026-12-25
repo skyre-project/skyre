@@ -950,12 +950,12 @@ void ViewCaster::UpdatePickRef(bhkWorld* world, float* origin, float* dir) {
             TESWorldSpace* cell = ((TESObjectREFR*)*(char**)g_pPlayer)->GetWorldSpace();
             bool onNav = mgr->GetPathingCell(p, parent, cell, &navInfo) &&
                          Pathing_pInstance->FindClosestPointOnNavmesh(&navInfo, p, (FindTriangleForLocationFilterCheckDeltaZ*)&filter, p);
-            self->unk34 = onNav;
+            self->isCollisionPointOnNavmesh = onNav;
             filter.vtbl = vtbl_141868408;
             if (navInfo)
                 ReleaseNi(navInfo);
         } else {
-            self->unk34 = 0;
+            self->isCollisionPointOnNavmesh = 0;
         }
         NiPick_dtor(pick.raw);
         linearHits.vtbl = vtbl_1418683e8;

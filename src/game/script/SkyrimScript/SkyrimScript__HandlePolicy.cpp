@@ -557,8 +557,8 @@ long long SkyrimScript__HandlePolicy::RegisterHandleRef(unsigned long long handl
     SKD_FN(1409b9b00);
     void* guard[9];  // src: GUESS (medium) BSAutoLock storage
     unsigned long long handleKey;  // src: GUESS (medium) copy of handle, passed by pointer
-    int hashLo;  // src: GUESS (medium) SizeOf64 result for unk10 bucket
-    int hashHi;  // src: GUESS (medium) SizeOf64 result for unk40 bucket
+    int hashLo;  // src: GUESS (medium) SizeOf64 result for handleRefCounts bucket
+    int hashHi;  // src: GUESS (medium) SizeOf64 result for pendingPersistChanges bucket
     int slotHash;  // src: GUESS (low)
     unsigned savedTlsValue;  // src: GUESS (medium) TLS recursion tag saved on entry
     bool trueFlag;  // src: GUESS (medium)
@@ -566,8 +566,8 @@ long long SkyrimScript__HandlePolicy::RegisterHandleRef(unsigned long long handl
     long long ret;  // src: GUESS (medium) return value
     unsigned* tlsSlot;  // src: GUESS (medium) per-thread recursion tag
     int foundCount;  // src: GUESS (medium) existing count, 0 if absent
-    Struct_1409b9b00_entry* entry;  // src: GUESS (medium) bucket entry in unk10
-    Struct_1409b9b00_entry2* entry2;  // src: GUESS (medium) bucket entry in unk40
+    Struct_1409b9b00_entry* entry;  // src: GUESS (medium) bucket entry in handleRefCounts
+    Struct_1409b9b00_entry2* entry2;  // src: GUESS (medium) bucket entry in pendingPersistChanges
     int newCount;  // src: GUESS (medium) foundCount + 1
     bool doneA, doneB;  // src: GUESS (low) bucket walk terminators
     Struct_1409b9b00_guardOwner* guardOwner;  // src: GUESS (medium) lock owner read from guard
@@ -579,11 +579,11 @@ long long SkyrimScript__HandlePolicy::RegisterHandleRef(unsigned long long handl
         tlsSlot = (unsigned*)(*(char**)((char*)__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768);
         savedTlsValue = *tlsSlot;
         *tlsSlot = 0x14;
-        BSAutoLock_BSSpinLock_ctor(guard, (volatile unsigned long*)&this->unk08);
+        BSAutoLock_BSSpinLock_ctor(guard, (volatile unsigned long*)&this->handleLock);
         foundCount = 0;
         BSCRC32_CRC_8Bytes((unsigned*)&hashLo, handle);
-        if (this->unk10.entries) {
-            entry = &((Struct_1409b9b00_entry*)this->unk10.entries)[(unsigned long long)(hashLo & (this->unk10.capacity - 1))];
+        if (this->handleRefCounts.entries) {
+            entry = &((Struct_1409b9b00_entry*)this->handleRefCounts.entries)[(unsigned long long)(hashLo & (this->handleRefCounts.capacity - 1))];
             doneA = entry->unk10 == nullptr;
             while (!doneA) {
                 if (entry->unk00 == handle) {
@@ -593,29 +593,29 @@ long long SkyrimScript__HandlePolicy::RegisterHandleRef(unsigned long long handl
                     break;
                 }
                 entry = (Struct_1409b9b00_entry*)entry->unk10;
-                doneA = (char*)entry == (char*)this->unk10.sentinel;
+                doneA = (char*)entry == (char*)this->handleRefCounts.sentinel;
             }
         }
         BSCRC32_CRC_8Bytes((unsigned*)&hashHi, handle);
-        if (this->unk40.entries) {
-            entry2 = &((Struct_1409b9b00_entry2*)this->unk40.entries)[(unsigned long long)(hashHi & (this->unk40.capacity - 1))];
+        if (this->pendingPersistChanges.entries) {
+            entry2 = &((Struct_1409b9b00_entry2*)this->pendingPersistChanges.entries)[(unsigned long long)(hashHi & (this->pendingPersistChanges.capacity - 1))];
             doneB = entry2->unk10 == nullptr;
             while (!doneB) {
                 if (entry2->unk00 == handle) {
                     if (entry2->unk08)
                         break;
-                    BSTHashMap_Erase_bbb20(&this->unk40, &handleKey);
+                    BSTHashMap_Erase_bbb20(&this->pendingPersistChanges, &handleKey);
                     goto LABEL_16;
                 }
                 entry2 = (Struct_1409b9b00_entry2*)entry2->unk10;
-                doneB = (char*)entry2 == (char*)this->unk40.sentinel;
+                doneB = (char*)entry2 == (char*)this->pendingPersistChanges.sentinel;
             }
         }
         trueFlag = true;
-        ScatterTable_Insert_bb160((char*)SCATTER_BODY(&this->unk40), &handleKey, &trueFlag, &outB);
+        ScatterTable_Insert_bb160((char*)SCATTER_BODY(&this->pendingPersistChanges), &handleKey, &trueFlag, &outB);
     LABEL_16:
         newCount = foundCount + 1;
-        sub_1409bafd0((char*)SCATTER_BODY(&this->unk10), &handleKey, &newCount, &outA);
+        sub_1409bafd0((char*)SCATTER_BODY(&this->handleRefCounts), &handleKey, &newCount, &outA);
         guardOwner = (Struct_1409b9b00_guardOwner*)guard[0];
         if (guardOwner) {
             _mm_lfence();
@@ -712,8 +712,8 @@ void SkyrimScript__HandlePolicy::ReleaseHandle(unsigned long long handle /* src:
     SKD_FN(1409b9cc0);
     using namespace persisted_handles;
     unsigned long long key = handle;
-    const SpinLockHolder lock((volatile unsigned long*)&this->unk08);
-    Counted* const counted = FindEntry<Counted>(&this->unk10, handle);
+    const SpinLockHolder lock((volatile unsigned long*)&this->handleLock);
+    Counted* const counted = FindEntry<Counted>(&this->handleRefCounts, handle);
     if (!counted || !counted->value) {
         LogMissing(this, handle);
         return;
@@ -722,16 +722,16 @@ void SkyrimScript__HandlePolicy::ReleaseHandle(unsigned long long handle /* src:
     const TagScope tag(0x14);
     unsigned char unused;  // where the maps put a result that nobody reads
     if (counted->value == 1) {
-        const Note* const note = FindEntry<Note>(&this->unk40, handle);
+        const Note* const note = FindEntry<Note>(&this->pendingPersistChanges, handle);
         bool isPersist = false;
         if (note && note->value)
-            BSTHashMap_Erase_bbb20(&this->unk40, &key);
+            BSTHashMap_Erase_bbb20(&this->pendingPersistChanges, &key);
         else
-            ScatterTable_Insert_bb160(SCATTER_BODY(&this->unk40), &key, &isPersist, &unused);
-        Remove<Counted>(&this->unk10, handle);
+            ScatterTable_Insert_bb160(SCATTER_BODY(&this->pendingPersistChanges), &key, &isPersist, &unused);
+        Remove<Counted>(&this->handleRefCounts, handle);
     } else {
         int numUsers = counted->value - 1;
-        sub_1409bafd0(SCATTER_BODY(&this->unk10), &key, &numUsers, &unused);
+        sub_1409bafd0(SCATTER_BODY(&this->handleRefCounts), &key, &numUsers, &unused);
     }
 }
 
@@ -847,8 +847,8 @@ void** SkyrimScript__HandlePolicy::HandlePolicy() {
 SkyrimScript__HandlePolicy* SkyrimScript__HandlePolicy::Destruct_1409f0760(char flags /* src: GUESS (medium) */) {
     SKD_FN(1409f0760);
     *(char**)this = SkyrimScript_HandlePolicy_vftable;
-    sub_1409bb380((char*)SCATTER_BODY(&this->unk40));  // ClearCountedArray on unk40 (src: GUESS (low))
-    sub_1409ecb00((char*)SCATTER_BODY(&this->unk10));  // HandlePolicy::ReleaseRecords on the 0x10 table (src: GUESS (low))
+    sub_1409bb380((char*)SCATTER_BODY(&this->pendingPersistChanges));  // ClearCountedArray on pendingPersistChanges (src: GUESS (low))
+    sub_1409ecb00((char*)SCATTER_BODY(&this->handleRefCounts));  // HandlePolicy::ReleaseRecords on the 0x10 table (src: GUESS (low))
     *(char**)this = BSScript_IObjectHandlePolicy_vftable;  // reset vtable to the base policy before the memory is freed
     if (flags & 1)
         operator_delete_sized(this, 0x70);  // deleting dtor: free sizeof(HandlePolicy)
@@ -869,13 +869,13 @@ void SkyrimScript__HandlePolicy::HasParent_1409b9740(char* b) {
 void SkyrimScript__HandlePolicy::ResetScatterTables() {
     SKD_FN(1409ba710);
     TagScope_1409ba710 tag(0x14);
-    SpinLockGuard guard((volatile unsigned long*)&this->unk08);
+    SpinLockGuard guard((volatile unsigned long*)&this->handleLock);
 
     // table A at +0x38, count at +0x1c, mirrored to +0x20/+0x24
-    Entry_1409ba710* scatterA = (Entry_1409ba710*)this->unk10.entries;  // src: GUESS (medium)
+    Entry_1409ba710* scatterA = (Entry_1409ba710*)this->handleRefCounts.entries;  // src: GUESS (medium)
     unsigned countA;  // src: GUESS (medium)
     if (scatterA) {
-        countA = this->unk10.capacity;
+        countA = this->handleRefCounts.capacity;
         if (countA) {
             do {
                 --countA;
@@ -885,20 +885,20 @@ void SkyrimScript__HandlePolicy::ResetScatterTables() {
                 }
                 ++scatterA;
             } while (countA);
-            countA = this->unk10.capacity;
+            countA = this->handleRefCounts.capacity;
         }
     } else {
-        this->unk10.capacity = 0;
+        this->handleRefCounts.capacity = 0;
         countA = 0;
     }
-    this->unk10.free = countA;
-    this->unk10.good = countA;
+    this->handleRefCounts.free = countA;
+    this->handleRefCounts.good = countA;
 
     // table B at +0x68, count at +0x4c, mirrored to +0x50/+0x54
-    Entry_1409ba710* scatterB = (Entry_1409ba710*)this->unk40.entries;  // src: GUESS (medium)
+    Entry_1409ba710* scatterB = (Entry_1409ba710*)this->pendingPersistChanges.entries;  // src: GUESS (medium)
     unsigned countB;  // src: GUESS (medium)
     if (scatterB) {
-        countB = this->unk40.capacity;
+        countB = this->pendingPersistChanges.capacity;
         if (countB) {
             do {
                 --countB;
@@ -908,12 +908,12 @@ void SkyrimScript__HandlePolicy::ResetScatterTables() {
                 }
                 ++scatterB;
             } while (countB);
-            countB = this->unk40.capacity;
+            countB = this->pendingPersistChanges.capacity;
         }
     } else {
-        this->unk40.capacity = 0;
+        this->pendingPersistChanges.capacity = 0;
         countB = 0;
     }
-    this->unk40.free = countB;
-    this->unk40.good = countB;
+    this->pendingPersistChanges.free = countB;
+    this->pendingPersistChanges.good = countB;
 }

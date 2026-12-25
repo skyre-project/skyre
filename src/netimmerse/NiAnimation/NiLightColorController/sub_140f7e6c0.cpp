@@ -8,7 +8,7 @@ extern "C" bool NiPoint3InterpController_IsEqual(NiPoint3InterpController*, NiOb
 extern "C" bool sub_140f7e6c0(NiLightColorController* self, NiLightColorController* pkObject /* name src: FO4_PDB */) {
     if (!((bool (*)(__int64, __int64))&NiPoint3InterpController_IsEqual)((__int64)self, (__int64)pkObject))
         return false;
-    unsigned char bitDiff = pkObject->unk50;  // second object's unk50 byte (src: GUESS (low))
-    bitDiff ^= self->unk50;  // src: GUESS (medium)
+    unsigned char bitDiff = pkObject->targetColorFlags;  // second object's targetColorFlags byte (src: GUESS (low))
+    bitDiff ^= self->targetColorFlags;  // src: GUESS (medium)
     return (bitDiff & 1) == 0;
 }

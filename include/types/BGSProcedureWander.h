@@ -77,6 +77,6 @@ struct BGSProcedureWander : public BGSProcedureTyped {
 
 static_assert(sizeof(BGSProcedureWander) == 0x38, "BGSProcedureWander layout");
 static_assert(offsetof(BGSProcedureWander, parameters) == 0x08, "BGSProcedureWander layout");
-static_assert(offsetof(BGSProcedureWander, unk20) == 0x20, "BGSProcedureWander layout");
+static_assert(offsetof(BGSProcedureWander, parametersArePointers) == 0x20, "BGSProcedureWander layout");
 static_assert(offsetof(BGSProcedureWander, flags) == 0x28, "BGSProcedureWander layout");
 static_assert(offsetof(BGSProcedureWander, flagOverrides) == 0x30, "BGSProcedureWander layout");

@@ -44,11 +44,11 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 // Sends the player to a faction's jail (or logs an error) and returns a2 holding the result of sub_1409f1e30.
 unsigned long long* SkyrimScript___A0xef7c75b8__SendPlayerToJailFunctor::Faction_SendPlayerToJail(unsigned long long* dst /* src: GUESS (medium) */) {
     SKD_FN(140a347b0);
-    TESForm* faction = TESForm_GetFormByNumericID(this->unk10);  // src: GUESS (high) (formType checked as kFaction below)
+    TESForm* faction = TESForm_GetFormByNumericID(this->factionFormID);  // src: GUESS (high) (formType checked as kFaction below)
     Opaque_140a347b0_src* src;  // src: GUESS (medium) (result of sub_1409f1e30, copied into dst)
     if (faction) {
         if (faction->formType == FormType::kFaction) {
-            unsigned char flags = this->unk14;  // src: GUESS (medium) (bit 1 and bit 2 passed as bools)
+            unsigned char flags = this->jailFlags;  // src: GUESS (medium) (bit 1 and bit 2 passed as bools)
             g_pPlayer->GoToPrison((TESFaction*)faction, (flags & 1) != 0, (flags & 2) != 0);
         } else {
             SkyrimScript_LogFormError(faction,
@@ -73,8 +73,8 @@ unsigned long long* SkyrimScript___A0xef7c75b8__SendPlayerToJailFunctor::Faction
 char SkyrimScript___A0xef7c75b8__SendPlayerToJailFunctor::sub_140a34870(BSMemStorage* sink /* src: GUESS (low) */) {
     SKD_FN(140a34870);
     char flag;  // src: GUESS (low)
-    if (((SkyrimScript__DelayFunctor*)this)->Save(sink) && sub_1409cf9b0(sink, this->unk10)) {
-        flag = this->unk14;
+    if (((SkyrimScript__DelayFunctor*)this)->Save(sink) && sub_1409cf9b0(sink, this->factionFormID)) {
+        flag = this->jailFlags;
         if (*((char*)sink + 0x18) == 0 || !sink->streamBuffer) {
             // vtable slot 0x28 writes the flag through the sink's own write path
             if (!((int (*)(void*, unsigned long long, char*))(*(const BSMemStorage_vtbl**)sink)->Write)(sink, 1, &flag))
@@ -95,10 +95,10 @@ char SkyrimScript___A0xef7c75b8__SendPlayerToJailFunctor::sub_140a34920(BSMemSto
     SKD_FN(140a34920);
     char flag;  // src: GUESS (low) - out-param of the virtual query
     // Any failed check, or a nonzero result from the virtual query, rejects.
-    if (!((SkyrimScript__DelayFunctor*)this)->ReadFormID(other) || !SkyrimScript_ReadFormIDFromSave(other, &this->unk10) || other->Read(1, &flag)) {
+    if (!((SkyrimScript__DelayFunctor*)this)->ReadFormID(other) || !SkyrimScript_ReadFormIDFromSave(other, &this->factionFormID) || other->Read(1, &flag)) {
         return 0;
     }
-    this->unk14 = flag;
+    this->jailFlags = flag;
     return 1;
 }
 

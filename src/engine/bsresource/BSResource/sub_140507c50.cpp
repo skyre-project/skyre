@@ -17,7 +17,7 @@ extern "C" long long sub_140507c50(unsigned long long table_base /* src: GUESS (
         if ((unsigned long long)entry >= table_base) {
             claimed = table_base + 0x5000;
             if ((unsigned long long)entry < table_base + 0x5000) {
-                BSFixedString_Release(&entry->unk20);
+                BSFixedString_Release(&entry->name);
                 ReleasePooledNodeRef((NiRefObject*)entry->node);
                 ReleasePooledNodeRef((NiRefObject*)entry->payload);
                 unsigned int spin_count = 0;  // src: GUESS (medium)

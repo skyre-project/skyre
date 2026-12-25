@@ -120,12 +120,12 @@ void BGSProcedureTreeRandom::Process(uint64_t** arContext /* name src: FO4_PDB *
     BGSProcedureTreeRandomExecState* stepList = (BGSProcedureTreeRandomExecState*)arContext[1];  // src: GUESS (medium) sequence object, vtbl +0x48 selects the index
     bool advanced = false;  // src: GUESS (medium) set once the index has moved past a candidate
     u64 ownerBits = **arContext;  // src: GUESS (low)
-    u64 stepKey = (u64)stepList->unk08;  // src: GUESS (low) cached key from the sequence
+    u64 stepKey = (u64)stepList->childState;  // src: GUESS (low) cached key from the sequence
     PackageProcedureNodeState* curNode = (PackageProcedureNodeState*)sub_1407220d0(((Struct_14048c4d0_ownerBits*)ownerBits)->unkF8);  // src: GUESS (medium) node for the owner
     u64 resNodeKey = 0;  // src: GUESS (medium) key of the node after execution
     PackageProcedureNodeState* startNode = curNode;  // src: GUESS (medium) node captured before execution
     PackageProcedureNodeState* prevNode = curNode;  // src: GUESS (medium) node to compare against after execution
-    u64 startKey = curNode ? (u64)curNode->unk08 : 0;  // src: GUESS (medium) key captured before execution
+    u64 startKey = curNode ? (u64)curNode->package : 0;  // src: GUESS (medium) key captured before execution
 
     BGSProcedureTreeProcedure* chosen;  // src: GUESS (medium) step selected for execution
     if (!stepKey || ((Struct_14048c4d0_arContext*)(*arContext))->unk21 != 0) {
@@ -143,7 +143,7 @@ void BGSProcedureTreeRandom::Process(uint64_t** arContext /* name src: FO4_PDB *
                 uint32_t idx = ((unsigned int (*)(char*))(*(const BGSProcedureTreeRandomExecState_vtbl**)((char*)stepList))->vf9)((char*)stepList);
                 BGSProcedureTreeProcedure* candidate = (BGSProcedureTreeProcedure*)((char**)this->unk10)[idx];  // src: GUESS (medium) candidate step
                 if (candidate->Validate((void*)arContext)) {
-                    if (TESCondition_IsTrue_a6e70((char*)&candidate->unk08[0], (char*)&evalParams)) {
+                    if (TESCondition_IsTrue_a6e70((char*)&candidate->conditions[0], (char*)&evalParams)) {
                         chosen = candidate;
                         if (!advanced)
                             goto LABEL_14;
@@ -186,7 +186,7 @@ void BGSProcedureTreeRandom::Process(uint64_t** arContext /* name src: FO4_PDB *
 
         PackageProcedureNodeState* resNode = (PackageProcedureNodeState*)sub_1407220d0(((Struct_14048c4d0_arContext_b*)(**arContext))->unkF8);  // src: GUESS (medium) node after execution
         if (resNode)
-            resNodeKey = (u64)resNode->unk08;
+            resNodeKey = (u64)resNode->package;
         if (resNode != prevNode || resNodeKey != startKey)
             return;
 

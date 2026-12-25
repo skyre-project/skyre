@@ -39,7 +39,7 @@ struct CreditsMenu : public IMenu {
     // flat union member was: const CreditsMenu_vtbl* vtbl;                 // classhdr: vtable access
 
     void* __vftable_GFxFunctionHandler_;      // 30
-    uint32_t unk38;                           // 38  std::uint32_t  // src: SHAPE (gap member: 1 accesses in 1 functions, width from our code; no class evidence)
+    uint32_t handlerRefCount;                 // 38  std::uint32_t  // src: SHAPE (gap member: 1 accesses in 1 functions, width from our code; no class evidence)  // src: GUESS (confidence: medium) (set to 1 after the ref-counted base vtable of the GFx function handler at 30)
     unsigned char _pad_3C[0x4];
 
     // ---- class methods (classhdr.py) ----
@@ -64,4 +64,4 @@ static_assert(offsetof(CreditsMenu, inputContext) == 0x20, "CreditsMenu layout")
 static_assert(offsetof(CreditsMenu, pad24) == 0x24, "CreditsMenu layout");
 static_assert(offsetof(CreditsMenu, fxDelegate) == 0x28, "CreditsMenu layout");
 static_assert(offsetof(CreditsMenu, __vftable_GFxFunctionHandler_) == 0x30, "CreditsMenu layout");
-static_assert(offsetof(CreditsMenu, unk38) == 0x38, "CreditsMenu layout");
+static_assert(offsetof(CreditsMenu, handlerRefCount) == 0x38, "CreditsMenu layout");

@@ -506,12 +506,12 @@ void bhkListShape::LinkObject(NiStream* stream /* src: GUESS (high) */) {
             bhkRefObject* extra = (bhkRefObject*)NiStream_GetObjectFromLinkID(stream);  // src: GUESS (medium)
             if (extra) {
                 // cache the "is alias-able" flag on this on first use
-                if (!this->unk28) {
+                if (!this->hasContainerChild) {
                     Struct_1410b4580_o* o = (Struct_1410b4580_o*)extra->referencedObject;  // src: GUESS (low)
                     int t = o->unk18;  // src: GUESS (low)
                     bool si = ((((unsigned)(t - 0xB)) & 0xFFFFFFFAu) == 0) && t != 0x10;  // src: GUESS (low)
                     bool al = (((hkpShape*)o)->getContainer() != 0) && !si;  // src: GUESS (low)
-                    this->unk28 = al;
+                    this->hasContainerChild = al;
                 }
                 void* src = extra->referencedObject;  // src: GUESS (medium)
                 int c = arr->unk10;  // src: GUESS (medium)
@@ -741,13 +741,13 @@ void bhkListShape::Init_1410b4e40(char* ctorArgs /* src: GUESS (low) */) {
     int idx32 = 0;  // src: GUESS (low)
     if (count > 0) {
         for (int64_t i = 0; i < count; ++i) {  // src: GUESS (high)
-            if (!this->unk28) {
+            if (!this->hasContainerChild) {
                 // Lazily computes the flag at 0x28 from the first child.
                 hkpShape* child = (hkpShape*)((char**)(*(uintptr_t*)&((Struct_1410b4e40_ctorArgs*)ctorArgs)->unk08))[i];  // src: GUESS (medium)
                 int type = child->type;  // src: GUESS (medium)
                 bool isSpecial = (((type - 0xB) & 0xFFFFFFFA) == 0 && type != 0x10);  // src: GUESS (medium)
                 uint64_t vret = (uint64_t)child->getContainer();  // src: GUESS (low)
-                this->unk28 = (vret != 0 && !isSpecial);
+                this->hasContainerChild = (vret != 0 && !isSpecial);
             }
             if (idx32 < ((Struct_1410b4e40_ctorArgs*)ctorArgs)->unk20) {
                 int info = ((int*)(*(uintptr_t*)&((bhkSerializable*)ctorArgs)->serializable))[i];  // src: GUESS (low)

@@ -38,13 +38,13 @@ struct Clouds : public SkyObject {
     // flat union member was: const Clouds_vtbl* vtbl;                      // classhdr: vtable access
 
     BSGeometry* clouds[32];                   // 10  NiPointer<BSGeometry> [kTotalLayers]
-    uint64_t unk110[32];                      // 110  std::uint64_t [kTotalLayers]
+    uint64_t transTextureHandles[32];         // 110  std::uint64_t [kTotalLayers]  // src: GUESS (confidence: medium) (smart pointers filled by GetTextureFromHandle when loading each transTexture)
     NiTexture* transTexture[32];              // 210  NiPointer<NiTexture> [kTotalLayers]
     clib::NiColor colors[32];                 // 310  NiColor [kTotalLayers]
     float alphas[32];                         // 490
     uint16_t numLayers;                       // 510  std::uint16_t
     bool forceUpdate;                         // 512
-    bool unk513;                              // 513
+    bool needsTransTextureLoad;               // 513  // src: GUESS (confidence: medium) (set on weather change after clearing transTexture; Update then loads them)
     uint32_t pad514;                          // 514  std::uint32_t
     TESWeather* lastWeather;                  // 518
 
@@ -61,12 +61,12 @@ struct Clouds : public SkyObject {
 static_assert(sizeof(Clouds) == 0x520, "Clouds layout");
 static_assert(offsetof(Clouds, root) == 0x08, "Clouds layout");
 static_assert(offsetof(Clouds, clouds) == 0x10, "Clouds layout");
-static_assert(offsetof(Clouds, unk110) == 0x110, "Clouds layout");
+static_assert(offsetof(Clouds, transTextureHandles) == 0x110, "Clouds layout");
 static_assert(offsetof(Clouds, transTexture) == 0x210, "Clouds layout");
 static_assert(offsetof(Clouds, colors) == 0x310, "Clouds layout");
 static_assert(offsetof(Clouds, alphas) == 0x490, "Clouds layout");
 static_assert(offsetof(Clouds, numLayers) == 0x510, "Clouds layout");
 static_assert(offsetof(Clouds, forceUpdate) == 0x512, "Clouds layout");
-static_assert(offsetof(Clouds, unk513) == 0x513, "Clouds layout");
+static_assert(offsetof(Clouds, needsTransTextureLoad) == 0x513, "Clouds layout");
 static_assert(offsetof(Clouds, pad514) == 0x514, "Clouds layout");
 static_assert(offsetof(Clouds, lastWeather) == 0x518, "Clouds layout");

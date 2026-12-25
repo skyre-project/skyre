@@ -404,8 +404,8 @@ unsigned* Crime::Construct_1407b6d60(unsigned id /* src: GUESS (medium) record i
     self->unk18 = p5;
     ((unsigned*)self)[8] = p6;
     self->unk40 = p7;
-    int seqNum = (ProcessLists_pInstance->unk018);  // src: GUESS (medium) sequence number from global counter
-    ProcessLists_pInstance->unk018 = seqNum + 1;
+    int seqNum = (ProcessLists_pInstance->nextCrimeNumber);  // src: GUESS (medium) sequence number from global counter
+    ProcessLists_pInstance->nextCrimeNumber = seqNum + 1;
     ((unsigned*)self)[0x12] = seqNum;
     self->unk4C = 0;
     ((unsigned*)self)[0x16] = 0;
@@ -572,7 +572,7 @@ unsigned char Crime::ShouldCrimeBeRemoved() {
     }
     char* lock = (char*)&record->unk6C;  // src: GUESS (medium) (read lock inside the record)
     BSReadWriteLock_LockForRead(lock);
-    unsigned n = record->unk38;  // src: GUESS (medium) (handle list count)
+    unsigned n = record->actorHandleCount;  // src: GUESS (medium) (handle list count)
     if (n) {
         bool ok = true;  // src: GUESS (medium)
         unsigned i = 0;  // src: GUESS (medium)
@@ -585,7 +585,7 @@ unsigned char Crime::ShouldCrimeBeRemoved() {
                 if (sub_140701340((AIProcess*)proc) == (char*)record)
                     ok = false;
             ReleaseRef((TESObjectREFR*)actor);
-            if (++i >= record->unk38)
+            if (++i >= record->actorHandleCount)
                 break;
         }
         if (ok)

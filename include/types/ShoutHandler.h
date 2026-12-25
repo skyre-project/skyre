@@ -40,7 +40,7 @@ struct ShoutHandler : public PlayerInputHandler {
     uint8_t unk10;                            // 10  std::uint8_t
     uint8_t unk11;                            // 11  std::uint8_t
     unsigned char _pad_12[0x6];
-    clib::BSFixedString unk18;                // 18  BSFixedString
+    clib::BSFixedString userEvent;            // 18  BSFixedString  // src: GUESS (confidence: medium) (assigned the button event's user event name when the button is first pressed)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD ShoutHandler* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_1407b1ce0
@@ -54,4 +54,4 @@ static_assert(offsetof(ShoutHandler, pad0A) == 0x0A, "ShoutHandler layout");
 static_assert(offsetof(ShoutHandler, pad0C) == 0x0C, "ShoutHandler layout");
 static_assert(offsetof(ShoutHandler, unk10) == 0x10, "ShoutHandler layout");
 static_assert(offsetof(ShoutHandler, unk11) == 0x11, "ShoutHandler layout");
-static_assert(offsetof(ShoutHandler, unk18) == 0x18, "ShoutHandler layout");
+static_assert(offsetof(ShoutHandler, userEvent) == 0x18, "ShoutHandler layout");

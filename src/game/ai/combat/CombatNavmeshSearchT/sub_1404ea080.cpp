@@ -104,8 +104,8 @@ extern "C" bool sub_1404ea080(NavMeshSearchContext* self) {
             NavMeshSearchNode* node = (NavMeshSearchNode*)arrData[i];  // src: GUESS (medium) node being re-linked
             float nodeLo = node->unk00;  // src: GUESS (low) first key of node
             float nodeHi = node->unk04;  // src: GUESS (low) second key of node
-            if (node->navVertex != nullptr) *(long long*)node->navVertex = (long long)node->unk58;
-            long long* pnext = (long long*)&node->unk58;  // src: GUESS (medium) next link of node
+            if (node->navVertex != nullptr) *(long long*)node->navVertex = (long long)node->bucketNext;
+            long long* pnext = (long long*)&node->bucketNext;  // src: GUESS (medium) next link of node
             if (*pnext != 0) *(long long*)(*pnext + 0x50) = (long long)node->navVertex;
             node->navVertex = 0;
             *pnext = 0;
@@ -121,10 +121,10 @@ extern "C" bool sub_1404ea080(NavMeshSearchContext* self) {
             float key = node->unk04 + node->unk00;  // src: GUESS (low) sort key of node
             node->next = head;
             unsigned bucket;  // src: GUESS (medium) bucket index for key
-            if (key >= self->unk70)
+            if (key >= self->frontierBucketRange)
                 bucket = 0x13;
             else
-                bucket = (unsigned)(long long)((19.0f / self->unk70) * key);
+                bucket = (unsigned)(long long)((19.0f / self->frontierBucketRange) * key);
             unsigned long long bi = (unsigned long long)bucket + 0xF;  // src: GUESS (medium) bucket slot index
             long long* slot = (long long*)self + bi;  // src: GUESS (medium) link slot to insert at
             Struct_1404ea080_cur* cur = (Struct_1404ea080_cur*)((long long*)self)[bi];  // src: GUESS (medium) walking node in bucket

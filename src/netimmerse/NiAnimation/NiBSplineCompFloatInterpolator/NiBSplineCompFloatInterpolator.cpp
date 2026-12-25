@@ -78,8 +78,8 @@ NiObject* NiBSplineCompFloatInterpolator::CreateClone(void* kCloning /* name src
     TagScope scope(0x3F);  // src: GUESS (medium)
     Interpolator40* clone = new Interpolator40();  // src: GUESS (medium)
     NiBSplineFloatInterpolator_CopyMembers((char*)self, (char*)clone, (char*)cloningProcess);
-    clone->f38 = *(uint32_t*)&self->unk38;
-    clone->f3c = *(uint32_t*)&self->unk3C;
+    clone->f38 = *(uint32_t*)&self->compactOffset;
+    clone->f3c = *(uint32_t*)&self->compactRange;
     return (NiObject*)(clone);
 }
 
@@ -91,7 +91,7 @@ int NiBSplineCompFloatInterpolator::SaveBinary_140f78d00(NiStream* stream /* src
     // iStr (+0x298) is the binary stream whose function slot at +0x10 is called
     NiBinaryStream* binStream = stream->iStr;  // src: GUESS (medium)
     int version = 4;  // src: GUESS (low)
-    int written = (((int (*)(char*, char*, unsigned int, int*, int))binStream->_readFn))((char*)binStream, (char*)&this->unk38, 8, &version, 1);  // src: GUESS (low)
+    int written = (((int (*)(char*, char*, unsigned int, int*, int))binStream->_readFn))((char*)binStream, (char*)&this->compactOffset, 8, &version, 1);  // src: GUESS (low)
     *(int*)&binStream->_absoluteCurrentPos += written;
     return written;  // src: GUESS (low)
 }
@@ -110,7 +110,7 @@ void NiBSplineCompFloatInterpolator::SaveBinary(NiStream* kStream /* name src: F
     this->NiBSplineFloatInterpolator::SaveBinary(kStream);
     NiBinaryStream* oStream = kStream->oStr;  // src: GUESS (medium) stream's oStr at +0x2A0
     int argValue = 4;  // src: GUESS (low) passed by pointer as the 3rd argument
-    int count = ((int (*)(void*, void*, unsigned int, int*, int))oStream->_writeFn)(oStream, &this->unk38, 8, &argValue, 1);  // src: GUESS (low)
+    int count = ((int (*)(void*, void*, unsigned int, int*, int))oStream->_writeFn)(oStream, &this->compactOffset, 8, &argValue, 1);  // src: GUESS (low)
     oStream->_absoluteCurrentPos += count;
     return;  // src: GUESS (low)
 }
@@ -121,11 +121,11 @@ bool NiBSplineCompFloatInterpolator::IsEqual(NiObject* pkObject /* name src: FO4
     SKD_FN(140f78df0);
     NiBSplineCompFloatInterpolator* other = (NiBSplineCompFloatInterpolator*)pkObject;
     unsigned int i;  // src: GUESS (medium) loop counter, stops after 2 floats
-    float* otherFloat;  // src: GUESS (medium) walks other->unk38 onward
+    float* otherFloat;  // src: GUESS (medium) walks other->compactOffset onward
     s64 selfMinusOther;  // src: GUESS (low) byte delta from other to this
     if (this->NiBSplineFloatInterpolator::IsEqual(other)) {
         i = 0;
-        otherFloat = &other->unk38;
+        otherFloat = &other->compactOffset;
         selfMinusOther = (char*)this - (char*)other;
         while (*otherFloat == *(float*)((char*)otherFloat + selfMinusOther)) {
             ++i;
@@ -144,8 +144,8 @@ NiBSplineCompFloatInterpolator* NiBSplineCompFloatInterpolator::Construct_140f78
     this->Construct_140f7a6c0(pkData, kFloatCPHandle, pkBasisData);
     (*(const NiBSplineCompFloatInterpolator_vtbl**)this) = (const NiBSplineCompFloatInterpolator_vtbl*)NiBSplineCompFloatInterpolator_vftable;
     // FLT_MAX bit pattern stored as raw dword, not as a float value
-    *(unsigned*)&this->unk38 = 0x7F7FFFFF;
-    *(unsigned*)&this->unk3C = 0x7F7FFFFF;
+    *(unsigned*)&this->compactOffset = 0x7F7FFFFF;
+    *(unsigned*)&this->compactRange = 0x7F7FFFFF;
     return this;
 }
 
@@ -156,8 +156,8 @@ NiBSplineCompFloatInterpolator* NiBSplineCompFloatInterpolator::Construct_140f78
     this->Construct_140f7a700(baseArg);
     *(void**)this = NiBSplineCompFloatInterpolator_vftable;
     // 0x7F7FFFFF is FLT_MAX stored as raw bits
-    *(unsigned int*)&this->unk38 = 0x7F7FFFFFu;
-    *(unsigned int*)&this->unk3C = 0x7F7FFFFFu;
+    *(unsigned int*)&this->compactOffset = 0x7F7FFFFFu;
+    *(unsigned int*)&this->compactRange = 0x7F7FFFFFu;
     return this;
 }
 
@@ -173,8 +173,8 @@ unsigned int NiBSplineCompFloatInterpolator::Update(float time /* src: GUESS (hi
     int handle = this->floatCPHandle;  // src: GUESS (medium)
     if (handle != 0xFFFF) {
         float normalizedTime = (time - this->startTime) / (this->endTime - this->startTime);  // src: GUESS (medium)
-        NiBSplineData_GetCompactedValueDegree3(this->unk20, normalizedTime, &this->floatValue, 1, (void*)this->unk28, handle,
-                                               this->unk38, this->unk3C);
+        NiBSplineData_GetCompactedValueDegree3(this->splineData, normalizedTime, &this->floatValue, 1, (void*)this->unk28, handle,
+                                               this->compactOffset, this->compactRange);
     }
     *outValue = *(int*)&this->floatValue;
     this->lastTime = time;
@@ -205,8 +205,8 @@ NiBSplineCompFloatInterpolator* NiBSplineCompFloatInterpolator::CreateObject() {
         // vtable pointer store
         (*(const NiBSplineCompFloatInterpolator_vtbl**)(p)) = (const NiBSplineCompFloatInterpolator_vtbl*)NiBSplineCompFloatInterpolator_vftable;
         // 0x7F7FFFFF is FLT_MAX stored as raw bits
-        *(uint32_t*)&p->unk38 = 0x7F7FFFFF;
-        *(uint32_t*)&p->unk3C = 0x7F7FFFFF;
+        *(uint32_t*)&p->compactOffset = 0x7F7FFFFF;
+        *(uint32_t*)&p->compactRange = 0x7F7FFFFF;
         return p;
     }
     return nullptr;

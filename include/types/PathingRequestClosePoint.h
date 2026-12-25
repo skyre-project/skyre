@@ -44,7 +44,7 @@ struct PathingRequestClosePoint : public PathingRequest {
     // flat union member was: const PathingRequestClosePoint_vtbl* vtbl;    // classhdr: vtable access
 
     uint8_t minDistLoc[42];                   // 100  std::uint8_t [0x2A]  // src: FO4_PDB (confidence: high) PathingRequestClosePoint::MinDistLoc (old: unk100)
-    uint8_t unk12A;                           // 12A  std::uint8_t
+    uint8_t minDistLocFlags;                  // 12A  std::uint8_t  // src: GUESS (confidence: medium) (flags byte at the end of minDistLoc; bit 2 set together with the goal's flags)
     unsigned char _pad_12B[0x5];
     float minDistance;                        // 130  // src: FO4_PDB +0x130 (old: unk130)
     float maxDistance;                        // 134  // src: FO4_PDB +0x134 (old: unk134)
@@ -74,7 +74,7 @@ static_assert(offsetof(PathingRequestClosePoint, actorAttributes) == 0xC0, "Path
 static_assert(offsetof(PathingRequestClosePoint, movementActorAvoidanceParameters) == 0xD8, "PathingRequestClosePoint layout");
 static_assert(offsetof(PathingRequestClosePoint, defaultParameters) == 0xF8, "PathingRequestClosePoint layout");
 static_assert(offsetof(PathingRequestClosePoint, minDistLoc) == 0x100, "PathingRequestClosePoint layout");
-static_assert(offsetof(PathingRequestClosePoint, unk12A) == 0x12A, "PathingRequestClosePoint layout");
+static_assert(offsetof(PathingRequestClosePoint, minDistLocFlags) == 0x12A, "PathingRequestClosePoint layout");
 static_assert(offsetof(PathingRequestClosePoint, minDistance) == 0x130, "PathingRequestClosePoint layout");
 static_assert(offsetof(PathingRequestClosePoint, maxDistance) == 0x134, "PathingRequestClosePoint layout");
 static_assert(offsetof(PathingRequestClosePoint, unk138) == 0x138, "PathingRequestClosePoint layout");

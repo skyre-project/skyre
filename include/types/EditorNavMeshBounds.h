@@ -20,15 +20,15 @@ struct EditorNavMeshBounds {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     void* unk00;                             // 00
-    void* unk08;                             // 08
+    void* vertices;                          // 08  // src: GUESS (confidence: high) (array of vertex pointers that RemoveVertex searches and shrinks)
     uint32_t unk10;                          // 10
     unsigned char _pad_14[0x4];
-    uint32_t unk18;                          // 18
+    uint32_t vertexCount;                    // 18  // src: GUESS (confidence: high) (bounds the loops over the vertex pointers in MakeConvex and RemoveVertex)
     unsigned char _pad_1C[0x4];
     void* unk20;                             // 20
-    void* unk28;                             // 28
+    void* triangles;                         // 28  // src: GUESS (confidence: high) (array of triangle pointers from which RemoveTriangle removes the triangle)
     uint32_t unk30;                          // 30
     unsigned char _pad_34[0x4];
-    uint32_t unk38;                          // 38
+    uint32_t triangleCount;                  // 38  // src: GUESS (confidence: high) (count of the triangle pointers that RemoveTriangle searches and decrements)
 };
-static_assert(offsetof(EditorNavMeshBounds, unk38) == 0x38, "EditorNavMeshBounds layout");
+static_assert(offsetof(EditorNavMeshBounds, triangleCount) == 0x38, "EditorNavMeshBounds layout");

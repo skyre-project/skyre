@@ -22,7 +22,7 @@ extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstSize, const 
 void ActorLockData::Destruct() {
     SKD_FN(140268280);
     PathingLockData* self = (PathingLockData*)this;
-    Opaque_140268280_block* block = (Opaque_140268280_block*)*(void**)&self->unk18;  // src: GUESS (medium) owned block freed below
+    Opaque_140268280_block* block = (Opaque_140268280_block*)*(void**)&self->actorLockData;  // src: GUESS (medium) owned block freed below
     if (MemoryManager_Instance_uiinitFence != 2) {
         try {
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
@@ -31,7 +31,7 @@ void ActorLockData::Destruct() {
     try {
         MemoryManager_Instance_cbuffer.Deallocate(block, 0);
     } catch (...) { throw; }
-    *(void**)&self->unk18 = 0;
+    *(void**)&self->actorLockData = 0;
 }
 
 // sub_140268130  name: ActorLockData::ActorLockData  // src: FO4_PDB (??0ActorLockData@@QEAA@AEBV0@@Z, matched within its source file (tools: small pool), confidence: medium: score 11.7, gap 8.0)

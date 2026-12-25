@@ -484,10 +484,10 @@ LockpickingMenu* LockpickingMenu::Construct() {
     *(uint8_t*)&self->numBrokenPicks = g_PlayerCharacter_flag_3;
     *(uint32_t*)&self->init3DElements = g_PlayerCharacter_int;
     *(uint64_t*)&self->animationFinished = 0;
-    *(uint64_t*)&self->unk114 = 0;
-    *(uint32_t*)&self->unk11C = 0;
+    *(uint64_t*)&self->partialPickWidth = 0;
+    *(uint32_t*)&self->is3DInitialized = 0;
     *(uint16_t*)&self->tutorialMenuOpening = 0;
-    self->unk122 = 1;
+    self->isTopMenu = 1;
 
     AppResourceCaching_Pause();
 
@@ -561,7 +561,7 @@ unsigned int LockpickingMenu::ProcessMessage_14094d350(UIMessage* message /* src
                 LockpickingMenu_CreateSweetSpot((char*)this);
             }
         } else {
-            if (*(unsigned char*)&this->unk11C == 0 &&
+            if (*(unsigned char*)&this->is3DInitialized == 0 &&
                 GetCurrentThreadId() == appMain->threadID) {
                 this->Init3DElements();
                 this->SendLockInfoToMenu();
@@ -572,14 +572,14 @@ unsigned int LockpickingMenu::ProcessMessage_14094d350(UIMessage* message /* src
             if (*(unsigned char*)&this->tutorialMenuOpening != 0)
                 *(char*)&this->tutorialMenuOpening = 0;
             LockpickingMenu_UpdateAnimations((char*)this);
-            if (*(unsigned char*)&this->unk11E == 0 &&
+            if (*(unsigned char*)&this->isTurningLock == 0 &&
                 this->lockAngle != 0.0f &&
                 uiUnlockDoorDelayTimer == 0) {
                 float scaledValue = fLockRotationSpeed_Interface * kFloat_Neg2;  // src: GUESS (low)
                 scaledValue = scaledValue * g_TweenMenuCameraState_Update_float;
                 this->RotateLock(scaledValue);
             }
-            if (*(unsigned char*)&this->unk122 == 0)
+            if (*(unsigned char*)&this->isTopMenu == 0)
                 goto LABEL_30;
             if (uiUnlockDoorDelayTimer != 0) {
                 long long elapsedMs = (long long)(unsigned int)GetTickCount() - uiUnlockDoorDelayTimer;  // src: GUESS (medium)
@@ -589,12 +589,12 @@ unsigned int LockpickingMenu::ProcessMessage_14094d350(UIMessage* message /* src
                 if (elapsed > fUnlockDoorDelay_Interface * kFloat_1000)
                     this->OnLockOpen();
             }
-            if (*(unsigned char*)&this->unk122 != 0)
+            if (*(unsigned char*)&this->isTopMenu != 0)
                 goto DONE;
         LABEL_30:
-            if (*(unsigned char*)&this->unk11E != 0) {
+            if (*(unsigned char*)&this->isTurningLock != 0) {
                 BSSoundHandle_Stop((int*)&this->partialPickAngle);
-                *(char*)&this->unk11E = 0;
+                *(char*)&this->isTurningLock = 0;
                 Rumble_ModifyContinuous(dword_1420baf5c, 0.0f);
                 Rumble_ModifyContinuous(dword_1420baf58, 0.0f);
             }
@@ -816,11 +816,11 @@ void LockpickingMenu::CreateSweetSpot() {
     float fperkBonuses /* name src: FO4_PDB */ = 1.0f;
     BGSEntryPoint_HandleEntryPoint(0x3B, (*(Obj**)&g_pPlayer), LockpickingMenu_pLockTarget_S, &fperkBonuses);
 
-    unsigned int lockLevel = this->unk118;
-    this->unk110 = GamePlayFormulas_GetSweetSpotAngle(skill, (*(unsigned int*)&LockpickingMenu_eLockLevel_S), lockLevel, fperkBonuses);
-    this->unk114 = GamePlayFormulas_GetPartialPickAngle(skill, (*(unsigned int*)&LockpickingMenu_eLockLevel_S));
+    unsigned int lockLevel = this->picksBrokenOnLock;
+    this->sweetSpotWidth = GamePlayFormulas_GetSweetSpotAngle(skill, (*(unsigned int*)&LockpickingMenu_eLockLevel_S), lockLevel, fperkBonuses);
+    this->partialPickWidth = GamePlayFormulas_GetPartialPickAngle(skill, (*(unsigned int*)&LockpickingMenu_eLockLevel_S));
 
-    float halfSweet = this->unk110 * 0.5f;
+    float halfSweet = this->sweetSpotWidth * 0.5f;
     float maxAngle = fPickMaxAngle;
     float minBound = halfSweet - maxAngle;
     float maxBound = maxAngle - halfSweet;
@@ -851,11 +851,11 @@ void LockpickingMenu::CreateSweetSpot() {
         v0.AssignTo(resp.args[1]);
     }
     {
-        GFxValueTemp v1(static_cast<double>(this->unk110));
+        GFxValueTemp v1(static_cast<double>(this->sweetSpotWidth));
         resp.Add(v1);
     }
     {
-        GFxValueTemp v2(static_cast<double>(this->unk114));
+        GFxValueTemp v2(static_cast<double>(this->partialPickWidth));
         resp.Add(v2);
     }
 

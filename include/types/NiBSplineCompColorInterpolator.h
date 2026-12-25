@@ -130,8 +130,8 @@ struct NiBSplineCompColorInterpolator : public NiBSplineColorInterpolator {
 
     // flat union member was: const NiBSplineCompColorInterpolator_vtbl* vtbl; // classhdr: vtable access
 
-    float unk48;                              // 48
-    float unk4C;                              // 4C
+    float compactOffset;                      // 48  // src: GUESS (confidence: high) (passed with the next float as the offset for decompressing compact control points)
+    float compactRange;                       // 4C  // src: GUESS (confidence: high) (passed after the offset as the range for decompressing compact control points)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD bool IsChannelValid(NiStream* extra /* src: GUESS (low) */); // sub_140f786f0
@@ -151,12 +151,12 @@ static_assert(offsetof(NiBSplineCompColorInterpolator, lastTime) == 0x10, "NiBSp
 static_assert(offsetof(NiBSplineCompColorInterpolator, pad14) == 0x14, "NiBSplineCompColorInterpolator layout");
 static_assert(offsetof(NiBSplineCompColorInterpolator, startTime) == 0x18, "NiBSplineCompColorInterpolator layout");
 static_assert(offsetof(NiBSplineCompColorInterpolator, endTime) == 0x1C, "NiBSplineCompColorInterpolator layout");
-static_assert(offsetof(NiBSplineCompColorInterpolator, unk20) == 0x20, "NiBSplineCompColorInterpolator layout");
+static_assert(offsetof(NiBSplineCompColorInterpolator, splineData) == 0x20, "NiBSplineCompColorInterpolator layout");
 static_assert(offsetof(NiBSplineCompColorInterpolator, unk28) == 0x28, "NiBSplineCompColorInterpolator layout");
 static_assert(offsetof(NiBSplineCompColorInterpolator, colorAValueR) == 0x30, "NiBSplineCompColorInterpolator layout");
 static_assert(offsetof(NiBSplineCompColorInterpolator, colorAValueG) == 0x34, "NiBSplineCompColorInterpolator layout");
 static_assert(offsetof(NiBSplineCompColorInterpolator, colorAValueB) == 0x38, "NiBSplineCompColorInterpolator layout");
 static_assert(offsetof(NiBSplineCompColorInterpolator, colorAValueA) == 0x3C, "NiBSplineCompColorInterpolator layout");
 static_assert(offsetof(NiBSplineCompColorInterpolator, colorACPHandle) == 0x40, "NiBSplineCompColorInterpolator layout");
-static_assert(offsetof(NiBSplineCompColorInterpolator, unk48) == 0x48, "NiBSplineCompColorInterpolator layout");
-static_assert(offsetof(NiBSplineCompColorInterpolator, unk4C) == 0x4C, "NiBSplineCompColorInterpolator layout");
+static_assert(offsetof(NiBSplineCompColorInterpolator, compactOffset) == 0x48, "NiBSplineCompColorInterpolator layout");
+static_assert(offsetof(NiBSplineCompColorInterpolator, compactRange) == 0x4C, "NiBSplineCompColorInterpolator layout");

@@ -78,6 +78,6 @@ struct BGSProcedureAcquire : public BGSProcedureTyped {
 
 static_assert(sizeof(BGSProcedureAcquire) == 0x38, "BGSProcedureAcquire layout");
 static_assert(offsetof(BGSProcedureAcquire, parameters) == 0x08, "BGSProcedureAcquire layout");
-static_assert(offsetof(BGSProcedureAcquire, unk20) == 0x20, "BGSProcedureAcquire layout");
+static_assert(offsetof(BGSProcedureAcquire, parametersArePointers) == 0x20, "BGSProcedureAcquire layout");
 static_assert(offsetof(BGSProcedureAcquire, flags) == 0x28, "BGSProcedureAcquire layout");
 static_assert(offsetof(BGSProcedureAcquire, flagOverrides) == 0x30, "BGSProcedureAcquire layout");

@@ -85,7 +85,7 @@ extern "C" bool sub_140be1c00(_A0x3d37f7d5__ClipAddingFunctor* self, u64 a2, flo
 
     Entry item(s, f0, f1, f2, v6, flag);
 
-    Struct_140be1c00_arr* arr = (Struct_140be1c00_arr*)self->unk08;
+    Struct_140be1c00_arr* arr = (Struct_140be1c00_arr*)self->clips;
     unsigned idx;
     {
         ScrapAllocFunctor func((void*)arr);

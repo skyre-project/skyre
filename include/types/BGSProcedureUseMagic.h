@@ -80,6 +80,6 @@ struct BGSProcedureUseMagic : public BGSProcedureTyped {
 
 static_assert(sizeof(BGSProcedureUseMagic) == 0x38, "BGSProcedureUseMagic layout");
 static_assert(offsetof(BGSProcedureUseMagic, parameters) == 0x08, "BGSProcedureUseMagic layout");
-static_assert(offsetof(BGSProcedureUseMagic, unk20) == 0x20, "BGSProcedureUseMagic layout");
+static_assert(offsetof(BGSProcedureUseMagic, parametersArePointers) == 0x20, "BGSProcedureUseMagic layout");
 static_assert(offsetof(BGSProcedureUseMagic, flags) == 0x28, "BGSProcedureUseMagic layout");
 static_assert(offsetof(BGSProcedureUseMagic, flagOverrides) == 0x30, "BGSProcedureUseMagic layout");

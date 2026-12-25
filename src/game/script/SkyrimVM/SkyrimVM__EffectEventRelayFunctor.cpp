@@ -23,7 +23,7 @@ int SkyrimVM__EffectEventRelayFunctor::RelayActiveEffectEvent(ActiveEffect* acti
             // a null filter means no check; otherwise the filter must accept the message
             if (!filter || ((unsigned char (*)(void*, void*))(*(const SkyrimVM__ISendEventFilter_vtbl**)filter)->ObjectPasses)(filter, message)) {
                 BSScript__IVirtualMachine* manager2 = this->unk18;  // src: GUESS (low)
-                manager2->SendEvent((uint64_t)message, &this->unk08, this->unk10);
+                manager2->SendEvent((uint64_t)message, &this->eventName, this->unk10);
             }
         }
     }
@@ -34,7 +34,7 @@ int SkyrimVM__EffectEventRelayFunctor::RelayActiveEffectEvent(ActiveEffect* acti
 // sub_1409f0650: ForEachActiveEffectVisitor ctor at this, base at this+8, vtable store, optional sized delete(0x28) if flags&1.
 SkyrimVM__EffectEventRelayFunctor* SkyrimVM__EffectEventRelayFunctor::ForEachActiveEffectVisitor(unsigned char flags /* src: GUESS (medium) */) {
     SKD_FN(1409f0650);
-    BSFixedString_Release(&this->unk08);
+    BSFixedString_Release(&this->eventName);
     (*(void**)this) = MagicTarget_ForEachActiveEffectVisitor_vftable;
     if (flags & 1)
         ((void (*)(void*, unsigned int))operator_delete_sized)(this, 0x28);

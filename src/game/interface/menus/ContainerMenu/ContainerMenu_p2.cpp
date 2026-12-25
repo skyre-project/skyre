@@ -901,18 +901,18 @@ void ContainerMenu::Destruct() {
         // Releases the reference taken on ref when this scope ends.
         RefRelease g{(char*)ref};  // src: GUESS (low)
     }
-    if (this->unk78.data) {
-        BSTArrayHeapAllocator_Deallocate((void**)&this->unk78);
-        this->unk78.size = 0;
+    if (this->plantedPoisons.data) {
+        BSTArrayHeapAllocator_Deallocate((void**)&this->plantedPoisons);
+        this->plantedPoisons.size = 0;
     }
-    BSTArrayBase_dtor_e0ca0(&this->unk78.size);
-    BSTArrayHeapAllocator_dtor(&this->unk78);
-    if (this->unk60.data) {
-        BSTArrayHeapAllocator_Deallocate((void**)&this->unk60);
-        this->unk60.size = 0;
+    BSTArrayBase_dtor_e0ca0(&this->plantedPoisons.size);
+    BSTArrayHeapAllocator_dtor(&this->plantedPoisons);
+    if (this->updatedObjects.data) {
+        BSTArrayHeapAllocator_Deallocate((void**)&this->updatedObjects);
+        this->updatedObjects.size = 0;
     }
-    BSTArrayBase_dtor_e0ca0(&this->unk60.size);
-    BSTArrayHeapAllocator_dtor(&this->unk60);
+    BSTArrayBase_dtor_e0ca0(&this->updatedObjects.size);
+    BSTArrayHeapAllocator_dtor(&this->updatedObjects);
     if ((unsigned char)(this->root.type >> 6) & 1) {
         GFxValue_ObjectInterface_ObjectRelease(this->root.objectInterface, (char*)&this->root, (int*)this->root.value);
         this->root.objectInterface = 0;
@@ -1017,8 +1017,8 @@ __int64 ContainerMenu::ProcessMessage(UIMessage* msg /* src: GUESS (medium) */) 
             char* v31 = 0;
             if (savedArrayField && savedArrayField->unk1A == 0x3E)
                 v31 = (char*)savedArrayField;
-            for (uint32_t i = 0; i < this->unk78.size; ++i) {
-                char** arr = (char**)this->unk78.data;
+            for (uint32_t i = 0; i < this->plantedPoisons.size; ++i) {
+                char** arr = (char**)this->plantedPoisons.data;
                 Struct_14090ff70_v30* v34 = (Struct_14090ff70_v30*)arr[i];
                 if (v34 && v34->unk1A == 0x2E && v31 &&
                     ((unsigned char (*)(char*))(*(const AlchemyItem_vtbl**)((char*)v34))->IsPoison)((char*)v34)) {  // class: GUESS (confidence: medium) (read, not recorded)
@@ -1061,7 +1061,7 @@ __int64 ContainerMenu::ProcessMessage(UIMessage* msg /* src: GUESS (medium) */) 
             uint64_t v39 = (uint64_t)itemCard->view;
             if (v39)
                 ((GFxMovieView*)v39)->vtbl->Release((GFxMovieView*)v39);  // class: GUESS (confidence: medium) (read, not recorded)
-            FreeBlockAndNull((void**)&itemCard->unk28);
+            FreeBlockAndNull((void**)&itemCard->shoutRecoveryText);
             FreeBlockAndNull((void**)&itemCard->infoText);
             ((GFxVal*)itemCard)->Clear();
             operator_delete_sized(itemCard, 0x40);
@@ -1172,7 +1172,7 @@ __int64 ContainerMenu::ProcessMessage(UIMessage* msg /* src: GUESS (medium) */) 
             break;
         }
         u64 v65 = unk18;
-        Struct_14090ff70_v11* unk60 = (Struct_14090ff70_v11*)&this->unk60;
+        Struct_14090ff70_v11* unk60 = (Struct_14090ff70_v11*)&this->updatedObjects;
         if (!BSTArray_BinarySearch_U64(unk60, &v65)) {
             uint32_t innerIndex = 0xFFFFFFFF;
             int v13 = unk60->unk10;
@@ -1357,7 +1357,7 @@ void ContainerMenu::RequestItemCardInfo(Struct_14117a8a0* menuCtx /* src: GUESS 
     int count = 1;
     ContainerMenuItemEntry* entry = (ContainerMenuItemEntry*)ItemList_GetSelectedItem((char*)itemCardCtx->unk48);  // src: GUESS (low)
     if (entry) {
-        ContainerItemEntry* containerEntry = entry->unk08;  // src: GUESS (confidence: medium)
+        ContainerItemEntry* containerEntry = entry->inventoryEntry;  // src: GUESS (confidence: medium)
         if (containerEntry) {
             unsigned int flags = ItemList_Item_GetFilterFlag((char*)entry);  // src: GUESS (low)
             bool isFavorite = sub_140940f40((char*)(uintptr_t)flags);  // src: GUESS (low)
@@ -1472,7 +1472,7 @@ L14:
         }
         if (!menu->pcControlsReady) {
             ContainerMenuItemEntry* listOwner = (ContainerMenuItemEntry*)((long long (*)(ItemList* a))ItemList_GetSelectedItem)(menu->itemList);  // src: GUESS (low)
-            ItemList_FillItemReference(&menu->unk90, listOwner);
+            ItemList_FillItemReference(&menu->rememberedSelection, listOwner);
         }
         menu->itemList->Update_Impl((TESObjectREFR*)(*(PlayerCharacter**)&g_pPlayer));
         return;
@@ -1588,25 +1588,25 @@ bool ContainerMenu::TransferItem(ContainerItemEntry* entry /* src: GUESS (medium
 
             void* entryKey = entry->boundObject;  // src: GUESS (medium) (key searched in list)
             unsigned int idx = 0xFFFFFFFF;  // src: GUESS (medium) (index of key in list)
-            unsigned int n = this->unk78.size;  // src: GUESS (medium) (list size)
+            unsigned int n = this->plantedPoisons.size;  // src: GUESS (medium) (list size)
             unsigned int i = 0;  // src: GUESS (medium) (loop index)
             if (n) {
                 do {
                     if (idx != 0xFFFFFFFF)
                         break;
                     idx = i;
-                    if (this->unk78.items[i] != entryKey)
+                    if (this->plantedPoisons.items[i] != entryKey)
                         idx = 0xFFFFFFFF;
                     ++i;
                 } while (i < n);
 
                 if (idx != 0xFFFFFFFF) {
                     if (n == 1) {
-                        if (this->unk78.data)
-                            this->unk78.size = 0;
+                        if (this->plantedPoisons.data)
+                            this->plantedPoisons.size = 0;
                     } else {
-                        BSTArrayBase_MoveItems(&this->unk78.size, (char*)this->unk78.data, idx, idx + 1, n - idx - 1, 8);
-                        this->unk78.size -= 1;
+                        BSTArrayBase_MoveItems(&this->plantedPoisons.size, (char*)this->plantedPoisons.data, idx, idx + 1, n - idx - 1, 8);
+                        this->plantedPoisons.size -= 1;
                     }
                 }
             }
@@ -1635,11 +1635,11 @@ bool ContainerMenu::TransferItem(ContainerItemEntry* entry /* src: GUESS (medium
                             if (damage > 0.0f) {
                                 unsigned int slot;  // src: GUESS (low) (allocated slot index)
                                 {
-                                    IAllocatorFunctor fn{vtbl_1417e16e8, (char*)&this->unk78};
-                                    slot = BSTArrayBase_AddUninitialized(&this->unk78.size, &fn, this->unk78.capacity, 8);
+                                    IAllocatorFunctor fn{vtbl_1417e16e8, (char*)&this->plantedPoisons};
+                                    slot = BSTArrayBase_AddUninitialized(&this->plantedPoisons.size, &fn, this->plantedPoisons.capacity, 8);
                                 }
                                 if (slot != 0xFFFFFFFF)
-                                    this->unk78.items[slot] = entryCopyPtr;
+                                    this->plantedPoisons.items[slot] = entryCopyPtr;
                             }
                         }
                         mode2 = ContainerMenu_eMode;
@@ -1674,7 +1674,7 @@ bool ContainerMenu::TransferItem(ContainerItemEntry* entry /* src: GUESS (medium
 
     if (result && !this->pcControlsReady) {
         ContainerMenuItemEntry* notifyData = (ContainerMenuItemEntry*)ItemList_GetSelectedItem((char*)this->itemList);  // src: GUESS (low) (item list notify data)
-        ((void (*)(void* a1, void* a2))ItemList_FillItemReference)(&this->unk90, notifyData);
+        ((void (*)(void* a1, void* a2))ItemList_FillItemReference)(&this->rememberedSelection, notifyData);
     }
 
     return result;
@@ -1998,11 +1998,11 @@ long long ContainerMenu::AttemptPickpocket() {
 // Read line by line against the retail asm (2026-11-25); it was a trap stub.
 void ContainerMenu::UpdatePickpocketItems() {
     SKD_FN(140913150);
-    uint32_t count0 = this->unk60.size;
-    __int64* it0 = count0 ? (long long*)this->unk60.data : nullptr;
+    uint32_t count0 = this->updatedObjects.size;
+    __int64* it0 = count0 ? (long long*)this->updatedObjects.data : nullptr;
     for (;;) {
-        uint32_t c = this->unk60.size;
-        __int64* end = c ? ((long long*)this->unk60.data + c) : nullptr;
+        uint32_t c = this->updatedObjects.size;
+        __int64* end = c ? ((long long*)this->updatedObjects.data + c) : nullptr;
         if (it0 == end)
             break;
         __int64 val = *it0;
@@ -2038,11 +2038,11 @@ void ContainerMenu::UpdatePickpocketItems() {
         ctx.flag1 = 0;
     }
 
-    uint32_t count1 = this->unk60.size;
-    void** it1 = count1 ? this->unk60.items : nullptr;
+    uint32_t count1 = this->updatedObjects.size;
+    void** it1 = count1 ? this->updatedObjects.items : nullptr;
     for (;;) {
-        uint32_t c = this->unk60.size;
-        void** end = c ? (this->unk60.items + c) : nullptr;
+        uint32_t c = this->updatedObjects.size;
+        void** end = c ? (this->updatedObjects.items + c) : nullptr;
         if (it1 == end)
             break;
         ctx.flag0 = 0;

@@ -11,7 +11,7 @@
 
 
 struct DirTreeNode {
-    int64_t unk00;                            // 00  std::int64_t
+    int64_t nodePool;                         // 00  std::int64_t  // src: GUESS (confidence: medium) (passed to BTree_AllocateNodeBlock to allocate new tree nodes)
     void* data;                               // 08  // src: GUESS (confidence: medium) +0x8 (old: unk08)
     int64_t unk10;                            // 10  std::int64_t
     int32_t unk18;                            // 18  std::int32_t
@@ -19,7 +19,7 @@ struct DirTreeNode {
 };
 
 static_assert(sizeof(DirTreeNode) == 0x20, "DirTreeNode layout");
-static_assert(offsetof(DirTreeNode, unk00) == 0x00, "DirTreeNode layout");
+static_assert(offsetof(DirTreeNode, nodePool) == 0x00, "DirTreeNode layout");
 static_assert(offsetof(DirTreeNode, data) == 0x08, "DirTreeNode layout");
 static_assert(offsetof(DirTreeNode, unk10) == 0x10, "DirTreeNode layout");
 static_assert(offsetof(DirTreeNode, unk18) == 0x18, "DirTreeNode layout");

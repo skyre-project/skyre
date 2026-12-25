@@ -184,16 +184,16 @@ unsigned long long BSTriShape::LoadBinary_140ef1c30(NiStream* stream /* src: GUE
         if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
         Struct_140ef1c30_buf* buf = (Struct_140ef1c30_buf*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocSize, 0, false);  // src: GUESS (medium)
-        this->unk140 = buf;
+        this->particleDataBlock = buf;
         binStream = stream->iStr;
         ioSize = 2;
         int readBytes2 = (((int (*)(void*, void*, unsigned int, int*, int))binStream->_readFn))(binStream, &buf->unk04, 2 * dataSize, &ioSize, 1);  // src: GUESS (low)
         *(int*)&binStream->_absoluteCurrentPos += readBytes2;
-        void* dataPtr = this->unk140;  // src: GUESS (low)
+        void* dataPtr = this->particleDataBlock;  // src: GUESS (low)
         *(int*)dataPtr = 1;
         result = (unsigned long long)dataPtr;
     } else {
-        this->unk140 = nullptr;
+        this->particleDataBlock = nullptr;
     }
     return result;
 }
@@ -234,10 +234,10 @@ void BSTriShape::SaveBinary(NiStream* stream /* src: GUESS (medium) */) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         Struct_140ef1e50_pair* pair = (Struct_140ef1e50_pair*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (medium)
-        void* verts = rd->unk20;  // src: GUESS (medium)
+        void* verts = rd->rawVertexData;  // src: GUESS (medium)
         elem = 1;
         pair->unk00 = verts;
-        pair->unk08 = rd->unk28;
+        pair->unk08 = rd->rawIndexData;
         Write((char*)stream, verts, vsz, &elem);
         elem = 2;
         Write((char*)stream, pair->unk08, indexSize, &elem);
@@ -245,13 +245,13 @@ void BSTriShape::SaveBinary(NiStream* stream /* src: GUESS (medium) */) {
     }
 
     unsigned psz = 0;  // src: GUESS (medium)
-    if (this->unk140 != 0)
+    if (this->particleDataBlock != 0)
         psz = ((unsigned)this->triangleCount + (unsigned)this->vertexCount * 2) * 3;
     particleSize = psz;
     elem = 4;
     Write((char*)stream, &particleSize, 4, &elem);
 
-    Struct_140ef1e50_particle* particle = (Struct_140ef1e50_particle*)this->unk140;  // src: GUESS (medium)
+    Struct_140ef1e50_particle* particle = (Struct_140ef1e50_particle*)this->particleDataBlock;  // src: GUESS (medium)
     if (particle) {
         elem = 2;
         Write((char*)stream, &particle->unk04, particleSize * 2, &elem);

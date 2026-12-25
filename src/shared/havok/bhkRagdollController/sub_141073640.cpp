@@ -137,11 +137,11 @@ extern "C" bool sub_141073640(Struct_141073640_ragdoll* ragdoll /* src: GUESS (m
                             if (needAlloc) {
                                 Opaque_141073640_raw* raw = (Opaque_141073640_raw*)MotorObj::operator new(0x30);  // src: GUESS (medium)
                                 RagdollConstraintMotorRecord* motorObj = (RagdollConstraintMotorRecord*)hkpPositionConstraintMotor_ctor(raw);  // src: GUESS (medium)
-                                motorObj->unk20 = 0x3F4CCCCD;
-                                motorObj->unk1C = 0x447A0000;
-                                motorObj->unk28 = 0x40000000;
-                                motorObj->unk2C = 0x3F800000;
-                                motorObj->unk24 = 0x3DCCCCCD;
+                                motorObj->tau = 0x3F4CCCCD;
+                                motorObj->maxForce = 0x447A0000;
+                                motorObj->proportionalRecoveryVelocity = 0x40000000;
+                                motorObj->constantRecoveryVelocity = 0x3F800000;
+                                motorObj->damping = 0x3DCCCCCD;
                                 int newType = (*(int(__fastcall**)(char*))(*(char**)motor + 0x58))(motor);  // src: GUESS (medium)
                                 if (newType == 2) {
                                     hkpLimitedHingeConstraintData_setMotor(motor, (char*)motorObj);

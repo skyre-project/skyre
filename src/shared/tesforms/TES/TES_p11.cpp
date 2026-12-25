@@ -235,21 +235,21 @@ void TES::PreloadAddonNodes() {
 // queue its models into it via their vtable slot 4.
 void TES::PreloadForms() {
     SKD_FN(1401a8ab0);
-    if ((u64)this->unk170 != 0) return;
+    if ((u64)this->preloadedForms != 0) return;
     TagScope tag(0x5f);
     QueuedFile* mem = (QueuedFile*)MMAlloc(0x38);
     RefObj* handle = 0;  // src: GUESS (medium)
     if (mem) handle = (RefObj*)QueuedFile_ctor(mem, 5, 0);
-    RefObj* oldHandle = (RefObj*)this->unk170;  // src: GUESS (medium)
+    RefObj* oldHandle = (RefObj*)this->preloadedForms;  // src: GUESS (medium)
     if (oldHandle != handle) {
         if (handle) _InterlockedIncrement(&handle->rc);
-        this->unk170 = handle;
+        this->preloadedForms = handle;
         if (oldHandle && _InterlockedExchangeAdd(&oldHandle->rc, -1) == 1)
             ((PolymorphicObject*)oldHandle)->DeletingDtor(1);
     }
     TESDataHandler* cellMgr = g_pTESDataHandler;  // src: GUESS (medium)
     QColl_1401a8ab0 coll;
-    coll.owner = (RefObj*)this->unk170;
+    coll.owner = (RefObj*)this->preloadedForms;
     coll.vt = vtbl_1417f41d0;
     coll.hdl = 0;
     coll.mode = 5;
@@ -260,10 +260,10 @@ void TES::PreloadForms() {
         u64* end = 0;
         if (count != 0) end = (u64*)cellMgr->formArrays[93].data + count;
         if (cursor == end) break;
-        if (*cursor != 0) queueFrom((char*)*cursor + 0x48, &coll, (RefObj*)this->unk170);
+        if (*cursor != 0) queueFrom((char*)*cursor + 0x48, &coll, (RefObj*)this->preloadedForms);
         ++cursor;
     }
-    if (pUnarmed != 0) queueFrom((char*)&static_cast<BGSPreloadable&>(*(TESObjectWEAP*)pUnarmed), &coll, *(RefObj**)&this->unk170);
+    if (pUnarmed != 0) queueFrom((char*)&static_cast<BGSPreloadable&>(*(TESObjectWEAP*)pUnarmed), &coll, *(RefObj**)&this->preloadedForms);
     coll.vt = vtbl_1417f41d0;
     if (coll.hdl != 0) {
         QueuedFile_QueueMe(coll.hdl);

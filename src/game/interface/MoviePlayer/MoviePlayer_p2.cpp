@@ -209,7 +209,7 @@ bool MoviePlayer::PlayBackground(const char* path /* src: GUESS (low) */, bool f
     TagScope_1411b3cd0 tag(tagSlot);  // src: GUESS (medium)
     MoviePlaybackEntry* movie = this->currentMovie;  // src: GUESS (medium)
     if (movie) {
-        BinkPause(movie->unk00, 1);
+        BinkPause(movie->binkHandle, 1);
         this->pausedMovie = this->currentMovie;
         this->currentMovie = 0;
     }
@@ -228,10 +228,10 @@ bool MoviePlayer::PlayBackground(const char* path /* src: GUESS (low) */, bool f
     }
     this->currentMovie = node;
     node->handle = 2;
-    node->unk28 = 1;
+    node->isLoading = 1;
     char ok;  // src: GUESS (high)
     ok = ((char (*)(char* self, const char* a2, char a3, char a4, unsigned char a5))Movie_LoadBink)((char*)node, path, 1, flag, 0);
-    node->unk28 = 0;
+    node->isLoading = 0;
     bool result;  // src: GUESS (high)
     if (ok) {
         result = true;
@@ -318,7 +318,7 @@ long long MoviePlayer::Stop() {
     if (pausedHandle) {
         self->currentMovie = pausedHandle;
         self->pausedMovie = 0;
-        return ((long long (*)(long long h, int v))BinkPause)((long long)pausedHandle->unk00, 0);
+        return ((long long (*)(long long h, int v))BinkPause)((long long)pausedHandle->binkHandle, 0);
     }
     return pauseResult;  // src: GUESS (low)
 }

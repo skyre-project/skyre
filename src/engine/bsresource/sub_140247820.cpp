@@ -51,9 +51,9 @@ extern "C" uint32_t sub_140247820(Struct_140245e00* ctx /* src: GUESS (low) */,
     for (;;) {
         long highBits = state & 0x70000000;  // src: GUESS (medium)
         if (state == 1) {
-            RefObj* snap = (RefObj* volatile)slot->unk20;  // src: GUESS (medium)
+            RefObj* snap = (RefObj* volatile)slot->resourceStream;  // src: GUESS (medium)
             RefObj* cur = (RefObj*)_InterlockedCompareExchange64(
-                (volatile __int64*)&slot->unk20, (__int64)snap, (__int64)snap);
+                (volatile __int64*)&slot->resourceStream, (__int64)snap, (__int64)snap);
             if (cur != held) {
                 RefObj* old = held;  // src: GUESS (medium)
                 if (cur) {
@@ -65,7 +65,7 @@ extern "C" uint32_t sub_140247820(Struct_140245e00* ctx /* src: GUESS (low) */,
                 }
             }
             if (held == snap) {
-                RefObj* after = (RefObj* volatile)slot->unk20;  // src: GUESS (medium)
+                RefObj* after = (RefObj* volatile)slot->resourceStream;  // src: GUESS (medium)
                 if (snap != after) {
                     if (after) {
                         AddRef(after);
@@ -111,9 +111,9 @@ extern "C" uint32_t sub_140247820(Struct_140245e00* ctx /* src: GUESS (low) */,
         }
 
         if (highBits == 0x50000000) {
-            RefObj* snap = (RefObj* volatile)slot->unk20;  // src: GUESS (medium)
+            RefObj* snap = (RefObj* volatile)slot->resourceStream;  // src: GUESS (medium)
             RefObj* cur = (RefObj*)_InterlockedCompareExchange64(
-                (volatile __int64*)&slot->unk20, (__int64)snap, (__int64)snap);
+                (volatile __int64*)&slot->resourceStream, (__int64)snap, (__int64)snap);
             if (cur != held) {
                 RefObj* old = held;  // src: GUESS (medium)
                 if (cur) {
@@ -125,7 +125,7 @@ extern "C" uint32_t sub_140247820(Struct_140245e00* ctx /* src: GUESS (low) */,
                 }
             }
             if (held == snap) {
-                RefObj* after = (RefObj* volatile)slot->unk20;  // src: GUESS (medium)
+                RefObj* after = (RefObj* volatile)slot->resourceStream;  // src: GUESS (medium)
                 if (snap != after) {
                     if (after) {
                         AddRef(after);

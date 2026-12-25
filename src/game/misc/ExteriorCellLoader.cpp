@@ -765,7 +765,7 @@ void ExteriorCellLoader::QueueCellLoad_1402a1b90(TESForm* cell /* src: GUESS (me
             *(char**)&task->cell = (char*)cell;
             *(void**)&task->x = 0;
             task->state = 0;
-            task->unk3C = 1;
+            task->isQueuedByCell = 1;
             task->unk3D = replace;
         } else {
             taskRef = 0;

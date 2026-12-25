@@ -48,8 +48,8 @@ struct bhkCharProxyControllerCinfo : public bhkCharacterControllerCinfo {
     uint8_t unkF0[16];                        // F0  std::uint8_t [0x10]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)
     int64_t unk100;                           // 100  std::int64_t
     int64_t unk108;                           // 108  std::int64_t
-    uint32_t unk110;                          // 110  std::uint32_t
-    uint32_t unk114;                          // 114  std::uint32_t
+    uint32_t keepDistance;                    // 110  std::uint32_t  // src: GUESS (confidence: high) (returned by the keep distance getter)
+    uint32_t contactAngleSensitivity;         // 114  std::uint32_t  // src: GUESS (confidence: high) (read and written by the contact angle sensitivity getter and setter)
     uint32_t unk118;                          // 118  std::uint32_t
     uint32_t unk11C;                          // 11C  std::uint32_t
     int64_t unk120;                           // 120  std::int64_t
@@ -98,8 +98,8 @@ static_assert(offsetof(bhkCharProxyControllerCinfo, unkE8) == 0xE8, "bhkCharProx
 static_assert(offsetof(bhkCharProxyControllerCinfo, unkF0) == 0xF0, "bhkCharProxyControllerCinfo layout");
 static_assert(offsetof(bhkCharProxyControllerCinfo, unk100) == 0x100, "bhkCharProxyControllerCinfo layout");
 static_assert(offsetof(bhkCharProxyControllerCinfo, unk108) == 0x108, "bhkCharProxyControllerCinfo layout");
-static_assert(offsetof(bhkCharProxyControllerCinfo, unk110) == 0x110, "bhkCharProxyControllerCinfo layout");
-static_assert(offsetof(bhkCharProxyControllerCinfo, unk114) == 0x114, "bhkCharProxyControllerCinfo layout");
+static_assert(offsetof(bhkCharProxyControllerCinfo, keepDistance) == 0x110, "bhkCharProxyControllerCinfo layout");
+static_assert(offsetof(bhkCharProxyControllerCinfo, contactAngleSensitivity) == 0x114, "bhkCharProxyControllerCinfo layout");
 static_assert(offsetof(bhkCharProxyControllerCinfo, unk118) == 0x118, "bhkCharProxyControllerCinfo layout");
 static_assert(offsetof(bhkCharProxyControllerCinfo, unk11C) == 0x11C, "bhkCharProxyControllerCinfo layout");
 static_assert(offsetof(bhkCharProxyControllerCinfo, unk120) == 0x120, "bhkCharProxyControllerCinfo layout");

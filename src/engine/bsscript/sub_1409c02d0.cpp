@@ -240,7 +240,7 @@ extern "C" int sub_1409c02d0(PropertyBindContext* binding /* src: GUESS (low) */
     }
 
     PropInfo info;
-    BSScript_ObjectTypeInfo_GetProperty(binding->unk08, &info, propName, 1);
+    BSScript_ObjectTypeInfo_GetProperty(binding->objectTypeInfo, &info, propName, 1);
 
     uint8_t lowByte = info.type;
     uint32_t lowDword = info.type;
@@ -249,7 +249,7 @@ extern "C" int sub_1409c02d0(PropertyBindContext* binding /* src: GUESS (low) */
     if (rawType == 0) {
         TypeInfoPtr cur;
         cur.p = nullptr;
-        BSScript__ObjectTypeInfo* parent = (BSScript__ObjectTypeInfo*)((BSScript__ObjectTypeInfo*)binding->unk08)->parentTypeInfo;  // src: COMMONLIB (ObjectTypeInfo::parentTypeInfo)
+        BSScript__ObjectTypeInfo* parent = (BSScript__ObjectTypeInfo*)((BSScript__ObjectTypeInfo*)binding->objectTypeInfo)->parentTypeInfo;  // src: COMMONLIB (ObjectTypeInfo::parentTypeInfo)
         if (parent) {
             _InterlockedIncrement((volatile long*)parent);
             cur.p = (char*)parent;
@@ -303,7 +303,7 @@ extern "C" int sub_1409c02d0(PropertyBindContext* binding /* src: GUESS (low) */
                     BSScript_BoundScript_SimpleValue_AsArray((unsigned short*)value, (char*)&elemArr.arr);
                     ArrayPtr arrObj;
                     u64 elemTypeLoc = info.type;
-                    BSScript__IVirtualMachine* vm = (BSScript__IVirtualMachine*)binding->unk10;  // src: GUESS (medium)
+                    BSScript__IVirtualMachine* vm = (BSScript__IVirtualMachine*)binding->virtualMachine;  // src: GUESS (medium)
                     bool created = (*(BSScript__IVirtualMachine_vtbl**)vm)->CreateArray1(vm, &elemTypeLoc, elemArr.arr.size, &arrObj.p);
                     if (created) {
                         for (uint32_t i = 0; i < elemArr.arr.size; ++i) {
@@ -324,54 +324,54 @@ extern "C" int sub_1409c02d0(PropertyBindContext* binding /* src: GUESS (low) */
                     } else {
                         FixedStr errObjName;
                         errObjName.data = nullptr;
-                        BSScript__IVirtualMachine* vm2 = (BSScript__IVirtualMachine*)binding->unk10;  // src: GUESS (medium)
+                        BSScript__IVirtualMachine* vm2 = (BSScript__IVirtualMachine*)binding->virtualMachine;  // src: GUESS (medium)
                         BSScript__IObjectHandlePolicy* policy = (BSScript__IObjectHandlePolicy*)(*(BSScript__IVirtualMachine_vtbl**)vm2)->GetObjectHandlePolicy1(vm2);  // src: GUESS (medium)
-                        (*(BSScript__IObjectHandlePolicy_vtbl**)policy)->ConvertHandleToString(policy, binding->unk00, &errObjName.data);
+                        (*(BSScript__IObjectHandlePolicy_vtbl**)policy)->ConvertHandleToString(policy, binding->objectHandle, &errObjName.data);
                         char buf1[0x200];
                         crt_sprintf_s_18990(
                             buf1,
                             0x200,
                             "Property %s on script %s attached to %s cannot be bound because an array could not be created",
                             *(const char**)propName,
-                            *(const char**)&((BSScript__ObjectTypeInfo*)binding->unk08)->name,
+                            *(const char**)&((BSScript__ObjectTypeInfo*)binding->objectTypeInfo)->name,
                             errObjName.data);
-                        BSScript__IVirtualMachine* vm3 = (BSScript__IVirtualMachine*)binding->unk10;  // src: GUESS (medium)
+                        BSScript__IVirtualMachine* vm3 = (BSScript__IVirtualMachine*)binding->virtualMachine;  // src: GUESS (medium)
                         ((void (*)(BSScript__IVirtualMachine*, char*, uint32_t))(*(BSScript__IVirtualMachine_vtbl**)vm3)->PostErrorToLogger_3)(vm3, buf1, 2);
                     }
                 }
             } else {
                 FixedStr errObjName;
                 errObjName.data = nullptr;
-                BSScript__IVirtualMachine* vm = (BSScript__IVirtualMachine*)binding->unk10;  // src: GUESS (medium)
+                BSScript__IVirtualMachine* vm = (BSScript__IVirtualMachine*)binding->virtualMachine;  // src: GUESS (medium)
                 BSScript__IObjectHandlePolicy* policy = (BSScript__IObjectHandlePolicy*)(*(BSScript__IVirtualMachine_vtbl**)vm)->GetObjectHandlePolicy1(vm);  // src: GUESS (medium)
-                (*(BSScript__IObjectHandlePolicy_vtbl**)policy)->ConvertHandleToString(policy, binding->unk00, &errObjName.data);
+                (*(BSScript__IObjectHandlePolicy_vtbl**)policy)->ConvertHandleToString(policy, binding->objectHandle, &errObjName.data);
                 char buf2[0x200];
                 crt_sprintf_s_18990(
                     buf2,
                     0x200,
                     "Property %s on script %s attached to %s cannot be initialized because the value is the incorrect type",
                     *(const char**)propName,
-                    *(const char**)&((BSScript__ObjectTypeInfo*)binding->unk08)->name,
+                    *(const char**)&((BSScript__ObjectTypeInfo*)binding->objectTypeInfo)->name,
                     errObjName.data);
-                BSScript__IVirtualMachine* vm2 = (BSScript__IVirtualMachine*)binding->unk10;  // src: GUESS (medium)
+                BSScript__IVirtualMachine* vm2 = (BSScript__IVirtualMachine*)binding->virtualMachine;  // src: GUESS (medium)
                 ((void (*)(BSScript__IVirtualMachine*, char*, uint32_t))(*(BSScript__IVirtualMachine_vtbl**)vm2)->PostErrorToLogger_3)(vm2, buf2, 2);
                 ++binding->flags;
             }
         } else {
             FixedStr errObjName;
             errObjName.data = nullptr;
-            BSScript__IVirtualMachine* vm = (BSScript__IVirtualMachine*)binding->unk10;  // src: GUESS (medium)
+            BSScript__IVirtualMachine* vm = (BSScript__IVirtualMachine*)binding->virtualMachine;  // src: GUESS (medium)
             BSScript__IObjectHandlePolicy* policy = (BSScript__IObjectHandlePolicy*)(*(BSScript__IVirtualMachine_vtbl**)vm)->GetObjectHandlePolicy1(vm);  // src: GUESS (medium)
-            (*(BSScript__IObjectHandlePolicy_vtbl**)policy)->ConvertHandleToString(policy, binding->unk00, &errObjName.data);
+            (*(BSScript__IObjectHandlePolicy_vtbl**)policy)->ConvertHandleToString(policy, binding->objectHandle, &errObjName.data);
             char buf3[0x200];
             crt_sprintf_s_18990(
                 buf3,
                 0x200,
                 "Property %s on script %s attached to %s cannot be initialized because the script no longer contains that property",
                 *(const char**)propName,
-                *(const char**)&((BSScript__ObjectTypeInfo*)binding->unk08)->name,
+                *(const char**)&((BSScript__ObjectTypeInfo*)binding->objectTypeInfo)->name,
                 errObjName.data);
-            BSScript__IVirtualMachine* vm2 = (BSScript__IVirtualMachine*)binding->unk10;  // src: GUESS (medium)
+            BSScript__IVirtualMachine* vm2 = (BSScript__IVirtualMachine*)binding->virtualMachine;  // src: GUESS (medium)
             ((void (*)(BSScript__IVirtualMachine*, char*, uint32_t))(*(BSScript__IVirtualMachine_vtbl**)vm2)->PostErrorToLogger_3)(vm2, buf3, 1);
             ++binding->flags;
         }

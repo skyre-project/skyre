@@ -278,7 +278,7 @@ struct State0 : MMBase {
         ((FirstPersonState*)this)->currPitchOffsetMult = 1.0f;
         *(uint64_t*)&((FirstPersonState*)this)->prevPitchOffsetMult = 0x3F800000ull;
         ((FirstPersonState*)this)->targetPitchOffset = 0.0f;
-        *(uint64_t*)&((FirstPersonState*)this)->unk80 = 0x3F800000ull;
+        *(uint64_t*)&((FirstPersonState*)this)->dampeningBlend = 0x3F800000ull;
         *(uint32_t*)&((FirstPersonState*)this)->cameraOverride = 0x10000u;
         ((FirstPersonState*)this)->unk8C = 0;
     }
@@ -340,12 +340,12 @@ struct State5 : MMBase {
         *(char**)&((FurnitureCameraState*)this)->camera = cam;
         ((FurnitureCameraState*)this)->id = 5;
         *(void**)this = vtbl_14196dad0;
-        ((FurnitureCameraState*)this)->unk20 = 0.0f;
-        ((FurnitureCameraState*)this)->unk24.x = NiPoint3_ZERO;
-        ((FurnitureCameraState*)this)->unk24.y = g_HighProcessData_ctor_float;
-        ((FurnitureCameraState*)this)->unk24.z = g_HighProcessData_ctor_float_2;
-        *(uint64_t*)&((FurnitureCameraState*)this)->unk30 = 0;
-        ((FurnitureCameraState*)this)->unk38 = 0.0f;
+        ((FurnitureCameraState*)this)->actorHeading = 0.0f;
+        ((FurnitureCameraState*)this)->translationOffset.x = NiPoint3_ZERO;
+        ((FurnitureCameraState*)this)->translationOffset.y = g_HighProcessData_ctor_float;
+        ((FurnitureCameraState*)this)->translationOffset.z = g_HighProcessData_ctor_float_2;
+        *(uint64_t*)&((FurnitureCameraState*)this)->cameraZoom = 0;
+        ((FurnitureCameraState*)this)->cameraYaw = 0.0f;
         *(uint16_t*)&((FurnitureCameraState*)this)->unk3C = 0;
         ((FurnitureCameraState*)this)->prevAllowAutoVanity = 0;
     }
@@ -358,11 +358,11 @@ struct State6 : MMBase {
         *(char**)&((PlayerCameraTransitionState*)this)->camera = cam;
         ((PlayerCameraTransitionState*)this)->id = 6;
         *(void**)this = vtbl_14196db20;
-        *(uint64_t*)&((PlayerCameraTransitionState*)this)->unk20 = 0;
+        *(uint64_t*)&((PlayerCameraTransitionState*)this)->startTime = 0;
         ((PlayerCameraTransitionState*)this)->transitionFrom = nullptr;
         ((PlayerCameraTransitionState*)this)->transitionTo = nullptr;
-        ((PlayerCameraTransitionState*)this)->unk38 = 0;
-        *(uint16_t*)&((PlayerCameraTransitionState*)this)->unk3C = 0;
+        ((PlayerCameraTransitionState*)this)->blendCurveType = 0;
+        *(uint16_t*)&((PlayerCameraTransitionState*)this)->updatesFromState = 0;
     }
 };
 

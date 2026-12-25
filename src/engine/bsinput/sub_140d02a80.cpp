@@ -24,7 +24,7 @@ extern "C" long long sub_140d02a80(BSWin32GamerProfile* obj /* src: GUESS (mediu
     if ((char)check) {
         short record[3];  // src: GUESS (medium) 6-byte record written by sub_140cfac30
         sub_140cfac30(record, (char*)2, (char*)2, (char*)4);
-        BSTEventSource_SendEvent_03100(&obj->unk08, record);
+        BSTEventSource_SendEvent_03100(&obj->profileEventSource, record);
         char descBuf[40];  // src: GUESS (low)
         BSSaveDataRequest_Ctor(descBuf, nullptr, (char*)3, (char*)2);
         char* key = (char*)sControlsRemapFile;  // src: GUESS (low)

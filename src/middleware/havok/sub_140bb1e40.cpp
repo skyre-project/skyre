@@ -34,6 +34,6 @@ extern "C" void sub_140bb1e40(BSRagdollContactListenerModifier* self, Opaque_140
         hkReferencedObject_RemoveReference((RefObj*)contactEventPayload);
     *(void**)&self->contactEventPayload = 0;
     self->__vftable_hkpContactListener_ = hkpContactListener_vftable;
-    hkStringPtr_dtor(&self->unk38, a2, v5, a4);
+    hkStringPtr_dtor(&self->name, a2, v5, a4);
     return hkbNode_dtor_d1a70((Obj*)self);
 }

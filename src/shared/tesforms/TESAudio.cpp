@@ -740,7 +740,7 @@ void TESAudio::UpdateRegionSounds() {
     if (GetGlobal_cd650() != 0)
         return;
 
-    Struct_1405e8e30_listPtr* listPtr = (Struct_1405e8e30_listPtr*)&((PlayerRegionState*)PlayerRegionState_pInstance)->unk10.data;
+    Struct_1405e8e30_listPtr* listPtr = (Struct_1405e8e30_listPtr*)&((PlayerRegionState*)PlayerRegionState_pInstance)->regionSounds.data;
     SoundHandle* foundVal = nullptr;
 
     BGSAcousticSpace* weather = (BGSAcousticSpace*)pCurrentSpace;
@@ -1175,11 +1175,11 @@ long long TESAudio::Revert() {
     g_TESAudio_count = remaining;
     g_TESAudio_int_2 = remaining;
     TESAudio__ScriptedMusicState* table = (TESAudio__ScriptedMusicState*)(*(void**)&g_TESAudio_pTESAudio_ScriptedMusicState);  // src: GUESS (medium) container with inline/heap storage
-    unsigned tableCount = table->unk28;  // src: GUESS (medium) element count
+    unsigned tableCount = table->musicTypeCount;  // src: GUESS (medium) element count
     if (tableCount) {
-        void** begin = (void**)&table->unk18;  // src: GUESS (medium) inline storage start
+        void** begin = (void**)&table->musicTypes;  // src: GUESS (medium) inline storage start
         void** it = begin;  // src: GUESS (medium) iterator
-        if (*(int*)&table->unk10 >= 0) {
+        if (*(int*)&table->musicTypeCapacity >= 0) {
             it = (void**)*begin;
             begin = it;
         }
@@ -1198,12 +1198,12 @@ long long TESAudio::Revert() {
             }
         }
     }
-    char* head = (char*)&table->unk18;  // src: GUESS (low) head pointer slot
-    if (*(int*)&table->unk10 >= 0)
+    char* head = (char*)&table->musicTypes;  // src: GUESS (low) head pointer slot
+    if (*(int*)&table->musicTypeCapacity >= 0)
         head = *(char**)head;
     if (head) {
-        BSTSmallArrayHeapAllocatorCore_Deallocate(&table->unk10);
-        table->unk28 = 0;
+        BSTSmallArrayHeapAllocatorCore_Deallocate(&table->musicTypeCapacity);
+        table->musicTypeCount = 0;
     }
     BGSPlayerMusicChanger* musicChanger = (BGSPlayerMusicChanger*)BGSPlayerMusicChanger::GetSingleton();  // src: GUESS (medium) BGSPlayerMusicChanger singleton, passed to StopCurrentTrack
     return BGSPlayerMusicChanger_Revert(musicChanger);

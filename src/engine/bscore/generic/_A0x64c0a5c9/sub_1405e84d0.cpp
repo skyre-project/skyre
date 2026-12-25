@@ -12,7 +12,7 @@ extern "C" unsigned short sub_1405e84d0(_A0x64c0a5c9__NonDialogSubCategory* self
         baseValue = obj->GetCategoryAttenuation();
     else
         baseValue = 0;
-    unsigned short total = baseValue + self->unk08;  // src: GUESS (medium)
+    unsigned short total = baseValue + self->attenuation;  // src: GUESS (medium)
     if (total > 0x2710u)  // clamp to 10000
         return 0x2710;
     return total;  // src: GUESS (low)

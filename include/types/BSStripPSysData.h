@@ -152,13 +152,13 @@ static_assert(offsetof(BSStripPSysData, speedToAspectSpeed2) == 0x78, "BSStripPS
 static_assert(offsetof(BSStripPSysData, active) == 0x7C, "BSStripPSysData layout");
 static_assert(offsetof(BSStripPSysData, pad7E) == 0x7E, "BSStripPSysData layout");
 static_assert(offsetof(BSStripPSysData, textureIndices) == 0x80, "BSStripPSysData layout");
-static_assert(offsetof(BSStripPSysData, unk88) == 0x88, "BSStripPSysData layout");
+static_assert(offsetof(BSStripPSysData, velocityAlignStretchFlags) == 0x88, "BSStripPSysData layout");
 static_assert(offsetof(BSStripPSysData, pad8A) == 0x8A, "BSStripPSysData layout");
 static_assert(offsetof(BSStripPSysData, pad8C) == 0x8C, "BSStripPSysData layout");
 static_assert(offsetof(BSStripPSysData, particleInfo) == 0x90, "BSStripPSysData layout");
 static_assert(offsetof(BSStripPSysData, rotationSpeeds) == 0x98, "BSStripPSysData layout");
 static_assert(offsetof(BSStripPSysData, addedParticleCount) == 0xA0, "BSStripPSysData layout");
-static_assert(offsetof(BSStripPSysData, unkA2) == 0xA2, "BSStripPSysData layout");
+static_assert(offsetof(BSStripPSysData, addedParticleBaseIndex) == 0xA2, "BSStripPSysData layout");
 static_assert(offsetof(BSStripPSysData, padA4) == 0xA4, "BSStripPSysData layout");
 static_assert(offsetof(BSStripPSysData, stripData) == 0xA8, "BSStripPSysData layout");
 static_assert(offsetof(BSStripPSysData, startCapSize) == 0xB0, "BSStripPSysData layout");

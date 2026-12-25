@@ -14,7 +14,7 @@ struct NavMeshSearchNode;
 struct NavMeshSearchContext {
     void* unk00;                              // 00
     unsigned char _pad_8[0x68];
-    float unk70;                              // 70
+    float frontierBucketRange;                // 70  // src: GUESS (confidence: medium) (sort keys are scaled by 19 over this value to pick one of 20 frontier buckets)
     unsigned char _pad_74[0x4];
     void* unk78;                              // 78  // src: SHAPE (gap member: 2 accesses in 2 functions, width from our code; no class evidence)
     unsigned char _pad_80[0x98];
@@ -24,7 +24,7 @@ struct NavMeshSearchContext {
     unsigned char _pad_130[0x20];
     uint32_t unk150;                          // 150  std::uint32_t
     unsigned char _pad_154[0x4];
-    uint8_t unk158;                           // 158  std::uint8_t
+    uint8_t isTaskletThread;                  // 158  std::uint8_t  // src: GUESS (confidence: high) (stores the IsTaskletThread result; search loops sleep periodically when set)
     unsigned char _pad_159[0x7];
     uint8_t unk160[8];                        // 160  std::uint8_t [0x8]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)
     uint16_t unk168;                          // 168  std::uint16_t
@@ -49,13 +49,13 @@ struct NavMeshSearchContext {
 
 static_assert(sizeof(NavMeshSearchContext) == 0x1D8, "NavMeshSearchContext layout");
 static_assert(offsetof(NavMeshSearchContext, unk00) == 0x00, "NavMeshSearchContext layout");
-static_assert(offsetof(NavMeshSearchContext, unk70) == 0x70, "NavMeshSearchContext layout");
+static_assert(offsetof(NavMeshSearchContext, frontierBucketRange) == 0x70, "NavMeshSearchContext layout");
 static_assert(offsetof(NavMeshSearchContext, unk78) == 0x78, "NavMeshSearchContext layout");
 static_assert(offsetof(NavMeshSearchContext, currentNode) == 0x118, "NavMeshSearchContext layout");
 static_assert(offsetof(NavMeshSearchContext, frontierNode) == 0x120, "NavMeshSearchContext layout");
 static_assert(offsetof(NavMeshSearchContext, unk128) == 0x128, "NavMeshSearchContext layout");
 static_assert(offsetof(NavMeshSearchContext, unk150) == 0x150, "NavMeshSearchContext layout");
-static_assert(offsetof(NavMeshSearchContext, unk158) == 0x158, "NavMeshSearchContext layout");
+static_assert(offsetof(NavMeshSearchContext, isTaskletThread) == 0x158, "NavMeshSearchContext layout");
 static_assert(offsetof(NavMeshSearchContext, unk160) == 0x160, "NavMeshSearchContext layout");
 static_assert(offsetof(NavMeshSearchContext, unk168) == 0x168, "NavMeshSearchContext layout");
 static_assert(offsetof(NavMeshSearchContext, unk170) == 0x170, "NavMeshSearchContext layout");

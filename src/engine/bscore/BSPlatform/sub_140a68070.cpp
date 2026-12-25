@@ -96,7 +96,7 @@ extern "C" long long sub_140a68070(char* self /* src: GUESS (low) */, const Rec*
             }
             if (entry) {
                 Rec* copy2 = (Rec*)BSPlatform_ContentId_ContentId_Copy(recB, keyRec);  // src: GUESS (low)
-                BSPlatform_ContentId_assign(&entry->unk48, copy2);  // src: GUESS (low)
+                BSPlatform_ContentId_assign(&entry->contentID, copy2);  // src: GUESS (low)
                 BSPlatform_ContentId_dtor(copy2);  // src: GUESS (low)
                 BSString_Set_0d710(&entry->unk20, text, 0);  // src: GUESS (low)
                 entry->unk78 = *(int*)extra;

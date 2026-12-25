@@ -415,7 +415,7 @@ extern "C" char sub_14124c220(Struct_14124b080* self_ /* src: GUESS (medium) */,
                 NavMeshKeyTable* table = (NavMeshKeyTable*)*(char**)&((BSNavmesh*)self_->navmesh)->triangleToObstacleMap;
                 unsigned hash;
                 BSCRC32_CRC_4Bytes(&hash, (unsigned short)eraseId);
-                char* buckets = (char*)table->unk28;
+                char* buckets = (char*)table->entries;
                 if (buckets) {
                     Struct_14124c220_node* node = &((Struct_14124c220_node*)buckets)[(hash & (table->count - 1))];
                     if (node->unk10 != 0) {

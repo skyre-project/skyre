@@ -67,8 +67,8 @@ struct CombatInventoryItemRanged : public CombatInventoryItemComposite {
 
     // flat union member was: const CombatInventoryItemRanged_vtbl* vtbl;   // classhdr: vtable access
 
-    float unk38;                              // 38
-    float unk3C;                              // 3C
+    float minRange;                           // 38  // src: GUESS (confidence: high) (returned by GetMinRange)
+    float maxRange;                           // 3C  // src: GUESS (confidence: high) (returned by GetMaxRange and GetEquipRange)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD CombatInventoryItemRanged* Construct(TESObjectWEAP* owner /* src: GUESS (low) */, TESAmmo* target /* src: GUESS (medium) */, float initValue /* src: GUESS (low) */, float field38 /* src: GUESS (low) */, float field3C /* src: GUESS (low) */);           // sub_14082d690
@@ -89,5 +89,5 @@ static_assert(offsetof(CombatInventoryItemRanged, itemScore) == 0x18, "CombatInv
 static_assert(offsetof(CombatInventoryItemRanged, flags) == 0x1C, "CombatInventoryItemRanged layout");
 static_assert(offsetof(CombatInventoryItemRanged, itemSlot) == 0x20, "CombatInventoryItemRanged layout");
 static_assert(offsetof(CombatInventoryItemRanged, secondaryItem) == 0x30, "CombatInventoryItemRanged layout");
-static_assert(offsetof(CombatInventoryItemRanged, unk38) == 0x38, "CombatInventoryItemRanged layout");
-static_assert(offsetof(CombatInventoryItemRanged, unk3C) == 0x3C, "CombatInventoryItemRanged layout");
+static_assert(offsetof(CombatInventoryItemRanged, minRange) == 0x38, "CombatInventoryItemRanged layout");
+static_assert(offsetof(CombatInventoryItemRanged, maxRange) == 0x3C, "CombatInventoryItemRanged layout");

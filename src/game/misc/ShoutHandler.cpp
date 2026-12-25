@@ -30,7 +30,7 @@ extern "C" bool sub_140285a30(char* self);
 ShoutHandler* ShoutHandler::DeletingDtor(char deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1407b1ce0);
     // destroy embedded member at +0x18
-    BSFixedString_Release(&this->unk18);
+    BSFixedString_Release(&this->userEvent);
     *(void**)this = PlayerInputHandler_vftable;
     // bit 0 of deleteFlags requests freeing the object (size 0x20)
     if (deleteFlags & 1)
@@ -45,7 +45,7 @@ void ShoutHandler::ProcessButton(float* ref /* src: GUESS (low) */) {
     if (((ButtonEvent*)ref)->value != 0.0f && ((ButtonEvent*)ref)->heldDownSecs == 0.0f) {
         // Copy the node returned by the virtual getter into the caster's name slot (this+0x18).
         Opaque_1407b3960_node* node = (Opaque_1407b3960_node*)((InputEvent*)ref)->QUserEvent();  // src: GUESS (low)
-        BSFixedString_assign_b11e0((char**)&this->unk18, (char**)node);
+        BSFixedString_assign_b11e0((char**)&this->userEvent, (char**)node);
     }
     float rateA;  // src: GUESS (low)
     if (this->unk10 || (rateA = ((ButtonEvent*)ref)->value, rateA == 0.0f) || (((ButtonEvent*)ref)->heldDownSecs != 0.0f && (rateA == 0.0f || ((ButtonEvent*)ref)->heldDownSecs < 0.0f || sub_1406d9250((char*)g_pPlayer)))) {

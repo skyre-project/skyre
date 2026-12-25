@@ -20,20 +20,20 @@ struct CompiledScriptObjectTemplate {
     uint8_t unkA8[48];                        // A8  std::uint8_t [0x30]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)
     uint8_t unkD8[48];                        // D8  std::uint8_t [0x30]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)
     uint8_t unk108[48];                       // 108  std::uint8_t [0x30]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)
-    uint8_t unk138[4];                        // 138  std::uint8_t [0x4]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)
+    uint8_t statelessFunctions[4];            // 138  std::uint8_t [0x4]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)  // src: GUESS (confidence: high) (receives the empty state's function table, read as the stateless functions)
     uint32_t unk13C;                          // 13C  std::uint32_t
     unsigned char _pad_140[0x8];
     void* unk148;                             // 148
     unsigned char _pad_150[0x8];
     void* unk158;                             // 158
     unsigned char _pad_160[0x8];
-    uint8_t unk168[4];                        // 168  std::uint8_t [0x4]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)
+    uint8_t namedStates[4];                   // 168  std::uint8_t [0x4]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)  // src: GUESS (confidence: medium) (receives the table of non-empty states keyed by name)
     uint32_t unk16C;                          // 16C  std::uint32_t
     unsigned char _pad_170[0x8];
     void* unk178;                             // 178
     unsigned char _pad_180[0x8];
     void* unk188;                             // 188
-    uint32_t unk190;                          // 190  std::uint32_t
+    uint32_t functionCount;                   // 190  std::uint32_t  // src: GUESS (confidence: high) (sums used slots of each state's function table; sizes the function set)
     unsigned char _pad_194[0x4];
 };
 
@@ -45,12 +45,12 @@ static_assert(offsetof(CompiledScriptObjectTemplate, unk98) == 0x98, "CompiledSc
 static_assert(offsetof(CompiledScriptObjectTemplate, unkA8) == 0xA8, "CompiledScriptObjectTemplate layout");
 static_assert(offsetof(CompiledScriptObjectTemplate, unkD8) == 0xD8, "CompiledScriptObjectTemplate layout");
 static_assert(offsetof(CompiledScriptObjectTemplate, unk108) == 0x108, "CompiledScriptObjectTemplate layout");
-static_assert(offsetof(CompiledScriptObjectTemplate, unk138) == 0x138, "CompiledScriptObjectTemplate layout");
+static_assert(offsetof(CompiledScriptObjectTemplate, statelessFunctions) == 0x138, "CompiledScriptObjectTemplate layout");
 static_assert(offsetof(CompiledScriptObjectTemplate, unk13C) == 0x13C, "CompiledScriptObjectTemplate layout");
 static_assert(offsetof(CompiledScriptObjectTemplate, unk148) == 0x148, "CompiledScriptObjectTemplate layout");
 static_assert(offsetof(CompiledScriptObjectTemplate, unk158) == 0x158, "CompiledScriptObjectTemplate layout");
-static_assert(offsetof(CompiledScriptObjectTemplate, unk168) == 0x168, "CompiledScriptObjectTemplate layout");
+static_assert(offsetof(CompiledScriptObjectTemplate, namedStates) == 0x168, "CompiledScriptObjectTemplate layout");
 static_assert(offsetof(CompiledScriptObjectTemplate, unk16C) == 0x16C, "CompiledScriptObjectTemplate layout");
 static_assert(offsetof(CompiledScriptObjectTemplate, unk178) == 0x178, "CompiledScriptObjectTemplate layout");
 static_assert(offsetof(CompiledScriptObjectTemplate, unk188) == 0x188, "CompiledScriptObjectTemplate layout");
-static_assert(offsetof(CompiledScriptObjectTemplate, unk190) == 0x190, "CompiledScriptObjectTemplate layout");
+static_assert(offsetof(CompiledScriptObjectTemplate, functionCount) == 0x190, "CompiledScriptObjectTemplate layout");

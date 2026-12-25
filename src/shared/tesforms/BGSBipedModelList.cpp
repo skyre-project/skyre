@@ -28,8 +28,8 @@ long long BGSBipedModelList::CopyFrom(void* src /* src: GUESS (medium) */) {
     BGSBipedModelList* cast = (BGSBipedModelList*)RTDynamicCast_a97da(src, 0, BaseFormComponent_TypeDescriptor, BGSBipedModelList_TypeDescriptor, 0);  // src: GUESS (high)
     long long result = (long long)cast;  // src: GUESS (medium)
     if (cast) {
-        result = (int64_t)cast->unk08;
-        *(int64_t*)&this->unk08 = result;
+        result = (int64_t)cast->modelList;
+        *(int64_t*)&this->modelList = result;
     }
     return result;
 }
@@ -48,7 +48,7 @@ BGSBipedModelList* BGSBipedModelList::DeletingDtor(char flags /* src: GUESS (med
 // sub_1401d1f90: resolve form key from a1+8 via lookup/RTTI cast to BGSListForm; on null, guarded vcall +0x190 on a2.
 BGSListForm* BGSBipedModelList::ResolveListFormRef(TESForm* obj /* src: GUESS (low) */) {
     SKD_FN(1401d1f90);
-    unsigned formKey = *(unsigned int*)&this->unk08;  // src: GUESS (medium)
+    unsigned formKey = *(unsigned int*)&this->modelList;  // src: GUESS (medium)
     long long resolved = formKey;  // src: GUESS (medium)
     if (formKey) {
         long long ctx;  // src: GUESS (low)
@@ -59,7 +59,7 @@ BGSListForm* BGSBipedModelList::ResolveListFormRef(TESForm* obj /* src: GUESS (l
         TESForm_AddCompileIndex((TESForm*)&formKey, (TESFile*)ctx);
         TESForm* form = TESForm_GetFormByNumericID(formKey);  // src: GUESS (medium)
         resolved = (long long)RTDynamicCast_a97da(form, 0, (void*)TESForm_TypeDescriptor, (void*)BGSListForm_TypeDescriptor, 0);  // src: GUESS (low)
-        *(int64_t*)&this->unk08 = resolved;
+        *(int64_t*)&this->modelList = resolved;
         // reentrancy guard around the fallback virtual call
         if (!resolved && obj && !g_BGSBipedModelList_ResolveListFormRef_flag) {
             g_BGSBipedModelList_ResolveListFormRef_flag = 1;
@@ -73,5 +73,5 @@ BGSListForm* BGSBipedModelList::ResolveListFormRef(TESForm* obj /* src: GUESS (l
 // sub_1401d1f20  name: BGSBipedModelList::InitializeDataComponent  // src: COMMONLIB (vtable slot 0x1)
 void BGSBipedModelList::InitializeDataComponent() {
     SKD_FN(1401d1f20);
-    this->unk08 = nullptr;
+    this->modelList = nullptr;
 }

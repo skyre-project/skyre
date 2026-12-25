@@ -14,10 +14,10 @@ extern "C" long long sub_140d02b10(BSWin32GamerProfile* target /* src: GUESS (lo
     if (ready) {
         short rec0[3];  // 6-byte record: sub_140cfac30 writes +0/+2/+4  // src: GUESS (medium)
         sub_140cfac30(rec0, (char*)(intptr_t)1, (char*)(intptr_t)1, (char*)(intptr_t)4);
-        BSTEventSource_SendEvent_03100(&target->unk08, rec0);
+        BSTEventSource_SendEvent_03100(&target->profileEventSource, rec0);
         short rec1[3];  // src: GUESS (medium)
         sub_140cfac30(rec1, (char*)(intptr_t)1, (char*)(intptr_t)1, (char*)(intptr_t)1);
-        BSTEventSource_SendEvent_03100(&target->unk08, rec1);
+        BSTEventSource_SendEvent_03100(&target->profileEventSource, rec1);
         return ready;
     }
     return ready;

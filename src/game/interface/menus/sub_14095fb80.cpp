@@ -58,7 +58,7 @@ extern "C" void sub_14095fb80(MenuControls* owner /* src: GUESS (low) */, Struct
         float* cfg = g_UIManager_ctor_pMenuCursorState;  // src: GUESS (low) config floats
         task = sub_141172c40(g_BSInputDeviceManager_ctor_ptr, 1, 0, cfg[1], cfg[2], 0.0f, 0);
     } else if (kind == 2) {
-        if (ControlMap_pInstance->unk128 <= 0)
+        if (ControlMap_pInstance->textInputCount <= 0)
             return;
         TagScope scope(0x46);  // src: GUESS (medium) restores tag on exit
         task = AppendFixedEntry(g_BSInputDeviceManager_ctor_ptr, request->unk18, 0);

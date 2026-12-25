@@ -77,7 +77,7 @@ extern "C" unsigned long long sub_14053fa80(AnimationClipDataSingleton* self, vo
     IdxRef indexRef;  // src: GUESS (medium) holds the temporary strong ref
     indexRef.p = 0;
     unsigned hash[2];  // src: GUESS (medium) 64-bit hash of key
-    if (sub_1405414f0(&self->unk10, name, &indexRef.p) != 0) {
+    if (sub_1405414f0(&self->projects, name, &indexRef.p) != 0) {
         Struct_14053fa80_indexObj* indexObj = (Struct_14053fa80_indexObj*)indexRef.p;  // src: GUESS (medium) index object owning the table
         BSCRC32_CRC_8Bytes(hash, *key);
         if (indexObj->unk30 != nullptr) {

@@ -51,9 +51,9 @@ bool BGSAcousticSpaceListener::DequeueRemoval(void** keyRef /* src: GUESS (low) 
     unsigned bucketHash;  // src: GUESS (medium)
     BSCRC32_CRC_4Bytes(&bucketHash, *keyPtr);
     bool erased = false;  // src: GUESS (high)
-    char* buckets = (char*)this->unk20.entries;  // src: GUESS (high)
+    char* buckets = (char*)this->pendingRemovals.entries;  // src: GUESS (high)
     if (buckets != 0) {
-        Struct_1403f6400_node* node = (Struct_1403f6400_node*)(buckets + ((unsigned long long)(this->unk20.capacity - 1u) & bucketHash) * 0x10);  // src: GUESS (medium)
+        Struct_1403f6400_node* node = (Struct_1403f6400_node*)(buckets + ((unsigned long long)(this->pendingRemovals.capacity - 1u) & bucketHash) * 0x10);  // src: GUESS (medium)
         if (((Struct_1403f6400_node_2*)node)->unk08 != 0) {
             Struct_1403f6400_prev* prev = 0;  // src: GUESS (medium)
             long long* nextp;  // src: GUESS (medium)
@@ -62,11 +62,11 @@ bool BGSAcousticSpaceListener::DequeueRemoval(void** keyRef /* src: GUESS (low) 
                 if (*(unsigned*)node == *keyPtr) break;
                 prev = (Struct_1403f6400_prev*)node;
                 node = (Struct_1403f6400_node*)*nextp;
-                if ((long long)node == (long long)(this->unk20.sentinel)) goto done;
+                if ((long long)node == (long long)(this->pendingRemovals.sentinel)) goto done;
             }
             {
                 Struct_1403f6400_node_2* next = (Struct_1403f6400_node_2*)*nextp;  // src: GUESS (medium)
-                long long sentinel = (long long)(this->unk20.sentinel);  // src: GUESS (medium)
+                long long sentinel = (long long)(this->pendingRemovals.sentinel);  // src: GUESS (medium)
                 erased = true;
                 if ((long long)next == sentinel) {
                     if (prev) prev->unk08 = sentinel;
@@ -84,7 +84,7 @@ bool BGSAcousticSpaceListener::DequeueRemoval(void** keyRef /* src: GUESS (low) 
                     }
                     next->unk08 = 0;
                 }
-                ++*(int*)&this->unk20.free;
+                ++*(int*)&this->pendingRemovals.free;
             }
         }
     }

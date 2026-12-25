@@ -273,7 +273,7 @@ float BSSpeedSamplerDBManager::QuerySpeedImpl(void** objRef /* src: GUESS (mediu
     if (!v) return a5;
     Struct_140bdd870_q* q = v->unk30;  // src: GUESS (medium)
     if (!q) return a5;
-    if (!BSTHashMap_Lookup_ddec0(&this->unk10, &q->unk1F0, &h.p) || !bUseSpeedSampler_Animation) return a5;
+    if (!BSTHashMap_Lookup_ddec0(&this->speedSampleMap, &q->unk1F0, &h.p) || !bUseSpeedSampler_Animation) return a5;
 
     Struct_140bdd870_rec* tab = (Struct_140bdd870_rec*)h.p;  // src: GUESS (medium)
     unsigned idx = FindInt((char*)tab->unk08, tab->unk18, recKey);  // src: GUESS (medium)
@@ -329,11 +329,11 @@ BSISpeedSamplerDB* BSSpeedSamplerDBManager::Construct() {
         (*(void**)&g_pBSSpeedSamplerDBManager) = self;
     }
     *(void**)self = vtbl_141a080c8;
-    *(uint64_t*)&self->unk10.capacity = 0;
-    self->unk10.good = 0;
-    self->unk10.sentinel = g_BSSpeedSamplerDBManager_ctor_data;
-    self->unk10.entries = nullptr;
-    self->unk40 = 0;
+    *(uint64_t*)&self->speedSampleMap.capacity = 0;
+    self->speedSampleMap.good = 0;
+    self->speedSampleMap.sentinel = g_BSSpeedSamplerDBManager_ctor_data;
+    self->speedSampleMap.entries = nullptr;
+    self->speedSampleMapLock = 0;
 
     RCObj* streamObj = nullptr;  // src: GUESS (medium)
     if (BSResource_OpenFileAtLocation(g_strMeshesSpeedDataSingleFileTxt, &streamObj, false, nullptr) == 0) {
@@ -413,7 +413,7 @@ BSISpeedSamplerDB* BSSpeedSamplerDBManager::Construct() {
                     }
                     sub_140c42590((void*)curRec, reader);
                     long long dummyOut;  // src: GUESS (low)
-                    BSTScatterTable_InsertOrAssign_ddb40((Map*)((char*)SCATTER_BODY(&self->unk10)), scrap.data + i, &recHolder, &dummyOut);
+                    BSTScatterTable_InsertOrAssign_ddb40((Map*)((char*)SCATTER_BODY(&self->speedSampleMap)), scrap.data + i, &recHolder, &dummyOut);
                     ++i;
                 } while ((int)i < (int)count);
             }
@@ -468,8 +468,8 @@ unsigned char BSSpeedSamplerDBManager::LoadSampleData(clib::BSFixedString* key /
     char pathBuf[272];  // src: GUESS (medium) formatted path
     guard[1] = (void*)0xFFFFFFFFFFFFFFFEull;
     if (bUseSpeedSampler_Animation) {
-        BSAutoLock_BSSpinLock_ctor(guard, &this->unk40);
-        if (!((unsigned char (*)(void* self, void* key, void* out))BSTHashMap_Lookup_ddec0)(&this->unk10, key, outRef)) {
+        BSAutoLock_BSSpinLock_ctor(guard, &this->speedSampleMapLock);
+        if (!((unsigned char (*)(void* self, void* key, void* out))BSTHashMap_Lookup_ddec0)(&this->speedSampleMap, key, outRef)) {
             crt_sprintf_s_18990(pathBuf, 0x104, str_SSSSS, g_strMESHESSPEEDDATA, (void*)key->data,
                                 g_strDATA, (void*)key->data, g_strSPD);
             lookupObj = 0;
@@ -490,7 +490,7 @@ unsigned char BSSpeedSamplerDBManager::LoadSampleData(clib::BSFixedString* key /
                         BSTArrayHolder_Release((Holder_140bdd660*)prevRec);
                     }
                     sub_140c42590((void*)*outRef, resolved);
-                    ((char (*)(void* a1, void* a2, void* a3))BSTScatterTable_InsertOrAssign_ddb40)((Map_140bdd660*)((char*)SCATTER_BODY(&this->unk10)), key, outRef);
+                    ((char (*)(void* a1, void* a2, void* a3))BSTScatterTable_InsertOrAssign_ddb40)((Map_140bdd660*)((char*)SCATTER_BODY(&this->speedSampleMap)), key, outRef);
                     result = 1;
                 }
                 volatile long* lookupRef = lookupObj;  // src: GUESS (medium) same object, released below

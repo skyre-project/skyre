@@ -18,7 +18,7 @@ extern "C" long long sub_1411983a0(PngReadContext* png_ptr /* src: GUESS (medium
     PngReadContext* handle = png_ptr;  // src: GUESS (low) copy of png_ptr passed by address below
     char buf[80];  // src: GUESS (medium) scratch buffer for formatted error messages
     if (struct_size < 0x490 || info_size < 0x168) {
-        png_ptr->unk108 = 0;
+        png_ptr->warningHandler = 0;
         if (lib_ver) {
             crt_sprintf(buf, "Application was compiled with png.h from libpng-%.20s", lib_ver);
             png_warning_a16f0(png_ptr, buf);
@@ -27,13 +27,13 @@ extern "C" long long sub_1411983a0(PngReadContext* png_ptr /* src: GUESS (medium
         png_warning_a16f0(png_ptr, buf);
     }
     if (struct_size < 0x490) {
-        png_ptr->unk100 = 0;
-        png_ptr->unk150 = 0;
+        png_ptr->errorHandler = 0;
+        png_ptr->flags = 0;
         png_error(png_ptr, str_ThePngStructAllocatedByTheApplicationFor);
     }
     if (info_size < 0x168) {
-        png_ptr->unk100 = 0;
-        png_ptr->unk150 = 0;
+        png_ptr->errorHandler = 0;
+        png_ptr->flags = 0;
         png_error(png_ptr, str_TheInfoStructAllocatedByApplicationFor);
     }
     png_read_init_3_984e0((char**)&handle, lib_ver, struct_size);

@@ -100,7 +100,7 @@ static_assert(offsetof(BShkbHkxDB__ProjectDBData, unk0C) == 0x0C, "BShkbHkxDB__P
 static_assert(offsetof(BShkbHkxDB__ProjectDBData, unk10) == 0x10, "BShkbHkxDB__ProjectDBData layout");
 static_assert(offsetof(BShkbHkxDB__ProjectDBData, unk18) == 0x18, "BShkbHkxDB__ProjectDBData layout");
 static_assert(offsetof(BShkbHkxDB__ProjectDBData, unk1C) == 0x1C, "BShkbHkxDB__ProjectDBData layout");
-static_assert(offsetof(BShkbHkxDB__ProjectDBData, unk20) == 0x20, "BShkbHkxDB__ProjectDBData layout");
+static_assert(offsetof(BShkbHkxDB__ProjectDBData, resource) == 0x20, "BShkbHkxDB__ProjectDBData layout");
 static_assert(offsetof(BShkbHkxDB__ProjectDBData, unk28) == 0x28, "BShkbHkxDB__ProjectDBData layout");
 static_assert(offsetof(BShkbHkxDB__ProjectDBData, animationSlots) == 0x40, "BShkbHkxDB__ProjectDBData layout");
 static_assert(offsetof(BShkbHkxDB__ProjectDBData, annotatedSlotFlags) == 0x58, "BShkbHkxDB__ProjectDBData layout");

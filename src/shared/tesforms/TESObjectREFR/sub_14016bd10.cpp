@@ -84,11 +84,11 @@ extern "C" long long sub_14016bd10(BaseExtraList* self /* src: GUESS (medium) */
             if (newRec) {
                 newRec->count = 0;
                 newRec->data = 0;
-                newRec->unk10 = 0;
+                newRec->linkedRooms = 0;
                 newRec->unk18 = 0;
-                newRec->unk20 = 0;
-                newRec->unk28 = 0;
-                newRec->unk30 = 0;
+                newRec->isMasterRoom = 0;
+                newRec->lightingTemplate = 0;
+                newRec->imageSpace = 0;
             } else {
                 newRec = 0;
             }

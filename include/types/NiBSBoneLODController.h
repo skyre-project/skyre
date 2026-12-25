@@ -112,7 +112,7 @@ struct NiBSBoneLODController : public NiTimeController {
 
     int32_t LOD;                              // 48  std::int32_t  // src: FNV_XBOX_PDB
     uint32_t numLODs;                         // 4C  std::uint32_t  // src: FNV_XBOX_PDB
-    clib::NiTArray<void> unk50;               // 50  NiTArray<void>
+    clib::NiTArray<void> lodBoneArrays;       // 50  NiTArray<void>  // src: GUESS (confidence: medium) (LoadBinary fills one inner array of bones per entry; SetBoneLOD walks them)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD __int64 LinkObject_140feb730(NiStream* stream /* src: GUESS (medium) */); // sub_140feb730
@@ -151,4 +151,4 @@ static_assert(offsetof(NiBSBoneLODController, target) == 0x38, "NiBSBoneLODContr
 static_assert(offsetof(NiBSBoneLODController, next) == 0x40, "NiBSBoneLODController layout");
 static_assert(offsetof(NiBSBoneLODController, LOD) == 0x48, "NiBSBoneLODController layout");
 static_assert(offsetof(NiBSBoneLODController, numLODs) == 0x4C, "NiBSBoneLODController layout");
-static_assert(offsetof(NiBSBoneLODController, unk50) == 0x50, "NiBSBoneLODController layout");
+static_assert(offsetof(NiBSBoneLODController, lodBoneArrays) == 0x50, "NiBSBoneLODController layout");

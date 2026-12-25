@@ -16,15 +16,15 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memory
 void** BSPointerListBase::Destruct_TriggerEvent() {
     SKD_FN(140408490);
     *(void***)this = (void**)BSPointerListBase_TriggerEntry_TriggerEvent_Ptr_vftable;
-    char* node = (char*)this->unk08;  // src: GUESS (medium) (list head at +0x8)
+    char* node = (char*)this->head;  // src: GUESS (medium) (list head at +0x8)
     while (node) {
         char* nextNode = *(char**)node;  // src: GUESS (medium) (first qword is the next link)
         ((void (*)(char*, char*))(*(const BSPointerListBase_vtbl**)this)->DeleteItem)((char*)this, node);  // class: GUESS (confidence: medium) (read, not recorded)
         node = nextNode;
     }
-    this->unk18 = 0;
-    this->unk08 = 0;
-    this->unk10 = 0;
+    this->count = 0;
+    this->head = 0;
+    this->tail = 0;
     *(void***)this = (void**)BSListBase_TriggerEntry_TriggerEvent_Ptr_vftable;
     return (void**)BSListBase_TriggerEntry_TriggerEvent_Ptr_vftable;
 }

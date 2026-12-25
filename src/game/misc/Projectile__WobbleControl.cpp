@@ -146,19 +146,19 @@ bool Projectile__WobbleControl::Update() {
     Struct_1407f7360_handleNode* handleNode = (Struct_1407f7360_handleNode*)handle;  // src: GUESS (low)
     guard.p = (char*)handleNode;
     if (handleNode) {
-        self->unk28 = *(float*)appTimer_2 + self->unk28;
+        self->elapsedTime = *(float*)appTimer_2 + self->elapsedTime;
         Struct_1407f7360_transform* transform = (Struct_1407f7360_transform*)((TESObjectREFR*)handleNode)->Get3D2();  // src: GUESS (low)
         if (transform) {
             float scale = handleNode->unk190;  // src: GUESS (low)
             float ratio;  // src: GUESS (low)
             if (scale > 0.0f)
-                ratio = self->unk28 / (*(float*)fArrowWobbleDuration * scale);
+                ratio = self->elapsedTime / (*(float*)fArrowWobbleDuration * scale);
             else
                 ratio = *(float*)kFloat_1_copy10;
             float span = ((1.0f - ratio) / (*(float*)fArrowWobbleCurve + ratio)) * (*(float*)fArrowWobbleAmplitude * scale);  // src: GUESS (low)
             span = span * *(float*)fArrowWobbleCurve;
             if (span > 0.0f) {
-                float angle = crt_sinf((self->unk28 / *(float*)fArrowWobblePeriod) * *(float*)kFloat_6p283185);  // src: GUESS (low)
+                float angle = crt_sinf((self->elapsedTime / *(float*)fArrowWobblePeriod) * *(float*)kFloat_6p283185);  // src: GUESS (low)
                 result = true;
                 __m128 sincos = sincosf_a8050(angle * span);  // retail +0x110: lane 0 -> [rsp+0x3c], lane 1 (shufps) -> [rsp+0x38]  // src: GUESS (medium)
                 float cosVal = _mm_cvtss_f32(sincos);  // src: GUESS (medium)
@@ -194,7 +194,7 @@ bool Projectile__WobbleControl::CalcWobble(float scale /* src: GUESS (low) */, f
     if (scale <= 0.0f)
         ratio = (*(float*)&kFloat_1_copy10);
     else
-        ratio = ctx->unk28 / ((*(float*)&fArrowWobbleDuration) * scale);
+        ratio = ctx->elapsedTime / ((*(float*)&fArrowWobbleDuration) * scale);
     attenuation = (((*(float*)&kFloat_1_copy10) - ratio) / ((*(float*)&fArrowWobbleCurve) + ratio) * ((*(float*)&fArrowWobbleAmplitude) * scale)) * (*(float*)&fArrowWobbleCurve);
     positive = attenuation > 0.0f;
     if (!positive) {
@@ -202,7 +202,7 @@ bool Projectile__WobbleControl::CalcWobble(float scale /* src: GUESS (low) */, f
         return positive;  // src: GUESS (low)
     }
     // scaled value is the attenuation curve applied to ctx+0x28
-    float scaled = crt_sinf(ctx->unk28 / (*(float*)&fArrowWobblePeriod) * (*(float*)&kFloat_6p283185));  // src: GUESS (low)
+    float scaled = crt_sinf(ctx->elapsedTime / (*(float*)&fArrowWobblePeriod) * (*(float*)&kFloat_6p283185));  // src: GUESS (low)
     *outValue = scaled * attenuation;
     return positive;  // src: GUESS (low)
 }

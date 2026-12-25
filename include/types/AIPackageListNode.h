@@ -12,10 +12,10 @@
 struct Struct_14072fa90;
 
 struct AIPackageListNode {
-    Struct_14072fa90* unk00;                  // 00
-    AIPackageListNode* unk08;                 // 08
+    Struct_14072fa90* item;                   // 00  // src: GUESS (confidence: high) (list payload copied from the next node into the head on removal)
+    AIPackageListNode* next;                  // 08  // src: GUESS (confidence: high) (next node, unlinked into the list head when the head entry is removed)
 };
 
 static_assert(sizeof(AIPackageListNode) == 0x10, "AIPackageListNode layout");
-static_assert(offsetof(AIPackageListNode, unk00) == 0x00, "AIPackageListNode layout");
-static_assert(offsetof(AIPackageListNode, unk08) == 0x08, "AIPackageListNode layout");
+static_assert(offsetof(AIPackageListNode, item) == 0x00, "AIPackageListNode layout");
+static_assert(offsetof(AIPackageListNode, next) == 0x08, "AIPackageListNode layout");

@@ -13,5 +13,5 @@ extern "C" bool sub_140972ad0(ConfirmDestructiveChangesCallback* self /* src: GU
     bool gateOpen = UI_GetMenuOpen_69530(UI_pInstance, &g_pInterfaceStrings->raceSexMenu);  // src: GUESS (medium)
     if (!gateOpen)
         return gateOpen;  // src: GUESS (low)
-    return RaceSexMenu_ChangeHeadPreset_6ae30(self->menu, flag == 0, self->unk14, self->unk18);
+    return RaceSexMenu_ChangeHeadPreset_6ae30(self->menu, flag == 0, self->preset, self->unk18);
 }

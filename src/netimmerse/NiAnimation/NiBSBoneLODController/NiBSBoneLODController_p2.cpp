@@ -135,7 +135,7 @@ unsigned int NiBSBoneLODController::ProcessClone(NiCloningProcess* a2__p) {
 
     uint32_t i = 0;
     if (*(uint16_t*)((uint64_t)this + 0x62) != 0) {
-        NiTArrayPtr* dstArr = (NiTArrayPtr*)&target->unk50;
+        NiTArrayPtr* dstArr = (NiTArrayPtr*)&target->lodBoneArrays;
         do {
             SubArray* srcSub = *(SubArray**)(*(uint64_t*)((uint64_t)this + 0x58) + 8ULL * i);
             if (srcSub) {

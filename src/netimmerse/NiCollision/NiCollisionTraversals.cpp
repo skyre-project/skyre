@@ -686,8 +686,8 @@ __int64 NiCollisionTraversals::FindCollisions(float f, Struct_140f213a0* lhs /* 
     CollisionPairContext* c3 = (CollisionPairContext*)*(char**)((char*)rhs->unk10 + 0x40);
     if (!c3)
         return NiCollisionTraversals_FindCollisionDataAndCollisions(f, lhs, rhs);
-    int type2 = c2->unk34;  // src: GUESS (medium) child type code
-    int type3 = c3->unk34;  // src: GUESS (medium) child type code
+    int type2 = c2->collisionMode;  // src: GUESS (medium) child type code
+    int type3 = c3->collisionMode;  // src: GUESS (medium) child type code
     flag = 0;
     if (type2 == 3 || type3 == 3) {
         flag = 1;
@@ -1025,10 +1025,10 @@ unsigned char NiCollisionTraversals::Test_OBBvsABV(float fTime /* src: GUESS (me
     Struct_140f22820_paramsA* paramsB /* src: GUESS (low) */ = (Struct_140f22820_paramsA*)paramsB__p;
 
     unsigned char collided;  // src: GUESS (medium)
-    CollisionBvhNode* bodyA = refA->unk40;  // src: GUESS (medium)
+    CollisionBvhNode* bodyA = refA->bvhRoot;  // src: GUESS (medium)
     Struct_140f22760* bodyB = 0;  // src: GUESS (medium)
     // both sub-objects must be populated (+0x60) to take the fast path
-    if (bodyA->unk60 && (bodyB = refB->shape, bodyB->unk60)) {
+    if (bodyA->worldVertices && (bodyB = refB->shape, bodyB->unk60)) {
         ((void (*)(void*))NiCollisionData_UpdateWorldVertices)(bodyA);
         ((void (*)(void*))NiCollisionData_UpdateWorldVertices)(bodyB);
         reinterpret_cast<void (*)(void*, unsigned)>(NiCollisionData_CreateOBB)(bodyA, paramsA->unk1C);
@@ -1049,7 +1049,7 @@ __int64 NiCollisionTraversals::Test_TRIvsTRI(float scale /* src: GUESS (low) */,
     CollisionPairContext* subB = ownerB->listNode;  // src: GUESS (medium)
     if (!subA->unk60)
         NiCollisionData_CreateWorldVertices(subA);
-    if (!subB->unk60)
+    if (!subB->worldVertices)
         NiCollisionData_CreateWorldVertices(subB);
     ((void (*)(void*))NiCollisionData_UpdateWorldVertices)(subA);
     ((void (*)(void*))NiCollisionData_UpdateWorldVertices)(subB);
@@ -1137,16 +1137,16 @@ __int64 NiCollisionTraversals::HandleCollisions(float value /* src: GUESS (low) 
                 &collisionContactRecord->normalA,
                 &collisionContactRecord->normalB)) {
             out->unk00 = 1;
-            return NiCollisionData_FindCollisionProcessing((NiCollisionData*)listNode, collisionContactRecord, listNode->unk30, reloadedListNode->unk30);
+            return NiCollisionData_FindCollisionProcessing((NiCollisionData*)listNode, collisionContactRecord, listNode->propagationMode, reloadedListNode->propagationMode);
         }
         break;
     }
     case 4: {
         CollisionPairContext* listNode = unk10->listNode;
         CollisionPairContext* reloadedListNode = collisionTarget->listNode;
-        if (!listNode->unk60)
+        if (!listNode->worldVertices)
             NiCollisionData_CreateWorldVertices(listNode);
-        if (!reloadedListNode->unk60)
+        if (!reloadedListNode->worldVertices)
             NiCollisionData_CreateWorldVertices(reloadedListNode);
         ((void (*)(void* a1))NiCollisionData_UpdateWorldVertices)(listNode);
         ((void (*)(void* a1))NiCollisionData_UpdateWorldVertices)(reloadedListNode);
@@ -1168,7 +1168,7 @@ __int64 NiCollisionTraversals::HandleCollisions(float value /* src: GUESS (low) 
                 &collisionContactRecord->normalA,
                 &collisionContactRecord->normalB)) {
             out->unk00 = 1;
-            return NiCollisionData_FindCollisionProcessing((NiCollisionData*)listNode, collisionContactRecord, listNode->unk30, reloadedListNode->unk30);
+            return NiCollisionData_FindCollisionProcessing((NiCollisionData*)listNode, collisionContactRecord, listNode->propagationMode, reloadedListNode->propagationMode);
         }
         break;
     }

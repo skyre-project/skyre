@@ -48,9 +48,9 @@ struct SkyrimScript__HandlePolicy : public BSScript__IObjectHandlePolicy {
 
     // flat union member was: const SkyrimScript__HandlePolicy_vtbl* vtbl;  // classhdr: vtable access
 
-    uint64_t unk08;                           // 08  std::uint64_t
-    clib::BSTScatterTable unk10;              // 10  BSTHashMap<UnkKey, UnkValue>
-    clib::BSTScatterTable unk40;              // 40  BSTHashMap<UnkKey, UnkValue>
+    uint64_t handleLock;                      // 08  std::uint64_t  // src: GUESS (confidence: high) (spin lock taken before either handle map is read or changed)
+    clib::BSTScatterTable handleRefCounts;    // 10  BSTHashMap<UnkKey, UnkValue>  // src: GUESS (confidence: high) (handle to count map; PersistHandle adds one and ReleaseHandle takes one away)
+    clib::BSTScatterTable pendingPersistChanges; // 40  BSTHashMap<UnkKey, UnkValue>  // src: GUESS (confidence: high) (handle to bool map noting first and last users, drained for persistence processing)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD unsigned int IsHandleTypeCompatible(int typeCode /* src: GUESS (medium) */, unsigned long long packedId /* src: GUESS (high) */); // sub_1409b92f0
@@ -69,6 +69,6 @@ struct SkyrimScript__HandlePolicy : public BSScript__IObjectHandlePolicy {
 };
 
 static_assert(sizeof(SkyrimScript__HandlePolicy) == 0x70, "SkyrimScript__HandlePolicy layout");
-static_assert(offsetof(SkyrimScript__HandlePolicy, unk08) == 0x08, "SkyrimScript__HandlePolicy layout");
-static_assert(offsetof(SkyrimScript__HandlePolicy, unk10) == 0x10, "SkyrimScript__HandlePolicy layout");
-static_assert(offsetof(SkyrimScript__HandlePolicy, unk40) == 0x40, "SkyrimScript__HandlePolicy layout");
+static_assert(offsetof(SkyrimScript__HandlePolicy, handleLock) == 0x08, "SkyrimScript__HandlePolicy layout");
+static_assert(offsetof(SkyrimScript__HandlePolicy, handleRefCounts) == 0x10, "SkyrimScript__HandlePolicy layout");
+static_assert(offsetof(SkyrimScript__HandlePolicy, pendingPersistChanges) == 0x40, "SkyrimScript__HandlePolicy layout");

@@ -309,7 +309,7 @@ void CombatBehaviorDodgeThreat::Update() {
         float now = AITimer_fTimer;  // src: GUESS (medium)
         Struct_14087e6b0_node* node;  // src: GUESS (medium)
         if (now - detectState->waitTimer > detectState->unk24 ||
-            (node = (Struct_14087e6b0_node*)detectState->unk18) == nullptr) {
+            (node = (Struct_14087e6b0_node*)detectState->threat) == nullptr) {
             CombatBehaviorThread_Ascend(state_tls6a0);
         } else if (now - detectState->checkThreatTimer > detectState->unk2C) {
             if (node->unk10 == 0) {
@@ -360,7 +360,7 @@ void CombatBehaviorDodgeThreat::LoadGame(BGSLoadGameBuffer* src /* src: GUESS (m
     int count = 0;  // src: GUESS (medium) out-param of sub_140637ab0
     src->ReadTag3(&count);
     Opaque_14087eab0_cached* cached = (Opaque_14087eab0_cached*)CombatThreatMap_GetThreat(((Struct_14087eab0_DAT_143254a78*)pCombatManager)->unk28, count);  // src: GUESS (low)
-    setRc((char*)&self->unk18, cached);
+    setRc((char*)&self->threat, cached);
     PathingStreamLoadGame_ctor((PathingStreamLoadGame*)&frame, src);
     (*(void (**)(void*, char*))((char*)frame.vt[0] + 0x68))(&frame, (char*)&self->unk08);
 }

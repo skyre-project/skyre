@@ -1078,7 +1078,7 @@ float InventoryChanges::GetInventoryWeight() {
 // (sub_140156170) when the entry's factor != 1.0, hand it to sub_14023c0b0 and destroy the array. Busy flag cleared at the end.
 long long* InventoryChanges::InitLeveledItems() {
     SKD_FN(14023c380);
-    *(char*)&this->unk19 = 1;
+    *(char*)&this->isInitializingLeveledItems = 1;
     unsigned idx = 0;  // src: GUESS (medium) running index of matching entries
     unsigned short id = 0;  // src: GUESS (medium) form id of the owner's base record
     TESObjectREFR* obj = this->owner;  // src: GUESS (medium) owner reference
@@ -1114,7 +1114,7 @@ long long* InventoryChanges::InitLeveledItems() {
     if (count) {
         do {
             InventoryChangesEntry* entry = (InventoryChangesEntry*)*result;  // src: GUESS (medium) current entry
-            Struct_14023c380_rec2* rec2 = (Struct_14023c380_rec2*)entry->unk08;  // src: GUESS (medium) entry's record
+            Struct_14023c380_rec2* rec2 = (Struct_14023c380_rec2*)entry->object;  // src: GUESS (medium) entry's record
             if (rec2 && rec2->unk1A == 0x35) {
                 char found = 0;  // src: GUESS (medium) set when a chain element already has idx
                 InventoryChanges* n = (InventoryChanges*)*(void***)this;  // src: GUESS (low) chain list head
@@ -1140,14 +1140,14 @@ long long* InventoryChanges::InitLeveledItems() {
                     f.owner = &sa;
                     BSTArrayBase_InitialReserve(&sa.size, &f, 0x10, 0x28);
                     f.vt = vtbl_1417e1408;
-                    int v = entry->unk00;  // src: GUESS (medium) entry count value
+                    int v = entry->count;  // src: GUESS (medium) entry count value
                     TESLeveledList_CalculateCurrentFormList(rec2->unk30, id, v < 0 ? -v : v, &sa, 0, 1);
-                    Struct_14023c380* sc = (Struct_14023c380*)entry->unk10;  // src: GUESS (medium) entry scale factor record
+                    Struct_14023c380* sc = (Struct_14023c380*)entry->itemExtra;  // src: GUESS (medium) entry scale factor record
                     if (sc && sc->unk10 != 1.0f) {
                         unsigned k = 0;  // src: GUESS (medium) inner loop counter
                         if (sa.size) {
                             do {
-                                sub_140156170((sa.data)[outer].unk10, ((Struct_14023c380_unk10*)entry->unk10)->unk10);
+                                sub_140156170((sa.data)[outer].unk10, ((Struct_14023c380_unk10*)entry->itemExtra)->unk10);
                                 ++k;
                             } while (k < sa.size);
                         }
@@ -1164,7 +1164,7 @@ long long* InventoryChanges::InitLeveledItems() {
             ++result;
         } while (outer < count);
     }
-    this->unk19 = 0;
+    this->isInitializingLeveledItems = 0;
     return result;
 }
 

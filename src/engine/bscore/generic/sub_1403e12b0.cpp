@@ -18,15 +18,15 @@ extern "C" char sub_1403e12b0(_A0xa5eef477__StageItemFinishedCallback* self /* s
     rec.w = 0;
     rec.b = 0;
     bool readOk = gateOk && !reader->Read(3, &rec.w);  // src: GUESS (low)
-    self->unk10 = BGSNumericIDIndex_func(&rec.w);
+    self->questFormID = BGSNumericIDIndex_func(&rec.w);
     if (!readOk || reader->Read(2, &value))
         return 0;
-    self->unk14 = value;
+    self->stage = value;
     // reader flag at +0xc (swapBytes) requests a byte swap of the stored value
     if (reader->swapBytes)
-        self->unk14 = _rotr16(self->unk14, 8);
+        self->stage = _rotr16(self->stage, 8);
     if (reader->Read(1, &flags))
         return 0;
-    self->unk16 = (char)flags;
+    self->itemIndex = (char)flags;
     return 1;
 }

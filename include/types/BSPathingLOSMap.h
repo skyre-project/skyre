@@ -22,7 +22,7 @@ struct BSPathingLOSMap {
     void* unk18;                             // 18
     unsigned char _pad_20[0x8];
     void* unk28;                             // 28
-    char* unk30;                             // 30
+    char* triangleSeenStates;                // 30  // src: GUESS (confidence: medium) (byte per triangle, zero or less means not yet seen)
     void* unk38;                             // 38
     unsigned char _pad_40[0x8];
     int32_t unk48;                           // 48

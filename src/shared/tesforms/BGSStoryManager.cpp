@@ -116,7 +116,7 @@ BGSStoryManager* BGSStoryManager::DeletingDtor(char flags /* src: GUESS (medium)
     void** obj48 = (void**)this->visitor;  // src: GUESS (medium)
     if (obj48)
         ((PolymorphicObject*)obj48)->DeletingDtor(1);
-    TESFormEntryArray_Clear(&this->unk20[0]);
+    TESFormEntryArray_Clear(&this->eventNodeMap[0]);
     BGSStoryEventManager_pInstance = nullptr;
     // flags bit 0: free this with the 0x60 size (scalar deleting destructor)
     if (flags & 1)

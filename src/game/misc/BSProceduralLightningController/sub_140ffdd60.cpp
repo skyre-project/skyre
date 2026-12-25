@@ -73,11 +73,11 @@ extern "C" void sub_140ffdd60(BSProceduralLightningController* self /* src: GUES
             task->runOnStartup = 1;
             task->taskLock.lock = 0;
             *(void**)task = BSProceduralLightningTasklet_vftable;
-            BSProceduralLightningController_Init((BSProceduralLightningController*)&task->unk28);
-            task->unk80 = 0;
-            *(int*)&task->unk88 = *(int*)&self->unkA0[22];
+            BSProceduralLightningController_Init((BSProceduralLightningController*)&task->boltInstance);
+            task->boltShape = 0;
+            *(int*)&task->generationParams = *(int*)&self->unkA0[22];
             ((Struct_140ffdd60_task*)task)->unk8C = ((Struct_140ffdd60_self*)self)->unk154;
-            task->unk90 = ctlr->unkA0[23];
+            task->processParams = ctlr->unkA0[23];
             task->unk98 = ctlr->unkA0[24];
             task->unkA0 = ctlr->unkA0[25];
             *(int*)&task->unkA8 = *(int*)&self->unkA0[26];

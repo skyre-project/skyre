@@ -132,8 +132,8 @@ struct BSParticleSystemManager : public NiNode {
 
     // flat union member was: const BSParticleSystemManager_vtbl* vtbl;     // classhdr: vtable access
 
-    clib::BSTArray<void> unk128;              // 128  BSTArray<void>
-    Struct_140fef310* unk140;                 // 140  (retail code: Struct_140fef310)
+    clib::BSTArray<void> addQueue;            // 128  BSTArray<void>  // src: GUESS (confidence: high) (QueueMPS appends requests; FlushAddQueue attaches the systems and removes them)
+    Struct_140fef310* taskGroup;              // 140  (retail code: Struct_140fef310)  // src: GUESS (confidence: medium) (holder passed to CreateTaskGroup and DestroyTaskGroup of the tasklet manager)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void* CreateClone(NiCloningProcess* ctx /* src: GUESS (low) */); // sub_140fef310
@@ -188,5 +188,5 @@ static_assert(offsetof(BSParticleSystemManager, flags02) == 0x109, "BSParticleSy
 static_assert(offsetof(BSParticleSystemManager, unk10A) == 0x10A, "BSParticleSystemManager layout");
 static_assert(offsetof(BSParticleSystemManager, pad10C) == 0x10C, "BSParticleSystemManager layout");
 static_assert(offsetof(BSParticleSystemManager, children) == 0x110, "BSParticleSystemManager layout");
-static_assert(offsetof(BSParticleSystemManager, unk128) == 0x128, "BSParticleSystemManager layout");
-static_assert(offsetof(BSParticleSystemManager, unk140) == 0x140, "BSParticleSystemManager layout");
+static_assert(offsetof(BSParticleSystemManager, addQueue) == 0x128, "BSParticleSystemManager layout");
+static_assert(offsetof(BSParticleSystemManager, taskGroup) == 0x140, "BSParticleSystemManager layout");

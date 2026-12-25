@@ -93,10 +93,10 @@ struct BSAnimInteractionMarker : public NiExtraData {
 
     // flat union member was: const BSAnimInteractionMarker_vtbl* vtbl;     // classhdr: vtable access
 
-    float unk18;                              // 18
-    float unk1C;                              // 1C
-    float unk20;                              // 20
-    uint16_t unk24;                           // 24  std::uint16_t
+    float markerOffsetX;                      // 18  // src: GUESS (confidence: medium) (first component of the point that is loaded and saved as one 3D vector)
+    float markerOffsetY;                      // 1C  // src: GUESS (confidence: medium) (second component of the point that is loaded and saved as one 3D vector)
+    float markerOffsetZ;                      // 20  // src: GUESS (confidence: medium) (third component of the point that is loaded and saved as one 3D vector)
+    uint16_t markerAngle;                     // 24  std::uint16_t  // src: GUESS (confidence: medium) (16-bit angle in thousandths of a radian, wrapped into 0 to two pi on load)
     unsigned char _pad_26[0x2];
 
     // ---- class methods (classhdr.py) ----
@@ -112,7 +112,7 @@ static_assert(sizeof(BSAnimInteractionMarker) == 0x28, "BSAnimInteractionMarker 
 static_assert(offsetof(BSAnimInteractionMarker, _refCount) == 0x08, "BSAnimInteractionMarker layout");
 static_assert(offsetof(BSAnimInteractionMarker, unk0C) == 0x0C, "BSAnimInteractionMarker layout");
 static_assert(offsetof(BSAnimInteractionMarker, name) == 0x10, "BSAnimInteractionMarker layout");
-static_assert(offsetof(BSAnimInteractionMarker, unk18) == 0x18, "BSAnimInteractionMarker layout");
-static_assert(offsetof(BSAnimInteractionMarker, unk1C) == 0x1C, "BSAnimInteractionMarker layout");
-static_assert(offsetof(BSAnimInteractionMarker, unk20) == 0x20, "BSAnimInteractionMarker layout");
-static_assert(offsetof(BSAnimInteractionMarker, unk24) == 0x24, "BSAnimInteractionMarker layout");
+static_assert(offsetof(BSAnimInteractionMarker, markerOffsetX) == 0x18, "BSAnimInteractionMarker layout");
+static_assert(offsetof(BSAnimInteractionMarker, markerOffsetY) == 0x1C, "BSAnimInteractionMarker layout");
+static_assert(offsetof(BSAnimInteractionMarker, markerOffsetZ) == 0x20, "BSAnimInteractionMarker layout");
+static_assert(offsetof(BSAnimInteractionMarker, markerAngle) == 0x24, "BSAnimInteractionMarker layout");

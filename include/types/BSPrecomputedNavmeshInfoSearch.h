@@ -59,8 +59,8 @@ static_assert(offsetof(BSPrecomputedNavmeshInfoSearch, connectedNodesData) == 0x
 static_assert(offsetof(BSPrecomputedNavmeshInfoSearch, connectedNodesSize) == 0x140, "BSPrecomputedNavmeshInfoSearch layout");
 static_assert(offsetof(BSPrecomputedNavmeshInfoSearch, isRunningInTasklet) == 0x148, "BSPrecomputedNavmeshInfoSearch layout");
 static_assert(offsetof(BSPrecomputedNavmeshInfoSearch, connectedNodesCount) == 0x150, "BSPrecomputedNavmeshInfoSearch layout");
-static_assert(offsetof(BSPrecomputedNavmeshInfoSearch, unk1E8) == 0x1E8, "BSPrecomputedNavmeshInfoSearch layout");
-static_assert(offsetof(BSPrecomputedNavmeshInfoSearch, unk1F0) == 0x1F0, "BSPrecomputedNavmeshInfoSearch layout");
+static_assert(offsetof(BSPrecomputedNavmeshInfoSearch, connectionCount) == 0x1E8, "BSPrecomputedNavmeshInfoSearch layout");
+static_assert(offsetof(BSPrecomputedNavmeshInfoSearch, isOnTaskletThread) == 0x1F0, "BSPrecomputedNavmeshInfoSearch layout");
 static_assert(offsetof(BSPrecomputedNavmeshInfoSearch, unk1F8) == 0x1F8, "BSPrecomputedNavmeshInfoSearch layout");
 static_assert(offsetof(BSPrecomputedNavmeshInfoSearch, unk1FC) == 0x1FC, "BSPrecomputedNavmeshInfoSearch layout");
 static_assert(offsetof(BSPrecomputedNavmeshInfoSearch, unk200) == 0x200, "BSPrecomputedNavmeshInfoSearch layout");

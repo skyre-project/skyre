@@ -46,7 +46,7 @@ struct MovementPathManagerAgentLoadedAreaMonitor : public MovementPathManagerAge
 
     // flat union member was: const MovementPathManagerAgentLoadedAreaMonitor_vtbl* vtbl; // classhdr: vtable access
 
-    int32_t unk20;                            // 20  std::int32_t
+    int32_t movementStateID;                  // 20  std::int32_t  // src: GUESS (confidence: medium) (Activate stores the movement state's numeric ID here)
     unsigned char _pad_24[0x4];
     void* unk28;                              // 28
 
@@ -68,5 +68,5 @@ static_assert(sizeof(MovementPathManagerAgentLoadedAreaMonitor) == 0x30, "Moveme
 static_assert(offsetof(MovementPathManagerAgentLoadedAreaMonitor, _refCount) == 0x08, "MovementPathManagerAgentLoadedAreaMonitor layout");
 static_assert(offsetof(MovementPathManagerAgentLoadedAreaMonitor, movementState) == 0x10, "MovementPathManagerAgentLoadedAreaMonitor layout");
 static_assert(offsetof(MovementPathManagerAgentLoadedAreaMonitor, __vftable_IMovementPathManagerAgent_) == 0x18, "MovementPathManagerAgentLoadedAreaMonitor layout");
-static_assert(offsetof(MovementPathManagerAgentLoadedAreaMonitor, unk20) == 0x20, "MovementPathManagerAgentLoadedAreaMonitor layout");
+static_assert(offsetof(MovementPathManagerAgentLoadedAreaMonitor, movementStateID) == 0x20, "MovementPathManagerAgentLoadedAreaMonitor layout");
 static_assert(offsetof(MovementPathManagerAgentLoadedAreaMonitor, unk28) == 0x28, "MovementPathManagerAgentLoadedAreaMonitor layout");

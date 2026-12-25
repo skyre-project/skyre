@@ -18,8 +18,8 @@ __forceinline void release_member(char* holder_slot /* src: GUESS (medium) */) {
 }
 
 extern "C" void sub_1409ed350(_A0x025735f6__PerkFragmentArguments* self /* src: GUESS (medium) */) {
-    release_member((char*)&self->unk10);
-    release_member((char*)&self->unk08);
+    release_member((char*)&self->perkOwner);
+    release_member((char*)&self->targetRef);
     // Base-class cleanup runs after the member releases.
     BSScript_IFunctionArguments_dtor(self);
 }

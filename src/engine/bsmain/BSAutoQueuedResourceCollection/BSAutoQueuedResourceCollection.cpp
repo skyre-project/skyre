@@ -18,10 +18,10 @@ extern "C" char DAT_1418bf818[];
 void BSAutoQueuedResourceCollection::Destruct_TESModelAndAnimationHandles() {
     SKD_FN(140151fc0);
     *(void**)this = BSAutoQueuedResourceCollection_AnimationSystemUtils_TESModelAndAnimationHandles_vftable;
-    char* resource = (char*)this->unk08;  // src: GUESS (medium)
+    char* resource = (char*)this->queuedHandles;  // src: GUESS (medium)
     if (resource) {
         QueuedFile_QueueMe(resource);
-        resource = (char*)this->unk08;
+        resource = (char*)this->queuedHandles;
         if (resource) {
             // refcount drop; last reference deletes the object via its vtable
             if (_InterlockedExchangeAdd((volatile long*)(resource + 0x8), -1) == 1)
@@ -53,10 +53,10 @@ BSAutoQueuedResourceCollection* BSAutoQueuedResourceCollection::DeletingDtor_TES
 void BSAutoQueuedResourceCollection::Destruct_14019a840() {
     SKD_FN(14019a840);
     (*(void**)this) = BSAutoQueuedResourceCollection_BShkbHkxDB_QueuedHandles_vftable;
-    char* resource = (char*)this->unk08;  // src: GUESS (medium)
+    char* resource = (char*)this->queuedHandles;  // src: GUESS (medium)
     if (resource) {
         QueuedFile_QueueMe(resource);
-        char* refObj = (char*)this->unk08;  // src: GUESS (medium)
+        char* refObj = (char*)this->queuedHandles;  // src: GUESS (medium)
         if (refObj) {
             // Intrusive refcount at +8; last reference runs the object's virtual dtor.
             if (_InterlockedExchangeAdd((volatile long*)(refObj + 0x8), -1) == 1)
@@ -71,10 +71,10 @@ BSAutoQueuedResourceCollection* BSAutoQueuedResourceCollection::DeletingDtor_140
     SKD_FN(14019bab0);
     *(char**)this = BSAutoQueuedResourceCollection_BShkbHkxDB_QueuedHandles_vftable;
     // Held object sits at +8; the header does not name this field yet.
-    char* held /* src: GUESS (medium) */ = (char*)this->unk08;
+    char* held /* src: GUESS (medium) */ = (char*)this->queuedHandles;
     if (held) {
         QueuedFile_QueueMe(held);
-        char* refHolder /* src: GUESS (low) */ = (char*)this->unk08;
+        char* refHolder /* src: GUESS (low) */ = (char*)this->queuedHandles;
         if (refHolder) {
             // Last reference releases the held object.
             if (_InterlockedExchangeAdd((volatile long*)(refHolder + 8), -1) == 1)
@@ -110,10 +110,10 @@ void BSAutoQueuedResourceCollection::Destruct_TESQueuedHandles() {
 BSAutoQueuedResourceCollection* BSAutoQueuedResourceCollection::DeletingDtor_TESQueuedHandles(char flags /* src: GUESS (high) */) {
     SKD_FN(1401b4420);
     (*(void**)this) = BSAutoQueuedResourceCollection_TESModelDB_TESQueuedHandles_vftable;
-    char* sharedRef = (char*)this->unk08;  // src: GUESS (medium)
+    char* sharedRef = (char*)this->queuedHandles;  // src: GUESS (medium)
     if (sharedRef) {
         QueuedFile_QueueMe(sharedRef);
-        char* ref = (char*)this->unk08;  // src: GUESS (medium)
+        char* ref = (char*)this->queuedHandles;  // src: GUESS (medium)
         if (ref) {
             // Drop one reference; the last owner destroys the object.
             if (_InterlockedExchangeAdd((volatile long*)(ref + 0x8), -1) == 1)
@@ -130,10 +130,10 @@ void BSAutoQueuedResourceCollection::Destruct_1401ec190() {
     SKD_FN(1401ec190);
     try {
         (*(void**)this) = BSAutoQueuedResourceCollection_BSTextureDB_QueuedHandles_vftable;
-        char* held = (char*)this->unk08;  // src: GUESS (medium) member at +0x8, released below
+        char* held = (char*)this->queuedHandles;  // src: GUESS (medium) member at +0x8, released below
         if (held) {
             QueuedFile_QueueMe(held);
-            char* refCounted = (char*)this->unk08;  // src: GUESS (medium) re-read of the same member
+            char* refCounted = (char*)this->queuedHandles;  // src: GUESS (medium) re-read of the same member
             if (refCounted) {
                 // Refcount is at +0x8 of the held object; last reference runs the virtual delete (slot 0).
                 if (_InterlockedExchangeAdd((volatile long*)(refCounted + 0x8), -1) == 1) {
@@ -151,10 +151,10 @@ void BSAutoQueuedResourceCollection::Destruct_1401ec190() {
 BSAutoQueuedResourceCollection* BSAutoQueuedResourceCollection::DeletingDtor_1401ec2d0(char flags) {
     SKD_FN(1401ec2d0);
     (*(void**)this) = BSAutoQueuedResourceCollection_BSTextureDB_QueuedHandles_vftable;
-    char* handles = (char*)this->unk08;  // src: GUESS (medium) (queued handles object held at +8)
+    char* handles = (char*)this->queuedHandles;  // src: GUESS (medium) (queued handles object held at +8)
     if (handles) {
         QueuedFile_QueueMe(handles);
-        handles = (char*)this->unk08;
+        handles = (char*)this->queuedHandles;
         if (handles) {
             // drop one reference; the last release frees the object through its vtbl
             if (_InterlockedExchangeAdd((volatile long*)(handles + 8), -1) == 1)

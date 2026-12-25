@@ -51,8 +51,8 @@ struct BGSPackageDataTopic : public BGSNamedPackageData {
 
     // flat union member was: const BGSPackageDataTopic_vtbl* vtbl;         // classhdr: vtable access
 
-    clib::BSFixedString unk08;                // 08  BSFixedString
-    uint8_t unk10[16];                        // 10  std::uint8_t [0x10]
+    clib::BSFixedString dataName;             // 08  BSFixedString  // src: GUESS (confidence: high) (fixed string read from the package file in LoadPackage and released on destruction)
+    uint8_t topicOrSubtype[16];               // 10  std::uint8_t [0x10]  // src: GUESS (confidence: high) (built, loaded, compared and destroyed by the BGSTopicSubtypeUnion functions)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BGSPackageDataTopic* Copy(BGSPackageDataTopic* apSource /* name src: FO4_PDB */);    // sub_140454400
@@ -65,5 +65,5 @@ struct BGSPackageDataTopic : public BGSNamedPackageData {
 };
 
 static_assert(sizeof(BGSPackageDataTopic) == 0x20, "BGSPackageDataTopic layout");
-static_assert(offsetof(BGSPackageDataTopic, unk08) == 0x08, "BGSPackageDataTopic layout");
-static_assert(offsetof(BGSPackageDataTopic, unk10) == 0x10, "BGSPackageDataTopic layout");
+static_assert(offsetof(BGSPackageDataTopic, dataName) == 0x08, "BGSPackageDataTopic layout");
+static_assert(offsetof(BGSPackageDataTopic, topicOrSubtype) == 0x10, "BGSPackageDataTopic layout");

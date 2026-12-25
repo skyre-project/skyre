@@ -101,7 +101,7 @@ extern "C" void sub_140508550(int64_t ioManager /* src: GUESS (medium) */, Struc
     BSResourceCacheSlot* entry = (BSResourceCacheSlot*)taskEntry->unk10;  // src: GUESS (medium)
     unsigned int spinCount = 0;  // src: GUESS (low)
     taskEntry->unk10 = 0;
-    int64_t handle = (int64_t)entry->unk20;  // src: GUESS (low)
+    int64_t handle = (int64_t)entry->name;  // src: GUESS (low)
     int releaseState = 1;  // src: GUESS (low)
 
     {
@@ -156,7 +156,7 @@ extern "C" void sub_140508550(int64_t ioManager /* src: GUESS (medium) */, Struc
 
     u64 poolBase = static_cast<uintptr_t>(mgr) + 0x168;  // src: GUESS (medium)
     if (reinterpret_cast<uintptr_t>(entry) >= poolBase && reinterpret_cast<uintptr_t>(entry) < poolBase + 0x5000) {
-        BSFixedString_Release(&entry->unk20);
+        BSFixedString_Release(&entry->name);
         ReleasePooledNodeRef((NiRefObject*)entry->node);
         ReleasePooledNodeRef((NiRefObject*)entry->payload);
         uint32_t slotIdx = _InterlockedExchangeAdd(reinterpret_cast<volatile long*>(poolBase + 0x6000), 1);  // src: GUESS (medium)

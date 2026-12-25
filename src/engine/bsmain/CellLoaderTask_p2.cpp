@@ -22,7 +22,7 @@ void CellLoaderTask::Cancel(uint32_t previousState, void* unk) {
     SKD_FN(1402a1580);
     TESObjectCELL* cell = this->cell;
     // flag byte at 0x3C is read as a single byte, so it stays a raw access
-    if (this->unk3C) {
+    if (this->isQueuedByCell) {
         ExteriorCellLoader_RemoveCell(this->loader, cell->formID);
     } else {
         sub_1402a25e0(this->loader, *(unsigned short*)&this->x, *(unsigned short*)&this->y);

@@ -8,7 +8,7 @@ struct Opaque_14159d800_dst;
 extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstSize, const void* src, unsigned long long count);  // 14010c240: memcpy_s
 
 extern "C" unsigned int sub_14159d800(_A0x14f04957__in32FileType* self /* src: GUESS (medium) */, Opaque_14159d800_dst* dst /* src: GUESS (medium) */, unsigned int maxCount /* src: GUESS (medium) */) {
-    s64 cursor = self->unkBE0;  // src: GUESS (medium) read cursor at +0xBE0 [retyped cursor -> s64: GUESS (confidence: low), read off the code]
+    s64 cursor = self->bufferPos;  // src: GUESS (medium) read cursor at +0xBE0 [retyped cursor -> s64: GUESS (confidence: low), read off the code]
     unsigned int copied = 0;  // src: GUESS (high) returned byte count
     unsigned int remaining = self->fileSize - (unsigned int)cursor;  // src: GUESS (medium) bytes left before limit at +0x174
     if (cursor >= (long long)self->fileSize)
@@ -18,9 +18,9 @@ extern "C" unsigned int sub_14159d800(_A0x14f04957__in32FileType* self /* src: G
         if (maxCount < remaining)
             toCopy = maxCount;
         copied = toCopy;
-        crt_memcpy_s_0c240(dst, remaining, (const char*)((long long)self->unkBD0 + cursor), toCopy);
-        *(unsigned int*)&self->unkBE0 += copied;
-        self->trueFilePos = self->unkBE0;  // mirror cursor to +0x170
+        crt_memcpy_s_0c240(dst, remaining, (const char*)((long long)self->memoryBuffer + cursor), toCopy);
+        *(unsigned int*)&self->bufferPos += copied;
+        self->trueFilePos = self->bufferPos;  // mirror cursor to +0x170
     }
     return copied;  // src: GUESS (low)
 }

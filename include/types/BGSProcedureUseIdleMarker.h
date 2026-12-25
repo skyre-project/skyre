@@ -76,6 +76,6 @@ struct BGSProcedureUseIdleMarker : public BGSProcedureTyped {
 
 static_assert(sizeof(BGSProcedureUseIdleMarker) == 0x38, "BGSProcedureUseIdleMarker layout");
 static_assert(offsetof(BGSProcedureUseIdleMarker, parameters) == 0x08, "BGSProcedureUseIdleMarker layout");
-static_assert(offsetof(BGSProcedureUseIdleMarker, unk20) == 0x20, "BGSProcedureUseIdleMarker layout");
+static_assert(offsetof(BGSProcedureUseIdleMarker, parametersArePointers) == 0x20, "BGSProcedureUseIdleMarker layout");
 static_assert(offsetof(BGSProcedureUseIdleMarker, flags) == 0x28, "BGSProcedureUseIdleMarker layout");
 static_assert(offsetof(BGSProcedureUseIdleMarker, flagOverrides) == 0x30, "BGSProcedureUseIdleMarker layout");

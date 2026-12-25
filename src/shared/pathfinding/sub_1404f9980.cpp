@@ -207,7 +207,7 @@ extern "C" uint8_t sub_1404f9980(void* a1, PathingQueryObject** a2, Struct_14050
 
             if (NavMeshSearchClosePoint_BuildNodePath(big.buf, a2, &info1, &arr1.arr, &arr2.arr)) {
                 PathingQueryObject* p2 = *a2;
-                if (!p2->unk139) {
+                if (!p2->useGoalPoint) {
                     Elem32* elem = (Elem32*)(arr1.arr.alloc.data)[arr1.arr.size - 1].unk00;
                     Struct_1404f9980_mesh* mesh = elem->mesh;
                     uint32_t triIdx = elem->tri;

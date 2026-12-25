@@ -255,7 +255,7 @@ int BSMultiBoundAABB::CheckBound_140fcecc0(BSMultiBound* aTargetBound /* name sr
     switch (kind) {
     case 2: {
         BSMultiBoundOBB* shape = (BSMultiBoundOBB*)(*(char**)&aTargetBound->data);  // src: GUESS (medium) (shape data pointer)
-        if (!*(unsigned char*)&shape->unk64) {
+        if (!*(unsigned char*)&shape->isAxisAligned) {
             if (this->BSMultiBoundAABB::GetWithinPoint(&shape->center)) {
                 memset(boxPoints, 0, 0x60);
                 shape->GetVertices(boxPoints);

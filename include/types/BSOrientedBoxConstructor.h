@@ -38,7 +38,7 @@ struct BSOrientedBoxConstructor : public BSShapeConstructor {
     float rightVertexX;                       // 14  // src: FO4_PDB +0x14 (old: unk14)
     float rightVertexY;                       // 18  // src: FO4_PDB +0x18 (old: unk18)
     float rightVertexZ;                       // 1C  // src: FO4_PDB +0x1C (old: unk1C)
-    float unk20;                              // 20
+    float halfWidth;                          // 20  // src: GUESS (confidence: medium) (scales the side normal that is added and subtracted at each vertex)
     float depth;                              // 24  // src: FO4_PDB +0x24 (old: unk24)
 
     // ---- class methods (classhdr.py) ----
@@ -54,5 +54,5 @@ static_assert(offsetof(BSOrientedBoxConstructor, leftVertexZ) == 0x10, "BSOrient
 static_assert(offsetof(BSOrientedBoxConstructor, rightVertexX) == 0x14, "BSOrientedBoxConstructor layout");
 static_assert(offsetof(BSOrientedBoxConstructor, rightVertexY) == 0x18, "BSOrientedBoxConstructor layout");
 static_assert(offsetof(BSOrientedBoxConstructor, rightVertexZ) == 0x1C, "BSOrientedBoxConstructor layout");
-static_assert(offsetof(BSOrientedBoxConstructor, unk20) == 0x20, "BSOrientedBoxConstructor layout");
+static_assert(offsetof(BSOrientedBoxConstructor, halfWidth) == 0x20, "BSOrientedBoxConstructor layout");
 static_assert(offsetof(BSOrientedBoxConstructor, depth) == 0x24, "BSOrientedBoxConstructor layout");

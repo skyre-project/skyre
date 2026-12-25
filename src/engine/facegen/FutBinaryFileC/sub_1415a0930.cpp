@@ -20,7 +20,7 @@ extern "C" char sub_1415a0930(FutBinaryFileC* self, long offset /* src: GUESS (h
         return 0;
     if (fseek(file, offset, 0)) {
         unsigned long long scratch[5];  // src: GUESS (medium)
-        Opaque_1415a0930_bufRef* bufRef = (Opaque_1415a0930_bufRef*)std_string_ctor_0cbc0(scratch, &self->unk08);  // src: GUESS (low)
+        Opaque_1415a0930_bufRef* bufRef = (Opaque_1415a0930_bufRef*)std_string_ctor_0cbc0(scratch, &self->fileName);  // src: GUESS (low)
         Opaque_1415a0930_a3* a3;  // src: GUESS (low)
         Opaque_1415a0930_a4* a4;  // src: GUESS (low)
         futSetLastError(7, bufRef, a3, a4);

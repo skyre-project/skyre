@@ -126,9 +126,9 @@ bool* BSLimbIKModifierUtility::ConstructPickCacheImpl(bool* outSuccess /* src: G
         BSLimbIKModifierCastInfo_ctor((void**)allocated);
         *(void**)handle = BSLimbIKModifierUtilityCastInfo_vftable;
         handle->group = 0;
-        *(void**)&handle->unk10 = 0;
-        handle->unk18 = 0;
-        handle->unk20 = 0;
+        *(void**)&handle->physicsWorld = 0;
+        handle->aabbCache = 0;
+        handle->aabbCacheSize = 0;
     } else {
         handle = 0;
     }
@@ -146,7 +146,7 @@ bool* BSLimbIKModifierUtility::ConstructPickCacheImpl(bool* outSuccess /* src: G
                     handle->group = ((Struct_1405527d0_handleSlot*)(actor->GetCollisionFilter((unsigned*)&handleSlot)))->unk02;
                     if (cell) {
                         bhkSerializable* worldObj = cell->GetbhkWorld();  // src: GUESS (medium)
-                        *(char**)&handle->unk10 = (char*)worldObj;
+                        *(char**)&handle->physicsWorld = (char*)worldObj;
                         if (worldObj) {
                             ahkpWorld* havokWorld = worldObj->GetWorld2();  // src: GUESS (medium)
                             ahkpWorld* havokWorldBytes = havokWorld;  // src: GUESS (low)
@@ -155,10 +155,10 @@ bool* BSLimbIKModifierUtility::ConstructPickCacheImpl(bool* outSuccess /* src: G
                                 if (userData)
                                     bhkWorld_LockForRead((char*)userData);
                             }
-                            bhkSerializable* serializableRaw = (bhkSerializable*)handle->unk10;  // src: GUESS (medium)
+                            bhkSerializable* serializableRaw = (bhkSerializable*)handle->physicsWorld;  // src: GUESS (medium)
                             hkpBroadPhase* broadPhase = *(hkpBroadPhase**)&((Struct_1405527d0_GetWorld1*)(serializableRaw->GetWorld1()))->unk88;  // src: GUESS (medium)
                             int aabbCacheSize = broadPhase->getAabbCacheSize();  // src: GUESS (medium)
-                            handle->unk20 = aabbCacheSize;
+                            handle->aabbCacheSize = aabbCacheSize;
                             if (aabbCacheSize) {
                                 hkMemoryRouter* tlsBlock = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (low)
                                 unsigned alignedSize = ((unsigned)aabbCacheSize + 0x7Fu) & 0xFFFFFF80u;  // src: GUESS (low)
@@ -168,7 +168,7 @@ bool* BSLimbIKModifierUtility::ConstructPickCacheImpl(bool* outSuccess /* src: G
                                     cacheBuffer = (char*)hkLifoAllocator_allocateFromNewSlab((Lifo*)tlsBlock, alignedSize);
                                 else
                                     *(unsigned long long*)&tlsBlock->stack.cur = bumpEnd;
-                                handle->unk18 = cacheBuffer;
+                                handle->aabbCache = cacheBuffer;
                                 if (cacheBuffer) {
                                     __m128 scaledMin = _mm_loadu_ps((float*)inMin);  // src: GUESS (low)
                                     __m128 scaledMax = _mm_loadu_ps((float*)inMax);  // src: GUESS (low)
@@ -180,7 +180,7 @@ bool* BSLimbIKModifierUtility::ConstructPickCacheImpl(bool* outSuccess /* src: G
                                     // (cover3, 2026-11-22: was dropped -> the cache was written through a garbage r8 = stack ->
                                     // the dragon's BSLimbIKModifier crashed into the stack)
                                     broadPhase->calcAabbCache_1C(aabb, cacheBuffer);
-                                    result = handle->unk18 != nullptr;
+                                    result = handle->aabbCache != nullptr;
                                 }
                             }
                             if (havokWorldBytes) {

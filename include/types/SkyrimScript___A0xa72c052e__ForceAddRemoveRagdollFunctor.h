@@ -16,9 +16,9 @@ struct SkyrimScript___A0xa72c052e__ForceAddRemoveRagdollFunctor {
 
     uint32_t _refCount;                       // 08  mutable volatile std::uint32_t
     uint32_t stackID;                         // 0C  VMStackID
-    uint8_t unk10[8];                         // 10  std::uint8_t [0x8]
+    uint8_t objectRefHandle[8];               // 10  std::uint8_t [0x8]  // src: GUESS (confidence: high) (resolved to the reference whose ragdoll is handled; loaded as an object reference handle)
     void* vm;                                 // 18  // src: EXE +0x18 (old: unk18)
-    uint8_t unk20;                            // 20  std::uint8_t
+    uint8_t isAddingRagdoll;                  // 20  std::uint8_t  // src: GUESS (confidence: high) (true adds the ragdoll to the world, false takes the remove path)
     unsigned char _pad_21[0x7];
 
     // ---- class methods (classhdr.py) ----
@@ -31,6 +31,6 @@ struct SkyrimScript___A0xa72c052e__ForceAddRemoveRagdollFunctor {
 static_assert(sizeof(SkyrimScript___A0xa72c052e__ForceAddRemoveRagdollFunctor) == 0x28, "SkyrimScript___A0xa72c052e__ForceAddRemoveRagdollFunctor layout");
 static_assert(offsetof(SkyrimScript___A0xa72c052e__ForceAddRemoveRagdollFunctor, _refCount) == 0x08, "SkyrimScript___A0xa72c052e__ForceAddRemoveRagdollFunctor layout");
 static_assert(offsetof(SkyrimScript___A0xa72c052e__ForceAddRemoveRagdollFunctor, stackID) == 0x0C, "SkyrimScript___A0xa72c052e__ForceAddRemoveRagdollFunctor layout");
-static_assert(offsetof(SkyrimScript___A0xa72c052e__ForceAddRemoveRagdollFunctor, unk10) == 0x10, "SkyrimScript___A0xa72c052e__ForceAddRemoveRagdollFunctor layout");
+static_assert(offsetof(SkyrimScript___A0xa72c052e__ForceAddRemoveRagdollFunctor, objectRefHandle) == 0x10, "SkyrimScript___A0xa72c052e__ForceAddRemoveRagdollFunctor layout");
 static_assert(offsetof(SkyrimScript___A0xa72c052e__ForceAddRemoveRagdollFunctor, vm) == 0x18, "SkyrimScript___A0xa72c052e__ForceAddRemoveRagdollFunctor layout");
-static_assert(offsetof(SkyrimScript___A0xa72c052e__ForceAddRemoveRagdollFunctor, unk20) == 0x20, "SkyrimScript___A0xa72c052e__ForceAddRemoveRagdollFunctor layout");
+static_assert(offsetof(SkyrimScript___A0xa72c052e__ForceAddRemoveRagdollFunctor, isAddingRagdoll) == 0x20, "SkyrimScript___A0xa72c052e__ForceAddRemoveRagdollFunctor layout");

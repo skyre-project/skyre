@@ -294,9 +294,9 @@ static __forceinline void Unload(TESObjectCELL* cell) {
     if (HasLand(cell))
         cell->GetLand()->UnLoadVertices();
     cell->ClearReference3D();
-    FreeArray(&cell->unk0D8);
+    FreeArray(&cell->autoWaterObjects);
     ReleaseWater(cell);
-    FreeArray(&cell->unk108);
+    FreeArray(&cell->waterfallObjects);
     cell->UnLoadAllTempData();
     while (cell->GetLowestProcessMiddleLow())
         TESObjectCELL_SetLowestProcessToMiddleLow(cell, false);

@@ -69,9 +69,9 @@ BSLODMultiIndexTriShape* BSLODMultiIndexTriShape::CreateClone(void* cloning) {
     this->CopyMembers(clone, (NiCloningProcess*)cloning);
     // six dwords past the header's last field (0x1D8+), offsets not yet named in the layout
     for (int k = 0; k < 2; ++k) {  // src: GUESS (low) (loop counter over the two-entry pairs)
-        *(unsigned*)((char*)&clone->unk1D8 + 4 * k) = *(unsigned*)((char*)&this->unk1D8 + 4 * k);
-        *(unsigned*)((char*)&clone->unk1E0 + 4 * k) = *(unsigned*)((char*)&this->unk1E0 + 4 * k);
-        *(unsigned*)((char*)&clone->unk1E8 + 4 * k) = *(unsigned*)((char*)&this->unk1E8 + 4 * k);
+        *(unsigned*)((char*)&clone->lod0PrimitiveCount + 4 * k) = *(unsigned*)((char*)&this->lod0PrimitiveCount + 4 * k);
+        *(unsigned*)((char*)&clone->lod1PrimitiveCount + 4 * k) = *(unsigned*)((char*)&this->lod1PrimitiveCount + 4 * k);
+        *(unsigned*)((char*)&clone->lod2PrimitiveCount + 4 * k) = *(unsigned*)((char*)&this->lod2PrimitiveCount + 4 * k);
     }
     clone->lodMode = this->lodMode;
     return clone;
@@ -90,11 +90,11 @@ BSLODMultiIndexTriShape* BSLODMultiIndexTriShape::Construct_14158a600(unsigned* 
     unsigned old = *slot;  // src: GUESS (medium)
     *slot = 0x26;
     this->lodMode = 3;
-    this->unk1D8 = initA[0x58];
+    this->lod0PrimitiveCount = initA[0x58];
     this->unk1DC = initB[0];
-    this->unk1E0 = initA[0x59];
+    this->lod1PrimitiveCount = initA[0x59];
     this->unk1E4 = initB[1];
-    this->unk1E8 = initA[0x5A];
+    this->lod2PrimitiveCount = initA[0x5A];
     this->unk1EC = initB[2];
     this->type = 6;
     *slot = old;
@@ -146,7 +146,7 @@ BSLODMultiIndexTriShape* BSLODMultiIndexTriShape::DeletingDtor(unsigned char fla
 unsigned BSLODMultiIndexTriShape::GetNumPrimitivesAtLodMode(unsigned mode, unsigned indexSet) {
     SKD_FN(14158a970);
     const unsigned kSingleRange = 0x80;
-    const auto* ranges = (const uint32_t(*)[2]) & this->unk1D8;  // by level of detail, then index set
+    const auto* ranges = (const uint32_t(*)[2]) & this->lod0PrimitiveCount;  // by level of detail, then index set
     if (mode & kSingleRange)
         return ranges[mode & ~kSingleRange][indexSet];
 

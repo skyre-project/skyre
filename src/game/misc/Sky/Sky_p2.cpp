@@ -1200,7 +1200,7 @@ void Sky::SetDirectionalAmbientBlend(const float* weights /* src: GUESS (medium)
             dst = reinterpret_cast<Vec3*>(&this->ambientSpecularTint);
         } else {
             size_t idx = (i & 1) + 2 * (static_cast<size_t>(i) >> 1);
-            dst = reinterpret_cast<Vec3*>((unsigned char*)&this->unk200) + idx;
+            dst = reinterpret_cast<Vec3*>((unsigned char*)&this->directionalAmbientColors) + idx;
         }
 
         float w5 = weights[5];
@@ -1234,7 +1234,7 @@ void Sky::SetDirectionalAmbientBlend(const float* weights /* src: GUESS (medium)
         this->ambientSpecularFresnel = w;
     }
 
-    BSShaderManager_SetDirectionalAmbientColors(&this->unk200, &this->ambientSpecularTint, w);
+    BSShaderManager_SetDirectionalAmbientColors(&this->directionalAmbientColors, &this->ambientSpecularTint, w);
 }
 
 namespace {

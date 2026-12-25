@@ -453,7 +453,7 @@ void BGSProcedureFollowExecState::ProcessHigh(Struct_1404797c0* ctx, char forceF
         {
             bool notMoving = !Actor_IsWaitingOnPath(actor);
             char flag70 = 0;  // rsp+0x70
-            if (this->unk3E[0]) {
+            if (this->headtrackTarget[0]) {
                 AIProcess_SetActionHeadtrackTarget((char*)proc, (char*)tgt);
                 if (*typeP == 0x3e && tgt) {
                     if (Actor_IsInSittingSleepingState(actor, 0)) {
@@ -613,19 +613,19 @@ void BGSProcedureFollowExecState::ProcessHigh(Struct_1404797c0* ctx, char forceF
 
                 // retail +0xb86
                 if (!(!((Actor*)who)->IsMoving() && !(dist > outer * outer) && !follow) && (flag70 || needPath)) {
-                    if (this->unk3C[0]) {
+                    if (this->requiresLineOfSight[0]) {
                         float g = ((Struct_1404703c0_DAT_14209fe58*)Setting_fAIPursueDistanceLineOfSight)->unk08;
                         if (dist > g * g && ta && !actor->RequestLOS(ta, 3)) {
-                            float t = ((Struct_1404703c0_unk00*)ctx->params)->unk30 + *(float*)&this->unk30;
-                            *(float*)&this->unk30 = t;
+                            float t = ((Struct_1404703c0_unk00*)ctx->params)->unk30 + *(float*)&this->noLineOfSightTime;
+                            *(float*)&this->noLineOfSightTime = t;
                             if (t >= 30.0f) {
                                 BGSProcessContext_SetNodeFailed((char**)ctx);
-                                *(unsigned*)&this->unk30 = 0;
+                                *(unsigned*)&this->noLineOfSightTime = 0;
                                 refRelease(mover);
                                 goto rel_ta;
                             }
                         } else {
-                            *(unsigned*)&this->unk30 = 0;
+                            *(unsigned*)&this->noLineOfSightTime = 0;
                         }
                     }
                     if (follow) {

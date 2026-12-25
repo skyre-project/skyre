@@ -71,6 +71,6 @@ struct BGSProcedureEat : public BGSProcedureTyped {
 
 static_assert(sizeof(BGSProcedureEat) == 0x38, "BGSProcedureEat layout");
 static_assert(offsetof(BGSProcedureEat, parameters) == 0x08, "BGSProcedureEat layout");
-static_assert(offsetof(BGSProcedureEat, unk20) == 0x20, "BGSProcedureEat layout");
+static_assert(offsetof(BGSProcedureEat, parametersArePointers) == 0x20, "BGSProcedureEat layout");
 static_assert(offsetof(BGSProcedureEat, flags) == 0x28, "BGSProcedureEat layout");
 static_assert(offsetof(BGSProcedureEat, flagOverrides) == 0x30, "BGSProcedureEat layout");

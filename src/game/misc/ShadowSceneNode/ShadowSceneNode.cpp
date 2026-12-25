@@ -1030,7 +1030,7 @@ void ShadowSceneNode::SetPortalGraph(BSPortalGraph* ctx) {
             this->allowLightRemoveQueues = 0;
             ClearRefArray_141511980((char*)&this->lightQueueAdd);
             ClearRefArray_141511980((char*)&this->lightQueueRemove);
-            ClearRefArray_141511980((char*)&this->unk190);
+            ClearRefArray_141511980((char*)&this->lightQueueUpdate);
             ClearRefArray_141511980((char*)&this->objectList1);
             ClearRefArray_141511980((char*)&this->objectList2);
             ClearRefArray_141511980((char*)&this->litGeometry);
@@ -1105,7 +1105,7 @@ void ShadowSceneNode::UpdateShadowLights() {
         ((void (*)(char*, unsigned int*, int, int))(*(BSShadowDirectionalLight_vtbl**)(primary))->Accumulate)((char*)primary, &g_ShadowSceneNode_UpdateShadowCullingJobs_data, 0, 0);
         if (flag) {
             BSShadowLight_UpdateShadowSlots(primary);
-            *(bool*)&primary->unk558 = true;
+            *(bool*)&primary->hasFocusShadows = true;
             g_ShadowSceneNode_UpdateShadowCullingJobs_flag = true;
             g_ShadowSceneNode_UpdateShadowLights_ptr = nullptr;
         }
@@ -1120,7 +1120,7 @@ void ShadowSceneNode::UpdateShadowLights() {
             BSShadowLight* item = mgr->GetShadowLight(i);  // src: GUESS (medium)
             if (item) {
                 bool match = (g_ShadowSceneNode_UpdateShadowLights_ptr == (char*)item) && !g_ShadowSceneNode_UpdateShadowCullingJobs_flag;  // src: GUESS (medium)
-                *(bool*)&item->unk558 = match;
+                *(bool*)&item->hasFocusShadows = match;
                 g_ShadowSceneNode_UpdateShadowCullingJobs_flag = match;
             }
         }
@@ -1135,10 +1135,10 @@ void ShadowSceneNode::UpdateShadowLights() {
                 Struct_1415389b0_subObj* subObj = nullptr;  // src: GUESS (medium)
                 BSPortalGraphEntry* arg2 = nullptr;  // src: GUESS (medium)
                 if (activeCount < 4 && item->UpdateCamera((NiCamera*)cam) && (subObj = (Struct_1415389b0_subObj*)((void**)item->shadowMapDataList.data)[28]) != nullptr && (arg2 = (BSPortalGraphEntry*)subObj->unk30190) != nullptr && BSPortalGraphEntry_GetHasSharedVisibleRoom(*(void**)&((BSCullingProcess*)(*g_pBSCullingProcess))->portalGraphEntry, arg2)) {
-                    if (*(bool*)&item->unk558 || (!g_ShadowSceneNode_UpdateShadowCullingJobs_flag && item->GetIsFrustumOrDirectionalLight())) {
+                    if (*(bool*)&item->hasFocusShadows || (!g_ShadowSceneNode_UpdateShadowCullingJobs_flag && item->GetIsFrustumOrDirectionalLight())) {
                         item->UpdateShadowMapCameras(cam);
                         item->UpdateShadowSlots();
-                        *(bool*)&item->unk558 = true;
+                        *(bool*)&item->hasFocusShadows = true;
                         g_ShadowSceneNode_UpdateShadowCullingJobs_flag = true;
                         g_ShadowSceneNode_UpdateShadowLights_ptr = (char*)item;
                     }

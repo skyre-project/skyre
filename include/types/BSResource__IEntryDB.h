@@ -34,7 +34,7 @@ struct BSResource__IEntryDB {
     // flat union member was: const BSResource__IEntryDB_vtbl* vtbl;        // classhdr: vtable access
 
     unsigned char postFlushNotifyQueue[0xC0]; // 08  EntryBucketQueue<PostFlushNotify, 8>, up to its last word
-    uint32_t unkC8;                           // C8  src: SHAPE (gap member): last word of the queue, which of its rings is ready
+    uint32_t readyRingIndex;                  // C8  src: SHAPE (gap member): last word of the queue, which of its rings is ready  // src: GUESS (confidence: medium) (advanced modulo 8 to take the next ready queue)
     unsigned char _pad_CC[0x4];
 
     // ---- class methods (classhdr.py) ----
@@ -49,4 +49,4 @@ struct BSResource__IEntryDB {
 
 static_assert(sizeof(BSResource__IEntryDB) == 0xD0, "BSResource__IEntryDB layout");
 static_assert(offsetof(BSResource__IEntryDB, postFlushNotifyQueue) == 0x08, "BSResource__IEntryDB layout");
-static_assert(offsetof(BSResource__IEntryDB, unkC8) == 0xC8, "BSResource__IEntryDB layout");
+static_assert(offsetof(BSResource__IEntryDB, readyRingIndex) == 0xC8, "BSResource__IEntryDB layout");

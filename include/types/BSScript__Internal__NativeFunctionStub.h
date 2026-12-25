@@ -70,8 +70,8 @@ struct BSScript__Internal__NativeFunctionStub : public BSScript__IFunction {
     clib::BSFixedString objName;              // 18  BSFixedString  // src: FO4_PDB +0x18 (old: unk18)
     clib::BSFixedString stateName;            // 20  BSFixedString  // src: FO4_PDB +0x20 (old: unk20)
     unsigned char _pad_28[0x8];
-    void* unk30;                              // 30
-    uint16_t unk38;                           // 38  std::uint16_t
+    void* varDescriptors;                     // 30  // src: GUESS (confidence: high) (16-byte name entries indexed by GetParam and GetVarNameForStackIndex)
+    uint16_t paramCount;                      // 38  std::uint16_t  // src: GUESS (confidence: high) (returned by GetParamCount; bounds the index in GetParam)
     uint16_t unk3A;                           // 3A  std::uint16_t
     unsigned char _pad_3C[0xC];
     clib::BSFixedString docString;            // 48  BSFixedString  // src: FO4_PDB +0x48 (old: unk48)
@@ -92,7 +92,7 @@ static_assert(offsetof(BSScript__Internal__NativeFunctionStub, pad0C) == 0x0C, "
 static_assert(offsetof(BSScript__Internal__NativeFunctionStub, name) == 0x10, "BSScript__Internal__NativeFunctionStub layout");
 static_assert(offsetof(BSScript__Internal__NativeFunctionStub, objName) == 0x18, "BSScript__Internal__NativeFunctionStub layout");
 static_assert(offsetof(BSScript__Internal__NativeFunctionStub, stateName) == 0x20, "BSScript__Internal__NativeFunctionStub layout");
-static_assert(offsetof(BSScript__Internal__NativeFunctionStub, unk30) == 0x30, "BSScript__Internal__NativeFunctionStub layout");
-static_assert(offsetof(BSScript__Internal__NativeFunctionStub, unk38) == 0x38, "BSScript__Internal__NativeFunctionStub layout");
+static_assert(offsetof(BSScript__Internal__NativeFunctionStub, varDescriptors) == 0x30, "BSScript__Internal__NativeFunctionStub layout");
+static_assert(offsetof(BSScript__Internal__NativeFunctionStub, paramCount) == 0x38, "BSScript__Internal__NativeFunctionStub layout");
 static_assert(offsetof(BSScript__Internal__NativeFunctionStub, unk3A) == 0x3A, "BSScript__Internal__NativeFunctionStub layout");
 static_assert(offsetof(BSScript__Internal__NativeFunctionStub, docString) == 0x48, "BSScript__Internal__NativeFunctionStub layout");

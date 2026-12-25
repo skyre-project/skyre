@@ -181,7 +181,7 @@ void bhkRagdollTemplateData::LoadBinary(NiStream* stream /* src: GUESS (high) (N
     TagScope tag(0x36);
 
     ((void(__fastcall*)(char*))NiObject_LoadBinary)((char*)this);
-    stream->LoadFixedString((long long*)&this->unk10);
+    stream->LoadFixedString((long long*)&this->name);
 
     ((Stream*)stream->iStr)->Read32(&this->unk48[0]);
     ((Stream*)stream->iStr)->Read32(&this->unk4C[0]);
@@ -194,36 +194,36 @@ void bhkRagdollTemplateData::LoadBinary(NiStream* stream /* src: GUESS (high) (N
 
     unsigned n1 = count;
     if (n1 != 0) {
-        unsigned sz1 = this->unk18.size;
+        unsigned sz1 = this->constraintCinfos.size;
         if (n1 != sz1) {
-            unsigned cap1 = this->unk18.capacity;
+            unsigned cap1 = this->constraintCinfos.capacity;
             if (n1 > cap1) {
                 bool ok = (cap1 == 0)
-                              ? BSTArrayHeapAllocator_Allocate((void**)&this->unk18, n1, 8)
-                              : BSTArrayHeapAllocator_Reallocate((void**)&this->unk18, n1, sz1, 0, 0, 8);
+                              ? BSTArrayHeapAllocator_Allocate((void**)&this->constraintCinfos, n1, 8)
+                              : BSTArrayHeapAllocator_Reallocate((void**)&this->constraintCinfos, n1, sz1, 0, 0, 8);
                 if (!ok)
                     goto after_arr1;
             }
         }
     }
-    this->unk18.size = n1;
+    this->constraintCinfos.size = n1;
 after_arr1:
 
     unsigned n2 = count;
     if (n2 != 0) {
-        unsigned sz2 = this->unk30.size;
+        unsigned sz2 = this->constraintTypes.size;
         if (n2 != sz2) {
-            unsigned cap2 = this->unk30.capacity;
+            unsigned cap2 = this->constraintTypes.capacity;
             if (n2 > cap2) {
                 bool ok = (cap2 == 0)
-                              ? BSTArrayHeapAllocator_Allocate((void**)&this->unk30, n2, 4)
-                              : BSTArrayHeapAllocator_Reallocate((void**)&this->unk30, n2, sz2, 0, 0, 4);
+                              ? BSTArrayHeapAllocator_Allocate((void**)&this->constraintTypes, n2, 4)
+                              : BSTArrayHeapAllocator_Reallocate((void**)&this->constraintTypes, n2, sz2, 0, 0, 4);
                 if (!ok)
                     goto after_arr2;
             }
         }
     }
-    this->unk30.size = n2;
+    this->constraintTypes.size = n2;
 after_arr2:
 
     unsigned i = 0;
@@ -231,7 +231,7 @@ after_arr2:
         do {
             int val;
             ((Stream*)stream->iStr)->Read32(&val);
-            ((int*)(*(void**)&this->unk30))[i] = val;
+            ((int*)(*(void**)&this->constraintTypes))[i] = val;
             ++i;
         } while (i < count);
     }
@@ -239,27 +239,27 @@ after_arr2:
     unsigned j = 0;
     if (count != 0) {
         do {
-            int kind = ((int*)(*(void**)&this->unk30))[j];
+            int kind = ((int*)(*(void**)&this->constraintTypes))[j];
             switch (kind) {
             case 0:
-                ((void**)(*(void**)&this->unk18))[j] = new Cinfo0();
+                ((void**)(*(void**)&this->constraintCinfos))[j] = new Cinfo0();
                 break;
             case 1:
-                ((void**)(*(void**)&this->unk18))[j] = new Cinfo1();
+                ((void**)(*(void**)&this->constraintCinfos))[j] = new Cinfo1();
                 break;
             case 2:
-                ((void**)(*(void**)&this->unk18))[j] = new Cinfo2();
+                ((void**)(*(void**)&this->constraintCinfos))[j] = new Cinfo2();
                 break;
             case 7:
-                ((void**)(*(void**)&this->unk18))[j] = new Cinfo7();
+                ((void**)(*(void**)&this->constraintCinfos))[j] = new Cinfo7();
                 break;
             case 13:
-                ((void**)(*(void**)&this->unk18))[j] = new Cinfo13();
+                ((void**)(*(void**)&this->constraintCinfos))[j] = new Cinfo13();
                 break;
             default:
                 break;
             }
-            void* item = ((void**)(*(void**)&this->unk18))[j];
+            void* item = ((void**)(*(void**)&this->constraintCinfos))[j];
             (*(void(__fastcall**)(void*, char*))(*(char**)item + 0x10))(item, (char*)stream);
             ++j;
         } while (j < count);
@@ -295,7 +295,7 @@ long long bhkRagdollTemplateData::SaveBinary_14109ca40(NiStream* stream /* src: 
     long long child;  // src: GUESS (medium)
 
     NiObject_SaveBinary();
-    childCount = this->unk18.size;
+    childCount = this->constraintCinfos.size;
     stream->SaveFixedString((long long*)((long long)this + 0x10));
 
     obj = stream->oStr;
@@ -330,7 +330,7 @@ long long bhkRagdollTemplateData::SaveBinary_14109ca40(NiStream* stream /* src: 
     childIdx = 0;
     ret = childCount;
     for (i = 0; i < childCount; ret = childCount) {
-        table = (char*)(*(void**)&this->unk30);
+        table = (char*)(*(void**)&this->constraintTypes);
         writer = stream->oStr;
         elemSize = 4;
         id = *(int*)(table + 4LL * i);
@@ -339,7 +339,7 @@ long long bhkRagdollTemplateData::SaveBinary_14109ca40(NiStream* stream /* src: 
     }
     if ((int)ret) {
         do {
-            child = *(long long*)(*(long long*)&this->unk18 + 8 * childIdx);
+            child = *(long long*)(*(long long*)&this->constraintCinfos + 8 * childIdx);
             ret = (*(long long (**)(void*, void*))(*(char**)child + 0x18))((void*)child, stream);
             childIdx = (unsigned int)(childIdx + 1);
         } while ((unsigned int)childIdx < childCount);
@@ -363,11 +363,11 @@ bhkRagdollTemplateData* bhkRagdollTemplateData::Construct_14109e070() {
         // base-class init runs before the derived vtable is installed
         NiObject_ctor(this);
         *(char**)this = bhkRagdollTemplateData_vftable;
-        this->unk10.data = nullptr;
-        Struct_14109e070_pair* pair = (Struct_14109e070_pair*)&this->unk18;  // src: GUESS (low) first member pair at +0x18
+        this->name.data = nullptr;
+        Struct_14109e070_pair* pair = (Struct_14109e070_pair*)&this->constraintCinfos;  // src: GUESS (low) first member pair at +0x18
         BSTArrayHeapAllocator_ctor((char*)pair);
         BSTArrayBase_ctor((char*)&pair->unk10);
-        pair = (Struct_14109e070_pair*)&this->unk30;  // second member pair at +0x30
+        pair = (Struct_14109e070_pair*)&this->constraintTypes;  // second member pair at +0x30
         BSTArrayHeapAllocator_ctor((char*)pair);
         BSTArrayBase_ctor((char*)&pair->unk10);
     } catch (...) {
@@ -387,31 +387,31 @@ bhkRagdollTemplateData* bhkRagdollTemplateData::DeletingDtor(char freeFlag /* sr
         g.slot = (int*)(*(char**)((char*)__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768);
         g.old = *g.slot;
         *g.slot = 0x36;
-        for (unsigned i = 0; i < this->unk18.size; ++i) {  // src: GUESS (medium)
-            void* v = ((void**)(*(void**)&this->unk18))[i];  // src: GUESS (medium)
+        for (unsigned i = 0; i < this->constraintCinfos.size; ++i) {  // src: GUESS (medium)
+            void* v = ((void**)(*(void**)&this->constraintCinfos))[i];  // src: GUESS (medium)
             if (v)
                 ((PolymorphicObject*)v)->DeletingDtor(1);
         }
-        if (*(void**)&this->unk18) {
-            BSTArrayHeapAllocator_Deallocate((void**)&this->unk18);
-            this->unk18.size = 0;
+        if (*(void**)&this->constraintCinfos) {
+            BSTArrayHeapAllocator_Deallocate((void**)&this->constraintCinfos);
+            this->constraintCinfos.size = 0;
         }
     }
-    if (*(void**)&this->unk30) {
-        BSTArrayHeapAllocator_Deallocate((void**)&this->unk30);
-        this->unk30.size = 0;
+    if (*(void**)&this->constraintTypes) {
+        BSTArrayHeapAllocator_Deallocate((void**)&this->constraintTypes);
+        this->constraintTypes.size = 0;
     } else {
-        ((void (*)(void*))BSTArrayBase_dtor_e0ca0)(&this->unk30.size);
+        ((void (*)(void*))BSTArrayBase_dtor_e0ca0)(&this->constraintTypes.size);
     }
-    ((void (*)(void*))BSTArrayHeapAllocator_dtor)(&this->unk30);
-    if (*(void**)&this->unk18) {
-        BSTArrayHeapAllocator_Deallocate((void**)&this->unk18);
-        this->unk18.size = 0;
+    ((void (*)(void*))BSTArrayHeapAllocator_dtor)(&this->constraintTypes);
+    if (*(void**)&this->constraintCinfos) {
+        BSTArrayHeapAllocator_Deallocate((void**)&this->constraintCinfos);
+        this->constraintCinfos.size = 0;
     } else {
-        ((void (*)(void*))BSTArrayBase_dtor_e0ca0)(&this->unk18.size);
+        ((void (*)(void*))BSTArrayBase_dtor_e0ca0)(&this->constraintCinfos.size);
     }
-    ((void (*)(void*))BSTArrayHeapAllocator_dtor)(&this->unk18);
-    BSFixedString_Release(&this->unk10);
+    ((void (*)(void*))BSTArrayHeapAllocator_dtor)(&this->constraintCinfos);
+    BSFixedString_Release(&this->name);
     (*(void**)this) = NiRefObject_vftable;
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
     // bit 0 of the flag requests a sized free of the object

@@ -76,13 +76,13 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 // sub_140a42aa0: timed state update on a1 (flag bit 0 at +0x18), then zero-initialise out-param a2 from sub_1409f1e30().
 unsigned long long* SkyrimScript___A0xa72c052e__DisableFunctor::sub_140a42aa0(unsigned long long* outBuf /* src: GUESS (medium) */) {
     SKD_FN(140a42aa0);
-    bool notReady = GameScript_GetFadeStatus(this->unk14) != 2;  // src: GUESS (low)
-    TESForm* formObj = TESForm_GetFormByNumericID(this->unk14);  // src: GUESS (medium)
+    bool notReady = GameScript_GetFadeStatus(this->referenceFormID) != 2;  // src: GUESS (low)
+    TESForm* formObj = TESForm_GetFormByNumericID(this->referenceFormID);  // src: GUESS (medium)
     unsigned char flagsByte = this->flags;  // src: GUESS (medium)
     unsigned char newFlags;  // src: GUESS (medium)
     if (formObj) {
         if ((flagsByte & 1) && !notReady) {
-            int elapsedMs = appTimer - (int)this->unk10;  // src: GUESS (medium)
+            int elapsedMs = appTimer - (int)this->startTime;  // src: GUESS (medium)
             bool stepOk = sub_140275530(formObj, (float)(unsigned int)elapsedMs * 0.001f, 0);  // src: GUESS (low)
             NiObject* actor3D = ((TESObjectREFR*)formObj)->Get3D2();  // src: GUESS (low)
             bool canPlay = true;  // src: GUESS (low)
@@ -101,7 +101,7 @@ unsigned long long* SkyrimScript___A0xa72c052e__DisableFunctor::sub_140a42aa0(un
         if ((newFlags & 1) == 0) {
             if (!notReady) {
                 ((TESObjectREFR*)formObj)->Disable();
-                SkyrimScript_RemoveMatchingEntries(this->unk14);
+                SkyrimScript_RemoveMatchingEntries(this->referenceFormID);
                 goto LABEL_5;
             }
             goto LABEL_4;
@@ -130,7 +130,7 @@ LABEL_5: {
 char SkyrimScript___A0xa72c052e__DisableFunctor::sub_140a42c00(SaveStorageWrapper* writer /* src: GUESS (low) */) {
     SKD_FN(140a42c00);
     SaveStorageWrapper* writerBytes = writer;  // byte view of writer for field offsets; src: GUESS (medium)
-    if (((SkyrimScript__DelayFunctor*)this)->Save(writer) && sub_1409cf9b0(writer, this->unk14)) {
+    if (((SkyrimScript__DelayFunctor*)this)->Save(writer) && sub_1409cf9b0(writer, this->referenceFormID)) {
         bool flagClear = ((char)writerBytes->useStreamBuffer == 0);  // src: GUESS (low)
         char value = this->flags;  // byte to emit; src: GUESS (medium)
         if (flagClear || !writerBytes->streamBuffer) {
@@ -153,7 +153,7 @@ unsigned int SkyrimScript___A0xa72c052e__DisableFunctor::UpdateDebugInterfaceSta
     char outValue;  // src: GUESS (low) out-param of the slot 4 vcall on obj
     unsigned char ok;  // src: GUESS (medium) success flag returned as the result
     char state;  // src: GUESS (medium) value stored at this+0x18
-    if (((SkyrimScript__DelayFunctor*)this)->ReadFormID((BSStorage*)obj) && SkyrimScript_ReadFormIDFromSave(obj, &this->unk14) && !((BSStorage*)obj)->Read(1, (void*)&outValue)) {
+    if (((SkyrimScript__DelayFunctor*)this)->ReadFormID((BSStorage*)obj) && SkyrimScript_ReadFormIDFromSave(obj, &this->referenceFormID) && !((BSStorage*)obj)->Read(1, (void*)&outValue)) {
         state = outValue;
         ok = 1;
     } else {
@@ -172,11 +172,11 @@ unsigned int SkyrimScript___A0xa72c052e__DisableFunctor::UpdateDebugInterfaceSta
     this->virtualMachine = newPtr;
     if (oldPtr && _InterlockedExchangeAdd((volatile long*)&oldPtr->unk08, -1) == 1) {
         ((PolymorphicObject*)oldPtr)->DeletingDtor(1);
-        this->unk10 = (appTimer);
+        this->startTime = (appTimer);
         return (unsigned int)(unsigned char)(ok);
     }
 done:
-    this->unk10 = (appTimer);
+    this->startTime = (appTimer);
     return (unsigned int)(unsigned char)(ok);
 }
 

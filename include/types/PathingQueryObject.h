@@ -25,10 +25,10 @@ struct PathingQueryObject {
     unsigned char _pad_84[0x4C];
     uint8_t unkD0;                            // D0  std::uint8_t
     unsigned char _pad_D1[0x5F];
-    float unk130;                             // 130
-    float unk134;                             // 134
+    float minDistance;                        // 130  // src: GUESS (confidence: high) (lower end of the random radius; minDistance of the close point request)
+    float maxDistance;                        // 134  // src: GUESS (confidence: high) (upper end of the random radius; maxDistance of the close point request)
     unsigned char _pad_138[0x1];
-    uint8_t unk139;                           // 139  std::uint8_t
+    uint8_t useGoalPoint;                     // 139  std::uint8_t  // src: GUESS (confidence: medium) (when set the request's own point is returned, else a random point on the triangle)
     unsigned char _pad_13A[0x6];
 };
 
@@ -42,6 +42,6 @@ static_assert(offsetof(PathingQueryObject, unk60) == 0x60, "PathingQueryObject l
 static_assert(offsetof(PathingQueryObject, unk82) == 0x82, "PathingQueryObject layout");
 static_assert(offsetof(PathingQueryObject, unk83) == 0x83, "PathingQueryObject layout");
 static_assert(offsetof(PathingQueryObject, unkD0) == 0xD0, "PathingQueryObject layout");
-static_assert(offsetof(PathingQueryObject, unk130) == 0x130, "PathingQueryObject layout");
-static_assert(offsetof(PathingQueryObject, unk134) == 0x134, "PathingQueryObject layout");
-static_assert(offsetof(PathingQueryObject, unk139) == 0x139, "PathingQueryObject layout");
+static_assert(offsetof(PathingQueryObject, minDistance) == 0x130, "PathingQueryObject layout");
+static_assert(offsetof(PathingQueryObject, maxDistance) == 0x134, "PathingQueryObject layout");
+static_assert(offsetof(PathingQueryObject, useGoalPoint) == 0x139, "PathingQueryObject layout");

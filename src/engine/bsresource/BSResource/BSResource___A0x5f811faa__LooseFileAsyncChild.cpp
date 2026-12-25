@@ -140,7 +140,7 @@ void** BSResource___A0x5f811faa__LooseFileAsyncChild::Clone(void** outSlot /* sr
 // anything else -> 3.
 int BSResource___A0x5f811faa__LooseFileAsyncChild::Read(void* buffer /* src: GUESS (low) */, unsigned count /* src: GUESS (low) */, ptrdiff_t offset /* src: GUESS (low) */) {
     SKD_FN(140ed52d0);
-    Struct_140ed52d0_parent* parent = (Struct_140ed52d0_parent*)this->unk60;  // src: GUESS (medium) parent state pointer read from +0x60
+    Struct_140ed52d0_parent* parent = (Struct_140ed52d0_parent*)this->parentStream;  // src: GUESS (medium) parent state pointer read from +0x60
     int status = BSSystemFile_DoReadAsync(&parent->unk20, buffer, count, offset, &this->functor);  // src: GUESS (medium) call result
     parent->unk20 &= 0xA0000000u;
     parent->unk20 |= status;
@@ -159,7 +159,7 @@ int BSResource___A0x5f811faa__LooseFileAsyncChild::Read(void* buffer /* src: GUE
 // flags dword at +0x18 (the two extra values are passed on the stack).
 long long BSResource___A0x5f811faa__LooseFileAsyncChild::Read_140ed5340(char* block /* src: GUESS (medium) */, size_t len /* src: GUESS (medium) */, size_t pos /* src: GUESS (medium) */) {
     SKD_FN(140ed5340);
-    return LooseFileStream_ReadCacheBlock(&this->functor, block, len, pos, ((Struct_140ed5340_unk60*)this->unk60)->unk20, this->unk18);
+    return LooseFileStream_ReadCacheBlock(&this->functor, block, len, pos, ((Struct_140ed5340_unk60*)this->parentStream)->unk20, this->unk18);
 }
 
 // sub_140ed5370  name: BSResource::`anonymous namespace'::LooseFileAsyncChild::DoStartWrite  // src: FO4_PDB (order: between 140ed5030 and 140ed62b0; bytes alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 98, here 93)
@@ -169,7 +169,7 @@ long long BSResource___A0x5f811faa__LooseFileAsyncChild::Read_140ed5340(char* bl
 // anything else -> 3.
 int BSResource___A0x5f811faa__LooseFileAsyncChild::Write(const void* data /* src: GUESS (low) */, unsigned length /* src: GUESS (low) */, ptrdiff_t pos /* src: GUESS (low) */) {
     SKD_FN(140ed5370);
-    Struct_140ed5370_parent* parent = (Struct_140ed5370_parent*)this->unk60;  // src: GUESS (medium) shared parent state at +0x60
+    Struct_140ed5370_parent* parent = (Struct_140ed5370_parent*)this->parentStream;  // src: GUESS (medium) shared parent state at +0x60
     int status = BSSystemFile_DoWriteAsync(&parent->unk20, data, length, pos, &this->functor);  // src: GUESS (medium) status code from the call
     parent->unk20 &= 0xA0000000u;  // keep only the flag bits of the status word
     parent->unk20 |= status;
@@ -189,7 +189,7 @@ int BSResource___A0x5f811faa__LooseFileAsyncChild::Write(const void* data /* src
 // anything else -> 3.
 int BSResource___A0x5f811faa__LooseFileAsyncChild::ProcessAsyncResult(long long request /* src: GUESS (low) */) {
     SKD_FN(140ed53e0);
-    Struct_140ed53e0_parent* parent = (Struct_140ed53e0_parent*)this->unk60;  // src: GUESS (medium) shared parent state at +0x60
+    Struct_140ed53e0_parent* parent = (Struct_140ed53e0_parent*)this->parentStream;  // src: GUESS (medium) shared parent state at +0x60
     int status = BSSystemFile_DoTruncate(&parent->unk20, request);  // src: GUESS (medium) call returns a status code
     parent->unk20 &= 0xA0000000u;
     parent->unk20 |= status;
@@ -210,7 +210,7 @@ int BSResource___A0x5f811faa__LooseFileAsyncChild::ProcessAsyncResult(long long 
 BSResource___A0x5f811faa__LooseFileAsyncChild* BSResource___A0x5f811faa__LooseFileAsyncChild::Destruct_140ed5730(unsigned char flags /* src: GUESS (medium) */) {
     SKD_FN(140ed5730);
     *(void**)this = vtbl_141a452c0;
-    Struct_140ed5730_parent* parent = (Struct_140ed5730_parent*)this->unk60;  // src: GUESS (medium)
+    Struct_140ed5730_parent* parent = (Struct_140ed5730_parent*)this->parentStream;  // src: GUESS (medium)
     if (parent) {
         // Drop one reference on the shared parent state; the last release runs its vtable slot 0.
         volatile long* refCount = (volatile long*)&parent->unk40;  // src: GUESS (high)

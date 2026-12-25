@@ -814,7 +814,7 @@ unsigned BSAudioManager::ProcessMessage(Struct_140ccdc90* msg) {
                         if (task) {
                             QueuedFile_ctor(task, *(unsigned*)&((BSGameSound*)snd)->priority > 0x80 ? 4 : 0, 0);
                             *(void**)task = vtbl_141a20348;
-                            task->unk38 = (BSGameSound*)snd;
+                            task->sound = (BSGameSound*)snd;
                             _InterlockedIncrement(&AudioLoadTask_uiTaskCount);
                             *(void**)task = vtbl_141a203b0;
                             snd = cur;

@@ -441,7 +441,7 @@ void BSPlatform__BSUserContent::Reset() {
 
     this->unk140 = ~0ULL;
     this->unk148 = ~0ULL;
-    sub_140ce80e0((char*)&this->unk98[0], 0, 0, 0);
+    sub_140ce80e0((char*)&this->version[0], 0, 0, 0);
 
     this->unk138 = 0;
     *(uint64_t*)&this->unk150 = 0;
@@ -518,7 +518,7 @@ void BSPlatform__BSUserContent::Reset() {
         this->unk228.size = 0;
     }
 
-    ((bool (*)(void* self, const char* src, unsigned int reserve))BSString_Set_0d710)(&this->unk88, "", 0);
+    ((bool (*)(void* self, const char* src, unsigned int reserve))BSString_Set_0d710)(&this->downloadFilePath, "", 0);
     this->unk114 = 0;
     this->unk118 = 1;
     this->unk130 = 0;

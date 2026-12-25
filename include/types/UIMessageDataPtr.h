@@ -28,7 +28,7 @@ struct UIMessageDataPtr : public IUIMessageData {
 
     // flat union member was: const UIMessageDataPtr_vtbl* vtbl;            // classhdr: vtable access
 
-    void* unk10;                              // 10
+    void* actor;                              // 10  // src: GUESS (confidence: medium) (actor held with an added reference by the message, released on delete)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1409925d0
@@ -38,4 +38,4 @@ static_assert(sizeof(UIMessageDataPtr) == 0x18, "UIMessageDataPtr layout");
 static_assert(offsetof(UIMessageDataPtr, unk08) == 0x08, "UIMessageDataPtr layout");
 static_assert(offsetof(UIMessageDataPtr, pad0A) == 0x0A, "UIMessageDataPtr layout");
 static_assert(offsetof(UIMessageDataPtr, pad0C) == 0x0C, "UIMessageDataPtr layout");
-static_assert(offsetof(UIMessageDataPtr, unk10) == 0x10, "UIMessageDataPtr layout");
+static_assert(offsetof(UIMessageDataPtr, actor) == 0x10, "UIMessageDataPtr layout");

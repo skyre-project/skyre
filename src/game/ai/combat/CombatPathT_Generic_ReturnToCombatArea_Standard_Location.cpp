@@ -157,9 +157,9 @@ long long CombatPathT_Generic_ReturnToCombatArea_Standard_Location::SaveGame_140
         if (ref && _InterlockedExchangeAdd((volatile long*)(ref + 8), -1) == 1)
             ((PolymorphicObject*)ref)->DeletingDtor(1);
     }
-    CombatObject_Save(buffer, (VObj*)this->unk60);
+    CombatObject_Save(buffer, (VObj*)this->combatArea);
     buffer->SaveDataEndian(&this->unk68, 12);
-    CombatPathingSearchPolicyStandard_SaveGame((Struct_14089b3c0*)&this->unk78, buffer);
+    CombatPathingSearchPolicyStandard_SaveGame((Struct_14089b3c0*)&this->searchPolicy, buffer);
     return CombatPathDestinationLocation_SaveGame((char*)&this->unk90, buffer);
 }
 // sub_1408c04a0  name: CombatPathT<CombatPathRequestGeneric<CombatPathingGoalPolicyReturnToCombatArea,CombatPathingSearchPolicyStandard>,CombatPathDestinationLocation>::StartRequest  // src: LE_MAP (by vtable slot, confidence: high: slot 0x9 of CombatPath; the LE vtable of the class has the same number of slots and this function there; 6 of 6 other sourced functions in this slot have the name)
@@ -233,15 +233,15 @@ void* CombatPathT_Generic_ReturnToCombatArea_Standard_Location::RefreshPathingRe
         request->unk128 = this->unk50;
         request->unk12C = this->unk54;
         ((Struct_1408c05f0_request*)request)->unk130 = this->unk58;
-        ((Struct_1408c05f0_request*)request)->unk138 = this->unk60;
-        NiRefObject* shared = (NiRefObject*)*(void**)&this->unk60;  // src: GUESS (medium)
+        ((Struct_1408c05f0_request*)request)->unk138 = this->combatArea;
+        NiRefObject* shared = (NiRefObject*)*(void**)&this->combatArea;  // src: GUESS (medium)
         if (shared)
             _InterlockedIncrement((volatile long*)&shared->_refCount);
         *(void**)&((Struct_1408c05f0_request*)request)->unk138 = shared;
         ((Struct_1408c05f0_request*)request)->unk140 = this->unk68;
         ((Struct_1408c05f0_request*)request)->unk144 = this->unk6C;
         ((Struct_1408c05f0_request*)request)->unk148 = this->unk70;
-        *(__m128i*)((Struct_1408c05f0_request*)request)->unk150 = *(__m128i*)&this->unk78;
+        *(__m128i*)((Struct_1408c05f0_request*)request)->unk150 = *(__m128i*)&this->searchPolicy;
     } else {
         request = 0;
     }
@@ -310,7 +310,7 @@ unsigned long long* CombatPathT_Generic_ReturnToCombatArea_Standard_Location::De
     *(void**)this = CombatPathT_CombatPathingGoalPolicyReturnToCombatArea_CombatPathingSearchPolic_vftable;
     ((CombatPath*)this)->Stop();
     // release the refcounted object in slot 0xC
-    NiRefObject* refObj = (NiRefObject*)this->unk60;  // src: GUESS (medium)
+    NiRefObject* refObj = (NiRefObject*)this->combatArea;  // src: GUESS (medium)
     if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) == 1)
         refObj->DeleteThis();
     // release the refcounted object in slot 7

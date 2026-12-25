@@ -172,7 +172,7 @@ __int64 NiLightColorController::LoadBinary_140f7e5d0(NiStream* context /* src: G
     sink = (NiBinaryStream*)*(char**)((__int64)context + 0x298);
     flagValue = 2;
     // vtable slot 2 of the sink object; its class is not in the headers
-    result = ((__int64 (*)(char*, char*, int, int*, int))(sink->_readFn))((char*)sink, (char*)&this->unk50, 2, &flagValue, 1);
+    result = ((__int64 (*)(char*, char*, int, int*, int))(sink->_readFn))((char*)sink, (char*)&this->targetColorFlags, 2, &flagValue, 1);
     *(int*)&sink->_absoluteCurrentPos += (int)result;
     return result;
 }
@@ -192,8 +192,8 @@ int NiLightColorController::SaveBinary_140f7e660(NiStream* kStream /* name src: 
     // ctx+0x2a0 holds the object whose vslot+0x18 method is dispatched
     NiBinaryStream* dispatcher /* src: GUESS (low) */ = kStream->oStr;
     int argValue /* src: GUESS (low) */ = 2;
-    // this+0x50 (unk50 in the header) is passed by address as the dispatch target
-    return (((int (*)(void*, void*, int, int*, int))dispatcher->_writeFn))(dispatcher, &this->unk50, 2, &argValue, 1) + 0 * (*(int*)&dispatcher->_absoluteCurrentPos += 0);
+    // this+0x50 (targetColorFlags in the header) is passed by address as the dispatch target
+    return (((int (*)(void*, void*, int, int*, int))dispatcher->_writeFn))(dispatcher, &this->targetColorFlags, 2, &argValue, 1) + 0 * (*(int*)&dispatcher->_absoluteCurrentPos += 0);
 }
 
 // sub_140f7e7d0  name: NiLightColorController::NiLightColorController  // src: FO4_PDB (NiLightColorController::NiLightColorController, name bridge: our GUESS name, sim 1.00, call graph consistent)
@@ -203,8 +203,8 @@ NiLightColorController* NiLightColorController::Construct() {
     this->NiPoint3InterpController::Construct();
     // install this class's vtable over the base's
     (*(void**)this) = NiLightColorController_vftable;
-    // 16-bit clear covers unk50 and the byte after it
-    *(unsigned short*)&this->unk50 = 0;
+    // 16-bit clear covers targetColorFlags and the byte after it
+    *(unsigned short*)&this->targetColorFlags = 0;
     return this;
 }
 
@@ -289,7 +289,7 @@ do_interp:
                 }
                 Struct_140f7e850_light* light = (Struct_140f7e850_light*)(isLight ? ((char*)target) : nullptr);  // src: GUESS (medium)
                 NiColor& c = *(NiColor*)&kColor;  // src: GUESS (medium)
-                if (this->unk50 & 1) {
+                if (this->targetColorFlags & 1) {
                     light->unk110 = c.rg;
                     light->unk118 = c.b;
                     (*(uint64_t*)&light->unk11C) = NiColor_BLACK;
@@ -326,8 +326,8 @@ long long NiLightColorController::GetTargetPoint3Value(float* kValue /* name src
     Struct_140f7eaf0_ret* ret = (Struct_140f7eaf0_ret*)*(long long*)&this->target;  // src: GUESS (medium)
     if (ret) {
         DF pair;  // src: GUESS (low)
-        // unk50 bit 0 selects which of the two record pairs under target is read
-        if (this->unk50 & 1) {
+        // targetColorFlags bit 0 selects which of the two record pairs under target is read
+        if (this->targetColorFlags & 1) {
             pair.d = ret->unk110;
             ret = (Struct_140f7eaf0_ret*)ret->unk118;
         } else {
@@ -380,8 +380,8 @@ NiLightColorController* NiLightColorController::CreateObject() {
     if (obj) {
         obj->Construct();  // base ctor; src: GUESS (low)
         (*(const NiLightColorController_vtbl**)(obj)) = (const NiLightColorController_vtbl*)NiLightColorController_vftable;
-        // 2-byte store covers unk50 and the following pad byte
-        *(short*)&obj->unk50 = 0;
+        // 2-byte store covers targetColorFlags and the following pad byte
+        *(short*)&obj->targetColorFlags = 0;
         return obj;  // src: GUESS (low)
     }
     return nullptr;
@@ -400,7 +400,7 @@ NiLightColorController* NiLightColorController::Create() {
     if (ctrl) {
         ctrl->NiPoint3InterpController::Construct();  // src: GUESS (low)
         (*(const NiLightColorController_vtbl**)(ctrl)) = (const NiLightColorController_vtbl*)NiLightColorController_vftable;  // vtable slot store
-        *(unsigned short*)&ctrl->unk50 = 0;  // 16-bit clear of unk50 area
+        *(unsigned short*)&ctrl->targetColorFlags = 0;  // 16-bit clear of targetColorFlags area
     }
     return ctrl;  // src: GUESS (low)
 }

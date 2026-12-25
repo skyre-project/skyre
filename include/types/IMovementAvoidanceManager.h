@@ -31,10 +31,10 @@ struct IMovementAvoidanceManager {
     // flat union member was: const IMovementAvoidanceManager_vtbl* vtbl;   // classhdr: vtable access
 
     unsigned char _pad_8[0x4];
-    uint32_t unk0C;                           // 0C  std::uint32_t
+    uint32_t trackedActorsLock;               // 0C  std::uint32_t  // src: GUESS (confidence: medium) (spin lock held while the record array is read or copied)
     unsigned char _pad_10[0x8];
-    clib::BV_IMovementAvoidanceManager_unk18 unk18; // 18  BSTArray<void> (view: our accesses)
-    uint32_t unk28;                           // 28  std::uint32_t
+    clib::BV_IMovementAvoidanceManager_unk18 trackedActors; // 18  BSTArray<void> (view: our accesses)  // src: GUESS (confidence: medium) (0x30-byte records with position and radius, searched for the closest actors)
+    uint32_t trackedActorCount;               // 28  std::uint32_t  // src: GUESS (confidence: medium) (element count of that record array, the bound of the closest actor search)
     unsigned char _pad_2C[0x4];
 
     // ---- class methods (classhdr.py) ----
@@ -42,6 +42,6 @@ struct IMovementAvoidanceManager {
 };
 
 static_assert(sizeof(IMovementAvoidanceManager) == 0x30, "IMovementAvoidanceManager layout");
-static_assert(offsetof(IMovementAvoidanceManager, unk0C) == 0x0C, "IMovementAvoidanceManager layout");
-static_assert(offsetof(IMovementAvoidanceManager, unk18) == 0x18, "IMovementAvoidanceManager layout");
-static_assert(offsetof(IMovementAvoidanceManager, unk28) == 0x28, "IMovementAvoidanceManager layout");
+static_assert(offsetof(IMovementAvoidanceManager, trackedActorsLock) == 0x0C, "IMovementAvoidanceManager layout");
+static_assert(offsetof(IMovementAvoidanceManager, trackedActors) == 0x18, "IMovementAvoidanceManager layout");
+static_assert(offsetof(IMovementAvoidanceManager, trackedActorCount) == 0x28, "IMovementAvoidanceManager layout");

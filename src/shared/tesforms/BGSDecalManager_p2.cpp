@@ -443,7 +443,7 @@ void BGSDecalManager::InitializeSkinnedDecal(Struct_1401ff3d0* entry /* src: GUE
     node->Initialize();  // src: GUESS (confidence: medium) (read off the code: vcall BSTempEffectGeometryDecal)
     long long ownedRef = (long long)node->queuedDecal;  // src: GUESS (low)
     // entry has a child slot at +0x90; create it on first use and attach to parent
-    if ((int)node->unkA8 > 0 || ownedRef) {
+    if ((int)node->vertexCount > 0 || ownedRef) {
         if (!entry->unk90) {
             Mid* o = new Mid(0);  // src: GUESS (medium)
             entry->unk90 = (NiNode*)o;

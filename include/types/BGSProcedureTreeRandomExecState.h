@@ -42,7 +42,7 @@ struct BGSProcedureTreeRandomExecState : public BGSTypedItem {
 
     // flat union member was: const BGSProcedureTreeRandomExecState_vtbl* vtbl; // classhdr: vtable access
 
-    void* unk08;                              // 08
+    void* childState;                         // 08  // src: GUESS (confidence: medium) (replaced through SetChildState, destroyed with the exec state)
     uint32_t permutationArrayIndex;           // 10  std::uint32_t  // src: FO4_PDB +0x10 (old: unk10)
     unsigned char _pad_14[0x4];
     clib::BSTArray<void> permutationA;        // 18  BSTArray<void>  // src: FO4_PDB +0x18 (old: unk18)
@@ -55,6 +55,6 @@ struct BGSProcedureTreeRandomExecState : public BGSTypedItem {
 };
 
 static_assert(sizeof(BGSProcedureTreeRandomExecState) == 0x30, "BGSProcedureTreeRandomExecState layout");
-static_assert(offsetof(BGSProcedureTreeRandomExecState, unk08) == 0x08, "BGSProcedureTreeRandomExecState layout");
+static_assert(offsetof(BGSProcedureTreeRandomExecState, childState) == 0x08, "BGSProcedureTreeRandomExecState layout");
 static_assert(offsetof(BGSProcedureTreeRandomExecState, permutationArrayIndex) == 0x10, "BGSProcedureTreeRandomExecState layout");
 static_assert(offsetof(BGSProcedureTreeRandomExecState, permutationA) == 0x18, "BGSProcedureTreeRandomExecState layout");

@@ -11,9 +11,9 @@ struct BSScript__UnlinkedTypes___A0xe61fef15__riteInstructionsFunctor {
     void* __vftable;                          // 00
     void* unk08;                              // 08
     void* unk10;                              // 10
-    int32_t unk18;                            // 18  std::int32_t
-    int32_t unk1C;                            // 1C  std::int32_t
-    int32_t unk20;                            // 20  std::int32_t
+    int32_t opcode;                           // 18  std::int32_t  // src: GUESS (confidence: high) (written to the stream as a byte, then compared with call opcodes 0x17 to 0x19)
+    int32_t argumentIndex;                    // 1C  std::int32_t  // src: GUESS (confidence: high) (zeroed per instruction, raised per argument visit, tested for the count slot)
+    int32_t argumentCount;                    // 20  std::int32_t  // src: GUESS (confidence: medium) (set per instruction; minus 2 or 3 is written as the variadic count literal)
     unsigned char _pad_24[0x4];
 };
 
@@ -21,6 +21,6 @@ static_assert(sizeof(BSScript__UnlinkedTypes___A0xe61fef15__riteInstructionsFunc
 static_assert(offsetof(BSScript__UnlinkedTypes___A0xe61fef15__riteInstructionsFunctor, __vftable) == 0x00, "BSScript__UnlinkedTypes___A0xe61fef15__riteInstructionsFunctor layout");
 static_assert(offsetof(BSScript__UnlinkedTypes___A0xe61fef15__riteInstructionsFunctor, unk08) == 0x08, "BSScript__UnlinkedTypes___A0xe61fef15__riteInstructionsFunctor layout");
 static_assert(offsetof(BSScript__UnlinkedTypes___A0xe61fef15__riteInstructionsFunctor, unk10) == 0x10, "BSScript__UnlinkedTypes___A0xe61fef15__riteInstructionsFunctor layout");
-static_assert(offsetof(BSScript__UnlinkedTypes___A0xe61fef15__riteInstructionsFunctor, unk18) == 0x18, "BSScript__UnlinkedTypes___A0xe61fef15__riteInstructionsFunctor layout");
-static_assert(offsetof(BSScript__UnlinkedTypes___A0xe61fef15__riteInstructionsFunctor, unk1C) == 0x1C, "BSScript__UnlinkedTypes___A0xe61fef15__riteInstructionsFunctor layout");
-static_assert(offsetof(BSScript__UnlinkedTypes___A0xe61fef15__riteInstructionsFunctor, unk20) == 0x20, "BSScript__UnlinkedTypes___A0xe61fef15__riteInstructionsFunctor layout");
+static_assert(offsetof(BSScript__UnlinkedTypes___A0xe61fef15__riteInstructionsFunctor, opcode) == 0x18, "BSScript__UnlinkedTypes___A0xe61fef15__riteInstructionsFunctor layout");
+static_assert(offsetof(BSScript__UnlinkedTypes___A0xe61fef15__riteInstructionsFunctor, argumentIndex) == 0x1C, "BSScript__UnlinkedTypes___A0xe61fef15__riteInstructionsFunctor layout");
+static_assert(offsetof(BSScript__UnlinkedTypes___A0xe61fef15__riteInstructionsFunctor, argumentCount) == 0x20, "BSScript__UnlinkedTypes___A0xe61fef15__riteInstructionsFunctor layout");

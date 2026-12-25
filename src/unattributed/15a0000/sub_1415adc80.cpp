@@ -8,6 +8,6 @@ extern "C" long long sub_1415adc80(Lz4DecompressState* ctx_out /* src: GUESS (me
     Struct_1415adc80* ctx = (Struct_1415adc80*)calloc(1, 0xd0);  // src: GUESS (high) zeroed 0xD0-byte decompression context
     if (ctx == 0) return -1;
     ctx->unk20 = version;  // version is stored at +0x20
-    ctx_out->unk00 = ctx;
+    ctx_out->decompressionContext = ctx;
     return 0;
 }

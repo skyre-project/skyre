@@ -24,9 +24,9 @@ static __forceinline void FreeList(Node* n) {
 }
 
 extern "C" BSResource___A0xac99f91c__GlobalLocations* sub_140ed0b70(BSResource___A0xac99f91c__GlobalLocations* self, unsigned flags) noexcept {
-    FreeList((Node*)self->unk20);
-    FreeList((Node*)self->unk28);
-    FreeList((Node*)self->unk30);
+    FreeList((Node*)self->sortedLocations);
+    FreeList((Node*)self->pendingLocations);
+    FreeList((Node*)self->freeNodes);
     g_pBSResource_Location_7 = 0;
     *(void**)self = vtbl_1417ff5b8;
     if (self->mounted) BSResource_Location_vftable_slot2(self);

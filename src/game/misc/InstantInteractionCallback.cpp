@@ -34,7 +34,7 @@ InstantInteractionCallback* InstantInteractionCallback::Construct(Actor* payload
         this->BSIntrusiveRefCounted::_refCount = 0;
         (*(void**)this) = InstantInteractionCallback_vftable;
         this->actor = payload;
-        BSFixedString_ctor_b1040(&this->unk18, (void*)src);
+        BSFixedString_ctor_b1040(&this->animationEvent, (void*)src);
     } catch (...) {
         throw;
     }
@@ -48,7 +48,7 @@ void InstantInteractionCallback::DoAnimationSetLoadedCallback(unsigned int idx /
     Actor* subObject = this->actor;  // src: GUESS (medium)
     AIProcess* handler = (AIProcess*)(*(char**)&subObject->currentProcess);  // src: GUESS (medium)
     // The comma expression runs the swap call for its side effect before checking the array size.
-    if (!handler || !AIProcess_PerformInstantInteractionAnimationIfQueued(handler, subObject, &this->unk18) ||
+    if (!handler || !AIProcess_PerformInstantInteractionAnimationIfQueued(handler, subObject, &this->animationEvent) ||
         (handler->SwapMiddleHighEntry(idx, (Struct_14072a2c0*)target), target->size != 0)) {
         ReturnObjectArrayToPool(target, 1);
     }

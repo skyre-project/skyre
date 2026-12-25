@@ -38,17 +38,17 @@ extern "C" unsigned sub_140957cc0(_A0x705fd51e__StoreEnchantedItemsVisitor* self
             unsigned formId = resolved->formID;  // src: GUESS (high)
             unsigned hash;  // src: GUESS (high)
             BSCRC32_CRC_4Bytes(&hash, formId);
-            ScatterEntry* table = (ScatterEntry*)(self->unk08.entries);  // src: GUESS (medium)
+            ScatterEntry* table = (ScatterEntry*)(self->enchantedItems.entries);  // src: GUESS (medium)
             if (!table) {
                 goto insert;
             }
             {
-                unsigned mask = self->unk08.capacity - 1;  // src: GUESS (medium)
+                unsigned mask = self->enchantedItems.capacity - 1;  // src: GUESS (medium)
                 ScatterEntry* cur = &table[hash & mask];  // src: GUESS (medium)
                 if (!cur->next) {
                     goto insert;
                 }
-                ScatterEntry* sentinel = (ScatterEntry*)(self->unk08.sentinel);  // src: GUESS (medium)
+                ScatterEntry* sentinel = (ScatterEntry*)(self->enchantedItems.sentinel);  // src: GUESS (medium)
                 while (cur->key != formId) {
                     cur = cur->next;
                     if (cur == sentinel) {
@@ -60,7 +60,7 @@ extern "C" unsigned sub_140957cc0(_A0x705fd51e__StoreEnchantedItemsVisitor* self
         insert:
             unsigned key = resolved->formID;  // src: GUESS (medium)
             InventoryEntryData* val = formPair;  // src: GUESS (medium)
-            sub_140954ce0((char*)SCATTER_BODY(&self->unk08), &key, &val);
+            sub_140954ce0((char*)SCATTER_BODY(&self->enchantedItems), &key, &val);
         }
     }
     return 1;

@@ -36,7 +36,7 @@ extern "C" char sub_1411c8e70(BSNavmeshInfoSearch* self /* src: GUESS (high) */,
     DWORD tid = GetCurrentThreadId();  // src: GUESS (medium)
     char owner = threadCtx->IsTaskletThread(tid);  // src: GUESS (low)
     Struct_1411c8e70_popped* popped = 0;  // src: GUESS (medium)
-    self->unk1F0 = owner;
+    self->isOnTaskletThread = owner;
     unsigned slot = 0;  // src: GUESS (medium)
     char** slotPtr = (char**)&self->openNodeBuckets;  // src: GUESS (medium)
     while (!*slotPtr) {
@@ -66,7 +66,7 @@ LABEL_9:
     char done;  // src: GUESS (medium)
     do {
         done = sub_1411c9c90(self);
-        if (self->unk1F0) {
+        if (self->isOnTaskletThread) {
             if (++spins == 0x32) {
                 spins = 0;
                 Sleep(1u);

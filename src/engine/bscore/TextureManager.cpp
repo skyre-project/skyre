@@ -66,7 +66,7 @@ void TextureManager::ProcessNextCreateTask() {
     (void)saved_impl;
     Struct_14059b870_taskObj* task = nullptr;  // src: GUESS (medium) popped createTask
     // pop from the manager queue at +0xA8
-    sub_14059e4c0((char*)&mgr->unkA8[0], (void**)&task);
+    sub_14059e4c0((char*)&mgr->createTaskQueue[0], (void**)&task);
     Struct_14059b870_taskObj* taskObj = task;  // src: GUESS (medium) alias of popped task
     if (taskObj) {
         char* arg = (char*)taskObj;  // src: GUESS (medium) argument passed to the std::function

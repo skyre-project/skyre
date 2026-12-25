@@ -156,9 +156,9 @@ __int64 BGSSaveLoadFormIDMap::Destruct_140614b40() {
 int BGSSaveLoadFormIDMap::Clear() {
     SKD_FN(140614b70);
     FormIdNumericIndex* self = (FormIdNumericIndex*)this;
-    Struct_140614b70_block* block = (Struct_140614b70_block*)self->unk28;  // src: GUESS (medium) first pointer-array block
+    Struct_140614b70_block* block = (Struct_140614b70_block*)self->formIDToIndexEntries;  // src: GUESS (medium) first pointer-array block
     if (block) {
-        int count = self->unk0C;  // src: GUESS (medium) element count of the block
+        int count = self->formIDToIndexCapacity;  // src: GUESS (medium) element count of the block
         if (count) {
             do {
                 --count;
@@ -169,18 +169,18 @@ int BGSSaveLoadFormIDMap::Clear() {
                 }
                 ++block;
             } while (count);
-            block = (Struct_140614b70_block*)self->unk28;
+            block = (Struct_140614b70_block*)self->formIDToIndexEntries;
         }
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         MemoryManager_Instance_cbuffer.Deallocate(block, 0);
-        self->unk28 = 0;
+        self->formIDToIndexEntries = 0;
     }
-    *(unsigned long long*)&self->unk0C = 0;
+    *(unsigned long long*)&self->formIDToIndexCapacity = 0;
     self->unk14 = 0;
-    block = (Struct_140614b70_block*)self->unk58;
+    block = (Struct_140614b70_block*)self->indexToFormIDEntries;
     if (block) {
-        int count = self->unk3C;  // src: GUESS (medium) element count of the second block
+        int count = self->indexToFormIDCapacity;  // src: GUESS (medium) element count of the second block
         if (count) {
             do {
                 --count;
@@ -191,16 +191,16 @@ int BGSSaveLoadFormIDMap::Clear() {
                 }
                 ++block;
             } while (count);
-            block = (Struct_140614b70_block*)self->unk58;
+            block = (Struct_140614b70_block*)self->indexToFormIDEntries;
         }
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         MemoryManager_Instance_cbuffer.Deallocate(block, 0);
-        self->unk58 = 0;
+        self->indexToFormIDEntries = 0;
     }
-    *(unsigned long long*)&self->unk3C = 0;
+    *(unsigned long long*)&self->indexToFormIDCapacity = 0;
     self->unk44 = 0;
-    self->unk60 = 0;
+    self->nextIndex = 0;
     return BGSSaveLoadFormIDMap_AddFormID(self, 0);
 }
 

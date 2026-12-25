@@ -2142,7 +2142,7 @@ void Projectile::Update(float dt) {
                 if (data) {
                     uint32_t typeMask = data->unk80 & 0x7F0000;
                     VATS* vatsMgr = (VATS*)VATS_pInstance;
-                    if (((char*)self == (char*)vatsMgr->unk48 || (char*)self == (char*)vatsMgr->unk50) &&
+                    if (((char*)self == (char*)vatsMgr->firstProjectile || (char*)self == (char*)vatsMgr->lastProjectile) &&
                         (unsigned)(*mode - 3) <= 1 &&
                         (typeMask == 0x400000 || typeMask == 0x10000 || typeMask == 0x40000)) {
                         sub_1408081b0(vatsMgr, self);
@@ -3270,7 +3270,7 @@ __forceinline bool IsKillcamShot(const Projectile* projectile) {
     const VATS* const vats = (VATS*)VATS_pInstance;
     const unsigned kPlayback = 4, kConcentration = 2;  // src: COMMONLIB (VATS::VATS_MODE, MagicSystem::CastingType)
     return projectile->shooter == hPlayer && vats->mode == kPlayback &&
-           ((uint64_t)projectile == vats->unk48 || (uint64_t)projectile == vats->unk50) &&
+           ((uint64_t)projectile == vats->firstProjectile || (uint64_t)projectile == vats->lastProjectile) &&
            (!projectile->spell || projectile->spell->GetCastingType() != kConcentration);
 }
 

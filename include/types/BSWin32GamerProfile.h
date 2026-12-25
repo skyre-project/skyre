@@ -40,7 +40,7 @@ struct BSWin32GamerProfile : public BSGamerProfile {
 };
 
 static_assert(sizeof(BSWin32GamerProfile) == 0xC0, "BSWin32GamerProfile layout");
-static_assert(offsetof(BSWin32GamerProfile, unk08) == 0x08, "BSWin32GamerProfile layout");
+static_assert(offsetof(BSWin32GamerProfile, profileEventSource) == 0x08, "BSWin32GamerProfile layout");
 static_assert(offsetof(BSWin32GamerProfile, unk20) == 0x20, "BSWin32GamerProfile layout");
 static_assert(offsetof(BSWin32GamerProfile, unk30) == 0x30, "BSWin32GamerProfile layout");
 static_assert(offsetof(BSWin32GamerProfile, unk38) == 0x38, "BSWin32GamerProfile layout");

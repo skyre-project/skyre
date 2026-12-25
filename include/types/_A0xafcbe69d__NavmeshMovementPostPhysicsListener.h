@@ -30,11 +30,11 @@ struct _A0xafcbe69d__NavmeshMovementPostPhysicsListener : public hkpWorldPostSim
 
     // flat union member was: const _A0xafcbe69d__NavmeshMovementPostPhysicsListener_vtbl* vtbl; // classhdr: vtable access
 
-    uint8_t unk08[248];                       // 08  std::uint8_t [0xF8]
-    uint32_t unk100;                          // 100  std::uint32_t
+    uint8_t controllers[248];                 // 08  std::uint8_t [0xF8]  // src: GUESS (confidence: medium) (counted objects whose positions are refreshed after physics, then released)
+    uint32_t controllerCount;                 // 100  std::uint32_t  // src: GUESS (confidence: medium) (element count of the object array walked after the simulation)
     unsigned char _pad_104[0x4];
 };
 
 static_assert(sizeof(_A0xafcbe69d__NavmeshMovementPostPhysicsListener) == 0x108, "_A0xafcbe69d__NavmeshMovementPostPhysicsListener layout");
-static_assert(offsetof(_A0xafcbe69d__NavmeshMovementPostPhysicsListener, unk08) == 0x08, "_A0xafcbe69d__NavmeshMovementPostPhysicsListener layout");
-static_assert(offsetof(_A0xafcbe69d__NavmeshMovementPostPhysicsListener, unk100) == 0x100, "_A0xafcbe69d__NavmeshMovementPostPhysicsListener layout");
+static_assert(offsetof(_A0xafcbe69d__NavmeshMovementPostPhysicsListener, controllers) == 0x08, "_A0xafcbe69d__NavmeshMovementPostPhysicsListener layout");
+static_assert(offsetof(_A0xafcbe69d__NavmeshMovementPostPhysicsListener, controllerCount) == 0x100, "_A0xafcbe69d__NavmeshMovementPostPhysicsListener layout");

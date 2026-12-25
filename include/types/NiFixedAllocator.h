@@ -14,15 +14,15 @@ struct NiFixedAllocator {
     SKD_METHOD void Reserve(size_t n);                  // sub_140eb0530
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    uint64_t unk00;                          // 00
-    uint8_t unk08;                           // 08
+    uint64_t blockSize;                      // 00  // src: GUESS (confidence: high) (divides a freed pointer's offset in the chunk to give the block index)
+    uint8_t blocksPerChunk;                  // 08  // src: GUESS (confidence: medium) (a chunk's free block count equal to this means the chunk is empty)
     unsigned char _pad_9[0x7];
-    void* unk10;                             // 10
-    uint64_t unk18;                          // 18
+    void* chunks;                            // 10  // src: GUESS (confidence: medium) (base of the array of 16-byte chunk records)
+    uint64_t chunkCount;                     // 18  // src: GUESS (confidence: high) (used to find the last chunk record and decremented when one is released)
     uint64_t unk20;                          // 20
-    void* unk28;                             // 28
-    void* unk30;                             // 30
-    void* unk38;                             // 38
+    void* allocChunk;                        // 28  // src: GUESS (confidence: medium) (reset to a valid chunk record after the chunk array is reordered)
+    void* deallocChunk;                      // 30  // src: GUESS (confidence: medium) (chunk record that receives the freed block and is tested for being fully free)
+    void* emptyChunk;                        // 38  // src: GUESS (confidence: medium) (keeps the fully free chunk; an older one is released when a second becomes free)
     unsigned char _pad_40[0x40];
     unsigned char unk80[0x8];                // 80
 };

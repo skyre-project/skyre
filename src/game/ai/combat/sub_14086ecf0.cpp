@@ -42,13 +42,13 @@ extern "C" long long sub_14086ecf0(BSScrapMap* self /* src: GUESS (medium) */, C
         visitResult = (*(long long (**)(char*, char*, unsigned, char*))(*(char**)self + 0x18))((char*)self, newNode, bucketKey, (char*)node);
         *(char**)newNode = *(char**)((size_t)self->buckets + bucketOffset);
         *(char**)((size_t)self->buckets + bucketOffset) = newNode;
-        ++*(int*)&self->unk18;
+        ++*(int*)&self->entryCount;
     }
     // Recurse into each child; the list is inline at +0x170 or indirect when the flag at +0x168 is non-negative.
-    for (unsigned childIndex = 0; childIndex < node->unk190; childIndex++) {  // src: GUESS (medium)
-        char* childBase = (char*)&node->unk170;  // src: GUESS (medium)
-        if (node->unk168 >= 0)
-            childBase = (char*)node->unk170;
+    for (unsigned childIndex = 0; childIndex < node->childCount; childIndex++) {  // src: GUESS (medium)
+        char* childBase = (char*)&node->childrenStorage;  // src: GUESS (medium)
+        if (node->childrenCapacity >= 0)
+            childBase = (char*)node->childrenStorage;
         visitResult = sub_14086ecf0(self, (CombatTreeNodeObject*)(((char**)childBase)[childIndex]));  // src: GUESS (low)
     }
     return visitResult;  // src: GUESS (low)

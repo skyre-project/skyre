@@ -17,7 +17,7 @@ struct SkyrimScript___A0xa72c052e__RemoveItemFunctor {
 
     uint32_t _refCount;                       // 08  mutable volatile std::uint32_t
     uint32_t stackID;                         // 0C  VMStackID
-    uint8_t unk10[4];                         // 10  std::uint8_t [0x4]
+    uint8_t containerHandle[4];               // 10  std::uint8_t [0x4]  // src: GUESS (confidence: high) (resolved to the container the item is removed from)
     uint8_t unk14[4];                         // 14  std::uint8_t [0x4]
     uint32_t unk18;                           // 18  std::uint32_t
     uint32_t count;                           // 1C  std::uint32_t  // src: COMMUNITY +0x1C (old: unk1C)
@@ -35,7 +35,7 @@ struct SkyrimScript___A0xa72c052e__RemoveItemFunctor {
 static_assert(sizeof(SkyrimScript___A0xa72c052e__RemoveItemFunctor) == 0x30, "SkyrimScript___A0xa72c052e__RemoveItemFunctor layout");
 static_assert(offsetof(SkyrimScript___A0xa72c052e__RemoveItemFunctor, _refCount) == 0x08, "SkyrimScript___A0xa72c052e__RemoveItemFunctor layout");
 static_assert(offsetof(SkyrimScript___A0xa72c052e__RemoveItemFunctor, stackID) == 0x0C, "SkyrimScript___A0xa72c052e__RemoveItemFunctor layout");
-static_assert(offsetof(SkyrimScript___A0xa72c052e__RemoveItemFunctor, unk10) == 0x10, "SkyrimScript___A0xa72c052e__RemoveItemFunctor layout");
+static_assert(offsetof(SkyrimScript___A0xa72c052e__RemoveItemFunctor, containerHandle) == 0x10, "SkyrimScript___A0xa72c052e__RemoveItemFunctor layout");
 static_assert(offsetof(SkyrimScript___A0xa72c052e__RemoveItemFunctor, unk14) == 0x14, "SkyrimScript___A0xa72c052e__RemoveItemFunctor layout");
 static_assert(offsetof(SkyrimScript___A0xa72c052e__RemoveItemFunctor, unk18) == 0x18, "SkyrimScript___A0xa72c052e__RemoveItemFunctor layout");
 static_assert(offsetof(SkyrimScript___A0xa72c052e__RemoveItemFunctor, count) == 0x1C, "SkyrimScript___A0xa72c052e__RemoveItemFunctor layout");

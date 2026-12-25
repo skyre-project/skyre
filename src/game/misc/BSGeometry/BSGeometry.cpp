@@ -504,7 +504,7 @@ BSGeometry* BSGeometry::Construct_140efc4b0() {
     EHVectorConstructorIterator(&this->alphaProperty, 8, 2, sub_140efce00, ReleaseRefCountedObject_21bb0);
     this->skinInstance = 0;
     this->rendererData = 0;
-    this->unk140 = 0;
+    this->particleDataBlock = 0;
     *(void**)&this->vertexDesc.desc = 0;
     this->type = 0;
     {
@@ -533,10 +533,10 @@ BSGeometry* BSGeometry::Construct_140efc4b0() {
 void BSGeometry::Destruct() {
     SKD_FN(140efc5d0);
     (*(void**)this) = BSGeometry_vftable;
-    volatile long* ref140 = (volatile long*)this->unk140;  // src: GUESS (low)
+    volatile long* ref140 = (volatile long*)this->particleDataBlock;  // src: GUESS (low)
     if (ref140 && _InterlockedExchangeAdd(ref140, -1) == 1) {
-        operator_delete_sized(this->unk140, 2);
-        this->unk140 = 0;
+        operator_delete_sized(this->particleDataBlock, 2);
+        this->particleDataBlock = 0;
     }
     NiSkinInstance* ref130 = this->skinInstance;  // src: GUESS (low)
     if (ref130 && _InterlockedExchangeAdd((volatile long*)ref130 + 2, -1) == 1)
@@ -778,7 +778,7 @@ BSGeometry* BSGeometry::Construct_140efcbe0(BSGraphicsBufferPairRecord* renderer
     EHVectorConstructorIterator(&this->alphaProperty, 8, 2, sub_140efce00, ReleaseRefCountedObject_21bb0);
     this->skinInstance = 0;
     *(void**)&this->rendererData = rendererData;
-    this->unk140 = 0;
+    this->particleDataBlock = 0;
     *(void**)&this->vertexDesc.desc = vertexDesc;
 
     // release shaderProperty ref
@@ -859,12 +859,12 @@ void* BSGeometry::CopyMembers_140efc040(BSGeometry* dst /* src: GUESS (medium) *
     dst->modelBound.center.y = this->modelBound.center.y;
     dst->modelBound.center.z = this->modelBound.center.z;
     (dst->modelBound.radius) = scaleValue;
-    void* shared = this->unk140;  // this: GUESS (low)
+    void* shared = this->particleDataBlock;  // this: GUESS (low)
     if (shared) {
         // Share the object by taking an extra reference, then re-read the field before storing.
         _InterlockedIncrement((volatile long*)shared);
-        shared = this->unk140;
-        (dst->unk140) = shared;
+        shared = this->particleDataBlock;
+        (dst->particleDataBlock) = shared;
     }
     return shared;  // this: GUESS (low)
 }

@@ -86,11 +86,11 @@ struct BSSynchronizedClipGenerator : public hkbGenerator {
     unsigned char _pad_6F[0x1];
     BGSSynchronizedAnimationInstance* syncScene; // 70  (run time: BGSSynchronizedAnimationInstance)  // src: EXE +0x70 (old: unk70)
     unsigned char _pad_78[0x8];
-    uint8_t unk80[16];                        // 80  std::uint8_t [0x10]  // src: SHAPE (embedded object: its address taken at 4 sites in 2 functions, never read at +0; extent up to the next offset our code touches; no type evidence)
-    uint8_t unk90[16];                        // 90  std::uint8_t [0x10]  // src: SHAPE (embedded object: its address taken at 4 sites in 2 functions, never read at +0; extent up to the next offset our code touches; no type evidence)
-    uint8_t unkA0[16];                        // A0  std::uint8_t [0x10]  // src: SHAPE (embedded object: its address taken at 4 sites in 2 functions, never read at +0; extent up to the next offset our code touches; no type evidence)
-    uint8_t unkB0[48];                        // B0  std::uint8_t [0x30]
-    uint8_t unkE0[48];                        // E0  std::uint8_t [0x30]
+    uint8_t startMarkWorldTranslation[16];    // 80  std::uint8_t [0x10]  // src: SHAPE (embedded object: its address taken at 4 sites in 2 functions, never read at +0; extent up to the next offset our code touches; no type evidence)  // src: GUESS (confidence: medium) (first 16 bytes of the character world transform, copied on Activate)
+    uint8_t startMarkWorldRotation[16];       // 90  std::uint8_t [0x10]  // src: SHAPE (embedded object: its address taken at 4 sites in 2 functions, never read at +0; extent up to the next offset our code touches; no type evidence)  // src: GUESS (confidence: medium) (second 16 bytes of the character world transform, copied on Activate)
+    uint8_t startMarkWorldScale[16];          // A0  std::uint8_t [0x10]  // src: SHAPE (embedded object: its address taken at 4 sites in 2 functions, never read at +0; extent up to the next offset our code touches; no type evidence)  // src: GUESS (confidence: medium) (third 16 bytes of the character world transform, copied on Activate)
+    uint8_t endMarkWorld[48];                 // B0  std::uint8_t [0x30]  // src: GUESS (confidence: medium) (transform where the character has to be; compared with its world transform)
+    uint8_t startMarkModel[48];               // E0  std::uint8_t [0x30]  // src: GUESS (confidence: medium) (filled by computeStartMarkMS; defaults to an identity transform)
     float currentLerp;                        // 110  // src: EXE +0x110 (old: unk110)
     unsigned char _pad_114[0x4];
     void* localSyncBinding;                   // 118  // src: EXE +0x118 (old: unk118)
@@ -139,11 +139,11 @@ static_assert(offsetof(BSSynchronizedClipGenerator, leadCharacter) == 0x6C, "BSS
 static_assert(offsetof(BSSynchronizedClipGenerator, reorientSupportChar) == 0x6D, "BSSynchronizedClipGenerator layout");
 static_assert(offsetof(BSSynchronizedClipGenerator, applyMotionFromRoot) == 0x6E, "BSSynchronizedClipGenerator layout");
 static_assert(offsetof(BSSynchronizedClipGenerator, syncScene) == 0x70, "BSSynchronizedClipGenerator layout");
-static_assert(offsetof(BSSynchronizedClipGenerator, unk80) == 0x80, "BSSynchronizedClipGenerator layout");
-static_assert(offsetof(BSSynchronizedClipGenerator, unk90) == 0x90, "BSSynchronizedClipGenerator layout");
-static_assert(offsetof(BSSynchronizedClipGenerator, unkA0) == 0xA0, "BSSynchronizedClipGenerator layout");
-static_assert(offsetof(BSSynchronizedClipGenerator, unkB0) == 0xB0, "BSSynchronizedClipGenerator layout");
-static_assert(offsetof(BSSynchronizedClipGenerator, unkE0) == 0xE0, "BSSynchronizedClipGenerator layout");
+static_assert(offsetof(BSSynchronizedClipGenerator, startMarkWorldTranslation) == 0x80, "BSSynchronizedClipGenerator layout");
+static_assert(offsetof(BSSynchronizedClipGenerator, startMarkWorldRotation) == 0x90, "BSSynchronizedClipGenerator layout");
+static_assert(offsetof(BSSynchronizedClipGenerator, startMarkWorldScale) == 0xA0, "BSSynchronizedClipGenerator layout");
+static_assert(offsetof(BSSynchronizedClipGenerator, endMarkWorld) == 0xB0, "BSSynchronizedClipGenerator layout");
+static_assert(offsetof(BSSynchronizedClipGenerator, startMarkModel) == 0xE0, "BSSynchronizedClipGenerator layout");
 static_assert(offsetof(BSSynchronizedClipGenerator, currentLerp) == 0x110, "BSSynchronizedClipGenerator layout");
 static_assert(offsetof(BSSynchronizedClipGenerator, localSyncBinding) == 0x118, "BSSynchronizedClipGenerator layout");
 static_assert(offsetof(BSSynchronizedClipGenerator, eventMap) == 0x120, "BSSynchronizedClipGenerator layout");

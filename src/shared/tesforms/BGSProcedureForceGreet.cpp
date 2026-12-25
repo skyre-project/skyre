@@ -186,7 +186,7 @@ void* BGSProcedureForceGreet::InitExecState(void* request /* src: GUESS (low) */
             child->headTrackTarget = 1;
             Struct_140472cd0_setupObj* setupObj = (Struct_140472cd0_setupObj*)BGSProcedureBase_ParameterArray_GetParam(&this->parameters, 0, ((Struct_140472cd0_request_b*)(*(char**)request))->unk10);  // src: GUESS (medium)
             __m128i copied = _mm_loadu_si128((__m128i*)&setupObj->unk10);  // src: GUESS (low)
-            _mm_storeu_si128((__m128i*)&child->unk28[0], copied);
+            _mm_storeu_si128((__m128i*)&child->topicOrSubtype[0], copied);
             resultObj = setupObj;
         }
     }

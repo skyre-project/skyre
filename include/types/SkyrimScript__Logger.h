@@ -31,7 +31,7 @@ struct SkyrimScript__Logger : public BSScript__ErrorLogger {
 
     clib::BSFixedString logName;              // 98  BSFixedString
     clib::BSFixedString logPath;              // A0  BSFixedString
-    void* unkA8;                              // A8
+    void* log;                                // A8  // src: GUESS (confidence: high) (created by GetLog and closed with SkyrimScript_Log_Close)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void Destruct_1409bbc30();               // sub_1409bbc30
@@ -53,4 +53,4 @@ static_assert(offsetof(SkyrimScript__Logger, threadErrorsLock) == 0x60, "SkyrimS
 static_assert(offsetof(SkyrimScript__Logger, threadErrors) == 0x68, "SkyrimScript__Logger layout");
 static_assert(offsetof(SkyrimScript__Logger, logName) == 0x98, "SkyrimScript__Logger layout");
 static_assert(offsetof(SkyrimScript__Logger, logPath) == 0xA0, "SkyrimScript__Logger layout");
-static_assert(offsetof(SkyrimScript__Logger, unkA8) == 0xA8, "SkyrimScript__Logger layout");
+static_assert(offsetof(SkyrimScript__Logger, log) == 0xA8, "SkyrimScript__Logger layout");

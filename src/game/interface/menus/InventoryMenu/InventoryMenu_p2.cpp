@@ -370,7 +370,7 @@ unsigned int InventoryMenu::ProcessMessage(UIMessage* msg /* src: GUESS (high) *
             if (m2) {
                 m2->vtbl->Release(m2);
             }
-            FreeBlockAndNull((void**)&v15->unk28);
+            FreeBlockAndNull((void**)&v15->shoutRecoveryText);
             FreeBlockAndNull((void**)&v15->infoText);
             ((GFxVal*)v15)->Clean();
             operator_delete_sized((__int64)v15, 0x40);
@@ -580,13 +580,13 @@ unsigned int InventoryMenu::ProcessMessage(UIMessage* msg /* src: GUESS (high) *
             break;
         }
         if (v38 == g_strSortABC_4) {
-            this->unk7C = ((int)this->unk7C == 1) + 1;
+            this->sortMode = ((int)this->sortMode == 1) + 1;
             this->RefreshItemList();
         } else if (v38 == g_strSortWeight_4) {
-            this->unk7C = ((int)this->unk7C != 4) + 3;
+            this->sortMode = ((int)this->sortMode != 4) + 3;
             this->RefreshItemList();
         } else if (v38 == g_strSortValue_4) {
-            this->unk7C = ((int)this->unk7C != 6) + 5;
+            this->sortMode = ((int)this->sortMode != 6) + 5;
             this->RefreshItemList();
         }
         Menu_SendUserEvent(((Struct_140942b80_v35_2*)v35)->unk18, r12);

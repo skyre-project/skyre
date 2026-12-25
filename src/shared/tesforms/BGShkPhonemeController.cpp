@@ -99,11 +99,11 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 void BGShkPhonemeController::Sync(void** arOutput /* name src: FO4_PDB */) {
     SKD_FN(140422280);
     BGShkPhonemeController* self = this;
-    char flag = this->unk21;  // src: GUESS (medium) unk21 as a signed "active" flag
+    char flag = this->findTargetAttemptsLeft;  // src: GUESS (medium) findTargetAttemptsLeft as a signed "active" flag
     if (flag >= 1) {
         ((void (*)(void*, void*, void*))(*(BShkNonTransformController_vtbl**)(self))->FindTarget)(
             self, *(void**)&this->targetName, this->target);
-        flag = this->unk21;
+        flag = this->findTargetAttemptsLeft;
     }
     if (flag == (char)0xFF) {
         Struct_140422280_phonemeData* phonemeData = (Struct_140422280_phonemeData*)this->target;  // src: GUESS (medium) per-this data block
@@ -117,39 +117,39 @@ void BGShkPhonemeController::Sync(void** arOutput /* name src: FO4_PDB */) {
                 float clamped = _mm_cvtss_f32(_mm_min_ss(_mm_set_ss(scaled), _mm_set_ss(1.0f)));  // src: GUESS (medium) clamp to [0,1]
                 if (table) {
                     float current = 0.0f;  // src: GUESS (medium)
-                    unsigned char mode = this->unk22;  // src: GUESS (medium) selects which table slot set
+                    unsigned char mode = this->morphCategory;  // src: GUESS (medium) selects which table slot set
                     if (mode) {
                         if (mode == 1) {
-                            int index = this->unk20;  // src: GUESS (medium) phoneme slot index
+                            int index = this->morphIndex;  // src: GUESS (medium) phoneme slot index
                             if (index < 0x11 && (unsigned)index < table->unk58)
                                 current = *(float*)((char*)table->unk50 + 4 * (unsigned)index);
                         } else if (mode == 2) {
-                            int index = this->unk20;  // src: GUESS (medium) phoneme slot index
+                            int index = this->morphIndex;  // src: GUESS (medium) phoneme slot index
                             if (index < 0x11 && (unsigned)index < table->unk78)
                                 current = *(float*)((char*)table->unk70 + 4 * (unsigned)index);
                         }
                     } else {
-                        int index = this->unk20;  // src: GUESS (medium) phoneme slot index
+                        int index = this->morphIndex;  // src: GUESS (medium) phoneme slot index
                         if (index < 0x10 && (unsigned)index < table->unk98)
                             current = *(float*)((char*)table->unk90 + 4 * (unsigned)index);
                     }
                     if (current != clamped) {
                         if (mode) {
                             if (mode == 1) {
-                                int index = this->unk20;  // src: GUESS (medium) phoneme slot index
+                                int index = this->morphIndex;  // src: GUESS (medium) phoneme slot index
                                 if (index < 0x11) {
                                     *(float*)((char*)table->unk50 + 4 * (unsigned)index) = clamped;
                                     table->unk5C = 0;  // dirty flag for set 1
                                 }
                             } else if (mode == 2) {
-                                int index = this->unk20;  // src: GUESS (medium) phoneme slot index
+                                int index = this->morphIndex;  // src: GUESS (medium) phoneme slot index
                                 if (index < 0x11) {
                                     *(float*)((char*)table->unk70 + 4 * (unsigned)index) = clamped;
                                     table->unk7C = 0;  // dirty flag for set 2
                                 }
                             }
                         } else {
-                            int index = this->unk20;  // src: GUESS (medium) phoneme slot index
+                            int index = this->morphIndex;  // src: GUESS (medium) phoneme slot index
                             if (index < 0x10) {
                                 *(float*)((char*)table->unk90 + 4 * (unsigned)index) = clamped;
                                 table->unk9C = 0;  // dirty flag for set 0
@@ -172,21 +172,21 @@ char BGShkPhonemeController::Init(char* arCInfo /* name src: FO4_PDB */) {
     // Try each lookup in order; the first hit sets the variant and its tag index.
     if (*tagSrc) {
         char variant0 = BSFaceGenUtils_GetFaceGenPhonemeFromText(tagSrc);  // src: GUESS (low)
-        this->unk20 = variant0;
+        this->morphIndex = variant0;
         if (variant0 != (char)0xFF) {
-            this->unk22 = 0;
+            this->morphCategory = 0;
             return 1;
         }
         char variant1 = LookupNameIndexCaseInsensitive(tagSrc);  // src: GUESS (low)
-        this->unk20 = variant1;
+        this->morphIndex = variant1;
         if (variant1 != (char)0xFF) {
-            this->unk22 = 1;
+            this->morphCategory = 1;
             return 1;
         }
         char variant2 = sub_14043ae20(tagSrc);  // src: GUESS (low)
-        this->unk20 = variant2;
+        this->morphIndex = variant2;
         if (variant2 != (char)0xFF) {
-            this->unk22 = 2;
+            this->morphCategory = 2;
             return 1;
         }
     }
@@ -207,7 +207,7 @@ char BGShkPhonemeController::FindTarget(const char* apName /* name src: FO4_PDB 
     selName = (_stricmp(apName, "F") != 0) ? apName : (const char*)str_BSFaceGenNiNodeSkinned;
     ok = this->BShkNonTransformController::FindTarget(selName, (Opaque_140bdd1a0_table__p*)apRoot);  // src: GUESS (low)
     if (ok) {
-        *(unsigned*)&this->unk20 |= 0xFF00u;
+        *(unsigned*)&this->morphIndex |= 0xFF00u;
         obj = this->target;
         if (obj && (node = (Struct_1404224a0_node*)obj->GetRTTI()) != 0) {
             while ((char*)node != BSFaceGenNiNode_ms_RTTI) {
@@ -227,15 +227,15 @@ char BGShkPhonemeController::FindTarget(const char* apName /* name src: FO4_PDB 
             return 0;
         }
     } else {
-        *(unsigned*)&this->unk20 ^= ((*(unsigned*)&this->unk20 ^ ((this->unk21 << 8) - 1)) & 0xFF00u);
+        *(unsigned*)&this->morphIndex ^= ((*(unsigned*)&this->morphIndex ^ ((this->findTargetAttemptsLeft << 8) - 1)) & 0xFF00u);
         prev = this->target;
-        if ((int)((*(unsigned*)&this->unk20 & 0xFFFFFF00u) << 0x10) < 0x1000000) {
+        if ((int)((*(unsigned*)&this->morphIndex & 0xFFFFFF00u) << 0x10) < 0x1000000) {
             if (prev) {
                 this->target = nullptr;
                 if (_InterlockedExchangeAdd((volatile long*)&prev->_refCount, -1) == 1)
                     ((NiRefObject*)prev)->DeleteThis();
             }
-            this->unk21 = 0;
+            this->findTargetAttemptsLeft = 0;
         } else {
             if ((volatile long*)prev != apRoot) {
                 if (apRoot)

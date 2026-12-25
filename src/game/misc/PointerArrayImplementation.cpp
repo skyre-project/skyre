@@ -88,9 +88,9 @@ void** PointerArrayImplementation::Destruct() {
             byteOffset += 8;
         } while (index < this->elementCount);
     }
-    Struct_140c5d900_owner* owner = (Struct_140c5d900_owner*)this->unk28;  // src: GUESS (low) trailing refcounted object
+    Struct_140c5d900_owner* owner = (Struct_140c5d900_owner*)this->dataClass;  // src: GUESS (low) trailing refcounted object
     release_ref((Struct_140c5d900_release_ref_obj*)owner);
-    this->unk28 = 0;
+    this->dataClass = 0;
     hkMemoryAllocator* allocator = (hkMemoryAllocator*)this->allocator;  // src: GUESS (medium) allocator used to free buffer
     *(void**)this = BasicArrayImplementation_hkDataObjectImpl_Ptr_8_vftable;
     int capacity = this->capacityAndFlags;  // src: GUESS (medium) element capacity, sign bit = unowned
@@ -149,7 +149,7 @@ __int64 PointerArrayImplementation::setObject(int index /* src: GUESS (high) */,
 // sub_140c60940  name: PointerArrayImplementation::getClass  // src: LE_MAP (by vtable slot, confidence: high: slot 0x6 of hkDataArrayImpl; the LE vtable of the class has the same number of slots and this function there; 8 of 8 other sourced functions in this slot have the name)
 void* PointerArrayImplementation::getClass() {
     SKD_FN(140c60940);
-    return this->unk28;
+    return this->dataClass;
 }
 
 // sub_140c5d680  name: PointerArrayImplementation::PointerArrayImplementation  // src: GUESS (confidence: medium) (sets vtable, grow-size 0xFFFF and capacity fields, stores a2 and refcount-bumps a3 at +0x28)
@@ -167,6 +167,6 @@ void* PointerArrayImplementation::Construct_140c5d680(hkPooledAllocator* a2, hkD
     if (a3) {
         ++*reinterpret_cast<uint32_t*>(&a3->count);
     }
-    p->unk28 = a3;
+    p->dataClass = a3;
     return self;
 }

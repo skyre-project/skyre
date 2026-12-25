@@ -12,7 +12,7 @@ extern "C" bool sub_140eb91e0(BSArchiveFile* unused, BSAFileEntry* apFile /* nam
             strcpy_s(probePath, 0x104, "Data\\");
             strcat_s(probePath, 0x104, apFileName);
             if (_access(probePath, 0) != -1) {
-                apFile->unk0C &= 0x80000000;
+                apFile->sizeAndFlag &= 0x80000000;
                 return true;
             }
         }

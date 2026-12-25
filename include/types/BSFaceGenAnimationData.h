@@ -112,7 +112,7 @@ struct BSFaceGenAnimationData : public NiExtraData {
     float eyesPitch;                          // 1C0
     uint32_t pad1C4;                          // 1C4  std::uint32_t
     uint64_t unk1C8;                          // 1C8  std::uint64_t
-    uint8_t unk1D0;                           // 1D0  std::uint8_t
+    uint8_t headTrackingEnabled;              // 1D0  std::uint8_t  // src: GUESS (confidence: medium) (starts at 1 and must be nonzero for the head heading and pitch update)
     uint8_t unk1D1;                           // 1D1  std::uint8_t
     uint8_t nk1D2;                            // 1D2  std::uint8_t
     uint8_t unk1D3;                           // 1D3  std::uint8_t
@@ -200,7 +200,7 @@ static_assert(offsetof(BSFaceGenAnimationData, eyesHeading) == 0x1BC, "BSFaceGen
 static_assert(offsetof(BSFaceGenAnimationData, eyesPitch) == 0x1C0, "BSFaceGenAnimationData layout");
 static_assert(offsetof(BSFaceGenAnimationData, pad1C4) == 0x1C4, "BSFaceGenAnimationData layout");
 static_assert(offsetof(BSFaceGenAnimationData, unk1C8) == 0x1C8, "BSFaceGenAnimationData layout");
-static_assert(offsetof(BSFaceGenAnimationData, unk1D0) == 0x1D0, "BSFaceGenAnimationData layout");
+static_assert(offsetof(BSFaceGenAnimationData, headTrackingEnabled) == 0x1D0, "BSFaceGenAnimationData layout");
 static_assert(offsetof(BSFaceGenAnimationData, unk1D1) == 0x1D1, "BSFaceGenAnimationData layout");
 static_assert(offsetof(BSFaceGenAnimationData, nk1D2) == 0x1D2, "BSFaceGenAnimationData layout");
 static_assert(offsetof(BSFaceGenAnimationData, unk1D3) == 0x1D3, "BSFaceGenAnimationData layout");

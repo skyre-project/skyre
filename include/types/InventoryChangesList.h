@@ -12,14 +12,14 @@
 struct InventoryChangesEntryNode;
 
 struct InventoryChangesList {
-    InventoryChangesEntryNode* unk00;         // 00
+    InventoryChangesEntryNode* entryList;     // 00  // src: GUESS (confidence: medium) (head of the item entry list walked by GetWornItem and VisitEntryList)
     void* unk08;                              // 08
     uint32_t unk10;                           // 10  std::uint32_t
     uint32_t unk14;                           // 14  std::uint32_t
 };
 
 static_assert(sizeof(InventoryChangesList) == 0x18, "InventoryChangesList layout");
-static_assert(offsetof(InventoryChangesList, unk00) == 0x00, "InventoryChangesList layout");
+static_assert(offsetof(InventoryChangesList, entryList) == 0x00, "InventoryChangesList layout");
 static_assert(offsetof(InventoryChangesList, unk08) == 0x08, "InventoryChangesList layout");
 static_assert(offsetof(InventoryChangesList, unk10) == 0x10, "InventoryChangesList layout");
 static_assert(offsetof(InventoryChangesList, unk14) == 0x14, "InventoryChangesList layout");

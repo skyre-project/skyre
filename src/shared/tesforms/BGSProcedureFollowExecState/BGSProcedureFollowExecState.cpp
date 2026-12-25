@@ -555,7 +555,7 @@ void BGSProcedureFollowExecState::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS 
         (*reinterpret_cast<void (**)(char*, char*)>(*reinterpret_cast<char**>(obj) + 0xA0))(obj, (char*)buf);
     }
 
-    WriteBytes((char*)buf, &this->unk30[0], 4, 4, 0);
+    WriteBytes((char*)buf, &this->noLineOfSightTime[0], 4, 4, 0);
     WriteBytes((char*)buf, &this->followRadiusMin, 4, 4, 0);
     WriteBytes((char*)buf, &this->followRadiusMax, 4, 4, 0);
 
@@ -564,9 +564,9 @@ void BGSProcedureFollowExecState::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS 
         SmartPtr sp((char*)this->pathingRequest);  // src: GUESS (low)
         (*reinterpret_cast<void (**)(void*, SmartPtr*)>(reinterpret_cast<char*>(stream.data[0]) + 0x60))(&stream, &sp);
 
-        WriteBytes((char*)buf, &this->unk3C[0], 1, 1, 0);
+        WriteBytes((char*)buf, &this->requiresLineOfSight[0], 1, 1, 0);
         WriteBytes((char*)buf, &this->unk3D[0], 1, 1, 0);
-        WriteBytes((char*)buf, &this->unk3E[0], 1, 1, 0);
+        WriteBytes((char*)buf, &this->headtrackTarget[0], 1, 1, 0);
         WriteBytes((char*)buf, &this->warnToLeave, 1, 1, 0);
         WriteBytes((char*)buf, ((Struct_14046fc90_this*)this)->unk40, 1, 1, 0);
     }
@@ -619,7 +619,7 @@ void BGSProcedureFollowExecState::LoadGame(BGSLoadGameBuffer* stream /* src: GUE
         this->endWhenLeaderLeavesLocation = (IAIWorldLocation*)LookupAndCreate(str3.data, &hash3, (char*)stream);
     }
 
-    ReadDword((char*)stream, &this->unk30[0]);
+    ReadDword((char*)stream, &this->noLineOfSightTime[0]);
     ReadDword((char*)stream, &this->followRadiusMin);
     ReadDword((char*)stream, &this->followRadiusMax);
 
@@ -642,9 +642,9 @@ void BGSProcedureFollowExecState::LoadGame(BGSLoadGameBuffer* stream /* src: GUE
         }
     }
 
-    ReadByteFlag((char*)stream, (char*)&this->unk3C[0]);
+    ReadByteFlag((char*)stream, (char*)&this->requiresLineOfSight[0]);
     ReadByteFlag((char*)stream, (char*)&this->unk3D[0]);
-    ReadByteFlag((char*)stream, (char*)&this->unk3E[0]);
+    ReadByteFlag((char*)stream, (char*)&this->headtrackTarget[0]);
     ReadByteFlag((char*)stream, (char*)&this->warnToLeave);
     ReadByteFlag((char*)stream, (char*)((Struct_14046fc90_this*)this)->unk40);
 

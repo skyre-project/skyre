@@ -442,7 +442,7 @@ BSEventNotifyControl BGSSaveLoadManager::ProcessSaveLoadRequest(void** request /
                     if (cmdBlock) cmdPtr = (bgs__saveload__LoadRequest*)sub_14062b950(cmdBlock, (void**)&cmdOut, sub_14159b410((char*)payload), flagBool, false);
                     bgs__saveload__LoadRequest* cmdHold = cmdPtr;  // src: GUESS (medium)
                     if (cmdHold) _InterlockedIncrement((volatile long*)&cmdHold->_refCount);
-                    if ((int)cmdHold->unk0C >= 0)
+                    if ((int)cmdHold->requestFlags >= 0)
                         sub_14062a160(&this->saveLoadThread, &cmdHold);
                     else
                         ((BSTMessageQueue*)&this->mainThreadRequestQueue)->Push(&cmdHold);

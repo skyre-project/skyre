@@ -30,7 +30,7 @@ struct SkyrimVM__EffectEventRelayFunctor : public MagicTarget__ForEachActiveEffe
 
     // flat union member was: const SkyrimVM__EffectEventRelayFunctor_vtbl* vtbl; // classhdr: vtable access
 
-    clib::BSFixedString unk08;                // 08  BSFixedString
+    clib::BSFixedString eventName;            // 08  BSFixedString  // src: GUESS (confidence: high) (passed as the event name to the virtual machine's SendEvent)
     void* unk10;                              // 10
     BSScript__IVirtualMachine* unk18;         // 18  (run time: BSScript::IVirtualMachine)
     void* unk20;                              // 20
@@ -41,7 +41,7 @@ struct SkyrimVM__EffectEventRelayFunctor : public MagicTarget__ForEachActiveEffe
 };
 
 static_assert(sizeof(SkyrimVM__EffectEventRelayFunctor) == 0x28, "SkyrimVM__EffectEventRelayFunctor layout");
-static_assert(offsetof(SkyrimVM__EffectEventRelayFunctor, unk08) == 0x08, "SkyrimVM__EffectEventRelayFunctor layout");
+static_assert(offsetof(SkyrimVM__EffectEventRelayFunctor, eventName) == 0x08, "SkyrimVM__EffectEventRelayFunctor layout");
 static_assert(offsetof(SkyrimVM__EffectEventRelayFunctor, unk10) == 0x10, "SkyrimVM__EffectEventRelayFunctor layout");
 static_assert(offsetof(SkyrimVM__EffectEventRelayFunctor, unk18) == 0x18, "SkyrimVM__EffectEventRelayFunctor layout");
 static_assert(offsetof(SkyrimVM__EffectEventRelayFunctor, unk20) == 0x20, "SkyrimVM__EffectEventRelayFunctor layout");

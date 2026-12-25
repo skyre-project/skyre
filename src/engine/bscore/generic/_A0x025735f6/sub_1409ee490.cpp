@@ -10,14 +10,14 @@ extern "C" void BSScript_Variable_Cleanup(void* v);  // 141491a00
 
 extern "C" void sub_1409ee490(_A0x025735f6__EventCallbackAdapter* self /* src: GUESS (low) */, Variant* variant /* src: GUESS (medium) */) {
     try {
-        REFREventCallbacks__IEventCallback* first = (REFREventCallbacks__IEventCallback*)self->unk18;  // src: GUESS (medium)
+        REFREventCallbacks__IEventCallback* first = (REFREventCallbacks__IEventCallback*)self->eventCallback;  // src: GUESS (medium)
         if (first)
             first->operator_();
-        if (self->unk20) {
-            BSScript_ObjectBindPolicy_UnbindObject((BSScript__ObjectBindPolicy*)self->unk10, &self->unk20);
-            BSScript__Object* second = (BSScript__Object*)self->unk20;  // src: GUESS (medium)
+        if (self->objectToUnbind) {
+            BSScript_ObjectBindPolicy_UnbindObject((BSScript__ObjectBindPolicy*)self->bindPolicy, &self->objectToUnbind);
+            BSScript__Object* second = (BSScript__Object*)self->objectToUnbind;  // src: GUESS (medium)
             if (second) {
-                self->unk20 = 0;
+                self->objectToUnbind = 0;
                 second->ReleaseAndFree();
             }
         }

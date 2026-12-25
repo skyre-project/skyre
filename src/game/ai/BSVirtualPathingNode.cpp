@@ -166,11 +166,11 @@ HandleRefRecord* BSVirtualPathingNode::Construct_141203770(unsigned int* apNavMe
         BSPathingLocation_ctor_b65c0(record);  // src: GUESS (low)
         record->refCountedObject = 0;
         if (apNavMeshInfo) {
-            record->unk2B = 1;  // flag: record was initialised from a source
+            record->locationFlags = 1;  // flag: record was initialised from a source
             BSPathingLocation_SetNavMeshInfo(record, apNavMeshInfo);  // HandleRef::InitFromOwner
-            record->unk00 = apNavMeshInfo[1];
-            record->unk04 = apNavMeshInfo[2];
-            record->unk08 = apNavMeshInfo[3];
+            record->positionX = apNavMeshInfo[1];
+            record->positionY = apNavMeshInfo[2];
+            record->positionZ = apNavMeshInfo[3];
         }
     } catch (...) {
         throw;
@@ -230,10 +230,10 @@ HandleRefRecord* BSVirtualPathingNode::Construct_141203890(Struct_1411b6b80* own
         tag = 7;
         ((void (*)(HandleRefRecord* self, Struct_1411b6b80* owner))BSPathingLocation_SetNavMeshInfo)(obj, owner);  // src: GUESS (low)
     }
-    obj->unk00 = src[0];
-    obj->unk04 = src[1];
-    obj->unk08 = src[2];
-    obj->unk2B = tag;
+    obj->positionX = src[0];
+    obj->positionY = src[1];
+    obj->positionZ = src[2];
+    obj->locationFlags = tag;
     return obj;  // src: GUESS (low)
 }
 
@@ -250,10 +250,10 @@ HandleRefRecord* BSVirtualPathingNode::Construct_141203960(unsigned* record /* s
             state = 3;
             ((void (*)(HandleRefRecord* self, Struct_1411b6b80* p))BSPathingLocation_SetNavMeshInfo)(self, subInit);  // src: GUESS (low)
         }
-        self->unk00 = record[0];
-        self->unk04 = record[1];
-        self->unk08 = record[2];
-        self->unk2B = state;
+        self->positionX = record[0];
+        self->positionY = record[1];
+        self->positionZ = record[2];
+        self->locationFlags = state;
     } catch (...) {
         throw;
     }

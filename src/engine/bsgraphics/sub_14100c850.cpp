@@ -27,10 +27,10 @@ extern "C" long long sub_14100c850(long long context /* src: GUESS (low) */, Ski
     int strides[2];  // src: GUESS (medium)
     long long vertexBuffers[4];  // src: GUESS (medium)
     int offsets[2];  // src: GUESS (medium)
-    if (g_BSGraphics_SetupRenderPass_qword == (long long)geometry->unk10) {
+    if (g_BSGraphics_SetupRenderPass_qword == (long long)geometry->vertexDesc) {
         renderFlags = g_BSGraphics_RenderLocalMap_pStateCache;
     } else {
-        g_BSGraphics_SetupRenderPass_qword = geometry->unk10;
+        g_BSGraphics_SetupRenderPass_qword = geometry->vertexDesc;
         renderFlags = g_BSGraphics_RenderLocalMap_pStateCache | 0x400u;
         g_BSGraphics_RenderLocalMap_pStateCache = renderFlags;
     }
@@ -41,8 +41,8 @@ extern "C" long long sub_14100c850(long long context /* src: GUESS (low) */, Ski
     BSGraphics_State_FlushDeferredState(0);
     // IASetIndexBuffer(ib, DXGI_FORMAT_R16_UINT, offset 0): the offset was missing, so r9 garbage became the offset and skinned
     // meshes (actors) drew nothing or garbage (2026-11-07)
-    ((void (*)(void*, long long, unsigned int, unsigned int))(*(ID3D11DeviceContext_vtbl**)BSGraphics_pContext)->IASetIndexBuffer)(BSGraphics_pContext, (long long)geometry->unk08, 0x39u, 0u);
-    stateKey = geometry->unk10;
+    ((void (*)(void*, long long, unsigned int, unsigned int))(*(ID3D11DeviceContext_vtbl**)BSGraphics_pContext)->IASetIndexBuffer)(BSGraphics_pContext, (long long)geometry->indexBuffer, 0x39u, 0u);
+    stateKey = geometry->vertexDesc;
     offsets[0] = 0;
     strides[0] = (unsigned int)(stateKey * 4) & 0x3Cu;
     offsets[1] = vertexOffset;

@@ -7,7 +7,7 @@ extern "C" char sub_141490200(Struct_141490200* self /* src: GUESS (high) */, u6
     BSScriptPoolEntry* node = self->unk10;  // src: GUESS (medium)
     if (!node) return 0;
     for (;;) {
-        unsigned int count = node->unk68;  // src: GUESS (medium)
+        unsigned int count = node->keyCount;  // src: GUESS (medium)
         unsigned int lo = 0;  // src: GUESS (medium)
         unsigned int hi = count;  // src: GUESS (medium)
         if (count) {

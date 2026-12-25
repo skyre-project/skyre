@@ -195,7 +195,7 @@ BSOStream* BSOStream::Construct_140fe49f0(void* handle__p) {
 long long BSOStream::Destruct() {
     SKD_FN(140fe4af0);
     (*(void**)this) = BSOStream_vftable;
-    Struct_140fe4af0_obj* obj = (Struct_140fe4af0_obj*)this->unk08;  // src: GUESS (medium) owned object at +8
+    Struct_140fe4af0_obj* obj = (Struct_140fe4af0_obj*)this->stream;  // src: GUESS (medium) owned object at +8
     if (obj) {
         _m_prefetchw(&obj->unk10);
         long observed;  // src: GUESS (medium) CAS loop value
@@ -212,7 +212,7 @@ long long BSOStream::Destruct() {
 BSOStream* BSOStream::DeletingDtor(char flags /* src: GUESS (medium) */) {
     SKD_FN(140fe4e90);
     (*(void**)this) = BSOStream_vftable;
-    Struct_140fe4e90_refObj* refObj = (Struct_140fe4e90_refObj*)this->unk08;  // src: GUESS (medium) refcounted member at +0x8
+    Struct_140fe4e90_refObj* refObj = (Struct_140fe4e90_refObj*)this->stream;  // src: GUESS (medium) refcounted member at +0x8
     if (refObj) {
         _m_prefetchw(&refObj->unk10);
         long refCount;  // src: GUESS (medium) refcount field at +0x10 of refObj

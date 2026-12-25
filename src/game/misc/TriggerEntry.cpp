@@ -100,7 +100,7 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memory
 // sub_140408a30  name: TriggerEntry::`scalar deleting destructor'  // src: LE_MAP (??_GTriggerEntry@@UAEPAXI@Z, matched by vtable slot 0x0 of TriggerEntry)
 TriggerEntry* TriggerEntry::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140408a30);
-    sub_140407030(&this->unk28[0]);
+    sub_140407030(&this->visitors[0]);
     *(char**)this = bhkTTNode_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_20_6_vftable;
     // bit 0 requests releasing the object (0x60 bytes), likely a delete-style flag
     if (flags & 1)
@@ -137,10 +137,10 @@ char TriggerEntry::HandleCollidableInTrigger(hkpCollidable* refA /* src: GUESS (
                        (actor && Actor_IsKnockedDown(actor));
     if (needsCheck && !passesCheck)
         return 0;
-    if (!FormIDFlagSet_TestAndSet(&this->unk28[0], form))
+    if (!FormIDFlagSet_TestAndSet(&this->visitors[0], form))
         return 0;
     float threshold = *(float*)fTriggerEventDelayMS_Havok;  // src: GUESS (low) compared against sub_140408f80 result
-    if (BSPrecisionTimeStamp_ElapsedTime(&this->unk58) <= threshold)
+    if (BSPrecisionTimeStamp_ElapsedTime(&this->lastNewVisitorTime) <= threshold)
         return 0;
     unsigned outValue;  // src: GUESS (low) out-param of sub_1402f60c0
     unsigned* handle = form->GetHandle(&outValue);

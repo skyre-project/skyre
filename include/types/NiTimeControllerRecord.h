@@ -12,8 +12,8 @@
 
 struct NiTimeControllerRecord {
     unsigned char _pad_0[0x38];
-    void* unk38;                              // 38
-    void* unk40;                              // 40
+    void* target;                             // 38  // src: GUESS (confidence: high) (used as the NiObjectNET whose controllers are converted)
+    void* nextController;                     // 40  // src: GUESS (confidence: high) (RecurseScene follows it to the next record; ConvertPathController relinks it)
     uint8_t flags;                            // 48  std::uint8_t  // src: GUESS (confidence: medium) +0x48 (old: unk48)
     unsigned char _pad_49[0x7];
     void* unk50;                              // 50
@@ -28,8 +28,8 @@ struct NiTimeControllerRecord {
 };
 
 static_assert(sizeof(NiTimeControllerRecord) == 0x88, "NiTimeControllerRecord layout");
-static_assert(offsetof(NiTimeControllerRecord, unk38) == 0x38, "NiTimeControllerRecord layout");
-static_assert(offsetof(NiTimeControllerRecord, unk40) == 0x40, "NiTimeControllerRecord layout");
+static_assert(offsetof(NiTimeControllerRecord, target) == 0x38, "NiTimeControllerRecord layout");
+static_assert(offsetof(NiTimeControllerRecord, nextController) == 0x40, "NiTimeControllerRecord layout");
 static_assert(offsetof(NiTimeControllerRecord, flags) == 0x48, "NiTimeControllerRecord layout");
 static_assert(offsetof(NiTimeControllerRecord, unk50) == 0x50, "NiTimeControllerRecord layout");
 static_assert(offsetof(NiTimeControllerRecord, unk58) == 0x58, "NiTimeControllerRecord layout");

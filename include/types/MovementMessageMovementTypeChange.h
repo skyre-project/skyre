@@ -34,10 +34,10 @@ struct MovementMessageMovementTypeChange : public MovementMessage {
 
     // flat union member was: const MovementMessageMovementTypeChange_vtbl* vtbl; // classhdr: vtable access
 
-    clib::BSFixedString unk10;                // 10  BSFixedString
-    uint8_t unk18[56];                        // 18  std::uint8_t [0x38]  // src: SHAPE (embedded object: its address taken at 2 sites in 2 functions, never read at +0; extent up to the next offset our code touches; no type evidence)
-    clib::BSFixedString unk50;                // 50  BSFixedString
-    uint8_t unk58[56];                        // 58  std::uint8_t [0x38]  // src: SHAPE (embedded object: its address taken at 2 sites in 2 functions, never read at +0; extent up to the next offset our code touches; no type evidence)
+    clib::BSFixedString oldTypeName;          // 10  BSFixedString  // src: GUESS (confidence: medium) (name of the first movement type passed to the constructor)
+    uint8_t oldTypeData[56];                  // 18  std::uint8_t [0x38]  // src: SHAPE (embedded object: its address taken at 2 sites in 2 functions, never read at +0; extent up to the next offset our code touches; no type evidence)  // src: GUESS (confidence: medium) (data block of the first movement type, compared with the second one's)
+    clib::BSFixedString newTypeName;          // 50  BSFixedString  // src: GUESS (confidence: medium) (name of the second movement type, whose state is applied when it differs)
+    uint8_t newTypeData[56];                  // 58  std::uint8_t [0x38]  // src: SHAPE (embedded object: its address taken at 2 sites in 2 functions, never read at +0; extent up to the next offset our code touches; no type evidence)  // src: GUESS (confidence: medium) (data block of the second movement type, applied to the movement controller)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD MovementMessageMovementTypeChange* Construct(void* firstArg /* src: GUESS (low) */, void* secondArg /* src: GUESS (low) */);           // sub_1407a7340
@@ -50,7 +50,7 @@ struct MovementMessageMovementTypeChange : public MovementMessage {
 
 static_assert(sizeof(MovementMessageMovementTypeChange) == 0x90, "MovementMessageMovementTypeChange layout");
 static_assert(offsetof(MovementMessageMovementTypeChange, _refCount) == 0x08, "MovementMessageMovementTypeChange layout");
-static_assert(offsetof(MovementMessageMovementTypeChange, unk10) == 0x10, "MovementMessageMovementTypeChange layout");
-static_assert(offsetof(MovementMessageMovementTypeChange, unk18) == 0x18, "MovementMessageMovementTypeChange layout");
-static_assert(offsetof(MovementMessageMovementTypeChange, unk50) == 0x50, "MovementMessageMovementTypeChange layout");
-static_assert(offsetof(MovementMessageMovementTypeChange, unk58) == 0x58, "MovementMessageMovementTypeChange layout");
+static_assert(offsetof(MovementMessageMovementTypeChange, oldTypeName) == 0x10, "MovementMessageMovementTypeChange layout");
+static_assert(offsetof(MovementMessageMovementTypeChange, oldTypeData) == 0x18, "MovementMessageMovementTypeChange layout");
+static_assert(offsetof(MovementMessageMovementTypeChange, newTypeName) == 0x50, "MovementMessageMovementTypeChange layout");
+static_assert(offsetof(MovementMessageMovementTypeChange, newTypeData) == 0x58, "MovementMessageMovementTypeChange layout");

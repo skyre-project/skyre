@@ -249,7 +249,7 @@ __forceinline void* MovieEvent(MenuControls* controls, InputEvent* event) {
         const TagScope tag(0x46);
         return NewMouseEvent(kMouseMoved);
     }
-    if (event->eventType == kChar && ControlMap_pInstance->unk128) {
+    if (event->eventType == kChar && ControlMap_pInstance->textInputCount) {
         const TagScope tag(0x46);
         return AppendFixedEntry(g_BSInputDeviceManager_ctor_ptr, ((const CharEvent*)event)->keyCode, 0);  // CharEvent::keycode
     }
@@ -267,7 +267,7 @@ BSEventNotifyControl MenuControls::ProcessEvent(InputEvent* const* events, BSTEv
     using namespace menu_input;
     this->directionHandler->pad2A = false;
     g_MenuControls_ProcessEvent_5f020_flag_2 = false;
-    if (this->unk83) return (BSEventNotifyControl)kContinue;
+    if (this->isAppConstrained) return (BSEventNotifyControl)kContinue;
     for (InputEvent* event = *events; event; event = event->next) {
         const bool isGamepadConnected = event->eventType == kDeviceConnect && event->device == kGamepad;
         if (isGamepadConnected) sub_14116b270(UI_pInstance);
@@ -280,7 +280,7 @@ BSEventNotifyControl MenuControls::ProcessEvent(InputEvent* const* events, BSTEv
         if (!this->remapMode) SendUserEvent(event);
         if (void* const forMovie = MovieEvent(this, event)) SendToMovie(forMovie);
     }
-    if (!this->directionHandler->pad2A) this->directionHandler->unk29 = false;
+    if (!this->directionHandler->pad2A) this->directionHandler->isBlockedUntilRelease = false;
     return (BSEventNotifyControl)kContinue;
 }
 

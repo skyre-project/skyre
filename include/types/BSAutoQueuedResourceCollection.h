@@ -16,7 +16,7 @@ struct BSAutoQueuedResourceCollection {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~BSAutoQueuedResourceCollection();   // slot 000 (no vtable struct)
 
-    void* unk08;                              // 08
+    void* queuedHandles;                      // 08  // src: GUESS (confidence: medium) (destructors queue and release it; vtables name the held QueuedHandles types)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void Destruct_TESModelAndAnimationHandles(); // sub_140151fc0
@@ -33,4 +33,4 @@ struct BSAutoQueuedResourceCollection {
 };
 
 static_assert(sizeof(BSAutoQueuedResourceCollection) == 0x10, "BSAutoQueuedResourceCollection layout");
-static_assert(offsetof(BSAutoQueuedResourceCollection, unk08) == 0x08, "BSAutoQueuedResourceCollection layout");
+static_assert(offsetof(BSAutoQueuedResourceCollection, queuedHandles) == 0x08, "BSAutoQueuedResourceCollection layout");

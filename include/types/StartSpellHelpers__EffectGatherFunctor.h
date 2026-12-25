@@ -27,11 +27,11 @@ struct StartSpellHelpers__EffectGatherFunctor : public MagicTarget__ForEachActiv
 
     // flat union member was: const StartSpellHelpers__EffectGatherFunctor_vtbl* vtbl; // classhdr: vtable access
 
-    clib::BSTArray<void> unk08;               // 08  BSTArray<void>
+    clib::BSTArray<void> gatheredEffects;     // 08  BSTArray<void>  // src: GUESS (confidence: high) (visitor appends each matching active effect to this array)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD StartSpellHelpers__EffectGatherFunctor* Destruct_1405d47d0(char deleteFlags /* src: GUESS (high) */); // sub_1405d47d0
 };
 
 static_assert(sizeof(StartSpellHelpers__EffectGatherFunctor) == 0x20, "StartSpellHelpers__EffectGatherFunctor layout");
-static_assert(offsetof(StartSpellHelpers__EffectGatherFunctor, unk08) == 0x08, "StartSpellHelpers__EffectGatherFunctor layout");
+static_assert(offsetof(StartSpellHelpers__EffectGatherFunctor, gatheredEffects) == 0x08, "StartSpellHelpers__EffectGatherFunctor layout");

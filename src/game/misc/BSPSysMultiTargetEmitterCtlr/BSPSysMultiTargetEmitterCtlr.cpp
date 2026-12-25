@@ -279,7 +279,7 @@ void BSPSysMultiTargetEmitterCtlr::Destruct() {
     SKD_FN(140ff5240);
     (*(void**)this) = BSPSysMultiTargetEmitterCtlr_vftable;  // reset to this class's vtable before releasing members
     this->masterParticleSystem = nullptr;  // drop the master particle system reference
-    crt_NiFree((char*)this->unk80);
+    crt_NiFree((char*)this->emitTimes);
     NiBoolInterpolator* boolInterp = (NiBoolInterpolator*)(this->emitterActiveInterpolator);  // src: GUESS (medium) (refcounted object released here)
     if (boolInterp && _InterlockedExchangeAdd((volatile long*)&boolInterp->_refCount, -1) == 1)
         boolInterp->DeleteThis();
@@ -346,7 +346,7 @@ BSPSysMultiTargetEmitterCtlr* BSPSysMultiTargetEmitterCtlr::DeletingDtor(char fr
     SKD_FN(140ff5a30);
     (*(void**)this) = BSPSysMultiTargetEmitterCtlr_vftable;
     this->masterParticleSystem = nullptr;
-    crt_NiFree((char*)this->unk80);
+    crt_NiFree((char*)this->emitTimes);
     // Release the reference held in unk60 (refcount at +8, slot 1 frees it).
     NiBoolInterpolator* held = (NiBoolInterpolator*)this->emitterActiveInterpolator;  // src: GUESS (low)
     if (held && _InterlockedExchangeAdd((long*)&held->_refCount, -1) == 1)

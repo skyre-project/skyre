@@ -38,8 +38,8 @@ extern "C" int sub_140f24be0(float tolerance /* src: GUESS (low) */, NiCollision
     listB = ownerB->listNode;
     if (!listB)
         return 0;
-    countA = listA->unk74;
-    countB = listB->unk74;
+    countA = listA->triangleCount;
+    countB = listB->triangleCount;
     outerIdx = 0;
     savedCountA = countA;
     if (!countA)
@@ -77,7 +77,7 @@ found:
     outSlots->triangleA = (__int64)pairLocalA;
     outSlots->triangleB = (__int64)pairLocalB;
     *outFound = 1;
-    r = NiCollisionData_FindCollisionProcessing(listA, outSlots, listA->unk30, listB->unk30);
+    r = NiCollisionData_FindCollisionProcessing(listA, outSlots, listA->propagationMode, listB->propagationMode);
     if (r != 1) {
         if (r == 2)
             return 0;

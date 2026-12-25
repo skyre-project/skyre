@@ -123,9 +123,9 @@ struct BSMeshLODTriShape : public BSTriShape {
 
     // flat union member was: const BSMeshLODTriShape_vtbl* vtbl;           // classhdr: vtable access
 
-    uint32_t unk160;                          // 160  std::uint32_t
-    uint32_t unk164;                          // 164  std::uint32_t
-    uint32_t unk168;                          // 168  std::uint32_t
+    uint32_t lod0TriangleCount;               // 160  std::uint32_t  // src: GUESS (confidence: high) (first of three per-LOD counts that GetStartIndex sums by level)
+    uint32_t lod1TriangleCount;               // 164  std::uint32_t  // src: GUESS (confidence: high) (second of the three per-LOD counts, streamed with the first as one block)
+    uint32_t lod2TriangleCount;               // 168  std::uint32_t  // src: GUESS (confidence: medium) (third of the three per-LOD counts in the 0xC bytes loaded and cloned)
     unsigned char _pad_16C[0x4];
 
     // ---- class methods (classhdr.py) ----
@@ -170,7 +170,7 @@ static_assert(offsetof(BSMeshLODTriShape, alphaProperty) == 0x120, "BSMeshLODTri
 static_assert(offsetof(BSMeshLODTriShape, shaderProperty) == 0x128, "BSMeshLODTriShape layout");
 static_assert(offsetof(BSMeshLODTriShape, skinInstance) == 0x130, "BSMeshLODTriShape layout");
 static_assert(offsetof(BSMeshLODTriShape, rendererData) == 0x138, "BSMeshLODTriShape layout");
-static_assert(offsetof(BSMeshLODTriShape, unk140) == 0x140, "BSMeshLODTriShape layout");
+static_assert(offsetof(BSMeshLODTriShape, particleDataBlock) == 0x140, "BSMeshLODTriShape layout");
 static_assert(offsetof(BSMeshLODTriShape, vertexDesc) == 0x148, "BSMeshLODTriShape layout");
 static_assert(offsetof(BSMeshLODTriShape, type) == 0x150, "BSMeshLODTriShape layout");
 static_assert(offsetof(BSMeshLODTriShape, pad151) == 0x151, "BSMeshLODTriShape layout");
@@ -179,6 +179,6 @@ static_assert(offsetof(BSMeshLODTriShape, pad154) == 0x154, "BSMeshLODTriShape l
 static_assert(offsetof(BSMeshLODTriShape, triangleCount) == 0x158, "BSMeshLODTriShape layout");
 static_assert(offsetof(BSMeshLODTriShape, vertexCount) == 0x15A, "BSMeshLODTriShape layout");
 static_assert(offsetof(BSMeshLODTriShape, pad15C) == 0x15C, "BSMeshLODTriShape layout");
-static_assert(offsetof(BSMeshLODTriShape, unk160) == 0x160, "BSMeshLODTriShape layout");
-static_assert(offsetof(BSMeshLODTriShape, unk164) == 0x164, "BSMeshLODTriShape layout");
-static_assert(offsetof(BSMeshLODTriShape, unk168) == 0x168, "BSMeshLODTriShape layout");
+static_assert(offsetof(BSMeshLODTriShape, lod0TriangleCount) == 0x160, "BSMeshLODTriShape layout");
+static_assert(offsetof(BSMeshLODTriShape, lod1TriangleCount) == 0x164, "BSMeshLODTriShape layout");
+static_assert(offsetof(BSMeshLODTriShape, lod2TriangleCount) == 0x168, "BSMeshLODTriShape layout");

@@ -16,7 +16,7 @@ struct BSScriptPoolEntry {
     BSScriptPoolEntry* next;                  // 30  // src: GUESS (confidence: medium) +0x30 (old: unk30)
     uint64_t unk38;                           // 38  std::uint64_t
     unsigned char _pad_40[0x28];
-    int32_t unk68;                            // 68  std::int32_t
+    int32_t keyCount;                         // 68  std::int32_t  // src: GUESS (confidence: high) (tree search uses it as the upper bound of the node's sorted keys)
     unsigned char _pad_6C[0x4];
 };
 
@@ -24,4 +24,4 @@ static_assert(sizeof(BSScriptPoolEntry) == 0x70, "BSScriptPoolEntry layout");
 static_assert(offsetof(BSScriptPoolEntry, unk00) == 0x00, "BSScriptPoolEntry layout");
 static_assert(offsetof(BSScriptPoolEntry, next) == 0x30, "BSScriptPoolEntry layout");
 static_assert(offsetof(BSScriptPoolEntry, unk38) == 0x38, "BSScriptPoolEntry layout");
-static_assert(offsetof(BSScriptPoolEntry, unk68) == 0x68, "BSScriptPoolEntry layout");
+static_assert(offsetof(BSScriptPoolEntry, keyCount) == 0x68, "BSScriptPoolEntry layout");

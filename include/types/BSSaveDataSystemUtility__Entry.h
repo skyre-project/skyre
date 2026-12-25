@@ -30,16 +30,16 @@ struct BSSaveDataSystemUtility__Entry {
     uint32_t unk128;                          // 128  std::uint32_t
     uint32_t pad12C;                          // 12C  std::uint32_t
     clib::BSString locationName;              // 130  BSString
-    clib::BSString unk140;                    // 140  BSString
+    clib::BSString playTimeText;              // 140  BSString  // src: GUESS (confidence: medium) (file name token between the location and the date, filled by ParseFileName)
     clib::BSString characterName;             // 150  BSString
-    void* unk160;                             // 160
+    void* headerData;                         // 160  // src: GUESS (confidence: medium) (bytes loaded through a load buffer into the new save list entry's header)
     uint32_t unk168;                          // 168  std::uint32_t
     uint32_t pad16C;                          // 16C  std::uint32_t
     uint64_t unk170;                          // 170  std::uint64_t
     uint32_t unk178;                          // 178  std::uint32_t
     uint32_t saveNumber;                      // 17C  std::uint32_t
     uint32_t characterID;                     // 180  std::uint32_t
-    uint32_t unk184;                          // 184  std::uint32_t
+    uint32_t headerDataSize;                  // 184  std::uint32_t  // src: GUESS (confidence: medium) (byte count copied from the data pointer into the load buffer)
     bool fileNameValid;                       // 188
     bool modded;                              // 189
     uint8_t unk18A;                           // 18A  std::uint8_t
@@ -66,16 +66,16 @@ static_assert(offsetof(BSSaveDataSystemUtility__Entry, unk120) == 0x120, "BSSave
 static_assert(offsetof(BSSaveDataSystemUtility__Entry, unk128) == 0x128, "BSSaveDataSystemUtility__Entry layout");
 static_assert(offsetof(BSSaveDataSystemUtility__Entry, pad12C) == 0x12C, "BSSaveDataSystemUtility__Entry layout");
 static_assert(offsetof(BSSaveDataSystemUtility__Entry, locationName) == 0x130, "BSSaveDataSystemUtility__Entry layout");
-static_assert(offsetof(BSSaveDataSystemUtility__Entry, unk140) == 0x140, "BSSaveDataSystemUtility__Entry layout");
+static_assert(offsetof(BSSaveDataSystemUtility__Entry, playTimeText) == 0x140, "BSSaveDataSystemUtility__Entry layout");
 static_assert(offsetof(BSSaveDataSystemUtility__Entry, characterName) == 0x150, "BSSaveDataSystemUtility__Entry layout");
-static_assert(offsetof(BSSaveDataSystemUtility__Entry, unk160) == 0x160, "BSSaveDataSystemUtility__Entry layout");
+static_assert(offsetof(BSSaveDataSystemUtility__Entry, headerData) == 0x160, "BSSaveDataSystemUtility__Entry layout");
 static_assert(offsetof(BSSaveDataSystemUtility__Entry, unk168) == 0x168, "BSSaveDataSystemUtility__Entry layout");
 static_assert(offsetof(BSSaveDataSystemUtility__Entry, pad16C) == 0x16C, "BSSaveDataSystemUtility__Entry layout");
 static_assert(offsetof(BSSaveDataSystemUtility__Entry, unk170) == 0x170, "BSSaveDataSystemUtility__Entry layout");
 static_assert(offsetof(BSSaveDataSystemUtility__Entry, unk178) == 0x178, "BSSaveDataSystemUtility__Entry layout");
 static_assert(offsetof(BSSaveDataSystemUtility__Entry, saveNumber) == 0x17C, "BSSaveDataSystemUtility__Entry layout");
 static_assert(offsetof(BSSaveDataSystemUtility__Entry, characterID) == 0x180, "BSSaveDataSystemUtility__Entry layout");
-static_assert(offsetof(BSSaveDataSystemUtility__Entry, unk184) == 0x184, "BSSaveDataSystemUtility__Entry layout");
+static_assert(offsetof(BSSaveDataSystemUtility__Entry, headerDataSize) == 0x184, "BSSaveDataSystemUtility__Entry layout");
 static_assert(offsetof(BSSaveDataSystemUtility__Entry, fileNameValid) == 0x188, "BSSaveDataSystemUtility__Entry layout");
 static_assert(offsetof(BSSaveDataSystemUtility__Entry, modded) == 0x189, "BSSaveDataSystemUtility__Entry layout");
 static_assert(offsetof(BSSaveDataSystemUtility__Entry, unk18A) == 0x18A, "BSSaveDataSystemUtility__Entry layout");

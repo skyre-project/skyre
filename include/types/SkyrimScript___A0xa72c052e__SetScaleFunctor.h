@@ -16,9 +16,9 @@ struct SkyrimScript___A0xa72c052e__SetScaleFunctor {
 
     uint32_t _refCount;                       // 08  mutable volatile std::uint32_t
     uint32_t stackID;                         // 0C  VMStackID
-    uint8_t unk10[4];                         // 10  std::uint8_t [0x4]
+    uint8_t targetHandle[4];                  // 10  std::uint8_t [0x4]  // src: GUESS (confidence: high) (resolved to the reference whose scale is set)
     float scale;                              // 14  // src: COMMUNITY +0x14 (old: unk14)
-    void* unk18;                              // 18
+    void* virtualMachine;                     // 18  // src: GUESS (confidence: high) (the virtual machine from GameVM, used to post errors)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD bool IsTargetValidInRange(void* other /* src: GUESS (medium) */); // sub_140a49ad0
@@ -30,6 +30,6 @@ struct SkyrimScript___A0xa72c052e__SetScaleFunctor {
 static_assert(sizeof(SkyrimScript___A0xa72c052e__SetScaleFunctor) == 0x20, "SkyrimScript___A0xa72c052e__SetScaleFunctor layout");
 static_assert(offsetof(SkyrimScript___A0xa72c052e__SetScaleFunctor, _refCount) == 0x08, "SkyrimScript___A0xa72c052e__SetScaleFunctor layout");
 static_assert(offsetof(SkyrimScript___A0xa72c052e__SetScaleFunctor, stackID) == 0x0C, "SkyrimScript___A0xa72c052e__SetScaleFunctor layout");
-static_assert(offsetof(SkyrimScript___A0xa72c052e__SetScaleFunctor, unk10) == 0x10, "SkyrimScript___A0xa72c052e__SetScaleFunctor layout");
+static_assert(offsetof(SkyrimScript___A0xa72c052e__SetScaleFunctor, targetHandle) == 0x10, "SkyrimScript___A0xa72c052e__SetScaleFunctor layout");
 static_assert(offsetof(SkyrimScript___A0xa72c052e__SetScaleFunctor, scale) == 0x14, "SkyrimScript___A0xa72c052e__SetScaleFunctor layout");
-static_assert(offsetof(SkyrimScript___A0xa72c052e__SetScaleFunctor, unk18) == 0x18, "SkyrimScript___A0xa72c052e__SetScaleFunctor layout");
+static_assert(offsetof(SkyrimScript___A0xa72c052e__SetScaleFunctor, virtualMachine) == 0x18, "SkyrimScript___A0xa72c052e__SetScaleFunctor layout");

@@ -35,7 +35,7 @@ struct BGSBipedModelList : public BaseFormComponent {
 
     // flat union member was: const BGSBipedModelList_vtbl* vtbl;           // classhdr: vtable access
 
-    BGSListForm* unk08;                       // 08  (retail code: BGSListForm)
+    BGSListForm* modelList;                   // 08  (retail code: BGSListForm)  // src: GUESS (confidence: high) (the BGSListForm resolved from the loaded form ID and copied by the component)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD long long CopyFrom(void* src /* src: GUESS (medium) */); // sub_1401d1f40
@@ -44,4 +44,4 @@ struct BGSBipedModelList : public BaseFormComponent {
 };
 
 static_assert(sizeof(BGSBipedModelList) == 0x10, "BGSBipedModelList layout");
-static_assert(offsetof(BGSBipedModelList, unk08) == 0x08, "BGSBipedModelList layout");
+static_assert(offsetof(BGSBipedModelList, modelList) == 0x08, "BGSBipedModelList layout");

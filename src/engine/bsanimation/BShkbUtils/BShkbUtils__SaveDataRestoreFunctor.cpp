@@ -543,12 +543,12 @@ static __forceinline void Restore(Functor* self, hkbContext* context, hkbBehavio
     bool isChanged = hadTransitions;
     if (stateId != kNone) {
         context->eventTriggeredTransition = false;
-        const auto* data = (const SavedData*)self->unk08;
+        const auto* data = (const SavedData*)self->saveData;
         const unsigned end = saved.firstTransition + saved.numTransitions;
         const unsigned count = data->transitions->count;
         const unsigned last = end < count ? end : count;
         for (unsigned i = saved.firstTransition; i < last; ++i)
-            RestoreTransition(self, context, root, machine, ((const SavedData*)self->unk08)->transitions->items[i], i == saved.firstTransition);
+            RestoreTransition(self, context, root, machine, ((const SavedData*)self->saveData)->transitions->items[i], i == saved.firstTransition);
         if (machine->currentStateID != stateId) {
             sub_140c40d00(self, context, machine, stateId);
             return;
@@ -599,7 +599,7 @@ char BShkbUtils__SaveDataRestoreFunctor::RestoreModifier(uintptr_t record /* src
             char** def = (char**)InputEvent_QUserEvent_7eed0();
             BSFixedString_assign_b11e0(&fs.data, def);
         }
-        Struct_140c3f7c0_tbl* tbl = (Struct_140c3f7c0_tbl*)*(uintptr_t*)((uintptr_t)this->unk08 + 0x18);
+        Struct_140c3f7c0_tbl* tbl = (Struct_140c3f7c0_tbl*)*(uintptr_t*)((uintptr_t)this->saveData + 0x18);
         unsigned hash;
         BSCRC32_CRC_8Bytes(&hash, (unsigned long long)fs.data);
         uintptr_t entries = *(uintptr_t*)tbl->unk28;
@@ -626,7 +626,7 @@ char BShkbUtils__SaveDataRestoreFunctor::RestoreModifier(uintptr_t record /* src
             char** def = (char**)InputEvent_QUserEvent_7eed0();
             BSFixedString_assign_b11e0(&fs.data, def);
         }
-        Struct_140c3f7c0_tbl* tbl = (Struct_140c3f7c0_tbl*)*(uintptr_t*)((uintptr_t)this->unk08 + 0x30);
+        Struct_140c3f7c0_tbl* tbl = (Struct_140c3f7c0_tbl*)*(uintptr_t*)((uintptr_t)this->saveData + 0x30);
         unsigned hash;
         BSCRC32_CRC_8Bytes(&hash, (unsigned long long)fs.data);
         uintptr_t entries = *(uintptr_t*)tbl->unk28;
@@ -655,7 +655,7 @@ char BShkbUtils__SaveDataRestoreFunctor::RestoreModifier(uintptr_t record /* src
         }
         ScrapVec vec1;
         ScrapVec vec2;
-        Struct_140c3f7c0_tbl* tbl = (Struct_140c3f7c0_tbl*)*(uintptr_t*)((uintptr_t)this->unk08 + 0x38);
+        Struct_140c3f7c0_tbl* tbl = (Struct_140c3f7c0_tbl*)*(uintptr_t*)((uintptr_t)this->saveData + 0x38);
         unsigned hash;
         BSCRC32_CRC_8Bytes(&hash, (unsigned long long)fs.data);
         uintptr_t entries = *(uintptr_t*)tbl->unk28;
@@ -722,7 +722,7 @@ char BShkbUtils__SaveDataRestoreFunctor::RestoreModifier(uintptr_t record /* src
             char** def = (char**)InputEvent_QUserEvent_7eed0();
             BSFixedString_assign_b11e0(&fs.data, def);
         }
-        Struct_140c3f7c0_tbl* tbl = (Struct_140c3f7c0_tbl*)*(uintptr_t*)((uintptr_t)this->unk08 + 0x40);
+        Struct_140c3f7c0_tbl* tbl = (Struct_140c3f7c0_tbl*)*(uintptr_t*)((uintptr_t)this->saveData + 0x40);
         unsigned hash;
         BSCRC32_CRC_8Bytes(&hash, (unsigned long long)fs.data);
         uintptr_t entries = *(uintptr_t*)tbl->unk28;
@@ -744,7 +744,7 @@ char BShkbUtils__SaveDataRestoreFunctor::RestoreModifier(uintptr_t record /* src
         void* const* def = (void* const*)InputEvent_QUserEvent_7eed0();
         FixedStr fs(def);
         BSFixedString_write((u64*)&fs.data, (const char*)(*(uintptr_t*)((Struct_140c3f7c0_target*)target)->unk38 & ~1ULL));
-        Struct_140c3f7c0_tbl* tbl = (Struct_140c3f7c0_tbl*)*(uintptr_t*)((uintptr_t)this->unk08 + 0x28);
+        Struct_140c3f7c0_tbl* tbl = (Struct_140c3f7c0_tbl*)*(uintptr_t*)((uintptr_t)this->saveData + 0x28);
         unsigned hash;
         BSCRC32_CRC_8Bytes(&hash, (unsigned long long)fs.data);
         uintptr_t entries = *(uintptr_t*)tbl->unk28;
@@ -771,7 +771,7 @@ char BShkbUtils__SaveDataRestoreFunctor::RestoreModifier(uintptr_t record /* src
             char** def = (char**)InputEvent_QUserEvent_7eed0();
             BSFixedString_assign_b11e0(&fs.data, def);
         }
-        Struct_140c3f7c0_tbl* tbl = (Struct_140c3f7c0_tbl*)*(uintptr_t*)((uintptr_t)this->unk08 + 0x48);
+        Struct_140c3f7c0_tbl* tbl = (Struct_140c3f7c0_tbl*)*(uintptr_t*)((uintptr_t)this->saveData + 0x48);
         unsigned hash;
         BSCRC32_CRC_8Bytes(&hash, (unsigned long long)fs.data);
         uintptr_t entries = *(uintptr_t*)tbl->unk28;
@@ -824,7 +824,7 @@ char BShkbUtils__SaveDataRestoreFunctor::RestorePoseState(char* ctx /* src: GUES
         BSFixedString_assign_b11e0((char**)&h, (char**)defaultName);
     }
 
-    table = ((Struct_140c3fea0_unk08*)this->unk08)->unk58;
+    table = ((Struct_140c3fea0_unk08*)this->saveData)->unk58;
     BSCRC32_CRC_8Bytes(&hash, (unsigned long long)h.s);
 
     if (table->unk28) {
@@ -877,13 +877,13 @@ bool BShkbUtils__SaveDataRestoreFunctor::sub_140c3f5e0(void* context__p, BSSynch
     NodePath path;  // src: GUESS (high)
     ((char* (*)(hkbBehaviorGraph* graph, void* nodeName, void* path))BShkbUtils_BuildNodePath)(context->graph, &generator->name, &path);
     const SavedName name(path.CStr());  // src: GUESS (high)
-    if (const SavedClip* found = FindClip(((const SaveData*)this->unk08)->synchronizedClips, name)) {
+    if (const SavedClip* found = FindClip(((const SaveData*)this->saveData)->synchronizedClips, name)) {
         const SavedClip saved = *found;  // src: GUESS (high)
         generator->leadCharacter = saved.leadCharacter;
         generator->atMark = saved.atMark;
-        *(Transform*)generator->unk80 = saved.unk80;
-        *(Transform*)generator->unkE0 = saved.unkE0;
-        *(Transform*)generator->unkB0 = saved.unkB0;
+        *(Transform*)generator->startMarkWorldTranslation = saved.unk80;
+        *(Transform*)generator->startMarkModel = saved.unkE0;
+        *(Transform*)generator->endMarkWorld = saved.unkB0;
     }
     return true;
 }
@@ -906,7 +906,7 @@ bool BShkbUtils__SaveDataRestoreFunctor::sub_140c40020(hkbContext* context, hkbS
     if (numTransitions > 0)
         hkbStateMachine_endTransition(machine, numTransitions - 1, context);
     if (root && behavior) {
-        if (const SavedState* found = FindSavedState(((const SavedData*)self->unk08)->states, sharedPath.text)) {
+        if (const SavedState* found = FindSavedState(((const SavedData*)self->saveData)->states, sharedPath.text)) {
             saved.stateName.Set(found->stateName);
             saved.stateId = found->stateId;
             saved.firstTransition = found->firstTransition;

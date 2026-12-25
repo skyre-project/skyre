@@ -263,11 +263,11 @@ NiObject* NiLookAtInterpolator::CreateClone(void* cloning /* src: GUESS (medium)
     clone->unk18 = newFlags ^ (((short)this->flags ^ newFlags) & 6);
     clone->unk20 = (long long)this->pkLookAt;
     BSFixedString_assign_b11e0((char**)&clone->unk28, (char**)g_EmptyFS);  // src: GUESS (low)
-    clone->unk30 = (*(int*)&this->unk30.x);
-    clone->unk34 = (*(int*)&this->unk30.y);
-    clone->unk38 = (*(int*)&this->unk30.z);
-    (*(__m128i*)&clone->unk3C) = *(__m128i*)&this->unk3C;  // src: GUESS (confidence: medium) (read off the code: member none)
-    clone->unk4C = (*(int*)&this->unk4C);
+    clone->unk30 = (*(int*)&this->translate.x);
+    clone->unk34 = (*(int*)&this->translate.y);
+    clone->unk38 = (*(int*)&this->translate.z);
+    (*(__m128i*)&clone->unk3C) = *(__m128i*)&this->rotate;  // src: GUESS (confidence: medium) (read off the code: member none)
+    clone->unk4C = (*(int*)&this->scale);
     // walk the 3 ref slots at +0x50 and copy each ref from the source
     volatile long** refSlot = (volatile long**)&clone->unk50;  // src: GUESS (medium)
     long long delta = ((char*)this) - (char*)clone;  // src: GUESS (medium)
@@ -301,7 +301,7 @@ long long NiLookAtInterpolator::LoadBinary_140f7ff50(NiStream* stream /* src: GU
     *(int*)&inputStream->_absoluteCurrentPos += ((int (*)(void*, void*, int, int*, int))inputStream->_readFn)(inputStream, &this->flags, 2, &dispatchArg, 1);
     this->pkLookAt = (NiAVObject*)NiStream_ResolveLinkID(stream);  // src: GUESS (low)
     stream->LoadFixedString((long long*)&this->lookAtName);  // src: GUESS (low)
-    NiQuatTransform_LoadBinary(&this->unk30, stream);  // src: GUESS (low)
+    NiQuatTransform_LoadBinary(&this->translate, stream);  // src: GUESS (low)
     // Refresh the three cached ref-counted pointers at +0x50 (one per iteration).
     volatile long** cachedPtrs = (volatile long**)&this->interpolators[0];  // src: GUESS (medium) (array of three ref-counted slots)
     long long remaining = 3;  // src: GUESS (high) (loop count of 3)
@@ -359,7 +359,7 @@ void NiLookAtInterpolator::SaveBinary(NiStream* kStream /* name src: FO4_PDB */)
         oStream, &this->flags, 2, &count, 1);
     kStream->SaveLinkID(this->pkLookAt);
     kStream->SaveFixedString((long long*)&this->lookAtName);
-    NiQuatTransform_SaveBinary(&this->unk30, kStream);
+    NiQuatTransform_SaveBinary(&this->translate, kStream);
     NiObject** slot = (NiObject**)&this->interpolators[0];  // src: GUESS (medium)
     s64 remaining = 3;  // src: GUESS (medium)
     do {
@@ -413,12 +413,12 @@ long long NiLookAtInterpolator::Construct_140f80330(void* lookAt /* src: GUESS (
     this->flags = 0;
     this->pkLookAt = (NiAVObject*)lookAt;
     this->lookAtName.data = 0;
-    this->unk30.x = g_NiBlendAccumTransformInterpolator_CalculateValue_float;
-    this->unk30.y = g_NiBlendAccumTransformInterpolator_CalculateValue_float_2;
-    this->unk30.z = g_NiBlendAccumTransformInterpolator_CalculateValue_float_3;
+    this->translate.x = g_NiBlendAccumTransformInterpolator_CalculateValue_float;
+    this->translate.y = g_NiBlendAccumTransformInterpolator_CalculateValue_float_2;
+    this->translate.z = g_NiBlendAccumTransformInterpolator_CalculateValue_float_3;
     __m128 initVec = _mm_loadu_ps((const float*)g_NiQuaternion);  // src: GUESS (low)
-    _mm_storeu_ps((float*)&this->unk3C, initVec);
-    this->unk4C = kFloat_NegMax_copy4;
+    _mm_storeu_ps((float*)&this->rotate, initVec);
+    this->scale = kFloat_NegMax_copy4;
     EHVectorConstructorIterator(&this->interpolators[0], 8ULL, 3ULL, sub_140f81110, RcSmartPtr_Release);
     if (enable)
         this->flags |= 1;

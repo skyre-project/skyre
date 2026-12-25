@@ -384,7 +384,7 @@ NiStream* NiStream::Construct() {
     memset(table, 0, (unsigned long long)self->unk2B8 << 3);
     ((NiStream*)self)->registerMap.unk00 = NiTPointerMap_NiObject_Ptr_int_vftable;
     ((NiStream*)self)->unk2F0 = nullptr;
-    ((NiStream*)self)->unk2F8 = nullptr;
+    ((NiStream*)self)->backgroundLoadProcedure = nullptr;
     self->unk300 = 2;
     *(unsigned long long*)((Struct_140ee3980_self_2*)self)->unk304 = 0xffffffffffffffffull;
     self->unk410 = 0;
@@ -429,7 +429,7 @@ void NiStream::Destruct() {
     self->RemoveAllObjects();
 
     // release owned object at slot 0x5f
-    void* ownedC = ((NiStream*)self)->unk2F8;  // src: GUESS (medium)
+    void* ownedC = ((NiStream*)self)->backgroundLoadProcedure;  // src: GUESS (medium)
     if (ownedC) ((PolymorphicObject*)ownedC)->DeletingDtor(1);
 
     ((NiStream*)self)->registerMap.unk00 = vtbl_141a47148;
@@ -473,7 +473,7 @@ void NiStream::Destruct() {
     if (((NiStream*)((void**)self))->groups.unk00 >= 0) slot = ((NiStream*)self)->groups.unk08;
     if (slot != 0) {
         BSTSmallArrayHeapAllocatorCore_Deallocate((int*)&((NiStream*)((void**)self))->groups.unk00);
-        ((NiStream*)((void**)self))->unkE8.size = 0;
+        ((NiStream*)((void**)self))->objectGroups.size = 0;
     } else {
         BSTArrayBase_dtor_e0ca0((void**)self + 0x1f);
     }

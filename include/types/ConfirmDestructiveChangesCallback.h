@@ -28,7 +28,7 @@ struct ConfirmDestructiveChangesCallback {
     uint32_t _refCount;                       // 08  mutable volatile std::uint32_t
     uint32_t pad0C;                           // 0C  std::uint32_t
     RaceSexMenu* menu;                        // 10
-    uint32_t unk14;                           // 18  std::uint32_t
+    uint32_t preset;                          // 18  std::uint32_t  // src: GUESS (confidence: medium) (set from CreateCallback's preset, passed to ChangeHeadPreset)
     uint32_t unk18;                           // 1C  std::uint32_t
 };
 
@@ -36,5 +36,5 @@ static_assert(sizeof(ConfirmDestructiveChangesCallback) == 0x20, "ConfirmDestruc
 static_assert(offsetof(ConfirmDestructiveChangesCallback, _refCount) == 0x08, "ConfirmDestructiveChangesCallback layout");
 static_assert(offsetof(ConfirmDestructiveChangesCallback, pad0C) == 0x0C, "ConfirmDestructiveChangesCallback layout");
 static_assert(offsetof(ConfirmDestructiveChangesCallback, menu) == 0x10, "ConfirmDestructiveChangesCallback layout");
-static_assert(offsetof(ConfirmDestructiveChangesCallback, unk14) == 0x18, "ConfirmDestructiveChangesCallback layout");
+static_assert(offsetof(ConfirmDestructiveChangesCallback, preset) == 0x18, "ConfirmDestructiveChangesCallback layout");
 static_assert(offsetof(ConfirmDestructiveChangesCallback, unk18) == 0x1C, "ConfirmDestructiveChangesCallback layout");

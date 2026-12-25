@@ -86,7 +86,7 @@ bool NiLookAtInterpolator::Update(float time /* src: GUESS (high) */, NiAVObject
     QuatTransform* value /* src: GUESS (high) */ = (QuatTransform*)value__p;
     const float kMinSquaredDistance = 0.001f;  // src: GUESS (high)
 
-    QuatTransform& current = (QuatTransform&)this->unk30;  // src: GUESS (high)
+    QuatTransform& current = (QuatTransform&)this->translate;  // src: GUESS (high)
     if (!this->pkLookAt) {
         Invalidate(*value);
         Invalidate(current);

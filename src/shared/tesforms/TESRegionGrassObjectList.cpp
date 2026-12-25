@@ -264,11 +264,11 @@ char TESRegionGrassObjectList::RemoveTOL(char* handle /* src: GUESS (medium) */)
     found = TESRegionGrassObjectList_Find(list, *(unsigned*)((char*)VC(handle, 0x10) + 0x14), filter);
     if (!found)
         return 0;
-    head = &list->unk08;
+    head = &list->item;
     first = list->next;
     if (first || (*head)) {
-        cur = (Struct_1402549f0*)&list->unk08;
-        prev = (Struct_1402549f0*)&list->unk08;
+        cur = (Struct_1402549f0*)&list->item;
+        prev = (Struct_1402549f0*)&list->item;
         for (;;) {
             if (cur->unk00 == found)
                 break;
@@ -297,8 +297,8 @@ char TESRegionGrassObjectList::RemoveTOL(char* handle /* src: GUESS (medium) */)
         *head = 0;
     }
 L19:
-    --list->unk1C;
-    if (list->unk18)
+    --list->itemCount;
+    if (list->ownsItems)
         ((PolymorphicObject*)found)->DeletingDtor(1);
     return 1;
 }
@@ -337,7 +337,7 @@ void TESRegionGrassObjectList::Clear() {
 void* TESRegionGrassObjectList::Find(int typeId /* src: GUESS (medium) */, int subTypeId /* src: GUESS (medium) */) {
     SKD_FN(140254c30);
     EntryListNode* list /* src: GUESS (medium) */ = (EntryListNode*)this;
-    Struct_140254c30_node* node = (Struct_140254c30_node*)(list ? (void**)&list->unk08 : (void**)0);  // src: GUESS (medium)
+    Struct_140254c30_node* node = (Struct_140254c30_node*)(list ? (void**)&list->item : (void**)0);  // src: GUESS (medium)
     if (!node)
         return 0;
     for (;;) {
@@ -490,8 +490,8 @@ char TESRegionGrassObjectList::RemoveFormEntry(unsigned key0 /* src: GUESS (low)
     }
 L19:
     // Entry count is decremented after unlinking; the optional release is gated by the byte at +0x18.
-    --self->unk1C;
-    if (self->unk18)
+    --self->itemCount;
+    if (self->ownsItems)
         ((PolymorphicObject*)node)->DeletingDtor(1);
     return 1;
 }

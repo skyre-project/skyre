@@ -905,7 +905,7 @@ __int64 Actor::OnSetStaticPath(MovementMessageSetStaticPath* src /* src: GUESS (
     SKD_FN(1406a9570);
     MovementControllerNPC* movementController = this->movementController;
     if (movementController)
-        sub_1407983c0((char*)movementController, (char*)(unsigned __int64)src->unk10[0]);
+        sub_1407983c0((char*)movementController, (char*)(unsigned __int64)src->isStaticPath[0]);
     return 1;
 }
 
@@ -913,8 +913,8 @@ __int64 Actor::OnSetStaticPath(MovementMessageSetStaticPath* src /* src: GUESS (
 // sub_1406a95a0: compares two sub_14120eb60 results on a2; if they differ and a1->[0x150] is set, calls sub_140798400; returns 1.
 __int64 Actor::SyncMovementControllerState(MovementMessageMovementTypeChange* other /* src: GUESS (low) */) {
     SKD_FN(1406a95a0);
-    unsigned char stateA = sub_14120eb60((char*)&other->unk18);  // src: GUESS (medium)
-    unsigned char stateB = sub_14120eb60((char*)&other->unk58);  // src: GUESS (medium)
+    unsigned char stateA = sub_14120eb60((char*)&other->oldTypeData);  // src: GUESS (medium)
+    unsigned char stateB = sub_14120eb60((char*)&other->newTypeData);  // src: GUESS (medium)
     MovementControllerNPC* movementController = this->movementController;  // src: GUESS (high)
     if (movementController && stateA != stateB)
         sub_140798400(movementController, stateB);
@@ -1506,8 +1506,8 @@ void Actor::ForceUpdateCachedMovementType() {
         sub_140797c60((char*)pkg, settingValue);
     }
     MovementMessageMovementTypeChange* movementMsg = (MovementMessageMovementTypeChange*)MovementMessageMovementTypeChange_ctor(g21.b, g18.q, g15.q);  // src: GUESS (medium)
-    unsigned char oldFlag = sub_14120eb60((char*)&movementMsg->unk18[0]);  // src: GUESS (low)
-    unsigned char newFlag = sub_14120eb60((char*)&movementMsg->unk18[64]);  // src: GUESS (low)
+    unsigned char oldFlag = sub_14120eb60((char*)&movementMsg->oldTypeData[0]);  // src: GUESS (low)
+    unsigned char newFlag = sub_14120eb60((char*)&movementMsg->oldTypeData[64]);  // src: GUESS (low)
     MovementControllerNPC* currentPkg = (MovementControllerNPC*)((*(TESPackage**)&this->movementController));  // src: GUESS (medium)
     if (currentPkg) {
         if (oldFlag != newFlag)

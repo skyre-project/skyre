@@ -33,7 +33,7 @@ struct CombatPathBuilderT {
 
     Struct_1408df400* request;                // 08  (retail code: Struct_1408df400)  // src: FO4_PDB +0x8 (old: unk08)
     void* solution;                           // 10  // src: FO4_PDB +0x10 (old: unk10)
-    uint8_t unk18[16];                        // 18  std::uint8_t [0x10]
+    uint8_t startLocation[16];                // 18  std::uint8_t [0x10]  // src: GUESS (confidence: high) (pathfinding start point, paired with the goal location)
     void* unk28;                              // 28
     unsigned char _pad_30[0x18];
     int32_t state;                            // 48  std::int32_t  // src: FO4_PDB +0x48 (old: unk48)
@@ -72,7 +72,7 @@ struct CombatPathBuilderT {
 static_assert(sizeof(CombatPathBuilderT) == 0x50, "CombatPathBuilderT layout");
 static_assert(offsetof(CombatPathBuilderT, request) == 0x08, "CombatPathBuilderT layout");
 static_assert(offsetof(CombatPathBuilderT, solution) == 0x10, "CombatPathBuilderT layout");
-static_assert(offsetof(CombatPathBuilderT, unk18) == 0x18, "CombatPathBuilderT layout");
+static_assert(offsetof(CombatPathBuilderT, startLocation) == 0x18, "CombatPathBuilderT layout");
 static_assert(offsetof(CombatPathBuilderT, unk28) == 0x28, "CombatPathBuilderT layout");
 static_assert(offsetof(CombatPathBuilderT, state) == 0x48, "CombatPathBuilderT layout");
 static_assert(offsetof(CombatPathBuilderT, stage) == 0x4C, "CombatPathBuilderT layout");

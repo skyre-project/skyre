@@ -50,7 +50,7 @@ struct BGSProcedureDialogueActivateExecState : public BGSTypedItem {
     void* pathRequest;                        // 18  // src: FO4_PDB +0x18 (old: unk18)
     uint32_t actorToSpeakToHandle;            // 20  std::uint32_t  // src: FO4_PDB +0x20 (old: refHandle)
     float aiSocialTimerToWaitForEvent;        // 24  // src: EXE +0x24 (old: unk24)
-    uint8_t unk28[16];                        // 28  std::uint8_t [0x10]
+    uint8_t topicOrSubtype[16];               // 28  std::uint8_t [0x10]  // src: GUESS (confidence: medium) (built, saved and loaded as BGSTopicSubtypeUnion; copied into the dialogue exec state)
     void* dialogueExecState;                  // 38  // src: FO4_PDB +0x38 (old: unk38)
     uint8_t headTrackTarget;                  // 40  std::uint8_t  // src: FO4_PDB +0x40 (old: unk40)
     uint8_t sceneRequested;                   // 41  std::uint8_t  // src: FO4_PDB +0x41 (old: unk41)
@@ -76,7 +76,7 @@ static_assert(offsetof(BGSProcedureDialogueActivateExecState, targetTriggerLocat
 static_assert(offsetof(BGSProcedureDialogueActivateExecState, pathRequest) == 0x18, "BGSProcedureDialogueActivateExecState layout");
 static_assert(offsetof(BGSProcedureDialogueActivateExecState, actorToSpeakToHandle) == 0x20, "BGSProcedureDialogueActivateExecState layout");
 static_assert(offsetof(BGSProcedureDialogueActivateExecState, aiSocialTimerToWaitForEvent) == 0x24, "BGSProcedureDialogueActivateExecState layout");
-static_assert(offsetof(BGSProcedureDialogueActivateExecState, unk28) == 0x28, "BGSProcedureDialogueActivateExecState layout");
+static_assert(offsetof(BGSProcedureDialogueActivateExecState, topicOrSubtype) == 0x28, "BGSProcedureDialogueActivateExecState layout");
 static_assert(offsetof(BGSProcedureDialogueActivateExecState, dialogueExecState) == 0x38, "BGSProcedureDialogueActivateExecState layout");
 static_assert(offsetof(BGSProcedureDialogueActivateExecState, headTrackTarget) == 0x40, "BGSProcedureDialogueActivateExecState layout");
 static_assert(offsetof(BGSProcedureDialogueActivateExecState, sceneRequested) == 0x41, "BGSProcedureDialogueActivateExecState layout");

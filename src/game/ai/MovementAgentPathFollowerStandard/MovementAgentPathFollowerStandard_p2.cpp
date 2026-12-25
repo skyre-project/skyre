@@ -788,7 +788,7 @@ unsigned int MovementAgentPathFollowerStandard::GetNextAction(void** ctx /* src:
     unsigned recordIndex = outer->nextNodeWithAction;  // src: GUESS (medium)
     if (recordIndex >= recordCount)
         return 0;
-    Opaque_1411cf220_record* record = (Opaque_1411cf220_record*)((Struct_1411cf220_unk90_el*)pathData->unk90)[(unsigned long long)recordIndex].unk00;  // src: GUESS (medium)
+    Opaque_1411cf220_record* record = (Opaque_1411cf220_record*)((Struct_1411cf220_unk90_el*)pathData->pathNodes)[(unsigned long long)recordIndex].unk00;  // src: GUESS (medium)
     char ok = BSPathingNode_GetActionAtNode(record, ctx);  // src: GUESS (medium)
     if (ok) {
         // Publish the index only when the record was accepted.

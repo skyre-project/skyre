@@ -5,7 +5,7 @@
 extern "C" char sub_14104ca70(NiAVObject* obj, unsigned char b, unsigned char force);
 
 extern "C" void sub_1404b8c30(_A0xfb1f2ecb__PhysicsWorldHandler* a1, NiAVObject* a2) {
-    if (a1->unk08) {
+    if (a1->physicsWorld) {
         sub_14104ca70(a2, 1, 0);
     }
 }

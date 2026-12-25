@@ -73,7 +73,7 @@ BGSProcedureHoldPositionExecState* BGSProcedureHoldPositionExecState::DeletingDt
 void** BGSProcedureHoldPositionExecState::Destruct() {
     SKD_FN(140474240);
     (*(void**)this) = BGSProcedureHoldPositionExecState_vftable;
-    IAIWorldLocation* child = this->unk08;  // src: GUESS (medium) child object at +8
+    IAIWorldLocation* child = this->holdPositionLocation;  // src: GUESS (medium) child object at +8
     if (child) {
         Opaque_140474240_childKey* childKey = (Opaque_140474240_childKey*)((unsigned long long (*)(char*))(*(IAIWorldLocation_vtbl**)child)->QType)((char*)child);  // src: GUESS (low) key returned by child vfunc +0x98
         Opaque_140474240_mgr* mgr = (Opaque_140474240_mgr*)sub_140449860();  // src: GUESS (low) global manager lookup
@@ -81,7 +81,7 @@ void** BGSProcedureHoldPositionExecState::Destruct() {
         if (handler)
             handler->Destroy(child);
     }
-    this->unk08 = nullptr;
+    this->holdPositionLocation = nullptr;
     (*(void**)this) = IProcedureTreeExecState_vftable;
     return (void**)IProcedureTreeExecState_vftable;
 }
@@ -90,8 +90,8 @@ void** BGSProcedureHoldPositionExecState::Destruct() {
 // sub_140474300: if self->+8 non-null, resolve key via vcall+0x98, lookup, call vcall+0x10 on result; always clear self->+8.
 void BGSProcedureHoldPositionExecState::RecycleChildren() {
     SKD_FN(140474300);
-    // Object held in this->unk08; it is cleared on both paths below.
-    IAIWorldLocation* obj = this->unk08;  // src: GUESS (medium)
+    // Object held in this->holdPositionLocation; it is cleared on both paths below.
+    IAIWorldLocation* obj = this->holdPositionLocation;  // src: GUESS (medium)
     if (obj) {
         // Virtual slot 0x98 yields the lookup key for the held object.
         unsigned long long key = ((unsigned long long (*)(void*))(*(IAIWorldLocation_vtbl**)obj)->QType)(obj);  // src: GUESS (low)
@@ -99,9 +99,9 @@ void BGSProcedureHoldPositionExecState::RecycleChildren() {
         unsigned long long found = sub_140461a70((char*)manager, (unsigned long long*)key);  // src: GUESS (low)
         if (found)
             (*(void (**)(void*, void*))(*(char**)found + 0x10))((void*)found, obj);
-        this->unk08 = nullptr;
+        this->holdPositionLocation = nullptr;
     } else {
-        this->unk08 = nullptr;
+        this->holdPositionLocation = nullptr;
     }
 }
 
@@ -110,14 +110,14 @@ void BGSProcedureHoldPositionExecState::RecycleChildren() {
 __int64 BGSProcedureHoldPositionExecState::SaveGame(BGSSaveGameBuffer* buffer /* src: GUESS (medium) */) {
     SKD_FN(140474380);
     s64 retval;  // src: GUESS (low)
-    // flag is non-zero when unk08 is set; it is serialised first
-    bool hasUnk08 = this->unk08 != nullptr;  // src: GUESS (medium)
+    // flag is non-zero when holdPositionLocation is set; it is serialised first
+    bool hasUnk08 = this->holdPositionLocation != nullptr;  // src: GUESS (medium)
     buffer->SaveDataEndian(&hasUnk08, 1);
     if (hasUnk08) {
-        IAIWorldLocation* obj = this->unk08;  // src: GUESS (low)
+        IAIWorldLocation* obj = this->holdPositionLocation;  // src: GUESS (low)
         s64* name = (s64*)((__int64 (*)(void*))(*(IAIWorldLocation_vtbl**)obj)->QType)(obj);  // src: GUESS (low)
         buffer->SaveString((char*)(*name));
-        obj = this->unk08;
+        obj = this->holdPositionLocation;
         return ((__int64 (*)(void*, char*))(*(IAIWorldLocation_vtbl**)obj)->SaveGame)(obj, (char*)buffer);
     }
     return retval;  // src: GUESS (low)
@@ -133,7 +133,7 @@ void BGSProcedureHoldPositionExecState::LoadGame(BGSLoadGameBuffer* buffer /* sr
     if (flag) {
         Guard guard;  // src: GUESS (medium) holds the 64-bit key
         guard.st = 0xFFFFFFFFFFFFFFFEULL;
-        IAIWorldLocation* handler = 0;  // src: GUESS (medium) result stored into this->unk08
+        IAIWorldLocation* handler = 0;  // src: GUESS (medium) result stored into this->holdPositionLocation
         guard.key = 0;
         buffer->LoadStringA_140637c30(&guard.key);
         Struct_140474400_mgr* mgr = (Struct_140474400_mgr*)sub_140449860();  // src: GUESS (medium) hash table owner
@@ -157,12 +157,12 @@ void BGSProcedureHoldPositionExecState::LoadGame(BGSLoadGameBuffer* buffer /* sr
         }
     LABEL_9:
         ((void (*)(void*, void*))(*(IAIWorldLocation_vtbl**)handler)->LoadGame)(handler, buffer);
-        this->unk08 = handler;
+        this->holdPositionLocation = handler;
     }
 }
 
 // sub_14045acd0  name: BGSProcedureHoldPositionExecState::GetHoldPositionLocation  // src: FO4_PDB (order: between 14045ac40 and 14045ace0; same size, bytes nearly identical, no other candidate close, 2 direct neighbours paired; FO4 size 5, here 5)
 IAIWorldLocation* BGSProcedureHoldPositionExecState::GetHoldPositionLocation() {
     SKD_FN(14045acd0);
-    return this->unk08;
+    return this->holdPositionLocation;
 }

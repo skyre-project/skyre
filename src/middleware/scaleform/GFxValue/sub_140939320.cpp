@@ -54,15 +54,15 @@ extern "C" void sub_140939320(EnemyHealth* self) {
     }
     s.b = 3;
     s.c = 0;
-    GFxValue_ObjectInterface_Invoke((void**)self->unk38, (char*)self->unk48, 0, DAT_141976cf8,
+    GFxValue_ObjectInterface_Invoke((void**)self->healthMeter, (char*)self->unk48, 0, DAT_141976cf8,
                                     (char*)&s, 1, ((int)self->unk40 & 0x8f) == 8);
     if (((int)self->unk58 & 0x8f) == 8) {
         NiMatrix4_SetIdentity(v9);
         NiMatrix4_SetIdentity(matrixStorage);
         viewState = 0;
-        GFxValue_ObjectInterface_GetDisplayInfo(self->unk50, self->unk60, pinfo);
+        GFxValue_ObjectInterface_GetDisplayInfo(self->nameFrame, self->unk60, pinfo);
         viewState |= 0x20;
         viewFlags = 0;
-        GFxValue_ObjectInterface_SetDisplayInfo(self->unk50, self->unk60, pinfo);
+        GFxValue_ObjectInterface_SetDisplayInfo(self->nameFrame, self->unk60, pinfo);
     }
 }

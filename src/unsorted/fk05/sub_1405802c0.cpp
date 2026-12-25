@@ -172,7 +172,7 @@ extern "C" void sub_1405802c0(unsigned int a1, PtrVec* a2) {
     default:
         if (!MarketplaceDataProducer_HandleCommand(ctx->unk50, a1, a2)) {
             if (a1 == 0x16) {
-                if (!ControlMap_pInstance->unk128)
+                if (!ControlMap_pInstance->textInputCount)
                     ControlMap_SetTextEntryMode((char*)ControlMap_pInstance, true);
                 const char* msgStr = nullptr;
                 MsgBoxData msg;
@@ -191,7 +191,7 @@ extern "C" void sub_1405802c0(unsigned int a1, PtrVec* a2) {
                 unsigned long long mgr = BSInputDeviceManager_QVkeyboard(g_Main_ctor_ptr);
                 (*(void (**)(unsigned long long, MsgBoxData*))(*(unsigned long long*)mgr + 0x58))(mgr, &msg);
             } else if (a1 == 0x17) {
-                if (ControlMap_pInstance->unk128 > 0)
+                if (ControlMap_pInstance->textInputCount > 0)
                     ControlMap_SetTextEntryMode((char*)ControlMap_pInstance, false);
             }
         }

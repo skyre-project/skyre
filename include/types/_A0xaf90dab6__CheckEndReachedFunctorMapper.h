@@ -31,13 +31,13 @@ struct _A0xaf90dab6__CheckEndReachedFunctorMapper : public ICheckEndReachedFunct
     // flat union member was: const _A0xaf90dab6__CheckEndReachedFunctorMapper_vtbl* vtbl; // classhdr: vtable access
 
     uint8_t unk08[8];                         // 08  std::uint8_t [0x8]
-    void* unk10;                              // 10
+    void* functors;                           // 10  // src: GUESS (confidence: high) (array returned by GetCheckEndReachedFunctorFromIndex, searched for a functor)
     unsigned char _pad_18[0x8];
-    uint32_t unk20;                           // 20  std::uint32_t
+    uint32_t functorCount;                    // 20  std::uint32_t  // src: GUESS (confidence: high) (bounds the index and the search over the functor array)
     unsigned char _pad_24[0x4];
 };
 
 static_assert(sizeof(_A0xaf90dab6__CheckEndReachedFunctorMapper) == 0x28, "_A0xaf90dab6__CheckEndReachedFunctorMapper layout");
 static_assert(offsetof(_A0xaf90dab6__CheckEndReachedFunctorMapper, unk08) == 0x08, "_A0xaf90dab6__CheckEndReachedFunctorMapper layout");
-static_assert(offsetof(_A0xaf90dab6__CheckEndReachedFunctorMapper, unk10) == 0x10, "_A0xaf90dab6__CheckEndReachedFunctorMapper layout");
-static_assert(offsetof(_A0xaf90dab6__CheckEndReachedFunctorMapper, unk20) == 0x20, "_A0xaf90dab6__CheckEndReachedFunctorMapper layout");
+static_assert(offsetof(_A0xaf90dab6__CheckEndReachedFunctorMapper, functors) == 0x10, "_A0xaf90dab6__CheckEndReachedFunctorMapper layout");
+static_assert(offsetof(_A0xaf90dab6__CheckEndReachedFunctorMapper, functorCount) == 0x20, "_A0xaf90dab6__CheckEndReachedFunctorMapper layout");

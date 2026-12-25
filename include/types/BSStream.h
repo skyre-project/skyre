@@ -87,7 +87,7 @@ struct BSStream : public NiStream {
 static_assert(sizeof(BSStream) == 0x638, "BSStream layout");
 static_assert(offsetof(BSStream, header) == 0x08, "BSStream layout");
 static_assert(offsetof(BSStream, groups) == 0xD0, "BSStream layout");
-static_assert(offsetof(BSStream, unkE8) == 0xE8, "BSStream layout");
+static_assert(offsetof(BSStream, objectGroups) == 0xE8, "BSStream layout");
 static_assert(offsetof(BSStream, nifMaxVersion) == 0x100, "BSStream layout");
 static_assert(offsetof(BSStream, nifMaxUserDefinedVersion) == 0x104, "BSStream layout");
 static_assert(offsetof(BSStream, inputFilePath) == 0x108, "BSStream layout");
@@ -113,7 +113,7 @@ static_assert(offsetof(BSStream, load) == 0x2E0, "BSStream layout");
 static_assert(offsetof(BSStream, link) == 0x2E4, "BSStream layout");
 static_assert(offsetof(BSStream, postLink) == 0x2E8, "BSStream layout");
 static_assert(offsetof(BSStream, unk2F0) == 0x2F0, "BSStream layout");
-static_assert(offsetof(BSStream, unk2F8) == 0x2F8, "BSStream layout");
+static_assert(offsetof(BSStream, backgroundLoadProcedure) == 0x2F8, "BSStream layout");
 static_assert(offsetof(BSStream, unk300) == 0x300, "BSStream layout");
 static_assert(offsetof(BSStream, unk304) == 0x304, "BSStream layout");
 static_assert(offsetof(BSStream, unk308) == 0x308, "BSStream layout");

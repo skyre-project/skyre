@@ -342,7 +342,7 @@ void BSPlatform__BSBNETFile__marketplaceDownload::sub_141295180(char* record /* 
         BSString_Set_0d710((BSStr*)&this->unk90, value22, 0);
         char* value24 = str_Empty_19;  // src: GUESS (low)
         if (((char**)fields[0])[18]) value24 = ((char**)fields[0])[18];
-        BSString_Set_0d710((BSStr*)&this->unkA0, value24, 0);
+        BSString_Set_0d710((BSStr*)&this->downloadUrl, value24, 0);
     }
     void** entry = (void**)fields[0];  // src: GUESS (medium)
     if (entry) {
@@ -433,7 +433,7 @@ uint64_t BSPlatform__BSBNETFile__marketplaceDownload::DownloadFile(const char* b
         cb.impl = &cb;
         BSPlatform_Mods_Telemetry_SendBinaryDownloadBeginEvent((void**)&tv, (char*)&cb);
 
-        const char* hostStr = this->unkA0.data;
+        const char* hostStr = this->downloadUrl.data;
         if (hostStr)
             emptyStr = hostStr;
 
@@ -573,7 +573,7 @@ void* BSPlatform__BSBNETFile__marketplaceDownload::sub_141296550(void* sink /* s
     char* optB90 = str_Empty_19;  // src: GUESS (low)
     char* optC_A0 = str_Empty_19;  // src: GUESS (low)
     char* optD70 = str_Empty_19;  // src: GUESS (low)
-    if (this->unkA0.data) optC_A0 = this->unkA0.data;
+    if (this->downloadUrl.data) optC_A0 = this->downloadUrl.data;
     char* optE58 = str_Empty_19;  // src: GUESS (low)
     char* optF30 = str_Empty_19;  // src: GUESS (low)
     if (this->unk90.data) optB90 = this->unk90.data;

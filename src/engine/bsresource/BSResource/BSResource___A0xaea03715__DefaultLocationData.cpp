@@ -82,9 +82,9 @@ BSResource___A0xaea03715__DefaultLocationData* BSResource___A0xaea03715__Default
     unsigned long long pb = (unsigned long long)this + 8;  // src: GUESS (low)
     BSTSingletonSDMBase_QInstancePtr_pinstanceS_4 = pb ? (void*)(pb - 8) : 0;
     *(void**)(((char*)this) + 0) = vtbl_141a45588;
-    this->unk10 = 0;
-    this->unk18 = 0;
-    this->unk20 = 0;
+    this->exeDirectoryLocation = 0;
+    this->currentDirectoryLocation = 0;
+    this->driveLocation = 0;
     char Destination[272];  // src: GUESS (medium) -- scratch path buffer
     if (!bsr29_tlsExePath[0]) {
         PathPart a, b;  // src: GUESS (low) -- path split parts
@@ -106,11 +106,11 @@ BSResource___A0xaea03715__DefaultLocationData* BSResource___A0xaea03715__Default
     }
     (strcpy_s)(Destination, 0x104, bsr29_tlsExePath);
     BSResource_EnsureTrailingBackslash(Destination, 0x104);
-    this->unk10 = new Loc(Destination);
-    this->unk20 = new Drive();
+    this->exeDirectoryLocation = new Loc(Destination);
+    this->driveLocation = new Drive();
     GetCurrentDirectoryA(0x103, Destination);
     BSResource_EnsureTrailingBackslash(Destination, 0x104);
-    this->unk18 = new Loc(Destination);
+    this->currentDirectoryLocation = new Loc(Destination);
     return this;
 }
 
@@ -121,9 +121,9 @@ BSResource___A0xaea03715__DefaultLocationData* BSResource___A0xaea03715__Default
 BSResource___A0xaea03715__DefaultLocationData* BSResource___A0xaea03715__DefaultLocationData::Destruct_140ed7da0(char flags) {
     SKD_FN(140ed7da0);
     *((void**)this) = vtbl_141a45588;
-    DelObj(this->unk10);
-    DelObj(this->unk18);
-    DelObj(this->unk20);
+    DelObj(this->exeDirectoryLocation);
+    DelObj(this->currentDirectoryLocation);
+    DelObj(this->driveLocation);
     BSTSingletonSDMBase_QInstancePtr_pinstanceS_4 = nullptr;
     if (flags & 1) operator_delete_sized(this, 0x28);
     return this;

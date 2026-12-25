@@ -40,7 +40,7 @@ void CombatPathT_Flight_Ref::SaveGame_1408ea870(BGSSaveGameBuffer* writer /* src
     SKD_FN(1408ea870);
     ((CombatPath*)this)->CombatPath::SaveGame(writer);
     sub_1408ddef0(&this->request, writer);
-    CombatPathT_Save(&this->unk48, writer);
+    CombatPathT_Save(&this->destination, writer);
 }
 // sub_1408ea8b0  name: CombatPathT<CombatPathRequestFlight,CombatPathDestinationRef>::LoadGame  // src: LE_MAP (by vtable slot, confidence: high: slot 0x4 of CombatObject; the LE vtable of the class has the same number of slots and this function there; 48 of 48 other sourced functions in this slot have the name)
 // sub_1408ea8b0: init helper chain on a1+0x38/+0x48; if state at +0x14 == 6, call sub_1408d8fd0.
@@ -48,7 +48,7 @@ void* CombatPathT_Flight_Ref::LoadGame_1408ea8b0(BGSLoadGameBuffer* r /* src: GU
     SKD_FN(1408ea8b0);
     ((CombatPath*)this)->CombatPath::LoadGame(r);  // CombatPath::LoadGame
     CombatPathRequest_CombatPathingRequestAdapter_LoadGame(&this->request, r);
-    CombatPathDestinationRef_LoadGame(&this->unk48, r);
+    CombatPathDestinationRef_LoadGame(&this->destination, r);
     if ((int)this->state == 6) {  // state read as int, not the uchar[4] member
         CombatPath_Queue(this);
         return nullptr;
@@ -61,7 +61,7 @@ char CombatPathT_Flight_Ref::Update() {
     SKD_FN(1408ea900);
     CombatPathT_Flight_Ref* self /* src: GUESS (high) */ = this;
     // Offsets are in ints: self[5] is the +0x14 state field, self + 0x12 is +0x48.
-    int branch = CombatPathDestinationRef_Update((CombatPath*)&self->unk48, self) - 1;  // src: GUESS (medium) (result minus 1 selects the branch)
+    int branch = CombatPathDestinationRef_Update((CombatPath*)&self->destination, self) - 1;  // src: GUESS (medium) (result minus 1 selects the branch)
     if (branch) {
         if (branch == 1) {
             sub_1408da4d0(self);

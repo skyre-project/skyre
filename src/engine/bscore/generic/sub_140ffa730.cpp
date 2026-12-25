@@ -69,9 +69,9 @@ extern "C" __int64 sub_140ffa730(_A0x75def1f1__LogWriteThread* a1) {
                 _mm_sfence();
             }
             unsigned callbackIdx = 0;  // src: GUESS (medium)
-            if (self_->unk70) {
+            if (self_->logBufferCount) {
                 do {
-                    void** callbacks = (void**)self_->unk60;  // src: GUESS (medium)
+                    void** callbacks = (void**)self_->logBuffers;  // src: GUESS (medium)
                     ScriptLogRingBuffer* entry = (ScriptLogRingBuffer*)callbacks[callbackIdx];  // src: GUESS (medium) [retyped entry -> ScriptLogRingBuffer: GUESS (confidence: medium), read off the code]
                     if (entry) {
                         DWORD entryKey = entry->capacity;  // src: GUESS (low)
@@ -80,7 +80,7 @@ extern "C" __int64 sub_140ffa730(_A0x75def1f1__LogWriteThread* a1) {
                         BSLog_FlushBufferToFile(entry, entryKey, 0);
                     }
                     ++callbackIdx;
-                } while (callbackIdx < self_->unk70);
+                } while (callbackIdx < self_->logBufferCount);
             }
             ReleaseLk((Lk*)&self->unk54);
             Sleep(1);

@@ -256,7 +256,7 @@ extern "C" __int64 __fastcall sub_1405137e0(
             a3->unk10 = 0;
             uintptr_t base = (uintptr_t)a1 + 0x168;
             if ((uintptr_t)v22 >= base && (uintptr_t)v22 < base + 0x5000) {
-                BSFixedString_Release((char**)&v22->unk20);
+                BSFixedString_Release((char**)&v22->name);
                 ReleasePooledNodeRef((char*)v22->node);
                 ReleasePooledNodeRef((char*)v22->payload);
                 unsigned int spin = 0;

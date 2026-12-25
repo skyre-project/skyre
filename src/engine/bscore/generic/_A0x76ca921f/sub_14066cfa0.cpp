@@ -64,7 +64,7 @@ extern "C" BSEventNotifyControl sub_14066cfa0(_A0x76ca921f__ActorKillToMiscStatH
     Struct_14066cfa0_table* table = (Struct_14066cfa0_table*)(*(void**)&pair->victim->race);  // src: GUESS (medium) table at obj+0x1F8
     if (table) {
         s64 idx = 0;  // src: GUESS (high) loop index over table entries
-        self->unk08 = 0;
+        self->hasCountedKill = 0;
         if (table->unk80 != 0) {
             do {
                 TESForm** items = (TESForm**)table->unk78;  // src: GUESS (medium) entry array
@@ -89,7 +89,7 @@ extern "C" BSEventNotifyControl sub_14066cfa0(_A0x76ca921f__ActorKillToMiscStatH
                     globalKey = TESTrackedEvents_strAutomatonsKilled;
                 }
                 sub_14024a2a0(globalKey, 0);
-                self->unk08 = 1;
+                self->hasCountedKill = 1;
             next:
                 idx = (unsigned int)(idx + 1);
             } while ((unsigned int)idx < table->unk80);
@@ -98,7 +98,7 @@ extern "C" BSEventNotifyControl sub_14066cfa0(_A0x76ca921f__ActorKillToMiscStatH
         TESForm* result = (TESForm*)((void*)((BGSKeywordForm*)&table->unk70)->GetDefaultKeyword());  // src: GUESS (low) virtual call result; class: GUESS (confidence: medium) (read, not recorded)
         if (result)
             sub_14066f520(self, result);
-        if (!self->unk08)
+        if (!self->hasCountedKill)
             sub_14024a2a0(TESTrackedEvents_strCreaturesKilled, 0);
     }
     if (entryForm && pair->victim->IsInFaction((TESFaction*)entryForm))

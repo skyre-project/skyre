@@ -12,16 +12,16 @@
 
 struct RagdollConstraintMotorRecord {
     unsigned char _pad_0[0x1C];
-    uint32_t unk1C;                           // 1C  std::uint32_t
-    uint32_t unk20;                           // 20  std::uint32_t
-    uint32_t unk24;                           // 24  std::uint32_t
-    uint32_t unk28;                           // 28  std::uint32_t
-    uint32_t unk2C;                           // 2C  std::uint32_t
+    uint32_t maxForce;                        // 1C  std::uint32_t  // src: GUESS (confidence: high) (object built as hkpPositionConstraintMotor, whose reflected member at 1C this is)
+    uint32_t tau;                             // 20  std::uint32_t  // src: GUESS (confidence: high) (object built as hkpPositionConstraintMotor, whose reflected member at 20 this is)
+    uint32_t damping;                         // 24  std::uint32_t  // src: GUESS (confidence: high) (object built as hkpPositionConstraintMotor, whose reflected member at 24 this is)
+    uint32_t proportionalRecoveryVelocity;    // 28  std::uint32_t  // src: GUESS (confidence: high) (object built as hkpPositionConstraintMotor; reflected member at 28)
+    uint32_t constantRecoveryVelocity;        // 2C  std::uint32_t  // src: GUESS (confidence: high) (object built as hkpPositionConstraintMotor; reflected member at 2C)
 };
 
 static_assert(sizeof(RagdollConstraintMotorRecord) == 0x30, "RagdollConstraintMotorRecord layout");
-static_assert(offsetof(RagdollConstraintMotorRecord, unk1C) == 0x1C, "RagdollConstraintMotorRecord layout");
-static_assert(offsetof(RagdollConstraintMotorRecord, unk20) == 0x20, "RagdollConstraintMotorRecord layout");
-static_assert(offsetof(RagdollConstraintMotorRecord, unk24) == 0x24, "RagdollConstraintMotorRecord layout");
-static_assert(offsetof(RagdollConstraintMotorRecord, unk28) == 0x28, "RagdollConstraintMotorRecord layout");
-static_assert(offsetof(RagdollConstraintMotorRecord, unk2C) == 0x2C, "RagdollConstraintMotorRecord layout");
+static_assert(offsetof(RagdollConstraintMotorRecord, maxForce) == 0x1C, "RagdollConstraintMotorRecord layout");
+static_assert(offsetof(RagdollConstraintMotorRecord, tau) == 0x20, "RagdollConstraintMotorRecord layout");
+static_assert(offsetof(RagdollConstraintMotorRecord, damping) == 0x24, "RagdollConstraintMotorRecord layout");
+static_assert(offsetof(RagdollConstraintMotorRecord, proportionalRecoveryVelocity) == 0x28, "RagdollConstraintMotorRecord layout");
+static_assert(offsetof(RagdollConstraintMotorRecord, constantRecoveryVelocity) == 0x2C, "RagdollConstraintMotorRecord layout");

@@ -335,7 +335,7 @@ found:
     }
     Struct_14046ead0_flagSrc3* flagSrc5 = (Struct_14046ead0_flagSrc3*)BGSProcedureBase_ParameterArray_GetParam(searchBase, 5, (Struct_14044bcd0*)req[0][2]);  // src: GUESS (low) lookup result for kind 5
     if (flagSrc5) {
-        stateBlock->unk3C[0] = (flagSrc5->unk08 >> 1) & 1;
+        stateBlock->requiresLineOfSight[0] = (flagSrc5->unk08 >> 1) & 1;
     }
 }
 

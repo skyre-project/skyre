@@ -347,7 +347,7 @@ long long BGSBodyPart::QueueModels(BSAutoQueuedResourceCollection* request /* sr
         initParams[0] = 1;
         initParams[1] = 3;
         initParams[2] = 0x1010001;
-        if (!request->unk08) {
+        if (!request->queuedHandles) {
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             Struct_14038aca0_obj* obj = (Struct_14038aca0_obj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x88ULL, 0, false);  // src: GUESS (medium)
@@ -363,16 +363,16 @@ long long BGSBodyPart::QueueModels(BSAutoQueuedResourceCollection* request /* sr
             } else {
                 obj = 0;
             }
-            char* prevObj = (char*)request->unk08;  // src: GUESS (medium)
+            char* prevObj = (char*)request->queuedHandles;  // src: GUESS (medium)
             if ((char*)obj != prevObj) {
                 if (obj)
                     _InterlockedIncrement((volatile long*)&obj->unk08);
-                request->unk08 = obj;
+                request->queuedHandles = obj;
                 if (prevObj && _InterlockedExchangeAdd((volatile long*)&((Struct_14038aca0_prevObj*)prevObj)->unk08[0], -1) == 1)
                     ((PolymorphicObject*)prevObj)->DeletingDtor(1);
             }
         }
-        sub_1401d1790(request->unk08, &self->unk28, initParams);
+        sub_1401d1790(request->queuedHandles, &self->unk28, initParams);
     }
     Struct_14038aca0_child* child;  // src: GUESS (medium)
     child = (Struct_14038aca0_child*)self->unk88;

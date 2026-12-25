@@ -583,7 +583,7 @@ void BGSSaveLoadGame::UnloadForm(TESObjectREFR* apForm /* name src: FO4_PDB */, 
         BGSSaveLoadChangesMap_RemoveChanges(self->changeQueue, id);
         return;
     }
-    unsigned staleFlags = ~*(unsigned*)&((BGSSaveFormBuffer*)buf.raw)->unk1B & info.flags;  // src: GUESS (medium)
+    unsigned staleFlags = ~*(unsigned*)&((BGSSaveFormBuffer*)buf.raw)->changeFlags & info.flags;  // src: GUESS (medium)
     if (staleFlags) {
         info.flags &= ~staleFlags;
         if (BGSSaveLoadChangesMap_RemoveChangeFlags(self->changeQueue, id, staleFlags)) return;
@@ -598,7 +598,7 @@ void BGSSaveLoadGame::UnloadForm(TESObjectREFR* apForm /* name src: FO4_PDB */, 
         if (cell && ((*(unsigned char*)&cell->cellFlags & 1) || Bit(cell->formFlags, 13))) {
             sub_1406314b0(((Struct_140616430_self*)self)->unkF8, (cell->formID), id);
         } else if (worldspace) {
-            BGSSaveLoadReferencesMap_AddReference(&self->unkC8, worldspace->formID, id, &apForm->data.location);
+            BGSSaveLoadReferencesMap_AddReference(&self->referencesMap, worldspace->formID, id, &apForm->data.location);
         } else {
             const char* name = apForm->GetFormEditorID();
             SaveGameWarning(str_FORMSNoWorldspaceOrCellCouldNotBeFoundWhile, name, id);
@@ -645,7 +645,7 @@ void BGSSaveLoadGame::RevertAllChanges() {
     // busy flag set around the helper calls, cleared at the end
     self->queuedCount |= 2u;
     // +0xC8 is an embedded sub-object; sub_140631870 is EntryContainer::Clear
-    BGSSaveLoadReferencesMap_Clear(&self->unkC8);
+    BGSSaveLoadReferencesMap_Clear(&self->referencesMap);
     BGSSaveLoadGlobalData_RevertGlobalData_1ce50(true);
     BGSSaveLoadGame_RevertCurrentChanges(self, 0, 0);
     BGSSaveLoadGame_PerformQueuedInitPackageLocations(self);
@@ -657,9 +657,9 @@ void BGSSaveLoadGame::RevertAllChanges() {
 long long BGSSaveLoadGame::LoadPluginList(BSSaveDataSystemUtilityFile* stream /* src: GUESS (low) */) {
     SKD_FN(140614f40);
     FormIdNumericIndex* self /* src: GUESS (medium) */ = (FormIdNumericIndex*)this;
-    Struct_140614f40_entry* entry = (Struct_140614f40_entry*)self->unk28;  // src: GUESS (low) first table base, 16-byte entries
+    Struct_140614f40_entry* entry = (Struct_140614f40_entry*)self->formIDToIndexEntries;  // src: GUESS (low) first table base, 16-byte entries
     if (entry) {
-        int count = self->unk0C;  // src: GUESS (medium) entries in first table
+        int count = self->formIDToIndexCapacity;  // src: GUESS (medium) entries in first table
         if (count) {
             do {
                 --count;
@@ -669,18 +669,18 @@ long long BGSSaveLoadGame::LoadPluginList(BSSaveDataSystemUtilityFile* stream /*
                 }
                 ++entry;
             } while (count);
-            entry = (Struct_140614f40_entry*)self->unk28;
+            entry = (Struct_140614f40_entry*)self->formIDToIndexEntries;
         }
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         MemoryManager_Instance_cbuffer.Deallocate(entry, 0);
-        self->unk28 = 0;
+        self->formIDToIndexEntries = 0;
     }
-    *(void**)&self->unk0C = 0;  // src: GUESS (confidence: medium) (read off the code: member FormIdNumericIndex)
+    *(void**)&self->formIDToIndexCapacity = 0;  // src: GUESS (confidence: medium) (read off the code: member FormIdNumericIndex)
     self->unk14 = 0;
-    entry = (Struct_140614f40_entry*)self->unk58;
+    entry = (Struct_140614f40_entry*)self->indexToFormIDEntries;
     if (entry) {
-        int count = self->unk3C;  // src: GUESS (medium) entries in second table
+        int count = self->indexToFormIDCapacity;  // src: GUESS (medium) entries in second table
         if (count) {
             do {
                 --count;
@@ -690,16 +690,16 @@ long long BGSSaveLoadGame::LoadPluginList(BSSaveDataSystemUtilityFile* stream /*
                 }
                 ++entry;
             } while (count);
-            entry = (Struct_140614f40_entry*)self->unk58;
+            entry = (Struct_140614f40_entry*)self->indexToFormIDEntries;
         }
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         MemoryManager_Instance_cbuffer.Deallocate(entry, 0);
-        self->unk58 = 0;
+        self->indexToFormIDEntries = 0;
     }
-    *(void**)&self->unk3C = 0;
+    *(void**)&self->indexToFormIDCapacity = 0;
     self->unk44 = 0;
-    self->unk60 = 0;
+    self->nextIndex = 0;
     BGSSaveLoadFormIDMap_AddFormID(self, 0);
     unsigned streamCount = 0;  // src: GUESS (medium) number of records read from stream
     long long retval = NiBinaryStream_Read(stream, &streamCount, 4);  // src: GUESS (low)
@@ -716,9 +716,9 @@ long long BGSSaveLoadGame::LoadPluginList(BSSaveDataSystemUtilityFile* stream /*
                 id = pSaveLoadGame->GetConvertedFormID(rawId);
             tmp[0] = id;
             if (id)
-                BSTScatterTable_int_int_InsertOrAssign((long long)((Struct_140614f40_self_2*)self)->unk08, (int*)tmp, (unsigned*)&self->unk60);
-            retval = BSTScatterTable_int_int_InsertOrAssign((long long)((Struct_140614f40_self_2*)self)->unk38, &self->unk60, tmp);  // src: GUESS (low)
-            ++self->unk60;
+                BSTScatterTable_int_int_InsertOrAssign((long long)((Struct_140614f40_self_2*)self)->unk08, (int*)tmp, (unsigned*)&self->nextIndex);
+            retval = BSTScatterTable_int_int_InsertOrAssign((long long)((Struct_140614f40_self_2*)self)->unk38, &self->nextIndex, tmp);  // src: GUESS (low)
+            ++self->nextIndex;
         }
     }
     return retval;  // src: GUESS (low)
@@ -744,19 +744,19 @@ SaveLoadManagerState* BGSSaveLoadGame::Construct_140615280() {
     self->unkAC = 0;
     self->unkB0 = BSTScatterTableKernel_QTerminatorAddr_deadbeef_10;
     self->unkC0 = 0;
-    BGSSaveLoadReferencesMap_Init(&self->unkC8);
+    BGSSaveLoadReferencesMap_Init(&self->referencesMap);
     *(unsigned long long*)((Struct_140615280_self*)self)->unk164 = 0;
     self->unk16C = 0;
     self->unk170 = BSTScatterTableKernel_QTerminatorAddr_deadbeef_2;
     self->unk180 = 0;
     BGSReconstructFormsInAllFilesMap_ctor(&self->unk188);
-    BGSSaveLoadQueuedSubBufferMap_ctor(&self->unk208);
-    BGSSaveLoadFormIDMap_ctor(&self->unk298);
-    BGSSaveLoadHistory_ctor(&self->unk300);
+    BGSSaveLoadQueuedSubBufferMap_ctor(&self->queuedSubBuffers);
+    BGSSaveLoadFormIDMap_ctor(&self->formIDMap);
+    BGSSaveLoadHistory_ctor(&self->saveLoadHistory);
     BSTArrayHeapAllocator_ctor(&self->unk318);
     BSTArrayBase_ctor(&self->unk328);
-    self->unk338 = 0;
-    self->unk344 = 0xff;
+    self->previousChangeMap = 0;
+    self->loadingFileVersion = 0xff;
     self->queuedCount = 1;
     if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
     Struct_140613000* block = (Struct_140613000*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, 0);  // src: GUESS (medium) (raw allocation from MemoryManager::GetThreadScrapHeap)
@@ -844,7 +844,7 @@ char BGSSaveLoadGame::ClearChanges(int key) {
     SKD_FN(140617030);
     SaveLoadManagerState* self = (SaveLoadManagerState*)this;
     char first_result = BGSSaveLoadChangesMap_RemoveChanges(self->changeQueue, key);  // src: GUESS (medium)
-    Opaque_140616de0_obj* second = (Opaque_140616de0_obj*)self->unk338;  // src: GUESS (medium) optional second target
+    Opaque_140616de0_obj* second = (Opaque_140616de0_obj*)self->previousChangeMap;  // src: GUESS (medium) optional second target
     if (second)
         return BGSSaveLoadChangesMap_RemoveChanges(second, key);
     return first_result;  // src: GUESS (low)
@@ -1007,7 +1007,7 @@ bool BGSSaveLoadGame::ShutdownCellItemVisitor(TESForm* item, void* passthru__p) 
     SKD_FN(140616de0);
     SaveLoadManagerState* self = (SaveLoadManagerState*)this;
     Opaque_140616de0_passthru* passthru /* src: GUESS (low) */ = (Opaque_140616de0_passthru*)passthru__p;
-    Opaque_140616de0_obj* obj = (Opaque_140616de0_obj*)self->unk338;  // src: GUESS (medium) owner object at +0x338, may be null
+    Opaque_140616de0_obj* obj = (Opaque_140616de0_obj*)self->previousChangeMap;  // src: GUESS (medium) owner object at +0x338, may be null
     if (obj)
         return BGSSaveLoadChangesMap_CheckChangeFlags(obj, item->formID, passthru);
     return false;

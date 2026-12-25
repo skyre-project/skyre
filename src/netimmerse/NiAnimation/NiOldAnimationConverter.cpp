@@ -432,7 +432,7 @@ void NiOldAnimationConverter::RecurseScene(void* kStream__p, void* pkObject__p) 
     if (child) {
         do {
             // Capture the sibling link first; the dispatched callees may alter child.
-            NiTimeControllerRecord* next = (NiTimeControllerRecord*)child->unk40;  // src: GUESS (medium)
+            NiTimeControllerRecord* next = (NiTimeControllerRecord*)child->nextController;  // src: GUESS (medium)
             if (listHas(vcall10(child), NiRollController_ms_RTTI))
                 NiOldAnimationConverter_ConvertRollController(child);
             else if (listHas(vcall10(child), NiLookAtController_ms_RTTI))
@@ -454,7 +454,7 @@ void NiOldAnimationConverter::RecurseScene(void* kStream__p, void* pkObject__p) 
 // static
 void NiOldAnimationConverter::ConvertLookAtController(NiTimeControllerRecord* pkController /* name src: FO4_PDB */) {
     SKD_FN(140f71d40);
-    NiObjectNET* target = (NiObjectNET*)pkController->unk38;
+    NiObjectNET* target = (NiObjectNET*)pkController->target;
     bool created = false;
     void** ctrl = (void**)target->GetController(NiTransformController_ms_RTTI);
     if (!ctrl || !IsExactOrDerived((*(void* (**)(void*, uint32_t))((char*)*ctrl + 0x198))(ctrl, 0), NiTransformInterpolator_ms_RTTI)) {
@@ -580,7 +580,7 @@ void NiOldAnimationConverter::ConvertRollController(NiTimeControllerRecord* self
     float timingA;  // src: GUESS (low) (out-param of target vtbl slot 0x190)
     float timingB;  // src: GUESS (low) (out-param of target vtbl slot 0x190)
 
-    ownerNode = (NiNode*)self->unk38;
+    ownerNode = (NiNode*)self->target;
     child = ownerNode->controllers;
     if (child) {
         while (1) {
@@ -645,7 +645,7 @@ LABEL_25:
 // static
 void NiOldAnimationConverter::ConvertPathController(NiTimeControllerRecord* pkController /* name src: FO4_PDB */) {
     SKD_FN(140f72490);
-    NiObjectNET* target = (NiObjectNET*)pkController->unk38;  // src: GUESS (medium)
+    NiObjectNET* target = (NiObjectNET*)pkController->target;  // src: GUESS (medium)
     Obj50_140f72490* ctrl = (Obj50_140f72490*)target->GetController(NiTransformController_ms_RTTI);  // src: GUESS (medium)
     PtrGuard guard(ctrl);  // src: GUESS (medium)
     Obj50_140f72490* cur = guard.p;  // src: GUESS (medium)
@@ -718,7 +718,7 @@ void NiOldAnimationConverter::ConvertPathController(NiTimeControllerRecord* pkCo
         RefObj_140f72490** slot = &cur->next;  // src: GUESS (medium)
         NiObjectNET_SetControllers(target, *slot);
 
-        RefObj_140f72490* newLink = (RefObj_140f72490*)pkController->unk40;  // src: GUESS (medium)
+        RefObj_140f72490* newLink = (RefObj_140f72490*)pkController->nextController;  // src: GUESS (medium)
         RefObj_140f72490* oldLink = *slot;  // src: GUESS (medium)
         if (oldLink != newLink) {
             if (newLink) {
@@ -733,13 +733,13 @@ void NiOldAnimationConverter::ConvertPathController(NiTimeControllerRecord* pkCo
             }
         }
 
-        RefObj_140f72490* prevLink = (RefObj_140f72490*)pkController->unk40;  // src: GUESS (medium)
+        RefObj_140f72490* prevLink = (RefObj_140f72490*)pkController->nextController;  // src: GUESS (medium)
         if (prevLink != (RefObj_140f72490*)cur) {
             if (cur) {
                 _InterlockedIncrement(&cur->rc);
                 cur = guard.p;
             }
-            pkController->unk40 = cur;
+            pkController->nextController = cur;
             if (prevLink) {
                 if (_InterlockedExchangeAdd(&prevLink->rc, -1) == 1)
                     ((NiRefObject*)prevLink)->DeleteThis();

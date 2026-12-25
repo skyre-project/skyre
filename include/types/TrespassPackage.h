@@ -110,7 +110,7 @@ struct TrespassPackage : public TESPackage {
     TESForm* owner;                           // E8  (retail code: TESForm)  // src: FO4_PDB +0xE8 (old: unkE8)
     uint32_t crimeNumber;                     // F0  std::uint32_t  // src: FO4_PDB (confidence: medium) TrespassPackage::iCrimeNumber (old: unkF0)
     int32_t iwarninglevel;                    // F4  std::int32_t  // src: FO4_PDB (confidence: medium) TrespassPackage::iwarninglevel (old: unkF4)
-    uint32_t unkF8;                           // F8  std::uint32_t
+    uint32_t initiationCount;                 // F8  std::uint32_t  // src: GUESS (confidence: medium) (incremented by InitiateTresPassPackage, which refuses when it is above 1)
     unsigned char _pad_FC[0x4];
 
     // ---- class methods (classhdr.py) ----
@@ -148,4 +148,4 @@ static_assert(offsetof(TrespassPackage, unkE0) == 0xE0, "TrespassPackage layout"
 static_assert(offsetof(TrespassPackage, owner) == 0xE8, "TrespassPackage layout");
 static_assert(offsetof(TrespassPackage, crimeNumber) == 0xF0, "TrespassPackage layout");
 static_assert(offsetof(TrespassPackage, iwarninglevel) == 0xF4, "TrespassPackage layout");
-static_assert(offsetof(TrespassPackage, unkF8) == 0xF8, "TrespassPackage layout");
+static_assert(offsetof(TrespassPackage, initiationCount) == 0xF8, "TrespassPackage layout");

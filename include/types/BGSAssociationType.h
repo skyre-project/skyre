@@ -91,7 +91,7 @@ struct BGSAssociationType : public TESForm {
 
     // flat union member was: const BGSAssociationType_vtbl* vtbl;          // classhdr: vtable access
 
-    uint8_t unk20[8];                         // 20  std::uint8_t [0x8]
+    uint8_t maleParentLabel[8];               // 20  std::uint8_t [0x8]  // src: GUESS (confidence: high) (Load fills it from the MPRT record; first of the four label strings)
     uint8_t unk28[8];                         // 28  std::uint8_t [0x8]
     uint8_t unk30[8];                         // 30  std::uint8_t [0x8]
     uint8_t unk38[8];                         // 38  std::uint8_t [0x8]
@@ -112,7 +112,7 @@ static_assert(offsetof(BGSAssociationType, inGameFormFlags) == 0x18, "BGSAssocia
 static_assert(offsetof(BGSAssociationType, formType) == 0x1A, "BGSAssociationType layout");
 static_assert(offsetof(BGSAssociationType, pad1B) == 0x1B, "BGSAssociationType layout");
 static_assert(offsetof(BGSAssociationType, pad1C) == 0x1C, "BGSAssociationType layout");
-static_assert(offsetof(BGSAssociationType, unk20) == 0x20, "BGSAssociationType layout");
+static_assert(offsetof(BGSAssociationType, maleParentLabel) == 0x20, "BGSAssociationType layout");
 static_assert(offsetof(BGSAssociationType, unk28) == 0x28, "BGSAssociationType layout");
 static_assert(offsetof(BGSAssociationType, unk30) == 0x30, "BGSAssociationType layout");
 static_assert(offsetof(BGSAssociationType, unk38) == 0x38, "BGSAssociationType layout");

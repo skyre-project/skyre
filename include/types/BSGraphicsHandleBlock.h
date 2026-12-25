@@ -11,15 +11,15 @@
 
 
 struct BSGraphicsHandleBlock {
-    void* unk00;                              // 00
+    void* texture;                            // 00  // src: GUESS (confidence: high) (receives the object made by the device CreateTexture1D call; released on teardown)
     void* unk08;                              // 08
-    void* unk10;                              // 10
+    void* shaderResourceView;                 // 10  // src: GUESS (confidence: high) (out argument of CreateShaderResourceView for the texture)
     int32_t handle;                           // 18  std::int32_t  // src: GUESS (confidence: medium) +0x18 (old: unk18)
     unsigned char _pad_1C[0x4];
 };
 
 static_assert(sizeof(BSGraphicsHandleBlock) == 0x20, "BSGraphicsHandleBlock layout");
-static_assert(offsetof(BSGraphicsHandleBlock, unk00) == 0x00, "BSGraphicsHandleBlock layout");
+static_assert(offsetof(BSGraphicsHandleBlock, texture) == 0x00, "BSGraphicsHandleBlock layout");
 static_assert(offsetof(BSGraphicsHandleBlock, unk08) == 0x08, "BSGraphicsHandleBlock layout");
-static_assert(offsetof(BSGraphicsHandleBlock, unk10) == 0x10, "BSGraphicsHandleBlock layout");
+static_assert(offsetof(BSGraphicsHandleBlock, shaderResourceView) == 0x10, "BSGraphicsHandleBlock layout");
 static_assert(offsetof(BSGraphicsHandleBlock, handle) == 0x18, "BSGraphicsHandleBlock layout");

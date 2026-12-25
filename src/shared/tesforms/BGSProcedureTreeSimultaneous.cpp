@@ -227,8 +227,8 @@ __forceinline void UpdateChildren(BGSProcedureTreeSimultaneous* self, NodeContex
     conditionContext.packageActor = context->shared->actor;
     conditionContext.packageData = (Struct_14044bcd0*)context->shared->quest;
 
-    for (unsigned i = 0, count = self->unk20; i < count; ++i) {
-        TreeItem* child = ((TreeItem**)self->unk10)[i];
+    for (unsigned i = 0, count = self->childItemCount; i < count; ++i) {
+        TreeItem* child = ((TreeItem**)self->childItems)[i];
         unsigned place = Find(entries, i);
         if (child->CanRun(context) && TESCondition_IsTrue_a6e70(&child->conditions, &conditionContext)) {
             if (place >= entries->size)
@@ -247,7 +247,7 @@ struct CurrentPackage {
     __forceinline explicit CurrentPackage(const ProcedureContext* context) {
         auto* state = (PackageProcedureNodeState*)sub_1407220d0((long long)((Actor*)context->actor)->currentProcess);
         node = state;
-        package = state ? state->unk08 : nullptr;
+        package = state ? state->package : nullptr;
     }
 };
 
@@ -270,7 +270,7 @@ char BGSProcedureTreeSimultaneous::Process(long long** arContext /* name src: FO
     Entry* entry = entries->data;
     for (unsigned i = 0; i < count && goesOn && remaining > 0; ++i, ++entry) {
         Opaque_14048b9c0_state* state = (Opaque_14048b9c0_state*)entry->val;
-        TreeItem* child = ((TreeItem**)unk10)[entry->idx];
+        TreeItem* child = ((TreeItem**)childItems)[entry->idx];
         ChildContext childContext;
         childContext.unk12 = child->unk8();
         childContext.shared = context->shared;
@@ -336,9 +336,9 @@ char BGSProcedureTreeSimultaneous::ValidateExecState(BGSProcedureTreeSimultaneou
                 long long entries = *(long long*)&arState->childInfoA;  // src: GUESS (medium) entry array base
                 if (((Struct_14048bee0_offset*)((char*)offset + entries))->unk08) {
                     unsigned long long childIdx = *(unsigned*)(offset + entries);  // src: GUESS (medium) child index
-                    ret = (unsigned)childIdx < this->unk20;
-                    if ((unsigned)childIdx < this->unk20) {
-                        IProcedureTreeItem* child = ((IProcedureTreeItem**)this->unk10)[childIdx];  // src: GUESS (medium) indexed child object
+                    ret = (unsigned)childIdx < this->childItemCount;
+                    if ((unsigned)childIdx < this->childItemCount) {
+                        IProcedureTreeItem* child = ((IProcedureTreeItem**)this->childItems)[childIdx];  // src: GUESS (medium) indexed child object
                         ret = child->ValidateExecState((void**)(((Struct_14048bee0_offset*)((char*)offset + entries))->unk08));  // retail 0x14048bf1a: rdx = [entry+8] (tested non-null)
                     }
                 }
@@ -354,7 +354,7 @@ char BGSProcedureTreeSimultaneous::ValidateExecState(BGSProcedureTreeSimultaneou
 // sub_14048bf90: call vfunc +0x58 on each object in a1->array(+0x10) until one returns nonzero; returns that char.
 char BGSProcedureTreeSimultaneous::GetCanSucceed() {
     SKD_FN(14048bf90);
-    unsigned int count = this->unk20;  // src: GUESS (medium) element count at +0x20
+    unsigned int count = this->childItemCount;  // src: GUESS (medium) element count at +0x20
     char hit = 0;  // src: GUESS (medium) first nonzero vfunc result, returned
     unsigned int idx = 0;  // src: GUESS (high) loop index
     if (count) {
@@ -362,7 +362,7 @@ char BGSProcedureTreeSimultaneous::GetCanSucceed() {
         do {
             if (hit)
                 break;
-            char* item = *(char**)((char*)this->unk10 + offset);  // src: GUESS (medium) array element object
+            char* item = *(char**)((char*)this->childItems + offset);  // src: GUESS (medium) array element object
             hit = (*(char (**)(void*))(*(char**)item + 0x58))(item);
             ++idx;
             offset += 8;

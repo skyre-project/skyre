@@ -39,7 +39,7 @@ void BGSMusicTrackFormWrapper::Destruct() {
         BSCRC32_CRC_4Bytes(&hashKey, trackId);
         char* buckets = (char*)listenerMap->listenerMap;  // src: GUESS (medium)
         if (buckets) {
-            unsigned long long bucketIdx = (unsigned long long)(listenerMap->unk0C - 1) & (unsigned long long)hashKey;  // src: GUESS (medium)
+            unsigned long long bucketIdx = (unsigned long long)(listenerMap->listenerMapCapacity - 1) & (unsigned long long)hashKey;  // src: GUESS (medium)
             Struct_140327130_entry* entry = (Struct_140327130_entry*)(buckets + 0x18 * bucketIdx);  // src: GUESS (medium)
             for (bool isLastEntry = entry->unk10 == 0; !isLastEntry; isLastEntry = ((char*)entry == (char*)listenerMap->trackTable)) {
                 if (entry->unk00 == trackId) {

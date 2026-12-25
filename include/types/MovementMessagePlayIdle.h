@@ -38,9 +38,9 @@ struct MovementMessagePlayIdle : public MovementMessage {
 
     // flat union member was: const MovementMessagePlayIdle_vtbl* vtbl;     // classhdr: vtable access
 
-    clib::BSFixedString unk10;                // 10  BSFixedString
+    clib::BSFixedString animEventName;        // 10  BSFixedString  // src: GUESS (confidence: medium) (copied into the TESActionData request that OnPlayIdle processes)
     uint8_t correction[136];                  // 18  std::uint8_t [0x88]  // src: FO4_PDB (confidence: high) MovementMessagePlayIdle::Correction (old: unk18)
-    void* unkA0;                              // A0
+    void* playIdleResult;                     // A0  // src: GUESS (confidence: high) (its OnPlayIdleResult is called with the outcome; refcounted by the message)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void* Construct_14121a790();             // sub_14121a790
@@ -55,6 +55,6 @@ struct MovementMessagePlayIdle : public MovementMessage {
 
 static_assert(sizeof(MovementMessagePlayIdle) == 0xA8, "MovementMessagePlayIdle layout");
 static_assert(offsetof(MovementMessagePlayIdle, _refCount) == 0x08, "MovementMessagePlayIdle layout");
-static_assert(offsetof(MovementMessagePlayIdle, unk10) == 0x10, "MovementMessagePlayIdle layout");
+static_assert(offsetof(MovementMessagePlayIdle, animEventName) == 0x10, "MovementMessagePlayIdle layout");
 static_assert(offsetof(MovementMessagePlayIdle, correction) == 0x18, "MovementMessagePlayIdle layout");
-static_assert(offsetof(MovementMessagePlayIdle, unkA0) == 0xA0, "MovementMessagePlayIdle layout");
+static_assert(offsetof(MovementMessagePlayIdle, playIdleResult) == 0xA0, "MovementMessagePlayIdle layout");

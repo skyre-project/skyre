@@ -46,7 +46,7 @@ void GarbageCollector::QueueRelease(void** p2 /* src: GUESS (medium) */) {
             void* vt;  // src: GUESS (low)
             void* a;  // src: GUESS (low)
         } fn = {vtbl_1417e16e8, arr};  // src: GUESS (low)
-        unsigned idx = BSTArrayBase_AddUninitialized(&gc->unk18, &fn, gc->unk10, 8);  // src: GUESS (low)
+        unsigned idx = BSTArrayBase_AddUninitialized(&gc->deferredReleaseCount, &fn, gc->unk10, 8);  // src: GUESS (low)
         if (idx != 0xFFFFFFFFu) {
             ((char**)*arr)[idx] = (char*)*p2;
             if ((*p2)) _InterlockedIncrement((long*)&((Struct_14064e070_p2*)(*p2))->unk08[0]);

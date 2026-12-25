@@ -47,24 +47,24 @@ MagicMenuAddActiveEffectVisitor* MagicMenuAddActiveEffectVisitor::Construct(void
     Struct_1409555c0_self* self /* src: GUESS (high) */ = (Struct_1409555c0_self*)this;
     try {
         self->unk00 = vtbl_14197a908;
-        *(void**)&this->unk08 = 0;
+        *(void**)&this->effectDescription = 0;
         self->unk10 = 0;
         *(void**)&this->itemCard = owner;
         *(uint64_t*)((Struct_1409555c0_self_2*)self)->unk2C = 0;
         this->unk34 = 0;
-        *(void**)&this->unk38 = g_MagicMenuAddActiveEffectVisitor_ctor_data_2;
-        this->unk48 = 0;
+        *(void**)&this->cardsBySpellSentinel = g_MagicMenuAddActiveEffectVisitor_ctor_data_2;
+        this->cardsBySpellEntries = 0;
         *(uint64_t*)((Struct_1409555c0_self_2*)self)->unk5C = 0;
-        this->unk50.good = 0;
-        this->unk50.sentinel = g_MagicMenuAddActiveEffectVisitor_ctor_data;
-        this->unk50.entries = nullptr;
+        this->effectsByCard.good = 0;
+        this->effectsByCard.sentinel = g_MagicMenuAddActiveEffectVisitor_ctor_data;
+        this->effectsByCard.entries = nullptr;
         *(void**)&this->itemList = target;
 
         _ReadWriteBarrier();
 
         uint32_t textLen = 0;  // src: GUESS (medium)
-        char* oldBuffer = *(char**)&this->unk08;  // src: GUESS (medium)
-        uint16_t capacity = this->unk08.capacity;  // src: GUESS (medium)
+        char* oldBuffer = *(char**)&this->effectDescription;  // src: GUESS (medium)
+        uint16_t capacity = this->effectDescription.capacity;  // src: GUESS (medium)
         char* curBuffer = oldBuffer;  // src: GUESS (medium)
         char* finalBuffer = oldBuffer;  // src: GUESS (medium)
         uint32_t requested = 0x801;  // src: GUESS (medium)
@@ -74,14 +74,14 @@ MagicMenuAddActiveEffectVisitor* MagicMenuAddActiveEffectVisitor::Construct(void
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             }
             char* newBuffer = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, requested, 0, false);  // src: GUESS (medium)
-            *(char**)&this->unk08 = newBuffer;
+            *(char**)&this->effectDescription = newBuffer;
             uint32_t newCapacity = newBuffer ? requested : 0;  // src: GUESS (medium)
             capacity = newCapacity;
-            this->unk08.capacity = capacity;
+            this->effectDescription.capacity = capacity;
             if (capacity < requested) {
                 requested = capacity;
             }
-            curBuffer = *(char**)&this->unk08;
+            curBuffer = *(char**)&this->effectDescription;
             finalBuffer = curBuffer;
             if (!requested) {
                 textLen = requested - 1;
@@ -97,14 +97,14 @@ MagicMenuAddActiveEffectVisitor* MagicMenuAddActiveEffectVisitor::Construct(void
                     crt_memcpy_s_0c240(curBuffer, capacity, srcText, textLen);
                 }
                 // retail +0x120: mov ecx,edi; mov rax,[rbx+8]; mov byte [rcx+rax],0 -- terminate the BUFFER. It was written
-                // `((Struct_1409555c0_self_2*)self)->unk08[len] = 0`, which indexes self first: a qword store through the sign-extended low
+                // `((Struct_1409555c0_self_2*)self)->effectDescription[len] = 0`, which indexes self first: a qword store through the sign-extended low
                 // byte of the buffer pointer (c0000005 write FFFFFFFFFFFFFFF0 when the Magic menu opens).
-                (*(char**)&this->unk08)[textLen] = 0;
+                (*(char**)&this->effectDescription)[textLen] = 0;
                 uint16_t storedLen = (textLen <= 0xFFFFu) ? (uint16_t)textLen : 0xFFFFu;  // src: GUESS (medium)
-                this->unk08.size = storedLen;
-                finalBuffer = *(char**)&this->unk08;
+                this->effectDescription.size = storedLen;
+                finalBuffer = *(char**)&this->effectDescription;
             } else {
-                this->unk08.size = 0;
+                this->effectDescription.size = 0;
             }
 
             if (oldBuffer != finalBuffer && oldBuffer) {

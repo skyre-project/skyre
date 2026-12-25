@@ -212,7 +212,7 @@ char NavMeshObstacleManager::AddObstaclesFor3DRecursive(NiAVObject* self, Struct
                     jobSlot = job;
                     if (job)
                         _InterlockedIncrement((volatile long*)&job->_refCount);
-                    *(char**)&job->unk10 = (char*)queue->unk00;
+                    *(char**)&job->obstacleArray = (char*)queue->unk00;
                     BSTSmartPointer_bhkRigidBody_assign(&job->rigidBody, (bhkRigidBody*)owner);  // src: GUESS (low)
                     ((Struct_1404cf2c0_job*)job)->unk99 = flag;
                     NavMeshObstacleManager_UpdateObstacleData(job);  // src: GUESS (low)

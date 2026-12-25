@@ -99,7 +99,7 @@ long long BShkbHkxDB__DBData::sub_140bc4590(long long* srcHandle /* src: GUESS (
     ((BSResource__StreamBase*)node)->DoOpen();
     {
         Stream stream(&adaptor);  // src: GUESS (medium)
-        this->unk20 = (long long)((hkLoader*)this)->load_9((hkStreamReader*)&stream);
+        this->resource = (long long)((hkLoader*)this)->load_9((hkStreamReader*)&stream);
     }
     adaptor.vt = (void**)BShkbHkxDB_StreamAdaptor_vftable;
     void* node2 = adaptor.p;  // src: GUESS (medium)

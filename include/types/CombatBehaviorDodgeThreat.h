@@ -19,7 +19,7 @@ struct CombatBehaviorDodgeThreat {
     void* path;                              // 00  // src: FO4_PDB (confidence: medium) (CombatBehaviorAvoidThreatBase::spPath)
     unsigned char unk08[0x8];                // 08
     void* unk10;                             // 10
-    void* unk18;                             // 18
+    void* threat;                            // 18  // src: GUESS (confidence: high) (loaded from CombatThreatMap GetThreat, its position is dodged)
     float waitTimer;                         // 20  // src: FO4_PDB (confidence: medium) (CombatBehaviorDodgeThreat::WaitTimer)
     float unk24;                             // 24
     float checkThreatTimer;                  // 28  // src: FO4_PDB (confidence: medium) (CombatBehaviorDodgeThreat::CheckThreatTimer)

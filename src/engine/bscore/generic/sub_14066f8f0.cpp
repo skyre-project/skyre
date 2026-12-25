@@ -11,8 +11,8 @@ extern "C" char DAT_1419189f8[];
 
 extern "C" _A0xafcbe69d__NavmeshMovementPostPhysicsListener* sub_14066f8f0(_A0xafcbe69d__NavmeshMovementPostPhysicsListener* self /* src: GUESS (high) */, int flags /* src: GUESS (high) */) {
     try {
-        ReleaseRefCountedEntries_bd730(&self->unk08[0], true);
-        BSTArrayBase_dtor_e0ca0(&self->unk100);
+        ReleaseRefCountedEntries_bd730(&self->controllers[0], true);
+        BSTArrayBase_dtor_e0ca0(&self->controllerCount);
         *(char**)self = hkpWorldPostSimulationListener_vftable;
         if ((flags & 1) != 0)
             operator_delete_sized(self, 0x110);

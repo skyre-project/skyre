@@ -153,7 +153,7 @@ void BSEffectShader::SetupGeometryMembrane(uint64_t property_, const void* world
     using namespace membrane;
     const BSShaderProperty* const property = (const BSShaderProperty*)property_;
     const EffectData& effect = *(const EffectData*)property->effectData;
-    SetPixelConstants(effect, (const ConstantGroup*)pixelConstants, (this->unk90 & effecttech::kGrayscaleToColor) != 0);
+    SetPixelConstants(effect, (const ConstantGroup*)pixelConstants, (this->currentTechnique & effecttech::kGrayscaleToColor) != 0);
     SetVertexConstants(effect, (const ConstantGroup*)vertexConstants, world, previousWorld, worldInverse, (const NiAVObject*)property->fadeNode);
 
     enum { kBase = 0,
@@ -163,12 +163,12 @@ void BSEffectShader::SetupGeometryMembrane(uint64_t property_, const void* world
     const unsigned int kBilinear = 1;
     renderstate::SetTexture(kBase, ViewOf(effect.baseTexture));
     renderstate::SetAddressMode(kBase, kWrapBoth);
-    if (this->unk90 & (effecttech::kGrayscaleToColor | effecttech::kGrayscaleToAlpha)) {
+    if (this->currentTechnique & (effecttech::kGrayscaleToColor | effecttech::kGrayscaleToAlpha)) {
         renderstate::SetTexture(kPalette, ViewOf(effect.paletteTexture));
         renderstate::SetAddressMode(kPalette, kClampBoth);
         renderstate::SetFilterMode(kPalette, kBilinear);
     }
-    if (this->unk90 & effecttech::kAlphaTest) SetAlphaTestReference((const ConstantGroup*)pixelConstants, (const NiAlphaProperty*)alphaProperty);
+    if (this->currentTechnique & effecttech::kAlphaTest) SetAlphaTestReference((const ConstantGroup*)pixelConstants, (const NiAlphaProperty*)alphaProperty);
 
     SetBlending(effect.sourceBlend, effect.destinationBlend);
     if (!keepsDepthState) {

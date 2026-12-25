@@ -87,11 +87,11 @@ BGSLocAlias* BGSLocAlias::Construct_1403921b0() {
         this->fillType = 0;
         *(void**)this = BGSLocAlias_vftable;  // second vtable set, overrides the first
         this->forcedLoc = 0;
-        *(unsigned*)&this->unk30 = 0xFFFFFFFFu;
+        *(unsigned*)&this->fromRefAliasID = 0xFFFFFFFFu;
         this->forcedFromAliasFilter = 0;
-        *(long long*)&this->unk40 = -1;
+        *(long long*)&this->fromEventIndex = -1;
         this->externalQuest = 0;
-        *(unsigned*)&this->unk50 = 0xFFFFFFFFu;
+        *(unsigned*)&this->externalAliasID = 0xFFFFFFFFu;
         if (MemoryManager_Instance_uiinitFence != 2)  // one-time init of the memory manager
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         Opaque_1403921b0_allocBlock* allocBlock = (Opaque_1403921b0_allocBlock*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 8, 0, 0);  // src: GUESS (medium) (8-byte allocation)
@@ -116,11 +116,11 @@ BGSLocAlias* BGSLocAlias::Construct_140392280(TESQuest* owner /* src: GUESS (med
     this->fillType = 0;
     *(void**)this = BGSLocAlias_vftable;  // final vtable for this class
     this->forcedLoc = 0;
-    this->unk30 = -1;  // -1 = no value set
+    this->fromRefAliasID = -1;  // -1 = no value set
     this->forcedFromAliasFilter = 0;
-    *(uint64_t*)&this->unk40 = 0xFFFFFFFFFFFFFFFFull;  // empty sentinel
+    *(uint64_t*)&this->fromEventIndex = 0xFFFFFFFFFFFFFFFFull;  // empty sentinel
     this->externalQuest = 0;
-    this->unk50 = -1;
+    this->externalAliasID = -1;
     // one-time MemoryManager init, guarded by the flag value 2
     if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
@@ -148,11 +148,11 @@ void* BGSLocAlias::Construct_140392360(Opaque_140392360_parent* parent /* src: G
     self_->fillType = 0;
     *(void**)self = BGSLocAlias_vftable;
     *(void**)&self_->forcedLoc = 0;
-    self->unk30 = 0xFFFFFFFF;
+    self->fromRefAliasID = 0xFFFFFFFF;
     *(void**)&self_->forcedFromAliasFilter = 0;
-    *(long long*)&self_->unk40 = -1;
+    *(long long*)&self_->fromEventIndex = -1;
     *(void**)&self_->externalQuest = 0;
-    self->unk50 = 0xFFFFFFFF;
+    self->externalAliasID = 0xFFFFFFFF;
     // one-time init of the memory manager before the first allocation
     if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
@@ -223,12 +223,12 @@ bool BGSLocAlias::Load(TESFile* mod /* src: GUESS (medium) */) {
     for (unsigned tag = mod->GetCurrentSubRecordType(); tag != 0x44454C41u; tag = mod->GetCurrentSubRecordType()) {  // src: GUESS (high)
         switch (tag) {
         case 0x41464C41u:
-            TESFile_ReadUInt32_46260(mod, (unsigned*)&this->unk30);
+            TESFile_ReadUInt32_46260(mod, (unsigned*)&this->fromRefAliasID);
             this->fillType = 2;
             break;
 
         case 0x41454C41u:
-            TESFile_ReadUInt32_46260(mod, (unsigned*)&this->unk50);
+            TESFile_ReadUInt32_46260(mod, (unsigned*)&this->externalAliasID);
             break;
 
         case 0x41445443u:
@@ -236,13 +236,13 @@ bool BGSLocAlias::Load(TESFile* mod /* src: GUESS (medium) */) {
             break;
 
         case 0x44464C41u: {
-            TESFile_ReadUInt32_46260(mod, &this->unk44);
-            unsigned idx = this->unk40;  // src: GUESS (medium)
+            TESFile_ReadUInt32_46260(mod, &this->fromEventDataIndex);
+            unsigned idx = this->fromEventIndex;  // src: GUESS (medium)
             if (idx == 0xFFFFFFFFu) {
-                this->unk44 = 0xFFFFFFFFu;
+                this->fromEventDataIndex = 0xFFFFFFFFu;
             } else {
                 BGSStoryEventManager* mgr = (BGSStoryEventManager*)BGSStoryEventManager_func();  // src: GUESS (low)
-                this->unk44 = mgr->FindEntryIndex(idx, this->unk44);
+                this->fromEventDataIndex = mgr->FindEntryIndex(idx, this->fromEventDataIndex);
             }
             break;
         }
@@ -256,10 +256,10 @@ bool BGSLocAlias::Load(TESFile* mod /* src: GUESS (medium) */) {
         }
 
         case 0x45464C41u: {
-            TESFile_ReadUInt32_46260(mod, &this->unk40);
+            TESFile_ReadUInt32_46260(mod, &this->fromEventIndex);
             this->fillType = 3;
             BGSStoryEventManager* mgr = (BGSStoryEventManager*)BGSStoryEventManager_func();  // src: GUESS (low)
-            this->unk40 = mgr->GetEventIndex(this->unk40);
+            this->fromEventIndex = mgr->GetEventIndex(this->fromEventIndex);
             break;
         }
 

@@ -43,5 +43,5 @@ struct CombatSearchLockData : public PathingLockData {
 static_assert(sizeof(CombatSearchLockData) == 0x48, "CombatSearchLockData layout");
 static_assert(offsetof(CombatSearchLockData, _refCount) == 0x08, "CombatSearchLockData layout");
 static_assert(offsetof(CombatSearchLockData, actorHandle) == 0x10, "CombatSearchLockData layout");
-static_assert(offsetof(CombatSearchLockData, unk18) == 0x18, "CombatSearchLockData layout");
+static_assert(offsetof(CombatSearchLockData, actorLockData) == 0x18, "CombatSearchLockData layout");
 static_assert(offsetof(CombatSearchLockData, respectMinUse) == 0x40, "CombatSearchLockData layout");

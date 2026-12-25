@@ -140,7 +140,7 @@ struct BSTempEffectSimpleDecal : public BSTempEffect {
     uint64_t buildUVs;                        // 120  std::uint64_t  // src: GUESS (confidence: medium) (scratch buffer ProcessGeometry writes texture coordinates into, copied to 128)
     void* vertexUVs;                          // 128  // src: GUESS (confidence: medium) (final copy of the texture coordinate buffer, passed to tangent space generation)
     uint64_t buildColors;                     // 130  std::uint64_t  // src: GUESS (confidence: medium) (scratch buffer of one RGBA per vertex, filled from the decal color)
-    void* unk138;                             // 138
+    void* vertexColors;                       // 138  // src: GUESS (confidence: high) (ResizeDataArrays copies buildColors, one RGBA per vertex, into it)
     uint64_t buildTriangleIndices;            // 140  std::uint64_t  // src: GUESS (confidence: medium) (scratch buffer of 6 bytes per triangle, copied to 148)
     void* triangleIndices;                    // 148  // src: GUESS (confidence: medium) (final index array passed to tangent space generation with the triangle count)
     uint64_t vertexRemap;                     // 150  std::uint64_t  // src: GUESS (confidence: high) (int16 per source vertex, filled with -1, maps to the new vertex index)
@@ -231,7 +231,7 @@ static_assert(offsetof(BSTempEffectSimpleDecal, vertexNormals) == 0x118, "BSTemp
 static_assert(offsetof(BSTempEffectSimpleDecal, buildUVs) == 0x120, "BSTempEffectSimpleDecal layout");
 static_assert(offsetof(BSTempEffectSimpleDecal, vertexUVs) == 0x128, "BSTempEffectSimpleDecal layout");
 static_assert(offsetof(BSTempEffectSimpleDecal, buildColors) == 0x130, "BSTempEffectSimpleDecal layout");
-static_assert(offsetof(BSTempEffectSimpleDecal, unk138) == 0x138, "BSTempEffectSimpleDecal layout");
+static_assert(offsetof(BSTempEffectSimpleDecal, vertexColors) == 0x138, "BSTempEffectSimpleDecal layout");
 static_assert(offsetof(BSTempEffectSimpleDecal, buildTriangleIndices) == 0x140, "BSTempEffectSimpleDecal layout");
 static_assert(offsetof(BSTempEffectSimpleDecal, triangleIndices) == 0x148, "BSTempEffectSimpleDecal layout");
 static_assert(offsetof(BSTempEffectSimpleDecal, vertexRemap) == 0x150, "BSTempEffectSimpleDecal layout");

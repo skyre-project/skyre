@@ -18,15 +18,15 @@ struct CombatEquipment {
     SKD_METHOD CombatInventoryItem* GetItem(unsigned mask /* src: GUESS (high) */); // sub_140823510
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    char* unk00;                             // 00
+    char* items;                             // 00  // src: GUESS (confidence: high) (data of the array of refcounted inventory items added, searched and saved)
     uint32_t unk08;                          // 08
     unsigned char _pad_C[0x4];
     uint32_t unk10;                          // 10
     unsigned char _pad_14[0x4];
-    uint32_t unk18;                          // 18
-    float unk1C;                             // 1C
-    float unk20;                             // 20
-    float unk24;                             // 24
-    uint32_t unk28;                          // 28
+    uint32_t slotMask;                       // 18  // src: GUESS (confidence: high) (union of the items' slot flags, tested before adding or searching)
+    float totalItemScore;                    // 1C  // src: GUESS (confidence: high) (adds the score of each item counted and gates further ones by a fraction)
+    float maxRange;                          // 20  // src: GUESS (confidence: high) (smallest maximum range among counted items, starting at the combat limit)
+    float optimalRange;                      // 24  // src: GUESS (confidence: high) (smallest optimal range among counted items, starting at the combat limit)
+    uint32_t requiredRange;                  // 28  // src: GUESS (confidence: medium) (items with a shorter maximum range are left out of the score and ranges)
 };
-static_assert(offsetof(CombatEquipment, unk28) == 0x28, "CombatEquipment layout");
+static_assert(offsetof(CombatEquipment, requiredRange) == 0x28, "CombatEquipment layout");

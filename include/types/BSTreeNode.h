@@ -199,9 +199,9 @@ static_assert(offsetof(BSTreeNode, fadeStateFlags) == 0x153, "BSTreeNode layout"
 static_assert(offsetof(BSTreeNode, canStippleFade) == 0x154, "BSTreeNode layout");
 static_assert(offsetof(BSTreeNode, unk155) == 0x155, "BSTreeNode layout");
 static_assert(offsetof(BSTreeNode, unk156) == 0x156, "BSTreeNode layout");
-static_assert(offsetof(BSTreeNode, unk15C) == 0x15C, "BSTreeNode layout");
-static_assert(offsetof(BSTreeNode, unk160) == 0x160, "BSTreeNode layout");
-static_assert(offsetof(BSTreeNode, unk164) == 0x164, "BSTreeNode layout");
+static_assert(offsetof(BSTreeNode, leafAmplitude) == 0x15C, "BSTreeNode layout");
+static_assert(offsetof(BSTreeNode, leafFrequency) == 0x160, "BSTreeNode layout");
+static_assert(offsetof(BSTreeNode, windPhaseOffset) == 0x164, "BSTreeNode layout");
 static_assert(offsetof(BSTreeNode, unk168) == 0x168, "BSTreeNode layout");
 static_assert(offsetof(BSTreeNode, unk170) == 0x170, "BSTreeNode layout");
 static_assert(offsetof(BSTreeNode, branchAnimationRangeStart) == 0x174, "BSTreeNode layout");

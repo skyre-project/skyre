@@ -16,13 +16,13 @@ struct BSResourceCacheEntry {
     int32_t refCount;                         // 0C  std::int32_t  // src: GUESS (confidence: medium) +0xC (old: unk0C)
     void* unk10;                              // 10
     unsigned char _pad_18[0x8];
-    void* unk20;                              // 20
-    void* unk28;                              // 28
+    void* stream;                             // 20  // src: GUESS (confidence: medium) (refcounted stream found or loaded for the entry and asked for its name)
+    void* havokObject;                        // 28  // src: GUESS (confidence: medium) (created by the hkx DB traits and released with RemoveReference)
 };
 
 static_assert(sizeof(BSResourceCacheEntry) == 0x30, "BSResourceCacheEntry layout");
 static_assert(offsetof(BSResourceCacheEntry, unk00) == 0x00, "BSResourceCacheEntry layout");
 static_assert(offsetof(BSResourceCacheEntry, refCount) == 0x0C, "BSResourceCacheEntry layout");
 static_assert(offsetof(BSResourceCacheEntry, unk10) == 0x10, "BSResourceCacheEntry layout");
-static_assert(offsetof(BSResourceCacheEntry, unk20) == 0x20, "BSResourceCacheEntry layout");
-static_assert(offsetof(BSResourceCacheEntry, unk28) == 0x28, "BSResourceCacheEntry layout");
+static_assert(offsetof(BSResourceCacheEntry, stream) == 0x20, "BSResourceCacheEntry layout");
+static_assert(offsetof(BSResourceCacheEntry, havokObject) == 0x28, "BSResourceCacheEntry layout");

@@ -185,7 +185,7 @@ unsigned BSResource__CompressedArchiveStream::Read(char* dst, size_t n, unsigned
     st = (Lz4DecompressState*)this->data;
     blk = (char*)st->buffer;
     pos = this->currentOffset;
-    endPos = (unsigned int)st->unk08;
+    endPos = (unsigned int)st->endOffset;
     left = (unsigned)(this->totalSize - this->totalRead);
     if (n < left)
         left = n;
@@ -210,7 +210,7 @@ unsigned BSResource__CompressedArchiveStream::Read(char* dst, size_t n, unsigned
         goto commit;
     }
 
-    codec = (Struct_1415adc80*)st->unk00;
+    codec = (Struct_1415adc80*)st->decompressionContext;
     cur = 0;
     remain = endPos - pos;
     winSize = remain;
@@ -234,7 +234,7 @@ unsigned BSResource__CompressedArchiveStream::Read(char* dst, size_t n, unsigned
     src = cur;
     do {
         slen = span;
-        dcap = st->unk14;
+        dcap = st->bufferCapacity;
         res = LZ4F_decompress(codec, blk, &dcap, (void*)src, &slen, nullptr);
         ok = LZ4F_isError(res) == 0;
         if (!ok)
@@ -303,7 +303,7 @@ unsigned BSResource__CompressedArchiveStream::Read(char* dst, size_t n, unsigned
             "Decompression error: %s. Archive Name: %s. posInArchive : %u. Compressed end: %llu. TotalRead: %llu. eresult:  %u."
             " RemainingCompbytes: %llu. DecompressedBufferSize: %u. RequestedBytes: %u. \n",
             LZ4F_getErrorName(res), (const char*)(*(void**)&this->name), this->currentOffset, endPos,
-            copied, err, remain, st->unk14, n);
+            copied, err, remain, st->bufferCapacity, n);
         win = endPos;
         err = 3;
     } else {
@@ -355,8 +355,8 @@ void BSResource__CompressedArchiveStream::Reset() {
   } else {
     Lz4DecompressState* entry = (Lz4DecompressState*)this->data;  // src: GUESS (low)
     if (entry != 0) {
-      *(unsigned long long*)&this->totalSize = (unsigned long long)(unsigned)(entry->unk08 - (int)this->startOffset);
-      sub_1415aea90((long long)entry->unk00);
+      *(unsigned long long*)&this->totalSize = (unsigned long long)(unsigned)(entry->endOffset - (int)this->startOffset);
+      sub_1415aea90((long long)entry->decompressionContext);
       unsigned flags = this->flags;  // src: GUESS (medium)
       void* ownedBlock = this->data;  // src: GUESS (medium)
       if ((flags & 0x40) == 0) {

@@ -314,7 +314,7 @@ static_assert(offsetof(ArrowProjectile, modelState) == 0x9A, "ArrowProjectile la
 static_assert(offsetof(ArrowProjectile, preDestroyed) == 0x9B, "ArrowProjectile layout");
 static_assert(offsetof(ArrowProjectile, pad9C) == 0x9C, "ArrowProjectile layout");
 static_assert(offsetof(ArrowProjectile, impacts) == 0xA0, "ArrowProjectile layout");
-static_assert(offsetof(ArrowProjectile, unk0B0) == 0xB0, "ArrowProjectile layout");
+static_assert(offsetof(ArrowProjectile, stickTransform) == 0xB0, "ArrowProjectile layout");
 static_assert(offsetof(ArrowProjectile, unk0E4) == 0xE4, "ArrowProjectile layout");
 static_assert(offsetof(ArrowProjectile, unk0E8) == 0xE8, "ArrowProjectile layout");
 static_assert(offsetof(ArrowProjectile, unk0F0) == 0xF0, "ArrowProjectile layout");
@@ -327,7 +327,7 @@ static_assert(offsetof(ArrowProjectile, shooter) == 0x128, "ArrowProjectile layo
 static_assert(offsetof(ArrowProjectile, desiredTarget) == 0x12C, "ArrowProjectile layout");
 static_assert(offsetof(ArrowProjectile, sndHandle) == 0x130, "ArrowProjectile layout");
 static_assert(offsetof(ArrowProjectile, sndCountdown) == 0x13C, "ArrowProjectile layout");
-static_assert(offsetof(ArrowProjectile, unk148) == 0x148, "ArrowProjectile layout");
+static_assert(offsetof(ArrowProjectile, aimTarget) == 0x148, "ArrowProjectile layout");
 static_assert(offsetof(ArrowProjectile, inventoryEntryData) == 0x150, "ArrowProjectile layout");
 static_assert(offsetof(ArrowProjectile, explosion) == 0x158, "ArrowProjectile layout");
 static_assert(offsetof(ArrowProjectile, spell) == 0x160, "ArrowProjectile layout");

@@ -112,7 +112,7 @@ void BGSProcedureTreeStacked::Process(uint64_t** arContext /* name src: FO4_PDB 
     BGSProcedureTreeProcedure* item = nullptr;  // src: GUESS (medium)
 
     PackageProcedureNodeState* targetObj = sub_1407220d0((AIProcess*)((Struct_14048b6a0_arContext*)(**arContext))->unkF8);  // src: GUESS (low)
-    u64 targetVal = targetObj ? (u64)targetObj->unk08 : 0;  // src: GUESS (low)
+    u64 targetVal = targetObj ? (u64)targetObj->package : 0;  // src: GUESS (low)
 
     if ((u64)state->unk08 != 0 && ((Struct_14048b6a0_arContext_b*)(*arContext))->unk21 == 0) {
         uint32_t idx = ((uint32_t(__fastcall*)(char*))((const StackedProcedureState_vtbl*)state->unk00)->GetRunningIndex)((char*)state);  // class: GUESS (confidence: low) (placeholder: class not known)
@@ -137,7 +137,7 @@ void BGSProcedureTreeStacked::Process(uint64_t** arContext /* name src: FO4_PDB 
                     break;
                 BGSProcedureTreeProcedure* cand = (BGSProcedureTreeProcedure*)*(char**)(offset + (u64)this->unk10);  // src: GUESS (medium)
                 if (((bool(__fastcall*)(char*, u64**))(*(const BGSProcedureTreeProcedure_vtbl**)cand)->Validate)((char*)cand, arContext) &&  // class: GUESS (confidence: medium) (read, not recorded)
-                    TESCondition_IsTrue_a6e70((TESCondition*)&cand->unk08[0], (ConditionEvalContext*)&condParam)) {
+                    TESCondition_IsTrue_a6e70((TESCondition*)&cand->conditions[0], (ConditionEvalContext*)&condParam)) {
                     item = cand;
                     state->unk10 = i;
                 }
@@ -179,7 +179,7 @@ void BGSProcedureTreeStacked::Process(uint64_t** arContext /* name src: FO4_PDB 
         ((void(__fastcall*)(char*, ActionParam*))(*(const IProcedureTreeItem_vtbl**)item)->Process)((char*)item, &actionParam);  // class: GUESS (confidence: medium) (read, not recorded)
 
         PackageProcedureNodeState* obj2 = sub_1407220d0((AIProcess*)((Struct_14048b6a0_arContext*)(**arContext))->unkF8);  // src: GUESS (low)
-        u64 val2 = obj2 ? (u64)obj2->unk08 : 0;  // src: GUESS (low)
+        u64 val2 = obj2 ? (u64)obj2->package : 0;  // src: GUESS (low)
 
         if (obj2 == targetObj && val2 == targetVal && (char)actionParam.f10 != 0) {
             if ((this->unk28 & 1) != 0) {

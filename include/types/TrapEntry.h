@@ -38,6 +38,6 @@ struct TrapEntry : public ZoneEntry {
 static_assert(sizeof(TrapEntry) == 0x30, "TrapEntry layout");
 static_assert(offsetof(TrapEntry, unk08) == 0x08, "TrapEntry layout");
 static_assert(offsetof(TrapEntry, unk10) == 0x10, "TrapEntry layout");
-static_assert(offsetof(TrapEntry, unk18) == 0x18, "TrapEntry layout");
-static_assert(offsetof(TrapEntry, unk20) == 0x20, "TrapEntry layout");
+static_assert(offsetof(TrapEntry, collidable) == 0x18, "TrapEntry layout");
+static_assert(offsetof(TrapEntry, refHandle) == 0x20, "TrapEntry layout");
 static_assert(offsetof(TrapEntry, targets) == 0x28, "TrapEntry layout");

@@ -179,7 +179,7 @@ NiPathInterpolator* NiPathInterpolator::CreateClone(char* cloning /* src: GUESS 
         clone->pfPartialLength = nullptr;
         *(unsigned int*)&clone->totalLength = 0xBF800000u;
         clone->flags = 3;
-        clone->unk74 = 0xFF7FFFFFu;
+        clone->lastComputedTime = 0xFF7FFFFFu;
     }
     this->CopyMembers(clone, (long long)cloning);
     return clone;
@@ -337,7 +337,7 @@ NiPathInterpolator* NiPathInterpolator::Construct(NiPosData* posData /* src: GUE
         this->pfPartialLength = nullptr;
         *(unsigned int*)&this->totalLength = 0xBF800000u;
         this->flags = 3;
-        this->unk74 = 0xFF7FFFFFu;
+        this->lastComputedTime = 0xFF7FFFFFu;
         return this;
     } catch (...) {
         throw;
@@ -505,7 +505,7 @@ bool NiPathInterpolator::Update(float time /* src: GUESS (medium) */, NiNode* un
     if (((*(uint8_t*)&this->flags >> 5) & 1) != 0) {
         _mm_storeu_ps((float*)&((Struct_140f650e0_outBuf*)outBuf)->unk0C[0], _mm_loadu_ps((const float*)&this->rotation[0]));
     }
-    *(float*)&this->unk74 = time;
+    *(float*)&this->lastComputedTime = time;
     return true;
 }
 
@@ -635,7 +635,7 @@ NiPathInterpolator* NiPathInterpolator::CreateObject() {
             self->pfPartialLength = nullptr;
             self->totalLength = -1.0f;
             self->flags = 3;
-            self->unk74 = 0xFF7FFFFF;
+            self->lastComputedTime = 0xFF7FFFFF;
         }
         return self;
     } catch (...) {

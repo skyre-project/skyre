@@ -48,7 +48,7 @@ struct BSImagespaceShaderLensFlare : public BSImagespaceShader {
 
     // flat union member was: const BSImagespaceShaderLensFlare_vtbl* vtbl; // classhdr: vtable access
 
-    uint8_t unk1A8[128];                      // 1A8  std::uint8_t [0x80]
+    uint8_t shaderParam[128];                 // 1A8  std::uint8_t [0x80]  // src: GUESS (confidence: high) (an ImageSpaceShaderParam is constructed here and given constant groups)
     int64_t unk228;                           // 228  std::int64_t
     int32_t unk230;                           // 230  std::int32_t
     uint32_t unk234;                          // 234  std::uint32_t
@@ -115,7 +115,7 @@ static_assert(offsetof(BSImagespaceShaderLensFlare, uavNames) == 0x180, "BSImage
 static_assert(offsetof(BSImagespaceShaderLensFlare, computeShader) == 0x198, "BSImagespaceShaderLensFlare layout");
 static_assert(offsetof(BSImagespaceShaderLensFlare, skipsGeometrySetup) == 0x1A0, "BSImagespaceShaderLensFlare layout");
 static_assert(offsetof(BSImagespaceShaderLensFlare, isComputeShader) == 0x1A1, "BSImagespaceShaderLensFlare layout");
-static_assert(offsetof(BSImagespaceShaderLensFlare, unk1A8) == 0x1A8, "BSImagespaceShaderLensFlare layout");
+static_assert(offsetof(BSImagespaceShaderLensFlare, shaderParam) == 0x1A8, "BSImagespaceShaderLensFlare layout");
 static_assert(offsetof(BSImagespaceShaderLensFlare, unk228) == 0x228, "BSImagespaceShaderLensFlare layout");
 static_assert(offsetof(BSImagespaceShaderLensFlare, unk230) == 0x230, "BSImagespaceShaderLensFlare layout");
 static_assert(offsetof(BSImagespaceShaderLensFlare, unk234) == 0x234, "BSImagespaceShaderLensFlare layout");

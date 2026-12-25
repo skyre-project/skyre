@@ -13,7 +13,7 @@ struct ActorPackageData;
 
 struct PackageProcedureNodeState {
     unsigned char _pad_0[0x8];
-    void* unk08;                              // 08
+    void* package;                            // 08  // src: GUESS (confidence: medium) (read as a TESPackage: package type checked, custom package data fetched)
     ActorPackageData* ownerNode;              // 10  (run time: ActorPackageData)  // src: GUESS (confidence: medium) +0x10 (old: unk10)
     uint32_t unk18;                           // 18  std::uint32_t
     unsigned char _pad_1C[0x8];
@@ -25,7 +25,7 @@ struct PackageProcedureNodeState {
 };
 
 static_assert(sizeof(PackageProcedureNodeState) == 0x30, "PackageProcedureNodeState layout");
-static_assert(offsetof(PackageProcedureNodeState, unk08) == 0x08, "PackageProcedureNodeState layout");
+static_assert(offsetof(PackageProcedureNodeState, package) == 0x08, "PackageProcedureNodeState layout");
 static_assert(offsetof(PackageProcedureNodeState, ownerNode) == 0x10, "PackageProcedureNodeState layout");
 static_assert(offsetof(PackageProcedureNodeState, unk18) == 0x18, "PackageProcedureNodeState layout");
 static_assert(offsetof(PackageProcedureNodeState, stateId) == 0x24, "PackageProcedureNodeState layout");

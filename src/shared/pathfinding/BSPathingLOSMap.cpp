@@ -269,7 +269,7 @@ long long BSPathingLOSMap::Destruct_141202c70() {
     SKD_FN(141202c70);
     BSPathingLOSMap* self /* src: GUESS (high) */ = this;
   // Offsets +0x30, +0x38 and +8 are not covered by NavMeshSearchLOS.h, so self stays char*.
-  Opaque_141202c70_child* child = (Opaque_141202c70_child*)self->unk30;  // src: GUESS (medium) child object at +0x30; no header member yet
+  Opaque_141202c70_child* child = (Opaque_141202c70_child*)self->triangleSeenStates;  // src: GUESS (medium) child object at +0x30; no header member yet
   if (child)
     operator_delete_sized(child, 1);
   BSTArray_dtor_ebbf0(((Struct_141202c70_self_2*)self)->unk38);
@@ -373,7 +373,7 @@ char BSPathingLOSMap::GetUnseenNavMeshAndTriangle(void* outRef__p, unsigned shor
   unsigned i;  // src: GUESS (medium)
   if (self->unk48) {
     for (i = 0; i < self->unk50; i++) {
-      if (*(signed char*)((char*)self->unk30 + i) <= 0 && self->unk48) {
+      if (*(signed char*)((char*)self->triangleSeenStates + i) <= 0 && self->unk48) {
         unsigned matchOffset = 0;  // src: GUESS (medium)
         unsigned k = 0;  // src: GUESS (medium)
         for (;;) {

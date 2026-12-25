@@ -17,8 +17,8 @@ struct CombatBehaviorCircle {
     static SKD_METHOD CombatBehaviorTreeNodeObject* Create(); // sub_1408c58f0
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    void* unk00;                             // 00
-    float unk08;                             // 08
+    void* combatPath;                        // 00  // src: GUESS (confidence: high) (Update updates it, stops it and reads its path destination)
+    float lastUpdateTime;                    // 08  // src: GUESS (confidence: high) (AI timer value; Update waits until more than the interval has passed)
     float unk0C;                             // 0C
 };
 static_assert(offsetof(CombatBehaviorCircle, unk0C) == 0xC, "CombatBehaviorCircle layout");

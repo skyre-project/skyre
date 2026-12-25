@@ -71,7 +71,7 @@ static_assert(offsetof(PathingRequestFlyHover, defaultParameters) == 0xF8, "Path
 static_assert(offsetof(PathingRequestFlyHover, refHandle) == 0x100, "PathingRequestFlyHover layout");
 static_assert(offsetof(PathingRequestFlyHover, idle) == 0x108, "PathingRequestFlyHover layout");
 static_assert(offsetof(PathingRequestFlyHover, idleTargetSpeed) == 0x110, "PathingRequestFlyHover layout");
-static_assert(offsetof(PathingRequestFlyHover, unk114) == 0x114, "PathingRequestFlyHover layout");
+static_assert(offsetof(PathingRequestFlyHover, keepsGroundClearance) == 0x114, "PathingRequestFlyHover layout");
 static_assert(offsetof(PathingRequestFlyHover, heightOffsetMin) == 0x118, "PathingRequestFlyHover layout");
 static_assert(offsetof(PathingRequestFlyHover, heightOffsetMax) == 0x11C, "PathingRequestFlyHover layout");
 static_assert(offsetof(PathingRequestFlyHover, useHeightOffset) == 0x120, "PathingRequestFlyHover layout");

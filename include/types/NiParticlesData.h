@@ -121,7 +121,7 @@ struct NiParticlesData : public NiObject {
     uint16_t active;                          // 7C  std::uint16_t  // src: FO4_PDB +0x7C (old: numVertices)
     uint16_t pad7E;                           // 7E  std::uint16_t
     void* textureIndices;                     // 80  std::uint8_t*
-    uint16_t unk88;                           // 88  std::uint16_t
+    uint16_t velocityAlignStretchFlags;       // 88  std::uint16_t  // src: GUESS (confidence: medium) (two bool bytes: align to velocity, then stretch by velocity)
     uint16_t pad8A;                           // 8A  std::uint16_t
     uint32_t pad8C;                           // 8C  std::uint32_t
 
@@ -166,6 +166,6 @@ static_assert(offsetof(NiParticlesData, speedToAspectSpeed2) == 0x78, "NiParticl
 static_assert(offsetof(NiParticlesData, active) == 0x7C, "NiParticlesData layout");
 static_assert(offsetof(NiParticlesData, pad7E) == 0x7E, "NiParticlesData layout");
 static_assert(offsetof(NiParticlesData, textureIndices) == 0x80, "NiParticlesData layout");
-static_assert(offsetof(NiParticlesData, unk88) == 0x88, "NiParticlesData layout");
+static_assert(offsetof(NiParticlesData, velocityAlignStretchFlags) == 0x88, "NiParticlesData layout");
 static_assert(offsetof(NiParticlesData, pad8A) == 0x8A, "NiParticlesData layout");
 static_assert(offsetof(NiParticlesData, pad8C) == 0x8C, "NiParticlesData layout");

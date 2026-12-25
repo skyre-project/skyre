@@ -71,6 +71,6 @@ struct BGSProcedureWait : public BGSProcedureTyped {
 
 static_assert(sizeof(BGSProcedureWait) == 0x38, "BGSProcedureWait layout");
 static_assert(offsetof(BGSProcedureWait, parameters) == 0x08, "BGSProcedureWait layout");
-static_assert(offsetof(BGSProcedureWait, unk20) == 0x20, "BGSProcedureWait layout");
+static_assert(offsetof(BGSProcedureWait, parametersArePointers) == 0x20, "BGSProcedureWait layout");
 static_assert(offsetof(BGSProcedureWait, flags) == 0x28, "BGSProcedureWait layout");
 static_assert(offsetof(BGSProcedureWait, flagOverrides) == 0x30, "BGSProcedureWait layout");

@@ -16,7 +16,7 @@ extern "C" void BSScript_IFunctionArguments_dtor(void* a);  // 141496cd0
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 extern "C" _A0x025735f6__SingleObjectRefrHandleArgument* sub_1409f0ca0(_A0x025735f6__SingleObjectRefrHandleArgument* self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
-    Struct_1409f0ca0_holder* holder = (Struct_1409f0ca0_holder*)self->unk08;  // src: GUESS (medium) (pointer at +8 holds a refcounted block)
+    Struct_1409f0ca0_holder* holder = (Struct_1409f0ca0_holder*)self->refr;  // src: GUESS (medium) (pointer at +8 holds a refcounted block)
     if (holder) {
         NiRefObject* obj = (NiRefObject*)&holder->unk20;  // src: GUESS (medium) (control block inside holder)
         long refCount = _InterlockedExchangeAdd((volatile long*)&obj->_refCount, -1) - 1;  // src: GUESS (medium) (post-decrement refcount)

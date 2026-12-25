@@ -243,7 +243,7 @@ struct BSNavmeshInfoSearchObj {
         BaseUnwind g = {(char*)this};
         new (subStorage) SubMember();  // sub_140ce0970 may throw: unwinds the base members
         g.p = nullptr;
-        ((BSNavmeshInfoSearch*)this)->unk1F0 = 0;
+        ((BSNavmeshInfoSearch*)this)->isOnTaskletThread = 0;
         *(void**)this = vtbl_141abcd58;
         *(uint64_t*)&((BSNavmeshInfoSearch*)this)->unk1F8 = 0;
         ((BSNavmeshInfoSearch*)this)->unk200 = 0;
@@ -536,7 +536,7 @@ bool BSNavmeshInfoSearch::AdvanceToNextEvent() {
     if (cand_data) ((Struct_1411c9c90_cand_arr*)cand_arr)->unkB8 = 0;
     this->GetNodeConnections(*(void**)&this->lastSearchedNode, (void*)cand_arr);
     unsigned cand_i = 0;  // src: GUESS (low) loop index over candidates
-    if (this->unk1E8 != 0) {
+    if (this->connectionCount != 0) {
         do {
             char** cand_base = cand_inline;  // src: GUESS (low) storage base for indexing
             if (*(int*)&((Struct_1411c9c90_cand_arr*)cand_arr)->unk00 >= 0) cand_base = *(char***)cand_inline;
@@ -590,7 +590,7 @@ bool BSNavmeshInfoSearch::AdvanceToNextEvent() {
             *slot = node;
             if (dur < ((Struct_1411c9c90_x118*)(*(char**)&this->bestNodeSoFar))->unk04) *(char**)&this->bestNodeSoFar = (char*)node;
             ++cand_i;
-        } while (cand_i < this->unk1E8);
+        } while (cand_i < this->connectionCount);
     }
     char** bucket = (char**)&this->openNodeBuckets;  // src: GUESS (medium) 20-bucket array
     char* result = 0;  // src: GUESS (medium) popped node

@@ -57,7 +57,7 @@ __int64 OwnedController::GetHandleTarget() {
     SKD_FN(1405dc0c0);
     char* handleObj = 0;  // src: GUESS (medium)
     try {
-        BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&this->unk08, &handleObj);
+        BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&this->targetHandle, &handleObj);
         if (handleObj) {
             NiRefObject* heldObj = (NiRefObject*)&((Struct_1405dc0c0_handleObj*)handleObj)->unk20[0];  // src: GUESS (low)
             long remaining = _InterlockedExchangeAdd((volatile long*)&((Struct_1405dc0c0_handleObj*)handleObj)->unk28[0], -1) - 1;  // src: GUESS (medium)
@@ -109,7 +109,7 @@ void* OwnedController::GetTargetObject() {
 long long OwnedController::Save(BGSSaveGameBuffer* apSaveGameBuffer /* name src: FO4_PDB */) {
     SKD_FN(1405dc230);
     int32_t value;  // src: GUESS (medium) reused temp for the two dword fields
-    value = this->unk08;
+    value = this->targetHandle;
     BGSSaveGameBuffer_WriteRefHandle(apSaveGameBuffer, &value, 0);
     apSaveGameBuffer->WriteTag3((unsigned long long)this->shader);
     apSaveGameBuffer->WriteTag3((unsigned long long)this->art);
@@ -124,7 +124,7 @@ long long OwnedController::Load(BGSLoadGameBuffer* apLoadGameBuffer /* name src:
     unsigned formKey;  // src: GUESS (medium)
     TESForm* form;  // src: GUESS (medium)
     TESForm* form2;  // src: GUESS (medium)
-    apLoadGameBuffer->LoadFormID_14017a940((unsigned*)&this->unk08);
+    apLoadGameBuffer->LoadFormID_14017a940((unsigned*)&this->targetHandle);
     formKey = 0;
     apLoadGameBuffer->ReadTag3((int*)&formKey);
     form = TESForm_GetFormByNumericID(formKey);

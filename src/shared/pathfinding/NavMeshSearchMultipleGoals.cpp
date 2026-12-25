@@ -159,10 +159,10 @@ NavMeshSearchMultipleGoals* NavMeshSearchMultipleGoals::Construct_1404f0b00() {
     try {
         this->Construct();
         (*(void**)(this)) = NavMeshSearchMultipleGoals_vftable;
-        this->unk1B0 = 0;
-        this->unk1B8 = 0;
+        this->goalKeys = 0;
+        this->goalKeyData = 0;
         this->unk1C0 = 0;
-        BSTArrayBase_ctor(&this->unk1C8);
+        BSTArrayBase_ctor(&this->goalKeyCount);
         this->firstGoalNodeFound = 0xFFFFFFFFu;
         return this;
     } catch (...) {
@@ -177,12 +177,12 @@ void NavMeshSearchMultipleGoals::Destruct() {
     try {
         // reset the vtable to the base class before tearing down members
         *(void**)this = NavMeshSearchMultipleGoals_vftable;
-        if (this->unk1B8) {
-            BSScrapArrayAllocator_Deallocate(&this->unk1B0);
-            this->unk1C8 = 0;
+        if (this->goalKeyData) {
+            BSScrapArrayAllocator_Deallocate(&this->goalKeys);
+            this->goalKeyCount = 0;
         } else {
         }
-        BSTArrayBase_dtor_e0ca0(&this->unk1C8);
+        BSTArrayBase_dtor_e0ca0(&this->goalKeyCount);
     } catch (...) {
         throw;
     }
@@ -195,12 +195,12 @@ NavMeshSearchMultipleGoals* NavMeshSearchMultipleGoals::DeletingDtor(char freeMe
     SKD_FN(1404f10e0);
     try {
         (*(void**)(this)) = NavMeshSearchMultipleGoals_vftable;
-        if (this->unk1B8) {
-            // member array at 0x1B0 lies in the unnamed padding before unk1B8
-            BSScrapArrayAllocator_Deallocate(&this->unk1B0);
-            this->unk1C8 = 0;
+        if (this->goalKeyData) {
+            // member array at 0x1B0 lies in the unnamed padding before goalKeyData
+            BSScrapArrayAllocator_Deallocate(&this->goalKeys);
+            this->goalKeyCount = 0;
         }
-        BSTArrayBase_dtor_e0ca0(&this->unk1C8);
+        BSTArrayBase_dtor_e0ca0(&this->goalKeyCount);
         ((void (*)(void** a /* src: GUESS (low) */))BSNavmeshSearch_dtor)((void**)this);
         if ((freeMemory & 1) != 0)
             operator_delete_sized(this, 0x1d8);
@@ -251,7 +251,7 @@ unsigned int NavMeshSearchMultipleGoals::BuildNodePath_1404f0bd0(void* startRef_
     if (res == 0) {
         selectedNode = node;
         selectedNode->unk04 = 0;
-        CombatNavmeshSearchT_InsertNodeIntoBucket(&self->unk70, selectedNode);
+        CombatNavmeshSearchT_InsertNodeIntoBucket(&self->frontierBucketRange, selectedNode);
     } else if (res == 1) {
         selectedNode = node;
     } else {
@@ -334,7 +334,7 @@ unsigned int NavMeshSearchMultipleGoals::BuildNodePath_1404f0bd0(void* startRef_
     self->unk1A0 = userData;
     BSWin32TaskletManager* mgr = BSTaskletManager_QInstance();
     DWORD tid = GetCurrentThreadId();
-    self->unk158 = mgr->IsTaskletThread(tid);
+    self->isTaskletThread = mgr->IsTaskletThread(tid);
 
     NavMeshSearchNode* popped = nullptr;
     unsigned int bucketIdx = 0;
@@ -346,14 +346,14 @@ unsigned int NavMeshSearchMultipleGoals::BuildNodePath_1404f0bd0(void* startRef_
             goto done_pop;
     }
     popped = (NavMeshSearchNode*)*bucket;
-    if (popped->unk58) {
-        (*(char***)&popped->unk58->navVertex) = bucket;
+    if (popped->bucketNext) {
+        (*(char***)&popped->bucketNext->navVertex) = bucket;
         *bucket = *(char**)(*bucket + 0x58);
     } else {
         *bucket = nullptr;
     }
     popped->navVertex = nullptr;
-    popped->unk58 = nullptr;
+    popped->bucketNext = nullptr;
 
 done_pop:
     self->frontierNode = popped;
@@ -363,7 +363,7 @@ done_pop:
     bool done;
     do {
         done = CombatNavmeshSearchT_AdvanceSearch(self);
-        if (self->unk158 != 0) {
+        if (self->isTaskletThread != 0) {
             if (++stepCount == 50) {
                 stepCount = 0;
                 Sleep(1);

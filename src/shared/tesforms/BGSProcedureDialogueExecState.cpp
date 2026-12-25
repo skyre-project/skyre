@@ -118,7 +118,7 @@ BGSProcedureDialogueExecState* BGSProcedureDialogueExecState::DeletingDtor(char 
 void** BGSProcedureDialogueExecState::Destruct() {
     SKD_FN(140461e10);
     *(void**)this = BGSProcedureDialogueExecState_vftable;
-    BGSTopicSubtypeUnion_dtor(&this->unk18[0]);
+    BGSTopicSubtypeUnion_dtor(&this->topicOrSubtype[0]);
     Opaque_140461e10_procTreeVtbl* procTreeVtbl = (Opaque_140461e10_procTreeVtbl*)(IProcedureTreeExecState_vftable);  // src: GUESS (medium)
     *(void**)this = procTreeVtbl;
     return (void**)procTreeVtbl;
@@ -134,7 +134,7 @@ void BGSProcedureDialogueExecState::SaveGame(BGSSaveGameBuffer* stream /* src: G
     stream->WriteObjectHandle((unsigned*)&value, 0);
     value = this->targetActorHandle;
     stream->WriteObjectHandle((unsigned*)&value, 0);
-    BGSTopicSubtypeUnion_SaveGame(&this->unk18[0], stream);
+    BGSTopicSubtypeUnion_SaveGame(&this->topicOrSubtype[0], stream);
     stream->SaveDataEndian(&this->completed[0], 1);
 }
 
@@ -146,7 +146,7 @@ void BGSProcedureDialogueExecState::LoadGame(BGSLoadGameBuffer* stream /* src: G
     stream->LoadDataEndian(&this->eventWaitTimer[0], 4);
     stream->LoadFormID_140442b40((unsigned int*)&this->initiatingActorHandle);
     stream->LoadFormID_140442b40((unsigned int*)&this->targetActorHandle);
-    BGSTopicSubtypeUnion_LoadGame(&this->unk18[0], stream);
+    BGSTopicSubtypeUnion_LoadGame(&this->topicOrSubtype[0], stream);
     return stream->LoadDataEndian(&this->completed[0], 1);
 }
 

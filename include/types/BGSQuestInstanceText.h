@@ -36,7 +36,7 @@ struct BGSQuestInstanceText {
     unsigned char _pad_1C[0x4];
     void* unk20;                             // 20
     unsigned char _pad_28[0x8];
-    uint32_t unk30;                          // 30
+    uint32_t globalValueCount;               // 30  // src: GUESS (confidence: high) (loop bound over the global value entries in UpdateValueForGlobal)
     unsigned char _pad_34[0x4];
     uint16_t unk38;                          // 38
     unsigned char unk3A[0x8];                // 3A

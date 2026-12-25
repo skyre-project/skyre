@@ -65,7 +65,7 @@ void CombatPathingRequestAdapter::CopyTo(BSPathingRequest* dst__p /* src: GUESS 
     this->BSPathingRequest::CopyTo(dst);
     dst->actorHandle = (int)this->actorHandle;
     dst->flags = (int)this->flags;
-    dst->unk108 = (int)this->unk108;
+    dst->searchRadius = (int)this->searchRadius;
     volatile long* srcRef = (volatile long*)this->updatingPath;  // src: GUESS (medium)
     volatile long* dstRef = *(volatile long**)&dst->updatingPath;  // src: GUESS (medium)
     if (srcRef != dstRef) {

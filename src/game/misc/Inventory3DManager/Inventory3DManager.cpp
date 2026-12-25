@@ -382,7 +382,7 @@ long long Inventory3DManager::Render() {
         this->FinishItemLoadTask();
     this->UpdateZoom();
     g_Inventory3DManager_Render_int = 0;  // busy flag cleared around the update
-    if (!this->loadTask && this->unk148) {
+    if (!this->loadTask && this->loadedModelCount) {
         Struct_14093dae0_list_el* list;  // src: GUESS (low)
         NiUpdateData update;
         update.time = (float)appTimer * 0.001f;  // the timer counts milliseconds
@@ -391,7 +391,7 @@ long long Inventory3DManager::Render() {
             list = (Struct_14093dae0_list_el*)&this->loadedModels.unk08;
         else
             list = (Struct_14093dae0_list_el*)this->loadedModels.unk08;
-        unsigned int count = this->unk148;  // src: GUESS (medium)
+        unsigned int count = this->loadedModelCount;  // src: GUESS (medium)
         NiAVObject_Update((void**)list[(size_t)(count - 1)].unk10, &update);
     }
     g_Inventory3DManager_Render_int = 1;
@@ -404,7 +404,7 @@ long long Inventory3DManager::End3D() {
     SKD_FN(14093dba0);
     this->UnloadInventoryItem();
     char* entry;  // src: GUESS (medium) iterator over entry array start
-    if (this->unk148) {
+    if (this->loadedModelCount) {
         entry = (char*)&this->loadedModels.unk08;
         if (this->loadedModels.unk00 >= 0)
             entry = (char*)this->loadedModels.unk08;
@@ -413,7 +413,7 @@ long long Inventory3DManager::End3D() {
     }
     unsigned long long count;  // src: GUESS (medium) entry count
     for (;;) {
-        count = this->unk148;
+        count = this->loadedModelCount;
         char* end;  // src: GUESS (medium) one past last entry
         if ((unsigned)count) {
             char* base = (char*)&this->loadedModels.unk08;  // src: GUESS (medium) inline or heap storage
@@ -437,7 +437,7 @@ long long Inventory3DManager::End3D() {
         if (flags >= 0)
             slots = (char**)*slots;
         if ((unsigned)count) {
-            u64 remaining = this->unk148;  // src: GUESS (medium) slots left to release
+            u64 remaining = this->loadedModelCount;  // src: GUESS (medium) slots left to release
             do {
                 NiRefObject* refCount = (NiRefObject*)slots[2];  // src: GUESS (medium) refcounted handle
                 if (refCount && _InterlockedExchangeAdd((volatile long*)&refCount->_refCount, -1) == 1)
@@ -449,7 +449,7 @@ long long Inventory3DManager::End3D() {
                 --remaining;
             } while (remaining);
         }
-        this->unk148 = 0;
+        this->loadedModelCount = 0;
     }
     unsigned outKey;  // src: GUESS (low) out parameter of sub_1402f60c0
     unsigned* rec = this->tempRef->GetHandle(&outKey);  // src: GUESS (low) record lookup result
@@ -609,7 +609,7 @@ unsigned Inventory3DManager::LoadInventoryItem(TESForm* form /* src: GUESS (medi
     TESObjectREFR* const reference = this->tempRef && !IsMagic(form) ? PrepareReference(this, model) : nullptr;
     if (!model) return tag.old;
 
-    const unsigned int numLoaded = this->unk148;
+    const unsigned int numLoaded = this->loadedModelCount;
     const unsigned int found = FindModel(this, model, numLoaded);
     if (found != kNone) {
         const LoadedModel* const models = Models(this);
@@ -625,7 +625,7 @@ unsigned Inventory3DManager::LoadInventoryItem(TESForm* form /* src: GUESS (medi
     if (found != kNone) {
         Models(this)[found].node->flags &= ~kHidden;
         char temporary[40];
-        MemSwapViaTemp(&Models(this)[found], &Models(this)[this->unk148 - 1], temporary, sizeof(LoadedModel));
+        MemSwapViaTemp(&Models(this)[found], &Models(this)[this->loadedModelCount - 1], temporary, sizeof(LoadedModel));
         Inventory3DManager_SetupItemForDisplay((char*)this, (char*)form, extra);
         return tag.old;
     }
@@ -651,11 +651,11 @@ unsigned int Inventory3DManager::UnloadInventoryItem() {
             if (_InterlockedExchangeAdd((volatile long*)&refObj->unk08, -1) == 1)
                 ((PolymorphicObject*)refObj)->DeletingDtor(1);
         }
-    } else if (this->unk148) {
+    } else if (this->loadedModelCount) {
         char* entryBase = (char*)&this->loadedModels.unk08;  // src: GUESS (medium) (inline array base)
         if (this->loadedModels.unk00 >= 0)
             entryBase = (char*)this->loadedModels.unk08;  // heap-allocated array pointer
-        unsigned long long lastIdx = (unsigned long long)(unsigned int)((int)this->unk148 - 1);  // src: GUESS (medium) (last entry index)
+        unsigned long long lastIdx = (unsigned long long)(unsigned int)((int)this->loadedModelCount - 1);  // src: GUESS (medium) (last entry index)
         Struct_14093e1c0_entry* entry = (Struct_14093e1c0_entry*)*(char**)(entryBase + (lastIdx << 5) + 0x10);  // src: GUESS (medium) (entry object)
         entry->unkF4 |= 1u;
     }
@@ -740,7 +740,7 @@ Inventory3DManager* Inventory3DManager::DeletingDtor(char deleteFlag /* src: GUE
     char* entryBuffer = (char*)&self->loadedModels.unk08;  // src: GUESS (medium)
     if (self->loadedModels.unk00 >= 0)
         entryBuffer = (char*)self->loadedModels.unk08;
-    int* entryCount = (int*)&self->unk148;  // src: GUESS (low)
+    int* entryCount = (int*)&self->loadedModelCount;  // src: GUESS (low)
     if (entryBuffer) {
         // Release the entry range and its owned buffer, then reset the count.
         sub_14093f8d0(&self->loadedModels, 0, *entryCount);  // src: GUESS (low)  ReleaseEntryRange
@@ -773,12 +773,12 @@ void Inventory3DManager::LoadInventoryItem_14093ddd0(InventoryEntryData* invento
 // sub_14093e2a0: starts or reverses a transition timer on the last active entry if eligible
 bool Inventory3DManager::ToggleItemZoom() {
     SKD_FN(14093e2a0);
-    if (!this->enableUserInput || this->startedZoom || this->unk148 == 0) {
+    if (!this->enableUserInput || this->startedZoom || this->loadedModelCount == 0) {
         return false;
     }
 
     SmallArray* arr = (SmallArray*)&this->loadedModels.unk00;
-    uint32_t idx = this->unk148 - 1;
+    uint32_t idx = this->loadedModelCount - 1;
 
     if ((arr->data()[idx].ptr10[0xF4] & 1) != 0) {
         return false;
@@ -809,11 +809,11 @@ bool Inventory3DManager::ToggleItemZoom() {
 // Leaf without unwind data (no row in layout.csv), written from the retail asm (2026-11-25); it was a trap stub.
 unsigned* Inventory3DManager::GetModelTranslate(unsigned* out /* src: GUESS (high) point */) {
     SKD_FN(14093e360);
-    if (this->loadTask == nullptr && this->unk148 != 0) {
+    if (this->loadTask == nullptr && this->loadedModelCount != 0) {
         char* models = (char*)&this->loadedModels.unk08;  // src: GUESS (medium) small array of 0x20-byte loaded models, inline when +0x60 is negative
         if (this->loadedModels.unk00 >= 0)
             models = *(char**)models;
-        unsigned last = this->unk148 - 1;  // src: GUESS (high)
+        unsigned last = this->loadedModelCount - 1;  // src: GUESS (high)
         Struct_14093e360_node* node = (Struct_14093e360_node*)((Struct_14093e360_models_el*)models)[(unsigned long long)last].unk10;  // src: GUESS (medium) 3D of the last model
         unsigned* p = &node->unkA0;
         out[0] = p[0];
@@ -833,12 +833,12 @@ void* Inventory3DManager::GetModelRotation(void* out__p) {
     SKD_FN(14093e3d0);
     Transform36* out = (Transform36*)out__p;
     const Transform36* src;
-    if (!this->loadTask && this->unk148) {
+    if (!this->loadTask && this->loadedModelCount) {
         Entry32* base = (Entry32*)&this->loadedModels.unk08;
         if (this->loadedModels.unk00 >= 0) {
             base = *(Entry32**)base;
         }
-        src = (const Transform36*)(base[this->unk148 - 1].ptr + 0x7C);
+        src = (const Transform36*)(base[this->loadedModelCount - 1].ptr + 0x7C);
     } else {
         src = (const Transform36*)NiMatrix3_IDENTITY;
     }
@@ -851,7 +851,7 @@ void* Inventory3DManager::GetModelRotation(void* out__p) {
 float Inventory3DManager::GetModelScale() {
     SKD_FN(14093e430);
     if (this->loadTask == nullptr) {
-        uint32_t count = this->unk148;
+        uint32_t count = this->loadedModelCount;
         if (count != 0) {
             Entry_14093e430* base = this->loadedModels.unk00 < 0
                                         ? (Entry_14093e430*)(&this->loadedModels.unk08)
@@ -929,12 +929,12 @@ LABEL_22:
 // sub_14093ec80: if table count != 0, fetch last entry; if valid, dispatch sub_1402f6180, sub_140242020, then sub_140160760(+0x70, 100).
 void Inventory3DManager::SetupItemForDisplay(TESForm* item /* src: GUESS (low) */, BaseExtraList* target /* src: GUESS (low) */) {
     SKD_FN(14093ec80);
-    if (this->unk148 == 0)
+    if (this->loadedModelCount == 0)
         return;
     char* table = (char*)&this->loadedModels.unk08;  // src: GUESS (low)
     if (this->loadedModels.unk00 >= 0)
         table = *(char**)table;
-    unsigned lastIndex = this->unk148 - 1;  // src: GUESS (medium)
+    unsigned lastIndex = this->loadedModelCount - 1;  // src: GUESS (medium)
     BSFadeNode* entry = (BSFadeNode*)(((Struct_14093ec80_table_el*)table)[(unsigned long long)lastIndex].unk10);  // src: GUESS (medium)
     if (!entry)
         return;

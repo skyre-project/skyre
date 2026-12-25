@@ -212,7 +212,7 @@ extern "C" bool MenuTopicManager_GoToTopic(MenuTopicManager* p, int v);
 // DialogueMenu ctor: base init, vtables, member init, menu registration (sub_14092a450).
 DialogueMenu* DialogueMenu::Construct() {
     SKD_FN(14092a450);
-    Held h((char*)&this->unk38);  // src: GUESS (medium)
+    Held h((char*)&this->lastTopicTexts);  // src: GUESS (medium)
     this->IMenu::Construct();
     (*(void**)this) = DialogueMenu_vftable;
     (*(void**)&static_cast<BSTEventSinkT<MenuOpenCloseEvent>&>(*this)) = DialogueMenu_vftable_BSTEventSink;
@@ -397,7 +397,7 @@ DialogueMenu* DialogueMenu::DeletingDtor(unsigned char flags /* src: GUESS (medi
     (*(const DialogueMenu_vtbl**)this) = (const DialogueMenu_vtbl*)DialogueMenu_vftable;
     (*(void**)&static_cast<BSTEventSinkT<MenuOpenCloseEvent>&>(*this)) = DialogueMenu_vftable_BSTEventSink;
     ::sub_1403cd9e0(&((UI*)UI_pInstance)->sinks, &(*(void**)&static_cast<BSTEventSinkT<MenuOpenCloseEvent>&>(*this)));
-    BSTArray_BSString_dtor((char*)&this->unk38);
+    BSTArray_BSString_dtor((char*)&this->lastTopicTexts);
     (*(void**)&static_cast<BSTEventSinkT<MenuOpenCloseEvent>&>(*this)) = BSTEventSink_MenuOpenCloseEvent_vftable;
     this->IMenu::Destruct();
     if ((flags & 1) != 0) {

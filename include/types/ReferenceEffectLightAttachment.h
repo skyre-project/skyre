@@ -21,7 +21,7 @@ struct ReferenceEffectLightAttachment {
     unsigned char _pad_C[0x4];
     LightAttachParentNode* attachNode;        // 10  // src: GUESS (confidence: medium) +0x10 (old: unk10)
     void* unk18;                              // 18
-    void* unk20;                              // 20
+    void* pointLight;                         // 20  // src: GUESS (confidence: high) (light from GenDynamic, added to the shadow scene node as a NiPointLight)
     void* unk28;                              // 28
 };
 
@@ -33,5 +33,5 @@ static_assert(offsetof(ReferenceEffectLightAttachment, timeRemaining) == 0x04, "
 static_assert(offsetof(ReferenceEffectLightAttachment, duration) == 0x08, "ReferenceEffectLightAttachment layout");
 static_assert(offsetof(ReferenceEffectLightAttachment, attachNode) == 0x10, "ReferenceEffectLightAttachment layout");
 static_assert(offsetof(ReferenceEffectLightAttachment, unk18) == 0x18, "ReferenceEffectLightAttachment layout");
-static_assert(offsetof(ReferenceEffectLightAttachment, unk20) == 0x20, "ReferenceEffectLightAttachment layout");
+static_assert(offsetof(ReferenceEffectLightAttachment, pointLight) == 0x20, "ReferenceEffectLightAttachment layout");
 static_assert(offsetof(ReferenceEffectLightAttachment, unk28) == 0x28, "ReferenceEffectLightAttachment layout");

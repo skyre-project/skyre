@@ -33,19 +33,19 @@ struct AllocF {
 
 extern "C" BSEventNotifyControl sub_1409a3590(FavoriteItemHandler* self /* src: GUESS (medium) */, u64* value /* src: GUESS (medium) */) {
     // Array header at self+8: data ptr @+0, capacity @+0x10, size @+0x18.
-    int count = self->unk08.size;  // src: GUESS (medium)
-    if (count == (int)self->unk08.capacity) {
+    int count = self->recentItems.size;  // src: GUESS (medium)
+    if (count == (int)self->recentItems.capacity) {
         // Array is full: shrink/reset the single-element case, otherwise grow.
         if (count == 1) {
-            if (self->unk08.data)
-                self->unk08.size = 0;
+            if (self->recentItems.data)
+                self->recentItems.size = 0;
         } else {
             // Shift the tail down by one slot (ArrayBase::MoveElements).
-            BSTArrayBase_MoveItems(&self->unk08.size, self->unk08.data, 0, 1, count - 1, 8);
-            --*(int*)&self->unk08.size;
+            BSTArrayBase_MoveItems(&self->recentItems.size, self->recentItems.data, 0, 1, count - 1, 8);
+            --*(int*)&self->recentItems.size;
         }
     }
-    Struct_1409a3590_array* array = (Struct_1409a3590_array*)&self->unk08;  // src: GUESS (medium)
+    Struct_1409a3590_array* array = (Struct_1409a3590_array*)&self->recentItems;  // src: GUESS (medium)
     AllocF slotAlloc(((char*)array));  // src: GUESS (low)
     // Pick a free slot index via the allocator (BSTArrayBase::ReserveSlot).
     unsigned slotIndex = BSTArrayBase_AddUninitialized(&array->unk10, &slotAlloc, array->unk08, 8);  // src: GUESS (low)

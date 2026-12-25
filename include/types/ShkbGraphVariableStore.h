@@ -12,9 +12,9 @@
 
 struct ShkbGraphVariableStore {
     unsigned char _pad_0[0x40];
-    void* unk40;                              // 40
+    void* animationSlots;                     // 40  // src: GUESS (confidence: medium) (array of 32-byte entries indexed by the slot in SetAnimationForSlot)
     unsigned char _pad_48[0x8];
-    uint32_t unk50;                           // 50  std::uint32_t
+    uint32_t animationSlotCount;              // 50  std::uint32_t  // src: GUESS (confidence: medium) (bounds check for the slot index in SetAnimationForSlot)
     unsigned char _pad_54[0xC];
     void* unk60;                              // 60
     uint32_t unk68;                           // 68  std::uint32_t
@@ -34,8 +34,8 @@ struct ShkbGraphVariableStore {
 };
 
 static_assert(sizeof(ShkbGraphVariableStore) == 0x180, "ShkbGraphVariableStore layout");
-static_assert(offsetof(ShkbGraphVariableStore, unk40) == 0x40, "ShkbGraphVariableStore layout");
-static_assert(offsetof(ShkbGraphVariableStore, unk50) == 0x50, "ShkbGraphVariableStore layout");
+static_assert(offsetof(ShkbGraphVariableStore, animationSlots) == 0x40, "ShkbGraphVariableStore layout");
+static_assert(offsetof(ShkbGraphVariableStore, animationSlotCount) == 0x50, "ShkbGraphVariableStore layout");
 static_assert(offsetof(ShkbGraphVariableStore, unk60) == 0x60, "ShkbGraphVariableStore layout");
 static_assert(offsetof(ShkbGraphVariableStore, unk68) == 0x68, "ShkbGraphVariableStore layout");
 static_assert(offsetof(ShkbGraphVariableStore, entryCount) == 0x7C, "ShkbGraphVariableStore layout");

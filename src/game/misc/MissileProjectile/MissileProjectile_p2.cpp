@@ -653,11 +653,11 @@ void MissileProjectile::ProcessStick() {
         VATS_SetLastProjectile(*(char**)VATS_pInstance, nullptr);
 
     MissileImpactRecord* impact = (MissileImpactRecord*)this->impacts.item;  // src: GUESS (medium)
-    if (!impact || !impact->unk20) return;
+    if (!impact || !impact->hitHavokObject) return;
 
-    Struct_1407f2310* lockOwner = (Struct_1407f2310*)((Struct_1407f43a0_unk20*)impact->unk20)->unk10;  // src: GUESS (low)
+    Struct_1407f2310* lockOwner = (Struct_1407f2310*)((Struct_1407f43a0_unk20*)impact->hitHavokObject)->unk10;  // src: GUESS (low)
     if (lockOwner && lockOwner->unk430) bhkWorld_LockForRead((char*)lockOwner->unk430);
-    Struct_1407f43a0_body* body = (Struct_1407f43a0_body*)((Struct_1407f43a0_unk20*)impact->unk20)->unk20;  // src: GUESS (low)
+    Struct_1407f43a0_body* body = (Struct_1407f43a0_body*)((Struct_1407f43a0_unk20*)impact->hitHavokObject)->unk20;  // src: GUESS (low)
     NiAVObject* hitNode = (NiAVObject*)TESHavokUtilities_FindCollidableObject((char*)body);  // src: GUESS (medium)
     Struct_1407f43a0_hitObj* hitObj;  // src: GUESS (medium)
     if (body->unk28 == 1 && ((char*)body + body->unk20) != nullptr)
@@ -672,7 +672,7 @@ void MissileProjectile::ProcessStick() {
     Actor* hitRef = nullptr;  // src: GUESS (medium)
     RefPtr hitRefP;  // src: GUESS (medium)
     char*& hitRefPtr = hitRefP.p;  // src: GUESS (medium)
-    BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)&impact->unk18, &hitRefPtr);
+    BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)&impact->hitRefHandle, &hitRefPtr);
     if (hitRefPtr && ((Struct_1407f43a0_hitRefPtr*)hitRefPtr)->unk1A == 0x3E) hitRef = (Actor*)hitRefPtr;
 
     float dist;  // src: GUESS (medium)
@@ -843,13 +843,13 @@ void MissileProjectile::ProcessStick() {
                 NiTransform_Invert_f5510((float*)&hitNode->world, (float*)&inv);
                 Xf tmp;  // src: GUESS (medium)
                 Xf* r = (Xf*)NiTransform_times((float*)&inv, (float*)&tmp, (float*)&((NiAVObject*)node)->world.rotate.entry[0][0]);  // src: GUESS (medium)
-                _mm_storeu_ps((float*)&this->unk0B0, _mm_loadu_ps(&r->m[0]));
-                _mm_storeu_ps(&this->unk0B0.rotate.entry[1][1], _mm_loadu_ps(&r->m[4]));
-                this->unk0B0.rotate.entry[2][2] = r->m[8];
-                this->unk0B0.translate.x = r->t[0];
-                this->unk0B0.translate.y = r->t[1];
-                this->unk0B0.translate.z = r->t[2];
-                this->unk0B0.scale = r->s;
+                _mm_storeu_ps((float*)&this->stickTransform, _mm_loadu_ps(&r->m[0]));
+                _mm_storeu_ps(&this->stickTransform.rotate.entry[1][1], _mm_loadu_ps(&r->m[4]));
+                this->stickTransform.rotate.entry[2][2] = r->m[8];
+                this->stickTransform.translate.x = r->t[0];
+                this->stickTransform.translate.y = r->t[1];
+                this->stickTransform.translate.z = r->t[2];
+                this->stickTransform.scale = r->s;
             }
         }
         if (node) {
@@ -1302,8 +1302,8 @@ void MissileProjectile::ProcessImpale() {
             }
             rec->unk48 = 1;
             if (hit) {
-                if (this->unk148)
-                    this->unk148 = 0;
+                if (this->aimTarget)
+                    this->aimTarget = 0;
                 ((char (*)(void* obj, char a2, char a3))bhkWorld_UpdatePosition)(clone, 1, 1);
                 bhkWorld::SetMotion(clone, 4, 1, 1, 1);
                 if (!keep)
@@ -1326,7 +1326,7 @@ void MissileProjectile::ProcessImpale() {
                 v[2] = f * this->velocity.z * 0.5f;
                 sub_140404e40(node, v, true);
                 VATS* pm = (VATS*)(*(char**)VATS_pInstance);
-                if ((char*)pm->unk50 == (char*)this)
+                if ((char*)pm->lastProjectile == (char*)this)
                     ((void (*)(VATS* self, Opaque_140808140_newValue* a))VATS_SetLastProjectile)(pm, 0);
             }
             BSTArrayBase_ClearAndDeallocate(cp + 0x38);

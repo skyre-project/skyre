@@ -77,10 +77,10 @@ BSLeafAnimNode* BSLeafAnimNode::Construct_1414e88f0() {
     try {
         this->Construct_1414e5a20();
         (*(void**)this) = BSLeafAnimNode_vftable;
-        this->unk15C = 0x3f800000u;
-        this->unk160 = 0x3f800000u;
+        this->leafAmplitude = 0x3f800000u;
+        this->leafFrequency = 0x3f800000u;
         float initValue = GetRandomFloat01();  // src: GUESS (medium) // shared fade/scale value for both fields
-        this->unk164 = initValue;
+        this->windPhaseOffset = initValue;
         this->unk168 = initValue;
         return this;
     } catch (...) {
@@ -94,10 +94,10 @@ BSLeafAnimNode* BSLeafAnimNode::Construct_1414e8950(volatile signed int* ctorArg
     try {
         this->Construct_1414e5a60((Opaque_1414e5a60_src__p*)ctorArg);
         (*(void**)this) = BSLeafAnimNode_vftable;
-        this->unk15C = 0x3F800000;
-        this->unk160 = 0x3F800000;
+        this->leafAmplitude = 0x3F800000;
+        this->leafFrequency = 0x3F800000;
         float initialValue = GetRandomFloat01();  // src: GUESS (low)
-        this->unk164 = initialValue;
+        this->windPhaseOffset = initialValue;
         this->unk168 = initialValue;
     } catch (...) {
         throw;

@@ -485,11 +485,11 @@ NavMeshSearchFlee* NavMeshSearchFlee::Construct() {
     this->currentRequest = nullptr;
     this->unk178 = 0;
     this->unk180 = 0;
-    *(uint64_t*)&self->unk188 = 0;
-    *(uint32_t*)&self->unk190 = 0;
+    *(uint64_t*)&self->avoidCenterX = 0;
+    *(uint32_t*)&self->avoidCenterZ = 0;
     this->favorGoingTowardsGoal = 0;
-    *(uint64_t*)&self->unk19C = 0;
-    *(uint32_t*)&self->unk1A4 = 0;
+    *(uint64_t*)&self->goalX = 0;
+    *(uint32_t*)&self->goalZ = 0;
     base.self = nullptr;
     return self;
 }
@@ -530,9 +530,9 @@ __int64 NavMeshSearchFlee::SetNodeData(char* record /* src: GUESS (medium) */, c
     outF[7] = cy;
     outF[8] = cz;
     float radius = sphere->distanceUpperBound;  // src: GUESS (medium)
-    float dx = cx - sphere->unk188;  // src: GUESS (medium)
-    float dy = cy - sphere->unk18C;  // src: GUESS (medium)
-    float dz = cz - sphere->unk190;  // src: GUESS (medium)
+    float dx = cx - sphere->avoidCenterX;  // src: GUESS (medium)
+    float dy = cy - sphere->avoidCenterY;  // src: GUESS (medium)
+    float dz = cz - sphere->avoidCenterZ;  // src: GUESS (medium)
     float distSq = (dy * dy + dx * dx) + dz * dz;  // src: GUESS (medium)
     float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq)));  // src: GUESS (medium)
     float clamped = radius - dist;  // src: GUESS (medium)
@@ -576,9 +576,9 @@ char NavMeshSearchFlee::GetNodeConnections(char* cursor /* src: GUESS (low) */, 
     float one = kFloat_1_copy10;
 
     if (sub_ctx) {
-        dir_z = this->unk190 - z0;
-        dir_y = this->unk18C - y0;
-        dir_x = this->unk188 - x0;
+        dir_z = this->avoidCenterZ - z0;
+        dir_y = this->avoidCenterY - y0;
+        dir_x = this->avoidCenterX - x0;
         float len = fast_sqrt((dir_y * dir_y + dir_x * dir_x) + dir_z * dir_z);
         if (len <= kFloat_1em6_copy2) {
             dir_x = 0.0f;
@@ -697,8 +697,8 @@ char NavMeshSearchFlee::GetNodeConnections(char* cursor /* src: GUESS (low) */, 
                     }
 
                     if (this->favorGoingTowardsGoal) {
-                        float tdx = cx - this->unk19C;
-                        float tdy = cy - this->unk1A0;
+                        float tdx = cx - this->goalX;
+                        float tdy = cy - this->goalY;
                         cost += fast_sqrt(tdx * tdx + tdy * tdy) * kFloat_10;
                     }
 
@@ -833,11 +833,11 @@ bool NavMeshSearchFlee::IsGoalNode(char* node /* src: GUESS (medium) */) {
         return false;
 
     if (this->favorGoingTowardsGoal != 0) {
-        float ax = this->unk19C;  // src: GUESS (low) (secondary reference x)
+        float ax = this->goalX;  // src: GUESS (low) (secondary reference x)
         float dax = ax - x;  // src: GUESS (low) (x offset from secondary reference)
-        float ay = this->unk1A0;  // src: GUESS (low) (secondary reference y)
+        float ay = this->goalY;  // src: GUESS (low) (secondary reference y)
         float day = ay - y;  // src: GUESS (low) (y offset from secondary reference)
-        float az = this->unk1A4;  // src: GUESS (low) (secondary reference z)
+        float az = this->goalZ;  // src: GUESS (low) (secondary reference z)
         float daz = az - z;  // src: GUESS (low) (z offset from secondary reference)
 
         float dcx = cx - ax;  // src: GUESS (low) (flee start to reference x delta)
@@ -1063,9 +1063,9 @@ buckets_done:
     }
 
     if (!success) {
-        unsigned int count = outResult->unk18;  // src: GUESS (medium)
+        unsigned int count = outResult->nodeCount;  // src: GUESS (medium)
         if (count) {
-            long long arrBase = outResult->unk08;  // src: GUESS (medium)
+            long long arrBase = outResult->nodes;  // src: GUESS (medium)
             long long lastOff = 0x20LL * (unsigned int)(count - 1);  // src: GUESS (medium)
             float limit = ((Struct_1404ecf40_unk160*)self->currentRequest)->unk100 * 0.5f;  // src: GUESS (medium)
             if (!(limit < 256.0f)) {

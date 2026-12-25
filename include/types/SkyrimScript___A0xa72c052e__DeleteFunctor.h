@@ -16,7 +16,7 @@ struct SkyrimScript___A0xa72c052e__DeleteFunctor {
 
     uint32_t _refCount;                       // 08  mutable volatile std::uint32_t
     uint32_t stackID;                         // 0C  VMStackID
-    uint8_t unk10[8];                         // 10  std::uint8_t [0x8]
+    uint8_t refHandle[8];                     // 10  std::uint8_t [0x8]  // src: GUESS (confidence: high) (resolved to the reference to delete, saved as a reference handle)
     void* vm;                                 // 18  // src: EXE +0x18 (old: unk18)
 
     // ---- class methods (classhdr.py) ----
@@ -29,5 +29,5 @@ struct SkyrimScript___A0xa72c052e__DeleteFunctor {
 static_assert(sizeof(SkyrimScript___A0xa72c052e__DeleteFunctor) == 0x20, "SkyrimScript___A0xa72c052e__DeleteFunctor layout");
 static_assert(offsetof(SkyrimScript___A0xa72c052e__DeleteFunctor, _refCount) == 0x08, "SkyrimScript___A0xa72c052e__DeleteFunctor layout");
 static_assert(offsetof(SkyrimScript___A0xa72c052e__DeleteFunctor, stackID) == 0x0C, "SkyrimScript___A0xa72c052e__DeleteFunctor layout");
-static_assert(offsetof(SkyrimScript___A0xa72c052e__DeleteFunctor, unk10) == 0x10, "SkyrimScript___A0xa72c052e__DeleteFunctor layout");
+static_assert(offsetof(SkyrimScript___A0xa72c052e__DeleteFunctor, refHandle) == 0x10, "SkyrimScript___A0xa72c052e__DeleteFunctor layout");
 static_assert(offsetof(SkyrimScript___A0xa72c052e__DeleteFunctor, vm) == 0x18, "SkyrimScript___A0xa72c052e__DeleteFunctor layout");

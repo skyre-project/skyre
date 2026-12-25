@@ -1751,7 +1751,7 @@ void BGSProcedurePatrol::StartTravelToRef(Struct_1404797c0* context, bool mayRid
     SKD_FN(140479f20);
     using namespace travel_to_place;
     BGSProcedurePatrolExecState* const state = (BGSProcedurePatrolExecState*)context->execState;
-    bool& pathsThroughMarker = (bool&)state->unk50;  // src: FO4_PDB (the name)
+    bool& pathsThroughMarker = (bool&)state->pathsThroughMarker;  // src: FO4_PDB (the name)
     pathsThroughMarker = false;
     if (state->useIdleMarkerExecState) EndIdleMarker(context->params, state);
 

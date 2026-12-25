@@ -20,7 +20,7 @@ struct BSPlatform__BSBNETFile__marketplaceDownload : public BSPlatform__BSBNETFi
 
     clib::BSString unk80;                     // 80  BSString
     clib::BSString unk90;                     // 90  BSString
-    clib::BSString unkA0;                     // A0  BSString
+    clib::BSString downloadUrl;               // A0  BSString  // src: GUESS (confidence: medium) (Record string passed as the address to the network DownloadFile call)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSPlatform__BSBNETFile__marketplaceDownload* Destruct_1412945b0(char flags /* src: GUESS (medium) */); // sub_1412945b0
@@ -44,4 +44,4 @@ static_assert(offsetof(BSPlatform__BSBNETFile__marketplaceDownload, unk68) == 0x
 static_assert(offsetof(BSPlatform__BSBNETFile__marketplaceDownload, unk70) == 0x70, "BSPlatform__BSBNETFile__marketplaceDownload layout");
 static_assert(offsetof(BSPlatform__BSBNETFile__marketplaceDownload, unk80) == 0x80, "BSPlatform__BSBNETFile__marketplaceDownload layout");
 static_assert(offsetof(BSPlatform__BSBNETFile__marketplaceDownload, unk90) == 0x90, "BSPlatform__BSBNETFile__marketplaceDownload layout");
-static_assert(offsetof(BSPlatform__BSBNETFile__marketplaceDownload, unkA0) == 0xA0, "BSPlatform__BSBNETFile__marketplaceDownload layout");
+static_assert(offsetof(BSPlatform__BSBNETFile__marketplaceDownload, downloadUrl) == 0xA0, "BSPlatform__BSBNETFile__marketplaceDownload layout");

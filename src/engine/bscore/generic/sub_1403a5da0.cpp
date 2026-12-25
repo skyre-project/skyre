@@ -32,6 +32,6 @@ extern "C" unsigned int sub_1403a5da0(_A0x01a9fa1f__SceneResultsCallBack* self /
         result = false;
     }
     // store the numeric ID derived from the query record into the owner
-    self->unk10 = BGSNumericIDIndex_func(&v7);
+    self->sceneFormID = BGSNumericIDIndex_func(&v7);
     return (unsigned int)(bool)(result);
 }

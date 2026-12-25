@@ -38,7 +38,7 @@ struct BSAudioListener {
     uint64_t unk20;                           // 20  std::uint64_t
     uint64_t unk28;                           // 28  std::uint64_t
     uint64_t unk30;                           // 30  std::uint64_t
-    uint32_t unk38;                           // 38  std::uint32_t
+    uint32_t lastPositionTick;                // 38  std::uint32_t  // src: GUESS (confidence: medium) (tick of the last SetPosition, used to compute listener speed)
     float unk3C;                              // 3C
 
     // ---- class methods (classhdr.py) ----
@@ -52,5 +52,5 @@ static_assert(offsetof(BSAudioListener, unk18) == 0x18, "BSAudioListener layout"
 static_assert(offsetof(BSAudioListener, unk20) == 0x20, "BSAudioListener layout");
 static_assert(offsetof(BSAudioListener, unk28) == 0x28, "BSAudioListener layout");
 static_assert(offsetof(BSAudioListener, unk30) == 0x30, "BSAudioListener layout");
-static_assert(offsetof(BSAudioListener, unk38) == 0x38, "BSAudioListener layout");
+static_assert(offsetof(BSAudioListener, lastPositionTick) == 0x38, "BSAudioListener layout");
 static_assert(offsetof(BSAudioListener, unk3C) == 0x3C, "BSAudioListener layout");

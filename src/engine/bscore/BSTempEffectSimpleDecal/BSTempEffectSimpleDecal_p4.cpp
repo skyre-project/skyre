@@ -44,7 +44,7 @@ void BSTempEffectSimpleDecal::ReallocPlaneBuffers() {
     Rebuild((char*)heap, (char*)this, offsetof(BSTempEffectSimpleDecal, buildUVs), offsetof(BSTempEffectSimpleDecal, vertexUVs), dataSize);
 
     unsigned indexSize = 0x10 * this->planes.activePlanes;  // src: GUESS (low)
-    Rebuild((char*)heap, (char*)this, offsetof(BSTempEffectSimpleDecal, buildColors), offsetof(BSTempEffectSimpleDecal, unk138), indexSize);
+    Rebuild((char*)heap, (char*)this, offsetof(BSTempEffectSimpleDecal, buildColors), offsetof(BSTempEffectSimpleDecal, vertexColors), indexSize);
 
     unsigned auxSize = 6 * this->planes.basePlaneStates;  // src: GUESS (low)
     Rebuild((char*)heap, (char*)this, offsetof(BSTempEffectSimpleDecal, buildTriangleIndices), offsetof(BSTempEffectSimpleDecal, triangleIndices), auxSize);

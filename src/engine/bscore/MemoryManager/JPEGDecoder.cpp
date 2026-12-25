@@ -59,9 +59,9 @@ int JPEGDecoder::ReadHeader(unsigned int headerOnly /* src: GUESS (low) */) {
     }
     while (1) {
         reader = (JpegInputStream*)this->vtable;
-        if (!reader->unk10)
+        if (!reader->readCallback)
             break;
-        if (((int (*)(void*))reader->unk20)(reader->unk28)) {
+        if (((int (*)(void*))reader->eofCallback)(reader->unk28)) {
             if (!reader->bufferPos)
                 goto L16;
             break;

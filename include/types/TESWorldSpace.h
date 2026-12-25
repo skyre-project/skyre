@@ -157,7 +157,7 @@ struct TESWorldSpace : public TESForm, public TESFullName, public TESModel {
     BGSMusicType* musicType;                  // 1B8
     clib::NiPoint2 minimumCoords;             // 1C0  NiPoint2
     clib::NiPoint2 maximumCoords;             // 1C8  NiPoint2
-    clib::BSTScatterTable unk1D0;             // 1D0  BSTHashMap<UnkKey, UnkValue>
+    clib::BSTScatterTable offsetDataMap;      // 1D0  BSTHashMap<UnkKey, UnkValue>  // src: GUESS (confidence: high) (hash map used by GetOffsetData, CreateOffsetData and FreeOffsetData)
     clib::BSString editorID;                  // 200  BSString
     float defaultLandHeight;                  // 210
     float defaultWaterHeight;                 // 214
@@ -309,7 +309,7 @@ static_assert(offsetof(TESWorldSpace, pad1B4) == 0x1B4, "TESWorldSpace layout");
 static_assert(offsetof(TESWorldSpace, musicType) == 0x1B8, "TESWorldSpace layout");
 static_assert(offsetof(TESWorldSpace, minimumCoords) == 0x1C0, "TESWorldSpace layout");
 static_assert(offsetof(TESWorldSpace, maximumCoords) == 0x1C8, "TESWorldSpace layout");
-static_assert(offsetof(TESWorldSpace, unk1D0) == 0x1D0, "TESWorldSpace layout");
+static_assert(offsetof(TESWorldSpace, offsetDataMap) == 0x1D0, "TESWorldSpace layout");
 static_assert(offsetof(TESWorldSpace, editorID) == 0x200, "TESWorldSpace layout");
 static_assert(offsetof(TESWorldSpace, defaultLandHeight) == 0x210, "TESWorldSpace layout");
 static_assert(offsetof(TESWorldSpace, defaultWaterHeight) == 0x214, "TESWorldSpace layout");

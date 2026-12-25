@@ -12,13 +12,13 @@
 
 struct BC7BlockEncodeParams {
     unsigned char _pad_0[0x4];
-    uint8_t unk04;                            // 04  std::uint8_t
-    uint8_t unk05;                            // 05  std::uint8_t
+    uint8_t isSigned;                         // 04  std::uint8_t  // src: GUESS (confidence: high) (passed as the signed flag when measuring endpoint bit lengths)
+    uint8_t mode;                             // 05  std::uint8_t  // src: GUESS (confidence: high) (indexes the per-mode descriptor table for partition and index bit counts)
     uint8_t unk06;                            // 06  std::uint8_t
     unsigned char _pad_7[0x1];
 };
 
 static_assert(sizeof(BC7BlockEncodeParams) == 0x8, "BC7BlockEncodeParams layout");
-static_assert(offsetof(BC7BlockEncodeParams, unk04) == 0x04, "BC7BlockEncodeParams layout");
-static_assert(offsetof(BC7BlockEncodeParams, unk05) == 0x05, "BC7BlockEncodeParams layout");
+static_assert(offsetof(BC7BlockEncodeParams, isSigned) == 0x04, "BC7BlockEncodeParams layout");
+static_assert(offsetof(BC7BlockEncodeParams, mode) == 0x05, "BC7BlockEncodeParams layout");
 static_assert(offsetof(BC7BlockEncodeParams, unk06) == 0x06, "BC7BlockEncodeParams layout");

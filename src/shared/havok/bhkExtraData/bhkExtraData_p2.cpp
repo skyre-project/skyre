@@ -152,13 +152,13 @@ __int64 bhkExtraData::CopyTo(NiExtraData* dst /* src: GUESS (low) */, NiCloningP
     unsigned oldTag = savedTag;  // src: GUESS (medium)
     *tagSlot = 0x3E;
     NiExtraData_CopyMembers(this, dst, cloning);
-    unsigned count = this->unk18.size;  // src: GUESS (medium)
+    unsigned count = this->objects.size;  // src: GUESS (medium)
     NiExtraData* children = (NiExtraData*)((Struct_1410c1ab0_dst*)dst)->unk18;  // src: GUESS (medium)
     __int64 resizeResult = BSTArray_NiPointer_Resize(children, count);  // src: GUESS (medium)
     if (count) {
         size_t offset = 0;  // src: GUESS (medium)
         do {
-            void* child = *(void**)((char*)(*(void**)&this->unk18) + offset);  // src: GUESS (medium)
+            void* child = *(void**)((char*)(*(void**)&this->objects) + offset);  // src: GUESS (medium)
             if (child) {
                 Opaque_1410c1ab0_clone* clone = (Opaque_1410c1ab0_clone*)(*(void* (**)(void*, void*))(*(char**)child + 0xB8))(child, cloning);  // src: GUESS (medium)
                 if (clone) {
@@ -188,8 +188,8 @@ __int64 bhkExtraData::CopyTo(NiExtraData* dst /* src: GUESS (low) */, NiCloningP
 void bhkExtraData::AddObject(char* item /* src: GUESS (medium) */) {
     SKD_FN(1410c2000);
     if (item) {
-        // BSTArray lives at offset 0x18 (header field unk18)
-        BSTArr* arr = (BSTArr*)&this->unk18;  // src: GUESS (medium)
+        // BSTArray lives at offset 0x18 (header field objects)
+        BSTArr* arr = (BSTArr*)&this->objects;  // src: GUESS (medium)
         FunctorObj f;
         f.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         f.p = arr;

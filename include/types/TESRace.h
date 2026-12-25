@@ -144,12 +144,12 @@ struct TESRace : public TESForm, public TESFullName, public TESDescription, publ
     BGSVoiceType* defaultVoiceTypes[2];       // 258
     BGSBodyPartData* bodyPartData;            // 268
     TESObjectARMO* decapitateArmors[2];       // 270
-    clib::TESRace__UnkData unk280;            // 280  UnkData
-    clib::TESRace__UnkData unk298;            // 298  UnkData
-    void* unk2B0;                             // 2B0
-    void* unk2B8;                             // 2B8
-    void* unk2C0;                             // 2C0
-    void* unk2C8;                             // 2C8
+    clib::TESRace__UnkData maleDecapitateArmorModels; // 280  UnkData  // src: GUESS (confidence: medium) (PreloadDecapitateArmor appends the first sex's loaded armor models)
+    clib::TESRace__UnkData femaleDecapitateArmorModels; // 298  UnkData  // src: GUESS (confidence: medium) (PreloadDecapitateArmor appends the second sex's loaded armor models)
+    void* maleDecapitateMorphNode0;           // 2B0  // src: GUESS (confidence: medium) (morph node for the _0 model of the first sex's decapitate armor)
+    void* maleDecapitateMorphNode1;           // 2B8  // src: GUESS (confidence: medium) (morph node for the _1 model of the first sex's decapitate armor)
+    void* femaleDecapitateMorphNode0;         // 2C0  // src: GUESS (confidence: medium) (morph node for the _0 model of the second sex's decapitate armor)
+    void* femaleDecapitateMorphNode1;         // 2C8  // src: GUESS (confidence: medium) (morph node for the _1 model of the second sex's decapitate armor)
     AttackAnimationArrayMap* attackAnimationArrayMap[2]; // 2D0
     clib::BSFixedString formEditorID;         // 2E0  BSFixedString
     BGSMaterialType* bloodImpactMaterial;     // 2E8
@@ -164,7 +164,7 @@ struct TESRace : public TESForm, public TESFullName, public TESDescription, publ
     BGSEquipSlot* unarmedEquipSlot;           // 430
     TESRace* morphRace;                       // 438
     TESRace* armorParentRace;                 // 440
-    clib::TESRace__UnkData unk448;            // 448  UnkData
+    clib::TESRace__UnkData movementTypeOverrides; // 448  UnkData  // src: GUESS (confidence: medium) (filled by MTYP and SPED records, searched by movement type)
     clib::BSTArray<clib::BSFixedString> phonemeTargets; // 460  BSTArray<BSFixedString>
     BGSMovementType* baseMoveTypes[6];        // 478
     void* faceRelatedData[2];                 // 4A8  FaceRelatedData* [SEXES::kTotal]
@@ -243,12 +243,12 @@ static_assert(offsetof(TESRace, behaviorGraphProjectNames) == 0x248, "TESRace la
 static_assert(offsetof(TESRace, defaultVoiceTypes) == 0x258, "TESRace layout");
 static_assert(offsetof(TESRace, bodyPartData) == 0x268, "TESRace layout");
 static_assert(offsetof(TESRace, decapitateArmors) == 0x270, "TESRace layout");
-static_assert(offsetof(TESRace, unk280) == 0x280, "TESRace layout");
-static_assert(offsetof(TESRace, unk298) == 0x298, "TESRace layout");
-static_assert(offsetof(TESRace, unk2B0) == 0x2B0, "TESRace layout");
-static_assert(offsetof(TESRace, unk2B8) == 0x2B8, "TESRace layout");
-static_assert(offsetof(TESRace, unk2C0) == 0x2C0, "TESRace layout");
-static_assert(offsetof(TESRace, unk2C8) == 0x2C8, "TESRace layout");
+static_assert(offsetof(TESRace, maleDecapitateArmorModels) == 0x280, "TESRace layout");
+static_assert(offsetof(TESRace, femaleDecapitateArmorModels) == 0x298, "TESRace layout");
+static_assert(offsetof(TESRace, maleDecapitateMorphNode0) == 0x2B0, "TESRace layout");
+static_assert(offsetof(TESRace, maleDecapitateMorphNode1) == 0x2B8, "TESRace layout");
+static_assert(offsetof(TESRace, femaleDecapitateMorphNode0) == 0x2C0, "TESRace layout");
+static_assert(offsetof(TESRace, femaleDecapitateMorphNode1) == 0x2C8, "TESRace layout");
 static_assert(offsetof(TESRace, attackAnimationArrayMap) == 0x2D0, "TESRace layout");
 static_assert(offsetof(TESRace, formEditorID) == 0x2E0, "TESRace layout");
 static_assert(offsetof(TESRace, bloodImpactMaterial) == 0x2E8, "TESRace layout");
@@ -263,7 +263,7 @@ static_assert(offsetof(TESRace, unk42C) == 0x42C, "TESRace layout");
 static_assert(offsetof(TESRace, unarmedEquipSlot) == 0x430, "TESRace layout");
 static_assert(offsetof(TESRace, morphRace) == 0x438, "TESRace layout");
 static_assert(offsetof(TESRace, armorParentRace) == 0x440, "TESRace layout");
-static_assert(offsetof(TESRace, unk448) == 0x448, "TESRace layout");
+static_assert(offsetof(TESRace, movementTypeOverrides) == 0x448, "TESRace layout");
 static_assert(offsetof(TESRace, phonemeTargets) == 0x460, "TESRace layout");
 static_assert(offsetof(TESRace, baseMoveTypes) == 0x478, "TESRace layout");
 static_assert(offsetof(TESRace, faceRelatedData) == 0x4A8, "TESRace layout");

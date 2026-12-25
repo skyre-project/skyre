@@ -95,7 +95,7 @@ struct NiColorExtraData : public NiExtraData {
 
     int32_t colorAR;                          // 18  std::int32_t  // src: GAMEBRYO_SRC +0x18 (old: unk18)
     float colorAG;                            // 1C  // src: GAMEBRYO_SRC +0x1C (old: unk1C)
-    uint64_t unk20;                           // 20  std::uint64_t
+    uint64_t colorAB;                         // 20  std::uint64_t  // src: GUESS (confidence: medium) (constructor stores the blue component in it, with alpha beside it)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD NiColorExtraData* Construct_140f10bb0(const void* src); // sub_140f10bb0
@@ -112,4 +112,4 @@ static_assert(offsetof(NiColorExtraData, unk0C) == 0x0C, "NiColorExtraData layou
 static_assert(offsetof(NiColorExtraData, name) == 0x10, "NiColorExtraData layout");
 static_assert(offsetof(NiColorExtraData, colorAR) == 0x18, "NiColorExtraData layout");
 static_assert(offsetof(NiColorExtraData, colorAG) == 0x1C, "NiColorExtraData layout");
-static_assert(offsetof(NiColorExtraData, unk20) == 0x20, "NiColorExtraData layout");
+static_assert(offsetof(NiColorExtraData, colorAB) == 0x20, "NiColorExtraData layout");

@@ -62,7 +62,7 @@ struct Child {
         f8 = *(unsigned long long*)&self->totalSize;
         f10 = self->flags & 1;
         *v0 = vtbl_141a43bc0;
-        f18 = self->unk18;
+        f18 = self->minPacketSize;
         *v0 = vtbl_141a452c0;
         f60 = (char*)self - 0x30;
     }

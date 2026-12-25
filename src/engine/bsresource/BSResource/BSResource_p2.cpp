@@ -2938,7 +2938,7 @@ void BSResource::ProcessPendingRequest(Struct_1405137e0* a1, Struct_140514060* a
     BSResourceCacheSlot* node = (BSResourceCacheSlot*)a2->unk10;
     uint32_t spin = 0;
     a2->unk10 = nullptr;
-    char* name = (char*)node->unk20;
+    char* name = (char*)node->name;
     int failed = 1;
 
     {
@@ -2965,7 +2965,7 @@ void BSResource::ProcessPendingRequest(Struct_1405137e0* a1, Struct_140514060* a
 
     Struct_140514060_poolBase* poolBase = (Struct_140514060_poolBase*)&a1->unk168;
     if ((char*)node >= (char*)poolBase && (char*)node < (char*)&poolBase->unk5000) {
-        BSFixedString_Release(&*(char**)&node->unk20);
+        BSFixedString_Release(&*(char**)&node->name);
         ReleasePooledNodeRef((NiRefObject*)node->node);
         ReleasePooledNodeRef((NiRefObject*)node->payload);
         uint32_t idx = _InterlockedExchangeAdd((volatile long*)&poolBase->unk6000, 1);

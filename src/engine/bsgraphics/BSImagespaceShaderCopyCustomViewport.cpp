@@ -31,7 +31,7 @@ void* BSImagespaceShaderCopyCustomViewport::Construct_14150b7c0() {
     __m128 defaultVec;  // src: GUESS (medium) 16-byte default loaded from DAT_141914600
     BSImagespaceShader_RestoreGeometry(this, 0);
     this->unk1AC = 0x3f800000;
-    this->unk1A8 = 0;
+    this->viewportRect = 0;
     defaultVec = _mm_load_ps((float*)kVec4_0_1_1_0);
     this->unk1B0 = 0x3f800000;
     return sub_14101cd00(g_BSGraphics_ShadowSampleSet, &defaultVec);
@@ -41,9 +41,9 @@ void* BSImagespaceShaderCopyCustomViewport::Construct_14150b7c0() {
 // sub_14150ba00: calls sub_141564a80((BSImagespaceShader*)a1, 0, 0), then returns sub_14101cd00(&DAT_1433363a0, &copy of a1+0x1a8).
 int* BSImagespaceShaderCopyCustomViewport::ApplyViewport() {
     SKD_FN(14150ba00);
-    // 16-byte copy of unk1A8 is taken before and after the call, as in the original.
-    __m128i v = _mm_loadu_si128((const __m128i*)&this->unk1A8);
+    // 16-byte copy of viewportRect is taken before and after the call, as in the original.
+    __m128i v = _mm_loadu_si128((const __m128i*)&this->viewportRect);
     BSImagespaceShader_SetupGeometry(this, 0, 0);
-    v = _mm_loadu_si128((const __m128i*)&this->unk1A8);
+    v = _mm_loadu_si128((const __m128i*)&this->viewportRect);
     return ((int* (*)(void*, void*))sub_14101cd00)(g_BSGraphics_ShadowSampleSet, &v);
 }

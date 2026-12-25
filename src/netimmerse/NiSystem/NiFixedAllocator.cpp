@@ -41,32 +41,32 @@ long long NiFixedAllocator::DoDeallocate(void* p__p) {
     SKD_FN(140eb0570);
     NiFixedAllocator* ring /* src: GUESS (low) */ = this;
     Struct_140eb0570_outByte* p /* name src: FO4_PDB */ = (Struct_140eb0570_outByte*)p__p;
-    Struct_140eb0570_cur* cur = (Struct_140eb0570_cur*)ring->unk30;  // src: GUESS (medium)
-    unsigned long long divisor = ring->unk00;  // src: GUESS (low)
+    Struct_140eb0570_cur* cur = (Struct_140eb0570_cur*)ring->deallocChunk;  // src: GUESS (medium)
+    unsigned long long divisor = ring->blockSize;  // src: GUESS (low)
     p->unk00 = cur->unk08;
     unsigned long long delta = (unsigned long long)p - cur->unk00;  // src: GUESS (low)
     ++cur->unk09;
     cur->unk08 = delta / divisor;
-    Struct_140eb0570_head* head = (Struct_140eb0570_head*)ring->unk30;  // src: GUESS (medium)
-    long long ret = ring->unk08;  // src: GUESS (medium)
+    Struct_140eb0570_head* head = (Struct_140eb0570_head*)ring->deallocChunk;  // src: GUESS (medium)
+    long long ret = ring->blocksPerChunk;  // src: GUESS (medium)
     if (head->unk09 == (unsigned char)ret) {
-        char* spare = (char*)ring->unk38;  // src: GUESS (medium)
+        char* spare = (char*)ring->emptyChunk;  // src: GUESS (medium)
         if (spare) {
             // last node in the ring, swapped with the spare slot before unlinking
-            char* last = (char*)ring->unk10 - 0x10 + 0x10 * ring->unk18;  // src: GUESS (medium)
+            char* last = (char*)ring->chunks - 0x10 + 0x10 * ring->chunkCount;  // src: GUESS (medium)
             if (last == (char*)head) {
-                ring->unk30 = spare;
+                ring->deallocChunk = spare;
             } else if (last != spare) {
                 __m128i t = *(__m128i*)spare;  // src: GUESS (low) (swap temporary)
                 *(__m128i*)spare = *(__m128i*)last;
                 *(__m128i*)last = t;
             }
             sub_140eacd60(*(char**)last);
-            head = (Struct_140eb0570_head*)ring->unk30;
-            --ring->unk18;
-            ring->unk28 = head;
+            head = (Struct_140eb0570_head*)ring->deallocChunk;
+            --ring->chunkCount;
+            ring->allocChunk = head;
         }
-        ring->unk38 = head;
+        ring->emptyChunk = head;
     }
     return ret;  // src: GUESS (low)
 }
@@ -77,14 +77,14 @@ void* NiFixedAllocator::Construct_140eb06b0() {
     SKD_FN(140eb06b0);
     NiFixedAllocator* self /* src: GUESS (medium) */ = this;
     NiFixedAllocator* base = self;  // src: GUESS (medium)
-    base->unk00 = 0;
-    base->unk08 = 0;
-    base->unk10 = 0;
-    base->unk18 = 0;
+    base->blockSize = 0;
+    base->blocksPerChunk = 0;
+    base->chunks = 0;
+    base->chunkCount = 0;
     base->unk20 = 0;
-    base->unk28 = 0;
-    base->unk30 = 0;
-    base->unk38 = 0;
+    base->allocChunk = 0;
+    base->deallocChunk = 0;
+    base->emptyChunk = 0;
     // Critical section lives at +0x80, initialised in place
     InitializeCriticalSection((LPCRITICAL_SECTION)&base->unk80);
     return self;  // src: GUESS (low)

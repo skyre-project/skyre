@@ -30,11 +30,11 @@ struct NiIntersector {
 
     // flat union member was: const NiIntersector_vtbl* vtbl;               // classhdr: vtable access
 
-    float unk08;                              // 08
-    float unk0C;                              // 0C
+    float maxTime;                            // 08  // src: GUESS (confidence: high) (upper bound of the root search; an iterate past it ends with no contact)
+    float derivativeStep;                     // 0C  // src: GUESS (confidence: high) (offset used for the finite-difference slope of the evaluator)
     float unk10;                              // 10
-    float unk14;                              // 14
-    int32_t unk18;                            // 18  std::int32_t
+    float tolerance;                          // 14  // src: GUESS (confidence: high) (contact is accepted once the evaluated distance is at or below it)
+    int32_t maxIterations;                    // 18  std::int32_t  // src: GUESS (confidence: high) (bounds the Newton iteration counter)
     int32_t intersectionType;                 // 1C  std::int32_t  // src: FO4_PDB +0x1C (old: unk1C)
     float contactTime;                        // 20  // src: FO4_PDB +0x20 (old: unk20)
     float unk24;                              // 24
@@ -46,11 +46,11 @@ struct NiIntersector {
 };
 
 static_assert(sizeof(NiIntersector) == 0x28, "NiIntersector layout");
-static_assert(offsetof(NiIntersector, unk08) == 0x08, "NiIntersector layout");
-static_assert(offsetof(NiIntersector, unk0C) == 0x0C, "NiIntersector layout");
+static_assert(offsetof(NiIntersector, maxTime) == 0x08, "NiIntersector layout");
+static_assert(offsetof(NiIntersector, derivativeStep) == 0x0C, "NiIntersector layout");
 static_assert(offsetof(NiIntersector, unk10) == 0x10, "NiIntersector layout");
-static_assert(offsetof(NiIntersector, unk14) == 0x14, "NiIntersector layout");
-static_assert(offsetof(NiIntersector, unk18) == 0x18, "NiIntersector layout");
+static_assert(offsetof(NiIntersector, tolerance) == 0x14, "NiIntersector layout");
+static_assert(offsetof(NiIntersector, maxIterations) == 0x18, "NiIntersector layout");
 static_assert(offsetof(NiIntersector, intersectionType) == 0x1C, "NiIntersector layout");
 static_assert(offsetof(NiIntersector, contactTime) == 0x20, "NiIntersector layout");
 static_assert(offsetof(NiIntersector, unk24) == 0x24, "NiIntersector layout");

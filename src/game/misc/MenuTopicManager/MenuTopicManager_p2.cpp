@@ -175,9 +175,9 @@ void MenuTopicManager::sub_1405eec80(long long* l__p, bool flag) {
                             }
                             long long* nx = (long long*)in->unk08;  // src: GUESS (medium) next inner node
                             if (nx) {
-                                in->unk08 = *(long long*)&((SpeechQueueNode*)nx)->unk08;
+                                in->unk08 = *(long long*)&((SpeechQueueNode*)nx)->next;
                                 in->unk00 = *nx;
-                                *(long long*)&((SpeechQueueNode*)nx)->unk08 = 0;
+                                *(long long*)&((SpeechQueueNode*)nx)->next = 0;
                                 BSSimpleList_Clear_ece80(nx);
                                 operator_delete_sized(nx, 0x10);
                             } else {
@@ -192,9 +192,9 @@ void MenuTopicManager::sub_1405eec80(long long* l__p, bool flag) {
             }
             long long* nx = (long long*)l->unk08;  // src: GUESS (medium) next outer node
             if (nx) {
-                *(long long*)&l->unk08 = *(long long*)&((SpeechQueueNode*)nx)->unk08;
+                *(long long*)&l->unk08 = *(long long*)&((SpeechQueueNode*)nx)->next;
                 *(long long*)&l->unk00 = *nx;
-                *(long long*)&((SpeechQueueNode*)nx)->unk08 = 0;
+                *(long long*)&((SpeechQueueNode*)nx)->next = 0;
                 nx[0] = 0;
                 operator_delete_sized(nx, 0x10);
             } else {
@@ -321,7 +321,7 @@ bool MenuTopicManager::Initialize(TESObjectREFR* speakerRef /* src: GUESS (mediu
         DialogueResponseEntry* v17 = 0;
         DialogueResponseEntry* m = (DialogueResponseEntry*)MMAlloc(0x58);
         if (m) v17 = (DialogueResponseEntry*)MenuTopic_ctor(m, v22->ownerQuest, v22, topic, speakerRef, false);
-        v17->unk40 = &v17->unk18;
+        v17->currentResponse = &v17->responses;
         v24 = (N16*)this->dialogueList;
         if (v24) {
             if (v24->a != 0) {
@@ -339,7 +339,7 @@ bool MenuTopicManager::Initialize(TESObjectREFR* speakerRef /* src: GUESS (mediu
         DialogueResponseEntry* m2 = (DialogueResponseEntry*)MMAlloc(0x58);
         if (m2) v28 = (DialogueResponseEntry*)MenuTopic_ctor(m2, v22->ownerQuest, v22, topic, speakerRef, false);
         *(char**)&this->lastSelectedDialogue = (char*)v28;
-        v28->unk40 = &v28->unk18;
+        v28->currentResponse = &v28->responses;
         g_MenuTopicManager_flag_3 = 0;
         v10 = (((char*)topic)[0x3c] & 1) == 0;
         if (v10) {

@@ -43,10 +43,10 @@ struct UISaveLoadManager : public BSTSingletonSDM, public BSTEventSinkT<BSSaveDa
     clib::BSScaleformExternalTexture screenshotTexture; // 18  BSScaleformExternalTexture
     clib::GFxValue entryList;                 // 30  GFxValue
     clib::BSFixedString menuName;             // 48  BSFixedString
-    uint64_t unk50;                           // 50  std::uint64_t
+    uint64_t nextSaveIndex;                   // 50  std::uint64_t  // src: GUESS (confidence: medium) (UpdateSaveLoadListLoading lists saves from this index and increments it per entry)
     uint64_t lastBatchUpdateTime;             // 58  std::uint64_t  // src: FO4_PDB +0x58 (old: unk58)
     uint8_t batchSize;                        // 60  std::uint8_t
-    bool unk61;                               // 61
+    bool isListLoading;                       // 61  // src: GUESS (confidence: high) (menus run UpdateSaveLoadListLoading while set; it clears once all saves are listed)
     uint16_t pad62;                           // 62  std::uint16_t
     unsigned char _pad_64[0x4];
 
@@ -67,8 +67,8 @@ static_assert(offsetof(UISaveLoadManager, __vftable_BSTSingletonSDM_) == 0x10, "
 static_assert(offsetof(UISaveLoadManager, screenshotTexture) == 0x18, "UISaveLoadManager layout");
 static_assert(offsetof(UISaveLoadManager, entryList) == 0x30, "UISaveLoadManager layout");
 static_assert(offsetof(UISaveLoadManager, menuName) == 0x48, "UISaveLoadManager layout");
-static_assert(offsetof(UISaveLoadManager, unk50) == 0x50, "UISaveLoadManager layout");
+static_assert(offsetof(UISaveLoadManager, nextSaveIndex) == 0x50, "UISaveLoadManager layout");
 static_assert(offsetof(UISaveLoadManager, lastBatchUpdateTime) == 0x58, "UISaveLoadManager layout");
 static_assert(offsetof(UISaveLoadManager, batchSize) == 0x60, "UISaveLoadManager layout");
-static_assert(offsetof(UISaveLoadManager, unk61) == 0x61, "UISaveLoadManager layout");
+static_assert(offsetof(UISaveLoadManager, isListLoading) == 0x61, "UISaveLoadManager layout");
 static_assert(offsetof(UISaveLoadManager, pad62) == 0x62, "UISaveLoadManager layout");

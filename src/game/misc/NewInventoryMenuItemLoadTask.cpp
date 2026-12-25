@@ -112,7 +112,7 @@ namespace {
 // sub_14093f810: calls three init/cleanup helpers on a1 (+0x58, +0x38, a1), then conditionally calls sub_1415a743c(a1, 0x90) when bit 0 of a2 is set; returns a1.
 NewInventoryMenuItemLoadTask* NewInventoryMenuItemLoadTask::DeletingDtor(char flags /* src: GUESS (medium) */) {
     SKD_FN(14093f810);
-    BSTArray_BSQueuedResourceCollection_HandleEntry_BSTSmallArrayHeapAllocator_Clear(&this->unk58);
+    BSTArray_BSQueuedResourceCollection_HandleEntry_BSTSmallArrayHeapAllocator_Clear(&this->resourceHandles);
     BSResource_IEntryDB_PostFlushNotify_dtor(this->unk38);
     QueuedFile_dtor_c79a0((QueuedFile*)this);
     // bit 0 of flags gates the extra call with 0x90
@@ -147,7 +147,7 @@ void NewInventoryMenuItemLoadTask::DoRequestHandles() {
 
         {
             Pair pair(sp, fs);  // src: GUESS (medium)
-            Struct_14093f990_arr* arr = (Struct_14093f990_arr*)&this->unk58;  // src: GUESS (low)
+            Struct_14093f990_arr* arr = (Struct_14093f990_arr*)&this->resourceHandles;  // src: GUESS (low)
             unsigned int slot;  // src: GUESS (low)
             {
                 IAllocatorFunctor fn(((char*)arr));  // src: GUESS (medium)

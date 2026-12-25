@@ -48,7 +48,7 @@ extern "C" void sub_140870530(ObjArray* arr /* src: GUESS (medium) */) {
             break;
 
         CombatTreeNodeObject* entry = (CombatTreeNodeObject*)*it;  // src: GUESS (medium) object at slot
-        if (entry->unk138 == nullptr) {
+        if (entry->currentNode == nullptr) {
             // entry has no reference: release it and remove the slot
             CombatBehaviorThread_dtor(entry);
             operator_delete_sized(entry, 0x198);  // retail +0x57: edx = 0x198

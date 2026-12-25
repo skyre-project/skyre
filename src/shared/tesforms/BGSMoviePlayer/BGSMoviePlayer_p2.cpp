@@ -40,7 +40,7 @@ bool BGSMoviePlayer::PlayMovie(__int64 arg2 /* src: GUESS (low) */, unsigned cha
     if (!skipMovieLoad) {
         MoviePlaybackEntry* handleRef = this->currentMovie;  // src: GUESS (low)
         if (handleRef) {
-            BinkPause(handleRef->unk00, 1);
+            BinkPause(handleRef->binkHandle, 1);
             this->pausedMovie = this->currentMovie;
             this->currentMovie = 0;
         }

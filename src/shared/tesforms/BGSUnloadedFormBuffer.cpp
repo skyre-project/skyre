@@ -238,7 +238,7 @@ void BGSUnloadedFormBuffer::Load(void* stream__p) {
         LoadGameSizeFromFile(stream, &sizeB, mode);
         BGSSaveLoadBuffer_AllocateBuffer(this, sizeA + 2 + lenBytes * 2);
 
-        uint8_t* dst = (uint8_t*)this->unk00;  // src: GUESS (low)
+        uint8_t* dst = (uint8_t*)this->savedFormData;  // src: GUESS (low)
         dst[1] = hdr.f8;
         dst[0] = hdr.f7;
         dst += 2;
@@ -265,7 +265,7 @@ void BGSUnloadedFormBuffer::Load(void* stream__p) {
         unsigned int finalSize = compSize ? compSize : sizeA;  // src: GUESS (low)
 
         BGSSaveLoadBuffer_AllocateBuffer(this, finalSize + (lenBytes + 1) * 2);
-        uint8_t* dst = (uint8_t*)this->unk00;  // src: GUESS (low)
+        uint8_t* dst = (uint8_t*)this->savedFormData;  // src: GUESS (low)
         dst[1] = hdr.f8;
         dst[0] = hdr.f7;
         dst += 2;
@@ -306,7 +306,7 @@ unsigned char* BGSUnloadedFormBuffer::Initialize(void* apBuffer__p, unsigned aui
     if (written)
         payloadLen = written;
     BGSSaveLoadBuffer_AllocateBuffer(outPtr, payloadLen + 2 * ctrlLen + 2);
-    unsigned char* hdr = (unsigned char*)outPtr->unk00;  // src: GUESS (medium)
+    unsigned char* hdr = (unsigned char*)outPtr->savedFormData;  // src: GUESS (medium)
     hdr[1] = aucVersion;
     hdr[0] &= 0x3f;
     hdr[0] |= (unsigned char)(tagBits << 6);
@@ -335,7 +335,7 @@ unsigned char* BGSUnloadedFormBuffer::Initialize(void* apBuffer__p, unsigned aui
 unsigned int BGSUnloadedFormBuffer::GetDataSize() {
     SKD_FN(14063b260);
     BGSUnloadedFormBuffer* dataPtr /* src: GUESS (low) */ = this;
-    unsigned char* data = (unsigned char*)dataPtr->unk00;  // src: GUESS (medium)
+    unsigned char* data = (unsigned char*)dataPtr->savedFormData;  // src: GUESS (medium)
     if (!data)
         return 0;
     int shift = *data >> 6;  // src: GUESS (medium) top two bits of the first byte
@@ -349,7 +349,7 @@ unsigned int BGSUnloadedFormBuffer::GetDataSize() {
 unsigned int BGSUnloadedFormBuffer::GetUncompressedSize() {
     SKD_FN(14063b2a0);
     BGSUnloadedFormBuffer* cursor /* src: GUESS (medium) */ = this;
-    unsigned char* header = (unsigned char*)cursor->unk00;  // src: GUESS (medium)
+    unsigned char* header = (unsigned char*)cursor->savedFormData;  // src: GUESS (medium)
     if (!header)
         return 0;
     unsigned int valueWidth = *header;  // src: GUESS (medium)
@@ -370,7 +370,7 @@ unsigned int BGSUnloadedFormBuffer::GetUncompressedSize() {
 int BGSUnloadedFormBuffer::GetOverhead() {
     SKD_FN(14063b320);
     BGSUnloadedFormBuffer* src /* src: GUESS (medium) */ = this;
-    unsigned char keyByte = *(unsigned char*)src->unk00;  // src: GUESS (medium)
+    unsigned char keyByte = *(unsigned char*)src->savedFormData;  // src: GUESS (medium)
     return 2 * sub_1406141c0((char*)(unsigned long long)(keyByte >> 6)) + 9;
 }
 
@@ -423,14 +423,14 @@ void BGSUnloadedFormBuffer::FillLoadFormBuffer(BGSLoadFormBuffer* a2) {
 
     if (!uncompSize) {
         unsigned int reqSize = compSize;
-        if (a2->unk18 < reqSize) {
+        if (a2->bufferCapacity < reqSize) {
             u64 oldBuf = (u64)a2->buffer;
             if (oldBuf) {
                 ((ScrapHeap*)a2->scrapHeap)->Deallocate(oldBuf);
                 a2->buffer = 0;
                 a2->scrapHeap = 0;
             }
-            a2->unk18 = reqSize;
+            a2->bufferCapacity = reqSize;
             {
                 TagScope innerTag(0x5B);
                 if (MemoryManager_Instance_uiinitFence != 2)

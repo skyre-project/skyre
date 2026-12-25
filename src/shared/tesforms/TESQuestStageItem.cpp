@@ -272,9 +272,9 @@ long long TESQuestStageItem::Resolve(bool skipCheck /* src: GUESS (medium) (call
         if (cb) {
             cb->_refCount = 0;
             *(void**)cb = StageItemFinishedCallback_vftable;
-            cb->unk10 = formId;
-            cb->unk14 = stage;
-            cb->unk16 = item;
+            cb->questFormID = formId;
+            cb->stage = stage;
+            cb->itemIndex = item;
         } else {
             cb = 0;
         }

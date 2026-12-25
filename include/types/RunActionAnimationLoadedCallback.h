@@ -35,16 +35,16 @@ struct RunActionAnimationLoadedCallback : public IAnimationSetCallbackFunctor {
 
     uint32_t _refCount;                       // 08  std::uint32_t  // src: COMMONLIB +0x8 (old: unk08)
     unsigned char _pad_C[0x4];
-    void* unk10;                              // 10
+    void* process;                            // 10  // src: GUESS (confidence: high) (the creating AIProcess; used as the object of SwapMiddleHighEntry)
     void* source;                             // 18  // src: GUESS (confidence: high) +0x18 (old: unk18)
     TESObjectREFR* target;                    // 20  (retail code: TESObjectREFR)  // src: GUESS (confidence: high) +0x20 (old: unk20)
     clib::BSFixedString animEvent;            // 28  BSFixedString  // src: GUESS (confidence: high) +0x28 (old: unk28)
     clib::BSFixedString targetAnimEvent;      // 30  BSFixedString  // src: GUESS (confidence: high) +0x30 (old: unk30)
     void* animObjIdle;                        // 38  // src: GUESS (confidence: high) +0x38 (old: unk38)
     void* unk40;                              // 40
-    int32_t unk48;                            // 48  std::int32_t
+    int32_t defaultObjectID;                  // 48  std::int32_t  // src: GUESS (confidence: high) (index passed to BGSDefaultObjectManager GetDefaultObject to get the action)
     unsigned char _pad_4C[0x4];
-    void* unk50;                              // 50
+    void* pickNewIdleFlag;                    // 50  // src: GUESS (confidence: medium) (given the address of pickNewIdle; set to 1 when the action fails to process)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD RunActionAnimationLoadedCallback* TESActionData_14071bdf0(Opaque_14071bdf0_owner* owner /* src: GUESS (low) */, uint32_t* index /* src: GUESS (low) */, TESActionData* data /* src: GUESS (medium) */, Opaque_14071bdf0_sequence* sequence /* src: GUESS (low) */, Opaque_14071bdf0_extra* extra /* src: GUESS (low) */); // sub_14071bdf0
@@ -55,12 +55,12 @@ struct RunActionAnimationLoadedCallback : public IAnimationSetCallbackFunctor {
 
 static_assert(sizeof(RunActionAnimationLoadedCallback) == 0x58, "RunActionAnimationLoadedCallback layout");
 static_assert(offsetof(RunActionAnimationLoadedCallback, _refCount) == 0x08, "RunActionAnimationLoadedCallback layout");
-static_assert(offsetof(RunActionAnimationLoadedCallback, unk10) == 0x10, "RunActionAnimationLoadedCallback layout");
+static_assert(offsetof(RunActionAnimationLoadedCallback, process) == 0x10, "RunActionAnimationLoadedCallback layout");
 static_assert(offsetof(RunActionAnimationLoadedCallback, source) == 0x18, "RunActionAnimationLoadedCallback layout");
 static_assert(offsetof(RunActionAnimationLoadedCallback, target) == 0x20, "RunActionAnimationLoadedCallback layout");
 static_assert(offsetof(RunActionAnimationLoadedCallback, animEvent) == 0x28, "RunActionAnimationLoadedCallback layout");
 static_assert(offsetof(RunActionAnimationLoadedCallback, targetAnimEvent) == 0x30, "RunActionAnimationLoadedCallback layout");
 static_assert(offsetof(RunActionAnimationLoadedCallback, animObjIdle) == 0x38, "RunActionAnimationLoadedCallback layout");
 static_assert(offsetof(RunActionAnimationLoadedCallback, unk40) == 0x40, "RunActionAnimationLoadedCallback layout");
-static_assert(offsetof(RunActionAnimationLoadedCallback, unk48) == 0x48, "RunActionAnimationLoadedCallback layout");
-static_assert(offsetof(RunActionAnimationLoadedCallback, unk50) == 0x50, "RunActionAnimationLoadedCallback layout");
+static_assert(offsetof(RunActionAnimationLoadedCallback, defaultObjectID) == 0x48, "RunActionAnimationLoadedCallback layout");
+static_assert(offsetof(RunActionAnimationLoadedCallback, pickNewIdleFlag) == 0x50, "RunActionAnimationLoadedCallback layout");

@@ -42,12 +42,12 @@ extern "C" unsigned int sub_1411c5760(_A0x6854232c__PathSmootherRayCastBuildNode
     void* ptrTableB[3];  // src: GUESS (medium) holds offsets into self
     ptrTableA[0] = inputA;
     ptrTableA[1] = inputB;
-    ptrTableB[1] = &self->unk10;
+    ptrTableB[1] = &self->nodes;
     *outFlag = 0;
     ptrTableB[0] = &self->unk08[1];
     ptrTableB[2] = ((Struct_1411c5760_self*)self)->unk58;
     bool hasResult = CombatNavmeshSearch_WalkStraightWithFilter(ptrTableA, &self->unk08[0], ptrTableB, ctx) != 0;  // src: GUESS (medium)
     if (hasResult)
-        PathSmootherAddNodeForLargeZDeltaFunctor_GenerateLocationsAndTangents(&self->unk10);
+        PathSmootherAddNodeForLargeZDeltaFunctor_GenerateLocationsAndTangents(&self->nodes);
     return (unsigned int)(bool)(hasResult);
 }

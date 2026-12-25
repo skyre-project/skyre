@@ -80,8 +80,8 @@ DialogueMenu* DialogueMenu::Construct_14092bbe0() {
         menu->IMenu::Construct();  // src: GUESS (low)
         *(char**)menu = DialogueMenu_vftable;
         *(char**)&static_cast<BSTEventSinkT<MenuOpenCloseEvent>&>(*menu) = DialogueMenu_vftable_BSTEventSink;
-        BSTArrayHeapAllocator_ctor(&menu->unk38);  // src: GUESS (low)
-        BSTArrayBase_ctor(&menu->unk38.size);  // src: GUESS (low)
+        BSTArrayHeapAllocator_ctor(&menu->lastTopicTexts);  // src: GUESS (low)
+        BSTArrayBase_ctor(&menu->lastTopicTexts.size);  // src: GUESS (low)
         menu->menuFlags = 0x4400;
         BSScaleformManager_pInstance->LoadMovie(menu, &menu->uiMovie, "DialogueMenu", 2, 0.0f);  // src: GUESS (low)
         menu->inputContext = 1;

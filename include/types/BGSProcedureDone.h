@@ -70,6 +70,6 @@ struct BGSProcedureDone : public BGSProcedureTyped {
 
 static_assert(sizeof(BGSProcedureDone) == 0x38, "BGSProcedureDone layout");
 static_assert(offsetof(BGSProcedureDone, parameters) == 0x08, "BGSProcedureDone layout");
-static_assert(offsetof(BGSProcedureDone, unk20) == 0x20, "BGSProcedureDone layout");
+static_assert(offsetof(BGSProcedureDone, parametersArePointers) == 0x20, "BGSProcedureDone layout");
 static_assert(offsetof(BGSProcedureDone, flags) == 0x28, "BGSProcedureDone layout");
 static_assert(offsetof(BGSProcedureDone, flagOverrides) == 0x30, "BGSProcedureDone layout");

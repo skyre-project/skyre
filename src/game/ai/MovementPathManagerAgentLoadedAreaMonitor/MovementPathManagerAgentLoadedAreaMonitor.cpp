@@ -123,7 +123,7 @@ MovementPathManagerAgentLoadedAreaMonitor* MovementPathManagerAgentLoadedAreaMon
     this->MovementPathManagerAgent::Construct();  // src: GUESS (low)
     (*(void**)this) = MovementPathManagerAgentLoadedAreaMonitor_vftable;
     this->__vftable_IMovementPathManagerAgent_ = MovementPathManagerAgentLoadedAreaMonitor_vftable_IMovementPathManagerAgent;
-    this->unk20 = 0;
+    this->movementStateID = 0;
     // 0x28 is past the known sizeof (0x28 prefix), so it stays a raw store
     this->unk28 = 0;
     return this;  // src: GUESS (low)
@@ -149,7 +149,7 @@ int MovementPathManagerAgentLoadedAreaMonitor::RefreshCachedState() {
     SKD_FN(141227610);
     char* agent = (char*)this->movementState;  // src: GUESS (low) object pointer stored at +0x10
     int result = ((IMovementState*)agent)->DoGetNumericID();  // src: GUESS (high) returned and stored at +0x20
-    this->unk20 = result;
+    this->movementStateID = result;
     return result;
 }
 

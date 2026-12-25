@@ -254,7 +254,7 @@ __forceinline unsigned FindPassGroup(const BSBatchRenderer* renderer, unsigned t
         unsigned group;
         const Entry* next;
     };
-    const Entry* entry = (const Entry*)renderer->unk48;
+    const Entry* entry = (const Entry*)renderer->renderPassMapEntries;
     if (!entry)
         return 0;
     entry += technique & (renderer->renderPassMap.unk0C - 1);
@@ -649,7 +649,7 @@ static __forceinline void DrawDynamicLines(BSDynamicLines* lines) {
     unsigned int size = lines->dynamicDataSize;
     crt_memcpy_s_0c240(target, size, LockAndGetBuffer_170(lines), size);
     BSBatchRenderer_UnmapRingBuffer(&BSGraphics_gRenderer, data);
-    BSGraphics_Renderer_DrawDynamicLineShape(&BSGraphics_gRenderer, data, 0, lines->unk158);
+    BSGraphics_Renderer_DrawDynamicLineShape(&BSGraphics_gRenderer, data, 0, lines->lineCount);
     BSDynamicLines_Unlock(lines);
 }
 struct BSRenderPass;
@@ -725,7 +725,7 @@ BSBatchRenderer* BSBatchRenderer::Construct(int passType /* src: GUESS (medium) 
     *(long long*)&self->renderPassMap.unk0C = 0;
     self->renderPassMap.unk14 = 0;
     self->renderPassMap.unk18 = g_BSBatchRenderer_ctor_data;
-    self->unk48 = nullptr;
+    self->renderPassMapEntries = nullptr;
     *(int*)&self->instanceRenderer = 0;
     self->activePassIndexList.unk00 = nullptr;
     self->autoClearPasses = true;
@@ -836,7 +836,7 @@ void BSBatchRenderer::ClearCache() {
     unsigned savedTag = *allocTag;  // src: GUESS (medium) tag value to restore on exit
     *allocTag = 0x20;
     u32 index = 0;  // src: GUESS (low) current slot index
-    if (Ent* it = ((Ent*)this->unk48)) {  // src: GUESS (medium) first hash entry
+    if (Ent* it = ((Ent*)this->renderPassMapEntries)) {  // src: GUESS (medium) first hash entry
         Ent* end = it + this->renderPassMap.unk0C;  // src: GUESS (medium) one past last entry
         bool found = false;  // src: GUESS (low) occupied-entry seen flag
         do {
@@ -919,7 +919,7 @@ void BSBatchRenderer::RenderActivePassRange(uint32_t firstPass /* src: GUESS (hi
                 break;
             if (key >= minKey) {
                 uint32_t passIdx = 0;  // src: GUESS (medium)
-                HashEntry* table = (HashEntry*)this->unk48;
+                HashEntry* table = (HashEntry*)this->renderPassMapEntries;
                 if (table != nullptr) {
                     HashEntry* entry = &table[key & (*(uint32_t*)((char*)this + 0x2C) - 1)];
                     if (entry->next != nullptr) {
@@ -1103,7 +1103,7 @@ char BSBatchRenderer::TryLookupRenderPass(uint32_t* keyPtr /* src: GUESS (medium
     uint32_t entryValue = 0;  // src: GUESS (medium)
     if (!key)
         return ::sub_14155fd40((char*)this, keyPtr, ctx, extra);
-    char* bucket = (char*)this->unk48;  // src: GUESS (medium)
+    char* bucket = (char*)this->renderPassMapEntries;  // src: GUESS (medium)
     if (bucket) {
         // Bucket index = key & (bucket count - 1); count lives inside renderPassMap.
         char* node = (char*)ARRAY_ELEMENT(Struct_14155fc90_unk08_el, bucket, (key & (this->renderPassMap.unk0C - 1)));  // src: GUESS (medium) [retyped member uint32_t (member `renderPassMap.unk0C`) and void* (member `renderPassMap.: GUESS (confidence: medium), read off the code]
@@ -1185,7 +1185,7 @@ char BSBatchRenderer::sub_14155fd40(unsigned int* outKey /* src: GUESS (medium) 
             *(unsigned int*)&self->instanceRenderer = 0;
         }
     }
-    bucket = (char*)self->unk48;
+    bucket = (char*)self->renderPassMapEntries;
     if (bucket) {
         entry = (char*)ARRAY_ELEMENT(Struct_14155fc90_unk08_el, bucket, (*outKey & (unsigned int)(self->renderPassMap.unk0C - 1)));
         for (done = *(void**)&((Struct_14155fc90_node*)entry)->unk08 == (void*)0; !done;
@@ -1248,7 +1248,7 @@ char BSBatchRenderer::RenderPassBucket(unsigned int* technique /* src: GUESS (hi
 // sub_1415602b0: clear 0x30 bytes of slot in +0x8 array for key *a2 and tail-call sub_14155fc90
 char BSBatchRenderer::sub_1415602b0(unsigned* keyPtr /* src: GUESS (medium) */, void* arg3 /* src: GUESS (low) */, void* arg4 /* src: GUESS (low) */) {
     SKD_FN(1415602b0);
-    char* table = (char*)this->unk48;  // src: GUESS (medium)
+    char* table = (char*)this->renderPassMapEntries;  // src: GUESS (medium)
     unsigned idx = 0;  // src: GUESS (medium)
     if (table) {
         unsigned key = *keyPtr;  // src: GUESS (medium)

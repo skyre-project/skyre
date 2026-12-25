@@ -475,7 +475,7 @@ void BGSQuestInstanceText::SaveGame(BGSSaveGameBuffer* saveBuf /* src: GUESS (me
     if (secSlot == 0)
         trailCount = 0;
     else
-        trailCount = this->unk30;
+        trailCount = this->globalValueCount;
     BGSSaveGameBuffer_SaveVariableSizedValue(saveBuf, trailCount);
     if (trailCount) {
         unsigned long long entryOff = 0;  // src: GUESS (medium)
@@ -672,7 +672,7 @@ void BGSQuestInstanceText::AddGlobal(TESGlobal* form /* src: GUESS (medium) (rec
 unsigned char BGSQuestInstanceText::UpdateValueForGlobal(TESGlobal* obj) {
     SKD_FN(140399a90);
     BGSQuestInstanceText* self = this;  // src: GUESS (confidence: medium) (read off the code: obj -> TESGlobal)
-    unsigned count = self->unk30;  // src: GUESS (high) count at +0x30
+    unsigned count = self->globalValueCount;  // src: GUESS (high) count at +0x30
     if (!count) return 0;
     Struct_140399a90_entry* entry = (Struct_140399a90_entry*)self->unk20;  // src: GUESS (high) array base at +0x20
     char* entryEnd = (char*)&((Struct_140399a90_entry_el*)entry)[(unsigned long long)count];  // src: GUESS (high) 16-byte stride

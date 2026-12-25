@@ -115,7 +115,7 @@ char AttackBlockHandler::ProcessAttackRequest(float* request /* src: GUESS (low)
             if (bGestureEngageButtonsRequired_Controls ||
                 *(long long*)((*(char* (**)(void*))(*(char**)request + 0x10))(request)) != (long long)this->gestureDropShield.data) {
                 PlayerControls_DoAction(((long long)PlayerControls_pInstance), 0x31, 2);
-                if ((bEnableGesturePowerAttackByInput_Controls && this->unkBC && this->unkBD) ||
+                if ((bEnableGesturePowerAttackByInput_Controls && this->isLeftEngageButtonHeld && this->unkBD) ||
                     (bEnableGesturePowerAttackByAccel_Controls && fabsf(request[13]) >= fGesturePowerAttackAccelThreshhold_Controls)) {
                     PlayerControls_DoAction(((long long)PlayerControls_pInstance), 0x46, 2);
                 }
@@ -123,13 +123,13 @@ char AttackBlockHandler::ProcessAttackRequest(float* request /* src: GUESS (low)
             } else {
                 PlayerControls_DoAction(((long long)PlayerControls_pInstance), 0x2f, 2);
                 DWORD tick = GetTickCount();  // src: GUESS (medium)
-                *(unsigned long long*)&this->unk78 = tick;
+                *(unsigned long long*)&this->lastShieldGestureTime = tick;
                 return tick;
             }
         } else {
             unsigned logTag;  // src: GUESS (medium)
             if ((bEnableGesturePowerAttackByAccel_Controls && fabsf(request[13]) >= fGesturePowerAttackAccelThreshhold_Controls) ||
-                (bEnableGesturePowerAttackByInput_Controls && this->unkBC && this->unkBD)) {
+                (bEnableGesturePowerAttackByInput_Controls && this->isLeftEngageButtonHeld && this->unkBD)) {
                 PlayerControls_DoAction(((long long)PlayerControls_pInstance), 0x2d, 2);
                 logTag = 0x45;
             } else {
@@ -140,7 +140,7 @@ char AttackBlockHandler::ProcessAttackRequest(float* request /* src: GUESS (low)
             if (found) {
                 PlayerControls_DoAction(((long long)PlayerControls_pInstance), 0x2f, 2);
                 DWORD tick = GetTickCount();  // src: GUESS (medium)
-                this->unk70 = tick;
+                this->lastMountedAttackTime = tick;
                 return tick;
             }
             return found;

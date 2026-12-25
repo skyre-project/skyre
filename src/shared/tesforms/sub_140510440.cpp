@@ -83,7 +83,7 @@ extern "C" void sub_140510440(Struct_1404271e0* sourceRef /* src: GUESS (low) */
         BGSTerrainChunk* newObj = (BGSTerrainChunk*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);  // src: GUESS (low)
         savedTag = newObj;
         if (newObj)
-            created = (BSResourceLoadRequest*)newObj->Construct((Opaque_140510d90_ownerPtr*)settings->node, (NiStream*)streamBuf, settings->cellX, settings->unk0C);  // src: GUESS (low)
+            created = (BSResourceLoadRequest*)newObj->Construct((Opaque_140510d90_ownerPtr*)settings->node, (NiStream*)streamBuf, settings->cellX, settings->cellY);  // src: GUESS (low)
         outObj->unk00 = created;
         created->flags = 1;
         Struct_140513320* form = (Struct_140513320*)created->unk00;  // src: GUESS (low)

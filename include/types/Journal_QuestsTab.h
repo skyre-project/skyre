@@ -31,7 +31,7 @@ struct Journal_QuestsTab : public JournalTab {
     // flat union member was: const Journal_QuestsTab_vtbl* vtbl;           // classhdr: vtable access
 
     clib::GFxValue titleList;                 // 18  GFxValue
-    bool unk30;                               // 30
+    bool ownsPlayerMarker;                    // 30  // src: GUESS (confidence: medium) (result of creating the player marker; the destructor then removes the marker)
     uint8_t unk31;                            // 31  std::uint8_t
     uint16_t unk32;                           // 32  std::uint16_t
     uint32_t unk34;                           // 34  std::uint32_t
@@ -49,7 +49,7 @@ static_assert(offsetof(Journal_QuestsTab, _refCount) == 0x08, "Journal_QuestsTab
 static_assert(offsetof(Journal_QuestsTab, _pad0C) == 0x0C, "Journal_QuestsTab layout");
 static_assert(offsetof(Journal_QuestsTab, view) == 0x10, "Journal_QuestsTab layout");
 static_assert(offsetof(Journal_QuestsTab, titleList) == 0x18, "Journal_QuestsTab layout");
-static_assert(offsetof(Journal_QuestsTab, unk30) == 0x30, "Journal_QuestsTab layout");
+static_assert(offsetof(Journal_QuestsTab, ownsPlayerMarker) == 0x30, "Journal_QuestsTab layout");
 static_assert(offsetof(Journal_QuestsTab, unk31) == 0x31, "Journal_QuestsTab layout");
 static_assert(offsetof(Journal_QuestsTab, unk32) == 0x32, "Journal_QuestsTab layout");
 static_assert(offsetof(Journal_QuestsTab, unk34) == 0x34, "Journal_QuestsTab layout");

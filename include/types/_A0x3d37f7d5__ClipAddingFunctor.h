@@ -33,8 +33,8 @@ struct _A0x3d37f7d5__ClipAddingFunctor : public BShkbUtils__GraphInspectionFunct
 
     // flat union member was: const _A0x3d37f7d5__ClipAddingFunctor_vtbl* vtbl; // classhdr: vtable access
 
-    uint64_t unk08;                           // 08  std::uint64_t
+    uint64_t clips;                           // 08  std::uint64_t  // src: GUESS (confidence: medium) (pointer to the array that each visited clip generator's entry is added to)
 };
 
 static_assert(sizeof(_A0x3d37f7d5__ClipAddingFunctor) == 0x10, "_A0x3d37f7d5__ClipAddingFunctor layout");
-static_assert(offsetof(_A0x3d37f7d5__ClipAddingFunctor, unk08) == 0x08, "_A0x3d37f7d5__ClipAddingFunctor layout");
+static_assert(offsetof(_A0x3d37f7d5__ClipAddingFunctor, clips) == 0x08, "_A0x3d37f7d5__ClipAddingFunctor layout");

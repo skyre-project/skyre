@@ -65,7 +65,7 @@ struct NewInventoryMenuItemLoadTask {
     uint8_t unk38[24];                        // 38  std::uint8_t [0x18]
     uint32_t unk50;                           // 50  std::uint32_t
     unsigned char _pad_54[0x4];
-    uint32_t unk58;                           // 58  std::uint32_t
+    uint32_t resourceHandles;                 // 58  std::uint32_t  // src: GUESS (confidence: medium) (small array that DoRequestHandles fills and the destructor clears)
     unsigned char _pad_5C[0x4];
     clib::BSTArray<void> unk60;               // 60  BSTArray<void>
     unsigned char _pad_78[0x8];
@@ -82,7 +82,7 @@ static_assert(sizeof(NewInventoryMenuItemLoadTask) == 0x90, "NewInventoryMenuIte
 static_assert(offsetof(NewInventoryMenuItemLoadTask, unk10) == 0x10, "NewInventoryMenuItemLoadTask layout");
 static_assert(offsetof(NewInventoryMenuItemLoadTask, unk38) == 0x38, "NewInventoryMenuItemLoadTask layout");
 static_assert(offsetof(NewInventoryMenuItemLoadTask, unk50) == 0x50, "NewInventoryMenuItemLoadTask layout");
-static_assert(offsetof(NewInventoryMenuItemLoadTask, unk58) == 0x58, "NewInventoryMenuItemLoadTask layout");
+static_assert(offsetof(NewInventoryMenuItemLoadTask, resourceHandles) == 0x58, "NewInventoryMenuItemLoadTask layout");
 static_assert(offsetof(NewInventoryMenuItemLoadTask, unk60) == 0x60, "NewInventoryMenuItemLoadTask layout");
 static_assert(offsetof(NewInventoryMenuItemLoadTask, unk80) == 0x80, "NewInventoryMenuItemLoadTask layout");
 static_assert(offsetof(NewInventoryMenuItemLoadTask, unk88) == 0x88, "NewInventoryMenuItemLoadTask layout");

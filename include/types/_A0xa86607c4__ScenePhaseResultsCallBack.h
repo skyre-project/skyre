@@ -34,11 +34,11 @@ struct _A0xa86607c4__ScenePhaseResultsCallBack : public REFREventCallbacks__IEve
 
     // flat union member was: const _A0xa86607c4__ScenePhaseResultsCallBack_vtbl* vtbl; // classhdr: vtable access
 
-    uint32_t unk10;                           // 10  std::uint32_t
-    uint32_t unk14;                           // 14  std::uint32_t
+    uint32_t sceneFormID;                     // 10  std::uint32_t  // src: GUESS (confidence: high) (StartPhase and EndPhase store the scene's formID here)
+    uint32_t phaseIndex;                      // 14  std::uint32_t  // src: GUESS (confidence: high) (EndPhase stores its phase index here; saved and loaded after the form ID)
 };
 
 static_assert(sizeof(_A0xa86607c4__ScenePhaseResultsCallBack) == 0x18, "_A0xa86607c4__ScenePhaseResultsCallBack layout");
 static_assert(offsetof(_A0xa86607c4__ScenePhaseResultsCallBack, _refCount) == 0x08, "_A0xa86607c4__ScenePhaseResultsCallBack layout");
-static_assert(offsetof(_A0xa86607c4__ScenePhaseResultsCallBack, unk10) == 0x10, "_A0xa86607c4__ScenePhaseResultsCallBack layout");
-static_assert(offsetof(_A0xa86607c4__ScenePhaseResultsCallBack, unk14) == 0x14, "_A0xa86607c4__ScenePhaseResultsCallBack layout");
+static_assert(offsetof(_A0xa86607c4__ScenePhaseResultsCallBack, sceneFormID) == 0x10, "_A0xa86607c4__ScenePhaseResultsCallBack layout");
+static_assert(offsetof(_A0xa86607c4__ScenePhaseResultsCallBack, phaseIndex) == 0x14, "_A0xa86607c4__ScenePhaseResultsCallBack layout");

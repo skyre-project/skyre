@@ -84,7 +84,7 @@ void* BSResource__ReadBuffer::AllocateAlign(unsigned int size /* src: GUESS (med
     if (alignment < 0x10)
         align = alignment;
     // Bump allocation: +0x8 is the current block list, +0x10 the bump cursor, +0x18 the end limit.
-    if (arena->unk08) {
+    if (arena->arenaStart) {
         unsigned long long* block = (unsigned long long*)arena->data;  // src: GUESS (medium)
         unsigned long long* payload = block + 2;  // src: GUESS (medium) header is two qwords
         if (align && ((unsigned int)(unsigned long long)payload & (align - 1)) != 0) {
@@ -92,12 +92,12 @@ void* BSResource__ReadBuffer::AllocateAlign(unsigned int size /* src: GUESS (med
             block = payload - 2;
         }
         BSAllocationHeader* payloadEnd = (BSAllocationHeader*)((char*)payload + size);  // src: GUESS (medium)
-        if ((unsigned long long)payloadEnd < arena->unk18) {
+        if ((unsigned long long)payloadEnd < arena->arenaEnd) {
             // Header: [0] links to the previous list head, [1] stores the size.
             block[1] = size;
             result = payload;
-            *block = (unsigned long long)arena->unk20;
-            *(unsigned long long*)&arena->unk20 = (unsigned long long)block;
+            *block = (unsigned long long)arena->lastBlockHeader;
+            *(unsigned long long*)&arena->lastBlockHeader = (unsigned long long)block;
             arena->data = payloadEnd;
         }
     }
@@ -127,7 +127,7 @@ void* BSResource__ReadBuffer::Allocate(unsigned size /* src: GUESS (high) */) {
         }
     }
     void* result = 0;  // src: GUESS (medium)
-    if (allocator->unk08 != nullptr) {
+    if (allocator->arenaStart != nullptr) {
         long long* header = (long long*)allocator->data;  // src: GUESS (medium) (block header, {next,size})
         long long* block = header + 2;  // src: GUESS (medium) (payload start after header)
         if (((unsigned long long)block & 0xf) != 0) {
@@ -136,10 +136,10 @@ void* BSResource__ReadBuffer::Allocate(unsigned size /* src: GUESS (high) */) {
             header = block - 2;
         }
         unsigned long long end = (unsigned long long)size + (long long)block;  // src: GUESS (medium)
-        if (end < allocator->unk18) {
+        if (end < allocator->arenaEnd) {
             ((BSAllocationHeader*)header)->unk08 = size;
-            *header = (long long)allocator->unk20;
-            *(void**)&allocator->unk20 = header;
+            *header = (long long)allocator->lastBlockHeader;
+            *(void**)&allocator->lastBlockHeader = header;
             *(unsigned long long*)&allocator->data = end;
             result = block;
         }
@@ -157,20 +157,20 @@ unsigned long long BSResource__ReadBuffer::Deallocate(char* blockData /* src: GU
     BSResourceArenaBlock* manager = (BSResourceArenaBlock*)g_BSResource_InitReadAheadArena_pBSResourceArenaBlock;  // src: GUESS (medium) (global manager object)
     unsigned long long result = 0;  // src: GUESS (medium) (returned value, also the end-marker compare)
     const unsigned long long flagBit = 0x80000000ull;  // src: GUESS (high) (bit31 of the block header)
-    if (manager->unk08 != nullptr) {
+    if (manager->arenaStart != nullptr) {
         ((Struct_140edba70_blockData*)blockData)[-1].unk00 = ((Struct_140edba70_blockData*)blockData)[-1].unk00 | flagBit;
         Struct_140edba70_cursor* cursor;  // src: GUESS (medium) (scan cursor, stored at +0x20)
-        for (cursor = (Struct_140edba70_cursor*)manager->unk20; cursor != 0; cursor = (Struct_140edba70_cursor*)cursor->unk00) {
+        for (cursor = (Struct_140edba70_cursor*)manager->lastBlockHeader; cursor != 0; cursor = (Struct_140edba70_cursor*)cursor->unk00) {
             if (((unsigned long long)cursor->unk08 & flagBit) == 0) {
-                result = (unsigned long long)manager->unk08;
+                result = (unsigned long long)manager->arenaStart;
                 goto storeCursor;  // src: GUESS (low)
             }
             manager->data = cursor;
         }
-        result = (unsigned long long)manager->unk08;
+        result = (unsigned long long)manager->arenaStart;
         *(unsigned long long*)&manager->data = result;
     storeCursor:
-        *(void**)&manager->unk20 = cursor;
+        *(void**)&manager->lastBlockHeader = cursor;
     }
     if ((unsigned long long)manager->data == result) {
         _mm_lfence();

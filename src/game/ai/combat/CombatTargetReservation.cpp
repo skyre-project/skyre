@@ -796,7 +796,7 @@ void CombatTargetReservation::ReserveArc(CombatTargetLocation* entry /* src: GUE
     float oldD = data[index].d;  // src: GUESS (medium)
 
     IntervalEntry tmp;  // src: GUESS (medium)
-    tmp = *(const IntervalEntry*)&entry->unk18;
+    tmp = *(const IntervalEntry*)&entry->angle;
     tmp.ptr = entry;
     data[index] = tmp;
 
@@ -807,7 +807,7 @@ void CombatTargetReservation::ReserveArc(CombatTargetLocation* entry /* src: GUE
     float diffD = WrapAngle(oldD - newD);  // src: GUESS (low)
 
     if (owner->unk18 == 1) {
-        diffC = kFloat_6p283185 - entry->unk1C;
+        diffC = kFloat_6p283185 - entry->arcWidth;
     } else if (diffD > kFloat_0p01_copy3) {
         float half = diffD * kFloat_0p5_copy3;  // src: GUESS (low)
         float mid = WrapAngle(half + newD);  // src: GUESS (low)

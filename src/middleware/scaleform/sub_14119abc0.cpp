@@ -14,8 +14,8 @@ extern "C" void png_write_init_3(PngReadContext** png, const char* version, size
 
 // The caller's own error function cannot be trusted when its struct has another layout.
 static __forceinline void FailWithDefaultFunction(PngReadContext* png, const char* message) {
-    png->unk100 = nullptr;  // error_fn
-    png->unk150 = 0;  // flags
+    png->errorHandler = nullptr;  // error_fn
+    png->flags = 0;  // flags
     png_error(png, message);
 }
 
@@ -24,7 +24,7 @@ extern "C" void sub_14119abc0(PngReadContext* png, const char* version, size_t p
         return;
     if (pngStructSize < kSizeOfPngStruct || pngInfoSize < kSizeOfPngInfo) {
         char message[80];
-        png->unk108 = nullptr;  // warning_fn
+        png->warningHandler = nullptr;  // warning_fn
         if (version) {
             crt_sprintf(message, "Application was compiled with png.h from libpng-%.20s", version);
             png_warning_a16f0(png, message);

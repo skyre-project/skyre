@@ -34,8 +34,8 @@ struct TESWaterSystem {
     void* type;                               // 08  BSFixedString*
     uint32_t unk010;                          // 10  std::uint32_t
     uint32_t pad014;                          // 14  std::uint32_t
-    float unk018;                             // 18
-    float unk01C;                             // 1C
+    float flowMapOffsetX;                     // 18  // src: GUESS (confidence: medium) (int added to a cell's grid X, wrapped by grid size, to place it in the flow map)
+    float flowMapOffsetY;                     // 1C  // src: GUESS (confidence: medium) (int added to a cell's grid Y, wrapped by grid size, to place it in the flow map)
     clib::BSTArray<TESWaterObject*> waterObjects; // 20  BSTArray<NiPointer<TESWaterObject>>
     clib::BSTArray<TESWaterReflections*> waterReflections; // 38  BSTArray<NiPointer<TESWaterReflections>>
     clib::BSTArray<TESWaterDisplacement*> waterDisplacement; // 50  BSTArray<NiPointer<TESWaterDisplacement>>
@@ -112,8 +112,8 @@ static_assert(offsetof(TESWaterSystem, pad000) == 0x00, "TESWaterSystem layout")
 static_assert(offsetof(TESWaterSystem, type) == 0x08, "TESWaterSystem layout");
 static_assert(offsetof(TESWaterSystem, unk010) == 0x10, "TESWaterSystem layout");
 static_assert(offsetof(TESWaterSystem, pad014) == 0x14, "TESWaterSystem layout");
-static_assert(offsetof(TESWaterSystem, unk018) == 0x18, "TESWaterSystem layout");
-static_assert(offsetof(TESWaterSystem, unk01C) == 0x1C, "TESWaterSystem layout");
+static_assert(offsetof(TESWaterSystem, flowMapOffsetX) == 0x18, "TESWaterSystem layout");
+static_assert(offsetof(TESWaterSystem, flowMapOffsetY) == 0x1C, "TESWaterSystem layout");
 static_assert(offsetof(TESWaterSystem, waterObjects) == 0x20, "TESWaterSystem layout");
 static_assert(offsetof(TESWaterSystem, waterReflections) == 0x38, "TESWaterSystem layout");
 static_assert(offsetof(TESWaterSystem, waterDisplacement) == 0x50, "TESWaterSystem layout");

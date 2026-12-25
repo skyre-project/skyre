@@ -265,9 +265,9 @@ struct TmpGuard {
 void CombatBehaviorSearchLocation::Update() {
     SKD_FN(1408c7be0);
     CombatPathState* self = (CombatPathState*)this;
-    CombatPath_Update((char*)self->unk00);
+    CombatPath_Update((char*)self->path);
     bool changed = false;  // src: GUESS (low)
-    int state = ((Struct_1408c7be0_unk00*)self->unk00)->unk14;  // src: GUESS (medium)
+    int state = ((Struct_1408c7be0_unk00*)self->path)->unk14;  // src: GUESS (medium)
     if (state == 5) {
         Struct_1408c7be0_tlsBlock* tlsBlock = (Struct_1408c7be0_tlsBlock*)((uintptr_t*)__readgsqword(0x58))[g_tls_index];  // src: GUESS (low)
         Opaque_1408c7be0_combatThread* combatThread = (Opaque_1408c7be0_combatThread*)tlsBlock->unk6A0;  // src: GUESS (medium)
@@ -276,7 +276,7 @@ void CombatBehaviorSearchLocation::Update() {
         return;
     }
     if ((unsigned int)(state - 1) <= 2) {
-        if (AITimer_fTimer - self->unk08 <= self->unk0C) {
+        if (AITimer_fTimer - self->timerStartTime <= self->timerDuration) {
             return;
         }
         {
@@ -308,8 +308,8 @@ void CombatBehaviorSearchLocation::Update() {
             }
             float newY = fCombatSearchLocationCheckTime;  // src: GUESS (low)
             float newX = AITimer_fTimer;  // src: GUESS (low)
-            self->unk08 = newX;
-            self->unk0C = newY;
+            self->timerStartTime = newX;
+            self->timerDuration = newY;
         }
         if (!changed) {
             return;
@@ -318,7 +318,7 @@ void CombatBehaviorSearchLocation::Update() {
     Struct_1408c7be0_tlsBlock* tlsBlock = (Struct_1408c7be0_tlsBlock*)((uintptr_t*)__readgsqword(0x58))[g_tls_index];  // src: GUESS (low)
     Struct_1408c7be0_threadState* threadState = (Struct_1408c7be0_threadState*)*(uintptr_t*)&tlsBlock->unk6A0;  // src: GUESS (low)
     Opaque_1408c7be0_inner* inner = (Opaque_1408c7be0_inner*)*((Struct_1408c7be0_unk158*)threadState->unk158)->unk20;  // src: GUESS (low)
-    CombatGroup_InvestigatedSearchLocation((char*)inner, &self->unk10);
+    CombatGroup_InvestigatedSearchLocation((char*)inner, &self->searchLocation);
     CombatBehaviorThread_Ascend(tlsBlock->unk6A0);  // src: GUESS (low)
 }
 
@@ -330,9 +330,9 @@ bool CombatBehaviorSearchLocation::CheckSearchLocationSeen(TESObjectREFR* source
     bool hit = false;  // src: GUESS (medium)
     source->GetWorldLocation(vec);  // fetch the source position into vec (src: GUESS (low))
     float threshold = fCombatSearchLocationCheckDistance;  // src: GUESS (medium) — squared below
-    if (BGSWorldLocation_GetDistanceSquared(vec /* src: GUESS (low) */, &self->unk10) < threshold * threshold) {
-        BSPathingLocation_ClearTriangleData((char*)&self->unk28);
-        hit = CombatUtilities_CheckNavmeshLocation((char*)&self->unk28, vec);  // src: GUESS (low)
+    if (BGSWorldLocation_GetDistanceSquared(vec /* src: GUESS (low) */, &self->searchLocation) < threshold * threshold) {
+        BSPathingLocation_ClearTriangleData((char*)&self->searchPathingLocation);
+        hit = CombatUtilities_CheckNavmeshLocation((char*)&self->searchPathingLocation, vec);  // src: GUESS (low)
     }
     return hit;  // src: GUESS (low)
 }
@@ -371,24 +371,24 @@ void CombatBehaviorSearchLocation::Enter() {
 
     Struct_1408c78c0* res = CombatGroup_FindSearchLocation((char*)ctxObj, (char*)target, elem->unk08, kFloat_NegMax);  // src: GUESS (medium)
     if (res) {
-        pathState->unk10 = res->unk00;
+        pathState->searchLocation = res->unk00;
         pathState->unk14 = res->unk04;
         pathState->unk18 = res->unk08;
         pathState->unk20 = res->unk10;
 
         {
             TempRec tmp;  // src: GUESS (low)
-            long long r = Pathing_MakePathingLocation_d7630(Pathing_pInstance, (long long)&tmp.r, (float*)&pathState->unk10);  // src: GUESS (low)
-            BSPathingLocation_assign((Rec*)&pathState->unk28, (const Rec*)r);
+            long long r = Pathing_MakePathingLocation_d7630(Pathing_pInstance, (long long)&tmp.r, (float*)&pathState->searchLocation);  // src: GUESS (low)
+            BSPathingLocation_assign((Rec*)&pathState->searchPathingLocation, (const Rec*)r);
         }
 
         typedef bool (*CheckFn)(char*);
-        if (((CheckFn)BSPathingLocation_ResolveToClosestNavmeshAndTriangle_b7580)((char*)&pathState->unk28)) {
+        if (((CheckFn)BSPathingLocation_ResolveToClosestNavmeshAndTriangle_b7580)((char*)&pathState->searchPathingLocation)) {
             float timeVal;  // src: GUESS (low)
             if (!((bool (*)(CombatPathState* a1, char* a2))CombatBehaviorSearchLocation_CheckSearchLocationSeen)(pathState, (char*)target)) {
                 PathParam pp;  // src: GUESS (medium)
                 long long extra = pathState->unk20;
-                pp.x = pathState->unk28;
+                pp.x = pathState->searchPathingLocation;
                 pp.y = pathState->unk2C;
                 pp.z = pathState->unk30;
                 pp.extra = extra;
@@ -397,18 +397,18 @@ void CombatBehaviorSearchLocation::Enter() {
                 int mode = (diff > kFloat_45_copy3) ? 3 : 2;  // src: GUESS (low)
                 long long pkg = CombatPathUtilities_CreatePath_ecad0((char*)target, (int*)&pp, kFloat_Neg1_copy2, mode);  // src: GUESS (medium)
                 AssignRef((long long*)pathState, pkg);
-                CombatPath_Start((long long*)pathState->unk00);
+                CombatPath_Start((long long*)pathState->path);
                 float delay = fCombatSearchLocationInitialCheckTime;  // src: GUESS (low)
                 timeVal = AITimer_fTimer;
-                pathState->unk0C = delay;
+                pathState->timerDuration = delay;
             } else {
-                char* pkg = CombatPathUtilities_CreateRotatePath((char*)target, &pathState->unk10, 3);  // src: GUESS (medium)
+                char* pkg = CombatPathUtilities_CreateRotatePath((char*)target, &pathState->searchLocation, 3);  // src: GUESS (medium)
                 AssignRef((long long*)pathState, (long long)pkg);
-                CombatPath_Start((long long*)pathState->unk00);
+                CombatPath_Start((long long*)pathState->path);
                 timeVal = AITimer_fTimer;
-                pathState->unk0C = 1000.0f;
+                pathState->timerDuration = 1000.0f;
             }
-            pathState->unk08 = timeVal;
+            pathState->timerStartTime = timeVal;
 
             // remaining time, truncated to int and stored back into the slot
             int rem = (int)(long long)(res->unk1C - (AITimer_fTimer - res->unk18));  // src: GUESS (low)
@@ -418,7 +418,7 @@ void CombatBehaviorSearchLocation::Enter() {
         }
     }
 
-    if (pathState->unk00 == nullptr) {
+    if (pathState->path == nullptr) {
         Struct_1408c78c0_c* c = (Struct_1408c78c0_c*)tls6a0_tls6a0;  // src: GUESS (low)
         CombatBehaviorThread_SetStatus((char*)c, (char*)1);
         CombatBehaviorThread_Ascend((char*)c);

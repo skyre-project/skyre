@@ -53,14 +53,14 @@ retry:
     unsigned bucketMask = self->capacity - 1;  // src: GUESS (high) (power-of-two bucket count minus one)
     HashMapEntry* bucket = &((HashMapEntry*)buckets)[(hash & bucketMask)];  // src: GUESS (high) (home bucket for key)
     HashMapEntry* node = bucket;  // src: GUESS (medium) (chain walker starting at home bucket)
-    if (bucket->unk10) {
+    if (bucket->next) {
         // Occupied home bucket: walk the chain looking for an existing key match.
         do {
             if (node->unk00 == *key) {
                 BSTSmartPointer_assign_c6ab0(&node->unk08, val);
                 return 1;
             }
-            node = node->unk10;
+            node = node->next;
         } while ((void**)node != (void**)self->sentinel);
         int count = self->free;  // src: GUESS (medium) (free-node count, decremented on insert)
         Struct_1401c5de0_candidate* freeNode = 0;  // src: GUESS (medium) (free slot found by scanning backwards)
@@ -83,16 +83,16 @@ retry:
         void** homeBucket = (void**)&((HashMapEntry*)buckets)[(oldHash & (unsigned)(self->capacity - 1))];  // src: GUESS (medium) (home bucket of occupant)
         if ((void**)bucket == homeBucket) {
             // Occupant belongs in this bucket: new node is chained right after it.
-            sub_1401c7b40((HashMapEntry*)freeNode, bucket->unk10, key, val);
-            *(void**)&bucket->unk10 = freeNode;
+            sub_1401c7b40((HashMapEntry*)freeNode, bucket->next, key, val);
+            *(void**)&bucket->next = freeNode;
         } else {
             // Occupant is a foreign entry: move it to the free slot and fix its predecessor link.
             void** chainNode;  // src: GUESS (medium) (walks chain to predecessor of bucket)
-            for (chainNode = (void**)*(void**)&((HashMapEntry*)homeBucket)->unk10; chainNode != (void**)bucket; chainNode = (void**)((Struct_1401c5de0_chainNode*)chainNode)->unk10)
+            for (chainNode = (void**)*(void**)&((HashMapEntry*)homeBucket)->next; chainNode != (void**)bucket; chainNode = (void**)((Struct_1401c5de0_chainNode*)chainNode)->unk10)
                 homeBucket = chainNode;
             _mm_storeu_si128((__m128i*)freeNode, _mm_loadu_si128((__m128i*)bucket));
-            freeNode->unk10 = bucket->unk10;
-            *(void**)&((HashMapEntry*)homeBucket)->unk10 = freeNode;
+            freeNode->unk10 = bucket->next;
+            *(void**)&((HashMapEntry*)homeBucket)->next = freeNode;
             sub_1401c7b40(bucket, (HashMapEntry*)(self->sentinel), key, val);
         }
     } else {
@@ -109,7 +109,7 @@ retry:
                 refCount = _InterlockedCompareExchange((volatile long*)&valObj->unk10, refCount + 0x1000, refCount);
             } while (refCount != expected);
         }
-        *(void**)&bucket->unk10 = oldHead;
+        *(void**)&bucket->next = oldHead;
         --*(int*)&self->free;
     }
     return 1;

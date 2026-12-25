@@ -210,7 +210,7 @@ BSMusicManager* BSMusicManager::InitSDM() {
         BSTArrayBase_InitialReserve(&sub10->unk10, (void***)args, 0, 8);
         args[0] = BSTArrayBase_IAllocatorFunctor_vftable;
         *(void**)&this->current = g_BSIMusicType;
-        this->unk30 = 0;
+        this->pauseCount = 0;
         slot58 = g_BSIMusicType;
         BSTPriorityQueue_Insert((clib::BSTArray<void>*)sub10, (BSMusicEvent*)&slot58);
         *(void**)&this->current = g_BSIMusicType;
@@ -362,15 +362,15 @@ BSEventNotifyControl BSMusicManager::ProcessEvent(BSMusicEvent* msg__p) {
         }
     } else if (type == 3) {
         TrackItem* active = (TrackItem*)this->current;
-        if (active && this->unk30 == 0 && active->state != 2) {
+        if (active && this->pauseCount == 0 && active->state != 2) {
             ((BSIMusicType*)active)->DoPause();  // class: GUESS (confidence: medium) (read, not recorded)
         }
-        ++this->unk30;
+        ++this->pauseCount;
     } else if (type == 4) {
-        uint32_t count = this->unk30;
+        uint32_t count = this->pauseCount;
         if (count != 0) {
             --count;
-            this->unk30 = count;
+            this->pauseCount = count;
             TrackItem* active = (TrackItem*)this->current;
             if (active && count == 0 && active->state == 2) {
                 ((BSIMusicType*)active)->DoPlay();  // class: GUESS (confidence: medium) (read, not recorded)

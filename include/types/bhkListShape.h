@@ -123,7 +123,7 @@ struct bhkListShape : public bhkShapeCollection {
 
     // flat union member was: const bhkListShape_vtbl* vtbl;                // classhdr: vtable access
 
-    uint8_t unk28;                            // 28  std::uint8_t
+    uint8_t hasContainerChild;                // 28  std::uint8_t  // src: GUESS (confidence: medium) (cached from whether a child shape has a container, set on link and init)
     unsigned char _pad_29[0x7];
 
     // ---- class methods (classhdr.py) ----
@@ -149,4 +149,4 @@ static_assert(offsetof(bhkListShape, referencedObject) == 0x10, "bhkListShape la
 static_assert(offsetof(bhkListShape, serializable) == 0x18, "bhkListShape layout");
 static_assert(offsetof(bhkListShape, materialID) == 0x20, "bhkListShape layout");
 static_assert(offsetof(bhkListShape, filterInfo) == 0x24, "bhkListShape layout");
-static_assert(offsetof(bhkListShape, unk28) == 0x28, "bhkListShape layout");
+static_assert(offsetof(bhkListShape, hasContainerChild) == 0x28, "bhkListShape layout");

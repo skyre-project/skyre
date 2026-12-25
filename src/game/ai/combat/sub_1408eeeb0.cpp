@@ -61,7 +61,7 @@ extern "C" char* sub_1408eeeb0(Struct_1408eeeb0_self* self /* src: GUESS (medium
     hdr[0] = BSTArrayBase_IAllocatorFunctor_vftable;
     unsigned count = src->flags;  // src: GUESS (medium) pair count
     if (count) {
-        unsigned* it = (unsigned int*)src->unk08;  // src: GUESS (medium) source pair cursor
+        unsigned* it = (unsigned int*)src->goals;  // src: GUESS (medium) source pair cursor
         unsigned* end = it + 2 * count;  // src: GUESS (medium) end of pairs
         for (; it != end; it += 2) {
             void* tmp[2];  // src: GUESS (medium) per-pair allocator functor

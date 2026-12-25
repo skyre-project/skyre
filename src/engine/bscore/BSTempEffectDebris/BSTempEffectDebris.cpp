@@ -178,7 +178,7 @@ void** BSTempEffectDebris::Cleanup() {
             if (g_BSTempEffectDebris_vector) {
                 do {
                     if (removedFlag) break;
-                    if ((char*)node->unk10 == (char*)this) {
+                    if ((char*)node->debrisObject == (char*)this) {
                         BSTempEffectDebrisNode* matched = node;  // src: GUESS (low)
                         BSTempEffectDebrisNode* savedHead = (BSTempEffectDebrisNode*)g_BSTempEffectDebris_vector;  // src: GUESS (low)
                         if ((void**)node == (void**)g_BSTempEffectDebris_vector) {
@@ -331,7 +331,7 @@ void BSTempEffectDebris::AddtoDebrisCounter(void* abDebrisObject__p) {
         return;
     void** allocVtbl = *(void***)g_BSList_BSTempEffectDebris_Ptr;  // src: GUESS (medium)
     BSTempEffectDebrisNode* node = (BSTempEffectDebrisNode*)((void* (*)(void*))allocVtbl[1])(g_BSList_BSTempEffectDebris_Ptr);  // src: GUESS (medium)
-    node->unk10 = abDebrisObject;
+    node->debrisObject = abDebrisObject;
     node->prev = 0;
     *(void**)&node->next = g_BSTempEffectDebris_vector;
     if (g_BSTempEffectDebris_vector) {

@@ -4,8 +4,8 @@
 #include "types/Struct_140ecb950.h"
 #include "types/BSResource___A0x30629cf1__AsyncArchiveStream.h"
 extern "C" unsigned sub_140ecba80(BSResource___A0x30629cf1__AsyncArchiveStream* self, unsigned long long buf, size_t size, size_t offset) {
-    Struct_140ecb950* inner = (Struct_140ecb950*)*(char**)&self->unk20;  // src: GUESS (medium) (wrapped stream pointer at +0x20)
+    Struct_140ecb950* inner = (Struct_140ecb950*)*(char**)&self->sourceStream;  // src: GUESS (medium) (wrapped stream pointer at +0x20)
     if (inner->unk10 & 1) return 8;
     return ((unsigned (*)(void*, unsigned long long, unsigned long long, unsigned long long))((void**)inner->unk00)[6])(
-        inner, buf, size, offset + self->unk28);
+        inner, buf, size, offset + self->startOffset);
 }

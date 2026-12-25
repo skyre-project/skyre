@@ -49,6 +49,6 @@ struct MovementAvoidanceManager : public IMovementAvoidanceManager {
 };
 
 static_assert(sizeof(MovementAvoidanceManager) == 0x30, "MovementAvoidanceManager layout");
-static_assert(offsetof(MovementAvoidanceManager, unk0C) == 0x0C, "MovementAvoidanceManager layout");
-static_assert(offsetof(MovementAvoidanceManager, unk18) == 0x18, "MovementAvoidanceManager layout");
-static_assert(offsetof(MovementAvoidanceManager, unk28) == 0x28, "MovementAvoidanceManager layout");
+static_assert(offsetof(MovementAvoidanceManager, trackedActorsLock) == 0x0C, "MovementAvoidanceManager layout");
+static_assert(offsetof(MovementAvoidanceManager, trackedActors) == 0x18, "MovementAvoidanceManager layout");
+static_assert(offsetof(MovementAvoidanceManager, trackedActorCount) == 0x28, "MovementAvoidanceManager layout");

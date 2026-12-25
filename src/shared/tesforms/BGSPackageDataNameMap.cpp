@@ -244,8 +244,8 @@ __int64 BGSPackageDataNameMap::Copy(void* src__p) {
     SKD_FN(14044cc70);
     BGSPackageDataNameMap* dst /* src: GUESS (medium) */ = this;
     BGSPackageDataNameMap* src /* src: GUESS (medium) */ = (BGSPackageDataNameMap*)src__p;
-    Struct_14044cc70_dstArray* dstArray = (Struct_14044cc70_dstArray*)&dst->unk08;  // src: GUESS (medium) BSTArray header inside dst
-    char* dstEntry = (char*)dst->unk08;  // src: GUESS (medium)
+    Struct_14044cc70_dstArray* dstArray = (Struct_14044cc70_dstArray*)&dst->entries;  // src: GUESS (medium) BSTArray header inside dst
+    char* dstEntry = (char*)dst->entries;  // src: GUESS (medium)
     Struct_14044cc70_srcEntry* srcEntry = 0;  // src: GUESS (medium)
     char* srcEnd;  // src: GUESS (medium)
     __int64 result;  // src: GUESS (low)
@@ -265,7 +265,7 @@ __int64 BGSPackageDataNameMap::Copy(void* src__p) {
 
     unsigned srcCount = src->unk18;  // src: GUESS (medium)
     if (srcCount) {
-        srcEntry = (Struct_14044cc70_srcEntry*)src->unk08;
+        srcEntry = (Struct_14044cc70_srcEntry*)src->entries;
         srcEnd = (char*)((Struct_14044cc70_srcEntry_el*)srcEntry)[(unsigned long long)srcCount].unk00;
     } else {
         srcEnd = 0;
@@ -336,7 +336,7 @@ __int64 BGSPackageDataNameMap::Load(TESFile* file /* src: GUESS (medium) */) {
     allocArgs[2] = (void*)0xFFFFFFFFFFFFFFFEull;
     status = file->GetCurrentSubRecordType();  // src: GUESS (low)  // TESFile::GetCurrentSubRecordType
     if ((unsigned)status == 0x4D414E55) {
-        entries = (Struct_14044cfe0_entries*)&this->unk08;
+        entries = (Struct_14044cfe0_entries*)&this->entries;
         do {
             recordName = 0;
             flags = 0x1FF;

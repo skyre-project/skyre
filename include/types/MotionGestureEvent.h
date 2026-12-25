@@ -30,11 +30,11 @@ struct MotionGestureEvent : public IDEvent {
     // flat union member was: const MotionGestureEvent_vtbl* vtbl;          // classhdr: vtable access
 
     int32_t unk28;                            // 28  std::int32_t
-    int32_t unk2C;                            // 2C  std::int32_t
-    bool unk30;                               // 30
+    int32_t hand;                             // 2C  std::int32_t  // src: GUESS (confidence: medium) (gesture handling compares it with the left and right hand values)
+    bool isPressed;                           // 30  // src: GUESS (confidence: medium) (gesture handling sends the release action when it is false)
     uint8_t pad31;                            // 31  std::uint8_t
     uint16_t pad32;                           // 32  std::uint16_t
-    int32_t unk34;                            // 34  std::int32_t
+    int32_t acceleration;                     // 34  std::int32_t  // src: GUESS (confidence: medium) (read as float and compared with the gesture power attack acceleration threshold)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD MotionGestureEvent* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_140cfa5b0
@@ -49,8 +49,8 @@ static_assert(offsetof(MotionGestureEvent, userEvent) == 0x18, "MotionGestureEve
 static_assert(offsetof(MotionGestureEvent, idCode) == 0x20, "MotionGestureEvent layout");
 static_assert(offsetof(MotionGestureEvent, pad24) == 0x24, "MotionGestureEvent layout");
 static_assert(offsetof(MotionGestureEvent, unk28) == 0x28, "MotionGestureEvent layout");
-static_assert(offsetof(MotionGestureEvent, unk2C) == 0x2C, "MotionGestureEvent layout");
-static_assert(offsetof(MotionGestureEvent, unk30) == 0x30, "MotionGestureEvent layout");
+static_assert(offsetof(MotionGestureEvent, hand) == 0x2C, "MotionGestureEvent layout");
+static_assert(offsetof(MotionGestureEvent, isPressed) == 0x30, "MotionGestureEvent layout");
 static_assert(offsetof(MotionGestureEvent, pad31) == 0x31, "MotionGestureEvent layout");
 static_assert(offsetof(MotionGestureEvent, pad32) == 0x32, "MotionGestureEvent layout");
-static_assert(offsetof(MotionGestureEvent, unk34) == 0x34, "MotionGestureEvent layout");
+static_assert(offsetof(MotionGestureEvent, acceleration) == 0x34, "MotionGestureEvent layout");

@@ -78,8 +78,8 @@ extern "C" BSQueuedResourceCollectionBase* BSQueuedResourceCollectionBase_ctor_c
 
 extern "C" char* sub_1401b3120(BSAutoQueuedResourceCollection* self /* src: GUESS (high) */) {
     // Already populated: return the slot address directly.
-    if (self->unk08)
-        return (char*)&self->unk08;
+    if (self->queuedHandles)
+        return (char*)&self->queuedHandles;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     Struct_1401b3120_obj* obj = (Struct_1401b3120_obj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x88, 0, false);  // src: GUESS (medium)
@@ -99,15 +99,15 @@ extern "C" char* sub_1401b3120(BSAutoQueuedResourceCollection* self /* src: GUES
         result = 0;
     }
     // Swap the new entry into self+8, taking a ref on it and releasing the old one.
-    char* prev = (char*)self->unk08;  // src: GUESS (medium)
+    char* prev = (char*)self->queuedHandles;  // src: GUESS (medium)
     if ((char*)result != prev) {
         if (result)
             _InterlockedIncrement((volatile long*)&result->unk08);
-        self->unk08 = result;
+        self->queuedHandles = result;
         if (prev) {
             if (_InterlockedExchangeAdd((volatile long*)&((Struct_1401b3120_prev*)prev)->unk08[0], -1) == 1)
                 ((PolymorphicObject*)prev)->DeletingDtor(1);
         }
     }
-    return (char*)&self->unk08;
+    return (char*)&self->queuedHandles;
 }

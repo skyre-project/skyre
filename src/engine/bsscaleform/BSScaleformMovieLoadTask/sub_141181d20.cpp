@@ -2,5 +2,5 @@
 #include "types/BSScaleformMovieLoadTask.h"
 
 extern "C" void* sub_141181d20(BSScaleformMovieLoadTask* self) {
-    return self->unk18;
+    return self->menu;
 }

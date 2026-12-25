@@ -230,10 +230,10 @@ ImageCreationThread* ImageCreationThread::DeletingDtor(unsigned int flags /* src
 // sub_14059f130: worker loop processing hazard-pointer queue items and pushing results
 unsigned int ImageCreationThread::Run() {
     SKD_FN(14059f130);
-    while (!this->unk60) {
+    while (!this->isStopRequested) {
         sub_140fc27d0((char*)this);
         Struct_14059f130_item* item = (Struct_14059f130_item*)PopItem((char*)this, (volatile unsigned long*)&this->unk9C[0]);  // src: GUESS (high) (popped work item)
-        while (item && !this->unk60) {
+        while (item && !this->isStopRequested) {
             {
                 SmartPtr tmp;
                 RefObj** res = (RefObj**)TextureCreator_ConvertAndUpload((unsigned long long*)&tmp.ptr, (char*)item);  // src: GUESS (medium) (ref lookup result)

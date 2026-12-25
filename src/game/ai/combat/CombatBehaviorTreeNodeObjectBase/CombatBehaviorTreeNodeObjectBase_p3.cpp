@@ -196,8 +196,8 @@ void** CombatBehaviorTreeNodeObjectBase::Construct_140872ae0(CombatBehaviorNode*
     self->unk160 = ctx;
     self->unk168 = 0x80000000;
     BSTArrayBase_ctor((void**)self + 0x32);  // src: GUESS (low)
-    int seqId = owner->unk70;  // src: GUESS (medium) sequence id taken from owner+0x70
-    owner->unk70 = seqId + 1;
+    int seqId = owner->nextThreadID;  // src: GUESS (medium) sequence id taken from owner+0x70
+    owner->nextThreadID = seqId + 1;
     self->unk154 = seqId;
     Struct_140872ae0* ctxObj = (Struct_140872ae0*)self->unk160;  // src: GUESS (low) object stored in ctx slot
     if (ctxObj != 0) {

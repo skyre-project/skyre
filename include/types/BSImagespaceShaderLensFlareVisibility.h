@@ -49,7 +49,7 @@ struct BSImagespaceShaderLensFlareVisibility : public BSImagespaceShader {
 
     // flat union member was: const BSImagespaceShaderLensFlareVisibility_vtbl* vtbl; // classhdr: vtable access
 
-    int64_t unk1A8;                           // 1A8  std::int64_t
+    int64_t depthTexture;                     // 1A8  std::int64_t  // src: GUESS (confidence: medium) (ctor sets it as effect texture 0, next to the DepthSampler name)
     int32_t unk1B0;                           // 1B0  std::int32_t
     int32_t unk1B4;                           // 1B4  std::int32_t
     unsigned char _pad_1B8[0x4];
@@ -103,7 +103,7 @@ static_assert(offsetof(BSImagespaceShaderLensFlareVisibility, uavNames) == 0x180
 static_assert(offsetof(BSImagespaceShaderLensFlareVisibility, computeShader) == 0x198, "BSImagespaceShaderLensFlareVisibility layout");
 static_assert(offsetof(BSImagespaceShaderLensFlareVisibility, skipsGeometrySetup) == 0x1A0, "BSImagespaceShaderLensFlareVisibility layout");
 static_assert(offsetof(BSImagespaceShaderLensFlareVisibility, isComputeShader) == 0x1A1, "BSImagespaceShaderLensFlareVisibility layout");
-static_assert(offsetof(BSImagespaceShaderLensFlareVisibility, unk1A8) == 0x1A8, "BSImagespaceShaderLensFlareVisibility layout");
+static_assert(offsetof(BSImagespaceShaderLensFlareVisibility, depthTexture) == 0x1A8, "BSImagespaceShaderLensFlareVisibility layout");
 static_assert(offsetof(BSImagespaceShaderLensFlareVisibility, unk1B0) == 0x1B0, "BSImagespaceShaderLensFlareVisibility layout");
 static_assert(offsetof(BSImagespaceShaderLensFlareVisibility, unk1B4) == 0x1B4, "BSImagespaceShaderLensFlareVisibility layout");
 static_assert(offsetof(BSImagespaceShaderLensFlareVisibility, unk1BC) == 0x1BC, "BSImagespaceShaderLensFlareVisibility layout");

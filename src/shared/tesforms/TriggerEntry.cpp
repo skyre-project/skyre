@@ -257,8 +257,8 @@ void TriggerEntry::Update(s64 /* time, unused */, char* isGone, char doesAllEven
     if (trigger.p->formFlags & (kDeleted | kDisabled) || !trigger.p->Get3D2()) return;
 
     hkpPhantom* const phantom = PhantomOf((const hkpCollidable*)this->unk18);
-    if (phantom && AddAllInside(this, phantom, trigger)) this->unk58 = BSPrecisionTimer_GetTimer();
-    Visitors* const visitors = (Visitors*)&this->unk28;
+    if (phantom && AddAllInside(this, phantom, trigger)) this->lastNewVisitorTime = BSPrecisionTimer_GetTimer();
+    Visitors* const visitors = (Visitors*)&this->visitors;
     visitors->FindThoseWhoLeft();
     while (Event* const event = (Event*)sub_1404072e0((Struct_1404066c0*)visitors)) {
         const unsigned int kind = event->kind;

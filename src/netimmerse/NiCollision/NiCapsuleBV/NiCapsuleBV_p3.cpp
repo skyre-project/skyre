@@ -31,8 +31,8 @@ bool NiCapsuleBV::CapsuleTriTestIntersect(float sweepT /* src: GUESS (medium) */
     SKD_FN(140f38db0);
     float tri[9];  // src: GUESS (medium) triangle: base point then edge vectors
     float x0 = triBase[0], y0 = triBase[1], z0 = triBase[2];  // src: GUESS (medium) triangle base point
-    float cx = ((Struct_140f38db0_self*)self)->unk0C, cy = *(float*)&self->unk10;  // src: GUESS (low) capsule axis point
-    float v31 = *(float*)&self->unk08;  // src: GUESS (low) capsule axis point component
+    float cx = ((Struct_140f38db0_self*)self)->unk0C, cy = *(float*)&self->originZ;  // src: GUESS (low) capsule axis point
+    float v31 = *(float*)&self->originXY;  // src: GUESS (low) capsule axis point component
     tri[0] = x0;
     tri[1] = y0;
     tri[2] = z0;

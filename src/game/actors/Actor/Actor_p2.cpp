@@ -2411,7 +2411,7 @@ L4af:
         bool bll = false;
         if (r0) rec30 = r0->GetPackageThatIsRunning();
         if (v7) {
-            bll = this->combatController->unk34 != 0;
+            bll = this->combatController->forcedStance != 0;
         } else {
             if (rec30 && ((((unsigned char)rec30->packData.packType - 8) & 0xf7) == 0)) {
                 // skip

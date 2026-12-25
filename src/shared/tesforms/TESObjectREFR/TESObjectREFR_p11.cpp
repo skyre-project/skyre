@@ -1651,8 +1651,8 @@ BoundItemEffect* TESObjectREFR::sub_1405c34b0(MagicItem* initArg1 /* src: GUESS 
     (*(void**)((char*)(effect) + 0x90)) = BoundItemEffect_vftable_BSTEventSink;
     BSTArrayHeapAllocator_ctor((char*)&effect->spells);  // src: GUESS (low)
     BSTArrayBase_ctor((char*)&effect->spells.size);  // src: GUESS (low) (unnamed member past spells array)
-    *(unsigned short*)&effect->unkB0 = 0x100;
-    *(unsigned char*)&effect->unkB2 = 0;
+    *(unsigned short*)&effect->hasBoundItem = 0x100;
+    *(unsigned char*)&effect->needsEventSinkRegistration = 0;
     return effect;  // src: GUESS (low)
 }
 

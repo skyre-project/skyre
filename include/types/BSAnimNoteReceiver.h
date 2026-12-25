@@ -29,13 +29,13 @@ struct BSAnimNoteReceiver : public IBSAnimNoteReceiver {
 
     // flat union member was: const BSAnimNoteReceiver_vtbl* vtbl;          // classhdr: vtable access
 
-    uint32_t unk08;                           // 08  std::uint32_t
+    uint32_t ownerHandle;                     // 08  std::uint32_t  // src: GUESS (confidence: medium) (reference handle that Update resolves when a note matches)
     unsigned char _pad_C[0x4];
     uint64_t animNoteReceiverTypes;           // 10  std::uint64_t  // src: GUESS (confidence: high) +0x10 (old: unk10)
-    void* unk18;                              // 18
+    void* receiverTypeEntries;                // 18  // src: GUESS (confidence: medium) (pointer array that Update searches for the note's type id)
     uint8_t unk20[2];                         // 20  std::uint8_t [0x2]  // src: SHAPE (embedded object: its address taken at 2 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)
-    uint16_t unk22;                           // 22  std::uint16_t
-    uint16_t unk24;                           // 24  std::uint16_t
+    uint16_t receiverTypeCount;               // 22  std::uint16_t  // src: GUESS (confidence: high) (loop bound over the pointer array; destructor pops until zero)
+    uint16_t receiverTypeUsedCount;           // 24  std::uint16_t  // src: GUESS (confidence: medium) (decremented when a non-null entry is popped from the array)
     unsigned char _pad_26[0x2];
 
     // ---- class methods (classhdr.py) ----
@@ -45,9 +45,9 @@ struct BSAnimNoteReceiver : public IBSAnimNoteReceiver {
 };
 
 static_assert(sizeof(BSAnimNoteReceiver) == 0x28, "BSAnimNoteReceiver layout");
-static_assert(offsetof(BSAnimNoteReceiver, unk08) == 0x08, "BSAnimNoteReceiver layout");
+static_assert(offsetof(BSAnimNoteReceiver, ownerHandle) == 0x08, "BSAnimNoteReceiver layout");
 static_assert(offsetof(BSAnimNoteReceiver, animNoteReceiverTypes) == 0x10, "BSAnimNoteReceiver layout");
-static_assert(offsetof(BSAnimNoteReceiver, unk18) == 0x18, "BSAnimNoteReceiver layout");
+static_assert(offsetof(BSAnimNoteReceiver, receiverTypeEntries) == 0x18, "BSAnimNoteReceiver layout");
 static_assert(offsetof(BSAnimNoteReceiver, unk20) == 0x20, "BSAnimNoteReceiver layout");
-static_assert(offsetof(BSAnimNoteReceiver, unk22) == 0x22, "BSAnimNoteReceiver layout");
-static_assert(offsetof(BSAnimNoteReceiver, unk24) == 0x24, "BSAnimNoteReceiver layout");
+static_assert(offsetof(BSAnimNoteReceiver, receiverTypeCount) == 0x22, "BSAnimNoteReceiver layout");
+static_assert(offsetof(BSAnimNoteReceiver, receiverTypeUsedCount) == 0x24, "BSAnimNoteReceiver layout");

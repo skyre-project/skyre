@@ -292,8 +292,8 @@ unsigned int FirstPersonState::Begin(unsigned char unused /* src: GUESS (low) */
     this->lastFrameSpringVelocity.x = NiPoint3_ZERO;
     this->lastFrameSpringVelocity.y = g_HighProcessData_ctor_float;
     this->lastFrameSpringVelocity.z = g_HighProcessData_ctor_float_2;
-    // Writes 1.0f (0x3f800000) as a 64-bit store, covering unk80 and the following dword.
-    *(long long*)&this->unk80 = 0x3f800000LL;
+    // Writes 1.0f (0x3f800000) as a 64-bit store, covering dampeningBlend and the following dword.
+    *(long long*)&this->dampeningBlend = 0x3f800000LL;
     return zBits;  // src: GUESS (low)
 }
 
@@ -366,8 +366,8 @@ void FirstPersonState::Update() {
         if ((*(unsigned char*)&this->cameraPitchOverride) || ((((Actor*)g_pPlayer)->actorState1.lifeState >> 0x1C) - 1) <= 0xD ||
             ((Actor*)*(char**)&g_pPlayer)->IsBlocking() || Actor_IsCasting(((char*)g_pPlayer), 0)) {
             float v12;
-            if (this->unk8A) {
-                this->unk8A = 0;
+            if (this->usingPitchOffsetTarget) {
+                this->usingPitchOffsetTarget = 0;
                 v12 = FirstPersonState_GetInitialPitchOffsetMult(this);
                 this->currPitchOffsetMult = v12;
                 this->prevPitchOffsetMult = v12;
@@ -378,10 +378,10 @@ void FirstPersonState::Update() {
             if (rescale) this->CalculatePitchOffsetMult(one);
         } else {
             float v11;
-            if (this->unk8A) {
+            if (this->usingPitchOffsetTarget) {
                 v11 = this->currPitchOffsetMult;
             } else {
-                this->unk8A = 1;
+                this->usingPitchOffsetTarget = 1;
                 v11 = FirstPersonState_GetInitialPitchOffsetMult(this);
                 this->currPitchOffsetMult = v11;
                 this->prevPitchOffsetMult = v11;
@@ -441,13 +441,13 @@ void FirstPersonState::Update() {
                       ((Struct_1408f47a0_this*)this)->unk44 * ((Struct_1408f47a0_this*)this)->unk44);
     float v34;
     if (v28 || v32 || v33 > g_FirstPersonState_Update_float_2 || *(unsigned char*)&this->cameraOverride || !v22) {
-        float x = this->unk80 - v23 * kFloat_1p5;
+        float x = this->dampeningBlend - v23 * kFloat_1p5;
         v34 = (x > 0.0f) ? x : 0.0f;
     } else {
-        float x = v23 * kFloat_1p5 + this->unk80;
+        float x = v23 * kFloat_1p5 + this->dampeningBlend;
         v34 = (x < one) ? x : one;
     }
-    this->unk80 = v34;
+    this->dampeningBlend = v34;
 
     float v35, v36, v37;
     if (v20) {
@@ -680,7 +680,7 @@ void FirstPersonState::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer /* name src:
     WriteField((char*)apSaveGameBuffer, &this->currPitchOffsetMult, 4);
     WriteField((char*)apSaveGameBuffer, &this->prevPitchOffsetMult, 4);
     WriteField((char*)apSaveGameBuffer, &this->cameraPitchOverride, 1);
-    WriteField((char*)apSaveGameBuffer, &this->unk8A, 1);
+    WriteField((char*)apSaveGameBuffer, &this->usingPitchOffsetTarget, 1);
 }
 
 // sub_1408f56a0  name: FirstPersonState::LoadGame  // src: COMMONLIB (vtable slot 0x7: void LoadGame(BGSLoadFormBuffer* a_buf) override)
@@ -693,7 +693,7 @@ void* FirstPersonState::LoadGame_1408f56a0(BGSLoadGameBuffer* apLoadGameBuffer /
         apLoadGameBuffer->LoadDataEndian(&this->currPitchOffsetMult, 4);
         apLoadGameBuffer->LoadDataEndian(&this->prevPitchOffsetMult, 4);
         apLoadGameBuffer->LoadDataEndian(&this->cameraPitchOverride, 1);
-        apLoadGameBuffer->LoadDataEndian(&this->unk8A, 1);
+        apLoadGameBuffer->LoadDataEndian(&this->usingPitchOffsetTarget, 1);
     }
     return version;  // src: GUESS (low)
 }

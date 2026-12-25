@@ -1674,7 +1674,7 @@ void TESForm::ForceChange(unsigned flags /* src: GUESS (low) */) {
 // sub_1401e5700: conditionally copies a1+0x10 (4 bytes) and a1+0x18 (2 bytes) into a2 via sub_140639f00 when a2->0x1b bit 0 is set.
 void TESForm::SaveGame(BGSSaveFormBuffer* buf /* src: GUESS (medium) */) {
     SKD_FN(1401e5700);
-    if ((buf->unk1B & 1) != 0) {
+    if ((buf->changeFlags & 1) != 0) {
         buf->SaveDataEndian(&this->formFlags, 4);
         buf->SaveDataEndian(&this->inGameFormFlags, 2);
     }

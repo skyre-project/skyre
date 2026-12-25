@@ -22,10 +22,10 @@ typedef int (*Fn)(void* self, void* a2);
 int BSResource___A0xac99f91c__LocationTree::FindInChildren(void* arg /* src: GUESS (low) */) {
     SKD_FN(140ed18a0);
     int result = 0;  // src: GUESS (medium)
-    BSResourceLocationTreeNode* firstChild = (BSResourceLocationTreeNode*)this->unk10;  // src: GUESS (medium)
+    BSResourceLocationTreeNode* firstChild = (BSResourceLocationTreeNode*)this->primaryLocation;  // src: GUESS (medium)
     if (!firstChild || (result = (*(Fn*)((Struct_140ed18a0_firstChild*)firstChild->firstChild)->unk40)(firstChild, arg), result)) {
-        LocationTreeChildNode* secondChild = (LocationTreeChildNode*)this->unk18;  // src: GUESS (medium)
-        if (secondChild) return (*(Fn*)((Struct_140ed18a0_firstChild*)secondChild->unk00)->unk40)(secondChild, arg);
+        LocationTreeChildNode* secondChild = (LocationTreeChildNode*)this->fallbackLocation;  // src: GUESS (medium)
+        if (secondChild) return (*(Fn*)((Struct_140ed18a0_firstChild*)secondChild->vtbl)->unk40)(secondChild, arg);
     }
     return result;
 }

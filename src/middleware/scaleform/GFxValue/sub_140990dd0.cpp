@@ -20,6 +20,6 @@ extern "C" unsigned int sub_140990dd0() {
     Opaque_140990dd0_p* p = (Opaque_140990dd0_p*)(pSaveLoadManager);
     UISaveLoadManager* b = (UISaveLoadManager*)UISaveLoadManager_pInstance;
     unsigned int r = ((Struct_140990dd0_p*)(BGSSaveLoadManager_GetSaveFileList((char*)p)))->unk10;
-    *(unsigned int*)&b->unk50 = r;
+    *(unsigned int*)&b->nextSaveIndex = r;
     return r;
 }

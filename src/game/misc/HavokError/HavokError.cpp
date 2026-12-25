@@ -147,14 +147,14 @@ extern "C" int hkMapBase_unsigned_long_long_unsigned_long_long_remove_ByKey(long
 // sub_1403fdfb0  name: HavokError::HavokError  // src: LE_MAP (??0HavokError@@QAE@XZ, LE matcher string_inl candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1, Diaphora SE-FO4 run 2)
 HavokError* HavokError::Construct_1403fdfb0() {
     SKD_FN(1403fdfb0);
-    this->unk08 = 0;
-    *(int*)&this->unk08 = 0x1FFFF;
+    this->memSizeAndRefCount = 0;
+    *(int*)&this->memSizeAndRefCount = 0x1FFFF;
     (*(void**)(this)) = HavokError_vftable;
-    this->unk10 = nullptr;
-    this->unk18 = 0;
-    this->unk1C = 0x80000000;
+    this->disabledReports = nullptr;
+    this->disabledReportCount = 0;
+    this->disabledReportCapacity = 0x80000000;
     // suppressed-id set lives inline at offset 0x20 (no header layout yet)
-    Struct_1403fdfb0_suppressSet* suppressSet = (Struct_1403fdfb0_suppressSet*)&this->unk20;  // src: GUESS (medium)
+    Struct_1403fdfb0_suppressSet* suppressSet = (Struct_1403fdfb0_suppressSet*)&this->disabledIds;  // src: GUESS (medium)
     suppressSet->unk00 = 0;
     suppressSet->unk08 = 0;
     suppressSet->unk0C = -1;
@@ -184,7 +184,7 @@ HavokError* HavokError::Construct_1403fdfb0() {
     this->HavokError::disableReport("hkVisualDebugger.cpp", 0xF6);
     this->HavokError::disableReport("hkVisualDebugger.cpp", 0x115);
     this->HavokError::disableReport("hkaSkeletonMapperUtils.cpp", 0x231);
-    this->unk30 = 0;
+    this->tes4RootPath = 0;
     return this;
 }
 
@@ -198,7 +198,7 @@ HavokError* HavokError::DeletingDtor(char flags /* src: GUESS (medium) (free fla
         if (flags & 4) {
             ((DeallocFn)crt_global_delete)((__int64)self, 0x138);
         } else {
-            uint16_t sz = *(uint16_t*)&self->unk08;  // src: GUESS (medium) (stored size; 0xFFFF means default)
+            uint16_t sz = *(uint16_t*)&self->memSizeAndRefCount;  // src: GUESS (medium) (stored size; 0xFFFF means default)
             uint32_t realSz = (sz == 0xFFFF) ? 0x138 : sz;  // src: GUESS (medium) (size to free)
             hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (medium) (thread-local context)
             hkMemoryAllocator* mem = tls->heap;  // src: GUESS (medium) (allocator object)
@@ -223,18 +223,18 @@ long long HavokError::assertMessage(const char* apWhat /* name src: FO4_PDB */, 
         strcat_s(fullPath, 0x400, apDescription);
     }
     const char* path = Str;  // src: GUESS (medium) defaults to the input path
-    if (this->unk30) {
+    if (this->tes4RootPath) {
         // remap the input through the TES4 root if it is a TES4 path
         char* remap = (char*)crt_strstr_a97e6(Str, "TES4");  // src: GUESS (medium)
         if (!remap)
             remap = (char*)crt_strstr_a97e6(Str, "tes4");
         if (remap) {
-            strcpy_s(resolvedPath, 0x104, (const char*)&this->unk30);
+            strcpy_s(resolvedPath, 0x104, (const char*)&this->tes4RootPath);
             strcat_s(resolvedPath, 0x104, remap);
             path = resolvedPath;
         } else if (Str[0] == 0x2E && Str[1] == 0x2E) {
             // ".." paths are rebased onto the bundled Havok include directory
-            strcpy_s(resolvedPath, 0x104, (const char*)&this->unk30);
+            strcpy_s(resolvedPath, 0x104, (const char*)&this->tes4RootPath);
             strcat_s(resolvedPath, 0x104, "TES4\\Havok\\SDK\\Include\\");
             strcat_s(resolvedPath, 0x104, Str + 3);
             path = resolvedPath;
@@ -256,21 +256,21 @@ long long HavokError::disableReport(const char* path /* src: GUESS (high) */, in
     __m128i record;  // src: GUESS (medium) (16-byte record: name pointer + int value)
     *(long long*)&record = (long long)recordName;
     ((int*)&record)[2] = value;
-    int count = this->unk18;  // src: GUESS (medium) (current element count)
+    int count = this->disabledReportCount;  // src: GUESS (medium) (current element count)
     int next = count;  // src: GUESS (medium) (index for the appended element)
-    if (count == (int)(this->unk1C & 0x3FFFFFFF)) {
+    if (count == (int)(this->disabledReportCapacity & 0x3FFFFFFF)) {
         // grow the element array when it is full
-        hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&this->unk10, 0x10);
-        count = this->unk18;
+        hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&this->disabledReports, 0x10);
+        count = this->disabledReportCount;
         next = count;
     }
-    __m128i* slot = (__m128i*)((Struct_1403fecb0_unk10_el*)this->unk10)[count].unk00;  // src: GUESS (medium) (element slot in the array)
+    __m128i* slot = (__m128i*)((Struct_1403fecb0_unk10_el*)this->disabledReports)[count].unk00;  // src: GUESS (medium) (element slot in the array)
     if (slot) {
         *slot = record;
-        next = this->unk18;
+        next = this->disabledReportCount;
     }
     unsigned int newCount = next + 1;  // src: GUESS (high) (stored back as the new count)
-    this->unk18 = newCount;
+    this->disabledReportCount = newCount;
     return newCount;
 }
 
@@ -287,26 +287,26 @@ int HavokError::enableReport(const char* path /* src: GUESS (high) */, int key /
 
     _splitpath_s(path, nullptr, 0, nullptr, 0, pfile, 0x80, pext, 0x20);
     ret = strcat_s(pfile, 0x80, pext);
-    if (this->unk18 > 0) {
+    if (this->disabledReportCount > 0) {
         long long off = 0;  // src: GUESS (medium) byte offset into entry array
         for (;;) {
-            char* base = (char*)this->unk10;  // src: GUESS (medium) entry array base
+            char* base = (char*)this->disabledReports;  // src: GUESS (medium) entry array base
             Elem v = *(Elem*)(base + off);  // src: GUESS (medium) current entry
             p = (Opaque_1403fedb0_p*)v.p;
             ret = hkString_strCasecmp((long long)pfile, (unsigned char*)p);
             if (ret == 0 && key == (int)v.d)
                 break;
-            if (++idx >= this->unk18)
+            if (++idx >= this->disabledReportCount)
                 return ret;
             off += 0x10;
         }
         hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue((hkMemoryRouter_s_memoryRouter));  // src: GUESS (medium) per-thread data
         hkMemoryAllocator_SizedHeaderFree(tls->heap, p);
-        int n = this->unk18;  // src: GUESS (medium) entry count before removal
+        int n = this->disabledReportCount;  // src: GUESS (medium) entry count before removal
         ret = n - 1;
-        this->unk18 = n - 1;
+        this->disabledReportCount = n - 1;
         if (n - 1 != idx) {
-            char* b = (char*)this->unk10;  // src: GUESS (medium) entry array base
+            char* b = (char*)this->disabledReports;  // src: GUESS (medium) entry array base
             d = (unsigned long long*)(b + (long long)idx * 16);
             unsigned long long* s = (unsigned long long*)(b + (long long)n * 16 - 16);  // src: GUESS (medium) last entry
             int k = 2;  // src: GUESS (medium) two qwords per entry
@@ -344,7 +344,7 @@ char* HavokError::hkGetFileBaseName(char* apPath /* name src: FO4_PDB */) {
 // sub_1403fefa0  name: HavokError::isEnabled  // src: FNV_XBOX_PDB (vtable slot 0x5 of HavokError, by order between named slots)
 bool* HavokError::isEnabled(bool* out /* src: GUESS (high) */, int n /* src: GUESS (medium) */) {
     SKD_FN(1403fefa0);
-    *out = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(&this->unk20, n, 0u) == 0;
+    *out = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(&this->disabledIds, n, 0u) == 0;
     return out;
 }
 
@@ -360,21 +360,21 @@ int HavokError::message(int aMessage /* name src: FO4_PDB */, unsigned int aiId 
     char baseName[184];  // src: GUESS (medium) written by _splitpath_s as the fname part, then extended
     char enabledFlag;  // src: GUESS (low) out-param for isEnabled
     if (aiId == 0xFFFFFFFFu) {
-        if (this->unk18) {
+        if (this->disabledReportCount) {
             _splitpath_s(apFile, nullptr, 0, nullptr, 0, baseName, 0x80, extension, 0x20);
             strcat_s(baseName, 0x80, extension);
             int i = 0;  // src: GUESS (high) loop index over table entries
-            if (this->unk18 > 0) {
+            if (this->disabledReportCount > 0) {
                 long long offset = 0;  // src: GUESS (high) byte offset into the 16-byte entries
                 for (;;) {
-                    Ent ent = *(Ent*)((char*)this->unk10 + offset);  // src: GUESS (low)
+                    Ent ent = *(Ent*)((char*)this->disabledReports + offset);  // src: GUESS (low)
                     if (!hkString_strCasecmp((long long)baseName, (unsigned char*)ent.lo) && lineNo == ent.hi) {
                         result = 0;
                         break;
                     }
                     ++i;
                     offset += 0x10;
-                    if (i >= this->unk18) break;
+                    if (i >= this->disabledReportCount) break;
                 }
             }
         }
@@ -409,7 +409,7 @@ long long HavokError::programFlowMessage(const char* apWhat /* name src: FO4_PDB
 unsigned long long HavokError::setEnabled(int key /* src: GUESS (medium) */, char erase /* src: GUESS (medium) */) {
     SKD_FN(1403ff2b0);
     // +0x20 is not covered by the HavokError header, so keep the raw byte pointer
-    Struct_140af1980* tbl = (Struct_140af1980*)&this->unk20;  // src: GUESS (medium)
+    Struct_140af1980* tbl = (Struct_140af1980*)&this->disabledIds;  // src: GUESS (medium)
     hkbGenerator* k = (hkbGenerator*)key;  // src: GUESS (medium)
     if (erase)
         return hkMapBase_unsigned_long_long_unsigned_long_long_remove_ByKey((long long*)tbl, (unsigned long long)k);

@@ -55,14 +55,14 @@ unsigned MovementMessageSetStaticPath::GetClassType() {
 uint64_t MovementMessageSetStaticPath::Write_14121b0d0(PathingStreamSaveGame* a2) {
     SKD_FN(14121b0d0);
     return ((uint64_t (*)(void*, unsigned int))(*(PathingStreamSaveGame_vtbl**)a2)->DoWrite_A)(
-        a2, (unsigned char)(const char)this->unk10[0]);
+        a2, (unsigned char)(const char)this->isStaticPath[0]);
 }
 
 // sub_14121b0f0  name: MovementMessageSetStaticPath::Read  // src: LE_MAP (by vtable slot, confidence: high: slot 0x3 of MovementMessage; the LE vtable of the class has the same number of slots and this function there; 4 of 4 other sourced functions in this slot have the name)
 // sub_14121b0f0: forwards (char*)self + 0x10 to target's vfunc +0x50
 void* MovementMessageSetStaticPath::Read_14121b0f0(PathingStreamLoadGame* target) {
     SKD_FN(14121b0f0);
-    return ((void* (*)(void*, void*))(*(PathingStreamLoadGame_vtbl**)target)->DoRead_A)(target, &this->unk10);
+    return ((void* (*)(void*, void*))(*(PathingStreamLoadGame_vtbl**)target)->DoRead_A)(target, &this->isStaticPath);
 }
 
 // sub_14121b010  name: MovementMessageSetStaticPath::MovementMessageSetStaticPath  // src: FO4_PDB (MovementMessageSetStaticPath::MovementMessageSetStaticPath; confidence: high; stands at the same place in 1 paired function; size 1.0)

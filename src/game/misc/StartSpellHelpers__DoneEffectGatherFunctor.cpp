@@ -38,12 +38,12 @@ int32_t StartSpellHelpers__DoneEffectGatherFunctor::Accept(ActiveEffect* obj__p)
     try {
         // flag 0x40000 at +0x7C marks an entry that should be gathered
         if (obj && (obj->flags & 0x40000)) {
-            char* array = (char*)&this->unk08;  // src: GUESS (medium) BSTArray header at +8
+            char* array = (char*)&this->gatheredEffects;  // src: GUESS (medium) BSTArray header at +8
             AllocFunctor alloc;  // src: GUESS (medium) allocator functor over the array
             alloc.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
             alloc.ref = array;
-            unsigned index = BSTArrayBase_AddUninitialized(&this->unk08.size, &alloc,
-                                                           this->unk08.capacity, 8);  // src: GUESS (medium) index of new slot
+            unsigned index = BSTArrayBase_AddUninitialized(&this->gatheredEffects.size, &alloc,
+                                                           this->gatheredEffects.capacity, 8);  // src: GUESS (medium) index of new slot
             if (index != 0xFFFFFFFFu)
                 (*(void***)array)[index] = obj;
         }
@@ -60,10 +60,10 @@ StartSpellHelpers__DoneEffectGatherFunctor* StartSpellHelpers__DoneEffectGatherF
     try {
         Struct_1405d4750_self* self = (Struct_1405d4750_self*)this;  // src: GUESS (high) -- byte view of this for the raw slot addresses
         char* slot;  // src: GUESS (medium) -- points at the 0x18 field, passed to sub_140ce0ca0
-        if (*(void**)&this->unk08) {
-            BSTArrayHeapAllocator_Deallocate(&this->unk08);
+        if (*(void**)&this->gatheredEffects) {
+            BSTArrayHeapAllocator_Deallocate(&this->gatheredEffects);
             slot = (char*)&self->unk18;
-            this->unk08.size = 0;
+            this->gatheredEffects.size = 0;
         } else {
             slot = (char*)&self->unk18;
         }

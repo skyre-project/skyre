@@ -86,7 +86,7 @@ PathingRequestClosePoint* PathingRequestClosePoint::Construct_1404f2240() {
   *(unsigned short*)&this->unk138 = 0;
   this->unk13A = 0;
   // flag bits in regions not typed by the header
-  this->unk12A |= 2;
+  this->minDistLocFlags |= 2;
   this->goal.location.flags |= 2;
   return this;
 }

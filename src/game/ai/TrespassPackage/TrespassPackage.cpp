@@ -84,7 +84,7 @@ TrespassPackage* TrespassPackage::Construct_1407c2e60(TESObjectREFR* owner /* sr
         PackageTarget_SetTargValue((char*)this->packTarg, 0x190);
         this->crimeNumber = 0xFFFFFFFFu;
         this->iwarninglevel = value;
-        this->unkF8 = 0;
+        this->initiationCount = 0;
     }
     return this;
 }
@@ -114,7 +114,7 @@ void TrespassPackage::SaveGame(BGSSaveFormBuffer* buf__p /* src: GUESS (high) */
     ((void (*)(char*, const void*, unsigned, unsigned, unsigned))BGSSaveGameBuffer_SaveDataEndian)((char*)buf, ((Struct_1407c2ff0_this*)this)->unkE4, 4u, 4u, 0u);
     ((void (*)(char*, const void*, unsigned, unsigned, unsigned))BGSSaveGameBuffer_SaveDataEndian)((char*)buf, &this->crimeNumber, 4u, 4u, 0u);
     ((void (*)(char*, const void*, unsigned, unsigned, unsigned))BGSSaveGameBuffer_SaveDataEndian)((char*)buf, &this->iwarninglevel, 4u, 4u, 0u);
-    ((void (*)(char*, const void*, unsigned, unsigned, unsigned))BGSSaveGameBuffer_SaveDataEndian)((char*)buf, &this->unkF8, 4u, 4u, 0u);
+    ((void (*)(char*, const void*, unsigned, unsigned, unsigned))BGSSaveGameBuffer_SaveDataEndian)((char*)buf, &this->initiationCount, 4u, 4u, 0u);
     ((void (*)(char*, unsigned long long, unsigned))BGSSaveGameBuffer_SaveFormID_39b00)((char*)buf, (unsigned long long)this->owner, 0u);
 }
 
@@ -128,7 +128,7 @@ void TrespassPackage::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer /* name src: 
     stream->LoadDataEndian(((Struct_1407c2ff0_this*)this)->unkE4, 4);  // unkE0 is 8 bytes; E4 is its upper half
     stream->LoadDataEndian(&this->crimeNumber, 4);
     stream->LoadDataEndian(&this->iwarninglevel, 4);
-    stream->LoadDataEndian(&this->unkF8, 4);
+    stream->LoadDataEndian(&this->initiationCount, 4);
     int key = 0;  // src: GUESS (medium) -- read from stream, used as form lookup key
     stream->ReadTag3(&key);
     TESForm* storedForm = TESForm_GetFormByNumericID(key);  // src: GUESS (medium) -- form saved at +0xE8

@@ -13,9 +13,9 @@ static_assert(sizeof(Struct_1406651e0_apFile) == 0x8, "Struct_1406651e0_apFile l
 
 // Clears *slot if it still points at self+8, after winning a CAS on the flag at self+0x20.
 extern "C" char sub_1406651e0(_A0x3b6c7024__MemoryManagerFileFactory* self, Struct_1406651e0_apFile* apFile /* name src: FO4_PDB */) {
-    if (apFile->unk00 != (char*)&self->unk08) return 0;
+    if (apFile->unk00 != (char*)&self->singletonFile) return 0;
     // Claim the flag (1 -> 0); bail out if another thread already took it.
-    if (_InterlockedCompareExchange((volatile long*)&self->unk20, 0, 1) != 1) return 0;
+    if (_InterlockedCompareExchange((volatile long*)&self->isFileInUse, 0, 1) != 1) return 0;
     _mm_mfence();
     void* held = apFile->unk00;  // src: GUESS (medium)
     // Vtable slot 0 invoked with a null second argument, likely a release/destroy call.

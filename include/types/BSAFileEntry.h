@@ -11,12 +11,12 @@
 
 
 struct BSAFileEntry {
-    uint64_t unk00;                           // 00  std::uint64_t
+    uint64_t nameHash;                        // 00  std::uint64_t  // src: GUESS (confidence: high) (folder search binary-searches it against the wanted file name hash)
     uint32_t unk08;                           // 08  std::uint32_t
-    uint32_t unk0C;                           // 0C  std::uint32_t
+    uint32_t sizeAndFlag;                     // 0C  std::uint32_t  // src: GUESS (confidence: high) (low 31 bits give the data size for the opened file, top bit is checked apart)
 };
 
 static_assert(sizeof(BSAFileEntry) == 0x10, "BSAFileEntry layout");
-static_assert(offsetof(BSAFileEntry, unk00) == 0x00, "BSAFileEntry layout");
+static_assert(offsetof(BSAFileEntry, nameHash) == 0x00, "BSAFileEntry layout");
 static_assert(offsetof(BSAFileEntry, unk08) == 0x08, "BSAFileEntry layout");
-static_assert(offsetof(BSAFileEntry, unk0C) == 0x0C, "BSAFileEntry layout");
+static_assert(offsetof(BSAFileEntry, sizeAndFlag) == 0x0C, "BSAFileEntry layout");

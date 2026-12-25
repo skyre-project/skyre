@@ -53,7 +53,7 @@ void BGSPackageDataTargetSelector::InternalLoad(TESFile* apFile /* name src: FO4
         apFile->NextChunk();
         src = (Struct_1404a5840*)TESPackage_CopyPackageTarget(scratch, &buf);
     }
-    Struct_14044e470* dst = (Struct_14044e470*)this->unk10;  // src: GUESS (medium) (unk10 is the destination pointer)
+    Struct_14044e470* dst = (Struct_14044e470*)this->target;  // src: GUESS (medium) (target is the destination pointer)
     __m128i chunk = _mm_loadu_si128((__m128i*)src);  // src: GUESS (low)
     _mm_storeu_si128((__m128i*)dst, chunk);
     dst->unk10 = *(double*)&src->unk10;

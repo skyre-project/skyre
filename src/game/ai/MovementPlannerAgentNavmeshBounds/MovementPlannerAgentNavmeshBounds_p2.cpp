@@ -207,15 +207,15 @@ bool MovementPlannerAgentNavmeshBounds::CheckVelocity(float* a2, float* a3, void
     (void)a4;
     bool res = true;
     float maxDist = a6;
-    if (a6 > 0.0f && this->unk300 != 0) {
+    if (a6 > 0.0f && this->boundPolygonCount != 0) {
         uint32_t idx = 0;
         do {
             if (!res)
                 break;
 
-            Poly* base = (Poly*)&this->unk60;
+            Poly* base = (Poly*)&this->boundPolygons;
             if (this->unk58 >= 0)
-                base = (Poly*)this->unk60;
+                base = (Poly*)this->boundPolygons;
             size_t offset = (size_t)idx * 0xA8;
             EmptyFunction_48540();
 
@@ -226,9 +226,9 @@ bool MovementPlannerAgentNavmeshBounds::CheckVelocity(float* a2, float* a3, void
             endPt[1] = ey;
             endPt[2] = ez;
 
-            Poly* base2 = (Poly*)&this->unk60;
+            Poly* base2 = (Poly*)&this->boundPolygons;
             if (this->unk58 >= 0)
-                base2 = (Poly*)this->unk60;
+                base2 = (Poly*)this->boundPolygons;
 
             CrossResult cr;
             VelocityObstacle_Polygon_CheckRay_47310((Poly*)((char*)base2 + offset), a2, endPt, 1, &cr);
@@ -236,15 +236,15 @@ bool MovementPlannerAgentNavmeshBounds::CheckVelocity(float* a2, float* a3, void
             res = cr.dist > maxDist;
             if (!res) {
                 int32_t cap = this->unk58;
-                char* p1 = (char*)&this->unk60;
+                char* p1 = (char*)&this->boundPolygons;
                 if (cap >= 0)
-                    p1 = (char*)this->unk60;
+                    p1 = (char*)this->boundPolygons;
                 char* v1 = *(int32_t*)&((Struct_14122df60_p1*)((char*)p1 + offset))->unk18 >= 0 ? ((Struct_14122df60_p1*)((char*)p1 + offset))->unk20 : (p1 + offset + 0x20);
                 float* vtx0 = (float*)&((Struct_14122df60_a1_el*)v1)[(size_t)cr.edgeIdx];
 
-                char* p2 = (char*)&this->unk60;
+                char* p2 = (char*)&this->boundPolygons;
                 if (cap >= 0)
-                    p2 = (char*)this->unk60;
+                    p2 = (char*)this->boundPolygons;
                 char* v2 = *(int32_t*)&((Struct_14122df60_p2*)((char*)p2 + offset))->unk18 >= 0 ? ((Struct_14122df60_p2*)((char*)p2 + offset))->unk20 : (p2 + offset + 0x20);
                 float* vtx1 = (float*)&((Struct_14122df60_a2_el*)v2)[(size_t)(cr.edgeIdx + 1)];
 
@@ -292,9 +292,9 @@ bool MovementPlannerAgentNavmeshBounds::CheckVelocity(float* a2, float* a3, void
                         signedA5 = -a5;
                     }
 
-                    char* polyBase = (char*)&this->unk60;
+                    char* polyBase = (char*)&this->boundPolygons;
                     if (this->unk58 >= 0)
-                        polyBase = (char*)this->unk60;
+                        polyBase = (char*)this->boundPolygons;
 
                     MovementAgentPathFollowerStandard* ctx = (MovementAgentPathFollowerStandard*)(this->path);
                     res = (ctx != nullptr);
@@ -320,7 +320,7 @@ bool MovementPlannerAgentNavmeshBounds::CheckVelocity(float* a2, float* a3, void
                 }
             }
             ++idx;
-        } while (idx < this->unk300);
+        } while (idx < this->boundPolygonCount);
     }
     return res;
 }

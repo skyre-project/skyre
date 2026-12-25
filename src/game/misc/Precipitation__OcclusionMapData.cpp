@@ -93,7 +93,7 @@ void** Precipitation__OcclusionMapData::OcclusionMapData() {
     if (mem) {
         mem->Construct(0);
         *(void**)cullingProcess = BSGeometryListCullingProcess_vftable;
-        cullingProcess->unk301F8 = 0;
+        cullingProcess->appendLightState = 0;
         cullingProcess->Reset();
         BSCullingProcess_ReserveObjectArray(cullingProcess);
     } else {

@@ -361,7 +361,7 @@ NiPSysEmitterCtlr* NiPSysEmitterCtlr::CreateClone(void* cloning /* src: GUESS (m
         *(unsigned int*)&clone->lastScaledTime = 0xff7fffff;
         *(unsigned int*)&clone->fracParticle = 0;
         clone->lastActive = 0;
-        Struct_140f9a270_ptrs* ptrs /* src: GUESS (low) */ = (Struct_140f9a270_ptrs*)&clone->unk80;
+        Struct_140f9a270_ptrs* ptrs /* src: GUESS (low) */ = (Struct_140f9a270_ptrs*)&clone->emitTimes;
         ptrs->unk00 = 0;
         ptrs->unk08 = 0;
     } else {
@@ -457,8 +457,8 @@ NiPSysEmitterCtlr* NiPSysEmitterCtlr::Construct_140f9aa50(const char* str /* src
     *(uint32_t*)&this->lastScaledTime = 0xFF7FFFFFu;  // -FLT_MAX sentinel
     *(uint32_t*)&this->fracParticle = 0;
     this->lastActive = 0;
-    this->unk80 = 0;
-    *(void**)&this->unk88 = 0;
+    this->emitTimes = 0;
+    *(void**)&this->emitTimeCapacity = 0;
     return this;
 }
 
@@ -864,7 +864,7 @@ NiPSysEmitterCtlr* NiPSysEmitterCtlr::Construct_140f9ba70() {
     *(uint32_t*)&this->lastScaledTime = 0xFF7FFFFF;
     *(uint32_t*)&this->fracParticle = 0;
     this->lastActive = 0;
-    new (&this->unk80) Inner();
+    new (&this->emitTimes) Inner();
     return this;
 }
 
@@ -975,7 +975,7 @@ char NiPSysEmitterCtlr::TargetIsRequiredType() {
 // Releases the object at +0x60 (refcounted) after sub_140eaca30(+0x80) and before sub_140fa0ab0; optional sub_1415a743c(self,0x90) when a2&1.
 NiPSysEmitterCtlr* NiPSysEmitterCtlr::DeletingDtor(char freeMemory /* src: GUESS (medium) */) {
     SKD_FN(140f9c0a0);
-    crt_NiFree((char*)this->unk80);
+    crt_NiFree((char*)this->emitTimes);
     NiInterpolator* interp = this->emitterActiveInterpolator;  // src: GUESS (medium)
     // Drop the interpolator's reference; destroy it when this was the last one.
     if (interp && _InterlockedExchangeAdd((volatile long*)&interp->_refCount, -1) == 1)
@@ -1005,8 +1005,8 @@ NiPSysEmitterCtlr* NiPSysEmitterCtlr::CreateObject() {
             *(uint32_t*)&ctlr->lastScaledTime = 0xff7fffff;  // float bits of -FLT_MAX
             *(uint32_t*)&ctlr->fracParticle = 0;
             ctlr->lastActive = 0;
-            ctlr->unk80 = 0;
-            *(void**)&ctlr->unk88 = 0;
+            ctlr->emitTimes = 0;
+            *(void**)&ctlr->emitTimeCapacity = 0;
         }
         return ctlr;  // src: GUESS (low)
     } catch (...) {
@@ -1074,8 +1074,8 @@ NiPSysEmitterCtlr* NiPSysEmitterCtlr::Create() {
             *(uint32_t*)&emitter->lastScaledTime = 0xff7fffff;
             *(uint32_t*)&emitter->fracParticle = 0;
             emitter->lastActive = 0;
-            emitter->unk80 = 0;
-            *(void**)&emitter->unk88 = 0;
+            emitter->emitTimes = 0;
+            *(void**)&emitter->emitTimeCapacity = 0;
         }
         return emitter;  // src: GUESS (low)
     } catch (...) {

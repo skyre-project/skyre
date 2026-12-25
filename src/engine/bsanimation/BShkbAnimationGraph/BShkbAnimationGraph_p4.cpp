@@ -53,6 +53,6 @@ char BShkbAnimationGraph::SetLazyVariableValue(unsigned long long* key /* src: G
             return 0;
     }
     long long slot = ((int*)graphState->data)[entry->unk08];  // src: GUESS (low)
-    _mm_storeu_ps((float*)((Struct_140bd6860_unk20_el*)graphState->unk20)[slot].unk00, _mm_loadu_ps((float*)value));
+    _mm_storeu_ps((float*)((Struct_140bd6860_unk20_el*)graphState->quadValues)[slot].unk00, _mm_loadu_ps((float*)value));
     return 1;
 }

@@ -33,9 +33,9 @@ struct BGShkPhonemeController : public BShkFloatController {
     // flat union member was: const BGShkPhonemeController_vtbl* vtbl;      // classhdr: vtable access
 
     clib::BSFixedString targetName;           // 18  BSFixedString  // src: FO4_PDB +0x18 (old: unk18)
-    int8_t unk20;                             // 20  std::int8_t
-    int8_t unk21;                             // 21  std::int8_t
-    uint8_t unk22;                            // 22  std::uint8_t
+    int8_t morphIndex;                        // 20  std::int8_t  // src: GUESS (confidence: high) (Index found from the phoneme name in Init, used by Sync to set that morph weight)
+    int8_t findTargetAttemptsLeft;            // 21  std::int8_t  // src: GUESS (confidence: medium) (Starts at 6, lowered on each failed FindTarget, set to -1 once the node is found)
+    uint8_t morphCategory;                    // 22  std::uint8_t  // src: GUESS (confidence: high) (Which of three name lookups matched; Sync picks that weight array with it)
     unsigned char _pad_23[0x5];
 
     // ---- class methods (classhdr.py) ----
@@ -49,6 +49,6 @@ static_assert(sizeof(BGShkPhonemeController) == 0x28, "BGShkPhonemeController la
 static_assert(offsetof(BGShkPhonemeController, source) == 0x08, "BGShkPhonemeController layout");
 static_assert(offsetof(BGShkPhonemeController, target) == 0x10, "BGShkPhonemeController layout");
 static_assert(offsetof(BGShkPhonemeController, targetName) == 0x18, "BGShkPhonemeController layout");
-static_assert(offsetof(BGShkPhonemeController, unk20) == 0x20, "BGShkPhonemeController layout");
-static_assert(offsetof(BGShkPhonemeController, unk21) == 0x21, "BGShkPhonemeController layout");
-static_assert(offsetof(BGShkPhonemeController, unk22) == 0x22, "BGShkPhonemeController layout");
+static_assert(offsetof(BGShkPhonemeController, morphIndex) == 0x20, "BGShkPhonemeController layout");
+static_assert(offsetof(BGShkPhonemeController, findTargetAttemptsLeft) == 0x21, "BGShkPhonemeController layout");
+static_assert(offsetof(BGShkPhonemeController, morphCategory) == 0x22, "BGShkPhonemeController layout");

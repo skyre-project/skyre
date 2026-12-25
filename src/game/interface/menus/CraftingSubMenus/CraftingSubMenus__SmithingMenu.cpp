@@ -557,9 +557,9 @@ CraftingSubMenus__SmithingMenu* CraftingSubMenus__SmithingMenu::SmithingMenu(lon
     BSTArrayBase_ctor((char*)&subObj->unk10);
 
     *(uint64_t*)((Struct_14091b680_self_2*)self)->unk124 = 0;
-    this->unk118.good = 0;
-    this->unk118.sentinel = g_CraftingSubMenus_SmithingMenu_ctor_data;
-    this->unk118.entries = nullptr;
+    this->recipesByItemFormID.good = 0;
+    this->recipesByItemFormID.sentinel = g_CraftingSubMenus_SmithingMenu_ctor_data;
+    this->recipesByItemFormID.entries = nullptr;
 
     *(void**)&this->furnitureRef = *a4;
     Opaque_14091b680_retained* retained = (Opaque_14091b680_retained*)*a4;  // src: GUESS (medium) object whose +0x28 is a refcount
@@ -608,7 +608,7 @@ void* CraftingSubMenus__SmithingMenu::Destruct_14091c630() {
             static_cast<BSHandleRefObject&>(*holder).DeleteThis();
         }
     }
-    sub_14091be00((char*)SCATTER_BODY(&this->unk118));
+    sub_14091be00((char*)SCATTER_BODY(&this->recipesByItemFormID));
     CraftingSubMenu_DestroyEntryArray(&this->recipes);
     return CraftingSubMenus_CraftingSubMenu_dtor(this);
 }
@@ -637,7 +637,7 @@ CraftingSubMenus__SmithingMenu* CraftingSubMenus__SmithingMenu::Destruct_14091da
         if (((_InterlockedExchangeAdd(refCount, -1) - 1) & 0x3ff) == 0)
             refObj->DeleteThis();
     }
-    sub_14091be00((char*)SCATTER_BODY(&base->unk118));  // src: GUESS (low)
+    sub_14091be00((char*)SCATTER_BODY(&base->recipesByItemFormID));  // src: GUESS (low)
     CraftingSubMenu_DestroyEntryArray(&base->recipes);  // src: GUESS (low)
     self->Destruct_14091c1f0();
     if ((flagBits & 1) != 0) {
@@ -741,7 +741,7 @@ void CraftingSubMenus__SmithingMenu::PopulateItemsList() {
                 if (constructible->CanBeCreatedOnWorkbench((char*)ctx, 0)) {
                     unsigned int formId = *(unsigned int*)((char*)constructible->createdItem + 0x14);  // src: GUESS (medium)
                     char dummy[8];  // src: GUESS (low)
-                    BSTHashMap_InsertOrAssign_U32U64((char*)SCATTER_BODY(&this->unk118), &formId, &itemRef, dummy);
+                    BSTHashMap_InsertOrAssign_U32U64((char*)SCATTER_BODY(&this->recipesByItemFormID), &formId, &itemRef, dummy);
                 }
             }
         }

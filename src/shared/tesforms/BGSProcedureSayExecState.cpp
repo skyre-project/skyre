@@ -21,5 +21,5 @@ BGSProcedureSayExecState* BGSProcedureSayExecState::DeletingDtor(char flag /* sr
 // sub_140483490: forwards (a2, a1+8, 1, 1, 0) to sub_140639f00 and returns its rax
 long long BGSProcedureSayExecState::SaveGame(char* buffer /* src: GUESS (medium) */) {
     SKD_FN(140483490);
-    return ((long long (*)(char*, const void*, unsigned, unsigned, unsigned))BGSSaveGameBuffer_SaveDataEndian)(buffer, &this->unk08[0], 1, 1, 0);
+    return ((long long (*)(char*, const void*, unsigned, unsigned, unsigned))BGSSaveGameBuffer_SaveDataEndian)(buffer, &this->hasSpoken[0], 1, 1, 0);
 }

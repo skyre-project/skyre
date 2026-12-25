@@ -249,7 +249,7 @@ bhkCharacterPointCollector* bhkCharacterPointCollector::Construct(bhkCharacterPo
         this->earlyOutDistance = 3.40282e38f;
         *(char**)this = bhkCharacterPointCollector_vftable;
         this->unk220 = target;
-        Struct_1410dd3d0_subobj* subobj = (Struct_1410dd3d0_subobj*)&this->unk228;  // src: GUESS (medium)
+        Struct_1410dd3d0_subobj* subobj = (Struct_1410dd3d0_subobj*)&this->trackedContacts;  // src: GUESS (medium)
         BSTAlignedHeapArrayAllocatorBase_ctor((char*)subobj);
         BSTArrayBase_ctor((char*)&subobj->unk10);
         this->hits.size = 0;
@@ -270,7 +270,7 @@ void* bhkCharacterPointCollector::Destruct() {
     unsigned* tag = &core1_tlsAllocTag;  // src: GUESS (medium) (TLS alloc tag pointer)
     unsigned saved = *tag;  // src: GUESS (medium) (previous tag, restored below)
     *tag = 0x37;  // tag used while the array storage is released
-    Struct_1410dd460_arr* arr = (Struct_1410dd460_arr*)&this->unk228;  // src: GUESS (medium) (point-collector entry array: data +0, count +0x10)
+    Struct_1410dd460_arr* arr = (Struct_1410dd460_arr*)&this->trackedContacts;  // src: GUESS (medium) (point-collector entry array: data +0, count +0x10)
     Struct_1410dd460_cur* cur = (Struct_1410dd460_cur*)((arr->unk10) ? (char*)arr->unk00 : 0);  // src: GUESS (medium) (iterator over 0x50-byte entries)
     for (;;) {
         unsigned cnt = arr->unk10;  // src: GUESS (low) (current entry count)
@@ -305,9 +305,9 @@ long long bhkCharacterPointCollector::ProcessContactEvents() {
     this->hits.size = 0;
     this->earlyOutDistance = 3.40282e38f;
 
-    unsigned int count = this->unk228.size;  // src: GUESS (medium)
+    unsigned int count = this->trackedContacts.size;  // src: GUESS (medium)
     if (count) {
-        char* entries = *(char**)&this->unk228;  // src: GUESS (medium)
+        char* entries = *(char**)&this->trackedContacts;  // src: GUESS (medium)
         char* entriesEnd = (char*)&((Struct_bhkCharacterPointCollector_unk228_el*)entries)[(long long)count];  // src: GUESS (medium)
         if (entries != entriesEnd) {
             // First pass: dispatch each entry to its handler by type (0 or 1).
@@ -336,26 +336,26 @@ long long bhkCharacterPointCollector::ProcessContactEvents() {
                 }
                 ++entry;
             } while ((char*)entry != entriesEnd);
-            count = this->unk228.size;
+            count = this->trackedContacts.size;
         }
     }
 
     Struct_1410dd460_cur* cursor = 0;  // src: GUESS (medium)
     if (count)
-        cursor = (Struct_1410dd460_cur*)*(char**)&this->unk228;
+        cursor = (Struct_1410dd460_cur*)*(char**)&this->trackedContacts;
 
     // Second pass: remove entries whose type is 1 (compacting the array), otherwise mark them 1.
     long long result;  // src: GUESS (low)
     for (;;) {
-        result = count ? (long long)((char*)&((Struct_bhkCharacterPointCollector_unk228_el*)(*(char**)&this->unk228))[(long long)count]) : 0LL;
+        result = count ? (long long)((char*)&((Struct_bhkCharacterPointCollector_unk228_el*)(*(char**)&this->trackedContacts))[(long long)count]) : 0LL;
         if ((long long)cursor == result)
             break;
         if (*(int*)cursor == 1) {
             Struct_1410dd8a0_refr* refr = (Struct_1410dd8a0_refr*)cursor->unk40;  // src: GUESS (medium)
             hkReferencedObject_RemoveReference((char*)refr + refr->unk20);
-            char* base = *(char**)&this->unk228;  // src: GUESS (medium)
+            char* base = *(char**)&this->trackedContacts;  // src: GUESS (medium)
             long long index = ((char*)cursor - base) / 0x50;  // src: GUESS (medium)
-            unsigned int* countPtr = &this->unk228.size;  // src: GUESS (medium)
+            unsigned int* countPtr = &this->trackedContacts.size;  // src: GUESS (medium)
             unsigned int curCount = *countPtr;  // src: GUESS (medium)
             if (curCount == 1) {
                 count = 1;
@@ -369,7 +369,7 @@ long long bhkCharacterPointCollector::ProcessContactEvents() {
                 count = --*countPtr;
             }
             if (count) {
-                cursor = (Struct_1410dd460_cur*)&((Struct_bhkCharacterPointCollector_unk228_el*)(*(char**)&this->unk228))[index];
+                cursor = (Struct_1410dd460_cur*)&((Struct_bhkCharacterPointCollector_unk228_el*)(*(char**)&this->trackedContacts))[index];
             } else {
                 count = 0;
                 cursor = 0;
@@ -377,7 +377,7 @@ long long bhkCharacterPointCollector::ProcessContactEvents() {
         } else {
             *(int*)cursor = 1;
             ++cursor;
-            count = this->unk228.size;
+            count = this->trackedContacts.size;
         }
     }
     return result;
@@ -493,7 +493,7 @@ void* bhkCharacterPointCollector::DeletingDtor(unsigned flags /* src: GUESS (med
     (*(void**)this) = vtbl_141a96730;
     {
         BaseDtor base = {((char*)this)};  // src: GUESS (medium)
-        HitArray* hits = (HitArray*)&this->unk228;  // src: GUESS (medium)
+        HitArray* hits = (HitArray*)&this->trackedContacts;  // src: GUESS (medium)
         struct ArrDtor {
             HitArray* a;  // src: GUESS (medium)
             __forceinline ~ArrDtor() { a->~HitArray(); }

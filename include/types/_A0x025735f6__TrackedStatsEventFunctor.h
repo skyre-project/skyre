@@ -28,11 +28,11 @@ struct _A0x025735f6__TrackedStatsEventFunctor : public BSScript__IFunctionArgume
 
     // flat union member was: const _A0x025735f6__TrackedStatsEventFunctor_vtbl* vtbl; // classhdr: vtable access
 
-    clib::BSFixedString unk08;                // 08  BSFixedString
+    clib::BSFixedString statName;             // 08  BSFixedString  // src: GUESS (confidence: medium) (string passed as the first argument of the tracked stats event, before the number at 10)
     uint32_t unk10;                           // 10  std::uint32_t
     unsigned char _pad_14[0x4];
 };
 
 static_assert(sizeof(_A0x025735f6__TrackedStatsEventFunctor) == 0x18, "_A0x025735f6__TrackedStatsEventFunctor layout");
-static_assert(offsetof(_A0x025735f6__TrackedStatsEventFunctor, unk08) == 0x08, "_A0x025735f6__TrackedStatsEventFunctor layout");
+static_assert(offsetof(_A0x025735f6__TrackedStatsEventFunctor, statName) == 0x08, "_A0x025735f6__TrackedStatsEventFunctor layout");
 static_assert(offsetof(_A0x025735f6__TrackedStatsEventFunctor, unk10) == 0x10, "_A0x025735f6__TrackedStatsEventFunctor layout");

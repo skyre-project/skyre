@@ -18,6 +18,6 @@ void PathingLockData::Destruct() {
     SKD_FN(1404e2550);
     // Base vtable is installed first; the member at +0x18 is torn down before the derived vtable is restored.
     (*(const PathingLockData_vtbl**)(this)) = (const PathingLockData_vtbl*)vtbl_1418dd818;
-    ActorLockData_dtor((PathingLockData*)&this->unk18);
+    ActorLockData_dtor((PathingLockData*)&this->actorLockData);
     (*(const PathingLockData_vtbl**)(this)) = (const PathingLockData_vtbl*)vtbl_1418dd7e0;
 }

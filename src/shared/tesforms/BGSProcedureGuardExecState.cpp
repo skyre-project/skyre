@@ -84,7 +84,7 @@ void** BGSProcedureGuardExecState::Destruct() {
     SKD_FN(140473ae0);
     try {
         (*(void**)this) = BGSProcedureGuardExecState_vftable;
-        IAIWorldLocation* child = this->unk08;  // src: GUESS (medium)
+        IAIWorldLocation* child = this->childExecState;  // src: GUESS (medium)
         if (child) {
             // vtbl slot 0x98: returns the key used to look up the notify target
             Opaque_140473ae0_key* key = (Opaque_140473ae0_key*)((unsigned long long (*)(void*))(*(IAIWorldLocation_vtbl**)child)->QType)(child);  // src: GUESS (medium)
@@ -93,7 +93,7 @@ void** BGSProcedureGuardExecState::Destruct() {
             if (result)
                 result->Destroy(child);
         }
-        this->unk08 = 0;
+        this->childExecState = 0;
         (*(void**)this) = IProcedureTreeExecState_vftable;
         return (void**)IProcedureTreeExecState_vftable;
     } catch (...) {
@@ -105,7 +105,7 @@ void** BGSProcedureGuardExecState::Destruct() {
 // sub_140473b70: if this->+8 is set, resolve a key via vfunc 0x98 and dispatch vfunc 0x10 on the lookup result; always clear this->+8.
 void BGSProcedureGuardExecState::RecycleChildren() {
     SKD_FN(140473b70);
-    IAIWorldLocation* execState = this->unk08;  // src: GUESS (medium)
+    IAIWorldLocation* execState = this->childExecState;  // src: GUESS (medium)
     if (execState) {
         // vfunc 0x98 yields the key used to look up the handler
         Opaque_140473b70_lookupKey* lookupKey = (Opaque_140473b70_lookupKey*)((void* (*)(void*))(*(IAIWorldLocation_vtbl**)execState)->QType)(execState);  // src: GUESS (medium)
@@ -113,9 +113,9 @@ void BGSProcedureGuardExecState::RecycleChildren() {
         IAIWorldLocation* handler = (IAIWorldLocation*)sub_140461a70((char*)manager, (unsigned long long*)lookupKey);  // src: GUESS (medium) handler object (vfunc 2 releases execState)
         if (handler)
             ((void (*)(void*, void*))(*(IAIWorldLocation_vtbl**)handler)->RecycleChildren)(handler, execState);
-        this->unk08 = 0;
+        this->childExecState = 0;
     } else {
-        this->unk08 = 0;
+        this->childExecState = 0;
     }
 }
 
@@ -123,13 +123,13 @@ void BGSProcedureGuardExecState::RecycleChildren() {
 // sub_140473c10: bool-gated virtual dispatch on a1->[8] writing via sub_140639f00/sub_140639b90
 long long BGSProcedureGuardExecState::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */) {
     SKD_FN(140473c10);
-    bool hasObj = this->unk08 != nullptr;  // src: GUESS (medium) -- unk08 non-null gates the write
+    bool hasObj = this->childExecState != nullptr;  // src: GUESS (medium) -- childExecState non-null gates the write
     buf->SaveDataEndian(&hasObj, 1);
     if (hasObj) {
-        IAIWorldLocation* obj = this->unk08;  // src: GUESS (medium)
+        IAIWorldLocation* obj = this->childExecState;  // src: GUESS (medium)
         s64* strRef = (s64*)((void* (*)(void*))(*(IAIWorldLocation_vtbl**)obj)->QType)(obj);  // src: GUESS (low)
         buf->SaveString((const char*)(*strRef));
-        obj = this->unk08;
+        obj = this->childExecState;
         return ((long long (*)(void*, char*))(*(IAIWorldLocation_vtbl**)obj)->SaveGame)(obj, (char*)buf);
     }
     return 0;
@@ -168,6 +168,6 @@ void BGSProcedureGuardExecState::LoadGame(BGSLoadGameBuffer* reader /* src: GUES
         }
     L9:
         ((void (*)(void*, void*))(*(void***)handler)[0x15])(handler, reader);
-        this->unk08 = handler;
+        this->childExecState = handler;
     }
 }

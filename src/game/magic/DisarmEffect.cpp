@@ -106,7 +106,7 @@ bool DisarmEffect::CheckTarget_1405c5b10(MagicTargetRefHandle* holder /* src: GU
         return false;
     if (!actor->GetDisarmableWeapon())
         return false;
-    char* obj = (char*)holder->unk20;  // src: GUESS (low) pointer stored at holder+0x20
+    char* obj = (char*)holder->magicItem;  // src: GUESS (low) pointer stored at holder+0x20
     if ((*(unsigned (**)(void*))(*(char**)obj + 0x298))(obj) != 0xB) {
         if (!Actor_IsAttacking_cb940(actor))
             return false;

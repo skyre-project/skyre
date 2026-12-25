@@ -191,7 +191,7 @@ static_assert(sizeof(Struct_140bb2470_self) == 0x38, "Struct_140bb2470_self layo
 void BSRagdollContactListenerModifier::attachListener(RagdollContactModifierHolder* holder /* src: GUESS (low) */) {
     SKD_FN(140bb2500);
     this->detachListener();  // ClearContactListeners first
-    if (this->bones != nullptr && (long long)holder->unk00 != 0 && *(long long*)((long long)holder->unk00 + 0x30) != 0 && hkbRagdollDriver_getRagdoll(*(long long*)((long long)holder->unk00 + 0x30)) != 0 && sub_140acae70(holder) != 0) {
+    if (this->bones != nullptr && (long long)holder->character != 0 && *(long long*)((long long)holder->character + 0x30) != 0 && hkbRagdollDriver_getRagdoll(*(long long*)((long long)holder->character + 0x30)) != 0 && sub_140acae70(holder) != 0) {
         int childCount = *(int*)((long long)this->bones + 0x38);  // src: GUESS (medium)
         if ((int)(this->ragdollRigidBodiesCapacityAndFlags & 0x3fffffff) < childCount) hkArrayUtil_reserve(vtbl_1420bce08, &this->ragdollRigidBodiesData, childCount, 8);
         Struct_140bb2500_list* list = (Struct_140bb2500_list*)*(long long*)&this->bones;  // src: GUESS (medium)
@@ -201,10 +201,10 @@ void BSRagdollContactListenerModifier::attachListener(RagdollContactModifierHold
             do {
                 list = (Struct_140bb2500_list*)list->unk30;
                 Struct_140bb2500_owner* owner;  // src: GUESS (medium)
-                if (*(long long*)((long long)holder->unk00 + 0x30) == 0)
+                if (*(long long*)((long long)holder->character + 0x30) == 0)
                     owner = 0;
                 else
-                    owner = (Struct_140bb2500_owner*)hkbRagdollDriver_getRagdoll(*(long long*)((long long)holder->unk00 + 0x30));  // retail 0x140bb25c7: rcx = (*holder)+0x30 (src: GUESS (low))
+                    owner = (Struct_140bb2500_owner*)hkbRagdollDriver_getRagdoll(*(long long*)((long long)holder->character + 0x30));  // retail 0x140bb25c7: rcx = (*holder)+0x30 (src: GUESS (low))
                 int childIdx = *(int*)(owner->unk30 + (long long)*(short*)((long long)list + byteOff) * 4);  // src: GUESS (medium)
                 hkpEntity* child;  // src: GUESS (medium)
                 if (-1 < childIdx && (child = (hkpEntity*)*(char**)(owner->unk10 + (long long)childIdx * 8)) != 0 && (child->memSizeAndFlags & 0x7fff) != 0) {
@@ -329,7 +329,7 @@ BSRagdollContactListenerModifier* BSRagdollContactListenerModifier::Construct_14
     this->cachedBindablesSize = 0;
     this->areBindablesCached = 0;
     *(void**)this = hkbNode_vftable;
-    hkStringPtr_ctor_a77c0(&this->unk38[0]);  // src: GUESS (low)
+    hkStringPtr_ctor_a77c0(&this->name[0]);  // src: GUESS (low)
     this->id = 0xFFFF;
     *(void**)this = BSRagdollContactListenerModifier_vftable;
     this->__vftable_hkpContactListener_ = BSRagdollContactListenerModifier_vftable_hkpContactListener;

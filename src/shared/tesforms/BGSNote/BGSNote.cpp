@@ -149,7 +149,7 @@ void BGSNote::ClearData() {
     }
 
     this->quests.item = nullptr;
-    int8_t type = this->unkB0;
+    int8_t type = this->noteType;
     if (type == 1 || type == 2) {
         TESTopic* p90 = this->topic;
         if (p90) {
@@ -191,7 +191,7 @@ bool BGSNote::Load(TESFile* file) {
             file->ReadData(&b, 1);
             int type = b;
             TagScope_1403945f0 t(0x65);
-            int cur = this->unkB0;
+            int cur = this->noteType;
             if (type != cur) {
                 if (cur == 1 || cur == 2) {
                     void** p = (void**)this->topic;
@@ -199,7 +199,7 @@ bool BGSNote::Load(TESFile* file) {
                         ((PolymorphicObject*)p)->DeletingDtor(1);
                     this->topic = nullptr;
                 }
-                this->unkB0 = (unsigned char)type;
+                this->noteType = (unsigned char)type;
                 if (type == 1) {
                     char* p = (char*)MMAlloc16();
                     *(void**)&this->topic = p ? (void*)TESDescription_ctor(p) : (void*)0;
@@ -252,7 +252,7 @@ bool BGSNote::Load(TESFile* file) {
             if (size != 0) {
                 char* path = (char*)_alloca(size);
                 file->ReadData(path, size);
-                if (this->unkB0 == 2) {
+                if (this->noteType == 2) {
                     TESTopic* tex = this->topic;
                     if (tex) {
                         TagScope_1403945f0 t(0x65);
@@ -263,11 +263,11 @@ bool BGSNote::Load(TESFile* file) {
             break;
         }
         default: {
-            signed char type = this->unkB0;
+            signed char type = this->noteType;
             if (type == 0) {
                 if (tag == 0x4d414e53) {  // SNAM
                     unsigned long long v = ReadU32((char*)file);
-                    if (this->unkB0 == 0)
+                    if (this->noteType == 0)
                         *(unsigned long long*)&this->topic = v;
                 }
             } else if (type == 1) {
@@ -278,7 +278,7 @@ bool BGSNote::Load(TESFile* file) {
                 }
             } else if (type == 2) {
                 if (TESTexture_IsTextureChunk(tag)) {
-                    if (this->unkB0 == 2) {
+                    if (this->noteType == 2) {
                         TESTopic* p = this->topic;
                         if (p)
                             TESTexture_LoadTextureChunk((char*)p, file);
@@ -287,11 +287,11 @@ bool BGSNote::Load(TESFile* file) {
             } else if (type == 3) {
                 if (tag == 0x4d414e53) {  // SNAM
                     unsigned long long v = ReadU32((char*)file);
-                    if (this->unkB0 == 3)
+                    if (this->noteType == 3)
                         *(unsigned long long*)&this->actorBase = v;
                 } else if (tag == 0x4d414e54) {  // TNAM
                     unsigned long long v = ReadU32((char*)file);
-                    if (this->unkB0 == 3)
+                    if (this->noteType == 3)
                         *(unsigned long long*)&this->topic = v;
                 }
             }
@@ -367,10 +367,10 @@ long long BGSNote::InitItemImpl_140394c50() {
     if (this->formFlags & kIsInitialized)
         return 0;
     ResolveQuests(this);
-    if (this->unkB0 == kSound) {
+    if (this->noteType == kSound) {
         if (const unsigned int sound = FormIDIn(this->topic))
             this->topic = (TESTopic*)BGSAudio_GetSoundDescriptor_59a10(ToLoadedFormID(this, sound));
-    } else if (this->unkB0 == kVoice) {
+    } else if (this->noteType == kVoice) {
         if (const unsigned int topicID = FormIDIn(this->topic))
             this->topic = (TESTopic*)ResolveForm(this, topicID, TESTopic_TypeDescriptor);
         if (const unsigned int speakerID = FormIDIn(this->actorBase))
@@ -416,7 +416,7 @@ void BGSNote::Revert(BGSLoadFormBuffer* a2__p) {
 // sub_1403944d0: zeroes word at +0xB0 and qwords at +0x90, +0x98, returns 0
 int64_t BGSNote::InitializeData_1403944d0() {
     SKD_FN(1403944d0);
-    *(uint16_t*)&this->unkB0 = 0;
+    *(uint16_t*)&this->noteType = 0;
     this->topic = 0;
     this->actorBase = 0;
     return 0;

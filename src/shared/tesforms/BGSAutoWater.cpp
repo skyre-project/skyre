@@ -413,8 +413,8 @@ void BGSAutoWater::GeneratePlaceableWaterForCell(TESObjectCELL* cell /* src: GUE
 
     shaderInts[0x24] = cellX;
     shaderInts[0x25] = cellY;
-    shaderInts[0x26] = ((*(int32_t*)&TESWaterSystem_pInstance->unk018) + offsetX + gridSize) % gridSize;
-    shaderInts[0x27] = ((*(int32_t*)&TESWaterSystem_pInstance->unk01C) + offsetY + gridSize) % gridSize;
+    shaderInts[0x26] = ((*(int32_t*)&TESWaterSystem_pInstance->flowMapOffsetX) + offsetX + gridSize) % gridSize;
+    shaderInts[0x27] = ((*(int32_t*)&TESWaterSystem_pInstance->flowMapOffsetY) + offsetY + gridSize) % gridSize;
 
     if (!skipAttachUpdate)
         this->LoadCellFlowMap(cell, water);
@@ -651,7 +651,7 @@ void BGSAutoWater::LoadCellFlowMap(TESObjectCELL* cellRef /* src: GUESS (low) */
     StreamPtr sp;
     BSTextureDB_Request(buffer, &sp.p, true, 0, 3, 0, 0);
 
-    Struct_1405212f0_slot* slot = (Struct_1405212f0_slot*)BSTLockFreeQueue_Pop(this->unk0008);  // src: GUESS (low)
+    Struct_1405212f0_slot* slot = (Struct_1405212f0_slot*)BSTLockFreeQueue_Pop(this->flowMapSlotPool);  // src: GUESS (low)
     while (!slot) {
         DWORD sleepMs;
         if (spinCount >= 10000) {
@@ -661,7 +661,7 @@ void BGSAutoWater::LoadCellFlowMap(TESObjectCELL* cellRef /* src: GUESS (low) */
             sleepMs = 0;
         }
         Sleep(sleepMs);
-        slot = (Struct_1405212f0_slot*)BSTLockFreeQueue_Pop(this->unk0008);
+        slot = (Struct_1405212f0_slot*)BSTLockFreeQueue_Pop(this->flowMapSlotPool);
     }
 
     NiRefObject* oldNode = (NiRefObject*)(slot->unk00);  // src: GUESS (low)
@@ -691,10 +691,10 @@ void BGSAutoWater::LoadCellFlowMap(TESObjectCELL* cellRef /* src: GUESS (low) */
     ((Struct_1405212f0_shader*)shader)->unk90 = coordX;
     ((Struct_1405212f0_shader*)shader)->unk94 = coordY;
 
-    int remX = ((*(int*)&TESWaterSystem_pInstance->unk018) + dx + curGrid) % curGrid;  // src: GUESS (medium)
+    int remX = ((*(int*)&TESWaterSystem_pInstance->flowMapOffsetX) + dx + curGrid) % curGrid;  // src: GUESS (medium)
     ((Struct_1405212f0_shader*)shader)->unk98 = remX;
 
-    int remY = ((*(int*)&TESWaterSystem_pInstance->unk01C) + dy + curGrid) % curGrid;  // src: GUESS (medium)
+    int remY = ((*(int*)&TESWaterSystem_pInstance->flowMapOffsetY) + dy + curGrid) % curGrid;  // src: GUESS (medium)
     ((Struct_1405212f0_shader*)shader)->unk9C = remY;
 
     slot->unk18 = remX << 6;
@@ -718,7 +718,7 @@ void* BGSAutoWater::Construct() {
     __assume(self != nullptr);
     BGSAutoWater_pInstance = self;
 
-    Struct_140520cb0_pool* pool = (Struct_140520cb0_pool*)&self->unk0008;  // src: GUESS (medium) 0x80 chunks of 0x20 bytes
+    Struct_140520cb0_pool* pool = (Struct_140520cb0_pool*)&self->flowMapSlotPool;  // src: GUESS (medium) 0x80 chunks of 0x20 bytes
     EHVectorConstructorIterator(
         pool,
         0x20,

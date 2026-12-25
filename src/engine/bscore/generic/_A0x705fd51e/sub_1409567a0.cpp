@@ -8,7 +8,7 @@ extern "C" char DAT_141805898[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 extern "C" _A0x705fd51e__StoreEnchantedItemsVisitor* sub_1409567a0(_A0x705fd51e__StoreEnchantedItemsVisitor* self /* src: GUESS (high) */, char flags /* src: GUESS (medium) */) {
-    sub_140955810((char*)SCATTER_BODY(&self->unk08));  // clears the array member at +0x10 (BSTArrayBase::ClearAndDeallocate)
+    sub_140955810((char*)SCATTER_BODY(&self->enchantedItems));  // clears the array member at +0x10 (BSTArrayBase::ClearAndDeallocate)
     *(void**)self = InventoryChanges_IItemChangeVisitor_vftable;
     // bit 0 requests a sized delete of the 0x38-byte object
     if ((flags & 1) != 0)

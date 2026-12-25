@@ -352,12 +352,12 @@ void GarbageCollector::QueueDeferredRelease(long long* pendingItem /* src: GUESS
     GarbageCollectionState* ownerLock = (GarbageCollectionState*)this->garbageCollection;  // src: GUESS (medium) -- recursive spin lock owner
     _mm_lfence();
     if (ownerLock->lockWord == GetCurrentThreadId()) {
-        if (ownerLock->unk04 == 1) {
+        if (ownerLock->lockCount == 1) {
             ownerLock->lockWord = 0;
             _mm_mfence();
-            _InterlockedCompareExchange((volatile long*)&ownerLock->unk04, 0, 1);
+            _InterlockedCompareExchange((volatile long*)&ownerLock->lockCount, 0, 1);
         } else {
-            _InterlockedDecrement((volatile long*)&ownerLock->unk04);
+            _InterlockedDecrement((volatile long*)&ownerLock->lockCount);
         }
     }
 }
@@ -398,12 +398,12 @@ unsigned GarbageCollector::DeferredRelease(volatile long** lockRef /* src: GUESS
     GarbageCollectionState* lockWord = (GarbageCollectionState*)this->garbageCollection;  // src: GUESS (low)
     _mm_lfence();
     if (lockWord->lockWord == GetCurrentThreadId()) {
-        if ((unsigned int)lockWord->unk04 == 1) {
+        if ((unsigned int)lockWord->lockCount == 1) {
             lockWord->lockWord = 0;
             _mm_mfence();
-            _InterlockedCompareExchange((volatile long*)&lockWord->unk04, 0, 1);
+            _InterlockedCompareExchange((volatile long*)&lockWord->lockCount, 0, 1);
         } else {
-            _InterlockedDecrement((volatile long*)&lockWord->unk04);
+            _InterlockedDecrement((volatile long*)&lockWord->lockCount);
         }
     }
     *tag = saved;
@@ -475,12 +475,12 @@ void GarbageCollector::FlushGarbage() {
         _mm_lfence();
         // Owner thread id at +0, recursion count at +4.
         if (gcLock->lockWord == GetCurrentThreadId()) {
-            if (*(volatile long*)&gcLock->unk04 == 1) {
+            if (*(volatile long*)&gcLock->lockCount == 1) {
                 gcLock->lockWord = 0;
                 _mm_mfence();
-                _InterlockedCompareExchange((volatile long*)&gcLock->unk04, 0, 1);
+                _InterlockedCompareExchange((volatile long*)&gcLock->lockCount, 0, 1);
             } else {
-                _InterlockedDecrement((volatile long*)&gcLock->unk04);
+                _InterlockedDecrement((volatile long*)&gcLock->lockCount);
             }
         }
     }
@@ -699,11 +699,11 @@ void* GarbageCollector::Construct() {
 char GarbageCollector::HasInvalidHandles() {
     SKD_FN(14064f140);
     GarbageCollectionState* state = (GarbageCollectionState*)this->garbageCollection;  // GarbageCollection state block // src: GUESS (medium)
-    if (state->unk18 || state->unk30 || state->unk60 || state->unk78 ||
+    if (state->deferredReleaseCount || state->unk30 || state->unk60 || state->unk78 ||
         state->unkD8 || state->unkA8 || state->unkC0)
         return 1;
     char bad = 0;  // set when a handle is invalid; ends the scan (src: GUESS (low))
-    unsigned handleCount = state->unk48;  // src: GUESS (medium)
+    unsigned handleCount = state->handleCount;  // src: GUESS (medium)
     if (handleCount) {
         for (unsigned i = 0; i < handleCount; ++i) {  // src: GUESS (high)
             if (bad)

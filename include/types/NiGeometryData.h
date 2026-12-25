@@ -114,7 +114,7 @@ struct NiGeometryData : public NiObject {
     NiPoint3* normal;                         // 30
     NiColorA* color;                          // 38
     NiPoint2* texture;                        // 40
-    uint32_t unk48;                           // 48  std::uint32_t
+    uint32_t lock;                            // 48  std::uint32_t  // src: GUESS (confidence: high) (constructed with BSReadWriteLock_ctor)
     uint32_t unk4C;                           // 4C  std::uint32_t
     uint32_t unk50;                           // 50  std::uint32_t
     uint32_t unk54;                           // 54  std::uint32_t
@@ -162,7 +162,7 @@ static_assert(offsetof(NiGeometryData, vertex) == 0x28, "NiGeometryData layout")
 static_assert(offsetof(NiGeometryData, normal) == 0x30, "NiGeometryData layout");
 static_assert(offsetof(NiGeometryData, color) == 0x38, "NiGeometryData layout");
 static_assert(offsetof(NiGeometryData, texture) == 0x40, "NiGeometryData layout");
-static_assert(offsetof(NiGeometryData, unk48) == 0x48, "NiGeometryData layout");
+static_assert(offsetof(NiGeometryData, lock) == 0x48, "NiGeometryData layout");
 static_assert(offsetof(NiGeometryData, unk4C) == 0x4C, "NiGeometryData layout");
 static_assert(offsetof(NiGeometryData, unk50) == 0x50, "NiGeometryData layout");
 static_assert(offsetof(NiGeometryData, unk54) == 0x54, "NiGeometryData layout");

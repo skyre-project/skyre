@@ -463,10 +463,10 @@ bool TESWeather::Load(TESFile* mod) {
                         unsigned nam0Size = mod->actualChunkSize;  // src: GUESS (medium) chunk size of NAM0
                         mod->ReadData(&this->unk698, nam0Size);
                         if (nam0Size <= 0xC0) {
-                            this->fogFarSunriseColor = this->unk6A8;
-                            this->fogFarDayColor = this->unk6AC;
-                            this->fogFarSunsetColor = this->unk6B0;
-                            this->fogFarNightColor = this->unk6B4;
+                            this->fogFarSunriseColor = this->fogNearSunriseColor;
+                            this->fogFarDayColor = this->fogNearDayColor;
+                            this->fogFarSunsetColor = this->fogNearSunsetColor;
+                            this->fogFarNightColor = this->fogNearNightColor;
                         }
                         if (mod->currentform.formVersion < 0x24) {
                             this->waterSunriseColor = 0xFFFFFF;

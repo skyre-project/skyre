@@ -20,8 +20,8 @@ extern "C" void BGSProcedureTreeOneChildExecState_LoadGame(void* a, BGSLoadGameB
 BGSProcedureTreeSequenceExecState* BGSProcedureTreeSequenceExecState::DeletingDtor(char freeFlags /* src: GUESS (medium) */) {
     SKD_FN(1404590c0);
     *((void**)this) = BGSProcedureTreeOneChildExecState_vftable;
-    BGSProcedureTreeExecStateFactory_DestroySafe(this->unk08);  // src: GUESS (low)
-    this->unk08 = nullptr;
+    BGSProcedureTreeExecStateFactory_DestroySafe(this->childState);  // src: GUESS (low)
+    this->childState = nullptr;
     *((void**)this) = IProcedureTreeExecState_vftable;
     if (freeFlags & 1)
         operator_delete_sized(this, 0x18);

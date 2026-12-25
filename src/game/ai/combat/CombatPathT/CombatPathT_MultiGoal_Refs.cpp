@@ -66,7 +66,7 @@ void CombatPathT_MultiGoal_Refs::SaveGame_1408eaeb0(BGSSaveGameBuffer* buf /* sr
     SKD_FN(1408eaeb0);
     ((CombatPath*)this)->CombatPath::SaveGame(buf);
     sub_1408f0e30((char*)&this->request, buf);
-    return CombatPathDestinationRefs_SaveGame((char*)&this->unk48, buf);  // tail call: last sub-object's save
+    return CombatPathDestinationRefs_SaveGame((char*)&this->destination, buf);  // tail call: last sub-object's save
 }
 // sub_1408eaef0  name: CombatPathT<CombatPathRequestMultiGoal,CombatPathDestinationRefs>::LoadGame  // src: LE_MAP (?LoadGame@?$CombatPathT@VCombatPathRequestMultiGoal@@VCombatPathDestinationRefs@@@@UAEXPAVBGSLoadGameBuffer@@@Z, matched by vtable slot 0x4 of ?$CombatPathT@VCombatPathRequestMultiGoal@@VCombatPathDestinationRefs@@)
 __int64 CombatPathT_MultiGoal_Refs::Init(BGSLoadGameBuffer* ctx /* src: GUESS (low) */) {
@@ -74,7 +74,7 @@ __int64 CombatPathT_MultiGoal_Refs::Init(BGSLoadGameBuffer* ctx /* src: GUESS (l
     BGSLoadGameBuffer* rdx = ctx;  // src: GUESS (low) copy of the second argument
     ((CombatPath*)this)->CombatPath::LoadGame(rdx);
     sub_1408f0bb0((long long*)&this->request, rdx);
-    s64 initResult = CombatPathDestinationRefs_LoadGame((char*)&this->unk48, rdx);  // src: GUESS (medium) result of the third init step
+    s64 initResult = CombatPathDestinationRefs_LoadGame((char*)&this->destination, rdx);  // src: GUESS (medium) result of the third init step
     if ((int)this->state == 6)
         return ((__int64 (*)(char*))CombatPath_Queue)((char*)this);
     return initResult;  // src: GUESS (low)
@@ -86,7 +86,7 @@ char CombatPathT_MultiGoal_Refs::Update_1408eaf40() {
     CombatPathT_MultiGoal_Refs* self /* src: GUESS (medium) */ = this;
     int state;  // src: GUESS (medium)
     // dispatch value is biased by 1: 0 -> state 0, 1 -> state 1
-    state = CombatPathDestinationRefs_Update(*(unsigned char(*)[8])(&self->unk48), self) - 1;
+    state = CombatPathDestinationRefs_Update(*(unsigned char(*)[8])(&self->destination), self) - 1;
     if (state) {
         if (state == 1) {
             sub_1408da4d0(self);

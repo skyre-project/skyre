@@ -1116,7 +1116,7 @@ MapMenu* MapMenu::Construct() {
     *(uint64_t*)&this->unk30574.state = 0;
     ((Struct_14099ac90_this*)this)->unk30584 = 0;
     *(uint32_t*)((Struct_14099ac90_this*)this)->unk30589 = 0x1000000;
-    *(uint32_t*)&this->unk3058D = 0x10000;
+    *(uint32_t*)&this->hasPlayerMapPosition = 0x10000;
 
     AppResourceCaching_Pause();
     if (BSScaleformManager_pInstance->LoadMovie(this, &this->uiMovie, str_Map, 2, 0.0f)) {
@@ -1233,7 +1233,7 @@ void MapMenu::AdvanceMovie(float interval /* src: GUESS (high) */, unsigned curr
         NiNode* mapRoot = (NiNode*)(*(char**)&Main_spWorldRoot);  // src: GUESS (medium)
         NiNode* arg3 = (NiNode*)((mapRoot->children.freeIdx > 0) ? *(void**)mapRoot->children.data : nullptr);  // src: GUESS (low)
         bool ok = MapCamera_GetPlayerMapPosition((char*)&this->camera, (float*)&this->playerMarkerPosition, arg3);  // src: GUESS (medium)
-        this->unk3058D = ok;
+        this->hasPlayerMapPosition = ok;
         if (!ok) {
             sub_14099a280();
         }
@@ -1261,7 +1261,7 @@ void MapMenu::AdvanceMovie(float interval /* src: GUESS (high) */, unsigned curr
 
         unsigned flags = this->mapMovie.type & 0x8f;  // src: GUESS (medium)
         if (flags - 6 <= 2) {
-            GFxValueGuard val(2, this->unk3058D);  // src: GUESS (low)
+            GFxValueGuard val(2, this->hasPlayerMapPosition);  // src: GUESS (low)
             GFxValue_ObjectInterface_Invoke(
                 (void**)this->mapMovie.objectInterface,
                 (char*)this->mapMovie.value,
@@ -1502,7 +1502,7 @@ __int64 MapMenu::ProcessMessage(UIMessage* msg /* src: GUESS (medium) */) {
         }
         case 7: {
             Struct_14099c180_v35* v35 = (Struct_14099c180_v35*)*(char**)&msg->data;
-            if (v35 && !*(uint8_t*)&this->unk3058E) {
+            if (v35 && !*(uint8_t*)&this->fastTravelConfirmed) {
                 Opaque_14099c180_v36* v36 = (Opaque_14099c180_v36*)v35->unk18;
                 UserEvents* v37 = g_pUserEvents;
                 if (v36 == (void*)v37->cancel.data || v36 == (void*)v37->quickMap.data) {
@@ -1968,7 +1968,7 @@ void MapMenu::UpdateEdgePan(float scale /* src: GUESS (low) */) {
 // sub_14099e7f0: place player marker / refresh UI state when gating flags are clear
 void MapMenu::PlaceMarker() {
     SKD_FN(14099e7f0);
-    if ((*(int*)&this->unk30580) == 0 && *(char*)&this->controlsReady && !this->localMapMenu.unk303FC) {
+    if ((*(int*)&this->markerPickCountdown) == 0 && *(char*)&this->controlsReady && !this->localMapMenu.unk303FC) {
         if (g_pPlayer->playerMapMarker) {
             struct {
                 long long heapPtr;
@@ -2026,7 +2026,7 @@ void MapMenu::PlaceMarker() {
                 ++handlerIt;
                 --remaining;
             } while (remaining);
-            this->lookHandler->unk18 = 0;
+            this->lookHandler->isLookModeHeld = 0;
             BSTArray_BSString_dtor((char*)&arr);
             long long bstrData = bstr.heapPtr;  // src: GUESS (medium) buffer to free
             if (bstrData) {

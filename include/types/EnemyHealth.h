@@ -38,16 +38,16 @@ struct EnemyHealth : public HUDObject {
     uint32_t lastHit;                         // 28  // src: GUESS (confidence: high) +0x28 (old: unk28)
     uint32_t lastShown;                       // 2C  // src: GUESS (confidence: high) +0x2C (old: unk2C)
     float percent;                            // 30  // src: GUESS (confidence: high) +0x30 (old: unk30)
-    uint32_t unk34;                           // 34  std::uint32_t
-    void* unk38;                              // 38
+    uint32_t targetState;                     // 34  std::uint32_t  // src: GUESS (confidence: medium) (set 1 when the target fights the player, 2 when it is damaged, else 0)
+    void* healthMeter;                        // 38  // src: GUESS (confidence: high) (movie value on which SetPercent and SetTargetPercent are invoked with the health)
     uint32_t unk40;                           // 40  std::uint32_t
     unsigned char _pad_44[0x4];
     void* unk48;                              // 48
-    void* unk50;                              // 50
+    void* nameFrame;                          // 50  // src: GUESS (confidence: medium) (movie value rescaled and stopped at a frame chosen by the length of the name)
     uint32_t unk58;                           // 58  std::uint32_t
     unsigned char _pad_5C[0x4];
     void* unk60;                              // 60
-    void* unk68;                              // 68
+    void* nameText;                           // 68  // src: GUESS (confidence: high) (movie value that receives the enemy's display name as its text)
     uint32_t unk70;                           // 70  std::uint32_t
     unsigned char _pad_74[0x4];
     void* unk78;                              // 78
@@ -67,14 +67,14 @@ static_assert(offsetof(EnemyHealth, root) == 0x10, "EnemyHealth layout");
 static_assert(offsetof(EnemyHealth, lastHit) == 0x28, "EnemyHealth layout");
 static_assert(offsetof(EnemyHealth, lastShown) == 0x2C, "EnemyHealth layout");
 static_assert(offsetof(EnemyHealth, percent) == 0x30, "EnemyHealth layout");
-static_assert(offsetof(EnemyHealth, unk34) == 0x34, "EnemyHealth layout");
-static_assert(offsetof(EnemyHealth, unk38) == 0x38, "EnemyHealth layout");
+static_assert(offsetof(EnemyHealth, targetState) == 0x34, "EnemyHealth layout");
+static_assert(offsetof(EnemyHealth, healthMeter) == 0x38, "EnemyHealth layout");
 static_assert(offsetof(EnemyHealth, unk40) == 0x40, "EnemyHealth layout");
 static_assert(offsetof(EnemyHealth, unk48) == 0x48, "EnemyHealth layout");
-static_assert(offsetof(EnemyHealth, unk50) == 0x50, "EnemyHealth layout");
+static_assert(offsetof(EnemyHealth, nameFrame) == 0x50, "EnemyHealth layout");
 static_assert(offsetof(EnemyHealth, unk58) == 0x58, "EnemyHealth layout");
 static_assert(offsetof(EnemyHealth, unk60) == 0x60, "EnemyHealth layout");
-static_assert(offsetof(EnemyHealth, unk68) == 0x68, "EnemyHealth layout");
+static_assert(offsetof(EnemyHealth, nameText) == 0x68, "EnemyHealth layout");
 static_assert(offsetof(EnemyHealth, unk70) == 0x70, "EnemyHealth layout");
 static_assert(offsetof(EnemyHealth, unk78) == 0x78, "EnemyHealth layout");
 static_assert(offsetof(EnemyHealth, isNewEnemy) == 0x80, "EnemyHealth layout");

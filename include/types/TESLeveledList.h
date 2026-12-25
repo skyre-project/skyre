@@ -52,9 +52,9 @@ struct TESLeveledList : public BaseFormComponent {
     int8_t chanceNone;                        // 10  std::int8_t
     uint8_t llFlags;                          // 11  Flag
     uint8_t numEntries;                       // 12  std::uint8_t
-    uint8_t unk13;                            // 13  std::uint8_t
+    uint8_t scriptAddedCount;                 // 13  std::uint8_t  // src: GUESS (confidence: high) (grown by AddScriptAddedLeveledObject; loop bound over the pointer array)
     uint32_t pad14;                           // 14  std::uint32_t
-    void* unk18;                              // 18
+    void* scriptAddedEntries;                 // 18  // src: GUESS (confidence: high) (array of entry pointers that AddScriptAddedLeveledObject reallocates)
     TESGlobal* chanceGlobal;                  // 20
 
     // ---- class methods (classhdr.py) ----
@@ -86,7 +86,7 @@ static_assert(offsetof(TESLeveledList, entries) == 0x08, "TESLeveledList layout"
 static_assert(offsetof(TESLeveledList, chanceNone) == 0x10, "TESLeveledList layout");
 static_assert(offsetof(TESLeveledList, llFlags) == 0x11, "TESLeveledList layout");
 static_assert(offsetof(TESLeveledList, numEntries) == 0x12, "TESLeveledList layout");
-static_assert(offsetof(TESLeveledList, unk13) == 0x13, "TESLeveledList layout");
+static_assert(offsetof(TESLeveledList, scriptAddedCount) == 0x13, "TESLeveledList layout");
 static_assert(offsetof(TESLeveledList, pad14) == 0x14, "TESLeveledList layout");
-static_assert(offsetof(TESLeveledList, unk18) == 0x18, "TESLeveledList layout");
+static_assert(offsetof(TESLeveledList, scriptAddedEntries) == 0x18, "TESLeveledList layout");
 static_assert(offsetof(TESLeveledList, chanceGlobal) == 0x20, "TESLeveledList layout");

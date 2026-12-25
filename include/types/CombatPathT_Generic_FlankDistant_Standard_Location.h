@@ -46,7 +46,7 @@ struct CombatPathT_Generic_FlankDistant_Standard_Location : public CombatPathT {
     uint32_t unk54;                           // 54  std::uint32_t
     uint32_t unk58;                           // 58  std::uint32_t
     unsigned char _pad_5C[0x4];
-    uint8_t unk60[24];                        // 60  std::uint8_t [0x18]
+    uint8_t searchPolicy[24];                 // 60  std::uint8_t [0x18]  // src: GUESS (confidence: high) (saved and loaded by CombatPathingSearchPolicyStandard functions)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD long long SaveGame_140893e90(BGSSaveGameBuffer* buf /* src: GUESS (medium) */); // sub_140893e90
@@ -76,4 +76,4 @@ static_assert(offsetof(CombatPathT_Generic_FlankDistant_Standard_Location, unk4C
 static_assert(offsetof(CombatPathT_Generic_FlankDistant_Standard_Location, unk50) == 0x50, "CombatPathT_Generic_FlankDistant_Standard_Location layout");
 static_assert(offsetof(CombatPathT_Generic_FlankDistant_Standard_Location, unk54) == 0x54, "CombatPathT_Generic_FlankDistant_Standard_Location layout");
 static_assert(offsetof(CombatPathT_Generic_FlankDistant_Standard_Location, unk58) == 0x58, "CombatPathT_Generic_FlankDistant_Standard_Location layout");
-static_assert(offsetof(CombatPathT_Generic_FlankDistant_Standard_Location, unk60) == 0x60, "CombatPathT_Generic_FlankDistant_Standard_Location layout");
+static_assert(offsetof(CombatPathT_Generic_FlankDistant_Standard_Location, searchPolicy) == 0x60, "CombatPathT_Generic_FlankDistant_Standard_Location layout");

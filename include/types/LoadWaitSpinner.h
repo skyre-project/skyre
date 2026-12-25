@@ -50,7 +50,7 @@ struct LoadWaitSpinner : public IMenu, public BSTEventSinkT<BSSystemEvent>, publ
     // flat union member was: const LoadWaitSpinner_vtbl* vtbl;             // classhdr: vtable access
 
     clib::GFxValue root;                      // 48  GFxValue
-    int32_t unk60;                            // 60  volatile std::int32_t
+    int32_t showRequestCount;                 // 60  volatile std::int32_t  // src: GUESS (confidence: high) (first increment posts the show message, last decrement posts hide)
     bool fadeIn;                              // 64
     uint8_t pad65;                            // 65  std::uint8_t
     uint16_t pad66;                           // 66  std::uint16_t
@@ -83,7 +83,7 @@ static_assert(offsetof(LoadWaitSpinner, fxDelegate) == 0x28, "LoadWaitSpinner la
 // inherit.py: base BSTEventSink<BSGamerProfileEvent> at 0x38 (was offsetof(LoadWaitSpinner, __vftable_BSTEventSink__38); `inherit.py verify` checks it)
 // inherit.py: base BSTEventSink<BGSSaveLoadManagerEvent> at 0x40 (was offsetof(LoadWaitSpinner, __vftable_BSTEventSink__40); `inherit.py verify` checks it)
 static_assert(offsetof(LoadWaitSpinner, root) == 0x48, "LoadWaitSpinner layout");
-static_assert(offsetof(LoadWaitSpinner, unk60) == 0x60, "LoadWaitSpinner layout");
+static_assert(offsetof(LoadWaitSpinner, showRequestCount) == 0x60, "LoadWaitSpinner layout");
 static_assert(offsetof(LoadWaitSpinner, fadeIn) == 0x64, "LoadWaitSpinner layout");
 static_assert(offsetof(LoadWaitSpinner, pad65) == 0x65, "LoadWaitSpinner layout");
 static_assert(offsetof(LoadWaitSpinner, pad66) == 0x66, "LoadWaitSpinner layout");

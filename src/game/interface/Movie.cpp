@@ -209,15 +209,15 @@ bool Movie::Update(long long a2 /* src: GUESS (low) */, char forceContinue /* sr
     MoviePlaybackEntry* movie /* src: GUESS (medium) */ = (MoviePlaybackEntry*)this;
     if (!pMoviePlayer->CheckContinuePlaying()) return false;
     if (!(pMoviePlayer->PAL50)) {
-        if (BinkWait(movie->unk00)) {
+        if (BinkWait(movie->binkHandle)) {
             if (movie->handle != 2) {
                 Sleep(1);
                 return true;
             }
         } else {
             int copyOk = 1;  // src: GUESS (medium) last BinkCopyToBufferRect result
-            Struct_1411b2050* player = (Struct_1411b2050*)((*(long long*)&movie->unk08));  // src: GUESS (medium) tile/texture state block
-            Struct_1411b2050_bink* bink = (Struct_1411b2050_bink*)movie->unk00;  // src: GUESS (medium) Bink handle
+            Struct_1411b2050* player = (Struct_1411b2050*)((*(long long*)&movie->videoTextures));  // src: GUESS (medium) tile/texture state block
+            Struct_1411b2050_bink* bink = (Struct_1411b2050_bink*)movie->binkHandle;  // src: GUESS (medium) Bink handle
             BinkDoFrame(bink);
             for (;;) {
                 unsigned tileIdx = player->unk0C;  // src: GUESS (medium) current tile index
@@ -241,8 +241,8 @@ bool Movie::Update(long long a2 /* src: GUESS (low) */, char forceContinue /* sr
             }
             player->unk0C = 0;
             if (copyOk) ++((*(int*)&movie->unk14));
-            BinkNextFrame(movie->unk00);
-            ++((*(int*)&movie->unk10));
+            BinkNextFrame(movie->binkHandle);
+            ++((*(int*)&movie->decodedFrameCount));
         }
     }
     if (!skipBlit && g_Main_DrawWorldStandard_flag[0]) {
@@ -255,9 +255,9 @@ bool Movie::Update(long long a2 /* src: GUESS (low) */, char forceContinue /* sr
     BSGraphics_Renderer_ApplyState(BSGraphics_gRenderer, 0);
     if (!pMoviePlayer->IsRendererInsideFrame())
         BSGraphics_Renderer_Begin(BSGraphics_gRenderer, 0);
-    sub_1411b3400((char*)((*(long long*)&movie->unk08)));
+    sub_1411b3400((char*)((*(long long*)&movie->videoTextures)));
     if (movie->handle != 2) BSGraphics_Renderer_End();
-    return (unsigned int)((*(int*)&movie->unk10)) < ((Struct_1411b2050_unk00*)movie->unk00)->unk08 || forceContinue;
+    return (unsigned int)((*(int*)&movie->decodedFrameCount)) < ((Struct_1411b2050_unk00*)movie->binkHandle)->unk08 || forceContinue;
 }
 
 // sub_1411b1be0  name: Movie::Play  // src: LE_MAP (?Play@Movie@@QAE_NPBD_N111111@Z, best candidate within its source file (tools: small pool), confidence: low: score 6.8, 2.0 above the next one)
@@ -266,21 +266,21 @@ bool Movie::Play(const char* label /* src: GUESS (low) */, unsigned char mode /*
     SKD_FN(1411b1be0);
     MoviePlaybackEntry* state /* src: GUESS (medium) */ = (MoviePlaybackEntry*)this;
     MoviePlaybackEntry* self = state;
-    bool needsInit = (state->unk00 == nullptr);  // src: GUESS (medium)
+    bool needsInit = (state->binkHandle == nullptr);  // src: GUESS (medium)
     self->handle = 1;
-    self->unk28 = 1;
+    self->isLoading = 1;
     if (needsInit && !(unsigned char)((__int64 (*)(void* a1, const char* a2, char a3, char a4, char a5))Movie_OpenBink)(state, label, quiet, flagD, 0))
         goto fail;
     {
-        float progressRatio = ((float (*)(MoviePlayer* self, unsigned int a2, unsigned int a3, bool a4))MoviePlayer_CalculateScale)(pMoviePlayer, ((unsigned int*)state->unk00)[0], ((unsigned int*)state->unk00)[1], useAlt);  // src: GUESS (medium)
+        float progressRatio = ((float (*)(MoviePlayer* self, unsigned int a2, unsigned int a3, bool a4))MoviePlayer_CalculateScale)(pMoviePlayer, ((unsigned int*)state->binkHandle)[0], ((unsigned int*)state->binkHandle)[1], useAlt);  // src: GUESS (medium)
         (((Struct_1411b1be0_self_2*)self)->unk18) = progressRatio;
-        float slotX = ((float (*)(MoviePlayer* a1, float a2, int a3, bool a4))sub_1411b4330)(pMoviePlayer, progressRatio, ((unsigned int*)state->unk00)[0], useAlt);  // src: GUESS (medium)
+        float slotX = ((float (*)(MoviePlayer* a1, float a2, int a3, bool a4))sub_1411b4330)(pMoviePlayer, progressRatio, ((unsigned int*)state->binkHandle)[0], useAlt);  // src: GUESS (medium)
         (((Struct_1411b1be0_self_2*)self)->unk1C) = slotX;
-        float centeredY = ((float (*)(MoviePlayer* a1, float a2, int a3, bool a4))sub_1411b4390)(pMoviePlayer, (((Struct_1411b1be0_self_2*)self)->unk18), ((unsigned int*)state->unk00)[1], useAlt);  // src: GUESS (medium)
+        float centeredY = ((float (*)(MoviePlayer* a1, float a2, int a3, bool a4))sub_1411b4390)(pMoviePlayer, (((Struct_1411b1be0_self_2*)self)->unk18), ((unsigned int*)state->binkHandle)[1], useAlt);  // src: GUESS (medium)
         (((Struct_1411b1be0_self_2*)self)->unk20) = centeredY;
-        char* atlas = ((char* (*)(unsigned int a1, unsigned int a2, int a3, unsigned int a4, float a5, float a6, float a7))Open_RAD_3D_image_pow2)(((unsigned int*)state->unk00)[0], ((unsigned int*)state->unk00)[1], 4, 0x100,  // src: GUESS (low)
+        char* atlas = ((char* (*)(unsigned int a1, unsigned int a2, int a3, unsigned int a4, float a5, float a6, float a7))Open_RAD_3D_image_pow2)(((unsigned int*)state->binkHandle)[0], ((unsigned int*)state->binkHandle)[1], 4, 0x100,  // src: GUESS (low)
                                                                                                                                                    (((Struct_1411b1be0_self_2*)self)->unk18), (((Struct_1411b1be0_self_2*)self)->unk1C), centeredY);  // src: GUESS (medium)
-        *(unsigned int**)&state->unk08 = (unsigned int*)atlas;
+        *(unsigned int**)&state->videoTextures = (unsigned int*)atlas;
         if (!atlas) {
             if (!quiet)
                 ((void (*)(int ecx, const char* fmt, ...))DebugPrint_Stripped_c9850)(0, str_MOVIECouldNotAllocateTexturesForSPlayback, label);
@@ -288,7 +288,7 @@ bool Movie::Play(const char* label /* src: GUESS (low) */, unsigned char mode /*
             goto fail;
         }
     }
-    self->unk28 = 0;
+    self->isLoading = 0;
     if (hookPre) {
         void* o = pMoviePlayer;
         ((BGSMoviePlayer*)o)->MuteAudio();
@@ -298,7 +298,7 @@ bool Movie::Play(const char* label /* src: GUESS (low) */, unsigned char mode /*
         ((BGSMoviePlayer*)o)->PauseMusic();
     }
     while (Movie_Update(state, mode, flagC, useAlt));
-    bool reachedEnd = self->unk10 >= ((unsigned int*)state->unk00)[2];  // src: GUESS (low)
+    bool reachedEnd = self->decodedFrameCount >= ((unsigned int*)state->binkHandle)[2];  // src: GUESS (low)
     MoviePlaybackEntry_Shutdown(state);
     if (hookPre) {
         void* o = pMoviePlayer;
@@ -310,6 +310,6 @@ bool Movie::Play(const char* label /* src: GUESS (low) */, unsigned char mode /*
     }
     return reachedEnd;  // src: GUESS (low)
 fail:
-    self->unk28 = 0;
+    self->isLoading = 0;
     return false;
 }

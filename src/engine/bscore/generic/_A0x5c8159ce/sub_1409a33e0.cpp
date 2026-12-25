@@ -23,18 +23,18 @@ extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, u
 extern "C" char DAT_1417e16e8[];
 
 extern "C" BSEventNotifyControl sub_1409a33e0(FavoriteItemHandler* self /* src: GUESS (medium) */, u64* item /* src: GUESS (medium) */) {
-    int count = self->unk08.size;  // src: GUESS (medium)
+    int count = self->recentItems.size;  // src: GUESS (medium)
     // when the count equals the capacity, shrink the storage before pushing
-    if (count == (int)self->unk08.capacity) {
+    if (count == (int)self->recentItems.capacity) {
         if (count == 1) {
-            if (self->unk08.data)
-                self->unk08.size = 0;
+            if (self->recentItems.data)
+                self->recentItems.size = 0;
         } else {
-            BSTArrayBase_MoveItems(&self->unk08.size, self->unk08.data, 0, 1, count - 1, 8);
-            --*(int*)&self->unk08.size;
+            BSTArrayBase_MoveItems(&self->recentItems.size, self->recentItems.data, 0, 1, count - 1, 8);
+            --*(int*)&self->recentItems.size;
         }
     }
-    Struct_1409a33e0_arrayField* arrayField = (Struct_1409a33e0_arrayField*)&self->unk08;  // src: GUESS (medium)
+    Struct_1409a33e0_arrayField* arrayField = (Struct_1409a33e0_arrayField*)&self->recentItems;  // src: GUESS (medium)
     void* allocator[4];  // src: GUESS (low)
     allocator[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     allocator[1] = arrayField;

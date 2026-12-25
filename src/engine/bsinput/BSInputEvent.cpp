@@ -48,9 +48,9 @@ MotionGestureEvent* BSInputEvent::Construct_140cfa030() {
     *(void**)self = vtbl_141a23c40;
     *(int*)&self->idCode = -1;
     self->unk28 = -1;
-    self->unk2C = 0;
-    *(char*)&self->unk30 = 0;
-    self->unk34 = 0;
+    self->hand = 0;
+    *(char*)&self->isPressed = 0;
+    self->acceleration = 0;
     self->device = 3;
     self->eventType = 7;
     return self;

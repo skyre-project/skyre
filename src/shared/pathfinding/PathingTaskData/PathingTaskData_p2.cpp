@@ -54,21 +54,21 @@ struct ScrapAllocFunctor {
 volatile long* PathingTaskData::SetSources(void** src /* src: GUESS (medium) */, volatile long** dst /* src: GUESS (medium) */) {
     SKD_FN(1411f4410);
     Struct_1411f4410_newObj* newObj = (Struct_1411f4410_newObj*)*src;  // src: GUESS (medium)
-    void* oldObj = this->unk30;  // src: GUESS (medium)
+    void* oldObj = this->pathingRequest;  // src: GUESS (medium)
     if (newObj != oldObj) {
         if (newObj)
             _InterlockedIncrement((volatile long*)&newObj->unk08);
-        this->unk30 = newObj;
+        this->pathingRequest = newObj;
         // Last reference to the old object: release it through its vtable.
         if (oldObj && _InterlockedExchangeAdd((volatile long*)((Struct_1411f4410_oldObj*)oldObj)->unk08, -1) == 1)
             ((PolymorphicObject*)oldObj)->DeletingDtor(1);
     }
     volatile long* newRef = *dst;  // src: GUESS (medium)
-    volatile Struct_1411f4410_oldRef* oldRef = (Struct_1411f4410_oldRef*)this->unk80;  // src: GUESS (medium)
+    volatile Struct_1411f4410_oldRef* oldRef = (Struct_1411f4410_oldRef*)this->messageQueue;  // src: GUESS (medium)
     if (newRef != &oldRef->unk00) {
         if (newRef)
             _InterlockedIncrement(newRef);
-        *(volatile long**)&this->unk80 = newRef;
+        *(volatile long**)&this->messageQueue = newRef;
         if (oldRef) {
             // Last reference to the old object: tear it down.
             if (_InterlockedExchangeAdd(&oldRef->unk00, -1) == 1) {

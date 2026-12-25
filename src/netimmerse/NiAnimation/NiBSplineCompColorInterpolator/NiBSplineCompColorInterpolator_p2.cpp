@@ -11,9 +11,9 @@ extern "C" unsigned int NiBSplineColorInterpolator_CopyMembers(NiBSplineColorInt
 unsigned int NiBSplineCompColorInterpolator::CopyMembers(NiBSplineCompColorInterpolator* dst /* src: GUESS (medium) */, void* kCloning /* name src: FO4_PDB */ /* src: GUESS (low) */) {
     SKD_FN(140f78640);
     NiBSplineColorInterpolator_CopyMembers(this, dst, kCloning);
-    // +0x48/+0x4C are unk48/unk4C in the header but are copied as raw dwords
-    dst->unk48 = this->unk48;
-    unsigned int copied4C = *(unsigned int*)&this->unk4C;  // this: GUESS (medium)
-    *(unsigned int*)&dst->unk4C = copied4C;
+    // +0x48/+0x4C are compactOffset/compactRange in the header but are copied as raw dwords
+    dst->compactOffset = this->compactOffset;
+    unsigned int copied4C = *(unsigned int*)&this->compactRange;  // this: GUESS (medium)
+    *(unsigned int*)&dst->compactRange = copied4C;
     return copied4C;  // this: GUESS (low)
 }

@@ -39,8 +39,8 @@ extern "C" long long sub_141520610(Struct_141520610_self* self /* src: GUESS (me
             // Drain the singly linked entry list, releasing each entry as it is unlinked.
             BSSimpleListNode* entry = (BSSimpleListNode*)group->unk60;  // src: GUESS (medium)
             while (entry) {
-                void** nextLink = (void**)&entry->unk08;  // src: GUESS (medium)
-                entry = entry->unk08;
+                void** nextLink = (void**)&entry->next;  // src: GUESS (medium)
+                entry = entry->next;
                 *nextLink = 0;
                 sub_1415613c0((BSSimpleListNode*)group->unk60, g_BSBatchRenderer_GeometryGroup_Render_data);
                 group->unk60 = entry;

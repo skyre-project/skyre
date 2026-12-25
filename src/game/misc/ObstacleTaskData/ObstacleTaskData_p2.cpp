@@ -141,10 +141,10 @@ char ObstacleTaskData::ReplaceNavMesh() {
     // flag: byte +0x88, else any array entry with dword +0xc == 0
     uint8_t flag = this->unk88;  // src: GUESS (low)
     if (!flag) {
-        for (uint32_t i = 0; i < this->unk40.size; ++i) {
+        for (uint32_t i = 0; i < this->operations.size; ++i) {
             if (flag)
                 break;
-            flag = *(uint32_t*)&((Struct_1404d6110_unk40_el*)(*(void**)&this->unk40))[i].unk0C == 0;
+            flag = *(uint32_t*)&((Struct_1404d6110_unk40_el*)(*(void**)&this->operations))[i].unk0C == 0;
         }
         if (!flag)
             return 0;
@@ -223,8 +223,8 @@ long long ObstacleTaskData::PrintDebugText(unsigned int channel /* src: GUESS (l
     // header line: print "Navmesh <id>" first
     lastResult = (*(long long (**)(void*, unsigned int, long long, const char*, ...))(*(char**)printer + 0x30))(
         printer, channel, 1, "Navmesh %08x:", navmeshId);
-    for (i = 0; i < this->unk40.size; i++) {
-        Struct_1404d6370_entry* entry = (Struct_1404d6370_entry*)((char*)(*(void**)&this->unk40) + 0x18 * i);  // src: GUESS (medium)
+    for (i = 0; i < this->operations.size; i++) {
+        Struct_1404d6370_entry* entry = (Struct_1404d6370_entry*)((char*)(*(void**)&this->operations) + 0x18 * i);  // src: GUESS (medium)
         unsigned int type = entry->unk08;  // src: GUESS (medium)
         // each record type selects one of the obstacle/door format strings
         switch (type) {

@@ -30,7 +30,7 @@ struct _A0x865af130__GetVMConditionalVariableValueFunc : public BSScript__IForEa
 
     void* unk08;                              // 08
     void* unk10;                              // 10
-    clib::BSFixedString unk18;                // 18  BSFixedString
+    clib::BSFixedString variableName;         // 18  BSFixedString  // src: GUESS (confidence: high) (name looked up without case in a conditional script to read the variable's value)
     float unk20;                              // 20
     uint8_t unk24;                            // 24  std::uint8_t
     unsigned char _pad_25[0x3];
@@ -39,6 +39,6 @@ struct _A0x865af130__GetVMConditionalVariableValueFunc : public BSScript__IForEa
 static_assert(sizeof(_A0x865af130__GetVMConditionalVariableValueFunc) == 0x28, "_A0x865af130__GetVMConditionalVariableValueFunc layout");
 static_assert(offsetof(_A0x865af130__GetVMConditionalVariableValueFunc, unk08) == 0x08, "_A0x865af130__GetVMConditionalVariableValueFunc layout");
 static_assert(offsetof(_A0x865af130__GetVMConditionalVariableValueFunc, unk10) == 0x10, "_A0x865af130__GetVMConditionalVariableValueFunc layout");
-static_assert(offsetof(_A0x865af130__GetVMConditionalVariableValueFunc, unk18) == 0x18, "_A0x865af130__GetVMConditionalVariableValueFunc layout");
+static_assert(offsetof(_A0x865af130__GetVMConditionalVariableValueFunc, variableName) == 0x18, "_A0x865af130__GetVMConditionalVariableValueFunc layout");
 static_assert(offsetof(_A0x865af130__GetVMConditionalVariableValueFunc, unk20) == 0x20, "_A0x865af130__GetVMConditionalVariableValueFunc layout");
 static_assert(offsetof(_A0x865af130__GetVMConditionalVariableValueFunc, unk24) == 0x24, "_A0x865af130__GetVMConditionalVariableValueFunc layout");

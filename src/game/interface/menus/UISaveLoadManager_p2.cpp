@@ -135,8 +135,8 @@ long long UISaveLoadManager::Reset() {
     BSTextureDB_PurgeUnusedTextures(0);
     BGSSaveLoadManager_QueueSaveLoadTask(pSaveLoadManager, 0x10008000u);
     this->lastBatchUpdateTime = 0;
-    this->unk50 = 0;
-    this->unk61 = false;
+    this->nextSaveIndex = 0;
+    this->isListLoading = false;
     unsigned int v = this->entryList.type;
     s64 result = v >> 6;
     if (result & 1) {

@@ -292,7 +292,7 @@ CreditsMenu* CreditsMenu::Construct() {
     CreditsMenu* self = this;  // src: GUESS (high) (the object the constructor initialises)
     self->IMenu::Construct();
     (((Struct_140929240_self_2*)self)->unk30) = GRefCountImplCore_vftable;
-    self->unk38 = 1;
+    self->handlerRefCount = 1;
     (*(void**)self) = CreditsMenu_vftable;
     (((Struct_140929240_self_2*)self)->unk30) = CreditsMenu_vftable_GFxFunctionHandler;
     BSScaleformManager_pInstance->LoadMovie(self, (void**)&(*(unsigned char(*)[32])(&self->uiMovie)), str_CreditsMenu, 1, kFloat_0p8_copy2);
@@ -459,7 +459,7 @@ CreditsMenu* CreditsMenu::Construct_140929e90() {
         return nullptr;
     menu->IMenu::Construct();  // src: GUESS (low)
     ((Struct_140929e90_menu*)menu)->unk30 = GRefCountImplCore_vftable;
-    menu->unk38 = 1;
+    menu->handlerRefCount = 1;
     *(void**)menu = CreditsMenu_vftable;
     ((Struct_140929e90_menu*)menu)->unk30 = CreditsMenu_vftable_GFxFunctionHandler;
     // Load the credits movie into the menu's movie slot.

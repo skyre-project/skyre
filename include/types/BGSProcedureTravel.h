@@ -80,6 +80,6 @@ struct BGSProcedureTravel : public BGSProcedureTyped {
 
 static_assert(sizeof(BGSProcedureTravel) == 0x38, "BGSProcedureTravel layout");
 static_assert(offsetof(BGSProcedureTravel, parameters) == 0x08, "BGSProcedureTravel layout");
-static_assert(offsetof(BGSProcedureTravel, unk20) == 0x20, "BGSProcedureTravel layout");
+static_assert(offsetof(BGSProcedureTravel, parametersArePointers) == 0x20, "BGSProcedureTravel layout");
 static_assert(offsetof(BGSProcedureTravel, flags) == 0x28, "BGSProcedureTravel layout");
 static_assert(offsetof(BGSProcedureTravel, flagOverrides) == 0x30, "BGSProcedureTravel layout");

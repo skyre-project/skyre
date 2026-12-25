@@ -54,7 +54,7 @@ BSImagespaceShaderLensFlareVisibility* BSImagespaceShaderLensFlareVisibility::BS
         (*(void**)&static_cast<NiBoneMatrixSetterI&>(*this)) = vtbl_141b41740;
         this->__vftable_BSReloadShaderI_ = vtbl_141b41758;
         (*(void**)&static_cast<ImageSpaceEffect&>(*this)) = vtbl_141b41768;
-        this->unk1A8 = 0;
+        this->depthTexture = 0;
         this->unk1B0 = -1;
         *(long long*)&this->unk1B4 = 0;
         this->unk1BC = 0;
@@ -85,8 +85,8 @@ BSImagespaceShaderLensFlareVisibility* BSImagespaceShaderLensFlareVisibility::BS
         PUSH_NAME((char*)&this->psConstantNames, "ScreenSpaceLightPos[14]");
         PUSH_NAME((char*)&this->psConstantNames, "ScreenSpaceLightPos[15]");
         PUSH_NAME((char*)&this->samplerNames, "DepthSampler");
-        sub_141554f40(&this->unk1A8, 0x28);
-        ImageSpaceEffect_SetEffectTexture((ImageSpaceEffect*)&(*(void**)&static_cast<ImageSpaceEffect&>(*this)), 0, &this->unk1A8, 0);
+        sub_141554f40(&this->depthTexture, 0x28);
+        ImageSpaceEffect_SetEffectTexture((ImageSpaceEffect*)&(*(void**)&static_cast<ImageSpaceEffect&>(*this)), 0, &this->depthTexture, 0);
         this->version = 1;
         // loads shader programs (BSImagespaceShader::LoadShaders)
         this->BSImagespaceShader::LoadShaders();
@@ -100,7 +100,7 @@ BSImagespaceShaderLensFlareVisibility* BSImagespaceShaderLensFlareVisibility::BS
 BSImagespaceShaderLensFlareVisibility* BSImagespaceShaderLensFlareVisibility::DeletingDtor(char flags) {
     SKD_FN(141530820);
     ReleaseRefCountedSlot_54ed0(&this->unk1C8);
-    ReleaseRefCountedSlot_54ed0(&this->unk1A8);
+    ReleaseRefCountedSlot_54ed0(&this->depthTexture);
     this->Destruct_1415647f0();
     if (flags & 1)
         operator_delete_sized(this, 0x1e8);

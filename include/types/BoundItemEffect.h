@@ -76,9 +76,9 @@ struct BoundItemEffect : public ActiveEffect, public BSTEventSinkT<ActorInventor
     // flat union member was: const BoundItemEffect_vtbl* vtbl;             // classhdr: vtable access
 
     clib::BSTArray<SpellItem*> spells;        // 98  BSTArray<SpellItem*>
-    bool unkB0;                               // B0
-    bool unkB1;                               // B1
-    bool unkB2;                               // B2
+    bool hasBoundItem;                        // B0  // src: GUESS (confidence: high) (set after the summoned item is equipped; Finish removes the item only when set)
+    bool needsWeaponCheck;                    // B1  // src: GUESS (confidence: medium) (starts true; SetUpWeapon checks the equipped weapon once, then clears it)
+    bool needsEventSinkRegistration;          // B2  // src: GUESS (confidence: medium) (set in FinishLoadGame; Update registers the inventory event sink once and clears it)
     unsigned char _pad_B3[0x5];
 
     // ---- class methods (classhdr.py) ----
@@ -115,6 +115,6 @@ static_assert(offsetof(BoundItemEffect, castingSource) == 0x88, "BoundItemEffect
 static_assert(offsetof(BoundItemEffect, pad8C) == 0x8C, "BoundItemEffect layout");
 // inherit.py: base BSTEventSink<ActorInventoryEvent> at 0x90 (was offsetof(BoundItemEffect, __vftable_BSTEventSink_); `inherit.py verify` checks it)
 static_assert(offsetof(BoundItemEffect, spells) == 0x98, "BoundItemEffect layout");
-static_assert(offsetof(BoundItemEffect, unkB0) == 0xB0, "BoundItemEffect layout");
-static_assert(offsetof(BoundItemEffect, unkB1) == 0xB1, "BoundItemEffect layout");
-static_assert(offsetof(BoundItemEffect, unkB2) == 0xB2, "BoundItemEffect layout");
+static_assert(offsetof(BoundItemEffect, hasBoundItem) == 0xB0, "BoundItemEffect layout");
+static_assert(offsetof(BoundItemEffect, needsWeaponCheck) == 0xB1, "BoundItemEffect layout");
+static_assert(offsetof(BoundItemEffect, needsEventSinkRegistration) == 0xB2, "BoundItemEffect layout");

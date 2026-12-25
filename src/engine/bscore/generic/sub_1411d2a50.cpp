@@ -23,10 +23,10 @@ extern "C" _A0xaf90dab6__CheckEndReachedFunctorMapper* sub_1411d2a50(_A0xaf90dab
     Struct_1411d2a50_obj* obj = (Struct_1411d2a50_obj*)self;  // src: GUESS (medium)
     try {
         obj->unk00 = CheckEndReachedFunctorMapper_vftable;
-        if (self->unk10 != nullptr) {
+        if (self->functors != nullptr) {
             // sub_140ce11f0 is BSScrapArray::Clear
             BSScrapArrayAllocator_Deallocate(&obj->unk08);  // src: GUESS (low)
-            self->unk20 = 0;
+            self->functorCount = 0;
         }
         BSTArrayBase_dtor_e0ca0(&obj->unk20);
         ICheckEndReachedFunctorMapper_dtor(obj);  // src: GUESS (low)

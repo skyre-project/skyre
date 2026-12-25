@@ -48,9 +48,9 @@ struct _A0x64c0a5c9__NonDialogSubCategory : public BSISoundCategory {
 
     // flat union member was: const _A0x64c0a5c9__NonDialogSubCategory_vtbl* vtbl; // classhdr: vtable access
 
-    uint16_t unk08;                           // 08  std::uint16_t
+    uint16_t attenuation;                     // 08  std::uint16_t  // src: GUESS (confidence: high) (set by SetCategoryAttenuation, added to the parent's in GetCategoryAttenuation)
     unsigned char _pad_A[0x6];
 };
 
 static_assert(sizeof(_A0x64c0a5c9__NonDialogSubCategory) == 0x10, "_A0x64c0a5c9__NonDialogSubCategory layout");
-static_assert(offsetof(_A0x64c0a5c9__NonDialogSubCategory, unk08) == 0x08, "_A0x64c0a5c9__NonDialogSubCategory layout");
+static_assert(offsetof(_A0x64c0a5c9__NonDialogSubCategory, attenuation) == 0x08, "_A0x64c0a5c9__NonDialogSubCategory layout");

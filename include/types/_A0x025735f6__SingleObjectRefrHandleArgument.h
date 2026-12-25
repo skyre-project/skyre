@@ -28,10 +28,10 @@ struct _A0x025735f6__SingleObjectRefrHandleArgument : public BSScript__IFunction
 
     // flat union member was: const _A0x025735f6__SingleObjectRefrHandleArgument_vtbl* vtbl; // classhdr: vtable access
 
-    void* unk08;                              // 08
+    void* refr;                               // 08  // src: GUESS (confidence: high) (reference passed to FindBoundObject as the single argument, released by the destructor)
     void* unk10;                              // 10
 };
 
 static_assert(sizeof(_A0x025735f6__SingleObjectRefrHandleArgument) == 0x18, "_A0x025735f6__SingleObjectRefrHandleArgument layout");
-static_assert(offsetof(_A0x025735f6__SingleObjectRefrHandleArgument, unk08) == 0x08, "_A0x025735f6__SingleObjectRefrHandleArgument layout");
+static_assert(offsetof(_A0x025735f6__SingleObjectRefrHandleArgument, refr) == 0x08, "_A0x025735f6__SingleObjectRefrHandleArgument layout");
 static_assert(offsetof(_A0x025735f6__SingleObjectRefrHandleArgument, unk10) == 0x10, "_A0x025735f6__SingleObjectRefrHandleArgument layout");

@@ -153,10 +153,10 @@ BGSCameraShot* BGSCameraShot::Construct() {
     *(void**)&static_cast<TESImageSpaceModifiableForm&>(*this) = BGSCameraShot_vftable_TESImageSpaceModifiableForm;
     this->locationNode = nullptr;
     this->targetNode = nullptr;
-    this->unk98 = BSUntypedPointerHandle_16_10_hNull;
+    this->targetRefHandle = BSUntypedPointerHandle_16_10_hNull;
     this->cameraNode = nullptr;
     this->avObject = nullptr;
-    *(unsigned short*)&this->unkB0 = 0xFF;
+    *(unsigned short*)&this->hasAnimatedRotation = 0xFF;
     this->cameraHandle.entry = nullptr;
     this->formType = 0x60;
     // camera-shot data block at +0x58 (CAMERA_SHOT_DATA), default values
@@ -277,7 +277,7 @@ void BGSCameraShot::SetCameraLocation(NiNode* apLocation /* name src: FO4_PDB */
             NiObjectNET_SetName(this->locationNode, BSFixedString_ctor_b0f90(&t, buf));
         }
         TESObjectREFR* out = 0;
-        BSPointerHandleManagerInterface_GetSmartPointer(&this->unk98, &out);
+        BSPointerHandleManagerInterface_GetSmartPointer(&this->targetRefHandle, &out);
         Ref g;
         g.p = (char*)out;
         if (out) {
@@ -326,7 +326,7 @@ char* BGSCameraShot::GetTargetPos(char* a2) {
     v13 = 0.0f;
     v14 = 0.0f;
     v12 = 0.0f;
-    if (this->unkB0 == 1) {
+    if (this->hasAnimatedRotation == 1) {
         NiNode* p = this->cameraNode;
         if (p)
             NiMatrix3_ToEulerAnglesXYZ((float*)&p->local, &v12, &v13, &v14);

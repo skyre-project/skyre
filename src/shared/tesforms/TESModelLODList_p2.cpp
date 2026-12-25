@@ -19,12 +19,12 @@ struct TagScope {
 long long TESModelLODList::Clear() {
     SKD_FN(1401eca50);
     TagScope tg(0x65);  // src: GUESS (medium) scopes the alloc tag for the teardown
-    long long result = this->unk08.size;  // src: GUESS (medium) element count, also the return value
+    long long result = this->lodModels.size;  // src: GUESS (medium) element count, also the return value
     if ((unsigned)result) {
         s64 offset = 0;  // src: GUESS (medium) byte offset into the element array
         u64 remaining = (unsigned)result;  // src: GUESS (medium) element count
         do {
-            result = *(long long*)&this->unk08;
+            result = *(long long*)&this->lodModels;
             void** elem = *(void***)((char*)result + offset);  // src: GUESS (medium) array element
             if (elem)
                 result = (*(long long (**)(void*, int))(*elem))(elem, 1);
@@ -32,9 +32,9 @@ long long TESModelLODList::Clear() {
             --remaining;
         } while (remaining);
     }
-    if (*(long long*)&this->unk08) {
-        result = BSTArrayHeapAllocator_Deallocate(&this->unk08);
-        this->unk08.size = 0;
+    if (*(long long*)&this->lodModels) {
+        result = BSTArrayHeapAllocator_Deallocate(&this->lodModels);
+        this->lodModels.size = 0;
     }
     return result;
 }

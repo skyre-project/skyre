@@ -35,7 +35,7 @@ struct TempLoadGameBuffer : public BGSLoadGameBuffer {
 static_assert(sizeof(TempLoadGameBuffer) == 0x28, "TempLoadGameBuffer layout");
 static_assert(offsetof(TempLoadGameBuffer, buffer) == 0x08, "TempLoadGameBuffer layout");
 static_assert(offsetof(TempLoadGameBuffer, scrapHeap) == 0x10, "TempLoadGameBuffer layout");
-static_assert(offsetof(TempLoadGameBuffer, unk18) == 0x18, "TempLoadGameBuffer layout");
+static_assert(offsetof(TempLoadGameBuffer, bufferCapacity) == 0x18, "TempLoadGameBuffer layout");
 static_assert(offsetof(TempLoadGameBuffer, unk1C) == 0x1C, "TempLoadGameBuffer layout");
 static_assert(offsetof(TempLoadGameBuffer, bufferSize) == 0x20, "TempLoadGameBuffer layout");
 static_assert(offsetof(TempLoadGameBuffer, bufferPosition) == 0x24, "TempLoadGameBuffer layout");

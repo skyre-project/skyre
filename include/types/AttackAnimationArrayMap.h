@@ -27,7 +27,7 @@ struct AttackAnimationArrayMap {
     uint32_t _refCount;                       // 08  volatile std::uint32_t
     float unk0C;                              // 0C
     void* __vftable_BSTHashMap_;              // 10
-    uint8_t unk18[40];                        // 18  std::uint8_t [0x28]
+    uint8_t animationArrays[40];              // 18  std::uint8_t [0x28]  // src: GUESS (confidence: medium) (hash table body cleared by AttackAnimationArrayMap Clear)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD AttackAnimationArrayMap* DeletingDtor(char flags /* src: GUESS (low) */);       // sub_1403eb770
@@ -37,4 +37,4 @@ static_assert(sizeof(AttackAnimationArrayMap) == 0x40, "AttackAnimationArrayMap 
 static_assert(offsetof(AttackAnimationArrayMap, _refCount) == 0x08, "AttackAnimationArrayMap layout");
 static_assert(offsetof(AttackAnimationArrayMap, unk0C) == 0x0C, "AttackAnimationArrayMap layout");
 static_assert(offsetof(AttackAnimationArrayMap, __vftable_BSTHashMap_) == 0x10, "AttackAnimationArrayMap layout");
-static_assert(offsetof(AttackAnimationArrayMap, unk18) == 0x18, "AttackAnimationArrayMap layout");
+static_assert(offsetof(AttackAnimationArrayMap, animationArrays) == 0x18, "AttackAnimationArrayMap layout");

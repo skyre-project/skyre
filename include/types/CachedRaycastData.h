@@ -36,7 +36,7 @@ struct CachedRaycastData : public hkaRaycastInterface {
 
     int32_t refrHandle;                       // 08  std::int32_t  // src: FO4_PDB (confidence: medium) CachedRaycastData::hRefr (old: unk08)
     unsigned char _pad_C[0x4];
-    void* unk10;                              // 10
+    void* shapePhantom;                       // 10  // src: GUESS (confidence: medium) (object that castRay casts against through the shape phantom ray cast)
     hkpRigidBody* rigidBody;                  // 18  (run time: hkpRigidBody)  // src: GUESS (confidence: medium) +0x18 (old: unk18)
     bhkWorldM* worldM;                        // 20  (run time: bhkWorldM)  // src: GUESS (confidence: medium) +0x20 (old: unk20)
     uint32_t group;                           // 28  std::uint32_t  // src: FO4_PDB +0x28 (old: unk28)
@@ -55,7 +55,7 @@ struct CachedRaycastData : public hkaRaycastInterface {
 
 static_assert(sizeof(CachedRaycastData) == 0x38, "CachedRaycastData layout");
 static_assert(offsetof(CachedRaycastData, refrHandle) == 0x08, "CachedRaycastData layout");
-static_assert(offsetof(CachedRaycastData, unk10) == 0x10, "CachedRaycastData layout");
+static_assert(offsetof(CachedRaycastData, shapePhantom) == 0x10, "CachedRaycastData layout");
 static_assert(offsetof(CachedRaycastData, rigidBody) == 0x18, "CachedRaycastData layout");
 static_assert(offsetof(CachedRaycastData, worldM) == 0x20, "CachedRaycastData layout");
 static_assert(offsetof(CachedRaycastData, group) == 0x28, "CachedRaycastData layout");

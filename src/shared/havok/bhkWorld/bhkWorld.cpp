@@ -318,11 +318,11 @@ struct M6 {
     char d[0x28];
     __forceinline M6() {
         *(void**)d = vtbl_141a7cd68;
-        ((bhkWorld__bhkConstraintProjector*)d)->unk08 = 0;
-        ((bhkWorld__bhkConstraintProjector*)d)->unk10 = 0;
-        ((bhkWorld__bhkConstraintProjector*)d)->unk14 = 0x80000000u;
+        ((bhkWorld__bhkConstraintProjector*)d)->constraints = 0;
+        ((bhkWorld__bhkConstraintProjector*)d)->constraintCount = 0;
+        ((bhkWorld__bhkConstraintProjector*)d)->constraintCapacityAndFlags = 0x80000000u;
         ((bhkWorld__bhkConstraintProjector*)d)->unk18 = 0;
-        ((bhkWorld__bhkConstraintProjector*)d)->unk20 = nullptr;
+        ((bhkWorld__bhkConstraintProjector*)d)->constraintsLock = nullptr;
     }
     __forceinline ~M6() { dtor_141050f70(this); }
 };

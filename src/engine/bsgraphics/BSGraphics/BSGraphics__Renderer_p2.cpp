@@ -945,7 +945,7 @@ SkinPartitionIndexBuffer* BSGraphics__Renderer::Create(Struct_14100bac0* srcData
 
     mmOnce();
     SkinPartitionIndexBuffer* record = (SkinPartitionIndexBuffer*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, false);  // src: GUESS (medium)
-    record->unk10 = payload;
+    record->vertexDesc = payload;
     record->refCount = 1;
     record->data = 0;
     record->vtable = 0;
@@ -973,7 +973,7 @@ SkinPartitionIndexBuffer* BSGraphics__Renderer::Create(Struct_14100bac0* srcData
     u64 allocSize = hi ? 0xFFFFFFFFFFFFFFFFULL : lo;  // src: GUESS (medium)
     mmOnce();
     Opaque_14100bac0_buf2* buf2 = (Opaque_14100bac0_buf2*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocSize, 0, false);  // src: GUESS (medium)
-    record->unk28 = buf2;
+    record->indexData = buf2;
     crt_memcpy_s_0c240(buf2, 2ULL * count, indexData, 2ULL * count);
 
     // D3D11_BUFFER_DESC as one record (retail rsp+0x38..0x4f) + D3D11_SUBRESOURCE_DATA. (fix: the desc was split into
@@ -981,7 +981,7 @@ SkinPartitionIndexBuffer* BSGraphics__Renderer::Create(Struct_14100bac0* srcData
     unsigned int bufDesc[6] = {2 * count, 0, 2, 0, 0, 0};  // D3D11_USAGE_DEFAULT, D3D11_BIND_INDEX_BUFFER (src: GUESS (low))
     const void* subData[2] = {indexData, 0};  // src: GUESS (medium)
     char* dev = (char*)owner->unk48;  // src: GUESS (medium)
-    ((void (*)(void*, void*, const void**, void*))(*(ID3D11Device_vtbl**)dev)->CreateBuffer)(dev, bufDesc, subData, &record->unk08);
+    ((void (*)(void*, void*, const void**, void*))(*(ID3D11Device_vtbl**)dev)->CreateBuffer)(dev, bufDesc, subData, &record->indexBuffer);
 
     return record;  // src: GUESS (low)
 }

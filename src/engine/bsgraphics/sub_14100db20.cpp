@@ -76,17 +76,17 @@ extern "C" BSGraphicsHandleBlock* sub_14100db20(Opaque_14100db20_ctx* ctx /* src
         result = mem;
         void* volatile memVol = mem;  // src: GUESS (low)
         if (mem) {
-            mem->unk00 = 0;
+            mem->texture = 0;
             mem->unk08 = 0;
-            mem->unk10 = 0;
+            mem->shaderResourceView = 0;
             mem->handle = 0;
         } else {
             result = 0;
         }
         result->handle = 1;
-        *(unsigned long long*)&result->unk00 = handle;
+        *(unsigned long long*)&result->texture = handle;
         if (mode == 3) {
-            result->unk10 = 0;
+            result->shaderResourceView = 0;
         } else {
             Out out;  // src: GUESS (medium)
             out.v16 = 0;
@@ -94,7 +94,7 @@ extern "C" BSGraphicsHandleBlock* sub_14100db20(Opaque_14100db20_ctx* ctx /* src
             out.v14 = 2;
             out.v15 = request.v18;
             char* service2 = (char*)BSGraphics_pDevice;  // src: GUESS (medium)
-            ((void (*)(void*, unsigned long long, void*, void*))(*(ID3D11Device_vtbl**)service2)->CreateShaderResourceView)(service2, handle, &out, &*(unsigned long long*)&result->unk10);
+            ((void (*)(void*, unsigned long long, void*, void*))(*(ID3D11Device_vtbl**)service2)->CreateShaderResourceView)(service2, handle, &out, &*(unsigned long long*)&result->shaderResourceView);
         }
     }
     return result;

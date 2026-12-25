@@ -236,9 +236,9 @@ long long BSPathingLocation::IsCloseTo(Struct_141207fd0* aOtherLoc /* name src: 
 bool BSPathingLocation::AreAllMeshesReachable() {
     SKD_FN(1411b84b0);
     PathingLocationRecord* self = (PathingLocationRecord*)this;
-    bool hasEntries = self->unk10 != nullptr;  // src: GUESS (medium) nonzero check on self+0x10
+    bool hasEntries = self->navMeshInfo != nullptr;  // src: GUESS (medium) nonzero check on self+0x10
     if (hasEntries) return hasEntries;
-    Owner* owner = (Owner*)self->unk18;
+    Owner* owner = (Owner*)self->candidateNavMeshInfos;
     if (!owner) return hasEntries;
     uint32_t count = owner->count;
     if (!count) return hasEntries;
@@ -251,16 +251,16 @@ bool BSPathingLocation::AreAllMeshesReachable() {
             Functor f = {BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable, &closure.base};
             BSTArrayBase_InitialReserve(&closure.base.size, &f, count, 8);
         }
-        uint64_t first = *(((Owner*)self->unk18))->data;  // src: GUESS (medium) seed entry
+        uint64_t first = *(((Owner*)self->candidateNavMeshInfos))->data;  // src: GUESS (medium) seed entry
         Push(closure, first);
 
         for (uint16_t i = 0; i < nIds; ++i) {  // src: GUESS (high) id loop index
-            uint64_t resolved = Resolve((Struct_1411b84b0_Resolve_e*)*(char**)(((Owner*)self->unk18))->data, i);  // src: GUESS (medium)
-            if (Contains((Owner*)self->unk18, resolved))
+            uint64_t resolved = Resolve((Struct_1411b84b0_Resolve_e*)*(char**)(((Owner*)self->candidateNavMeshInfos))->data, i);  // src: GUESS (medium)
+            if (Contains((Owner*)self->candidateNavMeshInfos, resolved))
                 Push(closure, resolved);
         }
 
-        if (closure.base.size != (((Owner*)self->unk18))->count) {
+        if (closure.base.size != (((Owner*)self->candidateNavMeshInfos))->count) {
             bool changed;  // src: GUESS (high) fixed-point loop flag
             do {
                 changed = false;
@@ -269,7 +269,7 @@ bool BSPathingLocation::AreAllMeshesReachable() {
                     uint16_t entryIdCount = entry->unk22;  // src: GUESS (medium) id count of entry
                     for (uint16_t k = 0; k < entryIdCount; ++k) {  // src: GUESS (high) id loop index
                         uint64_t resolved = Resolve((Struct_1411b84b0_Resolve_e*)entry, k);  // src: GUESS (medium)
-                        if (Contains((Owner*)self->unk18, resolved) && !ScrapContains(closure, resolved)) {
+                        if (Contains((Owner*)self->candidateNavMeshInfos, resolved) && !ScrapContains(closure, resolved)) {
                             Push(closure, resolved);
                             changed = true;
                         }
@@ -277,7 +277,7 @@ bool BSPathingLocation::AreAllMeshesReachable() {
                 }
             } while (changed);
         }
-        covered = closure.base.size == (((Owner*)self->unk18))->count;
+        covered = closure.base.size == (((Owner*)self->candidateNavMeshInfos))->count;
     }
     return covered;  // src: GUESS (low)
 }

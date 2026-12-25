@@ -24,11 +24,11 @@ extern "C" BSEventNotifyControl sub_140662c90(_A0xd351a927__ScriptArchiveRegiste
     // args[0] is the archive name, args[1] the ref-counted object delivered with it
     if (_stricmp((const char*)args->unk00, "Skyrim - Misc.bsa") == 0) {
         int* newObj = (int*)args->unk08;  // src: GUESS (medium)
-        int* prevObj = (int*)self->unk08;  // src: GUESS (medium)
+        int* prevObj = (int*)self->miscArchive;  // src: GUESS (medium)
         if (newObj != prevObj) {
             // take a reference on the new object before publishing it
             if (newObj != 0) _InterlockedIncrement((volatile long*)newObj);
-            self->unk08 = newObj;
+            self->miscArchive = newObj;
             if (prevObj != 0) {
                 // drop the old reference; free it when this was the last one
                 if (_InterlockedExchangeAdd((volatile long*)prevObj, -1) == 1) {
@@ -37,7 +37,7 @@ extern "C" BSEventNotifyControl sub_140662c90(_A0xd351a927__ScriptArchiveRegiste
                 }
             }
         }
-        EmptyFunction_c6660(self->unk08, (long long)(fArchiveInitBufferMB_Papyrus * 1024.0f * 1024.0f));
+        EmptyFunction_c6660(self->miscArchive, (long long)(fArchiveInitBufferMB_Papyrus * 1024.0f * 1024.0f));
     }
     return BSEventNotifyControl::kContinue;
 }

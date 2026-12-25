@@ -25,9 +25,9 @@ extern "C" int sub_14117a120(MenuCursorState* self /* src: GUESS (medium) */) {
     unsigned tlsIndex = g_tls_index;  // src: GUESS (medium)
     char* tlsBase = (char*)*(void**)((char*)__readgsqword(0x58) + (unsigned long long)tlsIndex * 8);  // src: GUESS (medium)
     TagScope ts(tlsBase);  // src: GUESS (medium) (RAII guard that restores the TLS tag on exit)
-    float centerX = (self->unk14 + self->unk0C) * 0.5f;  // src: GUESS (medium)
+    float centerX = (self->maxCursorX + self->minCursorX) * 0.5f;  // src: GUESS (medium)
     self->cursorX = centerX;
-    float centerY = (self->unk18 + self->unk10) * 0.5f;  // src: GUESS (medium)
+    float centerY = (self->maxCursorY + self->minCursorY) * 0.5f;  // src: GUESS (medium)
     self->cursorY = centerY;
     InterfaceStrings* mgr = g_pInterfaceStrings;  // src: GUESS (low)
     void* node = sub_141172c40(g_BSInputDeviceManager_ctor_ptr, 1, 0, centerX, centerY, 0.0f, 0);  // src: GUESS (low)

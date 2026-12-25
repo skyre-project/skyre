@@ -691,8 +691,8 @@ void TESWaterSystem::UpdateWaterDisplacementGeometry() {
         float fy1 = rect.y1;  // src: GUESS (low) (rect max y as float)
         float inv4096 = 1.0f / 4096.0f;  // src: GUESS (medium) (1/4096 scale constant)
         g_TESWaterSystem_UpdateWaterDisplacementGeometry_float_7 = (y - fy0) / (fy1 - fy0);
-        g_TESWaterSystem_UpdateWaterDisplacementGeometry_float_8 = *(int*)&this->unk018;
-        g_TESWaterSystem_UpdateWaterDisplacementGeometry_float_9 = *(int*)&this->unk01C;
+        g_TESWaterSystem_UpdateWaterDisplacementGeometry_float_8 = *(int*)&this->flowMapOffsetX;
+        g_TESWaterSystem_UpdateWaterDisplacementGeometry_float_9 = *(int*)&this->flowMapOffsetY;
         g_TESWaterSystem_UpdateWaterDisplacementGeometry_float_4 = x * inv4096;
         g_TESWaterSystem_UpdateWaterDisplacementGeometry_float_5 = y * inv4096;
     }

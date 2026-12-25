@@ -42,7 +42,7 @@ struct BSResource__AsyncStream : public BSResource__StreamBase {
 
     // flat union member was: const BSResource__AsyncStream_vtbl* vtbl;     // classhdr: vtable access
 
-    uint32_t unk18;                           // 18  std::uint32_t
+    uint32_t minPacketSize;                   // 18  std::uint32_t  // src: GUESS (confidence: high) (set from DoGetMinimumAsyncPacketSize, used to align the buffer size)
     unsigned char _pad_1C[0x4];
 
     // ---- class methods (classhdr.py) ----
@@ -55,4 +55,4 @@ static_assert(sizeof(BSResource__AsyncStream) == 0x20, "BSResource__AsyncStream 
 static_assert(offsetof(BSResource__AsyncStream, totalSize) == 0x08, "BSResource__AsyncStream layout");
 static_assert(offsetof(BSResource__AsyncStream, unk0C) == 0x0C, "BSResource__AsyncStream layout");
 static_assert(offsetof(BSResource__AsyncStream, flags) == 0x10, "BSResource__AsyncStream layout");
-static_assert(offsetof(BSResource__AsyncStream, unk18) == 0x18, "BSResource__AsyncStream layout");
+static_assert(offsetof(BSResource__AsyncStream, minPacketSize) == 0x18, "BSResource__AsyncStream layout");

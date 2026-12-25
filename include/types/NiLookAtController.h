@@ -109,7 +109,7 @@ struct NiLookAtController : public NiTimeController {
 
     // flat union member was: const NiLookAtController_vtbl* vtbl;          // classhdr: vtable access
 
-    uint16_t unk48;                           // 48  std::uint16_t
+    uint16_t lookAtFlags;                     // 48  std::uint16_t  // src: GUESS (confidence: high) (16-bit flags saved and loaded; bit 0 decides whether Update flips the direction)
     unsigned char _pad_4A[0x6];
     NiAVObject* lookAt;                       // 50  (FO4_PDB: NiAVObject)  // src: FNV_XBOX_PDB +0x50 (old: unk50)
 
@@ -138,5 +138,5 @@ static_assert(offsetof(NiLookAtController, scaledTime) == 0x30, "NiLookAtControl
 static_assert(offsetof(NiLookAtController, unk34) == 0x34, "NiLookAtController layout");
 static_assert(offsetof(NiLookAtController, target) == 0x38, "NiLookAtController layout");
 static_assert(offsetof(NiLookAtController, next) == 0x40, "NiLookAtController layout");
-static_assert(offsetof(NiLookAtController, unk48) == 0x48, "NiLookAtController layout");
+static_assert(offsetof(NiLookAtController, lookAtFlags) == 0x48, "NiLookAtController layout");
 static_assert(offsetof(NiLookAtController, lookAt) == 0x50, "NiLookAtController layout");

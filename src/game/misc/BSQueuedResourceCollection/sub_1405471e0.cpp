@@ -95,9 +95,9 @@ extern "C" unsigned int sub_1405471e0(Opaque_1405471e0_a1* a1, BSResourceCacheEn
     unsigned int res = 1;
     SmartPtr sp57;
     SmartPtr sp56;
-    SmartPtr sp59(((RefObj*)a2->unk20));
+    SmartPtr sp59(((RefObj*)a2->stream));
 
-    while (!BSTSmartPointer_CompareExchange_51e20(&a2->unk20, &sp59.p, &sp57.p) || !sp59.p) {
+    while (!BSTSmartPointer_CompareExchange_51e20(&a2->stream, &sp59.p, &sp57.p) || !sp59.p) {
         if (sp57.p) {
             *a5 = sp57;
             return 0;

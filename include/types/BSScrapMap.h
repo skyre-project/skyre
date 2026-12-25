@@ -34,9 +34,9 @@ struct BSScrapMap : public BSMapBase {
 
     // flat union member was: const BSScrapMap_vtbl* vtbl;                  // classhdr: vtable access
 
-    uint32_t unk18;                           // 18  std::uint32_t
+    uint32_t entryCount;                      // 18  std::uint32_t  // src: GUESS (confidence: high) (incremented on insert and zeroed when the buckets are freed)
     unsigned char _pad_1C[0x4];
-    void* unk20;                              // 20
+    void* scrapHeap;                          // 20  // src: GUESS (confidence: high) (the ScrapHeap that the bucket array is returned to)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void Destruct_1401edcb0();               // sub_1401edcb0
@@ -61,5 +61,5 @@ struct BSScrapMap : public BSMapBase {
 static_assert(sizeof(BSScrapMap) == 0x28, "BSScrapMap layout");
 static_assert(offsetof(BSScrapMap, bucketCount) == 0x08, "BSScrapMap layout");
 static_assert(offsetof(BSScrapMap, buckets) == 0x10, "BSScrapMap layout");
-static_assert(offsetof(BSScrapMap, unk18) == 0x18, "BSScrapMap layout");
-static_assert(offsetof(BSScrapMap, unk20) == 0x20, "BSScrapMap layout");
+static_assert(offsetof(BSScrapMap, entryCount) == 0x18, "BSScrapMap layout");
+static_assert(offsetof(BSScrapMap, scrapHeap) == 0x20, "BSScrapMap layout");

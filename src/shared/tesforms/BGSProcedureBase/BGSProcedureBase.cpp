@@ -257,9 +257,9 @@ void BGSProcedureBase::Load(TESFile* apFile /* name src: FO4_PDB */) {
 void BGSProcedureBase::SetParameterListToPointerMode(char* aPackageDataList /* name src: FO4_PDB */, bool bmode /* name src: FO4_PDB */) {
     SKD_FN(14045be70);
     if (bmode) {
-        if (this->unk20 != 0)
+        if (this->parametersArePointers != 0)
             return;
-        this->unk20 = 1;
+        this->parametersArePointers = 1;
         uint32_t count = this->parameters.size;  // src: GUESS (medium)
         if (count == 0)
             return;
@@ -268,9 +268,9 @@ void BGSProcedureBase::SetParameterListToPointerMode(char* aPackageDataList /* n
         for (; it != end; ++it)
             *it = BGSPackageDataList_GetByUID((Struct_14044bcd0*)aPackageDataList, *(unsigned char*)it);
     } else {
-        if (this->unk20 == 0)
+        if (this->parametersArePointers == 0)
             return;
-        this->unk20 = 0;
+        this->parametersArePointers = 0;
         uint32_t count = this->parameters.size;  // src: GUESS (medium)
         if (count == 0)
             return;
@@ -296,7 +296,7 @@ unsigned int BGSProcedureBase::Validate(void** arContext /* name src: FO4_PDB */
         if (((bool (*)(void*, unsigned))(*(const BGSProcedureBase_vtbl**)this)->GetParamRequired)(this, i)) {
             char* entry = (char*)&((Struct_14045bf20_parameters_el*)(*(void**)&this->parameters))[(size_t)i];  // src: GUESS (medium) -- 8-byte entry at index i
             void* resolved;  // src: GUESS (medium) -- object to test with the 0x28 vfunc
-            if (this->unk20)
+            if (this->parametersArePointers)
                 resolved = *(void**)entry;
             else
                 resolved = (void*)BGSPackageDataList_GetByUID(resolver, *(unsigned char*)entry);
@@ -380,7 +380,7 @@ BGSProcedureBase* BGSProcedureBase::Construct_14045eaa0() noexcept {
     (*(void**)this) = vtbl_1418c8af8;
     BSTArrayHeapAllocator_ctor(&this->parameters);
     BSTArrayBase_ctor(&this->parameters.size);
-    this->unk20 = 0;
+    this->parametersArePointers = 0;
     this->flags = 0;
     this->flagOverrides = 0;
     return this;
@@ -425,7 +425,7 @@ done:
     *arpLocation = 0;
     char* entryPtr = (char*)&((void**)this->parameters.data)[aiParamIndex];  // src: GUESS (low)
     long long entry;  // src: GUESS (low)
-    if (this->unk20)
+    if (this->parametersArePointers)
         entry = *(long long*)entryPtr;
     else
         entry = ((long long (*)(long long, unsigned char))BGSPackageDataList_GetByUID)((((long long*)arContext->params))[2], *entryPtr);

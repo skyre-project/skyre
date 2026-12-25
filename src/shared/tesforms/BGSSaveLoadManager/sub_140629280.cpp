@@ -108,11 +108,11 @@ extern "C" Struct_140629280* sub_140629280(BGSSaveLoadManager* mgr /* src: GUESS
         else
             entry = 0;
 
-        if (!saveInfo->unk18A && saveInfo->unk160) {
+        if (!saveInfo->unk18A && saveInfo->headerData) {
             alignas(8) char buf[0x28];  // BGSLoadGameBuffer: +8 data, +0x10 heap, +0x18 capacity, +0x20 size, +0x24 pos
             BGSLoadGameBuffer_ctor(buf);
-            unsigned blobSize = saveInfo->unk184;  // src: GUESS (medium)
-            const Opaque_140629280_blob* blob = (Opaque_140629280_blob*)*(const void**)&saveInfo->unk160;  // src: GUESS (medium)
+            unsigned blobSize = saveInfo->headerDataSize;  // src: GUESS (medium)
+            const Opaque_140629280_blob* blob = (Opaque_140629280_blob*)*(const void**)&saveInfo->headerData;  // src: GUESS (medium)
             void* data;  // src: GUESS (medium)
             if (((Struct_140629280_buf*)buf)->unk18 >= blobSize) {
                 data = ((Struct_140629280_buf*)buf)->unk08;

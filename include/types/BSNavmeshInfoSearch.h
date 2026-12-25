@@ -32,9 +32,9 @@ struct BSNavmeshInfoSearch : public AStarSearch {
     // flat union member was: const BSNavmeshInfoSearch_vtbl* vtbl;         // classhdr: vtable access
 
     unsigned char _pad_158[0x90];
-    uint32_t unk1E8;                          // 1E8  std::uint32_t
+    uint32_t connectionCount;                 // 1E8  std::uint32_t  // src: GUESS (confidence: medium) (number of candidates GetNodeConnections put in the array, used as the loop bound)
     unsigned char _pad_1EC[0x4];
-    int8_t unk1F0;                            // 1F0  std::int8_t
+    int8_t isOnTaskletThread;                 // 1F0  std::int8_t  // src: GUESS (confidence: high) (holds the result of IsTaskletThread; the wait loop sleeps periodically when set)
     unsigned char _pad_1F1[0x7];
     uint32_t unk1F8;                          // 1F8  std::uint32_t
     uint32_t unk1FC;                          // 1FC  std::uint32_t
@@ -85,8 +85,8 @@ static_assert(offsetof(BSNavmeshInfoSearch, connectedNodesData) == 0x138, "BSNav
 static_assert(offsetof(BSNavmeshInfoSearch, connectedNodesSize) == 0x140, "BSNavmeshInfoSearch layout");
 static_assert(offsetof(BSNavmeshInfoSearch, isRunningInTasklet) == 0x148, "BSNavmeshInfoSearch layout");
 static_assert(offsetof(BSNavmeshInfoSearch, connectedNodesCount) == 0x150, "BSNavmeshInfoSearch layout");
-static_assert(offsetof(BSNavmeshInfoSearch, unk1E8) == 0x1E8, "BSNavmeshInfoSearch layout");
-static_assert(offsetof(BSNavmeshInfoSearch, unk1F0) == 0x1F0, "BSNavmeshInfoSearch layout");
+static_assert(offsetof(BSNavmeshInfoSearch, connectionCount) == 0x1E8, "BSNavmeshInfoSearch layout");
+static_assert(offsetof(BSNavmeshInfoSearch, isOnTaskletThread) == 0x1F0, "BSNavmeshInfoSearch layout");
 static_assert(offsetof(BSNavmeshInfoSearch, unk1F8) == 0x1F8, "BSNavmeshInfoSearch layout");
 static_assert(offsetof(BSNavmeshInfoSearch, unk1FC) == 0x1FC, "BSNavmeshInfoSearch layout");
 static_assert(offsetof(BSNavmeshInfoSearch, unk200) == 0x200, "BSNavmeshInfoSearch layout");

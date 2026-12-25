@@ -25,7 +25,7 @@ extern "C" long long sub_140242270(_A0x3f954fdf__CollectUsedUniqueIDsVisitor* se
         if (resultKey) {
             bool found = true;  // src: GUESS (low) flag passed to InsertOrUpdate
             Opaque_140242270_extra* extra;  // src: GUESS (low) unused output of InsertOrUpdate
-            sub_14023fc90((char*)SCATTER_BODY(&self->unk08), &resultKey, &found, &extra);
+            sub_14023fc90((char*)SCATTER_BODY(&self->usedUniqueIDs), &resultKey, &found, &extra);
         }
     }
     return 1;

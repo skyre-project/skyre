@@ -40,12 +40,12 @@ struct VATSCameraState : public TESCameraState {
 
     // flat union member was: const VATSCameraState_vtbl* vtbl;             // classhdr: vtable access
 
-    float unk20;                              // 20
+    float angleX;                             // 20  // src: GUESS (confidence: medium) (first of three Euler angles passed to the XYZ rotation builder)
     float unk24;                              // 24
     float unk28;                              // 28
-    float unk2C;                              // 2C
+    float positionX;                          // 2C  // src: GUESS (confidence: high) (x of the state position that looks at the VATS target position)
     float unk30;                              // 30
-    float unk34;                              // 34
+    float positionZ;                          // 34  // src: GUESS (confidence: high) (z of the state position that looks at the VATS target position)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD VATSCameraState* Construct(PlayerCamera* camera /* src: GUESS (medium) */, int id /* src: GUESS (low) */);           // sub_1408ffa20
@@ -60,9 +60,9 @@ static_assert(offsetof(VATSCameraState, pad0C) == 0x0C, "VATSCameraState layout"
 static_assert(offsetof(VATSCameraState, camera) == 0x10, "VATSCameraState layout");
 static_assert(offsetof(VATSCameraState, id) == 0x18, "VATSCameraState layout");
 static_assert(offsetof(VATSCameraState, pad1C) == 0x1C, "VATSCameraState layout");
-static_assert(offsetof(VATSCameraState, unk20) == 0x20, "VATSCameraState layout");
+static_assert(offsetof(VATSCameraState, angleX) == 0x20, "VATSCameraState layout");
 static_assert(offsetof(VATSCameraState, unk24) == 0x24, "VATSCameraState layout");
 static_assert(offsetof(VATSCameraState, unk28) == 0x28, "VATSCameraState layout");
-static_assert(offsetof(VATSCameraState, unk2C) == 0x2C, "VATSCameraState layout");
+static_assert(offsetof(VATSCameraState, positionX) == 0x2C, "VATSCameraState layout");
 static_assert(offsetof(VATSCameraState, unk30) == 0x30, "VATSCameraState layout");
-static_assert(offsetof(VATSCameraState, unk34) == 0x34, "VATSCameraState layout");
+static_assert(offsetof(VATSCameraState, positionZ) == 0x34, "VATSCameraState layout");

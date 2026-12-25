@@ -195,23 +195,23 @@ char* CombatPathDestinationRef::Construct_1408dbce0(Actor* target /* src: GUESS 
     CombatPathDestinationRef* dest /* src: GUESS (high) */ = this;
     unsigned outHandle;  // src: GUESS (low)
     float pos[4];  // src: GUESS (medium) (position vector out-param)
-    dest->unk00 = 0;
-    dest->unk08 = NiPoint3_ZERO;
-    dest->unk0C = g_HighProcessData_ctor_float;
-    dest->unk10 = g_HighProcessData_ctor_float_2;
-    dest->unk20 = radius;
+    dest->targetHandle = 0;
+    dest->locationX = NiPoint3_ZERO;
+    dest->locationY = g_HighProcessData_ctor_float;
+    dest->locationZ = g_HighProcessData_ctor_float_2;
+    dest->destinationRadius = radius;
     *(unsigned long long*)((Struct_1408dbce0_dest_2*)dest)->unk24 = 0;
-    dest->unk18 = 0;
-    dest->unk00 = *target->GetHandle(&outHandle);  // src: GUESS (low)
+    dest->locationSpace = 0;
+    dest->targetHandle = *target->GetHandle(&outHandle);  // src: GUESS (low)
     pos[0] = 0.0f;
     pos[1] = 0.0f;
     pos[2] = 0.0f;
     CombatUtilities::CalculateAnticipatedLocation(target, fCombatAnticipateTime, pos);
     TESWorldSpace* baseRef = target->GetSpace();  // src: GUESS (medium) (GetBaseRef result)
-    dest->unk08 = pos[0];
-    dest->unk18 = baseRef;
-    dest->unk10 = pos[2];
-    dest->unk0C = pos[1];
+    dest->locationX = pos[0];
+    dest->locationSpace = baseRef;
+    dest->locationZ = pos[2];
+    dest->locationY = pos[1];
     return (char*)dest;  // src: GUESS (low)
 }
 
@@ -221,9 +221,9 @@ void CombatPathDestinationRef::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS 
     SKD_FN(1408dbfe0);
     CombatPathDestinationRef* self /* src: GUESS (medium) */ = this;
     stream->LoadFormID_14017a940((unsigned*)self);
-    BGSWorldLocation_LoadGame(&self->unk08, stream);
-    stream->LoadDataEndian(&self->unk20, 4);  // reads 4 bytes from stream into self+0x20
-    AITimer_LoadGame(&self->unk24, stream);
+    BGSWorldLocation_LoadGame(&self->locationX, stream);
+    stream->LoadDataEndian(&self->destinationRadius, 4);  // reads 4 bytes from stream into self+0x20
+    AITimer_LoadGame(&self->updateStartTime, stream);
 }
 
 // sub_1408dc040  name: CombatPathDestinationRef::UpdateRef  // src: LE_MAP (?UpdateRef@CombatPathDestinationRef@@IAE_NPAVCombatPath@@@Z, matched within its source file (tools: small pool), confidence: medium: score 10.8, gap 5.6)
@@ -253,7 +253,7 @@ uint8_t CombatPathDestinationRef::UpdateRef(CombatPathT* srcRec /* src: GUESS (l
         q.zero = 0;
 
         bool gotPos = false;
-        if (state->unk00 == obj1->currentCombatTarget) {
+        if (state->targetHandle == obj1->currentCombatTarget) {
             CombatController* p160 = obj1->combatController;
             if (((Struct_1408dc040_state_v*)p160->state)->unk07 == 0) {
                 if (obj2->formType == FormType::kActorCharacter) {
@@ -279,17 +279,17 @@ uint8_t CombatPathDestinationRef::UpdateRef(CombatPathT* srcRec /* src: GUESS (l
         pd.ptr = (char*)cellOrWorld;
 
         float thresh = fCombatPathingRefLocationUpdateDistance;
-        float distSq = BGSWorldLocation_GetDistanceSquared(&pd, &state->unk08);
+        float distSq = BGSWorldLocation_GetDistanceSquared(&pd, &state->locationX);
         if (distSq > thresh * thresh) {
-            state->unk08 = pd.x;
-            state->unk0C = pd.y;
-            state->unk10 = pd.z;
-            state->unk18 = pd.ptr;
+            state->locationX = pd.x;
+            state->locationY = pd.y;
+            state->locationZ = pd.z;
+            state->locationSpace = pd.ptr;
             updated = 1;
         }
 
         float res = CombatAIFormulas_CalcPathRefLocationUpdateTime(obj1, (Actor*)obj2);
-        state->unk24 = AITimer_fTimer;
+        state->updateStartTime = AITimer_fTimer;
         state->unk28 = res;
     }
 

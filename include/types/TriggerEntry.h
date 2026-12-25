@@ -32,9 +32,9 @@ struct TriggerEntry : public bhkTTNode {
     void* unk18;                              // 18
     uint32_t unk20;                           // 20  std::uint32_t
     unsigned char _pad_24[0x4];
-    uint8_t unk28[16];                        // 28  std::uint8_t [0x10]
+    uint8_t visitors[16];                     // 28  std::uint8_t [0x10]  // src: GUESS (confidence: high) (set of forms inside, tested on entry and swept for those who left)
     unsigned char _pad_38[0x20];
-    int64_t unk58;                            // 58  std::int64_t
+    int64_t lastNewVisitorTime;               // 58  std::int64_t  // src: GUESS (confidence: medium) (set when an update finds newcomers, compared with the event delay)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD TriggerEntry* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140408a30
@@ -46,5 +46,5 @@ struct TriggerEntry : public bhkTTNode {
 static_assert(sizeof(TriggerEntry) == 0x60, "TriggerEntry layout");
 static_assert(offsetof(TriggerEntry, unk18) == 0x18, "TriggerEntry layout");
 static_assert(offsetof(TriggerEntry, unk20) == 0x20, "TriggerEntry layout");
-static_assert(offsetof(TriggerEntry, unk28) == 0x28, "TriggerEntry layout");
-static_assert(offsetof(TriggerEntry, unk58) == 0x58, "TriggerEntry layout");
+static_assert(offsetof(TriggerEntry, visitors) == 0x28, "TriggerEntry layout");
+static_assert(offsetof(TriggerEntry, lastNewVisitorTime) == 0x58, "TriggerEntry layout");

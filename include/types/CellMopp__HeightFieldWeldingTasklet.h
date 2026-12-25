@@ -31,7 +31,7 @@ struct CellMopp__HeightFieldWeldingTasklet : public BSWin32TaskletData {
 
     // flat union member was: const CellMopp__HeightFieldWeldingTasklet_vtbl* vtbl; // classhdr: vtable access
 
-    void* unk28;                              // 28
+    void* moppShape;                          // 28  // src: GUESS (confidence: medium) (welding info is computed for its child shape, then it is released)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void ReleaseRef();                       // sub_1403fb2f0
@@ -46,4 +46,4 @@ static_assert(offsetof(CellMopp__HeightFieldWeldingTasklet, groupData) == 0x10, 
 static_assert(offsetof(CellMopp__HeightFieldWeldingTasklet, runOnStartup) == 0x18, "CellMopp__HeightFieldWeldingTasklet layout");
 static_assert(offsetof(CellMopp__HeightFieldWeldingTasklet, taskLock) == 0x1C, "CellMopp__HeightFieldWeldingTasklet layout");
 static_assert(offsetof(CellMopp__HeightFieldWeldingTasklet, link) == 0x20, "CellMopp__HeightFieldWeldingTasklet layout");
-static_assert(offsetof(CellMopp__HeightFieldWeldingTasklet, unk28) == 0x28, "CellMopp__HeightFieldWeldingTasklet layout");
+static_assert(offsetof(CellMopp__HeightFieldWeldingTasklet, moppShape) == 0x28, "CellMopp__HeightFieldWeldingTasklet layout");

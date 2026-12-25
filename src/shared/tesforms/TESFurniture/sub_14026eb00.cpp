@@ -8,7 +8,7 @@ extern "C" BSFurnitureMarkerNode* BSFurnitureMarkerNode_FindBSFurnitureMarkerNod
 extern "C" unsigned int sub_14026eb00(BSFadeNode* self /* src: GUESS (low) */) {
     BSFurnitureMarkerNode* marker = BSFurnitureMarkerNode_FindBSFurnitureMarkerNode(self);  // src: GUESS (medium) (result of sub_140ff13d0)
     if (marker != nullptr) {
-        return marker->unk28;
+        return marker->markerCount;
     }
     return 0;
 }

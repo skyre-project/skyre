@@ -165,7 +165,7 @@ BGSAIWorldLocationRefRadius* BGSPackageDataRefOLD::AllocateLocation() {
     // Tag the allocations made while resolving the handle
     TagScope tag(0x73);  // src: GUESS (medium)
     BGSAIWorldLocationRefRadius* result = nullptr;  // src: GUESS (high)
-    unsigned handle = this->unk18;  // src: GUESS (medium)
+    unsigned handle = this->refHandle;  // src: GUESS (medium)
     HandleGuard ref;  // src: GUESS (medium)
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&handle, &ref.p);
     if (ref.p) {
@@ -178,7 +178,7 @@ BGSAIWorldLocationRefRadius* BGSPackageDataRefOLD::AllocateLocation() {
 __int64 BGSPackageDataRefOLD::GetAcquireType() {
     SKD_FN(14044dc70);
     __int64 payload = 0;  // src: GUESS (medium)
-    unsigned handle = this->unk18;  // src: GUESS (high)
+    unsigned handle = this->refHandle;  // src: GUESS (high)
     Struct_14044dc70_record* record = 0;  // src: GUESS (medium)
     // Resolve the handle to its record via the handle manager (GetSmartPointer).
     try {
@@ -201,7 +201,7 @@ __int64 BGSPackageDataRefOLD::GetAcquireType() {
 // sub_14044dcf0  name: BGSPackageDataRefOLD::IsValidTarget  // src: FO4_PDB (BGSPackageDataRefOLD::IsValidTarget, vtable sim 0.80)
 unsigned int BGSPackageDataRefOLD::IsValidTarget(Opaque_14044dcf0_unused* unused /* src: GUESS (low) */, char* expected /* src: GUESS (medium) */) {
     SKD_FN(14044dcf0);
-    unsigned handle = this->unk18;  // src: GUESS (medium)
+    unsigned handle = this->refHandle;  // src: GUESS (medium)
     Struct_14044dcf0_smartPtr* smartPtr = 0;  // src: GUESS (medium)
     // BSPointerHandleManagerInterface::GetSmartPointer: resolves the handle and takes a reference
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&handle, (char**)&smartPtr);
@@ -253,7 +253,7 @@ unsigned BGSPackageDataRefOLD::InternalLoad(TESFile* file /* src: GUESS (medium)
         file->NextChunk();
         if (((char*)file)[0x2E9]) dataStruct = _byteswap_ulong(dataStruct);  // flag at 0x2E9 likely marks big-endian data
         subRecordType = dataStruct;
-        this->unk18 = dataStruct;
+        this->refHandle = dataStruct;
     }
     return subRecordType;  // src: GUESS (low)
 }

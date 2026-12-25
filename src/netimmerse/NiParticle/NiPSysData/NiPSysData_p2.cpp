@@ -118,7 +118,7 @@ long long NiPSysData::CopyMembers(NiPSysData* pkDest /* name src: FO4_PDB */, Ni
         pkDest->ReplaceSubTextureOffsets(subtextureOffsetsCopy, this->subTextureOffsetsCount);
     }
     pkDest->aspectRatio = this->aspectRatio;
-    *(char*)&pkDest->unk88 = *(char*)&this->unk88;
+    *(char*)&pkDest->velocityAlignStretchFlags = *(char*)&this->velocityAlignStretchFlags;
     ((Struct_140faa990_pkDest*)pkDest)->unk89 = ((Struct_140faa990_pkDest*)this)->unk89;
     pkDest->speedToAspectAspect2 = this->speedToAspectAspect2;
     pkDest->speedToAspectAspect1 = this->speedToAspectAspect1;
@@ -141,7 +141,7 @@ long long NiPSysData::CopyMembers(NiPSysData* pkDest /* name src: FO4_PDB */, Ni
     crt_NiFree((char*)pkDest->rotationSpeeds);
     pkDest->rotationSpeeds = speedsCopy;
     pkDest->addedParticleCount = this->addedParticleCount;
-    pkDest->unkA2 = this->unkA2;
+    pkDest->addedParticleBaseIndex = this->addedParticleBaseIndex;
     int savedBoundTail = *(int*)&this->bound.radius;  // this: GUESS (low)
     pkDest->bound.center.x = this->bound.center.x;
     pkDest->bound.center.y = this->bound.center.y;

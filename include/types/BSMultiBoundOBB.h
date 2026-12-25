@@ -111,7 +111,7 @@ struct BSMultiBoundOBB : public BSMultiBoundAABB {
     // flat union member was: const BSMultiBoundOBB_vtbl* vtbl;             // classhdr: vtable access
 
     clib::NiMatrix3 rotation;                 // 40  NiMatrix3
-    bool unk64;                               // 64
+    bool isAxisAligned;                       // 64  // src: GUESS (confidence: high) (LoadBinary stores the axis-aligned test of the rotation; AABB paths use it)
     uint8_t pad65;                            // 65  std::uint8_t
     uint16_t pad66;                           // 66  std::uint16_t
 
@@ -140,6 +140,6 @@ static_assert(offsetof(BSMultiBoundOBB, size) == 0x2C, "BSMultiBoundOBB layout")
 static_assert(offsetof(BSMultiBoundOBB, pad38) == 0x38, "BSMultiBoundOBB layout");
 static_assert(offsetof(BSMultiBoundOBB, pad3C) == 0x3C, "BSMultiBoundOBB layout");
 static_assert(offsetof(BSMultiBoundOBB, rotation) == 0x40, "BSMultiBoundOBB layout");
-static_assert(offsetof(BSMultiBoundOBB, unk64) == 0x64, "BSMultiBoundOBB layout");
+static_assert(offsetof(BSMultiBoundOBB, isAxisAligned) == 0x64, "BSMultiBoundOBB layout");
 static_assert(offsetof(BSMultiBoundOBB, pad65) == 0x65, "BSMultiBoundOBB layout");
 static_assert(offsetof(BSMultiBoundOBB, pad66) == 0x66, "BSMultiBoundOBB layout");

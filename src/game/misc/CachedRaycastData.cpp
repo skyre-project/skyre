@@ -248,10 +248,10 @@ bool* CachedRaycastData::castRay(bool* outHit /* src: GUESS (medium) */, Opaque_
     ray.from[3] = _mm_cvtss_f32(_mm_shuffle_ps(scaledStart, scaledStart, 0xFF));
     ray.to = scaledEnd;
 
-    hkpWorldObject* colObj = (hkpWorldObject*)this->unk10;  // src: GUESS (medium)
+    hkpWorldObject* colObj = (hkpWorldObject*)this->shapePhantom;  // src: GUESS (medium)
     if (colObj && !this->useWorldRaycast) {
         WorldLockGuard guard((char*)colObj->world);  // src: GUESS (medium)
-        hkpCachingShapePhantomRay_castRay_96bd0(this->unk10, &ray, &ray.normal);
+        hkpCachingShapePhantomRay_castRay_96bd0(this->shapePhantom, &ray, &ray.normal);
     } else if (this->rigidBody && !this->useWorldRaycast) {
         bhkWorldM* worldWrap = this->worldM;  // src: GUESS (medium)
         char* hkWorld = worldWrap
@@ -313,7 +313,7 @@ void CachedRaycastData::ExtractCastInfo(unsigned* refHandle /* src: GUESS (high)
 
     *(unsigned short*)&this->useWorldRaycast = 0x101;
     this->refrHandle = BSUntypedPointerHandle_16_10_hNull;
-    this->unk10 = nullptr;
+    this->shapePhantom = nullptr;
     this->rigidBody = nullptr;
     this->worldM = nullptr;
     this->group = 0;
@@ -348,7 +348,7 @@ void CachedRaycastData::ExtractCastInfo(unsigned* refHandle /* src: GUESS (high)
                             if (nextObj) {
                                 LockGuard lock2((char*)this->worldM);
                                 if (((unsigned int (*)(char*))(*(const hkpPhantom_vtbl**)nextObj)->getType)(nextObj) == 2) {
-                                    this->unk10 = nextObj;
+                                    this->shapePhantom = nextObj;
                                 }
                             }
                         }

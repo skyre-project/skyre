@@ -43,10 +43,10 @@ struct LookHandler : public PlayerInputHandler {
     uint32_t unk10;                           // 10  std::uint32_t
     uint32_t pad14;                           // 14  std::uint32_t
     clib::SixaxisEvent sixaxisEvent;          // 18  SixaxisEvent
-    float unkA8;                              // A8
-    float unkAC;                              // AC
-    int32_t unkB0;                            // B0  std::int32_t
-    uint32_t unkB4;                           // B4  std::uint32_t
+    float smoothedPitchDelta;                 // A8  // src: GUESS (confidence: high) (smoothed with the last value, passed to AdjustLookPitch and stored back)
+    float smoothedHeadingDelta;               // AC  // src: GUESS (confidence: high) (smoothed with the last value, passed to ModHeading and stored back)
+    int32_t activeSixaxisID;                  // B0  std::int32_t  // src: GUESS (confidence: medium) (event +28 value of the last sixaxis sample, -1 if none; matched to later events)
+    uint32_t sixaxisSampleCount;              // B4  std::uint32_t  // src: GUESS (confidence: medium) (reset to 0, incremented per applied sample and checked against a minimum)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD LookHandler* DeletingDtor(unsigned char flags);       // sub_1407b1bc0
@@ -64,7 +64,7 @@ static_assert(offsetof(LookHandler, pad0C) == 0x0C, "LookHandler layout");
 static_assert(offsetof(LookHandler, unk10) == 0x10, "LookHandler layout");
 static_assert(offsetof(LookHandler, pad14) == 0x14, "LookHandler layout");
 static_assert(offsetof(LookHandler, sixaxisEvent) == 0x18, "LookHandler layout");
-static_assert(offsetof(LookHandler, unkA8) == 0xA8, "LookHandler layout");
-static_assert(offsetof(LookHandler, unkAC) == 0xAC, "LookHandler layout");
-static_assert(offsetof(LookHandler, unkB0) == 0xB0, "LookHandler layout");
-static_assert(offsetof(LookHandler, unkB4) == 0xB4, "LookHandler layout");
+static_assert(offsetof(LookHandler, smoothedPitchDelta) == 0xA8, "LookHandler layout");
+static_assert(offsetof(LookHandler, smoothedHeadingDelta) == 0xAC, "LookHandler layout");
+static_assert(offsetof(LookHandler, activeSixaxisID) == 0xB0, "LookHandler layout");
+static_assert(offsetof(LookHandler, sixaxisSampleCount) == 0xB4, "LookHandler layout");

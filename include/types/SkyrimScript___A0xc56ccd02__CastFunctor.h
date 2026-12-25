@@ -18,7 +18,7 @@ struct SkyrimScript___A0xc56ccd02__CastFunctor {
     uint32_t _refCount;                       // 08  mutable volatile std::uint32_t
     uint32_t stackID;                         // 0C  VMStackID
     void* spell;                              // 10  // src: EXE +0x10 (old: unk10)
-    uint8_t unk18[4];                         // 18  std::uint8_t [0x4]
+    uint8_t sourceHandle[4];                  // 18  std::uint8_t [0x4]  // src: GUESS (confidence: high) (resolved to the casting reference whose magic caster is used)
     uint8_t unk1C[4];                         // 1C  std::uint8_t [0x4]
     uint32_t refHandle;                       // 20  std::uint32_t  // src: GUESS (confidence: high) +0x20 (old: unk20)
     unsigned char _pad_24[0x4];
@@ -35,7 +35,7 @@ static_assert(sizeof(SkyrimScript___A0xc56ccd02__CastFunctor) == 0x30, "SkyrimSc
 static_assert(offsetof(SkyrimScript___A0xc56ccd02__CastFunctor, _refCount) == 0x08, "SkyrimScript___A0xc56ccd02__CastFunctor layout");
 static_assert(offsetof(SkyrimScript___A0xc56ccd02__CastFunctor, stackID) == 0x0C, "SkyrimScript___A0xc56ccd02__CastFunctor layout");
 static_assert(offsetof(SkyrimScript___A0xc56ccd02__CastFunctor, spell) == 0x10, "SkyrimScript___A0xc56ccd02__CastFunctor layout");
-static_assert(offsetof(SkyrimScript___A0xc56ccd02__CastFunctor, unk18) == 0x18, "SkyrimScript___A0xc56ccd02__CastFunctor layout");
+static_assert(offsetof(SkyrimScript___A0xc56ccd02__CastFunctor, sourceHandle) == 0x18, "SkyrimScript___A0xc56ccd02__CastFunctor layout");
 static_assert(offsetof(SkyrimScript___A0xc56ccd02__CastFunctor, unk1C) == 0x1C, "SkyrimScript___A0xc56ccd02__CastFunctor layout");
 static_assert(offsetof(SkyrimScript___A0xc56ccd02__CastFunctor, refHandle) == 0x20, "SkyrimScript___A0xc56ccd02__CastFunctor layout");
 static_assert(offsetof(SkyrimScript___A0xc56ccd02__CastFunctor, vm) == 0x28, "SkyrimScript___A0xc56ccd02__CastFunctor layout");

@@ -90,7 +90,7 @@ void BSResource__IEntryDB::sub_140ecd7c0(unsigned int count /* src: GUESS (low) 
     SKD_FN(140ecd7c0);
     this->DoMergeLoadsFromTo();
     if (floor < count) {
-        unsigned long long readyIndex = this->unkC8;  // src: GUESS (medium) ready-ring index at this+0xC8
+        unsigned long long readyIndex = this->readyRingIndex;  // src: GUESS (medium) ready-ring index at this+0xC8
         int remaining = count - floor;  // src: GUESS (medium) slots left to process
         unsigned long long slotIndex = readyIndex;  // src: GUESS (medium) ring cursor, advanced per slot
         while (remaining != 0) {

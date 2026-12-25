@@ -17,7 +17,7 @@ extern "C" long long sub_140513730(unsigned long long tableBase /* src: GUESS (m
         if ((unsigned long long)node >= tableBase) {
             result = tableBase + 0x5000;
             if ((unsigned long long)node < tableBase + 0x5000) {
-                BSFixedString_Release(&node->unk20);
+                BSFixedString_Release(&node->name);
                 ReleasePooledNodeRef((NiRefObject*)node->node);
                 ReleasePooledNodeRef((NiRefObject*)node->payload);
                 unsigned spinCount = 0;  // src: GUESS (medium) retry counter for the backoff loop

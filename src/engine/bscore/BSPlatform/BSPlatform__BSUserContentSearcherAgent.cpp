@@ -753,7 +753,7 @@ long long BSPlatform__BSUserContentSearcherAgent::ListSubscribedContent(char* sr
     SKD_FN(14132b310);
     ArgCleanup cleanA2(src);
     long long result = -1;  // src: GUESS (medium) (returned, -1 on failure)
-    if (BSPlatform_BSBethesdaPlatform_IsAvailable((char*)this->unk08)) {
+    if (BSPlatform_BSBethesdaPlatform_IsAvailable((char*)this->bethesdaPlatform)) {
         FullReq req;  // src: GUESS (medium) (request block)
         ResultObj res;  // src: GUESS (medium) (filled by dispatcher)
         {
@@ -780,7 +780,7 @@ long long BSPlatform__BSUserContentSearcherAgent::sub_14132bcb0(char* holder /* 
     {
         Guard g;  // src: GUESS (low)
         g.v = 0;
-        if (sub_1412566d0_2((char*)this->unk08, &g.v)) {
+        if (sub_1412566d0_2((char*)this->bethesdaPlatform, &g.v)) {
             alignas(8) unsigned char frameBuf[0x40];  // frame_fix: retail frame object v9 (v9,v10), class 25
             typedef char outBuf_t[56];
             outBuf_t& outBuf = *reinterpret_cast<outBuf_t*>(frameBuf + 0x0);  // src: GUESS (low)
@@ -791,7 +791,7 @@ long long BSPlatform__BSUserContentSearcherAgent::sub_14132bcb0(char* holder /* 
             char* cb = ((Struct_14132bcb0_holder*)holder)->unk38;  // src: GUESS (medium)
             if (cb)
                 cbResult = (*(long long (**)(char*, char*))(*(char**)cb))(cb, outBuf);
-            result = BSPlatform_BSBethesdaPlatform_RequestCuratedList((char*)this->unk08, g.v, outBuf);
+            result = BSPlatform_BSBethesdaPlatform_RequestCuratedList((char*)this->bethesdaPlatform, g.v, outBuf);
         }
     }
     char* cbOuter = ((Struct_14132bcb0_holder*)holder)->unk38;  // src: GUESS (medium)
@@ -809,10 +809,10 @@ int64_t BSPlatform__BSUserContentSearcherAgent::SearchPlayerContent(char* query 
     EHGuard eh;
     int64_t result = -1;
 
-    if (BSPlatform_BSBethesdaPlatform_IsAvailable((char*)this->unk08)) {
+    if (BSPlatform_BSBethesdaPlatform_IsAvailable((char*)this->bethesdaPlatform)) {
         uint8_t searchReq[1712];  // src: GUESS (medium) request block passed to the search helpers
         sub_141281300(searchReq);
-        sub_141261200(query, ((Struct_14132be60_unk08*)this->unk08)->unk0B, searchReq);
+        sub_141261200(query, ((Struct_14132be60_unk08*)this->bethesdaPlatform)->unk0B, searchReq);
 
         BSStr searchStr;
         searchStr.data = nullptr;
@@ -997,7 +997,7 @@ int64_t BSPlatform__BSUserContentSearcherAgent::SearchPlayerContent(char* query 
 long long BSPlatform__BSUserContentSearcherAgent::GetContent(char* urlSrc /* src: GUESS (medium) */, char* ctx /* src: GUESS (low) */, bool forceFlag /* src: GUESS (medium) */) {
     SKD_FN(14132d640);
     long long pending = -1;  // src: GUESS (medium) (pending-request object id, -1 = none)
-    if (BSPlatform_BSBethesdaPlatform_IsAvailable((char*)this->unk08)) {
+    if (BSPlatform_BSBethesdaPlatform_IsAvailable((char*)this->bethesdaPlatform)) {
         Args args;
         args.url = 0;
         args.has = 0;
@@ -1061,7 +1061,7 @@ long long BSPlatform__BSUserContentSearcherAgent::GetContent(char* urlSrc /* src
 long long BSPlatform__BSUserContentSearcherAgent::GetContent_14132d840(char* req /* src: GUESS (low) */, char* owner /* src: GUESS (low) */, bool flag /* src: GUESS (medium) */) {
     SKD_FN(14132d840);
     long long ret = -1;  // src: GUESS (medium) (returned handle, -1 = no request)
-    if (BSPlatform_BSBethesdaPlatform_IsAvailable((char*)this->unk08)) {
+    if (BSPlatform_BSBethesdaPlatform_IsAvailable((char*)this->bethesdaPlatform)) {
         Args args;
         args.url = 0;
         args.has = 0;
@@ -1160,7 +1160,7 @@ long long BSPlatform__BSUserContentSearcherAgent::SearchPlayerBundles(char* bund
     EhGuard eh;
     long long result = -1;
 
-    if (BSPlatform_BSBethesdaPlatform_IsAvailable((char*)this->unk08)) {
+    if (BSPlatform_BSBethesdaPlatform_IsAvailable((char*)this->bethesdaPlatform)) {
         RequestLocal req;
         sub_1413356d0((char*)&req);
         sub_14133d920((char*)&req);
@@ -1350,7 +1350,7 @@ int64_t BSPlatform__BSUserContentSearcherAgent::SearchPlayerContent_14132d250(in
     BSPlatform__BSUserContentSearcherAgent* a1 = this;
     Struct_14132d250_a3* a3 = (Struct_14132d250_a3*)a3__p;
     int64_t result = -1;
-    if (((bool (*)(void* self))BSPlatform_BSBethesdaPlatform_IsAvailable)(a1->unk08)) {
+    if (((bool (*)(void* self))BSPlatform_BSBethesdaPlatform_IsAvailable)(a1->bethesdaPlatform)) {
         ReqObj req;
         ((long long (*)(void* a1))sub_14133d920)(&req);
         if (*((uint8_t*)&req.f358 + 1)) {

@@ -111,7 +111,7 @@ extern "C" void sub_141568080(BSRenderPass* state /* src: GUESS (low) */, uint32
 
     char* base = BSGraphics_gRenderer;  // src: GUESS (medium) texture slot table base
 
-    if (elem2 && elem2->unk558 != 0) {
+    if (elem2 && elem2->hasFocusShadows != 0) {
         int slotId = sub_141015790();  // src: GUESS (medium) texture slot id, -1 when none
         uint64_t view5 = (slotId == -1) ? 0 : *(uint64_t*)&((Struct_141568080_base_el*)((Struct_141568080_base_h*)base)->unk20A0)[(int64_t)slotId].unk08;  // src: GUESS (low) SRV for slot
         if (g_BSGraphics_Renderer_Init_07b70_ptr_6 != view5) {

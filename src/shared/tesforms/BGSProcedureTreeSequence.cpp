@@ -108,7 +108,7 @@ void BGSProcedureTreeSequence::Process(uint64_t** arContext /* name src: FO4_PDB
     BGSProcedureTreeProcedure* node = nullptr;  // src: GUESS (medium)
     u64 actor = **arContext;  // src: GUESS (medium)
     PackageProcedureNodeState* pkgInfo = (PackageProcedureNodeState*)sub_1407220d0(((Struct_14048b360_actor*)actor)->unkF8);  // src: GUESS (low)
-    u64 pkgSub = pkgInfo ? (u64)pkgInfo->unk08 : 0;  // src: GUESS (low)
+    u64 pkgSub = pkgInfo ? (u64)pkgInfo->package : 0;  // src: GUESS (low)
 
     if ((u64)state->execState != 0 && ((Struct_14048b360_arContext*)(*arContext))->unk21 == 0) {
         uint32_t idx = ((unsigned int (*)(char*))(*(const BGSProcedureTreeOneChildExecState_vtbl**)state)->QNodeIndex)((char*)state);  // src: GUESS (low)
@@ -128,7 +128,7 @@ void BGSProcedureTreeSequence::Process(uint64_t** arContext /* name src: FO4_PDB
             while (true) {
                 BGSProcedureTreeProcedure* cur = (BGSProcedureTreeProcedure*)((char**)this->unk10)[idx];  // src: GUESS (low)
                 if (cur->Validate(arContext)) {
-                    if (TESCondition_IsTrue_a6e70(&cur->unk08[0], &params)) {
+                    if (TESCondition_IsTrue_a6e70(&cur->conditions[0], &params)) {
                         node = cur;
                         state->unk10 = idx;
                         break;
@@ -177,7 +177,7 @@ void BGSProcedureTreeSequence::Process(uint64_t** arContext /* name src: FO4_PDB
     ((void (*)(char*, StepArgs*))(*(const IProcedureTreeItem_vtbl**)node)->Process)((char*)node, &stepArgs);
 
     PackageProcedureNodeState* pkgInfoAfter = (PackageProcedureNodeState*)sub_1407220d0(((Struct_14048b360_arContext_b*)(**arContext))->unkF8);  // src: GUESS (low)
-    u64 pkgSubAfter = pkgInfoAfter ? (u64)pkgInfoAfter->unk08 : 0;  // src: GUESS (low)
+    u64 pkgSubAfter = pkgInfoAfter ? (u64)pkgInfoAfter->package : 0;  // src: GUESS (low)
 
     if (pkgInfoAfter == pkgInfo && pkgSubAfter == pkgSub && (uint8_t)stepArgs.unk10 != 0) {
         uint32_t nextIdx = ((unsigned int (*)(char*))(*(const BGSProcedureTreeOneChildExecState_vtbl**)state)->QNodeIndex)((char*)state) + 1;  // src: GUESS (low)

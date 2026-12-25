@@ -61,7 +61,7 @@ struct MenuControls : public BSTEventSinkT<InputEvent*>, public BSTSingletonSDM,
     bool isProcessing;                        // 80
     bool beastForm;                           // 81
     bool remapMode;                           // 82
-    uint8_t unk83;                            // 83  std::uint8_t
+    uint8_t isAppConstrained;                 // 83  std::uint8_t  // src: GUESS (confidence: high) (set on the app constrained event, input processing then returns early)
     uint32_t unk84;                           // 84  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
@@ -94,5 +94,5 @@ static_assert(offsetof(MenuControls, screenshotHandler) == 0x78, "MenuControls l
 static_assert(offsetof(MenuControls, isProcessing) == 0x80, "MenuControls layout");
 static_assert(offsetof(MenuControls, beastForm) == 0x81, "MenuControls layout");
 static_assert(offsetof(MenuControls, remapMode) == 0x82, "MenuControls layout");
-static_assert(offsetof(MenuControls, unk83) == 0x83, "MenuControls layout");
+static_assert(offsetof(MenuControls, isAppConstrained) == 0x83, "MenuControls layout");
 static_assert(offsetof(MenuControls, unk84) == 0x84, "MenuControls layout");

@@ -1596,7 +1596,7 @@ void PlayerCharacter::Update(float a2) {
             bool do8650 = false;
             if (!Actor_IsOnFlyingMount(this)) {
                 TESWorldSpace* p2f3;
-                if (*(unsigned char*)&PlayerRegionState_pInstance->unk40 ||
+                if (*(unsigned char*)&PlayerRegionState_pInstance->isCellWithinBorder ||
                     !this->GetWorldSpace() ||
                     (p2f3 = this->GetWorldSpace(), !TESWorldSpace_TestFlagsBit2((char*)p2f3))) {
                     do8650 = true;
@@ -2079,7 +2079,7 @@ __forceinline TESWorldSpace* WorldOf(const TESObjectCELL* cell) {
 __forceinline bool IsBeyondBorder(TESWorldSpace* world) {
     return bBorderRegionsEnabled_General && TESWorldSpace_TestFlagsBit2((char*)world) && !g_tes->runningCellTests &&
            !g_tes->runningCellTests2 &&
-           !(*(Actor**)&g_pPlayer)->IsOnMount() && !PlayerRegionState_pInstance->unk41;
+           !(*(Actor**)&g_pPlayer)->IsOnMount() && !PlayerRegionState_pInstance->isInBorderRegion;
 }
 
 // In another cell or world than where the player last stood within the border, or half a cell away from there

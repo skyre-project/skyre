@@ -18,7 +18,7 @@ extern "C" unsigned long long AIProcess_GetEquippedRightHand(AIProcess* a);  // 
 // sub_1405c3eb0: clears a1->b1 after conditionally re-resolving a1->50 via sub_1405d0ed0
 void BoundItemEffect::SetUpWeapon(Actor* ctx /* src: GUESS (low) */) {
     SKD_FN(1405c3eb0);
-    if (this->unkB1) {
+    if (this->needsWeaponCheck) {
         AIProcess* ref = ctx->currentProcess;  // src: GUESS (low)
         TESForm* resolved = 0;  // src: GUESS (low)
         TESBoundObject* current;  // src: GUESS (low)
@@ -46,6 +46,6 @@ void BoundItemEffect::SetUpWeapon(Actor* ctx /* src: GUESS (low) */) {
                 target->Dispel((SpellItem*)spell, &id, 0);
             }
         }
-        this->unkB1 = false;
+        this->needsWeaponCheck = false;
     }
 }

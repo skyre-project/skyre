@@ -137,7 +137,7 @@ int64_t BSPlatform__BSUserContentSearcherAgent::GetCollection(void* arg__p, void
     StrArg* arg /* src: GUESS (medium) */ = (StrArg*)arg__p;
     StdFunc* callback /* src: GUESS (medium) */ = (StdFunc*)callback__p;
     int64_t result = -1;  // src: GUESS (medium) (returned request handle, -1 = failed)
-    if (BSPlatform_BSBethesdaPlatform_IsAvailable(this->unk08)) {
+    if (BSPlatform_BSBethesdaPlatform_IsAvailable(this->bethesdaPlatform)) {
         GetCollParams params;  // src: GUESS (medium) (collection request arguments)
         _mm_storeu_si128((__m128i*)&params, _mm_setzero_si128());
         params.f10 = 1;

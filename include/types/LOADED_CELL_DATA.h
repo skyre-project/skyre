@@ -27,7 +27,7 @@ struct LOADED_CELL_DATA {
     unsigned char _pad_54[0x4];
     void* flickeringLightRefs;                // 58  // src: GUESS (confidence: medium) (handles of flickering lights, checked against the flicker light distance)
     unsigned char _pad_60[0x8];
-    uint32_t unk68;                           // 68  std::uint32_t
+    uint32_t flickeringLightRefCount;         // 68  std::uint32_t  // src: GUESS (confidence: high) (count of the flickeringLightRefs handles)
     unsigned char _pad_6C[0xC];
     uint32_t unk78;                           // 78  std::uint32_t
     unsigned char _pad_7C[0x4];
@@ -80,7 +80,7 @@ static_assert(offsetof(LOADED_CELL_DATA, unk38) == 0x38, "LOADED_CELL_DATA layou
 static_assert(offsetof(LOADED_CELL_DATA, animatedRefs) == 0x40, "LOADED_CELL_DATA layout");
 static_assert(offsetof(LOADED_CELL_DATA, animatedRefCount) == 0x50, "LOADED_CELL_DATA layout");
 static_assert(offsetof(LOADED_CELL_DATA, flickeringLightRefs) == 0x58, "LOADED_CELL_DATA layout");
-static_assert(offsetof(LOADED_CELL_DATA, unk68) == 0x68, "LOADED_CELL_DATA layout");
+static_assert(offsetof(LOADED_CELL_DATA, flickeringLightRefCount) == 0x68, "LOADED_CELL_DATA layout");
 static_assert(offsetof(LOADED_CELL_DATA, unk78) == 0x78, "LOADED_CELL_DATA layout");
 static_assert(offsetof(LOADED_CELL_DATA, unk80) == 0x80, "LOADED_CELL_DATA layout");
 static_assert(offsetof(LOADED_CELL_DATA, unk98) == 0x98, "LOADED_CELL_DATA layout");

@@ -106,7 +106,7 @@ void BackgroundProcessThread::Destruct() {
     unsigned int* threadTag = (unsigned int*)(*(char**)(tls + tlsIndex * 8) + 0x768);  // src: GUESS (low)
     unsigned int savedTag = *threadTag;  // src: GUESS (medium)
     *threadTag = 0x59;
-    void** ownedObj = (void**)this->unk70;  // src: GUESS (medium)
+    void** ownedObj = (void**)this->taskQueue;  // src: GUESS (medium)
     if (ownedObj)
         ((PolymorphicObject*)ownedObj)->DeletingDtor(1);
     *threadTag = savedTag;
@@ -124,7 +124,7 @@ unsigned long long BackgroundProcessThread::ThreadProc_140194e00() {
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, "ScrapHeap BackgroundProcess");
 
-    if ((char)this->unk60 == 1)
+    if ((char)this->isStopRequested == 1)
         return 0;
 
     unsigned* tagp = &h9_tlsAllocTag;
@@ -133,10 +133,10 @@ unsigned long long BackgroundProcessThread::ThreadProc_140194e00() {
     do {
         *tagp = 0xd;
         sub_140fc27d0((long long)this);
-        _InterlockedExchangeAdd((long*)&this->unk68, 1);
+        _InterlockedExchangeAdd((long*)&this->activeCount, 1);
 
         Struct_140194e00_res* res = 0;
-        long long* q = (long long*)this->unk70;
+        long long* q = (long long*)this->taskQueue;
         bool wait = false;
         if ((int)((Struct_140194e00_a0_2*)q)->unk10 == 0) {
             wait = true;
@@ -146,7 +146,7 @@ unsigned long long BackgroundProcessThread::ThreadProc_140194e00() {
                 wait = true;
             } else {
                 do {
-                    if ((char)this->unk60 != 0) break;
+                    if ((char)this->isStopRequested != 0) break;
                     WaitForSingleObject(this->semaphoreHandle, 0xffffffff);
                     Struct_140194e00_r* r = (Struct_140194e00_r*)res;
                     int st = res->unk0C;
@@ -172,7 +172,7 @@ unsigned long long BackgroundProcessThread::ThreadProc_140194e00() {
                             _InterlockedCompareExchange((long*)&r->unk0C, 5, 3);
                         }
                     }
-                    q = (long long*)this->unk70;
+                    q = (long long*)this->taskQueue;
                     scanQueues(q, (long long**)&res);
                     ReleaseSemaphore(this->semaphoreHandle, 1, 0);
                 } while (res != 0);
@@ -184,14 +184,14 @@ unsigned long long BackgroundProcessThread::ThreadProc_140194e00() {
             ReleaseSemaphore(this->semaphoreHandle, 1, 0);
         }
 
-        _InterlockedExchangeAdd((long*)&this->unk68, -1);
+        _InterlockedExchangeAdd((long*)&this->activeCount, -1);
         if (res != 0) {
             long prev = _InterlockedExchangeAdd((long*)((long long*)res + 1), -1);
             if ((int)prev == 1)
                 ((PolymorphicObject*)res)->DeletingDtor(1);
         }
         *tagp = saved;
-    } while ((char)this->unk60 != 1);
+    } while ((char)this->isStopRequested != 1);
 
     return 0;
 }
@@ -204,7 +204,7 @@ BackgroundProcessThread* BackgroundProcessThread::DeletingDtor(char deleteFlag /
     int* tag = (int*)&tls->allocTag;  // src: GUESS (medium)
     int oldTag = *tag;  // src: GUESS (medium)
     *tag = 0x59;
-    SynchronizedPriorityQueue* ownedObj = this->unk70;  // src: GUESS (medium)
+    SynchronizedPriorityQueue* ownedObj = this->taskQueue;  // src: GUESS (medium)
     if (ownedObj)
         ((PolymorphicObject*)ownedObj)->DeletingDtor(1);
     *tag = oldTag;

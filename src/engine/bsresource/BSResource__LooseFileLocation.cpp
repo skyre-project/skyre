@@ -109,7 +109,7 @@ struct AStream {
         *(unsigned long long*)&((BSResource__AsyncStream*)iface)->totalSize = size;
         ((BSResource__AsyncStream*)iface)->flags = noCheck;
         *(const char**)iface = vtbl_141a43bc0;
-        ((BSResource__AsyncStream*)iface)->unk18 = ((BSResource__Location*)owner)->DoGetMinimumAsyncPacketSize();  // class: GUESS (confidence: medium) (read, not recorded)
+        ((BSResource__AsyncStream*)iface)->minPacketSize = ((BSResource__Location*)owner)->DoGetMinimumAsyncPacketSize();  // class: GUESS (confidence: medium) (read, not recorded)
         ((Struct_140ed42a0_AStream_d*)d)->unk00 = vtbl_141a45320;
         *(const char**)iface = vtbl_141a45330;
         ((Struct_140ed42a0_AStream_d*)d)->unk90 = 0;

@@ -80,7 +80,7 @@ BGSProcedureTreeProcedure* BGSProcedureTreeProcedure::Construct() {
     SKD_FN(14048a3f0);
     CtorGuard g{((char*)this)};
     *(char**)this = BGSProcedureTreeConditionalItem_vftable;
-    TESCondition_ctor((char*)&this->unk08[0]);
+    TESCondition_ctor((char*)&this->conditions[0]);
     *(char**)this = BGSProcedureTreeProcedure_vftable;
     this->procedure = nullptr;
     return this;
@@ -105,7 +105,7 @@ void** BGSProcedureTreeProcedure::Destruct_14048a440() {
 // sub_14048a490: init a1 from a2 via sub_1404a6ab0, resolve a2->0x10 through vtbl+0xF0 and sub_140472700, store it in a1+0x10, then vcall [+8].
 long long BGSProcedureTreeProcedure::Copy(BGSProcedureTreeProcedure* apCopy /* name src: FO4_PDB */, Opaque_14048a490_ctx* apOwner /* name src: FO4_PDB */) {
     SKD_FN(14048a490);
-    TESCondition_Copy(&this->unk08[0], &apCopy->unk08[0], apOwner);
+    TESCondition_Copy(&this->conditions[0], &apCopy->conditions[0], apOwner);
     if (apCopy) {
         BGSProcedureBase* resolved = apCopy->procedure;  // src: GUESS (medium)
         if (resolved) {
@@ -136,7 +136,7 @@ __int64 BGSProcedureTreeProcedure::Load(TESFile* file /* src: GUESS (high) */) {
     unsigned* scrapSizeBlock = reinterpret_cast<unsigned*>(slf_v9 + 0x18);  // src: GUESS (low) (array size block)
     char* fixedName;  // src: GUESS (low) (name built by sub_140eb0f90)
 
-    TESCondition_LoadCompact((char*)&this->unk08[0], file);
+    TESCondition_LoadCompact((char*)&this->conditions[0], file);
     file->NextChunk();  // TESFile::NextChunk
     subrecordType = file->GetCurrentSubRecordType();  // src: GUESS (low) (TESFile::GetCurrentSubRecordType)
     if ((unsigned)subrecordType == 0x4D414E50) {  // 'PMAN' little-endian
@@ -172,7 +172,7 @@ __int64 BGSProcedureTreeProcedure::Load(TESFile* file /* src: GUESS (high) */) {
 // sub_14048a650  name: BGSProcedureTreeProcedure::InitItem  // src: LE_MAP (?InitItem@BGSProcedureTreeProcedure@@UAEXPAVTESForm@@@Z, matched by vtable slot 0x2 of BGSProcedureTreeProcedure)
 void* BGSProcedureTreeProcedure::InitItem(TESPackage* apForm /* name src: FO4_PDB */) {
     SKD_FN(14048a650);
-    BGSSoundOutput* result = (BGSSoundOutput*)TESCondition_InitItem(this->unk08, apForm);
+    BGSSoundOutput* result = (BGSSoundOutput*)TESCondition_InitItem(this->conditions, apForm);
     BGSProcedureBase* childProcedure = this->procedure;  // src: GUESS (confidence: high)
     if (childProcedure)
         return ((void* (*)(void*, void*))(*(BGSProcedureBase_vtbl**)(childProcedure))->vf5)(childProcedure, apForm);
@@ -246,7 +246,7 @@ BGSProcedureTreeProcedure* BGSProcedureTreeProcedure::DeletingDtor(char deleteFl
     if (procedure)
         ((void (*)(void*, int))(*(BGSProcedureBase_vtbl**)(procedure))->vf0)(procedure, 1);
     *((void**)this) = BGSProcedureTreeConditionalItem_vftable;
-    TESCondition_dtor((Node**)&((BGSProcedureTreeProcedure*)((void**)this))->unk08[0]);  // src: GUESS (low)
+    TESCondition_dtor((Node**)&((BGSProcedureTreeProcedure*)((void**)this))->conditions[0]);  // src: GUESS (low)
     *((void**)this) = IProcedureTreeItem_vftable;
     if ((deleteFlag & 1) != 0)
         ((void (*)(void*, int))operator_delete_sized)(this, 0x18);

@@ -58,7 +58,7 @@ void* BGSBtrDB__DBTraits__ArgsType::ArgsType(Struct_140510210* owner /* src: GUE
     Buf buf;
     out->node = owner;
     out->cellX = posX;
-    out->unk0C = posY;
+    out->cellY = posY;
     out->diffuse = 0;
     out->normal = 0;
     TESForm* node = (TESForm*)((Struct_140510210_unk00*)owner->unk00)->unk08;  // src: GUESS (low)

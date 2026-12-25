@@ -35,6 +35,6 @@ struct BSList : public BSPointerListBase {
 };
 
 static_assert(sizeof(BSList) == 0x20, "BSList layout");
-static_assert(offsetof(BSList, unk08) == 0x08, "BSList layout");
-static_assert(offsetof(BSList, unk10) == 0x10, "BSList layout");
-static_assert(offsetof(BSList, unk18) == 0x18, "BSList layout");
+static_assert(offsetof(BSList, head) == 0x08, "BSList layout");
+static_assert(offsetof(BSList, tail) == 0x10, "BSList layout");
+static_assert(offsetof(BSList, count) == 0x18, "BSList layout");

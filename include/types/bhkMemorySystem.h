@@ -74,7 +74,7 @@ struct bhkMemorySystem {
     unsigned char _pad_F4[0x454];
     uint64_t threadMemory;                    // 548  std::uint64_t  // src: GUESS (confidence: high) +0x548 (old: unk548)
     unsigned char _pad_550[0x1B0];
-    uint8_t unk700[112];                      // 700  std::uint8_t [0x70]
+    uint8_t mainRouter[112];                  // 700  std::uint8_t [0x70]  // src: GUESS (confidence: high) (memory router given to threadInit for the main thread and returned by mainInit)
     void* unk770;                             // 770
     int32_t frameInfoData;                    // 778  std::int32_t  // src: FO4_PDB (confidence: medium) bhkMemorySystem::FrameInfoData (old: unk778)
     unsigned char _pad_77C[0x4];
@@ -95,6 +95,6 @@ static_assert(offsetof(bhkMemorySystem, solverAllocator) == 0xE0, "bhkMemorySyst
 static_assert(offsetof(bhkMemorySystem, baseAddress) == 0xE8, "bhkMemorySystem layout");
 static_assert(offsetof(bhkMemorySystem, unkF0) == 0xF0, "bhkMemorySystem layout");
 static_assert(offsetof(bhkMemorySystem, threadMemory) == 0x548, "bhkMemorySystem layout");
-static_assert(offsetof(bhkMemorySystem, unk700) == 0x700, "bhkMemorySystem layout");
+static_assert(offsetof(bhkMemorySystem, mainRouter) == 0x700, "bhkMemorySystem layout");
 static_assert(offsetof(bhkMemorySystem, unk770) == 0x770, "bhkMemorySystem layout");
 static_assert(offsetof(bhkMemorySystem, frameInfoData) == 0x778, "bhkMemorySystem layout");

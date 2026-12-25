@@ -28,13 +28,13 @@ struct CellMopp : public NiRefObject {
 
     // flat union member was: const CellMopp_vtbl* vtbl;                    // classhdr: vtable access
 
-    uint64_t unk10;                           // 10  std::uint64_t
+    uint64_t taskGroup;                       // 10  std::uint64_t  // src: GUESS (confidence: high) (passed to the tasklet manager to create, open, attach to and destroy a task group)
     uint8_t unk18[192];                       // 18  std::uint8_t [0xC0]
     uint64_t rigidBodies;                     // D8  std::uint64_t  // src: GUESS (confidence: high) +0xD8 (old: unkD8)
-    void* unkE0;                              // E0
+    void* rigidBodyEntries;                   // E0  // src: GUESS (confidence: high) (element pointer of the rigidBodies array; entries are indexed up to the size)
     uint16_t unkE8;                           // E8  std::uint16_t
-    uint16_t unkEA;                           // EA  std::uint16_t
-    uint16_t unkEC;                           // EC  std::uint16_t
+    uint16_t rigidBodySlotCount;              // EA  std::uint16_t  // src: GUESS (confidence: medium) (size of the rigidBodies array; bounds loops that release each entry)
+    uint16_t rigidBodyCount;                  // EC  std::uint16_t  // src: GUESS (confidence: high) (used count of the rigidBodies array; zero means there are no bodies yet)
     unsigned char _pad_EE[0x2];
 
     // ---- class methods (classhdr.py) ----
@@ -50,10 +50,10 @@ struct CellMopp : public NiRefObject {
 static_assert(sizeof(CellMopp) == 0xF0, "CellMopp layout");
 static_assert(offsetof(CellMopp, _refCount) == 0x08, "CellMopp layout");
 static_assert(offsetof(CellMopp, unk0C) == 0x0C, "CellMopp layout");
-static_assert(offsetof(CellMopp, unk10) == 0x10, "CellMopp layout");
+static_assert(offsetof(CellMopp, taskGroup) == 0x10, "CellMopp layout");
 static_assert(offsetof(CellMopp, unk18) == 0x18, "CellMopp layout");
 static_assert(offsetof(CellMopp, rigidBodies) == 0xD8, "CellMopp layout");
-static_assert(offsetof(CellMopp, unkE0) == 0xE0, "CellMopp layout");
+static_assert(offsetof(CellMopp, rigidBodyEntries) == 0xE0, "CellMopp layout");
 static_assert(offsetof(CellMopp, unkE8) == 0xE8, "CellMopp layout");
-static_assert(offsetof(CellMopp, unkEA) == 0xEA, "CellMopp layout");
-static_assert(offsetof(CellMopp, unkEC) == 0xEC, "CellMopp layout");
+static_assert(offsetof(CellMopp, rigidBodySlotCount) == 0xEA, "CellMopp layout");
+static_assert(offsetof(CellMopp, rigidBodyCount) == 0xEC, "CellMopp layout");

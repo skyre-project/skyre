@@ -35,12 +35,12 @@ struct BGSSaveFormBuffer : public BGSSaveGameBuffer {
 
     // flat union member was: const BGSSaveFormBuffer_vtbl* vtbl;           // classhdr: vtable access
 
-    uint16_t unk18;                           // 18  std::uint16_t
+    uint16_t numericFormID;                   // 18  std::uint16_t  // src: GUESS (confidence: medium) (start of the 9 byte record header, filled by BGSNumericIDIndex_SetNumericID)
     uint8_t unk1A;                            // 1A  std::uint8_t
-    uint8_t unk1B;                            // 1B  std::uint8_t
+    uint8_t changeFlags;                      // 1B  std::uint8_t  // src: GUESS (confidence: high) (set from the form's save flags and tested bit by bit to choose what SaveGame writes)
     unsigned char _pad_1C[0x3];
-    uint8_t unk1F;                            // 1F  std::uint8_t
-    uint64_t unk20;                           // 20  std::uint64_t
+    uint8_t formInfo;                         // 1F  std::uint8_t  // src: GUESS (confidence: medium) (packed form type set by SetFormType, with the length size in the top two bits)
+    uint64_t formVersion;                     // 20  std::uint64_t  // src: GUESS (confidence: medium) (last header byte, set from the save version passed to SetHeader)
     TESForm* form;                            // 28
 
     // ---- class methods (classhdr.py) ----
@@ -55,9 +55,9 @@ static_assert(sizeof(BGSSaveFormBuffer) == 0x30, "BGSSaveFormBuffer layout");
 static_assert(offsetof(BGSSaveFormBuffer, buffer) == 0x08, "BGSSaveFormBuffer layout");
 static_assert(offsetof(BGSSaveFormBuffer, size) == 0x10, "BGSSaveFormBuffer layout");
 static_assert(offsetof(BGSSaveFormBuffer, bufferPosition) == 0x14, "BGSSaveFormBuffer layout");
-static_assert(offsetof(BGSSaveFormBuffer, unk18) == 0x18, "BGSSaveFormBuffer layout");
+static_assert(offsetof(BGSSaveFormBuffer, numericFormID) == 0x18, "BGSSaveFormBuffer layout");
 static_assert(offsetof(BGSSaveFormBuffer, unk1A) == 0x1A, "BGSSaveFormBuffer layout");
-static_assert(offsetof(BGSSaveFormBuffer, unk1B) == 0x1B, "BGSSaveFormBuffer layout");
-static_assert(offsetof(BGSSaveFormBuffer, unk1F) == 0x1F, "BGSSaveFormBuffer layout");
-static_assert(offsetof(BGSSaveFormBuffer, unk20) == 0x20, "BGSSaveFormBuffer layout");
+static_assert(offsetof(BGSSaveFormBuffer, changeFlags) == 0x1B, "BGSSaveFormBuffer layout");
+static_assert(offsetof(BGSSaveFormBuffer, formInfo) == 0x1F, "BGSSaveFormBuffer layout");
+static_assert(offsetof(BGSSaveFormBuffer, formVersion) == 0x20, "BGSSaveFormBuffer layout");
 static_assert(offsetof(BGSSaveFormBuffer, form) == 0x28, "BGSSaveFormBuffer layout");

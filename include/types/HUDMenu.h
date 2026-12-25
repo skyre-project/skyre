@@ -58,7 +58,7 @@ struct HUDMenu : public IMenu, public BSTEventSinkT<UserEventEnabledEvent>, publ
     ActorValueMeter* magicka;                 // 68
     ShoutMeter* shout;                        // 70
     clib::GFxValue root;                      // 78  GFxValue
-    uint8_t unk90;                            // 90  std::uint8_t
+    uint8_t wasSwimming;                      // 90  std::uint8_t  // src: GUESS (confidence: high) (last swim state, a HUD message is sent when it changes)
     unsigned char _pad_91[0x7];
 
     // ---- class methods (classhdr.py) ----
@@ -99,4 +99,4 @@ static_assert(offsetof(HUDMenu, stamina) == 0x60, "HUDMenu layout");
 static_assert(offsetof(HUDMenu, magicka) == 0x68, "HUDMenu layout");
 static_assert(offsetof(HUDMenu, shout) == 0x70, "HUDMenu layout");
 static_assert(offsetof(HUDMenu, root) == 0x78, "HUDMenu layout");
-static_assert(offsetof(HUDMenu, unk90) == 0x90, "HUDMenu layout");
+static_assert(offsetof(HUDMenu, wasSwimming) == 0x90, "HUDMenu layout");

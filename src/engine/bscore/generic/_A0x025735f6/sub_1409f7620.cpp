@@ -15,12 +15,12 @@ static_assert(sizeof(Struct_1409f7620_newObjPtr) == 0x8, "Struct_1409f7620_newOb
 extern "C" void BSScript_Object_ReleaseAndFree(BSScript__Object* p);  // 140385410
 extern "C" void sub_1409f7620(_A0x025735f6__EventCallbackAdapter* self /* src: GUESS (medium) */, Struct_1409f7620_newObjPtr* newObjPtr /* src: GUESS (medium) */) {
     BSScript__Object* newObj = (BSScript__Object*)newObjPtr->unk00;  // src: GUESS (medium) [retyped newObj -> BSScript__Object: GUESS (confidence: medium), read off the code]
-    char* oldObj = (char*)self->unk20;  // src: GUESS (medium)
+    char* oldObj = (char*)self->objectToUnbind;  // src: GUESS (medium)
     if ((char*)newObj != oldObj) {
         // Take the new reference before dropping the old one.
         if (newObj)
             newObj->IncRef();  // BSScript::Object::IncRef
-        self->unk20 = newObj;
+        self->objectToUnbind = newObj;
         BSScript_Object_ReleaseAndFree((BSScript__Object*)oldObj);  // BSScript::Object::ReleaseAndFree
     }
 }

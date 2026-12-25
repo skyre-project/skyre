@@ -14,7 +14,7 @@ extern "C" void BGSNumericIDIndex_SetNumericID(void* d, unsigned int v);  // 140
 extern "C" char sub_1403acab0(_A0x77e528f2__SceneActionResultsCallBack* self /* src: GUESS (low) */, BSMemStorage* dst /* src: GUESS (low) */) {
     // Match check against the source entry; gates the whole write.
     bool matched = self->IsMatchingTarget((SaveStorageWrapper*)dst) != 0;  // src: GUESS (medium)
-    unsigned numericId = self->unk10;  // src: GUESS (medium)
+    unsigned numericId = self->sceneFormID;  // src: GUESS (medium)
     // splitlocal_fix: retail stack record rsp+0x30..0x33 {v10 +0x0, v11 +0x2} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v10[0x0 + 0x10];
     using slf_v10_t0 = short;
@@ -28,7 +28,7 @@ extern "C" char sub_1403acab0(_A0x77e528f2__SceneActionResultsCallBack* self /* 
     // Build the numeric ID tag from the stored value.
     BGSNumericIDIndex_SetNumericID(&idTag, numericId);
     if (matched && !dst->Write(3, &idTag)) {
-        unsigned value = self->unk14;  // src: GUESS (low)
+        unsigned value = self->actionIndex;  // src: GUESS (low)
         // Byteswap the payload when the stream is flagged for swapped byte order.
         if (((char*)dst)[0xC] != 0)
             value = _byteswap_ulong(value);

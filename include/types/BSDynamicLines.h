@@ -171,14 +171,14 @@ static_assert(offsetof(BSDynamicLines, alphaProperty) == 0x120, "BSDynamicLines 
 static_assert(offsetof(BSDynamicLines, shaderProperty) == 0x128, "BSDynamicLines layout");
 static_assert(offsetof(BSDynamicLines, skinInstance) == 0x130, "BSDynamicLines layout");
 static_assert(offsetof(BSDynamicLines, rendererData) == 0x138, "BSDynamicLines layout");
-static_assert(offsetof(BSDynamicLines, unk140) == 0x140, "BSDynamicLines layout");
+static_assert(offsetof(BSDynamicLines, particleDataBlock) == 0x140, "BSDynamicLines layout");
 static_assert(offsetof(BSDynamicLines, vertexDesc) == 0x148, "BSDynamicLines layout");
 static_assert(offsetof(BSDynamicLines, type) == 0x150, "BSDynamicLines layout");
 static_assert(offsetof(BSDynamicLines, pad151) == 0x151, "BSDynamicLines layout");
 static_assert(offsetof(BSDynamicLines, pad152) == 0x152, "BSDynamicLines layout");
 static_assert(offsetof(BSDynamicLines, pad154) == 0x154, "BSDynamicLines layout");
-static_assert(offsetof(BSDynamicLines, unk158) == 0x158, "BSDynamicLines layout");
-static_assert(offsetof(BSDynamicLines, unk15A) == 0x15A, "BSDynamicLines layout");
+static_assert(offsetof(BSDynamicLines, lineCount) == 0x158, "BSDynamicLines layout");
+static_assert(offsetof(BSDynamicLines, vertexCount) == 0x15A, "BSDynamicLines layout");
 static_assert(offsetof(BSDynamicLines, dynamicDataSize) == 0x160, "BSDynamicLines layout");
 static_assert(offsetof(BSDynamicLines, lockOwningThread) == 0x164, "BSDynamicLines layout");
 static_assert(offsetof(BSDynamicLines, lockCount) == 0x168, "BSDynamicLines layout");

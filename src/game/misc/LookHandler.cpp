@@ -209,7 +209,7 @@ run:
     }
 
     // Re-seed the handler's saved event when it was reset or the event source changed
-    if (this->unkB0 == -1 || ev->mouseInputX != ((Struct_1407b32a0_this*)this)->unk40)
+    if (this->activeSixaxisID == -1 || ev->mouseInputX != ((Struct_1407b32a0_this*)this)->unk40)
         sub_1407b1790((char*)&this->sixaxisEvent, (char*)ev);
 
     float e[4];  // src: GUESS (medium) event quaternion copy
@@ -264,7 +264,7 @@ run:
     }
     float x = o2;  // src: GUESS (medium) horizontal look angle
     float kx, ky;  // src: GUESS (low) normalised scale factors
-    if (this->unkB0 == -1) {
+    if (this->activeSixaxisID == -1) {
         kx = one;
         ky = one;
     } else {
@@ -283,9 +283,9 @@ run:
     else
         fy = lo > ky ? lo : ky;
 
-    float px = this->unkA8;  // src: GUESS (medium) previous x angle
+    float px = this->smoothedPitchDelta;  // src: GUESS (medium) previous x angle
     x = (x - px) * fx + px;
-    float py = this->unkAC;  // src: GUESS (medium) previous y angle
+    float py = this->smoothedHeadingDelta;  // src: GUESS (medium) previous y angle
     y = (y - py) * fy + py;
 
     if (*(char*)&PlayerCamera_pInstance->bowZoomedIn != 0) {
@@ -306,11 +306,11 @@ run:
         Actor_AdjustLookPitch(g_pPlayer, x);
     Actor_ModHeading(g_pPlayer, y);
     data->unk26 = 1;
-    this->unkB0 = ev->mouseInputX;
+    this->activeSixaxisID = ev->mouseInputX;
     sub_1407b1790((char*)&this->sixaxisEvent, (char*)ev);
-    ++*(int*)&this->unkB4;
-    this->unkA8 = x;
-    this->unkAC = y;
+    ++*(int*)&this->sixaxisSampleCount;
+    this->smoothedPitchDelta = x;
+    this->smoothedHeadingDelta = y;
 }
 
 // sub_1407b4f40  name: LookHandler::CanProcess  // src: COMMONLIB (vtable slot 0x1: bool CanProcess(InputEvent* a_event) override)

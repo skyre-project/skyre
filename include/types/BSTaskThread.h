@@ -32,7 +32,7 @@ struct BSTaskThread : public BSThread {
 
     void* eventHandle;                        // 50  // src: GUESS (confidence: high) +0x50 (old: unk50)
     void* semaphoreHandle;                    // 58  // src: GUESS (confidence: high) +0x58 (old: unk58)
-    uint8_t unk60;                            // 60  std::uint8_t
+    uint8_t isStopRequested;                  // 60  std::uint8_t  // src: GUESS (confidence: high) (set before the thread is woken; the thread loops run until it is set)
     unsigned char _pad_61[0x7];
 
     // ---- class methods (classhdr.py) ----
@@ -54,4 +54,4 @@ static_assert(offsetof(BSTaskThread, pad4A) == 0x4A, "BSTaskThread layout");
 static_assert(offsetof(BSTaskThread, pad4C) == 0x4C, "BSTaskThread layout");
 static_assert(offsetof(BSTaskThread, eventHandle) == 0x50, "BSTaskThread layout");
 static_assert(offsetof(BSTaskThread, semaphoreHandle) == 0x58, "BSTaskThread layout");
-static_assert(offsetof(BSTaskThread, unk60) == 0x60, "BSTaskThread layout");
+static_assert(offsetof(BSTaskThread, isStopRequested) == 0x60, "BSTaskThread layout");

@@ -12,10 +12,10 @@
 
 struct BSGeometryRendererData {
     unsigned char _pad_0[0x20];
-    void* unk20;                              // 20
-    void* unk28;                              // 28
+    void* rawVertexData;                      // 20  // src: GUESS (confidence: high) (CPU copy read as vertices and written out by BSTriShape::SaveBinary)
+    void* rawIndexData;                       // 28  // src: GUESS (confidence: high) (read as triangle indices and written with the index size by SaveBinary)
 };
 
 static_assert(sizeof(BSGeometryRendererData) == 0x30, "BSGeometryRendererData layout");
-static_assert(offsetof(BSGeometryRendererData, unk20) == 0x20, "BSGeometryRendererData layout");
-static_assert(offsetof(BSGeometryRendererData, unk28) == 0x28, "BSGeometryRendererData layout");
+static_assert(offsetof(BSGeometryRendererData, rawVertexData) == 0x20, "BSGeometryRendererData layout");
+static_assert(offsetof(BSGeometryRendererData, rawIndexData) == 0x28, "BSGeometryRendererData layout");

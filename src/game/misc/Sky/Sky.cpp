@@ -831,7 +831,7 @@ __forceinline void ChangeWeather(Sky* sky, TESWeather* weather) {
             sky->precip->FlushAll();
         if (Clouds* clouds = sky->clouds) {
             clouds->ClearTransTextures();
-            reinterpret_cast<uint8_t&>(sky->clouds->unk513) = 1;
+            reinterpret_cast<uint8_t&>(sky->clouds->needsTransTextureLoad) = 1;
         }
     } else {
         sky->lastWeather = sky->currentWeather;
@@ -1086,7 +1086,7 @@ Sky* Sky::Construct_140410cd0() {
     Clear(this->root, this->auroraModel);
     Clear(this->currentRoom, this->previousRoom);
     Clear(this->skyColor[0], this->sunSpecularColor);
-    Clear(this->unk200, this->ambientSpecularTint);
+    Clear(this->directionalAmbientColors, this->ambientSpecularTint);
     Clear(this->currentReferenceEffect, this->lastReferenceEffect);
     *(void**)&this->effectController = vtbl_141869c78;
     Construct(this->storedCloudTextures);

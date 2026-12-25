@@ -192,7 +192,7 @@ void PackageTarget::SetTargReference(TESObjectREFR* apRef /* name src: FO4_PDB *
     if (apRef == nullptr || (refHandle = (*(int*)&BSUntypedPointerHandle_16_10_hNull), (apRef->_refCount & 0x3ff) != 0)) {
         CreateRefHandle(&refHandle, apRef);
     }
-    if (self->unk00 == 0) self->interruptTarg = refHandle;
+    if (self->targetType == 0) self->interruptTarg = refHandle;
 }
 
 // sub_1404a5d10  name: PackageTarget::Copy  // src: LE_MAP (matched by hand, confidence: medium: object order, body, callers; PackageTarget::Copy: in the exe among the setters of PackageTarget; copies the type, the value and the distance of a target)
@@ -259,7 +259,7 @@ void PackageTarget::Copy(Struct_1404a5840* src) {
 void PackageTarget::InitItem(TESForm* form /* src: GUESS (medium) */) {
     SKD_FN(1404a5ec0);
     PackageTarget* slot /* src: GUESS (medium) */ = this;
-    unsigned char state = slot->unk00;  // src: GUESS (medium)
+    unsigned char state = slot->targetType;  // src: GUESS (medium)
     if (state == 0) {
         unsigned key = slot->interruptTarg;  // src: GUESS (medium)
         TESFile* ctxPtr = TESForm_GetFile(form, -1);  // src: GUESS (low)

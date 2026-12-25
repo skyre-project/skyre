@@ -40,7 +40,7 @@ UnitTest_BSStreamParserData* UnitTest_BSStreamParserData::Construct() {
         // Allocation failed; store a null sub-object.
         inner = 0;
     }
-    stream->unk08 = inner;
+    stream->stream = inner;
     return self;
 }
 
@@ -63,7 +63,7 @@ UnitTest_BSStreamParserData* UnitTest_BSStreamParserData::DeletingDtor(char flag
 // sub_141572240  name: UnitTest_BSStreamParserData::GetStream  // src: COMMONLIB (vtable slot 0x3)
 void* UnitTest_BSStreamParserData::GetStream_141572240() {
     SKD_FN(141572240);
-    return this->unk08;
+    return this->stream;
 }
 
 // sub_141572130  name: UnitTest_BSStreamParserData::~UnitTest_BSStreamParserData  // src: GUESS (confidence: medium) (resets vptr to derived then base, releases owned member at +8 via vslot 0, returns base vtable)

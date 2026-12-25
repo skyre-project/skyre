@@ -42,7 +42,7 @@ struct AudioLoadForPlaybackTask : public _A0x207ffa87__AudioLoadTask {
 
     // flat union member was: const AudioLoadForPlaybackTask_vtbl* vtbl;    // classhdr: vtable access
 
-    BSGameSound* unk38;                       // 38  (run time: BSGameSound)
+    BSGameSound* sound;                       // 38  (run time: BSGameSound)  // src: GUESS (confidence: high) (the BSGameSound that Run opens synchronously)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD __int64 Execute();                       // sub_140cd0e00
@@ -58,4 +58,4 @@ static_assert(offsetof(AudioLoadForPlaybackTask, context) == 0x18, "AudioLoadFor
 static_assert(offsetof(AudioLoadForPlaybackTask, parent) == 0x20, "AudioLoadForPlaybackTask layout");
 static_assert(offsetof(AudioLoadForPlaybackTask, children) == 0x28, "AudioLoadForPlaybackTask layout");
 static_assert(offsetof(AudioLoadForPlaybackTask, additionalParents) == 0x30, "AudioLoadForPlaybackTask layout");
-static_assert(offsetof(AudioLoadForPlaybackTask, unk38) == 0x38, "AudioLoadForPlaybackTask layout");
+static_assert(offsetof(AudioLoadForPlaybackTask, sound) == 0x38, "AudioLoadForPlaybackTask layout");

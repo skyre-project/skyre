@@ -666,7 +666,7 @@ bool BSShadowDirectionalLight::UpdateCamera(NiCamera* viewCamera) {
         do {
             float sp = split[i];
             float pw = crt_powf(ratio, sp);
-            ((float*)(&this->unk598))[i] = nearD;
+            ((float*)(&this->shadowMapSplitDistances))[i] = nearD;
             *ARRAY_ELEMENT(float, (((Struct_14157f080_this*)this)->unk5A4), i) =
                 (((range * sp + tNear) + pw * tNear) * 0.5f) + ((Struct_14157f080_DAT_1420d94e0*)Setting_fSplitOverlap_Display)->unk08;
             unsigned long long eo = (unsigned long long)i * 0xf0;
@@ -698,7 +698,7 @@ bool BSShadowDirectionalLight::UpdateCamera(NiCamera* viewCamera) {
 
             // near / far planes along the view axis
             {
-                float nd = *ARRAY_ELEMENT(float, (&this->unk598), i);
+                float nd = *ARRAY_ELEMENT(float, (&this->shadowMapSplitDistances), i);
                 nearPt.x = nd * colA.x + ((Struct_14157f080_viewCamera*)viewCamera)->unkA0;
                 nearPt.y = nd * colA.y + ((Struct_14157f080_viewCamera*)viewCamera)->unkA4;
                 nearPt.z = nd * colA.z + ((Struct_14157f080_viewCamera*)viewCamera)->unkA8;
@@ -706,7 +706,7 @@ bool BSShadowDirectionalLight::UpdateCamera(NiCamera* viewCamera) {
                 memcpy((char*)&((Struct_14157f080_ents*)((char*)ents + eo))->unk5C[0], pl, 0x10);
             }
             {
-                float fd = *ARRAY_ELEMENT(float, (&this->unk598[12]), i);
+                float fd = *ARRAY_ELEMENT(float, (&this->shadowMapSplitDistances[12]), i);
                 farPt.x = fd * colA.x + ((Struct_14157f080_viewCamera*)viewCamera)->unkA0;
                 farPt.y = fd * colA.y + ((Struct_14157f080_viewCamera*)viewCamera)->unkA4;
                 farPt.z = fd * colA.z + ((Struct_14157f080_viewCamera*)viewCamera)->unkA8;
@@ -909,6 +909,6 @@ bool BSShadowDirectionalLight::UpdateCamera(NiCamera* viewCamera) {
             ++i;
         } while (i < this->shadowMapCount);
     }
-    this->unk0D0 = 0;
+    this->cullingPlanesTransformed = 0;
     return true;
 }

@@ -109,7 +109,7 @@ struct Binding {
     bool isElement;  // of an array
 
     __forceinline const char* Kind() const { return isElement ? "Element of property" : "Property"; }
-    __forceinline const char* Script() const { return ((Struct_1409c0dc0_Script_unk08*)context->unk08)->unk08; }
+    __forceinline const char* Script() const { return ((Struct_1409c0dc0_Script_unk08*)context->objectTypeInfo)->unk08; }
 };
 const int kError = 2;
 
@@ -122,7 +122,7 @@ __forceinline bool MakeObject(const Binding& binding, void* typeName, u64 thing,
         Text thingText;
         binding.things->ConvertHandleToString(thing, &thingText.text);
         Text owner;
-        binding.things->ConvertHandleToString(binding.context->unk00, &owner.text);
+        binding.things->ConvertHandleToString(binding.context->objectHandle, &owner.text);
         crt_sprintf_s_18990(message, sizeof(message), "%s %s on script %s attached to %s cannot be bound because %s is not the right type", binding.Kind(),
                             *binding.property, binding.Script(), owner.Chars(), thingText.Chars());
         binding.machine->PostErrorToLogger_3(message, kError);
@@ -131,7 +131,7 @@ __forceinline bool MakeObject(const Binding& binding, void* typeName, u64 thing,
     if (!binding.machine->CreateObject2(typeName, &object->object)) {
         char message[0x200];
         Text owner;
-        binding.things->ConvertHandleToString(binding.context->unk00, &owner.text);
+        binding.things->ConvertHandleToString(binding.context->objectHandle, &owner.text);
         crt_sprintf_s_18990(message, sizeof(message), "%s %s on script %s attached to %s cannot be bound because an object of type %s could not be created",
                             binding.Kind(), *binding.property, binding.Script(), owner.Chars(), *(const char**)typeName);
         binding.machine->PostErrorToLogger_3(message, kError);
@@ -166,7 +166,7 @@ __forceinline void SetObject(u64* result, ScriptObject* object) {
 }
 
 __forceinline bool ConvertObject(PropertyBindContext* context, char* value, u64 type, const char** property, bool isElement, u64* result) {
-    BSScript__Internal__VirtualMachine* const machine = (BSScript__Internal__VirtualMachine*)context->unk10;
+    BSScript__Internal__VirtualMachine* const machine = (BSScript__Internal__VirtualMachine*)context->virtualMachine;
     BSScript__IObjectHandlePolicy* const things = (BSScript__IObjectHandlePolicy*)machine->GetObjectHandlePolicy1();
     u64 thing = things->EmptyHandle();
     BSScript_BoundScript_SimpleValue_AsObjectHandle(value, &thing);

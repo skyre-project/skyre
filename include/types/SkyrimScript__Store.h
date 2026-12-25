@@ -48,7 +48,7 @@ struct SkyrimScript__Store : public BSScript__IStore {
 
     // flat union member was: const SkyrimScript__Store_vtbl* vtbl;         // classhdr: vtable access
 
-    uint64_t unk20;                           // 20  std::uint64_t
+    uint64_t filePosition;                    // 20  std::uint64_t  // src: GUESS (confidence: high) (seek writes it, reads add to it, end is when it equals the total size)
     BSResource__ArchiveStream* stream;        // 28  BSResource::Stream*  (run time: BSResource::ArchiveStream)
     clib::BSFixedString relPath;              // 30  BSFixedString
     bool hasOpenFile;                         // 38
@@ -73,7 +73,7 @@ static_assert(offsetof(SkyrimScript__Store, unk0D) == 0x0D, "SkyrimScript__Store
 static_assert(offsetof(SkyrimScript__Store, unk0E) == 0x0E, "SkyrimScript__Store layout");
 static_assert(offsetof(SkyrimScript__Store, streamBuffer) == 0x10, "SkyrimScript__Store layout");
 static_assert(offsetof(SkyrimScript__Store, useStreamBuffer) == 0x18, "SkyrimScript__Store layout");
-static_assert(offsetof(SkyrimScript__Store, unk20) == 0x20, "SkyrimScript__Store layout");
+static_assert(offsetof(SkyrimScript__Store, filePosition) == 0x20, "SkyrimScript__Store layout");
 static_assert(offsetof(SkyrimScript__Store, stream) == 0x28, "SkyrimScript__Store layout");
 static_assert(offsetof(SkyrimScript__Store, relPath) == 0x30, "SkyrimScript__Store layout");
 static_assert(offsetof(SkyrimScript__Store, hasOpenFile) == 0x38, "SkyrimScript__Store layout");

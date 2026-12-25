@@ -190,7 +190,7 @@ void* AnimationFileManagerSingleton::RequestAnimationSet(int ctorFlags /* src: G
         sub_140be9b10(sp.p);
         Guard g((SpinLock*)&this->lockA);  // owner spin lock (+0xc), held while inserting  // src: GUESS (medium)
         KeyPtr kp = {key, sp};  // src: GUESS (high)
-        BSTPriorityQueue_Push(&this->unk68, &kp);
+        BSTPriorityQueue_Push(&this->requestQueue, &kp);
     }
     return sp.p;
 }
@@ -212,7 +212,7 @@ void* AnimationFileManagerSingleton::RequestAnimationSet(int id /* src: GUESS (m
         sub_140be9b10(sp.p);
         Guard_140be75d0 g((SpinLock_140be75d0*)&this->lockA);
         KeyPtr_140be75d0 kp = {key, sp};  // src: GUESS (medium) (map node value)
-        BSTPriorityQueue_Push(&this->unk68, &kp);
+        BSTPriorityQueue_Push(&this->requestQueue, &kp);
     }
     return sp.p;
 }

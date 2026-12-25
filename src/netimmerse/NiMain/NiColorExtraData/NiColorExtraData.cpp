@@ -136,10 +136,10 @@ NiColorExtraData* NiColorExtraData::Construct_140f10bf0(unsigned long long* rgb 
     (*(void**)this) = NiColorExtraData_vftable;
     // zero the two int fields before the float stores below
     *(unsigned long long*)&this->colorAR = 0;
-    this->unk20 = 0;
+    this->colorAB = 0;
     int blue = *((int*)rgb + 2);  // src: GUESS (medium)
     this->colorAG = _mm_cvtss_f32(_mm_shuffle_ps(rgbVec, rgbVec, 0x55));
-    *(int32_t*)&this->unk20 = blue;
+    *(int32_t*)&this->colorAB = blue;
     this->colorAR = _mm_cvtsi128_si32(_mm_castps_si128(rgbVec));
     ((Struct_140f10bf0_this*)this)->unk24 = 0x3F800000;  // 1.0f alpha
     return this;
@@ -179,10 +179,10 @@ NiColorExtraData* NiColorExtraData::CreateObject_140f10af0() {
         extra->Construct_140ef9a70();
         (*(void**)extra) = NiColorExtraData_vftable;
         *(u64*)&extra->colorAR = 0;  // src: GUESS (confidence: medium) (read off the code: member u64)
-        extra->unk20 = 0;
+        extra->colorAB = 0;
         extra->colorAR = 0;  // NiColorA default (0,0,0,1) = 16 bytes at +0x18
         *(unsigned int*)&extra->colorAG = 0;
-        *(unsigned int*)&extra->unk20 = 0;
+        *(unsigned int*)&extra->colorAB = 0;
         ((Struct_140f10af0_extra*)extra)->unk24 = 0x3f800000;
     }
     return extra;

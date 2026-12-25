@@ -13,10 +13,10 @@ void OwnedController::SetTargetReference(TESObjectREFR* obj /* src: GUESS (mediu
     SKD_FN(1405dc360);
     // Null or flag-cleared refs use the stored default id; otherwise resolve via CreateRefHandle.
     if (obj && (obj->_refCount & 0x3ff) == 0) {
-        this->unk08 = BSUntypedPointerHandle_16_10_hNull;
+        this->targetHandle = BSUntypedPointerHandle_16_10_hNull;
         return;
     }
     unsigned handle;  // src: GUESS (medium)
     CreateRefHandle(&handle, obj);
-    this->unk08 = handle;
+    this->targetHandle = handle;
 }

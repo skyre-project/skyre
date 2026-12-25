@@ -3505,7 +3505,7 @@ void PlayerCharacter::UpdatePickRef() {
     this->GetCollisionFilter(&tmp2);
     CrosshairPickData* pick = (CrosshairPickData*)ViewCaster_pInstance;  // src: GUESS (medium) crosshair pick record
     int oldHandle = pick->target;  // src: GUESS (medium) previous pick handle
-    unsigned char oldFlag = pick->unk34;  // src: GUESS (low) previous flag
+    unsigned char oldFlag = pick->isCollisionPointOnNavmesh;  // src: GUESS (low) previous flag
 
     TESObjectCELL* p60 = this->parentCell;  // src: GUESS (medium) parent cell
     if (!p60)
@@ -3547,13 +3547,13 @@ void PlayerCharacter::UpdatePickRef() {
     bool changed = (oldHandle != (int)curHandle) || (g_PlayerCharacter_UpdatePickRef_int != c);  // src: GUESS (medium) pick changed
     g_PlayerCharacter_UpdatePickRef_int = c;
 
-    if (!curHandle && oldHandle && pick->unk34) {
+    if (!curHandle && oldHandle && pick->isCollisionPointOnNavmesh) {
         int zero1 = 0;  // src: GUESS (low) notification arg
         SetCrosshairTextMessage(1, sWaitHere, &zero1, 0);
         return;
     }
 
-    unsigned char newFlag = pick->unk34;  // src: GUESS (medium) current flag
+    unsigned char newFlag = pick->isCollisionPointOnNavmesh;  // src: GUESS (medium) current flag
     if (oldFlag == newFlag) {
         if (changed)
             *(unsigned char*)&this->playerFlags.goToJailQueued |= 2;

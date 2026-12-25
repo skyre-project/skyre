@@ -68,7 +68,7 @@ void* CombatPathT_Standard_Ref::SaveGame_1408eaa50(BGSSaveGameBuffer* buf /* src
     ((CombatPath*)this)->CombatPath::SaveGame(buf);
     sub_1408f0eb0(&this->request, buf);
     // Result of the last sub-call is returned directly (tail call).
-    return ((void* (*)(char* self, BGSSaveGameBuffer* w))CombatPathT_Save)((char*)&this->unk48, buf);
+    return ((void* (*)(char* self, BGSSaveGameBuffer* w))CombatPathT_Save)((char*)&this->destination, buf);
 }
 // sub_1408eaa90  name: CombatPathT<CombatPathRequestStandard,CombatPathDestinationRef>::LoadGame  // src: LE_MAP (by vtable slot, confidence: high: slot 0x4 of CombatObject; the LE vtable of the class has the same number of slots and this function there; 48 of 48 other sourced functions in this slot have the name)
 // sub_1408eaa90: init three sub-objects, then conditionally call sub_1408d8fd0 when state==6
@@ -77,7 +77,7 @@ void* CombatPathT_Standard_Ref::LoadGame_1408eaa90(BGSLoadGameBuffer* r /* src: 
     // base class load first
     ((CombatPath*)this)->CombatPath::LoadGame(r);
     sub_1408f0c90(&this->request, r);
-    CombatPathDestinationRef_LoadGame(&this->unk48, r);
+    CombatPathDestinationRef_LoadGame(&this->destination, r);
     // state word at +0x14 is a byte array in the header, so read it as int as the original does
     if ((int)this->state == 6) {
         CombatPath_Queue(this);
@@ -89,7 +89,7 @@ void* CombatPathT_Standard_Ref::LoadGame_1408eaa90(BGSLoadGameBuffer* r /* src: 
 int CombatPathT_Standard_Ref::Update_1408eaae0() {
     SKD_FN(1408eaae0);
     // result is 0-based: 0 = case 0, 1 = case 1
-    int dispatch = ((CombatPathDestinationRef*)((CombatPath*)&this->unk48))->Update((CombatPath*)this) - 1;  // src: GUESS (medium)
+    int dispatch = ((CombatPathDestinationRef*)((CombatPath*)&this->destination))->Update((CombatPath*)this) - 1;  // src: GUESS (medium)
     if (dispatch) {
         if (dispatch == 1) {
             sub_1408da4d0(this);

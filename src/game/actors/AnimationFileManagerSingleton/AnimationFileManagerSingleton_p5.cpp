@@ -175,9 +175,9 @@ void AnimationFileManagerSingleton::DemandAllRequests() {
     SKD_FN(140be7a70);
     TagScope_140be7a70 tagScope(0x3a);  // src: GUESS (medium)
     ScopedLock lockGuard(&this->lockA);  // src: GUESS (medium)
-    unsigned count = this->unk68.size;  // src: GUESS (high)
+    unsigned count = this->requestQueue.size;  // src: GUESS (high)
     if (count) {
-        Struct_140be7a70_entry* entry = (Struct_140be7a70_entry*)this->unk68.data;  // src: GUESS (medium)
+        Struct_140be7a70_entry* entry = (Struct_140be7a70_entry*)this->requestQueue.data;  // src: GUESS (medium)
         unsigned* entryEnd = (unsigned*)entry + (unsigned long long)count * 4;  // src: GUESS (medium)
         for (; (unsigned*)entry != entryEnd; ++entry) {
             if (entry->unk08) AnimationFileManagerSingleton_ProcessPendingLoadRequests(entry->unk08, ((unsigned*)entry)[0]);

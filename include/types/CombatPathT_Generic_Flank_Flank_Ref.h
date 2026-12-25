@@ -51,12 +51,12 @@ struct CombatPathT_Generic_Flank_Flank_Ref : public CombatPathT {
     uint64_t unk60;                           // 60  std::uint64_t
     uint64_t unk68;                           // 68  std::uint64_t
     uint64_t unk70;                           // 70  std::uint64_t
-    uint64_t unk78;                           // 78  std::uint64_t
+    uint64_t searchPolicy;                    // 78  std::uint64_t  // src: GUESS (confidence: medium) (saved by CombatPathingSearchPolicyStandard_SaveGame and copied into the request)
     unsigned char _pad_80[0x8];
     uint64_t unk88;                           // 88  std::uint64_t
     uint64_t unk90;                           // 90  std::uint64_t
     unsigned char _pad_98[0x40];
-    uint32_t unkD8;                           // D8  std::uint32_t
+    uint32_t destination;                     // D8  std::uint32_t  // src: GUESS (confidence: high) (saved, loaded and updated by CombatPathDestinationRef functions)
     unsigned char _pad_DC[0x20];
     float unkFC;                              // FC
     float unk100;                             // 100
@@ -93,9 +93,9 @@ static_assert(offsetof(CombatPathT_Generic_Flank_Flank_Ref, unk58) == 0x58, "Com
 static_assert(offsetof(CombatPathT_Generic_Flank_Flank_Ref, unk60) == 0x60, "CombatPathT_Generic_Flank_Flank_Ref layout");
 static_assert(offsetof(CombatPathT_Generic_Flank_Flank_Ref, unk68) == 0x68, "CombatPathT_Generic_Flank_Flank_Ref layout");
 static_assert(offsetof(CombatPathT_Generic_Flank_Flank_Ref, unk70) == 0x70, "CombatPathT_Generic_Flank_Flank_Ref layout");
-static_assert(offsetof(CombatPathT_Generic_Flank_Flank_Ref, unk78) == 0x78, "CombatPathT_Generic_Flank_Flank_Ref layout");
+static_assert(offsetof(CombatPathT_Generic_Flank_Flank_Ref, searchPolicy) == 0x78, "CombatPathT_Generic_Flank_Flank_Ref layout");
 static_assert(offsetof(CombatPathT_Generic_Flank_Flank_Ref, unk88) == 0x88, "CombatPathT_Generic_Flank_Flank_Ref layout");
 static_assert(offsetof(CombatPathT_Generic_Flank_Flank_Ref, unk90) == 0x90, "CombatPathT_Generic_Flank_Flank_Ref layout");
-static_assert(offsetof(CombatPathT_Generic_Flank_Flank_Ref, unkD8) == 0xD8, "CombatPathT_Generic_Flank_Flank_Ref layout");
+static_assert(offsetof(CombatPathT_Generic_Flank_Flank_Ref, destination) == 0xD8, "CombatPathT_Generic_Flank_Flank_Ref layout");
 static_assert(offsetof(CombatPathT_Generic_Flank_Flank_Ref, unkFC) == 0xFC, "CombatPathT_Generic_Flank_Flank_Ref layout");
 static_assert(offsetof(CombatPathT_Generic_Flank_Flank_Ref, unk100) == 0x100, "CombatPathT_Generic_Flank_Flank_Ref layout");

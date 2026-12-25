@@ -11,11 +11,11 @@
 
 
 struct BSLightingEmissiveSettings {
-    double unk00;                             // 00
-    uint32_t unk08;                           // 08  std::uint32_t
+    double redGreen;                          // 00  // src: GUESS (confidence: high) (receives the red and green pair of the NiColor loaded from the stream)
+    uint32_t blue;                            // 08  std::uint32_t  // src: GUESS (confidence: high) (receives the blue channel of the NiColor loaded from the stream)
     unsigned char _pad_C[0x4];
 };
 
 static_assert(sizeof(BSLightingEmissiveSettings) == 0x10, "BSLightingEmissiveSettings layout");
-static_assert(offsetof(BSLightingEmissiveSettings, unk00) == 0x00, "BSLightingEmissiveSettings layout");
-static_assert(offsetof(BSLightingEmissiveSettings, unk08) == 0x08, "BSLightingEmissiveSettings layout");
+static_assert(offsetof(BSLightingEmissiveSettings, redGreen) == 0x00, "BSLightingEmissiveSettings layout");
+static_assert(offsetof(BSLightingEmissiveSettings, blue) == 0x08, "BSLightingEmissiveSettings layout");

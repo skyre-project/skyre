@@ -116,7 +116,7 @@ void bhkCharacterPointCollector::addCdPoint(void* contact__p) {
         rootB = walk;
 
     hkpWorldObject* targetRoot = (hkpWorldObject*)((char*)rootB + rootB->off20);  // src: GUESS (medium)
-    Struct_1410dd570_entries* entries = (Struct_1410dd570_entries*)&this->unk228;  // src: GUESS (medium)
+    Struct_1410dd570_entries* entries = (Struct_1410dd570_entries*)&this->trackedContacts;  // src: GUESS (medium)
 
     unsigned matchIdx = 0xFFFFFFFF;  // src: GUESS (medium)
     unsigned count = entries->unk10;

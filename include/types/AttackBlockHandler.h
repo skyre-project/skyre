@@ -62,16 +62,16 @@ struct AttackBlockHandler : public HeldStateHandler {
     clib::BSFixedString gestureRaiseShield;   // 48  BSFixedString
     clib::BSFixedString gestureDropShield;    // 50  BSFixedString
     uint64_t dualAttackStartTime;             // 58  std::uint64_t  // src: FO4_PDB (confidence: medium) AttackBlockHandler::uiDualAttackStartTime (old: unk58)
-    clib::BSFixedString unk60;                // 60  BSFixedString
+    clib::BSFixedString awaitedReleaseEvent;  // 60  BSFixedString  // src: GUESS (confidence: medium) (gets the other hand's attack event name; its release ends the input block)
     uint64_t unk68;                           // 68  src: SHAPE (gap member)
-    uint64_t unk70;                           // 70  std::uint64_t
-    uint8_t unk78[4];                         // 78  std::uint8_t [0x4]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)
+    uint64_t lastMountedAttackTime;           // 70  std::uint64_t  // src: GUESS (confidence: medium) (tick count stored after a gesture attack while mounted)
+    uint8_t lastShieldGestureTime[4];         // 78  std::uint8_t [0x4]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)  // src: GUESS (confidence: medium) (tick count stored when a gesture lowers the block with the shield drop event)
     uint8_t unk7C[60];                        // 7C  std::uint8_t [0x3C]
-    uint8_t unkB8;                            // B8  std::uint8_t
+    uint8_t isAwaitingAttackRelease;          // B8  std::uint8_t  // src: GUESS (confidence: high) (set after a dual attack ends; input is ignored until the stored event is released)
     uint8_t castAttemptMade;                  // B9  std::uint8_t  // src: FO4_PDB (confidence: high) AttackBlockHandler::bCastAttemptMade (old: unkB9)
-    uint8_t unkBA;                            // BA  std::uint8_t
+    uint8_t isLeftAttackHeld;                 // BA  std::uint8_t  // src: GUESS (confidence: medium) (set from the pressed state of the left attack or dual attack event)
     uint8_t unkBB;                            // BB  std::uint8_t
-    uint8_t unkBC;                            // BC  std::uint8_t
+    uint8_t isLeftEngageButtonHeld;           // BC  std::uint8_t  // src: GUESS (confidence: medium) (first of four gesture buttons; with the next one selects a power attack by input)
     uint8_t unkBD;                            // BD  std::uint8_t
     uint8_t unkBE;                            // BE  std::uint8_t
     uint8_t unkBF;                            // BF  std::uint8_t
@@ -118,16 +118,16 @@ static_assert(offsetof(AttackBlockHandler, gesturePunchRight) == 0x40, "AttackBl
 static_assert(offsetof(AttackBlockHandler, gestureRaiseShield) == 0x48, "AttackBlockHandler layout");
 static_assert(offsetof(AttackBlockHandler, gestureDropShield) == 0x50, "AttackBlockHandler layout");
 static_assert(offsetof(AttackBlockHandler, dualAttackStartTime) == 0x58, "AttackBlockHandler layout");
-static_assert(offsetof(AttackBlockHandler, unk60) == 0x60, "AttackBlockHandler layout");
+static_assert(offsetof(AttackBlockHandler, awaitedReleaseEvent) == 0x60, "AttackBlockHandler layout");
 static_assert(offsetof(AttackBlockHandler, unk68) == 0x68, "AttackBlockHandler layout");
-static_assert(offsetof(AttackBlockHandler, unk70) == 0x70, "AttackBlockHandler layout");
-static_assert(offsetof(AttackBlockHandler, unk78) == 0x78, "AttackBlockHandler layout");
+static_assert(offsetof(AttackBlockHandler, lastMountedAttackTime) == 0x70, "AttackBlockHandler layout");
+static_assert(offsetof(AttackBlockHandler, lastShieldGestureTime) == 0x78, "AttackBlockHandler layout");
 static_assert(offsetof(AttackBlockHandler, unk7C) == 0x7C, "AttackBlockHandler layout");
-static_assert(offsetof(AttackBlockHandler, unkB8) == 0xB8, "AttackBlockHandler layout");
+static_assert(offsetof(AttackBlockHandler, isAwaitingAttackRelease) == 0xB8, "AttackBlockHandler layout");
 static_assert(offsetof(AttackBlockHandler, castAttemptMade) == 0xB9, "AttackBlockHandler layout");
-static_assert(offsetof(AttackBlockHandler, unkBA) == 0xBA, "AttackBlockHandler layout");
+static_assert(offsetof(AttackBlockHandler, isLeftAttackHeld) == 0xBA, "AttackBlockHandler layout");
 static_assert(offsetof(AttackBlockHandler, unkBB) == 0xBB, "AttackBlockHandler layout");
-static_assert(offsetof(AttackBlockHandler, unkBC) == 0xBC, "AttackBlockHandler layout");
+static_assert(offsetof(AttackBlockHandler, isLeftEngageButtonHeld) == 0xBC, "AttackBlockHandler layout");
 static_assert(offsetof(AttackBlockHandler, unkBD) == 0xBD, "AttackBlockHandler layout");
 static_assert(offsetof(AttackBlockHandler, unkBE) == 0xBE, "AttackBlockHandler layout");
 static_assert(offsetof(AttackBlockHandler, unkBF) == 0xBF, "AttackBlockHandler layout");

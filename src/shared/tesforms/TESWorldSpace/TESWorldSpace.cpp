@@ -1205,7 +1205,7 @@ TESWorldSpace* TESWorldSpace::Construct_14030acd0() {
     this->portalGraph = nullptr;
     this->multiBoundNode = nullptr;
     this->portalSharedNode = nullptr;
-    ConstructMap(&this->unk1D0, g_TESWorldSpace_ctor_data);
+    ConstructMap(&this->offsetDataMap, g_TESWorldSpace_ctor_data);
     this->editorID.data = nullptr;
     *(int*)&this->editorID.size = 0;
     TESTexture_ctor((char*)&this->canopyShadowTexture);
@@ -2170,14 +2170,14 @@ char* TESWorldSpace::GetOffsetData(char* start /* src: GUESS (medium) */) {
     }
     unsigned hash;  // src: GUESS (medium) hash of the root key
     BSCRC32_CRC_8Bytes(&hash, (long long)node);
-    char* buckets = (char*)this->unk1D0.entries;  // src: GUESS (medium) bucket array
+    char* buckets = (char*)this->offsetDataMap.entries;  // src: GUESS (medium) bucket array
     char hit = 0;  // src: GUESS (medium) set when the key was found
     if (buckets) {
-        Struct_140313020_entry* entry = &((Struct_140313020_entry*)buckets)[(hash & (this->unk1D0.capacity - 1))];  // src: GUESS (medium) bucket head entry
+        Struct_140313020_entry* entry = &((Struct_140313020_entry*)buckets)[(hash & (this->offsetDataMap.capacity - 1))];  // src: GUESS (medium) bucket head entry
         if (entry->unk10) {
             while ((char*)entry->unk00 != node) {
                 entry = entry->unk10;
-                if ((long long*)entry == (long long*)this->unk1D0.sentinel)
+                if ((long long*)entry == (long long*)this->offsetDataMap.sentinel)
                     goto done;
             }
             value = (char*)entry->unk08;
@@ -3011,13 +3011,13 @@ void TESWorldSpace::FreeOffsetData() {
     TagScope_140313250 scope(0x6B);  // src: GUESS (medium)
 
     // table base and end of the scan range (+0x1F8 / +0x1DC)
-    Entry* table = (Entry*)this->unk1D0.entries;  // src: GUESS (medium)
-    Entry* end = table ? (table + this->unk1D0.capacity) : nullptr;  // src: GUESS (medium)
+    Entry* table = (Entry*)this->offsetDataMap.entries;  // src: GUESS (medium)
+    Entry* end = table ? (table + this->offsetDataMap.capacity) : nullptr;  // src: GUESS (medium)
 
     Entry* it = nullptr;  // src: GUESS (medium)
     Entry* scanEnd = nullptr;  // src: GUESS (medium)
     if (table) {
-        scanEnd = table + this->unk1D0.capacity;
+        scanEnd = table + this->offsetDataMap.capacity;
         bool found = false;  // src: GUESS (low)
         it = table;
         do {
@@ -3040,10 +3040,10 @@ void TESWorldSpace::FreeOffsetData() {
         } while (it < scanEnd && !it->next);
     }
 
-    Entry* cur = (Entry*)this->unk1D0.entries;  // src: GUESS (medium)
+    Entry* cur = (Entry*)this->offsetDataMap.entries;  // src: GUESS (medium)
     unsigned int cap;  // src: GUESS (medium)
     if (cur) {
-        cap = this->unk1D0.capacity;
+        cap = this->offsetDataMap.capacity;
         if (cap) {
             do {
                 --cap;
@@ -3054,12 +3054,12 @@ void TESWorldSpace::FreeOffsetData() {
                 }
                 ++cur;
             } while (cap);
-            cap = this->unk1D0.capacity;
+            cap = this->offsetDataMap.capacity;
         }
     } else {
-        this->unk1D0.capacity = 0;
+        this->offsetDataMap.capacity = 0;
         cap = 0;
     }
-    this->unk1D0.free = cap;
-    this->unk1D0.good = cap;
+    this->offsetDataMap.free = cap;
+    this->offsetDataMap.good = cap;
 }

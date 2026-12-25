@@ -50,7 +50,7 @@ struct BGSProcedureActivateExecState : public BGSTypedItem {
     TESFurniture* activateObject;             // 10  (run time: TESFurniture)  // src: FO4_PDB (confidence: medium) BGSProcedureActivateExecState::pActivateObject (old: furniture)
     BGSAIWorldLocationRefRadius* location;    // 18  (run time: BGSAIWorldLocationRefRadius)  // src: FO4_PDB +0x18 (old: aiWorldLocationRefRadius)
     PathingRequest* pathingRequest;           // 20  (run time: PathingRequest)  // src: GUESS (confidence: medium) +0x20 (old: unk20)
-    int32_t unk28;                            // 28  std::int32_t
+    int32_t remainingActivateCount;           // 28  std::int32_t  // src: GUESS (confidence: high) (each activation subtracts its count; the node succeeds once it reaches zero)
     float activateAnimTimer;                  // 2C  // src: FO4_PDB (confidence: medium) BGSProcedureActivateExecState::fActivateAnimTimer (old: unk2C)
     uint8_t activateAnim;                     // 30  std::uint8_t  // src: FO4_PDB (confidence: medium) BGSProcedureActivateExecState::bActivateAnim (old: unk30)
     uint8_t locationIsExactForFurniture;      // 31  std::uint8_t  // src: FO4_PDB (confidence: medium) BGSProcedureActivateExecState::bLocationIsExactForFurniture (old: unk31)
@@ -78,7 +78,7 @@ static_assert(offsetof(BGSProcedureActivateExecState, activateItem) == 0x08, "BG
 static_assert(offsetof(BGSProcedureActivateExecState, activateObject) == 0x10, "BGSProcedureActivateExecState layout");
 static_assert(offsetof(BGSProcedureActivateExecState, location) == 0x18, "BGSProcedureActivateExecState layout");
 static_assert(offsetof(BGSProcedureActivateExecState, pathingRequest) == 0x20, "BGSProcedureActivateExecState layout");
-static_assert(offsetof(BGSProcedureActivateExecState, unk28) == 0x28, "BGSProcedureActivateExecState layout");
+static_assert(offsetof(BGSProcedureActivateExecState, remainingActivateCount) == 0x28, "BGSProcedureActivateExecState layout");
 static_assert(offsetof(BGSProcedureActivateExecState, activateAnimTimer) == 0x2C, "BGSProcedureActivateExecState layout");
 static_assert(offsetof(BGSProcedureActivateExecState, activateAnim) == 0x30, "BGSProcedureActivateExecState layout");
 static_assert(offsetof(BGSProcedureActivateExecState, locationIsExactForFurniture) == 0x31, "BGSProcedureActivateExecState layout");

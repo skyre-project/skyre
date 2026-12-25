@@ -196,8 +196,8 @@ BSTempEffectGeometryDecal* BSTempEffectGeometryDecal::Construct_1404aae60() {
     *(void**)&this->origin.x = nullptr;  // src: GUESS (confidence: medium) (read off the code: member none)
     *(void**)&this->origin.z = nullptr;
     *(void**)&this->direction.y = nullptr;
-    *(void**)&this->unkA8 = nullptr;
-    this->unkB0 = false;
+    *(void**)&this->vertexCount = nullptr;
+    this->isFadingOut = false;
     return this;
 }
 
@@ -225,9 +225,9 @@ BSTempEffectGeometryDecal* BSTempEffectGeometryDecal::Construct_1404aaed0(TESObj
     *(uint64_t*)&this->origin.x = 0;  // src: GUESS (confidence: medium) (read off the code: member none)
     *(uint64_t*)&this->origin.z = 0;
     *(uint64_t*)&this->direction.y = 0;
-    this->unkA8 = 0;
+    this->vertexCount = 0;
     this->flags = flags;
-    *(uint8_t*)&this->unkB0 = 0;
+    *(uint8_t*)&this->isFadingOut = 0;
 
     Assign((RefObj**)&this->attachedGeometry, target);
     Assign((RefObj**)&this->attachedGeometryParent, (RefObj*)((Struct_1404aaed0_target*)target)->unk30);
@@ -384,7 +384,7 @@ long long BSTempEffectGeometryDecal::Initialize_1404acb00() {
 bool BSTempEffectGeometryDecal::Update(float deltaTime /* src: GUESS (medium) */) {
     SKD_FN(1404acc30);
     bool baseFlag = BSTempEffect_Update(this, deltaTime) != 0;  // src: GUESS (low)
-    if (this->unkB0) {
+    if (this->isFadingOut) {
         NiAVObject* node3D = this->Get3D();  // src: GUESS (medium)
         BSGeometry* geom = node3D->AsGeometry();  // src: GUESS (medium)
         if (geom) {
@@ -397,7 +397,7 @@ bool BSTempEffectGeometryDecal::Update(float deltaTime /* src: GUESS (medium) */
                 shaderProp->SetMaterialAlpha(val);
             }
         }
-        if (this->unkB0) {
+        if (this->isFadingOut) {
             if (!baseFlag) {
                 NiNode* decalNode = this->decalNode;
                 if (decalNode) {
@@ -423,7 +423,7 @@ bool BSTempEffectGeometryDecal::Update(float deltaTime /* src: GUESS (medium) */
     *(unsigned*)&this->age = 0;
     char activated = 1;  // src: GUESS (medium) value returned to the caller
     *(unsigned*)&this->lifetime = 0x3F800000u;
-    this->unkB0 = true;
+    this->isFadingOut = true;
     return activated;  // src: GUESS (low)
 }
 
@@ -444,7 +444,7 @@ unsigned int BSTempEffectGeometryDecal::Attach_1404acd50() {
     QueuedTempEffect* queuedRef;  // src: GUESS (medium)
 
     // Refcount of 1 or a zero flag means nothing to re-attach; go straight to release.
-    if (attachedParent->_refCount == 1 || (int)this->unkA8 == 0)
+    if (attachedParent->_refCount == 1 || (int)this->vertexCount == 0)
         goto LABEL_14;
     {
         NiNode* decalNodeAV = this->decalNode;  // src: GUESS (medium)

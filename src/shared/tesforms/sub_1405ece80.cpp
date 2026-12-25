@@ -26,7 +26,7 @@ extern "C" void sub_1405ece80(Struct_1405ece80_self* self) {
         return;
     }
     do {
-        long long* link = (long long*)&((SpeechQueueNode*)node)->unk08;  // src: GUESS (medium) next-link field of node
+        long long* link = (long long*)&((SpeechQueueNode*)node)->next;  // src: GUESS (medium) next-link field of node
         node = *link;
         *link = 0;  // clear the node's link before its destructor runs
         Struct_1405ece80_self* head = (Struct_1405ece80_self*)self->unk08;  // src: GUESS (medium) node being freed [retyped head -> Struct_1405ece80_self: GUESS (confidence: low), read off the code]

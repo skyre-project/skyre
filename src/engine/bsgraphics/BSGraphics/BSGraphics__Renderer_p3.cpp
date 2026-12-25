@@ -250,7 +250,7 @@ long long BSGraphics__Renderer::Begin(unsigned int slot /* src: GUESS (medium) *
     long long renderer /* src: GUESS (medium) */ = (long long)this;
     long long slotIndex = slot;  // src: GUESS (medium)
     RendererContext* self = (RendererContext*)renderer;
-    void* presenter = self->unk70;  // src: GUESS (low)
+    void* presenter = self->swapChain;  // src: GUESS (low)
     int focusBlocked = 0;  // src: GUESS (low)
     if (presenter)
         ((void (*)(void*, int*, int))(*(IDXGISwapChain_vtbl**)presenter)->GetFullscreenState)(presenter, &focusBlocked, 0);
@@ -259,7 +259,7 @@ long long BSGraphics__Renderer::Begin(unsigned int slot /* src: GUESS (medium) *
     int width = Rect.right - Rect.left;  // src: GUESS (medium)
     int height = Rect.bottom - Rect.top;  // src: GUESS (medium)
     int displayInfo[26];  // src: GUESS (low)
-    ((void (*)(void*, int*))(*(const IDXGISwapChain_vtbl**)self->unk70)->GetDesc)(self->unk70, displayInfo);  // class: GUESS (confidence: medium) (read, not recorded)
+    ((void (*)(void*, int*))(*(const IDXGISwapChain_vtbl**)self->swapChain)->GetDesc)(self->swapChain, displayInfo);  // class: GUESS (confidence: medium) (read, not recorded)
     HWND foregroundWnd = GetForegroundWindow();  // src: GUESS (high)
     if (self->unk34) {
         // Full reset path: run the resize callback, then rebuild window state while keeping saved flags.
@@ -267,17 +267,17 @@ long long BSGraphics__Renderer::Begin(unsigned int slot /* src: GUESS (medium) *
         if (onResize)
             onResize(foregroundWnd);
         char prevFlag31 = self->unk31;  // src: GUESS (low)
-        char prevFlag30 = self->unk30;  // src: GUESS (low)
+        char prevFlag30 = self->wantsFullScreen;  // src: GUESS (low)
         int prevVal3C = self->unk3C;  // src: GUESS (low)
         int prevVal38 = self->unk38;  // src: GUESS (low)
         self->unk34 = 0;
         BSGraphics_Renderer_WindowSizeChanged(self, 0);
         self->unk6C = prevVal3C;
         self->unk68 = prevVal38;
-        self->unk30 = prevFlag30;
+        self->wantsFullScreen = prevFlag30;
         self->unk31 = prevFlag31;
         BSGraphics_Renderer_ResetWindow(self, 0);
-    } else if (!g_BSGraphics_Renderer_flag && ((self->unk30 && !focusBlocked && foregroundWnd == (HWND)self->unk58) || width != displayInfo[0] || height != displayInfo[1]) || (self->unk30 && !focusBlocked && foregroundWnd == (HWND)self->unk58)) {
+    } else if (!g_BSGraphics_Renderer_flag && ((self->wantsFullScreen && !focusBlocked && foregroundWnd == (HWND)self->unk58) || width != displayInfo[0] || height != displayInfo[1]) || (self->wantsFullScreen && !focusBlocked && foregroundWnd == (HWND)self->unk58)) {
         // Window is active or its size changed since the last refresh: reset the window.
         BSGraphics_Renderer_ResetWindow(self, 0);
     }

@@ -42,7 +42,7 @@ struct CombatPathT_MultiGoal_Refs : public CombatPathT {
 
     // flat union member was: const CombatPathT_MultiGoal_Refs_vtbl* vtbl;  // classhdr: vtable access
 
-    uint32_t unk48;                           // 48  std::uint32_t
+    uint32_t destination;                     // 48  std::uint32_t  // src: GUESS (confidence: high) (passed to CombatPathDestinationRefs SaveGame, LoadGame and Update)
     unsigned char _pad_4C[0x4];
     float unk50;                              // 50
     unsigned char _pad_54[0x14];
@@ -75,7 +75,7 @@ static_assert(offsetof(CombatPathT_MultiGoal_Refs, pathController) == 0x30, "Com
 static_assert(offsetof(CombatPathT_MultiGoal_Refs, request) == 0x38, "CombatPathT_MultiGoal_Refs layout");
 static_assert(offsetof(CombatPathT_MultiGoal_Refs, unk40) == 0x40, "CombatPathT_MultiGoal_Refs layout");
 static_assert(offsetof(CombatPathT_MultiGoal_Refs, unk44) == 0x44, "CombatPathT_MultiGoal_Refs layout");
-static_assert(offsetof(CombatPathT_MultiGoal_Refs, unk48) == 0x48, "CombatPathT_MultiGoal_Refs layout");
+static_assert(offsetof(CombatPathT_MultiGoal_Refs, destination) == 0x48, "CombatPathT_MultiGoal_Refs layout");
 static_assert(offsetof(CombatPathT_MultiGoal_Refs, unk50) == 0x50, "CombatPathT_MultiGoal_Refs layout");
 static_assert(offsetof(CombatPathT_MultiGoal_Refs, unk68) == 0x68, "CombatPathT_MultiGoal_Refs layout");
 static_assert(offsetof(CombatPathT_MultiGoal_Refs, unk78) == 0x78, "CombatPathT_MultiGoal_Refs layout");

@@ -661,7 +661,7 @@ Console* Console::Construct() {
     ((char*)self)[0x18] = 0xC;
     this->menuFlags = 0x807;
     this->inputContext = 2;
-    this->unk48 = 0;
+    this->selectedPickIndex = 0;
     if (((char*)self)[0x4D]) {
         ConsoleLog_PrintLine((ConsoleLog*)g_pConsoleLog, str_UseOfSomeCommandsWillDisableAchievements);
         ((char*)self)[0x4D] = 0;
@@ -861,14 +861,14 @@ unsigned int Console::ProcessMessage_1409092d0(UIMessage* message /* src: GUESS 
         }
         if (v12 == 2) {
             this->CalculateConsolePickRefs();
-            int idx = this->unk48;
+            int idx = this->selectedPickIndex;
             int defHandle = BSUntypedPointerHandle_16_10_hNull;
             int curHandle;
-            if (idx < 0 || (unsigned int)idx >= (unsigned int)this->unk40)
+            if (idx < 0 || (unsigned int)idx >= (unsigned int)this->pickRefCount)
                 curHandle = defHandle;
             else
                 curHandle = ((int*)this->opcode)[idx];
-            if ((unsigned int)curHandle != Console_hPickRef && idx >= 0 && (unsigned int)idx < (unsigned int)this->unk40)
+            if ((unsigned int)curHandle != Console_hPickRef && idx >= 0 && (unsigned int)idx < (unsigned int)this->pickRefCount)
                 defHandle = ((int*)this->opcode)[idx];
             int v61 = defHandle;
             this->SetSelectedRef_Impl(&v61);
@@ -890,11 +890,11 @@ unsigned int Console::ProcessMessage_1409092d0(UIMessage* message /* src: GUESS 
         int v59_h;
         int v60_h;
         if (v41 == (void*)idHolder->pickNext.data) {
-            int nextIdx = (int)this->unk48 + 1;
-            unsigned int count = this->unk40;
+            int nextIdx = (int)this->selectedPickIndex + 1;
+            unsigned int count = this->pickRefCount;
             if ((unsigned int)nextIdx >= count)
                 nextIdx = -1;
-            this->unk48 = nextIdx;
+            this->selectedPickIndex = nextIdx;
             if (nextIdx < 0 || (unsigned int)nextIdx >= count)
                 v59_h = BSUntypedPointerHandle_16_10_hNull;
             else
@@ -903,12 +903,12 @@ unsigned int Console::ProcessMessage_1409092d0(UIMessage* message /* src: GUESS 
         } else {
             if (v41 != (void*)idHolder->pickPrevious.data)
                 return 2;
-            int curIdx = this->unk48;
+            int curIdx = this->selectedPickIndex;
             if (curIdx <= -1)
-                curIdx = this->unk40;
+                curIdx = this->pickRefCount;
             int prevIdx = curIdx - 1;
-            this->unk48 = prevIdx;
-            if (prevIdx < 0 || (unsigned int)prevIdx >= (unsigned int)this->unk40)
+            this->selectedPickIndex = prevIdx;
+            if (prevIdx < 0 || (unsigned int)prevIdx >= (unsigned int)this->pickRefCount)
                 v60_h = BSUntypedPointerHandle_16_10_hNull;
             else
                 v60_h = ((int*)this->opcode)[prevIdx];
@@ -1080,10 +1080,10 @@ void* Console::DeletingDtor(char flags /* src: GUESS (medium) */) {
         Guard g(obj);  // src: GUESS (low)
         if (self->opcode) {
             BSTArrayHeapAllocator_Deallocate(&self->opcode);
-            slot = (char*)&self->unk40;
-            self->unk40 = 0;
+            slot = (char*)&self->pickRefCount;
+            self->pickRefCount = 0;
         } else {
-            slot = (char*)&self->unk40;
+            slot = (char*)&self->pickRefCount;
         }
         BSTArrayBase_dtor_e0ca0(slot);
         BSTArrayHeapAllocator_dtor(&self->opcode);

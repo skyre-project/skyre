@@ -150,11 +150,11 @@ NavMeshSearchSLPoint* NavMeshSearchSLPoint::Construct_1404f1170(float* arRequest
     SKD_FN(1404f1170);
     this->Construct();  // src: GUESS (low)
     *(void**)this = NavMeshSearchSLPoint_vftable;
-    *(unsigned long long*)&this->unk1B0 = 0;
-    *(unsigned long long*)&this->unk1B8 = 0;
-    *(unsigned long long*)&this->unk1C0 = 0;
-    *(unsigned long long*)&this->unk1C8 = 0;
-    *(unsigned int*)&this->unk1D0 = 0;
+    *(unsigned long long*)&this->goalPointX = 0;
+    *(unsigned long long*)&this->goalPointZ = 0;
+    *(unsigned long long*)&this->tangentDirectionY = 0;
+    *(unsigned long long*)&this->tangentOriginX = 0;
+    *(unsigned int*)&this->tangentOriginZ = 0;
     *(void**)&this->currentRequest = arRequest;
     *(void**)&this->badNodes = arBadNodeArray;
     *(void**)&this->highLevelSolution = arHighLevelSolution;
@@ -207,9 +207,9 @@ bool NavMeshSearchSLPoint::IsGoalNode(char* apNode /* name src: FO4_PDB */) {
             return false;
         float *a, *b, *c;  // src: GUESS (medium) triangle vertex positions
         BSNavmesh_GetTriangleVertexPointers((char*)navmesh, tri, &a, &b, &c);
-        float ny = this->unk1C0;  // src: GUESS (medium) line direction y
-        float nx = this->unk1BC;  // src: GUESS (medium) line direction x
-        float nz = this->unk1C4;  // src: GUESS (medium) line direction z
+        float ny = this->tangentDirectionY;  // src: GUESS (medium) line direction y
+        float nx = this->tangentDirectionX;  // src: GUESS (medium) line direction x
+        float nz = this->tangentDirectionZ;  // src: GUESS (medium) line direction z
         float d0 = (a[1] - py) * ny + (a[0] - px) * nx + (a[2] - pz) * nz;  // src: GUESS (low) projection
         float d1 = (b[1] - py) * ny + (b[0] - px) * nx + (b[2] - pz) * nz;  // src: GUESS (low) projection
         float mn = d0;  // src: GUESS (medium) min projection
@@ -222,8 +222,8 @@ bool NavMeshSearchSLPoint::IsGoalNode(char* apNode /* name src: FO4_PDB */) {
         mx = mx > d2 ? mx : d2;
         if (mn >= 0.0f || !(mx > 0.0f))
             return false;
-        float sx = nx * mn + this->unk1C8;  // src: GUESS (medium) segment start x
-        float sz = nz * mn + this->unk1D0;  // src: GUESS (medium) segment start z
+        float sx = nx * mn + this->tangentOriginX;  // src: GUESS (medium) segment start x
+        float sz = nz * mn + this->tangentOriginZ;  // src: GUESS (medium) segment start z
         float sy = ny * mn + this->unk1CC;  // src: GUESS (medium) segment start y
         float dx = nx * mx - nx * mn;  // src: GUESS (low) segment vector
         float dy = ny * mx - ny * mn;  // src: GUESS (low) segment vector
@@ -260,9 +260,9 @@ bool NavMeshSearchSLPoint::IsGoalNode(char* apNode /* name src: FO4_PDB */) {
                 return false;
         }
     }
-    this->unk1B0 = out[0];
+    this->goalPointX = out[0];
     this->unk1B4 = out[1];
-    this->unk1B8 = out[2];
+    this->goalPointZ = out[2];
     return true;
 }
 
@@ -353,7 +353,7 @@ bool NavMeshSearchSLPoint::CheckPointOnGoalCircle(const float* a2, const float* 
     Struct_1404f14a0* ptr1d8 = this->currentRequest;
     float s2 = (f1f4 + ptr1d8->unkC0) * invDist;
 
-    float* p1c8 = &this->unk1C8;
+    float* p1c8 = &this->tangentOriginX;
     p1c8[0] = dx * s2;
     p1c8[1] = dy * s2;
     p1c8[2] = dz * s2;
@@ -390,9 +390,9 @@ bool NavMeshSearchSLPoint::CheckPointOnGoalCircle(const float* a2, const float* 
         nz = invCLen * cz;
     }
 
-    this->unk1BC = nz;
-    this->unk1C0 = ny;
-    this->unk1C4 = nx;
+    this->tangentDirectionX = nz;
+    this->tangentDirectionY = ny;
+    this->tangentDirectionZ = nx;
 
     float r = this->currentRequest->unkC0;
     float rx = r * nx;
@@ -445,7 +445,7 @@ bool NavMeshSearchSLPoint::CheckPointOnGoalCircle(const float* a2, const float* 
 
     if (BSPathingLocation_GetNavMeshAndTriangle_b6f20(v64.data, &v71.p, &v69)) {
         BSNavmesh_IsPointInsideTriangle((BSNavmesh*)v71.p, v69, (const NiPoint3*)&v51, &v70);
-        if (v70 >= zero || !((v54.z - this->unk1D0) > zero)) {
+        if (v70 >= zero || !((v54.z - this->tangentOriginZ) > zero)) {
             v51.z = v51.z + v70;
             a5[0] = v51.x;
             a5[1] = v51.y;

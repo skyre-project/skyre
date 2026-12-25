@@ -154,9 +154,9 @@ void FaderMenu::InitFade(FaderData* arFaderData /* name src: FO4_PDB */, bool ab
         g.v[3].d = minDur;
         void* faderMenu = this->uiMovie;  // src: GUESS (medium)
         ((GFxMovieView*)faderMenu)->vtbl->Invoke((GFxMovieView*)faderMenu, str_McFaderMenuInitFade, nullptr, g.v, 4);
-        bool fadeOutFlag = !arFaderData->isFadingOut && arFaderData->unk26;  // src: GUESS (medium)
-        this->unk39 = fadeOutFlag;
-        this->depthPriority = arFaderData->unk18;
+        bool fadeOutFlag = !arFaderData->isFadingOut && arFaderData->keepsMenuOpen;  // src: GUESS (medium)
+        this->staysOpenAfterFade = fadeOutFlag;
+        this->depthPriority = arFaderData->depthPriority;
         if (abOnCreate) {
             if (arFaderData->pausesGame)
                 this->menuFlags |= 1u;
@@ -167,12 +167,12 @@ void FaderMenu::InitFade(FaderData* arFaderData /* name src: FO4_PDB */, bool ab
             UI_UpdateMenuMode(UI_pInstance, &g_pInterfaceStrings->faderMenu, pauseGame);
         }
         this->isActive = !(0.0f >= arFaderData->fadeDuration);
-        Struct_14092c240_newRef* newRef = (Struct_14092c240_newRef*)*(char**)&arFaderData->unk10;  // src: GUESS (medium)
-        Struct_14092c240_oldRef* oldRef = (Struct_14092c240_oldRef*)*(char**)&this->unk30;  // src: GUESS (medium)
+        Struct_14092c240_newRef* newRef = (Struct_14092c240_newRef*)*(char**)&arFaderData->fadeDoneCallback;  // src: GUESS (medium)
+        Struct_14092c240_oldRef* oldRef = (Struct_14092c240_oldRef*)*(char**)&this->fadeDoneCallback;  // src: GUESS (medium)
         if ((char*)newRef != (char*)oldRef) {
             if (newRef)
                 _InterlockedIncrement((volatile long*)&newRef->unk08);
-            this->unk30 = newRef;
+            this->fadeDoneCallback = newRef;
             if (oldRef) {
                 if (_InterlockedExchangeAdd((volatile long*)&oldRef->unk08, -1) == 1)
                     ((PolymorphicObject*)oldRef)->DeletingDtor(1);
@@ -188,7 +188,7 @@ void FaderMenu::FadeDone() {
     FxDelegateArgs* self /* src: GUESS (medium) */ = (FxDelegateArgs*)this;
     FaderMenu* subobj = (FaderMenu*)*(char**)&self->_handler;  // src: GUESS (low)
     // Only build a new record when the subobject's flag at +0x39 is clear.
-    if (!subobj->unk39) {
+    if (!subobj->staysOpenAfterFade) {
         InterfaceStrings* cfgA = g_pInterfaceStrings;  // src: GUESS (low)
         Struct_14092c020_recordPool* recordPool = (Struct_14092c020_recordPool*)g_pUIMessageQueue;  // src: GUESS (medium)
         unsigned long long count = ((UIMessageQueue*)recordPool)->poolUsed;  // src: GUESS (medium)
@@ -241,12 +241,12 @@ void FaderMenu::FadeDone() {
         }
     }
     subobj->isActive = 0;
-    IFadeDoneCallback* cached = (IFadeDoneCallback*)subobj->unk30;  // src: GUESS (medium)
+    IFadeDoneCallback* cached = (IFadeDoneCallback*)subobj->fadeDoneCallback;  // src: GUESS (medium)
     if (cached) {
         ((void (*)(void*))(*(const IFadeDoneCallback_vtbl**)cached)->OnFadeComplete)(cached);
-        IFadeDoneCallback* cachedRef = (IFadeDoneCallback*)subobj->unk30;  // src: GUESS (medium)
+        IFadeDoneCallback* cachedRef = (IFadeDoneCallback*)subobj->fadeDoneCallback;  // src: GUESS (medium)
         if (cachedRef) {
-            subobj->unk30 = 0;
+            subobj->fadeDoneCallback = 0;
             // Refcount at +8; drop the last reference and destroy.
             if (_InterlockedExchangeAdd((volatile long*)&cachedRef->_refCount, -1) == 1)
                 ((void (*)(void*, int))(*(const IFadeDoneCallback_vtbl**)cachedRef)->vf0)(cachedRef, 1);

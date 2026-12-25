@@ -96,7 +96,7 @@ struct BSShaderTextureSet : public BSTextureSet {
 
     // flat union member was: const BSShaderTextureSet_vtbl* vtbl;          // classhdr: vtable access
 
-    uint8_t unk10[72];                        // 10  std::uint8_t [0x48]
+    uint8_t texturePaths[72];                 // 10  std::uint8_t [0x48]  // src: GUESS (confidence: high) (nine fixed strings, loaded from the stream and set by texture slot)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSShaderTextureSet* DeletingDtor(char flags /* src: GUESS (high) (bit 0 selects freeing the object) */);       // sub_14032df20
@@ -108,4 +108,4 @@ struct BSShaderTextureSet : public BSTextureSet {
 static_assert(sizeof(BSShaderTextureSet) == 0x58, "BSShaderTextureSet layout");
 static_assert(offsetof(BSShaderTextureSet, _refCount) == 0x08, "BSShaderTextureSet layout");
 static_assert(offsetof(BSShaderTextureSet, unk0C) == 0x0C, "BSShaderTextureSet layout");
-static_assert(offsetof(BSShaderTextureSet, unk10) == 0x10, "BSShaderTextureSet layout");
+static_assert(offsetof(BSShaderTextureSet, texturePaths) == 0x10, "BSShaderTextureSet layout");

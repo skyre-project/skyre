@@ -124,9 +124,9 @@ struct BSLODTriShape : public NiTriShape {
 
     // flat union member was: const BSLODTriShape_vtbl* vtbl;               // classhdr: vtable access
 
-    int32_t unk138;                           // 138  std::int32_t
-    int32_t unk13C;                           // 13C  std::int32_t
-    int32_t unk140;                           // 140  std::int32_t
+    int32_t lod0TriangleCount;                // 138  std::int32_t  // src: GUESS (confidence: high) (first of three per-level triangle counts that GetStartIndex adds up)
+    int32_t lod1TriangleCount;                // 13C  std::int32_t  // src: GUESS (confidence: high) (second of three per-level triangle counts that GetStartIndex adds up)
+    int32_t lod2TriangleCount;                // 140  std::int32_t  // src: GUESS (confidence: high) (third of the three per-level triangle counts, loaded from the NIF)
     unsigned char _pad_144[0x4];
 
     // ---- class methods (classhdr.py) ----
@@ -173,6 +173,6 @@ static_assert(offsetof(BSLODTriShape, spEffectState) == 0x118, "BSLODTriShape la
 static_assert(offsetof(BSLODTriShape, spModelData) == 0x120, "BSLODTriShape layout");
 static_assert(offsetof(BSLODTriShape, spSkinInstance) == 0x128, "BSLODTriShape layout");
 static_assert(offsetof(BSLODTriShape, unk130) == 0x130, "BSLODTriShape layout");
-static_assert(offsetof(BSLODTriShape, unk138) == 0x138, "BSLODTriShape layout");
-static_assert(offsetof(BSLODTriShape, unk13C) == 0x13C, "BSLODTriShape layout");
-static_assert(offsetof(BSLODTriShape, unk140) == 0x140, "BSLODTriShape layout");
+static_assert(offsetof(BSLODTriShape, lod0TriangleCount) == 0x138, "BSLODTriShape layout");
+static_assert(offsetof(BSLODTriShape, lod1TriangleCount) == 0x13C, "BSLODTriShape layout");
+static_assert(offsetof(BSLODTriShape, lod2TriangleCount) == 0x140, "BSLODTriShape layout");

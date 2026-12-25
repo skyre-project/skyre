@@ -7,8 +7,8 @@
 typedef void (*Slot2)(void*);
 
 extern "C" void sub_140ed1f90(BSResource___A0xac99f91c__GlobalLocations* self) {
-    LockGuard g(&*(char*)&self->unk14[0]);
-    for (LNode* n = *(LNode**)&self->unk20; n; n = n->next) {
+    LockGuard g(&*(char*)&self->listLock[0]);
+    for (LNode* n = *(LNode**)&self->sortedLocations; n; n = n->next) {
         void** o = n->obj;
         if (F_(char, o, 8))
             ((Slot2)(*(void***)o)[2])(o);

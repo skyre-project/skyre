@@ -103,12 +103,12 @@ extern "C" uint32_t sub_140246670(
     uint32_t status = 1;  // src: GUESS (medium)
     Ptr pPrev;  // src: GUESS (medium)
     Ptr pCreated;  // src: GUESS (medium)
-    Ptr pCur((RefObj*)holder->unk20);  // src: GUESS (medium)
+    Ptr pCur((RefObj*)holder->resourceStream);  // src: GUESS (medium)
 
     for (;;) {
-        RefObj* expected = (RefObj*)holder->unk20;  // src: GUESS (medium)
+        RefObj* expected = (RefObj*)holder->resourceStream;  // src: GUESS (medium)
         RefObj* prev = (RefObj*)_InterlockedCompareExchange64(  // src: GUESS (medium)
-            (volatile long long*)&holder->unk20,
+            (volatile long long*)&holder->resourceStream,
             (long long)pCur.p,
             (long long)expected);
         if (prev) {

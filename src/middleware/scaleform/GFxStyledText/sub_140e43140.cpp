@@ -142,7 +142,7 @@ extern "C" unsigned long long sub_140e43140(GFxStyledText* self /* src: GUESS (h
         int idx = (lo != n) ? (int)lo : (int)lo - 1;  // src: GUESS (low)
         iter[0] = arr;
         iter[1] = (void*)(long long)idx;
-        offset = pos - *(unsigned long long*)&((StyledTextBuffer*)(Para((char*)arr, idx)))->unk38;
+        offset = pos - *(unsigned long long*)&((StyledTextBuffer*)(Para((char*)arr, idx)))->startIndex;
         if (idx >= 0 && idx < *(int*)&arr->unk08)
             valid = true;
     }
@@ -157,7 +157,7 @@ extern "C" unsigned long long sub_140e43140(GFxStyledText* self /* src: GUESS (h
     long long cur = (long long)iter[1];  // src: GUESS (medium)
     unsigned long long run;  // rsi: running start offset  // src: GUESS (medium)
     if (arr && cur >= 0 && cur < *(int*)&arr->unk08)
-        run = *(unsigned long long*)&((StyledTextBuffer*)(Para((char*)arr, cur)))->unk38;
+        run = *(unsigned long long*)&((StyledTextBuffer*)(Para((char*)arr, cur)))->startIndex;
     else
         run = 0;
 

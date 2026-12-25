@@ -52,6 +52,6 @@ static_assert(offsetof(BGSLensFlareSprite, unk24) == 0x24, "BGSLensFlareSprite l
 static_assert(offsetof(BGSLensFlareSprite, unk2C) == 0x2C, "BGSLensFlareSprite layout");
 static_assert(offsetof(BGSLensFlareSprite, unk30) == 0x30, "BGSLensFlareSprite layout");
 static_assert(offsetof(BGSLensFlareSprite, textureName) == 0x38, "BGSLensFlareSprite layout");
-static_assert(offsetof(BGSLensFlareSprite, unk40) == 0x40, "BGSLensFlareSprite layout");
+static_assert(offsetof(BGSLensFlareSprite, texture) == 0x40, "BGSLensFlareSprite layout");
 static_assert(offsetof(BGSLensFlareSprite, spriteTexture) == 0x48, "BGSLensFlareSprite layout");
 static_assert(offsetof(BGSLensFlareSprite, unk50) == 0x50, "BGSLensFlareSprite layout");

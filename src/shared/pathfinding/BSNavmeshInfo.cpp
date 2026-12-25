@@ -299,7 +299,7 @@ void BSNavmeshInfo::Read(PathingStreamMasterFileRead* arc /* src: GUESS (medium)
     ((void (*)(void*, void*))(*(PathingStreamMasterFileRead_vtbl**)(arc))->DoReadNumericID_C)(arc, rec);  // class: GUESS (confidence: medium) (read, not recorded)
     int v38 = 0;
     ((void (*)(void*, int*))(*(PathingStreamMasterFileRead_vtbl**)(arc))->DoRead_4)(arc, &v38);  // class: GUESS (confidence: medium) (read, not recorded)
-    rec->unk42 = v38;
+    rec->infoFlags = v38;
     ((void (*)(void*, char*))(*(PathingStreamMasterFileRead_vtbl**)(arc))->DoRead_1)(arc, (char*)&rec->unk04);  // class: GUESS (confidence: medium) (read, not recorded)
     ((void (*)(void*, char*))(*(PathingStreamMasterFileRead_vtbl**)(arc))->DoRead_1)(arc, (char*)&rec->unk08);  // class: GUESS (confidence: medium) (read, not recorded)
     ((void (*)(void*, char*))(*(PathingStreamMasterFileRead_vtbl**)(arc))->DoRead_1)(arc, (char*)&rec->unk0C);  // class: GUESS (confidence: medium) (read, not recorded)
@@ -351,7 +351,7 @@ void BSNavmeshInfo::Read(PathingStreamMasterFileRead* arc /* src: GUESS (medium)
 
     unsigned short w33 = v33;
     unsigned short cnt = v30 + v33;
-    rec->unk22 = cnt;
+    rec->linkedNavmeshCount = cnt;
     rec->preferredStartIndex = w33;
     if (cnt != 0) {
         unsigned long long hi;
@@ -360,12 +360,12 @@ void BSNavmeshInfo::Read(PathingStreamMasterFileRead* arc /* src: GUESS (medium)
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         Opaque_1411ea0e0_p* p = (Opaque_1411ea0e0_p*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, v7, 0, 0);
-        rec->unk18 = p;
+        rec->linkedNavmeshIDs = p;
         if (v33)
-            crt_memcpy_s_0c240(p, 4ull * rec->unk22, v31[1], 4ull * v33);
+            crt_memcpy_s_0c240(p, 4ull * rec->linkedNavmeshCount, v31[1], 4ull * v33);
         if (v30)
-            crt_memcpy_s_0c240(&((unsigned int*)rec->unk18)[rec->preferredStartIndex],
-                               4ull * (rec->unk22 - (unsigned long long)rec->preferredStartIndex),
+            crt_memcpy_s_0c240(&((unsigned int*)rec->linkedNavmeshIDs)[rec->preferredStartIndex],
+                               4ull * (rec->linkedNavmeshCount - (unsigned long long)rec->preferredStartIndex),
                                v28[1],
                                4ull * v30);
     }
@@ -388,7 +388,7 @@ void BSNavmeshInfo::Read(PathingStreamMasterFileRead* arc /* src: GUESS (medium)
     v26 = 0;
     BSTArrayBase_ctor((char*)&v27);
     sub_1411eb1f0(arc, v25);
-    rec->unk20 = v27;
+    rec->doorPortalCount = v27;
     if ((unsigned short)v27) {
         unsigned int v10 = v27;
         unsigned long long hi;
@@ -407,9 +407,9 @@ void BSNavmeshInfo::Read(PathingStreamMasterFileRead* arc /* src: GUESS (medium)
         } else {
             v15 = 0;
         }
-        rec->unk10 = v15;
+        rec->doorPortals = v15;
         for (unsigned int i = 0; i < v27; ++i) {
-            void** dst = (void**)rec->unk10;
+            void** dst = (void**)rec->doorPortals;
             void* old = dst[i];
             Opaque_1411ea0e0_nw* nw = (Opaque_1411ea0e0_nw*)((void**)v25[1])[i];
             if (nw != old) {
@@ -438,7 +438,7 @@ void BSNavmeshInfo::Read(PathingStreamMasterFileRead* arc /* src: GUESS (medium)
     } else {
         rec->bounds = 0;
     }
-    sub_1411b8ac0(arc, (void**)&rec->unk38);
+    sub_1411b8ac0(arc, (void**)&rec->pathingCell);
 
     void** v22 = (void**)v25[1];
     if (v25[1]) {
@@ -594,8 +594,8 @@ __int64 BSNavmeshInfo::FixupNumericIDs(char* visitor /* src: GUESS (medium) */) 
     SKD_FN(1411ea960);
     BSNavmeshInfo* self /* src: GUESS (medium) */ = this;
     (*(void (**)(void*, void*))(*(char**)visitor + 8))(visitor, self);
-    unsigned short count0 = self->unk22;  // src: GUESS (medium)
-    char* entries0 = (char*)self->unk18;  // src: GUESS (medium)
+    unsigned short count0 = self->linkedNavmeshCount;  // src: GUESS (medium)
+    char* entries0 = (char*)self->linkedNavmeshIDs;  // src: GUESS (medium)
     if (count0) {
         u64 remaining0 = count0;  // src: GUESS (low)
         do {
@@ -604,8 +604,8 @@ __int64 BSNavmeshInfo::FixupNumericIDs(char* visitor /* src: GUESS (medium) */) 
             --remaining0;
         } while (remaining0);
     }
-    unsigned short count1 = self->unk20;  // src: GUESS (medium)
-    char** entries1 = (char**)self->unk10;  // src: GUESS (medium)
+    unsigned short count1 = self->doorPortalCount;  // src: GUESS (medium)
+    char** entries1 = (char**)self->doorPortals;  // src: GUESS (medium)
     if (count1) {
         u64 remaining1 = count1;  // src: GUESS (low)
         do {
@@ -614,7 +614,7 @@ __int64 BSNavmeshInfo::FixupNumericIDs(char* visitor /* src: GUESS (medium) */) 
             --remaining1;
         } while (remaining1);
     }
-    char* child = (char*)self->unk38;  // src: GUESS (medium)
+    char* child = (char*)self->pathingCell;  // src: GUESS (medium)
     return (*(__int64 (**)(void*, void*))(*(char**)child + 0x20))(child, visitor);
 }
 
@@ -657,11 +657,11 @@ long long BSNavmeshInfo::SetBounds(void* attach__p) {
             newObj = (Opaque_1411eab00_newObj*)(((void* (*)(void* p))BSCompressedNavmeshBounds_ctor)(newObj));
         self->bounds = newObj;
         s64 attachResult = ((long long (*)(void* p, void* a))BSCompressedNavmeshBounds_FromBSNavmeshBounds)(newObj, attach);  // src: GUESS (medium)
-        self->unk42 |= 0x20;
+        self->infoFlags |= 0x20;
         return attachResult;  // src: GUESS (low)
     } else {
         self->bounds = 0;
-        self->unk42 &= ~0x20;
+        self->infoFlags &= ~0x20;
         return 0;
     }
 }

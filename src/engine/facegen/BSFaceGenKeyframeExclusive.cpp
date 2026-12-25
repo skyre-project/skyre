@@ -236,7 +236,7 @@ BSFaceGenKeyframeExclusive* BSFaceGenKeyframeExclusive::DeletingDtor(char flags 
 // sub_1404324c0  name: BSFaceGenKeyframeExclusive::GetMaxValue  // src: COMMONLIB (vtable slot 0x8)
 float BSFaceGenKeyframeExclusive::GetMaxValue() {
     SKD_FN(1404324c0);
-    return this->unk14;
+    return this->exclusiveValue;
 }
 
 // sub_1404324e0  name: BSFaceGenKeyframeExclusive::IsZero  // src: GUESS (confidence: medium) (by vtable slot: slot 0x9 of BSFaceGenKeyframe; 1 of 1 other sourced functions in this slot have the name)

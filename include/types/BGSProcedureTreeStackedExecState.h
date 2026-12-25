@@ -42,7 +42,7 @@ struct BGSProcedureTreeStackedExecState : public BGSTypedItem {
 
     // flat union member was: const BGSProcedureTreeStackedExecState_vtbl* vtbl; // classhdr: vtable access
 
-    void* unk08;                              // 08
+    void* childState;                         // 08  // src: GUESS (confidence: medium) (exec state destroyed through the factory in the destructor)
     uint8_t nodeIndex[8];                     // 10  std::uint8_t [0x8]  // src: FO4_PDB (confidence: medium) BGSProcedureTreeStackedExecState::iNodeIndex (old: unk10)
 
     // ---- class methods (classhdr.py) ----
@@ -52,5 +52,5 @@ struct BGSProcedureTreeStackedExecState : public BGSTypedItem {
 };
 
 static_assert(sizeof(BGSProcedureTreeStackedExecState) == 0x18, "BGSProcedureTreeStackedExecState layout");
-static_assert(offsetof(BGSProcedureTreeStackedExecState, unk08) == 0x08, "BGSProcedureTreeStackedExecState layout");
+static_assert(offsetof(BGSProcedureTreeStackedExecState, childState) == 0x08, "BGSProcedureTreeStackedExecState layout");
 static_assert(offsetof(BGSProcedureTreeStackedExecState, nodeIndex) == 0x10, "BGSProcedureTreeStackedExecState layout");

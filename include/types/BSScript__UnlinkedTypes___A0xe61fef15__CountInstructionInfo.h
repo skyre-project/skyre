@@ -14,10 +14,10 @@ struct BSScript__UnlinkedTypes___A0xe61fef15__CountInstructionInfo {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~BSScript__UnlinkedTypes___A0xe61fef15__CountInstructionInfo(); // slot 000 (no vtable struct)
 
-    uint32_t unk08;                           // 08  std::uint32_t
+    uint32_t bitCount;                        // 08  std::uint32_t  // src: GUESS (confidence: high) (adds 6 opcode bits, 9 count bits and each argument's bit stream size)
     unsigned char _pad_C[0x4];
-    uint32_t unk10;                           // 10  std::uint32_t
-    uint32_t unk14;                           // 14  std::uint32_t
+    uint32_t fixedArgumentCount;              // 10  std::uint32_t  // src: GUESS (confidence: medium) (set per instruction; only arguments below it are sized, jump target excluded)
+    uint32_t argumentIndex;                   // 14  std::uint32_t  // src: GUESS (confidence: high) (reset per instruction, raised once per argument visit)
     uint32_t unk18;                           // 18  std::uint32_t
     uint32_t unk1C;                           // 1C  std::uint32_t
 
@@ -28,8 +28,8 @@ struct BSScript__UnlinkedTypes___A0xe61fef15__CountInstructionInfo {
 };
 
 static_assert(sizeof(BSScript__UnlinkedTypes___A0xe61fef15__CountInstructionInfo) == 0x20, "BSScript__UnlinkedTypes___A0xe61fef15__CountInstructionInfo layout");
-static_assert(offsetof(BSScript__UnlinkedTypes___A0xe61fef15__CountInstructionInfo, unk08) == 0x08, "BSScript__UnlinkedTypes___A0xe61fef15__CountInstructionInfo layout");
-static_assert(offsetof(BSScript__UnlinkedTypes___A0xe61fef15__CountInstructionInfo, unk10) == 0x10, "BSScript__UnlinkedTypes___A0xe61fef15__CountInstructionInfo layout");
-static_assert(offsetof(BSScript__UnlinkedTypes___A0xe61fef15__CountInstructionInfo, unk14) == 0x14, "BSScript__UnlinkedTypes___A0xe61fef15__CountInstructionInfo layout");
+static_assert(offsetof(BSScript__UnlinkedTypes___A0xe61fef15__CountInstructionInfo, bitCount) == 0x08, "BSScript__UnlinkedTypes___A0xe61fef15__CountInstructionInfo layout");
+static_assert(offsetof(BSScript__UnlinkedTypes___A0xe61fef15__CountInstructionInfo, fixedArgumentCount) == 0x10, "BSScript__UnlinkedTypes___A0xe61fef15__CountInstructionInfo layout");
+static_assert(offsetof(BSScript__UnlinkedTypes___A0xe61fef15__CountInstructionInfo, argumentIndex) == 0x14, "BSScript__UnlinkedTypes___A0xe61fef15__CountInstructionInfo layout");
 static_assert(offsetof(BSScript__UnlinkedTypes___A0xe61fef15__CountInstructionInfo, unk18) == 0x18, "BSScript__UnlinkedTypes___A0xe61fef15__CountInstructionInfo layout");
 static_assert(offsetof(BSScript__UnlinkedTypes___A0xe61fef15__CountInstructionInfo, unk1C) == 0x1C, "BSScript__UnlinkedTypes___A0xe61fef15__CountInstructionInfo layout");

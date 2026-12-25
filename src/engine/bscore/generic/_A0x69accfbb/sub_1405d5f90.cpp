@@ -10,11 +10,11 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 
 // Destructor: conditional member teardown, vtable reset, optional free (flags bit0, size 0x38).
 extern "C" _A0x69accfbb__CastWornEnchantmentsVisitor* sub_1405d5f90(_A0x69accfbb__CastWornEnchantmentsVisitor* self, char flags /* src: GUESS (medium) (bit0 gates the free) */) {
-    if (*(void**)&self->unk20) {
-        BSScrapArrayAllocator_Deallocate(&self->unk18[0]);
-        self->unk20.size = 0;
+    if (*(void**)&self->castItems) {
+        BSScrapArrayAllocator_Deallocate(&self->castItemsAllocator[0]);
+        self->castItems.size = 0;
     }
-    BSTArrayBase_dtor_e0ca0(&self->unk20.size);
+    BSTArrayBase_dtor_e0ca0(&self->castItems.size);
     *(void**)self = InventoryChanges_IItemChangeVisitor_vftable;
     if ((flags & 1) != 0)
         operator_delete_sized(self, 0x38);

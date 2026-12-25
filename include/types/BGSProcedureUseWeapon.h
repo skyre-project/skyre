@@ -79,6 +79,6 @@ struct BGSProcedureUseWeapon : public BGSProcedureTyped {
 
 static_assert(sizeof(BGSProcedureUseWeapon) == 0x38, "BGSProcedureUseWeapon layout");
 static_assert(offsetof(BGSProcedureUseWeapon, parameters) == 0x08, "BGSProcedureUseWeapon layout");
-static_assert(offsetof(BGSProcedureUseWeapon, unk20) == 0x20, "BGSProcedureUseWeapon layout");
+static_assert(offsetof(BGSProcedureUseWeapon, parametersArePointers) == 0x20, "BGSProcedureUseWeapon layout");
 static_assert(offsetof(BGSProcedureUseWeapon, flags) == 0x28, "BGSProcedureUseWeapon layout");
 static_assert(offsetof(BGSProcedureUseWeapon, flagOverrides) == 0x30, "BGSProcedureUseWeapon layout");
