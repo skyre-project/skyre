@@ -119,9 +119,9 @@ void* QueuedHelmet::Destruct() {
     SKD_FN(140192770);
     (*(void**)this) = QueuedHelmet_vftable;
     this->unk38 = QueuedHelmet_vftable_BSResource_IEntryDB_PostFlushNotify;
-    // destroy both element arrays (0x22 entries of 8 bytes each)
-    CRT_EHVectorDestructorIterator(&this->unk460[0], 8, 0x22, ReleaseRefCountedPtr_473f0);
-    CRT_EHVectorDestructorIterator(&this->unk310[0], 8, 0x22, ReleaseRefObject_9ae90);
+    // destroy both element arrays (0x2A entries of 8 bytes each)
+    CRT_EHVectorDestructorIterator(&this->unk460[0], 8, 0x2A, ReleaseRefCountedPtr_473f0);
+    CRT_EHVectorDestructorIterator(&this->unk310[0], 8, 0x2A, ReleaseRefObject_9ae90);
     BipedAnim* refObj = this->bipedAnim;  // src: GUESS (medium)
     // drop the last reference; free when the count goes 1 -> 0
     if (refObj && _InterlockedExchangeAdd((volatile long*)refObj, -1) == 1) {
