@@ -1,0 +1,8 @@
+// name: StaticAvoidNodeManager::`vector deleting destructor'  // src: LE_MAP (??_EStaticAvoidNodeManager@@W3AEPAXI@Z, matched by vtable slot 0x0 of StaticAvoidNodeManager (+0x8))
+// Adjuster thunk for sub_1407b67f0 (-8 offset)
+#include "types/StaticAvoidNodeManager.h"
+extern "C" StaticAvoidNodeManager* StaticAvoidNodeManager_delete_b67f0(char* a1, char a2);  // 1407b67f0
+
+extern "C" StaticAvoidNodeManager* sub_1407b6798(char* a1, char a2) {
+    return StaticAvoidNodeManager_delete_b67f0(a1 - 8, a2);
+}

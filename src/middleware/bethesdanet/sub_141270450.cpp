@@ -1,0 +1,31 @@
+// name: FixedString::Assign_OrWarn_141270450  // src: GUESS (confidence: medium) (stores the text, or logs a warning when it is null)
+// FixedString append dispatcher: forwards non-null strings, otherwise emits nullptr-append warnings.
+#include "global_names.h"  // global names
+extern "C" bool bnet_Logger_IsMuted(int a, int b);  // 14128c360
+extern "C" bool bnet_Logger_GoesToReport(int a, int b);  // 14128c1a0
+extern "C" long long FixedString_Append_70500(void* a, const char* b, long long c);  // 141270500
+extern "C" long long bnet_StringLength(const char* a);  // 14128eb90
+extern "C" bool bnet_Logger_IsStarted();  // 14128c380
+extern "C" void bnet_Logger_Log_bnet_BdkMemoryLogT(void* a, const char* fmt, ...);  // 1412586a0
+extern "C" void bnet_ReportLog_bdk_memory(void* a, const char* fmt, ...);  // 1412586e0
+extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
+extern "C" unsigned int DAT_1420d5024;
+extern "C" char DAT_141acd380[];
+extern "C" char DAT_141acd328[];
+
+extern "C" long long sub_141270450(void* a1, const char* a2) {
+    if (a2) {
+        long long h = bnet_StringLength(a2);
+        return FixedString_Append_70500(a1, a2, h);
+    }
+    long long result = bnet_Logger_IsMuted(g_BSPlatform_BNet_FillContentInfo_index, 3);
+    if (!(char)result) {
+        if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(size_t)g_BSPlatform_BNet_FillContentInfo_index) <= 3)
+            bnet_Logger_Log_bnet_BdkMemoryLogT((void*)3, DAT_141acd380, DAT_141acd328);
+        result = bnet_Logger_GoesToReport(3, g_BSPlatform_BNet_FillContentInfo_index);
+        if ((char)result)
+            return ((long long (*)(void*, const char*, ...))bnet_ReportLog_bdk_memory)(
+                (void*)3, DAT_141acd380, DAT_141acd328);
+    }
+    return result;
+}

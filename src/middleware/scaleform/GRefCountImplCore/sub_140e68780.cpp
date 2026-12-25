@@ -1,0 +1,37 @@
+// name: GFxMeshCacheManager_StrokerState_Reset  // src: GUESS (confidence: low) (clears a block of tables and counters to their start values)
+// sub_140e68780: reset a Scaleform render-state block: flag dword 0 + four 1-bytes at +4, cleared tables
+// (+0x10..+0x1a0, +0x1c0..+0x1f8, +0x208..+0x360; +0x200 is left alone), mask 0x3FFFFFFF at +0x1A8 and an empty
+// bounds rect (+1e30, +1e30, -1e30, -1e30) at +0x1B0.
+
+namespace {
+// Struct_140e68780_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140e68780_a1 {
+    unsigned int unk00;                 // 00
+    unsigned int unk04;                 // 04
+    unsigned char unk08;                // 08
+    unsigned char _pad_9[0x19F];
+    unsigned long long unk1A8;          // 1A8
+    unsigned int unk1B0;                // 1B0
+    unsigned int unk1B4;                // 1B4
+    unsigned int unk1B8;                // 1B8
+    unsigned int unk1BC;                // 1BC
+};
+static_assert(sizeof(Struct_140e68780_a1) == 0x1C0, "Struct_140e68780_a1 layout");
+}
+extern "C" char* sub_140e68780(Struct_140e68780_a1* a1) {
+    a1->unk04 = 0x1010101;
+    a1->unk00 = 0;
+    a1->unk08 = 0;
+    for (int o = 0x10; o <= 0x1a0; o += 8)
+        *(unsigned long long*)((char*)a1 + o) = 0;
+    a1->unk1A8 = 0x3fffffff;
+    a1->unk1B0 = 0x7149f2ca;
+    a1->unk1B4 = 0x7149f2ca;
+    a1->unk1B8 = 0xf149f2ca;
+    a1->unk1BC = 0xf149f2ca;
+    for (int o = 0x1c0; o <= 0x1f8; o += 8)
+        *(unsigned long long*)((char*)a1 + o) = 0;
+    for (int o = 0x208; o <= 0x360; o += 8)
+        *(unsigned long long*)((char*)a1 + o) = 0;
+    return (char*)a1;
+}

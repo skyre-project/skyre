@@ -1,0 +1,62 @@
+// name: ElementArray::Clear  // src: GUESS (confidence: medium) (counted 0x18-byte elements, free storage, zero header)
+// sub_140632490: cloned from sub_14020ade0 (same instruction shape; address references re-pointed by shapeclone.py)
+// sub_140632490 -- clear a counted array of 0x18-byte elements (count at +4, storage at +0x20):
+// for each element with a live payload (+0x10) destroy it (sub_140632610(elem, elem+8)) and null
+// it, then free the storage through the memory manager and zero the header.
+#include "types/MemoryManager.h"
+#include "skd_ints.h"
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140632490_elements: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140632490_elements {
+    unsigned char _pad_0[0x8];
+    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    long long unk10;                    // 10
+    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140632490_elements) == 0x20, "Struct_140632490_elements layout");
+}
+
+namespace {
+// Struct_140632490_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140632490_self {
+    unsigned char _pad_0[0x4];
+    int unk04;  // 04
+    unsigned char _pad_8[0x4];
+    int unk0C;  // 0C
+    unsigned char _pad_10[0x10];
+    long long unk20;  // 20
+};
+static_assert(sizeof(Struct_140632490_self) == 0x28, "Struct_140632490_self layout");
+}
+extern "C" int DAT_14369ac98;
+extern "C" MemoryManager DAT_14369a810;
+extern "C" void EmptyFunction_32610(void*, void*);  // 140632610
+extern "C" void sub_140632490(Struct_140632490_self* self /* src: GUESS (medium) */) noexcept {
+    Struct_140632490_elements* elements = (Struct_140632490_elements*)self->unk20;  // src: GUESS (medium)
+    s64 nullValue = 0;  // src: GUESS (high)
+    if (elements != 0) {
+        int count = self->unk04;  // src: GUESS (high)
+        if (count != 0) {
+            do {
+                count = count - 1;
+                if (elements->unk10 != 0) {
+                    EmptyFunction_32610(elements, &elements->unk08);
+                    elements->unk10 = nullValue;
+                }
+                elements = (Struct_140632490_elements*)(&elements->unk18);
+            } while (count != 0);
+            elements = (Struct_140632490_elements*)self->unk20;
+        }
+        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
+        // sub_140cde6a0 = MemoryManager::Deallocate
+        MemoryManager_Instance_cbuffer.Deallocate(elements, 0);
+        *(long long*)&self->unk04 = nullValue;
+        self->unk20 = nullValue;
+        self->unk0C = nullValue;
+        return;
+    }
+    *(long long*)&self->unk04 = nullValue;
+    self->unk0C = nullValue;
+}

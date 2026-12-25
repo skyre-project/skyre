@@ -1,0 +1,38 @@
+// name: BSTArray_AddAndInitElement  // src: GUESS (confidence: low) (calls ReserveSlot with 0x28 stride, then initializes the slot at data+idx*0x28 via sub_1401482b0)
+// Finds an element index via the BST array allocator and forwards the slot to sub_1401482b0.
+#include "types/EffectSetting.h"
+#include "types/_nested.h"
+#include <windows.h>
+#include <stddef.h>
+#include "global_names.h"  // global names
+struct EffectSetting;
+
+extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
+extern "C" void* Effect_ctor(void* p, EffectSetting* a2, float a3, int a4, int a5);  // 1401482b0
+extern "C" char DAT_1417e16e8[];
+extern "C" char DAT_1417e1408[];
+
+namespace {
+struct AllocFunctor {
+    void* vt;
+    void* owner;
+};
+struct EhScope {
+    AllocFunctor* f;
+    ~EhScope() {}
+};
+}
+
+extern "C" unsigned sub_14036cb20(clib::BSTArray<void>* self, EffectSetting* a2, float a3, int a4) {
+    AllocFunctor allocator;  // src: GUESS (medium) allocator functor passed to sub_140ce0a20
+    EhScope ehGuard;  // src: GUESS (medium) unwind guard holding the functor
+    ehGuard.f = &allocator;
+    allocator.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+    allocator.owner = self;
+    unsigned idx = BSTArrayBase_AddUninitialized(&self->size, &allocator, self->capacity, 0x28);  // src: GUESS (medium) element index, 0xFFFFFFFF means not found
+    allocator.vt = BSTArrayBase_IAllocatorFunctor_vftable;
+    if (idx != 0xFFFFFFFFu) {
+        Effect_ctor(*(char**)self + (size_t)idx * 0x28, a2, a3, a4, 0);
+    }
+    return idx;
+}

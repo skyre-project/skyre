@@ -1,0 +1,50 @@
+// name: ContentMenu_ShutdownLogin  // src: GUESS (confidence: medium) (sets the four movie values to null and clears the state; ModManagerMenu::Close calls it)
+// Releases four GFxValue fields and updates state flag via sub_140576930.
+#include <stdint.h>
+
+namespace {
+// Struct_14056fee0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14056fee0_a1 {
+    unsigned char _pad_0[0x50];
+    unsigned char unk50[0x18];          // 50  src: SHAPE (embedded object: address only)
+    unsigned char unk68[0x18];          // 68  src: SHAPE (embedded object: address only)
+    unsigned char unk80[0x18];          // 80  src: SHAPE (embedded object: address only)
+    unsigned char unk98[0xC0];          // 98  src: SHAPE (embedded object: address only)
+    unsigned int unk158;                // 158
+    unsigned int unk15C;                // 15C
+    unsigned char unk160[0x8];          // 160  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_14056fee0_a1) == 0x168, "Struct_14056fee0_a1 layout");
+}
+
+extern "C" bool sub_140576930(char* a);
+extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
+
+namespace {
+struct GFxVal {
+    void* obj;
+    uint32_t type;
+    uint32_t pad;
+    int* data;
+
+    __forceinline void SetNull() {
+        if (((uint8_t)(type >> 6)) & 1) {
+            GFxValue_ObjectInterface_ObjectRelease(obj, (char*)this, data);
+            obj = nullptr;
+        }
+        type = 1;
+    }
+};
+}
+
+extern "C" bool sub_14056fee0(Struct_14056fee0_a1* a1) {
+    ((GFxVal*)&a1->unk50)->SetNull();
+    ((GFxVal*)&a1->unk68)->SetNull();
+    ((GFxVal*)&a1->unk98)->SetNull();
+    ((GFxVal*)&a1->unk80)->SetNull();
+    a1->unk158 = 0;
+    bool res = sub_140576930((char*)&a1->unk160);
+    if (res)
+        a1->unk15C |= 0x10u;
+    return res;
+}

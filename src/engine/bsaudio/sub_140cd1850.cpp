@@ -1,0 +1,147 @@
+// name: BSAudioManager::RefreshSoundEntries  // src: GUESS (confidence: low) (walks entry array at +0x20 with count at +4, hash-looks up each record, copies its fields into match)
+// sub_140cd1850: walk entry array at a1+0x20 (stride 0x18), refresh matching records via hash lookup; returns 1
+#include "types/BSGameSound.h"
+#include "types/BSAudioManager.h"
+#include "global_names.h"  // global names
+#include "array_element.h"
+
+namespace {
+// Struct_140cd1850_entryArray_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
+struct Struct_140cd1850_entryArray_el {
+    unsigned char unk00[0x18];  // 00
+};
+}
+
+namespace {
+// Struct_140cd1850_entryCur: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140cd1850_entryCur {
+    unsigned char _pad_0[0x8];
+    char* unk08;                        // 08
+    void* unk10;                        // 10
+};
+static_assert(sizeof(Struct_140cd1850_entryCur) == 0x18, "Struct_140cd1850_entryCur layout");
+}
+
+namespace {
+// Struct_140cd1850_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140cd1850_self {
+    unsigned char _pad_0[0x4];
+    unsigned int unk04;  // 04
+    unsigned char _pad_8[0x18];
+    void* unk20;  // 20
+};
+static_assert(sizeof(Struct_140cd1850_self) == 0x28, "Struct_140cd1850_self layout");
+}
+
+namespace {
+// Struct_140cd1850_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140cd1850_node {
+    unsigned int unk00;  // 00
+    unsigned char _pad_4[0x4];
+    void* unk08;                        // 08
+    void* unk10;                        // 10
+};
+static_assert(sizeof(Struct_140cd1850_node) == 0x18, "Struct_140cd1850_node layout");
+}
+
+namespace {
+// Struct_140cd1850_record: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140cd1850_record {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x44];
+    unsigned int unk4C;                 // 4C
+    unsigned int unk50;                 // 50
+    unsigned char _pad_54[0x8];
+    unsigned int unk5C;                 // 5C
+    unsigned int unk60;                 // 60
+    unsigned char _pad_64[0xC];
+    unsigned int unk70;  // 70
+    unsigned char _pad_74[0x4C];
+    unsigned char unkC0;  // C0
+    unsigned char _pad_C1[0x7];
+};
+static_assert(sizeof(Struct_140cd1850_record) == 0xC8, "Struct_140cd1850_record layout");
+}
+
+namespace {
+// Struct_140cd1850_target: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140cd1850_target {
+    unsigned int unk00;                 // 00
+    float unk04;                        // 04
+    unsigned int unk08;                 // 08
+    unsigned int unk0C;                 // 0C
+    unsigned int unk10;                 // 10
+    unsigned char unk14;                // 14
+    unsigned char _pad_15[0x3];
+    unsigned int unk18;  // 18
+    unsigned char _pad_1C[0x4];
+};
+static_assert(sizeof(Struct_140cd1850_target) == 0x20, "Struct_140cd1850_target layout");
+}
+extern "C" void BSCRC32_CRC_4Bytes(void* out, unsigned long long key);  // 140ce2570
+extern "C" char* DAT_143273930;
+extern "C" long long sub_140cd1850(Struct_140cd1850_self* ownerHandle /* src: GUESS (low) */) {
+    Struct_140cd1850_self* self = ownerHandle;  // src: GUESS (medium)
+    Struct_140cd1850_entryCur* entryCur = 0;  // src: GUESS (medium)
+    char* entryEnd = 0;  // src: GUESS (medium)
+    char* entryEndCopy = 0;  // src: GUESS (medium)
+    char* entryBegin = 0;  // src: GUESS (medium)
+    char found = 0;  // src: GUESS (medium)
+    char* entryArray = (char*)self->unk20;  // src: GUESS (low)
+    if (entryArray) {
+        entryCur = (Struct_140cd1850_entryCur*)entryArray;
+        entryBegin = (char*)ARRAY_ELEMENT(Struct_140cd1850_entryArray_el, entryArray, self->unk04);
+        do {
+            if ((char*)entryCur >= entryBegin)
+                break;
+            if (entryCur->unk10)
+                found = 1;
+            else
+                ++entryCur;
+        } while (!found);
+        entryEnd = (char*)ARRAY_ELEMENT(Struct_140cd1850_entryArray_el, entryArray, self->unk04);
+        entryEndCopy = entryEnd;
+    }
+    if ((char*)entryCur == entryEnd)
+        return 1;
+    do {
+        // record pointer stored at entry+8; skip records with flag 0x1000 set
+        BSGameSound* record = (BSGameSound*)entryCur->unk08;  // src: GUESS (medium)
+        if (!(record->flags & 0x1000)) {
+            BSAudioManager* manager = (BSAudioManager*)tManagerInstanceS;  // src: GUESS (medium)
+            unsigned hash;  // src: GUESS (medium)
+            BSCRC32_CRC_4Bytes(&hash, *(unsigned*)entryCur);
+            char* buckets = (char*)manager->stateMap.entries;  // src: GUESS (medium)
+            if (buckets) {
+                Struct_140cd1850_node* node = ARRAY_ELEMENT(Struct_140cd1850_node, buckets, (hash & (manager->stateMap.capacity - 1)));  // src: GUESS (medium)
+                if (node->unk10) {
+                    while (node->unk00 != *(unsigned*)entryCur) {
+                        node = (Struct_140cd1850_node*)node->unk10;
+                        if ((char*)node == (char*)manager->stateMap.sentinel)
+                            goto LABEL_17;
+                    }
+                    Struct_140cd1850_target* target = (Struct_140cd1850_target*)node->unk08;  // src: GUESS (medium)
+                    unsigned fieldC = record->durationMilliseconds;  // src: GUESS (low)
+                    unsigned field8 = record->soundType;  // src: GUESS (low)
+                    unsigned field10 = *(unsigned int*)&record->volume;  // src: GUESS (low)
+                    unsigned field0 = record->soundID;  // src: GUESS (low)
+                    bool flag20 = (record->flags & 0x20) != 0;  // src: GUESS (medium)
+                    float scale = (float)record->frequency * 0.01f;  // src: GUESS (medium)
+                    target->unk18 = record->GetCurrentPlaybackPosition();
+                    target->unk04 = scale;
+                    target->unk08 = field10;
+                    target->unk00 = field0;
+                    target->unk0C = field8;
+                    target->unk10 = fieldC;
+                    target->unk14 = flag20;
+                }
+            }
+        LABEL_17:
+            entryEnd = entryEndCopy;
+        }
+        do
+            ++entryCur;
+        while ((char*)entryCur < entryBegin && !entryCur->unk10);
+    } while ((char*)entryCur != entryEnd);
+    return 1;
+}

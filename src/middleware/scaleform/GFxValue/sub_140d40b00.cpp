@@ -1,0 +1,50 @@
+// name: GFxLoadCSSTask::`scalar deleting destructor'  // src: SCALEFORM_SDK (slot 0 of GFxLoadCSSTask's vtable 141a2adb8 in the GFx 3.3.94 library)
+#include "types/GMemoryHeap.h"
+#include "types/GVClass_141a2aa40.h"
+#include <intrin.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140d40b00_uintptr_t: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140d40b00_uintptr_t {
+    unsigned char _pad_0[0x8];
+    unsigned char unk08[0x8];  // 08
+};
+}
+
+namespace {
+// Struct_140d40b00_uintptr_t_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140d40b00_uintptr_t_b {
+    unsigned char _pad_0[0x8];
+    unsigned char unk08[0x8];  // 08
+};
+}
+// sub_140d40b00: teardown of a refcounted-member object (vptr reset, base dtor, optional free).
+extern "C" char DAT_141a2aa40[];
+extern "C" GMemoryHeap* DAT_143275ae0;
+extern "C" void GRefCountImplCore_dtor_f3100(void** a);  // 140cf3100
+extern "C" void crt_global_delete();  // 141177a80
+extern "C" void RefCountImpl_Release(void* p);  // 140cf3250
+
+extern "C" GVClass_141a2aa40* sub_140d40b00(GVClass_141a2aa40* self, char a2) {
+    void* v = self->unk30;
+    if (v)
+        RefCountImpl_Release(v);
+    if (_InterlockedExchangeAdd((volatile long*)&((Struct_140d40b00_uintptr_t*)(self->unk28 & ~(uintptr_t)3))->unk08[0], -1) == 1)
+        GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)((uintptr_t)self->unk28 & ~(uintptr_t)3));
+    if (_InterlockedExchangeAdd((volatile long*)&((Struct_140d40b00_uintptr_t_b*)(self->unk20 & ~(uintptr_t)3))->unk08[0], -1) == 1)
+        GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)((uintptr_t)self->unk20 & ~(uintptr_t)3));
+    v = self->unk18;
+    if (v)
+        RefCountImpl_Release(v);
+    *(void**)self = DAT_141a2aa40;
+    GRefCountImplCore_dtor_f3100((void**)self);
+    if (a2 & 1) {
+        if (!(a2 & 4)) {
+            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, self);
+            return self;
+        }
+        ((void (*)(void*, int))crt_global_delete)(self, 0x40);
+    }
+    return self;
+}

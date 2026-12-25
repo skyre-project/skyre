@@ -1,0 +1,36 @@
+// name: hkTrackerTypeTreeTextCache::newText  // src: GUESS (confidence: medium) (adds a text with its zero to the character array and returns where it is)
+// locals: src: GUESS (confidence: medium) (named from their use)
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140ab4cf0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140ab4cf0_a1 {
+    unsigned char _pad_0[0x50];
+    void* unk50;                        // 50
+    int unk58;                          // 58
+    int unk5C;                          // 5C
+};
+static_assert(sizeof(Struct_140ab4cf0_a1) == 0x60, "Struct_140ab4cf0_a1 layout");
+}
+struct ArrData;
+extern "C" char DAT_1420bce08[];
+extern "C" int hkString_strLen(void* s);  // 140aa5a90
+extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
+extern "C" __int64 hkString_strCpy(char* dst, void* src);  // 140aa5a40
+
+struct Opaque_140ab4cf0_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
+extern "C" __int64 sub_140ab4cf0(Struct_140ab4cf0_a1* self /* src: GUESS (medium) */, Opaque_140ab4cf0_a2* a2) {
+    int textLength = hkString_strLen(a2);
+    __int64 r14 = self->unk58;
+    int capacity = self->unk5C & 0x3fffffff;
+    int textSize = textLength + 1;
+    int v8 = (int)r14 + textSize;
+    if (capacity < v8) {
+        int doubledCapacity = 2 * capacity;
+        if (v8 < doubledCapacity)
+            v8 = doubledCapacity;
+        hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&self->unk50, v8, 1);
+    }
+    self->unk58 += textSize;
+    return hkString_strCpy((char*)self->unk50 + r14, a2);
+}

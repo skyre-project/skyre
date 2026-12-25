@@ -1,0 +1,83 @@
+// name: std::vector<0x60>::_Emplace_reallocate_1413f4820  // src: GUESS (confidence: high) (vector<0x60-byte elem> emplace/insert-at-position with reallocation)
+// sub_1413f4820: vector<0x60-byte elem> emplace/insert-at-position with reallocation.
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_1413f4820_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1413f4820_slot {
+    unsigned long long unk00;           // 00
+    unsigned long long unk08;           // 08
+    unsigned long long unk10;           // 10
+    unsigned long long unk18;           // 18
+    unsigned char unk20;                // 20
+    unsigned char _pad_21[0x3F];
+    unsigned char unk60[0x8];  // 60  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1413f4820_slot) == 0x68, "Struct_1413f4820_slot layout");
+}
+extern "C" void std_Destroy_range_7bde0(void* first, void* last, void* alloc);  // 14137bde0
+extern "C" void std_Uninitialized_move_0x60(void* first, void* last, void* dest, void* alloc);  // 1413f8190
+extern "C" void std_vector_Xlen_041a0(void);  // 1414041a0
+extern "C" void std_Destroy_range_0x60_85400(void* a, void* b, void* c);  // 141285400
+extern "C" void sub_1414045b0(char* a, char* b);
+extern "C" void* (*DAT_143356368)(unsigned long long);
+extern "C" void (*DAT_143356370)(void*);
+
+extern "C" char* sub_1413f4820(char** a1, char* a2) {
+    char* oldBegin = a1[0];
+    long long idx = (a2 - oldBegin) / 0x60;
+    long long n = (a1[1] - oldBegin) / 0x60;
+    if (n == 0x2AAAAAAAAAAAAAALL)
+        std_vector_Xlen_041a0();
+    unsigned long long newSize = (unsigned long long)n + 1;
+    unsigned long long cap = (a1[2] - oldBegin) / 0x60;
+    unsigned long long grow;
+    if (cap <= 0x2AAAAAAAAAAAAAALL - (cap >> 1)) {
+        grow = cap + (cap >> 1);
+        if (grow < newSize)
+            grow = newSize;
+    } else {
+        grow = newSize;
+    }
+    unsigned long long newCap = grow;
+    char* buf = (char*)g_bnet_ModDetails_dtor_pItem(0x60 * newCap);
+    char* v12 = buf;
+    long long v13 = 0x60 * idx;
+    char* v25;
+    char* v23;
+    try {
+        Struct_1413f4820_slot* slot = (Struct_1413f4820_slot*)(buf + v13);
+        v25 = (char*)&slot->unk60;
+        slot->unk00 = 0;
+        slot->unk08 = 0;
+        slot->unk10 = 0;
+        slot->unk18 = 0;
+        slot->unk20 = 0;
+        slot->unk08 = *(unsigned long long*)(buf + v13);
+        v23 = buf + v13;
+        char* end = a1[1];
+        char* begin = a1[0];
+        if (a2 == end) {
+            std_Uninitialized_move_0x60(begin, end, buf, a1);
+        } else {
+            std_Uninitialized_move_0x60(begin, a2, buf, a1);
+            v23 = v12;
+            std_Uninitialized_move_0x60(a2, a1[1], v25, a1);
+        }
+    } catch (...) {
+        std_Destroy_range_0x60_85400(a1, v23, v25);
+        sub_1414045b0((char*)a1, (char*)newCap);
+        throw;
+    }
+    if (a1[0]) {
+        std_Destroy_range_7bde0(a1[0], a1[1], a1);
+        if (g_bnet_ModDetails_dtor_pItem) {
+            if (g_bnet_ModDetails_dtor_ptr)
+                g_bnet_ModDetails_dtor_ptr(a1[0]);
+        }
+    }
+    a1[0] = v12;
+    a1[1] = v12 + 0x60 * newSize;
+    a1[2] = v12 + 0x60 * newCap;
+    return a1[0] + v13;
+}

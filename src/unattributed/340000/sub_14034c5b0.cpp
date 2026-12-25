@@ -1,0 +1,48 @@
+// name: FreeNodeChain  // src: GUESS (confidence: medium) (recursively frees 16-byte linked nodes via a1[1], then clears the head pointer)
+// Recursively frees a singly linked chain at a1[1] (16-byte nodes via sub_1415a743c), clears a1[0]; returns last rax.
+struct Opaque_14034c5b0_result;
+
+namespace {
+struct Struct_14034c5b0_child;
+}
+
+namespace {
+// Struct_14034c5b0_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14034c5b0_child {
+    void* unk00;                        // 00
+    Struct_14034c5b0_child* unk08;      // 08
+};
+static_assert(sizeof(Struct_14034c5b0_child) == 0x10, "Struct_14034c5b0_child layout");
+}
+
+namespace {
+// Struct_14034c5b0_chain: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_14034c5b0_chain {
+    void* unk00;                        // 00
+    void* unk08;                        // 08
+};
+static_assert(sizeof(Struct_14034c5b0_chain) == 0x10, "Struct_14034c5b0_chain layout");
+}
+extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
+
+extern "C" void* sub_14034c5b0(Struct_14034c5b0_chain* chain /* src: GUESS (medium) */) {
+    Struct_14034c5b0_chain* node = (Struct_14034c5b0_chain*)chain->unk08;  // src: GUESS (medium) current list node
+    Opaque_14034c5b0_result* result = 0;  // src: GUESS (low) last value from the free call
+    if (node) {
+        do {
+            result = (Opaque_14034c5b0_result*)(&node->unk08);
+            node = (Struct_14034c5b0_chain*)node->unk08;
+            *(void**)result = 0;
+            Struct_14034c5b0_child* child = (Struct_14034c5b0_child*)chain->unk08;  // src: GUESS (medium) head of the nested chain
+            if (child) {
+                sub_14034c5b0((Struct_14034c5b0_chain*)child);
+                result = (Opaque_14034c5b0_result*)(((void* (*)(void*, int))operator_delete_sized)(child, 0x10));
+            }
+            chain->unk08 = node;
+        } while (node);
+        chain->unk00 = 0;
+    } else {
+        chain->unk00 = 0;
+    }
+    return result;
+}

@@ -1,0 +1,59 @@
+// name: GHashSetBase<GHashNode<GASString,GFxMovieRoot::StickyVarNode *,GASStringHashFunctor>,GHashNode<GASString,GFxMovieRoot::StickyVarNode *,GASStringHashFunctor>::NodeHashF,GHashNode<GASString,GFxMovieRoot::StickyVarNode *,GASStringHashFunctor>::NodeAltHashF,GAllocatorLH<GASString,323>,GHashsetNodeEntry<GHashNode<GASString,GFxMovieRoot::StickyVarNode *,GASStringHashFunctor>,GHashNode<GASString,GFxMovieRoot::StickyVarNode *,GASStringHashFunctor>::NodeHashF> >::Clear  // src: SCALEFORM_SDK (matching code (stage callgraph, score 0.800))
+#include "types/GMemoryHeap.h"
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140d45370_b: the fields this code uses; src: SHAPE (2 accesses, class not known)
+struct Struct_140d45370_b {
+    unsigned char _pad_0[0x10];
+    long long unk10;                    // 10
+    void* unk18;                        // 18
+};
+}
+
+namespace {
+// Struct_140d45370_a1: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140d45370_a1 {
+    unsigned char _pad_0[0x10];
+    long long unk10;  // 10
+};
+}
+
+namespace {
+// Struct_140d45370_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140d45370_result {
+    unsigned char _pad_0[0x8];
+    long long unk08;  // 08
+};
+static_assert(sizeof(Struct_140d45370_result) == 0x10, "Struct_140d45370_result layout");
+}
+
+struct Obj {
+    char d[0x10];
+    int rc;
+};
+extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
+extern "C" GMemoryHeap* DAT_143275ae0;
+
+extern "C" long long sub_140d45370(long long* a1) {
+    Struct_140d45370_result* result = (Struct_140d45370_result*)(*a1);
+    if (result) {
+        long long v3 = 0;
+        long long v4 = result->unk08 + 1;
+        do {
+            char* b = (char*)*a1;
+            if (((Struct_140d45370_b*)((char*)b + v3))->unk10 != -2LL) {
+                Obj* o = *(Obj**)&((Struct_140d45370_b*)((char*)b + v3))->unk18;
+                if (--o->rc == 0)
+                    GASStringNode_ReleaseNode(o);
+                ((Struct_140d45370_a1*)((char*)(*a1) + v3))->unk10 = -2LL;
+            }
+            v3 += 0x18;
+            --v4;
+        } while (v4);
+        GMemoryHeap* obj = GMemory_pGlobalHeap;
+        result = (Struct_140d45370_result*)(((long long (*)(void*, long long))obj->vtbl->Free)(obj, *a1));
+        *a1 = 0;
+    }
+    return (long long)result;
+}

@@ -1,0 +1,69 @@
+// name: hkgpAbstractMeshDefinitions::List::release  // src: GUESS (confidence: medium) (destroys a node's array, gives it back to its block and frees the block when it was the last one)
+// Refcount release of a list node: unlink from intrusive list at head *a1, then virtual-free (size 0x620) when refcount hits zero.
+#include "types/hkMemoryAllocator.h"
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_141157f20_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141157f20_a2 {
+    unsigned char _pad_0[0x20];
+    char* unk20;  // 20
+};
+static_assert(sizeof(Struct_141157f20_a2) == 0x28, "Struct_141157f20_a2 layout");
+}
+
+namespace {
+// Struct_141157f20_r8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141157f20_r8 {
+    unsigned char _pad_0[0x610];
+    void* unk610;  // 610
+};
+static_assert(sizeof(Struct_141157f20_r8) == 0x618, "Struct_141157f20_r8 layout");
+}
+
+namespace {
+// Struct_141157f20_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141157f20_v8 {
+    unsigned char _pad_0[0x608];
+    void* unk608;  // 608
+};
+static_assert(sizeof(Struct_141157f20_v8) == 0x610, "Struct_141157f20_v8 layout");
+}
+
+namespace {
+// Struct_141157f20_v4: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_141157f20_v4 {
+    unsigned char _pad_0[0x608];
+    void* unk608;                       // 608
+    void* unk610;                       // 610
+    int unk618;                         // 618
+    unsigned char _pad_61C[0x4];
+};
+static_assert(sizeof(Struct_141157f20_v4) == 0x620, "Struct_141157f20_v4 layout");
+}
+extern "C" void hkgpTriangulatorBase_DefaultEdgeData_delete(void* p, unsigned int x);  // 141150fa0
+extern "C" char DAT_1420bce08[];
+
+namespace {
+struct Obj_sub_141157f20 {
+    void* __vftable;
+};
+}
+extern "C" void sub_141157f20(Obj_sub_141157f20* self, Struct_141157f20_a2* item /* src: GUESS (medium) */) {
+    if (item) {
+        hkgpTriangulatorBase_DefaultEdgeData_delete(item, 0);
+        Struct_141157f20_v4* unk20 = (Struct_141157f20_v4*)item->unk20;
+        if (--unk20->unk618 == 0) {
+            Struct_141157f20_r8* r8 = (Struct_141157f20_r8*)unk20->unk608;
+            void* unk610 = unk20->unk610;
+            if (r8)
+                r8->unk610 = unk610;
+            else
+                self->__vftable = unk610;
+            Struct_141157f20_v8* v8 = (Struct_141157f20_v8*)unk20->unk610;
+            if (v8)
+                v8->unk608 = unk20->unk608;
+            ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->blockFree(unk20, 0x620);
+        }
+    }
+}

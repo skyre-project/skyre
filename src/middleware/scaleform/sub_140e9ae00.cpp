@@ -1,0 +1,44 @@
+// name: GArrayPagedBase::allocatePage_140e9ae00  // src: GUESS (confidence: medium) (makes the page table larger when needed and allocates a page; a part of GEdgeAA's arrays)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// Grows a pointer-slot array via MM singleton and stores a new 0xC00-byte block at index a2.
+#include "skd_ints.h"
+#include "types/GMemoryHeap.h"
+#include <windows.h>
+#include <intrin.h>
+#include <string.h>
+#include <stdint.h>
+#include <stddef.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140e9ae00_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140e9ae00_a1 {
+    unsigned char _pad_0[0x8];
+    long long unk08;                    // 08
+    long long unk10;                    // 10
+    long long unk18;                    // 18
+};
+static_assert(sizeof(Struct_140e9ae00_a1) == 0x20, "Struct_140e9ae00_a1 layout");
+}
+
+extern "C" GMemoryHeap* DAT_143275ae0;
+
+extern "C" long long sub_140e9ae00(Struct_140e9ae00_a1* self, u64 a2) {
+    s64 unk10 = (unsigned long long)self->unk10;
+    if (a2 >= unk10) {
+        s64 v6;
+        if (self->unk18) {
+            v6 = (long long)GMemory_pGlobalHeap->vtbl->Realloc(GMemory_pGlobalHeap, (void*)self->unk18, 8 * unk10 + 0x200);
+        } else {
+            int allocInfo = 0x88;
+            v6 = (long long)GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, (long long*)self, 0x200, &allocInfo);
+        }
+        self->unk18 = v6;
+        self->unk10 += 0x40;
+    }
+    int v8 = 0x88;
+    s64 result = (long long)GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, (long long*)self, 0xC00, &v8);
+    ((long long*)self->unk18)[a2] = result;
+    ++self->unk08;
+    return result;
+}

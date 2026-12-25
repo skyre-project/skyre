@@ -1,0 +1,71 @@
+// name: BSTArray_DestroyElements_AndForEach_1412a5bf0  // src: GUESS (confidence: low) (empties the array of the answer, then calls the platform with a function that fills it; 5 when the platform is off)
+// sub_1412a5bf0: clear entry array of a2, gate on a1 + BNet check, dispatch functor, return status.
+#include <windows.h>
+#include <stdint.h>
+
+namespace {
+// Struct_1412a5bf0_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1412a5bf0_v3 {
+    unsigned char _pad_0[0x18];
+    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1412a5bf0_v3) == 0x20, "Struct_1412a5bf0_v3 layout");
+}
+
+namespace {
+// Struct_1412a5bf0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1412a5bf0_self {
+    char* unk00;  // 00
+    unsigned char _pad_8[0x8];
+    unsigned int unk10;  // 10
+    unsigned char _pad_14[0x4];
+};
+static_assert(sizeof(Struct_1412a5bf0_self) == 0x18, "Struct_1412a5bf0_self layout");
+}
+
+extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
+extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
+extern "C" unsigned BSPlatform_BSAsyncRequestMap_Wait(unsigned long long key);  // 1412b2be0
+extern "C" unsigned char sub_1412904a0(void* p);
+extern "C" void* BSPlatform_Entitlements_List(void* self, void* f);  // 1412a5cf0
+extern "C" void* DAT_1433516e0;
+extern "C" char DAT_141ad8708[];
+
+namespace {
+struct CbFunctor {
+    void* vt;
+    unsigned* out;
+    void* self;
+};
+}
+
+extern "C" unsigned sub_1412a5bf0(void* a1, void* a2) {
+    Struct_1412a5bf0_self* self = (Struct_1412a5bf0_self*)a2;
+    unsigned v14 = 2;
+    Struct_1412a5bf0_v3* v3 = (Struct_1412a5bf0_v3*)self->unk00;
+    if (v3) {
+        unsigned long long n = self->unk10;
+        if (n) {
+            char* p = (char*)&v3->unk18;
+            do {
+                FreeBlockAndNull((void**)(p + 0x10));
+                FreeBlockAndNull((void**)p);
+                p += 0x38;
+                --n;
+            } while (n);
+        }
+        BSTArrayHeapAllocator_Deallocate((void**)self);
+        self->unk10 = 0;
+    }
+    char* ga = *(char**)a1;
+    if (!ga || !ga[0xa] || !sub_1412904a0(DAT_1433516e0)) {
+        return 5;
+    }
+    CbFunctor f;
+    f.vt = DAT_141ad8708;
+    f.out = &v14;
+    f.self = a2;
+    void* r = BSPlatform_Entitlements_List(a1, &f);
+    BSPlatform_BSAsyncRequestMap_Wait((unsigned long long)r);
+    return v14;
+}

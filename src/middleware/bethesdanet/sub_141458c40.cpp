@@ -1,0 +1,30 @@
+// name: bnet::CustomData::Container::operator=_Move  // src: GUESS (confidence: medium) (copies the kind and moves the entries)
+#include <stdint.h>
+
+namespace {
+// Struct_141458c40_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141458c40_a1 {
+    unsigned char _pad_0[0x8];
+    unsigned int unk08;  // 08
+    unsigned char _pad_C[0x4];
+    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_141458c40_a1) == 0x18, "Struct_141458c40_a1 layout");
+}
+
+namespace {
+// Struct_141458c40_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141458c40_a2 {
+    unsigned char _pad_0[0x8];
+    unsigned int unk08;  // 08
+    unsigned char _pad_C[0x4];
+    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_141458c40_a2) == 0x18, "Struct_141458c40_a2 layout");
+}
+extern "C" void bnet_FixedVector_bnet_CustomData_Entry_assign_Move(void* a, void* b);  // 141458a80
+extern "C" void* sub_141458c40(Struct_141458c40_a1* a1, Struct_141458c40_a2* a2) {
+    a1->unk08 = a2->unk08;
+    bnet_FixedVector_bnet_CustomData_Entry_assign_Move(&a1->unk10, &a2->unk10);
+    return a1;
+}

@@ -1,0 +1,44 @@
+// name: hkMatrixNm::getRow  // src: HAVOK_SDK (declared in hkMatrixNm.h; copies one row, over the padded columns, into an hkVectorN)
+// sub_140bf70c0: if counts differ call sub_140c46d10(a3); then copy a1's rows at index a2 into a3's buffer with padded stride.
+
+namespace {
+// Struct_140bf70c0_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140bf70c0_a3 {
+    void* unk00;                        // 00
+    int unk08;                          // 08
+    unsigned char _pad_C[0x4];
+};
+static_assert(sizeof(Struct_140bf70c0_a3) == 0x10, "Struct_140bf70c0_a3 layout");
+}
+
+namespace {
+// Struct_140bf70c0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140bf70c0_self {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x8];
+    int unk10;                          // 10
+    int unk14;                          // 14
+};
+static_assert(sizeof(Struct_140bf70c0_self) == 0x18, "Struct_140bf70c0_self layout");
+}
+extern "C" void hkVectorN_setSizeAndZeroLast(void* p, int n);  // 140c46d10
+
+extern "C" long long sub_140bf70c0(Struct_140bf70c0_self* a1, int a2, Struct_140bf70c0_a3* a3) {
+    Struct_140bf70c0_self* self = a1;
+    if (self->unk14 != a3->unk08)
+        hkVectorN_setSizeAndZeroLast(a3, self->unk14);
+    int i = 0;
+    int* dst = (int*)a3->unk00;
+    unsigned int* src = (unsigned int*)(self->unk00) + (long long)a2;
+    unsigned int result = (self->unk10 + 3) & 0xFFFFFFFC;
+    if (self->unk14 > 0) {
+        long long stride = 4LL * (int)result;
+        do {
+            result = *src;
+            src = (unsigned int*)((char*)src + stride);
+            *dst++ = result;
+            ++i;
+        } while (i < self->unk14);
+    }
+    return result;
+}

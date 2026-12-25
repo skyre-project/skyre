@@ -1,0 +1,75 @@
+// name: ControllerSequence::BlendPose  // src: GUESS (confidence: low) (computes blend factor t from mode byte and timing fields at +0x78/+0x7C, then interpolates or copies)
+// sub_140b29e00: computes interpolation factor from controller timing state and blends/copies pose data
+#include <intrin.h>
+
+namespace {
+// Struct_140b29e00_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140b29e00_a2 {
+    void* unk00;                        // 00
+    void* unk08;                        // 08
+};
+static_assert(sizeof(Struct_140b29e00_a2) == 0x10, "Struct_140b29e00_a2 layout");
+}
+
+namespace {
+// Struct_140b29e00_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140b29e00_a1 {
+    unsigned char _pad_0[0x78];
+    float unk78;                        // 78
+    float unk7C;                        // 7C
+    unsigned char _pad_80[0xD];
+    char unk8D;  // 8D
+    unsigned char _pad_8E[0x2];
+};
+static_assert(sizeof(Struct_140b29e00_a1) == 0x90, "Struct_140b29e00_a1 layout");
+}
+
+extern "C" void sub_140b29ef0(void* a1, void* out1, void* out2);
+extern "C" void CopyRecordDataPlanes_Thunk(void* aw1, void* aw2);  // 140aeca70
+extern "C" void hkbGeneratorOutput_Blend(void* p1, void* p2, float t, void* p4);  // 140aed200
+
+namespace {
+__forceinline float sse_max(float a, float b) {
+    return _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(a), _mm_set_ss(b)));
+}
+__forceinline float sse_min(float a, float b) {
+    return _mm_cvtss_f32(_mm_min_ss(_mm_set_ss(a), _mm_set_ss(b)));
+}
+}
+
+extern "C" void sub_140b29e00(Struct_140b29e00_a1* object /* src: GUESS (low) */, Struct_140b29e00_a2* sequence /* src: GUESS (medium) */, long long* a3) {
+    float v8;
+    float v9;
+    sub_140b29ef0(object, &v9, &v8);
+
+    float t = -1.0f;
+    switch ((int)(signed char)object->unk8D) {
+    case 0:
+        if (v9 == 0.0f) {
+            hkbGeneratorOutput_Blend(sequence->unk00, sequence->unk08, 1.0f, a3);
+            return;
+        }
+        t = sse_min(object->unk78 / v9, 1.0f);
+        break;
+    case 1:
+        break;
+    default:
+        if (v8 == 0.0f) {
+            t = sse_max(1.0f, 0.0f);
+        } else {
+            float diff = sse_max(object->unk7C - object->unk78, 0.0f);
+            t = sse_max(diff / v8, 0.0f);
+        }
+        break;
+    }
+
+    if (t != -1.0f) {
+        hkbGeneratorOutput_Blend(sequence->unk00, sequence->unk08, t, a3);
+        return;
+    }
+
+    long long* first = (long long*)sequence->unk00;
+    if (a3 != first) {
+        CopyRecordDataPlanes_Thunk(first, a3);
+    }
+}

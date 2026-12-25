@@ -1,0 +1,49 @@
+// WaterPathPathingNodeGenerator -- layout inferred: bases from the exe's RTTI, fields from how
+// this codebase's functions of the class access `this` (unk<offset>; types as accessed); sizeof is the
+// known prefix. First generated from CommonLib-based layout data; hand-maintained since
+// CLASS MODE: virtual slots and the methods of src/game/misc/WaterPathPathingNodeGenerator.cpp;
+// keep it in step with the class file.
+// REAL BASES: IPathingNodeGenerator at 00 as the exe's RTTI records them; their members and
+// virtual slots are inherited, not repeated here.
+// inherit.py: bases at IPathingNodeGenerator=0
+#pragma once
+#include <stddef.h>
+#include <stdint.h>
+#include "types/_nested.h"
+#include "skd.h"
+#include "types/IPathingNodeGenerator.h"
+
+struct WaterPathPathingNodeGenerator;
+
+struct Struct_1412418c0;  // classhdr: method type
+struct Struct_141243470;  // classhdr: method type
+struct Opaque_141241e70_a5;  // classhdr: method type
+struct WaterPathPathingNodeGenerator_vtbl {
+    /* 000 */ void* vf0;
+    /* 001 */ void* AddPathingNode;  // src: FO4_PDB
+    /* 002 */ void* GenerateNodesForArc;  // src: FO4_PDB
+    /* 003 */ void* GenerateNodesForSegment;  // src: FO4_PDB
+};
+static_assert(sizeof(WaterPathPathingNodeGenerator_vtbl) == 0x20, "WaterPathPathingNodeGenerator vtable");
+
+struct WaterPathPathingNodeGenerator : public IPathingNodeGenerator {
+    // virtual functions in retail slot order (implicit vtable pointer at 00)
+    virtual ~WaterPathPathingNodeGenerator();    // slot 000
+    virtual bool AddPathingNode(void* a2, void* a3) override; // slot 001  retail: sub_141241da0
+    virtual bool GenerateNodesForArc(void* a2, void* a3, void* a4, void* a5) override; // slot 002  retail: sub_141241e70
+    virtual bool GenerateNodesForSegment(void* a2, void* a3) override; // slot 003  retail: sub_141241f80
+
+    // flat union member was: const WaterPathPathingNodeGenerator_vtbl* vtbl; // classhdr: vtable access
+
+    void* unk10;                              // 10
+
+    // ---- class methods (classhdr.py) ----
+    SKD_METHOD unsigned char AddPathingNode(Struct_1412418c0* arLocation /* name src: FO4_PDB */, float* arTangent /* name src: FO4_PDB */); // sub_141241da0
+    SKD_METHOD unsigned int GenerateNodesForArc(char* candidate /* src: GUESS (medium) */, char* other /* src: GUESS (medium) */, Struct_141243470* a4 /* src: GUESS (low) */, Opaque_141241e70_a5* a5 /* src: GUESS (low) */); // sub_141241e70
+    SKD_METHOD WaterPathPathingNodeGenerator* DeletingDtor(char flag /* src: GUESS (high) */);       // sub_141243c30
+    SKD_METHOD bool GenerateNodesForSegment_141241f80(float* arExitLocation /* name src: FO4_PDB */, float* arEntryLocation /* name src: FO4_PDB */); // sub_141241f80
+};
+
+static_assert(sizeof(WaterPathPathingNodeGenerator) == 0x18, "WaterPathPathingNodeGenerator layout");
+static_assert(offsetof(WaterPathPathingNodeGenerator, outNodes) == 0x08, "WaterPathPathingNodeGenerator layout");
+static_assert(offsetof(WaterPathPathingNodeGenerator, unk10) == 0x10, "WaterPathPathingNodeGenerator layout");

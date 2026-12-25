@@ -1,0 +1,317 @@
+// name: GFx_SpriteCreateGradient  // src: SCALEFORM_SDK (the callees / constants / strings it shares with a function of a neighbour's object 0.278, 2 matched callees agree; declared void GFx_SpriteCreateGradient(GASFnCall const &,GFxFillStyle *))
+// sub_140d5fa80: Scaleform GAS DrawingAPI beginGradientFill handler
+#include "types/GASEnvironment.h"
+#include "types/Struct_140d57e90.h"
+#include "types/GASFnCall.h"
+#include "types/GMemoryHeap.h"
+#include <stdint.h>
+#include <stddef.h>
+#include <string.h>
+#include <math.h>
+#include <intrin.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_ReleaseASString_a0: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_ReleaseASString_a0 {
+    unsigned char _pad_0[0x10];
+    int unk10;  // 10
+};
+}
+
+namespace {
+// Struct_GetMemberProp_str: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_GetMemberProp_str {
+    unsigned char _pad_0[0x10];
+    int unk10;  // 10
+};
+}
+
+namespace {
+// Struct_GetMemberProp_obj20: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_GetMemberProp_obj20 {
+    unsigned char _pad_0[0x58];
+    unsigned char unk58[0x8];  // 58
+};
+}
+
+namespace {
+// Struct_140d5fa80_records_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140d5fa80_records_el {
+    unsigned char _pad_0[0x4];
+    unsigned int unk04;  // 04
+};
+}
+
+namespace {
+// Struct_140d5fa80_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140d5fa80_unk20 {
+    unsigned char _pad_0[0x10];
+    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140d5fa80_unk20) == 0x18, "Struct_140d5fa80_unk20 layout");
+}
+
+namespace {
+// Struct_140d5fa80_colorsObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140d5fa80_colorsObj {
+    unsigned char _pad_0[0x20];
+    Struct_140d5fa80_unk20* unk20;  // 20
+    unsigned char _pad_28[0x48];
+    long long unk70;                    // 70
+    int unk78;                          // 78
+    unsigned char _pad_7C[0x4];
+};
+static_assert(sizeof(Struct_140d5fa80_colorsObj) == 0x80, "Struct_140d5fa80_colorsObj layout");
+}
+
+namespace {
+// Struct_140d5fa80_gradData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140d5fa80_gradData {
+    unsigned char _pad_0[0x18];
+    char* unk18;                        // 18
+    float unk20;                        // 20
+    unsigned char _pad_24[0x4];
+};
+static_assert(sizeof(Struct_140d5fa80_gradData) == 0x28, "Struct_140d5fa80_gradData layout");
+}
+
+namespace {
+// Struct_140d5fa80_alphasObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140d5fa80_alphasObj {
+    unsigned char _pad_0[0x20];
+    Struct_140d5fa80_unk20* unk20;  // 20
+    unsigned char _pad_28[0x48];
+    long long unk70;                    // 70
+    int unk78;                          // 78
+    unsigned char _pad_7C[0x4];
+};
+static_assert(sizeof(Struct_140d5fa80_alphasObj) == 0x80, "Struct_140d5fa80_alphasObj layout");
+}
+
+namespace {
+struct RefObj;
+struct Obj;
+struct Val;
+}
+
+extern "C" void RefCountImpl_Release(RefObj* p);  // 140cf3250
+extern "C" float* GMatrix2D_Append(float* a1, float* a2);  // 140d034f0
+extern "C" long long GFxMatrix2D_SetIdentity(unsigned long long* a1);  // 140d03aa0
+extern "C" unsigned long long* GASStringManager_CreateConstStringNode(char* pool, const char* str, size_t len, unsigned flags);  // 140d09b20
+extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
+extern "C" void GASValue_dtor(char* a);  // 140d0be30
+extern "C" char* GASFnCall_Arg(void* a1, int idx);  // 140d0c7f0
+extern "C" double GASValue_ToNumber(Val* v, char* env);  // 140d0e090
+extern "C" long long GASValue_ToObject(char* node, long long* ctx);  // 140d0e3b0
+extern "C" long long* GASValue_ToStringImpl(char* v, long long* out, long long ctx, int base, char noMeta);  // 140d0ead0
+extern "C" unsigned long long GASValue_ToUInt32(char* v, char* env);  // 140d0eff0
+extern "C" float* GASMatrixObject_GetMatrixTwips(char* a1, float* a2, char* a3);  // 140da2a90
+extern "C" __int64 GGradientData_ctor(__int64 a1, char a2, unsigned short a3, char a4);  // 140e03830
+extern "C" long long GFxFillStyle_SetGradientFill(char* a1, char a2, void* a3, unsigned int* a4);  // 140e061f0
+
+extern "C" GMemoryHeap* DAT_143275ae0;
+
+namespace {
+__forceinline void ReleaseASString(long long s) {
+    if ((--((Struct_ReleaseASString_a0*)s)->unk10) == 0) {
+        GASStringNode_ReleaseNode((Obj*)s);
+    }
+}
+
+__forceinline bool GetMemberProp(long long obj20, char* env_f0, const char* name, size_t len, Val* outVal) {
+    char* pool = *(char**)(*(long long*)env_f0 + 0x4F8);
+    long long str = (long long)GASStringManager_CreateConstStringNode(pool, name, len, 0);
+    ++((Struct_GetMemberProp_str*)str)->unk10;
+    typedef char(__fastcall * GetMemberFn)(long long, char*, long long*, Val*);
+    GetMemberFn fn = *(GetMemberFn*)&((Struct_GetMemberProp_obj20*)(*(long long*)obj20))->unk58[0];
+    char res = fn(obj20, env_f0, &str, outVal);
+    ReleaseASString(str);
+    return res != 0;
+}
+}
+
+extern "C" void sub_140d5fa80(GASFnCall* a1, char* a2) {
+    if (a1->NArgs <= 0)
+        return;
+
+    long long env = (long long)a1->Env;
+    long long fillTypeStr = 0;
+    GASValue_ToStringImpl(GASFnCall_Arg(a1, 0), &fillTypeStr, env, -1, 0);
+
+    if (a1->NArgs > 1) {
+        Struct_140d5fa80_colorsObj* colorsObj = (Struct_140d5fa80_colorsObj*)GASValue_ToObject(GASFnCall_Arg(a1, 1), (long long*)a1->Env);
+        if (colorsObj) {
+            typedef unsigned int(__fastcall * GetTypeFn)(long long);
+            if ((*(GetTypeFn*)(colorsObj->unk20)->unk10)((long long)&colorsObj->unk20) == 7 && a1->NArgs > 2) {
+                Struct_140d5fa80_alphasObj* alphasObj = (Struct_140d5fa80_alphasObj*)GASValue_ToObject(GASFnCall_Arg(a1, 2), (long long*)a1->Env);
+                if (alphasObj && (*(GetTypeFn*)(alphasObj->unk20)->unk10)((long long)&alphasObj->unk20) == 7 && a1->NArgs > 3) {
+                    Struct_140d5fa80_alphasObj* ratiosObj = (Struct_140d5fa80_alphasObj*)GASValue_ToObject(GASFnCall_Arg(a1, 3), (long long*)a1->Env);
+                    if (ratiosObj && (*(GetTypeFn*)(ratiosObj->unk20)->unk10)((long long)&ratiosObj->unk20) == 7 && a1->NArgs > 4) {
+                        int count = colorsObj->unk78;
+                        if (count > 0 && count == alphasObj->unk78 && count == ratiosObj->unk78) {
+                            float mat[6];
+                            float tmpMat[6];
+                            GFxMatrix2D_SetIdentity((unsigned long long*)mat);
+
+                            GASEnvironment* ctx = a1->Env;
+                            char valBuf[32];
+                            valBuf[0] = 0;
+                            char* env_f0 = (char*)(Struct_140d67b60**)&ctx->StringContext_pContext;
+
+                            long long matObj = GASValue_ToObject(GASFnCall_Arg(a1, 4), (long long*)ctx);
+                            long long matObj20 = matObj + 0x20;
+                            if ((*(GetTypeFn*)(*(long long*)matObj20 + 0x10))(matObj20) == 0xF) {
+                                float* m = GASMatrixObject_GetMatrixTwips((char*)matObj, tmpMat, (char*)a1->Env);
+                                mat[0] = m[0];
+                                mat[1] = m[1];
+                                mat[2] = m[2];
+                                mat[3] = m[3];
+                                mat[4] = m[4];
+                                mat[5] = m[5];
+                            } else {
+                                bool hasMatrixType = GetMemberProp(matObj20, env_f0, "matrixType", 10, (Val*)valBuf);
+                                long long mtStr = 0;
+                                char hasStr = 0;
+                                bool isBox = false;
+                                if (hasMatrixType) {
+                                    GASValue_ToStringImpl(valBuf, &mtStr, (long long)a1->Env, -1, 0);
+                                    hasStr = 1;
+                                    isBox = (memcmp(*(const void**)mtStr, "box", 4) == 0);
+                                }
+                                if (hasStr & 1) {
+                                    ReleaseASString(mtStr);
+                                }
+
+                                if (isBox) {
+                                    float w = 100.0f;
+                                    float h = 100.0f;
+                                    float r = 0.0f;
+                                    float x = 0.0f;
+                                    float y = 0.0f;
+
+                                    if (GetMemberProp(matObj20, env_f0, "x", 1, (Val*)valBuf))
+                                        x = GASValue_ToNumber((Val*)valBuf, (char*)a1->Env);
+                                    if (GetMemberProp(matObj20, env_f0, "y", 1, (Val*)valBuf))
+                                        y = GASValue_ToNumber((Val*)valBuf, (char*)a1->Env);
+                                    if (GetMemberProp(matObj20, env_f0, "w", 1, (Val*)valBuf))
+                                        w = GASValue_ToNumber((Val*)valBuf, (char*)a1->Env);
+                                    if (GetMemberProp(matObj20, env_f0, "h", 1, (Val*)valBuf))
+                                        h = GASValue_ToNumber((Val*)valBuf, (char*)a1->Env);
+                                    if (GetMemberProp(matObj20, env_f0, "r", 1, (Val*)valBuf))
+                                        r = GASValue_ToNumber((Val*)valBuf, (char*)a1->Env);
+
+                                    float halfW = w * 0.5f;
+                                    float halfH = h * 0.5f;
+                                    float scaleW = w * 0.0006103515625f;
+                                    float scaleH = h * 0.0006103515625f;
+                                    float c = cosf(r);
+                                    float s = sinf(r);
+                                    tmpMat[0] = c;
+                                    tmpMat[1] = -s;
+                                    tmpMat[2] = 0.0f;
+                                    tmpMat[3] = s;
+                                    tmpMat[4] = c;
+                                    tmpMat[5] = 0.0f;
+                                    GMatrix2D_Append(mat, tmpMat);
+                                    mat[0] = mat[0] * scaleW;
+                                    mat[1] = mat[1] * scaleW;
+                                    mat[3] = mat[3] * scaleH;
+                                    mat[4] = mat[4] * scaleH;
+                                    mat[2] = (halfW + x) + (mat[2] * scaleW);
+                                    mat[5] = (halfH + y) + (mat[5] * scaleH);
+                                } else {
+                                    if (GetMemberProp(matObj20, env_f0, "a", 1, (Val*)valBuf))
+                                        mat[0] = (float)GASValue_ToNumber((Val*)valBuf, (char*)a1->Env) * 0.0006103515625f;
+                                    if (GetMemberProp(matObj20, env_f0, "d", 1, (Val*)valBuf))
+                                        mat[1] = (float)GASValue_ToNumber((Val*)valBuf, (char*)a1->Env) * 0.0006103515625f;
+                                    if (GetMemberProp(matObj20, env_f0, "g", 1, (Val*)valBuf))
+                                        mat[2] = GASValue_ToNumber((Val*)valBuf, (char*)a1->Env);
+                                    if (GetMemberProp(matObj20, env_f0, "b", 1, (Val*)valBuf))
+                                        mat[3] = (float)GASValue_ToNumber((Val*)valBuf, (char*)a1->Env) * 0.0006103515625f;
+                                    if (GetMemberProp(matObj20, env_f0, "e", 1, (Val*)valBuf))
+                                        mat[4] = (float)GASValue_ToNumber((Val*)valBuf, (char*)a1->Env) * 0.0006103515625f;
+                                    if (GetMemberProp(matObj20, env_f0, "h", 1, (Val*)valBuf))
+                                        mat[5] = GASValue_ToNumber((Val*)valBuf, (char*)a1->Env);
+                                }
+                            }
+
+                            bool linearRGB = false;
+                            float focalRatio = 0.0f;
+                            if (a1->NArgs > 5) {
+                                long long spreadStr = 0;
+                                GASValue_ToStringImpl(GASFnCall_Arg(a1, 5), &spreadStr, (long long)a1->Env, -1, 0);
+                                if (a1->NArgs > 6) {
+                                    long long interpStr = 0;
+                                    GASValue_ToStringImpl(GASFnCall_Arg(a1, 6), &interpStr, (long long)a1->Env, -1, 0);
+                                    linearRGB = (strcmp(*(const char**)interpStr, "linearRGB") == 0);
+                                    ReleaseASString(interpStr);
+
+                                    if (a1->NArgs > 7) {
+                                        float fr = GASValue_ToNumber((Val*)GASFnCall_Arg(a1, 7), (char*)a1->Env);
+                                        double frd = fr;
+                                        uint64_t bits;
+                                        memcpy(&bits, &frd, sizeof(bits));
+                                        if ((bits & 0x7FF0000000000000ULL) == 0x7FF0000000000000ULL && (bits & 0x000FFFFFFFFFFFFFULL) != 0) {
+                                            focalRatio = 0.0f;
+                                        } else {
+                                            focalRatio = -1.0f;
+                                            if (fr >= -1.0f) {
+                                                focalRatio = (fr < 1.0f) ? fr : 1.0f;
+                                            }
+                                        }
+                                    }
+                                }
+                                ReleaseASString(spreadStr);
+                            }
+
+                            unsigned int gradType = 0x10;
+                            if (memcmp(*(const void**)fillTypeStr, "radial", 7) == 0) {
+                                gradType = 0x12;
+                                if (focalRatio != 0.0f) {
+                                    gradType = 0x13;
+                                }
+                            }
+
+                            typedef __int64(__fastcall * AllocFn)(void*, size_t, int);
+                            GMemoryHeap* heap = GMemory_pGlobalHeap;
+                            __int64 mem = (*(AllocFn*)(*(long long*)heap + 0x50))(heap, 0x28, 0);
+                            if (mem) {
+                                Struct_140d5fa80_gradData* gradData = (Struct_140d5fa80_gradData*)GGradientData_ctor(mem, gradType, *(unsigned short*)&colorsObj->unk78, linearRGB);
+                                if (gradData) {
+                                    gradData->unk20 = focalRatio;
+                                    if (colorsObj->unk78 > 0) {
+                                        unsigned int i = 0;
+                                        size_t off = 0;
+                                        do {
+                                            unsigned int col = (unsigned int)GASValue_ToUInt32(*(char**)(colorsObj->unk70 + off), (char*)a1->Env) | 0xFF000000u;
+                                            float alpha = GASValue_ToNumber(*(Val**)(alphasObj->unk70 + off), (char*)a1->Env);
+                                            float alphaScaled = (alpha * 255.0f) / 100.0f;
+                                            if (alphaScaled > 255.0f) alphaScaled = 255.0f;
+                                            if (alphaScaled < 0.0f) alphaScaled = 0.0f;
+
+                                            float ratio = GASValue_ToNumber(*(Val**)(ratiosObj->unk70 + off), (char*)a1->Env);
+                                            if (ratio > 255.0f) ratio = 255.0f;
+                                            if (ratio < 0.0f) ratio = 0.0f;
+
+                                            char* records = gradData->unk18;
+                                            off += 8;
+                                            size_t idx = i++;
+                                            records[idx * 8] = (char)(int)ratio;
+                                            ((Struct_140d5fa80_records_el*)records)[idx].unk04 = (col & 0xFFFFFFu) | ((unsigned int)(int64_t)alphaScaled << 24);
+                                        } while ((int)i < colorsObj->unk78);
+                                    }
+                                    GFxFillStyle_SetGradientFill(a2, gradType, gradData, (unsigned int*)mat);
+                                    RefCountImpl_Release((RefObj*)gradData);
+                                }
+                            }
+                            GASValue_dtor(valBuf);
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    ReleaseASString(fillTypeStr);
+}

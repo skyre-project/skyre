@@ -1,0 +1,35 @@
+// hkXmlStreamParser: the methods of the class, one per function of the original (docs/code-layout.md).
+// Layout: types/hkXmlStreamParser.h
+#include "types/hkXmlStreamParser.h"
+#include <stdint.h>
+namespace {
+// Struct_140cc0d30_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140cc0d30_a1 {
+    unsigned char _pad_0[0x68];
+    int unk68;  // 68
+    unsigned char _pad_6C[0xC];
+    unsigned long long unk78;  // 78
+    unsigned char _pad_80[0x20];
+    unsigned long long unkA0;           // A0
+    int unkA8;                          // A8
+    unsigned char _pad_AC[0x4];
+};
+static_assert(sizeof(Struct_140cc0d30_a1) == 0xB0, "Struct_140cc0d30_a1 layout");
+}
+
+// sub_140cc0d30  name: hkXmlStreamParser::getBlockName  // src: FO4_PDB (hkXmlStreamParser::getBlockName, exact hash of the masked bytes, unique on both sides)
+// Computes a pair of pointers from base+offset and the first two int offsets at +0xA0, or zeros the output if count <= 0.
+int64_t* hkXmlStreamParser::getBlockName(int64_t* a2) {
+    SKD_FN(140cc0d30);
+    const Struct_140cc0d30_a1* a1 = (const Struct_140cc0d30_a1*)this;
+    if ((const int32_t)a1->unkA8 > 0) {
+        const int32_t* offsets = (const int32_t* const)a1->unkA0;
+        int64_t base = (const int32_t)a1->unk68 + (const int64_t)a1->unk78;
+        a2[0] = base + offsets[0];
+        a2[1] = base + offsets[1];
+        return a2;
+    }
+    a2[0] = 0;
+    a2[1] = 0;
+    return a2;
+}

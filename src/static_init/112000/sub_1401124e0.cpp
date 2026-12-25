@@ -1,0 +1,76 @@
+// name: StdMapStringInsertUnique  // src: GUESS (confidence: medium) (lower_bound lookup then memcmp on std::string keys; returns {node,bool} pair, inserting a new node i)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_1401124e0: std::map<string,...>::insert-unique lookup: find lower-bound via sub_140110ae0; if key already present return {node,false},
+// else allocate a node (sub_140112970), link it (sub_1401129d0) and return {node,true}. Result pair is written through a2.
+#include "types/Struct_1401105e0.h"
+#include <string.h>
+#include <stddef.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_1401124e0_v13: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1401124e0_v13 {
+    unsigned char _pad_0[0x20];
+    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1401124e0_v13) == 0x28, "Struct_1401124e0_v13 layout");
+}
+
+namespace {
+// Struct_1401124e0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1401124e0_a2 {
+    char* unk00;                        // 00
+    char unk08;                         // 08
+    unsigned char _pad_9[0x7];
+};
+static_assert(sizeof(Struct_1401124e0_a2) == 0x10, "Struct_1401124e0_a2 layout");
+}
+
+namespace {
+// Struct_1401124e0_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1401124e0_v7 {
+    unsigned char _pad_0[0x20];
+    char* unk20;                        // 20
+    unsigned char _pad_28[0x8];
+    unsigned char unk30[0x8];           // 30  src: SHAPE (embedded object: address only)
+    unsigned char unk38[0x8];           // 38  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1401124e0_v7) == 0x40, "Struct_1401124e0_v7 layout");
+}
+
+extern "C" char DAT_14369ad10[];
+extern "C" void std_map_lower_bound(void* map, void** out, Struct_1401105e0* key);  // 140110ae0
+extern "C" void* sub_140112970(void*, void*, void** key);
+extern "C" void std_Tree_Insert_hint_129d0(void*, void** out, void* where, void* key, void* node);  // 1401129d0
+
+extern "C" char* sub_1401124e0(char* object /* src: GUESS (low) */, Struct_1401124e0_a2* out /* src: GUESS (medium) */, Struct_1401105e0* a3) {
+    std_map_lower_bound(object, (void**)&object, a3);
+    Struct_1401124e0_v7* v7 = (Struct_1401124e0_v7*)object;
+    if ((char*)v7 != *(char**)g_pNode_2) {
+        const char* unk20 = (char*)&v7->unk20;
+        if (*(size_t*)&v7->unk38 >= 0x10) unk20 = *(const char**)&v7->unk20;
+        const char* v9 = (char*)a3;
+        if (*(size_t*)&a3->unk18 >= 0x10) v9 = *(const char**)a3;
+        size_t whereLength = *(size_t*)&v7->unk30;
+        size_t size = *(size_t*)&a3->unk10;
+        if (whereLength < size) size = whereLength;
+        int order = memcmp(v9, unk20, size);
+        if (order) {
+            if (order >= 0) {
+                out->unk00 = (char*)v7;
+                out->unk08 = 0;
+                return (char*)out;
+            }
+        } else if (*(size_t*)&a3->unk10 >= whereLength) {
+            out->unk00 = (char*)v7;
+            out->unk08 = 0;
+            return (char*)out;
+        }
+    }
+    object = (char*)a3;
+    Struct_1401124e0_v13* entry = (Struct_1401124e0_v13*)sub_140112970(0, 0, (void**)&object);
+    std_Tree_Insert_hint_129d0(0, (void**)&object, v7, (char*)&entry->unk20, entry);
+    out->unk00 = object;
+    out->unk08 = 1;
+    return (char*)out;
+}

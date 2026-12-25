@@ -1,0 +1,18 @@
+// name: GASUserDefinedFunctionObject::~GASUserDefinedFunctionObject  // src: SCALEFORM_SDK (identical code 1.000; declared GASUserDefinedFunctionObject::~GASUserDefinedFunctionObject(void))
+// sub_140cf3410: set vtables at +0 and +0x20, release member at +0x68 if set, tail-call sub_140d163d0.
+#include "types/GASUserDefinedFunctionObject.h"
+// Opaque_140cf3410_v: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_140cf3410_v;
+extern "C" void sub_140d163d0(char* a);
+extern "C" void RefCountImpl_Release(void* a);  // 140cf3250
+extern "C" char DAT_141a235b8[];
+extern "C" char DAT_141a23640[];
+
+extern "C" void sub_140cf3410(GASUserDefinedFunctionObject* a1) {
+    *(void**)a1 = DAT_141a235b8;
+    a1->unk20 = DAT_141a23640;
+    Opaque_140cf3410_v* v = (Opaque_140cf3410_v*)a1->unk68;
+    if (v)
+        RefCountImpl_Release(v);
+    return sub_140d163d0((char*)a1);
+}

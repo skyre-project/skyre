@@ -1,0 +1,59 @@
+// name: BSGameSound::FlushSoundQueue  // src: GUESS (confidence: low) (pops nodes from self+0 until empty, releases refs, frees each 0x40-byte node, restores flag at self+)
+#include "types/Struct_140cd50a0.h"
+#include <intrin.h>
+#include "types/NiRefObject.h"
+
+namespace {
+// Struct_140cd4fa0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140cd4fa0_node {
+    unsigned char _pad_0[0x18];
+    void* unk18;  // 18
+};
+static_assert(sizeof(Struct_140cd4fa0_node) == 0x20, "Struct_140cd4fa0_node layout");
+}
+// sub_140cd4fa0: drain loop over node list at this+0 (flag at this+4 saved/cleared/restored), releases node refs and frees nodes
+struct PoolNode;
+extern "C" void* SoundMessageStack_Pop(void* self);  // 140cd5130
+extern "C" unsigned long sub_140eec430(void* p);
+extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
+
+namespace {
+struct FlagRestore {
+    char* obj;  // src: GUESS (medium)
+    char saved;  // src: GUESS (medium)
+    ~FlagRestore() { obj[4] = saved; }
+};
+}
+
+extern "C" PoolNode* sub_140cd4fa0(Struct_140cd50a0* self /* src: GUESS (medium) */) {
+    char savedFlag = self->unk04;  // src: GUESS (medium)
+    self->unk04 = 0;
+    FlagRestore g = {(char*)self, savedFlag};
+    Struct_140cd4fa0_node* node = (Struct_140cd4fa0_node*)SoundMessageStack_Pop(self);  // src: GUESS (medium)
+    char* current = (char*)node;  // src: GUESS (medium)
+    for (node = (Struct_140cd4fa0_node*)current; current; node = (Struct_140cd4fa0_node*)current) {
+        if (node) {
+            long long nodeRef = (long long)node->unk18;  // src: GUESS (medium)
+            if (nodeRef) {
+                long long refCopy = (long long)node->unk18;  // src: GUESS (medium)
+                _InterlockedIncrement((volatile long*)&((NiRefObject*)nodeRef)->_refCount);
+                sub_140eec430(&refCopy);
+                long long ref = refCopy;  // src: GUESS (medium)
+                if (refCopy && _InterlockedExchangeAdd((volatile long*)&((NiRefObject*)refCopy)->_refCount, -1) == 1)
+                    ((NiRefObject*)ref)->DeleteThis();
+                NiRefObject* ptrA = (NiRefObject*)node->unk18;  // src: GUESS (medium)
+                if (ptrA) {
+                    node->unk18 = 0;
+                    if (_InterlockedExchangeAdd((volatile long*)&ptrA->_refCount, -1) == 1)
+                        ptrA->DeleteThis();
+                }
+            }
+            NiRefObject* ptrB = (NiRefObject*)node->unk18;  // src: GUESS (medium)
+            if (ptrB && _InterlockedExchangeAdd((volatile long*)&ptrB->_refCount, -1) == 1)
+                ptrB->DeleteThis();
+            operator_delete_sized(node, 0x40);
+        }
+        current = (char*)SoundMessageStack_Pop(self);  // src: GUESS (medium)
+    }
+    return (PoolNode*)current;
+}

@@ -1,0 +1,141 @@
+// name: bnet::Mods::SearchCuratedListsRequest::StoreErrorMessage  // src: GUESS (confidence: medium) (bnet JSON string-token handler. Unescapes the token's text ({ptr,len} from bnet::HttpResponse::GetErrorMessage) into a 512-byte fixed buffer)
+// sub_14136a8c0: bnet JSON string-token handler. Unescapes the token's text ({ptr,len} from sub_1413e07b0) into a
+// 512-byte fixed buffer (backslash escapes: quote, slash, backslash, n, r, t, uXXXX; unknown escapes become a
+// space), then stores the token's two ints and the string into the owner's entry (owner+0x23028) and
+// notifies the owner through vtable slots +0x28 / +0x30.
+#include <stddef.h>
+#include <stdint.h>
+
+namespace {
+// Struct_14136a8c0_vtbl: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_14136a8c0_vtbl {
+    unsigned char _pad_0[0x28];
+    void* unk28;                        // 28
+    void* unk30;                        // 30
+};
+static_assert(sizeof(Struct_14136a8c0_vtbl) == 0x38, "Struct_14136a8c0_vtbl layout");
+}
+
+namespace {
+// Struct_14136a8c0_dst: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14136a8c0_dst {
+    unsigned char _pad_0[0x98];
+    int unk98;  // 98
+    unsigned char _pad_9C[0x4];
+    unsigned char unkA0[0x210];         // A0  src: SHAPE (embedded object: address only)
+    unsigned char unk2B0[0x8];          // 2B0  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_14136a8c0_dst) == 0x2B8, "Struct_14136a8c0_dst layout");
+}
+
+namespace {
+// Struct_14136a8c0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14136a8c0_a1 {
+    char* unk00;  // 00
+    unsigned char _pad_8[0x23020];
+    char* unk23028;  // 23028
+};
+static_assert(sizeof(Struct_14136a8c0_a1) == 0x23030, "Struct_14136a8c0_a1 layout");
+}
+
+namespace {
+// Struct_14136a8c0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14136a8c0_a2 {
+    unsigned char _pad_0[0xC];
+    int unk0C;                          // 0C
+    int unk10;                          // 10
+};
+static_assert(sizeof(Struct_14136a8c0_a2) == 0x14, "Struct_14136a8c0_a2 layout");
+}
+
+extern "C" void FixedString_Append_8baf0(char* self, const void* src, unsigned long long n);  // 14128baf0
+extern "C" long long UnescapeJsonUnicode_Append_49ca0(const char* src, long long len, char* buf);  // 141349ca0
+extern "C" int crt_memcpy_s_6abb0(void* a1, size_t a2, const void* a3, size_t a4);  // 14136abb0
+extern "C" long long* bnet_HttpResponse_GetErrorMessage(char* self, long long* out);  // 1413e07b0
+
+namespace {
+
+// bnet FixedString<0x1ff>: 8-byte header, +8 length, +0x10 chars[0x200]
+struct FixedStr {
+    char hdr[8];
+    unsigned long long len;
+    char data[0x200];
+};
+
+__forceinline void fs_init(FixedStr* s) {
+    s->len = 0;
+    s->data[0] = 0;
+}
+
+}  // namespace
+
+extern "C" long long sub_14136a8c0(Struct_14136a8c0_a1* a1, Struct_14136a8c0_a2* a2) {
+    long long span[3];
+    long long* r = bnet_HttpResponse_GetErrorMessage((char*)a2, span);
+
+    FixedStr acc;
+    char outCh;
+    fs_init(&acc);
+    const char* p = (const char*)r[0];
+    const char* end = p + r[1];
+    bool escaped = false;
+
+    while (p != end) {
+        char ch = *p;
+        if (escaped) {
+            escaped = false;
+            if (ch == 'u') {
+                p += UnescapeJsonUnicode_Append_49ca0(p - 1, 6, (char*)&acc) - 2;
+                ++p;
+                continue;
+            }
+            switch (ch) {
+            case '"': outCh = '"'; break;
+            case '/': outCh = '/'; break;
+            case '\\': outCh = '\\'; break;
+            case 'n': outCh = '\n'; break;
+            case 'r': outCh = '\r'; break;
+            case 't': outCh = '\t'; break;
+            default: outCh = ' '; break;
+            }
+        } else {
+            if (ch != '\\') {
+                outCh = ch;
+            } else {
+                escaped = true;
+                ++p;
+                continue;
+            }
+        }
+        unsigned long long rem = 0x1ff - acc.len;
+        if (rem > 1) rem = 1;
+        crt_memcpy_s_6abb0(acc.data + acc.len, rem, &outCh, rem);
+        acc.len += rem;
+        acc.data[acc.len] = 0;
+        ++p;
+    }
+
+    int f0 = a2->unk0C;
+    int f4 = a2->unk10;
+    FixedStr s1;
+    FixedStr s2;
+    fs_init(&s1);
+    FixedString_Append_8baf0((char*)&s1, acc.data, acc.len);
+    fs_init(&s2);
+
+    Struct_14136a8c0_dst* dst = (Struct_14136a8c0_dst*)a1->unk23028;
+    dst->unk98 = f0;
+    *(int*)((char*)&dst->unk98 + 4) = f4;
+    *(unsigned long long*)((char*)&dst->unkA0 + 8) = 0;
+    ((char*)dst)[0xa0 + 0x10] = 0;
+    FixedString_Append_8baf0((char*)&dst->unkA0, s1.data, s1.len);
+    fs_init(&s1);
+    *(unsigned long long*)((char*)&dst->unk2B0 + 8) = 0;
+    ((char*)dst)[0x2b0 + 0x10] = 0;
+    FixedString_Append_8baf0((char*)&dst->unk2B0, s2.data, s2.len);
+
+    Struct_14136a8c0_vtbl* vtbl = (Struct_14136a8c0_vtbl*)a1->unk00;
+    long long v16 = ((long long (*)(void*, unsigned int, unsigned int))(vtbl->unk28))(
+        a1, a2->unk0C, a2->unk10);
+    return ((long long (*)(void*, long long))(vtbl->unk30))(a1, v16);
+}

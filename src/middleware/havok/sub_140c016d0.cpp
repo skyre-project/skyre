@@ -1,0 +1,42 @@
+// name: updateConstraintInstance300  // src: HAVOK_SDK (the retail code matches the local function of that name in the class update code; hkClass::updateMetadataInplace calls it)
+// Conditional constraint-instance registration: query, insert flag, check type name, then store tag byte.
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140c016d0_r19: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140c016d0_r19 {
+    unsigned char _pad_0[0x1E];
+    unsigned short unk1E;  // 1E
+};
+static_assert(sizeof(Struct_140c016d0_r19) == 0x20, "Struct_140c016d0_r19 layout");
+}
+extern "C" int hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(void* m, char* p, int k);  // 140aa6960
+extern "C" unsigned long long hkMapBase_insert_a6a60(void* m, void* p2, unsigned long long key, unsigned long long val);  // 140aa6a60
+extern "C" int hkString_strCmp(char* a, const char* s);  // 140aa58f0
+extern "C" unsigned long long hkClass_getName(char* a);  // 140ab16c0
+extern "C" void* hkClass_getMember_b19d0(char* self, int idx);  // 140ab19d0
+extern "C" char* hkClass_getDeclaredMember(char* a, char* b);  // 140ab1b80
+extern "C" char DAT_1420bce08[];
+extern "C" char DAT_1419e4460[];
+extern "C" char DAT_14325b2a0[];
+
+struct Opaque_140c016d0_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
+extern "C" long long sub_140c016d0(char* a1, Opaque_140c016d0_a2* a2) {
+    int r = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(a2, a1, 0);
+    long long result = r;
+    if ((r & 4) == 0) {
+        long long v = r;
+        v |= 4;
+        hkMapBase_insert_a6a60(a2, hkContainerHeapAllocator_s_alloc, (unsigned long long)a1, v);
+        char* p = (char*)hkClass_getName(a1);
+        int rr = hkString_strCmp(p, DAT_1419e4460);
+        result = rr;
+        if (rr == 0) {
+            char* v6 = hkClass_getDeclaredMember(a1, (char*)(long long)(rr + 2));
+            Struct_140c016d0_r19* r19 = (Struct_140c016d0_r19*)hkClass_getMember_b19d0(DAT_14325b2a0, 4);
+            result = (long long)r19;
+            *(v6 + r19->unk1E) = 0x19;
+        }
+    }
+    return result;
+}

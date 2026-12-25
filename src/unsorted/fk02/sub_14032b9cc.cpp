@@ -1,0 +1,8 @@
+// name: BGSSoundOutput::~BGSSoundOutput`adjustor{32}'  // src: COMMONLIB (vtable slot 0x0: virtual ~BSISoundOutputModel())
+// sub_14032b9cc: adjustor thunk (-0x20) to sub_14032b9e0
+#include "types/BGSSoundOutput.h"
+#include "skd_derived.h"
+
+extern "C" BGSSoundOutput* sub_14032b9cc(BSISoundOutputModel* a1, char a2) {
+    return (BGSSoundOutput*)SKD_DERIVED(BGSSoundOutput, a1)->DeletingDtor_14032b9e0(a2);
+}

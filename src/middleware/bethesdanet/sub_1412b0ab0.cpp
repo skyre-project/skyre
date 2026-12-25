@@ -1,0 +1,103 @@
+// name: bnet::Callback::MoveToHeap_1412b0ab0  // src: EXE (RTTI: vtable slot 4 of bnet::Callback<bool,bnet::HttpResponseInfo>)
+// sub_1412b0ab0: move-clones bnet::Callback<bool, bnet::HttpResponseInfo> into UniquePtr
+#include <stddef.h>
+#include <stdint.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_1412b0ab0_dst: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1412b0ab0_dst {
+    unsigned char _pad_0[0x10];
+    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1412b0ab0_dst) == 0x18, "Struct_1412b0ab0_dst layout");
+}
+
+namespace {
+// Struct_1412b0ab0_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1412b0ab0_src {
+    unsigned char _pad_0[0x10];
+    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1412b0ab0_src) == 0x18, "Struct_1412b0ab0_src layout");
+}
+
+namespace {
+// Struct_1412b0ab0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1412b0ab0_a1 {
+    unsigned char _pad_0[0x8];
+    unsigned char unk08[0x70];          // 08  src: SHAPE (embedded object: address only)
+    unsigned char unk78[0x448];         // 78  src: SHAPE (embedded object: address only)
+    unsigned char unk4C0;               // 4C0
+};
+static_assert(sizeof(Struct_1412b0ab0_a1) == 0x4C1, "Struct_1412b0ab0_a1 layout");
+}
+
+namespace {
+// Struct_1412b0ab0_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1412b0ab0_v4 {
+    void* unk00;                        // 00
+    unsigned char unk08[0x70];          // 08  src: SHAPE (embedded object: address only)
+    unsigned char unk78[0x448];         // 78  src: SHAPE (embedded object: address only)
+    unsigned char unk4C0;               // 4C0
+    unsigned char _pad_4C1[0x7];
+};
+static_assert(sizeof(Struct_1412b0ab0_v4) == 0x4C8, "Struct_1412b0ab0_v4 layout");
+}
+
+extern "C" void* (*DAT_143356368)(size_t);
+extern "C" char vtbl_141ad7f90[];
+extern "C" char vtbl_141ad7fb0[];
+extern "C" void bnet_DeleteObject_a9060(void* p);  // 1412a9060
+extern "C" char* bnet_CallbackParams_ctor_abaf0(char* a1, char* a2);  // 1412abaf0
+extern "C" long long* bnet_OwnedPointer_assign_acdb0(long long* a1, long long* a2);  // 1412acdb0
+
+namespace {
+struct TempPair {
+    long long p;
+    void (*fn)(long long);
+    ~TempPair() {
+        if (fn)
+            fn(p);
+    }
+};
+}  // namespace
+
+extern "C" void** sub_1412b0ab0(Struct_1412b0ab0_a1* a1, void** a2) {
+    Struct_1412b0ab0_v4* v4 = (Struct_1412b0ab0_v4*)g_bnet_ModDetails_dtor_pItem(0x4C8);
+    v4->unk00 = vtbl_141ad7f90;
+    Struct_1412b0ab0_dst* dst = (Struct_1412b0ab0_dst*)&v4->unk08;
+    ((long long*)dst)[0] = 0;
+    ((long long*)dst)[1] = 0;
+    Struct_1412b0ab0_src* src = (Struct_1412b0ab0_src*)&a1->unk08;
+    if ((long long*)dst != (long long*)src) {
+        long long v6 = ((long long*)src)[0];
+        if (v6 && (char*)v6 == (char*)&src->unk10) {
+            TempPair tmp;
+            typedef long long* (*MoveFn)(long long, TempPair*, char*, size_t);
+            MoveFn fn = *(MoveFn*)(*(char**)v6 + 0x18);
+            long long* r = fn(v6, &tmp, (char*)&dst->unk10, 0x60);
+            bnet_OwnedPointer_assign_acdb0((long long*)dst, r);
+            if (tmp.fn)
+                tmp.fn(tmp.p);
+            tmp.p = 0;
+            tmp.fn = nullptr;
+            void (*del)(long long) = (void (*)(long long))((long long*)src)[1];
+            ((long long*)src)[1] = 0;
+            long long old = ((long long*)src)[0];
+            ((long long*)src)[0] = 0;
+            if (del) {
+                del(old);
+                del(0);
+            }
+        } else {
+            bnet_OwnedPointer_assign_acdb0((long long*)dst, (long long*)src);
+        }
+    }
+    bnet_CallbackParams_ctor_abaf0((char*)&v4->unk78, (char*)&a1->unk78);
+    v4->unk4C0 = a1->unk4C0;
+    v4->unk00 = vtbl_141ad7fb0;
+    a2[0] = v4;
+    a2[1] = (void*)bnet_DeleteObject_a9060;
+    return a2;
+}

@@ -1,0 +1,103 @@
+// name: hkpSphereSphereAgent::staticGetPenetrations  // src: HAVOK_SDK (the callees / constants / strings it shares with a function of a neighbour's object 0.400; declared static void hkpSphereSphereAgent::staticGetPenetrations(hkpCdBody const &,hkpCdBody const &,hkpCollisionInput const &,hkpCdBodyPairCollector &))
+#include "types/hkpCollisionInput.h"
+#include "types/hkpCdBodyPairCollector.h"
+#include "types/hkpCdBody.h"
+#include <intrin.h>
+#include <stdint.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140c81990_motion: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140c81990_motion {
+    unsigned char _pad_0[0x30];
+    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140c81990_motion) == 0x38, "Struct_140c81990_motion layout");
+}
+
+namespace {
+// Struct_140c81990_shape: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140c81990_shape {
+    unsigned char _pad_0[0x20];
+    float unk20;  // 20
+};
+static_assert(sizeof(Struct_140c81990_shape) == 0x24, "Struct_140c81990_shape layout");
+}
+
+namespace {
+// Struct_140c81990_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140c81990_cur {
+    char* unk00;                        // 00
+    unsigned int unk08;                 // 08
+    unsigned char _pad_C[0x4];
+    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140c81990_cur) == 0x18, "Struct_140c81990_cur layout");
+}
+
+namespace {
+// Struct_140c81990_cur2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140c81990_cur2 {
+    char* unk00;                        // 00
+    unsigned int unk08;                 // 08
+    unsigned char _pad_C[0x4];
+    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140c81990_cur2) == 0x18, "Struct_140c81990_cur2 layout");
+}
+
+namespace {
+// Struct_140c81990_v: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140c81990_v {
+    unsigned char _pad_0[0x8];
+    unsigned long long unk08;  // 08
+    unsigned char _pad_10[0x8];
+    unsigned long long unk18;  // 18
+};
+static_assert(sizeof(Struct_140c81990_v) == 0x20, "Struct_140c81990_v layout");
+}
+
+namespace {
+// Struct_140c81990_v2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140c81990_v2 {
+    unsigned char _pad_0[0x8];
+    unsigned long long unk08;  // 08
+    unsigned char _pad_10[0x8];
+    unsigned long long unk18;  // 18
+};
+static_assert(sizeof(Struct_140c81990_v2) == 0x20, "Struct_140c81990_v2 layout");
+}
+extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long);
+extern "C" unsigned long DAT_14325a8e0;
+extern "C" char DAT_141a1a358[];
+extern "C" char DAT_1419c09c0[];
+extern "C" void* sub_140c81990(hkpCdBody* a1, hkpCdBody* a2, hkpCollisionInput* a3, hkpCdBodyPairCollector* a4) {
+    Struct_140c81990_v* v = (Struct_140c81990_v*)TlsGetValue(hkMonitorStream_m_instance);
+    Struct_140c81990_cur* cur = (Struct_140c81990_cur*)v->unk08;
+    if ((char*)cur < (char*)v->unk18) {
+        cur->unk00 = DAT_141a1a358;
+        unsigned long long t = __rdtsc();
+        cur->unk08 = t;
+        v->unk08 = (unsigned long long)&cur->unk10;
+    }
+    __m128 d = _mm_sub_ps(*(__m128*)((Struct_140c81990_motion*)a2->motion)->unk30,
+                          *(__m128*)((Struct_140c81990_motion*)a1->motion)->unk30);
+    __m128 m = _mm_mul_ps(d, d);
+    float t1 = _mm_cvtss_f32(_mm_shuffle_ps(m, m, 0x55)) + _mm_cvtss_f32(m);
+    float dist = _mm_cvtss_f32(_mm_shuffle_ps(m, m, 0xAA)) + t1;
+    float s = ((Struct_140c81990_shape*)a1->shape)->unk20 + ((Struct_140c81990_shape*)a2->shape)->unk20;
+    float rsum = s * s;
+    if (dist < rsum)
+        a4->addCdBodyPair(a1, a2);
+    void* ret = TlsGetValue(hkMonitorStream_m_instance);
+    Struct_140c81990_v2* v2 = (Struct_140c81990_v2*)ret;
+    Struct_140c81990_cur2* cur2 = (Struct_140c81990_cur2*)v2->unk08;
+    if ((char*)cur2 < (char*)v2->unk18) {
+        cur2->unk00 = str_Et;
+        unsigned long long t = __rdtsc();
+        ret = (void*)t;
+        cur2->unk08 = t;
+        v2->unk08 = (unsigned long long)&cur2->unk10;
+    }
+    return ret;
+}

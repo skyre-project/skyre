@@ -1,0 +1,10 @@
+// name: NiSpotLight::InitRTTI  // src: GUESS (confidence: medium) (static initialiser passes "NiSpotLight" and a parent RTTI to NiRTTI::NiRTTI, returns the result)
+// sub_1400e57a0 -- .CRT$XCU static initialiser: NiRTTI object DAT_14331db68 = { "NiSpotLight", parent DAT_14331d7f0 } via sub_140ef2640(rtti,name,parent) (tail call; returns the rtti).
+#include "global_names.h"  // global names
+extern "C" void* NiRTTI_ctor(void* rtti, const char* name, void* parent);  // 140ef2640
+extern "C" char DAT_14331d7f0[];
+extern "C" char DAT_14331db68[];
+
+extern "C" void* sub_1400e57a0() {
+  return NiRTTI_ctor(DAT_14331db68, "NiSpotLight", NiPointLight_ms_RTTI);
+}

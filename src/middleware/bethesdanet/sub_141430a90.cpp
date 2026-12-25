@@ -1,0 +1,24 @@
+// name: bnet::Account::MakeSchemeText  // src: GUESS (confidence: low) (initialize string buffer and append translated status string)
+// sub_141430a90: initialize string buffer and append translated status string
+#include <stdint.h>
+
+namespace {
+// Struct_141430a90_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141430a90_a3 {
+    unsigned char _pad_0[0x8];
+    int unk08;  // 08
+};
+static_assert(sizeof(Struct_141430a90_a3) == 0xC, "Struct_141430a90_a3 layout");
+}
+
+extern "C" char* bnet_Url_ctor(char* self, void* a2);  // 1413e5980
+extern "C" const char* GetPlatformName_18980(int a1);  // 141318980
+extern "C" void bnet_Url_AppendPath(char* self, const char* s);  // 1413e5f70
+
+extern "C" char* sub_141430a90(char* object /* src: GUESS (low) */, void* a2, Struct_141430a90_a3* a3) {
+    int code = a3->unk08;
+    bnet_Url_ctor(object, a2);
+    const char* str = GetPlatformName_18980(code);
+    bnet_Url_AppendPath(object, str);
+    return object;
+}

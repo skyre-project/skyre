@@ -1,0 +1,17 @@
+// name: bnet::Task::`scalar deleting destructor'_141386d00  // src: GUESS (confidence: medium) (sets the vtables of a task class, ends its subscription and releases its members; by the flag frees 0x20 bytes)
+// sub_141386d00: scalar deleting destructor (vtable set, base dtor, optional free of 0x20-byte object)
+extern "C" char DAT_141afdf70[];
+extern "C" void sub_1413875b0(void*);
+extern "C" void operator_delete_sized();  // 1415a743c
+
+extern "C" void* sub_141386d00(void* a1, char a2) {
+    try {
+        *(void**)a1 = DAT_141afdf70;
+        sub_1413875b0(a1);
+        if ((a2 & 1) != 0)
+            ((void (*)(void*, unsigned int))operator_delete_sized)(a1, 0x20);
+    } catch (...) {
+        throw;
+    }
+    return a1;
+}

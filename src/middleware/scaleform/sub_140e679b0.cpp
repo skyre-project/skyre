@@ -1,0 +1,35 @@
+// name: GArrayDataBase<short>::Reserve  // src: GUESS (confidence: medium) (allocates, moves or frees the block of 2-byte elements for a new capacity)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// Buffer resize/alloc/free via allocator singleton vtable (sub_140e679b0).
+#include "types/Struct_140e679b0.h"
+#include "types/GMemoryHeap.h"
+#include <stddef.h>
+#include "global_names.h"  // global names
+// Opaque_140e679b0_v4: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_140e679b0_v4;
+
+extern "C" GMemoryHeap* DAT_143275ae0;
+
+extern "C" void sub_140e679b0(Struct_140e679b0* self, Struct_140e679b0* pheapAddr /* src: GUESS (medium) */, size_t newCapacity /* src: GUESS (medium) */) {
+    Opaque_140e679b0_v4* unk00 = (Opaque_140e679b0_v4*)(self->unk00);
+    if (!newCapacity) {
+        if (unk00) {
+            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, unk00);
+            self->unk00 = 0;
+            self->unk10 = 0;
+            return;
+        }
+        self->unk10 = 0;
+        return;
+    }
+    size_t unk10 = (newCapacity + 3) & ~(size_t)3;
+    size_t v7 = 2 * unk10;
+    if (unk00) {
+        self->unk00 = GMemory_pGlobalHeap->vtbl->Realloc(GMemory_pGlobalHeap, unk00, v7);
+        self->unk10 = (void*)unk10;
+        return;
+    }
+    int v8 = 2;
+    self->unk00 = GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, pheapAddr, v7, &v8);
+    self->unk10 = (void*)unk10;
+}

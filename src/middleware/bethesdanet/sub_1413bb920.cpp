@@ -1,0 +1,83 @@
+// name: bnet::Account::ResendVerificationRequest::ResendVerificationRequest  // src: GUESS (confidence: medium) (constructor: sets up the base request, sets the vtable 141b06b58 and stores the arguments; class from the error texts of its answer handler)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_1413bb920: builds the /accounts/resend_verification request object (ctor-like init), copies the caller's buffer into it, sets the Accept header, releases the temp string and returns self.
+#include <windows.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_1413bb920_self: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1413bb920_self {
+    unsigned char _pad_0[0x23028];
+    void* unk23028;                     // 23028
+    void* unk23030;                     // 23030
+    void* unk23038;                     // 23038
+};
+static_assert(sizeof(Struct_1413bb920_self) == 0x23040, "Struct_1413bb920_self layout");
+}
+
+namespace {
+// Struct_1413bb920_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1413bb920_v5 {
+    void* unk00;                        // 00
+    unsigned char _pad_8[0x8];
+    void* unk10;                        // 10
+    unsigned char _pad_18[0x8];
+    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1413bb920_v5) == 0x28, "Struct_1413bb920_v5 layout");
+}
+
+extern "C" char DAT_141b06ae8[];
+extern "C" char DAT_141af2038[];
+extern "C" char DAT_141af2028[];
+extern "C" char DAT_141b0d650[];
+extern "C" char DAT_141b06b58[];
+extern "C" void* DAT_143356368;
+extern "C" void* DAT_143356370;
+
+extern "C" char* bnet_Url_ctor(char* self, const char* s);  // 1413e5980
+extern "C" void bnet_Url_AppendPath(char* self, const char* s);  // 1413e5f70
+extern "C" void* bnet_Request_ctor_d39a0(void* self, int id, void* arg, int q, unsigned char a, unsigned char b);  // 1413d39a0
+extern "C" void JsonWriter_ctor_ffec0(void* self);  // 1412ffec0
+extern "C" void bnet_Request_AddAgentHeader_4a520(void* req);  // 14134a520
+extern "C" void bnet_Request_AddHeader_49740(char* self, void* /*unused*/, void** src);  // 141349740
+extern "C" void bnet_Request_AddStandardHeaders(void* req);  // 1413d4000
+
+#define CALL(x) do { try { x; } catch (...) { throw; } } while (0)
+
+extern "C" void* sub_1413bb920(void* a1, void* a2, void** a3) {
+    char* self = (char*)a1;
+    void* v8[1];
+    void* urlStorage[506];
+    volatile int flag = 0;
+    char* volatile keep = self;
+    Struct_1413bb920_v5* url;
+    url = (Struct_1413bb920_v5*)bnet_Url_ctor((char*)urlStorage, DAT_141b06ae8);
+    flag = 1;
+    bnet_Url_AppendPath((char*)urlStorage, (const char*)a2);
+    void* arg = url->unk00;
+    if (url->unk10 == arg) {
+        arg = &url->unk20;
+    }
+    CALL(bnet_Request_ctor_d39a0(self, 1, arg, 0, 0, 0));
+    *(void**)self = DAT_141af2038;
+    CALL(JsonWriter_ctor_ffec0(self + 0x21fb8));
+    ((Struct_1413bb920_self*)self)->unk23028 = a3[0];
+    ((Struct_1413bb920_self*)self)->unk23030 = a3[1];
+    a3[0] = 0;
+    a3[1] = 0;
+    ((Struct_1413bb920_self*)self)->unk23038 = 0;
+    CALL(bnet_Request_AddAgentHeader_4a520(self));
+    v8[0] = DAT_141b0d650;
+    CALL(bnet_Request_AddHeader_49740(self, (void*)DAT_141af2028, (void**)v8));
+    if (urlStorage[0]) {
+        if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
+            reinterpret_cast<void (*)(void*)>(g_bnet_ModDetails_dtor_ptr)(urlStorage[0]);
+        urlStorage[0] = 0;
+        urlStorage[1] = 0;
+        urlStorage[2] = 0;
+    }
+    *(void**)self = DAT_141b06b58;
+    CALL(bnet_Request_AddStandardHeaders(self));
+    return a1;
+}

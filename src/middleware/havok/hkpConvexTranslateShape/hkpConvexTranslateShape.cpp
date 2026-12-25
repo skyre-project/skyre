@@ -1,0 +1,276 @@
+// hkpConvexTranslateShape: the methods of the class, one per function of the original (docs/code-layout.md).
+// Layout: types/hkpConvexTranslateShape.h
+#include "types/hkpConvexTranslateShape.h"
+#include <windows.h>
+#include <intrin.h>
+#include <stdint.h>
+#include "types/hkpShape.h"
+#include <xmmintrin.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140b42470_m_col1: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140b42470_m_col1 {
+    unsigned char _pad_0[0x4];
+    unsigned int unk04;  // 04
+};
+}
+
+namespace {
+// Struct_140b42470_m_col2: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140b42470_m_col2 {
+    unsigned char _pad_0[0x8];
+    unsigned int unk08;  // 08
+};
+}
+
+namespace {
+// Struct_140b42370_a3: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140b42370_a3 {
+    unsigned char _pad_0[0x10];
+    unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
+    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140b42370_a3) == 0x28, "Struct_140b42370_a3 layout");
+}
+
+namespace {
+// Struct_140b42370_a4: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140b42370_a4 {
+    unsigned char _pad_0[0x20];
+    unsigned char unk20[0x20];  // +20
+    int unk40;  // 40
+};
+static_assert(sizeof(Struct_140b42370_a4) == 0x44, "Struct_140b42370_a4 layout");
+}
+
+namespace {
+// Struct_140b42470_a3: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140b42470_a3 {
+    unsigned char _pad_0[0x10];
+    void* unk10;  // 10
+};
+static_assert(sizeof(Struct_140b42470_a3) == 0x18, "Struct_140b42470_a3 layout");
+}
+
+namespace {
+// Struct_140b42640_this: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140b42640_this {
+    unsigned char _pad_0[0x50];
+    unsigned char unk50[0x8];  // 50  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140b42640_this) == 0x58, "Struct_140b42640_this layout");
+}
+
+namespace {
+// Struct_140b42370_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140b42370_p {
+    void* unk00;                        // 00
+    unsigned int unk08;                 // 08
+    unsigned char _pad_C[0x4];
+    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140b42370_p) == 0x18, "Struct_140b42370_p layout");
+}
+
+namespace {
+// Struct_140b42370_q: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140b42370_q {
+    void* unk00;                        // 00
+    unsigned int unk08;                 // 08
+    unsigned char _pad_C[0x4];
+    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140b42370_q) == 0x18, "Struct_140b42370_q layout");
+}
+
+namespace {
+// Struct_140b42370_tv: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140b42370_tv {
+    unsigned char _pad_0[0x8];
+    unsigned long long unk08;  // 08
+    unsigned char _pad_10[0x8];
+    unsigned long long unk18;  // 18
+};
+static_assert(sizeof(Struct_140b42370_tv) == 0x20, "Struct_140b42370_tv layout");
+}
+
+namespace {
+// Struct_140b42370_tv2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140b42370_tv2 {
+    unsigned char _pad_0[0x8];
+    unsigned long long unk08;  // 08
+    unsigned char _pad_10[0x8];
+    unsigned long long unk18;  // 18
+};
+static_assert(sizeof(Struct_140b42370_tv2) == 0x20, "Struct_140b42370_tv2 layout");
+}
+extern "C" unsigned long DAT_14325a8e0;
+extern "C" char DAT_1419eb1e0[];
+extern "C" char DAT_1419c09c0[];
+extern "C" void hkTransform_setMul(void* a1, void* a2, void* a3);  // 140aa43a0
+namespace {
+struct RayInput {
+    __m128 m_from;
+    __m128 m_to;
+    __m128 m_extra;
+};
+
+struct hkTransform {
+    __m128 m_col0;
+    __m128 m_col1;
+    __m128 m_col2;
+    __m128 m_col3;
+};
+
+struct TempCdBody {
+    uint64_t m_shape;
+    uint32_t m_shapeKey;
+    uint32_t m_pad;
+    void* m_motion;
+    uint64_t m_parent;
+};
+}
+extern "C" char DAT_143262090[];
+
+// sub_140b42280  name: hkpConvexTranslateShape::getCollisionSpheresImpl  // src: HAVOK_SDK (vtable slot 0xc of hkpConvexTranslateShape, declared by hkpSphereRepShape: hkSphere* getCollisionSpheresImpl(hkSphere* sphereBuffer))
+// Calls obj->vt[0x60]() for a __m128 array and obj->vt[0x58]() for its count, adds this+0x40 to each element into a2, returns a2.
+void* hkpConvexTranslateShape::getCollisionSpheresImpl_140b42280(char* a2) {
+    SKD_FN(140b42280);
+    __m128* v4 = (__m128*)(*(void* (**)(void*))(*(char**)this->childShape.childShape + 0x60))(this->childShape.childShape);
+    int n = (*(int (**)(void*))(*(char**)this->childShape.childShape + 0x58))(this->childShape.childShape);
+    if (n > 0) {
+        unsigned cnt = n;
+        ptrdiff_t d = a2 - (char*)v4;
+        do {
+            *(__m128*)((char*)v4 + d) = _mm_add_ps(*v4, (*(__m128*)&this->translation.x));
+            ++v4;
+            --cnt;
+        } while (cnt);
+    }
+    return a2;
+}
+
+// sub_140b42370  name: hkpConvexTranslateShape::castRayImpl  // src: HAVOK_SDK (vtable slot 0x8 of hkpConvexTranslateShape, declared by hkpShape)
+// locals: src: GUESS (confidence: medium) (named from their use)
+char* hkpConvexTranslateShape::castRayImpl_140b42370(char* a2, char* object /* src: GUESS (low) */, char* a4) {
+    SKD_FN(140b42370);
+    hkpConvexTranslateShape* convexTranslateShape = this;
+    Struct_140b42370_tv* tv = (Struct_140b42370_tv*)TlsGetValue(hkMonitorStream_m_instance);
+    Struct_140b42370_p* p = (Struct_140b42370_p*)tv->unk08;
+    if ((unsigned long long)p < tv->unk18) {
+        p->unk00 = DAT_1419eb1e0;
+        p->unk08 = __rdtsc();
+        tv->unk08 = (unsigned long long)&p->unk10;
+    }
+    __m128 localFrom = _mm_sub_ps(*(__m128*)object, *(__m128*)&convexTranslateShape->translation);
+    __m128 localInput[3];
+    localInput[2] = *(__m128*)((Struct_140b42370_a3*)object)->unk20;
+    __m128 localTo = _mm_sub_ps(*(__m128*)((Struct_140b42370_a3*)object)->unk10, *(__m128*)&convexTranslateShape->translation);
+    ++((Struct_140b42370_a4*)a4)->unk40;
+    hkpShape* obj = (hkpShape*)convexTranslateShape->childShape.childShape;
+    localInput[0] = localFrom;
+    localInput[1] = localTo;
+    (*(void (**)(void*, char*, void*, void*))(*(char**)obj + 0x40))(obj, a2, localInput, a4);
+    --((Struct_140b42370_a4*)a4)->unk40;
+    if (*a2)
+        ((int*)&((Struct_140b42370_a4*)a4)->unk20[0])[((Struct_140b42370_a4*)a4)->unk40] = 0;
+    Struct_140b42370_tv2* tv2 = (Struct_140b42370_tv2*)TlsGetValue(hkMonitorStream_m_instance);
+    Struct_140b42370_q* q = (Struct_140b42370_q*)tv2->unk08;
+    if ((unsigned long long)q < tv2->unk18) {
+        q->unk00 = str_Et;
+        q->unk08 = __rdtsc();
+        tv2->unk08 = (unsigned long long)&q->unk10;
+    }
+    return a2;
+}
+
+// sub_140b42470  name: hkpConvexTranslateShape::castRayWithCollectorImpl  // src: HAVOK_SDK (vtable slot 0x9 of hkpConvexTranslateShape, declared by hkpShape: void castRayWithCollectorImpl(hkpShapeRayCastInput* input, hkpCdBody* cdBody, hkpRayHitCollector* collector))
+// hkpConvexTranslateShape::castRayWithCollector implementation.
+int64_t hkpConvexTranslateShape::castRayWithCollectorImpl_140b42470(void* a2__p, uintptr_t a3, uintptr_t a4) {
+    SKD_FN(140b42470);
+    __m128* a1 = (__m128*)this;
+    const RayInput* a2 = (const RayInput*)a2__p;
+    __m128 trans = a1[4];
+    RayInput localRay;
+    __m128 extra = a2->m_extra;
+    __m128 from = _mm_sub_ps(a2->m_from, trans);
+    localRay.m_extra = extra;
+    __m128 to = _mm_sub_ps(a2->m_to, trans);
+    void* motion = ((Struct_140b42470_a3*)a3)->unk10;
+    localRay.m_from = from;
+
+    hkTransform t;
+    __m128 zero = _mm_setzero_ps();
+    t.m_col0 = zero;
+    t.m_col1 = zero;
+    t.m_col2 = zero;
+    *(uint32_t*)((char*)&t.m_col0 + 0) = 0x3F800000;
+    *(uint32_t*)&((Struct_140b42470_m_col1*)(&t.m_col1))->unk04 = 0x3F800000;
+    *(uint32_t*)&((Struct_140b42470_m_col2*)(&t.m_col2))->unk08 = 0x3F800000;
+    t.m_col3 = trans;
+    localRay.m_to = to;
+
+    __m128 outTransform[4];
+    hkTransform_setMul(outTransform, motion, &t);
+
+    uint64_t childShape = a1[3].m128_u64[0];
+    TempCdBody tempBody;
+    tempBody.m_parent = a3;
+    tempBody.m_motion = outTransform;
+    tempBody.m_shape = childShape;
+    tempBody.m_shapeKey = 0;
+
+    typedef int64_t (*CastRayFn)(uint64_t, RayInput*, TempCdBody*, uintptr_t);
+    return (*(CastRayFn*)(*(uintptr_t*)childShape + 0x48))(childShape, &localRay, &tempBody, a4);
+}
+
+// sub_140b42540  name: hkpConvexTranslateShape::getFirstVertex  // src: HAVOK_SDK (vtable slot 0xd of hkpConvexTranslateShape, declared by hkpConvexShape: void getFirstVertex(void* v))
+// sub_140b42540: virtual call on a1->+0x30, then *a2 = a1->+0x40 (ps) + *a2; returns call result
+long long hkpConvexTranslateShape::getFirstVertex_140b42540(void* a2__p) {
+    SKD_FN(140b42540);
+    __m128* a2 = (__m128*)a2__p;
+    hkpShape* obj = this->childShape.childShape;
+    long long result = (*(long long (**)(void*))(*(char**)obj + 0x68))(obj);
+    *a2 = _mm_add_ps((*(__m128*)&this->translation.x), *a2);
+    return result;
+}
+
+// sub_140b42580  name: hkpConvexTranslateShape::getMaximumProjection  // src: HAVOK_SDK (vtable slot 0x3 of hkpConvexTranslateShape, declared by hkpShape: float getMaximumProjection(void* direction))
+// sub_140b42580: calls this->obj->vfunc[+0x18]() and returns dot4(this+0x40, *a2) + that result (float).
+float hkpConvexTranslateShape::getMaximumProjection(void* a2__p) {
+    SKD_FN(140b42580);
+    __m128* a2 = (__m128*)a2__p;
+    hkpShape* obj = this->childShape.childShape;
+    float r = obj->getMaximumProjection(a2__p);
+    __m128 v = _mm_mul_ps((*(__m128*)&this->translation.x), *a2);
+    float t = _mm_cvtss_f32(_mm_shuffle_ps(v, v, 0x55)) + _mm_cvtss_f32(v);
+    volatile float s = _mm_cvtss_f32(_mm_shuffle_ps(v, v, 0xAA)) + t;
+    return s + r;
+}
+
+// sub_140b425e0  name: hkpConvexTranslateShape::calcContentStatistics  // src: HAVOK_SDK (vtable slot 0x2 of hkpConvexTranslateShape, declared by hkReferencedObject: void calcContentStatistics(hkStatisticsCollector* collector, hkClass* cls))
+// sub_140b425e0: calls a2->vt[0x18]("Child", *(a1+0x30), 0), then tail-calls sub_140aa2c40(a1, a2, &DAT_143262090).
+void hkpConvexTranslateShape::calcContentStatistics_140b425e0(void* a2) {
+    SKD_FN(140b425e0);
+    (*(void (**)(void*, const char*, unsigned long long, int))(*(char**)a2 + 0x18))(
+        a2, "Child", (unsigned long long)this->childShape.childShape, 0);
+    this->hkReferencedObject::calcContentStatistics(a2, hkpConvexShapeClass);
+}
+
+// sub_140b42640  name: hkpConvexTranslateShape::calcSizeForSpu  // src: HAVOK_SDK (vtable slot 0x6 of hkpConvexTranslateShape, declared by hkpShape: std::int32_t calcSizeForSpu(hkpShape__CalcSizeForSpuInput* input, std::int32_t spuBufferSizeLeft))
+// locals: src: GUESS (confidence: medium) (named from their use)
+long long hkpConvexTranslateShape::calcSizeForSpu_140b42640(long long a2, int a3) {
+    SKD_FN(140b42640);
+    int remainingSize = a3 - 0x50;
+    hkpShape* obj = this->childShape.childShape;
+    int childShapeSize = obj->calcSizeForSpu((void*)a2, remainingSize);
+    if (childShapeSize < 0 || childShapeSize > remainingSize)
+        return 0xFFFFFFFFu;
+    if ((char*)this->childShape.childShape == (char*)((Struct_140b42640_this*)this)->unk50) {
+        this->childShapeSize = 0;
+        return (long long)childShapeSize + 0x50;
+    }
+    this->childShapeSize = childShapeSize;
+    return 0x50;
+}

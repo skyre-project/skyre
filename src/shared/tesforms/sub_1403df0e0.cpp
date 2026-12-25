@@ -1,0 +1,58 @@
+// name: AppendToSimpleList  // src: GUESS (confidence: low) (walks a node[1] link chain to the tail, then stores value or allocates a 16-byte node via MemoryMana)
+#include "types/MemoryManager.h"
+#include "skd_ints.h"
+
+#include <stdint.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_1403df0e0_srcValue: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_1403df0e0_srcValue {
+    unsigned char _pad_0[0x8];
+    long long unk08;  // 08
+};
+}
+struct MemoryManager;
+namespace {
+// Struct_1403df0e0_last: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1403df0e0_last {
+    long long unk00;                    // 00
+    long long unk08;                    // 08
+};
+static_assert(sizeof(Struct_1403df0e0_last) == 0x10, "Struct_1403df0e0_last layout");
+}
+
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
+extern "C" MemoryManager DAT_14369a810;
+extern "C" volatile int DAT_14369ac98;
+
+// Appends a value to a linked list; the optional callback computes the stored link, otherwise a node is allocated from the memory manager.
+extern "C" void sub_1403df0e0(Struct_1403df0e0_last* node /* src: GUESS (low) */, s64* srcValue /* src: GUESS (medium) */, long long (*transform)(long long, long long) /* src: GUESS (medium) */, s64 arg /* src: GUESS (low) */) {
+    long long value = *srcValue;  // src: GUESS (medium)
+    if (value) {
+        Struct_1403df0e0_last* last = (Struct_1403df0e0_last*)node->unk08;  // src: GUESS (low)
+        // Walk the node[1] chain to the tail before appending.
+        while (last) {
+            node = last;
+            last = (Struct_1403df0e0_last*)last->unk08;
+        }
+        if (node->unk00) {
+            if (transform) {
+                node->unk08 = transform(value, arg);
+            } else {
+                if (MemoryManager_Instance_uiinitFence != 2)
+                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
+                long long* newNode = (long long*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium)
+                if (newNode) {
+                    *newNode = *srcValue;
+                    ((Struct_1403df0e0_srcValue*)newNode)->unk08 = 0;
+                    node->unk08 = (long long)newNode;
+                } else {
+                    node->unk08 = 0;
+                }
+            }
+        } else {
+            node->unk00 = value;
+        }
+    }
+}

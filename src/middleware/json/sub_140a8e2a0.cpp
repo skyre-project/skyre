@@ -1,0 +1,56 @@
+// name: Json::Path::resolve  // src: FO4_PDB (Json::Path::resolve, grow rv6 G3)
+// sub_140a8e2a0: iterate 0x28-byte records, transforming a2 by kind (1 or 2); returns running value.
+
+namespace {
+// Struct_140a8e2a0_i: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140a8e2a0_i {
+    unsigned char _pad_0[0x10];
+    unsigned long long unk10;           // 10
+    unsigned long long unk18;           // 18
+    unsigned int unk20;                 // 20
+    unsigned int unk24;                 // 24
+};
+static_assert(sizeof(Struct_140a8e2a0_i) == 0x28, "Struct_140a8e2a0_i layout");
+}
+
+namespace {
+// Struct_140a8e2a0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140a8e2a0_a2 {
+    unsigned char _pad_0[0x8];
+    unsigned char unk08;  // 08
+};
+static_assert(sizeof(Struct_140a8e2a0_a2) == 0x9, "Struct_140a8e2a0_a2 layout");
+}
+
+namespace {
+// Struct_140a8e2a0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140a8e2a0_a1 {
+    void* unk00;                        // 00
+    void* unk08;                        // 08
+};
+static_assert(sizeof(Struct_140a8e2a0_a1) == 0x10, "Struct_140a8e2a0_a1 layout");
+}
+extern "C" void Json_Value_size(void*);  // 140a8ef90
+extern "C" void* Json_Value_at_7da10(void*, unsigned int);  // 140a7da10
+extern "C" void* Json_Value_find(void*, void*, void*);  // 140a844e0
+extern "C" void* DAT_14325a7f0;
+
+extern "C" __int64 sub_140a8e2a0(Struct_140a8e2a0_a1* a1, Struct_140a8e2a0_a2* a2) {
+    Struct_140a8e2a0_i* i = (Struct_140a8e2a0_i*)a1->unk00;
+    while ((char*)i != (char*)a1->unk08) {
+        unsigned int v = i->unk24;
+        if (v == 1) {
+            if (a2->unk08 == 6)
+                Json_Value_size(a2);
+            a2 = (Struct_140a8e2a0_a2*)Json_Value_at_7da10(a2, i->unk20);
+        } else if (v == 2) {
+            unsigned long long cap = i->unk18;
+            char* begin = (cap >= 0x10) ? *(char**)i : (char*)i;
+            unsigned long long size = i->unk10;
+            void* r = Json_Value_find(a2, begin, begin + size);
+            a2 = (Struct_140a8e2a0_a2*)(r ? (__int64)r : (__int64)DAT_14325a7f0);
+        }
+        ++i;
+    }
+    return (__int64)a2;
+}

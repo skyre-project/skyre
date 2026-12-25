@@ -1,0 +1,38 @@
+// name: bnet::WinHttpTransport::WinHttpTransport_141343560  // src: GUESS (confidence: medium) (constructor: sets the vtable 141af11f8 and stores the arguments; class from error texts of WinHTTP requests)
+// sub_141343560: ctor-style vtable setup, member inits at +0x11d0 and +0x210, tail-jumps to sub_1413dc790(this)
+#include <windows.h>
+
+namespace {
+// Struct_141343560_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141343560_p {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x10];
+    void* unk18;  // 18
+    unsigned char _pad_20[0x100];
+    void* unk120;  // 120
+    unsigned char _pad_128[0x20];
+    void* unk148;  // 148
+    unsigned char _pad_150[0xC0];
+    unsigned char unk210[0xFC0];        // 210  src: SHAPE (embedded object: address only)
+    unsigned char unk11D0[0x8];         // 11D0  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_141343560_p) == 0x11D8, "Struct_141343560_p layout");
+}
+extern "C" char DAT_141af11f8[];
+extern "C" char DAT_141af1270[];
+extern "C" char DAT_141af1280[];
+extern "C" char DAT_141af12a8[];
+extern "C" void bnet_Buffer_Close_43500(void*);  // 141343500
+extern "C" void bnet_Buffer_Close_434a0(void*);  // 1413434a0
+extern "C" void UploadOperation_dtor(void*);  // 1413dc790
+
+extern "C" void sub_141343560(void* self) {
+    Struct_141343560_p* p = (Struct_141343560_p*)self;
+    p->unk00 = DAT_141af11f8;
+    p->unk18 = DAT_141af1270;
+    p->unk120 = DAT_141af1280;
+    p->unk148 = DAT_141af12a8;
+    bnet_Buffer_Close_43500(&p->unk11D0);
+    bnet_Buffer_Close_434a0(&p->unk210);
+    UploadOperation_dtor(self);
+}

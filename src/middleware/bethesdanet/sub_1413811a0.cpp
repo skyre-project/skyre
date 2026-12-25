@@ -1,0 +1,183 @@
+// name: bnet::SessionRequest::SessionRequest_1413811a0  // src: GUESS (confidence: medium) (constructor: sets up the base request, sets the vtable 141afd108 and stores the arguments; class as in its named functions)
+// Telemetry event HTTP request constructor (sub_1413811a0)
+#include <stdint.h>
+#include <stddef.h>
+#include <new>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_1413811a0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1413811a0_a1 {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x21FB0];
+    unsigned char unk21FB8[0x1070];     // 21FB8  src: SHAPE (embedded object: address only)
+    void* unk23028;                     // 23028
+    void* unk23030;                     // 23030
+    unsigned long long unk23038;        // 23038
+};
+static_assert(sizeof(Struct_1413811a0_a1) == 0x23040, "Struct_1413811a0_a1 layout");
+}
+
+namespace {
+// Struct_1413811a0_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1413811a0_ctx {
+    unsigned char _pad_0[0xD9D0];
+    void* unkD9D0;  // D9D0
+    unsigned char _pad_D9D8[0x8];
+    void* unkD9E0;  // D9E0
+    unsigned char _pad_D9E8[0x8];
+    unsigned char unkD9F0[0x8];  // D9F0  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1413811a0_ctx) == 0xD9F8, "Struct_1413811a0_ctx layout");
+}
+
+namespace {
+// Struct_1413811a0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1413811a0_p {
+    unsigned char _pad_0[0x4B8];
+    unsigned char unk4B8[0x8];          // 4B8  src: SHAPE (embedded object: address only)
+    unsigned long long unk4C0;          // 4C0
+    unsigned char unk4C8;               // 4C8
+    unsigned char _pad_4C9[0x7];
+};
+static_assert(sizeof(Struct_1413811a0_p) == 0x4D0, "Struct_1413811a0_p layout");
+}
+
+namespace {
+struct Q {};
+}  // namespace
+
+extern "C" char str_141905a90[];
+extern "C" void* vtbl_141aed4d8[];
+extern "C" char str_141aed5d8[];
+extern "C" char str_141aed5e8[];
+extern "C" char str_141aed6c8[];
+extern "C" char str_141aed6d4[];
+extern "C" char str_141af2028[];
+extern "C" char str_141af2398[];
+extern "C" void* vtbl_141afd108[];
+extern "C" char str_141afd190[];
+extern "C" char str_141afd1d8[];
+extern "C" char str_141afd200[];
+extern "C" char str_141afd210[];
+extern "C" char str_141b0d650[];
+extern "C" void* DAT_1420d6008;
+
+extern "C" void JsonWriter_WriteTextMember(void* self, void* a, void* b);  // 14128ab20
+extern "C" void FixedString_Append_8baf0(char* self, const void* src, unsigned long long n);  // 14128baf0
+extern "C" unsigned long long bnet_StringLength(const void* s);  // 14128eb90
+extern "C" void WriteMetadata_f5900(Q* a1, void* a2, char* a3, void* a4, void* a5, void* a6, int a7);  // 1412f5900
+extern "C" int sub_1412f6190(int a1);
+extern "C" unsigned long long bnet_GetGlobalContext();  // 1412fc5f0
+extern "C" void* bnet_GetLibrarySettings(void);  // 1412fc810
+extern "C" unsigned int bnet_LibrarySettings_GetPlatform(char* a);  // 1412fc9a0
+extern "C" void* JsonWriter_ctor_ffec0(void* self);  // 1412ffec0
+extern "C" long long sub_141300540(void* self, void* p);
+extern "C" void JsonWriter_WriteKeyAndText(char* self, void* a2, void* a3);  // 1413005f0
+extern "C" char JsonWriter_BeginArray_Named(char* self, const char* a2);  // 141300c80
+extern "C" long long JsonWriter_EndArray(long long* a1);  // 141300d40
+extern "C" char JsonWriter_BeginObject_Named(char* self, const char* a2);  // 141300ff0
+extern "C" void JsonWriter_BeginObject(char* self);  // 141301070
+extern "C" void JsonWriter_EndObject(Q* self);  // 1413010b0
+extern "C" char JsonWriter_BeginObject_AsMember(char* self);  // 141301190
+extern "C" void bnet_Telemetry_WideToJsonText(void* a1, const void* a2, int a3);  // 141327ae0
+extern "C" void bnet_Request_AddHeader_49740(char* self, void* /*unused*/, void** src);  // 141349740
+extern "C" void bnet_Request_AddAgentHeader_81ab0(void* a1);  // 141381ab0
+extern "C" void* bnet_Request_ctor_d39a0(void* self, int id, void* arg, int q, unsigned char a, unsigned char b);  // 1413d39a0
+extern "C" void bnet_Request_AddStandardHeaders(void* req);  // 1413d4000
+extern "C" void bnet_Request_AddHeader_d4050(void* a, void* b);  // 1413d4050
+extern "C" void sub_1413d4330(long long param_1, void* param_2);
+extern "C" void* bnet_Request_AddHeader_d4890(void* a1, void* a2);  // 1413d4890
+
+extern "C" void* sub_1413811a0(
+    Struct_1413811a0_a1* a1,
+    void* a2,
+    char* a3,
+    char* a4,
+    char* a5,
+    void* a6,
+    int a7,
+    void* a8,
+    void* a9,
+    char* a10,
+    void** a11) {
+    bnet_Request_ctor_d39a0(a1, 6, DAT_1420d6008, 1, 0, 1);
+    a1->unk00 = vtbl_141aed4d8;
+
+    char* writer = (char*)&a1->unk21FB8;
+    JsonWriter_ctor_ffec0(writer);
+
+    void** src = a11;
+    a1->unk23028 = src[0];
+    a1->unk23030 = src[1];
+    src[0] = nullptr;
+    src[1] = nullptr;
+    a1->unk23038 = 0;
+
+    bnet_Request_AddAgentHeader_81ab0(a1);
+
+    void* acceptVal = wstr_ApplicationJson;
+    bnet_Request_AddHeader_49740((char*)a1, wstr_Accept, &acceptVal);
+
+    a1->unk00 = vtbl_141afd108;
+    sub_1413d4330((long long)a1, str_141aed5e8);
+    sub_1413d4330((long long)a1, str_141aed6d4);
+    bnet_Request_AddStandardHeaders(a1);
+    bnet_Request_AddHeader_d4050(a1, str_ApplicationJson);
+
+    if (a10 && *a10) {
+        bnet_Request_AddHeader_d4890(a1, a10);
+    }
+
+    if (!a2) {
+        Struct_1413811a0_p* p = (Struct_1413811a0_p*)a1->unk23028;
+        if (p->unk4C0 == 0) {
+            p->unk4C0 = 0;
+            p->unk4C8 = 0;
+            unsigned long long len = bnet_StringLength(str_141afd1d8);
+            FixedString_Append_8baf0((char*)&p->unk4B8, str_141afd1d8, len);
+        }
+        a1->unk23038 = 0x1000000000001ULL;
+    } else {
+        JsonWriter_BeginObject(writer);
+        JsonWriter_BeginArray_Named(writer, str_141afd190);
+        JsonWriter_BeginObject_AsMember(writer);
+
+        int v18 = a7;
+        if (!v18) {
+            void* v19 = bnet_GetLibrarySettings();
+            v18 = bnet_LibrarySettings_GetPlatform((char*)v19);
+        }
+
+        WriteMetadata_f5900((Q*)writer, a2, a5, a6, a8, a9, v18);
+
+        if (a3) {
+            JsonWriter_BeginObject_Named(writer, str_141905a90);
+            if (*a3) {
+                JsonWriter_WriteTextMember(writer, str_141afd200, a3);
+            }
+            int platId = sub_1412f6190(v18);
+            bnet_Telemetry_WideToJsonText(writer, str_141aed6c8, platId);
+
+            Struct_1413811a0_ctx* ctx = (Struct_1413811a0_ctx*)*(char**)(bnet_GetGlobalContext() + 0x1a70);
+            void* sessId = ctx->unkD9D0;
+            if (ctx->unkD9E0 == sessId) {
+                sessId = &ctx->unkD9F0;
+            }
+            JsonWriter_WriteTextMember(writer, str_141aed5d8, sessId);
+
+            if (a4 && *a4) {
+                sub_141300540(writer, a4);
+            }
+            JsonWriter_EndObject((Q*)writer);
+        } else {
+            JsonWriter_WriteKeyAndText(writer, str_141905a90, a4 ? (void*)a4 : (void*)str_141afd210);
+        }
+
+        JsonWriter_EndObject((Q*)writer);
+        JsonWriter_EndArray((long long*)writer);
+        JsonWriter_EndObject((Q*)writer);
+    }
+
+    return a1;
+}

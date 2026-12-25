@@ -1,0 +1,76 @@
+// name: Json::Reader::addError  // src: GUESS (confidence: high) (build a 0x40-byte record {copy of *a3 (24 bytes), std::string copy of *a2, a4} and hand it to the container at a1+0x28; the temporary string is freed on exit. Returns 0)
+// sub_140a7fd90: build a 0x40-byte record {copy of *a3 (24 bytes), std::string copy of *a2, a4}
+// and hand it to the container at a1+0x28; the temporary string is freed on exit. Returns 0.
+#include <stdlib.h>
+#include <stddef.h>
+
+namespace {
+// Struct_140a7fd90_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140a7fd90_a1 {
+    unsigned char _pad_0[0x28];
+    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140a7fd90_a1) == 0x30, "Struct_140a7fd90_a1 layout");
+}
+
+namespace {
+// Struct_140a7fd90_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140a7fd90_a2 {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x8];
+    void* unk10;                        // 10
+    void* unk18;                        // 18
+};
+static_assert(sizeof(Struct_140a7fd90_a2) == 0x20, "Struct_140a7fd90_a2 layout");
+}
+
+extern "C" long long* std_string_assign_0d1b0(void* self, const void* src, size_t n);  // 14010d1b0: string assign(ptr, n)
+extern "C" void operator_delete_sized(void* p, size_t size);  // 1415a743c: free
+extern "C" void std_deque_Json_Reader_ErrorInfo_push_back(char* self, void* rec);  // 140a898f0
+
+namespace {
+struct Str {
+    union {
+        char buf[16];
+        char* p;
+    };
+    size_t size;
+    size_t cap;
+};
+struct Rec {
+    unsigned long long lo, hi, b;
+    Str s;
+    long long c;
+};
+}
+
+extern "C" char sub_140a7fd90(Struct_140a7fd90_a1* a1, Struct_140a7fd90_a2* a2, unsigned long long* a3, long long a4) {
+    Rec r;
+    r.s.size = 0;
+    r.s.cap = 0xF;
+    r.s.buf[0] = 0;
+    r.lo = a3[0];
+    r.hi = a3[1];
+    r.b = a3[2];
+    if ((void*)&r.s != (void*)a2) {
+        void* src = a2;
+        if ((size_t)a2->unk18 >= 0x10)
+            src = a2->unk00;
+        std_string_assign_0d1b0(&r.s, src, (size_t)a2->unk10);
+    }
+    r.c = a4;
+    std_deque_Json_Reader_ErrorInfo_push_back((char*)&a1->unk28, &r);
+    if (r.s.cap >= 0x10) {
+        size_t n = r.s.cap + 1;
+        void* p = r.s.p;
+        if (n >= 0x1000) {
+            n += 0x27;
+            void* base = *(void**)((char*)p - 8);
+            if ((size_t)((char*)p - (char*)base - 8) > 0x1F)
+                _invalid_parameter_noinfo_noreturn();
+            p = base;
+        }
+        operator_delete_sized(p, n);
+    }
+    return 0;
+}

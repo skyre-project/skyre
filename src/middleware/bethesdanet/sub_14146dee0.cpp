@@ -1,0 +1,28 @@
+// name: bnet::Operation::~Operation_WithOwned_14146dee0  // src: GUESS (confidence: medium) (Releases sub-object at +0x20, sets vtables at +0x18/+0x10, atomically decrements global refcount; returns old value)
+// Releases sub-object at +0x20, sets vtables at +0x18/+0x10, atomically decrements global refcount; returns old value.
+#include <intrin.h>
+
+namespace {
+// Struct_14146dee0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14146dee0_a1 {
+    unsigned char _pad_0[0x10];
+    void* unk10;                        // 10
+    void* unk18;                        // 18
+    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_14146dee0_a1) == 0x28, "Struct_14146dee0_a1 layout");
+}
+
+extern "C" void bnet_OwnedPointer_dtor_81d80(void* p);  // 141481d80
+extern "C" char DAT_141b1c918[];
+extern "C" char DAT_141b1c828[];
+extern "C" volatile long long DAT_143356640;
+
+extern "C" long long sub_14146dee0(Struct_14146dee0_a1* a1) {
+    long long result;
+    bnet_OwnedPointer_dtor_81d80(&a1->unk20);
+    a1->unk18 = DAT_141b1c918;
+    result = _InterlockedExchangeAdd64(&DAT_143356640, -1);
+    a1->unk10 = DAT_141b1c828;
+    return result;
+}

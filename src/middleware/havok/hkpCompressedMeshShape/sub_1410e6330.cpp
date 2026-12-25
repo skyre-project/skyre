@@ -1,0 +1,100 @@
+// name: hkpCompressedMeshShape::getConvexPieceVertices  // src: GUESS (confidence: low) (takes the vertices of a convex piece, transformed by its own transform, and passes them on)
+// sub_1410e6330: extract transformed subpart vertices and forward to sub_140aa7bb0
+#include "types/hkMemoryAllocator.h"
+#include <intrin.h>
+#include <stdint.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_1410e6330_x78_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_1410e6330_x78_el {
+    unsigned char unk00[0x30];  // 00
+};
+}
+
+namespace {
+// Struct_1410e6330_xA8_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_1410e6330_xA8_el {
+    unsigned char unk00[0x60];  // 00
+};
+}
+
+namespace {
+// Struct_1410e6330_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1410e6330_a1 {
+    unsigned char _pad_0[0x78];
+    unsigned char unk78[0x30];          // 78  src: SHAPE (embedded object: address only)
+    unsigned char unkA8[0x20];          // A8  src: SHAPE (embedded object: address only)
+    float unkC8;                        // C8
+    unsigned char _pad_CC[0x54];
+    unsigned char unk120[0x8];  // 120  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1410e6330_a1) == 0x128, "Struct_1410e6330_a1 layout");
+}
+
+namespace {
+// Struct_1410e6330_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1410e6330_a2 {
+    unsigned char _pad_0[0x54];
+    unsigned short unk54;               // 54
+    unsigned short unk56;               // 56
+};
+static_assert(sizeof(Struct_1410e6330_a2) == 0x58, "Struct_1410e6330_a2 layout");
+}
+
+extern "C" void UnpackQuantizedVertices(void* a1, float a2, void* a3, void* a4);  // 1410e6910
+extern "C" void ComputeAABBFromPoints(void* a1, int a2, __m128* a3);  // 140aa7bb0
+extern "C" __m128 DAT_141829440;
+extern "C" __m128 DAT_1419ba510;
+extern "C" void* DAT_1420bce08;
+
+namespace {
+struct TempArray {
+    void* data;
+    int size;
+    int capacityAndFlags;
+};
+
+struct Transform3x4 {
+    __m128 row0;
+    __m128 row1;
+    __m128 row2;
+};
+}
+
+extern "C" void sub_1410e6330(Struct_1410e6330_a1* a1, Struct_1410e6330_a2* a2, __m128* a3) {
+    uint16_t tIdx = a2->unk56;
+    Transform3x4 xf;
+    xf.row0 = _mm_setzero_ps();
+    xf.row2 = kVec4_1;
+    xf.row1 = kVec4_0_0_0_1_copy2;
+
+    if (tIdx != 0xFFFF) {
+        const __m128* src = (const __m128*)&((Struct_1410e6330_x78_el*)(*(uintptr_t*)&a1->unk78[0]))[(uint64_t)tIdx];
+        xf.row0 = src[0];
+        __m128 r1 = src[1];
+        __m128 r2 = *(__m128*)&a1->unk120[0];
+        xf.row1 = r1;
+        xf.row2 = r2;
+    }
+
+    uint16_t pIdx = a2->unk54;
+    TempArray arr;
+    arr.data = nullptr;
+    arr.size = 0;
+    arr.capacityAndFlags = 0x80000000u;
+
+    void* part = (pIdx == 0xFFFF)
+                     ? (void*)a2
+                     : (void*)&((Struct_1410e6330_xA8_el*)(*(uintptr_t*)&a1->unkA8[0]))[(uint64_t)pIdx];
+
+    UnpackQuantizedVertices(part, a1->unkC8, &xf, &arr);
+    ComputeAABBFromPoints(arr.data, arr.size, a3);
+
+    int cap = arr.capacityAndFlags;
+    arr.size = 0;
+    if (cap >= 0) {
+        void** alloc = &hkContainerHeapAllocator_s_alloc;
+        ((hkMemoryAllocator*)alloc)->bufFree(arr.data, (cap & 0x3FFFFFFF) << 4);
+    }
+}

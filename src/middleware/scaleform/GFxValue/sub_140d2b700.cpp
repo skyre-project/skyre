@@ -1,0 +1,18 @@
+// name: GASEnvironment::IsAdvanceDirty  // src: GUESS (confidence: low) (bit 2 of the movie root's flags for the target; ExecuteEvent calls it)
+// Returns bit 2 of the dword at +0x25E0 of the object returned by vfunc+0xA8 on this->[0xE8].
+#include "types/Struct_140d2b700.h"
+
+namespace {
+// Struct_140d2b700_r: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140d2b700_r {
+    unsigned char _pad_0[0x25E0];
+    unsigned int unk25E0;  // 25E0
+    unsigned char _pad_25E4[0x4];
+};
+static_assert(sizeof(Struct_140d2b700_r) == 0x25E8, "Struct_140d2b700_r layout");
+}
+extern "C" bool sub_140d2b700(Struct_140d2b700* a1) {
+    char* p = (char*)a1->unkE8;
+    Struct_140d2b700_r* r = (Struct_140d2b700_r*)(*(char* (**)(void*))(*(char**)p + 0xa8))(p);
+    return ((r->unk25E0 >> 2) & 1) != 0;
+}

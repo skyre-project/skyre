@@ -1,0 +1,21 @@
+// name: hkOrientHingedBodyAction::hkOrientHingedBodyAction  // src: EXE (constructor, RTTI: sets the vtable of hkOrientHingedBodyAction)
+// sub_1410ee090: hkOrientHingedBodyAction ctor (base ctor call, vtable store, field init, returns this)
+#include "types/hkOrientHingedBodyAction.h"
+#include <intrin.h>
+
+extern "C" void hkpUnaryAction_ctor(void* a1, void* a2, void* a3);  // 140b500c0
+extern "C" char DAT_141a97598[];
+
+struct Opaque_1410ee090_a7;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
+struct Opaque_1410ee090_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
+extern "C" void* sub_1410ee090(hkOrientHingedBodyAction* self, Opaque_1410ee090_a2* a2, const float* hingeAxis /* src: GUESS (medium) */, const float* hingePoint /* src: GUESS (medium) */, int a5, int a6, Opaque_1410ee090_a7* a7) {
+    hkpUnaryAction_ctor(self, a2, a7);
+    self->unk70 = a5;
+    (*(void**)self) = DAT_141a97598;
+    self->unk74 = a6;
+    self->unk7C = 0;
+    _mm_storeu_ps(&self->unk40, _mm_loadu_ps(hingeAxis));
+    _mm_storeu_ps(&self->unk50, _mm_loadu_ps(hingePoint));
+    _mm_storeu_ps(&self->unk60, _mm_setzero_ps());
+    return self;
+}

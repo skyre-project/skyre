@@ -1,0 +1,63 @@
+// name: Actor_GetStaticPairTable  // src: GUESS (confidence: low) (thread-safe static guard constructs a three-Pair object once, then returns its address)
+// sub_1406c0cc0 -- function-local static getter for the 3-pair object at 143243150 (pairs built by
+// sub_140ce0cb0 / sub_140ce0970), under the MSVC thread-safe-static guard 1432431a8.
+#include <new>
+#include "global_names.h"  // global names
+extern "C" {
+extern __declspec(thread) int _Init_thread_epoch;
+void __cdecl _Init_thread_header(int*);
+void __cdecl _Init_thread_footer(int*);
+void __cdecl _Init_thread_abort(int*);
+int atexit(void(__cdecl*)(void));
+void BSTArrayHeapAllocator_ctor(void*);
+void BSTArrayBase_ctor(void*);
+void dtor_140ce0cb0(void*);
+void dtor_140ce0970(void*);
+void dtor_141798a20(void);
+extern char DAT_143243150[];
+extern int DAT_1432431a8;
+}
+namespace {
+struct A {
+    A() { BSTArrayHeapAllocator_ctor(this); }
+    ~A() { dtor_140ce0cb0(this); }
+    char b[16];
+};
+struct B {
+    B() { BSTArrayBase_ctor(this); }
+    ~B() { dtor_140ce0970(this); }
+    char b[8];
+};
+struct Pair {
+    A a;
+    B b;
+};
+struct T {
+    Pair p0;
+    Pair p1;
+    Pair p2;
+    void* x;
+    char y;
+    T() {
+        x = 0;
+        y = 0;
+    }
+};
+}
+extern "C" void* sub_1406c0cc0(void) {
+    if (Actor_GetStaticPairTable_guard > _Init_thread_epoch) {
+        _Init_thread_header(&Actor_GetStaticPairTable_guard);
+        if (Actor_GetStaticPairTable_guard == -1) {
+            try {
+                new (Actor_GetStaticPairTable_static_data) T;
+                atexit(dtor_141798a20);
+            } catch (...) {
+                _Init_thread_abort(&Actor_GetStaticPairTable_guard);
+                throw;
+            }
+            _Init_thread_footer(&Actor_GetStaticPairTable_guard);
+            return Actor_GetStaticPairTable_static_data;
+        }
+    }
+    return Actor_GetStaticPairTable_static_data;
+}

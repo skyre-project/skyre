@@ -1,0 +1,44 @@
+// name: hkPredGskAgent3::initAgentFunc  // src: GUESS (confidence: medium) (stores hkPredGskAgent3's create, process, sepNormal, cleanup and the other functions)
+// sub_140c2fb50: populates function-pointer fields on the object at rcx and sets byte +0x70 = 1.
+#include <stdint.h>
+#include <intrin.h>
+
+namespace {
+// Struct_140c2fb50_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140c2fb50_a1 {
+    void* unk00;                        // 00
+    void* unk08;                        // 08
+    void* unk10;                        // 10
+    void* unk18;                        // 18
+    void* unk20;                        // 20
+    void* unk28;                        // 28
+    unsigned char _pad_30[0x20];
+    void* unk50;                        // 50
+    void* unk58;                        // 58
+    unsigned char _pad_60[0x10];
+    unsigned char unk70;  // 70
+    unsigned char _pad_71[0x7];
+};
+static_assert(sizeof(Struct_140c2fb50_a1) == 0x78, "Struct_140c2fb50_a1 layout");
+}
+
+extern "C" long long hkPredGskAgent3_create(long long** a1, char* a2, char* a3);  // 140c2f390
+extern "C" uint8_t* hkPredGskAgent3_process(float* a1, uint8_t* a2, uint8_t* a3, float* a4, uint64_t* a5);  // 140c2f410
+extern "C" float** hkPredGskAgent3_sepNormal(float*** a1, int64_t a2, unsigned char* a3, __m128* a4);  // 140c2f850
+extern "C" unsigned char* hkPredGskAgent3_cleanup(char* a1, unsigned char* a2, void* a3, void* a4);  // 140c2f990
+extern "C" void hkpGskManifold_findPointByKey();  // 140c2fa00
+extern "C" void sub_140c2fa40();
+extern "C" void sub_140c2fa90();
+extern "C" void hkPredGskAgent3_cleanup_Jump();  // 140c2fac0
+
+extern "C" void sub_140c2fb50(Struct_140c2fb50_a1* a1) {
+    a1->unk00 = (void*)&hkPredGskAgent3_create;
+    a1->unk58 = (void*)&hkPredGskAgent3_process;
+    a1->unk50 = (void*)&hkPredGskAgent3_sepNormal;
+    a1->unk10 = (void*)&hkPredGskAgent3_cleanup;
+    a1->unk18 = (void*)&hkpGskManifold_findPointByKey;
+    a1->unk20 = (void*)&sub_140c2fa40;
+    a1->unk28 = (void*)&sub_140c2fa90;
+    a1->unk08 = (void*)&hkPredGskAgent3_cleanup_Jump;
+    a1->unk70 = 1;
+}

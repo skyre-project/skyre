@@ -1,0 +1,44 @@
+// name: bnet::Connection::StartSend  // src: GUESS (confidence: medium) (allocates and initializes a 0x3C0 task object and submits it to the handler at +0x18)
+#include <intrin.h>
+// sub_141421990: allocates and initializes a 0x3C0 task object and submits it to the handler at +0x18.
+#include <stdint.h>
+#include <xmmintrin.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_141421990_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141421990_a1 {
+    unsigned char _pad_0[0x18];
+    unsigned char unk18[0x188];         // 18  src: SHAPE (embedded object: address only)
+    unsigned char unk1A0[0x10];         // 1A0  src: SHAPE (embedded object: address only)
+    unsigned long long unk1B0;          // 1B0
+};
+static_assert(sizeof(Struct_141421990_a1) == 0x1B8, "Struct_141421990_a1 layout");
+}
+
+extern "C" void* (*DAT_143356368)(size_t);
+extern "C" void* sub_14146f3a0(void* mem, void* a2, uint64_t a3, __m128* a4);
+extern "C" void* bnet_DeleteObject_211d0(void* self);  // 1414211d0
+
+namespace {
+struct PairGuard {
+    void* p;
+    void* (*d)(void*);
+    __forceinline ~PairGuard() {
+        if (p) _ReadWriteBarrier();
+    }
+};
+}
+
+extern "C" void sub_141421990(Struct_141421990_a1* a1, const __m128* a2) {
+    void* mem = g_bnet_ModDetails_dtor_pItem(0x3C0);
+    __m128 tmp = _mm_loadu_ps((const float*)a2);
+    void* obj = sub_14146f3a0(mem, &a1->unk1A0, a1->unk1B0, &tmp);
+    PairGuard v6;
+    v6.p = obj;
+    v6.d = bnet_DeleteObject_211d0;
+    tmp = _mm_setzero_ps();
+    _mm_store_ps((float*)&tmp, tmp);
+    void* sub = &a1->unk18;
+    (*(void (**)(void*, PairGuard*))(*(uint64_t*)sub))(sub, &v6);
+}

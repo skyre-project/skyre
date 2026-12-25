@@ -1,0 +1,56 @@
+// name: BNETRequester::StartRequest_1405f4820  // src: GUESS (confidence: medium) (calls a platform function with a callback and notes the request; without a connection queues error 0x30 and returns -1)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_1405f4820: dispatch a functor with a local no-alloc callback record; route result or error to sub_1405f7140/sub_1405f6f50.
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_1405f4820_self: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_1405f4820_self {
+    unsigned char _pad_0[0x11F];
+    signed char unk11F;  // 11F
+};
+}
+
+namespace {
+// Struct_1405f4820_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1405f4820_a1 {
+    unsigned char _pad_0[0x8];
+    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1405f4820_a1) == 0x10, "Struct_1405f4820_a1 layout");
+}
+
+namespace {
+// Struct_1405f4820_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1405f4820_a3 {
+    unsigned char _pad_0[0x8];
+    int unk08;  // 08
+};
+static_assert(sizeof(Struct_1405f4820_a3) == 0xC, "Struct_1405f4820_a3 layout");
+}
+extern "C" void BNETRequester_QueueRequestResponse(long long p1, unsigned p2, unsigned char* p3, unsigned p4);  // 1405f6f50
+extern "C" void sub_1405f7140(char* self, unsigned id, void* a, void* b);
+extern "C" void* BSWin32SystemUtility_func(void);  // 141598ef0
+extern "C" char DAT_1418fffc0[];
+extern "C" void sub_1405fa160(int a1, long long a2, char* a3, char* a4);
+extern "C" long long DAT_1431e0138;
+
+extern "C" unsigned long long sub_1405f4820(Struct_1405f4820_a1* self /* src: GUESS (medium) */, unsigned a2, Struct_1405f4820_a3* a3, void* a4) {
+    if (*(char*)&((Struct_1405f4820_self*)(((void* (*)(long long))BSWin32SystemUtility_func)((long long)self)))->unk11F) {
+        void* callbackStorage[9];
+        long long platformObject = g_pBSPlatform_BSBethesdaPlatform + a3->unk08;
+        callbackStorage[0] = DAT_1418fffc0;
+        callbackStorage[1] = (void*)sub_1405fa160;
+        callbackStorage[7] = callbackStorage;
+        long long v10 = (*(long long (**)(long long, void**))a3)(platformObject, callbackStorage);
+        unsigned long long result = v10;
+        if (v10 == -1)
+            BNETRequester_QueueRequestResponse((long long)self, a2, (unsigned char*)a4, 2);
+        else
+            sub_1405f7140((char*)&self->unk08, a2, a4, (void*)v10);
+        return result;
+    } else {
+        BNETRequester_QueueRequestResponse((long long)self, a2, (unsigned char*)a4, 0x30);
+        return 0xFFFFFFFFFFFFFFFFull;
+    }
+}

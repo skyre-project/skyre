@@ -1,0 +1,190 @@
+// name: bnet::TokenUpgradeTask::OnCompletion  // src: GUESS (confidence: medium) (calls the completion callback m_callback, whose absence it reports, with the user's session)
+// Reconstructed sub_1413ab230 (0x1413ab230)
+#include "types/Struct_1412dd9e0.h"
+#include <windows.h>
+#include <intrin.h>
+#include <stdint.h>
+
+namespace {
+// Struct_1413ab230_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1413ab230_a1 {
+    unsigned char _pad_0[0x158];
+    unsigned char unk158[0x38];         // 158  src: SHAPE (embedded object: address only)
+    char* unk190;                       // 190
+    void* unk198;                       // 198
+    unsigned char _pad_1A0[0x8];
+    unsigned char unk1A8[0x10];         // 1A8  src: SHAPE (embedded object: address only)
+    unsigned char unk1B8;               // 1B8
+    unsigned char _pad_1B9[0x7];
+};
+static_assert(sizeof(Struct_1413ab230_a1) == 0x1C0, "Struct_1413ab230_a1 layout");
+}
+
+namespace {
+// Struct_1413ab230_cb: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1413ab230_cb {
+    unsigned char _pad_0[0x90];
+    unsigned long long unk90;  // 90
+};
+static_assert(sizeof(Struct_1413ab230_cb) == 0x98, "Struct_1413ab230_cb layout");
+}
+
+namespace {
+// Struct_1413ab230_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1413ab230_v10 {
+    unsigned char _pad_0[0x10];
+    unsigned char unk10[0x28];          // 10  src: SHAPE (embedded object: address only)
+    unsigned char unk38[0x8];           // 38  src: SHAPE (embedded object: address only)
+    char* unk40;                        // 40
+    char* unk48;                        // 48
+};
+static_assert(sizeof(Struct_1413ab230_v10) == 0x50, "Struct_1413ab230_v10 layout");
+}
+
+namespace {
+// Struct_1413ab230_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1413ab230_v11 {
+    void* unk00;                        // 00
+    void* unk08;                        // 08
+};
+static_assert(sizeof(Struct_1413ab230_v11) == 0x10, "Struct_1413ab230_v11 layout");
+}
+
+namespace {
+// Struct_1413ab230_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1413ab230_v4 {
+    unsigned char _pad_0[0x80];
+    unsigned char unk80[0x1D98];        // 80  src: SHAPE (embedded object: address only)
+    unsigned char unk1E18;              // 1E18
+};
+static_assert(sizeof(Struct_1413ab230_v4) == 0x1E19, "Struct_1413ab230_v4 layout");
+}
+
+extern "C" bool bnet_TokenUpgradeTask_HasUser(void* a1);  // 1413aa5e0
+extern "C" void* bnet_unknown_GetShared(void* a1, void* a2);  // 141305a60
+extern "C" void sub_141308510(char* a, __int64 aw2);
+extern "C" bool bnet_Logger_IsMuted(unsigned int a1, unsigned int a2);  // 14128c360
+extern "C" bool bnet_Logger_IsStarted();  // 14128c380
+extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
+extern "C" void bnet_Log_BDK_Network_f8170(void* ctx, const char* fmt, ...);  // 1412f8170
+extern "C" bool bnet_Logger_GoesToReport(unsigned int a1, unsigned int a2);  // 14128c1a0
+extern "C" void bnet_ReportLog_bdk_network_f81e0(void* ctx, const char* fmt, ...);  // 1412f81e0
+extern "C" long long* bnet_OwnedPointer_assign_a8960(long long* a1, long long* a2);  // 1413a8960
+extern "C" void* bnet_DeleteObject_09e30(void* p);  // 141309e30
+extern "C" void bnet_CriticalSection_Lock();  // 1412ed490
+extern "C" void bnet_CriticalSection_Unlock();  // 1412ed4a0
+extern "C" unsigned long long std_vector_Emplace_reallocate_dbc10(__int64* a1, char* a2, unsigned long long* a3);  // 1412dbc10
+
+extern "C" unsigned int dword_1420D5020;
+
+namespace {
+
+struct RefBlock {
+    void** vtbl;
+    volatile long use_count;
+    volatile long weak_count;
+};
+
+struct SharedTemp {
+    char* ptr;
+    RefBlock* ref;
+
+    __forceinline ~SharedTemp() {
+        RefBlock* r = ref;
+        if (r) {
+            if (_InterlockedExchangeAdd(&r->use_count, -1) == 1) {
+                ((void (*)(RefBlock*))(*r->vtbl))(r);
+                if (_InterlockedExchangeAdd(&r->weak_count, -1) == 1) {
+                    (*(void (**)(RefBlock*))((char*)r->vtbl + 8))(r);
+                }
+            }
+        }
+    }
+};
+
+struct CallbackPair {
+    void* obj;
+    void* (*deleter)(void*);
+
+    __forceinline ~CallbackPair() {
+        if (deleter) {
+            deleter(obj);
+        }
+    }
+};
+
+__forceinline void LockCS(void* cs) {
+    ((void (*)(void*))bnet_CriticalSection_Lock)(cs);
+}
+
+__forceinline void UnlockCS(void* cs) {
+    ((void (*)(void*))bnet_CriticalSection_Unlock)(cs);
+}
+
+}  // namespace
+
+extern "C" void sub_1413ab230(Struct_1413ab230_a1* a1) {
+    bnet_TokenUpgradeTask_HasUser(a1);
+    {
+        SharedTemp tmp;
+        bnet_unknown_GetShared(&a1->unk158, &tmp);
+        sub_141308510(tmp.ptr, 0);
+    }
+
+    Struct_1413ab230_cb* cb = (Struct_1413ab230_cb*)a1->unk198;
+    if (!cb) {
+        if (!bnet_Logger_IsMuted(dword_1420D5020, 4)) {
+            if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)dword_1420D5020) <= 4) {
+                bnet_Log_BDK_Network_f8170(
+                    (void*)4,
+                    "Call to OnCompletion with m_callback null, likely caused by concurrent callback from multiple threads\n");
+            }
+            if (bnet_Logger_GoesToReport(4, dword_1420D5020)) {
+                bnet_ReportLog_bdk_network_f81e0(
+                    (void*)4,
+                    "Call to OnCompletion with m_callback null, likely caused by concurrent callback from multiple threads\n");
+            }
+        }
+        return;
+    }
+
+    if (a1->unk1B8) {
+        cb->unk90 = 0x200000000000BULL;
+    } else if (!(*(uint64_t (**)(void*))(*(void***)cb + 2))(cb)) {
+        Struct_1413ab230_v4* v4 = (Struct_1413ab230_v4*)a1->unk198;
+        bnet_OwnedPointer_assign_a8960((long long*)&v4->unk80, (long long*)&a1->unk1A8);
+        v4->unk1E18 = 1;
+    }
+
+    void* v5 = a1->unk198;
+    a1->unk198 = nullptr;
+
+    CallbackPair pair;
+    pair.obj = v5;
+    pair.deleter = bnet_DeleteObject_09e30;
+
+    Struct_1412dd9e0* v7 = (Struct_1412dd9e0*)a1->unk190;
+    if (v7) {
+        void* cs1 = &v7->unk10;
+        LockCS(cs1);
+        void* cs2 = &v7->unk50;
+        LockCS(cs2);
+        Struct_1413ab230_v10* v10 = (Struct_1413ab230_v10*)((char*)v7 + ((int64_t)v7->unk08 << 6));
+        LockCS(&v10->unk10);
+        Struct_1413ab230_v11* v11 = (Struct_1413ab230_v11*)v10->unk40;
+        if (v10->unk48 == (char*)v11) {
+            std_vector_Emplace_reallocate_dbc10((__int64*)&v10->unk38, (char*)v11, (unsigned long long*)&pair);
+        } else {
+            v11->unk00 = v5;
+            v11->unk08 = (void*)bnet_DeleteObject_09e30;
+            pair.obj = nullptr;
+            pair.deleter = nullptr;
+            v10->unk40 += 0x10;
+        }
+        UnlockCS(&v10->unk10);
+        UnlockCS(cs2);
+        UnlockCS(cs1);
+    } else {
+        (*(void (**)(void*))(*(void***)v5 + 1))(v5);
+    }
+}

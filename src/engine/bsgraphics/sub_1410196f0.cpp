@@ -1,0 +1,129 @@
+// name: BSGraphics_GenerateTangentSpace  // src: GUESS (confidence: medium) (accumulates UV-derived tangents per triangle, then Gram-Schmidt against normals and cross-products b)
+// sub_1410196f0: per-vertex tangent / binormal generation from triangle positions + UVs.
+#include "types/MemoryManager.h"
+#include "types/ScrapHeap.h"
+#include <math.h>
+// triangleCount triangles (u16 index triples at indices), vertexCount vertices; P positions (float3), UV uvs (float2),
+// N normals (float3); out B = binormals, T = tangents (float3 each).
+#include <string.h>
+#include "global_names.h"  // global names
+#include "types/NiPoint3.h"
+#include "array_element.h"
+
+namespace {
+// Struct_1410196f0_t: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1410196f0_t {
+    unsigned char _pad_0[0x4];
+    int unk04;                          // 04
+    int unk08;                          // 08
+};
+static_assert(sizeof(Struct_1410196f0_t) == 0xC, "Struct_1410196f0_t layout");
+}
+
+extern "C" MemoryManager DAT_14369a810;
+extern "C" volatile int DAT_14369ac98;
+extern "C" float DAT_141b5bdb0;
+extern "C" float DAT_141b5be28;
+extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
+
+namespace {
+inline void normalize(float* v /* src: GUESS (high) */) {
+    float x = v[0], y = v[1], z = v[2];  // src: GUESS (medium) (vector components)
+    float len = sqrtf((x * x + y * y) + z * z);  // src: GUESS (medium) (vector length)
+    float ox, oy, oz;  // src: GUESS (medium) (normalized components)
+    if (len <= kFloat_1em6_copy2) {
+        ox = oy = oz = 0.0f;
+    } else {
+        float inv = kFloat_1_copy10 / len;  // src: GUESS (medium) (reciprocal length)
+        oz = z * inv;
+        oy = y * inv;
+        ox = x * inv;
+    }
+    v[0] = ox;
+    v[1] = oy;
+    v[2] = oz;
+}
+}
+
+extern "C" void sub_1410196f0(unsigned triangleCount /* src: GUESS (high) */,
+                              const unsigned short* indices /* src: GUESS (high) */,
+                              unsigned vertexCount /* src: GUESS (high) */,
+                              const float* P /* src: GUESS (high) */,
+                              const float* UV /* src: GUESS (high) */,
+                              const float* N /* src: GUESS (high) */,
+                              float* B /* src: GUESS (high) */,
+                              float* T /* src: GUESS (high) */) {
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
+    ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);  // src: GUESS (medium) (scratch heap for accumulators)
+    float* acc = (float*)heap->Allocate((unsigned)(vertexCount * 12u), 8);  // src: GUESS (medium) (per-vertex tangent accumulator)
+    memset(acc, 0, (unsigned)(vertexCount * 12u));
+
+    for (unsigned i = 0; i < triangleCount; ++i) {
+        unsigned short i0 = indices[3 * i], i1 = indices[3 * i + 1];  // src: GUESS (medium) (triangle vertex indices)
+        if (i0 == i1) continue;  // skip degenerate triangle
+        unsigned short i2 = indices[3 * i + 2];  // src: GUESS (medium) (triangle vertex index)
+        if (i1 == i2 || i0 == i2) continue;  // skip degenerate triangle
+        float u1 = UV[2 * i1];  // src: GUESS (low) (UV delta)
+        float v1 = UV[2 * i1 + 1] - UV[2 * i0 + 1];  // src: GUESS (low) (UV delta)
+        float v2 = UV[2 * i2 + 1] - UV[2 * i0 + 1];  // src: GUESS (low) (UV delta)
+        float r = kFloat_1_copy10 / ((u1 - UV[2 * i0]) * v2 - (UV[2 * i2] - UV[2 * i0]) * v1);  // src: GUESS (medium) (inverse UV determinant)
+        const float* p0 = P + 3 * i0;  // src: GUESS (medium) (triangle corner position)
+        const float* p1 = P + 3 * i1;  // src: GUESS (medium) (triangle corner position)
+        const float* p2 = P + 3 * i2;  // src: GUESS (medium) (triangle corner position)
+        float tx = (((p1[0] - p0[0]) * v2) - ((p2[0] - p0[0]) * v1)) * r;  // src: GUESS (medium) (triangle tangent x)
+        float ty = (((p1[1] - p0[1]) * v2) - ((p2[1] - p0[1]) * v1)) * r;  // src: GUESS (medium) (triangle tangent y)
+        float tz = ((p1[2] - p0[2]) * v2) - ((p2[2] - p0[2]) * v1);  // src: GUESS (medium) (triangle tangent z)
+        tz = tz * r;
+        float* a0 = acc + 3 * i0;  // src: GUESS (medium) (accumulator for corner 0)
+        float* a1p = acc + 3 * i1;  // src: GUESS (medium) (accumulator for corner 1)
+        float* a2p = acc + 3 * i2;  // src: GUESS (medium) (accumulator for corner 2)
+        a0[0] = tx + a0[0];
+        a0[1] = ty + a0[1];
+        a0[2] = tz + a0[2];
+        a1p[0] = tx + a1p[0];
+        a1p[1] = ty + a1p[1];
+        a1p[2] = tz + a1p[2];
+        a2p[0] = tx + a2p[0];
+        a2p[1] = ty + a2p[1];
+        a2p[2] = tz + a2p[2];
+    }
+
+    if (vertexCount) {
+        unsigned short k = 0;  // src: GUESS (medium) (vertex loop index)
+        do {
+            const Struct_1410196f0_t* n = ARRAY_ELEMENT(Struct_1410196f0_t, N, k);  // src: GUESS (medium) (vertex normal)
+            const float* c = acc + 3 * k;  // src: GUESS (medium) (accumulated tangent)
+            Struct_1410196f0_t* t = (Struct_1410196f0_t*)ARRAY_ELEMENT(NiPoint3, T, k);  // src: GUESS (medium) (output tangent)
+            float* b = B + 3 * k;  // src: GUESS (medium) (output binormal)
+            float nx = ((const float*)n)[0];  // src: GUESS (medium) (normal x)
+            ((float*)t)[0] = nx;
+            t->unk04 = n->unk04;
+            t->unk08 = n->unk08;
+            float d = -(((c[1] * *(const float*)&n->unk04) + (((const float*)n)[0] * c[0])) + (c[2] * *(const float*)&n->unk08));  // src: GUESS (low) (projection of tangent onto normal)
+            float tx = nx * d;  // src: GUESS (medium) (Gram-Schmidt tangent x)
+            float tz = d * *(float*)&t->unk08;  // src: GUESS (medium) (Gram-Schmidt tangent z)
+            float ty = d * *(float*)&t->unk04;  // src: GUESS (medium) (Gram-Schmidt tangent y)
+            *(float*)&t->unk08 = tz;
+            ((float*)t)[0] = tx;
+            *(float*)&t->unk04 = ty;
+            tx = tx + c[0];
+            ((float*)t)[0] = tx;
+            ty = c[1] + *(float*)&t->unk04;
+            *(float*)&t->unk04 = ty;
+            tz = c[2] + *(float*)&t->unk08;
+            *(float*)&t->unk08 = tz;
+            float ny = *(const float*)&n->unk04, nz = *(const float*)&n->unk08;  // src: GUESS (medium) (normal y and z)
+            float m = ty * nz;  // src: GUESS (low) (cross product term)
+            float e1 = (nz * tx) - (tz * ((const float*)n)[0]);  // src: GUESS (low) (cross product component)
+            float e2 = (ty * ((const float*)n)[0]) - (ny * tx);  // src: GUESS (low) (cross product component)
+            b[0] = (tz * ny) - m;
+            b[1] = e1;
+            b[2] = e2;
+            normalize((float*)t);
+            normalize(b);
+            ++k;
+        } while (k < vertexCount);
+    }
+    heap->Deallocate((unsigned long long)acc);
+}

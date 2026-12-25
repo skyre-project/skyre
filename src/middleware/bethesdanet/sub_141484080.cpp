@@ -1,0 +1,74 @@
+// name: bnet::SecureSocket::Task::OnDone_StoreResult  // src: GUESS (confidence: low) (vtable-guarded SRW-locked detach of this+0x28 record, flag set, then conditional store to +0x60)
+// sub_141484080: vtable-guarded SRW-locked detach of this+0x28 record, flag set, then conditional store to +0x60.
+#include <windows.h>
+#include <intrin.h>
+
+namespace {
+// Struct_141484080_p5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141484080_p5 {
+    unsigned char _pad_0[0x88];
+    char* unk88;  // 88
+};
+static_assert(sizeof(Struct_141484080_p5) == 0x90, "Struct_141484080_p5 layout");
+}
+
+namespace {
+// Struct_141484080_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141484080_self {
+    unsigned char _pad_0[0x8];
+    char* unk08;  // 08
+    unsigned char _pad_10[0x8];
+    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
+    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+    char* unk28;                        // 28
+    char* unk30;                        // 30
+    unsigned char unk38[0x28];          // 38  src: SHAPE (embedded object: address only)
+    long long unk60;                    // 60
+};
+static_assert(sizeof(Struct_141484080_self) == 0x68, "Struct_141484080_self layout");
+}
+
+extern "C" void bnet_JobQueueSet_Push_dd9e0(char** self, long long* rec);  // 1412dd9e0
+extern "C" void bnet_SharedMutex_lock();  // 1413821f0
+extern "C" void bnet_SharedMutex_unlock();  // 141382250
+
+namespace {
+struct LockGuard {
+    char* lk;
+    ~LockGuard() {
+        if (lk)
+            ((void (*)(void*))bnet_SharedMutex_unlock)(lk);
+    }
+};
+}
+
+extern "C" long long sub_141484080(Struct_141484080_self* self) {
+    if ((*(unsigned char (**)(char*))(*(char**)self + 0x38))((char*)self) && !*(char*)&self->unk18) {
+        char* lk = (char*)&self->unk38;
+        if (lk)
+            ((void (*)(void*))bnet_SharedMutex_lock)(lk);
+        {
+            LockGuard g{lk};
+            Struct_141484080_p5* p5 = (Struct_141484080_p5*)self->unk28;
+            if (p5) {
+                char* p1 = self->unk08;
+                if (p1 && !(*(long long (**)(char*))(*(char**)p5 + 0x10))((char*)p5))
+                    p5->unk88 = p1;
+                long long v3 = (long long)p5;
+                void (*v4)(long long) = (void (*)(long long))self->unk30;
+                self->unk28 = 0;
+                self->unk30 = 0;
+                bnet_JobQueueSet_Push_dd9e0((char**)&self->unk20, &v3);
+                if (v4)
+                    v4(v3);
+            }
+            _InterlockedExchange8((char*)&self->unk18, 1);
+        }
+    }
+    long long r = (*(long long (**)(char*))(*(char**)self + 0x30))((char*)self);
+    if ((unsigned char)r) {
+        r = (long long)self->unk08;
+        self->unk60 = r;
+    }
+    return r;
+}

@@ -1,0 +1,98 @@
+// name: BSPlatform::BNet::ContentQuery::ContentQuery  // src: GUESS (confidence: medium) (constructs a user content query state object with callback, arrays, and description string)
+// sub_1412c0fe0: constructs a user content query state object with callback, arrays, and description string
+#include <stdint.h>
+
+namespace {
+// Struct_1412c0fe0_arr1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1412c0fe0_arr1 {
+    unsigned char _pad_0[0x10];
+    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1412c0fe0_arr1) == 0x18, "Struct_1412c0fe0_arr1 layout");
+}
+
+namespace {
+// Struct_1412c0fe0_arr2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1412c0fe0_arr2 {
+    unsigned char _pad_0[0x10];
+    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1412c0fe0_arr2) == 0x18, "Struct_1412c0fe0_arr2 layout");
+}
+
+namespace {
+// Struct_1412c0fe0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1412c0fe0_a1 {
+    unsigned char _pad_0[0x38];
+    void* unk38;                        // 38
+    int unk40;                          // 40
+    unsigned char _pad_44[0x4];
+    unsigned long long unk48;           // 48
+    int unk50;                          // 50
+    unsigned char _pad_54[0x4];
+    unsigned long long unk58;           // 58
+    unsigned char unk60[0x18];          // 60  src: SHAPE (embedded object: address only)
+    unsigned char unk78[0x18];          // 78  src: SHAPE (embedded object: address only)
+    unsigned char unk90[0x8];           // 90  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1412c0fe0_a1) == 0x98, "Struct_1412c0fe0_a1 layout");
+}
+
+namespace {
+// Struct_1412c0fe0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1412c0fe0_a2 {
+    unsigned char _pad_0[0x38];
+    void* unk38;  // 38
+};
+static_assert(sizeof(Struct_1412c0fe0_a2) == 0x40, "Struct_1412c0fe0_a2 layout");
+}
+
+namespace {
+struct BSStr {
+    char* data;
+    uint16_t len;
+    uint16_t cap;
+    uint32_t pad;
+};
+
+extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
+extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
+extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
+
+}  // namespace
+extern "C" char* sub_1412c0fe0(Struct_1412c0fe0_a1* a1, Struct_1412c0fe0_a2* a2, int a3, uint64_t a4, const char* a5) {
+    a1->unk38 = nullptr;
+    void* impl = a2->unk38;
+    if (impl) {
+        a1->unk38 = (*(void* (**)(void*, char*))(*(char**)impl))(impl, (char*)a1);
+    }
+
+    a1->unk40 = a3;
+    a1->unk48 = a4;
+    a1->unk50 = 0;
+    a1->unk58 = 0xFFFFFFFFFFFFFFFFull;
+
+    Struct_1412c0fe0_arr1* arr1 = (Struct_1412c0fe0_arr1*)&a1->unk60;
+    BSTArrayHeapAllocator_ctor((char*)arr1);
+    BSTArrayBase_ctor((char*)&arr1->unk10);
+
+    Struct_1412c0fe0_arr2* arr2 = (Struct_1412c0fe0_arr2*)&a1->unk78;
+    BSTArrayHeapAllocator_ctor((char*)arr2);
+    BSTArrayBase_ctor((char*)&arr2->unk10);
+
+    BSStr* desc = (BSStr*)&a1->unk90;
+    desc->data = nullptr;
+    *(uint32_t*)&desc->len = 0;
+    BSString_Set_0d710(desc, "No Description", 0);
+    if (a5) {
+        BSString_Set_0d710(desc, a5, 0);
+    }
+
+    void* origImpl = a2->unk38;
+    if (origImpl) {
+        (*(void (**)(void*, bool))(*(char**)origImpl + 0x20))(origImpl, origImpl != (void*)a2);
+        a2->unk38 = nullptr;
+    }
+
+    return (char*)a1;
+}

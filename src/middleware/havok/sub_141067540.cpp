@@ -1,0 +1,302 @@
+// name: bhkCharacterController::SetShapes  // src: GUESS (confidence: medium) (takes over the two collision shapes, rebuilds the phantom for the current one and works out both boxes)
+// sub_141067540: refreshes the 2-slot collision shape cache of a1 from a2, rebuilds the box phantom for
+// the current shape and recomputes the two world-space bounding boxes (centre / half extents) in Havok scale.
+#include "types/hkMemoryAllocator.h"
+#include "types/hkMemoryRouter.h"
+#include "types/bhkCharacterControllerCinfo.h"
+#include "types/bhkWorldObject.h"
+#include "types/bhkRefObject.h"
+#include "types/BSBound.h"
+#include "types/hkpBoxShape.h"
+#include "types/NiRefObject.h"
+#include "types/bhkCollisionBox.h"
+#include "types/bhkCharacterController.h"
+#include "types/BSFadeNode.h"
+#include "types/MemoryManager.h"
+#include <windows.h>
+#include <intrin.h>
+#include <stdint.h>
+#include "global_names.h"  // global names
+#include "array_element.h"
+
+namespace {
+// Struct_storeK_a0: the fields this code uses; src: SHAPE (2 accesses, class not known)
+struct Struct_storeK_a0 {
+    unsigned char _pad_0[0x4];
+    float unk04;                        // 04
+    float unk08;                        // 08
+};
+}
+
+namespace {
+// Struct_141067540_desc: the fields this code uses; src: SHAPE (18 accesses, class not known)
+struct Struct_141067540_desc {
+    unsigned char _pad_0[0x8];
+    long long unk08;                    // 08
+    signed char unk10;                  // 10
+    unsigned char _pad_11[0x7];
+    long long unk18;                    // 18
+    int unk20;                          // 20
+    unsigned int unk24;                 // 24
+    unsigned char _pad_28[0x8];
+    float unk30;                        // 30
+    unsigned int unk34;                 // 34
+    unsigned char _pad_38[0x4];
+    unsigned int unk3C;  // 3C
+    unsigned char _pad_40[0x4];
+    float unk44;                        // 44
+    long long unk48;                    // 48
+    long long unk50;                    // 50
+    long long unk58;                    // 58
+    unsigned char unk60[0x8];           // 60
+};
+}
+
+namespace {
+// Struct_141067540_a2: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_141067540_a2 {
+    unsigned char _pad_0[0xA1];
+    char unkA1;  // A1
+};
+static_assert(sizeof(Struct_141067540_a2) == 0xA2, "Struct_141067540_a2 layout");
+}
+
+namespace {
+// Struct_141067540_referencedObject: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_141067540_referencedObject {
+    unsigned char _pad_0[0x38];
+    int unk38;  // 38
+};
+static_assert(sizeof(Struct_141067540_referencedObject) == 0x3C, "Struct_141067540_referencedObject layout");
+}
+
+namespace {
+struct Struct_141067540_e2;
+}
+namespace {
+// Struct_141067540_e: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141067540_e {
+    unsigned char _pad_0[0x10];
+    Struct_141067540_e2* unk10;  // 10
+};
+static_assert(sizeof(Struct_141067540_e) == 0x18, "Struct_141067540_e layout");
+}
+
+namespace {
+// Struct_141067540_l: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141067540_l {
+    unsigned char _pad_0[0x30];
+    char* unk30;  // 30
+};
+static_assert(sizeof(Struct_141067540_l) == 0x38, "Struct_141067540_l layout");
+}
+
+namespace {
+// Struct_141067540_rb: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141067540_rb {
+    unsigned char _pad_0[0x18];
+    int unk18;  // 18
+};
+static_assert(sizeof(Struct_141067540_rb) == 0x1C, "Struct_141067540_rb layout");
+}
+
+namespace {
+// Struct_141067540_e2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_141067540_e2 {
+    unsigned char _pad_0[0x10];
+    void* unk10;  // 10
+    unsigned char _pad_18[0x8];
+    int unk20;  // 20
+    unsigned char _pad_24[0x4];
+};
+static_assert(sizeof(Struct_141067540_e2) == 0x28, "Struct_141067540_e2 layout");
+}
+
+extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" unsigned int DAT_14325a844;
+extern "C" char DAT_1420bce08[];
+extern "C" char DAT_14325a850[];
+extern "C" char DAT_14369a810[];
+extern "C" int DAT_14369ac98;
+extern "C" int DAT_1433376c8;
+extern "C" int DAT_143337898;
+extern "C" int DAT_143337918;
+extern "C" int DAT_143337930;
+extern "C" char DAT_1419ba670[];
+extern "C" char DAT_1419ba490[];
+extern "C" float DAT_141b5be28;
+extern "C" float DAT_1420ced78;
+extern "C" float DAT_1420ced7c;
+extern "C" float DAT_1420ced80;
+static const float DAT_1419f68f0 = 1.41421354f;  // not in initdata: value read from the exe
+extern "C" float DAT_1418e0cd0;
+extern "C" float DAT_1417fde5c;
+extern "C" float DAT_1420c288c;
+extern "C" float DAT_1417f423c;
+extern "C" char vtbl_1418272c0[];
+extern "C" char vtbl_1418286a8[];
+extern "C" char vtbl_141828848[];
+extern "C" char vtbl_141a7f948[];
+
+extern "C" char* bhkCharacterController_GetCurrentShape(char* self);  // 14106a2c0
+extern "C" void sub_141067bd0(char* a1, char* a2, char* a3);
+extern "C" long long BSBound_Find(BSFadeNode* a1);  // 140ff19f0
+extern "C" char* hkpBoxShape_ctor(hkpBoxShape* self, const __m128* halfExtents, float radius);  // 140b36fe0
+extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
+extern "C" void bhkCollisionBox_InitCharController(bhkCollisionBox* a1, void* a2, void* a3);  // 1410c92d0
+
+namespace {
+inline void setRef(char** slot, char* nw) {
+    char* old = *slot;
+    if (old == nw) return;
+    if (nw) _InterlockedIncrement((volatile long*)&((NiRefObject*)nw)->_refCount);
+    *slot = nw;
+    if (old && _InterlockedExchangeAdd((volatile long*)&((NiRefObject*)old)->_refCount, -1) == 1)
+        ((NiRefObject*)old)->DeleteThis();
+}
+inline void storeK(char* p, __m128 v) {
+    float k = kFloat_69p99125;
+    float x = _mm_cvtss_f32(v) * k;
+    float y = _mm_cvtss_f32(_mm_shuffle_ps(v, v, 0x55)) * k;
+    float z = _mm_cvtss_f32(_mm_shuffle_ps(v, v, 0xaa)) * k;
+    *(float*)(p + 0) = x;
+    ((Struct_storeK_a0*)p)->unk04 = y;
+    ((Struct_storeK_a0*)p)->unk08 = z;
+}
+typedef void (*Vf10)(char*, char*, int);
+typedef void (*Vf38)(char*, void*, float, void*);
+typedef void* (*Alloc8)(void*, int);
+typedef void (*Free20)(void*, void*, unsigned);
+}  // namespace
+
+extern "C" unsigned sub_141067540(bhkCharacterController* a1, bhkCharacterControllerCinfo* a2) {
+    unsigned savedTag = core1_tlsAllocTag;
+    core1_tlsAllocTag = 0x36;
+    alignas(16) char tmp0[16];
+    for (unsigned i = 0; i < 2; ++i)
+        setRef(ARRAY_ELEMENT(char*, (&a1->shapes[0]), i), ((char**)(&a2->unk90[0]))[(int64_t)(int)i]);
+    int slot = 0;
+    if ((int64_t)a2->niShape == 0) slot = *(int*)&a2->unk58;
+    if (a1->unk278 != slot && slot < 2 && ((int64_t*)(&a1->shapes[0]))[(int64_t)slot] != 0) {
+        a1->unk278 = slot;
+        (*(Vf10*)(*(char**)a1 + 0x10))((char*)a1, tmp0, 0);
+        char* r = bhkCharacterController_GetCurrentShape((char*)a1);
+        sub_141067bd0((char*)a1, r, tmp0);
+    }
+    float cur = ((float (*)(bhkCharacterControllerCinfo*))(*(const bhkCharacterControllerCinfo_vtbl**)a2)->GetContactAngleSensitivityImpl)(a2);
+    if (cur < a1->radius) ((bhkCharacterControllerCinfo*)a2)->SetContactAngleSensitivityImpl();
+    if (((Struct_141067540_a2*)a2)->unkA1) {
+        alignas(16) char desc[0x70];  // rbp-0x80 .. rbp-0x10
+        alignas(16) char tmp1[0x68];
+        *(int64_t*)&((Struct_141067540_desc*)desc)->unk18 = 0;
+        *(int*)(desc + 0x20) = 0;
+        *(unsigned*)(desc + 0x24) = 0x80000000;
+        *(char*)(desc + 0x10) = 2;
+        *(int64_t*)(desc + 0x34) = 0;
+        *(int64_t*)(desc + 0x3c) = 0;
+        *(int64_t*)(desc + 0x48) = 0;
+        *(int64_t*)(desc + 0x50) = 0;
+        *(int64_t*)(desc + 0x58) = 0x3f800000;
+        *(float*)(desc + 0x30) = 1.0f;
+        *(float*)(desc + 0x44) = 1.0f;
+        *(__m128*)&((Struct_141067540_desc*)desc)->unk60[0] = _mm_setzero_ps();
+        *(unsigned*)(desc + 0x00) = (a2->unk18 & 0xffffff80u) | 0x23;
+        *(int64_t*)(desc + 0x08) = 0;
+        BSFadeNode* shapeSrc = (BSFadeNode*)(char*)a2->unk10;
+        float v13;
+        if (shapeSrc) {
+            v13 = shapeSrc->worldBound.radius;
+        } else {
+            (*(Vf10*)(*(char**)a1 + 0x10))((char*)a1, tmp1, 0);
+            v13 = kFloat_1_copy10;
+            shapeSrc = (BSFadeNode*)(char*)a2->unk10;
+        }
+        if (!(v13 > 0.0f)) v13 = kFloat_1_copy10;
+        float hx = g_Explosion_TestExplosionUnderWater_float;
+        float hy = g_Explosion_TestExplosionUnderWater_float_2;
+        float hz = g_Explosion_TestExplosionUnderWater_float_3;
+        BSBound* ext = (BSBound*)BSBound_Find(shapeSrc);
+        if (ext) {
+            float s = *(float*)&a2->unk54;
+            hz = (s * ext->extents.z) * DAT_1419f68f0;
+            hx = (s * ext->extents.x) * DAT_1419f68f0;
+            hy = v13 * kFloat_0p7071068;
+        }
+        alignas(16) __m128 he = _mm_set_ps(0.0f, hz * kFloat_0p0142875, hy * kFloat_0p0142875, hx * kFloat_0p0142875);
+        hkMemoryRouter* blk = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        hkMemoryAllocator* heap = blk->heap;
+        hkpBoxShape* mem = (hkpBoxShape*)(*(Alloc8*)(*(char**)heap + 8))(heap, 0x40);
+        mem->memSizeAndFlags = 0x40;
+        char* shape = hkpBoxShape_ctor(mem, &he, hkConvexShapeDefaultRadius);
+        *(char**)&((Struct_141067540_desc*)desc)->unk08 = shape;
+        if (MemoryManager_Instance_uiinitFence != 2) ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit((volatile int*)&MemoryManager_Instance_uiinitFence);
+        bhkCollisionBox* obj = (bhkCollisionBox*)MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0x40, 0x10, true);
+        if (obj) {
+            obj->Construct();
+            *(void**)obj = vtbl_1418272c0;
+            ++bhkPhantom_iCount;
+            *(void**)obj = vtbl_1418286a8;
+            ++bhkShapePhantom_iCount;
+            obj->unk28 = 0;
+            *(void**)obj = vtbl_141828848;
+            ++bhkSimpleShapePhantom_iCount;
+            obj->unk28 = 0;
+            *(void**)obj = vtbl_141a7f948;
+            bhkCollisionBox_InitCharController(obj, desc, a1);
+        }
+        setRef((char**)&a1->unk270, (char*)obj);
+        ((Struct_141067540_desc*)desc)->unk20 = 0;
+        if ((int)*(unsigned*)&((Struct_141067540_desc*)desc)->unk24 >= 0)
+            (*(Free20*)(*(char**)hkContainerHeapAllocator_s_alloc + 0x20))(hkContainerHeapAllocator_s_alloc, *(void**)&((Struct_141067540_desc*)desc)->unk18,
+                                                                           (*(unsigned*)&((Struct_141067540_desc*)desc)->unk24 & 0x3fffffff) * 8);
+    }
+    alignas(16) __m128 v43[2];
+    alignas(16) __m128 box[2];
+    alignas(16) __m128 tmpBox[2];
+    __m128 mn = *(__m128*)kVec4_Zero_copy2;
+    __m128 mx = mn;
+    v43[0] = mn;
+    v43[1] = mn;
+    bhkRefObject* rs = (bhkRefObject*)bhkCharacterController_GetCurrentShape((char*)a1);
+    if (rs) {
+        Struct_141067540_rb* rb = (Struct_141067540_rb*)rs->referencedObject;
+        if (rb) {
+            (*(Vf38*)(*(char**)rb + 0x38))((char*)rb, hkTransformIdentity, 0.0f, v43);
+            if ((char)a1->unk321 != 0 && rb->unk18 == 9) {
+                int64_t cnt = ((Struct_141067540_referencedObject*)rs->referencedObject)->unk38;
+                int64_t off = 0;
+                for (; cnt > 0; --cnt, off += 0x20) {
+                    Struct_141067540_l* l = (Struct_141067540_l*)rs->referencedObject;
+                    if (!l) continue;
+                    Struct_141067540_e* e = (Struct_141067540_e*)*(char**)(off + l->unk30);
+                    if (!e) continue;
+                    Struct_141067540_e2* e2 = e->unk10;
+                    if (!e2) continue;
+                    char* sh = (char*)e2->unk10;
+                    if (!sh) continue;
+                    if (e2->unk20 == g_bhkCollisionFilter_isCollisionEnabled_7c720_data) continue;
+                    (*(Vf38*)(*(char**)sh + 0x38))(sh, hkTransformIdentity, 0.0f, tmpBox);
+                    mn = _mm_min_ps(mn, tmpBox[0]);
+                    mx = _mm_max_ps(mx, tmpBox[1]);
+                }
+            } else {
+                mn = v43[0];
+                mx = v43[1];
+            }
+        }
+    }
+    __m128 H = *(__m128*)hkQuadRealHalf;
+    __m128 c1 = _mm_add_ps(mx, mn);
+    __m128 e1 = _mm_mul_ps(_mm_sub_ps(mx, mn), H);
+    c1 = _mm_add_ps(_mm_mul_ps(c1, H), *(__m128*)&a1->direction);
+    storeK((char*)&a1->collisionBound.center.x, c1);
+    storeK((char*)&a1->collisionBound.extents.x, e1);
+    __m128 lo = v43[0], hi = v43[1];
+    __m128 c2 = _mm_add_ps(hi, lo);
+    __m128 e2v = _mm_mul_ps(_mm_sub_ps(hi, lo), H);
+    c2 = _mm_add_ps(_mm_mul_ps(c2, H), *(__m128*)&a1->direction);
+    storeK((char*)&a1->bumperCollisionBound.center.x, c2);
+    storeK((char*)&a1->bumperCollisionBound.extents.x, e2v);
+    core1_tlsAllocTag = savedTag;
+    return savedTag;
+}

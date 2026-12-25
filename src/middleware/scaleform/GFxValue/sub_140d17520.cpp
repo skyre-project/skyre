@@ -1,0 +1,43 @@
+// name: GArrayDataBase<GASValue>::Reserve  // src: GUESS (confidence: medium) (allocates, moves or frees the block of 0x20-byte values for a new capacity)
+// locals: src: GUESS (confidence: medium) (named from their use)
+#include "types/GMemoryHeap.h"
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140d17520_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140d17520_a1 {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x8];
+    void* unk10;  // 10
+};
+static_assert(sizeof(Struct_140d17520_a1) == 0x18, "Struct_140d17520_a1 layout");
+}
+extern "C" GMemoryHeap* DAT_143275ae0;
+extern "C" void sub_140d17520(Struct_140d17520_a1* a1, void* a2, unsigned long long a3);
+
+// Reallocates a 0x20-byte-per-entry array held in a1[0] (count in a1[2]) via the global allocator.
+extern "C" void sub_140d17520(Struct_140d17520_a1* self, void* pheapAddr /* src: GUESS (medium) */, unsigned long long newCapacity /* src: GUESS (medium) */) {
+    void* unk00 = self->unk00;
+    unsigned long long unk10;
+    if (newCapacity) {
+        unk10 = (newCapacity + 3) & ~3ULL;
+        unsigned long long sz = unk10 << 5;
+        if (unk00) {
+            self->unk00 = GMemory_pGlobalHeap->vtbl->Realloc(GMemory_pGlobalHeap, unk00, sz);
+            self->unk10 = (void*)unk10;
+            return;
+        }
+        int v8 = 2;
+        self->unk00 = GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, pheapAddr, sz, &v8);
+        self->unk10 = (void*)unk10;
+        return;
+    }
+    unk10 = 0;
+    if (unk00) {
+        GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, unk00);
+        self->unk00 = 0;
+        self->unk10 = 0;
+        return;
+    }
+    self->unk10 = (void*)unk10;
+}

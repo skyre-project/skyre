@@ -1,0 +1,29 @@
+// name: bnet::StepsOperation::~StepsOperation  // src: GUESS (confidence: medium) (array-dtor at +0xF0 (2 x 0x18), set vtable at +0xE0, tail-call base dtor)
+// sub_14130a2e0: array-dtor at +0xF0 (2 x 0x18), set vtable at +0xE0, tail-call base dtor
+#include <windows.h>
+
+namespace {
+// Struct_14130a2e0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14130a2e0_a1 {
+    unsigned char _pad_0[0xE0];
+    void* unkE0;  // E0
+    unsigned char _pad_E8[0x8];
+    unsigned char unkF0[0x8];  // F0  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_14130a2e0_a1) == 0xF8, "Struct_14130a2e0_a1 layout");
+}
+
+extern "C" void bnet_TaskList_dtor(void** self) noexcept;  // 1413825b0
+extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
+extern "C" void std_vector_dtor_0a340(void* self);  // 14130a340
+extern "C" char DAT_141ae63e8[];
+
+extern "C" void sub_14130a2e0(Struct_14130a2e0_a1* a1) {
+    try {
+        CRT_EHVectorDestructorIterator(&a1->unkF0, 0x18, 2, std_vector_dtor_0a340);
+    } catch (...) {
+        throw;
+    }
+    a1->unkE0 = DAT_141ae63e8;
+    bnet_TaskList_dtor((void**)a1);
+}

@@ -1,0 +1,129 @@
+// name: scePad_StoreInputState  // src: GUESS (confidence: low) (finds the controller's record and puts a new input state into its ring of states)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// Finds slot for id a1 in the 0x23B8-stride table, fills an 0x88-byte record from a2, advances its ring index.
+#include "types/Struct_140ea4c40.h"
+#include "types/Struct_140ea3ae0.h"
+#include <string.h>
+#include <stdint.h>
+#include "global_names.h"  // global names
+#include "array_element.h"
+
+namespace {
+// Struct_140ea3ae0_cursor_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140ea3ae0_cursor_h {
+    unsigned char _pad_0[0x150];
+    unsigned char unk150[0x8];  // 150
+};
+}
+
+namespace {
+// Struct_140ea3ae0_v6_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140ea3ae0_v6_h {
+    unsigned char _pad_0[0x1E];
+    unsigned char unk1E[0x8];  // 1E
+};
+}
+
+namespace {
+// Struct_140ea3ae0_cursor_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140ea3ae0_cursor_el {
+    unsigned char unk00[0x88];  // 00
+};
+}
+
+namespace {
+// Struct_140ea3ae0_v6: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140ea3ae0_v6 {
+    unsigned char _pad_0[0x1C];
+    unsigned short unk1C;  // 1C
+};
+}
+
+namespace {
+// Struct_140ea3ae0_v6_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140ea3ae0_v6_el {
+    unsigned short unk00;               // 00
+    unsigned char _pad_2[0x4];          // 02
+};
+}
+
+namespace {
+// Struct_140ea3ae0_v5: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
+struct Struct_140ea3ae0_v5 {
+    unsigned char _pad_0[0x8];
+    int unk08;  // 08
+    unsigned char _pad_C[0x12C];
+    int unk138;                         // 138
+    int unk13C;                         // 13C
+    int unk140;                         // 140
+    unsigned char _pad_144[0x4];
+    char* unk148;  // 148
+    unsigned char _pad_150[0x2268];
+};
+static_assert(sizeof(Struct_140ea3ae0_v5) == 0x23B8, "Struct_140ea3ae0_v5 layout");
+}
+
+extern "C" void libpadGiantUnlock();  // 140ea4a30
+extern "C" int libpadGiantLock();  // 140ea4a00
+extern "C" void sub_140ea4c40(void*, Struct_140ea3ae0*, Struct_140ea4c40*);
+extern "C" void* crt_memset(void*, int, size_t);  // 1415a97f8
+extern "C" char DAT_143276910[];
+extern "C" char DAT_14327f7f0[];
+
+extern "C" long long sub_140ea3ae0(int a1, Struct_140ea4c40* padData /* src: GUESS (medium) */) {
+    int r = libpadGiantLock();
+    if (r != 0) return r;
+    Struct_140ea3ae0_v5* cursor = (Struct_140ea3ae0_v5*)g_scePad_StoreInputState_data;
+    while (!*(char*)cursor || cursor->unk08 != a1) {
+        ++cursor;
+        if ((char*)cursor >= g_scePad_CreateHandle_flag) {
+            libpadGiantUnlock();
+            return 0;
+        }
+    }
+    Struct_140ea3ae0* v6 = (Struct_140ea3ae0*)ARRAY_ELEMENT(Struct_140ea3ae0_cursor_el, ((Struct_140ea3ae0_cursor_h*)cursor)->unk150, cursor->unk140);
+    crt_memset(v6, 0, 0x88);
+    int unk19 = 0;
+    v6->unk00 = padData->unk00;
+    v6->unk0C = padData->unk0C;
+    v6->unk10 = padData->unk10;
+    v6->unk11 = padData->unk11;
+    v6->unk12 = padData->unk12;
+    v6->unk13 = padData->unk13;
+    v6->unk14 = padData->unk14;
+    v6->unk15 = padData->unk15;
+    v6->unk16 = padData->unk08;
+    v6->unk80 = padData->unk09;
+    v6->unk17 = padData->unk26;
+    signed char unk27 = padData->unk27;
+    if (unk27 >= 0) {
+        unk19 = 1;
+        v6->unk1A = unk27 & 0x7F;
+        v6->unk1C = padData->unk2A;
+        v6->unk1E = padData->unk2C;
+    }
+    signed char unk28 = padData->unk28;
+    if (unk28 >= 0) {
+        long long touchId = unk19;
+        unk19 = unk19 + 1;
+        long long touchOffset = 6 * touchId;
+        ((char*)v6)[touchOffset + 0x1A] = unk28 & 0x7F;
+        *(uint16_t*)&((Struct_140ea3ae0_v6*)((char*)v6 + touchOffset))->unk1C = padData->unk2E;
+        *(uint16_t*)&((Struct_140ea3ae0_v6_el*)((Struct_140ea3ae0_v6_h*)v6)->unk1E)[touchId].unk00 = padData->unk30;
+    }
+    v6->unk18 = 0;
+    v6->unk19 = unk19;
+    sub_140ea4c40(cursor, v6, padData);
+    int nextWriteIndex = cursor->unk140 + 1;
+    if (cursor->unk138 >= 0x40) {
+        int unk140 = nextWriteIndex % 0x40;
+        cursor->unk140 = unk140;
+        cursor->unk13C = unk140;
+    } else {
+        cursor->unk140 = nextWriteIndex % 0x40;
+        ++cursor->unk138;
+    }
+    cursor->unk148 = (char*)v6;
+    libpadGiantUnlock();
+    return 0;
+}

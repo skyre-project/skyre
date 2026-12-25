@@ -1,0 +1,29 @@
+// name: hkMemoryStreamReader::hkMemoryStreamReader  // src: HAVOK_SDK (between matched neighbours of the same object 0.815, 1 matched callees agree; the same declaration in the 2010.2.0-r1 x86 libraries; declared hkMemoryStreamReader::hkMemoryStreamReader(void const *,int,hkMemoryStreamReader::MemoryType))
+// hkMemoryStreamReader ctor: init fields, use caller buffer or TLS-allocator copy when flag==0
+#include "types/hkMemoryRouter.h"
+#include "types/hkMemoryStreamReader.h"
+#include <windows.h>
+#include "global_names.h"  // global names
+
+extern "C" void* hkMemoryRouter_easyAlloc(void** alloc, int n);  // 140aa3a10
+extern "C" void hkString_memCpy(char* a, char* b, char* c);  // 140aa5f70
+extern "C" char DAT_141a1b928[];
+extern "C" unsigned long DAT_14325a844;
+
+extern "C" hkMemoryStreamReader* sub_140cba4d0(hkMemoryStreamReader* self, const void* mem, unsigned int memSize, int a4) {
+    *(unsigned int*)&self->memSizeAndFlags = 0x1ffff;
+    *(void**)self = DAT_141a1b928;
+    self->bufCurrent = 0;
+    self->bufSize = memSize;
+    self->markPos = -1;
+    self->memType = a4;
+    if (a4) {
+        *(const void**)&self->buf = mem;
+        return self;
+    }
+    hkMemoryRouter* value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    void* v8 = hkMemoryRouter_easyAlloc((void**)value->heap, memSize);
+    *(void**)&self->buf = v8;
+    hkString_memCpy((char*)v8, (char*)mem, (char*)(size_t)memSize);
+    return self;
+}

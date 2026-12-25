@@ -1,0 +1,17 @@
+// name: ReleaseStaticGFxValue  // src: GUESS (confidence: low) (Flag-gated ObjectRelease on a global GFxValue slot, then nulls it; looks like a static teardown)
+// sub_141792830: if (DAT_143211b28 bit6) { sub_140cf6890(DAT_143211b20, &DAT_143211b20, DAT_143211b30); DAT_143211b20 = 0; }
+extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
+extern "C" unsigned int DAT_143211b28;
+extern "C" void* DAT_143211b20;
+extern "C" int* DAT_143211b30;
+
+extern "C" void sub_141792830() {
+    try {
+        if (((DAT_143211b28 >> 6) & 1) != 0) {
+            GFxValue_ObjectInterface_ObjectRelease(DAT_143211b20, (char*)&DAT_143211b20, DAT_143211b30);
+            DAT_143211b20 = 0;
+        }
+    } catch (...) {
+        throw;
+    }
+}

@@ -1,0 +1,73 @@
+// name: bnet_SubmitRequest_0x168  // src: GUESS (confidence: low) (wraps a callback in a 0x168-byte request, registers it with the request manager)
+// Asks the callback source a3 (vtable slot 0x18) for its (object, deleter) pair, builds a 0x168-byte request
+// object (sub_1413b36a0) keyed off the bnet manager +0x6b0, releases the pair, writes the request's future
+// (request+0x120) into the result a1 (sub_1412ed4b0) and hands {request, sub_14131d770} to the manager's queue
+// (vcall slot 0 on manager+0x10). Returns a1.
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_1413891e0_mgr_2: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1413891e0_mgr_2 {
+    unsigned char _pad_0[0x10];
+    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1413891e0_mgr_2) == 0x18, "Struct_1413891e0_mgr_2 layout");
+}
+
+namespace {
+// Struct_1413891e0_mgr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1413891e0_mgr {
+    unsigned char _pad_0[0x10];
+    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1413891e0_mgr) == 0x18, "Struct_1413891e0_mgr layout");
+}
+
+namespace {
+// Struct_1413891e0_req: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1413891e0_req {
+    unsigned char _pad_0[0x120];
+    unsigned char unk120[0x8];  // 120  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1413891e0_req) == 0x128, "Struct_1413891e0_req layout");
+}
+
+extern "C" void* (*DAT_143356368)(unsigned int);
+
+extern "C" unsigned long long bnet_GetGlobalContext();  // 1412fc5f0
+extern "C" char* SessionOperation_ctor_b36a0(char* a1, void* a2, unsigned long long* a3, void* a4);  // 1413b36a0
+extern "C" void* bnet_DeleteTask_1d770(void* a1);  // 14131d770
+extern "C" void* bnet_AsyncOperationProxy_ctor_ed4b0(void** self, void* op);  // 1412ed4b0
+
+namespace {
+struct FnPair {
+    void* p;
+    void (*fn)(void*);
+};
+struct Task {
+    void* p;
+    void* fn;
+    void* z0;
+    void* z1;
+};
+}
+
+extern "C" void* sub_1413891e0(void** a1, void* a2, void** a3) {
+    FnPair cbp;
+    void* obj = (*(void* (**)(void*, void*))(*(char**)a3 + 0x18))(a3, &cbp);
+    unsigned long long key = *(unsigned long long*)(bnet_GetGlobalContext() + 0x1a70) + 0x6b0;
+    char* mem = (char*)g_bnet_ModDetails_dtor_pItem(0x168);
+    Struct_1413891e0_req* req = (Struct_1413891e0_req*)SessionOperation_ctor_b36a0(mem, a2, &key, obj);
+    if (cbp.fn)
+        cbp.fn(cbp.p);
+    cbp.p = 0;
+    Struct_1413891e0_mgr* mgr = (Struct_1413891e0_mgr*)*(unsigned long long*)(bnet_GetGlobalContext() + 0x1a70);
+    bnet_AsyncOperationProxy_ctor_ed4b0(a1, req ? (void*)&req->unk120 : (void*)0);
+    Task t;
+    t.p = req;
+    t.fn = (void*)&bnet_DeleteTask_1d770;
+    t.z0 = 0;
+    t.z1 = 0;
+    (**(void (***)(void*, void*))((Struct_1413891e0_mgr_2*)mgr)->unk10)(&mgr->unk10, &t);
+    return a1;
+}

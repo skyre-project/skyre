@@ -1,0 +1,39 @@
+// name: GASStringObject::SetValue  // src: SCALEFORM_SDK (slot 3 of GASStringObject's vtable 141a33310 in the GFx 3.3.94 library)
+// sub_140db3cb0: resolve a ctx/source into an object, call sub_140d08eb0 on this+0x68, then release the object's refcount at +0x10 (free when it hits zero).
+#include <windows.h>
+
+namespace {
+// Struct_140db3cb0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140db3cb0_a1 {
+    unsigned char _pad_0[0x68];
+    unsigned char unk68[0x8];  // 68  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140db3cb0_a1) == 0x70, "Struct_140db3cb0_a1 layout");
+}
+
+namespace {
+// Struct_140db3cb0_v7: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140db3cb0_v7 {
+    long long unk00;  // 00
+    unsigned char _pad_8[0x8];
+    int unk10;  // 10
+    unsigned char _pad_14[0x4];
+};
+static_assert(sizeof(Struct_140db3cb0_v7) == 0x18, "Struct_140db3cb0_v7 layout");
+}
+
+struct Obj;
+extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
+extern "C" long long* GASValue_ToStringImpl(char* v, long long* out, long long ctx, int base, char noMeta);  // 140d0ead0
+extern "C" long long sub_140d08eb0(char* rcx, long long rdx);
+
+extern "C" long long sub_140db3cb0(Struct_140db3cb0_a1* self, long long environment, char* object /* src: GUESS (low) */) {
+    Struct_140db3cb0_v7* v7;
+    long long result;
+    GASValue_ToStringImpl(object, (long long*)&v7, environment, -1, 0);
+    result = sub_140d08eb0((char*)&self->unk68, v7->unk00);
+    if (--v7->unk10 == 0) {
+        GASStringNode_ReleaseNode((Obj*)v7);
+    }
+    return result;
+}

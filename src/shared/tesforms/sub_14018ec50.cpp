@@ -1,0 +1,36 @@
+// name: BSSimpleList::Destroy  // src: GUESS (confidence: low) (recursively frees child nodes at self+8, optionally frees 0x10-byte self; a list-node teardown)
+// Recursive linked-list teardown of child nodes at self+8; frees self (0x10 bytes) when a2 bit0 is set.
+#include "types/SayTopicOnceADayNode.h"
+
+namespace {
+// Struct_14018ec50_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_14018ec50_self {
+    void* unk00;                        // 00
+    void* unk08;                        // 08
+};
+static_assert(sizeof(Struct_14018ec50_self) == 0x10, "Struct_14018ec50_self layout");
+}
+extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
+extern "C" void* sub_14018ec50(SayTopicOnceADayNode* obj /* src: GUESS (medium) */, char freeSelf /* src: GUESS (high) */);
+
+extern "C" void* sub_14018ec50(SayTopicOnceADayNode* obj /* src: GUESS (medium) */, char freeSelf /* src: GUESS (high) */) {
+    try {
+        SayTopicOnceADayNode* self = obj;  // src: GUESS (medium)
+        Struct_14018ec50_self* child = (Struct_14018ec50_self*)self->unk08;  // src: GUESS (medium)
+        while (child) {
+            void** nextPtr = &child->unk08;  // src: GUESS (medium)
+            child = (Struct_14018ec50_self*)*nextPtr;
+            *nextPtr = 0;
+            SayTopicOnceADayNode* firstChild = self->unk08;  // src: GUESS (medium)
+            if (firstChild)
+                sub_14018ec50(firstChild, 1);
+            *(void**)&self->unk08 = child;
+        }
+        self->unk00 = 0;
+        if (freeSelf & 1)
+            operator_delete_sized(obj, 0x10);
+        return obj;  // src: GUESS (low)
+    } catch (...) {
+        throw;
+    }
+}

@@ -1,0 +1,192 @@
+// name: ProcessBethesdaGameStudiosEntries  // src: GUESS (confidence: low) (copies entries whose string equals "BethesdaGameStudios" into a local BSTArray, then forwards them t)
+// sub_140594070: filters BethesdaGameStudios entries into a local BSTArray and forwards them to sub_140587640
+#include "polymorphic_object.h"
+#include <intrin.h>
+#include <stdint.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140594070_unk38_el: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140594070_unk38_el {
+    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char _pad_8[0x2A0];
+};
+static_assert(sizeof(Struct_140594070_unk38_el) == 0x2A8, "Struct_140594070_unk38_el layout");
+}
+
+namespace {
+// Struct_140594070_ptr: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140594070_ptr {
+    unsigned char _pad_0[0x24];
+    unsigned int unk24;  // 24
+};
+static_assert(sizeof(Struct_140594070_ptr) == 0x28, "Struct_140594070_ptr layout");
+}
+
+// Opaque_140594070_a1: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_140594070_a1;
+
+namespace {
+// Struct_140594070_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140594070_entry {
+    unsigned char _pad_0[0x38];
+    void* unk38;  // 38
+};
+static_assert(sizeof(Struct_140594070_entry) == 0x40, "Struct_140594070_entry layout");
+}
+
+namespace {
+// Struct_140594070_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140594070_v3 {
+    unsigned char _pad_0[0x18];
+    int unk18;  // 18
+    unsigned char _pad_1C[0x1C];
+    Struct_140594070_unk38_el* unk38;  // 38
+    unsigned char _pad_40[0x8];
+    unsigned int unk48;  // 48
+    unsigned char _pad_4C[0x4];
+};
+static_assert(sizeof(Struct_140594070_v3) == 0x50, "Struct_140594070_v3 layout");
+}
+
+namespace {
+struct IAllocatorFunctor {
+    void* vtbl;
+    void* alloc;
+};
+}
+
+extern "C" char vtbl_1417e1408[];
+extern "C" char vtbl_1417e16e8[];
+extern "C" char DAT_141b58020[];
+
+extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
+extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
+extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
+extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
+extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
+extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
+extern "C" int crt_strcmp(const char* a0, const char* a1);  // 1415a990c
+extern "C" void* BSPlatform_BSUserContent_ctor_84ba0(void* dst, const void* src);  // 140584ba0
+extern "C" void BSPlatform_NotifyUserContentEvent(unsigned int a1, void* a2, unsigned int a3, bool a4);  // 140587640
+
+namespace {
+struct RefObj {
+    void (**vtbl)(RefObj*);
+    volatile long refCount;
+    volatile long weakCount;
+};
+
+struct ArgHolder {
+    char* ptr;
+    RefObj* ref;
+    __forceinline ~ArgHolder() {
+        RefObj* r = ref;
+        if (r) {
+            long c = -1;
+            if (_InterlockedExchangeAdd(&r->refCount, c) == 1) {
+                r->vtbl[0](r);
+                if (_InterlockedExchangeAdd(&r->weakCount, c) == 1) {
+                    r->vtbl[1](r);
+                }
+            }
+        }
+    }
+};
+
+struct HeapAlloc {
+    char* data;
+    unsigned int cap;
+    unsigned int pad;
+    __forceinline HeapAlloc() { BSTArrayHeapAllocator_ctor(this); }
+    __forceinline ~HeapAlloc() { BSTArrayHeapAllocator_dtor(this); }
+};
+
+struct ArrayBase {
+    unsigned int size;
+    __forceinline ArrayBase() { BSTArrayBase_ctor(this); }
+    __forceinline ~ArrayBase() { BSTArrayBase_dtor_e0ca0(this); }
+};
+
+struct LocalArray : HeapAlloc, ArrayBase {
+    __forceinline LocalArray() : HeapAlloc(), ArrayBase() {}
+    __forceinline ~LocalArray() {
+        char* p = data;
+        if (p) {
+            unsigned int n = size;
+            if (n) {
+                uint64_t cnt = n;
+                do {
+                    ((PolymorphicObject*)p)->DeletingDtor(0);
+                    p += 0x2A8;
+                } while (--cnt);
+            }
+            BSTArrayHeapAllocator_Deallocate(&data);
+            size = 0;
+        }
+    }
+};
+
+struct FunctorGuard {
+    IAllocatorFunctor f;
+    __forceinline FunctorGuard(void* a) {
+        f.vtbl = vtbl_1417e16e8;
+        f.alloc = a;
+    }
+    __forceinline ~FunctorGuard() {
+        f.vtbl = vtbl_1417e1408;
+    }
+};
+}
+
+extern "C" bool sub_140594070(Opaque_140594070_a1* a1, ArgHolder a2) {
+    Struct_140594070_v3* v3 = (Struct_140594070_v3*)a2.ptr;
+    int code = v3->unk18;
+    bool v4;
+    switch (code) {
+    case 0:
+    case 0x24:
+    case 0x2B:
+    case 0x2C:
+    case 0x2D:
+    case 0x41:
+    case 0x43:
+    case 0x55:
+    case 0x6F:
+    case 0x70:
+    case 0x87:
+    case 0x91:
+    case 0xAC:
+        v4 = true;
+        break;
+    default:
+        v4 = false;
+        if (code != 0)
+            return v4;
+        break;
+    }
+
+    if (code == 0) {
+        LocalArray arr;
+        unsigned int count = v3->unk48;
+        for (unsigned int i = 0; i < count; ++i) {
+            Struct_140594070_entry* entry = (Struct_140594070_entry*)(v3->unk38)[(uint64_t)i].unk00;
+            const char* str = (const char*)entry->unk38;
+            const char* s = str_Empty_19;
+            if (str)
+                s = str;
+            if (!crt_strcmp(s, "BethesdaGameStudios")) {
+                unsigned int idx;
+                {
+                    FunctorGuard fg(&arr.data);
+                    idx = BSTArrayBase_AddUninitialized(&arr.size, &fg.f, arr.cap, 0x2A8);
+                }
+                if (idx != 0xFFFFFFFF) {
+                    BSPlatform_BSUserContent_ctor_84ba0(arr.data + (uint64_t)idx * 0x2A8, entry);
+                }
+            }
+        }
+        BSPlatform_NotifyUserContentEvent(0x29, &arr.data, ((Struct_140594070_ptr*)a2.ptr)->unk24, true);
+    }
+    return v4;
+}

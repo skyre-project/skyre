@@ -1,0 +1,40 @@
+// name: hkpRemoveTerminalsMoppModifier::addTerminalRemoveInfo  // src: HAVOK_SDK (slot of the vtable at +16 of hkpRemoveTerminalsMoppModifier, hkpRemoveTerminalsMoppModifi; the class has there hkpRemoveTerminalsMoppModifier::addTerminalRemoveInfo there (same slot count); `this` is the subobject at that offset)
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140b40f70_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140b40f70_self {
+    unsigned char _pad_0[0x8];
+    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    int unk10;                          // 10
+    int unk14;                          // 14
+};
+static_assert(sizeof(Struct_140b40f70_self) == 0x18, "Struct_140b40f70_self layout");
+}
+
+namespace {
+// Struct_140b40f70_v2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140b40f70_v2 {
+    unsigned char _pad_0[0x8];
+    int unk08;  // 08
+};
+static_assert(sizeof(Struct_140b40f70_v2) == 0xC, "Struct_140b40f70_v2 layout");
+}
+struct ArrData;
+extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
+extern "C" char DAT_1420bce08[];
+
+// Grow-if-full then append a dword slot holding (a2 << 8) in its upper bits; returns new count.
+extern "C" unsigned int sub_140b40f70(Struct_140b40f70_self* self, int a2) {
+    Struct_140b40f70_v2* v2 = (Struct_140b40f70_v2*)&self->unk08;
+    if (self->unk10 == (self->unk14 & 0x3fffffff))
+        hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)v2, 4);
+    int idx = v2->unk08;
+    unsigned int* p = &((unsigned int*)(*(char**)v2))[(long long)idx];
+    unsigned int r = idx + 1;
+    v2->unk08 = r;
+    *(unsigned char*)p = 0;
+    *p &= 0xff;
+    *p |= (unsigned int)a2 << 8;
+    return r;
+}

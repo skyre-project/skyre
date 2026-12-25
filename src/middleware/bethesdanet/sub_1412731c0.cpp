@@ -1,0 +1,84 @@
+// name: BSTArray<BSTSmartPointer>::SetSize  // src: GUESS (confidence: high) (resize refcounted 16-byte-entry array to n (release on 0, grow/shrink otherwise))
+// sub_1412731c0: resize refcounted 16-byte-entry array to n (release on 0, grow/shrink otherwise)
+#include <windows.h>
+#include <intrin.h>
+
+namespace {
+// Struct_1412731c0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1412731c0_a1 {
+    char* unk00;                        // 00
+    unsigned int unk08;                 // 08
+    unsigned char _pad_C[0x4];
+    unsigned int unk10;  // 10
+    unsigned char _pad_14[0x4];
+};
+static_assert(sizeof(Struct_1412731c0_a1) == 0x18, "Struct_1412731c0_a1 layout");
+}
+
+namespace {
+// Struct_1412731c0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1412731c0_self {
+    unsigned char _pad_0[0x10];
+    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1412731c0_self) == 0x18, "Struct_1412731c0_self layout");
+}
+
+extern "C" bool BSTArrayHeapAllocator_Allocate(void** arr, unsigned want, int elemSize);  // 140ce0cd0
+extern "C" bool BSTArrayHeapAllocator_Reallocate(void** arr, unsigned want, unsigned front, unsigned gap, unsigned tail, unsigned elemSz);  // 140ce0d50
+extern "C" void ZeroFillPairRange(void* arr, unsigned oldN, unsigned count);  // 141272480
+extern "C" void BSTArray_DestroyItems_72850(void* arr, unsigned newN, unsigned count);  // 141272850
+
+extern "C" bool sub_1412731c0(Struct_1412731c0_self* self, unsigned n) {
+    Struct_1412731c0_a1* a1 = (Struct_1412731c0_a1*)self;
+    bool r = true;
+    unsigned cnt;
+    unsigned cap;
+    volatile long** p;
+    volatile long* o;
+    if (n == 0) {
+        if (a1->unk00) {
+            cnt = a1->unk10;
+            if (cnt) {
+                p = (volatile long**)(a1->unk00 + 8);
+                do {
+                    o = *p;
+                    if (o) {
+                        if (!_InterlockedDecrement(o + 2)) {
+                            (*(void (**)(volatile long*))(*(char**)o))(o);
+                            if (!_InterlockedDecrement(o + 3))
+                                (*(void (**)(volatile long*))(*(char**)o + 8))(o);
+                        }
+                    }
+                    p += 2;
+                } while (--cnt);
+            }
+        }
+        goto store;
+    }
+    cnt = a1->unk10;
+    if (n == cnt) {
+        r = true;
+        goto store;
+    }
+    cap = a1->unk08;
+    if (n <= cap) {
+        if (n < cnt) {
+            BSTArray_DestroyItems_72850(a1, n, cnt - n);
+            goto store;
+        }
+        goto grow_tail;
+    }
+    if (cap)
+        r = BSTArrayHeapAllocator_Reallocate((void**)a1, n, cnt, 0, 0, 0x10);
+    else
+        r = BSTArrayHeapAllocator_Allocate((void**)a1, n, 0x10);
+    if (!r)
+        return r;
+    cnt = *(unsigned*)(self == 0 ? 0 : (char*)&self->unk10);
+grow_tail:
+    ZeroFillPairRange(a1, cnt, n - cnt);
+store:
+    a1->unk10 = n;
+    return r;
+}

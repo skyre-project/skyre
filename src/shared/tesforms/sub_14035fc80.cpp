@@ -1,0 +1,25 @@
+// name: IsActor_Execute  // src: EXE (script command table entry 1420858e0 "IsActor": its execute function)
+#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
+#include "types/ScriptLocals.h"
+#include "types/Script.h"
+#include "types/SCRIPT_FUNCTION__ScriptData.h"
+#include "types/TESObjectREFR.h"
+#include "types/SCRIPT_PARAMETER.h"
+#include <intrin.h>
+#include "global_names.h"  // global names
+struct TESObjectREFR;
+extern "C" unsigned char sub_140338750(TESObjectREFR* a, void* b, void* c, void* d);
+extern "C" void ConsoleLog_PrintLine(void* a, void* b, ...);  // 14090f1b0
+extern "C" void* DAT_1431dfb70;
+extern "C" unsigned int DAT_14369a278;
+extern "C" char DAT_14183e900[];
+
+extern "C" char sub_14035fc80(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCRIPT_FUNCTION__ScriptData* a2 /* src: GUESS (low) */, TESObjectREFR* node /* src: GUESS (medium) */, TESObjectREFR* a4 /* src: GUESS (low) */, Script* a5 /* src: GUESS (low) */, ScriptLocals* a6 /* src: GUESS (low) */, double* out /* src: GUESS (high) */) {
+    // helper computes the radius into *out
+    sub_140338750(node, 0, 0, out);
+    // per-thread data block; byte at +0x600 is a debug flag
+    ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)((char*)__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)
+    if (tls->unk600)
+        ConsoleLog_PrintLine(g_pConsoleLog, str_IsActorF, *out);
+    return 1;
+}

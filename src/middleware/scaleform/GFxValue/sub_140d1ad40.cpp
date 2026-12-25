@@ -1,0 +1,80 @@
+// name: GMsgFormat::FormatScriptError  // src: GUESS (confidence: low) (formats a message with one text argument in a 0x200-byte arena; the script error functions of GASEnvironment call it)
+// sub_140d1ad40: two-pass iterate-and-collect over a list using a 0x200-byte bump arena; returns it.ret
+#include "types/GMemoryHeap.h"
+#include <windows.h>
+#include <intrin.h>
+#include <string.h>
+#include <stdint.h>
+#include <stddef.h>
+#include <new>
+#include "global_names.h"  // global names
+
+extern "C" GMemoryHeap* DAT_143275ae0;
+extern "C" void sub_140d70350(char* self, void* a);
+extern "C" void GMsgFormat_Parse(char* p, const char* s);  // 140d73800
+extern "C" unsigned char sub_140d72dd0(char* self);
+extern "C" char* sub_140d70550(char* obj, char* self, long long a);
+extern "C" char* GStrFormatter_ctor(char* obj, char* self, unsigned long long a);  // 140d70580
+extern "C" void GMsgFormat_AddFormatter(char* self, char* obj, unsigned char flag);  // 140d70d40
+extern "C" void GMsgFormat_FinishFormatD(char* self);  // 140d71e70
+extern "C" void GMsgFormat_dtor(char* self);  // 140d70780
+
+namespace {
+struct Iter {
+    char d[9];
+    unsigned char flag;
+    char pad[6];
+    long long ret;
+};
+struct Arena {
+    unsigned long long buf[65];
+    unsigned long long top;
+    unsigned long long rem;
+};
+
+__forceinline char* Take(Arena* ar) {
+    char* p;
+    if (ar->rem < 0x28) {
+        void* o = (void*)ar->buf[0];
+        if (!o) o = GMemory_pGlobalHeap;
+        p = (char*)(*(void* (**)(void*, unsigned long long, unsigned long long, void*))(*(char**)o + 0x48))(o, 0x28, 8, 0);
+    } else {
+        p = (char*)ar->top;
+        ar->top = ((ar->top + 0x27) & ~7ULL) + 8;
+        unsigned long long d = ar->top - (unsigned long long)ar->buf - 8;
+        ar->rem = d >= 0x200 ? 0 : 0x200 - d;
+    }
+    return p;
+}
+}
+
+extern "C" long long sub_140d1ad40(void* a1, const char* a2, long long a3, unsigned long long* a4) {
+    // retail: ONE formatter object at rsp+0x20 (0x3f8): state +0, bump arena at +0x1e0 (Hex-Rays v22, rsp+0x200);
+    // the constructor sub_140d70350 initialises all of it (arena top / remaining included)
+    struct {
+        Iter it;
+        char mid[0x1e0 - sizeof(Iter)];
+        Arena ar;
+    } fm;
+    static_assert(offsetof(decltype(fm), ar) == 0x1e0 && sizeof(fm) == 0x3f8, "formatter layout");
+    Iter& it = fm.it;
+    Arena& ar = fm.ar;
+    sub_140d70350((char*)&it, a1);
+    GMsgFormat_Parse((char*)&it, a2);
+    while (sub_140d72dd0((char*)&it)) {
+        char* p = Take(&ar);
+        char* obj = p ? sub_140d70550(p, (char*)&it, a3) : 0;
+        GMsgFormat_AddFormatter((char*)&it, obj, 1);
+    }
+    ++it.flag;
+    while (sub_140d72dd0((char*)&it)) {
+        char* p = Take(&ar);
+        char* obj = p ? GStrFormatter_ctor(p, (char*)&it, *a4) : 0;
+        GMsgFormat_AddFormatter((char*)&it, obj, 1);
+    }
+    ++it.flag;
+    GMsgFormat_FinishFormatD((char*)&it);
+    long long r = it.ret;
+    GMsgFormat_dtor((char*)&it);
+    return r;
+}

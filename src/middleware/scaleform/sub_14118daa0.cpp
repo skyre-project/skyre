@@ -1,0 +1,240 @@
+// name: GRendererD3D1xImpl::PopRenderTarget  // src: SCALEFORM_SDK (slot 9 of the vtable 141ab7768, where the header GRenderer.h has GRenderer::PopRenderTarget)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_14118daa0: pops a 0xF0-byte render state entry from the stack at +0x748 and restores device context state
+#include "types/Struct_14118daa0.h"
+#include "types/GVClass_141ab7768.h"
+#include <intrin.h>
+#include <stdint.h>
+#include <string.h>
+#include <stddef.h>
+#include "global_names.h"  // global names
+#include "d3d11_slots.h"
+
+namespace {
+// Struct_14118daa0_self_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_14118daa0_self_h {
+    unsigned char _pad_0[0x3D8];
+    unsigned char unk3D8[0x8];  // 3D8
+};
+}
+
+namespace {
+// Struct_14118daa0_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14118daa0_v5 {
+    unsigned char _pad_0[0x8];
+    int unk08;  // 08
+};
+static_assert(sizeof(Struct_14118daa0_v5) == 0xC, "Struct_14118daa0_v5 layout");
+}
+
+namespace {
+// Struct_14118daa0_unk00_el: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_14118daa0_unk00_el {
+    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char _pad_8[0xE8];
+};
+static_assert(sizeof(Struct_14118daa0_unk00_el) == 0xF0, "Struct_14118daa0_unk00_el layout");
+}
+
+namespace {
+// Struct_14118daa0_v11: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
+struct Struct_14118daa0_v11 {
+    unsigned char _pad_0[0x4];
+    unsigned int unk04;                 // 04
+    unsigned int unk08;                 // 08
+    unsigned char unk0C[0x8];           // 0C  src: SHAPE (embedded object: address only)
+    unsigned char unk14[0x8];           // 14  src: SHAPE (embedded object: address only)
+    unsigned int unk1C;                 // 1C
+    unsigned long long unk20;           // 20
+    unsigned char _pad_28[0xC8];
+};
+static_assert(sizeof(Struct_14118daa0_v11) == 0xF0, "Struct_14118daa0_v11 layout");
+}
+
+namespace {
+// Struct_14118daa0_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_14118daa0_arr {
+    Struct_14118daa0_unk00_el* unk00;   // 00
+    unsigned long long unk08;           // 08
+    unsigned long long unk10;           // 10
+};
+static_assert(sizeof(Struct_14118daa0_arr) == 0x18, "Struct_14118daa0_arr layout");
+}
+
+// 16 bytes kept at a 4/8-aligned offset by retail: __m128 & co would force 16-byte alignment and shift the
+// fields after them, so these hold the bytes and convert with unaligned loads / stores
+struct M128U {
+    float v[4];
+    M128U() = default;
+    __forceinline M128U(__m128 x) { _mm_storeu_ps(v, x); }
+    __forceinline operator __m128() const { return _mm_loadu_ps(v); }
+    __forceinline M128U& operator=(__m128 x) {
+        _mm_storeu_ps(v, x);
+        return *this;
+    }
+};
+struct M128IU {
+    float v[4];
+    M128IU() = default;
+    __forceinline M128IU(__m128i x) { _mm_storeu_si128((__m128i*)v, x); }
+    __forceinline operator __m128i() const { return _mm_loadu_si128((const __m128i*)v); }
+    __forceinline M128IU& operator=(__m128i x) {
+        _mm_storeu_si128((__m128i*)v, x);
+        return *this;
+    }
+};
+struct M128DU {
+    float v[4];
+    M128DU() = default;
+    __forceinline M128DU(__m128d x) { _mm_storeu_pd((double*)v, x); }
+    __forceinline operator __m128d() const { return _mm_loadu_pd((const double*)v); }
+    __forceinline M128DU& operator=(__m128d x) {
+        _mm_storeu_pd((double*)v, x);
+        return *this;
+    }
+};
+
+extern "C" long long NiMatrix4_SetIdentity(char* a1);  // 140d02350
+extern "C" long long GFxMatrix2D_SetIdentity(unsigned long long* a1);  // 140d03aa0
+extern "C" char* sub_141187220(char* a, char* b);
+extern "C" void GArrayDataBase_GRendererD3D1x_RTState_Reserve(void** a1, void* a2, unsigned long long a3);  // 14118f550
+
+extern "C" __m128 DAT_141829440;
+extern "C" int DAT_141aafc58[];
+
+namespace {
+struct RenderStateEntry {
+    uint64_t f00;
+    M128IU f08;
+    int32_t f18;
+    float f1c;
+    char f20[64];
+    char f60[64];
+    uint64_t fa0;
+    M128IU fa8;
+    M128IU fb8;
+    M128IU fc8;
+    int32_t fd8;
+    int32_t fdc;
+    uint64_t fe0;
+    uint32_t fe8;
+    uint32_t fec;
+};
+static_assert(sizeof(RenderStateEntry) == 0xf0, "RenderStateEntry layout");
+static_assert(offsetof(RenderStateEntry, f18) == 0x18, "RenderStateEntry layout");
+static_assert(offsetof(RenderStateEntry, f20) == 0x20, "RenderStateEntry layout");
+static_assert(offsetof(RenderStateEntry, f60) == 0x60, "RenderStateEntry layout");
+}  // namespace
+
+extern "C" void sub_14118daa0(GVClass_141ab7768* self /* src: GUESS (medium) */) {
+    Struct_14118daa0* unk740 = (Struct_14118daa0*)self->unk740;
+    int stencilValue = 0;
+    uint64_t remaining = 0xFFFFFFFFFFFFFFFFULL;
+    if (unk740->unk68) {
+        Struct_14118daa0_v5* unk40 = (Struct_14118daa0_v5*)unk740->unk40;
+        if (unk40 && _InterlockedExchangeAdd((volatile long*)&unk40->unk08, -1) == 1) {
+            if (unk40) {
+                (**(void (***)(void*, uint32_t))unk40)(unk40, 1);
+            }
+        }
+        unk740->unk40 = 0;
+    }
+
+    Struct_14118daa0_arr* arr = (Struct_14118daa0_arr*)&self->unk748;
+    RenderStateEntry entry;
+    sub_141187220((char*)&entry, (char*)arr->unk00 + 0xF0ULL * arr->unk08 - 0xF0);
+
+    uint64_t unk08 = arr->unk08;
+    uint64_t unk10 = arr->unk10;
+    uint64_t newSize = unk08 - 1;
+    uint64_t v9;
+    if (newSize < unk08) {
+        if (newSize >= (unk10 >> 1))
+            goto LABEL_12;
+        v9 = newSize;
+    } else {
+        if (newSize < unk10)
+            goto LABEL_12;
+        v9 = newSize + (newSize >> 2);
+    }
+    GArrayDataBase_GRendererD3D1x_RTState_Reserve((void**)arr, arr, v9);
+
+LABEL_12:
+    arr->unk08 = newSize;
+    if (newSize > unk08) {
+        char* unk00 = (char*)(arr->unk00)[unk08].unk00;
+        Struct_14118daa0_v11* cursor = (Struct_14118daa0_v11*)(unk00 + 0xB4);
+        do {
+            GFxMatrix2D_SetIdentity((unsigned long long*)((char*)cursor - 0xAC));
+            NiMatrix4_SetIdentity((char*)cursor - 0x94);
+            NiMatrix4_SetIdentity((char*)cursor - 0x54);
+            *(uint64_t*)((char*)cursor - 0xC) = 0;
+            unk00 += 0xF0;
+            *(uint64_t*)((char*)cursor - 4) = 0;
+            cursor->unk08 = 1;
+            cursor->unk04 = 1;
+            *(uint64_t*)cursor->unk14 = 0;
+            *(uint64_t*)cursor->unk0C = 0;
+            cursor->unk20 = 0x3F800000ULL;
+            cursor->unk1C = 0x3F800000U;
+            *(uint64_t*)(unk00 - 0xF0) = 0;
+            *(uint64_t*)((char*)cursor - 0x14) = 0;
+            ++cursor;
+            --remaining;
+        } while (remaining != 0);
+    }
+
+    __m128i v12 = entry.f08;
+    *(uint64_t*)&self->unk740 = entry.f00;
+    float unk4E4 = entry.f1c;
+    int32_t unk518 = entry.fd8;
+    _mm_storeu_si128((__m128i*)&self->unk4D0, v12);
+    *(int32_t*)&self->unk4E0 = entry.f18;
+    __m128i viewportStart = entry.fa8;
+    self->unk4E4 = unk4E4;
+    __m128i viewportMiddle = entry.fb8;
+    _mm_storeu_si128((__m128i*)&self->unk4E8, viewportStart);
+    __m128i viewportEnd = entry.fc8;
+    _mm_storeu_si128((__m128i*)&self->unk4F8, viewportMiddle);
+    _mm_storeu_si128((__m128i*)&self->unk508, viewportEnd);
+    self->unk518 = unk518;
+    self->unkC4 = entry.fdc;
+    *(uint64_t*)&self->unk4A8 = entry.fe0;
+    self->unk4A4 = entry.fe8;
+
+    ((void (*)(char*, char*))self->vtbl->vf16)((char*)self, entry.f20);
+    ((void (*)(char*, char*))self->vtbl->vf15)((char*)self, entry.f60);
+    ((void (*)(char*, uint64_t))self->vtbl->vf17)((char*)self, entry.fa0);
+
+    char* unk498 = (char*)self->unk498;
+    __m128i emptyViews[2];
+    _mm_storeu_si128(&emptyViews[0], _mm_setzero_si128());
+    _mm_storeu_si128(&emptyViews[1], _mm_setzero_si128());
+    ((void (*)(char*, uint32_t, uint32_t, __m128i*))(*(ID3D11DeviceContext_vtbl**)unk498)->PSSetShaderResources)(unk498, 0, 4, emptyViews);
+
+    Struct_14118daa0* r9_ptr = (Struct_14118daa0*)self->unk740;
+    char* ctx1 = (char*)self->unk498;
+    ((void (*)(char*, uint32_t, char*, uint64_t))(*(ID3D11DeviceContext_vtbl**)ctx1)->OMSetRenderTargets)(ctx1, 1, (char*)&r9_ptr->unk50, (uint64_t)r9_ptr->unk58);
+
+    char* ctx2 = (char*)self->unk498;
+    ((void (*)(char*, uint64_t, uint32_t))(*(ID3D11DeviceContext_vtbl**)ctx2)->OMSetDepthStencilState)(ctx2, (uint64_t)self->unk4A8, self->unk4A4);
+
+    char* deviceContext = (char*)self->unk498;
+    float viewport[6];
+    viewport[0] = self->unk4F0;
+    viewport[1] = self->unk4F4;
+    viewport[2] = self->unk4F8;
+    viewport[3] = self->unk4FC;
+    viewport[4] = 0.0f;
+    viewport[5] = 1.0f;
+    ((void (*)(char*, uint32_t, float*))(*(ID3D11DeviceContext_vtbl**)deviceContext)->RSSetViewports)(deviceContext, 1, viewport);
+
+    uint32_t idx = self->unk720;
+    if (self->unk490 != nullptr && self->unk4A0 == 0) {
+        char* reloadedContext = (char*)self->unk498;
+        __m128 stereoConstants = kVec4_1;
+        if (idx < 0xF)
+            stencilValue = idx;
+        ((void (*)(char*, uint64_t, __m128*, uint32_t))(*(ID3D11DeviceContext_vtbl**)reloadedContext)->OMSetBlendState)(reloadedContext, ((uint64_t*)((Struct_14118daa0_self_h*)self)->unk3D8)[DAT_141aafc58[stencilValue]], &stereoConstants, 0xFFFFFFFFU);
+    }
+}

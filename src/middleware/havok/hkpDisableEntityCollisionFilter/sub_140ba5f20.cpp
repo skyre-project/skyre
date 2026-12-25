@@ -1,0 +1,39 @@
+// name: hkpDisableEntityCollisionFilter::isCollisionEnabled  // src: LE_MAP (?isCollisionEnabled@hkpDisableEntityCollisionFilter@@ in matching code, , matched by vtable slot 0x1 of hkpDisableEntityCollisionFilter (+0x10))
+// sub_140ba5f20: two collidables may collide unless either belongs to one of the disabled entities.
+// Virtual (slot 1 of the hkpCollidableCollidableFilter part of hkpDisableEntityCollisionFilter, vtable 1419fa5d0 at
+// +0x10); reached only in a world that uses this filter (Skyrim uses its own bhkCollisionFilter), so probably never.
+#include <stddef.h>
+#include "types/hkpDisableEntityCollisionFilter.h"
+#include "types/hkpWorldObject.h"
+
+struct hkpCollidable;
+
+namespace {
+// FilterPart: hkpDisableEntityCollisionFilter seen from its hkpCollidableCollidableFilter base (at 0x10), the `this` of
+// this virtual; src: SHAPE
+struct FilterPart {
+    const void* vtable;  // 00
+    unsigned char _pad_08[0x38];
+    hkpWorldObject* const* disabledEntities;  // 40  hkArray<hkpEntity*> data
+    int disabledCount;                        // 48
+};
+static_assert(offsetof(hkpDisableEntityCollisionFilter, disabledEntities) == 0x10 + offsetof(FilterPart, disabledEntities),
+              "FilterPart layout");
+
+// HavokBool: hkBool, returned through a hidden result pointer; src: SHAPE
+struct HavokBool {
+    char value;
+};
+}  // namespace
+
+extern "C" HavokBool* sub_140ba5f20(const FilterPart* self, HavokBool* result, const hkpCollidable* a, const hkpCollidable* b) {
+    for (int i = 0; i < self->disabledCount; ++i) {
+        const void* collidable = &self->disabledEntities[i]->collidable;
+        if (collidable == a || collidable == b) {
+            result->value = false;
+            return result;
+        }
+    }
+    result->value = true;
+    return result;
+}

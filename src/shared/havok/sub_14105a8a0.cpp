@@ -1,0 +1,91 @@
+// name: bhkRefObject::SyncTransformFromReferencedObject  // src: GUESS (confidence: low) (copies float and transform fields from referencedObject's child into dest after update)
+// sub_14105a8a0: post-update helper copying transform/float fields from a1's child into a2.
+#include "types/hkpMotion.h"
+#include "types/HavokCachedTransform.h"
+#include "types/hkReferencedObject.h"
+#include "types/bhkRefObject.h"
+#include <windows.h>
+#include <intrin.h>
+struct HavokCachedTransform;
+
+namespace {
+// Struct_14105a8a0_refObjNow: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14105a8a0_refObjNow {
+    unsigned char _pad_0[0x20];
+    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_14105a8a0_refObjNow) == 0x28, "Struct_14105a8a0_refObjNow layout");
+}
+
+namespace {
+// Struct_14105a8a0_dest_2: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_14105a8a0_dest_2 {
+    unsigned char _pad_0[0x30];
+    unsigned char unk30[0x60];          // 30  src: SHAPE (embedded object: address only)
+    unsigned char unk90[0x30];          // 90  src: SHAPE (embedded object: address only)
+    float unkC0;                        // C0
+};
+static_assert(sizeof(Struct_14105a8a0_dest_2) == 0xC4, "Struct_14105a8a0_dest_2 layout");
+}
+
+namespace {
+// Struct_14105a8a0_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14105a8a0_target {
+    unsigned char _pad_0[0xA0];
+    unsigned char unkA0[0x24];          // A0  src: SHAPE (embedded object: address only)
+    short unkC4;                        // C4
+    short unkC6;                        // C6
+};
+static_assert(sizeof(Struct_14105a8a0_target) == 0xC8, "Struct_14105a8a0_target layout");
+}
+
+namespace {
+// Struct_14105a8a0_dest: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_14105a8a0_dest {
+    unsigned char _pad_0[0xD0];
+    float unkD0;                        // D0
+    float unkD4;                        // D4
+    float unkD8;                        // D8
+    unsigned char _pad_DC[0x14];
+    float unkF0;                        // F0
+    float unkF4;                        // F4
+};
+static_assert(sizeof(Struct_14105a8a0_dest) == 0xF8, "Struct_14105a8a0_dest layout");
+}
+
+extern "C" unsigned long long bhkWorldObject_GetCollisionFilterInfo(bhkRefObject* a, HavokCachedTransform* b);  // 1410484b0
+extern "C" int hkpRigidBody_getCinfo(void* a, void* b);  // 140b4cbd0
+extern "C" hkpMotion* sub_140b4d460(const void* a);
+extern "C" float bhkRigidBody_GetInverseMass(hkpMotion* a);  // 140b4f4b0
+extern "C" float sub_14105ca70(bhkRefObject* a);
+extern "C" float sub_14105ca20(bhkRefObject* a);
+
+extern "C" void sub_14105a8a0(bhkRefObject* self, HavokCachedTransform* dest /* src: GUESS (medium) */) {
+    bhkWorldObject_GetCollisionFilterInfo(self, dest);
+    hkReferencedObject* refObj = self->referencedObject;  // src: GUESS (medium) (held referencedObject)
+    if (refObj) {
+        hkpRigidBody_getCinfo(refObj, ((Struct_14105a8a0_dest_2*)dest)->unk30);
+        hkReferencedObject* refObjCopy = self->referencedObject;  // src: GUESS (medium) (reloaded referencedObject)
+        if (refObjCopy) {
+            Struct_14105a8a0_target* target = (Struct_14105a8a0_target*)sub_140b4d460(refObjCopy);  // src: GUESS (low) (child object, fields read by offset)
+            if (target) {
+                dest->posX = bhkRigidBody_GetInverseMass((hkpMotion*)target);
+                _mm_storeu_ps(&((Struct_14105a8a0_dest_2*)dest)->unkC0, _mm_loadu_ps((float*)&target->unkA0));
+                unsigned t1 = (int)target->unkC4 << 16;
+                dest->posY = *(float*)&t1;
+                unsigned t2 = (int)target->unkC6 << 16;
+                dest->posZ = *(float*)&t2;
+                (*(void (**)(void*, void*))(*(char**)target + 0x28))(target, ((Struct_14105a8a0_dest_2*)dest)->unk90);
+                _mm_storeu_ps(&((Struct_14105a8a0_dest_2*)dest)->unkC0, _mm_loadu_ps((float*)&target->unkA0));
+            }
+        }
+        Struct_14105a8a0_refObjNow* refObjNow = (Struct_14105a8a0_refObjNow*)self->referencedObject;  // src: GUESS (medium) (reloaded referencedObject)
+        char* subObj = (char*)&refObjNow->unk20;  // src: GUESS (low) (sub-object at +0x20, null if no ref)
+        if (!refObjNow)
+            subObj = 0;
+        if (subObj) {
+            dest->scaleX = sub_14105ca70(self);
+            dest->scaleY = sub_14105ca20(self);
+        }
+    }
+}

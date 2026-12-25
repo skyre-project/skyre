@@ -1,0 +1,13 @@
+// name: bnet::NewStreamRequest_1412edbf0  // src: GUESS (confidence: medium) (allocates 0x11f0 bytes and constructs the request; class as in its named functions)
+// sub_1412edbf0: allocate 0x11F0 bytes, build object via sub_141374ea0, store vtable-like fn ptr at +8, return object.
+#include "global_names.h"  // global names
+extern "C" void* (*DAT_143356368)(unsigned int);
+extern "C" void* sub_141374ea0(void*, long long, long long, long long, long long, long long);
+extern "C" void bnet_DeleteObject_eded0(void* p);  // 1412eded0
+
+extern "C" void* sub_1412edbf0(void** a1, long long a2, long long* a3, long long* a4, long long* a5, long long a6) {
+    void* v = g_bnet_ModDetails_dtor_pItem(0x11F0);
+    a1[0] = sub_141374ea0(v, a2, *a3, *a4, *a5, a6);
+    a1[1] = (void*)bnet_DeleteObject_eded0;
+    return a1;
+}

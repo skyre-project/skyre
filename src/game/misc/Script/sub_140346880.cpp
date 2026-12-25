@@ -1,0 +1,49 @@
+// name: Script::ClearVariableList  // src: GUESS (confidence: low) (walks a singly linked list at +8, recursively clears child lists, frees 0x10-byte nodes, nulls head)
+struct Opaque_140346880_last;
+
+namespace {
+struct Struct_140346880_child;
+}
+
+namespace {
+// Struct_140346880_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140346880_child {
+    void* unk00;                        // 00
+    Struct_140346880_child* unk08;      // 08
+};
+static_assert(sizeof(Struct_140346880_child) == 0x10, "Struct_140346880_child layout");
+}
+
+namespace {
+// Struct_140346880_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140346880_list {
+    void* unk00;                        // 00
+    void* unk08;                        // 08
+};
+static_assert(sizeof(Struct_140346880_list) == 0x10, "Struct_140346880_list layout");
+}
+extern "C" void* sub_140346880(Struct_140346880_list* list /* src: GUESS (low) */);
+extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
+
+extern "C" void* sub_140346880(Struct_140346880_list* list /* src: GUESS (low) */) {
+    Struct_140346880_child* node = (Struct_140346880_child*)list->unk08;  // src: GUESS (medium) first node of the list at +8
+    Opaque_140346880_last* last = 0;  // src: GUESS (low) last link visited, returned to the caller
+    if (node) {
+        do {
+            last = (Opaque_140346880_last*)(&node->unk08);
+            node = node->unk08;
+            *(void**)last = 0;
+            Struct_140346880_child* child = (Struct_140346880_child*)list->unk08;  // src: GUESS (medium) node being released
+            if (child) {
+                // recurse: release the child's own sub-list before freeing the node
+                sub_140346880((Struct_140346880_list*)list->unk08);  // src: GUESS (low)
+                last = (Opaque_140346880_last*)(((void* (*)(void*, unsigned))operator_delete_sized)(child, 0x10));
+            }
+            list->unk08 = node;
+        } while (node);
+        list->unk00 = 0;
+    } else {
+        list->unk00 = 0;
+    }
+    return last;  // src: GUESS (low)
+}

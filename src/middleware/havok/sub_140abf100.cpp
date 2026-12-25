@@ -1,0 +1,11 @@
+// name: hkMemoryTracker::~hkMemoryTracker  // src: EXE (RTTI: slot 8 of hkMemoryTracker's vtable, the deleting destructor)
+#include "types/hkMemoryTracker.h"
+extern "C" void crt_global_delete();  // 141177a80
+extern "C" char DAT_1419c0310[];
+
+extern "C" void* sub_140abf100(hkMemoryTracker* self, char a2) {
+    *(char**)self = DAT_1419c0310;
+    if ((a2 & 5) == 5)
+        ((void (*)(void*, int))crt_global_delete)(self, 8);
+    return self;
+}

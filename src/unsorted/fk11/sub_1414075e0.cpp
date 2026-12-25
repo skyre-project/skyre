@@ -1,0 +1,88 @@
+// name: ConvertPurchaseResult  // src: GUESS (confidence: medium) (context string "ConvertPurchaseResult"; parses mtx_transaction_id then entitlement_mappings fields)
+// sub_1414075e0: deserializes purchase result (mtx_transaction_id and entitlement_mappings)
+#include <stdint.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_1414075e0_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1414075e0_a2 {
+    unsigned long long unk00;           // 00
+    unsigned long long unk08;           // 08
+};
+static_assert(sizeof(Struct_1414075e0_a2) == 0x10, "Struct_1414075e0_a2 layout");
+}
+
+namespace {
+// Struct_1414075e0_mem: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1414075e0_mem {
+    unsigned long long unk00;           // 00
+    unsigned long long unk08;           // 08
+    unsigned long long unk10;           // 10
+    unsigned long long unk18;           // 18
+};
+static_assert(sizeof(Struct_1414075e0_mem) == 0x20, "Struct_1414075e0_mem layout");
+}
+
+extern "C" bool bnet_Json_ReadArray_Entitlements(char** a1, char* a2, void (*a3)(void*, void*, char*, char*), int64_t* a4, bool a5, bool a6);  // 1413ce1a0
+extern "C" void* Delete_FixedVector_ce580(long long* a1);  // 1413ce580
+extern "C" char ReadJsonString_06510(const char** a1, char* a2, unsigned long long a3, char a4, char a5);  // 141406510
+extern "C" char bnet_Entitlements_Converter_ConvertMapping(const char* a1, __int64 a2, char* a3, const char* a4);  // 14143b100
+
+extern "C" void* (*DAT_143356368)(size_t);
+
+namespace {
+struct DeleterScope {
+    void (*fn)(void*);
+    __forceinline ~DeleterScope() {
+        if (fn) {
+            fn(nullptr);
+        }
+    }
+};
+}  // namespace
+
+extern "C" char sub_1414075e0(const char* a1, Struct_1414075e0_a2* a2, const char* a3, const char* a4) {
+    const char* ctx1[4];
+    const char* ctx2[4];
+
+    ctx1[0] = "ConvertPurchaseResult";
+    ctx1[1] = a1;
+    ctx1[2] = a3;
+    ctx1[3] = a4;
+
+    ctx2[0] = "ConvertPurchaseResult";
+    ctx2[1] = a1;
+    ctx2[2] = a3;
+    ctx2[3] = a4;
+
+    *(uint64_t*)a3 = 0;
+
+    if (!ReadJsonString_06510(ctx1, "mtx_transaction_id", (unsigned long long)((int64_t*)a2 + 2), 0, 0)) {
+        return 0;
+    }
+
+    Struct_1414075e0_mem* mem = (Struct_1414075e0_mem*)g_bnet_ModDetails_dtor_pItem(0x780);
+    mem->unk00 = 0;
+    mem->unk08 = 0;
+    mem->unk10 = 0;
+    mem->unk18 = 0;
+
+    {
+        void (*oldDeleter)(void*) = (void (*)(void*))(int64_t)a2->unk08;
+        DeleterScope scope{oldDeleter};
+        a2->unk08 = (int64_t)&Delete_FixedVector_ce580;
+        Struct_1414075e0_mem* oldPtr = (Struct_1414075e0_mem*)a2->unk00;
+        a2->unk00 = (int64_t)mem;
+        if (oldDeleter) {
+            oldDeleter(oldPtr);
+        }
+    }
+
+    return bnet_Json_ReadArray_Entitlements(
+        (char**)ctx2,
+        "entitlement_mappings",
+        (void (*)(void*, void*, char*, char*))&bnet_Entitlements_Converter_ConvertMapping,
+        (int64_t*)a2->unk00,
+        false,
+        false);
+}

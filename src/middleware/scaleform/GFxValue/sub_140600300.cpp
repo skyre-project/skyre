@@ -1,0 +1,20 @@
+// name: MessageOfTheDay_Request  // src: GUESS (confidence: medium) (when not there yet, asks the platform for the message with OnMessageOfTheDay as the callback)
+// sub_140600300: if (!word_143211B40) { build _Func_impl_no_alloc on stack; return sub_141257d50(qword_1431E0138, &f); }
+#include "global_names.h"  // global names
+extern "C" unsigned short DAT_143211b40;
+extern "C" void* DAT_1431e0138;
+extern "C" char DAT_1418fff88[];
+extern "C" void sub_140600970(int a1, long long a2, char* a3);
+extern "C" long long BSPlatform_BSBethesdaPlatform_RequestMessageOfTheDay(void* a, void* b);  // 141257d50
+
+extern "C" long long sub_140600300() {
+    long long result;
+    void* v1[9];
+    if (!DAT_143211b40) {
+        v1[0] = DAT_1418fff88;
+        v1[1] = (void*)&sub_140600970;
+        v1[7] = v1;
+        return BSPlatform_BSBethesdaPlatform_RequestMessageOfTheDay(g_pBSPlatform_BSBethesdaPlatform, v1);
+    }
+    return result;
+}

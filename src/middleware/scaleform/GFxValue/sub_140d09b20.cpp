@@ -1,0 +1,122 @@
+// name: GASStringManager::CreateConstStringNode  // src: SCALEFORM_SDK (declared in GFxASString.h; finds the string in the table or makes a node that points at the given text)
+// sub_140d09b20 -- interned-string pool lookup-or-insert (open-chained hash table in a "pool" object):
+//   pool: table ptr @+0x10 (hdr: mask @+8; entries 0x10 bytes at hdr+0x10*(i+1): {next idx, node*}),
+//         node free-list head @+0x20, fallback node @+0x40.
+//   node: {char* str; next-free; u32 pad@+0x10; u32 flags|hash@+0x14; u32 len@+0x18}.
+// Hash = sub_140cfe240(str,len,0x1505) & 0xffffff.  On a hit (same bucket, same len, strncmp==0) OR the node's
+// flag word with `flags` and return it; otherwise pop a node from the free list (refilling via sub_140d092a0),
+// fill it (flags|hash|0x40000000), insert via sub_140d088d0 and return it (fallback node if none available).
+// True extent 345 bytes.
+#include "types/Struct_140d08c20.h"
+#include "types/GASStringManager.h"
+#include <string.h>
+
+namespace {
+// Struct_140d09b20_StringSet_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140d09b20_StringSet_h {
+    unsigned char _pad_0[0x18];
+    unsigned char unk18[0x8];  // 18
+};
+}
+
+namespace {
+// Struct_140d09b20_StringSet_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140d09b20_StringSet_el {
+    void* unk00;                        // 00
+    unsigned char _pad_8[0x8];          // 08
+};
+}
+
+namespace {
+// Struct_140d09b20_unk08: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140d09b20_unk08 {
+    unsigned char _pad_0[0x14];
+    unsigned int unk14;  // 14
+};
+static_assert(sizeof(Struct_140d09b20_unk08) == 0x18, "Struct_140d09b20_unk08 layout");
+}
+
+namespace {
+// Struct_140d09b20_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140d09b20_node {
+    unsigned char _pad_0[0x14];
+    unsigned int unk14;  // +14
+    unsigned int unk18;  // 18
+};
+static_assert(sizeof(Struct_140d09b20_node) == 0x1C, "Struct_140d09b20_node layout");
+}
+
+namespace {
+// Struct_140d09b20_e: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140d09b20_e {
+    unsigned long long unk00;           // 00
+    unsigned long long unk08;           // 08
+};
+static_assert(sizeof(Struct_140d09b20_e) == 0x10, "Struct_140d09b20_e layout");
+}
+
+namespace {
+// Struct_140d09b20_n: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140d09b20_n {
+    unsigned long long unk00;           // 00
+    unsigned long long unk08;           // 08
+    unsigned int unk10;                 // 10
+    unsigned int unk14;                 // 14
+    int unk18;                          // 18
+    unsigned char _pad_1C[0x4];
+};
+static_assert(sizeof(Struct_140d09b20_n) == 0x20, "Struct_140d09b20_n layout");
+}
+extern "C" unsigned long long GString_BernsteinHashFunctionCIS(const char*, size_t, unsigned);  // 140cfe240
+extern "C" void GASStringManager_AllocateStringNodes(void*);  // 140d092a0
+extern "C" void GHashSet_GASStringNode_Add_088d0(void*, void*, void*);  // 140d088d0
+
+extern "C" unsigned long long* sub_140d09b20(GASStringManager* pool, const char* str, size_t len, unsigned flags) {
+    unsigned long long hash = GString_BernsteinHashFunctionCIS(str, len, 0x1505);
+    unsigned h24 = (unsigned)hash & 0xffffff;
+    Struct_140d08c20* tbl = (Struct_140d08c20*)pool->StringSet;
+    if (tbl != 0) {
+        unsigned long long bucket = tbl->unk08 & (unsigned long long)h24;
+        Struct_140d09b20_e* e = &((Struct_140d09b20_e*)tbl)[(bucket + 1)];
+        unsigned long long idx;
+        if (e->unk00 != 0xfffffffffffffffeULL &&
+            (idx = bucket, ((unsigned long long)((Struct_140d09b20_unk08*)e->unk08)->unk14 & tbl->unk08) == bucket)) {
+            Struct_140d09b20_node* node;
+            while ((node = (Struct_140d09b20_node*)e->unk08,
+                    ((unsigned long long)*(unsigned*)&node->unk14 & tbl->unk08) != bucket) ||
+                   (node->unk18 != len ||
+                    strncmp((const char*)*(unsigned long long*)node, str, len) != 0)) {
+                idx = e->unk00;
+                if (idx == 0xffffffffffffffffULL)
+                    goto notfound;
+                tbl = (Struct_140d08c20*)pool->StringSet;
+                e = &((Struct_140d09b20_e*)tbl)[(idx + 1)];
+            }
+            if ((long long)idx >= 0) {
+                node = (Struct_140d09b20_node*)*(unsigned long long**)&((Struct_140d09b20_StringSet_el*)((Struct_140d09b20_StringSet_h*)pool->StringSet)->unk18)[idx].unk00;
+                *(unsigned*)&node->unk14 |= flags;
+                return (unsigned long long*)node;
+            }
+        }
+    }
+notfound:
+    Struct_140d09b20_n* n = (Struct_140d09b20_n*)(*(unsigned long long**)&pool->pFreeStringNodes);
+    if (n == 0) {
+        GASStringManager_AllocateStringNodes(pool);
+        n = (Struct_140d09b20_n*)(*(unsigned long long**)&pool->pFreeStringNodes);
+        if (n == 0)
+            goto have;
+    }
+    *(unsigned long long*)&pool->pFreeStringNodes = n->unk08;
+have:
+    unsigned long long* local = (unsigned long long*)n;
+    if (n == 0)
+        return (unsigned long long*)pool->pEmptyStringNode;
+    n->unk10 = 0;
+    n->unk18 = len;
+    n->unk00 = (unsigned long long)str;
+    n->unk14 = h24 | flags | 0x40000000;
+    n->unk08 = 0;
+    GHashSet_GASStringNode_Add_088d0(&pool->StringSet, &pool->StringSet, &local);
+    return (unsigned long long*)n;
+}

@@ -1,0 +1,28 @@
+// name: GTextureD3D1x::Bind  // src: GUESS (confidence: medium) (sets the texture's shader view and the sampler for wrap and filter mode on a stage)
+// Two vtable dispatches on the object at [self+0x68]+0x498; the second is a tail jump.
+#include "types/GVClass_141ab7618.h"
+#include "types/GVClass_141ab7768.h"
+#include "d3d11_slots.h"
+
+namespace {
+// Struct_141189220_mgr_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_141189220_mgr_h {
+    unsigned char _pad_0[0x3B8];
+    unsigned char unk3B8[0x8];  // 3B8
+};
+}
+
+namespace {
+// Struct_141189220_mgr_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_141189220_mgr_el {
+    unsigned char unk00[0x8];  // 00
+};
+}
+extern "C" long long sub_141189220(GVClass_141ab7618* self, unsigned int a2, int a3, int a4) {
+    char* obj = (char*)self->unk68->unk498;
+    ((void (*)(void*, unsigned int, int, void*))(*(ID3D11DeviceContext_vtbl**)obj)->PSSetShaderResources)(obj, a2, 1, &self->unk78);
+    GVClass_141ab7768* mgr = self->unk68;
+    char* obj2 = (char*)mgr->unk498;
+    long long idx = (long long)(int)(a4 + 2 * a3);
+    return ((long long (*)(void*, unsigned int, int, void*))(*(ID3D11DeviceContext_vtbl**)obj2)->PSSetSamplers)(obj2, a2, 1, (char*)&((Struct_141189220_mgr_el*)((Struct_141189220_mgr_h*)mgr)->unk3B8)[idx]);
+}

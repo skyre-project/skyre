@@ -1,0 +1,254 @@
+// name: Json::Reader::readValue  // src: FO4_PDB (Json::Reader::readValue, callerprop sim 0.67)
+#pragma strict_gs_check(on)
+// sub_140a8cae0 -- Json::OurReader::readValue() (sibling of sub_140a8c4e0 with the stack depth in a global,
+// DAT_14325a800, limit 1000). Reader fields: +0x70 begin_, +0x80 current_, +0x88 lastValueEnd_, +0x90 lastValue_,
+// +0x98 commentsBefore_ (std::string: size +0xA8, cap +0xB0), +0xB8 allowComments_, +0xBA allowDroppedNull_,
+// +0xBC collectComments_.
+// Token {int type; const char* start; const char* end}: 1 objectBegin, 2 objectEnd, 3 arrayBegin, 4 arrayEnd,
+// 5 string, 6 number, 7 true, 8 false, 9 null, 10 arraySeparator, 12 comment. currentValue() = sub_140a81a30.
+// Json::Value: value_ @0, type_:8 / allocated_:1 @8, comments_ @0x10, start_ @0x18, limit_ @0x20.
+#include <emmintrin.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140a8cae0_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140a8cae0_a1 {
+    unsigned char _pad_0[0x70];
+    char* unk70;  // 70
+    unsigned char _pad_78[0x8];
+    char* unk80;                        // 80
+    char* unk88;                        // 88
+    char* unk90;                        // 90
+    char* unk98;                        // 98
+    unsigned char _pad_A0[0x8];
+    unsigned long long unkA8;           // A8
+    unsigned long long unkB0;           // B0
+    char unkB8;                         // B8
+    unsigned char _pad_B9[0x1];
+    char unkBA;  // BA
+    unsigned char _pad_BB[0x1];
+    char unkBC;  // BC
+    unsigned char _pad_BD[0x3];
+};
+static_assert(sizeof(Struct_140a8cae0_a1) == 0xC0, "Struct_140a8cae0_a1 layout");
+}
+typedef unsigned long long u64;
+
+extern "C" char Json_Reader_readToken(char* a1, char* a2);  // 140a8c060
+extern "C" char* GetLastSegmentedElement(char* a1);  // 140a81a30
+extern "C" void* Json_Value_setComment(char* a1, char* a2, u64 a3, int a4);  // 140a8eab0
+extern "C" long long* std_string_assign_0d1b0(long long* self, const void* src, u64 n);  // 14010d1b0
+extern "C" long long* std_string_ctor_0cb60(long long* self, const char* s);  // 14010cb60
+extern "C" char Json_Reader_readObject(char* a1, char* tok);  // 140a8b2d0
+extern "C" char Json_Reader_readArray(char* a1, char* tok);  // 140a89cd0
+extern "C" char Json_Reader_decodeString_831d0(char* a1, char* tok, void* decoded);  // 140a831d0
+extern "C" char Json_Reader_decodeNumber_828b0(char* a1, char* tok, void* decoded);  // 140a828b0
+extern "C" unsigned int* Json_Value_duplicateAndPrefixStringValue(void* Src, unsigned int Size);  // 140a83e70
+extern "C" void Json_Value_dtor(char* v);  // 140a7cbd0
+extern "C" char Json_Reader_addError(char* a1, void* msg, void* tok, long long a4);  // 140a7fd90
+extern "C" void Json_throwLogicError(void* msg);  // 140a8f520
+extern "C" void operator_delete_sized(void* p, u64 size);  // 1415a743c
+extern "C" char DAT_141b58020[];
+extern "C" int DAT_14325a800;
+extern "C" __m128i DAT_141b5c0d0;
+
+namespace {
+struct JVal {
+    union {
+        long long i;
+        unsigned char b;
+        void* p;
+    } v;
+    int type_ : 8;
+    int allocated_ : 1;
+    void* comments_;
+    long long start_;
+    long long limit_;
+    ~JVal() { Json_Value_dtor((char*)this); }
+};
+
+struct JStr {
+    union {
+        char* p;
+        char b[16];
+    } u;
+    u64 size;
+    u64 cap;
+    ~JStr() {
+        if (cap >= 0x10) {
+            char* ptr = u.p;
+            u64 sz = cap + 1;
+            if (sz >= 0x1000) {
+                sz += 0x27;
+                ptr = *(char**)(u.p - 8);
+                if ((u64)(u.p - ptr - 8) > 0x1F)
+                    _invalid_parameter_noinfo_noreturn();
+            }
+            operator_delete_sized(ptr, sz);
+        }
+    }
+};
+
+struct Tok {
+    int type;
+    const char* start;
+    const char* end;
+};
+
+inline void swapPayload(JVal* a, JVal* b) {
+    int t = a->type_;
+    a->type_ = b->type_;
+    b->type_ = t;
+    void* tv = a->v.p;
+    a->v.p = b->v.p;
+    b->v.p = tv;
+    int al = a->allocated_;
+    a->allocated_ = b->allocated_;
+    b->allocated_ = al;
+}
+}
+
+extern "C" char sub_140a8cae0(char* a1) {
+#define CUR() ((JVal*)GetLastSegmentedElement(a1))
+#define BEGIN (*(const char**)&((Struct_140a8cae0_a1*)a1)->unk70)
+#define CURRENT (*(const char**)&((Struct_140a8cae0_a1*)a1)->unk80)
+    int depth = DAT_14325a800;
+    if (depth >= 0x3E8) {
+        JStr msg;
+        std_string_ctor_0cb60((long long*)&msg, "Exceeded stackLimit in readValue().");
+        Json_throwLogicError(&msg);
+    }
+    DAT_14325a800 = depth + 1;
+
+    Tok tok;
+    if (((Struct_140a8cae0_a1*)a1)->unkB8) {
+        do {
+            Json_Reader_readToken(a1, (char*)&tok);
+        } while (tok.type == 12);
+    } else {
+        Json_Reader_readToken(a1, (char*)&tok);
+    }
+    char ok = 1;
+    if (((Struct_140a8cae0_a1*)a1)->unkBC && ((Struct_140a8cae0_a1*)a1)->unkA8) {
+        JVal* cv = CUR();
+        char* s = a1 + 0x98;
+        if (((Struct_140a8cae0_a1*)a1)->unkB0 >= 0x10) s = ((Struct_140a8cae0_a1*)a1)->unk98;
+        Json_Value_setComment((char*)cv, s, ((Struct_140a8cae0_a1*)a1)->unkA8, 0);
+        std_string_assign_0d1b0((long long*)(a1 + 0x98), str_Empty_19, 0);
+    }
+
+    switch (tok.type) {
+    case 1:
+        ok = Json_Reader_readObject(a1, (char*)&tok);
+        CUR()->limit_ = CURRENT - BEGIN;
+        break;
+    case 3:
+        ok = Json_Reader_readArray(a1, (char*)&tok);
+        CUR()->limit_ = CURRENT - BEGIN;
+        break;
+    case 5: {
+        JStr dec;
+        dec.size = 0;
+        dec.cap = 0xF;
+        dec.u.b[0] = 0;
+        if (Json_Reader_decodeString_831d0(a1, (char*)&tok, &dec)) {
+            JVal dv;
+            dv.type_ = 4;
+            dv.allocated_ = 1;
+            dv.comments_ = 0;
+            dv.start_ = 0;
+            dv.limit_ = 0;
+            const char* sp = (const char*)&dec;
+            if (dec.cap >= 0x10) sp = dec.u.p;
+            dv.v.p = Json_Value_duplicateAndPrefixStringValue((void*)sp, dec.size);
+            swapPayload(CUR(), &dv);
+            CUR()->start_ = tok.start - BEGIN;
+            CUR()->limit_ = tok.end - BEGIN;
+            ok = 1;
+        } else {
+            ok = 0;
+        }
+        break;
+    }
+    case 6: {
+        JVal dv;
+        dv.type_ = 0;
+        dv.allocated_ = 0;
+        dv.comments_ = 0;
+        dv.start_ = 0;
+        dv.limit_ = 0;
+        if (Json_Reader_decodeNumber_828b0(a1, (char*)&tok, &dv)) {
+            swapPayload(CUR(), &dv);
+            CUR()->start_ = tok.start - BEGIN;
+            CUR()->limit_ = tok.end - BEGIN;
+            ok = 1;
+        } else {
+            ok = 0;
+        }
+        break;
+    }
+    case 7:
+    case 8: {
+        JVal dv;
+        dv.type_ = 5;
+        dv.allocated_ = 0;
+        dv.v.b = (tok.type == 7) ? 1 : 0;
+        dv.comments_ = 0;
+        dv.start_ = 0;
+        dv.limit_ = 0;
+        swapPayload(CUR(), &dv);
+        CUR()->start_ = tok.start - BEGIN;
+        CUR()->limit_ = tok.end - BEGIN;
+        break;
+    }
+    case 9: {
+        JVal dv;
+        dv.type_ = 0;
+        dv.allocated_ = 0;
+        dv.comments_ = 0;
+        dv.start_ = 0;
+        dv.limit_ = 0;
+        swapPayload(CUR(), &dv);
+        CUR()->start_ = tok.start - BEGIN;
+        CUR()->limit_ = tok.end - BEGIN;
+        break;
+    }
+    case 2:
+    case 4:
+    case 10:
+        if (((Struct_140a8cae0_a1*)a1)->unkBA) {
+            CURRENT--;
+            JVal dv;
+            dv.type_ = 0;
+            dv.allocated_ = 0;
+            dv.comments_ = 0;
+            dv.start_ = 0;
+            dv.limit_ = 0;
+            swapPayload(CUR(), &dv);
+            CUR()->start_ = CURRENT - BEGIN - 1;
+            CUR()->limit_ = CURRENT - BEGIN;
+            break;
+        }
+        // fall through
+    default: {
+        CUR()->start_ = tok.start - BEGIN;
+        CUR()->limit_ = tok.end - BEGIN;
+        JStr msg;
+        msg.size = kInt4_0_0_f_0.m128i_u64[0];
+        msg.cap = kInt4_0_0_f_0.m128i_u64[1];
+        msg.u.b[0] = 0;
+        std_string_assign_0d1b0((long long*)&msg, "Syntax error: value, object or array expected.", 0x2E);
+        char r = Json_Reader_addError(a1, &msg, &tok, 0);
+        return r;
+    }
+    }
+    if (((Struct_140a8cae0_a1*)a1)->unkBC) {
+        *(const char**)&((Struct_140a8cae0_a1*)a1)->unk88 = CURRENT;
+        ((Struct_140a8cae0_a1*)a1)->unk90 = (char*)CUR();
+    }
+    DAT_14325a800 -= 1;
+    return ok;
+#undef CUR
+#undef BEGIN
+#undef CURRENT
+}

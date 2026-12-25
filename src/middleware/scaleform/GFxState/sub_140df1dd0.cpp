@@ -1,0 +1,105 @@
+// name: GFxMeshCache::GetMeshSet  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.689, 2 matched callees agree; declared GFxMeshSet * GFxMeshCache::GetMeshSet(GFxShapeBase *,void const *,GFxMeshSet::KeyCategoryType,void const *,unsigned int))
+// locals: src: GUESS (confidence: medium) (named from their use)
+// Search owner list (a2+0x28); on match move node to front of a1+0x70 list and return payload, else sub_140df22c0 fallback.
+#include "types/GFxShapeBase.h"
+#include "types/GFxMeshCache.h"
+#include "types/GFxMeshSet.h"
+
+namespace {
+// Struct_140df1dd0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140df1dd0_unk00 {
+    unsigned char _pad_0[0x8];
+    void* unk08;  // 08
+};
+static_assert(sizeof(Struct_140df1dd0_unk00) == 0x10, "Struct_140df1dd0_unk00 layout");
+}
+
+namespace {
+// Struct_140df1dd0_v13: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140df1dd0_v13 {
+    unsigned char _pad_0[0xA8];
+    void* unkA8;  // A8
+};
+static_assert(sizeof(Struct_140df1dd0_v13) == 0xB0, "Struct_140df1dd0_v13 layout");
+}
+
+namespace {
+// Struct_140df1dd0_v15: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140df1dd0_v15 {
+    unsigned char _pad_0[0x20];
+    unsigned char unk20[0x18];          // 20  src: SHAPE (embedded object: address only)
+    void* unk38;                        // 38
+};
+static_assert(sizeof(Struct_140df1dd0_v15) == 0x40, "Struct_140df1dd0_v15 layout");
+}
+
+namespace {
+struct Struct_140df1dd0_v11;
+}
+namespace {
+// Struct_140df1dd0_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140df1dd0_v6 {
+    unsigned char _pad_0[0x20];
+    unsigned char unk20[0x18];          // 20  src: SHAPE (embedded object: address only)
+    Struct_140df1dd0_v11* unk38;        // 38
+};
+static_assert(sizeof(Struct_140df1dd0_v6) == 0x40, "Struct_140df1dd0_v6 layout");
+}
+
+namespace {
+// Struct_140df1dd0_v11: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140df1dd0_v11 {
+    void* unk00;                        // 00
+    void* unk08;                        // 08
+    unsigned char _pad_10[0x8];
+    Struct_140df1dd0_v11* unk18;        // 18
+    Struct_140df1dd0_v13* unk20;        // 20
+};
+static_assert(sizeof(Struct_140df1dd0_v11) == 0x28, "Struct_140df1dd0_v11 layout");
+}
+extern "C" bool GFxMeshSet_MeshKeyFits(void* obj, unsigned a4, void* a5, unsigned a6);  // 140e67630
+extern "C" void GFxMeshCache_deleteMeshSet(GFxMeshCache* a1, void* node);  // 140df22c0
+
+extern "C" GFxMeshSet* sub_140df1dd0(GFxMeshCache* self, GFxShapeBase* ownerShape, void* instance, unsigned int keyCat, void* keyData, unsigned int keyLen) {
+    Struct_140df1dd0_v6* unk28 = (Struct_140df1dd0_v6*)(void*)ownerShape->unk28;
+    if (unk28) {
+        Struct_140df1dd0_v11* unk38 = unk28->unk38;
+        void** listEnd = (void**)&unk28->unk20;
+        if ((void**)unk38 != listEnd) {
+            Struct_140df1dd0_v13* unk20;
+            for (;;) {
+                if (GFxMeshSet_MeshKeyFits(unk38->unk20, keyCat, keyData, keyLen)) {
+                    ((Struct_140df1dd0_unk00*)unk38->unk00)->unk08 = unk38->unk08;
+                    *(void**)unk38->unk08 = unk38->unk00;
+                    unk38->unk00 = self->CacheQueue;
+                    unk38->unk08 = &self->CacheQueue;
+                    ((Struct_140df1dd0_unk00*)self->CacheQueue)->unk08 = unk38;
+                    self->CacheQueue = unk38;
+                    return (GFxMeshSet*)unk38->unk20;
+                }
+                if (keyCat && ((!self->CacheMorph && keyCat == 2) || (!self->CacheScale9Grid && keyCat == 1))) {
+                    unk20 = unk38->unk20;
+                    if (instance == unk20->unkA8)
+                        break;
+                }
+                unk38 = unk38->unk18;
+                if ((void**)unk38 == listEnd)
+                    return nullptr;
+            }
+            Struct_140df1dd0_v15* shapeCache = (Struct_140df1dd0_v15*)(void*)ownerShape->unk28;
+            if (shapeCache) {
+                void** cachedMeshSet = (void**)shapeCache->unk38;
+                void** ownerListEnd = (void**)&shapeCache->unk20;
+                if (cachedMeshSet != ownerListEnd) {
+                    while (cachedMeshSet[4] != unk20) {
+                        cachedMeshSet = (void**)cachedMeshSet[3];
+                        if (cachedMeshSet == ownerListEnd)
+                            return nullptr;
+                    }
+                    GFxMeshCache_deleteMeshSet(self, cachedMeshSet);
+                }
+            }
+        }
+    }
+    return nullptr;
+}

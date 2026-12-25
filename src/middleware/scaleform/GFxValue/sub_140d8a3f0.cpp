@@ -1,0 +1,57 @@
+// name: GFxEditTextCharacter::GetLineIndexOfChar  // src: GUESS (confidence: medium) (ActionScript getLineIndexOfChar: the line that holds a character, or -1)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_140d8a3f0: vtable-guarded index lookup, result passed as double to sub_140d2e430 (fallback -1.0).
+
+namespace {
+// Struct_140d8a3f0_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140d8a3f0_v3 {
+    unsigned char _pad_0[0x80];
+    unsigned char unk80[0x8];  // 80  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140d8a3f0_v3) == 0x88, "Struct_140d8a3f0_v3 layout");
+}
+
+namespace {
+// Struct_140d8a3f0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140d8a3f0_a1 {
+    unsigned char _pad_0[0x8];
+    void* unk08;                        // 08
+    void* unk10;                        // 10
+    unsigned char _pad_18[0x18];
+    long long unk30;                    // 30
+    int unk38;                          // 38
+    unsigned char _pad_3C[0x4];
+};
+static_assert(sizeof(Struct_140d8a3f0_a1) == 0x40, "Struct_140d8a3f0_a1 layout");
+}
+extern "C" void* GASFnCall_Arg(void* self, unsigned int zero);  // 140d0c7f0
+extern "C" int GASValue_ToInt32(void* p, long long v);  // 140d0dfc0
+extern "C" long long GFxTextDocView_GetLineIndexOfChar(void* p, unsigned long long);  // 140e4d6a0
+extern "C" void GASValue_SetNumber(void* obj, double d);  // 140d2e430
+
+extern "C" void sub_140d8a3f0(Struct_140d8a3f0_a1* self /* src: GUESS (medium) */) {
+    void* unk10 = self->unk10;
+    if (!unk10)
+        return;
+    if ((*(unsigned int (**)(void*))(*(char**)unk10 + 0x10))(unk10) != 4)
+        return;
+    Struct_140d8a3f0_v3* textField = (Struct_140d8a3f0_v3*)self->unk10;
+    if (self->unk38 < 1)
+        return;
+    void* v4 = GASFnCall_Arg(self, 0);
+    int charIndex = GASValue_ToInt32(v4, self->unk30);
+    if (charIndex >= 0) {
+        char* unk80 = (char*)&textField->unk80;
+        if (!textField)
+            unk80 = (char*)0x118;
+        int lineIndex = GFxTextDocView_GetLineIndexOfChar(*(void**)unk80, (unsigned int)charIndex);
+        void* unk08 = self->unk08;
+        if (lineIndex != -1) {
+            GASValue_SetNumber(unk08, (double)(unsigned int)lineIndex);
+            return;
+        }
+        GASValue_SetNumber(unk08, -1.0);
+        return;
+    }
+    GASValue_SetNumber(self->unk08, -1.0);
+}

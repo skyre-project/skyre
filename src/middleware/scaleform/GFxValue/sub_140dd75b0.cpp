@@ -1,0 +1,240 @@
+// name: GFx_GenerateMouseButtonEvents  // src: GUESS (confidence: medium) (compares the present and the last mouse target and button state and sends roll over, roll out, press, release and drag events)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_140dd75b0: per-mouse hover/press tracking update. a2 = slot (+0x00/+0x10 weak refs to the previous /
+// current target, +0x18/+0x1c button masks (now / changed), +0x2c bit 2 = "inside"). For each of a3 mouse
+// buttons fires the rollover / press / release style events (vfunc 0x210 of the target, 12-byte event block) on
+// the current (v7) and previous (v11) targets, then rebinds a2+0x10 to sub_140cf31f0(v7). Retail returns
+// whatever the last call left in rax.
+#include "types/Struct_140d8e120.h"
+#include "types/GMemoryHeap.h"
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_lockWeak_lockWeak: the fields this code uses; src: SHAPE (2 accesses, class not known)
+struct Struct_lockWeak_lockWeak {
+    unsigned char _pad_0[0x8];
+    int unk08;  // 08
+};
+}
+
+namespace {
+// Struct_140dd75b0_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140dd75b0_v11 {
+    unsigned char _pad_0[0x8];
+    int unk08;  // 08
+    unsigned char _pad_C[0xDC];
+    unsigned int unkE8;  // E8
+    unsigned char _pad_EC[0x5];
+    unsigned char unkF1;  // F1
+    unsigned char _pad_F2[0x6];
+};
+static_assert(sizeof(Struct_140dd75b0_v11) == 0xF8, "Struct_140dd75b0_v11 layout");
+}
+
+namespace {
+// Struct_140dd75b0_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140dd75b0_v7 {
+    unsigned char _pad_0[0xE8];
+    unsigned int unkE8;  // E8
+    unsigned char _pad_EC[0x5];
+    unsigned char unkF1;  // F1
+    unsigned char _pad_F2[0x6];
+};
+static_assert(sizeof(Struct_140dd75b0_v7) == 0xF8, "Struct_140dd75b0_v7 layout");
+}
+
+namespace {
+// Struct_140dd75b0_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140dd75b0_a2 {
+    unsigned char _pad_0[0x10];
+    void* unk10;                        // 10
+    unsigned int unk18;                 // 18
+    unsigned int unk1C;                 // 1C
+    unsigned char _pad_20[0xC];
+    unsigned char unk2C;  // 2C
+    unsigned char _pad_2D[0x3];
+};
+static_assert(sizeof(Struct_140dd75b0_a2) == 0x30, "Struct_140dd75b0_a2 layout");
+}
+extern "C" void* GRefCountWeakSupportImpl_CreateWeakProxy(char* self);  // 140cf31f0
+extern "C" long long GRefCountNTSImpl_Release(void* p);  // 140cf3270
+extern "C" GMemoryHeap* DAT_143275ae0;
+
+namespace {
+struct Ev {
+    unsigned type;
+    unsigned z;
+    unsigned short w;
+    unsigned char idx;
+    char a1;
+    unsigned char cnt;
+    unsigned char z2;
+};
+
+inline void dropWeak(void* node) {
+    if (--*(int*)node == 0) {
+        GMemoryHeap* g = GMemory_pGlobalHeap;
+        g->vtbl->Free(g, node);
+    }
+}
+
+inline void fire(char* obj, unsigned type, unsigned char idx, char a1, unsigned char cnt) {
+    Ev e;
+    e.type = type;
+    e.z = 0;
+    e.w = 0;
+    e.idx = idx;
+    e.a1 = a1;
+    e.cnt = cnt;
+    e.z2 = 0;
+    (*(void (**)(char*, Ev*))(*(char**)obj + 0x210))(obj, &e);
+}
+
+// lock a weak-ref node: if it still has a live target take two refs (the caller's release drops one)
+inline char* lockWeak(char** slot) {
+    char* node = *slot;
+    char* t = 0;
+    if (node) {
+        char* o = *(char**)&((Struct_140d8e120*)node)->unk08;
+        if (o) {
+            t = o;
+            ++((Struct_lockWeak_lockWeak*)o)->unk08;
+            ++((Struct_lockWeak_lockWeak*)o)->unk08;
+        } else {
+            dropWeak(node);
+            *slot = 0;
+        }
+    }
+    return t;
+}
+}
+
+extern "C" long long sub_140dd75b0(int a1, Struct_140dd75b0_a2* object /* src: GUESS (low) */, unsigned a3) {
+    Struct_140d8e120* weakProxy = 0;
+    Struct_140dd75b0_v7* v7 = (Struct_140dd75b0_v7*)lockWeak((char**)&object->unk10);
+    if (v7)
+        GRefCountNTSImpl_Release(v7);
+    Struct_140dd75b0_v11* v11 = (Struct_140dd75b0_v11*)lockWeak((char**)object);
+    if (v11)
+        GRefCountNTSImpl_Release(v11);
+    unsigned result = object->unk18;
+    unsigned char index = 0;
+    unsigned changedButtons = object->unk1C ^ object->unk18;
+    bool isSet = (object->unk2C & 4) != 0;
+    char wasHandled = 0;
+    char focusHandled = 0;
+    long long ret = result;
+    if (a3) {
+        while (true) {
+            unsigned buttonBit = (unsigned char)(1 << index);
+            if (((changedButtons >> index) & 1) != 0) {
+                bool toLabel31 = (buttonBit & object->unk1C) == 0;
+                if (!toLabel31) {
+                    if ((buttonBit & object->unk18) == 0 && v7) {
+                        if ((object->unk2C & 4) != 0) {
+                            fire((char*)v7, index ? 0x100000 : 0x800, index, a1, 0);
+                        } else {
+                            if ((v7->unkE8 & 0x2000) == 0)
+                                fire((char*)v7, index ? 0x200000 : 0x1000, index, a1, 0);
+                            wasHandled = 1;
+                        }
+                    }
+                }
+                if (toLabel31 || (buttonBit & object->unk1C) == 0) {
+                    if ((buttonBit & object->unk18) != 0) {
+                        if (v7)
+                            fire((char*)v7, index ? 0x80000 : 0x400, index, a1, 0);
+                        isSet = true;
+                    }
+                }
+            } else if ((buttonBit & object->unk18) != 0) {
+                bool done = false;
+                if ((object->unk2C & 4) != 0) {
+                    if ((char*)v11 != (char*)v7) {
+                        if (v7) {
+                            unsigned char unkF1 = v7->unkF1;
+                            unsigned char v30;
+                            if (unkF1) {
+                                v30 = unkF1 - 1;
+                                v7->unkF1 = v30;
+                            } else {
+                                v30 = 0xff;
+                            }
+                            fire((char*)v7, index ? 0x800000 : 0x10000, index, a1, v30);
+                        }
+                        isSet = false;
+                    }
+                } else if ((char*)v11 == (char*)v7) {
+                    if (v7) {
+                        unsigned char c = v7->unkF1;
+                        v7->unkF1 = c + 1;
+                        fire((char*)v7, index ? 0x400000 : 0x8000, index, a1, c);
+                    }
+                    isSet = true;
+                }
+                if ((!v7 || (v7->unkE8 & 0x2000) != 0) && v11 && (char*)v11 != (char*)v7 &&
+                    (v11->unkE8 & 0x2000) != 0) {
+                    ++v11->unk08;
+                    if (v7)
+                        GRefCountNTSImpl_Release(v7);
+                    unsigned char c = v11->unkF1;
+                    v7 = (Struct_140dd75b0_v7*)v11;
+                    v11->unkF1 = c + 1;
+                    fire((char*)v11, index ? 0x400000 : 0x8000, index, a1, c);
+                    isSet = true;
+                    done = true;
+                }
+                (void)done;
+            }
+            ++index;
+            if (index >= a3) {
+                result = object->unk18;
+                ret = result;
+                focusHandled = wasHandled;
+                break;
+            }
+        }
+    }
+    if (!result && (char*)v11 != (char*)v7) {
+        if (!focusHandled && v7) {
+            unsigned char unkF1 = v7->unkF1;
+            unsigned char v27;
+            if (unkF1) {
+                v27 = unkF1 - 1;
+                v7->unkF1 = v27;
+            } else {
+                v27 = 0xff;
+            }
+            fire((char*)v7, 0x4000, 0, a1, v27);
+        }
+        if (v11)
+            ++v11->unk08;
+        if (v7)
+            ret = GRefCountNTSImpl_Release(v7);
+        v7 = (Struct_140dd75b0_v7*)v11;
+        if (v11) {
+            unsigned char c = v11->unkF1;
+            v11->unkF1 = c + 1;
+            fire((char*)v11, 0x2000, 0, a1, c);
+        }
+        isSet = true;
+    }
+    object->unk2C &= (unsigned char)~4u;
+    object->unk2C |= (unsigned char)(4 * isSet);
+    if (v7) {
+        weakProxy = (Struct_140d8e120*)GRefCountWeakSupportImpl_CreateWeakProxy((char*)v7);
+        Struct_140d8e120* unk10 = (Struct_140d8e120*)object->unk10;
+        if (unk10)
+            dropWeak(unk10);
+    } else {
+        Struct_140d8e120* unk10 = (Struct_140d8e120*)object->unk10;
+        if (unk10)
+            dropWeak(unk10);
+    }
+    object->unk10 = weakProxy;
+    if (v11)
+        GRefCountNTSImpl_Release(v11);
+    if (v7)
+        return GRefCountNTSImpl_Release(v7);
+    return ret;
+}

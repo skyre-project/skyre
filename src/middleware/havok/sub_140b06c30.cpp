@@ -1,0 +1,34 @@
+// name: hkbComputeRotationFromAxisAngleModifier::hkbComputeRotationFromAxisAngleModifier  // src: LE_MAP (??0hkbComputeRotationFromAxisAngleModifier@@IAE@ABV0@@Z, matched by the vtables it references: hkbComputeRotationFromAxisAngleModifier,hkbModifier)
+// copy ctor: hkbComputeRotationFromAxisAngleModifier(const hkbComputeRotationFromAxisAngleModifier& src) (sub_140b06c30)
+#include "types/hkbComputeRotationFromAxisAngleModifier.h"
+#include <intrin.h>
+#include <stdint.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140b06c30_mod: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140b06c30_mod {
+    unsigned char _pad_0[0x48];
+    unsigned char unk48;  // 48
+    unsigned char _pad_49[0x7];
+    unsigned char unk50[0x10];          // 50  src: SHAPE (embedded object: address only)
+    unsigned char unk60[0x10];          // 60  src: SHAPE (embedded object: address only)
+    unsigned int unk70;                 // 70
+};
+static_assert(sizeof(Struct_140b06c30_mod) == 0x74, "Struct_140b06c30_mod layout");
+}
+
+extern "C" void* hkbNode_ctor(void** self, char* src);  // 140adbd30
+extern "C" char DAT_1419de6c8[];
+extern "C" char DAT_1419df3c8[];
+
+extern "C" void* sub_140b06c30(hkbComputeRotationFromAxisAngleModifier* a1, Struct_140b06c30_mod* mod /* name src: FO4_PDB */) {
+    hkbNode_ctor((void**)a1, (char*)mod);
+    (*(void**)a1) = hkbModifier_vftable;
+    *(unsigned char*)&a1->enable = mod->unk48;
+    (*(void**)a1) = DAT_1419df3c8;
+    (*(__m128*)(unsigned char*)&a1->rotationOut) = *(__m128*)mod->unk50;
+    (*(__m128*)(unsigned char*)&a1->axis) = *(__m128*)mod->unk60;
+    *(unsigned int*)&a1->angleDegrees = mod->unk70;
+    return a1;
+}

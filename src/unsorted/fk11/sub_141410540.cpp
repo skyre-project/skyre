@@ -1,0 +1,53 @@
+// name: Init4InlineBuffers  // src: GUESS (confidence: low) (four SubBuf::init calls at offsets 0x0, 0x820, 0x860, 0x900; returns self, constructor-like; owner c)
+// sub_141410540: constructor initializing four inline buffer sub-objects (+0x0, +0x820, +0x860, +0x900)
+#include <stdint.h>
+
+namespace {
+// Struct_141410540_p_2: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_141410540_p_2 {
+    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_141410540_p_2) == 0x8, "Struct_141410540_p_2 layout");
+}
+
+namespace {
+// Struct_141410540_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141410540_p {
+    unsigned char _pad_0[0x820];
+    unsigned char unk820[0x40];         // 820  src: SHAPE (embedded object: address only)
+    unsigned char unk860[0xA0];         // 860  src: SHAPE (embedded object: address only)
+    unsigned char unk900[0x8];          // 900  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_141410540_p) == 0x908, "Struct_141410540_p layout");
+}
+
+// Opaque_141410540_p: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_141410540_p;
+
+namespace {
+struct SubBuf {
+    void* p0;
+    void* p8;
+    void* p10;
+    void* p18;
+    uint8_t b20;
+
+    __forceinline void init() {
+        p0 = 0;
+        p8 = 0;
+        p10 = 0;
+        p18 = 0;
+        b20 = 0;
+        p8 = *(void* volatile*)&p0;
+    }
+};
+}  // namespace
+
+extern "C" void* sub_141410540(Opaque_141410540_p* self) {
+    Struct_141410540_p* p = (Struct_141410540_p*)self;
+    ((SubBuf*)((Struct_141410540_p_2*)p)->unk00)->init();
+    ((SubBuf*)&p->unk820)->init();
+    ((SubBuf*)&p->unk860)->init();
+    ((SubBuf*)&p->unk900)->init();
+    return self;
+}

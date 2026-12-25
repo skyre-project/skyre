@@ -1,0 +1,48 @@
+// name: GASStringManager_CreateStringPart  // src: GUESS (confidence: low) (makes a string from the characters between two pointers; an empty one when they are equal)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_140db33a0: compute clamped length (strlen if a4==0, else a4-a3), fetch pooled string object via sub_140d0a130 or a2's cached empty, store into *a1 with refcount++, return a1
+
+namespace {
+// Struct_140db33a0_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140db33a0_v8 {
+    unsigned char _pad_0[0x10];
+    int unk10;  // 10
+};
+static_assert(sizeof(Struct_140db33a0_v8) == 0x14, "Struct_140db33a0_v8 layout");
+}
+
+namespace {
+// Struct_140db33a0_v7: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140db33a0_v7 {
+    unsigned char _pad_0[0x10];
+    long long unk10;  // 10
+    unsigned char _pad_18[0x4E0];
+    long long unk4F8;  // 4F8
+};
+static_assert(sizeof(Struct_140db33a0_v7) == 0x500, "Struct_140db33a0_v7 layout");
+}
+extern "C" void** GASStringManager_CreateStringNode_0a130(long long p1, char* p2, unsigned long long p3);  // 140d0a130
+
+extern "C" long long* sub_140db33a0(long long* a1, long long* contextPtr /* src: GUESS (medium) */, const char* a3, long long length /* src: GUESS (low) */) {
+    int n;
+    if (length == 0) {
+        unsigned long long v = -1;
+        do {
+            ++v;
+        } while (a3[v]);
+        n = v;
+    } else {
+        n = (unsigned int)length - (unsigned int)(unsigned long long)a3;
+    }
+    int c = n < 0 ? 0 : n;
+    Struct_140db33a0_v7* globalContext = (Struct_140db33a0_v7*)*contextPtr;
+    Struct_140db33a0_v8* unk10;
+    if (c <= 0) {
+        unk10 = (Struct_140db33a0_v8*)globalContext->unk10;
+    } else {
+        unk10 = (Struct_140db33a0_v8*)GASStringManager_CreateStringNode_0a130(globalContext->unk4F8, (char*)a3, (unsigned long long)(long long)c);
+    }
+    *a1 = (long long)unk10;
+    ++unk10->unk10;
+    return a1;
+}

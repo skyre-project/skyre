@@ -1,0 +1,47 @@
+// name: FixedString::Append_14125a110  // src: GUESS (confidence: high) (appends a text with its length, cut off at the size of the buffer with a warning)
+// Append up to (0xC7 - len) bytes of src to fixed-string buffer at a1 (len at +8, data at +0x10); warn on null src.
+#include <stddef.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_14125a110_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14125a110_self {
+    unsigned char _pad_0[0x8];
+    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_14125a110_self) == 0x10, "Struct_14125a110_self layout");
+}
+
+extern "C" void bnet_Logger_Log_bnet_BdkMemoryLogT(void* a, const char* fmt, ...);  // 1412586a0
+extern "C" void bnet_ReportLog_bdk_memory(void* a, const char* fmt, ...);  // 1412586e0
+extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
+extern "C" bool bnet_Logger_IsStarted();  // 14128c380
+extern "C" bool bnet_Logger_IsMuted(unsigned int a, unsigned int b);  // 14128c360
+extern "C" bool bnet_Logger_GoesToReport(unsigned int a, unsigned int b);  // 14128c1a0
+extern "C" void FixedString_WarnUnless_5a520(void* a, bool b, const char* msg);  // 14125a520
+extern "C" void crt_memcpy_s_5ab80(void* dst, size_t n0, const void* src, size_t n1);  // 14125ab80
+extern "C" unsigned int DAT_1420d5024;
+
+extern "C" void sub_14125a110(void* object /* src: GUESS (low) */, const char* a2, size_t a3) {
+    Struct_14125a110_self* self = (Struct_14125a110_self*)object;
+    if (a2) {
+        if (a3) {
+            FixedString_WarnUnless_5a520(object, true, "Source is bigger than available space on buffer");
+            size_t v6 = 0xC7 - *(size_t*)&self->unk08;
+            if (a3 < v6)
+                v6 = a3;
+            crt_memcpy_s_5ab80((char*)self + *(size_t*)&self->unk08 + 0x10, v6, a2, v6);
+            *(size_t*)&self->unk08 += v6;
+            ((char*)self)[*(size_t*)&self->unk08 + 0x10] = 0;
+        }
+    } else if (a3 && !bnet_Logger_IsMuted(g_BSPlatform_BNet_FillContentInfo_index, 3)) {
+        if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(size_t)g_BSPlatform_BNet_FillContentInfo_index) <= 3)
+            bnet_Logger_Log_bnet_BdkMemoryLogT((void*)3,
+                                               "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.",
+                                               "Appending FixedString with nullptr");
+        if (bnet_Logger_GoesToReport(3, g_BSPlatform_BNet_FillContentInfo_index))
+            bnet_ReportLog_bdk_memory((void*)3,
+                                      "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.",
+                                      "Appending FixedString with nullptr");
+    }
+}

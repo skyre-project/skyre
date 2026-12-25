@@ -1,0 +1,65 @@
+// name: hkDataClassDict::addMember  // src: HAVOK_SDK (the callees / constants / strings it shares with a function of a neighbour's object 1.000, 3 matched callees agree; declared void hkDataClassDict::addMember(`anonymous namespace'::InternedString,hkDataObject::Type,A0x0a6ff8e0::InternedStringHandle const &,int,void const *))
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_140c5f4c0: append a 0x28-byte record to the array at this+0x40 (grow if full), addref/release the ref in *a4.
+#include "types/hkDataClassDict.h"
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140c5f4c0_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140c5f4c0_arr {
+    unsigned char _pad_0[0x8];
+    int unk08;  // 08
+};
+static_assert(sizeof(Struct_140c5f4c0_arr) == 0xC, "Struct_140c5f4c0_arr layout");
+}
+
+namespace {
+// Struct_140c5f4c0_a1_unk10: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_140c5f4c0_a1::unk10; class not known)
+struct Struct_140c5f4c0_a1_unk10 {
+    unsigned char _pad_0[0x18];
+    void* unk18;  // 18
+};
+static_assert(sizeof(Struct_140c5f4c0_a1_unk10) == 0x20, "Struct_140c5f4c0_a1_unk10 layout");
+}
+
+namespace {
+// Struct_140c5f4c0_v11: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140c5f4c0_v11 {
+    void* unk00;                        // 00
+    void* unk08;                        // 08
+    void* unk10;                        // 10
+    int unk18;                          // 18
+    int unk1C;                          // 1C
+    void* unk20;                        // 20
+};
+static_assert(sizeof(Struct_140c5f4c0_v11) == 0x28, "Struct_140c5f4c0_v11 layout");
+}
+extern "C" char DAT_1420c8b40[];
+extern "C" void hkReferencedObject_AddReference(void* obj);  // 140aa26b0
+extern "C" void hkReferencedObject_RemoveReference(void* obj);  // 140aa2770
+extern "C" int hkArrayUtil_reserveMore(void* alloc, void* arr, int elemSize);  // 140aa3780
+
+extern "C" void sub_140c5f4c0(hkDataClassDict* self /* src: GUESS (medium) */, void* a2, int a3, void** a4, int a5, void* a6) {
+    hkReferencedObject_AddReference(g_InternedStringRefCounted);
+    if (*a4)
+        hkReferencedObject_AddReference(*a4);
+    hkReferencedObject_RemoveReference(g_InternedStringRefCounted);
+    Struct_140c5f4c0_arr* arr = (Struct_140c5f4c0_arr*)&self->unk40;
+    void* unk08 = *a4;
+    if (arr->unk08 == (self->unk4C & 0x3fffffff))
+        hkArrayUtil_reserveMore(((Struct_140c5f4c0_a1_unk10*)self->unk10)->unk18, arr, 0x28);
+    Struct_140c5f4c0_v11* entry = &((Struct_140c5f4c0_v11*)(*(char**)arr))[arr->unk08];
+    if (entry) {
+        entry->unk00 = a2;
+        if (unk08)
+            hkReferencedObject_AddReference(unk08);
+        entry->unk08 = unk08;
+        entry->unk1C = a5;
+        entry->unk20 = a6;
+        entry->unk10 = 0;
+        entry->unk18 = a3;
+    }
+    ++arr->unk08;
+    if (unk08)
+        hkReferencedObject_RemoveReference(unk08);
+}

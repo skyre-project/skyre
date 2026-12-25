@@ -1,0 +1,55 @@
+// GFxFontDataCompactedGfx: the methods of the class, one per function of the original (docs/code-layout.md).
+// Layout: types/GFxFontDataCompactedGfx.h
+#include "types/GFxFontDataCompactedGfx.h"
+#include <stdint.h>
+namespace {
+// Struct_140e1afe0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140e1afe0_self {
+    unsigned char _pad_0[0x50];
+    void* unk50;  // 50
+    unsigned char _pad_58[0x8];
+    int unk60;                          // 60
+    unsigned int unk64;                 // 64
+    unsigned char _pad_68[0x1C];
+    unsigned int unk84;  // 84
+};
+static_assert(sizeof(Struct_140e1afe0_self) == 0x88, "Struct_140e1afe0_self layout");
+}
+
+// sub_140e1afe0  name: GFxFontDataCompactedGfx::GetKerningAdjustment  // src: SCALEFORM_SDK (slot 9 of GFxFontDataCompactedGfx's vtable 141a3e080 in the GFx 3.3.94 library)
+// sub_140e1afe0: binary search 6-byte kerning table for pair (a2, a3) and scale by 1024.0f / *(uint32_t*)(this + 0x84)
+float GFxFontDataCompactedGfx::GetKerningAdjustment(unsigned int a2, unsigned int a3) {
+    SKD_FN(140e1afe0);
+    Struct_140e1afe0_self* a1 = (Struct_140e1afe0_self*)this;
+    Struct_140e1afe0_self* self = a1;
+    int hi = self->unk60 - 1;
+    int lo = 0;
+    float val;
+
+    if (hi >= 0) {
+        const uint8_t* base = *(const uint8_t**)self->unk50;
+        unsigned int tableOff = self->unk64;
+        for (;;) {
+            int mid = (lo + hi) / 2;
+            unsigned int off = tableOff + 6 * mid;
+            unsigned int k1 = base[off] | ((unsigned int)base[off + 1] << 8);
+            unsigned int off2 = off + 2;
+            unsigned int k2 = base[off2] | ((unsigned int)base[off2 + 1] << 8);
+            if (k1 == a2 && k2 == a3) {
+                unsigned int off4 = off + 4;
+                int16_t raw = base[off4] | ((uint16_t)base[off4 + 1] << 8);
+                val = (float)(int)raw;
+                return (val * 1024.0f) / (float)self->unk84;
+            }
+            bool greater = (k1 == a2) ? (k2 > a3) : (k1 > a2);
+            if (greater)
+                hi = mid - 1;
+            else
+                lo = mid + 1;
+            if (lo > hi)
+                break;
+        }
+    }
+    val = 0.0f;
+    return (val * 1024.0f) / (float)self->unk84;
+}

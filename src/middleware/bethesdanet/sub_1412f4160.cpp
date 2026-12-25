@@ -1,0 +1,90 @@
+// name: BSPlatform::StringRecord58::StringRecord58_Copy  // src: GUESS (confidence: low) (copy-construct a record from a2, init two BSString fields via BSString::Set, return a1)
+// sub_1412f4160: copy-construct a record from a2, init two BSString fields via sub_14010d710, return a1.
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_1412f4160_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1412f4160_a1 {
+    unsigned long long unk00;           // 00
+    unsigned char unk08;                // 08
+    unsigned char _pad_9[0x7];
+    unsigned long long unk10;           // 10
+    unsigned long long unk18;           // 18
+    unsigned long long unk20;           // 20
+    unsigned long long unk28;           // 28
+    unsigned int unk30;                 // 30
+    unsigned char _pad_34[0x4];
+    unsigned char unk38[0x8];  // 38  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1412f4160_a1) == 0x40, "Struct_1412f4160_a1 layout");
+}
+
+namespace {
+// Struct_1412f4160_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1412f4160_a2 {
+    unsigned long long unk00;           // 00
+    unsigned char unk08;                // 08
+    unsigned char _pad_9[0x7];
+    unsigned long long unk10;           // 10
+    unsigned long long unk18;           // 18
+    unsigned long long unk20;           // 20
+    unsigned long long unk28;           // 28
+    unsigned int unk30;                 // 30
+    unsigned char _pad_34[0x4];
+    char* unk38;  // 38
+    unsigned char _pad_40[0x8];
+    char* unk48;  // 48
+};
+static_assert(sizeof(Struct_1412f4160_a2) == 0x50, "Struct_1412f4160_a2 layout");
+}
+
+namespace {
+// Struct_1412f4160_d: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1412f4160_d {
+    unsigned char _pad_0[0x28];
+    unsigned long long unk28;           // 28
+    unsigned int unk30;                 // 30
+    unsigned char _pad_34[0x4];
+};
+static_assert(sizeof(Struct_1412f4160_d) == 0x38, "Struct_1412f4160_d layout");
+}
+
+namespace {
+// Struct_1412f4160_s0: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1412f4160_s0 {
+    unsigned long long unk00;           // 00
+    unsigned int unk08;                 // 08
+    unsigned char _pad_C[0x4];
+};
+static_assert(sizeof(Struct_1412f4160_s0) == 0x10, "Struct_1412f4160_s0 layout");
+}
+struct BSStr;
+extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
+extern "C" char DAT_141b58020[];
+
+extern "C" char* sub_1412f4160(Struct_1412f4160_a1* a1, Struct_1412f4160_a2* a2) {
+    a1->unk00 = a2->unk00;
+    a1->unk08 = a2->unk08;
+    a1->unk10 = a2->unk10;
+    a1->unk18 = a2->unk18;
+    Struct_1412f4160_d* d = (Struct_1412f4160_d*)&a1->unk20;
+    a1->unk20 = a2->unk20;
+    a1->unk28 = a2->unk28;
+    a1->unk30 = a2->unk30;
+    Struct_1412f4160_s0* s0 = (Struct_1412f4160_s0*)&a1->unk38;
+    s0->unk00 = 0;
+    s0->unk08 = 0;
+    char* src = a2->unk38;
+    const char* p = str_Empty_19;
+    if (src)
+        p = src;
+    BSString_Set_0d710((BSStr*)s0, p, 0);
+    d->unk28 = 0;
+    d->unk30 = 0;
+    const char* q = str_Empty_19;
+    char* t = a2->unk48;
+    if (t)
+        q = t;
+    BSString_Set_0d710((BSStr*)&d->unk28, q, 0);
+    return (char*)a1;
+}

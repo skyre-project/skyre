@@ -1,0 +1,12 @@
+// name: hkKdTreeBundleCastCollector::~hkKdTreeBundleCastCollector  // src: EXE (RTTI: slot 0 of hkKdTreeBundleCastCollector's vtable, the deleting destructor)
+// sub_14115ca80: hkKdTreeBundleCastCollector scalar deleting dtor (set vptr; if (flags&1) free(this, 8)); returns this.
+#include "types/hkKdTreeBundleCastCollector.h"
+extern "C" void operator_delete_sized();  // 1415a743c
+extern "C" char DAT_141a995f8[];
+
+extern "C" void* sub_14115ca80(hkKdTreeBundleCastCollector* a1, char a2) {
+    *(void**)a1 = DAT_141a995f8;
+    if ((a2 & 1) != 0)
+        ((void (*)(void*, unsigned))operator_delete_sized)(a1, 8);
+    return a1;
+}

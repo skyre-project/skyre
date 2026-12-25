@@ -1,0 +1,27 @@
+// name: BSTArray::RemoveElements_1405ff740  // src: GUESS (confidence: medium) (if count==a3 clear count (when base set) and return count; else shift-remove a3 elems via ArrayBase::MoveElements and count-=a3)
+// sub_1405ff740: if count==a3 clear count (when base set) and return count; else shift-remove a3 elems via sub_140ce0980 and count-=a3.
+
+namespace {
+// Struct_1405ff740_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1405ff740_a1 {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x8];
+    int unk10;  // 10
+    unsigned char _pad_14[0x4];
+};
+static_assert(sizeof(Struct_1405ff740_a1) == 0x18, "Struct_1405ff740_a1 layout");
+}
+extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
+
+extern "C" __int64 sub_1405ff740(Struct_1405ff740_a1* self /* src: GUESS (medium) */, int a2, int removeCount /* src: GUESS (medium) */) {
+    unsigned int cnt = self->unk10;
+    char* base = (char*)self->unk00;
+    if (removeCount == (int)cnt) {
+        if (base)
+            self->unk10 = 0;
+        return cnt;
+    }
+    BSTArrayBase_MoveItems(&self->unk10, base, a2, a2 + removeCount, (int)cnt - a2 - removeCount, 8);
+    self->unk10 -= removeCount;
+    return 0;
+}

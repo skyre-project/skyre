@@ -1,0 +1,32 @@
+// name: bnet::NewRequest_0x23040_1412d85d0  // src: GUESS (confidence: medium) (allocates 0x23040 bytes and constructs the request with a new reference to the client)
+#include <intrin.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_1412d85d0_r9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1412d85d0_r9 {
+    unsigned char _pad_0[0x8];
+    int unk08;  // 08
+};
+static_assert(sizeof(Struct_1412d85d0_r9) == 0xC, "Struct_1412d85d0_r9 layout");
+}
+// sub_1412d85d0: allocate 0x23040 block, copy a1 pair (addref second), forward to sub_141351f00
+extern "C" void* DAT_143356368;
+extern "C" long long UGCCollectionRequest_ctor_51f00(void* self, long long* pair, long long x, long long a3);  // 141351f00
+
+extern "C" long long sub_1412d85d0(long long* a1, long long* a2, long long a3) {
+    void* blk = ((void* (*)(unsigned int))g_bnet_ModDetails_dtor_pItem)(0x23040);
+    long long v[2];
+    v[0] = 0;
+    v[1] = 0;
+    Struct_1412d85d0_r9* r9 = (Struct_1412d85d0_r9*)a1[1];
+    if (r9) {
+        _InterlockedIncrement((volatile long*)&r9->unk08);
+        r9 = (Struct_1412d85d0_r9*)a1[1];
+    }
+    long long x = *a1;
+    long long y = *a2;
+    v[1] = (long long)r9;
+    v[0] = x;
+    return UGCCollectionRequest_ctor_51f00(blk, v, y, a3);
+}

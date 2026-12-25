@@ -1,0 +1,53 @@
+// name: BSTScatterTable::Clear  // src: GUESS (confidence: medium) (walks 0x18-byte entries, runs value dtor, releases BSFixedString key, frees array via ScrapHeap allo)
+// sub_1414a8220 -- scatter-table clear/dtor helper (function tables): for every live entry (next @+0x10 != 0) run the value dtor
+// (sub_1414a8750), clear the link and release the BSFixedString key; then free the array through the table's allocator
+// and zero capacity/free-count/free-index.
+extern "C" void EmptyFunction_a8750(void*, void*);  // 1414a8750
+extern "C" void BSFixedString_Release(void*);  // 140eb1100
+extern "C" void ScrapHeap_Deallocate(void*, void*);  // 140cdfc60: ScrapHeap::Deallocate
+#define T(x) try { x } catch (...) { throw; }
+namespace {
+// Struct_1414a8220_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix (array stride 0x18); src: SHAPE (class not known)
+struct Struct_1414a8220_entry {
+    unsigned char unk00[0x8];           // 00  src: SHAPE (embedded object: address only)
+    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    void* unk10;                        // 10
+};
+static_assert(sizeof(Struct_1414a8220_entry) == 0x18, "Struct_1414a8220_entry layout");
+// Struct_1414a8220_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1414a8220_table {
+    unsigned char _pad_0[0x4];
+    int unk04;                          // 04  (cleared together with +08 by one 8-byte store)
+    int unk08;                          // 08
+    int unk0C;                          // 0C
+    unsigned char _pad_10[0x8];
+    void* unk18;                        // 18
+    Struct_1414a8220_entry* unk20;      // 20
+};
+static_assert(sizeof(Struct_1414a8220_table) == 0x28, "Struct_1414a8220_table layout");
+}
+extern "C" void sub_1414a8220(Struct_1414a8220_table* table /* src: GUESS (medium) */) {
+  Struct_1414a8220_entry* entry = table->unk20;  // src: GUESS (medium) first entry of the array
+  if (entry) {
+    int remaining = table->unk04;  // src: GUESS (medium) live slot count
+    if (remaining) {
+      do {
+        --remaining;
+        if (entry->unk10) {  // src: GUESS (medium) entry is live when link is set
+          T(EmptyFunction_a8750(entry, &entry->unk08);)
+          entry->unk10 = 0;
+          T(BSFixedString_Release(entry);)
+        }
+        ++entry;
+      } while (remaining);
+      entry = table->unk20;
+    }
+    T(ScrapHeap_Deallocate(table->unk18, entry);)  // release array through the table allocator
+    *(long long*)&table->unk04 = 0;
+    table->unk20 = 0;
+    table->unk0C = 0;
+  } else {
+    *(long long*)&table->unk04 = 0;
+    table->unk0C = 0;
+  }
+}

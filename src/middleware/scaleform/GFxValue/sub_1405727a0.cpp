@@ -1,0 +1,268 @@
+// name: ContentMenu_OnLoginError  // src: GUESS (confidence: medium) (takes the text for an error code and shows the login screen again or the error page)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// Create-account / login error handler (ContentMenu): resolves the localized error text for code a2 into
+// a BSString, hides the spinner, and either re-shows the login screen (code class reported by sub_140992430:
+// invokes the Flash method "ShowLoginScreen_AfterFailure" with the text) or builds and shows a MessageBoxData
+// (message "$CreateAcct_BNET_CANNOT_CONNECT", one "$CONTINUE" button, error callback bound to this menu).
+#include "types/MessageBoxData.h"
+#include "types/ContentMenu__errorCallback.h"
+#include <intrin.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_1405727a0_old: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1405727a0_old {
+    unsigned char _pad_0[0x8];
+    int unk08;  // 08
+};
+static_assert(sizeof(Struct_1405727a0_old) == 0xC, "Struct_1405727a0_old layout");
+}
+
+namespace {
+// Struct_1405727a0_unk1B8: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1405727a0_unk1B8 {
+    unsigned char _pad_0[0x20];
+    unsigned char unk20[0x18];          // 20  src: SHAPE (embedded object: address only)
+    unsigned int unk38;                 // 38
+    unsigned char _pad_3C[0xC];
+    unsigned int unk48;  // 48
+};
+static_assert(sizeof(Struct_1405727a0_unk1B8) == 0x4C, "Struct_1405727a0_unk1B8 layout");
+}
+
+namespace {
+// Struct_1405727a0_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1405727a0_arr {
+    unsigned char _pad_0[0x8];
+    unsigned int unk08;  // 08
+    unsigned char _pad_C[0x4];
+    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1405727a0_arr) == 0x18, "Struct_1405727a0_arr layout");
+}
+
+namespace {
+// Struct_1405727a0_mb: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1405727a0_mb {
+    unsigned char _pad_0[0x40];
+    char* unk40;  // 40
+};
+static_assert(sizeof(Struct_1405727a0_mb) == 0x48, "Struct_1405727a0_mb layout");
+}
+
+namespace {
+// Struct_1405727a0_v25: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1405727a0_v25 {
+    char* unk00;                        // 00
+    unsigned short unk08;               // 08
+    unsigned short unk0A;               // 0A
+    unsigned char _pad_C[0x4];
+};
+static_assert(sizeof(Struct_1405727a0_v25) == 0x10, "Struct_1405727a0_v25 layout");
+}
+
+namespace {
+// Struct_1405727a0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1405727a0_a1 {
+    unsigned char _pad_0[0x68];
+    long long unk68;                    // 68
+    unsigned int unk70;                 // 70
+    unsigned char _pad_74[0x4];
+    long long unk78;  // 78
+    unsigned char _pad_80[0x7D];
+    unsigned char unkFD;  // FD
+    unsigned char _pad_FE[0xBA];
+    void* unk1B8;  // 1B8
+};
+static_assert(sizeof(Struct_1405727a0_a1) == 0x1C0, "Struct_1405727a0_a1 layout");
+}
+
+extern "C" {
+const char* BSPlatform_BSBethesdaPlatform_GetBNetResultString(unsigned code);
+bool BSString_Set_0d710(void* str, const char* src, unsigned reserve);
+unsigned GetShownMenuErrorCode(unsigned code);
+bool sub_140992430(unsigned code);
+void sub_1405f3ce0(long long singleton);
+extern "C" void GFxValue_ObjectInterface_Invoke(long long movie, long long clip, long long, const char* method, void* args, int nargs, bool flag);  // 140cf6160
+void GFxValue_ObjectInterface_ObjectRelease(long long a, void* b, const char* c);
+void sub_14060f790();
+void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);
+void MemoryManager_Deallocate_de6a0(char* mm, void* p, bool aligned);
+void MemoryManager_OneTimeInit(char* mm, volatile int* once);
+void BSTArrayBase_ctor(void* p);
+void BSTArrayHeapAllocator_ctor(void* p);
+unsigned BSTArrayBase_AddUninitialized(void* arr, void* allocFunctor, unsigned count, unsigned elemSize);
+extern "C" int crt_memmove_s_0c1d0(void* dest, unsigned long long destSize, const void* src, unsigned long long count);  // 14010c1d0
+int crt_memcpy_s_0c240(void* dst, unsigned long long cap, const void* src, unsigned long long n);
+void MessageBoxMenu_QueueMessage(long long messageBox);
+
+extern long long DAT_1432049c0;
+extern char DAT_14369a810[];
+extern volatile int DAT_14369ac98;
+extern char DAT_1418eec40[];  // MessageBoxData vftable
+extern char DAT_1418eedd8[];  // ContentMenu::errorCallback vftable
+extern char DAT_1417e16e8[];  // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> vftable
+extern char DAT_1417e1408[];  // BSTArrayBase::IAllocatorFunctor vftable
+}
+
+namespace {
+__forceinline void* poolAlloc(unsigned size) {
+    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_OneTimeInit(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    return MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, size, 0, false);
+}
+__forceinline void poolFree(void* p) {
+    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_OneTimeInit(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    MemoryManager_Deallocate_de6a0(MemoryManager_Instance_cbuffer, p, false);
+}
+
+struct TextHolder {
+    const char* p;
+    int len;
+    ~TextHolder() {
+        if (p) poolFree((void*)p);
+    }
+};
+
+// memcpy_s / memmove_s choice with the retail overlap test (dst > src && dst <= src + n -> memmove_s).
+__forceinline void copyChecked(char* dst, unsigned cap, const char* src, unsigned n) {
+    bool eq = dst == src;
+    if (dst > src) {
+        if (dst <= src + n) {
+            crt_memmove_s_0c1d0(dst, cap, src, n);
+            return;
+        }
+        eq = false;
+    }
+    if (!eq) crt_memcpy_s_0c240(dst, cap, src, n);
+}
+
+struct CtorVtbl {
+    void** vt;
+};
+}
+
+extern "C" void sub_1405727a0(Struct_1405727a0_a1* object /* src: GUESS (low) */, unsigned a2) {
+    TextHolder text;
+    text.p = 0;
+    text.len = 0;
+    BSString_Set_0d710(&text, BSPlatform_BSBethesdaPlatform_GetBNetResultString(a2), 0);
+    unsigned shownMenuErrorCode = GetShownMenuErrorCode(a2);
+    BSString_Set_0d710(&text, BSPlatform_BSBethesdaPlatform_GetBNetResultString(shownMenuErrorCode), 0);
+    object->unkFD = 0;
+    sub_1405f3ce0(g_pRequester);
+    if (sub_140992430(shownMenuErrorCode)) {
+        const char* s = text.p ? text.p : "";
+        struct {
+            long long v38;
+            unsigned v39;
+            const char* v40;
+        } arg;
+        arg.v38 = 0;
+        arg.v39 = 4;
+        arg.v40 = s;
+        GFxValue_ObjectInterface_Invoke(object->unk68, object->unk78, 0, "ShowLoginScreen_AfterFailure", &arg, 1,
+                                        (object->unk70 & 0x8F) == 8);
+        if (arg.v39 & 0x40) GFxValue_ObjectInterface_ObjectRelease(arg.v38, &arg.v38, arg.v40);
+        return;
+    }
+    GFxValue_ObjectInterface_Invoke(object->unk68, object->unk78, 0, "HideSpinner", 0, 0,
+                                    (object->unk70 & 0x8F) == 8);
+    sub_14060f790();
+
+    // new MessageBoxData
+    MessageBoxData* messageBoxData = (MessageBoxData*)poolAlloc(0x50);
+    if (messageBoxData) {
+        messageBoxData->unk08 = 0;
+        *(char**)messageBoxData = DAT_1418eec40;
+        messageBoxData->bodyText.data = nullptr;
+        *(unsigned int*)&messageBoxData->bodyText.size = 0;
+        BSTArrayHeapAllocator_ctor(&messageBoxData->buttonText);
+        BSTArrayBase_ctor(&messageBoxData->buttonText.size);
+        messageBoxData->warningType = 0;
+        *(unsigned int*)&messageBoxData->cancelButtonIndex = 0xFFFFFFFFu;
+        messageBoxData->callback = nullptr;
+        *(unsigned long long*)&messageBoxData->menuDepth = 0xA;
+    }
+    object->unk1B8 = messageBoxData;
+
+    // message text "$CreateAcct_BNET_CANNOT_CONNECT" (31 chars) into the 32-byte BSString at +0x10
+    unsigned copyLength = 0x1F;
+    char* data = messageBoxData->bodyText.data;
+    unsigned capacity = messageBoxData->bodyText.capacity;
+    char* v15 = data;
+    char* newData = data;
+    unsigned curCapacity = 0x20;
+    if ((unsigned short)capacity < 0x20u) {
+        char* nb = (char*)poolAlloc(0x20);
+        messageBoxData->bodyText.data = nb;
+        capacity = nb != 0 ? 0x20 : 0;
+        messageBoxData->bodyText.capacity = capacity;
+        if (capacity < 0x20) curCapacity = capacity;
+        v15 = messageBoxData->bodyText.data;
+        newData = v15;
+        if (curCapacity <= 0x1F) copyLength = curCapacity - 1;
+    }
+    unsigned short unk08 = 0xFFFF;
+    if (v15) {
+        if (!(unsigned short)capacity) {
+            messageBoxData->bodyText.size = 0;
+        } else {
+            copyChecked(v15, (unsigned short)capacity, "$CreateAcct_BNET_CANNOT_CONNECT", copyLength);
+            *(char*)(copyLength + messageBoxData->bodyText.data) = 0;
+            unsigned short size = 0xFFFF;
+            if (copyLength <= 0xFFFF) size = copyLength;
+            messageBoxData->bodyText.size = size;
+            newData = messageBoxData->bodyText.data;
+        }
+        if (data != newData && data) poolFree(data);
+    }
+
+    // button "$CONTINUE"
+    ((Struct_1405727a0_unk1B8*)object->unk1B8)->unk38 = 0x19;
+    Struct_1405727a0_arr* arr = (Struct_1405727a0_arr*)((Struct_1405727a0_unk1B8*)object->unk1B8)->unk20;
+    void* functor[2] = {BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, (char*)arr};
+    unsigned idx = BSTArrayBase_AddUninitialized(&arr->unk10, functor, arr->unk08, 0x10);
+    functor[0] = BSTArrayBase_IAllocatorFunctor_vftable;
+    if (idx != 0xFFFFFFFFu) {
+        Struct_1405727a0_v25* newButton = &((Struct_1405727a0_v25*)(*(char**)arr))[idx];
+        newButton->unk00 = 0;
+        *(unsigned*)&newButton->unk08 = 0;
+        char* b = (char*)poolAlloc(0xA);
+        newButton->unk00 = b;
+        unsigned unk0A = b != 0 ? 0xA : 0;
+        newButton->unk0A = unk0A;
+        unsigned curUnk0A = 0xA;
+        if (unk0A < 0xA) curUnk0A = unk0A;
+        char* unk00 = newButton->unk00;
+        unsigned lineLength = 9;
+        if (curUnk0A <= 9) lineLength = curUnk0A - 1;
+        if (unk00) {
+            if (unk0A) {
+                copyChecked(unk00, unk0A, "$CONTINUE", lineLength);
+                *(char*)(lineLength + newButton->unk00) = 0;
+                if (lineLength <= 0xFFFF) unk08 = lineLength;
+                newButton->unk08 = unk08;
+            } else {
+                newButton->unk08 = 0;
+            }
+        }
+    }
+
+    // error callback (refcounted, bound to this menu)
+    ContentMenu__errorCallback* cb = (ContentMenu__errorCallback*)poolAlloc(0x18);
+    if (cb) {
+        cb->_refCount = 0;
+        *(char**)cb = DAT_1418eedd8;
+        cb->unk10 = object;
+    }
+    Struct_1405727a0_mb* mb = (Struct_1405727a0_mb*)object->unk1B8;
+    Struct_1405727a0_old* old = (Struct_1405727a0_old*)mb->unk40;
+    if ((char*)cb != (char*)old) {
+        if (cb) _InterlockedIncrement((volatile long*)&cb->_refCount);
+        mb->unk40 = (char*)cb;
+        if (old && _InterlockedExchangeAdd((volatile long*)&old->unk08, -1) == 1)
+            (**(void (***)(char*, int))old)((char*)old, 1);
+    }
+    ((Struct_1405727a0_unk1B8*)object->unk1B8)->unk48 = 0xA;
+    MessageBoxMenu_QueueMessage((long long)object->unk1B8);
+}

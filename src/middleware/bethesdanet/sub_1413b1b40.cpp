@@ -1,0 +1,173 @@
+// name: bnet::SessionLoginTask::SessionLoginTask  // src: GUESS (confidence: medium) (bnet object ctor. Builds the base (StepsOperation::StepsOperation) from a copy of the shared pair *a2, installs the three vtables (+0, +0x18, +0x120))
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_1413b1b40: bnet object ctor. Builds the base (sub_141431f40) from a copy of the shared pair *a2, installs the three
+// vtables (+0, +0x18, +0x120), creates a 0x4d0-byte state block and a 0x23048-byte worker (sub_141435330) wrapped in
+// {obj, deleter} holders, moves the worker holder through sub_1413e55a0 and, if the lookup at a1+0x158 (sub_141305a60)
+// yields a non-null entry, hands the holder to sub_141382d60(a1+0x18) else runs its deleter. Releases a2's control block.
+#include <intrin.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_1413b1b40_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1413b1b40_a1 {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x10];
+    void* unk18;  // 18
+    unsigned char _pad_20[0x100];
+    void* unk120;  // 120
+    unsigned char _pad_128[0x30];
+    unsigned char unk158[0x8];  // 158  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1413b1b40_a1) == 0x160, "Struct_1413b1b40_a1 layout");
+}
+
+namespace {
+// Struct_1413b1b40_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1413b1b40_v10 {
+    void* unk00;                        // 00
+    char* unk08;                        // 08
+    void* unk10;                        // 10
+    void* unk18;                        // 18
+    char* unk20;                        // 20
+    unsigned char _pad_28[0x50];
+    long long unk78;                    // 78
+    long long unk80;                    // 80
+    long long unk88;                    // 88
+    long long unk90;                    // 90
+    long long unk98;                    // 98
+    unsigned char _pad_A0[0x8];
+    long long unkA8;                    // A8
+    char unkB0;                         // B0
+    unsigned char _pad_B1[0x207];
+    long long unk2B8;                   // 2B8
+    char unk2C0;                        // 2C0
+    unsigned char _pad_2C1[0x1FF];
+    long long unk4C0;                   // 4C0
+    char unk4C8;                        // 4C8
+    unsigned char _pad_4C9[0x7];
+};
+static_assert(sizeof(Struct_1413b1b40_v10) == 0x4D0, "Struct_1413b1b40_v10 layout");
+}
+
+extern "C" char vtbl_141b04b80[];
+extern "C" char vtbl_141b04bd0[];
+extern "C" char vtbl_141b04be0[];
+extern "C" char vtbl_141b04c28[];
+extern "C" char vtbl_141ae91c0[];
+extern "C" void* (*DAT_143356368)(unsigned int);
+
+extern "C" void* StepsOperation_ctor(void* a1, void* a2, long long a3, long long a4, long long a5, unsigned char a6);  // 141431f40
+extern "C" unsigned bnet_User_GetBaseLanguage_Locked(char* a1);  // 141305850
+extern "C" void DestroyObject_b2110(void*** a);  // 1413b2110
+extern "C" void* bnet_DeleteObject_0b720(void* a1);  // 14130b720
+extern "C" void* bnet_Session_ExternalAuthRequest_ctor(void* a1, void* a2, void* a3, void* a4);  // 141435330
+extern "C" void bnet_DeleteSessionTokenRequest_b1960(char* a1);  // 1413b1960
+extern "C" void** sub_1413e55a0(void** out, void** target, void* arg);
+extern "C" long long* bnet_unknown_GetShared(void* self, void* out);  // 141305a60
+extern "C" void sub_141382d60(char* thisAdj, void* h);
+
+namespace {
+struct Pair {
+    void* obj;
+    void (*fn)(void*);
+};
+struct Shared {
+    void* p;
+    volatile long* c;
+};
+struct Req {
+    int id;
+    char flag;
+};
+
+__forceinline void Release(volatile long* c) {
+    if (c) {
+        if (_InterlockedExchangeAdd(c + 2, -1) == 1) {
+            (**(void (***)(volatile long*))c)(c);
+            if (_InterlockedExchangeAdd(c + 3, -1) == 1)
+                (*(void (**)(volatile long*))(*(char**)c + 8))(c);
+        }
+    }
+}
+}
+
+extern "C" char* sub_1413b1b40(Struct_1413b1b40_a1* self, void** a2, void* a3, long long a4, long long a5, long long a6) {
+    Shared shared = {0, 0};
+    volatile long* controlBlock = (volatile long*)a2[1];
+    if (controlBlock) {
+        _InterlockedIncrement(controlBlock + 2);
+        controlBlock = (volatile long*)a2[1];
+    }
+    shared.p = a2[0];
+    shared.c = controlBlock;
+    StepsOperation_ctor(self, &shared, a4, a5, a6, 0);
+    self->unk00 = vtbl_141b04b80;
+    self->unk18 = vtbl_141b04bd0;
+    self->unk120 = vtbl_141b04be0;
+    unsigned baseLanguage = bnet_User_GetBaseLanguage_Locked((char*)a2[0]);
+    Struct_1413b1b40_v10* object = (Struct_1413b1b40_v10*)g_bnet_ModDetails_dtor_pItem(0x4D0);
+    object->unk20 = (char*)self;
+    object->unk18 = vtbl_141b04c28;
+    object->unk08 = (char*)&object->unk18;
+    object->unk10 = (void*)DestroyObject_b2110;
+    object->unk78 = -1;
+    object->unk80 = 0;
+    object->unk88 = 0;
+    object->unk90 = 0;
+    object->unk98 = -1;
+    object->unkA8 = 0;
+    object->unkB0 = 0;
+    object->unk2B8 = 0;
+    object->unk2C0 = 0;
+    object->unk4C0 = 0;
+    object->unk4C8 = 0;
+    object->unk00 = vtbl_141ae91c0;
+    Pair pair;
+    pair.obj = object;
+    pair.fn = (void (*)(void*))bnet_DeleteObject_0b720;
+    void* v11 = g_bnet_ModDetails_dtor_pItem(0x23048);
+    Req req;
+    req.flag = 1;
+    req.id = baseLanguage;
+    Pair v21;
+    v21.obj = bnet_Session_ExternalAuthRequest_ctor(v11, a3, &req, &pair);
+    v21.fn = (void (*)(void*))bnet_DeleteSessionTokenRequest_b1960;
+    Pair v27;
+    long long unusedTask = 0, unusedDeleter = 0;
+    (void)unusedTask;
+    (void)unusedDeleter;
+    void** httpTask = sub_1413e55a0((void**)&v27, (void**)&v21, 0);
+    Pair taskHolder;
+    taskHolder.obj = httpTask[0];
+    taskHolder.fn = (void (*)(void*))httpTask[1];
+    httpTask[0] = 0;
+    httpTask[1] = 0;
+    Shared sharedStorage;
+    long long sharedObject = *bnet_unknown_GetShared(&self->unk158, &sharedStorage);
+    Release(sharedStorage.c);
+    if (sharedObject) {
+        Pair v26;
+        v26.obj = taskHolder.obj;
+        v26.fn = taskHolder.fn;
+        taskHolder.obj = 0;
+        taskHolder.fn = 0;
+        sub_141382d60((char*)&self->unk18, &v26);
+        if (taskHolder.fn) {
+            taskHolder.fn(taskHolder.obj);
+            taskHolder.obj = 0;
+        }
+    } else if (taskHolder.fn) {
+        taskHolder.fn(taskHolder.obj);
+        taskHolder.obj = 0;
+    }
+    if (v27.fn)
+        v27.fn(v27.obj);
+    v27.obj = 0;
+    if (v21.fn)
+        v21.fn(v21.obj);
+    v21.obj = 0;
+    if (pair.fn)
+        pair.fn(pair.obj);
+    Release((volatile long*)a2[1]);
+    return (char*)self;
+}

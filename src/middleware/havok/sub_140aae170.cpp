@@ -1,0 +1,13 @@
+// name: hkStringBuf::setJoin  // src: HAVOK_SDK (between matched neighbours of the same object 0.771, 1 matched callees agree; the same name in the 2010.2.0-r1 x86 libraries; declared void hkStringBuf::setJoin(char const *,char const *,char const *,char const *,char const *,char const *))
+// sub_140aae170: calls sub_140aadce0(a1), then tail-jumps to sub_140aae040 with the same seven arguments.
+#include "types/hkStringBuf.h"
+#include <windows.h>
+
+extern "C" void hkStringBuf_clear(char* a);  // 140aadce0
+extern "C" void* hkStringBuf_appendJoin(char* a1, const void* a2, long long a3, long long a4, long long a5, long long a6, long long a7);  // 140aae040
+
+struct Opaque_140aae170_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
+extern "C" void* sub_140aae170(hkStringBuf* a1, const Opaque_140aae170_a2* s0 /* name src: FO4_PDB */, long long s1 /* name src: FO4_PDB */, long long s2 /* name src: FO4_PDB */, long long s3 /* name src: FO4_PDB */, long long s4 /* name src: FO4_PDB */, long long s5 /* name src: FO4_PDB */) {
+    hkStringBuf_clear((char*)a1);
+    return hkStringBuf_appendJoin((char*)a1, s0, s1, s2, s3, s4, s5);
+}

@@ -1,0 +1,25 @@
+// name: hkpWorldOperationUtil::splitSimulationIslands  // src: HAVOK_SDK (between matched neighbours of the same object 0.795; the same declaration in the 2010.2.0-r1 x86 libraries; declared static void hkpWorldOperationUtil::splitSimulationIslands(hkpWorld *))
+// sub_140b60870: if flag at +0x148 set, for i = count-1 down to 0 call sub_140b608c0(self, elem) on elems with (elem->+0x31)&3.
+#include "types/hkpWorld.h"
+
+namespace {
+// Struct_140b60870_e: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140b60870_e {
+    unsigned char _pad_0[0x31];
+    unsigned char unk31;  // 31
+};
+static_assert(sizeof(Struct_140b60870_e) == 0x32, "Struct_140b60870_e layout");
+}
+extern "C" void hkpWorldOperationUtil_updateIslandActiveState(char* self, char* a);  // 140b608c0
+
+extern "C" void sub_140b60870(hkpWorld* a1) {
+    hkpWorld* const self_ = a1;
+    if (*(unsigned char*)&self_->wantSimulationIslands) {
+        int v2 = self_->activeSimulationIslands.size - 1;
+        for (long long i = v2; i >= 0; --i) {
+            Struct_140b60870_e* e = (Struct_140b60870_e*)((char**)self_->activeSimulationIslands.data)[i];
+            if ((e->unk31 & 3) != 0)
+                hkpWorldOperationUtil_updateIslandActiveState((char*)a1, (char*)e);
+        }
+    }
+}

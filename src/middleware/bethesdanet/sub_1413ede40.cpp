@@ -1,0 +1,115 @@
+// name: bnet::Json::ReadString  // src: GUESS (confidence: high) (JSON field-to-string reader and unescaper)
+// sub_1413ede40: JSON field-to-string reader and unescaper.
+#include <stddef.h>
+#include <stdint.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_1413ede40_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1413ede40_a3 {
+    unsigned char _pad_0[0x8];
+    long long unk08;  // 08
+};
+static_assert(sizeof(Struct_1413ede40_a3) == 0x10, "Struct_1413ede40_a3 layout");
+}
+
+extern "C" int bnet_JsonNode_ReadStringView(void* a, void* b, unsigned long long* out);  // 1413e71d0
+extern "C" long long UnescapeJsonUnicode_Append_f34b0(char* a1, long long a2, char* a3, ...);  // 1413f34b0
+extern "C" void FixedString_WarnUnless_5a2a0(void* a1, bool a2, const char* a3);  // 14125a2a0
+extern "C" int crt_memcpy_s_06000(void* a1, size_t a2, const void* a3, size_t a4);  // 141406000
+extern "C" char* FixedText512_Format(char* buf, const char* fmt, ...);  // 1413a06d0
+extern "C" char bnet_Logger_IsMuted(unsigned id, int level);  // 14128c360
+extern "C" bool bnet_Logger_IsStarted();  // 14128c380
+extern "C" int bnet_Logger_GetCategoryLevel(unsigned id);  // 14128c340
+extern "C" char bnet_Logger_GoesToReport(int level, unsigned id);  // 14128c1a0
+extern "C" void bnet_Log_BDK_Internal(int level, const char* fmt, ...);  // 1412d7c70
+extern "C" void bnet_ReportLog_bdk_internal(int level, const char* fmt, ...);  // 1412d7cb0
+
+extern "C" unsigned DAT_1420d5040;
+extern "C" char DAT_141acd350[];
+extern "C" char DAT_141b01720[];
+extern "C" char DAT_141b01760[];
+extern "C" char DAT_141b0fdc8[];
+extern "C" char DAT_141b01780[];
+extern "C" char DAT_141b01740[];
+
+extern "C" char sub_1413ede40(char** a1, char* a2, Struct_1413ede40_a3* a3, char a4, char a5) {
+    struct {
+        char* p;
+        long long n;
+    } v = {0, 0};
+    int rc = bnet_JsonNode_ReadStringView(a1[1], a2, (unsigned long long*)&v);
+    if (!rc) {
+        char* p = v.p;
+        char esc = 0;
+        char* end = p + v.n;
+        for (; p != end; ++p) {
+            char c = *p;
+            char out;
+            if (esc) {
+                if (c == 0x75) {
+                    p = p + UnescapeJsonUnicode_Append_f34b0(p - 1, 6, (char*)a3) - 2;
+                    esc = 0;
+                    continue;
+                }
+                esc = 0;
+                out = 0x20;
+                switch (c) {
+                case '"': out = 0x22; break;
+                case '/': out = 0x2F; break;
+                case 0x5C: out = 0x5C; break;
+                case 'n': out = 0xA; break;
+                case 'r': out = 0xD; break;
+                case 't': out = 9; break;
+                default: break;
+                }
+            } else {
+                if (c == 0x5C) {
+                    esc = 1;
+                    continue;
+                }
+                out = c;
+            }
+            char ch = out;
+            FixedString_WarnUnless_5a2a0(a3, true, DAT_141acd350);
+            long long len = a3->unk08;
+            unsigned long long n = 0xFF - len;
+            if (n > 1) n = 1;
+            crt_memcpy_s_06000((char*)a3 + len + 0x10, n, &ch, n);
+            a3->unk08 += n;
+            ((char*)a3)[a3->unk08 + 0x10] = 0;
+        }
+
+        return 1;
+    }
+    if (rc == 0x22) {
+        if (!a5) {
+            FixedText512_Format(a1[3], DAT_141b01720, *a1, a2);
+            goto err33;
+        }
+    } else if (!a4) {
+        const char* name = *a1;
+        char* log = a1[3];
+        if (rc == 0x21) {
+            FixedText512_Format(log, DAT_141b01760, name, a2);
+            *(long long*)a1[2] = 0x1000000010001LL;
+            if (!bnet_Logger_IsMuted(g_bnet_ResultFromCoreError_int, 1)) {
+                if (bnet_Logger_IsStarted() && bnet_Logger_GetCategoryLevel(g_bnet_ResultFromCoreError_int) <= 1)
+                    bnet_Log_BDK_Internal(1, DAT_141b01780, *a1, a2);
+                if (bnet_Logger_GoesToReport(1, g_bnet_ResultFromCoreError_int))
+                    bnet_ReportLog_bdk_internal(1, DAT_141b01780, *a1, a2);
+            }
+            return 0;
+        }
+        FixedText512_Format(log, DAT_141b0fdc8, name, a2);
+    err33:
+        *(long long*)a1[2] = 0x1000000010002LL;
+        if (!bnet_Logger_IsMuted(g_bnet_ResultFromCoreError_int, 1)) {
+            if (bnet_Logger_IsStarted() && bnet_Logger_GetCategoryLevel(g_bnet_ResultFromCoreError_int) <= 1)
+                bnet_Log_BDK_Internal(1, DAT_141b01740, a1[3] + 0x10);
+            if (bnet_Logger_GoesToReport(1, g_bnet_ResultFromCoreError_int))
+                bnet_ReportLog_bdk_internal(1, DAT_141b01740, a1[3] + 0x10);
+        }
+    }
+    return 0;
+}

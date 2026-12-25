@@ -1,0 +1,87 @@
+// name: hkTrackerStringMapLayoutHandler::calcReferencedTypes  // src: HAVOK_SDK (vtable slot 0x4 of hkTrackerStringMapLayoutHandler, declared by hkTrackerLayoutHandler: void calcReferencedTypes(hkTrackerTypeLayout* layout, hkTrackerLayoutCalculator* calc, hkTrackerSnapshot* snapshot, void* data, void* infosOut))
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_140ac6770: hkStorageStringMap lookup loop; appends 0x20-byte records to array a6 on match.
+#include "types/hkMemoryRouter.h"
+#include "types/hkTrackerStringMapLayoutHandler.h"
+#include "types/hkTrackerTypeTreeCache.h"
+#include "types/hkTrackerTypeLayout.h"
+#include "types/hkTrackerLayoutCalculator.h"
+#include <windows.h>
+#include "types/hkTrackerTypeTreeNode.h"
+#include "global_names.h"  // global names
+
+namespace {
+struct Struct_140ac6770_v17;
+}
+namespace {
+// Struct_140ac6770_v12: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140ac6770_v12 {
+    Struct_140ac6770_v17* unk00;        // 00
+    int unk08;                          // 08
+    int unk0C;                          // 0C
+};
+static_assert(sizeof(Struct_140ac6770_v12) == 0x10, "Struct_140ac6770_v12 layout");
+}
+
+namespace {
+// Struct_140ac6770_v17: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140ac6770_v17 {
+    void* unk00;                        // 00
+    int unk08;                          // 08
+    unsigned char _pad_C[0x4];
+    void* unk10;                        // 10
+    long long unk18;                    // 18
+};
+static_assert(sizeof(Struct_140ac6770_v17) == 0x20, "Struct_140ac6770_v17 layout");
+}
+
+struct ArrData;
+
+extern "C" char* hkSubString_equals_bb490(char* a, bool* b, const char* c);  // 140abb490
+extern "C" char* hkCachedHashMap_getIterator_b59a0(char* a);  // 140ab59a0
+extern "C" char* hkCachedHashMap_isValid(char* a, char* b, char* c);  // 140ab5ce0
+extern "C" char* hkCachedHashMap_getKey(char* a, char* b);  // 140ab59d0
+extern "C" char* hkCachedHashMap_hkStringMapOperations_getNext(char* a, char* b);  // 140ab59e0
+extern "C" char* hkMemoryRouter_getEasyAllocStartAddress(char* a, char* b);  // 140aa3a60
+extern "C" char* hkTrackerSnapshot_findExactAllocation(void* a, char* b);  // 140abce30
+extern "C" unsigned long long hkString_strLen(const char* s);  // 140aa5a90
+extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
+extern "C" char DAT_1420bce08[];
+extern "C" DWORD DAT_14325a844;
+
+struct Opaque_140ac6770_a4;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
+extern "C" char* sub_140ac6770(hkTrackerStringMapLayoutHandler* self, hkTrackerTypeLayout* layout, hkTrackerLayoutCalculator* calc, Opaque_140ac6770_a4* snapshot, char* data, Struct_140ac6770_v12* infosOut) {
+    char* result;
+    bool v19;
+    result = hkSubString_equals_bb490((char*)&layout->type->name.start, &v19, "hkStorageStringMap");
+    if (*result) {
+        char* v9 = data;
+        hkTrackerTypeTreeCache* typeCache = calc->typeCache;
+        char* v11 = hkCachedHashMap_getIterator_b59a0(v9);
+        result = hkCachedHashMap_isValid(v9, (char*)&v19, v11);
+        if (v19) {
+            Struct_140ac6770_v12* object = infosOut;
+            do {
+                char* v13 = hkCachedHashMap_getKey(v9, v11);
+                hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+                char* ptrIn = hkMemoryRouter_getEasyAllocStartAddress((char*)Value->heap, v13);
+                if (hkTrackerSnapshot_findExactAllocation(snapshot, ptrIn)) {
+                    __int64 textLength = hkString_strLen(v13);
+                    if (object->unk08 == (object->unk0C & 0x3fffffff))
+                        hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)object, 0x20);
+                    int idx = object->unk08;
+                    Struct_140ac6770_v17* infoEntry = &object->unk00[idx];
+                    object->unk08 = idx + 1;
+                    __int64 unk08 = (__int64)v13 + textLength - (__int64)ptrIn + 1;
+                    infoEntry->unk08 = unk08;
+                    infoEntry->unk10 = ptrIn;
+                    infoEntry->unk00 = typeCache->builtInTypes[4];
+                    infoEntry->unk18 = unk08;
+                }
+                v11 = hkCachedHashMap_hkStringMapOperations_getNext(v9, v11);
+                result = hkCachedHashMap_isValid(v9, (char*)&v19, v11);
+            } while (v19);
+        }
+    }
+    return result;
+}

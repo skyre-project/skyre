@@ -1,0 +1,184 @@
+// name: LookAtController::UpdateTarget  // src: GUESS (confidence: low) (wraps angle deltas with fmodf around pi, gates on target distance radius, builds a transform for a c)
+// Reconstruct sub_141235850 (audio listener/emitter transform and attenuation setup)
+#include "types/IMovementState.h"
+#include "types/IMovementQueryPathFollowing.h"
+#include "types/IMovementSelectIdle.h"
+#include <stdint.h>
+#include <math.h>
+#include "global_names.h"  // global names
+
+// Opaque_141234bd0_extra: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_141234bd0_extra;
+
+// Opaque_141234f40_cdata: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_141234f40_cdata;
+
+namespace {
+// Struct_141235850_ctrl: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_141235850_ctrl {
+    void* unk00;                        // 00
+    void* unk08;                        // 08
+    float unk10;                        // 10
+    float unk14;                        // 14
+    float unk18;                        // 18
+    unsigned char _pad_1C[0x4];
+    float unk20;                        // 20
+    float unk24;                        // 24
+};
+static_assert(sizeof(Struct_141235850_ctrl) == 0x28, "Struct_141235850_ctrl layout");
+}
+
+extern "C" void IMovementState_GetRotation(void* a1, void* a2);  // 1411d66a0
+extern "C" long long MovementUtils_ComputeDirectionFromEulerAngles(long long a1, float* a2);  // 14120e310
+extern "C" long long* sub_141236cd0(void);
+extern "C" unsigned int sub_141218a40(void* a1, void* a2, void* a3, void* a4, void* a5, void* a6);
+
+extern "C" float DAT_14331c458;
+extern "C" float DAT_14331c45c;
+extern "C" float DAT_14331c460;
+extern "C" float DAT_141b5be64;
+extern "C" float DAT_1417ed6b0;
+extern "C" float DAT_1417ed6a0;
+
+namespace {
+struct Vec3 {
+    float x, y, z;
+};
+
+struct ParamBlock {
+    int type;
+    Vec3 v1;
+    uint64_t zero1;
+    float f_18;
+    Vec3 v2;
+    Vec3 v3;
+    uint64_t zero2;
+    uint32_t zero3;
+    Vec3 v4;
+};
+}
+
+extern "C" bool sub_141235850(Struct_141235850_ctrl* ctrl /* src: GUESS (medium) */, IMovementSelectIdle* handler /* src: GUESS (low) */, float* dir /* src: GUESS (low) */, Opaque_141234bd0_extra* outXform /* src: GUESS (low) */) {
+    ParamBlock pb;  // src: GUESS (low) (parameter block passed to handler vfn)
+    pb.v1.x = 0.0f;
+    pb.v1.y = 0.0f;
+    pb.v1.z = 0.0f;
+    pb.zero1 = 0;
+    pb.f_18 = 0.0f;
+    pb.v2.x = 0.0f;
+    pb.v2.y = 0.0f;
+    pb.v2.z = 0.0f;
+    pb.v3.x = 0.0f;
+    pb.v3.y = 0.0f;
+    pb.v3.z = 0.0f;
+    pb.zero2 = 0;
+    pb.zero3 = 0;
+    pb.v4.x = 0.0f;
+    pb.v4.y = 0.0f;
+    pb.v4.z = 0.0f;
+    pb.type = 1;
+
+    Vec3 tmp1;  // src: GUESS (low) (scratch vector, reused as emitter position)
+    tmp1.x = 0.0f;
+    tmp1.y = 0.0f;
+    tmp1.z = 0.0f;
+
+    void* obj0 = *(void**)ctrl;  // src: GUESS (medium) (first owner pointer of ctrl)
+    ((void (*)(void*, Vec3*))((const IMovementState_vtbl*)(*(char**)obj0))->DoGetMovementRotation)(obj0, &tmp1);
+    MovementUtils_ComputeDirectionFromEulerAngles((long long)&tmp1, &pb.v1.x);
+
+    obj0 = *(void**)ctrl;
+    float s = ((float (*)(void*))(*(const IMovementState_vtbl**)obj0)->DoGetMovementSpeed)(obj0);  // src: GUESS (low) (scale factor from owner)
+
+    obj0 = *(void**)ctrl;
+    pb.v1.x *= s;
+    pb.v1.y *= s;
+    pb.v1.z *= s;
+
+    float f30 = ((IMovementState*)obj0)->DoGetRotationSpeed();  // src: GUESS (low) (owner query, stored as f_18)
+
+    float g0 = NiPoint3_ZERO;
+    float g1 = g_HighProcessData_ctor_float;
+    void* obj1 = ctrl->unk08;  // src: GUESS (medium) (target object)
+    pb.f_18 = f30;
+    float g2 = g_HighProcessData_ctor_float_2;
+    pb.v4.z = g2;
+    pb.v2.z = g2;
+    pb.v4.x = g0;
+    pb.v4.y = g1;
+    pb.v2.x = g0;
+    pb.v2.y = g1;
+    pb.zero1 = 0;
+    pb.zero2 = 0;
+    pb.zero3 = 0;
+
+    if (!((bool (*)(void*, Vec3*))((const IMovementQueryPathFollowing_vtbl*)(*(char**)obj1))->GetCurrentGoalAngle)(obj1, &pb.v3))
+        return false;
+
+    float dy = pb.v3.y - ctrl->unk20;  // src: GUESS (medium) (vertical delta to target)
+    float pi = kFloat_3p141593;  // src: GUESS (medium) (angle wrap constant, pi)
+    pb.v3.x = 0.0f;
+    pb.v3.y = dy;
+    float dz = pb.v3.z - ctrl->unk24;  // src: GUESS (medium) (yaw delta to target)
+    pb.v3.z = dz;
+    if (dz > pi) {  // wrap yaw delta into [-pi, pi]
+        pb.v3.z = fmodf(dz - kFloat_Neg3p141593, kFloat_6p283185) - pi;
+    } else if (dz < kFloat_Neg3p141593) {
+        pb.v3.z = fmodf(dz - kFloat_Neg3p141593, kFloat_6p283185) + pi;
+    }
+
+    bool(__fastcall * *vfn)(void*, int*, long long*, float*) =  // src: GUESS (medium) (handler vtable slot 1)
+        (bool(__fastcall**)(void*, int*, long long*, float*)) & (*(IMovementSelectIdle_vtbl**)handler)->SelectIdle;  // class: GUESS (confidence: medium) (read, not recorded)
+    Opaque_141234f40_cdata* ctx = (Opaque_141234f40_cdata*)sub_141236cd0();  // src: GUESS (low) (thread-local AI context)
+    if (!(*vfn)(handler, &pb.type, (long long*)ctx, dir))
+        return false;
+
+    float mat[12];  // src: GUESS (medium) (3x3 rotation plus translation from ctrl)
+    IMovementState_GetRotation(*(void**)ctrl, mat);
+
+    float ay = dir[1];  // src: GUESS (medium) (direction components)
+    float ax = dir[0];
+    float az = dir[2];
+
+    Vec3 pos2;  // src: GUESS (low) (target position out)
+    pos2.x = 0.0f;
+    pos2.y = 0.0f;
+    pos2.z = 0.0f;
+
+    Vec3 rot2;  // src: GUESS (low) (target rotation out)
+    rot2.x = 0.0f;
+    rot2.y = 0.0f;
+    rot2.z = 0.0f;
+
+    float tx = (ax * mat[0] + ay * mat[1] + az * mat[2]) + ctrl->unk10;  // src: GUESS (medium) (world-space X)
+    float ty = (ax * mat[3] + ay * mat[4] + az * mat[5]) + ctrl->unk14;  // src: GUESS (medium) (world-space Y)
+    float tz = (ax * mat[6] + ay * mat[7] + az * mat[8]) + ctrl->unk18;  // src: GUESS (medium) (world-space Z)
+
+    float radius;  // src: GUESS (low) (attenuation radius out)
+    void* o1 = ctrl->unk08;  // src: GUESS (medium) (target object)
+    bool res;  // src: GUESS (high) (result flag returned to caller)
+    if (((bool (*)(void*, Vec3*, float*))((const IMovementQueryPathFollowing_vtbl*)(*(char**)o1))->GetCurrentGoalAndRadius)(o1, &pos2, &radius) &&
+        ((bool (*)(void*, Vec3*))((const IMovementQueryPathFollowing_vtbl*)(*(char**)ctrl->unk08))->GetCurrentGoalAngle)(ctrl->unk08, &rot2)) {
+        res = true;
+        float dx2 = tx - pos2.x;  // src: GUESS (low) (offset from target)
+        float dy2 = ty - pos2.y;
+        float dz2 = tz - pos2.z;
+        if (radius * radius < (dy2 * dy2 + dx2 * dx2 + dz2 * dz2)) {  // outside radius: fall back to controller origin
+            tmp1.x = ctrl->unk10;
+            tmp1.z = ctrl->unk18;
+            tmp1.y = ctrl->unk14;
+        } else {
+            tmp1.x = tx;
+            tmp1.y = ty;
+            tmp1.z = tz;
+        }
+        sub_141218a40(outXform, dir, &tmp1, &rot2, &NiPoint3_ZERO, &NiPoint3_ZERO);
+    } else {
+        res = false;
+    }
+
+    if (!res) {
+        handler->FlushIdle();  // cancel handler on failure
+    }
+    return res;
+}

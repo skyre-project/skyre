@@ -1,0 +1,70 @@
+// name: BSPlatform::ModCategories::Refresh  // src: GUESS (confidence: medium) (Clears container and linked node list, then resets via BSPlatform::ModCategories::Request)
+// Clears container and linked node list, then resets via sub_1412cc830
+#include <stdint.h>
+
+namespace {
+// Struct_1412cc730_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1412cc730_a1 {
+    unsigned char _pad_0[0x18];
+    long long unk18;  // 18
+    unsigned char _pad_20[0x8];
+    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    char* unk30;                        // 30
+};
+static_assert(sizeof(Struct_1412cc730_a1) == 0x38, "Struct_1412cc730_a1 layout");
+}
+
+namespace {
+// Struct_1412cc730_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1412cc730_node {
+    unsigned char _pad_0[0x10];
+    unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
+    char* unk20;                        // 20
+    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    unsigned char unk30[0x8];           // 30  src: SHAPE (embedded object: address only)
+    unsigned char unk38[0x8];           // 38  src: SHAPE (embedded object: address only)
+    unsigned char unk40[0x8];           // 40  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1412cc730_node) == 0x48, "Struct_1412cc730_node layout");
+}
+
+extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
+extern "C" long long BSPlatform_ModCategories_Request(unsigned int* a1);  // 1412cc830
+extern "C" void StringList_Clear(void*** a1);  // 1412ce320
+extern "C" void operator_delete_sized(__int64 aw1);  // 1415a743c
+extern "C" __declspec(dllimport) __declspec(noreturn) void _invalid_parameter_noinfo_noreturn(void);
+
+extern "C" long long sub_1412cc730(Struct_1412cc730_a1* a1) {
+    void*** p28 = (void***)&a1->unk28;
+    if (*p28)
+        StringList_Clear(p28);
+
+    Struct_1412cc730_node* node = (Struct_1412cc730_node*)a1->unk30;
+    if (node) {
+        do {
+            char* next = node->unk20;
+            StringList_Clear((void***)&node->unk40);
+            uintptr_t buf = *(uintptr_t*)&node->unk28;
+            if (buf) {
+                uintptr_t capBytes = (*(uintptr_t*)&node->unk38 - buf) & ~(uintptr_t)7;
+                if (capBytes >= 0x1000) {
+                    uintptr_t raw = *(uintptr_t*)(buf - 8);
+                    if ((uintptr_t)(buf - raw - 8) > 0x1F)
+                        _invalid_parameter_noinfo_noreturn();
+                    buf = raw;
+                }
+                operator_delete_sized(buf);
+                *(uintptr_t*)&node->unk28 = 0;
+                *(uintptr_t*)&node->unk30 = 0;
+                *(uintptr_t*)&node->unk38 = 0;
+            }
+            FreeBlockAndNull((void**)&node->unk10);
+            FreeBlockAndNull((void**)node);
+            operator_delete_sized((__int64)node);
+            node = (Struct_1412cc730_node*)next;
+        } while (node);
+        a1->unk30 = nullptr;
+    }
+    a1->unk18 = -1;
+    return BSPlatform_ModCategories_Request((unsigned int*)a1);
+}

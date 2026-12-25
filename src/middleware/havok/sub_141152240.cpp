@@ -1,0 +1,91 @@
+// name: hkgpAbstractMeshDefinitions::List::allocate  // src: FO4_PDB (order: hkgpAbstractMeshDefinitions::List<hkgpMeshBase::Vertex,hkgpAbstractMeshDefinitions::List<hkgpMeshBase::Vertex,hkgpMeshBase::BaseVertex,hkGeometryProcessing::PoolAllocator<hkgpMeshBase::Vertex,32,hkContainerHeapAllocator> >::Item,hkGeometryProcessing::PoolAllocator<hkgpMeshBase::Vertex,32,hkContainerHeapAllocator> >::allocate; bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 175, here 159)
+#include <intrin.h>
+
+namespace {
+// Struct_141152240_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141152240_a2 {
+    unsigned char _pad_0[0x10];
+    unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
+    unsigned char unk20[0x10];          // 20  src: SHAPE (embedded object: address only)
+    unsigned char unk30[0x10];          // 30  src: SHAPE (embedded object: address only)
+    unsigned char unk40[0x10];          // 40  src: SHAPE (embedded object: address only)
+    unsigned int unk50;                 // 50
+    unsigned int unk54;                 // 54
+};
+static_assert(sizeof(Struct_141152240_a2) == 0x58, "Struct_141152240_a2 layout");
+}
+
+namespace {
+// Struct_141152240_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141152240_v5 {
+    char* unk00;                        // 00
+    long long unk08;                    // 08
+    unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
+    unsigned char unk20[0x10];          // 20  src: SHAPE (embedded object: address only)
+    unsigned char unk30[0x10];          // 30  src: SHAPE (embedded object: address only)
+    unsigned char unk40[0x10];          // 40  src: SHAPE (embedded object: address only)
+    unsigned int unk50;                 // 50
+    unsigned int unk54;                 // 54
+    unsigned char _pad_58[0x8];
+    char* unk60;  // 60
+};
+static_assert(sizeof(Struct_141152240_v5) == 0x68, "Struct_141152240_v5 layout");
+}
+
+namespace {
+// Struct_141152240_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141152240_v6 {
+    unsigned char _pad_0[0x8];
+    char* unk08;  // 08
+};
+static_assert(sizeof(Struct_141152240_v6) == 0x10, "Struct_141152240_v6 layout");
+}
+
+namespace {
+// Struct_141152240_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_141152240_a1 {
+    void* unk00;                        // 00
+    void* unk08;                        // 08
+    unsigned int unk10;                 // 10
+    unsigned char _pad_14[0x4];
+};
+static_assert(sizeof(Struct_141152240_a1) == 0x18, "Struct_141152240_a1 layout");
+}
+
+namespace {
+// Struct_141152240_v2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_141152240_v2 {
+    unsigned char _pad_0[0xE00];
+    void* unkE00;  // E00
+    unsigned char _pad_E08[0x10];
+    unsigned int unkE18;  // E18
+    unsigned char _pad_E1C[0x4];
+};
+static_assert(sizeof(Struct_141152240_v2) == 0xE20, "Struct_141152240_v2 layout");
+}
+
+extern "C" void* hkGeometryProcessing_PoolAllocator_allocateNewPool_52520(void* p);  // 141152520
+
+extern "C" long long sub_141152240(Struct_141152240_a1* self /* src: GUESS (medium) */, Struct_141152240_a2* initialValue /* src: GUESS (medium) */) {
+    Struct_141152240_v2* unk00 = (Struct_141152240_v2*)self->unk00;
+    if (!unk00 || !unk00->unkE00)
+        unk00 = (Struct_141152240_v2*)hkGeometryProcessing_PoolAllocator_allocateNewPool_52520(self);
+    Struct_141152240_v5* unkE00 = (Struct_141152240_v5*)unk00->unkE00;
+    unk00->unkE00 = unkE00->unk00;
+    unkE00->unk60 = (char*)unk00;
+    ++unk00->unkE18;
+    _mm_storeu_ps((float*)&unkE00->unk10, _mm_load_ps((float*)&initialValue->unk10));
+    _mm_storeu_ps((float*)&unkE00->unk20, _mm_load_ps((float*)&initialValue->unk20));
+    _mm_storeu_ps((float*)&unkE00->unk30, _mm_load_ps((float*)&initialValue->unk30));
+    _mm_storeu_ps((float*)&unkE00->unk40, _mm_load_ps((float*)&initialValue->unk40));
+    unkE00->unk50 = initialValue->unk50;
+    unkE00->unk54 = initialValue->unk54;
+    unkE00->unk08 = 0;
+    unkE00->unk00 = (char*)self->unk08;
+    Struct_141152240_v6* unk08 = (Struct_141152240_v6*)self->unk08;
+    if (unk08)
+        unk08->unk08 = (char*)unkE00;
+    ++self->unk10;
+    self->unk08 = unkE00;
+    return (long long)unkE00;
+}

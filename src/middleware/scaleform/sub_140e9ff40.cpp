@@ -1,0 +1,164 @@
+// name: GFxGlyphSlotQueue::extrudeOldSlot  // src: GUESS (confidence: medium) (takes the oldest unlocked slots back, joined when they are neighbours, until a glyph of the size fits)
+// sub_140e9ff40: coalesces or reclaims free cache nodes to satisfy an allocation request of size a2
+#include "types/GFxGlyphSlotQueue.h"
+#include "types/Struct_140ea2820.h"
+#include "types/Struct_140ea0ae0.h"
+#include "types/Struct_140e9ff40.h"
+#include <stdint.h>
+
+namespace {
+// Struct_140e9ff40_page: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140e9ff40_page {
+    unsigned char _pad_0[0x8];
+    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140e9ff40_page) == 0x10, "Struct_140e9ff40_page layout");
+}
+
+namespace {
+// Struct_140e9ff40_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140e9ff40_cur {
+    unsigned char _pad_0[0x8];
+    char* unk08;  // 08
+    unsigned char _pad_10[0x10];
+    char* unk20;  // 20
+    unsigned char _pad_28[0x18];
+    short unk40;  // 40
+    unsigned char _pad_42[0x2];
+    unsigned short unk44;  // 44
+    unsigned char _pad_46[0x2];
+};
+static_assert(sizeof(Struct_140e9ff40_cur) == 0x48, "Struct_140e9ff40_cur layout");
+}
+
+namespace {
+// Struct_140e9ff40_head: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140e9ff40_head {
+    unsigned char _pad_0[0x8];
+    char* unk08;  // 08
+};
+static_assert(sizeof(Struct_140e9ff40_head) == 0x10, "Struct_140e9ff40_head layout");
+}
+
+namespace {
+// Struct_140e9ff40_n: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140e9ff40_n {
+    unsigned char _pad_0[0x8];
+    char* unk08;  // 08
+};
+static_assert(sizeof(Struct_140e9ff40_n) == 0x10, "Struct_140e9ff40_n layout");
+}
+
+extern "C" Struct_140ea0ae0* GFxGlyphSlotQueue_mergeSlotWithNeighbor(GFxGlyphSlotQueue* a1, char* a2);
+extern "C" long long sub_140ea0f60(GFxGlyphSlotQueue* a1, unsigned a2, unsigned a3, Struct_140ea0ae0* a4);
+extern "C" long long GFxGlyphSlotQueue_releaseSlot(GFxGlyphSlotQueue* a1, char* a2);  // 140ea2440
+
+extern "C" long long sub_140e9ff40(GFxGlyphSlotQueue* a1, unsigned int a2, unsigned int a3) {
+    Struct_140e9ff40_head* head = (Struct_140e9ff40_head*)&a1->SlotQueue;
+    Struct_140e9ff40_cur* cur = (Struct_140e9ff40_cur*)a1->unk50;
+    unsigned int halfCount = a1->SlotQueueSize >> 1;
+    unsigned int count = 0;
+
+    while ((char*)cur != (char*)head) {
+        if ((int16_t)cur->unk40 >= 0) {
+            if (cur->unk44 >= a2) {
+                GFxGlyphSlotQueue_releaseSlot(a1, (char*)cur);
+                return sub_140ea0f60(a1, a2, a3, (Struct_140ea0ae0*)cur);
+            }
+            Struct_140ea0ae0* merged = GFxGlyphSlotQueue_mergeSlotWithNeighbor(a1, (char*)cur);
+            if (merged) {
+                if (merged->unk10->unk2C >= a2)
+                    return sub_140ea0f60(a1, a2, a3, merged);
+                break;
+            }
+        }
+        cur = (Struct_140e9ff40_cur*)cur->unk08;
+        if (++count > halfCount)
+            break;
+    }
+
+    for (Struct_140ea0ae0* i = (Struct_140ea0ae0*)a1->unk50; (char*)i != (char*)head; i = i->unk08) {
+        if ((int16_t)i->unk40 >= 0) {
+            Struct_140e9ff40* page = (Struct_140e9ff40*)i->unk38;
+            unsigned int acc = 0;
+            cur = (Struct_140e9ff40_cur*)i;
+            char* pageEnd = (char*)((Struct_140e9ff40_page*)page)->unk08;
+            if ((char*)i != pageEnd) {
+                while ((int16_t)cur->unk40 >= 0) {
+                    if ((char*)cur != (char*)i) {
+                        char* p = (char*)cur;
+                        Struct_140e9ff40_n* n = (Struct_140e9ff40_n*)cur;
+                        if ((char*)cur != (char*)head) {
+                            while ((char*)n != (char*)head) {
+                                p = *(char**)p;
+                                n = (Struct_140e9ff40_n*)n->unk08;
+                                if (p == (char*)head)
+                                    goto found_in_list;
+                            }
+                            break;
+                        }
+                    }
+                found_in_list:
+                    unsigned int blkSize = cur->unk44;
+                    if (blkSize >= a2) {
+                        GFxGlyphSlotQueue_releaseSlot(a1, (char*)cur);
+                        return sub_140ea0f60(a1, a2, a3, (Struct_140ea0ae0*)cur);
+                    }
+                    acc += blkSize;
+                    uint16_t tail = page->unk06;
+                    if (tail && (char*)cur == (char*)page->unk20 && acc + tail >= a2) {
+                        acc += tail;
+                        page->unk06 = 0;
+                    }
+                    if (acc >= a2) {
+                        for (Struct_140ea0ae0* j = i;;) {
+                            Struct_140ea0ae0* next = j->unk20;
+                            GFxGlyphSlotQueue_releaseSlot(a1, (char*)j);
+                            if (j != i) {
+                                Struct_140ea2820* slot = j->unk10;
+                                *(char**)&slot->unk00 = (char*)a1->unkC0;
+                                a1->unkC0 = slot;
+
+                                j->unk00->unk08 = j->unk08;
+                                *(char**)j->unk08 = (char*)j->unk00;
+                                --a1->SlotQueueSize;
+
+                                if ((j->unk40 & 0x4000) == 0) {
+                                    j->unk28->unk30 = j->unk30;
+                                    j->unk30->unk28 = j->unk28;
+                                }
+
+                                j->unk18->unk20 = j->unk20;
+                                j->unk20->unk18 = j->unk18;
+
+                                *(char**)&j->unk00 = (char*)(void*)a1->unk38;
+                                *(void**)&a1->unk38 = j;
+                            }
+                            if ((char*)j == (char*)cur)
+                                break;
+                            j = next;
+                        }
+
+                        Struct_140ea2820* info = i->unk10;
+                        i->unk44 = acc;
+                        info->unk2C = acc;
+
+                        i->unk00->unk08 = i->unk08;
+                        *(char**)i->unk08 = (char*)i->unk00;
+
+                        *(char**)&i->unk08 = head->unk08;
+                        *(char**)&i->unk00 = (char*)head;
+                        *(char**)head->unk08 = (char*)i;
+                        head->unk08 = (char*)i;
+
+                        return sub_140ea0f60(a1, a2, a3, i);
+                    }
+                    cur = (Struct_140e9ff40_cur*)cur->unk20;
+                    if ((char*)cur == pageEnd)
+                        break;
+                }
+            }
+        }
+    }
+    return 0;
+}

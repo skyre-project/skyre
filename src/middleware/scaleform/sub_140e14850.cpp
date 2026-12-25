@@ -1,0 +1,46 @@
+// name: GThread::PRun  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.949; declared int GThread::PRun(void))
+// sub_140e14850: conditional SuspendThread + interlocked flag clear, then virtual call; stores result at +0x50.
+#include "types/GThread.h"
+#include <windows.h>
+#include <intrin.h>
+
+namespace {
+// Struct_140e14850_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140e14850_unk00 {
+    unsigned char _pad_0[0x18];
+    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140e14850_unk00) == 0x20, "Struct_140e14850_unk00 layout");
+}
+
+namespace {
+// Struct_140e14850_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140e14850_p {
+    Struct_140e14850_unk00* unk00;  // 00
+    unsigned char _pad_8[0x28];
+    unsigned int unk30;                 // 30
+    int unk34;                          // 34
+    unsigned char _pad_38[0x10];
+    unsigned long long unk48;           // 48
+    int unk50;                          // 50
+    unsigned char _pad_54[0x4];
+};
+static_assert(sizeof(Struct_140e14850_p) == 0x58, "Struct_140e14850_p layout");
+}
+
+extern "C" int sub_140e14850(GThread* a1) {
+    Struct_140e14850_p* p = (Struct_140e14850_p*)a1;
+    if ((p->unk30 & 8) != 0) {
+        if ((p->unk30 & 1) != 0 &&
+            SuspendThread((HANDLE)p->unk48) != 0xFFFFFFFF)
+            _InterlockedExchangeAdd((long*)&p->unk34, 1);
+        _m_prefetchw(&p->unk30);
+        long v;
+        do {
+            v = p->unk30;
+        } while (v != _InterlockedCompareExchange((long*)&p->unk30, v & 0xFFFFFFF7, v));
+    }
+    int r = (*(int (**)(void*))(p->unk00)->unk18)(a1);
+    p->unk50 = r;
+    return r;
+}

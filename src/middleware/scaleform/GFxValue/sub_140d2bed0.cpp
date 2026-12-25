@@ -1,0 +1,63 @@
+// name: GFxActionLogger::LogScriptWarning  // src: GUESS (confidence: medium) (writes a script warning, with the file name in front when asked, to the log)
+// sub_140d2bed0: Scaleform log wrapper with optional prefix formatting
+#include <stdarg.h>
+#include <stdint.h>
+
+namespace {
+// Struct_140d2bed0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140d2bed0_a1 {
+    unsigned char _pad_0[0x8];
+    void* unk08;  // 08
+    unsigned char _pad_10[0x2];
+    char unk12;  // 12
+    unsigned char _pad_13[0x5];
+    unsigned long long unk18;  // 18
+};
+static_assert(sizeof(Struct_140d2bed0_a1) == 0x20, "Struct_140d2bed0_a1 layout");
+}
+
+extern "C" long long sub_140d1ad40(void* a1, const char* a2, long long a3, unsigned long long* a4);
+
+namespace {
+struct FormatBuffer {
+    int type;
+    char* buf;
+    long long size;
+};
+
+struct StrView {
+    const char* ptr;
+    unsigned long long len;
+};
+}
+
+extern "C" void sub_140d2bed0(Struct_140d2bed0_a1* a1, const char* a2, ...) {
+    va_list va;
+    va_start(va, a2);
+    void* logger = a1->unk08;
+    if (logger) {
+        const char* msg = a2;
+        char buf[256];
+        if (a1->unk12) {
+            unsigned long long len = -1;
+            do {
+                ++len;
+            } while (a2[len]);
+            FormatBuffer fb;
+            StrView sv;
+            fb.buf = buf;
+            unsigned long long adjLen = len - 1;
+            sv.ptr = a2;
+            if (a2[len - 1] != '\n')
+                adjLen = len;
+            fb.type = 2;
+            sv.len = adjLen;
+            fb.size = 0x100;
+            sub_140d1ad40(&fb, "{0} : {1}\n", (long long)&sv, &a1->unk18);
+            logger = a1->unk08;
+            msg = buf;
+        }
+        (*(void (**)(void*, int, const char*, va_list))(*(char**)logger + 8))(logger, 0x21, msg, va);
+    }
+    va_end(va);
+}

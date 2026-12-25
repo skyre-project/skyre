@@ -1,0 +1,36 @@
+// name: GFxFontCompactor::ComputeGlyphHash  // src: GUESS (confidence: medium) (hash of a glyph's bytes in the paged data up to its end)
+// Table-driven rolling hash over bytes [a2, sub_140e81930()) using chunked table at a1->+0x18->+0x18.
+
+namespace {
+// Struct_140e7dc40_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140e7dc40_a1 {
+    unsigned char _pad_0[0x18];
+    char* unk18;  // 18
+};
+static_assert(sizeof(Struct_140e7dc40_a1) == 0x20, "Struct_140e7dc40_a1 layout");
+}
+
+namespace {
+// Struct_140e7dc40_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140e7dc40_p {
+    unsigned char _pad_0[0x18];
+    void* unk18;  // 18
+};
+static_assert(sizeof(Struct_140e7dc40_p) == 0x20, "Struct_140e7dc40_p layout");
+}
+extern "C" unsigned int GFxFontCompactor_GlyphEnd(char* a1, unsigned int a2);  // 140e81930
+
+extern "C" unsigned int sub_140e7dc40(Struct_140e7dc40_a1* a1, unsigned int a2) {
+    unsigned int v4 = 0;
+    unsigned int i = GFxFontCompactor_GlyphEnd((char*)a1, a2);  // retail passes the caller's own argument on (it was left to chance; droppedarg_audit.py, 2026-11-11)
+    if (a2 < i) {
+        Struct_140e7dc40_p* p = (Struct_140e7dc40_p*)a1->unk18;
+        char** chunks = (char**)p->unk18;
+        while (a2 < i) {
+            unsigned int lo = a2 & 0xFFF;
+            unsigned int hi = a2++ >> 0xC;
+            v4 = (unsigned char)(*(chunks + hi))[lo] ^ (0x21 * v4);
+        }
+    }
+    return v4;
+}

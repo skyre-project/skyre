@@ -1,0 +1,27 @@
+// name: Json::Value::operator[]  // src: FO4_PDB (order: between 140a7d610 and 140a7d920; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 65, here 50)
+
+namespace {
+// Struct_140a7d8e0_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140a7d8e0_a2 {
+    long long unk00;  // 00
+    unsigned char _pad_8[0x8];
+    long long unk10;                    // 10
+    long long unk18;                    // 18
+};
+static_assert(sizeof(Struct_140a7d8e0_a2) == 0x20, "Struct_140a7d8e0_a2 layout");
+}
+extern "C" long long Json_Value_find(long long a1, long long* a2, char* p);  // 140a844e0
+extern "C" long long DAT_14325a7f0;
+
+extern "C" long long sub_140a7d8e0(long long a1, Struct_140a7d8e0_a2* object /* src: GUESS (low) */) {
+    Struct_140a7d8e0_a2* unk00 = object;
+    if ((unsigned long long)object->unk18 >= 0x10ULL)
+        unk00 = (Struct_140a7d8e0_a2*)object->unk00;
+    long long unk10 = object->unk10;
+    if ((unsigned long long)object->unk18 >= 0x10ULL)
+        object = (Struct_140a7d8e0_a2*)object->unk00;
+    long long r = Json_Value_find(a1, (long long*)object, (char*)unk00 + unk10);
+    if (!r)
+        return DAT_14325a7f0;
+    return r;
+}

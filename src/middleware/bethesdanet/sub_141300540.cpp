@@ -1,0 +1,40 @@
+// name: JsonWriter::GetText  // src: GUESS (confidence: low) (Conditional flush on slot-array state, then tail-dispatch to bnet::FixedString::Append)
+// Conditional flush on slot-array state, then tail-dispatch to sub_141300740.
+#include <stdint.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_141300540_b_2: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_141300540_b_2 {
+    unsigned char _pad_0[0x103C];
+    unsigned char unk103C[0x4];  // 103C  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_141300540_b_2) == 0x1040, "Struct_141300540_b_2 layout");
+}
+
+namespace {
+// Struct_141300540_b: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141300540_b {
+    unsigned char _pad_0[0x1020];
+    long long unk1020;                  // 1020
+    long long unk1028;                  // 1028
+    unsigned char _pad_1030[0x8];
+    long long unk1038;  // 1038
+};
+static_assert(sizeof(Struct_141300540_b) == 0x1040, "Struct_141300540_b layout");
+}
+
+extern "C" long long bnet_FixedString_Append_00740(void* self, void* p);  // 141300740
+extern "C" char DAT_14183ebf0[];
+
+extern "C" long long sub_141300540(void* self, void* p) {
+    Struct_141300540_b* b = (Struct_141300540_b*)self;
+    long long rc = b->unk1020;
+    char* r8 = (char*)rc - 4;
+    if (rc == b->unk1028)
+        r8 = (char*)((Struct_141300540_b_2*)b)->unk103C;
+    long long idx = b->unk1038;
+    if (r8[idx * 8])
+        bnet_FixedString_Append_00740(self, str_Char2C);
+    return bnet_FixedString_Append_00740(self, p);
+}

@@ -1,0 +1,161 @@
+// name: GASStringProto::GASStringProto  // src: GUESS (confidence: high) (constructor: GASObject's, then the vtables up to GASStringProto)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_140db2eb0: object init; sets vtables, retains/releases refs at +0x30/+0x68, calls init helpers, returns self.
+
+namespace {
+// Struct_140db2eb0_stringContext: the fields this code uses; src: SHAPE (2 accesses, class not known)
+struct Struct_140db2eb0_stringContext {
+    unsigned char _pad_0[0x10];
+    char* unk10;  // 10
+    unsigned char _pad_18[0x298];
+    char* unk2B0;  // 2B0
+};
+}
+
+namespace {
+// Struct_140db2eb0_v9: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140db2eb0_v9 {
+    unsigned char _pad_0[0x50];
+    unsigned char unk50[0x8];  // 50  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140db2eb0_v9) == 0x58, "Struct_140db2eb0_v9 layout");
+}
+
+namespace {
+// Struct_140db2eb0_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140db2eb0_v11 {
+    unsigned char _pad_0[0x10];
+    int unk10;  // 10
+};
+static_assert(sizeof(Struct_140db2eb0_v11) == 0x14, "Struct_140db2eb0_v11 layout");
+}
+
+namespace {
+// Struct_140db2eb0_v13: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140db2eb0_v13 {
+    unsigned char _pad_0[0x10];
+    int unk10;  // 10
+};
+static_assert(sizeof(Struct_140db2eb0_v13) == 0x14, "Struct_140db2eb0_v13 layout");
+}
+
+namespace {
+// Struct_140db2eb0_v14: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140db2eb0_v14 {
+    unsigned char _pad_0[0x10];
+    int unk10;  // 10
+};
+static_assert(sizeof(Struct_140db2eb0_v14) == 0x14, "Struct_140db2eb0_v14 layout");
+}
+
+namespace {
+// Struct_140db2eb0_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140db2eb0_v8 {
+    unsigned char _pad_0[0x10];
+    int unk10;  // 10
+};
+static_assert(sizeof(Struct_140db2eb0_v8) == 0x14, "Struct_140db2eb0_v8 layout");
+}
+
+namespace {
+// Struct_140db2eb0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140db2eb0_a1 {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x18];
+    void* unk20;  // 20
+    unsigned char _pad_28[0x8];
+    void* unk30;  // 30
+    unsigned char _pad_38[0x30];
+    void* unk68;                        // 68
+    void* unk70;                        // 70
+    unsigned long long unk78;           // 78
+    unsigned long long unk80;           // 80
+    unsigned char unk88;                // 88
+    unsigned char _pad_89[0x7];
+    unsigned long long unk90;           // 90
+    unsigned long long unk98;           // 98
+    unsigned char unkA0;                // A0
+    unsigned char _pad_A1[0x7];
+    unsigned long long unkA8;  // A8
+};
+static_assert(sizeof(Struct_140db2eb0_a1) == 0xB0, "Struct_140db2eb0_a1 layout");
+}
+
+namespace {
+// Struct_140db2eb0_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140db2eb0_a3 {
+    unsigned char _pad_0[0x10];
+    int unk10;  // 10
+    unsigned char _pad_14[0x4];
+};
+static_assert(sizeof(Struct_140db2eb0_a3) == 0x18, "Struct_140db2eb0_a3 layout");
+}
+struct Obj;
+extern "C" char DAT_141a33310[];
+extern "C" char DAT_141a33358[];
+extern "C" char DAT_141a33400[];
+extern "C" char DAT_141a33448[];
+extern "C" char DAT_141a334f0[];
+extern "C" char DAT_141a334f8[];
+extern "C" char DAT_141a33540[];
+extern "C" char DAT_141a335e8[];
+extern "C" char DAT_141a33190[];
+extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
+extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
+extern "C" void GASValue_dtor(char* a);  // 140d0be30
+extern "C" Obj* GASObject_ctor_10ff0(Obj* self, void** src);  // 140d10ff0
+extern "C" void GASObject_SetConstMemberRaw(char* self, char* p2, long long** p3, void* p4);  // 140d13210
+extern "C" void GASPrototypeBase_InitFunctionMembers(unsigned long long p1, long long p2, long long* p3, long long* p4, unsigned long long p5);  // 140d13360
+
+extern "C" char* sub_140db2eb0(Struct_140db2eb0_a1* self, void** stringContext /* src: GUESS (medium) */, Struct_140db2eb0_a3* pprototype /* src: GUESS (medium) */, void* constructor /* src: GUESS (medium) */) {
+    unsigned char buffer[32];
+    unsigned char flags;
+    GASObject_ctor_10ff0((Obj*)self, stringContext);
+    self->unk00 = DAT_141a33310;
+    self->unk20 = DAT_141a33358;
+    Struct_140db2eb0_v8* unk68 = (Struct_140db2eb0_v8*)((Struct_140db2eb0_stringContext*)(*stringContext))->unk10;
+    self->unk68 = unk68;
+    ++unk68->unk10;
+    if (!self->unk30) {
+        Struct_140db2eb0_v9* unk20 = (Struct_140db2eb0_v9*)self->unk20;
+        char* constructorName = (char*)*stringContext + 0x280;
+        flags = 3;
+        buffer[0] = 0xA;
+        (*(void (**)(void*, void*, void*, void*, void*))unk20->unk50)(&self->unk20, stringContext, constructorName, buffer, &flags);
+        GASValue_dtor((char*)buffer);
+    }
+    if (pprototype)
+        pprototype->unk10 = ((unsigned int)pprototype->unk10 + 1) & 0x8FFFFFFF;
+    Struct_140db2eb0_v11* unk30 = (Struct_140db2eb0_v11*)self->unk30;
+    if (unk30) {
+        int unk10 = unk30->unk10;
+        if (unk10 & 0x3FFFFFF) {
+            unk30->unk10 = unk10 - 1;
+            GRefCountBaseGC_323_ReleaseInternal((char*)unk30);
+        }
+    }
+    self->unk30 = pprototype;
+    self->unk88 = 0;
+    self->unk78 = 0;
+    self->unk80 = 0;
+    self->unkA0 = 0;
+    self->unk90 = 0;
+    self->unk98 = 0;
+    self->unkA8 = 0;
+    self->unk00 = DAT_141a33400;
+    self->unk20 = DAT_141a33448;
+    self->unk70 = DAT_141a334f0;
+    GASObject_SetConstMemberRaw((char*)&self->unk70, (char*)self, (long long**)stringContext, constructor);
+    self->unk00 = DAT_141a334f8;
+    self->unk20 = DAT_141a33540;
+    self->unk70 = DAT_141a335e8;
+    Struct_140db2eb0_v13* emptyNode = (Struct_140db2eb0_v13*)((Struct_140db2eb0_stringContext*)(*stringContext))->unk2B0;
+    ++emptyNode->unk10;
+    Struct_140db2eb0_v14* v14 = (Struct_140db2eb0_v14*)self->unk68;
+    if ((v14->unk10)-- == 1)
+        GASStringNode_ReleaseNode((Obj*)v14);
+    self->unk68 = emptyNode;
+    flags = 1;
+    GASPrototypeBase_InitFunctionMembers((unsigned long long)&self->unk70, (long long)self, (long long*)stringContext, (long long*)DAT_141a33190, (unsigned long long)&flags);
+    return (char*)self;
+}

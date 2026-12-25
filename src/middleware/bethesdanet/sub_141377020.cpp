@@ -1,0 +1,70 @@
+// name: bnet::DownloadRequest::DownloadRequest_141377020  // src: GUESS (confidence: medium) (builds an HTTP request object from a source descriptor, copies a header/body pair, sets Accept, and attaches four 0x30-stride entry tables)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_141377020: cloned from sub_141376c50 (same instruction shape; address references re-pointed by shapeclone.py)
+// sub_141377020: builds an HTTP request object from a source descriptor, copies a header/body pair, sets Accept, and attaches four 0x30-stride entry tables.
+#include "types/Struct_14134dc00.h"
+
+namespace {
+// Struct_141377020_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141377020_a2 {
+    unsigned int unk00;  // 00
+    unsigned char _pad_4[0x4];
+    void* unk08;                        // 08
+    unsigned short unk10;               // 10
+    unsigned char _pad_12[0x6];
+    void* unk18;                        // 18
+    unsigned char unk20[0x20420];       // 20  src: SHAPE (embedded object: address only)
+    unsigned long long unk20440;        // 20440
+    unsigned char unk20448[0x1E0];      // 20448  src: SHAPE (embedded object: address only)
+    unsigned long long unk20628;        // 20628
+    unsigned char unk20630[0x1E0];      // 20630  src: SHAPE (embedded object: address only)
+    unsigned long long unk20810;        // 20810
+    unsigned char unk20818[0x1E0];      // 20818  src: SHAPE (embedded object: address only)
+    unsigned long long unk209F8;        // 209F8
+    unsigned char unk20A00[0x8];        // 20A00  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_141377020_a2) == 0x20A08, "Struct_141377020_a2 layout");
+}
+extern "C" char DAT_141afb810[];
+extern "C" char DAT_141af2028[];
+extern "C" char DAT_141afb898[];
+extern "C" char DAT_141b0d650[];
+extern "C" void bnet_Request_ctor_d3800(void* self, void* p1, unsigned short p2, void* p3, unsigned int p4, bool p5, bool p6, bool p7);  // 1413d3800
+extern "C" void JsonWriter_ctor_ffec0(void* self);  // 1412ffec0
+extern "C" void bnet_Request_AddHeader_49740(char* self, void* unused, void** src);  // 141349740
+extern "C" void bnet_Request_AddHeaders(void* self, void* p);  // 1413d3d60
+extern "C" void sub_1413d4330(long long param_1, void* param_2);
+extern "C" void sub_1413d41d0(void* self, void* p);
+extern "C" void sub_1413d45f0(void* self, void* p);
+extern "C" void sub_1413d4490(void* self, void* p);
+
+extern "C" void* sub_141377020(Struct_14134dc00* self, Struct_141377020_a2* object /* src: GUESS (low) */, void** a3) {
+    try {
+        bool hasLargeHeaders = object->unk20440 != 0 || object->unk20628 != 0 ||
+                               object->unk20810 != 0 || object->unk209F8 != 0;
+        bnet_Request_ctor_d3800(self, object->unk08, object->unk10, object->unk18,
+                                object->unk00, false, hasLargeHeaders, true);
+        self->unk00 = DAT_141afb810;
+        JsonWriter_ctor_ffec0(&self->unk21FB8);
+        self->unk23028 = a3[0];
+        self->unk23030 = a3[1];
+        a3[0] = 0;
+        a3[1] = 0;
+        self->unk23038 = 0;
+        void* v13 = DAT_141b0d650;
+        bnet_Request_AddHeader_49740((char*)self, DAT_141af2028, &v13);
+        self->unk00 = DAT_141afb898;
+        bnet_Request_AddHeaders(self, &object->unk20);
+        for (char* i = (char*)&object->unk20448; i < (char*)&object->unk20448 + 0x30 * object->unk20440; i += 0x30)
+            sub_1413d4330((long long)self, i + 0x10);
+        for (char* j = (char*)&object->unk20630; j < (char*)&object->unk20630 + 0x30 * object->unk20628; j += 0x30)
+            sub_1413d41d0(self, j + 0x10);
+        for (char* k = (char*)&object->unk20818; k < (char*)&object->unk20818 + 0x30 * object->unk20810; k += 0x30)
+            sub_1413d45f0(self, k + 0x10);
+        for (char* m = (char*)&object->unk20A00; m < (char*)&object->unk20A00 + 0x30 * object->unk209F8; m += 0x30)
+            sub_1413d4490(self, m + 0x10);
+        return self;
+    } catch (...) {
+        throw;
+    }
+}

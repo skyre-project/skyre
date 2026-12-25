@@ -1,0 +1,8 @@
+// name: TESShout::~TESShout`adjustor{80}'  // src: COMMONLIB (vtable slot 0x0: ~TESDescription() override)
+// sub_140388388: this-adjusting thunk (-0x50) tail-calling sub_1403883a0
+#include "types/TESShout.h"
+#include "skd_derived.h"
+
+extern "C" TESShout* sub_140388388(TESDescription* a1, char a2) {
+    return (TESShout*)SKD_DERIVED(TESShout, a1)->DeletingDtor(a2);
+}

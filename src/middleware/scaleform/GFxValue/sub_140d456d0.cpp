@@ -1,0 +1,19 @@
+// name: GFxPlaceObject::ComputeDataSize  // src: GUESS (confidence: low) (the bytes left in the tag: its end less the stream's position; GFx_PlaceObjectLoader calls it)
+// sub_140d456d0: returns (int)(sub_140d78120(p) - (p[0x54] - p[0x50] + p[0x4c])), sign-extended
+
+namespace {
+// Struct_140d456d0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140d456d0_a1 {
+    unsigned char _pad_0[0x4C];
+    int unk4C;                          // 4C
+    int unk50;                          // 50
+    int unk54;                          // 54
+};
+static_assert(sizeof(Struct_140d456d0_a1) == 0x58, "Struct_140d456d0_a1 layout");
+}
+extern "C" int GFxStream_GetTagEndPosition(void* p);  // 140d78120
+
+extern "C" long long sub_140d456d0(Struct_140d456d0_a1* a1) {
+    int v1 = a1->unk54 - a1->unk50 + a1->unk4C;
+    return (long long)(GFxStream_GetTagEndPosition(a1) - v1);
+}

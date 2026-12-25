@@ -1,0 +1,34 @@
+// name: hkbModifierWrapper::getChildren  // src: LE_MAP (?getChildren@hkbModifierWrapper@@UAEXHAAUChildrenInfo@hkbNode@@@Z, matched by vtable slot 0x9 of hkbModifierWrapper)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_140b073e0: if !(flags&2): lazily allocate array in *a3 when count==0, set count=1, copy a1+0x50 into the slot.
+#include "types/hkbModifierWrapper.h"
+#include <stdint.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140b073e0_v4: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140b073e0_v4 {
+    unsigned char _pad_0[0x8];
+    unsigned int unk08;                 // 08
+    unsigned int unk0C;                 // 0C
+};
+static_assert(sizeof(Struct_140b073e0_v4) == 0x10, "Struct_140b073e0_v4 layout");
+}
+struct ArrData;
+extern "C" char DAT_1420bce08[];
+extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
+
+extern "C" void sub_140b073e0(hkbModifierWrapper* self, char a2, char** a3) {
+    if ((a2 & 2) == 0) {
+        Struct_140b073e0_v4* object = (Struct_140b073e0_v4*)*a3;
+        int e = object->unk0C & 0x3FFFFFFF;
+        if (e < 1) {
+            e = e + e;
+            int c = 1;
+            if (e > c) c = e;
+            hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)object, c, 0x10);
+        }
+        object->unk08 = 1;
+        *(char**)(*(char**)*a3) = (char*)self->modifier;
+    }
+}

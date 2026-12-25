@@ -1,0 +1,232 @@
+// name: bnet::LibrarySettings::operator=  // src: GUESS (confidence: medium) (Move-assignment operator for the 0x1890-byte composite structure (bnet::LibrarySettings::operator=))
+// Move-assignment operator for the 0x1890-byte composite structure (sub_1412fa190).
+#include <stdint.h>
+#include <stddef.h>
+#include <intrin.h>
+
+namespace {
+// Struct_1412fa190_head: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1412fa190_head {
+    unsigned char _pad_0[0x8];
+    void* unk08;  // 08
+};
+static_assert(sizeof(Struct_1412fa190_head) == 0x10, "Struct_1412fa190_head layout");
+}
+
+namespace {
+// Struct_1412fa190_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1412fa190_a1 {
+    unsigned char _pad_0[0x8];
+    unsigned long long unk08;           // 08
+    unsigned char unk10;                // 10
+    unsigned char _pad_11[0xFF];
+    unsigned char unk110[0xD8];         // 110  src: SHAPE (embedded object: address only)
+    unsigned int unk1E8;                // 1E8
+    unsigned char _pad_1EC[0x4];
+    unsigned char unk1F0[0xD8];         // 1F0  src: SHAPE (embedded object: address only)
+    unsigned int unk2C8;                // 2C8
+    unsigned char _pad_2CC[0x4];
+    unsigned char unk2D0[0xB0];         // 2D0  src: SHAPE (embedded object: address only)
+    unsigned char unk380[0x78];         // 380  src: SHAPE (embedded object: address only)
+    unsigned char unk3F8;               // 3F8
+    unsigned char _pad_3F9[0x7];
+    unsigned int unk400;                // 400
+    unsigned char unk404;               // 404
+    unsigned char _pad_405[0x3];
+    unsigned int unk408;                // 408
+    unsigned int unk40C;                // 40C
+    unsigned char unk410[0x1461];       // 410  src: SHAPE (embedded object: address only)
+    unsigned char unk1871;              // 1871
+    unsigned char unk1872;              // 1872
+    unsigned char unk1873;              // 1873
+    unsigned char unk1874;              // 1874
+    unsigned char _pad_1875[0x3];
+    unsigned char unk1878[0x10];        // 1878  src: SHAPE (embedded object: address only)
+    unsigned char unk1888;              // 1888
+    unsigned char _pad_1889[0x7];
+};
+static_assert(sizeof(Struct_1412fa190_a1) == 0x1890, "Struct_1412fa190_a1 layout");
+}
+
+namespace {
+// Struct_1412fa190_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1412fa190_a2 {
+    unsigned char _pad_0[0x8];
+    unsigned long long unk08;           // 08
+    unsigned char unk10;                // 10
+    unsigned char _pad_11[0x107];
+    unsigned long long unk118;          // 118
+    unsigned char unk120;               // 120
+    unsigned char _pad_121[0xC7];
+    unsigned int unk1E8;  // 1E8
+    unsigned char _pad_1EC[0xC];
+    unsigned long long unk1F8;          // 1F8
+    unsigned char unk200;               // 200
+    unsigned char _pad_201[0xC7];
+    unsigned int unk2C8;  // 2C8
+    unsigned char _pad_2CC[0xC];
+    unsigned long long unk2D8;          // 2D8
+    unsigned char unk2E0;               // 2E0
+    unsigned char _pad_2E1[0xA7];
+    unsigned long long unk388;          // 388
+    unsigned char unk390;               // 390
+    unsigned char _pad_391[0x67];
+    unsigned char unk3F8;  // 3F8
+    unsigned char _pad_3F9[0x7];
+    unsigned int unk400;                // 400
+    unsigned char unk404;               // 404
+    unsigned char _pad_405[0x3];
+    unsigned int unk408;                // 408
+    unsigned int unk40C;                // 40C
+    unsigned char unk410[0x1461];       // 410  src: SHAPE (embedded object: address only)
+    unsigned char unk1871;              // 1871
+    unsigned char unk1872;              // 1872
+    unsigned char unk1873;              // 1873
+    unsigned char unk1874;              // 1874
+    unsigned char _pad_1875[0x3];
+    unsigned char unk1878[0x10];        // 1878  src: SHAPE (embedded object: address only)
+    unsigned char unk1888;              // 1888
+    unsigned char _pad_1889[0x7];
+};
+static_assert(sizeof(Struct_1412fa190_a2) == 0x1890, "Struct_1412fa190_a2 layout");
+}
+
+namespace {
+// Struct_1412fa190_s1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1412fa190_s1 {
+    unsigned char _pad_0[0x8];
+    unsigned long long unk08;           // 08
+    unsigned char unk10;                // 10
+    unsigned char _pad_11[0x7];
+};
+static_assert(sizeof(Struct_1412fa190_s1) == 0x18, "Struct_1412fa190_s1 layout");
+}
+
+namespace {
+// Struct_1412fa190_s2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1412fa190_s2 {
+    unsigned char _pad_0[0x8];
+    unsigned long long unk08;           // 08
+    unsigned char unk10;                // 10
+    unsigned char _pad_11[0x7];
+};
+static_assert(sizeof(Struct_1412fa190_s2) == 0x18, "Struct_1412fa190_s2 layout");
+}
+
+namespace {
+// Struct_1412fa190_s3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1412fa190_s3 {
+    unsigned char _pad_0[0x8];
+    unsigned long long unk08;           // 08
+    unsigned char unk10;                // 10
+    unsigned char _pad_11[0x7];
+};
+static_assert(sizeof(Struct_1412fa190_s3) == 0x18, "Struct_1412fa190_s3 layout");
+}
+
+namespace {
+// Struct_1412fa190_s4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1412fa190_s4 {
+    unsigned char _pad_0[0x8];
+    unsigned long long unk08;           // 08
+    unsigned char unk10;                // 10
+    unsigned char _pad_11[0x7];
+};
+static_assert(sizeof(Struct_1412fa190_s4) == 0x18, "Struct_1412fa190_s4 layout");
+}
+
+extern "C" void FixedString_Append_59dd0(char* a1, const char* a2, unsigned long long a3);  // 141259dd0
+extern "C" void FixedString_Append_59ee0(char* a1, const char* a2, size_t a3);  // 141259ee0
+extern "C" void FixedString_159_Append(char* a1, const char* a2, unsigned long long a3);  // 141259ff0
+extern "C" void FixedString_Append_5a110(void* a1, const char* a2, size_t a3);  // 14125a110
+extern "C" void* sub_1412fa3c0(void* a1, void* a2);
+extern "C" void std_Tree_Erase_ff3f0(void* a1, void* a2);  // 1412ff3f0
+
+namespace {
+struct EhGuard {
+    void* p;
+    EhGuard() : p(nullptr) {}
+    ~EhGuard() {
+        if (p) {
+            _ReadWriteBarrier();
+        }
+    }
+};
+}  // namespace
+
+extern "C" char* sub_1412fa190(Struct_1412fa190_a1* a1, Struct_1412fa190_a2* a2) {
+    EhGuard g;
+
+    a1->unk08 = 0;
+    a1->unk10 = 0;
+    FixedString_Append_59dd0((char*)a1, (char*)&a2->unk10, a2->unk08);
+    a2->unk08 = 0;
+    a2->unk10 = 0;
+
+    Struct_1412fa190_s1* s1 = (Struct_1412fa190_s1*)&a1->unk110;
+    s1->unk08 = 0;
+    s1->unk10 = 0;
+    FixedString_Append_5a110(s1, (char*)&a2->unk120, a2->unk118);
+    a2->unk118 = 0;
+    a2->unk120 = 0;
+
+    a1->unk1E8 = a2->unk1E8;
+
+    Struct_1412fa190_s2* s2 = (Struct_1412fa190_s2*)&a1->unk1F0;
+    s2->unk08 = 0;
+    s2->unk10 = 0;
+    FixedString_Append_5a110(s2, (char*)&a2->unk200, a2->unk1F8);
+    a2->unk1F8 = 0;
+    a2->unk200 = 0;
+
+    a1->unk2C8 = a2->unk2C8;
+
+    Struct_1412fa190_s3* s3 = (Struct_1412fa190_s3*)&a1->unk2D0;
+    s3->unk08 = 0;
+    s3->unk10 = 0;
+    FixedString_159_Append((char*)s3, (char*)&a2->unk2E0, a2->unk2D8);
+    a2->unk2D8 = 0;
+    a2->unk2E0 = 0;
+
+    Struct_1412fa190_s4* s4 = (Struct_1412fa190_s4*)&a1->unk380;
+    s4->unk08 = 0;
+    s4->unk10 = 0;
+    FixedString_Append_59ee0((char*)s4, (char*)&a2->unk390, a2->unk388);
+    a2->unk388 = 0;
+    a2->unk390 = 0;
+
+    a1->unk3F8 = a2->unk3F8;
+    a1->unk400 = a2->unk400;
+    a1->unk404 = a2->unk404;
+    a1->unk408 = a2->unk408;
+    a1->unk40C = a2->unk40C;
+
+    sub_1412fa3c0(&a1->unk410, &a2->unk410);
+
+    a1->unk1871 = a2->unk1871;
+    a1->unk1872 = a2->unk1872;
+    a1->unk1873 = a2->unk1873;
+    a1->unk1874 = a2->unk1874;
+
+    uint64_t* t1 = (uint64_t*)&a1->unk1878;
+    uint64_t* t2 = (uint64_t*)&a2->unk1878;
+    if (t1 != t2) {
+        Struct_1412fa190_head* head = (Struct_1412fa190_head*)*t1;
+        std_Tree_Erase_ff3f0(t1, head->unk08);
+        *(uint64_t*)(*t1 + 0x8) = (uint64_t)head;
+        *(uint64_t*)(*t1 + 0x0) = (uint64_t)head;
+        *(uint64_t*)(*t1 + 0x10) = (uint64_t)head;
+        t1[1] = 0;
+
+        uint64_t tmp0 = t1[0];
+        t1[0] = t2[0];
+        t2[0] = tmp0;
+
+        uint64_t tmp1 = t1[1];
+        t1[1] = t2[1];
+        t2[1] = tmp1;
+    }
+
+    a1->unk1888 = a2->unk1888;
+    return (char*)a1;
+}

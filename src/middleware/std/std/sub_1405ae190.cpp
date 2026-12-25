@@ -1,0 +1,25 @@
+// name: std::_Func_impl_no_alloc::_Delete_this_1405ae190  // src: EXE (RTTI: vtable slot 4 of std::_Func_impl_no_alloc<>)
+// sub_1405ae190: release held object at +0x40 (virtual slot 0x20), clear slot, optional sub_1415a743c(self,0x50) tail.
+
+namespace {
+// Struct_1405ae190_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1405ae190_self {
+    unsigned char _pad_0[0x8];
+    unsigned char unk08[0x38];          // 08  src: SHAPE (embedded object: address only)
+    long long unk40;                    // 40
+};
+static_assert(sizeof(Struct_1405ae190_self) == 0x48, "Struct_1405ae190_self layout");
+}
+extern "C" void operator_delete_sized();  // 1415a743c
+
+extern "C" long long sub_1405ae190(Struct_1405ae190_self* self, unsigned char flag) {
+    long long result = 0;
+    long long v4 = self->unk40;
+    if (v4) {
+        result = (*(long long (**)(void*, char))(*(char**)v4 + 0x20))((void*)v4, v4 != (long long)&self->unk08);
+        self->unk40 = 0;
+    }
+    if (flag)
+        return ((long long (*)(void*, int))operator_delete_sized)(self, 0x50);
+    return result;
+}

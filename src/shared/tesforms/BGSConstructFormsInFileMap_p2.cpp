@@ -1,0 +1,136 @@
+// BGSConstructFormsInFileMap: the methods of the class, one per function of the original (docs/code-layout.md).
+// Layout: types/BGSConstructFormsInFileMap.h
+// Part 2: methods whose helper headers / declarations cannot share a translation unit with BGSConstructFormsInFileMap.cpp.
+#include "types/BGSConstructFormsInFileMap.h"
+#include "types/MemoryManager.h"
+#include "types/Struct_1401fa3f0.h"
+#include "types/TESForm.h"
+#include <stdint.h>
+#include "global_names.h"  // global names
+namespace {
+// Struct_1401fa670_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1401fa670_node {
+    unsigned char _pad_0[0x8];
+    unsigned char unk08[0x4];           // 08
+    unsigned int unk0C;                 // 0C
+    unsigned char _pad_10[0x8];
+    long long unk18;  // 18
+    unsigned char _pad_20[0x8];
+    long long unk28;  // 28
+};
+static_assert(sizeof(Struct_1401fa670_node) == 0x30, "Struct_1401fa670_node layout");
+}
+namespace {
+// Struct_1401fa670_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1401fa670_entry {
+    unsigned int unk00;  // 00
+    unsigned char _pad_4[0x4];
+    long long unk08;                    // 08
+    long long unk10;                    // 10
+};
+static_assert(sizeof(Struct_1401fa670_entry) == 0x18, "Struct_1401fa670_entry layout");
+}
+namespace {
+// Struct_1401fa670_newEntry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1401fa670_newEntry {
+    unsigned char _pad_0[0xC];
+    unsigned char unk0C[0x8];           // 0C
+    int unk14;                          // 14
+    void* unk18;                        // 18
+    unsigned char _pad_20[0x8];
+    long long unk28;                    // 28
+    long long unk30;                    // 30
+    char unk38;                         // 38
+    unsigned char _pad_39[0x7];
+};
+static_assert(sizeof(Struct_1401fa670_newEntry) == 0x40, "Struct_1401fa670_newEntry layout");
+}
+struct MemoryManager;
+struct TESWorldSpace;
+namespace {
+// Struct_1401fa670_newNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1401fa670_newNode {
+    unsigned char _pad_0[0xC];
+    unsigned char unk0C[0x8];           // 0C
+    int unk14;                          // 14
+    void* unk18;                        // 18
+    unsigned char _pad_20[0x8];
+    long long unk28;  // 28
+};
+static_assert(sizeof(Struct_1401fa670_newNode) == 0x30, "Struct_1401fa670_newNode layout");
+}
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
+extern "C" void BSCRC32_CRC_4Bytes(void* out, unsigned long long key);
+extern "C" long long sub_1401f9880(void* self, TESWorldSpace* a2, unsigned int a3, unsigned int a4, void* a5, int a6, int a7);
+extern "C" char BSTHashMap_InsertOrUpdate_fcad0(void* self, void* key, void* slot, void* out);
+extern "C" MemoryManager DAT_14369a810;
+extern "C" int DAT_14369ac98;
+extern "C" char DAT_1420791f0[];
+extern "C" char DAT_1420791f4[];
+
+// sub_1401fa670  name: BGSConstructFormsInFileMap::GetOrCreateFormEntry  // src: GUESS (confidence: low) (lazy-creates hash node at self+0x38, keys lookup on form->formID, allocates and inserts on miss, the)
+// Lazy-init node at this+0x38, hash lookup by form->formID, allocate-on-miss, then dispatch to sub_1401f9880.
+long long BGSConstructFormsInFileMap::GetOrCreateFormEntry(TESForm* form /* src: GUESS (medium) */, unsigned arg3 /* src: GUESS (low) */, unsigned arg4 /* src: GUESS (low) */, long long arg5 /* src: GUESS (low) */, int arg6 /* src: GUESS (low) */, int arg7 /* src: GUESS (low) */) {
+    SKD_FN(1401fa670);
+    Struct_1401fa3f0* self /* src: GUESS (medium) */ = (Struct_1401fa3f0*)this;
+    Struct_1401fa670_node* node = (Struct_1401fa670_node*)*(long long*)&self->unk38;  // src: GUESS (medium) lazy-init hash table
+    long long slot;  // src: GUESS (low) slot/index output
+    unsigned key;  // src: GUESS (medium) form ID used as hash key
+    long long slotArr[1];  // src: GUESS (low) out-param array for slot
+    long long result;  // src: GUESS (medium) return value of the dispatched call
+    long long target;  // src: GUESS (low) resolved entry payload
+
+    if (!node) {
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
+        Struct_1401fa670_newNode* newNode = (Struct_1401fa670_newNode*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, 0);  // src: GUESS (medium)
+        slot = (long long)newNode;
+        node = (Struct_1401fa670_node*)newNode;
+        if (newNode) {
+            (*(long long*)&newNode->unk0C) = 0;
+            newNode->unk14 = 0;
+            newNode->unk18 = g_BGSConstructFormsInFileMap_AddCellForm_data;
+            newNode->unk28 = 0;
+        } else {
+            node = 0;
+        }
+        self->unk38 = node;
+    }
+    key = form->formID;
+    unsigned hashKey = key;  // src: GUESS (low)
+    char* bucketBase = (char*)&node->unk08;  // src: GUESS (low)
+    BSCRC32_CRC_4Bytes(&slot, key);
+    long long buckets = node->unk28;  // src: GUESS (medium) bucket array
+    Struct_1401fa670_entry* entry;  // src: GUESS (medium) chain walk cursor
+    if (buckets && (entry = (Struct_1401fa670_entry*)(buckets + 0x18LL * ((unsigned)slot & (node->unk0C - 1))),
+                    entry->unk10)) {
+        while (entry->unk00 != hashKey) {
+            entry = (Struct_1401fa670_entry*)entry->unk10;
+            if ((long long)entry == node->unk18)
+                goto miss;
+        }
+        target = entry->unk08;
+    } else {
+    miss:
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
+        Struct_1401fa670_newEntry* newEntry = (Struct_1401fa670_newEntry*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x40, 0, 0);  // src: GUESS (medium)
+        slot = (long long)newEntry;
+        target = (long long)newEntry;
+        if (newEntry) {
+            (*(long long*)&newEntry->unk0C) = 0;
+            newEntry->unk14 = 0;
+            newEntry->unk18 = g_BGSConstructFormsInFileMap_AddCellForm_data_2;
+            newEntry->unk28 = 0;
+            newEntry->unk30 = 0;
+            newEntry->unk38 = 1;
+        } else {
+            target = 0;
+        }
+        slotArr[0] = target;
+        BSTHashMap_InsertOrUpdate_fcad0(bucketBase, &key, slotArr, &slot);
+    }
+    result = sub_1401f9880((void*)target, (TESWorldSpace*)form, arg3, arg4, (void*)arg5, arg6, arg7);
+    ++*(int*)&self->unk40;
+    return result;
+}

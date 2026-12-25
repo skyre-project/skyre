@@ -1,0 +1,25 @@
+// name: GHashSetBase_CheckExpand_140d7e8e0  // src: GUESS (confidence: medium) (makes the table when there is none and larger when it is more than 4/5 full)
+// sub_140d7e8e0: Scaleform hash table capacity check and reserve helper
+#include <stdint.h>
+
+namespace {
+// Struct_140d7e8e0_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140d7e8e0_p {
+    unsigned long long unk00;           // 00
+    unsigned long long unk08;           // 08
+};
+static_assert(sizeof(Struct_140d7e8e0_p) == 0x10, "Struct_140d7e8e0_p layout");
+}
+
+extern "C" void* sub_140d83670(void** a1, void* a2, unsigned long long a3);
+
+extern "C" unsigned long long sub_140d7e8e0(void** a1, void* a2) {
+    Struct_140d7e8e0_p* p = (Struct_140d7e8e0_p*)*a1;
+    if (!p)
+        return (unsigned long long)sub_140d83670(a1, a2, 8);
+    unsigned long long cap = p->unk08;
+    unsigned long long count = p->unk00;
+    if (count * 5 > cap * 4 + 4)
+        return (unsigned long long)sub_140d83670(a1, a2, cap * 2 + 2);
+    return count;
+}

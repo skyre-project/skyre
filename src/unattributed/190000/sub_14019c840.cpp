@@ -1,0 +1,69 @@
+// name: InsertNodeIntoRefCountedList  // src: GUESS (confidence: low) (releases node+8 refcount, links node at list+0x20, bumps list count, may call resize at 0x14019e980)
+#include "polymorphic_object.h"
+#include "types/Struct_14019c840.h"
+#include <intrin.h>
+
+namespace {
+// Struct_14019c840_prev: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14019c840_prev {
+    char* unk00;                        // 00
+    int unk08;                          // 08
+    unsigned char _pad_C[0x4];
+};
+static_assert(sizeof(Struct_14019c840_prev) == 0x10, "Struct_14019c840_prev layout");
+}
+
+namespace {
+// Struct_14019c840_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14019c840_node {
+    unsigned char _pad_0[0x8];
+    void* unk08;  // 08
+};
+static_assert(sizeof(Struct_14019c840_node) == 0x10, "Struct_14019c840_node layout");
+}
+
+namespace {
+struct Struct_14019c840_head;
+}
+
+namespace {
+// Struct_14019c840_head: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14019c840_head {
+    unsigned char _pad_0[0x18];
+    int unk18;  // 18
+    unsigned char _pad_1C[0x4];
+};
+static_assert(sizeof(Struct_14019c840_head) == 0x20, "Struct_14019c840_head layout");
+}
+
+namespace {
+// Struct_14019c840_list: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14019c840_list {
+    Struct_14019c840_head* unk00;  // 00
+};
+static_assert(sizeof(Struct_14019c840_list) == 0x8, "Struct_14019c840_list layout");
+}
+extern "C" void* sub_14019e980(Struct_14019c840* self);
+extern "C" void* sub_14019c840(Struct_14019c840_list* listp /* src: GUESS (medium) */, void* nodep /* src: GUESS (medium) */);
+
+extern "C" void* sub_14019c840(Struct_14019c840_list* listp /* src: GUESS (medium) */, void* nodep /* src: GUESS (medium) */) {
+    Struct_14019c840* const self_ = (Struct_14019c840*)listp;
+    Struct_14019c840_list* list = listp;  // src: GUESS (medium)
+    Struct_14019c840_node* node = (Struct_14019c840_node*)nodep;  // src: GUESS (medium)
+    // Release the reference held by node+8 before replacing it.
+    Struct_14019c840_prev* prev = (Struct_14019c840_prev*)node->unk08;  // src: GUESS (medium)
+    if (prev) {
+        node->unk08 = 0;
+        if (_InterlockedExchangeAdd((volatile long*)&prev->unk08, -1) == 1)
+            ((PolymorphicObject*)prev)->DeletingDtor(1);
+    }
+    node->unk08 = self_->unk20;
+    ++*(int*)&self_->unk18;
+    Struct_14019c840_head* head = list->unk00;  // src: GUESS (low)
+    int count = *(int*)&self_->unk18;  // src: GUESS (low)
+    self_->unk20 = node;
+    // If the count has reached the head's limit, hand off to the resize routine.
+    if (count == head->unk18)
+        return sub_14019e980(self_);
+    return head;  // src: GUESS (low)
+}

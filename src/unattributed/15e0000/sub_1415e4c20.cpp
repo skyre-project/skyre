@@ -1,0 +1,38 @@
+// name: BSString_CILessThan  // src: GUESS (confidence: medium) (SSO string layout capacity at +0x18, heap pointer at +0, _stricmp result compared to zero, returns b)
+// sub_1415e4c20: case-insensitive less-than of two SSO-style strings (_stricmp(a,b) < 0)
+#include <string.h>
+
+namespace {
+struct Struct_1415e4c20_lhs;
+struct Struct_1415e4c20_rhs;
+}
+
+namespace {
+// Struct_1415e4c20_lhs: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1415e4c20_lhs {
+    Struct_1415e4c20_lhs* unk00;  // 00
+    unsigned char _pad_8[0x10];
+    unsigned long long unk18;  // 18
+};
+static_assert(sizeof(Struct_1415e4c20_lhs) == 0x20, "Struct_1415e4c20_lhs layout");
+}
+
+namespace {
+// Struct_1415e4c20_rhs: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1415e4c20_rhs {
+    Struct_1415e4c20_rhs* unk00;  // 00
+    unsigned char _pad_8[0x10];
+    unsigned long long unk18;  // 18
+};
+static_assert(sizeof(Struct_1415e4c20_rhs) == 0x20, "Struct_1415e4c20_rhs layout");
+}
+
+extern "C" bool sub_1415e4c20(Struct_1415e4c20_lhs* lhs /* src: GUESS (medium) */, Struct_1415e4c20_rhs* rhs /* src: GUESS (medium) */) {
+    const Struct_1415e4c20_rhs* rhsChars = rhs;  // src: GUESS (medium)
+    if (rhsChars->unk18 >= 0x10)  // heap-allocated when capacity >= 16
+        rhsChars = rhsChars->unk00;
+    const Struct_1415e4c20_lhs* lhsChars = lhs;  // src: GUESS (medium)
+    if (lhsChars->unk18 >= 0x10)
+        lhsChars = lhsChars->unk00;
+    return _stricmp((const char*)lhsChars, (const char*)rhsChars) < 0;
+}

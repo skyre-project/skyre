@@ -1,0 +1,42 @@
+// name: hkbVariableBindingSet::removeAllBindings  // src: HAVOK_SDK (declared in hkbVariableBindingSet.h; destroys the member paths, size 0 and no enable binding (-1))
+// Reverse-iterate 0x28-byte elements at this->+0x10 (count this->+0x18) calling sub_140aa77d0, then reset count=0 and this->+0x20=-1.
+
+namespace {
+// Struct_140aff910_base_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140aff910_base_el {
+    unsigned char unk00[0x8];  // 00
+};
+}
+
+namespace {
+// Struct_140aff910_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140aff910_a1 {
+    unsigned char _pad_0[0x10];
+    void* unk10;                        // 10
+    int unk18;                          // 18
+    unsigned char _pad_1C[0x4];
+    int unk20;  // 20
+    unsigned char _pad_24[0x4];
+};
+static_assert(sizeof(Struct_140aff910_a1) == 0x28, "Struct_140aff910_a1 layout");
+}
+extern "C" __int64 hkStringPtr_dtor(void* p);  // 140aa77d0
+
+extern "C" __int64 sub_140aff910(Struct_140aff910_a1* a1) {
+    __int64 result;
+    char* base = (char*)a1->unk10;
+    int v = a1->unk18 - 1;
+    if (v >= 0) {
+        __int64 idx = v;
+        __int64 v7 = 5 * idx;
+        char* p = (char*)&((Struct_140aff910_base_el*)base)[v7];
+        do {
+            result = hkStringPtr_dtor(p);
+            p -= 0x28;
+            --v;
+        } while (v >= 0);
+    }
+    a1->unk18 = 0;
+    a1->unk20 = -1;
+    return result;
+}

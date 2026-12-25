@@ -1,0 +1,47 @@
+// name: bnet::Account::ConvertLinkingResult  // src: GUESS (confidence: high) (parse ConvertLinkingResult JSON fields and vpc_site.href link)
+// sub_14142fd40: parse ConvertLinkingResult JSON fields and vpc_site.href link
+#include <stdint.h>
+
+namespace {
+// Struct_14142fd40_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14142fd40_a2 {
+    unsigned char _pad_0[0x420];
+    unsigned char unk420[0x8];  // 420  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_14142fd40_a2) == 0x428, "Struct_14142fd40_a2 layout");
+}
+
+extern "C" char ReadJsonString_eecc0(void** a1, char* a2, void* a3, bool a4, bool a5);  // 1413eecc0
+extern "C" void FindJsonMemberDefault(char* a, char* b, char* c);  // 1413e6bd0
+extern "C" int bnet_JsonNode_ReadStringView(void* a, void* b, unsigned long long* out);  // 1413e71d0
+extern "C" long long UnescapeJsonText_2d670(char** a1, long long a2, __int64 aw3, __int64 aw4);  // 14142d670
+
+namespace {
+struct ContextObj {
+    const char* name;
+    char* a1;
+    void* a3;
+    void* a4;
+};
+}
+
+extern "C" int64_t sub_14142fd40(char* a1, Struct_14142fd40_a2* a2, void* a3, void* a4) {
+    ContextObj ctx;
+    ctx.a3 = a3;
+    ctx.a1 = a1;
+    ctx.a4 = a4;
+    ctx.name = "ConvertLinkingResult";
+    ReadJsonString_eecc0((void**)&ctx, "message", a2, false, false);
+
+    void* linksNode;
+    int err = ((int (*)(char*, const char*, void**))FindJsonMemberDefault)(a1, "_links", &linksNode);
+    if (!err) {
+        ctx.name = nullptr;
+        ctx.a1 = nullptr;
+        err = bnet_JsonNode_ReadStringView(linksNode, "vpc_site.href", (unsigned long long*)&ctx);
+        if (!err) {
+            return UnescapeJsonText_2d670((char**)&ctx, (long long)&a2->unk420, 0, 0);
+        }
+    }
+    return (uint32_t)err;
+}

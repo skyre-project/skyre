@@ -1,0 +1,631 @@
+// name: ModInfo::CopyFromMetadata  // src: GUESS (confidence: medium) (resets self via vtable, copies strings, arrays, FILETIME-derived timestamps and flags from a parsed )
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_141268e00: populates mod data structure from parsed metadata record
+#include <stdint.h>
+#include <stddef.h>
+#include <intrin.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_141268e00_unk1E0_el: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_141268e00_unk1E0_el {
+    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char _pad_8[0x8];
+};
+static_assert(sizeof(Struct_141268e00_unk1E0_el) == 0x10, "Struct_141268e00_unk1E0_el layout");
+}
+
+namespace {
+// Struct_141268e00_unk1F8_el: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_141268e00_unk1F8_el {
+    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char _pad_8[0x20];
+};
+static_assert(sizeof(Struct_141268e00_unk1F8_el) == 0x28, "Struct_141268e00_unk1F8_el layout");
+}
+
+namespace {
+// Struct_141268e00_v37: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
+struct Struct_141268e00_v37 {
+    unsigned long long unk00;           // 00
+    unsigned long long unk08;           // 08
+    unsigned long long unk10;           // 10
+    unsigned char unk18;                // 18
+    unsigned char _pad_19[0x367];
+};
+static_assert(sizeof(Struct_141268e00_v37) == 0x380, "Struct_141268e00_v37 layout");
+}
+
+// Opaque_141268e00_v34: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_141268e00_v34;
+
+namespace {
+// Struct_141268e00_v2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_141268e00_v2 {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x8];
+    void* unk10;  // 10
+    unsigned char _pad_18[0x8];
+    unsigned char unk20[0x30];          // 20
+    unsigned long long unk50;           // 50
+    unsigned int unk58;                 // 58
+    unsigned char _pad_5C[0x17C];
+    void* unk1D8;  // 1D8
+    unsigned char _pad_1E0[0x8];
+    void* unk1E8;  // 1E8
+    unsigned char _pad_1F0[0x8];
+    unsigned char unk1F8[0x40];         // 1F8
+    void* unk238;                       // 238
+    unsigned char _pad_240[0x8];
+    void* unk248;  // 248
+    unsigned char _pad_250[0x8];
+    unsigned char unk258[0x100];        // 258
+    void* unk358;                       // 358
+    unsigned char _pad_360[0x8];
+    void* unk368;  // 368
+    unsigned char _pad_370[0x8];
+    unsigned char unk378[0x280];        // 378
+    void* unk5F8;                       // 5F8
+    unsigned char _pad_600[0x8];
+    void* unk608;  // 608
+    unsigned char _pad_610[0x8];
+    unsigned char unk618[0x40];         // 618
+    unsigned long long unk658;          // 658
+    void* unk660;                       // 660
+    unsigned char _pad_668[0x8];
+    void* unk670;  // 670
+    unsigned char _pad_678[0x8];
+    unsigned char unk680[0x118];        // 680
+    long long unk798;                   // 798
+    unsigned long long unk7A0;          // 7A0
+    unsigned char unk7A8;               // 7A8
+    unsigned char _pad_7A9[0x17];
+    unsigned char unk7C0;               // 7C0
+    unsigned char unk7C1;               // 7C1
+    unsigned char unk7C2;               // 7C2
+    unsigned char unk7C3;               // 7C3
+    unsigned char unk7C4;               // 7C4
+    unsigned char unk7C5;               // 7C5
+    unsigned char unk7C6;               // 7C6
+    unsigned char unk7C7;               // 7C7
+    unsigned char unk7C8;               // 7C8
+    unsigned char unk7C9;               // 7C9
+    unsigned char _pad_7CA[0x6];
+    void* unk7D0;                       // 7D0
+    void* unk7D8;                       // 7D8
+    unsigned char _pad_7E0[0x8];
+    unsigned long long unk7E8;          // 7E8
+    uint64_t unk7F0;                    // 7F0
+    unsigned char _pad_7F8[0x3B8];
+    void* unkBB0;                       // BB0
+    void* unkBB8;                       // BB8
+    unsigned char _pad_BC0[0x8];
+    unsigned long long unkBC8;          // BC8
+    unsigned char unkBD0[0x180];        // BD0
+    void* unkD50;                       // D50
+    void* unkD58;                       // D58
+    unsigned char _pad_D60[0x8];
+    unsigned long long unkD68;          // D68
+    uint64_t unkD70;                    // D70
+    unsigned char _pad_D78[0x40];
+    unsigned char unkDB8[0x5B0];        // DB8
+    long long unk1368;                  // 1368
+    unsigned char _pad_1370[0xA0];
+    void* unk1410;                      // 1410
+    void* unk1418;                      // 1418
+    unsigned char _pad_1420[0x8];
+    unsigned long long unk1428;         // 1428
+    uint64_t unk1430;                   // 1430
+    unsigned char _pad_1438[0x42D0];
+    unsigned long long unk5708;  // 5708
+    unsigned char _pad_5710[0x10];
+    unsigned long long unk5720;  // 5720
+};
+static_assert(sizeof(Struct_141268e00_v2) == 0x5728, "Struct_141268e00_v2 layout");
+}
+
+namespace {
+// Struct_141268e00_v3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_141268e00_v3 {
+    unsigned long long unk00;           // 00
+    unsigned char unk08[0x10];          // 08
+    unsigned char unk18[0x10];          // 18
+    unsigned char unk28[0x10];          // 28
+    unsigned char unk38[0x10];          // 38
+    unsigned char unk48[0x30];          // 48
+    unsigned char unk78[0x20];          // 78
+    unsigned char unk98[0x28];          // 98
+    unsigned long long unkC0;           // C0
+    unsigned long long unkC8;           // C8
+    int unkD0;                          // D0
+    unsigned char _pad_D4[0x2D];
+    unsigned char unk101;  // 101
+    unsigned char _pad_102[0x3];
+    unsigned char unk105;               // 105
+    unsigned char unk106;               // 106
+    unsigned char unk107;               // 107
+    unsigned char unk108;               // 108
+    unsigned char unk109;               // 109
+    unsigned char unk10A;               // 10A
+    unsigned char unk10B;               // 10B
+    unsigned char _pad_10C[0x3];
+    unsigned char unk10F;               // 10F
+    unsigned char unk110;               // 110
+    unsigned char unk111;               // 111
+    unsigned char unk112;               // 112
+    unsigned char _pad_113[0x1];
+    unsigned int unk114;  // 114
+    unsigned char _pad_118[0x40];
+    unsigned long long unk158;          // 158
+    unsigned long long unk160;          // 160
+    unsigned char _pad_168[0x18];
+    unsigned long long unk180;          // 180
+    unsigned long long unk188;          // 188
+    unsigned char unk190[0x38];         // 190
+    unsigned char unk1C8[0x8];          // 1C8
+    unsigned int unk1D0;                // 1D0
+    unsigned char _pad_1D4[0x4];
+    unsigned int unk1D8;  // 1D8
+    unsigned char _pad_1DC[0x4];
+    Struct_141268e00_unk1E0_el* unk1E0;  // 1E0
+    unsigned int unk1E8;                 // 1E8
+    unsigned char _pad_1EC[0x4];
+    unsigned unk1F0;  // 1F0
+    unsigned char _pad_1F4[0x4];
+    Struct_141268e00_unk1F8_el* unk1F8;  // 1F8
+    unsigned int unk200;                 // 200
+    unsigned char _pad_204[0x4];
+    unsigned unk208;  // 208
+    unsigned char _pad_20C[0x4C];
+    unsigned char unk258;  // 258
+    unsigned char _pad_259[0x7];
+    void* unk260;                       // 260
+    unsigned short unk268;              // 268
+    unsigned short unk26A;              // 26A
+    unsigned char _pad_26C[0x4];
+    void* unk270;                       // 270
+    unsigned short unk278;              // 278
+    unsigned short unk27A;              // 27A
+    unsigned char _pad_27C[0x4];
+    unsigned char unk280;  // 280
+    unsigned char _pad_281[0x7];
+    unsigned long long unk288;          // 288
+    unsigned long long unk290;          // 290
+    unsigned long long unk298;          // 298
+    unsigned long long unk2A0;          // 2A0
+};
+static_assert(sizeof(Struct_141268e00_v3) == 0x2A8, "Struct_141268e00_v3 layout");
+}
+
+namespace {
+struct BSStr {
+    char* data;
+    uint16_t len;
+    uint16_t cap;
+    uint32_t pad;
+};
+struct MemoryManager;
+struct IAllocatorFunctor {
+    void* vtbl;
+    void* array;
+};
+struct TempPath {
+    uint32_t a;
+    uint32_t b;
+    BSStr s1;
+    BSStr s2;
+};
+struct TempPathBuf {
+    unsigned int data[28];
+};
+struct SmartPtrPair {
+    void* ptr;
+    volatile long* ref;
+};
+}  // namespace
+
+extern "C" char vtbl_1417e1408[];
+extern "C" char vtbl_1417e16e8[];
+extern "C" char str_141b58020[];
+extern "C" MemoryManager DAT_14369a810;
+extern "C" volatile int DAT_14369ac98;
+
+extern "C" __declspec(dllimport) int* __cdecl _errno(void);
+extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
+
+extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
+extern "C" void* std_shared_ptr_assign_8eec0(void** a1, void** a2);  // 14058eec0
+extern "C" int* BSPlatform_ContentId_assign(int* dst, int* src);  // 14058ef50
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
+extern "C" void MemoryManager_Deallocate_de6a0(MemoryManager* self, void* p, bool aligned);  // 140cde6a0
+extern "C" void MemoryManager_OneTimeInit(MemoryManager* self, volatile int* once);  // 140cde810
+extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
+extern "C" void sub_140ce80e0(char* a, __int64 aw2, __int64 aw3, __int64 aw4);
+extern "C" void BSPlatform_ContentId_dtor(char* self);  // 14125ad10
+extern "C" void* BSPlatform_ContentId_ContentId_FromOther(void* a1, int* a2, void* a3);  // 14125b360
+extern "C" unsigned int* BSPlatform_ContentId_ctor_5b430(unsigned int* a1, const char* a2);  // 14125b430
+extern "C" void sub_14125d3a0(char* a1, long long a2);
+extern "C" void CopyTrimmedText_74c60(char* Source, BSStr* a2);  // 141274c60
+extern "C" int crt_memcpy_s_74d70(void* a1, size_t a2, const void* a3, size_t a4);  // 141274d70
+extern "C" unsigned int bnet_GetConfigNumber_90fc0(void);  // 141290fc0
+extern "C" int sub_1412b4530(uint64_t a1);
+extern "C" void FormatTime_b4880(long long* a1, char* a2);  // 1412b4880
+extern "C" void** BSTSmartPointer_assign_MakeShared(void** a1, long long a2);  // 1412ea760
+extern "C" void* __cdecl crt_memmove(void* dst, const void* src, unsigned long long size);  // 1415a97f2
+
+namespace {
+struct EHGuard {
+    ~EHGuard() {}
+};
+}  // namespace
+
+extern "C" char sub_141268e00(char* a1, Struct_141268e00_v2* a2) {
+    EHGuard eh_guard;
+    Struct_141268e00_v2* copy = a2;
+    Struct_141268e00_v3* info = (Struct_141268e00_v3*)a1;
+
+    (*(void (**)(char*))(*(uint64_t*)a1 + 8))(a1);
+    sub_140ce80e0((char*)&info->unk98, 0, 0, 0);
+
+    char* s_1d8 = (char*)copy->unk1D8;
+    if ((char*)copy->unk1E8 == s_1d8)
+        s_1d8 = (char*)&copy->unk1F8;
+    CopyTrimmedText_74c60(s_1d8, (BSStr*)&info->unk08);
+
+    const char* s_238 = (const char*)copy->unk238;
+    if ((const char*)copy->unk248 == s_238)
+        s_238 = (char*)&copy->unk258;
+    BSString_Set_0d710((BSStr*)&info->unk18, s_238, 0);
+
+    const char* s_358 = (const char*)copy->unk358;
+    if ((const char*)copy->unk368 == s_358)
+        s_358 = (char*)&copy->unk378;
+    BSString_Set_0d710((BSStr*)&info->unk28, s_358, 0);
+
+    const char* s_5f8 = (const char*)copy->unk5F8;
+    if ((const char*)copy->unk608 == s_5f8)
+        s_5f8 = (char*)&copy->unk618;
+    BSString_Set_0d710((BSStr*)&info->unk38, s_5f8, 0);
+
+    const char* s_660 = (const char*)copy->unk660;
+    if ((const char*)copy->unk670 == s_660)
+        s_660 = (char*)&copy->unk680;
+    BSString_Set_0d710((BSStr*)&info->unk48, s_660, 0);
+
+    info->unkC0 = copy->unk658;
+
+    const char* s_0 = (const char*)copy->unk00;
+    if ((const char*)copy->unk10 == s_0)
+        s_0 = (char*)&copy->unk20;
+
+    TempPathBuf contentIdStorage;
+    unsigned int* contentId = BSPlatform_ContentId_ctor_5b430(contentIdStorage.data, s_0);
+    BSPlatform_ContentId_assign(&info->unkD0, (int*)contentId);
+    BSPlatform_ContentId_dtor((char*)contentIdStorage.data);
+
+    info->unkC8 = copy->unk50;
+    info->unk160 = copy->unk5708;
+    info->unk101 = copy->unk7C3;
+
+    long long unk798 = copy->unk798;
+    FormatTime_b4880(&unk798, (char*)&info->unk78);
+
+    info->unk180 = (int64_t)copy->unk798 / 10000000LL;
+    int64_t v11 = copy->unk7A8 ? (int64_t)copy->unk7A0 : 0;
+    info->unk188 = v11 / 10000000LL;
+
+    info->unk106 = copy->unk7C9;
+    info->unk107 = copy->unk7C8;
+    info->unk108 = 0;
+    info->unk114 = copy->unk58;
+    info->unk158 = copy->unk5720;
+    info->unk109 = copy->unk7C1;
+    info->unk10A = copy->unk7C2;
+    info->unk10B = copy->unk7C4;
+    info->unk10F = copy->unk7C5;
+    info->unk110 = copy->unk7C6;
+    info->unk111 = copy->unk7C7;
+    info->unk112 = copy->unk7C0;
+
+    char* unkBB0 = (char*)copy->unkBB0;
+    if (unkBB0 == (char*)copy->unkBB8)
+        unkBB0 = (char*)&copy->unkBD0;
+    char* v13 = unkBB0 + 0x60ULL * copy->unkBC8;
+    if (unkBB0 != v13) {
+        do {
+            IAllocatorFunctor fn;
+            fn.vtbl = vtbl_1417e16e8;
+            fn.array = &info->unk1E0;
+            unsigned idx = BSTArrayBase_AddUninitialized(&info->unk1F0, &fn, info->unk1E8, 0x10u);
+            fn.vtbl = vtbl_1417e1408;
+            if (idx != 0xFFFFFFFFu) {
+                BSStr* elem = (BSStr*)(info->unk1E0)[idx].unk00;
+                elem->data = nullptr;
+                *(uint32_t*)&elem->len = 0;
+                BSString_Set_0d710(elem, unkBB0 + 0x10, 0);
+            }
+            unkBB0 += 0x60;
+        } while (unkBB0 != v13);
+        info = (Struct_141268e00_v3*)a1;
+        copy = a2;
+    }
+
+    uint64_t* unkD50 = (uint64_t*)copy->unkD50;
+    if (unkD50 == (uint64_t*)copy->unkD58)
+        unkD50 = &copy->unkD70;
+    uint64_t* v17 = unkD50 + copy->unkD68;
+    if (unkD50 != v17) {
+        int** unk1C8 = (int**)&info->unk1C8;
+        do {
+            int categoryFlag = sub_1412b4530(*unkD50);
+            uint32_t count = info->unk1D8;
+            int* cur = count ? *unk1C8 : nullptr;
+            for (;;) {
+                int* end = count ? (*unk1C8 + count) : nullptr;
+                if (cur == end) {
+                    IAllocatorFunctor fn;
+                    fn.vtbl = vtbl_1417e16e8;
+                    fn.array = &info->unk1C8;
+                    unsigned idx = BSTArrayBase_AddUninitialized(&info->unk1D8, &fn, info->unk1D0, 4u);
+                    fn.vtbl = vtbl_1417e1408;
+                    if (idx != 0xFFFFFFFFu)
+                        (*unk1C8)[idx] = categoryFlag;
+                    break;
+                }
+                if (*cur == categoryFlag)
+                    break;
+                ++cur;
+            }
+            ++unkD50;
+        } while (unkD50 != v17);
+        info = (Struct_141268e00_v3*)a1;
+        copy = a2;
+    }
+
+    uint64_t* unk7D0 = (uint64_t*)copy->unk7D0;
+    if (unk7D0 == (uint64_t*)copy->unk7D8)
+        unk7D0 = &copy->unk7F0;
+    uint64_t* v25 = unk7D0 + 9ULL * copy->unk7E8;
+    if (unk7D0 != v25) {
+        TempPath* unkD0 = (TempPath*)&info->unkD0;
+        do {
+            TempPath argTmp;
+            argTmp.a = unkD0->a;
+            argTmp.b = unkD0->b;
+            argTmp.s1.data = nullptr;
+            *(uint32_t*)&argTmp.s1.len = 0;
+            const char* p1 = unkD0->s1.data ? unkD0->s1.data : str_141b58020;
+            BSString_Set_0d710(&argTmp.s1, p1, 0);
+
+            argTmp.s2.data = nullptr;
+            *(uint32_t*)&argTmp.s2.len = 0;
+            const char* p2 = unkD0->s2.data ? unkD0->s2.data : str_141b58020;
+            BSString_Set_0d710(&argTmp.s2, p2, 0);
+
+            void* v29 = unk7D0 + 4;
+            if (unk7D0[2] != unk7D0[0])
+                v29 = (void*)unk7D0[0];
+
+            TempPath v77;
+            BSPlatform_ContentId_ContentId_FromOther(&v77, (int*)&argTmp, v29);
+
+            IAllocatorFunctor fn;
+            fn.vtbl = vtbl_1417e16e8;
+            fn.array = &info->unk1F8;
+            unsigned idx = BSTArrayBase_AddUninitialized(&info->unk208, &fn, info->unk200, 0x28u);
+            fn.vtbl = vtbl_1417e1408;
+            if (idx != 0xFFFFFFFFu) {
+                TempPath* dst = (TempPath*)(info->unk1F8)[idx].unk00;
+                dst->a = v77.a;
+                dst->b = v77.b;
+                dst->s1.data = nullptr;
+                *(uint32_t*)&dst->s1.len = 0;
+                const char* d1 = v77.s1.data ? v77.s1.data : str_141b58020;
+                BSString_Set_0d710(&dst->s1, d1, 0);
+
+                dst->s2.data = nullptr;
+                *(uint32_t*)&dst->s2.len = 0;
+                const char* d2 = v77.s2.data ? v77.s2.data : str_141b58020;
+                BSString_Set_0d710(&dst->s2, d2, 0);
+                unkD0 = (TempPath*)&info->unkD0;
+            }
+            BSPlatform_ContentId_dtor((char*)&v77);
+            unk7D0 += 9;
+        } while (unk7D0 != v25);
+        copy = a2;
+    }
+
+    SmartPtrPair smartPtrPair;
+    Opaque_141268e00_v34* v34 = (Opaque_141268e00_v34*)BSTSmartPointer_assign_MakeShared((void**)&smartPtrPair, (long long)(&copy->unkDB8));
+    std_shared_ptr_assign_8eec0((void**)&info->unk190, (void**)v34);
+    volatile long* reference = smartPtrPair.ref;
+    if (reference) {
+        if (_InterlockedExchangeAdd(reference + 2, -1) == 1) {
+            (**(void (***)(volatile long*))reference)(reference);
+            if (_InterlockedExchangeAdd(reference + 3, -1) == 1)
+                (*(void (**)(volatile long*))(*(uint64_t*)reference + 8))(reference);
+        }
+    }
+
+    sub_14125d3a0((char*)info, copy->unk1368);
+
+    uint64_t unk1428 = copy->unk1428;
+    uint64_t* unk1410 = (uint64_t*)copy->unk1410;
+    if (unk1410 == (uint64_t*)copy->unk1418)
+        unk1410 = &copy->unk1430;
+    info->unk105 = 0;
+    uint64_t* v42 = unk1410 + 0x100ULL * unk1428;
+    uint8_t ret_val = (uint8_t)(uintptr_t)v42;
+    if (unk1410 != v42) {
+        do {
+            uint32_t v43 = *((uint32_t*)unk1410 + 0x1C9);
+            unsigned int cur_plat = bnet_GetConfigNumber_90fc0();
+            ret_val = cur_plat;
+            if (v43 == cur_plat) {
+                ret_val = *((uint8_t*)unk1410 + 0x720);
+                info->unk105 = ret_val;
+                if (unk1410[3] != 0) {
+                    *(uint16_t*)&info->unk258 = 0;
+                    BSString_Set_0d710((BSStr*)&info->unk260, str_141b58020, 0);
+                    BSString_Set_0d710((BSStr*)&info->unk270, str_141b58020, 0);
+                    info->unk280 = 0;
+                    info->unk288 = 0;
+                    info->unk290 = 0;
+                    info->unk298 = 0;
+                    info->unk2A0 = 0;
+
+                    const char* v44 = (const char*)unk1410[0xE7];
+                    if ((const char*)unk1410[0xE9] == v44)
+                        v44 = (const char*)(unk1410 + 0xEB);
+                    uint32_t curLen = 0;
+                    if (v44) {
+                        size_t len = 0xFFFFFFFFFFFFFFFFULL;
+                        do {
+                            ++len;
+                        } while (v44[len] != 0);
+                        curLen = len;
+                    }
+                    uint32_t v46 = curLen + 1;
+                    char* unk260 = (char*)info->unk260;
+                    uint16_t unk26A = info->unk26A;
+                    char* v49 = unk260;
+                    if (v46 > unk26A) {
+                        if (MemoryManager_Instance_uiinitFence != 2)
+                            MemoryManager_OneTimeInit(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+                        void* v50 = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, v46, 0, false);
+                        info->unk260 = v50;
+                        uint32_t v51 = v50 ? v46 : 0;
+                        unk26A = (v51 <= 0xFFFFu) ? (uint16_t)v51 : 0xFFFFu;
+                        info->unk26A = unk26A;
+                        if (unk26A < v46)
+                            v46 = unk26A;
+                        v49 = (char*)info->unk260;
+                    }
+                    uint32_t v52 = (v46 > curLen) ? curLen : (v46 - 1);
+                    if (v49) {
+                        if (v44) {
+                            if (unk26A >= 1) {
+                                if (v49 > v44 && v49 <= v44 + v52) {
+                                    if (v52 != 0) {
+                                        if (unk26A >= (uint64_t)v52) {
+                                            crt_memmove(v49, v44, v52);
+                                        } else {
+                                            *_errno() = 0x22;
+                                            _invalid_parameter_noinfo();
+                                        }
+                                    }
+                                } else if (v49 != v44) {
+                                    crt_memcpy_s_74d70(v49, unk26A, v44, v52);
+                                }
+                                ((char*)info->unk260)[v52] = 0;
+                                info->unk268 = (v52 <= 0xFFFFu) ? (uint16_t)v52 : 0xFFFFu;
+                            } else {
+                                info->unk268 = 0;
+                            }
+                        } else {
+                            if (v46 != 0) {
+                                *v49 = 0;
+                                info->unk268 = 0;
+                            } else {
+                                info->unk260 = 0;
+                                *(uint32_t*)&info->unk268 = 0;
+                            }
+                        }
+                        if (unk260 != (char*)info->unk260 && unk260) {
+                            if (MemoryManager_Instance_uiinitFence != 2)
+                                MemoryManager_OneTimeInit(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+                            MemoryManager_Deallocate_de6a0(&MemoryManager_Instance_cbuffer, unk260, false);
+                        }
+                    }
+
+                    const char* v55 = (const char*)unk1410[0xF4];
+                    if ((const char*)unk1410[0xF6] == v55)
+                        v55 = (const char*)(unk1410 + 0xF8);
+                    uint32_t v56 = 0;
+                    if (v55) {
+                        uint64_t len = 0xFFFFFFFFFFFFFFFFULL;
+                        do {
+                            ++len;
+                        } while (v55[len] != 0);
+                        v56 = len;
+                    }
+                    uint32_t v57 = v56 + 1;
+                    char* unk270 = (char*)info->unk270;
+                    uint16_t unk27A = info->unk27A;
+                    char* v60 = unk270;
+                    if (v57 > unk27A) {
+                        if (MemoryManager_Instance_uiinitFence != 2)
+                            MemoryManager_OneTimeInit(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+                        void* v61 = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, v57, 0, false);
+                        info->unk270 = v61;
+                        uint32_t v62 = v61 ? v57 : 0;
+                        unk27A = (v62 <= 0xFFFFu) ? (uint16_t)v62 : 0xFFFFu;
+                        info->unk27A = unk27A;
+                        if (unk27A < v57)
+                            v57 = unk27A;
+                        v60 = (char*)info->unk270;
+                    }
+                    uint32_t v63 = (v57 > v56) ? v56 : (v57 - 1);
+                    if (v60) {
+                        if (v55) {
+                            if (unk27A >= 1) {
+                                if (v60 > v55 && v60 <= v55 + v63) {
+                                    if (v63 != 0) {
+                                        if (unk27A >= (uint64_t)v63) {
+                                            crt_memmove(v60, v55, v63);
+                                        } else {
+                                            *_errno() = 0x22;
+                                            _invalid_parameter_noinfo();
+                                        }
+                                    }
+                                } else if (v60 != v55) {
+                                    crt_memcpy_s_74d70(v60, unk27A, v55, v63);
+                                }
+                                ((char*)info->unk270)[v63] = 0;
+                                info->unk278 = (v63 <= 0xFFFFu) ? (uint16_t)v63 : 0xFFFFu;
+                            } else {
+                                info->unk278 = 0;
+                            }
+                        } else {
+                            if (v57 != 0) {
+                                *v60 = 0;
+                                info->unk278 = 0;
+                            } else {
+                                info->unk270 = 0;
+                                *(uint32_t*)&info->unk278 = 0;
+                            }
+                        }
+                        if (unk270 != (char*)info->unk270 && unk270) {
+                            if (MemoryManager_Instance_uiinitFence != 2)
+                                MemoryManager_OneTimeInit(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+                            MemoryManager_Deallocate_de6a0(&MemoryManager_Instance_cbuffer, unk270, false);
+                        }
+                    }
+
+                    info->unk288 = unk1410[0xF3];
+                    Struct_141268e00_v37* v37 = (Struct_141268e00_v37*)unk1410[0];
+                    if (unk1410[0] == unk1410[1])
+                        v37 = (Struct_141268e00_v37*)(unk1410 + 4);
+                    char* v36 = (char*)v37 + 0x380ULL * unk1410[3];
+                    if ((char*)v37 == v36) {
+                        ret_val = info->unk258;
+                    } else {
+                        do {
+                            info->unk280 = v37->unk18;
+                            info->unk290 = v37->unk00;
+                            info->unk298 = v37->unk10;
+                            info->unk2A0 = v37->unk08;
+                            info->unk258 = 1;
+                            ++v37;
+                        } while ((char*)v37 != v36);
+                        ret_val = 1;
+                    }
+                    if (ret_val)
+                        return ret_val;
+                }
+            }
+            unk1410 += 0x100;
+        } while (unk1410 != v42);
+    }
+    return ret_val;
+}

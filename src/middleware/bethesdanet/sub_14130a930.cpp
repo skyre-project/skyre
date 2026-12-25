@@ -1,0 +1,16 @@
+// name: bnet::Operation::IsFinished_14130a930  // src: GUESS (confidence: medium) (whether all child tasks are finished and the number at +0x148 is 0)
+// sub_14130a930: returns true if sub_141382d00(this) succeeds and this->field_148 == 0
+
+namespace {
+// Struct_14130a930_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14130a930_a1 {
+    unsigned char _pad_0[0x148];
+    long long unk148;  // 148
+};
+static_assert(sizeof(Struct_14130a930_a1) == 0x150, "Struct_14130a930_a1 layout");
+}
+extern "C" bool bnet_Task_IsFinished(void* self);  // 141382d00
+
+extern "C" bool sub_14130a930(Struct_14130a930_a1* a1) {
+    return bnet_Task_IsFinished(a1) && a1->unk148 == 0;
+}

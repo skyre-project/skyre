@@ -1,0 +1,117 @@
+// name: BSTHashMap_InsertOrAssign_U32U64  // src: GUESS (confidence: medium) (stores a 64-bit value for a 32-bit key, in a new node or over the old value)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_140918300: cloned from sub_1401fcf80 (same instruction shape; address references re-pointed by shapeclone.py)
+// Hash map insert-or-update (uint32 key -> uint64 value) with chained buckets; returns 1.
+#include <windows.h>
+
+namespace {
+// Struct_140918300_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140918300_a1 {
+    unsigned char _pad_0[0x4];
+    unsigned int unk04;                 // 04
+    int unk08;                          // 08
+    unsigned int unk0C;                 // 0C
+    void* unk10;                        // 10
+    unsigned char _pad_18[0x8];
+    void* unk20;  // 20
+};
+static_assert(sizeof(Struct_140918300_a1) == 0x28, "Struct_140918300_a1 layout");
+}
+
+extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned long long key);  // 140ce2570
+extern "C" void BSScatterTable_Grow_24bc0(char* self);  // 140924bc0
+
+namespace {
+struct Node {
+    unsigned key;
+    unsigned pad;
+    unsigned long long val;
+    Node* next;
+};
+}
+
+extern "C" char sub_140918300(Struct_140918300_a1* object /* src: GUESS (low) */, unsigned* keyPtr /* src: GUESS (medium) */, unsigned long long* valuePtr /* src: GUESS (medium) */) {
+    unsigned hashValue;
+    unsigned occupantHash;
+    unsigned curHashValue;
+    unsigned unk0C;
+    unsigned slotMask;
+    int unk08;
+    Node* unk20;
+    Node* homeSlot;
+    Node* next;
+    Node* v12;
+    Node* freeSlot;
+    Node* entry;
+    Node* reloadedNext;
+    Node* i;
+    Node* unk10;
+    Node* chainEnd;
+
+    BSCRC32_CRC_4Bytes(&hashValue, *keyPtr);
+    curHashValue = hashValue;
+
+top:
+    unk20 = (Node*)object->unk20;
+    if (!unk20) {
+        BSScatterTable_Grow_24bc0((char*)object);
+        goto top;
+    }
+    slotMask = object->unk04 - 1;
+    homeSlot = unk20 + (curHashValue & slotMask);
+    if (homeSlot->next) {
+        next = unk20 + (curHashValue & slotMask);
+        do {
+            if (next->key == *keyPtr) {
+                next->val = *valuePtr;
+                return 1;
+            }
+            next = next->next;
+        } while (next != (Node*)object->unk10);
+        unk08 = object->unk08;
+        v12 = 0;
+        if (!unk08) {
+            BSScatterTable_Grow_24bc0((char*)object);
+            goto top;
+        }
+        unk0C = object->unk0C;
+        do {
+            unk0C = slotMask & (unk0C - 1);
+            object->unk0C = unk0C;
+            freeSlot = unk20 + unk0C;
+            if (freeSlot->next)
+                freeSlot = v12;
+            v12 = freeSlot;
+        } while (!freeSlot);
+        object->unk08 = unk08 - 1;
+        if (!v12) {
+            BSScatterTable_Grow_24bc0((char*)object);
+            goto top;
+        }
+        BSCRC32_CRC_4Bytes(&occupantHash, homeSlot->key);
+        entry = unk20 + (occupantHash & (unsigned)(object->unk04 - 1));
+        if (homeSlot == entry) {
+            reloadedNext = homeSlot->next;
+            v12->key = *keyPtr;
+            v12->val = *valuePtr;
+            v12->next = reloadedNext;
+            homeSlot->next = v12;
+        } else {
+            for (i = entry->next; i != homeSlot; i = i->next)
+                entry = i;
+            *v12 = *homeSlot;
+            entry->next = v12;
+            unk10 = (Node*)object->unk10;
+            homeSlot->key = *keyPtr;
+            homeSlot->val = *valuePtr;
+            homeSlot->next = unk10;
+        }
+    } else {
+        chainEnd = (Node*)object->unk10;
+        homeSlot->key = *keyPtr;
+        homeSlot->val = *valuePtr;
+        homeSlot->next = chainEnd;
+        --object->unk08;
+    }
+    return 1;
+}

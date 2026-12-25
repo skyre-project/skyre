@@ -1,0 +1,19 @@
+// name: SameFaction_Execute  // src: EXE (script command table entry 14207f7b0 "SameFaction": its execute function)
+// sub_140353ad0: calls sub_140344ca0 with a local out-slot; on success forwards v10[0] to sub_140331010.
+#include "types/SCRIPT_FUNCTION__ScriptData.h"
+#include "types/ScriptLocals.h"
+#include "types/Script.h"
+#include "types/SCRIPT_PARAMETER.h"
+#include "types/TESObjectREFR.h"
+struct TESObjectREFR;
+extern "C" bool Script_ParseParameters(void* params, const char* data, void* off, TESObjectREFR* a4, TESObjectREFR* a5, void* script, void* ctx, void*);  // 140344ca0
+extern "C" char SameFaction_Condition(TESObjectREFR* a1, char* a2, long long a3, double* a4);  // 140331010
+
+extern "C" char sub_140353ad0(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* scriptRef /* src: GUESS (low) */, TESObjectREFR* a4, Script* a5, ScriptLocals* a6, double* outValue /* src: GUESS (low) */, int* parseOffset /* src: GUESS (low) */) {
+    long long outSlot[3];  // src: GUESS (medium) out-slot filled by the parser
+    outSlot[0] = 0;
+    char parsed = Script_ParseParameters(self, (char*)data, parseOffset, scriptRef, a4, a5, a6, outSlot);  // src: GUESS (medium)
+    if (parsed)
+        return SameFaction_Condition(scriptRef, (char*)outSlot[0], 0, outValue);
+    return parsed;  // src: GUESS (low)
+}

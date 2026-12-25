@@ -1,0 +1,183 @@
+// name: bnet::Wallet::ServerlessDebitRequest::OnResponse  // src: GUESS (confidence: medium) (slot 3 of its vtable, the answer handler: keeps the answer, checks the status and reads the JSON or fails; class from the error texts of its answer handler)
+// sub_1413a3c30: ServerlessDebitRequest response handler
+#include <stdint.h>
+#include <stddef.h>
+#include <string.h>
+#include <intrin.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_1413a3c30_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1413a3c30_a3 {
+    unsigned char _pad_0[0xC];
+    unsigned int unk0C;                 // 0C
+    unsigned int unk10;                 // 10
+    unsigned char _pad_14[0x1E1C];
+    long long unk1E30;  // 1E30
+};
+static_assert(sizeof(Struct_1413a3c30_a3) == 0x1E38, "Struct_1413a3c30_a3 layout");
+}
+
+namespace {
+// Struct_1413a3c30_dest: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1413a3c30_dest {
+    unsigned char _pad_0[0x80];
+    void* unk80;                        // 80
+    unsigned char unk88[0x440];         // 88  src: SHAPE (embedded object: address only)
+    unsigned char unk4C8;               // 4C8
+    unsigned char _pad_4C9[0x7];
+};
+static_assert(sizeof(Struct_1413a3c30_dest) == 0x4D0, "Struct_1413a3c30_dest layout");
+}
+
+namespace {
+// Struct_1413a3c30_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1413a3c30_obj {
+    unsigned long long unk00;           // 00
+    unsigned long long unk08;           // 08
+    unsigned long long unk10;           // 10
+    unsigned long long unk18;           // 18
+    unsigned char unk20;                // 20
+    unsigned char unk21[0x2F];          // 21  src: SHAPE (embedded object: address only)
+    unsigned long long unk50;           // 50
+    unsigned long long unk58;           // 58
+    unsigned long long unk60;           // 60
+    unsigned long long unk68;           // 68
+    unsigned char unk70;                // 70
+    unsigned char _pad_71[0x4F];
+    unsigned long long unkC0;           // C0
+    unsigned long long unkC8;           // C8
+};
+static_assert(sizeof(Struct_1413a3c30_obj) == 0xD0, "Struct_1413a3c30_obj layout");
+}
+
+namespace {
+// Struct_1413a3c30_subObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1413a3c30_subObj {
+    unsigned char _pad_0[0x90];
+    long long unk90;  // 90
+};
+static_assert(sizeof(Struct_1413a3c30_subObj) == 0x98, "Struct_1413a3c30_subObj layout");
+}
+
+extern "C" bool bnet_Logger_GoesToReport(int a1, unsigned int a2);  // 14128c1a0
+extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
+extern "C" bool bnet_Logger_IsMuted(unsigned int a1, int a2);  // 14128c360
+extern "C" bool bnet_Logger_IsStarted();  // 14128c380
+extern "C" void bnet_Log_BDK_Internal(void* a, const char* fmt, ...);  // 1412d7c70
+extern "C" void bnet_ReportLog_bdk_internal(void* a, const char* fmt, ...);  // 1412d7cb0
+extern "C" void* bnet_DeleteObject_09e30(void* p);  // 141309e30
+extern "C" long long bnet_CommerceResultFromHttpStatus(unsigned int a1, unsigned int a2, long long a3);  // 1413406c0
+extern "C" void Delete_a25b0(void** a1);  // 1413a25b0
+extern "C" void sub_1413a32e0(void* a1, void* a2);
+extern "C" char* bnet_HttpResponse_GetJson(char* self);  // 1413e05f0
+extern "C" unsigned char bnet_HttpResponse_HasError(char* a);  // 1413e0e90
+extern "C" void FindJsonMemberDefault(char* a, char* b, char* c);  // 1413e6bd0
+extern "C" char ConvertServerlessTransactionResult(const char* a1, __int64 a2, const char* a3, const char* a4);  // 1414076c0
+
+extern "C" unsigned int DAT_1420d5040;
+extern "C" void* (*DAT_143356368)(size_t);
+
+namespace {
+
+typedef void (*DeleterFn)(void**);
+
+struct SmartPtr {
+    void* ptr;
+    DeleterFn del;
+
+    __forceinline SmartPtr(void* p, DeleterFn d) : ptr(p), del(d) {}
+    __forceinline ~SmartPtr() {
+        if (del) {
+            del((void**)ptr);
+        }
+    }
+};
+
+struct ErrorBuf {
+    void* pad0;
+    uint64_t len;
+    char text[512];
+};
+
+}  // namespace
+
+extern "C" void** sub_1413a3c30(void** a1, void** a2, Struct_1413a3c30_a3* a3) {
+    void* jsonNode = a2;
+    sub_1413a32e0(a1, a3);
+    long long status = bnet_CommerceResultFromHttpStatus(a3->unk0C, a3->unk10, a3->unk1E30);
+    if (bnet_HttpResponse_HasError((char*)a3)) {
+        (*(void (**)(void**, void**, long long))(*(char**)a1 + 0x20))(a1, a2, status);
+    } else {
+        char* root = bnet_HttpResponse_GetJson((char*)a3);
+        if (((unsigned int (*)(char*, const char*, void*))FindJsonMemberDefault)(root, "platform.response", &jsonNode)) {
+            (*(void (**)(void**, const char*))(*(char**)a1 + 0x30))(a1, "\"platform.response\" not found in Json");
+            if (!bnet_Logger_IsMuted(g_bnet_ResultFromCoreError_int, 1)) {
+                if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_ResultFromCoreError_int) <= 1) {
+                    bnet_Log_BDK_Internal((void*)1, "JSON response error in ServerlessDebitRequest: \"platform.response\" not found");
+                }
+                if (bnet_Logger_GoesToReport(1, g_bnet_ResultFromCoreError_int)) {
+                    bnet_ReportLog_bdk_internal((void*)1, "JSON response error in ServerlessDebitRequest: \"platform.response\" not found");
+                }
+            }
+            (*(void (**)(void**, void**, long long))(*(char**)a1 + 0x20))(a1, a2, 0x1000000010001LL);
+        } else {
+            Struct_1413a3c30_obj* obj = (Struct_1413a3c30_obj*)g_bnet_ModDetails_dtor_pItem(0xD0);
+            memset(&obj->unk21, 0, 0xAF);
+            _ReadWriteBarrier();
+            obj->unk00 = 0;
+            obj->unk08 = 0;
+            obj->unk10 = 0;
+            obj->unk18 = 0;
+            obj->unk20 = 0;
+            _ReadWriteBarrier();
+            obj->unk08 = obj->unk00;
+            obj->unk50 = 0;
+            obj->unk58 = 0;
+            obj->unk60 = 0;
+            obj->unk68 = 0;
+            obj->unk70 = 0;
+            _ReadWriteBarrier();
+            obj->unk58 = obj->unk50;
+            obj->unkC0 = 0;
+            obj->unkC8 = 0;
+
+            SmartPtr guard(((char*)obj), &Delete_a25b0);
+
+            ErrorBuf errBuf;
+            errBuf.len = 0;
+            errBuf.text[0] = 0;
+
+            long long parseErr;
+            ConvertServerlessTransactionResult((const char*)jsonNode, (__int64)obj, (const char*)&parseErr, (const char*)&errBuf);
+            if (parseErr) {
+                (*(void (**)(void**, char*))(*(char**)a1 + 0x30))(a1, errBuf.text);
+                (*(void (**)(void**, void**, long long))(*(char**)a1 + 0x20))(a1, a2, parseErr);
+                Delete_a25b0((void**)obj);
+            } else {
+                Struct_1413a3c30_subObj* subObj = (Struct_1413a3c30_subObj*)a1[0x4605];
+                subObj->unk90 = status;
+                Struct_1413a3c30_dest* dest = (Struct_1413a3c30_dest*)a1[0x4605];
+                DeleterFn oldDel = *(DeleterFn*)&dest->unk88;
+                *(DeleterFn*)&dest->unk88 = &Delete_a25b0;
+                guard.del = oldDel;
+                void* oldPtr = dest->unk80;
+                dest->unk80 = obj;
+                guard.ptr = oldPtr;
+                if (oldDel) {
+                    oldDel((void**)oldPtr);
+                }
+                dest->unk4C8 = 1;
+                void* finalPtr = a1[0x4605];
+                a1[0x4605] = 0;
+                a2[0] = finalPtr;
+                a2[1] = (void*)&bnet_DeleteObject_09e30;
+                if (oldDel) {
+                    oldDel(0);
+                }
+            }
+            guard.del = 0;
+        }
+    }
+    return a2;
+}

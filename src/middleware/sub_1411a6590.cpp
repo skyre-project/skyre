@@ -1,0 +1,18 @@
+// name: GHeapAllocBitSet2::GetUsableSize  // src: SCALEFORM_SDK (identical code 1.000, 1 matched callees agree; declared unsigned __int64 GHeapAllocBitSet2::GetUsableSize(GHeapSegment const *,void const *)const)
+// sub_1411a6590: ((a3 - a2->+0x38) >> *a1) fed to sub_1411a64a0(a2+0x40, .) then << *a1
+
+namespace {
+// Struct_1411a6590_seg: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1411a6590_seg {
+    unsigned char _pad_0[0x38];
+    long long unk38;                    // 38
+    unsigned char unk40[0x8];           // 40  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1411a6590_seg) == 0x48, "Struct_1411a6590_seg layout");
+}
+extern "C" long long GHeapBitSet2_GetBlockSize(void* p, long long v);  // 1411a64a0
+
+extern "C" long long sub_1411a6590(long long* a1, Struct_1411a6590_seg* seg /* name src: FO4_PDB */, long long ptr /* name src: FO4_PDB */) {
+    long long sh = *a1;
+    return GHeapBitSet2_GetBlockSize(&seg->unk40, (ptr - seg->unk38) >> sh) << sh;
+}

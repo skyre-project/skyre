@@ -1,0 +1,53 @@
+// name: bnet::HttpResponse::HttpResponse  // src: GUESS (confidence: medium) (constructor-style init of a 0x648+ object; sets header, zeroes state, calls helpers, stores result at +0x10)
+// sub_1413dfc50: constructor-style init of a 0x648+ object; sets header, zeroes state, calls helpers, stores result at +0x10
+#include <windows.h>
+#include <stdint.h>
+
+namespace {
+// Struct_1413dfc50_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1413dfc50_self {
+    void* unk00;                        // 00
+    unsigned int unk08;                 // 08
+    unsigned int unk0C;                 // 0C
+    int unk10;                          // 10
+    int unk14;                          // 14
+    unsigned char _pad_18[0x8];
+    void* unk20;                        // 20
+    unsigned char unk28;                // 28
+    unsigned char _pad_29[0x1FF];
+    void* unk228;                       // 228
+    void* unk230;                       // 230
+    void* unk238;                       // 238
+    void* unk240;                       // 240
+    unsigned char _pad_248[0x400];
+    unsigned char unk648[0x17E0];       // 648  src: SHAPE (embedded object: address only)
+    void* unk1E28;                      // 1E28
+    void* unk1E30;                      // 1E30
+};
+static_assert(sizeof(Struct_1413dfc50_self) == 0x1E38, "Struct_1413dfc50_self layout");
+}
+
+extern "C" void bnet_JsonDocument_ctor(void* p, void* a, void* b, void* c);  // 1414465e0
+extern "C" void bnet_HttpResponse_SetStatusClass(void* self, unsigned int v);  // 1413e2300
+extern "C" void bnet_HttpResponse_ParseHeaders(void* self, void* v);  // 1413e18c0
+extern "C" long long bnet_HttpResponse_GetCode(char* a1);  // 1413e17e0
+
+extern "C" void* sub_1413dfc50(Struct_1413dfc50_self* self, void* vt, unsigned int a3, void* a4, void* a5, void* a6, void* a7) {
+    self->unk00 = vt;
+    self->unk08 = 5;
+    self->unk0C = a3;
+    self->unk14 = -1;
+    self->unk20 = 0;
+    self->unk28 = 0;
+    self->unk228 = 0;
+    self->unk230 = 0;
+    self->unk238 = 0;
+    self->unk240 = 0;
+    bnet_JsonDocument_ctor(&self->unk648, a5, a6, a7);
+    self->unk1E28 = a5;
+    self->unk1E30 = a6;
+    bnet_HttpResponse_SetStatusClass(self, a3);
+    bnet_HttpResponse_ParseHeaders(self, a4);
+    self->unk10 = bnet_HttpResponse_GetCode((char*)self);
+    return self;
+}

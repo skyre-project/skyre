@@ -1,0 +1,347 @@
+// name: ConvertBundleBase::FromJson  // src: GUESS (confidence: medium) (deserializes many named JSON fields into bundle struct offsets, returns status; "ConvertBundleBase" )
+// sub_1413fd330: ConvertBundleBase JSON deserializer
+#include <stdint.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_1413fd330_a2: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1413fd330_a2 {
+    unsigned char _pad_0[0x58];
+    int unk58;  // 58
+    unsigned char _pad_5C[0x744];
+    char* unk7A0;                       // 7A0
+    char unk7A8;                        // 7A8
+    unsigned char _pad_7A9[0x7];
+    char* unk7B0;                       // 7B0
+    char unk7B8;                        // 7B8
+    unsigned char _pad_7B9[0x7];
+};
+static_assert(sizeof(Struct_1413fd330_a2) == 0x7C0, "Struct_1413fd330_a2 layout");
+}
+
+struct Buf;
+struct JsonCtx;
+struct OutVec;
+struct ParseContext;
+struct TargetVec;
+struct StatusResult;
+
+extern "C" void* DAT_143356368;
+extern "C" void (*DAT_143356370)(void*);
+
+extern "C" long long std_vector_dtor_6dbf0(long long* a1);  // 14126dbf0
+extern "C" long long std_vector_dtor_6e430(long long* a1);  // 14126e430
+extern "C" int bnet_ParseLanguage(const char* s);  // 141301ba0
+extern "C" void UnescapeJsonText_bf730(char* a1, Buf* a2, __int64 aw3, __int64 aw4);  // 1413bf730
+extern "C" int FindJsonMemberDefault(char* a, char* b, char* c);  // 1413e6bd0
+extern "C" int bnet_JsonNode_ReadFixedString(void* a1, void* a2, unsigned long long* a3);  // 1413e7030
+extern "C" int bnet_JsonNode_ReadStringView(void* a, void* b, unsigned long long* out);  // 1413e71d0
+extern "C" long long* std_optional_assign_e7bc0(char* a1, char* a2);  // 1413e7bc0
+extern "C" bool bnet_Json_ReadArray_e7cb0(char** a1, char* a2, void (*a3)(void*, void*, char*, char*), uint64_t* a4, bool a5, bool a6);  // 1413e7cb0
+extern "C" bool bnet_Json_ReadStringArray_e7fa0(JsonCtx* a1, const char* a2, OutVec* a3, bool a4, bool a5);  // 1413e7fa0
+extern "C" bool bnet_Json_ReadArray_e82a0(ParseContext* a1, const char* a2, void (*a3)(void*, unsigned long long, uint64_t*, char*), TargetVec* a4, bool a5, bool a6);  // 1413e82a0
+extern "C" bool bnet_Json_ReadArray_e8590(char** a1, char* a2, void (*a3)(unsigned long long, unsigned long long, char*, char*), long long* a4, bool a5, bool a6);  // 1413e8590
+extern "C" bool bnet_Json_ReadArray_e8880(const char** a1, char* a2, void (*a3)(uint64_t, long long, const char*, const char*), long long* a4, bool a5, bool a6);  // 1413e8880
+extern "C" unsigned char ReadJsonList_e9450(char** a1, const char* a2, void (*a3)(unsigned long long, long long, void*, void*), long long* a4, char a5, char a6);  // 1413e9450
+extern "C" bool ReadJsonList_e9750(const char** a1, const char* a2, void (*a3)(unsigned __int64, __int64, const char*, const char*), __int64* a4, bool a5, bool a6);  // 1413e9750
+extern "C" bool ReadJsonObject_ec770(const char** a1, const char* a2, void (*a3)(int*, long long, const char*, const char*), long long a4, char a5, char a6);  // 1413ec770
+extern "C" bool bnet_Json_ConvertEnum(char* a1, const char* a2, char* (*a3)(const char**, char*), long long* a4, unsigned char a5);  // 1413ed0b0
+extern "C" unsigned char ReadJsonEnum_ed4a0(char* a1, const char* a2, char* (*a3)(const char**, char*), unsigned long long* a4, unsigned char a5);  // 1413ed4a0
+extern "C" char ReadJsonString_edc60(void** a1, char* a2, void* a3, char a4, char a5);  // 1413edc60
+extern "C" char bnet_Json_ReadString(char** a1, char* a2, char* a3, char a4, char a5);  // 1413ede40
+extern "C" bool bnet_Json_ReadString_Required(char** p1, void* p2, void* p3, bool p4, bool p5);  // 1413ee540
+extern "C" char ReadJsonString_ee900(const char** a1, char* a2, void* a3, bool a4, bool a5);  // 1413ee900
+extern "C" char ReadJsonString_eeae0(void** a1, char* a2, void* a3, char a4, char a5);  // 1413eeae0
+extern "C" bool ReadJsonString_ef3c0(const char** a1, char* a2, void* a3, bool a4, bool a5);  // 1413ef3c0
+extern "C" long long UnescapeJsonText_efa30(char** a1, long long a2, __int64 aw3, __int64 aw4);  // 1413efa30
+extern "C" char* FixedString_assign_fbe90(char* a1, char* a2);  // 1413fbe90
+extern "C" char ConvertCategory_fdc60(const char* a1, long long a2, char* a3, const char* a4);  // 1413fdc60
+extern "C" bool ConvertHardwarePlatforms(void* a1, void* a2, void* a3, void* a4);  // 141400330
+extern "C" char bnet_ConvertLanguage(const char* a1, unsigned int* a2, char* a3, char* a4);  // 141400380
+extern "C" void bnet_Mods_ConvertMarketplaceData(void* a1, void* a2, void** a3, void* a4);  // 141400770
+extern "C" char bnet_Mods_ConvertMediaItem(char* a1, char* a2, unsigned long long* a3, unsigned long long* a4);  // 141400a60
+extern "C" char* ModerationStateFromText(char* a1, const char* a2);  // 141400fb0
+extern "C" char ConvertRequiredDlc(const char* a1, long long a2, const char* a3, const char* a4);  // 141401520
+extern "C" char ConvertRequiredMods(const char* a1, long long* a2, unsigned long long* a3, const char* a4);  // 141401570
+extern "C" void bnet_Mods_ConvertStats(long long a1, char* a2, long long* a3, long long a4);  // 1414016b0
+extern "C" StatusResult* bnet_Mods_ParseContentStatus(StatusResult* out, const char* str);  // 141401aa0
+extern "C" char ReadJsonBool(void** a1, const char* a2, char* a3, char a4, char a5);  // 141447b10
+extern "C" char ReadJsonTime(void** a1, const char* a2, unsigned long long* a3, char a4, char a5);  // 141447fc0
+extern "C" char FindJsonMember_488d0(const char** a1, char* a2, long long a3, char a4);  // 1414488d0
+
+namespace {
+
+struct SsoStr {
+    char* p0;
+    char* p1;
+    char* p2;
+    long long p3;
+    char sso[0x10];
+
+    __forceinline SsoStr() : p0(nullptr), p2(nullptr), p3(0) {
+        sso[0] = 0;
+        p1 = nullptr;
+    }
+    __forceinline ~SsoStr() {
+        std_vector_dtor_6e430((long long*)this);
+    }
+};
+
+struct SsoCustom {
+    char* p0;
+    char* p1;
+    char* p2;
+    long long p3;
+    char sso[0x10];
+
+    __forceinline SsoCustom() : p0(nullptr), p2(nullptr), p3(0) {
+        sso[0] = 0;
+        p1 = nullptr;
+    }
+    __forceinline ~SsoCustom() {
+        if (p0 && g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
+            g_bnet_ModDetails_dtor_ptr(p0);
+    }
+};
+
+struct TempBuf {
+    long long p0;
+    long long p1;
+    long long p2;
+    long long p3;
+    char sso[0x20];
+
+    __forceinline TempBuf() : p0(0), p2(0), p3(0) {
+        sso[0] = 0;
+        p1 = 0;
+    }
+    __forceinline ~TempBuf() {
+        std_vector_dtor_6dbf0(&p0);
+    }
+};
+
+struct StrView {
+    char* ptr;
+    long long len;
+};
+
+}  // namespace
+
+extern "C" char sub_1413fd330(const char* a1, __int64 a2, const char* a3, const char* a4) {
+    const char* ctx_arr[4] = {"ConvertBundleBase", a1, a3, a4};
+    const char* ctx_bool[4] = {"ConvertBundleBase", a1, a3, a4};
+    const char* ctx_enum[4] = {"ConvertBundleBase", a1, a3, a4};
+    const char* ctx_time[4] = {"ConvertBundleBase", a1, a3, a4};
+    const char* ctx_img[4] = {"ConvertBundleBase", a1, a3, a4};
+    const char* ctx_num[4] = {"ConvertBundleBase", a1, a3, a4};
+    const char* ctx_str[4] = {"ConvertBundleBase", a1, a3, a4};
+    const char* ctx_items[4] = {"ConvertBundleBase", a1, a3, a4};
+
+    *(uint64_t*)a3 = 0;
+
+    if (!bnet_Json_ReadString_Required((char**)ctx_str, "content_id", (void*)a2, false, false))
+        return 0;
+
+    SsoStr defLocale;
+    StrView sv;
+    sv.ptr = nullptr;
+    sv.len = 0;
+    if (!bnet_JsonNode_ReadStringView((void*)a1, "default_locale", (unsigned long long*)&sv)) {
+        UnescapeJsonText_efa30(&sv.ptr, (long long)&defLocale, 0, 0);
+        const char* s = defLocale.sso;
+        if (defLocale.p2 != defLocale.p0)
+            s = defLocale.p0;
+        ((Struct_1413fd330_a2*)a2)->unk58 = bnet_ParseLanguage(s);
+    }
+
+    if (!ReadJsonList_e9750(
+            ctx_arr,
+            "supported_locales",
+            (void (*)(unsigned __int64, __int64, const char*, const char*))bnet_ConvertLanguage,
+            (__int64*)(a2 + 0x60),
+            false,
+            false))
+        return 0;
+
+    if (!bnet_Json_ReadString((char**)ctx_str, "product", (char*)(a2 + 0xC8), 0, 0))
+        return 0;
+    if (!ReadJsonString_eeae0((void**)ctx_str, "title", (void*)(a2 + 0x1D8), 0, 0))
+        return 0;
+    if (!ReadJsonString_edc60((void**)ctx_str, "description", (void*)(a2 + 0x238), 0, 0))
+        return 0;
+    if (!ReadJsonString_edc60((void**)ctx_str, "overview", (void*)(a2 + 0x358), 0, 0))
+        return 0;
+    if (!ReadJsonString_eeae0((void**)ctx_str, "content_type", (void*)(a2 + 0x478), 0, 0))
+        return 0;
+
+    {
+        SsoCustom customData;
+        if (!bnet_JsonNode_ReadFixedString((void*)a1, "custom_data", (unsigned long long*)&customData)) {
+            char* s = customData.sso;
+            if (customData.p2 != customData.p0)
+                s = customData.p0;
+            FixedString_assign_fbe90((char*)(a2 + 0x4D8), s);
+        }
+    }
+
+    if (!ReadJsonString_ee900(ctx_str, "author_displayname", (void*)(a2 + 0x5F8), false, false))
+        return 0;
+
+    FindJsonMember_488d0(ctx_num, "author_price", a2 + 0x658, 1);
+
+    if (!bnet_Json_ReadString_Required((char**)ctx_str, "author_buid", (void*)(a2 + 0x660), false, false))
+        return 0;
+    if (!bnet_Json_ReadString_Required((char**)ctx_str, "updated_buid", (void*)(a2 + 0x6A8), false, false))
+        return 0;
+
+    {
+        TempBuf pubBuid;
+        sv.ptr = nullptr;
+        sv.len = 0;
+        if (!bnet_JsonNode_ReadStringView((void*)a1, "published_buid", (unsigned long long*)&sv)) {
+            UnescapeJsonText_bf730((char*)&sv, (Buf*)&pubBuid, 0, 0);
+            std_optional_assign_e7bc0((char*)(a2 + 0x6F0), (char*)&pubBuid);
+        }
+    }
+
+    {
+        TempBuf delBuid;
+        sv.ptr = nullptr;
+        sv.len = 0;
+        if (!bnet_JsonNode_ReadStringView((void*)a1, "deleted_buid", (unsigned long long*)&sv)) {
+            UnescapeJsonText_bf730((char*)&sv, (Buf*)&delBuid, 0, 0);
+            std_optional_assign_e7bc0((char*)(a2 + 0x740), (char*)&delBuid);
+        }
+    }
+
+    if (!ReadJsonTime((void**)ctx_time, "ctime", (unsigned long long*)(a2 + 0x790), 0, 0))
+        return 0;
+    if (!ReadJsonTime((void**)ctx_time, "utime", (unsigned long long*)(a2 + 0x798), 0, 0))
+        return 0;
+
+    sv.ptr = nullptr;
+    if (ReadJsonTime((void**)ctx_time, "ptime", (unsigned long long*)&sv.ptr, 1, 1)) {
+        bool z = ((Struct_1413fd330_a2*)a2)->unk7A8 == 0;
+        ((Struct_1413fd330_a2*)a2)->unk7A0 = sv.ptr;
+        if (z)
+            ((Struct_1413fd330_a2*)a2)->unk7A8 = 1;
+    }
+
+    sv.ptr = nullptr;
+    if (ReadJsonTime((void**)ctx_time, "dtime", (unsigned long long*)&sv.ptr, 1, 1)) {
+        bool z = ((Struct_1413fd330_a2*)a2)->unk7B8 == 0;
+        ((Struct_1413fd330_a2*)a2)->unk7B0 = sv.ptr;
+        if (z)
+            ((Struct_1413fd330_a2*)a2)->unk7B8 = 1;
+    }
+
+    if (!ReadJsonBool((void**)ctx_bool, "achievement_friendly", (char*)(a2 + 0x7C0), 0, 0))
+        return 0;
+    if (!ReadJsonBool((void**)ctx_bool, "deleted", (char*)(a2 + 0x7C1), 0, 0))
+        return 0;
+    if (!ReadJsonBool((void**)ctx_bool, "moderated", (char*)(a2 + 0x7C2), 0, 0))
+        return 0;
+    if (!ReadJsonBool((void**)ctx_bool, "published", (char*)(a2 + 0x7C3), 0, 0))
+        return 0;
+    if (!ReadJsonBool((void**)ctx_bool, "is_author", (char*)(a2 + 0x7C5), 0, 0))
+        return 0;
+    if (!ReadJsonBool((void**)ctx_bool, "editable", (char*)(a2 + 0x7C6), 0, 0))
+        return 0;
+    if (!ReadJsonBool((void**)ctx_bool, "marketplace", (char*)(a2 + 0x7C7), 0, 0))
+        return 0;
+    if (!ReadJsonBool((void**)ctx_bool, "review_revision", (char*)(a2 + 0x7CA), 0, 0))
+        return 0;
+    if (!ReadJsonBool((void**)ctx_bool, "bookmarked", (char*)(a2 + 0x7C4), 0, 0))
+        return 0;
+
+    ReadJsonBool((void**)ctx_bool, "user_reported", (char*)(a2 + 0x7CB), 1, 0);
+    ReadJsonBool((void**)ctx_bool, "author_verified", (char*)(a2 + 0x7C8), 1, 0);
+    if (*(uint64_t*)a3)
+        return 0;
+
+    ReadJsonBool((void**)ctx_bool, "author_official", (char*)(a2 + 0x7C9), 1, 0);
+    if (*(uint64_t*)a3)
+        return 0;
+
+    if (!ReadJsonList_e9450(
+            (char**)ctx_arr,
+            "hardware_platforms",
+            (void (*)(unsigned long long, long long, void*, void*))ConvertHardwarePlatforms,
+            (long long*)(a2 + 0xD50),
+            0,
+            0))
+        return 0;
+
+    if (!bnet_Json_ReadArray_e82a0(
+            (ParseContext*)ctx_arr,
+            "categories",
+            (void (*)(void*, unsigned long long, uint64_t*, char*))ConvertCategory_fdc60,
+            (TargetVec*)(a2 + 0xBB0),
+            false,
+            false))
+        return 0;
+
+    if (!bnet_Json_ReadArray_e8590(
+            (char**)ctx_arr,
+            "required_dlc",
+            (void (*)(unsigned long long, unsigned long long, char*, char*))ConvertRequiredDlc,
+            (long long*)(a2 + 0x910),
+            false,
+            false))
+        return 0;
+
+    if (!bnet_Json_ReadArray_e7cb0(
+            (char**)ctx_arr,
+            "required_mods",
+            (void (*)(void*, void*, char*, char*))ConvertRequiredMods,
+            (uint64_t*)(a2 + 0x7D0),
+            false,
+            false))
+        return 0;
+
+    if (!ReadJsonObject_ec770(
+            ctx_img,
+            "preview_image",
+            (void (*)(int*, long long, const char*, const char*))bnet_Mods_ConvertMediaItem,
+            a2 + 0xDB8,
+            0,
+            0))
+        return 0;
+
+    if (!bnet_Json_ConvertEnum(
+            (char*)ctx_enum,
+            "moderation_state",
+            (char* (*)(const char**, char*))ModerationStateFromText,
+            (long long*)(a2 + 0x1360),
+            0))
+        return 0;
+
+    ReadJsonEnum_ed4a0(
+        (char*)ctx_enum,
+        "status",
+        (char* (*)(const char**, char*))bnet_Mods_ParseContentStatus,
+        (unsigned long long*)(a2 + 0x1368),
+        1);
+
+    ReadJsonString_ef3c0(ctx_str, "error_info", (void*)(a2 + 0x1370), true, true);
+
+    if (!bnet_Json_ReadArray_e8880(
+            ctx_arr,
+            "catalog_info",
+            (void (*)(uint64_t, long long, const char*, const char*))bnet_Mods_ConvertMarketplaceData,
+            (long long*)(a2 + 0x1410),
+            false,
+            false))
+        return 0;
+
+    if (!FindJsonMemberDefault((char*)a1, "stats", (char*)&sv.ptr))
+        bnet_Mods_ConvertStats((long long)sv.ptr, (char*)(a2 + 0x5430), (long long*)a3, (long long)a4);
+
+    if (*(uint64_t*)a3)
+        return 0;
+
+    if (!bnet_Json_ReadStringArray_e7fa0((JsonCtx*)ctx_items, "bundle_items", (OutVec*)(a2 + 0x5740), false, false))
+        return 0;
+
+    return FindJsonMember_488d0(ctx_num, "bundle_discount", a2 + 0x59A0, 0);
+}

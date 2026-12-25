@@ -1,0 +1,45 @@
+// name: BNETRequester::StartRequest_1405f6640  // src: GUESS (confidence: medium) (calls a platform function with a callback and notes the request; without a connection queues an error and returns -1)
+// sub_1405f6640: BNet request dispatch; registers callback when flag at +0x11F set, else error path
+#include "types/Struct_1405f3c30.h"
+#include <windows.h>
+#include <stdint.h>
+#include <stddef.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140573d00_ret: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140573d00_ret {
+    unsigned char _pad_0[0x11F];
+    signed char unk11F;  // 11F
+};
+}
+
+struct BSStr;
+
+extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
+extern "C" void BNETRequester_QueueRequestResponse(Struct_1405f3c30* p1, unsigned p2, unsigned char* p3, unsigned p4);  // 1405f6f50
+extern "C" void sub_1405f7140(char* self, unsigned id, void* a, void* b);
+extern "C" void* BSWin32SystemUtility_func(void);  // 141598ef0
+extern "C" long long FileStreamRequests_Start(long long a, void* b);  // 1405fe750
+extern "C" void sub_1405fa0d0(int a1, void* a2, void* a3);
+extern "C" char DAT_141900228[];
+
+extern "C" unsigned long long sub_1405f6640(Struct_1405f3c30* self /* src: GUESS (medium) */, unsigned a2, unsigned char* a3, long long a4) {
+    if (*(char*)&((Struct_140573d00_ret*)(BSWin32SystemUtility_func()))->unk11F) {
+        void* v11[9];
+        v11[0] = std_BSFixedString_BSTArrayHeapAllocator_Ref_vftable;
+        v11[1] = (void*)sub_1405fa0d0;
+        v11[7] = v11;
+        long long r = FileStreamRequests_Start(a4, v11);
+        if (r == -1LL) {
+            BNETRequester_QueueRequestResponse(self, a2, a3, 2);
+        } else {
+            sub_1405f7140((char*)&self->unk08, a2, a3, (void*)r);
+            self->unk78 = r;
+            BSString_Set_0d710((BSStr*)&self->unk80, (const char*)a3, 0);
+        }
+        return r;
+    }
+    BNETRequester_QueueRequestResponse(self, a2, a3, 0x30);
+    return 0xFFFFFFFFFFFFFFFFULL;
+}

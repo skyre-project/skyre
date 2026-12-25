@@ -1,0 +1,301 @@
+// name: BShkbUtils_RemapGeneratorOutputTracks  // src: GUESS (confidence: low) (maps the indices of a graph's active node records to new ones with a pointer map on the stack allocator)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_140c41e30: Havok graph/constraint index remapping with TLS lifo-backed pointer map
+#include "types/hkMemoryRouter.h"
+#include <windows.h>
+#include <stdint.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140c41e30_nodeMap_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
+struct Struct_140c41e30_nodeMap_el {
+    unsigned char _pad_0[0x4];
+    int unk04;  // 04
+    unsigned char _pad_8[0x4];
+    int unk0C;                          // 0C
+    unsigned char _pad_10[0xC];         // 10
+};
+}
+
+namespace {
+// Struct_140c41e30_unkF8_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
+struct Struct_140c41e30_unkF8_el {
+    int unk00;                          // 00
+    int unk04;                          // 04
+    unsigned char _pad_8[0x4];          // 08
+};
+}
+
+namespace {
+// Struct_140c41e30_unk98_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140c41e30_unk98_el {
+    unsigned char _pad_0[0x85];
+    unsigned char unk85;                // 85
+    unsigned char _pad_86[0xA];         // 86
+};
+}
+
+namespace {
+// Struct_140c41e30_unk60: the fields this code uses; src: SHAPE (4 accesses, class not known)
+struct Struct_140c41e30_unk60 {
+    unsigned char _pad_0[0x24];
+    int unk24;                          // 24
+    int unk28;                          // 28
+    int unk2C;                          // 2C
+    int unk30;                          // 30
+};
+}
+
+namespace {
+// Struct_140c41e30_unk40: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140c41e30_unk40 {
+    unsigned char _pad_0[0xA8];
+    void* unkA8;  // A8
+};
+static_assert(sizeof(Struct_140c41e30_unk40) == 0xB0, "Struct_140c41e30_unk40 layout");
+}
+
+namespace {
+// Struct_140c41e30_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140c41e30_a2 {
+    unsigned char _pad_0[0x40];
+    char* unk40;  // 40
+};
+static_assert(sizeof(Struct_140c41e30_a2) == 0x48, "Struct_140c41e30_a2 layout");
+}
+
+namespace {
+// Struct_140c41e30_v24: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140c41e30_v24 {
+    unsigned char _pad_0[0x74];
+    int unk74;  // 74
+    unsigned char _pad_78[0xD];
+    unsigned char unk85;  // 85
+    unsigned char _pad_86[0x2];
+};
+static_assert(sizeof(Struct_140c41e30_v24) == 0x88, "Struct_140c41e30_v24 layout");
+}
+
+namespace {
+// Struct_140c41e30_v26: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140c41e30_v26 {
+    unsigned char _pad_0[0x1C];
+    int unk1C;                          // 1C
+    int unk20;                          // 20
+};
+static_assert(sizeof(Struct_140c41e30_v26) == 0x24, "Struct_140c41e30_v26 layout");
+}
+
+namespace {
+// Struct_140c41e30_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140c41e30_a1 {
+    unsigned char _pad_0[0x60];
+    void* unk60;  // 60
+    unsigned char _pad_68[0x10];
+    void* unk78;  // 78
+    unsigned char _pad_80[0x22];
+    unsigned short unkA2;  // A2
+    unsigned char _pad_A4[0x2];
+    unsigned char unkA6;                // A6
+    unsigned char unkA7;                // A7
+};
+static_assert(sizeof(Struct_140c41e30_a1) == 0xA8, "Struct_140c41e30_a1 layout");
+}
+
+namespace {
+// Struct_140c41e30_v5: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140c41e30_v5 {
+    unsigned char _pad_0[0x98];
+    void* unk98;  // 98
+    unsigned char _pad_A0[0x58];
+    void* unkF8;  // F8
+};
+static_assert(sizeof(Struct_140c41e30_v5) == 0x100, "Struct_140c41e30_v5 layout");
+}
+
+namespace {
+
+struct Lifo {
+    char pad0[0x10];
+    int m_slabSize;
+    int pad14;
+    char* m_cur;
+    char* m_end;
+    char* m_firstNonLifoEnd;
+    char pad30[0x20];
+    void** m_memoryRouterAlloc;
+};
+
+struct Alloc140aa66b0 {
+    void* vftable;
+};
+
+struct MapEntry {
+    uint64_t key;
+    int32_t val;
+    int32_t pad;
+};
+
+struct Map {
+    MapEntry* elem;
+    int32_t numElems;
+    int32_t hashMod;
+    void* localBuf;
+    int32_t localBufSize;
+    int32_t pad1C;
+};
+
+}  // namespace
+
+extern "C" unsigned int DAT_14325a844;
+extern "C" Alloc140aa66b0 DAT_1420bce08;
+
+extern "C" void* hkLifoAllocator_allocateFromNewSlab(Lifo* self, int n0);  // 140aa31a0
+extern "C" void hkLifoAllocator_slowBlockFree(Lifo* self, void* p, int n);  // 140aa3430
+extern "C" void* hkMemoryRouter_easyAlloc(void** alloc, int n);  // 140aa3a10
+extern "C" void hkMapBase_dtor();  // 140aa6510
+extern "C" void hkMapBase_clearAndDeallocate_a66b0(unsigned long long* arr, Alloc140aa66b0* alloc);
+extern "C" int hkMapBase_getSizeInBytesFor(int n);  // 140aa6930
+extern "C" uint64_t hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(Map* m, uint64_t key, uint64_t defVal);  // 140aa6960
+extern "C" void hkMapBase_unsigned_long_long_unsigned_long_long_init(Map* m, void* buf, int bufSize);  // 140aa69f0
+extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* p2, unsigned long long key, unsigned long long val);  // 140aa6a60
+
+extern "C" void sub_140c41e30(Struct_140c41e30_a1* targetNode /* src: GUESS (medium) */, Struct_140c41e30_a2* sourceGraph /* src: GUESS (medium) */, char* nodeMap /* src: GUESS (medium) */, int a4, int nodeIndex /* src: GUESS (medium) */) {
+    Struct_140c41e30_v5* unk40 = (Struct_140c41e30_v5*)sourceGraph->unk40;
+    int roundedKeys = (a4 + 3) & ~3;
+    char* unkF8 = (char*)unk40->unkF8;
+    char** unk98 = (char**)unk40->unk98;
+    int nextIndex = ((Struct_140c41e30_nodeMap_el*)nodeMap)[(int64_t)nodeIndex].unk0C;
+    int childCount = ((Struct_140c41e30_unkF8_el*)unkF8)[(int64_t)nodeIndex].unk04;
+
+    hkMemoryRouter* tls0 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    void* unk78 = hkMemoryRouter_easyAlloc((void**)tls0->temp, roundedKeys * 4);
+    targetNode->unkA2 = roundedKeys << 2;
+    targetNode->unk78 = unk78;
+
+    int reqBytes = hkMapBase_getSizeInBytesFor(a4);
+    Map map;
+    map.localBufSize = reqBytes;
+
+    hkMemoryRouter* tls1 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    int alignedBytes = (reqBytes + 0x7F) & ~0x7F;
+    char* cur = (char*)tls1->stack.cur;
+    char* next = cur + alignedBytes;
+    if (alignedBytes > tls1->stack.slabSize || (uintptr_t)next > (uintptr_t)tls1->stack.end) {
+        cur = (char*)hkLifoAllocator_allocateFromNewSlab((Lifo*)tls1, alignedBytes);
+    } else {
+        tls1->stack.cur = next;
+    }
+    map.localBuf = cur;
+    hkMapBase_unsigned_long_long_unsigned_long_long_init(&map, cur, map.localBufSize);
+
+    int64_t remaining = childCount;
+    int unk1C = 0;
+    int** childTable = (int**)((Struct_140c41e30_unk40*)sourceGraph->unk40)->unkA8;
+    if (remaining > 0) {
+        int64_t writeIndex = 0;
+        int64_t offset = 0;
+        int64_t position = (int64_t)nodeIndex * 0x90;
+        do {
+            Struct_140c41e30_v24* sourceNode = (Struct_140c41e30_v24*)(*unk98 + position);
+            if (sourceNode->unk85 != 0) {
+                Struct_140c41e30_v26* childRecord = (Struct_140c41e30_v26*)((char*)targetNode->unk60 + offset);
+                int innerIndex = 0;
+                offset += 0x40;
+                int unk20 = childRecord->unk20;
+                childRecord->unk20 = 0;
+                childRecord->unk1C = unk1C;
+                if (unk20 > 0) {
+                    do {
+                        int idx = sourceNode->unk74 + innerIndex;
+                        int64_t childNodeIndex = (*childTable)[idx];
+                        if (*(uint8_t*)&((Struct_140c41e30_unk98_el*)(*unk98))[childNodeIndex].unk85 != 0) {
+                            ++childRecord->unk20;
+                            int curFound;
+                            if ((int)childNodeIndex >= nodeIndex) {
+                                curFound = ((Struct_140c41e30_nodeMap_el*)nodeMap)[childNodeIndex].unk04;
+                            } else {
+                                uint64_t key = (int64_t)((int)childNodeIndex + 1);
+                                uint64_t found = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(&map, key, ~0ULL);
+                                curFound = found;
+                                if (curFound == -1) {
+                                    curFound = nextIndex;
+                                    hkMapBase_insert_a6a60(&map, &hkContainerHeapAllocator_s_alloc, key, (int64_t)nextIndex);
+                                    ++nextIndex;
+                                }
+                            }
+                            ++unk1C;
+                            ((int*)targetNode->unk78)[writeIndex++] = curFound;
+                        }
+                        ++innerIndex;
+                    } while (innerIndex < unk20);
+                }
+            }
+            position += 0x90;
+            --remaining;
+        } while (remaining != 0);
+    }
+
+    uint8_t numAdded = map.numElems;
+    targetNode->unkA7 += numAdded;
+    targetNode->unkA6 += numAdded;
+
+    int clearedCount = 0;
+    int hashMod = map.hashMod;
+    MapEntry* elems = map.elem;
+    if (hashMod >= 0) {
+        MapEntry* p = elems;
+        do {
+            if (p->key != ~0ULL)
+                break;
+            ++clearedCount;
+            ++p;
+        } while (clearedCount <= hashMod);
+    }
+
+    int64_t curClearedCount = clearedCount;
+    if ((int)curClearedCount <= hashMod) {
+        do {
+            int64_t idx = (int)curClearedCount;
+            int64_t value = elems[idx].val;
+            uint64_t key = elems[idx].key;
+            int64_t recordOffset = value << 6;
+            ((Struct_140c41e30_unk60*)((char*)targetNode->unk60 + recordOffset))->unk24 = 0;
+            ((Struct_140c41e30_unk60*)((char*)targetNode->unk60 + recordOffset))->unk30 = 1;
+            int64_t keyMinus1 = (int)key - 1;
+            ((Struct_140c41e30_unk60*)((char*)targetNode->unk60 + recordOffset))->unk2C = ((Struct_140c41e30_unkF8_el*)unkF8)[keyMinus1].unk00;
+            int position = (int)curClearedCount + 1;
+            ((Struct_140c41e30_unk60*)((char*)targetNode->unk60 + recordOffset))->unk28 = (int)(int8_t)value;
+
+            int64_t limit = map.hashMod;
+            elems = map.elem;
+            if (position <= (int)limit) {
+                int64_t c = position;
+                MapEntry* p = &elems[c];
+                do {
+                    if (p->key != ~0ULL)
+                        break;
+                    ++position;
+                    ++c;
+                    ++p;
+                } while (c <= limit);
+            }
+            curClearedCount = position;
+        } while ((int)curClearedCount <= (int)map.hashMod);
+    }
+
+    hkMapBase_clearAndDeallocate_a66b0((unsigned long long*)&map, &hkContainerHeapAllocator_s_alloc);
+
+    int freeAligned = (map.localBufSize + 0x7F) & ~0x7F;
+    char* savedBuf = (char*)map.localBuf;
+    hkMemoryRouter* tls2 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    int freeAligned16 = (freeAligned + 0xF) & ~0xF;
+    if (freeAligned > tls2->stack.slabSize || savedBuf + freeAligned16 != (char*)tls2->stack.cur || (char*)tls2->stack.firstNonLifoEnd == savedBuf) {
+        hkLifoAllocator_slowBlockFree((Lifo*)tls2, savedBuf, freeAligned16);
+    } else {
+        tls2->stack.cur = savedBuf;
+    }
+
+    hkMapBase_clearAndDeallocate_a66b0((unsigned long long*)&map, &hkContainerHeapAllocator_s_alloc);
+    hkMapBase_dtor();
+}

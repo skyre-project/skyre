@@ -1,0 +1,55 @@
+// name: GFxMovieRoot::AdvanceFrame  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.726; declared void GFxMovieRoot::AdvanceFrame(bool,float))
+// sub_140d44890: traverse +0x2b60 or +0x2b68 list and invoke vfunc +0xf8
+#include "types/GFxMovieRoot.h"
+#include <stdint.h>
+
+namespace {
+// Struct_140d44890_cur: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140d44890_cur {
+    unsigned char _pad_0[0x96];
+    unsigned char unk96;  // 96
+    unsigned char _pad_97[0x19];
+    char* unkB0;  // B0
+    unsigned char _pad_B8[0x8];
+    void* unkC0;  // C0
+    unsigned char _pad_C8[0x20];
+    unsigned int unkE8;  // E8
+    unsigned char _pad_EC[0x4];
+};
+static_assert(sizeof(Struct_140d44890_cur) == 0xF0, "Struct_140d44890_cur layout");
+}
+
+extern "C" void GFxASCharacter_AddToOptimizedPlayList(char* node, GFxMovieRoot* owner);  // 140d310b0
+
+extern "C" void sub_140d44890(GFxMovieRoot* a1, bool a2, float a3) {
+    unsigned int flags = a1->Flags;
+    if ((flags >> 19) & 1) {
+        Struct_140d44890_cur* cur = (Struct_140d44890_cur*)a1->pPlayListHead;
+        a1->pPlayListOptHead = 0;
+        a1->Flags = flags & ~0x80000u;
+        while (cur) {
+            unsigned char b96 = cur->unk96;
+            cur->unkE8 &= ~0x80000u;
+            char* next = cur->unkB0;
+            cur->unkC0 = 0;
+            if ((~(b96 >> 6)) & 1) {
+                if ((*(int (**)(char*, int))(*(char**)cur + 0x248))((char*)cur, 0) == 1)
+                    GFxASCharacter_AddToOptimizedPlayList((char*)cur, a1);
+                if (a2 || ((cur->unkE8 >> 18) & 1))
+                    (*(void (**)(char*, bool, float))(*(char**)cur + 0xf8))((char*)cur, a2, a3);
+            }
+            cur = (Struct_140d44890_cur*)next;
+        }
+    } else {
+        Struct_140d44890_cur* cur = (Struct_140d44890_cur*)a1->pPlayListOptHead;
+        while (cur) {
+            unsigned char b96 = cur->unk96;
+            char* next = (char*)cur->unkC0;
+            if ((~(b96 >> 6)) & 1) {
+                if (a2 || ((cur->unkE8 >> 18) & 1))
+                    (*(void (**)(char*, bool, float))(*(char**)cur + 0xf8))((char*)cur, a2, a3);
+            }
+            cur = (Struct_140d44890_cur*)next;
+        }
+    }
+}

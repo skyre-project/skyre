@@ -1,0 +1,16 @@
+// name: `dynamic initializer for 'hkbHandIkDriverInfoHandClass''  // src: LE_MAP (??__EhkbHandIkDriverInfoHandClass@@YAXXZ, matched by unique string "hkbHandIkDriverInfoHand")
+// sub_1400d0e50 -- static-initializer thunk: build the Havok class descriptor "hkbHandIkDriverInfoHand"
+// by calling the hkClass constructor helper (sub_140ab1660) on the global DAT_14325c530.
+#include "global_names.h"  // global names
+extern "C" void hkClass_ctor(void* self, const char* name, void* parent, unsigned int objectSize,
+                              void* interfaces, int numInterfaces, void* enums, int numEnums,
+                              void* members, int numMembers, void* defaults, void* attributes,
+                              int flags, int version);
+extern "C" char DAT_1419cc5e0[];
+extern "C" char DAT_1419cd740[];
+extern "C" char DAT_14325c530[];
+
+extern "C" void sub_1400d0e50(void) {
+  hkClass_ctor(hkbHandIkDriverInfoHandClass, "hkbHandIkDriverInfoHand", 0, 0x60,
+      0, 0, 0, 0, DAT_1419cc5e0, 0xe, DAT_1419cd740, 0, 0, 1);
+}

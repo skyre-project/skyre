@@ -1,0 +1,18 @@
+// name: GASBlurFilterCtorFunction::GASBlurFilterCtorFunction  // src: GUESS (confidence: high) (constructor: GASCFunctionObject's, then the vtables of GASBlurFilterCtorFunction)
+// sub_140de1d50: construct object at a1 with vtable 141a3a958, call base init sub_140d16080, store secondary vptr at +0x20, return a1.
+#include "types/GASBlurFilterCtorFunction.h"
+#include <windows.h>
+#include "types/GASCFunctionObject.h"
+// Opaque_140de1d50_a2: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_140de1d50_a2;
+extern "C" GASCFunctionObject* GASCFunctionObject_ctor_16080(void** self, void** str, void* owner);  // 140d16080
+extern "C" char GASBlurFilterCtorFunction_GlobalCtor(char* a1);  // 140de2560
+extern "C" char DAT_141a3a958[];
+extern "C" char DAT_141a3a9e0[];
+
+extern "C" void** sub_140de1d50(GASBlurFilterCtorFunction* a1, Opaque_140de1d50_a2** a2) {
+    GASCFunctionObject_ctor_16080((void**)a1, (void**)a2, (void*)GASBlurFilterCtorFunction_GlobalCtor);
+    *(void**)a1 = DAT_141a3a958;
+    a1->unk20 = DAT_141a3a9e0;
+    return (void**)a1;
+}

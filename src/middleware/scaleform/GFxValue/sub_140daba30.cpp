@@ -1,0 +1,99 @@
+// name: GASPrototype<GASBitmapData, GASEnvironment>::ForEachChild_GC<GRefCountBaseGC<323>::ScanInUseFunctor>  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.739; declared void GASPrototype<GASBitmapData,GASEnvironment>::ForEachChild_GC<GRefCountBaseGC<323>::ScanInUseFunctor>(GRefCountCollector<323> *)const)
+// sub_140daba30: init-phase helper; calls two subsystems, then walks a pointer array and relinks flagged nodes into a list headed at a2+0x58.
+#include "types/GRefCountBaseGC_323.h"
+#include "types/GRefCountCollector_323.h"
+
+namespace {
+// Struct_140daba30_pLastPtr: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140daba30_pLastPtr {
+    unsigned char _pad_0[0x8];
+    char* unk08;  // 08
+};
+}
+
+namespace {
+// Struct_140daba30_a1_2: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140daba30_a1_2 {
+    unsigned char _pad_0[0x80];
+    unsigned char unk80[0x18];          // 80  src: SHAPE (embedded object: address only)
+    unsigned char unk98[0x8];           // 98  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140daba30_a1_2) == 0xA0, "Struct_140daba30_a1_2 layout");
+}
+
+namespace {
+// Struct_140daba30_unkB0: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140daba30_unkB0 {
+    unsigned char _pad_0[0x8];
+    unsigned long long unk08;  // 08
+};
+static_assert(sizeof(Struct_140daba30_unkB0) == 0x10, "Struct_140daba30_unkB0 layout");
+}
+
+namespace {
+// Struct_140daba30_unk18: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140daba30_unk18 {
+    unsigned char _pad_0[0x8];
+    char* unk08;  // 08
+};
+static_assert(sizeof(Struct_140daba30_unk18) == 0x10, "Struct_140daba30_unk18 layout");
+}
+
+namespace {
+// Struct_140daba30_unk08: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140daba30_unk08 {
+    unsigned char _pad_0[0x18];
+    char* unk18;  // 18
+};
+static_assert(sizeof(Struct_140daba30_unk08) == 0x20, "Struct_140daba30_unk08 layout");
+}
+
+namespace {
+// Struct_140daba30_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140daba30_a1 {
+    unsigned char _pad_0[0xB0];
+    Struct_140daba30_unkB0* unkB0;  // B0
+};
+static_assert(sizeof(Struct_140daba30_a1) == 0xB8, "Struct_140daba30_a1 layout");
+}
+
+namespace {
+// Struct_140daba30_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140daba30_node {
+    unsigned char _pad_0[0x8];
+    void* unk08;                        // 08
+    unsigned int unk10;                 // 10
+    unsigned char _pad_14[0x4];
+    void* unk18;  // 18
+};
+static_assert(sizeof(Struct_140daba30_node) == 0x20, "Struct_140daba30_node layout");
+}
+extern "C" void GASObject_ForEachChild_GC_GRefCountBaseGC_323_ScanInUseFunctor(long long p1, GRefCountCollector_323* p2);  // 140d10210
+extern "C" void GASFunctionRefBase_ForEachChild_GC_15c20(long long p1, long long p2);  // 140d15c20
+
+extern "C" void sub_140daba30(Struct_140daba30_a1* a1, GRefCountCollector_323* a2) {
+    GASObject_ForEachChild_GC_GRefCountBaseGC_323_ScanInUseFunctor((long long)a1, a2);
+    GASFunctionRefBase_ForEachChild_GC_15c20((long long)((Struct_140daba30_a1_2*)a1)->unk80, (long long)a2);
+    GASFunctionRefBase_ForEachChild_GC_15c20((long long)((Struct_140daba30_a1_2*)a1)->unk98, (long long)a2);
+    if (a1->unkB0) {
+        unsigned long long n = a1->unkB0->unk08;
+        for (unsigned long long i = 0; i < n; ++i) {
+            Struct_140daba30_node* node = (Struct_140daba30_node*)((char**)(*(char**)(a1->unkB0)))[i];
+            if (node) {
+                unsigned v = ++node->unk10;
+                if (v & 0x70000000) {
+                    unsigned v9 = v & 0x8fffffff;
+                    node->unk10 = v9;
+                    if (v9 & 0x8000000) {
+                        ((Struct_140daba30_unk18*)node->unk18)->unk08 = (char*)node->unk08;
+                        ((Struct_140daba30_unk08*)node->unk08)->unk18 = (char*)node->unk18;
+                        node->unk18 = ((Struct_140daba30_pLastPtr*)(*(char**)(a2->pLastPtr)))->unk08 + 0x18 ? (char*)((GRefCountBaseGC_323*)((char*)a2->pLastPtr->pNext))->pPrev : 0;
+                        node->unk08 = (char*)a2->pLastPtr->pNext;
+                        *(char**)&((GRefCountBaseGC_323*)((char*)a2->pLastPtr->pNext))->pPrev = (char*)node;
+                        *(char**)&a2->pLastPtr->pNext = (char*)node;
+                    }
+                }
+            }
+        }
+    }
+}

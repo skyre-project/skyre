@@ -1,0 +1,29 @@
+// name: bnet::Task::~Task_WithOwned28_141481630  // src: GUESS (confidence: medium) (sets its vtable, releases the owned object at +0x28 and sets the task base vtable)
+// sub_141481630: destructor-style reset (vptr A, optional callback at +0x30 on +0x28, clear, vptr B).
+
+namespace {
+// Struct_141481630_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141481630_a1 {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x20];
+    void* unk28;                        // 28
+    unsigned char unk30[0x8];           // 30  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_141481630_a1) == 0x38, "Struct_141481630_a1 layout");
+}
+extern "C" char DAT_141b20a08[];
+extern "C" char DAT_141afd3e0[];
+
+extern "C" void* sub_141481630(Struct_141481630_a1* a1) {
+    try {
+        *(void**)a1 = DAT_141b20a08;
+        void (*fn)(void*) = *(void (**)(void*))(&a1->unk30);
+        if (fn)
+            fn(a1->unk28);
+        a1->unk28 = nullptr;
+        *(void**)a1 = DAT_141afd3e0;
+        return DAT_141afd3e0;
+    } catch (...) {
+        throw;
+    }
+}

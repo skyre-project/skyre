@@ -1,0 +1,60 @@
+// name: GFxEditTextCharacter::OnMouseWheelEvent  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.708, 4 matched callees agree; declared bool GFxEditTextCharacter::OnMouseWheelEvent(int))
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_140d96270: flag-gated clamp of a value via sub_140e4dee0/db20/50060, then vcall slot 0xa8 and set bit 0x400
+#include "types/Struct_140d96270.h"
+#include "types/GFxEditTextCharacter.h"
+
+namespace {
+// Struct_140d96270_unk110: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140d96270_unk110 {
+    unsigned char _pad_0[0x70];
+    unsigned short unk70;  // 70
+};
+static_assert(sizeof(Struct_140d96270_unk110) == 0x72, "Struct_140d96270_unk110 layout");
+}
+
+namespace {
+// Struct_140d96270_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140d96270_v4 {
+    unsigned char _pad_0[0x88];
+    unsigned short unk88;  // 88
+};
+static_assert(sizeof(Struct_140d96270_v4) == 0x8A, "Struct_140d96270_v4 layout");
+}
+
+namespace {
+// Struct_140d96270_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140d96270_v7 {
+    unsigned char _pad_0[0x25E0];
+    unsigned int unk25E0;  // 25E0
+    unsigned char _pad_25E4[0x4];
+};
+static_assert(sizeof(Struct_140d96270_v7) == 0x25E8, "Struct_140d96270_v7 layout");
+}
+extern "C" int GFxTextDocView_GetMaxVScroll(char* s);  // 140e4db20
+extern "C" int GFxTextDocView_GetVScrollOffset(char* s);  // 140e4dee0
+extern "C" void GFxTextDocView_SetVScrollOffset(char* s, unsigned int v);  // 140e50060
+
+extern "C" char sub_140d96270(GFxEditTextCharacter* self, int a2) {
+    if (!(((unsigned char)*(char*)&self->unk160 >> 7) & 1))
+        return 0;
+    Struct_140d96270* unk118 = (Struct_140d96270*)self->unk118;
+    Struct_140d96270_v4* unk180 = (Struct_140d96270_v4*)unk118->unk180;
+    if (unk180)
+        unk180 = (Struct_140d96270_v4*)(unk180->unk88 >> 1);
+    else
+        unk180 = (Struct_140d96270_v4*)(((Struct_140d96270_unk110*)self->unk110)->unk70 >> 5);
+    if (!((unsigned long long)unk180 & 1))
+        return 0;
+    int newOffset = GFxTextDocView_GetVScrollOffset((char*)unk118) - a2;
+    int maxVScroll = 0;
+    if (newOffset >= 0)
+        maxVScroll = newOffset;
+    if (maxVScroll > GFxTextDocView_GetMaxVScroll((char*)self->unk118))
+        maxVScroll = GFxTextDocView_GetMaxVScroll((char*)self->unk118);
+    GFxTextDocView_SetVScrollOffset((char*)self->unk118, maxVScroll);
+    Struct_140d96270_v7* v7 = (Struct_140d96270_v7*)((void* (*)(void*))((const GFxEditTextCharacter_vtbl*)self->__vftable)->GetMovieRoot)(self);
+    if (v7)
+        v7->unk25E0 |= 0x400u;
+    return 1;
+}

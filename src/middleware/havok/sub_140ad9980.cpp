@@ -1,0 +1,198 @@
+// name: hkbWorld::stepSingleThreaded  // src: LE_MAP (?stepSingleThreaded@hkbWorld@@QAEXM@Z, matched by unique string "TtpostGenCb")
+// sub_140ad9980: hkpWorld step and post-generation callback dispatch with hkMonitorStream timer markers
+#include "types/Struct_140ad9980.h"
+#include <windows.h>
+#include <intrin.h>
+#include <stdint.h>
+#include "types/Struct_140ada580.h"
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140ad9980_arr10: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140ad9980_arr10 {
+    unsigned char _pad_0[0x40];
+    char* unk40;  // 40
+};
+}
+
+namespace {
+// Struct_140ad9980_a1_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140ad9980_a1_el {
+    unsigned char unk00[0x50];  // 00
+};
+}
+
+namespace {
+// Struct_BShkbAnimationGraph_generatorOutputs_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_BShkbAnimationGraph_generatorOutputs_el {
+    unsigned char unk00[0x10];  // 00
+};
+}
+
+namespace {
+// Struct_140ad9980_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140ad9980_cur {
+    char* unk00;                        // 00
+    unsigned int unk08;                 // 08
+    unsigned char _pad_C[0x4];
+    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140ad9980_cur) == 0x18, "Struct_140ad9980_cur layout");
+}
+
+namespace {
+// Struct_140ad9980_cur2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140ad9980_cur2 {
+    char* unk00;                        // 00
+    unsigned int unk08;                 // 08
+    unsigned char _pad_C[0x4];
+    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140ad9980_cur2) == 0x18, "Struct_140ad9980_cur2 layout");
+}
+
+namespace {
+// Struct_140ad9980_cur2End: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140ad9980_cur2End {
+    char* unk00;                        // 00
+    unsigned int unk08;                 // 08
+    unsigned char _pad_C[0x4];
+    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140ad9980_cur2End) == 0x18, "Struct_140ad9980_cur2End layout");
+}
+
+namespace {
+// Struct_140ad9980_curEnd: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140ad9980_curEnd {
+    char* unk00;                        // 00
+    unsigned int unk08;                 // 08
+    unsigned char _pad_C[0x4];
+    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140ad9980_curEnd) == 0x18, "Struct_140ad9980_curEnd layout");
+}
+
+extern "C" unsigned int DAT_14325a8e0;
+extern "C" char DAT_1419c09c0[];
+extern "C" char str_1419c10d0[];
+extern "C" char str_1419c10e0[];
+
+extern "C" long long hkbBehaviorGraph_generate(char* a1, long long a2, long long a3, char a4, int a5, unsigned char a6);  // 140acd1d0
+extern "C" long long hkbWorld_allocateWorkingData(Struct_140ad9980* a1, float a2);  // 140ada580
+extern "C" __int64 hkbWorld_deallocateWorkingData(Struct_140ad9980* a1);  // 140adac20
+extern "C" Struct_140ada580* hkbWorld_updateAllCharacters(Struct_140ad9980* self, float f);  // 140adade0
+extern "C" void hkbWorld_applySceneModifiers(char* a1, __int64* a2, __int64* a3, float a4, int a5);  // 140adafb0
+extern "C" void sub_140adb1f0(char* a1, __int64* a2, __int64* a3, float a4, int a5);
+extern "C" void hkbWorld_transferSharedEvents(void* self);  // 140adb4d0
+
+namespace {
+struct MonitorStream {
+    char* start;
+    char* cur;
+    char* end;
+    char* capacityEnd;
+};
+
+struct StepInfoBlock {
+    __int64* arr0;
+    __int64* arr8;
+    char* arr10;
+    long long pad18;
+    int count;
+    float val24;
+};
+}  // namespace
+
+extern "C" void sub_140ad9980(Struct_140ad9980* a1, float a2) {
+    unsigned char state = a1->unk15B;
+    if (((state - 1) & 0xfd) != 0) {
+        MonitorStream* mon = (MonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+        Struct_140ad9980_cur* cur = (Struct_140ad9980_cur*)mon->cur;
+        if ((char*)cur < mon->capacityEnd) {
+            cur->unk00 = str_1419c10d0;
+            unsigned __int64 tsc = __rdtsc();
+            cur->unk08 = tsc;
+            mon->cur = (char*)&cur->unk10;
+        }
+
+        hkbWorld_allocateWorkingData(a1, a2);
+        hkbWorld_updateAllCharacters(a1, a2);
+
+        StepInfoBlock* blk = (StepInfoBlock*)a1->unk140;
+        int i = 0;
+        if (blk->count > 0) {
+            long long off = 0;
+            do {
+                StepInfoBlock* b = (StepInfoBlock*)a1->unk140;
+                long long idx = i;
+                char* obj = ((Struct_140ad9980_arr10*)((char*)b->arr10 + off))->unk40;
+                long long arg2 = (unsigned long long)&((Struct_140ad9980_a1_el*)b->arr0)[idx];
+                long long arg3 = (unsigned long long)&((Struct_BShkbAnimationGraph_generatorOutputs_el*)b->arr8)[idx];
+                hkbBehaviorGraph_generate(obj, arg2, arg3, 0, 0, 0);
+                off += 0x80;
+                ++i;
+            } while (i < ((StepInfoBlock*)a1->unk140)->count);
+        }
+
+        StepInfoBlock* b1 = (StepInfoBlock*)a1->unk140;
+        hkbWorld_applySceneModifiers((char*)a1, b1->arr0, b1->arr8, b1->val24, b1->count);
+
+        StepInfoBlock* b2 = (StepInfoBlock*)a1->unk140;
+        sub_140adb1f0((char*)a1, b2->arr0, b2->arr8, a2, b2->count);
+
+        hkbWorld_transferSharedEvents(a1);
+        hkbWorld_deallocateWorkingData(a1);
+
+        if (a1->unk15B == 2) {
+            a1->unk15B = 1;
+        }
+
+        MonitorStream* monEnd = (MonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+        Struct_140ad9980_curEnd* curEnd = (Struct_140ad9980_curEnd*)monEnd->cur;
+        if ((char*)curEnd < monEnd->capacityEnd) {
+            curEnd->unk00 = str_Et;
+            unsigned __int64 tsc = __rdtsc();
+            curEnd->unk08 = tsc;
+            monEnd->cur = (char*)&curEnd->unk10;
+        }
+    }
+
+    MonitorStream* mon2 = (MonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    Struct_140ad9980_cur2* cur2 = (Struct_140ad9980_cur2*)mon2->cur;
+    if ((char*)cur2 < mon2->capacityEnd) {
+        cur2->unk00 = str_1419c10e0;
+        unsigned __int64 tsc = __rdtsc();
+        cur2->unk08 = tsc;
+        mon2->cur = (char*)&cur2->unk10;
+    }
+
+    int outer = 0;
+    if (a1->unk38 > 0) {
+        long long outerOff = 0;
+        do {
+            int inner = 0;
+            if (a1->unk28 > 0) {
+                long long innerOff = 0;
+                do {
+                    void* cb = *(void**)((char*)a1->unk30 + outerOff);
+                    void* arg = *(void**)((char*)a1->unk20 + innerOff);
+                    (*(void (**)(void*, void*, float))(*(char**)cb + 0x30))(cb, arg, a2);
+                    ++inner;
+                    innerOff += 8;
+                } while (inner < a1->unk28);
+            }
+            ++outer;
+            outerOff += 8;
+        } while (outer < a1->unk38);
+    }
+
+    MonitorStream* mon2End = (MonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    Struct_140ad9980_cur2End* cur2End = (Struct_140ad9980_cur2End*)mon2End->cur;
+    if ((char*)cur2End < mon2End->capacityEnd) {
+        cur2End->unk00 = str_Et;
+        unsigned __int64 tsc = __rdtsc();
+        cur2End->unk08 = tsc;
+        mon2End->cur = (char*)&cur2End->unk10;
+    }
+}

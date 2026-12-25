@@ -1,0 +1,29 @@
+// name: bnet::Session::NewQuickCreateRequest  // src: GUESS (confidence: medium) (allocates 0x23048 bytes and constructs the request; class as in its named functions)
+// locals: src: GUESS (confidence: medium) (named from their use)
+#include <intrin.h>
+#include <windows.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_1413afa30_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1413afa30_v7 {
+    unsigned char _pad_0[0x8];
+    int unk08;  // 08
+};
+static_assert(sizeof(Struct_1413afa30_v7) == 0xC, "Struct_1413afa30_v7 layout");
+}
+extern "C" long long bnet_SessionQuickCreateRequest_ctor(void*, void*, long long, long long);  // 141434be0
+extern "C" char DAT_143356368[];
+extern "C" long long sub_1413afa30(long long* a1, long long a2, long long a3) {
+    void* obj = ((void* (*)(unsigned))(*(void**)g_bnet_ModDetails_dtor_pItem))(0x23048);
+    Struct_1413afa30_v7* controlBlock = (Struct_1413afa30_v7*)a1[1];
+    unsigned long long v[2] = {0, 0};
+    if (controlBlock) {
+        _InterlockedIncrement((volatile long*)&controlBlock->unk08);
+        controlBlock = (Struct_1413afa30_v7*)a1[1];
+    }
+    long long sessionObject = *a1;
+    v[1] = (unsigned long long)controlBlock;
+    v[0] = sessionObject;
+    return bnet_SessionQuickCreateRequest_ctor(obj, v, a2, a3);
+}

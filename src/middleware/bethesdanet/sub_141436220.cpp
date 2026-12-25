@@ -1,0 +1,95 @@
+// name: bnet::Account::RetrieveExternalAccountRequest::RetrieveExternalAccountRequest  // src: GUESS (confidence: medium) (constructor: sets up the base request, sets the vtable 141b16790 and stores the arguments; class from the error texts of its answer handler)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_141436220: builds an accounts/retrieve_external_account request object (JSON, Accept header, token/scheme/payload fields) at a1.
+#include <windows.h>
+#include <stdint.h>
+
+namespace {
+// Struct_141436220_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141436220_self {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x21FB0];
+    unsigned char unk21FB8[0x1070];     // 21FB8  src: SHAPE (embedded object: address only)
+    unsigned long long unk23028;        // 23028
+    unsigned long long unk23030;        // 23030
+    unsigned long long unk23038;        // 23038
+};
+static_assert(sizeof(Struct_141436220_self) == 0x23040, "Struct_141436220_self layout");
+}
+
+namespace {
+// Struct_141436220_req: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141436220_req {
+    unsigned char _pad_0[0x8];
+    unsigned int unk08;  // 08
+    unsigned char _pad_C[0x4];
+    void* unk10;  // 10
+    unsigned char _pad_18[0x8];
+    void* unk20;  // 20
+    unsigned char _pad_28[0x8];
+    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_141436220_req) == 0x38, "Struct_141436220_req layout");
+}
+
+struct Q;
+
+extern "C" char DAT_141b16708[];
+extern "C" char DAT_141b16790[];
+extern "C" char DAT_141b16528[];
+extern "C" char DAT_141b0d650[];
+extern "C" char DAT_141af2028[];
+extern "C" char DAT_141af2398[];
+extern "C" char DAT_141afaa60[];
+extern "C" char DAT_141b16250[];
+extern "C" char DAT_141b03b68[];
+
+extern "C" void JsonWriter_ctor_ffec0(void* self);  // 1412ffec0
+extern "C" void bnet_Request_AddAgentHeader_36640(void* self);  // 141436640
+extern "C" void bnet_Request_AddHeader_49740(char* self, void* /*unused*/, void** src);  // 141349740
+extern "C" unsigned char bnet_IsNullOrEmpty(char* a);  // 14128eed0
+extern "C" void bnet_Request_AddStandardHeaders(void* req);  // 1413d4000
+extern "C" void bnet_Request_AddIdentityHeaders(void* self, void* a);  // 1413d3fc0
+extern "C" void bnet_Request_AddHeader_d4050(void* a, void* b);  // 1413d4050
+extern "C" void sub_1413d4070();
+extern "C" void sub_1413d4330(long long param_1, void* param_2);
+extern "C" void JsonWriter_BeginObject(char* self);  // 141301070
+extern "C" void* GetPlatformName_18980(unsigned int v);  // 141318980
+extern "C" void JsonWriter_WriteTextMember(void* self, void* a, void* b);  // 14128ab20
+extern "C" void JsonWriter_BeginObject_Named(void* self, void* s);  // 141300ff0
+extern "C" void JsonWriter_EndObject(Q* self);  // 1413010b0
+extern "C" void* bnet_Request_ctor_d39a0(void* self, int id, void* arg, int q, unsigned char a, unsigned char b);  // 1413d39a0
+
+extern "C" void* sub_141436220(void* a1, Struct_141436220_req* req /* src: GUESS (medium) */, void* a3, unsigned long long* src) {
+    Struct_141436220_self* self = (Struct_141436220_self*)a1;
+    void* v11;
+    bnet_Request_ctor_d39a0(self, 1, DAT_141b16528, 1, 0, 1);
+    self->unk00 = DAT_141b16708;
+    JsonWriter_ctor_ffec0(&self->unk21FB8);
+    self->unk23028 = src[0];
+    self->unk23030 = src[1];
+    src[0] = 0;
+    src[1] = 0;
+    self->unk23038 = 0;
+    bnet_Request_AddAgentHeader_36640(self);
+    v11 = DAT_141b0d650;
+    bnet_Request_AddHeader_49740((char*)self, DAT_141af2028, &v11);
+    self->unk00 = DAT_141b16790;
+    if (bnet_IsNullOrEmpty((char*)a3))
+        bnet_Request_AddStandardHeaders(self);
+    else
+        bnet_Request_AddIdentityHeaders(self, a3);
+    bnet_Request_AddHeader_d4050(self, DAT_141b03b68);
+    sub_1413d4330((long long)self, DAT_141af2398);
+    JsonWriter_BeginObject((char*)&self->unk21FB8);
+    void* platformName = GetPlatformName_18980(req->unk08);
+    JsonWriter_WriteTextMember(&self->unk21FB8, DAT_141b16250, platformName);
+    JsonWriter_BeginObject_Named(&self->unk21FB8, DAT_141afaa60);
+    void* unk10 = req->unk10;
+    if (req->unk20 == unk10)
+        unk10 = &req->unk30;
+    JsonWriter_WriteTextMember(&self->unk21FB8, DAT_141afaa60, unk10);
+    JsonWriter_EndObject((Q*)&self->unk21FB8);
+    JsonWriter_EndObject((Q*)&self->unk21FB8);
+    return a1;
+}

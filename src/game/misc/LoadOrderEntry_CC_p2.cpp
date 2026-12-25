@@ -1,0 +1,169 @@
+// LoadOrderEntry_CC: the methods of the class, one per function of the original (docs/code-layout.md).
+// Layout: types/LoadOrderEntry_CC.h
+// Part 2: methods whose helper headers / declarations cannot share a translation unit with LoadOrderEntry_CC.cpp.
+#include "types/LoadOrderEntry_CC.h"
+#include "ui_element_rect.h"
+#include "game_memory.h"
+#include "msvc_string_make.h"
+#include "types/UI_Text3.h"
+#include "ui_image.h"
+#include "ui_text_style.h"
+
+struct UI_Text;
+struct UI_element;
+namespace {
+
+// Struct_141620590_content: the MarketplaceContent the row shows; src: SHAPE (unk<offset>)
+struct Struct_141620590_content {
+    unsigned char _pad_0[0xB0];
+    unsigned long long unkB0;  // B0  its size in bytes (read as 32 bits)
+    unsigned char _pad_B8[0x2D];
+    bool unkE5;  // E5  installed
+    unsigned char _pad_E6[0x8A];
+};
+static_assert(sizeof(Struct_141620590_content) == 0x170, "Struct_141620590_content layout");
+
+// Struct_141620590_row: LoadOrderEntry with the members this function sets; src: SHAPE (unk<offset>)
+struct Struct_141620590_row {
+    const void* vtbl;  // 00
+    unsigned char _pad_8[0x4];
+    float unk0C;                        // 0C  left
+    float unk10;                        // 10  top
+    float unk14;                        // 14  right
+    float unk18;                        // 18  bottom
+    unsigned char _pad_1C[0x34];
+    int unk50;  // 50
+    unsigned char _pad_54[0x4];
+    UI_Text3* unk58;                    // 58  the title
+    UI_Text3* unk60;                    // 60  the size
+    unsigned char _pad_68[0x8];
+    UI_Text3* unk70;                    // 70  the description
+    UI_image* unk78;                    // 78  the icon
+    unsigned char _pad_80[0x8];
+    void* unk88;                        // 88
+    UI_image* unk90;                    // 90  the highlight frame
+    bool unk98;                         // 98
+    unsigned char _pad_99[0x7];
+    Struct_141620590_content* unkA0;    // A0
+    bool unkA8;                         // A8
+    unsigned char _pad_A9[0x7];
+    void* unkB0;                        // B0
+    void* unkB8;                        // B8
+    void* unkC0;                        // C0
+    void* unkC8;                        // C8
+    void* unkD0;                        // D0
+    bool unkD8;                         // D8
+    unsigned char _pad_D9[0x7];
+};
+static_assert(sizeof(Struct_141620590_row) == 0xE0, "Struct_141620590_row layout");
+
+// The menu's pictures; src: GUESS (confidence: medium)
+enum { kPicture_Icon = 1,
+       kPicture_Highlight = 0xC };
+
+const int kKind_3 = 3;  // src: GUESS (confidence: low)
+
+}
+extern "C" char vtbl_141b5b908[];
+extern "C" void* UI_element_ctor_e7a50(UI_element* self, UI_element* parent, unsigned int unused, const void* rect);
+extern "C" void LoadOrderEntry_MakeTexts(void* self);
+extern "C" Struct_141620590_content* MarketplaceContent_ctor_bdf90(void* room);
+extern "C" void MemoryStats_FormatSize(void* out, float kb, float mb, float gb, float tb, unsigned int bytes);
+extern "C" unsigned long long* StringInternMap_GetOrInsert(const char* key);
+extern "C" void UIComponent_SetLabelText(UI_Text* text, const char* value);
+extern "C" void UI_Text_SetText(UI_Text* text, void* value);
+extern "C" unsigned long long* std_string_append_14530(void* self, const char* text, unsigned long long size);
+// 140114530: std::string::append
+namespace {
+
+__forceinline void InitEmpty(msvc::String* text) {
+    text->size = 0;
+    text->capacity = 15;
+    text->inlineChars[0] = 0;
+}
+
+}
+
+// sub_141620080  name: LoadOrderEntry_CC::MoveCenterTo  // src: GUESS (confidence: medium) (vtable slot 7 of the RTTI class LoadOrderEntry_CC; moves the rectangle so that its centre is the given point)
+// sub_141620080: moves a load order row of a Creation so that its centre is at (x, y); its size stays.
+void LoadOrderEntry_CC::MoveCenterTo(float x /* src: GUESS (high) */, float y /* src: GUESS (high) */) {
+    SKD_FN(141620080);
+    UI_element* element /* src: GUESS (high) */ = (UI_element*)this;
+    ui::MoveCenterTo(element, x, y);
+}
+
+// sub_141620590  name: LoadOrderEntry_CC::LoadOrderEntry_CC  // src: GUESS (confidence: high) (stores the RTTI vtable LoadOrderEntry_CC, vtbl_141b5b908, into a new row)
+// sub_141620590: makes the first row of the load order box, the one for the Creation Club content of the base game: an empty
+// creation of size 0, the title, the size text and the description, a highlight frame and the icon.
+void* LoadOrderEntry_CC::Construct_141620590(void* box /* src: GUESS (high) */) {
+    SKD_FN(141620590);
+    Struct_141620590_row* row /* src: GUESS (high) */ = (Struct_141620590_row*)this;
+    const float rect[4] = {0.0f, 0.0f, 1.0f, 1.0f};
+    UI_element_ctor_e7a50((UI_element*)row, (UI_element*)box, 0, rect);
+    row->unkB0 = nullptr;
+    row->unkB8 = nullptr;
+    row->unkC0 = nullptr;
+    row->unkC8 = nullptr;
+    row->unkD0 = nullptr;
+    row->unk50 = kKind_3;
+    row->unk88 = nullptr;
+    row->unk98 = false;
+    row->unkD8 = false;
+    row->unkA0 = nullptr;
+    row->unkA8 = false;
+    row->vtbl = vtbl_141b5b908;
+    LoadOrderEntry_MakeTexts(row);
+
+    void* room = game::Allocate(sizeof(Struct_141620590_content));
+    row->unkA0 = room ? MarketplaceContent_ctor_bdf90(room) : nullptr;
+    row->unkA0->unkB0 = 0;
+    row->unkA0->unkE5 = true;
+    row->unk98 = false;
+
+    msvc::String sizeText;
+    InitEmpty(&sizeText);
+    const unsigned int bytes = (unsigned int)row->unkA0->unkB0;
+    const float size = (float)bytes;
+    MemoryStats_FormatSize(&sizeText, size * (1.0f / 1024.0f), size * (1.0f / 1048576.0f), size * (1.0f / 1073741824.0f),
+                           (double)bytes * (1.0 / 1099511627776.0), bytes);
+    row->unk0C = 0.0f;
+    row->unk10 = 0.0f;
+    row->unk14 = 1855.0f;
+    row->unk18 = 260.0f;
+    UIComponent_SetLabelText(row->unk58, (const char*)StringInternMap_GetOrInsert("CREATION CLUB CONTENT"));
+    UI_Text_SetText(row->unk60, &sizeText);
+
+    msvc::String description;
+    InitEmpty(&description);
+    const char* first = (const char*)StringInternMap_GetOrInsert("Creations_CC_Content_LoadOrder_Description_PC_XB");
+    std_string_assign_0d1b0(&description, first, strlen(first));
+    std_string_append_14530(&description, "\n\n", 2);
+    const char* second = (const char*)StringInternMap_GetOrInsert("Creations_CC_Content_LoadOrder_Desc");
+    std_string_append_14530(&description, second, strlen(second));
+    UI_Text_SetText(row->unk70, &description);
+    ui::ShowPlain(row->unk70);
+
+    UI_image* highlight = ui::NewImage((UI_element*)row);
+    row->unk90 = highlight;
+    ui::SetPicture(highlight, ui::FindPicture(kPicture_Highlight));
+    row->unk90->unk59 = 1;  // drawn in nine parts
+    row->unk90->unk70 = 0.3f;
+    row->unk90->unk78 = 0.3f;
+    row->unk90->unk80 = 0.3f;
+    row->unk90->unk88 = 0.3f;
+    row->unk90->unk6C = 20.0f;
+    row->unk90->unk74 = 20.0f;
+    row->unk90->unk7C = 20.0f;
+    row->unk90->unk84 = 20.0f;
+    ui::SetRect(row->unk90, 0.0f, 0.0f, 1855.0f, 260.0f);
+
+    UI_image* icon = ui::NewImage((UI_element*)row);
+    row->unk78 = icon;
+    ui::SetPicture(icon, ui::FindPicture(kPicture_Icon));
+    ui::SetRect(row->unk78, 5.0f, 0.0f, 629.0f, 260.0f);
+    row->unk78->unk9C = 0.5f;
+
+    description.Tidy();
+    sizeText.Tidy();
+    return row;
+}

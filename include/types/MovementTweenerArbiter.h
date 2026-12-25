@@ -1,0 +1,139 @@
+// MovementTweenerArbiter -- layout inferred: bases from the exe's RTTI, fields from how
+// this codebase's functions of the class access `this` (unk<offset>; types as accessed); sizeof is the
+// size of its allocation. First generated from CommonLib-based layout data; hand-maintained since
+// CLASS MODE: virtual slots and the methods of src/game/ai/MovementTweenerArbiter/MovementTweenerArbiter.cpp, src/game/ai/MovementTweenerArbiter/MovementTweenerArbiter_p2.cpp;
+// keep it in step with the class file.
+#pragma once
+#include <stddef.h>
+#include <stdint.h>
+#include "types/_nested.h"
+#include "skd.h"
+
+struct IMovementState;
+struct MovementControllerNPC;
+struct MovementTweenerArbiter;
+
+struct MovementControllerAI;  // classhdr: method type
+struct Opaque_141230e50_a2;  // classhdr: method type
+struct PathingStreamSaveGame;  // classhdr: method type
+struct Struct_141232870;  // classhdr: method type
+struct MovementTweenerArbiter_vtbl {
+    /* 000 */ void* vf0;
+    /* 001 */ void* GetPipelineStage;  // src: FO4_PDB
+    /* 002 */ void* GetArbiterType;  // src: FO4_PDB
+    /* 003 */ void* GetArbiterSaveType;  // src: LE_MAP
+    /* 004 */ void* RegisterWithController;  // src: LE_MAP
+    /* 005 */ void* GetDebugRenderingInterface;  // src: LE_MAP
+    /* 006 */ void* Activate;  // src: LE_MAP
+    /* 007 */ void* Init;  // src: LE_MAP
+    /* 008 */ void* UpdateSmallDelta;  // src: FO4_PDB
+    /* 009 */ void* UpdateLargeDelta;  // src: FO4_PDB
+    /* 00A */ void* Kill;  // src: LE_MAP
+    /* 00B */ void* Deactivate;  // src: LE_MAP
+    /* 00C */ void* UnregisterWithController;  // src: LE_MAP
+    /* 00D */ void* SaveGame;  // src: LE_MAP
+    /* 00E */ void* LoadGame;  // src: LE_MAP
+    /* 00F */ void* AddAgent;  // src: LE_MAP
+    /* 010 */ void* RemoveAgent;  // src: FO4_PDB
+    /* 011 */ void* RemoveAllAgents;  // src: LE_MAP
+};
+static_assert(sizeof(MovementTweenerArbiter_vtbl) == 0x90, "MovementTweenerArbiter vtable");
+
+struct MovementTweenerArbiter {
+    // virtual functions in retail slot order (implicit vtable pointer at 00)
+    virtual ~MovementTweenerArbiter();           // slot 000
+    virtual void GetPipelineStage();                    // slot 001  signature unknown
+    virtual void GetArbiterType();                      // slot 002  signature unknown
+    virtual void GetArbiterSaveType();                  // slot 003  signature unknown
+    virtual void RegisterWithController();              // slot 004  signature unknown
+    virtual void GetDebugRenderingInterface();          // slot 005  signature unknown
+    virtual void Activate();                            // slot 006  signature unknown
+    virtual void Init();                    // slot 007  signature unknown
+    virtual void UpdateSmallDelta();                    // slot 008  signature unknown
+    virtual void UpdateLargeDelta();                    // slot 009  signature unknown
+    virtual void Kill();                                // slot 00A  signature unknown
+    virtual void Deactivate();                          // slot 00B  signature unknown
+    virtual void UnregisterWithController();            // slot 00C  signature unknown
+    virtual void SaveGame();                            // slot 00D  signature unknown
+    virtual void LoadGame();                            // slot 00E  signature unknown
+    virtual void AddAgent();                            // slot 00F  signature unknown
+    virtual void RemoveAgent();                         // slot 010  signature unknown
+    virtual void RemoveAllAgents();                     // slot 011  signature unknown
+
+    // flat union member was: const MovementTweenerArbiter_vtbl* vtbl;      // classhdr: vtable access
+
+    int32_t _refCount;                        // 08  std::int32_t  // src: COMMONLIB +0x8 (old: unk08)
+    unsigned char _pad_C[0x4];
+    IMovementState* movementState;            // 10  (run time: IMovementState)  // src: FO4_PDB +0x10 (old: unk10)
+    void* __vftable_IMovementSetTweener_;     // 18
+    void* __vftable_IMovementQueryTweener_;   // 20
+    uint8_t unk28[36];                        // 28  std::uint8_t [0x24]
+    int32_t unk4C;                            // 4C  std::int32_t
+    unsigned char _pad_50[0x4];
+    uint32_t unk54;                           // 54  std::uint32_t
+    unsigned char _pad_58[0x4];
+    uint8_t unk5C[36];                        // 5C  std::uint8_t [0x24]
+    uint64_t unk80;                           // 80  std::uint64_t
+    float unk88;                              // 88
+    float unk8C;                              // 8C
+    uint8_t unk90[32];                        // 90  std::uint8_t [0x20]
+    uint32_t unkB0;                           // B0  std::uint32_t
+    uint32_t unkB4;                           // B4  std::uint32_t
+    uint32_t unkB8;                           // B8  std::uint32_t
+    uint32_t unkBC;                           // BC  std::uint32_t
+    uint32_t unkC0;                           // C0  std::uint32_t
+    float unkC4;                              // C4
+    float unkC8;                              // C8
+    float unkCC;                              // CC
+    float unkD0;                              // D0
+    uint8_t unkD4[136];                       // D4  std::uint8_t [0x88]
+    uint32_t myID;                            // 15C  std::uint32_t  // src: FO4_PDB +0x15C (old: unk15C)
+    clib::BSTArray<void> agentsA;             // 160  BSTArray<void>  // src: FO4_PDB +0x160 (old: unk160)
+    MovementControllerNPC* registerInterface; // 178  (run time: MovementControllerNPC)  // src: FO4_PDB +0x178 (old: movementControllerNPC)
+    void* dataTracker;                        // 180  // src: FO4_PDB +0x180 (old: unk180)
+
+    // ---- class methods (classhdr.py) ----
+    SKD_METHOD long long RegisterWithController(MovementControllerAI* controller /* src: GUESS (medium) */); // sub_141230d00
+    SKD_METHOD MovementTweenerArbiter* Construct();           // sub_141230990
+    SKD_METHOD void ReleaseNPC();                       // sub_141230d50
+    SKD_METHOD long long RefreshTweenerState();         // sub_141230da0
+    SKD_METHOD long long Reset();                       // sub_141230dd0
+    SKD_METHOD char SetupTweenerForNextAnim(Opaque_141230e50_a2* arCorrection /* name src: FO4_PDB */); // sub_141230e50
+    SKD_METHOD __int64 ClearTweenerData();              // sub_141230e70
+    SKD_METHOD long long InitTweeningCorrection();      // sub_141230f20
+    SKD_METHOD unsigned int AddAgent(void** keyHolder /* src: GUESS (medium) */);    // sub_141231110
+    SKD_METHOD bool RemoveAgent(void** listenerRef /* src: GUESS (medium) */);    // sub_1412312a0
+    SKD_METHOD long long SaveGame(PathingStreamSaveGame* sink /* src: GUESS (low) */); // sub_1412313e0
+    SKD_METHOD MovementTweenerArbiter* DeletingDtor(char a2 /* src: GUESS (medium) */);       // sub_141232e90
+    SKD_METHOD void Destruct();                         // sub_141230b00
+    SKD_METHOD long long SetInitialAgentXForms(Struct_141232870* record__p); // sub_141232870
+    static SKD_METHOD void* GetSingleton();             // sub_141230c40
+};
+
+static_assert(sizeof(MovementTweenerArbiter) == 0x188, "MovementTweenerArbiter layout");
+static_assert(offsetof(MovementTweenerArbiter, _refCount) == 0x08, "MovementTweenerArbiter layout");
+static_assert(offsetof(MovementTweenerArbiter, movementState) == 0x10, "MovementTweenerArbiter layout");
+static_assert(offsetof(MovementTweenerArbiter, __vftable_IMovementSetTweener_) == 0x18, "MovementTweenerArbiter layout");
+static_assert(offsetof(MovementTweenerArbiter, __vftable_IMovementQueryTweener_) == 0x20, "MovementTweenerArbiter layout");
+static_assert(offsetof(MovementTweenerArbiter, unk28) == 0x28, "MovementTweenerArbiter layout");
+static_assert(offsetof(MovementTweenerArbiter, unk4C) == 0x4C, "MovementTweenerArbiter layout");
+static_assert(offsetof(MovementTweenerArbiter, unk54) == 0x54, "MovementTweenerArbiter layout");
+static_assert(offsetof(MovementTweenerArbiter, unk5C) == 0x5C, "MovementTweenerArbiter layout");
+static_assert(offsetof(MovementTweenerArbiter, unk80) == 0x80, "MovementTweenerArbiter layout");
+static_assert(offsetof(MovementTweenerArbiter, unk88) == 0x88, "MovementTweenerArbiter layout");
+static_assert(offsetof(MovementTweenerArbiter, unk8C) == 0x8C, "MovementTweenerArbiter layout");
+static_assert(offsetof(MovementTweenerArbiter, unk90) == 0x90, "MovementTweenerArbiter layout");
+static_assert(offsetof(MovementTweenerArbiter, unkB0) == 0xB0, "MovementTweenerArbiter layout");
+static_assert(offsetof(MovementTweenerArbiter, unkB4) == 0xB4, "MovementTweenerArbiter layout");
+static_assert(offsetof(MovementTweenerArbiter, unkB8) == 0xB8, "MovementTweenerArbiter layout");
+static_assert(offsetof(MovementTweenerArbiter, unkBC) == 0xBC, "MovementTweenerArbiter layout");
+static_assert(offsetof(MovementTweenerArbiter, unkC0) == 0xC0, "MovementTweenerArbiter layout");
+static_assert(offsetof(MovementTweenerArbiter, unkC4) == 0xC4, "MovementTweenerArbiter layout");
+static_assert(offsetof(MovementTweenerArbiter, unkC8) == 0xC8, "MovementTweenerArbiter layout");
+static_assert(offsetof(MovementTweenerArbiter, unkCC) == 0xCC, "MovementTweenerArbiter layout");
+static_assert(offsetof(MovementTweenerArbiter, unkD0) == 0xD0, "MovementTweenerArbiter layout");
+static_assert(offsetof(MovementTweenerArbiter, unkD4) == 0xD4, "MovementTweenerArbiter layout");
+static_assert(offsetof(MovementTweenerArbiter, myID) == 0x15C, "MovementTweenerArbiter layout");
+static_assert(offsetof(MovementTweenerArbiter, agentsA) == 0x160, "MovementTweenerArbiter layout");
+static_assert(offsetof(MovementTweenerArbiter, registerInterface) == 0x178, "MovementTweenerArbiter layout");
+static_assert(offsetof(MovementTweenerArbiter, dataTracker) == 0x180, "MovementTweenerArbiter layout");

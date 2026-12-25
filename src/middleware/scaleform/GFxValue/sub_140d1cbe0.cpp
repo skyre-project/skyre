@@ -1,0 +1,45 @@
+// name: GASGlobalContext::~GASGlobalContext  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.929, 6 matched callees agree; declared GASGlobalContext::~GASGlobalContext(void))
+// sub_140d1cbe0: dtor - set vptr, tear down members at +0x560/+0x510/+0x508/+0x500/+0x10/+0x550, tail-call base dtor sub_140cf3100
+#include "types/GVClass_141a290c0.h"
+#include "types/GVClass_141a28d10.h"
+#include <windows.h>
+
+namespace {
+// Struct_140d1cbe0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140d1cbe0_self {
+    unsigned char _pad_0[0x10];
+    unsigned char unk10[0x4F0];         // 10  src: SHAPE (embedded object: address only)
+    unsigned char unk500[0x8];          // 500  src: SHAPE (embedded object: address only)
+    unsigned char unk508[0x8];          // 508  src: SHAPE (embedded object: address only)
+    unsigned char unk510[0x50];         // 510  src: SHAPE (embedded object: address only)
+    unsigned char unk560[0x8];          // 560  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140d1cbe0_self) == 0x568, "Struct_140d1cbe0_self layout");
+}
+
+extern "C" char DAT_141a28d10[];
+extern "C" void sub_140d1c880(void* p);
+extern "C" void sub_140d1c910(void* p);
+extern "C" void sub_140d1c9c0(void* p);
+extern "C" void sub_140d1cae0(void* p);
+extern "C" void GASStringBuiltinManager_dtor(void* p);  // 140d77c80
+extern "C" void GRefCountImplCore_dtor_f3100(void** a);  // 140cf3100
+extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
+
+extern "C" void sub_140d1cbe0(GVClass_141a28d10* self) {
+    *(void**)self = DAT_141a28d10;
+    sub_140d1c880(((Struct_140d1cbe0_self*)self)->unk560);
+    GVClass_141a290c0* c = self->unk550;
+    if (c) {
+        int v = c->unk10;
+        if ((v & 0x3ffffff) != 0) {
+            c->unk10 = v - 1;
+            GRefCountBaseGC_323_ReleaseInternal((char*)c);
+        }
+    }
+    sub_140d1c910(&self->unk510);
+    sub_140d1c9c0(&self->unk508);
+    sub_140d1cae0(&self->unk500);
+    GASStringBuiltinManager_dtor(((Struct_140d1cbe0_self*)self)->unk10);
+    return GRefCountImplCore_dtor_f3100((void**)self);
+}

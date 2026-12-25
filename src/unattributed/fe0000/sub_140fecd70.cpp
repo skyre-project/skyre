@@ -1,0 +1,29 @@
+// name: NiTPointerMap<unsigned int,bool>::~NiTPointerMap  // src: GUESS (confidence: medium) (resets vtable twice, runs base cleanup twice, frees bucket array at +0x10)
+// NiTPointerMap<unsigned int,bool> teardown: vtable reset, base cleanup x2, free bucket array at +0x10.
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140fecd70_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140fecd70_self {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x8];
+    char* unk10;  // 10
+};
+static_assert(sizeof(Struct_140fecd70_self) == 0x18, "Struct_140fecd70_self layout");
+}
+extern "C" void NiTMapBase_RemoveAll_ed360(void* a);  // 140fed360
+extern "C" void crt_NiFree(const char* a);  // 140eaca30
+extern "C" char DAT_141a6ec70[];
+extern "C" char DAT_141a6ec30[];
+
+extern "C" void sub_140fecd70(Struct_140fecd70_self* self /* src: GUESS (high) */) {
+    try {
+        self->unk00 = NiTPointerMap_int_bool_vftable;
+        NiTMapBase_RemoveAll_ed360(self);
+        self->unk00 = NiTMapBase_NiTPointerAllocator_int64_int_bool_vftable;
+        NiTMapBase_RemoveAll_ed360(self);
+        crt_NiFree(self->unk10);
+    } catch (...) {
+        throw;
+    }
+}

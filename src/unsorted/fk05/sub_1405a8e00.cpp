@@ -1,0 +1,121 @@
+// name: ProcessStateActionEvent  // src: GUESS (confidence: low) (switches on state at obj+0x18, releases shared_ptr for 0x4B/0x31, otherwise dispatches codes 0x36/0x)
+// sub_1405a8e00: dispatches status/action codes (0x36, 0x03) or releases shared_ptr refcount based on state at [rcx]+0x18
+#include "types/NiRefObject.h"
+#include "types/MarketplaceContent.h"
+#include "types/Struct_140593320.h"
+#include "types/Struct_140575800.h"
+#include <intrin.h>
+#include <stdint.h>
+struct MarketplaceContent;
+
+namespace {
+struct PtrVec;
+}
+
+extern "C" long long vector_void_ptr_Emplace_reallocate(void* v, void* where, void* val);  // 14011a950
+extern "C" long long ReleaseSharedControlBlock_75800(void* a1);
+extern "C" MarketplaceContent* sub_1405869a0(void* obj);
+extern "C" void* sub_140588fb0(void* a1, unsigned char a2);
+extern "C" void* BSPlatform_ContentId_ContentId_FromPath(void* self, const void* b);  // 14125ac30
+extern "C" void BSPlatform_ContentId_dtor(void* self);  // 14125ad10
+extern "C" void operator_delete_sized(__int64 aw1);  // 1415a743c
+extern "C" void sub_1415bb460(unsigned int code, void* arg2, unsigned int arg3);
+extern "C" __declspec(dllimport) __declspec(noreturn) void _invalid_parameter_noinfo_noreturn(void);
+
+extern "C" char str_141b58020[];
+
+namespace {
+
+struct PtrVec {
+    unsigned long long* first;
+    unsigned long long* last;
+    unsigned long long* end;
+
+    __forceinline PtrVec() noexcept : first(nullptr), last(nullptr), end(nullptr) {}
+
+    __forceinline void push_back(unsigned long long val) {
+        unsigned long long* l = last;
+        if (end == l) {
+            vector_void_ptr_Emplace_reallocate(this, l, &val);
+        } else {
+            *l = val;
+            last += 1;
+        }
+    }
+
+    __forceinline void tidy() noexcept {
+        unsigned long long* f = first;
+        if (f) {
+            unsigned long long bytes = (unsigned long long)(last - f) * 8;
+            unsigned long long raw = (unsigned long long)f;
+            if (bytes >= 0x1000) {
+                bytes += 0x27;
+                unsigned long long base = *(unsigned long long*)(raw - 8);
+                if ((unsigned long long)(raw - base - 8) > 0x1F) {
+                    _invalid_parameter_noinfo_noreturn();
+                }
+                raw = base;
+            }
+            operator_delete_sized(raw);
+            first = nullptr;
+            last = nullptr;
+            end = nullptr;
+        }
+    }
+
+    __forceinline ~PtrVec() noexcept {
+        tidy();
+    }
+};
+
+struct TempStr {
+    char buf[40];
+
+    __forceinline TempStr(void* s) {
+        BSPlatform_ContentId_ContentId_FromPath(buf, s);
+    }
+
+    __forceinline ~TempStr() noexcept {
+        BSPlatform_ContentId_dtor(buf);
+    }
+};
+
+}  // namespace
+
+extern "C" bool sub_1405a8e00(Struct_140575800* a1, bool a2) {
+    Struct_140593320* v4 = a1->unk00;
+    int v5 = v4->unk18;
+    if (v5 == 0x4B || v5 == 0x31) {
+        NiRefObject* rep = (NiRefObject*)a1->unk08;
+        if (rep) {
+            if (_InterlockedExchangeAdd((volatile long*)&rep->_refCount, -1) == 1) {
+                ((void (*)(void*))(*(const NiRefObject_vtbl**)rep)->__vecDelDtor)(rep);  // FIX vcall0: retail `mov rax,[p]; call [rax]` = vtable slot 0, was calling the vtable pointer
+                if (_InterlockedExchangeAdd((volatile long*)&rep->unk0C, -1) == 1) {  // src: GUESS (confidence: low) (read off the code: member NiRefObject (member unk0C, float))
+                    rep->DeleteThis();
+                }
+            }
+        }
+        return false;
+    }
+
+    if (v5 == 0) {
+        void* s = v4->unk08;
+        TempStr ts(s ? s : (void*)str_141b58020);
+        {
+            PtrVec vec;
+            vec.push_back((unsigned long long)sub_1405869a0(ts.buf));
+            sub_1415bb460(0x36, &vec, 0);
+            sub_140588fb0(ts.buf, a2);
+        }
+    } else {
+        PtrVec vec;
+        void* s = v4->unk08;
+        TempStr ts(s ? s : (void*)str_141b58020);
+        vec.push_back((unsigned long long)sub_1405869a0(ts.buf));
+        sub_1415bb460(0x36, &vec, 0xFFFFFFF8u);
+        sub_1415bb460(0x03, &vec, 0xFFFFFFF8u);
+    }
+
+    ReleaseSharedControlBlock_75800(a1);
+    return true;
+}

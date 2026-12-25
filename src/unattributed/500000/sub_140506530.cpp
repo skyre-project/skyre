@@ -1,0 +1,226 @@
+// name: UpdateShaderFlagsForHandleArray  // src: GUESS (confidence: low) (Walks a locked handle array, calls BSShaderProperty::SetFlags0x37 on each entry's shader node; exact)
+// Iterates active entries in a handle array and updates flag 0x37 on each entry's sub-objects.
+#include "types/BSResourceEntry.h"
+#include "types/NiObject.h"
+#include "types/BSShaderProperty.h"
+#include <intrin.h>
+#include <stdint.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140506530_EntryGuard_g: the fields this code uses; src: SHAPE (2 accesses, class not known)
+struct Struct_140506530_EntryGuard_g {
+    unsigned char _pad_0[0x1F8];
+    unsigned char unk1F8[0x30];         // 1F8
+    unsigned int unk228;                // 228
+};
+static_assert(sizeof(Struct_140506530_EntryGuard_g) == 0x22C, "Struct_140506530_EntryGuard_g layout");
+}
+
+namespace {
+// Struct_140506530_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140506530_entry {
+    unsigned char _pad_0[0xC];
+    unsigned int unk0C;  // 0C
+};
+static_assert(sizeof(Struct_140506530_entry) == 0x10, "Struct_140506530_entry layout");
+}
+
+namespace {
+// Struct_140506530_globals: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140506530_globals {
+    unsigned char _pad_0[0x1F8];
+    unsigned char unk1F8[0x30];         // 1F8  src: SHAPE (embedded object: address only)
+    unsigned int unk228;                // 228
+};
+static_assert(sizeof(Struct_140506530_globals) == 0x22C, "Struct_140506530_globals layout");
+}
+
+namespace {
+struct Struct_140506530_flagPtr;
+}
+
+namespace {
+// Struct_140506530_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140506530_child {
+    unsigned char _pad_0[0x118];
+    void* unk118;  // 118
+};
+static_assert(sizeof(Struct_140506530_child) == 0x120, "Struct_140506530_child layout");
+}
+
+namespace {
+// Struct_140506530_flagPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140506530_flagPtr {
+    unsigned char unk00;  // 00
+    unsigned char _pad_1[0x7];
+};
+static_assert(sizeof(Struct_140506530_flagPtr) == 0x8, "Struct_140506530_flagPtr layout");
+}
+
+namespace {
+// Struct_140506530_flagSrc: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140506530_flagSrc {
+    Struct_140506530_flagPtr* unk00;  // 00
+};
+static_assert(sizeof(Struct_140506530_flagSrc) == 0x8, "Struct_140506530_flagSrc layout");
+}
+
+namespace {
+// Struct_140506530_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140506530_node {
+    unsigned char _pad_0[0x128];
+    void* unk128;  // 128
+};
+static_assert(sizeof(Struct_140506530_node) == 0x130, "Struct_140506530_node layout");
+}
+
+namespace {
+// Struct_140506530_cellInfo: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140506530_cellInfo {
+    unsigned char _pad_0[0x118];
+    void* unk118;  // 118
+    unsigned char _pad_120[0x4];
+    unsigned short unk124;  // 124
+    unsigned char _pad_126[0x2];
+};
+static_assert(sizeof(Struct_140506530_cellInfo) == 0x128, "Struct_140506530_cellInfo layout");
+}
+
+namespace {
+// Struct_140506530_entryRef: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140506530_entryRef {
+    unsigned char _pad_0[0xC];
+    int unk0C;  // 0C
+    unsigned char _pad_10[0x18];
+    void* unk28;  // 28
+};
+static_assert(sizeof(Struct_140506530_entryRef) == 0x30, "Struct_140506530_entryRef layout");
+}
+
+namespace {
+// Struct_140506530_owner_unk08: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_140506530_owner::unk08; class not known)
+struct Struct_140506530_owner_unk08 {
+    unsigned char _pad_0[0x124];
+    unsigned short unk124;  // 124
+};
+static_assert(sizeof(Struct_140506530_owner_unk08) == 0x126, "Struct_140506530_owner_unk08 layout");
+}
+
+namespace {
+// Struct_140506530_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140506530_owner {
+    unsigned char _pad_0[0x8];
+    Struct_140506530_owner_unk08* unk08;  // 08
+};
+static_assert(sizeof(Struct_140506530_owner) == 0x10, "Struct_140506530_owner layout");
+}
+
+namespace {
+// Struct_140506530_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140506530_self {
+    void* unk00;                        // 00
+    unsigned int unk08;                 // 08
+    unsigned char _pad_C[0x10];
+    int unk1C;  // 1C
+};
+static_assert(sizeof(Struct_140506530_self) == 0x20, "Struct_140506530_self layout");
+}
+
+extern "C" void sub_140509820(char* base, char* val, unsigned int param3);
+
+extern "C" char DAT_1420b3328[];
+extern "C" char* DAT_1431eeb80;
+
+namespace {
+struct EntryGuard {
+    char* p;
+    ~EntryGuard() {
+        if (p) {
+            Struct_140506530_EntryGuard_g* g = (Struct_140506530_EntryGuard_g*)BSResource_EntryDB_BGSBtoDB_DB_pInstance;
+            signed __int32 cur = *(volatile signed __int32*)&((BSResourceEntry*)p)->refCount;
+            for (;;) {
+                while (cur != 0x30000001) {
+                    signed __int32 prev = _InterlockedCompareExchange((volatile long*)&((BSResourceEntry*)p)->refCount, cur - 1, cur);
+                    if (prev == cur)
+                        return;
+                    cur = prev;
+                }
+                cur = _InterlockedCompareExchange((volatile long*)&((BSResourceEntry*)p)->refCount, 0x40000000, 0x30000001);
+                if (cur == 0x30000001)
+                    break;
+            }
+            sub_140509820((char*)g->unk1F8, p, *(unsigned int*)&g->unk228 + 1);
+        }
+    }
+};
+}  // namespace
+
+extern "C" void sub_140506530(Struct_140506530_self* self /* src: GUESS (medium) */, Struct_140506530_flagSrc* flagSrc /* src: GUESS (low) */) {
+    // Take a shared lock on the array (count in low 31 bits, high bit = writer).
+    signed __int32 lockVal = self->unk1C;  // src: GUESS (medium)
+    signed __int32 expected;  // src: GUESS (high)
+    do {
+        expected = lockVal & 0x7FFFFFFF;
+        lockVal = _InterlockedCompareExchange((volatile long*)&self->unk1C, expected + 1, expected);
+    } while (lockVal != expected);
+
+    for (unsigned int i = 0; i < self->unk08; ++i) {  // src: GUESS (high)
+        char** base = (char**)self->unk00;  // src: GUESS (high)
+        Struct_140506530_entry* entry = (Struct_140506530_entry*)base[i];  // src: GUESS (high)
+        if (entry && (char*)entry != g_BSResource_EntryDB_GetOrCreateEntry_074e0_pNode) {
+            unsigned int state = (entry->unk0C & 0x70000000u) + 0xD0000000u;  // src: GUESS (medium)
+            if ((state & 0xEFFFFFFFu) == 0) {
+                Struct_140506530_entryRef* entryRef = (Struct_140506530_entryRef*)((char**)self->unk00)[i];  // src: GUESS (medium)
+                _InterlockedIncrement((volatile long*)&entryRef->unk0C);
+                EntryGuard guard{(char*)entryRef};  // src: GUESS (medium)
+
+                Struct_140506530_flagPtr* flagPtr = flagSrc->unk00;  // src: GUESS (medium)
+                unsigned int idx = 0;  // src: GUESS (medium)
+                Struct_140506530_owner* owner = (Struct_140506530_owner*)entryRef->unk28;  // src: GUESS (medium)
+                if (owner->unk08->unk124 != 0) {
+                    do {
+                        Struct_140506530_cellInfo* cellInfo = (Struct_140506530_cellInfo*)owner->unk08;  // src: GUESS (medium)
+                        NiObject* target;  // src: GUESS (low)
+                        if (idx >= cellInfo->unk124) {
+                            target = nullptr;
+                        } else {
+                            NiObject* obj = ((NiObject**)cellInfo->unk118)[idx];  // src: GUESS (low)
+                            Struct_140506530_child* child = (Struct_140506530_child*)obj->AsNode();  // src: GUESS (low)
+                            NiObject* inner = (NiObject*)*(char**)child->unk118;  // src: GUESS (low)
+                            target = (NiObject*)inner->AsSubIndexTriShape();
+                        }
+                        Struct_140506530_node* node = (Struct_140506530_node*)target->AsSubIndexTriShape();  // src: GUESS (low)
+                        BSShaderProperty* shader = (BSShaderProperty*)node->unk128;  // src: GUESS (medium)
+                        if (shader) {
+                            shader->SetFlags(0x37, flagPtr->unk00);
+                        }
+                        ++idx;
+                        owner = (Struct_140506530_owner*)entryRef->unk28;
+                    } while (idx < owner->unk08->unk124);
+                }
+
+                guard.p = nullptr;  // release the guard; the unlock is done below
+                Struct_140506530_globals* globals = (Struct_140506530_globals*)BSResource_EntryDB_BGSBtoDB_DB_pInstance;  // src: GUESS (medium)
+                signed __int32 cur = entryRef->unk0C;  // src: GUESS (medium)
+                for (;;) {
+                    while (cur != 0x30000001) {
+                        signed __int32 prev = _InterlockedCompareExchange((volatile long*)&entryRef->unk0C, cur - 1, cur);  // src: GUESS (medium)
+                        if (prev == cur)
+                            goto next_iter;
+                        cur = prev;
+                    }
+                    cur = _InterlockedCompareExchange((volatile long*)&entryRef->unk0C, 0x40000000, 0x30000001);
+                    if (cur == 0x30000001)
+                        break;
+                }
+                sub_140509820((char*)&globals->unk1F8, (char*)entryRef, globals->unk228 + 1);
+            }
+        }
+    next_iter:;
+    }
+
+    // Release the shared lock.
+    _InterlockedDecrement((volatile long*)&self->unk1C);
+    _mm_mfence();
+}

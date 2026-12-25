@@ -1,0 +1,130 @@
+// name: GFxGlyphSlotQueue::allocateNewSlot  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.837; declared GFxGlyphNode * GFxGlyphSlotQueue::allocateNewSlot(unsigned int,unsigned int))
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_140e9fc80: grow/split a 0x50-byte block record list in the container at a1, then forward to sub_140ea0f60.
+#include "types/GFxGlyphSlotQueue.h"
+#include "types/GFxGlyphNode.h"
+#include "types/Struct_140ea0ae0.h"
+
+namespace {
+// Struct_140e9fc80_unkD0_el: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140e9fc80_unkD0_el {
+    unsigned char unk00[0x6];           // 00  src: SHAPE (embedded object: address only)
+    unsigned short unk06;               // 06
+    unsigned char _pad_8[0x48];
+};
+static_assert(sizeof(Struct_140e9fc80_unkD0_el) == 0x50, "Struct_140e9fc80_unkD0_el layout");
+}
+
+namespace {
+// Struct_140e9fc80_v9_2: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140e9fc80_v9_2 {
+    unsigned char _pad_0[0x8];
+    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140e9fc80_v9_2) == 0x10, "Struct_140e9fc80_v9_2 layout");
+}
+
+namespace {
+// Struct_140e9fc80_unk48: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140e9fc80_unk48 {
+    unsigned char _pad_0[0x8];
+    char* unk08;  // 08
+};
+static_assert(sizeof(Struct_140e9fc80_unk48) == 0x10, "Struct_140e9fc80_unk48 layout");
+}
+
+namespace {
+// Struct_140e9fc80_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140e9fc80_unk20 {
+    unsigned char _pad_0[0x20];
+    char* unk20;  // 20
+};
+static_assert(sizeof(Struct_140e9fc80_unk20) == 0x28, "Struct_140e9fc80_unk20 layout");
+}
+
+namespace {
+// Struct_140e9fc80_unk90: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140e9fc80_unk90 {
+    unsigned char _pad_0[0x28];
+    char* unk28;  // 28
+};
+static_assert(sizeof(Struct_140e9fc80_unk90) == 0x30, "Struct_140e9fc80_unk90 layout");
+}
+
+namespace {
+// Struct_140e9fc80_v12: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140e9fc80_v12 {
+    unsigned char _pad_0[0x6];
+    unsigned short unk06;  // 06
+    unsigned char _pad_8[0x18];
+    void* unk20;  // 20
+};
+static_assert(sizeof(Struct_140e9fc80_v12) == 0x28, "Struct_140e9fc80_v12 layout");
+}
+
+namespace {
+// Struct_140e9fc80_v9: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140e9fc80_v9 {
+    unsigned short unk00;               // 00
+    unsigned short unk02;               // 02
+    unsigned short unk04;               // 04
+    unsigned short unk06;               // 06
+    unsigned char _pad_8[0x18];
+    void* unk20;                        // 20
+    void* unk28;                        // 28
+};
+static_assert(sizeof(Struct_140e9fc80_v9) == 0x30, "Struct_140e9fc80_v9 layout");
+}
+extern "C" void* GFxGlyphSlotQueue_initNewSlot(char* a1, unsigned short* a2, short a3, short a4);  // 140ea0510
+extern "C" long long sub_140ea0f60(GFxGlyphSlotQueue* a1, unsigned a2, unsigned a3, Struct_140ea0ae0* a4);
+
+extern "C" GFxGlyphNode* sub_140e9fc80(GFxGlyphSlotQueue* self, unsigned int a2, unsigned int slot /* src: GUESS (medium) */) {
+    GFxGlyphSlotQueue* p = self;
+    unsigned int unkF0 = p->NumUsedBands;
+    unsigned int numSlots = unkF0;
+    Struct_140e9fc80_v9* unk00;
+    if (!unkF0 || ((Struct_140e9fc80_unkD0_el*)p->Bands)[(unsigned long long)(unkF0 - 1)].unk06 < a2) {
+        numSlots = unkF0;
+        if ((unsigned long long)unkF0 < p->Bands_Size) {
+            unsigned int slotInTexture = unkF0 % p->NumBandsInTexture;
+            unk00 = (Struct_140e9fc80_v9*)((char*)((Struct_140e9fc80_unkD0_el*)p->Bands)[(unsigned long long)unkF0].unk00);
+            unk00->unk00 = (unsigned short)(unkF0 / p->NumBandsInTexture + *(uint16_t*)&p->FirstTexture);
+            unsigned short v10 = (unsigned short)(slotInTexture * *(unsigned short*)&p->MaxSlotHeight);
+            unk00->unk02 = v10;
+            unsigned int unk10;
+            if (slotInTexture + 1 == p->NumBandsInTexture)
+                unk10 = p->TextureHeight - v10;
+            else
+                unk10 = p->MaxSlotHeight;
+            unk00->unk04 = (unsigned short)unk10;
+            unk00->unk06 = *(unsigned short*)&p->TextureWidth;
+            unk00->unk20 = (char*)((Struct_140e9fc80_v9_2*)unk00)->unk08;
+            unk00->unk28 = (char*)((Struct_140e9fc80_v9_2*)unk00)->unk08;
+            numSlots = ++p->NumUsedBands;
+        }
+    }
+    Struct_140e9fc80_v12* band = (Struct_140e9fc80_v12*)((char*)((Struct_140e9fc80_unkD0_el*)p->Bands)[(unsigned long long)(numSlots - 1)].unk00);
+    unsigned int unk06 = band->unk06;
+    if (a2 > unk06)
+        return nullptr;
+    unsigned int slotWidth = a2;
+    if (unk06 - a2 < a2)
+        slotWidth = band->unk06;
+    Struct_140ea0ae0* unk0C = (Struct_140ea0ae0*)GFxGlyphSlotQueue_initNewSlot((char*)p, (unsigned short*)band, (short)(p->TextureWidth - unk06), (short)slotWidth);
+    band->unk06 -= unk0C->unk44;
+    *(char**)&unk0C->unk00 = (char*)p->SlotQueue;
+    *(char**)&unk0C->unk08 = (char*)&p->SlotQueue;
+    ((Struct_140e9fc80_unk48*)p->SlotQueue)->unk08 = (char*)unk0C;
+    p->SlotQueue = unk0C;
+    ++p->SlotQueueSize;
+    *(char**)&unk0C->unk18 = (char*)band->unk20;
+    *(char**)&unk0C->unk20 = (char*)((Struct_140e9fc80_v9_2*)band)->unk08;
+    ((Struct_140e9fc80_unk20*)band->unk20)->unk20 = (char*)unk0C;
+    band->unk20 = unk0C;
+    char* unk90 = (char*)p->unk90;
+    *(char**)&unk0C->unk28 = (char*)&p->ActiveSlots;
+    *(char**)&unk0C->unk30 = unk90;
+    ((Struct_140e9fc80_unk90*)p->unk90)->unk28 = (char*)unk0C;
+    p->unk90 = unk0C;
+    return (GFxGlyphNode*)sub_140ea0f60(p, a2, slot, unk0C);
+}

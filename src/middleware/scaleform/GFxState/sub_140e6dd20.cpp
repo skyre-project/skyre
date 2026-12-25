@@ -1,0 +1,134 @@
+// name: GFxFontCacheManagerImpl::~GFxFontCacheManagerImpl  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.787, 6 matched callees agree; declared GFxFontCacheManagerImpl::~GFxFontCacheManagerImpl(void))
+// locals: src: GUESS (confidence: medium) (named from their use)
+// Destructor-like teardown: member cleanups, list node release, vtable install.
+#include "types/GFxFontCacheManagerImpl.h"
+#include "types/GMemoryHeap.h"
+#include <windows.h>
+#include <stddef.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140e6dd20_fontEntries: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140e6dd20_fontEntries {
+    unsigned char _pad_0[0x10];
+    unsigned long long unk10;  // 10
+};
+}
+
+namespace {
+// Struct_140e6dd20_batchEntries: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140e6dd20_batchEntries {
+    unsigned char _pad_0[0x10];
+    unsigned long long unk10;  // 10
+};
+}
+
+namespace {
+// Struct_140e6dd20_v12: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140e6dd20_v12 {
+    unsigned char _pad_0[0xFE0];
+    void* unkFE0;  // FE0
+};
+static_assert(sizeof(Struct_140e6dd20_v12) == 0xFE8, "Struct_140e6dd20_v12 layout");
+}
+
+namespace {
+// Struct_140e6dd20_v2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140e6dd20_v2 {
+    unsigned char _pad_0[0x8];
+    unsigned long long unk08;  // 08
+};
+static_assert(sizeof(Struct_140e6dd20_v2) == 0x10, "Struct_140e6dd20_v2 layout");
+}
+
+namespace {
+// Struct_140e6dd20_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140e6dd20_v6 {
+    unsigned char _pad_0[0x13D8];
+    void* unk13D8;  // 13D8
+};
+static_assert(sizeof(Struct_140e6dd20_v6) == 0x13E0, "Struct_140e6dd20_v6 layout");
+}
+
+namespace {
+// Struct_140e6dd20_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140e6dd20_v8 {
+    unsigned char _pad_0[0x8];
+    unsigned long long unk08;  // 08
+};
+static_assert(sizeof(Struct_140e6dd20_v8) == 0x10, "Struct_140e6dd20_v8 layout");
+}
+
+extern "C" void GFxFontCacheManagerImpl_Clear(GFxFontCacheManagerImpl*);  // 140e6e9e0
+extern "C" void GLock_dtor(LPCRITICAL_SECTION cs);  // 140d6eb90: DeleteCriticalSection thunk (jmp [iat])
+extern "C" unsigned long long GArrayPagedBase_ClearAndRelease_251c0(unsigned long long* a1);  // 140e251c0
+extern "C" long long GArrayPagedBase_ClearAndRelease_25250(unsigned long long* a1);  // 140e25250
+extern "C" long long GArrayPagedBase_ClearAndRelease_26fc0(long long* a1);  // 140e26fc0
+extern "C" void* GFxGlyphRasterCache_dtor(void* a1);  // 140e9e080
+extern "C" GMemoryHeap* DAT_143275ae0;
+extern "C" char DAT_141a3bc78[];
+extern "C" char DAT_141a3fd60[];
+
+extern "C" void* sub_140e6dd20(GFxFontCacheManagerImpl* self) {
+    GFxFontCacheManagerImpl_Clear(self);
+    GLock_dtor((LPCRITICAL_SECTION)&self->unkEB0);  // retail: lea rcx,[rdi+0xeb0]
+    GArrayPagedBase_ClearAndRelease_25250((unsigned long long*)&self->TmpShape2_Paths_Size);
+    GArrayPagedBase_ClearAndRelease_251c0((unsigned long long*)&self->TmpShape2_Vertices_Size);
+    GArrayPagedBase_ClearAndRelease_25250((unsigned long long*)&self->TmpShape1_Paths_Size);
+    GArrayPagedBase_ClearAndRelease_251c0((unsigned long long*)&self->TmpShape1_Vertices_Size);
+    GArrayPagedBase_ClearAndRelease_26fc0((long long*)&self->Stroker_Path_Path_Size);
+    Struct_140e6dd20_v2* unkD60 = (Struct_140e6dd20_v2*)self->VectorGlyphCache;
+    if (unkD60) {
+        long long offset = 0;
+        unsigned long long remaining = unkD60->unk08 + 1;
+        do {
+            char* fontEntries = (char*)self->VectorGlyphCache;
+            if (((Struct_140e6dd20_fontEntries*)((char*)fontEntries + offset))->unk10 != 0xFFFFFFFFFFFFFFFEull)
+                *(unsigned long long*)(fontEntries + offset + 0x10) = 0xFFFFFFFFFFFFFFFEull;
+            offset += 0x28;
+            --remaining;
+        } while (remaining);
+        void* obj = GMemory_pGlobalHeap;
+        ((GMemoryHeap*)obj)->vtbl->Free((GMemoryHeap*)obj, self->VectorGlyphCache);
+        self->VectorGlyphCache = 0;
+    }
+    Struct_140e6dd20_v6* unkD28 = (Struct_140e6dd20_v6*)self->VectorGlyphShapeStorage;
+    if (unkD28) {
+        void* unk13D8;
+        do {
+            unk13D8 = unkD28->unk13D8;
+            void* obj = GMemory_pGlobalHeap;
+            ((GMemoryHeap*)obj)->vtbl->Free((GMemoryHeap*)obj, unkD28);
+            unkD28 = (Struct_140e6dd20_v6*)unk13D8;
+        } while (unk13D8);
+    }
+    Struct_140e6dd20_v8* unkD20 = (Struct_140e6dd20_v8*)self->KnownFonts;
+    if (unkD20) {
+        long long v9 = 0;
+        unsigned long long remaining = unkD20->unk08 + 1;
+        do {
+            char* batchEntries = (char*)self->KnownFonts;
+            if (((Struct_140e6dd20_batchEntries*)((char*)batchEntries + v9))->unk10 != 0xFFFFFFFFFFFFFFFEull)
+                *(unsigned long long*)(batchEntries + v9 + 0x10) = 0xFFFFFFFFFFFFFFFEull;
+            v9 += 0x18;
+            --remaining;
+        } while (remaining);
+        void* obj = GMemory_pGlobalHeap;
+        ((GMemoryHeap*)obj)->vtbl->Free((GMemoryHeap*)obj, self->KnownFonts);
+        self->KnownFonts = 0;
+    }
+    GFxGlyphRasterCache_dtor(&self->unk90);
+    Struct_140e6dd20_v12* unk58 = (Struct_140e6dd20_v12*)self->BatchPackageStorage;
+    if (unk58) {
+        void* unkFE0;
+        do {
+            unkFE0 = unk58->unkFE0;
+            void* obj = GMemory_pGlobalHeap;
+            ((GMemoryHeap*)obj)->vtbl->Free((GMemoryHeap*)obj, unk58);
+            unk58 = (Struct_140e6dd20_v12*)unkFE0;
+        } while (unkFE0);
+    }
+    self->FrameHandler = DAT_141a3bc78;
+    self->FontDisposer = DAT_141a3fd60;
+    return DAT_141a3fd60;
+}

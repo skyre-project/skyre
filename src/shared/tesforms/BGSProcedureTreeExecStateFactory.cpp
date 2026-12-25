@@ -1,0 +1,55 @@
+// BGSProcedureTreeExecStateFactory: the methods of the class, one per function of the original (docs/code-layout.md).
+// Layout: types/BGSProcedureTreeExecStateFactory.h
+#include "types/BGSProcedureTreeExecStateFactory.h"
+#include "types/BGSTypedItem.h"
+#include <windows.h>
+#include "types/BSTDerivedCreator.h"
+#include "skd_ints.h"
+#include "array_element.h"
+#pragma comment(linker, "/alternatename:sub_1415a743c_s=sub_1415a743c")
+namespace {
+// Struct_14045ab50_manager: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_14045ab50_manager {
+    unsigned char _pad_0[0xC];
+    unsigned int unk0C;  // 0C
+    unsigned char _pad_10[0x8];
+    void* unk18;  // 18
+    unsigned char _pad_20[0x1800];
+    void* unk1820;  // 1820
+};
+}
+namespace {
+// Struct_14045ab50_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_14045ab50_entry {
+    unsigned long long unk00;           // 00
+    void* unk08;                        // 08
+    void* unk10;                        // 10
+};
+}
+extern "C" void* sub_14045adc0(void);
+extern "C" void BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);
+
+// sub_14045ab50  name: BGSProcedureTreeExecStateFactory::DestroySafe  // src: FO4_PDB (?DestroySafe@BGSProcedureTreeExecStateFactory@@SAXPEAVIProcedureTreeExecState@@@Z, matched within its source file (tools: small pool), confidence: medium: score 10.3, gap 10.3)
+// static
+void BGSProcedureTreeExecStateFactory::DestroySafe(BGSTypedItem* self) {
+    SKD_FN(14045ab50);
+    if (!self) return;
+    u64* key = (u64*)((void* (*)(void*))(*(const BGSTypedItem_vtbl**)self)->vf5)(self);  // src: GUESS (medium)
+    Struct_14045ab50_manager* manager = (Struct_14045ab50_manager*)sub_14045adc0();  // src: GUESS (medium) (singleton map owner)
+    unsigned keyHash;  // src: GUESS (medium)
+    BSCRC32_CRC_8Bytes(&keyHash, *key);
+    char* bucketArray = (char*)manager->unk1820;  // src: GUESS (medium)
+    if (bucketArray) {
+        // Bucket index is hash masked by (bucket count - 1), so the count is a power of two.
+        Struct_14045ab50_entry* entry = ARRAY_ELEMENT(Struct_14045ab50_entry, bucketArray, (keyHash & (manager->unk0C - 1)));  // src: GUESS (medium)
+        if (entry->unk10) {
+            while (entry->unk00 != *key) {
+                entry = (Struct_14045ab50_entry*)entry->unk10;
+                if ((char*)entry == (char*)manager->unk18) return;  // reached the sentinel: key not present
+            }
+            BSTDerivedCreator* handler = (BSTDerivedCreator*)entry->unk08;  // src: GUESS (medium)
+            if (handler)
+                handler->Destroy(self);
+        }
+    }
+}

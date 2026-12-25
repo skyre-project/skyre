@@ -1,0 +1,43 @@
+// name: bnet::MakeOperation_AndQueueCallback_14131f0b0  // src: GUESS (confidence: medium) (makes an operation proxy with the error number, stores number and id in the callback and queues it for calling)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_14131f0b0: moves *a3 payload into a guard, calls sub_1412dd9e0 with it, then invokes the stored fn.
+#include <intrin.h>
+
+namespace {
+// Struct_14131f0b0_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_14131f0b0_a1 {
+    unsigned char _pad_0[0x8];
+    long long unk08;  // 08
+};
+static_assert(sizeof(Struct_14131f0b0_a1) == 0x10, "Struct_14131f0b0_a1 layout");
+}
+
+struct Proxy;
+
+extern "C" Proxy* bnet_AsyncOperationProxy_AsyncOperationProxy_Failed(Proxy* self, void* p);  // 1412ed530
+extern "C" void bnet_JobQueueSet_Push_dd9e0(char** self, long long* rec);  // 1412dd9e0
+extern "C" long long* bnet_GetCallbackQueue(long long* out);  // 14133f250
+
+namespace {
+struct Pair {
+    long long v;
+    void (*f)(long long);
+    __forceinline ~Pair() {
+        if (f) f(v);
+    }
+};
+}
+
+extern "C" Proxy* sub_14131f0b0(Proxy* self /* src: GUESS (medium) */, long long a2, long long* a3) {
+    Pair p;
+    bnet_AsyncOperationProxy_AsyncOperationProxy_Failed(self, (void*)a2);
+    *(long long*)((char*)*a3 + 0x90) = a2;
+    *(long long*)((char*)*a3 + 0x78) = ((Struct_14131f0b0_a1*)self)->unk08;
+    p.v = *a3;
+    p.f = (void (*)(long long))a3[1];
+    *a3 = 0;
+    a3[1] = 0;
+    long long* callbackQueue = bnet_GetCallbackQueue((long long*)_AddressOfReturnAddress() + 1);
+    bnet_JobQueueSet_Push_dd9e0((char**)callbackQueue, &p.v);
+    return self;
+}

@@ -1,0 +1,204 @@
+// name: hkgpTriangulatorBase::locate  // src: GUESS (confidence: medium) (walks from a hint triangle toward an integer point, edge by edge, and says which triangle, edge or vertex holds it)
+// sub_141157480: hkgpTriangulator point location. Walks the triangle mesh from a grid hint (or the
+// triangle list heads) towards the integer point (a3, a4) by repeatedly crossing the edge whose
+// orientation test fails, up to a step budget, and classifies where the walk ended (inside / on an edge /
+// on a vertex). Writes {kind, edge} to a2: kind 0..2 = located, 3 = degenerate (invalid edge),
+// 4 = cycle detected (asserts through the Havok error handler first).
+#include <intrin.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_141157480_a1_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_141157480_a1_h {
+    unsigned char _pad_0[0x470];
+    unsigned char unk470[0x8];  // 470
+};
+}
+
+namespace {
+// Struct_141157480_tri_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_141157480_tri_h {
+    unsigned char _pad_0[0x28];
+    unsigned char unk28[0x8];  // 28
+};
+}
+
+namespace {
+// Struct_141157480_tri_hh: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_141157480_tri_hh {
+    unsigned char _pad_0[0x28];
+    unsigned char unk28[0x8];  // 28
+};
+}
+
+namespace {
+// Struct_141157480_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_141157480_a1 {
+    unsigned char _pad_0[0x40];
+    void* unk40;                        // 40
+    int unk48;                          // 48
+    unsigned char _pad_4C[0x4];
+};
+static_assert(sizeof(Struct_141157480_a1) == 0x50, "Struct_141157480_a1 layout");
+}
+
+struct __declspec(align(16)) Edge {
+    unsigned long long tri;
+    int idx;
+    int hi;
+};
+
+struct LocResult {
+    int kind;
+    int pad;
+    Edge edge;
+};
+
+extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c: _Init_thread_header
+extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac: _Init_thread_footer
+extern "C" void hkErrStream_ctor(void* sb, void* buf, int cap);  // 140aa6e90: hkStringBuf(buf, cap)
+extern "C" void hkOstream_write_char_const(void* sb, const char* s);  // 140aaf000: append
+extern "C" void hkOstream_dtor_aeed0(void* sb);  // 140aaeed0: ~hkStringBuf
+
+extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" int DAT_14333ae58;
+extern "C" char DAT_14333ae48[];
+extern "C" void** DAT_14325a898;
+
+#define NEXT(i) ((9 >> (2 * (i))) & 3)
+#define PREV(i) ((0x12 >> (2 * (i))) & 3)
+#define VTX(tri, k) (*(char**)((tri) + 8 * (long long)(k) + 0x10))
+#define VX(v) (*(int*)((v) + 0x10))
+#define VY(v) (*(int*)((v) + 0x14))
+#define ORIENT(tri, k) \
+    ((a4 - VY(VTX(tri, (k)))) * (VX(VTX(tri, NEXT(k))) - VX(VTX(tri, (k)))) - \
+     (a3 - VX(VTX(tri, (k)))) * (VY(VTX(tri, NEXT(k))) - VY(VTX(tri, (k)))))
+
+static Edge* InvalidEdge() {
+    if (DAT_14333ae58 > boot_tls2a08) {
+        crt_Init_thread_header(&DAT_14333ae58);
+        if (DAT_14333ae58 == -1) {
+            ((long long*)DAT_14333ae48)[0] = 0;
+            ((int*)DAT_14333ae48)[2] = 0;
+            crt_Init_thread_footer(&DAT_14333ae58);
+        }
+    }
+    return (Edge*)DAT_14333ae48;
+}
+
+extern "C" LocResult* sub_141157480(Struct_141157480_a1* a1, LocResult* a2, int a3, int a4) {
+    unsigned long long hint = ((unsigned long long*)((Struct_141157480_a1_h*)a1)->unk470)[(((long long)a3 >> 11) + (((long long)a4 >> 7) & ~0xFLL))];
+    if (!hint)
+        hint = (unsigned long long)a1->unk40;
+    unsigned long long* list = (unsigned long long*)a1->unk40;
+    Edge cur;
+    cur.tri = hint;
+    cur.idx = 0;
+    cur.hi = 0;
+    if (list) {
+        int budget = a1->unk48;
+        int steps = budget;
+        for (;; steps = budget) {
+            unsigned long long tri = cur.tri;
+            int k = cur.idx;
+            int o = ORIENT(tri, k);
+            if (o < 0) {
+                do {
+                    unsigned long long nb = ((unsigned long long*)((Struct_141157480_tri_h*)tri)->unk28)[(long long)k];
+                    int nidx = nb & 3;
+                    tri = nb & ~3ULL;
+                    k = NEXT(nidx);
+                    o = ORIENT(tri, k);
+                } while (o < 0);
+                cur.tri = tri;
+                cur.idx = k;
+            }
+            if (steps > 0) {
+                for (;;) {
+                    Edge e[2];
+                    e[0].tri = tri;
+                    e[0].idx = NEXT(k);
+                    e[1].tri = tri;
+                    e[1].idx = PREV(k);
+                    int v[2];
+                    v[0] = ORIENT(tri, e[0].idx);
+                    v[1] = ORIENT(tri, e[1].idx);
+                    int pick = v[0] >= v[1];
+                    int pv = v[pick];
+                    Edge pe = e[pick];
+                    if (pv >= 0) {
+                        int c = 0;
+                        if (!v[1])
+                            c = 4;
+                        int d = 0;
+                        if (!v[0])
+                            d = 2;
+                        switch (((o == 0) + d + c) & 7) {
+                        case 0:
+                            a2->kind = 0;
+                            a2->edge = cur;
+                            return a2;
+                        case 1:
+                            a2->kind = 1;
+                            a2->edge = cur;
+                            return a2;
+                        case 2:
+                            a2->kind = 1;
+                            a2->edge = e[0];
+                            return a2;
+                        case 3:
+                            a2->kind = 2;
+                            a2->edge = e[0];
+                            return a2;
+                        case 4:
+                            a2->kind = 1;
+                            a2->edge = e[1];
+                            return a2;
+                        case 5:
+                            a2->kind = 2;
+                            a2->edge = cur;
+                            return a2;
+                        case 6:
+                            a2->kind = 2;
+                            a2->edge = e[1];
+                            return a2;
+                        default:
+                            a2->edge = *InvalidEdge();
+                            a2->kind = 3;
+                            return a2;
+                        }
+                    }
+                    o = -pv;
+                    --steps;
+                    unsigned long long nb = ((unsigned long long*)((Struct_141157480_tri_hh*)pe.tri)->unk28)[(long long)pe.idx];
+                    cur.tri = nb & ~3ULL;
+                    cur.idx = nb & 3;
+                    if (steps <= 0)
+                        break;
+                    k = cur.idx;
+                    tri = cur.tri;
+                }
+            }
+            cur.tri = (unsigned long long)list;
+            list = (unsigned long long*)*list;
+            cur.idx = 0;
+            if (!list)
+                break;
+        }
+    }
+    {
+        char sb[0x20];
+        char buf[512];
+        hkErrStream_ctor(sb, buf, 0x200);
+        hkOstream_write_char_const(sb, "Cycle detected during point location");
+        typedef int (*AssertFn)(void*, int, unsigned, const char*, const char*, int);
+        if (((AssertFn)((*(void***)hkSingleton_hkError_s_instance)[3]))(hkSingleton_hkError_s_instance, 3, 0xB8C66B5F, buf,
+                                                                        "P:\\P4\\Other\\DevRel\\Clients\\Bethesda\\TESV\\2010_2_Release_NewRSYS\\Source\\Common/Internal/GeometryProcessing/Triangulator/hkgpTriangulator.inl",
+                                                                        0x32E))
+            __debugbreak();
+        hkOstream_dtor_aeed0(sb);
+    }
+    a2->kind = 4;
+    a2->edge = *InvalidEdge();
+    return a2;
+}

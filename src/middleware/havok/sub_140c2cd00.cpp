@@ -1,0 +1,9 @@
+// name: hkpStorageMeshShape_getVtable  // src: EXE (hkTypeInfo record 143271670 "hkpStorageMeshShape": its vtable comes from this function)
+// sub_140c2cd00: call sub_140c28d60(buf, 0) on a 19-qword local and return buf[0]
+extern "C" void hkpStorageMeshShape_ctor_28d60(void* out, unsigned int flag);  // 140c28d60
+
+extern "C" long long sub_140c2cd00() {
+    unsigned long long v1[19];
+    hkpStorageMeshShape_ctor_28d60(v1, 0);
+    return v1[0];
+}

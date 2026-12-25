@@ -1,0 +1,55 @@
+// name: hkpRigidBody::updateBroadphaseAndResetCollisionInformationOfWarpedBody  // src: HAVOK_SDK (called from a matched function 0.816, 3 matched callees agree; the same declaration in the 2010.2.0-r1 x86 libraries; declared static void hkpRigidBody::updateBroadphaseAndResetCollisionInformationOfWarpedBody(hkpEntity *))
+// Reconstructed sub_140b4dcd0: state-machine step on a1->obj (+0x10) with ref-count at +0xF8.
+#include "types/hkpEntity.h"
+#include "types/hkpSimulation.h"
+#include "types/hkpWorld.h"
+#include "types/hkpWorldObject.h"
+
+extern "C" void hkpEntity_Activate(char* self);  // 140b4aff0
+extern "C" void hkpWorld_queueOperation(char* a);  // 140b5c280
+extern "C" void hkpWorld_executePendingOperations(char* a);  // 140b5c3e0
+extern "C" void hkpWorld_executePendingBodyOperations(char* a);  // 140b5c400
+extern "C" char* sub_140b4b240(char* a, void* out);
+extern "C" void hkpWorldCallbackUtil_fireInactiveEntityMoved(hkpWorld* a, char* b);  // 140b6c550
+extern "C" void hkpSimulation_collideEntitiesBroadPhaseDiscrete(void* a, int b, hkpWorld* c);  // 140b6d390
+
+extern "C" void sub_140b4dcd0(hkpEntity* a1) {
+    hkpWorldObject* const self_ = (hkpWorldObject*)a1;
+    hkpWorld* v1 = self_->world;
+    if (!v1)
+        return;
+    if (v1->criticalOperationsLockCount) {
+        struct {
+            char b[8];
+            char* p;
+        } v6;
+        v6.b[0] = 0x17;
+        v6.p = (char*)a1;
+        ((void (*)(char*, void*))hkpWorld_queueOperation)((char*)v1, &v6);
+        return;
+    }
+    char* v9 = (char*)a1;
+    char v8[8];
+    hkpSimulation* v3 = v1->simulation;
+    v1->criticalOperationsLockCount = 1;
+    v3->resetCollisionInformationForEntities(&v9, 1, v1, 7);
+    if ((char*)a1->collidable.shape)
+        hkpSimulation_collideEntitiesBroadPhaseDiscrete(&v9, 1, v1);
+    if (!*sub_140b4b240((char*)a1, v8)) {
+        if (v1->shouldActivateOnRigidBodyTransformChange && ((char*)a1)[0x160] != 5)
+            hkpEntity_Activate((char*)a1);
+        hkpWorldCallbackUtil_fireInactiveEntityMoved(v1, (char*)a1);
+    }
+    char* v4 = (char*)v1->kdTreeManager;
+    if (v4)
+        (*(void (**)(void*, int))(*(char**)v4 + 0x28))(v4, 0);
+    v1->criticalOperationsLockCount -= 1;
+    if (v1->criticalOperationsLockCount == 0 && !v1->blockExecutingPendingOperations) {
+        if (v1->pendingOperationsCount)
+            hkpWorld_executePendingOperations((char*)v1);
+        if (v1->pendingOperationQueueCount == 1) {
+            if (v1->pendingBodyOperationsCount)
+                hkpWorld_executePendingBodyOperations((char*)v1);
+        }
+    }
+}

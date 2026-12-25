@@ -1,0 +1,91 @@
+// name: bnet::Callback::CopyToHeap_1412d2be0  // src: EXE (RTTI: vtable slot 3 of bnet::Callback<bnet::UniquePtr<>,bnet::HttpResponseInfo>)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_1412d2be0: allocate 0x4D0-byte bnet CallbackImpl<1,UniquePtr<MultipartUploadSession>,HttpResponseInfo>, init from a1, store result + thunk into a2.
+#include <windows.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_1412d2be0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1412d2be0_obj {
+    void* unk00;                        // 00
+    long long unk08;                    // 08
+    long long unk10;                    // 10
+    unsigned char unk18[0x60];          // 18  src: SHAPE (embedded object: address only)
+    long long unk78;                    // 78
+    long long unk80;                    // 80
+    long long unk88;                    // 88
+    long long unk90;                    // 90
+    long long unk98;                    // 98
+    unsigned char _pad_A0[0x8];
+    long long unkA8;                    // A8
+    unsigned char unkB0;                // B0
+    unsigned char _pad_B1[0x207];
+    long long unk2B8;                   // 2B8
+    unsigned char unk2C0;               // 2C0
+    unsigned char _pad_2C1[0x1FF];
+    long long unk4C0;                   // 4C0
+    unsigned char unk4C8;               // 4C8
+    unsigned char _pad_4C9[0x7];
+};
+static_assert(sizeof(Struct_1412d2be0_obj) == 0x4D0, "Struct_1412d2be0_obj layout");
+}
+
+extern "C" void* (*DAT_143356368)(unsigned long long);
+extern "C" char DAT_141ae17e8[];
+extern "C" char DAT_141ae1808[];
+extern "C" void* bnet_DeleteObject_d05c0(void* p);  // 1412d05c0
+
+extern "C" long long* sub_1412d2be0(long long* a1, long long* out /* src: GUESS (medium) */) {
+    struct Slot {
+        long long a;
+        void (*b)(long long);
+        long long c;
+        void (*d)(long long);
+    };
+    Slot s;
+    unsigned char cleanupFlags;
+    long long* movedPair;
+    long long unk08;
+
+    Struct_1412d2be0_obj* obj = (Struct_1412d2be0_obj*)g_bnet_ModDetails_dtor_pItem(0x4D0);
+    obj->unk00 = DAT_141ae17e8;
+    void* callable = (void*)a1[1];
+    if (callable) {
+        movedPair = (long long*)(*(void* (**)(void*, void*, void*, unsigned, int))(*(char**)callable + 0x10))(callable, &s.c, &obj->unk18, 0x60, 0);
+        cleanupFlags = 4;
+        unk08 = *movedPair;
+    } else {
+        s.b = 0;
+        movedPair = &s.a;
+        cleanupFlags = 8;
+        unk08 = 0;
+    }
+    obj->unk08 = unk08;
+    obj->unk10 = movedPair[1];
+    movedPair[0] = 0;
+    movedPair[1] = 0;
+    if ((cleanupFlags & 8) != 0) {
+        cleanupFlags &= ~8u;
+        if (s.b)
+            s.b(s.a);
+    }
+    if ((cleanupFlags & 4) != 0 && s.d)
+        s.d(s.c);
+    obj->unk78 = -1;
+    obj->unk80 = 0;
+    obj->unk88 = 0;
+    obj->unk90 = 0;
+    obj->unk98 = -1;
+    obj->unkA8 = 0;
+    obj->unkB0 = 0;
+    obj->unk2B8 = 0;
+    obj->unk2C0 = 0;
+    obj->unk4C0 = 0;
+    obj->unk4C8 = 0;
+    obj->unk78 = a1[0xF];
+    obj->unk4C0 = a1[0x98];
+    obj->unk00 = DAT_141ae1808;
+    *out = (long long)obj;
+    out[1] = (long long)(void*)bnet_DeleteObject_d05c0;
+    return out;
+}

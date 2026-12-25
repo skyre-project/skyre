@@ -1,0 +1,83 @@
+// name: GASPrototype<GASPointObject, GASEnvironment>::GetMemberRaw  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.638, 1 matched callees agree; declared bool GASPrototype<GASPointObject,GASEnvironment>::GetMemberRaw(GASStringContext *,GASString const &,GASValue *))
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_140daf1a0: cloned from sub_140dbf250 (same instruction shape; address references re-pointed by shapeclone.py)
+// sub_140daf1a0: dispatch on a2's type-tag and a3 chain compare; calls sub_140d12b80 or sub_140d12990.
+#include "types/GASStringNode.h"
+#include "types/GASValue.h"
+#include "types/GASString.h"
+#include "types/GASStringContext.h"
+
+namespace {
+// Struct_140daf1a0_unk290: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140daf1a0_unk290 {
+    unsigned char _pad_0[0x8];
+    long long unk08;  // 08
+};
+static_assert(sizeof(Struct_140daf1a0_unk290) == 0x10, "Struct_140daf1a0_unk290 layout");
+}
+
+namespace {
+// Struct_140daf1a0_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140daf1a0_v7 {
+    unsigned char _pad_0[0x8];
+    long long unk08;  // 08
+};
+static_assert(sizeof(Struct_140daf1a0_v7) == 0x10, "Struct_140daf1a0_v7 layout");
+}
+
+namespace {
+// Struct_140daf1a0_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140daf1a0_a2 {
+    long long unk00;                    // 00
+    unsigned char unk08;                // 08
+    unsigned char _pad_9[0x7];
+};
+static_assert(sizeof(Struct_140daf1a0_a2) == 0x10, "Struct_140daf1a0_a2 layout");
+}
+
+namespace {
+// Struct_140daf1a0_v12: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140daf1a0_v12 {
+    unsigned char _pad_0[0x288];
+    long long unk288;                   // 288
+    long long unk290;                   // 290
+};
+static_assert(sizeof(Struct_140daf1a0_v12) == 0x298, "Struct_140daf1a0_v12 layout");
+}
+extern "C" void GASString_ResolveLowercase_Impl(unsigned long long* self);  // 140d0aa20
+extern "C" unsigned long long GASObject_GetMemberRaw(long long param_1, long long* param_2, long long* param_3, void* param_4);  // 140d12990
+extern "C" unsigned char GASPrototypeBase_GetMemberRawConstructor(long long param_1, long long param_2, long long param_3, long long* param_4, void* param_5, char param_6);  // 140d12b80
+
+extern "C" char sub_140daf1a0(long long a1, GASStringContext* stringContext, GASString* name, GASValue* value) {
+    Struct_140daf1a0_v12* context = (Struct_140daf1a0_v12*)stringContext->pContext;
+    GASStringNode* node = name->pNode;
+    bool matchesConstructor;
+    char isConstructor2;
+    Struct_140daf1a0_v12* reloadedContext;
+    bool matchesProto;
+    if (stringContext->SWFVersion <= 6u) {
+        if (!node->pLower) {
+            GASString_ResolveLowercase_Impl((unsigned long long*)node);
+            node = name->pNode;
+        }
+        matchesConstructor = ((Struct_140daf1a0_unk290*)context->unk290)->unk08 == (long long)node->pLower;
+    } else {
+        matchesConstructor = context->unk290 == (long long)node;
+    }
+    isConstructor2 = matchesConstructor;
+    if (!matchesConstructor) {
+        reloadedContext = (Struct_140daf1a0_v12*)stringContext->pContext;
+        if (stringContext->SWFVersion <= 6u) {
+            if (!node->pLower) {
+                GASString_ResolveLowercase_Impl((unsigned long long*)node);
+                node = name->pNode;
+            }
+            matchesProto = ((Struct_140daf1a0_unk290*)reloadedContext->unk288)->unk08 == (long long)node->pLower;
+        } else {
+            matchesProto = reloadedContext->unk288 == (long long)node;
+        }
+        if (!matchesProto)
+            return GASObject_GetMemberRaw(a1, (long long*)stringContext, (long long*)name, value);
+    }
+    return GASPrototypeBase_GetMemberRawConstructor(a1 + 0x48, a1 - 0x20, (long long)stringContext, (long long*)name, value, isConstructor2);
+}

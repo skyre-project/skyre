@@ -1,0 +1,18 @@
+// name: hkbLookAtModifier::cloneNode  // src: LE_MAP (?cloneNode@hkbLookAtModifier@@UBEPAVhkbNode@@AAVhkbBehaviorGraph@@@Z, matched by vtable slot 0xc of hkbLookAtModifier)
+// sub_140b13bd0: fetch TLS object, allocate 0xF0 via its vtable, tag +8 with 0xF0, tail-call sub_140b13a70.
+#include "types/hkMemoryAllocator.h"
+#include "types/hkMemoryRouter.h"
+#include "types/hkbLookAtModifier.h"
+#include <windows.h>
+#include "global_names.h"  // global names
+
+extern "C" hkbLookAtModifier* hkbLookAtModifier_ctor_13a70(hkbLookAtModifier* obj, void* a);  // 140b13a70
+extern "C" unsigned int DAT_14325a844;
+
+extern "C" hkbLookAtModifier* sub_140b13bd0(hkbLookAtModifier* a1) {
+    hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    hkMemoryAllocator* obj = tls->heap;
+    hkbLookAtModifier* v3 = (hkbLookAtModifier*)obj->blockAlloc(0xF0);
+    v3->memSizeAndFlags = 0xF0;
+    return hkbLookAtModifier_ctor_13a70(v3, a1);
+}

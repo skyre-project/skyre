@@ -1,0 +1,84 @@
+// name: I_BottomBar::SetButtonText  // src: GUESS (confidence: medium) (nested child search by name, then calls UI_Button3::SetText on the match)
+// Search child array (+0x78, count +0x88) via vfunc +0xE0 for entry whose name == a2; on hit call sub_1415f2210(entry, a3).
+#include "types/UI_Text3.h"
+#include "types/UI_Button3.h"
+#include <string.h>
+#include <stdint.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_1415e5590_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1415e5590_entry {
+    unsigned char _pad_0[0x58];
+    long long unk58;                    // 58
+    long long unk60;                    // 60
+};
+static_assert(sizeof(Struct_1415e5590_entry) == 0x68, "Struct_1415e5590_entry layout");
+}
+
+namespace {
+// Struct_1415e5590_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1415e5590_child {
+    void* unk00;  // 00
+};
+static_assert(sizeof(Struct_1415e5590_child) == 0x8, "Struct_1415e5590_child layout");
+}
+
+namespace {
+// Struct_1415e5590_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1415e5590_self {
+    unsigned char _pad_0[0x78];
+    void* unk78;  // 78
+    unsigned char _pad_80[0x8];
+    unsigned int unk88;  // 88
+    unsigned char _pad_8C[0x4];
+};
+static_assert(sizeof(Struct_1415e5590_self) == 0x90, "Struct_1415e5590_self layout");
+}
+
+extern "C" char DAT_141b58020[];
+
+extern "C" void sub_1415e5590(Struct_1415e5590_self* self /* src: GUESS (medium) */, const char* name /* src: GUESS (medium) */, const char* text /* src: GUESS (medium) */) {
+    unsigned int arrIdx = 0;  // src: GUESS (medium)
+    if (self->unk88 == 0) return;
+    for (;;) {
+        char* childArr = (char*)self->unk78;  // src: GUESS (medium)
+        size_t byteOff = (size_t)arrIdx * 8;  // src: GUESS (medium)
+        Struct_1415e5590_entry* entry = (Struct_1415e5590_entry*)*(char**)(childArr + byteOff);  // src: GUESS (medium)
+        unsigned int childCount = ((int64_t)entry->unk60 - (int64_t)entry->unk58) >> 3;  // src: GUESS (medium)
+        if (childCount) {
+            unsigned int childIdx = 0;  // src: GUESS (medium)
+            for (;;) {
+                Struct_1415e5590_child* child = (Struct_1415e5590_child*)(*(char* (**)(void*, unsigned int))(*(char**)entry + 0xE0))(entry, childIdx);  // src: GUESS (medium)
+                if (child) {
+                    UI_Button3* childObj = (UI_Button3*)(child->unk00);  // src: GUESS (medium)
+                    if (childObj) {
+                        if (childObj->unk50 == 1) {
+                            UI_Text3* nameObj = childObj->unk68;  // src: GUESS (low)
+                            const char* nodeName;  // src: GUESS (low)
+                            if (nameObj) {
+                                // short strings are stored inline; long ones via pointer
+                                nodeName = (char*)&nameObj->unk58;
+                                if ((size_t)nameObj->unk70 >= 0x10)
+                                    nodeName = (const char*)nameObj->unk58;
+                            } else {
+                                nodeName = str_Empty_19;
+                            }
+                            if (strcmp(name, nodeName) == 0) {
+                                childObj->SetText(text);
+                                return;
+                            }
+                        }
+                    }
+                }
+                childArr = (char*)self->unk78;
+                entry = (Struct_1415e5590_entry*)*(char**)(childArr + byteOff);
+                childCount = ((int64_t)entry->unk60 - (int64_t)entry->unk58) >> 3;
+                ++childIdx;
+                if (childIdx >= childCount) break;
+            }
+        }
+        arrIdx = arrIdx + 1;
+        if (arrIdx >= self->unk88) return;
+    }
+}

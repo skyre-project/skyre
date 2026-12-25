@@ -1,0 +1,52 @@
+// name: hkSingletonInitNode::depopulate  // src: HAVOK_SDK (between matched neighbours of the same object 0.864, 3 matched callees agree; the same declaration in the 2010.2.0-r1 x86 libraries; declared static void hkSingletonInitNode::depopulate(hkSingletonInitNode *,hkSingletonInitNode const *))
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_140aaa600: builds a 40-byte table from a byte flag and two linked lists, then frees/clears matched entries.
+#include <windows.h>
+#include "types/Struct_140ab59a0.h"
+
+namespace {
+// Struct_140aaa600_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140aaa600_a1 {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x8];
+    void* unk10;                        // 10
+    void* unk18;                        // 18
+};
+static_assert(sizeof(Struct_140aaa600_a1) == 0x20, "Struct_140aaa600_a1 layout");
+}
+
+namespace {
+// Struct_140aaa600_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140aaa600_a2 {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x8];
+    void* unk10;  // 10
+};
+static_assert(sizeof(Struct_140aaa600_a2) == 0x18, "Struct_140aaa600_a2 layout");
+}
+
+struct Tab140ab5b10;
+
+extern "C" Struct_140ab59a0* hkCachedHashMap_ctor_b5560(void** out);  // 140ab5560
+extern "C" void hkCachedHashMap_dtor_b55b0(char* a);  // 140ab55b0
+extern "C" void* hkCachedHashMap_getWithDefault(void* a, void* b, void* c);  // 140ab5ab0
+extern "C" void hkCachedHashMap_insert_b5b10(Tab140ab5b10* t, const char* key, void* val);
+extern "C" void RefCountedObject_Release(void* p);  // 140aa2890
+
+// Retail takes TWO arguments and calls sub_140ab5560 with one (it reads only rcx); the invented 5th parameter v7 was
+// read from the caller's frame and passed in rdx.
+extern "C" void sub_140aaa600(Struct_140aaa600_a1* dstBase /* name src: FO4_PDB */, Struct_140aaa600_a2* srcBase /* name src: FO4_PDB */) {
+    char buffer[40];
+    hkCachedHashMap_ctor_b5560((void**)buffer);
+    for (; srcBase; srcBase = (Struct_140aaa600_a2*)srcBase->unk10)
+        hkCachedHashMap_insert_b5b10((Tab140ab5b10*)buffer, (const char*)srcBase->unk00, srcBase);
+    for (; dstBase; dstBase = (Struct_140aaa600_a1*)dstBase->unk10) {
+        if (hkCachedHashMap_getWithDefault(buffer, dstBase->unk00, 0)) {
+            void* oldObject = *(void**)dstBase->unk18;
+            if (oldObject)
+                RefCountedObject_Release(oldObject);
+            *(void**)dstBase->unk18 = 0;
+        }
+    }
+    hkCachedHashMap_dtor_b55b0(buffer);
+}

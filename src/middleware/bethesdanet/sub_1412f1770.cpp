@@ -1,0 +1,83 @@
+// name: bnet_ResultWithCode_PostCallback  // src: GUESS (confidence: low) (sets result code a2 on a1, stamps the moved callback, pushes it on the bnet job queue)
+// Builds the result a1 with code a2 (sub_1412ed530), stamps the callback object (*a3) with the code (+0x90) and
+// a1's handle (+0x78), moves the {obj, deleter} pair out of a3 and pushes it on the bnet manager's sharded job
+// queue (sub_14133f250 -> queue set; same locking as sub_1412dd9e0). With no manager, the object handles itself
+// (vtable slot 1). A pair left un-moved is released through its deleter. Returns a1.
+// (Identical body to sub_1412f11d0 / sub_1412f1770: two template instantiations.)
+
+namespace {
+// Struct_1412f1770_shard: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1412f1770_shard {
+    unsigned char _pad_0[0x10];
+    unsigned char unk10[0x28];          // 10  src: SHAPE (embedded object: address only)
+    unsigned char unk38[0x8];           // 38  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1412f1770_shard) == 0x40, "Struct_1412f1770_shard layout");
+}
+
+namespace {
+// Struct_1412f1770_set: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1412f1770_set {
+    unsigned char _pad_0[0x8];
+    int unk08;  // 08
+    unsigned char _pad_C[0x4];
+    unsigned char unk10[0x40];          // 10  src: SHAPE (embedded object: address only)
+    unsigned char unk50[0x8];           // 50  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1412f1770_set) == 0x58, "Struct_1412f1770_set layout");
+}
+
+namespace {
+// Struct_1412f1770_vec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1412f1770_vec {
+    unsigned char _pad_0[0x8];
+    void* unk08;                        // 08
+    void* unk10;                        // 10
+};
+static_assert(sizeof(Struct_1412f1770_vec) == 0x18, "Struct_1412f1770_vec layout");
+}
+
+extern "C" void bnet_AsyncOperationProxy_AsyncOperationProxy_Failed(void* self, void* p);  // 1412ed530
+extern "C" long long* bnet_GetCallbackQueue(long long* out);  // 14133f250
+extern "C" void bnet_CriticalSection_Lock(void* cs);  // 1412ed490: EnterCriticalSection thunk
+extern "C" void bnet_CriticalSection_Unlock(void* cs);  // 1412ed4a0: LeaveCriticalSection thunk
+extern "C" unsigned long long std_vector_Emplace_reallocate_dbc10(long long* vec, char* pos, unsigned long long* rec);  // 1412dbc10
+
+extern "C" void* sub_1412f1770(void** a1, unsigned long long a2, void** a3) {
+    bnet_AsyncOperationProxy_AsyncOperationProxy_Failed(a1, (void*)a2);
+    *(unsigned long long*)((char*)a3[0] + 0x90) = a2;
+    *(void**)((char*)a3[0] + 0x78) = a1[1];
+    unsigned long long rec[2];
+    rec[0] = (unsigned long long)a3[0];
+    rec[1] = (unsigned long long)a3[1];
+    a3[0] = 0;
+    a3[1] = 0;
+    long long setRef;
+    Struct_1412f1770_set* set = (Struct_1412f1770_set*)*bnet_GetCallbackQueue(&setRef);
+    if (set) {
+        bnet_CriticalSection_Lock(&set->unk10);
+        bnet_CriticalSection_Lock(&set->unk50);
+        Struct_1412f1770_shard* shard = (Struct_1412f1770_shard*)((char*)set + ((long long)set->unk08 << 6));
+        bnet_CriticalSection_Lock(&shard->unk10);
+        Struct_1412f1770_vec* vec = (Struct_1412f1770_vec*)&shard->unk38;
+        unsigned long long* end = (unsigned long long*)vec->unk08;
+        if ((unsigned long long*)vec->unk10 == end) {
+            std_vector_Emplace_reallocate_dbc10((long long*)vec, (char*)end, rec);
+        } else {
+            end[0] = rec[0];
+            end[1] = rec[1];
+            rec[0] = 0;
+            rec[1] = 0;
+            *(long long*)&vec->unk08 += 0x10;
+        }
+        bnet_CriticalSection_Unlock(&shard->unk10);
+        bnet_CriticalSection_Unlock(&set->unk50);
+        bnet_CriticalSection_Unlock(&set->unk10);
+    } else {
+        void* obj = (void*)rec[0];
+        (*(void (**)(void*))(*(char**)obj + 8))(obj);
+    }
+    if (rec[1])
+        ((void (*)(void*))rec[1])((void*)rec[0]);
+    return a1;
+}

@@ -1,0 +1,22 @@
+// name: bnet::Notifications::NewListSystemRequest_1413899f0  // src: GUESS (confidence: medium) (allocates 0x23040 bytes and constructs the request; class from the error texts of its answer handler)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// Allocates 0x23040 bytes via the IAT allocator, then forwards to sub_141415e60 with a copied 16-byte value.
+#include <windows.h>
+#include "global_names.h"  // global names
+
+extern "C" long long (*DAT_143356368)(unsigned int);
+extern "C" long long SystemNotificationsRequest_ctor(void* ctx, long long a, void* val, long long b);  // 141415e60
+
+namespace {
+struct alignas(16) Blob16 {
+    long long lo;
+    long long hi;
+};
+}
+
+extern "C" long long sub_1413899f0(long long* a1, Blob16* a2, long long a3) {
+    long long memory = g_bnet_ModDetails_dtor_pItem(0x23040);
+    long long v7 = *a1;
+    Blob16 blob = *a2;
+    return SystemNotificationsRequest_ctor((void*)memory, v7, &blob, a3);
+}

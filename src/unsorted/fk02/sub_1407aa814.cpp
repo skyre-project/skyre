@@ -1,0 +1,10 @@
+// name: MovementPlannerAgentWarp::`vector deleting destructor'  // src: LE_MAP (??_EMovementPlannerAgentWarp@@WM@AEPAXI@Z, matched by vtable slot 0x0 of MovementPlannerAgentWarp (+0x18))
+// Adjustor thunk to sub_1407aa870 (offset -0x18).
+#include "types/MovementPlannerAgentWarp.h"
+struct MovementPlannerAgentWarp;
+
+extern "C" void* MovementPlannerAgentWarp_delete_aa870(MovementPlannerAgentWarp* a1, char a2);  // 1407aa870
+
+extern "C" MovementPlannerAgentWarp* sub_1407aa814(char* a1, char a2) {
+    return (MovementPlannerAgentWarp*)MovementPlannerAgentWarp_delete_aa870((MovementPlannerAgentWarp*)(a1 - 0x18), a2);
+}

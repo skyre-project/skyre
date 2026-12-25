@@ -1,0 +1,42 @@
+// name: BSScript_ReleaseNodeTree  // src: GUESS (confidence: low) (recursively walks child pointers at node+0x30, then frees the node or pushes it onto a free list at )
+#include "types/Struct_1414c6ff0.h"
+#include "types/Struct_1414c2930.h"
+#include <windows.h>
+#include "skd_ints.h"
+
+// Opaque_1414c2930_a3: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_1414c2930_a3;
+
+extern "C" void BSScript_Object_ReleaseHeld(void* pp) noexcept;  // 140383b70
+extern "C" void DeallocateFromScrapHeap(void* a, void* block);  // 140ce3f90
+
+extern "C" long long sub_1414c2930(Struct_1414c6ff0* self, u64* nodeSlot /* src: GUESS (medium) */, Opaque_1414c2930_a3* a3, bool a4 /* src: GUESS (low) */) {
+    Struct_1414c2930* node = (Struct_1414c2930*)(*nodeSlot);  // src: GUESS (medium)
+    if (node) {
+        int childCount = node->unk68;  // src: GUESS (medium)
+        if (childCount) {
+            unsigned long long child = (unsigned long long)&node->unk30;  // src: GUESS (medium)
+            do {
+                sub_1414c2930(self, (u64*)child, a3, a4);
+                BSScript_Object_ReleaseHeld((void**)(child - 0x30));  // BSScript::Object::ReleaseHeld
+                child += 8;
+                --childCount;
+            } while (childCount);
+            sub_1414c2930(self, (u64*)child, a3, a4);
+        }
+        if (a4) {
+            DeallocateFromScrapHeap(self, node);  // retail rdx = the node (free it)
+            self->unk0C -= 6;
+        } else {
+            // push the node onto the list head at self+0x18
+            node->unk30 = self->unk18;
+            node->unk68 = 0;
+            self->unk18 = node;
+        }
+        *nodeSlot = 0;
+        return 0;
+    } else {
+        *nodeSlot = 0;
+        return 0;
+    }
+}

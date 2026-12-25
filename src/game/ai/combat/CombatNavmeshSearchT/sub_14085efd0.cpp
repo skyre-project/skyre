@@ -1,0 +1,92 @@
+// name: CombatNavmeshSearchT::AddNode  // src: GUESS (confidence: medium) (reserves a 0x38-byte BST slot, fills it with src position and extra record fields, returns index)
+// Allocates a 0x38-byte slot in a BST array via sub_140ce0a20 (BSTArrayBase::ReserveSlot) and copies a record into it.
+#include "types/Struct_14085efd0.h"
+#include <windows.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_14085efd0_extraRecord: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_14085efd0_extraRecord {
+    long long unk00;                    // 00
+    unsigned short unk08;               // 08
+    unsigned char _pad_A[0x6];
+    unsigned int unk10;  // 10
+    unsigned char _pad_14[0x4];
+};
+static_assert(sizeof(Struct_14085efd0_extraRecord) == 0x18, "Struct_14085efd0_extraRecord layout");
+}
+
+namespace {
+// Struct_14085efd0_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_14085efd0_slot {
+    long long unk00;                    // 00
+    unsigned short unk08;               // 08
+    unsigned char _pad_A[0x6];
+    float unk10;                        // 10
+    float unk14;                        // 14
+    float unk18;                        // 18
+    unsigned char _pad_1C[0x4];
+    long long unk20;                    // 20
+    unsigned short unk28;               // 28
+    unsigned char _pad_2A[0x6];
+    unsigned int unk30;  // 30
+    unsigned char _pad_34[0x4];
+};
+static_assert(sizeof(Struct_14085efd0_slot) == 0x38, "Struct_14085efd0_slot layout");
+}
+
+namespace {
+// Struct_14085efd0_srcRecord: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_14085efd0_srcRecord {
+    long long unk00;                    // 00
+    unsigned short unk08;               // 08
+    unsigned char _pad_A[0x6];
+    float unk10;                        // 10
+    float unk14;                        // 14
+    float unk18;                        // 18
+    unsigned char _pad_1C[0x4];
+};
+static_assert(sizeof(Struct_14085efd0_srcRecord) == 0x20, "Struct_14085efd0_srcRecord layout");
+}
+
+struct IAllocatorFunctor;
+extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
+extern "C" char DAT_1417efb40[];
+
+namespace {
+struct AllocFn {
+    void* vt;
+    void* arr;
+    ~AllocFn() {}
+};
+}
+
+extern "C" unsigned sub_14085efd0(Struct_14085efd0* array /* src: GUESS (medium) */,
+                                  Struct_14085efd0_srcRecord* srcRecord /* src: GUESS (medium) */,
+                                  Struct_14085efd0_extraRecord* extraRecord /* src: GUESS (low) */) {
+    AllocFn allocator;  // src: GUESS (medium)
+    allocator.vt = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
+    allocator.arr = array;
+    // Reserve one 0x38-byte slot; index is 0xFFFFFFFF on failure.
+    unsigned index = BSTArrayBase_AddUninitialized(&array->unk18, &allocator,  // src: GUESS (low)
+                                                   array->unk10, 0x38);
+    if (index != 0xFFFFFFFF) {
+        long long extraKey = extraRecord->unk00;  // src: GUESS (low)
+        unsigned short extraFlags = extraRecord->unk08;  // src: GUESS (low)
+        unsigned int extraValue = extraRecord->unk10;  // src: GUESS (low)
+        unsigned short srcFlags = srcRecord->unk08;  // src: GUESS (low)
+        float srcX = srcRecord->unk10;  // src: GUESS (low)
+        float srcY = srcRecord->unk14;  // src: GUESS (low)
+        float srcZ = srcRecord->unk18;  // src: GUESS (low)
+        Struct_14085efd0_slot* slot = &((Struct_14085efd0_slot*)array->unk08)[(size_t)index];  // src: GUESS (medium)
+        slot->unk00 = srcRecord->unk00;
+        slot->unk08 = srcFlags;
+        slot->unk10 = srcX;
+        slot->unk14 = srcY;
+        slot->unk18 = srcZ;
+        slot->unk20 = extraKey;
+        slot->unk28 = extraFlags;
+        slot->unk30 = extraValue;
+    }
+    return index;  // src: GUESS (low)
+}

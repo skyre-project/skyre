@@ -1,0 +1,79 @@
+// name: GFx_ReadLoadVariables  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.614, 2 matched callees agree; declared bool GFx_ReadLoadVariables(GFile *,GString *,int *))
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_140d47e20: reads a UTF-16/UTF-8 text blob via the global allocator, decodes BOM variants, and stores the parsed result and status.
+#include "types/GMemoryHeap.h"
+#include <intrin.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140d47e20_object_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140d47e20_object_h {
+    unsigned char _pad_0[0x2];
+    unsigned char unk02[0x8];  // 02
+};
+}
+
+namespace {
+// Struct_140d47e20_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140d47e20_ref {
+    unsigned long long unk00;           // 00
+    int unk08;                          // 08
+    unsigned char unk0C[0x4];           // 0C  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140d47e20_ref) == 0x10, "Struct_140d47e20_ref layout");
+}
+
+namespace {
+// Struct_140d47e20_v7: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140d47e20_v7 {
+    unsigned short unk00;               // 00
+    char unk02;                         // 02
+    unsigned char unk03[0x5];           // 03  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140d47e20_v7) == 0x8, "Struct_140d47e20_v7 layout");
+}
+
+extern "C" void GString_ctor_fc9d0(unsigned long long* self);  // 140cfc9d0
+extern "C" void GString_AppendString_fdd30(unsigned long long* self, const char* s, long long n);  // 140cfdd30
+extern "C" void GString_AppendString_fde30(unsigned long long* self, const char* s, long long n);  // 140cfde30
+extern "C" void GASGlobalContext_Unescape(void* p, unsigned long long n, long long a);  // 140d2efd0
+extern "C" GMemoryHeap* DAT_143275ae0;
+
+extern "C" char sub_140d47e20(void* a1, long long punescapedStr /* src: GUESS (medium) */, int* a3) {
+    int dataLength = (*(int (**)(void*))(*(char**)a1 + 0x30))(a1);
+    *a3 = dataLength;
+    if (dataLength) {
+        unsigned long long v15;
+        GString_ctor_fc9d0(&v15);
+        Struct_140d47e20_v7* object = (Struct_140d47e20_v7*)((void* (*)(void*, int, int))GMemory_pGlobalHeap->vtbl->Alloc_A)(GMemory_pGlobalHeap, *a3, 0);
+        (*(void (**)(void*, void*, unsigned int))(*(char**)a1 + 0x50))(a1, object, *a3);
+        unsigned short w = object->unk00;
+        int v9 = *a3;
+        if (w == 0xFEFF) {
+            GString_AppendString_fde30(&v15, &object->unk02, v9 / 2 - 1);
+        } else if (w == 0xFFFE) {
+            int charCount = v9 / 2 - 1;
+            if (charCount > 0) {
+                for (long long i = 0; i < charCount; ++i) {
+                    unsigned short* p = &((unsigned short*)((Struct_140d47e20_object_h*)object)->unk02)[i];
+                    *p = _rotl16(*p, 8);
+                }
+            }
+            GString_AppendString_fde30(&v15, &object->unk02, charCount);
+        } else {
+            if (v9 > 2 && w == 0xBBEF && (unsigned char)object->unk02 == 0xBF) {
+                GString_AppendString_fdd30(&v15, (char*)&object->unk03, v9 - 3);
+            } else {
+                GString_AppendString_fdd30(&v15, (char*)object, v9);
+            }
+        }
+        Struct_140d47e20_ref* ref = (Struct_140d47e20_ref*)(v15 & 0xFFFFFFFFFFFFFFFCULL);
+        GASGlobalContext_Unescape(&ref->unk0C, ref->unk00 & 0x7FFFFFFFFFFFFFFFULL, punescapedStr);
+        GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, object);
+        if (_InterlockedExchangeAdd((volatile long*)&ref->unk08, -1) == 1) {
+            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, ref);
+        }
+        return 1;
+    }
+    return 0;
+}

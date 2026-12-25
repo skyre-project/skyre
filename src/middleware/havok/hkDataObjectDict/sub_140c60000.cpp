@@ -1,0 +1,76 @@
+// name: hkDataObjectDict::assign  // src: HAVOK_SDK (vtable slot 0x18 of hkDataObjectDict, declared by hkDataObjectImpl: void assign(const char* name, hkDataObject__Value* valueIn))
+// sub_140c60000: copies property descriptor and value slot between containers
+#include "types/hkDataObjectDict.h"
+#include <stdint.h>
+
+namespace {
+// Struct_140c60000_unk18_el_2: the fields this code uses; src: SHAPE (2 accesses, class not known)
+struct Struct_140c60000_unk18_el_2 {
+    unsigned char _pad_0[0x8];
+    char* unk08;  // 08
+};
+}
+
+namespace {
+// Struct_140c60000_unk18_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140c60000_unk18_el {
+    unsigned char _pad_0[0x8];
+    long long unk08;  // 08
+};
+}
+
+namespace {
+// Struct_140c60000_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140c60000_src {
+    unsigned char _pad_0[0x18];
+    char* unk18;  // 18
+};
+static_assert(sizeof(Struct_140c60000_src) == 0x20, "Struct_140c60000_src layout");
+}
+
+namespace {
+// Struct_140c60000_val: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140c60000_val {
+    unsigned char _pad_0[0xC];
+    int unk0C;  // 0C
+};
+static_assert(sizeof(Struct_140c60000_val) == 0x10, "Struct_140c60000_val layout");
+}
+
+namespace {
+// Struct_140c60000_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140c60000_a3 {
+    unsigned long long unk00;           // 00
+    unsigned long long unk08;           // 08
+};
+static_assert(sizeof(Struct_140c60000_a3) == 0x10, "Struct_140c60000_a3 layout");
+}
+
+namespace {
+struct Out {
+    char* ptr;
+    int32_t index;
+    int32_t pad;
+};
+}  // namespace
+
+extern "C" Out* hkDataObjectDict_readAccess(char* a1, Out* a2, long long a3);  // 140c5edb0
+extern "C" __int64 hkDataObjectDict_writeAccess(__int64 a1, __int64 a2, __int64 a3);  // 140c5f220
+
+extern "C" int64_t sub_140c60000(hkDataObjectDict* self, int64_t a2, Struct_140c60000_a3* a3) {
+    Struct_140c60000_src* src = (Struct_140c60000_src*)a3->unk00;
+    Out out;
+    hkDataObjectDict_readAccess((char*)src, &out, a3->unk08);
+
+    intptr_t srcIdx = out.index;
+    Struct_140c60000_val* val = (Struct_140c60000_val*)((Struct_140c60000_unk18_el_2*)src->unk18)[srcIdx].unk08;
+    if ((out.ptr[0x18] & 0x18) != 0 && val != nullptr) {
+        ++val->unk0C;
+    }
+
+    hkDataObjectDict_writeAccess((__int64)self, (__int64)&out, a2);
+
+    int64_t res = *(int64_t*)&((Struct_140c60000_unk18_el_2*)src->unk18)[srcIdx].unk08;
+    *(int64_t*)&((Struct_140c60000_unk18_el*)(char*)self->unk18)[(intptr_t)out.index].unk08 = res;
+    return res;
+}

@@ -1,0 +1,16 @@
+// name: bnet_std::Functional::Callable::New_TwoValues  // src: GUESS (confidence: medium) (allocate 0x18-byte object via IAT allocator, set vtable, copy two qwords from *a1/*a2)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_1412f8690: allocate 0x18-byte object via IAT allocator, set vtable, copy two qwords from *a1/*a2
+#include "global_names.h"  // global names
+extern "C" void* (*DAT_143356368)(unsigned int);
+extern "C" char DAT_141ae6c30[];
+
+extern "C" void* sub_1412f8690(long long* a1, long long* a2) {
+    void** result = (void**)g_bnet_ModDetails_dtor_pItem(0x18);
+    long long second = *a2;
+    long long first = *a1;
+    result[0] = DAT_141ae6c30;
+    result[1] = (void*)first;
+    result[2] = (void*)second;
+    return result;
+}

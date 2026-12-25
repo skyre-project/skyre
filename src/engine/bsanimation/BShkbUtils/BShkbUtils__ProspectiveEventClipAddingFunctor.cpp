@@ -1,0 +1,277 @@
+// BShkbUtils__ProspectiveEventClipAddingFunctor: the methods of the class, one per function of the original (docs/code-layout.md).
+// Layout: types/BShkbUtils__ProspectiveEventClipAddingFunctor.h
+#include "types/Struct_140be3ac0.h"
+#include "types/hkaDefaultAnimationControl.h"
+#include "types/hkbStateMachine.h"
+#include "types/BShkbUtils__ProspectiveEventClipAddingFunctor.h"
+#include "types/hkbClipGenerator.h"
+#include "types/hkbGenerator.h"
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140be3ac0_data_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
+struct Struct_140be3ac0_data_el {
+    unsigned char unk00[0x18];  // 00
+};
+}
+
+namespace {
+// Struct_140be3ac0_stateIndex: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140be3ac0_stateIndex {
+    unsigned char _pad_0[0x58];
+    char* unk58;  // 58
+};
+}
+
+namespace {
+// Struct_140be3ac0_d: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140be3ac0_d {
+    unsigned char _pad_0[0x2];
+    unsigned short unk02;  // 02
+};
+}
+
+namespace {
+// Struct_140be3ac0_unk10: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140be3ac0_unk10 {
+    unsigned char _pad_0[0x8];
+    char* unk08;  // 08
+    unsigned char _pad_10[0x8];
+    unsigned int unk18;  // 18
+    unsigned char _pad_1C[0x4];
+};
+static_assert(sizeof(Struct_140be3ac0_unk10) == 0x20, "Struct_140be3ac0_unk10 layout");
+}
+
+namespace {
+// Struct_140be3ac0_node: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140be3ac0_node {
+    unsigned char _pad_0[0x4];
+    unsigned int unk04;                 // 04
+    unsigned short unk08;               // 08
+    unsigned short unk0A;               // 0A
+};
+static_assert(sizeof(Struct_140be3ac0_node) == 0xC, "Struct_140be3ac0_node layout");
+}
+
+namespace {
+// Struct_140be3d20_params: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140be3d20_params {
+    unsigned char _pad_0[0x8];
+    unsigned short unk08;  // 08
+};
+static_assert(sizeof(Struct_140be3d20_params) == 0xA, "Struct_140be3d20_params layout");
+}
+
+namespace {
+// Struct_140be3d20_record: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140be3d20_record {
+    unsigned char _pad_0[0x8];
+    float unk08;                        // 08
+    float unk0C;                        // 0C
+    float unk10;                        // 10
+    float unk14;                        // 14
+    unsigned char unk18;                // 18
+    unsigned char _pad_19[0x7];
+};
+static_assert(sizeof(Struct_140be3d20_record) == 0x20, "Struct_140be3d20_record layout");
+}
+
+namespace {
+// Struct_140be3ac0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140be3ac0_entry {
+    void* unk00;                        // 00
+    int unk08;                          // 08
+    unsigned char _pad_C[0x4];
+    void* unk10;  // 10
+};
+static_assert(sizeof(Struct_140be3ac0_entry) == 0x18, "Struct_140be3ac0_entry layout");
+}
+
+namespace {
+// Struct_140be3d20_holder: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140be3d20_holder {
+    unsigned char _pad_0[0x8];
+    void* unk08;                        // 08
+    unsigned int unk10;                 // 10
+    unsigned char _pad_14[0x4];
+    unsigned unk18;  // 18
+};
+static_assert(sizeof(Struct_140be3d20_holder) == 0x20, "Struct_140be3d20_holder layout");
+}
+
+namespace {
+// Struct_140be3ac0_cand: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140be3ac0_cand {
+    void* unk00;                        // 00
+    unsigned short unk08;               // 08
+    unsigned char _pad_A[0x6];
+    void* unk10;  // 10
+};
+static_assert(sizeof(Struct_140be3ac0_cand) == 0x18, "Struct_140be3ac0_cand layout");
+}
+extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
+extern "C" char BSTArrayBase_InitialReserve(void* unused, void* functor, unsigned n, unsigned a);  // 140ce09f0
+extern "C" int hkbStateMachine_getStateIndex(hkbStateMachine* a1, int a2);  // 140af4a30
+extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
+extern "C" void BSTArrayBase_dtor_e0ca0(void* a);  // 140ce0ca0
+extern "C" unsigned sub_140be1f70(char* a1, hkbGenerator* a2, void* a3);
+extern "C" char hkbStateMachine_CollectActiveTransitionTargets(char* a1, char* a2, unsigned a3, unsigned a4, void* arr);  // 140be4d00
+extern "C" char vtbl_1417efb40[];
+extern "C" char vtbl_1417e1408[];
+namespace {
+// BSScrapArray<Entry>: {allocator +0, data +8, capacity +0x10, size +0x18}
+struct Scrap {
+    void* alloc;
+    char* data;
+    unsigned cap;
+    unsigned pad;
+    unsigned size;
+};
+struct Functor {
+    void* vtbl;
+    void* arr;
+};
+struct Key {
+    unsigned long long q;
+    unsigned d;
+    unsigned pad;
+};
+}
+extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* functor, unsigned cap, unsigned arg);  // 140ce0a20
+extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
+extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 140eb1040
+extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
+namespace {
+struct Functor_140be3d20 {
+    void* vtbl;
+    void* arr;
+};
+}
+extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
+extern "C" char DAT_141a08db8[];
+
+// sub_140be3ac0  name: BShkbUtils::ProspectiveEventClipAddingFunctor::operator()  // src: LE_MAP (by vtable slot, confidence: high: slot 0x6 of BShkbUtils::GraphInspectionFunctor; the LE vtable of the class has the same number of slots and this function there; 2 of 2 other sourced functions in this slot have the name)
+// sub_140be3ac0: visits the pending targets of a node (a1+0x10 table/depth, a1+0x18 current depth,
+// a1+0x1c done flag): collects candidates into a BSScrapArray of 0x18-byte entries via sub_140be4d00, then either
+// records the leaf (sub_140be1f70) or recurses through vtable slot 6 for each candidate. Returns "any hit".
+unsigned int BShkbUtils__ProspectiveEventClipAddingFunctor::VisitNodeTargets(char* cursor /* src: GUESS (low) */, char* query /* src: GUESS (low) */, char* node /* src: GUESS (low) */, char* leafSink /* src: GUESS (low) */) {
+    SKD_FN(140be3ac0);
+    unsigned char anyHit = 0;  // src: GUESS (medium) accumulated "found a hit" result
+    if (this->unk1C || this->unk18 >= ((Struct_140be3ac0_unk10*)this->unk10)->unk18)
+        return (unsigned int)(unsigned char)(anyHit);
+    Scrap candidates;  // src: GUESS (medium) BSScrapArray of pending candidates
+    candidates.alloc = 0;
+    candidates.data = 0;
+    candidates.cap = 0;
+    BSTArrayBase_ctor((char*)&candidates.size);
+    Functor f;
+    f.vtbl = vtbl_1417efb40;
+    f.arr = &candidates;
+    BSTArrayBase_InitialReserve(&candidates.size, &f, 5, 0x18);
+    f.vtbl = vtbl_1417e1408;
+    unsigned maxDepth = ((Struct_140be3ac0_node*)node)->unk08 ? (unsigned)((Struct_140be3ac0_node*)node)->unk0A : 0xffffffffu;  // src: GUESS (low)
+    if (hkbStateMachine_CollectActiveTransitionTargets(cursor, query, maxDepth, ((unsigned*)((Struct_140be3ac0_unk10*)this->unk10)->unk08)[this->unk18], &candidates)) {
+        ((Struct_140be3ac0_node*)node)->unk04 = 0x3f800000;
+        unsigned newDepth = ++this->unk18;  // src: GUESS (low) depth after descending
+        unsigned count = candidates.size;  // src: GUESS (medium) candidate count
+        if (count) {
+            unsigned long long i = 0;  // src: GUESS (medium) outer loop index
+            do {
+                Struct_140be3ac0_entry* entry = (Struct_140be3ac0_entry*)&((Struct_140be3ac0_data_el*)candidates.data)[i];  // src: GUESS (medium) current 0x18-byte candidate
+                if (this->unk18 == ((Struct_140be3ac0_unk10*)this->unk10)->unk18) {
+                    this->unk1C = 1;
+                    hkbStateMachine* stateMachine = (hkbStateMachine*)(entry->unk00);  // src: GUESS (medium)
+                    if (stateMachine) {
+                        int stateIndex = hkbStateMachine_getStateIndex(stateMachine, entry->unk08);  // src: GUESS (low)
+                        hkbGenerator* leafTarget = (hkbGenerator*)(((Struct_140be3ac0_stateIndex*)(*(char**)&((char**)stateMachine->states.data)[stateIndex]))->unk58);  // src: GUESS (low)
+                        if (leafTarget) {
+                            sub_140be1f70(leafSink, leafTarget, entry->unk10);
+                            anyHit = 1;
+                        }
+                        count = candidates.size;
+                    }
+                } else {
+                    Key key;  // src: GUESS (medium) per-node key built from node header
+                    key.q = *(unsigned long long*)node;
+                    key.d = *(unsigned*)&((Struct_140be3ac0_node*)node)->unk08;
+                    *(unsigned short*)&key.d += 1;
+                    unsigned long long j = 0;  // src: GUESS (medium) inner loop index
+                    if (count) {
+                        do {
+                            Struct_140be3ac0_cand* cand = (Struct_140be3ac0_cand*)&((Struct_140be3ac0_data_el*)candidates.data)[j];  // src: GUESS (medium) inner candidate
+                            if (cand->unk00) {
+                                char* savedParent = (char*)((Struct_140be3ac0*)cursor)->unk08;  // src: GUESS (low) [retyped cursor -> Struct_140be3ac0: GUESS (confidence: low), read off the code]
+                                char* newParent = savedParent;  // src: GUESS (low)
+                                if (cand->unk10)
+                                    newParent = (char*)cand->unk10;
+                                ((Struct_140be3ac0*)cursor)->unk08 = newParent;
+                                ((Struct_140be3ac0_d*)(&key.d))->unk02 = cand->unk08;
+                                char childHit = ((char (*)(char*, char*, void*, void*, void*))(*(const BShkbUtils__ProspectiveEventClipAddingFunctor_vtbl**)this)->operator___6)((char*)this, cursor, cand->unk00, &key, leafSink);  // src: GUESS (low)
+                                if (childHit || anyHit)
+                                    anyHit = 1;
+                                ((Struct_140be3ac0*)cursor)->unk08 = savedParent;
+                                count = candidates.size;
+                            }
+                            j = (unsigned)(j + 1);
+                        } while ((unsigned)j < count);
+                    }
+                }
+                i = (unsigned)(i + 1);
+            } while ((unsigned)i < count);
+            newDepth = this->unk18;
+        }
+        this->unk18 = newDepth - 1;
+    }
+    if (candidates.data) {
+        BSScrapArrayAllocator_Deallocate(&candidates);
+        candidates.size = 0;
+    }
+    BSTArrayBase_dtor_e0ca0(&candidates.size);
+    return (unsigned int)(unsigned char)(anyHit);
+}
+
+// sub_140be3d20  name: BShkbUtils::ProspectiveEventClipAddingFunctor::operator()  // src: LE_MAP (by vtable slot, confidence: high: slot 0x5 of BShkbUtils::GraphInspectionFunctor; the LE vtable of the class has the same number of slots and this function there; 1 of 1 other sourced functions in this slot have the name)
+// sub_140be3d20: builds a 0x20-byte record {BSFixedString name, 4 floats, flag byte} from a4/a5 and
+// appends it to the scrap-allocated array at (*(a1+8)) (data +8, capacity +0x10, size +0x18).
+// a3 arrives in xmm2 (third argument slot); a5 is the fifth (stack) argument.
+char BShkbUtils__ProspectiveEventClipAddingFunctor::AppendClipRecord(void* unusedArg /* src: GUESS (low) */, float timeOffset /* src: GUESS (low) */, hkbClipGenerator* clip /* src: GUESS (medium) */, float* params /* src: GUESS (medium) */) {
+    SKD_FN(140be3d20);
+    if (!((Struct_140be3d20_params*)params)->unk08 || !this->unk1C)
+        return 0;
+    float localTimeOffset = 0.0f;  // src: GUESS (low)
+    hkaDefaultAnimationControl* animControl = clip->animationControl;  // src: GUESS (low)
+    if (animControl)
+        localTimeOffset = animControl->localTime + timeOffset;
+    bool isLooping = (clip->flags & 4) != 0;  // src: GUESS (low)
+    float paramSecond = params[1];  // src: GUESS (low)
+    float paramFirst = params[0];  // src: GUESS (low)
+    float playbackSpeed = clip->playbackSpeed;
+    char* fixedName = 0;  // src: GUESS (medium)
+    BSFixedString_ctor_b0f90(&fixedName, (const char*)((unsigned long long)clip->name._data & ~1ull));
+    Struct_140be3d20_holder* holder = (Struct_140be3d20_holder*)this->unk08;  // src: GUESS (medium)
+    Functor_140be3d20 functor;  // src: GUESS (medium)
+    functor.vtbl = vtbl_1417efb40;
+    functor.arr = holder;
+    unsigned newIndex = BSTArrayBase_AddUninitialized(&holder->unk18, &functor, holder->unk10, 0x20);  // src: GUESS (low)
+    functor.vtbl = vtbl_1417e1408;
+    Struct_140be3d20_record* record = &((Struct_140be3d20_record*)holder->unk08)[(unsigned long long)newIndex];  // src: GUESS (medium)
+    BSFixedString_ctor_b1040((void**)record, (void* const*)&fixedName);
+    record->unk08 = playbackSpeed;
+    record->unk0C = paramFirst;
+    record->unk10 = paramSecond;
+    record->unk14 = localTimeOffset;
+    record->unk18 = isLooping;
+    BSFixedString_Release((clib::BSFixedString*)&fixedName);
+    return 1;
+}
+
+// sub_140be4090  name: BShkbUtils::ProspectiveEventClipAddingFunctor::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BShkbUtils::GraphInspectionFunctor; the LE vtable of the class has the same number of slots and this function there; 2 of 2 other sourced functions in this slot have the name)
+// GraphInspectionFunctor scalar deleting dtor: set vtable, optionally free (size 0x20), return this.
+BShkbUtils__ProspectiveEventClipAddingFunctor* BShkbUtils__ProspectiveEventClipAddingFunctor::Destruct_140be4090(char flags /* src: GUESS (medium) */) {
+    SKD_FN(140be4090);
+    *(void**)this = BShkbUtils_GraphInspectionFunctor_vftable;
+    if ((flags & 1) != 0)
+        operator_delete_sized(this, 0x20);
+    return this;  // src: GUESS (low)
+}

@@ -1,0 +1,146 @@
+// name: hkgpMesh::appendToGeometry  // src: GUESS (confidence: medium) (adds the mesh's vertices and triangles to the arrays of a geometry)
+// sub_1411440d0: export vertices and triangles from hull lists into flat arrays
+#include "types/hkGeometry.h"
+#include <stdint.h>
+#include <intrin.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_1411440d0_unk10_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_1411440d0_unk10_el {
+    unsigned char unk00[0x10];  // 00
+};
+}
+
+namespace {
+// Struct_1411440d0_dstF: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1411440d0_dstF {
+    unsigned char _pad_0[0x4];
+    int unk04;  // 04
+};
+static_assert(sizeof(Struct_1411440d0_dstF) == 0x8, "Struct_1411440d0_dstF layout");
+}
+
+namespace {
+// Struct_1411440d0_v: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1411440d0_v {
+    char* unk00;  // 00
+    unsigned char _pad_8[0x18];
+    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1411440d0_v) == 0x28, "Struct_1411440d0_v layout");
+}
+
+namespace {
+// Struct_1411440d0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1411440d0_a1 {
+    unsigned char _pad_0[0x18];
+    void* unk18;                        // 18
+    int unk20;                          // 20
+    unsigned char _pad_24[0xC];
+    void* unk30;                        // 30
+    int unk38;                          // 38
+    unsigned char _pad_3C[0x4];
+};
+static_assert(sizeof(Struct_1411440d0_a1) == 0x40, "Struct_1411440d0_a1 layout");
+}
+
+namespace {
+// Struct_1411440d0_f: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1411440d0_f {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x8];
+    unsigned long long unk10;           // 10
+    unsigned long long unk18;           // 18
+    unsigned long long unk20;           // 20
+    unsigned char _pad_28[0x30];
+    int unk58;  // 58
+    unsigned char _pad_5C[0x4];
+};
+static_assert(sizeof(Struct_1411440d0_f) == 0x60, "Struct_1411440d0_f layout");
+}
+
+struct ArrData;
+struct Alloc140aa66b0;
+namespace {
+struct Map {
+    uint64_t table;
+    int32_t count;
+    uint32_t mask;
+};
+
+extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
+extern "C" void hkMapBase_dtor();  // 140aa6510
+extern "C" void hkMapBase_clearAndDeallocate_a66b0(unsigned long long* arr, Alloc140aa66b0* alloc);
+extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* p2, unsigned long long key, unsigned long long val);  // 140aa6a60
+extern "C" void hkMapBase_unsigned_long_long_unsigned_long_long_reserve(Map* m, void* alloc, int capacity);  // 140aa6d10
+extern "C" int hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(Map* m, unsigned long long key, unsigned long long defVal);  // 140aa6960
+
+extern "C" void* DAT_1420bce08;
+
+}  // namespace
+extern "C" void sub_1411440d0(Struct_1411440d0_a1* a1, hkGeometry* a2, bool a3) {
+    if (a1->unk38 <= 0)
+        return;
+
+    int cap1 = a2->vertices.capacityAndFlags & 0x3FFFFFFF;
+    int add1 = a1->unk20;
+    int64_t cnt1 = a2->vertices.size;
+    int req1 = (int)cnt1 + add1;
+    if (cap1 < req1) {
+        int dbl = cap1 * 2;
+        if (req1 < dbl)
+            req1 = dbl;
+        hkArrayUtil_reserve((void***)&hkContainerHeapAllocator_s_alloc, (ArrData*)a2, req1, 0x10);
+    }
+    a2->vertices.size += add1;
+
+    int add2 = a1->unk38;
+    int64_t cnt2 = a2->triangles.size;
+    int cap2 = a2->triangles.capacityAndFlags & 0x3FFFFFFF;
+    __m128* dstV = &((__m128*)a2->vertices.data)[cnt1];
+    int req2 = (int)cnt2 + add2;
+    if (cap2 < req2) {
+        int dbl = cap2 * 2;
+        if (req2 < dbl)
+            req2 = dbl;
+        hkArrayUtil_reserve((void***)&hkContainerHeapAllocator_s_alloc, (ArrData*)&a2->triangles.data, req2, 0x10);
+    }
+    a2->triangles.size += add2;
+
+    int vCount = a1->unk20;
+    Map map;
+    map.mask = 0xFFFFFFFF;
+    Struct_1411440d0_dstF* dstF = (Struct_1411440d0_dstF*)&((Struct_1411440d0_unk10_el*)a2->triangles.data)[cnt2];
+    map.table = 0;
+    map.count = 0;
+    hkMapBase_unsigned_long_long_unsigned_long_long_reserve(&map, &hkContainerHeapAllocator_s_alloc, vCount + 1);
+
+    for (Struct_1411440d0_v* v = (Struct_1411440d0_v*)a1->unk18; v; v = (Struct_1411440d0_v*)v->unk00) {
+        int idx = (map.count & 0x7FFFFFFF) + (int)cnt1;
+        hkMapBase_insert_a6a60(&map, &hkContainerHeapAllocator_s_alloc, (unsigned long long)v, (unsigned long long)(int64_t)idx);
+        *dstV++ = *(__m128*)&v->unk20;
+    }
+
+    Struct_1411440d0_f* f = (Struct_1411440d0_f*)a1->unk30;
+    if (f) {
+        int32_t* p = &dstF->unk04;
+        do {
+            p[-1] = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(&map, f->unk10, ~0ULL);
+            p[0] = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(&map, f->unk18, ~0ULL);
+            int i2 = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(&map, f->unk20, ~0ULL);
+            p[1] = i2;
+            p[2] = f->unk58;
+            if (a3) {
+                int32_t t = p[0];
+                p[0] = i2;
+                p[1] = t;
+            }
+            f = (Struct_1411440d0_f*)f->unk00;
+            p += 4;
+        } while (f);
+    }
+
+    hkMapBase_clearAndDeallocate_a66b0((unsigned long long*)&map, (Alloc140aa66b0*)&hkContainerHeapAllocator_s_alloc);
+    hkMapBase_dtor();
+}

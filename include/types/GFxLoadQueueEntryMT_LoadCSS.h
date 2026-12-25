@@ -1,0 +1,44 @@
+// GFxLoadQueueEntryMT_LoadCSS -- Scaleform class: a Scaleform library class (src: SCALEFORM_SDK), vtable 141a2add0: 1 functions this vtable owns match the Scaleform functions of GFxLoadQueueEntryMT_LoadCSS (matched by code and call graph) (at the slot position of its library vftable of the same length), none of another class;
+// fields as its 3-slot vtable's functions and constructors access `this` (unk<offset>), sizeof is the known prefix.
+// First generated from CommonLib-based layout data; hand-maintained since
+#pragma once
+#include <stddef.h>
+#include <stdint.h>
+#include "types/_nested.h"
+#include "types/_hk.h"
+
+struct GFxLoadCSSTask;
+struct GFxLoadQueueEntry;
+struct GFxLoadQueueEntryMT;
+struct GFxLoadStates;
+struct GFxMovieRoot;
+struct GFxLoadQueueEntryMT_LoadCSS;
+
+struct GFxLoadQueueEntryMT_LoadCSS_vtbl {
+    /* 000 */ void* __vecDelDtor;  // src: SCALEFORM_SDK
+    /* 001 */ void* LoadFinished;  // src: SCALEFORM_SDK
+    /* 002 */ void* IsPreloadingFinished;  // src: SCALEFORM_SDK
+};
+static_assert(sizeof(GFxLoadQueueEntryMT_LoadCSS_vtbl) == 0x18, "GFxLoadQueueEntryMT_LoadCSS vtable");
+
+struct GFxLoadQueueEntryMT_LoadCSS {
+    union {
+    void* __vftable;                          // 00
+    const GFxLoadQueueEntryMT_LoadCSS_vtbl* vtbl;
+    };
+    GFxLoadQueueEntryMT* pNext;               // 08  // src: SCALEFORM_SDK (type)
+    GFxLoadQueueEntryMT* pPrev;               // 10  // src: SCALEFORM_SDK (type)
+    GFxMovieRoot* pMovieRoot;                 // 18  // src: SCALEFORM_SDK (type)
+    GFxLoadQueueEntry* pQueueEntry;           // 20  // src: SCALEFORM_SDK (type)
+    GFxLoadCSSTask* pTask;                    // 28  // src: SCALEFORM_SDK (type)
+    GFxLoadStates* pLoadStates;               // 30  // src: SCALEFORM_SDK +0x30 (old: unk30)
+};
+
+static_assert(sizeof(GFxLoadQueueEntryMT_LoadCSS) == 0x38, "GFxLoadQueueEntryMT_LoadCSS layout");
+static_assert(offsetof(GFxLoadQueueEntryMT_LoadCSS, __vftable) == 0x00, "GFxLoadQueueEntryMT_LoadCSS layout");
+static_assert(offsetof(GFxLoadQueueEntryMT_LoadCSS, pNext) == 0x08, "GFxLoadQueueEntryMT_LoadCSS layout");
+static_assert(offsetof(GFxLoadQueueEntryMT_LoadCSS, pPrev) == 0x10, "GFxLoadQueueEntryMT_LoadCSS layout");
+static_assert(offsetof(GFxLoadQueueEntryMT_LoadCSS, pMovieRoot) == 0x18, "GFxLoadQueueEntryMT_LoadCSS layout");
+static_assert(offsetof(GFxLoadQueueEntryMT_LoadCSS, pQueueEntry) == 0x20, "GFxLoadQueueEntryMT_LoadCSS layout");
+static_assert(offsetof(GFxLoadQueueEntryMT_LoadCSS, pTask) == 0x28, "GFxLoadQueueEntryMT_LoadCSS layout");
+static_assert(offsetof(GFxLoadQueueEntryMT_LoadCSS, pLoadStates) == 0x30, "GFxLoadQueueEntryMT_LoadCSS layout");

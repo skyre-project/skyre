@@ -1,0 +1,10 @@
+// name: TESRace::~TESRace`adjustor{96}'  // src: COMMONLIB (vtable slot 0x0: ~BGSBipedObjectForm() override)
+// sub_1403eb748: adjustor thunk (-0x60) to sub_1403eb840
+#include "types/TESRace.h"
+#include "types/BGSBipedObjectForm.h"
+struct TESRace;
+extern "C" TESRace* TESRace_dtor_eb840(TESRace* a1, char a2);  // 1403eb840
+
+extern "C" TESRace* sub_1403eb748(BGSBipedObjectForm* a1, char a2) {
+    return TESRace_dtor_eb840((TESRace*)((char*)a1 - 0x60), a2);
+}

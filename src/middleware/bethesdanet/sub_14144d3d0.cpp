@@ -1,0 +1,122 @@
+// name: bnet::Json::ReadArray_14144d3d0  // src: GUESS (confidence: high) (JSON array field reader and element dispatcher)
+// sub_14144d3d0: JSON array field reader and element dispatcher
+#include <stdint.h>
+#include "global_names.h"  // global names
+
+extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
+extern "C" bool bnet_Logger_IsStarted();  // 14128c380
+extern "C" void bnet_Log_BDK_Internal(void* a, const char* fmt, ...);  // 1412d7c70
+extern "C" void bnet_ReportLog_bdk_internal(void* a, const char* fmt, ...);  // 1412d7cb0
+extern "C" char* FixedText512_Format(char* buf, const char* fmt, ...);  // 1413a06d0
+extern "C" unsigned bnet_Json_CollectElements_8(long long a1, char* a2, unsigned long long* a3);  // 1413f14f0
+extern "C" unsigned long long sub_1414565b0(char* a);
+extern "C" char* std_vector_0x60_reserve_57710(long long* a1, unsigned long long a2);  // 141457710
+extern "C" void crt_security_check_cookie(unsigned long long cookie);  // 1415a89e0
+
+extern "C" bool bnet_Logger_IsMuted(unsigned int a1, int a2);  // 14128c360
+extern "C" bool bnet_Logger_GoesToReport(int a1, unsigned int a2);  // 14128c1a0
+extern "C" void bnet_FixedVector_0x60_8_emplace_back(void* a1);  // 141456ca0
+
+extern "C" unsigned int DAT_1420d5040;
+extern "C" void* DAT_143356368;
+extern "C" void (*DAT_143356370)(void*);
+
+namespace {
+
+struct Elem96 {
+    char pad[0x60];
+};
+
+struct TargetVec {
+    Elem96* begin;
+    Elem96* end;
+    Elem96* cap;
+};
+
+struct JsonArrayBase {
+    unsigned long long* begin;
+    unsigned long long* end;
+    unsigned long long* cap;
+    unsigned long long size;
+    unsigned long long inlineBuf[8];
+
+    __forceinline JsonArrayBase() : begin(nullptr), end(nullptr), cap(nullptr), size(0) {}
+    __forceinline ~JsonArrayBase() {
+        if (begin && g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr) {
+            g_bnet_ModDetails_dtor_ptr(begin);
+        }
+    }
+};
+
+struct JsonArray : JsonArrayBase {
+    __forceinline JsonArray() : JsonArrayBase() {}
+    __forceinline ~JsonArray() {
+        unsigned long long* b = begin;
+        unsigned long long* e = end;
+        if (b != e) {
+            e = b;
+        }
+        end = e;
+        size = 0;
+    }
+};
+
+}  // namespace
+
+extern "C" bool sub_14144d3d0(
+    char** a1,
+    char* a2,
+    void (*a3)(unsigned long long, unsigned long long, char*, char*),
+    TargetVec* a4,
+    bool a5,
+    bool a6) {
+    JsonArray vec;
+    unsigned int err = bnet_Json_CollectElements_8((long long)a1[1], a2, (unsigned long long*)&vec);
+    if (err == 0) {
+        unsigned long long cap = (a4->begin == a4->end) ? 8ULL : (unsigned long long)(a4->cap - a4->begin);
+        if (vec.size > cap) {
+            std_vector_0x60_reserve_57710((long long*)a4, vec.size);
+        }
+        unsigned long long* cur = (vec.begin != vec.end) ? vec.begin : vec.inlineBuf;
+        unsigned long long* end = (vec.begin != vec.end) ? (vec.begin + vec.size) : (vec.inlineBuf + vec.size);
+        while (cur != end) {
+            bnet_FixedVector_0x60_8_emplace_back(a4);
+            unsigned long long item = sub_1414565b0((char*)a4);
+            a3(*cur, item, a1[2], a1[3]);
+            if (*(unsigned long long*)a1[2] != 0) {
+                return false;
+            }
+            ++cur;
+        }
+        return true;
+    }
+
+    if (err == 0x22) {
+        if (!a6) {
+            FixedText512_Format(a1[3], "%s: \"%s\" was null in JSON", a1[0], a2);
+            *(unsigned long long*)a1[2] = 0x1000000010002ULL;
+            if (!bnet_Logger_IsMuted(g_bnet_ResultFromCoreError_int, 1)) {
+                if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_ResultFromCoreError_int) <= 1) {
+                    bnet_Log_BDK_Internal((void*)1, "JSON response error in %s", a1[3] + 0x10);
+                }
+                if (bnet_Logger_GoesToReport(1, g_bnet_ResultFromCoreError_int)) {
+                    bnet_ReportLog_bdk_internal((void*)1, "JSON response error in %s", a1[3] + 0x10);
+                }
+            }
+        }
+    } else {
+        if (!a5) {
+            FixedText512_Format(a1[3], "%s: \"%s\" not found in JSON", a1[0], a2);
+            *(unsigned long long*)a1[2] = 0x1000000010001ULL;
+            if (!bnet_Logger_IsMuted(g_bnet_ResultFromCoreError_int, 1)) {
+                if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_ResultFromCoreError_int) <= 1) {
+                    bnet_Log_BDK_Internal((void*)1, "JSON response error in %s: \"%s\" not found", a1[0], a2);
+                }
+                if (bnet_Logger_GoesToReport(1, g_bnet_ResultFromCoreError_int)) {
+                    bnet_ReportLog_bdk_internal((void*)1, "JSON response error in %s: \"%s\" not found", a1[0], a2);
+                }
+            }
+        }
+    }
+    return false;
+}

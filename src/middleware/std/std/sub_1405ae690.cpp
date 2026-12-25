@@ -1,0 +1,20 @@
+// name: std::_Func_impl_no_alloc::_Move_1405ae690  // src: EXE (RTTI: vtable slot 1 of std::_Func_impl_no_alloc<<>,void,BSPlatform::BNetResult,u64>)
+// sub_1405ae690: init no-alloc std::function impl at rdx from functor at rcx+8, return rdx
+
+namespace {
+// Struct_1405ae690_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1405ae690_a1 {
+    unsigned char _pad_0[0x8];
+    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1405ae690_a1) == 0x10, "Struct_1405ae690_a1 layout");
+}
+struct Rec;
+extern "C" char DAT_1418f3888[];
+extern "C" Rec* BSPlatform_ContentId_ContentId_Copy(Rec* dst, const Rec* src);  // 140584b00
+
+extern "C" void** sub_1405ae690(Struct_1405ae690_a1* a1, void** a2) {
+    a2[0] = DAT_1418f3888;
+    BSPlatform_ContentId_ContentId_Copy((Rec*)(a2 + 1), (const Rec*)&a1->unk08);
+    return a2;
+}

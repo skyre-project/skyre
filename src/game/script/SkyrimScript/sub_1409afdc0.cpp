@@ -1,0 +1,156 @@
+// name: RegisterAnimationCallbackSink  // src: GUESS (confidence: medium) (locks self, builds 0x50-byte AnimationCallbacks object, adds it as BSAnimationGraphEvent sink, retur)
+// Lock-guarded registration of an AnimationCallbacks object into a ref-counted slot; returns whether the slot is non-null.
+#include "types/_nested.h"
+#include "polymorphic_object.h"
+#include "types/BSTEventSource.h"
+#include "types/SkyrimScript__Internal__AnimationCallbacks.h"
+#include "types/MemoryManager.h"
+#include <windows.h>
+#include <intrin.h>
+#include <stddef.h>
+
+namespace {
+// Struct_release_ref_a0_10: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_release_ref_a0_10 {
+    unsigned char _pad_0[0x8];
+    unsigned char unk08[0x8];  // 08
+};
+}
+
+extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
+#include <stdint.h>
+#include "global_names.h"  // global names
+struct BSTEventSource;
+struct MemoryManager;
+
+namespace {
+// Struct_1409afdc0_newRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1409afdc0_newRef {
+    unsigned char _pad_0[0x8];
+    int unk08;  // 08
+};
+static_assert(sizeof(Struct_1409afdc0_newRef) == 0xC, "Struct_1409afdc0_newRef layout");
+}
+
+namespace {
+// Struct_1409afdc0_prevRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1409afdc0_prevRef {
+    char* unk00;                        // 00
+    int unk08;                          // 08
+    unsigned char _pad_C[0x4];
+};
+static_assert(sizeof(Struct_1409afdc0_prevRef) == 0x10, "Struct_1409afdc0_prevRef layout");
+}
+
+namespace {
+// Struct_1409afdc0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1409afdc0_self {
+    unsigned char _pad_0[0x8];
+    char* unk08;                        // 08
+    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
+    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1409afdc0_self) == 0x28, "Struct_1409afdc0_self layout");
+}
+extern "C" unsigned long long BSTEventSource_BSAnimationGraphEvent_AddEventSink(void* param_1, long long param_2);  // 1402fe580
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
+extern "C" bool sub_1409b1600(void* a, void* b, void* c);
+extern "C" BSTEventSource* sub_1409b1790(unsigned int ecx);
+extern "C" char BSTHashMap_InsertOrUpdate_b0700(void* a, void* b, void* c, void* d);  // 1409b0700
+
+extern "C" MemoryManager DAT_14369a810;
+extern "C" int DAT_14369ac98;
+extern "C" unsigned int DAT_14369a278;
+extern "C" char vtbl_14198a548[];
+extern "C" char DAT_1420bc9d8[];
+
+namespace {
+
+__forceinline void release_ref(char* obj /* src: GUESS (medium) */) {
+    if (_InterlockedExchangeAdd((volatile long*)&((Struct_release_ref_a0_10*)obj)->unk08[0], -1) == 1)
+        ((PolymorphicObject*)obj)->DeletingDtor(1);
+}
+
+struct LockGuard {
+    void* v;
+    LockGuard(char* lock) { BSAutoLock_BSSpinLock_ctor(&v, lock); }
+    ~LockGuard() {
+        char* l = (char*)v;
+        if (l) {
+            _mm_lfence();
+            if (((clib::BSSpinLock*)l)->owningThread == GetCurrentThreadId()) {
+                if (((clib::BSSpinLock*)l)->lockCount == 1) {
+                    ((clib::BSSpinLock*)l)->owningThread = 0;
+                    _mm_mfence();
+                    _InterlockedCompareExchange((volatile long*)&((clib::BSSpinLock*)l)->lockCount, 0, 1);
+                } else {
+                    _InterlockedDecrement((volatile long*)&((clib::BSSpinLock*)l)->lockCount);
+                }
+            }
+        }
+    }
+};
+
+}  // namespace
+
+extern "C" bool sub_1409afdc0(Struct_1409afdc0_self* self /* src: GUESS (medium) */,
+                              unsigned key /* src: GUESS (low) */,
+                              void** slot /* src: GUESS (medium) */) {
+    unsigned keyCopy = key;  // src: GUESS (low)
+    unsigned lookupKey = key;  // src: GUESS (low)
+    char unusedOut;  // src: GUESS (low)
+    LockGuard g((char*)&self->unk10);
+    char* oldRef = (char*)*slot;  // src: GUESS (medium)
+    if (oldRef) {
+        *slot = 0;
+        release_ref(oldRef);
+        lookupKey = keyCopy;
+    }
+    bool ok = sub_1409b1600(&self->unk18, &keyCopy, slot);
+    if (!ok || !(*slot)) {
+        BSTEventSource* container = sub_1409b1790(lookupKey);  // src: GUESS (medium)
+        if (container && self->unk08) {
+            char* tls = (char*)__readgsqword(0x58);
+            int* threadState = (int*)(((char**)tls)[(unsigned long long)g_tls_index] + 0x768);  // src: GUESS (low)
+            int savedState = *threadState;  // src: GUESS (low)
+            *threadState = 0x14;
+            if (MemoryManager_Instance_uiinitFence != 2)
+                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
+            SkyrimScript__Internal__AnimationCallbacks* obj = (SkyrimScript__Internal__AnimationCallbacks*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50ULL, 0, false);  // src: GUESS (medium)
+            SkyrimScript__Internal__AnimationCallbacks* newRef = obj;  // src: GUESS (medium)
+            if (obj) {
+                char* target = self->unk08;  // src: GUESS (medium)
+                obj->_refCount = 0;
+                *(void**)obj = vtbl_14198a548;
+                obj->unk10 = target;
+                obj->unk18 = lookupKey;
+                *(unsigned long long*)&obj->unk20.capacity = 0;
+                obj->unk20.good = 0;
+                obj->unk20.sentinel = g_SkyrimScript_Internal_AnimationCallbacks_ctor_data;
+                obj->unk20.entries = 0;
+                BSTEventSource_BSAnimationGraphEvent_AddEventSink(container, (long long)obj);
+            } else {
+                newRef = 0;
+            }
+            Struct_1409afdc0_prevRef* prevRef = (Struct_1409afdc0_prevRef*)*slot;  // src: GUESS (medium)
+            if ((char*)newRef != (char*)prevRef) {
+                if (newRef)
+                    _InterlockedIncrement((volatile long*)&*(int*)&newRef->_refCount);
+                *slot = newRef;
+                if (prevRef && _InterlockedExchangeAdd((volatile long*)&prevRef->unk08, -1) == 1)
+                    ((PolymorphicObject*)prevRef)->DeletingDtor(1);
+            }
+            BSTHashMap_InsertOrUpdate_b0700(&self->unk20, &keyCopy, slot, &unusedOut);
+            *threadState = savedState;
+        } else {
+            char* staleRef = (char*)*slot;  // src: GUESS (medium)
+            if (staleRef) {
+                *slot = 0;
+                release_ref(staleRef);
+            }
+        }
+    }
+    bool hasRef = (*slot) != nullptr;  // src: GUESS (high)
+    return hasRef;  // src: GUESS (low)
+}

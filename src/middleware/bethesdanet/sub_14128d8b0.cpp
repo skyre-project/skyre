@@ -1,0 +1,12 @@
+// name: FixedString::FixedString_Format_14128d8b0  // src: GUESS (confidence: medium) (passes a format and its arguments on to FixedString::Format and returns the string)
+#include <intrin.h>
+#include <windows.h>
+#include <stdint.h>
+struct FStr;
+extern "C" int FixedString_VFormat_8db40(FStr* s, const char* fmt, va_list ap);  // 14128db40
+extern "C" __int64 sub_14128d8b0(__int64 a1, const char* a2, ...) {
+    va_list va;
+    va_start(va, a2);
+    FixedString_VFormat_8db40((FStr*)a1, a2, va);
+    return a1;
+}

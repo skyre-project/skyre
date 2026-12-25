@@ -1,0 +1,14 @@
+// name: bnet::OwnedPointer::OwnedPointer_WithDeleter_1413a26d0  // src: GUESS (confidence: high) (takes the object of another pointer over and stores the given deleter)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_1413a26d0: move-construct a 16-byte pair (*src -> dst[0], src zeroed, val -> dst[1]); returns dst.
+extern "C" long long* sub_1413a26d0(long long* self, long long* a2, long long a3) {
+    try {
+        long long object = *a2;
+        *a2 = 0;
+        *self = object;
+        self[1] = a3;
+        return self;
+    } catch (...) {
+        throw;
+    }
+}

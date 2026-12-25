@@ -1,0 +1,14 @@
+// name: hkbTransitionEffect::hkbTransitionEffect  // src: LE_MAP (??0hkbTransitionEffect@@IAE@ABV0@@Z, matched by the vtables it references: hkbTransitionEffect)
+// sub_140b001c0: hkbTransitionEffect copy ctor (base ctor, vptr store, copy bytes +0x48/+0x49, set +0x4A=2)
+#include "types/hkbTransitionEffect.h"
+extern "C" void* hkbNode_ctor(void** self, char* src);  // 140adbd30
+extern "C" char DAT_1419dd4d8[];
+
+extern "C" hkbTransitionEffect* sub_140b001c0(hkbTransitionEffect* a1, hkbTransitionEffect* te /* name src: FO4_PDB */) {
+    hkbNode_ctor((void**)a1, (char*)te);
+    *(void**)a1 = DAT_1419dd4d8;
+    a1->selfTransitionMode = (char)te->selfTransitionMode;
+    a1->eventMode = (char)te->eventMode;
+    a1->defaultEventMode = 2;
+    return a1;
+}

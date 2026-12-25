@@ -1,0 +1,154 @@
+// name: hkPrismaticConstraintCinfo::CloneData  // src: LE_MAP (?CloneData@hkPrismaticConstraintCinfo@@UAEXPAVhkpConstraintData@@AAVNiCloningProcess@@@Z, matched by vtable slot 0x1 of hkPrismaticConstraintCinfo)
+// sub_141092690: clone/scale rigid body cinfo and forward to sub_1410910a0
+#include "types/hkPrismaticConstraintCinfo.h"
+#include "types/hkMemoryAllocator.h"
+#include <windows.h>
+#include <intrin.h>
+#include <stdint.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_HkAllocObj_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_HkAllocObj_p {
+    unsigned char _pad_0[0x8];
+    unsigned short unk08;  // 08
+};
+}
+
+namespace {
+// Struct_141092690_dst: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_141092690_dst {
+    unsigned char _pad_0[0x30];
+    unsigned char unk30[0x10];          // 30  src: SHAPE (embedded object: address only)
+    unsigned char unk40[0x10];          // 40  src: SHAPE (embedded object: address only)
+    unsigned char unk50[0x10];          // 50  src: SHAPE (embedded object: address only)
+    unsigned char unk60[0x10];          // 60  src: SHAPE (embedded object: address only)
+    unsigned char unk70[0x10];          // 70  src: SHAPE (embedded object: address only)
+    unsigned char unk80[0x10];          // 80  src: SHAPE (embedded object: address only)
+    unsigned char unk90[0x10];          // 90  src: SHAPE (embedded object: address only)
+    unsigned char unkA0[0x12];          // A0  src: SHAPE (embedded object: address only)
+    unsigned char unkB2;                // B2
+    unsigned char _pad_B3[0x19];
+    float unkCC;  // CC
+    unsigned char _pad_D0[0x10];
+    float unkE0;                        // E0
+    float unkE4;                        // E4
+};
+static_assert(sizeof(Struct_141092690_dst) == 0xE8, "Struct_141092690_dst layout");
+}
+
+namespace {
+// Struct_141092690_src: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_141092690_src {
+    unsigned char _pad_0[0x30];
+    unsigned char unk30[0x10];          // 30  src: SHAPE (embedded object: address only)
+    unsigned char unk40[0x10];          // 40  src: SHAPE (embedded object: address only)
+    unsigned char unk50[0x10];          // 50  src: SHAPE (embedded object: address only)
+    unsigned char unk60[0x10];          // 60  src: SHAPE (embedded object: address only)
+    unsigned char unk70[0x10];          // 70  src: SHAPE (embedded object: address only)
+    unsigned char unk80[0x10];          // 80  src: SHAPE (embedded object: address only)
+    unsigned char unk90[0x10];          // 90  src: SHAPE (embedded object: address only)
+    unsigned char unkA0[0x12];          // A0  src: SHAPE (embedded object: address only)
+    unsigned char unkB2;                // B2
+    unsigned char _pad_B3[0xD];
+    void* unkC0;  // C0
+    unsigned char _pad_C8[0x4];
+    float unkCC;  // CC
+    unsigned char _pad_D0[0x10];
+    float unkE0;                        // E0
+    float unkE4;                        // E4
+};
+static_assert(sizeof(Struct_141092690_src) == 0xE8, "Struct_141092690_src layout");
+}
+
+namespace {
+// Struct_141092690_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141092690_a3 {
+    unsigned char _pad_0[0x68];
+    float unk68;  // 68
+};
+static_assert(sizeof(Struct_141092690_a3) == 0x6C, "Struct_141092690_a3 layout");
+}
+
+namespace {
+struct RefObj {
+    void** vtbl;
+};
+}
+
+extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" unsigned int DAT_14325a844;
+extern "C" float DAT_141b5be28;
+
+extern "C" char* hkpPrismaticConstraintData_ctor_4f760(void* p);  // 140b4f760
+extern "C" void hkpPrismaticConstraintData_setMotor(char* a1, char* a2);  // 140b4fdb0
+extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
+extern "C" void hkConstraintCinfo_CloneData(char* a1, char* a2);  // 1410910a0
+
+namespace {
+struct TagScope {
+    unsigned old;
+    __forceinline TagScope(unsigned tag) : old(core1_tlsAllocTag) {
+        core1_tlsAllocTag = tag;
+    }
+    __forceinline ~TagScope() {
+        core1_tlsAllocTag = old;
+    }
+};
+
+struct HkAllocObj {
+    char pad[0xF0];
+    static void* operator new(size_t sz) {
+        void** tls = (void**)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        hkMemoryAllocator* alloc = (hkMemoryAllocator*)tls[11];
+        void* p = ((void* (*)(hkMemoryAllocator*, size_t))(*(const hkMemoryAllocator_vtbl**)alloc)->blockAlloc)(alloc, sz);
+        *(uint16_t*)&((Struct_HkAllocObj_p*)p)->unk08 = sz;
+        return p;
+    }
+    static void operator delete(void*, size_t) noexcept {}
+    __forceinline HkAllocObj() {
+        hkpPrismaticConstraintData_ctor_4f760(this);
+    }
+};
+}
+
+extern "C" void sub_141092690(hkPrismaticConstraintCinfo* a1, char* a2, Struct_141092690_a3* a3) {
+    TagScope scope(0x32);
+    Struct_141092690_src* src = (Struct_141092690_src*)a1->unk08;
+    Struct_141092690_dst* dst = (Struct_141092690_dst*)a2;
+    if (!a2) {
+        dst = (Struct_141092690_dst*)(new HkAllocObj());
+    }
+
+    *(__m128*)dst->unk30 = *(__m128*)src->unk30;
+    *(__m128*)dst->unk40 = *(__m128*)src->unk40;
+    *(__m128*)dst->unk50 = *(__m128*)src->unk50;
+    *(__m128*)dst->unk60 = *(__m128*)src->unk60;
+    *(__m128*)dst->unk70 = *(__m128*)src->unk70;
+    *(__m128*)dst->unk80 = *(__m128*)src->unk80;
+    *(__m128*)dst->unk90 = *(__m128*)src->unk90;
+    *(__m128*)dst->unkA0 = *(__m128*)src->unkA0;
+    dst->unkE4 = src->unkE4;
+    dst->unkE0 = src->unkE0;
+    dst->unkCC = src->unkCC;
+
+    float scale = a3->unk68;
+    if (scale != kFloat_1_copy10) {
+        __m128 vScale = _mm_set_ss(scale);
+        __m128 vShuf = _mm_shuffle_ps(vScale, vScale, 0);
+        *(__m128*)dst->unk60 = _mm_mul_ps(vShuf, *(__m128*)dst->unk60);
+        *(__m128*)dst->unkA0 = _mm_mul_ps(vShuf, *(__m128*)dst->unkA0);
+        dst->unkE0 = scale * dst->unkE0;
+        dst->unkE4 = scale * dst->unkE4;
+    }
+
+    void* shape = src->unkC0;
+    if (shape) {
+        char* cloned = (*(char*(__fastcall**)(void*))(*(char**)shape + 0x18))(shape);
+        hkpPrismaticConstraintData_setMotor((char*)dst, cloned);
+        hkReferencedObject_RemoveReference((RefObj*)cloned);
+        dst->unkB2 = src->unkB2;
+    }
+
+    hkConstraintCinfo_CloneData((char*)a1, (char*)dst);
+}

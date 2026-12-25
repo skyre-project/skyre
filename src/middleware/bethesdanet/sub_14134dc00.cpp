@@ -1,0 +1,111 @@
+// name: bnet::Mods::CreateCollectionRequest::CreateCollectionRequest  // src: GUESS (confidence: medium) (constructor: sets up the base request, sets the vtable 141af2c60 and stores the arguments; class from the error texts of its answer handler)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_14134dc00: builds a /ugcmods/v2/collection request object from a shared-ptr arg, then releases a2's ref.
+#include "types/Struct_14134dc00.h"
+#include <windows.h>
+#include <intrin.h>
+
+namespace {
+// Struct_14134dc00_c: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_14134dc00_c {
+    unsigned char _pad_0[0x8];
+    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_14134dc00_c) == 0x10, "Struct_14134dc00_c layout");
+}
+
+namespace {
+// Struct_14134dc00_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14134dc00_v10 {
+    Struct_14134dc00_c* unk00;          // 00
+    int unk08;                          // 08
+    int unk0C;                          // 0C
+};
+static_assert(sizeof(Struct_14134dc00_v10) == 0x10, "Struct_14134dc00_v10 layout");
+}
+
+struct Client;
+struct SP {
+    void* p;
+    void* rc;
+};
+
+extern "C" char DAT_141af2bd8[];
+extern "C" char DAT_141af2c60[];
+extern "C" char DAT_141af2940[];
+extern "C" char DAT_141af2028[];
+extern "C" char DAT_141af2398[];
+extern "C" char DAT_141b0d650[];
+
+extern "C" void* bnet_Request_ctor_d39a0(void* self, int id, void* arg, int q, unsigned char a, unsigned char b);  // 1413d39a0
+extern "C" void JsonWriter_ctor_ffec0(void* self);  // 1412ffec0
+extern "C" void bnet_Request_AddAgentHeader_4e500(void* self);  // 14134e500
+extern "C" void bnet_Request_AddHeader_49740(char* self, void* /*unused*/, void** src);  // 141349740
+extern "C" void bnet_Request_AddStandardHeaders(void* req);  // 1413d4000
+extern "C" void bnet_Request_AddSessionToken(Client* self, SP sp, bool flag);  // 1413d48b0
+extern "C" void bnet_Request_AddNumberHeader(void* self);  // 1413d3e90
+extern "C" void sub_1413d3e40(void* self);
+extern "C" void sub_1413d3f00(void* self, SP* sp);
+extern "C" void bnet_Request_AddHeader_d4050(void* a, void* b);  // 1413d4050
+extern "C" void ProductManifest_SerializeToJson(void* self, void* a3);  // 14134e9b0
+
+extern "C" void* sub_14134dc00(Struct_14134dc00* self, void** a2, void* a3, void** a4) {
+    void* v15;
+    SP s1;
+    SP s2;
+    Struct_14134dc00_v10* controlBlock;
+
+    bnet_Request_ctor_d39a0(self, 0xA, DAT_141af2940, 1, 0, 0);
+    self->unk00 = DAT_141af2bd8;
+    JsonWriter_ctor_ffec0(&self->unk21FB8);
+    self->unk23028 = a4[0];
+    self->unk23030 = a4[1];
+    a4[0] = 0;
+    a4[1] = 0;
+    self->unk23038 = 0;
+    bnet_Request_AddAgentHeader_4e500(self);
+    v15 = DAT_141b0d650;
+    bnet_Request_AddHeader_49740((char*)self, DAT_141af2028, &v15);
+    self->unk00 = DAT_141af2c60;
+    bnet_Request_AddStandardHeaders(self);
+
+    s1.p = 0;
+    s1.rc = 0;
+    {
+        Struct_14134dc00_c* c = (Struct_14134dc00_c*)a2[1];
+        if (c) {
+            _InterlockedIncrement((volatile long*)c->unk08);
+            c = (Struct_14134dc00_c*)a2[1];
+        }
+        s1.p = a2[0];
+        s1.rc = c;
+    }
+    bnet_Request_AddSessionToken((Client*)self, s1, false);
+    bnet_Request_AddNumberHeader(self);
+    sub_1413d3e40(self);
+
+    s2.p = 0;
+    s2.rc = 0;
+    {
+        Struct_14134dc00_c* c = (Struct_14134dc00_c*)a2[1];
+        if (c) {
+            _InterlockedIncrement((volatile long*)c->unk08);
+            c = (Struct_14134dc00_c*)a2[1];
+        }
+        s2.p = a2[0];
+        s2.rc = c;
+    }
+    sub_1413d3f00(self, &s2);
+    bnet_Request_AddHeader_d4050(self, DAT_141af2398);
+    ProductManifest_SerializeToJson(self, a3);
+
+    controlBlock = (Struct_14134dc00_v10*)a2[1];
+    if (controlBlock) {
+        if (_InterlockedExchangeAdd((volatile long*)&controlBlock->unk08, -1) == 1) {
+            (*(void (**)(void*))(controlBlock->unk00))(controlBlock);
+            if (_InterlockedExchangeAdd((volatile long*)&controlBlock->unk0C, -1) == 1)
+                (*(void (**)(void*))(controlBlock->unk00)->unk08)(controlBlock);
+        }
+    }
+    return self;
+}

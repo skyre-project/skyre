@@ -1,0 +1,225 @@
+// UI_Text3: the methods of the class, one per function of the original (docs/code-layout.md).
+// Layout: types/UI_Text3.h
+#include "types/UIDisplayNode.h"
+#include "types/DebugText.h"
+#include "types/UI_Text3.h"
+#include <stdint.h>
+#include "skd_ints.h"
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_1415e8b20_nameSrc: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1415e8b20_nameSrc {
+    unsigned long long unk00;  // 00
+    unsigned char _pad_8[0x10];
+    unsigned long long unk18;  // 18
+};
+static_assert(sizeof(Struct_1415e8b20_nameSrc) == 0x20, "Struct_1415e8b20_nameSrc layout");
+}
+// sub_1415e85f0: float getter selecting one of two inline-or-heap buffers, calls sub_141182970 (MeasureTextExtent), returns out[1].
+struct TC;
+extern "C" char* DAT_14369ade0;
+extern "C" float* MeasureTextExtent(char* self, float* out, void* p3, float p4, const TC* p5);  // 141182970
+extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
+extern "C" long long sub_1415d3220();
+extern "C" void sub_1415d3280(void* p);
+extern "C" void GFxDrawTextManager_SetDisplayState();  // 1415d3370
+extern "C" void* CreateTextField_815b0(void*, void*, void*, void*);  // 1411815b0
+namespace {
+// Struct_1415e87e0_out: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1415e87e0_out {
+    void* unk00;  // 00
+    unsigned char _pad_8[0xC];
+    unsigned int unk14;  // 14
+};
+static_assert(sizeof(Struct_1415e87e0_out) == 0x18, "Struct_1415e87e0_out layout");
+}
+
+// sub_1415e85f0  name: TextElement::GetWrappedTextHeight  // src: GUESS (confidence: low) (picks one of two SSO string buffers by flag, measures it against a width extent, returns the second )
+// sub_1415e85f0: float getter selecting one of two inline-or-heap buffers, calls sub_141182970 (MeasureTextExtent), returns out[1].
+float UI_Text3::GetWrappedTextHeight() {
+    SKD_FN(1415e85f0);
+    float bufA[2];  // src: GUESS (low)
+    float bufB[2];  // src: GUESS (low)
+    float extent = this->right - this->left;  // src: GUESS (medium)
+    if (this->unkE0) {
+        char* chars = (char*)&this->unk78;  // src: GUESS (medium)
+        // small-string optimisation: heap pointer once capacity >= 0x10
+        if (this->unk90 >= 0x10)
+            chars = *(char**)chars;
+        MeasureTextExtent(g_pGFxDrawTextManager, bufA, chars, extent, (const TC*)&this->unk98);  // src: GUESS (low)
+        return bufA[1];  // src: GUESS (low)
+    } else {
+        char* chars = (char*)&this->unk58;  // src: GUESS (medium)
+        // small-string optimisation: heap pointer once capacity >= 0x10
+        if (this->unk70 >= 0x10)
+            chars = *(char**)chars;
+        MeasureTextExtent(g_pGFxDrawTextManager, bufB, chars, extent, (const TC*)&this->unk98);  // src: GUESS (low)
+        return bufB[1];  // src: GUESS (low)
+    }
+}
+
+// sub_1415e8840  name: NiNode::UpdateChildrenScale  // src: GUESS (confidence: low) (walks parent chain at +0x30, rebuilds cached sums at +0xE8..+0xF4, then calls vfunc+0x18 on each chi)
+// Walks parent chain accumulating offsets; recomputes cached sums if changed, then calls vfunc+0x18 on each child.
+unsigned long long UI_Text3::UpdateChildrenScale(float scale /* src: GUESS (low) */) {
+    SKD_FN(1415e8840);
+    UIDisplayNode* parent = this->button3;  // src: GUESS (medium)
+    float sumA = this->left;  // src: GUESS (low)
+    float sumB = this->top;  // src: GUESS (low)
+    float sumC = this->right;  // src: GUESS (low)
+    float sumD = this->bottom;  // src: GUESS (low)
+    while (parent) {
+        sumA = sumA + parent->unk0C;
+        sumC = sumC + parent->unk0C;
+        sumB = sumB + parent->unk10;
+        sumD = sumD + parent->unk10;
+        parent = parent->parent;
+    }
+    // Cached totals at +0xE8..+0xF4 are stale; rebuild them below.
+    if (sumA != this->unkE8 || sumC != this->unkF0 ||
+        sumB != this->unkEC || sumD != this->unkF4) {
+        DebugText* cachedHandle = this->debugText;  // src: GUESS (low)
+        if (cachedHandle)
+            GRefCountNTSImpl_Release(cachedHandle);
+        this->debugText = 0;
+        parent = this->button3;
+        float newA = this->left;  // src: GUESS (low)
+        float newB = this->top;  // src: GUESS (low)
+        float newC = this->right;  // src: GUESS (low)
+        float newD = this->bottom;  // src: GUESS (low)
+        while (parent) {
+            newA = newA + parent->unk0C;
+            newC = newC + parent->unk0C;
+            newB = newB + parent->unk10;
+            newD = newD + parent->unk10;
+            parent = parent->parent;
+        }
+        this->unkE8 = newA;
+        this->unkEC = newB;
+        this->unkF0 = newC;
+        this->unkF4 = newD;
+    }
+    u64 childIndex = 0;  // src: GUESS (medium)
+    long long childCount = ((long long)this->childrenEnd - (long long)this->childrenBegin) >> 3;
+    unsigned long long childCountU = childCount;  // src: GUESS (medium)
+    if (childCountU) {
+        do {
+            char* child = ((char**)this->childrenBegin)[childIndex];  // src: GUESS (medium)
+            // Virtual slot +0x18 on each child receives the scale factor.
+            (*(void (**)(void*, float))(*(char**)child + 0x18))(child, scale);
+            ++childIndex;
+            childCountU = ((long long)this->childrenEnd - (long long)this->childrenBegin) >> 3;
+        } while (childIndex < childCountU);
+    }
+    return childCountU;  // src: GUESS (low)
+}
+
+// sub_1415e8990  name: ReleaseDeferredResources  // src: GUESS (confidence: low) (conditionally dispatches virtual slots at +0x68/+0xd8, calls release-style helpers, then tail-calls )
+// sub_1415e8990: conditional virtual dispatch on a1 (+0x68/+0xd8), then helper calls and tail call to sub_1415d3220
+long long UI_Text3::sub_1415e8990() {
+    SKD_FN(1415e8990);
+    long long vcall_result;  // src: GUESS (low) (holds the return of the +0x70 virtual call)
+    // Slot at +0x68 is set and +0xd8 is clear: invoke the virtual release at vtable +0x70.
+    if (this->unk68 && !this->debugText) {
+        vcall_result = this->vfE();
+    }
+    // Deferred request at +0xd8 is pending and the flag at +0x8 is set: flush and release it.
+    if (this->debugText) {
+        if (this->visible) {
+            sub_1415d3280((void*)this->unk20);
+            GFxDrawTextManager_SetDisplayState();
+            (*(void (**)(void*))(*(char**)this->debugText + 0x110))(this->debugText);
+            return sub_1415d3220();
+        }
+    }
+    return vcall_result;  // src: GUESS (low)
+}
+
+// sub_1415e8a00  name: UpdateCachedChainOffsets  // src: GUESS (confidence: low) (walks +0x30 linked list summing float pairs, rebuilds cache at +0xE8-0xF4 when stale)
+long long UI_Text3::sub_1415e8a00(float* src /* src: GUESS (low) */) {
+    SKD_FN(1415e8a00);
+    UIDisplayNode* node = this->button3;  // src: GUESS (medium) linked list head at +0x30
+    float accX = src[0];  // src: GUESS (low)
+    float accY = src[1];  // src: GUESS (low)
+    float accZ = src[2];  // src: GUESS (low)
+    float accW = src[3];  // src: GUESS (low)
+    for (; node; node = node->parent) {
+        accX = accX + node->unk0C;
+        accZ = accZ + node->unk0C;
+        accY = accY + node->unk10;
+        accW = accW + node->unk10;
+    }
+    if (accX != this->unkE8 || accZ != this->unkF0 ||
+        accY != this->unkEC || accW != this->unkF4) {
+        // Cached child handle is stale: release it before rebuilding.
+        long long oldHandle = (long long)this->debugText;  // src: GUESS (medium)
+        if (oldHandle)
+            GRefCountNTSImpl_Release((void*)oldHandle);
+        this->debugText = nullptr;
+        unsigned bits3 = ((unsigned*)src)[3];  // src: GUESS (low)
+        unsigned bits2 = ((unsigned*)src)[2];  // src: GUESS (low)
+        unsigned bits1 = ((unsigned*)src)[1];  // src: GUESS (low)
+        *(unsigned int*)&this->left = ((unsigned*)src)[0];
+        node = this->button3;
+        *(unsigned int*)&this->top = bits1;
+        *(unsigned int*)&this->right = bits2;
+        *(unsigned int*)&this->bottom = bits3;
+        float newX = src[0];  // src: GUESS (low)
+        float newY = src[1];  // src: GUESS (low)
+        float newZ = src[2];  // src: GUESS (low)
+        float newW = src[3];  // src: GUESS (low)
+        for (; node; node = node->parent) {
+            newX = newX + node->unk0C;
+            newZ = newZ + node->unk0C;
+            newY = newY + node->unk10;
+            newW = newW + node->unk10;
+        }
+        this->unkE8 = newX;
+        this->unkEC = newY;
+        this->unkF0 = newZ;
+        this->unkF4 = newW;
+    }
+    return (long long)node;  // src: GUESS (low)
+}
+
+// sub_1415e8b20  name: ResolveAndBindNamedObject  // src: GUESS (confidence: low) (gated on +0x68, looks up a name string, swaps the object at +0xD8, then calls vfunc +0xD0)
+// sub_1415e8b20: if this+0x68 set, resolve name pointer, replace object at +0xD8, invoke its vfunc +0xD0.
+void UI_Text3::sub_1415e8b20() {
+    SKD_FN(1415e8b20);
+    if (this->unk68) {
+        Struct_1415e8b20_nameSrc* nameSrc = (Struct_1415e8b20_nameSrc*)&this->unk78;  // src: GUESS (low)
+        if (!this->unkE0)
+            nameSrc = (Struct_1415e8b20_nameSrc*)&this->unk58;
+        if (nameSrc->unk18 >= 0x10)  // heap-allocated string when capacity >= 16
+            nameSrc = (Struct_1415e8b20_nameSrc*)nameSrc->unk00;
+        DebugText* resolved = (DebugText*)CreateTextField_815b0(g_pGFxDrawTextManager, nameSrc, &this->unkE8, &this->unk98);  // src: GUESS (low)
+        DebugText* prev = this->debugText;  // src: GUESS (medium)
+        if (prev)
+            GRefCountNTSImpl_Release(prev);
+        this->debugText = resolved;
+        if (resolved)
+            (*(void (**)(void*, void*))(*(char**)resolved + 0xd0))(resolved, &this->unkD0);
+    }
+}
+
+// sub_1415e87e0  name: UI_Text3::HitTest  // src: GUESS (confidence: low) (walks the parent-offset chain, tests the point against bounds at +0x0C..+0x18, writes self and a fla)
+// Hit-tests a 2D point against a parent-offset node's bounding box and writes the hit result.
+unsigned int UI_Text3::HitTest(const float* pt, void* out__p) {
+    SKD_FN(1415e87e0);
+    Struct_1415e87e0_out* out = (Struct_1415e87e0_out*)out__p;
+    UIDisplayNode* p = this->button3;
+    float x = pt[0];
+    float y = pt[1];
+    while (p) {
+        x -= p->unk0C;
+        y -= p->unk10;
+        p = p->parent;
+    }
+    if (x <= this->right && x >= this->left &&
+        y <= this->bottom && y >= this->top) {
+        out->unk00 = this;
+        out->unk14 = this->unk50;
+        return (unsigned int)(bool)(true);
+    }
+    return (unsigned int)(bool)(false);
+}

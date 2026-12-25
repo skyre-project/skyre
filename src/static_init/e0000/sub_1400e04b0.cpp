@@ -1,0 +1,25 @@
+// name: Register_hkpMovingSurfaceModifierConstraintAtom  // src: GUESS (confidence: medium) (static initializer passing class-name string and size 0x40 to a 14-arg type registration call)
+extern "C" long long hkClass_ctor(void* a1, const char* a2, void* a3, int a4, long long a5, int a6, long long a7, int a8, void* a9, int a10, long long a11, long long a12, int a13, int a14);  // 140ab1660
+extern "C" char DAT_143270cf0[];
+extern "C" char DAT_143270fc0[];
+extern "C" char DAT_141a0e230[];
+extern "C" char str_141a0fd40[];
+
+// Registers a hkpMovingSurfaceModifierConstraintAtom type with the runtime (14-arg registration call).
+extern "C" long long sub_1400e04b0() {
+    return hkClass_ctor(
+        (void*)DAT_143270cf0,
+        (const char*)str_141a0fd40,
+        (void*)DAT_143270fc0,
+        0x40,
+        0LL,
+        0,
+        0LL,
+        0,
+        (void*)DAT_141a0e230,
+        1,
+        0LL,
+        0LL,
+        0,
+        0);
+}

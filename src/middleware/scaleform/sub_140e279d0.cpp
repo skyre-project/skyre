@@ -1,0 +1,145 @@
+// name: GFx_ReadLineStyles  // src: SCALEFORM_SDK (the callees / constants / strings it shares with a function of a neighbour's object 0.462; declared int GFx_ReadLineStyles(GArray<GFxLineStyle,259,GArrayDefaultPolicy> *,GFxLoadProcess *,GFxTagType))
+// locals: src: GUESS (confidence: medium) (named from their use)
+// GFx_ReadLineStyles: reads a line-style count and fills the style array at a1 (or reports a no-style shape).
+#include "types/Struct_140e279d0.h"
+#include "types/Struct_140e05a40.h"
+#include <windows.h>
+#include <stdint.h>
+#include <stddef.h>
+
+namespace {
+// Struct_140e279d0_unk00_el_2: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140e279d0_unk00_el_2 {
+    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char _pad_8[0x18];
+};
+static_assert(sizeof(Struct_140e279d0_unk00_el_2) == 0x20, "Struct_140e279d0_unk00_el_2 layout");
+}
+
+namespace {
+// Struct_140e279d0_unk00_el: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140e279d0_unk00_el {
+    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char _pad_8[0x18];
+};
+static_assert(sizeof(Struct_140e279d0_unk00_el) == 0x20, "Struct_140e279d0_unk00_el layout");
+}
+
+namespace {
+// Struct_140e279d0_a2: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140e279d0_a2 {
+    unsigned char _pad_0[0x20];
+    unsigned char unk20[0x28];          // 20  src: SHAPE (embedded object: address only)
+    unsigned char unk48[0x8];           // 48  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140e279d0_a2) == 0x50, "Struct_140e279d0_a2 layout");
+}
+
+namespace {
+// Struct_140e279d0_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140e279d0_v10 {
+    unsigned char _pad_0[0x4C];
+    unsigned int unk4C;                 // 4C
+    unsigned int unk50;                 // 50
+    unsigned int unk54;                 // 54
+};
+static_assert(sizeof(Struct_140e279d0_v10) == 0x58, "Struct_140e279d0_v10 layout");
+}
+
+namespace {
+// Struct_140e279d0_v20: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140e279d0_v20 {
+    unsigned char _pad_0[0x29];
+    unsigned char unk29;  // 29
+};
+static_assert(sizeof(Struct_140e279d0_v20) == 0x2A, "Struct_140e279d0_v20 layout");
+}
+
+namespace {
+// Struct_140e279d0_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140e279d0_v3 {
+    unsigned char _pad_0[0x29];
+    unsigned char unk29;  // 29
+    unsigned char _pad_2A[0x22];
+    unsigned int unk4C;                 // 4C
+    int unk50;                          // 50
+    unsigned char _pad_54[0xC];
+    char* unk60;  // 60
+};
+static_assert(sizeof(Struct_140e279d0_v3) == 0x68, "Struct_140e279d0_v3 layout");
+}
+
+extern "C" void GFxLogBase_LogParse_2b8b0(void*, void*, ...);  // 140d2b8b0
+extern "C" unsigned short GFxLoadProcess_ReadU16(char* self);  // 140d4faa0
+extern "C" void GFxStream_PopulateBuffer1(char* a);  // 140d78530
+extern "C" char* sub_140e03a20(char* a);
+extern "C" long long GFxLineStyle_Read(char* a1, Struct_140e05a40* a2, int a3);  // 140e05f90
+extern "C" long long GFxLogBase_GFxLoadProcess_LogError(long long a1, const char* a2, ...);  // 140e0ebb0
+extern "C" void GArrayDataBase_GFxLineStyle_Reserve_2b410(Struct_140e279d0* a1, void* a2, size_t a3);  // 140e2b410
+extern "C" char DAT_141a3e910[];
+extern "C" char DAT_141a3e938[];
+extern "C" char DAT_141a3e960[];
+
+extern "C" unsigned int sub_140e279d0(Struct_140e279d0* object /* src: GUESS (low) */, Struct_140e05a40* a2, unsigned int tagType) {
+    Struct_140e279d0_v3* unk3E8 = (Struct_140e279d0_v3*)a2->unk3E8;
+    if (!unk3E8) unk3E8 = (Struct_140e279d0_v3*)((Struct_140e279d0_a2*)a2)->unk48;
+    unsigned int unk4C = unk3E8->unk4C;
+    int bytesAvailable = unk3E8->unk50 - (int)unk4C;
+    unk3E8->unk29 = 0;
+    if (bytesAvailable < 1) {
+        GFxStream_PopulateBuffer1((char*)unk3E8);
+        unk4C = unk3E8->unk4C;
+    }
+    unsigned int styleCount = *(unsigned char*)(unk3E8->unk60 + unk4C);
+    unk3E8->unk4C = unk4C + 1;
+    GFxLogBase_LogParse_2b8b0(((Struct_140e279d0_a2*)a2)->unk20, DAT_141a3e910, styleCount);
+    if (styleCount == 0xFF) {
+        styleCount = GFxLoadProcess_ReadU16((char*)a2);
+        GFxLogBase_LogParse_2b8b0(((Struct_140e279d0_a2*)a2)->unk20, DAT_141a3e938, styleCount);
+    }
+    Struct_140e279d0_v10* v10 = (Struct_140e279d0_v10*)a2->unk3E8;
+    if (!v10) v10 = (Struct_140e279d0_v10*)((Struct_140e279d0_a2*)a2)->unk48;
+    unsigned int result = v10->unk4C + v10->unk54 - v10->unk50;
+    if (object) {
+        unsigned long long unk08 = object->unk08;
+        unsigned int oldCount = unk08;
+        unsigned int savedOldCount = oldCount;
+        unsigned long long n = (unsigned int)(oldCount + styleCount);
+        if (n >= unk08) {
+            if (n >= (unsigned long long)object->unk10)
+                GArrayDataBase_GFxLineStyle_Reserve_2b410(object, object, n + (n >> 2));
+        } else {
+            char* cursor = (char*)object->unk00 + 0x20 * unk08 - 0x20;
+            unsigned long long remaining = unk08 - n;
+            if (unk08 != n) {
+                do {
+                    (*(void (**)(void*, int))(*(char**)cursor))(cursor, 0);
+                    cursor -= 0x20;
+                    --remaining;
+                } while (remaining);
+            }
+            if (n < ((unsigned long long)object->unk10 >> 1))
+                GArrayDataBase_GFxLineStyle_Reserve_2b410(object, object, n);
+            oldCount = savedOldCount;
+        }
+        object->unk08 = n;
+        if (n > unk08) {
+            char* unk00 = (char*)((Struct_140e279d0_unk00_el*)object->unk00)[unk08].unk00;
+            for (unsigned long long i = n - unk08; i; --i) {
+                sub_140e03a20(unk00);
+                unk00 += 0x20;
+            }
+        }
+        for (unsigned int j = 0; j < styleCount; ++j) {
+            Struct_140e279d0_v20* v20 = (Struct_140e279d0_v20*)a2->unk3E8;
+            if (!v20) v20 = (Struct_140e279d0_v20*)((Struct_140e279d0_a2*)a2)->unk48;
+            v20->unk29 = 0;
+            GFxLineStyle_Read((char*)((Struct_140e279d0_unk00_el_2*)object->unk00)[j + oldCount].unk00, a2, tagType);
+        }
+        return result;
+    } else {
+        if (styleCount)
+            GFxLogBase_GFxLoadProcess_LogError((long long)((Struct_140e279d0_a2*)a2)->unk20, DAT_141a3e960, styleCount);
+        return result;
+    }
+}

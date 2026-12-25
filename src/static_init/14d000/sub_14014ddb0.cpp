@@ -1,0 +1,36 @@
+// name: ShouldSkipFlaggedUpdate  // src: GUESS (confidence: low) (tests a1 count at 0x68, a2 table index and bit 18 at 0x68, then calls sub_140151480 with 0x40000)
+// sub_14014ddb0: returns true unless all gating checks pass and sub_140151480(a1, 0x40000) returns nonzero.
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_14014ddb0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14014ddb0_a1 {
+    unsigned char _pad_0[0x68];
+    int unk68;                          // 68
+};
+static_assert(sizeof(Struct_14014ddb0_a1) == 0x6C, "Struct_14014ddb0_a1 layout");
+}
+
+namespace {
+// Struct_14014ddb0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14014ddb0_a2 {
+    unsigned char _pad_0[0x68];
+    unsigned int unk68;                 // 68
+    unsigned char _pad_6C[0x54];
+    int unkC0;                          // C0
+};
+static_assert(sizeof(Struct_14014ddb0_a2) == 0xC4, "Struct_14014ddb0_a2 layout");
+}
+extern "C" unsigned char sub_140151480(void*, unsigned int);
+extern "C" char DAT_142076030[];
+
+extern "C" bool sub_14014ddb0(Struct_14014ddb0_a1* target /* src: GUESS (medium) */, Struct_14014ddb0_a2* a2) {
+    if (target->unk68 == 0)
+        return true;
+    long long idx = a2->unkC0;
+    if (*(int*)(g_EffectItem_GetScript_data + idx * 24) == 0)
+        return true;
+    if (((a2->unk68 >> 18) & 1) == 0)
+        return true;
+    return sub_140151480(target, 0x40000) == 0;
+}

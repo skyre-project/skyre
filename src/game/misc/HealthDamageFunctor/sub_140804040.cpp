@@ -1,0 +1,126 @@
+// name: Projectile_RemoveDeadHandles  // src: GUESS (confidence: medium) (takes out of an array the handles whose projectile is gone or has been marked as finished; Projectile::RemoveFromManagers calls it)
+// sub_140804040: removes invalid/deleted actor handles from a BSTArray<uint32_t>
+// Draft fk05 checked line by line against the retail asm (2026-11-25); it was a trap stub.
+#include "types/NiRefObject.h"
+#include <stdint.h>
+#include <intrin.h>
+
+namespace {
+// Struct_140804040_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140804040_obj {
+    unsigned char _pad_0[0x60];
+    unsigned long long unk60;  // 60
+    unsigned char _pad_68[0x38];
+    unsigned long long unkA0;           // A0
+    unsigned long long unkA8;           // A8
+    unsigned char _pad_B0[0x124];
+    unsigned int unk1D4;  // 1D4
+};
+static_assert(sizeof(Struct_140804040_obj) == 0x1D8, "Struct_140804040_obj layout");
+}
+
+extern "C" bool Projectile_Manager_Find(void* param_1, void* param_2);  // 1405d0510
+extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
+
+namespace {
+
+struct HandleArr {
+    unsigned int* data;
+    uint32_t cap;
+    uint32_t pad0C;
+    uint32_t size;
+};
+
+struct Iter {
+    unsigned int* p;
+    __forceinline Iter(unsigned int* ptr) : p(ptr) {}
+    __forceinline ~Iter() {}
+};
+
+struct RefGuard {
+    long long p;
+    __forceinline RefGuard() : p(0) {}
+    __forceinline ~RefGuard() {
+        long long v = p;
+        if (v) {
+            char* rcObj = (char*)v + 0x20;
+            if (((_InterlockedExchangeAdd((volatile long*)(rcObj + 8), -1) - 1) & 0x3FF) == 0) {
+                ((NiRefObject*)rcObj)->DeleteThis();
+            }
+        }
+    }
+};
+
+__forceinline Iter GetEnd(HandleArr* a) {
+    uint32_t sz = a->size;
+    return Iter(sz ? a->data + sz : nullptr);
+}
+
+__forceinline bool TestBit(uint32_t val, int bit) {
+    return ((val >> bit) & 1) != 0;
+}
+
+}  // namespace
+
+extern "C" void sub_140804040(HandleArr* a1, void* /*a2*/, bool a3) {
+    uint32_t sz = a1->size;
+    unsigned int* it = sz ? a1->data : nullptr;
+
+    while (it != GetEnd(a1).p) {
+        bool remove;
+        {
+            RefGuard ref;
+            Projectile_Manager_Find(it, &ref.p);
+            Struct_140804040_obj* obj = (Struct_140804040_obj*)ref.p;
+            if (obj && obj->unk60 != 0) {
+                uint32_t flags = obj->unk1D4;
+                if (!TestBit(flags, 25) ||
+                    ((obj->unkA8 != 0 || obj->unkA0 != 0) && !TestBit(flags, 22))) {
+                    remove = false;
+                } else {
+                    remove = true;
+                }
+            } else {
+                remove = true;
+            }
+        }
+
+        if (remove) {
+            unsigned int* base = a1->data;
+            intptr_t idx = it - base;
+            if (a3) {
+                uint32_t curSize = a1->size;
+                uint32_t rem = curSize - (uint32_t)idx - 1;
+                uint32_t count = 1;
+                if (rem < 1) {
+                    count = rem;
+                }
+                BSTArrayBase_MoveItems(&a1->size, base, idx, curSize - count, count, 4);
+                uint32_t newSize = a1->size - 1;
+                a1->size = newSize;
+                if (newSize != 0) {
+                    it = a1->data + (uint32_t)idx;
+                } else {
+                    it = nullptr;
+                }
+            } else {
+                uint32_t curSize = a1->size;
+                if (curSize == 1) {
+                    if (base) {
+                        a1->size = 0;
+                    }
+                } else {
+                    BSTArrayBase_MoveItems(&a1->size, base, idx, (int)idx + 1, curSize - (uint32_t)idx - 1, 4);
+                    --a1->size;
+                }
+                if (a1->size != 0) {
+                    it = a1->data + (uint32_t)idx;
+                } else {
+                    it = nullptr;
+                }
+            }
+        } else {
+            ++it;
+        }
+    }
+}

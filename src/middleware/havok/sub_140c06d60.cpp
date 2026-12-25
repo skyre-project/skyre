@@ -1,0 +1,32 @@
+// name: hkAgentNnMachine_IsEntryOnTrack  // src: HAVOK_SDK (declared in hkpAgentNnMachine.h; whether the entry lies in one of the track's sectors)
+// locals: src: GUESS (confidence: medium) (named from their use)
+#include <stdint.h>
+
+namespace {
+// Struct_140c06d60_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140c06d60_a1 {
+    unsigned char _pad_0[0x8];
+    void* unk08;  // 08
+};
+static_assert(sizeof(Struct_140c06d60_a1) == 0x10, "Struct_140c06d60_a1 layout");
+}
+
+extern "C" char sub_140c06d60(Struct_140c06d60_a1* a1, uint64_t a2) {
+    long long n = ((int*)a1)[4];
+    if ((int)n <= 0)
+        return 0;
+    uint64_t* cursor = (uint64_t*)a1->unk08;
+    long long index = 0;
+    int lastSector = n;
+    int innerIndex = 1;
+    do {
+        uint64_t sectorStart = *cursor;
+        int sectorSize = (innerIndex == lastSector) ? (int)*(unsigned short*)a1 : 0x3C0;
+        if (sectorStart <= a2 && a2 < sectorStart + (uint64_t)(int64_t)sectorSize)
+            return 1;
+        ++innerIndex;
+        ++index;
+        ++cursor;
+    } while (index < n);
+    return 0;
+}

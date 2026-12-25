@@ -1,0 +1,108 @@
+// name: hkDataArrayNative::asArray  // src: HAVOK_SDK (vtable slot 0x17 of hkDataArrayNative, declared by hkDataArrayImpl: hkDataArrayImpl* asArray(std::int32_t index))
+// locals: src: GUESS (confidence: medium) (named from their use)
+// Builds a 0x40-byte hkDataArrayNative record (TLS allocator) for entry a2 of the array at a1; returns it.
+#include "types/hkDataArrayNative.h"
+#include "types/hkMemoryAllocator.h"
+#include "types/hkDataArrayImpl.h"
+#include <windows.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140c64920_ret: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140c64920_ret {
+    unsigned char _pad_0[0x10];
+    short unk10;  // 10
+};
+}
+
+namespace {
+// Struct_140c64920_tls: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140c64920_tls {
+    unsigned char _pad_0[0x58];
+    char* unk58;  // 58
+};
+static_assert(sizeof(Struct_140c64920_tls) == 0x60, "Struct_140c64920_tls layout");
+}
+
+namespace {
+// Struct_140c64920_v7: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140c64920_v7 {
+    void* unk00;                        // 00
+    long long unk08;                    // 08
+    void* unk10;                        // 10
+    void* unk18;                        // 18
+    int unk20;                          // 20
+    int unk24;                          // 24
+    unsigned int unk28;                 // 28
+    unsigned char _pad_2C[0x4];
+    void* unk30;                        // 30
+    int unk38;                          // 38
+    int unk3C;                          // 3C
+};
+static_assert(sizeof(Struct_140c64920_v7) == 0x40, "Struct_140c64920_v7 layout");
+}
+
+extern "C" char* hkClassMember_getClassMemberTypeProperties(char* a);  // 140ab1570
+extern "C" unsigned int hkClass_getObjectSize(char* a);  // 140ab1cb0
+extern "C" int GetDataObjectType(int a1, int a2, void* a3, int a4);  // 140c65fb0
+extern "C" char DAT_141a18ae8[];
+extern "C" unsigned long DAT_14325a844;
+
+extern "C" hkDataArrayImpl* /* src: LE_MAP */ sub_140c64920(hkDataArrayNative* self /* src: GUESS (medium) */, int index /* name src: FO4_PDB */) {
+    char* unk18 = (char*)self->unk18 + (long long)(index * self->unk24);
+    Struct_140c64920_v7* result;
+    int unk38;
+    if (self->unk3C != 0) {
+        unsigned int unk28 = self->unk28;
+        int v5;
+        if (unk28 == 0x19)
+            v5 = hkClass_getObjectSize((char*)self->unk30);
+        else
+            v5 = ((Struct_140c64920_ret*)(hkClassMember_getClassMemberTypeProperties((char*)(unsigned long long)unk28)))->unk10;
+        Struct_140c64920_tls* tls = (Struct_140c64920_tls*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        char* mm = tls->unk58;
+        result = (Struct_140c64920_v7*)(char*)((hkMemoryAllocator*)mm)->blockAlloc(0x40);
+        *(unsigned short*)&result->unk08 = 0x40;
+        int unk3C = self->unk3C;
+        char* unk10 = (char*)self->unk10;
+        char* unk30 = (char*)self->unk30;
+        unsigned int v11 = self->unk28;
+        result->unk08 = 0xFFFF;
+        result->unk10 = unk10;
+        result->unk20 = unk3C;
+        result->unk00 = DAT_141a18ae8;
+        result->unk18 = unk18;
+        result->unk24 = v5;
+        result->unk28 = v11;
+        result->unk30 = unk30;
+        result->unk3C = 0;
+        int dataObjectType = GetDataObjectType(0x16, v11, unk30, 0);
+        if (dataObjectType <= 0x10)
+            unk38 = 0x10;
+        else
+            unk38 = dataObjectType - 0x10;
+    } else {
+        Struct_140c64920_tls* tls = (Struct_140c64920_tls*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        char* mm = tls->unk58;
+        result = (Struct_140c64920_v7*)(char*)((hkMemoryAllocator*)mm)->blockAlloc(0x40);
+        *(unsigned short*)&result->unk08 = 0x40;
+        int unk20 = *((int*)unk18 + 2);
+        long long innerArray = *(long long*)unk18;
+        char* unk10 = (char*)self->unk10;
+        result->unk08 = 0xFFFF;
+        result->unk10 = unk10;
+        *(long long*)&result->unk18 = innerArray;
+        result->unk20 = unk20;
+        result->unk00 = DAT_141a18ae8;
+        *(long long*)&result->unk24 = 0;
+        result->unk30 = 0;
+        result->unk3C = 0;
+        int dataObjectType = GetDataObjectType(0x16, 0, 0, 0);
+        if (dataObjectType > 0x10)
+            unk38 = dataObjectType - 0x10;
+        else
+            unk38 = 0x10;
+    }
+    result->unk38 = unk38;
+    return (hkDataArrayImpl*)result;
+}

@@ -1,0 +1,161 @@
+// name: bhkCharRigidBodyController::UnweldContactPoints / hkpCharacterRigidBodyListener::UnweldContactPoints  // src: COMMONLIB (vtable slot 0x5: virtual void UnweldContactPoints(hkpCharacterRigidBody* characterRB, const hkpLinkedCollidable::CollisionEntry& entry, hkpSimpleConstraintContactMgr* mgr, const hkArray<std::uint16_t>& contactPointIds) override; linker-folded: several virtuals share this body)
+// sub_1410dfdf0 -- Havok capsule-vs-contact-point projection loop (SIMD).
+#include "types/hkpSimpleConstraintContactMgr.h"
+#include "types/hkpCharacterRigidBody.h"
+#include <xmmintrin.h>
+#include <math.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_1410dfdf0_a3: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_1410dfdf0_a3 {
+    unsigned char _pad_0[0x18];
+    char* unk18;  // 18
+};
+}
+
+namespace {
+// Struct_1410dfdf0_v5: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1410dfdf0_v5 {
+    unsigned char _pad_0[0x20];
+    char* unk20;  // 20
+    unsigned char _pad_28[0x148];
+    unsigned char unk170[0x10];         // 170  src: SHAPE (embedded object: address only)
+    unsigned char unk180[0x10];         // 180  src: SHAPE (embedded object: address only)
+    unsigned char unk190[0x10];         // 190  src: SHAPE (embedded object: address only)
+    unsigned char unk1A0[0x8];          // 1A0  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1410dfdf0_v5) == 0x1A8, "Struct_1410dfdf0_v5 layout");
+}
+
+namespace {
+// Struct_1410dfdf0_v11: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1410dfdf0_v11 {
+    unsigned char _pad_0[0x18];
+    int unk18;  // 18
+    unsigned char _pad_1C[0x4];
+    float unk20;  // 20
+    unsigned char _pad_24[0xC];
+    unsigned char unk30[0x10];          // 30  src: SHAPE (embedded object: address only)
+    unsigned char unk40[0x8];           // 40  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1410dfdf0_v11) == 0x48, "Struct_1410dfdf0_v11 layout");
+}
+
+namespace {
+// Struct_1410dfdf0_a5: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1410dfdf0_a5 {
+    unsigned char _pad_0[0x8];
+    int unk08;  // 08
+};
+static_assert(sizeof(Struct_1410dfdf0_a5) == 0xC, "Struct_1410dfdf0_a5 layout");
+}
+
+namespace {
+// Struct_1410dfdf0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1410dfdf0_obj {
+    unsigned char _pad_0[0xC];
+    unsigned int unk0C;                 // 0C
+    unsigned char unk10[0xC];           // 10  src: SHAPE (embedded object: address only)
+    float unk1C;                        // 1C
+};
+static_assert(sizeof(Struct_1410dfdf0_obj) == 0x20, "Struct_1410dfdf0_obj layout");
+}
+
+extern "C" char DAT_1419ba490[];
+extern "C" char DAT_1419ba4a0[];
+extern "C" char DAT_1419ba4b0[];
+extern "C" char DAT_1417ed6c0[];
+extern "C" char DAT_141b5be28[];
+extern "C" char DAT_1417e2820[];
+extern "C" char DAT_141b5c730[];
+
+namespace {
+static inline float hsum3(__m128 v) {
+    float x = _mm_cvtss_f32(v);
+    float y = _mm_cvtss_f32(_mm_shuffle_ps(v, v, 0x55));
+    float z = _mm_cvtss_f32(_mm_shuffle_ps(v, v, 0xAA));
+    return z + (y + x);
+}
+static inline __m128 splat0(__m128 v) { return _mm_shuffle_ps(v, v, 0); }
+}
+
+extern "C" void sub_1410dfdf0(void* a1, hkpCharacterRigidBody* a2, char** a3, hkpSimpleConstraintContactMgr* a4, Struct_1410dfdf0_a5* a5) {
+    (void)a1;
+    Struct_1410dfdf0_v5* v5 = (Struct_1410dfdf0_v5*)*(char**)&a2->character;
+    float one = *(float*)kFloat_1_copy10;
+    // [*a3 + 0x18] == v5 + 0x20
+    float sgnOne = (((Struct_1410dfdf0_a3*)(*a3))->unk18 == (char*)&v5->unk20) ? one : *(float*)kFloat_Neg1;
+    __m128 v10 = _mm_set_ss(sgnOne);
+    Struct_1410dfdf0_v11* v11 = (Struct_1410dfdf0_v11*)v5->unk20;
+    if (v11->unk18 != 5) return;
+
+    __m128 A = *(__m128*)v11->unk30;
+    __m128 B = *(__m128*)v11->unk40;
+    long long count = a5->unk08;
+    __m128 v15 = _mm_mul_ps(splat0(_mm_load_ps((float*)hkQuadRealHalf)), _mm_add_ps(A, B));
+    __m128 d = _mm_sub_ps(v15, A);
+    __m128 v17 = _mm_sub_ps(A, v15);
+    __m128 sq = _mm_mul_ps(d, d);
+    float s = _mm_cvtss_f32(_mm_shuffle_ps(sq, sq, 0x55)) + _mm_cvtss_f32(sq);
+    s = _mm_cvtss_f32(_mm_shuffle_ps(sq, sq, 0xAA)) + s;
+    float len = sqrtf(s);
+    float dot0 = hsum3(_mm_mul_ps(v17, *(__m128*)&a2->up));
+    float inv = one / len;
+    float v45 = fabsf(dot0) + a2->unweldingHeightOffsetFactor * v11->unk20;
+    __m128 v22 = _mm_mul_ps(v17, splat0(_mm_set_ss(inv)));
+    // note: retail multiplies A-v15 (v17) by 1/len
+    if (count <= 0) return;
+
+    float sign = *(float*)kMask_AllS_copy3;
+    for (long long i = 0; i < count; ++i) {
+        unsigned short idx = ((unsigned short*)*(char**)a5)[i];
+        Struct_1410dfdf0_obj* obj = (Struct_1410dfdf0_obj*)(char*)a4->getContactPoint(idx);
+        if (!obj) continue;
+        float negr = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(v11->unk20), _mm_set_ss(sign)));
+        if (!(negr < obj->unk1C)) continue;
+        if ((obj->unk0C & 0xc0ffffffu) == 0x8df4a7u) continue;
+
+        __m128 v24 = *(__m128*)v5->unk190;
+        __m128 v25 = *(__m128*)v5->unk170;
+        __m128 v26 = *(__m128*)v5->unk180;
+        __m128 v27 = *(__m128*)v5->unk1A0;
+        __m128 pos = *(__m128*)obj;
+        __m128 v28 = _mm_unpacklo_ps(v25, v26);
+        __m128 v29 = _mm_sub_ps(pos, v27);
+        __m128 v30 = _mm_movelh_ps(v28, v24);
+        __m128 r5 = _mm_shuffle_ps(_mm_movehl_ps(v30, v28), v24, 0xD4);
+        __m128 r3 = _mm_shuffle_ps(_mm_unpackhi_ps(v25, v26), v24, 0xE4);
+        __m128 t1 = _mm_mul_ps(r5, _mm_shuffle_ps(v29, v29, 0x55));
+        __m128 t2 = _mm_mul_ps(splat0(v29), v30);
+        __m128 t3 = _mm_mul_ps(r3, _mm_shuffle_ps(v29, v29, 0xAA));
+        __m128 v31 = _mm_sub_ps(_mm_add_ps(_mm_add_ps(t1, t2), t3), v15);
+        float dd = hsum3(_mm_mul_ps(v31, *(__m128*)&a2->up));
+        float ad = fabsf(dd);
+        if (!(ad < v45)) continue;
+        float v34 = hsum3(_mm_mul_ps(v31, v22));
+        __m128 v35;
+        if (v34 > len)
+            v35 = A;
+        else if (v34 >= -len)
+            v35 = _mm_add_ps(_mm_mul_ps(splat0(_mm_set_ss(v34)), v22), v15);
+        else
+            v35 = B;
+        __m128 u1 = _mm_mul_ps(_mm_shuffle_ps(v35, v35, 0x55), v26);
+        __m128 u2 = _mm_mul_ps(splat0(v35), v25);
+        __m128 u3 = _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(v35, v35, 0xAA), v24), v27);
+        __m128 v36 = _mm_sub_ps(_mm_add_ps(_mm_add_ps(u1, u2), u3), pos);
+        __m128 q = _mm_mul_ps(v36, v36);
+        float d2 = _mm_cvtss_f32(_mm_shuffle_ps(q, q, 0x55)) + _mm_cvtss_f32(q);
+        d2 = _mm_cvtss_f32(_mm_shuffle_ps(q, q, 0xAA)) + d2;
+        __m128 v40 = splat0(_mm_set_ss(d2));
+        __m128 v41 = _mm_sub_ps(_mm_load_ps((float*)kVec4_Zero), v40);
+        if (!(_mm_movemask_ps(splat0(v41)) & 1)) continue;
+        __m128 v42 = _mm_rsqrt_ps(v40);
+        __m128 v43 = _mm_mul_ps(_mm_sub_ps(_mm_load_ps((float*)kVec4_3), _mm_mul_ps(_mm_mul_ps(v40, v42), v42)),
+                                _mm_mul_ps(v42, _mm_load_ps((float*)hkQuadRealHalf)));
+        __m128 v44 = _mm_mul_ps(_mm_mul_ps(v36, splat0(v43)), splat0(v10));
+        __m128 old = *(__m128*)&obj->unk10;
+        *(__m128*)&obj->unk10 = _mm_shuffle_ps(v44, _mm_unpackhi_ps(v44, old), 0xC4);
+    }
+}

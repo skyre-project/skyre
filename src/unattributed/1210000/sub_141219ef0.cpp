@@ -1,0 +1,189 @@
+// name: MovementCorrection::ComputeCorrectionTargetVelAndIdle  // src: LE_MAP (?ComputeCorrectionTargetVelAndIdle@MovementCorrection@@ABE_NABUIMovementState@@AAUMovementCorrectionData@@@Z, matched within its source file (tools: small pool), confidence: medium: score 13.1, gap 3.6)
+// sub_141219ef0: computes relative angle/transform and populates output transform + zero vectors
+#include "types/MovementTweenerArbiter.h"
+#include <stdint.h>
+#include <math.h>
+#include <intrin.h>
+#include "global_names.h"  // global names
+struct NiTransform;
+
+namespace {
+// Struct_141219ef0_dst: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141219ef0_dst {
+    unsigned char _pad_0[0x34];
+    unsigned char unk34[0xC];           // 34  src: SHAPE (embedded object: address only)
+    unsigned char unk40[0xC];           // 40  src: SHAPE (embedded object: address only)
+    unsigned char unk4C[0xC];           // 4C  src: SHAPE (embedded object: address only)
+    unsigned char unk58[0xC];           // 58  src: SHAPE (embedded object: address only)
+    unsigned char unk64[0xC];           // 64  src: SHAPE (embedded object: address only)
+    unsigned char unk70[0xC];           // 70  src: SHAPE (embedded object: address only)
+    unsigned int unk7C;                 // 7C
+    unsigned int unk80;                 // 80
+    unsigned int unk84;                 // 84
+};
+static_assert(sizeof(Struct_141219ef0_dst) == 0x88, "Struct_141219ef0_dst layout");
+}
+
+namespace {
+// Struct_141219ef0_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141219ef0_src {
+    unsigned char _pad_0[0x4];
+    float unk04;                        // 04
+    float unk08;                        // 08
+    float unk0C;                        // 0C
+    float unk10;                        // 10
+    float unk14;                        // 14
+    float unk18;                        // 18
+    float unk1C;                        // 1C
+    float unk20;                        // 20
+    float unk24;                        // 24
+    float unk28;                        // 28
+    float unk2C;                        // 2C
+    float unk30;                        // 30
+    unsigned char _pad_34[0x48];
+    unsigned int unk7C;                 // 7C
+    unsigned int unk80;                 // 80
+    unsigned int unk84;                 // 84
+};
+static_assert(sizeof(Struct_141219ef0_src) == 0x88, "Struct_141219ef0_src layout");
+}
+
+extern "C" float* NiMatrix3_times(const void* A, void* out, const void* B);  // 1401d6580
+extern "C" void IMovementState_GetTransform(void* a1, NiTransform* a2);  // 1411d66f0
+extern "C" void MovementUtils_ComputeRotationBetweenDirectionVectors(const float* a1, const float* a2, float* a3);  // 14120f240
+
+extern "C" float DAT_1420ced98[9];
+extern "C" float DAT_14331c458;
+extern "C" float DAT_14331c45c;
+extern "C" float DAT_14331c460;
+
+namespace {
+
+struct Point3 {
+    float x, y, z;
+};
+
+struct Matrix3 {
+    float m[9];
+};
+
+struct Transform {
+    Matrix3 rot;
+    Point3 pos;
+    float scale;
+};
+
+__forceinline float FastSqrt(float x) {
+    return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(x)));
+}
+
+__forceinline void CopyZeroPoint(float* dst) {
+    dst[0] = NiPoint3_ZERO;
+    dst[1] = g_HighProcessData_ctor_float;
+    dst[2] = g_HighProcessData_ctor_float_2;
+}
+
+}  // namespace
+
+extern "C" char sub_141219ef0(const Struct_141219ef0_src* src /* src: GUESS (medium) */, MovementTweenerArbiter* host /* src: GUESS (low) */, Struct_141219ef0_dst* dst /* src: GUESS (medium) */) {
+    Transform hostTransform;  // src: GUESS (low)
+    hostTransform.pos.x = 0.0f;
+    hostTransform.pos.y = 0.0f;
+    hostTransform.pos.z = 0.0f;
+    IMovementState_GetTransform(host, (NiTransform*)&hostTransform);
+
+    // host virtual slot 0x20 fills the host position
+    Point3 hostPos;  // src: GUESS (medium)
+    hostPos.x = 0.0f;
+    hostPos.y = 0.0f;
+    hostPos.z = 0.0f;
+    ((void (*)(void*, Point3*))(*(MovementTweenerArbiter_vtbl**)(host))->RegisterWithController)(host, &hostPos);
+
+    float* outAngles = (float*)&dst->unk40;  // src: GUESS (medium)
+    outAngles[0] = src->unk10;
+    outAngles[1] = src->unk14;
+    outAngles[2] = src->unk18;
+
+    float dx = outAngles[0] - hostPos.x;  // src: GUESS (low)
+    float dy = outAngles[1] - hostPos.y;  // src: GUESS (low)
+    float dz = outAngles[2] - hostPos.z;  // src: GUESS (low)
+    outAngles[0] = dx;
+    outAngles[1] = dy;
+    outAngles[2] = dz;
+
+    float rx = dx - *(const float*)((const char*)src + 0x28);  // src: GUESS (low)
+    float ry = outAngles[1] - *(const float*)((const char*)src + 0x2C);  // src: GUESS (low)
+    float rz = dz - *(const float*)((const char*)src + 0x30);  // src: GUESS (low)
+    outAngles[0] = rx;
+    outAngles[1] = ry;
+    outAngles[2] = rz;
+
+    // wrap each angle delta into [-pi, pi]
+    if (rx > 3.1415927f) {
+        outAngles[0] = fmodf(rx - -3.1415927f, 6.2831855f) - 3.1415927f;
+    } else if (rx < -3.1415927f) {
+        outAngles[0] = fmodf(rx - -3.1415927f, 6.2831855f) + 3.1415927f;
+    }
+
+    float ay = outAngles[1];  // src: GUESS (low)
+    if (ay > 3.1415927f) {
+        outAngles[1] = fmodf(ay - -3.1415927f, 6.2831855f) - 3.1415927f;
+    } else if (ay < -3.1415927f) {
+        outAngles[1] = fmodf(ay - -3.1415927f, 6.2831855f) + 3.1415927f;
+    }
+
+    float az = outAngles[2];  // src: GUESS (low)
+    if (az > 3.1415927f) {
+        outAngles[2] = fmodf(az - -3.1415927f, 6.2831855f) - 3.1415927f;
+    } else if (az < -3.1415927f) {
+        outAngles[2] = fmodf(az - -3.1415927f, 6.2831855f) + 3.1415927f;
+    }
+
+    *(Transform*)dst = hostTransform;
+
+    // first axis vector from src+0x1C..0x24
+    float v1y = src->unk20;  // src: GUESS (low)
+    float v1x = src->unk1C;  // src: GUESS (low)
+    float v1z = src->unk24;  // src: GUESS (low)
+    float len1 = FastSqrt((v1x * v1x) + (v1y * v1y) + (v1z * v1z));  // src: GUESS (low)
+    if (len1 > 5.0f) {
+        float inv1 = 1.0f / len1;  // src: GUESS (low)
+        Point3 dir1;  // src: GUESS (low)
+        dir1.x = inv1 * v1x;
+        dir1.z = inv1 * v1z;
+        dir1.y = inv1 * v1y;
+
+        // second axis vector from src+0x04..0x0C
+        float v2x = src->unk04;  // src: GUESS (low)
+        float v2z = src->unk0C;  // src: GUESS (low)
+        float v2y = src->unk08;  // src: GUESS (low)
+        float len2 = FastSqrt((v2x * v2x) + (v2y * v2y) + (v2z * v2z));  // src: GUESS (low)
+        if (len2 > 5.0f) {
+            float inv2 = 1.0f / len2;  // src: GUESS (low)
+            Point3 dir2;  // src: GUESS (low)
+            dir2.x = inv2 * v2x;
+            dir2.y = inv2 * v2y;
+            dir2.z = inv2 * v2z;
+
+            Matrix3 rotMat = *(const Matrix3*)NiMatrix3_IDENTITY;  // src: GUESS (low)
+            MovementUtils_ComputeRotationBetweenDirectionVectors(&dir1.x, &dir2.x, rotMat.m);
+
+            Matrix3 tmpMat;  // src: GUESS (low)
+            float* rotated = NiMatrix3_times(dst, tmpMat.m, rotMat.m);  // src: GUESS (low)
+            *(Matrix3*)dst = *(const Matrix3*)rotated;
+        }
+    }
+
+    CopyZeroPoint((float*)&dst->unk34);
+
+    dst->unk7C = src->unk7C;
+    dst->unk80 = src->unk80;
+    dst->unk84 = src->unk84;
+
+    CopyZeroPoint((float*)&dst->unk4C);
+    CopyZeroPoint((float*)&dst->unk58);
+    CopyZeroPoint((float*)&dst->unk64);
+    CopyZeroPoint((float*)&dst->unk70);
+
+    return 1;
+}

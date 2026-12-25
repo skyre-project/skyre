@@ -1,0 +1,132 @@
+// name: bnet::Messages::ListRequest::OnResponse  // src: GUESS (confidence: medium) (slot 3 of its vtable, the answer handler: keeps the answer, checks the status and reads the JSON or fails; class from error text of GetMultiMessageRequest)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_14137dbe0: processes GetMultiMessageRequest JSON response and populates result handle
+#include "types/Struct_14137dbe0.h"
+#include <stdint.h>
+#include <stddef.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_14137dbe0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_14137dbe0_p {
+    unsigned char _pad_0[0x90];
+    long long unk90;  // 90
+};
+static_assert(sizeof(Struct_14137dbe0_p) == 0x98, "Struct_14137dbe0_p layout");
+}
+
+namespace {
+// Struct_14137dbe0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14137dbe0_a1 {
+    unsigned char _pad_0[0x23028];
+    char* unk23028;  // 23028
+};
+static_assert(sizeof(Struct_14137dbe0_a1) == 0x23030, "Struct_14137dbe0_a1 layout");
+}
+
+extern "C" bool bnet_Logger_GoesToReport(int a, unsigned int b);  // 14128c1a0
+extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
+extern "C" bool bnet_Logger_IsMuted(unsigned int a, int b);  // 14128c360
+extern "C" bool bnet_Logger_IsStarted();  // 14128c380
+extern "C" void bnet_Log_BDK_Internal(void* a, const char* fmt, ...);  // 1412d7c70
+extern "C" void bnet_ReportLog_bdk_internal(void* a, const char* fmt, ...);  // 1412d7cb0
+extern "C" void* bnet_DeleteObject_09e30(void* p);  // 141309e30
+extern "C" long long bnet_ResultFromCoreError(int param_1, int param_2, unsigned long long param_3);  // 1413401a0
+extern "C" void bnet_Messages_DeleteMessageNode_7b9c0(void* p);  // 14137b9c0
+extern "C" void* bnet_Messages_NewListResponse();  // 14137bab0
+extern "C" void* bnet_Callback_SetAnswer_7bd10(char* a1, void** a2);  // 14137bd10
+extern "C" void bnet_Messages_ListRequest_StoreErrorMessage(void* a1, void* a2);  // 14137e3a0
+extern "C" char* bnet_HttpResponse_GetJson(char* self);  // 1413e05f0
+extern "C" unsigned char bnet_HttpResponse_HasError(char* a);  // 1413e0e90
+extern "C" void FindJsonMemberDefault(char* a, char* b, char* c);  // 1413e6bd0
+extern "C" char ConvertMultiMessage(const char* a1, char* a2, char* a3, const char* a4);  // 141411800
+
+extern "C" unsigned int DAT_1420d5040;
+
+namespace {
+
+struct ResponseGuard {
+    void* ptr;
+    void (*deleter)(void*);
+
+    __forceinline ResponseGuard(void* p, void (*d)(void*)) : ptr(p), deleter(d) {}
+    __forceinline ~ResponseGuard() {
+        if (deleter) {
+            deleter(ptr);
+        }
+    }
+};
+
+struct DirectGuard {
+    void* ptr;
+    __forceinline DirectGuard(void* p) : ptr(p) {}
+    __forceinline ~DirectGuard() {
+        bnet_Messages_DeleteMessageNode_7b9c0(ptr);
+    }
+};
+
+struct ErrorBuffer {
+    uint64_t unk0;
+    uint64_t unk8;
+    char msg[512];
+};
+
+}  // namespace
+
+extern "C" void** sub_14137dbe0(Struct_14137dbe0_a1* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, Struct_14137dbe0* object /* src: GUESS (low) */) {
+    bnet_Messages_ListRequest_StoreErrorMessage(self, object);
+    long long unk1E30 = bnet_ResultFromCoreError(object->unk0C, object->unk10, object->unk1E30);
+    if (object->unk0C == 0x194 && object->unk10 == 0x1389) {
+        ResponseGuard g(bnet_Messages_NewListResponse(), &bnet_Messages_DeleteMessageNode_7b9c0);
+        Struct_14137dbe0_p* p = (Struct_14137dbe0_p*)self->unk23028;
+        p->unk90 = 0;
+        bnet_Callback_SetAnswer_7bd10(self->unk23028, &g.ptr);
+        void* unk23028 = self->unk23028;
+        self->unk23028 = nullptr;
+        out[0] = unk23028;
+        out[1] = (void*)&bnet_DeleteObject_09e30;
+    } else if (bnet_HttpResponse_HasError((char*)object)) {
+        (*(void (**)(char*, void**, long long))(*(char**)self + 0x20))((char*)self, out, unk1E30);
+    } else {
+        void* listResponse = bnet_Messages_NewListResponse();
+        ResponseGuard g(listResponse, &bnet_Messages_DeleteMessageNode_7b9c0);
+        long long v14 = 0;
+        ErrorBuffer err;
+        err.unk8 = 0;
+        err.msg[0] = 0;
+        char* v15 = nullptr;
+        char* json = bnet_HttpResponse_GetJson((char*)object);
+        int res = ((int (*)(char*, const char*, char**))&FindJsonMemberDefault)(json, "platform.response", &v15);
+        if (res != 0) {
+            g.deleter = nullptr;
+            DirectGuard dg(listResponse);
+            (*(void (**)(char*, const char*))(*(char**)self + 0x30))((char*)self, "\"platform.response\" not found in Json");
+            if (!bnet_Logger_IsMuted(g_bnet_ResultFromCoreError_int, 1)) {
+                if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_ResultFromCoreError_int) <= 1) {
+                    bnet_Log_BDK_Internal((void*)1, "JSON response error in GetMultiMessageRequest: \"platform.response\" not found");
+                }
+                if (bnet_Logger_GoesToReport(1, g_bnet_ResultFromCoreError_int)) {
+                    bnet_ReportLog_bdk_internal((void*)1, "JSON response error in GetMultiMessageRequest: \"platform.response\" not found");
+                }
+            }
+            (*(void (**)(char*, void**, long long))(*(char**)self + 0x20))((char*)self, out, 0x1000000010001LL);
+        } else {
+            ConvertMultiMessage(v15, (char*)listResponse, (char*)&v14, (const char*)&err);
+            if (v14 != 0) {
+                g.deleter = nullptr;
+                DirectGuard dg(listResponse);
+                (*(void (**)(char*, char*))(*(char**)self + 0x30))((char*)self, err.msg);
+                (*(void (**)(char*, void**, long long))(*(char**)self + 0x20))((char*)self, out, v14);
+            } else {
+                Struct_14137dbe0_p* p = (Struct_14137dbe0_p*)self->unk23028;
+                p->unk90 = unk1E30;
+                bnet_Callback_SetAnswer_7bd10(self->unk23028, &g.ptr);
+                void* unk23028 = self->unk23028;
+                self->unk23028 = nullptr;
+                out[0] = unk23028;
+                out[1] = (void*)&bnet_DeleteObject_09e30;
+            }
+        }
+    }
+    return out;
+}

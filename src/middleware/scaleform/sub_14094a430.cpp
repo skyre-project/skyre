@@ -1,0 +1,192 @@
+// name: ItemCard_FormatEffectTag  // src: GUESS (confidence: medium) (writes the value of one tag (MAG, DUR, AREA, GLOBAL) as text)
+// sub_14094a430: formats magic effect description tag (MAG/DUR/AREA/GLOBAL) into BSString
+#include "types/MemoryManager.h"
+#include <stdint.h>
+#include <stddef.h>
+#include <string.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_14094a430_g_ActorValueList_ctor_pTable_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_14094a430_g_ActorValueList_ctor_pTable_h {
+    unsigned char _pad_0[0x8];
+    unsigned char unk08[0x8];  // 08
+};
+}
+
+namespace {
+// Struct_14094a430_av: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_14094a430_av {
+    unsigned char _pad_0[0x60];
+    unsigned int unk60;  // 60
+};
+}
+
+namespace {
+// Struct_14094a430_item: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_14094a430_item {
+    unsigned char _pad_0[0x10];
+    char* unk10;  // 10
+};
+static_assert(sizeof(Struct_14094a430_item) == 0x18, "Struct_14094a430_item layout");
+}
+
+namespace {
+// Struct_14094a430_mgef: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_14094a430_mgef {
+    unsigned char _pad_0[0x68];
+    unsigned int unk68;  // 68
+    unsigned char _pad_6C[0x58];
+    int unkC4;  // C4
+};
+static_assert(sizeof(Struct_14094a430_mgef) == 0xC8, "Struct_14094a430_mgef layout");
+}
+
+namespace {
+// Struct_14094a430_glob: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14094a430_glob {
+    unsigned char _pad_0[0x1A];
+    unsigned char unk1A;  // 1A
+    unsigned char _pad_1B[0x19];
+    float unk34;  // 34
+};
+static_assert(sizeof(Struct_14094a430_glob) == 0x38, "Struct_14094a430_glob layout");
+}
+
+namespace {
+// Struct_14094a430_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_14094a430_a1 {
+    void* unk00;                        // 00
+    unsigned short unk08;               // 08
+    unsigned short unk0A;               // 0A
+    unsigned char _pad_C[0x4];
+    void* unk10;                        // 10
+    void* unk18;                        // 18
+    void* unk20;                        // 20
+    void* unk28;                        // 28
+};
+static_assert(sizeof(Struct_14094a430_a1) == 0x30, "Struct_14094a430_a1 layout");
+}
+
+namespace {
+struct Obj;
+struct EHGuard {
+    ~EHGuard() {}
+};
+}
+
+extern "C" int crt_memmove_s_0c1d0(void* dest, size_t destSize, const void* src, size_t count);  // 14010c1d0
+extern "C" void crt_memcpy_s_0c240(void* dst, size_t dstSize, const void* src, size_t count);  // 14010c240
+extern "C" int FormatString_27190(void* a, const char* fmt, ...);  // 140127190
+extern "C" float EffectItem_GetMagnitude(void* item);  // 1401488a0
+extern "C" unsigned int EffectItem_GetArea(void* item);  // 140148900
+extern "C" int EffectItem_GetDuration(void* item);  // 140148960
+extern "C" void* TESForm_GetFormByEditorID(const char* name);  // 1401e5a30
+extern "C" void BGSEntryPoint_HandleEntryPoint(int id_, Obj* obj, ...);  // 14038cff0
+extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
+
+extern "C" char DAT_141b58020[];
+extern "C" float DAT_141b5bf14;
+extern "C" char* DAT_14219dec8;
+extern "C" Obj* DAT_143230778;
+extern "C" char DAT_14369a810[];
+extern "C" volatile int DAT_14369ac98;
+
+extern "C" const char* sub_14094a430(Struct_14094a430_a1* object /* src: GUESS (low) */, const char* a2, void* unusedArg /* src: GUESS (low) */, const char* a4) {
+    (void)unusedArg;
+    EHGuard eh;
+
+    unsigned int v7 = 0;
+    char* unk00 = (char*)object->unk00;
+    unsigned short unk0A = object->unk0A;
+    char* v10 = unk00;
+    char* v11 = unk00;
+    unsigned int v12 = 1;
+
+    if (1 > unk0A) {
+        if (MemoryManager_Instance_uiinitFence != 2)
+            ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
+        v11 = (char*)MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, v12, 0, false);
+        object->unk00 = v11;
+        unk0A = (v11 != nullptr) ? 1 : 0;
+        object->unk0A = unk0A;
+        if (unk0A < v12)
+            v12 = unk0A;
+        v10 = v11;
+        if (!v12)
+            v7 = v12 - 1;
+    }
+
+    const char* v13 = str_Empty_19;
+    if (v10) {
+        if (unk0A < 1) {
+            object->unk08 = 0;
+        } else {
+            if (v10 > v13) {
+                if (v10 <= v13 + v7) {
+                    crt_memmove_s_0c1d0(v10, unk0A, v13, v7);
+                    goto copy_done;
+                }
+            }
+            if (v10 != v13)
+                crt_memcpy_s_0c240(v10, unk0A, v13, v7);
+        copy_done:
+            ((char*)object->unk00)[v7] = 0;
+            unsigned short len = 0xFFFF;
+            if (v7 <= 0xFFFF)
+                len = v7;
+            object->unk08 = len;
+            v11 = (char*)object->unk00;
+        }
+        if (unk00 != v11 && unk00) {
+            if (MemoryManager_Instance_uiinitFence != 2)
+                ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
+            ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(unk00, false);
+        }
+    }
+
+    if (object->unk10) {
+        if (!_stricmp(a2, "MAG")) {
+            Struct_14094a430_item* item = (Struct_14094a430_item*)object->unk10;
+            Struct_14094a430_mgef* mgef = (Struct_14094a430_mgef*)item->unk10;
+            float val = EffectItem_GetMagnitude(item);
+            BGSEntryPoint_HandleEntryPoint(0x1D, g_pPlayer, object->unk28, (void*)0, &val);
+            intptr_t av = mgef->unkC4;
+            if (((mgef->unk68 >> 10) & 1) == 0) {
+                float v19;
+                if ((int)av != -1 && ((((Struct_14094a430_av*)(((char**)((Struct_14094a430_g_ActorValueList_ctor_pTable_h*)g_ActorValueList_ctor_pTable)->unk08)[av]))->unk60 >> 21) & 1) != 0) {
+                    val = val * kFloat_100;
+                    v19 = val;
+                } else {
+                    v19 = val;
+                }
+                FormatString_27190(object, "%s%d%s", (const char*)object->unk18, (intptr_t)v19, (const char*)object->unk20);
+            }
+        } else if (!_stricmp(a2, "DUR")) {
+            float val = EffectItem_GetDuration(object->unk10);
+            BGSEntryPoint_HandleEntryPoint(0x1E, g_pPlayer, object->unk28, (void*)0, &val);
+            Struct_14094a430_item* item = (Struct_14094a430_item*)object->unk10;
+            Struct_14094a430_mgef* mgef = (Struct_14094a430_mgef*)item->unk10;
+            if (((mgef->unk68 >> 9) & 1) == 0) {
+                FormatString_27190(object, "%s%d%s", (const char*)object->unk18, (intptr_t)val, (const char*)object->unk20);
+            }
+        } else if (!_stricmp(a2, "AREA")) {
+            Struct_14094a430_item* item = (Struct_14094a430_item*)object->unk10;
+            Struct_14094a430_mgef* mgef = (Struct_14094a430_mgef*)item->unk10;
+            if (((mgef->unk68 >> 11) & 1) == 0) {
+                unsigned int area = EffectItem_GetArea(item);
+                FormatString_27190(object, "%s%d%s", (const char*)object->unk18, area, (const char*)object->unk20);
+            }
+        } else if (!_stricmp(a2, "GLOBAL")) {
+            Struct_14094a430_glob* glob = (Struct_14094a430_glob*)TESForm_GetFormByEditorID(a4);
+            if (glob && glob->unk1A == 9) {
+                FormatString_27190(object, "%s%d%s", (const char*)object->unk18, (intptr_t)glob->unk34, (const char*)object->unk20);
+            }
+        } else {
+            FormatString_27190(object, "%s%s%s", (const char*)object->unk18, a2, (const char*)object->unk20);
+        }
+    }
+
+    const char* res = (const char*)object->unk00;
+    return res ? res : v13;
+}

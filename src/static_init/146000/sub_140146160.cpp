@@ -1,0 +1,80 @@
+// name: ReadEndianAwareFieldBlock  // src: GUESS (confidence: low) (reads u32,u32,u64,u32,u64 from a bounded cursor, byteswaps when flag at +0x19 set, no class clues)
+// Reads six big/little-endian-aware fields (u32,u32,u64,u32,u64) from a cursor reader into a1; calls sub_1401ceac0 to init, sub_1401cec10 to finish.
+#include "types/TESFile.h"
+#include <intrin.h>
+
+namespace {
+// Struct_140146160_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140146160_a1 {
+    unsigned int unk00;                 // 00
+    unsigned int unk04;                 // 04
+    unsigned long long unk08;           // 08
+    unsigned int unk10;                 // 10
+    unsigned char _pad_14[0x4];
+    unsigned long long unk18;           // 18
+};
+static_assert(sizeof(Struct_140146160_a1) == 0x20, "Struct_140146160_a1 layout");
+}
+
+namespace {
+// Struct_140146160_hp: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140146160_hp {
+    unsigned char _pad_0[0x8];
+    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned long long unk10;           // 10
+};
+static_assert(sizeof(Struct_140146160_hp) == 0x18, "Struct_140146160_hp layout");
+}
+
+struct Holder { char d[0x1A]; };
+
+extern "C" Holder* TESFileChunkBuffer_ctor(Holder* self, TESFile* rec);  // 1401ceac0
+extern "C" void TESFileChunkBuffer_dtor(void** p) noexcept;  // 1401cec10
+
+extern "C" void sub_140146160(Struct_140146160_a1* a1, TESFile* a2) {
+    Holder h;
+    TESFileChunkBuffer_ctor(&h, a2);
+    Struct_140146160_hp* hp = (Struct_140146160_hp*)&h;
+    unsigned int** pc = (unsigned int**)&hp->unk08;
+    unsigned long long end = *(unsigned long long*)hp + hp->unk10;
+    unsigned int v1, v2;
+    unsigned int* rd = *pc;
+    if ((unsigned long long)(rd + 1) <= end) {
+        v1 = *rd;
+        if (((char*)hp)[0x19])
+            v1 = _byteswap_ulong(v1);
+        rd = ++*pc;
+    }
+    if ((unsigned long long)(rd + 1) <= end) {
+        v2 = *rd;
+        if (((char*)hp)[0x19])
+            v2 = _byteswap_ulong(v2);
+        ++rd;
+        *pc = rd;
+    }
+    a1->unk00 = v1;
+    a1->unk04 = v2;
+    if ((unsigned long long)(rd + 1) <= end) {
+        unsigned int t = *rd;
+        if (((char*)hp)[0x19])
+            t = _byteswap_ulong(*rd);
+        ++rd;
+        a1->unk08 = t;
+        *pc = rd;
+    }
+    if ((unsigned long long)(rd + 1) <= end) {
+        a1->unk10 = *rd;
+        if (((char*)hp)[0x19])
+            a1->unk10 = _byteswap_ulong(a1->unk10);
+        ++rd;
+        *pc = rd;
+    }
+    if ((unsigned long long)(rd + 1) <= end) {
+        unsigned int t = *rd;
+        if (((char*)hp)[0x19])
+            t = _byteswap_ulong(t);
+        a1->unk18 = t;
+        *pc = rd + 1;
+    }
+    TESFileChunkBuffer_dtor((void**)&h);
+}

@@ -1,0 +1,55 @@
+// name: bnet::Mods::ConvertContent  // src: GUESS (confidence: high) (ConvertContent staged conversion (cover/screenshots/videos/download/release_notes), early-out on error)
+// sub_1413fe850: ConvertContent staged conversion (cover/screenshots/videos/download/release_notes), early-out on error.
+
+namespace {
+// Struct_1413fe850_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1413fe850_a2 {
+    unsigned char _pad_0[0x5750];
+    unsigned char unk5750[0x5A8];       // 5750  src: SHAPE (embedded object: address only)
+    unsigned char unk5CF8[0x4400];      // 5CF8  src: SHAPE (embedded object: address only)
+    unsigned char unkA0F8[0x920];       // A0F8  src: SHAPE (embedded object: address only)
+    unsigned char unkAA18[0x120];       // AA18  src: SHAPE (embedded object: address only)
+    unsigned char unkAB38[0x8];         // AB38  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1413fe850_a2) == 0xAB40, "Struct_1413fe850_a2 layout");
+}
+extern "C" long long bnet_Mods_ConvertContentBase(char*, char*, char*, char*);  // 1413fe9a0
+extern "C" void FindJsonMemberDefault(char* a, char* b, char* c);  // 1413e6bd0
+extern "C" long long bnet_Mods_ConvertMediaItem(void* a, char* b, char* c, char* d);  // 141400a60
+extern "C" long long bnet_Json_ReadArray_e8e70(void* v, char* name, void* cb, char* p, bool f1, bool f2);  // 1413e8e70
+extern "C" long long bnet_Json_ReadArray_e9160(void* v, char* name, void* cb, char* p, bool f1, bool f2);  // 1413e9160
+extern "C" long long bnet_Json_ReadArray_eb5c0(void* v, char* name, void* cb, char* p, bool f1, bool f2);  // 1413eb5c0
+extern "C" long long ConvertReleaseNotesPerHardware(char* name, char* a1, char* p, char* a3, char* a4);  // 1414013a0
+extern "C" char ConvertVideoLinkItem(unsigned long long a1, unsigned long long* a2, unsigned long long* a3, unsigned long long a4);  // 141401fe0
+extern "C" long long ConvertContentDownloadInfo(const char* a1, void* a2, const char* a3, const char* a4);  // 1413ff370
+
+extern "C" long long sub_1413fe850(char* object /* src: GUESS (low) */, Struct_1413fe850_a2* a2, char* a3, char* a4) {
+    long long result;
+    const char* v9[5];
+    long long v10;
+    v9[1] = object;
+    v9[2] = a3;
+    v9[0] = "ConvertContent";
+    v9[3] = a4;
+    *(long long*)a3 = 0;
+    result = bnet_Mods_ConvertContentBase(object, (char*)a2, a3, a4);
+    if (*(long long*)a3 == 0) {
+        unsigned e = ((unsigned (*)(char*, char*, char*))FindJsonMemberDefault)(object, "cover_image", (char*)&v10);
+        result = e;
+        if (e == 0) {
+            result = bnet_Mods_ConvertMediaItem((void*)v10, (char*)&a2->unk5750, a3, a4);
+        }
+        if (*(long long*)a3 == 0) {
+            result = bnet_Json_ReadArray_e8e70(v9, "screenshot_images", (void*)bnet_Mods_ConvertMediaItem, (char*)&a2->unk5CF8, true, true);
+            if (*(long long*)a3 == 0) {
+                result = bnet_Json_ReadArray_e9160(v9, "videos", (void*)ConvertVideoLinkItem, (char*)&a2->unkA0F8, true, true);
+                if (*(long long*)a3 == 0) {
+                    result = bnet_Json_ReadArray_eb5c0(v9, "download", (void*)ConvertContentDownloadInfo, (char*)&a2->unkAB38, true, false);
+                    if (*(long long*)a3 == 0)
+                        return ConvertReleaseNotesPerHardware("release_notes", object, (char*)&a2->unkAA18, a3, a4);
+                }
+            }
+        }
+    }
+    return result;
+}

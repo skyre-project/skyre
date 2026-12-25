@@ -1,0 +1,40 @@
+// name: scePad_SendCloseReport  // src: GUESS (confidence: low) (sends the closing report to one connected device)
+// sub_140ea4730: if (p && p->kind == 1) sub_140ea6580(p->id, record{0x30005,0,0,0}, 0x20)
+
+namespace {
+// Struct_140ea4730_v3: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140ea4730_v3 {
+    unsigned char _pad_0[0x2];
+    unsigned char unk02[0x6];  // 02  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140ea4730_v3) == 0x8, "Struct_140ea4730_v3 layout");
+}
+
+namespace {
+// Struct_140ea4730_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140ea4730_a1 {
+    unsigned char unk00;  // 00
+    unsigned char _pad_1[0x7];
+    unsigned int unk08;  // 08
+    unsigned char _pad_C[0x4];
+};
+static_assert(sizeof(Struct_140ea4730_a1) == 0x10, "Struct_140ea4730_a1 layout");
+}
+extern "C" void scePad_WriteOutputReport(unsigned int id, void* rec, int size);  // 140ea6580
+extern "C" void crt_security_check_cookie(unsigned long long cookie);  // 1415a89e0
+
+extern "C" void sub_140ea4730(Struct_140ea4730_a1* controller /* src: GUESS (medium) */) {
+    if (controller) {
+        if (controller->unk00 == 1) {
+            unsigned int unk08 = controller->unk08;
+            unsigned long long v3[4];
+            v3[0] = 0;
+            v3[1] = 0;
+            v3[2] = 0;
+            v3[3] = 0;
+            *(unsigned char*)&v3[0] = 5;
+            *((unsigned char*)((Struct_140ea4730_v3*)v3)->unk02) = 3;
+            scePad_WriteOutputReport(unk08, v3, 0x20);
+        }
+    }
+}

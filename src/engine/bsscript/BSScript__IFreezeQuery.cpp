@@ -1,0 +1,15 @@
+// BSScript__IFreezeQuery: the methods of the class, one per function of the original (docs/code-layout.md).
+// Layout: types/BSScript__IFreezeQuery.h
+#include "types/BSScript__IFreezeQuery.h"
+extern "C" void BSScript_IFreezeQuery_dtor(void* a /* src: GUESS (low) */);  // 141496db0
+extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
+
+// sub_1409f0800  name: BSScript::IFreezeQuery::`scalar deleting destructor'  // src: LE_MAP (??_GIFreezeQuery@BSScript@@UAEPAXI@Z, matched by vtable slot 0x0 of BSScript::IFreezeQuery)
+// sub_1409f0800: call sub_141496db0(a1); if (a2 & 1) call sub_1415a743c(a1, 8); return a1.
+BSScript__IFreezeQuery* BSScript__IFreezeQuery::Destruct_1409f0800(char flags /* src: GUESS (low) */) {
+    SKD_FN(1409f0800);
+    BSScript_IFreezeQuery_dtor(this);  // src: GUESS (low)
+    if ((flags & 1) != 0)
+        operator_delete_sized(this, 8);
+    return this;  // src: GUESS (low)
+}

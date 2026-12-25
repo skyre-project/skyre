@@ -1,0 +1,27 @@
+// name: BSTArray::~BSTArray_141050c20  // src: GUESS (confidence: high) (frees the storage through BSTArrayHeapAllocator::Deallocate and sets the size to 0)
+// Conditionally release holder at +0 and zero +0x10, then call the two helpers.
+
+namespace {
+// Struct_141050c20_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141050c20_a1 {
+    unsigned char _pad_0[0x10];
+    int unk10;  // 10
+};
+static_assert(sizeof(Struct_141050c20_a1) == 0x14, "Struct_141050c20_a1 layout");
+}
+extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
+extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
+extern "C" void BSTArrayHeapAllocator_dtor();  // 140ce0f30
+
+extern "C" void sub_141050c20(Struct_141050c20_a1* a1) {
+    try {
+        if (*(void**)a1) {
+            BSTArrayHeapAllocator_Deallocate((void**)a1);
+            a1->unk10 = 0;
+        }
+        ((void (*)(void*))BSTArrayBase_dtor_e0ca0)(&a1->unk10);
+        ((void (*)(void*))BSTArrayHeapAllocator_dtor)(a1);
+    } catch (...) {
+        throw;
+    }
+}

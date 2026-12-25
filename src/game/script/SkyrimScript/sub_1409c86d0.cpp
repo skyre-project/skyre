@@ -1,0 +1,84 @@
+// name: WriteRecordU32  // src: GUESS (confidence: low) (writes a 32-bit field from rec+0x18 to a stream, optionally byte-swapped; caller and name unclear)
+// sub_1409c86d0: cloned from sub_1409c92e0 (same instruction shape; address references re-pointed by shapeclone.py)
+#include <intrin.h>
+
+namespace {
+// Struct_1409c86d0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1409c86d0_unk00 {
+    unsigned char _pad_0[0x28];
+    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1409c86d0_unk00) == 0x30, "Struct_1409c86d0_unk00 layout");
+}
+
+namespace {
+// Struct_1409c86d0_rec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1409c86d0_rec {
+    unsigned char _pad_0[0x8];
+    unsigned char unk08[0x10];          // 08  src: SHAPE (embedded object: address only)
+    unsigned int unk18;                 // 18
+};
+static_assert(sizeof(Struct_1409c86d0_rec) == 0x1C, "Struct_1409c86d0_rec layout");
+}
+
+namespace {
+// Struct_1409c86d0_buf: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1409c86d0_buf {
+    unsigned char _pad_0[0x10];
+    void* unk10;  // 10
+};
+static_assert(sizeof(Struct_1409c86d0_buf) == 0x18, "Struct_1409c86d0_buf layout");
+}
+
+namespace {
+// Struct_1409c86d0_stream: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1409c86d0_stream {
+    Struct_1409c86d0_unk00* unk00;  // 00
+    unsigned char _pad_8[0x4];
+    char unk0C;  // 0C
+    unsigned char _pad_D[0x3];
+    Struct_1409c86d0_buf* unk10;        // 10
+    char unk18;                         // 18
+    unsigned char _pad_19[0x7];
+};
+static_assert(sizeof(Struct_1409c86d0_stream) == 0x20, "Struct_1409c86d0_stream layout");
+}
+// Writes a 32-bit value (byte-swapped if flagged) to a stream; on success calls sub_1409c94f0 with a true flag.
+struct Stream;
+extern "C" int BSStorage_PrepareStreamBuffer(void* s, unsigned long long n);  // 1402fec00
+extern "C" unsigned char sub_1409c94f0(void* p, void* flag);
+
+extern "C" unsigned char sub_1409c86d0(Struct_1409c86d0_rec* rec /* src: GUESS (low) */, Struct_1409c86d0_stream* stream /* src: GUESS (medium) */) {
+    unsigned int value /* src: GUESS (medium) */ = rec->unk18;
+    if (stream->unk0C != 0)
+        value = _byteswap_ulong(value);
+    int status /* src: GUESS (medium) */;
+    bool ok /* src: GUESS (medium) */;
+    if (stream->unk18 && stream->unk10) {
+        status = BSStorage_PrepareStreamBuffer(stream, 4);
+        ok = status == 0;
+        if (status)
+            goto done;
+        Struct_1409c86d0_buf* buf /* src: GUESS (medium) */ = stream->unk10;
+        *(unsigned int*)buf->unk10 = value;
+        *(unsigned long long*)&buf->unk10 += 4;
+    } else {
+        status = (*(int (**)(void*, unsigned int, unsigned int*))(stream->unk00)->unk28)(stream, 4, &value);
+    }
+    ok = status == 0;
+done:
+    if (status)
+        return ok;
+    // splitlocal_fix: retail stack record rsp+0x20..0x30 {v8 +0x0, v9 +0x8} as ONE object (were separate locals)
+    alignas(16) unsigned char slf_v8[0x0 + 0x10];
+    using slf_v8_t0 = unsigned char[8];
+    slf_v8_t0& flag /* src: GUESS (medium) */ = *reinterpret_cast<slf_v8_t0*>(slf_v8 + 0x0 + 0x0);
+    static_assert(sizeof(slf_v8_t0) <= 0x8, "splitlocal_fix: v8 overruns its retail slot");
+    using slf_v8_t1 = void*;
+    slf_v8_t1& owner /* src: GUESS (low) */ = *reinterpret_cast<slf_v8_t1*>(slf_v8 + 0x0 + 0x8);
+    static_assert(sizeof(slf_v8_t1) <= 0x8, "splitlocal_fix: v9 overruns its retail slot");
+    flag[0] = 1;
+    owner = stream;
+    sub_1409c94f0(&rec->unk08, flag);
+    return flag[0];
+}

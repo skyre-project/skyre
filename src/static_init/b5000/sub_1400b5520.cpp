@@ -1,0 +1,13 @@
+// name: FixedString_WaitWorlds_Init  // src: EXE (constructs the BSFixedString at 143255f28 from "WaitWorlds")
+// sub_1400b5520 -- static-initializer thunk (init helper(obj, desc), then atexit(dtor)). Template family e16b; body identical,
+// only the global / descriptor / dtor addresses differ (see tricks.md).
+#include <stdlib.h>
+
+extern "C" void BSFixedString_ctor_b0f90(void* obj, const void* desc);  // 140eb0f90
+extern "C" void dtor_1417a5430(void);
+extern "C" char DAT_143255f28[];
+
+extern "C" void sub_1400b5520(void) {
+  BSFixedString_ctor_b0f90(DAT_143255f28, "WaitWorlds");
+  atexit((void(*)(void))dtor_1417a5430);
+}

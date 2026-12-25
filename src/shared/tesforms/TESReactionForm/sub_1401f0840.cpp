@@ -1,0 +1,50 @@
+// name: TESReactionForm::ClearChildNodes  // src: GUESS (confidence: medium) (recursively frees a linked list at self+8, zeroes head, called from the destructor)
+// Recursively clears a node's child list at +8, freeing each node (size 16) and zeroing the head at +0.
+#include <windows.h>
+
+namespace {
+struct Struct_1401f0840_child;
+}
+
+namespace {
+// Struct_1401f0840_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1401f0840_child {
+    void* unk00;                        // 00
+    Struct_1401f0840_child* unk08;      // 08
+};
+static_assert(sizeof(Struct_1401f0840_child) == 0x10, "Struct_1401f0840_child layout");
+}
+
+namespace {
+// Struct_1401f0840_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1401f0840_self {
+    void* unk00;                        // 00
+    void* unk08;                        // 08
+};
+static_assert(sizeof(Struct_1401f0840_self) == 0x10, "Struct_1401f0840_self layout");
+}
+
+extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
+extern "C" void sub_1401f0840(Struct_1401f0840_child* node /* src: GUESS (medium) */);
+
+extern "C" void sub_1401f0840(Struct_1401f0840_child* node /* src: GUESS (medium) */) {
+    Struct_1401f0840_self* self = (Struct_1401f0840_self*)node;  // src: GUESS (medium)
+    Struct_1401f0840_child* child = (Struct_1401f0840_child*)self->unk08;  // src: GUESS (medium)
+    if (child) {
+        do {
+            Struct_1401f0840_child* nextChild = child->unk08;  // src: GUESS (medium)
+            child->unk08 = 0;
+            Struct_1401f0840_child* head = (Struct_1401f0840_child*)self->unk08;  // src: GUESS (medium)
+            if (head) {
+                sub_1401f0840(head);
+                // Frees the detached node; size 16 passed to the deallocator.
+                operator_delete_sized(head, 0x10);
+            }
+            self->unk08 = nextChild;
+            child = nextChild;
+        } while (child);
+        self->unk00 = 0;
+    } else {
+        self->unk00 = 0;
+    }
+}

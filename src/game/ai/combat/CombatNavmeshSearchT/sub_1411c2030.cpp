@@ -1,0 +1,341 @@
+// name: CombatNavmeshSearchT::RaycastAcrossNavmeshes  // src: GUESS (confidence: medium) (walks triangles and edges between meshes via portals, appends meshes to path cache, returns reached-)
+// sub_1411c2030: navmesh triangle/portal raycast traversal
+#include "types/BSNavmesh.h"
+#include "ref_release.h"
+#include "types/_A0x279bb6b4__CheckNavmeshPathFilter.h"
+#include "types/_nested.h"
+#include <intrin.h>
+#include <stdint.h>
+
+namespace {
+// Struct_1411c2030_tris_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_1411c2030_tris_h {
+    unsigned char _pad_0[0x6];
+    unsigned char unk06[0x8];  // 06
+};
+}
+
+namespace {
+// Struct_1411c2030_unk28_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
+struct Struct_1411c2030_unk28_el {
+    unsigned char unk00[0x10];  // 00
+};
+}
+
+namespace {
+// Struct_BSNavmesh_triangles_data_el_2: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_BSNavmesh_triangles_data_el_2 {
+    unsigned char _pad_0[0xC];
+    int unk0C;  // 0C
+};
+}
+
+namespace {
+// Struct_1411c2030_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_1411c2030_p {
+    unsigned char _pad_0[0x8];
+    unsigned char unk08[0x8];  // 08
+};
+}
+
+namespace {
+// Struct_1411c2030_mesh: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1411c2030_mesh {
+    unsigned char _pad_0[0x10];
+    void* unk10;  // 10
+    unsigned char _pad_18[0x10];
+    long long unk28;  // 28
+};
+static_assert(sizeof(Struct_1411c2030_mesh) == 0x30, "Struct_1411c2030_mesh layout");
+}
+
+namespace {
+struct Struct_1411c2030_arr;
+}
+namespace {
+// Struct_1411c2030_filterRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1411c2030_filterRef {
+    Struct_1411c2030_arr* unk00;  // 00
+};
+static_assert(sizeof(Struct_1411c2030_filterRef) == 0x8, "Struct_1411c2030_filterRef layout");
+}
+
+namespace {
+// Struct_1411c2030_pathEnds: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1411c2030_pathEnds {
+    void* unk00;                        // 00
+    void* unk08;                        // 08
+};
+static_assert(sizeof(Struct_1411c2030_pathEnds) == 0x10, "Struct_1411c2030_pathEnds layout");
+}
+
+namespace {
+// Struct_1411c2030_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1411c2030_arr {
+    unsigned char _pad_0[0x8];
+    long long unk08;                    // 08
+    unsigned int unk10;                 // 10
+    unsigned char _pad_14[0x4];
+    unsigned int unk18;  // 18
+    unsigned char _pad_1C[0x4];
+};
+static_assert(sizeof(Struct_1411c2030_arr) == 0x20, "Struct_1411c2030_arr layout");
+}
+
+extern "C" char vtbl_1417e1408[];
+extern "C" char vtbl_1417efb40[];
+
+namespace {
+
+struct V3_1411df7f0 {
+    float x;
+    float y;
+    float z;
+};
+
+struct IAllocatorFunctor {
+    void* vtbl;
+    void* alloc;
+    __forceinline IAllocatorFunctor(void* a) : vtbl(vtbl_1417efb40), alloc(a) {}
+    __forceinline ~IAllocatorFunctor() { vtbl = vtbl_1417e1408; }
+};
+
+struct NavPos {
+    long long mesh;
+    unsigned short tri;
+    unsigned short pad0A;
+    unsigned int pad0C;
+    unsigned int edge;
+    unsigned int pad14;
+    V3_1411df7f0 pt;
+    unsigned int pad24;
+};
+
+struct RefPtr {
+    long long p;
+    __forceinline RefPtr() : p(0) {}
+    __forceinline ~RefPtr() {
+        long long c = p;
+        if (c) {
+            refs::Release((refs::CountedObject*)c);
+        }
+    }
+};
+
+}  // namespace
+
+extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
+extern "C" bool BSNavmesh_GetEdgeVertices_df7f0(char* self, unsigned short tri, unsigned c, V3_1411df7f0* out1, V3_1411df7f0* out2);
+extern "C" bool BSNavmesh_GetMatchingEdge_dfcf0(char* a1, unsigned short a2, unsigned a3, long long* a4, unsigned short* a5, unsigned* a6);  // 1411dfcf0
+extern "C" long long BSNavmesh_ComputeTriangleZForLocation(long long p1, unsigned short p2, float* p3, float* p4);  // 1411e3a50
+extern "C" int CombatNavmeshSearchT_TestTriangleEdgeCrossing(long long param_1, unsigned short param_2, int param_3, void* param_4, void* param_5, void* param_6, char* param_7, char* param_8);  // 1411e52c0
+extern "C" void BSNavmeshMath_LineSegmentToLine2DIntersection_fb290(V3_1411df7f0* p1, V3_1411df7f0* p2, V3_1411df7f0* p3, V3_1411df7f0* p4, float* p5);  // 1411fb290
+
+extern "C" bool sub_1411c2030(Struct_1411c2030_pathEnds* pathEnds /* src: GUESS (medium) */, Struct_1411c2030_filterRef* pathCache /* src: GUESS (medium) */, Struct_1411c2030_filterRef* filterRef /* src: GUESS (medium) */, NavPos* outPos /* src: GUESS (high) */) {
+    NavPos* start = (NavPos*)pathEnds->unk00;
+    long long mesh0 = start->mesh;
+    bool res = mesh0 != 0;
+    if (!mesh0)
+        return res;
+
+    V3_1411df7f0 curPt = start->pt;
+    V3_1411df7f0* endIn = (V3_1411df7f0*)pathEnds->unk08;
+    V3_1411df7f0 endPt = *endIn;
+
+    NavPos curPos;
+    curPos.mesh = mesh0;
+    curPos.tri = start->tri;
+    unsigned int edge = start->edge;
+    curPos.edge = edge;
+    curPos.pt = start->pt;
+
+    unsigned int iter = 0;
+    char retryFlag;
+    char nudgeEndFlag;
+
+    while (true) {
+        nudgeEndFlag = 0;
+        retryFlag = 0;
+        edge = CombatNavmeshSearchT_TestTriangleEdgeCrossing(
+            curPos.mesh, curPos.tri, edge,
+            &curPt, &endPt, &curPos.pt, &retryFlag, &nudgeEndFlag);
+        curPos.edge = edge;
+
+        if (retryFlag) {
+            unsigned short* triPtr = (unsigned short*)&((Struct_1411c2030_unk28_el*)(((Struct_1411c2030_mesh*)curPos.mesh)->unk28))[curPos.tri];
+            float* verts = (float*)((Struct_1411c2030_mesh*)curPos.mesh)->unk10;
+            long long i0 = 3LL * triPtr[0];
+            long long i1 = 3LL * triPtr[1];
+            long long i2 = 3LL * triPtr[2];
+            float dz = (((verts[i1 + 2] + verts[i0 + 2]) + verts[i2 + 2]) * 0.33333299f - curPt.z) * 0.0099999998f;
+            float dy = (((verts[i1 + 1] + verts[i0 + 1]) + verts[i2 + 1]) * 0.33333299f - curPt.y) * 0.0099999998f;
+            float dx = (((verts[i0] + verts[i1]) + verts[i2]) * 0.33333299f - curPt.x) * 0.0099999998f;
+            curPt.x = curPt.x + dx;
+            curPt.y = curPt.y + dy;
+            curPt.z = curPt.z + dz;
+            edge = CombatNavmeshSearchT_TestTriangleEdgeCrossing(
+                curPos.mesh, curPos.tri, edge,
+                &curPt, &endPt, &curPos.pt, &retryFlag, &nudgeEndFlag);
+            curPos.edge = edge;
+        }
+
+        if (edge == 0xFFFFFFFF)
+            goto check_continue;
+
+        res = ++iter < 1000;
+        if (iter >= 1000)
+            goto check_continue;
+
+        int* portalInfo = nullptr;
+        if (edge <= 2) {
+            long long tris = (long long)((BSNavmesh*)curPos.mesh)->triangles.data;
+            int flags = ((Struct_BSNavmesh_triangles_data_el_2*)tris)[curPos.tri].unk0C;
+            if (_bittest((const long*)&flags, edge)) {
+                unsigned int idx = ((unsigned short*)((Struct_1411c2030_tris_h*)tris)->unk06)[((int)edge + 8LL * curPos.tri)];
+                if (idx < ((BSNavmesh*)curPos.mesh)->extraEdgeInfo.size) {
+                    portalInfo = (int*)&((clib::BSNavmeshEdgeExtraInfo*)(((BSNavmesh*)curPos.mesh)->extraEdgeInfo.data))[(unsigned short)idx];
+                }
+            }
+        }
+
+        NavPos nextPos;
+        bool stepOk;
+        {
+            RefPtr nextMesh;
+            unsigned short nextTri = 0xFFFF;
+            unsigned int nextEdge = 0xFFFFFFFF;
+            stepOk = BSNavmesh_GetMatchingEdge_dfcf0((char*)curPos.mesh, curPos.tri, edge, &nextMesh.p, &nextTri, &nextEdge);
+            if (stepOk) {
+                // append next mesh to the path cache unless it is already the last entry
+                Struct_1411c2030_arr* arr = pathCache->unk00;
+                unsigned int sz = arr->unk18;
+                if (!sz || ((long long*)arr->unk08)[(sz - 1)] != nextMesh.p) {
+                    unsigned int idx;
+                    {
+                        IAllocatorFunctor func(((char*)arr));
+                        idx = BSTArrayBase_AddUninitialized(&arr->unk18, &func, arr->unk10, 8u);
+                    }
+                    if (idx != 0xFFFFFFFF) {
+                        ((long long*)arr->unk08)[idx] = nextMesh.p;
+                        if (nextMesh.p) {
+                            _InterlockedIncrement((volatile long*)&((Struct_1411c2030_p*)nextMesh.p)->unk08[0]);
+                        }
+                    }
+                }
+                nextPos.mesh = nextMesh.p;
+                nextPos.tri = nextTri;
+                nextPos.edge = nextEdge;
+            }
+        }
+
+        if (!stepOk) {
+            res = false;
+            edge = curPos.edge;
+            break;
+        }
+
+        if (filterRef->unk00) {
+            _A0x279bb6b4__CheckNavmeshPathFilter* filter = (_A0x279bb6b4__CheckNavmeshPathFilter*)filterRef->unk00;  // src: GUESS (confidence: medium) (read off the code: filter -> _A0x279bb6b4__CheckNavmeshPathFilter)
+            if (!filter->CanCrossEdge(&curPos, &nextPos)) {
+                res = false;
+                edge = curPos.edge;
+                break;
+            }
+        }
+
+        if (portalInfo && *portalInfo == 1) {
+            res = false;
+            edge = curPos.edge;
+            break;
+        }
+
+        res = true;
+        if (portalInfo) {
+            V3_1411df7f0 p1 = {0.0f, 0.0f, 0.0f};
+            V3_1411df7f0 p2 = {0.0f, 0.0f, 0.0f};
+            res = BSNavmesh_GetEdgeVertices_df7f0((char*)nextPos.mesh, nextPos.tri, nextPos.edge, &p1, &p2);
+            if (!res) {
+                edge = curPos.edge;
+                break;
+            }
+            float t = 0.5f;
+            BSNavmeshMath_LineSegmentToLine2DIntersection_fb290(&p1, &p2, &curPt, &endPt, &t);
+            float tc = t;
+            if (tc > 1.0f) {
+                tc = 1.0f;
+                t = tc;
+            } else if (tc < 0.0f) {
+                tc = 0.0f;
+                t = tc;
+            }
+
+            float dx = p2.x - p1.x;
+            float dy = p2.y - p1.y;
+            curPt.x = dx * tc + p1.x;
+            curPt.y = dy * tc + p1.y;
+            curPt.z = (p2.z - p1.z) * tc + p1.z;
+
+            unsigned short* triPtr = (unsigned short*)&((clib::BSNavmeshTriangle*)(((BSNavmesh*)nextPos.mesh)->triangles.data))[nextPos.tri];
+            float* verts = (float*)((BSNavmesh*)nextPos.mesh)->vertices.data;
+            long long i0 = 3LL * triPtr[0];
+            float y0 = verts[i0 + 1];
+            float z0 = verts[i0 + 2];
+            long long i1 = 3LL * triPtr[1];
+            long long i2 = 3LL * triPtr[2];
+            float y1 = verts[i1 + 1];
+            float y2 = verts[i2 + 1];
+            float z1 = verts[i1 + 2];
+            float z2 = verts[i2 + 2];
+
+            float nx = (((verts[i0] + verts[i1]) + verts[i2]) * 0.33333299f - curPt.x) * 0.0099999998f + curPt.x;
+            curPt.x = nx;
+            float ny = (((y0 + y1) + y2) * 0.33333299f - curPt.y) * 0.0099999998f + curPt.y;
+            curPt.y = ny;
+            float nz = (((z1 + z0) + z2) * 0.33333299f - curPt.z) * 0.0099999998f + curPt.z;
+            curPt.z = nz;
+
+            if ((endPt.y - ny) * dx - (endPt.x - nx) * dy <= 0.0f) {
+                endPt.x = nx;
+                endPt.y = ny;
+                endPt.z = nz;
+            }
+        }
+
+        if (nudgeEndFlag) {
+            unsigned short* triPtr = (unsigned short*)&((Struct_1411c2030_unk28_el*)(((Struct_1411c2030_mesh*)nextPos.mesh)->unk28))[nextPos.tri];
+            float* verts = (float*)((Struct_1411c2030_mesh*)nextPos.mesh)->unk10;
+            long long i0 = 3LL * triPtr[0];
+            long long i1 = 3LL * triPtr[1];
+            long long i2 = 3LL * triPtr[2];
+            float dx = (((verts[i1] + verts[i0]) + verts[i2]) * 0.33333299f - endPt.x) * 0.0099999998f;
+            float dy = (((verts[i1 + 1] + verts[i0 + 1]) + verts[i2 + 1]) * 0.33333299f - endPt.y) * 0.0099999998f;
+            float dz = (((verts[i1 + 2] + verts[i0 + 2]) + verts[i2 + 2]) * 0.33333299f - endPt.z) * 0.0099999998f;
+            endPt.x = endPt.x + dx;
+            endPt.y = endPt.y + dy;
+            endPt.z = endPt.z + dz;
+        }
+
+        curPos.mesh = nextPos.mesh;
+        curPos.tri = nextPos.tri;
+        edge = nextPos.edge;
+        curPos.edge = edge;
+
+    check_continue:
+        if (!res || edge == 0xFFFFFFFF)
+            break;
+    }
+
+    outPos->mesh = curPos.mesh;
+    outPos->tri = curPos.tri;
+    outPos->edge = edge;
+    outPos->pt = curPos.pt;
+    if (res) {
+        outPos->edge = 0xFFFFFFFF;
+        float outZ = endPt.z;
+        BSNavmesh_ComputeTriangleZForLocation(outPos->mesh, outPos->tri, &endPt.x, &outZ);
+        outPos->pt.x = endPt.x;
+        outPos->pt.y = endPt.y;
+        outPos->pt.z = outZ;
+    }
+    return res;
+}

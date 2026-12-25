@@ -1,0 +1,10 @@
+// name: MovementHandlerAgentStairsHelper::`vector deleting destructor'  // src: LE_MAP (??_EMovementHandlerAgentStairsHelper@@WM@AEPAXI@Z, matched by vtable slot 0x0 of MovementHandlerAgentStairsHelper (+0x18))
+// sub_1407a68cc: -0x18 this-adjustor thunk to sub_1407a68e0
+#include "types/MovementHandlerAgentStairsHelper.h"
+#include "types/IMovementHandlerAgent.h"
+
+extern "C" MovementHandlerAgentStairsHelper* MovementHandlerAgentStairsHelper_delete_a68e0(void* a1, char a2);  // 1407a68e0
+
+extern "C" MovementHandlerAgentStairsHelper* sub_1407a68cc(IMovementHandlerAgent* a1, char a2) {
+    return MovementHandlerAgentStairsHelper_delete_a68e0((char*)a1 - 0x18, a2);
+}

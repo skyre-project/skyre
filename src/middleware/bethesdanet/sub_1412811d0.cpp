@@ -1,0 +1,76 @@
+// name: FixedString<511>::FixedString_Move  // src: GUESS (confidence: medium) (FixedString (0x1ff capacity) move-style constructor)
+// sub_1412811d0 -- FixedString (0x1ff capacity) move-style constructor
+#include <stddef.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_1412811d0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1412811d0_self {
+    unsigned char _pad_0[0x8];
+    unsigned long long unk08;           // 08
+};
+static_assert(sizeof(Struct_1412811d0_self) == 0x10, "Struct_1412811d0_self layout");
+}
+
+namespace {
+// Struct_1412811d0_other: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1412811d0_other {
+    unsigned char _pad_0[0x8];
+    unsigned long long unk08;           // 08
+    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1412811d0_other) == 0x18, "Struct_1412811d0_other layout");
+}
+
+typedef unsigned long long u64;
+
+extern "C" void bnet_Logger_Log_bnet_BdkMemoryLogT(void* a, const char* fmt, ...);  // 1412586a0
+extern "C" void bnet_ReportLog_bdk_memory(void* a, const char* fmt, ...);  // 1412586e0
+extern "C" void FixedString_WarnUnless_83470(void* a1, char a2, const char* a3);  // 141283470
+extern "C" int crt_memcpy_s_85e00(void* a1, size_t a2, const void* a3, size_t a4);  // 141285e00
+extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
+extern "C" bool bnet_Logger_IsStarted();  // 14128c380
+extern "C" bool bnet_Logger_IsMuted(unsigned int level, int cat);  // 14128c360
+extern "C" bool bnet_Logger_GoesToReport(int cat, unsigned int level);  // 14128c1a0
+
+extern "C" unsigned int DAT_1420d5024;
+extern "C" char str_141acd350[];
+extern "C" char str_141acd380[];
+extern "C" char str_141acd328[];
+
+#define EHC(x) try { x; } catch (...) { throw; }
+
+extern "C" char* sub_1412811d0(char* self, Struct_1412811d0_other* other) {
+    ((Struct_1412811d0_self*)self)->unk08 = 0;
+    self[0x10] = 0;
+    u64 n = other->unk08;
+    char* src = (char*)&other->unk10;
+    if (src) {
+        if (n) {
+            EHC(FixedString_WarnUnless_83470(self, 1, str_141acd350));
+            u64 avail = 0x1ff - ((Struct_1412811d0_self*)self)->unk08;
+            if (avail <= n) n = avail;
+            EHC(crt_memcpy_s_85e00(self + 0x10 + *(u64*)&((Struct_1412811d0_self*)self)->unk08, n, src, n));
+            ((Struct_1412811d0_self*)self)->unk08 += n;
+            self[0x10 + ((Struct_1412811d0_self*)self)->unk08] = 0;
+        }
+    } else if (n) {
+        bool r;
+        EHC(r = bnet_Logger_IsMuted(g_BSPlatform_BNet_FillContentInfo_index, 3));
+        if (!r) {
+            bool b;
+            EHC(b = bnet_Logger_IsStarted());
+            if (b) {
+                int lvl;
+                EHC(lvl = (int)bnet_Logger_GetCategoryLevel((char*)(u64)g_BSPlatform_BNet_FillContentInfo_index));
+                if (lvl <= 3) EHC(bnet_Logger_Log_bnet_BdkMemoryLogT((void*)3, str_141acd380, str_141acd328));
+            }
+            bool c;
+            EHC(c = bnet_Logger_GoesToReport(3, g_BSPlatform_BNet_FillContentInfo_index));
+            if (c) EHC(bnet_ReportLog_bdk_memory((void*)3, str_141acd380, str_141acd328));
+        }
+    }
+    other->unk08 = 0;
+    *src = 0;
+    return self;
+}

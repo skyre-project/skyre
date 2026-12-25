@@ -1,0 +1,66 @@
+// bhkOnExitCallback: the methods of the class, one per function of the original (docs/code-layout.md).
+// Layout: types/bhkOnExitCallback.h
+#include "types/Struct_1410a1030.h"
+#include <windows.h>
+#include "types/bhkOnExitCallback.h"
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_1410487f0_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1410487f0_entry {
+    unsigned char _pad_0[0x8];
+    void* unk08;  // 08
+};
+static_assert(sizeof(Struct_1410487f0_entry) == 0x10, "Struct_1410487f0_entry layout");
+}
+extern "C" char DAT_143336550[];
+extern "C" char DAT_143336578[];
+extern "C" long long DAT_143336690;
+extern "C" int DAT_143336678;
+extern "C" void HavokThread_QuitMemory(void*);  // 1410a1140
+extern "C" void HavokThread_dtor(void*);  // 1410a0ea0
+extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
+namespace {
+struct CSGuard {
+    CSGuard() { EnterCriticalSection((LPCRITICAL_SECTION)g_InitStaticCriticalSectionAndTable_data); }
+    ~CSGuard() { LeaveCriticalSection((LPCRITICAL_SECTION)g_InitStaticCriticalSectionAndTable_data); }
+};
+}
+extern "C" void BSTaskletManagerCallback_dtor(void* a);  // 140ec39b0
+extern "C" char DAT_141a7c340[];
+
+// sub_1410487f0  name: bhkOnExitCallback::operator()  // src: LE_MAP (by vtable slot, confidence: high: slot 0x1 of BSTaskletManagerCallback; the LE vtable of the class has the same number of slots and this function there)
+// Locks a global critical section, finds the calling thread's table entry, and frees its object.
+void bhkOnExitCallback::operator()() {
+    SKD_FN(1410487f0);
+    CSGuard guard;  // src: GUESS (medium)
+    if (g_pbhkMemorySystem != 0) {
+        // Table entries are 0x10 bytes: thread id at +0, object pointer at +8.
+        Struct_1410487f0_entry* entry = (Struct_1410487f0_entry*)g_InitStaticCriticalSectionAndTable_data_2;  // src: GUESS (medium)
+        int index = 0;  // src: GUESS (high)
+        if (g_InitStaticCriticalSectionAndTable_count > 0) {
+            while (GetCurrentThreadId() != *(DWORD*)entry) {
+                ++index;
+                ++entry;
+                if (index >= g_InitStaticCriticalSectionAndTable_count)
+                    return;
+            }
+            HavokThread_QuitMemory(entry->unk08);
+            Struct_1410a1030* obj = (Struct_1410a1030*)entry->unk08;  // src: GUESS (medium)
+            if (obj) {
+                HavokThread_dtor(obj);
+                operator_delete_sized(obj, 0x258);
+            }
+        }
+    }
+}
+
+// sub_1410488a0  name: bhkOnExitCallback::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BSTaskletManagerCallback; the LE vtable of the class has the same number of slots and this function there; 1 of 1 other sourced functions in this slot have the name)
+bhkOnExitCallback* bhkOnExitCallback::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
+    SKD_FN(1410488a0);
+    *((void**)this) = bhkTaskletManagerCallback_vftable;
+    BSTaskletManagerCallback_dtor(this);  // src: GUESS (low)
+    if (flags & 1)
+        operator_delete_sized(this, 8);
+    return this;  // src: GUESS (low)
+}

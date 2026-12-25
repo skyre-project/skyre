@@ -1,0 +1,31 @@
+// name: LoadCountedRecords  // src: GUESS (confidence: low) (reads two counts from a stream, then loops calling two per-record helpers)
+// Loops over two counts read via sub_140fe45a0, calling sub_141562d10 and sub_141562db0.
+#include "types/Struct_141562af0.h"
+#include "types/BSIStream.h"
+#include <windows.h>
+
+extern "C" unsigned int BSIOStreamTraits_Read(void* s, void* a, unsigned int b);  // 140fe45a0
+extern "C" __int64 sub_141562d10(Struct_141562af0* a, BSIStream* b, __int64 c);
+extern "C" __int64 sub_141562db0(Struct_141562af0* a, __int64 b, __int64 c, __int64 d);
+
+// Signature has four arguments; firstCount and secondCount are read into locals, not parameters.
+extern "C" __int64 sub_141562800(Struct_141562af0* self /* src: GUESS (low) */, BSIStream* reader /* src: GUESS (low) */, __int64 ctx /* src: GUESS (low) */, __int64 arg4 /* src: GUESS (low) */) {  // src: GUESS (confidence: low) (read off the code: self -> Struct_141562af0)
+    unsigned int firstCount;  // src: GUESS (medium)
+    __int64 result = 0;  // src: GUESS (low)
+    unsigned int secondCount;  // src: GUESS (medium)
+    unsigned int secondIndex;  // src: GUESS (medium)
+    unsigned int firstIndex;  // src: GUESS (medium)
+
+    BSIOStreamTraits_Read((char*)reader + 8, &firstCount, 4);
+    BSIOStreamTraits_Read((char*)reader + 8, &secondCount, 4);
+    secondIndex = 0;
+    for (firstIndex = 0; firstIndex < firstCount; ++firstIndex)
+        result = sub_141562d10(self, reader, ctx);
+    if (secondCount) {
+        do {
+            result = sub_141562db0(self, (__int64)reader, (__int64)self + 8, arg4);
+            ++secondIndex;
+        } while (secondIndex < secondCount);
+    }
+    return result;
+}

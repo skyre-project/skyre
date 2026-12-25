@@ -1,0 +1,40 @@
+// name: BNETRequester::SetRequestText  // src: GUESS (confidence: medium) (under the lock finds a request by its handle and stores a text in it)
+#include "types/Struct_1405f3e70.h"
+#include <windows.h>
+
+namespace {
+// Struct_1405f5fe0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1405f5fe0_a1 {
+    unsigned char _pad_0[0x8];
+    long long unk08;  // 08
+    unsigned char _pad_10[0x8];
+    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1405f5fe0_a1) == 0x20, "Struct_1405f5fe0_a1 layout");
+}
+
+struct BSStr;
+extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
+
+namespace {
+struct CSLock {
+    char* cs;
+    __forceinline CSLock(char* c) : cs(c) { EnterCriticalSection((LPCRITICAL_SECTION)c); }
+    ~CSLock() {
+        if (cs) LeaveCriticalSection((LPCRITICAL_SECTION)cs);
+    }
+};
+}
+
+// Locked list lookup by key at node+0x30; on match, calls sub_14010d710(node+0x20, src, 0).
+extern "C" void sub_1405f5fe0(Struct_1405f5fe0_a1* self /* src: GUESS (medium) */, long long a2, const char* a3) {
+    CSLock g((char*)&self->unk18);
+    Struct_1405f3e70* unk08 = (Struct_1405f3e70*)self->unk08;
+    if (unk08) {
+        while ((long long)unk08->unk30 != a2) {
+            unk08 = (Struct_1405f3e70*)unk08->unk48;
+            if (!unk08) return;
+        }
+        BSString_Set_0d710((BSStr*)((long long)unk08 + 0x20), a3, 0);
+    }
+}

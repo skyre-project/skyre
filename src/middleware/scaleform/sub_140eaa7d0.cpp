@@ -1,0 +1,43 @@
+// name: GSysFile::GetFileStat  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.889; declared bool GSysFile::GetFileStat(GFileStat *,GString const &))
+// sub_140eaa7d0: stat a narrow path (from BSString-like *a2) via wide buffer; on success fill {mtime, atime, size} into a1.
+#include "types/GFileStat.h"
+#include "types/GMemoryHeap.h"
+#include <windows.h>
+#include <stdint.h>
+#include "global_names.h"  // global names
+
+extern "C" long long Utf8Length(const unsigned char* s, long long maxBytes);  // 140d05b60
+extern "C" void GUTF8Util_DecodeString(void* dst, const void* src, unsigned long long n);  // 140d04c20
+extern "C" int crt_wstat64(const wchar_t* path, void* st);  // 1415a9b40
+extern "C" GMemoryHeap* DAT_143275ae0;
+
+namespace {
+struct Stat64 {
+    int dev;
+    unsigned short ino;
+    unsigned short mode;
+    short nlink;
+    short uid;
+    short gid;
+    int rdev;
+    long long size;
+    long long atime;
+    long long mtime;
+    long long ctime;
+};
+}
+
+extern "C" char sub_140eaa7d0(GFileStat* a1, GFileStat* a2) {
+    Stat64 st;
+    long long len = Utf8Length((const unsigned char*)(((unsigned long long)a2->ModifyTime & 0xFFFFFFFFFFFFFFFCULL) + 0xC), -1);
+    wchar_t* v5 = (wchar_t*)GMemory_pGlobalHeap->vtbl->Alloc_A(GMemory_pGlobalHeap, 2 * (unsigned long long)len + 2, 0);
+    GUTF8Util_DecodeString(v5, (const char*)(((unsigned long long)a2->ModifyTime & 0xFFFFFFFFFFFFFFFCULL) + 0xC), 0xFFFFFFFFFFFFFFFFULL);
+    int r = crt_wstat64(v5, &st);
+    GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, v5);
+    if (r)
+        return 0;
+    a1->AccessTime = st.atime;
+    a1->ModifyTime = st.mtime;
+    a1->FileSize = st.size;
+    return 1;
+}

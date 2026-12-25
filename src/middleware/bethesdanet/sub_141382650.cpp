@@ -1,0 +1,43 @@
+// name: bnet::TaskList::`scalar deleting destructor'  // src: GUESS (confidence: medium) (deleting-dtor style vtable reset, container teardown, optional free (size 0xe0))
+// sub_141382650: deleting-dtor style vtable reset, container teardown, optional free (size 0xe0).
+
+namespace {
+// Struct_141382650_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141382650_self {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x10];
+    void* unk18;                        // 18
+    void* unk20;                        // 20
+    void* unk28;                        // 28
+    unsigned char _pad_30[0x8];
+    long long unk38;  // 38
+};
+static_assert(sizeof(Struct_141382650_self) == 0x40, "Struct_141382650_self layout");
+}
+extern "C" char DAT_141afd418[];
+extern "C" char DAT_141afd468[];
+extern "C" char DAT_141afd3e0[];
+extern "C" void bnet_FixedVector_OwnedPointer_Destroy_Inline_82b50(void*);  // 141382b50
+extern "C" void std_vector_clear_82fc0(void*);  // 141382fc0
+extern "C" void bnet_FixedVector_bnet_OwnedPointer_FreeBlock(void*);  // 141382f20
+extern "C" void operator_delete_sized();  // 1415a743c
+
+extern "C" void* sub_141382650(void* p, unsigned char a2) {
+    try {
+        Struct_141382650_self* self = (Struct_141382650_self*)p;
+        self->unk00 = DAT_141afd418;
+        self->unk18 = DAT_141afd468;
+        if (self->unk20 == self->unk28)
+            bnet_FixedVector_OwnedPointer_Destroy_Inline_82b50(&self->unk20);
+        else
+            std_vector_clear_82fc0(&self->unk20);
+        self->unk38 = 0;
+        bnet_FixedVector_bnet_OwnedPointer_FreeBlock(&self->unk20);
+        self->unk00 = DAT_141afd3e0;
+        if ((a2 & 1) != 0)
+            ((void (*)(void*, unsigned))operator_delete_sized)(self, 0xe0);
+        return self;
+    } catch (...) {
+        throw;
+    }
+}

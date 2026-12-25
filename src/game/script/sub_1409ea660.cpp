@@ -1,0 +1,155 @@
+// name: WriteElementArray  // src: GUESS (confidence: low) (loops over array elements, calls handler vtable slot, writes two ints and two bytes to stream)
+// Serializes an array of elements into the stream context at ctx.
+#include <stdint.h>
+struct BSStorage;
+
+namespace {
+// Struct_1409ea660_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1409ea660_unk00 {
+    unsigned char _pad_0[0x10];
+    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1409ea660_unk00) == 0x18, "Struct_1409ea660_unk00 layout");
+}
+
+namespace {
+// Struct_1409ea660_vtbl: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1409ea660_vtbl {
+    unsigned char _pad_0[0x28];
+    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1409ea660_vtbl) == 0x30, "Struct_1409ea660_vtbl layout");
+}
+
+namespace {
+// Struct_1409ea660_handler: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1409ea660_handler {
+    Struct_1409ea660_unk00* unk00;  // 00
+};
+static_assert(sizeof(Struct_1409ea660_handler) == 0x8, "Struct_1409ea660_handler layout");
+}
+
+namespace {
+struct StreamBuf {
+    char pad0[0x10];
+    char* cur;
+};
+}
+
+struct Stream {
+    Struct_1409ea660_vtbl* vtbl;
+    void* unk08;
+    StreamBuf* buf;
+    unsigned char flag18;
+};
+
+extern "C" int BSStorage_PrepareStreamBuffer(void* s, unsigned long long n);  // 1402fec00
+extern "C" bool sub_1409cf9b0(BSStorage* a1, unsigned int a2);
+
+namespace {
+struct Elem {
+    void* unk00;
+    void* data08;
+    unsigned int field10;
+    unsigned int field14;
+    char byte18;
+    char pad19[3];
+    char byte1c;
+};
+
+struct ArrayObj {
+    Elem** data;
+    void* unk08;
+    unsigned int size;
+};
+
+struct WriterCtx {
+    bool ok;
+    char pad01[7];
+    Stream* stream;
+    Struct_1409ea660_handler* handler;
+};
+}
+
+extern "C" bool sub_1409ea660(ArrayObj* array /* src: GUESS (medium) */, WriterCtx* ctx /* src: GUESS (medium) */) {
+    unsigned int count = array->size;
+    if (!count)
+        return true;
+
+    Elem** cur = array->data;
+    Elem** end = cur + count;  // src: GUESS (medium) one past the last element
+    if (cur == end)
+        return true;
+
+    bool res = ctx->ok;
+    for (;;) {
+        if (!res || !*cur) {
+            ctx->ok = false;
+            res = false;
+        } else {
+            Struct_1409ea660_handler* handler = ctx->handler;
+            Stream* stream = ctx->stream;
+            ctx->ok = true;
+            typedef bool (*HandlerFn)(void*, Stream*, void*);
+            HandlerFn fn = *(HandlerFn*)(handler->unk00)->unk10;  // src: GUESS (medium) handler vtable slot 2
+            bool ok = fn(handler, stream, (*cur)->data08);  // src: GUESS (medium) handler result
+            ctx->ok = ok;
+            if (!ok)
+                goto fail;
+
+            if (!sub_1409cf9b0((BSStorage*)ctx->stream, (*cur)->field10))
+                goto fail;
+
+            Stream* s1 = ctx->stream;
+            ctx->ok = true;
+            if (!sub_1409cf9b0((BSStorage*)s1, (*cur)->field14))
+                goto fail;
+
+            Stream* s2 = ctx->stream;
+            ctx->ok = true;
+            char b1 = (*cur)->byte18;
+            if (s2->flag18 && s2->buf) {
+                if (BSStorage_PrepareStreamBuffer(s2, 1) != 0)
+                    goto fail;
+                *s2->buf->cur++ = b1;
+            } else {
+                typedef int (*WriteFn)(Stream*, unsigned long long, const char*);
+                WriteFn wfn = *(WriteFn*)(s2->vtbl)->unk28;  // src: GUESS (medium) stream write slot 5
+                if (wfn(s2, 1, &b1) != 0)
+                    goto fail;
+            }
+
+            Stream* s3 = ctx->stream;
+            ctx->ok = true;
+            char b2 = (*cur)->byte1c;
+            if (s3->flag18 && s3->buf) {
+                if (BSStorage_PrepareStreamBuffer(s3, 1) != 0)
+                    goto fail;
+                *s3->buf->cur = b2;
+                res = true;
+                s3->buf->cur++;
+                ctx->ok = true;
+            } else {
+                typedef int (*WriteFn)(Stream*, unsigned long long, const char*);
+                WriteFn wfn = *(WriteFn*)(s3->vtbl)->unk28;  // src: GUESS (medium) stream write slot 5
+                if (wfn(s3, 1, &b2) != 0)
+                    goto fail;
+                res = true;
+                ctx->ok = true;
+            }
+        }
+        goto next;
+
+    fail:
+        res = false;
+        ctx->ok = false;
+
+    next:
+        if (!res)
+            break;
+        ++cur;
+        if (cur == end)
+            break;
+    }
+    return res;
+}

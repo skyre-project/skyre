@@ -1,0 +1,70 @@
+// name: hkMapBase::insert_140c78550  // src: GUESS (confidence: high) (stores a 24-byte value for a 32-bit key; the table grows when more than half full)
+// sub_140c78550: insert or overwrite 32-bit key and 24-byte value in hash table
+#include <stdint.h>
+
+namespace {
+// Struct_140c78550_data_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
+struct Struct_140c78550_data_el {
+    unsigned char unk00[0x20];  // 00
+};
+}
+
+namespace {
+// Struct_140c78550_unk00: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140c78550_unk00 {
+    unsigned char _pad_0[0x8];
+    unsigned char unk08[0x8];  // 08
+};
+}
+
+namespace {
+// Struct_140c78550_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140c78550_a1 {
+    void* unk00;                        // 00
+    int unk08;                          // 08
+    int unk0C;                          // 0C
+};
+static_assert(sizeof(Struct_140c78550_a1) == 0x10, "Struct_140c78550_a1 layout");
+}
+
+namespace {
+struct Val24 {
+    uint64_t a;
+    uint64_t b;
+    uint64_t c;
+};
+}
+
+extern "C" __int64 hkMapBase_int_resizeTable(void* a1, void* a2, int a3);  // 140c78d10
+
+struct Opaque_140c78550_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
+extern "C" uint32_t sub_140c78550(Struct_140c78550_a1* a1, Opaque_140c78550_a2* a2, uint32_t a3, const Val24* a4) {
+    int count = a1->unk08 & 0x7FFFFFFF;
+    int mask = a1->unk0C;
+    if (count * 2 > mask) {
+        hkMapBase_int_resizeTable(a1, a2, mask * 2 + 2);
+    }
+
+    uint32_t curMask = a1->unk0C;
+    uint32_t isNew = 1;
+    char* data = (char*)a1->unk00;
+    uint32_t idx = (a3 * 0x9E3779B1u) & curMask;
+    uint32_t* slot = (uint32_t*)&((Struct_140c78550_data_el*)data)[(uint64_t)idx];
+
+    if (*slot != 0xFFFFFFFFu) {
+        while (*slot != a3) {
+            idx = (idx + 1) & curMask;
+            slot = (uint32_t*)&((Struct_140c78550_data_el*)data)[(uint64_t)idx];
+            if (*slot == 0xFFFFFFFFu)
+                goto insert;
+        }
+        isNew = 0;
+    }
+
+insert:
+    *(uint32_t*)&a1->unk08 += isNew;
+    uint64_t byteOff = (uint64_t)idx << 5;
+    *(uint32_t*)(data + byteOff) = a3;
+    *(Val24*)&((Struct_140c78550_unk00*)((char*)a1->unk00 + byteOff))->unk08[0] = *a4;
+    return isNew;
+}

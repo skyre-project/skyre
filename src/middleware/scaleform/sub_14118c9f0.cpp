@@ -1,0 +1,68 @@
+// name: GTextureD3D1x::InitTexture_Native  // src: GUESS (confidence: medium) (takes over a D3D texture of the caller and makes a shader view for it)
+// Reset/rebind cached interface pair at this+0x70/0x78 against manager at this+0x68; returns success.
+#include <windows.h>
+
+namespace {
+// Struct_14118c9f0_v2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14118c9f0_v2 {
+    unsigned char _pad_0[0x490];
+    void* unk490;  // 490
+};
+static_assert(sizeof(Struct_14118c9f0_v2) == 0x498, "Struct_14118c9f0_v2 layout");
+}
+
+namespace {
+// Struct_14118c9f0_p_unk68: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_14118c9f0_p::unk68; class not known)
+struct Struct_14118c9f0_p_unk68 {
+    unsigned char _pad_0[0x490];
+    void* unk490;  // 490
+};
+static_assert(sizeof(Struct_14118c9f0_p_unk68) == 0x498, "Struct_14118c9f0_p_unk68 layout");
+}
+
+namespace {
+// Struct_14118c9f0_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_14118c9f0_p {
+    unsigned char _pad_0[0x38];
+    unsigned char unk38[0x30];          // 38  src: SHAPE (embedded object: address only)
+    Struct_14118c9f0_p_unk68* unk68;    // 68
+    void* unk70;                        // 70
+    void* unk78;                        // 78
+};
+static_assert(sizeof(Struct_14118c9f0_p) == 0x80, "Struct_14118c9f0_p layout");
+}
+
+extern "C" void sub_1411a45a0(void* self, unsigned int flag);
+
+extern "C" char sub_14118c9f0(Struct_14118c9f0_p* self, void** a2) {
+    Struct_14118c9f0_p* p = self;
+    Struct_14118c9f0_v2* v2 = (Struct_14118c9f0_v2*)p->unk68;
+    if (!v2 || !v2->unk490)
+        return 0;
+    void* o1 = p->unk70;
+    if (o1) {
+        (*(void (**)(void*))(*(char**)o1 + 0x10))(o1);
+        p->unk70 = 0;
+    }
+    void* o2 = p->unk78;
+    if (o2) {
+        (*(void (**)(void*))(*(char**)o2 + 0x10))(o2);
+        p->unk78 = 0;
+    }
+    if (a2) {
+        p->unk70 = a2;
+        (*(void (**)(void*))((char*)*a2 + 8))(a2);
+        (*(void (**)(void*, void*))((char*)*a2 + 0x50))(a2, &p->unk38);
+        void* mgr = p->unk68->unk490;
+        unsigned int r = (*(unsigned int (**)(void*, void*, unsigned int, void*))(*(char**)mgr + 0x38))(
+            mgr, p->unk70, 0, &p->unk78);
+        if (r) {
+            void* o3 = p->unk70;
+            (*(void (**)(void*))(*(char**)o3 + 0x10))(o3);
+            p->unk70 = 0;
+            return 0;
+        }
+    }
+    sub_1411a45a0(self, 0);
+    return 1;
+}

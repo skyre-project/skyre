@@ -1,0 +1,11 @@
+// CheckEmailRequest -- the class owns functions of the original (names from its link map / debug information); its members are not known yet.
+// Declares the methods of src/engine/bscore/BSPlatform/CheckEmailRequest.cpp;
+// keep it in step with the class file.
+#pragma once
+#include <stddef.h>
+#include <stdint.h>
+#include "skd.h"
+
+struct CheckEmailRequest {
+    SKD_METHOD void* Construct_1413b85f0(const char* a2, void* email__p); // sub_1413b85f0
+};

@@ -1,0 +1,161 @@
+// name: GFxShapeBase::PreTessellateImpl<GFxSwfPathData>  // src: SCALEFORM_SDK (the callees / constants / strings it shares with a function of a neighbour's object 0.429, 3 matched callees agree; declared void GFxShapeBase::PreTessellateImpl<GFxSwfPathData>(float,GFxRenderConfig const &,float))
+// sub_140e231d0: builds and caches the tessellated mesh for a GFx shape data object
+#include "types/GFxShapeBase.h"
+#include "types/GMemoryHeap.h"
+#include <stdint.h>
+#include "types/GFxMeshSet.h"
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140e231d0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140e231d0_unk00 {
+    unsigned char _pad_0[0x48];
+    unsigned char unk48[0x8];  // 48  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140e231d0_unk00) == 0x50, "Struct_140e231d0_unk00 layout");
+}
+
+namespace {
+// Struct_140e231d0_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140e231d0_v9 {
+    unsigned char _pad_0[0x10];
+    unsigned char unk10[0x68];          // 10  src: SHAPE (embedded object: address only)
+    unsigned char unk78;                // 78
+};
+static_assert(sizeof(Struct_140e231d0_v9) == 0x79, "Struct_140e231d0_v9 layout");
+}
+
+namespace {
+// Struct_140e231d0_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140e231d0_a3 {
+    unsigned char _pad_0[0x20];
+    float unk20;                        // 20
+    unsigned char unk24;                // 24
+    unsigned char _pad_25[0x7];
+    unsigned int unk2C;  // 2C
+};
+static_assert(sizeof(Struct_140e231d0_a3) == 0x30, "Struct_140e231d0_a3 layout");
+}
+
+extern "C" GMemoryHeap* DAT_143275ae0;
+extern "C" float DAT_14182d624;
+extern "C" float DAT_141b5be00;
+extern "C" float DAT_141b5be8c;
+
+extern "C" void GRefCountNTSImpl_Release(void* a1);  // 140cf3270
+extern "C" char* GFxSwfPathData_PathsIterator_ctor(char* a1, GFxShapeBase* a2);  // 140e24b00
+extern "C" long long GFxSwfPathData_PathsIterator_AddForTessellation(char* a1, unsigned long long* a2);  // 140e25f90
+extern "C" void GFxSwfPathData_PathsIterator_ReadNext(char* a1);  // 140e2a5f0
+extern "C" unsigned int GCompoundShape_ctor(char* a);  // 140e62ae0
+extern "C" void GCompoundShape_PerceiveCoherence(char* a1, float tol);  // 140e632a0
+extern "C" void sub_140e636a0(char* a1, float a2);
+extern "C" GFxMeshSet* GFxMeshSet_ctor(char* a1, float a2, float a3, char a4, char a5);  // 140e63af0
+extern "C" long long GFxMeshSet_AddTessellatedShape(char* a1, char* a2, char* a3, unsigned long long a4, char* a5, char* a6);  // 140e646c0
+extern "C" void ComputeQuantizationScale(void* a1, void* a2, float a3);  // 140e68470
+extern "C" void* GFxRenderGen_ctor(void* self, void* a2);  // 140e68510
+
+namespace {
+struct PathIter {
+    char pad0[0x34];
+    unsigned char state;
+    char pad1[0x0B];
+    int x;
+    int y;
+    char pad2[0x20];
+    int cx;
+    int cy;
+    int ax;
+    int ay;
+    int dx;
+    int dy;
+    char pad3[0x04];
+};
+}
+
+extern "C" void sub_140e231d0(GFxShapeBase* a1, float a2, Struct_140e231d0_a3* a3, float a4) {
+    if (a1->unk30 != 0)
+        return;
+
+    bool v7;
+    if ((a3->unk24 & 0x10) != 0 &&
+        ((a3->unk2C & 0x100) != 0) &&
+        (((a3->unk2C >> 9) & 1) != 0 || (a1->unk38 & 1) == 0)) {
+        v7 = false;
+    } else {
+        v7 = true;
+    }
+
+    GMemoryHeap* heap = GMemory_pGlobalHeap;
+    void* mem1 = heap->vtbl->Alloc_A(heap, 0x680, 0);
+    Struct_140e231d0_v9* v9 = (Struct_140e231d0_v9*)(mem1 ? (char*)GFxRenderGen_ctor(mem1, GMemory_pGlobalHeap) : 0);
+
+    float scale = kFloat_20 / a2;
+    int tag = 0x83;
+    GMemoryHeap* heap2 = GMemory_pGlobalHeap;
+    float tol = scale * kFloat_0p75 * a3->unk20;
+    char* mem2 = (char*)heap2->vtbl->AllocAutoHeap_E(heap2, (char*)a1, 0xC8, &tag);
+    GFxMeshSet* v13 = mem2 ? GFxMeshSet_ctor(mem2, scale, tol, v7, 0) : 0;
+
+    a1->unk30 = v13;
+    GCompoundShape_ctor((char*)&v9->unk10);
+    sub_140e636a0((char*)&v9->unk10, tol);
+    v9->unk78 = (a1->unk38 >> 3) & 1;
+    if ((a1->unk38 & 0x10) != 0)
+        ComputeQuantizationScale(a1->unk30, &a1->unk08, a4);
+
+    union {
+        PathIter iter;
+        char iter_room[0x90];
+    };  // stackobj: retail rsp0-0xe8 next 0xd0 room 0xd0; sub_140e24b00 touches 0x85 through it
+    GFxSwfPathData_PathsIterator_ctor((char*)&iter, a1);
+    unsigned int v30 = 0;
+    char* v14 = (*(char*(__fastcall**)(char*, unsigned int*))((Struct_140e231d0_unk00*)a1->__vftable)->unk48)((char*)a1, &v30);
+    unsigned char cl = iter.state;
+    float factor = kFloat_0p25;
+
+    while (cl != 1) {
+        if (cl == 2) {
+            GCompoundShape_PerceiveCoherence((char*)&v9->unk10, tol * factor);
+            GFxMeshSet_AddTessellatedShape((char*)a1->unk30, (char*)&v9->unk10, v14, v30, 0, (char*)a3);
+            GCompoundShape_ctor((char*)&v9->unk10);
+            cl = iter.state;
+            if (cl == 1)
+                break;
+            if (cl == 2) {
+                do {
+                    GFxSwfPathData_PathsIterator_ReadNext((char*)&iter);
+                    cl = iter.state;
+                } while (cl == 3);
+            } else {
+                if ((signed char)cl >= 0) {
+                    do {
+                        GFxSwfPathData_PathsIterator_ReadNext((char*)&iter);
+                        cl = iter.state;
+                    } while (cl == 3);
+                }
+                while (cl != 1) {
+                    if ((signed char)cl >= 0)
+                        goto next_iter;
+                    if (cl == 0x84) {
+                        iter.x += iter.dx;
+                        iter.y += iter.dy;
+                    } else if (cl == 0x85) {
+                        iter.x += iter.cx + iter.ax;
+                        iter.y += iter.cy + iter.ay;
+                    }
+                    GFxSwfPathData_PathsIterator_ReadNext((char*)&iter);
+                    cl = iter.state;
+                }
+                break;
+            }
+        } else {
+            GFxSwfPathData_PathsIterator_AddForTessellation((char*)&iter, (unsigned long long*)&v9->unk10);
+            cl = iter.state;
+        }
+    next_iter:;
+    }
+
+    GCompoundShape_PerceiveCoherence((char*)&v9->unk10, tol * factor);
+    GFxMeshSet_AddTessellatedShape((char*)a1->unk30, (char*)&v9->unk10, v14, v30, 0, (char*)a3);
+    GRefCountNTSImpl_Release(v9);
+}

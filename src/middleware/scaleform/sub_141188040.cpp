@@ -1,0 +1,128 @@
+// name: GRendererD3D1x_FillStyle::Apply  // src: GUESS (confidence: medium) (by the kind of fill sets the pixel shader, the colour, the textures and the texture matrices)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_141188040: dispatches a state record a1 against actor/context a2 (state-transition handler).
+#include "types/GVClass_141ab7768.h"
+#include <windows.h>
+#include <intrin.h>
+#include "global_names.h"  // global names
+#include "d3d11_slots.h"
+
+namespace {
+// Struct_141188040_renderer_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_141188040_renderer_h {
+    unsigned char _pad_0[0x3D8];
+    unsigned char unk3D8[0x8];  // 3D8
+};
+}
+
+namespace {
+// Struct_141188040_a0: the fields this code uses; src: SHAPE (3 accesses, class not known)
+struct Struct_141188040_a0 {
+    unsigned char _pad_0[0x240];
+    void* unk240;  // 240
+    unsigned char _pad_248[0x8];
+    void* unk250;                       // 250
+    void* unk258;                       // 258
+};
+}
+
+namespace {
+// Struct_141188040_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_141188040_a1 {
+    unsigned char _pad_0[0xB];
+    unsigned char unk0B[0x25];          // 0B  src: SHAPE (embedded object: address only)
+    long long unk30;                    // 30
+};
+static_assert(sizeof(Struct_141188040_a1) == 0x38, "Struct_141188040_a1 layout");
+}
+
+extern "C" char DAT_141829440[];
+extern "C" int DAT_141aafc58[];
+
+extern "C" void sub_141188450(void* self, void* p, int mode);
+extern "C" void GRendererD3D1xImpl_ApplyPShaderCxform(GVClass_141ab7768* self, void* p);  // 1411887a0
+extern "C" void GRendererD3D1xImpl_SetPixelShader(GVClass_141ab7768* self, int v);  // 14118ff70
+extern "C" __int64 GRendererD3D1xImpl_ApplyColor(GVClass_141ab7768* self, unsigned int* p);  // 141188340
+
+extern "C" __int64 sub_141188040(Struct_141188040_a1* self /* src: GUESS (medium) */, GVClass_141ab7768* renderer /* src: GUESS (medium) */) {
+    unsigned int vertexFormat;
+    __m128i v13;
+    int samplerIndex = 0;
+    unsigned int unk720;
+    __int64 result = 0;
+
+    if (*((unsigned char*)self->unk0B) != 0xff || (int)renderer->unk720 > 1 || *(unsigned int*)self == 3)
+        unk720 = renderer->unk720;
+    else
+        unk720 = 0;
+
+    if (renderer->unk490 && !renderer->unk4A0) {
+        void* obj = renderer->unk498;
+        v13 = *(const __m128i*)kVec4_1;
+        unsigned int blendState = 0;
+        if (unk720 < 0xF)
+            blendState = unk720;
+        ((void (*)(void*, void*, void*, int))(*(ID3D11DeviceContext_vtbl**)obj)->OMSetBlendState)(obj, ((void**)((Struct_141188040_renderer_h*)renderer)->unk3D8)[(long long)DAT_141aafc58[blendState]], &v13, -1);
+    }
+
+    if (*(unsigned int*)self == 1) {
+        if (renderer->unkD0 != 1) {
+            void* obj = renderer->unk498;
+            ((void (*)(void*, void*, int, int))(*(ID3D11DeviceContext_vtbl**)obj)->PSSetShader)(obj, (void*)renderer->unk248, 0, 0);
+            renderer->unkD0 = 1;
+        }
+        vertexFormat = ((unsigned int*)self)[2];
+        return GRendererD3D1xImpl_ApplyColor(renderer, &vertexFormat);
+    }
+
+    if (*(unsigned int*)self == 2) {
+        vertexFormat = ((unsigned int*)self)[2];
+        result = GRendererD3D1xImpl_ApplyColor(renderer, &vertexFormat);
+        if (self->unk30 != 0) {
+            int e = renderer->unk720;
+            if (e == 3 || e == 6) {
+                if (renderer->unkD0 != 3) {
+                    void* obj = renderer->unk498;
+                    ((void (*)(void*, void*, int, int))(*(ID3D11DeviceContext_vtbl**)obj)->PSSetShader)(obj, ((Struct_141188040_a0*)renderer)->unk258, 0, 0);
+                    renderer->unkD0 = 3;
+                }
+            } else if (renderer->unkD0 != 2) {
+                void* obj = renderer->unk498;
+                ((void (*)(void*, void*, int, int))(*(ID3D11DeviceContext_vtbl**)obj)->PSSetShader)(obj, ((Struct_141188040_a0*)renderer)->unk250, 0, 0);
+                renderer->unkD0 = 2;
+            }
+            GRendererD3D1xImpl_ApplyPShaderCxform(renderer, (unsigned int*)self + 3);
+            sub_141188450(renderer, &self->unk30, 0);
+            return result;
+        } else if (renderer->unkD0 != 0) {
+            void* obj = renderer->unk498;
+            ((void (*)(void*, void*, int, int))(*(ID3D11DeviceContext_vtbl**)obj)->PSSetShader)(obj, ((Struct_141188040_a0*)renderer)->unk240, 0, 0);
+            renderer->unkD0 = 0;
+        }
+        return result;
+    }
+
+    if (*(unsigned int*)self == 3) {
+        int offset;
+        if (self->unk30 != 0) {
+            sub_141188450(renderer, &self->unk30, 0);
+            if (((unsigned int*)self)[1] - 1 <= 1) {
+                offset = 0xD;
+            } else {
+                offset = 0xE;
+                sub_141188450(renderer, (unsigned int*)self + 0x16, 1);
+            }
+        } else {
+            samplerIndex = ((int)renderer->unk6B0 == 3);
+            offset = samplerIndex + 0xB;
+        }
+        int e = renderer->unk720;
+        if (e == 3 || e == 6)
+            offset += 4;
+        GRendererD3D1xImpl_SetPixelShader(renderer, offset);
+        GRendererD3D1xImpl_ApplyPShaderCxform(renderer, (unsigned int*)self + 3);
+        return result;
+    }
+
+    return result;
+}

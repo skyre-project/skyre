@@ -1,0 +1,142 @@
+// name: hkCpuWorldRayCastJob_CastOne  // src: GUESS (confidence: medium) (fills the world ray cast input and collector for one command and casts it (slot 0x19))
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_1411272a0: fills ray-cast query/output records from a2 and dispatches vfunc +0xC8 on a1.
+#include "types/hkpFixedBufferRayHitCollector.h"
+#include <intrin.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_1411272a0_v9_2: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1411272a0_v9_2 {
+    unsigned char _pad_0[0x14];
+    unsigned char unk14[0x4];  // 14  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1411272a0_v9_2) == 0x18, "Struct_1411272a0_v9_2 layout");
+}
+
+namespace {
+// Struct_1411272a0_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1411272a0_v6 {
+    unsigned char _pad_0[0x20];
+    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1411272a0_v6) == 0x28, "Struct_1411272a0_v6 layout");
+}
+
+namespace {
+// Struct_1411272a0_o: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1411272a0_o {
+    unsigned char _pad_0[0x20];
+    void* unk20;  // 20
+    unsigned char _pad_28[0x8];
+    void* unk30;                        // 30
+    void* unk38;                        // 38
+    void* unk40;                        // 40
+    void* unk48;                        // 48
+    unsigned char _pad_50[0x20];
+    int unk70;  // 70
+    unsigned char _pad_74[0x4];
+    void* unk78;                        // 78
+    void* unk80;                        // 80
+};
+static_assert(sizeof(Struct_1411272a0_o) == 0x88, "Struct_1411272a0_o layout");
+}
+
+namespace {
+// Struct_1411272a0_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1411272a0_p {
+    unsigned char _pad_0[0x10];
+    unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
+    char unk20;                         // 20
+    unsigned char _pad_21[0x3];
+    int unk24;  // 24
+    unsigned char _pad_28[0x8];
+    void* unk30;                        // 30
+    unsigned int unk38;                 // 38
+    unsigned char _pad_3C[0x4];
+    char unk40;  // 40
+    unsigned char _pad_41[0x7];
+};
+static_assert(sizeof(Struct_1411272a0_p) == 0x48, "Struct_1411272a0_p layout");
+}
+
+namespace {
+// Struct_1411272a0_v9: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1411272a0_v9 {
+    unsigned char _pad_0[0x10];
+    int unk10;  // 10
+    unsigned char _pad_14[0xC];
+    int unk20;  // 20
+    unsigned char _pad_24[0x1C];
+    int unk40;  // 40
+    unsigned char _pad_44[0xC];
+    long long unk50;  // 50
+};
+static_assert(sizeof(Struct_1411272a0_v9) == 0x58, "Struct_1411272a0_v9 layout");
+}
+
+extern "C" void hkpFixedBufferRayHitCollector_addRayHitImplementation();  // 14115ba30
+extern "C" char DAT_141a987e8[];
+extern "C" void* DAT_14333ae70;
+
+namespace {
+struct Q {
+    __m128 a;
+    int b;
+    void* c;
+    int d;
+    long long e;
+};
+}
+
+extern "C" long long sub_1411272a0(void* a1, Struct_1411272a0_p* a2, Struct_1411272a0_o* a3, hkpFixedBufferRayHitCollector* rayHitCollector) {
+    Struct_1411272a0_p* p = a2;
+    Struct_1411272a0_o* o = a3;
+    __m128 fromPosition = *(__m128*)a2;
+    o->unk38 = a2;
+    Q q;
+    q.c = &p->unk10;
+    o->unk70 = p->unk24;
+    o->unk40 = p->unk30;
+    o->unk48 = p->unk30;
+    o->unk30 = a2;
+    q.d = 0x10;
+    q.e = 0;
+    q.b = 1;
+    q.a = fromPosition;
+    if (p->unk20) {
+        Struct_1411272a0_v6* unk20 = (Struct_1411272a0_v6*)o->unk20;
+        if (unk20)
+            o->unk78 = &unk20->unk20;
+        else
+            o->unk78 = 0;
+    } else {
+        o->unk78 = 0;
+    }
+    if (p->unk40) {
+        if (rayHitCollector) {
+            void* unk30 = p->unk30;
+            unsigned unk38 = p->unk38;
+            *(void**)rayHitCollector = DAT_141a987e8;
+            *(void**)&rayHitCollector->rayCastOutputBase = unk30;
+            *(void**)&rayHitCollector->nextFreeOutput = unk30;
+            *(int*)&rayHitCollector->earlyOutHitFraction = 0x3f800000;
+            rayHitCollector->capacity = unk38;
+            rayHitCollector->numOutputs = 0;
+            rayHitCollector->collidableOnPpu = 0;
+        } else {
+            rayHitCollector = 0;
+        }
+        o->unk80 = rayHitCollector;
+        g_FixedBufferRayHitCollectorAddRayHitCallbackFunc = (void*)hkpFixedBufferRayHitCollector_addRayHitImplementation;
+    } else {
+        o->unk80 = 0;
+    }
+    Struct_1411272a0_v9* hitResult = (Struct_1411272a0_v9*)p->unk30;
+    hitResult->unk50 = 0;
+    hitResult->unk10 = 0x3f800000;
+    *(long long*)((Struct_1411272a0_v9_2*)hitResult)->unk14 = -1;
+    hitResult->unk40 = 0;
+    hitResult->unk20 = -1;
+    return (*(long long (**)(void*, void*, void*, void*))(*(char**)a1 + 0xC8))(a1, &q, a3, nullptr);
+}

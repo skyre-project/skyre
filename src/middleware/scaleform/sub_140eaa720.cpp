@@ -1,0 +1,40 @@
+// name: GFileFILEOpen  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.931, 1 matched callees agree; declared GFile * GFileFILEOpen(GString const &,int,int))
+#include "types/GFile.h"
+#include "types/GMemoryHeap.h"
+#include <windows.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140eaa720_result: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140eaa720_result {
+    void* unk00;                        // 00
+    unsigned int unk08;                 // 08
+    unsigned char _pad_C[0x4];
+    unsigned long long unk10;  // 10
+    unsigned char _pad_18[0x10];
+    int unk28;  // 28
+    unsigned char _pad_2C[0x4];
+};
+static_assert(sizeof(Struct_140eaa720_result) == 0x30, "Struct_140eaa720_result layout");
+}
+
+extern "C" char DAT_1418ef390[];
+extern "C" char DAT_141a41320[];
+extern "C" GMemoryHeap* DAT_143275ae0;
+extern "C" unsigned long long* GString_ctor_fc640(unsigned long long* self, unsigned long long* src);  // 140cfc640
+extern "C" void GFILEFile_init(void* self);  // 140eaacf0
+
+extern "C" GFile* sub_140eaa720(void* path /* src: GUESS (medium) */, int a2) {
+    Struct_140eaa720_result* result = (Struct_140eaa720_result*)GMemory_pGlobalHeap->vtbl->Alloc_A(GMemory_pGlobalHeap, 0x38, 0);
+    Struct_140eaa720_result* v4 = result;
+    if (result) {
+        result->unk00 = GRefCountImplCore_vftable;
+        result->unk08 = 1;
+        result->unk00 = DAT_141a41320;
+        GString_ctor_fc640(&result->unk10, (unsigned long long*)path);
+        v4->unk28 = a2;
+        GFILEFile_init(v4);
+        return (GFile*)v4;
+    }
+    return (GFile*)result;
+}

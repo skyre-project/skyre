@@ -1,0 +1,10 @@
+// name: MovementAgentPathFollowerStandard::~MovementAgentPathFollowerStandard`adjustor{64}'  // src: GUESS (confidence: high) (slot 0 of MovementAgentPathFollowerStandard's vtable for its +0x40 subobject (RTTI); adjustor thunk: this-0x40 then jmp sub_1411d2e30 = MovementAgentPathFollowerStandard::~MovementAgentPathFollowerStandard)
+// Adjustor thunk (-0x40) to sub_1411d2e30.
+#include "types/MovementAgentPathFollowerStandard.h"
+struct MovementAgentPathFollowerStandard;
+struct Opaque_1411d2a3c_a1;
+extern "C" MovementAgentPathFollowerStandard* MovementAgentPathFollowerStandard_delete(void* a1, unsigned char a2);  // 1411d2e30
+
+extern "C" MovementAgentPathFollowerStandard* sub_1411d2a3c(Opaque_1411d2a3c_a1* a1, unsigned char a2) {
+    return MovementAgentPathFollowerStandard_delete((char*)a1 - 0x40, a2);
+}

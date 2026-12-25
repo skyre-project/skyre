@@ -1,0 +1,47 @@
+// name: GASFunctionRefBase::Assign  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.706, 3 matched callees agree; declared void GASFunctionRefBase::Assign(GASFunctionRefBase const &))
+// sub_140d16820: intrusive smart-pointer assignment (dst <- src) with refcount release/acquire
+// on the held object (flag bit 1 = non-owning), then copy/clear of the secondary slot.
+#include "types/Struct_140d0d9c0.h"
+#include "types/GASFunctionRefBase.h"
+
+namespace {
+// Struct_140d16820_cur: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140d16820_cur {
+    unsigned char _pad_0[0x10];
+    unsigned int unk10;  // 10
+    unsigned char _pad_14[0x4];
+};
+static_assert(sizeof(Struct_140d16820_cur) == 0x18, "Struct_140d16820_cur layout");
+}
+extern "C" void GRefCountBaseGC_323_ReleaseInternal(void* obj);  // 140cf6c80
+extern "C" void GASFunctionRefBase_SetLocalFrame(long long* dst, long long src, unsigned char flag);  // 140d17890
+
+extern "C" void sub_140d16820(GASFunctionRefBase* p1, GASFunctionRefBase* p2) {
+    if ((long long*)p1 == (long long*)p2)
+        return;
+    unsigned char b = p1->Flags;
+    Struct_140d0d9c0* old = (Struct_140d0d9c0*)(*(int64_t*)&p1->Function);
+    if (!(b & 2) && old != 0 && (long long)old != (long long)(*(int64_t*)&p2->Function)) {
+        if (old->unk10 & 0x3ffffff) {
+            old->unk10 = old->unk10 - 1;
+            GRefCountBaseGC_323_ReleaseInternal(old);
+            b = p1->Flags;
+        }
+    }
+    p1->Function = p2->Function;
+    Struct_140d0d9c0* nw = (Struct_140d0d9c0*)(*(int64_t*)&p2->Function);
+    if (!(b & 2) && nw != 0 && old != nw) {
+        nw->unk10 = ((nw->unk10) + 1u) & 0x8fffffffu;
+    }
+    if (p2->LocalFrame != nullptr) {
+        GASFunctionRefBase_SetLocalFrame((long long*)p1, (long long)p2->LocalFrame, p2->Flags & 1);
+        return;
+    }
+    Struct_140d16820_cur* cur = (Struct_140d16820_cur*)p1->LocalFrame;
+    if (cur != 0 && !(p1->Flags & 1) && (cur->unk10 & 0x3ffffff)) {
+        cur->unk10 = cur->unk10 - 1;
+        GRefCountBaseGC_323_ReleaseInternal(cur);
+    }
+    p1->Flags = p1->Flags & 0xfe;
+    p1->LocalFrame = 0;
+}

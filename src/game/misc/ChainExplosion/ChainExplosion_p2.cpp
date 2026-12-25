@@ -1,0 +1,91 @@
+// ChainExplosion: the methods of the class, one per function of the original (docs/code-layout.md).
+// Layout: types/ChainExplosion.h
+// Part 2: methods whose helper headers / declarations cannot share a translation unit with ChainExplosion.cpp.
+#include "types/NiRefObject.h"
+#include "types/ChainExplosion.h"
+#include <intrin.h>
+#include "types/TESObjectREFR.h"
+#include "types/BSTEventSource.h"
+#include "global_names.h"  // global names
+struct BSTEventSink;
+struct TESObjectREFR;
+
+namespace {
+// Struct_14064bc70_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_14064bc70_self {
+    unsigned char _pad_0[0x8];
+    unsigned int unk08;                 // 08
+    unsigned int unk0C;                 // 0C
+    unsigned int unk10;                 // 10
+    unsigned char _pad_14[0x4];
+    unsigned* unk18;                    // 18; src: GUESS (confidence: low) (read off the code: self->unk18 -> unsigned*)
+    unsigned int unk20;                 // 20
+    unsigned char _pad_24[0x4];
+    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    unsigned int unk30;                 // 30
+    unsigned char _pad_34[0x18];
+    unsigned int unk4C;                 // 4C
+    float unk50;                        // 50
+    unsigned char _pad_54[0x4];
+    char unk58;  // 58
+    unsigned char _pad_59[0x7];
+};
+static_assert(sizeof(Struct_14064bc70_self) == 0x60, "Struct_14064bc70_self layout");
+}
+struct IAllocatorFunctor;
+extern "C" char DAT_1417e16e8[];
+extern "C" char DAT_1420aaf28[];
+extern "C" void sub_14064ced0(void* a, BSTEventSink* b);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(void* handle, void* out);  // 1402676c0
+extern "C" unsigned int* BSPointerHandleManager_GetHandle(void* param_1, TESObjectREFR* param_2);  // 14017e4b0
+extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
+namespace {
+struct RelGuard {
+    char* p;
+    __forceinline RelGuard() : p(0) {}
+    __forceinline ~RelGuard() {
+        if (p) {
+            char* obj = p + 0x20;
+            unsigned rc = _InterlockedExchangeAdd((volatile long*)(p + 0x28), -1);
+            if (((rc - 1) & 0x3ff) == 0)
+                ((NiRefObject*)obj)->DeleteThis();
+        }
+    }
+};
+}
+
+// sub_14064bc70  name: ChainExplosion::ProcessEvent  // src: LE_MAP (by vtable slot, confidence: high: slot 0x1 of BSTEventSink<BeamProjectileImpactEvent>; the LE vtable of the class has the same number of slots and this function there)
+// sub_14064bc70: init BSTArray-backed record from src, update float, push value into array slot, release refcounted handle.
+BSEventNotifyControl ChainExplosion::ProcessEvent(const BeamProjectileImpactEvent* src_ /* src: GUESS (medium) */, BSTEventSourceT<BeamProjectileImpactEvent>* listenerSet /* src: GUESS (low) */) {
+    SKD_FN(14064bc70);
+    BeamProjectileImpactEvent* src = (BeamProjectileImpactEvent*)src_;  // EVID1 w10: the typed parameter, read as before
+    Struct_14064bc70_self* self /* src: GUESS (medium) */ = (Struct_14064bc70_self*)(&static_cast<BSTEventSinkT<BeamProjectileImpactEvent>&>(*this));
+    RelGuard g;
+    // self offset 0x148 is the BSTEventSink subobject; null when self is that subobject
+    BSTEventSink* removeTarget /* src: GUESS (medium) */ = ((char*)self - 0x148) ? (BSTEventSink*)self : 0;  // src: GUESS (confidence: low) (read off the code: removeTarget -> BSTEventSink)
+    self->unk58 = 0;
+    self->unk4C = 0;
+    self->unk08 = ((unsigned*)src)[2];
+    self->unk0C = ((unsigned*)src)[3];
+    self->unk10 = ((unsigned*)src)[4];
+    sub_14064ced0(listenerSet, removeTarget);
+    unsigned handleId /* src: GUESS (medium) */ = self->unk30;
+    long long refOut /* src: GUESS (medium) */ = 0;
+    BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handleId, &refOut);
+    char* refObj /* src: GUESS (medium) */ = (char*)refOut;
+    g.p = refObj;
+    if (refObj) {
+        self->unk50 = self->unk50 - *(float*)fMagicChainExplosionEffectivenessDelta;
+        unsigned newHandle /* src: GUESS (medium) */;
+        BSPointerHandleManager_GetHandle(&newHandle, 0);
+        self->unk30 = newHandle;
+        void* allocFunctor /* src: GUESS (medium) */[2];
+        allocFunctor[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+        allocFunctor[1] = &self->unk18;
+        unsigned slot /* src: GUESS (medium) */ = BSTArrayBase_AddUninitialized(&self->unk28, allocFunctor,
+                                                                                self->unk20, 4);
+        if (slot != 0xFFFFFFFFu)
+            self->unk18[slot] = self->unk30;
+    }
+    return BSEventNotifyControl::kContinue;
+}

@@ -1,0 +1,55 @@
+// name: BSStringPool::LookupString  // src: GUESS (confidence: low) (locks a1+0x10, runs a query, unlocks, decrements a1+0x38 on hit, copies result string to out)
+// sub_1405f76e0: lock a1+0x10, query sub_1405fd110, unlock; on success decrement a1+0x38 and assign string to a4.
+#include <windows.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_1405f76e0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1405f76e0_a1 {
+    unsigned char _pad_0[0x8];
+    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char unk10[0x28];          // 10  src: SHAPE (embedded object: address only)
+    int unk38;                          // 38
+};
+static_assert(sizeof(Struct_1405f76e0_a1) == 0x3C, "Struct_1405f76e0_a1 layout");
+}
+
+// Opaque_1405f76e0_a3: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_1405f76e0_a3;
+
+struct BSStr;
+extern "C" void FreeBlockAndNull(void* pp);  // 14010d6a0
+extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
+extern "C" char sub_1405fd110(int a2 /* src: GUESS (low) */, const char* a3 /* src: GUESS (low) */, void* a1 /* src: GUESS (low) */, void* out /* src: GUESS (low) */, void* a1p8 /* src: GUESS (low) */);
+extern "C" char DAT_141b58020[];
+
+namespace {
+struct StrGuard {
+    void* p = nullptr;
+    int n = 0;
+    ~StrGuard() { FreeBlockAndNull(&p); }
+};
+}
+
+extern "C" long long sub_1405f76e0(Struct_1405f76e0_a1* a1 /* src: GUESS (low) */, unsigned a2 /* src: GUESS (low) */, Opaque_1405f76e0_a3* a3 /* src: GUESS (low) */, BSStr* outStr /* src: GUESS (medium) */) {
+    // One 0x18 stack object: a result buffer (+0x0) and a string guard (+0x8); sub_1405fd110 fills both.
+    struct {
+        unsigned char resultBuf[8];
+        StrGuard guard;
+    } scratch;  // src: GUESS (medium)
+    unsigned char(&resultBuf)[8] = scratch.resultBuf;  // src: GUESS (medium)
+    StrGuard& guard = scratch.guard;  // src: GUESS (medium)
+    CRITICAL_SECTION* lock = (CRITICAL_SECTION*)&a1->unk10;  // src: GUESS (medium)
+    EnterCriticalSection(lock);
+    unsigned char found = sub_1405fd110(a2, (const char*)a3, a1, &scratch, &a1->unk08);  // src: GUESS (medium)
+    if (lock)
+        LeaveCriticalSection(lock);
+    if (found) {
+        --a1->unk38;
+        const char* text = str_Empty_19;  // src: GUESS (medium)
+        if (guard.p)
+            text = (char*)guard.p;
+        BSString_Set_0d710(outStr, text, 0);
+    }
+    return found;  // src: GUESS (low)
+}

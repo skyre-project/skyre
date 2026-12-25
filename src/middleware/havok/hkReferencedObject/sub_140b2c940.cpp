@@ -1,0 +1,79 @@
+// name: hkbBehaviorLinkingUtils_RegisterBehaviorRecursive  // src: GUESS (confidence: medium) (loads a referenced behaviour by name once, puts it into the table and does the same for those it refers to)
+// Reconstructs sub_140b2c940: recursive object registration and child traversal.
+#include <stdint.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140b2c940_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140b2c940_a1 {
+    unsigned char _pad_0[0x80];
+    void* unk80;  // 80
+};
+static_assert(sizeof(Struct_140b2c940_a1) == 0x88, "Struct_140b2c940_a1 layout");
+}
+
+namespace {
+// Struct_140b2c940_item: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140b2c940_item {
+    unsigned char _pad_0[0x48];
+    unsigned long long unk48;           // 48
+    void* unk50;                        // 50
+};
+static_assert(sizeof(Struct_140b2c940_item) == 0x58, "Struct_140b2c940_item layout");
+}
+
+namespace {
+struct Tab140ab5b10;
+
+struct hkArrayTemp {
+    char** data;
+    int size;
+    int capacityAndFlags;
+};
+}  // namespace
+
+extern "C" unsigned long long hkCachedHashMap_findKey_b5750(char** t, const char* key);  // 140ab5750
+extern "C" void hkCachedHashMap_insert_b5b10(Tab140ab5b10* t, const char* key, void* val);
+extern "C" char* hkCachedHashMap_isValid(char* a, char* b, char* c);  // 140ab5ce0
+extern "C" long long sub_140aefb90(void* a1, void* a2, void* a3, unsigned a4, void* a5);
+
+extern "C" void* DAT_1420bce08;
+extern "C" char DAT_14325bc70[];
+extern "C" char DAT_14325cbc0[];
+
+extern "C" void sub_140b2c940(Struct_140b2c940_a1* a1, void* a2, const char* a3, void* a4, char** a5) {
+    hkArrayTemp arr;
+
+    char** tbl = a5;
+    unsigned long long idx = hkCachedHashMap_findKey_b5750(a5, a3);
+    hkCachedHashMap_isValid((char*)tbl, (char*)&a5, (char*)idx);
+    if (!(char)(uintptr_t)a5) {
+        (*(void (**)(void*, char*, void*, const char*, void*))(*(char**)a4 + 0x18))(
+            a4, (char*)a1, a2, a3, hkbBehaviorGraphClass);
+        hkCachedHashMap_insert_b5b10((Tab140ab5b10*)tbl, a3, a1);
+        void* v11 = a1->unk80;
+        int i = 0;
+        arr.capacityAndFlags = 0x80000000;
+        arr.data = 0;
+        arr.size = 0;
+        sub_140aefb90(hkbBehaviorReferenceGeneratorClass, v11, 0, 6, &arr);
+        if (arr.size > 0) {
+            uintptr_t offset = 0;
+            do {
+                Struct_140b2c940_item* item = (Struct_140b2c940_item*)*(char**)((char*)arr.data + offset);
+                uintptr_t childKey = (uintptr_t)item->unk48 & ~(uintptr_t)1;
+                char* childObj = (char*)item->unk50;
+                sub_140b2c940((Struct_140b2c940_a1*)childObj, a2, (const char*)childKey, a4, tbl);
+                ++i;
+                offset += 8;
+            } while (i < arr.size);
+        }
+        arr.size = 0;
+        if (arr.capacityAndFlags >= 0) {
+            (*(void (**)(void*, void*, unsigned int))((char*)hkContainerHeapAllocator_s_alloc + 0x20))(
+                &hkContainerHeapAllocator_s_alloc,
+                arr.data,
+                (arr.capacityAndFlags & 0x3FFFFFFF) << 3);
+        }
+    }
+}

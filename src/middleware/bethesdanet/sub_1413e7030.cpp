@@ -1,0 +1,31 @@
+// name: bnet::JsonNode::ReadFixedString  // src: GUESS (confidence: high) (calls bnet::JsonNode::Find for a (ptr,len) pair; on success resets a3 fields and calls FixedString::Append)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_1413e7030: calls sub_1413e6db0 for a (ptr,len) pair; on success resets a3 fields and calls sub_1413bae20.
+#include <windows.h>
+
+namespace {
+// Struct_1413e7030_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1413e7030_a3 {
+    unsigned char _pad_0[0x20];
+    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1413e7030_a3) == 0x28, "Struct_1413e7030_a3 layout");
+}
+
+extern "C" int bnet_JsonNode_Find(void* a1, void* a2, unsigned long long* out, int flag);  // 1413e6db0
+extern "C" void FixedString_Append_bae20(unsigned long long* a1, const char* a2, unsigned long long a3);  // 1413bae20
+
+extern "C" int sub_1413e7030(void* object /* src: GUESS (low) */, void* a2, Struct_1413e7030_a3* a3) {
+    unsigned long long out[2] = {0, 0};
+    int r = bnet_JsonNode_Find(object, a2, out, 1);
+    if (r == 0) {
+        unsigned long long stringStart = out[0];
+        unsigned long long v5 = out[1];
+        ((unsigned long long*)a3)[3] = 0;
+        *(unsigned char*)&a3->unk20 = r;
+        ((unsigned long long*)a3)[1] = ((unsigned long long*)a3)[0];
+        FixedString_Append_bae20((unsigned long long*)a3, (const char*)stringStart, v5);
+        return 0;
+    }
+    return r;
+}

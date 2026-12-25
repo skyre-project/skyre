@@ -1,0 +1,36 @@
+#include "types/hkContainerHeapAllocator__Allocator.h"
+#include "global_names.h"  // global names
+struct Opaque_1410eb920_subObj;
+// name: UhkContainerHeapAllocator::FreeBuffer  // src: GUESS (confidence: medium) (frees heap buffer via allocator slot 0x20 using count*0x14, then resets count and pointer)
+// sub_1410eb920: release two optional sub-objects, free the 0x14-stride buffer via vtable slot 0x20, reset fields.
+
+namespace {
+// Struct_1410eb920_base: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1410eb920_base {
+    void* unk00;                        // 00
+    unsigned int unk08;                 // 08
+    unsigned int unk0C;                 // 0C
+    void* unk10;                        // 10
+    void* unk18;                        // 18
+};
+static_assert(sizeof(Struct_1410eb920_base) == 0x20, "Struct_1410eb920_base layout");
+}
+extern "C" void sub_1410ebd60(void*, int);  // ReleaseObjectWithDeleteFlags
+extern "C" char DAT_1420bce08[];
+
+extern "C" void sub_1410eb920(Struct_1410eb920_base* self /* src: GUESS (high) */) {
+    Struct_1410eb920_base* base = self;  // src: GUESS (medium)
+    Opaque_1410eb920_subObj* subObj = (Opaque_1410eb920_subObj*)(base->unk10);  // src: GUESS (medium)
+    if (subObj)
+        sub_1410ebd60(subObj, 1);
+    subObj = (Opaque_1410eb920_subObj*)(base->unk18);
+    if (subObj)
+        sub_1410ebd60(subObj, 1);
+    unsigned countAndFlags = base->unk0C;  // src: GUESS (medium)
+    base->unk08 = 0;
+    // High bit set means no buffer is owned; otherwise low 30 bits give the element count.
+    if ((int)countAndFlags >= 0)
+        ((void* (*)(void*, void*, unsigned))(*(hkContainerHeapAllocator__Allocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)(hkContainerHeapAllocator_s_alloc, base->unk00, 0x14 * (countAndFlags & 0x3fffffff));
+    base->unk0C = 0x80000000u;
+    base->unk00 = 0;
+}

@@ -1,0 +1,35 @@
+// name: ResetSubobjectState  // src: GUESS (confidence: low) (zeroes fields at +0x128 offset, copies a qword to +0x8, then tail-calls a helper with the subobject)
+// sub_1413188e0: resets sub-object at +0x128 and tail-calls sub_141270950
+#include <stdint.h>
+
+namespace {
+// Struct_1413188e0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1413188e0_a1 {
+    unsigned char _pad_0[0x128];
+    unsigned char unk128[0x8];  // 128  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1413188e0_a1) == 0x130, "Struct_1413188e0_a1 layout");
+}
+
+namespace {
+// Struct_1413188e0_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1413188e0_p {
+    unsigned long long unk00;           // 00
+    unsigned long long unk08;           // 08
+    unsigned char _pad_10[0x8];
+    unsigned long long unk18;           // 18
+    unsigned char unk20;                // 20
+    unsigned char _pad_21[0x7];
+};
+static_assert(sizeof(Struct_1413188e0_p) == 0x28, "Struct_1413188e0_p layout");
+}
+
+extern "C" void FixedString_Assign_OrWarn_70950(void* a1, long long a2);  // 141270950
+
+extern "C" void sub_1413188e0(Struct_1413188e0_a1* a1, long long a2) {
+    Struct_1413188e0_p* p = (Struct_1413188e0_p*)&a1->unk128;
+    p->unk18 = 0;
+    p->unk20 = 0;
+    p->unk08 = p->unk00;
+    FixedString_Assign_OrWarn_70950(p, a2);
+}

@@ -1,0 +1,44 @@
+// name: bnet::Mods::SearchCuratedListsRequest::Base::SetMessageIfEmpty  // src: GUESS (confidence: medium) (slot 6 of its vtable: stores the message text of the answer when it has none; class named after the one behind it, SearchCuratedListsRequest)
+// sub_14136a830 -- if the string slot at +0x2b0 of the service object (+0x23028) is empty, reset it (+8 = 0, +0x10 = 0)
+// and assign a2 through sub_141328a50.
+// retail runs it before the main menu. From the bytes.
+
+namespace {
+// Struct_14136a830_o: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14136a830_o {
+    unsigned char _pad_0[0x2B0];
+    unsigned char unk2B0[0x8];          // 2B0  src: SHAPE (embedded object: address only)
+    void* unk2B8;                       // 2B8
+};
+static_assert(sizeof(Struct_14136a830_o) == 0x2C0, "Struct_14136a830_o layout");
+}
+
+namespace {
+// Struct_14136a830_s: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14136a830_s {
+    unsigned char _pad_0[0x8];
+    void* unk08;                        // 08
+    unsigned char unk10;                // 10
+    unsigned char _pad_11[0x7];
+};
+static_assert(sizeof(Struct_14136a830_s) == 0x18, "Struct_14136a830_s layout");
+}
+
+namespace {
+// Struct_14136a830_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14136a830_self {
+    unsigned char _pad_0[0x23028];
+    char* unk23028;  // 23028
+};
+static_assert(sizeof(Struct_14136a830_self) == 0x23030, "Struct_14136a830_self layout");
+}
+extern "C" void FixedString_Append_28a50(char* a1, const char* a2);  // 141328a50
+
+extern "C" void sub_14136a830(Struct_14136a830_self* self, const char* a2) {
+    Struct_14136a830_o* o = (Struct_14136a830_o*)self->unk23028;
+    if (o->unk2B8) return;
+    Struct_14136a830_s* s = (Struct_14136a830_s*)&o->unk2B0;
+    s->unk08 = nullptr;
+    s->unk10 = 0;
+    FixedString_Append_28a50((char*)s, a2);
+}

@@ -1,0 +1,40 @@
+// name: bnet::Session::GameCodeAuthRequest::GameCodeAuthRequest  // src: FO4_PDB (bnet::Session::GameCodeAuthRequest::GameCodeAuthRequest, obj ?, string sim 0.84)
+// Constructs a game-code-login object: base init, vtable store, sub-object init and setup calls; returns this.
+#include <windows.h>
+#include <stddef.h>
+
+namespace {
+// Struct_1414354e0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1414354e0_a1 {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x21FB0];
+    unsigned char unk21FB8[0x8];  // 21FB8  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1414354e0_a1) == 0x21FC0, "Struct_1414354e0_a1 layout");
+}
+
+struct Q;
+
+extern "C" char DAT_141b16298[];
+extern "C" char str_141b16258[];
+extern "C" char str_141b0cb74[];
+
+extern "C" void SessionTokenRequest_ctor(void* self, void* s, int z, long long r9, unsigned int n);  // 14145a330
+extern "C" void JsonWriter_WriteTextMember(void* self, void* a, void* b);  // 14128ab20
+extern "C" void JsonWriter_BeginObject(char* self);  // 141301070
+extern "C" void JsonWriter_EndObject(Q* self);  // 1413010b0
+extern "C" void sub_1413d4330(long long param_1, void* param_2);
+
+extern "C" void* sub_1414354e0(Struct_1414354e0_a1* self, void* a2, long long a3) {
+    try {
+        SessionTokenRequest_ctor(self, str_141b16258, 0, a3, 0x10);
+        self->unk00 = DAT_141b16298;
+        sub_1413d4330((long long)self, str_141b0cb74);
+        JsonWriter_BeginObject((char*)&self->unk21FB8);
+        JsonWriter_WriteTextMember(&self->unk21FB8, str_141b0cb74, a2);
+        JsonWriter_EndObject((Q*)&self->unk21FB8);
+    } catch (...) {
+        throw;
+    }
+    return self;
+}

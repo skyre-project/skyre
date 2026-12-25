@@ -1,0 +1,34 @@
+// CombatPathingGoalPolicySearch -- the class owns functions of the original (names from its link map / debug information); its members are known in part (below)
+// Declares the methods of src/game/ai/combat/CombatPathingGoalPolicySearch.cpp;
+// keep it in step with the class file.
+#pragma once
+#include <stddef.h>
+#include <stdint.h>
+#include "skd.h"
+
+struct CombatNavmeshSearchT;  // classhdr: method type
+struct BGSSaveGameBuffer;  // classhdr: method type
+struct BGSLoadGameBuffer;  // classhdr: method type
+struct CombatPathingGoalPolicySearch {
+    SKD_METHOD long long Setup(CombatNavmeshSearchT* ctx /* src: GUESS (low) */); // sub_1408c98c0
+    SKD_METHOD void* SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (high) */); // sub_1408c9a50
+    SKD_METHOD void* LoadGame(BGSLoadGameBuffer* apLoadGameBuffer /* name src: FO4_PDB */); // sub_1408c9b10
+    SKD_METHOD long long sub_1408c9bc0(void* arPolicy__p); // sub_1408c9bc0
+    SKD_METHOD void Destruct_1408ce7d0();               // sub_1408ce7d0
+    static SKD_METHOD int GetClassType();               // sub_1408cfa70
+
+    // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
+    uint32_t unk00;                          // 00
+    unsigned char _pad_4[0x4];
+    void* unk08;                             // 08
+    void* unk10;                             // 10
+    unsigned char _pad_18[0x8];
+    uint32_t unk20;                          // 20
+    unsigned char _pad_24[0x4];
+    uint32_t searchLocation;                 // 28  // src: FO4_PDB (confidence: medium) (CombatPathingGoalPolicySearch::SearchLocation)
+    uint32_t unk2C;                          // 2C
+    uint32_t unk30;                          // 30
+    unsigned char _pad_34[0x4];
+    void* unk38;                             // 38
+};
+static_assert(offsetof(CombatPathingGoalPolicySearch, unk38) == 0x38, "CombatPathingGoalPolicySearch layout");

@@ -1,0 +1,21 @@
+// name: GASAsBroadcasterCtorFunction::GASAsBroadcasterCtorFunction  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.833, 1 matched callees agree; declared GASAsBroadcasterCtorFunction::GASAsBroadcasterCtorFunction(GASStringContext *))
+#include "types/GASAsBroadcasterCtorFunction.h"
+#include <windows.h>
+#include "types/GASCFunctionObject.h"
+// Opaque_140db8970_a2: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_140db8970_a2;
+
+extern "C" GASCFunctionObject* GASCFunctionObject_ctor_16080(void** self, void** str, void* owner);  // 140d16080
+extern "C" void GASNameFunction_AddConstMembers(void** reg, long long* ctx, long long* list, unsigned char flag);  // 140d1d920
+extern "C" void GASAsBroadcasterCtorFunction_GlobalCtor(char* a1);  // 140db9510
+extern "C" char DAT_141a349a0[];
+extern "C" char DAT_141a34a28[];
+extern "C" char DAT_141a34640[];
+
+extern "C" void** sub_140db8970(GASAsBroadcasterCtorFunction* a1, Opaque_140db8970_a2** a2) {
+    GASCFunctionObject_ctor_16080((void**)a1, (void**)a2, (void*)GASAsBroadcasterCtorFunction_GlobalCtor);
+    ((void**)a1)[0] = DAT_141a349a0;
+    a1->unk20 = DAT_141a34a28;
+    GASNameFunction_AddConstMembers(&a1->unk20, (long long*)a2, (long long*)DAT_141a34640, 7);
+    return (void**)a1;
+}

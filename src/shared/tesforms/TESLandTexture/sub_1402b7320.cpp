@@ -1,0 +1,50 @@
+// name: BSSimpleList<TESGrass *>::~BSSimpleList<TESGrass *>  // src: FO4_PDB (??1?$BSSimpleList@PEAVTESGrass@@@@QEAA@XZ, best candidate within its source file (tools: small pool), confidence: low: score 12.1, 9.4 above the next one)
+// Recursively walks and releases a linked node chain rooted at chainHead (head at +0, list at +8).
+struct Opaque_1402b7320_retval;
+
+namespace {
+struct Struct_1402b7320_chainHead;
+}
+
+namespace {
+// Struct_1402b7320_chainHead: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1402b7320_chainHead {
+    void* unk00;                        // 00
+    Struct_1402b7320_chainHead* unk08;  // 08
+};
+static_assert(sizeof(Struct_1402b7320_chainHead) == 0x10, "Struct_1402b7320_chainHead layout");
+}
+
+namespace {
+// Struct_1402b7320_chain: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1402b7320_chain {
+    void* unk00;                        // 00
+    void* unk08;                        // 08
+};
+static_assert(sizeof(Struct_1402b7320_chain) == 0x10, "Struct_1402b7320_chain layout");
+}
+extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
+extern "C" void* sub_1402b7320(Struct_1402b7320_chainHead* chainHead /* src: GUESS (medium) */);
+
+extern "C" void* sub_1402b7320(Struct_1402b7320_chainHead* chainHead /* src: GUESS (medium) */) {
+    Struct_1402b7320_chain* chain = (Struct_1402b7320_chain*)chainHead;  // src: GUESS (medium)
+    Struct_1402b7320_chainHead* node = (Struct_1402b7320_chainHead*)chain->unk08;  // src: GUESS (medium)
+    Opaque_1402b7320_retval* retval;  // src: GUESS (low)
+    if (node) {
+        do {
+            retval = (Opaque_1402b7320_retval*)((char*)&node->unk08);
+            node = node->unk08;
+            *(void**)retval = 0;
+            Struct_1402b7320_chainHead* child = (Struct_1402b7320_chainHead*)chain->unk08;  // src: GUESS (medium)
+            if (child) {
+                sub_1402b7320(child);
+                retval = (Opaque_1402b7320_retval*)(((void* (*)(void*, unsigned))operator_delete_sized)(child, 0x10));
+            }
+            chain->unk08 = node;
+        } while (node);
+        chain->unk00 = 0;
+    } else {
+        chain->unk00 = 0;
+    }
+    return retval;  // src: GUESS (low)
+}

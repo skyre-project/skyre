@@ -1,0 +1,23 @@
+// name: bnet::Subscription::Owner::~Owner  // src: GUESS (confidence: medium) (Dtor-style thunk: set vtbl 0x1ae87c8, DeleteCriticalSection(this+0x10), set vtbl 0x1ae87c0, return dword [this+8])
+// Dtor-style thunk: set vtbl 0x1ae87c8, DeleteCriticalSection(this+0x10), set vtbl 0x1ae87c0, return dword [this+8].
+
+namespace {
+// Struct_14130a360_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14130a360_a1 {
+    void* unk00;                        // 00
+    unsigned int unk08;                 // 08
+    unsigned char _pad_C[0x4];
+    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_14130a360_a1) == 0x18, "Struct_14130a360_a1 layout");
+}
+extern "C" char DAT_141ae87c8[];
+extern "C" char DAT_141ae87c0[];
+extern "C" void bnet_CriticalSection_dtor(void* cs);  // 1412ed480: DeleteCriticalSection thunk
+
+extern "C" unsigned int sub_14130a360(Struct_14130a360_a1* a1) {
+    a1->unk00 = DAT_141ae87c8;
+    bnet_CriticalSection_dtor(&a1->unk10);  // the critical section at +0x10 (retail: add rcx,0x10); was called with no argument
+    a1->unk00 = DAT_141ae87c0;
+    return a1->unk08;
+}

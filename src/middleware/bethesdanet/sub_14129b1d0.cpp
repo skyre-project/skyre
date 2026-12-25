@@ -1,0 +1,35 @@
+// name: bnet_std::Functional::CopyableCallable::Move_14129b1d0  // src: EXE (RTTI: vtable slot 3 of bnet_std::detail::FunctionImpl<>::CopyableCallable<>)
+// Moves a 16-byte pair out of sub_1412991d0's result into *out, zeroes the source, then runs the deferred callback in the scope guard.
+#include <windows.h>
+
+namespace {
+// Struct_14129b1d0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14129b1d0_self {
+    unsigned char _pad_0[0x8];
+    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_14129b1d0_self) == 0x10, "Struct_14129b1d0_self layout");
+}
+
+extern "C" long long* bnet_std_Functional_ctor_991d0(void* out, void* self, void* a3, unsigned long long a4);  // 1412991d0
+
+namespace {
+struct Guard {
+    long long arg;
+    void (*fn)(long long);
+    ~Guard() {
+        if (fn)
+            fn(arg);
+    }
+};
+}
+
+extern "C" long long* sub_14129b1d0(Struct_14129b1d0_self* self, long long* out, void* a3, unsigned long long a4) {
+    Guard g;
+    long long* functional = bnet_std_Functional_ctor_991d0(&g.arg, &self->unk08, a3, a4);
+    out[0] = functional[0];
+    out[1] = functional[1];
+    functional[0] = 0;
+    functional[1] = 0;
+    return out;
+}

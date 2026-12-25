@@ -1,0 +1,644 @@
+// name: hkpContinuousSimulation::simulateToi  // src: HAVOK_SDK (the callees / constants / strings it shares with a function of a neighbour's object 0.297, 3 matched callees agree; declared void hkpContinuousSimulation::simulateToi(hkpWorld *,hkpToiEvent &,float,float))
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_1410d70c0: Havok TOI event solver and contact/response dispatcher
+#include "types/hkMemoryRouter.h"
+#include "types/Struct_1410d70c0.h"
+#include "types/hkpWorld.h"
+#include <windows.h>
+#include <intrin.h>
+#include <stdint.h>
+#include <stddef.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_1410d70c0_unk18_b: the fields this code uses; src: SHAPE (2 accesses, class not known)
+struct Struct_1410d70c0_unk18_b {
+    unsigned char _pad_0[0x130];
+    long long unk130;  // 130
+};
+}
+
+namespace {
+// Struct_1410d70c0_position: the fields this code uses; src: SHAPE (5 accesses, class not known)
+struct Struct_1410d70c0_position {
+    unsigned char _pad_0[0x10];
+    long long unk10;                    // 10
+    long long unk18;                    // 18
+    long long unk20;                    // 20
+};
+}
+
+namespace {
+// Struct_1410d70c0_unk18: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1410d70c0_unk18 {
+    unsigned char _pad_0[0xF8];
+    unsigned int unkF8;  // F8
+};
+static_assert(sizeof(Struct_1410d70c0_unk18) == 0xFC, "Struct_1410d70c0_unk18 layout");
+}
+
+namespace {
+// Struct_1410d70c0_DAT_1420bce08: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1410d70c0_DAT_1420bce08 {
+    unsigned char _pad_0[0x20];
+    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1410d70c0_DAT_1420bce08) == 0x28, "Struct_1410d70c0_DAT_1420bce08 layout");
+}
+
+namespace {
+// Struct_1410d70c0_v16: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1410d70c0_v16 {
+    unsigned char _pad_0[0x68];
+    unsigned int unk68;  // 68
+};
+static_assert(sizeof(Struct_1410d70c0_v16) == 0x6C, "Struct_1410d70c0_v16 layout");
+}
+
+namespace {
+// Struct_1410d70c0_p1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1410d70c0_p1 {
+    char* unk00;                        // 00
+    unsigned int unk08;                 // 08
+    unsigned char _pad_C[0x4];
+    char* unk10;                        // 10
+    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1410d70c0_p1) == 0x20, "Struct_1410d70c0_p1 layout");
+}
+
+namespace {
+// Struct_1410d70c0_p2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1410d70c0_p2 {
+    char* unk00;                        // 00
+    unsigned int unk08;                 // 08
+    unsigned char _pad_C[0x4];
+    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1410d70c0_p2) == 0x18, "Struct_1410d70c0_p2 layout");
+}
+
+namespace {
+// Struct_1410d70c0_p3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1410d70c0_p3 {
+    char* unk00;                        // 00
+    unsigned int unk08;                 // 08
+    unsigned char _pad_C[0x4];
+    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1410d70c0_p3) == 0x18, "Struct_1410d70c0_p3 layout");
+}
+
+namespace {
+// Struct_1410d70c0_v15: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1410d70c0_v15 {
+    unsigned char _pad_0[0x130];
+    Struct_1410d70c0_v16* unk130;  // 130
+    unsigned char _pad_138[0x28];
+    unsigned char unk160;  // 160
+    unsigned char _pad_161[0x7];
+};
+static_assert(sizeof(Struct_1410d70c0_v15) == 0x168, "Struct_1410d70c0_v15 layout");
+}
+
+namespace {
+// Struct_1410d70c0_v23: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1410d70c0_v23 {
+    unsigned char _pad_0[0x130];
+    long long unk130;  // 130
+    unsigned char _pad_138[0x28];
+    unsigned char unk160;  // 160
+    unsigned char _pad_161[0x7];
+};
+static_assert(sizeof(Struct_1410d70c0_v23) == 0x168, "Struct_1410d70c0_v23 layout");
+}
+
+namespace {
+// Struct_1410d70c0_v29: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1410d70c0_v29 {
+    unsigned char _pad_0[0xFC];
+    unsigned short unkFC;  // FC
+    unsigned char _pad_FE[0x32];
+    long long unk130;  // 130
+};
+static_assert(sizeof(Struct_1410d70c0_v29) == 0x138, "Struct_1410d70c0_v29 layout");
+}
+
+namespace {
+// Struct_1410d70c0_v31: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1410d70c0_v31 {
+    unsigned char _pad_0[0x130];
+    long long unk130;  // 130
+    unsigned char _pad_138[0x28];
+    unsigned char unk160;  // 160
+    unsigned char _pad_161[0x7];
+};
+static_assert(sizeof(Struct_1410d70c0_v31) == 0x168, "Struct_1410d70c0_v31 layout");
+}
+
+namespace {
+// Struct_1410d70c0_v48: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1410d70c0_v48 {
+    unsigned char _pad_0[0x10];
+    unsigned long long unk10;  // 10
+};
+static_assert(sizeof(Struct_1410d70c0_v48) == 0x18, "Struct_1410d70c0_v48 layout");
+}
+
+namespace {
+// Struct_1410d70c0_v54: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1410d70c0_v54 {
+    char* unk00;                        // 00
+    unsigned int unk08;                 // 08
+    unsigned char _pad_C[0x4];
+    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1410d70c0_v54) == 0x18, "Struct_1410d70c0_v54 layout");
+}
+
+namespace {
+// Struct_1410d70c0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1410d70c0_a1 {
+    long long unk00;  // 00
+    unsigned char _pad_8[0x10];
+    long long unk18;  // 18
+    unsigned char _pad_20[0x20];
+    unsigned char unk40[0x10];  // +40
+    unsigned char unk50[0x10];  // +50
+    long long unk60;  // 60
+};
+static_assert(sizeof(Struct_1410d70c0_a1) == 0x68, "Struct_1410d70c0_a1 layout");
+}
+
+namespace {
+// Struct_1410d70c0_tls1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1410d70c0_tls1 {
+    unsigned char _pad_0[0x8];
+    unsigned long long unk08;  // 08
+    unsigned char _pad_10[0x8];
+    unsigned long long unk18;  // 18
+};
+static_assert(sizeof(Struct_1410d70c0_tls1) == 0x20, "Struct_1410d70c0_tls1 layout");
+}
+
+namespace {
+// Struct_1410d70c0_tls2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1410d70c0_tls2 {
+    unsigned char _pad_0[0x8];
+    unsigned long long unk08;  // 08
+    unsigned char _pad_10[0x8];
+    unsigned long long unk18;  // 18
+};
+static_assert(sizeof(Struct_1410d70c0_tls2) == 0x20, "Struct_1410d70c0_tls2 layout");
+}
+
+namespace {
+// Struct_1410d70c0_tls3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1410d70c0_tls3 {
+    unsigned char _pad_0[0x8];
+    unsigned long long unk08;  // 08
+    unsigned char _pad_10[0x8];
+    unsigned long long unk18;  // 18
+};
+static_assert(sizeof(Struct_1410d70c0_tls3) == 0x20, "Struct_1410d70c0_tls3 layout");
+}
+
+namespace {
+// Struct_1410d70c0_v28_ptr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1410d70c0_v28_ptr {
+    unsigned long long unk00;           // 00
+    unsigned long long unk08;           // 08
+};
+static_assert(sizeof(Struct_1410d70c0_v28_ptr) == 0x10, "Struct_1410d70c0_v28_ptr layout");
+}
+
+namespace {
+// Struct_1410d70c0_v51: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1410d70c0_v51 {
+    unsigned char _pad_0[0xF0];
+    unsigned int unkF0;                 // F0
+    unsigned int unkF4;                 // F4
+    unsigned int unkF8;                 // F8
+    unsigned char _pad_FC[0x4];
+    unsigned char unk100;  // 100
+    unsigned char _pad_101[0xF];
+    unsigned int unk110;  // 110
+    unsigned char _pad_114[0x4];
+};
+static_assert(sizeof(Struct_1410d70c0_v51) == 0x118, "Struct_1410d70c0_v51 layout");
+}
+
+namespace {
+// Struct_1410d70c0_v8: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1410d70c0_v8 {
+    long long unk00;                    // 00
+    int unk08;                          // 08
+    unsigned char _pad_C[0x4];
+};
+static_assert(sizeof(Struct_1410d70c0_v8) == 0x10, "Struct_1410d70c0_v8 layout");
+}
+
+// 16 bytes kept at a 4/8-aligned offset by retail: __m128 & co would force 16-byte alignment and shift the
+// fields after them, so these hold the bytes and convert with unaligned loads / stores
+struct M128U {
+    float v[4];
+    M128U() = default;
+    __forceinline M128U(__m128 x) { _mm_storeu_ps(v, x); }
+    __forceinline operator __m128() const { return _mm_loadu_ps(v); }
+    __forceinline M128U& operator=(__m128 x) {
+        _mm_storeu_ps(v, x);
+        return *this;
+    }
+};
+struct M128IU {
+    float v[4];
+    M128IU() = default;
+    __forceinline M128IU(__m128i x) { _mm_storeu_si128((__m128i*)v, x); }
+    __forceinline operator __m128i() const { return _mm_loadu_si128((const __m128i*)v); }
+    __forceinline M128IU& operator=(__m128i x) {
+        _mm_storeu_si128((__m128i*)v, x);
+        return *this;
+    }
+};
+struct M128DU {
+    float v[4];
+    M128DU() = default;
+    __forceinline M128DU(__m128d x) { _mm_storeu_pd((double*)v, x); }
+    __forceinline operator __m128d() const { return _mm_loadu_pd((const double*)v); }
+    __forceinline M128DU& operator=(__m128d x) {
+        _mm_storeu_pd((double*)v, x);
+        return *this;
+    }
+};
+
+namespace {
+struct RefObj;
+struct Lifo {
+    void* v0;
+    void* v1;
+    int slabSize;
+    int pad;
+    char* cur;
+    void* end;
+    char* firstNonLifo;
+};
+
+struct TimeStepInfo {
+    float startTime;
+    float endTime;
+    float deltaTime;
+    float invDeltaTime;
+};
+
+struct ToiConfig {
+    M128IU v0;
+    uint32_t v10;
+    uint32_t v14;
+    uint64_t v18;
+    uint32_t v20;
+    uint32_t pad24;
+    M128U v28;
+};
+static_assert(sizeof(ToiConfig) == 0x38, "ToiConfig layout");
+static_assert(offsetof(ToiConfig, v28) == 0x28, "ToiConfig layout");
+
+struct BitField {
+    char* words;
+    uint32_t numBits;
+    uint32_t pad;
+};
+
+struct StepParams {
+    float f0;
+    float f4;
+    float f8;
+    float fc;
+    float f10;
+    uint32_t u14;
+    float f18;
+    uint32_t u1c;
+    float f20;
+    uint32_t u24;
+    float f28;
+    uint8_t pad2c[0x24];
+    uint32_t u50;
+    uint32_t u54;
+    uint64_t pad58;
+    __m128 v60;
+    uint64_t pad70[2];
+    uint64_t u80;
+};
+
+struct SolverInfo {
+    uint32_t u0;
+    uint32_t u4;
+    uint32_t u8;
+    float fc;
+    __m128 v10;
+    __m128 v20;
+    __m128 v30;
+    __m128 v40;
+    float f50;
+    uint32_t u54;
+    float f58;
+    uint32_t u5c;
+    uint8_t pad60[0xAC];
+    float f10c;
+    float f110;
+    uint32_t u114;
+    uint32_t u118;
+    float f11c;
+    uint32_t u120;
+    uint32_t u124;
+    float f128;
+    uint32_t u12c;
+};
+
+struct InplaceArray {
+    uint64_t* data;
+    uint32_t size;
+    int32_t capacityAndFlags;
+    uint64_t storage[64];
+};
+}  // namespace
+
+extern "C" __m128i DAT_141a96420;
+extern "C" __m128 DAT_141a96430;
+extern "C" __m128 DAT_141a96440;
+extern "C" float DAT_141b5be28;
+extern "C" float DAT_141b5be00;
+extern "C" float DAT_141a96410;
+extern "C" float DAT_141a96408;
+extern "C" float DAT_141a9640c;
+extern "C" float DAT_141a96404;
+extern "C" uint32_t DAT_14325a8e0;
+extern "C" uint32_t DAT_14325a844;
+extern "C" uint32_t DAT_143271428;
+extern "C" void* DAT_1420bce08;
+extern "C" char str_141a963d4[];
+extern "C" char str_141a963e0[];
+extern "C" char str_141a963f0[];
+extern "C" char str_141a960f0[];
+extern "C" char str_1419ba240[];
+
+extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
+extern "C" void hkReferencedObject_addReferences(char** a1, unsigned int a2, int a3);  // 140aa28b0
+extern "C" void hkReferencedObject_removeReferences(char* a1, int a2, int a3);  // 140aa29b0
+extern "C" void* hkLifoAllocator_allocateFromNewSlab(Lifo* self, int n0);  // 140aa31a0
+extern "C" void hkLifoAllocator_slowBlockFree(Lifo* self, void* p, int n);  // 140aa3430
+extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);  // 140aa3c80
+extern "C" void hkString_memSet(char* a, char* b, char* c);  // 140aa5f90
+extern "C" float sub_140b5b3c0(char* a);
+extern "C" void hkpWorld_executePendingOperations(char* a);  // 140b5c3e0
+extern "C" void hkpWorld_executePendingBodyOperations(char* a);  // 140b5c400
+extern "C" __int64 hkpConstraintSolverSetup_internalInitializeConstraintSolverResources(__int64 a1, __int64 a2, __int64 a3, __int64 a4, int a5, const void* a6, float* a7, __int64* a8);  // 140b894b0
+extern "C" void EmptyFunction_89650(void* a1);  // 140b89650
+extern "C" void hkpToiEvent_assign(void* a1, void* a2);  // 1410d9d10
+extern "C" int hkLs_localizedSolveToi(void* a1, void* a2, Struct_1410d70c0* a3, __int64 a4, hkpWorld* a5, void* a6, void* a7, float a8);  // 1410d7a70
+extern "C" void hkpContinuousSimulation_collideEntitiesBroadPhaseContinuous(__int64 a1, void* a2, unsigned int a3, hkpWorld* a4, void* a5);  // 1410d4790
+
+extern "C" uint64_t* sub_1410d70c0(Struct_1410d70c0_a1* self, hkpWorld* world, Struct_1410d70c0* event, float physicsDeltaTime, float rotateNormal) {
+    ToiConfig cfg;
+    cfg.v0 = _mm_load_si128(&DAT_141a96420);
+    cfg.v10 = 4;
+    cfg.v14 = 4;
+    cfg.v28 = _mm_setzero_ps();
+    cfg.v18 = 0;
+    cfg.v20 = 0;
+
+    Struct_1410d70c0_v8* toiEvents = (Struct_1410d70c0_v8*)&self->unk40[0];
+    __int64 unk60 = self->unk60;
+    uint64_t* result = (uint64_t*)(*(__int64(__fastcall**)(__int64, __int64, __int64, ToiConfig*))(*(__int64*)unk60 + 0x18))(
+        unk60, (__int64)event, (__int64)toiEvents, &cfg);
+
+    if ((uint32_t)(uintptr_t)result == 1)
+        return result;
+
+    ++((Struct_1410d70c0_unk18*)self->unk18)->unkF8;
+
+    TimeStepInfo ts;
+    ts.startTime = event->unk00;
+
+    InplaceArray arr;
+    arr.data = arr.storage;
+    arr.size = 0;
+    arr.capacityAndFlags = 0x80000040;
+
+    ts.endTime = sub_140b5b3c0((char*)world);
+    float dt = ts.endTime - ts.startTime;
+    float one = kFloat_1_copy10;
+    float invDt = one / dt;
+    ts.deltaTime = dt;
+    ts.invDeltaTime = invDt;
+
+    SolverInfo sinfo;
+    hkpToiEvent_assign(&sinfo, (void*)&world->dynamicsStepInfo.solverInfo.one);
+
+    float inverseDeltaTime = sinfo.f11c;
+    StepParams sp;
+    uint64_t violatedConstraints = (uint64_t)world->violatedConstraintArray;
+    float f_be00 = kFloat_0p25;
+    sinfo.v10 = _mm_setzero_ps();
+    sinfo.v20 = _mm_setzero_ps();
+    sinfo.f58 = DAT_141a96410;
+    sinfo.v30 = DAT_141a96430;
+    sp.u80 = violatedConstraints;
+
+    float invA4 = one / physicsDeltaTime;
+    sinfo.u114 = 1;
+    sinfo.u118 = 1;
+    sinfo.u120 = 0x3F800000;
+    sinfo.u4 = 0x3F000000;
+    sinfo.u8 = 0x3FB33333;
+    sinfo.u54 = 0x3EB6DB6E;
+    sinfo.u5c = 0x3E36DB6E;
+    sp.u14 = 0x3F800000;
+    sp.u50 = 0x3F000000;
+    sp.u54 = 0x3FB33333;
+    sp.u24 = 0x3FB33333;
+
+    sp.f4 = inverseDeltaTime * physicsDeltaTime;
+    sinfo.fc = f_be00;
+    sp.f20 = invA4 * DAT_141a96408;
+    sinfo.f50 = DAT_141a9640c;
+    sinfo.v40 = DAT_141a96440;
+    sp.fc = ts.deltaTime;
+    __m128 v94_vec = _mm_set_ss(sinfo.f128);
+    sinfo.f110 = invA4;
+    sp.f8 = invA4;
+    float scaledInvA4 = invA4 * DAT_141a96404;
+    sp.v60 = _mm_shuffle_ps(v94_vec, v94_vec, 0);
+    sinfo.f10c = physicsDeltaTime;
+    sp.f0 = physicsDeltaTime;
+    sp.f18 = inverseDeltaTime;
+    sp.f28 = scaledInvA4;
+    sp.f10 = ts.invDeltaTime;
+
+    __int64 solverBuf[25];
+    Struct_1410d70c0_v28_ptr* v28_ptr = (Struct_1410d70c0_v28_ptr*)&cfg.v28;
+    hkpConstraintSolverSetup_internalInitializeConstraintSolverResources((__int64)&ts, (__int64)&sinfo, (__int64)&sp, cfg.v18, cfg.v20, (const void*)v28_ptr->unk00, (float*)v28_ptr->unk08, solverBuf);
+
+    Struct_1410d70c0_tls1* tls1 = (Struct_1410d70c0_tls1*)TlsGetValue(hkMonitorStream_m_instance);
+    Struct_1410d70c0_p1* p1 = (Struct_1410d70c0_p1*)tls1->unk08;
+    if ((uint64_t)p1 < tls1->unk18) {
+        p1->unk00 = str_141a963d4;
+        p1->unk10 = str_141a963e0;
+        p1->unk08 = __rdtsc();
+        tls1->unk08 = (uint64_t)&p1->unk18;
+    }
+
+    Struct_1410d70c0_v15* unk10 = (Struct_1410d70c0_v15*)event->unk10;
+    Struct_1410d70c0_v16* v16;
+    if (unk10->unk160 == 5)
+        v16 = (Struct_1410d70c0_v16*)*(__int64*)&((Struct_1410d70c0_unk18_b*)event->unk18)->unk130;
+    else
+        v16 = unk10->unk130;
+
+    uint32_t unk68 = v16->unk68;
+    hkMemoryRouter* lifo1 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    int v19 = (unk68 + 0x7F) & ~0x7F;
+    char* current = (char*)lifo1->stack.cur;
+    char* newCurrent = current + v19;
+    if (v19 > lifo1->stack.slabSize || (void*)newCurrent > lifo1->stack.end)
+        current = (char*)hkLifoAllocator_allocateFromNewSlab((Lifo*)lifo1, v19);
+    else
+        lifo1->stack.cur = newCurrent;
+
+    BitField bf;
+    bf.words = current;
+    bf.numBits = unk68;
+    hkString_memSet(current, nullptr, (char*)(uintptr_t)unk68);
+
+    int numActivated = hkLs_localizedSolveToi(&cfg, solverBuf, event, self->unk60, world, &arr, &bf, rotateNormal);
+    EmptyFunction_89650(solverBuf);
+
+    Struct_1410d70c0_v23* movingBody = (Struct_1410d70c0_v23*)event->unk10;
+    __int64 simulationIsland;
+    if (movingBody->unk160 == 5)
+        simulationIsland = *(__int64*)&((Struct_1410d70c0_unk18_b*)event->unk18)->unk130;
+    else
+        simulationIsland = movingBody->unk130;
+
+    __int64 cbObj = (long long)event->unk20;
+    (*(void(__fastcall**)(__int64, __int64, __int64))(*(__int64*)cbObj + 0x40))(cbObj, simulationIsland, (__int64)event + 0x28);
+
+    if (numActivated) {
+        arr.size = 0;
+    } else {
+        int remaining = toiEvents->unk08 - 1;
+        __int64 eventIndex = remaining;
+        if (remaining >= 0) {
+            __int64 position = 0x90LL * remaining;
+            do {
+                __int64 unk00 = toiEvents->unk00;
+                Struct_1410d70c0_v29* eventBody = (Struct_1410d70c0_v29*)*(__int64*)&((Struct_1410d70c0_position*)((char*)position + unk00))->unk10;
+                if ((eventBody->unk130 == (__int64)v16 && current[eventBody->unkFC] == 0x10) ||
+                    ((eventBody = (Struct_1410d70c0_v29*)*(__int64*)&((Struct_1410d70c0_position*)((char*)position + unk00))->unk18), eventBody->unk130 == (__int64)v16 && current[eventBody->unkFC] == 0x10)) {
+                    Struct_1410d70c0_v31* islandBody = (Struct_1410d70c0_v31*)*(__int64*)&((Struct_1410d70c0_position*)((char*)position + unk00))->unk10;
+                    if (islandBody->unk160 == 5)
+                        islandBody = (Struct_1410d70c0_v31*)*(__int64*)&((Struct_1410d70c0_position*)((char*)position + unk00))->unk18;
+                    __int64 cObj = *(__int64*)&((Struct_1410d70c0_position*)((char*)position + unk00))->unk20;
+                    (*(void(__fastcall**)(__int64, __int64, __int64))(*(__int64*)cObj + 0x40))(
+                        cObj, islandBody->unk130, position + unk00 + 0x28);
+                    __int64 newEventCount = --toiEvents->unk08;
+                    if ((int)newEventCount != remaining) {
+                        uint64_t* cursor = (uint64_t*)(position + toiEvents->unk00);
+                        __int64 wordsLeft = 0x12;
+                        __int64 sourceOffset = toiEvents->unk00 + 0x90 * newEventCount - (__int64)cursor;
+                        do {
+                            *cursor = *(uint64_t*)((char*)cursor + sourceOffset);
+                            ++cursor;
+                            --wordsLeft;
+                        } while (wordsLeft);
+                    }
+                }
+                --remaining;
+                position -= 0x90;
+                --eventIndex;
+            } while (eventIndex >= 0);
+        }
+        hkReferencedObject_addReferences((char**)arr.data, arr.size, 8);
+    }
+
+    hkMemoryRouter* lifo2 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    int v37 = (v19 + 0xF) & ~0xF;
+    if (v19 > lifo2->stack.slabSize || current + v37 != (char*)lifo2->stack.cur || (char*)lifo2->stack.firstNonLifoEnd == current)
+        hkLifoAllocator_slowBlockFree((Lifo*)lifo2, current, v37);
+    else
+        lifo2->stack.cur = current;
+
+    __int64 v6_after = self->unk60;
+    (*(void(__fastcall**)(__int64, __int64, __int64, ToiConfig*))(*(__int64*)v6_after + 0x30))(
+        v6_after, (__int64)event, (__int64)toiEvents, &cfg);
+
+    Struct_1410d70c0_tls2* tls2 = (Struct_1410d70c0_tls2*)TlsGetValue(hkMonitorStream_m_instance);
+    Struct_1410d70c0_p2* p2 = (Struct_1410d70c0_p2*)tls2->unk08;
+    if ((uint64_t)p2 < tls2->unk18) {
+        p2->unk00 = str_141a963f0;
+        p2->unk08 = __rdtsc();
+        tls2->unk08 = (uint64_t)&p2->unk10;
+    }
+
+    Struct_1410d70c0_tls3* tls3 = (Struct_1410d70c0_tls3*)TlsGetValue(hkMonitorStream_m_instance);
+    Struct_1410d70c0_p3* p3 = (Struct_1410d70c0_p3*)tls3->unk08;
+    if ((uint64_t)p3 < tls3->unk18) {
+        p3->unk00 = str_141a960f0;
+        p3->unk08 = __rdtsc();
+        tls3->unk08 = (uint64_t)&p3->unk10;
+    }
+
+    uint32_t numEntities = arr.size;
+    if (numEntities) {
+        uint64_t* entities = arr.data;
+        int remaining = numEntities - 1;
+        for (__int64 i = (int)(numEntities - 1); i >= 0; --i) {
+            Struct_1410d70c0_v48* v48 = (Struct_1410d70c0_v48*)entities[i];
+            if (!v48->unk10) {
+                uint32_t newEntityCount = numEntities - 1;
+                arr.size = newEntityCount;
+                if ((int)newEntityCount != remaining)
+                    entities[i] = entities[(int)newEntityCount];
+                hkReferencedObject_RemoveReference((RefObj*)v48);
+                numEntities = arr.size;
+                entities = arr.data;
+            }
+            --remaining;
+        }
+        __int64 collisionInput = (long long)world->collisionInput;
+        if (numEntities) {
+            hkpContinuousSimulation_collideEntitiesBroadPhaseContinuous((__int64)self, entities, numEntities, world, nullptr);
+            if (hkOutOfMemoryState != 1) {
+                (*(void(__fastcall**)(__int64, uint64_t*, uint32_t, __int64, __int64))(self->unk00 + 0x98))(
+                    (__int64)self, entities, numEntities, collisionInput, (unsigned long long)&self->unk50[0]);
+            }
+            entities = arr.data;
+            numEntities = arr.size;
+        }
+        hkReferencedObject_removeReferences((char*)entities, numEntities, 8);
+    }
+
+    Struct_1410d70c0_v51* unk18 = (Struct_1410d70c0_v51*)self->unk18;
+    if (--unk18->unkF8 == 0 && !unk18->unk100) {
+        if (unk18->unkF0)
+            hkpWorld_executePendingOperations((char*)unk18);
+        if (unk18->unk110 == 1 && unk18->unkF4)
+            hkpWorld_executePendingBodyOperations((char*)unk18);
+    }
+
+    result = (uint64_t*)TlsGetValue(hkMonitorStream_m_instance);
+    uint64_t* monitorStream = result;
+    Struct_1410d70c0_v54* timerCommand = (Struct_1410d70c0_v54*)result[1];
+    if ((uint64_t)timerCommand < result[3]) {
+        timerCommand->unk00 = str_lt;
+        result = (uint64_t*)__rdtsc();
+        timerCommand->unk08 = (uint32_t)(uintptr_t)result;
+        monitorStream[1] = (uint64_t)&timerCommand->unk10;
+    }
+
+    arr.size = 0;
+    if (arr.capacityAndFlags >= 0) {
+        result = (uint64_t*)(*(__int64(__fastcall**)(void*, uint64_t*, uint32_t))((Struct_1410d70c0_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk20)(
+            &hkContainerHeapAllocator_s_alloc, arr.data, (arr.capacityAndFlags & 0x3FFFFFFF) * 8);
+    }
+    return result;
+}

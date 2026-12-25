@@ -1,0 +1,106 @@
+// name: GASArrayCtorFunction::GASArrayCtorFunction  // src: GUESS (confidence: medium) (constructor of the Array class function: base, vtables and the sorting constants as members)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// Init object vtables, then for each (name, flags) table entry: intern name via pool, invoke virtual lookup, release.
+#include "types/GASArrayCtorFunction.h"
+#include <stddef.h>
+#include "types/GASCFunctionObject.h"
+
+namespace {
+// Struct_140d6a930_DAT_141a2c480_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
+struct Struct_140d6a930_DAT_141a2c480_el {
+    char* unk00;                        // 00
+    unsigned char _pad_8[0x8];          // 08
+};
+}
+
+namespace {
+// Struct_140d6a930_v12: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140d6a930_v12 {
+    unsigned char _pad_0[0x8];
+    int unk08;  // 08
+};
+static_assert(sizeof(Struct_140d6a930_v12) == 0xC, "Struct_140d6a930_v12 layout");
+}
+
+namespace {
+// Struct_140d6a930_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140d6a930_unk20 {
+    unsigned char _pad_0[0x50];
+    unsigned char unk50[0x8];  // 50  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140d6a930_unk20) == 0x58, "Struct_140d6a930_unk20 layout");
+}
+
+namespace {
+// Struct_140d6a930_v15: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140d6a930_v15 {
+    unsigned char _pad_0[0x10];
+    int unk10;  // 10
+};
+static_assert(sizeof(Struct_140d6a930_v15) == 0x14, "Struct_140d6a930_v15 layout");
+}
+
+namespace {
+// Struct_140d6a930_e: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140d6a930_e {
+    unsigned char _pad_0[0x8];
+    int unk08;  // 08
+    unsigned char _pad_C[0x4];
+};
+static_assert(sizeof(Struct_140d6a930_e) == 0x10, "Struct_140d6a930_e layout");
+}
+
+namespace {
+// Struct_140d6a930_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140d6a930_v8 {
+    unsigned char _pad_0[0x4F8];
+    void* unk4F8;  // 4F8
+};
+static_assert(sizeof(Struct_140d6a930_v8) == 0x500, "Struct_140d6a930_v8 layout");
+}
+
+struct Obj;
+
+extern "C" char DAT_141a2c950[];
+extern "C" char DAT_141a2c9d8[];
+extern "C" char DAT_141a2c480[];
+extern "C" char GASArrayCtorFunction_GlobalCtor(char* a1);  // 140d6c540
+extern "C" GASCFunctionObject* GASCFunctionObject_ctor_16080(void** self, void** str, void* owner);  // 140d16080
+extern "C" unsigned long long* GASStringManager_CreateConstStringNode(char* pool, const char* str, size_t len, unsigned flags);  // 140d09b20
+extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
+extern "C" void GASValue_dtor(char* a);  // 140d0be30
+extern "C" unsigned char GASObject_SetMemberRaw(long long* p1, long long* p2, long long* p3, char* p4, unsigned char* p5);  // 140d14300
+
+extern "C" unsigned long long* sub_140d6a930(GASArrayCtorFunction* self, long long* stringContext /* src: GUESS (medium) */) {
+    GASCFunctionObject_ctor_16080((void**)self, (void**)stringContext, (void*)GASArrayCtorFunction_GlobalCtor);
+    ((void**)self)[0] = DAT_141a2c950;
+    self->unk20 = DAT_141a2c9d8;
+    const char* v4 = *(const char**)DAT_141a2c480;
+    if (v4) {
+        size_t i = 0;
+        do {
+            alignas(8) unsigned char v12_ff[0x20];  // frame_fix: retail frame object v12 (v12), class 20
+            typedef unsigned char v12_ff_t[16];
+            v12_ff_t& v12 = *reinterpret_cast<v12_ff_t*>(v12_ff + 0x0);
+            Struct_140d6a930_e* e = (Struct_140d6a930_e*)&((Struct_140d6a930_DAT_141a2c480_el*)DAT_141a2c480)[i];
+            ((Struct_140d6a930_v12*)v12)->unk08 = e->unk08;
+            Struct_140d6a930_v8* globalContext = (Struct_140d6a930_v8*)*(char**)stringContext;
+            char propertyFlags = 3;
+            v12[0] = 4;
+            size_t n = -1;
+            do {
+                ++n;
+            } while (v4[n]);
+            Struct_140d6a930_v15* constStringNode = (Struct_140d6a930_v15*)GASStringManager_CreateConstStringNode((char*)globalContext->unk4F8, v4, n, 0);
+            ++constStringNode->unk10;
+            (*(unsigned char (**)(char*, long long*, long long*, char*, unsigned char*))((Struct_140d6a930_unk20*)self->unk20)->unk50)(
+                (char*)&self->unk20, stringContext, (long long*)&constStringNode, (char*)v12, (unsigned char*)&propertyFlags);
+            if (--constStringNode->unk10 == 0)
+                GASStringNode_ReleaseNode((Obj*)constStringNode);
+            GASValue_dtor((char*)v12);
+            ++i;
+            v4 = ((Struct_140d6a930_DAT_141a2c480_el*)DAT_141a2c480)[i].unk00;
+        } while (v4);
+    }
+    return (unsigned long long*)self;
+}

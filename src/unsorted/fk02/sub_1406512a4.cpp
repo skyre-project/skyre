@@ -1,0 +1,8 @@
+// name: PlayerSleepWaitMovementControllerAdapter::`vector deleting destructor'  // src: LE_MAP (??_EPlayerSleepWaitMovementControllerAdapter@@WM@AEPAXI@Z, matched by vtable slot 0x0 of PlayerSleepWaitMovementControllerAdapter (+0x18))
+// sub_1406512a4: adjustor thunk (-0x18) to sub_140650fe0
+#include "types/PlayerSleepWaitMovementControllerAdapter.h"
+extern "C" PlayerSleepWaitMovementControllerAdapter* PlayerSleepWaitMovementControllerAdapter_delete_50fe0(void* a1, char a2);  // 140650fe0
+
+extern "C" PlayerSleepWaitMovementControllerAdapter* sub_1406512a4(char* a1, char a2) {
+    return PlayerSleepWaitMovementControllerAdapter_delete_50fe0(a1 - 0x18, a2);
+}

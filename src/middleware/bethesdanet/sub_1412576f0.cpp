@@ -1,0 +1,51 @@
+// name: BSPlatform::BSBethesdaPlatform::Mods_UpdateFirstPartyEntitlements  // src: GUESS (confidence: medium) (when the platform is enabled and has its account manager (+0x38), passes the call and a copy of the callback on to BSPlatform::Mods_UpdateFirstPartyEntitlements; -1 otherwise)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// Conditional virtual-call/cleanup helper: optional vcall into stack buffer, sub_1412a60a0 on a1->+0x38, then release a2->+0x38.
+
+namespace {
+// Struct_1412576f0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1412576f0_a1 {
+    unsigned char _pad_0[0x9];
+    unsigned char unk09[0x2F];          // 09  src: SHAPE (embedded object: address only)
+    void* unk38;                        // 38
+};
+static_assert(sizeof(Struct_1412576f0_a1) == 0x40, "Struct_1412576f0_a1 layout");
+}
+
+namespace {
+// Struct_1412576f0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1412576f0_a2 {
+    unsigned char _pad_0[0x38];
+    void* unk38;  // 38
+};
+static_assert(sizeof(Struct_1412576f0_a2) == 0x40, "Struct_1412576f0_a2 layout");
+}
+extern "C" long long BSPlatform_Mods_UpdateFirstPartyEntitlements(void* a, void* b);  // 1412a60a0
+
+extern "C" long long sub_1412576f0(Struct_1412576f0_a1* self /* src: GUESS (medium) */, Struct_1412576f0_a2* object /* src: GUESS (low) */) {
+    alignas(8) unsigned char v9_ff[0x40];  // frame_fix: retail frame object v9 (v9,v10), class 25
+    typedef char v9_ff_t[0x38];
+    v9_ff_t& buffer = *reinterpret_cast<v9_ff_t*>(v9_ff + 0x0);
+    typedef volatile long long v10_ff_t;
+    v10_ff_t& copy = *reinterpret_cast<v10_ff_t*>(v9_ff + 0x38);
+    long long result = -1;
+    copy = 0;
+    if (*(char*)&self->unk09) {
+        void* unk38 = self->unk38;
+        if (unk38) {
+            copy = 0;
+            void* obj = object->unk38;
+            if (obj) {
+                copy = (*(long long (**)(void*, void*))(*(char**)obj + 0))(obj, buffer);
+                unk38 = self->unk38;
+            }
+            result = BSPlatform_Mods_UpdateFirstPartyEntitlements(unk38, buffer);
+        }
+    }
+    char* v7 = (char*)object->unk38;
+    if (v7) {
+        (*(void (**)(void*, bool))(*(char**)v7 + 0x20))(v7, v7 != (char*)object);
+        object->unk38 = 0;
+    }
+    return result;
+}

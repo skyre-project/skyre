@@ -1,0 +1,110 @@
+// name: bnet::Catalog::Url_BundleList  // src: GUESS (confidence: high) (Builds catalog/currency/lto_viewer_time fields onto a1 from the record at a2 (returns a1))
+// locals: src: GUESS (confidence: medium) (named from their use)
+// Builds catalog/currency/lto_viewer_time fields onto a1 from the record at a2 (returns a1).
+#include <string.h>
+#include <stdint.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_141440bf0_p_2: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_141440bf0_p_2 {
+    unsigned char _pad_0[0x20];
+    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_141440bf0_p_2) == 0x28, "Struct_141440bf0_p_2 layout");
+}
+
+namespace {
+// Struct_141440bf0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_141440bf0_p {
+    unsigned char _pad_0[0x10];
+    unsigned long long unk10;  // 10
+};
+static_assert(sizeof(Struct_141440bf0_p) == 0x18, "Struct_141440bf0_p layout");
+}
+
+namespace {
+// Struct_141440bf0_a2: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_141440bf0_a2 {
+    unsigned char _pad_0[0x8];
+    char* unk08;  // 08
+    unsigned char _pad_10[0x8];
+    char* unk18;  // 18
+    unsigned char _pad_20[0x8];
+    unsigned char unk28[0x40];          // 28  src: SHAPE (embedded object: address only)
+    char* unk68;                        // 68
+    unsigned char _pad_70[0x8];
+    char* unk78;  // 78
+    unsigned char _pad_80[0x8];
+    unsigned char unk88[0x40];          // 88  src: SHAPE (embedded object: address only)
+    unsigned long long unkC8;           // C8
+};
+static_assert(sizeof(Struct_141440bf0_a2) == 0xD0, "Struct_141440bf0_a2 layout");
+}
+
+extern "C" char* bnet_Url_ctor(char* self, const char* path);  // 1413e5980: URL/path string ctor
+extern "C" void bnet_Url_AppendParameter(void* a, void* unused, void* c);  // 1413e5fe0
+extern "C" void crt_security_check_cookie(unsigned long long cookie);  // 1415a89e0
+extern "C" void* FixedString_FixedString_Format_9deb0(void* a1, const char* a2, ...);  // 14139deb0
+extern "C" char* FixedString_ctor_55310(char* a1, char* a2, ...);  // 141355310
+extern "C" void* DAT_143356368;
+extern "C" void* DAT_143356370;
+
+namespace {
+struct FmtBuf {
+    void* d[4];
+    char f;
+    ~FmtBuf() {
+        if (d[0] && g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
+            ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)(d[0]);
+    }
+};
+struct RawBuf {
+    void* d[4];
+    char f;
+};
+}
+
+extern "C" long long* sub_141440bf0(long long* object /* src: GUESS (low) */, Struct_141440bf0_a2* a2) {
+    bnet_Url_ctor((char*)object, "/catalog/bundle/list");  // retail: rdx = str 0x141b17ef0
+    int platformNumber = *(int*)a2;
+    if (platformNumber) {
+        FmtBuf buf;
+        buf.d[0] = 0;
+        buf.d[2] = 0;
+        buf.d[3] = 0;
+        buf.f = 0;
+        buf.d[1] = 0;
+        Struct_141440bf0_p* p = (Struct_141440bf0_p*)FixedString_FixedString_Format_9deb0(&buf, "%u", platformNumber);
+        char* unk20 = *(char**)p;
+        if (p->unk10 == *(unsigned long long*)p)
+            unk20 = (char*)((Struct_141440bf0_p_2*)p)->unk20;
+        bnet_Url_AppendParameter(object, "catalog_id", unk20);
+    } else {
+        char* unk08 = a2->unk08;
+        if (a2->unk18 == unk08)
+            unk08 = (char*)a2->unk28;
+        if (unk08 && strnlen(unk08, -1)) {
+            char* v8 = a2->unk08;
+            if (a2->unk18 == v8)
+                v8 = (char*)a2->unk28;
+            bnet_Url_AppendParameter(object, "catalog_external_id", v8);
+        }
+    }
+    char* unk68 = a2->unk68;
+    if (a2->unk78 == unk68)
+        unk68 = (char*)a2->unk88;
+    if (unk68 && strnlen(unk68, -1)) {
+        char* v10 = a2->unk68;
+        if (a2->unk78 == v10)
+            v10 = (char*)a2->unk88;
+        bnet_Url_AppendParameter(object, "currency_external_id", v10);
+    }
+    unsigned long long unkC8 = a2->unkC8;
+    if (unkC8) {
+        RawBuf b2;
+        Struct_141440bf0_p* p = (Struct_141440bf0_p*)FixedString_ctor_55310((char*)&b2, "%ju", unkC8);
+        bnet_Url_AppendParameter(object, "lto_viewer_time", &p->unk10);
+    }
+    return object;
+}

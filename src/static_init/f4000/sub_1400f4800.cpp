@@ -1,0 +1,64 @@
+// name: MovementHandlerAgentAngleGain_StaticInit  // src: GUESS (confidence: medium) (one-time guarded table init, BSTScatterTable insert of angle-gain string, vtable swaps, atexit clean)
+// Static-init thunk: AutoRegisterFactory<MovementHandlerAgentAngleGain> vtable setup and one-time table init.
+#include <intrin.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_1400f4800_DAT_14324f418: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1400f4800_DAT_14324f418 {
+    unsigned char _pad_0[0x4];
+    unsigned char unk04[0x8];           // 04  src: SHAPE (embedded object: address only)
+    unsigned int unk0C;                 // 0C
+    void* unk10;                        // 10
+};
+static_assert(sizeof(Struct_1400f4800_DAT_14324f418) == 0x18, "Struct_1400f4800_DAT_14324f418 layout");
+}
+
+extern "C" char DAT_141ac8258[];
+extern "C" char DAT_141ac8298[];
+extern "C" char DAT_1420b80b4[];
+extern "C" char DAT_14324f418[];
+extern "C" char DAT_14324f730[];
+extern "C" void* DAT_1433510a0;
+extern "C" int DAT_14324f738;
+extern "C" unsigned int DAT_14369a278;
+extern "C" void* GetAngleGainString(void);  // 14122b5e0
+extern "C" void* crt_memset(void*, int, unsigned long long);  // 1415a97f8
+extern "C" unsigned long long BSTScatterTable_InsertOrAssign_a3560(long long param_1, long long* param_2, long long* param_3);  // 1407a3560
+extern "C" void sub_141220170(char c, void* a);
+extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
+extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
+extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
+extern "C" void AtExit_MovementHandlerAgentTable(void);  // 14179da50
+extern "C" void sub_1417b7530(void);
+
+extern "C" int sub_1400f4800(void) {
+    void* v0;
+    long long* v4;
+    try {
+        v0 = GetAngleGainString();
+        DAT_1433510a0 = (void*)DAT_141ac8258;
+        unsigned int idx = g_tls_index;
+        char* tls = (char*)__readgsqword(0x58);
+        int cur = *(int*)(*(char**)(tls + (unsigned long long)idx * 8) + 0x2a08);
+        if (MovementControllerAI_LoadSet_guard_2 > cur) {
+            crt_Init_thread_header(&MovementControllerAI_LoadSet_guard_2);
+            if (MovementControllerAI_LoadSet_guard_2 == -1) {
+                crt_memset(MovementControllerAI_LoadSet_static_data_4, 0, 0x320);
+                *(unsigned long long*)((Struct_1400f4800_DAT_14324f418*)MovementControllerAI_LoadSet_static_data_4)->unk04 = 0;
+                ((Struct_1400f4800_DAT_14324f418*)MovementControllerAI_LoadSet_static_data_4)->unk0C = 0;
+                ((Struct_1400f4800_DAT_14324f418*)MovementControllerAI_LoadSet_static_data_4)->unk10 = (void*)MovementControllerAI_LoadSet_static_data_2;
+                *(unsigned long long*)MovementControllerAI_LoadSet_static_ptr_6 = 0;
+                crt_atexit(AtExit_MovementHandlerAgentTable);
+                crt_Init_thread_footer(&MovementControllerAI_LoadSet_guard_2);
+            }
+        }
+        v4 = (long long*)&DAT_1433510a0;
+        BSTScatterTable_InsertOrAssign_a3560((long long)MovementControllerAI_LoadSet_static_data_4, (long long*)v0, (long long*)&v4);
+        DAT_1433510a0 = (void*)DAT_141ac8298;
+        sub_141220170((char)3, v0);
+    } catch (...) {
+        throw;
+    }
+    return crt_atexit(sub_1417b7530);
+}

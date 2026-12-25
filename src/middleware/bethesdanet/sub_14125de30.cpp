@@ -1,0 +1,40 @@
+// name: BSPlatform::BSUserContent::RemoveNumber210  // src: GUESS (confidence: medium) (remove first occurrence of val from int array at self+0x210 (count at self+0x220))
+// sub_14125de30: remove first occurrence of val from int array at self+0x210 (count at self+0x220)
+
+namespace {
+// Struct_14125de30_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14125de30_self {
+    unsigned char _pad_0[0x210];
+    char* unk210;  // 210
+    unsigned char _pad_218[0x8];
+    int unk220;  // 220
+    unsigned char _pad_224[0x4];
+};
+static_assert(sizeof(Struct_14125de30_self) == 0x228, "Struct_14125de30_self layout");
+}
+extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
+
+extern "C" void sub_14125de30(Struct_14125de30_self* self, int val) {
+    if (val) {
+        int count = self->unk220;
+        int* p = count ? (int*)self->unk210 : 0;
+        for (;;) {
+            int* end = count ? (int*)(self->unk210 + (long long)count * 4) : 0;
+            if (p == end)
+                break;
+            if (*p == val) {
+                char* base = self->unk210;
+                long long idx = ((char*)p - base) >> 2;
+                if (count == 1) {
+                    if (base)
+                        self->unk220 = 0;
+                } else {
+                    BSTArrayBase_MoveItems(&self->unk220, base, idx, (int)idx + 1, count - (int)idx - 1, 4);
+                    --self->unk220;
+                }
+                return;
+            }
+            ++p;
+        }
+    }
+}

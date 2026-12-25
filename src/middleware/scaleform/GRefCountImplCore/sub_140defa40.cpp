@@ -1,0 +1,174 @@
+// name: GFxDisplayContext::BeginFilters  // src: SCALEFORM_SDK (the callees / constants / strings it shares with a function of a neighbour's object 0.462, 1 matched callees agree; declared bool GFxDisplayContext::BeginFilters(GFxDisplayContextFilters &,GFxCharacter *,GArray<GFxFilterDesc,2,GArrayDefaultPolicy> const &))
+// sub_140defa40: computes filter padding bounds and allocates a render target surface
+#include "types/GFxRenderConfig.h"
+#include "types/GRenderer.h"
+#include "types/GFxDisplayContext.h"
+#include "types/GFxDisplayContextFilters.h"
+#include "types/GFxCharacter.h"
+#include <stdint.h>
+#include <math.h>
+#include <intrin.h>
+
+namespace {
+// Struct_140defa40_base_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140defa40_base_el {
+    unsigned char unk00[0x9C];  // 00
+};
+}
+
+namespace {
+// Struct_140defa40_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140defa40_entry {
+    unsigned char unk00;  // 00
+    unsigned char _pad_1[0x1];
+    short unk02;                        // 02
+    short unk04;                        // 04
+    unsigned char _pad_6[0x6];
+    float unk0C;                        // 0C
+    float unk10;                        // 10
+    unsigned int unk14;                 // 14
+    unsigned char _pad_18[0xB];
+    unsigned char unk23;  // 23
+};
+static_assert(sizeof(Struct_140defa40_entry) == 0x24, "Struct_140defa40_entry layout");
+}
+
+extern "C" unsigned int GFxDisplayContextFilters_CopyFilterStateFrom(void* a1, void* a2);  // 140defef0
+extern "C" double GMatrix2D_GetXScale(void* a1);  // 140d03910
+extern "C" double GMatrix2D_GetYScale(void* a1);  // 140d03940
+
+extern "C" char vtbl_1420cd868[];
+extern "C" char vtbl_1420cce10[];
+
+namespace {
+struct ArrayArg {
+    uintptr_t data;
+    uint64_t size;
+};
+
+struct RefObj {
+    void (**vtbl)(RefObj*, uint32_t);
+    volatile long refCount;
+};
+}
+
+extern "C" bool sub_140defa40(GFxDisplayContext* a1, GFxDisplayContextFilters* a2, GFxCharacter* a3, ArrayArg* a4) {
+    uint64_t count = a4->size;
+    if (!count)
+        return false;
+
+    bool hasEffect = false;
+    uint32_t idx = 0;
+    float padX = 0.0f;
+    float padY = 0.0f;
+
+    if (!count)
+        return false;
+
+    uintptr_t base = a4->data;
+    for (uint64_t i = 0; i < count; i = ++idx) {
+        Struct_140defa40_entry* entry = (Struct_140defa40_entry*)&((Struct_140defa40_base_el*)base)[i];
+        float blurX = entry->unk0C;
+        uint8_t type = (entry->unk00) & 0x0F;
+
+        bool isBlur = (blurX > 1.0f || entry->unk10 > 1.0f) && (type == 1);
+        uint8_t flags = entry->unk23;
+        bool isShadow = (flags != 0) && (type == 0);
+        bool isGlow = (flags != 0) && (type == 2);
+        bool isBevel = (flags != 0) && (type == 3);
+
+        if (isBlur) {
+            hasEffect = true;
+            float passes = entry->unk14;
+            padX += ceilf(passes * blurX) * 20.0f;
+            padY += ceilf(passes * entry->unk10) * 20.0f;
+        } else if (isShadow || isGlow || isBevel) {
+            hasEffect = true;
+            float mult = (isBevel ? 2.0f : 1.0f) * 20.0f;
+            float passes = entry->unk14;
+            padX += ceilf(passes * blurX) * mult;
+            padY += ceilf(passes * entry->unk10) * mult;
+            if (isShadow) {
+                float angle = ((float)((int16_t)entry->unk02) * 3.1415927f) / 1800.0f;
+                float dist = (float)((int16_t)entry->unk04);
+                padX += ceilf((float)fabs(cosf(angle) * dist * 0.05f) * mult);
+                padY += ceilf((float)fabs(sinf(angle) * dist * 0.05f) * mult);
+            }
+        } else if (type == 6) {
+            hasEffect = true;
+        }
+    }
+
+    if (!hasEffect)
+        return false;
+
+    GFxDisplayContextFilters_CopyFilterStateFrom(a2, &a1->IsInPrePass);
+    a1->scrXScale = GMatrix2D_GetXScale(&a1->ViewportMatrix_M_);
+    a1->scrYScale = GMatrix2D_GetYScale(&a1->ViewportMatrix_M_);
+
+    float tmpRect[4];
+    float* rect = ((float* (*)(GFxCharacter*, float*, uint64_t))a3->vtbl->Unk_0D)(a3, tmpRect, (uint64_t)(void*)a1->pParentMatrix);
+
+    float r1 = rect[1];
+    float r2 = rect[2];
+    float r3 = rect[3];
+    float x0 = rect[0] - padX;
+    a1->mcRect_Top = r1;
+    a1->mcRect_Right = r2;
+    a1->mcRect_Bottom = r3;
+
+    float x1 = padX + a1->mcRect_Right;
+    float y0 = a1->mcRect_Top - padY;
+    *(float*)&a1->mcRect_Left = x0;
+    float y1 = padY + a1->mcRect_Bottom;
+    a1->mcRect_Right = x1;
+    a1->mcRect_Top = y0;
+    a1->mcRect_Bottom = y1;
+
+    a1->mcWidth = (int32_t)(int64_t)ceilf((x1 - x0) * a1->scrXScale);
+    a1->mcHeight = (int32_t)(int64_t)ceilf((a1->mcRect_Bottom - a1->mcRect_Top) * a1->scrYScale);
+
+    GFxRenderConfig* ctxHolder = (GFxRenderConfig*)(void*)a1->pRenderConfig;
+    GRenderer* ren = (GRenderer*)(void*)ctxHolder->pRenderer;
+    (*(void (**)(void*))(*(uintptr_t*)ren + 0x170))(ren);
+
+    ctxHolder = (GFxRenderConfig*)(void*)a1->pRenderConfig;
+    ren = (GRenderer*)(void*)ctxHolder->pRenderer;
+    RefObj* newSurf = (*(RefObj * (**)(void*, void*, uint32_t, uint32_t, bool))(*(uintptr_t*)ren + 0x50))(
+        ren, &a1->mcRect_Left, a1->mcWidth, a1->mcHeight, true);
+
+    if (newSurf)
+        _InterlockedExchangeAdd(&newSurf->refCount, 1);
+
+    RefObj* oldSurf = (RefObj*)a1->pFilterRTT;
+    if (oldSurf) {
+        if (_InterlockedExchangeAdd(&oldSurf->refCount, -1) == 1) {
+            if (oldSurf)
+                oldSurf->vtbl[0](oldSurf, 1);
+        }
+    }
+    a1->pFilterRTT = newSurf;
+
+    if (!newSurf) {
+        GFxDisplayContextFilters_CopyFilterStateFrom(&a1->IsInPrePass, a2);
+        return false;
+    }
+
+    bool flagZero = (a1->Is3D == 0);
+    *(void**)&a1->pRealParentCxform = (void*)a1->pParentCxform;
+    *(void**)&a1->pParentCxform = vtbl_1420cd868;
+    if (!flagZero) {
+        *(void**)&a1->pRealParentMatrix3D = (void*)a1->pParentMatrix3D;
+        *(void**)&a1->pParentMatrix3D = vtbl_1420cce10;
+        ctxHolder = (GFxRenderConfig*)(void*)a1->pRenderConfig;
+        ren = (GRenderer*)(void*)ctxHolder->pRenderer;
+        ren->vtbl->SetWorld3D(ren, 0);
+        a1->Is3D = 0;
+    }
+
+    ctxHolder = (GFxRenderConfig*)(void*)a1->pRenderConfig;
+    ren = (GRenderer*)(void*)ctxHolder->pRenderer;
+    ((void (*)(GRenderer*, uint32_t))ren->vtbl->PushBlendMode)(ren, 0x0D);
+    ++*(uint32_t*)&a1->FilterStack;
+    return true;
+}

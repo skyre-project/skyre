@@ -1,0 +1,858 @@
+// CombatPathBuilderT: the methods of the class, one per function of the original (docs/code-layout.md).
+// Layout: types/CombatPathBuilderT.h
+#include "types/CombatPathingRequest.h"
+#include "types/CombatPathingRequestGeneric.h"
+#include "types/CombatNavmeshSearch.h"
+#include "types/CombatNavmeshSearchT.h"
+#include "types/MemoryManager.h"
+#include "types/CombatPathBuilderT.h"
+#include <windows.h>
+#include "types/CombatPathBuilder.h"
+#include <string.h>
+#include <intrin.h>
+#include <stdint.h>
+#include <stddef.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_1408bd4d0_unk10: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1408bd4d0_unk10 {
+    unsigned char _pad_0[0xA9];
+    unsigned char unkA9;  // A9
+};
+static_assert(sizeof(Struct_1408bd4d0_unk10) == 0xAA, "Struct_1408bd4d0_unk10 layout");
+}
+
+namespace {
+// Struct_1408588c0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1408588c0_this {
+    unsigned char _pad_0[0x50];
+    unsigned char unk50[0x40];          // 50  src: SHAPE (embedded object: address only)
+    unsigned char unk90[0x8];           // 90  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1408588c0_this) == 0x98, "Struct_1408588c0_this layout");
+}
+
+namespace {
+// Struct_1408885e0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1408885e0_this {
+    unsigned char _pad_0[0x50];
+    unsigned char unk50[0x8];  // 50  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1408885e0_this) == 0x58, "Struct_1408885e0_this layout");
+}
+
+namespace {
+// Struct_14088f2b0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_14088f2b0_self {
+    unsigned char _pad_0[0x1E8];
+    unsigned long long unk1E8;          // 1E8
+    unsigned long long unk1F0;          // 1F0
+    unsigned int unk1F8;                // 1F8
+    unsigned char _pad_1FC[0x10];
+    unsigned char unk20C[0x8];          // 20C  src: SHAPE (embedded object: address only)
+    unsigned int unk214;                // 214
+    void* unk218;                       // 218
+    unsigned char _pad_220[0x8];
+    unsigned long long unk228;  // 228
+    unsigned char _pad_230[0x8];
+    unsigned long long unk238;          // 238
+    unsigned short unk240;              // 240
+    unsigned char _pad_242[0x1];
+    unsigned char unk243;  // 243
+    unsigned char _pad_244[0x4];
+};
+static_assert(sizeof(Struct_14088f2b0_self) == 0x248, "Struct_14088f2b0_self layout");
+}
+
+namespace {
+// Struct_140894790_search: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140894790_search {
+    unsigned char _pad_0[0x1E8];
+    unsigned long long unk1E8;          // 1E8
+    unsigned long long unk1F0;          // 1F0
+    unsigned long long unk1F8;          // 1F8
+    unsigned char _pad_200[0x8];
+    unsigned long long unk208;          // 208
+    unsigned short unk210;              // 210
+    unsigned char _pad_212[0x1];
+    unsigned char unk213;  // 213
+    unsigned char _pad_214[0x4];
+};
+static_assert(sizeof(Struct_140894790_search) == 0x218, "Struct_140894790_search layout");
+}
+
+namespace {
+// Struct_140894790_unk168: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140894790_unk168 {
+    unsigned char _pad_0[0x10];
+    int unk10;                          // 10
+    int unk14;                          // 14
+    int unk18;                          // 18
+    unsigned char _pad_1C[0x3C];
+    int unk58;                          // 58
+    int unk5C;                          // 5C
+    int unk60;                          // 60
+};
+static_assert(sizeof(Struct_140894790_unk168) == 0x64, "Struct_140894790_unk168 layout");
+}
+
+namespace {
+// Struct_140894790_unk160: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140894790_unk160 {
+    unsigned char _pad_0[0x10];
+    char* unk10;  // 10
+};
+static_assert(sizeof(Struct_140894790_unk160) == 0x18, "Struct_140894790_unk160 layout");
+}
+
+namespace {
+// Struct_1408587b0_search: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1408587b0_search {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x160];
+    char* unk168;  // 168
+    unsigned char _pad_170[0x70];
+    int unk1E0;  // 1E0
+    unsigned char _pad_1E4[0x4];
+    unsigned char unk1E8[0x10];         // 1E8  src: SHAPE (embedded object: address only)
+    unsigned long long unk1F8;          // 1F8
+    unsigned int unk200;                // 200
+    unsigned char _pad_204[0x4];
+    unsigned long long unk208;          // 208
+    unsigned long long unk210;          // 210
+    unsigned long long unk218;          // 218
+    unsigned short unk220;              // 220
+    unsigned char _pad_222[0x1];
+    unsigned char unk223;  // 223
+    unsigned char _pad_224[0x4];
+};
+static_assert(sizeof(Struct_1408587b0_search) == 0x228, "Struct_1408587b0_search layout");
+}
+
+namespace {
+// Struct_140888e30_search: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140888e30_search {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x160];
+    char* unk168;  // 168
+    unsigned char _pad_170[0x70];
+    int unk1E0;  // 1E0
+    unsigned char _pad_1E4[0x4];
+    float unk1E8;                       // 1E8
+    float unk1EC;                       // 1EC
+    float unk1F0;                       // 1F0
+    int unk1F4;                         // 1F4
+    unsigned long long unk1F8;          // 1F8
+    unsigned short unk200;              // 200
+    unsigned char _pad_202[0x1];
+    unsigned char unk203;  // 203
+    unsigned char _pad_204[0x4];
+};
+static_assert(sizeof(Struct_140888e30_search) == 0x208, "Struct_140888e30_search layout");
+}
+
+namespace {
+// Struct_140888f50_search: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140888f50_search {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x160];
+    void* unk168;  // 168
+    unsigned char _pad_170[0x70];
+    unsigned int unk1E0;  // 1E0
+    unsigned char _pad_1E4[0x4];
+    unsigned char unk1E8[0x10];         // 1E8  src: SHAPE (embedded object: address only)
+    unsigned long long unk1F8;          // 1F8
+    unsigned int unk200;                // 200
+    unsigned char _pad_204[0x4];
+    unsigned long long unk208;          // 208
+    unsigned short unk210;              // 210
+    unsigned char _pad_212[0x1];
+    unsigned char unk213;  // 213
+    unsigned char _pad_214[0x4];
+};
+static_assert(sizeof(Struct_140888f50_search) == 0x218, "Struct_140888f50_search layout");
+}
+
+namespace {
+// Struct_14089e970_search: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14089e970_search {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x160];
+    char* unk168;  // 168
+    unsigned char _pad_170[0x70];
+    unsigned int unk1E0;  // 1E0
+    unsigned char _pad_1E4[0x4];
+    float unk1E8;                       // 1E8
+    float unk1EC;                       // 1EC
+    float unk1F0;                       // 1F0
+    unsigned int unk1F4;                // 1F4
+    unsigned long long unk1F8;          // 1F8
+    unsigned long long unk200;          // 200
+    unsigned short unk208;              // 208
+    unsigned char _pad_20A[0x1];
+    unsigned char unk20B;  // 20B
+    unsigned char _pad_20C[0x4];
+};
+static_assert(sizeof(Struct_14089e970_search) == 0x210, "Struct_14089e970_search layout");
+}
+
+namespace {
+// Struct_14089ead0_search: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14089ead0_search {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x160];
+    void* unk168;  // 168
+    unsigned char _pad_170[0x70];
+    int unk1E0;  // 1E0
+    unsigned char _pad_1E4[0x4];
+    long long unk1E8;                   // 1E8
+    long long unk1F0;                   // 1F0
+    short unk1F8;                       // 1F8
+    unsigned char _pad_1FA[0x6];
+};
+static_assert(sizeof(Struct_14089ead0_search) == 0x200, "Struct_14089ead0_search layout");
+}
+
+namespace {
+// Struct_1408bd370_navSearch: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1408bd370_navSearch {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x160];
+    char* unk168;  // 168
+    unsigned char _pad_170[0x70];
+    unsigned int unk1E0;  // 1E0
+    unsigned char _pad_1E4[0x4];
+    unsigned long long unk1E8;          // 1E8
+    float unk1F0;                       // 1F0
+    float unk1F4;                       // 1F4
+    float unk1F8;                       // 1F8
+    unsigned char _pad_1FC[0x4];
+    unsigned long long unk200;          // 200
+    unsigned short unk208;              // 208
+    unsigned char _pad_20A[0x1];
+    unsigned char unk20B;  // 20B
+    unsigned char _pad_20C[0x4];
+};
+static_assert(sizeof(Struct_1408bd370_navSearch) == 0x210, "Struct_1408bd370_navSearch layout");
+}
+
+namespace {
+// Struct_1408bd4d0_search: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1408bd4d0_search {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x158];
+    Struct_140894790_unk160* unk160;    // 160
+    char* unk168;                       // 168
+    unsigned char _pad_170[0x70];
+    unsigned int unk1E0;  // 1E0
+    unsigned char _pad_1E4[0x4];
+    unsigned char unk1E8[0x10];         // 1E8  src: SHAPE (embedded object: address only)
+    unsigned long long unk1F8;          // 1F8
+    unsigned int unk200;                // 200
+    unsigned char _pad_204[0x4];
+    unsigned long long unk208;          // 208
+    unsigned long long unk210;          // 210
+    unsigned int unk218;                // 218
+    unsigned char _pad_21C[0x4];
+    unsigned long long unk220;          // 220
+    unsigned short unk228;              // 228
+    unsigned char _pad_22A[0x1];
+    unsigned char unk22B;  // 22B
+    unsigned char _pad_22C[0x4];
+};
+static_assert(sizeof(Struct_1408bd4d0_search) == 0x230, "Struct_1408bd4d0_search layout");
+}
+
+namespace {
+// Struct_1408c6650_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1408c6650_self {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x160];
+    char* unk168;  // 168
+    unsigned char _pad_170[0x70];
+    int unk1E0;  // 1E0
+    unsigned char _pad_1E4[0x4];
+    unsigned char unk1E8[0x48];         // 1E8  src: SHAPE (embedded object: address only)
+    unsigned long long unk230;          // 230
+    unsigned short unk238;              // 238
+    unsigned char _pad_23A[0x1];
+    unsigned char unk23B;  // 23B
+    unsigned char _pad_23C[0x4];
+};
+static_assert(sizeof(Struct_1408c6650_self) == 0x240, "Struct_1408c6650_self layout");
+}
+
+namespace {
+// Struct_1408d5210_search: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1408d5210_search {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x160];
+    void* unk168;  // 168
+    unsigned char _pad_170[0x70];
+    int unk1E0;  // 1E0
+    unsigned char _pad_1E4[0x4];
+    long long unk1E8;                   // 1E8
+    long long unk1F0;                   // 1F0
+    unsigned short unk1F8;              // 1F8
+    unsigned char _pad_1FA[0x1];
+    unsigned char unk1FB;  // 1FB
+    unsigned char _pad_1FC[0x4];
+};
+static_assert(sizeof(Struct_1408d5210_search) == 0x200, "Struct_1408d5210_search layout");
+}
+
+namespace {
+// Struct_1408e79a0_search: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1408e79a0_search {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x160];
+    char* unk168;  // 168
+    unsigned char _pad_170[0x70];
+    int unk1E0;  // 1E0
+    unsigned char _pad_1E4[0x14];
+    long long unk1F8;                   // 1F8
+    int unk200;                         // 200
+    unsigned char _pad_204[0x4];
+    long long unk208;                   // 208
+    short unk210;                       // 210
+    unsigned char _pad_212[0x1];
+    char unk213;  // 213
+    unsigned char _pad_214[0x4];
+};
+static_assert(sizeof(Struct_1408e79a0_search) == 0x218, "Struct_1408e79a0_search layout");
+}
+extern "C" int DAT_14369ac98;
+extern "C" char DAT_14369a810[];
+extern "C" char DAT_141954758[];
+struct CombatNavmeshSearchState;
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
+extern "C" void MemoryManager_OneTimeInit(char* mm, volatile int* once);  // 140cde810
+extern "C" void CombatPathingGoalPolicyFindTargetLocation_Setup(void* p, void* q);  // 14085cce0
+extern "C" void CombatPathingSearchPolicyStandard_InitFromActor(CombatNavmeshSearchState* a1, const CombatNavmeshSearchT* a2);  // 1408e4420
+extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
+extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
+extern "C" void CombatRayCastPath_dtor(void*);  // 140860a70
+extern "C" void BSPathingLocation_dtor_b6ab0(void*);  // 1411b6ab0
+extern "C" char DAT_14195b558[];
+extern "C" float DAT_14331c458;
+extern "C" float DAT_14331c45c;
+extern "C" float DAT_14331c460;
+extern "C" void sub_1408e3eb0(char* a, char* b);
+extern "C" char DAT_14195b408[];
+extern "C" char DAT_14195b8d0[];
+extern "C" char DAT_1420b9ea0[];
+extern "C" char DAT_14195c9b8[];
+extern "C" char DAT_14195dff8[];
+extern "C" char DAT_14195e060[];
+extern "C" char DAT_1419629a8[];
+extern "C" char DAT_141962a50[];
+extern "C" char DAT_141964690[];
+extern "C" void CombatPathingRequestGeneric_ctor(void* request /* src: GUESS (low) */);  // 1408ce5c0
+extern "C" void CombatPathingGoalPolicySearch_Setup(void* volume /* src: GUESS (low) */, void* search /* src: GUESS (low) */);  // 1408c98c0
+extern "C" char DAT_141966500[];
+namespace {
+struct Holder {
+    void* p;
+    Holder(void* x) : p(x) {}
+    ~Holder() {}
+};
+}
+extern "C" char DAT_141969138[];
+
+// sub_1408587b0  name: CombatPathBuilderT<CombatPathBuilderStandard,CombatPathingGoalPolicyFindTargetLocation,CombatPathingSearchPolicyStandard>::CreateSearch  // src: LE_MAP (?CreateSearch@?$CombatPathBuilderT@VCombatPathBuilderStandard@@VCombatPathingGoalPolicyFindTargetLocation@@VCombatPathingSearchPolicyStandard@@@@UAEPAVCombatNavmeshSearch@@XZ, matched by vtable slot 0x2 of ?$CombatPathBuilderT@VCombatPathBuilderStandard@@VCombatPathingGoalPolicyFindTargetLocation@@VCombatPathingSearchPolicyStandard@@)
+// sub_1408587b0: allocate 0x228-byte CombatNavmeshSearch object, init fields, dispatch vfunc+0x38, run two sub-inits.
+void* CombatPathBuilderT::CreateSearch() {
+    SKD_FN(1408587b0);
+    // One-time init of the memory manager before first allocation.
+    if (MemoryManager_Instance_uiinitFence != 2)
+        ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
+    Struct_1408587b0_search* search = (Struct_1408587b0_search*)MemoryManager_Allocate_size_align_aligned((MemoryManager*)MemoryManager_Instance_cbuffer, 0x228, 0, false);  // src: GUESS (medium)
+    if (!search)
+        return search;  // src: GUESS (low)
+    ((CombatNavmeshSearch*)search)->Construct(this, (long long*)&this->request);  // src: GUESS (low)
+    // Zero the search-state tail of the object.
+    search->unk1F8 = 0;
+    search->unk200 = 0;
+    search->unk208 = 0;
+    search->unk210 = 0;
+    search->unk218 = 0;
+    search->unk220 = 0;
+    search->unk223 = 0;
+    search->unk00 = CombatNavmeshSearchT_CombatNavmeshSearchT_CombatPathingGoalPolicyFindTargetLocation_Com_vftable;
+    // Vfunc +0x38 on the owner's sub-object decides whether the search is valid; failure sets status 2.
+    CombatPathingRequestGeneric* navmesh = (CombatPathingRequestGeneric*)search->unk168;  // src: GUESS (medium) [retyped navmesh -> CombatPathingRequestGeneric: GUESS (confidence: medium), read off the code]
+    if (!navmesh->SetupSearch((CombatNavmeshSearch*)search))
+        search->unk1E0 = 2;
+    CombatPathingGoalPolicyFindTargetLocation_Setup(&search->unk1E8, search);  // src: GUESS (low)
+    CombatPathingSearchPolicyStandard_InitFromActor((CombatNavmeshSearchState*)&search->unk218, (const CombatNavmeshSearchT*)search);  // src: GUESS (low)
+    return search;  // src: GUESS (low)
+}
+
+// sub_1408588c0  name: CombatPathBuilderT<CombatPathBuilderStandard,CombatPathingGoalPolicyFindTargetLocation,CombatPathingSearchPolicyStandard>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IPathBuilder; the LE vtable of the class has the same number of slots and this function there; 4 of 4 other sourced functions in this slot have the name)
+// sub_1408588c0: scalar deleting destructor (array dtor at +0x90, member dtor +0x50, base dtor, optional sized delete 0x1a0)
+CombatPathBuilderT* CombatPathBuilderT::DeletingDtor_CombatPathBuilderStandard_CombatPathingGoalPolicyFindTargetLocation(char deleteFlags /* src: GUESS (medium) */) {
+    SKD_FN(1408588c0);
+    try {
+        // destroy the 2-element array at +0x90 (0x88 bytes each), then the member at +0x50
+        CRT_EHVectorDestructorIterator(((Struct_1408588c0_this*)this)->unk90, 0x88, 2, CombatRayCastPath_dtor);  // src: GUESS (low)
+        BSPathingLocation_dtor_b6ab0(((Struct_1408588c0_this*)this)->unk50);  // src: GUESS (low)
+        ((CombatPathBuilder*)this)->Destruct();  // src: GUESS (low)
+        // bit 0 of the flags requests the sized delete
+        if ((deleteFlags & 1) != 0)
+            operator_delete_sized(this, 0x1a0);
+        return this;  // src: GUESS (low)
+    } catch (...) {
+        throw;
+    }
+}
+
+// sub_1408885e0  name: CombatPathBuilderT<CombatPathBuilderOpen,CombatPathingGoalPolicyRetreat,CombatPathingSearchPolicyStandard>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IPathBuilder; the LE vtable of the class has the same number of slots and this function there; 4 of 4 other sourced functions in this slot have the name)
+// sub_1408885e0: deleting destructor (dtor body, optional free of 0xd8-byte object), returns this
+CombatPathBuilderT* CombatPathBuilderT::DeletingDtor_CombatPathBuilderOpen_CombatPathingGoalPolicyRetreat(char deleteFlags /* src: GUESS (high) */) {
+    SKD_FN(1408885e0);
+    CombatRayCastPath_dtor(((Struct_1408885e0_this*)this)->unk50);  // src: GUESS (low)
+    ((CombatPathBuilder*)this)->Destruct();  // src: GUESS (low)
+    if (deleteFlags & 1)
+        operator_delete_sized(this, 0xd8);
+    return this;  // src: GUESS (low)
+}
+
+// sub_140888620  name: CombatPathBuilderT<CombatPathBuilderStandard,CombatPathingGoalPolicyStandard,CombatPathingSearchPolicyStandard>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IPathBuilder; the LE vtable of the class has the same number of slots and this function there; 4 of 4 other sourced functions in this slot have the name)
+// sub_140888620: teardown of object (vec-dtor +0x90, member dtor +0x50, base dtor, optional delete 0x1A0 bytes)
+CombatPathBuilderT* CombatPathBuilderT::DeletingDtor_CombatPathBuilderStandard_CombatPathingGoalPolicyStandard(char freeMemory /* src: GUESS (medium) */) {
+    SKD_FN(140888620);
+    // Destroy the 2-element array at +0x90 before the rest of the object
+    CRT_EHVectorDestructorIterator(((Struct_1408588c0_this*)this)->unk90, 0x88, 2, CombatRayCastPath_dtor);
+    BSPathingLocation_dtor_b6ab0(((Struct_1408588c0_this*)this)->unk50);
+    ((CombatPathBuilder*)this)->Destruct();
+    // Scalar-deleting variant: free the object storage only when the flag bit is set
+    if ((freeMemory & 1) != 0)
+        operator_delete_sized(this, 0x1a0);
+    return this;
+}
+
+// sub_140888e30  name: CombatPathBuilderT<CombatPathBuilderOpen,CombatPathingGoalPolicyRetreat,CombatPathingSearchPolicyStandard>::CreateSearch  // src: LE_MAP (?CreateSearch@?$CombatPathBuilderT@VCombatPathBuilderOpen@@VCombatPathingGoalPolicyRetreat@@VCombatPathingSearchPolicyStandard@@@@UAEPAVCombatNavmeshSearch@@XZ, matched by vtable slot 0x2 of ?$CombatPathBuilderT@VCombatPathBuilderOpen@@VCombatPathingGoalPolicyRetreat@@VCombatPathingSearchPolicyStandard@@)
+// sub_140888e30: allocate and initialise a CombatNavmeshSearch<Retreat,Standard> object (0x208 bytes), returns it or 0.
+void* CombatPathBuilderT::CreateSearch_CombatPathBuilderOpen_CombatPathingGoalPolicyRetreat() {
+    SKD_FN(140888e30);
+    // one-time init guard for the allocator
+    if (MemoryManager_Instance_uiinitFence != 2)
+        ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
+    Struct_140888e30_search* search = (Struct_140888e30_search*)MemoryManager_Allocate_size_align_aligned((MemoryManager*)MemoryManager_Instance_cbuffer, 0x208, 0, 0);  // src: GUESS (medium)
+    if (!search)
+        return 0;
+    ((CombatNavmeshSearch*)search)->Construct(this, (long long*)&this->request);  // src: GUESS (low)
+    search->unk1E8 = NiPoint3_ZERO;
+    search->unk1EC = g_HighProcessData_ctor_float;
+    search->unk1F0 = g_HighProcessData_ctor_float_2;
+    search->unk1F4 = 0;
+    search->unk1F8 = 0;
+    search->unk200 = 0;
+    search->unk203 = 0;
+    // install the search vtable
+    search->unk00 = CombatNavmeshSearchT_CombatNavmeshSearchT_CombatPathingGoalPolicyRetreat_CombatPathingS_vftable;
+    char* probe = search->unk168;  // src: GUESS (low)
+    // on failure of the sub-object query, mark the search with status 2
+    if (!(*(unsigned char (**)(void*, void*))(*(char**)probe + 0x38))(probe, search))
+        search->unk1E0 = 2;
+    CombatPathingSearchPolicyStandard_InitFromActor((CombatNavmeshSearchState*)&search->unk1F8, (const CombatNavmeshSearchT*)search);  // src: GUESS (low)
+    return search;  // src: GUESS (low)
+}
+
+// sub_140888f50  name: CombatPathBuilderT<CombatPathBuilderStandard,CombatPathingGoalPolicyStandard,CombatPathingSearchPolicyStandard>::CreateSearch  // src: LE_MAP (?CreateSearch@?$CombatPathBuilderT@VCombatPathBuilderStandard@@VCombatPathingGoalPolicyStandard@@VCombatPathingSearchPolicyStandard@@@@UAEPAVCombatNavmeshSearch@@XZ, matched by vtable slot 0x2 of ?$CombatPathBuilderT@VCombatPathBuilderStandard@@VCombatPathingGoalPolicyStandard@@VCombatPathingSearchPolicyStandard@@)
+// sub_140888f50: allocate 0x218-byte CombatNavmeshSearch object, construct, init fields, run vfunc check.
+long long CombatPathBuilderT::CreateSearch_CombatPathBuilderStandard_CombatPathingGoalPolicyStandard() {
+    SKD_FN(140888f50);
+    // one-time init of the memory manager singleton
+    if (*(volatile int*)&MemoryManager_Instance_uiinitFence != 2)
+        ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
+    Struct_140888f50_search* search = (Struct_140888f50_search*)MemoryManager_Allocate_size_align_aligned((MemoryManager*)MemoryManager_Instance_cbuffer, 0x218, 0, false);  // src: GUESS (high) CombatNavmeshSearch allocation
+    if (search) {
+        ((CombatNavmeshSearch*)search)->Construct(this, (long long*)&this->request);
+        search->unk1F8 = 0;
+        search->unk200 = 0;
+        search->unk208 = 0;
+        search->unk210 = 0;
+        search->unk213 = 0;
+        search->unk00 = CombatNavmeshSearchT_CombatNavmeshSearchT_CombatPathingGoalPolicyStandard_CombatPathing_vftable;  // install vtable
+        void* navmesh = search->unk168;  // src: GUESS (medium) object whose vfunc validates the search
+        // vfunc slot 0x38 check; on failure mark state 2
+        if (!((CombatPathingRequest*)navmesh)->SetupSearch((CombatNavmeshSearch*)search))
+            search->unk1E0 = 2;
+        sub_1408e3eb0((char*)&search->unk1E8, (char*)search);
+        CombatPathingSearchPolicyStandard_InitFromActor((CombatNavmeshSearchState*)&search->unk208, (const CombatNavmeshSearchT*)search);
+        return (long long)search;
+    }
+    return (long long)search;
+}
+
+// sub_14088f2b0  name: CombatPathBuilderT<CombatPathBuilderOpen,CombatPathingGoalPolicyFindAttackLocation,CombatPathingSearchPolicyStandard>::CreateSearch  // src: LE_MAP (?CreateSearch@?$CombatPathBuilderT@VCombatPathBuilderOpen@@VCombatPathingGoalPolicyFindAttackLocation@@VCombatPathingSearchPolicyStandard@@@@UAEPAVCombatNavmeshSearch@@XZ, matched by vtable slot 0x2 of ?$CombatPathBuilderT@VCombatPathBuilderOpen@@VCombatPathingGoalPolicyFindAttackLocation@@VCombatPathingSearchPolicyStandard@@)
+void* CombatPathBuilderT::CreateSearch_CombatPathBuilderOpen_CombatPathingGoalPolicyFindAttackLocation() {
+    SKD_FN(14088f2b0);
+    // one-time init of the memory manager
+    if (MemoryManager_Instance_uiinitFence != 2)
+        ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
+    CombatNavmeshSearch* policy = (CombatNavmeshSearch*)MemoryManager_Allocate_size_align_aligned((MemoryManager*)MemoryManager_Instance_cbuffer, 0x248, 0, 0);  // src: GUESS (medium)
+    CombatNavmeshSearch* self = policy;  // src: GUESS (medium)
+    if (policy) {
+        policy->Construct(this, (long long*)(&this->request));  // src: GUESS (low)
+        ((Struct_14088f2b0_self*)self)->unk1E8 = 0;
+        ((Struct_14088f2b0_self*)self)->unk1F0 = 0;
+        ((Struct_14088f2b0_self*)self)->unk1F8 = 0;
+        *(unsigned long long*)((Struct_14088f2b0_self*)self)->unk20C = 0;
+        ((Struct_14088f2b0_self*)self)->unk214 = 0;
+        ((Struct_14088f2b0_self*)self)->unk218 = g_CombatBehaviorFindAttackLocation_Enter_data;
+        ((Struct_14088f2b0_self*)self)->unk228 = 0;
+        ((Struct_14088f2b0_self*)self)->unk238 = 0;
+        ((Struct_14088f2b0_self*)self)->unk240 = 0;
+        ((Struct_14088f2b0_self*)self)->unk243 = 0;
+        // install this class's vtable over the base one
+        *(void**)self = CombatNavmeshSearchT_CombatNavmeshSearchT_CombatPathingGoalPolicyFindAttackLocation_Com_vftable;
+        void* child = (void*)self->request;  // src: GUESS (low)
+        bool ok = ((CombatPathingRequest*)child)->SetupSearch(self);  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
+        if (!ok)
+            self->state = 2;
+        CombatPathingSearchPolicyStandard_InitFromActor((CombatNavmeshSearchState*)&((Struct_14088f2b0_self*)self)->unk238, (const CombatNavmeshSearchT*)self);
+        return self;
+    }
+    return policy;  // src: GUESS (low)
+}
+
+// sub_14088f3c0  name: CombatPathBuilderT<CombatPathBuilderOpen,CombatPathingGoalPolicyFindAttackLocation,CombatPathingSearchPolicyStandard>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IPathBuilder; the LE vtable of the class has the same number of slots and this function there; 4 of 4 other sourced functions in this slot have the name)
+// sub_14088f3c0: deleting-dtor shape; tears down at this+0x50 and this, frees 0xd8-byte object when flag bit0 set, returns this.
+CombatPathBuilderT* CombatPathBuilderT::DeletingDtor_CombatPathBuilderOpen_CombatPathingGoalPolicyFindAttackLocation(char flags /* src: GUESS (medium) */) {
+    SKD_FN(14088f3c0);
+    CombatRayCastPath_dtor(((Struct_1408885e0_this*)this)->unk50);  // src: GUESS (low)
+    ((CombatPathBuilder*)this)->Destruct();  // src: GUESS (low)
+    if (flags & 1)
+        operator_delete_sized(this, 0xd8);
+    return this;  // src: GUESS (low)
+}
+
+// sub_140894790  name: CombatPathBuilderT<CombatPathBuilderOpen,CombatPathingGoalPolicyFlankDistant,CombatPathingSearchPolicyStandard>::CreateSearch  // src: LE_MAP (?CreateSearch@?$CombatPathBuilderT@VCombatPathBuilderOpen@@VCombatPathingGoalPolicyFlankDistant@@VCombatPathingSearchPolicyStandard@@@@UAEPAVCombatNavmeshSearch@@XZ, matched by vtable slot 0x2 of ?$CombatPathBuilderT@VCombatPathBuilderOpen@@VCombatPathingGoalPolicyFlankDistant@@VCombatPathingSearchPolicyStandard@@)
+// sub_140894790: allocate and initialise a CombatNavmeshSearch object (0x218 bytes) from a[0] owner.
+void* CombatPathBuilderT::CreateSearch_CombatPathBuilderOpen_CombatPathingGoalPolicyFlankDistant() {
+    SKD_FN(140894790);
+    // lazy-init the memory manager once (guard value 2 means done)
+    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
+        ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
+    CombatNavmeshSearch* mem = (CombatNavmeshSearch*)MemoryManager_Allocate_size_align_aligned((MemoryManager*)MemoryManager_Instance_cbuffer, 0x218, 0, 0);  // src: GUESS (medium)
+    CombatNavmeshSearchT* search = (CombatNavmeshSearchT*)mem;  // src: GUESS (medium)
+    if (mem) {
+        mem->Construct(this, (long long*)&this->request);  // src: GUESS (low)
+        ((Struct_140894790_search*)search)->unk1E8 = 0;
+        ((Struct_140894790_search*)search)->unk1F0 = 0;
+        ((Struct_140894790_search*)search)->unk1F8 = 0;
+        ((Struct_140894790_search*)search)->unk208 = 0;
+        ((Struct_140894790_search*)search)->unk210 = 0;
+        ((Struct_140894790_search*)search)->unk213 = 0;
+        *(void**)search = CombatNavmeshSearchT_CombatNavmeshSearchT_CombatPathingGoalPolicyFlankDistant_CombatPat_vftable;
+        if (!((CombatPathingRequest*)search->request)->SetupSearch((CombatNavmeshSearch*)search))
+            search->state = 2;
+        *(int*)&((Struct_140894790_search*)search)->unk1E8 = ((Struct_140894790_unk168*)search->request)->unk10;
+        *(int*)&search->unk1EC = ((Struct_140894790_unk168*)search->request)->unk14;
+        *(int*)&((Struct_140894790_search*)search)->unk1F0 = ((Struct_140894790_unk168*)search->request)->unk18;
+        *(int*)&search->unk1F4 = ((Struct_140894790_unk168*)search->request)->unk58;
+        *(int*)&((Struct_140894790_search*)search)->unk1F8 = ((Struct_140894790_unk168*)search->request)->unk5C;
+        *(int*)&search->unk1FC = ((Struct_140894790_unk168*)search->request)->unk60;
+        *(unsigned char*)(((Struct_140894790_unk160*)search->builder)->unk10 + 0xa9) = 1;
+        CombatPathingSearchPolicyStandard_InitFromActor((CombatNavmeshSearchState*)&((Struct_140894790_search*)search)->unk208, search);  // src: GUESS (low)
+        return search;  // src: GUESS (low)
+    }
+    return mem;  // src: GUESS (low)
+}
+
+// sub_1408948e0  name: CombatPathBuilderT<CombatPathBuilderOpen,CombatPathingGoalPolicyFlankDistant,CombatPathingSearchPolicyStandard>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IPathBuilder; the LE vtable of the class has the same number of slots and this function there; 4 of 4 other sourced functions in this slot have the name)
+// sub_1408948e0: cleanup helper on object at this+0x50 and this; optional free (size 0xd8) when flag bit 0 set; returns this.
+CombatPathBuilderT* CombatPathBuilderT::DeletingDtor_CombatPathBuilderOpen_CombatPathingGoalPolicyFlankDistant(char flags /* src: GUESS (medium) */) {
+    SKD_FN(1408948e0);
+    CombatRayCastPath_dtor(((Struct_1408885e0_this*)this)->unk50);  // src: GUESS (low)
+    ((CombatPathBuilder*)this)->Destruct();  // src: GUESS (low)
+    // bit 0 set means the object was heap-allocated and must be freed
+    if (flags & 1)
+        operator_delete_sized(this, 0xd8);
+    return this;  // src: GUESS (low)
+}
+
+// sub_14089e970  name: CombatPathBuilderT<CombatPathBuilderOpen,CombatPathingGoalPolicyFlee,CombatPathingSearchPolicyStandard>::CreateSearch  // src: LE_MAP (?CreateSearch@?$CombatPathBuilderT@VCombatPathBuilderOpen@@VCombatPathingGoalPolicyFlee@@VCombatPathingSearchPolicyStandard@@@@UAEPAVCombatNavmeshSearch@@XZ, matched by vtable slot 0x2 of ?$CombatPathBuilderT@VCombatPathBuilderOpen@@VCombatPathingGoalPolicyFlee@@VCombatPathingSearchPolicyStandard@@)
+// Allocates and initialises a 0x210-byte CombatNavmesh search object from a1; returns it or null.
+void* CombatPathBuilderT::CreateSearch_CombatPathBuilderOpen_CombatPathingGoalPolicyFlee() {
+    SKD_FN(14089e970);
+    // One-time init guard: state 2 means the memory manager is ready.
+    if (MemoryManager_Instance_uiinitFence != 2)
+        ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
+    Struct_14089e970_search* search = (Struct_14089e970_search*)MemoryManager_Allocate_size_align_aligned((MemoryManager*)MemoryManager_Instance_cbuffer, 0x210, 0, 0);  // src: GUESS (medium)
+    if (search) {
+        ((CombatNavmeshSearch*)search)->Construct(this, (long long*)&this->request);  // src: GUESS (low)
+        search->unk1E8 = NiPoint3_ZERO;
+        search->unk1EC = g_HighProcessData_ctor_float;
+        search->unk1F0 = g_HighProcessData_ctor_float_2;
+        search->unk1F4 = 0;
+        search->unk1F8 = 0;
+        search->unk200 = 0;
+        search->unk208 = 0;
+        search->unk20B = 0;
+        search->unk00 = CombatNavmeshSearchT_CombatNavmeshSearchT_CombatPathingGoalPolicyFlee_CombatPathingSear_vftable;
+        char* owner = search->unk168;  // src: GUESS (low)
+        // Vtable slot 0x38 validates the search against its owner; failure sets state 2.
+        if (!(*(unsigned char (**)(void*, void*))(*(char**)owner + 0x38))(owner, search))
+            search->unk1E0 = 2;
+        *(void**)&search->unk1F8 = search;
+        CombatPathingSearchPolicyStandard_InitFromActor((CombatNavmeshSearchState*)&search->unk200, (const CombatNavmeshSearchT*)search);  // src: GUESS (low)
+        return search;  // src: GUESS (low)
+    }
+    return search;  // src: GUESS (low)
+}
+
+// sub_14089ea90  name: CombatPathBuilderT<CombatPathBuilderOpen,CombatPathingGoalPolicyFlee,CombatPathingSearchPolicyStandard>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IPathBuilder; the LE vtable of the class has the same number of slots and this function there; 4 of 4 other sourced functions in this slot have the name)
+// sub_14089ea90: calls sub_140860a70(this+0x50), sub_1408decc0(this); if (flags&1) thunk(this,0xd8); returns this.
+CombatPathBuilderT* CombatPathBuilderT::DeletingDtor_CombatPathBuilderOpen_CombatPathingGoalPolicyFlee(char flags /* src: GUESS (medium) */) {
+    SKD_FN(14089ea90);
+    CombatRayCastPath_dtor(((Struct_1408885e0_this*)this)->unk50);  // src: GUESS (low)
+    ((CombatPathBuilder*)this)->Destruct();  // CombatPathBuilder::~CombatPathBuilder (src: GUESS (low))
+    if (flags & 1)  // bit 0: free the object after destruction
+        operator_delete_sized(this, 0xd8);
+    return this;  // src: GUESS (low)
+}
+
+// sub_14089ead0  name: CombatPathBuilderT<CombatPathBuilderOpen,CombatPathingGoalPolicyFindHideCover,CombatPathingSearchPolicyStandard>::CreateSearch  // src: LE_MAP (?CreateSearch@?$CombatPathBuilderT@VCombatPathBuilderOpen@@VCombatPathingGoalPolicyFindHideCover@@VCombatPathingSearchPolicyStandard@@@@UAEPAVCombatNavmeshSearch@@XZ, matched by vtable slot 0x2 of ?$CombatPathBuilderT@VCombatPathBuilderOpen@@VCombatPathingGoalPolicyFindHideCover@@VCombatPathingSearchPolicyStandard@@)
+// sub_14089ead0: allocate 0x200-byte CombatNavmeshSearch object, init fields, run vfunc+38 check, return object or 0.
+void* CombatPathBuilderT::CreateSearch_CombatPathBuilderOpen_CombatPathingGoalPolicyFindHideCover() {
+    SKD_FN(14089ead0);
+    if (MemoryManager_Instance_uiinitFence != 2)
+        ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
+    Struct_14089ead0_search* search = (Struct_14089ead0_search*)MemoryManager_Allocate_size_align_aligned((MemoryManager*)MemoryManager_Instance_cbuffer, 0x200, 0, 0);  // src: GUESS (medium)
+    if (!search)
+        return 0;
+    ((CombatNavmeshSearch*)search)->Construct(this, (long long*)&this->request);  // src: GUESS (low)
+    search->unk1E8 = 0;
+    search->unk1F0 = 0;
+    search->unk1F8 = 0;
+    ((char*)search)[0x1fb] = 0;
+    search->unk00 = CombatNavmeshSearchT_CombatNavmeshSearchT_CombatPathingGoalPolicyFindHideCover_CombatPa_vftable;
+    CombatPathingRequestGeneric* validator = (CombatPathingRequestGeneric*)search->unk168;  // src: GUESS (low) [retyped validator -> CombatPathingRequestGeneric: GUESS (confidence: medium), read off the code]
+    // validator rejected the search: record status 2
+    if (!validator->SetupSearch((CombatNavmeshSearch*)search))
+        search->unk1E0 = 2;
+    CombatPathingSearchPolicyStandard_InitFromActor((CombatNavmeshSearchState*)&search->unk1F0, (const CombatNavmeshSearchT*)search);  // src: GUESS (low)
+    return search;  // src: GUESS (low)
+}
+
+// sub_14089ebb0  name: CombatPathBuilderT<CombatPathBuilderOpen,CombatPathingGoalPolicyFindHideCover,CombatPathingSearchPolicyStandard>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IPathBuilder; the LE vtable of the class has the same number of slots and this function there; 4 of 4 other sourced functions in this slot have the name)
+// sub_14089ebb0: conditional-delete style helper; tears down this+0x50 and this, optionally calls sized thunk, returns this.
+CombatPathBuilderT* CombatPathBuilderT::DeletingDtor_CombatPathBuilderOpen_CombatPathingGoalPolicyFindHideCover(char flags /* src: GUESS (medium) */) {
+    SKD_FN(14089ebb0);
+    CombatRayCastPath_dtor(((Struct_1408885e0_this*)this)->unk50);  // src: GUESS (low)
+    ((CombatPathBuilder*)this)->Destruct();  // src: GUESS (low)
+    // bit 0 of flags requests freeing the object itself (size 0xd8)
+    if (flags & 1)
+        operator_delete_sized(this, 0xd8);
+    return this;  // src: GUESS (low)
+}
+
+// sub_1408bd370  name: CombatPathBuilderT<CombatPathBuilderOpen,CombatPathingGoalPolicyExitWater,CombatPathingSearchPolicyStandard>::CreateSearch  // src: LE_MAP (?CreateSearch@?$CombatPathBuilderT@VCombatPathBuilderOpen@@VCombatPathingGoalPolicyExitWater@@VCombatPathingSearchPolicyStandard@@@@UAEPAVCombatNavmeshSearch@@XZ, matched by vtable slot 0x2 of ?$CombatPathBuilderT@VCombatPathBuilderOpen@@VCombatPathingGoalPolicyExitWater@@VCombatPathingSearchPolicyStandard@@)
+// sub_1408bd370: allocate 0x210-byte navmesh search object, init fields/vptr, run hook and finisher; returns object or 0.
+void* CombatPathBuilderT::CreateSearch_CombatPathBuilderOpen_CombatPathingGoalPolicyExitWater() {
+    SKD_FN(1408bd370);
+    // one-time init of the memory manager
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_OneTimeInit(&MemoryManager_Instance_cbuffer[0], &MemoryManager_Instance_uiinitFence);
+    Struct_1408bd370_navSearch* navSearch = (Struct_1408bd370_navSearch*)MemoryManager_Allocate_size_align_aligned((MemoryManager*)&MemoryManager_Instance_cbuffer[0], 0x210, 0, 0);  // src: GUESS (medium)
+    if (!navSearch)
+        return 0;
+    ((CombatNavmeshSearch*)navSearch)->Construct(this, (long long*)&this->request);  // src: GUESS (low)
+    navSearch->unk1E8 = 0;
+    navSearch->unk1F0 = NiPoint3_ZERO;
+    navSearch->unk1F4 = g_HighProcessData_ctor_float;
+    navSearch->unk1F8 = g_HighProcessData_ctor_float_2;
+    navSearch->unk200 = 0;
+    navSearch->unk208 = 0;
+    navSearch->unk20B = 0;
+    // install vtable pointer
+    navSearch->unk00 = CombatNavmeshSearchT_CombatNavmeshSearchT_CombatPathingGoalPolicyExitWater_CombatPathin_vftable;
+    char* owner = navSearch->unk168;  // src: GUESS (low)
+    // query owner; on failure mark the search as failed
+    if (!(*(unsigned char (**)(void*, void*))(*(char**)owner + 0x38))(owner, navSearch))
+        navSearch->unk1E0 = 2;
+    *(char**)&navSearch->unk1E8 = (char*)navSearch;
+    CombatPathingSearchPolicyStandard_InitFromActor((CombatNavmeshSearchState*)&navSearch->unk200, (const CombatNavmeshSearchT*)navSearch);  // src: GUESS (low)
+    return navSearch;  // src: GUESS (low)
+}
+
+// sub_1408bd490  name: CombatPathBuilderT<CombatPathBuilderOpen,CombatPathingGoalPolicyExitWater,CombatPathingSearchPolicyStandard>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IPathBuilder; the LE vtable of the class has the same number of slots and this function there; 4 of 4 other sourced functions in this slot have the name)
+// Deleting destructor: sub_140860a70(this+0x50), sub_1408decc0(this), if (flag&1) free(this, 0xd8); returns this.
+CombatPathBuilderT* CombatPathBuilderT::DeletingDtor_CombatPathBuilderOpen_CombatPathingGoalPolicyExitWater(char flags /* src: GUESS (high) */) {
+    SKD_FN(1408bd490);
+    CombatRayCastPath_dtor(((Struct_1408885e0_this*)this)->unk50);  // src: GUESS (low)
+    ((CombatPathBuilder*)this)->Destruct();  // src: GUESS (low)
+    // bit 0 of flags requests freeing the 0xd8-byte object
+    if ((flags & 1) != 0) operator_delete_sized(this, 0xd8);
+    return this;  // src: GUESS (low)
+}
+
+// sub_1408bd4d0  name: CombatPathBuilderT<CombatPathBuilderStandard,CombatPathingGoalPolicyReturnToCombatArea,CombatPathingSearchPolicyStandard>::CreateSearch  // src: LE_MAP (?CreateSearch@?$CombatPathBuilderT@VCombatPathBuilderStandard@@VCombatPathingGoalPolicyReturnToCombatArea@@VCombatPathingSearchPolicyStandard@@@@UAEPAVCombatNavmeshSearch@@XZ, matched by vtable slot 0x2 of ?$CombatPathBuilderT@VCombatPathBuilderStandard@@VCombatPathingGoalPolicyReturnToCombatArea@@VCombatPathingSearchPolicyStandard@@)
+// sub_1408bd4d0: pool-alloc a 0x230-byte CombatNavmeshSearch object, init fields, run vfunc+0x38 check, finalize.
+void* CombatPathBuilderT::CreateSearch_CombatPathBuilderStandard_CombatPathingGoalPolicyReturnToCombatArea() {
+    SKD_FN(1408bd4d0);
+    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
+        ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
+    Struct_1408bd4d0_search* search = (Struct_1408bd4d0_search*)MemoryManager_Allocate_size_align_aligned((MemoryManager*)MemoryManager_Instance_cbuffer, 0x230, 0, 0);  // src: GUESS (medium) (allocated 0x230-byte search object)
+    if (search) {
+        ((CombatNavmeshSearch*)search)->Construct(this, (long long*)&this->request);  // src: GUESS (low)
+        search->unk1F8 = 0;
+        search->unk200 = 0;
+        search->unk208 = 0;
+        search->unk210 = 0;
+        search->unk218 = 0;
+        search->unk220 = 0;
+        search->unk228 = 0;
+        search->unk22B = 0;
+        search->unk00 = CombatNavmeshSearchT_CombatNavmeshSearchT_CombatPathingGoalPolicyReturnToCombatArea_Com_vftable;
+        char* checker = search->unk168;  // src: GUESS (low) (virtual check target at +0x168)
+        if (!(*(unsigned char (**)(void*, void*))(*(char**)checker + 0x38))(checker, search))
+            search->unk1E0 = 2;
+        sub_1408e3eb0((char*)&search->unk1E8, (char*)search);  // src: GUESS (low)
+        ((Struct_1408bd4d0_unk10*)search->unk160->unk10)->unkA9 = 1;
+        CombatPathingSearchPolicyStandard_InitFromActor((CombatNavmeshSearchState*)&search->unk220, (const CombatNavmeshSearchT*)search);  // src: GUESS (low)
+        return search;  // src: GUESS (low)
+    }
+    return search;  // src: GUESS (low)
+}
+
+// sub_1408bd5f0  name: CombatPathBuilderT<CombatPathBuilderStandard,CombatPathingGoalPolicyReturnToCombatArea,CombatPathingSearchPolicyStandard>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IPathBuilder; the LE vtable of the class has the same number of slots and this function there; 4 of 4 other sourced functions in this slot have the name)
+// sub_1408bd5f0: scalar deleting destructor (vector-dtor array at +0x90, member at +0x50, base dtor, optional sized free 0x1a0)
+CombatPathBuilderT* CombatPathBuilderT::DeletingDtor_CombatPathBuilderStandard_CombatPathingGoalPolicyReturnToCombatArea(char deleteFlags /* src: GUESS (medium) */) {
+    SKD_FN(1408bd5f0);
+    CRT_EHVectorDestructorIterator(((Struct_1408588c0_this*)this)->unk90, 0x88, 2, CombatRayCastPath_dtor);  // src: GUESS (low)
+    BSPathingLocation_dtor_b6ab0(((Struct_1408588c0_this*)this)->unk50);  // src: GUESS (low)
+    ((CombatPathBuilder*)this)->Destruct();  // src: GUESS (low)
+    // bit 0 requests freeing the object memory (sized delete, 0x1a0 bytes)
+    if (deleteFlags & 1)
+        operator_delete_sized(this, 0x1a0);
+    return this;  // src: GUESS (low)
+}
+
+// sub_1408c6610  name: CombatPathBuilderT<CombatPathBuilderOpen,CombatPathingGoalPolicySearchWander,CombatPathingSearchPolicyStandard>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IPathBuilder; the LE vtable of the class has the same number of slots and this function there; 4 of 4 other sourced functions in this slot have the name)
+// sub_1408c6610: calls sub_140860a70(this+0x50), sub_1408decc0(this); if (flag&1) sub_1415a743c(this, 0xd8); returns this
+CombatPathBuilderT* CombatPathBuilderT::DeletingDtor_CombatPathBuilderOpen_CombatPathingGoalPolicySearchWander(char flags /* src: GUESS (medium) */) {
+    SKD_FN(1408c6610);
+    CombatRayCastPath_dtor(((Struct_1408885e0_this*)this)->unk50);  // src: GUESS (low)
+    ((CombatPathBuilder*)this)->Destruct();  // src: GUESS (low)
+    if ((flags & 1) != 0)
+        operator_delete_sized(this, 0xd8);
+    return this;  // src: GUESS (low)
+}
+
+// sub_1408c6650  name: CombatPathBuilderT<CombatPathBuilderOpen,CombatPathingGoalPolicySearch,CombatPathingSearchPolicyStandard>::CreateSearch  // src: LE_MAP (?CreateSearch@?$CombatPathBuilderT@VCombatPathBuilderOpen@@VCombatPathingGoalPolicySearch@@VCombatPathingSearchPolicyStandard@@@@UAEPAVCombatNavmeshSearch@@XZ, matched by vtable slot 0x2 of ?$CombatPathBuilderT@VCombatPathBuilderOpen@@VCombatPathingGoalPolicySearch@@VCombatPathingSearchPolicyStandard@@)
+// sub_1408c6650: allocate 0x240-byte navmesh search object, init sub-objects, set vtable, return it (or 0).
+CombatPathBuilderT* CombatPathBuilderT::CreateSearch_CombatPathBuilderOpen_CombatPathingGoalPolicySearch() {
+    SKD_FN(1408c6650);
+    Struct_1408c6650_self* self;  // src: GUESS (high)
+    if (MemoryManager_Instance_uiinitFence != 2)
+        ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
+    self = (Struct_1408c6650_self*)MemoryManager_Allocate_size_align_aligned((MemoryManager*)MemoryManager_Instance_cbuffer, 0x240, 0, 0);
+    if (!self)
+        return 0;
+    ((CombatNavmeshSearch*)self)->Construct(this, (long long*)(&this->request));
+    CombatPathingRequestGeneric_ctor(&self->unk1E8);
+    self->unk230 = 0;
+    self->unk238 = 0;
+    self->unk23B = 0;
+    self->unk00 = CombatNavmeshSearchT_CombatNavmeshSearchT_CombatPathingGoalPolicySearch_CombatPathingSe_vftable;
+    {
+        // Sub-object at +0x168 is asked to finish setup; failure is recorded as state 2.
+        char* subsystem = self->unk168;  // src: GUESS (low)
+        unsigned char initOk = ((CombatPathingRequest*)subsystem)->SetupSearch((CombatNavmeshSearch*)self);  // src: GUESS (medium)
+        if (!initOk)
+            self->unk1E0 = 2;
+    }
+    CombatPathingGoalPolicySearch_Setup(&self->unk1E8, self);
+    CombatPathingSearchPolicyStandard_InitFromActor((CombatNavmeshSearchState*)&self->unk230, (const CombatNavmeshSearchT*)self);
+    return (CombatPathBuilderT*)self;
+}
+
+// sub_1408c6760  name: CombatPathBuilderT<CombatPathBuilderOpen,CombatPathingGoalPolicySearch,CombatPathingSearchPolicyStandard>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IPathBuilder; the LE vtable of the class has the same number of slots and this function there; 4 of 4 other sourced functions in this slot have the name)
+CombatPathBuilderT* CombatPathBuilderT::DeletingDtor_CombatPathBuilderOpen_CombatPathingGoalPolicySearch(char deleteFlags /* src: GUESS (high) */) {
+    SKD_FN(1408c6760);
+    CombatRayCastPath_dtor(((Struct_1408885e0_this*)this)->unk50);  // src: GUESS (low)
+    ((CombatPathBuilder*)this)->Destruct();  // src: GUESS (low)
+    // bit 0 requests freeing the object; 0xd8 is its allocation size
+    if (deleteFlags & 1)
+        operator_delete_sized(this, 0xd8);
+    return this;  // src: GUESS (low)
+}
+
+// sub_1408d5210  name: CombatPathBuilderT<CombatPathBuilderOpen,CombatPathingGoalPolicyFindCover,CombatPathingSearchPolicyStandard>::CreateSearch  // src: LE_MAP (?CreateSearch@?$CombatPathBuilderT@VCombatPathBuilderOpen@@VCombatPathingGoalPolicyFindCover@@VCombatPathingSearchPolicyStandard@@@@UAEPAVCombatNavmeshSearch@@XZ, matched by vtable slot 0x2 of ?$CombatPathBuilderT@VCombatPathBuilderOpen@@VCombatPathingGoalPolicyFindCover@@VCombatPathingSearchPolicyStandard@@)
+// sub_1408d5210: allocate and construct a CombatNavmeshSearch (FindCover policy) object; returns it or 0.
+void* CombatPathBuilderT::CreateSearch_CombatPathBuilderOpen_CombatPathingGoalPolicyFindCover() {
+    SKD_FN(1408d5210);
+    // lazy one-time init of the allocator (state 2 means done)
+    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
+        ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
+    Struct_1408d5210_search* search = (Struct_1408d5210_search*)MemoryManager_Allocate_size_align_aligned((MemoryManager*)MemoryManager_Instance_cbuffer, 0x200, 0, false);  // src: GUESS (medium)
+    if (!search)
+        return 0;
+    Holder guard(((char*)search));  // src: GUESS (medium)
+    ((CombatNavmeshSearch*)search)->Construct(this, (long long*)&this->request);  // src: GUESS (low)
+    search->unk1E8 = 0;
+    search->unk1F0 = 0;
+    search->unk1F8 = 0;
+    search->unk1FB = 0;
+    search->unk00 = CombatNavmeshSearchT_CombatNavmeshSearchT_CombatPathingGoalPolicyFindCover_CombatPathin_vftable;
+    void* subobj = search->unk168;  // src: GUESS (low)
+    // virtual slot 7 reports failure; flag the search as status 2
+    if (!((CombatPathingRequest*)subobj)->SetupSearch((CombatNavmeshSearch*)search))
+        search->unk1E0 = 2;
+    CombatPathingSearchPolicyStandard_InitFromActor((CombatNavmeshSearchState*)&search->unk1F0, (const CombatNavmeshSearchT*)search);  // src: GUESS (low)
+    return search;  // src: GUESS (low)
+}
+
+// sub_1408d52f0  name: CombatPathBuilderT<CombatPathBuilderOpen,CombatPathingGoalPolicyFindCover,CombatPathingSearchPolicyStandard>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IPathBuilder; the LE vtable of the class has the same number of slots and this function there; 4 of 4 other sourced functions in this slot have the name)
+// sub_1408d52f0: calls sub_140860a70(this+0x50), sub_1408decc0(this); if flag&1 calls sub_1415a743c(this, 0xd8); returns this.
+CombatPathBuilderT* CombatPathBuilderT::DeletingDtor_CombatPathBuilderOpen_CombatPathingGoalPolicyFindCover(unsigned int flags /* src: GUESS (medium) */) {
+    SKD_FN(1408d52f0);
+    CombatRayCastPath_dtor(((Struct_1408885e0_this*)this)->unk50);  // src: GUESS (low)
+    ((CombatPathBuilder*)this)->Destruct();  // src: GUESS (low)
+    // bit 0 of flags requests the delete (free) step
+    if ((flags & 1) != 0)
+        ((void (*)(void*))operator_delete_sized)(this);  // src: GUESS (low)
+    return this;  // src: GUESS (low)
+}
+
+// sub_1408e7590  name: CombatPathBuilderT<CombatPathBuilderOpen,CombatPathingGoalPolicyLocation,CombatPathingSearchPolicyStandard>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IPathBuilder; the LE vtable of the class has the same number of slots and this function there; 4 of 4 other sourced functions in this slot have the name)
+// sub_1408e7590: calls sub_140860a70(self+0x50), sub_1408decc0(self); if (flags&1) frees self (size 0xd8); returns self.
+CombatPathBuilderT* CombatPathBuilderT::DeletingDtor_CombatPathBuilderOpen_CombatPathingGoalPolicyLocation(char flags /* src: GUESS (high) bit 0 selects delete */) {
+    SKD_FN(1408e7590);
+    CombatRayCastPath_dtor(((Struct_1408885e0_this*)this)->unk50);
+    ((CombatPathBuilder*)this)->Destruct();
+    // bit 0 of flags is the scalar-deleting flag: free the 0xd8-byte object
+    if ((flags & 1) != 0)
+        operator_delete_sized(this, 0xd8);
+    return this;
+}
+
+// sub_1408e79a0  name: CombatPathBuilderT<CombatPathBuilderOpen,CombatPathingGoalPolicyLocation,CombatPathingSearchPolicyStandard>::CreateSearch  // src: LE_MAP (?CreateSearch@?$CombatPathBuilderT@VCombatPathBuilderOpen@@VCombatPathingGoalPolicyLocation@@VCombatPathingSearchPolicyStandard@@@@UAEPAVCombatNavmeshSearch@@XZ, matched by vtable slot 0x2 of ?$CombatPathBuilderT@VCombatPathBuilderOpen@@VCombatPathingGoalPolicyLocation@@VCombatPathingSearchPolicyStandard@@)
+// sub_1408e79a0: lazy-init pool alloc of 0x218-byte CombatNavmeshSearch object, init fields, invoke vfunc+0x38 gate, then sub_1408e4420.
+void* CombatPathBuilderT::CreateSearch_CombatPathBuilderOpen_CombatPathingGoalPolicyLocation() {
+    SKD_FN(1408e79a0);
+    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
+        ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
+    Struct_1408e79a0_search* search = (Struct_1408e79a0_search*)MemoryManager_Allocate_size_align_aligned((MemoryManager*)MemoryManager_Instance_cbuffer, 0x218, 0, 0);  // src: GUESS (medium) (allocated object, 0x218 bytes)
+    if (search) {
+        ((CombatNavmeshSearch*)search)->Construct(this, (long long*)&this->request);  // src: GUESS (low)
+        search->unk1F8 = 0;
+        search->unk200 = 0;
+        search->unk208 = 0;
+        search->unk210 = 0;
+        search->unk213 = 0;
+        search->unk00 = CombatNavmeshSearchT_CombatNavmeshSearchT_CombatPathingGoalPolicyLocation_CombatPathing_vftable;
+        char* gate = search->unk168;  // src: GUESS (medium) (object with vfunc+0x38 gate)
+        // gate returns false -> flag state 2 on the search object
+        if (!((CombatPathingRequest*)gate)->SetupSearch((CombatNavmeshSearch*)search))
+            search->unk1E0 = 2;
+        CombatPathingSearchPolicyStandard_InitFromActor((CombatNavmeshSearchState*)&search->unk208, (const CombatNavmeshSearchT*)search);  // src: GUESS (low)
+        return search;  // src: GUESS (low)
+    }
+    return search;  // src: GUESS (low)
+}

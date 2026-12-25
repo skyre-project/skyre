@@ -1,0 +1,141 @@
+// name: GASDropShadowFilterObject::SetMember  // src: SCALEFORM_SDK (the callees / constants / strings it shares with a function of a neighbour's object 0.818, 2 matched callees agree; declared bool GASDropShadowFilterObject::SetMember(GASEnvironment *,GASString const &,GASValue const &,GASPropFlags const &))
+// sub_140ddfc30: GASDropShadowFilter::SetMember property dispatch
+#include "types/GASValue.h"
+#include "types/GASString.h"
+#include "types/GASPropFlags.h"
+#include "types/GASEnvironment.h"
+#include <string.h>
+#include <math.h>
+#include <stdint.h>
+
+namespace {
+// Struct_140ddfc30_a1_2: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140ddfc30_a1_2 {
+    unsigned char _pad_0[0x6B];
+    unsigned char unk6B;  // 6B
+};
+static_assert(sizeof(Struct_140ddfc30_a1_2) == 0x6C, "Struct_140ddfc30_a1_2 layout");
+}
+
+namespace {
+// Struct_140ddfc30_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140ddfc30_a1 {
+    unsigned char _pad_0[0x48];
+    unsigned char unk48;  // 48
+    unsigned char _pad_49[0x1];
+    unsigned short unk4A;               // 4A
+    unsigned short unk4C;               // 4C
+    unsigned char _pad_4E[0x2];
+    unsigned int unk50;                 // 50
+    float unk54;                        // 54
+    float unk58;                        // 58
+    unsigned int unk5C;                 // 5C
+    float unk60;                        // 60
+    float unk64;                        // 64
+    unsigned int unk68;                 // 68
+    unsigned char _pad_6C[0x4];
+    float unk70;  // 70
+    unsigned char _pad_74[0x4];
+};
+static_assert(sizeof(Struct_140ddfc30_a1) == 0x78, "Struct_140ddfc30_a1 layout");
+}
+
+namespace {
+struct Val;
+}
+
+extern "C" bool GASValue_ToBool(char* p1, long long p2);  // 140d0dde0
+extern "C" unsigned int GASValue_ToInt32(Val* a1, char* a2);  // 140d0dfc0
+extern "C" double GASValue_ToNumber(Val* v, char* env);  // 140d0e090
+extern "C" unsigned long long GASValue_ToUInt32(char* v, char* a2);  // 140d0eff0
+extern "C" char GASObject_SetMember(char* a1, char* a2, long long* a3, char* a4, char* a5);  // 140d13d30
+
+extern "C" char sub_140ddfc30(Struct_140ddfc30_a1* a1, GASEnvironment* a2, GASString* a3, GASValue* a4, GASPropFlags* a5) {
+    const char* name = *(const char**)a3->pNode;
+
+    if (strcmp(name, "alpha") == 0) {
+        float v = GASValue_ToNumber((Val*)a4, (char*)a2);
+        ((Struct_140ddfc30_a1_2*)a1)->unk6B = (uint8_t)(int)(v * 255.0f);
+        return 1;
+    }
+    if (strcmp(name, "angle") == 0) {
+        a1->unk4A = (int16_t)(10 * GASValue_ToInt32((Val*)a4, (char*)a2));
+        float dist = (float)(int16_t)a1->unk4C;
+        float rad = ((float)(int16_t)a1->unk4A * 3.1415927f) / 1800.0f;
+        float c = cosf(rad);
+        float s = sinf(rad);
+        a1->unk60 = (c * dist) * 0.05f;
+        a1->unk64 = (s * dist) * 0.05f;
+        return 1;
+    }
+    if (strcmp(name, "blurX") == 0) {
+        a1->unk54 = GASValue_ToNumber((Val*)a4, (char*)a2);
+        return 1;
+    }
+    if (strcmp(name, "blurY") == 0) {
+        a1->unk58 = GASValue_ToNumber((Val*)a4, (char*)a2);
+        return 1;
+    }
+    if (strcmp(name, "color") == 0) {
+        uint32_t col = GASValue_ToUInt32((char*)a4, (char*)a2);
+        uint8_t oldAlpha = ((Struct_140ddfc30_a1_2*)a1)->unk6B;
+        a1->unk68 = col;
+        ((Struct_140ddfc30_a1_2*)a1)->unk6B = oldAlpha;
+        return 1;
+    }
+    if (strcmp(name, "distance") == 0) {
+        a1->unk4C = (int16_t)(20 * GASValue_ToInt32((Val*)a4, (char*)a2));
+        float dist = (float)(int16_t)a1->unk4C;
+        float rad = ((float)(int16_t)a1->unk4A * 3.1415927f) / 1800.0f;
+        float c = cosf(rad);
+        float s = sinf(rad);
+        a1->unk60 = (c * dist) * 0.05f;
+        a1->unk64 = (s * dist) * 0.05f;
+        return 1;
+    }
+    if (strcmp(name, "hideObject") == 0) {
+        bool b = GASValue_ToBool((char*)a4, (long long)a2);
+        uint8_t f48 = a1->unk48;
+        uint32_t f50 = a1->unk50;
+        if (b) {
+            a1->unk50 = f50 | 0x400u;
+            a1->unk48 = f48 | 0x40u;
+        } else {
+            a1->unk50 = f50 & ~0x400u;
+            a1->unk48 = f48 & ~0x40u;
+        }
+        return 1;
+    }
+    if (strcmp(name, "inner") == 0) {
+        bool b = GASValue_ToBool((char*)a4, (long long)a2);
+        uint32_t f50 = a1->unk50;
+        if (b)
+            f50 |= 0x200u;
+        else
+            f50 &= ~0x200u;
+        a1->unk50 = f50;
+        return 1;
+    }
+    if (strcmp(name, "knockout") == 0) {
+        bool b = GASValue_ToBool((char*)a4, (long long)a2);
+        uint8_t f48 = a1->unk48;
+        uint32_t f50 = a1->unk50;
+        if (b) {
+            a1->unk50 = f50 | 0x100u;
+            a1->unk48 = f48 | 0x20u;
+        } else {
+            a1->unk50 = f50 & ~0x100u;
+            a1->unk48 = f48 & ~0x20u;
+        }
+        return 1;
+    }
+    if (strcmp(name, "quality") == 0) {
+        a1->unk5C = (uint32_t)(int64_t)GASValue_ToNumber((Val*)a4, (char*)a2);
+        return 1;
+    }
+    if (strcmp(name, "strength") == 0) {
+        a1->unk70 = GASValue_ToNumber((Val*)a4, (char*)a2);
+        return 1;
+    }
+    return GASObject_SetMember((char*)a1, (char*)a2, (long long*)a3, (char*)a4, (char*)a5);
+}

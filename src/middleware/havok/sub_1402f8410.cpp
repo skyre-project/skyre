@@ -1,0 +1,31 @@
+// name: hkpPointCollector_ArrayAt18::~hkArray_1402f8410  // src: GUESS (confidence: medium) (sets the size at +0x20 to 0 and frees the 8-byte elements at +0x18 through the container heap allocator)
+// Clears a growable buffer: resets count at +0x20, frees via allocator vtable slot +0x20 when capacity >= 0, sets capacity to INT_MIN.
+#include <windows.h>
+#include "types/hkMemoryAllocator.h"
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_1402f8410_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1402f8410_self {
+    unsigned char _pad_0[0x18];
+    void* unk18;                        // 18
+    unsigned int unk20;                 // 20
+    int unk24;                          // 24
+};
+static_assert(sizeof(Struct_1402f8410_self) == 0x28, "Struct_1402f8410_self layout");
+}
+extern "C" char DAT_1420bce08[];
+
+extern "C" void sub_1402f8410(Struct_1402f8410_self* self) {
+    try {
+        self->unk20 = 0;
+        int cap = self->unk24;
+        if (cap >= 0) {
+            ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(self->unk18, (unsigned)(8 * (cap & 0x3fffffff)));
+        }
+        self->unk18 = 0;
+        self->unk24 = 0x80000000u;
+    } catch (...) {
+        throw;
+    }
+}

@@ -1,0 +1,82 @@
+// name: BSTEntryArray::Clear  // src: GUESS (confidence: low) (releases refcounted entries at +0x20 with a per-entry callback, optionally frees the array via Memor)
+#include "types/MemoryManager.h"
+#include "types/NiRefObject.h"
+#include <intrin.h>
+// sub_1404d1bf0: clear/release array of 0x18-byte refcounted entries at a1+0x20 (count a1+4); optional free when a3.
+#include <windows.h>
+#include "skd_ints.h"
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_1404d1bf0_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1404d1bf0_entry {
+    unsigned char _pad_0[0x8];
+    char* unk08;                        // 08
+    void* unk10;                        // 10
+};
+static_assert(sizeof(Struct_1404d1bf0_entry) == 0x18, "Struct_1404d1bf0_entry layout");
+}
+
+namespace {
+// Struct_1404d1bf0_arrayToFree: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1404d1bf0_arrayToFree {
+    unsigned char _pad_0[0x8];
+    void* unk08;                        // 08
+    void* unk10;                        // 10
+};
+static_assert(sizeof(Struct_1404d1bf0_arrayToFree) == 0x18, "Struct_1404d1bf0_arrayToFree layout");
+}
+
+namespace {
+// Struct_1404d1bf0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1404d1bf0_self {
+    unsigned char _pad_0[0x4];
+    int unk04;                          // 04
+    int unk08;                          // 08
+    int unk0C;                          // 0C
+    unsigned char _pad_10[0x10];
+    void* unk20;  // 20
+};
+static_assert(sizeof(Struct_1404d1bf0_self) == 0x28, "Struct_1404d1bf0_self layout");
+}
+
+extern "C" MemoryManager DAT_14369a810;
+extern "C" volatile int DAT_14369ac98;
+
+extern "C" void sub_1404d1bf0(Struct_1404d1bf0_self* self /* src: GUESS (medium) */, void (*releaseEntry)(void*, void*) /* src: GUESS (low) */, bool freeArray /* src: GUESS (medium) */) {
+    Struct_1404d1bf0_entry* entry = (Struct_1404d1bf0_entry*)self->unk20;  // src: GUESS (medium)
+    if (entry) {
+        int remaining = self->unk04;  // src: GUESS (medium)
+        if (remaining) {
+            do {
+                --remaining;
+                if (entry->unk10) {
+                    releaseEntry(entry, &entry->unk08);
+                    entry->unk10 = 0;
+                    NiRefObject* refObj = (NiRefObject*)entry->unk08;  // src: GUESS (medium)
+                    if (refObj) {
+                        // refcount at +8; last reference runs the object's release slot
+                        if (_InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) == 1)
+                            refObj->DeleteThis();
+                    }
+                }
+                ++entry;
+            } while (remaining);
+        }
+        remaining = self->unk04;
+        if (freeArray) {
+            Struct_1404d1bf0_arrayToFree* arrayToFree = (Struct_1404d1bf0_arrayToFree*)self->unk20;  // src: GUESS (medium)
+            if (MemoryManager_Instance_uiinitFence != 2)
+                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
+            MemoryManager_Instance_cbuffer.Deallocate(arrayToFree, false);  // MemoryManager::Deallocate
+            self->unk04 = 0;
+            self->unk20 = 0;
+            remaining = 0;
+        }
+        self->unk08 = remaining;
+        self->unk0C = remaining;
+    } else {
+        *(s64*)&self->unk04 = 0;  // src: GUESS (confidence: medium) (read off the code: member s64)
+        self->unk0C = 0;
+    }
+}

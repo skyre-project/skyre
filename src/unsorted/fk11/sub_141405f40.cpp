@@ -1,0 +1,27 @@
+// name: std::vector::reserve  // src: GUESS (confidence: medium) (what the code does; see the comment below)
+// std::vector<0x5A8-byte element>::reserve
+#include <stddef.h>
+
+extern "C" __declspec(noreturn) void std_vector_Xlen_74280();
+extern "C" void std_vector_Reallocate_03d80(void* a1, unsigned long long a2);  // 141403d80
+
+namespace {
+struct Elem {
+    char pad[0x5a8];
+};
+
+struct Vec {
+    Elem* first;
+    Elem* last;
+    Elem* end;
+};
+}  // namespace
+
+extern "C" void sub_141405f40(Vec* a1, size_t a2) {
+    if (a2 > static_cast<size_t>(a1->end - a1->first)) {
+        if (a2 > 0x2d4279a2a6e520ULL) {
+            std_vector_Xlen_74280();
+        }
+        std_vector_Reallocate_03d80(a1, a2);
+    }
+}

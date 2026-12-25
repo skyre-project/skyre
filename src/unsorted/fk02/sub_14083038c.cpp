@@ -1,0 +1,8 @@
+// name: [thunk]:AutoRegisterCombatMagicCaster<CombatMagicCasterSummon>::`scalar deleting destructor'`adjustor{8}'  // src: EXE (adjustor thunk: takes 8 off this and jumps to sub_14083c720; RTTI: vtable slot 0 of the AutoRegisterCombatMagicCaster<CombatMagicCasterSummon> base at +8)
+// Adjustor thunk subtracting 8 from `this` and forwarding to sub_14083c720.
+#include "types/AutoRegisterCombatMagicCaster.h"
+extern "C" AutoRegisterCombatMagicCaster* AutoRegisterCombatMagicCaster_CombatMagicCasterSummon_delete(void* a1, char a2);  // 14083c720
+
+extern "C" AutoRegisterCombatMagicCaster* sub_14083038c(char* a1, char a2) {
+    return AutoRegisterCombatMagicCaster_CombatMagicCasterSummon_delete(a1 - 8, a2);
+}

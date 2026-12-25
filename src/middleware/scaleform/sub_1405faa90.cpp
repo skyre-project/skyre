@@ -1,0 +1,197 @@
+// name: BNETRequester::OnFileData  // src: GUESS (confidence: medium) (finds and removes the request's record and adds a response with the shared data buffer)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_1405faa90: builds a shared-data record via sub_1405fb510 under sub_1405f7950 guard, updates the global list, releases temporaries.
+#include "types/NiRefObject.h"
+#include <intrin.h>
+#include <stdint.h>
+#include <stddef.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_1405faa90_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1405faa90_v9 {
+    unsigned char _pad_0[0x48];
+    unsigned char unk48[0x8];  // 48  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1405faa90_v9) == 0x50, "Struct_1405faa90_v9 layout");
+}
+
+namespace {
+// Struct_1405faa90_v12: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1405faa90_v12 {
+    unsigned char _pad_0[0x20];
+    int unk20;                          // 20
+    int unk24;                          // 24
+    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1405faa90_v12) == 0x30, "Struct_1405faa90_v12 layout");
+}
+
+namespace {
+// Struct_1405faa90_v14: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1405faa90_v14 {
+    unsigned char _pad_0[0x8];
+    int unk08;  // 08
+};
+static_assert(sizeof(Struct_1405faa90_v14) == 0xC, "Struct_1405faa90_v14 layout");
+}
+
+namespace {
+// Struct_1405faa90_v15: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1405faa90_v15 {
+    unsigned char _pad_0[0xC];
+    int unk0C;  // 0C
+};
+static_assert(sizeof(Struct_1405faa90_v15) == 0x10, "Struct_1405faa90_v15 layout");
+}
+
+namespace {
+// Struct_1405faa90_v16: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1405faa90_v16 {
+    unsigned char _pad_0[0x8];
+    int unk08;                          // 08
+    int unk0C;                          // 0C
+};
+static_assert(sizeof(Struct_1405faa90_v16) == 0x10, "Struct_1405faa90_v16 layout");
+}
+
+namespace {
+// Struct_1405faa90_v18: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1405faa90_v18 {
+    char* unk00;                        // 00
+    int unk08;                          // 08
+    int unk0C;                          // 0C
+};
+static_assert(sizeof(Struct_1405faa90_v18) == 0x10, "Struct_1405faa90_v18 layout");
+}
+
+namespace {
+// Struct_1405faa90_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1405faa90_v8 {
+    unsigned char _pad_0[0x8];
+    int unk08;  // 08
+};
+static_assert(sizeof(Struct_1405faa90_v8) == 0xC, "Struct_1405faa90_v8 layout");
+}
+
+namespace {
+// Struct_1405faa90_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1405faa90_a3 {
+    void* unk00;                        // 00
+    void* unk08;                        // 08
+};
+static_assert(sizeof(Struct_1405faa90_a3) == 0x10, "Struct_1405faa90_a3 layout");
+}
+
+struct BSStr;
+
+extern "C" char* DAT_1432049c0;
+extern "C" char DAT_141b58020[];
+
+namespace {
+struct alignas(16) P16 {
+    void* a;
+    void* b;
+};
+}
+
+extern "C" void BSStringRecord_InitEmpty(int* out);  // 1405fbe40
+extern "C" bool sub_1405f7950(char* a1, long long a2, unsigned int* a3);
+extern "C" void sub_1405f7ea0(char* self, void* sp);
+extern "C" void BNETRequester_CreateImageRequestResponse(void* out, int* id, const char** name, int* a1, void* p, void* q);  // 1405fb510
+extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
+extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
+
+extern "C" long long sub_1405faa90(int a1, void* a2, Struct_1405faa90_a3* bufferPtr /* src: GUESS (medium) */, void* a4) {
+    // retail: ONE record at rsp+0x90 {tag +0 (v25), BSString +8 (v26, rsp+0x98), int +0x18 (v27, rsp+0xa8),
+    // int +0x1c (v28, rsp+0xac), BSString +0x20 (v29[0..1], rsp+0xb0)}, then v29[2] (the EH state) and v29[3]:
+    // sub_1405fbe40 constructs the record through &v25 and sub_1405f7950 fills it. With v26 / v27 / v29 as separate
+    // locals v29[0] was never initialised: it was read as a string and FREED by sub_14010d6a0(v29) (stack garbage).
+    struct Rec25 {
+        int v25;
+        int pad4;
+        const char* v26;
+        long long v26len;
+        int v27;
+        int v28;
+        void* v29[5];
+    } rec25;
+    static_assert(offsetof(Rec25, v26) == 8 && offsetof(Rec25, v27) == 0x18 && offsetof(Rec25, v28) == 0x1c &&
+                      offsetof(Rec25, v29) == 0x20,
+                  "record layout");
+    int& v25 = rec25.v25;
+    const char*& recordName = rec25.v26;
+    int& unk20 = rec25.v27;
+    int& unk24 = rec25.v28;
+    void** const recordText = rec25.v29;
+    int v19;
+    void* v24;
+    P16 v20;
+    P16 v21;
+    P16 v23;
+    const char* v22;
+    recordText[2] = (void*)(intptr_t)-2;
+    BSStringRecord_InitEmpty(&v25);
+    if (sub_1405f7950(g_pRequester + 8, (long long)a2, (unsigned int*)&v25)) {
+        v21.a = 0;
+        v21.b = 0;
+        Struct_1405faa90_v8* unk08 = (Struct_1405faa90_v8*)bufferPtr->unk08;
+        if (unk08) {
+            _InterlockedIncrement((volatile long*)&unk08->unk08);
+            unk08 = (Struct_1405faa90_v8*)bufferPtr->unk08;
+        }
+        v21.a = bufferPtr->unk00;
+        v21.b = unk08;
+        recordText[3] = &v21;
+        v24 = a4;
+        v19 = a1;
+        Struct_1405faa90_v9* requester = (Struct_1405faa90_v9*)g_pRequester;
+        const char* v10 = str_Empty_19;
+        v22 = recordName ? recordName : str_Empty_19;
+        BNETRequester_CreateImageRequestResponse(&v20, &v25, &v22, &v19, &v21, &v24);
+        Struct_1405faa90_v12* responseData = (Struct_1405faa90_v12*)v20.a;
+        responseData->unk20 = unk20;
+        responseData->unk24 = unk24;
+        char* unk28 = (char*)&responseData->unk28;
+        if (recordText[0]) v10 = (const char*)recordText[0];
+        BSString_Set_0d710((BSStr*)unk28, v10, 0);
+        v23.a = 0;
+        v23.b = 0;
+        Struct_1405faa90_v14* controlBlock = (Struct_1405faa90_v14*)v20.b;
+        if (controlBlock) {
+            _InterlockedIncrement((volatile long*)&controlBlock->unk08);
+            controlBlock = (Struct_1405faa90_v14*)v20.b;
+        }
+        v23 = v20;
+        sub_1405f7ea0((char*)&requester->unk48, &v23);
+        if (controlBlock) {
+            if (_InterlockedExchangeAdd((volatile long*)&controlBlock->unk08, -1) == 1) {
+                Struct_1405faa90_v15* releasedResponse = (Struct_1405faa90_v15*)v20.b;
+                (**(void (***)(void*))releasedResponse)(releasedResponse);
+                if (_InterlockedExchangeAdd((volatile long*)&releasedResponse->unk0C, -1) == 1)
+                    (*(void (**)(void*))(*(char**)releasedResponse + 8))(releasedResponse);
+            }
+        }
+        Struct_1405faa90_v16* releasedBuffer = (Struct_1405faa90_v16*)v21.b;
+        if (releasedBuffer) {
+            if (_InterlockedExchangeAdd((volatile long*)&releasedBuffer->unk08, -1) == 1) {
+                (**(void (***)(void*))releasedBuffer)(releasedBuffer);
+                if (_InterlockedExchangeAdd((volatile long*)&releasedBuffer->unk0C, -1) == 1)
+                    ((NiRefObject*)releasedBuffer)->DeleteThis();
+            }
+        }
+    }
+    FreeBlockAndNull(recordText);
+    FreeBlockAndNull((void**)&recordName);
+    long long result = 0;
+    Struct_1405faa90_v18* callerBuffer = (Struct_1405faa90_v18*)bufferPtr->unk08;
+    if (callerBuffer) {
+        result = (unsigned)_InterlockedExchangeAdd((volatile long*)&callerBuffer->unk08, -1);
+        if ((unsigned)result == 1) {
+            result = (*(long long (**)(void*))(callerBuffer->unk00))(callerBuffer);
+            if (_InterlockedExchangeAdd((volatile long*)&callerBuffer->unk0C, -1) == 1)
+                return (*(long long (**)(void*))(callerBuffer->unk00 + 8))(callerBuffer);
+        }
+    }
+    return result;
+}

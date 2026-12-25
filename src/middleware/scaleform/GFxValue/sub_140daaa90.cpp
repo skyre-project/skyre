@@ -1,0 +1,20 @@
+// name: GASTransformObject::Finalize_GC  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.977, 2 matched callees agree; declared void GASTransformObject::Finalize_GC(void))
+#include "types/GFxCharacterHandle.h"
+#include "types/GMemoryHeap.h"
+#include "types/GASTransformObject.h"
+#include "global_names.h"  // global names
+extern "C" void GFxCharacterHandle_dtor(char* p);  // 140d30920
+extern "C" long long GASObject_Finalize_GC(char* p);  // 140d125c0
+extern "C" GMemoryHeap* DAT_143275ae0;
+
+extern "C" long long sub_140daaa90(GASTransformObject* a1) {
+    a1->pMovieRoot = 0;
+    GFxCharacterHandle* v2 = a1->TargetHandle;
+    if (v2) {
+        if (--v2->RefCount <= 0) {
+            GFxCharacterHandle_dtor((char*)v2);
+            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, v2);
+        }
+    }
+    return GASObject_Finalize_GC((char*)a1);
+}

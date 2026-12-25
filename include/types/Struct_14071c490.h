@@ -1,0 +1,18 @@
+// Struct_14071c490 -- a plain struct without a known name, found by its use: the same objects reach
+// variables of 3 functions; fields as the code accesses
+// them (unk<offset>), sizeof is the known prefix. Placeholder name: lowest function address.
+// src: SHAPE (access shapes of 3 functions, 3 unified variables; no class identity)
+// First generated from CommonLib-based layout data; hand-maintained since
+#pragma once
+#include <stddef.h>
+#include <stdint.h>
+#include "types/_nested.h"
+
+
+struct Struct_14071c490 {
+    unsigned char _pad_0[0x14];
+    uint32_t unk14;                           // 14  std::uint32_t
+};
+
+static_assert(sizeof(Struct_14071c490) == 0x18, "Struct_14071c490 layout");
+static_assert(offsetof(Struct_14071c490, unk14) == 0x14, "Struct_14071c490 layout");

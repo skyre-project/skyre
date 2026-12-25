@@ -1,0 +1,36 @@
+// name: ResetStateAndDispatch  // src: GUESS (confidence: low) (zeroes self+0x88, calls object vfunc+0x10 with state/mode/extra, then dispatches two stack buffers t)
+// Updates state on [a1+0x40] via vfunc +0x10 and dispatches two 64-byte stack buffers to sub_140605bc0.
+#include "types/Struct_140605670.h"
+#include <stdint.h>
+
+extern "C" long long sub_140605bc0(void* a1, void* a2, void* a3);
+
+namespace {
+struct Buf64 {
+    char pad[0x38];
+    uint64_t tail;
+};
+}
+
+extern "C" long long sub_140606080(Struct_140605670* self /* src: GUESS (high) */, bool useAlt /* src: GUESS (low) */) {
+    self->unk88 = 0;
+    void* obj = self->unk40;  // src: GUESS (medium)
+    if (obj) {
+        int flagsA = self->unk98;  // src: GUESS (medium)
+        int state;  // src: GUESS (medium)
+        if (flagsA) {
+            state = 4;
+        } else {
+            state = useAlt ? 2 : 0;
+        }
+        int extra = *(int*)&self->unk90;  // src: GUESS (low)
+        int mode = flagsA;  // src: GUESS (low)
+        int stateOut = state;  // src: GUESS (low)
+        (*(void (**)(void*, int*, int*, int*))(*(char**)obj + 0x10))(obj, &stateOut, &mode, &extra);
+    }
+    Buf64 b1;  // src: GUESS (low)
+    Buf64 b2;  // src: GUESS (low)
+    b1.tail = 0;
+    b2.tail = 0;
+    return sub_140605bc0(self, &b2, &b1);
+}

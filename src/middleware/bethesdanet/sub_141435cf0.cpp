@@ -1,0 +1,63 @@
+// name: bnet::QueuePendingCallback  // src: GUESS (confidence: medium) (Moves the pending 16-byte callback record at a1+0x58 into a local RAII holder and dispatches it via bnet::JobQueueSet::Push)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// Moves the pending 16-byte callback record at a1+0x58 into a local RAII holder and dispatches it via sub_1412dd9e0.
+
+namespace {
+// Struct_141435cf0_unk58: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_141435cf0_unk58 {
+    unsigned char _pad_0[0x88];
+    long long unk88;  // 88
+};
+static_assert(sizeof(Struct_141435cf0_unk58) == 0x90, "Struct_141435cf0_unk58 layout");
+}
+
+namespace {
+// Struct_141435cf0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141435cf0_a1 {
+    unsigned char _pad_0[0x8];
+    long long unk08;  // 08
+    unsigned char _pad_10[0x30];
+    char* unk40;  // 40
+    unsigned char _pad_48[0x8];
+    unsigned char unk50[0x8];           // 50  src: SHAPE (embedded object: address only)
+    Struct_141435cf0_unk58* unk58;      // 58
+    unsigned char unk60[0x8];           // 60  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_141435cf0_a1) == 0x68, "Struct_141435cf0_a1 layout");
+}
+extern "C" void bnet_JobQueueSet_Push_dd9e0(char** self, long long* rec);  // 1412dd9e0
+extern "C" unsigned long long bnet_Session_GetNotifications(char* a);  // 141308a40
+extern "C" bool sub_1413966d0(char* a1);
+
+namespace {
+struct ScopedRecord {
+    long long ptr;
+    void (*fn)(long long);
+
+    __forceinline ScopedRecord(char* a1) {
+        ptr = *(long long*)(a1 + 0x58);
+        fn = *(void (**)(long long))(a1 + 0x60);
+        *(long long*)(a1 + 0x58) = 0;
+        *(long long*)(a1 + 0x60) = 0;
+    }
+
+    __forceinline ~ScopedRecord() {
+        if (fn)
+            fn(ptr);
+    }
+};
+}  // namespace
+
+extern "C" void sub_141435cf0(Struct_141435cf0_a1* self /* src: GUESS (medium) */) {
+    if (self->unk58) {
+        unsigned long long connection = bnet_Session_GetNotifications(self->unk40);
+        if (sub_1413966d0((char*)connection)) {
+            ScopedRecord rec(((char*)self));
+            bnet_JobQueueSet_Push_dd9e0((char**)&self->unk50, &rec.ptr);
+        } else if (self->unk08) {
+            self->unk58->unk88 = self->unk08;
+            ScopedRecord rec(((char*)self));
+            bnet_JobQueueSet_Push_dd9e0((char**)&self->unk50, &rec.ptr);
+        }
+    }
+}

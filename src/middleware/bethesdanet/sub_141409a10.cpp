@@ -1,0 +1,64 @@
+// name: bnet::CustomData::StringValue::StringValue_Copy  // src: GUESS (confidence: medium) (ctor - sets vptrs, copies dword at +8, zero-inits sub-object at +0x10, calls FixedString::Append with source buffer)
+// sub_141409a10: ctor - sets vptrs, copies dword at +8, zero-inits sub-object at +0x10, calls sub_141271510 with source buffer.
+
+namespace {
+// Struct_141409a10_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141409a10_self {
+    void* unk00;                        // 00
+    unsigned int unk08;                 // 08
+    unsigned char _pad_C[0x4];
+    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_141409a10_self) == 0x18, "Struct_141409a10_self layout");
+}
+
+namespace {
+// Struct_141409a10_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141409a10_src {
+    unsigned char _pad_0[0x8];
+    unsigned int unk08;  // 08
+    unsigned char _pad_C[0x4];
+    char* unk10;  // 10
+    unsigned char _pad_18[0x8];
+    char* unk20;                        // 20
+    unsigned long long unk28;           // 28
+    unsigned char unk30[0x8];           // 30  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_141409a10_src) == 0x38, "Struct_141409a10_src layout");
+}
+
+namespace {
+// Struct_141409a10_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141409a10_v4 {
+    unsigned long long unk00;           // 00
+    unsigned long long unk08;           // 08
+    unsigned long long unk10;           // 10
+    unsigned long long unk18;           // 18
+    unsigned char unk20;                // 20
+    unsigned char _pad_21[0x7];
+};
+static_assert(sizeof(Struct_141409a10_v4) == 0x28, "Struct_141409a10_v4 layout");
+}
+extern "C" char DAT_141b10480[];
+extern "C" char DAT_141b106d8[];
+extern "C" void FixedString_Append_71510(void* self, void* data, unsigned long long len);  // 141271510
+
+extern "C" void* sub_141409a10(void* a1, Struct_141409a10_src* src) {
+    Struct_141409a10_self* self = (Struct_141409a10_self*)a1;
+    self->unk00 = DAT_141b10480;
+    self->unk08 = src->unk08;
+    self->unk00 = DAT_141b106d8;
+    Struct_141409a10_v4* v4 = (Struct_141409a10_v4*)&self->unk10;
+    v4->unk00 = 0;
+    v4->unk08 = 0;
+    v4->unk10 = 0;
+    v4->unk18 = 0;
+    v4->unk20 = 0;
+    v4->unk08 = v4->unk00;
+    unsigned long long len = src->unk28;
+    char* data = src->unk10;
+    if (src->unk20 == data)
+        data = (char*)&src->unk30;
+    FixedString_Append_71510(v4, data, len);
+    return a1;
+}

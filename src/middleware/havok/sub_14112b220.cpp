@@ -1,0 +1,27 @@
+// name: hkpMoppCodeGenerator::resize  // src: HAVOK_SDK (between matched neighbours of the same object 0.667; the same declaration in the 2010.2.0-r1 x86 libraries; declared void hkpMoppCodeGenerator::resize(void))
+// Grow a byte buffer (size at +0x10, data ptr at +0x18): alloc 2*size, fill 0xCD, copy old tail, free old.
+#include "types/hkpMoppCodeGenerator.h"
+#include "types/hkMemoryRouter.h"
+#include <windows.h>
+#include <stdint.h>
+#include "global_names.h"  // global names
+
+extern "C" DWORD DAT_14325a844;
+extern "C" void* hkMemoryRouter_easyAlloc(void** alloc, int n);  // 140aa3a10
+extern "C" void hkString_memCpy(char* a, char* b, char* c);  // 140aa5f70
+extern "C" void hkString_memSet(char* a, char* b, char* c);  // 140aa5f90
+extern "C" long long hkMemoryAllocator_SizedHeaderFree(void* alloc, void* p);  // 140aa3a70
+
+extern "C" long long sub_14112b220(hkpMoppCodeGenerator* self) {
+    unsigned int v2 = 2 * (unsigned int)self->unk10;
+    hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    char* v4 = (char*)hkMemoryRouter_easyAlloc((void**)Value->heap, v2);
+    hkString_memSet(v4, (char*)0xCD, (char*)(uintptr_t)(unsigned int)self->unk10);
+    hkString_memCpy(v4 + self->unk10, (char*)self->unk18, (char*)(intptr_t)self->unk10);
+    char* v5 = (char*)self->unk18;
+    self->unk10 *= 2;
+    hkMemoryRouter* Value2 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    long long result = hkMemoryAllocator_SizedHeaderFree(Value2->heap, v5);
+    self->unk18 = v4;
+    return result;
+}

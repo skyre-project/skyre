@@ -1,0 +1,46 @@
+// name: hkMultiThreadCheck::staticInit  // src: HAVOK_SDK (between matched neighbours of the same object 0.642, 1 matched callees agree; the same declaration in the 2010.2.0-r1 x86 libraries; declared static void hkMultiThreadCheck::staticInit(hkMemoryAllocator *))
+// Init TLS-cached critical-section record; stores a1 and returns the lock record address.
+#include "types/hkMemoryRouter.h"
+#include "types/hkMemoryAllocator.h"
+#include <windows.h>
+#include "global_names.h"  // global names
+
+extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long);
+extern "C" unsigned int DAT_14325a844;
+extern "C" void* DAT_14325a8e8;
+extern "C" void* DAT_14325a8f0;
+extern "C" unsigned long long DAT_14325a900;
+extern "C" unsigned int DAT_14325a908;
+extern "C" unsigned int DAT_14325a90c;
+extern "C" void* DAT_14325a910;
+extern "C" long long DAT_14325a918;
+extern "C" void* DAT_14325a8f8;
+extern "C" void* DAT_14325b9b0;
+extern "C" void* hkCriticalSection_ctor(void* cs, unsigned long spin);  // 140aa9b80
+extern "C" void* hkStackTracer_getSharedInstance();  // 140ab2e80
+extern "C" void RefCountedObject_Release(void* p);  // 140aa2890
+
+extern "C" void* sub_140aa9700(hkMemoryAllocator* memoryAllocator /* name src: FO4_PDB */) {
+    hkMemoryRouter* tv = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    hkMemoryAllocator* obj = tv->heap;
+    void* v3 = obj->blockAlloc(0x28);
+    if (v3)
+        hkMultiThreadCheck_m_criticalSection = hkCriticalSection_ctor(v3, 0x3e8);
+    else
+        hkMultiThreadCheck_m_criticalSection = 0;
+    void* v4 = DAT_14325b9b0;
+    if (!v4) {
+        v4 = hkStackTracer_getSharedInstance();
+        if (DAT_14325b9b0)
+            RefCountedObject_Release(DAT_14325b9b0);
+        DAT_14325b9b0 = v4;
+    }
+    DAT_14325a8e8 = v4;
+    DAT_14325a8f0 = &DAT_14325a900;
+    DAT_14325a900 = 0;
+    DAT_14325a908 = 0;
+    DAT_14325a90c = 0x80000000;
+    DAT_14325a918 = -1;
+    DAT_14325a910 = memoryAllocator;
+    return &DAT_14325a900;
+}

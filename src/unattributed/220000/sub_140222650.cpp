@@ -1,0 +1,29 @@
+// name: BufferView::Init  // src: GUESS (confidence: low) (stores ptr, count, and zero field into self; binds only when both buffer and count are nonzero)
+// sub_140222650: init object {ptr, count, 0}; if ptr && count, bind via sub_140222b20/sub_1402220e0; return this.
+#include "types/ClonedObjectCacheNode.h"
+#include "types/NiAVObject.h"
+#include "types/BSFadeNode.h"
+
+namespace {
+// Struct_140222650_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140222650_self {
+    void* unk00;                        // 00
+    unsigned int unk08;                 // 08
+    unsigned int unk0C;                 // 0C
+};
+static_assert(sizeof(Struct_140222650_self) == 0x10, "Struct_140222650_self layout");
+}
+extern "C" void* sub_140222b20(char create);
+extern "C" void sub_1402220e0(void** a1, NiAVObject* a2, unsigned a3);
+
+extern "C" void* sub_140222650(Struct_140222650_self* self, BSFadeNode* data /* src: GUESS (medium) */, unsigned count /* src: GUESS (medium) */) {
+    self->unk00 = data;
+    self->unk08 = count;
+    self->unk0C = 0;
+    if (data && count) {
+        // bind only when both a buffer and a count are present
+        ClonedObjectCacheNode* binding = (ClonedObjectCacheNode*)sub_140222b20(1);  // src: GUESS (low)
+        sub_1402220e0((void**)binding, data, count);
+    }
+    return self;
+}

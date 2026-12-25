@@ -1,0 +1,117 @@
+// name: hkbBlenderGenerator::setBoneWeight  // src: GUESS (confidence: medium) (sets a bone's weight for a child between 0 and 1; makes or grows the weight array and cuts ones at its end)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// Sets clamped bone weight a4 at index a3 in weight array a2 of a1; lazily creates/grows the array and trims trailing 1.0f entries.
+#include "types/hkMemoryAllocator.h"
+#include "types/hkMemoryRouter.h"
+#include "types/hkbBoneWeightArray.h"
+#include <windows.h>
+#include <stdint.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140b02660_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140b02660_a1 {
+    unsigned char _pad_0[0x60];
+    char* unk60;  // 60
+};
+static_assert(sizeof(Struct_140b02660_a1) == 0x68, "Struct_140b02660_a1 layout");
+}
+
+namespace {
+// Struct_140b02660_v5: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140b02660_v5 {
+    unsigned char _pad_0[0x38];
+    void* unk38;  // 38
+};
+static_assert(sizeof(Struct_140b02660_v5) == 0x40, "Struct_140b02660_v5 layout");
+}
+
+namespace {
+// Struct_140b02660_v9: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140b02660_v9 {
+    unsigned char _pad_0[0x30];
+    void* unk30;                        // 30
+    int unk38;                          // 38
+    int unk3C;                          // 3C
+};
+static_assert(sizeof(Struct_140b02660_v9) == 0x40, "Struct_140b02660_v9 layout");
+}
+
+struct RefObj;
+struct ArrData;
+
+extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
+extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
+extern "C" DWORD DAT_14325a844;
+extern "C" char DAT_1419dd950[];
+extern "C" char DAT_1420bce08[];
+extern "C" float DAT_141b5be28;
+
+extern "C" long long sub_140b02660(Struct_140b02660_a1* self, int generatorIndex /* src: GUESS (medium) */, int boneIndex /* src: GUESS (medium) */, float boneWeight /* src: GUESS (medium) */) {
+    Struct_140b02660_v5* generatorChild = (Struct_140b02660_v5*)((char**)self->unk60)[generatorIndex];
+    if (!generatorChild->unk38) {
+        hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        hkMemoryAllocator* alloc = Value->heap;
+        hkbBoneWeightArray* boneWeightArray = (hkbBoneWeightArray*)alloc->blockAlloc(0x40);
+        *(int*)&boneWeightArray->memSizeAndFlags = 0x1FFFF;
+        boneWeightArray->variableBindingSet = 0;
+        boneWeightArray->cachedBindables.data = 0;
+        boneWeightArray->cachedBindables.size = 0;
+        boneWeightArray->cachedBindables.capacityAndFlags = 0x80000000u;
+        boneWeightArray->areBindablesCached = 0;
+        *(void**)boneWeightArray = DAT_1419dd950;
+        boneWeightArray->boneWeights.data = 0;
+        boneWeightArray->boneWeights.size = 0;
+        boneWeightArray->boneWeights.capacityAndFlags = 0x80000000u;
+        char* unk38 = (char*)generatorChild->unk38;
+        if (unk38 && unk38 != (char*)boneWeightArray)
+            hkReferencedObject_RemoveReference((RefObj*)unk38);
+        generatorChild->unk38 = boneWeightArray;
+    }
+    Struct_140b02660_v9* weightArray = (Struct_140b02660_v9*)generatorChild->unk38;
+    if (weightArray->unk38 <= boneIndex) {
+        int capacity = weightArray->unk3C & 0x3FFFFFFF;
+        int unk38 = boneIndex + 1;
+        if (capacity < unk38) {
+            int doubledCapacity = 2 * capacity;
+            int v13 = unk38;
+            if (unk38 < doubledCapacity)
+                v13 = doubledCapacity;
+            hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&weightArray->unk30, v13, 4);
+        }
+        int addedCount = unk38 - weightArray->unk38;
+        int* cursor = (int*)(&((float*)weightArray->unk30)[weightArray->unk38]);
+        if (addedCount > 0) {
+            for (long long i = addedCount; i; --i)
+                *cursor++ = 0x3F800000;
+        }
+        weightArray->unk38 = unk38;
+    }
+    float m = boneWeight > 0.0f ? boneWeight : 0.0f;
+    m = m < kFloat_1_copy10 ? m : kFloat_1_copy10;
+    ((float*)weightArray->unk30)[(long long)boneIndex] = m;
+
+    int remaining = weightArray->unk38 - 1;
+    if (remaining >= 0) {
+        long long lastIndex = remaining;
+        float* lastWeight = (float*)(weightArray->unk30) + remaining;
+        do {
+            if (*lastWeight != kFloat_1_copy10)
+                break;
+            --remaining;
+            --lastWeight;
+            --lastIndex;
+        } while (lastIndex >= 0);
+    }
+    int trimmedCount = remaining + 1;
+    long long result = weightArray->unk3C & 0x3FFFFFFF;
+    if ((int)result < trimmedCount) {
+        int doubledCapacity = 2 * (int)result;
+        int v23 = trimmedCount;
+        if (trimmedCount < doubledCapacity)
+            v23 = doubledCapacity;
+        hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&weightArray->unk30, v23, 4);
+    }
+    weightArray->unk38 = trimmedCount;
+    return result;
+}

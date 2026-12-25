@@ -1,0 +1,44 @@
+// name: GHashSetBase<GHashNode<GFxEventId,GArray<GASValue>>>::~GHashSetBase  // src: GUESS (confidence: medium) (destroys every entry's handlers and frees the table)
+#include "types/GMemoryHeap.h"
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140d30690_rdi: the fields this code uses; src: SHAPE (2 accesses, class not known)
+struct Struct_140d30690_rdi {
+    unsigned char _pad_0[0x10];
+    long long unk10;  // 10
+};
+}
+
+namespace {
+// Struct_140d30690_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140d30690_result {
+    unsigned char _pad_0[0x8];
+    long long unk08;  // 08
+};
+static_assert(sizeof(Struct_140d30690_result) == 0x10, "Struct_140d30690_result layout");
+}
+
+extern "C" void GArray_GASValue_dtor(void* p);  // 140d30610
+extern "C" GMemoryHeap* DAT_143275ae0;
+
+extern "C" long long sub_140d30690(long long* a1) {
+    Struct_140d30690_result* result = (Struct_140d30690_result*)(*a1);
+    if (result) {
+        long long rbx = 0;
+        long long rsi = result->unk08 + 1;
+        do {
+            char* rdi = (char*)(*a1);
+            if (((Struct_140d30690_rdi*)((char*)rdi + rbx))->unk10 != -2) {
+                GArray_GASValue_dtor((char*)rdi + rbx + 0x30);
+                ((Struct_140d30690_rdi*)((char*)rdi + rbx))->unk10 = -2;
+            }
+            rbx += 0x38;
+            --rsi;
+        } while (rsi);
+        GMemoryHeap* obj = GMemory_pGlobalHeap;
+        result = (Struct_140d30690_result*)(((long long (*)(void*, long long))obj->vtbl->Free)(obj, *a1));
+        *a1 = 0;
+    }
+    return (long long)result;
+}

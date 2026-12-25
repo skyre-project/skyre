@@ -1,0 +1,24 @@
+// name: MessageOfTheDay_HasUnseen  // src: GUESS (confidence: low) (whether the platform is logged in and has a message that was not shown yet)
+#include "types/Struct_1406003c0.h"
+#include "global_names.h"  // global names
+extern "C" long long BSFixedString_length(char* const* self);  // 140eb1380
+extern "C" unsigned char sub_1412566f0(char* a, void* b);
+extern "C" long long BSPlatform_BSBethesdaPlatform_Mods_GetCuratedList(void* a, void* b, void* c);  // 141256610
+extern "C" char DAT_141900800[];
+extern "C" void* DAT_1431e0138;
+extern "C" void* DAT_143211b48;
+
+// Conditionally init and dispatch a lambda via sub_141256610 when flag byte at +0xA is set.
+extern "C" long long sub_1406004d0() {
+    long long result = (long long)g_pBSPlatform_BSBethesdaPlatform;
+    Struct_1406003c0* a = (Struct_1406003c0*)g_pBSPlatform_BSBethesdaPlatform;
+    if (a->unk0A) {
+        if (!(unsigned)BSFixedString_length((char* const*)&DAT_143211b48))
+            sub_1412566f0((char*)a, &DAT_143211b48);
+        void* v1[9];
+        v1[0] = DAT_141900800;
+        v1[7] = v1;
+        return BSPlatform_BSBethesdaPlatform_Mods_GetCuratedList(g_pBSPlatform_BSBethesdaPlatform, DAT_143211b48, v1);
+    }
+    return result;
+}

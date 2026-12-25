@@ -1,0 +1,74 @@
+// name: bnet::Account::QueryByEmailRequest::QueryByEmailRequest  // src: GUESS (confidence: medium) (constructor: sets up the base request, sets the vtable 141b07360 and stores the arguments; class from key email_address)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// Constructs a request object from a payload pair, sets the JSON Accept header and "email_address" field, returns self.
+#include "types/Struct_14134dc00.h"
+#include <windows.h>
+#include <intrin.h>
+
+namespace {
+// Struct_1413bd280_r6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1413bd280_r6 {
+    unsigned char _pad_0[0x8];
+    int unk08;  // 08
+};
+static_assert(sizeof(Struct_1413bd280_r6) == 0xC, "Struct_1413bd280_r6 layout");
+}
+
+namespace {
+struct SP {
+    void* p;
+    volatile long* c;
+};
+}
+struct Client;
+
+extern "C" char DAT_141b072d8[];
+extern "C" char DAT_141b07360[];
+extern "C" char DAT_141b04048[];
+extern "C" void* DAT_1420d6110;
+
+extern "C" void* bnet_Request_ctor_d39a0(void* self, int id, void* arg, int q, unsigned char a, unsigned char b);  // 1413d39a0
+extern "C" void JsonWriter_ctor_ffec0(void* self);  // 1412ffec0
+extern "C" void bnet_Request_AddAgentHeader_bd880(void* self);  // 1413bd880
+extern "C" void bnet_Request_AddHeader_49740(char* self, void* /*unused*/, void** src);  // 141349740
+extern "C" void sub_1413d45f0(void* self, const char* s);
+extern "C" void bnet_Request_AddStandardHeaders(void* req);  // 1413d4000
+extern "C" void sub_1413d4070();
+extern "C" void bnet_Request_AddSessionToken(Client* self, SP sp, bool flag);  // 1413d48b0
+
+extern "C" void* sub_1413bd280(void* object /* src: GUESS (low) */, void** a2, void** a3) {
+    Struct_14134dc00* self = (Struct_14134dc00*)object;
+    bnet_Request_ctor_d39a0(object, 1, DAT_1420d6110, 0, 0, 0);
+    self->unk00 = DAT_141b072d8;
+    JsonWriter_ctor_ffec0(&self->unk21FB8);
+    self->unk23028 = a3[0];
+    self->unk23030 = a3[1];
+    a3[0] = 0;
+    a3[1] = 0;
+    self->unk23038 = 0;
+    bnet_Request_AddAgentHeader_bd880(object);
+    const wchar_t* v11 = L"application/json";
+    bnet_Request_AddHeader_49740((char*)self, L"Accept", (void**)&v11);
+    self->unk00 = DAT_141b07360;
+    sub_1413d45f0(object, "email_address");
+    bnet_Request_AddStandardHeaders(object);
+    ((void (*)(void*))sub_1413d4070)(object);
+    SP v10 = {0, 0};
+    Struct_1413bd280_r6* r6 = (Struct_1413bd280_r6*)a2[1];
+    if (r6) {
+        _InterlockedIncrement((volatile long*)&r6->unk08);
+        r6 = (Struct_1413bd280_r6*)a2[1];
+    }
+    v10.p = a2[0];
+    v10.c = (volatile long*)r6;
+    bnet_Request_AddSessionToken((Client*)object, v10, false);
+    volatile long* controlBlock = (volatile long*)a2[1];
+    if (controlBlock) {
+        if (_InterlockedExchangeAdd(controlBlock + 2, -1) == 1) {
+            (*(void (**)(void*))(*(char**)controlBlock))((void*)controlBlock);
+            if (_InterlockedExchangeAdd(controlBlock + 3, -1) == 1)
+                (*(void (**)(void*))(*(char**)controlBlock + 8))((void*)controlBlock);
+        }
+    }
+    return object;
+}

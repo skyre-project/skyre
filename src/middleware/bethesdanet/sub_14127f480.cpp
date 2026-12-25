@@ -1,0 +1,55 @@
+// name: bnet_std::detail::FunctionImpl<Copyable>::CopyableCallable::CopyableCallable  // src: EXE (RTTI ?$CopyableCallable@V<lambda_4f36912b353e5ec1a478a3777faaddcb>@@@?$FunctionImpl@UCopyable@attrib@detail@bnet_std@@$$A6AX$$QEAU?$CallbackParams@V?$shared_ptr@VFileChunk@bnet@@@std@@VHttpResponseInfo@bnet@@@bnet@@@Z@detail@bnet_std; constructor stores vtbl_141ad1be8)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// bnet_std::detail::FunctionImpl<Copyable>::CopyableCallable ctor: inline or heap-allocated callable into a function object.
+#include <stddef.h>
+#include "global_names.h"  // global names
+
+extern "C" char DAT_141ad1bc0[];
+extern "C" char DAT_141ad1be8[];
+extern "C" char DAT_141acd8d0[];
+extern "C" int DAT_1420d5024;
+extern "C" void* (*DAT_143356368)(size_t);
+
+extern "C" void* bnet_DeleteObject_7f280(void* p);  // 14127f280
+extern "C" void DestroyObject_84e30(void*** a);  // 141284e30
+extern "C" void bnet_Logger_Log_bnet_BdkMemoryLogT(void* a, const char* fmt, ...);  // 1412586a0
+extern "C" void bnet_ReportLog_bdk_memory(void* a, const char* fmt, ...);  // 1412586e0
+extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
+extern "C" bool bnet_Logger_IsStarted();  // 14128c380
+extern "C" bool bnet_Logger_IsMuted(unsigned int a, unsigned int b);  // 14128c360
+extern "C" bool bnet_Logger_GoesToReport(void* a, unsigned int b);  // 14128c1a0
+
+extern "C" void** sub_14127f480(void** a1, void** a2, void** buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
+    if (room >= 0x18) {
+        *a1 = buffer;
+        *buffer = DAT_141ad1bc0;
+        buffer[1] = 0;
+        buffer[2] = 0;
+        buffer[1] = a2[0];
+        buffer[2] = a2[1];
+        a1[1] = (void*)DestroyObject_84e30;
+        *a2 = 0;
+        a2[1] = 0;
+        *buffer = DAT_141ad1be8;
+        return a1;
+    } else {
+        if (!bnet_Logger_IsMuted(g_BSPlatform_BNet_FillContentInfo_index, 0)) {
+            if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(size_t)(unsigned int)g_BSPlatform_BNet_FillContentInfo_index) <= 0)
+                bnet_Logger_Log_bnet_BdkMemoryLogT(nullptr, DAT_141acd8d0, 0x18u);
+            if (bnet_Logger_GoesToReport(nullptr, g_BSPlatform_BNet_FillContentInfo_index))
+                bnet_ReportLog_bdk_memory(nullptr, DAT_141acd8d0, 0x18u);
+        }
+        void** copy = (void**)g_bnet_ModDetails_dtor_pItem(0x18);
+        *a1 = copy;
+        *copy = DAT_141ad1bc0;
+        copy[1] = 0;
+        copy[2] = 0;
+        copy[1] = a2[0];
+        copy[2] = a2[1];
+        *a2 = 0;
+        a2[1] = 0;
+        *copy = DAT_141ad1be8;
+        a1[1] = (void*)bnet_DeleteObject_7f280;
+        return a1;
+    }
+}

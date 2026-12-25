@@ -1,0 +1,161 @@
+// name: FlushPendingEntryNodes  // src: GUESS (confidence: low) (walks a node list, unlinks hash-table entries matching a bucket index, frees each node, then publish)
+// sub_141563070: walk a singly linked list of nodes, unlink/free matching entries from each bucket table, then publish a3 through *a2.
+#include "record_of.h"
+#include "types/Struct_141562af0.h"
+#include "skd_ints.h"
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_141563070_prev: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141563070_prev {
+    unsigned char _pad_0[0x8];
+    long long unk08;  // 08
+};
+static_assert(sizeof(Struct_141563070_prev) == 0x10, "Struct_141563070_prev layout");
+}
+
+namespace {
+// Struct_141563070_walker: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141563070_walker {
+    unsigned char _pad_0[0x8];
+    long long unk08;  // 08
+};
+static_assert(sizeof(Struct_141563070_walker) == 0x10, "Struct_141563070_walker layout");
+}
+
+namespace {
+// Struct_141563070_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141563070_node {
+    long long unk00;                    // 00
+    long long unk08;                    // 08
+    int unk10;                          // 10
+    unsigned char _pad_14[0x4];
+};
+static_assert(sizeof(Struct_141563070_node) == 0x18, "Struct_141563070_node layout");
+}
+
+namespace {
+// Struct_141563070_outHead: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141563070_outHead {
+    s64* unk00;  // 00
+};
+static_assert(sizeof(Struct_141563070_outHead) == 0x8, "Struct_141563070_outHead layout");
+}
+
+namespace {
+// Struct_141563070_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_141563070_table {
+    unsigned char _pad_0[0xC];
+    unsigned int unk0C;                 // 0C
+    int unk10;                          // 10
+    unsigned char _pad_14[0x4];
+    void* unk18;  // 18
+    unsigned char _pad_20[0x8];
+    void* unk28;  // 28
+};
+static_assert(sizeof(Struct_141563070_table) == 0x30, "Struct_141563070_table layout");
+}
+extern "C" unsigned int BSLightingShaderMacros_GetVertexShaderID(void* a);  // 1415896f0
+extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
+extern "C" long long sub_141010250(void* a, void* b);
+extern "C" char DAT_143331f40[];
+
+extern "C" void sub_141563070(Struct_141562af0* ctx /* src: GUESS (low) */, Struct_141563070_outHead* outHead /* src: GUESS (medium) */, s64* listHead /* src: GUESS (medium) */) {
+    Struct_141563070_node* node;  // src: GUESS (medium)
+    Struct_141563070_table* table;  // src: GUESS (medium)
+    unsigned int** cur;  // src: GUESS (medium)
+    unsigned __int64 end;  // src: GUESS (medium)
+    __int64 buckets;  // src: GUESS (medium)
+    char found;  // src: GUESS (medium)
+    int bucketIndex;  // src: GUESS (medium)
+    __int64 entries;  // src: GUESS (medium)
+    __int64 endSlot;  // src: GUESS (medium)
+    unsigned int* entry;  // src: GUESS (medium)
+    unsigned int* next;  // src: GUESS (medium)
+    unsigned int* sentinel;  // src: GUESS (medium)
+    Struct_141563070_prev* prev;  // src: GUESS (medium)
+    Struct_141563070_walker* walker;  // src: GUESS (medium)
+    char found2;  // src: GUESS (medium)
+    unsigned int key;  // src: GUESS (medium)
+
+    node = (Struct_141563070_node*)(*listHead);
+    if (node) {
+        while (1) {
+            table = (Struct_141563070_table*)node->unk08;
+            cur = 0;
+            end = 0;
+            buckets = (long long)table->unk28;
+            if (buckets) {
+                cur = (unsigned int**)table->unk28;
+                end = buckets + 0x10LL * table->unk0C;
+                found = 0;
+                do {
+                    if ((unsigned __int64)cur >= end) break;
+                    if (cur[1])
+                        found = 1;
+                    else
+                        cur += 2;
+                } while (!found);
+            }
+            bucketIndex = node->unk10;
+            while (1) {
+                entries = (long long)table->unk28;
+                endSlot = entries ? entries + 0x10LL * table->unk0C : 0LL;
+                if ((unsigned int**)endSlot == cur) break;
+                entry = 0;
+                key = 0;
+                if (cur) {
+                    entry = *cur;
+                    key = *entry;
+                }
+                if ((int)BSLightingShaderMacros_GetVertexShaderID((char*)(unsigned __int64)key) == bucketIndex) {
+                    if (!cur) goto LABEL_34;
+                    next = cur[1];
+                    if (next) {
+                        sentinel = (unsigned int*)table->unk18;
+                        if (next == sentinel) {
+                            prev = &((Struct_141563070_prev*)table->unk28)[(*cur[0] & (table->unk0C - 1))];
+                            if ((unsigned int**)prev != cur) {
+                                for (walker = (Struct_141563070_walker*)prev->unk08; (unsigned int**)walker != cur; walker = (Struct_141563070_walker*)walker->unk08)
+                                    prev = (Struct_141563070_prev*)walker;
+                                prev->unk08 = (__int64)sentinel;
+                            }
+                            next = (unsigned int*)cur;
+                            cur += 2;
+                        } else {
+                            *cur = *(unsigned int**)next;
+                            cur[1] = *(unsigned int**)&((HashSetSlot*)next)->next;
+                            if (next < (unsigned int*)cur) cur += 2;
+                        }
+                        *(__int64*)&((HashSetSlot*)next)->next = 0;
+                        ++table->unk10;
+                    }
+                    found2 = 0;
+                    do {
+                        if ((unsigned __int64)cur >= end) break;
+                        if (cur[1])
+                            found2 = 1;
+                        else
+                            cur += 2;
+                    } while (!found2);
+                LABEL_34:
+                    // ReleaseHeldAndFreeBlock (sub_141010250)
+                    sub_141010250(BSGraphics_gRenderer, entry);
+                } else {
+                    do
+                        cur += 2;
+                    while ((unsigned __int64)cur < end && !cur[1]);
+                }
+            }
+            *listHead = node->unk00;
+            // frees the 0x18-byte node; callee name unknown
+            ((void (*)(__int64, int, __int64*))operator_delete_sized)((__int64)node, 0x18, listHead);
+            node = (Struct_141563070_node*)(*listHead);
+            if (!*listHead) {
+                outHead->unk00 = listHead;
+                return;
+            }
+        }
+    }
+    outHead->unk00 = listHead;
+}

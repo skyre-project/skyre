@@ -1,0 +1,29 @@
+// name: GArrayPagedBase<unsigned int>::PushBack  // src: GUESS (confidence: medium) (adds a number to an array of pages of 256)
+// Append a dword at cursor (page = cursor>>8, slot = low byte) into a paged array; advance cursor.
+
+namespace {
+// Struct_140e8deb0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140e8deb0_a1 {
+    unsigned long long unk00;           // 00
+    unsigned long long unk08;           // 08
+    unsigned char _pad_10[0x8];
+    unsigned long long unk18;  // 18
+};
+static_assert(sizeof(Struct_140e8deb0_a1) == 0x20, "Struct_140e8deb0_a1 layout");
+}
+extern "C" void GArrayPagedBase_allocatePage_8eb40(long long* a1, unsigned long long page);  // 140e8eb40
+
+extern "C" unsigned int sub_140e8deb0(Struct_140e8deb0_a1* a1, unsigned int* a2) {
+    unsigned long long cur = a1->unk00;
+    unsigned long long p = cur >> 8;
+    if (p >= a1->unk08) {
+        GArrayPagedBase_allocatePage_8eb40((long long*)a1, p);
+        cur = a1->unk00;
+    }
+    unsigned long long lo = (unsigned char)cur;
+    unsigned int r = *a2;
+    char** table = (char**)a1->unk18;
+    ((unsigned int*)table[p])[lo] = r;
+    a1->unk00++;
+    return r;
+}

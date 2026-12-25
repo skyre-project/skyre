@@ -1,0 +1,98 @@
+// name: UnlinkNodeByKeyAndName  // src: GUESS (confidence: low) (walks a linked list matching int key and stricmp name, unlinks the node, copies payload out, then fr)
+// sub_1405fd110: find node by (key,name) in linked list, unlink, fill out-params, return success.
+#include <intrin.h>
+#include <string.h>
+#include <emmintrin.h>
+#include "skd_ints.h"
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_1405fd110_payloadRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1405fd110_payloadRef {
+    unsigned char _pad_0[0x8];
+    int unk08;  // 08
+};
+static_assert(sizeof(Struct_1405fd110_payloadRef) == 0xC, "Struct_1405fd110_payloadRef layout");
+}
+
+// Opaque_1405fd110_payload: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_1405fd110_payload;
+
+namespace {
+// Struct_1405fd110_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1405fd110_node {
+    int unk00;  // 00
+    unsigned char _pad_4[0x4];
+    void* unk08;  // 08
+    unsigned char _pad_10[0x8];
+    int unk18;                          // 18
+    int unk1C;                          // 1C
+    void* unk20;                        // 20
+    unsigned char _pad_28[0x8];
+    void* unk30;                        // 30
+    void* unk38;                        // 38
+    void* unk40;                        // 40
+    void* unk48;                        // 48
+};
+static_assert(sizeof(Struct_1405fd110_node) == 0x50, "Struct_1405fd110_node layout");
+}
+
+struct BSStr;
+
+extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
+extern "C" void BSPlatform_BSBethesdaPlatform_CancelRequest_Thunk(void* a, void* b);  // 141257f70
+extern "C" long long sub_1405fccb0(void* a, void* b, void* c);
+extern "C" void sub_1405fcc20(void* self, int flag);
+extern "C" char DAT_141b58020[];
+extern "C" void* DAT_1431e0138;
+
+extern "C" char sub_1405fd110(int key /* src: GUESS (medium) */, const char* name /* src: GUESS (medium) */, s64* head /* src: GUESS (medium) */, int* outInfo /* src: GUESS (low) */, long long* outPtr /* src: GUESS (low) */) {
+    Struct_1405fd110_node* node = (Struct_1405fd110_node*)(*head);  // src: GUESS (medium)
+    Struct_1405fd110_node* prev = 0;  // src: GUESS (medium)
+    if (!node)
+        return 0;
+    const char* defaultName = str_Empty_19;  // src: GUESS (medium)
+    long long outPair[2];  // src: GUESS (low)
+    for (;;) {
+        if (node->unk00 == key) {
+            const char* nodeName = (char*)node->unk08;  // src: GUESS (medium)
+            const char* cmpName = str_Empty_19;  // src: GUESS (medium)
+            if (nodeName)
+                cmpName = nodeName;
+            if (name ? _stricmp(cmpName, name) == 0 : nodeName == 0)
+                break;
+        }
+        prev = node;
+        node = (Struct_1405fd110_node*)node->unk48;
+        if (!node)
+            return 0;
+    }
+    Opaque_1405fd110_payload* payload = (Opaque_1405fd110_payload*)node->unk38;  // src: GUESS (low)
+    if (payload) {
+        Struct_1405fd110_payloadRef* payloadRef = (Struct_1405fd110_payloadRef*)node->unk40;  // src: GUESS (low)
+        _mm_storeu_si128((__m128i*)outPair, _mm_setzero_si128());
+        if (payloadRef) {
+            // take a reference on the shared control block before copying it out
+            _InterlockedIncrement((volatile long*)&payloadRef->unk08);
+            payload = (Opaque_1405fd110_payload*)node->unk38;
+            payloadRef = (Struct_1405fd110_payloadRef*)node->unk40;
+        }
+        outPair[0] = (long long)payload;
+        outPair[1] = (long long)payloadRef;
+        sub_1405fccb0(node->unk30, outPair, outPtr);
+    } else {
+        BSPlatform_BSBethesdaPlatform_CancelRequest_Thunk(g_pBSPlatform_BSBethesdaPlatform, node->unk30);
+    }
+    Struct_1405fd110_node* nextNode = (Struct_1405fd110_node*)node->unk48;  // src: GUESS (medium)
+    if (prev)
+        prev->unk48 = nextNode;
+    else
+        *head = (long long)nextNode;
+    outInfo[0] = node->unk18;
+    outInfo[1] = node->unk1C;
+    if (node->unk20)
+        defaultName = (char*)node->unk20;
+    BSString_Set_0d710(outInfo + 2, defaultName, 0);
+    sub_1405fcc20(node, 1);
+    return 1;
+}

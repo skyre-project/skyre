@@ -1,0 +1,120 @@
+// NiIntersector: the methods of the class, one per function of the original (docs/code-layout.md).
+// Layout: types/NiIntersector.h
+#include "types/NiIntersector.h"
+#include <windows.h>
+#include <stdint.h>
+#include "global_names.h"  // global names
+namespace {
+typedef float (*EvalFn)(void*, float*, float*, float);
+typedef void (*ApplyFn)(void*, float*, float*);
+
+__forceinline float Eval(char* o, float* a, float* b, float t) {
+    return (*(EvalFn*)(*(char**)o + 0x18))(o, a, b, t);
+}
+__forceinline void Apply(char* o, float* a, float* b) {
+    (*(ApplyFn*)(*(char**)o + 0x20))(o, a, b);
+}
+}
+extern "C" char DAT_141a51490[];
+extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
+namespace {
+// Struct_140f43660_p: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140f43660_p {
+    unsigned char _pad_0[0x28];
+    unsigned int unk28;                 // 28
+    unsigned int unk2C;                 // 2C
+    unsigned int unk30;                 // 30
+    unsigned int unk34;                 // 34
+    unsigned int unk38;                 // 38
+};
+static_assert(sizeof(Struct_140f43660_p) == 0x3C, "Struct_140f43660_p layout");
+}
+extern "C" char vtbl_141a51490[];
+
+// sub_140f43710  name: NiIntersector::Find  // src: FO4_PDB (NiIntersector::Find, vtable sim 0.69)
+// sub_140f43710: iterative root-step solver over virtual evaluator (vtbl+0x18) and apply hook (vtbl+0x20).
+void NiIntersector::Find(float* pointA /* src: GUESS (low) */, float* pointB /* src: GUESS (low) */) {
+    SKD_FN(140f43710);
+    float t = 0.0f;  // src: GUESS (medium) current root parameter
+    float fa = Eval((char*)this, pointA, pointB, 0.0f);  // src: GUESS (medium) evaluator value at t
+    if (fa <= -this->unk14) {
+        *(long long*)&this->intersectionType = 3;
+        Apply((char*)this, pointA, pointB);
+        return;
+    }
+    if (fa <= 1.1920929e-7f) {
+        *(long long*)&this->intersectionType = 2;
+        Apply((char*)this, pointA, pointB);
+        return;
+    }
+    if (pointB[0] != pointA[0] || pointB[1] != pointA[1] || pointB[2] != pointA[2]) {
+        float slope = (fa - Eval((char*)this, pointA, pointB, -this->unk0C)) * this->unk10;  // src: GUESS (medium) finite-difference slope
+        if (slope < 0.0f) {
+            float fb = Eval((char*)this, pointA, pointB, this->unk08);  // src: GUESS (medium) evaluator at upper bound
+            if (fb <= 0.0f ||
+                (fb - Eval((char*)this, pointA, pointB, this->unk08 - this->unk0C)) * this->unk10 >= 0.0f) {
+                int iter = 1;  // src: GUESS (medium) Newton iteration counter
+                if (this->unk18 < 1)
+                    goto LABEL_16;
+                for (;;) {
+                    t = t - fa / slope;
+                    if (t > this->unk08)
+                        goto FALLBACK;
+                    fa = Eval((char*)this, pointA, pointB, t);
+                    if (fa <= this->unk14) {
+                        this->contactTime = t;
+                        this->intersectionType = 2;
+                        Apply((char*)this, pointA, pointB);
+                        return;
+                    }
+                    slope = (fa - Eval((char*)this, pointA, pointB, t - this->unk0C)) * this->unk10;
+                    if (slope >= 0.0f)
+                        goto FALLBACK;
+                    if (++iter > this->unk18)
+                        goto LABEL_16;
+                }
+            }
+        }
+    }
+FALLBACK:
+    this->intersectionType = 1;
+    *(int*)&this->contactTime = 0x7f7fffff;
+    return;
+LABEL_16:
+    this->contactTime = t;
+    this->intersectionType = 2;
+    Apply((char*)this, pointA, pointB);
+}
+
+// sub_140f43980  name: NiIntersector::`scalar deleting destructor'  // src: FO4_PDB (NiIntersector::`scalar deleting destructor', vtable sim 0.73)
+// NiIntersector scalar deleting dtor: set vtable; if (flags & 1) free(this, 0x40); return this.
+NiIntersector* NiIntersector::DeletingDtor(char flags /* src: GUESS (medium) */) {
+    SKD_FN(140f43980);
+    *((void**)this) = NiIntersector_vftable;
+    if ((flags & 1) != 0)
+        operator_delete_sized(this, 0x40);
+    return this;  // src: GUESS (low)
+}
+
+// sub_140f43660  name: NiIntersector::NiIntersector  // src: FO4_PDB (NiIntersector::NiIntersector, Diaphora partial match (Local affinity, ratio 0.908), agrees with candidate rank 1)
+// sub_140f43660: NiIntersector constructor
+NiIntersector* NiIntersector::Construct_140f43660(float value0 /* src: GUESS (low) */, float value1 /* src: GUESS (low) */, float value2 /* src: GUESS (low) */, int a5) {
+    SKD_FN(140f43660);
+    NiIntersector* p = this;
+    *(void**)p = vtbl_141a51490;
+    *(uint32_t*)&p->unk24 = 0x7F7FFFFFu;
+    ((Struct_140f43660_p*)p)->unk28 = 0x7F7FFFFFu;
+    ((Struct_140f43660_p*)p)->unk2C = 0x7F7FFFFFu;
+    ((Struct_140f43660_p*)p)->unk30 = 0x7F7FFFFFu;
+    ((Struct_140f43660_p*)p)->unk34 = 0x7F7FFFFFu;
+    ((Struct_140f43660_p*)p)->unk38 = 0x7F7FFFFFu;
+    float inv = 1.0f / value1;
+    p->unk18 = a5;
+    p->intersectionType = 0;
+    *(uint32_t*)&p->contactTime = 0x7F7FFFFFu;
+    p->unk08 = value0;
+    p->unk10 = inv;
+    p->unk0C = value1;
+    p->unk14 = value2;
+    return this;
+}

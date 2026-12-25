@@ -1,0 +1,42 @@
+// name: ReleaseNodeTree  // src: GUESS (confidence: low) (recurses over child slots at +0x30 with count at +0x68, then frees or pushes node onto ctx+0x18 free)
+#include "types/ScriptReferenceListNode.h"
+#include "types/Struct_14148fc20.h"
+#include <windows.h>
+#include "skd_ints.h"
+
+extern "C" void DeallocateFromScrapHeap(void*, void*);  // 140ce3f90
+extern "C" __int64 sub_14148fc20(Struct_14148fc20*, u64* a2, __int64 a3, unsigned char a4);
+
+extern "C" __int64 sub_14148fc20(Struct_14148fc20* self /* src: GUESS (low) */, u64* slot /* src: GUESS (medium) */, __int64 a3, unsigned char destroy /* src: GUESS (medium) */) {
+    ScriptReferenceListNode* node = (ScriptReferenceListNode*)(*slot);  // src: GUESS (medium)
+    s64 ret;  // src: GUESS (medium)
+    if (node) {
+        int childCount = node->unk68;  // src: GUESS (high)
+        if (childCount) {
+            unsigned __int64 childSlot = (unsigned long long)&node->next;  // src: GUESS (medium)
+            // recurse over all children, then the last one
+            do {
+                sub_14148fc20(self, (u64*)childSlot, a3, destroy);
+                childSlot += 8;
+                --childCount;
+            } while (childCount);
+            sub_14148fc20(self, (u64*)childSlot, a3, destroy);
+        }
+        if (destroy) {
+            DeallocateFromScrapHeap(self, node);
+            *(int*)&self->unk0C -= 6;
+            ret = 0;
+        } else {
+            // push node onto the free list at ctx+0x18
+            *(unsigned long long*)&node->next = self->unk18;
+            ret = 0;
+            node->unk68 = 0;
+            self->unk18 = (unsigned __int64)node;
+        }
+        *slot = 0;
+    } else {
+        *slot = 0;
+        return 0;
+    }
+    return ret;  // src: GUESS (low)
+}

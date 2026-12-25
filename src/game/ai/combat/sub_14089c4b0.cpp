@@ -1,0 +1,135 @@
+// name: CombatSearchContext::CombatSearchContext  // src: GUESS (confidence: low) (copy-constructor shape: copies two refcounted ptrs with AddRef, rebuilds a sized zeroed table, copie)
+// sub_14089c4b0: copy-construct record from a2 (2 refcounted ptrs, sized zeroed table, +0x50 field)
+#include "types/MemoryManager.h"
+#include <windows.h>
+#include <intrin.h>
+
+namespace {
+// Struct_14089c4b0_refA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14089c4b0_refA {
+    unsigned char _pad_0[0x8];
+    int unk08;  // 08
+};
+static_assert(sizeof(Struct_14089c4b0_refA) == 0xC, "Struct_14089c4b0_refA layout");
+}
+
+namespace {
+// Struct_14089c4b0_refB: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14089c4b0_refB {
+    unsigned char _pad_0[0x8];
+    int unk08;  // 08
+};
+static_assert(sizeof(Struct_14089c4b0_refB) == 0xC, "Struct_14089c4b0_refB layout");
+}
+
+namespace {
+// Struct_14089c4b0_dst: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_14089c4b0_dst {
+    unsigned char _pad_0[0x10];
+    void* unk10;                        // 10
+    void* unk18;                        // 18
+    unsigned char unk20[0x8];           // 20
+    unsigned char unk28[0x28];          // 28
+    void* unk50;                        // 50
+};
+static_assert(sizeof(Struct_14089c4b0_dst) == 0x58, "Struct_14089c4b0_dst layout");
+}
+
+namespace {
+// Struct_14089c4b0_other: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_14089c4b0_other {
+    unsigned char _pad_0[0x10];
+    void* unk10;                        // 10
+    void* unk18;                        // 18
+    unsigned char unk20[0xC];           // 20
+    unsigned int unk2C;                 // 2C
+    unsigned int unk30;                 // 30
+    unsigned char _pad_34[0x1C];
+    void* unk50;  // 50
+};
+static_assert(sizeof(Struct_14089c4b0_other) == 0x58, "Struct_14089c4b0_other layout");
+}
+
+namespace {
+// Struct_14089c4b0_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_14089c4b0_table {
+    unsigned char _pad_0[0x4];
+    unsigned int unk04;                 // 04
+    unsigned int unk08;                 // 08
+    unsigned int unk0C;                 // 0C
+    void* unk10;                        // 10
+    unsigned char _pad_18[0x8];
+    void* unk20;  // 20
+};
+static_assert(sizeof(Struct_14089c4b0_table) == 0x28, "Struct_14089c4b0_table layout");
+}
+
+extern "C" char DAT_1420b9ea4[];
+extern "C" char DAT_14369ac98[];
+#include <stdint.h>
+#include "global_names.h"  // global names
+struct MemoryManager;
+extern "C" MemoryManager DAT_14369a810;
+
+// MemoryManager::GetThreadScrapHeap (known name, comment only)
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
+extern "C" long long sub_14089c090(void* self, void* arg);
+
+extern "C" char* sub_14089c4b0(Struct_14089c4b0_dst* dst /* src: GUESS (medium) */, Struct_14089c4b0_other* other /* src: GUESS (medium) */) {
+    _mm_storeu_si128((__m128i*)dst, _mm_loadu_si128((const __m128i*)other));
+    dst->unk10 = other->unk10;
+    Struct_14089c4b0_refA* refA = (Struct_14089c4b0_refA*)other->unk10;  // src: GUESS (medium) (first refcounted ptr)
+    if (refA)
+        _InterlockedIncrement((volatile long*)&refA->unk08);
+    dst->unk10 = refA;
+    dst->unk18 = other->unk18;
+    Struct_14089c4b0_refB* refB = (Struct_14089c4b0_refB*)other->unk18;  // src: GUESS (medium) (second refcounted ptr)
+    if (refB)
+        _InterlockedIncrement((volatile long*)&refB->unk08);
+    dst->unk18 = refB;
+    char* tableBase = (char*)&dst->unk20;  // src: GUESS (low) (base of inline table block)
+    __int64 iterState = (__int64)(&dst->unk28);  // src: GUESS (low) (iterator/key state)
+    unsigned int count = other->unk2C - other->unk30;  // src: GUESS (low) (element count)
+    Struct_14089c4b0_table* table = (Struct_14089c4b0_table*)&dst->unk28;  // src: GUESS (low) (table header)
+    iterState = (__int64)tableBase;
+    unsigned int capacity;  // src: GUESS (low) (power-of-two capacity)
+    if (count) {
+        capacity = 1;
+        for (int bits = 0x1f; capacity < count; capacity *= 2) {
+            if (!bits--)
+                break;
+        }
+    } else {
+        capacity = 0;
+    }
+    table->unk04 = capacity;
+    table->unk08 = capacity;
+    table->unk0C = capacity;
+    table->unk10 = g_BSTDerivedCreator_CreateImpl_93470_data;
+    char* buffer;  // src: GUESS (low) (allocated element storage)
+    if (count) {
+        if (*(int*)MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)MemoryManager_Instance_uiinitFence);
+        buffer = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10ULL * capacity, 0, false);
+    } else {
+        buffer = 0;
+    }
+    table->unk20 = buffer;
+    if (count) {
+        if (buffer) {
+            int remaining = table->unk04;  // src: GUESS (medium) (slots to zero)
+            if (remaining) {
+                unsigned long long* cursor = (unsigned long long*)(buffer + 8);  // src: GUESS (medium) (zeroing cursor)
+                do {
+                    *cursor = 0;
+                    cursor += 2;
+                    --remaining;
+                } while (remaining);
+            }
+        }
+    }
+    iterState = (__int64)tableBase;
+    sub_14089c090(&other->unk20, &iterState);
+    dst->unk50 = other->unk50;
+    return (char*)dst;  // src: GUESS (low)
+}

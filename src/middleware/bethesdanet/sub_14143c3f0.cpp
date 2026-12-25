@@ -1,0 +1,113 @@
+// name: bnet::RetryDelay::RetryDelay  // src: GUESS (confidence: high) (samples random delay and computes target performance counter timestamp)
+// sub_14143c3f0: samples random delay and computes target performance counter timestamp
+#include <stdint.h>
+#include <math.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_14143c3f0_p1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14143c3f0_p1 {
+    unsigned char _pad_0[0xB659];
+    unsigned char unkB659;  // B659
+};
+static_assert(sizeof(Struct_14143c3f0_p1) == 0xB65A, "Struct_14143c3f0_p1 layout");
+}
+
+namespace {
+// Struct_14143c3f0_p2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14143c3f0_p2 {
+    unsigned char _pad_0[0xB660];
+    double unkB660;  // B660
+};
+static_assert(sizeof(Struct_14143c3f0_p2) == 0xB668, "Struct_14143c3f0_p2 layout");
+}
+
+namespace {
+// Struct_14143c3f0_p3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14143c3f0_p3 {
+    unsigned char _pad_0[0xB668];
+    double unkB668;  // B668
+};
+static_assert(sizeof(Struct_14143c3f0_p3) == 0xB670, "Struct_14143c3f0_p3 layout");
+}
+
+namespace {
+// Struct_14143c3f0_p4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14143c3f0_p4 {
+    unsigned char _pad_0[0xB670];
+    double unkB670;                     // B670
+    double unkB678;                     // B678
+};
+static_assert(sizeof(Struct_14143c3f0_p4) == 0xB680, "Struct_14143c3f0_p4 layout");
+}
+
+extern "C" unsigned long long bnet_GetGlobalContext();  // 1412fc5f0
+extern "C" bool IsInPercentage(double a1);  // 14143c5f0
+extern "C" unsigned int std_Random_device();  // 1415a6f02
+extern "C" long long crt_Query_perf_frequency();  // 1415a6eea
+extern "C" long long crt_Query_perf_counter();  // 1415a6ee4
+
+extern "C" double DAT_141a27d28;
+extern "C" double DAT_141b17470;
+extern "C" double DAT_141b5be38;
+
+namespace {
+struct Result {
+    unsigned char b0;
+    unsigned char b1;
+    uint64_t time;
+};
+}
+
+extern "C" Result* sub_14143c3f0(Result* a1) {
+    *(uint16_t*)&a1->b0 = 0;
+    a1->time = 0;
+
+    Struct_14143c3f0_p1* p1 = (Struct_14143c3f0_p1*)*(uint64_t*)(bnet_GetGlobalContext() + 0x1A70);
+    if (p1->unkB659 != 0) {
+        Struct_14143c3f0_p2* p2 = (Struct_14143c3f0_p2*)*(uint64_t*)(bnet_GetGlobalContext() + 0x1A70);
+        bool r0 = IsInPercentage(p2->unkB660);
+        a1->b0 = r0;
+        if (!r0) {
+            Struct_14143c3f0_p3* p3 = (Struct_14143c3f0_p3*)*(uint64_t*)(bnet_GetGlobalContext() + 0x1A70);
+            bool r1 = IsInPercentage(p3->unkB668);
+            a1->b1 = r1;
+            if (r1) {
+                Struct_14143c3f0_p4* p4 = (Struct_14143c3f0_p4*)*(uint64_t*)(bnet_GetGlobalContext() + 0x1A70);
+                double base = DAT_141a27d28;
+                double min_val = p4->unkB670;
+                double max_val = p4->unkB678;
+
+                double l2 = log2(base);
+                int k = ceil(DAT_141b17470 / l2);
+                double factor = kDouble_1;
+                double zero = 0.0;
+                double sum = 0.0;
+                if (k < 1) {
+                    k = 1;
+                }
+                if (k > 0) {
+                    uint64_t count = (unsigned int)k;
+                    do {
+                        unsigned int rnd = std_Random_device();
+                        double d = (double)(uint64_t)rnd;
+                        sum += (d - zero) * factor;
+                        factor *= base;
+                        --count;
+                    } while (count != 0);
+                }
+
+                double val = (sum / factor) * (max_val - min_val) + min_val;
+                uint64_t us = (uint64_t)val * 1000000ULL;
+
+                long long freq = crt_Query_perf_frequency();
+                long long counter = crt_Query_perf_counter();
+                long long whole = (counter / freq) * 1000000000LL;
+                long long rem = ((counter % freq) * 1000000000LL) / freq;
+
+                a1->time = whole + rem + (long long)us;
+            }
+        }
+    }
+    return a1;
+}

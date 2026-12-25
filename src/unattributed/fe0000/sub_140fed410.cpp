@@ -1,0 +1,47 @@
+// name: BSTHashMap::Clear  // src: GUESS (confidence: medium) (drains per-bucket chained nodes via vfuncs, then zeroes the count at +0x18)
+// Drains per-slot singly-linked lists via vfuncs +0x20/+0x30, then zeroes count at +0x18.
+
+namespace {
+// Struct_140fed410_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140fed410_self {
+    unsigned char _pad_0[0x8];
+    unsigned int unk08;  // 08
+    unsigned char _pad_C[0x4];
+    long long unk10;                    // 10
+    unsigned int unk18;                 // 18
+    unsigned char _pad_1C[0x4];
+};
+static_assert(sizeof(Struct_140fed410_self) == 0x20, "Struct_140fed410_self layout");
+}
+
+namespace {
+// Struct_140fed410_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140fed410_node {
+    void* unk00;  // 00
+};
+static_assert(sizeof(Struct_140fed410_node) == 0x8, "Struct_140fed410_node layout");
+}
+
+extern "C" long long sub_140fed410(Struct_140fed410_self* self /* src: GUESS (medium) */) {
+    unsigned slot = 0;  // src: GUESS (medium)
+    long long head;  // src: GUESS (medium)
+    if (self->unk08) {
+        do {
+            for (head = self->unk10;
+                 *(long long*)(head + (size_t)slot * 8);
+                 head = self->unk10) {
+                char* slots = (char*)self->unk10;  // src: GUESS (medium)
+                Struct_140fed410_node* node = (Struct_140fed410_node*)*(void**)(slots + (size_t)slot * 8);  // src: GUESS (medium)
+                // unlink the first node of this slot's list
+                *(void**)(slots + (size_t)slot * 8) = node->unk00;
+                (*(void (**)(void*, void*))(*(char**)self + 0x20))(self, node);
+                (*(void (**)(void*, void*))(*(char**)self + 0x30))(self, node);
+            }
+            slot = slot + 1;
+        } while (slot < self->unk08);
+        self->unk18 = 0;
+    } else {
+        self->unk18 = 0;
+    }
+    return head;  // src: GUESS (low)
+}

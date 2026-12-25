@@ -1,0 +1,66 @@
+// name: ScriptVariableMap::AdvanceFiltered  // src: GUESS (confidence: low) (walks 16-byte slots skipping null value pointers, applies a key filter, returns running flag)
+// sub_1409eab50: advance table iterator over occupied slots, filtering via sub_1409cf9b0; returns running flag
+#include <stdint.h>
+struct BSStorage;
+
+namespace {
+// Struct_1409eab50_cur: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1409eab50_cur {
+    unsigned char _pad_0[0x8];
+    void* unk08;  // 08
+};
+static_assert(sizeof(Struct_1409eab50_cur) == 0x10, "Struct_1409eab50_cur layout");
+}
+
+namespace {
+// Struct_1409eab50_filter: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1409eab50_filter {
+    void* unk00;                        // 00
+    unsigned char unk08;                // 08
+    unsigned char _pad_9[0x7];
+};
+static_assert(sizeof(Struct_1409eab50_filter) == 0x10, "Struct_1409eab50_filter layout");
+}
+
+namespace {
+// Struct_1409eab50_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1409eab50_table {
+    unsigned char _pad_0[0xC];
+    unsigned int unk0C;  // 0C
+    unsigned char _pad_10[0x18];
+    void* unk28;  // 28
+};
+static_assert(sizeof(Struct_1409eab50_table) == 0x30, "Struct_1409eab50_table layout");
+}
+
+extern "C" bool sub_1409cf9b0(BSStorage* a, unsigned int b);
+
+extern "C" unsigned int sub_1409eab50(Struct_1409eab50_table* table /* src: GUESS (low) */, Struct_1409eab50_filter* filter /* src: GUESS (low) */) {
+    char* entries = (char*)table->unk28;  // src: GUESS (medium) table entry array at +0x28
+    Struct_1409eab50_cur* cur = 0;  // src: GUESS (medium) current entry cursor
+    char* end = 0;  // src: GUESS (medium) one past the last entry
+    uintptr_t limit = 0;  // src: GUESS (medium) byte address of the entry array end
+    unsigned int running = 1;  // src: GUESS (medium) iteration keeps going while this stays 1
+    unsigned char found = 0;  // src: GUESS (medium) set once an occupied slot is located
+    if (entries) {
+        cur = (Struct_1409eab50_cur*)entries;
+        limit = (uintptr_t)entries + ((uintptr_t)table->unk0C << 4);  // 16-byte entries, count at +0xC
+        do {
+            if ((uintptr_t)cur >= limit) break;
+            if (cur->unk08)
+                found = 1;  // occupied when the value pointer at +8 is non-null
+            else
+                ++cur;
+        } while (!found);
+        end = entries + ((size_t)table->unk0C << 4);
+    }
+    while ((char*)cur != end) {
+        if (running != 1) break;
+        bool matches = filter->unk08 && sub_1409cf9b0((BSStorage*)filter->unk00, *(unsigned int*)cur);  // filter test on the current key (src: GUESS (low))
+        filter->unk08 = matches;
+        running = matches;
+        do ++cur;
+        while ((uintptr_t)cur < limit && !cur->unk08);  // skip empty slots
+    }
+    return running;  // src: GUESS (low)
+}

@@ -1,0 +1,118 @@
+// name: GFxFillStyle::GetImageFillTexture  // src: SCALEFORM_SDK (the callees / constants / strings it shares with a function of a neighbour's object 0.444, 3 matched callees agree; declared bool GFxFillStyle::GetImageFillTexture(GRenderer::FillTexture *,GFxDisplayContext const &,float,GMatrix2D const *)const)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_140e052a0: GFx image/glyph fill resolver. Looks up the resource (cached @a1+0x18 or via sub_140e033a0),
+// asks it (vtable +0x18) for its bitmap, builds the 2x3 fill matrix into a2+8 (scaled by 1/w, 1/h from vtable
+// +0x8/+0x10), and stores the repeat/smooth flags (derived from the fill-type byte at a1) at a2+0x20/+0x24.
+#include "types/GFxDisplayContext.h"
+#include "types/GFxFillStyle.h"
+#include "types/GFxResource.h"
+
+namespace {
+// Struct_140e052a0_unk68: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140e052a0_unk68 {
+    unsigned char _pad_0[0x18];
+    void* unk18;  // 18
+};
+static_assert(sizeof(Struct_140e052a0_unk68) == 0x20, "Struct_140e052a0_unk68 layout");
+}
+
+namespace {
+// Struct_140e052a0_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140e052a0_v9 {
+    unsigned char _pad_0[0x18];
+    void* unk18;  // 18
+};
+static_assert(sizeof(Struct_140e052a0_v9) == 0x20, "Struct_140e052a0_v9 layout");
+}
+
+namespace {
+// Struct_140e052a0_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140e052a0_a2 {
+    void* unk00;                        // 00
+    float unk08;                        // 08
+    float unk0C;                        // 0C
+    float unk10;                        // 10
+    float unk14;                        // 14
+    float unk18;                        // 18
+    float unk1C;                        // 1C
+    int unk20;                          // 20
+    int unk24;                          // 24
+};
+static_assert(sizeof(Struct_140e052a0_a2) == 0x28, "Struct_140e052a0_a2 layout");
+}
+
+extern "C" void GFxMatrix2D_SetIdentity(float* a);  // 140d03aa0
+extern "C" GFxResource* GFxResourceHandle_GetResource(void* a, void* b);  // 140e033a0
+extern "C" float* GMatrix2D_Append(float* a, float* b);  // 140d034f0
+extern "C" void GMatrix2D_SetInverse(void* a, float* b);  // 140d03ac0
+extern "C" float* GMatrix2D_Prepend(float* a, const float* b);  // 140d039e0
+
+extern "C" char sub_140e052a0(GFxFillStyle* self, Struct_140e052a0_a2* ptexture, GFxDisplayContext* object /* src: GUESS (low) */, float scaleMultiplier, float* s9gImgAdjust) {
+    float v24[6];  // rsp+0x30 matrix (identity, then fill matrix from the record)
+    int imageRect[4];  // rsp+0x20 vtable +0x28 output (origin x, y, ...)
+    float m[6];  // rsp+0x48 scale matrix {a4,0,0,0,a4,0}
+    void* unk18 = ((Struct_140e052a0_unk68*)(void*)object->pRenderConfig)->unk18;
+    GFxMatrix2D_SetIdentity(v24);
+    Struct_140e052a0_v9* resource;
+    if (self->pImage != 0 || (resource = (Struct_140e052a0_v9*)self->unk18) == 0) {
+        resource = (Struct_140e052a0_v9*)GFxResourceHandle_GetResource((void*)object->pResourceBinding, &self->pImage);
+        if (!resource) return 0;
+    }
+    void** imageInfo = (void**)resource->unk18;
+    if (!imageInfo) return 0;
+    void* unk00 = (*(void* (**)(void*, void*))((char*)*imageInfo + 0x18))(imageInfo, unk18);
+    if (!unk00) return 0;
+    int unk20 = 0;
+    int unk24 = 1;
+    if (self->Type != 0x40) {
+        switch (self->Type) {
+        case 'A':
+            unk20 = 1;
+            break;
+        case 'B':
+            unk24 = 0;
+            break;
+        case 'C':
+            unk20 = 1;
+            unk24 = 0;
+            break;
+        }
+    }
+    v24[5] = self->unk34;
+    v24[0] = self->ImageMatrix_M_;
+    v24[1] = self->unk24;
+    v24[2] = self->unk28;
+    v24[3] = self->unk2C;
+    v24[4] = self->unk30;
+    if (s9gImgAdjust) GMatrix2D_Append(v24, s9gImgAdjust);
+    (*(void (**)(void*, int*))((char*)*imageInfo + 0x28))(imageInfo, imageRect);
+    ptexture->unk00 = unk00;
+    GMatrix2D_SetInverse(&ptexture->unk08, v24);
+    m[0] = scaleMultiplier;
+    m[1] = 0.0f;
+    m[2] = 0.0f;
+    m[3] = 0.0f;
+    m[4] = scaleMultiplier;
+    m[5] = 0.0f;
+    GMatrix2D_Prepend(&ptexture->unk08, m);
+    float x0 = (float)imageRect[0] + ptexture->unk10;
+    float x1 = (float)imageRect[1] + ptexture->unk1C;
+    ptexture->unk10 = x0;
+    ptexture->unk1C = x1;
+    float inverseHeight = 1.0f / (float)(*(unsigned (**)(void*))((char*)*imageInfo + 0x10))(imageInfo);
+    float imageWidth = (*(unsigned (**)(void*))((char*)*imageInfo + 0x08))(imageInfo);
+    float inv = 1.0f / imageWidth;
+    float unk0C = inv * ptexture->unk0C;
+    float unk10 = inv * ptexture->unk10;
+    ptexture->unk08 = inv * ptexture->unk08;
+    float unk14 = inverseHeight * ptexture->unk14;
+    ptexture->unk0C = unk0C;
+    float scaledShear = inverseHeight * ptexture->unk18;
+    ptexture->unk1C = inverseHeight * ptexture->unk1C;
+    ptexture->unk14 = unk14;
+    ptexture->unk18 = scaledShear;
+    ptexture->unk10 = unk10;
+    ptexture->unk20 = unk20;
+    ptexture->unk24 = unk24;
+    return 1;
+}

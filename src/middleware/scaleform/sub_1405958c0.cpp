@@ -1,0 +1,67 @@
+// name: MarketplaceRequest_UseCachedByNameOrStart  // src: GUESS (confidence: low) (looks a name up in the platform's cache and uses that, else starts the request; then frees the text at +8)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// Dispatches a named lookup; on miss, runs a vtable-driven teardown over a 0x2a8-stride array, then calls sub_14010d6a0.
+#include <windows.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_1405958c0_a2: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1405958c0_a2 {
+    unsigned char _pad_0[0x8];
+    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1405958c0_a2) == 0x10, "Struct_1405958c0_a2 layout");
+}
+
+extern "C" char DAT_141b58020[];
+extern "C" void* DAT_1431e0138;
+extern "C" void* DAT_1432049c0;
+
+extern "C" unsigned char sub_141256710(void* a, char* b, void** c);
+extern "C" void sub_1405f5270(void* g, unsigned id, void* v, unsigned code);
+extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
+extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
+extern "C" void BSTArrayBase_dtor_e0ca0(void* a);  // 140ce0ca0
+extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
+extern "C" void BSTArrayHeapAllocator_dtor(void* a);  // 140ce0f30
+extern "C" void BSFixedString_Release(void* a);  // 140eb1100
+extern "C" void BSPlatform_NotifyUserContentEvent(unsigned ecx, void* rdx, unsigned r8d, bool r9b);  // 140587640
+extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
+
+extern "C" void sub_1405958c0(void* unusedArg /* src: GUESS (low) */, Struct_1405958c0_a2* a2) {
+    void* v11 = 0;
+    void** unk08 = (void**)a2->unk08;
+    char* requestName = (char*)*unk08;
+    char* v5 = requestName ? requestName : str_Empty_19;
+    if (sub_141256710(g_pBSPlatform_BSBethesdaPlatform, v5, &v11)) {
+        sub_1405f5270(g_pRequester, 0x13, v11, ((unsigned int*)a2)[0]);
+    } else {
+        // one BSTArray (retail rsp+0x28): {data, cap} with the size at +0x10
+        struct {
+            void* h[2];
+            unsigned n[4];
+        } arrObj;
+        void*(&v9)[2] = arrObj.h;
+        unsigned(&contentArray)[4] = arrObj.n;
+        BSTArrayHeapAllocator_ctor((char*)v9);
+        BSTArrayBase_ctor((char*)contentArray);
+        BSPlatform_NotifyUserContentEvent(0x33, v9, ((unsigned int*)a2)[0], true);
+        char* p = (char*)v9[0];
+        if (p) {
+            if (contentArray[0]) {
+                unsigned n = contentArray[0];
+                do {
+                    (*(void (**)(void*, unsigned))(*(char**)p))(p, 0);
+                    p += 0x2a8;
+                    --n;
+                } while (n);
+            }
+            BSTArrayHeapAllocator_Deallocate(v9);
+            contentArray[0] = 0;
+        }
+        BSTArrayBase_dtor_e0ca0(contentArray);
+        BSTArrayHeapAllocator_dtor(v9);
+    }
+    BSFixedString_Release(&v11);
+    FreeBlockAndNull(unk08);
+}

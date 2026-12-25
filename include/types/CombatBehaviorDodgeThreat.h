@@ -1,0 +1,28 @@
+// CombatBehaviorDodgeThreat -- the class owns functions of the original (names from its link map / debug information); its members are known in part (below)
+// Declares the methods of src/game/ai/combat/CombatBehaviorDodgeThreat.cpp;
+// keep it in step with the class file.
+#pragma once
+#include <stddef.h>
+#include <stdint.h>
+#include "skd.h"
+
+struct BGSSaveGameBuffer;  // classhdr: method type
+struct BGSLoadGameBuffer;  // classhdr: method type
+struct CombatBehaviorDodgeThreat {
+    SKD_METHOD void Update();                           // sub_14087e6b0
+    SKD_METHOD void SaveGame(BGSSaveGameBuffer* stream /* src: GUESS (medium) */); // sub_14087ea10
+    SKD_METHOD void LoadGame(BGSLoadGameBuffer* src /* src: GUESS (medium) */); // sub_14087eab0
+    SKD_METHOD void Exit();                             // sub_14087e8b0
+    SKD_METHOD void UpdateFlankMovement();              // sub_14087dcb0
+
+    // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
+    void* path;                              // 00  // src: FO4_PDB (confidence: medium) (CombatBehaviorAvoidThreatBase::spPath)
+    unsigned char unk08[0x8];                // 08
+    void* unk10;                             // 10
+    void* unk18;                             // 18
+    float waitTimer;                         // 20  // src: FO4_PDB (confidence: medium) (CombatBehaviorDodgeThreat::WaitTimer)
+    float unk24;                             // 24
+    float checkThreatTimer;                  // 28  // src: FO4_PDB (confidence: medium) (CombatBehaviorDodgeThreat::CheckThreatTimer)
+    float unk2C;                             // 2C
+};
+static_assert(offsetof(CombatBehaviorDodgeThreat, unk2C) == 0x2C, "CombatBehaviorDodgeThreat layout");

@@ -1,0 +1,26 @@
+// name: CheckRecordAccess  // src: GUESS (confidence: low) (gates on self+0x20 flags, looks up a record by key, tests its +0x3c mask against a second query resu)
+// sub_141492310: gated lookup of a record mask at +0x3c, ANDed with sub_141491ea0 result.
+#include "types/Struct_141492310.h"
+#include "types/Struct_141491ea0.h"
+
+namespace {
+// Struct_141492310_key: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141492310_key {
+    void* unk00;  // 00
+};
+static_assert(sizeof(Struct_141492310_key) == 0x8, "Struct_141492310_key layout");
+}
+
+extern "C" const char* sub_141496600(const void* self /* src: GUESS (low) */, const char* key /* src: GUESS (medium) */);
+extern "C" unsigned int sub_141491ea0(Struct_141491ea0* self, void* arg3, bool allowFlag);
+
+extern "C" bool sub_141492310(Struct_141491ea0* self /* src: GUESS (medium) */, Struct_141492310_key* key /* src: GUESS (medium) */, void* arg3 /* src: GUESS (low) */, bool allowFlag /* src: GUESS (medium) */) {
+    unsigned int flags = self->unk20 & 3;  // src: GUESS (medium)
+    if (flags != 3 && (allowFlag || flags != 2))
+        return false;
+    Struct_141492310* record = (Struct_141492310*)sub_141496600(self, (const char*)key->unk00);  // src: GUESS (medium)
+    if (!record)
+        return false;
+    unsigned int mask = record->unk3C;  // src: GUESS (medium)
+    return mask && (sub_141491ea0(self, arg3, allowFlag) & mask) != 0;
+}

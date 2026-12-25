@@ -1,0 +1,131 @@
+// name: DefaultAssembler::ComputeNodeDepth  // src: GUESS (confidence: low) (recursive walk over a two-child tree; returns a depth limit and marks nodes at +0x3E/+0x3F)
+// sub_14112d130: for a leaf, picks per axis the largest cell size that still fits the node, marks the axes, and returns the depth it needs;
+// for an inner node, recurses into both children and returns the smallest depth limit, marking children that must be split.
+#include <cstddef>
+#include "global_names.h"  // global names
+
+namespace {
+// the assembler fields this function reads; src: SHAPE (unk<offset>)
+struct Struct_14112d130_assembler {
+    unsigned char _pad_0[0x34];
+    int unk34;  // 34  // max level compared with state->unk0
+    unsigned char _pad_38[0x18];
+    unsigned char unk50[0xC];           // 50  // passed by address to sub_14112e7b0
+    float unk5C;                        // 5C  // scale of a cell size
+    unsigned char _pad_60[0x18];
+    float unk78;  // 78  // largest cell size
+    unsigned char _pad_7C[0x4];
+    float unk80[3];  // 80  // cell size per axis
+};
+static_assert(offsetof(Struct_14112d130_assembler, unk34) == 0x34, "unk34");
+static_assert(offsetof(Struct_14112d130_assembler, unk50) == 0x50, "unk50");
+static_assert(offsetof(Struct_14112d130_assembler, unk5C) == 0x5C, "unk5C");
+static_assert(offsetof(Struct_14112d130_assembler, unk78) == 0x78, "unk78");
+static_assert(sizeof(Struct_14112d130_assembler) == 0x8C, "Struct_14112d130_assembler layout");
+
+// a tree node; src: SHAPE (unk<offset>)
+struct Struct_14112d130_node {
+    unsigned char _pad_0[0x8];
+    unsigned char unk08;  // 08  // nonzero = leaf  // src: GUESS (confidence: medium) (leaf has no children walked)
+    unsigned char _pad_9[0x7];
+    float unk10[3][2];  // 10  // min/max per axis  // src: GUESS (confidence: medium) (max - min compared with a cell size)
+    unsigned char _pad_28[0x15];
+    unsigned char unk3D;                // 3D
+    unsigned char unk3E;                // 3E  // split mark
+    unsigned char unk3F[3];             // 3F  // per-axis mark
+    unsigned char _pad_42[0x3E];
+    Struct_14112d130_node* unk80;       // 80  // first child
+    Struct_14112d130_node* unk88;       // 88  // second child
+};
+static_assert(offsetof(Struct_14112d130_node, unk3D) == 0x3D, "unk3D");
+static_assert(offsetof(Struct_14112d130_node, unk3F) == 0x3F, "unk3F");
+static_assert(offsetof(Struct_14112d130_node, unk80) == 0x80, "unk80");
+static_assert(sizeof(Struct_14112d130_node) == 0x90, "Struct_14112d130_node layout");
+
+// the walk state of a node; size is the room the retail frame reserves; src: SHAPE (unk<offset>)
+struct Struct_14112d130_state {
+    int unk00;                          // 00  // level
+    int unk04;                          // 04
+    int unk08;                          // 08  // depth
+    unsigned char _pad_C[0x54];
+};
+static_assert(offsetof(Struct_14112d130_state, unk08) == 0x8, "unk08");
+static_assert(sizeof(Struct_14112d130_state) == 0x60, "Struct_14112d130_state layout");
+}
+
+extern "C" unsigned int hkMath_hkFloatToInt(float value);  // 140aabd30
+extern "C" unsigned int sub_14112d3c0(Struct_14112d130_assembler* self, Struct_14112d130_state* parent, Struct_14112d130_state* state);
+extern "C" long long sub_14112d3f0(Struct_14112d130_assembler* self, Struct_14112d130_state* parent, Struct_14112d130_state* state, char* flag);
+extern "C" long long sub_14112e7b0(Struct_14112d130_state* out, Struct_14112d130_state* state, Struct_14112d130_node* child, unsigned char* info);
+
+extern "C" float DAT_141820e24;  // 0.9
+
+extern "C" int sub_14112d130(Struct_14112d130_assembler* self /* src: GUESS (high) */, Struct_14112d130_node* node /* src: GUESS (high) */,
+                             Struct_14112d130_state* parent /* src: GUESS (medium) */, Struct_14112d130_state* state /* src: GUESS (high) */) {
+    const int depth = state->unk08;
+
+    if (node->unk08) {
+        const int levelCells = 1 << depth;
+        float best = self->unk78;
+        for (long long axis = 0; axis < 3; ++axis) {
+            if (!node->unk3D)
+                node->unk3F[axis] = 1;
+            const float extent = node->unk10[axis][1] - node->unk10[axis][0];
+            const float cell = self->unk80[axis];
+            if (!(extent >= cell) && !(cell >= best)) {
+                if ((int)(hkMath_hkFloatToInt(self->unk5C * cell) << 7) < levelCells) {
+                    if (!node->unk3D)
+                        node->unk3F[axis] = 2;
+                } else {
+                    best = cell;
+                }
+            }
+        }
+        unsigned int cells = hkMath_hkFloatToInt(self->unk5C * str_Fff * best);
+        int bits = 0;
+        while (cells) {
+            ++bits;
+            cells >>= 1;
+        }
+        return bits + 6 > depth ? bits + 6 : depth;
+    }
+
+    if (!node->unk3D && state->unk00 < self->unk34) {
+        if ((int)sub_14112d3c0(self, parent, state) > 2)
+            node->unk3E = 1;
+    }
+    if (node->unk3E == 1) {
+        char flag = 0;
+        sub_14112d3f0(self, parent, state, &flag);
+    }
+
+    Struct_14112d130_node* children[2] = {node->unk80, node->unk88};
+    int results[2] = {-1, -1};
+    int minChildDepth = 0x7FFFFFFF;
+    for (long long i = 1; i >= 0; --i) {
+        Struct_14112d130_node* child = children[i];
+        if (!child)
+            continue;
+        Struct_14112d130_state childState;
+        sub_14112e7b0(&childState, state, child, self->unk50);
+        results[i] = sub_14112d130(self, child, state, &childState);
+        minChildDepth = minChildDepth < childState.unk08 ? minChildDepth : childState.unk08;
+    }
+
+    int limit = depth + 2 < minChildDepth + 2 ? depth + 2 : minChildDepth + 2;
+    for (long long i = 0; i < 2; ++i) {
+        Struct_14112d130_node* child = children[i];
+        const int result = results[i];
+        if (!child)
+            continue;
+        if (node->unk3D) {
+            if (!child->unk3D && result < limit)
+                child->unk3E = 1;
+        } else if (result < depth) {
+            child->unk3E = 1;
+        }
+        if (!child->unk3E)
+            limit = limit < result ? limit : result;
+    }
+    return limit;
+}

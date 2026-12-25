@@ -1,0 +1,59 @@
+// name: AIManager::TryGetValueByKey  // src: GUESS (confidence: low) (CRC32 hashes a one-byte key into a chained bucket table node stride 0x18, next at +0x10, then copies)
+
+// Opaque_1412201b0_outValue: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_1412201b0_outValue;
+
+namespace {
+struct Struct_1412201b0_bucket;
+}
+
+namespace {
+// Struct_1412201b0_bucket: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1412201b0_bucket {
+    char unk00;  // 00
+    unsigned char _pad_1[0x7];
+    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    Struct_1412201b0_bucket* unk10;     // 10
+};
+static_assert(sizeof(Struct_1412201b0_bucket) == 0x18, "Struct_1412201b0_bucket layout");
+}
+
+namespace {
+// Struct_1412201b0_aiManager: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1412201b0_aiManager {
+    unsigned char _pad_0[0xC];
+    unsigned int unk0C;  // 0C
+    unsigned char _pad_10[0x8];
+    void* unk18;  // 18
+    unsigned char _pad_20[0x300];
+    void* unk320;  // 320
+};
+static_assert(sizeof(Struct_1412201b0_aiManager) == 0x328, "Struct_1412201b0_aiManager layout");
+}
+extern "C" char* sub_141220500(void);
+extern "C" unsigned int BSCRC32_GenerateCRC_e2510(void* out, const char* key, unsigned int n);  // 140ce2510
+extern "C" void* BSFixedString_assign_b11e0(void* self, void* other);  // 140eb11e0
+
+extern "C" unsigned char sub_1412201b0(char key /* src: GUESS (medium) */, Opaque_1412201b0_outValue* outValue /* src: GUESS (medium) */) {
+    char keyCopy = key;  // src: GUESS (medium)
+    int keyHash;  // src: GUESS (medium)
+    Struct_1412201b0_aiManager* aiManager = (Struct_1412201b0_aiManager*)sub_141220500();  // src: GUESS (low)
+    // hash of the key (known callee: CRC32Calculator::SizeOfSize)
+    BSCRC32_GenerateCRC_e2510(&keyHash, &keyCopy, 1);
+    char* bucketTable = (char*)aiManager->unk320;  // src: GUESS (medium)
+    unsigned char result = 0;  // src: GUESS (medium)
+    if (bucketTable) {
+        // bucket index = hash & (bucketCount - 1); nodes chain via +0x10
+        Struct_1412201b0_bucket* bucket = (Struct_1412201b0_bucket*)(bucketTable + 0x18 * (size_t)((unsigned)keyHash & (unsigned)(aiManager->unk0C - 1)));  // src: GUESS (medium)
+        if (bucket->unk10) {
+            while (bucket->unk00 != keyCopy) {
+                bucket = bucket->unk10;
+                if ((char*)bucket == (char*)aiManager->unk18)
+                    return 0;
+            }
+            BSFixedString_assign_b11e0(outValue, &bucket->unk08);
+            return 1;
+        }
+    }
+    return result;
+}

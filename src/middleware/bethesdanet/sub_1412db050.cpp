@@ -1,0 +1,39 @@
+// name: bnet::MakeOperation_AndQueueCallback_1412db050  // src: GUESS (confidence: medium) (makes an operation proxy with the error number, stores number and id in the callback and queues it for calling)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_1412db050: hand over *a3 (ptr + deleter pair) into sub_1412dd9e0 via a temp holder that runs the deleter on scope exit
+
+namespace {
+// Struct_1412db050_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1412db050_a1 {
+    unsigned char _pad_0[0x8];
+    void* unk08;  // 08
+};
+static_assert(sizeof(Struct_1412db050_a1) == 0x10, "Struct_1412db050_a1 layout");
+}
+struct Proxy;
+extern "C" void bnet_JobQueueSet_Push_dd9e0(char** self, long long* rec);  // 1412dd9e0
+extern "C" Proxy* bnet_AsyncOperationProxy_AsyncOperationProxy_Failed(Proxy* self, void* p);  // 1412ed530
+extern "C" long long* bnet_GetCallbackQueue(long long* out);  // 14133f250
+
+struct Holder {
+    void* ptr;
+    void (*fn)(void*);
+    ~Holder() {
+        if (fn) fn(ptr);
+    }
+};
+
+extern "C" Proxy* sub_1412db050(Proxy* self /* src: GUESS (medium) */, void* a2, void** a3) {
+    long long queueStorage;
+    bnet_AsyncOperationProxy_AsyncOperationProxy_Failed(self, a2);
+    Holder h;
+    *(void**)((char*)*a3 + 0x90) = a2;
+    *(void**)((char*)*a3 + 0x78) = ((Struct_1412db050_a1*)self)->unk08;
+    h.ptr = *a3;
+    h.fn = (void (*)(void*))a3[1];
+    *a3 = 0;
+    a3[1] = 0;
+    long long callbackQueue = (long long)bnet_GetCallbackQueue(&queueStorage);
+    bnet_JobQueueSet_Push_dd9e0((char**)callbackQueue, (long long*)&h);
+    return self;
+}

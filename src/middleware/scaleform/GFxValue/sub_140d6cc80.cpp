@@ -1,0 +1,65 @@
+// name: GArrayDataBase<GASString>::operator=  // src: GUESS (confidence: medium) (makes room, then copies the names, counted)
+#include <stdint.h>
+
+namespace {
+// Struct_140d6cc80_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140d6cc80_obj {
+    unsigned char _pad_0[0x10];
+    int unk10;  // 10
+};
+static_assert(sizeof(Struct_140d6cc80_obj) == 0x14, "Struct_140d6cc80_obj layout");
+}
+
+namespace {
+// Struct_140d6cc80_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140d6cc80_item {
+    unsigned char _pad_0[0x10];
+    int unk10;  // 10
+};
+static_assert(sizeof(Struct_140d6cc80_item) == 0x14, "Struct_140d6cc80_item layout");
+}
+
+namespace {
+// Struct_140d6cc80_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140d6cc80_a1 {
+    long long unk00;                    // 00
+    long long unk08;                    // 08
+    long long unk10;                    // 10
+};
+static_assert(sizeof(Struct_140d6cc80_a1) == 0x18, "Struct_140d6cc80_a1 layout");
+}
+
+struct Obj;
+extern "C" void GArrayDataBase_GASString_Reserve(long long* a1, long long a2, unsigned long long a3);  // 140d00720
+extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
+
+extern "C" long long sub_140d6cc80(Struct_140d6cc80_a1* a1, long long* a2) {
+    unsigned long long oldSize = a1->unk08;
+    unsigned long long newSize = oldSize + 1;
+    if (newSize < oldSize) {
+        Obj** p = (Obj**)a1->unk00 + (oldSize - 1);
+        unsigned long long count = oldSize - newSize;
+        if (count != 0) {
+            do {
+                Obj* obj = *p;
+                if (--(((Struct_140d6cc80_obj*)obj)->unk10) == 0)
+                    GASStringNode_ReleaseNode(obj);
+                --p;
+                --count;
+            } while (count != 0);
+        }
+        if (newSize < ((unsigned long long)a1->unk10 >> 1)) {
+            GArrayDataBase_GASString_Reserve((long long*)a1, (long long)a1, newSize);
+        }
+    } else {
+        if (newSize >= (unsigned long long)a1->unk10) {
+            GArrayDataBase_GASString_Reserve((long long*)a1, (long long)a1, newSize + (newSize >> 2));
+        }
+    }
+    long long data = a1->unk00;
+    a1->unk08 = newSize;
+    Struct_140d6cc80_item* item = (Struct_140d6cc80_item*)*a2;
+    ((long long*)data)[newSize - 1] = (long long)item;
+    ++(item->unk10);
+    return data;
+}

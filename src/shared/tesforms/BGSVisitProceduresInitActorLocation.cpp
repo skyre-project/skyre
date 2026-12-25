@@ -1,0 +1,112 @@
+// BGSVisitProceduresInitActorLocation: the methods of the class, one per function of the original (docs/code-layout.md).
+// Layout: types/BGSVisitProceduresInitActorLocation.h
+#include "types/IAIWorldLocation.h"
+#include "types/BGSProcedurePatrol.h"
+#include "types/BGSVisitProceduresInitActorLocation.h"
+#include <windows.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140496510_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140496510_entry {
+    unsigned int unk00;  // 00
+    unsigned char _pad_4[0x4];
+    char* unk08;  // 08
+};
+static_assert(sizeof(Struct_140496510_entry) == 0x10, "Struct_140496510_entry layout");
+}
+
+namespace {
+// Struct_140496510_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140496510_obj {
+    unsigned char _pad_0[0x8];
+    unsigned int unk08;  // 08
+    unsigned char _pad_C[0x4];
+};
+static_assert(sizeof(Struct_140496510_obj) == 0x10, "Struct_140496510_obj layout");
+}
+extern "C" char vtbl_1418d2e80[];
+struct IAIWorldLocation;
+extern "C" char vtbl_141836cc8[];
+extern "C" void IAIWorldLocation_Destroy(void* self);  // 140450980
+extern "C" char DAT_1421a4280[];
+extern "C" char DAT_1418d2e80[];
+extern "C" char DAT_141836cc8[];
+extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
+
+// sub_140496410  name: BGSVisitProceduresInitActorLocation::~BGSVisitProceduresInitActorLocation  // src: LE_MAP (??1BGSVisitProceduresInitActorLocation@@UAE@XZ, matched within its source file (tools: small pool), confidence: medium: score 14.5, gap 13.3)
+// sub_140496410 -- BGSVisitProceduresInitActorLocation dtor: set derived vtable, free the owned object via sub_140450980, null it, reset to the IVisitProcedures base vtable.
+void BGSVisitProceduresInitActorLocation::Destruct() {
+    SKD_FN(140496410);
+    BGSVisitProceduresInitActorLocation* self /* src: GUESS (high) */ = this;  // src: GUESS (confidence: low) (read off the code: self -> BGSVisitProceduresInitActorLocation)
+    *(void* volatile*)self = vtbl_1418d2e80;
+    try {
+        IAIWorldLocation_Destroy(self->initialLocation);
+    } catch (...) { throw; }
+    self->initialLocation = 0;
+    *(void**)self = vtbl_141836cc8;
+}
+
+// sub_140496460  name: BGSVisitProceduresInitActorLocation::Visit  // src: LE_MAP (?Visit@BGSVisitProceduresInitActorLocation@@UBEXPAVIProcedure@@AAVBGSProcessContext@@@Z, matched by vtable slot 0x1 of BGSVisitProceduresInitActorLocation)
+// sub_140496460: if !flag(+0x20), vcall a2->vf[0x50](a2,a3,a1); if flag set after, clear byte +0x22 of *a3.
+long long BGSVisitProceduresInitActorLocation::Visit(BGSProcedurePatrol* apProcedure /* name src: FO4_PDB */, void** arContext /* name src: FO4_PDB */) {
+    SKD_FN(140496460);
+    long long result /* src: GUESS (medium) */ = 0;
+    if (!this->locationFound) {
+        // virtual call on visitor; the callee may set the flag at +0x20
+        result = ((long long (*)(void*, void*, char*))(*(BGSProcedurePatrol_vtbl**)(apProcedure))->InitActorLocation)(apProcedure, arContext, (char*)this);
+        if (this->locationFound) {
+            result = (long long)(*arContext);
+            ((char*)*arContext)[0x22] = 0;
+        }
+    }
+    return result;
+}
+
+// sub_1404964b0  name: BGSVisitProceduresInitActorLocation::SetInitialLocation  // src: LE_MAP (?SetInitialLocation@BGSVisitProceduresInitActorLocation@@QAEXPBVIAIWorldLocation@@@Z, grow rv6 G1)
+void BGSVisitProceduresInitActorLocation::SetInitialLocation(char* source /* src: GUESS (medium) */) {
+    SKD_FN(1404964b0);
+    if (source) {
+        // Release the previously held pointer before replacing it.
+        IAIWorldLocation_Destroy(this->initialLocation);
+        this->initialLocation = ((IAIWorldLocation*)source)->Clone();
+        this->locationFound = 1;
+    }
+}
+
+// sub_140496510  name: BGSVisitProceduresInitActorLocation::SetInitialRef  // src: FO4_PDB (BGSVisitProceduresInitActorLocation::SetInitialRef, Diaphora partial match (Local affinity, ratio 0.755), agrees with candidate rank 1)
+// sub_140496510: validate a form handle against the handle table (flag 0x4000000 set, generation bits match, index matches the entry object); on success store it at +0x18 and set +0x20.
+void BGSVisitProceduresInitActorLocation::SetInitialRef(unsigned* handlePtr /* src: GUESS (medium) */) {
+    SKD_FN(140496510);
+    unsigned handle = *handlePtr;  // src: GUESS (medium)
+    unsigned index = handle & 0xfffff;  // src: GUESS (high)
+    Struct_140496510_entry* entry = &((Struct_140496510_entry*)BSPointerHandleManager_5_HandleEntries)[(unsigned long long)index];  // src: GUESS (medium)
+    unsigned flags = entry->unk00;  // src: GUESS (medium)
+    if (flags & 0x4000000u) {
+        // generation bits must match the table entry
+        if (((handle ^ flags) & 0x3f00000u) == 0) {
+            Struct_140496510_obj* obj = (Struct_140496510_obj*)entry->unk08;  // src: GUESS (medium)
+            if ((obj->unk08 >> 0xb) == index) {
+                this->initialRefHandle = handle;
+                this->locationFound = 1;
+            }
+        }
+    }
+}
+
+// sub_140496680  name: BGSVisitProceduresInitActorLocation::`scalar deleting destructor'  // src: LE_MAP (??_GBGSVisitProceduresInitActorLocation@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSVisitProceduresInitActorLocation)
+BGSVisitProceduresInitActorLocation* BGSVisitProceduresInitActorLocation::DeletingDtor(char deleteFlags /* src: GUESS (high) */) {
+    SKD_FN(140496680);
+    try {
+        *((void**)this) = BGSVisitProceduresInitActorLocation_vftable;
+        IAIWorldLocation_Destroy(((void**)this)[1]);  // src: GUESS (low)
+        ((void**)this)[1] = 0;
+        *((void**)this) = IVisitProcedures_vftable;
+        // bit 0 of the flags requests freeing the object (0x28 = object size)
+        if ((deleteFlags & 1) != 0)
+            operator_delete_sized(this, 0x28);
+    } catch (...) {
+        throw;
+    }
+    return this;  // src: GUESS (low)
+}

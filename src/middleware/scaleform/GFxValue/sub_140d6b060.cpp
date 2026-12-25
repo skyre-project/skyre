@@ -1,0 +1,27 @@
+// name: GArray<GASArraySortFunctor>::~GArray  // src: GUESS (confidence: medium) (destroys the 0x38-byte comparisons from the last to the first and frees the block)
+// sub_140d6b060: iterate 0x38-byte records backwards calling sub_140d6b140, then tail-dispatch vslot 0x60 on the global object.
+#include "types/GMemoryHeap.h"
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140d6b060_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140d6b060_a1 {
+    long long unk00;                    // 00
+    long long unk08;                    // 08
+};
+static_assert(sizeof(Struct_140d6b060_a1) == 0x10, "Struct_140d6b060_a1 layout");
+}
+extern "C" void GASArraySortFunctor_dtor(void* p);  // 140d6b140
+extern "C" GMemoryHeap* DAT_143275ae0;
+
+extern "C" long long sub_140d6b060(Struct_140d6b060_a1* a1) {
+    long long v1 = a1->unk08;
+    char* i = (char*)a1->unk00 + 0x38 * v1 - 0x38;
+    for (; v1; --v1) {
+        GASArraySortFunctor_dtor(i);
+        i -= 0x38;
+    }
+    GMemoryHeap* obj = GMemory_pGlobalHeap;
+    void* base = (void*)a1->unk00;
+    return ((long long (*)(void*, void*))obj->vtbl->Free)(obj, base);
+}

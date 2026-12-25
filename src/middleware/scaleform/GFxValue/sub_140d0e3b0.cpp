@@ -1,0 +1,193 @@
+// name: GASValue::ToObject  // src: GUESS (confidence: medium) (the object it holds, directly, by a function or by a character's handle, or null)
+// sub_140d0e3b0: resolve a Scaleform GFx Value / GASValue to an object pointer.
+#include <stdint.h>
+#include "types/GFxValueTaggedSlot.h"
+
+namespace {
+// Struct_140d0e3b0_res: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140d0e3b0_res {
+    unsigned char _pad_0[0x10];
+    int unk10;  // 10
+};
+static_assert(sizeof(Struct_140d0e3b0_res) == 0x14, "Struct_140d0e3b0_res layout");
+}
+
+namespace {
+// Struct_140d0e3b0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140d0e3b0_a2 {
+    unsigned char _pad_0[0xE8];
+    char* unkE8;  // E8
+};
+static_assert(sizeof(Struct_140d0e3b0_a2) == 0xF0, "Struct_140d0e3b0_a2 layout");
+}
+
+namespace {
+// Struct_140d0e3b0_scope: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140d0e3b0_scope {
+    unsigned char _pad_0[0x8];
+    int unk08;  // 08
+    unsigned char _pad_C[0x8C];
+    unsigned char unk98[0x8];  // 98  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140d0e3b0_scope) == 0xA0, "Struct_140d0e3b0_scope layout");
+}
+
+namespace {
+// Struct_140d0e3b0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140d0e3b0_a1 {
+    unsigned char unk00;  // 00
+    unsigned char _pad_1[0x7];
+    void* unk08;  // 08
+};
+static_assert(sizeof(Struct_140d0e3b0_a1) == 0x10, "Struct_140d0e3b0_a1 layout");
+}
+
+namespace {
+// Struct_140d0e3b0_inner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140d0e3b0_inner {
+    unsigned char _pad_0[0x20];
+    void* unk20;                        // 20
+    void* unk28;                        // 28
+};
+static_assert(sizeof(Struct_140d0e3b0_inner) == 0x30, "Struct_140d0e3b0_inner layout");
+}
+
+extern "C" char vtbl_141a23588[];
+
+extern "C" void GRefCountNTSImpl_Release(char* self);  // 140cf3270
+extern "C" void* GASFnCall_dtor(char* self);  // 140cf3380
+extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
+extern "C" void GASValue_assign(unsigned char* dst, unsigned char* src);  // 140d0be80
+extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
+extern "C" GFxValueTaggedSlot* GASValue_ResolveFunctionName(char* a1, char* a2, char* a3);  // 140d0d4c0
+extern "C" void GASEnvironment_LogScriptError(char* a1, const char* a2, ...);  // 140d2b910
+extern "C" char* sub_140d0e3b0(Struct_140d0e3b0_a1* a1, Struct_140d0e3b0_a2* a2);
+
+namespace {
+
+struct RefPair {
+    char* a;
+    char* b;
+    unsigned char flags;
+};
+
+struct GFxVal {
+    unsigned char type;
+    unsigned char pad[31];
+};
+
+struct GetterFrame {
+    void* vtbl;
+    void* resultVal;
+    void* envSub;
+    uint64_t zero0;
+    uint64_t zero1;
+    unsigned char flag;
+    unsigned char pad[7];
+    void* env;
+    uint64_t zero2;
+};
+
+}  // namespace
+
+extern "C" char* sub_140d0e3b0(Struct_140d0e3b0_a1* a1, Struct_140d0e3b0_a2* a2) {
+    unsigned char tag = a1->unk00;
+    switch (tag) {
+    case 6:
+        return (char*)a1->unk08;
+    case 8: {
+        char* res = (char*)a1->unk08;
+        if (res)
+            return res;
+        return 0;
+    }
+    case 9:
+        if (a1->unk00 == 9) {
+            Struct_140d0e3b0_scope* scope = (Struct_140d0e3b0_scope*)a2->unkE8;
+            if (scope) {
+                int cnt = scope->unk08 + 1;
+                GFxVal val19;
+                val19.type = 0;
+                scope->unk08 = cnt;
+                if (a1->unk00 == 9) {
+                    Struct_140d0e3b0_inner* inner = (Struct_140d0e3b0_inner*)a1->unk08;
+                    char* getter = (char*)inner->unk20;
+                    if (getter) {
+                        GFxVal val20;
+                        val20.type = 0;
+                        GetterFrame frame;
+                        frame.vtbl = vtbl_141a23588;
+                        frame.flag = 0;
+                        frame.resultVal = &val20;
+                        frame.zero0 = 0;
+                        frame.zero1 = 0;
+                        frame.env = a2;
+                        frame.envSub = &scope->unk98;
+                        frame.zero2 = 0;
+                        (*(void (**)(void*, GetterFrame*, void*, void*))(*(char**)getter + 0x50))(
+                            getter, &frame, inner->unk28, 0);
+                        GASFnCall_dtor((char*)&frame);
+                        GASValue_assign(&val19.type, &val20.type);
+                        if (val20.type >= 5u)
+                            GASValue_DropRefs(&val20.type);
+                        char* res = sub_140d0e3b0((Struct_140d0e3b0_a1*)(&val19), a2);
+                        if (val19.type >= 5u)
+                            GASValue_DropRefs(&val19.type);
+                        GRefCountNTSImpl_Release((char*)scope);
+                        return res;
+                    }
+                    if ((*(unsigned char (**)(char*))(*(char**)a2 + 8))((char*)a2))
+                        GASEnvironment_LogScriptError((char*)a2, "Error: getter method is null.");
+                    if (val19.type >= 5u)
+                        GASValue_DropRefs(&val19.type);
+                }
+                GRefCountNTSImpl_Release((char*)scope);
+                return 0;
+            }
+        }
+        return 0;
+    case 11: {
+        RefPair rp;
+        GASValue_ResolveFunctionName((char*)a1, (char*)&rp, (char*)a2);
+        Struct_140d0e3b0_res* res = (Struct_140d0e3b0_res*)rp.a;
+        if (res) {
+            unsigned char f = rp.flags;
+            if ((f & 2) == 0) {
+                int rc = res->unk10;
+                if ((rc & 0x3ffffff) != 0) {
+                    res->unk10 = rc - 1;
+                    GRefCountBaseGC_323_ReleaseInternal((char*)res);
+                    f = rp.flags;
+                }
+            }
+            rp.a = 0;
+            if ((f & 1) == 0) {
+                Struct_140d0e3b0_res* b = (Struct_140d0e3b0_res*)rp.b;
+                if (b) {
+                    int rc = b->unk10;
+                    if ((rc & 0x3ffffff) != 0) {
+                        b->unk10 = rc - 1;
+                        GRefCountBaseGC_323_ReleaseInternal((char*)b);
+                    }
+                }
+            }
+            return (char*)res;
+        }
+        rp.a = 0;
+        if ((rp.flags & 1) == 0) {
+            Struct_140d0e3b0_res* b = (Struct_140d0e3b0_res*)rp.b;
+            if (b) {
+                int rc = b->unk10;
+                if ((rc & 0x3ffffff) != 0) {
+                    b->unk10 = rc - 1;
+                    GRefCountBaseGC_323_ReleaseInternal((char*)b);
+                    return 0;
+                }
+            }
+        }
+        return 0;
+    }
+    default:
+        return 0;
+    }
+}

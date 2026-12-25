@@ -1,0 +1,44 @@
+// name: GFxResourceFileInfo::`scalar deleting destructor'  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.742; declared void * GFxResourceFileInfo::`scalar deleting destructor'(unsigned int))
+#include "types/GMemoryHeap.h"
+#include <intrin.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140d07300_rc: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140d07300_rc {
+    unsigned char _pad_0[0x8];
+    int unk08;  // 08
+};
+static_assert(sizeof(Struct_140d07300_rc) == 0xC, "Struct_140d07300_rc layout");
+}
+
+namespace {
+// Struct_140d07300_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140d07300_obj {
+    unsigned char _pad_0[0x20];
+    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140d07300_obj) == 0x28, "Struct_140d07300_obj layout");
+}
+extern "C" void GRefCountImplCore_dtor_f3100(void** a);  // 140cf3100
+extern "C" void crt_global_delete();  // 141177a80
+extern "C" GMemoryHeap* DAT_143275ae0;
+
+extern "C" void* sub_140d07300(void* a1, char a2) {
+    Struct_140d07300_obj* obj = (Struct_140d07300_obj*)a1;
+    Struct_140d07300_rc* rc = (Struct_140d07300_rc*)(*(uintptr_t*)&obj->unk20 & ~(uintptr_t)3);
+    if (_InterlockedExchangeAdd((volatile long*)&rc->unk08, -1) == 1) {
+        void* g = GMemory_pGlobalHeap;
+        ((GMemoryHeap*)g)->vtbl->Free((GMemoryHeap*)g, (void*)(*(uintptr_t*)&obj->unk20 & ~(uintptr_t)3));
+    }
+    GRefCountImplCore_dtor_f3100((void**)a1);
+    if ((a2 & 1) != 0) {
+        if ((a2 & 4) == 0) {
+            void* g = GMemory_pGlobalHeap;
+            ((GMemoryHeap*)g)->vtbl->Free((GMemoryHeap*)g, a1);
+            return a1;
+        }
+        ((void (*)(void*, int))crt_global_delete)(a1, 0x28);
+    }
+    return a1;
+}

@@ -1,0 +1,403 @@
+// NavMeshSearchMultipleGoals: the methods of the class, one per function of the original (docs/code-layout.md).
+// Layout: types/NavMeshSearchMultipleGoals.h
+#include "types/NavMeshSearchMultipleGoals.h"
+#include <windows.h>
+#include "polymorphic_object.h"
+#include "types/NavMeshSearchClosePoint.h"
+#include "types/_nested.h"
+#include "types/NavMeshSearchContext.h"
+#include "types/NavMeshSearchNode.h"
+#include "types/BSWin32TaskletManager.h"
+#include <intrin.h>
+#include <stdint.h>
+#include "types/NavmeshPathResult.h"
+#include "types/Struct_1404f01e0.h"
+#include "skd_ints.h"
+#include "global_names.h"  // global names
+extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
+extern "C" char DAT_1418de9f0[];
+struct ScrapArray;
+extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
+extern "C" void BSScrapArrayAllocator_Deallocate(void* arr /* src: GUESS (medium) */);  // 140ce11f0
+extern "C" void BSNavmeshSearch_dtor(void* mem /* src: GUESS (low) */);  // 1411ff770
+extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
+namespace {
+// Struct_1404f0bd0_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1404f0bd0_data_el {
+    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char _pad_8[0x28];
+};
+static_assert(sizeof(Struct_1404f0bd0_data_el) == 0x30, "Struct_1404f0bd0_data_el layout");
+}
+namespace {
+// Struct_1404f0bd0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1404f0bd0_self {
+    unsigned char _pad_0[0x8];
+    unsigned char unk08[0x70];          // 08  src: SHAPE (embedded object: address only)
+    char* unk78;                        // 78
+};
+static_assert(sizeof(Struct_1404f0bd0_self) == 0x80, "Struct_1404f0bd0_self layout");
+}
+namespace {
+// Struct_1404f0bd0_mesh: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1404f0bd0_mesh {
+    unsigned char _pad_0[0x10];
+    void* unk10;  // 10
+    unsigned char _pad_18[0x10];
+    long long unk28;  // 28
+};
+static_assert(sizeof(Struct_1404f0bd0_mesh) == 0x30, "Struct_1404f0bd0_mesh layout");
+}
+namespace {
+// Struct_1404f0bd0_scrapArr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1404f0bd0_scrapArr {
+    unsigned char _pad_0[0x8];
+    void* unk08;                        // 08
+    unsigned int unk10;                 // 10
+    unsigned char _pad_14[0x4];
+    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1404f0bd0_scrapArr) == 0x20, "Struct_1404f0bd0_scrapArr layout");
+}
+namespace {
+// Struct_1404f0bd0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1404f0bd0_node {
+    unsigned char _pad_0[0x4];
+    unsigned int unk04;  // 04
+};
+static_assert(sizeof(Struct_1404f0bd0_node) == 0x8, "Struct_1404f0bd0_node layout");
+}
+namespace {
+// Struct_1404f0bd0_gm: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1404f0bd0_gm {
+    unsigned char _pad_0[0x10];
+    void* unk10;  // 10
+    unsigned char _pad_18[0x10];
+    long long unk28;  // 28
+};
+static_assert(sizeof(Struct_1404f0bd0_gm) == 0x30, "Struct_1404f0bd0_gm layout");
+}
+namespace {
+// Struct_1404f0bd0_startLoc: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1404f0bd0_startLoc {
+    void* unk00;                        // 00
+    unsigned short unk08;               // 08
+    unsigned char _pad_A[0x6];
+};
+static_assert(sizeof(Struct_1404f0bd0_startLoc) == 0x10, "Struct_1404f0bd0_startLoc layout");
+}
+namespace {
+// Struct_1404f0bd0_startRef: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1404f0bd0_startRef {
+    Struct_1404f0bd0_mesh* unk00;       // 00
+    unsigned short unk08;               // 08
+    unsigned char _pad_A[0x6];
+};
+static_assert(sizeof(Struct_1404f0bd0_startRef) == 0x10, "Struct_1404f0bd0_startRef layout");
+}
+extern "C" char vtbl_1417e1408[];
+extern "C" char vtbl_1417efb40[];
+extern "C" float DAT_141824804;
+namespace {
+
+struct IAllocatorFunctor {
+    void* vftable;
+    void* alloc;
+    __forceinline IAllocatorFunctor(void* a) : vftable(vtbl_1417efb40), alloc(a) {}
+    __forceinline ~IAllocatorFunctor() { vftable = vtbl_1417e1408; }
+};
+
+struct IAllocatorFunctorNoReset {
+    void* vftable;
+    void* alloc;
+    __forceinline IAllocatorFunctorNoReset(void* a) : vftable(vtbl_1417efb40), alloc(a) {}
+    __forceinline ~IAllocatorFunctorNoReset() { _ReadWriteBarrier(); }
+};
+
+struct RefPtr {
+    Struct_1404f0bd0_gm* p;
+    __forceinline RefPtr() : p(nullptr) {}
+    __forceinline ~RefPtr() {
+        void* v = p;
+        if (v && _InterlockedExchangeAdd((volatile long*)((char*)v + 8), -1) == 1) {
+            ((PolymorphicObject*)v)->DeletingDtor(1);
+        }
+    }
+};
+
+}
+extern "C" int NavMeshSearch_AddNode(long long a1, unsigned long long a2, float a3, void* a4, void** a5);
+extern "C" void CombatNavmeshSearchT_InsertNodeIntoBucket(void* a1, void* a2);
+extern "C" void CombatNavmeshSearchT_FlattenHitList(long long param_1, NavMeshSearchNode* param_2, NavmeshPathResult* param_3, Struct_1404f01e0* param_4);
+extern "C" bool CombatNavmeshSearchT_AdvanceSearch(NavMeshSearchContext* self);
+extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);
+extern "C" unsigned char BSTArrayBase_SetAllocSize(unsigned* minp, void*** alloc, unsigned cur, unsigned req, int extra);
+extern "C" BSWin32TaskletManager* BSTaskletManager_QInstance(void);
+extern "C" char BSPathingLocation_GetNavMeshAndTriangle_b6f20(char* self, void* unused, unsigned short* out);
+extern "C" unsigned char BSPathingLocation_HasNavMeshData(char* a);
+extern "C" void BSPathingLocation_ResolveNavMeshInfo_b70b0(char* a);
+namespace {
+struct TargetObj {
+    char pad0[0x1B8];
+    uint32_t* data;
+    uint64_t unk1C0;
+    uint32_t count;
+    uint32_t unk1CC;
+    uint32_t matchedIndex;
+};
+
+struct QueryObj {
+    char pad0[0x40];
+    uint64_t value;
+};
+}
+
+// sub_1404f0b00  name: NavMeshSearchMultipleGoals::NavMeshSearchMultipleGoals  // src: EXE (RTTI NavMeshSearchMultipleGoals; constructor stores vtbl_1418de9f0)
+// NavMeshSearchMultipleGoals::NavMeshSearchMultipleGoals(), returns this
+NavMeshSearchMultipleGoals* NavMeshSearchMultipleGoals::Construct_1404f0b00() {
+    SKD_FN(1404f0b00);
+    try {
+        this->Construct();
+        (*(void**)(this)) = NavMeshSearchMultipleGoals_vftable;
+        this->unk1B0 = 0;
+        this->unk1B8 = 0;
+        this->unk1C0 = 0;
+        BSTArrayBase_ctor(&this->unk1C8);
+        this->firstGoalNodeFound = 0xFFFFFFFFu;
+        return this;
+    } catch (...) {
+        throw;
+    }
+}
+
+// sub_1404f0b60  name: NavMeshSearchMultipleGoals::~NavMeshSearchMultipleGoals  // src: EXE (RTTI NavMeshSearchMultipleGoals; destructor stores vtbl_1418de9f0)
+// NavMeshSearchMultipleGoals::~NavMeshSearchMultipleGoals (sub_1404f0b60)
+void NavMeshSearchMultipleGoals::Destruct() {
+    SKD_FN(1404f0b60);
+    try {
+        // reset the vtable to the base class before tearing down members
+        *(void**)this = NavMeshSearchMultipleGoals_vftable;
+        if (this->unk1B8) {
+            BSScrapArrayAllocator_Deallocate(&this->unk1B0);
+            this->unk1C8 = 0;
+        } else {
+        }
+        BSTArrayBase_dtor_e0ca0(&this->unk1C8);
+    } catch (...) {
+        throw;
+    }
+    return BSNavmeshSearch_dtor(this);
+}
+
+// sub_1404f10e0  name: NavMeshSearchMultipleGoals::`scalar deleting destructor'  // src: FO4_PDB (NavMeshSearchMultipleGoals::`scalar deleting destructor', vtable sim 0.64)
+// NavMeshSearchMultipleGoals deleting dtor (vtable reset, member teardown, optional free)
+NavMeshSearchMultipleGoals* NavMeshSearchMultipleGoals::DeletingDtor(char freeMemory /* src: GUESS (medium) */) {
+    SKD_FN(1404f10e0);
+    try {
+        (*(void**)(this)) = NavMeshSearchMultipleGoals_vftable;
+        if (this->unk1B8) {
+            // member array at 0x1B0 lies in the unnamed padding before unk1B8
+            BSScrapArrayAllocator_Deallocate(&this->unk1B0);
+            this->unk1C8 = 0;
+        }
+        BSTArrayBase_dtor_e0ca0(&this->unk1C8);
+        ((void (*)(void** a /* src: GUESS (low) */))BSNavmeshSearch_dtor)((void**)this);
+        if ((freeMemory & 1) != 0)
+            operator_delete_sized(this, 0x1d8);
+        return this;
+    } catch (...) {
+        throw;
+    }
+}
+
+// sub_1404f0bd0  name: NavMeshSearchMultipleGoals::BuildNodePath  // src: FO4_PDB (NavMeshSearchMultipleGoals::BuildNodePath, grow rv6 G3)
+// sub_1404f0bd0: initializes start/goal navmesh triangles, populates target triangle array, and runs pathfinding search loop
+unsigned int NavMeshSearchMultipleGoals::BuildNodePath_1404f0bd0(void* startRef__p, clib::BSScrapArray<void>* goalList /* src: GUESS (medium) */, NavmeshPathResult* outA /* src: GUESS (low) */, Struct_1404f01e0* outB /* src: GUESS (low) */, s64 userData /* src: GUESS (low) */) {
+    SKD_FN(1404f0bd0);
+    NavMeshSearchClosePoint* pathCtx /* src: GUESS (low) */ = (NavMeshSearchClosePoint*)this;
+    Struct_1404f0bd0_startRef* startRef /* src: GUESS (medium) */ = (Struct_1404f0bd0_startRef*)startRef__p;
+    NavMeshSearchContext* self = (NavMeshSearchContext*)pathCtx;
+    Struct_1404f0bd0_startLoc* startLoc = (Struct_1404f0bd0_startLoc*)&self->unk160;
+    Struct_1404f0bd0_mesh* mesh = startRef->unk00;
+    startLoc->unk00 = mesh;
+    unsigned short triIdx = startRef->unk08;
+    self->unk168 = triIdx;
+
+    unsigned short* tri = (unsigned short*)(mesh->unk28 + ((unsigned long long)triIdx << 4));
+    float* verts = (float*)mesh->unk10;
+    unsigned long long v0 = 3ULL * tri[0];
+    unsigned long long v1 = 3ULL * tri[1];
+    unsigned long long v2 = 3ULL * tri[2];
+
+    float third = kFloat_0p333333;
+    float x = (verts[v1] + verts[v0] + verts[v2]) * third;
+    float y = (verts[v1 + 1] + verts[v0 + 1] + verts[v2 + 1]) * third;
+    float z = (verts[v1 + 2] + verts[v0 + 2] + verts[v2 + 2]) * third;
+    self->unk170 = x;
+    self->unk174 = y;
+    self->unk178 = z;
+
+    void* meshObj = startLoc->unk00;
+    unsigned int highId = (*(unsigned int (**)(void*))(*(long long*)meshObj + 8))(meshObj);
+    unsigned long long packedStart = ((unsigned long long)(highId << 16)) | startLoc->unk08;
+
+    Struct_1404f0bd0_node* node = nullptr;
+    void* ctx[2];
+    ctx[0] = ((Struct_1404f0bd0_self*)self)->unk08;
+    ctx[1] = startLoc;
+
+    int res = NavMeshSearch_AddNode((long long)pathCtx, packedStart, 0.0f, ctx, (void**)&node);
+    Struct_1404f0bd0_node* selectedNode;
+    if (res == 0) {
+        selectedNode = node;
+        selectedNode->unk04 = 0;
+        CombatNavmeshSearchT_InsertNodeIntoBucket(&self->unk70, selectedNode);
+    } else if (res == 1) {
+        selectedNode = node;
+    } else {
+        selectedNode = nullptr;
+        node = nullptr;
+    }
+
+    if (!self->unk128) {
+        self->unk128 = selectedNode;
+    }
+
+    unsigned int count = goalList->size;
+    Struct_1404f0bd0_scrapArr* scrapArr = (Struct_1404f0bd0_scrapArr*)&self->unk1B0;
+    unsigned int* pSize = (unsigned int*)&scrapArr->unk18;
+    unsigned int req = *pSize + count;
+    unsigned int cap = scrapArr->unk10;
+    if (req > cap) {
+        IAllocatorFunctorNoReset func(((char*)scrapArr));
+        BSTArrayBase_SetAllocSize(pSize, (void***)&func, cap, req, 4);
+        count = goalList->size;
+    }
+
+    bool foundGoal = false;
+    unsigned int i = 0;
+    if (count) {
+        do {
+            char* elem = (char*)((Struct_1404f0bd0_data_el*)goalList->data)[i].unk00;
+            BSPathingLocation_ResolveNavMeshInfo_b70b0(elem);
+            if (BSPathingLocation_HasNavMeshData((char*)((Struct_1404f0bd0_data_el*)goalList->data)[i].unk00)) {
+                RefPtr goalMesh;
+                unsigned short goalTri = 0xFFFF;
+                if (BSPathingLocation_GetNavMeshAndTriangle_b6f20((char*)((Struct_1404f0bd0_data_el*)goalList->data)[i].unk00, &goalMesh.p, &goalTri)) {
+                    unsigned int gTri = goalTri;
+                    unsigned int gHigh = (*(unsigned int (**)(void*))(*(long long*)goalMesh.p + 8))(goalMesh.p);
+                    unsigned int packedGoal = (gHigh << 16) | gTri;
+                    unsigned int idx;
+                    {
+                        IAllocatorFunctor func(((char*)scrapArr));
+                        idx = BSTArrayBase_AddUninitialized(pSize, &func, scrapArr->unk10, 4);
+                    }
+                    ((unsigned int*)scrapArr->unk08)[idx] = packedGoal;
+                    Struct_1404f0bd0_gm* gm = goalMesh.p;
+                    if (!foundGoal) {
+                        self->unk180 = (long long)gm;
+                        unsigned short gt = goalTri;
+                        self->unk188 = gt;
+                        unsigned short* gTriPtr = (unsigned short*)(gm->unk28 + ((unsigned long long)gt << 4));
+                        float* gVerts = (float*)gm->unk10;
+                        unsigned long long gv0 = 3ULL * gTriPtr[0];
+                        unsigned long long gv1 = 3ULL * gTriPtr[1];
+                        unsigned long long gv2 = 3ULL * gTriPtr[2];
+                        float gx = (gVerts[gv0] + gVerts[gv1] + gVerts[gv2]) * third;
+                        float gy = (gVerts[gv1 + 1] + gVerts[gv0 + 1] + gVerts[gv2 + 1]) * third;
+                        float gz = (gVerts[gv1 + 2] + gVerts[gv0 + 2] + gVerts[gv2 + 2]) * third;
+                        self->unk190 = gx;
+                        self->unk194 = gy;
+                        self->unk198 = gz;
+                        foundGoal = true;
+                    }
+                } else {
+                    unsigned int idx;
+                    {
+                        IAllocatorFunctor func(((char*)scrapArr));
+                        idx = BSTArrayBase_AddUninitialized(pSize, &func, scrapArr->unk10, 4);
+                    }
+                    ((unsigned int*)scrapArr->unk08)[idx] = 0xFFFFFFFF;
+                }
+            } else {
+                unsigned int idx;
+                {
+                    IAllocatorFunctor func(((char*)scrapArr));
+                    idx = BSTArrayBase_AddUninitialized(pSize, &func, scrapArr->unk10, 4);
+                }
+                ((unsigned int*)scrapArr->unk08)[idx] = 0xFFFFFFFF;
+            }
+            ++i;
+        } while (i < goalList->size);
+    }
+
+    self->unk1A0 = userData;
+    BSWin32TaskletManager* mgr = BSTaskletManager_QInstance();
+    DWORD tid = GetCurrentThreadId();
+    self->unk158 = mgr->IsTaskletThread(tid);
+
+    NavMeshSearchNode* popped = nullptr;
+    unsigned int bucketIdx = 0;
+    char** bucket = (char**)&self->unk78;
+    while (!*bucket) {
+        ++bucketIdx;
+        ++bucket;
+        if (bucketIdx >= 0x14)
+            goto done_pop;
+    }
+    popped = (NavMeshSearchNode*)*bucket;
+    if (popped->unk58) {
+        (*(char***)&popped->unk58->navVertex) = bucket;
+        *bucket = *(char**)(*bucket + 0x58);
+    } else {
+        *bucket = nullptr;
+    }
+    popped->navVertex = nullptr;
+    popped->unk58 = nullptr;
+
+done_pop:
+    self->frontierNode = popped;
+    self->currentNode = popped;
+
+    int stepCount = 0;
+    bool done;
+    do {
+        done = CombatNavmeshSearchT_AdvanceSearch(self);
+        if (self->unk158 != 0) {
+            if (++stepCount == 50) {
+                stepCount = 0;
+                Sleep(1);
+            }
+        }
+    } while (!done);
+
+    NavMeshSearchNode* finalNode = self->frontierNode;
+    unsigned int retVal;
+    if (finalNode) {
+        CombatNavmeshSearchT_FlattenHitList((long long)pathCtx, finalNode, outA, outB);
+        retVal = self->unk1D0;
+    } else {
+        retVal = 0xFFFFFFFF;
+    }
+    self->unk1A0 = 0;
+    return retVal;
+}
+
+// sub_1404f1090  name: NavMeshSearchMultipleGoals::IsGoalNode  // src: FO4_PDB (NavMeshSearchMultipleGoals::IsGoalNode, Diaphora partial match (Same nodes, edges, loops and strongly connected components, ratio 0.855), agrees with candidate rank 1)
+// sub_1404f1090: searches array at +0x1B8 for value at a2+0x40 and stores matching index to +0x1D0
+unsigned int NavMeshSearchMultipleGoals::IsGoalNode_1404f1090(void* query__p) {
+    SKD_FN(1404f1090);
+    TargetObj* self = (TargetObj*)this;
+    const QueryObj* query = (const QueryObj*)query__p;
+    uint32_t count = self->count;
+    bool found = false;
+    for (uint32_t i = 0; i < count; ++i) {
+        if (found)
+            break;
+        if (query->value == self->data[i]) {
+            self->matchedIndex = i;
+            found = true;
+        }
+    }
+    return (unsigned int)(bool)(found);
+}

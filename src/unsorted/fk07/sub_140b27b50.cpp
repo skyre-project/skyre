@@ -1,0 +1,24 @@
+// name: fk07_InitState58  // src: GUESS (confidence: low) (zeroes +0x58 and +0x68, stores arg2 at +0x60, sets uint16 +0x70 to 0xFFFF; no class or caller names)
+// sub_140b27b50: initializes fields at +0x58..+0x70
+#include <stdint.h>
+struct Opaque_140b27b50_arg2;
+
+namespace {
+// Struct_140b27b50_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140b27b50_self {
+    unsigned char _pad_0[0x58];
+    void* unk58;                        // 58
+    void* unk60;                        // 60
+    void* unk68;                        // 68
+    unsigned short unk70;               // 70
+    unsigned char _pad_72[0x6];
+};
+static_assert(sizeof(Struct_140b27b50_self) == 0x78, "Struct_140b27b50_self layout");
+}
+
+extern "C" void sub_140b27b50(Struct_140b27b50_self* self, Opaque_140b27b50_arg2* arg2) {
+    self->unk58 = nullptr;
+    self->unk60 = arg2;
+    self->unk68 = nullptr;
+    self->unk70 = 0xFFFF;
+}

@@ -1,0 +1,125 @@
+// name: BSPlatform::BSTitleStorage::ParseUsers  // src: GUESS (confidence: medium) (if a2==0, builds a string-keyed BST lookup under "Users" and fills 16-byte entries of *(a1+0x88))
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_14127d090: if a2==0, builds a string-keyed BST lookup under "Users" and fills 16-byte entries of *(a1+0x88).
+#include <windows.h>
+#include <intrin.h>
+#include <string.h>
+#include <stdint.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_14127d090_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14127d090_a1 {
+    unsigned char _pad_0[0x88];
+    unsigned char unk88[0x8];  // 88  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_14127d090_a1) == 0x90, "Struct_14127d090_a1 layout");
+}
+
+namespace {
+// Struct_14127d090_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14127d090_v10 {
+    unsigned char _pad_0[0x8];
+    unsigned int unk08;  // 08
+    unsigned char _pad_C[0x4];
+    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_14127d090_v10) == 0x18, "Struct_14127d090_v10 layout");
+}
+
+namespace {
+// Struct_14127d090_v14: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14127d090_v14 {
+    unsigned long long unk00;           // 00
+    unsigned int unk08;                 // 08
+    unsigned char _pad_C[0x4];
+};
+static_assert(sizeof(Struct_14127d090_v14) == 0x10, "Struct_14127d090_v14 layout");
+}
+
+struct BSStr;
+struct IAllocatorFunctor;
+
+extern "C" long long* std_string_assign_0d1b0(long long* self, const void* src, unsigned long long n);  // 14010d1b0
+extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
+extern "C" unsigned long long* Json_Value_ctor_7bad0(unsigned long long* param_1, unsigned long long* param_2);  // 140a7bad0
+extern "C" void Json_Value_dtor(char* v) noexcept;  // 140a7cbd0
+extern "C" bool Json_Value_isNull(char* a);  // 140a876a0
+extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
+extern "C" void operator_delete_sized();  // 1415a743c
+
+extern "C" void Json_Value_ctor_7be50(void* self, unsigned arg);  // 140a7be50
+extern "C" void Json_Reader_ctor(void* self);  // 140a7b6b0
+extern "C" bool Json_Reader_parse_88c20(void* self, void* name, void* list, bool flag);  // 140a88c20
+extern "C" void* Json_Value_at_7d8b0(void* self, const char* s);  // 140a7d8b0
+extern "C" unsigned Json_Value_size(void* self);  // 140a8ef90
+extern "C" void* Json_Value_at_7da10(void* self, unsigned idx);  // 140a7da10
+extern "C" char* Json_Value_asCString(void* self);  // 140a801c0
+extern "C" void Json_Reader_dtor_821a0(void* self);  // 1412821a0
+extern "C" char DAT_1417e16e8[];
+extern "C" char DAT_1417e1408[];
+extern "C" void* DAT_1417c8ed8;
+extern "C" const unsigned char xmmword_141B5C0D0[16];
+extern "C" const char str_141ad17c8[];
+
+extern "C" void sub_14127d090(Struct_14127d090_a1* self /* src: GUESS (medium) */, int a2, const char* a3) {
+    if (a2 != 0) return;
+    unsigned long long v15[2];
+    unsigned long long si[2];
+    unsigned long long v17[6];
+    unsigned long long v18[6];
+    char jsonReader[0xC0];
+    unsigned char wasParsed;
+    unsigned index;
+    Struct_14127d090_v10* unk88;
+    unsigned long long* userValue;
+    char* userText;
+    unsigned slotIndex;
+    Struct_14127d090_v14* entry;
+    size_t position = -1;
+    do { ++position; } while (a3[position]);
+
+    Json_Value_ctor_7be50(v18, 0);
+    Json_Reader_ctor(jsonReader);
+    memcpy(si, xmmword_141B5C0D0, 16);
+    *(char*)v15 = 0;
+    std_string_assign_0d1b0((long long*)v15, a3, position);
+    wasParsed = Json_Reader_parse_88c20(jsonReader, v15, v18, true);
+    if (si[1] >= 0x10ULL) {
+        unsigned long long v7 = v15[0];
+        if (si[1] + 1 >= 0x1000ULL) {
+            v7 = *(unsigned long long*)(v15[0] - 8);
+            if (v15[0] - v7 - 8 > 0x1FULL) _invalid_parameter_noinfo_noreturn();
+        }
+        ((void (*)(unsigned long long))import_invalid_parameter_noinfo_noreturn)(v7);
+        ((void (*)(unsigned long long))operator_delete_sized)(v7);
+    }
+    if (wasParsed) {
+        void* userList = Json_Value_at_7d8b0(v18, "Users");
+        Json_Value_ctor_7bad0(v17, (unsigned long long*)userList);
+        if (!Json_Value_isNull((char*)v17)) {
+            index = 0;
+            if (Json_Value_size(v17)) {
+                unk88 = (Struct_14127d090_v10*)&self->unk88;
+                do {
+                    userValue = (unsigned long long*)Json_Value_at_7da10(v17, index);
+                    userText = Json_Value_asCString(userValue);
+                    v15[0] = (unsigned long long)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+                    v15[1] = (unsigned long long)unk88;
+                    slotIndex = BSTArrayBase_AddUninitialized((unsigned*)&unk88->unk10, (IAllocatorFunctor*)v15, unk88->unk08, 0x10u);
+                    v15[0] = (unsigned long long)BSTArrayBase_IAllocatorFunctor_vftable;
+                    if (slotIndex != 0xFFFFFFFFu) {
+                        entry = (Struct_14127d090_v14*)(*(unsigned long long*)unk88 + 0x10ULL * slotIndex);
+                        entry->unk00 = 0;
+                        entry->unk08 = 0;
+                        BSString_Set_0d710((BSStr*)entry, userText, 0);
+                    }
+                    ++index;
+                } while (index < Json_Value_size(v17));
+            }
+        }
+        Json_Value_dtor((char*)v17);
+    }
+    Json_Reader_dtor_821a0(jsonReader);
+    Json_Value_dtor((char*)v18);
+}

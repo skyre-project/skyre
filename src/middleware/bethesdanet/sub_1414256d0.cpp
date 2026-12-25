@@ -1,0 +1,22 @@
+// name: bnet::Legal::ListDocumentsTask::GetResponse  // src: GUESS (confidence: low) (lazy-init of a sub-object at +0x338; caches result at +0x38 and sets done-flag at +0x360)
+// sub_1414256d0: lazy-init of a sub-object at +0x338; caches result at +0x38 and sets done-flag at +0x360.
+
+namespace {
+// Struct_1414256d0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1414256d0_a1 {
+    unsigned char _pad_0[0x38];
+    void* unk38;  // 38
+    unsigned char _pad_40[0x2F8];
+    unsigned char unk338[0x8];  // 338  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1414256d0_a1) == 0x340, "Struct_1414256d0_a1 layout");
+}
+extern "C" long long bnet_AsyncOperationProxy_IsPending(char* a1);  // 1412ed8d0
+extern "C" void* bnet_AsyncOperationProxy_GetResult(void* p);  // 1412ed840
+
+extern "C" void sub_1414256d0(Struct_1414256d0_a1* a1) {
+    if (!((char*)a1)[0x360] && !bnet_AsyncOperationProxy_IsPending((char*)&a1->unk338)) {
+        a1->unk38 = bnet_AsyncOperationProxy_GetResult(&a1->unk338);
+        ((char*)a1)[0x360] = 1;
+    }
+}

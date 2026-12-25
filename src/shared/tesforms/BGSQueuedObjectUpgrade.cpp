@@ -1,0 +1,357 @@
+// BGSQueuedObjectUpgrade: the methods of the class, one per function of the original (docs/code-layout.md).
+// Layout: types/BGSQueuedObjectUpgrade.h
+#include <stdint.h>
+#include <new>
+#include "types/BGSQueuedObjectUpgrade.h"
+#include <intrin.h>
+#include "skd_ints.h"
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_14051b040_base_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_14051b040_base_el {
+    unsigned char unk00[0x50];  // 00
+};
+}
+
+namespace {
+// Struct_14051b040_slot: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_14051b040_slot {
+    unsigned char _pad_0[0x28];
+    char* unk28;  // 28
+};
+}
+
+namespace {
+// Struct_14051b040_manager: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14051b040_manager {
+    unsigned char _pad_0[0x1F8];
+    unsigned char unk1F8[0x30];         // 1F8  src: SHAPE (embedded object: address only)
+    unsigned int unk228;                // 228
+};
+static_assert(sizeof(Struct_14051b040_manager) == 0x22C, "Struct_14051b040_manager layout");
+}
+
+namespace {
+// Struct_14051b180_manager: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14051b180_manager {
+    unsigned char _pad_0[0x1F8];
+    unsigned char unk1F8[0x30];         // 1F8  src: SHAPE (embedded object: address only)
+    unsigned int unk228;                // 228
+};
+static_assert(sizeof(Struct_14051b180_manager) == 0x22C, "Struct_14051b180_manager layout");
+}
+
+namespace {
+// Struct_14051b040_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14051b040_entry {
+    unsigned char _pad_0[0xC];
+    unsigned int unk0C;  // 0C
+};
+static_assert(sizeof(Struct_14051b040_entry) == 0x10, "Struct_14051b040_entry layout");
+}
+
+namespace {
+// Struct_14051b180_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14051b180_refObj {
+    unsigned char _pad_0[0xC];
+    int unk0C;  // 0C
+};
+static_assert(sizeof(Struct_14051b180_refObj) == 0x10, "Struct_14051b180_refObj layout");
+}
+
+namespace {
+// Struct_14051b040_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_14051b040_obj {
+    unsigned char _pad_0[0x30];
+    void* unk30;  // 30
+    unsigned char _pad_38[0x8];
+    unsigned int unk40;  // 40
+    unsigned char _pad_44[0x4];
+};
+static_assert(sizeof(Struct_14051b040_obj) == 0x48, "Struct_14051b040_obj layout");
+}
+
+namespace {
+// Struct_14051b040_quad: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_14051b040_quad {
+    unsigned char _pad_0[0x10];
+    void* unk10;  // 10
+    unsigned char _pad_18[0x28];
+    unsigned int unk40;  // 40
+    unsigned char _pad_44[0x4];
+};
+static_assert(sizeof(Struct_14051b040_quad) == 0x48, "Struct_14051b040_quad layout");
+}
+extern "C" unsigned BGSBtoDB_Request(long long* dst /* src: GUESS (low) */, char* src /* src: GUESS (low) */, int size /* src: GUESS (low) */, short arg4 /* src: GUESS (low) */, short arg5 /* src: GUESS (low) */);  // 140504da0
+extern "C" void sub_140506dd0(void* a);
+extern "C" char* sub_14051c170(char* a);
+extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
+extern "C" char vtbl_1418e30f8[];
+namespace {
+struct SubItem {
+    long long val;
+    SubItem() {
+        sub_14051c170((char*)this);
+    }
+    ~SubItem() {
+        sub_140506dd0(this);
+    }
+};
+
+struct Base {
+    void* vtbl;
+    char* unk8;
+    int32_t unk10;
+    uint8_t flag14;
+    uint8_t pad15[3];
+
+    __forceinline Base() : flag14(0) {}
+};
+
+struct BGSQueuedObjectUpgrade_14051ae70 : Base {
+    SubItem items[4];
+    uint8_t status[4];
+    uint32_t pad3C;
+
+    __forceinline BGSQueuedObjectUpgrade_14051ae70(char* owner /* src: GUESS (medium) */) {
+        vtbl = vtbl_1418e30f8;
+        unk10 = 2;
+        unk8 = owner;
+        for (uint64_t i = 0; i < 4; ++i) {  // src: GUESS (high) (loop index over the four items)
+            // owner+0x30 holds an array of 0x50-byte entries, one per item
+            char* base = *(char**)(owner + 0x30);  // src: GUESS (medium)
+            char* entry = base ? (base + i * 0x50) : nullptr;  // src: GUESS (medium)
+            uint32_t flags = *(uint32_t*)(entry + 0x40);  // src: GUESS (medium)
+            // bit 8 set means this entry is already processed
+            if (((flags >> 8) & 1) == 0) {
+                unsigned res = BGSBtoDB_Request(  // src: GUESS (medium)
+                    &items[i].val,
+                    entry,
+                    (flags >> 21) & 0x3FC,
+                    *(int16_t*)(entry + 0x48),
+                    *(int16_t*)(entry + 0x4A));
+                bool failed = (res != 1);  // src: GUESS (medium)
+                status[i] = failed;
+                if (!failed) {
+                    // clear bits 5-7 and set bit 8 to mark the entry done
+                    *(uint32_t*)(entry + 0x40) &= 0xFFFFFF1Fu;
+                    *(uint32_t*)(entry + 0x40) |= 0x100u;
+                }
+            }
+        }
+        if (!status[0] && !status[1] && !status[2] && !status[3]) {
+            flag14 = 1;
+        }
+    }
+};
+}
+extern "C" char* DAT_1431eeb80;
+extern "C" void BGSDistantObjectBlock_Attach(char* a1);  // 140505710
+extern "C" void sub_140509820(char* base, char* val, unsigned int param3);
+extern "C" void BGSTerrainNode_UnloadData(char* a1, unsigned int a2);  // 1405186a0
+extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
+extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
+extern "C" char DAT_1418e3018[];
+namespace {
+// Struct_14051afa0_a1: the fields this code uses; src: SHAPE (8 accesses, class not known)
+struct Struct_14051afa0_a1 {
+    unsigned char _pad_0[0x18];
+    char* unk18;                        // 18
+    char* unk20;                        // 20
+    char* unk28;                        // 28
+    char* unk30;                        // 30
+    signed char unk38;                  // 38
+    signed char unk39;                  // 39
+    signed char unk3A;                  // 3A
+    signed char unk3B;                  // 3B
+};
+static_assert(sizeof(Struct_14051afa0_a1) == 0x40, "Struct_14051afa0_a1 layout");
+}
+namespace {
+// Struct_14051afa0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_14051afa0_p {
+    unsigned char _pad_0[0xC];
+    unsigned int unk0C;  // 0C
+};
+static_assert(sizeof(Struct_14051afa0_p) == 0x10, "Struct_14051afa0_p layout");
+}
+namespace {
+struct SubEntry {
+    char pad[0x40];
+    uint32_t flags;
+    char pad2[0x0C];
+};
+
+struct Inner {
+    char pad0[0x30];
+    SubEntry* entries;
+    char pad1[0x08];
+    uint32_t flags;
+};
+
+__forceinline bool HasBit7(const Inner* p) {
+    return (p->flags >> 7) & 1;
+}
+
+__forceinline SubEntry* GetEntry(const Inner* p, uint32_t i) {
+    return p->entries ? &p->entries[i] : nullptr;
+}
+}
+
+// sub_14051ae70  name: BGSQueuedObjectUpgrade::BGSQueuedObjectUpgrade  // src: GUESS (confidence: medium) (placement-new wrapper calling ctor that sets vtable, owner pointer, and processes owner+0x30 entry a)
+// sub_14051ae70: BGSQueuedObjectUpgrade constructor
+void* BGSQueuedObjectUpgrade::Construct(char* apNode /* name src: FO4_PDB */) {
+    SKD_FN(14051ae70);
+    BGSQueuedObjectUpgrade_14051ae70* self = (BGSQueuedObjectUpgrade_14051ae70*)this;
+    __assume(self != nullptr);
+    return new (self) BGSQueuedObjectUpgrade_14051ae70(apNode);
+}
+
+// sub_14051b040  name: BGSQueuedObjectUpgrade::Perform  // src: LE_MAP (?Perform@BGSQueuedObjectUpgrade@@UAEXXZ, matched by vtable slot 0x2 of BGSQueuedObjectUpgrade)
+// sub_14051b040: BGSQueuedTerrainUpgrade commit / apply terrain quads
+char* BGSQueuedObjectUpgrade::Apply() {
+    SKD_FN(14051b040);
+    unsigned int index = 0;  // src: GUESS (medium)  // loop counter over the four quads
+    char** slot = (char**)(&this->newBlocks[0]);  // src: GUESS (medium)  // array of four entry refs
+    do {
+        Struct_14051b040_entry* entry = (Struct_14051b040_entry*)*slot;  // src: GUESS (medium)
+        if (entry && (((entry->unk0C & 0x70000000u) - 0x30000000u) & 0xEFFFFFFFu) == 0) {
+            Struct_14051b040_obj* owner = (Struct_14051b040_obj*)this->unk08;  // src: GUESS (medium)
+            char* base = (char*)owner->unk30;  // src: GUESS (medium)
+            Struct_14051b040_quad* quad = (Struct_14051b040_quad*)(base ? ((char*)&((Struct_14051b040_base_el*)base)[index]) : nullptr);  // src: GUESS (medium)
+            BGSDistantObjectBlock_Attach(((Struct_14051b040_slot*)(*slot))->unk28);
+            Struct_14051b040_entry* newRef = (Struct_14051b040_entry*)*slot;  // src: GUESS (medium)
+            Struct_14051b040_entry* oldRef = (Struct_14051b040_entry*)quad->unk10;  // src: GUESS (medium)
+            if (newRef != oldRef) {
+                *slot = nullptr;
+                quad->unk10 = newRef;
+                if (oldRef) {
+                    Struct_14051b040_manager* manager = (Struct_14051b040_manager*)BSResource_EntryDB_BGSBtoDB_DB_pInstance;  // src: GUESS (low)
+                    uint32_t observed = oldRef->unk0C;  // src: GUESS (medium)  // refcount/state word, CAS loop
+                    for (;;) {
+                        uint32_t prev = observed;  // src: GUESS (medium)
+                        if (observed == 0x30000001u) {
+                            observed = _InterlockedCompareExchange((volatile long*)&oldRef->unk0C, 0x40000000, 0x30000001);
+                            if (observed == 0x30000001u) {
+                                sub_140509820((char*)&manager->unk1F8, (char*)oldRef, manager->unk228 + 1);
+                                break;
+                            }
+                        } else {
+                            observed = _InterlockedCompareExchange((volatile long*)&oldRef->unk0C, observed - 1, observed);
+                            if (observed == prev)
+                                break;
+                        }
+                    }
+                }
+            }
+            quad->unk40 &= 0xFFFFFE9Fu;  // clear state bits, then set 0x80
+            quad->unk40 |= 0x80u;
+        }
+        ++index;
+        ++slot;
+    } while (index < 4);
+    BGSTerrainNode_UnloadData((char*)this->unk08, 2);
+    Struct_14051b040_obj* obj = (Struct_14051b040_obj*)this->unk08;  // src: GUESS (medium)
+    obj->unk40 &= 0xFFFFFE5Fu;  // clear state bits, then set 0x40
+    obj->unk40 |= 0x40u;
+    return (char*)obj;  // src: GUESS (low)
+}
+
+// sub_14051b180  name: BGSQueuedObjectUpgrade::Cancel  // src: LE_MAP (?Cancel@BGSQueuedObjectUpgrade@@UAEXXZ, matched by vtable slot 0x4 of BGSQueuedObjectUpgrade)
+void BGSQueuedObjectUpgrade::ReleaseReferences() {
+    SKD_FN(14051b180);
+    char** slot = (char**)(&this->newBlocks[0]);  // src: GUESS (medium)
+    s64 remaining = 4;  // src: GUESS (high)
+    do {
+        Struct_14051b180_refObj* refObj = (Struct_14051b180_refObj*)*slot;  // src: GUESS (medium)
+        if (refObj) {
+            *slot = 0;
+            Struct_14051b180_manager* manager = (Struct_14051b180_manager*)BSResource_EntryDB_BGSBtoDB_DB_pInstance;  // src: GUESS (medium)
+            long refCount = refObj->unk0C;  // src: GUESS (medium)
+            do {
+                for (;;) {
+                    long expected = refCount;  // src: GUESS (medium)
+                    if (refCount == 0x30000001)
+                        break;
+                    refCount = _InterlockedCompareExchange((long volatile*)&refObj->unk0C, refCount - 1, refCount);
+                    if (refCount == expected)
+                        goto label7;
+                }
+                refCount = _InterlockedCompareExchange((long volatile*)&refObj->unk0C, 0x40000000, 0x30000001);
+            } while (refCount != 0x30000001);
+            sub_140509820((char*)&manager->unk1F8, (char*)refObj, manager->unk228 + 1);
+        }
+    label7:
+        ++slot;
+        --remaining;
+    } while (remaining);
+    this->unk14 = 1;
+}
+
+// sub_14051c2e0  name: BGSQueuedObjectUpgrade::`scalar deleting destructor'  // src: LE_MAP (??_GBGSQueuedObjectUpgrade@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSQueuedObjectUpgrade)
+// BGSQueuedTerrainUpdate scalar deleting dtor: destroy 4-elem array at +0x18, set vptr, optional free(this, 0x40).
+BGSQueuedObjectUpgrade* BGSQueuedObjectUpgrade::DeletingDtor(unsigned char flags /* src: GUESS (medium) */) {
+    SKD_FN(14051c2e0);
+    try {
+        // destroy the 4-element array embedded at +0x18
+        CRT_EHVectorDestructorIterator(&this->newBlocks[0], 8, 4, sub_140506dd0);  // src: GUESS (low)
+    } catch (...) {
+        throw;
+    }
+    // reset vtable pointer to this class
+    (*(void**)(this)) = BGSQueuedTerrainUpdate_vftable;
+    // bit 0 requests freeing the object itself (deleting dtor)
+    if ((flags & 1) != 0)
+        operator_delete_sized(this, 0x40);
+    return this;  // src: GUESS (low)
+}
+
+// sub_14051afa0  name: BGSQueuedObjectUpgrade::QReady  // src: LE_MAP (?QReady@BGSQueuedObjectUpgrade@@UAE_NXZ, matched by vtable slot 0x1 of BGSQueuedObjectUpgrade)
+// sub_14051afa0: checks whether all four enabled slots (+0x38..+0x3b) have non-null pointers (+0x18..+0x30) in state 3 or 4
+bool BGSQueuedObjectUpgrade::QReady_14051afa0() {
+    SKD_FN(14051afa0);
+    Struct_14051afa0_a1* a1 = (Struct_14051afa0_a1*)this;
+    if (a1->unk38) {
+        const Struct_14051afa0_p* p = (Struct_14051afa0_p*)(const char* const)a1->unk18;
+        if (!p || (((p->unk0C & 0x70000000u) - 0x30000000u) & 0xEFFFFFFFu) != 0)
+            return false;
+    }
+    if (a1->unk39) {
+        const Struct_14051afa0_p* p = (Struct_14051afa0_p*)(const char* const)a1->unk20;
+        if (!p || (((p->unk0C & 0x70000000u) - 0x30000000u) & 0xEFFFFFFFu) != 0)
+            return false;
+    }
+    if (a1->unk3A) {
+        const Struct_14051afa0_p* p = (Struct_14051afa0_p*)(const char* const)a1->unk28;
+        if (!p || (((p->unk0C & 0x70000000u) - 0x30000000u) & 0xEFFFFFFFu) != 0)
+            return false;
+    }
+    if (a1->unk3B) {
+        const Struct_14051afa0_p* p = (Struct_14051afa0_p*)(const char* const)a1->unk30;
+        if (!p || (((p->unk0C & 0x70000000u) - 0x30000000u) & 0xEFFFFFFFu) != 0)
+            return false;
+    }
+    return true;
+}
+
+// sub_14051c600  name: BGSQueuedObjectUpgrade::CheckValid  // src: LE_MAP (?CheckValid@BGSQueuedObjectUpgrade@@UAE_NXZ, matched by vtable slot 0x3 of BGSQueuedObjectUpgrade)
+// sub_14051c600: check flag bit 7, four 0x50-stride sub-entries for 0x120 flags, and byte at +0x14
+unsigned int BGSQueuedObjectUpgrade::CheckValid_14051c600() {
+    SKD_FN(14051c600);
+    const Inner* inner = (const Inner* const)this->unk08;
+    if (HasBit7(inner)) {
+        uint32_t i = 0;
+        do {
+            SubEntry* e = GetEntry(inner, i);
+            if ((e->flags & 0x120) == 0) {
+                return (unsigned int)(bool)(false);
+            }
+            ++i;
+        } while (i < 4);
+        if ((const char)this->unk14 == 0) {
+            return (unsigned int)(bool)(true);
+        }
+    }
+    return (unsigned int)(bool)(false);
+}

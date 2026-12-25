@@ -1,0 +1,74 @@
+// name: DirectX::_DecodeMetadata  // src: FO4_PDB (DirectX::_DecodeMetadata, confidence: high; stands at the same place in 2 paired functions; 6 neighbours of the same source file paired; size 1.09; callees same 1, other 0)
+// Fills out-struct a4 via vtable queries on a2/a3 and calls sub_141027540; returns HRESULT-style int.
+#include <stdint.h>
+
+namespace {
+// Struct_141026e70_outStruct_2: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_141026e70_outStruct_2 {
+    unsigned char _pad_0[0x2C];
+    int unk2C;  // 2C
+};
+static_assert(sizeof(Struct_141026e70_outStruct_2) == 0x30, "Struct_141026e70_outStruct_2 layout");
+}
+
+// Opaque_141026e70_outCtx: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_141026e70_outCtx;
+
+namespace {
+// Struct_141026e70_outStruct: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_141026e70_outStruct {
+    unsigned long long unk00;           // 00
+    unsigned long long unk08;           // 08
+    unsigned long long unk10;           // 10
+    unsigned long long unk18;           // 18
+    unsigned long long unk20;           // 20
+    unsigned long long unk28;           // 28
+    unsigned long long unk30;           // 30
+};
+static_assert(sizeof(Struct_141026e70_outStruct) == 0x38, "Struct_141026e70_outStruct layout");
+}
+
+extern "C" int DirectX_DetermineFormat(const void* buf, unsigned int a1, void* a5);  // 141027540
+
+extern "C" int sub_141026e70(unsigned int flags /* src: GUESS (medium) (tested against 0x10) */,
+                             void* queryObjA /* src: GUESS (low) (vtbl +0x18 and +0x20 queries) */,
+                             void* queryObjB /* src: GUESS (low) (vtbl +0x60 query) */,
+                             Struct_141026e70_outStruct* outStruct /* src: GUESS (medium) (filled at +0x0..+0x30) */,
+                             Opaque_141026e70_outCtx* outCtx /* src: GUESS (low) (forwarded to sub_141027540) */) {
+    if (!queryObjA || !queryObjB)
+        return 0x80004003;
+    unsigned int slotCount = 1;  // src: GUESS (low) (default count, overwritten when flag 0x10 set)
+    unsigned int okValue = 0;  // src: GUESS (low) (returned on success)
+    outStruct->unk00 = 0;
+    outStruct->unk08 = 0;
+    outStruct->unk18 = 0;
+    outStruct->unk28 = 0;
+    outStruct->unk30 = 3;
+    outStruct->unk10 = 1;
+    outStruct->unk20 = 1;
+    unsigned int queryA;  // src: GUESS (low) (first value from queryObjB)
+    unsigned int queryB;  // src: GUESS (low) (second value from queryObjB)
+    unsigned int countOut;  // src: GUESS (medium) (count from queryObjA when flag 0x10 set)
+    unsigned char infoBuf[48];  // src: GUESS (low) (scratch passed to queryObjB +0x20)
+    int hr = (*(int (**)(void*, unsigned int*, unsigned int*))(*(char**)queryObjB + 0x18))(queryObjB, &queryA, &queryB);  // src: GUESS (low) (HRESULT of first query on queryObjB)
+    if (hr >= 0) {
+        outStruct->unk00 = queryA;
+        outStruct->unk08 = queryB;
+        if (flags & 0x10) {
+            hr = (*(int (**)(void*, unsigned int*))(*(char**)queryObjA + 0x60))(queryObjA, &countOut);
+            if (hr < 0)
+                return hr;  // src: GUESS (low)
+            slotCount = countOut;
+        }
+        outStruct->unk18 = slotCount;
+        hr = (*(int (**)(void*, unsigned char*))(*(char**)queryObjB + 0x20))(queryObjB, infoBuf);
+        if (hr >= 0) {
+            int subResult = DirectX_DetermineFormat(infoBuf, flags, outCtx);  // src: GUESS (medium) (result stored at +0x2c)
+            ((Struct_141026e70_outStruct_2*)outStruct)->unk2C = subResult;
+            if (!subResult)
+                return 0x80070032;
+            return okValue;  // src: GUESS (low)
+        }
+    }
+    return hr;  // src: GUESS (low)
+}

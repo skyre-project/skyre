@@ -1,0 +1,68 @@
+// BSMapBase -- layout inferred: the class TEMPLATE BSMapBase<...>, 10
+// instances in the exe's RTTI. Each instance is its own class; this struct is the prefix they all share
+// (the common offset-0 base, else the vtable pointer), for `this` of the family's functions. Name from
+// the RTTI type names (src: EXE); vtable slot names, if any, from CommonLib (src: COMMONLIB).
+// First generated from CommonLib-based layout data; hand-maintained since
+// CLASS MODE: virtual slots and the methods of src/game/misc/BSMapBase/BSMapBase.cpp;
+// keep it in step with the class file.
+#pragma once
+#include <stddef.h>
+#include <stdint.h>
+#include "types/_nested.h"
+#include "skd.h"
+
+struct BSMapBase;
+
+struct BSMapBase_vtbl {
+    /* 000 */ void* vf0;
+    /* 001 */ void* KeyToHashIndex;  // src: LE_MAP
+    /* 002 */ void* IsKeysEqual;  // src: LE_MAP
+    /* 003 */ void* SetValue;  // src: LE_MAP
+    /* 004 */ void* ClearValue;  // src: LE_MAP
+    /* 005 */ void* NewItem;  // src: LE_MAP
+    /* 006 */ void* DeleteItem;  // src: LE_MAP
+};
+static_assert(sizeof(BSMapBase_vtbl) == 0x38, "BSMapBase vtable");
+
+struct BSMapBase {
+    // virtual functions in retail slot order (implicit vtable pointer at 00)
+    virtual ~BSMapBase();                        // slot 000
+    virtual void KeyToHashIndex();                      // slot 001  signature unknown
+    virtual void IsKeysEqual();                         // slot 002  signature unknown
+    virtual void SetValue();                            // slot 003  signature unknown
+    virtual void ClearValue();                          // slot 004  signature unknown
+    virtual void NewItem();                             // slot 005  signature unknown
+    virtual void DeleteItem();                          // slot 006  signature unknown
+
+    // flat union member was: const BSMapBase_vtbl* vtbl;                   // classhdr: vtable access
+
+    uint32_t unk08;                           // 08  std::uint32_t
+    unsigned char _pad_C[0x4];
+    void* unk10;                              // 10
+
+    // ---- class methods (classhdr.py) ----
+    SKD_METHOD void Destruct_1401edc50();               // sub_1401edc50
+    SKD_METHOD BSMapBase* DeletingDtor_Int(char flags /* src: GUESS (medium) */);   // sub_1401ede20
+    SKD_METHOD void** Destruct_1402d0c00();             // sub_1402d0c00
+    SKD_METHOD BSMapBase* DeletingDtor_TESObjectREFR_Bool(char deleteFlags /* src: GUESS (low) */); // sub_1402d3420
+    SKD_METHOD void** Destruct_140303f90();             // sub_140303f90
+    SKD_METHOD void** sub_140303ff0();                  // sub_140303ff0
+    SKD_METHOD BSMapBase* DeletingDtor_UInt_Bool(char flags /* src: GUESS (medium) */); // sub_140304230
+    SKD_METHOD BSMapBase* DeletingDtor_TESObjectREFR(char flags /* src: GUESS (high) */); // sub_1403042c0
+    SKD_METHOD void** Reset();                          // sub_14031f130
+    SKD_METHOD void Destruct_14031f190();               // sub_14031f190
+    SKD_METHOD BSMapBase* DeletingDtor_BGSImpactData(char flag /* src: GUESS (medium) (bit 0 selects delete) */); // sub_14031f480
+    SKD_METHOD BSMapBase* DeletingDtor_BGSTextureSet(char shouldFree /* src: GUESS (medium) */); // sub_14031f510
+    SKD_METHOD void** Destruct_TESGlobal();             // sub_14061e760
+    SKD_METHOD BSMapBase* DeletingDtor_TESGlobal(char freeSelf /* src: GUESS (high) */); // sub_14061e890
+    SKD_METHOD void Destruct_14086f000();               // sub_14086f000
+    SKD_METHOD BSMapBase* DeletingDtor_UInt_CombatBehaviorThread(char shouldFree /* src: GUESS (medium) */); // sub_14086f250
+    SKD_METHOD void** Destruct_1409959e0();             // sub_1409959e0
+    SKD_METHOD BSMapBase* DeletingDtor(char freeSelf /* src: GUESS (medium) */);           // sub_140995dd0
+    SKD_METHOD void Destruct_141521a70();               // sub_141521a70
+    SKD_METHOD BSMapBase* DeletingDtor_BSFadeNode(char deleteFlags /* src: GUESS (high) (a2 & 1 gates the free) */); // sub_141521d20
+};
+
+static_assert(sizeof(BSMapBase) == 0x18, "BSMapBase layout");
+static_assert(offsetof(BSMapBase, unk08) == 0x08, "BSMapBase layout");
+static_assert(offsetof(BSMapBase, unk10) == 0x10, "BSMapBase layout");

@@ -1,0 +1,13 @@
+// name: GASArrayObject::RecursionLimitReached  // src: SCALEFORM_SDK (identical code 1.000; declared bool GASArrayObject::RecursionLimitReached(void)const)
+// Returns 1 and logs "256 levels of recursion is reached" when *(a1+0x90) >= 0xFF, else 0.
+#include "types/GASArrayObject.h"
+
+extern "C" void GFxLogBase_GFxLog_LogScriptError(void* a, const char* msg);  // 140d0a640
+extern "C" char DAT_141a2ca80[];
+
+extern "C" char sub_140d6ce60(GASArrayObject* a1) {
+    if (a1->unk90 < 0xFF)
+        return 0;
+    GFxLogBase_GFxLog_LogScriptError(a1->unk68 + 0x18, DAT_141a2ca80);
+    return 1;
+}

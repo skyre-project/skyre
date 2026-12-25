@@ -1,0 +1,176 @@
+// name: hkSimplexSolverSolve3d  // src: HAVOK_SDK (matching code by its callees, constants and strings (score 0.500))
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_140c2de50: 3-plane intersection solver with fallback edge/plane handling
+#include <intrin.h>
+#include <math.h>
+#include <stdint.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140c2de50_unk28_el: the fields this code uses; src: SHAPE (3 accesses, class not known)
+struct Struct_140c2de50_unk28_el {
+    unsigned char _pad_0[0xC];
+    int unk0C;  // 0C
+};
+}
+
+namespace {
+// Struct_140c2de50_unk68: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140c2de50_unk68 {
+    unsigned char _pad_0[0x48];
+    unsigned char unk48[0x8];  // 48  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140c2de50_unk68) == 0x50, "Struct_140c2de50_unk68 layout");
+}
+
+namespace {
+// Struct_140c2de50_p68: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140c2de50_p68 {
+    unsigned char _pad_0[0x20];
+    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140c2de50_p68) == 0x28, "Struct_140c2de50_p68 layout");
+}
+
+namespace {
+// Struct_140c2de50_a1_unk70: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_140c2de50_a1::unk70; class not known)
+struct Struct_140c2de50_a1_unk70 {
+    unsigned char _pad_0[0x28];
+    char* unk28;  // 28
+};
+static_assert(sizeof(Struct_140c2de50_a1_unk70) == 0x30, "Struct_140c2de50_a1_unk70 layout");
+}
+
+namespace {
+// Struct_140c2de50_a1_unk68: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_140c2de50_a1::unk68; class not known)
+struct Struct_140c2de50_a1_unk68 {
+    unsigned char _pad_0[0x48];
+    unsigned char unk48[0x8];  // 48  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140c2de50_a1_unk68) == 0x50, "Struct_140c2de50_a1_unk68 layout");
+}
+
+namespace {
+// Struct_140c2de50_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140c2de50_a1 {
+    unsigned char _pad_0[0x8];
+    void* unk08;  // 08
+    unsigned char _pad_10[0x10];
+    void* unk20;  // 20
+    unsigned char _pad_28[0x10];
+    void* unk38;  // 38
+    unsigned char _pad_40[0x20];
+    int unk60;  // 60
+    unsigned char _pad_64[0x4];
+    Struct_140c2de50_a1_unk68* unk68;   // 68
+    Struct_140c2de50_a1_unk70* unk70;   // 70
+};
+static_assert(sizeof(Struct_140c2de50_a1) == 0x78, "Struct_140c2de50_a1 layout");
+}
+
+extern "C" void sub_140c2e170(void* a1);
+extern "C" void hkSimplexSolverSolve2d(void* a1, __m128* a2, __m128* a3, __m128* a4, __m128* a5);  // 140c2da90
+
+extern "C" __m128 DAT_1417ed6c0;
+extern "C" __m128 DAT_1417f3db0;
+extern "C" float DAT_141829400;
+extern "C" __m128 DAT_1419ba4b0;
+extern "C" char DAT_1419ba4c0[];
+
+extern "C" void sub_140c2de50(
+    Struct_140c2de50_a1* object /* src: GUESS (low) */,
+    __m128* a2,
+    __m128* a3,
+    __m128* a4,
+    int a5,
+    __m128* a6,
+    __m128* a7) {
+    __m128 normalA = *a2;
+    __m128 normalB = *a3;
+    __m128 normalC = *a4;
+
+    __m128 normalAYzx = _mm_shuffle_ps(normalA, normalA, 0xC9);
+    __m128 normalAZxy = _mm_shuffle_ps(normalA, normalA, 0xD2);
+    __m128 normalBYzx = _mm_shuffle_ps(normalB, normalB, 0xC9);
+    __m128 normalBZxy = _mm_shuffle_ps(normalB, normalB, 0xD2);
+    __m128 normalCYzx = _mm_shuffle_ps(normalC, normalC, 0xC9);
+    __m128 normalCZxy = _mm_shuffle_ps(normalC, normalC, 0xD2);
+
+    __m128 crossBC = _mm_sub_ps(_mm_mul_ps(normalBYzx, normalCZxy), _mm_mul_ps(normalBZxy, normalCYzx));
+    __m128 crossCA = _mm_sub_ps(_mm_mul_ps(normalCYzx, normalAZxy), _mm_mul_ps(normalAYzx, normalCZxy));
+    __m128 crossAB = _mm_sub_ps(_mm_mul_ps(normalAYzx, normalBZxy), _mm_mul_ps(normalBYzx, normalAZxy));
+
+    __m128 determinantProducts = _mm_mul_ps(normalA, crossBC);
+    __m128 sum0 = _mm_add_ss(_mm_shuffle_ps(determinantProducts, determinantProducts, 0x55), determinantProducts);
+    __m128 sum1 = _mm_add_ss(_mm_shuffle_ps(determinantProducts, determinantProducts, 0xAA), sum0);
+    __m128 determinant = _mm_shuffle_ps(sum1, sum1, 0);
+
+    float det;
+    _mm_store_ss(&det, determinant);
+    __m128 abs_det = _mm_and_ps(_mm_load_ss(&det), kMask_AllA);
+    if (_mm_comilt_ss(abs_det, _mm_load_ss(&kFloat_1p192093em7)))
+        goto fallback;
+
+    {
+        __m128 offsetProductsA = _mm_mul_ps(a2[1], normalA);
+        __m128 offsetProductsB = _mm_mul_ps(a3[1], normalB);
+        __m128 offsetProductsC = _mm_mul_ps(a4[1], normalC);
+
+        __m128 d2_0 = _mm_add_ss(_mm_shuffle_ps(offsetProductsC, offsetProductsC, 0x55), offsetProductsC);
+        __m128 d2_1 = _mm_add_ss(_mm_shuffle_ps(offsetProductsC, offsetProductsC, 0xAA), d2_0);
+        __m128 d2 = _mm_shuffle_ps(d2_1, d2_1, 0);
+
+        __m128 d1_0 = _mm_add_ss(_mm_shuffle_ps(offsetProductsB, offsetProductsB, 0x55), offsetProductsB);
+        __m128 d1_1 = _mm_add_ss(_mm_shuffle_ps(offsetProductsB, offsetProductsB, 0xAA), d1_0);
+        __m128 d1 = _mm_shuffle_ps(d1_1, d1_1, 0);
+
+        __m128 d0_0 = _mm_add_ss(_mm_shuffle_ps(offsetProductsA, offsetProductsA, 0x55), offsetProductsA);
+        __m128 d0_1 = _mm_add_ss(_mm_shuffle_ps(offsetProductsA, offsetProductsA, 0xAA), d0_0);
+        __m128 d0 = _mm_shuffle_ps(d0_1, d0_1, 0);
+
+        __m128 c0 = kVec4_Zero;
+        c0 = _mm_shuffle_ps(c0, c0, 0);
+        __m128 lo = _mm_shuffle_ps(d0, d1, 0x44);
+        __m128 hi = _mm_shuffle_ps(d2, c0, 0x44);
+        __m128 planeOffsets = _mm_shuffle_ps(lo, hi, 0x88);
+
+        __m128 c1 = _mm_set1_ps(1.0f);
+        c1 = _mm_shuffle_ps(c1, c1, 0);
+        __m128 inverseDeterminant = _mm_div_ps(c1, determinant);
+        inverseDeterminant = _mm_shuffle_ps(inverseDeterminant, inverseDeterminant, 0);
+
+        __m128 p0 = _mm_mul_ps(_mm_shuffle_ps(planeOffsets, planeOffsets, 0x00), crossBC);
+        __m128 p1 = _mm_mul_ps(_mm_shuffle_ps(planeOffsets, planeOffsets, 0x55), crossCA);
+        __m128 p2 = _mm_mul_ps(_mm_shuffle_ps(planeOffsets, planeOffsets, 0xAA), crossAB);
+        __m128 solution = _mm_mul_ps(_mm_add_ps(_mm_add_ps(p0, p1), p2), inverseDeterminant);
+
+        Struct_140c2de50_p68* p68 = (Struct_140c2de50_p68*)object->unk68;
+        __m128 limit = *(__m128*)&p68->unk20;
+        __m128 abs_v38 = _mm_and_ps(solution, kMask_AllA_copy2);
+        if ((_mm_movemask_ps(_mm_cmplt_ps(limit, abs_v38)) & 7) == 0) {
+            *a7 = solution;
+            return;
+        }
+    }
+
+fallback:
+    if (a5) {
+        sub_140c2e170(object);
+        a2 = (__m128*)object->unk08;
+        a3 = (__m128*)object->unk20;
+        a4 = (__m128*)object->unk38;
+    }
+
+    *(int32_t*)&((Struct_140c2de50_unk28_el*)object->unk70->unk28)[(((intptr_t)a2 - *(intptr_t*)((Struct_140c2de50_unk68*)object->unk68)->unk48) >> 6)].unk0C = 1;
+    *(int32_t*)&((Struct_140c2de50_unk28_el*)object->unk70->unk28)[(((intptr_t)a3 - *(intptr_t*)((Struct_140c2de50_unk68*)object->unk68)->unk48) >> 6)].unk0C = 1;
+    *(int32_t*)&((Struct_140c2de50_unk28_el*)object->unk70->unk28)[(((intptr_t)a4 - *(intptr_t*)((Struct_140c2de50_unk68*)object->unk68)->unk48) >> 6)].unk0C = 1;
+
+    int32_t count = object->unk60;
+    hkSimplexSolverSolve2d(object, a2, a3, a6, a7);
+    if (count == object->unk60) {
+        hkSimplexSolverSolve2d(object, a2, a4, a7, a7);
+        if (count == object->unk60) {
+            hkSimplexSolverSolve2d(object, a3, a4, a7, a7);
+        }
+    }
+}

@@ -1,0 +1,279 @@
+// name: ItemListMenu::SetItemList  // src: GUESS (confidence: low) (resizes a grid's item vector to match an input array, re-lays out, updates selection and button flag)
+// Updates grid container items from an input array, resizing and re-laying out as needed.
+#include "polymorphic_object.h"
+#include "types/MemoryManager.h"
+#include "types/SearchResultsPage.h"
+#include <stdint.h>
+#include <stddef.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_141615970_parent: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141615970_parent {
+    unsigned char _pad_0[0x58];
+    unsigned char unk58[0x8];  // 58  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_141615970_parent) == 0x60, "Struct_141615970_parent layout");
+}
+
+namespace {
+// Struct_141615970_item: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_141615970_item {
+    unsigned char _pad_0[0x58];
+    void* unk58;  // 58
+};
+static_assert(sizeof(Struct_141615970_item) == 0x60, "Struct_141615970_item layout");
+}
+
+namespace {
+// Struct_141615970_g2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141615970_g2 {
+    unsigned char _pad_0[0x58];
+    void* unk58;                        // 58
+    void* unk60;                        // 60
+};
+static_assert(sizeof(Struct_141615970_g2) == 0x68, "Struct_141615970_g2 layout");
+}
+
+namespace {
+// Struct_141615970_grid: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141615970_grid {
+    unsigned char _pad_0[0x58];
+    void* unk58;                        // 58
+    void* unk60;                        // 60
+    unsigned char _pad_68[0x8];
+    int unk70;  // 70
+    unsigned char _pad_74[0x10];
+    unsigned int unk84;                 // 84
+    unsigned int unk88;                 // 88
+    int unk8C;                          // 8C
+};
+static_assert(sizeof(Struct_141615970_grid) == 0x90, "Struct_141615970_grid layout");
+}
+
+// Opaque_141615970_elemData: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_141615970_elemData;
+
+// Opaque_141615970_val: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_141615970_val;
+
+namespace {
+// Struct_141615970_vec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_141615970_vec {
+    unsigned char _pad_0[0x8];
+    void* unk08;                        // 08
+    void* unk10;                        // 10
+};
+static_assert(sizeof(Struct_141615970_vec) == 0x18, "Struct_141615970_vec layout");
+}
+
+struct GridContainer;
+
+extern "C" char* Vector_InsertReallocate(char** a1, char* a2, unsigned long long* a3);  // 140140d70
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
+extern "C" void* __cdecl crt_memmove(void* dst, const void* src, unsigned long long size);  // 1415a97f2
+extern "C" void UIComponent_SetLabelText(char* self, const char* s);  // 1415f54c0
+extern "C" void sub_141612f70(char* a1, int a2);
+extern "C" void sub_1416134c0(GridContainer* self, float delta, float* yOffset);
+extern "C" void* UI_listEntry_ctor(void* mem, char* parent, void* data);  // 141624e90
+
+extern "C" void* vtbl_141b59cc8[];
+extern "C" MemoryManager DAT_14369a810;
+extern "C" volatile int DAT_14369ac98;
+
+namespace {
+
+struct OffsetData {
+    float v[7];
+};
+
+struct GridElem {
+    char pad[0x148];
+
+    static void* operator new(size_t sz) {
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
+        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+    }
+
+    static void operator delete(void*, size_t) noexcept {}
+
+    __forceinline GridElem(char* parent, void* data) {
+        UI_listEntry_ctor(this, parent, data);
+    }
+};
+
+__forceinline void SetBtnFlag(char* btn, bool val) {
+    if (*(void***)btn == vtbl_141b59cc8)
+        btn[8] = val ? 1 : 0;
+    else
+        (*(void (**)(char*, bool))(*(char**)btn + 0x28))(btn, val);
+}
+
+}  // namespace
+
+extern "C" void sub_141615970(SearchResultsPage* a1, const char* a2, void*** a3) {
+    if ((uintptr_t)((char*)a3[1] - (char*)a3[0]) < 8) {
+        UIComponent_SetLabelText((char*)a1->unkA8, a2);
+        return;
+    }
+
+    a1->unk70 = 1;
+    Struct_141615970_grid* grid = (Struct_141615970_grid*)*(char**)&a1->unk68;
+    int curCount = (char**)grid->unk60 - (char**)grid->unk58;
+    void** inEnd = a3[1];
+    void** inBegin = a3[0];
+    size_t newCount = inEnd - inBegin;
+
+    if ((size_t)(intptr_t)curCount > newCount) {
+        size_t i = 0;
+        if (newCount != 0) {
+            do {
+                if ((int)i >= 0) {
+                    char** items = (char**)grid->unk58;
+                    size_t cnt = (char**)grid->unk60 - items;
+                    if ((size_t)(intptr_t)(int)i < cnt) {
+                        Struct_141615970_item* item = (Struct_141615970_item*)items[(int)i];
+                        item->unk58 = inBegin[i];
+                        (*(void (**)(char*))(*(char**)item + 0x70))((char*)item);
+                        char* item2 = ((char**)grid->unk58)[(int)i];
+                        (*(void (**)(char*))(*(char**)item2 + 0x70))(item2);
+                        inBegin = a3[0];
+                        grid = (Struct_141615970_grid*)*(char**)&a1->unk68;
+                    }
+                }
+                ++i;
+                inEnd = a3[1];
+            } while (i < (size_t)(inEnd - inBegin));
+        }
+
+        size_t target = inEnd - inBegin;
+        char** items = (char**)grid->unk58;
+        size_t total = (char**)grid->unk60 - items;
+        size_t endIdx = (size_t)(intptr_t)(int)total;
+        if (target <= endIdx && target < total && endIdx <= total) {
+            intptr_t sel = grid->unk70;
+            if ((int)sel >= 0 && (size_t)sel < total) {
+                char* selItem = items[sel];
+                (*(void (**)(char*, bool))(*(char**)selItem + 0x78))(selItem, false);
+            }
+            if (endIdx > target) {
+                size_t rem = endIdx - target;
+                do {
+                    (*(void (**)(char*, char*))(*(char**)grid + 0x68))((char*)grid, ((char**)grid->unk58)[target]);
+                    char* delItem = ((char**)grid->unk58)[target];
+                    if (delItem) {
+                        ((PolymorphicObject*)delItem)->DeletingDtor(1);
+                    }
+                    char** base = (char**)grid->unk58;
+                    char** dst = base + target;
+                    char** src = dst + 1;
+                    crt_memmove(dst, src, (char*)grid->unk60 - (char*)src);
+                    *(char**)&grid->unk60 -= 8;
+                    --rem;
+                } while (rem != 0);
+            }
+            size_t finalCnt = (char**)grid->unk60 - (char**)grid->unk58;
+            if ((size_t)(intptr_t)(int)target >= finalCnt) {
+                sub_141612f70((char*)grid, (int)finalCnt - 1);
+            }
+        }
+    } else if ((size_t)(intptr_t)curCount < newCount) {
+        size_t i = 0;
+        if (curCount != 0) {
+            do {
+                inBegin = a3[0];
+                Opaque_141615970_val* val = (Opaque_141615970_val*)inBegin[i];
+                if ((int)i >= 0) {
+                    char** items = (char**)grid->unk58;
+                    size_t cnt = (char**)grid->unk60 - items;
+                    if ((size_t)(intptr_t)(int)i < cnt) {
+                        Struct_141615970_item* item = (Struct_141615970_item*)items[(int)i];
+                        item->unk58 = val;
+                        (*(void (**)(char*))(*(char**)item + 0x70))((char*)item);
+                        char* item2 = ((char**)grid->unk58)[(int)i];
+                        (*(void (**)(char*))(*(char**)item2 + 0x70))(item2);
+                        grid = (Struct_141615970_grid*)*(char**)&a1->unk68;
+                        inBegin = a3[0];
+                    }
+                }
+                ++i;
+            } while (i < (size_t)(intptr_t)(int)((char**)grid->unk60 - (char**)grid->unk58));
+            inEnd = a3[1];
+        }
+
+        size_t idx = (size_t)(intptr_t)(int)((char**)grid->unk60 - (char**)grid->unk58);
+        if (idx < (size_t)(inEnd - inBegin)) {
+            do {
+                Opaque_141615970_elemData* elemData = (Opaque_141615970_elemData*)inBegin[idx];
+                Struct_141615970_parent* parent = (Struct_141615970_parent*)*(char**)&a1->unk68;
+                char* newElem = (char*)new GridElem(((char*)parent), (void*)elemData);
+                unsigned long long elemVal = (unsigned long long)newElem;
+                (*(void (**)(char*))(*(char**)newElem + 0x70))(newElem);
+                Struct_141615970_vec* vec = (Struct_141615970_vec*)&parent->unk58;
+                char* curEnd = (char*)vec->unk08;
+                if ((char*)vec->unk10 == curEnd) {
+                    Vector_InsertReallocate((char**)vec, curEnd, &elemVal);
+                } else {
+                    *(unsigned long long*)curEnd = elemVal;
+                    *(char**)&vec->unk08 += 8;
+                }
+                ++idx;
+                inBegin = a3[0];
+            } while (idx < (size_t)(a3[1] - inBegin));
+        }
+    } else {
+        size_t i = 0;
+        if (newCount != 0) {
+            do {
+                grid = (Struct_141615970_grid*)*(char**)&a1->unk68;
+                if ((int)i >= 0) {
+                    char** items = (char**)grid->unk58;
+                    size_t cnt = (char**)grid->unk60 - items;
+                    if ((size_t)(intptr_t)(int)i < cnt) {
+                        Struct_141615970_item* item = (Struct_141615970_item*)items[(int)i];
+                        item->unk58 = inBegin[i];
+                        (*(void (**)(char*))(*(char**)item + 0x70))((char*)item);
+                        char* item2 = ((char**)grid->unk58)[(int)i];
+                        (*(void (**)(char*))(*(char**)item2 + 0x70))(item2);
+                        inBegin = a3[0];
+                    }
+                }
+                ++i;
+            } while (i < (size_t)(a3[1] - inBegin));
+        }
+    }
+
+    sub_141612f70((char*)a1->unk68, 0);
+
+    OffsetData off = *(OffsetData*)&a1->unk80;
+    sub_1416134c0((GridContainer*)a1->unk68, 0.001f, off.v);
+
+    grid = (Struct_141615970_grid*)*(char**)&a1->unk68;
+    intptr_t sel = grid->unk70;
+    if ((int)sel >= 0) {
+        char** items = (char**)grid->unk58;
+        size_t cnt = (char**)grid->unk60 - items;
+        if ((size_t)sel < cnt) {
+            char* selItem = items[sel];
+            (*(void (**)(char*, bool))(*(char**)selItem + 0x78))(selItem, true);
+            grid = (Struct_141615970_grid*)*(char**)&a1->unk68;
+        }
+    }
+
+    grid->unk8C = 2;
+    grid->unk84 = 0xC3AF0000;
+    grid->unk88 = 0x442C8000;
+
+    SetBtnFlag((char*)a1->unkE0, false);
+
+    Struct_141615970_g2* g2 = (Struct_141615970_g2*)*(char**)&a1->unk68;
+    size_t finalItems = (char**)g2->unk60 - (char**)g2->unk58;
+    size_t rows = (finalItems - 1) >> 2;
+    bool moreRows = (float)rows > 3.0f;
+
+    SetBtnFlag((char*)a1->unkD0, moreRows);
+
+    UIComponent_SetLabelText((char*)a1->unkA8, a2);
+    a1->unk70 = 0;
+}

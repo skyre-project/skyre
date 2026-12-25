@@ -1,0 +1,83 @@
+// name: CraftingSmithingItem_WriteToMovie  // src: GUESS (confidence: medium) (writes text, enabled and equipState of an entry)
+// sub_1409270f0: populates GFxValue members "text", "enabled", and "equipState" for a menu item
+#include "types/CraftingSubMenus__SmithingMenu.h"
+#include <stdint.h>
+
+namespace {
+// Struct_1409270f0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1409270f0_a2 {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x18];
+    float unk20;                        // 20
+    float unk24;                        // 24
+};
+static_assert(sizeof(Struct_1409270f0_a2) == 0x28, "Struct_1409270f0_a2 layout");
+}
+
+extern "C" char* ItemChange_GetDisplayFullName(void** param_1);  // 140229670
+extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
+extern "C" bool GFxValue_ObjectInterface_SetMember(void** self, char* slot2, void* key, void* arg, char resolve);  // 140cf8350
+
+namespace {
+
+struct GFxVal {
+    void* mgr;
+    uint32_t type;
+    union {
+        const char* s;
+        bool b;
+        double n;
+        int* p;
+    };
+
+    __forceinline GFxVal(const char* str) : mgr(nullptr), type(4) {
+        s = str;
+    }
+    __forceinline GFxVal(bool val) : mgr(nullptr), type(2) {
+        b = val;
+    }
+    __forceinline GFxVal(double val) : mgr(nullptr), type(3) {
+        n = val;
+    }
+    __forceinline ~GFxVal() {
+        if ((type & 0x40) != 0) {
+            GFxValue_ObjectInterface_ObjectRelease(mgr, (char*)this, p);
+        }
+    }
+};
+
+struct GFxObj {
+    void** self;
+    uint32_t flags;
+    uint32_t pad;
+    char* slot2;
+
+    __forceinline void SetMember(const char* key, const GFxVal& val) {
+        GFxValue_ObjectInterface_SetMember(self, slot2, (void*)key, (void*)&val, (flags & 0x8F) == 8);
+    }
+};
+
+}  // namespace
+
+extern "C" void sub_1409270f0(GFxObj* a1, Struct_1409270f0_a2* a2, CraftingSubMenus__SmithingMenu* a3) {
+    void** p;
+    if (((char*)a2)[0x2A] && a3 && (p = (void**)a3->inventoryEntryData) != nullptr) {
+        GFxVal val(ItemChange_GetDisplayFullName(p));
+        a1->SetMember("text", val);
+    } else {
+        GFxVal val(ItemChange_GetDisplayFullName((void**)a2->unk00));
+        a1->SetMember("text", val);
+    }
+
+    bool enabled = (a2->unk24 - a2->unk20 >= 1.0f) && ((char*)a2)[0x28] && ((char*)a2)[0x29];
+    {
+        GFxVal val(enabled);
+        a1->SetMember("enabled", val);
+    }
+
+    double equipState = ((char*)a2)[0x2A] != 0;
+    {
+        GFxVal val(equipState);
+        a1->SetMember("equipState", val);
+    }
+}

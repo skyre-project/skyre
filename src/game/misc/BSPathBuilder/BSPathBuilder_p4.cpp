@@ -1,0 +1,127 @@
+// BSPathBuilder: the methods of the class, one per function of the original (docs/code-layout.md).
+// Layout: types/BSPathBuilder.h
+#include "types/Struct_1411bf0c0.h"
+#include "types/Struct_141204a20.h"
+#include "types/BSPathBuilder.h"
+#include <windows.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_141207430_entries2: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_141207430_entries2 {
+    unsigned char _pad_0[0x2B];
+    unsigned char unk2B;  // 2B
+};
+}
+
+namespace {
+// Struct_1408e0290_a1_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_1408e0290_a1_el {
+    unsigned char unk00[0x38];  // 00
+};
+}
+
+namespace {
+// Struct_141204a20_unk10_el_3: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_141204a20_unk10_el_3 {
+    unsigned char _pad_0[0x30];
+    unsigned char unk30[0x8];  // 30
+};
+}
+struct NiPoint3;
+
+namespace {
+// Struct_141207430_unk90_el: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_141207430_unk90_el {
+    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char _pad_8[0x40];
+};
+static_assert(sizeof(Struct_141207430_unk90_el) == 0x48, "Struct_141207430_unk90_el layout");
+}
+struct IAllocatorFunctor;
+extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
+extern "C" void BSPathingLocation_SetLocation(void* out, void* src);  // 1411b6bf0
+extern "C" unsigned long long BSPathingLocation_GetBestNavMeshInfo(void* a);  // 1411b6dc0
+extern "C" unsigned char BSVirtualPathingNode_IsVirtualTeleportDoorNode(void* p1);  // 141203bc0
+extern "C" long long BSPathingLocation_ctor_b6600(char* out, char* src);  // 1411b6600
+extern "C" void BSPathingLocation_dtor_b6ab0(void* p);  // 1411b6ab0
+extern "C" void* BSPathBuilder_ctor_03cd0(void* a, void* b, const NiPoint3* c);  // 141203cd0
+extern "C" void BSPathingNode_SetActionAtNode(void* a, void* b);  // 141204030
+extern "C" char DAT_1417e16e8[];
+extern "C" char DAT_1417e1408[];
+extern "C" float DAT_14331c458;
+extern "C" float DAT_14331c45c;
+extern "C" float DAT_14331c460;
+
+// sub_141207430  name: BSPathBuilder::BuildStraightPathForVirtualNodes  // src: FO4_PDB (order: between 141206750 and 141207650; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 411, here 537)
+// Batch-update loop over a BST array range [firstIdx..lastIdx]; per-entry copy/insert then tail update.
+char BSPathBuilder::BuildStraightPathForVirtualNodes(unsigned firstIdx /* src: GUESS (medium) */, unsigned lastIdx /* src: GUESS (medium) */) {
+    SKD_FN(141207430);
+    long long args[3];  // src: GUESS (medium) call argument block
+    args[2] = -2LL;
+    long long last = lastIdx;  // src: GUESS (medium) widened copy of lastIdx
+    unsigned idx = firstIdx;  // src: GUESS (medium) loop index
+    if (firstIdx <= lastIdx) {
+        do {
+            Struct_141204a20* store = this->solution;  // src: GUESS (medium) BST container base
+            char* entries = (char*)&store->unk10;  // src: GUESS (low) inline vs heap storage
+            if (store->unk08 >= 0)
+                entries = (char*)store->unk10;
+            long long entryOff = 0x38LL * idx;  // src: GUESS (medium) 0x38-byte entry stride
+            char tmpA[48];  // src: GUESS (medium) entry copy
+            BSPathingLocation_ctor_b6600(tmpA, entries + entryOff);
+            Struct_141204a20* store2 = this->solution;  // src: GUESS (low) container base re-read
+            char* entries2 = (char*)&store2->unk10;  // src: GUESS (low) inline vs heap storage
+            if (store2->unk08 >= 0)
+                entries2 = (char*)store2->unk10;
+            // flag bit 2 clear: entry needs its owned sub-object resolved first
+            if ((((Struct_141207430_entries2*)((char*)entries2 + entryOff))->unk2B & 2) == 0) {
+                unsigned long long resolvedRec = BSPathingLocation_GetBestNavMeshInfo(tmpA);  // src: GUESS (low) owned sub-object handle
+                BSPathingLocation_SetLocation(tmpA, (char*)(resolvedRec + 4));
+            }
+            store = this->solution;
+            char tmpB[48];  // src: GUESS (medium) second copy used for insert
+            long long insertedEntry = BSPathingLocation_ctor_b6600(tmpB, tmpA);  // src: GUESS (medium) copy handle
+            float f0 = NiPoint3_ZERO;
+            float f1 = g_HighProcessData_ctor_float;
+            float f2 = g_HighProcessData_ctor_float_2;
+            args[0] = (long long)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+            args[1] = (long long)&store->unk90;
+            unsigned slot = BSTArrayBase_AddUninitialized(&store->unkA0, args,  // src: GUESS (low) allocator call
+                                                          store->unk98, 0x48);  // src: GUESS (medium) allocated slot index
+            unsigned slotIdx = slot;  // src: GUESS (medium) slot index kept for the placement call
+            args[0] = (long long)BSTArrayBase_IAllocatorFunctor_vftable;
+            if (slot != 0xFFFFFFFFu) {
+                char tmpC[104];  // src: GUESS (low) entry payload
+                long long payload = BSPathingLocation_ctor_b6600(tmpC, (char*)insertedEntry);  // src: GUESS (low) payload copy
+                float vec[3];  // src: GUESS (medium) float triple
+                vec[0] = f0;
+                vec[1] = f1;
+                vec[2] = f2;
+                BSPathBuilder_ctor_03cd0(((Struct_141207430_unk90_el*)store->unk90)[slotIdx].unk00, (void*)payload, (const NiPoint3*)vec);
+                BSPathingLocation_dtor_b6ab0((char*)payload);
+            }
+            BSPathingLocation_dtor_b6ab0((char*)insertedEntry);
+            BSPathingLocation_dtor_b6ab0(tmpA);
+            ++idx;
+        } while (idx <= (unsigned)last);
+    }
+    Struct_141204a20* tail = this->solution;  // src: GUESS (medium) container base for tail update
+    char* tailEntries = (char*)&tail->unk10;  // src: GUESS (low) inline vs heap storage
+    if (tail->unk08 >= 0)
+        tailEntries = (char*)tail->unk10;
+    if (BSVirtualPathingNode_IsVirtualTeleportDoorNode((char*)&((Struct_1408e0290_a1_el*)tailEntries)[last])) {
+        Struct_141204a20* tailStore = this->solution;  // src: GUESS (medium) container base for tail fixup
+        char* tailBase = (char*)&tailStore->unk10;  // src: GUESS (low) inline vs heap storage
+        if (tailStore->unk08 >= 0)
+            tailBase = (char*)tailStore->unk10;
+        unsigned count = tailStore->unkA0;  // src: GUESS (medium) element count
+        Struct_1411bf0c0* lastSlot;  // src: GUESS (medium) last allocated element or null
+        if (count)
+            lastSlot = (Struct_1411bf0c0*)((Struct_141207430_unk90_el*)tailStore->unk90)[(unsigned)(count - 1)].unk00;
+        else
+            lastSlot = 0;
+        BSPathingNode_SetActionAtNode(lastSlot, (char*)&((Struct_141204a20_unk10_el_3*)tailBase)[last].unk30[0]);
+    }
+    return 1;
+}

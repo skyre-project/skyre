@@ -1,0 +1,53 @@
+// name: bnet::SSPIChannelHandler::Update  // src: GUESS (confidence: low) (updates state via bnet::TaskQueue::Update and dispatches holder at +0x190 when offset sum is zero)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_141484220: updates state via sub_14130a960 and dispatches holder at +0x190 when offset sum is zero
+#include <stdint.h>
+
+namespace {
+// Struct_141484220_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_141484220_a1 {
+    unsigned char _pad_0[0x8];
+    unsigned long long unk08;  // 08
+    unsigned char _pad_10[0x1];
+    unsigned char unk11;  // 11
+    unsigned char _pad_12[0x26];
+    unsigned long long unk38;  // 38
+    unsigned char _pad_40[0x100];
+    unsigned long long unk140;  // 140
+    unsigned char _pad_148[0x48];
+    unsigned long long unk190;          // 190
+    unsigned long long unk198;          // 198
+};
+static_assert(sizeof(Struct_141484220_a1) == 0x1A0, "Struct_141484220_a1 layout");
+}
+
+extern "C" long long sub_14130a960(void** a1);
+extern "C" void bnet_JobQueueSet_Push_dd9e0(char** self, long long* rec);  // 1412dd9e0
+
+namespace {
+struct HolderGuard {
+    long long p;
+    void (*del)(long long);
+    __forceinline ~HolderGuard() {
+        if (del)
+            del(p);
+    }
+};
+}
+
+extern "C" void sub_141484220(char* self /* src: GUESS (medium) */) {
+    sub_14130a960((void**)self);
+    if (((Struct_141484220_a1*)self)->unk11) {
+        uint64_t receiver = (*(uint64_t (**)(char*))(*(uint64_t*)self + 0x40))(self);
+        uint64_t receivedBytes = ((Struct_141484220_a1*)self)->unk38;
+        if ((*(uint64_t (**)(uint64_t))(*(uint64_t*)receiver + 0x28))(receiver) + receivedBytes == 0) {
+            if (((Struct_141484220_a1*)self)->unk190) {
+                ((Struct_141484220_a1*)self)->unk140 = ((Struct_141484220_a1*)self)->unk08;
+                HolderGuard hg{*(long long*)&((Struct_141484220_a1*)self)->unk190, *(void (**)(long long))(self + 0x198)};
+                ((Struct_141484220_a1*)self)->unk190 = 0;
+                ((Struct_141484220_a1*)self)->unk198 = 0;
+                bnet_JobQueueSet_Push_dd9e0((char**)(self + 0x188), &hg.p);
+            }
+        }
+    }
+}

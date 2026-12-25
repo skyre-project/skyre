@@ -1,0 +1,49 @@
+// name: ScriptObject::~ScriptObject  // src: GUESS (confidence: low) (releases four members, then drops refcount at +8 and calls vtable[0]obj,1 as a deleting destructor)
+// sub_1409c54f0: release four sub-objects of a 0x40-byte object; if the refcounted object at +8 drops to zero, tail-call its vtable[0](obj,1).
+#include <intrin.h>
+
+namespace {
+// Struct_1409c54f0_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1409c54f0_refObj {
+    char* unk00;                        // 00
+    int unk08;                          // 08
+    unsigned char _pad_C[0x4];
+};
+static_assert(sizeof(Struct_1409c54f0_refObj) == 0x10, "Struct_1409c54f0_refObj layout");
+}
+
+namespace {
+// Struct_1409c54f0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1409c54f0_self {
+    unsigned char _pad_0[0x8];
+    char* unk08;  // 08
+    unsigned char _pad_10[0x8];
+    unsigned char unk18[0x10];          // 18  src: SHAPE (embedded object: address only)
+    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    unsigned char unk30[0x8];           // 30  src: SHAPE (embedded object: address only)
+    unsigned char unk38[0x8];           // 38  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1409c54f0_self) == 0x40, "Struct_1409c54f0_self layout");
+}
+
+struct Variant;
+extern "C" void BSFixedString_Release(void*);  // 140eb1100
+extern "C" void BSScript_Variable_Cleanup(void* v);  // 141491a00
+
+extern "C" __int64 sub_1409c54f0(Struct_1409c54f0_self* self) {
+    try {
+        ((void (*)(void*))&BSFixedString_Release)(&self->unk38);
+        ((void (*)(void*))&BSFixedString_Release)(&self->unk30);
+        ((void (*)(void*))&BSFixedString_Release)(&self->unk28);
+        BSScript_Variable_Cleanup(&self->unk18);
+        Struct_1409c54f0_refObj* refObj = (Struct_1409c54f0_refObj*)self->unk08;  // src: GUESS (medium) refcounted object at +8
+        if (refObj) {
+            long refCount = _InterlockedExchangeAdd((volatile long*)&refObj->unk08, -1);  // src: GUESS (high) refcount decremented at +8
+            if (refCount == 1)
+                return (*(__int64 (**)(char*, int))(refObj->unk00))((char*)refObj, 1);
+        }
+        return 0;
+    } catch (...) {
+        throw;
+    }
+}

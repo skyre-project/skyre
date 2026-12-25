@@ -1,0 +1,42 @@
+// name: GetThreadLocalManagerSlot  // src: GUESS (confidence: low) (reads TLS slot via gs:[0x58], then manager+0x128 pair, returns vtable-offset value)
+#include "types/Struct_14055d960.h"
+#include <intrin.h>
+#include "skd_ints.h"
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_14055f610_pair: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_14055f610_pair {
+    unsigned char _pad_0[0x8];
+    unsigned int unk08;  // 08
+};
+}
+
+namespace {
+// Struct_14055f610_manager: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14055f610_manager {
+    unsigned char _pad_0[0x128];
+    unsigned char unk128[0x8];  // 128  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_14055f610_manager) == 0x130, "Struct_14055f610_manager layout");
+}
+
+namespace {
+// Struct_14055f610_threadBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14055f610_threadBlock {
+    unsigned char _pad_0[0x6A0];
+    void* unk6A0;  // 6A0
+};
+static_assert(sizeof(Struct_14055f610_threadBlock) == 0x6A8, "Struct_14055f610_threadBlock layout");
+}
+extern "C" unsigned int DAT_14369a278;
+extern "C" Struct_14055d960* sub_14055f610() {
+    char* threadEnv = (char*)__readgsqword(0x58);  // src: GUESS (medium) TEB pointer from gs:[0x58]
+    Struct_14055f610_threadBlock* threadBlock = (Struct_14055f610_threadBlock*)((char**)threadEnv)[(unsigned __int64)g_tls_index];  // src: GUESS (low) per-thread slot indexed by DAT_14369a278
+    Struct_14055f610_manager* manager = (Struct_14055f610_manager*)threadBlock->unk6A0;  // src: GUESS (low) object held at +0x6a0 of thread block
+    __m128i pair = _mm_loadu_si128((const __m128i*)&manager->unk128);  // src: GUESS (low) 16-byte value at +0x128
+    s64* ptr = (s64*)_mm_cvtsi128_si64(pair);  // src: GUESS (low) low qword of pair
+    if (ptr)
+        return (Struct_14055d960*)(*ptr + (__int64)((Struct_14055f610_pair*)(&pair))->unk08);
+    return nullptr;
+}

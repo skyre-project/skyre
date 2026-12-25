@@ -1,0 +1,104 @@
+// name: BSTriShape::CreateFromVertexData  // src: GUESS (confidence: medium) (allocates a 0x180-byte geometry object, builds a vertex descriptor, packs vertex/index buffers into )
+// sub_141017ee0: constructs a 0x180-byte geometry/vertex data object using a scrap heap buffer
+#include "types/BSDynamicTriShape.h"
+#include "types/MemoryManager.h"
+#include "types/ScrapHeap.h"
+#include <stdint.h>
+#include <stddef.h>
+#include <new>
+#include "global_names.h"  // global names
+struct MemoryManager;
+struct NiPoint3;
+
+// Opaque_14100c2f0_srcData: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_14100c2f0_srcData;
+
+typedef unsigned long long u64;
+
+extern "C" MemoryManager DAT_14369a810;
+extern "C" volatile int DAT_14369ac98;
+extern "C" char DAT_143331f40[];
+
+extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
+extern "C" char* BSDynamicTriShape_ctor_fd540(void* self, unsigned long long a2, unsigned int a3, int a4, unsigned int a5);  // 140efd540
+extern "C" unsigned long long BSDynamicTriShape_LockDynamicDataForRead(void* p1);  // 140efd6b0
+extern "C" unsigned int BSDynamicTriShape_Unlock(void* self);  // 140efd710
+extern "C" void NiBound_ComputeFromData(void* out, int n, void* p);  // 140efe640
+extern "C" unsigned long long* BSGraphics_Renderer_DrawInstancedTriShape(void* a1, void* a2, int a3, unsigned long long a4, int a5, const void* a6, unsigned int a7);  // 14100c2f0
+extern "C" unsigned long long BSGraphics_BuildVertexDescAndPackStreams(unsigned int a1, NiPoint3* a2, const char* a3, const char* a4, const void* a5, const void* a6, const void* a7, const void* a8, const void* a9, const void* a10, const void* a11, const void* a12, const void* a13, void* a14, void* a15, const void* a16, unsigned int a17, void* a18, unsigned int a19);  // 141015ca0
+
+namespace {
+struct Obj180 {
+    char pad[0x180];
+
+    static void* operator new(size_t sz) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
+        }
+        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+    }
+
+    static void operator delete(void*, size_t) noexcept {}
+
+    __forceinline Obj180(unsigned long long a2, unsigned int a3, int a4, unsigned int a5) {
+        BSDynamicTriShape_ctor_fd540(this, a2, a3, a4, a5);
+    }
+};
+}  // namespace
+
+extern "C" BSDynamicTriShape* sub_141017ee0(
+    unsigned int flags /* src: GUESS (low) */,
+    int triangleCount /* src: GUESS (low) */,
+    const Opaque_14100c2f0_srcData* indexData /* src: GUESS (low) */,
+    unsigned int vertexCount /* src: GUESS (medium) */,
+    float* vertexData /* src: GUESS (medium) */,
+    long long a6,
+    long long a7,
+    long long a8,
+    long long a9,
+    long long a10,
+    long long a11,
+    long long a12,
+    int* a13,
+    long long a14,
+    long long a15,
+    long long a16) {
+    if (MemoryManager_Instance_uiinitFence != 2) {
+        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
+    }
+    ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (medium)
+    unsigned int outSize = 0;  // src: GUESS (low)
+
+    float* pVerts = vertexData;  // src: GUESS (low)
+    unsigned long long descriptor = BSGraphics_BuildVertexDescAndPackStreams(
+        vertexCount, (NiPoint3*)pVerts, (const char*)a6, (const char*)a7, (const void*)a8, (const void*)a9, (const void*)a10, (const void*)a11, (const void*)a12, a13, (const void*)a14, (const void*)a15, (const void*)a16,
+        nullptr, &outSize, nullptr, flags, 0, 0);
+    *(unsigned long long*)&vertexData = descriptor;
+
+    // stride is derived from the descriptor bits and scales the per-vertex size
+    unsigned int stride = (unsigned int)(descriptor >> 2) & 0x3C;  // src: GUESS (medium)
+    u64* vertexBuffer = heap->Allocate(outSize, 8) /* src: GUESS (low) */;
+
+    BSDynamicTriShape* geometry = (BSDynamicTriShape*)new Obj180(descriptor, vertexCount, triangleCount, stride * vertexCount);  // src: GUESS (low)
+
+    unsigned long long extraBytes = BSDynamicTriShape_LockDynamicDataForRead(geometry) + 0xC;  // src: GUESS (low)
+    if ((flags & 1) == 0) {
+        extraBytes = 0;
+    }
+
+    BSGraphics_BuildVertexDescAndPackStreams(
+        vertexCount, (NiPoint3*)pVerts, (const char*)a6, (const char*)a7, (const void*)a8, (const void*)a9, (const void*)a10, (const void*)a11, (const void*)a12, a13, (const void*)a14, (const void*)a15, (const void*)a16,
+        vertexBuffer, &outSize, nullptr, flags, (void*)extraBytes, stride);
+
+    geometry->rendererData = BSGraphics_Renderer_DrawInstancedTriShape(  // src: GUESS (low)
+        BSGraphics_gRenderer, vertexBuffer, outSize, (unsigned long long)vertexData, vertexCount, indexData, triangleCount * 3);
+
+    if (pVerts) {
+        NiBound_ComputeFromData(&geometry->modelBound, vertexCount, pVerts);  // src: GUESS (low)
+    }
+
+    heap->Deallocate((u64)vertexBuffer);
+    BSDynamicTriShape_Unlock(geometry);  // src: GUESS (low)
+    return geometry;  // src: GUESS (low)
+}

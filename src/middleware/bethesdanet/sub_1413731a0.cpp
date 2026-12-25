@@ -1,0 +1,93 @@
+// name: bnet::Mods::PurchaseRequest::PurchaseRequest_1413731a0  // src: GUESS (confidence: medium) (constructor: sets up the base request, sets the vtable 141afa7b8 and stores the arguments; class from the error texts of its answer handler)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// Builds the /ugcmods/v2/purchase request object at a1 from a2 (shared ptr) and a5 (payload), then releases a2.
+#include "types/Struct_14134dc00.h"
+#include <windows.h>
+#include <intrin.h>
+#include <stdint.h>
+
+namespace {
+// Struct_1413731a0_c: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1413731a0_c {
+    unsigned char _pad_0[0x8];
+    int unk08;  // 08
+};
+static_assert(sizeof(Struct_1413731a0_c) == 0xC, "Struct_1413731a0_c layout");
+}
+
+struct SP {
+    void* p;
+    void* c;
+};
+
+extern "C" char DAT_141afa448[];
+extern "C" char DAT_141afa730[];
+extern "C" char DAT_141afa7b8[];
+extern "C" char DAT_141afa850[];
+extern "C" char DAT_141af2028[];
+extern "C" char DAT_141af2398[];
+extern "C" char DAT_141b0d650[];
+
+extern "C" void* bnet_Request_ctor_d39a0(void* self, int id, void* arg, int q, unsigned char a, unsigned char b);  // 1413d39a0
+extern "C" void JsonWriter_ctor_ffec0(void* self);  // 1412ffec0
+extern "C" void bnet_Request_AddAgentHeader_73540(void* self);  // 141373540
+extern "C" void bnet_Request_AddHeader_49740(char* self, void* /*unused*/, void** src);  // 141349740
+extern "C" void bnet_Request_AddStandardHeaders(void* req);  // 1413d4000
+extern "C" void bnet_Request_AddSessionToken(void* self, SP sp, bool flag);  // 1413d48b0
+extern "C" void bnet_Request_AddNumberHeader(void* self);  // 1413d3e90
+extern "C" void sub_1413d3e40(void* self);
+extern "C" void sub_1413d3f00(void* self, SP sp);
+extern "C" void bnet_Request_AddHeader_d4050(void* a, void* b);  // 1413d4050
+extern "C" void JsonWriter_BeginObject(char* self);  // 141301070
+extern "C" void JsonWriter_WritePriceId_738d0(void* self, void* a);  // 1413738d0
+extern "C" void JsonWriter_WriteTextMember(void* self, void* a, void* b);  // 14128ab20
+extern "C" void* bnet_GetLibrarySettings(void);  // 1412fc810
+extern "C" unsigned int sub_1412fe180(char* a);
+extern "C" void JsonWriter_EndObject(void* self);  // 1413010b0
+extern "C" void sub_1413d4070();
+
+extern "C" void* sub_1413731a0(Struct_14134dc00* self, void** a2, void* a3, void* a4, void* a5) {
+    bnet_Request_ctor_d39a0(self, 10, DAT_141afa448, 1, 0, 0);
+    self->unk00 = DAT_141afa730;
+    JsonWriter_ctor_ffec0(&self->unk21FB8);
+    void** src = (void**)a5;
+    self->unk23028 = src[0];
+    self->unk23030 = src[1];
+    src[0] = 0;
+    src[1] = 0;
+    self->unk23038 = 0;
+    bnet_Request_AddAgentHeader_73540(self);
+    a5 = DAT_141b0d650;
+    bnet_Request_AddHeader_49740((char*)self, DAT_141af2028, &a5);
+    self->unk00 = DAT_141afa7b8;
+    bnet_Request_AddStandardHeaders(self);
+    Struct_1413731a0_c* c = (Struct_1413731a0_c*)a2[1];
+    if (c)
+        _InterlockedIncrement((volatile long*)&c->unk08);
+    SP s48 = {a2[0], a2[1]};
+    bnet_Request_AddSessionToken(self, s48, false);
+    ((void (*)(void*))sub_1413d4070)(self);
+    bnet_Request_AddNumberHeader(self);
+    sub_1413d3e40(self);
+    c = (Struct_1413731a0_c*)a2[1];
+    if (c)
+        _InterlockedIncrement((volatile long*)&c->unk08);
+    SP s38 = {a2[0], a2[1]};
+    sub_1413d3f00(self, s38);
+    bnet_Request_AddHeader_d4050(self, DAT_141af2398);
+    JsonWriter_BeginObject((char*)&self->unk21FB8);
+    JsonWriter_WritePriceId_738d0(&self->unk21FB8, a3);
+    JsonWriter_WriteTextMember(&self->unk21FB8, DAT_141afa850, a4);
+    void* librarySettings = bnet_GetLibrarySettings();
+    sub_1412fe180((char*)librarySettings);
+    JsonWriter_EndObject(&self->unk21FB8);
+    volatile long* rdi = (volatile long*)a2[1];
+    if (rdi) {
+        if (_InterlockedExchangeAdd(rdi + 2, -1) == 1) {
+            (**(void (***)(volatile long*))rdi)(rdi);
+            if (_InterlockedExchangeAdd(rdi + 3, -1) == 1)
+                (*(void (**)(volatile long*))(*(char**)rdi + 8))(rdi);
+        }
+    }
+    return self;
+}

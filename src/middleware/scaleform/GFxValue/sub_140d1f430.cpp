@@ -1,0 +1,18 @@
+// name: GASActionBuffer::Execute  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.950; declared void GASActionBuffer::Execute(GASEnvironment *))
+#include "types/GASEnvironment.h"
+#include "types/GASActionBuffer.h"
+
+namespace {
+// Struct_140d1f430_unk10: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140d1f430_unk10 {
+    unsigned char _pad_0[0x18];
+    int unk18;  // 18
+};
+static_assert(sizeof(Struct_140d1f430_unk10) == 0x1C, "Struct_140d1f430_unk10 layout");
+}
+extern "C" long long GASActionBuffer_Execute_1f460(void* a, char* b, int c, int d, void* e, void* f, int g);  // 140d1f460
+
+// fwdwidth fix: retail forwards rdx untouched (no 32-bit op) into sub_140d1f460 (mov r12,rdx; mov rax,[rdx+0xe8]), which uses it as a 64-bit pointer -- widened from int.
+extern "C" long long sub_140d1f430(GASActionBuffer* a1, GASEnvironment* a2) {
+    return GASActionBuffer_Execute_1f460(a1, (char*)a2, 0, ((Struct_140d1f430_unk10*)(*(void**)&a1->pBufferData))->unk18, nullptr, nullptr, 0);
+}

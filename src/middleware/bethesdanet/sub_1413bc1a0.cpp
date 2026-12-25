@@ -1,0 +1,61 @@
+// name: bnet::Account::SessionValidateRequest::SessionValidateRequest  // src: GUESS (confidence: medium) (constructor: sets up the base request, sets the vtable 141b06f28 and stores the arguments; class from the error texts of its answer handler)
+// sub_1413bc1a0: constructs request object (vtables, header/field setup, moves a3 pair into self+0x23028)
+#include "types/Struct_14134dc00.h"
+struct Q;
+extern "C" char DAT_1420d6100[];
+extern "C" char DAT_141b06ea0[];
+extern "C" char DAT_141b06f28[];
+extern "C" char DAT_141b06fb0[];
+extern "C" char DAT_141b06fc0[];
+extern "C" char DAT_141b06fd8[];
+extern "C" char DAT_141b0d650[];
+extern "C" char DAT_141b03828[];
+extern "C" char DAT_141b04038[];
+extern "C" char DAT_141b04068[];
+extern "C" char DAT_141b04080[];
+extern "C" char DAT_1418eece4[];
+extern "C" char DAT_141af2028[];
+extern "C" char DAT_141af2398[];
+
+extern "C" void JsonWriter_WriteTextMember(void* self, void* a, void* b);  // 14128ab20
+extern "C" void JsonWriter_BeginObject(char* self);  // 141301070
+extern "C" void JsonWriter_EndObject(Q* self);  // 1413010b0
+extern "C" void bnet_Request_AddHeader_49740(char* self, void* /*unused*/, void** src);  // 141349740
+extern "C" void* bnet_Request_ctor_d39a0(void* self, int id, void* arg, int q, unsigned char a, unsigned char b);  // 1413d39a0
+extern "C" void bnet_Request_AddStandardHeaders(void* req);  // 1413d4000
+extern "C" void bnet_Request_AddHeader_d4050(void* a, void* b);  // 1413d4050
+extern "C" void sub_1413d4070();
+extern "C" void sub_1413d4330(long long param_1, void* param_2);
+extern "C" void JsonWriter_ctor_ffec0(void* self);  // 1412ffec0
+extern "C" void bnet_Request_AddAgentHeader_bc590(void* self);  // 1413bc590
+extern "C" void sub_1413d45f0(void* self, void* name);
+
+extern "C" char* sub_1413bc1a0(Struct_14134dc00* self, void* a2, void** a3) {
+    bnet_Request_ctor_d39a0(self, 0x10, (*(char**)DAT_1420d6100), 1, 0, 1);
+    self->unk00 = DAT_141b06ea0;
+    JsonWriter_ctor_ffec0(&self->unk21FB8);
+    self->unk23028 = *a3;
+    self->unk23030 = a3[1];
+    *a3 = 0;
+    a3[1] = 0;
+    self->unk23038 = 0;
+    bnet_Request_AddAgentHeader_bc590(self);
+    void* v8 = DAT_141b0d650;
+    bnet_Request_AddHeader_49740((char*)self, DAT_141af2028, &v8);
+    self->unk00 = DAT_141b06f28;
+    sub_1413d4330((long long)self, DAT_141b06fb0);
+    sub_1413d45f0(self, DAT_141b04038);
+    sub_1413d45f0(self, DAT_141b06fc0);
+    sub_1413d45f0(self, DAT_1418eece4);
+    sub_1413d45f0(self, DAT_141b06fd8);
+    sub_1413d45f0(self, DAT_141b03828);
+    sub_1413d45f0(self, DAT_141b04068);
+    sub_1413d45f0(self, DAT_141b04080);
+    bnet_Request_AddStandardHeaders(self);
+    ((void (*)(void*))sub_1413d4070)(self);
+    bnet_Request_AddHeader_d4050(self, DAT_141af2398);
+    JsonWriter_BeginObject((char*)&self->unk21FB8);
+    JsonWriter_WriteTextMember(&self->unk21FB8, DAT_141b06fb0, a2);
+    JsonWriter_EndObject((Q*)&self->unk21FB8);
+    return (char*)self;
+}

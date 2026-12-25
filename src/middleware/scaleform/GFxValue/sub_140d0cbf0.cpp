@@ -1,0 +1,32 @@
+// name: GASValue::ConvertToString  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.674, 1 matched callees agree; declared void GASValue::ConvertToString(GASEnvironment *))
+// sub_140d0cbf0: init a1 record from sub_140d0ead0 result; tail-release out if field+0x10 == 0
+#include "types/GASValue.h"
+#include "types/GASEnvironment.h"
+
+namespace {
+// Struct_140d0cbf0_o: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140d0cbf0_o {
+    unsigned char _pad_0[0x10];
+    unsigned int unk10;  // 10
+};
+static_assert(sizeof(Struct_140d0cbf0_o) == 0x14, "Struct_140d0cbf0_o layout");
+}
+struct Obj;
+extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
+extern "C" void GASValue_DropRefs(GASValue* self);
+extern "C" long long* GASValue_ToStringImpl(char* v, long long* out, long long ctx, int base, char noMeta);  // 140d0ead0
+
+extern "C" void sub_140d0cbf0(GASValue* a1, GASEnvironment* a2) {
+    long long slot;
+    GASValue_ToStringImpl((char*)a1, &slot, (long long)a2, -1, 0);
+    GASValue_DropRefs(a1);
+    Struct_140d0cbf0_o* o = (Struct_140d0cbf0_o*)slot;
+    a1->T = 5;
+    a1->unk08 = o;
+    unsigned int r = o->unk10;
+    o->unk10 = r;
+    if (r == 0) {
+        GASStringNode_ReleaseNode((Obj*)o);
+        return;
+    }
+}

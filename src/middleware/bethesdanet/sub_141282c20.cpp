@@ -1,0 +1,26 @@
+// name: bnet::Callback::`scalar deleting destructor'_141282c20  // src: EXE (RTTI: vtable slot 0 of bnet::Callback<bnet::UniquePtr<>,bnet::HttpResponseInfo>)
+// Clears two callback slots (+0x88/+0x80, +0x10/+0x8) and conditionally frees the 0x4d0-byte object.
+#include "types/Struct_1412817b0.h"
+extern "C" void operator_delete_sized();  // 1415a743c
+
+extern "C" void* sub_141282c20(void* a1, char a2) {
+    Struct_1412817b0* self = (Struct_1412817b0*)a1;
+    try {
+        typedef void (*Fn1)(void*);
+        Fn1 f1 = *(Fn1*)&self->unk88;
+        if (f1)
+            f1(self->unk80);
+        self->unk80 = 0;
+
+        Fn1 f2 = *(Fn1*)&self->unk10;
+        if (f2)
+            f2(self->unk08);
+        self->unk08 = 0;
+
+        if (a2 & 1)
+            ((void (*)(void*, unsigned int))operator_delete_sized)(a1, 0x4d0);
+    } catch (...) {
+        throw;
+    }
+    return a1;
+}

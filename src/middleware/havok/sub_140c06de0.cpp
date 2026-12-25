@@ -1,0 +1,101 @@
+// name: hkAgentNnMachine_InternalDeallocateEntry  // src: HAVOK_SDK (declared in hkpAgentNnMachine.h; moves the last entry into the hole, corrects its links and frees an empty sector)
+// Havok pool-block free: moves the last 0x50-byte-unit run over the freed entry a2 (patching back-references in
+// the two linked owners), shrinks the block's used count a1[0], returns a drained 0x3c0 block to the TLS allocator,
+// then shrinks the block-pointer array at a1+8 if it has spare capacity.
+#include "types/hkMemoryAllocator.h"
+#include "types/hkMemoryRouter.h"
+#include "types/hkpAgentNnEntry.h"
+#include <windows.h>
+#include "global_names.h"  // global names
+#include "types/hkpLinkedCollidable.h"
+
+namespace {
+// Struct_140c06de0_dst: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140c06de0_dst {
+    unsigned char _pad_0[0x4];
+    unsigned int unk04;  // 04
+};
+}
+
+namespace {
+// Struct_140c06de0_x70_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140c06de0_x70_el {
+    char* unk00;                        // 00
+    unsigned char _pad_8[0x8];          // 08
+};
+}
+
+namespace {
+// Struct_140c06de0_x70_el_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140c06de0_x70_el_b {
+    char* unk00;                        // 00
+    unsigned char _pad_8[0x8];          // 08
+};
+}
+
+namespace {
+// Struct_140c06de0_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140c06de0_a1 {
+    unsigned char _pad_0[0x2];
+    unsigned char unk02[0x12];          // 02  src: SHAPE (embedded object: address only)
+    int unk14;                          // 14
+    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140c06de0_a1) == 0x20, "Struct_140c06de0_a1 layout");
+}
+
+extern "C" unsigned long DAT_14325a844;
+extern "C" char DAT_1420bce08[];
+extern "C" void hkArrayUtil_reduce(void** al, long long* arr, int es, void* buf, unsigned cap);  // 140aa3820
+
+extern "C" void sub_140c06de0(Struct_140c06de0_a1* a1, hkpAgentNnEntry* a2) {
+    unsigned int unit = *((unsigned char*)a1->unk02);
+    long long* arr = (long long*)((unsigned short*)a1 + 4);
+    int* arrSize = (int*)((unsigned short*)a1 + 8);
+    unsigned int bytes = (unit * 5) << 4;
+    char* last = (char*)(*(long long*)(*arr + (long long)(*arrSize - 1) * 8) + (unsigned long long)(unsigned int)((unsigned int)*(unsigned short*)a1 - bytes));
+    if ((char*)a2 != last) {
+        int n = bytes >> 4;
+        unsigned int* dst = (unsigned int*)&a2->contactMgr;
+        long long diff = last - (char*)a2;
+        do {
+            unsigned int e = *(unsigned int*)((char*)dst + diff - 4);
+            --n;
+            unsigned int f = *(unsigned int*)((char*)dst + diff);
+            unsigned int g = ((Struct_140c06de0_dst*)((char*)dst + diff))->unk04;
+            dst[-2] = *(unsigned int*)((char*)dst + diff - 8);
+            dst[-1] = e;
+            dst[0] = f;
+            dst[1] = g;
+            dst += 4;
+        } while (n > 0);
+        unsigned int idx2 = a2->agentIndexOnCollidable[1];
+        ((Struct_140c06de0_x70_el*)(*(long long*)&((hkpLinkedCollidable*)a2->collidable[0])->collisionEntries.data))[(unsigned long long)a2->agentIndexOnCollidable[0]].unk00 = (char*)a2;
+        ((Struct_140c06de0_x70_el_b*)(*(long long*)&((hkpLinkedCollidable*)a2->collidable[1])->collisionEntries.data))[(unsigned long long)idx2].unk00 = (char*)a2;
+    }
+    unsigned short nv = *(unsigned short*)a1 + (unsigned short)(unit * 0xFFB0u);
+    *(unsigned short*)a1 = nv;
+    if (nv == 0) {
+        long long blk = *(long long*)(*arr + (long long)(*arrSize - 1) * 8);
+        --*arrSize;
+        hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        void** alloc = (void**)tls->heap;
+        ((hkMemoryAllocator*)alloc)->blockFree((void*)blk, 0x3c0);
+        *(unsigned short*)a1 = 0x3c0;
+    }
+    int capFlags = a1->unk14;
+    if (capFlags >= 0) {
+        unsigned int x = *arrSize + 3;
+        x |= x >> 16;
+        x |= x >> 8;
+        x |= x >> 4;
+        x |= x >> 2;
+        x |= x >> 1;
+        int want = (int)x + 1;
+        if (want < 1) {
+            hkArrayUtil_reduce((void**)hkContainerHeapAllocator_s_alloc, arr, 8, a1->unk18, 1);
+        } else if (want < (capFlags & 0x3fffffff)) {
+            hkArrayUtil_reduce((void**)hkContainerHeapAllocator_s_alloc, arr, 8, 0, want);
+        }
+    }
+}

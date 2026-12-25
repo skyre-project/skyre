@@ -1,0 +1,146 @@
+// name: NavMesh_VisitAdjacentFacesRecursive  // src: GUESS (confidence: low) (recursive walk over 3 face edges, plane dot products, per-face state flags, 100-entry visited list)
+// sub_140cc8be0: recursive 3-edge face plane clipping and traversal
+#include <stddef.h>
+#include <stdint.h>
+#include <intrin.h>
+#include "skd_ints.h"
+
+namespace {
+// Struct_140cc8be0_a1_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140cc8be0_a1_h {
+    unsigned char _pad_0[0xDE0];
+    unsigned char unkDE0[0x8];  // DE0
+};
+}
+
+namespace {
+// Struct_140cc8be0_edge_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140cc8be0_edge_b {
+    unsigned char _pad_0[0x30];
+    unsigned long long unk30;  // 30
+};
+}
+
+namespace {
+// Struct_140cc8be0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140cc8be0_a2 {
+    unsigned char _pad_0[0x20];
+    unsigned char unk20[0x50];  // +20
+    unsigned int unk70;  // 70
+};
+static_assert(sizeof(Struct_140cc8be0_a2) == 0x74, "Struct_140cc8be0_a2 layout");
+}
+
+namespace {
+// Struct_140cc8be0_edge: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140cc8be0_edge {
+    unsigned char _pad_0[0x18];
+    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140cc8be0_edge) == 0x20, "Struct_140cc8be0_edge layout");
+}
+
+namespace {
+// Struct_140cc8be0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140cc8be0_a1 {
+    float unk00;                        // 00
+    float unk04;                        // 04
+    unsigned char _pad_8[0x4];
+    int unk0C;  // 0C
+};
+static_assert(sizeof(Struct_140cc8be0_a1) == 0x10, "Struct_140cc8be0_a1 layout");
+}
+
+namespace {
+// Struct_140cc8be0_adj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140cc8be0_adj {
+    unsigned char _pad_0[0x10];
+    void* unk10;  // 10
+    unsigned char _pad_18[0x5C];
+    unsigned int unk74;  // 74
+};
+static_assert(sizeof(Struct_140cc8be0_adj) == 0x78, "Struct_140cc8be0_adj layout");
+}
+
+extern "C" unsigned int sub_140cc8be0(
+    Struct_140cc8be0_a1* a1,
+    Struct_140cc8be0_a2* a2,
+    const __m128* a3,
+    uint32_t* a4,
+    u64* a5) {
+    uintptr_t* edge_ptr = (uintptr_t*)&a2->unk20[0];
+    unsigned int result = 0;
+    ptrdiff_t i = 0;
+
+    while (1) {
+        Struct_140cc8be0_edge* edge = (Struct_140cc8be0_edge*)*edge_ptr;
+        Struct_140cc8be0_adj* adj = (Struct_140cc8be0_adj*)*(uintptr_t*)&edge->unk18;
+        uint32_t state = adj->unk74;
+
+        if (!state) {
+            const __m128* pt = (const __m128*)adj->unk10;
+            __m128 diff = _mm_sub_ps(*a3, *pt);
+            state = 1;
+            __m128 prod = _mm_mul_ps(diff, *(const __m128*)adj);
+
+            __m128 y = _mm_shuffle_ps(prod, prod, 0x55);
+            __m128 xy = _mm_add_ss(y, prod);
+            __m128 z = _mm_shuffle_ps(prod, prod, 0xAA);
+            __m128 xyz = _mm_add_ss(z, xy);
+
+            volatile float dot_spill;
+            _mm_store_ss((float*)&dot_spill, xyz);
+            float dot = dot_spill;
+
+            float min_val = a1->unk00;
+            if (dot > min_val) {
+                if (dot < a1->unk04)
+                    a1->unk04 = dot;
+            } else {
+                float eps_dot = dot + 1.0e-7f;
+                if (eps_dot > min_val)
+                    a1->unk00 = eps_dot;
+                state = 2;
+            }
+
+            if (!(a1->unk04 > a1->unk00))
+                state = 4;
+
+            adj->unk74 = state;
+
+            if (state == 1) {
+                result = sub_140cc8be0(a1, (Struct_140cc8be0_a2*)adj, a3, a4, a5);
+                if (result == 2)
+                    goto finish;
+                goto next_iter;
+            }
+            // only what this call finds out ends the search, not a state from before
+            if (state == 4) {
+                result = 2;
+                goto finish;
+            }
+        }
+
+        if (state == 2) {
+            ((Struct_140cc8be0_edge_b*)(*(uintptr_t*)edge))->unk30 = (uintptr_t)edge;
+            ++(*a4);
+            *a5 = (uintptr_t)edge;
+        }
+
+    next_iter:
+        ++i;
+        edge_ptr += 4;
+        if (i >= 3)
+            goto finish;
+    }
+
+finish:
+    a2->unk70 = 0x7F7FFFEE;
+    int64_t count = a1->unk0C;
+    if ((int32_t)count >= 100)
+        return 2;
+
+    ((uintptr_t*)((Struct_140cc8be0_a1_h*)a1)->unkDE0)[count] = (uintptr_t)a2;
+    ++(*(uint32_t*)&a1->unk0C);
+    return result;
+}

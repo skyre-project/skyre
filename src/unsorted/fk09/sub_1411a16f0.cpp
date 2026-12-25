@@ -1,0 +1,24 @@
+// name: png_warning  // src: LE_MAP (_png_warning, Diaphora SE-LE pick (sharded run), its LE name = the FO4 name (exact key); FO4 side agrees: Diaphora SE-FO4 run 2, Diaphora SE-FO4 run 1)
+// sub_1411a16f0: strips optional '#... ' prefix when flags at +0x150 match and dispatches via callback at +0x108 (or sub_1411a1320 if null self)
+#include "types/PngReadContext.h"
+#include "skd_ints.h"
+extern "C" int png_default_warning(PngReadContext* a1, const char* a2);  // 1411a1320
+
+extern "C" int sub_1411a16f0(PngReadContext* a1, const char* a2) {
+    int offset = 0;
+    if (a1) {
+        if (((const unsigned int)a1->unk150 & 0xC0000) != 0 && *a2 == '#') {
+            offset = 1;
+            for (s64 i = 1; i < 15; ++i) {
+                if (a2[i] == ' ')
+                    break;
+                ++offset;
+            }
+        }
+        int (*fn)(__int64, const char*) = (int (*)(long long, const char*))a1->unk108;
+        if (fn)
+            return fn((__int64)a1, a2 + offset);
+        return 0;
+    }
+    return png_default_warning(0, a2);
+}

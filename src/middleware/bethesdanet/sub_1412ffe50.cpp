@@ -1,0 +1,40 @@
+// name: JsonWriter::JsonWriter_Clear  // src: GUESS (confidence: medium) (Zero-initialises a large object (header fields, sub-init call, tail qword block) and returns it)
+// Zero-initialises a large object (header fields, sub-init call, tail qword block) and returns it.
+
+namespace {
+// Struct_1412ffe50_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1412ffe50_p {
+    void* unk00;                        // 00
+    void* unk08;                        // 08
+    void* unk10;                        // 10
+    void* unk18;                        // 18
+    char unk20;                         // 20
+    unsigned char _pad_21[0xFFF];
+    void* unk1020;                      // 1020
+    void* unk1028;                      // 1028
+    void* unk1030;                      // 1030
+    void* unk1038;                      // 1038
+};
+static_assert(sizeof(Struct_1412ffe50_p) == 0x1040, "Struct_1412ffe50_p layout");
+}
+extern "C" void bnet_FixedString_Append_00740(void* self, void*);  // 141300740
+
+extern "C" void* sub_1412ffe50(void* self, void* a2) {
+    try {
+        Struct_1412ffe50_p* p = (Struct_1412ffe50_p*)self;
+        p->unk00 = 0;
+        p->unk08 = 0;
+        p->unk10 = 0;
+        p->unk18 = 0;
+        p->unk20 = 0;
+        *(void* volatile*)&p->unk08 = *(void* volatile*)&p->unk00;
+        bnet_FixedString_Append_00740(self, a2);
+        p->unk1020 = 0;
+        p->unk1028 = 0;
+        p->unk1030 = 0;
+        p->unk1038 = 0;
+        return self;
+    } catch (...) {
+        throw;
+    }
+}

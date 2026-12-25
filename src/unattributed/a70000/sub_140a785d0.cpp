@@ -1,0 +1,60 @@
+// name: ComparisonRecord::IsEqual  // src: GUESS (confidence: low) (compares count at +0x28, element arrays pairwise, then two trailing fields via helper equality calls)
+// sub_140a785d0: compare two records (count at +0x28, element arrays at +0x18, trailing pair checks).
+
+namespace {
+// Struct_140a785d0_otherRec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140a785d0_otherRec {
+    void* unk00;                        // 00
+    void* unk08;                        // 08
+};
+static_assert(sizeof(Struct_140a785d0_otherRec) == 0x10, "Struct_140a785d0_otherRec layout");
+}
+
+namespace {
+// Struct_140a785d0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140a785d0_self {
+    unsigned char _pad_0[0x8];
+    unsigned char unk08[0x10];          // 08
+    void* unk18;                        // 18
+    unsigned char _pad_20[0x8];
+    int unk28;  // 28
+    unsigned char _pad_2C[0x4];
+};
+static_assert(sizeof(Struct_140a785d0_self) == 0x30, "Struct_140a785d0_self layout");
+}
+
+namespace {
+// Struct_140a785d0_other: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140a785d0_other {
+    void* unk00;                        // 00
+    void* unk08;                        // 08
+    unsigned char _pad_10[0x8];
+    void* unk18;  // 18
+    unsigned char _pad_20[0x8];
+    int unk28;  // 28
+    unsigned char _pad_2C[0x4];
+};
+static_assert(sizeof(Struct_140a785d0_other) == 0x30, "Struct_140a785d0_other layout");
+}
+extern "C" bool BSFixedString_EqualsNoCase(const void* a, const char* b);  // 140eb1280
+extern "C" bool sub_140a78920(void* a, void* b);
+
+extern "C" bool sub_140a785d0(Struct_140a785d0_self* self /* src: GUESS (medium) */, Struct_140a785d0_other* other /* src: GUESS (medium) */) {
+    int count = self->unk28;  // src: GUESS (medium) element count
+    if (count != other->unk28)
+        return false;
+    unsigned i = 0;  // src: GUESS (high) loop index
+    if (count) {
+        do {
+            void** otherElems = (void**)other->unk18;  // src: GUESS (medium) element array
+            Struct_140a785d0_otherRec* otherRec = (Struct_140a785d0_otherRec*)otherElems[i];  // src: GUESS (medium) element record
+            void** selfElems = (void**)self->unk18;  // src: GUESS (medium) element array
+            Struct_140a785d0_otherRec* selfRec = (Struct_140a785d0_otherRec*)selfElems[i];  // src: GUESS (medium) element record
+            if (selfRec->unk00 != otherRec->unk00 || selfRec->unk08 != otherRec->unk08 || !sub_140a78920((void**)selfRec + 2, (void**)otherRec + 2))
+                return false;
+            i = i + 1;
+        } while (i < (unsigned int)self->unk28);
+    }
+    return BSFixedString_EqualsNoCase(self, (const char*)other->unk00) &&
+           BSFixedString_EqualsNoCase(&self->unk08, (const char*)other->unk08);
+}

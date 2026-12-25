@@ -1,0 +1,62 @@
+// name: FKSolver::Init  // src: GUESS (confidence: low) (sets default 1.0 scale, copies a2 fields, conditionally links a3+0x20 into a1+0x78)
+// sub_14115cbb0: initializes member pointers/fields from a2 and conditionally links a3+0x20 into a1+0x78
+#include <stdint.h>
+#include <intrin.h>
+
+namespace {
+// Struct_14115cbb0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14115cbb0_p {
+    unsigned char _pad_0[0x20];
+    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_14115cbb0_p) == 0x28, "Struct_14115cbb0_p layout");
+}
+
+namespace {
+// Struct_14115cbb0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_14115cbb0_a1 {
+    unsigned char _pad_0[0x28];
+    float unk28;                        // 28
+    unsigned char unk2C;                // 2C
+    unsigned char _pad_2D[0x3];
+    void* unk30;                        // 30
+    void* unk38;                        // 38
+    void* unk40;                        // 40
+    void* unk48;                        // 48
+    unsigned char _pad_50[0x20];
+    unsigned int unk70;  // 70
+    unsigned char _pad_74[0x4];
+    void* unk78;  // 78
+};
+static_assert(sizeof(Struct_14115cbb0_a1) == 0x80, "Struct_14115cbb0_a1 layout");
+}
+
+namespace {
+// Struct_14115cbb0_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_14115cbb0_a2 {
+    unsigned char _pad_0[0x20];
+    unsigned char unk20;  // 20
+    unsigned char _pad_21[0x3];
+    unsigned int unk24;  // 24
+    unsigned char _pad_28[0x8];
+    void* unk30;  // 30
+};
+static_assert(sizeof(Struct_14115cbb0_a2) == 0x38, "Struct_14115cbb0_a2 layout");
+}
+
+extern "C" void sub_14115cbb0(Struct_14115cbb0_a1* object /* src: GUESS (low) */, Struct_14115cbb0_a2* a2, char* a3) {
+    object->unk28 = 1.0f;
+    object->unk2C = 0;
+    object->unk40 = a2->unk30;
+    _ReadWriteBarrier();
+    object->unk48 = a2->unk30;
+    object->unk38 = a2;
+    object->unk70 = a2->unk24;
+    object->unk30 = a2;
+
+    Struct_14115cbb0_p* p = (Struct_14115cbb0_p*)(a2->unk20 ? a3 : nullptr);
+    if (p)
+        object->unk78 = &p->unk20;
+    else
+        object->unk78 = nullptr;
+}

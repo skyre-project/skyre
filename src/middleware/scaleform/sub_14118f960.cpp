@@ -1,0 +1,30 @@
+// name: GArrayDataBase<GRenderer::BlendType>::Resize  // src: GUESS (confidence: medium) (sets the size and makes the block larger or smaller)
+// sub_14118f960: set vector-like size (+0x8) to rdx, reserving via sub_14118f880 when growing past cap or shrinking below cap/2.
+
+namespace {
+// Struct_14118f960_a: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_14118f960_a {
+    unsigned char _pad_0[0x8];
+    unsigned long long unk08;           // 08
+    unsigned long long unk10;           // 10
+};
+static_assert(sizeof(Struct_14118f960_a) == 0x18, "Struct_14118f960_a layout");
+}
+extern "C" void GArrayDataBase_GRenderer_BlendType_Reserve(void*, void*, unsigned long long);  // 14118f880
+
+extern "C" void sub_14118f960(Struct_14118f960_a* rcx, unsigned long long rdx) {
+    Struct_14118f960_a* a = rcx;
+    unsigned long long cap = a->unk10;
+    if (rdx >= a->unk08) {
+        if (rdx >= cap) {
+            GArrayDataBase_GRenderer_BlendType_Reserve(rcx, rcx, rdx + (rdx >> 2));
+            a->unk08 = rdx;
+            return;
+        }
+    } else if (rdx < (cap >> 1)) {
+        GArrayDataBase_GRenderer_BlendType_Reserve(rcx, rcx, rdx);
+        a->unk08 = rdx;
+        return;
+    }
+    a->unk08 = rdx;
+}

@@ -1,0 +1,158 @@
+// name: hkpTransformAgent::createTransformBAgent  // src: LE_MAP (?createTransformBAgent@hkpTransformAgent@@KAPAVhkpCollisionAgent@@ABVhkpCdBody@@0ABUhkpCollisionInput@@PAVhkpContactMgr@@@Z, matched by the vtables it references: ?$hkpSymmetricAgent@VhkpTransformAgent@@,hkpTransformAgent)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_140c8a820: allocate TLS-pooled hkpTransformAgent wrapper, snapshot transform, dispatch via agent table
+#include "types/hkMemoryAllocator.h"
+#include <intrin.h>
+#include "types/hkMemoryRouter.h"
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140c8a820_v17: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140c8a820_v17 {
+    unsigned char _pad_0[0x2B0];
+    unsigned char unk2B0[0x400];        // 2B0  src: SHAPE (embedded object: address only)
+    unsigned char unk6B0[0x8];          // 6B0  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140c8a820_v17) == 0x6B8, "Struct_140c8a820_v17 layout");
+}
+
+namespace {
+// Struct_140c8a820_h: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140c8a820_h {
+    unsigned char _pad_0[0x28];
+    char* unk28;  // 28
+};
+static_assert(sizeof(Struct_140c8a820_h) == 0x30, "Struct_140c8a820_h layout");
+}
+
+namespace {
+// Struct_140c8a820_p10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140c8a820_p10 {
+    unsigned char _pad_0[0xA0];
+    float unkA0;                        // A0
+    short unkA4;                        // A4
+    short unkA6;                        // A6
+    short unkA8;                        // A8
+    char unkAA;                         // AA
+    char unkAB;                         // AB
+    char unkAC;                         // AC
+    unsigned char _pad_AD[0x3];
+};
+static_assert(sizeof(Struct_140c8a820_p10) == 0xB0, "Struct_140c8a820_p10 layout");
+}
+
+namespace {
+// Struct_140c8a820_v13: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140c8a820_v13 {
+    unsigned char _pad_0[0x18];
+    int unk18;  // 18
+};
+static_assert(sizeof(Struct_140c8a820_v13) == 0x1C, "Struct_140c8a820_v13 layout");
+}
+
+namespace {
+// Struct_140c8a820_v18: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140c8a820_v18 {
+    unsigned char _pad_0[0x18];
+    int unk18;  // 18
+};
+static_assert(sizeof(Struct_140c8a820_v18) == 0x1C, "Struct_140c8a820_v18 layout");
+}
+
+namespace {
+// Struct_140c8a820_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140c8a820_a3 {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x20];
+    int unk28;  // 28
+    unsigned char _pad_2C[0x4];
+};
+static_assert(sizeof(Struct_140c8a820_a3) == 0x30, "Struct_140c8a820_a3 layout");
+}
+
+namespace {
+// Struct_140c8a820_v9: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140c8a820_v9 {
+    void* unk00;                        // 00
+    int unk08;                          // 08
+    unsigned char _pad_C[0x4];
+    void* unk10;                        // 10
+    void* unk18;                        // 18
+};
+static_assert(sizeof(Struct_140c8a820_v9) == 0x20, "Struct_140c8a820_v9 layout");
+}
+
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
+extern "C" unsigned long DAT_14325a844;
+extern "C" char DAT_141a1aa40[];
+extern "C" char DAT_141a1ab30[];
+extern "C" void hkTransform_setMul(void* a, void* b, void* c);  // 140aa43a0
+
+namespace {
+struct V25 {
+    __m128 m[10];
+    float f;
+    short s1, s2, s3;
+    char c1, c2, c3;
+};
+struct Ctx {
+    unsigned long long v21;
+    int v22;
+    void* v23;
+    void* v24;
+};
+}
+
+extern "C" void* sub_140c8a820(void** bodyA, __m128** bodyB, Struct_140c8a820_a3* input, void* mgr) {
+    hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    hkMemoryAllocator* mm = tls->heap;
+    Struct_140c8a820_v9* memory = (Struct_140c8a820_v9*)mm->blockAlloc(0x20);
+    memory->unk08 = 0x1FFFF;
+    memory->unk10 = mgr;
+    memory->unk00 = DAT_141a1aa40;
+
+    __m128* transform = bodyB[2];
+    Struct_140c8a820_p10* p10 = (Struct_140c8a820_p10*)transform;
+    Struct_140c8a820_h* h = (Struct_140c8a820_h*)*bodyB;
+    Struct_140c8a820_v13* unk28 = (Struct_140c8a820_v13*)h->unk28;
+    __m128* childTransform = *bodyB + 5;
+
+    V25 v25;
+    v25.m[0] = transform[0];
+    v25.m[1] = transform[1];
+    v25.m[2] = transform[2];
+    v25.m[3] = transform[3];
+    v25.m[4] = transform[4];
+    v25.m[5] = transform[5];
+    v25.m[6] = transform[6];
+    v25.m[7] = transform[7];
+    v25.m[8] = transform[8];
+    v25.m[9] = transform[9];
+    v25.f = p10->unkA0;
+    v25.s1 = p10->unkA4;
+    v25.s2 = p10->unkA6;
+    v25.s3 = p10->unkA8;
+    v25.c1 = p10->unkAA;
+    v25.c2 = p10->unkAB;
+    v25.c3 = p10->unkAC;
+
+    hkTransform_setMul(&v25, transform, childTransform);
+
+    Struct_140c8a820_v17* unk00 = (Struct_140c8a820_v17*)input->unk00;
+    Struct_140c8a820_v18* shapeA = (Struct_140c8a820_v18*)bodyA[0];
+    Ctx ctx;
+    ctx.v21 = (unsigned long long)unk28;
+    ctx.v22 = 0;
+    ctx.v23 = &v25;
+    ctx.v24 = bodyB;
+
+    char* unk6B0 = (char*)&unk00->unk6B0;
+    if (input->unk28 == 0)
+        unk6B0 = (char*)&unk00->unk2B0;
+
+    unsigned char idx = *(unsigned char*)(unk6B0 + shapeA->unk18 + 0x20LL * unk28->unk18);
+    void* result = (*(void* (**)(void*, void*, void*, void*))((char*)unk00 + 0x28 * idx + 0xAB0))(&ctx, bodyA, input, mgr);
+    memory->unk18 = result;
+    memory->unk00 = DAT_141a1ab30;
+    return memory;
+}

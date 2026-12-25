@@ -1,0 +1,36 @@
+// name: ScriptCompiler_GetModifierFlag  // src: GUESS (confidence: medium) (compares an interned string pointer against five globals, returns distinct bit flags, else 0; sole c)
+// sub_140ff0db0: maps a string pointer to its corresponding bit flag
+#include <stdint.h>
+#include "global_names.h"  // global names
+
+// Opaque_140ff0db0_v1: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_140ff0db0_v1;
+
+namespace {
+// Struct_140ff0db0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140ff0db0_a1 {
+    void* unk00;  // 00
+};
+static_assert(sizeof(Struct_140ff0db0_a1) == 0x8, "Struct_140ff0db0_a1 layout");
+}
+
+extern "C" void* DAT_14332e370;
+extern "C" void* DAT_14332e378;
+extern "C" void* DAT_14332e380;
+extern "C" void* DAT_14332e388;
+extern "C" void* DAT_14332e390;
+
+extern "C" unsigned int sub_140ff0db0(Struct_140ff0db0_a1* a1) {
+    Opaque_140ff0db0_v1* v1 = (Opaque_140ff0db0_v1*)a1->unk00;
+    if (v1 == g_strFront)
+        return 0x10000;
+    if (v1 == BSFurnitureMarker_EntryBehindFS)
+        return 0x20000;
+    if (v1 == g_strLeft)
+        return 0x80000;
+    if (v1 == g_strRight)
+        return 0x40000;
+    if (v1 == g_strUp)
+        return 0x100000;
+    return 0;
+}

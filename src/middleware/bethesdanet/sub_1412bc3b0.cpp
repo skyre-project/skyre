@@ -1,0 +1,28 @@
+// name: bnet::CallbackImpl::`scalar deleting destructor'_1412bc3b0  // src: EXE (RTTI: vtable slot 0 of bnet::detail::CallbackImpl<>)
+// sub_1412bc3b0: invoke optional cleanup callback at +0x10 on +0x8, zero +0x8, conditionally sized-delete this (size 0x4c8) when a2&1.
+
+namespace {
+// Struct_1412bc3b0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1412bc3b0_p {
+    unsigned char _pad_0[0x8];
+    void* unk08;                        // 08
+    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1412bc3b0_p) == 0x18, "Struct_1412bc3b0_p layout");
+}
+extern "C" void operator_delete_sized();  // 1415a743c
+
+extern "C" long long sub_1412bc3b0(long long a1, char flags) {
+    Struct_1412bc3b0_p* p = (Struct_1412bc3b0_p*)a1;
+    try {
+        void (*fn)(void*) = *(void (**)(void*))(&p->unk10);
+        if (fn)
+            fn(p->unk08);
+        p->unk08 = nullptr;
+        if ((flags & 1) != 0)
+            ((void (*)(void*, unsigned int))operator_delete_sized)((void*)a1, 0x4c8u);
+    } catch (...) {
+        throw;
+    }
+    return a1;
+}

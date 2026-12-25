@@ -1,0 +1,28 @@
+// name: BSResourceCacheEntry  // src: GUESS (confidence: medium) (Haiku naming from its users' functions and variables); placeholder was Struct_1405471e0
+// BSResourceCacheEntry -- a plain struct, found by its use: the same objects reach
+// variables of 8 functions; fields as the code accesses
+// them (unk<offset>); sizeof = the block retail allocates them with (allocation site 0x140bc71c5, 0x30 bytes, seen at run time by a skycase class_alloc capture).
+// src: SHAPE (access shapes of 8 functions, 12 unified variables; no class identity)
+// First generated from CommonLib-based layout data; hand-maintained since
+#pragma once
+#include <stddef.h>
+#include <stdint.h>
+#include "types/_nested.h"
+
+
+struct BSResourceCacheEntry {
+    uint32_t unk00;                           // 00  std::uint32_t
+    unsigned char _pad_4[0x8];
+    int32_t refCount;                         // 0C  std::int32_t  // src: GUESS (confidence: medium) +0xC (old: unk0C)
+    void* unk10;                              // 10
+    unsigned char _pad_18[0x8];
+    void* unk20;                              // 20
+    void* unk28;                              // 28
+};
+
+static_assert(sizeof(BSResourceCacheEntry) == 0x30, "BSResourceCacheEntry layout");
+static_assert(offsetof(BSResourceCacheEntry, unk00) == 0x00, "BSResourceCacheEntry layout");
+static_assert(offsetof(BSResourceCacheEntry, refCount) == 0x0C, "BSResourceCacheEntry layout");
+static_assert(offsetof(BSResourceCacheEntry, unk10) == 0x10, "BSResourceCacheEntry layout");
+static_assert(offsetof(BSResourceCacheEntry, unk20) == 0x20, "BSResourceCacheEntry layout");
+static_assert(offsetof(BSResourceCacheEntry, unk28) == 0x28, "BSResourceCacheEntry layout");

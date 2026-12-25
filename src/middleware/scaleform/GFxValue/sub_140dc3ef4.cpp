@@ -1,0 +1,12 @@
+// name: GFxValue::FromSubobject  // src: GUESS (confidence: low) (a thunk that steps from a 0x68-byte subobject back to the GVClass that contains it, then tail-jumps to sub_140dc4050)
+// sub_140dc3ef4: subtracts 0x68 from the pointer it gets and tail-calls sub_140dc4050 with the same second argument.
+
+// GVClass_141a36948: the class sub_140dc4050 works on; the packet names it but gives no layout here; src: SHAPE (opaque placeholder, class not known)
+struct GVClass_141a36948;
+
+extern "C" GVClass_141a36948* GASSelectionProto_delete(GVClass_141a36948* a1, char a2);  // 140dc4050
+
+// a1 points 0x68 bytes into the GVClass (the subobject this thunk is called with); a2 is passed through unchanged.
+extern "C" GVClass_141a36948* sub_140dc3ef4(char* a1 /* src: GUESS (high) */, char a2 /* src: GUESS (high) */) {
+    return GASSelectionProto_delete((GVClass_141a36948*)(a1 - 0x68), a2);
+}

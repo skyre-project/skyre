@@ -1,0 +1,45 @@
+// name: std::_Func_impl_no_alloc::New_Copy  // src: GUESS (confidence: medium) (Allocates and initializes a _Func_impl_no_alloc<BNetResult lambda> wrapper (0x50 bytes), invoking the source functor)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// Allocates and initializes a _Func_impl_no_alloc<BNetResult lambda> wrapper (0x50 bytes), invoking the source functor.
+#include "types/MemoryManager.h"
+#include <windows.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_1412ab4b0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1412ab4b0_obj {
+    void* unk00;                        // 00
+    void* unk08;                        // 08
+    unsigned char unk10[0x38];          // 10  src: SHAPE (embedded object: address only)
+    void* unk48;                        // 48
+};
+static_assert(sizeof(Struct_1412ab4b0_obj) == 0x50, "Struct_1412ab4b0_obj layout");
+}
+
+extern "C" char DAT_14369a810[];
+extern "C" volatile int DAT_14369ac98;
+extern "C" char DAT_141ad84a0[];
+
+extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
+extern "C" void MemoryManager_SizedDeallocate(void* p, unsigned long long);  // 14010ed20
+
+extern "C" void* sub_1412ab4b0(void** a1) {
+    void* result;
+    if (MemoryManager_Instance_uiinitFence != 2)
+        ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
+    Struct_1412ab4b0_obj* obj = (Struct_1412ab4b0_obj*)MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0x50, 0, false);
+    void* v6 = obj;
+    try {
+        obj->unk00 = DAT_141ad84a0;
+        obj->unk08 = a1[0];
+        obj->unk48 = 0;
+        void** callable = (void**)a1[8];
+        if (callable)
+            obj->unk48 = (*(void* (**)(void*, void*)) * callable)(callable, &obj->unk10);
+        result = obj;
+    } catch (...) {
+        MemoryManager_SizedDeallocate(v6, 0x50);
+        throw;
+    }
+    return result;
+}

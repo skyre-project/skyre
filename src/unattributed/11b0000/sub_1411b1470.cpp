@@ -1,0 +1,123 @@
+// name: IntrusiveTreeNode_Remove  // src: GUESS (confidence: low) (unlinks node from a next/prev list, else splices a child into the parent tree slot)
+// sub_1411b1470: unlink node a2 from intrusive list/tree (fast list unlink tail-calls sub_1411b1400, else tree detach)
+#include "types/Struct_1411b1470.h"
+#include "skd_ints.h"
+
+namespace {
+// Struct_1411b1470_a2: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
+struct Struct_1411b1470_a2 {
+    unsigned char _pad_0[0x8];
+    void* unk08;  // 08
+};
+}
+
+namespace {
+// Struct_1411b1470_root: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1411b1470_root {
+    void* unk00;  // 00
+};
+static_assert(sizeof(Struct_1411b1470_root) == 0x8, "Struct_1411b1470_root layout");
+}
+
+namespace {
+// Struct_1411b1470_child3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1411b1470_child3 {
+    unsigned char _pad_0[0x10];
+    void* unk10;  // 10
+};
+static_assert(sizeof(Struct_1411b1470_child3) == 0x18, "Struct_1411b1470_child3 layout");
+}
+
+namespace {
+// Struct_1411b1470_parent: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1411b1470_parent {
+    unsigned char _pad_0[0x18];
+    void* unk18;  // 18
+};
+static_assert(sizeof(Struct_1411b1470_parent) == 0x20, "Struct_1411b1470_parent layout");
+}
+
+namespace {
+// Struct_1411b1470_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1411b1470_node {
+    void* unk00;                        // 00
+    void* unk08;                        // 08
+    void* unk10;                        // 10
+    void* unk18;                        // 18
+    void* unk20;                        // 20
+};
+static_assert(sizeof(Struct_1411b1470_node) == 0x28, "Struct_1411b1470_node layout");
+}
+
+namespace {
+// Struct_1411b1470_repl: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1411b1470_repl {
+    unsigned char _pad_0[0x10];
+    void* unk10;                        // 10
+    void* unk18;                        // 18
+    void* unk20;                        // 20
+};
+static_assert(sizeof(Struct_1411b1470_repl) == 0x28, "Struct_1411b1470_repl layout");
+}
+extern "C" void ReplaceTreeNode(void* a, void* b, void* c);  // 1411b1400
+
+extern "C" void sub_1411b1470(Struct_1411b1470_root* root /* src: GUESS (medium) */, Struct_1411b1470_node* node /* src: GUESS (medium) */) {
+    void** next = (void**)node->unk00;  // src: GUESS (medium)
+    if (next != (void**)node) {
+        void** prev = (void**)node->unk08;  // src: GUESS (medium)
+        *prev = next;
+        ((Struct_1411b1470_a2*)next)->unk08 = prev;
+        return ReplaceTreeNode(root, node, next);
+    }
+    Struct_1411b1470_repl* repl = (Struct_1411b1470_repl*)node->unk20;  // src: GUESS (low)
+    void** replSlot = &node->unk20;  // src: GUESS (low)
+    if (!repl) {
+        repl = (Struct_1411b1470_repl*)node->unk18;
+        replSlot = &node->unk18;
+        if (!repl)
+            goto store;
+    }
+    for (;;) {
+        void** deeper = (void**)repl->unk20;  // src: GUESS (low)
+        void** deeperSlot = &repl->unk20;  // src: GUESS (low)
+        if (!deeper) {
+            deeper = (void**)repl->unk18;
+            deeperSlot = &repl->unk18;
+            if (!deeper)
+                break;
+        }
+        replSlot = deeperSlot;
+        repl = (Struct_1411b1470_repl*)deeper;
+    }
+store:
+    *replSlot = 0;
+    {
+        Struct_1411b1470_parent* parent = (Struct_1411b1470_parent*)node->unk10;  // src: GUESS (medium)
+        if (parent) {
+            if ((void**)node == (void**)root->unk00) {
+                root->unk00 = repl;
+            } else {
+                s64 childOffset = 0x18;  // src: GUESS (low)
+                if ((void**)parent->unk18 != (void**)node)
+                    childOffset = 0x20;
+                *(void**)((char*)parent + childOffset) = repl;
+            }
+            if (repl) {
+                repl->unk10 = parent;
+                Struct_1411b1470_child3* child3 = (Struct_1411b1470_child3*)node->unk18;  // src: GUESS (low)
+                if (child3) {
+                    repl->unk18 = child3;
+                    child3->unk10 = repl;
+                }
+                Struct_1411b1470* child4 = (Struct_1411b1470*)node->unk20;  // src: GUESS (low)
+                if (child4) {
+                    repl->unk20 = child4;
+                    child4->unk10 = repl;
+                }
+            }
+        }
+    }
+    node->unk20 = 0;
+    node->unk18 = 0;
+    node->unk10 = 0;
+}

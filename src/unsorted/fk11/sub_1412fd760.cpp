@@ -1,0 +1,29 @@
+// name: ForwardToSubsystemIfPresent  // src: GUESS (confidence: low) (null-checks a global-held object pointer at +0x1A70, then forwards its args)
+// sub_1412fd760: forwards (a1, a2, a3) to sub_1413486a0 on *(DAT_143356608 + 0x1A70) if non-null
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_1412fd760_DAT_143356608: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1412fd760_DAT_143356608 {
+    unsigned char _pad_0[0x1A70];
+    char* unk1A70;  // 1A70
+};
+static_assert(sizeof(Struct_1412fd760_DAT_143356608) == 0x1A78, "Struct_1412fd760_DAT_143356608 layout");
+}
+
+// Opaque_1412fd760_a2: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_1412fd760_a2;
+
+// Opaque_1412fd760_a3: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_1412fd760_a3;
+
+// Opaque_1412fd760_v: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_1412fd760_v;
+extern "C" char* DAT_143356608;
+extern "C" void sub_1413486a0(void* a1, int a2, void* a3, const char* a4);
+
+extern "C" void sub_1412fd760(int a1, Opaque_1412fd760_a2* a2, Opaque_1412fd760_a3* a3) {
+    Opaque_1412fd760_v* v = (Opaque_1412fd760_v*)((Struct_1412fd760_DAT_143356608*)g_bnet_Library_Create_ptr)->unk1A70;
+    if (v)
+        sub_1413486a0(v, a1, a2, (const char*)a3);
+}

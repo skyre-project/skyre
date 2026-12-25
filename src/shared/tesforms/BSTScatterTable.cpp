@@ -1,0 +1,242 @@
+// BSTScatterTable: the methods of the class, one per function of the original (docs/code-layout.md).
+// Layout: types/BSTScatterTable.h
+#include "types/BSTScatterTable.h"
+#include "types/MemoryManager.h"
+#include <windows.h>
+#include <stdint.h>
+#include "global_names.h"  // global names
+#include "pex8_common.h"
+// sub_1403ddd60 -- ctor: +0x18 = &DAT_14209cc80, clears +0xc (8 bytes), +0x14 and +0x28; returns self.
+// retail runs it before the main menu. From the bytes.
+namespace {
+// Struct_1403ddd60_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1403ddd60_self {
+    unsigned char _pad_0[0xC];
+    unsigned char unk0C[0x8];           // 0C
+    unsigned int unk14;                 // 14
+    void* unk18;                        // 18
+    unsigned char _pad_20[0x8];
+    void* unk28;  // 28
+};
+static_assert(sizeof(Struct_1403ddd60_self) == 0x30, "Struct_1403ddd60_self layout");
+}
+extern "C" char DAT_14209cc80[];
+namespace {
+// Struct_140626c70_keys: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140626c70_keys {
+    unsigned char _pad_0[0x8];
+    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140626c70_keys) == 0x10, "Struct_140626c70_keys layout");
+}
+namespace {
+// Struct_140626c70_buffer: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140626c70_buffer {
+    unsigned char _pad_0[0x10];
+    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140626c70_buffer) == 0x18, "Struct_140626c70_buffer layout");
+}
+namespace {
+// Struct_140626c70_hdr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140626c70_hdr {
+    unsigned char _pad_0[0x4];
+    unsigned int unk04;                 // 04
+    unsigned int unk08;                 // 08
+    unsigned int unk0C;                 // 0C
+    void* unk10;                        // 10
+    unsigned char _pad_18[0x8];
+    void* unk20;  // 20
+};
+static_assert(sizeof(Struct_140626c70_hdr) == 0x28, "Struct_140626c70_hdr layout");
+}
+// Opaque_140626c70_buffer: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_140626c70_buffer;
+namespace {
+// Struct_140626c70_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140626c70_self {
+    long long unk00;                    // 00
+    long long unk08;                    // 08
+    unsigned char unk10[0x30];          // 10  src: SHAPE (embedded object: address only)
+    long long unk40;                    // 40
+};
+static_assert(sizeof(Struct_140626c70_self) == 0x48, "Struct_140626c70_self layout");
+}
+extern "C" unsigned DAT_1420b5530;
+struct MemoryManager;
+extern "C" char DAT_1420b55a8[];
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
+extern "C" void EmptyFunction_54ca0(void*, void*);
+namespace {
+
+struct Entry {
+    uint32_t key;
+    uint32_t pad;
+    uint64_t val;
+    void* next;
+};
+
+struct Table {
+    uint32_t pad0;
+    uint32_t size;
+    uint32_t freeCount;
+    uint32_t freeOffset;
+    void* sentinel;
+    uint64_t pad18;
+    Entry* entries;
+
+    ~Table() noexcept {
+        Entry* p = entries;
+        if (p) {
+            uint32_t n = size;
+            if (n) {
+                do {
+                    --n;
+                    if (p->next) {
+                        uint32_t k = p->key;
+                        EmptyFunction_54ca0(&k, &p->val);
+                        p->next = nullptr;
+                    }
+                    ++p;
+                } while (n);
+                p = entries;
+            }
+            if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
+                MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
+            MemoryManager_Instance_cbuffer.Deallocate(p, false);
+            *(uint64_t*)&size = 0;
+            entries = nullptr;
+            freeOffset = 0;
+        } else {
+            *(uint64_t*)&size = 0;
+            freeOffset = 0;
+        }
+    }
+};
+
+}
+namespace {
+// Struct_1414dc2e0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1414dc2e0_self {
+    unsigned char _pad_0[0x8];
+    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1414dc2e0_self) == 0x10, "Struct_1414dc2e0_self layout");
+}
+namespace {
+// Struct_1414dc2e0_table_2: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1414dc2e0_table_2 {
+    unsigned char _pad_0[0x4];
+    unsigned char unk04[0x4];  // 04  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1414dc2e0_table_2) == 0x8, "Struct_1414dc2e0_table_2 layout");
+}
+namespace {
+// Struct_1414dc2e0_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1414dc2e0_table {
+    unsigned char _pad_0[0xC];
+    unsigned int unk0C;                 // 0C
+    void* unk10;                        // 10
+    void* unk18;                        // 18
+    long long unk20;                    // 20
+};
+static_assert(sizeof(Struct_1414dc2e0_table) == 0x28, "Struct_1414dc2e0_table layout");
+}
+extern "C" char DAT_1420d6610[];
+
+// sub_1403ddd60  name: BSTScatterTable::BSTScatterTable  // src: GUESS (confidence: medium) (constructs an empty table with its end marker at 14209cc80; TESQuest's constructor uses it)
+// sub_1403ddd60 -- ctor: +0x18 = &DAT_14209cc80, clears +0xc (8 bytes), +0x14 and +0x28; returns self.
+// retail runs it before the main menu. From the bytes.
+char* BSTScatterTable::Construct_1403ddd60() {
+    SKD_FN(1403ddd60);
+    Struct_1403ddd60_self* self = (Struct_1403ddd60_self*)this;
+    self->unk18 = g_BSTScatterTable_ctor_ddd60_data;
+    (*(unsigned long long*)&self->unk0C) = 0;
+    self->unk14 = 0;
+    self->unk28 = nullptr;
+    return (char*)self;
+}
+
+// sub_140626c70  name: BSTScatterTable::BSTScatterTable  // src: GUESS (confidence: medium) (zeroes fields, sizes a power-of-two capacity, allocates 0x18-byte slots via MemoryManager, returns t)
+// sub_140626c70: init table object at a1 (power-of-two capacity, MM alloc of 0x18*cap slots, zeroed keys); returns a1.
+void* BSTScatterTable::Construct_140626c70() {
+    SKD_FN(140626c70);
+    Struct_140626c70_self* self /* src: GUESS (medium) (table object being constructed, returned) */ = (Struct_140626c70_self*)this;
+    Struct_140626c70_self* table = self;  // src: GUESS (medium) (table object base, was a1)
+    table->unk00 = 0;
+    Struct_140626c70_keys* keys = (Struct_140626c70_keys*)&table->unk10;  // src: GUESS (low) (key area, was t)
+    Struct_140626c70_hdr* hdr = (Struct_140626c70_hdr*)&keys->unk08;  // src: GUESS (medium) (header holding count/capacity/alloc, was v1)
+    table->unk08 = 0;
+    unsigned rawCount = iAutoSaveCount_SaveGame;  // src: GUESS (medium) (requested size, was v3)
+    unsigned capacity = 0;  // src: GUESS (medium) (power-of-two capacity, was v4)
+    if (rawCount) {
+        capacity = 1;
+        if (rawCount > 1) {
+            int bit = 0x1f;  // src: GUESS (low) (bit-scan counter)
+            do {
+                int prev = bit;  // src: GUESS (low)
+                bit--;
+                if (!prev)
+                    break;
+                capacity *= 2;
+            } while (capacity < rawCount);
+        }
+    }
+    void* volatile sh;  // src: GUESS (low) (volatile sink for ordering, was sh)
+    sh = keys;
+    sh = hdr;
+    hdr->unk04 = capacity;
+    hdr->unk10 = g_BSTScatterTable_ctor_26c70_data;
+    hdr->unk08 = capacity;
+    hdr->unk0C = capacity;
+    Opaque_140626c70_buffer* buffer;  // src: GUESS (medium) (slot array allocation, was v7)
+    if (rawCount) {
+        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
+            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
+        buffer = (Opaque_140626c70_buffer*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, ((unsigned long long)capacity * 3) << 3, 0, 0);
+    } else {
+        buffer = 0;
+    }
+    hdr->unk20 = buffer;
+    if (rawCount) {
+        if (buffer) {
+            unsigned remaining = hdr->unk04;  // src: GUESS (medium) (slots left to clear)
+            if (remaining) {
+                char* entry = (char*)((Struct_140626c70_buffer*)buffer)->unk10;  // src: GUESS (medium) (key field of current slot, was q)
+                do {
+                    *(long long*)entry = 0;
+                    entry += 0x18;
+                    --remaining;
+                } while (remaining);
+            }
+        }
+    }
+    table->unk40 = 0;
+    return self;  // src: GUESS (low)
+}
+
+// sub_140854890  name: BSTScatterTable::~BSTScatterTable  // src: GUESS (confidence: medium) (wrapper calls table dtor; frees entries array via MemoryManager::Deallocate, zeroes size and freeOff)
+// sub_140854890: BSTScatterTable clear/deallocate for 24-byte entries
+void BSTScatterTable::Destruct_140854890() {
+    SKD_FN(140854890);
+    Table* self = (Table*)this;
+    self->Table::~Table();
+}
+
+// sub_1414dc2e0  name: BSTScatterTable::BSTScatterTable  // src: GUESS (confidence: medium) (zeroes count/free fields, installs sentinel block DAT_1420d6610, takes MMHeap allocator, nulls entry)
+// sub_1414dc2e0: cloned from sub_1414e2a80 (same instruction shape; address references re-pointed by shapeclone.py)
+// sub_1414dc2e0 -- scatter-table constructor (user-flag table, embedded at +8 of its holder): zero capacity/free
+// count and free index, install the sentinel/seed block DAT_1420d6610, take the default heap from the
+// MemoryManager as the table allocator and null the entry array. Returns the holder.
+char* BSTScatterTable::Construct_1414dc2e0() {
+    SKD_FN(1414dc2e0);
+    Struct_1414dc2e0_self* self = (Struct_1414dc2e0_self*)this;
+    Struct_1414dc2e0_table* table = (Struct_1414dc2e0_table*)&self->unk08;  // src: GUESS (medium) scatter table embedded at +8 of holder
+    void* volatile keep = table;  // src: GUESS (low) retail keeps the in-construction table address in its unwind slot
+    *(long long*)((Struct_1414dc2e0_table_2*)table)->unk04 = 0;
+    table->unk0C = 0;
+    table->unk10 = g_BSScript_UnlinkedTypes_InstructionStream_UnpackStream_data;
+    table->unk18 = MMHeap();
+    table->unk20 = 0;
+    return (char*)self;
+}

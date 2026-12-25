@@ -1,0 +1,92 @@
+// name: bnet::Mods::LookupContentRequest::LookupContentRequest  // src: GUESS (confidence: medium) (constructor: sets up the base request, sets the vtable 141af4900 and stores the arguments; class from url /ugcmods/v1/content lookup)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// Builds the /ugcmods/v1/content HTTP request at a1 (vtable, fields, Accept header), then runs its finaliser.
+#include "types/Struct_14134dc00.h"
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_1413569e0_r: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1413569e0_r {
+    unsigned char _pad_0[0x10];
+    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1413569e0_r) == 0x18, "Struct_1413569e0_r layout");
+}
+
+namespace {
+// Struct_1413569e0_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1413569e0_v6 {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x8];
+    void* unk10;  // 10
+    unsigned char _pad_18[0x8];
+    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1413569e0_v6) == 0x28, "Struct_1413569e0_v6 layout");
+}
+extern "C" void* DAT_141af4878[];
+extern "C" void* DAT_141af4900[];
+extern "C" char DAT_141af4650[];
+extern "C" char DAT_141af4664[];
+extern "C" char DAT_141af2028[];
+extern "C" char DAT_141b0d650[];
+extern "C" void* DAT_143356368;
+extern "C" void* DAT_143356370;
+
+extern "C" char* bnet_Url_ctor(char* self, const char* s);  // 1413e5980
+extern "C" char* FixedString_ctor_55310(char* a1, char* a2, ...);  // 141355310
+extern "C" void bnet_Url_AppendPath(char* self, const char* s);  // 1413e5f70
+extern "C" void bnet_Request_ctor_d39a0(void* self, int id, void* arg, int q, unsigned char a, unsigned char b);  // 1413d39a0
+extern "C" void JsonWriter_ctor_ffec0(void* self);  // 1412ffec0
+extern "C" void* bnet_Request_AddAgentHeader_56d20(void* self);  // 141356d20
+extern "C" void bnet_Request_AddHeader_49740(char* self, void* unused, void** src);  // 141349740
+extern "C" void bnet_Request_AddStandardHeaders(void* req);  // 1413d4000
+
+namespace {
+struct V11Guard {
+    unsigned long long* p;
+    ~V11Guard() {
+        if (p[0]) {
+            void* fn = g_bnet_ModDetails_dtor_ptr;
+            if (g_bnet_ModDetails_dtor_pItem && fn)
+                ((void (*)(void*))fn)((void*)p[0]);
+            p[0] = 0;
+            p[1] = 0;
+            p[2] = 0;
+        }
+    }
+};
+}
+
+extern "C" char* sub_1413569e0(Struct_14134dc00* self, unsigned long long legacyId /* src: GUESS (medium) */, void** a3) {
+    void* v9[3];
+    char numberStorage[48];
+    unsigned long long urlStorage[506];
+    v9[1] = (void*)-2;
+    v9[2] = self;
+    Struct_1413569e0_v6* url;
+    {
+        V11Guard g{urlStorage};
+        url = (Struct_1413569e0_v6*)bnet_Url_ctor((char*)urlStorage, DAT_141af4650);
+        Struct_1413569e0_r* r = (Struct_1413569e0_r*)FixedString_ctor_55310(numberStorage, "%llu", legacyId);
+        bnet_Url_AppendPath((char*)urlStorage, (char*)&r->unk10);
+        bnet_Url_AppendPath((char*)urlStorage, DAT_141af4664);
+        void* unk00 = url->unk00;
+        if (url->unk10 == url->unk00)
+            unk00 = &url->unk20;
+        bnet_Request_ctor_d39a0(self, 0xA, unk00, 0, 0, 0);
+        self->unk00 = DAT_141af4878;
+        JsonWriter_ctor_ffec0(&self->unk21FB8);
+        self->unk23028 = a3[0];
+        self->unk23030 = a3[1];
+        a3[0] = 0;
+        a3[1] = 0;
+        self->unk23038 = 0;
+        bnet_Request_AddAgentHeader_56d20(self);
+        v9[0] = DAT_141b0d650;
+        bnet_Request_AddHeader_49740((char*)self, DAT_141af2028, v9);
+    }
+    self->unk00 = DAT_141af4900;
+    bnet_Request_AddStandardHeaders(self);
+    return (char*)self;
+}

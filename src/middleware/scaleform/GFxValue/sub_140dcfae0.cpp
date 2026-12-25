@@ -1,0 +1,87 @@
+// name: GASPrototype<GASTextSnapshotObject,GASEnvironment>::ForEachChild_GC<GRefCountBaseGC<323>::ScanInUseFunctor>  // src: GUESS (confidence: high) (ExecuteForEachChild_GC, a named library slot, calls it for operation 2)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// Walks a 0xc8 array of intrusive-list nodes, refcount-releases each, and relinks nodes whose bit 27 is set into a list anchored at a2+0x58.
+#include "types/GRefCountBaseGC_323.h"
+#include "types/GRefCountCollector_323.h"
+
+namespace {
+struct Struct_140dcfae0_v4;
+}
+namespace {
+// Struct_140dcfae0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140dcfae0_p {
+    unsigned char _pad_0[0xC8];
+    Struct_140dcfae0_v4* unkC8;  // C8
+};
+static_assert(sizeof(Struct_140dcfae0_p) == 0xD0, "Struct_140dcfae0_p layout");
+}
+
+namespace {
+// Struct_140dcfae0_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140dcfae0_v4 {
+    unsigned char _pad_0[0x8];
+    unsigned long long unk08;  // 08
+};
+static_assert(sizeof(Struct_140dcfae0_v4) == 0x10, "Struct_140dcfae0_v4 layout");
+}
+
+namespace {
+// Struct_140dcfae0_v7_unk18: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_140dcfae0_v7::unk18; class not known)
+struct Struct_140dcfae0_v7_unk18 {
+    unsigned char _pad_0[0x8];
+    long long unk08;  // 08
+};
+static_assert(sizeof(Struct_140dcfae0_v7_unk18) == 0x10, "Struct_140dcfae0_v7_unk18 layout");
+}
+
+namespace {
+// Struct_140dcfae0_v7_unk08: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_140dcfae0_v7::unk08; class not known)
+struct Struct_140dcfae0_v7_unk08 {
+    unsigned char _pad_0[0x18];
+    long long unk18;  // 18
+};
+static_assert(sizeof(Struct_140dcfae0_v7_unk08) == 0x20, "Struct_140dcfae0_v7_unk08 layout");
+}
+
+namespace {
+// Struct_140dcfae0_v7: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140dcfae0_v7 {
+    unsigned char _pad_0[0x8];
+    Struct_140dcfae0_v7_unk08* unk08;   // 08
+    unsigned int unk10;                 // 10
+    unsigned char _pad_14[0x4];
+    Struct_140dcfae0_v7_unk18* unk18;  // 18
+};
+static_assert(sizeof(Struct_140dcfae0_v7) == 0x20, "Struct_140dcfae0_v7 layout");
+}
+extern "C" void GASObject_ForEachChild_GC_GRefCountBaseGC_323_ScanInUseFunctor(long long p1, GRefCountCollector_323* p2);  // 140d10210
+extern "C" void GASFunctionRefBase_ForEachChild_GC_15c20(long long p1, long long p2);  // 140d15c20
+
+extern "C" void sub_140dcfae0(long long a1, GRefCountCollector_323* prcc /* src: GUESS (medium) */) {
+    Struct_140dcfae0_p* p = (Struct_140dcfae0_p*)a1;
+    GASObject_ForEachChild_GC_GRefCountBaseGC_323_ScanInUseFunctor(a1, prcc);
+    GASFunctionRefBase_ForEachChild_GC_15c20(a1 + 0x98, (long long)prcc);
+    GASFunctionRefBase_ForEachChild_GC_15c20(a1 + 0xb0, (long long)prcc);
+    Struct_140dcfae0_v4* unkC8 = p->unkC8;
+    if (unkC8) {
+        unsigned long long n = unkC8->unk08;
+        for (unsigned long long i = 0; i < n; ++i) {
+            Struct_140dcfae0_v7* v7 = (Struct_140dcfae0_v7*)((char**)(*(char**)(p->unkC8)))[i];
+            if (v7) {
+                unsigned int newRefCount = ++v7->unk10;
+                if (newRefCount & 0x70000000) {
+                    unsigned int unk10 = newRefCount & 0x8fffffff;
+                    v7->unk10 = unk10;
+                    if (unk10 & 0x8000000) {
+                        v7->unk18->unk08 = (long long)v7->unk08;
+                        v7->unk08->unk18 = (long long)v7->unk18;
+                        *(long long*)&v7->unk18 = (long long)((GRefCountBaseGC_323*)((char*)prcc->pLastPtr->pNext))->pPrev;
+                        *(long long*)&v7->unk08 = (long long)(char*)prcc->pLastPtr->pNext;
+                        *(char**)(long long*)&((GRefCountBaseGC_323*)((char*)prcc->pLastPtr->pNext))->pPrev = (char*)v7;
+                        *(char**)&prcc->pLastPtr->pNext = (char*)v7;
+                    }
+                }
+            }
+        }
+    }
+}

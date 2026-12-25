@@ -1,0 +1,236 @@
+// name: GFxAmpMovieFunctionStats::Merge  // src: GUESS (confidence: low) (adds the other one's function times and names to its own)
+// sub_140e5b9a0: merges refcounted array at +0x18 and hash table at +0x30 from a2 into a1
+#include <intrin.h>
+#include <stdint.h>
+
+namespace {
+// Struct_140e5b9a0_data_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140e5b9a0_data_h {
+    unsigned char _pad_0[0x20];
+    unsigned char unk20[0x8];  // 20
+};
+}
+
+namespace {
+// Struct_140e5b9a0_data_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
+struct Struct_140e5b9a0_data_el {
+    unsigned char unk00[0x8];           // 00
+    unsigned char unk08[0x18];          // 08
+};
+}
+
+namespace {
+// Struct_140e5b9a0_dstTbl_el: the fields this code uses; src: SHAPE (3 accesses, class not known)
+struct Struct_140e5b9a0_dstTbl_el {
+    unsigned char unk00[0x10];          // 00
+    unsigned char unk10[0x10];          // 10
+};
+}
+
+namespace {
+// Struct_140e5b9a0_curData_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140e5b9a0_curData_el {
+    unsigned char _pad_0[0x10];
+    unsigned char unk10[0x10];  // 10
+};
+}
+
+namespace {
+// Struct_140e5b9a0_curData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140e5b9a0_curData {
+    unsigned char _pad_0[0x8];
+    unsigned long long unk08;  // 08
+};
+static_assert(sizeof(Struct_140e5b9a0_curData) == 0x10, "Struct_140e5b9a0_curData layout");
+}
+
+namespace {
+// Struct_140e5b9a0_data: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140e5b9a0_data {
+    unsigned char _pad_0[0x8];
+    long long unk08;  // 08
+};
+static_assert(sizeof(Struct_140e5b9a0_data) == 0x10, "Struct_140e5b9a0_data layout");
+}
+
+namespace {
+// Struct_140e5b9a0_dstTbl: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140e5b9a0_dstTbl {
+    unsigned char _pad_0[0x8];
+    unsigned long long unk08;  // 08
+};
+static_assert(sizeof(Struct_140e5b9a0_dstTbl) == 0x10, "Struct_140e5b9a0_dstTbl layout");
+}
+
+namespace {
+// Struct_140e5b9a0_tbl: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140e5b9a0_tbl {
+    unsigned char _pad_0[0x8];
+    unsigned long long unk08;           // 08
+    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140e5b9a0_tbl) == 0x18, "Struct_140e5b9a0_tbl layout");
+}
+
+namespace {
+// Struct_140e5b9a0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140e5b9a0_a1 {
+    unsigned char _pad_0[0x18];
+    unsigned long long unk18;           // 18
+    unsigned long long unk20;           // 20
+    unsigned char _pad_28[0x8];
+    unsigned long long unk30;  // 30
+};
+static_assert(sizeof(Struct_140e5b9a0_a1) == 0x38, "Struct_140e5b9a0_a1 layout");
+}
+
+namespace {
+// Struct_140e5b9a0_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140e5b9a0_a2 {
+    unsigned char _pad_0[0x18];
+    unsigned long long unk18;           // 18
+    unsigned long long unk20;           // 20
+    unsigned char _pad_28[0x8];
+    unsigned long long unk30;  // 30
+};
+static_assert(sizeof(Struct_140e5b9a0_a2) == 0x38, "Struct_140e5b9a0_a2 layout");
+}
+
+namespace {
+// Struct_140e5b9a0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140e5b9a0_entry {
+    unsigned long long unk00;           // 00
+    unsigned long long unk08;           // 08
+};
+static_assert(sizeof(Struct_140e5b9a0_entry) == 0x10, "Struct_140e5b9a0_entry layout");
+}
+
+namespace {
+// Struct_140e5b9a0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140e5b9a0_node {
+    unsigned long long unk00;           // 00
+    unsigned long long unk08;           // 08
+    unsigned long long unk10;           // 10
+};
+static_assert(sizeof(Struct_140e5b9a0_node) == 0x18, "Struct_140e5b9a0_node layout");
+}
+
+struct RefObj;
+
+extern "C" long RefCountImpl_AddRef(char* self);  // 140cf31e0
+extern "C" void RefCountImpl_Release(RefObj* p);  // 140cf3250
+extern "C" long long GHashSet_Add_e6a70(long long* a1, long long a2, unsigned long long** a3, unsigned long long a4);  // 140de6a70
+extern "C" void GArrayDataBase_GPtr_FuncTreeItem_ResizeNoConstruct(void* a1, void* a2, unsigned long long a3);  // 140deb630
+
+extern "C" void sub_140e5b9a0(Struct_140e5b9a0_a1* a1, Struct_140e5b9a0_a2* a2) {
+    uint64_t count = a2->unk20;
+    uint64_t* src = (uint64_t*)a2->unk18;
+    if (count) {
+        uint64_t oldSize = a1->unk20;
+        GArrayDataBase_GPtr_FuncTreeItem_ResizeNoConstruct(&a1->unk18, &a1->unk18, oldSize + count);
+        uint64_t* dst = &((uint64_t*)a1->unk18)[oldSize];
+        if (count) {
+            do {
+                uint64_t p = *src;
+                if (p) {
+                    RefCountImpl_AddRef((char*)p);
+                    p = *src;
+                }
+                *dst = p;
+                ++src;
+                ++dst;
+                --count;
+            } while (count);
+        }
+    }
+
+    Struct_140e5b9a0_tbl* tbl = (Struct_140e5b9a0_tbl*)a2->unk30;
+    uint64_t* tblPtr = &a2->unk30;
+    __m128i it;
+    if (tbl) {
+        uint64_t mask = tbl->unk08;
+        uint64_t idx = 0;
+        uint64_t* slot = (uint64_t*)&tbl->unk10;
+        do {
+            if (*slot != 0xFFFFFFFFFFFFFFFEULL)
+                break;
+            ++idx;
+            slot += 4;
+        } while (idx <= mask);
+        __m128i tmp;
+        tmp.m128i_u64[0] = (uint64_t)tblPtr;
+        tmp.m128i_u64[1] = idx;
+        it = _mm_load_si128(&tmp);
+    } else {
+        it = _mm_setzero_si128();
+    }
+
+    __m128i pair = it;
+    uint64_t* iterTbl = (uint64_t*)pair.m128i_u64[0];
+    int64_t iterIdx = pair.m128i_u64[1];
+
+    while (iterTbl) {
+        Struct_140e5b9a0_data* data = (Struct_140e5b9a0_data*)*iterTbl;
+        if (!data || iterIdx > (int64_t)data->unk08)
+            break;
+
+        uint8_t* keyPtr = (uint8_t*)&((Struct_140e5b9a0_data_el*)((Struct_140e5b9a0_data_h*)data)->unk20)[iterIdx];
+        unsigned long long* valPtr = (unsigned long long*)&((Struct_140e5b9a0_data_el*)((Struct_140e5b9a0_data_h*)data)->unk20)[iterIdx].unk08[0];
+        pair.m128i_u64[0] = (uint64_t)keyPtr;
+        pair.m128i_u64[1] = (uint64_t)valPtr;
+
+        uint64_t h = (uint64_t)keyPtr[3] * 0x1003FULL + keyPtr[2];
+        h = h * 0x1003FULL + keyPtr[1];
+        uint64_t c0 = keyPtr[0];
+        uint64_t h2 = h * 0x1003FULL + (uint64_t)keyPtr[4] * 0xFC5D1543EC5F01ULL;
+        h2 += (uint64_t)keyPtr[5] * 0x9B302C28162C613FULL;
+        h2 += (uint64_t)keyPtr[7] * 0xD7C3E496A311B1BFULL;
+        h2 += (uint64_t)keyPtr[6] * 0x5D02F409D62AEE81ULL;
+
+        Struct_140e5b9a0_dstTbl* dstTbl = (Struct_140e5b9a0_dstTbl*)a1->unk30;
+        uint64_t hash = 0xAEB265043C16CB05ULL + h2 + c0;
+
+        if (!dstTbl)
+            goto insert_new;
+
+        {
+            uint64_t bucket = hash & dstTbl->unk08;
+            int64_t cur = bucket;
+            Struct_140e5b9a0_node* node = (Struct_140e5b9a0_node*)&((Struct_140e5b9a0_dstTbl_el*)dstTbl)[bucket].unk10[0];
+            if (node->unk00 == 0xFFFFFFFFFFFFFFFEULL || node->unk08 != bucket)
+                goto insert_new;
+
+            while (node->unk08 != bucket || node->unk10 != *(uint64_t*)keyPtr) {
+                cur = node->unk00;
+                if (cur == -1)
+                    goto insert_new;
+                node = (Struct_140e5b9a0_node*)&((Struct_140e5b9a0_dstTbl_el*)dstTbl)[cur].unk10[0];
+            }
+
+            if (cur >= 0) {
+                Struct_140e5b9a0_entry* entry = (Struct_140e5b9a0_entry*)&((Struct_140e5b9a0_dstTbl_el*)dstTbl)[(cur + 1)];
+                entry->unk00 = *(uint64_t*)keyPtr;
+                if (*valPtr)
+                    RefCountImpl_AddRef((char*)*valPtr);
+                if (entry->unk08)
+                    RefCountImpl_Release((RefObj*)entry->unk08);
+                entry->unk08 = *valPtr;
+            } else {
+            insert_new:
+                GHashSet_Add_e6a70((long long*)&a1->unk30, (long long)&a1->unk30, (unsigned long long**)&pair, hash);
+            }
+        }
+
+        Struct_140e5b9a0_curData* curData = (Struct_140e5b9a0_curData*)*iterTbl;
+        uint64_t maxIdx = curData->unk08;
+        if (iterIdx <= (int64_t)maxIdx && (uint64_t)++iterIdx <= maxIdx) {
+            uint64_t* slot = (uint64_t*)&((Struct_140e5b9a0_curData_el*)curData)[iterIdx].unk10[0];
+            do {
+                if (*slot != 0xFFFFFFFFFFFFFFFEULL)
+                    break;
+                ++iterIdx;
+                slot += 4;
+            } while ((uint64_t)iterIdx <= maxIdx);
+        }
+    }
+}

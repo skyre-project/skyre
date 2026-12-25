@@ -1,0 +1,81 @@
+// name: hkQueue<hkJobQueue::JobQueueEntry>::setCapacity  // src: HAVOK_SDK (between matched neighbours of the same object 0.778; the same declaration in the 2010.2.0-r1 x86 libraries; declared void hkQueue<hkJobQueue::JobQueueEntry>::setCapacity(int))
+// locals: src: GUESS (confidence: medium) (named from their use)
+#include "types/hkMemoryAllocator.h"
+#include "types/hkMemoryRouter.h"
+#include <windows.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140bfa940_unk00_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140bfa940_unk00_el {
+    unsigned char unk00[0x100];  // 00
+};
+}
+
+namespace {
+// Struct_140bfa940_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140bfa940_a1 {
+    void* unk00;                        // 00
+    int unk08;                          // 08
+    int unk0C;                          // 0C
+    int unk10;                          // 10
+    int unk14;                          // 14
+};
+static_assert(sizeof(Struct_140bfa940_a1) == 0x18, "Struct_140bfa940_a1 layout");
+}
+
+extern "C" void hkString_memCpy(char* a, char* b, char* c);  // 140aa5f70
+extern "C" unsigned int DAT_14325a844;
+
+typedef void* (*AllocFn)(void*, unsigned int);
+typedef long long (*FreeFn)(void*, void*, unsigned int);
+
+extern "C" long long sub_140bfa940(Struct_140bfa940_a1* self, int a2) {
+    long long result = (unsigned int)self->unk08;
+    int allocatedCapacity = a2;
+    if ((int)result < a2) {
+        int doubledCapacity = 2 * (int)result;
+        if (doubledCapacity >= a2)
+            allocatedCapacity = doubledCapacity;
+        hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        hkMemoryAllocator* obj = tls->heap;
+        void** vt = *(void***)obj;
+        char* v7 = (char*)((AllocFn)vt[1])(obj, (unsigned int)allocatedCapacity << 8);
+        result = (long long)self->unk00;
+        if (self->unk00) {
+            int unk14 = self->unk14;
+            if (unk14) {
+                int unk0C = self->unk0C;
+                int unk10 = self->unk10;
+                char* unk00 = (char*)&((Struct_140bfa940_unk00_el*)result)[(long long)unk0C];
+                unsigned int v13;
+                char* copyDst;
+                if (unk10 > unk0C) {
+                    v13 = (unsigned int)unk14 << 8;
+                    copyDst = v7;
+                } else {
+                    int firstPart = self->unk08 - unk0C;
+                    hkString_memCpy(v7, unk00, (char*)(unsigned long long)((unsigned int)firstPart << 8));
+                    unk00 = (char*)self->unk00;
+                    v13 = (unsigned int)unk10 << 8;
+                    copyDst = &v7[0x100 * (long long)firstPart];
+                }
+                hkString_memCpy(copyDst, unk00, (char*)(unsigned long long)v13);
+            }
+            result = (unsigned int)self->unk14;
+            self->unk10 = result;
+            self->unk0C = 0;
+        }
+        int unk08 = self->unk08;
+        if (unk08) {
+            char* unk00 = (char*)self->unk00;
+            hkMemoryRouter* tls2 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+            hkMemoryAllocator* obj2 = tls2->heap;
+            void** vt2 = *(void***)obj2;
+            result = ((FreeFn)vt2[2])(obj2, unk00, (unsigned int)unk08 << 8);
+        }
+        self->unk00 = v7;
+        self->unk08 = allocatedCapacity;
+    }
+    return result;
+}

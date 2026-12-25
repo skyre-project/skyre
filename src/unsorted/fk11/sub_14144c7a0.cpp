@@ -1,0 +1,23 @@
+// name: BSTSmallArray::Back  // src: GUESS (confidence: medium) (returns last 0x380-byte element; handles inline small-buffer versus heap data pointer)
+// sub_14144c7a0: returns pointer to the last 0x380-byte element of a small-buffer array
+#include <stddef.h>
+#include <stdint.h>
+
+namespace {
+// Struct_14144c7a0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14144c7a0_a1 {
+    unsigned long long unk00;           // 00
+    unsigned long long unk08;           // 08
+    unsigned char _pad_10[0x8];
+    unsigned long long unk18;  // 18
+};
+static_assert(sizeof(Struct_14144c7a0_a1) == 0x20, "Struct_14144c7a0_a1 layout");
+}
+
+extern "C" char* sub_14144c7a0(Struct_14144c7a0_a1* a1) {
+    char* data = (char*)a1->unk00;
+    ptrdiff_t offset = a1->unk18 * 0x380;
+    if (data == (char*)a1->unk08)
+        return (char*)a1 + (offset - 0x360);
+    return data + (offset - 0x380);
+}

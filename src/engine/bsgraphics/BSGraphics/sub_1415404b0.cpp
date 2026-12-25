@@ -1,0 +1,11 @@
+// name: BSGraphics::ProcessDualTargetPass  // src: GUESS (confidence: low) (calls two helpers on this+0x30/+0x38 and ORs their results; caller is DOF Render)
+// sub_1415404b0: calls sub_141540540 and sub_141540780 on this+0x30/+0x38 and returns (r1 || r2)
+#include "types/Struct_141540300.h"
+extern "C" bool sub_141540540(void* a1, int a2, int a3, void* a4, bool a5, bool a6);
+extern "C" bool BSImagespaceShader_DispatchGridCompute(Struct_141540300* a1, int a2, int a3, void* a4, bool a5, bool a6);  // 141540780
+
+extern "C" int sub_1415404b0(Struct_141540300* self /* src: GUESS (medium) */, int viewIndex /* src: GUESS (low) */, int targetIndex /* src: GUESS (low) */, int sourceIndex /* src: GUESS (low) */, bool useFallback /* src: GUESS (low) */) {
+    bool r1 = sub_141540540(self, viewIndex, sourceIndex, self->unk30, false, useFallback);  // src: GUESS (medium)
+    bool r2 = BSImagespaceShader_DispatchGridCompute(self, sourceIndex, targetIndex, self->unk38, false, useFallback);  // src: GUESS (medium)
+    return r1 || r2;
+}

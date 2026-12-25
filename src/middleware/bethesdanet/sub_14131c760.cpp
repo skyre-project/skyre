@@ -1,0 +1,13 @@
+// name: bnet::Account::MakeTask_0x178_14131c760  // src: GUESS (confidence: medium) (Allocates 0x178-byte object, constructs via bnet::Account::RetrieveTask::RetrieveTask, stores result and vtable slot, returns out-ptr)
+// Allocates 0x178-byte object, constructs via sub_1413b6370, stores result and vtable slot, returns out-ptr.
+#include "global_names.h"  // global names
+extern "C" void* DAT_143356368;
+extern "C" void* sub_1413b6370(void* obj, void* a2, void* a3val, long long* a4, void* a5);
+extern "C" void bnet_DeleteObject_1d7f0(void* a1);  // 14131d7f0
+
+extern "C" void** sub_14131c760(void** a1, long long a2, void** a3, long long a4, void* a5) {
+    void* v = ((void* (*)(unsigned))g_bnet_ModDetails_dtor_pItem)(0x178);
+    *a1 = sub_1413b6370(v, (void*)a2, *a3, (long long*)a4, a5);
+    a1[1] = (void*)bnet_DeleteObject_1d7f0;
+    return a1;
+}

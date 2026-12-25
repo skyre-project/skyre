@@ -1,0 +1,63 @@
+// name: bnet::FixedVector::~FixedVector_141281c90  // src: GUESS (confidence: high) (frees the strings of the elements, inside the vector or on the heap, and the block)
+// Clears a 0x60-stride element vector at a1 (frees elements via guarded hook, releases buffer).
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_141281c90_e: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
+struct Struct_141281c90_e {
+    unsigned char _pad_0[0x8];
+    void* unk08;                        // 08
+    void* unk10;                        // 10
+    unsigned char _pad_18[0x48];
+};
+static_assert(sizeof(Struct_141281c90_e) == 0x60, "Struct_141281c90_e layout");
+}
+
+namespace {
+// Struct_141281c90_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141281c90_p {
+    unsigned char _pad_0[0x20];
+    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_141281c90_p) == 0x28, "Struct_141281c90_p layout");
+}
+extern "C" void std_Destroy_range_0x60_85400(void* self, void* begin, void* end);  // 141285400
+extern "C" void* DAT_143356368;
+extern "C" void* DAT_143356370;
+
+extern "C" void sub_141281c90(Struct_141281c90_p* p) {
+    unsigned long long* q = (unsigned long long*)p;
+    if (q[0] == q[1]) {
+        unsigned long long i = 0;
+        if (q[3]) {
+            Struct_141281c90_e* e = (Struct_141281c90_e*)&p->unk20;
+            do {
+                if (*(void**)e) {
+                    if (g_bnet_ModDetails_dtor_pItem) {
+                        if (g_bnet_ModDetails_dtor_ptr)
+                            ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)(*(void**)e);
+                    }
+                }
+                *(void**)e = 0;
+                e->unk08 = 0;
+                e->unk10 = 0;
+                ++i;
+                ++e;
+            } while (i < q[3]);
+        }
+    } else {
+        std_Destroy_range_0x60_85400(p, (void*)q[0], (void*)q[1]);
+        q[1] = q[0];
+    }
+    q[3] = 0;
+    if (q[0]) {
+        std_Destroy_range_0x60_85400(p, (void*)q[0], (void*)q[1]);
+        if (g_bnet_ModDetails_dtor_pItem) {
+            if (g_bnet_ModDetails_dtor_ptr)
+                ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)((void*)q[0]);
+        }
+        q[0] = 0;
+        q[1] = 0;
+        q[2] = 0;
+    }
+}

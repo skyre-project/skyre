@@ -1,0 +1,128 @@
+// name: GHashSetBase<GHashNode<GASString,GPtr<GASObject>>>::setRawCapacity  // src: GUESS (confidence: medium) (frees the table for 0, else makes one of the next power of two and puts the entries in again)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_140d2f370: rebuild a 0x20-entry slot table sized from a3 (power of two), migrate live entries, free old table
+#include "types/Struct_140d1e7a0.h"
+#include "types/GMemoryHeap.h"
+#include <stdint.h>
+#include "global_names.h"  // global names
+#include "types/Struct_140d2f370.h"
+
+namespace {
+// Struct_140d2f370_unk00_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140d2f370_unk00_b {
+    unsigned char _pad_0[0x18];
+    char* unk18;  // 18
+};
+}
+
+namespace {
+// Struct_140d2f370_unk00: the fields this code uses; src: SHAPE (5 accesses, class not known)
+struct Struct_140d2f370_unk00 {
+    unsigned char _pad_0[0x10];
+    unsigned long long unk10;           // 10
+    char* unk18;                        // 18
+    unsigned char _pad_20[0x8];
+    char* unk28;  // 28
+};
+}
+
+namespace {
+// Struct_140d2f370_x18: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140d2f370_x18 {
+    unsigned char _pad_0[0x14];
+    unsigned int unk14;  // 14
+};
+}
+
+namespace {
+// Struct_140d2f370_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140d2f370_p {
+    unsigned char _pad_0[0x10];
+    unsigned int unk10;  // 10
+};
+static_assert(sizeof(Struct_140d2f370_p) == 0x14, "Struct_140d2f370_p layout");
+}
+
+namespace {
+// Struct_140d2f370_v14: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140d2f370_v14 {
+    unsigned char _pad_0[0x10];
+    unsigned int unk10;  // 10
+};
+static_assert(sizeof(Struct_140d2f370_v14) == 0x14, "Struct_140d2f370_v14 layout");
+}
+
+namespace {
+// Struct_140d2f370_v17: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140d2f370_v17 {
+    unsigned long long unk00;           // 00
+    unsigned long long unk08;           // 08
+};
+static_assert(sizeof(Struct_140d2f370_v17) == 0x10, "Struct_140d2f370_v17 layout");
+}
+
+struct Obj;
+
+extern "C" long long sub_140d1eaa0(void* self);
+extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
+extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
+extern "C" long long sub_140d1c910(void* p);
+extern "C" void GHashSetBase_GHashNode_GASString_GPtr_GASObject_add(void** out, void* a, void* b, unsigned long long);  // 140d1af70
+extern "C" float crt_logf(float);  // 1415a993c
+extern "C" GMemoryHeap* DAT_143275ae0;
+
+extern "C" long long sub_140d2f370(Struct_140d1e7a0* self /* src: GUESS (medium) */, void* a2, unsigned long long a3) {
+    if (!a3)
+        return sub_140d1eaa0(self);
+    unsigned long long remaining;
+    if (a3 >= 8) {
+        long long t = a3 - 1;
+        float v7 = t;
+        if (t < 0)
+            v7 = v7 + 1.8446744e19f;
+        remaining = 1ULL << (int)(float)((float)(crt_logf(v7) / 0.69314718f) + 1.0f);
+    } else {
+        remaining = 8;
+    }
+    unsigned int v16 = 0x143;
+    Struct_140d2f370_v17* object = (Struct_140d2f370_v17*)GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, a2, 0x20 * remaining + 0x10, (int*)&v16);
+    object->unk00 = 0;
+    object->unk08 = remaining - 1;
+    if (remaining) {
+        unsigned long long off = 0;
+        do {
+            off += 0x20;
+            *(unsigned long long*)((char*)object + off - 0x10) = 0xFFFFFFFFFFFFFFFEULL;
+            --remaining;
+        } while (remaining);
+    }
+    if (self->unk00) {
+        unsigned long long offset = 0;
+        unsigned long long v10 = *(unsigned long long*)&self->unk00->unk08 + 1;
+        do {
+            char* unk00 = (char*)self->unk00;
+            if (((Struct_140d2f370_unk00*)((char*)unk00 + offset))->unk10 != 0xFFFFFFFFFFFFFFFEULL) {
+                GHashSetBase_GHashNode_GASString_GPtr_GASObject_add((void**)&object, a2, unk00 + offset + 0x18,
+                                                                    ((Struct_140d2f370_x18*)(((Struct_140d2f370_unk00_b*)((char*)unk00 + offset))->unk18))->unk14);
+                Struct_140d2f370_p* p = (Struct_140d2f370_p*)((Struct_140d2f370_unk00*)((char*)unk00 + offset))->unk28;
+                if (p) {
+                    unsigned int unk10 = p->unk10;
+                    if (unk10 & 0x3FFFFFF) {
+                        p->unk10 = unk10 - 1;
+                        GRefCountBaseGC_323_ReleaseInternal((char*)p);
+                    }
+                }
+                Struct_140d2f370_v14* v14 = (Struct_140d2f370_v14*)((Struct_140d2f370_unk00*)((char*)unk00 + offset))->unk18;
+                if (--v14->unk10 == 0)
+                    GASStringNode_ReleaseNode((Obj*)v14);
+                ((Struct_140d2f370_unk00*)((char*)unk00 + offset))->unk10 = 0xFFFFFFFFFFFFFFFEULL;
+            }
+            offset += 0x20;
+            --v10;
+        } while (v10);
+        GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, self->unk00);
+    }
+    *(long long*)&self->unk00 = (long long)object;
+    object = nullptr;
+    return sub_140d1c910(&object);
+}

@@ -1,0 +1,136 @@
+// BShkbHkxDB::ProjectDBData -- layout inferred: bases from the exe's RTTI, fields from how
+// this codebase's functions of the class access `this` (unk<offset>; types as accessed); sizeof is the
+// known prefix. First generated from CommonLib-based layout data; hand-maintained since
+// CLASS MODE: virtual slots and the methods of src/engine/bsanimation/BShkbHkxDB/BShkbHkxDB__ProjectDBData.cpp;
+// keep it in step with the class file.
+// REAL BASES: BShkbHkxDB__DBData at 00 as the exe's RTTI records them; their members and
+// virtual slots are inherited, not repeated here.
+// inherit.py: bases at BShkbHkxDB__DBData=0
+#pragma once
+#include <stddef.h>
+#include <stdint.h>
+#include "types/_nested.h"
+#include "skd.h"
+#include "types/BShkbHkxDB__DBData.h"
+
+struct hkbAnimationBindingSet;
+struct hkbProjectData;
+struct BShkbHkxDB__ProjectDBData;
+
+struct BShkbHkxDB__ProjectDBData_vtbl {
+    /* 000 */ void* vf0;
+    /* 001 */ void* vf1;
+    /* 002 */ void* vf2;
+    /* 003 */ void* vf3;
+    /* 004 */ void* vf4;
+    /* 005 */ void* vf5;
+    /* 006 */ void* vf6;
+    /* 007 */ void* vf7;
+    /* 008 */ void* vf8;
+    /* 009 */ void* vf9;
+    /* 00A */ void* vfA;
+    /* 00B */ void* QProjectData;  // src: LE_MAP
+    /* 00C */ void* PlatformPrepare;  // src: LE_MAP
+    /* 00D */ void* PlatformLoad;  // src: LE_MAP
+    /* 00E */ void* PlatformRelease;  // src: LE_MAP
+};
+static_assert(sizeof(BShkbHkxDB__ProjectDBData_vtbl) == 0x78, "BShkbHkxDB__ProjectDBData vtable");
+
+struct BShkbHkxDB__ProjectDBData : public BShkbHkxDB__DBData {
+    // virtual functions in retail slot order (implicit vtable pointer at 00)
+    virtual ~BShkbHkxDB__ProjectDBData();        // slot 000
+    virtual void QProjectData() override;               // slot 00B  retail: sub_140bc4cc0
+
+    // flat union member was: const BShkbHkxDB__ProjectDBData_vtbl* vtbl;   // classhdr: vtable access
+
+    clib::BSTArray<void> unk28;               // 28  BSTArray<void>
+    clib::BSTArray<void> unk40;               // 40  BSTArray<void>
+    uint8_t unk58[8];                         // 58  std::uint8_t [0x8]
+    uint64_t unk60;                           // 60  std::uint64_t
+    uint32_t unk68;                           // 68  std::uint32_t
+    unsigned char _pad_6C[0x4];
+    uint8_t unk70[8];                         // 70  std::uint8_t [0x8]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)
+    uint8_t unk78[4];                         // 78  std::uint8_t [0x4]
+    uint32_t unk7C;                           // 7C  std::uint32_t
+    unsigned char _pad_80[0x4];
+    uint32_t unk84;                           // 84  std::uint32_t
+    uint64_t unk88;                           // 88  std::uint64_t
+    unsigned char _pad_90[0x8];
+    uint64_t unk98;                           // 98  std::uint64_t
+    uint8_t unkA0[8];                         // A0  std::uint8_t [0x8]  // src: SHAPE (embedded object: its address taken at 2 sites in 2 functions, never read at +0; extent up to the next offset our code touches; no type evidence)
+    uint8_t unkA8[4];                         // A8  std::uint8_t [0x4]
+    uint32_t unkAC;                           // AC  std::uint32_t
+    unsigned char _pad_B0[0x4];
+    uint32_t unkB4;                           // B4  std::uint32_t
+    uint64_t unkB8;                           // B8  std::uint64_t
+    unsigned char _pad_C0[0x8];
+    uint64_t unkC8;                           // C8  std::uint64_t
+    clib::BSTArray<void> unkD0;               // D0  BSTArray<void>
+    clib::BSTArray<void> unkE8;               // E8  BSTArray<void>
+    uint8_t unk100[8];                        // 100  std::uint8_t [0x8]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)
+    uint8_t unk108[4];                        // 108  std::uint8_t [0x4]
+    uint32_t unk10C;                          // 10C  std::uint32_t
+    unsigned char _pad_110[0x4];
+    uint32_t unk114;                          // 114  std::uint32_t
+    uint64_t unk118;                          // 118  std::uint64_t
+    unsigned char _pad_120[0x8];
+    uint64_t unk128;                          // 128  std::uint64_t
+    clib::BSTArray<void> unk130;              // 130  BSTArray<void>
+    uint64_t identifier;                      // 148  std::uint64_t  // src: FO4_PDB +0x148 (old: unk148)
+    hkbAnimationBindingSet* animationBindingSet; // 150  (run time: hkbAnimationBindingSet)  // src: GUESS (confidence: medium) +0x150 (old: unk150)
+    void* characterPropertyIdMap;             // 158  // src: FO4_PDB +0x158 (old: unk158)
+    hkbProjectData* projectData;              // 160  (run time: hkbProjectData)  // src: GUESS (confidence: medium) +0x160 (old: unk160)
+    uint32_t loadedState;                     // 168  std::uint32_t  // src: FO4_PDB +0x168 (old: unk168)
+    unsigned char _pad_16C[0x4];
+    void* unk170;                             // 170
+    void* unk178;                             // 178
+
+    // ---- class methods (classhdr.py) ----
+    SKD_METHOD BShkbHkxDB__ProjectDBData* ProjectDBData(); // sub_140bc49c0
+    SKD_METHOD __int64 Destruct_140bc4b50();            // sub_140bc4b50
+    SKD_METHOD bool BeginPopulateHandles(void* arpHandleA__p); // sub_140bc4cd0
+    SKD_METHOD uint32_t EndPopulateHandles();           // sub_140bc4d70
+    SKD_METHOD void EndInit();                          // sub_140bc4ee0
+    SKD_METHOD bool BeginInit(unsigned long long* arInitData /* name src: FO4_PDB */); // sub_140bc4d90
+};
+
+static_assert(sizeof(BShkbHkxDB__ProjectDBData) == 0x180, "BShkbHkxDB__ProjectDBData layout");
+static_assert(offsetof(BShkbHkxDB__ProjectDBData, memSizeAndFlags) == 0x08, "BShkbHkxDB__ProjectDBData layout");
+static_assert(offsetof(BShkbHkxDB__ProjectDBData, unk0C) == 0x0C, "BShkbHkxDB__ProjectDBData layout");
+static_assert(offsetof(BShkbHkxDB__ProjectDBData, unk10) == 0x10, "BShkbHkxDB__ProjectDBData layout");
+static_assert(offsetof(BShkbHkxDB__ProjectDBData, unk18) == 0x18, "BShkbHkxDB__ProjectDBData layout");
+static_assert(offsetof(BShkbHkxDB__ProjectDBData, unk1C) == 0x1C, "BShkbHkxDB__ProjectDBData layout");
+static_assert(offsetof(BShkbHkxDB__ProjectDBData, unk20) == 0x20, "BShkbHkxDB__ProjectDBData layout");
+static_assert(offsetof(BShkbHkxDB__ProjectDBData, unk28) == 0x28, "BShkbHkxDB__ProjectDBData layout");
+static_assert(offsetof(BShkbHkxDB__ProjectDBData, unk40) == 0x40, "BShkbHkxDB__ProjectDBData layout");
+static_assert(offsetof(BShkbHkxDB__ProjectDBData, unk58) == 0x58, "BShkbHkxDB__ProjectDBData layout");
+static_assert(offsetof(BShkbHkxDB__ProjectDBData, unk60) == 0x60, "BShkbHkxDB__ProjectDBData layout");
+static_assert(offsetof(BShkbHkxDB__ProjectDBData, unk68) == 0x68, "BShkbHkxDB__ProjectDBData layout");
+static_assert(offsetof(BShkbHkxDB__ProjectDBData, unk70) == 0x70, "BShkbHkxDB__ProjectDBData layout");
+static_assert(offsetof(BShkbHkxDB__ProjectDBData, unk78) == 0x78, "BShkbHkxDB__ProjectDBData layout");
+static_assert(offsetof(BShkbHkxDB__ProjectDBData, unk7C) == 0x7C, "BShkbHkxDB__ProjectDBData layout");
+static_assert(offsetof(BShkbHkxDB__ProjectDBData, unk84) == 0x84, "BShkbHkxDB__ProjectDBData layout");
+static_assert(offsetof(BShkbHkxDB__ProjectDBData, unk88) == 0x88, "BShkbHkxDB__ProjectDBData layout");
+static_assert(offsetof(BShkbHkxDB__ProjectDBData, unk98) == 0x98, "BShkbHkxDB__ProjectDBData layout");
+static_assert(offsetof(BShkbHkxDB__ProjectDBData, unkA0) == 0xA0, "BShkbHkxDB__ProjectDBData layout");
+static_assert(offsetof(BShkbHkxDB__ProjectDBData, unkA8) == 0xA8, "BShkbHkxDB__ProjectDBData layout");
+static_assert(offsetof(BShkbHkxDB__ProjectDBData, unkAC) == 0xAC, "BShkbHkxDB__ProjectDBData layout");
+static_assert(offsetof(BShkbHkxDB__ProjectDBData, unkB4) == 0xB4, "BShkbHkxDB__ProjectDBData layout");
+static_assert(offsetof(BShkbHkxDB__ProjectDBData, unkB8) == 0xB8, "BShkbHkxDB__ProjectDBData layout");
+static_assert(offsetof(BShkbHkxDB__ProjectDBData, unkC8) == 0xC8, "BShkbHkxDB__ProjectDBData layout");
+static_assert(offsetof(BShkbHkxDB__ProjectDBData, unkD0) == 0xD0, "BShkbHkxDB__ProjectDBData layout");
+static_assert(offsetof(BShkbHkxDB__ProjectDBData, unkE8) == 0xE8, "BShkbHkxDB__ProjectDBData layout");
+static_assert(offsetof(BShkbHkxDB__ProjectDBData, unk100) == 0x100, "BShkbHkxDB__ProjectDBData layout");
+static_assert(offsetof(BShkbHkxDB__ProjectDBData, unk108) == 0x108, "BShkbHkxDB__ProjectDBData layout");
+static_assert(offsetof(BShkbHkxDB__ProjectDBData, unk10C) == 0x10C, "BShkbHkxDB__ProjectDBData layout");
+static_assert(offsetof(BShkbHkxDB__ProjectDBData, unk114) == 0x114, "BShkbHkxDB__ProjectDBData layout");
+static_assert(offsetof(BShkbHkxDB__ProjectDBData, unk118) == 0x118, "BShkbHkxDB__ProjectDBData layout");
+static_assert(offsetof(BShkbHkxDB__ProjectDBData, unk128) == 0x128, "BShkbHkxDB__ProjectDBData layout");
+static_assert(offsetof(BShkbHkxDB__ProjectDBData, unk130) == 0x130, "BShkbHkxDB__ProjectDBData layout");
+static_assert(offsetof(BShkbHkxDB__ProjectDBData, identifier) == 0x148, "BShkbHkxDB__ProjectDBData layout");
+static_assert(offsetof(BShkbHkxDB__ProjectDBData, animationBindingSet) == 0x150, "BShkbHkxDB__ProjectDBData layout");
+static_assert(offsetof(BShkbHkxDB__ProjectDBData, characterPropertyIdMap) == 0x158, "BShkbHkxDB__ProjectDBData layout");
+static_assert(offsetof(BShkbHkxDB__ProjectDBData, projectData) == 0x160, "BShkbHkxDB__ProjectDBData layout");
+static_assert(offsetof(BShkbHkxDB__ProjectDBData, loadedState) == 0x168, "BShkbHkxDB__ProjectDBData layout");
+static_assert(offsetof(BShkbHkxDB__ProjectDBData, unk170) == 0x170, "BShkbHkxDB__ProjectDBData layout");
+static_assert(offsetof(BShkbHkxDB__ProjectDBData, unk178) == 0x178, "BShkbHkxDB__ProjectDBData layout");

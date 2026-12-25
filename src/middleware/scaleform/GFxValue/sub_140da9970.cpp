@@ -1,0 +1,83 @@
+// name: GASRectangleObject::SetProperties  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.688; declared void GASRectangleObject::SetProperties(GASStringContext *,GASValue const * const))
+#include "types/GASRectangleObject.h"
+#include <stddef.h>
+
+namespace {
+// Struct_140da9970_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140da9970_a3 {
+    unsigned char _pad_0[0x20];
+    unsigned char unk20[0x20];          // 20  src: SHAPE (embedded object: address only)
+    unsigned char unk40[0x20];          // 40  src: SHAPE (embedded object: address only)
+    unsigned char unk60[0x8];           // 60  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140da9970_a3) == 0x68, "Struct_140da9970_a3 layout");
+}
+
+namespace {
+// Struct_140da9970_p: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140da9970_p {
+    unsigned char _pad_0[0x4F8];
+    char* unk4F8;  // 4F8
+};
+static_assert(sizeof(Struct_140da9970_p) == 0x500, "Struct_140da9970_p layout");
+}
+
+namespace {
+// Struct_140da9970_h: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140da9970_h {
+    unsigned char _pad_0[0x10];
+    int unk10;  // 10
+};
+static_assert(sizeof(Struct_140da9970_h) == 0x14, "Struct_140da9970_h layout");
+}
+
+struct Obj;
+extern "C" unsigned long long* GASStringManager_CreateConstStringNode(char* pool, const char* str, size_t len, unsigned flags);  // 140d09b20
+extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
+
+// sub_140da9970: reads "x","y","width","height" fields from a2's pool into a1+0x20 dispatcher, writing to a3 slots.
+extern "C" long long sub_140da9970(GASRectangleObject* a1, void** a2, Struct_140da9970_a3* a3) {
+    typedef long long (*VFn)(void*, void*, void**, char*, char*);
+    char* v4 = (char*)&a1->unk20;
+    char flag = 0;
+    Struct_140da9970_h* h;
+    long long result;
+
+    {
+        Struct_140da9970_p* p = (Struct_140da9970_p*)*a2;
+        flag = 0;
+        h = (Struct_140da9970_h*)GASStringManager_CreateConstStringNode(p->unk4F8, "x", 1, 0);
+        ++h->unk10;
+        (*(VFn*)(*(char**)v4 + 0x50))(v4, a2, (void**)&h, (char*)a3, &flag);
+        int* rc = &h->unk10;
+        if ((*rc)-- == 1) GASStringNode_ReleaseNode((Obj*)h);
+    }
+    {
+        Struct_140da9970_p* p = (Struct_140da9970_p*)*a2;
+        flag = 0;
+        h = (Struct_140da9970_h*)GASStringManager_CreateConstStringNode(p->unk4F8, "y", 1, 0);
+        ++h->unk10;
+        (*(VFn*)(*(char**)v4 + 0x50))(v4, a2, (void**)&h, (char*)&a3->unk20, &flag);
+        int* rc = &h->unk10;
+        if ((*rc)-- == 1) GASStringNode_ReleaseNode((Obj*)h);
+    }
+    {
+        Struct_140da9970_p* p = (Struct_140da9970_p*)*a2;
+        flag = 0;
+        h = (Struct_140da9970_h*)GASStringManager_CreateConstStringNode(p->unk4F8, "width", 5, 0);
+        ++h->unk10;
+        (*(VFn*)(*(char**)v4 + 0x50))(v4, a2, (void**)&h, (char*)&a3->unk40, &flag);
+        int* rc = &h->unk10;
+        if ((*rc)-- == 1) GASStringNode_ReleaseNode((Obj*)h);
+    }
+    {
+        Struct_140da9970_p* p = (Struct_140da9970_p*)*a2;
+        flag = 0;
+        h = (Struct_140da9970_h*)GASStringManager_CreateConstStringNode(p->unk4F8, "height", 6, 0);
+        ++h->unk10;
+        result = (*(VFn*)(*(char**)v4 + 0x50))(v4, a2, (void**)&h, (char*)&a3->unk60, &flag);
+        int* rc = &h->unk10;
+        if ((*rc)-- == 1) GASStringNode_ReleaseNode((Obj*)h);
+    }
+    return result;
+}

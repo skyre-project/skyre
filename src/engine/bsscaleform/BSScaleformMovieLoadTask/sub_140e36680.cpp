@@ -1,0 +1,52 @@
+#include "skd_ints.h"
+// name: ApplyRecordDepthToObjects  // src: GUESS (confidence: low) (scans records for tag 3, computes a float, then ORs flag 4 and stores a short stamp into each object)
+// sub_140e36680: scan a 24-byte record array for tag 3, query sub_140e36e10 (BSScaleform::ParseFloat) for a float, and flag/stamp each object in a2 when it is nonzero.
+
+namespace {
+// Struct_140e36680_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140e36680_obj {
+    unsigned char _pad_0[0x5A];
+    short unk5A;  // 5A
+    unsigned char _pad_5C[0x6];
+    unsigned short unk62;  // 62
+    unsigned char _pad_64[0x4];
+};
+static_assert(sizeof(Struct_140e36680_obj) == 0x68, "Struct_140e36680_obj layout");
+}
+
+namespace {
+// Struct_140e36680_objects: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140e36680_objects {
+    long long unk00;                    // 00
+    long long unk08;                    // 08
+};
+static_assert(sizeof(Struct_140e36680_objects) == 0x10, "Struct_140e36680_objects layout");
+}
+extern "C" __int64 BSScaleform_ParseFloat(float* out, void* a, void* b);  // 140e36e10
+
+extern "C" __int64 sub_140e36680(__int64 unusedCtx /* src: GUESS (low) */, Struct_140e36680_objects* objects /* src: GUESS (medium) */, Struct_140e36680_objects* recordRange /* src: GUESS (medium) */) {
+    u64 objIndex = 0;  // src: GUESS (medium)
+    char* record = (char*)recordRange->unk00;  // src: GUESS (medium)
+    __int64 ret = 0;  // src: GUESS (medium)
+    if (*(int*)record != 2 || (ret = 1, (unsigned __int64)recordRange->unk08 >= 2)) {
+        if (*(int*)(record + 24 * ret) == 3) {
+            __int64 dataB = *(__int64*)(record + 24 * ret + 0x10 + 8);  // src: GUESS (low)
+            __int64 dataA = *(__int64*)(record + 24 * ret + 0x8);  // src: GUESS (low)
+            float depth = 0.0f;  // src: GUESS (medium)
+            ret = BSScaleform_ParseFloat(&depth, (void*)dataA, (void*)dataB);  // src: GUESS (low)
+            if (depth != 0.0f) {
+                if (objects->unk08) {
+                    int stamp = depth;  // src: GUESS (medium)
+                    do {
+                        ret = objects->unk00;
+                        Struct_140e36680_obj* obj = (Struct_140e36680_obj*)*(__int64*)(objects->unk00 + 8 * objIndex);  // src: GUESS (medium)
+                        objIndex++;
+                        obj->unk62 |= 4;
+                        obj->unk5A = stamp;
+                    } while (objIndex < (unsigned __int64)objects->unk08);
+                }
+            }
+        }
+    }
+    return ret;  // src: GUESS (low)
+}

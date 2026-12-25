@@ -1,0 +1,79 @@
+// name: GHashSetBase<GThread*>::add  // src: GUESS (confidence: medium) (makes the table larger when needed and puts a thread into its chained place)
+// sub_140e13550: Scaleform hash table insert with coalesced chaining
+#include <stdint.h>
+
+extern "C" void* GHashSetBase_void_SetRawCapacity(void** a1, void* a2, unsigned long long a3);  // 140e15110
+
+namespace {
+struct Entry {
+    uint64_t nextInChain;
+    uint64_t hashValue;
+    uint64_t key;
+};
+
+struct Table {
+    uint64_t entryCount;
+    uint64_t sizeMask;
+    Entry entries[1];
+};
+}  // namespace
+
+extern "C" uint64_t sub_140e13550(void** a1, void* a2, const unsigned long long* a3, uint64_t a4) {
+    Table* t = (Table*)*a1;
+    uint64_t newCap;
+    if (!t) {
+        newCap = 8;
+        GHashSetBase_void_SetRawCapacity(a1, a2, newCap);
+    } else {
+        uint64_t mask = t->sizeMask;
+        if (t->entryCount * 5 > mask * 4 + 4) {
+            newCap = mask * 2 + 2;
+            GHashSetBase_void_SetRawCapacity(a1, a2, newCap);
+        }
+    }
+
+    t = (Table*)*a1;
+    uint64_t index = a4 & t->sizeMask;
+    t->entryCount++;
+    t = (Table*)*a1;
+
+    Entry* e = &t->entries[index];
+    uint64_t next = e->nextInChain;
+    uint64_t val;
+
+    if (next == (uint64_t)-2) {
+        e->nextInChain = -1;
+        val = *a3;
+    } else {
+        uint64_t emptyIdx = index;
+        do {
+            emptyIdx = (emptyIdx + 1) & t->sizeMask;
+        } while (t->entries[emptyIdx].nextInChain != (uint64_t)-2);
+
+        Entry* emptyEntry = &t->entries[emptyIdx];
+        uint64_t naturalIdx = e->hashValue;
+        if (naturalIdx == index) {
+            emptyEntry->nextInChain = next;
+            emptyEntry->hashValue = e->hashValue;
+            emptyEntry->key = e->key;
+            val = *a3;
+            e->nextInChain = emptyIdx;
+        } else {
+            uint64_t curr = naturalIdx;
+            unsigned long long* pNext = &t->entries[curr].nextInChain;
+            for (curr = *pNext; curr != index; curr = *pNext) {
+                pNext = &t->entries[curr].nextInChain;
+            }
+            emptyEntry->nextInChain = next;
+            emptyEntry->hashValue = e->hashValue;
+            emptyEntry->key = e->key;
+            *pNext = emptyIdx;
+            val = *a3;
+            e->nextInChain = -1;
+        }
+    }
+
+    e->key = val;
+    e->hashValue = index;
+    return val;
+}

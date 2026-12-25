@@ -1,0 +1,48 @@
+// name: BSScript::Variable::CopyFrom  // src: GUESS (confidence: medium) (copies tagged 16-byte value, IncRefs object payload when tag==1, sets aux at +0x18)
+#include "skd_ints.h"
+struct BSScript__Object;
+// sub_1414c9a20: copy a tagged 16-byte value into dst (tag at +8, payload at +0x10), set +0x18 = aux.
+
+namespace {
+// Struct_1414c9a20_srcTag: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1414c9a20_srcTag {
+    int unk00;  // 00
+    unsigned char _pad_4[0x4];
+    unsigned long long unk08;  // 08
+};
+static_assert(sizeof(Struct_1414c9a20_srcTag) == 0x10, "Struct_1414c9a20_srcTag layout");
+}
+
+namespace {
+// Struct_1414c9a20_dst: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1414c9a20_dst {
+    unsigned long long unk00;           // 00
+    int unk08;                          // 08
+    unsigned char _pad_C[0x4];
+    long long unk10;                    // 10
+    long long unk18;                    // 18
+};
+static_assert(sizeof(Struct_1414c9a20_dst) == 0x20, "Struct_1414c9a20_dst layout");
+}
+extern "C" unsigned int BSScript_Object_IncRef(BSScript__Object* p);  // 14148eeb0
+
+extern "C" long long sub_1414c9a20(Struct_1414c9a20_dst* dst /* src: GUESS (medium) */, s64 aux /* src: GUESS (low) */, u64* srcValue /* src: GUESS (medium) */, Struct_1414c9a20_srcTag* srcTag /* src: GUESS (medium) */) {
+    dst->unk00 = *srcValue;
+    int tag = srcTag->unk00;  // src: GUESS (medium)
+    dst->unk08 = tag;
+    if (tag == 1) {
+        unsigned long long payload = srcTag->unk08 & ~1ULL;  // src: GUESS (medium)
+        dst->unk10 = payload;
+        if (payload)
+            BSScript_Object_IncRef((BSScript__Object*)payload);  // BSScript::Object::IncRef on refcounted payload
+        long long value = srcTag->unk08;  // src: GUESS (medium)
+        dst->unk10 = value;
+        dst->unk18 = aux;
+        return value;  // src: GUESS (low)
+    } else {
+        long long value = srcTag->unk08;  // src: GUESS (medium)
+        dst->unk10 = value;
+        dst->unk18 = aux;
+        return value;  // src: GUESS (low)
+    }
+}

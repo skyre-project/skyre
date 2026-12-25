@@ -1,0 +1,71 @@
+// name: BSPlatform::CreateContentFolders  // src: GUESS (confidence: low) (puts the content folder's path together and makes the folder; -1 without an argument)
+#include "types/MemoryManager.h"
+#include <stdint.h>
+#include "global_names.h"  // global names
+
+extern "C" int FormatString_27190(void* a, const char* fmt, ...);  // 140127190
+extern "C" char* BSstristr(char* a1, char* a2);  // 140226a70
+
+extern "C" char DAT_141b58020;
+extern "C" const char* DAT_1420d4e10;
+extern "C" const char* DAT_1420d4e18;
+extern "C" const char* DAT_1420d4e20;
+extern "C" char DAT_14369a810[];
+extern "C" volatile int DAT_14369ac98;
+
+namespace {
+struct LocalBSString {
+    char* data;
+    uint32_t sizeCap;
+    uint32_t pad;
+
+    __forceinline LocalBSString() : data(nullptr), sizeCap(0) {}
+    __forceinline ~LocalBSString() {
+        if (data) {
+            if (MemoryManager_Instance_uiinitFence != 2)
+                ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
+            ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(data, false);
+        }
+    }
+};
+}  // namespace
+
+extern "C" uint32_t sub_14125bce0(char* a1) {
+    if (!a1)
+        return 0xFFFFFFFF;
+
+    uint32_t res = 0;
+    LocalBSString s;
+    FormatString_27190(&s, "%s%s%s", DAT_1420d4e20, DAT_1420d4e10, DAT_1420d4e20);
+
+    char* def = &str_Empty_19;
+    char* arg = def;
+    char* buf = s.data;
+    if (buf)
+        arg = buf;
+
+    if (!BSstristr(a1, arg)) {
+        FormatString_27190(&s, "%s%s%s", DAT_1420d4e20, DAT_1420d4e18, DAT_1420d4e20);
+        buf = s.data;
+        if (buf)
+            def = buf;
+        if (!BSstristr(a1, def)) {
+            if (buf) {
+                if (MemoryManager_Instance_uiinitFence != 2)
+                    ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
+                ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(buf, false);
+            }
+            s.data = nullptr;
+            return 0xFFFFFFFF;
+        }
+        res = 1;
+    }
+
+    if (buf) {
+        if (MemoryManager_Instance_uiinitFence != 2)
+            ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
+        ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(buf, false);
+    }
+    s.data = nullptr;
+    return res;
+}

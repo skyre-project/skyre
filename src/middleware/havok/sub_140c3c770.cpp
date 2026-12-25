@@ -1,0 +1,95 @@
+// name: hkBinaryPackfileReader_LoadOnHeap  // src: GUESS (confidence: medium) (copies the packfile's sections into one block, applies the fixups and returns an hkNativeResource)
+// Reconstruct sub_140c3c770: serialize object and wrap in hkNativeResource
+#include "types/hkMemoryAllocator.h"
+#include "types/hkMemoryRouter.h"
+#include "types/hkTypeInfoRegistry.h"
+#include <windows.h>
+#include <stdint.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140c3c770_data: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140c3c770_data {
+    unsigned char _pad_0[0x28];
+    void* unk28;  // 28
+};
+static_assert(sizeof(Struct_140c3c770_data) == 0x30, "Struct_140c3c770_data layout");
+}
+
+namespace {
+// Struct_140c3c770_res: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140c3c770_res {
+    void* unk00;                        // 00
+    unsigned short unk08;               // 08
+    unsigned char _pad_A[0x6];
+    unsigned long long unk10;           // 10
+    unsigned int unk18;                 // 18
+    unsigned int unk1C;                 // 1C
+    void* unk20;                        // 20
+    void* unk28;                        // 28
+};
+static_assert(sizeof(Struct_140c3c770_res) == 0x30, "Struct_140c3c770_res layout");
+}
+
+namespace {
+struct ArrData {
+    char* data;
+    int size;
+    int capAndFlags;
+};
+}
+
+extern "C" __int64 hkNativePackfileUtils_getRequiredSize(void* a1);  // 140c3c8c0
+extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
+extern "C" void* hkNativePackfileUtils_LoadSections(void* a1, int a2, char* a3, int a4, void* a5);  // 140c3c950
+extern "C" void hkArray_char_hkContainerHeapAllocator_swap(char* a, char* b);  // 140c3d890
+
+extern "C" void** off_1420bce08[];
+extern "C" unsigned int DAT_14325a844;
+extern "C" char vtbl_141a12088[];
+
+struct Opaque_140c3c770_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
+extern "C" void* sub_140c3c770(Opaque_140c3c770_a1* a1, int a2, hkTypeInfoRegistry* a3) {
+    ArrData arr;
+    arr.capAndFlags = 0x80000000;
+    char* buf = nullptr;
+    arr.data = nullptr;
+    arr.size = 0;
+
+    int reqSize = hkNativePackfileUtils_getRequiredSize(a1);
+    if (reqSize > 0) {
+        int allocCount = reqSize < 0 ? 0 : reqSize;
+        hkArrayUtil_reserve(off_1420bce08, &arr, allocCount, 1);
+        buf = arr.data;
+    }
+    arr.size = reqSize;
+
+    void* resObj = hkNativePackfileUtils_LoadSections(a1, a2, buf, reqSize, a3);
+
+    hkMemoryRouter* tlsPtr = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    hkMemoryAllocator* memAlloc = tlsPtr->heap;
+    Struct_140c3c770_res* res = (Struct_140c3c770_res*)(char*)memAlloc->blockAlloc(0x30);
+
+    res->unk08 = 0x30;
+    void* typeName = *(void**)((Struct_140c3c770_data*)arr.data)->unk28;
+    *(uint32_t*)&res->unk08 = 0x1FFFF;
+    res->unk00 = vtbl_141a12088;
+    res->unk10 = 0;
+    res->unk18 = 0;
+    res->unk1C = 0x80000000;
+    res->unk20 = resObj;
+    res->unk28 = typeName;
+
+    hkArray_char_hkContainerHeapAllocator_swap((char*)&res->unk10, (char*)&arr);
+
+    int cap = arr.capAndFlags;
+    arr.size = 0;
+    if (cap >= 0) {
+        (*(void(__fastcall**)(void***, char*, int))((char*)*off_1420bce08 + 0x20))(
+            off_1420bce08,
+            arr.data,
+            cap & 0x3FFFFFFF);
+    }
+
+    return res;
+}

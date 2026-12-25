@@ -1,0 +1,72 @@
+// name: AppendPoolNode  // src: GUESS (confidence: low) (appends a 0x808-byte block-pooled node to list tail, sets header type and flags)
+// Appends a 0x808-byte node to the list at a1->+8 (reusing a free node or allocating via sub_140ce3f70), fills its header fields, and returns it.
+#include "types/BSNavmesh.h"
+#include "types/Struct_14124fc10.h"
+#include "types/Struct_14124b080.h"
+#include "array_element.h"
+#include <windows.h>
+#include <stdint.h>
+
+namespace {
+// Struct_14124fc10_a1_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_14124fc10_a1_el {
+    unsigned char unk00[0xC];  // 00
+};
+}
+
+namespace {
+// Struct_14124fc10_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_14124fc10_node {
+    unsigned short unk00;               // 00
+    char unk02;                         // 02
+    char unk03;                         // 03
+    char unk04;                         // 04
+    char unk05;                         // 05
+    unsigned char _pad_6[0x2];
+    unsigned char unk08[0x7F8];         // 08
+    void* unk800;                       // 800
+};
+static_assert(sizeof(Struct_14124fc10_node) == 0x808, "Struct_14124fc10_node layout");
+}
+
+extern "C" char* AllocateFromScrapHeap(char* pool /* src: GUESS (low) */, char* size /* src: GUESS (low) */);  // 140ce3f70: returns the new block
+extern "C" char sub_14124fa90(void* list /* src: GUESS (low) */, void* entry /* src: GUESS (low) */);
+
+extern "C" char* sub_14124fc10(Struct_14124b080* self /* src: GUESS (medium) */, unsigned short nodeType /* src: GUESS (low) */, char flagA /* src: GUESS (low) */, char flagB /* src: GUESS (low) */, char flagC /* src: GUESS (low) */) {
+    Struct_14124fc10* pool = self->unk08;  // src: GUESS (medium)
+    Struct_14124fc10_node* curBlock = (Struct_14124fc10_node*)pool->unk18;  // src: GUESS (medium)
+    Struct_14124fc10_node* node;  // src: GUESS (medium)
+    if (!curBlock || (node = (Struct_14124fc10_node*)pool->unk28, (char*)node == (char*)&curBlock->unk800)) {
+        // current block is full or missing: take a free block or allocate a new one
+        node = (Struct_14124fc10_node*)pool->unk20;
+        if (node)
+            pool->unk20 = node->unk800;
+        else {
+            node = (Struct_14124fc10_node*)AllocateFromScrapHeap((char*)pool, (char*)0x808);  // src: GUESS (low)
+        }
+        node->unk800 = 0;
+        *(char**)pool->unk10 = (char*)node;
+        pool->unk10 = &node->unk800;
+        {
+            bool wasEmpty = pool->unk30 == nullptr;  // src: GUESS (medium)
+            pool->unk18 = node;
+            pool->unk28 = node;
+            if (wasEmpty)
+                pool->unk30 = node;
+        }
+    }
+    ++pool->unk38;
+    pool->unk28 = &node->unk08;
+    node->unk04 = flagC;
+    node->unk00 = nodeType;
+    node->unk02 = flagA;
+    node->unk03 = flagB;
+    *(unsigned short*)&node->unk05 = 0;
+    if (flagB || flagC)
+        node->unk05 = 1;
+    else {
+        char* entry = (char*)((BSNavmesh*)self->navmesh)->vertices.data;  // src: GUESS (low)
+        node->unk05 = sub_14124fa90(self, (char*)ARRAY_ELEMENT(Struct_14124fc10_a1_el, entry, (unsigned)nodeType));  // src: GUESS (low)
+    }
+    return (char*)node;  // src: GUESS (low)
+}

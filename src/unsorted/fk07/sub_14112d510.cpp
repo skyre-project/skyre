@@ -1,0 +1,22 @@
+// name: MarkParentChainDirty  // src: GUESS (confidence: low) (walks the +0x00 link until null, setting byte +0x3D, stopping at already-set nodes)
+// sub_14112d510: walks parent chain at +0x00 setting byte flag at +0x3D until null or already set
+struct Opaque_14112d510_a1;
+
+namespace {
+// Struct_14112d510_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_14112d510_a2 {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x35];
+    char unk3D;  // 3D
+    unsigned char _pad_3E[0x2];
+};
+static_assert(sizeof(Struct_14112d510_a2) == 0x40, "Struct_14112d510_a2 layout");
+}
+extern "C" void sub_14112d510(Opaque_14112d510_a1* a1, Struct_14112d510_a2* a2) {
+    (void)a1;
+    for (; a2; a2 = (Struct_14112d510_a2*)a2->unk00) {
+        if (a2->unk3D != 0)
+            break;
+        a2->unk3D = 1;
+    }
+}

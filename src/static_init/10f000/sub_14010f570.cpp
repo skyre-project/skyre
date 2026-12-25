@@ -1,0 +1,24 @@
+// name: FreeEntryRange  // src: GUESS (confidence: medium) (loops a3 16-byte slots from index a2, frees non-null pointers via MemoryManager::Deallocate, zeroes )
+// Walks a0 slots of 16 bytes starting at index a2, frees each non-null pointer via the MM singleton, and zeroes the slot.
+#include "types/MemoryManager.h"
+#include "global_names.h"  // global names
+extern "C" MemoryManager DAT_14369a810;
+extern "C" volatile int DAT_14369ac98;
+
+extern "C" void sub_14010f570(char* a1, unsigned int a2, unsigned int a3) {
+  if (a3) {
+    char* p = *(char**)a1 + ((unsigned long long)a2 << 4);
+    unsigned int n = a3;
+    do {
+      void* v = *(void**)p;
+      if (v) {
+        if (MemoryManager_Instance_uiinitFence != 2)
+          MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
+        MemoryManager_Instance_cbuffer.Deallocate(v, 0);
+      }
+      *(void**)p = 0;
+      p += 16;
+      --n;
+    } while (n);
+  }
+}

@@ -1,0 +1,118 @@
+// name: BSResponse<BSFixedString,Actor,BSFixedString,DoNothingUnhandledPolicy>::handleEventHelper  // src: FO4_PDB (BSResponse<BSFixedString,Actor,BSFixedString,DoNothingUnhandledPolicy>::handleEventHelper, confidence: medium; stands at the same place in 1 paired function; 3 neighbours of the same source file paired; size 0.91; callees same 0, other 0)
+// Recursive hash-bucket lookup: finds key in chain, invokes vfunc+8 on the value (refcounted), else recurses into parent table at +0x40.
+#include "engine_slots.h"
+#include "types/IHandlerFunctor.h"
+#include "polymorphic_object.h"
+#include "types/Character.h"
+#include "types/BSResponse.h"
+#include "types/BSAnimationGraphEvent.h"
+#include <intrin.h>
+
+namespace {
+// Struct_RefRel_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_RefRel_p {
+    unsigned char _pad_0[0x8];
+    unsigned char unk08[0x8];  // 08
+};
+}
+
+namespace {
+// Struct_1406c4370_value: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1406c4370_value {
+    unsigned char _pad_0[0x8];
+    int unk08;  // 08
+};
+static_assert(sizeof(Struct_1406c4370_value) == 0xC, "Struct_1406c4370_value layout");
+}
+
+// Opaque_1406c4370_arg2: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_1406c4370_arg2;
+
+namespace {
+// Struct_1406c4370_flagPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1406c4370_flagPtr {
+    unsigned char unk00;  // 00
+    unsigned char _pad_1[0x7];
+};
+static_assert(sizeof(Struct_1406c4370_flagPtr) == 0x8, "Struct_1406c4370_flagPtr layout");
+}
+
+namespace {
+// Struct_1406c4370_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1406c4370_table {
+    unsigned char _pad_0[0x1C];
+    unsigned int unk1C;  // 1C
+    unsigned char _pad_20[0x8];
+    void* unk28;  // 28
+    unsigned char _pad_30[0x8];
+    void* unk38;                        // 38
+    void* unk40;                        // 40
+};
+static_assert(sizeof(Struct_1406c4370_table) == 0x48, "Struct_1406c4370_table layout");
+}
+
+namespace {
+// Struct_1406c4370_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1406c4370_node {
+    unsigned long long unk00;           // 00
+    void* unk08;                        // 08
+    void* unk10;                        // 10
+};
+static_assert(sizeof(Struct_1406c4370_node) == 0x18, "Struct_1406c4370_node layout");
+}
+
+extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0
+extern "C" unsigned char sub_1406c4370(Struct_1406c4370_table* table /* src: GUESS (medium) */, BSAnimationGraphEvent* key /* src: GUESS (medium) */, Character* arg1 /* src: GUESS (low) */, Opaque_1406c4370_arg2* arg2 /* src: GUESS (low) */, Struct_1406c4370_flagPtr* okFlag /* src: GUESS (medium) */);
+
+namespace {
+struct RefRel {
+    char* p = nullptr;
+    ~RefRel() {
+        if (p && _InterlockedExchangeAdd((volatile long*)&((Struct_RefRel_p*)p)->unk08[0], -1) == 1)
+            ((PolymorphicObject*)p)->DeletingDtor(1);
+    }
+};
+}
+
+extern "C" unsigned char sub_1406c4370(Struct_1406c4370_table* table /* src: GUESS (medium) */, BSAnimationGraphEvent* key /* src: GUESS (medium) */, Character* arg1 /* src: GUESS (low) */, Opaque_1406c4370_arg2* arg2 /* src: GUESS (low) */, Struct_1406c4370_flagPtr* okFlag /* src: GUESS (medium) */) {
+    unsigned char result = 0;  // src: GUESS (medium)
+    Struct_1406c4370_flagPtr* flagPtr = okFlag;  // src: GUESS (medium)
+    okFlag->unk00 = 1;
+    RefRel refHold;  // src: GUESS (low)
+    char* target = nullptr;  // src: GUESS (medium)
+    // Hash the key into the bucket array (scratch written through &okFlag).
+    BSCRC32_CRC_8Bytes(&okFlag, (unsigned long long)key->tag.data);
+    char* buckets = (char*)table->unk38;  // src: GUESS (medium)
+    Struct_1406c4370_node* node = nullptr;  // src: GUESS (medium)
+    if (buckets) {
+        unsigned long long bucketIndex = (unsigned long long)(table->unk1C - 1) & (unsigned long long)*(unsigned*)&okFlag;  // src: GUESS (medium)
+        node = &((Struct_1406c4370_node*)buckets)[bucketIndex];
+    }
+    if (!node || !node->unk10)
+        goto notFound;
+    while (node->unk00 != (unsigned long long)key->tag.data) {
+        node = (Struct_1406c4370_node*)node->unk10;
+        if ((char*)node == (char*)table->unk28)
+            goto notFound;
+    }
+    {
+        Struct_1406c4370_value* value = (Struct_1406c4370_value*)node->unk08;  // src: GUESS (medium)
+        if (value) {
+            target = (char*)value;
+            refHold.p = (char*)value;
+            // Take a reference so the value stays alive during the call.
+            _InterlockedIncrement((volatile long*)&value->unk08);
+        }
+        result = ((unsigned char (*)(void*, void*, void*))(*(IHandlerFunctor_vtbl**)target)->executeHandler)(target, arg1, arg2);
+    }
+    goto done;
+notFound: {
+    BSResponse* parent = (BSResponse*)table->unk40;  // src: GUESS (medium)
+    if (parent)
+        result = sub_1406c4370((Struct_1406c4370_table*)parent, key, arg1, arg2, flagPtr);
+    else
+        flagPtr->unk00 = 0;
+}
+done:
+    return result;
+}

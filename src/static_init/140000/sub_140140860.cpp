@@ -1,0 +1,39 @@
+// name: InfiniteList::~InfiniteList  // src: GUESS (confidence: high) (scalar deleting dtor: sets vtable, frees buffer at +0x58, calls base dtor sub_1415e7980, frees self )
+// InfiniteList scalar deleting destructor (sub_140140860)
+#include "types/UI_element.h"
+#include "types/InfiniteList.h"
+#include <windows.h>
+#include <stdint.h>
+#include "global_names.h"  // global names
+
+extern "C" char DAT_141b5b218[];
+extern "C" void operator_delete_sized();  // 1415a743c
+extern "C" void _invalid_parameter_noinfo_noreturn();
+
+namespace {
+__forceinline void free_mem(void* p) {
+    ((void (*)(void*))&operator_delete_sized)(p);
+}
+}
+
+extern "C" void* sub_140140860(InfiniteList* a1, char a2) {
+    *(void**)a1 = (void*)InfiniteList_vftable;
+    void* v = a1->unk58;
+    if (v) {
+        unsigned long long d = (*(unsigned long long*)&a1->unk68 - (unsigned long long)v) & 0xFFFFFFFFFFFFFFF8ULL;
+        if (d >= 0x1000) {
+            unsigned long long t = (unsigned long long)v - *(unsigned long long*)((char*)v - 8) - 8;
+            if (t > 0x1F)
+                _invalid_parameter_noinfo_noreturn();
+            v = *(void**)((char*)v - 8);
+        }
+        free_mem(v);
+        a1->unk58 = 0;
+        a1->unk60 = 0;
+        a1->unk68 = 0;
+    }
+    a1->UI_element::Destruct();
+    if (a2 & 1)
+        free_mem((void*)a1);
+    return ((void*)a1);
+}

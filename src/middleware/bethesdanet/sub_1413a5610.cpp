@@ -1,0 +1,32 @@
+// name: bnet_std::Functional::CopyableCallable::Move_1413a5610  // src: GUESS (confidence: medium) (moves the stored value into a new callable, in the caller's buffer when it fits, and returns it)
+// sub_1413a5610: moves 16-byte result of sub_1413a4330 into *a2, zeroes source, runs stored cleanup fn if set.
+
+namespace {
+// Struct_1413a5610_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1413a5610_a1 {
+    unsigned char _pad_0[0x8];
+    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1413a5610_a1) == 0x10, "Struct_1413a5610_a1 layout");
+}
+extern "C" void* bnet_std_Functional_ctor_a4330(void* out, void* self, void* a3, unsigned long long a4);  // 1413a4330
+
+namespace {
+struct Tmp16 {
+    unsigned long long v;
+    void (*fn)(unsigned long long);
+    ~Tmp16() {
+        if (fn) fn(v);
+    }
+};
+}
+
+extern "C" unsigned long long* sub_1413a5610(Struct_1413a5610_a1* self /* src: GUESS (medium) */, unsigned long long* out /* src: GUESS (medium) */, void* a3, unsigned long long a4) {
+    Tmp16 t;
+    unsigned long long* functional = (unsigned long long*)bnet_std_Functional_ctor_a4330(&t, &self->unk08, a3, a4);
+    out[0] = functional[0];
+    out[1] = functional[1];
+    functional[0] = 0;
+    functional[1] = 0;
+    return out;
+}

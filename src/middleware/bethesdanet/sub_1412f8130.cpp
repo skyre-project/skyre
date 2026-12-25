@@ -1,0 +1,12 @@
+// name: bnet::Log_BDK_Engine_State  // src: GUESS (confidence: medium) (when its level is on, logs the formatted text in the category BDK_Engine_State)
+#include <stdint.h>
+extern "C" void bnet_Logger_Write(void*, unsigned int, const char*, char*, char*);  // 14128c3f0
+extern "C" char DAT_1420d5018;
+extern "C" unsigned int DAT_143351354;
+extern "C" char str_141ae6398[];
+// BDK engine state dump: forwards varargs to sub_14128c3f0 when enabled.
+extern "C" void sub_1412f8130(void* object /* src: GUESS (low) */, char* a2, ...) {
+    char* va = (char*)&a2 + 8;
+    if (DAT_1420d5018)
+        bnet_Logger_Write(object, DAT_143351354, str_141ae6398, a2, va);
+}

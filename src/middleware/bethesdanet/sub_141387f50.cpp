@@ -1,0 +1,34 @@
+// name: bnet_std::Functional::CopyableCallable::Move_141387f50  // src: GUESS (confidence: medium) (moves the stored value into a new callable, in the caller's buffer when it fits, and returns it)
+// Moves a 16-byte pair out of sub_141386340(this+8) into *out, clears the source, runs the temp's cleanup fn if set.
+#include <windows.h>
+#include <stdint.h>
+
+namespace {
+// Struct_141387f50_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141387f50_self {
+    unsigned char _pad_0[0x8];
+    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_141387f50_self) == 0x10, "Struct_141387f50_self layout");
+}
+
+extern "C" void** bnet_std_Functional_ctor_86340(void* tmp, void* src, void* a3, unsigned long long a4);  // 141386340
+
+extern "C" void* sub_141387f50(Struct_141387f50_self* self, unsigned long long* out, void* a3, unsigned long long a4) {
+    try {
+        struct Tmp {
+            void* obj;
+            void (*fn)(void*);
+        } t;
+        unsigned long long* v5 = (unsigned long long*)bnet_std_Functional_ctor_86340(&t, &self->unk08, a3, a4);
+        out[0] = v5[0];
+        out[1] = v5[1];
+        v5[0] = 0;
+        v5[1] = 0;
+        if (t.fn)
+            t.fn(t.obj);
+        return out;
+    } catch (...) {
+        throw;
+    }
+}

@@ -1,0 +1,131 @@
+// MovementArbitrationMaxWeight: the methods of the class, one per function of the original (docs/code-layout.md).
+// Layout: types/MovementArbitrationMaxWeight.h
+#include "engine_slots.h"
+#include "types/WeightedModifierVisitor.h"
+#include "polymorphic_object.h"
+#include "types/MovementArbitrationMaxWeight.h"
+#include "types/VisitReturnData.h"
+#include <intrin.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_RefRelease_v: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_RefRelease_v {
+    unsigned char _pad_0[0x8];
+    unsigned char unk08[0x8];  // 08
+};
+}
+
+namespace {
+// Struct_1411fdd50_candRef: the fields this code uses; src: SHAPE (2 accesses, class not known)
+struct Struct_1411fdd50_candRef {
+    unsigned char _pad_0[0x8];
+    unsigned char unk08[0x8];  // 08
+};
+}
+
+namespace {
+// Struct_1411fdd50_outRef: the fields this code uses; src: SHAPE (2 accesses, class not known)
+struct Struct_1411fdd50_outRef {
+    unsigned char _pad_0[0x8];
+    unsigned char unk08[0x8];  // 08
+};
+}
+extern "C" char DAT_141ac12e0[];
+extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
+extern "C" char DAT_141ac1328[];
+namespace {
+struct RefRelease {
+    long long* slot;  // src: GUESS (medium)
+    ~RefRelease() {
+        long long v = *slot;
+        if (v && _InterlockedExchangeAdd((volatile long*)&((Struct_RefRelease_v*)v)->unk08[0], -1) == 1)
+            ((PolymorphicObject*)v)->DeletingDtor(1);
+    }
+};
+}
+
+// sub_1411fda90  name: MovementArbitrationMaxWeight<BSTSmartPointer<IMovementParameters,BSTSmartPointerIntrusiveRefCount> >::`scalar deleting destructor'  // src: FO4_PDB (MovementArbitrationMaxWeight<BSTSmartPointer<IMovementParameters,BSTSmartPointerIntrusiveRefCount> >::`scalar deleting destructor', vtable sim 0.73)
+MovementArbitrationMaxWeight* MovementArbitrationMaxWeight::DeletingDtor_BSTSmartPointer(char flags /* src: GUESS (low) */) {
+    SKD_FN(1411fda90);
+    *(char**)this = MovementArbitrationScheme_BSTSmartPointer_IMovementParameters_BSTSmartPointerIntrusiveRefCou_vftable;
+    // bit 0 requests freeing the object (0x10 bytes)
+    if ((flags & 1) != 0)
+        operator_delete_sized(this, 0x10);
+    return this;  // src: GUESS (low)
+}
+
+// sub_1411fdac0  name: MovementArbitrationMaxWeight<NiPoint3>::`scalar deleting destructor'  // src: FO4_PDB (MovementArbitrationMaxWeight<NiPoint3>::`scalar deleting destructor', vtable sim 0.73)
+// sub_1411fdac0: MovementArbitrationScheme<NiPoint3> scalar deleting dtor (vptr set, optional free of 0x10-byte object)
+MovementArbitrationMaxWeight* MovementArbitrationMaxWeight::DeletingDtor_NiPoint3(char flags /* src: GUESS (medium) */) {
+    SKD_FN(1411fdac0);
+    // Reset the vtable pointer to the scheme's vtable before the optional free.
+    *(void**)this = MovementArbitrationScheme_NiPoint3_vftable;
+    // Bit 0 of the flags requests freeing the object (scalar deleting destructor).
+    if ((flags & 1) != 0)
+        ((void (*)(void*))operator_delete_sized)(this);  // src: GUESS (low)
+    return this;  // src: GUESS (low)
+}
+
+// sub_1411fdd50  name: MovementArbitrationMaxWeight<BSTSmartPointer<IMovementParameters,BSTSmartPointerIntrusiveRefCount> >::Arbitrate  // src: LE_MAP (by vtable slot, confidence: high: slot 0x1 of MovementArbitrationScheme<BSTSmartPointer<IMovementParameters,BSTSmartPointerIntrusiveRefCount> >; the LE vtable of the class has the same number of slots and this function there)
+// Iterates vtbl+8/vtbl+0x10 keeping max float and refcounted ptr slot; returns max > 0.
+bool MovementArbitrationMaxWeight::Arbitrate(VisitReturnData* visitor /* src: GUESS (medium) */, long long* outRef /* src: GUESS (medium) */) {
+    SKD_FN(1411fdd50);
+    bool result = false;  // src: GUESS (high)
+    // ONE object (retail rsp+0x28): the visitor writes the score at +0 AND the ref at +8; as two locals the +8 write
+    // landed beside a 4-byte float (a saved rsi: WerewolfPreload, a2c --call-check)
+    struct {
+        float score;
+        long long ref;
+    } best = {0.0f, 0};  // src: GUESS (medium)
+    RefRelease guard = {&best.ref};  // src: GUESS (medium)  // releases the held ref on scope exit
+    if (((unsigned char (*)(void*, float*))(*(const WeightedModifierVisitor_vtbl**)visitor)->GetFirst)(visitor, &best.score)) {
+        long long oldRef = *outRef;  // src: GUESS (medium)
+        long long newRef = best.ref;  // src: GUESS (medium)
+        if (newRef != oldRef) {
+            if (newRef) _InterlockedIncrement((volatile long*)&((Struct_1411fdd50_candRef*)newRef)->unk08[0]);
+            *outRef = newRef;
+            if (oldRef && _InterlockedExchangeAdd((volatile long*)&((Struct_1411fdd50_outRef*)oldRef)->unk08[0], -1) == 1)
+                ((PolymorphicObject*)oldRef)->DeletingDtor(1);
+        }
+        float bestScore = best.score;  // src: GUESS (medium)
+        while (((unsigned char (*)(void*, float*))(*(const WeightedModifierVisitor_vtbl**)visitor)->GetNext)(visitor, &best.score)) {
+            if (best.score > bestScore) {
+                bestScore = best.score;
+                long long prevRef = *outRef;  // src: GUESS (medium)
+                long long candRef = best.ref;  // src: GUESS (medium)
+                if (candRef != prevRef) {
+                    if (candRef) _InterlockedIncrement((volatile long*)&((Struct_1411fdd50_candRef*)candRef)->unk08[0]);
+                    *outRef = candRef;
+                    if (prevRef && _InterlockedExchangeAdd((volatile long*)&((Struct_1411fdd50_outRef*)prevRef)->unk08[0], -1) == 1)
+                        ((PolymorphicObject*)prevRef)->DeletingDtor(1);
+                }
+            }
+        }
+        result = bestScore > 0.0f;
+    }
+    return result;
+}
+
+// sub_1411fdea0  name: MovementArbitrationMaxWeight<NiPoint3>::Arbitrate  // src: LE_MAP (by vtable slot, confidence: high: slot 0x1 of MovementArbitrationScheme<NiPoint3>; the LE vtable of the class has the same number of slots and this function there)
+// Iterates a vfunc+0x10 sampler keeping the max-first-float sample; writes its 3 trailing floats to out, returns best>0.
+bool MovementArbitrationMaxWeight::Arbitrate(void** sampler /* src: GUESS (medium) */, float* outTrail /* src: GUESS (medium) */) {
+    SKD_FN(1411fdea0);
+    typedef unsigned char (*VF)(void*, float*);
+    float sample[4] = {0.0f, 0.0f, 0.0f, 0.0f};  // src: GUESS (medium)
+    if (!((unsigned char (*)(void*, float*))(*(WeightedModifierVisitor_vtbl**)sampler)->GetFirst)(sampler, sample))  // class: GUESS (confidence: medium) (read, not recorded)
+        return false;
+    outTrail[0] = sample[1];
+    outTrail[1] = sample[2];
+    outTrail[2] = sample[3];
+    float bestFirst = sample[0];  // src: GUESS (medium)
+    while (((unsigned char (*)(void*, float*))(*(WeightedModifierVisitor_vtbl**)sampler)->GetNext)(sampler, sample)) {
+        if (sample[0] > bestFirst) {
+            bestFirst = sample[0];
+            outTrail[0] = sample[1];
+            outTrail[1] = sample[2];
+            outTrail[2] = sample[3];
+        }
+    }
+    return bestFirst > 0.0f;
+}

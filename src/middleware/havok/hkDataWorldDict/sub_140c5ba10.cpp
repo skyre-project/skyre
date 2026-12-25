@@ -1,0 +1,148 @@
+// name: hkDataWorldDict::newClass  // src: HAVOK_SDK (vtable slot 0x3 of hkDataWorldDict, declared by hkDataWorld: hkDataClassImpl* newClass(void* cinfo))
+// sub_140c5ba10: allocate 0x60-byte node via TLS allocator, link parent/child refs, add per-entry records; returns node.
+#include "types/hkDataClassImpl.h"
+#include "types/hkMemoryAllocator.h"
+#include "types/hkDataWorldDict.h"
+#include "types/hkReferencedObject.h"
+#include <windows.h>
+#include <stdint.h>
+#include "types/hkMemoryRouter.h"
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140c5ba10_tracker: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140c5ba10_tracker {
+    unsigned char _pad_0[0x8];
+    unsigned char unk08[0x70];          // 08  src: SHAPE (embedded object: address only)
+    unsigned char unk78[0x8];           // 78  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140c5ba10_tracker) == 0x80, "Struct_140c5ba10_tracker layout");
+}
+
+namespace {
+// Struct_140c5ba10_v9: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140c5ba10_v9 {
+    unsigned char _pad_0[0xC];
+    int unk0C;  // 0C
+};
+static_assert(sizeof(Struct_140c5ba10_v9) == 0x10, "Struct_140c5ba10_v9 layout");
+}
+
+namespace {
+// Struct_140c5ba10_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140c5ba10_obj {
+    unsigned char _pad_0[0x8];
+    unsigned short unk08;  // 08
+};
+static_assert(sizeof(Struct_140c5ba10_obj) == 0xA, "Struct_140c5ba10_obj layout");
+}
+
+namespace {
+// Struct_140c5ba10_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140c5ba10_a2 {
+    void* unk00;                        // 00
+    unsigned int unk08;                 // 08
+    unsigned char _pad_C[0x4];
+    void* unk10;                        // 10
+    void* unk18;                        // 18
+    int unk20;                          // 20
+    unsigned char _pad_24[0x4];
+};
+static_assert(sizeof(Struct_140c5ba10_a2) == 0x28, "Struct_140c5ba10_a2 layout");
+}
+
+namespace {
+// Struct_140c5ba10_r15: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140c5ba10_r15 {
+    void* unk00;                        // 00
+    unsigned int unk08;                 // 08
+    unsigned int unk0C;                 // 0C
+    void* unk10;                        // 10
+};
+static_assert(sizeof(Struct_140c5ba10_r15) == 0x18, "Struct_140c5ba10_r15 layout");
+}
+
+namespace {
+// Struct_140c5ba10_v11: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140c5ba10_v11 {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x4];
+    int unk0C;  // 0C
+};
+static_assert(sizeof(Struct_140c5ba10_v11) == 0x10, "Struct_140c5ba10_v11 layout");
+}
+
+namespace {
+// Struct_140c5ba10_v8: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140c5ba10_v8 {
+    unsigned char _pad_0[0xC];
+    int unk0C;  // 0C
+    unsigned char _pad_10[0x18];
+    void* unk28;  // 28
+};
+static_assert(sizeof(Struct_140c5ba10_v8) == 0x30, "Struct_140c5ba10_v8 layout");
+}
+
+struct RefObj;
+struct Tab140ab5b10;
+
+extern "C" unsigned int DAT_14325a844;
+
+extern "C" void* hkDataClassDict_ctor(void* self, hkDataWorldDict* ctx, void* a, unsigned int b);  // 140c5d7c0
+extern "C" void hkDataWorldDict_ObjectTracker_trackClass(void* self, void* node);  // 140c63c40
+extern "C" long long hkDataWorldDict_ObjectTracker_internClassNameHandle(void* self, RefObj** out, void* key);  // 140c61840
+extern "C" void hkDataClassDict_addMember(void* self, void* a, unsigned int b, long long c, unsigned int d, void* e);  // 140c5f4c0
+extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
+extern "C" void* hkString_strDup_a5e80(void* self);  // 140aa5e80
+extern "C" void* hkCachedHashMap_getWithDefault(void* a, void* b, void* c);  // 140ab5ab0
+extern "C" void hkCachedHashMap_insert_b5b10(Tab140ab5b10* t, const char* key, void* val);
+
+extern "C" hkDataClassImpl* /* src: LE_MAP */ sub_140c5ba10(hkDataWorldDict* a1, Struct_140c5ba10_a2* cinfo /* name src: FO4_PDB */) {
+    hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    hkMemoryAllocator* alloc = tls->heap;
+    Struct_140c5ba10_obj* obj = (Struct_140c5ba10_obj*)alloc->blockAlloc(0x60);
+    obj->unk08 = 0x60;
+    Struct_140c5ba10_v8* v8 = (Struct_140c5ba10_v8*)hkDataClassDict_ctor(obj, a1, cinfo->unk00, cinfo->unk08);
+    void* v7 = cinfo->unk10;
+    if (v7) {
+        hkReferencedObject* v9 = (hkReferencedObject*)hkCachedHashMap_getWithDefault(((Struct_140c5ba10_tracker*)a1->tracker)->unk08, v7, 0);
+        if (v9)
+            ++((Struct_140c5ba10_v9*)v9)->unk0C;
+        Struct_140c5ba10_v11* v11 = (Struct_140c5ba10_v11*)v8->unk28;
+        if (v11) {
+            if (--v11->unk0C == 0)
+                (*(void (**)(void*, int))(v11->unk00))(v11, 1);
+        }
+        v8->unk28 = v9;
+    }
+    ++v8->unk0C;
+    hkDataWorldDict_ObjectTracker_trackClass(a1->tracker, v8);
+    int i = 0;
+    if (cinfo->unk20 > 0) {
+        __int64 off = 0;
+        RefObj* v22;
+        do {
+            Struct_140c5ba10_r15* r15 = (Struct_140c5ba10_r15*)((char*)cinfo->unk18 + off);
+            void* rdi = r15->unk00;
+            void* rbx;
+            if (rdi) {
+                void* tab = ((Struct_140c5ba10_tracker*)a1->tracker)->unk78;
+                rbx = hkCachedHashMap_getWithDefault(tab, rdi, 0);
+                if (!rbx) {
+                    rbx = hkString_strDup_a5e80(rdi);
+                    hkCachedHashMap_insert_b5b10((Tab140ab5b10*)tab, (const char*)rbx, rbx);
+                }
+            } else {
+                rbx = 0;
+            }
+            long long v19 = hkDataWorldDict_ObjectTracker_internClassNameHandle(a1->tracker, &v22, r15->unk10);
+            hkDataClassDict_addMember(v8, rbx, r15->unk08, v19, r15->unk0C, 0);
+            if (v22)
+                hkReferencedObject_RemoveReference(v22);
+            ++i;
+            v22 = 0;
+            off += 0x20;
+        } while (i < cinfo->unk20);
+    }
+    return (hkDataClassImpl*)v8;
+}

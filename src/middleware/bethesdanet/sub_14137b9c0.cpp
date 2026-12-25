@@ -1,0 +1,66 @@
+// name: bnet::Messages::DeleteMessageNode_14137b9c0  // src: GUESS (confidence: medium) (Releases owned sub-objects of a node (a+0xb8, a+0x60, a+0x0) via global free hook, then frees this)
+// sub_14137b9c0: cloned from sub_14137b8d0 (same instruction shape; address references re-pointed by shapeclone.py)
+// Releases owned sub-objects of a node (a+0xb8, a+0x60, a+0x0) via global free hook, then frees this.
+#include <windows.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_14137b9c0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14137b9c0_p {
+    void* unk00;                        // 00
+    void* unk08;                        // 08
+    void* unk10;                        // 10
+    unsigned char _pad_18[0x48];
+    void* unk60;                        // 60
+    void* unk68;                        // 68
+    void* unk70;                        // 70
+    unsigned char _pad_78[0x40];
+    void* unkB8;                        // B8
+    void* unkC0;                        // C0
+    void* unkC8;                        // C8
+    unsigned char _pad_D0[0x40];
+    unsigned char unk110[0x8];  // 110  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_14137b9c0_p) == 0x118, "Struct_14137b9c0_p layout");
+}
+
+extern "C" void SmallVector_clear_7d000(void* p);  // 14137d000
+extern "C" void* DAT_143356368;
+extern "C" void* DAT_143356370;
+
+namespace {
+__forceinline void hook_free(void* v) {
+    if (g_bnet_ModDetails_dtor_pItem) {
+        void (*f)(void*) = (void (*)(void*))g_bnet_ModDetails_dtor_ptr;
+        if (f) f(v);
+    }
+}
+}
+
+extern "C" void sub_14137b9c0(void* a1) {
+    if (!a1) return;
+    Struct_14137b9c0_p* p = (Struct_14137b9c0_p*)a1;
+    SmallVector_clear_7d000(&p->unk110);
+    if (p->unkB8) {
+        hook_free(p->unkB8);
+        p->unkB8 = 0;
+        p->unkC0 = 0;
+        p->unkC8 = 0;
+    }
+    if (p->unk60) {
+        hook_free(p->unk60);
+        p->unk60 = 0;
+        p->unk68 = 0;
+        p->unk70 = 0;
+    }
+    if (p->unk00) {
+        hook_free(p->unk00);
+        p->unk00 = 0;
+        p->unk08 = 0;
+        p->unk10 = 0;
+    }
+    if (g_bnet_ModDetails_dtor_pItem) {
+        void (*f)(void*) = (void (*)(void*))g_bnet_ModDetails_dtor_ptr;
+        if (f) f(a1);
+    }
+}

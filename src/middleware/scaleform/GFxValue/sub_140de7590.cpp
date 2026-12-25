@@ -1,0 +1,135 @@
+// name: GFxAmpViewStats::~GFxAmpViewStats  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.631, 1 matched callees agree; declared GFxAmpViewStats::~GFxAmpViewStats(void))
+// locals: src: GUESS (confidence: medium) (named from their use)
+// Teardown/destructor for a 0x100+ byte object: resets vtable, releases refcounted ptr, deletes CS, frees arrays, tail-calls base dtor.
+#include "types/GMemoryHeap.h"
+#include <windows.h>
+#include <intrin.h>
+#include <stdint.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140de7590_heapEntries: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140de7590_heapEntries {
+    unsigned char _pad_0[0x10];
+    long long unk10;  // 10
+};
+}
+
+namespace {
+// Struct_140de7590_functionEntries: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140de7590_functionEntries {
+    unsigned char _pad_0[0x10];
+    long long unk10;  // 10
+};
+}
+
+namespace {
+// Struct_140de7590_a: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140de7590_a {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x8];
+    void* unk10;                        // 10
+    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
+    long long unk20;                    // 20
+    long long unk28;                    // 28
+    unsigned char _pad_30[0x8];
+    long long unk38;                    // 38
+    long long unk40;                    // 40
+    unsigned char _pad_48[0x10];
+    unsigned char unk58[0x8];           // 58  src: SHAPE (embedded object: address only)
+    void* unk60;                        // 60
+    unsigned char unk68[0x8];           // 68  src: SHAPE (embedded object: address only)
+    unsigned char unk70[0x30];          // 70  src: SHAPE (embedded object: address only)
+    void* unkA0;                        // A0
+    unsigned char _pad_A8[0x50];
+    unsigned char unkF8[0x8];  // F8  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140de7590_a) == 0x100, "Struct_140de7590_a layout");
+}
+
+extern "C" char DAT_141a3b368[];
+extern "C" GMemoryHeap* DAT_143275ae0;
+
+extern "C" void GArrayDataBase_GPtr_FuncTreeItem_ResizeNoConstruct(void* a1, void* a2, unsigned long long a3);  // 140deb630
+extern "C" void sub_140de74f0(void* a);
+extern "C" void sub_140de7450(void* a);
+extern "C" void GFxAmpViewStats_dtor_e7330(void* a);  // 140de7330
+extern "C" void GHashSetBase_Clear_e73c0(void* a);  // 140de73c0
+extern "C" void RefCountImpl_Release(void* a);  // 140cf3250
+extern "C" void GRefCountImplCore_dtor_f3100(void** a);  // 140cf3100
+
+extern "C" void sub_140de7590(void** self) {
+    Struct_140de7590_a* a = (Struct_140de7590_a*)self;
+    a->unk00 = DAT_141a3b368;
+    GArrayDataBase_GPtr_FuncTreeItem_ResizeNoConstruct(&a->unk38, &a->unk38, 0);
+    sub_140de74f0(&a->unkF8);
+    if (_InterlockedExchangeAdd((volatile long*)(((uintptr_t)a->unkA0 & ~(uintptr_t)3) + 8), -1) == 1)
+        GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)((uintptr_t)a->unkA0 & ~(uintptr_t)3));
+    DeleteCriticalSection((LPCRITICAL_SECTION)&a->unk70);
+    sub_140de7450(&a->unk68);
+    {
+        long long* unk60 = (long long*)a->unk60;
+        if (unk60) {
+            long long offset = 0;
+            long long remaining = unk60[1] + 1;
+            do {
+                long long* heapEntries = (long long*)a->unk60;
+                if (((Struct_140de7590_heapEntries*)((char*)heapEntries + offset))->unk10 != -2)
+                    *(long long*)((char*)heapEntries + offset + 0x10) = -2;
+                offset += 0x28;
+                --remaining;
+            } while (remaining);
+            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, a->unk60);
+            a->unk60 = 0;
+        }
+    }
+    GFxAmpViewStats_dtor_e7330(&a->unk58);
+    {
+        long long unk40 = a->unk40;
+        long long unk38 = a->unk38;
+        long long* cursor = &((long long*)unk38)[(unk40 - 1)];
+        if (unk40) {
+            do {
+                if (*cursor)
+                    RefCountImpl_Release((void*)*cursor);
+                cursor -= 1; /* was += 0xFFFFFFFF: a 4G-element step on a pointer */
+                --unk40;
+            } while (unk40);
+            unk38 = a->unk38;
+        }
+        GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)unk38);
+    }
+    {
+        long long unk28 = a->unk28;
+        long long unk20 = a->unk20;
+        long long* cursor = &((long long*)unk20)[(unk28 - 1)];
+        if (unk28) {
+            do {
+                if (*cursor)
+                    RefCountImpl_Release((void*)*cursor);
+                cursor -= 1; /* was += 0xFFFFFFFF: a 4G-element step on a pointer */
+                --unk28;
+            } while (unk28);
+            unk20 = a->unk20;
+        }
+        GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)unk20);
+    }
+    GHashSetBase_Clear_e73c0(&a->unk18);
+    {
+        long long* unk10 = (long long*)a->unk10;
+        if (unk10) {
+            long long v13 = 0;
+            long long remaining = unk10[1] + 1;
+            do {
+                long long* functionEntries = (long long*)a->unk10;
+                if (((Struct_140de7590_functionEntries*)((char*)functionEntries + v13))->unk10 != -2)
+                    *(long long*)((char*)functionEntries + v13 + 0x10) = -2;
+                v13 += 0x30;
+                --remaining;
+            } while (remaining);
+            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, a->unk10);
+            a->unk10 = 0;
+        }
+    }
+    return GRefCountImplCore_dtor_f3100(self);
+}

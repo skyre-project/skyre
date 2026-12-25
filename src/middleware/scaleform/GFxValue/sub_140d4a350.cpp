@@ -1,0 +1,93 @@
+// name: GFxMovieRoot::HitTest3D  // src: SCALEFORM_SDK (slot of a matched vtable 0.571, 1 matched callees agree; declared bool GFxMovieRoot::HitTest3D(GPoint3<float> *,float,float,unsigned int))
+// sub_140d4a350: transforms normalized coords through view/stage matrices and hit-tests the display list
+#include "types/GFxMovieRoot.h"
+#include <stdint.h>
+
+namespace {
+// Struct_140d4a350_MovieLevels: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140d4a350_MovieLevels {
+    unsigned char _pad_0[0x8];
+    char* unk08;  // 08
+};
+}
+
+extern "C" long long NiMatrix4_SetIdentity(char* a1);  // 140d02350
+extern "C" long long GFxMatrix2D_SetIdentity(unsigned long long* a1);  // 140d03aa0
+extern "C" void GMatrix2D_TransformByInverse(float* a1, float* a2, float* a3);  // 140d03ee0
+extern "C" void GFxCharacter_GetWorldMatrix3D(void* a1, void* a2);  // 140d35810
+extern "C" void GFxCharacter_GetWorldMatrix_35960(char* self, unsigned* out);  // 140d35960
+extern "C" bool sub_140d35f00(void* a1, bool a2);
+extern "C" long long GFxMovieRoot_GetTopMostEntity(char* a1, float* a2, int a3, bool a4, long long a5);  // 140d48ea0
+
+extern "C" bool sub_140d4a350(GFxMovieRoot* a1, float* a2, float a3, float a4, int a5) {
+    float outX = a3;
+    float outY = a4;
+
+    float scaledY = (a4 * a1->ViewScaleY + a1->ViewOffsetY) * 20.0f;
+    float scaledX = (a3 * a1->ViewScaleX + a1->ViewOffsetX) * 20.0f;
+
+    float height = a1->VisibleFrameRect_Bottom - a1->VisibleFrameRect_Top;
+    float width = a1->VisibleFrameRect_Right - a1->VisibleFrameRect;
+
+    float normY = (scaledY / height) - 0.5f;
+    float normX = (scaledX / width) - 0.5f;
+
+    a1->ScreenToWorld_Sy = -(normY + normY);
+    a1->ScreenToWorld_Sx = normX + normX;
+
+    int64_t count = *(int32_t*)&a1->MovieLevels_Size;
+    if (count <= 0)
+        return false;
+
+    float ptIn[2];
+    float ptOut[2];
+    float bounds[4];
+    float mat3D[16];
+    float mat2D[6];
+
+    void* hitObj = nullptr;
+    for (int64_t offset = (count << 4) - 0x10;; offset -= 0x10) {
+        char* entry = ((Struct_140d4a350_MovieLevels*)((char*)a1->MovieLevels + offset))->unk08;
+
+        GFxMatrix2D_SetIdentity((unsigned long long*)mat2D);
+        (*(void(__fastcall**)(char*, float*, float*))(*(char**)entry + 0x68))(entry, bounds, mat2D);
+
+        ptIn[0] = scaledX;
+        ptIn[1] = scaledY;
+
+        GFxMatrix2D_SetIdentity((unsigned long long*)mat2D);
+        GFxCharacter_GetWorldMatrix_35960(entry, (unsigned*)mat2D);
+        GMatrix2D_TransformByInverse(mat2D, ptOut, ptIn);
+
+        bool alwaysCheck = (*(bool(__fastcall**)(char*))(*(char**)entry + 0x10))(entry);
+        if (alwaysCheck || (bounds[2] >= ptOut[0] && ptOut[0] >= bounds[0] && bounds[3] >= ptOut[1] && ptOut[1] >= bounds[1])) {
+            char* target = (*(char*(__fastcall**)(char*))(*(char**)entry + 0xA8))(entry);
+            hitObj = (void*)GFxMovieRoot_GetTopMostEntity(target, ptIn, a5, true, 0);
+            if (hitObj)
+                break;
+        }
+
+        if (--count <= 0)
+            return false;
+    }
+
+    float outZ;
+    if (sub_140d35f00(hitObj, true)) {
+        float localX = a1->ScreenToWorld_LastX;
+        float localY = a1->ScreenToWorld_LastY;
+
+        NiMatrix4_SetIdentity((char*)mat3D);
+        GFxCharacter_GetWorldMatrix3D(hitObj, mat3D);
+
+        outX = (((localY * mat3D[4]) + (localX * mat3D[0]) + (mat3D[8] * 0.0f)) + mat3D[12]) / 20.0f;
+        outY = (((mat3D[5] * localY) + (mat3D[1] * localX) + (mat3D[9] * 0.0f)) + mat3D[13]) / 20.0f;
+        outZ = ((mat3D[6] * localY) + (mat3D[2] * localX) + (mat3D[10] * 0.0f)) + mat3D[14];
+    } else {
+        outZ = 0.0f;
+    }
+
+    a2[2] = outZ;
+    a2[0] = outX;
+    a2[1] = outY;
+    return true;
+}

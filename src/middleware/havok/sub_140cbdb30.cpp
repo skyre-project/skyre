@@ -1,0 +1,44 @@
+// name: hkDataObjectToNative::addPointerPatch  // src: GUESS (confidence: medium) (notes the handle of a referenced object and the place that needs its address; null handles are left out)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_140cbdb30: call sub_140c5adb0 to fill a 16-byte value; if nonzero, grow array if full and append a 32-byte record.
+#include "types/Struct_140cbdac0.h"
+#include <intrin.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140cbdb30_e: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140cbdb30_e {
+    unsigned char _pad_0[0x10];
+    void* unk10;                        // 10
+    unsigned char unk18;                // 18
+    unsigned char unk19;                // 19
+    unsigned char _pad_1A[0x6];
+};
+static_assert(sizeof(Struct_140cbdb30_e) == 0x20, "Struct_140cbdb30_e layout");
+}
+
+struct ArrData;
+
+extern "C" unsigned char hkDataObject_getHandle(void* a, void* out);  // 140c5adb0
+extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
+extern "C" char DAT_1420bce00[];
+
+struct Opaque_140cbdb30_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
+extern "C" unsigned char sub_140cbdb30(Struct_140cbdac0* self /* src: GUESS (medium) */, Opaque_140cbdb30_a2* object /* src: GUESS (low) */, void* a3, int a4) {
+    unsigned long long v10[2];
+    unsigned char result = hkDataObject_getHandle(object, v10);
+    if (v10[0] != 0 || v10[1] != 0) {
+        if (self->unk08 == (self->unk0C & 0x3fffffff))
+            hkArrayUtil_reserveMore((void***)hkContainerTempAllocator_s_alloc, (ArrData*)self, 0x20);
+        __m128i handle = *(__m128i*)v10;
+        long long idx = self->unk08;
+        Struct_140cbdb30_e* e = &((Struct_140cbdb30_e*)self->unk00)[idx];
+        self->unk08 = (int)idx + 1;
+        _mm_storeu_si128((__m128i*)e, handle);
+        e->unk10 = a3;
+        e->unk19 = a4 != 0;
+        e->unk18 = 0;
+        return a4 != 0;
+    }
+    return result;
+}

@@ -1,0 +1,36 @@
+// name: GArrayDataBase<GFxDisplayList::DisplayEntry>::Resize  // src: GUESS (confidence: medium) (sets the size, drops the characters over it and clears the new ones)
+// sub_140d3b7b0: resize pointer array (size +8, cap +0x10); release tail on shrink, zero-fill on grow.
+#include "types/Struct_140d3b710.h"
+#include <intrin.h>
+
+extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
+extern "C" void GArrayDataBase_Reserve_3b710(Struct_140d3b710* rcx, void* rdx, unsigned long long r8);
+
+extern "C" void sub_140d3b7b0(Struct_140d3b710* self, unsigned long long n) {
+    unsigned long long oldSize = self->unk08;
+    if (n >= oldSize) {
+        if (n < (unsigned long long)self->unk10)
+            goto set_size;
+        GArrayDataBase_Reserve_3b710(self, self, n + (n >> 2));
+    } else {
+        void** v5 = (void**)(&((unsigned long long*)self->unk00)[oldSize - 1]);
+        unsigned long long cnt = oldSize - n;
+        if (oldSize != n) {
+            do {
+                if (*v5)
+                    GRefCountNTSImpl_Release(*v5);
+                v5 -= 1;
+                --cnt;
+            } while (cnt);
+        }
+        if (n < ((unsigned long long)self->unk10 >> 1))
+            GArrayDataBase_Reserve_3b710(self, self, n);
+    }
+set_size:
+    self->unk08 = n;
+    if (n > oldSize) {
+        unsigned long long cnt = n - oldSize;
+        if (cnt)
+            __stosq(&((unsigned long long*)self->unk00)[oldSize], 0, cnt);
+    }
+}

@@ -1,0 +1,39 @@
+// name: bnet::BlockAllocator::BlockAllocator  // src: GUESS (confidence: medium) (ctor of a block-allocator object: two vptrs, allocates a block of size a2 through the global allocator function pointer (DAT_143356368), stores {block, size)
+// sub_1413e3580: ctor of a block-allocator object: two vptrs, allocates a block of size a2 through the
+// global allocator function pointer (DAT_143356368), stores {block, size, block} at +0x10..+0x20, flag +0x28 = 0.
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_1413e3580_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1413e3580_self {
+    void* unk00;                        // 00
+    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1413e3580_self) == 0x10, "Struct_1413e3580_self layout");
+}
+
+namespace {
+// Struct_1413e3580_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1413e3580_p {
+    void* unk00;                        // 00
+    void* unk08;                        // 08
+    void* unk10;                        // 10
+    void* unk18;                        // 18
+};
+static_assert(sizeof(Struct_1413e3580_p) == 0x20, "Struct_1413e3580_p layout");
+}
+extern "C" void* (*DAT_143356368)(unsigned long long);
+extern "C" char DAT_141b0d0e0[];
+extern "C" char DAT_141b0d0c8[];
+
+extern "C" char* sub_1413e3580(Struct_1413e3580_self* self, unsigned long long a2) {
+    self->unk00 = DAT_141b0d0e0;
+    Struct_1413e3580_p* p = (Struct_1413e3580_p*)&self->unk08;
+    p->unk00 = DAT_141b0d0c8;
+    void* v = g_bnet_ModDetails_dtor_pItem(a2);
+    p->unk08 = v;
+    p->unk10 = (void*)a2;
+    p->unk18 = v;
+    ((char*)self)[0x28] = 0;
+    return (char*)self;
+}

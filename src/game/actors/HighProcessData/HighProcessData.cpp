@@ -1,0 +1,1059 @@
+// HighProcessData: the methods of the class, one per function of the original (docs/code-layout.md).
+// Layout: types/HighProcessData.h
+#include "types/BGSSoundDescriptorForm.h"
+#include "types/DialogueResponse.h"
+#include "types/TESObjectREFR.h"
+#include "mem_tag_ref_rwlock_guards.h"
+#include "types/HighProcessData.h"
+#include "skd_ints.h"
+#include "field_vcall_ref_lock_dyn_cast.h"
+#include "types/NiRefObject.h"
+#include <intrin.h>
+#include "types/Struct_1404231a0.h"
+#include "types/Struct_1402474c0.h"
+#include "types/Struct_1406f5f90.h"
+#include "types/DialogueItem.h"
+#include "types/BSFaceGenAnimationData.h"
+#include "types/Actor.h"
+#include <stdint.h>
+#include <windows.h>
+#include "field_ref_guard_lock_release.h"
+#include "global_names.h"  // global names
+#include "types/MemoryManager.h"
+#include <stddef.h>
+#include <new>
+#include "polymorphic_object.h"
+#include "ref_release.h"
+#include "types/Struct_1406f72c0.h"
+#include "types/NiBillboardNode.h"
+#include "types/NiNode.h"
+#include "types/MuzzleFlashEntry.h"
+#include "types/LevSpellEntryNode.h"
+
+namespace {
+// Struct_14071b5f0_self_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_14071b5f0_self_h {
+    unsigned char _pad_0[0x88];
+    unsigned char unk88[0x8];  // 88
+};
+}
+
+namespace {
+// Struct_obj_obj: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_obj_obj {
+    unsigned char _pad_0[0x20];
+    unsigned char unk20[0x8];  // +20
+    unsigned char unk28[0x8];  // 28
+};
+}
+
+namespace {
+// Struct_14071b5f0_self_el: the fields this code uses; src: SHAPE (3 accesses, class not known)
+struct Struct_14071b5f0_self_el {
+    float unk00;                        // 00
+    float unk04;                        // 04
+    float unk08;                        // 08
+};
+}
+
+namespace {
+// Struct_14071fc90_fetched_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_14071fc90_fetched_p {
+    unsigned char _pad_0[0x10];
+    unsigned int unk10;  // 10
+};
+static_assert(sizeof(Struct_14071fc90_fetched_p) == 0x14, "Struct_14071fc90_fetched_p layout");
+}
+
+struct Struct_14017be10;
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, Struct_14017be10* out);  // 14017ebe0
+extern "C" unsigned DAT_14219e55c;
+extern "C" void CreateRefHandle(unsigned*, TESObjectREFR*);  // 14017e640
+// HighProcessData::RefreshHeadTrackTarget
+BSA33_DEFINE_REFG20()
+namespace {
+// Struct_1405651c0_handleA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1405651c0_handleA {
+    void* unk00;  // 00
+};
+static_assert(sizeof(Struct_1405651c0_handleA) == 0x8, "Struct_1405651c0_handleA layout");
+}
+extern "C" void BSTEventSource_Event_SendEvent_64b70(char* obj, void* req);  // 140564b70
+namespace {
+struct Ref {  // src: GUESS (low)
+    char* obj;  // src: GUESS (medium)
+    Ref(char* q /* src: GUESS (medium) */) : obj(q) {
+        if (obj) _InterlockedIncrement((volatile long*)&((Struct_obj_obj*)obj)->unk28[0]);
+    }
+    ~Ref() {
+        if (obj) {
+            char* sub = (char*)&((Struct_obj_obj*)obj)->unk20[0];  // src: GUESS (low)
+            if (((_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)sub)->_refCount, -1) - 1) & 0x3FF) == 0)
+                ((NiRefObject*)sub)->DeleteThis();
+        }
+    }
+};
+struct Req {  // src: GUESS (low)
+    Ref first;  // src: GUESS (medium)
+    Ref second;  // src: GUESS (medium)
+    int flags;  // src: GUESS (low)
+    Req(char* x /* src: GUESS (medium) */, char* y /* src: GUESS (medium) */, int z /* src: GUESS (low) */)
+        : first(x), second(y), flags(z) {}
+};
+}
+// Opaque_14071eb00_v30: an object the code only passes on; src: SHAPE (class not known)
+// Opaque_14071eb00_v31: an object the code only passes on; src: SHAPE (class not known)
+extern "C" unsigned char DAT_1420b6868;
+extern "C" void BSResource_EntryRelease(Struct_1404231a0* entry);  // 140246fe0
+extern "C" char BSFaceGenKeyframeMultiple_SetTimer(char* self, float value);  // 140430870
+extern "C" void Actor_LoadLipFile(Actor* t, void* obj, char c);  // 14068ebb0
+extern "C" unsigned* Actor_PlayASound(Actor* self, unsigned* rec, unsigned a, void* unused, unsigned flags, unsigned char flag6);  // 1406a1be0
+extern "C" void Actor_SetSoundCallBackSet(char* a, unsigned char b);  // 1406a2000
+extern "C" Struct_1402474c0* GetLipAnim_Util(HighProcessData* self);  // 14071e1f0
+namespace {
+struct Guard {
+    char* p;
+    __forceinline Guard() : p(nullptr) {}
+    __forceinline ~Guard() {
+        BSResource_EntryRelease((Struct_1404231a0*)p);
+    }
+};
+}
+namespace {
+// Struct_14071edf0_unk3B8Obj: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_14071edf0_unk3B8Obj {
+    unsigned char _pad_0[0x28];
+    long long unk28;  // 28
+};
+static_assert(sizeof(Struct_14071edf0_unk3B8Obj) == 0x30, "Struct_14071edf0_unk3B8Obj layout");
+}
+namespace {
+// Struct_14071edf0_unk3B8Obj2: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_14071edf0_unk3B8Obj2 {
+    unsigned char _pad_0[0xC];
+    unsigned int unk0C;  // 0C
+};
+static_assert(sizeof(Struct_14071edf0_unk3B8Obj2) == 0x10, "Struct_14071edf0_unk3B8Obj2 layout");
+}
+namespace {
+// Struct_14071edf0_soundInfo: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_14071edf0_soundInfo {
+    void* unk00;                        // 00
+    unsigned short unk08;               // 08
+    unsigned char _pad_A[0x6];
+    unsigned int unk10;                 // 10
+    unsigned int unk14;                 // 14
+    void* unk18;                        // 18
+    long long unk20;                    // 20
+    long long unk28;                    // 28
+    unsigned char _pad_30[0x8];
+    char unk38;  // 38
+    unsigned char _pad_39[0x7];
+};
+static_assert(sizeof(Struct_14071edf0_soundInfo) == 0x40, "Struct_14071edf0_soundInfo layout");
+}
+extern "C" void sub_1405ec640(char* self);
+extern "C" void DialogueItem_RunResult(char* self, unsigned a, bool b);  // 1405ec7b0
+extern "C" void sub_1405ec770(char* self);
+extern "C" void operator_delete_sized(void* p, unsigned n);  // 1415a743c
+// Opaque_14071f010_item: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_14071f010_item;
+extern "C" void BSAutoLock_BSSpinLock_ctor(void*, void*);  // 140199fa0
+extern "C" void clib_BSTArray_void_Push(void*, void*);  // 14053d150
+extern "C" void BSTArrayBase_MoveItems(void*, void*, unsigned, unsigned, unsigned, unsigned);  // 140ce0980
+namespace {
+struct LockG {
+    char* l;  // src: GUESS (low)
+    LockG(void* o /* src: GUESS (low) */) { BSAutoLock_BSSpinLock_ctor(&l, o); }
+    ~LockG() { LockRel(l); }
+};
+__forceinline unsigned Find(Arr* a /* src: GUESS (low) */, void* v /* src: GUESS (low) */) {
+    unsigned idx = 0xFFFFFFFF;  // src: GUESS (low)
+    unsigned n = a->size;  // src: GUESS (low)
+    unsigned i = 0;  // src: GUESS (low)
+    if (n) {
+        do {
+            if (idx != 0xFFFFFFFF) break;
+            if (a->data[i] == v) idx = i;
+            ++i;
+        } while (i < n);
+    }
+    return idx;
+}
+}
+namespace {
+// Struct_14071b5f0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_14071b5f0_self {
+    unsigned int unk00;  // 00
+    unsigned char _pad_4[0x4];
+    unsigned long long unk08;           // 08
+    unsigned int unk10;                 // 10
+    unsigned char unk14[0x8];           // 14  src: SHAPE (embedded object: address only)
+    unsigned char unk1C[0x8];           // 1C  src: SHAPE (embedded object: address only)
+    unsigned int unk24;                 // 24
+    unsigned long long unk28;           // 28
+    unsigned char _pad_30[0x18];
+    unsigned long long unk48;           // 48
+    unsigned int unk50;                 // 50
+    unsigned char _pad_54[0x10];
+    unsigned char unk64[0x8];           // 64  src: SHAPE (embedded object: address only)
+    unsigned int unk6C;                 // 6C
+    void* unk70;                        // 70
+    unsigned char _pad_78[0x8];
+    unsigned long long unk80;  // 80
+    unsigned char _pad_88[0x48];
+    unsigned long long unkD0;           // D0
+    unsigned int unkD8;                 // D8
+    unsigned int unkDC;                 // DC
+    unsigned int unkE0;                 // E0
+    unsigned char _pad_E4[0x4];
+    unsigned long long unkE8;           // E8
+    unsigned long long unkF0;           // F0
+    unsigned char _pad_F8[0x28];
+    unsigned int unk120;                // 120
+    unsigned int unk124;                // 124
+    unsigned int unk128;                // 128
+    unsigned int unk12C;                // 12C
+    unsigned long long unk130;          // 130
+    unsigned long long unk138;          // 138
+    unsigned long long unk140;          // 140
+    unsigned long long unk148;          // 148
+    unsigned long long unk150;          // 150
+    unsigned int unk158;                // 158
+    unsigned short unk15C;              // 15C
+    unsigned char _pad_15E[0x2];
+    unsigned int unk160;                // 160
+    float unk164;                       // 164
+    float unk168;                       // 168
+    float unk16C;                       // 16C
+    float unk170;                       // 170
+    unsigned int unk174;                // 174
+    unsigned int unk178;                // 178
+    unsigned int unk17C;                // 17C
+    unsigned long long unk180;          // 180
+    unsigned long long unk188;          // 188
+    unsigned long long unk190;          // 190
+    unsigned long long unk198;          // 198
+    unsigned char _pad_1A0[0x30];
+    unsigned long long unk1D0;          // 1D0
+    unsigned long long unk1D8;          // 1D8
+    unsigned long long unk1E0;          // 1E0
+    unsigned long long unk1E8;          // 1E8
+    unsigned long long unk1F0;          // 1F0
+    unsigned int unk1F8;                // 1F8
+    unsigned int unk1FC;                // 1FC
+    unsigned int unk200;                // 200
+    unsigned char _pad_204[0x4];
+    unsigned long long unk208;          // 208
+    unsigned long long unk210;          // 210
+    unsigned long long unk218;          // 218
+    unsigned char _pad_220[0x38];
+    unsigned long long unk258;          // 258
+    float unk260;                       // 260
+    float unk264;                       // 264
+    float unk268;                       // 268
+    unsigned char _pad_26C[0x4];
+    unsigned long long unk270;          // 270
+    unsigned int unk278;                // 278
+    float unk27C;                       // 27C
+    float unk280;                       // 280
+    float unk284;                       // 284
+    float unk288;                       // 288
+    unsigned char unk28C[0x8];          // 28C  src: SHAPE (embedded object: address only)
+    unsigned int unk294;                // 294
+    float unk298;                       // 298
+    float unk29C;                       // 29C
+    unsigned long long unk2A0;          // 2A0
+    unsigned long long unk2A8;          // 2A8
+    float unk2B0;                       // 2B0
+    unsigned int unk2B4;                // 2B4
+    unsigned long long unk2B8;          // 2B8
+    unsigned long long unk2C0;          // 2C0
+    unsigned long long unk2C8;          // 2C8
+    unsigned long long unk2D0;          // 2D0
+    unsigned int unk2D8;                // 2D8
+    float unk2DC;                       // 2DC
+    float unk2E0;                       // 2E0
+    float unk2E4;                       // 2E4
+    float unk2E8;                       // 2E8
+    float unk2EC;                       // 2EC
+    float unk2F0;                       // 2F0
+    unsigned int unk2F4;                // 2F4
+    unsigned int unk2F8;                // 2F8
+    unsigned char _pad_2FC[0x18];
+    unsigned char unk314[0x8];          // 314  src: SHAPE (embedded object: address only)
+    float unk31C;                       // 31C
+    unsigned int unk320;                // 320
+    unsigned char unk324[0x8];          // 324  src: SHAPE (embedded object: address only)
+    unsigned int unk32C;                // 32C
+    unsigned long long unk330;          // 330
+    unsigned long long unk338;          // 338
+    unsigned int unk340;                // 340
+    unsigned char _pad_344[0x4];
+    unsigned long long unk348;          // 348
+    unsigned int unk350;                // 350
+    unsigned char _pad_354[0x4];
+    unsigned long long unk358;          // 358
+    unsigned long long unk360;          // 360
+    unsigned int unk368;                // 368
+    unsigned int unk36C;                // 36C
+    unsigned long long unk370;          // 370
+    unsigned long long unk378;          // 378
+    unsigned long long unk380;          // 380
+    unsigned long long unk388;          // 388
+    unsigned long long unk390;          // 390
+    unsigned long long unk398;          // 398
+    unsigned long long unk3A0;          // 3A0
+    unsigned int unk3A8;                // 3A8
+    float unk3AC;                       // 3AC
+    unsigned int unk3B0;                // 3B0
+    unsigned char _pad_3B4[0x4];
+    unsigned long long unk3B8;          // 3B8
+    unsigned int unk3C0;                // 3C0
+    unsigned char _pad_3C4[0x4];
+    unsigned long long unk3C8;          // 3C8
+    unsigned int unk3D0;                // 3D0
+    unsigned char _pad_3D4[0x4];
+    unsigned long long unk3D8;          // 3D8
+    void* unk3E0;                       // 3E0
+    float unk3E8;                       // 3E8
+    unsigned int unk3EC;                // 3EC
+    unsigned long long unk3F0;          // 3F0
+    unsigned int unk3F8;                // 3F8
+    unsigned char _pad_3FC[0x1C];
+    float unk418;                       // 418
+    float unk41C;                       // 41C
+    float unk420;                       // 420
+    float unk424;                       // 424
+    float unk428;                       // 428
+    float unk42C;                       // 42C
+    unsigned long long unk430;          // 430
+    unsigned int unk438;                // 438
+    unsigned char _pad_43C[0x4];
+    unsigned long long unk440;          // 440
+    unsigned int unk448;                // 448
+    unsigned char unk44C[0x8];          // 44C  src: SHAPE (embedded object: address only)
+    unsigned char unk454[0x8];          // 454  src: SHAPE (embedded object: address only)
+    unsigned char unk45C[0x8];          // 45C  src: SHAPE (embedded object: address only)
+    unsigned char unk464[0x8];          // 464  src: SHAPE (embedded object: address only)
+    unsigned int unk46C;                // 46C
+    unsigned short unk470;              // 470
+    unsigned char unk472;               // 472
+    unsigned char _pad_473[0x5];
+};
+static_assert(sizeof(Struct_14071b5f0_self) == 0x478, "Struct_14071b5f0_self layout");
+}
+extern "C" float GetRandomFloatInRange(float a, float b);  // 14041fa20
+extern "C" char* sub_14071b5d0(char* a);
+extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
+extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
+extern "C" unsigned int* BSReadWriteLock_ctor(unsigned int* p);  // 140ce3230
+extern "C" void* BSPathingLocation_ctor_b65c0(void* p);  // 1411b65c0
+extern "C" void EmptyFunction_eacd0(void* p);  // 1405eacd0
+extern "C" char vtbl_1417fffb8[];
+extern "C" char vtbl_1419215e8[];
+extern "C" char DAT_142077638[];
+extern "C" float DAT_14209f8d8;
+extern "C" float DAT_14209f8f0;
+extern "C" float DAT_14209fa58;
+extern "C" float DAT_14209fa70;
+extern "C" float DAT_14209fb60;
+extern "C" float DAT_14209fef0;
+extern "C" float DAT_1420a00a0;
+extern "C" float DAT_1420a1030;
+extern "C" float DAT_1420b7058;
+extern "C" uint32_t DAT_143244188;
+extern "C" float DAT_14324430c;
+extern "C" float DAT_14331c458;
+extern "C" float DAT_14331c45c;
+extern "C" float DAT_14331c460;
+extern "C" volatile long DAT_14331c620;
+namespace {
+
+struct DtorNoop {
+    static __forceinline void dtor(void* p) { EmptyFunction_eacd0(p); }
+};
+
+struct Sub0cb0 {
+    char pad[0x10];
+    __forceinline Sub0cb0() { BSTArrayHeapAllocator_ctor((char*)this); }
+    __forceinline ~Sub0cb0() { DtorNoop::dtor(this); }
+};
+
+struct Sub0970 {
+    char pad[0x08];
+    __forceinline Sub0970() { BSTArrayBase_ctor((char*)this); }
+    __forceinline ~Sub0970() { DtorNoop::dtor(this); }
+};
+
+struct Pair30 {
+    Sub0cb0 a;
+    Sub0970 b;
+    __forceinline Pair30() {}
+    __forceinline ~Pair30() { DtorNoop::dtor(this); }
+};
+
+struct Sub1a0 {
+    char pad[0x30];
+    __forceinline Sub1a0() { BSPathingLocation_ctor_b65c0(this); }
+    __forceinline ~Sub1a0() { DtorNoop::dtor(this); }
+};
+
+struct Sub2fc {
+    char pad[0x0c];
+    __forceinline Sub2fc() { sub_14071b5d0((char*)this); }
+    __forceinline ~Sub2fc() { EmptyFunction_eacd0(this); }
+};
+
+struct Sub400 {
+    uint32_t f0;
+    char pad[0x0c];
+    Sub0970 b;
+    __forceinline Sub400() : f0(0x80000000) {}
+    __forceinline ~Sub400() { DtorNoop::dtor(this); }
+};
+
+struct StandardDetectionListener {
+    void* vtbl;
+    volatile long refCount;
+    uint32_t pad;
+
+    static void* operator new(size_t sz) {
+        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2) {
+            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
+        }
+        return ((void* (*)(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, sz, 0, false);
+    }
+    static void operator delete(void*) noexcept {}
+
+    __forceinline StandardDetectionListener() {
+        vtbl = vtbl_1417fffb8;
+        refCount = 0;
+        _InterlockedIncrement(&NiRefObject_ms_uiObjects);
+        vtbl = vtbl_1419215e8;
+    }
+};
+
+}
+// Opaque_140273420_arg: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_140273420_arg;
+extern "C" unsigned DAT_1420cc2f0;
+extern "C" unsigned char DAT_1420cc2f4;
+extern "C" unsigned DAT_1420cc2f8;
+extern "C" long long DAT_14219e5e0;
+extern "C" unsigned char DAT_1420b06b8;
+extern "C" bool BSSoundHandle_IsValid(void* self);  // 140cc9730
+extern "C" bool BSSoundHandle_Stop(void* self);  // 140cc96a0
+extern "C" bool BSSoundHandle_NonForwardingRelease(void* self);  // 140cc9dd0
+extern "C" void sub_140273420(void* self, void* a, Opaque_140273420_arg* b);
+extern "C" long long* sub_140273280(LevSpellEntryNode* self, unsigned flags);
+extern "C" void MuzzleFlash_Reset(void* self);  // 1407f5a50
+extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
+extern "C" void sub_14020c650(void* node);
+extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(void* rec);  // 140ce2900
+extern "C" void BSTArrayBase_dtor_e0ca0(void*);  // 140ce0ca0
+extern "C" void BSTArrayHeapAllocator_dtor(void*);  // 140ce0f30
+extern "C" void sub_14071bf50(void* t);
+extern "C" void BSFixedString_Release(void* str);  // 140eb1100
+extern "C" void BSPathingLocation_dtor_b6ab0(void* self);  // 1411b6ab0
+extern "C" void ReleaseRefCountedArrayElements(void* self);  // 14071c030
+extern "C" void BGSAnimationSequencer_dtor(void* self);  // 1401f3ad0
+extern "C" void CRT_EHVectorDestructorIterator(void* p, unsigned long long elemSize, unsigned long long count, void* dtor);  // 1415a7e5c
+// 1415a7e5c
+namespace high_process_data {
+
+struct TagScope_14071c490 {
+    unsigned int old;
+    __forceinline explicit TagScope_14071c490(unsigned int tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
+    __forceinline ~TagScope_14071c490() { core1_tlsAllocTag = old; }
+};
+
+__forceinline void StopSound(clib::BSSoundHandle& sound) {
+    if (!BSSoundHandle_IsValid(&sound))
+        return;
+    BSSoundHandle_Stop(&sound);
+    BSSoundHandle_NonForwardingRelease(&sound);
+    sound.soundID = BSSoundHandle_NullHandle;  // what an empty one holds
+    sound.assumeSuccess = g_PlayerCharacter_flag_3 != 0;
+    sound.state = g_PlayerCharacter_int;
+}
+
+__forceinline void Release(NiRefObject* object) {
+    if (object)
+        refs::Release(object);
+}
+template <class T>
+__forceinline void ReleaseAndClear(T*& pointer) {
+    NiRefObject* const object = (NiRefObject*)pointer;
+    if (!object)
+        return;
+    pointer = nullptr;
+    refs::Release(object);
+}
+
+// For objects whose class begins with its destructor
+__forceinline void ReleaseShared(void* pointer) {
+    struct Shared : PolymorphicObject {
+        volatile long refCount;
+    };
+    Shared* const object = (Shared*)pointer;
+    if (object && _InterlockedExchangeAdd(&object->refCount, -1) == 1)
+        object->DeletingDtor(1);
+}
+
+__forceinline void Release(DialogueItem* topic) {
+    if (_InterlockedExchangeAdd((volatile long*)topic, -1) != 1)
+        return;
+    ((void (*)(DialogueItem* self))sub_1405ec640)(topic);
+    ((void (*)(void* p, unsigned long long size))operator_delete_sized)(topic, 0x48);
+}
+
+__forceinline void ReleaseCountedArray(void* pointer) {
+    struct CountedArray {
+        volatile long refCount;
+        int unk4;
+        char array[0x28];
+    };
+    CountedArray* const counted = (CountedArray*)pointer;
+    if (!counted || _InterlockedExchangeAdd(&counted->refCount, -1) != 1)
+        return;
+    ReleaseRefCountedArrayElements(counted->array);
+    ((void (*)(void* p, unsigned long long size))operator_delete_sized)(counted, sizeof(CountedArray));
+}
+
+__forceinline void FreeChain(void*& chain) {
+    struct Node {
+        char unk00[0x30];
+        Node* next;
+    };
+    for (Node* node = (Node*)chain; node;) {
+        Node* const next = node->next;
+        ((void (*)(void* p, unsigned long long size))operator_delete_sized)(node, sizeof(Node));
+        node = next;
+    }
+    chain = nullptr;
+}
+
+typedef clib::BSSimpleList<SpellItem*> SpellList;
+
+__forceinline void FreeSpellList(SpellList*& list) {
+    if (!list)
+        return;
+    const auto removeAll = [](SpellList* first, void (*freeNode)(SpellList*)) {
+        while (SpellList* const node = first->next) {
+            SpellList* const rest = node->next;
+            node->next = nullptr;
+            freeNode(node);
+            first->next = rest;
+        }
+        first->item = nullptr;
+    };
+    removeAll(list, [](SpellList* node) {
+        sub_140273420(node, nullptr, nullptr);
+        ((void (*)(void* p, unsigned long long size))operator_delete_sized)(node, sizeof(SpellList));
+    });
+    if (SpellList* const last = list) {
+        removeAll(last, [](SpellList* node) { sub_140273280((LevSpellEntryNode*)node, 1); });
+        ((void (*)(void* p, unsigned long long size))operator_delete_sized)(last, sizeof(SpellList));
+    }
+    list = nullptr;
+}
+
+template <class T>
+__forceinline void Clear(clib::BSTArray<T>& array) {
+    if (array.data) {
+        BSTArrayHeapAllocator_Deallocate(&array);
+        array.size = 0;
+    }
+}
+template <class T>
+__forceinline void Destroy(clib::BSTArray<T>& array) {
+    Clear(array);
+    BSTArrayBase_dtor_e0ca0(&array.size);
+    BSTArrayHeapAllocator_dtor(&array);
+}
+
+// An array that has room for a few elements within itself
+template <class Array>
+__forceinline void ClearSmall(Array& array) {
+    const bool isWithin = (int)array.capacity < 0;
+    void* const data = isWithin ? (void*)&array.data : *(void**)&array.data;
+    if (data) {
+        BSTSmallArrayHeapAllocatorCore_Deallocate(&array.capacity);
+        array.size = 0;
+    }
+    BSTArrayBase_dtor_e0ca0(&array.size);
+}
+
+}
+
+// sub_14071dcf0  name: HighProcessData::ClearHeadtrackTarget  // src: COMMONLIB (CommonLibSSE-po3)
+// sub_14071dcf0 -- slot idx: fetch ref into guard, reset slot, then dispatch based on flag/ref
+void HighProcessData::ClearHeadtrackTarget(int idx /* src: GUESS (high) */, char flag /* src: GUESS (medium) */) {
+    SKD_FN(14071dcf0);
+    RefP28 g;  // src: GUESS (medium)
+    s64 i = idx;  // src: GUESS (medium) (the slot index, sign-extended once)
+    BSPointerHandleManagerInterface_GetSmartPointer(&((unsigned int*)this)[i + 0x50], (Struct_14017be10*)(&g.p));
+    TESObjectREFR* ref = (TESObjectREFR*)(g.p);  // src: GUESS (medium)
+    this->headTrackTarget[i] = BSUntypedPointerHandle_16_10_hNull;
+    this->headTracked[i] = 0;
+    if (flag == 0 || ref == 0)
+        this->RefreshHeadTrackTarget();
+    else
+        this->SetHeadtrackTarget(0, ref);
+}
+
+// sub_14071fa50  name: HighProcessData::SetHeadtrackTarget  // src: COMMONLIB (CommonLibSSE-po3)
+void HighProcessData::SetHeadtrackTarget(int idx /* src: GUESS (medium) */, TESObjectREFR* target /* src: GUESS (high) */) {
+    SKD_FN(14071fa50);
+    unsigned handle;  // src: GUESS (medium) ObjectRefHandle for target
+    // A null or not-yet-refcounted target gets the default handle; otherwise build one.
+    if (target == nullptr || (target->_refCount & 0x3ff) != 0) {
+        CreateRefHandle(&handle, target);
+    } else {
+        handle = BSUntypedPointerHandle_16_10_hNull;
+    }
+    this->headTrackTarget[idx] = handle;
+    this->headTracked[idx] = target != nullptr;
+    if (target != nullptr) this->RefreshHeadTrackTarget();
+}
+
+// sub_14071fc90  name: `anonymous namespace'::UpdateHeadTrackTargets  // src: LE_MAP (?UpdateHeadTrackTargets@?A0xd0b24259@@YAXAAUHighProcessData@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// sub_14071fc90 -- walk six cached handle slots (dwords from +0x154 down, flag bytes from +0x15d down):
+// fetch each handle with sub_14017ebe0; where the flag byte is set and the handle is gone (or its
+// target has bit 5 of +0x10), clear flag + slot and remember; drop the fetched ref.  If anything was cleared
+// call sub_14071ea00(this).
+void HighProcessData::ValidateTrackTargetHandles() {
+    SKD_FN(14071fc90);
+    bool changed = false;  // src: GUESS (high) set when a slot is cleared
+    int remaining = 5;  // src: GUESS (medium) loop counter, six slots visited
+    bool* flagByte = &this->headTracked[5];  // src: COMMONLIB (HighProcessData::headTracked) per-slot flags, walked downward
+    unsigned* handleSlot = &this->headTrackTarget[5];  // src: GUESS (medium) per-slot handle dwords, walked downward
+    do {
+        RefG20 fetched;  // src: GUESS (medium) handle ref fetched for this slot
+        fetched.p = 0;
+        BSPointerHandleManagerInterface_GetSmartPointer(handleSlot, (Struct_14017be10*)&fetched.p);
+        // Stale when the handle is gone, or its target has bit 5 of +0x10 set.
+        if (*flagByte != 0 && (fetched.p == 0 || ((((Struct_14071fc90_fetched_p*)fetched.p)->unk10 >> 5) & 1) != 0)) {
+            *flagByte = 0;
+            *handleSlot = 0;
+            changed = true;
+        }
+        handleSlot--;
+        flagByte--;
+        remaining--;
+    } while (-1 < remaining);
+    // Refresh the head track target only when a slot was actually invalidated.
+    if (changed)
+        this->RefreshHeadTrackTarget();
+}
+
+// sub_1405651c0  name: HighProcessData::PostHandlePairRequest  // src: GUESS (confidence: low) (builds a refcounted {handleA, handleB, flags} request and forwards it to a subobject at self+0x2C0)
+// sub_1405651c0: take two refcounted handles (refcount at +0x28, release via vtable slot 1 of the +0x20 subobject
+// when the low 10 bits hit zero), pass a local {ref,ref,int} request to sub_140564b70 on a1+0x2C0, release both.
+void HighProcessData::PostHandlePairRequest(void* handleA__p, void* handleB__p, int flags /* src: GUESS (low) */) {
+    SKD_FN(1405651c0);
+    Struct_1405651c0_handleA* handleA /* src: GUESS (medium) */ = (Struct_1405651c0_handleA*)handleA__p;
+    Struct_1405651c0_handleA* handleB /* src: GUESS (medium) */ = (Struct_1405651c0_handleA*)handleB__p;
+    Req req(((char*)handleA->unk00), (char*)handleB->unk00, flags);  // src: GUESS (medium)
+    BSTEventSource_Event_SendEvent_64b70((char*)&this->unk2C0, &req);
+}
+
+namespace {
+
+// How far a file is, in the upper bits of BSResource::Entry's state.
+__forceinline unsigned LoadingOf(const Struct_1406f5f90* entry) { return entry->unk0C >> 28 & 7; }
+__forceinline bool IsBeingLoaded(const Struct_1406f5f90* entry) { return LoadingOf(entry) == 1 || LoadingOf(entry) == 2; }
+__forceinline bool IsLoaded(const Struct_1406f5f90* entry) { return LoadingOf(entry) == 3 || LoadingOf(entry) == 4; }
+
+// The face plays the movements from their start; it holds on to them, and lets the ones before go.
+__forceinline void MoveLips(BSFaceGenAnimationData* face, Struct_1406f5f90* movements) {
+    Guard held;
+    _InterlockedIncrement((volatile long*)&movements->unk0C);
+    held.p = (char*)movements;
+    Struct_1404231a0* const old = (Struct_1404231a0*)face->dialogueData;
+    if (movements != (void*)old) {
+        *(void**)&face->dialogueData = held.p;
+        held.p = nullptr;
+        BSResource_EntryRelease(old);
+    }
+    BSFaceGenKeyframeMultiple_SetTimer((char*)&face->phoneme1, 0.0f);
+    BSFaceGenKeyframeMultiple_SetTimer((char*)&face->modifier1, 0.0f);
+}
+
+}  // namespace
+
+// sub_14071eb00  name: `anonymous namespace'::PlaySoundFile  // src: FO4_PDB (?PlaySoundFile@?A0xf61606d9@@YAXAEAUHighProcessData@@PEAVDialogueResponse@@PEAVActor@@PEAVBSFaceGenAnimationData@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the LE pair found the same way)
+// Somebody is about to say a line: asks for the lips' movements, waits until they are loaded (or can't be), then starts voice and lips.
+// locals: src: GUESS (confidence: high) (named from their use)
+void HighProcessData::UpdateActorState(void* line /* src: GUESS (high) */, Actor* speaker /* src: GUESS (high) */, BSFaceGenAnimationData* face) {
+    SKD_FN(14071eb00);
+    const DialogueResponse* const response = (const DialogueResponse*)line;
+    if (!response || !speaker) return;
+    Struct_1406f5f90* const& lips = this->lipSynchAnimHandle;  // HighProcess::hLipSynchAnim; src: FO4_PDB
+    bool* const isSpeaking = &this->greetingPlayer;  // src: GUESS (low)
+    if (response->soundLip) {
+        if (!(lips && IsBeingLoaded(lips)) && !GetLipAnim_Util(this)) {  // the movements, if they are loaded
+            Actor_LoadLipFile(speaker, *(void* const*)&response->voice, bBackgroundLoadLipFiles_BackgroundLoad);
+            *isSpeaking = true;
+        }
+        const bool isReady = lips && IsLoaded(lips) && lips->unk28;
+        if (!isReady && lips && IsBeingLoaded(lips)) return;
+    }
+
+    const unsigned kWaitsForLips = 1 << 7;  // src: GUESS (low)
+    speaker->boolBits &= ~kWaitsForLips;
+    if (face && lips) MoveLips(face, lips);
+    unsigned made[3];
+    const unsigned kFlags = 0x11;  // of BSAudioManager; not known
+    const clib::BSSoundHandle& voice = *(const clib::BSSoundHandle*)Actor_PlayASound(speaker, made, response->voiceSound->formID, nullptr, kFlags, true);
+    this->soundHandles[0].soundID = voice.soundID;
+    this->soundHandles[0].assumeSuccess = voice.assumeSuccess;
+    this->soundHandles[0].state = voice.state;
+    *isSpeaking = true;
+    Actor_SetSoundCallBackSet((char*)speaker, 3);
+    if (!this->processGreetSayTo) return;  // HighProcess::bProcessGreetSayTo; src: FO4_PDB
+    speaker->SetSayToTopic(this->greetTopic->topic);
+    speaker->SetSayToTopicInfo(this->greetTopic);
+    this->processGreetSayTo = false;
+}
+
+// sub_14071edf0  name: `anonymous namespace'::PlayVoiceFile  // src: LE_MAP (?PlayVoiceFile@?A0xd0b24259@@YAXAAUHighProcessData@@PAVDialogueResponse@@PAVActor@@2PAVBGSSoundOutput@@@Z, matched within its source file (tools: small pool), confidence: medium: score 13.2, gap 6.0)
+// Conditional state update on a2/a3 with a call to sub_14068d490 and refcounted release of a1->0x360.
+void HighProcessData::StartSpeech(void* soundInfo__p, Actor* actor /* src: GUESS (medium) (boolBits written) */, Actor* sndArg4 /* src: GUESS (low) */, long long sndArg5 /* src: GUESS (low) */, bool flag6 /* src: GUESS (low) */) {
+    SKD_FN(14071edf0);
+    Struct_14071edf0_soundInfo* soundInfo /* src: GUESS (low) (fields +0x8..+0x38 read) */ = (Struct_14071edf0_soundInfo*)soundInfo__p;
+    if (soundInfo && actor) {
+        if (soundInfo->unk38)
+            actor->boolBits |= 0x20000000u;
+        else
+            actor->boolBits &= ~0x20000000u;
+        long long topicField28 = soundInfo->unk28;  // src: GUESS (low)
+        TESForm* topicField20 = (TESForm*)soundInfo->unk20;  // src: GUESS (low) [retyped topicField20 -> TESForm: GUESS (confidence: low), read off the code]
+        unsigned short nameLen = soundInfo->unk08;  // src: GUESS (medium)
+        unsigned long long nameLength;  // src: GUESS (medium)
+        if (nameLen == 0xFFFF) {
+            // Length not stored inline; measure the string.
+            char* nameStr = (char*)soundInfo->unk00;  // src: GUESS (medium)
+            nameLength = 0xFFFFFFFFFFFFFFFFull;
+            do
+                ++nameLength;
+            while (nameStr[nameLength]);
+        } else {
+            nameLength = nameLen;
+        }
+        this->soundDelay = actor->SpeakSoundFunction((char*)soundInfo->unk18, (int*)&this->soundHandles[0], soundInfo->unk10, soundInfo->unk14, (unsigned)nameLength, topicField20, topicField28, (char*)sndArg4, true, (char*)sndArg5, flag6, true, true);
+        this->greetingPlayer = true;  // greetingPlayer: kept a byte store (the member store schedules differently)
+        Struct_1406f5f90* unk3B8Val = this->lipSynchAnimHandle;  // src: GUESS (low)
+        long long unk3B8Obj, unk3B8Obj2;  // src: GUESS (low)
+        if ((unk3B8Val != 0 && ((((unk3B8Val->unk0C) & 0x70000000u) - 0x30000000u) & 0xEFFFFFFFu) == 0 && (unk3B8Obj = (long long)this->lipSynchAnimHandle) != 0 && ((Struct_14071edf0_unk3B8Obj*)unk3B8Obj)->unk28) || (unk3B8Obj2 = (long long)this->lipSynchAnimHandle) == 0 || ((((((Struct_14071edf0_unk3B8Obj2*)unk3B8Obj2)->unk0C) & 0x70000000u) - 0x10000000u) & 0xEFFFFFFFu) != 0) {
+            unsigned boolBitsNew = actor->boolBits & 0xFFFFFEFFu;  // src: GUESS (medium)
+            actor->boolBits = boolBitsNew;
+            if (this->processGreetSayTo) {
+                actor->SetSayToTopic(this->greetTopic->topic);
+                actor->SetSayToTopicInfo(this->greetTopic);
+                this->processGreetSayTo = 0;
+            } else if ((boolBitsNew & 0x1000) != 0) {
+                // Greet topic is refcounted; take a temporary reference while it is used.
+                volatile long* greetTopicRef = (volatile long*)this->greetTopic;  // src: GUESS (medium)
+                if (greetTopicRef) {
+                    _InterlockedIncrement(greetTopicRef);
+                    DialogueItem_RunResult((char*)greetTopicRef, 1u, false);
+                    sub_1405ec770((char*)greetTopicRef);
+                    if (_InterlockedExchangeAdd(greetTopicRef, -1) == 1) {
+                        sub_1405ec640((char*)greetTopicRef);
+                        operator_delete_sized((void*)greetTopicRef, 0x48u);
+                    }
+                }
+            }
+        }
+    }
+}
+
+// sub_14071f010  name: HighProcessData::RemoveFromLastSpokenTo  // src: GUESS (confidence: low) (locks +0x48, adds item to active array if absent, then erases it from the +0x30 array and decrements)
+// sub_14071f010 -- under the lock at +0x48: ensure `item` is present in the active pending array (+0x18 when flag +0x50 set,
+// else the base array), then remove it from the array at +0x30 (erase-at via sub_140ce0980).
+void HighProcessData::RemoveFromLastSpokenTo(void* item__p) {
+    SKD_FN(14071f010);
+    Opaque_14071f010_item* item /* src: GUESS (medium) */ = (Opaque_14071f010_item*)item__p;
+    if (!item) return;
+    Opaque_14071f010_item* itemCopy /* src: GUESS (medium) */ = item;
+    LockG lk((char*)&this->unk048);  // src: GUESS (low)
+    Arr* activeArr /* src: GUESS (medium) */ = *(char*)&this->animSequencer.numSequences ? (Arr*)&this->voiceRecoveryTime : (Arr*)this;
+    if (Find(activeArr, item) == 0xFFFFFFFF) clib_BSTArray_void_Push(activeArr, &itemCopy);
+    Arr* eraseArr /* src: GUESS (medium) */ = (Arr*)&this->lastSpokenToArray;
+    unsigned idx = Find(eraseArr, item);  // src: GUESS (low)
+    if (idx != 0xFFFFFFFF) {
+        unsigned cnt = eraseArr->size;  // src: GUESS (low)
+        unsigned t = cnt - idx - 1;  // src: GUESS (low)
+        unsigned m = 1;  // src: GUESS (low)
+        if (t < m) m = t;
+        BSTArrayBase_MoveItems(&this->lastSpokenToArray.size, eraseArr->data, idx, cnt - m, m, 8);
+        --(*(int*)&this->lastSpokenToArray.size);
+    }
+}
+
+// sub_14071b5f0  name: HighProcessData::HighProcessData  // src: LE_MAP (??0HighProcessData@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// sub_14071b5f0: ActorProcess / AI process data constructor
+void* HighProcessData::Construct() {
+    SKD_FN(14071b5f0);
+    char* self /* src: GUESS (high) */ = (char*)this;
+    ((Struct_14071b5f0_self*)self)->unk00 = 0;
+    ((Struct_14071b5f0_self*)self)->unk08 = 0;
+    ((Struct_14071b5f0_self*)self)->unk10 = 0xFFFFFFFF;
+    *(uint64_t*)((Struct_14071b5f0_self*)self)->unk14 = 0;
+    *(uint64_t*)((Struct_14071b5f0_self*)self)->unk1C = 0;
+    ((Struct_14071b5f0_self*)self)->unk24 = 0;
+    ((Struct_14071b5f0_self*)self)->unk28 = 0;
+
+    __assume(self != nullptr);
+    new (self + 0x30) Pair30();
+
+    ((Struct_14071b5f0_self*)self)->unk48 = 0;
+    ((Struct_14071b5f0_self*)self)->unk50 = 0;
+    *(uint64_t*)((Struct_14071b5f0_self*)self)->unk64 = 0;
+    ((Struct_14071b5f0_self*)self)->unk6C = 0;
+    ((Struct_14071b5f0_self*)self)->unk70 = BSTScatterTableKernel_QTerminatorAddr_deadbeef;
+    ((Struct_14071b5f0_self*)self)->unk80 = 0;
+
+    for (int i = 0; i < 6; ++i) {  // src: GUESS (high)
+        ((Struct_14071b5f0_self_el*)((Struct_14071b5f0_self_h*)self)->unk88)[i].unk00 = NiPoint3_ZERO;
+        ((Struct_14071b5f0_self_el*)((Struct_14071b5f0_self_h*)self)->unk88)[i].unk04 = g_HighProcessData_ctor_float;
+        ((Struct_14071b5f0_self_el*)((Struct_14071b5f0_self_h*)self)->unk88)[i].unk08 = g_HighProcessData_ctor_float_2;
+    }
+
+    ((Struct_14071b5f0_self*)self)->unkD0 = 0;
+    ((Struct_14071b5f0_self*)self)->unkD8 = (*(uint32_t*)&BSUntypedPointerHandle_16_10_hNull);
+    ((Struct_14071b5f0_self*)self)->unkDC = 0;
+    ((Struct_14071b5f0_self*)self)->unkE0 = (*(uint32_t*)&BSUntypedPointerHandle_16_10_hNull);
+    ((Struct_14071b5f0_self*)self)->unkE8 = 0;
+    ((Struct_14071b5f0_self*)self)->unkF0 = 0;
+
+    _ReadWriteBarrier();
+    uint64_t* f8Slots = (uint64_t*)(self + 0xF8);  // src: GUESS (medium)
+    for (int i = 0; i < 5; ++i) {  // src: GUESS (high)
+        f8Slots[i] = 0;
+    }
+    _ReadWriteBarrier();
+
+    ((Struct_14071b5f0_self*)self)->unk120 = 0;
+    ((Struct_14071b5f0_self*)self)->unk124 = 0x7F7FFFFF;
+    ((Struct_14071b5f0_self*)self)->unk128 = 0x7F7FFFFF;
+    ((Struct_14071b5f0_self*)self)->unk12C = 0x7F7FFFFF;
+    ((Struct_14071b5f0_self*)self)->unk130 = 1;
+    ((Struct_14071b5f0_self*)self)->unk138 = 0;
+    ((Struct_14071b5f0_self*)self)->unk140 = 0;
+    ((Struct_14071b5f0_self*)self)->unk148 = 0;
+    ((Struct_14071b5f0_self*)self)->unk150 = 0;
+    ((Struct_14071b5f0_self*)self)->unk160 = 0xBF800000;
+    ((Struct_14071b5f0_self*)self)->unk164 = NiPoint3_ZERO;
+    ((Struct_14071b5f0_self*)self)->unk168 = g_HighProcessData_ctor_float;
+    ((Struct_14071b5f0_self*)self)->unk16C = g_HighProcessData_ctor_float_2;
+    ((Struct_14071b5f0_self*)self)->unk170 = fAIHeadTrackStayInOffsetMax;
+    ((Struct_14071b5f0_self*)self)->unk174 = 0;
+    ((Struct_14071b5f0_self*)self)->unk178 = (*(uint32_t*)&BSUntypedPointerHandle_16_10_hNull);
+    ((Struct_14071b5f0_self*)self)->unk17C = (*(uint32_t*)&BSUntypedPointerHandle_16_10_hNull);
+    ((Struct_14071b5f0_self*)self)->unk180 = 0;
+    ((Struct_14071b5f0_self*)self)->unk188 = 0;
+    ((Struct_14071b5f0_self*)self)->unk190 = 0;
+    ((Struct_14071b5f0_self*)self)->unk198 = 0;
+
+    new (self + 0x1A0) Sub1a0();
+
+    ((Struct_14071b5f0_self*)self)->unk1D0 = 0;
+    ((Struct_14071b5f0_self*)self)->unk1D8 = 0;
+    ((Struct_14071b5f0_self*)self)->unk1E0 = 0x7F7FFFFF;
+    ((Struct_14071b5f0_self*)self)->unk1E8 = 0;
+    ((Struct_14071b5f0_self*)self)->unk1F0 = 0;
+    ((Struct_14071b5f0_self*)self)->unk1F8 = 0;
+    ((Struct_14071b5f0_self*)self)->unk1FC = 0xFFFFFFFF;
+    ((Struct_14071b5f0_self*)self)->unk200 = 0xBF800000;
+    ((Struct_14071b5f0_self*)self)->unk208 = 0;
+    ((Struct_14071b5f0_self*)self)->unk210 = 0;
+    ((Struct_14071b5f0_self*)self)->unk218 = 0;
+
+    new (self + 0x220) Pair30();
+    BSReadWriteLock_ctor((unsigned int*)(self + 0x238));  // src: GUESS (low)
+    new (self + 0x240) Pair30();
+
+    ((Struct_14071b5f0_self*)self)->unk258 = 0;
+    ((Struct_14071b5f0_self*)self)->unk260 = NiPoint3_ZERO;
+    ((Struct_14071b5f0_self*)self)->unk264 = g_HighProcessData_ctor_float;
+    ((Struct_14071b5f0_self*)self)->unk268 = g_HighProcessData_ctor_float_2;
+    ((Struct_14071b5f0_self*)self)->unk270 = 0;
+    ((Struct_14071b5f0_self*)self)->unk278 = 0xBF800000;
+    ((Struct_14071b5f0_self*)self)->unk27C = NiPoint3_ZERO;
+    ((Struct_14071b5f0_self*)self)->unk280 = g_HighProcessData_ctor_float;
+    ((Struct_14071b5f0_self*)self)->unk284 = g_HighProcessData_ctor_float_2;
+    ((Struct_14071b5f0_self*)self)->unk288 = fDeathForceCleared_Combat;
+    *(uint64_t*)((Struct_14071b5f0_self*)self)->unk28C = 0;
+    ((Struct_14071b5f0_self*)self)->unk294 = 0;
+    ((Struct_14071b5f0_self*)self)->unk29C = fAItalktosameNPCtimer;
+    ((Struct_14071b5f0_self*)self)->unk2A0 = 0x3F800000;
+    ((Struct_14071b5f0_self*)self)->unk2A8 = 0;
+    ((Struct_14071b5f0_self*)self)->unk2B4 = 0xFFFFFFFF;
+    ((Struct_14071b5f0_self*)self)->unk2B8 = 0;
+    ((Struct_14071b5f0_self*)self)->unk2C0 = 0;
+    ((Struct_14071b5f0_self*)self)->unk2C8 = 0;
+    ((Struct_14071b5f0_self*)self)->unk2D0 = 0;
+    ((Struct_14071b5f0_self*)self)->unk2D8 = 0xFFFFFFFF;
+    ((Struct_14071b5f0_self*)self)->unk2DC = NiPoint3_ZERO;
+    ((Struct_14071b5f0_self*)self)->unk2E0 = g_HighProcessData_ctor_float;
+    ((Struct_14071b5f0_self*)self)->unk2E4 = g_HighProcessData_ctor_float_2;
+    ((Struct_14071b5f0_self*)self)->unk2E8 = NiPoint3_ZERO;
+    ((Struct_14071b5f0_self*)self)->unk2EC = g_HighProcessData_ctor_float;
+    ((Struct_14071b5f0_self*)self)->unk2F0 = g_HighProcessData_ctor_float_2;
+    ((Struct_14071b5f0_self*)self)->unk2F4 = (*(uint32_t*)&BSUntypedPointerHandle_16_10_hNull);
+    ((Struct_14071b5f0_self*)self)->unk2F8 = 0;
+
+    struct Sub2fcArr {
+        Sub2fc arr[2];
+    };
+    new (self + 0x2FC) Sub2fcArr();
+
+    *(uint64_t*)((Struct_14071b5f0_self*)self)->unk314 = 0;
+    ((Struct_14071b5f0_self*)self)->unk31C = fAIIdleWaitTime;
+    ((Struct_14071b5f0_self*)self)->unk320 = 0;
+    *(uint64_t*)((Struct_14071b5f0_self*)self)->unk324 = 0x41A00000;
+    ((Struct_14071b5f0_self*)self)->unk32C = 0;
+    ((Struct_14071b5f0_self*)self)->unk330 = 0;
+    ((Struct_14071b5f0_self*)self)->unk338 = 0;
+    ((Struct_14071b5f0_self*)self)->unk340 = 0;
+    ((Struct_14071b5f0_self*)self)->unk348 = 0;
+    ((Struct_14071b5f0_self*)self)->unk350 = (*(uint32_t*)&BSUntypedPointerHandle_16_10_hNull);
+    ((Struct_14071b5f0_self*)self)->unk358 = 0;
+    ((Struct_14071b5f0_self*)self)->unk360 = 0;
+    ((Struct_14071b5f0_self*)self)->unk368 = 0;
+    ((Struct_14071b5f0_self*)self)->unk36C = (*(uint32_t*)&BSUntypedPointerHandle_16_10_hNull);
+    ((Struct_14071b5f0_self*)self)->unk370 = 0;
+    ((Struct_14071b5f0_self*)self)->unk378 = 0;
+    ((Struct_14071b5f0_self*)self)->unk380 = 0;
+    ((Struct_14071b5f0_self*)self)->unk388 = 0x3F800000;
+    ((Struct_14071b5f0_self*)self)->unk390 = 0;
+    ((Struct_14071b5f0_self*)self)->unk398 = 0;
+    ((Struct_14071b5f0_self*)self)->unk3A0 = 0;
+    ((Struct_14071b5f0_self*)self)->unk3A8 = 0;
+    ((Struct_14071b5f0_self*)self)->unk3AC = fAIStayonScriptHeadtrack;
+    ((Struct_14071b5f0_self*)self)->unk3B0 = 0;
+    ((Struct_14071b5f0_self*)self)->unk3B8 = 0;
+    ((Struct_14071b5f0_self*)self)->unk3C0 = 0;
+    ((Struct_14071b5f0_self*)self)->unk3C8 = 0;
+    ((Struct_14071b5f0_self*)self)->unk3D0 = uiStaticDetectionCounter;
+    ((Struct_14071b5f0_self*)self)->unk3D8 = 0;
+    ((Struct_14071b5f0_self*)self)->unk3E0 = nullptr;
+    *(uint64_t*)&((Struct_14071b5f0_self*)self)->unk3E8 = 0;
+    ((Struct_14071b5f0_self*)self)->unk3F0 = 0;
+    ((Struct_14071b5f0_self*)self)->unk3F8 = 0xFFFFFFFF;
+
+    new (self + 0x400) Sub400();
+
+    ((Struct_14071b5f0_self*)self)->unk418 = NiPoint3_ZERO;
+    ((Struct_14071b5f0_self*)self)->unk41C = g_HighProcessData_ctor_float;
+    ((Struct_14071b5f0_self*)self)->unk420 = g_HighProcessData_ctor_float_2;
+    ((Struct_14071b5f0_self*)self)->unk424 = NiPoint3_ZERO;
+    ((Struct_14071b5f0_self*)self)->unk428 = g_HighProcessData_ctor_float;
+    ((Struct_14071b5f0_self*)self)->unk42C = g_HighProcessData_ctor_float_2;
+    ((Struct_14071b5f0_self*)self)->unk430 = 0;
+    ((Struct_14071b5f0_self*)self)->unk438 = 0;
+    ((Struct_14071b5f0_self*)self)->unk440 = 0;
+    ((Struct_14071b5f0_self*)self)->unk448 = 0xFFFF0000;
+    *(uint64_t*)((Struct_14071b5f0_self*)self)->unk44C = 0;
+    *(uint64_t*)((Struct_14071b5f0_self*)self)->unk454 = 0x100;
+    *(uint64_t*)((Struct_14071b5f0_self*)self)->unk45C = 0x10000;
+    *(uint64_t*)((Struct_14071b5f0_self*)self)->unk464 = 0;
+    ((Struct_14071b5f0_self*)self)->unk46C = 0;
+    ((Struct_14071b5f0_self*)self)->unk470 = 0;
+    ((Struct_14071b5f0_self*)self)->unk472 = 0;
+
+    _ReadWriteBarrier();
+    ((Struct_14071b5f0_self*)self)->unk140 = 0;
+    ((Struct_14071b5f0_self*)self)->unk158 = 0;
+    ((Struct_14071b5f0_self*)self)->unk148 = 0;
+    ((Struct_14071b5f0_self*)self)->unk150 = 0;
+    ((Struct_14071b5f0_self*)self)->unk15C = 0;
+
+    uint32_t nextIdx = uiStaticDetectionCounter + 1;  // src: GUESS (medium)
+    if (nextIdx >= 0xC) {
+        nextIdx = 0;
+    }
+    uiStaticDetectionCounter = nextIdx;
+
+    ((Struct_14071b5f0_self*)self)->unk298 = GetRandomFloatInRange(fIdleChatterCommentTimer, fIdleChatterCommentTimerMax);  // src: GUESS (low)
+    ((Struct_14071b5f0_self*)self)->unk2B0 = GetRandomFloatInRange(fAISocialTimerForConversationsMin, fAISocialTimerForConversationsMax);  // src: GUESS (low)
+    ((Struct_14071b5f0_self*)self)->unk3E8 = AITimer_fTimer;
+    ((Struct_14071b5f0_self*)self)->unk3EC = 0;
+
+    StandardDetectionListener* listener = new StandardDetectionListener();  // src: GUESS (medium)
+    StandardDetectionListener* old = (StandardDetectionListener*)((Struct_14071b5f0_self*)self)->unk3E0;  // src: GUESS (medium)
+    if (old != listener) {
+        if (listener) {
+            _InterlockedIncrement(&listener->refCount);
+        }
+        ((Struct_14071b5f0_self*)self)->unk3E0 = listener;
+        if (old && _InterlockedExchangeAdd(&old->refCount, -1) == 1) {
+            ((NiRefObject*)old)->DeleteThis();
+        }
+    }
+
+    return self;  // src: GUESS (low)
+}
+
+// sub_14071c490  name: HighProcessData::~HighProcessData  // src: LE_MAP (??1HighProcessData@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// Frees what an actor has only while near the player: they go away, or are gone.
+void HighProcessData::Destruct() {
+    SKD_FN(14071c490);
+    using namespace high_process_data;
+    for (int i = 0; i < 2; ++i) StopSound(this->soundHandles[i]);
+    if (this->healthBarNode && this->healthBarNode->parent) this->healthBarNode->parent->DetachChild2(this->healthBarNode);
+    ReleaseAndClear(this->healthBarNode);
+    this->unk2B8 = 0;
+    this->crimeToReactTo = nullptr;
+    FreeChain(this->avoidAreas);
+    if (DialogueItem* const topic = this->greetTopic) {
+        this->greetTopic = nullptr;
+        Release(topic);
+    }
+    FreeSpellList(this->leveledSpellList);
+    if (this->muzzleFlash) {
+        MuzzleFlash_Reset(this->muzzleFlash);
+        ((void (*)(void* p, unsigned long long size))operator_delete_sized)(this->muzzleFlash, 0x40);
+    }
+    this->muzzleFlash = nullptr;
+    {
+        const TagScope_14071c490 tag(0x34);
+        ReleaseAndClear(this->unk1E8);
+    }
+    if (this->actorsGeneratedDetectionEvent) ((void (*)(void* p, unsigned long long size))operator_delete_sized)(this->actorsGeneratedDetectionEvent, 0x18);
+    Clear(this->lastSpokenToArray);
+    void*& headModel = (void*&)this->faceGenGeomHandle.entry;
+    if (BSFaceGenManager_pInstance && bUseFaceGenPreprocessedHeads_General && headModel) {
+        void* const model = headModel;
+        headModel = nullptr;
+        sub_14020c650(model);
+    }
+    *(uint64_t*)&this->unk028 = 0;
+
+    // The members, the last one first
+    ReleaseShared(this->animationSetCallbackFunctor);
+    ClearSmall(this->unk400);
+    ReleaseShared(this->request);
+    Release((NiRefObject*)this->detectionListener);
+    ((void (*)(void* p))BSResource_EntryRelease)(this->lipSynchAnimHandle);
+    Release((NiRefObject*)this->healthBarNode);
+    sub_14020c650(headModel);
+    if (this->greetTopic) Release(this->greetTopic);
+    CRT_EHVectorDestructorIterator(this->soundHandles, sizeof(this->soundHandles[0]), 2, (void*)EmptyFunction_eacd0);
+    Release((NiRefObject*)this->attackData);
+    Destroy(this->queueofGreetings);
+    sub_14071bf50(&this->knowledgeArray);
+    BSFixedString_Release(&this->voiceSubtitle);
+    Release(this->unk1E8);
+    BSPathingLocation_dtor_b6ab0(&this->unk1A0);
+    ReleaseCountedArray(this->unk198);
+    ReleaseCountedArray(this->unk190);
+    ReleaseShared(this->unk188);
+    ReleaseShared(this->unk180);
+    BSFixedString_Release(&this->currentMovementType);
+    BGSAnimationSequencer_dtor(&this->animSequencer);
+    Destroy(this->lastSpokenToArray);
+}

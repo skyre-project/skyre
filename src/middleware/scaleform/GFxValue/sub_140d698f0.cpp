@@ -1,0 +1,69 @@
+// name: GASPrototype<GASArrayObject, GASEnvironment>::ForEachChild_GC<GRefCountBaseGC<323>::ReleaseFunctor>  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.811, 5 matched callees agree; declared void GASPrototype<GASArrayObject,GASEnvironment>::ForEachChild_GC<GRefCountBaseGC<323>::ReleaseFunctor>(GRefCountCollector<323> *)const)
+// sub_140d698f0: calls callees on a1's two lists, then walks the a1+0xd0 list, releasing or relinking entries into a2's pool.
+#include "types/GRefCountBaseGC_323.h"
+#include "types/GRefCountCollector_323.h"
+#include "types/Struct_140d69aa0.h"
+#include "types/Struct_140d698f0.h"
+#include "types/Struct_140d69770.h"
+
+namespace {
+// Struct_140d698f0_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140d698f0_a1 {
+    unsigned char _pad_0[0xA0];
+    unsigned char unkA0[0x18];          // A0  src: SHAPE (embedded object: address only)
+    unsigned char unkB8[0x8];           // B8  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140d698f0_a1) == 0xC0, "Struct_140d698f0_a1 layout");
+}
+
+extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
+extern "C" void GRefCountCollector_323_RemoveFromRoots(GRefCountCollector_323* pool, char* e);  // 140cf6f90
+extern "C" void GASObject_ForEachChild_GC_GRefCountBaseGC_323_ReleaseFunctor(long long p1, GRefCountCollector_323* p2);  // 140d0fee0
+extern "C" void GASFunctionRefBase_ForEachChild_GC_159d0(char** p, char* pool);  // 140d159d0
+extern "C" void GASValue_ForEachChild_GC_GRefCountBaseGC_323_ReleaseFunctor(char* self, GRefCountCollector_323* pool);  // 140d0b5b0
+
+extern "C" void sub_140d698f0(Struct_140d69770* a1, GRefCountCollector_323* a2) {
+    GASObject_ForEachChild_GC_GRefCountBaseGC_323_ReleaseFunctor((long long)a1, a2);
+    unsigned long long n = a1->unk78;
+    if (n) {
+        unsigned long long i = 0;
+        do {
+            char* c = ((char**)a1->unk70)[i];
+            if (c)
+                GASValue_ForEachChild_GC_GRefCountBaseGC_323_ReleaseFunctor(c, a2);
+            ++i;
+        } while (i < n);
+    }
+    GASFunctionRefBase_ForEachChild_GC_159d0((char**)((Struct_140d698f0_a1*)a1)->unkA0, (char*)a2);
+    GASFunctionRefBase_ForEachChild_GC_159d0((char**)((Struct_140d698f0_a1*)a1)->unkB8, (char*)a2);
+    Struct_140d69aa0* p = (Struct_140d69aa0*)a1->unkD0;
+    if (p) {
+        unsigned long long m = p->unk08;
+        if (m) {
+            unsigned long long j = 0;
+            do {
+                Struct_140d698f0* e = (Struct_140d698f0*)((char**)(*(char**)(a1->unkD0)))[j];
+                if (e) {
+                    --e->unk10;
+                    if (e->unk10 & 0x3ffffff) {
+                        GRefCountBaseGC_323_ReleaseInternal((char*)e);
+                    } else {
+                        GRefCountCollector_323_RemoveFromRoots(a2, (char*)e);
+                        unsigned v = e->unk10 | 0x4000000u;
+                        e->unk10 = v;
+                        if (!((v >> 27) & 1)) {
+                            GRefCountBaseGC_323* h1 = (GRefCountBaseGC_323*)(char*)a2->pLastPtr->pNext;
+                            e->unk18 = (void*)h1->pPrev;
+                            e->unk08 = (char*)a2->pLastPtr->pNext;
+                            *(char**)&((GRefCountBaseGC_323*)((char*)a2->pLastPtr->pNext))->pPrev = (char*)e;
+                            *(char**)&a2->pLastPtr->pNext = (char*)e;
+                            a2->pLastPtr = (GRefCountBaseGC_323*)e;
+                            e->unk10 |= 0x8000000u;
+                        }
+                    }
+                }
+                ++j;
+            } while (j < m);
+        }
+    }
+}

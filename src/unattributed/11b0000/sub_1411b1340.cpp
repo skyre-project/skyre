@@ -1,0 +1,95 @@
+// name: GRadixTree<GHeapDualTNode, GHeapAllocLite::AddrAccessor>::Remove  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.686; declared void GRadixTree<GHeapDualTNode,GHeapAllocLite::AddrAccessor>::Remove(GHeapDualTNode *))
+#include "types/GHeapDualTNode.h"
+#include "types/BSFreeBlockTreeNode.h"
+#include <stdint.h>
+
+namespace {
+// Struct_1411b1340_left: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1411b1340_left {
+    unsigned char _pad_0[0x28];
+    unsigned long long unk28;  // 28
+};
+static_assert(sizeof(Struct_1411b1340_left) == 0x30, "Struct_1411b1340_left layout");
+}
+
+namespace {
+// Struct_1411b1340_parent: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1411b1340_parent {
+    unsigned char _pad_0[0x30];
+    unsigned long long unk30;  // 30
+};
+static_assert(sizeof(Struct_1411b1340_parent) == 0x38, "Struct_1411b1340_parent layout");
+}
+
+namespace {
+// Struct_1411b1340_right: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1411b1340_right {
+    unsigned char _pad_0[0x28];
+    unsigned long long unk28;  // 28
+};
+static_assert(sizeof(Struct_1411b1340_right) == 0x30, "Struct_1411b1340_right layout");
+}
+
+extern "C" void sub_1411b1340(unsigned long long* root_head /* src: GUESS (medium) */,
+                              GHeapDualTNode* node /* src: GUESS (high) */) {
+    unsigned long long* successor;  // src: GUESS (medium)
+    unsigned long long* successor_slot;  // src: GUESS (medium)
+    Struct_1411b1340_parent* parent;  // src: GUESS (medium)
+    unsigned long long parent_link;  // src: GUESS (medium)
+    Struct_1411b1340_left* left;  // src: GUESS (medium)
+    Struct_1411b1340_right* right;  // src: GUESS (medium)
+
+    // Find the in-order successor: prefer the right subtree, else the left.
+    successor = (unsigned long long*)node->unk38;
+    successor_slot = (unsigned long long*)&node->unk38;
+    if (!successor) {
+        successor = (unsigned long long*)node->unk30;
+        successor_slot = (unsigned long long*)&node->unk30;
+    }
+    if (successor) {
+        for (;;) {
+            unsigned long long* child = (unsigned long long*)((BSFreeBlockTreeNode*)successor)->unk38;  // src: GUESS (medium)
+            unsigned long long* child_slot = successor + 7;  // src: GUESS (medium)
+            if (!child) {
+                child = (unsigned long long*)((BSFreeBlockTreeNode*)successor)->unk30;
+                child_slot = successor + 6;
+                if (!child)
+                    break;
+            }
+            successor_slot = child_slot;
+            successor = child;
+        }
+        *successor_slot = 0;
+    }
+
+    parent = (Struct_1411b1340_parent*)node->AddrParent;
+    if (parent) {
+        // Re-point the parent's link (or the root) from node to successor.
+        if ((unsigned long long*)node == (unsigned long long*)*root_head) {
+            *root_head = (unsigned long long)successor;
+        } else {
+            parent_link = 0x30;  // left child slot
+            if (parent->unk30 != (unsigned long long)node)
+                parent_link = 0x38;  // right child slot
+            *(unsigned long long*)(parent_link + (unsigned long long)parent) = (unsigned long long)successor;
+        }
+        if (successor) {
+            // Transplant node's children and parent onto the successor.
+            ((BSFreeBlockTreeNode*)successor)->blockKey = (unsigned long long)parent;
+            left = (Struct_1411b1340_left*)node->unk30;
+            if (left) {
+                ((BSFreeBlockTreeNode*)successor)->unk30 = (unsigned long long)left;
+                left->unk28 = (unsigned long long)successor;
+            }
+            right = (Struct_1411b1340_right*)node->unk38;
+            if (right) {
+                ((BSFreeBlockTreeNode*)successor)->unk38 = (unsigned long long)right;
+                right->unk28 = (unsigned long long)successor;
+            }
+        }
+    }
+    // Clear the removed node's links.
+    node->unk38 = 0;
+    node->unk30 = 0;
+    node->AddrParent = 0;
+}

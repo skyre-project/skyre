@@ -1,0 +1,85 @@
+// name: ConvertEntitlement  // src: EXE (the name it gives itself in its messages; sub_1414784f0 has the same name, for another answer)
+// sub_14143a780: reads something the player has a right to, in the answer that lists them with their category, publisher,
+// product and franchise (each an id and a name, ConvertData), description, status and three flags; the business id,
+// the in-game id and the platform ids may be missing. Unlike most converters it clears the error only at the end.
+#include "bnet_b_json_readers.h"
+#include "bnet_callback.h"
+
+namespace {
+
+struct EntitlementData {  // what ConvertData (sub_14143a690) fills: an id and a name; src: SHAPE
+    unsigned char unk00[0x68];
+};
+
+struct Entitlement {  // src: SHAPE
+    EntitlementData entitlement;         // 000
+    bnet::FixedString<200> description;  // 068
+    EntitlementData category;            // 150
+    EntitlementData publisher;           // 1B8
+    EntitlementData product;             // 220
+    EntitlementData franchise;           // 288
+    bnet::FixedString<80> businessId;    // 2F0
+    bnet::InlineString<0x100> inGameId;  // 360
+    int status;                          // 470
+    bool isStackable;                    // 474
+    bool isConsumable;                   // 475
+    bool isExpired;                      // 476
+    unsigned char _pad_477;
+    unsigned char platformIds[0x8];  // 478  a vector (sub_141438050)
+};
+static_assert(offsetof(Entitlement, description) == 0x68 && offsetof(Entitlement, category) == 0x150 && offsetof(Entitlement, businessId) == 0x2F0,
+              "Entitlement layout");
+static_assert(offsetof(Entitlement, inGameId) == 0x360 && offsetof(Entitlement, status) == 0x470 && offsetof(Entitlement, platformIds) == 0x478,
+              "Entitlement layout");
+
+using StatusResult = bnet::Optional<int>;
+
+}  // namespace
+
+extern "C" bool bnet_Entitlements_Converter_ConvertData(const void* json, EntitlementData* out, const char* idName, long long* error, const void* request);  // 14143a690: bnet::Entitlements::Converter::ConvertData
+extern "C" bool ReadJsonObject_38350(const JsonReadContext* context, const char* name, JsonConvertFunction convert, void* out);  // 141438350: an object that must be there
+extern "C" void bnet_Entitlements_ConvertPublisherID(const void* json, void* out, long long* error, const void* request);  // 14143b1d0: ConvertData with "publisherID"
+extern "C" StatusResult* sub_141326480(StatusResult* result, const char* text);  // the status with that name
+extern "C" bool ReadJsonEnum_38460(const JsonReadContext* context, const char* name, StatusResult* (*convert)(StatusResult*, const char*), int* out,
+                                   bool optional);  // ReadJsonEnum
+extern "C" bool ReadJsonString_38650(const JsonReadContext* context, const char* name, bnet::InlineString<0x100>* out, bool optional, bool nullable);  // 141438650
+extern "C" void UnescapeJsonText_06b80(const bnet::JsonText* text, bnet::FixedString<80>* out);  // 141406b80: resolves the escapes and appends
+extern "C" bool bnet_Json_ReadArray_38050(const JsonReadContext* context, const char* name, JsonConvertFunction convert, void* out, bool optional, bool nullable);  // 141438050: a list
+extern "C" void bnet_Entitlements_ConvertPlatformId(const void* json, void* out, long long* error, const void* request);  // 14143b160: ConvertPlatformId
+
+namespace {
+
+// A member object that must be there, read with ConvertData.
+__forceinline bool ReadData(const JsonReadContext* context, const char* name, EntitlementData* out, const char* idName) {
+    const void* member;
+    if (FindJsonMemberDefault(context->json, name, &member) != bnet::kJsonFound)
+        return bnet::FailMissing(context, name);
+    bnet_Entitlements_Converter_ConvertData(member, out, idName, context->error, context->request);
+    return *context->error == 0;
+}
+
+}  // namespace
+
+extern "C" void sub_14143a780(const void* json, Entitlement* entitlement, long long* error, const void* request) {
+    const JsonReadContext context = {"ConvertEntitlement", json, error, request};
+    bnet_Entitlements_Converter_ConvertData(json, &entitlement->entitlement, "entitlementID", error, request);
+    if (*error)
+        return;
+    if (!ReadData(&context, "category", &entitlement->category, "categoryID") ||
+        !ReadJsonObject_38350(&context, "publisher", bnet_Entitlements_ConvertPublisherID, &entitlement->publisher) ||
+        !ReadData(&context, "product", &entitlement->product, "productID") ||
+        !ReadData(&context, "franchise", &entitlement->franchise, "franchiseID") ||
+        !ReadJsonString_38d60(&context, "description", &entitlement->description, false, false) ||
+        !ReadJsonEnum_38460(&context, "consolidatedStatus", sub_141326480, &entitlement->status, false) ||
+        !ReadJsonBool(&context, "stackable", &entitlement->isStackable, false, false) ||
+        !ReadJsonBool(&context, "consumable", &entitlement->isConsumable, false, false) ||
+        !ReadJsonBool(&context, "expired", &entitlement->isExpired, false, false))
+        return;
+
+    bnet::JsonText businessId = {};
+    if (bnet_JsonNode_ReadStringView(json, "businessID", &businessId) == bnet::kJsonFound)
+        UnescapeJsonText_06b80(&businessId, &entitlement->businessId);
+    ReadJsonString_38650(&context, "inGameID", &entitlement->inGameId, true, true);
+    bnet_Json_ReadArray_38050(&context, "platformIDs", bnet_Entitlements_ConvertPlatformId, entitlement->platformIds, true, false);
+    *error = 0;
+}

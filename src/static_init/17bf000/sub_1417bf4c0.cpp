@@ -1,0 +1,14 @@
+// name: ReleaseGlobalRefCountedSingleton  // src: GUESS (confidence: low) (decrements interlocked refcount at +8 of global, calls vtable slots 0 and 1 when counts hit zero)
+#include "msvc_shared_ptr.h"
+
+extern "C" void* DAT_14335a3f8;
+
+extern "C" void sub_1417bf4c0() {
+    msvc::RefCount* count = (msvc::RefCount*)DAT_14335a3f8;
+    if (count && _InterlockedExchangeAdd(&count->uses, -1) == 1) {
+        const msvc::RefCountVtbl* const* table = (const msvc::RefCountVtbl* const*)&count->vtbl;
+        (*table)->destroy(count);
+        if (_InterlockedExchangeAdd(&count->weaks, -1) == 1)
+            (*table)->deleteThis(count);
+    }
+}

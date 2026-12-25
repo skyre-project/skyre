@@ -1,0 +1,103 @@
+// name: bnet::Mods::StartUploadRequest::StartUploadRequest  // src: GUESS (confidence: medium) (constructor: sets up the base request, sets the vtable 141af8c10 and stores the arguments; class from the error texts of its answer handler)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// Builds the /ugcmods/v2/upload/initiate request object: sets vtables, moves the SP payload from a5, adds headers, and releases a2's control block.
+#include "types/Struct_14134dc00.h"
+#include <windows.h>
+#include <intrin.h>
+
+namespace {
+// Struct_14136ae20_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14136ae20_v11 {
+    char* unk00;                        // 00
+    unsigned char unk08[0x4];           // 08  src: SHAPE (embedded object: address only)
+    int unk0C;                          // 0C
+};
+static_assert(sizeof(Struct_14136ae20_v11) == 0x10, "Struct_14136ae20_v11 layout");
+}
+
+namespace {
+// Struct_14136ae20_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14136ae20_a1 {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x21FB0];
+    unsigned char unk21FB8;  // 21FB8
+    unsigned char _pad_21FB9[0x106F];
+    void* unk23028;                     // 23028
+    void* unk23030;                     // 23030
+    void* unk23038;                     // 23038
+};
+static_assert(sizeof(Struct_14136ae20_a1) == 0x23040, "Struct_14136ae20_a1 layout");
+}
+
+namespace {
+// Struct_14136ae20_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14136ae20_v10 {
+    unsigned char _pad_0[0x8];
+    int unk08;  // 08
+};
+static_assert(sizeof(Struct_14136ae20_v10) == 0xC, "Struct_14136ae20_v10 layout");
+}
+
+extern "C" void* bnet_Request_ctor_d39a0(void* self, int id, void* arg, int q, unsigned char a, unsigned char b);  // 1413d39a0
+extern "C" void JsonWriter_ctor_ffec0(void* self);  // 1412ffec0
+extern "C" void bnet_Request_AddAgentHeader_6b0f0(void* self);  // 14136b0f0
+extern "C" void bnet_Request_AddHeader_49740(char* self, void* unused, void** src);  // 141349740
+extern "C" void bnet_Request_AddStandardHeaders(void* req);  // 1413d4000
+extern "C" void bnet_Request_AddHeader_d4050(void* a, void* b);  // 1413d4050
+extern "C" void* bnet_Request_AddSessionToken(void* self, void* sp, bool flag);  // 1413d48b0
+extern "C" void bnet_InitiateUploadRequest_WriteBody(void* self, void* a, void* b);  // 14136b570
+
+extern "C" char DAT_141af8960[];
+extern "C" char DAT_141af8b88[];
+extern "C" char DAT_141af8c10[];
+extern "C" char DAT_141b0d650[];
+extern "C" char DAT_141af2028[];
+extern "C" char DAT_141af2398[];
+
+extern "C" char* sub_14136ae20(Struct_14134dc00* self, void** a2, void* a3, void* a4, void* a5) {
+    void* copy[2];
+    Struct_14136ae20_v10* sessionBlock;
+    Struct_14136ae20_v11* releasedBlock;
+
+    bnet_Request_ctor_d39a0(self, 10, DAT_141af8960, 1, 0, 0);
+    self->unk00 = DAT_141af8b88;
+    JsonWriter_ctor_ffec0(&(*(unsigned char*)&self->unk21FB8));
+
+    {
+        void** src = (void**)a5;
+        self->unk23028 = src[0];
+        self->unk23030 = src[1];
+        src[0] = 0;
+        src[1] = 0;
+    }
+    self->unk23038 = 0;
+
+    bnet_Request_AddAgentHeader_6b0f0(self);
+    a5 = DAT_141b0d650;
+    bnet_Request_AddHeader_49740((char*)self, DAT_141af2028, &a5);
+    self->unk00 = DAT_141af8c10;
+    bnet_Request_AddStandardHeaders(self);
+
+    copy[0] = 0;
+    copy[1] = 0;
+    sessionBlock = (Struct_14136ae20_v10*)a2[1];
+    if (sessionBlock) {
+        _InterlockedIncrement((volatile long*)&sessionBlock->unk08);
+        sessionBlock = (Struct_14136ae20_v10*)a2[1];
+    }
+    copy[0] = a2[0];
+    copy[1] = sessionBlock;
+    bnet_Request_AddSessionToken(self, copy, 0);
+    bnet_Request_AddHeader_d4050(self, DAT_141af2398);
+    bnet_InitiateUploadRequest_WriteBody(self, a3, a4);
+
+    releasedBlock = (Struct_14136ae20_v11*)a2[1];
+    if (releasedBlock) {
+        if (_InterlockedExchangeAdd((volatile long*)&releasedBlock->unk08, -1) == 1) {
+            (*(void (**)(void*))(releasedBlock->unk00))(releasedBlock);
+            if (_InterlockedExchangeAdd((volatile long*)&releasedBlock->unk0C, -1) == 1)
+                (*(void (**)(void*))(releasedBlock->unk00 + 8))(releasedBlock);
+        }
+    }
+    return (char*)self;
+}

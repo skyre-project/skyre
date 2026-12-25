@@ -1,0 +1,144 @@
+// name: Json::Value::Value  // src: FO4_PDB (Json::Value::Value, callerprop sim 0.88)
+// sub_140a7bad0 -- Json::Value copy constructor (jsoncpp)
+#include "types/JsonValueNode.h"
+#include <stddef.h>
+#include <stdint.h>
+
+namespace {
+// Struct_140a7bad0_other: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140a7bad0_other {
+    long long unk00;                    // 00
+    unsigned int unk08;                 // 08
+    unsigned char _pad_C[0x4];
+    long long unk10;                    // 10
+    long long unk18;                    // 18
+    long long unk20;                    // 20
+};
+static_assert(sizeof(Struct_140a7bad0_other) == 0x28, "Struct_140a7bad0_other layout");
+}
+
+namespace {
+// Struct_140a7bad0_raw: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140a7bad0_raw {
+    long long unk00;                    // 00
+    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140a7bad0_raw) == 0x10, "Struct_140a7bad0_raw layout");
+}
+
+extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
+extern "C" void* MemoryManager_Allocate_0ba30(unsigned long long size);  // 14010ba30
+extern "C" __int64* std_map_Json_Value_CZString_Json_Value_map_Copy(__int64* a1, __int64 a2, void* a3);  // 140a78990
+extern "C" char* sub_140a7b150(char* a);
+extern "C" void sub_140a7c680(char* a);
+extern "C" unsigned int* Json_Value_duplicateAndPrefixStringValue(void* Src, unsigned int Size);  // 140a83e70
+extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
+extern "C" void Json_Value_CommentInfo_setComment(void* dst, const char* src, unsigned long long len);  // 140a8e910
+extern "C" __declspec(dllimport) void _wassert(const wchar_t* msg, const wchar_t* file, unsigned line);
+
+extern "C" wchar_t str_1419b5b30[];
+extern "C" wchar_t str_1419b6178[];
+
+namespace {
+
+struct MapNode {
+    __int64 data[2];
+    static void* operator new(size_t s) { return MemoryManager_Allocate_0b9f0(s); }
+    static void operator delete(void*) noexcept {}
+    __forceinline MapNode(__int64 src, void* a3) {
+        std_map_Json_Value_CZString_Json_Value_map_Copy(data, src, a3);
+    }
+};
+
+struct CommentInfo {
+    char* str_;
+    static void* operator new[](size_t s) { return MemoryManager_Allocate_0ba30(s); }
+    static void operator delete[](void*) noexcept {}
+    __forceinline CommentInfo() {
+        sub_140a7b150((char*)this);
+    }
+    __forceinline ~CommentInfo() {
+        sub_140a7c680((char*)this);
+    }
+};
+
+}  // namespace
+
+extern "C" JsonValueNode* sub_140a7bad0(JsonValueNode* a1, Struct_140a7bad0_other* other /* name src: FO4_PDB */) {
+    *(unsigned char*)&a1->valueType = *(unsigned char*)&other->unk08;
+    unsigned int v4 = a1->valueType & 0xFFFFFEFFu;
+    a1->valueType = v4;
+    a1->child = 0;
+    a1->sibling = other->unk18;
+    a1->parent = other->unk20;
+
+    switch ((char)v4) {
+    case 0:
+    case 1:
+    case 2:
+    case 3:
+    case 5:
+        *(long long*)&a1->unk00 = other->unk00;
+        break;
+    case 4: {
+        char* s = (char*)other->unk00;
+        if (s && ((other->unk08 >> 8) & 1) != 0) {
+            unsigned long long len;
+            if (((other->unk08 >> 8) & 1) != 0) {
+                len = *(unsigned int*)s;
+                s += 4;
+            } else {
+                len = 0xFFFFFFFFFFFFFFFFULL;
+                do {
+                    ++len;
+                } while (s[len] != 0);
+            }
+            a1->unk00 = Json_Value_duplicateAndPrefixStringValue(s, (unsigned int)len);
+            a1->valueType |= 0x100u;
+        } else {
+            a1->unk00 = s;
+            a1->valueType = v4 & 0xFFFFFEFFu;
+        }
+        break;
+    }
+    case 6:
+    case 7: {
+        void* dummy;
+        a1->unk00 = new MapNode(other->unk00, &dummy);
+        break;
+    }
+    default:
+        _wassert(str_1419b6178, str_1419b5b30, 0xB02u);
+        break;
+    }
+
+    if (other->unk10 != 0) {
+        Struct_140a7bad0_raw* raw = (Struct_140a7bad0_raw*)MemoryManager_Allocate_0ba30(0x20);
+        __int64 cnt = 3;
+        void* arr;
+        if (raw) {
+            raw->unk00 = cnt;
+            arr = &raw->unk08;
+            EHVectorConstructorIterator(arr, 8, 3, (void(__cdecl*)(void*)) & sub_140a7b150, (void(__cdecl*)(void*)) & sub_140a7c680);
+        } else {
+            arr = nullptr;
+        }
+        a1->child = (__int64)arr;
+        __int64 off = 0;
+        __int64 idx = 0;
+        do {
+            const char* src = *(const char**)(idx + other->unk10);
+            if (src) {
+                unsigned long long len = 0xFFFFFFFFFFFFFFFFULL;
+                do {
+                    ++len;
+                } while (src[len] != 0);
+                Json_Value_CommentInfo_setComment((void*)((long long)a1->child + off), src, len);
+            }
+            off += 8;
+            idx += 8;
+            --cnt;
+        } while (cnt);
+    }
+    return a1;
+}

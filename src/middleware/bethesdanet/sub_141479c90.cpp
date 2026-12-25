@@ -1,0 +1,46 @@
+// name: bnet::Task::~Task_141479c90  // src: GUESS (confidence: medium) (sets the vtables of a task class, ends its subscription and releases its members)
+// sub_141479c90: vtable-reset destructor body; invokes +0x50 callback on +0x48, base dtor on +0x18 twice.
+#include <windows.h>
+#include <stdint.h>
+
+namespace {
+// Struct_141479c90_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141479c90_a1 {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x10];
+    void* unk18;  // 18
+    unsigned char _pad_20[0x28];
+    void* unk48;                        // 48
+    unsigned char unk50[0x8];           // 50  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_141479c90_a1) == 0x58, "Struct_141479c90_a1 layout");
+}
+
+extern "C" char DAT_141b1f400[];
+extern "C" char DAT_141b1f438[];
+extern "C" char DAT_141ae8920[];
+extern "C" char DAT_141afd3e0[];
+extern "C" void bnet_Subscription_Detach(char* self);  // 14130a840
+
+namespace {
+struct EhGuard {
+    char* p;
+    EhGuard(char* q) : p(q) {}
+    ~EhGuard() {}
+};
+}
+
+extern "C" void* sub_141479c90(Struct_141479c90_a1* a1) {
+    EhGuard g(((char*)a1));
+    *(void**)a1 = DAT_141b1f400;
+    a1->unk18 = DAT_141b1f438;
+    bnet_Subscription_Detach((char*)&a1->unk18);
+    void (*f)(void*) = *(void (**)(void*))(&a1->unk50);
+    if (f)
+        f(a1->unk48);
+    a1->unk48 = nullptr;
+    a1->unk18 = DAT_141ae8920;
+    bnet_Subscription_Detach((char*)&a1->unk18);
+    *(void**)a1 = DAT_141afd3e0;
+    return DAT_141afd3e0;
+}

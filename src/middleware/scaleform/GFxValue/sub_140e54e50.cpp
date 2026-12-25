@@ -1,0 +1,87 @@
+// name: GASStyleSheetProto::ParseCSS  // src: SCALEFORM_SDK (matching code (stage gap, score 0.835))
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_140e54e50: StyleSheet lookup helper; resolves a style-sheet value into the object at a1+8 and returns a status byte.
+
+namespace {
+// Struct_140e54e50_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140e54e50_a1 {
+    unsigned char _pad_0[0x8];
+    void* unk08;                        // 08
+    long long unk10;                    // 10
+    unsigned char _pad_18[0x18];
+    long long unk30;                    // 30
+    int unk38;                          // 38
+    unsigned char _pad_3C[0x4];
+};
+static_assert(sizeof(Struct_140e54e50_a1) == 0x40, "Struct_140e54e50_a1 layout");
+}
+
+namespace {
+// Struct_140e54e50_v13: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140e54e50_v13 {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x8];
+    int unk10;  // 10
+    unsigned char _pad_14[0x4];
+    unsigned int unk18;  // 18
+    unsigned char _pad_1C[0x4];
+};
+static_assert(sizeof(Struct_140e54e50_v13) == 0x20, "Struct_140e54e50_v13 layout");
+}
+
+namespace {
+// Struct_140e54e50_v4: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140e54e50_v4 {
+    char unk00;  // 00
+    unsigned char _pad_1[0x7];
+    char unk08;  // 08
+    unsigned char _pad_9[0x7];
+};
+static_assert(sizeof(Struct_140e54e50_v4) == 0x10, "Struct_140e54e50_v4 layout");
+}
+struct Obj;
+extern "C" bool GASFnCall_CheckThisPtr(void** self, int id);  // 140d0c840
+extern "C" void GASFnCall_ThisPtrError(char* a, char* b, unsigned long long, void*);  // 140d0dd80
+extern "C" void* GASValue_ctor_0b700(char* p1, char* p2);  // 140d0b700
+extern "C" char* GASFnCall_Arg(void** self, int idx);  // 140d0c7f0
+extern "C" long long* GASValue_ToStringImpl(char* v, long long* out, long long ctx, int base, char noMeta);  // 140d0ead0
+extern "C" bool GFxTextStyleManager_ParseCSS(void* a1, char* a2, __int64 a3);  // 140e36d80
+extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
+extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
+extern "C" void GASValue_dtor(char* a);  // 140d0be30
+
+extern "C" char sub_140e54e50(Struct_140e54e50_a1* fnCall /* src: GUESS (medium) */) {
+    char r;
+    if (!GASFnCall_CheckThisPtr((void**)fnCall, 0x1F)) {
+        GASFnCall_ThisPtrError((char*)fnCall, "StyleSheet", 0, 0);
+        return r;
+    }
+    long long unk10 = fnCall->unk10;
+    char* styleSheet = (char*)(unk10 - 0x20);
+    if (!unk10)
+        styleSheet = nullptr;
+    if (!styleSheet)
+        return unk10;
+    if (fnCall->unk38 < 1) {
+        Struct_140e54e50_v4* unk08 = (Struct_140e54e50_v4*)fnCall->unk08;
+        GASValue_DropRefs((unsigned char*)unk08);
+        unk08->unk00 = 2;
+        unk08->unk08 = 0;
+        return r;
+    }
+    char buffer[40];
+    Struct_140e54e50_v13* v13;
+    char* v5 = GASFnCall_Arg((void**)fnCall, 0);
+    GASValue_ctor_0b700(buffer, v5);
+    GASValue_ToStringImpl(buffer, (long long*)&v13, fnCall->unk30, -1, 0);
+    char css = GFxTextStyleManager_ParseCSS(styleSheet + 0x68, (char*)v13->unk00, v13->unk18);
+    Struct_140e54e50_v4* v7 = (Struct_140e54e50_v4*)fnCall->unk08;
+    GASValue_DropRefs((unsigned char*)v7);
+    v7->unk00 = 2;
+    v7->unk08 = css;
+    Struct_140e54e50_v13* v9 = v13;
+    if ((v9->unk10)-- == 1)
+        GASStringNode_ReleaseNode((Obj*)v9);
+    GASValue_dtor(buffer);
+    return r;
+}

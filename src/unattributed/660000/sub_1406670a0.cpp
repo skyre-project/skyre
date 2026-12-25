@@ -1,0 +1,22 @@
+// name: SemaphoreHolder::Release  // src: GUESS (confidence: medium) (ReleaseSemaphore, then interlocked count bump on success)
+#include "types/Struct_140667100.h"
+#include <windows.h>
+#include <intrin.h>
+
+namespace {
+// Struct_1406670a0_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1406670a0_owner {
+    unsigned char _pad_0[0x28];
+    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    unsigned char unk30[0x8];           // 30  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1406670a0_owner) == 0x38, "Struct_1406670a0_owner layout");
+}
+
+extern "C" int sub_1406670a0(Struct_140667100* self /* src: GUESS (high) */) {
+    Struct_1406670a0_owner* owner = (Struct_1406670a0_owner*)self->unk08;  // src: GUESS (medium)
+    BOOL released = ReleaseSemaphore(*(HANDLE*)&owner->unk28, 1, nullptr);  // src: GUESS (medium)
+    if (released)
+        _InterlockedIncrement((volatile long*)&owner->unk30);  // count of successful releases
+    return released;  // src: GUESS (low)
+}

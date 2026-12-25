@@ -1,0 +1,98 @@
+// name: hkpEntityEntityBroadPhaseListener::addCollisionPair  // src: LE_MAP (?addCollisionPair@hkpEntityEntityBroadPhaseListener@@UAEXAAVhkpTypedBroadPhaseHandlePair@@@Z, matched by vtable slot 0x1 of hkpEntityEntityBroadPhaseListener (+0x10))
+// sub_140b7b480: Havok collision agent dispatch lookup and tail-call to sub_140b7ed40
+#include "types/Struct_140b7b480.h"
+#include <stdint.h>
+namespace {
+// Struct_140b7b480_pairs: the fields this code uses; src: SHAPE (class not known)
+struct Struct_140b7b480_pairs {
+    unsigned char _pad_0[0x26E0];
+    signed char unk26E0[100];  // 26E0
+};
+}
+
+namespace {
+// Struct_140b7b480_base_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140b7b480_base_h {
+    unsigned char _pad_0[0x2760];
+    unsigned char unk2760[0x8];  // 2760
+};
+}
+
+namespace {
+// Struct_140b7b480_base_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140b7b480_base_el {
+    int unk00;                          // 00
+    unsigned char _pad_4[0x3C];         // 04
+};
+}
+
+namespace {
+// Struct_140b7b480_a1_unk08: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_140b7b480_a1::unk08; class not known)
+struct Struct_140b7b480_a1_unk08 {
+    unsigned char _pad_0[0xC8];
+    void* unkC8;  // C8
+};
+static_assert(sizeof(Struct_140b7b480_a1_unk08) == 0xD0, "Struct_140b7b480_a1_unk08 layout");
+}
+
+namespace {
+// Struct_140b7b480_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140b7b480_a1 {
+    unsigned char _pad_0[0x8];
+    Struct_140b7b480_a1_unk08* unk08;  // 08
+};
+static_assert(sizeof(Struct_140b7b480_a1) == 0x10, "Struct_140b7b480_a1 layout");
+}
+
+namespace {
+// Struct_140b7b480_a2_unk00: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_140b7b480_a2::unk00; class not known)
+struct Struct_140b7b480_a2_unk00 {
+    unsigned char _pad_0[0x5];
+    signed char unk05;  // 05
+};
+static_assert(sizeof(Struct_140b7b480_a2_unk00) == 0x6, "Struct_140b7b480_a2_unk00 layout");
+}
+
+namespace {
+// Struct_140b7b480_a2_unk08: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_140b7b480_a2::unk08; class not known)
+struct Struct_140b7b480_a2_unk08 {
+    unsigned char _pad_0[0x5];
+    signed char unk05;  // 05
+};
+static_assert(sizeof(Struct_140b7b480_a2_unk08) == 0x6, "Struct_140b7b480_a2_unk08 layout");
+}
+
+namespace {
+// Struct_140b7b480_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140b7b480_a2 {
+    Struct_140b7b480_a2_unk00* unk00;   // 00
+    Struct_140b7b480_a2_unk08* unk08;   // 08
+};
+static_assert(sizeof(Struct_140b7b480_a2) == 0x10, "Struct_140b7b480_a2 layout");
+}
+
+namespace {
+// Struct_140b7b480_c0: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140b7b480_c0 {
+    unsigned char _pad_0[0x2A];
+    signed char unk2A;  // 2A
+    unsigned char _pad_2B[0x5];
+};
+static_assert(sizeof(Struct_140b7b480_c0) == 0x30, "Struct_140b7b480_c0 layout");
+}
+
+extern "C" long long hkpWorldAgentUtil_addAgent(char* a1, char* a2, Struct_140b7b480* a3);  // 140b7ed40
+
+extern "C" long long sub_140b7b480(Struct_140b7b480_a1* a1, Struct_140b7b480_a2* a2) {
+    Struct_140b7b480_c0* c0 = (Struct_140b7b480_c0*)((char*)a2->unk00 + a2->unk00->unk05);
+    Struct_140b7b480_c0* c1 = (Struct_140b7b480_c0*)((char*)a2->unk08 + a2->unk08->unk05);
+    Struct_140b7b480* ctx = (Struct_140b7b480*)a1->unk08->unkC8;
+    char* base = (char*)ctx->unk00;
+
+    signed char idx = ((Struct_140b7b480_pairs*)base)->unk26E0[c0->unk2A * 10 + c1->unk2A];
+    if (idx) {
+        ctx->unk28 = ((Struct_140b7b480_base_el*)((Struct_140b7b480_base_h*)base)->unk2760)[(long long)idx].unk00;
+        return hkpWorldAgentUtil_addAgent((char*)c0, (char*)c1, ctx);
+    }
+    return 0;
+}

@@ -1,0 +1,66 @@
+// name: hkbRagdollDriver::~hkbRagdollDriver  // src: LE_MAP (??1hkbRagdollDriver@@UAE@XZ, matched by the vtables it references: hkBaseObject,hkbRagdollDriver)
+#include "types/hkbRagdollDriver.h"
+#include <windows.h>
+#include <stdint.h>
+#include "types/hkMemoryAllocator.h"
+#include "types/hkMemoryRouter.h"
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140ac6a00_tls: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140ac6a00_tls {
+    unsigned char _pad_0[0x58];
+    void* unk58;  // 58
+};
+static_assert(sizeof(Struct_140ac6a00_tls) == 0x60, "Struct_140ac6a00_tls layout");
+}
+
+namespace {
+// Struct_140ac6a00_DAT_1420bce08: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140ac6a00_DAT_1420bce08 {
+    unsigned char _pad_0[0x20];
+    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140ac6a00_DAT_1420bce08) == 0x28, "Struct_140ac6a00_DAT_1420bce08 layout");
+}
+
+struct Alloc140aa66b0;
+
+extern "C" char DAT_1419c07b0[];
+extern "C" char DAT_141820b98[];
+extern "C" unsigned int DAT_14325a844;
+extern "C" void* DAT_1420bce08;
+
+extern "C" void hkMapBase_dtor();  // 140aa6510
+extern "C" void hkMapBase_clearAndDeallocate_a66b0(unsigned long long* arr, Alloc140aa66b0* alloc);
+extern "C" void hkbRagdollDriver_setRagdoll(hkbRagdollDriver* self, char* nw);  // 140ac6b80
+extern "C" void hkMemoryAllocator_SizedHeaderFree(void* a, void* b);  // 140aa3a70
+
+extern "C" void** sub_140ac6a00(hkbRagdollDriver* self) {
+    *(void**)self = DAT_1419c07b0;
+    hkbRagdollDriver_setRagdoll(self, 0);
+    char* v2 = (char*)self->lastPoseLocal;
+    if (v2) {
+        int v3 = *(int*)&self->unkB0;
+        hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        hkMemoryAllocator* obj = tls->heap;
+        obj->blockFree(v2, (unsigned)(0x30 * v3));
+    }
+    char* v5 = (char*)self->ragdollPoseHiResLocal;
+    if (v5) {
+        Struct_140ac6a00_tls* tls = (Struct_140ac6a00_tls*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        hkMemoryAllocator_SizedHeaderFree(tls->unk58, v5);
+    }
+    hkMapBase_clearAndDeallocate_a66b0(&self->unk70, (Alloc140aa66b0*)&hkContainerHeapAllocator_s_alloc);
+    hkMapBase_dtor();
+    int v7 = self->reportingWhenKeyframed.capacityAndFlags;
+    self->reportingWhenKeyframed.size = 0;
+    if (v7 >= 0) {
+        (*(void (**)(void*, void*, unsigned))((Struct_140ac6a00_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk20)(
+            &hkContainerHeapAllocator_s_alloc, self->reportingWhenKeyframed.data, ((unsigned)v7 & 0x3fffffffu) << 2);
+    }
+    self->reportingWhenKeyframed.data = 0;
+    self->reportingWhenKeyframed.capacityAndFlags = 0x80000000u;
+    *(void**)self = hkBaseObject_vftable;
+    return (void**)hkBaseObject_vftable;
+}

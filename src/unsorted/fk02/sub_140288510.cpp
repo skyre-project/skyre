@@ -1,0 +1,10 @@
+// name: TESObjectTREE::~TESObjectTREE`adjustor{88}'  // src: COMMONLIB (vtable slot 0x0: virtual ~BaseFormComponent())
+// Adjustor thunk (-0x58) to sub_140288530
+#include "types/TESObjectTREE.h"
+#include "types/TESFullName.h"
+struct TESObjectTREE;
+extern "C" TESObjectTREE* TESObjectTREE_dtor_88530(TESObjectTREE* a1, char a2);  // 140288530
+
+extern "C" TESObjectTREE* sub_140288510(TESFullName* a1, char a2) {
+    return TESObjectTREE_dtor_88530((TESObjectTREE*)((char*)a1 - 0x58), a2);
+}

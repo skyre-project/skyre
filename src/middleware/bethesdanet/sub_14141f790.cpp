@@ -1,0 +1,35 @@
+// name: bnet_std::Functional::CopyableCallable::Move_14141f790  // src: GUESS (confidence: medium) (moves the stored value into a new callable, in the caller's buffer when it fits, and returns it)
+// sub_14141f790: call sub_14141c480 into a scope guard, move 16-byte payload to out, zero source, run guard callback.
+#include <windows.h>
+
+namespace {
+// Struct_14141f790_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14141f790_self {
+    unsigned char _pad_0[0x8];
+    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_14141f790_self) == 0x10, "Struct_14141f790_self layout");
+}
+
+namespace {
+struct CallGuard {
+    unsigned long long obj;
+    void (*fn)(unsigned long long);
+    ~CallGuard() {
+        if (fn) fn(obj);
+    }
+};
+}
+
+extern "C" void* bnet_std_Functional_ctor_1c480(void*, void*, void*, unsigned long long);  // 14141c480
+
+extern "C" void* sub_14141f790(Struct_14141f790_self* self, void* out, void* a3, unsigned long long a4) {
+    CallGuard g;
+    unsigned long long* v5 = (unsigned long long*)bnet_std_Functional_ctor_1c480(&g, &self->unk08, a3, a4);
+    unsigned long long* o = (unsigned long long*)out;
+    o[0] = v5[0];
+    o[1] = v5[1];
+    v5[0] = 0;
+    v5[1] = 0;
+    return out;
+}

@@ -1,0 +1,444 @@
+// UI_DialogDownloadCC: the methods of the class, one per function of the original (docs/code-layout.md).
+// Layout: types/UI_DialogDownloadCC.h
+#include "types/UI_DialogDownloadCC.h"
+#include <stdint.h>
+#include <stddef.h>
+#include <new>
+#include "skd_ints.h"
+#include "types/UI_element2.h"
+#include "types/UIImageTextureSlot.h"
+#include "types/UI_Dialog.h"
+#include "types/UIMenuListNode.h"
+#include "types/MemoryManager.h"
+#include "types/UI_image2.h"
+#include "types/UI_Text2.h"
+#include <intrin.h>
+#include "global_names.h"  // global names
+struct UI_Dialog;
+extern "C" void SharedPtrControlBlock_Decref(void* param);  // 14010bd30
+extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
+extern "C" void ReleaseEntryArray_0bf00(void* p);  // 14010bf00
+extern "C" long long UI_Dialog_dtor(void* p);  // 141607f20
+extern "C" char DAT_141b5aec8[];
+extern "C" void* DAT_14369ace0;
+extern "C" UI_Dialog* UI_Dialog_ctor(UI_Dialog* self);  // 141607fb0
+extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
+extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
+extern "C" void dtor_141607fe0(void* self);
+extern "C" void dtor_140ce0a40(void* self);
+extern "C" char vtbl_141b5aec8[];
+namespace {
+struct BasePart {
+    void* vftable;
+    char pad08[0x48];
+    uint32_t field50;
+    char pad54[0x4C];
+    uint8_t fieldA0;
+    char padA1[0x7];
+    uint64_t fieldA8;
+    uint64_t fieldB0;
+    uint8_t fieldB8;
+    char padB9[0x7];
+
+    __forceinline BasePart() {
+        UI_Dialog_ctor((UI_Dialog*)this);
+    }
+    __forceinline ~BasePart() {
+        dtor_141607fe0(this);
+    }
+};
+
+struct SubC0 {
+    char data[0x10];
+    __forceinline SubC0() {
+        BSTArrayHeapAllocator_ctor(data);
+    }
+    __forceinline ~SubC0() {
+        dtor_140ce0a40(data);
+    }
+};
+
+struct SubD0 {
+    char data[0x10];
+    __forceinline SubD0() {
+        BSTArrayBase_ctor(data);
+    }
+};
+
+struct MemberPair {
+    SubC0 c0;
+    SubD0 d0;
+    __forceinline MemberPair() : c0(), d0() {}
+};
+
+struct UI_DialogDownloadCC_141610740 : BasePart {
+    MemberPair members;
+
+    __forceinline UI_DialogDownloadCC_141610740() : BasePart() {
+        vftable = vtbl_141b5aec8;
+        fieldA8 = 0;
+        fieldB0 = 0;
+        fieldB8 = 0;
+        new (&members) MemberPair();
+        field50 = 7;
+        fieldA0 = 0;
+    }
+};
+}
+namespace {
+// Struct_14160fea0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_14160fea0_unk00 {
+    unsigned char _pad_0[0x40];
+    unsigned char unk40[0x8];  // 40  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_14160fea0_unk00) == 0x48, "Struct_14160fea0_unk00 layout");
+}
+// Opaque_14160fea0_tmpAlloc: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_14160fea0_tmpAlloc;
+namespace {
+// Struct_14160fea0_img: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_14160fea0_img {
+    Struct_14160fea0_unk00* unk00;  // 00
+    unsigned char _pad_8[0x4];
+    unsigned int unk0C;                 // 0C
+    float unk10;                        // 10
+    float unk14;                        // 14
+    float unk18;                        // 18
+    unsigned char _pad_1C[0x4];
+};
+static_assert(sizeof(Struct_14160fea0_img) == 0x20, "Struct_14160fea0_img layout");
+}
+namespace {
+// Struct_14160fea0_w: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_14160fea0_w {
+    unsigned char _pad_0[0x9C];
+    int unk9C;                          // 9C
+    int unkA0;                          // A0
+    unsigned char _pad_A4[0x4];
+    float unkA8;  // A8
+    unsigned char _pad_AC[0x2C];
+    void* unkD8;                        // D8
+    unsigned char unkE0;                // E0
+    unsigned char _pad_E1[0x7];
+};
+static_assert(sizeof(Struct_14160fea0_w) == 0xE8, "Struct_14160fea0_w layout");
+}
+extern "C" MemoryManager DAT_14369a810;
+extern "C" volatile int DAT_14369ac98;
+extern "C" void* DAT_14369aea8;
+extern "C" unsigned char DAT_1420daa87;
+extern "C" char vtbl_141b5acd8[];
+extern "C" char vtbl_141b5af80[];
+extern "C" char vtbl_141b5af48[];
+extern "C" const char str_141b58020[];
+extern "C" __m128i DAT_141b5c0d0;
+namespace {
+struct Elem16 {
+    void* p0;
+    void* p1;
+};
+
+struct Func {
+    void* vtbl;
+    void* fn;
+    unsigned char b0;
+    unsigned char b1;
+    unsigned char b2;
+    unsigned char pad[5];
+    void* obj;
+    void* pad2[3];
+    Func* self;
+};
+
+struct ControlBlock {
+    char pad[0x58];
+};
+}
+extern "C" long long* std_string_assign_0d1b0(long long* self, const void* src, unsigned long long n);
+extern "C" void BSTArray_EmplaceMove(char* arr, Elem16* src) noexcept;
+extern "C" ControlBlock* MarketplaceEvent_make_EventHandlerEnabler_RefCountBlock_MakeEventHandlerEnabler(ControlBlock* cb, int* key, Func* src, int* prio);
+extern "C" void** std_vector_void_Reallocate_insert_2cb60(long long* vec, void* pos, long long* val);
+extern "C" void sub_14013f270(char* a, bool b);
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);
+extern "C" void GRefCountNTSImpl_Release(void* p);
+extern "C" void operator_delete_sized(void* p, unsigned long long size);
+extern "C" uint64_t* StringInternMap_GetOrInsert(const char* s);
+extern "C" void UIListMenu_SetSelectedIndex(UI_Dialog* a1, int a2);
+extern "C" void sub_141607770(UI_Dialog* self, float x, float y, float w, float h, void* label, void* func);
+extern "C" void UI_panel_Init(char* self, float* a2);
+extern "C" void sub_141608810(void* a1p, void* a2p);
+extern "C" void sub_141608c20(void* a1, const char* a2);
+extern "C" __int64 sub_14160a660(void* p, UIImageTextureSlot* a2);
+extern "C" void* sub_14160a6e0(UI_image2* self);
+extern "C" void** sub_14160fce0(char* a1);
+extern "C" void sub_14160fd60(long long a1, long long a2, void*** a3);
+extern "C" void sub_14160fe40(char* a, char* b, char* c);
+extern "C" void sub_14160fe60(char* a1);
+extern "C" __declspec(dllimport) void _invalid_parameter_noinfo_noreturn();
+namespace {
+
+static __forceinline void* MMAlloc(size_t sz) {
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
+    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+}
+
+struct StdStr {
+    union {
+        char* ptr;
+        char buf[16];
+    };
+    __m128i meta;
+
+    __forceinline StdStr(const void* s) {
+        meta = _mm_load_si128(&kInt4_0_0_f_0);
+        buf[0] = 0;
+        std_string_assign_0d1b0((long long*)this, s, 0);
+    }
+    __forceinline ~StdStr() {
+        uint64_t cap = (uint64_t)meta.m128i_u64[1];
+        if (cap >= 0x10) {
+            uint64_t sz = cap + 1;
+            char* p = ptr;
+            char* orig = p;
+            if (sz >= 0x1000) {
+                sz += 0x27;
+                p = ((char**)p)[-1];
+                if ((uintptr_t)(orig - p - 8) > 0x1f)
+                    _invalid_parameter_noinfo_noreturn();
+            }
+            operator_delete_sized(p, sz);
+        }
+    }
+};
+
+struct FuncGuard {
+    Func** slot;
+    Func* base;
+    __forceinline ~FuncGuard() {
+        Func* p = *slot;
+        if (p) {
+            (*(void (**)(Func*, bool))(*(char**)p + 0x20))(p, p != base);
+            *slot = nullptr;
+        }
+    }
+};
+
+static __forceinline void PushChild(char* dlg, void* child, void** slot) {
+    *slot = child;
+    (*(void (**)(void*, char*))(*(char**)child + 0x48))(child, dlg);
+    void** cur = *(void***)(dlg + 0x40);
+    if (*(void***)(dlg + 0x48) == cur) {
+        std_vector_void_Reallocate_insert_2cb60((long long*)(dlg + 0x38), cur, (long long*)slot);
+    } else {
+        *cur = child;
+        *(char**)(dlg + 0x40) += 8;
+    }
+}
+
+static __forceinline void RegisterListener(
+    char* dlg,
+    Func* fnObj,
+    void* callback,
+    int eventId,
+    void** homeSlot,
+    void** allocSlot) {
+    fnObj->vtbl = vtbl_141b5af48;
+    fnObj->fn = callback;
+    unsigned char b = *(unsigned char*)homeSlot;
+    fnObj->b0 = b;
+    fnObj->b1 = b;
+    fnObj->b2 = b;
+    fnObj->obj = dlg;
+    fnObj->self = fnObj;
+
+    *(int*)homeSlot = 0;
+    int key = eventId;
+    ControlBlock* raw = (ControlBlock*)MMAlloc(0x58);
+    *allocSlot = raw;
+    ControlBlock* cb = raw ? MarketplaceEvent_make_EventHandlerEnabler_RefCountBlock_MakeEventHandlerEnabler(raw, &key, fnObj, (int*)homeSlot) : nullptr;
+
+    Elem16 elem;
+    elem.p0 = (char*)cb + 0x10;
+    elem.p1 = cb;
+
+    {
+        FuncGuard fg{&fnObj->self, fnObj};
+    }
+
+    BSTArray_EmplaceMove(dlg + 0xc0, &elem);
+    if (elem.p1)
+        SharedPtrControlBlock_Decref(elem.p1);
+}
+
+}
+
+// sub_141610680  name: UI_DialogDownloadCC::~UI_DialogDownloadCC  // src: GUESS (confidence: medium) (resets vtable, frees entry array at +0xC0, then tail-calls base cleanup)
+// UI_DialogDownloadCC teardown: reset vtable, release entry array at +0xC0, tail-call base cleanup.
+long long UI_DialogDownloadCC::Destruct() {
+    SKD_FN(141610680);
+    *(void**)this = UI_DialogDownloadCC_vftable;  // install UI_DialogDownloadCC vtable
+    g_UI_DialogDownloadCC_pUI_DialogDownloadCC = 0;
+    void** entries = (void**)this->unkC0.data;  // src: GUESS (medium) entry array at +0xC0
+    if (entries) {
+        unsigned int count = this->unkC0.size;  // src: GUESS (medium) entry count at +0xD0
+        if (count) {
+            void** cursor = entries + 1;  // src: GUESS (medium) walks the pointer slot of each 16-byte entry
+            u64 remaining = count;  // src: GUESS (medium) loop counter
+            do {
+                if (*cursor)
+                    SharedPtrControlBlock_Decref(*cursor);
+                cursor += 2;
+                --remaining;
+            } while (remaining);
+        }
+        BSTArrayHeapAllocator_Deallocate(&this->unkC0);
+        this->unkC0.size = 0;
+    }
+    ReleaseEntryArray_0bf00(&this->unkC0);
+    return UI_Dialog_dtor(this);  // base class destructor, UI_Dialog::~UI_Dialog
+}
+
+// sub_141610740  name: UI_DialogDownloadCC::UI_DialogDownloadCC  // src: GUESS (confidence: high) (placement-new of UI_DialogDownloadCC, sets vtable, initializes base and member sub-objects)
+// Constructs a UI_DialogDownloadCC object, initializing base and member sub-objects.
+void* UI_DialogDownloadCC::Construct() {
+    SKD_FN(141610740);
+    __assume(this != nullptr);
+    return new (this) UI_DialogDownloadCC_141610740();
+}
+
+// sub_14160fea0  name: UI_DialogDownloadCC::CreateChildWidgets  // src: GUESS (confidence: medium) (builds text and image child widgets, adds a "Cancel" button, and registers three event listeners on )
+// sub_14160fea0: UI_DialogDownloadCC dialog layout, child widget creation, and marketplace event listener registration
+void UI_DialogDownloadCC::CreateChildWidgets(float* bounds /* src: GUESS (medium) */, const char* label /* src: GUESS (medium) */) {
+    SKD_FN(14160fea0);
+    UI_element2* owner /* src: GUESS (low) */ = (UI_element2*)this;
+    UI_element2* homeA1 = (UI_element2*)owner;
+    UI_DialogDownloadCC* dialog = (UI_DialogDownloadCC*)(*(char**)&g_UI_DialogDownloadCC_pUI_DialogDownloadCC);  // src: GUESS (medium) global dialog instance
+    UI_panel_Init((char*)dialog, bounds);
+
+    float y0 = dialog->top;
+    float x0 = dialog->left;
+    float negY0 = -y0;
+    float negX0 = -x0;
+
+    float baseL = x0 + negX0;
+    float baseR = negX0 + dialog->right;
+    float baseB = negY0 + dialog->bottom;
+
+    float rectL = baseL + 100.0f;
+    float rectR = baseR - 100.0f;
+    float rectT = (y0 + negY0) + 50.0f;
+    float rectB = baseB - 300.0f;
+
+    UI_Text2* rawText = (UI_Text2*)MMAlloc(0xe8);
+    homeA1 = rawText;
+    char* textWidget = ((char*)rawText) ? rawText->Init() : nullptr;
+    *(char**)&dialog->unkA8 = textWidget;
+
+    float rect[4] = {rectL, rectT, rectR, rectB};
+    (*(void (**)(char*, float*))(*(char**)textWidget + 0x40))(textWidget, rect);
+
+    Struct_14160fea0_w* w = (Struct_14160fea0_w*)dialog->unkA8;
+    if (w->unk9C != 2) {
+        if (w->unkD8)
+            GRefCountNTSImpl_Release(w->unkD8);
+        w->unkD8 = nullptr;
+        w->unk9C = 2;
+    }
+
+    w = (Struct_14160fea0_w*)dialog->unkA8;
+    if (w->unkA0 != 1) {
+        if (w->unkD8)
+            GRefCountNTSImpl_Release(w->unkD8);
+        w->unkD8 = nullptr;
+        w->unkA0 = 1;
+    }
+
+    w = (Struct_14160fea0_w*)dialog->unkA8;
+    if (w->unkA8 != 75.0f) {
+        if (w->unkD8)
+            GRefCountNTSImpl_Release(w->unkD8);
+        w->unkD8 = nullptr;
+        w->unkA8 = 75.0f;
+    }
+
+    w = (Struct_14160fea0_w*)dialog->unkA8;
+    if (w->unkE0 != 0) {
+        if (w->unkD8)
+            GRefCountNTSImpl_Release(w->unkD8);
+        w->unkD8 = nullptr;
+        w->unkE0 = 0;
+    }
+
+    w = (Struct_14160fea0_w*)dialog->unkA8;
+    {
+        StdStr emptyStr(str_141b58020);
+        sub_141608810(w, &emptyStr);
+    }
+
+    if (label)
+        sub_141608c20((void*)dialog->unkA8, label);
+
+    PushChild((char*)dialog, (void*)dialog->unkA8, (void**)&homeA1);
+
+    UI_image2* rawImg = (UI_image2*)MMAlloc(0xb8);
+    homeA1 = rawImg;
+    char* imgWidget = ((void*)rawImg) ? (char*)sub_14160a6e0(rawImg) : nullptr;
+    *(char**)&dialog->unkB0 = imgWidget;
+
+    UIMenuListNode* node = (UIMenuListNode*)g_pListNode_2;
+    UIImageTextureSlot* tex = nullptr;
+    if (node) {
+        while (node->id != 5) {
+            node = node->next;
+            if (!node)
+                goto set_tex;
+        }
+        tex = node->data;
+    }
+set_tex:
+    sub_14160a660(imgWidget, tex);
+
+    Struct_14160fea0_img* img = (Struct_14160fea0_img*)dialog->unkB0;
+    float imgY0 = img->unk10;
+    float negImgY0 = -imgY0;
+    float imgH = img->unk18 + negImgY0;
+    float imgR = baseR - 80.0f;
+    float imgTBase = baseB - 260.0f;
+    float imgT = (negImgY0 + imgY0) + imgTBase;
+    float imgB = imgTBase + imgH;
+
+    float imgRect[4] = {80.0f, imgT, imgR, imgB};
+    if (img->unk00 == (void*)vtbl_141b5acd8) {
+        img->unk0C = 0x42a00000;
+        img->unk10 = imgT;
+        img->unk14 = imgR;
+        img->unk18 = imgB;
+    } else {
+        (*(void (**)(char*, float*))((char*)(img->unk00)->unk40))((char*)img, imgRect);
+    }
+
+    PushChild((char*)dialog, (void*)dialog->unkB0, (void**)&homeA1);
+
+    float btnX = ((baseL + baseR) * 0.5f) - 150.0f;
+    float btnY = baseB - 190.0f;
+
+    Func fn;
+    homeA1 = (UI_element2*)&fn;
+    fn.vtbl = vtbl_141b5af80;
+    fn.fn = (void*)sub_14160fe60;
+    *(char**)&fn.b0 = (char*)dialog;
+    fn.self = &fn;
+
+    uint64_t* cancelStr = StringInternMap_GetOrInsert("Cancel");
+    float uninitH;
+    sub_141607770(dialog, btnX, btnY, 300.0f, uninitH, cancelStr, &fn);
+
+    Opaque_14160fea0_tmpAlloc* tmpAlloc = nullptr;
+    RegisterListener((char*)dialog, &fn, (void*)sub_14160fe40, 0x17, (void**)&homeA1, (void**)&tmpAlloc);
+    RegisterListener((char*)dialog, &fn, (void*)sub_14160fd60, 0x19, (void**)&homeA1, (void**)&tmpAlloc);
+    RegisterListener((char*)dialog, &fn, (void*)sub_14160fce0, 0x18, (void**)&homeA1, (void**)&tmpAlloc);
+
+    if (g_UIPageManager_SetPageState_flag)
+        UIListMenu_SetSelectedIndex((UI_Dialog*)dialog, 0);
+}

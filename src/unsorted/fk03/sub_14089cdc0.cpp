@@ -1,0 +1,8 @@
+// name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorFlank>::Abort  // src: COMMONLIB (slot 0x5 of CombatBehaviorTreeNode: virtual void Abort(CombatBehaviorThread* a_thread) { a_thread->Ascend(; class CombatBehaviorTreeNodeObjectBase<CombatBehaviorFlank> by the exe's RTTI, vtbl_14195d8c8+0x28)
+// sub_14089cdc0: forwards TLS pointer at +0x6a0 to sub_140872fa0
+extern "C" __declspec(thread) char* unk_tls6a0;
+extern "C" void CombatBehaviorThread_Ascend(char* a);  // 140872fa0
+
+extern "C" void sub_14089cdc0() {
+    CombatBehaviorThread_Ascend(unk_tls6a0);
+}

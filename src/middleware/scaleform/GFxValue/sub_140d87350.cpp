@@ -1,0 +1,97 @@
+// name: GASLoadVarsObject::GASLoadVarsObject  // src: GUESS (confidence: high) (constructor: GASObject's, then the vtables of GASLoadVarsObject)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_140d87350: init object vtables, build form-urlencoded content-type/"loaded" request params via refcounted strings.
+#include "types/GASEnvironment.h"
+#include "types/GVClass_141a2e8f0.h"
+
+namespace {
+// Struct_140d87350_rdi: the fields this code uses; src: SHAPE (3 accesses, class not known)
+struct Struct_140d87350_rdi {
+    unsigned char _pad_0[0x4F8];
+    char* unk4F8;  // 4F8
+};
+}
+
+namespace {
+// Struct_140d87350_v13: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140d87350_v13 {
+    unsigned char _pad_0[0x8];
+    unsigned long long unk08;  // 08
+};
+static_assert(sizeof(Struct_140d87350_v13) == 0x10, "Struct_140d87350_v13 layout");
+}
+
+namespace {
+// Struct_140d87350_v16: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140d87350_v16 {
+    unsigned char _pad_0[0x10];
+    int unk10;  // 10
+};
+static_assert(sizeof(Struct_140d87350_v16) == 0x14, "Struct_140d87350_v16 layout");
+}
+
+namespace {
+// Struct_140d87350_v7: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140d87350_v7 {
+    unsigned char _pad_0[0x10];
+    int unk10;  // 10
+    unsigned char _pad_14[0x4];
+};
+static_assert(sizeof(Struct_140d87350_v7) == 0x18, "Struct_140d87350_v7 layout");
+}
+struct Obj;
+
+extern "C" char DAT_141a2e8f0[];
+extern "C" char DAT_141a2e938[];
+
+extern "C" void** GASObject_ctor_10f50(void** self, char* ctx);  // 140d10f50
+extern "C" unsigned long long GASGlobalContext_GetPrototype(char* self, int key);  // 140d27de0
+extern "C" void GASObject_Set_proto(void** self, long long* ctx, char* ref);  // 140cf8630
+extern "C" void GASAsBroadcaster_InitializeInstance_b95c0(char* a, void** b);  // 140db95c0
+extern "C" void GASAsBroadcaster_AddListener(char* a, void** b, void** c);  // 140db8df0
+extern "C" unsigned long long* GASStringManager_CreateConstStringNode(char* pool, const char* str, size_t len, unsigned flags);  // 140d09b20
+extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
+extern "C" void GASValue_dtor(char* a);  // 140d0be30
+extern "C" unsigned char GASObject_SetMemberRaw(long long* p1, long long* p2, long long* p3, char* p4, unsigned char* p5);  // 140d14300
+
+extern "C" void** sub_140d87350(GVClass_141a2e8f0* self, GASEnvironment* environment /* src: GUESS (medium) */) {
+    GASObject_ctor_10f50((void**)self, (char*)environment);
+    *(void**)self = DAT_141a2e8f0;
+    void** rdi = (void**)&environment->StringContext_pContext;
+    ((void**)self)[4] = DAT_141a2e938;
+    unsigned long long protoObj = GASGlobalContext_GetPrototype((char*)*rdi, 0x1F);
+    GASObject_Set_proto(&self->unk20, (long long*)rdi, (char*)protoObj);
+    GASAsBroadcaster_InitializeInstance_b95c0((char*)rdi, &self->unk20);
+    ((unsigned long long*)self)[0xD] = 0xBFF0000000000000ULL;
+    ((unsigned long long*)self)[0xE] = 0xBFF0000000000000ULL;
+    GASAsBroadcaster_AddListener((char*)environment, &self->unk20, &self->unk20);
+
+    unsigned char flags = 1;
+    Struct_140d87350_v7* constStringNode = (Struct_140d87350_v7*)GASStringManager_CreateConstStringNode(((Struct_140d87350_rdi*)(*rdi))->unk4F8,
+                                                                                                        "application/x-www-form-urlencoded", 0x21, 0);
+    ++constStringNode->unk10;
+    alignas(8) unsigned char v13_ff[0x20];  // frame_fix: retail frame object v13 (v13), class 20
+    typedef char v13_ff_t[16];
+    v13_ff_t& v13 = *reinterpret_cast<v13_ff_t*>(v13_ff + 0x0);
+    ((Struct_140d87350_v13*)v13)->unk08 = (unsigned long long)constStringNode;
+    v13[0] = 5;
+    ++constStringNode->unk10;
+    Struct_140d87350_v16* object = (Struct_140d87350_v16*)GASStringManager_CreateConstStringNode(((Struct_140d87350_rdi*)(*rdi))->unk4F8, "contentType", 0xB, 0);
+    ++object->unk10;
+    GASObject_SetMemberRaw((long long*)&self->unk20, (long long*)rdi, (long long*)&object, v13, &flags);
+    if (--object->unk10 == 0)
+        GASStringNode_ReleaseNode((Obj*)object);
+    GASValue_dtor(v13);
+    if (--constStringNode->unk10 == 0)
+        GASStringNode_ReleaseNode((Obj*)constStringNode);
+
+    flags = 1;
+    v13[0] = 0;
+    object = (Struct_140d87350_v16*)GASStringManager_CreateConstStringNode(((Struct_140d87350_rdi*)(*rdi))->unk4F8, "loaded", 6, 0);
+    ++object->unk10;
+    GASObject_SetMemberRaw((long long*)&self->unk20, (long long*)rdi, (long long*)&object, v13, &flags);
+    if (--object->unk10 == 0)
+        GASStringNode_ReleaseNode((Obj*)object);
+    GASValue_dtor(v13);
+    return (void**)self;
+}

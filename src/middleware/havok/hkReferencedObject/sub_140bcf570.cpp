@@ -1,0 +1,93 @@
+// name: BShkbAnimationGraph::SetVariables  // src: GUESS (confidence: medium) (writes a list of variables by name into the active behaviour graph's variable values)
+// Updates indexed dword entries in a nested sub-structure via scatter table lookup.
+#include "types/Struct_140bcf570.h"
+#include "types/hkbBehaviorGraph.h"
+#include "types/BShkbAnimationGraph.h"
+#include <stdint.h>
+
+namespace {
+// Struct_140bcf570_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140bcf570_a2 {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x8];
+    unsigned int unk10;  // 10
+    unsigned char _pad_14[0x4];
+};
+static_assert(sizeof(Struct_140bcf570_a2) == 0x18, "Struct_140bcf570_a2 layout");
+}
+
+namespace {
+// Struct_140bcf570_curItem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140bcf570_curItem {
+    unsigned char _pad_0[0x18];
+    unsigned int unk18;  // 18
+};
+static_assert(sizeof(Struct_140bcf570_curItem) == 0x1C, "Struct_140bcf570_curItem layout");
+}
+
+namespace {
+// Struct_140bcf570_d8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140bcf570_d8 {
+    unsigned char _pad_0[0x10];
+    void* unk10;  // 10
+};
+static_assert(sizeof(Struct_140bcf570_d8) == 0x18, "Struct_140bcf570_d8 layout");
+}
+
+namespace {
+// Struct_140bcf570_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140bcf570_item {
+    unsigned char _pad_0[0x10];
+    unsigned long long unk10;  // 10
+};
+static_assert(sizeof(Struct_140bcf570_item) == 0x18, "Struct_140bcf570_item layout");
+}
+
+namespace {
+// Struct_140bcf570_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140bcf570_entry {
+    unsigned long long unk00;           // 00
+    int unk08;                          // 08
+    unsigned char _pad_C[0x4];
+    void* unk10;  // 10
+};
+static_assert(sizeof(Struct_140bcf570_entry) == 0x18, "Struct_140bcf570_entry layout");
+}
+
+extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
+
+extern "C" void sub_140bcf570(BShkbAnimationGraph* self, Struct_140bcf570_a2* a2) {
+    hkbBehaviorGraph* v208 = self->behaviorGraph;
+    if (!v208 || !v208->isActive || !v208->variableValueSet.unk00)
+        return;
+
+    uint32_t count = a2->unk10;
+    for (uint32_t i = 0; i < count; ++i) {
+        Struct_140bcf570* tbl = (Struct_140bcf570*)*(char**)&self->projectDBData;
+        Struct_140bcf570_item* item = (Struct_140bcf570_item*)((char**)a2->unk00)[i];
+        unsigned hash;
+        BSCRC32_CRC_8Bytes(&hash, item->unk10);
+
+        char* entries = (char*)tbl->unk98;
+        if (entries) {
+            uint32_t mask = tbl->unk7C - 1;
+            Struct_140bcf570_entry* entry = &((Struct_140bcf570_entry*)entries)[(hash & mask)];
+            if (entry->unk10) {
+                uint64_t key = item->unk10;
+                while (entry->unk00 != key) {
+                    entry = (Struct_140bcf570_entry*)entry->unk10;
+                    if ((char*)entry == (char*)tbl->unk88)
+                        goto next_iter;
+                }
+                int64_t idx = entry->unk08;
+                Struct_140bcf570_curItem* curItem = (Struct_140bcf570_curItem*)((char**)a2->unk00)[i];
+                hkbBehaviorGraph* cur208 = self->behaviorGraph;
+                Struct_140bcf570_d8* d8 = (Struct_140bcf570_d8*)cur208->variableValueSet.unk00;
+                uint32_t val = curItem->unk18;
+                uint32_t* dst = (uint32_t*)d8->unk10;
+                dst[idx] = val;
+            }
+        }
+    next_iter:;
+    }
+}

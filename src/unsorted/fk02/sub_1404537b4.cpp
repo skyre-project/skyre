@@ -1,0 +1,10 @@
+// name: BGSPackageDataPointerTemplate<IAITarget,PackageTarget,&BSFixedString const kPackageDataRef2TypeName>::~BGSPackageDataPointerTemplate`adjustor{8}'  // src: GUESS (confidence: low) (slot 0 of BGSPackageDataPointerTemplate<IAITarget,PackageTarget,&BSFix's vtable for its +0x8 subobject (RTTI); adjustor thunk: this-0x8 then jmp sub_1404539a0 = B::~B)
+// Adjustor thunk (-8) to sub_1404539a0 (scalar deleting destructor).
+#include "types/BGSPackageDataPointerTemplate.h"
+#include "types/IPackageData.h"
+struct BGSPackageDataPointerTemplate;
+extern "C" BGSPackageDataPointerTemplate* BGSPackageDataPointerTemplate_delete_539a0(void* a1, char a2);  // 1404539a0
+
+extern "C" BGSPackageDataPointerTemplate* sub_1404537b4(IPackageData* a1, char a2) {
+    return BGSPackageDataPointerTemplate_delete_539a0((char*)a1 - 8, a2);
+}

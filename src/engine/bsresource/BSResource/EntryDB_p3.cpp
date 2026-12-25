@@ -1,0 +1,392 @@
+// EntryDB: the methods of the class, one per function of the original (docs/code-layout.md).
+// Layout: types/EntryDB.h
+// Part 3: methods whose helper headers / declarations cannot share a translation unit with EntryDB.cpp.
+#include "types/EntryDB.h"
+#include <intrin.h>
+#include <stdint.h>
+#include "skd_ints.h"
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_14050d9c0_unk130_el: the fields this code uses; src: SHAPE (3 accesses, class not known)
+struct Struct_14050d9c0_unk130_el {
+    unsigned char unk00[0x8];  // 00
+};
+}
+
+namespace {
+// Struct_14050d9c0_base_2: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_14050d9c0_base_2 {
+    unsigned char _pad_0[0x130];
+    unsigned char unk130[0x8];          // 130  src: SHAPE (embedded object: address only)
+    unsigned char unk138[0x8];          // 138  src: SHAPE (embedded object: address only)
+    unsigned char unk140[0x8];          // 140  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_14050d9c0_base_2) == 0x148, "Struct_14050d9c0_base_2 layout");
+}
+
+namespace {
+// Struct_14050d9c0_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14050d9c0_base {
+    void* unk00;  // 00
+    unsigned char _pad_8[0xC8];
+    unsigned char unkD0[0x120];         // D0  src: SHAPE (embedded object: address only)
+    unsigned char unk1F0[0x48];         // 1F0  src: SHAPE (embedded object: address only)
+    unsigned char unk238[0x8];          // 238  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_14050d9c0_base) == 0x240, "Struct_14050d9c0_base layout");
+}
+
+namespace {
+// Struct_140bc6b40_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140bc6b40_base {
+    void* unk00;  // 00
+    unsigned char _pad_8[0xC8];
+    unsigned char unkD0[0x120];         // D0  src: SHAPE (embedded object: address only)
+    unsigned char unk1F0[0x48];         // 1F0  src: SHAPE (embedded object: address only)
+    unsigned char unk238[0x8];          // 238  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140bc6b40_base) == 0x240, "Struct_140bc6b40_base layout");
+}
+
+namespace {
+// Struct_140fcaaf0_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140fcaaf0_base {
+    void* unk00;  // 00
+    unsigned char _pad_8[0xC8];
+    unsigned char unkD0[0x120];         // D0  src: SHAPE (embedded object: address only)
+    unsigned char unk1F0[0x48];         // 1F0  src: SHAPE (embedded object: address only)
+    unsigned char unk238[0x8];          // 238  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140fcaaf0_base) == 0x240, "Struct_140fcaaf0_base layout");
+}
+
+namespace {
+// Struct_140514d10_this: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140514d10_this {
+    unsigned char _pad_0[0x110];
+    unsigned char unk110[0x8];  // 110  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140514d10_this) == 0x118, "Struct_140514d10_this layout");
+}
+
+namespace {
+// Struct_140514d10_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140514d10_slot {
+    unsigned char _pad_0[0x8];
+    unsigned int unk08;                 // 08
+    unsigned int unk0C;                 // 0C
+    unsigned int unk10;                 // 10
+    unsigned char _pad_14[0x8];
+    unsigned int unk1C;  // 1C
+};
+static_assert(sizeof(Struct_140514d10_slot) == 0x20, "Struct_140514d10_slot layout");
+}
+
+namespace {
+// Struct_140bc6b40_head: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140bc6b40_head {
+    void* unk00;  // 00
+};
+static_assert(sizeof(Struct_140bc6b40_head) == 0x8, "Struct_140bc6b40_head layout");
+}
+
+namespace {
+struct Struct_140bc6b40_head;
+struct Struct_140bc6b40_head;
+struct Struct_140bc6b40_head;
+}
+
+// Opaque_14050d9c0_payload: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_14050d9c0_payload;
+
+// Opaque_140bc6b40_payload: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_140bc6b40_payload;
+
+// Opaque_140fcaaf0_payload: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_140fcaaf0_payload;
+
+namespace {
+// Struct_14050d9c0_tail: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14050d9c0_tail {
+    Struct_140bc6b40_head* unk00;  // 00
+};
+static_assert(sizeof(Struct_14050d9c0_tail) == 0x8, "Struct_14050d9c0_tail layout");
+}
+
+namespace {
+// Struct_14050d9c0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_14050d9c0_node {
+    unsigned char _pad_0[0xC];
+    unsigned int unk0C;                 // 0C
+    void* unk10;                        // 10
+    void* unk18;                        // 18
+};
+static_assert(sizeof(Struct_14050d9c0_node) == 0x20, "Struct_14050d9c0_node layout");
+}
+extern "C" char DAT_1418e1f38[];
+extern "C" long long DAT_1431f4e38;
+extern "C" void sub_14050e210(unsigned long long pool, unsigned long long obj);
+extern "C" void BSResource_IEntryDB_dtor_cd4c0(void** self);  // 140ecd4c0
+extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
+extern "C" void BSResourceDeferredQueue_Flush(void* self, char flag);  // 14050e550
+extern "C" void DerivedObj_dtor(void* self);  // 14050d5f0
+extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long ms);
+extern "C" char* sub_140ec7e70(char* self);
+extern "C" void sub_140ec7ee0();
+extern "C" void BSResource_Table_FindOrCreateRecord(char* record /* src: GUESS (low) */, void* recordKey /* src: GUESS (low) */, void* recordData /* src: GUESS (low) */);  // 140ec83d0
+extern "C" void** sub_140515810(char* table /* src: GUESS (low) */, void* recordKey /* src: GUESS (low) */, void* recordData /* src: GUESS (low) */);
+extern "C" void BSTScatterTable_Compact(char* table /* src: GUESS (low) */);  // 140514fd0
+extern "C" char DAT_1420b3360[];
+namespace {
+struct Guard {
+    char buf[192];
+    Guard() { sub_140ec7e70(buf); }
+    ~Guard() { ((void (*)(char*))sub_140ec7ee0)(buf); }
+};
+}
+extern "C" char DAT_141a05ff0[];
+extern "C" long long DAT_1432045f0;
+extern "C" void BSResource_LockFreePool_Release(unsigned long long pool, unsigned long long obj);  // 140bc7860
+extern "C" void sub_140bc7f40(void* self, char flag);
+extern "C" void QueueManager_dtor(void* self);  // 140bc6660
+extern "C" char DAT_141a696d0[];
+extern "C" long long DAT_14219dee8;
+extern "C" void sub_14020b8d0(unsigned long long pool, unsigned long long obj);
+extern "C" void sub_140fcb2f0(void* self, char flag);
+extern "C" void BSTaskPool_dtor(void* self);  // 140fca770
+
+// sub_14050d9c0  name: BSResource::EntryDB<BGSBttDB::DBTraits>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x0 of BSResource::IEntryDB; 1 of 1 other functions with a known name in this slot have it)
+// sub_14050d9c0: cloned from sub_140fcaaf0 (same instruction shape; address references re-pointed by shapeclone.py)
+// Drains the 8 per-bucket intrusive lists at +0x130..+0x1f0 into sub_14050e210, then runs teardown (sub_14050e550/sub_14050d5f0/sub_140ecd4c0) and optional sub_1415a743c.
+void* EntryDB::DeletingDtor_14050d9c0(char a2 /* src: GUESS (low) */) {
+    SKD_FN(14050d9c0);
+    Struct_14050d9c0_base* base = (Struct_14050d9c0_base*)this;  // src: GUESS (medium)
+    base->unk00 = BSResource_EntryDB_BGSBttDB_DBTraits_vftable;
+    _m_prefetchw(&base->unk1F0);
+    u64 bucket = 8;  // src: GUESS (medium) 8 buckets
+    do {
+        unsigned slot, expected;  // src: GUESS (medium) current bucket index
+        // advance the bucket index (mod 8) atomically
+        do {
+            slot = this->unk1F0;
+            expected = slot;
+        } while (expected != (unsigned)_InterlockedCompareExchange((long*)&base->unk1F0,
+                                                                   ((unsigned char)slot + 1) & 7,
+                                                                   expected));
+        u64 stride = 3ull * slot;  // src: GUESS (medium) 24-byte bucket record
+        Struct_14050d9c0_node* node = 0;  // src: GUESS (medium)
+        long* lock = (long*)&((Struct_14050d9c0_unk130_el*)(((Struct_14050d9c0_base_2*)base)->unk130))[stride];  // src: GUESS (medium) per-bucket spinlock
+        Struct_140bc6b40_head* head = &((Struct_140bc6b40_head*)(((Struct_14050d9c0_base_2*)base)->unk138))[stride];  // src: GUESS (medium)
+        Struct_14050d9c0_tail* tail = &((Struct_14050d9c0_tail*)(((Struct_14050d9c0_base_2*)base)->unk140))[stride];  // src: GUESS (medium)
+        for (;;) {
+            // spin-acquire the bucket lock, then pop one node under it
+            while (_InterlockedCompareExchange(lock, 1, 0))
+                Sleep(0);
+            _mm_mfence();
+            Struct_14050d9c0_node* front = (Struct_14050d9c0_node*)head->unk00;  // src: GUESS (medium)
+            bool popped;  // src: GUESS (medium)
+            if (front) {
+                node = front;
+                head->unk00 = front->unk18;
+                front->unk18 = 0;
+                popped = true;
+                if (!head->unk00)
+                    tail->unk00 = head;
+            } else {
+                popped = false;
+            }
+            // release the bucket lock
+            *lock = 0;
+            _mm_mfence();
+            if (!popped)
+                break;
+            Opaque_14050d9c0_payload* payload = (Opaque_14050d9c0_payload*)node->unk10;  // src: GUESS (medium)
+            node->unk10 = 0;
+            sub_14050e210((unsigned long long)&base->unk238, (unsigned long long)payload);  // src: GUESS (low)
+            unsigned flags = node->unk0C;  // src: GUESS (medium)
+            unsigned flagsOld;  // src: GUESS (medium)
+            // CAS-update the node's flags word
+            do {
+                flagsOld = flags;
+                flags = _InterlockedCompareExchange((long*)&node->unk0C,
+                                                    (flags & 0x7FFFFFF) | 0x50000000,
+                                                    flagsOld);
+            } while (flags != flagsOld);
+        }
+        --bucket;
+    } while (bucket);
+    BSResourceDeferredQueue_Flush(base, 1);  // src: GUESS (low)
+    BSResource_EntryDB_BGSBttDB_DB_pInstance = 0;
+    DerivedObj_dtor(&base->unkD0);  // src: GUESS (low)
+    BSResource_IEntryDB_dtor_cd4c0((void**)base);  // src: GUESS (low)
+    if (a2 & 1)
+        operator_delete_sized(base, 0x8250);
+    return base;  // src: GUESS (low)
+}
+
+// sub_140514d10  name: BSResource::EntryDB::AddEntryLocked  // src: GUESS (confidence: low) (spin-lock on self+0x110, inserts a table entry, compacts when over half full)
+// Spin-lock guarded slot update on a 192-byte scoped guard object; returns 0.
+long long EntryDB::AddEntryLocked(void* recordKey /* src: GUESS (low) */, void* recordData /* src: GUESS (low) */) {
+    SKD_FN(140514d10);
+    Guard guard;  // src: GUESS (low)
+    BSResource_Table_FindOrCreateRecord(guard.buf, recordKey, recordData);  // src: GUESS (low)
+    Struct_140514d10_slot* slot = (Struct_140514d10_slot*)((Struct_140514d10_this*)this)->unk110;  // src: GUESS (low)
+    // lock word lives at slot + 0x1C
+    unsigned int spinCount = 0;  // src: GUESS (low)
+    // spin lock: wait until the lock word is acquired (0 -> 0x80000000)
+    while (_InterlockedCompareExchange((volatile long*)&slot->unk1C, 0x80000000, 0)) {
+        if (spinCount >= 0x2710) {
+            Sleep(1);
+        } else {
+            ++spinCount;
+            Sleep(0);
+        }
+    }
+    void** entry = sub_140515810((char*)slot, recordKey, g_BSResource_EntryDB_FindOrCreateEntry_12f80_pEntry);  // src: GUESS (low)
+    if (entry && (void*)g_BSResource_EntryDB_FindOrCreateEntry_12f80_pEntry != *entry) {
+        *entry = g_BSResource_EntryDB_FindOrCreateEntry_12f80_pEntry;
+        unsigned int newCount = slot->unk0C + 1;  // src: GUESS (low)
+        slot->unk0C = newCount;
+        --slot->unk10;
+        unsigned int capacity = slot->unk08;  // src: GUESS (low)
+        // compact when the table is large and more than half of it is in use
+        if (capacity > 0x20 && newCount > (capacity >> 1))
+            BSTScatterTable_Compact((char*)slot);
+        _mm_mfence();
+    }
+    // release the lock
+    slot->unk1C = 0;
+    return 0;
+}
+
+// sub_140bc6b40  name: BSResource::EntryDB<BShkbHkxDB::DBTraits>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BSResource::IEntryDB; 4 of 4 other sourced functions in this slot have the name)
+// sub_140bc6b40: cloned from sub_140fcaaf0 (same instruction shape; address references re-pointed by shapeclone.py)
+// Drains the 8 per-bucket intrusive lists at +0x130..+0x1f0 into sub_140bc7860, then runs teardown (sub_140bc7f40/sub_140bc6660/sub_140ecd4c0) and optional sub_1415a743c.
+void* EntryDB::DeletingDtor_140bc6b40(char runPostCleanup /* src: GUESS (low) */) {
+    SKD_FN(140bc6b40);
+    Struct_140bc6b40_base* base = (Struct_140bc6b40_base*)this;  // src: GUESS (high) alias of self, same object
+    base->unk00 = BSResource_EntryDB_BShkbHkxDB_DBTraits_vftable;
+    _m_prefetchw(&base->unk1F0);
+    u64 bucketsLeft = 8;  // src: GUESS (medium) loop counter over 8 buckets
+    do {
+        unsigned bucketIdx;  // src: GUESS (medium) current bucket index from +0x1f0 counter
+        unsigned expectedIdx;  // src: GUESS (medium) value read before the CAS
+        do {
+            bucketIdx = this->unk1F0;
+            expectedIdx = bucketIdx;
+        } while (expectedIdx != (unsigned)_InterlockedCompareExchange((long*)&base->unk1F0,
+                                                                      ((unsigned char)bucketIdx + 1) & 7,
+                                                                      expectedIdx));
+        u64 bucketOffset = 3ull * bucketIdx;  // src: GUESS (medium) bucket index scaled by 3 (24-byte bucket stride)
+        Struct_14050d9c0_node* node = 0;  // src: GUESS (medium) entry popped from the bucket list
+        long* lock = (long*)&((Struct_14050d9c0_unk130_el*)(((Struct_14050d9c0_base_2*)base)->unk130))[bucketOffset];  // src: GUESS (medium) per-bucket spinlock
+        Struct_140bc6b40_head* head = &((Struct_140bc6b40_head*)(((Struct_14050d9c0_base_2*)base)->unk138))[bucketOffset];  // src: GUESS (medium) list head
+        Struct_14050d9c0_tail* tail = &((Struct_14050d9c0_tail*)(((Struct_14050d9c0_base_2*)base)->unk140))[bucketOffset];  // src: GUESS (medium) list tail
+        for (;;) {
+            while (_InterlockedCompareExchange(lock, 1, 0))
+                Sleep(0);
+            _mm_mfence();
+            Struct_14050d9c0_node* front = (Struct_14050d9c0_node*)head->unk00;  // src: GUESS (medium) first entry in the list
+            bool gotNode;  // src: GUESS (medium) whether an entry was popped
+            if (front) {
+                node = front;
+                head->unk00 = front->unk18;
+                front->unk18 = 0;
+                gotNode = true;
+                if (!head->unk00)
+                    tail->unk00 = head;
+            } else {
+                gotNode = false;
+            }
+            *lock = 0;
+            _mm_mfence();
+            if (!gotNode)
+                break;
+            Opaque_140bc6b40_payload* payload = (Opaque_140bc6b40_payload*)node->unk10;  // src: GUESS (medium) field handed to sub_140bc7860
+            node->unk10 = 0;
+            BSResource_LockFreePool_Release((unsigned long long)&base->unk238, (unsigned long long)payload);  // src: GUESS (low)
+            unsigned flagsOld = node->unk0C;  // src: GUESS (low) flags word of the node
+            unsigned expectedFlags;  // src: GUESS (low) value read before the CAS
+            do {
+                expectedFlags = flagsOld;
+                flagsOld = _InterlockedCompareExchange((long*)&node->unk0C,
+                                                       (flagsOld & 0x7FFFFFF) | 0x50000000,
+                                                       expectedFlags);
+            } while (flagsOld != expectedFlags);
+        }
+        --bucketsLeft;
+    } while (bucketsLeft);
+    sub_140bc7f40(base, 1);  // src: GUESS (low)
+    BSResource_EntryDB_BShkbHkxDB_pInstance = 0;
+    QueueManager_dtor(&base->unkD0);  // src: GUESS (low)
+    BSResource_IEntryDB_dtor_cd4c0((void**)base);  // src: GUESS (low)
+    if (runPostCleanup & 1)
+        operator_delete_sized(base, 0x8250);
+    return base;  // src: GUESS (low)
+}
+
+// sub_140fcaaf0  name: BSResource::EntryDB<BSModelDB::DBTraits>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BSResource::IEntryDB; 4 of 4 other sourced functions in this slot have the name)
+// Drains the 8 per-bucket intrusive lists at +0x130..+0x1f0 into sub_14020b8d0, then runs teardown (sub_140fcb2f0/sub_140fca770/sub_140ecd4c0) and optional sub_1415a743c.
+void* EntryDB::DeletingDtor_140fcaaf0(char flags /* src: GUESS (medium) */) {
+    SKD_FN(140fcaaf0);
+    Struct_140fcaaf0_base* base = (Struct_140fcaaf0_base*)this;  // src: GUESS (medium) base pointer to the same object as self
+    base->unk00 = BSResource_EntryDB_BSModelDB_DBTraits_vftable;
+    _m_prefetchw(&base->unk1F0);
+    u64 bucketsLeft = 8;  // src: GUESS (high) loop runs once per bucket
+    do {
+        unsigned idx, expected;  // src: GUESS (medium) idx = current bucket index
+        do {
+            idx = this->unk1F0;
+            expected = idx;
+        } while (expected != (unsigned)_InterlockedCompareExchange((long*)&base->unk1F0,
+                                                                   ((unsigned char)idx + 1) & 7,
+                                                                   expected));
+        u64 bucketOffset = 3ull * idx;  // src: GUESS (medium) 24-byte bucket stride
+        Struct_14050d9c0_node* node = 0;  // src: GUESS (medium) node popped from the bucket list
+        long* lock = (long*)&((Struct_14050d9c0_unk130_el*)(((Struct_14050d9c0_base_2*)base)->unk130))[bucketOffset];  // src: GUESS (medium) spinlock
+        Struct_140bc6b40_head* head = &((Struct_140bc6b40_head*)(((Struct_14050d9c0_base_2*)base)->unk138))[bucketOffset];  // src: GUESS (medium) list head
+        Struct_14050d9c0_tail* tail = &((Struct_14050d9c0_tail*)(((Struct_14050d9c0_base_2*)base)->unk140))[bucketOffset];  // src: GUESS (medium) list tail
+        for (;;) {
+            while (_InterlockedCompareExchange(lock, 1, 0))
+                Sleep(0);
+            _mm_mfence();
+            Struct_14050d9c0_node* item = (Struct_14050d9c0_node*)head->unk00;  // src: GUESS (medium) list entry
+            bool gotItem;  // src: GUESS (high) true when an entry was popped
+            if (item) {
+                node = item;
+                head->unk00 = item->unk18;
+                item->unk18 = 0;
+                gotItem = true;
+                if (!head->unk00)
+                    tail->unk00 = head;
+            } else {
+                gotItem = false;
+            }
+            *lock = 0;
+            _mm_mfence();
+            if (!gotItem)
+                break;
+            Opaque_140fcaaf0_payload* payload = (Opaque_140fcaaf0_payload*)node->unk10;  // src: GUESS (medium) payload handed to pool
+            node->unk10 = 0;
+            // Hand the payload back to the pool at +0x238 (known as BSResource_ReturnPoolSlot).
+            sub_14020b8d0((unsigned long long)&base->unk238, (unsigned long long)payload);  // src: GUESS (low)
+            unsigned flagWord = node->unk0C;  // src: GUESS (medium) state word
+            unsigned prevFlags;  // src: GUESS (medium) value seen before CAS
+            do {
+                prevFlags = flagWord;
+                flagWord = _InterlockedCompareExchange((long*)&node->unk0C,
+                                                       (flagWord & 0x7FFFFFF) | 0x50000000,
+                                                       prevFlags);
+            } while (flagWord != prevFlags);
+        }
+        --bucketsLeft;
+    } while (bucketsLeft);
+    sub_140fcb2f0(base, 1);  // src: GUESS (low) drain/teardown step (known as BSResource::DrainBucketLists)
+    BSResource_EntryDB_BSModelDB_D_pInstance = 0;
+    BSTaskPool_dtor(&base->unkD0);  // src: GUESS (low) destroys member at +0xD0 (BSTaskPool)
+    BSResource_IEntryDB_dtor_cd4c0((void**)base);  // src: GUESS (low) base teardown (BSResource::IEntryDB)
+    if (flags & 1)
+        operator_delete_sized(base, 0x8250);
+    return base;  // src: GUESS (low)
+}

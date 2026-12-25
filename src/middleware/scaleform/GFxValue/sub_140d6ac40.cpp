@@ -1,0 +1,88 @@
+// name: GASArrayProto::GASArrayProto  // src: GUESS (confidence: medium) (constructor of the Array prototype: object, prototype and own vtables, then its functions)
+// sub_140d6ac40: constructor-style init; sets vtables/fields, calls sub-inits, returns this.
+
+namespace {
+// Struct_140d6ac40_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140d6ac40_a1 {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x18];
+    void* unk20;  // 20
+    unsigned char _pad_28[0x40];
+    void* unk68;                        // 68
+    void* unk70;                        // 70
+    void* unk78;                        // 78
+    void* unk80;                        // 80
+    unsigned char unk88[0x8];           // 88  src: SHAPE (embedded object: address only)
+    unsigned int unk90;                 // 90
+    char unk94;                         // 94
+    unsigned char _pad_95[0x3];
+    unsigned char unk98[0x8];  // 98  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140d6ac40_a1) == 0xA0, "Struct_140d6ac40_a1 layout");
+}
+
+namespace {
+// Struct_140d6ac40_rb: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140d6ac40_rb {
+    void* unk00;                        // 00
+    void* unk08;                        // 08
+    void* unk10;                        // 10
+    char unk18;                         // 18
+    unsigned char _pad_19[0x7];
+    void* unk20;                        // 20
+    void* unk28;                        // 28
+    char unk30;                         // 30
+    unsigned char _pad_31[0x7];
+    void* unk38;  // 38
+};
+static_assert(sizeof(Struct_140d6ac40_rb) == 0x40, "Struct_140d6ac40_rb layout");
+}
+struct Obj;
+extern "C" char DAT_141a2c670[];
+extern "C" char DAT_141a2c6b8[];
+extern "C" char DAT_141a2c760[];
+extern "C" char DAT_141a2c7a8[];
+extern "C" char DAT_141a2c850[];
+extern "C" char DAT_141a2c858[];
+extern "C" char DAT_141a2c8a0[];
+extern "C" char DAT_141a2c948[];
+extern "C" char DAT_141a2c4f0[];
+extern "C" void GStringLH_ctor_fd1b0(void* self);  // 140cfd1b0
+extern "C" void GASObject_Set_proto(void** self, long long* ctx, char* ref);  // 140cf8630
+extern "C" Obj* GASObject_ctor_10ff0(Obj* self, void** src);  // 140d10ff0
+extern "C" void GASObject_SetConstMemberRaw(char* self, char* p2, long long** p3, void* p4);  // 140d13210
+extern "C" void GASPrototypeBase_InitFunctionMembers(unsigned long long p1, long long p2, long long* p3, long long* p4, unsigned long long p5);  // 140d13360
+
+extern "C" char* sub_140d6ac40(Struct_140d6ac40_a1* self, long long* stringContext /* src: GUESS (medium) */, void* prototype /* src: GUESS (medium) */, void* constructor /* src: GUESS (medium) */) {
+    char flags;
+    GASObject_ctor_10ff0((Obj*)self, (void**)stringContext);
+    self->unk00 = DAT_141a2c670;
+    self->unk68 = 0;
+    self->unk20 = DAT_141a2c6b8;
+    self->unk70 = 0;
+    self->unk78 = 0;
+    self->unk80 = 0;
+    GStringLH_ctor_fd1b0(&self->unk88);
+    self->unk90 = 0;
+    self->unk94 = 0;
+    GASObject_Set_proto(&self->unk20, stringContext, (char*)prototype);
+    Struct_140d6ac40_rb* rb = (Struct_140d6ac40_rb*)&self->unk98;
+    rb->unk18 = 0;
+    rb->unk08 = 0;
+    rb->unk10 = 0;
+    rb->unk30 = 0;
+    rb->unk20 = 0;
+    rb->unk28 = 0;
+    rb->unk38 = 0;
+    self->unk00 = DAT_141a2c760;
+    self->unk20 = DAT_141a2c7a8;
+    rb->unk00 = DAT_141a2c850;
+    GASObject_SetConstMemberRaw((char*)rb, (char*)self, (long long**)stringContext, constructor);
+    flags = 1;
+    self->unk00 = DAT_141a2c858;
+    self->unk20 = DAT_141a2c8a0;
+    rb->unk00 = DAT_141a2c948;
+    GASPrototypeBase_InitFunctionMembers((unsigned long long)rb, (long long)self, stringContext,
+                                         (long long*)DAT_141a2c4f0, (unsigned long long)&flags);
+    return (char*)self;
+}

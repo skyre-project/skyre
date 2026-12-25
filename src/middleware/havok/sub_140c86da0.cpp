@@ -1,0 +1,211 @@
+// name: hkpSphereBoxAgent::staticGetClosestPoints  // src: GUESS (confidence: low) (the closest library function by callees, constants and strings (score 0.250))
+// hkpSphere vs box ("TtSphereBox") contact generation.
+#include <windows.h>
+#include <intrin.h>
+#include <xmmintrin.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_timerMark_timerMark_2: the fields this code uses; src: SHAPE (3 accesses, class not known)
+struct Struct_timerMark_timerMark_2 {
+    unsigned char _pad_0[0x8];
+    void* unk08;  // 08
+    unsigned char _pad_10[0x8];
+    unsigned long long unk18;  // 18
+};
+}
+
+namespace {
+// Struct_timerMark_cur_3: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_timerMark_cur_3 {
+    unsigned char _pad_0[0x8];
+    unsigned int unk08;  // 08
+    unsigned char _pad_C[0x4];
+    unsigned char unk10[0x8];  // 10
+};
+}
+
+namespace {
+// Struct_140c86da0_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140c86da0_v11 {
+    unsigned char _pad_0[0x30];
+    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140c86da0_v11) == 0x38, "Struct_140c86da0_v11 layout");
+}
+
+namespace {
+// Struct_140c86da0_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140c86da0_a3 {
+    unsigned char _pad_0[0x10];
+    float unk10;  // 10
+};
+static_assert(sizeof(Struct_140c86da0_a3) == 0x14, "Struct_140c86da0_a3 layout");
+}
+
+namespace {
+// Struct_140c86da0_boxData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140c86da0_boxData {
+    unsigned char _pad_0[0x20];
+    float unk20;  // 20
+    unsigned char _pad_24[0xC];
+    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140c86da0_boxData) == 0x38, "Struct_140c86da0_boxData layout");
+}
+
+namespace {
+// Struct_140c86da0_sphData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140c86da0_sphData {
+    unsigned char _pad_0[0x20];
+    float unk20;  // 20
+};
+static_assert(sizeof(Struct_140c86da0_sphData) == 0x24, "Struct_140c86da0_sphData layout");
+}
+
+namespace {
+// Struct_140c86da0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140c86da0_a1 {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x8];
+    void* unk10;  // 10
+};
+static_assert(sizeof(Struct_140c86da0_a1) == 0x18, "Struct_140c86da0_a1 layout");
+}
+
+namespace {
+// Struct_140c86da0_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140c86da0_a2 {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x8];
+    void* unk10;  // 10
+};
+static_assert(sizeof(Struct_140c86da0_a2) == 0x18, "Struct_140c86da0_a2 layout");
+}
+
+extern "C" char DAT_14325a8e0[];
+extern "C" char DAT_141a1a7f0[];
+extern "C" char DAT_1419c09c0[];
+extern "C" char DAT_1417f3db0[];
+extern "C" char DAT_1419e6b60[];
+extern "C" char DAT_141864da0[];
+extern "C" char DAT_141b5c730[];
+extern "C" char DAT_141b5be60[];
+extern "C" char DAT_141b5be14[];
+extern "C" char DAT_141b5be28[];
+extern "C" void hkVector4_setTransformedInversePos(__m128* out, const __m128* M, const __m128* v);  // 140aa7200
+
+namespace {
+inline void timerMark(const char* tag) {
+    char* t = (char*)TlsGetValue(*(unsigned*)hkMonitorStream_m_instance);
+    unsigned long long* cur = *(unsigned long long**)&((Struct_timerMark_timerMark_2*)t)->unk08;
+    if ((unsigned long long)cur < ((Struct_timerMark_timerMark_2*)t)->unk18) {
+        *(const char**)cur = tag;
+        unsigned long long tsc = __rdtsc();
+        *(unsigned*)&((Struct_timerMark_cur_3*)cur)->unk08 = tsc;
+        *(char**)&((Struct_timerMark_timerMark_2*)t)->unk08 = (char*)&((Struct_timerMark_cur_3*)cur)->unk10[0];
+    }
+}
+struct alignas(16) Contact {
+    __m128 pos;
+    __m128 n0;
+    __m128 n1;
+    void* a1;
+    void* a2;
+};
+}
+
+extern "C" void sub_140c86da0(Struct_140c86da0_a1* a1, Struct_140c86da0_a2* a2, Struct_140c86da0_a3* a3, char** a4) {
+    timerMark(DAT_141a1a7f0);
+    Struct_140c86da0_v11* v11 = (Struct_140c86da0_v11*)a1->unk10;
+    Struct_140c86da0_boxData* boxData = (Struct_140c86da0_boxData*)a2->unk00;
+    Struct_140c86da0_sphData* sphData = (Struct_140c86da0_sphData*)a1->unk00;
+    char* mat = (char*)a2->unk10;
+    __m128 v43;
+    hkVector4_setTransformedInversePos(&v43, (const __m128*)mat, (const __m128*)&v11->unk30);
+
+    const __m128 absMask = *(const __m128*)kMask_AllA_copy2;
+    __m128 v39 = _mm_and_ps(v43, absMask);
+    __m128 ext = *(const __m128*)&boxData->unk30;
+    __m128 v14 = _mm_sub_ps(_mm_min_ps(v39, ext), v39);
+    __m128 v41 = _mm_undefined_ps();
+    __m128 v42;
+    __m128 v28;
+    float v26;
+    float v24;
+
+    if ((_mm_movemask_ps(_mm_cmplt_ps(v14, _mm_setzero_ps())) & 7) == 0) {
+        float x = v39.m128_f32[0] - ext.m128_f32[0];
+        float y = v39.m128_f32[1] - ext.m128_f32[1];
+        float z = v39.m128_f32[2] - ext.m128_f32[2];
+        __m128 row;
+        int idx;
+        if (x <= y) {
+            if (y > z) {
+                row = ((__m128*)mat)[1];
+                idx = 1;
+                v26 = y;
+            } else {
+                row = ((__m128*)mat)[2];
+                idx = 2;
+                v26 = z;
+            }
+        } else if (x > z) {
+            row = ((__m128*)mat)[0];
+            idx = 0;
+            v26 = x;
+        } else {
+            row = ((__m128*)mat)[2];
+            idx = 2;
+            v26 = z;
+        }
+        v28 = _mm_shuffle_ps(row, _mm_unpackhi_ps(row, v41), 0xc4);
+        if (v43.m128_f32[idx] < 0.0f) v28 = _mm_xor_ps(v28, *(const __m128*)kMask_AllS);
+        v42 = v28;
+        v24 = sphData->unk20;
+        v26 = (v26 - boxData->unk20) - v24;
+    } else {
+        __m128 sq = _mm_mul_ps(v14, v14);
+        float sum = sq.m128_f32[2] + (sq.m128_f32[1] + sq.m128_f32[0]);
+        __m128 x4 = _mm_set1_ps(sum);
+        __m128 r = _mm_rsqrt_ss(x4);
+        __m128 m8 = _mm_cmpeq_ss(x4, _mm_setzero_ps());
+        __m128 t2 = _mm_set_ss(*(float*)kFloat_3_copy2);
+        __m128 t4 = _mm_mul_ss(x4, r);
+        __m128 t1 = _mm_mul_ss(_mm_set_ss(*(float*)kFloat_0p5_copy3), r);
+        t4 = _mm_mul_ss(t4, r);
+        t2 = _mm_sub_ss(t2, t4);
+        t1 = _mm_mul_ss(t1, t2);
+        __m128 inv = _mm_andnot_ps(m8, t1);
+        v24 = sphData->unk20;
+        inv = _mm_shuffle_ps(inv, inv, 0);
+        float rsum = v24 + boxData->unk20;
+        float len = sum * inv.m128_f32[0];
+        v26 = len - rsum;
+        if (v26 > a3->unk10) goto done;
+        __m128 v27 = _mm_xor_ps(_mm_xor_ps(_mm_and_ps(v43, *(const __m128*)DAT_1419e6b60), _mm_mul_ps(inv, v14)),
+                                *(const __m128*)kMask_AllS);
+        __m128* m = (__m128*)mat;
+        v28 = _mm_add_ps(_mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(v27, v27, 0x55), m[1]),
+                                    _mm_mul_ps(_mm_shuffle_ps(v27, v27, 0), m[0])),
+                         _mm_mul_ps(_mm_shuffle_ps(v27, v27, 0xaa), m[2]));
+        v42 = v28;
+    }
+    {
+        v42.m128_f32[3] = v26;
+        __m128 v35 = _mm_xor_ps(_mm_set_ss(v26), *(const __m128*)kMask_AllS_copy3);
+        v35 = _mm_sub_ss(v35, _mm_set_ss(v24));
+        __m128 pos = _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(v35, v35, 0), v28), *(__m128*)&v11->unk30);
+        pos.m128_f32[3] = *(float*)kFloat_1_copy10;
+        Contact c;
+        c.pos = pos;
+        c.n0 = v42;
+        c.n1 = v42;
+        c.a1 = a1;
+        c.a2 = a2;
+        typedef void (*Fn)(char**, Contact*);
+        (*(Fn*)((char*)*a4 + 8))(a4, &c);
+    }
+done:
+    timerMark(str_Et);
+}

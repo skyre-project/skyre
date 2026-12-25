@@ -1,0 +1,49 @@
+// name: BSPlatform::BSBethesdaPlatform::QueryAuthoredContent_141255540  // src: GUESS (confidence: medium) (when the platform is enabled and has its content service (+0xC8), passes the call and a copy of the callback on to BSPlatform::BSBethesdaPlatform::QueryAuthoredContent; -1 otherwise)
+// Reconstructed from sub_141255540: conditional query into a1+0xC8, then release of a2->+0x38 (virtual +0x20 with bool) and null it.
+
+namespace {
+// Struct_141255540_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141255540_a1 {
+    unsigned char _pad_0[0xC8];
+    char* unkC8;  // C8
+};
+static_assert(sizeof(Struct_141255540_a1) == 0xD0, "Struct_141255540_a1 layout");
+}
+
+namespace {
+// Struct_141255540_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141255540_a2 {
+    unsigned char _pad_0[0x38];
+    char* unk38;  // 38
+};
+static_assert(sizeof(Struct_141255540_a2) == 0x40, "Struct_141255540_a2 layout");
+}
+extern "C" long long BSPlatform_BSBethesdaPlatform_QueryAuthoredContent_bde20(void* a, void* b);  // 1412bde20
+
+extern "C" long long sub_141255540(Struct_141255540_a1* a1, Struct_141255540_a2* a2) {
+    long long v4 = -1;
+    alignas(16) char buf[64];  // (fix 2026-10-27 split-local: retail buf @rsp+0x28 size 0x40 as ONE object)
+    try {
+        if (((char*)a1)[9]) {
+            char* c = a1->unkC8;
+            if (c) {
+                volatile long long& v10 = *reinterpret_cast<volatile long long*>(buf + 0x38);
+                v10 = 0;
+                char* o = a2->unk38;
+                if (o) {
+                    v10 = (*(long long (**)(void*, void*))(*(char**)o))(o, buf);
+                    c = a1->unkC8;
+                }
+                v4 = BSPlatform_BSBethesdaPlatform_QueryAuthoredContent_bde20(c, buf);
+            }
+        }
+        char* v = a2->unk38;
+        if (v) {
+            (*(void (**)(void*, bool))(*(char**)v + 0x20))(v, v != (char*)a2);
+            a2->unk38 = 0;
+        }
+    } catch (...) {
+        throw;
+    }
+    return v4;
+}

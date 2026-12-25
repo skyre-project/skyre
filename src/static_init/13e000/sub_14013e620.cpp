@@ -1,0 +1,65 @@
+// name: UninitializedMoveRange_0x58  // src: GUESS (confidence: medium) (copies 0x58-byte records, moves 0x28-0x38 fields and zeroes source, returns end pointer)
+// locals: src: GUESS (confidence: medium) (named from their use)
+
+namespace {
+// Struct_14013e620_d: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_14013e620_d {
+    unsigned int unk00;                 // 00
+    unsigned int unk04;                 // 04
+    unsigned int unk08;                 // 08
+    unsigned int unk0C;                 // 0C
+    unsigned int unk10;                 // 10
+    unsigned int unk14;                 // 14
+    unsigned int unk18;                 // 18
+    unsigned int unk1C;                 // 1C
+    unsigned int unk20;                 // 20
+    unsigned int unk24;                 // 24
+    unsigned long long unk28;           // 28
+    unsigned long long unk30;           // 30
+    unsigned long long unk38;           // 38
+    unsigned char unk40;                // 40
+    unsigned char _pad_41[0x7];
+    unsigned long long unk48;           // 48
+    unsigned int unk50;                 // 50
+    unsigned char _pad_54[0x4];
+};
+static_assert(sizeof(Struct_14013e620_d) == 0x58, "Struct_14013e620_d layout");
+}
+extern "C" void sub_14013c6e0(char* first, char* last);
+
+extern "C" char* sub_14013e620(char* begin /* src: GUESS (medium) */, char* a2, char* dest /* src: GUESS (medium) */) {
+    char* result = dest;
+    if (begin != a2) {
+        Struct_14013e620_d* s = (Struct_14013e620_d*)begin;
+        Struct_14013e620_d* d = (Struct_14013e620_d*)dest;
+        do {
+            d->unk00 = s->unk00;
+            d->unk04 = s->unk04;
+            d->unk08 = s->unk08;
+            d->unk0C = s->unk0C;
+            d->unk10 = s->unk10;
+            d->unk14 = s->unk14;
+            d->unk18 = s->unk18;
+            d->unk1C = s->unk1C;
+            d->unk20 = s->unk20;
+            d->unk24 = s->unk24;
+            d->unk28 = 0;
+            d->unk30 = 0;
+            d->unk38 = 0;
+            d->unk28 = s->unk28;
+            d->unk30 = s->unk30;
+            d->unk38 = s->unk38;
+            s->unk28 = 0;
+            s->unk30 = 0;
+            s->unk38 = 0;
+            d->unk40 = s->unk40;
+            d->unk48 = s->unk48;
+            d->unk50 = s->unk50;
+            ++s;
+            ++d;
+        } while ((char*)s != a2);
+        result = (char*)d;
+    }
+    sub_14013c6e0(result, result);
+    return result;
+}

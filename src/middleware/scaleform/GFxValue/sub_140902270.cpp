@@ -1,0 +1,226 @@
+// name: BarterMenu::UpdateList  // src: GUESS (confidence: medium) (fills the list for the trader or the player, sorts it and calls InvalidateListData; ProcessMessage calls it)
+// sub_140902270: sorts/rebuilds inventory list entries, runs visitor pass, and invokes InvalidateListData
+// Draft fk09 checked line by line against the retail asm (2026-11-26); it was a trap stub.
+#include "types/ItemList.h"
+#include "types/BarterMenu.h"
+#include <stdint.h>
+
+struct SearchCtx;
+struct Provider;
+
+extern "C" void* GFxValue_ctor_75550(char* self);  // 140575550
+extern "C" unsigned GFxValue_Release(char* a1);  // 140575960
+extern "C" void BarterMenu_RefreshContainerItemList(BarterMenu* a1);  // 1409026a0
+extern "C" void ContainerMenu_RefreshItemList(char* a1);  // 140902810
+extern "C" void sub_1409030c0(__int64* a1, __int64 a2, unsigned int a3, unsigned int a4);
+extern "C" void ItemList_QuickSort(long long* a1, long long a2, unsigned int lo, unsigned int hi);  // 140903200
+extern "C" void sub_140903340(long long* a1, long long a2, unsigned int a3, unsigned int a4);
+extern "C" void ItemList_CalcItemWeight(char* a1, char* a2);  // 1409401d0
+extern "C" void ItemList_CalcItemValue(void* a1, char* a2);  // 140940240
+extern "C" void ItemList_FindSelectedItem(SearchCtx* a1, void** a2, ItemList* a3);  // 1409402c0
+extern "C" void* BestInClassEquipment_Construct(void* a1);  // 140941ce0
+extern "C" long long BestInClass_AddItem(long long a1, long long a2);  // 140941da0
+extern "C" void BestInClassEquipment_MarkItems(char* a1);  // 140941f20
+extern "C" void BSTArrayBase_dtor_e0ca0(void* a1);  // 140ce0ca0
+extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
+extern "C" void BSTArrayHeapAllocator_dtor(void* a1);  // 140ce0f30
+extern "C" bool GFxValue_ObjectInterface_PushBack(void** a, char* obj, void* c);  // 140cf6ab0
+extern "C" char GFxValue_ObjectInterface_RemoveElements(void* unused, char* o, unsigned start, int count);  // 140cf6f40
+extern "C" long long FxValue_AssignAndInvokeCall(void* ctx, int* val, Provider* prov);  // 14117a9d0
+
+extern "C" void* vtbl_14196f560[];
+extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
+extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
+// retail passes its string at 0x14196f638 ("InvalidateListData"; no data label of its own here, so the same text as a literal)
+
+namespace {
+
+struct ListHolder {
+    void* unk00;
+    char pad08[0x18];
+    void** unk20;
+    char* pad28;
+    char* unk30;
+    char** data;
+    void* unk40;
+    unsigned int size;
+    unsigned int pad4C;
+    unsigned char flag50;
+};
+
+struct SubArr {
+    void* buf;
+    unsigned int cap;
+    unsigned int pad0C;
+    unsigned int size;
+    unsigned int pad14;
+
+    __forceinline ~SubArr() {
+        if (buf) {
+            BSTArrayHeapAllocator_Deallocate(&buf);
+            size = 0;
+        }
+        BSTArrayBase_dtor_e0ca0(&size);
+        BSTArrayHeapAllocator_dtor(&buf);
+    }
+};
+
+struct Visitor {
+    SubArr a0;
+    SubArr a1;
+    char tail[0x1B0];  // the visitor is 0x1e0 bytes (sub_140941ce0 writes up to +0x1dc; retail frame rsp+0x60..+0x240): 0x1a0 let it overrun the saved registers
+
+    __forceinline Visitor() {
+        BestInClassEquipment_Construct(this);
+    }
+    __forceinline ~Visitor() {}
+};
+
+struct ValElem {
+    char data[0x18];
+    ValElem() { GFxValue_ctor_75550(data); }
+    ~ValElem() { GFxValue_Release(data); }
+};
+
+struct FxRespArgs0 {
+    void* vtbl;
+    ValElem vals[1];
+    unsigned int count;
+    unsigned int pad24;
+
+    __forceinline FxRespArgs0() : vtbl(vtbl_14196f560), count(1) {}
+    __forceinline ~FxRespArgs0() {}
+};
+
+}  // namespace
+
+extern "C" void sub_140902270(BarterMenu* a1) {
+    if ((unsigned int)a1->playerGold != 0) {
+        ContainerMenu_RefreshItemList((char*)a1);
+    } else {
+        BarterMenu_RefreshContainerItemList(a1);
+    }
+
+    int mode = a1->unkA0;
+    bool flag;
+    ItemList* h;
+
+    switch (mode) {
+    case 0:
+    case 1:
+    case 2: {
+        flag = (mode != 2);
+        h = a1->itemList;
+        GFxValue_ObjectInterface_RemoveElements(h->entryList.objectInterface, (char*)h->entryList.value, 0, -1);
+        unsigned int n = h->items.size;
+        if (n > 1) {
+            sub_140903340((long long*)&*(char***)&h->items.data, (long long)&flag, 0, n - 1);
+            n = h->items.size;
+        }
+        char** it = n ? (char**)h->items.data : nullptr;
+        while (true) {
+            unsigned int cur = h->items.size;
+            char** end = cur ? ((char**)h->items.data + cur) : nullptr;
+            if (it == end)
+                break;
+            GFxValue_ObjectInterface_PushBack((void**)h->entryList.objectInterface, (char*)h->entryList.value, *it + 0x18);
+            ++it;
+        }
+        h->updatePending = 0;
+        break;
+    }
+    case 3:
+    case 4: {
+        flag = (mode != 4);
+        h = a1->itemList;
+        GFxValue_ObjectInterface_RemoveElements(h->entryList.objectInterface, (char*)h->entryList.value, 0, -1);
+        unsigned int n = h->items.size;
+        char** b = n ? (char**)h->items.data : nullptr;
+        char** e = n ? (b + n) : nullptr;
+        for (; b != e; ++b) {
+            ItemList_CalcItemWeight((char*)&flag, *b);
+        }
+        n = h->items.size;
+        if (n > 1) {
+            ItemList_QuickSort((long long*)&*(char***)&h->items.data, (long long)&flag, 0, n - 1);
+            n = h->items.size;
+        }
+        char** it = n ? (char**)h->items.data : nullptr;
+        while (true) {
+            unsigned int cur = h->items.size;
+            char** end = cur ? ((char**)h->items.data + cur) : nullptr;
+            if (it == end)
+                break;
+            GFxValue_ObjectInterface_PushBack((void**)h->entryList.objectInterface, (char*)h->entryList.value, *it + 0x18);
+            ++it;
+        }
+        h->updatePending = 0;
+        break;
+    }
+    case 5:
+    case 6: {
+        flag = (mode != 6);
+        h = a1->itemList;
+        GFxValue_ObjectInterface_RemoveElements(h->entryList.objectInterface, (char*)h->entryList.value, 0, -1);
+        unsigned int n = h->items.size;
+        char** b = n ? (char**)h->items.data : nullptr;
+        char** e = n ? (b + n) : nullptr;
+        for (; b != e; ++b) {
+            ItemList_CalcItemValue(&flag, *b);
+        }
+        n = h->items.size;
+        if (n > 1) {
+            sub_1409030c0((__int64*)&*(char***)&h->items.data, (__int64)&flag, 0, n - 1);
+            n = h->items.size;
+        }
+        char** it = n ? (char**)h->items.data : nullptr;
+        while (true) {
+            unsigned int cur = h->items.size;
+            char** end = cur ? ((char**)h->items.data + cur) : nullptr;
+            if (it == end)
+                break;
+            GFxValue_ObjectInterface_PushBack((void**)h->entryList.objectInterface, (char*)h->entryList.value, *it + 0x18);
+            ++it;
+        }
+        h->updatePending = 0;
+        break;
+    }
+    default:
+        break;
+    }
+
+    Visitor vis;
+    ItemList* h2 = a1->itemList;
+    if (!h2->updatePending) {
+        unsigned int n = h2->items.size;
+        if (n) {
+            char** it = (char**)h2->items.data;
+            char** end = it + n;
+            for (; it != end; ++it) {
+                if ((unsigned int)BestInClass_AddItem((long long)&vis, (long long)*it) != 1)
+                    break;
+            }
+        }
+    }
+    BestInClassEquipment_MarkItems((char*)&vis);
+
+    if (!a1->pcControlsReady) {
+        ItemList_FindSelectedItem((SearchCtx*)&a1->unk60, &a1->uiMovie, a1->itemList);
+    }
+
+    ItemList* h3 = a1->itemList;
+    {
+        // FxResponseArgs<0>: vtable + one GFxValue built and destroyed by the CRT array helpers, as retail (+0x324..+0x384)
+        struct {
+            void* vtbl;
+            char vals[0x18];
+            unsigned int count;
+            unsigned int pad;
+        } args;  // src: GUESS (high)
+        args.vtbl = vtbl_14196f560;
+        EHVectorConstructorIterator(args.vals, 0x18, 1, (void(__cdecl*)(void*))GFxValue_ctor_75550, (void(__cdecl*)(void*))GFxValue_Release);
+        args.count = 1;
+        FxValue_AssignAndInvokeCall(h3->view, (int*)"InvalidateListData", (Provider*)&args);
+        CRT_EHVectorDestructorIterator(args.vals, 0x18, 1, (void (*)(void*))GFxValue_Release);
+    }
+}

@@ -1,0 +1,48 @@
+// name: BSPlatform::ModsService::UpdatePreferenceAndWait  // src: GUESS (confidence: low) (Dispatches a BNet result callback: if the platform check passes, builds a functor and forwards it; otherwise sets result 5)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// Dispatches a BNet result callback: if the platform check passes, builds a functor and forwards it; otherwise sets result 5.
+#include <windows.h>
+#include <stdint.h>
+
+namespace {
+// Struct_1412c4630_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1412c4630_a1 {
+    unsigned char _pad_0[0x8];
+    char* unk08;  // 08
+};
+static_assert(sizeof(Struct_1412c4630_a1) == 0x10, "Struct_1412c4630_a1 layout");
+}
+
+struct Rec;
+
+extern "C" Rec* BSPlatform_ContentId_ContentId_Copy(Rec* dst, const Rec* src);  // 140584b00
+extern "C" char BSPlatform_BSBethesdaPlatform_IsAvailable(char* self);  // 141252f90
+extern "C" void BSPlatform_ContentId_dtor(char* self);  // 14125ad10
+extern "C" unsigned BSPlatform_BSAsyncRequestMap_Wait(unsigned long long key);  // 1412b2be0
+extern "C" unsigned long long BSPlatform_Mods_UpdateContentPreference_c46f0(char* self, void* a, void* f);  // 1412c46f0
+extern "C" char DAT_141adff80[];
+
+extern "C" unsigned sub_1412c4630(Struct_1412c4630_a1* self /* src: GUESS (medium) */, void* object /* src: GUESS (low) */) {
+    unsigned result;
+    int status = 2;
+    try {
+        if (BSPlatform_BSBethesdaPlatform_IsAvailable(self->unk08)) {
+            unsigned char buffer[40];
+            unsigned long long v9[11];
+            v9[0] = (unsigned long long)DAT_141adff80;
+            v9[1] = (unsigned long long)(&status);
+            v9[7] = (unsigned long long)v9;
+            Rec* copy = BSPlatform_ContentId_ContentId_Copy((Rec*)buffer, (const Rec*)object);
+            unsigned long long v5 = BSPlatform_Mods_UpdateContentPreference_c46f0((char*)self, copy, v9);
+            BSPlatform_BSAsyncRequestMap_Wait(v5);
+            result = status;
+        } else {
+            result = 5;
+            status = 5;
+        }
+    } catch (...) {
+        throw;
+    }
+    BSPlatform_ContentId_dtor((char*)object);
+    return result;
+}

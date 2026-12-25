@@ -1,0 +1,110 @@
+// name: GHashSetBase<GHashNode<GFxResourceId,GPtr<GFxImageResource>>>::Set  // src: GUESS (confidence: medium) (replaces the image of an id in the table or adds a new entry; AddTexture uses it)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// Hash-table lookup/insert on 4-byte key (a2) with value record (a3); falls back to sub_140e17a90 on miss.
+#include "types/Struct_140e18470.h"
+#include <windows.h>
+
+namespace {
+// Struct_140e1f0f0_tableData_el_2: the fields this code uses; src: SHAPE (3 accesses, class not known)
+struct Struct_140e1f0f0_tableData_el_2 {
+    long long unk00;  // 00
+};
+}
+
+namespace {
+// Struct_140e1f0f0_tableData_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140e1f0f0_tableData_el {
+    unsigned char unk00[0x28];  // 00
+};
+}
+
+namespace {
+// Struct_140e1f0f0_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140e1f0f0_v8 {
+    unsigned char _pad_0[0x8];
+    long long unk08;  // 08
+};
+static_assert(sizeof(Struct_140e1f0f0_v8) == 0x10, "Struct_140e1f0f0_v8 layout");
+}
+
+namespace {
+// Struct_140e1f0f0_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140e1f0f0_a3 {
+    int unk00;  // 00
+    unsigned char _pad_4[0x4];
+    long long unk08;  // 08
+};
+static_assert(sizeof(Struct_140e1f0f0_a3) == 0x10, "Struct_140e1f0f0_a3 layout");
+}
+
+namespace {
+// Struct_140e1f0f0_v14: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140e1f0f0_v14 {
+    long long unk00;                    // 00
+    long long unk08;                    // 08
+    int unk10;                          // 10
+    unsigned char _pad_14[0x4];
+};
+static_assert(sizeof(Struct_140e1f0f0_v14) == 0x18, "Struct_140e1f0f0_v14 layout");
+}
+
+namespace {
+// Struct_140e1f0f0_v15: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140e1f0f0_v15 {
+    unsigned char _pad_0[0x20];
+    int unk20;  // 20
+    unsigned char _pad_24[0x4];
+    int unk28;  // 28
+    unsigned char _pad_2C[0x4];
+    long long unk30;  // 30
+};
+static_assert(sizeof(Struct_140e1f0f0_v15) == 0x38, "Struct_140e1f0f0_v15 layout");
+}
+
+extern "C" __int64 GHashSetBase_GHashNode_GFxResourceId_GPtr_GFxImageResource_Add(__int64* self, __int64* self2, void* args, __int64 hash);  // 140e17a90
+extern "C" void GFxResource_AddRef_077d0(void* p);  // 140d077d0
+extern "C" void GFxResource_Release_07fb0(void** self);  // 140d07fb0
+
+extern "C" __int64 sub_140e1f0f0(__int64* object /* src: GUESS (low) */, unsigned char* a2, Struct_140e18470* a3) {
+    __int64 keyValuePair[3];
+    __int64 highHash = a2[2] + 0x1003FLL * a2[3];
+    keyValuePair[1] = (__int64)a3;
+    __int64 secondByte = a2[1];
+    __int64 firstByte = *a2;
+    keyValuePair[0] = (__int64)a2;
+    Struct_140e1f0f0_v8* tableData = (Struct_140e1f0f0_v8*)*object;
+    __int64 v9 = firstByte + 0x1003FLL * (secondByte + 0x1003FLL * highHash) - 0x476F700348970FFBLL;
+    if (!tableData)
+        return GHashSetBase_GHashNode_GFxResourceId_GPtr_GFxImageResource_Add(object, object, keyValuePair, v9);
+    __int64 naturalIndex = v9 & tableData->unk08;
+    __int64 unk00 = naturalIndex;
+    __int64 wordIndex = naturalIndex + 4 * naturalIndex + 2;
+    bool isEmptySlot = *(__int64*)&((Struct_140e1f0f0_tableData_el_2*)tableData)[wordIndex].unk00 == (__int64)0xFFFFFFFFFFFFFFFELL;
+    Struct_140e1f0f0_v14* entry = (Struct_140e1f0f0_v14*)&((Struct_140e1f0f0_tableData_el_2*)tableData)[wordIndex];
+    if (isEmptySlot || entry->unk08 != naturalIndex)
+        return GHashSetBase_GHashNode_GFxResourceId_GPtr_GFxImageResource_Add(object, object, keyValuePair, v9);
+    while (entry->unk08 != naturalIndex || entry->unk10 != *(int*)a2) {
+        unk00 = entry->unk00;
+        if (entry->unk00 == -1)
+            return GHashSetBase_GHashNode_GFxResourceId_GPtr_GFxImageResource_Add(object, object, keyValuePair, v9);
+        entry = (Struct_140e1f0f0_v14*)&((Struct_140e1f0f0_tableData_el_2*)tableData)[(unk00 + 4 * unk00 + 2)];
+    }
+    if (unk00 < 0)
+        return GHashSetBase_GHashNode_GFxResourceId_GPtr_GFxImageResource_Add(object, object, keyValuePair, v9);
+    Struct_140e1f0f0_v15* foundEntry = (Struct_140e1f0f0_v15*)&((Struct_140e1f0f0_tableData_el*)tableData)[unk00];
+    foundEntry->unk20 = *(int*)a2;
+    if (!a3->unk00) {
+        __int64 unk08 = (long long)a3->unk08;
+        if (unk08)
+            GFxResource_AddRef_077d0((void*)unk08);
+    }
+    if (!foundEntry->unk28) {
+        __int64 unk30 = foundEntry->unk30;
+        if (unk30)
+            GFxResource_Release_07fb0((void**)unk30);
+    }
+    foundEntry->unk28 = a3->unk00;
+    __int64 result = (long long)a3->unk08;
+    foundEntry->unk30 = result;
+    return result;
+}

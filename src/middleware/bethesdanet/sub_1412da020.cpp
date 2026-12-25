@@ -1,0 +1,39 @@
+// name: bnet::Mods::NewUpdateContentPreferenceRequest  // src: GUESS (confidence: medium) (allocates 0x23040 bytes and constructs the request; class from url /ugcmods/v2/content preference)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_1412da020: allocate 0x23040 bytes via IAT alloc, copy addref'd {a1[0],a1[1]} record, forward to sub_14136f390.
+#include <windows.h>
+#include <intrin.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_1412da020_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1412da020_v7 {
+    unsigned char _pad_0[0x8];
+    int unk08;  // 08
+};
+static_assert(sizeof(Struct_1412da020_v7) == 0xC, "Struct_1412da020_v7 layout");
+}
+
+extern "C" void* DAT_143356368;
+extern "C" long long bnet_Mods_UpdateContentPreferenceRequest_ctor(void* self, void* rec, long long a2, long long a3);  // 14136f390
+
+struct RecPair {
+    long long a;
+    long long b;
+};
+
+extern "C" long long sub_1412da020(long long* a1, long long a2, long long a3) {
+    void* memory = ((void* (*)(unsigned int))g_bnet_ModDetails_dtor_pItem)(0x23040);
+    Struct_1412da020_v7* controlBlock = (Struct_1412da020_v7*)a1[1];
+    RecPair recPair;
+    recPair.a = 0;
+    recPair.b = 0;
+    if (controlBlock) {
+        _InterlockedIncrement((volatile long*)&controlBlock->unk08);
+        controlBlock = (Struct_1412da020_v7*)a1[1];
+    }
+    long long sessionObject = *a1;
+    recPair.b = (long long)controlBlock;
+    recPair.a = sessionObject;
+    return bnet_Mods_UpdateContentPreferenceRequest_ctor(memory, &recPair, a2, a3);
+}

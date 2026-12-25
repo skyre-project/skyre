@@ -1,0 +1,35 @@
+// name: FreeBufferAndReset  // src: GUESS (confidence: low) (frees buffer at +0x58 with large-block unwrap, zeroes begin/end/cap, then tail-calls a base routine)
+// sub_140134020: free buffer at self+0x58 (large-block header unwrap, bounds-checked), zero begin/end/cap, tail-call sub_1415e7980.
+
+namespace {
+// Struct_140134020_s: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140134020_s {
+    unsigned char _pad_0[0x58];
+    char* unk58;                        // 58
+    void* unk60;                        // 60
+    unsigned long long unk68;           // 68
+};
+static_assert(sizeof(Struct_140134020_s) == 0x70, "Struct_140134020_s layout");
+}
+extern "C" void operator_delete_sized();  // 1415a743c
+extern "C" void UI_element_dtor(long long* self);  // 1415e7980
+extern "C" __declspec(dllimport) void _invalid_parameter_noinfo_noreturn(void);
+
+extern "C" void sub_140134020(long long* a1) {
+    Struct_140134020_s* s = (Struct_140134020_s*)a1;
+    char* p = s->unk58;
+    if (p) {
+        unsigned long long n = (s->unk68 - (unsigned long long)p) & ~7ULL;
+        if (n >= 0x1000) {
+            unsigned long long h = *(unsigned long long*)(p - 8);
+            if ((unsigned long long)(p - h - 8) > 0x1F)
+                _invalid_parameter_noinfo_noreturn();
+            p = (char*)h;
+        }
+        ((void (*)(void*))operator_delete_sized)(p);
+        s->unk58 = 0;
+        s->unk60 = 0;
+        *(void**)&s->unk68 = 0;
+    }
+    return UI_element_dtor(a1);
+}

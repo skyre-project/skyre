@@ -1,0 +1,55 @@
+// name: GTessellator::replaceMonotone_140e92900  // src: GUESS (confidence: medium) (the closest library function by code (stage callgraph, score 0.774))
+// sub_140e92900: conditional slot claim/move keyed by index flag byte at a1+0x40
+#include "types/GTessellator__ScanChainType.h"
+#include "types/GTessellator.h"
+#include <intrin.h>
+
+namespace {
+// Struct_140e92900_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140e92900_a2 {
+    unsigned char _pad_0[0x8];
+    void* unk08;  // 08
+};
+static_assert(sizeof(Struct_140e92900_a2) == 0x10, "Struct_140e92900_a2 layout");
+}
+
+namespace {
+// Struct_140e92900_result: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140e92900_result {
+    long long unk00;                    // 00
+    long long unk08;                    // 08
+    unsigned int unk10;                 // 10
+    unsigned int unk14;                 // 14
+    long long unk18;                    // 18
+};
+static_assert(sizeof(Struct_140e92900_result) == 0x20, "Struct_140e92900_result layout");
+}
+
+extern "C" void* GTessellator_startMonotone_92f80(void*, unsigned int);  // 140e92f80
+
+extern "C" __int64 sub_140e92900(GTessellator* self, GTessellator__ScanChainType* object /* src: GUESS (low) */, unsigned int style /* src: GUESS (medium) */) {
+    Struct_140e92900_result* result = (Struct_140e92900_result*)self->VisibleStyles;
+    if (((char*)result)[style]) {
+        result = (Struct_140e92900_result*)(void*)object->monotone;
+        if (result) {
+            if (result->unk14 != style) {
+                if (result->unk00) {
+                    __m128i* v6 = (__m128i*)GTessellator_startMonotone_92f80(self, style);
+                    __m128i* unk08 = (__m128i*)(void*)object->monotone;
+                    *v6 = *unk08;
+                    v6[1] = unk08[1];
+                    result = (Struct_140e92900_result*)(void*)object->monotone;
+                    result->unk00 = 0;
+                    result->unk08 = -1;
+                    result->unk10 = 0xFFFFFFFF;
+                    result->unk18 = 0;
+                }
+            }
+            result->unk14 = style;
+        } else {
+            result = (Struct_140e92900_result*)GTessellator_startMonotone_92f80(self, style);
+            *(void**)&object->monotone = result;
+        }
+    }
+    return (__int64)result;
+}

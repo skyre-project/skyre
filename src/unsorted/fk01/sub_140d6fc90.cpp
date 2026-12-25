@@ -1,0 +1,63 @@
+// name: fk01Entry::fk01Entry  // src: GUESS (confidence: low) (constructor writing three vtables, flag bits, an embedded buffer at +0x1A3, and a double field)
+// sub_140d6fc90: constructor initializing vtables, flags, embedded buffer pointer, and double field
+#include <stdint.h>
+#include <intrin.h>
+
+// Opaque_140d6fc90_a2: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_140d6fc90_a2;
+
+namespace {
+// Struct_140d6fc90_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140d6fc90_self {
+    void* unk00;                        // 00
+    void* unk08;                        // 08
+    unsigned char unk10;                // 10
+    unsigned char _pad_11[0x7];
+    void* unk18;                        // 18
+    unsigned int unk20;                 // 20
+    unsigned char unk24;                // 24
+    unsigned char unk25;                // 25
+    unsigned char unk26;                // 26
+    unsigned char _pad_27[0x1];
+    void* unk28;                        // 28
+    unsigned int unk30;                 // 30
+    unsigned char _pad_34[0x4];
+    double unk38;                       // 38
+    unsigned long long unk40;           // 40
+    unsigned char _pad_48[0x15B];
+    unsigned char unk1A3[0x1];  // 1A3 only its address is used: extent unknown
+};
+static_assert(sizeof(Struct_140d6fc90_self) == 0x1A8, "Struct_140d6fc90_self layout");
+}
+
+extern "C" char vtbl_141a2cf60[];
+extern "C" char vtbl_141a2d170[];
+extern "C" char vtbl_141a2d1f0[];
+
+extern "C" void* sub_140d6fc90(Struct_140d6fc90_self* self, Opaque_140d6fc90_a2* a2, double a3) {
+    self->unk08 = a2;
+    self->unk00 = vtbl_141a2cf60;
+    self->unk10 = 0;
+
+    _ReadWriteBarrier();
+
+    uint8_t b26 = self->unk26;
+    self->unk20 = (self->unk20 & 0xFFFFFC21u) | 0x21u;
+    self->unk24 = (self->unk24 & 0xA0u) | 0x20u;
+    self->unk26 = (b26 & 0xF1u) | 0x01u;
+    self->unk25 = 0;
+    self->unk00 = vtbl_141a2d170;
+    self->unk18 = vtbl_141a2d1f0;
+
+    char* buf = (char*)&self->unk1A3;
+    self->unk28 = buf;
+    self->unk38 = a3;
+    self->unk30 = 0;
+    self->unk40 = 0;
+    *buf = 0;
+
+    _ReadWriteBarrier();
+
+    self->unk20 = (self->unk20 & 0xFFFFFFE6u) | 0x06u;
+    return self;
+}

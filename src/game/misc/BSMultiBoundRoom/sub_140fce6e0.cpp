@@ -1,0 +1,51 @@
+// name: BSMultiBoundRoom::ClearNodeList  // src: GUESS (confidence: medium) (walks a 0x18-byte node list, drops refcounts at +0x10, frees nodes, zeroes head; called from destruc)
+#include <intrin.h>
+#include "types/NiRefObject.h"
+
+namespace {
+// Struct_140fce6e0_current: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140fce6e0_current {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x8];
+    void* unk10;  // 10
+};
+static_assert(sizeof(Struct_140fce6e0_current) == 0x18, "Struct_140fce6e0_current layout");
+}
+
+namespace {
+// Struct_140fce6e0_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140fce6e0_list {
+    void* unk00;                        // 00
+    void* unk08;                        // 08
+    unsigned int unk10;                 // 10
+    unsigned char _pad_14[0x4];
+};
+static_assert(sizeof(Struct_140fce6e0_list) == 0x18, "Struct_140fce6e0_list layout");
+}
+extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
+
+// Walks a singly linked list of 0x18-byte nodes, releasing each node's refcounted
+// object at +0x10, then clears the list head fields.
+extern "C" long long sub_140fce6e0(Struct_140fce6e0_list* list /* src: GUESS (medium) */) {
+    char* next = (char*)list->unk00;  // src: GUESS (medium) first node, next pointer at +0
+    long long result = 0;  // src: GUESS (high) returned value of the last free call
+    if (next) {
+        do {
+            Struct_140fce6e0_current* current = (Struct_140fce6e0_current*)next;  // src: GUESS (medium) node being freed
+            next = (char*)current->unk00;
+            NiRefObject* refObj = (NiRefObject*)current->unk10;  // src: GUESS (medium) refcounted payload
+            if (refObj) {
+                current->unk10 = 0;
+                // Drop one reference; the last owner runs the object's virtual release.
+                if (_InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) == 1)
+                    refObj->DeleteThis();
+            }
+            // Free the node itself (0x18 bytes).
+            result = ((long long (*)(char*, unsigned int))operator_delete_sized)((char*)current, 0x18);
+        } while (next);
+    }
+    list->unk10 = 0;
+    list->unk00 = 0;
+    list->unk08 = 0;
+    return result;
+}

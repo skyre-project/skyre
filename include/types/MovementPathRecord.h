@@ -1,0 +1,35 @@
+// name: MovementPathRecord  // src: GUESS (confidence: medium) (Haiku naming from its users' functions and variables); placeholder was Struct_1411d0080
+// MovementPathRecord -- a plain struct, found by its use: the same objects reach
+// variables of 7 functions; fields as the code accesses
+// them (unk<offset>), sizeof is the known prefix.
+// src: SHAPE (access shapes of 7 functions, 10 unified variables; no class identity)
+// First generated from CommonLib-based layout data; hand-maintained since
+#pragma once
+#include <stddef.h>
+#include <stdint.h>
+#include "types/_nested.h"
+
+
+struct MovementPathRecord {
+    unsigned char _pad_0[0x80];
+    int32_t unk80;                            // 80  std::int32_t
+    unsigned char _pad_84[0x4];
+    uint32_t unk88;                           // 88  std::uint32_t
+    int32_t unk8C;                            // 8C  std::int32_t
+    void* unk90;                              // 90
+    unsigned char _pad_98[0x8];
+    uint32_t goalIndex;                       // A0  std::uint32_t  // src: GUESS (confidence: medium) +0xA0 (old: unkA0)
+    unsigned char _pad_A4[0x4];
+    char unkA8;                               // A8
+    char unkA9;                               // A9
+    unsigned char _pad_AA[0x6];
+};
+
+static_assert(sizeof(MovementPathRecord) == 0xB0, "MovementPathRecord layout");
+static_assert(offsetof(MovementPathRecord, unk80) == 0x80, "MovementPathRecord layout");
+static_assert(offsetof(MovementPathRecord, unk88) == 0x88, "MovementPathRecord layout");
+static_assert(offsetof(MovementPathRecord, unk8C) == 0x8C, "MovementPathRecord layout");
+static_assert(offsetof(MovementPathRecord, unk90) == 0x90, "MovementPathRecord layout");
+static_assert(offsetof(MovementPathRecord, goalIndex) == 0xA0, "MovementPathRecord layout");
+static_assert(offsetof(MovementPathRecord, unkA8) == 0xA8, "MovementPathRecord layout");
+static_assert(offsetof(MovementPathRecord, unkA9) == 0xA9, "MovementPathRecord layout");

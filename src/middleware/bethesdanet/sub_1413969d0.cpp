@@ -1,0 +1,97 @@
+// name: bnet::Callback::MoveToHeap_Response  // src: GUESS (confidence: medium) (allocates 0xAB0 bytes and moves function and answer into the new callback)
+#include <stdint.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_1413969d0_rbx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1413969d0_rbx {
+    unsigned char _pad_0[0x10];
+    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1413969d0_rbx) == 0x18, "Struct_1413969d0_rbx layout");
+}
+
+namespace {
+// Struct_1413969d0_rsi: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1413969d0_rsi {
+    unsigned char _pad_0[0x10];
+    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1413969d0_rsi) == 0x18, "Struct_1413969d0_rsi layout");
+}
+
+namespace {
+// Struct_1413969d0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1413969d0_a1 {
+    unsigned char _pad_0[0x8];
+    unsigned char unk08[0x70];          // 08  src: SHAPE (embedded object: address only)
+    unsigned char unk78[0xA30];         // 78  src: SHAPE (embedded object: address only)
+    unsigned char unkAA8;               // AA8
+};
+static_assert(sizeof(Struct_1413969d0_a1) == 0xAA9, "Struct_1413969d0_a1 layout");
+}
+
+namespace {
+// Struct_1413969d0_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1413969d0_v4 {
+    void* unk00;                        // 00
+    unsigned char unk08[0x70];          // 08  src: SHAPE (embedded object: address only)
+    unsigned char unk78[0xA30];         // 78  src: SHAPE (embedded object: address only)
+    unsigned char unkAA8;               // AA8
+    unsigned char _pad_AA9[0x7];
+};
+static_assert(sizeof(Struct_1413969d0_v4) == 0xAB0, "Struct_1413969d0_v4 layout");
+}
+
+extern "C" long long* bnet_OwnedPointer_assign_91900(long long* a1, long long* a2);  // 141391900
+extern "C" void* bnet_CallbackParams_CallbackParams_CopyResponse(char* a1, char* a2);  // 141390170
+extern "C" void* bnet_DeleteObject_8bb10(void* p);  // 14138bb10
+
+extern "C" void* (*DAT_143356368)(uint64_t);
+extern "C" char off_141B00400[];
+extern "C" char off_141B00418[];
+
+namespace {
+struct Pair {
+    uint64_t ptr;
+    void (*del)(uint64_t);
+};
+}
+
+extern "C" uint64_t* sub_1413969d0(Struct_1413969d0_a1* a1, uint64_t* a2) {
+    Struct_1413969d0_v4* v4 = (Struct_1413969d0_v4*)g_bnet_ModDetails_dtor_pItem(0xab0);
+    v4->unk00 = off_141B00400;
+    Struct_1413969d0_rsi* rsi = (Struct_1413969d0_rsi*)&v4->unk08;
+    ((long long*)rsi)[0] = 0;
+    ((long long*)rsi)[1] = 0;
+    Struct_1413969d0_rbx* rbx = (Struct_1413969d0_rbx*)&a1->unk08;
+    if ((long long*)rsi != (long long*)rbx) {
+        long long rcx = ((long long*)rbx)[0];
+        if (rcx && (char*)rcx == (char*)&rbx->unk10) {
+            Pair tmp;
+            long long* rax = (*(long long* (**)(long long, Pair*, char*, uint64_t))(*(uint64_t*)rcx + 0x18))(
+                rcx, &tmp, (char*)&rsi->unk10, 0x60);
+            bnet_OwnedPointer_assign_91900((long long*)rsi, rax);
+            if (tmp.del) {
+                tmp.del(tmp.ptr);
+            }
+            tmp.ptr = 0;
+            void (*del2)(long long) = (void (*)(long long))((long long*)rbx)[1];
+            ((long long*)rbx)[1] = 0;
+            long long p2 = ((long long*)rbx)[0];
+            ((long long*)rbx)[0] = 0;
+            if (del2) {
+                del2(p2);
+                del2(0);
+            }
+        } else {
+            bnet_OwnedPointer_assign_91900((long long*)rsi, (long long*)rbx);
+        }
+    }
+    bnet_CallbackParams_CallbackParams_CopyResponse((char*)&v4->unk78, (char*)&a1->unk78);
+    v4->unkAA8 = a1->unkAA8;
+    v4->unk00 = off_141B00418;
+    a2[0] = (uint64_t)v4;
+    a2[1] = (uint64_t)&bnet_DeleteObject_8bb10;
+    return a2;
+}

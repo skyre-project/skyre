@@ -1,0 +1,52 @@
+// name: hkArrayStreamWriter::hkArrayStreamWriter  // src: HAVOK_SDK (between matched neighbours of the same object 0.642; the same declaration in the 2010.2.0-r1 x86 libraries; declared hkArrayStreamWriter::hkArrayStreamWriter(hkArray<char,hkContainerHeapAllocator> *,hkArrayStreamWriter::ArrayOwnership))
+// locals: src: GUESS (confidence: medium) (named from their use)
+// hkArrayStreamWriter ctor: init fields, ensure array capacity (grow via sub_140aa36f0), NUL-terminate array
+#include "types/hkArrayStreamWriter.h"
+#include <windows.h>
+#include <stdint.h>
+#include <stddef.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140aaf460_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140aaf460_a2 {
+    unsigned char _pad_0[0x8];
+    int unk08;                          // 08
+    int unk0C;                          // 0C
+};
+static_assert(sizeof(Struct_140aaf460_a2) == 0x10, "Struct_140aaf460_a2 layout");
+}
+
+namespace {
+// Struct_140aaf460_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140aaf460_arr {
+    unsigned char _pad_0[0x8];
+    int unk08;  // 08
+};
+static_assert(sizeof(Struct_140aaf460_arr) == 0xC, "Struct_140aaf460_arr layout");
+}
+
+struct ArrData;
+
+extern "C" char DAT_1419bf118[];
+extern "C" char DAT_1420bce08[];
+extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
+
+extern "C" hkArrayStreamWriter* sub_140aaf460(hkArrayStreamWriter* self, Struct_140aaf460_a2* array, int a3) {
+    *(int*)&self->memSizeAndFlags = 0x1FFFF;
+    *(void**)self = DAT_1419bf118;
+    self->arr = array;
+    self->offset = array->unk08;
+    self->ownerShip = a3;
+    int v4 = array->unk08 + 1;
+    int arrayCapacity = array->unk0C & 0x3FFFFFFF;
+    if (arrayCapacity < v4) {
+        int doubledCapacity = 2 * arrayCapacity;
+        if (v4 < doubledCapacity)
+            v4 = doubledCapacity;
+        hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)array, v4, 1);
+    }
+    Struct_140aaf460_arr* arr = (Struct_140aaf460_arr*)self->arr;
+    *(char*)(*(char**)arr + arr->unk08) = 0;
+    return self;
+}

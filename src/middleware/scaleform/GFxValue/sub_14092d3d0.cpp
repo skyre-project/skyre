@@ -1,0 +1,207 @@
+// name: FavoritesMenu::GetFavoriteItems  // src: LE_MAP (?GetFavoriteItems@FavoritesMenu@@IAEXAAVGFxValue@@@Z, matched by unique string "equipState")
+// sub_14092d3d0: populates FavoritesMenu item entries into Scaleform GFxValue array and internal BSTArray
+#include <stdint.h>
+#include <stddef.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_14092d3d0_a0: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_14092d3d0_a0 {
+    unsigned char _pad_0[0x14];
+    unsigned int unk14;  // 14
+};
+}
+
+namespace {
+// Struct_14092d3d0_arr_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_14092d3d0_arr_el {
+    unsigned char unk00[0x10];  // 00
+};
+}
+
+namespace {
+// Struct_14092d3d0_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14092d3d0_arr {
+    unsigned char _pad_0[0x8];
+    unsigned int unk08;  // 08
+    unsigned char _pad_C[0x4];
+    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_14092d3d0_arr) == 0x18, "Struct_14092d3d0_arr layout");
+}
+
+namespace {
+// Struct_14092d3d0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_14092d3d0_a1 {
+    unsigned char _pad_0[0x10];
+    void* unk10;  // 10
+    unsigned char _pad_18[0x40];
+    unsigned char unk58[0x10];          // 58  src: SHAPE (embedded object: address only)
+    int unk68;                          // 68
+    unsigned char _pad_6C[0x4];
+};
+static_assert(sizeof(Struct_14092d3d0_a1) == 0x70, "Struct_14092d3d0_a1 layout");
+}
+
+namespace {
+// Struct_14092d3d0_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_14092d3d0_a2 {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x8];
+    void* unk10;  // 10
+};
+static_assert(sizeof(Struct_14092d3d0_a2) == 0x18, "Struct_14092d3d0_a2 layout");
+}
+
+extern "C" char* DAT_143230778;
+extern "C" void* vtbl_1417e1408;
+extern "C" void* vtbl_1417e16e8;
+
+namespace {
+struct Owner;
+struct IAllocatorFunctor;
+typedef long long ll;
+}
+
+extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
+extern "C" unsigned char ExtraDataList_GetHotkeyIndex(void* self);  // 140163960
+extern "C" void* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
+extern "C" void InventoryEntryData_dtor(Owner* self);  // 140228110
+extern "C" void* InventoryEntryData_GetFavoriteExtraList(char* self);  // 140228c60
+extern "C" void* sub_140228e10(char* s, char flag);
+extern "C" unsigned int InventoryEntryData_GetCountDelta(char* a);  // 140228e80
+extern "C" char* ItemChange_GetDisplayFullName(void** param_1);  // 140229670
+extern "C" void** TESObjectREFR_GetInventoryChanges(char* a);  // 14022b2c0
+extern "C" ll* InventoryChanges_GetInventoryItemAt(void** param_1, unsigned int param_2);  // 140238940
+extern "C" unsigned int Actor_GetEquipState(char* a1, char* a2, long long a3, long long a4);  // 140940fc0
+extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
+extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
+extern "C" bool GFxValue_ObjectInterface_PushBack(void** a, char* obj, void* c);  // 140cf6ab0
+extern "C" bool GFxValue_ObjectInterface_SetMember(void** self, char* slot2, const char* key, void* arg, char resolve);  // 140cf8350
+extern "C" unsigned char GFxMovieView_CreateString(void* a1, void* a2, char* a3);  // 14116f100
+extern "C" void operator_delete_sized(void* p, size_t size);  // 1415a743c
+
+namespace {
+
+struct GFxValue {
+    void* pObjectInterface;
+    unsigned int Type;
+    unsigned int pad;
+    union {
+        double NValue;
+        void* pData;
+        char* pStr;
+    };
+
+    __forceinline GFxValue() : pObjectInterface(nullptr), Type(0) {}
+
+    __forceinline ~GFxValue() {
+        if ((Type & 0x40) != 0) {
+            GFxValue_ObjectInterface_ObjectRelease(pObjectInterface, (char*)this, (int*)pData);
+            pObjectInterface = nullptr;
+        }
+    }
+
+    __forceinline void CleanManaged() {
+        if ((Type & 0x40) != 0) {
+            GFxValue_ObjectInterface_ObjectRelease(pObjectInterface, (char*)this, (int*)pData);
+            pObjectInterface = nullptr;
+        }
+    }
+
+    __forceinline void SetNumber(double val) {
+        CleanManaged();
+        Type = 3;
+        NValue = val;
+    }
+
+    __forceinline void SetMember(const char* name, GFxValue* val) {
+        GFxValue_ObjectInterface_SetMember((void**)pObjectInterface, pStr, name, val, (Type & 0x8F) == 8);
+    }
+};
+
+struct IAllocatorFunctor {
+    void* vptr;
+    void* alloc;
+
+    __forceinline IAllocatorFunctor(void* a) : vptr(&vtbl_1417e16e8), alloc(a) {}
+    __forceinline ~IAllocatorFunctor() {
+        vptr = &vtbl_1417e1408;
+    }
+};
+
+}  // namespace
+
+extern "C" ll* sub_14092d3d0(Struct_14092d3d0_a1* a1, Struct_14092d3d0_a2* a2) {
+    void** inv = TESObjectREFR_GetInventoryChanges(g_pPlayer);
+    ll* v4 = InventoryChanges_GetInventoryItemAt(inv, 0);
+    unsigned int i = 1;
+    if (!v4)
+        return v4;
+
+    char Buffer[1024];
+    do {
+        void* v6 = InventoryEntryData_GetFavoriteExtraList((char*)v4);
+        void* v7 = TESForm_GetFormByNumericID(((Struct_14092d3d0_a0*)(*(char**)v4))->unk14);
+        bool ok = (v6 && v7);
+        if (ok) {
+            ll v11 = *v4;
+            char* v12 = Buffer;
+            GFxValue v28;
+            GFxValue v25;
+
+            void* view = a1->unk10;
+            (*(void(__fastcall**)(void*, GFxValue*, void*, void*, unsigned int))(*(char**)view + 0x68))(
+                view, &v28, nullptr, nullptr, 0);
+
+            if ((int)InventoryEntryData_GetCountDelta((char*)v4) > 1) {
+                unsigned int count = InventoryEntryData_GetCountDelta((char*)v4);
+                char* name = ItemChange_GetDisplayFullName((void**)v4);
+                crt_sprintf_s_18990(Buffer, 0x400, "%s (%d)", name, count);
+            } else {
+                v12 = ItemChange_GetDisplayFullName((void**)v4);
+            }
+
+            GFxMovieView_CreateString(a1->unk10, &v25, v12);
+            v28.SetMember("text", &v25);
+
+            v25.SetNumber(a1->unk68);
+            v28.SetMember("index", &v25);
+
+            char* form = *(char**)v4;
+            char* favMgr = g_pPlayer;
+            long long r1 = (long long)sub_140228e10((char*)v4, 1);
+            long long r0 = (long long)sub_140228e10((char*)v4, 0);
+            double equipState = (double)(int)Actor_GetEquipState(favMgr, form, r0, r1);
+            v25.SetNumber(equipState);
+            v28.SetMember("equipState", &v25);
+
+            void* exList = InventoryEntryData_GetFavoriteExtraList((char*)v4);
+            signed char hotkey = ExtraDataList_GetHotkeyIndex(exList);
+            v25.SetNumber((double)(int)hotkey);
+            v28.SetMember("hotkey", &v25);
+
+            Struct_14092d3d0_arr* arr = (Struct_14092d3d0_arr*)&a1->unk58;
+            unsigned int idx;
+            {
+                IAllocatorFunctor functor(((char*)arr));
+                idx = BSTArrayBase_AddUninitialized((unsigned int*)&arr->unk10, &functor, arr->unk08, 0x10);
+            }
+            if (idx != 0xFFFFFFFF) {
+                ll* elem = (ll*)&((Struct_14092d3d0_arr_el*)(*(char**)arr))[(unsigned long long)idx];
+                elem[0] = v11;
+                elem[1] = (ll)v4;
+            }
+
+            GFxValue_ObjectInterface_PushBack((void**)a2->unk00, (char*)a2->unk10, &v28);
+        } else {
+            InventoryEntryData_dtor((Owner*)v4);
+            operator_delete_sized(v4, 0x18);
+        }
+
+        v4 = InventoryChanges_GetInventoryItemAt(inv, i);
+        ++i;
+    } while (v4);
+
+    return v4;
+}

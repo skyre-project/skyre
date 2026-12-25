@@ -1,0 +1,53 @@
+// name: BSPlatform::BSBNETFile::StartUpload_FromText  // src: GUESS (confidence: low) (conditional parse via guard object, then release of a3->+0x38 vtable object)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_141292960: conditional parse via guard object, then release of a3->+0x38 vtable object.
+#include <string.h>
+
+namespace {
+// Struct_141292960_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141292960_a3 {
+    unsigned char _pad_0[0x38];
+    char* unk38;  // 38
+};
+static_assert(sizeof(Struct_141292960_a3) == 0x40, "Struct_141292960_a3 layout");
+}
+
+extern "C" unsigned char sub_141295990(void* src);
+extern "C" unsigned char BSPlatform_BSBNETFile_IsComplete(void* src);  // 141295800
+extern "C" void BSPlatform_BSBNETFile_marketplaceDownload_ctor(void* self);  // 141293b10
+extern "C" void sub_141295180(void* self, void* src);
+extern "C" long long BSBNETFile_DownloadFile(void* self, long long a2, void* out);  // 141295360
+extern "C" void BSPlatform_BSBNETFile_marketplaceDownload_dtor(void* self);  // 141293e60
+
+namespace {
+struct Guard {
+    char d[200];
+    Guard() { BSPlatform_BSBNETFile_marketplaceDownload_ctor(this); }
+    ~Guard() { BSPlatform_BSBNETFile_marketplaceDownload_dtor(this); }
+};
+}
+
+extern "C" long long sub_141292960(char* Source, long long a2, Struct_141292960_a3* callback /* src: GUESS (medium) */) {
+    long long result = -1;
+    if (sub_141295990(Source) && BSPlatform_BSBNETFile_IsComplete(Source)) {
+        Guard g;
+        sub_141295180(&g, Source);
+        alignas(8) unsigned char v11_ff[0x40];  // frame_fix: retail frame object v11 (v11,v12), class 25
+        typedef char v11_ff_t[56];
+        v11_ff_t& v11 = *reinterpret_cast<v11_ff_t*>(v11_ff + 0x0);
+        typedef volatile long long v12_ff_t;
+        v12_ff_t& copy = *reinterpret_cast<v12_ff_t*>(v11_ff + 0x38);
+        copy = 0;
+        void** unk38 = (void**)callback->unk38;
+        if (unk38) {
+            copy = (*(long long (**)(void*, void*))(*(char**)unk38))(unk38, v11);
+        }
+        result = BSBNETFile_DownloadFile(&g, a2, v11);
+    }
+    char* function = callback->unk38;
+    if (function) {
+        (*(void (**)(void*, bool))(*(char**)function + 0x20))(function, function != (char*)callback);
+        callback->unk38 = 0;
+    }
+    return result;
+}

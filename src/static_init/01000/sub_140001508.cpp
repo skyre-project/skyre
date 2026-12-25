@@ -1,0 +1,54 @@
+// name: XAPOBaseWaveHlpNameSpace::IsValidXmaWaveFormat  // src: FO4_PDB (XAPOBaseWaveHlpNameSpace::IsValidXmaWaveFormat, exact hash of the masked bytes, unique on both sides)
+// 0x140001508: validator for a wave-format-like descriptor (extensible-header + per-channel entries).
+// Returns 1 iff the header is well-formed and every 0x14-byte entry passes the checks.
+
+namespace {
+// Struct_140001508_e: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140001508_e {
+    unsigned char _pad_0[0x2];
+    unsigned short unk02;               // 02
+};
+static_assert(sizeof(Struct_140001508_e) == 0x4, "Struct_140001508_e layout");
+}
+
+namespace {
+// Struct_140001508_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140001508_p {
+    unsigned char _pad_0[0x2];
+    short unk02;                        // 02
+    unsigned char _pad_4[0x4];
+    unsigned short unk08;               // 08
+    unsigned char _pad_A[0x6];
+    int unk10;                          // 10
+    unsigned char _pad_14[0x8];
+    unsigned char unk1C[0x4];           // 1C  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140001508_p) == 0x20, "Struct_140001508_p layout");
+}
+extern "C" int sub_140001508(const Struct_140001508_p* p)
+{
+    if (*(const unsigned short*)&p->unk10 < 0x20) return 0;
+    unsigned count = (const unsigned short)p->unk08;
+    unsigned ok = (-((const int)p->unk10 != 0) &
+                                       -((const short)p->unk08 != 0) &
+                                       (((const unsigned char*)p)[0xb] == 2 && (const short)p->unk02 == 0x10));
+    if (count != 0) {
+        const Struct_140001508_e* e = (Struct_140001508_e*)&p->unk1C;
+        unsigned long long left = count;
+        do {
+            ok = (*(const int*)((const unsigned char*)e - 0xc) != (const int)p->unk10) ? 0u : ok;
+            ok = ((((const unsigned char*)e)[0] & 0xf) > 4) ? 0u : ok;
+            ok = ((((const unsigned char*)e)[0] & 0xf0) > 0x30) ? 0u : ok;
+            ok = (((const unsigned char*)e)[1] != 1 && ((const unsigned char*)e)[1] != 2) ? 0u : ok;
+            unsigned short m = *(const unsigned short*)&e->unk02;
+            if (m != 0) {
+                unsigned short bits = 0;
+                do { ++bits; m &= (unsigned short)(m - 1); } while (m != 0);
+                ok = (bits != ((const unsigned char*)e)[1]) ? 0u : ok;
+            }
+            e += 5;
+            --left;
+        } while (left != 0);
+    }
+    return (unsigned char)ok;
+}

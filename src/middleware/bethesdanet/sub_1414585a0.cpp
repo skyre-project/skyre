@@ -1,0 +1,43 @@
+// name: bnet::CustomData::ObjectValue::ObjectValue_Copy  // src: GUESS (confidence: medium) (ctor -- sets vtables, copies dword +8, inits sub-object at +0x10 via two retail routines, returns this)
+// sub_1414585a0: ctor -- sets vtables, copies dword +8, inits sub-object at +0x10 via two retail routines, returns this.
+
+namespace {
+// Struct_1414585a0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1414585a0_a1 {
+    void* unk00;                        // 00
+    int unk08;                          // 08
+    unsigned char _pad_C[0x4];
+    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    long long unk18;                    // 18
+};
+static_assert(sizeof(Struct_1414585a0_a1) == 0x20, "Struct_1414585a0_a1 layout");
+}
+
+namespace {
+// Struct_1414585a0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1414585a0_a2 {
+    unsigned char _pad_0[0x8];
+    int unk08;  // 08
+    unsigned char _pad_C[0x4];
+    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1414585a0_a2) == 0x18, "Struct_1414585a0_a2 layout");
+}
+extern "C" char DAT_141b10480[];
+extern "C" char DAT_141b1a888[];
+extern "C" void std_vector_ctor_58310(void* dst, void* src);  // 141458310
+extern "C" void bnet_FixedVector_unsigned_char_assign(void* dst, void* src);  // 1414588c0
+
+extern "C" long long sub_1414585a0(Struct_1414585a0_a1* a1, Struct_1414585a0_a2* a2) {
+    try {
+        a1->unk00 = DAT_141b10480;
+        a1->unk08 = a2->unk08;
+        a1->unk00 = DAT_141b1a888;
+        std_vector_ctor_58310(&a1->unk10, &a2->unk10);
+        a1->unk18 = 0;
+        bnet_FixedVector_unsigned_char_assign(&a1->unk10, &a2->unk10);
+    } catch (...) {
+        throw;
+    }
+    return (long long)a1;
+}

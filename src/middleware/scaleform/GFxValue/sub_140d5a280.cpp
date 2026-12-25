@@ -1,0 +1,34 @@
+// name: GFxFontHandle::GFxFontHandle  // src: SCALEFORM_SDK (called from a matched function 0.890; declared GFxFontHandle::GFxFontHandle(GFxFontManager *,GFxFontResource *,char const *,unsigned int,GFxMovieDef *))
+// sub_140d5a280 -- ctor of a small record: header {1, owner, helper, scale=1.0}, holds two retained objects (+0x30,+0x38), optionally registers a name via vcall 0x78 + sub_140cfd440 when it differs (stricmp != 0).
+#include "types/GFxFontHandle.h"
+#include "types/Struct_140dfb620.h"
+
+namespace {
+// Struct_140d5a280_p3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140d5a280_p3 {
+    unsigned char _pad_0[0x18];
+    void* unk18;  // 18
+};
+static_assert(sizeof(Struct_140d5a280_p3) == 0x20, "Struct_140d5a280_p3 layout");
+}
+extern "C" void GStringLH_ctor_fd1b0(void*);  // 140cfd1b0
+extern "C" void GFxResource_AddRef_077d0(void*);  // 140d077d0
+extern "C" int GString_CompareNoCase(void*, void*);  // 140cfe2f0
+extern "C" void BSFixedString_Set(void*, void*);  // 140cfd440
+extern "C" void* sub_140d5a280(GFxFontHandle* t, Struct_140dfb620* p2, Struct_140d5a280_p3* p3, void* p4, unsigned p5, char* p6) {
+    ((unsigned*)t)[4] = p5;
+    ((unsigned*)t)[0] = 1;
+    *(void**)&t->pFontManager = p2;
+    GStringLH_ctor_fd1b0((unsigned*)t + 6);
+    ((unsigned*)t)[8] = 0x3f800000;
+    if (p3) GFxResource_AddRef_077d0(p3);
+    *(void**)&t->pFont = p3;
+    if (p6) GFxResource_AddRef_077d0(p6);
+    *(void**)&t->pSourceMovieDef = p6;
+    *(long long*)((unsigned char*)&t->GlyphOffsetX) = 0;
+    if (p4) {
+        void* r = ((void* (*)(void*))(*(void***)p3->unk18)[0x78 / 8])(p3->unk18);
+        if (GString_CompareNoCase(r, p4)) BSFixedString_Set((unsigned*)t + 6, p4);
+    }
+    return t;
+}

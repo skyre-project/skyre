@@ -1,0 +1,125 @@
+// name: BSResource::DumpLoadedEntries  // src: GUESS (confidence: low) (locks table, prints "\t%3d\t%s" per entry with refcount-1 and name, then releases)
+// sub_140429670: locked iteration over an 8-byte-slot object table; per entry refcount, format line, helpers, release.
+#include "types/Struct_1404294b0.h"
+#include <intrin.h>
+#include <stdint.h>
+#include "skd_ints.h"
+#include "global_names.h"  // global names
+struct BSResourceEntryRecord;
+
+namespace {
+// Struct_140429670_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140429670_entry {
+    unsigned char _pad_0[0xC];
+    unsigned int unk0C;  // 0C
+};
+static_assert(sizeof(Struct_140429670_entry) == 0x10, "Struct_140429670_entry layout");
+}
+
+namespace {
+// Struct_140429670_mgr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140429670_mgr {
+    unsigned char _pad_0[0x1F8];
+    unsigned char unk1F8[0x30];         // 1F8  src: SHAPE (embedded object: address only)
+    unsigned int unk228;                // 228
+};
+static_assert(sizeof(Struct_140429670_mgr) == 0x22C, "Struct_140429670_mgr layout");
+}
+
+namespace {
+// Struct_140429670_info: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140429670_info {
+    int unk00;  // 00
+    unsigned char _pad_4[0x4];
+    void* unk08;  // 08
+};
+static_assert(sizeof(Struct_140429670_info) == 0x10, "Struct_140429670_info layout");
+}
+
+namespace {
+// Struct_140429670_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140429670_self {
+    void* unk00;                        // 00
+    unsigned int unk08;                 // 08
+    unsigned char _pad_C[0x10];
+    unsigned int unk1C;  // 1C
+};
+static_assert(sizeof(Struct_140429670_self) == 0x20, "Struct_140429670_self layout");
+}
+
+namespace {
+// Struct_140429670_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140429670_obj {
+    unsigned char _pad_0[0xC];
+    unsigned int unk0C;  // 0C
+    unsigned char _pad_10[0x18];
+    void* unk28;  // 28
+};
+static_assert(sizeof(Struct_140429670_obj) == 0x30, "Struct_140429670_obj layout");
+}
+
+extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
+extern "C" void sub_14042ee60(void* base, void* val, unsigned int param3);
+extern "C" void sub_14042f0b0(BSResourceEntryRecord* p);
+extern "C" unsigned int NiBinaryStream_PutS(void* a1, const void* a2);  // 140eae250
+
+extern "C" char DAT_1420b06a4[];
+extern "C" char* DAT_1431e1180;
+
+namespace {
+struct LockGuard {
+    char* owner;  // src: GUESS (medium) object whose lock word is released
+    LockGuard(char* o /* src: GUESS (medium) */) : owner(o) {}
+    ~LockGuard() {
+        _InterlockedDecrement((volatile long*)(owner + 0x1c));
+        _mm_mfence();
+    }
+};
+}
+
+extern "C" long long sub_140429670(Struct_140429670_self* self /* src: GUESS (medium) */, s64* outBuf /* src: GUESS (low) */) {
+    unsigned rc = self->unk1C;  // refcount/lock word at +0x1c (src: GUESS (low))
+    unsigned masked, prev;  // src: GUESS (high) CAS loop temporaries
+    for (;;) {
+        masked = rc & 0x7FFFFFFFu;
+        prev = _InterlockedCompareExchange((volatile long*)&self->unk1C, masked + 1, masked);
+        if (prev == masked) break;
+        rc = prev;
+    }
+    LockGuard guard(((char*)self));  // src: GUESS (high) RAII lock release at scope exit
+    s64 ret = 0;  // src: GUESS (medium) return value, always 0
+    unsigned idx = 0;  // src: GUESS (high) loop index
+    for (; idx < self->unk08; idx++) {
+        Struct_140429670_entry* entry = (Struct_140429670_entry*)((char**)self->unk00)[(unsigned long long)idx];  // src: GUESS (medium) table slot
+        if (entry && (char*)entry != g_BSResource_EntryDB_GetOrCreateEntry_2bbb0_pEntry) {
+            if (((entry->unk0C & 0x70000000u) - 0x30000000u & 0xEFFFFFFFu) == 0) {
+                Struct_140429670_obj* obj = (Struct_140429670_obj*)((char**)self->unk00)[(unsigned long long)idx];  // src: GUESS (medium) entry object
+                _InterlockedIncrement((volatile long*)&obj->unk0C);
+                Struct_1404294b0* buf = (Struct_1404294b0*)(*outBuf);  // src: GUESS (medium) output text buffer
+                Struct_140429670_info* info = (Struct_140429670_info*)obj->unk28;  // src: GUESS (medium) attached info record
+                if (info)
+                    _InterlockedIncrement((volatile long*)info);
+                crt_sprintf_s_18990((char*)buf, 0x208u, "\t%3d\t%s\r\n", info->unk00 - 1, (const char*)info->unk08);
+                NiBinaryStream_PutS(buf->unk208, buf);
+                sub_14042f0b0((BSResourceEntryRecord*)info);
+                if (obj) {
+                    Struct_140429670_mgr* mgr = (Struct_140429670_mgr*)g_BSResource_EntryDB_BSFaceGenDB_pInstance;  // src: GUESS (medium) global manager, used as base
+                    unsigned refc = obj->unk0C;  // src: GUESS (medium) object refcount word
+                    unsigned prevRc;  // src: GUESS (medium) value before last CAS
+                    do {
+                        for (;;) {
+                            prevRc = refc;
+                            if (refc == 0x30000001u) break;
+                            refc = _InterlockedCompareExchange((volatile long*)&obj->unk0C, refc - 1, refc);
+                            if (refc == prevRc) goto next;
+                        }
+                        refc = _InterlockedCompareExchange((volatile long*)&obj->unk0C, 0x40000000L, 0x30000001L);
+                    } while (refc != 0x30000001u);
+                    sub_14042ee60(&mgr->unk1F8, obj, mgr->unk228 + 1);
+                }
+            }
+        }
+    next:;
+    }
+    return ret;  // src: GUESS (low)
+}

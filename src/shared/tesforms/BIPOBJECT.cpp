@@ -1,0 +1,280 @@
+// BIPOBJECT: the methods of the class, one per function of the original (docs/code-layout.md).
+// Layout: types/BIPOBJECT.h
+#include "types/BIPOBJECT.h"
+#include "polymorphic_object.h"
+#include "types/NiRefObject.h"
+#include "types/Struct_140152b50.h"
+#include "types/Struct_14021eab0.h"
+#include "types/Struct_140218000.h"
+#include <intrin.h>
+#include "types/Struct_14021fd70.h"
+namespace {
+// Struct_1402178d0_refAt20: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1402178d0_refAt20 {
+    unsigned char _pad_0[0x8];
+    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1402178d0_refAt20) == 0x10, "Struct_1402178d0_refAt20 layout");
+}
+namespace {
+// Struct_1402178d0_refAt60: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1402178d0_refAt60 {
+    unsigned char _pad_0[0x8];
+    int unk08;  // 08
+};
+static_assert(sizeof(Struct_1402178d0_refAt60) == 0xC, "Struct_1402178d0_refAt60 layout");
+}
+namespace {
+// Struct_1402178d0_block: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1402178d0_block {
+    unsigned char _pad_0[0x80];
+    void* unk80;  // 80
+};
+static_assert(sizeof(Struct_1402178d0_block) == 0x88, "Struct_1402178d0_block layout");
+}
+namespace {
+// Struct_1402178d0_deque: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1402178d0_deque {
+    void* unk00;                        // 00
+    void* unk08;                        // 08
+    void* unk10;                        // 10
+    void* unk18;                        // 18
+    unsigned long long unk20;           // 20
+    void* unk28;                        // 28
+    int unk30;                          // 30
+    unsigned char _pad_34[0x4];
+};
+static_assert(sizeof(Struct_1402178d0_deque) == 0x38, "Struct_1402178d0_deque layout");
+}
+namespace {
+// Struct_1402178d0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1402178d0_self {
+    unsigned long long unk00;           // 00
+    unsigned long long unk08;           // 08
+    unsigned long long unk10;           // 10
+    unsigned long long unk18;           // 18
+    void* unk20;                        // 20
+    unsigned char unk28[0x38];          // 28
+    void* unk60;                        // 60
+    unsigned char unk68;                // 68
+    unsigned char _pad_69[0x7];
+    void* unk70;  // 70
+};
+static_assert(sizeof(Struct_1402178d0_self) == 0x78, "Struct_1402178d0_self layout");
+}
+extern "C" void sub_14020c650(void* node);
+extern "C" void Free_e3eb0(void* unused, void* p);
+namespace {
+// Struct_140217a50_newAux: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140217a50_newAux {
+    unsigned char _pad_0[0x8];
+    int unk08;  // 08
+};
+static_assert(sizeof(Struct_140217a50_newAux) == 0xC, "Struct_140217a50_newAux layout");
+}
+namespace {
+// Struct_140217a50_newRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140217a50_newRef {
+    unsigned char _pad_0[0x8];
+    int unk08;  // 08
+};
+static_assert(sizeof(Struct_140217a50_newRef) == 0xC, "Struct_140217a50_newRef layout");
+}
+namespace {
+// Struct_140217a50_oldAux: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140217a50_oldAux {
+    void* unk00;                        // 00
+    int unk08;                          // 08
+    unsigned char _pad_C[0x4];
+};
+static_assert(sizeof(Struct_140217a50_oldAux) == 0x10, "Struct_140217a50_oldAux layout");
+}
+namespace {
+// Struct_140217a50_oldRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140217a50_oldRef {
+    void* unk00;                        // 00
+    int unk08;                          // 08
+    unsigned char _pad_C[0x4];
+};
+static_assert(sizeof(Struct_140217a50_oldRef) == 0x10, "Struct_140217a50_oldRef layout");
+}
+namespace {
+// Struct_140217a50_dst: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140217a50_dst {
+    unsigned char _pad_0[0x8];
+    long long unk08;  // +08
+    long long unk10;  // +10
+    long long unk18;  // +18
+    long long unk20;  // +20
+    unsigned char _pad_28[0x38];
+    long long unk60;  // +60
+    char unk68;  // 68
+    unsigned char _pad_69[0x7];
+    long long unk70;  // 70
+};
+static_assert(sizeof(Struct_140217a50_dst) == 0x78, "Struct_140217a50_dst layout");
+}
+extern "C" void sub_14021e5e0(void*, void*);
+namespace {
+// Struct_14021f110_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14021f110_src {
+    void* unk00;  // 00
+};
+static_assert(sizeof(Struct_14021f110_src) == 0x8, "Struct_14021f110_src layout");
+}
+extern "C" void** BlockPool_AllocateSlot(Struct_14021fd70*);
+
+// sub_1402178d0  name: BIPOBJECT::Clear  // src: FO4_PDB (?Clear@BIPOBJECT@@QEAAXXZ, matched within its source file (tools: small pool), confidence: medium: score 10.2, gap 5.5)
+// sub_1402178d0: reset/teardown of a state block -- zero the first four qwords, drop the ref-counted pointers at +0x20
+// (vfunc +8 on last ref) and +0x60 (vfunc +0 with flag 1 on last ref), clear the flag at +0x68, release the pooled node
+// at +0x70, then drain the chunked deque embedded at +0x28 (releasing every queued pooled node, freeing its blocks).
+void BIPOBJECT::Clear() {
+    SKD_FN(1402178d0);
+    Struct_1402178d0_self* self /* src: GUESS (high) */ = (Struct_1402178d0_self*)this;
+    self->unk00 = 0;
+    self->unk08 = 0;
+    self->unk10 = 0;
+    self->unk18 = 0;
+
+    // +0x20: refcounted object, released via vfunc +8 when the count hits zero
+    Struct_1402178d0_refAt20* refAt20 = (Struct_1402178d0_refAt20*)self->unk20;  // src: GUESS (medium)
+    if (refAt20) {
+        self->unk20 = 0;
+        if (_InterlockedExchangeAdd((volatile long*)&refAt20->unk08, -1) == 1)
+            ((NiRefObject*)refAt20)->DeleteThis();
+    }
+    // +0x60: refcounted object, released via vfunc +0 with flag 1 when the count hits zero
+    Struct_1402178d0_refAt60* refAt60 = (Struct_1402178d0_refAt60*)self->unk60;  // src: GUESS (medium)
+    if (refAt60) {
+        self->unk60 = 0;
+        if (_InterlockedExchangeAdd((volatile long*)&refAt60->unk08, -1) == 1)
+            ((PolymorphicObject*)refAt60)->DeletingDtor(1);
+    }
+    self->unk68 = 0;
+    Struct_140152b50* pooledNodeAt70 = (Struct_140152b50*)self->unk70;  // src: GUESS (medium)
+    if (pooledNodeAt70) {
+        self->unk70 = 0;
+        sub_14020c650(pooledNodeAt70);
+    }
+
+    // embedded chunked deque at +0x28
+    Struct_14021eab0* deque = (Struct_14021eab0*)&self->unk28;  // src: GUESS (medium)
+    Struct_140218000* cursor;  // src: GUESS (low)
+    if (deque->unk30 != 0) {
+        do {
+            sub_14020c650(*(char**)deque->unk28);
+            Struct_140218000* block = deque->unk00;  // src: GUESS (medium)
+            *(char**)&deque->unk28 += 8;
+            if ((unsigned long long)deque->unk28 < (unsigned long long)&*(void**)&block->unk80) {
+                cursor = block;
+            } else {
+                cursor = block->unk80;
+                Struct_140218000* newBlockCursor;  // src: GUESS (low)
+                // last block of the deque: reset the map to the empty state
+                if ((char*)block == (char*)deque->unk10) {
+                    deque->unk20 = 0;
+                    newBlockCursor = 0;
+                    deque->unk08 = deque;
+                    deque->unk10 = 0;
+                } else {
+                    newBlockCursor = block->unk80;
+                }
+                deque->unk28 = newBlockCursor;
+                Free_e3eb0(deque, block);
+                deque->unk00 = cursor;
+            }
+        } while (--deque->unk30 != 0);
+    } else {
+        cursor = deque->unk00;
+    }
+    if (cursor) {
+        do {
+            Struct_140218000* nextBlock = cursor->unk80;  // src: GUESS (medium)
+            Struct_140218000* newBlockCursor2;  // src: GUESS (low)
+            // last block of the deque: reset the map to the empty state
+            if ((char*)cursor == (char*)deque->unk10) {
+                deque->unk20 = 0;
+                newBlockCursor2 = 0;
+                deque->unk08 = deque;
+                deque->unk10 = 0;
+            } else {
+                newBlockCursor2 = cursor->unk80;
+            }
+            deque->unk28 = newBlockCursor2;
+            Free_e3eb0(deque, deque->unk00);
+            deque->unk00 = nextBlock;
+            cursor = nextBlock;
+        } while (cursor);
+    }
+    bool headEmpty = deque->unk18 == nullptr;  // src: GUESS (low)
+    deque->unk10 = 0;
+    deque->unk20 = 0;
+    deque->unk28 = 0;
+    deque->unk08 = deque;
+    if (!headEmpty) {
+        Struct_140218000* nextNode;  // src: GUESS (low)
+        // free the remaining singly linked pooled nodes headed at +0x18
+        do {
+            Struct_140218000* node = deque->unk18;  // src: GUESS (medium)
+            nextNode = node->unk80;
+            Free_e3eb0(deque, node);
+            deque->unk18 = nextNode;
+        } while (nextNode);
+    }
+}
+
+// sub_140217a50  name: BIPOBJECT::operator=  // src: FO4_PDB (??4BIPOBJECT@@QEAAAEAU0@AEBU0@@Z, matched within its source file (tools: small pool), confidence: medium: score 11.8, gap 3.3)
+// sub_140217a50 -- copy-assign: header qwords, three smart-pointer members, flag byte, sub-object
+void* BIPOBJECT::sub_140217a50(long long* src /* src: GUESS (high) */) {
+    SKD_FN(140217a50);
+    long long* dst /* src: GUESS (high) */ = (long long*)this;
+    dst[0] = src[0];
+    ((Struct_140217a50_dst*)dst)->unk08 = ((Struct_140217a50_dst*)src)->unk08;
+    ((Struct_140217a50_dst*)dst)->unk10 = ((Struct_140217a50_dst*)src)->unk10;
+    ((Struct_140217a50_dst*)dst)->unk18 = ((Struct_140217a50_dst*)src)->unk18;
+    // first smart pointer: addref new, release old (refcount at +8)
+    Struct_140217a50_oldRef* oldRef = (Struct_140217a50_oldRef*)((Struct_140217a50_dst*)dst)->unk20;  // src: GUESS (medium)
+    Struct_140217a50_newRef* newRef = (Struct_140217a50_newRef*)((Struct_140217a50_dst*)src)->unk20;  // src: GUESS (medium)
+    if ((char*)oldRef != (char*)newRef) {
+        if (newRef) _InterlockedIncrement((volatile long*)&newRef->unk08);
+        ((Struct_140217a50_dst*)dst)->unk20 = (long long)newRef;
+        if (oldRef && _InterlockedExchangeAdd((volatile long*)&oldRef->unk08, -1) == 1)
+            ((NiRefObject*)oldRef)->DeleteThis();  // class: GUESS (confidence: high) (read, not recorded)
+    }
+    // second smart pointer: same refcount pattern, release via vtbl slot 0
+    Struct_140217a50_newAux* newAux = (Struct_140217a50_newAux*)((Struct_140217a50_dst*)src)->unk60;  // src: GUESS (medium)
+    Struct_140217a50_oldAux* oldAux = (Struct_140217a50_oldAux*)((Struct_140217a50_dst*)dst)->unk60;  // src: GUESS (medium)
+    if ((char*)newAux != (char*)oldAux) {
+        if (newAux) _InterlockedIncrement((volatile long*)&newAux->unk08);
+        ((Struct_140217a50_dst*)dst)->unk60 = (long long)newAux;
+        if (oldAux && _InterlockedExchangeAdd((volatile long*)&oldAux->unk08, -1) == 1)
+            ((PolymorphicObject*)oldAux)->DeletingDtor(1);
+    }
+    ((Struct_140217a50_dst*)dst)->unk68 = ((Struct_140217a50_dst*)src)->unk68;
+    // third smart pointer (refcount at +0xc); extra ref kept until after the swap
+    Struct_140152b50* newSp = (Struct_140152b50*)((Struct_140217a50_dst*)src)->unk70;  // src: GUESS (medium)
+    Struct_140152b50* tmpSp = newSp;  // src: GUESS (low)
+    if (newSp) _InterlockedIncrement((volatile long*)&newSp->unk0C);
+    Struct_140152b50* oldSp = (Struct_140152b50*)((Struct_140217a50_dst*)dst)->unk70;  // src: GUESS (medium)
+    if (newSp != oldSp) {
+        tmpSp = 0;
+        ((Struct_140217a50_dst*)dst)->unk70 = (long long)newSp;
+        sub_14020c650(oldSp);
+    }
+    sub_14020c650(tmpSp);
+    sub_14020c650(0);
+    sub_14021e5e0(src + 5, dst + 5);
+    return dst;
+}
+
+// sub_14021f110  name: BIPOBJECT::SetModExtra  // src: FO4_PDB (?SetModExtra@BIPOBJECT@@QEAAXPEBVBGSObjectInstanceExtra@@@Z, best candidate within its source file (tools: small pool), confidence: low: score 7.0, 4.0 above the next one)
+// sub_14021f110 -- move a pointer into a newly reserved slot and return (count-1).
+int BIPOBJECT::SetModExtra(void* src__p) {
+    SKD_FN(14021f110);
+    Struct_14021fd70* self /* src: GUESS (medium) */ = (Struct_14021fd70*)this;
+    Struct_14021f110_src* src /* src: GUESS (medium) */ = (Struct_14021f110_src*)src__p;
+    void** slot = BlockPool_AllocateSlot(self);  // src: GUESS (medium) reserved slot returned by callee
+    *slot = src->unk00;
+    src->unk00 = 0;  // moved-from pointer is cleared
+    return self->unk30 - 1;
+}

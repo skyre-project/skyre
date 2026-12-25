@@ -1,0 +1,96 @@
+// name: bnet::Catalog::Url_CategoryChildren  // src: GUESS (confidence: high) (Emits category_alias / category_id / depth attributes onto node a2 from record a3; returns a2)
+// Emits category_alias / category_id / depth attributes onto node a2 from record a3; returns a2.
+#include <windows.h>
+#include <stdint.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_14143f230_r_2: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_14143f230_r_2 {
+    unsigned char _pad_0[0x20];
+    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_14143f230_r_2) == 0x28, "Struct_14143f230_r_2 layout");
+}
+
+namespace {
+// Struct_14143f230_r: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_14143f230_r {
+    unsigned char _pad_0[0x10];
+    unsigned long long unk10;  // 10
+};
+static_assert(sizeof(Struct_14143f230_r) == 0x18, "Struct_14143f230_r layout");
+}
+
+namespace {
+// Struct_14143f230_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14143f230_a3 {
+    unsigned long long unk00;           // 00
+    unsigned char unk08;                // 08
+    unsigned char _pad_9[0x7];
+    char* unk10;  // 10
+    unsigned char _pad_18[0x8];
+    char* unk20;  // 20
+    unsigned char _pad_28[0x8];
+    unsigned char unk30[0x40];          // 30  src: SHAPE (embedded object: address only)
+    unsigned char unk70;                // 70
+    unsigned char _pad_71[0x7];
+    int unk78;                          // 78
+    unsigned char unk7C;                // 7C
+    unsigned char _pad_7D[0x3];
+};
+static_assert(sizeof(Struct_14143f230_a3) == 0x80, "Struct_14143f230_a3 layout");
+}
+
+extern "C" char DAT_141b17a38[];
+extern "C" char DAT_141b179c0[];
+extern "C" char DAT_141b179b0[];
+extern "C" char DAT_141af4438[];
+extern "C" char DAT_141b58508[];
+extern "C" char DAT_141b17b80[];
+extern "C" void* DAT_143356368;
+extern "C" void (*DAT_143356370)(unsigned long long);
+extern "C" char* bnet_Url_ctor(void* self, const char* key, void* r8, void* r9, int flag);  // 1413e5980
+extern "C" void bnet_Url_AppendParameter(void* a, void* unused, void* c);  // 1413e5fe0
+extern "C" void* FixedString_FixedString_Format_9deb0(void* a1, const char* a2, ...);  // 14139deb0
+
+namespace {
+struct StrBuf {
+    unsigned long long v11, v12, v13, v14;
+    unsigned char v15;
+    StrBuf() : v11(0), v12(0), v13(0), v14(0), v15(0) {}
+    ~StrBuf() {
+        if (v11 && g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
+            g_bnet_ModDetails_dtor_ptr(v11);
+    }
+};
+}
+
+extern "C" void* sub_14143f230(void* unusedArg /* src: GUESS (low) */, void* urlOut /* src: GUESS (medium) */, Struct_14143f230_a3* a3) {
+    (void)unusedArg;
+    int flag = 0;
+    bnet_Url_ctor(urlOut, DAT_141b17a38, 0, 0, flag);
+    flag = 1;
+    if (a3->unk70) {
+        char* unk10 = a3->unk10;
+        if (a3->unk20 == unk10)
+            unk10 = (char*)&a3->unk30;
+        bnet_Url_AppendParameter(urlOut, DAT_141b179c0, unk10);
+    } else if (a3->unk08) {
+        StrBuf g;
+        Struct_14143f230_r* r = (Struct_14143f230_r*)FixedString_FixedString_Format_9deb0(&g, "%llu", a3->unk00);
+        char* unk20 = *(char**)r;
+        if (r->unk10 == *(unsigned long long*)r)
+            unk20 = (char*)((Struct_14143f230_r_2*)r)->unk20;
+        bnet_Url_AppendParameter(urlOut, DAT_141b179b0, unk20);
+    }
+    if (a3->unk7C) {
+        StrBuf g;
+        Struct_14143f230_r* r = (Struct_14143f230_r*)FixedString_FixedString_Format_9deb0(&g, "%d", a3->unk78);
+        char* unk20 = *(char**)r;
+        if (r->unk10 == *(unsigned long long*)r)
+            unk20 = (char*)((Struct_14143f230_r_2*)r)->unk20;
+        bnet_Url_AppendParameter(urlOut, DAT_141b17b80, unk20);
+    }
+    return urlOut;
+}

@@ -1,0 +1,58 @@
+// name: hkpSimpleMeshShape::getFirstKey  // src: HAVOK_SDK (slot of the vtable at +32 of hkpSimpleMeshShape; the class has there hkpSimpleMeshShape::getFirstKey there (same slot count); `this` is the subobject at that offset)
+#include <windows.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_141128140_arr: the fields this code uses; src: SHAPE (2 accesses, class not known)
+struct Struct_141128140_arr {
+    unsigned char _pad_0[0x4];
+    int unk04;                          // 04
+    int unk08;                          // 08
+};
+}
+
+namespace {
+// Struct_hkpCdBody_motion_el: the fields this code uses; src: SHAPE (3 accesses, class not known)
+struct Struct_hkpCdBody_motion_el {
+    unsigned char unk00[0x10];  // 00
+};
+}
+
+namespace {
+// Struct_141128140_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_141128140_a1 {
+    unsigned char _pad_0[0x10];
+    void* unk10;  // 10
+    unsigned char _pad_18[0x8];
+    void* unk20;                        // 20
+    int unk28;                          // 28
+    unsigned char _pad_2C[0x4];
+};
+static_assert(sizeof(Struct_141128140_a1) == 0x30, "Struct_141128140_a1 layout");
+}
+
+extern "C" char* hkpTriangleUtil_isDegenerate(void* buf, void* a, void* b, void* c, float eps);  // 140b3e920
+extern "C" char DAT_1420c2d38[];
+
+extern "C" int sub_141128140(Struct_141128140_a1* a1) {
+    unsigned int ebx = 0;
+    if (a1->unk28 <= 0)
+        return -1;
+    long long rdi = 0;
+    do {
+        char* base = (char*)a1->unk10;
+        char* arr = (char*)a1->unk20;
+        float eps = *(float*)hkDefaultTriangleDegeneracyTolerance;
+        char v5[16];
+        char* r = hkpTriangleUtil_isDegenerate(v5,
+                                               (char*)&((Struct_hkpCdBody_motion_el*)base)[(long long)*(int*)(arr + rdi)],
+                                               (char*)&((Struct_hkpCdBody_motion_el*)base)[(long long)((Struct_141128140_arr*)((char*)arr + rdi))->unk04],
+                                               (char*)&((Struct_hkpCdBody_motion_el*)base)[(long long)((Struct_141128140_arr*)((char*)arr + rdi))->unk08],
+                                               eps);
+        if (*r == 0)
+            return ebx;
+        ++ebx;
+        rdi += 0x10;
+    } while ((int)ebx < a1->unk28);
+    return -1;
+}

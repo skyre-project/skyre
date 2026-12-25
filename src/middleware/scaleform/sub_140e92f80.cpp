@@ -1,0 +1,68 @@
+// name: GTessellator::startMonotone  // src: GUESS (confidence: medium) (adds a new, empty monotone record with a style)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_140e92f80: push a 32-byte record {0,-1,-1,a2,0} into a block container at a1+0x278, return pointer to the pushed slot.
+#include <string.h>
+#include <stdint.h>
+
+namespace {
+// Struct_140e92f80_monotonePage: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140e92f80_monotonePage {
+    unsigned char _pad_0[0x10];
+    unsigned char unk10[0x8];  // 10
+};
+}
+
+namespace {
+// Struct_140e92f80_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140e92f80_a1 {
+    unsigned char _pad_0[0x278];
+    unsigned char unk278[0x18];         // 278  src: SHAPE (embedded object: address only)
+    char* unk290;                       // 290
+};
+static_assert(sizeof(Struct_140e92f80_a1) == 0x298, "Struct_140e92f80_a1 layout");
+}
+
+namespace {
+// Struct_140e92f80_v2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140e92f80_v2 {
+    unsigned long long unk00;           // 00
+    unsigned long long unk08;           // 08
+    unsigned char _pad_10[0x8];
+    unsigned long long unk18;  // 18
+};
+static_assert(sizeof(Struct_140e92f80_v2) == 0x20, "Struct_140e92f80_v2 layout");
+}
+
+extern "C" void GArrayPaged_AllocPage_8f040(void* self, unsigned long long blk);  // 140e8f040
+
+namespace {
+struct Q2 {
+    unsigned long long lo, hi;
+};
+}
+
+extern "C" char* sub_140e92f80(Struct_140e92f80_a1* self, int style /* src: GUESS (medium) */) {
+    Q2 chainHead;
+    Q2 chainStyle;
+    chainHead.lo = 0;
+    chainHead.hi = 0xFFFFFFFFFFFFFFFFULL;
+    ((unsigned*)&chainStyle)[0] = 0xFFFFFFFFu;
+    ((unsigned*)&chainStyle)[1] = style;
+    chainStyle.hi = 0;
+
+    Struct_140e92f80_v2* unk278 = (Struct_140e92f80_v2*)&self->unk278;
+    unsigned long long unk00 = unk278->unk00;
+    unsigned long long v5 = unk00 >> 6;
+    if (v5 >= unk278->unk08) {
+        GArrayPaged_AllocPage_8f040(unk278, v5);
+        unk00 = unk278->unk00;
+    }
+    unsigned long long pageOffset = 0x20ULL * (unk00 & 0x3F);
+    char* monotonePage = (char*)((void**)unk278->unk18)[v5];
+    *(Q2*)(monotonePage + pageOffset) = chainHead;
+    *(Q2*)&((Struct_140e92f80_monotonePage*)((char*)monotonePage + pageOffset))->unk10[0] = chainStyle;
+
+    unsigned long long old = (unk278->unk00)++;
+    char* blk = self->unk290;
+    return ((char**)blk)[old >> 6] + 0x20ULL * (old & 0x3F);
+}

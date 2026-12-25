@@ -1,0 +1,43 @@
+// name: GArrayDataBase<GFxPathPacker::Edge, GAllocatorGH<GFxPathPacker::Edge, 2>, GArrayDefaultPolicy>::Reserve  // src: SCALEFORM_SDK (called from a matched function 0.859; declared void GArrayDataBase<GFxPathPacker::Edge,GAllocatorGH<GFxPathPacker::Edge,2>,GArrayDefaultPolicy>::Reserve(void const *,unsigned __int64))
+// sub_140e2b2d0 -- GArray<T> capacity setter for 0x14-byte elements ({data at +0, capacity at +0x10}); a2 unused,
+// a3 = requested count (rounded up to a multiple of 4). Global allocator: +0x58 realloc, +0x60 free(old), +0x50 alloc(size, &flags).
+#include "types/GMemoryHeap.h"
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140e2b2d0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140e2b2d0_a1 {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x8];
+    void* unk10;  // 10
+};
+static_assert(sizeof(Struct_140e2b2d0_a1) == 0x18, "Struct_140e2b2d0_a1 layout");
+}
+extern "C" GMemoryHeap* DAT_143275ae0;
+
+extern "C" void sub_140e2b2d0(Struct_140e2b2d0_a1* a1, void* a2, unsigned long long a3) {
+    void* old = a1->unk00;
+    unsigned long long cap;
+    if (a3) {
+        cap = (a3 + 3) & ~3ULL;
+        unsigned long long bytes = 0x14 * cap;
+        void* mgr = GMemory_pGlobalHeap;
+        if (old) {
+            a1->unk00 = ((void* (*)(void*, void*, unsigned long long))(*(void***)mgr)[0x58 / 8])(mgr, old, bytes);
+            a1->unk10 = (void*)cap;
+            return;
+        }
+        int flags = 2;
+        a1->unk00 = ((void* (*)(void*, unsigned long long, int*))(*(void***)mgr)[0x50 / 8])(mgr, bytes, &flags);
+    } else {
+        cap = 0;
+        if (old) {
+            void* mgr = GMemory_pGlobalHeap;
+            ((void (*)(void*, void*))(*(void***)mgr)[0x60 / 8])(mgr, old);
+            a1->unk00 = 0;
+            a1->unk10 = 0;
+            return;
+        }
+    }
+    a1->unk10 = (void*)cap;
+}

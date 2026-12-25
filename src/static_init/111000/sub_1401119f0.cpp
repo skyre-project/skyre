@@ -1,0 +1,23 @@
+// name: ConstructStaticPair  // src: GUESS (confidence: low) (calls two constructors on a1 and a1+0x10, returns a1, in a static_init folder)
+// sub_1401119f0: calls sub_140ce0cb0(a1), then sub_140ce0970(a1+0x10), returns a1.
+
+namespace {
+// Struct_1401119f0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1401119f0_a1 {
+    unsigned char _pad_0[0x10];
+    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1401119f0_a1) == 0x18, "Struct_1401119f0_a1 layout");
+}
+extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
+extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
+
+extern "C" char* sub_1401119f0(Struct_1401119f0_a1* a1) {
+  try {
+    BSTArrayHeapAllocator_ctor((char*)a1);
+    BSTArrayBase_ctor((char*)&a1->unk10);
+  } catch (...) {
+    throw;
+  }
+  return (char*)a1;
+}

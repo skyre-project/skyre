@@ -1,0 +1,9 @@
+// name: hkpPairCollisionFilter::`vector deleting destructor'  // src: LE_MAP (??_EhkpPairCollisionFilter@@W7AEPAXI@Z, matched by vtable slot 0x0 of hkpPairCollisionFilter (+0x10))
+// Adjustor thunk (-0x10) forwarding to sub_140b52200.
+#include "types/hkpCollidableCollidableFilter.h"
+
+extern "C" void* hkpPairCollisionFilter_dtor_52200(void* a1, char a2);  // 140b52200
+
+extern "C" void* sub_140b518c0(hkpCollidableCollidableFilter* a1, char a2) {
+    return hkpPairCollisionFilter_dtor_52200((char*)a1 - 0x10, a2);
+}

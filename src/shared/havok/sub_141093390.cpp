@@ -1,0 +1,46 @@
+// name: hkpSampledHeightFieldShape::ComputeHeightRange  // src: GUESS (confidence: medium) (scans float grid at +0x30 for min/max, stores base-offset results at +0x18/+0x1c)
+#include "skd_ints.h"
+// sub_141093390: scans a float grid (data ptr at +0x30, dims +0x10 x +0x14), then stores min/max + base (+0x38) at +0x18/+0x1c.
+
+namespace {
+// Struct_141093390_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_141093390_self {
+    unsigned char _pad_0[0x10];
+    int unk10;                          // 10
+    int unk14;                          // 14
+    float unk18;                        // 18
+    float unk1C;                        // 1C
+    unsigned char _pad_20[0x10];
+    void* unk30;                        // 30
+    float unk38;                        // 38
+    unsigned char _pad_3C[0x4];
+};
+static_assert(sizeof(Struct_141093390_self) == 0x40, "Struct_141093390_self layout");
+}
+extern "C" float* sub_141093390(Struct_141093390_self* self /* src: GUESS (medium) */) {
+    float* cursor = (float*)self->unk30;  // src: GUESS (medium) grid data pointer, advanced while scanning
+    if (cursor) {
+        int width = self->unk10;  // src: GUESS (low) outer loop count
+        float minValue = *cursor;  // src: GUESS (medium) running minimum
+        float maxValue = *cursor;  // src: GUESS (medium) running maximum
+        if (width > 0) {
+            s64 outerCount = (unsigned)width;  // src: GUESS (medium) outer loop counter
+            do {
+                if (self->unk14 > 0) {
+                    s64 innerCount = (unsigned)self->unk14;  // src: GUESS (medium) inner loop counter [retyped innerCount -> s64: GUESS (confidence: low), read off the code]
+                    do {
+                        float sample = *cursor++;  // src: GUESS (medium) current grid value
+                        maxValue = sample > maxValue ? sample : maxValue;
+                        minValue = sample < minValue ? sample : minValue;
+                        --innerCount;
+                    } while (innerCount);
+                }
+                --outerCount;
+            } while (outerCount);
+        }
+        float base = self->unk38;  // src: GUESS (medium) offset added to min/max
+        self->unk18 = base + minValue;
+        self->unk1C = base + maxValue;
+    }
+    return cursor;  // src: GUESS (low)
+}

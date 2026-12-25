@@ -1,0 +1,10 @@
+// name: CopyRangeAdvance  // src: GUESS (confidence: low) (memmove of [Src, a2 into a3, returns a3 plus the byte count; generic copy-and-advance helper)
+#include <string.h>
+// sub_14011f8c0: memmove(dst, src, end - src); returns dst + (end - src)
+extern "C" void* crt_memmove(void* dst, const void* src, unsigned long long n);  // 1415a97f2
+
+extern "C" void* sub_14011f8c0(void* Src, long long sourceEnd /* src: GUESS (medium) */, void* a3) {
+    long long v4 = sourceEnd - (long long)Src;
+    crt_memmove(a3, Src, (unsigned long long)v4);
+    return (char*)a3 + v4;
+}

@@ -1,0 +1,41 @@
+// name: hkDataWorldDict::newArray  // src: HAVOK_SDK (vtable slot 0x5 of hkDataWorldDict, declared by hkDataWorld: hkDataArrayImpl* newArray(hkDataObject* obj, void* minfo))
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_140c5bbc0: select flags/source from a3, get object via sub_140c612a0, invoke vfuncs +0x20 and +0xB0.
+#include "types/hkDataObjectImpl.h"
+#include "types/hkDataArrayImpl.h"
+#include "types/hkDataWorldDict.h"
+
+namespace {
+// Struct_140c5bbc0_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140c5bbc0_a3 {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x8];
+    unsigned int unk10;  // 10
+    unsigned char _pad_14[0x4];
+    void* unk18;                        // 18
+    int unk20;                          // 20
+    unsigned char _pad_24[0x4];
+};
+static_assert(sizeof(Struct_140c5bbc0_a3) == 0x28, "Struct_140c5bbc0_a3 layout");
+}
+extern "C" void* hkDataArrayDict_create(void*, unsigned int, void*, int, int);  // 140c612a0
+
+extern "C" hkDataArrayImpl* /* src: LE_MAP */ sub_140c5bbc0(hkDataWorldDict* self, void** object, Struct_140c5bbc0_a3* minfo) {
+    unsigned int unk10 = minfo->unk10;
+    unsigned int v7;
+    int unk20;
+    unsigned int tupleSize;
+    if (unk10 & 0x10) {
+        unk20 = minfo->unk20;
+        v7 = unk10 & 0xFFFFFFEFu;
+        tupleSize = 0;
+    } else {
+        tupleSize = minfo->unk20;
+        v7 = unk10 & 0xFFFFFFDFu;
+        unk20 = 0;
+    }
+    void* result = hkDataArrayDict_create(self->allocator, v7, minfo->unk18, unk20, 0);
+    ((hkDataArrayImpl*)result)->setSize(tupleSize);
+    ((hkDataObjectImpl*)(*object))->assign_16((const char*)minfo->unk00, (hkDataArrayImpl*)result);
+    return (hkDataArrayImpl*)result;
+}

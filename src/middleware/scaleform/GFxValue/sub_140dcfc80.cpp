@@ -1,0 +1,77 @@
+// name: GASPrototype<GASTextSnapshotObject, GASEnvironment>::GASPrototype<GASTextSnapshotObject, GASEnvironment>  // src: SCALEFORM_SDK (the callees / constants / strings it shares with a function of a neighbour's object 0.231, 3 matched callees agree; declared GASPrototype<GASTextSnapshotObject,GASEnvironment>::GASPrototype<GASTextSnapshotObject,GASEnvironment>(GASStringContext *,GASObject *,GASFunctionRef const &))
+// sub_140dcfc80: constructs object at a1 (vtables, sub-object inits, zeroed 0x90 block); returns a1
+#include <stdint.h>
+
+namespace {
+// Struct_140dcfc80_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140dcfc80_a1 {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x18];
+    void* unk20;  // 20
+    unsigned char _pad_28[0x40];
+    unsigned char unk68[0x28];          // 68  src: SHAPE (embedded object: address only)
+    unsigned char unk90[0x8];           // 90  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140dcfc80_a1) == 0x98, "Struct_140dcfc80_a1 layout");
+}
+
+namespace {
+// Struct_140dcfc80_b: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140dcfc80_b {
+    void* unk00;                        // 00
+    unsigned long long unk08;           // 08
+    unsigned long long unk10;           // 10
+    unsigned char unk18;                // 18
+    unsigned char _pad_19[0x7];
+    unsigned long long unk20;           // 20
+    unsigned long long unk28;           // 28
+    unsigned char unk30;                // 30
+    unsigned char _pad_31[0x7];
+    unsigned long long unk38;  // 38
+};
+static_assert(sizeof(Struct_140dcfc80_b) == 0x40, "Struct_140dcfc80_b layout");
+}
+struct Obj;
+extern "C" char DAT_141a37d30[];
+extern "C" char DAT_141a37d78[];
+extern "C" char DAT_141a37e20[];
+extern "C" char DAT_141a37e68[];
+extern "C" char DAT_141a37f10[];
+extern "C" char DAT_141a37f18[];
+extern "C" char DAT_141a37f60[];
+extern "C" char DAT_141a38008[];
+extern "C" char DAT_141a37bf0[];
+extern "C" void GFxStaticTextSnapshotData_ctor(void* self);  // 140e07fb0
+extern "C" void GASObject_Set_proto(void** self, long long* ctx, char* ref);  // 140cf8630
+extern "C" Obj* GASObject_ctor_10ff0(Obj* self, void** src);  // 140d10ff0
+extern "C" void GASObject_SetConstMemberRaw(char* self, char* p2, long long** p3, void* p4);  // 140d13210
+extern "C" void GASPrototypeBase_InitFunctionMembers(unsigned long long p1, long long p2, long long* p3, long long* p4, unsigned long long p5);  // 140d13360
+
+extern "C" char* sub_140dcfc80(Struct_140dcfc80_a1* self, void** stringContext, char* protoObj, void* a4) {
+    unsigned char flags;
+    Struct_140dcfc80_b* b;
+    GASObject_ctor_10ff0((Obj*)self, stringContext);
+    self->unk00 = DAT_141a37d30;
+    self->unk20 = DAT_141a37d78;
+    GFxStaticTextSnapshotData_ctor(&self->unk68);
+    GASObject_Set_proto(&self->unk20, (long long*)stringContext, protoObj);
+    b = (Struct_140dcfc80_b*)&self->unk90;
+    b->unk08 = 0;
+    b->unk10 = 0;
+    b->unk18 = 0;
+    b->unk30 = 0;
+    b->unk20 = 0;
+    b->unk28 = 0;
+    b->unk38 = 0;
+    self->unk00 = DAT_141a37e20;
+    self->unk20 = DAT_141a37e68;
+    b->unk00 = DAT_141a37f10;
+    GASObject_SetConstMemberRaw((char*)b, (char*)self, (long long**)stringContext, a4);
+    flags = 6;
+    self->unk00 = DAT_141a37f18;
+    self->unk20 = DAT_141a37f60;
+    b->unk00 = DAT_141a38008;
+    GASPrototypeBase_InitFunctionMembers((unsigned long long)b, (long long)self, (long long*)stringContext,
+                                         (long long*)DAT_141a37bf0, (unsigned long long)&flags);
+    return (char*)self;
+}

@@ -1,0 +1,33 @@
+// name: `dynamic initializer for 'kProcedureFindParamTypes''  // src: LE_MAP (??__EkProcedureFindParamTypes@@YAXXZ, matched by unique string "SearchOwnInventory")
+// sub_140082c90 -- AI package-data field table initialiser (BGSPackageData* template description):
+// fills 5 {typeCheck*, flag, name} records at DAT_1420b1378.  Each distinct type-check object is a
+// function-local thread-safe static (vftable store + atexit), shared across the sibling functions.
+// Build: -EHsc -Ot.
+#include "pkgdata_common.h"
+
+PKG_TC(1431ec6d8, 1418c9da8, 14178b500)
+PKG_TC(1431ec710, 1418ca360, 14178b550)
+PKG_TC(1431ec770, 1418cad68, 14178b5e0)
+extern "C" const void* sub_14045ee70();
+extern "C" PkgRec DAT_1420b1378[5];
+
+extern "C" void sub_140082c90(void)
+{
+    const void* p_1431ec6d8 = &GetTC_1431ec6d8();
+    DAT_1420b1378[0].flag = 1;
+    DAT_1420b1378[0].tc = p_1431ec6d8;
+    DAT_1420b1378[0].name = "TargetSelector";
+    const void* p_1431ec710 = &GetTC_1431ec710();
+    DAT_1420b1378[1].flag = 1;
+    DAT_1420b1378[1].tc = p_1431ec710;
+    DAT_1420b1378[1].name = "ObjectList";
+    const void* p_1431ec770 = &GetTC_1431ec770();
+    DAT_1420b1378[2].flag = 0;
+    DAT_1420b1378[2].tc = p_1431ec770;
+    DAT_1420b1378[2].name = "SearchOwnInventory";
+    DAT_1420b1378[3].tc = sub_14045ee70();
+    DAT_1420b1378[3].name = "RandomizeList";
+    DAT_1420b1378[3].flag = 0;
+    DAT_1420b1378[4].tc = sub_14045ee70();
+    DAT_1420b1378[4].flag = 0;
+}

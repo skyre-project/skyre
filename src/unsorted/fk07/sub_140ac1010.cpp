@@ -1,0 +1,30 @@
+// name: CreateObjectByTypeCode  // src: GUESS (confidence: low) (maps byte at +0x13 to type code 0x10/0x12, then forwards to sub_140abe2d0)
+// sub_140ac1010: dispatches to sub_140abe2d0 with a type code based on byte at +0x13
+#include <stdint.h>
+
+// Opaque_140ac1010_a2: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_140ac1010_a2;
+
+namespace {
+// Struct_140ac1010_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140ac1010_a1 {
+    void* unk00;  // 00
+    unsigned char _pad_8[0xB];
+    unsigned char unk13;  // 13
+    unsigned char _pad_14[0x4];
+};
+static_assert(sizeof(Struct_140ac1010_a1) == 0x18, "Struct_140ac1010_a1 layout");
+}
+
+extern "C" int* hkTrackerTypeTreeCache_newNamedNode_be2d0(char* a1, int a2, char* a3, bool a4);  // 140abe2d0
+
+extern "C" int* sub_140ac1010(Struct_140ac1010_a1* typeInfo /* src: GUESS (medium) */, Opaque_140ac1010_a2* typeCache /* src: GUESS (medium) */) {
+    uint8_t unk13 = typeInfo->unk13;
+    int v4 = 0;
+    if (unk13 == 0) {
+        v4 = 0x10;
+    } else if (unk13 == 1 || unk13 == 2) {
+        v4 = 0x12;
+    }
+    return hkTrackerTypeTreeCache_newNamedNode_be2d0((char*)typeCache, v4, (char*)typeInfo->unk00, true);
+}

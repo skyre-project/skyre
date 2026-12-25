@@ -1,0 +1,114 @@
+// name: GTessellator::prepareChainsAndScanbeams  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.614, 1 matched callees agree; declared void GTessellator::prepareChainsAndScanbeams(void))
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_140e92360: Scaleform tessellator prepass. Sorts the vertex index list (+0xf0), derives the merge tolerances from the
+// bounds (+0x1c0/+0x1c4 = max(|a|,|b|) * 1e-5), drops vertices whose y is within tolerance of the previous kept one,
+// runs sub_140e90d90 over each contour record (+0x78 list of 16-byte records), then builds and sorts the edge pointer
+// list (+0xd8) keyed on the first vertex's y (record +8).
+#include "types/Struct_140e8db10.h"
+
+namespace {
+// Struct_140e92360_vertexPage_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140e92360_vertexPage_el {
+    unsigned char _pad_0[0x4];
+    unsigned char unk04[0x4];  // 04
+};
+}
+
+namespace {
+// Struct_140e92360_curIndex_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140e92360_curIndex_el {
+    unsigned char unk00[0x40];  // 00
+};
+}
+
+namespace {
+// Struct_140e92360_vi_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140e92360_vi_el {
+    unsigned char _pad_0[0x4];
+    unsigned int unk04;  // 04
+};
+}
+
+namespace {
+// Struct_140e92360_rec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140e92360_rec {
+    void* unk00;                        // 00
+    unsigned int unk08;                 // 08
+    unsigned char _pad_C[0x4];
+};
+static_assert(sizeof(Struct_140e92360_rec) == 0x10, "Struct_140e92360_rec layout");
+}
+extern "C" void GArrayUnsafeBase_Reserve_8e020(void** a1, unsigned long long a2, unsigned long long a3);  // 140e8e020
+extern "C" void G_QuickSortSliced_8bf80(void* arr, unsigned long long lo, unsigned long long hi, void* verts);  // 140e8bf80
+extern "C" void GTessellator_decomposePath(char* a1, void* rec);  // 140e90d90
+extern "C" void G_QuickSortSliced_GArrayUnsafeLH_POD_GTessellator_MonoChainType(void* arr, unsigned long long lo, unsigned long long hi, void* cmp);  // 140e8c970
+extern "C" unsigned char GTessellator_CmpMonoChains(void* a, void* b);  // 140e91580
+
+extern "C" void sub_140e92360(Struct_140e8db10* self) {
+    G_QuickSortSliced_8bf80(&self->unkF0, 0, self->unkF0, &self->unk58);
+
+    float unk1B0 = self->unk1B0;
+    if (unk1B0 < 0.0f) unk1B0 = -unk1B0;
+    float unk1B8 = self->unk1B8;
+    if (unk1B8 < 0.0f) unk1B8 = -unk1B8;
+    float widthEpsilonBase = (unk1B8 > unk1B0) ? unk1B8 : unk1B0;
+    float unk1B4 = self->unk1B4;
+    self->unk1C0 = widthEpsilonBase * 9.999999747378752e-06f;
+    if (unk1B4 < 0.0f) unk1B4 = -unk1B4;
+    float unk1BC = self->unk1BC;
+    if (unk1BC < 0.0f) unk1BC = -unk1BC;
+    unsigned long long unkF0 = self->unkF0;
+    float heightEpsilonBase = (unk1BC > unk1B4) ? unk1BC : unk1B4;
+    float previousY = -1.0000000150474662e+30f;
+    unsigned index = 0, innerIndex = 0, readIndex = 0;
+    self->unk1C4 = heightEpsilonBase * 9.999999747378752e-06f;
+    if (unkF0) {
+        unsigned long long wideReadIndex = 0;
+        do {
+            char* unk108 = (char*)self->unk108;
+            unsigned vertexIndex = ((unsigned*)((char**)unk108)[(wideReadIndex >> 10)])[wideReadIndex & 0x3FF];
+            unsigned long long pageOffset = vertexIndex & 0x3FF;
+            char* vertexPage = ((char**)self->unk70)[(unsigned long long)(vertexIndex >> 10)];
+            float* py = (float*)&((Struct_140e92360_vertexPage_el*)vertexPage)[pageOffset].unk04[0];
+            if (!(*py - previousY > self->unk1C4)) {
+                *py = previousY;
+            } else {
+                unsigned long long writeOffset = innerIndex & 0x3FF;
+                unsigned long long writePage = (unsigned long long)innerIndex++ >> 10;
+                ((unsigned*)((char**)unk108)[writePage])[writeOffset] = vertexIndex;
+                previousY = *py;
+            }
+            unkF0 = self->unkF0;
+            wideReadIndex = ++readIndex;
+        } while ((unsigned long long)readIndex < unkF0);
+    }
+    if ((unsigned long long)innerIndex < unkF0) self->unkF0 = innerIndex;
+
+    unsigned pathIndex = 0;
+    if (self->unk78) {
+        unsigned long long widePathIndex = 0;
+        do {
+            GTessellator_decomposePath((char*)self, ((char**)self->unk90)[widePathIndex >> 6] + 0x10 * (widePathIndex & 0x3F));
+            widePathIndex = ++pathIndex;
+        } while ((unsigned long long)pathIndex < self->unk78);
+    }
+
+    unsigned long long unkB8 = self->unkB8;
+    GArrayUnsafeBase_Reserve_8e020(&self->unkD8, unkB8, 0x20);
+    self->unkE0 = unkB8;
+    if (self->unkB8) {
+        unsigned long long curIndex = 0;
+        do {
+            ++index;
+            Struct_140e92360_rec* rec = (Struct_140e92360_rec*)&((Struct_140e92360_curIndex_el*)(((char**)self->unkD0)[curIndex >> 6]))[(curIndex & 0x3F)];
+            unsigned* first = (unsigned int*)rec->unk00;
+            unsigned vi = *first;
+            rec->unk08 =
+                *(unsigned*)&((Struct_140e92360_vi_el*)(((char**)self->unk70)[(unsigned long long)(vi >> 10)]))[(vi & 0x3FF)].unk04;
+            ((char**)self->unkD8)[curIndex] = (char*)rec;
+            curIndex = index;
+        } while ((unsigned long long)index < self->unkB8);
+        unkB8 = self->unkE0;
+    }
+    G_QuickSortSliced_GArrayUnsafeLH_POD_GTessellator_MonoChainType(&self->unkD8, 0, unkB8, (void*)GTessellator_CmpMonoChains);
+}

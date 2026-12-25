@@ -1,0 +1,125 @@
+// name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorSpecialAttack>::Update  // src: LE_MAP (by vtable slot, confidence: high: slot 0x4 of CombatBehaviorTreeNode; the LE vtable of the class has the same number of slots and this function there; 46 of 46 other sourced functions in this slot have the name)
+// sub_1408bae30: resolves current TLS actor/object ref and invokes sub_1408b8b40 + sub_140872fa0 if not flagged
+#include "types/NiRefObject.h"
+#include <intrin.h>
+#include <stdint.h>
+
+namespace {
+// Struct_1408bae30_unk158: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1408bae30_unk158 {
+    unsigned char _pad_0[0x20];
+    char* unk20;  // 20
+};
+static_assert(sizeof(Struct_1408bae30_unk158) == 0x28, "Struct_1408bae30_unk158 layout");
+}
+
+namespace {
+// Struct_1408bae30_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1408bae30_unk00 {
+    unsigned char _pad_0[0x128];
+    unsigned char unk128[0x30];         // 128  src: SHAPE (embedded object: address only)
+    char* unk158;                       // 158
+};
+static_assert(sizeof(Struct_1408bae30_unk00) == 0x160, "Struct_1408bae30_unk00 layout");
+}
+
+namespace {
+// Struct_1408bae30_resolved: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1408bae30_resolved {
+    unsigned char _pad_0[0xC8];
+    unsigned int unkC8;  // C8
+};
+static_assert(sizeof(Struct_1408bae30_resolved) == 0xCC, "Struct_1408bae30_resolved layout");
+}
+
+// Opaque_1408bae30_v2: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_1408bae30_v2;
+
+namespace {
+// Struct_1408bae30_tlsPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1408bae30_tlsPtr {
+    Struct_1408bae30_unk00* unk00;  // 00
+};
+static_assert(sizeof(Struct_1408bae30_tlsPtr) == 0x8, "Struct_1408bae30_tlsPtr layout");
+}
+
+namespace {
+// Struct_1408bae30_v1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1408bae30_v1 {
+    unsigned char _pad_0[0x28];
+    unsigned int unk28;  // 28
+    unsigned char _pad_2C[0x9C];
+    unsigned int unkC8;  // C8
+    unsigned char _pad_CC[0x4];
+    void* unkD0;  // D0
+};
+static_assert(sizeof(Struct_1408bae30_v1) == 0xD8, "Struct_1408bae30_v1 layout");
+}
+
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(void* handle, void* out);  // 1402676c0
+extern "C" void CombatBehaviorThread_Ascend(void* a);  // 140872fa0
+extern "C" void sub_1408b8b40(void* a1);
+
+extern "C" __declspec(thread) char* tls_slot_6a0;
+
+namespace {
+
+struct HandleAndPtr {
+    unsigned handle;
+    char* ptr;
+};
+
+struct HandleGuard {
+    char* out;
+    char* ptr;
+
+    __forceinline ~HandleGuard() {
+        if (out) {
+            char* rcObj = out + 0x20;
+            if (((_InterlockedExchangeAdd((volatile long*)(rcObj + 8), -1) - 1) & 0x3FF) == 0) {
+                ((NiRefObject*)rcObj)->DeleteThis();
+            }
+        }
+    }
+};
+
+struct CmdPair {
+    char** base;
+    unsigned offset;
+    unsigned pad;
+};
+
+}  // namespace
+
+extern "C" void sub_1408bae30() {
+    Struct_1408bae30_tlsPtr* tlsPtr = (Struct_1408bae30_tlsPtr*)&tls_slot_6a0;
+    Struct_1408bae30_v1* v1 = (Struct_1408bae30_v1*)((Struct_1408bae30_unk158*)tlsPtr->unk00->unk158)->unk20;
+    Opaque_1408bae30_v2* v2 = nullptr;
+
+    HandleAndPtr hp;
+    if (v1->unkC8 != 0) {
+        hp.ptr = (char*)v1->unkD0;
+        hp.handle = 0;
+    } else {
+        hp.handle = v1->unk28;
+        hp.ptr = nullptr;
+    }
+
+    HandleGuard guard;
+    Struct_1408bae30_resolved* resolved = (Struct_1408bae30_resolved*)hp.ptr;
+    guard.out = nullptr;
+    if (hp.handle != 0) {
+        BSPointerHandleManagerInterface_GetSmartPointer_676c0(&hp.handle, &guard.out);
+        resolved = (Struct_1408bae30_resolved*)guard.out;
+    }
+    guard.ptr = (char*)resolved;
+
+    if ((resolved->unkC8 & 0xB0000000u) == 0) {
+        CmdPair cmd = *(CmdPair*)(tlsPtr->unk00)->unk128;
+        if (cmd.base) {
+            v2 = (Opaque_1408bae30_v2*)(*cmd.base + cmd.offset);
+        }
+        sub_1408b8b40(v2);
+        CombatBehaviorThread_Ascend(tlsPtr->unk00);
+    }
+}

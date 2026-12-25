@@ -1,0 +1,48 @@
+// SynchronizedPriorityQueue -- layout inferred: the class TEMPLATE SynchronizedPriorityQueue<...>, 1
+// instances in the exe's RTTI. Each instance is its own class; this struct is the prefix they all share
+// (the common offset-0 base, else the vtable pointer), for `this` of the family's functions. Name from
+// the RTTI type names (src: EXE); vtable slot names, if any, from CommonLib (src: COMMONLIB).
+// First generated from CommonLib-based layout data; hand-maintained since
+// CLASS MODE: virtual slots and the methods of src/game/misc/SynchronizedPriorityQueue.cpp, src/shared/tesforms/SynchronizedPriorityQueue.cpp;
+// keep it in step with the class file.
+#pragma once
+#include <stddef.h>
+#include <stdint.h>
+#include "types/_nested.h"
+#include "skd.h"
+
+struct SynchronizedPriorityQueue;
+
+struct SynchronizedPriorityQueue_vtbl {
+    /* 000 */ void* vf0;
+    /* 001 */ void* AllocateInterface;
+    /* 002 */ void* ReleaseInterface;
+    /* 003 */ void* GetInterfaceCount;
+};
+static_assert(sizeof(SynchronizedPriorityQueue_vtbl) == 0x20, "SynchronizedPriorityQueue vtable");
+
+struct SynchronizedPriorityQueue {
+    // virtual functions in retail slot order (implicit vtable pointer at 00)
+    virtual ~SynchronizedPriorityQueue();        // slot 000
+    virtual void AllocateInterface();                                 // slot 001  signature unknown
+    virtual void ReleaseInterface();                                 // slot 002  signature unknown
+    virtual void GetInterfaceCount();                                 // slot 003  signature unknown
+
+    // flat union member was: const SynchronizedPriorityQueue_vtbl* vtbl;   // classhdr: vtable access
+
+    void* unk08;                              // 08
+    uint32_t unk10;                           // 10  std::uint32_t
+    uint32_t unk14;                           // 14  std::uint32_t
+
+    // ---- class methods (classhdr.py) ----
+    SKD_METHOD SynchronizedPriorityQueue* Construct(unsigned int count /* src: GUESS (medium) */, int n /* src: GUESS (low) */, int prio /* src: GUESS (low) */);           // sub_14019a090
+    SKD_METHOD void Destruct();                         // sub_14019b070
+    SKD_METHOD SynchronizedPriorityQueue* DeletingDtor(char flags /* src: GUESS (low) */);       // sub_14019bbb0
+    SKD_METHOD void IncRefCount();                      // sub_14019cf10
+    SKD_METHOD SynchronizedPriorityQueue* Init(unsigned count /* src: GUESS (high) */); // sub_14019a6e0
+};
+
+static_assert(sizeof(SynchronizedPriorityQueue) == 0x18, "SynchronizedPriorityQueue layout");
+static_assert(offsetof(SynchronizedPriorityQueue, unk08) == 0x08, "SynchronizedPriorityQueue layout");
+static_assert(offsetof(SynchronizedPriorityQueue, unk10) == 0x10, "SynchronizedPriorityQueue layout");
+static_assert(offsetof(SynchronizedPriorityQueue, unk14) == 0x14, "SynchronizedPriorityQueue layout");

@@ -1,0 +1,22 @@
+// name: bnet::ServerTable::ServerTable_CopyAddresses  // src: GUESS (confidence: medium) (Constructs a 0x14-element array of 0x448-byte objects at a1 via the vector ctor iterator, then calls bnet::ServerAddress::CopyTexts per element)
+// Constructs a 0x14-element array of 0x448-byte objects at a1 via the vector ctor iterator, then calls sub_141384560 per element.
+#include <windows.h>
+#include <stdint.h>
+
+extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
+extern "C" void __cdecl bnet_ServerAddress_ctor(void* p);  // 141384130
+extern "C" void __cdecl sub_1412f9f40(void* p);
+extern "C" void bnet_ServerAddress_CopyTexts(void* a, void* b);  // 141384560
+
+extern "C" void* sub_141383e20(void* a1, void* a2) {
+    int n = 0x14;
+    EHVectorConstructorIterator(a1, 0x448, 0x14, bnet_ServerAddress_ctor, sub_1412f9f40);
+    char* cur = (char*)a1;
+    intptr_t d = (char*)a2 - (char*)a1;
+    do {
+        bnet_ServerAddress_CopyTexts(cur, (void*)(d + (intptr_t)cur));
+        cur += 0x448;
+        --n;
+    } while (n);
+    return a1;
+}

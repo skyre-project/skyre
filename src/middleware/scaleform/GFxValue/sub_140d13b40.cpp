@@ -1,0 +1,131 @@
+// name: GASStringHash<GASMember>::Set  // src: GUESS (confidence: medium) (replaces the value and flags of a name in the table or adds a new entry)
+// sub_140d13b40: Scaleform hash-table update: look up key node *a2 (hash at +0x14, 0x30-byte entries: +0x00 next, +0x08 key, +0x18 value node, +0x20 payload) and replace the value node (refcounted at +0x10) and payload from a3; when absent fall back to the insert path sub_140d10950.
+
+namespace {
+// Struct_140d13b40_unk10_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
+struct Struct_140d13b40_unk10_el {
+    unsigned char unk00[0x30];  // 00
+};
+}
+
+namespace {
+// Struct_140d13b40_t_el: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140d13b40_t_el {
+    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char _pad_8[0x28];
+};
+static_assert(sizeof(Struct_140d13b40_t_el) == 0x30, "Struct_140d13b40_t_el layout");
+}
+
+namespace {
+// Struct_140d13b40_t_2: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140d13b40_t_2 {
+    unsigned char _pad_0[0x10];
+    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140d13b40_t_2) == 0x18, "Struct_140d13b40_t_2 layout");
+}
+
+namespace {
+// Struct_140d13b40_unk08: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140d13b40_unk08 {
+    unsigned char _pad_0[0x14];
+    unsigned int unk14;  // 14
+};
+static_assert(sizeof(Struct_140d13b40_unk08) == 0x18, "Struct_140d13b40_unk08 layout");
+}
+
+namespace {
+// Struct_140d13b40_t: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140d13b40_t {
+    unsigned char _pad_0[0x8];
+    unsigned long long unk08;  // 08
+};
+static_assert(sizeof(Struct_140d13b40_t) == 0x10, "Struct_140d13b40_t layout");
+}
+
+namespace {
+// Struct_140d13b40_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140d13b40_v11 {
+    unsigned char _pad_0[0x14];
+    unsigned int unk14;  // 14
+};
+static_assert(sizeof(Struct_140d13b40_v11) == 0x18, "Struct_140d13b40_v11 layout");
+}
+
+namespace {
+// Struct_140d13b40_old: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140d13b40_old {
+    unsigned char _pad_0[0x10];
+    int unk10;  // 10
+};
+static_assert(sizeof(Struct_140d13b40_old) == 0x14, "Struct_140d13b40_old layout");
+}
+
+namespace {
+// Struct_140d13b40_e: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140d13b40_e {
+    long long unk00;                    // 00
+    long long unk08;                    // 08
+};
+static_assert(sizeof(Struct_140d13b40_e) == 0x10, "Struct_140d13b40_e layout");
+}
+
+namespace {
+// Struct_140d13b40_k: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140d13b40_k {
+    unsigned char _pad_0[0x10];
+    int unk10;                          // 10
+    unsigned int unk14;                 // 14
+};
+static_assert(sizeof(Struct_140d13b40_k) == 0x18, "Struct_140d13b40_k layout");
+}
+
+namespace {
+// Struct_140d13b40_rec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140d13b40_rec {
+    unsigned char _pad_0[0x18];
+    void* unk18;                        // 18
+    unsigned char unk20[0x1];           // 20  src: SHAPE (embedded object: address only)
+    unsigned char unk21;                // 21
+    unsigned char _pad_22[0x6];
+};
+static_assert(sizeof(Struct_140d13b40_rec) == 0x28, "Struct_140d13b40_rec layout");
+}
+struct Obj;
+extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
+extern "C" void GASValue_assign(unsigned char* dst, unsigned char* src);  // 140d0be80
+extern "C" long long GHashSetBase_GHashNode_GASString_GASMember_add_Ref(void* a, void* b, void* pair, __int64);  // 140d10950
+
+extern "C" long long sub_140d13b40(long long* a1, long long* a2, unsigned char* a3) {
+    Struct_140d13b40_k* k = (Struct_140d13b40_k*)*a2;
+    Struct_140d13b40_t* t = (Struct_140d13b40_t*)*a1;
+    void* pair[2];
+    pair[0] = a2;
+    pair[1] = a3;
+    unsigned int h = k->unk14;
+    if (!t) return GHashSetBase_GHashNode_GASString_GASMember_add_Ref(a1, a1, pair, h);
+    unsigned long long m = t->unk08;
+    unsigned long long idx = m & h;
+    Struct_140d13b40_e* e = (Struct_140d13b40_e*)&((Struct_140d13b40_unk10_el*)(((Struct_140d13b40_t_2*)t)->unk10))[idx];
+    if (e->unk00 == -2 || ((m & ((Struct_140d13b40_unk08*)e->unk08)->unk14) != idx))
+        return GHashSetBase_GHashNode_GASString_GASMember_add_Ref(a1, a1, pair, h);
+    long long v9 = idx;
+    for (;;) {
+        Struct_140d13b40_v11* v11 = (Struct_140d13b40_v11*)e->unk08;
+        if ((m & v11->unk14) == idx && (long long)v11 == (long long)k) break;
+        v9 = e->unk00;
+        if (v9 == -1) return GHashSetBase_GHashNode_GASString_GASMember_add_Ref(a1, a1, pair, h);
+        e = (Struct_140d13b40_e*)&((Struct_140d13b40_unk10_el*)(((Struct_140d13b40_t_2*)t)->unk10))[v9];
+    }
+    if (v9 < 0) return GHashSetBase_GHashNode_GASString_GASMember_add_Ref(a1, a1, pair, h);
+    ++*(unsigned int*)&k->unk10;
+    Struct_140d13b40_rec* rec = (Struct_140d13b40_rec*)((Struct_140d13b40_t_el*)t)[v9].unk00;
+    Struct_140d13b40_old* old = (Struct_140d13b40_old*)rec->unk18;
+    if (--old->unk10 == 0) GASStringNode_ReleaseNode((Obj*)old);
+    rec->unk18 = k;
+    GASValue_assign((unsigned char*)&rec->unk20, a3);
+    long long result = a3[1];
+    rec->unk21 = result;
+    return result;
+}

@@ -1,0 +1,31 @@
+// name: GArrayDataBase<GPtr<GASObject>, GAllocatorLH<GPtr<GASObject>, 2>, GArrayDefaultPolicy>::Reserve  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.967; declared void GArrayDataBase<GPtr<GASObject>,GAllocatorLH<GPtr<GASObject>,2>,GArrayDefaultPolicy>::Reserve(void const *,unsigned __int64))
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_140d13aa0: cloned from sub_140ddafb0 (same instruction shape; address references re-pointed by shapeclone.py)
+// sub_140d13aa0: resize-or-free array helper via allocator vtable (+0x58 realloc, +0x60 free, +0x70 alloc-with-flag); a1[0]=data, a1[2]=capacity.
+#include "types/Struct_140d11e50.h"
+#include "types/GMemoryHeap.h"
+#include "global_names.h"  // global names
+extern "C" GMemoryHeap* DAT_143275ae0;
+extern "C" void sub_140d13aa0(Struct_140d11e50* self /* src: GUESS (medium) */, Struct_140d11e50* a2, unsigned __int64 a3) {
+    __int64 unk00 = (long long)self->unk00;
+    if (a3 == 0) {
+        if (unk00) {
+            void* o = GMemory_pGlobalHeap;
+            ((GMemoryHeap*)o)->vtbl->Free((GMemoryHeap*)o, (void*)(unk00));
+            self->unk00 = 0;
+        }
+        self->unk10 = 0;
+        return;
+    }
+    void* o = GMemory_pGlobalHeap;
+    unsigned __int64 unk10 = (a3 + 3) & ~(unsigned __int64)3;
+    unsigned __int64 byteCount = 8 * unk10;
+    if (unk00) {
+        self->unk00 = ((GMemoryHeap*)o)->vtbl->Realloc((GMemoryHeap*)o, (void*)unk00, byteCount);
+        self->unk10 = unk10;
+        return;
+    }
+    int allocInfo = 2;
+    self->unk00 = ((GMemoryHeap*)o)->vtbl->AllocAutoHeap_E((GMemoryHeap*)o, a2, byteCount, &allocInfo);
+    self->unk10 = unk10;
+}

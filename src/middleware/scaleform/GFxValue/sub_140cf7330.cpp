@@ -1,0 +1,519 @@
+// name: GFxValue::ObjectInterface::SetDisplayInfo  // src: COMMONLIB (CommonLibSSE-po3)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_140cf7330: Scaleform GFx DisplayObject display info (2D/3D transform, alpha, visibility) setter
+#include <stdint.h>
+#include <stddef.h>
+#include <math.h>
+#include <intrin.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140cf7330_unkD8: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140cf7330_unkD8 {
+    unsigned char _pad_0[0x4];
+    int unk04;  // 04
+    unsigned char _pad_8[0x10];
+    double unk18;  // 18
+};
+static_assert(sizeof(Struct_140cf7330_unkD8) == 0x20, "Struct_140cf7330_unkD8 layout");
+}
+
+namespace {
+// Struct_140cf7330_v5: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140cf7330_v5 {
+    unsigned char _pad_0[0x38];
+    unsigned char unk38[0x10];          // 38  src: SHAPE (embedded object: address only)
+    unsigned char unk48[0x10];          // 48  src: SHAPE (embedded object: address only)
+    float unk58;                        // 58
+    float unk5C;                        // 5C
+    float unk60;                        // 60
+    float unk64;                        // 64
+    float unk68;                        // 68
+    float unk6C;                        // 6C
+    void* unk70;                        // 70
+    void* unk78;                        // 78
+    void* unk80;                        // 80
+    unsigned char _pad_88[0x50];
+    char* unkD8;  // D8
+};
+static_assert(sizeof(Struct_140cf7330_v5) == 0xE0, "Struct_140cf7330_v5 layout");
+}
+
+namespace {
+// Struct_140cf7330_vtbl: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140cf7330_vtbl {
+    unsigned char _pad_0[0x8];
+    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140cf7330_vtbl) == 0x10, "Struct_140cf7330_vtbl layout");
+}
+
+namespace {
+// Struct_140cf7330_d8: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140cf7330_d8 {
+    unsigned char _pad_0[0x8];
+    unsigned long long unk08;           // 08
+    unsigned long long unk10;           // 10
+    unsigned char _pad_18[0x20];
+    double unk38;                       // 38
+    double unk40;                       // 40
+    double unk48;                       // 48
+    double unk50;                       // 50
+};
+static_assert(sizeof(Struct_140cf7330_d8) == 0x58, "Struct_140cf7330_d8 layout");
+}
+
+namespace {
+// Struct_140cf7330_a3_2: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140cf7330_a3_2 {
+    unsigned char _pad_0[0xE1];
+    unsigned char unkE1;  // E1
+};
+static_assert(sizeof(Struct_140cf7330_a3_2) == 0xE2, "Struct_140cf7330_a3_2 layout");
+}
+
+namespace {
+// Struct_140cf7330_d8_2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140cf7330_d8_2 {
+    unsigned char _pad_0[0x50];
+    double unk50;  // 50
+};
+static_assert(sizeof(Struct_140cf7330_d8_2) == 0x58, "Struct_140cf7330_d8_2 layout");
+}
+
+namespace {
+// Struct_140cf7330_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140cf7330_a3 {
+    double unk00;                       // 00
+    double unk08;                       // 08
+    double unk10;                       // 10
+    double unk18;                       // 18
+    double unk20;                       // 20
+    double unk28;                       // 28
+    unsigned char unk30;                // 30
+    unsigned char _pad_31[0x7];
+    double unk38;                       // 38
+    double unk40;                       // 40
+    double unk48;                       // 48
+    double unk50;                       // 50
+    double unk58;                       // 58
+    float unk60;                        // 60
+    unsigned char _pad_64[0xC];
+    float unk70;  // 70
+    unsigned char _pad_74[0xC];
+    float unk80;  // 80
+    unsigned char _pad_84[0xC];
+    float unk90;  // 90
+    unsigned char _pad_94[0xC];
+    float unkA0;  // A0
+    unsigned char _pad_A4[0xC];
+    float unkB0;  // B0
+    unsigned char _pad_B4[0xC];
+    float unkC0;  // C0
+    unsigned char _pad_C4[0xC];
+    float unkD0;  // D0
+    unsigned char _pad_D4[0xC];
+    unsigned short unkE0;  // E0
+    unsigned char _pad_E2[0x6];
+};
+static_assert(sizeof(Struct_140cf7330_a3) == 0xE8, "Struct_140cf7330_a3 layout");
+}
+
+namespace {
+// Struct_140cf7330_v43: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140cf7330_v43 {
+    unsigned char _pad_0[0x8];
+    double unk08;                       // 08
+    double unk10;                       // 10
+    double unk18;                       // 18
+    float unk20;                        // 20
+    float unk24;                        // 24
+    unsigned char _pad_28[0x4];
+    float unk2C;                        // 2C
+    float unk30;                        // 30
+    unsigned char _pad_34[0x4];
+    double unk38;                       // 38
+    double unk40;                       // 40
+    double unk48;                       // 48
+    double unk50;                       // 50
+};
+static_assert(sizeof(Struct_140cf7330_v43) == 0x58, "Struct_140cf7330_v43 layout");
+}
+
+extern "C" char* GFxCharacterHandle_ResolveCharacter(void* a1, void* a2);  // 140d37030
+extern "C" void GFxASCharacter_EnsureGeomDataCreated(void* a1);  // 140d32580
+extern "C" long long NiMatrix4_SetIdentity(char* a1);  // 140d02350
+extern "C" void GMatrix3D_RotateX(char* a1, float a2);  // 140d021a0
+extern "C" void GMatrix3D_RotateY(void* a1, float a2);  // 140d02230
+extern "C" void MultiplyMatrix4x4(void* a1, const void* a2, const void* a3);  // 140d015b0
+extern "C" bool IsMatrix4x4Valid(const void* a1);  // 140d012c0
+extern "C" void GFxCharacter_CreateMatrix3D(char* a1, void** a2);  // 140d31e50
+extern "C" float GFxCharacter_GetPerspectiveFOV(char* self, bool a2);  // 140d34010
+extern "C" void GFxCharacter_SetPerspectiveFOV(void* a1, float a2);  // 140d383a0
+extern "C" double GMatrix2D_GetRotation(const void* a1);  // 140d038e0
+extern "C" double GMatrix2D_GetXScale(const void* a1);  // 140d03910
+extern "C" double GMatrix2D_GetYScale(const void* a1);  // 140d03940
+extern "C" double sub_140d0b210();
+extern "C" void GFxASCharacter_MatrixScaleAndRotate2x2(float* a1, float a2, float a3, float a4);  // 140d33270
+extern "C" bool GMatrix2D_IsValid(const void* a1);  // 140d03970
+
+extern "C" const double DAT_141971be0;
+extern "C" const double DAT_141976ea0;
+extern "C" const double DAT_141976ea8;
+extern "C" const double DAT_141987510;
+extern "C" const double DAT_141a237f8;
+extern "C" const double DAT_141a23800;
+extern "C" const double DAT_141a23808;
+extern "C" const double DAT_141a23810;
+extern "C" const double DAT_141a23818;
+extern "C" const double DAT_141b5be38;
+extern "C" const float DAT_141b5bf14;
+
+namespace {
+
+struct alignas(16) Mat44 {
+    float m[16];
+};
+
+struct alignas(16) Mat23 {
+    float m[6];
+    float pad[2];
+};
+
+__forceinline uint64_t dbl_bits(double d) {
+    uint64_t u;
+    *(double*)&u = d;
+    return u;
+}
+
+__forceinline bool is_nan_bits(double d) {
+    uint64_t u = dbl_bits(d);
+    return (u & 0x7FF0000000000000ULL) == 0x7FF0000000000000ULL && (u & 0xFFFFFFFFFFFFFULL) != 0;
+}
+
+__forceinline bool is_inf_bits(double d) {
+    uint64_t u = dbl_bits(d);
+    return u == 0xFFF0000000000000ULL || u == 0x7FF0000000000000ULL;
+}
+
+}  // namespace
+
+extern "C" bool sub_140cf7330(void** self, void* pdata, Struct_140cf7330_a3* info) {
+    Struct_140cf7330_v5* character = (Struct_140cf7330_v5*)GFxCharacterHandle_ResolveCharacter(pdata, *self);
+    if (!character)
+        return false;
+
+    int objectType = (*(int(__fastcall**)(char*))(*(char**)character + 0x160))((char*)character);
+    uint16_t flags = info->unkE0;
+    bool isType4 = (objectType == 4);
+
+    if ((flags & 0x20) != 0) {
+        double unk28 = info->unk28;
+        if (!is_nan_bits(unk28)) {
+            Struct_140cf7330_vtbl* vtbl = (Struct_140cf7330_vtbl*)*(void**)character;
+            __m128 c1 = *(__m128*)character->unk38;
+            __m128 c2 = _mm_shuffle_ps(*(__m128*)character->unk48, *(__m128*)character->unk48, 0xD2);
+            *(__m128*)character->unk38 = c1;
+            float a_val = unk28 / kDouble_100;
+            c2 = _mm_move_ss(c2, _mm_set_ss(a_val));
+            c2 = _mm_shuffle_ps(c2, c2, 0xC9);
+            *(__m128*)character->unk48 = c2;
+            (*(void(__fastcall**)(char*))vtbl->unk08)((char*)character);
+            (*(void(__fastcall**)(char*, void*))(*(char**)character + 0x40))((char*)character, nullptr);
+            flags = info->unkE0;
+        }
+    }
+
+    if ((flags & 0x40) != 0) {
+        (*(void(__fastcall**)(char*, uint8_t))(*(char**)character + 0x198))((char*)character, info->unk30);
+        flags = info->unkE0;
+    }
+
+    bool dirty3D = false;
+    if ((flags & 0x80) != 0) {
+        double unk38 = info->unk38;
+        if (is_nan_bits(unk38))
+            unk38 = 0.0;
+        if (is_inf_bits(unk38))
+            unk38 = 0.0;
+        GFxASCharacter_EnsureGeomDataCreated(character);
+        Struct_140cf7330_d8* d8 = (Struct_140cf7330_d8*)character->unkD8;
+        if (unk38 != d8->unk38) {
+            d8->unk38 = unk38;
+            dirty3D = true;
+        }
+    }
+
+    if ((info->unkE0 & 0x400) != 0) {
+        double unk50 = info->unk50;
+        if (is_nan_bits(unk50) || is_inf_bits(unk50))
+            unk50 = kDouble_100;
+        GFxASCharacter_EnsureGeomDataCreated(character);
+        Struct_140cf7330_d8* d8 = (Struct_140cf7330_d8*)character->unkD8;
+        if (d8->unk40 != unk50) {
+            d8->unk40 = unk50;
+            dirty3D = true;
+        }
+    }
+
+    if ((((Struct_140cf7330_a3_2*)info)->unkE1 & 1) != 0) {
+        double unk40 = info->unk40;
+        GFxASCharacter_EnsureGeomDataCreated(character);
+        Struct_140cf7330_d8* d8 = (Struct_140cf7330_d8*)character->unkD8;
+        if (unk40 != d8->unk48) {
+            double sum = fmod(unk40, DAT_141a23800);
+            if (sum > DAT_141987510) {
+                sum += DAT_141a23818;
+                dirty3D = true;
+                d8->unk48 = sum;
+            } else {
+                if (DAT_141a23810 > sum)
+                    sum += DAT_141a23800;
+                d8->unk48 = sum;
+                dirty3D = true;
+            }
+        }
+    }
+
+    if ((info->unkE0 & 0x200) != 0) {
+        double unk48 = info->unk48;
+        GFxASCharacter_EnsureGeomDataCreated(character);
+        Struct_140cf7330_d8* d8 = (Struct_140cf7330_d8*)character->unkD8;
+        if (unk48 != d8->unk50) {
+            double sum = fmod(unk48, DAT_141a23800);
+            if (sum > DAT_141987510) {
+                sum += DAT_141a23818;
+                d8->unk50 = sum;
+            } else {
+                if (DAT_141a23810 > sum)
+                    sum += DAT_141a23800;
+                d8->unk50 = sum;
+            }
+            goto LABEL_41;
+        }
+    }
+
+    if (dirty3D) {
+    LABEL_41:
+        Mat44 m79;
+        Mat44 m81;
+        Mat44 m75;
+        Mat44 m80;
+        NiMatrix4_SetIdentity((char*)&m79);
+        NiMatrix4_SetIdentity((char*)&m81);
+        NiMatrix4_SetIdentity((char*)&m75);
+        NiMatrix4_SetIdentity((char*)&m80);
+
+        Struct_140cf7330_v43* unkD8 = (Struct_140cf7330_v43*)character->unkD8;
+        float axisX = m75.m[8];
+        float axisY = m75.m[9];
+        float axisZ = m75.m[10];
+        m81.m[14] = unkD8->unk38;
+        float scaledDepth = (float)unkD8->unk40 / kFloat_100;
+        float axisScale = scaledDepth / sqrtf((axisX * axisX + axisY * axisY) + axisZ * axisZ);
+        m75.m[8] = axisX * axisScale;
+        m75.m[9] = axisY * axisScale;
+        m75.m[10] = axisZ * axisScale;
+
+        float rotX = unkD8->unk48 * DAT_141a237f8 / DAT_141987510;
+        GMatrix3D_RotateX((char*)&m79, rotX);
+
+        Struct_140cf7330_d8_2* d8_2 = (Struct_140cf7330_d8_2*)character->unkD8;
+        float rotY = d8_2->unk50 * DAT_141a237f8 / DAT_141987510;
+        GMatrix3D_RotateY(&m80, rotY);
+
+        Mat44 m67 = m75;
+        Mat44 m71 = m75;
+        MultiplyMatrix4x4(&m67, &m71, &m79);
+        m71 = m67;
+        MultiplyMatrix4x4(&m67, &m71, &m80);
+        m71 = m67;
+        MultiplyMatrix4x4(&m67, &m71, &m81);
+
+        if (IsMatrix4x4Valid(&m67)) {
+            GFxCharacter_CreateMatrix3D((char*)character, nullptr);
+            __m128* dst = (__m128*)character->unk70;
+            dst[0] = ((__m128*)&m67)[0];
+            dst[1] = ((__m128*)&m67)[1];
+            dst[2] = ((__m128*)&m67)[2];
+            dst[3] = ((__m128*)&m67)[3];
+        }
+    }
+
+    if ((info->unkE0 & 0x800) != 0) {
+        double unk58 = info->unk58;
+        if (unk58 != (double)GFxCharacter_GetPerspectiveFOV((char*)character, false)) {
+            double m = fmod(unk58, DAT_141987510);
+            GFxCharacter_SetPerspectiveFOV(character, m);
+        }
+    }
+
+    uint16_t unkE0 = info->unkE0;
+    if ((unkE0 & 0x1000) != 0) {
+        GFxCharacter_CreateMatrix3D((char*)character, &character->unk78);
+        __m128* viewMatrix = (__m128*)character->unk78;
+        viewMatrix[0] = _mm_loadu_ps(&info->unkA0);
+        viewMatrix[1] = _mm_loadu_ps(&info->unkB0);
+        viewMatrix[2] = _mm_loadu_ps(&info->unkC0);
+        viewMatrix[3] = _mm_loadu_ps(&info->unkD0);
+        unkE0 = info->unkE0;
+    }
+
+    if ((unkE0 & 0x2000) != 0) {
+        GFxCharacter_CreateMatrix3D((char*)character, &character->unk80);
+        __m128* perspectiveMatrix = (__m128*)character->unk80;
+        perspectiveMatrix[0] = _mm_loadu_ps(&info->unk60);
+        perspectiveMatrix[1] = _mm_loadu_ps(&info->unk70);
+        perspectiveMatrix[2] = _mm_loadu_ps(&info->unk80);
+        perspectiveMatrix[3] = _mm_loadu_ps(&info->unk90);
+        unkE0 = info->unkE0;
+    }
+
+    if ((unkE0 & 0x1F) != 0) {
+        if (isType4 && (unkE0 & 0x1C) != 0)
+            (*(void(__fastcall**)(char*))(*(char**)character + 0x2C0))((char*)character);
+
+        (*(void(__fastcall**)(char*, void*))(*(char**)character + 0x40))((char*)character, nullptr);
+
+        Mat23 m65;
+        m65.m[0] = character->unk58;
+        m65.m[1] = character->unk5C;
+        m65.m[2] = character->unk60;
+        m65.m[3] = character->unk64;
+        m65.m[4] = character->unk68;
+        m65.m[5] = character->unk6C;
+
+        float v61_f[2];
+        double newX = 0.0;
+        double unk00, unk08;
+        uint16_t variableFlags;
+
+        if (isType4 && (*(uint8_t*)&info->unkE0 & 3) != 0) {
+            (*(void(__fastcall**)(char*, float*, char*))(*(char**)character + 0x2C8))((char*)character, v61_f, (char*)info);
+            variableFlags = info->unkE0;
+            unk00 = v61_f[0];
+            unk08 = v61_f[1];
+        } else {
+            if ((*(uint8_t*)&info->unkE0 & 1) != 0)
+                unk00 = info->unk00;
+            else
+                unk00 = newX;
+            variableFlags = info->unkE0;
+            if ((variableFlags & 2) != 0)
+                unk08 = info->unk08;
+            else
+                unk08 = newX;
+        }
+
+        if ((variableFlags & 0xC) != 0 || (variableFlags & 0x10) != 0) {
+            Struct_140cf7330_v43* unkD8 = (Struct_140cf7330_v43*)character->unkD8;
+            Mat23 m67_2d;
+            m67_2d.m[0] = unkD8->unk20;
+            m67_2d.m[1] = unkD8->unk24;
+            m67_2d.m[2] = m65.m[2];
+            m67_2d.m[3] = unkD8->unk2C;
+            m67_2d.m[4] = unkD8->unk30;
+            m67_2d.m[5] = m65.m[5];
+
+            double curRot = GMatrix2D_GetRotation(&m67_2d);
+            double curSX = GMatrix2D_GetXScale(&m67_2d);
+            double curSY = GMatrix2D_GetYScale(&m67_2d);
+
+            Struct_140cf7330_v43* geometryData = (Struct_140cf7330_v43*)character->unkD8;
+            double v50_rad = geometryData->unk18 * DAT_141a237f8 / DAT_141987510;
+            double currentScaleX = geometryData->unk08 / kDouble_100;
+            double currentScaleY = geometryData->unk10 / kDouble_100;
+
+            double newRotation = ((*(uint8_t*)&info->unkE0 & 4) != 0) ? info->unk10 : sub_140d0b210();
+            if (!is_nan_bits(newRotation)) {
+                double wrappedRotation = fmod(newRotation, DAT_141a23800);
+                double unk18 = wrappedRotation;
+                if (wrappedRotation > DAT_141987510) {
+                    unk18 = wrappedRotation + DAT_141a23818;
+                } else if (DAT_141a23810 > unk18) {
+                    unk18 = unk18 + DAT_141a23800;
+                }
+                ((Struct_140cf7330_unkD8*)character->unkD8)->unk18 = unk18;
+                v50_rad = unk18 * DAT_141a237f8 / DAT_141987510;
+            }
+
+            double newScaleX = ((*(uint8_t*)&info->unkE0 & 8) != 0) ? (info->unk18 / kDouble_100) : sub_140d0b210();
+            if (!is_nan_bits(newScaleX) && !is_inf_bits(newScaleX) && newScaleX != currentScaleX) {
+                Struct_140cf7330_d8* d8 = (Struct_140cf7330_d8*)character->unkD8;
+                d8->unk08 = *(uint64_t*)&info->unk18;
+                if (curSX == 0.0) {
+                    if (newScaleX > DAT_141a23808)
+                        newScaleX = 0.0;
+                    curSX = kDouble_1;
+                }
+                currentScaleX = newScaleX;
+            }
+
+            double newScaleY = ((*(uint8_t*)&info->unkE0 & 0x10) != 0) ? (info->unk20 / kDouble_100) : sub_140d0b210();
+            if (!is_nan_bits(newScaleY) && !is_inf_bits(newScaleY) && newScaleY != currentScaleY) {
+                Struct_140cf7330_d8* d8 = (Struct_140cf7330_d8*)character->unkD8;
+                d8->unk10 = *(uint64_t*)&info->unk20;
+                if (curSY == 0.0) {
+                    if (newScaleY > DAT_141a23808)
+                        newScaleY = 0.0;
+                    curSY = kDouble_1;
+                }
+                currentScaleY = newScaleY;
+            }
+
+            float arg2 = currentScaleX / curSX;
+            float arg3 = currentScaleY / curSY;
+            float arg4 = v50_rad - curRot;
+            GFxASCharacter_MatrixScaleAndRotate2x2(m67_2d.m, arg2, arg3, arg4);
+
+            m65.m[0] = m67_2d.m[0];
+            m65.m[1] = m67_2d.m[1];
+            m65.m[2] = m67_2d.m[2];
+            m65.m[3] = m67_2d.m[3];
+            m65.m[4] = m67_2d.m[4];
+            m65.m[5] = m67_2d.m[5];
+        }
+
+        double positionValue = ((*(uint8_t*)&info->unkE0 & 1) != 0) ? unk00 : sub_140d0b210();
+        if (!is_nan_bits(positionValue)) {
+            if (is_inf_bits(positionValue))
+                positionValue = 0.0;
+            int32_t x_twips = floor(positionValue * kDouble_20);
+            *(int32_t*)character->unkD8 = x_twips;
+            m65.m[2] = *(int32_t*)character->unkD8;
+        }
+
+        double newY = ((*(uint8_t*)&info->unkE0 & 2) != 0) ? unk08 : sub_140d0b210();
+        if (!is_nan_bits(newY)) {
+            if (is_inf_bits(newY))
+                newY = 0.0;
+            int32_t y_twips = floor(newY * kDouble_20);
+            ((Struct_140cf7330_unkD8*)character->unkD8)->unk04 = y_twips;
+            m65.m[5] = ((Struct_140cf7330_unkD8*)character->unkD8)->unk04;
+        }
+
+        if (GMatrix2D_IsValid(&m65)) {
+            character->unk58 = m65.m[0];
+            character->unk5C = m65.m[1];
+            character->unk60 = m65.m[2];
+            character->unk64 = m65.m[3];
+            character->unk68 = m65.m[4];
+            character->unk6C = m65.m[5];
+        }
+
+        if (isType4) {
+            if ((*(uint8_t*)&info->unkE0 & 1) != 0) {
+                double product = unk00 * kDouble_20;
+                double roundedX = (product <= 0.0) ? (product - kDouble_0p5) : (product + kDouble_0p5);
+                *(int32_t*)character->unkD8 = roundedX;
+            }
+            if ((*(uint8_t*)&info->unkE0 & 2) != 0) {
+                double product = unk08 * kDouble_20;
+                double roundedY = (product <= 0.0) ? (product - kDouble_0p5) : (product + kDouble_0p5);
+                ((Struct_140cf7330_unkD8*)character->unkD8)->unk04 = roundedY;
+            }
+        }
+    }
+
+    return true;
+}

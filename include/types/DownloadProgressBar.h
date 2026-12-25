@@ -1,0 +1,83 @@
+// DownloadProgressBar -- layout inferred: bases from the exe's RTTI, fields from how
+// this codebase's functions of the class access `this` (unk<offset>; types as accessed); sizeof is the
+// size of its allocation. First generated from CommonLib-based layout data; hand-maintained since
+// CLASS MODE: virtual slots and the methods of src/game/misc/DownloadProgressBar.cpp, src/game/interface/menus/DownloadProgressBar.cpp;
+// keep it in step with the class file.
+// REAL BASES: UI_element at 00 as the exe's RTTI records them; their members and
+// virtual slots are inherited, not repeated here.
+// inherit.py: bases at UI_element=0
+#pragma once
+#include <stddef.h>
+#include <stdint.h>
+#include "types/_nested.h"
+#include "skd.h"
+#include "types/UI_element.h"
+
+struct UI_image;
+struct DownloadProgressBar;
+
+struct DownloadProgressBar_vtbl {
+    /* 000 */ void* vf0;
+    /* 001 */ void* vf1;
+    /* 002 */ void* vf2;
+    /* 003 */ void* vf3;
+    /* 004 */ void* vf4;
+    /* 005 */ void* vf5;
+    /* 006 */ void* vf6;
+    /* 007 */ void* vf7;
+    /* 008 */ void* vf8;
+    /* 009 */ void* vf9;
+    /* 00A */ void* vfA;
+    /* 00B */ void* vfB;
+    /* 00C */ void* vfC;
+    /* 00D */ void* vfD;
+};
+static_assert(sizeof(DownloadProgressBar_vtbl) == 0x70, "DownloadProgressBar vtable");
+
+struct DownloadProgressBar : public UI_element {
+    // virtual functions in retail slot order (implicit vtable pointer at 00)
+    virtual ~DownloadProgressBar();              // slot 000
+    virtual int64_t vf2() override;                     // slot 002  retail: sub_1415c3740
+    virtual void vf3() override;                        // slot 003  retail: sub_1415c3700
+
+    // flat union member was: const DownloadProgressBar_vtbl* vtbl;         // classhdr: vtable access
+
+    unsigned char _pad_50[0x8];
+    void* unk58;                              // 58
+    UI_image* unk60;                          // 60  (retail code: UI_image)
+    uint32_t unk68;                           // 68  std::uint32_t
+    uint32_t unk6C;                           // 6C  std::uint32_t
+    uint8_t unk70;                            // 70  std::uint8_t
+    unsigned char _pad_71[0x7];
+    clib::BSString unk78;                     // 78  BSString
+    clib::BSTArray<void> unk88;               // 88  BSTArray<void>
+
+    // ---- class methods (classhdr.py) ----
+    SKD_METHOD void Update(float x);                    // sub_1415c3700
+    SKD_METHOD long long UpdateChildren();              // sub_1415c3740
+    SKD_METHOD void Destruct();                         // sub_1415c3cc0
+    SKD_METHOD DownloadProgressBar* Construct(char* parent /* src: GUESS (high) */);           // sub_1415c3db0
+    SKD_METHOD void Init();                             // sub_1415c39c0
+};
+
+static_assert(sizeof(DownloadProgressBar) == 0xA0, "DownloadProgressBar layout");
+static_assert(offsetof(DownloadProgressBar, visible) == 0x08, "DownloadProgressBar layout");
+static_assert(offsetof(DownloadProgressBar, enabled) == 0x09, "DownloadProgressBar layout");
+static_assert(offsetof(DownloadProgressBar, unk0A) == 0x0A, "DownloadProgressBar layout");
+static_assert(offsetof(DownloadProgressBar, left) == 0x0C, "DownloadProgressBar layout");
+static_assert(offsetof(DownloadProgressBar, top) == 0x10, "DownloadProgressBar layout");
+static_assert(offsetof(DownloadProgressBar, right) == 0x14, "DownloadProgressBar layout");
+static_assert(offsetof(DownloadProgressBar, bottom) == 0x18, "DownloadProgressBar layout");
+static_assert(offsetof(DownloadProgressBar, unk20) == 0x20, "DownloadProgressBar layout");
+static_assert(offsetof(DownloadProgressBar, unk28) == 0x28, "DownloadProgressBar layout");
+static_assert(offsetof(DownloadProgressBar, button3) == 0x30, "DownloadProgressBar layout");
+static_assert(offsetof(DownloadProgressBar, childrenBegin) == 0x38, "DownloadProgressBar layout");
+static_assert(offsetof(DownloadProgressBar, childrenEnd) == 0x40, "DownloadProgressBar layout");
+static_assert(offsetof(DownloadProgressBar, childrenCapacityEnd) == 0x48, "DownloadProgressBar layout");
+static_assert(offsetof(DownloadProgressBar, unk58) == 0x58, "DownloadProgressBar layout");
+static_assert(offsetof(DownloadProgressBar, unk60) == 0x60, "DownloadProgressBar layout");
+static_assert(offsetof(DownloadProgressBar, unk68) == 0x68, "DownloadProgressBar layout");
+static_assert(offsetof(DownloadProgressBar, unk6C) == 0x6C, "DownloadProgressBar layout");
+static_assert(offsetof(DownloadProgressBar, unk70) == 0x70, "DownloadProgressBar layout");
+static_assert(offsetof(DownloadProgressBar, unk78) == 0x78, "DownloadProgressBar layout");
+static_assert(offsetof(DownloadProgressBar, unk88) == 0x88, "DownloadProgressBar layout");

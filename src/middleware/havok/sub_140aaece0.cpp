@@ -1,0 +1,11 @@
+// name: hkOstream::hkOstream_FromFile  // src: GUESS (confidence: medium) (opens the file through slot 4 of the global hkFileSystem and keeps the writer; bhkWorld::SaveSnapshot uses it)
+#include "types/hkOstream.h"
+#include <windows.h>
+extern "C" char DAT_1419bf0a0[];
+extern "C" void* DAT_14325a8a0;
+extern "C" hkOstream* sub_140aaece0(hkOstream* p) {
+    *(unsigned int*)&p->memSizeAndFlags = 0x1ffff;
+    *(void**)p = DAT_1419bf0a0;
+    *(void**)&p->writer = (*(void* (**)(void*))(*(char**)DAT_14325a8a0 + 0x20))(DAT_14325a8a0);
+    return p;
+}

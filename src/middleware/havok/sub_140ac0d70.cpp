@@ -1,0 +1,80 @@
+// name: hkScanReportUtil::calcRootBlocks  // src: HAVOK_SDK (between matched neighbours of the same object 0.904, 2 matched callees agree; the same declaration in the 2010.2.0-r1 x86 libraries; declared static void hkScanReportUtil::calcRootBlocks(hkArray<hkTrackerScanSnapshot::Block const *,hkContainerHeapAllocator> const &,hkArray<hkTrackerScanSnapshot::Block const *,hkContainerHeapAllocator> &))
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_140ac0d70: zero out-count, sort-fill via helpers, then compact array keeping elements outside a span test
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140ac0d70_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140ac0d70_v11 {
+    unsigned char _pad_0[0x8];
+    unsigned long long unk08;  // 08
+};
+static_assert(sizeof(Struct_140ac0d70_v11) == 0x10, "Struct_140ac0d70_v11 layout");
+}
+
+namespace {
+// Struct_140ac0d70_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140ac0d70_a1 {
+    void* unk00;                        // 00
+    unsigned int unk08;                 // 08
+    unsigned char _pad_C[0x4];
+};
+static_assert(sizeof(Struct_140ac0d70_a1) == 0x10, "Struct_140ac0d70_a1 layout");
+}
+
+namespace {
+// Struct_140ac0d70_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140ac0d70_a2 {
+    void* unk00;                        // 00
+    int unk08;                          // 08
+    unsigned char _pad_C[0x4];
+};
+static_assert(sizeof(Struct_140ac0d70_a2) == 0x10, "Struct_140ac0d70_a2 layout");
+}
+
+namespace {
+// Struct_140ac0d70_v7: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140ac0d70_v7 {
+    unsigned char _pad_0[0x8];
+    unsigned long long unk08;           // 08
+    unsigned long long unk10;           // 10
+};
+static_assert(sizeof(Struct_140ac0d70_v7) == 0x18, "Struct_140ac0d70_v7 layout");
+}
+extern "C" char DAT_1420bce08[];
+extern "C" void hkArrayBase_hkTrackerScanSnapshot_Block_const_insertAt(void* self, void* tbl, unsigned int zero, void* data, int count);  // 140ac1eb0
+extern "C" void hkAlgorithm_quickSortRecursive_b9860(void* arr, unsigned int start, unsigned int last, void* cmp);  // 140ab9860
+extern "C" void IsBefore_c1e10(void);  // 140ac1e10
+
+extern "C" long long sub_140ac0d70(Struct_140ac0d70_a1* blocks, Struct_140ac0d70_a2* rootBlocks) {
+    rootBlocks->unk08 = 0;
+    long long result = blocks->unk08;
+    if ((int)result > 0) {
+        hkArrayBase_hkTrackerScanSnapshot_Block_const_insertAt(rootBlocks, hkContainerHeapAllocator_s_alloc, 0, blocks->unk00, result);
+        int unk08 = rootBlocks->unk08;
+        if (unk08 > 1)
+            hkAlgorithm_quickSortRecursive_b9860(rootBlocks->unk00, 0, unk08 - 1, reinterpret_cast<void*>(IsBefore_c1e10));
+        result = (long long)rootBlocks->unk00;
+        int uniqueCount = 1;
+        int index = 1;
+        Struct_140ac0d70_v7* currentRoot = (Struct_140ac0d70_v7*)((long long*)rootBlocks->unk00)[0];
+        if (rootBlocks->unk08 > 1) {
+            long long writeIndex = 1;
+            long long innerIndex = 1;
+            do {
+                unsigned long long rootStart = currentRoot->unk08;
+                Struct_140ac0d70_v11* candidate = (Struct_140ac0d70_v11*)((long long*)rootBlocks->unk00)[innerIndex];
+                unsigned long long candidateStart = candidate->unk08;
+                if (candidateStart < rootStart || candidateStart >= currentRoot->unk10 + rootStart) {
+                    ++uniqueCount;
+                    ((long long*)rootBlocks->unk00)[writeIndex++] = (long long)candidate;
+                    currentRoot = (Struct_140ac0d70_v7*)candidate;
+                }
+                ++index;
+                ++innerIndex;
+            } while (index < rootBlocks->unk08);
+        }
+        rootBlocks->unk08 = uniqueCount;
+    }
+    return result;
+}

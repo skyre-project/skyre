@@ -1,0 +1,38 @@
+// name: std::_Func_impl_no_alloc::_Do_call_1405ae4b0  // src: EXE (RTTI: vtable slot 2 of std::_Func_impl_no_alloc<>)
+// sub_1405ae4b0: conditional stack-buffer init, refcount decrement at this+0x48, and tail virtual call via this+0x40 when count reaches zero.
+
+namespace {
+// Struct_1405ae4b0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1405ae4b0_a1 {
+    unsigned char _pad_0[0x40];
+    void* unk40;                        // 40
+    void* unk48;                        // 48
+};
+static_assert(sizeof(Struct_1405ae4b0_a1) == 0x50, "Struct_1405ae4b0_a1 layout");
+}
+extern "C" void BSPlatform_BSUserContent_ctor_84ba0(void* self, void* arg);  // 140584ba0
+extern "C" void sub_140586cf0(void* self);
+extern "C" void BSPlatform_BSUserContent_dtor_5d0f0(void* self);  // 14125d0f0
+extern "C" void operator_delete_sized();  // 1415a743c
+extern "C" void std_Xbad_function_call();  // 1415a6bb3
+
+extern "C" void sub_1405ae4b0(Struct_1405ae4b0_a1* self /* src: GUESS (medium) */, int* a2, void* unusedArg /* src: GUESS (low) */, void* a4) {
+    unsigned long long v8[87];
+    if (*a2 == 0) {
+        BSPlatform_BSUserContent_ctor_84ba0(v8, a4);
+        sub_140586cf0(v8);
+        BSPlatform_BSUserContent_dtor_5d0f0(v8);
+    }
+    int* result = (int*)self->unk48;
+    --*result;
+    int* unk48 = (int*)self->unk48;
+    if (*unk48 == 0) {
+        ((void (*)(void*, int))operator_delete_sized)(unk48, 4);
+        void* unk40 = self->unk40;
+        if (!unk40) {
+            std_Xbad_function_call();
+        }
+        (*(void* (**)(void*))(*(char**)unk40 + 0x10))(unk40);
+        return;
+    }
+}

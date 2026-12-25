@@ -1,0 +1,464 @@
+// name: hkbBehaviorGraph::generateInternal  // src: LE_MAP (?generateInternal@hkbBehaviorGraph@@QAEXAAVGenerateWorkingData@1@@Z, matched by unique string "Ttgive back to output pool")
+// sub_140acf480: Havok hkbBehaviorGraph output pool expansion and node generation loop
+#include "types/hkMemoryRouter.h"
+#include "types/hkbBehaviorGraph.h"
+#include <windows.h>
+#include <intrin.h>
+#include <stdint.h>
+#include "global_names.h"  // global names
+#include "types/hkbContext.h"
+
+namespace {
+// Struct_140acf480_outTarget: the fields this code uses; src: SHAPE (4 accesses, class not known)
+struct Struct_140acf480_outTarget {
+    unsigned char _pad_0[0x12];
+    unsigned short unk12;  // 12
+    unsigned char _pad_14[0x4];
+    int unk18;                          // 18
+    unsigned char unk1C;                // 1C
+};
+}
+
+namespace {
+// Struct_140acf480_outTarget_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140acf480_outTarget_b {
+    unsigned char _pad_0[0x4];
+    int unk04;  // 04
+};
+}
+
+namespace {
+// Struct_prof_log_cur: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_prof_log_cur {
+    unsigned char _pad_0[0x8];
+    unsigned int unk08;  // 08
+};
+}
+
+namespace {
+// Struct_prof_log2_cur: the fields this code uses; src: SHAPE (2 accesses, class not known)
+struct Struct_prof_log2_cur {
+    unsigned char _pad_0[0x8];
+    unsigned int unk08;  // 08
+    unsigned char _pad_C[0x4];
+    char* unk10;  // 10
+};
+}
+
+namespace {
+// Struct_140acf480_ptr: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140acf480_ptr {
+    unsigned char _pad_0[0x8];
+    int unk08;  // 08
+};
+}
+
+namespace {
+// Struct_140acf480_base: the fields this code uses; src: SHAPE (2 accesses, class not known)
+struct Struct_140acf480_base {
+    unsigned char _pad_0[0x58];
+    char* unk58;  // 58
+    unsigned char _pad_60[0x25];
+    unsigned char unk85;  // 85
+};
+}
+
+namespace {
+// Struct_140acf480_nodeArr_el: the fields this code uses; src: SHAPE (4 accesses, class not known)
+struct Struct_140acf480_nodeArr_el {
+    unsigned char unk00[0x6C];          // 00
+    int unk6C;                          // 6C
+    unsigned char _pad_70[0x15];
+    unsigned char unk85;                // 85
+    unsigned char _pad_86[0xA];         // 86
+};
+}
+
+namespace {
+// Struct_140acf480_unk40: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140acf480_unk40 {
+    unsigned char _pad_0[0x98];
+    void* unk98;  // 98
+};
+static_assert(sizeof(Struct_140acf480_unk40) == 0xA0, "Struct_140acf480_unk40 layout");
+}
+
+namespace {
+// Struct_140acf480_nodeArr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140acf480_nodeArr {
+    unsigned char _pad_0[0x8];
+    int unk08;  // 08
+};
+static_assert(sizeof(Struct_140acf480_nodeArr) == 0xC, "Struct_140acf480_nodeArr layout");
+}
+
+namespace {
+// Struct_140acf480_childEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140acf480_childEntry {
+    unsigned char _pad_0[0x6C];
+    int unk6C;  // 6C
+    unsigned char _pad_70[0x10];
+    int unk80;  // 80
+    unsigned char _pad_84[0x1];
+    unsigned char unk85;  // 85
+    unsigned char _pad_86[0x2];
+};
+static_assert(sizeof(Struct_140acf480_childEntry) == 0x88, "Struct_140acf480_childEntry layout");
+}
+
+namespace {
+// Struct_140acf480_targetBuf: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140acf480_targetBuf {
+    unsigned char _pad_0[0x4];
+    int unk04;  // 04
+};
+static_assert(sizeof(Struct_140acf480_targetBuf) == 0x8, "Struct_140acf480_targetBuf layout");
+}
+
+namespace {
+// Struct_140acf480_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140acf480_a2 {
+    unsigned char _pad_0[0x20];
+    unsigned long long unk20;  // 20
+    unsigned char _pad_28[0x18];
+    Struct_140acf480_unk40* unk40;      // 40
+    void* unk48;                        // 48
+    void* unk50;                        // 50
+    unsigned char _pad_58[0x8];
+    void* unk60;  // 60
+    unsigned char _pad_68[0xC];
+    int unk74;  // 74
+};
+static_assert(sizeof(Struct_140acf480_a2) == 0x78, "Struct_140acf480_a2 layout");
+}
+
+namespace {
+// Struct_140acf480_nodeEntry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140acf480_nodeEntry {
+    unsigned char _pad_0[0x50];
+    unsigned long long unk50;           // 50
+    void* unk58;                        // 58
+    unsigned long long unk60;           // 60
+    unsigned char _pad_68[0x8];
+    int unk70;                          // 70
+    int unk74;                          // 74
+    unsigned char _pad_78[0xD];
+    unsigned char unk85;  // 85
+    unsigned char _pad_86[0x2];
+};
+static_assert(sizeof(Struct_140acf480_nodeEntry) == 0x88, "Struct_140acf480_nodeEntry layout");
+}
+
+namespace {
+struct Lifo {
+    void* unk0;
+    void* unk8;
+    int slabSize;
+    int pad14;
+    char* cur;
+    char* end;
+    void* firstNonLifoEnd;
+    char pad30[0x28];
+    void* extAlloc;
+};
+
+struct ArrData {
+    void** data;
+    int size;
+    int capacityAndFlags;
+};
+
+struct OutSlot {
+    int* ptr;
+    char allocated;
+};
+}  // namespace
+
+extern "C" unsigned long DAT_14325a8e0;
+extern "C" unsigned long DAT_14325a844;
+extern "C" void** DAT_1420bce08;
+extern "C" char DAT_1419c09c0[];
+
+extern "C" void* hkLifoAllocator_allocateFromNewSlab(Lifo* self, int n0);  // 140aa31a0
+extern "C" void hkLifoAllocator_slowBlockFree(Lifo* self, void* p, int n);  // 140aa3430
+extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
+extern "C" void hkMemoryAllocator_SizedHeaderFree(void* alloc, void* p);  // 140aa3a70
+extern "C" int hkbBindable_copyVariablesToMembers(char* self, void* arg, bool only);  // 140adba30
+extern "C" void CopyRecordDataPlanes(void* a1, void* a2);  // 140aeb760
+
+namespace {
+__forceinline void* tls_alloc(int size, int& outSize, void*& outPtr) {
+    Lifo* lifo = (Lifo*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    void* cur = lifo->cur;
+    char* next = (char*)cur + size;
+    outSize = size;
+    outPtr = cur;
+    if (size > lifo->slabSize || (uintptr_t)next > (uintptr_t)lifo->end) {
+        cur = hkLifoAllocator_allocateFromNewSlab(lifo, size);
+        outPtr = cur;
+    } else {
+        lifo->cur = next;
+    }
+    return cur;
+}
+
+__forceinline void tls_free(int size, void* ptr) {
+    Lifo* lifo = (Lifo*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    int aligned = (size + 0xF) & ~0xF;
+    if (size > lifo->slabSize || (char*)ptr + aligned != lifo->cur || lifo->firstNonLifoEnd == ptr) {
+        hkLifoAllocator_slowBlockFree(lifo, ptr, aligned);
+    } else {
+        lifo->cur = (char*)ptr;
+    }
+}
+
+__forceinline void prof_log(const char* tag) {
+    uint64_t* tls = (uint64_t*)TlsGetValue(hkMonitorStream_m_instance);
+    uint64_t cur = tls[1];
+    if (cur < tls[3]) {
+        *(const char**)cur = tag;
+        uint64_t tsc = __rdtsc();
+        *(uint32_t*)&((Struct_prof_log_cur*)cur)->unk08 = tsc;
+        tls[1] = cur + 0x10;
+    }
+}
+
+__forceinline void prof_log2(const char* tag1, const char* tag2) {
+    uint64_t* tls = (uint64_t*)TlsGetValue(hkMonitorStream_m_instance);
+    uint64_t cur = tls[1];
+    if (cur < tls[3]) {
+        *(const char**)cur = tag1;
+        *(const char**)&((Struct_prof_log2_cur*)cur)->unk10 = tag2;
+        uint64_t tsc = __rdtsc();
+        *(uint32_t*)&((Struct_prof_log2_cur*)cur)->unk08 = tsc;
+        tls[1] = cur + 0x18;
+    }
+}
+}  // namespace
+
+extern "C" void sub_140acf480(hkbBehaviorGraph* a1, Struct_140acf480_a2* data /* name src: FO4_PDB */) {
+    prof_log("Ttexpand output pool");
+
+    int rawSize = **(int**)data->unk50;
+    int allocSize1 = ((rawSize & ~0xF) + 0x7F) & ~0x7F;
+    int savedSize1;
+    void* savedPtr1;
+    int* buf = (int*)tls_alloc(allocSize1, savedSize1, savedPtr1);
+
+    *buf = rawSize;
+    int* dst = buf + 2;
+    int** srcPtrPtr = (int**)data->unk50;
+    OutSlot slot;
+    slot.ptr = buf;
+    slot.allocated = 0;
+
+    int* src = *srcPtrPtr;
+    int64_t count = src[1];
+    int loops = (((int)count + 1) << 4) >> 4;
+    do {
+        int v1 = src[1];
+        dst += 4;
+        int v2 = src[2];
+        --loops;
+        int v3 = src[3];
+        int v0 = src[0];
+        src += 4;
+        dst[-6] = v0;
+        dst[-5] = v1;
+        dst[-4] = v2;
+        dst[-3] = v3;
+    } while (loops > 0);
+
+    if ((int)count > 0) {
+        int64_t rem = count;
+        int64_t off = 0;
+        do {
+            off += 0x10;
+            ((Struct_140acf480_ptr*)((char*)slot.ptr + off))->unk08 = 0;
+            --rem;
+        } while (rem != 0);
+    }
+
+    ArrData* arr = (ArrData*)data;
+    if (arr->size == (arr->capacityAndFlags & 0x3FFFFFFF)) {
+        hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, arr, 8);
+    }
+    arr->data[arr->size++] = &slot;
+
+    prof_log(str_Et);
+
+    int prefetchIdx = data->unk74;
+    Struct_140acf480_nodeArr* nodeArr = (Struct_140acf480_nodeArr*)*(uint64_t**)&data->unk40->unk98;
+    int numNodes = nodeArr->unk08;
+
+    if (prefetchIdx < numNodes) {
+        while (true) {
+            int64_t curIdx = data->unk74;
+            if ((int)curIdx == prefetchIdx) {
+                bool found = false;
+                int nextIdx = (int)curIdx + 1;
+                if (nextIdx >= numNodes) {
+                    prefetchIdx = -1;
+                } else {
+                    int64_t offset = 0x90LL * nextIdx;
+                    while (!found) {
+                        char* base = (char*)*(uint64_t*)nodeArr;
+                        if (*(uint8_t*)&((Struct_140acf480_base*)((char*)base + offset))->unk85 != 0) {
+                            _mm_prefetch(((Struct_140acf480_base*)((char*)base + offset))->unk58, _MM_HINT_T0);
+                            prefetchIdx = nextIdx;
+                            found = true;
+                        }
+                        ++nextIdx;
+                        offset += 0x90;
+                        if (nextIdx >= numNodes) {
+                            if (!found) {
+                                prefetchIdx = -1;
+                            }
+                            break;
+                        }
+                    }
+                }
+            }
+
+            Struct_140acf480_nodeEntry* nodeEntry = (Struct_140acf480_nodeEntry*)&((Struct_140acf480_nodeArr_el*)(*(uint64_t*)nodeArr))[curIdx];
+            if (nodeEntry->unk85 == 0) {
+                data->unk74 = (int)curIdx + 1;
+            } else {
+                char* nodeObj = (char*)nodeEntry->unk58;
+                int numChildren = nodeEntry->unk70;
+                bool reusedOutput = false;
+                void** outTarget = nullptr;
+
+                if ((int)curIdx == numNodes - 1) {
+                    outTarget = (void**)data->unk50;
+                } else {
+                    if (numChildren == 1) {
+                        bool canReuse = (*(bool (**)(char*))(*(uint64_t*)nodeObj + 0xC0))(nodeObj);
+                        if (canReuse) {
+                            int* idxTable = *(int**)a1->activeNodesChildrenIndices.unk00;
+                            int64_t childIdx = idxTable[nodeEntry->unk74];
+                            if (((Struct_140acf480_nodeArr_el*)(*(uint64_t*)nodeArr))[childIdx].unk6C == 1) {
+                                reusedOutput = true;
+                                outTarget = (void**)((void**)data->unk20)[childIdx];
+                                goto have_output;
+                            }
+                        }
+                    }
+
+                    int poolSize = arr->size;
+                    outTarget = (void**)((void**)data->unk20)[data->unk74];
+                    if (poolSize != 0) {
+                        if (!outTarget) {
+                            int newSize = poolSize - 1;
+                            outTarget = (void**)arr->data[newSize];
+                            arr->size = newSize;
+                            int subIdx = 0;
+                            Struct_140acf480_targetBuf* targetBuf = (Struct_140acf480_targetBuf*)*outTarget;
+                            if (targetBuf->unk04 > 0) {
+                                int64_t byteOff = 0;
+                                do {
+                                    ((Struct_140acf480_outTarget*)((char*)(*outTarget) + byteOff))->unk18 = 0;
+                                    *(uint8_t*)&((Struct_140acf480_outTarget*)((char*)(*outTarget) + byteOff))->unk1C &= ~1u;
+                                    if ((*(uint8_t*)&((Struct_140acf480_outTarget*)((char*)(*outTarget) + byteOff))->unk1C & 6) != 0) {
+                                        *(uint16_t*)&((Struct_140acf480_outTarget*)((char*)(*outTarget) + byteOff))->unk12 = 0;
+                                    }
+                                    ++subIdx;
+                                    byteOff += 0x10;
+                                } while (subIdx < ((Struct_140acf480_outTarget_b*)(*outTarget))->unk04);
+                            }
+                            CopyRecordDataPlanes(data->unk50, outTarget);
+                        }
+                    } else if (!outTarget) {
+                        sub_140acf480(a1, data);
+                        break;
+                    }
+                }
+
+            have_output:
+                int allocSize2 = (numChildren * 8 + 0x7F) & ~0x7F;
+                int savedSize2;
+                void* savedPtr2;
+                void** childOutputs = (void**)tls_alloc(allocSize2, savedSize2, savedPtr2);
+
+                int cIdx = 0;
+                if (numChildren > 0) {
+                    void** writePtr = childOutputs;
+                    do {
+                        int* idxTable = *(int**)a1->activeNodesChildrenIndices.unk00;
+                        int64_t mappedIdx = idxTable[nodeEntry->unk74 + cIdx];
+                        if (*(uint8_t*)&((Struct_140acf480_nodeArr_el*)(*(uint64_t*)nodeArr))[mappedIdx].unk85 != 0) {
+                            *writePtr++ = ((void**)data->unk20)[mappedIdx];
+                        }
+                        ++cIdx;
+                    } while (cIdx < numChildren);
+                }
+
+                *(uint64_t*)&((hkbContext*)data->unk48)->behavior = nodeEntry->unk60;
+
+                prof_log2("Ltgenerate", "StCopyVariablesToMembers");
+                hkbBindable_copyVariablesToMembers(nodeObj, data->unk48, false);
+
+                prof_log("StGenerateFunction");
+                float* floatArr = (float*)data->unk60;
+                float fVal = floatArr ? floatArr[data->unk74] : 0.0f;
+                (*(void (**)(char*, void*, void**, void*, float))(*(uint64_t*)nodeObj + 0xB8))(
+                    nodeObj, data->unk48, childOutputs, outTarget, fVal);
+
+                prof_log("StHandleOutput");
+                if (data->unk60 == nullptr) {
+                    void* handler = *(void**)&((hkbContext*)data->unk48)->generatorOutputListener;
+                    if (handler) {
+                        (*(void (**)(void*, uint64_t, void*))(*(uint64_t*)handler + 0x18))(
+                            handler, nodeEntry->unk50, outTarget);
+                    }
+                }
+
+                prof_log("lt");
+                ((void**)data->unk20)[data->unk74] = outTarget;
+
+                prof_log("Ttgive back to output pool");
+                int rIdx = 0;
+                if (numChildren > 0) {
+                    do {
+                        int* idxTable = *(int**)a1->activeNodesChildrenIndices.unk00;
+                        int64_t mappedIdx = idxTable[nodeEntry->unk74 + rIdx];
+                        Struct_140acf480_childEntry* childEntry = (Struct_140acf480_childEntry*)&((Struct_140acf480_nodeArr_el*)(*(uint64_t*)nodeArr))[mappedIdx];
+                        if (childEntry->unk85 != 0) {
+                            int newCount = ++(childEntry->unk80);
+                            if (childEntry->unk6C == newCount) {
+                                childEntry->unk80 = 0;
+                                if (!reusedOutput) {
+                                    int* idxTable2 = *(int**)a1->activeNodesChildrenIndices.unk00;
+                                    int64_t mappedIdx2 = idxTable2[nodeEntry->unk74 + rIdx];
+                                    void* childOut = ((void**)data->unk20)[mappedIdx2];
+                                    if (arr->size == (arr->capacityAndFlags & 0x3FFFFFFF)) {
+                                        hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, arr, 8);
+                                    }
+                                    arr->data[arr->size++] = childOut;
+                                }
+                            }
+                        }
+                        ++rIdx;
+                    } while (rIdx < numChildren);
+                }
+
+                prof_log(str_Et);
+                ++(data->unk74);
+                tls_free(savedSize2, savedPtr2);
+            }
+
+            numNodes = nodeArr->unk08;
+            if (data->unk74 >= numNodes) {
+                break;
+            }
+        }
+    }
+
+    if (slot.allocated != 0) {
+        int* toFree = slot.ptr;
+        hkMemoryRouter* lifo = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        hkMemoryAllocator_SizedHeaderFree(lifo->heap, toFree);
+    }
+
+    tls_free(savedSize1, savedPtr1);
+}

@@ -1,0 +1,49 @@
+// name: hkGeometryProcessing::PoolAllocator<hkgpMeshBase::Triangle, 32, hkContainerHeapAllocator>::~PoolAllocator<hkgpMeshBase::Triangle, 32, hkContainerHeapAllocator>  // src: HAVOK_SDK (between matched neighbours of the same object 0.946; the same declaration in the 2010.2.0-r1 x86 libraries; declared hkGeometryProcessing::PoolAllocator<hkgpMeshBase::Triangle,32,hkContainerHeapAllocator>::~PoolAllocator<hkgpMeshBase::Triangle,32,hkContainerHeapAllocator>(void))
+// locals: src: GUESS (confidence: medium) (named from their use)
+#include "types/hkMemoryAllocator.h"
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_141150b20_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141150b20_v3 {
+    unsigned char _pad_0[0x1010];
+    void* unk1010;  // 1010
+};
+static_assert(sizeof(Struct_141150b20_v3) == 0x1018, "Struct_141150b20_v3 layout");
+}
+
+namespace {
+// Struct_141150b20_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141150b20_v5 {
+    unsigned char _pad_0[0x1008];
+    void* unk1008;  // 1008
+};
+static_assert(sizeof(Struct_141150b20_v5) == 0x1010, "Struct_141150b20_v5 layout");
+}
+
+namespace {
+// Struct_141150b20_v2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_141150b20_v2 {
+    unsigned char _pad_0[0x1008];
+    void* unk1008;                      // 1008
+    void* unk1010;                      // 1010
+};
+static_assert(sizeof(Struct_141150b20_v2) == 0x1018, "Struct_141150b20_v2 layout");
+}
+extern "C" char DAT_1420bce08[];
+
+extern "C" void sub_141150b20(void** self) {
+    while (*self) {
+        Struct_141150b20_v2* object = (Struct_141150b20_v2*)*self;
+        Struct_141150b20_v3* unk1008 = (Struct_141150b20_v3*)object->unk1008;
+        void* unk1010 = object->unk1010;
+        if (unk1008)
+            unk1008->unk1010 = unk1010;
+        else
+            *self = unk1010;
+        Struct_141150b20_v5* nextBlock = (Struct_141150b20_v5*)object->unk1010;
+        if (nextBlock)
+            nextBlock->unk1008 = object->unk1008;
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->blockFree(object, 0x1020);
+    }
+}

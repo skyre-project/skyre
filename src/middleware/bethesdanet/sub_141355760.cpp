@@ -1,0 +1,23 @@
+// name: bnet::Mods::LookupCollectionRequest::Base::`scalar deleting destructor'_141355760  // src: GUESS (confidence: medium) (sets the vtable 141af4328, destroys the object and by the flag frees 0x23040 bytes; class named after the one behind it, LookupCollectionRequest)
+// sub_141355760: vtable set, optional callback on +0x23028, member/base dtors, conditional delete(this, 0x23040)
+#include "types/Struct_14134b620.h"
+#include <windows.h>
+#include <stdint.h>
+
+extern "C" char DAT_141af4328[];
+extern "C" void bnet_TextBuffers_Clear(void** self);  // 14128b600
+extern "C" void bnet_Request_dtor_283c0(char* self);  // 1413283c0
+extern "C" void operator_delete_sized();  // 1415a743c
+
+extern "C" void* sub_141355760(Struct_14134b620* p, char a2) {
+    p->unk00 = DAT_141af4328;
+    void (*fn)(void*) = *(void (**)(void*))(&p->unk23030);
+    if (fn)
+        fn(p->unk23028);
+    p->unk23028 = 0;
+    bnet_TextBuffers_Clear((void**)&p->unk21FB8);
+    bnet_Request_dtor_283c0((char*)p);
+    if ((a2 & 1) != 0)
+        ((void (*)(void*, unsigned))operator_delete_sized)(p, 0x23040u);
+    return p;
+}

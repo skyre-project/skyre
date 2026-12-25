@@ -1,0 +1,60 @@
+// name: bnet::Session::CredentialsAuthRequest::CredentialsAuthRequest  // src: GUESS (confidence: medium) (constructor: sets the vtable 141b168c0 and stores the arguments; class from url /login)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_141437000: builds the /login request (username/password/language fields) and releases a2[1].
+#include <intrin.h>
+
+namespace {
+// Struct_141437000_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141437000_a1 {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x21FB0];
+    unsigned char unk21FB8[0x8];  // 21FB8  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_141437000_a1) == 0x21FC0, "Struct_141437000_a1 layout");
+}
+
+namespace {
+// Struct_141437000_v12: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141437000_v12 {
+    char* unk00;                        // 00
+    unsigned char unk08[0x4];           // 08  src: SHAPE (embedded object: address only)
+    int unk0C;                          // 0C
+};
+static_assert(sizeof(Struct_141437000_v12) == 0x10, "Struct_141437000_v12 layout");
+}
+extern "C" void SessionTokenRequest_ctor(void*, const char*, int, void*, int);  // 14145a330
+extern "C" char DAT_141b168c0[];
+extern "C" void sub_1413d4330(long long param_1, void* param_2);
+extern "C" long long sub_141305380(long long);
+extern "C" void sub_1413d70e0(char* a, unsigned long long b);
+extern "C" void JsonWriter_BeginObject(char* self);  // 141301070
+extern "C" void JsonWriter_WriteTextMember(void* self, void* a, void* b);  // 14128ab20
+extern "C" unsigned int bnet_User_GetBaseLanguage_Locked(long long);  // 141305850
+extern "C" void bnet_GetLanguageTag_Thunk();  // 14128f360
+struct Q;
+extern "C" void JsonWriter_EndObject(Q* self);  // 1413010b0
+
+extern "C" void* sub_141437000(Struct_141437000_a1* self, long long* a2, void* a3, void* a4, void* a5) {
+    SessionTokenRequest_ctor(self, "/login", 0, a5, 0x10);
+    self->unk00 = DAT_141b168c0;
+    sub_1413d4330((long long)self, "username");
+    sub_1413d4330((long long)self, "password");
+    long long key = sub_141305380(*a2);
+    sub_1413d70e0((char*)self, key);
+    JsonWriter_BeginObject((char*)&self->unk21FB8);
+    JsonWriter_WriteTextMember(&self->unk21FB8, "username", a3);
+    JsonWriter_WriteTextMember(&self->unk21FB8, "password", a4);
+    unsigned int baseLanguage = bnet_User_GetBaseLanguage_Locked(*a2);
+    void* v11 = ((void* (*)(unsigned int))bnet_GetLanguageTag_Thunk)(baseLanguage);
+    JsonWriter_WriteTextMember(&self->unk21FB8, "language", v11);
+    JsonWriter_EndObject((Q*)&self->unk21FB8);
+    Struct_141437000_v12* controlBlock = (Struct_141437000_v12*)a2[1];
+    if (controlBlock) {
+        if (_InterlockedExchangeAdd((volatile long*)&controlBlock->unk08, -1) == 1) {
+            (*(void (**)(void*))(controlBlock->unk00))(controlBlock);
+            if (_InterlockedExchangeAdd((volatile long*)&controlBlock->unk0C, -1) == 1)
+                (*(void (**)(void*))(controlBlock->unk00 + 8))(controlBlock);
+        }
+    }
+    return self;
+}

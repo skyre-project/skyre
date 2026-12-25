@@ -1,0 +1,38 @@
+// name: GSysFile::Close  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.975; declared bool GSysFile::Close(void))
+// sub_140e9c000: virtual-guarded allocate of a refcounted object, swap into a1[2] (releasing the old one).
+#include "types/GMemoryHeap.h"
+#include "types/GSysFile.h"
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140e9c000_o: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140e9c000_o {
+    void* unk00;                        // 00
+    int unk08;                          // 08
+    unsigned char _pad_C[0x4];
+};
+static_assert(sizeof(Struct_140e9c000_o) == 0x10, "Struct_140e9c000_o layout");
+}
+extern "C" void RefCountImpl_Release(void*);  // 140cf3250
+extern "C" char DAT_1418ef390[];
+extern "C" char DAT_141a40808[];
+extern "C" GMemoryHeap* DAT_143275ae0;
+
+extern "C" char sub_140e9c000(GSysFile* a1) {
+    if (!((char (*)(void*))a1->vtbl->IsValid)(a1))
+        return 0;
+    (*(void (**)(void*))(*(char**)a1->pFile + 0x90))(a1->pFile);
+    Struct_140e9c000_o* o = (Struct_140e9c000_o*)GMemory_pGlobalHeap->vtbl->Alloc_A(GMemory_pGlobalHeap, 0x10, 0);
+    if (o) {
+        o->unk00 = GRefCountImplCore_vftable;
+        o->unk00 = DAT_141a40808;
+        o->unk08 = 1;
+    } else {
+        o = 0;
+    }
+    void* old = a1->pFile;
+    if (old)
+        RefCountImpl_Release(old);
+    *(void**)&a1->pFile = o;
+    return 1;
+}

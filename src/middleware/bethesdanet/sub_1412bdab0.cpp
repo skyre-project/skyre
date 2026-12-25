@@ -1,0 +1,80 @@
+// name: BSPlatform::BNet::UserContentManager::SearchContentAndWait  // src: GUESS (confidence: low) (clears holder array, invokes callback over result set, releases shared ctrl block, returns count)
+// sub_1412bdab0: clears holder array, invokes callback over result set, releases shared ctrl block, returns count.
+#include "types/Struct_1412bdab0.h"
+#include <intrin.h>
+
+namespace {
+// Struct_1412bdab0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1412bdab0_a2 {
+    unsigned char _pad_0[0x10];
+    unsigned int unk10;  // 10
+};
+static_assert(sizeof(Struct_1412bdab0_a2) == 0x14, "Struct_1412bdab0_a2 layout");
+}
+
+extern "C" void sub_1412c02c0(void* self, void* out, void* fn);
+extern "C" unsigned BSPlatform_BSAsyncRequestMap_Wait(unsigned long long key);  // 1412b2be0
+extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
+extern "C" char DAT_141ade898[];
+
+namespace {
+struct SpHold {
+    void* p;
+    void* c;
+    ~SpHold() {
+        char* c2 = (char*)c;
+        if (c2) {
+            if (_InterlockedExchangeAdd((volatile long*)(c2 + 8), -1) == 1) {
+                (*(void (**)(char*))(*(char**)c2))(c2);
+                if (_InterlockedExchangeAdd((volatile long*)(c2 + 0xc), -1) == 1)
+                    (*(void (**)(char*))(*(char**)c2 + 8))(c2);
+            }
+        }
+    }
+};
+struct FuncImpl {
+    void* vt;
+    void* a2;
+    unsigned* v15p;
+};
+}
+
+extern "C" unsigned sub_1412bdab0(void** a1, Struct_1412bdab0_a2* a2) {
+    unsigned v15 = 2;
+    if (*(void**)a2) {
+        unsigned n = a2->unk10;
+        if (n) {
+            char* p = (char*)*(void**)a2;
+            do {
+                (*(void (**)(void*, int))(*(char**)p))(p, 0);
+                p += 0x2a8;
+                --n;
+            } while (n);
+        }
+        BSTArrayHeapAllocator_Deallocate((void**)a2);
+        a2->unk10 = 0;
+    }
+    if (*(char**)a1 && (*(char**)a1)[0xa]) {
+        SpHold h;
+        h.p = a2;
+        h.c = &v15;
+        alignas(8) unsigned char impl_ff[0x40];  // frame_fix: retail frame object v12 (impl), class 25
+        typedef FuncImpl impl_ff_t;
+        impl_ff_t& impl = *reinterpret_cast<impl_ff_t*>(impl_ff + 0x0);
+        impl.vt = DAT_141ade898;
+        impl.a2 = a2;
+        impl.v15p = &v15;
+        *(void**)((char*)&impl + 0x38) = &impl;  // frame_fix: std::function _Impl -> its own storage
+        sub_1412c02c0(a1, &h, &impl);
+        Struct_1412bdab0* o = (Struct_1412bdab0*)h.p;
+        unsigned i = 0;
+        if (o->unk70) {
+            do {
+                BSPlatform_BSAsyncRequestMap_Wait(*(unsigned long long*)(o->unk60 + (size_t)i * 8));
+                i++;
+            } while (i < o->unk70);
+        }
+        v15 = o->unk50;
+    }
+    return v15;
+}

@@ -1,0 +1,63 @@
+// name: fk11_EntryVector::PushBack  // src: GUESS (confidence: low) (appends 0x218-byte element at end, copies fields and string, else reallocates via sub_141344a70)
+// sub_141349430: vector push_back for 0x218-byte element with string copy
+#include <stdint.h>
+
+namespace {
+// Struct_141349430_end: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141349430_end {
+    unsigned char _pad_0[0x8];
+    unsigned long long unk08;  // 08
+};
+static_assert(sizeof(Struct_141349430_end) == 0x10, "Struct_141349430_end layout");
+}
+
+namespace {
+// Struct_141349430_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_141349430_a1 {
+    unsigned char _pad_0[0x8];
+    long long unk08;                    // 08
+    long long unk10;                    // 10
+};
+static_assert(sizeof(Struct_141349430_a1) == 0x18, "Struct_141349430_a1 layout");
+}
+
+namespace {
+// Struct_141349430_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_141349430_a2 {
+    unsigned int unk00;  // 00
+    unsigned char _pad_4[0x4];
+    unsigned long long unk08;  // 08
+    unsigned char _pad_10[0x8];
+    unsigned long long unk18;  // 18
+};
+static_assert(sizeof(Struct_141349430_a2) == 0x20, "Struct_141349430_a2 layout");
+}
+
+namespace {
+// Struct_141349430_strDst: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_141349430_strDst {
+    unsigned char _pad_0[0x8];
+    unsigned long long unk08;           // 08
+    unsigned char unk10;                // 10
+    unsigned char _pad_11[0x7];
+};
+static_assert(sizeof(Struct_141349430_strDst) == 0x18, "Struct_141349430_strDst layout");
+}
+
+extern "C" void* std_vector_Emplace_reallocate_44a70(void* a1, void* a2, const void* a3);  // 141344a70
+extern "C" void FixedString_Append_47460(void* a1, const char* a2, unsigned long long a3);  // 141347460
+
+extern "C" void sub_141349430(Struct_141349430_a1* a1, Struct_141349430_a2* a2) {
+    Struct_141349430_end* end = (Struct_141349430_end*)a1->unk08;
+    if (a1->unk10 != (long long)end) {
+        *(uint32_t*)end = a2->unk00;
+        end->unk08 = a2->unk08;
+        Struct_141349430_strDst* strDst = (Struct_141349430_strDst*)((long long)end + 0x10);
+        strDst->unk08 = 0;
+        strDst->unk10 = 0;
+        FixedString_Append_47460(strDst, (const char*)((long long)a2 + 0x20), a2->unk18);
+        a1->unk08 += 0x218;
+    } else {
+        std_vector_Emplace_reallocate_44a70(a1, end, a2);
+    }
+}

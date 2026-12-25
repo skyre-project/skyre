@@ -1,0 +1,65 @@
+// name: GFx_SpriteLoadVariables  // src: SCALEFORM_SDK (the callees / constants / strings it shares with a function of a neighbour's object 0.600, 2 matched callees agree; declared void GFx_SpriteLoadVariables(GASFnCall const &))
+// ActionScript method handler parsing URL and optional GET/POST method string
+#include "types/GASFnCall.h"
+#include <stdint.h>
+#include <string.h>
+#include "types/Struct_140d0ac40.h"
+
+namespace {
+struct Obj {
+    char* str;
+    uint64_t pad;
+    int refCount;
+};
+
+extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
+extern "C" Struct_140d0ac40* GASString_ToLower(long long* a1, void** a2);
+extern "C" char* GASFnCall_Arg(char* a1, int a2);  // 140d0c7f0
+extern "C" long long* GASValue_ToStringImpl(char* v, long long* out, long long ctx, int base, char noMeta);  // 140d0ead0
+extern "C" void GFxMovieRoot_AddVarLoadQueueEntry_43520(long long a1, long long a2, const char* a3, int a4);  // 140d43520
+extern "C" long long GFx_SpriteGetTarget(char* self);  // 140d606c0
+
+}  // namespace
+extern "C" void sub_140d58690(GASFnCall* a1) {
+    long long v2 = GFx_SpriteGetTarget((char*)a1);
+    if (!v2)
+        return;
+
+    int argc = a1->NArgs;
+    if (argc <= 0)
+        return;
+
+    int method = 0;
+    if (argc > 1) {
+        long long ctx = (long long)a1->Env;
+        char* arg1 = GASFnCall_Arg((char*)a1, 1);
+        long long s1;
+        GASValue_ToStringImpl(arg1, &s1, ctx, -1, 0);
+        void* s2 = nullptr;
+        GASString_ToLower(&s1, &s2);
+        Obj* o1 = (Obj*)s1;
+        if (--o1->refCount == 0)
+            GASStringNode_ReleaseNode(o1);
+
+        Obj* o2 = (Obj*)s2;
+        const char* str = o2->str;
+        if (strcmp(str, "GET") == 0) {
+            method = 1;
+        } else if (strcmp(str, "POST") == 0) {
+            method = 2;
+        }
+        if (--o2->refCount == 0)
+            GASStringNode_ReleaseNode(o2);
+    }
+
+    long long ctx = (long long)a1->Env;
+    char* arg0 = GASFnCall_Arg((char*)a1, 0);
+    long long s0;
+    GASValue_ToStringImpl(arg0, &s0, ctx, -1, 0);
+    Obj* o0 = (Obj*)s0;
+    const char* url = o0->str;
+    long long target = (*(long long (**)(long long))(*(char**)v2 + 0xA8))(v2);
+    GFxMovieRoot_AddVarLoadQueueEntry_43520(target, v2, url, method);
+    if (--o0->refCount == 0)
+        GASStringNode_ReleaseNode(o0);
+}

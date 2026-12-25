@@ -1,0 +1,106 @@
+// name: GFxAmpFuncTreeItem::Read  // src: GUESS (confidence: medium) (reads a function tree node with its numbers and, by itself again, its children)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_140e5c8f0: read record header fields + array of child records from stream (a2), recursing per element.
+#include "types/GMemoryHeap.h"
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140e5c8f0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140e5c8f0_self {
+    unsigned char _pad_0[0x10];
+    unsigned long long unk10;           // 10
+    unsigned long long unk18;           // 18
+    unsigned long long unk20;           // 20
+    unsigned int unk28;                 // 28
+    unsigned char _pad_2C[0x4];
+    void* unk30;                        // 30
+    unsigned long long unk38;           // 38
+};
+static_assert(sizeof(Struct_140e5c8f0_self) == 0x40, "Struct_140e5c8f0_self layout");
+}
+
+namespace {
+// Struct_140e5c8f0_v16: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140e5c8f0_v16 {
+    void* unk00;                        // 00
+    unsigned long long unk08;           // 08
+    unsigned long long unk10;           // 10
+    unsigned long long unk18;           // 18
+    unsigned long long unk20;           // 20
+    unsigned long long unk28;           // 28
+    unsigned long long unk30;           // 30
+    unsigned long long unk38;           // 38
+    unsigned long long unk40;           // 40
+};
+static_assert(sizeof(Struct_140e5c8f0_v16) == 0x48, "Struct_140e5c8f0_v16 layout");
+}
+extern "C" char DAT_1418ef390[];
+extern "C" char DAT_141a3b338[];
+extern "C" GMemoryHeap* DAT_143275ae0;
+extern "C" void RefCountImpl_Release(void*);  // 140cf3250
+extern "C" void GArrayDataBase_GPtr_FuncTreeItem_ResizeNoConstruct(void* a1, void* a2, unsigned long long a3);  // 140deb630
+extern "C" void sub_140e5c8f0(void*, void**, unsigned int);
+
+extern "C" void sub_140e5c8f0(void* a1, void** a2, unsigned int a3) {
+    Struct_140e5c8f0_self* self = (Struct_140e5c8f0_self*)a1;
+    unsigned long long unk10 = 0;
+    (*(void (**)(void*, void*, int))((char*)*a2 + 0x50))(a2, &unk10, 8);
+    self->unk10 = unk10;
+
+    unsigned long long unk18 = 0;
+    (*(void (**)(void*, void*, int))((char*)*a2 + 0x50))(a2, &unk18, 8);
+    self->unk18 = unk18;
+
+    unsigned long long unk20 = 0;
+    (*(void (**)(void*, void*, int))((char*)*a2 + 0x50))(a2, &unk20, 8);
+    self->unk20 = unk20;
+
+    unsigned int unk28 = 0;
+    (*(void (**)(void*, void*, int))((char*)*a2 + 0x50))(a2, &unk28, 4);
+    self->unk28 = unk28;
+
+    unsigned int v24 = 0;
+    (*(void (**)(void*, void*, int))((char*)*a2 + 0x50))(a2, &v24, 4);
+    unsigned long long copy = v24;
+    unsigned long long unk38 = self->unk38;
+    GArrayDataBase_GPtr_FuncTreeItem_ResizeNoConstruct(&self->unk30, &self->unk30, v24);
+    if (copy > unk38) {
+        unsigned long long newChildCount = copy - unk38;
+        if (newChildCount) {
+            unsigned long long* q = (unsigned long long*)(self->unk30) + unk38;
+            for (unsigned long long k = 0; k < newChildCount; ++k)
+                q[k] = 0;
+        }
+    }
+
+    for (unsigned long long i = 0; i < self->unk38; ++i) {
+        int v25 = 2;
+        GMemoryHeap* mm = GMemory_pGlobalHeap;
+        Struct_140e5c8f0_v16* object = (Struct_140e5c8f0_v16*)mm->vtbl->AllocAutoHeap_E(mm, a1, 0x48, &v25);
+        if (object) {
+            object->unk08 = 0;
+            object->unk10 = 0;
+            object->unk18 = 0;
+            object->unk20 = 0;
+            object->unk28 = 0;
+            object->unk30 = 0;
+            object->unk38 = 0;
+            object->unk40 = 0;
+            object->unk00 = GRefCountImplCore_vftable;
+            *(unsigned int*)&object->unk08 = 1;
+            object->unk00 = DAT_141a3b338;
+            object->unk30 = 0;
+            object->unk38 = 0;
+            object->unk40 = 0;
+        } else {
+            object = 0;
+        }
+        char* base = (char*)self->unk30;
+        void* old = ((void**)base)[i];
+        void** slot = &((void**)base)[i];
+        if (old)
+            RefCountImpl_Release(old);
+        *slot = object;
+        sub_140e5c8f0(((void**)(self->unk30))[i], a2, a3);
+    }
+}

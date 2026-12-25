@@ -1,0 +1,113 @@
+// name: BSPlatform::BSContentDetails::GetRecords150  // src: GUESS (confidence: medium) (appends copies of 0x40-byte records from this+0x150 into the target BSTArray a2)
+// Reconstructed sub_1412760c0: appends copies of 0x40-byte records from this+0x150 into the target BSTArray a2.
+#include <stdint.h>
+#include <new>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_1412760c0_cur: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
+struct Struct_1412760c0_cur {
+    unsigned char _pad_0[0x28];
+    unsigned long long unk28;           // 28
+    char* unk30;                        // 30
+    unsigned char _pad_38[0x8];
+};
+static_assert(sizeof(Struct_1412760c0_cur) == 0x40, "Struct_1412760c0_cur layout");
+}
+
+namespace {
+// Struct_1412760c0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1412760c0_a1 {
+    unsigned char _pad_0[0x150];
+    char* unk150;  // 150
+    unsigned char _pad_158[0x8];
+    unsigned int unk160;  // 160
+    unsigned char _pad_164[0x4];
+};
+static_assert(sizeof(Struct_1412760c0_a1) == 0x168, "Struct_1412760c0_a1 layout");
+}
+
+namespace {
+// Struct_1412760c0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1412760c0_a2 {
+    unsigned char _pad_0[0x8];
+    unsigned int unk08;  // 08
+    unsigned char _pad_C[0x4];
+    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1412760c0_a2) == 0x18, "Struct_1412760c0_a2 layout");
+}
+
+namespace {
+// Struct_1412760c0_dst: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1412760c0_dst {
+    unsigned char _pad_0[0x28];
+    unsigned long long unk28;           // 28
+    unsigned char unk30[0x8];           // 30  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1412760c0_dst) == 0x38, "Struct_1412760c0_dst layout");
+}
+
+struct Rec {
+    char data[40];
+};
+struct BSStr {
+    void* p;
+    unsigned int len;
+};
+struct IAllocatorFunctor {
+    void* vtbl;
+    void* a;
+};
+
+extern "C" Rec* BSPlatform_ContentId_ContentId_Copy(Rec* dst, const Rec* src);  // 140584b00
+extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
+extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
+
+extern "C" char vtbl_1417e1408[];
+extern "C" char vtbl_1417e16e8[];
+extern "C" char DAT_141b58020;
+
+namespace {
+struct FunctorGuard {
+    IAllocatorFunctor f;
+    __forceinline FunctorGuard(void* arr) {
+        f.vtbl = vtbl_1417e16e8;
+        f.a = arr;
+    }
+    __forceinline ~FunctorGuard() {
+        f.vtbl = vtbl_1417e1408;
+    }
+};
+}
+
+extern "C" char* sub_1412760c0(Struct_1412760c0_a1* a1, Struct_1412760c0_a2* a2) {
+    Struct_1412760c0_cur* cur = (Struct_1412760c0_cur*)(a1->unk160 ? a1->unk150 : 0);
+    char* end;
+    while (true) {
+        unsigned int count = a1->unk160;
+        end = count ? (a1->unk150 + ((unsigned long long)count << 6)) : 0;
+        if ((char*)cur == end)
+            break;
+
+        unsigned int idx;
+        {
+            FunctorGuard fg(((char*)a2));
+            idx = BSTArrayBase_AddUninitialized((unsigned*)&a2->unk10, &fg.f, a2->unk08, 0x40);
+        }
+        if (idx != 0xFFFFFFFFu) {
+            Struct_1412760c0_dst* dst = (Struct_1412760c0_dst*)(*(char**)a2 + ((unsigned long long)idx << 6));
+            BSPlatform_ContentId_ContentId_Copy((Rec*)dst, (const Rec*)cur);
+            dst->unk28 = cur->unk28;
+            BSStr* s = (BSStr*)&dst->unk30;
+            s->p = 0;
+            s->len = 0;
+            const char* srcStr = cur->unk30;
+            if (!srcStr)
+                srcStr = &str_Empty_19;
+            BSString_Set_0d710(s, srcStr, 0);
+        }
+        ++cur;
+    }
+    return end;
+}

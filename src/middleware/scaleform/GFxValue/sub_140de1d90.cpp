@@ -1,0 +1,16 @@
+// name: GASBlurFilterObject::GASBlurFilterObject  // src: GUESS (confidence: medium) (constructor: GASBitmapFilterObject's with the kind of this filter, then its own vtables)
+// Constructor: base init via sub_140ddd540(this,a2,1,1), set vptrs at +0 and +0x20, return this.
+#include "types/GVClass_141a3a678.h"
+#include "types/GASBitmapFilterObject.h"
+// Opaque_140de1d90_a2: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_140de1d90_a2;
+extern "C" char DAT_141a3a678[];
+extern "C" char DAT_141a3a6c0[];
+extern "C" GASBitmapFilterObject* GASBitmapFilterObject_ctor(void* self, void* a2, int a3, int a4);  // 140ddd540
+
+extern "C" GVClass_141a3a678* sub_140de1d90(GVClass_141a3a678* self, Opaque_140de1d90_a2* a2) {
+    GASBitmapFilterObject_ctor(self, a2, 1, 1);
+    ((void**)self)[0] = DAT_141a3a678;
+    self->unk20 = DAT_141a3a6c0;
+    return self;
+}

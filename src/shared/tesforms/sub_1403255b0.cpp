@@ -1,0 +1,163 @@
+// name: BSScatterTable::Resize  // src: GUESS (confidence: medium) (doubles capacity, reinserts occupied nodes with free-slot probing and Brent-style chaining)
+// Rehash/grow of an open-addressed, Brent-style chained hash table (24-byte nodes): doubles capacity
+// (8 when empty), re-inserts every occupied old node.
+#include "types/Struct_140325110.h"
+#include <intrin.h>
+#include <stdlib.h>
+#include <errno.h>
+#include <string.h>
+
+namespace {
+// Struct_1403255b0_inlineNodes: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1403255b0_inlineNodes {
+    unsigned char _pad_0[0x10];
+    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1403255b0_inlineNodes) == 0x18, "Struct_1403255b0_inlineNodes layout");
+}
+
+namespace {
+// Struct_1403255b0_oldNodes: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1403255b0_oldNodes {
+    unsigned char _pad_0[0x10];
+    unsigned long long unk10;  // 10
+};
+static_assert(sizeof(Struct_1403255b0_oldNodes) == 0x18, "Struct_1403255b0_oldNodes layout");
+}
+
+namespace {
+// Struct_1403255b0_freeSlot_2: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1403255b0_freeSlot_2 {
+    unsigned char _pad_0[0x10];
+    char* unk10;  // 10
+};
+static_assert(sizeof(Struct_1403255b0_freeSlot_2) == 0x18, "Struct_1403255b0_freeSlot_2 layout");
+}
+
+namespace {
+// Struct_1403255b0_candidate: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1403255b0_candidate {
+    unsigned char _pad_0[0x10];
+    unsigned long long unk10;  // 10
+};
+static_assert(sizeof(Struct_1403255b0_candidate) == 0x18, "Struct_1403255b0_candidate layout");
+}
+
+namespace {
+// Struct_1403255b0_next: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1403255b0_next {
+    unsigned char _pad_0[0x10];
+    char* unk10;  // 10
+};
+static_assert(sizeof(Struct_1403255b0_next) == 0x18, "Struct_1403255b0_next layout");
+}
+
+namespace {
+// Struct_1403255b0_prev: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1403255b0_prev {
+    unsigned char _pad_0[0x10];
+    char* unk10;  // 10
+};
+static_assert(sizeof(Struct_1403255b0_prev) == 0x18, "Struct_1403255b0_prev layout");
+}
+
+namespace {
+struct Struct_1403255b0_freeSlot;
+}
+
+namespace {
+// Struct_1403255b0_homeNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1403255b0_homeNode {
+    unsigned int unk00;  // 00
+    unsigned char _pad_4[0xC];
+    Struct_1403255b0_freeSlot* unk10;  // 10
+};
+static_assert(sizeof(Struct_1403255b0_homeNode) == 0x18, "Struct_1403255b0_homeNode layout");
+}
+
+extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned key);  // 140ce2570
+
+extern "C" void sub_1403255b0(Struct_140325110* self /* src: GUESS (medium) */) {
+    unsigned oldCap = self->unk04;  // src: GUESS (medium)
+    Struct_1403255b0_oldNodes* oldNodes = (Struct_1403255b0_oldNodes*)*(char**)&self->unkD8;  // src: GUESS (medium)
+    unsigned newCap = 2u * oldCap;  // src: GUESS (medium)
+    if (!oldCap) newCap = 8;
+    self->unk04 = newCap;
+    Struct_1403255b0_inlineNodes* inlineNodes = (Struct_1403255b0_inlineNodes*)&self->unk18;  // src: GUESS (medium)
+    self->unk08 = newCap;
+    *(char**)&self->unkD8 = (char*)inlineNodes;
+    self->unk0C = newCap;
+    if (inlineNodes && newCap) {
+        // zero the chain/link field of every new node
+        char* clearPtr = (char*)&inlineNodes->unk10;  // src: GUESS (medium)
+        do {
+            *(unsigned long long*)clearPtr = 0;
+            clearPtr += 0x18;
+        } while (--newCap);
+    }
+    if (oldNodes && oldCap) {
+        do {
+            --oldCap;
+            if (oldNodes->unk10) {
+                unsigned hash;  // src: GUESS (medium)
+                BSCRC32_CRC_4Bytes(&hash, *(unsigned*)oldNodes);
+                char* nodes = (char*)self->unkD8;  // src: GUESS (medium)
+                if (nodes) {
+                    unsigned mask = self->unk04 - 1;  // src: GUESS (medium)
+                    Struct_1403255b0_homeNode* homeNode = (Struct_1403255b0_homeNode*)(nodes + 0x18ull * (hash & mask));  // src: GUESS (medium)
+                    if (homeNode->unk10) {
+                        unsigned freeCount = self->unk08;  // src: GUESS (medium)
+                        Struct_1403255b0_freeSlot_2* freeSlot = 0;  // src: GUESS (medium)
+                        if (freeCount) {
+                            // probe downward from the last free-slot cursor for an empty node
+                            unsigned probe = self->unk0C;  // src: GUESS (medium)
+                            do {
+                                probe = (probe - 1) & mask;
+                                self->unk0C = probe;
+                                Struct_1403255b0_candidate* candidate = (Struct_1403255b0_candidate*)(nodes + 0x18ull * probe);  // src: GUESS (medium)
+                                if (candidate->unk10) candidate = (Struct_1403255b0_candidate*)freeSlot;
+                                freeSlot = (Struct_1403255b0_freeSlot_2*)candidate;
+                            } while (!freeSlot);
+                            self->unk08 = freeCount - 1;
+                        }
+                        unsigned homeHash;  // src: GUESS (medium)
+                        BSCRC32_CRC_4Bytes(&homeHash, homeNode->unk00);
+                        char* mainPos = nodes + 0x18ull * ((self->unk04 - 1) & homeHash);  // src: GUESS (medium)
+                        if ((char*)homeNode == mainPos) {
+                            if (freeSlot) {
+                                memcpy(freeSlot, oldNodes, 0x18);
+                            } else {
+                                *_errno() = 0x16;
+                                _invalid_parameter_noinfo();
+                            }
+                            freeSlot->unk10 = (char*)homeNode->unk10;
+                            *(char**)&homeNode->unk10 = (char*)freeSlot;
+                        } else {
+                            // occupant is not in its main position: move it out, walk its chain to unlink it
+                            Struct_1403255b0_prev* prev = (Struct_1403255b0_prev*)mainPos;  // src: GUESS (medium)
+                            Struct_1403255b0_next* next = (Struct_1403255b0_next*)prev->unk10;  // src: GUESS (medium)
+                            while ((char*)next != (char*)homeNode) {
+                                prev = (Struct_1403255b0_prev*)next;
+                                next = (Struct_1403255b0_next*)next->unk10;
+                            }
+                            if (freeSlot) {
+                                memcpy(freeSlot, homeNode, 0x18);
+                            } else {
+                                *_errno() = 0x16;
+                                _invalid_parameter_noinfo();
+                            }
+                            prev->unk10 = (char*)freeSlot;
+                            memcpy(homeNode, oldNodes, 0x18);
+                            *(unsigned long long*)&homeNode->unk10 = self->unk10;
+                        }
+                    } else {
+                        memcpy(homeNode, oldNodes, 0x18);
+                        *(unsigned long long*)&homeNode->unk10 = self->unk10;
+                        --*(int*)&self->unk08;
+                    }
+                }
+            }
+            ++oldNodes;
+        } while (oldCap);
+    }
+}

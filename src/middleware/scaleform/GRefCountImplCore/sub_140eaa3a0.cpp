@@ -1,0 +1,33 @@
+// name: GFILEFile::GFILEFile_Open  // src: GUESS (confidence: high) (constructor: sets GFILEFile's vtable 141a41320, stores name and flags and opens the file)
+// sub_140eaa3a0: ctor-like init (vptr pair, refcount=1, sub-object at +0x10 from str, int at +0x28, finish call); returns this.
+#include <windows.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140eaa3a0_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140eaa3a0_p {
+    void* unk00;                        // 00
+    int unk08;                          // 08
+    unsigned char _pad_C[0x4];
+    unsigned char unk10[0x18];          // 10  src: SHAPE (embedded object: address only)
+    int unk28;                          // 28
+    unsigned char _pad_2C[0x4];
+};
+static_assert(sizeof(Struct_140eaa3a0_p) == 0x30, "Struct_140eaa3a0_p layout");
+}
+
+extern "C" char DAT_1418ef390[];
+extern "C" char DAT_141a41320[];
+extern "C" void** GString_ctor_fc860(void** out, const char* str);  // 140cfc860
+extern "C" void GFILEFile_init(void* self);  // 140eaacf0
+
+extern "C" void* sub_140eaa3a0(Struct_140eaa3a0_p* self, const char* s, int v) {
+    Struct_140eaa3a0_p* p = self;
+    p->unk00 = GRefCountImplCore_vftable;
+    p->unk08 = 1;
+    p->unk00 = DAT_141a41320;
+    GString_ctor_fc860((void**)&p->unk10, s);
+    p->unk28 = v;
+    GFILEFile_init(self);
+    return self;
+}

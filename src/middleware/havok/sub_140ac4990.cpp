@@ -1,0 +1,24 @@
+// name: hkMap0x10::hkMap_140ac4990  // src: GUESS (confidence: medium) (allocates 16 slots of 16 bytes and marks them as empty)
+#include "types/hkMemoryAllocator.h"
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140ac4990_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140ac4990_a1 {
+    void* unk00;                        // 00
+    unsigned int unk08;                 // 08
+    unsigned int unk0C;                 // 0C
+};
+static_assert(sizeof(Struct_140ac4990_a1) == 0x10, "Struct_140ac4990_a1 layout");
+}
+extern "C" char DAT_1420bce08[];
+extern "C" void BSTScatterTable_ClearEntries_c4bd0(void* self);  // 140ac4bd0
+
+extern "C" void* sub_140ac4990(Struct_140ac4990_a1* a1) {
+    void* v2 = ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->blockAlloc(0x100);
+    a1->unk08 = 0;
+    a1->unk00 = v2;
+    a1->unk0C = 0xF;
+    BSTScatterTable_ClearEntries_c4bd0(a1);
+    return a1;
+}

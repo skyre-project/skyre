@@ -1,0 +1,71 @@
+// name: BSResource::EntryDB::AddEntry  // src: GUESS (confidence: low) (spin-locked find-or-insert into embedded table at +0x110 with count and grow-at-half-load logic)
+// sub_14042eed0: lock-guarded table insert into a 192-byte scratch-initialised table (spin-lock at +0x1c).
+#include "types/Struct_140ec9c20.h"
+#include <windows.h>
+#include <intrin.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_14042eed0_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14042eed0_owner {
+    unsigned char _pad_0[0x110];
+    unsigned char unk110[0x8];  // 110  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_14042eed0_owner) == 0x118, "Struct_14042eed0_owner layout");
+}
+
+namespace {
+// Struct_14042eed0_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14042eed0_table {
+    unsigned char _pad_0[0x8];
+    unsigned int unk08;                 // 08
+    unsigned int unk0C;                 // 0C
+    unsigned int unk10;                 // 10
+    unsigned char _pad_14[0x8];
+    unsigned char unk1C[0x4];  // 1C  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_14042eed0_table) == 0x20, "Struct_14042eed0_table layout");
+}
+
+extern "C" char* sub_140ec7e70(void* self);
+extern "C" void sub_140ec7ee0(void*);
+extern "C" void BSResource_Table_FindOrCreateRecord(void* a1, void* a2, void* a3);  // 140ec83d0
+extern "C" void** BSResource_FindEntrySlot(char* a1, void* a2, void* a3);  // 140430500
+extern "C" void BSScatterTable_Compact_2f3a0(void* self);  // 14042f3a0
+extern "C" char DAT_1420b06a0[];
+
+namespace {
+struct Scratch {
+    char buf[192];
+    Scratch() { sub_140ec7e70(buf); }
+    ~Scratch() { sub_140ec7ee0(buf); }
+};
+}
+
+extern "C" __int64 sub_14042eed0(Struct_14042eed0_owner* owner /* src: GUESS (low) */, Struct_140ec9c20* key /* src: GUESS (low) */, void** value /* src: GUESS (low) */) {
+    Scratch s;  // src: GUESS (medium) RAII scratch buffer, destroyed on return
+    BSResource_Table_FindOrCreateRecord(s.buf, key, value);
+    Struct_14042eed0_table* table = (Struct_14042eed0_table*)&owner->unk110;  // src: GUESS (medium) embedded table at +0x110
+    unsigned int spinCount = 0;  // src: GUESS (medium) spin iterations before sleeping longer
+    while (_InterlockedCompareExchange((volatile long*)&table->unk1C, 0x80000000, 0)) {
+        if (spinCount >= 0x2710) {
+            Sleep(1u);
+        } else {
+            ++spinCount;
+            Sleep(0);
+        }
+    }
+    void** slot = BSResource_FindEntrySlot((char*)table, key, g_BSResource_EntryDB_GetOrCreateEntry_2b810_pNode);  // src: GUESS (medium) find-or-insert slot
+    if (slot && (void*)g_BSResource_EntryDB_GetOrCreateEntry_2b810_pNode != *slot) {
+        *slot = g_BSResource_EntryDB_GetOrCreateEntry_2b810_pNode;
+        unsigned int newCount = table->unk0C + 1;  // src: GUESS (medium) element count
+        table->unk0C = newCount;
+        --table->unk10;
+        unsigned int capacity = table->unk08;  // src: GUESS (low) table capacity
+        if (capacity > 0x20 && newCount > (capacity >> 1))  // grow/rehash past half load
+            BSScatterTable_Compact_2f3a0(table);
+        _mm_mfence();
+    }
+    *(volatile unsigned int*)&table->unk1C = 0;  // release spin-lock
+    return 0;
+}

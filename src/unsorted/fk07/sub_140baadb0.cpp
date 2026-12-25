@@ -1,0 +1,52 @@
+// name: hkpCollisionDispatcher::GetAgentTypeFromProcessFunc  // src: GUESS (confidence: medium) (maps each agent process function pointer to a fixed ID; sub_140c2fc10 is hkPredGskfAgent3::process r)
+// sub_140baadb0: maps a collision function pointer to its ID (1..9, or 0)
+#include <stdint.h>
+#include <intrin.h>
+#include "types/Struct_140c2f410.h"
+#include "types/Struct_140c2fc10.h"
+#include "types/Struct_140c99eb0.h"
+// Opaque_140c345b0_a5: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_140c345b0_a5;
+// Opaque_140c345b0_a4: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_140c345b0_a4;
+// Opaque_140c345b0_a3: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_140c345b0_a3;
+// Opaque_140c345b0_a2: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_140c345b0_a2;
+struct Opaque_140baadb0_a1;
+
+namespace {
+struct CollInput;
+}
+
+extern "C" char* hkBoxBoxAgent3_process(void*** a1, char* a2, char* a3, void* a4, void* a5);  // 140c2e7b0
+extern "C" void* hkCapsuleTriangleAgent3_process(void* a1, void* a2, void* a3, void* a4, void* a5);  // 140c2ebf0
+extern "C" uint8_t* hkPredGskAgent3_process(float* a1, uint8_t* a2, uint8_t* a3, float* a4, Struct_140c2f410* a5);
+extern "C" void* hkPredGskfAgent3_process(Struct_140c2fc10* a1, void* a2, void* a3, void* a4, Struct_140c99eb0* a5);
+extern "C" void* hkListAgent3_process(char* a1, void* a2, char* a3, void* a4, void* a5);  // 140c30e60
+extern "C" uint64_t hkConvexListAgent3_process(uint64_t* a1, char* a2, unsigned char* a3, __m128* a4, Struct_140c2f410* a5);  // 140c31270
+extern "C" char* hkpCollectionCollectionAgent3_process(void* a1, void* a2, void* a3, void* a4, void* a5);  // 140c33280
+extern "C" void* hkpCollectionAgent3_process(void* a1, Opaque_140c345b0_a2* a2, Opaque_140c345b0_a3* a3, Opaque_140c345b0_a4* a4, Opaque_140c345b0_a5* a5);
+extern "C" __int64 hkBvTreeAgent3_process(char* a1, __int64 a2, char* a3, __int64 a4, __int64 a5);  // 140c34cc0
+
+extern "C" unsigned int sub_140baadb0(Opaque_140baadb0_a1* a1) {
+    if (a1 == (void*)&hkBoxBoxAgent3_process)
+        return 1;
+    if (a1 == (void*)&hkCapsuleTriangleAgent3_process)
+        return 2;
+    if (a1 == (void*)&hkPredGskAgent3_process)
+        return 3;
+    if (a1 == (void*)&hkPredGskfAgent3_process)
+        return 4;
+    if (a1 == (void*)&hkConvexListAgent3_process)
+        return 5;
+    if (a1 == (void*)&hkListAgent3_process)
+        return 6;
+    if (a1 == (void*)&hkBvTreeAgent3_process)
+        return 7;
+    if (a1 == (void*)&hkpCollectionCollectionAgent3_process)
+        return 8;
+    if (a1 == (void*)&hkpCollectionAgent3_process)
+        return 9;
+    return 0;
+}

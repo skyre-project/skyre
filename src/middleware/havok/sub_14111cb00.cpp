@@ -1,0 +1,102 @@
+// name: hkGeomConvexHullBuilder::resolveCoplanarEdges  // src: GUESS (confidence: low) (handles two candidate edges at the same angle through sub_14111c8a0 and frees the temporary buffer; mergeHulls calls it)
+// sub_14111cb00: float-distance-gated call into sub_14111c8a0 with a conditional half-scale of the loser ref, then vtable free of the temp buffer.
+#include "types/Struct_14111b210.h"
+#include <intrin.h>
+#include <math.h>
+#include <string.h>
+#include <stdint.h>
+#include <stddef.h>
+#include "types/hkMemoryAllocator.h"
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_14111cb00_p: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_14111cb00_p {
+    unsigned char _pad_0[0x8];
+    float unk08;  // 08
+};
+static_assert(sizeof(Struct_14111cb00_p) == 0xC, "Struct_14111cb00_p layout");
+}
+
+namespace {
+// Struct_14111cb00_pa: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14111cb00_pa {
+    unsigned char _pad_0[0x8];
+    float unk08;  // 08
+};
+static_assert(sizeof(Struct_14111cb00_pa) == 0xC, "Struct_14111cb00_pa layout");
+}
+
+namespace {
+// Struct_14111cb00_pb: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14111cb00_pb {
+    unsigned char _pad_0[0x8];
+    float unk08;  // 08
+};
+static_assert(sizeof(Struct_14111cb00_pb) == 0xC, "Struct_14111cb00_pb layout");
+}
+
+namespace {
+// Struct_14111cb00_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14111cb00_v11 {
+    unsigned char _pad_0[0x8];
+    void* unk08;  // 08
+};
+static_assert(sizeof(Struct_14111cb00_v11) == 0x10, "Struct_14111cb00_v11 layout");
+}
+
+extern "C" void sub_14111c8a0(void* a, void* b, float c, void* d, unsigned short* e, void* f, void* g, void* h);
+extern "C" char DAT_1420bce08[];
+
+struct RefSlot {
+    void* p;
+    int st;
+};
+struct Pair5 {
+    unsigned short* lo;
+    unsigned short* hi;
+    Struct_14111cb00_v11* ref;
+};
+
+struct Opaque_14111cb00_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
+struct Opaque_14111cb00_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
+struct Opaque_14111cb00_a6;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
+struct Opaque_14111cb00_a7;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
+extern "C" void sub_14111cb00(Struct_14111b210* a1, Opaque_14111cb00_a2* a2, Opaque_14111cb00_a3* a3, short a4, void* a5, Opaque_14111cb00_a6* a6, Opaque_14111cb00_a7* a7, RefSlot* a8, RefSlot* a9) {
+    if (a8->st == 1 && a9->st == 1) {
+        Pair5* pr = (Pair5*)a5;
+        unsigned short* key = pr->lo;
+        Struct_14111cb00_v11* v11 = pr->ref;
+        if (v11 && a4 != (short)0xFFFF && *(unsigned short*)v11->unk08 == a4)
+            key = pr->hi;
+        Struct_14111cb00_pa* pa = (Struct_14111cb00_pa*)a8->p;
+        Struct_14111cb00_pb* pb = (Struct_14111cb00_pb*)a9->p;
+        float v15 = pb->unk08;
+        if (fabsf(pa->unk08 - v15) < a1->unk0C) {
+            struct Vec {
+                void* data;
+                int size;
+                int cap;
+                float inl[8];
+            } v;
+            v.size = 0;
+            v.data = v.inl;
+            v.cap = 0x80000002;
+            __m128 x0 = _mm_loadu_ps((const float*)pa);
+            v.size = 1;
+            _mm_storeu_ps(v.inl, x0);
+            __m128 x1 = _mm_loadu_ps((const float*)pb);
+            v.size = 2;
+            _mm_storeu_ps(v.inl + 4, x1);
+            sub_14111c8a0(a2, a1, v15, a3, key, a6, a7, &v);
+            if (*(void**)v.data == *(void**)a8->p)
+                ((Struct_14111cb00_p*)a8->p)->unk08 *= 0.5f;
+            else
+                ((Struct_14111cb00_p*)a9->p)->unk08 *= 0.5f;
+            int cap = v.cap;
+            v.size = 0;
+            if (cap >= 0)
+                ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(v.data, ((unsigned int)cap & 0x3fffffffu) << 4);
+        }
+    }
+}

@@ -1,0 +1,16 @@
+// name: hkBsdSocket::~hkBsdSocket  // src: HAVOK_SDK (identical code 1.000, 1 matched callees agree; the same declaration in the 2010.2.0-r1 x86 libraries; declared hkBsdSocket::~hkBsdSocket(void))
+// sub_140abaad0: hkBsdSocket-to-hkBaseObject ctor stub; re-homes vptrs and returns the base vtable.
+#include "types/hkBsdSocket.h"
+#include "global_names.h"  // global names
+extern "C" void hkBsdSocket_close(void*);  // 140abab30
+extern "C" char DAT_1419bfe80[];
+extern "C" char DAT_141820b98[];
+
+extern "C" void** sub_140abaad0(hkBsdSocket* a1) {
+    *(void**)a1 = DAT_1419bfe80;
+    hkBsdSocket_close(a1);
+    *(void**)&a1->writer = hkBaseObject_vftable;
+    *(void**)&a1->reader = hkBaseObject_vftable;
+    *(void**)a1 = hkBaseObject_vftable;
+    return (void**)hkBaseObject_vftable;
+}

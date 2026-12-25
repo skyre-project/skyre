@@ -1,0 +1,46 @@
+// name: bnet_std::Functional::CopyableCallable::Copy_WithSharedPtr_141394f60  // src: GUESS (confidence: medium) (copies the stored shared pointer into a new callable and returns it)
+// locals: src: GUESS (confidence: medium) (named from their use)
+#include <intrin.h>
+
+namespace {
+// Struct_141394f60_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141394f60_a1 {
+    unsigned char _pad_0[0x8];
+    void* unk08;                        // 08
+    void* unk10;                        // 10
+};
+static_assert(sizeof(Struct_141394f60_a1) == 0x18, "Struct_141394f60_a1 layout");
+}
+// Move-out of a ref-counted pair: take payload via sub_14138c860, release temp deleter and control block.
+extern "C" void** bnet_std_Functional_ctor_8c860(void** a1, void** a2, void** a3, unsigned long long a4);  // 14138c860
+
+extern "C" void** sub_141394f60(Struct_141394f60_a1* self /* src: GUESS (medium) */, void** a2, void** a3, unsigned long long a4) {
+    volatile long* c = (volatile long*)self->unk10;
+    if (c) {
+        _InterlockedIncrement(c);
+        c = (volatile long*)self->unk10;
+    }
+    void* src[2];
+    src[0] = self->unk08;
+    src[1] = (void*)c;
+    struct {
+        void* obj;
+        void (*del)(void*);
+    } out;
+    void** functional = bnet_std_Functional_ctor_8c860((void**)&out, src, a3, a4);
+    a2[0] = functional[0];
+    a2[1] = functional[1];
+    functional[0] = 0;
+    functional[1] = 0;
+    if (out.del)
+        out.del(out.obj);
+    out.obj = 0;
+    if (c) {
+        if (_InterlockedExchangeAdd(c + 2, -1) == 1) {
+            (*(void (**)(volatile long*))(*(char**)c))(c);
+            if (_InterlockedExchangeAdd(c + 3, -1) == 1)
+                (*(void (**)(volatile long*))(*(char**)c + 8))(c);
+        }
+    }
+    return a2;
+}

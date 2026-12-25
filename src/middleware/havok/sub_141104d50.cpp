@@ -1,0 +1,35 @@
+// name: hkbBehaviorClient::setLocalTimeOfClipGenerator  // src: FO4_PDB (hkbBehaviorClient::setLocalTimeOfClipGenerator, vtref sim 0.75)
+// Builds a stack command record (vtbl, flags=0x1FFFF, ptr, float, short) and calls sub_141123fe0(a1+0x10, &cmd).
+#include <stdint.h>
+
+namespace {
+// Struct_141104d50_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141104d50_a1 {
+    unsigned char _pad_0[0x10];
+    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_141104d50_a1) == 0x18, "Struct_141104d50_a1 layout");
+}
+
+extern "C" char DAT_141a95910[];
+extern "C" void CallFunctionPointer_At8(char* a, char* b);  // 141123fe0
+
+namespace {
+struct ClipTimeCmd {
+    void** vt;
+    int flags;
+    char* target;
+    float t;
+    short id;
+};
+}
+
+extern "C" void sub_141104d50(Struct_141104d50_a1* self, char* a2, short a3, float value /* src: GUESS (low) */) {
+    ClipTimeCmd c;
+    c.target = a2;
+    c.vt = (void**)DAT_141a95910;
+    c.flags = 0x1ffff;
+    c.t = value;
+    c.id = a3;
+    CallFunctionPointer_At8((char*)&self->unk10, (char*)&c);
+}

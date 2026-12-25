@@ -1,0 +1,37 @@
+// name: BSTArrayBase::RemoveRange  // src: GUESS (confidence: medium) (removes count elements at index, shifts tail via sub_140ce0980, decrements size at +0xE8)
+// Index-count shift helper: if a3 == count at +0xE8, clear it (after a call); else shift elements via sub_140ce0980 and subtract a3.
+
+namespace {
+// Struct_14093fb20_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14093fb20_self {
+    int unk00;  // 00
+    unsigned char _pad_4[0x4];
+    unsigned char unk08[0xE0];          // 08  src: SHAPE (embedded object: address only)
+    unsigned int unkE8;                 // E8
+    unsigned char _pad_EC[0x4];
+};
+static_assert(sizeof(Struct_14093fb20_self) == 0xF0, "Struct_14093fb20_self layout");
+}
+extern "C" void sub_14093f8d0(void* self, unsigned int edx, unsigned int r8);  // ReleaseEntryRange
+extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980: ArrayBase::MoveElements
+
+extern "C" void sub_14093fb20(Struct_14093fb20_self* self /* src: GUESS (medium) */, unsigned index /* src: GUESS (medium) */, unsigned count /* src: GUESS (medium) */) {
+    void* dataBase = &self->unk08;  // src: GUESS (medium)
+    unsigned elemCount = self->unkE8;  // src: GUESS (medium)
+    if (count == elemCount) {
+        // Removing the whole tail: release all entries and reset the count.
+        if (self->unk00 >= 0)
+            dataBase = *(void**)dataBase;
+        if (dataBase) {
+            sub_14093f8d0(self, 0, elemCount);
+            self->unkE8 = 0;
+        }
+    } else {
+        sub_14093f8d0(self, index, count);
+        int shiftCount = (int)self->unkE8 - (int)index - (int)count;  // src: GUESS (low)
+        if (self->unk00 >= 0)
+            dataBase = *(void**)dataBase;
+        BSTArrayBase_MoveItems(&self->unkE8, dataBase, index, index + count, shiftCount, 0x20);
+        self->unkE8 -= count;
+    }
+}

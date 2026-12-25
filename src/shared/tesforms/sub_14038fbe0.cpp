@@ -1,0 +1,30 @@
+// name: RemoveElementRange  // src: GUESS (confidence: medium) (shifts the tail over a removed index range, then decrements the count at +0x10; the owning class is )
+// Conditional count-reset / element-remove helper on a {base, count} array header (sub_14038fbe0).
+
+namespace {
+// Struct_14038fbe0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_14038fbe0_self {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x8];
+    int unk10;  // 10
+    unsigned char _pad_14[0x4];
+};
+static_assert(sizeof(Struct_14038fbe0_self) == 0x18, "Struct_14038fbe0_self layout");
+}
+extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
+
+extern "C" void sub_14038fbe0(Struct_14038fbe0_self* self /* src: GUESS (low) */, int index /* src: GUESS (medium) */, int removeCount /* src: GUESS (medium) */) {
+    unsigned cnt = self->unk10;  // src: GUESS (medium)
+    char* base = (char*)self->unk00;
+    if (removeCount == (int)cnt) {
+        // Removing everything: clear the count when there is a base, otherwise just subtract.
+        if (base)
+            self->unk10 = 0;
+        else
+            self->unk10 -= removeCount;
+    } else {
+        // Shift the tail down over the removed range, then drop the count.
+        BSTArrayBase_MoveItems(&self->unk10, base, index, index + removeCount, (int)cnt - index - removeCount, 8);
+        self->unk10 -= removeCount;
+    }
+}

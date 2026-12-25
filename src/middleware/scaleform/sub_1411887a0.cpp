@@ -1,0 +1,36 @@
+// name: GRendererD3D1xImpl::ApplyPShaderCxform  // src: GUESS (confidence: medium) (writes the factors and added values of a colour transform into the pixel constants)
+// Builds an 8-dword colour-parameter block from a2 (scaled by 1/255 in the odd slots) and dispatches vtable slot 0x180 on *(a1+0x498).
+#include "types/GVClass_141ab7768.h"
+#include "d3d11_slots.h"
+
+namespace {
+// Struct_1411887a0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1411887a0_a2 {
+    unsigned int unk00;                 // 00
+    float unk04;                        // 04
+    unsigned int unk08;                 // 08
+    float unk0C;                        // 0C
+    unsigned int unk10;                 // 10
+    float unk14;                        // 14
+    unsigned int unk18;                 // 18
+    float unk1C;                        // 1C
+};
+static_assert(sizeof(Struct_1411887a0_a2) == 0x20, "Struct_1411887a0_a2 layout");
+}
+#pragma strict_gs_check(on)
+extern "C" void crt_security_check_cookie(unsigned long long cookie);  // 1415a89e0
+
+extern "C" __int64 sub_1411887a0(GVClass_141ab7768* a1, Struct_1411887a0_a2* a2) {
+    unsigned int v[8];
+    v[0] = a2->unk00;
+    v[1] = a2->unk08;
+    v[2] = a2->unk10;
+    v[3] = a2->unk18;
+    ((float*)v)[4] = a2->unk04 * 0.0039215689f;
+    ((float*)v)[5] = a2->unk0C * 0.0039215689f;
+    ((float*)v)[6] = a2->unk14 * 0.0039215689f;
+    ((float*)v)[7] = a2->unk1C * 0.0039215689f;
+    char* obj = (char*)a1->unk498;
+    char* arg = (char*)a1->unk3B0;
+    return ((__int64 (*)(void*, void*, int, int, void*, int, int))(*(ID3D11DeviceContext_vtbl**)obj)->UpdateSubresource)(obj, arg, 0, 0, v, 0, 0);
+}

@@ -1,0 +1,77 @@
+// name: hkpMoppDefaultAssembler::addSplit  // src: HAVOK_SDK (similar code, object vote 0.946; the same declaration in the 2010.2.0-r1 x86 libraries; declared void hkpMoppDefaultAssembler::addSplit(int,int,HK_MOPP_SPLIT_DIRECTIONS,int,int))
+// sub_14112e050: emits a bytecode instruction (2-offset/register opcode) to the reverse stream at +0x20
+#include <stdint.h>
+
+extern "C" long long hkpMoppCodeGenerator_resize(char* self);  // 14112b220
+extern "C" void sub_14112e590(void* self, int val);
+
+namespace {
+struct RevStream {
+    char pad[0x10];
+    int cap;
+    int pos;
+    char* buf;
+
+    __forceinline void Put(char b) {
+        buf[cap - pos - 1] = b;
+        ++pos;
+        if (pos >= cap) {
+            hkpMoppCodeGenerator_resize(reinterpret_cast<char*>(this));
+        }
+    }
+};
+
+struct Compiler {
+    char pad[0x20];
+    RevStream* stream;
+
+    __forceinline void WriteByte(char b) {
+        stream->Put(b);
+    }
+};
+}  // namespace
+
+extern "C" void sub_14112e050(Compiler* self /* src: GUESS (medium) */, int a2, int a3, int a4, int a5, int a6) {
+    RevStream* s = self->stream;
+    int cur = s->pos;
+    int diff6 = cur - a6;
+    char op;
+
+    if (a4 < 3) {
+        int diff5 = cur - a5;
+        if ((diff5 > 0 || diff6 > 248) && diff5 < 0x10000 && diff6 < 0x10000) {
+            s->Put(diff6);
+            self->WriteByte(diff6 >> 8);
+            self->WriteByte(diff5);
+            self->WriteByte(diff5 >> 8);
+            self->WriteByte(a2);
+            self->WriteByte(a3);
+            op = a4 + 0x23;
+            self->WriteByte(op);
+            return;
+        }
+        if (a3 - a2 == 1) {
+            if (diff6 > 251) {
+                sub_14112e590(self, a6);
+                a6 = self->stream->pos;
+            }
+            sub_14112e590(self, a5);
+            self->WriteByte(self->stream->pos - a6);
+            self->WriteByte(a2);
+            op = a4 + 0x20;
+            self->WriteByte(op);
+            return;
+        }
+    }
+
+    if (diff6 > 251) {
+        sub_14112e590(self, a6);
+        a6 = self->stream->pos;
+    }
+    sub_14112e590(self, a5);
+    self->WriteByte(self->stream->pos - a6);
+    self->WriteByte(a2);
+    self->WriteByte(a3);
+    op = a4 + 0x10;
+    self->WriteByte(op);
+}

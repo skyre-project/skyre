@@ -1,0 +1,139 @@
+// sub_140d90240: Scaleform GFx text field character insertion with glyph availability and case fallback
+// name: GFxEditTextCharacter::CommitCompositionString  // src: SCALEFORM_SDK (slot of a matched vtable 0.573, 2 matched callees agree; declared void GFxEditTextCharacter::CommitCompositionString(wchar_t const *,unsigned __int64))
+#include "types/GFxTextCompositionString.h"
+#include "types/Struct_140d96270.h"
+#include "types/Struct_140d94d30.h"
+#include "types/GFxEditTextCharacter.h"
+#include "types/Struct_140d8f0a0.h"
+#include <stdint.h>
+#include <stddef.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140d90240_unk118: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140d90240_unk118 {
+    unsigned char _pad_0[0x180];
+    void* unk180;  // 180
+};
+static_assert(sizeof(Struct_140d90240_unk118) == 0x188, "Struct_140d90240_unk118 layout");
+}
+
+namespace {
+// Struct_140d90240_container: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140d90240_container {
+    unsigned char _pad_0[0x8];
+    unsigned long long unk08;  // 08
+};
+static_assert(sizeof(Struct_140d90240_container) == 0x10, "Struct_140d90240_container layout");
+}
+
+namespace {
+struct GlyphIter {
+    Struct_140d90240_container* container;
+    int64_t index;
+};
+}
+
+extern "C" unsigned short DAT_141a273a8[];
+
+extern "C" void GRefCountNTSImpl_Release(void* a1);  // 140cf3270
+extern "C" int G_towlower(unsigned short a1);  // 140cfc3e0
+extern "C" int sub_140cfc470(unsigned short a1);
+extern "C" uint64_t crt_wcslen(const unsigned short* a1);  // 140cfc570
+extern "C" GlyphIter* sub_140d92710(void* a1, GlyphIter* out, int64_t ch);
+extern "C" bool sub_140d94d30(GFxEditTextCharacter* a1);
+extern "C" bool sub_140d94d60(void* a1);
+extern "C" char* GFxEditTextCharacter_NotifyChanged(GFxEditTextCharacter* a1);  // 140d95550
+extern "C" char GFxEditTextCharacter_UpdateVariable(GFxEditTextCharacter* a1);  // 140d9e690
+extern "C" uint64_t StyledText_GetTextLength(void* a1);  // 140e40800
+extern "C" uint64_t GetWideStringLength_40870(void* a1);  // 140e40870
+extern "C" unsigned long long GFxTextEditorKit_GetCursorPos(char* a);  // 140e51d30
+extern "C" char GFxTextEditorKit_OnChar(void* a1, int a2);  // 140e522a0
+extern "C" void sub_140e538a0(char* a, char* b);
+extern "C" void Initialize_53920(GFxTextCompositionString* a1, unsigned short* a2, unsigned long long a3);  // 140e53920
+
+extern "C" void sub_140d90240(GFxEditTextCharacter* self /* src: GUESS (high) */, const unsigned short* text /* src: GUESS (medium) */, uint64_t textLen /* src: GUESS (medium) */) {
+    Struct_140d96270* fieldState = (Struct_140d96270*)self->unk118;  // src: GUESS (medium)
+    uint64_t insertLen = textLen;  // src: GUESS (medium)
+    const unsigned short* srcText = text;  // src: GUESS (medium)
+    Struct_140d94d30* editor = fieldState->unk180;  // src: GUESS (medium)
+    if (!editor)
+        return;
+    GFxTextCompositionString* textObj = (GFxTextCompositionString*)editor->unk28;  // src: GUESS (medium)
+    if (!textObj)
+        return;
+
+    ++textObj->RefCount;
+    if (text) {
+        if (textLen == 0xFFFFFFFFFFFFFFFFULL)
+            insertLen = crt_wcslen(text);
+    } else {
+        srcText = (const unsigned short*)textObj->String_Text_pText;
+        insertLen = GetWideStringLength_40870(&textObj->String_Text_pText);
+    }
+
+    Struct_140d8f0a0* state2 = (Struct_140d8f0a0*)self->unk118;  // src: GUESS (medium)
+    if (state2->unk170 != 0) {
+        uint64_t curLen = StyledText_GetTextLength(state2->unk10);  // src: GUESS (medium)
+        state2 = (Struct_140d8f0a0*)self->unk118;
+        uint64_t maxLen = state2->unk170;  // src: GUESS (medium)
+        if (curLen + insertLen > maxLen) {
+            uint64_t curLen2 = StyledText_GetTextLength(state2->unk10);  // src: GUESS (medium)
+            state2 = (Struct_140d8f0a0*)self->unk118;
+            insertLen = maxLen - curLen2;
+        }
+    }
+
+    uint64_t curPos = (uint64_t)textObj->String_StartIndex;  // src: GUESS (medium)
+    if (curPos != GFxTextEditorKit_GetCursorPos((char*)state2->unk180)) {
+        char* newPos = (char*)GFxTextEditorKit_GetCursorPos((char*)((Struct_140d90240_unk118*)self->unk118)->unk180);  // src: GUESS (medium)
+        sub_140e538a0((char*)textObj, newPos);
+    }
+
+    Initialize_53920(textObj, str_Empty_15, 0xFFFFFFFFFFFFFFFFULL);
+
+    int inserted = 0;  // src: GUESS (medium)
+    uint64_t hasFont = ((uint64_t (*)(GFxEditTextCharacter*))(*(const GFxEditTextCharacter_vtbl**)self)->GetMovieRoot)(self);
+    uint32_t i = 0;  // src: GUESS (medium)
+    if (insertLen) {
+        uint64_t idx = 0;  // src: GUESS (medium)
+        do {
+            int64_t glyph = srcText[idx];  // src: GUESS (medium)
+            if (!hasFont || !((Struct_140d90240_unk118*)self->unk118)->unk180 ||
+                (sub_140d94d30(self) && !sub_140d94d60(self))) {
+                goto insert_char;
+            }
+            {
+                void* fontCheck = self->unk1A0;  // src: GUESS (medium)
+                if (!fontCheck)
+                    goto insert_char;
+
+                GlyphIter it1;  // src: GUESS (low)
+                GlyphIter* r1 = sub_140d92710(fontCheck, &it1, glyph);  // src: GUESS (low)
+                if (r1->index >= 0 && (uint64_t)r1->index < r1->container->unk08)
+                    goto insert_char;
+
+                // Glyph missing: retry with the case-swapped variant.
+                int upper = sub_140cfc470(glyph);  // src: GUESS (low)
+                int lower = G_towlower(glyph);  // src: GUESS (low)
+                if ((int)glyph != upper)
+                    lower = upper;
+                glyph = lower;
+
+                GlyphIter it2;  // src: GUESS (low)
+                GlyphIter* r2 = sub_140d92710(self->unk1A0, &it2, glyph);  // src: GUESS (low)
+                if (r2->index >= 0 && (uint64_t)r2->index < r2->container->unk08) {
+                insert_char:
+                    ++inserted;
+                    GFxTextEditorKit_OnChar(((Struct_140d90240_unk118*)self->unk118)->unk180, glyph);
+                }
+            }
+            idx = ++i;
+        } while (idx < insertLen);
+    }
+
+    sub_140e538a0((char*)textObj, (char*)textObj->String_StartIndex + inserted);
+    GFxEditTextCharacter_UpdateVariable(self);
+    GFxEditTextCharacter_NotifyChanged(self);
+    GRefCountNTSImpl_Release(textObj);
+}

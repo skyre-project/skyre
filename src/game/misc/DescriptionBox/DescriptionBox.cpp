@@ -1,0 +1,1131 @@
+// DescriptionBox: the methods of the class, one per function of the original (docs/code-layout.md).
+// Layout: types/DescriptionBox.h
+#include "polymorphic_object.h"
+#include "types/Struct_1415e8cb0.h"
+#include "types/UI_image.h"
+#include "types/TagField.h"
+#include "types/MemoryManager.h"
+#include "types/DescriptionBox.h"
+#include <windows.h>
+#include <stdint.h>
+#include <stddef.h>
+#include <intrin.h>
+#include <new>
+#include "skd_ints.h"
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_1415e8ed0_begin: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1415e8ed0_begin {
+    unsigned char _pad_0[0x8];
+    float unk08;  // 08
+};
+static_assert(sizeof(Struct_1415e8ed0_begin) == 0xC, "Struct_1415e8ed0_begin layout");
+}
+
+namespace {
+// Struct_1415e8db0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1415e8db0_unk00 {
+    unsigned char _pad_0[0x10];
+    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1415e8db0_unk00) == 0x18, "Struct_1415e8db0_unk00 layout");
+}
+
+namespace {
+// Struct_1415e8ed0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1415e8ed0_unk00 {
+    unsigned char _pad_0[0x40];
+    unsigned char unk40[0x8];  // 40  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1415e8ed0_unk00) == 0x48, "Struct_1415e8ed0_unk00 layout");
+}
+
+namespace {
+// Struct_1415e8ed0_c68_2: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1415e8ed0_c68_2 {
+    unsigned char _pad_0[0xC];
+    unsigned char unk0C[0x4];  // 0C  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1415e8ed0_c68_2) == 0x10, "Struct_1415e8ed0_c68_2 layout");
+}
+
+namespace {
+// Struct_1415e8ed0_unk00_2: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1415e8ed0_unk00_2 {
+    unsigned char _pad_0[0x18];
+    unsigned char unk18[0x28];          // 18  src: SHAPE (embedded object: address only)
+    unsigned char unk40[0x8];           // 40  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1415e8ed0_unk00_2) == 0x48, "Struct_1415e8ed0_unk00_2 layout");
+}
+
+namespace {
+// Struct_1415e8ed0_unk68: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1415e8ed0_unk68 {
+    unsigned char _pad_0[0xA0];
+    float unkA0;                        // A0
+    float unkA4;                        // A4
+    float unkA8;                        // A8
+};
+static_assert(sizeof(Struct_1415e8ed0_unk68) == 0xAC, "Struct_1415e8ed0_unk68 layout");
+}
+
+namespace {
+// Struct_1415e8ed0_unk00_3: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1415e8ed0_unk00_3 {
+    unsigned char _pad_0[0x28];
+    unsigned char unk28[0x18];          // 28  src: SHAPE (embedded object: address only)
+    unsigned char unk40[0x8];           // 40  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1415e8ed0_unk00_3) == 0x48, "Struct_1415e8ed0_unk00_3 layout");
+}
+
+namespace {
+// Struct_1415e8ed0_c90_70_2: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1415e8ed0_c90_70_2 {
+    unsigned char _pad_0[0x14];
+    unsigned char unk14[0x4];  // 14  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1415e8ed0_c90_70_2) == 0x18, "Struct_1415e8ed0_c90_70_2 layout");
+}
+
+namespace {
+// Struct_1415eb390_unk68: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1415eb390_unk68 {
+    unsigned char _pad_0[0x59];
+    unsigned char unk59;  // 59
+};
+static_assert(sizeof(Struct_1415eb390_unk68) == 0x5A, "Struct_1415eb390_unk68 layout");
+}
+
+namespace {
+struct Struct_1415eb390_sub70;
+}
+namespace {
+// Struct_1415eb390_b80: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1415eb390_b80 {
+    unsigned char _pad_0[0x8];
+    unsigned char unk08;  // 08
+    unsigned char _pad_9[0x67];
+    Struct_1415eb390_sub70* unk70;  // 70
+};
+static_assert(sizeof(Struct_1415eb390_b80) == 0x78, "Struct_1415eb390_b80 layout");
+}
+
+namespace {
+// Struct_1415eb390_sub70: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1415eb390_sub70 {
+    unsigned char _pad_0[0xC];
+    unsigned int unk0C;                 // 0C
+    unsigned int unk10;                 // 10
+    unsigned int unk14;                 // 14
+    unsigned int unk18;                 // 18
+};
+static_assert(sizeof(Struct_1415eb390_sub70) == 0x1C, "Struct_1415eb390_sub70 layout");
+}
+
+namespace {
+// Struct_1415e8db0_container: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1415e8db0_container {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x50];
+    long long unk58;                    // 58
+    long long unk60;                    // 60
+};
+static_assert(sizeof(Struct_1415e8db0_container) == 0x68, "Struct_1415e8db0_container layout");
+}
+
+namespace {
+// Struct_1415e8ed0_c58: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1415e8ed0_c58 {
+    Struct_1415e8ed0_unk00_2* unk00;  // 00
+    unsigned char _pad_8[0x4];
+    float unk0C;                        // 0C
+    float unk10;                        // 10
+    float unk14;                        // 14
+    float unk18;                        // 18
+    unsigned char _pad_1C[0x3C];
+    Struct_1415e8ed0_begin* unk58;      // 58
+    char* unk60;                        // 60
+};
+static_assert(sizeof(Struct_1415e8ed0_c58) == 0x68, "Struct_1415e8ed0_c58 layout");
+}
+
+namespace {
+// Struct_1415e8ed0_c60: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1415e8ed0_c60 {
+    Struct_1415e8ed0_unk00* unk00;  // 00
+    unsigned char _pad_8[0x4];
+    float unk0C;                        // 0C
+    float unk10;                        // 10
+    float unk14;                        // 14
+    float unk18;                        // 18
+    unsigned char _pad_1C[0x4];
+};
+static_assert(sizeof(Struct_1415e8ed0_c60) == 0x20, "Struct_1415e8ed0_c60 layout");
+}
+
+namespace {
+// Struct_1415e8ed0_c68: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1415e8ed0_c68 {
+    Struct_1415e8ed0_unk00* unk00;  // 00
+    unsigned char _pad_8[0xC];
+    float unk14;                        // 14
+    float unk18;                        // 18
+    unsigned char _pad_1C[0x4];
+};
+static_assert(sizeof(Struct_1415e8ed0_c68) == 0x20, "Struct_1415e8ed0_c68 layout");
+}
+
+namespace {
+// Struct_1415e8ed0_c70: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1415e8ed0_c70 {
+    Struct_1415e8ed0_unk00* unk00;  // 00
+    unsigned char _pad_8[0x4];
+    float unk0C;                        // 0C
+    float unk10;                        // 10
+    float unk14;                        // 14
+    float unk18;                        // 18
+    unsigned char _pad_1C[0x4];
+};
+static_assert(sizeof(Struct_1415e8ed0_c70) == 0x20, "Struct_1415e8ed0_c70 layout");
+}
+
+namespace {
+// Struct_1415e8ed0_c78: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1415e8ed0_c78 {
+    Struct_1415e8ed0_unk00_3* unk00;    // 00
+    bool unk08;                         // 08
+    unsigned char _pad_9[0x3];
+    float unk0C;                        // 0C
+    float unk10;                        // 10
+    float unk14;                        // 14
+    float unk18;                        // 18
+    unsigned char _pad_1C[0x4];
+};
+static_assert(sizeof(Struct_1415e8ed0_c78) == 0x20, "Struct_1415e8ed0_c78 layout");
+}
+
+namespace {
+struct Struct_1415e8ed0_c80_70;
+}
+namespace {
+// Struct_1415e8ed0_c80: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1415e8ed0_c80 {
+    Struct_1415e8ed0_unk00_3* unk00;    // 00
+    bool unk08;                         // 08
+    unsigned char _pad_9[0x67];
+    Struct_1415e8ed0_c80_70* unk70;  // 70
+};
+static_assert(sizeof(Struct_1415e8ed0_c80) == 0x78, "Struct_1415e8ed0_c80 layout");
+}
+
+namespace {
+struct Struct_1415e8ed0_c90_70;
+}
+namespace {
+// Struct_1415e8ed0_c90: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1415e8ed0_c90 {
+    Struct_1415e8ed0_unk00_3* unk00;    // 00
+    bool unk08;                         // 08
+    unsigned char _pad_9[0x67];
+    Struct_1415e8ed0_c90_70* unk70;  // 70
+};
+static_assert(sizeof(Struct_1415e8ed0_c90) == 0x78, "Struct_1415e8ed0_c90 layout");
+}
+
+namespace {
+// Struct_1415eb390_c60: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1415eb390_c60 {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x4];
+    float unk0C;                        // 0C
+    float unk10;                        // 10
+    float unk14;                        // 14
+    float unk18;                        // 18
+    unsigned char _pad_1C[0x4];
+};
+static_assert(sizeof(Struct_1415eb390_c60) == 0x20, "Struct_1415eb390_c60 layout");
+}
+
+namespace {
+// Struct_1415eb390_p68_a: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1415eb390_p68_a {
+    unsigned char _pad_0[0x6C];
+    unsigned int unk6C;  // 6C
+    unsigned char _pad_70[0x4];
+    unsigned int unk74;  // 74
+    unsigned char _pad_78[0x4];
+    unsigned int unk7C;  // 7C
+    unsigned char _pad_80[0x4];
+    unsigned int unk84;  // 84
+};
+static_assert(sizeof(Struct_1415eb390_p68_a) == 0x88, "Struct_1415eb390_p68_a layout");
+}
+
+namespace {
+// Struct_1415eb390_p68_b: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1415eb390_p68_b {
+    unsigned char _pad_0[0x70];
+    unsigned int unk70;  // 70
+    unsigned char _pad_74[0x4];
+    unsigned int unk78;  // 78
+    unsigned char _pad_7C[0x4];
+    unsigned int unk80;  // 80
+    unsigned char _pad_84[0x4];
+    unsigned int unk88;  // 88
+};
+static_assert(sizeof(Struct_1415eb390_p68_b) == 0x8C, "Struct_1415eb390_p68_b layout");
+}
+struct Opaque_1415e9e80_owned;
+
+// Opaque_1415eb390_rect__p: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_1415eb390_rect__p;
+
+namespace {
+// Struct_1415eb390_tex10_a: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1415eb390_tex10_a {
+    unsigned char _pad_0[0x8];
+    float unk08;                        // 08
+    float unk0C;                        // 0C
+};
+static_assert(sizeof(Struct_1415eb390_tex10_a) == 0x10, "Struct_1415eb390_tex10_a layout");
+}
+
+namespace {
+// Struct_1415eb390_btn80_img: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1415eb390_btn80_img {
+    Struct_1415e8ed0_unk00* unk00;  // 00
+    unsigned char _pad_8[0xA8];
+    void* unkB0;  // B0
+};
+static_assert(sizeof(Struct_1415eb390_btn80_img) == 0xB8, "Struct_1415eb390_btn80_img layout");
+}
+
+namespace {
+// Struct_1415e8ed0_c90_70: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1415e8ed0_c90_70 {
+    Struct_1415e8ed0_unk00* unk00;  // 00
+    unsigned char _pad_8[0x4];
+    unsigned int unk0C;                 // 0C
+    unsigned int unk10;                 // 10
+    unsigned char _pad_14[0x4];
+};
+static_assert(sizeof(Struct_1415e8ed0_c90_70) == 0x18, "Struct_1415e8ed0_c90_70 layout");
+}
+
+namespace {
+// Struct_1415e8ed0_c80_70: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1415e8ed0_c80_70 {
+    Struct_1415e8ed0_unk00* unk00;  // 00
+    unsigned char _pad_8[0x4];
+    unsigned int unk0C;                 // 0C
+    unsigned int unk10;                 // 10
+    unsigned int unk14;                 // 14
+    unsigned int unk18;                 // 18
+    unsigned char _pad_1C[0x4];
+};
+static_assert(sizeof(Struct_1415e8ed0_c80_70) == 0x20, "Struct_1415e8ed0_c80_70 layout");
+}
+
+namespace {
+// Struct_1415eb390_c68: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1415eb390_c68 {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x4];
+    float unk0C;                        // 0C
+    float unk10;                        // 10
+    float unk14;                        // 14
+    float unk18;                        // 18
+    unsigned char _pad_1C[0x4];
+};
+static_assert(sizeof(Struct_1415eb390_c68) == 0x20, "Struct_1415eb390_c68 layout");
+}
+extern "C" char DAT_141b5adc8[];
+extern "C" void sub_14160e5f0(void*, unsigned long long);
+extern "C" char AnimatedFloat_Update(char* p, float a2);  // 1415ed0f0
+extern "C" void UIElement_ArrangeRowLayout(void* p);  // 14160ade0
+extern "C" void sub_1415f1b00(void* p, float a2, float a3);
+extern "C" char vtbl_141b59880[];
+extern "C" char vtbl_141b59a38[];
+extern "C" char vtbl_141b59cc8[];
+extern "C" char vtbl_141b5adc8[];
+extern "C" float DAT_141b5bdb0;
+extern "C" __m128 DAT_141b5c0e0;
+extern "C" __m128 DAT_141b5c230;
+namespace {
+
+struct Rect4 {
+    float x0;
+    float y0;
+    float x1;
+    float y1;
+};
+
+__forceinline float Clamp01(float v) {
+    __m128 z = _mm_setzero_ps();
+    __m128 o = _mm_set_ss(1.0f);
+    __m128 x = _mm_set_ss(v);
+    x = _mm_max_ss(x, z);
+    x = _mm_min_ss(x, o);
+    return _mm_cvtss_f32(x);
+}
+
+}
+extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
+namespace {
+// virtual slot 0 is the scalar deleting destructor (arg 1 = free memory)
+__forceinline void relobj(void* obj /* src: GUESS (medium) */) {
+    ((PolymorphicObject*)obj)->DeletingDtor(1);
+}
+}
+extern "C" char DAT_141b59ab0[];
+extern "C" void** std_vector_void_Reallocate_insert_2cb60(long long* vec, void* pos, long long* val);  // 14012cb60
+extern "C" void* UI_element_ctor_2ddc0(char* self, const char* src);  // 14012ddc0
+namespace {
+struct Rect16 {
+    float x, y, w, h;
+};
+struct V4 {
+    float x, y, z, w;
+};
+struct Fn {
+    void* vtbl;
+    void* fn;
+    void* obj;
+    void* pad[4];
+    void* self;
+};
+}
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
+extern "C" void* UI_element_ctor_e7a50(void* self, void* parent, unsigned arg3, const float* rect);  // 1415e7a50
+extern "C" void sub_1415e7b50(void* self);
+extern "C" void ScrollBar_StepForward(void* self);  // 1415ea7d0
+extern "C" void I_detailsPage_StepToPrevIndex(DescriptionBox* self);  // 1415ea900
+extern "C" void UIContainer_SetContent(long long* self, long long content);  // 1415f1cd0
+extern "C" void UI_Button3_AddCallback(char* self, Fn* src);  // 1415f1e80
+extern "C" void UI_Button3_SetText(char* self, const char* text);  // 1415f2210
+extern "C" char* UI_Button3_ctor(char* self, void* a2, void* a3, const Rect16* r);  // 1415f2370
+extern "C" char* UI_image_ctor(char* self, void* a2);  // 1415f5e30
+extern "C" void* sub_14160fc70(char* self, void* a2, void* a3, void* a4, V4* a5);
+extern "C" char str_141b58020[];
+extern "C" char vtbl_141b59ab0[];
+extern "C" char vtbl_141b59b28[];
+extern "C" float DAT_141b5be80;
+extern "C" float DAT_141b5beb4;
+extern "C" float DAT_141b5bf14;
+extern "C" float DAT_141b5c0a8;
+extern "C" __m128 DAT_141b5c180;
+extern "C" __m128 DAT_141b5c1f0;
+extern "C" MemoryManager DAT_14369a810;
+extern "C" volatile int DAT_14369ac98;
+extern "C" void* DAT_14369aea8;
+namespace {
+struct BaseUI {
+    __forceinline BaseUI(void* parent, unsigned arg3, __m128 rect) {
+        __m128 tmp = rect;
+        UI_element_ctor_e7a50(this, parent, arg3, (const float*)&tmp);
+    }
+    __forceinline ~BaseUI() {
+        sub_1415e7b50(this);
+    }
+};
+
+static __forceinline void* mm_alloc(size_t sz) {
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
+    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+}
+
+struct UIImage3 {
+    char pad[0xb8];
+    static void* operator new(size_t sz) { return mm_alloc(sz); }
+    static void operator delete(void*, size_t) noexcept {}
+    __forceinline UIImage3(void* parent) {
+        UI_image_ctor((char*)this, parent);
+        *(void**)this = vtbl_141b59880;
+    }
+};
+
+struct TagFieldObj {
+    char pad[0x78];
+    static void* operator new(size_t sz) { return mm_alloc(sz); }
+    static void operator delete(void*, size_t) noexcept {}
+    __forceinline TagFieldObj(void* parent) {
+        __m128 tmp = kVec4_0_0_1_1;
+        UI_element_ctor_e7a50(this, parent, 0, (const float*)&tmp);
+        *(void**)this = vtbl_141b59a38;
+        *(uint64_t*)((char*)this + 0x58) = 0;
+        *(uint64_t*)((char*)this + 0x60) = 0;
+        *(uint64_t*)((char*)this + 0x68) = 0;
+        *(uint32_t*)((char*)this + 0x0c) = 0x45002000;
+        *(uint32_t*)((char*)this + 0x10) = 0x437a0000;
+        *(uint32_t*)((char*)this + 0x14) = 0x456a6000;
+        *(uint32_t*)((char*)this + 0x18) = 0x43af0000;
+    }
+};
+
+struct Obj98 {
+    char pad[0x98];
+    static void* operator new(size_t sz) { return mm_alloc(sz); }
+    static void operator delete(void*, size_t) noexcept {}
+    __forceinline Obj98(void* parent, float x, float y, float z, float w) {
+        V4 v = {x, y, z, w};
+        sub_14160fc70((char*)this, parent, nullptr, nullptr, &v);
+    }
+};
+
+struct UIButton3 {
+    char pad[0xa8];
+    static void* operator new(size_t sz) { return mm_alloc(sz); }
+    static void operator delete(void*, size_t) noexcept {}
+    __forceinline UIButton3(void* parent) {
+        __m128 zero = _mm_setzero_ps();
+        UI_Button3_ctor((char*)this, parent, nullptr, (const Rect16*)&zero);
+    }
+};
+
+static __forceinline char* find_tex(uint32_t id) {
+    char* cur = (char*)g_pListNode_2;
+    if (cur) {
+        while (*(uint32_t*)cur != id) {
+            cur = *(char**)(cur + 0x30);
+            if (!cur)
+                return nullptr;
+        }
+        return *(char**)(cur + 0x28);
+    }
+    return nullptr;
+}
+}
+
+// sub_1415e8cb0  name: DescriptionBox::HitTest  // src: GUESS (confidence: medium) (tests two child sub-objects via vtable hit slots, then does AABB bounds check and fills an out-recor)
+// sub_1415e8cb0: two virtual hit tests on +0x80/+0x90 sub-objects, then AABB fallback writing out-record at a3
+char DescriptionBox::HitTest(float* pos /* src: GUESS (medium) */, Struct_1415e8cb0* outRecord /* src: GUESS (low) */) {
+    SKD_FN(1415e8cb0);
+    float delta[2];  // src: GUESS (medium)
+    delta[0] = pos[0] - this->left;
+    delta[1] = pos[1] - this->top;
+    char* sub80 = (char*)this->unk80;  // src: GUESS (medium)
+    if ((*(unsigned char (**)(void*, float*))(*(char**)sub80 + 0x20))(sub80, delta)) {
+        this->unk88 = 1;
+        return 1;
+    }
+    char* sub90 = (char*)this->unk90;  // src: GUESS (medium)
+    this->unk88 = 0;
+    if ((*(unsigned char (**)(void*, float*, void*))(*(char**)sub90 + 0x20))(sub90, delta, outRecord)) {
+        this->unk98 = 1;
+        return 1;
+    }
+    this->unk98 = 0;
+    // AABB fallback: reject outside the box bounds
+    if (pos[0] > this->right)
+        return 0;
+    if (pos[0] < this->left)
+        return 0;
+    float y = pos[1];  // src: GUESS (high)
+    if (y > this->bottom || y < this->top)
+        return 0;
+    outRecord->unk14 = 0xC;
+    outRecord->unk00 = this;
+    return 1;
+}
+
+// sub_1415e8db0  name: DescriptionBox::Reset  // src: GUESS (confidence: low) (calls vtable slot +0x10 on each sub-object, then loops over a 0x58-stride array to clear it)
+// sub_1415e8db0: virtual-dispatch sequence over sub-objects, with UI_MarkdownText array loop
+long long DescriptionBox::Reset() {
+    SKD_FN(1415e8db0);
+    // slot +0x10 is vtbl->vf2; each sub-object is released through it
+    void* obj = this->unk60;  // src: GUESS (low)
+    (*(void (**)(void*))(*(char**)obj + 0x10))(obj);
+    obj = this->unkA0;
+    (*(void (**)(void*))(*(char**)obj + 0x10))(obj);
+    // unk58 is a container-like sub-object; its vtable is checked against DAT_141b5adc8
+    Struct_1415e8db0_container* container = (Struct_1415e8db0_container*)this->unk58;  // src: GUESS (medium)
+    if (container->unk00 == UI_MarkdownText_vftable) {
+        // element count = (end - begin) / 0x58
+        unsigned long long count = (container->unk60 - container->unk58) / 0x58;  // src: GUESS (medium)
+        if (count) {
+            u64 index = 0;  // src: GUESS (medium)
+            unsigned long long byteOffset = 0;  // src: GUESS (medium)
+            do {
+                sub_14160e5f0((char*)container->unk58 + byteOffset, count);
+                ++index;
+                byteOffset += 0x58;
+                count = (container->unk60 - container->unk58) / 0x58;
+            } while (index < count);
+        }
+    } else {
+        (*(void (**)(void*))((Struct_1415e8db0_unk00*)container->unk00)->unk10)(container);
+    }
+    obj = this->unk70;
+    (*(void (**)(void*))(*(char**)obj + 0x10))(obj);
+    obj = this->unk78;
+    (*(void (**)(void*))(*(char**)obj + 0x10))(obj);
+    obj = this->unk68;
+    (*(void (**)(void*))(*(char**)obj + 0x10))(obj);
+    obj = this->unk80;
+    (*(void (**)(void*))(*(char**)obj + 0x10))(obj);
+    obj = this->unk90;
+    return (*(long long (**)(void*))(*(char**)obj + 0x10))(obj);
+}
+
+// sub_1415e8ed0  name: DescriptionBox::Update  // src: GUESS (confidence: medium) (takes frame dt, updates child panels with dt, and recomputes layout rects from self dimensions)
+// sub_1415e8ed0: UI panel update and layout routine
+void DescriptionBox::Update(float dt) {
+    SKD_FN(1415e8ed0);
+    Rect4 rect;
+
+    AnimatedFloat_Update((char*)&this->unkA8, dt);
+    AnimatedFloat_Update((char*)&this->unkD0, dt);
+
+    float w = this->right - this->left;
+    float h = this->bottom - this->top;
+
+    Struct_1415e8ed0_c60* c60 = (Struct_1415e8ed0_c60*)this->unk60;
+    rect.x0 = 10.0f;
+    rect.y0 = 10.0f;
+    float w_m10 = w - 10.0f;
+    float h_m10 = h - 10.0f;
+    rect.x1 = w_m10;
+    rect.y1 = h_m10;
+    // fast path when the child uses the stock vtable; otherwise dispatch virtually
+    if (c60->unk00 == (void*)vtbl_141b59880) {
+        c60->unk14 = w_m10;
+        c60->unk18 = h_m10;
+        c60->unk0C = 10.0f;
+        c60->unk10 = 10.0f;
+    } else {
+        (*(void (**)(void*, Rect4*))(c60->unk00)->unk40)(c60, &rect);
+    }
+
+    Struct_1415e8ed0_c68* c68 = (Struct_1415e8ed0_c68*)this->unk68;
+    rect.x1 = w;
+    rect.y1 = h;
+    rect.x0 = 0.0f;
+    rect.y0 = 0.0f;
+    if (c68->unk00 == (void*)vtbl_141b59880) {
+        c68->unk14 = w;
+        c68->unk18 = h;
+        *(uint64_t*)((Struct_1415e8ed0_c68_2*)c68)->unk0C = 0;
+    } else {
+        (*(void (**)(void*, Rect4*))(c68->unk00)->unk40)(c68, &rect);
+    }
+
+    Struct_1415e8ed0_c58* c58 = (Struct_1415e8ed0_c58*)this->unk58;
+    float sum = 0.0f;
+    float top = 60.0f - this->unkA8;
+    float bot = (this->unkCC + 60.0f) - this->unkA8;
+    float right = (this->right - this->left) - 55.0f;
+
+    Struct_1415e8ed0_begin* begin = c58->unk58;
+    char* end = c58->unk60;
+    intptr_t count = (end - (char*)begin) / 0x58;
+    if (count != 0) {
+        float* p = &begin->unk08;
+        do {
+            float d = p[2] - p[0];
+            p += 0x16;
+            sum += d + 40.0f;
+            --count;
+        } while (count != 0);
+    }
+
+    this->unkCC = sum;
+
+    TagField* cA0 = (TagField*)this->unkA0;
+    rect.x0 = 45.0f;
+    rect.y0 = top;
+    rect.x1 = right;
+    rect.y1 = bot;
+    if (*(void**)cA0 == (void*)vtbl_141b59a38) {
+        cA0->top = top;
+        cA0->right = right;
+        cA0->bottom = bot;
+        cA0->left = 45.0f;
+    } else {
+        cA0->vf8(&rect);
+    }
+
+    cA0 = (TagField*)this->unkA0;
+    cA0->bottom = cA0->top + 300.0f;
+    cA0 = (TagField*)this->unkA0;
+    cA0->right = (right + cA0->left) - 45.0f;
+    UIElement_ArrangeRowLayout(this->unkA0);
+
+    cA0 = (TagField*)this->unkA0;
+    c58 = (Struct_1415e8ed0_c58*)this->unk58;
+    float dy = cA0->bottom - cA0->top;
+    top += dy;
+    bot += dy;
+    rect.x0 = 45.0f;
+    rect.y0 = top;
+    rect.x1 = right;
+    rect.y1 = bot;
+    if (c58->unk00 == (void*)vtbl_141b5adc8) {
+        c58->unk10 = top;
+        c58->unk14 = right;
+        c58->unk18 = bot;
+        c58->unk0C = 45.0f;
+        (*(void (**)(void*, float))(c58->unk00)->unk18)(c58, kFloat_1em6_copy2);
+    } else {
+        (*(void (**)(void*, Rect4*))(c58->unk00)->unk40)(c58, &rect);
+    }
+
+    c58 = (Struct_1415e8ed0_c58*)this->unk58;
+    (*(void (**)(void*, float))(c58->unk00)->unk18)(c58, dt);
+
+    float w_m5 = w_m10 + 5.0f;
+    ((Struct_1415e8ed0_unk68*)this->unk68)->unkA0 = Clamp01(this->unkD0);
+    ((Struct_1415e8ed0_unk68*)this->unk68)->unkA8 = Clamp01(this->unkD0);
+    ((Struct_1415e8ed0_unk68*)this->unk68)->unkA4 = Clamp01(this->unkD0);
+
+    rect.x0 = 5.0f;
+    rect.y0 = h_m10 - 480.0f;
+    rect.x1 = w_m5;
+    rect.y1 = h_m10;
+    Struct_1415e8ed0_c70* c70 = (Struct_1415e8ed0_c70*)this->unk70;
+    if (c70->unk00 == (void*)vtbl_141b59880) {
+        c70->unk10 = rect.y0;
+        c70->unk14 = w_m5;
+        c70->unk18 = h_m10;
+        c70->unk0C = 5.0f;
+    } else {
+        (*(void (**)(void*, Rect4*))(c70->unk00)->unk40)(c70, &rect);
+    }
+
+    Struct_1415e8ed0_c78* c78 = (Struct_1415e8ed0_c78*)this->unk78;
+    rect.x0 = 5.0f;
+    rect.y0 = 490.0f;
+    rect.x1 = w_m5;
+    rect.y1 = 10.0f;
+    if (c78->unk00 == (void*)vtbl_141b59880) {
+        c78->unk14 = w_m5;
+        c78->unk0C = 5.0f;
+        c78->unk10 = 490.0f;
+        c78->unk18 = 10.0f;
+    } else {
+        (*(void (**)(void*, Rect4*))(c78->unk00)->unk40)(c78, &rect);
+    }
+
+    Struct_1415e8ed0_c80* c80 = (Struct_1415e8ed0_c80*)this->unk80;
+    _mm_storeu_ps(&rect.x0, kVec4_0_5_140_55);
+    Struct_1415e8ed0_c80_70* c80_70 = c80->unk70;
+    if (c80_70->unk00 == (void*)vtbl_141b59880) {
+        c80_70->unk0C = 0;
+        c80_70->unk10 = 0x40A00000;
+        c80_70->unk14 = 0x430C0000;
+        c80_70->unk18 = 0x425C0000;
+    } else {
+        (*(void (**)(void*, Rect4*))(c80_70->unk00)->unk40)(c80_70, &rect);
+    }
+
+    float cx = (this->right - this->left) * 0.5f;
+    float cy = this->bottom - this->top;
+    c80 = (Struct_1415e8ed0_c80*)this->unk80;
+    rect.x0 = cx - 90.0f;
+    rect.x1 = cx + 90.0f;
+    rect.y0 = cy - 45.0f;
+    rect.y1 = cy + 45.0f;
+    (*(void (**)(void*, Rect4*))(c80->unk00)->unk40)(c80, &rect);
+
+    if (this->unk88 != 0) {
+        sub_1415f1b00(this->unk80, 70.0f, 40.0f);
+    }
+
+    Struct_1415e8ed0_c90* c90 = (Struct_1415e8ed0_c90*)this->unk90;
+    _mm_storeu_ps(&rect.x0, kVec4_0_50_140_0);
+    Struct_1415e8ed0_c90_70* c90_70 = c90->unk70;
+    if (c90_70->unk00 == (void*)vtbl_141b59880) {
+        c90_70->unk0C = 0;
+        c90_70->unk10 = 0x42480000;
+        *(uint64_t*)((Struct_1415e8ed0_c90_70_2*)c90_70)->unk14 = 0x430C0000ULL;
+    } else {
+        (*(void (**)(void*, Rect4*))(c90_70->unk00)->unk40)(c90_70, &rect);
+    }
+
+    float cx2 = (this->right - this->left) * 0.5f;
+    c90 = (Struct_1415e8ed0_c90*)this->unk90;
+    rect.y1 = 70.0f;
+    rect.x1 = cx2 + 90.0f;
+    rect.x0 = (cx2 - 70.0f) - 20.0f;
+    rect.y0 = -20.0f;
+    (*(void (**)(void*, Rect4*))(c90->unk00)->unk40)(c90, &rect);
+
+    if (this->unk98 != 0) {
+        sub_1415f1b00(this->unk90, 70.0f, 15.0f);
+    }
+
+    c90 = (Struct_1415e8ed0_c90*)this->unk90;
+    bool vis90 = this->unkC8 != 0;
+    if (c90->unk00 == (void*)vtbl_141b59cc8) {
+        c90->unk08 = vis90;
+    } else {
+        (*(void (**)(void*, bool))(c90->unk00)->unk28)(c90, vis90);
+    }
+
+    c80 = (Struct_1415e8ed0_c80*)this->unk80;
+    bool vis80 = this->unkEC;
+    if (c80->unk00 == (void*)vtbl_141b59cc8) {
+        c80->unk08 = vis80;
+    } else {
+        (*(void (**)(void*, bool))(c80->unk00)->unk28)(c80, vis80);
+    }
+
+    c78 = (Struct_1415e8ed0_c78*)this->unk78;
+    bool vis78 = this->unkC8 != 0;
+    if (c78->unk00 == (void*)vtbl_141b59880) {
+        c78->unk08 = vis78;
+    } else {
+        (*(void (**)(void*, bool))(c78->unk00)->unk28)(c78, vis78);
+    }
+}
+
+// sub_1415e9e80  name: DescriptionBox::Shutdown  // src: GUESS (confidence: low) (releases seven owned subobjects via virtual scalar-delete, then frees and nulls the 0xF0 block)
+// sub_1415e9e80: release 7 virtual-owned subobjects (scalar-delete via slot 0), then free the 0xF0 block (size 0x34) and null it.
+void DescriptionBox::Shutdown() {
+    SKD_FN(1415e9e80);
+    Opaque_1415e9e80_owned* owned;  // src: GUESS (medium) (each slot is released in turn)
+    owned = (Opaque_1415e9e80_owned*)(this->unk58);
+    if (owned) relobj(owned);
+    owned = (Opaque_1415e9e80_owned*)(this->unk60);
+    if (owned) relobj(owned);
+    owned = (Opaque_1415e9e80_owned*)(this->unk68);
+    if (owned) relobj(owned);
+    owned = (Opaque_1415e9e80_owned*)(this->unk70);
+    if (owned) relobj(owned);
+    owned = (Opaque_1415e9e80_owned*)(this->unk78);
+    if (owned) relobj(owned);
+    owned = (Opaque_1415e9e80_owned*)(this->unk80);
+    if (owned) relobj(owned);
+    owned = (Opaque_1415e9e80_owned*)(this->unk90);
+    if (owned) relobj(owned);
+    owned = (Opaque_1415e9e80_owned*)(this->unkF0);
+    if (owned) {
+        // free the 0xF0 block with its known size, then clear the slot
+        operator_delete_sized(owned, 0x34);
+        this->unkF0 = 0;
+    }
+}
+
+// sub_1415e9f50  name: DescriptionBox::DescriptionBox  // src: GUESS (confidence: high) (copy-ctor comment)
+DescriptionBox* DescriptionBox::Construct_1415e9f50(const DescriptionBox* other /* src: GUESS (medium) */) {
+    SKD_FN(1415e9f50);
+    unsigned long long i = 0;  // src: GUESS (medium) loop index over other's list
+    UI_element_ctor_2ddc0((char*)this, (const char*)other);
+    (*(void**)this) = DescriptionBox_vftable;
+    *(uint64_t*)&this->unkA8 = 0;  // src: GUESS (confidence: medium) (read off the code: member none)
+    *(uint64_t*)&this->unkB0 = 0;
+    *(uint64_t*)&this->unkB8 = 0;
+    this->unkC0 = 0;
+    *(uint64_t*)&this->unkD0 = 0;
+    *(uint64_t*)&this->unkD8 = 0;
+    *(uint64_t*)&this->unkE0 = 0;
+    this->unkE8 = 0;
+    if (this != other) {
+        this->unkF0 = 0;
+        {
+            char* p = (char*)this->unk58;  // src: GUESS (medium) owned sub-object
+            if (p) ((PolymorphicObject*)p)->DeletingDtor(1);
+        }
+        {
+            char* p = (char*)this->unk60;  // src: GUESS (medium) owned sub-object
+            if (p) ((PolymorphicObject*)p)->DeletingDtor(1);
+        }
+        {
+            char* p = (char*)this->unk68;  // src: GUESS (medium) owned sub-object
+            if (p) ((PolymorphicObject*)p)->DeletingDtor(1);
+        }
+        {
+            char* p = (char*)this->unk70;  // src: GUESS (medium) owned sub-object
+            if (p) ((PolymorphicObject*)p)->DeletingDtor(1);
+        }
+        {
+            char* p = (char*)this->unk78;  // src: GUESS (medium) owned sub-object
+            if (p) ((PolymorphicObject*)p)->DeletingDtor(1);
+        }
+        {
+            char* p = (char*)this->unk80;  // src: GUESS (medium) owned sub-object
+            if (p) ((PolymorphicObject*)p)->DeletingDtor(1);
+        }
+        {
+            char* p = (char*)this->unk90;  // src: GUESS (medium) owned sub-object
+            if (p) ((PolymorphicObject*)p)->DeletingDtor(1);
+        }
+        {
+            char* p = (char*)this->unkF0;  // src: GUESS (medium) owned sub-object
+            if (p) {
+                operator_delete_sized(p, 0x34);
+                this->unkF0 = 0;
+            }
+        }
+        this->unk50 = other->unk50;
+        this->button3 = other->button3;
+        this->enabled = other->enabled;
+        float f2 = other->bottom;  // src: GUESS (low) copied float
+        float f1 = other->right;  // src: GUESS (low) copied float
+        float f0 = other->top;  // src: GUESS (low) copied float
+        *(unsigned int*)&this->left = *(unsigned int*)((const char*)other + 0xC);
+        this->top = f0;
+        this->right = f1;
+        this->bottom = f2;
+        this->visible = other->visible;
+        if (((*(long long*)((const char*)other + 0x40) - *(long long*)((const char*)other + 0x38)) >> 3) != 0) {
+            do {
+                s64* srcElem = (s64*)(*(long long*)((const char*)other + 0x38) + i * 8);  // src: GUESS (medium) element of other's list
+                char* dst = (char*)this->childrenEnd;  // src: GUESS (low) write cursor into this's list
+                if ((char*)(*(void**)&this->childrenCapacityEnd) == dst) {
+                    std_vector_void_Reallocate_insert_2cb60((long long*)&this->childrenBegin, dst, srcElem);
+                } else {
+                    *(long long*)dst = *srcElem;
+                    *(long long*)&this->childrenEnd += 8;
+                }
+                ++i;
+            } while (i < (unsigned long long)((*(long long*)((const char*)other + 0x40) - *(long long*)((const char*)other + 0x38)) >> 3));
+        }
+    }
+    return this;
+}
+
+// sub_1415eb390  name: DescriptionBox::DescriptionBox  // src: GUESS (confidence: high) (constructs base UI, sets vtable, allocates UIImage3/TagField/UIButton3 children into self offsets)
+// DescriptionBox constructor: initializes UI_image3, TagField, and UI_Button3 sub-elements.
+void* DescriptionBox::Construct_1415eb390(void* parent /* src: GUESS (medium) */, unsigned arg3 /* src: GUESS (low) */, Opaque_1415eb390_rect__p* rect__p) {
+    SKD_FN(1415eb390);
+    const __m128* rect /* src: GUESS (medium) */ = (const __m128*)rect__p;
+    __assume(this != nullptr);
+    BaseUI* base = new ((char*)this) BaseUI(parent, arg3, *rect);  // src: GUESS (medium)
+    *(void**)this = vtbl_141b59ab0;
+
+    *(uint32_t*)&this->unkA8 = 0;
+    this->unkD0 = 0.6f;
+    this->unkD4 = 0.0f;
+    this->unkD8 = 0x3f19999a;
+    *(uint64_t*)&this->unkDC = 3;
+    *(uint64_t*)&this->unkE4 = 0;
+
+    float savedA8 = this->unkA8;  // src: GUESS (low)
+    *(uint32_t*)&this->unkA8 = 0;
+    this->unkAC = savedA8;
+    this->unkB0 = 0;
+    *(uint64_t*)&this->unkB4 = 3;
+    *(uint64_t*)&this->unkBC = 0;
+    *(uint64_t*)&this->unkC4 = 0x437a0000;
+
+    float f18 = this->bottom;  // src: GUESS (low)
+    float f14 = this->right;  // src: GUESS (low)
+    float f10 = this->top;  // src: GUESS (low)
+    float f0c = this->left;  // src: GUESS (low)
+    float calc = ((f14 - f0c) - kFloat_100) + f0c;  // src: GUESS (low)
+
+    this->unk60 = new UIImage3((char*)this);
+    this->unkA0 = new TagFieldObj((char*)this);
+    this->unk58 = new Obj98((char*)this, f0c, f10, calc, f18);
+    this->unk78 = new UIImage3((char*)this);
+    this->unk70 = new UIImage3((char*)this);
+    this->unk68 = new UIImage3((char*)this);
+    this->unk90 = new UIButton3((char*)this);
+    this->unk80 = new UIButton3((char*)this);
+
+    Struct_1415eb390_tex10_a* tex9 = (Struct_1415eb390_tex10_a*)find_tex(9);  // src: GUESS (medium)
+    UI_image* img68 = (UI_image*)this->unk68;
+    *(char**)&img68->unkB0 = (char*)tex9;
+    float defSz = kFloat_50;  // src: GUESS (low)
+    float w = defSz;  // src: GUESS (low)
+    float h = defSz;  // src: GUESS (low)
+    if (tex9) {
+        h = tex9->unk0C;
+        w = tex9->unk08;
+    }
+    {
+        V4 r = {0.0f, 0.0f, w, h};  // src: GUESS (low)
+        img68->vf8(&r);
+    }
+    ((Struct_1415eb390_unk68*)this->unk68)->unk59 = 1;
+    Struct_1415eb390_p68_a* p68_a = (Struct_1415eb390_p68_a*)this->unk68;
+    p68_a->unk6C = 0x42c80000;
+    p68_a->unk74 = 0x42c80000;
+    p68_a->unk7C = 0x42c80000;
+    p68_a->unk84 = 0x42c80000;
+    _ReadWriteBarrier();
+    Struct_1415eb390_p68_b* p68_b = (Struct_1415eb390_p68_b*)this->unk68;
+    p68_b->unk70 = 0x3eb33333;
+    p68_b->unk78 = 0x3eb33333;
+    p68_b->unk80 = 0x3eb33333;
+    p68_b->unk88 = 0x3eb33333;
+
+    Struct_1415eb390_tex10_a* tex10_a = (Struct_1415eb390_tex10_a*)find_tex(10);  // src: GUESS (medium)
+    UI_image* img70 = (UI_image*)this->unk70;
+    *(char**)&img70->unkB0 = (char*)tex10_a;
+    w = defSz;
+    h = defSz;
+    if (tex10_a) {
+        h = tex10_a->unk0C;
+        w = tex10_a->unk08;
+    }
+    {
+        V4 r = {0.0f, 0.0f, w, h};  // src: GUESS (low)
+        img70->vf8(&r);
+    }
+
+    Struct_1415eb390_tex10_a* tex10_b = (Struct_1415eb390_tex10_a*)find_tex(10);  // src: GUESS (medium)
+    UI_image* img78 = (UI_image*)this->unk78;
+    *(char**)&img78->unkB0 = (char*)tex10_b;
+    w = defSz;
+    h = defSz;
+    if (tex10_b) {
+        h = tex10_b->unk0C;
+        w = tex10_b->unk08;
+    }
+    {
+        V4 r = {0.0f, 0.0f, w, h};  // src: GUESS (low)
+        img78->vf8(&r);
+    }
+
+    Struct_1415eb390_tex10_a* tex8 = (Struct_1415eb390_tex10_a*)find_tex(8);  // src: GUESS (medium)
+    UI_image* img60 = (UI_image*)this->unk60;
+    *(char**)&img60->unkB0 = (char*)tex8;
+    w = defSz;
+    h = defSz;
+    if (tex8) {
+        h = tex8->unk0C;
+        w = tex8->unk08;
+    }
+    {
+        V4 r = {0.0f, 0.0f, w, h};  // src: GUESS (low)
+        img60->vf8(&r);
+    }
+
+    {
+        float rx = this->left - kFloat_Neg10;  // src: GUESS (low)
+        float rz = this->right - kFloat_10;  // src: GUESS (low)
+        float ry = this->top - kFloat_Neg10;  // src: GUESS (low)
+        float rw = this->bottom - kFloat_10;  // src: GUESS (low)
+        V4 r = {rx, ry, rz, rw};  // src: GUESS (low)
+        Struct_1415eb390_c60* c60 = (Struct_1415eb390_c60*)this->unk60;  // src: GUESS (medium)
+        if (c60->unk00 == vtbl_141b59880) {
+            c60->unk0C = rx;
+            c60->unk10 = ry;
+            c60->unk14 = rz;
+            c60->unk18 = rw;
+        } else {
+            (*(void (**)(void*, V4*))((Struct_1415e8ed0_unk00*)c60->unk00)->unk40)(c60, &r);
+        }
+    }
+
+    {
+        float rx = this->left;  // src: GUESS (low)
+        float ry = this->top;  // src: GUESS (low)
+        float rz = this->right;  // src: GUESS (low)
+        float rw = this->bottom;  // src: GUESS (low)
+        V4 r = {rx, ry, rz, rw};  // src: GUESS (low)
+        Struct_1415eb390_c68* c68 = (Struct_1415eb390_c68*)this->unk68;  // src: GUESS (medium)
+        if (c68->unk00 == vtbl_141b59880) {
+            c68->unk0C = rx;
+            c68->unk10 = ry;
+            c68->unk14 = rz;
+            c68->unk18 = rw;
+        } else {
+            (*(void (**)(void*, V4*))((Struct_1415e8ed0_unk00*)c68->unk00)->unk40)(c68, &r);
+        }
+    }
+
+    UI_Button3_SetText((char*)this->unk80, str_141b58020);
+    Struct_1415eb390_btn80_img* btn80_img = (Struct_1415eb390_btn80_img*)new UIImage3(nullptr);  // src: GUESS (medium)
+    Struct_1415eb390_tex10_a* tex28_a = (Struct_1415eb390_tex10_a*)find_tex(0x1c);  // src: GUESS (medium)
+    btn80_img->unkB0 = tex28_a;
+    w = defSz;
+    h = defSz;
+    if (tex28_a) {
+        h = tex28_a->unk0C;
+        w = tex28_a->unk08;
+    }
+    {
+        V4 r = {0.0f, 0.0f, w, h};  // src: GUESS (low)
+        (*(void (**)(void*, V4*))(btn80_img->unk00)->unk40)(btn80_img, &r);
+    }
+    UIContainer_SetContent((long long*)this->unk80, (long long)btn80_img);
+    {
+        char* b80 = (char*)this->unk80;  // src: GUESS (medium)
+        (*(void (**)(void*, bool))(*(char**)b80 + 0x30))(b80, true);
+    }
+    {
+        Struct_1415eb390_b80* b80 = (Struct_1415eb390_b80*)this->unk80;  // src: GUESS (medium)
+        __m128 r = kVec4_0_0_140_50;  // src: GUESS (low)
+        Struct_1415eb390_sub70* sub70 = b80->unk70;  // src: GUESS (medium)
+        if (*(void**)sub70 == vtbl_141b59880) {
+            *(uint64_t*)&sub70->unk0C = 0;
+            sub70->unk14 = 0x430c0000;
+            sub70->unk18 = 0x42480000;
+        } else {
+            (*(void (**)(void*, __m128*))(*(char**)sub70 + 0x40))(sub70, &r);
+        }
+    }
+    {
+        Fn fn;  // src: GUESS (medium)
+        fn.vtbl = vtbl_141b59b28;
+        fn.fn = (void*)&ScrollBar_StepForward;
+        fn.obj = this;
+        fn.self = &fn;
+        UI_Button3_AddCallback((char*)this->unk80, &fn);
+    }
+    {
+        Struct_1415eb390_b80* b80 = (Struct_1415eb390_b80*)this->unk80;  // src: GUESS (medium)
+        if (*(void**)b80 == vtbl_141b59cc8) {
+            b80->unk08 = 1;
+        } else {
+            (*(void (**)(void*, unsigned int))(*(char**)b80 + 0x28))(b80, true);
+        }
+    }
+
+    UI_Button3_SetText((char*)this->unk90, str_141b58020);
+    Struct_1415eb390_btn80_img* btn90_img = (Struct_1415eb390_btn80_img*)new UIImage3(nullptr);  // src: GUESS (medium)
+    Struct_1415eb390_tex10_a* tex28_b = (Struct_1415eb390_tex10_a*)find_tex(0x1c);  // src: GUESS (medium)
+    btn90_img->unkB0 = tex28_b;
+    w = defSz;
+    h = defSz;
+    if (tex28_b) {
+        h = tex28_b->unk0C;
+        w = tex28_b->unk08;
+    }
+    {
+        V4 r = {0.0f, 0.0f, w, h};  // src: GUESS (low)
+        (*(void (**)(void*, V4*))(btn90_img->unk00)->unk40)(btn90_img, &r);
+    }
+    UIContainer_SetContent((long long*)this->unk90, (long long)btn90_img);
+    {
+        char* b90 = (char*)this->unk90;  // src: GUESS (medium)
+        (*(void (**)(void*, bool))(*(char**)b90 + 0x30))(b90, true);
+    }
+    {
+        Struct_1415eb390_b80* b90 = (Struct_1415eb390_b80*)this->unk90;  // src: GUESS (medium)
+        __m128 r = kVec4_0_50_140_0;  // src: GUESS (low)
+        Struct_1415eb390_sub70* sub70 = b90->unk70;  // src: GUESS (medium)
+        if (*(void**)sub70 == vtbl_141b59880) {
+            sub70->unk0C = 0;
+            sub70->unk10 = 0x42480000;
+            *(uint64_t*)&sub70->unk14 = 0x430c0000;
+        } else {
+            (*(void (**)(void*, __m128*))(*(char**)sub70 + 0x40))(sub70, &r);
+        }
+    }
+    {
+        Fn fn;  // src: GUESS (medium)
+        fn.vtbl = vtbl_141b59b28;
+        fn.fn = (void*)&I_detailsPage_StepToPrevIndex;
+        fn.obj = this;
+        fn.self = &fn;
+        UI_Button3_AddCallback((char*)this->unk90, &fn);
+    }
+    {
+        Struct_1415eb390_b80* b90 = (Struct_1415eb390_b80*)this->unk90;  // src: GUESS (medium)
+        if (*(void**)b90 == vtbl_141b59cc8) {
+            b90->unk08 = 0;
+        } else {
+            (*(void (**)(void*, unsigned int))(*(char**)b90 + 0x28))(b90, false);
+        }
+    }
+
+    this->unkF0 = nullptr;
+    return base;
+}

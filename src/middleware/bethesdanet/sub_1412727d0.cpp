@@ -1,0 +1,21 @@
+// name: BSTArray<BSTSmartPointer>::DestroyRange  // src: GUESS (confidence: high) (Releases a3 consecutive 16-byte slots (refcounted ptr at +8) starting at index a2 of the array at *a1)
+#include <intrin.h>
+// Releases a3 consecutive 16-byte slots (refcounted ptr at +8) starting at index a2 of the array at *a1.
+extern "C" void sub_1412727d0(void* a1, unsigned int a2, unsigned int a3) {
+    if (!a3) return;
+    char* d = *(char**)a1 + ((unsigned long long)a2 << 4) + 8;
+    unsigned long long n = a3;
+    do {
+        volatile long* obj = *(volatile long**)d;
+        if (obj) {
+            if (_InterlockedExchangeAdd(obj + 2, -1) == 1) {
+                (*(void (**)(volatile long*))(*(char**)obj))(obj);
+                if (_InterlockedExchangeAdd(obj + 3, -1) == 1) {
+                    (*(void (**)(volatile long*))(*(char**)obj + 8))(obj);
+                }
+            }
+        }
+        d += 16;
+        --n;
+    } while (n);
+}

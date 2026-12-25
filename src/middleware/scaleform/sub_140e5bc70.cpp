@@ -1,0 +1,146 @@
+// name: GFxAmpMemItem::Merge  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.693, 2 matched callees agree; declared bool GFxAmpMemItem::Merge(GFxAmpMemItem const &))
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_140e5bc70: recursive tree-node merge (name compare, counter/flag accumulate, child adopt/recurse)
+#include "types/GString__DataDesc.h"
+#include "types/GFxAmpMemItem.h"
+#include "types/GMemoryHeap.h"
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140e5bc70_i: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140e5bc70_i {
+    unsigned char _pad_0[0x20];
+    int unk20;  // 20
+};
+}
+
+namespace {
+// Struct_140e5bc70_p1_2: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140e5bc70_p1_2 {
+    unsigned char _pad_0[0x38];
+    unsigned long long unk38;  // 38
+};
+static_assert(sizeof(Struct_140e5bc70_p1_2) == 0x40, "Struct_140e5bc70_p1_2 layout");
+}
+
+namespace {
+// Struct_140e5bc70_p1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140e5bc70_p1 {
+    unsigned char _pad_0[0x10];
+    unsigned long long unk10;           // 10
+    int unk18;                          // 18
+    char unk1C;                         // 1C
+    unsigned char _pad_1D[0x13];
+    void* unk30;                        // 30
+    unsigned long long unk38;           // 38
+};
+static_assert(sizeof(Struct_140e5bc70_p1) == 0x40, "Struct_140e5bc70_p1 layout");
+}
+
+namespace {
+// Struct_140e5bc70_p2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140e5bc70_p2 {
+    unsigned char _pad_0[0x10];
+    unsigned long long unk10;           // 10
+    int unk18;                          // 18
+    char unk1C;                         // 1C
+    unsigned char _pad_1D[0x13];
+    void* unk30;                        // 30
+    unsigned long long unk38;           // 38
+};
+static_assert(sizeof(Struct_140e5bc70_p2) == 0x40, "Struct_140e5bc70_p2 layout");
+}
+
+namespace {
+// Struct_140e5bc70_v13: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140e5bc70_v13 {
+    void* unk00;                        // 00
+    int unk08;                          // 08
+    unsigned char _pad_C[0x4];
+    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    int unk18;                          // 18
+    short unk1C;                        // 1C
+    unsigned char _pad_1E[0x2];
+    int unk20;  // 20
+    unsigned char _pad_24[0x4];
+    unsigned long long unk28;           // 28
+    unsigned long long unk30;           // 30
+    unsigned long long unk38;           // 38
+    unsigned long long unk40;           // 40
+};
+static_assert(sizeof(Struct_140e5bc70_v13) == 0x48, "Struct_140e5bc70_v13 layout");
+}
+extern "C" void GFxAmpMemItem_assign(void* dst, void* src);  // 140e582b0
+extern "C" void GStringLH_ctor_fd1b0(void* p);  // 140cfd1b0
+extern "C" void RefCountImpl_AddRef(void* p);  // 140cf31e0
+extern "C" void RefCountImpl_Release(void* p);  // 140cf3250
+extern "C" void BSTArrayBase_Resize_5fbb0(void* dst, void* src, unsigned long long n);  // 140e5fbb0
+extern "C" char sub_140e5bc70(GFxAmpMemItem* a1, GFxAmpMemItem* a2);
+extern "C" GMemoryHeap* DAT_143275ae0;
+extern "C" char DAT_1418ef390[];
+extern "C" char DAT_141a3fa38[];
+
+extern "C" char sub_140e5bc70(GFxAmpMemItem* self, GFxAmpMemItem* other) {
+    GFxAmpMemItem* p1 = self;
+    GFxAmpMemItem* p2 = other;
+    char hasValue = p1->HasValue;
+    if (hasValue || (*(unsigned long long*)((*(unsigned long long*)&p1->Name) & ~3ULL) & 0x7FFFFFFFFFFFFFFFULL) != 0 || (((Struct_140e5bc70_p1_2*)p1)->unk38)) {
+        unsigned long long r8 = ((*(unsigned long long*)&p1->Name) & ~3ULL) + 0xC;
+        unsigned char* rax = (unsigned char*)((GString__DataDesc*)((*(unsigned long long*)&p2->Name) & ~3ULL))->Data;
+        r8 -= (unsigned long long)rax;
+        int charB, difference;
+        do {
+            charB = rax[r8];
+            difference = *rax - charB;
+            if (difference) break;
+            ++rax;
+        } while (charB);
+        if (difference) {
+            return 0;
+        }
+        *(int*)&p1->Value += (int)p2->Value;
+        bool eitherHasValue = hasValue || p2->HasValue;
+        p1->HasValue = eitherHasValue;
+        for (unsigned long long i = 0; i < (((Struct_140e5bc70_p1_2*)p2)->unk38); ++i) {
+            unsigned long long j = 0;
+            if ((((Struct_140e5bc70_p1_2*)p1)->unk38)) {
+                while (!sub_140e5bc70((GFxAmpMemItem*)(*(void**)((void**)(*(void**)&p1->Children) + j)), (GFxAmpMemItem*)(*(void**)((void**)(*(void**)&p2->Children) + i)))) {
+                    if (++j >= (((Struct_140e5bc70_p1_2*)p1)->unk38)) goto L18;
+                }
+                goto NEXT;
+            }
+        L18: {
+            int v16 = 2;
+            GMemoryHeap* mm = GMemory_pGlobalHeap;
+            Struct_140e5bc70_v13* object = (Struct_140e5bc70_v13*)mm->vtbl->AllocAutoHeap_E(mm, self, 0x48, &v16);
+            if (object) {
+                int unk20 = ((Struct_140e5bc70_i*)(((void**)(*(void**)&p2->Children))[i]))->unk20;
+                object->unk00 = GRefCountImplCore_vftable;
+                object->unk08 = 1;
+                object->unk00 = FunctionTable_BSScaleform_GFxObjectArray_dtor;
+                GStringLH_ctor_fd1b0(&object->unk10);
+                object->unk18 = 0;
+                object->unk1C = 0;
+                object->unk20 = unk20;
+                object->unk28 = 0;
+                object->unk30 = 0;
+                object->unk38 = 0;
+                object->unk40 = 0;
+            } else {
+                object = 0;
+            }
+            GFxAmpMemItem_assign(object, ((void**)(*(void**)&p2->Children))[i]);
+            BSTArrayBase_Resize_5fbb0(&(*(void**)&p1->Children), &(*(void**)&p1->Children), (((Struct_140e5bc70_p1_2*)p1)->unk38) + 1);
+            void** childrenEnd = (void**)(*(void**)&p1->Children) + (((Struct_140e5bc70_p1_2*)p1)->unk38);
+            if (object) RefCountImpl_AddRef(object);
+            childrenEnd[-1] = object;
+            if (object) RefCountImpl_Release(object);
+        }
+        NEXT:;
+        }
+        return 1;
+    } else {
+        GFxAmpMemItem_assign(self, other);
+        return 1;
+    }
+}

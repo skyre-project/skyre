@@ -1,0 +1,45 @@
+// name: RefCountedVector::EraseAt  // src: GUESS (confidence: medium) (erase at iterator, releases element, shifts tail)
+// Erase-at-iterator for a refcounted pointer vector: releases element, shifts tail, writes next iterator to out.
+#include "types/NiRefObject.h"
+#include <intrin.h>
+
+namespace {
+// Struct_140202e50_iter: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140202e50_iter {
+    void* unk00;  // 00
+};
+static_assert(sizeof(Struct_140202e50_iter) == 0x8, "Struct_140202e50_iter layout");
+}
+
+namespace {
+// Struct_140202e50_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140202e50_self {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x8];
+    int unk10;  // 10
+    unsigned char _pad_14[0x4];
+};
+static_assert(sizeof(Struct_140202e50_self) == 0x18, "Struct_140202e50_self layout");
+}
+
+extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
+
+extern "C" void** sub_140202e50(Struct_140202e50_self* self, Struct_140202e50_iter* outIter /* src: GUESS (medium) */, Struct_140202e50_iter* iter /* src: GUESS (medium) */) {
+    char* elemData = (char*)self->unk00;  // src: GUESS (medium)
+    long long elemIndex = ((char*)iter->unk00 - elemData) >> 3;  // src: GUESS (medium) (element index from iterator)
+    int tailCount = self->unk10 - (int)elemIndex - 1;  // src: GUESS (medium) (elements after the erased one)
+    int moveCount = 1;  // src: GUESS (medium)
+    if ((unsigned)tailCount < 1u) moveCount = tailCount;  // clamp to available tail
+    long long byteOffset = elemIndex * 8;  // src: GUESS (medium)
+    NiRefObject* releasedElem = (NiRefObject*)*(char**)(elemData + byteOffset);  // src: GUESS (medium)
+    // release the element's reference; destroy it when the count hits zero
+    if (releasedElem && _InterlockedExchangeAdd((volatile long*)&releasedElem->_refCount, -1) == 1)
+        releasedElem->DeleteThis();
+    BSTArrayBase_MoveItems(&self->unk10, self->unk00, elemIndex, self->unk10 - moveCount, moveCount, 8);
+    bool wasLast = (self->unk10)-- == 1;  // src: GUESS (medium)
+    if (wasLast)
+        outIter->unk00 = 0;
+    else
+        outIter->unk00 = (char*)self->unk00 + byteOffset;
+    return (void**)outIter;  // src: GUESS (low)
+}

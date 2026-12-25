@@ -1,0 +1,38 @@
+// name: bnet_std::Functional::CopyableCallable::`scalar deleting destructor'_WithSharedPtr_141386c10  // src: GUESS (confidence: medium) (drops the shared pointer it holds and by the flag frees the callable)
+// sub_141386c10: shared-control-block release of a1->[0x18]; optional free of a1 (size 0x20) if (a2&1).
+#include <intrin.h>
+
+namespace {
+// Struct_141386c10_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141386c10_p {
+    char* unk00;                        // 00
+    unsigned char unk08[0x4];           // 08  src: SHAPE (embedded object: address only)
+    int unk0C;                          // 0C
+};
+static_assert(sizeof(Struct_141386c10_p) == 0x10, "Struct_141386c10_p layout");
+}
+
+namespace {
+// Struct_141386c10_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141386c10_a1 {
+    unsigned char _pad_0[0x18];
+    char* unk18;  // 18
+};
+static_assert(sizeof(Struct_141386c10_a1) == 0x20, "Struct_141386c10_a1 layout");
+}
+
+extern "C" void operator_delete_sized();  // 1415a743c
+
+extern "C" void* sub_141386c10(Struct_141386c10_a1* self, char flags) {
+    Struct_141386c10_p* p = (Struct_141386c10_p*)self->unk18;
+    if (p) {
+        if (_InterlockedExchangeAdd((volatile long*)&p->unk08, -1) == 1) {
+            (*(void (**)(void*))(p->unk00))(p);
+            if (_InterlockedExchangeAdd((volatile long*)&p->unk0C, -1) == 1)
+                (*(void (**)(void*))(p->unk00 + 8))(p);
+        }
+    }
+    if ((flags & 1) != 0)
+        ((void (*)(void*, int))operator_delete_sized)(self, 0x20);
+    return self;
+}

@@ -1,0 +1,64 @@
+// name: hkpCompressedMeshShapeBuilder::beginSubpart  // src: GUESS (confidence: medium) (notes the numbers of chunks, triangles, pieces and materials so far in a 0x24-byte record and returns its index)
+// sub_1410e79d0: builds a 36-byte record from src/this fields and appends it to the array at this+0xb0; returns new index.
+#include "types/hkpCompressedMeshShape.h"
+#include <string.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_1410e79d0_arr_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_1410e79d0_arr_el {
+    unsigned char unk00[0x24];  // 00
+};
+}
+
+namespace {
+// Struct_1410e79d0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1410e79d0_a1 {
+    unsigned char _pad_0[0xB0];
+    unsigned char unkB0[0x8];           // B0  src: SHAPE (embedded object: address only)
+    int unkB8;                          // B8
+    int unkBC;                          // BC
+    unsigned char _pad_C0[0x8];
+    int unkC8;  // C8
+};
+static_assert(sizeof(Struct_1410e79d0_a1) == 0xCC, "Struct_1410e79d0_a1 layout");
+}
+
+namespace {
+// Struct_1410e79d0_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1410e79d0_arr {
+    unsigned char _pad_0[0x8];
+    int unk08;  // 08
+};
+static_assert(sizeof(Struct_1410e79d0_arr) == 0xC, "Struct_1410e79d0_arr layout");
+}
+
+extern "C" char DAT_1420bce08[];
+struct ArrData;
+extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
+
+struct ElemRec {
+    int d[9];
+};
+
+extern "C" int sub_1410e79d0(Struct_1410e79d0_a1* a1, hkpCompressedMeshShape* a2) {
+    ElemRec e;
+    e.d[0] = 0;
+    e.d[1] = a2->chunks.size;
+    e.d[2] = 0;
+    e.d[3] = a2->bigTriangles.size;
+    e.d[4] = 0;
+    e.d[5] = a2->convexPieces.size;
+    e.d[6] = 0;
+    e.d[7] = a1->unkC8;
+    e.d[8] = 0;
+    Struct_1410e79d0_arr* arr = (Struct_1410e79d0_arr*)&a1->unkB0;
+    if (a1->unkB8 == (a1->unkBC & 0x3fffffff))
+        hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)arr, 0x24);
+    char* dst = (char*)&((Struct_1410e79d0_arr_el*)(*(char**)arr))[(long long)arr->unk08];
+    if (dst) {
+        *(ElemRec*)dst = e;
+    }
+    ++arr->unk08;
+    return a1->unkB8 - 1;
+}

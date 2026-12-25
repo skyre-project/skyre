@@ -1,0 +1,13 @@
+// name: hkHeapObject::operator new_140c6ae50  // src: GUESS (confidence: medium) (allocates on the thread's Havok heap (slot 1, blockAlloc))
+#include "types/hkMemoryAllocator.h"
+#include "types/hkMemoryRouter.h"
+#include <windows.h>
+#include "global_names.h"  // global names
+
+extern "C" unsigned long DAT_14325a844;
+
+extern "C" __int64 sub_140c6ae50(unsigned int a1) {
+    hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    hkMemoryAllocator* obj = tls->heap;
+    return (__int64)obj->blockAlloc(a1);
+}

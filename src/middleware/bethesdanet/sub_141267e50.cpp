@@ -1,0 +1,112 @@
+// name: std::_Adjust_heap_141267e50  // src: GUESS (confidence: high) (moves the larger child up until the hole is at the bottom, then puts the value in with _Push_heap)
+// locals: src: GUESS (confidence: medium) (named from their use)
+#include <intrin.h>
+
+namespace {
+// Struct_141267e50_v13: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141267e50_v13 {
+    unsigned char _pad_0[0x8];
+    int unk08;  // 08
+};
+static_assert(sizeof(Struct_141267e50_v13) == 0xC, "Struct_141267e50_v13 layout");
+}
+
+namespace {
+// Struct_141267e50_v22: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141267e50_v22 {
+    char* unk00;                        // 00
+    unsigned char unk08[0x4];           // 08  src: SHAPE (embedded object: address only)
+    int unk0C;                          // 0C
+};
+static_assert(sizeof(Struct_141267e50_v22) == 0x10, "Struct_141267e50_v22 layout");
+}
+
+namespace {
+// Struct_141267e50_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141267e50_v9 {
+    unsigned char _pad_0[0x8];
+    int unk08;  // 08
+};
+static_assert(sizeof(Struct_141267e50_v9) == 0xC, "Struct_141267e50_v9 layout");
+}
+
+namespace {
+// Struct_141267e50_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141267e50_v11 {
+    unsigned char _pad_0[0x18];
+    long long unk18;  // 18
+};
+static_assert(sizeof(Struct_141267e50_v11) == 0x20, "Struct_141267e50_v11 layout");
+}
+
+namespace {
+struct Elem {
+    __int64 p;
+    char* c;
+};
+
+__forceinline void relUse(char* c) {
+    if (c && _InterlockedExchangeAdd((volatile long*)(c + 8), -1) == 1) {
+        (*(void (**)(void*))(*(char**)c))(c);
+        if (_InterlockedExchangeAdd((volatile long*)(c + 0xC), -1) == 1)
+            (*(void (**)(void*))(*(char**)c + 8))(c);
+    }
+}
+}
+
+extern "C" __int64 sub_141267e50(Elem* e, __int64 a2, __int64 a3, __int64* valuePtr /* src: GUESS (medium) */) {
+    __int64 result;
+    __int64 parentIndex;
+    if (a3 < a2) {
+        do {
+            Struct_141267e50_v9* valueBlock = (Struct_141267e50_v9*)valuePtr[1];
+            parentIndex = (a2 - 1) >> 1;
+            if (valueBlock) {
+                _InterlockedIncrement((volatile long*)&valueBlock->unk08);
+                valueBlock = (Struct_141267e50_v9*)valuePtr[1];
+            }
+            Struct_141267e50_v11* value = (Struct_141267e50_v11*)valuePtr[0];
+            __int64 savedValue = (__int64)value;
+            Elem* element = &e[parentIndex];
+            Struct_141267e50_v13* parentBlock = (Struct_141267e50_v13*)element->c;
+            if (parentBlock) {
+                _InterlockedIncrement((volatile long*)&parentBlock->unk08);
+                parentBlock = (Struct_141267e50_v13*)element->c;
+                value = (Struct_141267e50_v11*)savedValue;
+            }
+            __int64 parentKey = *(__int64*)(*(char**)element + 0x18);
+            __int64 unk18 = value->unk18;
+            relUse((char*)parentBlock);
+            relUse((char*)valueBlock);
+            if (parentKey >= unk18)
+                break;
+            char* movedBlock = element->c;
+            __int64 movedObject = element->p;
+            element->p = 0;
+            element->c = 0;
+            Elem* dst = &e[a2];
+            dst->p = movedObject;
+            char* releasedBlock = dst->c;
+            dst->c = movedBlock;
+            relUse(releasedBlock);
+            a2 = parentIndex;
+        } while (a3 < parentIndex);
+    }
+    char* insertedBlock = (char*)valuePtr[1];
+    Elem* dst = &e[a2];
+    result = valuePtr[0];
+    valuePtr[0] = 0;
+    valuePtr[1] = 0;
+    dst->p = result;
+    Struct_141267e50_v22* oldBlock = (Struct_141267e50_v22*)dst->c;
+    dst->c = insertedBlock;
+    if (oldBlock) {
+        result = _InterlockedExchangeAdd((volatile long*)&oldBlock->unk08, -1);
+        if ((int)result == 1) {
+            result = (*(__int64 (**)(void*))(oldBlock->unk00))(oldBlock);
+            if (_InterlockedExchangeAdd((volatile long*)&oldBlock->unk0C, -1) == 1)
+                return (*(__int64 (**)(void*))(oldBlock->unk00 + 8))(oldBlock);
+        }
+    }
+    return result;
+}

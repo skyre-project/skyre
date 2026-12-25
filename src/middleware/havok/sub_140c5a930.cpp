@@ -1,0 +1,45 @@
+// name: hkRefPtr<hkStreamReader>::setAndDontIncrementRefCount  // src: GUESS (confidence: medium) (the closest library function by code (stage gap, score 0.635))
+// locals: src: GUESS (confidence: medium) (named from their use)
+#include <windows.h>
+
+namespace {
+// Struct_140c5a930_v2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140c5a930_v2 {
+    unsigned char _pad_0[0xA];
+    unsigned short unk0A;               // 0A
+    int unk0C;                          // 0C
+};
+static_assert(sizeof(Struct_140c5a930_v2) == 0x10, "Struct_140c5a930_v2 layout");
+}
+
+namespace {
+// Struct_140c5a930_v5: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140c5a930_v5 {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x2];
+    unsigned short unk0A;               // 0A
+    int unk0C;                          // 0C
+};
+static_assert(sizeof(Struct_140c5a930_v5) == 0x10, "Struct_140c5a930_v5 layout");
+}
+
+extern "C" void* sub_140c5a930(void** self, void** a2) {
+    Struct_140c5a930_v2* newObject = (Struct_140c5a930_v2*)*a2;
+    if (newObject) {
+        ++newObject->unk0A;
+        ++newObject->unk0C;
+    }
+    Struct_140c5a930_v5* oldObject = (Struct_140c5a930_v5*)*self;
+    if (oldObject) {
+        --oldObject->unk0A;
+        if (--oldObject->unk0C == 0) {
+            (*(void (**)(void*, int))(oldObject->unk00))(oldObject, 1);
+            void* r = *a2;
+            *self = r;
+            return r;
+        }
+    }
+    void* r = *a2;
+    *self = r;
+    return r;
+}

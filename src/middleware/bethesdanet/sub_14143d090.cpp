@@ -1,0 +1,38 @@
+// name: bnet::Catalog::ListCategoryPathRequest::Base::Base  // src: GUESS (confidence: medium) (constructor: sets up the base request, sets the vtable 141b178a0 and stores the arguments; class named after the one behind it, ListCategoryPathRequest)
+// sub_14143d090: ctor-like init; sets vtable, sub-objects, moves 16B from *a5 (zeroing source), adds "Accept: application/json" header.
+#include <windows.h>
+
+namespace {
+// Struct_14143d090_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14143d090_self {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x21FB0];
+    unsigned char unk21FB8[0x1070];     // 21FB8  src: SHAPE (embedded object: address only)
+    unsigned long long unk23028;        // 23028
+    unsigned long long unk23030;        // 23030
+    unsigned long long unk23038;        // 23038
+};
+static_assert(sizeof(Struct_14143d090_self) == 0x23040, "Struct_14143d090_self layout");
+}
+extern "C" void* bnet_Request_ctor_d39a0(void* self, int id, void* arg, int q, unsigned char a, unsigned char b);  // 1413d39a0
+extern "C" void JsonWriter_ctor_ffec0(void* self);  // 1412ffec0
+extern "C" void bnet_Request_AddAgentHeader_3dd60(void* self);  // 14143dd60
+extern "C" void bnet_Request_AddHeader_49740(char* self, void* /*unused*/, void** src);  // 141349740
+extern "C" char DAT_141b178a0[];
+extern "C" char DAT_141b0d650[];
+extern "C" char DAT_141af2028[];
+
+extern "C" void* sub_14143d090(Struct_14143d090_self* self, unsigned int a2, void* a3, int a4, unsigned long long* v /* src: GUESS (medium) */, unsigned char a6, unsigned char a7) {
+    bnet_Request_ctor_d39a0(self, a2, a3, a4, a6, a7);
+    self->unk00 = DAT_141b178a0;
+    JsonWriter_ctor_ffec0(&self->unk21FB8);
+    self->unk23028 = v[0];
+    self->unk23030 = v[1];
+    v[0] = 0;
+    v[1] = 0;
+    self->unk23038 = 0;
+    bnet_Request_AddAgentHeader_3dd60(self);
+    void* ct = DAT_141b0d650;
+    bnet_Request_AddHeader_49740((char*)self, DAT_141af2028, &ct);
+    return self;
+}

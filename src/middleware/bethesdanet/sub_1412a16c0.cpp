@@ -1,0 +1,18 @@
+// name: bnet::Callback::~Callback_1412a16c0  // src: GUESS (confidence: high) (releases the kept answer at +0x80 and the function at +8 by their deleters)
+// sub_1412a16c0: invoke optional callbacks at +0x88/+0x80 and +0x10/+0x8, clear their args, return second result.
+#include "types/Struct_141281810.h"
+extern "C" void* sub_1412a16c0(Struct_141281810* self) {
+    try {
+        void (*a)(void*) = *(void (**)(void*))(&self->unk88);
+        if (a)
+            a(self->unk80);
+        self->unk80 = 0;
+        void* r = self->unk10;
+        if (r)
+            r = ((void* (*)(void*))r)(self->unk08);
+        self->unk08 = 0;
+        return r;
+    } catch (...) {
+        throw;
+    }
+}

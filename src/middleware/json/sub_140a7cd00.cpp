@@ -1,0 +1,35 @@
+// name: Json::Value::CZString::operator=  // src: GUESS (confidence: high) (swaps text and length with the source and frees the old text when it was owned)
+// sub_140a7cd00: swap {ptr,u32 tag} records; free(*a2) if non-null and (tag&3)==1; return a1
+
+namespace {
+// Struct_140a7cd00_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140a7cd00_a1 {
+    long long unk00;                    // 00
+    int unk08;                          // 08
+    unsigned char _pad_C[0x4];
+};
+static_assert(sizeof(Struct_140a7cd00_a1) == 0x10, "Struct_140a7cd00_a1 layout");
+}
+
+namespace {
+// Struct_140a7cd00_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140a7cd00_a2 {
+    long long unk00;                    // 00
+    int unk08;                          // 08
+    unsigned char _pad_C[0x4];
+};
+static_assert(sizeof(Struct_140a7cd00_a2) == 0x10, "Struct_140a7cd00_a2 layout");
+}
+extern "C" __declspec(dllimport) void __cdecl free(void* p);
+
+extern "C" long long* sub_140a7cd00(Struct_140a7cd00_a1* self /* src: GUESS (medium) */, Struct_140a7cd00_a2* object /* src: GUESS (low) */) {
+    long long unk00 = self->unk00;
+    self->unk00 = object->unk00;
+    object->unk00 = unk00;
+    int unk08 = self->unk08;
+    self->unk08 = object->unk08;
+    object->unk08 = unk08;
+    if (object->unk00 && (unk08 & 3) == 1)
+        free((void*)object->unk00);
+    return (long long*)self;
+}

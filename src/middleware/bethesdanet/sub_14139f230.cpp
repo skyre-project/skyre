@@ -1,0 +1,38 @@
+// name: bnet::Wallet::ListWalletsRequest::Base::Base  // src: GUESS (confidence: medium) (constructor: sets up the base request, sets the vtable 141b015f8 and stores the arguments; class named after the one behind it, ListWalletsRequest)
+// Constructor-style init: base init, vtable store, 16-byte source move, then header "Accept: application/json".
+
+namespace {
+// Struct_14139f230_s: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14139f230_s {
+    char* unk00;  // 00
+    unsigned char _pad_8[0x21FB0];
+    unsigned char unk21FB8[0x1070];     // 21FB8  src: SHAPE (embedded object: address only)
+    unsigned long long unk23028;        // 23028
+    unsigned long long unk23030;        // 23030
+    unsigned long long unk23038;        // 23038
+};
+static_assert(sizeof(Struct_14139f230_s) == 0x23040, "Struct_14139f230_s layout");
+}
+extern "C" char DAT_141b015f8[];
+extern "C" char DAT_141b0d650[];
+extern "C" char DAT_141af2028[];
+extern "C" void JsonWriter_ctor_ffec0(void* self);  // 1412ffec0
+extern "C" void bnet_Request_AddAgentHeader_9fa10(void* self);  // 14139fa10
+extern "C" void bnet_Request_AddHeader_49740(char* self, void* /*unused*/, void** src);  // 141349740
+extern "C" void* bnet_Request_ctor_d39a0(void* self, int id, void* arg, int q, unsigned char a, unsigned char b);  // 1413d39a0
+
+extern "C" void* sub_14139f230(void* self, int a2, void* a3, int a4, unsigned long long* a5, unsigned char a6, unsigned char a7) {
+    Struct_14139f230_s* s = (Struct_14139f230_s*)self;
+    bnet_Request_ctor_d39a0(self, a2, a3, a4, a6, a7);
+    s->unk00 = DAT_141b015f8;
+    JsonWriter_ctor_ffec0(&s->unk21FB8);
+    s->unk23028 = a5[0];
+    s->unk23030 = a5[1];
+    a5[0] = 0;
+    a5[1] = 0;
+    s->unk23038 = 0;
+    bnet_Request_AddAgentHeader_9fa10(s);
+    void* src = DAT_141b0d650;
+    bnet_Request_AddHeader_49740((char*)s, DAT_141af2028, &src);
+    return s;
+}

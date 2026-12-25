@@ -1,0 +1,94 @@
+// name: bnet::SessionLogin::OnTokenReceived  // src: GUESS (confidence: low) (conditional shared-ptr refresh on a2 (+0x7f8 set), then virtual hook on a1+0x198 and store+tail-call DownloadStates::SetResult)
+// sub_1413abd70: conditional shared-ptr refresh on a2 (+0x7f8 set), then virtual hook on a1+0x198 and store+tail-call sub_1414250e0.
+#include <intrin.h>
+
+namespace {
+// Struct_1413abd70_unk198: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1413abd70_unk198 {
+    unsigned char _pad_0[0x90];
+    long long unk90;  // 90
+};
+static_assert(sizeof(Struct_1413abd70_unk198) == 0x98, "Struct_1413abd70_unk198 layout");
+}
+
+namespace {
+// Struct_1413abd70_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1413abd70_a1 {
+    unsigned char _pad_0[0x158];
+    unsigned char unk158[0x40];         // 158  src: SHAPE (embedded object: address only)
+    char* unk198;                       // 198
+};
+static_assert(sizeof(Struct_1413abd70_a1) == 0x1A0, "Struct_1413abd70_a1 layout");
+}
+
+namespace {
+// Struct_1413abd70_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1413abd70_a2 {
+    unsigned char _pad_0[0x8];
+    void* unk08;  // 08
+    unsigned char _pad_10[0x8];
+    void* unk18;  // 18
+    unsigned char _pad_20[0x8];
+    unsigned char unk28[0x7D0];         // 28  src: SHAPE (embedded object: address only)
+    long long unk7F8;                   // 7F8
+    unsigned char unk800[0x8];          // 800  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1413abd70_a2) == 0x808, "Struct_1413abd70_a2 layout");
+}
+
+extern "C" unsigned char bnet_TokenUpgradeTask_HasUser(char* a1);  // 1413aa5e0
+extern "C" void bnet_unknown_GetShared(char* a1, void* out);  // 141305a60
+extern "C" void bnet_Session_SetTokenAndNumber_Locked(void* p, void* q, int one);  // 141309300
+extern "C" void sub_1413a96a0(char* a1);
+extern "C" void sub_1414250e0(char* a1, int zero, long long v, char* p);
+
+namespace {
+struct Ctrl {
+    void** vt;
+    volatile long use;
+    volatile long weak;
+};
+struct SP {
+    void* p;
+    Ctrl* c;
+};
+struct Release {
+    Ctrl* c;
+    ~Release() {
+        if (c) {
+            if (_InterlockedExchangeAdd(&c->use, -1) == 1) {
+                ((void (*)(Ctrl*))c->vt[0])(c);
+                if (_InterlockedExchangeAdd(&c->weak, -1) == 1)
+                    ((void (*)(Ctrl*))c->vt[1])(c);
+            }
+        }
+    }
+};
+}
+
+extern "C" long long sub_1413abd70(Struct_1413abd70_a1* a1, Struct_1413abd70_a2* a2) {
+    long long result = bnet_TokenUpgradeTask_HasUser((char*)a1);
+    if (a2->unk7F8 == 0) {
+        SP sp;
+        bnet_unknown_GetShared((char*)&a1->unk158, &sp);
+        void* v = a2->unk08;
+        if (a2->unk18 == v)
+            v = &a2->unk28;
+        {
+            Release g = {sp.c};
+            bnet_Session_SetTokenAndNumber_Locked(sp.p, v, 1);
+        }
+        sub_1413a96a0((char*)a1);
+        result = 0;
+    }
+    char* v7 = a1->unk198;
+    if (v7) {
+        result = ((long long (*)(char*))((*(void***)v7)[2]))(v7);
+        if (!result) {
+            ((Struct_1413abd70_unk198*)a1->unk198)->unk90 = a2->unk7F8;
+            sub_1414250e0(a1->unk198 + 0x98, 0, a2->unk7F8, (char*)&a2->unk800);
+            return result;
+        }
+    }
+    return result;
+}

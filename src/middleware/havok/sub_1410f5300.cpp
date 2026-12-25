@@ -1,0 +1,243 @@
+// name: hkgpConvexHull::generateGeometry  // src: GUESS (confidence: medium) (writes the vertices and triangles into an hkGeometry, for hulls of 2 or 3 dimensions)
+// sub_1410f5300 -- gather mesh vertices/indices from a Havok geometry builder into two arrays
+// (vertex array at a3+0, index/triangle array at a3+0x10); mode at src+0x1b8 (2 = list, 3 = hashed).
+#include "types/hkMemoryAllocator.h"
+#include "types/Struct_1410f34f0.h"
+#include "types/hkgpConvexHull.h"
+#include <emmintrin.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_transformCell_a0: the fields this code uses; src: SHAPE (2 accesses, class not known)
+struct Struct_transformCell_a0 {
+    unsigned char _pad_0[0x100];
+    unsigned char unk100[0x20];         // 100
+    unsigned char unk120[0x8];          // 120
+};
+}
+
+namespace {
+// Struct_1410f5300_tri_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_1410f5300_tri_el {
+    unsigned char unk00[0x10];  // 00
+};
+}
+
+namespace {
+// Struct_1410f5300_node_2: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1410f5300_node_2 {
+    unsigned char _pad_0[0x20];
+    int unk20;  // 20
+};
+static_assert(sizeof(Struct_1410f5300_node_2) == 0x24, "Struct_1410f5300_node_2 layout");
+}
+
+namespace {
+struct Struct_1410f5300_node;
+}
+namespace {
+struct Struct_1410f5300_t;
+}
+namespace {
+// Struct_1410f5300_data: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1410f5300_data {
+    unsigned char _pad_0[0x28];
+    Struct_1410f5300_node* unk28;       // 28
+    int unk30;                          // 30
+    unsigned char _pad_34[0xC];
+    Struct_1410f5300_t* unk40;          // 40
+    int unk48;                          // 48
+    unsigned char _pad_4C[0x4];
+};
+static_assert(sizeof(Struct_1410f5300_data) == 0x50, "Struct_1410f5300_data layout");
+}
+
+namespace {
+// Struct_1410f5300_node: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1410f5300_node {
+    unsigned char _pad_0[0x10];
+    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1410f5300_node) == 0x18, "Struct_1410f5300_node layout");
+}
+
+namespace {
+// Struct_1410f5300_t: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1410f5300_t {
+    unsigned char _pad_0[0x10];
+    unsigned long long unk10;           // 10
+    unsigned long long unk18;           // 18
+    unsigned long long unk20;           // 20
+};
+static_assert(sizeof(Struct_1410f5300_t) == 0x28, "Struct_1410f5300_t layout");
+}
+
+namespace {
+// Struct_1410f5300_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1410f5300_a3 {
+    unsigned char _pad_0[0x8];
+    int unk08;                          // 08
+    int unk0C;                          // 0C
+    char* unk10;                        // 10
+    int unk18;                          // 18
+    int unk1C;                          // 1C
+};
+static_assert(sizeof(Struct_1410f5300_a3) == 0x20, "Struct_1410f5300_a3 layout");
+}
+
+namespace {
+// Struct_1410f5300_tri: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1410f5300_tri {
+    unsigned char _pad_0[0x8];
+    int unk08;                          // 08
+    int unk0C;                          // 0C
+};
+static_assert(sizeof(Struct_1410f5300_tri) == 0x10, "Struct_1410f5300_tri layout");
+}
+
+extern "C" void* DAT_1420bce08[];  // allocator object (vtable first)
+
+extern "C" void hkArrayUtil_reserve(void* alloc, void* arr, int count, int elemSize);  // 140aa36f0
+extern "C" void hkMapBase_unsigned_long_long_unsigned_long_long_reserve(void* self, void* alloc, unsigned long long n);  // 140aa6d10
+extern "C" unsigned long long hkMapBase_insert_a6a60(void* m, void* alloc, unsigned long long key, unsigned long long val);  // 140aa6a60
+extern "C" unsigned long long hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(void* table, unsigned long long key, unsigned long long defaultVal);  // 140aa6960
+extern "C" void hkMapBase_clearAndDeallocate_a66b0(void* arr, void* alloc);  // 140aa66b0
+extern "C" void hkMapBase_dtor(void* p);  // 140aa6510
+
+namespace {
+struct Arr4 {
+    int* data;
+    int size;
+    int capFlags;
+};
+struct Map16 {
+    void* data;
+    int size;
+    int capFlags;
+};
+
+static inline __m128 transformCell(char* cfg, const int* cell) {
+    __m128 x = _mm_cvtepi32_ps(_mm_cvtsi32_si128(cell[0]));
+    __m128 y = _mm_cvtepi32_ps(_mm_cvtsi32_si128(cell[1]));
+    __m128 z = _mm_cvtepi32_ps(_mm_cvtsi32_si128(cell[2]));
+    __m128 zero = _mm_setzero_ps();
+    __m128 v = _mm_unpacklo_ps(_mm_unpacklo_ps(x, z), _mm_unpacklo_ps(y, zero));
+    return _mm_add_ps(_mm_mul_ps(v, *(__m128*)&((Struct_transformCell_a0*)cfg)->unk120[0]), *(__m128*)&((Struct_transformCell_a0*)cfg)->unk100[0]);
+}
+}
+
+extern "C" void sub_1410f5300(hkgpConvexHull* a1, int a2, Struct_1410f5300_a3* a3) {
+    bool raw = (a2 == 0);
+    Struct_1410f34f0* cfg = (Struct_1410f34f0*)a1->data;
+    int mode = cfg->unk1B8;
+
+    if (mode == 2) {
+        long long base = a3->unk08;
+        Arr4 idx;
+        idx.data = nullptr;
+        idx.size = 0;
+        idx.capFlags = 0x80000000;
+        int n = cfg->unk30;
+        int want = (int)base + n;
+        int cap = a3->unk0C & 0x3fffffff;
+        if (cap < want) {
+            if (want < 2 * cap) want = 2 * cap;
+            hkArrayUtil_reserve(hkContainerHeapAllocator_s_alloc, a3, want, 0x10);
+        }
+        a3->unk08 += n;
+        Struct_1410f5300_tri* tri = (Struct_1410f5300_tri*)&a3->unk10;
+        __m128* vout = &((__m128*)(*(char**)a3))[base];
+        long long tbase = a3->unk18;
+        int cnt2 = ((Struct_1410f5300_data*)a1->data)->unk30;
+        int add = 2 * cnt2 - 4;
+        want = (int)tbase + add;
+        cap = tri->unk0C & 0x3fffffff;
+        if (cap < want) {
+            if (want < 2 * cap) want = 2 * cap;
+            hkArrayUtil_reserve(hkContainerHeapAllocator_s_alloc, tri, want, 0x10);
+        }
+        tri->unk08 += add;
+        char* tout = (char*)&((Struct_1410f5300_tri_el*)(*(char**)tri))[tbase];
+        int need = ((Struct_1410f5300_data*)a1->data)->unk30;
+        int icap = idx.capFlags & 0x3fffffff;
+        if (icap < need) {
+            if (need < 2 * icap) need = 2 * icap;
+            hkArrayUtil_reserve(hkContainerHeapAllocator_s_alloc, &idx, need, 4);
+        }
+        for (Struct_1410f5300_node* node = ((Struct_1410f5300_data*)a1->data)->unk28; node; ++vout) {
+            idx.data[idx.size] = idx.size + (int)base;
+            ++idx.size;
+            if (raw)
+                *vout = *(__m128*)node->unk10;
+            else
+                *vout = transformCell((char*)a1->data, &((Struct_1410f5300_node_2*)node)->unk20);
+            node = (Struct_1410f5300_node*)*(char**)node;
+        }
+        long long k = 1;
+        long long lim = idx.size - 1;
+        if (lim > 1) {
+            do {
+                tout += 0x20;
+                *(int*)(tout - 0x20) = idx.data[0];
+                *(int*)(tout - 0x1c) = idx.data[k];
+                *(int*)(tout - 0x18) = idx.data[k + 1];
+                *(int*)(tout - 0x10) = idx.data[0];
+                *(int*)(tout - 0xc) = idx.data[k + 1];
+                int t = idx.data[k++];
+                *(int*)(tout - 8) = t;
+            } while (k < lim);
+        }
+        idx.size = 0;
+        if (idx.capFlags >= 0)
+            ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(idx.data, 4 * idx.capFlags);
+    } else if (mode == 3) {
+        long long base = a3->unk08;
+        Map16 map;
+        map.data = nullptr;
+        map.size = 0;
+        map.capFlags = -1;
+        int n = cfg->unk30;
+        int want = (int)base + n;
+        int cap = a3->unk0C & 0x3fffffff;
+        if (cap < want) {
+            if (want < 2 * cap) want = 2 * cap;
+            hkArrayUtil_reserve(hkContainerHeapAllocator_s_alloc, a3, want, 0x10);
+        }
+        a3->unk08 += n;
+        long long tbase = a3->unk18;
+        __m128* vout = &((__m128*)(*(char**)a3))[base];
+        int tn = ((Struct_1410f5300_data*)a1->data)->unk48;
+        cap = a3->unk1C & 0x3fffffff;
+        want = tn + (int)tbase;
+        if (cap < want) {
+            if (want < 2 * cap) want = 2 * cap;
+            hkArrayUtil_reserve(hkContainerHeapAllocator_s_alloc, &a3->unk10, want, 0x10);
+        }
+        a3->unk18 += tn;
+        char* tout = a3->unk10 + 0x10 * tbase;
+        hkMapBase_unsigned_long_long_unsigned_long_long_reserve(&map, hkContainerHeapAllocator_s_alloc, *(unsigned*)&((Struct_1410f5300_data*)a1->data)->unk30);
+        for (Struct_1410f5300_node* node = ((Struct_1410f5300_data*)a1->data)->unk28; node; ++vout) {
+            int cnt = map.size & 0x7fffffff;
+            hkMapBase_insert_a6a60(&map, hkContainerHeapAllocator_s_alloc, (unsigned long long)node, (unsigned long long)(long long)(cnt + (int)base));
+            if (raw)
+                *vout = *(__m128*)node->unk10;
+            else
+                *vout = transformCell((char*)a1->data, &((Struct_1410f5300_node_2*)node)->unk20);
+            node = (Struct_1410f5300_node*)*(char**)node;
+        }
+        Struct_1410f5300_t* t = ((Struct_1410f5300_data*)a1->data)->unk40;
+        if (t) {
+            int* o = (int*)(tout + 8);
+            do {
+                o[-2] = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(&map, t->unk10, ~0ull);
+                o[-1] = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(&map, t->unk18, ~0ull);
+                o[0] = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(&map, t->unk20, ~0ull);
+                o[1] = -1;
+                o += 4;
+                t = (Struct_1410f5300_t*)*(char**)t;
+            } while (t);
+        }
+        hkMapBase_clearAndDeallocate_a66b0(&map, hkContainerHeapAllocator_s_alloc);
+        hkMapBase_dtor(&map);
+    }
+}

@@ -1,0 +1,40 @@
+// name: GASArrayObject::SetElementSafe  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.831, 1 matched callees agree; declared void GASArrayObject::SetElementSafe(int,GASValue const &))
+// sub_140d6d900: clears self+0x94, lazily allocates a 0x20-byte slot at self[0x70][idx], then tail-calls sub_140d0be80(slot, src).
+#include "types/GASValue.h"
+#include "types/GMemoryHeap.h"
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140d6d900_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140d6d900_self {
+    unsigned char _pad_0[0x70];
+    void* unk70;                        // 70
+    int unk78;                          // 78
+    unsigned char _pad_7C[0x18];
+    unsigned char unk94;  // 94
+    unsigned char _pad_95[0x3];
+};
+static_assert(sizeof(Struct_140d6d900_self) == 0x98, "Struct_140d6d900_self layout");
+}
+extern "C" void GASValue_assign(unsigned char* dst, unsigned char* src);  // 140d0be80
+extern "C" void GASArrayObject_Resize(void* self, int n);  // 140d6d6a0
+extern "C" GMemoryHeap* DAT_143275ae0;
+
+extern "C" void sub_140d6d900(Struct_140d6d900_self* self, int idx, GASValue* src) {
+    long long i = idx;
+    int v11;
+    self->unk94 = 0;
+    if (idx >= self->unk78)
+        GASArrayObject_Resize(self, idx + 1);
+    if (!((void**)self->unk70)[i]) {
+        v11 = 0x143;
+        unsigned char* v8 = (unsigned char*)GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, self, 0x20, &v11);
+        unsigned char* v9 = v8;
+        if (v8)
+            *v8 = 0;
+        else
+            v9 = nullptr;
+        ((void**)self->unk70)[i] = v9;
+    }
+    GASValue_assign(((unsigned char**)self->unk70)[i], (unsigned char*)src);
+}

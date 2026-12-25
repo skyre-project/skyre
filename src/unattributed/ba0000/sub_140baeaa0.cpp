@@ -1,0 +1,155 @@
+// name: PreprocessTaggedRecord  // src: GUESS (confidence: low) (switches on record[0] type, rearranges bytes, dispatches via a ctx table lookup and sub_140baadb0 ki)
+// sub_140baeaa0: preprocess record a2 by tag and dispatch by sub_140baadb0 type
+#include <stdint.h>
+
+namespace {
+// Struct_140baeaa0_payload: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140baeaa0_payload {
+    unsigned char _pad_0[0xC];
+    unsigned char unk0C[0x4];  // 0C  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140baeaa0_payload) == 0x10, "Struct_140baeaa0_payload layout");
+}
+
+// Opaque_140baeaa0_entry: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_140baeaa0_entry;
+
+namespace {
+// Struct_140baeaa0_outFlag: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140baeaa0_outFlag {
+    unsigned char unk00;  // 00
+    unsigned char _pad_1[0x7];
+};
+static_assert(sizeof(Struct_140baeaa0_outFlag) == 0x8, "Struct_140baeaa0_outFlag layout");
+}
+
+namespace {
+// Struct_140baeaa0_record: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140baeaa0_record {
+    unsigned char unk00;                // 00
+    unsigned char unk01;                // 01
+    unsigned char _pad_2[0x1];
+    unsigned char unk03;                // 03
+    unsigned char unk04;                // 04
+    unsigned char unk05;                // 05
+    unsigned char unk06;                // 06
+    unsigned char unk07;                // 07
+    unsigned char unk08;                // 08
+    unsigned char unk09;                // 09
+    unsigned char unk0A;                // 0A
+    unsigned char unk0B;                // 0B
+    unsigned char _pad_C[0x4];
+};
+static_assert(sizeof(Struct_140baeaa0_record) == 0x10, "Struct_140baeaa0_record layout");
+}
+
+namespace {
+// Struct_140baeaa0_tagData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140baeaa0_tagData {
+    void* unk00;                        // 00
+    int unk08;                          // 08
+    unsigned char _pad_C[0x4];
+    void* unk10;                        // 10
+    int unk18;                          // 18
+    unsigned char _pad_1C[0x4];
+};
+static_assert(sizeof(Struct_140baeaa0_tagData) == 0x20, "Struct_140baeaa0_tagData layout");
+}
+
+extern "C" int hkpCollisionDispatcher_GetAgentTypeFromProcessFunc(void* a1);  // 140baadb0
+extern "C" unsigned __int64 sub_140baec60(void** a1, char* a2);
+extern "C" unsigned __int64 sub_140baede0(void* a1);
+extern "C" unsigned __int64 sub_140baee80(void* a1);
+extern "C" unsigned __int64 sub_140baeee0(void* a1);
+extern "C" unsigned __int64 sub_140baef80(void* a1);
+extern "C" unsigned __int64 sub_140baf000(void* a1);
+extern "C" unsigned __int64 SwapEndian16x4(void* a1);  // 140baf090
+
+extern "C" void sub_140baeaa0(void** ctx /* src: GUESS (medium) */, Struct_140baeaa0_record* record /* src: GUESS (medium) */, Struct_140baeaa0_tagData* tagData /* src: GUESS (low) */, bool useAlt /* src: GUESS (medium) */, uint32_t* outSize /* src: GUESS (medium) */, Struct_140baeaa0_outFlag* outFlag /* src: GUESS (medium) */) {
+    outFlag->unk00 = 0;
+    Struct_140baeaa0_payload* payload;  // src: GUESS (medium)
+    switch (record->unk00) {
+    case 0:
+    case 1:
+        *outSize = 0x10;
+        return;
+    case 2:
+    case 3:
+    case 10:
+    case 11:
+        if (useAlt) {
+            payload = (Struct_140baeaa0_payload*)((uint8_t*)record + 0x30);
+        } else {
+            uint8_t b7 = record->unk07;  // src: GUESS (low)
+            payload = (Struct_140baeaa0_payload*)((uint8_t*)record + 0x10);
+            uint8_t b4 = record->unk04;  // src: GUESS (low)
+            record->unk04 = b7;
+            uint8_t b6 = record->unk06;  // src: GUESS (low)
+            record->unk07 = b4;
+            uint8_t b5 = record->unk05;  // src: GUESS (low)
+            record->unk05 = b6;
+            record->unk06 = b5;
+
+            uint8_t b11 = record->unk0B;  // src: GUESS (low)
+            uint8_t b8 = record->unk08;  // src: GUESS (low)
+            record->unk08 = b11;
+            uint8_t b10 = record->unk0A;  // src: GUESS (low)
+            record->unk0B = b8;
+            uint8_t b9 = record->unk09;  // src: GUESS (low)
+            record->unk09 = b10;
+            record->unk0A = b9;
+        }
+        break;
+    case 4:
+    case 5:
+    case 6:
+    case 12:
+    case 13:
+    case 14:
+        if (useAlt) {
+            payload = (Struct_140baeaa0_payload*)((uint8_t*)record + 0x40);
+            sub_140baee80(record);
+        } else {
+            payload = (Struct_140baeaa0_payload*)((uint8_t*)record + 0x20);
+            sub_140baede0(record);
+        }
+        break;
+    default:
+        return;
+    }
+
+    Opaque_140baeaa0_entry* entry = (Opaque_140baeaa0_entry*)*(void**)((char*)(*ctx) + (uint64_t)record->unk01 * 0x90 + 0x1D18);  // src: GUESS (medium)
+    int kind = hkpCollisionDispatcher_GetAgentTypeFromProcessFunc(entry) - 1;  // src: GUESS (medium)
+    *outSize = record->unk03;
+    switch (kind) {
+    case 0:
+        sub_140baf000(payload);
+        break;
+    case 1:
+        sub_140baeee0(payload);
+        break;
+    case 2:
+    case 3:
+        SwapEndian16x4(payload);
+        sub_140baef80(&payload->unk0C);
+        break;
+    case 4:
+        if ((((uint8_t*)payload)[11] & 0x20) != 0) {
+            SwapEndian16x4(payload);
+            sub_140baef80(&payload->unk0C);
+        } else {
+            sub_140baec60(ctx, (char*)tagData);
+            outFlag->unk00 = 1;
+        }
+        break;
+    case 5:
+    case 6:
+    case 7:
+    case 8:
+        sub_140baec60(ctx, (char*)tagData);
+        outFlag->unk00 = 1;
+        break;
+    default:
+        break;
+    }
+}

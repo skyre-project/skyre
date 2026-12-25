@@ -1,0 +1,36 @@
+// name: std::wstring::~wstring_140ea58e0  // src: GUESS (confidence: medium) (frees the block when the text is not inside the object and sets an empty text)
+// sub_140ea58e0: BSString-style release (free heap buffer if cap>=8, reset to empty inline, cap=7)
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140ea58e0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140ea58e0_a1 {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x8];
+    unsigned long long unk10;           // 10
+    unsigned long long unk18;           // 18
+};
+static_assert(sizeof(Struct_140ea58e0_a1) == 0x20, "Struct_140ea58e0_a1 layout");
+}
+extern "C" __declspec(dllimport) void free(void*);
+extern "C" void* DAT_143280d90;
+
+extern "C" __int64 sub_140ea58e0(Struct_140ea58e0_a1* a1) {
+    try {
+        if (a1->unk18 >= 8) {
+            void* p = a1->unk00;
+            if (p) {
+                if (g_scePad_Shutdown_data)
+                    ((void (*)(void*))g_scePad_Shutdown_data)(p);
+                else
+                    free(p);
+            }
+        }
+        a1->unk10 = 0;
+        a1->unk18 = 7;
+        *(unsigned short*)a1 = 0;
+    } catch (...) {
+        throw;
+    }
+    return 0;
+}

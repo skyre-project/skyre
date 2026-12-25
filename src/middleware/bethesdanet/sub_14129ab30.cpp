@@ -1,0 +1,22 @@
+// name: bnet_std::Functional::CopyableCallable::Copy_14129ab30  // src: EXE (RTTI: vtable slot 2 of bnet_std::detail::FunctionImpl<>::CopyableCallable<>)
+#include <stddef.h>
+extern "C" void** bnet_std_Functional_ctor_991d0(void** a1, long long a2, void** a3, unsigned long long a4);  // 1412991d0
+namespace {
+struct CleanupGuard {
+    void* p;
+    void (*fn)(void*);
+    ~CleanupGuard() {
+        if (fn) fn(p);
+    }
+};
+}
+extern "C" void** sub_14129ab30(void* unusedArg /* src: GUESS (low) */, void** out /* src: GUESS (medium) */, void** a3, unsigned long long a4) {
+    CleanupGuard g;
+    void** v9 = out;
+    void** functional = bnet_std_Functional_ctor_991d0(&g.p, (long long)&v9, a3, a4);
+    out[0] = functional[0];
+    out[1] = functional[1];
+    functional[0] = 0;
+    functional[1] = 0;
+    return out;
+}

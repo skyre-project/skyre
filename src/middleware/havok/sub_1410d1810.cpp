@@ -1,0 +1,34 @@
+// name: hkbBehaviorEventsInfo::~hkbBehaviorEventsInfo  // src: EXE (RTTI: slot 0 of hkbBehaviorEventsInfo's vtable, the deleting destructor)
+// sub_1410d1810: hkBaseObject reset (frees buffer, sets vtable), optional free via TLS manager; returns this.
+#include "types/hkbBehaviorEventsInfo.h"
+#include <windows.h>
+#include "types/hkMemoryAllocator.h"
+#include "types/hkMemoryRouter.h"
+#include "global_names.h"  // global names
+
+extern "C" void crt_global_delete();  // 141177a80
+extern "C" unsigned int DAT_14325a844;
+extern "C" char DAT_141820b98[];
+extern "C" void* DAT_1420bce08;
+
+extern "C" hkbBehaviorEventsInfo* sub_1410d1810(hkbBehaviorEventsInfo* self, char a2) {
+    int v2 = self->externalEventIds.capacityAndFlags;
+    self->externalEventIds.size = 0;
+    if (v2 >= 0)
+        (*(void (**)(void*, void*, unsigned int))((char*)hkContainerHeapAllocator_s_alloc + 0x20))(&hkContainerHeapAllocator_s_alloc, self->externalEventIds.data, 2u * (unsigned int)(v2 & 0x3fffffff));
+    self->externalEventIds.data = 0;
+    self->externalEventIds.capacityAndFlags = 0x80000000;
+    *(void**)self = hkBaseObject_vftable;
+    if ((a2 & 1) == 0)
+        return self;
+    if ((a2 & 4) != 0) {
+        ((void (*)(void*, unsigned int))crt_global_delete)(self, 0x30);
+        return self;
+    }
+    unsigned short v5 = self->memSizeAndFlags;
+    unsigned int v6 = (v5 == 0xFFFF) ? 0x30u : (unsigned int)v5;
+    hkMemoryRouter* tv = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    hkMemoryAllocator* obj = tv->heap;
+    obj->blockFree(self, v6);
+    return self;
+}

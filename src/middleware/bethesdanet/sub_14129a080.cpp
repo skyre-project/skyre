@@ -1,0 +1,66 @@
+// name: bnet::MoveListNode_Locked  // src: GUESS (confidence: medium) (Moves a2's list node (ptr/link/owner fields) into a1 under a2's critical section; returns a1)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// Moves a2's list node (ptr/link/owner fields) into a1 under a2's critical section; returns a1.
+#include <windows.h>
+
+namespace {
+// Struct_14129a080_d: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14129a080_d {
+    unsigned char _pad_0[0x8];
+    void* unk08;                        // 08
+    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_14129a080_d) == 0x18, "Struct_14129a080_d layout");
+}
+
+namespace {
+// Struct_14129a080_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14129a080_v5 {
+    unsigned char _pad_0[0x10];
+    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_14129a080_v5) == 0x18, "Struct_14129a080_v5 layout");
+}
+
+extern "C" void std_shared_ptr_dtor_84e80(void** self);  // 141284e80
+extern "C" void bnet_CriticalSection_Lock();  // 1412ed490
+extern "C" void bnet_CriticalSection_Unlock();  // 1412ed4a0
+
+namespace {
+struct CsLeave {
+    void* cs;
+    ~CsLeave() {
+        if (cs) ((void (*)(void*))bnet_CriticalSection_Unlock)(cs);
+    }
+};
+}
+
+extern "C" void* sub_14129a080(void* a1, void** s) {
+    Struct_14129a080_d* d = (Struct_14129a080_d*)a1;
+    d->unk08 = s[1];
+    s[1] = (void*)-1;
+    void** unk10 = (void**)&d->unk10;
+    std_shared_ptr_dtor_84e80(unk10);
+    CsLeave g = {0};
+    Struct_14129a080_v5* lockedList = (Struct_14129a080_v5*)s[3];
+    void* listOwner = lockedList;
+    void* v7;
+    if (lockedList) {
+        v7 = &lockedList->unk10;
+        ((void (*)(void*))bnet_CriticalSection_Lock)(v7);
+        g.cs = v7;
+        listOwner = s[3];
+    } else {
+        v7 = (void*)0x10;
+    }
+    unk10[1] = listOwner;
+    void* nextNode = s[2];
+    unk10[0] = nextNode;
+    unk10[2] = s[4];
+    if (nextNode)
+        ((void**)nextNode)[2] = unk10;
+    s[4] = 0;
+    s[2] = 0;
+    s[3] = 0;
+    return a1;
+}

@@ -1,0 +1,36 @@
+// name: GArrayDataBase<GFxLineStyle>::ResizeNoConstruct  // src: GUESS (confidence: medium) (sets the size, destroys the styles over it and makes the block larger or smaller)
+// Vector-like resize: destroys trailing 0x20-byte elements when shrinking, reallocates via sub_140e07180 on grow or deep shrink, then stores the new size.
+
+namespace {
+// Struct_140e7aa50_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140e7aa50_a1 {
+    void* unk00;                        // 00
+    unsigned long long unk08;           // 08
+    unsigned long long unk10;           // 10
+};
+static_assert(sizeof(Struct_140e7aa50_a1) == 0x18, "Struct_140e7aa50_a1 layout");
+}
+extern "C" void GArrayDataBase_GFxLineStyle_Reserve_07180(void* self, __int64 a2, unsigned __int64 n);  // 140e07180
+
+extern "C" void sub_140e7aa50(Struct_140e7aa50_a1* self, __int64 pheapAddr /* src: GUESS (medium) */, unsigned __int64 newSize /* src: GUESS (medium) */) {
+    unsigned __int64 size = self->unk08;
+    if (newSize >= size) {
+        if (newSize >= self->unk10) {
+            GArrayDataBase_GFxLineStyle_Reserve_07180(self, pheapAddr, newSize + (newSize >> 2));
+        }
+    } else {
+        char* p = (char*)self->unk00 + 0x20 * size - 0x20;
+        unsigned __int64 n = size - newSize;
+        if (n) {
+            do {
+                (*(void (**)(void*, int))(*(char**)p))(p, 0);
+                p -= 0x20;
+                --n;
+            } while (n);
+        }
+        if (newSize < (self->unk10) >> 1) {
+            GArrayDataBase_GFxLineStyle_Reserve_07180(self, pheapAddr, newSize);
+        }
+    }
+    self->unk08 = newSize;
+}

@@ -1,0 +1,43 @@
+// name: GFxMovieDataDef::LoadTaskData::GetImageHeap  // src: SCALEFORM_SDK (called from a matched function 0.800; declared GMemoryHeap * GFxMovieDataDef::LoadTaskData::GetImageHeap(void))
+// sub_140d80510: lazily resolve and cache "_Images" handle at this+0x40 via this+0x38 vtable.
+#include "types/GMemoryHeap.h"
+#include "types/GFxMovieDataDef__LoadTaskData.h"
+#include <windows.h>
+
+extern "C" char str_141a2e158[];
+
+namespace {
+struct QueryOpts {
+    int kind;
+    long long a;
+    long long b;
+    long long c;
+    unsigned long long d;
+    long long e;
+    long long f;
+    long long g;
+};
+}
+
+extern "C" GMemoryHeap* sub_140d80510(GFxMovieDataDef__LoadTaskData* self) {
+    void* result = self->pImageHeap;
+    if (!result) {
+        GMemoryHeap* v3 = (GMemoryHeap*)self->pHeap;
+        QueryOpts o;
+        o.g = 0;
+        o.kind = 4;
+        o.a = 0x20;
+        o.b = 0x1000;
+        o.c = 0;
+        o.d = 0xFFFFFFFFFFFFFFFFull;
+        o.e = 0;
+        o.f = 7;
+        void* v6 = v3->vtbl->CreateHeap(v3, str_141a2e158, &o);
+        GMemoryHeap* v5 = (GMemoryHeap*)self->pImageHeap;
+        if (v5)
+            v5->vtbl->Release(v5);
+        *(void**)&self->pImageHeap = v6;
+        return (GMemoryHeap*)v6;
+    }
+    return (GMemoryHeap*)result;
+}

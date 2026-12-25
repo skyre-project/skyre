@@ -1,0 +1,109 @@
+// name: bnet::FixedVector<0x40,1>::emplace_back  // src: GUESS (confidence: high) (FixedVector<0x40, 1> default-construct push_back / grow)
+// FixedVector<0x40, 1> default-construct push_back / grow
+#include <stdint.h>
+#include <stddef.h>
+
+extern "C" int dword_1420D5024;
+extern "C" bool bnet_Logger_IsMuted(int a1, int a2);  // 14128c360
+extern "C" bool bnet_Logger_IsStarted();  // 14128c380
+extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
+extern "C" void bnet_Logger_Log_bnet_BdkMemoryLogT(void* a, const char* fmt, ...);  // 1412586a0
+extern "C" bool bnet_Logger_GoesToReport(int a1, int a2);  // 14128c1a0
+extern "C" void bnet_ReportLog_bdk_memory(void* a, const char* fmt, ...);  // 1412586e0
+extern "C" __declspec(noreturn) void std_vector_Xlen_121c0();
+extern "C" char* std_vector_0x40_Reallocate(char** a1, unsigned long long a2);  // 141411e80
+extern "C" __int64 FixedString_FixedString_Move_7c310(__int64 a1, __int64 a2);  // 14137c310
+extern "C" unsigned long long std_vector_0x40_Emplace_reallocate_0fc90(long long* a1, long long a2, long long a3);  // 14140fc90
+extern "C" void bnet_FixedVector_0x40_clear(void* a1);  // 141410ce0
+extern "C" unsigned long long std_vector_0x40_Emplace_reallocate_0f590(long long* a1, long long a2);  // 14140f590
+
+namespace {
+struct Elem40 {
+    long long a;
+    long long b;
+    long long c;
+    long long d;
+    char e;
+    char pad[31];
+
+    __forceinline void init() {
+        a = 0;
+        b = 0;
+        c = 0;
+        d = 0;
+        e = 0;
+        b = a;
+    }
+};
+}
+
+extern "C" void* sub_141412350(long long* a1) {
+    long long v1 = a1[1];
+    if (a1[0] != v1) {
+        if (a1[2] != v1) {
+            ((Elem40*)v1)->init();
+            a1[1] += 0x40;
+        } else {
+            std_vector_0x40_Emplace_reallocate_0f590(a1, v1);
+        }
+        a1[3] = (a1[1] - a1[0]) >> 6;
+        return (void*)(a1[1] - 0x40);
+    }
+
+    unsigned long long v6 = (unsigned long long)a1[3] + 1;
+    if (v6 <= 1) {
+        Elem40* p = (Elem40*)((char*)a1 - 0x20 + (v6 << 6));
+        p->init();
+        ++a1[3];
+        return p;
+    }
+
+    if (!bnet_Logger_IsMuted(dword_1420D5024, 3)) {
+        if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)(unsigned int)dword_1420D5024) <= 3) {
+            bnet_Logger_Log_bnet_BdkMemoryLogT(
+                (void*)3,
+                "FixedVector Warning: %s\nAdd BNET_FIXED_VECTOR_ASSERTS preprocessor flag to trigger assert.",
+                "FixedVector size exceeded original capacity, memory will be allocated");
+        }
+        if (bnet_Logger_GoesToReport(3, dword_1420D5024)) {
+            bnet_ReportLog_bdk_memory(
+                (void*)3,
+                "FixedVector Warning: %s\nAdd BNET_FIXED_VECTOR_ASSERTS preprocessor flag to trigger assert.",
+                "FixedVector size exceeded original capacity, memory will be allocated");
+        }
+    }
+
+    if (v6 > (unsigned long long)((a1[2] - a1[0]) >> 6)) {
+        if (v6 > 0x3FFFFFFFFFFFFFFULL)
+            std_vector_Xlen_121c0();
+        std_vector_0x40_Reallocate((char**)a1, v6);
+    }
+
+    unsigned long long i = 0;
+    if ((unsigned long long)a1[3] > 0) {
+        long long src = (long long)(a1 + 4);
+        do {
+            long long cur = a1[1];
+            if (a1[2] != cur) {
+                FixedString_FixedString_Move_7c310(cur, src);
+                a1[1] += 0x40;
+            } else {
+                std_vector_0x40_Emplace_reallocate_0fc90(a1, cur, src);
+            }
+            ++i;
+            src += 0x40;
+        } while (i < (unsigned long long)a1[3]);
+    }
+
+    bnet_FixedVector_0x40_clear(a1);
+
+    long long v10 = a1[1];
+    if (a1[2] != v10) {
+        ((Elem40*)v10)->init();
+        a1[1] += 0x40;
+    } else {
+        std_vector_0x40_Emplace_reallocate_0f590(a1, v10);
+    }
+    a1[3] = (a1[1] - a1[0]) >> 6;
+    return (void*)(a1[1] - 0x40);
+}

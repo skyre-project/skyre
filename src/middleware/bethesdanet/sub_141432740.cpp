@@ -1,0 +1,38 @@
+// name: bnet::SessionSteps::`scalar deleting destructor'  // src: GUESS (confidence: medium) (vtable-setting teardown of a polymorphic object; optional delete (size 0x1b8) when flag&1; returns this)
+// sub_141432740: vtable-setting teardown of a polymorphic object; optional delete (size 0x1b8) when flag&1; returns this.
+
+namespace {
+// Struct_141432740_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141432740_self {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x10];
+    void* unk18;  // 18
+    unsigned char _pad_20[0x100];
+    void* unk120;  // 120
+    unsigned char _pad_128[0x70];
+    void* unk198;                       // 198
+    unsigned char unk1A0[0x8];          // 1A0  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_141432740_self) == 0x1A8, "Struct_141432740_self layout");
+}
+extern "C" char DAT_141b15c58[];
+extern "C" char DAT_141b15ca8[];
+extern "C" char DAT_141b15cb8[];
+extern "C" void bnet_Subscription_Detach(char* self);  // 14130a840
+extern "C" void bnet_SessionStepsBase_dtor(char* self);  // 1414321a0
+extern "C" void operator_delete_sized();  // 1415a743c
+
+extern "C" char* sub_141432740(Struct_141432740_self* self, char flag) {
+    *(void**)self = DAT_141b15c58;
+    self->unk18 = DAT_141b15ca8;
+    self->unk120 = DAT_141b15cb8;
+    bnet_Subscription_Detach((char*)&self->unk120);
+    void (*fn)(void*) = *(void (**)(void*))(&self->unk1A0);
+    if (fn)
+        fn(self->unk198);
+    self->unk198 = nullptr;
+    bnet_SessionStepsBase_dtor((char*)self);
+    if ((flag & 1) != 0)
+        ((void (*)(char*, unsigned))operator_delete_sized)((char*)self, 0x1b8);
+    return (char*)self;
+}

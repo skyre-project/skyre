@@ -1,0 +1,105 @@
+// name: BShkbAnimationGraph::ApplyBoundChannels  // src: GUESS (confidence: low) (goes over the records, copies and releases an entry for each, then clears the pointer array at +0x1B0)
+// sub_140bcf360: per-entry copy/release loop over a2 records, then clears the a1+0x1B0 pointer array.
+#include "types/Actor.h"
+#include "types/BShkbAnimationGraph.h"
+
+namespace {
+// Struct_140bcf360_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140bcf360_v6 {
+    unsigned char _pad_0[0x8];
+    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140bcf360_v6) == 0x10, "Struct_140bcf360_v6 layout");
+}
+
+namespace {
+// Struct_140bcf360_unk08_el: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140bcf360_unk08_el {
+    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char _pad_8[0x8];
+};
+static_assert(sizeof(Struct_140bcf360_unk08_el) == 0x10, "Struct_140bcf360_unk08_el layout");
+}
+
+namespace {
+// Struct_140bcf360_rec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140bcf360_rec {
+    unsigned char _pad_0[0x8];
+    Struct_140bcf360_unk08_el* unk08;  // 08
+    unsigned char _pad_10[0x8];
+    unsigned int unk18;  // 18
+    unsigned char _pad_1C[0x4];
+};
+static_assert(sizeof(Struct_140bcf360_rec) == 0x20, "Struct_140bcf360_rec layout");
+}
+
+namespace {
+// Struct_140bcf360_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140bcf360_self {
+    unsigned char _pad_0[0x68];
+    unsigned char unk68[0x140];         // 68  src: SHAPE (embedded object: address only)
+    int unk1A8;                         // 1A8
+    unsigned char _pad_1AC[0x4];
+    unsigned char unk1B0[0x8];          // 1B0  src: SHAPE (embedded object: address only)
+    unsigned int unk1B8;                // 1B8
+    unsigned char _pad_1BC[0x4];
+};
+static_assert(sizeof(Struct_140bcf360_self) == 0x1C0, "Struct_140bcf360_self layout");
+}
+struct RefObj;
+extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
+extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(int* rec);  // 140ce2900
+extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 140eb1040
+extern "C" void BSFixedString_Release(void);  // 140eb1100
+extern "C" void ListenerSet_PumpDeferred(void* self, void* arg);  // 1402fa4b0
+
+namespace {
+// BSAnimationGraphEvent {BSFixedString tag; TESObjectREFR* holder; BSFixedString payload;} -- ONE stack object
+// (retail rsp+0x28/+0x30/+0x38). The payload used to be a separate local, so listeners read stack garbage at
+// event+0x10: the run crash (payload 1 -> sub_140eb1040 fault via sub_1408f9fd0).
+struct AnimGraphEvent {
+    void* tag;
+    void* holder;
+    void* payload;
+};
+static_assert(sizeof(AnimGraphEvent) == 0x18, "BSAnimationGraphEvent size");
+}
+
+extern "C" long long sub_140bcf360(Struct_140bcf360_self* a1, Struct_140bcf360_rec* a2) {
+    BShkbAnimationGraph* const self_ = (BShkbAnimationGraph*)a1;
+    Struct_140bcf360_self* self = a1;
+    Struct_140bcf360_rec* rec = a2;
+    unsigned int i = 0;
+    for (; i < rec->unk18; ++i) {
+        Actor* v5 = self_->holder;
+        Struct_140bcf360_v6* v6 = (Struct_140bcf360_v6*)(rec->unk08)[(size_t)i].unk00;
+        AnimGraphEvent ev;
+        BSFixedString_ctor_b1040(&ev.tag, (void* const*)v6);
+        ev.holder = v5;
+        BSFixedString_ctor_b1040(&ev.payload, (void* const*)&v6->unk08);
+        ListenerSet_PumpDeferred(&self->unk68, &ev);
+        ((void (*)(void*))BSFixedString_Release)(&ev.payload);
+        ((void (*)(void*))BSFixedString_Release)(&ev.tag);
+    }
+    int v7 = self->unk1A8;
+    void** v8 = (void**)&self->unk1B0;
+    long long result = (long long)&self->unk1B0;
+    if (v7 >= 0)
+        result = (long long)*v8;
+    if (result) {
+        if (v7 >= 0)
+            v8 = (void**)*v8;
+        if (self->unk1B8) {
+            size_t n = self->unk1B8;
+            do {
+                if (*v8)
+                    hkReferencedObject_RemoveReference((RefObj*)*v8);
+                *v8++ = 0;
+                --n;
+            } while (n);
+        }
+        BSTSmallArrayHeapAllocatorCore_Deallocate(&self->unk1A8);
+        self->unk1B8 = 0;
+    }
+    return result;
+}

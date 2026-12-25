@@ -1,0 +1,394 @@
+// name: hkpContinuousSimulation::collideEntitiesNeedingPsiCollisionDetectionNarrowPhase_toiOnly  // src: HAVOK_SDK (the callees / constants / strings it shares with a function of a neighbour's object 0.211, 2 matched callees agree; declared void hkpContinuousSimulation::collideEntitiesNeedingPsiCollisionDetectionNarrowPhase_toiOnly(hkpProcessCollisionInput const &,hkPointerMap<unsigned int,hkpEntity *,hkContainerHeapAllocator> &))
+// sub_1410d6810: hkpContinuousSimulation::recollidePSI ("TtRecollide PSI")
+#include "types/hkMemoryAllocator.h"
+#include "types/hkpProcessCollisionInput.h"
+#include "types/hkpWorld.h"
+#include "types/hkpContinuousSimulation.h"
+#include <windows.h>
+#include <intrin.h>
+#include <stdint.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_1410d6810_unk00_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
+struct Struct_1410d6810_unk00_el {
+    unsigned char unk00[0x8];           // 00
+    char* unk08;                        // 08
+};
+}
+
+namespace {
+// Struct_1410d6810_typeOff: the fields this code uses; src: SHAPE (2 accesses, class not known)
+struct Struct_1410d6810_typeOff {
+    unsigned char _pad_0[0x2760];
+    unsigned int unk2760;               // 2760
+    unsigned char unk2764;              // 2764
+};
+}
+
+namespace {
+// Struct_1410d6810_data: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_1410d6810_data {
+    unsigned char _pad_0[0x8];
+    unsigned long long unk08;  // 08
+};
+}
+
+namespace {
+// Struct_1410d6810_typeOff_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_1410d6810_typeOff_b {
+    unsigned char _pad_0[0x2760];
+    unsigned int unk2760;  // 2760
+};
+}
+
+namespace {
+// Struct_1410d6810_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1410d6810_entry {
+    unsigned char _pad_0[0x8];
+    long long unk08;                    // 08
+    signed char unk10;                  // 10
+    unsigned char _pad_11[0x7];
+    unsigned long long unk18;           // 18
+    unsigned long long unk20;           // 20
+};
+static_assert(sizeof(Struct_1410d6810_entry) == 0x28, "Struct_1410d6810_entry layout");
+}
+
+namespace {
+// Struct_1410d6810_world: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1410d6810_world {
+    unsigned char _pad_0[0xD8];
+    unsigned long long unkD8;  // D8
+};
+static_assert(sizeof(Struct_1410d6810_world) == 0xE0, "Struct_1410d6810_world layout");
+}
+
+namespace {
+// Struct_1410d6810_b0: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1410d6810_b0 {
+    unsigned char _pad_0[0x20];
+    signed char unk20;  // 20
+};
+static_assert(sizeof(Struct_1410d6810_b0) == 0x21, "Struct_1410d6810_b0 layout");
+}
+
+namespace {
+// Struct_1410d6810_b1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1410d6810_b1 {
+    unsigned char _pad_0[0x20];
+    signed char unk20;  // 20
+};
+static_assert(sizeof(Struct_1410d6810_b1) == 0x21, "Struct_1410d6810_b1 layout");
+}
+
+namespace {
+// Struct_1410d6810_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1410d6810_cur {
+    char* unk00;                        // 00
+    unsigned int unk08;                 // 08
+    unsigned char _pad_C[0x4];
+    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1410d6810_cur) == 0x18, "Struct_1410d6810_cur layout");
+}
+
+namespace {
+// Struct_1410d6810_cur2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1410d6810_cur2 {
+    void* unk00;                        // 00
+    unsigned int unk08;                 // 08
+    unsigned char _pad_C[0x4];
+    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1410d6810_cur2) == 0x18, "Struct_1410d6810_cur2 layout");
+}
+
+namespace {
+// Struct_1410d6810_other: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1410d6810_other {
+    unsigned char _pad_0[0x130];
+    unsigned long long unk130;  // 130
+};
+static_assert(sizeof(Struct_1410d6810_other) == 0x138, "Struct_1410d6810_other layout");
+}
+
+namespace {
+// Struct_1410d6810_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1410d6810_a2 {
+    unsigned long long unk00;  // 00
+    unsigned char _pad_8[0x20];
+    unsigned int unk28;  // 28
+    unsigned char _pad_2C[0x44];
+    unsigned long long unk70;  // 70
+};
+static_assert(sizeof(Struct_1410d6810_a2) == 0x78, "Struct_1410d6810_a2 layout");
+}
+
+namespace {
+// Struct_1410d6810_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1410d6810_a3 {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x4];
+    int unk0C;  // 0C
+};
+static_assert(sizeof(Struct_1410d6810_a3) == 0x10, "Struct_1410d6810_a3 layout");
+}
+
+namespace {
+// Struct_1410d6810_island: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1410d6810_island {
+    unsigned char _pad_0[0x20];
+    unsigned char unk20[0x110];         // 20  src: SHAPE (embedded object: address only)
+    unsigned long long unk130;          // 130
+    unsigned char _pad_138[0x28];
+    unsigned char unk160;  // 160
+    unsigned char _pad_161[0x6B];
+    float unk1CC;  // 1CC
+};
+static_assert(sizeof(Struct_1410d6810_island) == 0x1D0, "Struct_1410d6810_island layout");
+}
+
+namespace {
+// Struct_1410d6810_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1410d6810_list {
+    unsigned long long unk00;           // 00
+    int unk08;                          // 08
+    unsigned char _pad_C[0x4];
+};
+static_assert(sizeof(Struct_1410d6810_list) == 0x10, "Struct_1410d6810_list layout");
+}
+
+namespace {
+// Struct_1410d6810_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1410d6810_slot {
+    unsigned long long unk00;           // 00
+    unsigned long long unk08;           // 08
+};
+static_assert(sizeof(Struct_1410d6810_slot) == 0x10, "Struct_1410d6810_slot layout");
+}
+
+namespace {
+// Struct_1410d6810_tls: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1410d6810_tls {
+    unsigned char _pad_0[0x8];
+    unsigned long long unk08;  // 08
+    unsigned char _pad_10[0x8];
+    unsigned long long unk18;  // 18
+};
+static_assert(sizeof(Struct_1410d6810_tls) == 0x20, "Struct_1410d6810_tls layout");
+}
+
+namespace {
+// Struct_1410d6810_tls2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1410d6810_tls2 {
+    unsigned char _pad_0[0x8];
+    unsigned long long unk08;  // 08
+    unsigned char _pad_10[0x8];
+    unsigned long long unk18;  // 18
+};
+static_assert(sizeof(Struct_1410d6810_tls2) == 0x20, "Struct_1410d6810_tls2 layout");
+}
+
+namespace {
+struct RefObj;
+struct ArrData {
+    uint64_t* data;
+    int size;
+    int capacityAndFlags;
+};
+struct Map {
+    uint64_t m_elem;
+    int m_numElems;
+    unsigned int m_hashMod;
+};
+struct Alloc140aa66b0 {
+    void (**vftable)();
+};
+struct CdBodyPairBuffer {
+    void* cur;
+    uint64_t unk08;
+    char storage[0x3020];
+    int unk3030;
+    char pad3034[0x1c];
+    uint64_t unk3050;
+    char pad3058[0x38];
+    uint64_t unk3090;
+    char pad3098[0x18];
+};
+}  // namespace
+
+extern "C" unsigned int DAT_14325a8e0;
+extern "C" int DAT_143271428;
+extern "C" void* DAT_1420bce08[];
+extern "C" char DAT_1419c09c0[];
+
+extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
+extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
+extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);  // 140aa3c80
+extern "C" void hkMapBase_dtor(void* m);  // 140aa6510
+extern "C" void hkMapBase_unsigned_long_long_unsigned_long_long_clear(char* map);  // 140aa6680
+extern "C" void hkMapBase_clearAndDeallocate_a66b0(unsigned long long* arr, Alloc140aa66b0* alloc);
+extern "C" unsigned int hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(Map* m, unsigned long long key, unsigned long long defVal);  // 140aa6960
+extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* p2, unsigned long long key, unsigned long long val);  // 140aa6a60
+extern "C" void hkpWorld_executePendingOperations(char* a);  // 140b5c3e0
+extern "C" void hkpWorld_executePendingBodyOperations(char* a);  // 140b5c400
+extern "C" char* hkpLinkedCollidable_GetCollisionEntriesAddress_03970(char* a);  // 140c03970
+extern "C" unsigned long long* hkAgentNnMachine_ProcessAgent(__m128* a1, __int64 a2, __int64 a3, __int64 a4);  // 140c05d80
+
+extern "C" void sub_1410d6810(hkpContinuousSimulation* a1, hkpProcessCollisionInput* a2, Struct_1410d6810_a3* a3) {
+    Struct_1410d6810_tls* tls = (Struct_1410d6810_tls*)TlsGetValue(hkMonitorStream_m_instance);
+    Struct_1410d6810_cur* cur = (Struct_1410d6810_cur*)tls->unk08;
+    if ((uint64_t)cur < tls->unk18) {
+        cur->unk00 = "TtRecollide PSI";
+        uint64_t tsc = __rdtsc();
+        cur->unk08 = tsc;
+        tls->unk08 = (uint64_t)&cur->unk10;
+    }
+
+    int idx = 0;
+    ++*(uint32_t*)&a1->world->criticalOperationsLockCount;
+    int64_t hashMod = a3->unk0C;
+
+    Map visited;
+    visited.m_elem = 0;
+    visited.m_numElems = 0;
+    visited.m_hashMod = 0xFFFFFFFF;
+
+    ArrData todo;
+    todo.data = nullptr;
+    todo.size = 0;
+    todo.capacityAndFlags = 0x80000000;
+
+    if ((int32_t)hashMod >= 0) {
+        uint64_t* p = (uint64_t*)a3->unk00;
+        for (int64_t i = 0; i <= hashMod; ++i) {
+            if (*p != 0xFFFFFFFFFFFFFFFFULL)
+                break;
+            ++idx;
+            p += 2;
+        }
+    }
+
+    int curIdx = idx;
+    if (idx <= (int32_t)hashMod) {
+        do {
+            Struct_1410d6810_island* island = (Struct_1410d6810_island*)((Struct_1410d6810_unk00_el*)a3->unk00)[curIdx].unk08;
+            Struct_1410d6810_list* list = (Struct_1410d6810_list*)hkpLinkedCollidable_GetCollisionEntriesAddress_03970((char*)&island->unk20);
+            int64_t count = list->unk08;
+            if (count > 0) {
+                int64_t offset = 0;
+                do {
+                    Struct_1410d6810_entry* entry = (Struct_1410d6810_entry*)*(uint64_t*)(offset + list->unk00);
+                    if (!hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(&visited, (uint64_t)entry, 0)) {
+                        int64_t typeOff = (int64_t)entry->unk10 << 6;
+                        Struct_1410d6810_world* world = (Struct_1410d6810_world*)a1->world;
+                        bool zeroTime = (island->unk1CC == 0.0f);
+                        uint64_t filter = world->unkD8;
+                        if (*(uint32_t*)&((Struct_1410d6810_typeOff*)((char*)typeOff + filter))->unk2760 == 0 ||
+                            (*(uint8_t*)&((Struct_1410d6810_typeOff*)((char*)typeOff + filter))->unk2764 != 0 && zeroTime)) {
+                            uint64_t val = island->unk130;
+                            if (island->unk160 == 5) {
+                                Struct_1410d6810_b0* b0 = (Struct_1410d6810_b0*)entry->unk20;
+                                Struct_1410d6810_b1* b1 = (Struct_1410d6810_b1*)entry->unk18;
+                                uint64_t i0 = (uint64_t)b0 + (int8_t)b0->unk20;
+                                uint64_t i1 = (uint64_t)b1 + (int8_t)b1->unk20;
+                                Struct_1410d6810_other* other = (Struct_1410d6810_other*)((i0 ^ i1) ^ (uint64_t)island);
+                                val = other->unk130;
+                            }
+                            hkMapBase_insert_a6a60(&visited, hkContainerHeapAllocator_s_alloc, (uint64_t)entry, 1);
+                            int sz = todo.size;
+                            if (sz == (todo.capacityAndFlags & 0x3FFFFFFF)) {
+                                hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, &todo, 0x10);
+                                sz = todo.size;
+                            }
+                            Struct_1410d6810_slot* slot = (Struct_1410d6810_slot*)&todo.data[2 * (int64_t)sz];
+                            todo.size = sz + 1;
+                            slot->unk08 = val;
+                            slot->unk00 = (uint64_t)entry;
+                        }
+                    }
+                    offset += 0x10;
+                    --count;
+                } while (count);
+            }
+            hkReferencedObject_RemoveReference((RefObj*)island);
+            int64_t mod = a3->unk0C;
+            int nextIdx = curIdx + 1;
+            if (nextIdx <= (int32_t)mod) {
+                int64_t j = nextIdx;
+                uint64_t* p = (uint64_t*)&((Struct_1410d6810_unk00_el*)a3->unk00)[nextIdx];
+                do {
+                    if (*p != 0xFFFFFFFFFFFFFFFFULL)
+                        break;
+                    ++nextIdx;
+                    ++j;
+                    p += 2;
+                } while (j <= mod);
+            }
+            curIdx = nextIdx;
+        } while (curIdx <= (int32_t)hashMod);
+    }
+
+    hkMapBase_unsigned_long_long_unsigned_long_long_clear((char*)a3);
+
+    int i = 0;
+    if (todo.size > 0) {
+        int64_t off = 0;
+        do {
+            Struct_1410d6810_entry* entry = (Struct_1410d6810_entry*)*(uint64_t*)((char*)todo.data + off);
+            CdBodyPairBuffer buf;
+            buf.unk08 = *(uint64_t*)&((Struct_1410d6810_data*)((char*)todo.data + off))->unk08;
+            uint64_t base = (unsigned long long)a2->dispatcher;
+            buf.cur = buf.storage;
+            buf.unk3050 = 0;
+            buf.unk3030 = 0x7F7FFFEE;
+            *(unsigned long long*)&a2->collisionQualityInfo = base + 0x2790;
+            buf.unk3090 = 0;
+            int64_t typeOff = (int64_t)entry->unk10 << 6;
+            a2->createPredictiveAgents = *(uint32_t*)&((Struct_1410d6810_typeOff_b*)((char*)typeOff + base))->unk2760;
+            hkAgentNnMachine_ProcessAgent((__m128*)entry, (__int64)a2, (__int64)&buf, entry->unk08);
+            if (hkOutOfMemoryState == 1)
+                break;
+            if (buf.cur != buf.storage) {
+                uint64_t agent = entry->unk08;
+                (*(void(__fastcall**)(uint64_t, uint64_t, uint64_t, __int64, CdBodyPairBuffer*))(*(uint64_t*)agent + 0x30))(
+                    agent,
+                    entry->unk18,
+                    entry->unk20,
+                    (__int64)a2,
+                    &buf);
+            }
+            ++i;
+            off += 0x10;
+        } while (i < todo.size);
+    }
+
+    hkpWorld* world = a1->world;
+    if (--*(uint32_t*)&world->criticalOperationsLockCount == 0 && *(uint8_t*)&world->blockExecutingPendingOperations == 0) {
+        if (world->pendingOperationsCount != 0)
+            hkpWorld_executePendingOperations((char*)world);
+        if (world->pendingOperationQueueCount == 1 && world->pendingBodyOperationsCount != 0)
+            hkpWorld_executePendingBodyOperations((char*)world);
+    }
+
+    Struct_1410d6810_tls2* tls2 = (Struct_1410d6810_tls2*)TlsGetValue(hkMonitorStream_m_instance);
+    Struct_1410d6810_cur2* cur2 = (Struct_1410d6810_cur2*)tls2->unk08;
+    if ((uint64_t)cur2 < tls2->unk18) {
+        cur2->unk00 = str_Et;
+        uint64_t tsc = __rdtsc();
+        cur2->unk08 = tsc;
+        tls2->unk08 = (uint64_t)&cur2->unk10;
+    }
+
+    int cap = todo.capacityAndFlags;
+    todo.size = 0;
+    if (cap >= 0) {
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(todo.data, (cap & 0x3FFFFFFF) << 4);
+    }
+    todo.data = nullptr;
+    todo.capacityAndFlags = 0x80000000;
+
+    hkMapBase_clearAndDeallocate_a66b0((unsigned long long*)&visited, (Alloc140aa66b0*)hkContainerHeapAllocator_s_alloc);
+    hkMapBase_dtor(&visited);
+}

@@ -1,0 +1,49 @@
+// name: BSPlatform::BSBethesdaPlatform::CallProvider_141255b10  // src: GUESS (confidence: medium) (when the platform is enabled, passes the call and a copy of the callback on to BSPlatform::BNet::UserContentManager::CallProvider; -1 otherwise)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// Conditionally invokes sub_1412be910 on a1->+0xC8 using a temp from a3->+0x38's vtable, then releases a3->+0x38.
+
+namespace {
+// Struct_141255b10_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141255b10_a1 {
+    unsigned char _pad_0[0xC8];
+    void* unkC8;  // C8
+};
+static_assert(sizeof(Struct_141255b10_a1) == 0xD0, "Struct_141255b10_a1 layout");
+}
+
+namespace {
+// Struct_141255b10_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141255b10_a3 {
+    unsigned char _pad_0[0x38];
+    void* unk38;  // 38
+};
+static_assert(sizeof(Struct_141255b10_a3) == 0x40, "Struct_141255b10_a3 layout");
+}
+extern "C" long long sub_1412be910(void*, unsigned int, void*);
+
+extern "C" long long sub_141255b10(Struct_141255b10_a1* bethesdaPlatform, unsigned int a2, Struct_141255b10_a3* copy) {
+    long long result = -1;
+    if (((char*)bethesdaPlatform)[9]) {
+        void* p = bethesdaPlatform->unkC8;
+        if (p) {
+            alignas(8) unsigned char v11_ff[0x40];  // frame_fix: retail frame object v11 (v11,v12), class 25
+            typedef char v11_ff_t[56];
+            v11_ff_t& buffer = *reinterpret_cast<v11_ff_t*>(v11_ff + 0x0);
+            typedef long long v12_ff_t;
+            v12_ff_t& v12 = *reinterpret_cast<v12_ff_t*>(v11_ff + 0x38);
+            v12 = 0;
+            void** unk38 = (void**)copy->unk38;
+            if (unk38) {
+                v12 = (*(long long (**)(void*, void*))(*(char**)unk38))(unk38, buffer);
+                p = bethesdaPlatform->unkC8;
+            }
+            result = sub_1412be910(p, a2, buffer);
+        }
+    }
+    void* function = copy->unk38;
+    if (function) {
+        (*(void (**)(void*, bool))(*(char**)function + 0x20))(function, function != (void*)copy);
+        copy->unk38 = 0;
+    }
+    return result;
+}

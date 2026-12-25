@@ -1,0 +1,89 @@
+// name: hkGeomConvexHullBuilder::removeDuplicateVertices  // src: GUESS (confidence: medium) (drops vertices nearer than a threshold to the one before, in a sorted array)
+// sub_141119190: deduplicate sorted vertex array within squared distance threshold
+#include <intrin.h>
+#include <stdint.h>
+
+namespace {
+struct ArrData {
+    __m128* data;
+    int size;
+    int capAndFlags;
+};
+
+extern "C" void** off_1420BCE08;
+extern "C" float dword_141B5BDD0;
+extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
+
+}  // namespace
+extern "C" void sub_141119190(float a1, ArrData* a2, int* a3) {
+    int rem = a2->size - 1;
+    __m128* readPtr = a2->data;
+    __m128* writePtr = readPtr;
+    volatile float distTmp;
+
+    if (rem >= 0) {
+        float eps = dword_141B5BDD0;
+        __m128* prevPtr = readPtr - 1;
+        do {
+            __m128* base = a2->data;
+            __m128* scan = prevPtr;
+            if ((uintptr_t)prevPtr >= (uintptr_t)base) {
+                while ((*(const float*)readPtr - eps) <= *(const float*)scan) {
+                    __m128 diff = _mm_sub_ps(*scan, *readPtr);
+                    __m128 sq = _mm_mul_ps(diff, diff);
+                    __m128 y = _mm_shuffle_ps(sq, sq, 0x55);
+                    y = _mm_add_ss(y, sq);
+                    sq = _mm_shuffle_ps(sq, sq, 0xAA);
+                    sq = _mm_add_ss(sq, y);
+                    distTmp = _mm_cvtss_f32(sq);
+                    if (distTmp < a1) {
+                        int k = rem - 1;
+                        if (k >= 0) {
+                            __m128 refPt = *scan;
+                            do {
+                                __m128 d2 = _mm_sub_ps(refPt, readPtr[1]);
+                                d2 = _mm_mul_ps(d2, d2);
+                                __m128 y2 = _mm_shuffle_ps(d2, d2, 0x55);
+                                y2 = _mm_add_ss(y2, d2);
+                                d2 = _mm_shuffle_ps(d2, d2, 0xAA);
+                                d2 = _mm_add_ss(d2, y2);
+                                distTmp = _mm_cvtss_f32(d2);
+                                if (distTmp >= a1)
+                                    break;
+                                ++readPtr;
+                                --rem;
+                                --k;
+                            } while (k >= 0);
+                        }
+                        goto next_iter;
+                    }
+                    --scan;
+                    if ((uintptr_t)scan < (uintptr_t)base)
+                        break;
+                }
+            }
+            {
+                __m128 v = *readPtr;
+                __m128* dst = writePtr;
+                ++writePtr;
+                ++prevPtr;
+                *dst = v;
+            }
+        next_iter:
+            ++readPtr;
+            --rem;
+        } while (rem >= 0);
+    }
+
+    int newCount = ((intptr_t)writePtr - (intptr_t)a2->data) >> 4;
+    *a3 = newCount;
+    int cap = a2->capAndFlags & 0x3FFFFFFF;
+    if (cap < newCount) {
+        int dbl = cap * 2;
+        int req = newCount;
+        if (newCount < dbl)
+            req = dbl;
+        hkArrayUtil_reserve(&off_1420BCE08, a2, req, 0x10);
+    }
+    a2->size = newCount;
+}

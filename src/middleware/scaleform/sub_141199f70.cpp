@@ -1,0 +1,97 @@
+// name: png_write_end  // src: LIBPNG (between matched neighbours of the same object 0.665; declared png_write_end)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// Serializes/finalizes an object's item table: emits pending entries, fixes up state codes, and calls sub_1411ac330 at the end.
+#include "types/Struct_141199f70.h"
+
+namespace {
+// Struct_141199f70_a2: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_141199f70_a2 {
+    unsigned char _pad_0[0x48];
+    unsigned char unk48[0x8];  // 48  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_141199f70_a2) == 0x50, "Struct_141199f70_a2 layout");
+}
+
+namespace {
+// Struct_141199f70_Buf: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141199f70_Buf {
+    unsigned char _pad_0[0x14C];
+    int unk14C;                         // 14C
+    int unk150;                         // 150
+};
+static_assert(sizeof(Struct_141199f70_Buf) == 0x154, "Struct_141199f70_Buf layout");
+}
+
+namespace {
+// Struct_141199f70_e: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_141199f70_e {
+    int unk00;  // 00
+    unsigned char _pad_4[0x4];
+    void* unk08;                        // 08
+    void* unk10;                        // 10
+};
+static_assert(sizeof(Struct_141199f70_e) == 0x18, "Struct_141199f70_e layout");
+}
+extern "C" void png_error(char* obj, const char* s);  // 1411a14b0
+extern "C" void png_write_tIME(char* obj, char* p);  // 1411afa40
+extern "C" void png_warning_a16f0(char* obj, const char* s);  // 1411a16f0
+extern "C" void png_write_zTXt(char* obj, void* a, void* b, int z, int code);  // 1411afe10
+extern "C" void png_write_tEXt(char* obj, void* a, void* b, int z);  // 1411af920
+extern "C" int png_handle_as_unknown(char* obj, void* p);  // 1411971c0
+extern "C" void png_write_chunk_end_ad240(char* obj, void* p, void* a, void* b);  // 1411ad240
+extern "C" void png_write_IEND(char* obj);  // 1411ac330
+extern "C" char DAT_141ab8858[];
+extern "C" char DAT_141ab8830[];
+
+extern "C" void sub_141199f70(Struct_141199f70_Buf* Buf, Struct_141199f70* infoPtr /* src: GUESS (medium) */) {
+    if (Buf) {
+        if ((*(unsigned char*)&Buf->unk14C & 4) == 0)
+            png_error((char*)Buf, DAT_141ab8858);
+        if (infoPtr) {
+            if (((int)infoPtr->unk08 & 0x200) != 0 && (Buf->unk14C & 0x200) == 0)
+                png_write_tIME((char*)Buf, (char*)((Struct_141199f70_a2*)infoPtr)->unk48);
+            int index = 0;
+            if (infoPtr->unk34 > 0) {
+                long long offset = 0;
+                while (1) {
+                    Struct_141199f70_e* e = (Struct_141199f70_e*)((char*)infoPtr->unk40 + offset);
+                    int unk00 = e->unk00;
+                    if (unk00 > 0) {
+                        png_warning_a16f0((char*)Buf, DAT_141ab8830);
+                        *(int*)((char*)infoPtr->unk40 + offset) = -3;
+                    } else if (unk00 < 0) {
+                        if (unk00 == -1) {
+                            png_write_tEXt((char*)Buf, e->unk08, e->unk10, 0);
+                            *(int*)((char*)infoPtr->unk40 + offset) = -3;
+                        }
+                    } else {
+                        png_write_zTXt((char*)Buf, e->unk08, e->unk10, 0, unk00);
+                        *(int*)((char*)infoPtr->unk40 + offset) = -2;
+                    }
+                    ++index;
+                    offset += 0x20;
+                    if (index >= infoPtr->unk34)
+                        break;
+                }
+            }
+            long long unkE8 = infoPtr->unkE8;
+            if (unkE8) {
+                unsigned long long unkE0 = (unsigned long long)infoPtr->unkE0;
+                if (unkE0 < unkE0 + 0x20 * (unsigned long long)unkE8) {
+                    char* cursor = (char*)(unkE0 + 0x18);
+                    do {
+                        int keepUnknown = png_handle_as_unknown((char*)Buf, cursor - 0x18);
+                        if (keepUnknown != 1 && *cursor && (*cursor & 8) != 0 &&
+                            ((cursor[-0x15] & 0x20) != 0 || keepUnknown == 3 || (Buf->unk150 & 0x10000) != 0)) {
+                            png_write_chunk_end_ad240((char*)Buf, cursor - 0x18, *(void**)(cursor - 0x10), *(void**)(cursor - 8));
+                        }
+                        cursor += 0x20;
+                    } while ((unsigned long long)(cursor - 0x18) <
+                             (unsigned long long)infoPtr->unkE0 + 0x20 * infoPtr->unkE8);
+                }
+            }
+        }
+        Buf->unk14C |= 8;
+        png_write_IEND((char*)Buf);
+    }
+}

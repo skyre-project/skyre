@@ -1,0 +1,34 @@
+// name: bnet::Catalog::ListContentsRequest::Base::~Base  // src: GUESS (confidence: medium) (sets the vtable 141b18628, releases the kept answer and destroys the base request; class named after the one behind it, ListContentsRequest)
+// Destructor: resets vptr, invokes stored callback on payload, clears it, runs member dtor, tail-calls base dtor.
+#include <windows.h>
+
+namespace {
+// Struct_141441b30_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141441b30_self {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x23020];
+    void* unk23028;                     // 23028
+    unsigned char unk23030[0x8];        // 23030  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_141441b30_self) == 0x23038, "Struct_141441b30_self layout");
+}
+extern "C" char DAT_141b18628[];
+extern "C" void bnet_TextBuffers_Clear(void** self);  // 14128b600
+extern "C" void bnet_Request_dtor_283c0(char* self);  // 1413283c0
+namespace {
+struct MemberGuard {
+    char* p;
+    __forceinline ~MemberGuard() { bnet_TextBuffers_Clear((void**)(p + 0x21fb8)); }
+};
+}
+extern "C" void sub_141441b30(Struct_141441b30_self* self) {
+    *(void**)self = DAT_141b18628;
+    {
+        MemberGuard g{(char*)self};
+        void (*fn)(void*) = *(void (**)(void*))(&self->unk23030);
+        if (fn)
+            fn(self->unk23028);
+        self->unk23028 = nullptr;
+    }
+    bnet_Request_dtor_283c0((char*)self);
+}

@@ -1,0 +1,40 @@
+// name: hkpConstraintCollisionFilter::hkpConstraintCollisionFilter  // src: HAVOK_SDK (between matched neighbours of the same object 0.654; the same declaration in the 2010.2.0-r1 x86 libraries; declared hkpConstraintCollisionFilter::hkpConstraintCollisionFilter(hkpCollisionFilter const *))
+// sub_140b709c0: hkpPairCollisionFilter-style ctor; sets vtables, fields at +0x38/+0x48/+0x50/+0x54/+0x58, refs a2 if non-null.
+#include "types/hkpPairCollisionFilter.h"
+
+namespace {
+// Struct_140b709c0_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140b709c0_a1 {
+    char* unk00;  // 00
+    unsigned char _pad_8[0x8];
+    char* unk10;                        // 10
+    char* unk18;                        // 18
+    char* unk20;                        // 20
+    char* unk28;                        // 28
+};
+static_assert(sizeof(Struct_140b709c0_a1) == 0x30, "Struct_140b709c0_a1 layout");
+}
+extern "C" void hkReferencedObject_AddReference(char* obj);  // 140aa26b0
+extern "C" char* hkpCollisionFilter_ctor(char* a);  // 140b3cda0
+extern "C" char DAT_1419f2700[];
+extern "C" char DAT_1419f2728[];
+extern "C" char DAT_1419f2740[];
+extern "C" char DAT_1419f2768[];
+extern "C" char DAT_1419f2780[];
+
+extern "C" hkpPairCollisionFilter* sub_140b709c0(hkpPairCollisionFilter* a1, char* a2) {
+    hkpCollisionFilter_ctor((char*)a1);
+    (*(char**)a1) = DAT_1419f2700;
+    ((Struct_140b709c0_a1*)a1)->unk10 = DAT_1419f2728;
+    ((Struct_140b709c0_a1*)a1)->unk18 = DAT_1419f2740;
+    ((Struct_140b709c0_a1*)a1)->unk20 = DAT_1419f2768;
+    ((Struct_140b709c0_a1*)a1)->unk28 = DAT_1419f2780;
+    a1->disabledPairs.elem = 0;
+    a1->disabledPairs.numElems = 0;
+    a1->disabledPairs.hashMod = 0xFFFFFFFFu;
+    *(char**)&a1->childFilter = a2;
+    a1->type = 5;
+    if (a2)
+        hkReferencedObject_AddReference(a2);
+    return a1;
+}

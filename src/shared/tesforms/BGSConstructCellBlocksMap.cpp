@@ -1,0 +1,127 @@
+// BGSConstructCellBlocksMap: the methods of the class, one per function of the original (docs/code-layout.md).
+// Layout: types/BGSConstructCellBlocksMap.h
+#include "types/BGSConstructCellBlocksMap.h"
+#include "types/TESObjectREFR.h"
+#include "types/MemoryManager.h"
+#include "types/TESForm.h"
+#include "types/Actor.h"
+#include "types/TESObjectCELL.h"
+#include <windows.h>
+#include <stdint.h>
+#include "global_names.h"  // global names
+namespace {
+// Struct_1401f96b0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1401f96b0_node {
+    unsigned int unk00;  // 00
+    unsigned char _pad_4[0x4];
+    void* unk08;                        // 08
+    void* unk10;                        // 10
+};
+static_assert(sizeof(Struct_1401f96b0_node) == 0x18, "Struct_1401f96b0_node layout");
+}
+namespace {
+// Struct_1401f96b0_cacheEntry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1401f96b0_cacheEntry {
+    unsigned char _pad_0[0xC];
+    unsigned char unk0C[0x8];           // 0C
+    int unk14;                          // 14
+    void* unk18;                        // 18
+    unsigned char _pad_20[0x8];
+    unsigned long long unk28;           // 28
+    int unk30;                          // 30
+    unsigned char _pad_34[0x4];
+};
+static_assert(sizeof(Struct_1401f96b0_cacheEntry) == 0x38, "Struct_1401f96b0_cacheEntry layout");
+}
+namespace {
+// Struct_1401f96b0_newNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1401f96b0_newNode {
+    unsigned char _pad_0[0xC];
+    unsigned char unk0C[0x8];           // 0C
+    int unk14;                          // 14
+    void* unk18;                        // 18
+    unsigned char _pad_20[0x8];
+    unsigned long long unk28;  // 28
+};
+static_assert(sizeof(Struct_1401f96b0_newNode) == 0x30, "Struct_1401f96b0_newNode layout");
+}
+namespace {
+}
+extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
+extern "C" unsigned int TESObjectCELL_GetGroupBlockKey(TESObjectCELL* cell);  // 1402b9650
+struct Actor;
+struct MemoryManager;
+struct TESForm;
+struct TESObjectCELL;
+struct TESObjectREFR;
+extern "C" bool TESObjectREFR_GetPermanentlyPersistent(TESObjectREFR* a);  // 1402e4b10
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
+extern "C" void BSCRC32_CRC_4Bytes(void* out, unsigned long long key);  // 140ce2570
+extern "C" long long BGSConstructFormsMap_AddForm(void* obj, TESForm* a3, int a4, int a5);  // 1401f8d60
+extern "C" char BSTHashMap_Insert_fcc60(void* self, void* key, void* out1, void* out2);  // 1401fcc60
+extern "C" unsigned int BGSConstructCellsMap_AddCellForm_f9210(void* obj, TESForm* a2, Actor* a3, unsigned int a4, unsigned int a5);  // 1401f9210
+extern "C" char DAT_142079200[];
+extern "C" char DAT_1420791f8[];
+extern "C" MemoryManager DAT_14369a810;
+extern "C" int DAT_14369ac98;
+
+// sub_1401f96b0  name: BGSConstructCellBlocksMap::AddCellForm  // src: LE_MAP (?AddCellForm@BGSConstructCellBlocksMap@@QAEXPAVTESObjectCELL@@PAVTESForm@@II@Z, best candidate within its source file (tools: small pool), confidence: medium: score 12.2, 2.5 above the next one)
+// sub_1401f96b0: cached-lookup dispatcher (virtual getter, lazy 0x38 alloc, hash-bucket find / 0x30 node create).
+long long BGSConstructCellBlocksMap::AddCellForm(TESObjectCELL* ref /* src: GUESS (low) */, Actor* form /* src: GUESS (medium) */, int extraA /* src: GUESS (low) */, int extraB /* src: GUESS (low) */) {
+    SKD_FN(1401f96b0);
+    BGSConstructCellBlocksMap* self /* src: GUESS (medium) */ = this;
+    if (self->unk38 && form) {
+        TESObjectREFR* formData = form->AsReference2();  // src: GUESS (medium) virtual getter slot 0x160
+        if (formData && TESObjectREFR_GetPermanentlyPersistent(formData) && (*(char*)&formData->inGameFormFlags & 2) == 0) {
+            Struct_1401f96b0_cacheEntry* cacheEntry = (Struct_1401f96b0_cacheEntry*)self->unk30;  // lazily allocated 0x38 cache object (src: GUESS (low))
+            if (!cacheEntry) {
+                cacheEntry = (Struct_1401f96b0_cacheEntry*)MemoryManager_Allocate_0b9f0(0x38);  // src: GUESS (low)
+                if (cacheEntry) {
+                    (*(unsigned long long*)&cacheEntry->unk0C) = 0;
+                    cacheEntry->unk18 = g_TESFormMap_FindOrInsertForwarding_data;
+                    cacheEntry->unk14 = 0;
+                    cacheEntry->unk28 = 0;
+                    cacheEntry->unk30 = 0;
+                } else {
+                    cacheEntry = 0;
+                }
+                self->unk30 = cacheEntry;
+            }
+            return BGSConstructFormsMap_AddForm(cacheEntry, form, extraA, extraB);  // src: GUESS (low)
+        }
+    }
+    unsigned formKey = TESObjectCELL_GetGroupBlockKey(ref);  // src: GUESS (medium) key from ref
+    unsigned long long hashValue;  // src: GUESS (low) CRC output, reused as new node ptr
+    BSCRC32_CRC_4Bytes(&hashValue, formKey);
+    char* entry;  // src: GUESS (low) found or newly created node
+    char* bucketArray = (char*)self->unk28;  // hash buckets, 0x18 bytes each (src: GUESS (low))
+    Struct_1401f96b0_node* node;  // src: GUESS (low)
+    if (bucketArray && (node = (Struct_1401f96b0_node*)(bucketArray + 0x18ULL * ((unsigned)hashValue & (self->unk0C - 1))),
+                        *(char**)&node->unk10)) {
+        while (node->unk00 != formKey) {
+            node = (Struct_1401f96b0_node*)node->unk10;
+            if ((char*)node == (char*)self->unk18)
+                goto LABEL_16;
+        }
+        entry = (char*)node->unk08;
+    } else {
+    LABEL_16:
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
+        Struct_1401f96b0_newNode* newNode = (Struct_1401f96b0_newNode*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, 0);  // src: GUESS (medium) MemoryManager alloc
+        hashValue = (unsigned long long)newNode;
+        entry = (char*)newNode;
+        if (newNode) {
+            (*(unsigned long long*)&newNode->unk0C) = 0;
+            newNode->unk14 = 0;
+            newNode->unk18 = g_BGSConstructCellBlocksMap_AddCellForm_data;
+            newNode->unk28 = 0;
+        } else {
+            entry = 0;
+        }
+        long long nodeSlot[1];  // src: GUESS (low) out-param array for bucket insert
+        nodeSlot[0] = (long long)entry;
+        BSTHashMap_Insert_fcc60(&self->unk08, &formKey, nodeSlot, &hashValue);
+    }
+    BGSConstructCellsMap_AddCellForm_f9210(entry, ref, form, extraA, extraB);
+}

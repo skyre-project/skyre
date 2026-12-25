@@ -1,0 +1,182 @@
+// name: GFxEditTextCharacter::ReplaceSel  // src: SCALEFORM_SDK (the callees / constants / strings it shares with a function of a neighbour's object 0.500, 5 matched callees agree; declared static void GFxEditTextCharacter::ReplaceSel(GASFnCall const &))
+// sub_140d89860: Scaleform GFx TextField replaceSelectedText handler
+#include "types/GASFnCall.h"
+#include "types/Struct_140d0c7f0.h"
+#include "types/GMemoryHeap.h"
+#include <stdint.h>
+#include "global_names.h"  // global names
+
+namespace {
+struct Struct_140d89860_ed;
+}
+namespace {
+// Struct_140d89860_unk180: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140d89860_unk180 {
+    unsigned char _pad_0[0x10];
+    Struct_140d89860_ed* unk10;  // 10
+};
+static_assert(sizeof(Struct_140d89860_unk180) == 0x18, "Struct_140d89860_unk180 layout");
+}
+
+namespace {
+// Struct_140d89860_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140d89860_unk00 {
+    unsigned char _pad_0[0xA8];
+    unsigned char unkA8[0x8];  // A8  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140d89860_unk00) == 0xB0, "Struct_140d89860_unk00 layout");
+}
+
+namespace {
+// Struct_140d89860_doc: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140d89860_doc {
+    unsigned char _pad_0[0x180];
+    void* unk180;  // 180
+};
+static_assert(sizeof(Struct_140d89860_doc) == 0x188, "Struct_140d89860_doc layout");
+}
+
+namespace {
+// Struct_140d89860_root: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140d89860_root {
+    unsigned char _pad_0[0x25E0];
+    unsigned int unk25E0;  // 25E0
+};
+static_assert(sizeof(Struct_140d89860_root) == 0x25E4, "Struct_140d89860_root layout");
+}
+
+namespace {
+// Struct_140d89860_docInner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140d89860_docInner {
+    unsigned char _pad_0[0x30];
+    void* unk30;                        // 30
+    void* unk38;                        // 38
+};
+static_assert(sizeof(Struct_140d89860_docInner) == 0x40, "Struct_140d89860_docInner layout");
+}
+
+namespace {
+// Struct_140d89860_ed: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140d89860_ed {
+    unsigned char _pad_0[0x38];
+    unsigned long long unk38;           // 38
+    unsigned long long unk40;           // 40
+};
+static_assert(sizeof(Struct_140d89860_ed) == 0x48, "Struct_140d89860_ed layout");
+}
+
+namespace {
+// Struct_140d89860_str: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140d89860_str {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x8];
+    int unk10;  // 10
+    unsigned char _pad_14[0x4];
+};
+static_assert(sizeof(Struct_140d89860_str) == 0x18, "Struct_140d89860_str layout");
+}
+
+namespace {
+// Struct_140d89860_tf_unk118: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_140d89860_tf::unk118; class not known)
+struct Struct_140d89860_tf_unk118 {
+    unsigned char _pad_0[0x10];
+    Struct_140d89860_docInner* unk10;  // 10
+    unsigned char _pad_18[0x168];
+    char* unk180;  // 180
+};
+static_assert(sizeof(Struct_140d89860_tf_unk118) == 0x188, "Struct_140d89860_tf_unk118 layout");
+}
+
+namespace {
+// Struct_140d89860_tf: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140d89860_tf {
+    Struct_140d89860_unk00* unk00;  // 00
+    unsigned char _pad_8[0x110];
+    Struct_140d89860_tf_unk118* unk118;  // 118
+    unsigned char _pad_120[0x50];
+    void* unk170;  // 170
+};
+static_assert(sizeof(Struct_140d89860_tf) == 0x178, "Struct_140d89860_tf layout");
+}
+
+extern "C" GMemoryHeap* DAT_143275ae0;
+
+extern "C" char* GASFnCall_Arg(GASFnCall* a1, unsigned int a2);
+extern "C" long long* GASValue_ToStringImpl(char* v, long long* out, long long ctx, int base, char noMeta);  // 140d0ead0
+extern "C" unsigned long long GASString_GetLength(long long* p);  // 140d0a470
+extern "C" long long GUTF8Util_DecodeString(unsigned short* a1, const char* a2, long long a3);  // 140d04c20
+extern "C" long long GDocView_ReplaceTextA(char* self, unsigned short* a2, unsigned long long a3, unsigned long long a4, unsigned long long a5);  // 140e4f8e0
+extern "C" char GFxTextEditorKit_SetCursorPos(char* a1, unsigned long long a2, bool a3);  // 140e536d0
+extern "C" void GFxTextDocView_SetParagraphFormat(char* self, void* a2, unsigned long long a3, unsigned long long a4);  // 140e4fe00
+extern "C" void GFxTextDocView_SetTextFormat(char* self, void* a2, unsigned long long a3, unsigned long long a4);  // 140e50030
+extern "C" void GASStringNode_ReleaseNode(void* o);  // 140d0a7e0
+
+extern "C" void sub_140d89860(GASFnCall* a1) {
+    void* obj = (void*)a1->ThisPtr;
+    if (!obj)
+        return;
+    if ((*(unsigned int (**)(void*))(*(char**)obj + 0x10))(obj) != 4)
+        return;
+
+    char* p = (char*)(void*)a1->ThisPtr;
+    Struct_140d89860_tf* tf = (Struct_140d89860_tf*)(p ? (p - 0x98) : nullptr);
+
+    void** unk170 = (void**)tf->unk170;
+    if ((unk170 && *unk170) || (*(int*)(uint32_t*)&a1->NArgs) < 1)
+        return;
+
+    Struct_140d89860_doc* doc = (Struct_140d89860_doc*)tf->unk118;
+    if (!doc->unk180)
+        return;
+
+    long long ctx = (long long)(Struct_140d192f0*)a1->Env;
+    char* arg = GASFnCall_Arg(a1, 0);
+
+    long long str;
+    GASValue_ToStringImpl(arg, &str, ctx, -1, 0);
+
+    Struct_140d89860_docInner* docInner = tf->unk118->unk10;
+    void* cb38 = docInner->unk38;
+    void* cb30 = docInner->unk30;
+
+    unsigned int len = GASString_GetLength(&str);
+    unsigned long long len64 = len;
+
+    Struct_140d89860_ed* ed = ((Struct_140d89860_unk180*)tf->unk118->unk180)->unk10;
+    unsigned long long endPos = ed->unk40;
+    unsigned long long pos38 = ed->unk38;
+    unsigned long long startPos = endPos;
+    if (pos38 < endPos)
+        startPos = pos38;
+    if (pos38 > endPos)
+        endPos = pos38;
+
+    unsigned short wbuf[1024];
+    if (len < 0x400) {
+        GUTF8Util_DecodeString(wbuf, *(const char**)str, -1);
+        GDocView_ReplaceTextA((char*)tf->unk118, wbuf, startPos, endPos, -1);
+    } else {
+        GMemoryHeap* heap = GMemory_pGlobalHeap;
+        unsigned short* dynBuf = (unsigned short*)heap->vtbl->Alloc_A(heap, 2ULL * (len64 + 1), 0);
+        GUTF8Util_DecodeString(dynBuf, *(const char**)str, -1);
+        GDocView_ReplaceTextA((char*)tf->unk118, dynBuf, startPos, endPos, -1);
+        heap = GMemory_pGlobalHeap;
+        heap->vtbl->Free(heap, dynBuf);
+    }
+
+    unsigned long long newPos = startPos + len64;
+    GFxTextEditorKit_SetCursorPos(tf->unk118->unk180, newPos, false);
+
+    if (cb30)
+        GFxTextDocView_SetParagraphFormat((char*)tf->unk118, cb30, startPos, newPos);
+    if (cb38)
+        GFxTextDocView_SetTextFormat((char*)tf->unk118, cb38, startPos, newPos);
+
+    Struct_140d89860_root* root = (Struct_140d89860_root*)(*(char* (**)(char*))(tf->unk00)->unkA8)((char*)tf);
+    if (root)
+        root->unk25E0 |= 0x400u;
+
+    Struct_140d89860_str* snode = (Struct_140d89860_str*)str;
+    if ((snode->unk10 += -1) == 0)
+        GASStringNode_ReleaseNode(snode);
+}

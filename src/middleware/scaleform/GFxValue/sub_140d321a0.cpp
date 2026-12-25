@@ -1,0 +1,169 @@
+// name: GFxASCharacter::DoMouseDrag  // src: SCALEFORM_SDK (called from a matched function 0.790, 5 matched callees agree; declared void GFxASCharacter::DoMouseDrag(void))
+// sub_140d321a0: Scaleform GFx drag update for display object a1 (called while a1 is the movie's current drag target):
+// transforms the cached mouse position (movie ctx +0x9c8/+0x9cc) into a1's parent space, applies the stored drag
+// offset (+0x24fc/+0x2500) and optional bounds rect (+0x24ec..+0x24f8, enabled by +0x24e9), then writes the result
+// back through the object's virtual setters as _x/_y (value/20 twips -> pixels).
+#include "types/GFxASCharacter.h"
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140d321a0_ret: the fields this code uses; src: SHAPE (3 accesses, class not known)
+struct Struct_140d321a0_ret {
+    unsigned char _pad_0[0x100];
+    long long unk100;                   // 100
+    long long unk108;                   // 108
+    unsigned char _pad_110[0x20];
+    void* unk130;  // 130
+};
+}
+
+namespace {
+// Struct_140d321a0_parent: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140d321a0_parent {
+    unsigned char _pad_0[0x30];
+    void* unk30;  // 30
+    unsigned char _pad_38[0x20];
+    unsigned char unk58[0x8];  // 58  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140d321a0_parent) == 0x60, "Struct_140d321a0_parent layout");
+}
+
+namespace {
+// Struct_140d321a0_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140d321a0_ctx {
+    unsigned char _pad_0[0x9C8];
+    float unk9C8;                       // 9C8
+    float unk9CC;                       // 9CC
+    unsigned char _pad_9D0[0x1B10];
+    void* unk24E0;  // 24E0
+    unsigned char _pad_24E8[0x1];
+    char unk24E9;  // 24E9
+    unsigned char _pad_24EA[0x2];
+    float unk24EC;                      // 24EC
+    float unk24F0;                      // 24F0
+    float unk24F4;                      // 24F4
+    float unk24F8;                      // 24F8
+    float unk24FC;                      // 24FC
+    float unk2500;                      // 2500
+    unsigned char _pad_2504[0x4];
+};
+static_assert(sizeof(Struct_140d321a0_ctx) == 0x2508, "Struct_140d321a0_ctx layout");
+}
+struct Value {
+    unsigned char type;
+    char pad[7];
+    double d;
+    long long x10;
+};
+union Slot {
+    float m[6];
+    float m40[16];  // retail slot 0x40: sub_140d02350 constructs a 0x40 matrix in it
+    Value v;
+};
+
+extern "C" double DAT_141971be0;
+
+extern "C" void GFxMatrix2D_SetIdentity(void* matrix);  // 140d03aa0
+extern "C" void GMatrix2D_TransformByInverse(const float* m, float* out, const float* in);  // 140d03ee0
+extern "C" void GFxCharacter_GetWorldMatrix_35960(void* node, void* matrix);  // 140d35960
+extern "C" void GMatrix2D_Prepend(float* a, const float* b);  // 140d039e0
+extern "C" bool sub_140d35f00(void* node, char flag);
+extern "C" long long GFxCharacter_GetPerspective3D(void* node, char flag);  // 140d33fa0
+extern "C" long long GFxCharacter_GetView3D(void* node, char flag);  // 140d35730
+extern "C" void NiMatrix4_SetIdentity(void* matrix);  // 140d02350
+extern "C" void GFxCharacter_GetWorldMatrix3D(void* node, void* matrix);  // 140d35810
+extern "C" void GScreenToWorld_GetWorldPoint(void* dst, void* pt);  // 140def570
+extern "C" void* GASValue_dtor(Value* v);  // 140d0be30
+
+static inline char* Ctx(void* o) {
+    return ((char* (*)(void*))(*(void***)o)[21])(o);
+}
+static inline float Mn(float a, float b) { return a < b ? a : b; }
+static inline float Mx(float a, float b) { return a > b ? a : b; }
+
+extern "C" void* sub_140d321a0(GFxASCharacter* a1) {
+    Struct_140d321a0_ctx* ctx = (Struct_140d321a0_ctx*)Ctx(a1);
+    char bounded = ctx->unk24E9;
+    float xmin = ctx->unk24EC;
+    float ymin = ctx->unk24F0;
+    float xmax = ctx->unk24F4;
+    float ymax = ctx->unk24F8;
+    float offx = ctx->unk24FC;
+    float offy = ctx->unk2500;
+    if ((void**)a1 != (void**)ctx->unk24E0)
+        return ctx;
+
+    float mouse[2];
+    mouse[0] = ctx->unk9C8;
+    mouse[1] = ctx->unk9CC;
+    float m[6];
+    GFxMatrix2D_SetIdentity(m);
+    Struct_140d321a0_parent* parent = (Struct_140d321a0_parent*)a1->pParent;
+    Slot t;
+    if (parent) {
+        GFxMatrix2D_SetIdentity(t.m);
+        void* pn = parent->unk30;
+        if (pn) {
+            GFxCharacter_GetWorldMatrix_35960(pn, t.m);
+            GMatrix2D_Prepend(t.m, (const float*)&parent->unk58);
+        } else {
+            for (int i = 0; i < 6; ++i)
+                t.m[i] = ((float*)(&parent->unk58))[i];
+        }
+        for (int i = 0; i < 6; ++i)
+            m[i] = t.m[i];
+    }
+    float out[2];
+    GMatrix2D_TransformByInverse(m, out, mouse);
+    if ((a1->pMatrix3D_1) || (a1->pParent && sub_140d35f00(a1->pParent, 1))) {
+        long long z = (long long)(a1->pPerspectiveMatrix3D);
+        long long y = 0;
+        if (!z) {
+            if (a1->pParent) {
+                z = GFxCharacter_GetPerspective3D(a1->pParent, 1);
+            } else if (Ctx(a1)) {
+                z = ((Struct_140d321a0_ret*)(Ctx(a1)))->unk100;
+            } else {
+                z = 0;
+            }
+        }
+        long long w = (long long)(a1->pViewMatrix3D);
+        if (!w) {
+            if (!a1->pParent) {
+                if (Ctx(a1))
+                    y = ((Struct_140d321a0_ret*)(Ctx(a1)))->unk108;
+                goto have_y;
+            }
+            w = GFxCharacter_GetView3D(a1->pParent, 1);
+        }
+        y = w;
+    have_y:
+        if (z)
+            *(long long*)(Ctx(a1) + 0x120) = z;
+        if (y)
+            *(long long*)(Ctx(a1) + 0x128) = y;
+        void* pn = a1->pParent;
+        NiMatrix4_SetIdentity(t.m);
+        GFxCharacter_GetWorldMatrix3D(pn, t.m);
+        ((Struct_140d321a0_ret*)(Ctx(a1)))->unk130 = t.m;
+        GScreenToWorld_GetWorldPoint(Ctx(a1) + 0x110, out);
+    }
+    float x = offx + out[0];
+    float yv = offy + out[1];
+    out[0] = x;
+    out[1] = yv;
+    if (bounded) {
+        out[0] = Mx(xmin, Mn(x, xmax));
+        out[1] = Mx(ymin, Mn(yv, ymax));
+    }
+    ((void (*)(GFxASCharacter*, int))(*(const GFxASCharacter_vtbl**)a1)->vf8)(a1, 0);
+    Slot v;
+    v.v.type = 3;
+    v.v.d = (double)out[0] / kDouble_20;
+    ((void (*)(void*, int, Value*, int))(((void**)(*(void**)a1)))[0x238 / 8])(a1, 0, &v.v, 0);
+    GASValue_dtor(&v.v);
+    v.v.type = 3;
+    v.v.d = (double)out[1] / kDouble_20;
+    ((void (*)(void*, int, Value*, int))(((void**)(*(void**)a1)))[0x238 / 8])(a1, 1, &v.v, 0);
+    return GASValue_dtor(&v.v);
+}

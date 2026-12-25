@@ -1,0 +1,81 @@
+// name: PopFrontElement  // src: GUESS (confidence: low) (copies element 0 out, swaps last into front, decrements count, then re-sorts; looks like a heap or q)
+// sub_140beba00: copy back element's shared ref into out, then pop-back the element (returns true if popped)
+#include "array_element.h"
+#include "types/Struct_140beb790.h"
+#include <windows.h>
+#include <intrin.h>
+
+namespace {
+// Struct_140beba00_elems_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140beba00_elems_el {
+    unsigned char unk00[0x10];  // 00
+};
+static_assert(sizeof(Struct_140beba00_elems_el) == 0x10, "Struct_140beba00_elems_el layout");
+}
+
+namespace {
+// Struct_140beba00_unk00_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140beba00_unk00_el {
+    unsigned char _pad_0[0x8];
+    char* unk08;  // 08
+};
+static_assert(sizeof(Struct_140beba00_unk00_el) == 0x10, "Struct_140beba00_unk00_el layout");
+}
+
+namespace {
+// Struct_140beba00_elems: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140beba00_elems {
+    unsigned char _pad_0[0x8];
+    char* unk08;  // 08
+};
+static_assert(sizeof(Struct_140beba00_elems) == 0x10, "Struct_140beba00_elems layout");
+}
+
+namespace {
+// Struct_140beba00_outElem: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140beba00_outElem {
+    int unk00;  // 00
+    unsigned char _pad_4[0x4];
+    void* unk08;  // 08
+};
+static_assert(sizeof(Struct_140beba00_outElem) == 0x10, "Struct_140beba00_outElem layout");
+}
+
+extern "C" void sub_140bebc80(void* p);
+extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
+extern "C" void MemSwapViaTemp(void* a, void* b, void* c, unsigned int n);  // 140ce0f40
+extern "C" unsigned int SiftDownHeapElement(void* self, unsigned int flag);  // 140beb790
+
+extern "C" char sub_140beba00(Struct_140beb790* container /* src: GUESS (low) */, Struct_140beba00_outElem* outElem /* src: GUESS (low) */) {
+    if (container->unk10 == 0)
+        return 0;
+    Struct_140beba00_outElem* elemData = (Struct_140beba00_outElem*)container->unk00;  // src: GUESS (medium)
+    outElem->unk00 = elemData->unk00;
+    // Ref-counted pointer at +8: take a new ref on the source, release the old one in out.
+    volatile long* newShared = (volatile long*)elemData->unk08;  // src: GUESS (medium)
+    volatile long* oldShared = (volatile long*)outElem->unk08;  // src: GUESS (medium)
+    if (newShared != oldShared) {
+        if (newShared)
+            _InterlockedIncrement(newShared);
+        *(volatile long**)&outElem->unk08 = newShared;
+        sub_140bebc80((char*)oldShared);
+    }
+    int count = container->unk10;  // src: GUESS (medium)
+    if (!count)
+        return 0;
+    Struct_140beba00_elems* elems = (Struct_140beba00_elems*)container->unk00;  // src: GUESS (medium)
+    if (count == 1) {
+        // Last element: release its ref and drop it from the array.
+        sub_140bebc80(elems->unk08);
+        BSTArrayBase_MoveItems(&container->unk10, container->unk00, 0, container->unk10, 0, 0x10);
+        --container->unk10;
+    } else {
+        // Swap the front and last 16-byte entries, then release and shrink.
+        char elemCopy[32];  // src: GUESS (low)
+        MemSwapViaTemp(elems, ARRAY_ELEMENT(Struct_140beba00_elems_el, elems, (unsigned)(count - 1)), elemCopy, 0x10u);
+        sub_140bebc80(ARRAY_ELEMENT(Struct_140beba00_unk00_el, container->unk00, (unsigned)(container->unk10 - 1))->unk08);
+        --container->unk10;
+        SiftDownHeapElement(container, 0);
+    }
+    return 1;
+}

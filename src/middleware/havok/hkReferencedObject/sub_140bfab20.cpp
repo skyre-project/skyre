@@ -1,0 +1,20 @@
+// name: hkaInterleavedUncompressedAnimation::~hkaInterleavedUncompressedAnimation_140bfab20  // src: EXE (destructor, RTTI: sets the vtable of hkaInterleavedUncompressedAnimation first and that of hkaQuantizedAnimation last)
+// sub_140bfab20: forwards *a1 to DAT_143270910->vfunc_20 if non-null
+#include "types/hkVtableClassRegistry.h"
+#include <stdint.h>
+
+extern "C" void* DAT_143270910;
+
+namespace {
+struct Obj_sub_140bfab20 {
+    void* __vftable;
+};
+}
+extern "C" void* sub_140bfab20(Obj_sub_140bfab20* a1) {
+    void* v = a1->__vftable;
+    if (v) {
+        void* obj = DAT_143270910;
+        return ((hkVtableClassRegistry*)obj)->getClassFromVirtualInstance(v);
+    }
+    return nullptr;
+}

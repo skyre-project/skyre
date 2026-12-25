@@ -1,0 +1,1698 @@
+// Scaleform__Render__Text__ParagraphFormatter: the methods of the class, one per function of the original (docs/code-layout.md).
+// Layout: types/Scaleform__Render__Text__ParagraphFormatter.h
+#include "types/Scaleform__Render__Text__ParagraphFormatter.h"
+#include "types/GMemoryHeap.h"
+#include "placeholder_slots.h"
+#include <stdlib.h>
+#include <string.h>
+#include "types/GFxTextFormatRecord.h"
+#include "types/Struct_140cfea00.h"
+#include "types/Struct_140e50360.h"
+#include "types/Struct_140e49d30.h"
+#include "types/StyledTextContextRecord.h"
+#include "types/ScaleformFontRecord.h"
+#include "types/ScaleformTextLayoutContext.h"
+#include "types/Struct_140e4a3c0.h"
+#include "types/Struct_140d4fb80.h"
+#include <stdint.h>
+#include <stddef.h>
+#include <intrin.h>
+#include <math.h>
+#include "skd_ints.h"
+#include "gfx_text.h"
+#include "types/GFxTextLineBuffer__GlyphEntry.h"
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140e4a3c0_unk30_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140e4a3c0_unk30_b {
+    unsigned char _pad_0[0x18];
+    void* unk18;  // 18
+};
+}
+
+namespace {
+// Struct_140e49670_unk00: the fields this code uses; src: SHAPE (4 accesses, class not known)
+struct Struct_140e49670_unk00 {
+    unsigned char _pad_0[0x1C4];
+    unsigned char unk1C4;  // 1C4
+    unsigned char _pad_1C5[0x1];
+    unsigned char unk1C6;  // 1C6
+};
+}
+
+namespace {
+// Struct_140e49670_a0: the fields this code uses; src: SHAPE (2 accesses, class not known)
+struct Struct_140e49670_a0 {
+    unsigned char _pad_0[0x8];
+    int unk08;  // 08
+};
+}
+
+namespace {
+// Struct_140e49670_unk70: the fields this code uses; src: SHAPE (2 accesses, class not known)
+struct Struct_140e49670_unk70 {
+    unsigned char _pad_0[0x40];
+    int unk40;                          // 40
+    short unk44;                        // 44
+};
+}
+
+namespace {
+// Struct_140e49670_unk10: the fields this code uses; src: SHAPE (2 accesses, class not known)
+struct Struct_140e49670_unk10 {
+    unsigned char _pad_0[0x1A];
+    unsigned short unk1A;  // 1A
+};
+}
+
+namespace {
+// Struct_140e4a3c0_unk100_el: the fields this code uses; src: SHAPE (5 accesses, class not known)
+struct Struct_140e4a3c0_unk100_el {
+    int* unk00;  // 00
+};
+}
+
+namespace {
+// Struct_140e4a3c0_140e4a3c0: the fields this code uses; src: SHAPE (4 accesses, class not known)
+struct Struct_140e4a3c0_140e4a3c0 {
+    unsigned char _pad_0[0x8];
+    unsigned char unk08[0x8];  // 08
+};
+}
+namespace {
+// Struct_140e49670_curLine: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140e49670_curLine {
+    unsigned char _pad_0[0x2];
+    short unk02;  // 02
+    unsigned char _pad_4[0x2];
+    short unk06;  // 06
+};
+static_assert(sizeof(Struct_140e49670_curLine) == 0x8, "Struct_140e49670_curLine layout");
+}
+namespace {
+// Struct_140e49670_v10: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140e49670_v10 {
+    unsigned char _pad_0[0x14];
+    short unk14;  // 14
+    unsigned char _pad_16[0x4];
+    short unk1A;  // 1A
+};
+static_assert(sizeof(Struct_140e49670_v10) == 0x1C, "Struct_140e49670_v10 layout");
+}
+namespace {
+// Struct_140e49670_allocRec: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140e49670_allocRec {
+    unsigned char _pad_0[0x4];
+    int unk04;  // 04
+    unsigned char _pad_8[0x10];
+    short unk18;  // 18
+    unsigned char _pad_1A[0x2];
+    int unk1C;  // 1C
+    unsigned char _pad_20[0x4];
+    short unk24;  // 24
+    unsigned char _pad_26[0x2];
+};
+static_assert(sizeof(Struct_140e49670_allocRec) == 0x28, "Struct_140e49670_allocRec layout");
+}
+namespace {
+// Struct_140e49670_newLine: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140e49670_newLine {
+    unsigned char _pad_0[0x8];
+    unsigned char unk08[0x3];           // 08  src: SHAPE (embedded object: address only)
+    char unk0B;                         // 0B
+    int unk0C;                          // 0C
+    int unk10;                          // 10
+    short unk14;                        // 14
+    short unk16;                        // 16
+    unsigned char unk18[0x2];           // 18  src: SHAPE (embedded object: address only)
+    short unk1A;                        // 1A
+    unsigned char _pad_1C[0x1];
+    char unk1D;  // 1D
+    unsigned char _pad_1E[0x2];
+    int unk20;  // 20
+    unsigned char _pad_24[0x2];
+    short unk26;                        // 26
+    short unk28;                        // 28
+    unsigned char _pad_2A[0x2];
+};
+static_assert(sizeof(Struct_140e49670_newLine) == 0x2C, "Struct_140e49670_newLine layout");
+}
+namespace {
+// Struct_140e49670_v47: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140e49670_v47 {
+    unsigned char _pad_0[0x1A];
+    unsigned char unk1A;  // 1A
+};
+static_assert(sizeof(Struct_140e49670_v47) == 0x1B, "Struct_140e49670_v47 layout");
+}
+namespace {
+// Struct_140e49670_cur: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140e49670_cur {
+    unsigned char _pad_0[0x2];
+    unsigned short unk02;  // 02
+    unsigned char _pad_4[0x2];
+    unsigned short unk06;  // 06
+};
+static_assert(sizeof(Struct_140e49670_cur) == 0x8, "Struct_140e49670_cur layout");
+}
+namespace {
+// Struct_140e49670_v50: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140e49670_v50 {
+    unsigned char _pad_0[0x6];
+    short unk06;  // 06
+};
+static_assert(sizeof(Struct_140e49670_v50) == 0x8, "Struct_140e49670_v50 layout");
+}
+// Opaque_140e49670_v37: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_140e49670_v37;
+namespace {
+// Struct_140e49670_layout: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140e49670_layout {
+    unsigned long long unk00;  // 00
+    unsigned char _pad_8[0x8];
+    unsigned long long unk10;           // 10
+    void* unk18;                        // 18
+    unsigned long long unk20;           // 20
+    unsigned long long unk28;           // 28
+    unsigned char _pad_30[0x8];
+    float unk38;                        // 38
+    int unk3C;                          // 3C
+    int unk40;                          // 40
+    unsigned char _pad_44[0x2C];
+    unsigned long long unk70;           // 70
+    int unk78;                          // 78
+    int unk7C;                          // 7C
+    unsigned int unk80;                 // 80
+    float unk84;                        // 84
+    float unk88;                        // 88
+    float unk8C;                        // 8C
+    unsigned char _pad_90[0x58];
+    int unkE8;                          // E8
+    int unkEC;                          // EC
+    int unkF0;                          // F0
+    unsigned char _pad_F4[0x14];
+    unsigned int unk108;  // 108
+    unsigned char _pad_10C[0x4];
+    unsigned int unk110;  // 110
+    unsigned char _pad_114[0x4];
+    unsigned int unk118;                // 118
+    unsigned int unk11C;                // 11C
+    unsigned char _pad_120[0x5];
+    char unk125;  // 125
+    unsigned char _pad_126[0x36A];
+    float unk490;  // 490
+    unsigned char _pad_494[0x264];
+    void* unk6F8;  // 6F8
+    unsigned char _pad_700[0x408];
+    int unkB08;                         // B08
+    unsigned int unkB0C;                // B0C
+    unsigned char _pad_B10[0x8];
+    int unkB18;                         // B18
+    int unkB1C;                         // B1C
+    unsigned char _pad_B20[0x4];
+    char unkB24;  // B24
+    unsigned char _pad_B25[0x3];
+};
+static_assert(sizeof(Struct_140e49670_layout) == 0xB28, "Struct_140e49670_layout layout");
+}
+typedef long long i64;
+extern "C" i64 sub_140e33360(void* arr, int idx, i64 a, i64 b, int flag);
+extern "C" void* sub_140e331c0(i64 line);
+extern "C" void GFxTextLineBuffer_Line_Begin(i64 line, void* it);
+extern "C" void sub_140e48220(void* it);
+namespace {
+struct LineIter {
+    i64 cur;
+    i64 end;
+    i64 rest[14];
+    i64 v80;
+    i64 v81;
+    i64 v90;  // +0x90: sub_140e087c0 / sub_140e48220 use it (retail object 0x98, room 0xd8)
+};
+static_assert(sizeof(LineIter) == 0x98, "retail size");
+
+inline int rnd(float f) {
+    double d = f;
+    return f <= 0.0 ? d - 0.5 : d + 0.5;
+}
+}
+namespace {
+// Struct_140e4a3c0_unkF8_el: the fields this code uses; src: SHAPE (11 accesses, class not known)
+struct Struct_140e4a3c0_unkF8_el {
+    unsigned char unk00[0x6];           // 00
+    unsigned short unk06;               // 06
+};
+static_assert(sizeof(Struct_140e4a3c0_unkF8_el) == 0x8, "Struct_140e4a3c0_unkF8_el layout");
+}
+namespace {
+// Struct_140e4a3c0_v92_3: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140e4a3c0_v92_3 {
+    unsigned char _pad_0[0x18];
+    unsigned long long unk18;  // 18
+};
+static_assert(sizeof(Struct_140e4a3c0_v92_3) == 0x20, "Struct_140e4a3c0_v92_3 layout");
+}
+namespace {
+// Struct_140e4a3c0_v131: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140e4a3c0_v131 {
+    unsigned char _pad_0[0x28];
+    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140e4a3c0_v131) == 0x30, "Struct_140e4a3c0_v131 layout");
+}
+namespace {
+// Struct_140e4a3c0_v88: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140e4a3c0_v88 {
+    unsigned char _pad_0[0x28];
+    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140e4a3c0_v88) == 0x30, "Struct_140e4a3c0_v88 layout");
+}
+namespace {
+// Struct_140e4a3c0_unk30: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140e4a3c0_unk30 {
+    unsigned char _pad_0[0x18];
+    void* unk18;  // 18
+};
+static_assert(sizeof(Struct_140e4a3c0_unk30) == 0x20, "Struct_140e4a3c0_unk30 layout");
+}
+namespace {
+// Struct_140e4a3c0_v4_2: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140e4a3c0_v4_2 {
+    unsigned char _pad_0[0x6];
+    unsigned short unk06;  // 06
+};
+static_assert(sizeof(Struct_140e4a3c0_v4_2) == 0x8, "Struct_140e4a3c0_v4_2 layout");
+}
+namespace {
+// Struct_140e4a3c0_unkB10: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140e4a3c0_unkB10 {
+    unsigned char _pad_0[0x18];
+    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140e4a3c0_unkB10) == 0x20, "Struct_140e4a3c0_unkB10 layout");
+}
+namespace {
+// Struct_140e4a3c0_unk28: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140e4a3c0_unk28 {
+    unsigned char _pad_0[0x30];
+    char* unk30;  // 30
+};
+static_assert(sizeof(Struct_140e4a3c0_unk28) == 0x38, "Struct_140e4a3c0_unk28 layout");
+}
+namespace {
+// Struct_140e4a3c0_v87: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140e4a3c0_v87 {
+    unsigned char _pad_0[0x4];
+    unsigned int unk04;  // 04
+};
+static_assert(sizeof(Struct_140e4a3c0_v87) == 0x8, "Struct_140e4a3c0_v87 layout");
+}
+namespace {
+// Struct_140e4a3c0_unk70: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140e4a3c0_unk70 {
+    unsigned char _pad_0[0x38];
+    unsigned long long unk38;  // 38
+};
+static_assert(sizeof(Struct_140e4a3c0_unk70) == 0x40, "Struct_140e4a3c0_unk70 layout");
+}
+namespace {
+// Struct_140e4a3c0_v92_2: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140e4a3c0_v92_2 {
+    unsigned char _pad_0[0x42];
+    unsigned short unk42;  // 42
+};
+static_assert(sizeof(Struct_140e4a3c0_v92_2) == 0x44, "Struct_140e4a3c0_v92_2 layout");
+}
+namespace {
+// Struct_140e4a3c0_unk48: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140e4a3c0_unk48 {
+    unsigned char _pad_0[0x28];
+    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140e4a3c0_unk48) == 0x30, "Struct_140e4a3c0_unk48 layout");
+}
+namespace {
+// Struct_140e4a3c0_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140e4a3c0_result {
+    unsigned char _pad_0[0x8];
+    Struct_140e4a3c0_result* unk08;  // 08
+};
+static_assert(sizeof(Struct_140e4a3c0_result) == 0x10, "Struct_140e4a3c0_result layout");
+}
+namespace {
+// Struct_140e4a3c0_v133: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140e4a3c0_v133 {
+    unsigned char _pad_0[0x28];
+    unsigned char unk28[0x38];          // 28  src: SHAPE (embedded object: address only)
+    unsigned long long unk60;           // 60
+};
+static_assert(sizeof(Struct_140e4a3c0_v133) == 0x68, "Struct_140e4a3c0_v133 layout");
+}
+namespace {
+// Struct_140e4a3c0_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140e4a3c0_v4 {
+    unsigned short unk00;               // 00
+    unsigned short unk02;               // 02
+    unsigned int unk04;                 // 04
+};
+static_assert(sizeof(Struct_140e4a3c0_v4) == 0x8, "Struct_140e4a3c0_v4 layout");
+}
+namespace {
+// Struct_140e4a3c0_v90: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140e4a3c0_v90 {
+    unsigned char _pad_0[0x28];
+    unsigned char unk28[0x38];          // 28  src: SHAPE (embedded object: address only)
+    unsigned long long unk60;           // 60
+};
+static_assert(sizeof(Struct_140e4a3c0_v90) == 0x68, "Struct_140e4a3c0_v90 layout");
+}
+namespace {
+// Struct_140e4a3c0_v36: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140e4a3c0_v36 {
+    int unk00;  // 00
+    unsigned char _pad_4[0x2C];
+    char* unk30;  // 30
+};
+static_assert(sizeof(Struct_140e4a3c0_v36) == 0x38, "Struct_140e4a3c0_v36 layout");
+}
+namespace {
+// Struct_140e4a3c0_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140e4a3c0_v8 {
+    int unk00;  // 00
+    unsigned char _pad_4[0x2C];
+    Struct_140e4a3c0_unk30* unk30;  // 30
+};
+static_assert(sizeof(Struct_140e4a3c0_v8) == 0x38, "Struct_140e4a3c0_v8 layout");
+}
+namespace {
+// Struct_140e4a3c0_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140e4a3c0_v5 {
+    void* unk00;  // 00
+};
+static_assert(sizeof(Struct_140e4a3c0_v5) == 0x8, "Struct_140e4a3c0_v5 layout");
+}
+namespace {
+struct Struct_140e4a3c0_v92;
+}
+// Opaque_140e4a3c0_sharedRef: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_140e4a3c0_sharedRef;
+// Opaque_140e4a3c0_v6: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_140e4a3c0_v6;
+namespace {
+// Struct_140e4a3c0_v18: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140e4a3c0_v18 {
+    Struct_140e4a3c0_v92* unk00;        // 00
+    unsigned long long unk08;           // 08
+    unsigned short unk10;               // 10
+    unsigned char _pad_12[0x6];
+};
+static_assert(sizeof(Struct_140e4a3c0_v18) == 0x18, "Struct_140e4a3c0_v18 layout");
+}
+namespace {
+// Struct_140e4a3c0_v24: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140e4a3c0_v24 {
+    unsigned char _pad_0[0x28];
+    long long unk28;                    // 28
+    unsigned char unk30;                // 30
+    unsigned char _pad_31[0x7];
+};
+static_assert(sizeof(Struct_140e4a3c0_v24) == 0x38, "Struct_140e4a3c0_v24 layout");
+}
+namespace {
+// Struct_140e4a3c0_v44: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140e4a3c0_v44 {
+    unsigned char _pad_0[0x40];
+    unsigned char unk40;  // 40
+    unsigned char _pad_41[0x7];
+};
+static_assert(sizeof(Struct_140e4a3c0_v44) == 0x48, "Struct_140e4a3c0_v44 layout");
+}
+namespace {
+// Struct_140e4a3c0_v89: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140e4a3c0_v89 {
+    unsigned char _pad_0[0x8];
+    unsigned long long unk08;  // 08
+};
+static_assert(sizeof(Struct_140e4a3c0_v89) == 0x10, "Struct_140e4a3c0_v89 layout");
+}
+namespace {
+// Struct_140e4a3c0_v128: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140e4a3c0_v128 {
+    unsigned char _pad_0[0x3C];
+    unsigned short unk3C;  // 3C
+    unsigned char _pad_3E[0x4];
+    unsigned char unk42;  // 42
+    unsigned char _pad_43[0x5];
+};
+static_assert(sizeof(Struct_140e4a3c0_v128) == 0x48, "Struct_140e4a3c0_v128 layout");
+}
+namespace {
+// Struct_140e4a3c0_v3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140e4a3c0_v3 {
+    unsigned char _pad_0[0x12];
+    unsigned short unk12;  // 12
+    unsigned char _pad_14[0x6];
+    unsigned short unk1A;  // 1A
+    unsigned char _pad_1C[0x4];
+};
+static_assert(sizeof(Struct_140e4a3c0_v3) == 0x20, "Struct_140e4a3c0_v3 layout");
+}
+namespace {
+// Struct_140e4a3c0_v81: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140e4a3c0_v81 {
+    unsigned char _pad_0[0x2];
+    unsigned short unk02;  // 02
+    unsigned char _pad_4[0x2];
+    unsigned short unk06;  // 06
+};
+static_assert(sizeof(Struct_140e4a3c0_v81) == 0x8, "Struct_140e4a3c0_v81 layout");
+}
+namespace {
+struct Block {
+    char data[0x110];
+};
+}
+typedef int64_t i64;
+typedef uint64_t u64;
+extern "C" char str_141b58020[];
+extern "C" unsigned long long* GString_ctor_fc640(unsigned long long* self, unsigned long long* src);
+extern "C" unsigned long long* GString_ctor_fc9d0(unsigned long long* self);
+extern "C" char* GStringBuffer_ctor_fcaa0(char* a, char* b);
+extern "C" void sub_140cfd1d0(char* a);
+extern "C" unsigned long long GString_GetLength(unsigned long long* p);
+extern "C" void GMatrix2D_Transform(void* self, void* outRect, void* arg3);
+extern "C" void GFxLogBase_LogError_FromSubobject(char* p, void* a, ...);
+extern "C" ScaleformFontRecord* GFxFontManager_CreateFontHandle(void* a1, const char* s, unsigned a3, char split, void* a5);
+extern "C" char* sub_140dfebb0(GFxTextFormatRecord* self);
+extern "C" int* sub_140dff010(void* a1, void* a2);
+extern "C" unsigned long long* GFxTextParagraph_CharactersIterator_times(unsigned long long* it);
+extern "C" void sub_140e3bc70(char* self, long long n);
+extern "C" StyledTextContextRecord* sub_140e3e8f0(char* p1);
+extern "C" unsigned long long GetWideStringLength_40870(void* p);
+extern "C" long long GParagraph_CharactersIterator_GetRemainingTextPtr(void* a1, void* a2);
+extern "C" Block* ScaleformTextBlock_assign(Block* self, const Block* o);
+extern "C" char* GFxLineCursor_times(char* a1);
+extern "C" bool GFxParagraphFormatter_CheckWordWrap(char* self);
+extern "C" i64 Scaleform_Render_Text_ParagraphFormatter_FinalizeLine(char* a1);
+extern "C" unsigned long long Scaleform_Render_Text_DocView_FindFont(Struct_140e49d30* p1, long long* p2, char p3);
+extern "C" long long Scaleform_Render_Text_DocView_ImageSubstitutor_FindImageDesc(long long* arr, long long str, long long len, unsigned long long* out);
+extern "C" float Scaleform_Render_Text_ParagraphFormatter_GetActualFontSize(ScaleformTextLayoutContext* self);
+extern "C" u64 Scaleform_Render_Text_ParagraphFormatter_InitParagraph(u64* a1, u64* a2);
+extern "C" bool Scaleform_Render_Text_WordWrapHelper_IsAsianChar(unsigned a1, unsigned short a2);
+extern "C" void Scaleform_Render_Text_LineBuffer_GlyphEntry_SetFontSize(void* a1, float a2);
+extern "C" void Scaleform_Render_Text_GFxLineCursor_TrackFontParams(void* a1, Struct_140e50360* a2, float a3);
+extern "C" bool GFxWWHelper_CheckCharProperty(unsigned fl, unsigned short key, unsigned char mask);
+namespace {
+// Struct_140e4c750_obj158: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140e4c750_obj158 {
+    unsigned char _pad_0[0x20];
+    float unk20;  // 20
+    unsigned char _pad_24[0x4];
+};
+static_assert(sizeof(Struct_140e4c750_obj158) == 0x28, "Struct_140e4c750_obj158 layout");
+}
+using GlyphEntry = GFxTextLineBuffer__GlyphEntry;
+namespace {
+
+constexpr int kHyphen = '-';
+constexpr wchar_t kNoBreakSpace = 0xA0;
+
+// GlyphEntry::LenAndFontSize and Flags
+constexpr unsigned kLengthShift = 12;
+constexpr uint16_t kFontSizeMask = 0xFFF;
+constexpr uint16_t kFractionalSize = 0x10;
+constexpr uint16_t kNegativeAdvance = 0x40;
+
+struct GlyphInserter {
+    GlyphEntry* glyphs;  // 00
+    void* unk8;
+    unsigned index;                     // 10
+    unsigned numGlyphs;                 // 14
+    void* unk18;
+};
+
+// How far the formatter is in the text, and all that it needs to go on from there.
+struct State {
+    GlyphEntry* lastGlyph;              // 000
+    gfx::FontHandle* font;              // 008
+    int unk10;
+    unsigned lastGlyphIndex;            // 014
+    float lastAdvance;                  // 018
+    int lastAdvanceInt;                 // 01C
+    int unk20;
+    gfx::ImageDesc* image;  // 028
+    long long unk30;
+    void* unk38[4];
+    int lineWidth;                      // 058
+    int newLineWidth;                   // 05C
+    void* unk60[2];
+    gfx::TextFormat* format;  // 070
+    void* unk78;
+    uint16_t unk80;
+    void* unk88[2];
+    long long unk98;
+    gfx::FormatRangeArray* formats;     // 0A0
+    size_t formatIndex;                 // 0A8
+    gfx::TextFormat* format2;           // 0B0
+    void* unkB8;
+    uint16_t unkC0;
+    void* unkC8[2];
+    GlyphInserter inserter;  // 0D8
+    int unkF8;
+    int unkFC;
+    float unk100;
+    uint16_t unk104;
+    size_t numCharsInLine;  // 108
+
+    __forceinline void Clear() {
+        memset(this, 0, sizeof(*this));
+        unk30 = -1;
+        unk98 = -1;
+        unk100 = 1.0f;
+    }
+    __forceinline void Release() {
+        gfx::Release(format2);
+        gfx::Release(format);
+        if (image)
+            GRefCountNTSImpl_Release(image);
+        if (font)
+            sub_140d4fb80(font);
+    }
+    __forceinline bool IsAtEnd() const { return !formats || formatIndex >= (size_t)formats->count; }
+};
+static_assert(sizeof(State) == 0x110, "formatter state layout");
+static_assert(offsetof(State, lineWidth) == 0x58, "formatter state layout");
+static_assert(offsetof(State, formats) == 0xA0, "formatter state layout");
+static_assert(offsetof(State, inserter) == 0xD8, "formatter state layout");
+
+// GFxTextDocView::DocumentListener::LineFormatDesc
+struct LineFormatDesc {
+    enum Alignment : uint8_t { kLeft = 0,
+                               kRight = 1,
+                               kCenter = 2,
+                               kJustify = 3 };
+
+    wchar_t* paragraphText;             // 00
+    size_t paragraphTextLength;         // 08
+    float* widths;                      // 10  the width of the line before each character
+    size_t lineStart;                   // 18
+    size_t numCharsInLine;              // 20
+    float visibleWidth;                 // 28
+    float lineWidth;                    // 2C
+    float lineWidthBeforeWordWrap;      // 30
+    float dashWidth;                    // 34
+    uint8_t alignment;                  // 38
+    size_t wordWrapPoint;               // 40  in and out
+    bool usesHyphenation;               // 48  out
+};
+
+struct DocView;
+
+struct DocumentListener {
+    virtual void Destroy(int flags);
+    virtual bool OnLineFormat(DocView* view, LineFormatDesc* desc);
+};
+
+struct DocView {
+    char unk0[0x10];
+    void* document;  // 10
+    void* unk18;
+    DocumentListener* listener;  // 20
+};
+
+// GFxTextLineBuffer::Line. Short lines have a smaller header.
+struct Line {
+    static constexpr unsigned kIsShort = 0x80000000;
+    static constexpr unsigned kNoPosition = 0xFFFFFF;
+    unsigned sizeAndFlags;  // 00
+    unsigned unk4;
+    unsigned textPosition;  // 08
+
+    __forceinline size_t TextPosition() const {
+        if (!(sizeAndFlags & kIsShort))
+            return textPosition;
+        unsigned position = textPosition & kNoPosition;
+        return position == kNoPosition ? 0xFFFFFFFF : position;
+    }
+};
+
+enum WordWrapMode : int { kAsksListener = 1,
+                          kGoesBack = 2 };
+
+// GFxParagraphFormatter
+struct Formatter {
+    DocView* view;                       // 000
+    gfx::Paragraph* paragraph;           // 008
+    const gfx::ParagraphFormat* format;  // 010
+    Line* line;                          // 018
+    State current;                       // 020
+    char unk130[0x30];
+    State atWordWrap;                   // 160  saved states
+    State atWordWrap2;                  // 270
+    State atHyphenation;                // 380
+    float visibleWidth;                 // 490
+    char unk494[8];
+    int unk49C;
+    int mode;                           // 4A0  WordWrapMode
+    bool needsHyphen;                   // 4A4
+    unsigned requestedWordWrap;         // 4A8
+    bool asksListener;                  // 4AC
+    char unk4AD[0x203];
+    wchar_t* text;                      // 6B0
+    size_t textLength;                  // 6B8
+    gfx::FontResource* font;            // 6C0
+    void* unk6C8;
+    float scale;  // 6D0
+    char unk6D4[0x14];
+    int lineWidthWithoutHyphen;         // 6E8
+    float fontSize;                     // 6EC
+};
+static_assert(offsetof(Formatter, atWordWrap) == 0x160, "GFxParagraphFormatter layout");
+static_assert(offsetof(Formatter, visibleWidth) == 0x490, "GFxParagraphFormatter layout");
+static_assert(offsetof(Formatter, text) == 0x6B0, "GFxParagraphFormatter layout");
+static_assert(offsetof(Formatter, fontSize) == 0x6EC, "GFxParagraphFormatter layout");
+
+struct TemporaryMemory {
+    virtual void unk0();
+    virtual void unk1();
+    virtual void unk2();
+    virtual void unk3();
+    virtual void unk4();
+    virtual void unk5();
+    virtual void unk6();
+    virtual void unk7();
+    virtual void unk8();
+    virtual void unk9();
+    virtual void* Allocate(size_t size, const void* info);  // 50
+};
+
+struct TextContext {
+    char unk0[0x30];
+    TemporaryMemory* memory;  // 30
+};
+
+}
+extern "C" void GFxTextLineBuffer_GlyphInserter_ResetTo(GlyphInserter* self, const GlyphInserter* source);
+extern "C" State* Scaleform_Render_Text_GFxLineCursor_ctor(State* self);
+extern "C" const State* GFxTextFormattingState_assign(State* self, const State* source);
+// 140e47e10: the same
+static __forceinline gfx::Font* FontOf(const State& state) { return state.font->resource->font; }
+static __forceinline int Round(float value) { return value > 0.0f ? value + 0.5 : value - 0.5; }
+static __forceinline float AdvanceOf(const GlyphEntry& glyph) {
+    return (glyph.Flags & kNegativeAdvance) ? -(int)glyph.Advance : (int)glyph.Advance;
+}
+static __forceinline unsigned LengthOf(const GlyphEntry& glyph) { return glyph.LenAndFontSize >> kLengthShift; }
+static __forceinline uint8_t AlignmentOf(const gfx::ParagraphFormat* format) {
+    switch (format->Alignment()) {
+    case 1:
+        return LineFormatDesc::kRight;
+    case 2:
+        return LineFormatDesc::kJustify;
+    case 3:
+        return LineFormatDesc::kCenter;
+    default:
+        return LineFormatDesc::kLeft;
+    }
+}
+// Fills in the width of the line before each of its characters. Glyphs at the start that stand for no character, such as the mark of
+// a list, belong to the margin.
+static __forceinline void MeasureCharacters(const Formatter* self, LineFormatDesc* desc) {
+    const GlyphEntry* glyphs = self->current.inserter.glyphs;
+    const unsigned numGlyphs = self->current.inserter.index;
+    float margin = 0.0f;
+    unsigned first = 0;
+    for (; first < numGlyphs && LengthOf(glyphs[first]) == 0; ++first)
+        margin += AdvanceOf(glyphs[first]);
+    desc->visibleWidth -= margin;
+    desc->lineWidth -= margin;
+    desc->lineWidthBeforeWordWrap -= margin;
+
+    float width = 0.0f;
+    size_t character = 0;
+    for (unsigned i = first; i < numGlyphs; ++i) {
+        desc->widths[character] = width;
+        width += AdvanceOf(glyphs[i]);
+        const unsigned length = LengthOf(glyphs[i]);
+        if (length > 1) {  // a glyph for several characters
+            for (unsigned j = 0; j < length; ++j) {
+                self->text[character + j] = kNoBreakSpace;
+                desc->widths[character + j] = 0.0f;
+            }
+        }
+        character += length;
+    }
+    desc->widths[character] = width;
+}
+// Goes back to the last state that was saved before the place that the listener has chosen.
+static __forceinline void GoBack(Formatter* self, size_t wordWrapPoint) {
+    const State* state = &self->atWordWrap;
+    if (!self->atHyphenation.IsAtEnd() && wordWrapPoint > self->atHyphenation.numCharsInLine)
+        state = &self->atHyphenation;
+    else if (!self->atWordWrap2.IsAtEnd() && wordWrapPoint > self->atWordWrap2.numCharsInLine)
+        state = &self->atWordWrap2;
+    GFxTextLineBuffer_GlyphInserter_ResetTo(&self->current.inserter, &state->inserter);
+    ((void (*)(State* self, const State* source))ScaleformTextBlock_assign)(&self->current, state);
+    self->unk49C = 0;
+    self->mode = kGoesBack;
+    self->requestedWordWrap = wordWrapPoint;
+}
+// True if the listener has chosen another place than the one proposed.
+static __forceinline bool AskListener(Formatter* self) {
+    constexpr size_t kNumWidthsOnStack = 256;
+    float widthsOnStack[kNumWidthsOnStack];
+    const State& current = self->current;
+    const State& wrapped = self->atHyphenation.IsAtEnd() ? current : self->atHyphenation;
+
+    LineFormatDesc desc;
+    desc.paragraphText = self->text;
+    desc.paragraphTextLength = self->textLength;
+    desc.lineStart = self->line->TextPosition() - self->paragraph->start;
+    desc.numCharsInLine = current.numCharsInLine;
+    desc.visibleWidth = self->visibleWidth;
+    desc.lineWidth = current.lineWidth;
+    desc.lineWidthBeforeWordWrap = wrapped.lineWidth;
+    desc.alignment = AlignmentOf(self->format);
+    const gfx::FontResource* resource = wrapped.font->resource;
+    const int hyphen = resource->font->GetGlyphIndex(kHyphen);
+    if (hyphen > 0)
+        desc.dashWidth = resource->font->GetGlyphWidth(hyphen);
+    const size_t proposed = wrapped.numCharsInLine;
+    desc.wordWrapPoint = proposed;
+    float* widths = widthsOnStack;
+    if (desc.numCharsInLine + 1 > kNumWidthsOnStack) {
+        TemporaryMemory* memory = ((TextContext * (*)(void* document)) sub_140e3e8f0)(self->view->document)->memory;
+        widths = (float*)memory->Allocate((desc.numCharsInLine + 1) * sizeof(float), nullptr);
+    }
+    desc.widths = widths;
+    MeasureCharacters(self, &desc);
+    desc.usesHyphenation = false;
+
+    const bool isHandled = self->view->listener->OnLineFormat(self->view, &desc);
+    if (isHandled) {
+        self->needsHyphen = desc.usesHyphenation;
+        if (!desc.wordWrapPoint)
+            desc.wordWrapPoint = 1;
+        if (desc.wordWrapPoint != proposed)
+            GoBack(self, desc.wordWrapPoint);
+    }
+    if (widths != widthsOnStack) {
+        ((TextContext * (*)(void* document)) sub_140e3e8f0)(self->view->document);  // retail does nothing with it
+        gfx::Free(widths);
+    }
+    State empty;
+    empty.Clear();
+    ((void (*)(State* self, const State* source))ScaleformTextBlock_assign)(&self->atWordWrap, GFxTextFormattingState_assign(&self->atWordWrap2, &empty));
+    empty.Release();
+    return isHandled && self->mode == kGoesBack;
+}
+static __forceinline void StopGoingBack(Formatter* self) {
+    State empty;
+    GFxTextFormattingState_assign(&self->atHyphenation, Scaleform_Render_Text_GFxLineCursor_ctor(&empty));
+    empty.Release();
+    self->mode = kAsksListener;
+}
+static __forceinline void SetAdvance(GlyphEntry* glyph, int advance) {
+    if (advance < 0) {
+        glyph->Advance = -advance;
+        glyph->Flags |= kNegativeAdvance;
+    } else {
+        glyph->Advance = advance;
+        glyph->Flags &= ~kNegativeAdvance;
+    }
+}
+// Small sizes are kept in sixteenths if they are not whole numbers.
+static __forceinline void SetFontSize(GlyphEntry* glyph, float size) {
+    constexpr float kMaxFractionalSize = 256.0f;
+    constexpr int kFractions = 16;
+    const long long inFractions = (long long)(size * (float)kFractions);
+    if (size < kMaxFractionalSize && (inFractions & (kFractions - 1)) != 0) {
+        glyph->Flags |= kFractionalSize;
+        glyph->LenAndFontSize = (uint16_t)inFractions & kFontSizeMask;
+    } else {
+        glyph->Flags &= ~kFractionalSize;
+        glyph->LenAndFontSize = (uint16_t)(long long)size & kFontSizeMask;
+    }
+}
+static __forceinline void AddHyphen(Formatter* self) {
+    constexpr float kMargin = 20.0f;  // a pixel
+    State& current = self->current;
+    GlyphEntry* glyph = &current.inserter.glyphs[current.inserter.index];
+    glyph->LenAndFontSize = 0;
+    glyph->Flags = 0;
+    const int lastAdvance = Round(current.lastAdvance);
+    if (current.lastGlyph)
+        SetAdvance(current.lastGlyph, lastAdvance);
+
+    const unsigned hyphen = FontOf(current)->GetGlyphIndex(kHyphen);
+    glyph->Index = hyphen;
+    SetFontSize(glyph, self->fontSize);
+
+    current.lineWidth = self->lineWidthWithoutHyphen;
+    const float advance = FontOf(current)->GetAdvance(hyphen) * self->scale;
+    gfx::Rect bounds = {};
+    const float right = self->font->font->GetGlyphBounds(hyphen, &bounds)->right * self->scale + kMargin;
+    const int width = Round(right > advance ? right : advance);
+    FontOf(current)->GetGlyphWidth(hyphen);  // retail does nothing with it
+    current.unkFC = 0;
+    current.lastAdvanceInt = width;
+    current.lastGlyphIndex = hyphen;
+    current.newLineWidth = width + self->lineWidthWithoutHyphen;
+    self->needsHyphen = false;
+    current.lastGlyph = glyph;
+    current.lastAdvance = width;
+    if (current.inserter.glyphs && current.inserter.index < current.inserter.numGlyphs)
+        ++current.inserter.index;
+}
+
+// sub_140e49670  name: Scaleform::Render::Text::ParagraphFormatter::FinalizeLine  // src: FO4_PDB (?FinalizeLine@ParagraphFormatter@Text@Render@Scaleform@@QEAAXXZ, matched within its source file (tools: small pool), confidence: medium: score 14.3, gap 8.9)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// Scaleform GFx text layout: finalizes the current text line (rounds pen/ascent/descent metrics), allocates a new line record in the line buffer, copies glyph/style data, optionally distributes extra vertical space across lines, and resets the layout cursor state.
+long long Scaleform__Render__Text__ParagraphFormatter::FinalizeLine() {
+    SKD_FN(140e49670);
+    Struct_140e49670_layout* layout /* src: GUESS (low) */ = (Struct_140e49670_layout*)this;
+    float unk38 = layout->unk38;
+    i64 curLine = layout->unk20;  // src: GUESS (medium)
+    int unk3C = rnd(unk38);
+    if (curLine) {
+        short unk06 = ((Struct_140e49670_curLine*)curLine)->unk06;
+        short lineFlags;
+        if (unk3C < 0) {
+            ((Struct_140e49670_curLine*)curLine)->unk02 = abs(unk3C);
+            lineFlags = unk06 | 0x40;
+        } else {
+            ((Struct_140e49670_curLine*)curLine)->unk02 = unk3C;
+            lineFlags = unk06 & 0xFFBF;
+        }
+        ((Struct_140e49670_curLine*)curLine)->unk06 = lineFlags;
+    }
+    int unk78 = layout->unk78;
+    if (layout->unk28)
+        unk3C = layout->unk3C;
+    i64 unk10 = layout->unk10;
+    int sum = unk78 + unk3C;
+    layout->unk78 = sum;
+    short unk1A = ((Struct_140e49670_v10*)unk10)->unk1A;
+    char isJustified = *(char*)&((Struct_140e49670_v10*)unk10)->unk1A & 1;
+    if ((isJustified && (unk1A & 0x600) == 0x200) || (isJustified && (unk1A & 0x600) == 0x600)) {
+        int unkF0 = layout->unkF0;
+        sum += unkF0;
+        layout->unk7C += unkF0;
+        layout->unk78 = sum;
+        unk1A = ((Struct_140e49670_v10*)unk10)->unk1A;
+    }
+    float v15;
+    if (unk1A & 8)
+        v15 = 0x14 * ((Struct_140e49670_v10*)unk10)->unk14;
+    else
+        v15 = layout->unk8C;
+    float lineWidth = layout->unk88 + layout->unk84;
+    unsigned unk16 = rnd(lineWidth);
+    int unk7C = layout->unk7C;
+    i64 glyphCount = layout->unk108;  // src: GUESS (low)
+    i64 styleCount = layout->unk110;  // src: GUESS (low)
+    if (sum < 0)
+        sum = 0;
+    layout->unk78 = sum;
+    int unk1D = rnd(v15);
+    if (unk7C < 0)
+        unk7C = 0;
+    layout->unk7C = unk7C;
+    int* unk6F8;
+    i64 allocRec;  // src: GUESS (medium)
+    if ((((Struct_140e49670_unk00*)layout->unk00)->unk1C4 & 0x30) != 0 || layout->unk80 > 0xFFu || (unsigned)glyphCount > 0xFFu || (unsigned)(unk1D + 0x80) > 0xFFu || unk16 > 0xFFFFu || (unsigned)sum > 0xFFFFu) {
+        unk6F8 = (int*)layout->unk6F8;
+        int innerIndex = unk6F8[4];
+        if (innerIndex < 0)
+            innerIndex = ((Struct_140e49670_a0*)(*(i64*)unk6F8))->unk08;
+        allocRec = sub_140e33360(*(void**)unk6F8, innerIndex, glyphCount, styleCount, 1);
+    } else {
+        unk6F8 = (int*)layout->unk6F8;
+        int innerIndex = unk6F8[4];
+        if (innerIndex < 0)
+            allocRec = sub_140e33360(*(void**)unk6F8, ((Struct_140e49670_a0*)(*(i64*)unk6F8))->unk08, glyphCount, styleCount, 0);
+        else
+            allocRec = sub_140e33360(*(void**)unk6F8, innerIndex, glyphCount, styleCount, 0);
+    }
+    ++unk6F8[4];
+    i64 newLine = allocRec;  // src: GUESS (medium)
+    int v31 = ((Struct_140e49670_unk70*)layout->unk70)->unk40;
+    int isLongLine = *(int*)allocRec >> 0x1F;
+    if (*(int*)allocRec >= 0)
+        ((Struct_140e49670_allocRec*)allocRec)->unk1C = v31;
+    else
+        ((Struct_140e49670_allocRec*)allocRec)->unk04 = v31;
+    short v33 = ((Struct_140e49670_unk70*)layout->unk70)->unk44;
+    if ((char)isLongLine)
+        ((Struct_140e49670_allocRec*)allocRec)->unk18 = v33;
+    else
+        ((Struct_140e49670_allocRec*)allocRec)->unk24 = v33;
+    int* unk18 = (int*)layout->unk18;
+    i64 dstOffset = 0x1E;
+    i64 srcOffset = 0x1E;
+    if (*unk18 >= 0)
+        srcOffset = 0x2A;
+    Opaque_140e49670_v37* source = (Opaque_140e49670_v37*)((char*)unk18 + srcOffset);
+    if (!(char)isLongLine)
+        dstOffset = 0x2A;
+    memcpy((void*)(allocRec + dstOffset), source, 8 * glyphCount);
+    const void* alignedEnd = sub_140e331c0((i64)layout->unk18);
+    void* destination = sub_140e331c0(newLine);
+    memcpy(destination, alignedEnd, 8 * styleCount);
+    int* v40 = (int*)layout->unk18;
+    unsigned v41 = v40[2];
+    if (*v40 < 0) {
+        v41 &= 0xFFFFFFu;
+        if (v41 == 0xFFFFFFu)
+            v41 = 0xFFFFFFFFu;
+    }
+    int v42;
+    if (*(int*)newLine >= 0)
+        v42 = v41;
+    else
+        v42 = *(int*)((Struct_140e49670_newLine*)newLine)->unk08 ^ (v41 ^ *(int*)((Struct_140e49670_newLine*)newLine)->unk08) & 0xFFFFFF;
+    *(int*)((Struct_140e49670_newLine*)newLine)->unk08 = v42;
+    int v43 = *(int*)newLine;
+    int unk80 = layout->unk80;
+    if (*(int*)newLine >= 0)
+        ((Struct_140e49670_newLine*)newLine)->unk20 = unk80;
+    else
+        ((Struct_140e49670_newLine*)newLine)->unk0B = unk80;
+    int unk84 = layout->unk84;
+    if (v43 >= 0)
+        ((Struct_140e49670_newLine*)newLine)->unk26 = unk84;
+    else
+        ((Struct_140e49670_newLine*)newLine)->unk1A = unk84;
+    if (!layout->unk125 && (((Struct_140e49670_unk00*)layout->unk00)->unk1C6 & 8) != 0) {
+        unsigned v46 = layout->unk118 - layout->unk11C;
+        if (v46) {
+            i64 v47 = layout->unk10;
+            if ((((Struct_140e49670_v47*)v47)->unk1A & 1) != 0 && (*(unsigned short*)&((Struct_140e49670_v47*)v47)->unk1A & 0x600) == 0x400) {
+                int v48 = (int)(layout->unk490 - 30.0f) - layout->unkF0 - layout->unkEC - layout->unkE8 - layout->unk7C;
+                if (v48 > 0) {
+                    int v49 = v48 / (int)v46;
+                    LineIter it;
+                    GFxTextLineBuffer_Line_Begin(newLine, &it);
+                    for (;;) {
+                        i64 current = it.cur;
+                        if (!it.cur || it.cur >= it.end) {
+                            layout->unk78 += v48;
+                            if (it.v81)
+                                ((void (*)(i64 p))GRefCountNTSImpl_Release)(it.v81);
+                            if (it.v80)
+                                ((i64(*)(i64 p))sub_140d4fb80)(it.v80);
+                            break;
+                        }
+                        unsigned short unk06 = ((Struct_140e49670_cur*)it.cur)->unk06;
+                        if ((unk06 & 2) != 0) {
+                            int unk02 = ((Struct_140e49670_cur*)it.cur)->unk02;
+                            if ((unk06 & 0x40) != 0)
+                                unk02 = -((Struct_140e49670_cur*)it.cur)->unk02;
+                            int v53 = v49 + unk02;
+                            if (v53 < 0) {
+                                ((Struct_140e49670_cur*)it.cur)->unk02 = (short)abs(v53);
+                                ((Struct_140e49670_v50*)current)->unk06 = unk06 | 0x40;
+                            } else {
+                                ((Struct_140e49670_cur*)it.cur)->unk02 = (short)v53;
+                                ((Struct_140e49670_v50*)current)->unk06 = unk06 & 0xFFBF;
+                            }
+                        }
+                        sub_140e48220(&it);
+                    }
+                }
+            }
+        }
+    }
+    int v54 = layout->unkE8 + layout->unkEC;
+    int unkB08 = layout->unkB08;
+    ((Struct_140e49670_newLine*)newLine)->unk0C = v54;
+    ((Struct_140e49670_newLine*)newLine)->unk10 = unkB08;
+    int v56 = *(int*)newLine;
+    if (*(int*)newLine >= 0)
+        ((Struct_140e49670_newLine*)newLine)->unk28 = unk1D;
+    else
+        ((Struct_140e49670_newLine*)newLine)->unk1D = unk1D;
+    int v66;
+    bool v65;
+    if (((((Struct_140e49670_unk10*)layout->unk10)->unk1A >> 9) & 3) == 1) {
+        int v67 = v56 & 0xCFFFFFFF | 0x10000000;
+        *(int*)newLine = v67;
+        int v68 = layout->unk7C;
+        if (v67 >= 0) {
+            *(int*)&((Struct_140e49670_newLine*)newLine)->unk14 = v68;
+            *(int*)((Struct_140e49670_newLine*)newLine)->unk18 = unk16;
+        } else {
+            ((Struct_140e49670_newLine*)newLine)->unk14 = v68;
+            ((Struct_140e49670_newLine*)newLine)->unk16 = unk16;
+        }
+        float unk490 = layout->unk490;
+        int v71 = rnd(unk490);
+        v65 = v71 - layout->unk7C < 0;
+        v66 = v71 - layout->unk7C;
+    } else {
+        if (((((Struct_140e49670_unk10*)layout->unk10)->unk1A >> 9) & 3) != 3) {
+            int v57 = v56 & 0xCFFFFFFF;
+            *(int*)newLine = v57;
+            int v58 = layout->unk78;
+            if (v57 >= 0) {
+                *(int*)&((Struct_140e49670_newLine*)newLine)->unk14 = v58;
+                *(int*)((Struct_140e49670_newLine*)newLine)->unk18 = unk16;
+            } else {
+                ((Struct_140e49670_newLine*)newLine)->unk14 = v58;
+                ((Struct_140e49670_newLine*)newLine)->unk16 = unk16;
+            }
+            goto LABEL_110;
+        }
+        int v59 = v56 & 0xCFFFFFFF | 0x20000000;
+        *(int*)newLine = v59;
+        int v60 = layout->unk7C;
+        if (v59 >= 0) {
+            *(int*)&((Struct_140e49670_newLine*)newLine)->unk14 = v60;
+            *(int*)((Struct_140e49670_newLine*)newLine)->unk18 = unk16;
+        } else {
+            ((Struct_140e49670_newLine*)newLine)->unk14 = v60;
+            ((Struct_140e49670_newLine*)newLine)->unk16 = unk16;
+        }
+        int unkEC = layout->unkEC;
+        float v62 = (float)((float)(layout->unk490 - (float)unkEC) * 0.5f) - (float)(layout->unk7C / 2);
+        int v64 = rnd(v62);
+        v65 = unkEC + v64 < 0;
+        v66 = unkEC + v64;
+    }
+    if (v65)
+        v66 = 0;
+    ((Struct_140e49670_newLine*)newLine)->unk0C = v66;
+    if ((((Struct_140e49670_unk00*)layout->unk00)->unk1C6 & 1) != 0 || (((Struct_140e49670_unk00*)layout->unk00)->unk1C4 & 0x30) != 0)
+        layout->unkB24 = 1;
+LABEL_110:
+    int v72 = v54 + layout->unk78;
+    if (v72 < layout->unkB18)
+        v72 = layout->unkB18;
+    unsigned v73 = unk16 - layout->unkB0C;
+    layout->unkB18 = v72;
+    int v74 = layout->unkB08;
+    layout->unkB1C = v74 + v73;
+    double v75 = (double)(int)(unk16 + unk1D);
+    double v76 = v75 <= 0.0 ? v75 - 0.5 : v75 + 0.5;
+    layout->unkE8 = 0;
+    i64 result = (unsigned)(v74 + (int)v76);
+    layout->unkB08 = result;
+    layout->unk110 = 0;
+    layout->unk108 = 0;
+    layout->unk40 = 0;
+    i64 unk28 = layout->unk28;
+    if (unk28)
+        result = ((i64(*)(i64 p))sub_140d4fb80)(unk28);
+    layout->unk28 = 0;
+    return result;
+}
+
+namespace {
+// Struct_140e4a3c0_unk10: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140e4a3c0_unk10 {
+    unsigned char _pad_0[0x40];
+    unsigned char unk40;  // 40
+};
+static_assert(sizeof(Struct_140e4a3c0_unk10) == 0x41, "Struct_140e4a3c0_unk10 layout");
+}
+
+// sub_140e4a3c0  name: Scaleform::Render::Text::ParagraphFormatter::Format  // src: FO4_PDB (?Format@ParagraphFormatter@Text@Render@Scaleform@@QEAAXAEBVParagraph@234@@Z, matched within its source file (tools: small pool), confidence: medium: score 10.6, gap 6.7)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_140e4a3c0: Scaleform text glyph layout and line-buffer builder
+uint64_t Scaleform__Render__Text__ParagraphFormatter::Format(u64* a2) {
+    SKD_FN(140e4a3c0);
+    unsigned int layoutFlags = 0;
+    Scaleform_Render_Text_ParagraphFormatter_InitParagraph((u64*)((ScaleformTextLayoutContext*)this), a2);
+
+    Struct_140e4a3c0_v3* paragraphFormat = (Struct_140e4a3c0_v3*)((ScaleformTextLayoutContext*)this)->unk10;
+    ((ScaleformTextLayoutContext*)this)->unkEC = 0;
+
+    if ((paragraphFormat->unk1A & 0x8080) == 0x8080) {
+        Struct_140e4a3c0_v4* bulletGlyph = &((Struct_140e4a3c0_v4*)((ScaleformTextLayoutContext*)this)->unkF8)[((ScaleformTextLayoutContext*)this)->unk108];
+        bulletGlyph->unk04 = 0;
+        Struct_140e4a3c0_v5* firstRun = (Struct_140e4a3c0_v5*)GFxLineCursor_times((char*)&((ScaleformTextLayoutContext*)this)->unk20);
+        Opaque_140e4a3c0_v6* unk00 = (Opaque_140e4a3c0_v6*)firstRun->unk00;
+        *(void**)&((ScaleformTextLayoutContext*)this)->unk148 = unk00;
+        if (unk00) {
+            Struct_140e4a3c0_v8* font = (Struct_140e4a3c0_v8*)Scaleform_Render_Text_DocView_FindFont(((ScaleformTextLayoutContext*)this)->unk00, (long long*)&((ScaleformTextLayoutContext*)this)->unk140, 0);
+            if (font)
+                ++font->unk00;
+            void* font18 = font->unk30->unk18;
+            bulletGlyph->unk00 = ((uint16_t(__fastcall*)(void*, uint32_t))(*(const FontFace_vtbl**)font18)->GetGlyphIndex)(font18, 0x2022);  // class: GUESS (confidence: low) (placeholder: class not known)
+            ((Struct_140e4a3c0_v4_2*)bulletGlyph)->unk06 &= ~0x40u;
+            bulletGlyph->unk02 = 0x12C;
+            float f = Scaleform_Render_Text_ParagraphFormatter_GetActualFontSize(((ScaleformTextLayoutContext*)this));
+            Scaleform_Render_Text_LineBuffer_GlyphEntry_SetFontSize(bulletGlyph, (f + f) / 3.0f);
+            *(uint16_t*)&bulletGlyph->unk04 &= 0xFFFu;
+            int v9 = ((ScaleformTextLayoutContext*)this)->unk148->unk38;
+            ((Struct_140e4a3c0_unkF8_el*)((ScaleformTextLayoutContext*)this)->unkF8)[((ScaleformTextLayoutContext*)this)->unk108].unk06 |= 0x4000u;
+            ((Struct_140e4a3c0_unkF8_el*)((ScaleformTextLayoutContext*)this)->unkF8)[((ScaleformTextLayoutContext*)this)->unk108].unk06 |= 0x2000u;
+            ((Struct_140e4a3c0_unk100_el*)(((ScaleformTextLayoutContext*)this)->unk100))[(((ScaleformTextLayoutContext*)this)->unk110)++].unk00 = &font->unk00;
+            ++font->unk00;
+            ((Struct_140e4a3c0_unkF8_el*)((ScaleformTextLayoutContext*)this)->unkF8)[((ScaleformTextLayoutContext*)this)->unk108].unk06 |= 0x4000u;
+            ((Struct_140e4a3c0_unkF8_el*)((ScaleformTextLayoutContext*)this)->unkF8)[((ScaleformTextLayoutContext*)this)->unk108].unk06 |= 0x1000u;
+            *(int*)&((Struct_140e4a3c0_unk100_el*)(((ScaleformTextLayoutContext*)this)->unk100))[(((ScaleformTextLayoutContext*)this)->unk110)++].unk00 = v9;
+            if (((ScaleformTextLayoutContext*)this)->unkF8) {
+                uint32_t unk108 = ((ScaleformTextLayoutContext*)this)->unk108;
+                if (unk108 < ((ScaleformTextLayoutContext*)this)->unk10C)
+                    ((ScaleformTextLayoutContext*)this)->unk108 = unk108 + 1;
+            }
+            ++font->unk00;
+            int* unk28 = (int*)((ScaleformTextLayoutContext*)this)->unk28;
+            if (unk28)
+                ((void (*)(int* self))sub_140d4fb80)(unk28);
+            ((ScaleformTextLayoutContext*)this)->unk28 = font;
+            ((ScaleformTextLayoutContext*)this)->unk40 = v9;
+            ((void (*)(int* self))sub_140d4fb80)(&font->unk00);
+        }
+        ((ScaleformTextLayoutContext*)this)->unkEC = 0x2BC;
+        ((ScaleformTextLayoutContext*)this)->unkE8 = -300;
+        ((ScaleformTextLayoutContext*)this)->unk78 = 0x2BC;
+    } else {
+        ((ScaleformTextLayoutContext*)this)->unkE8 = 20 * (int16_t)paragraphFormat->unk12;
+    }
+
+    uint16_t* unk10 = (uint16_t*)((ScaleformTextLayoutContext*)this)->unk10;
+    ((ScaleformTextLayoutContext*)this)->unkEC += 20 * (unk10[8] + unk10[11]);
+    ((ScaleformTextLayoutContext*)this)->unkF0 = 20 * unk10[12];
+
+    int* imageDesc = nullptr;
+    int* widthTable = sub_140dff010(unk10, &((ScaleformTextLayoutContext*)this)->unk494);  // src: GUESS (low)
+
+    Struct_140e4a3c0_result* result = 0;
+    while (1) {
+        result = (Struct_140e4a3c0_result*)((ScaleformTextLayoutContext*)this)->unkC0;
+        if (!result)
+            break;
+        result = result->unk08;
+        if (((ScaleformTextLayoutContext*)this)->unkC8 >= (uint64_t)result)
+            break;
+
+        Struct_140e4a3c0_v18* textRun = (Struct_140e4a3c0_v18*)GFxLineCursor_times((char*)&((ScaleformTextLayoutContext*)this)->unk20);
+        if (((ScaleformTextLayoutContext*)this)->unk4A0 == 1) {
+            if (((uint8_t)((ScaleformTextLayoutContext*)this)->unk00->unk1C6 & 8) != 0 && !imageDesc) {
+                uint16_t v19 = *(uint16_t*)&((ScaleformTextLayoutContext*)this)->unk30;
+                uint16_t v20 = textRun->unk10;
+                if (v19) {
+                    int64_t mask = 0x100002200LL;
+                    if ((v19 <= 0x20u && _bittest64(&mask, v19)) || v19 == 0x3000 || Scaleform_Render_Text_WordWrapHelper_IsAsianChar(7, v20) || Scaleform_Render_Text_WordWrapHelper_IsAsianChar(7, v19) || v19 == 0x2D) {
+                        if (!GFxWWHelper_CheckCharProperty(7, v20, 1) && !GFxWWHelper_CheckCharProperty(7, v19, 2))
+                            ScaleformTextBlock_assign((Block*)&((ScaleformTextLayoutContext*)this)->unk380, (const Block*)&((ScaleformTextLayoutContext*)this)->unk20);
+                    }
+                }
+            }
+            if (((ScaleformTextLayoutContext*)this)->unk4A0 == 1 && ((ScaleformTextLayoutContext*)this)->unk4AC) {
+                int unk78 = ((ScaleformTextLayoutContext*)this)->unk78;
+                float unk490 = ((ScaleformTextLayoutContext*)this)->unk490;
+                if (!unk78 && !((ScaleformTextLayoutContext*)this)->unk1A8) {
+                    ScaleformTextBlock_assign((Block*)&((ScaleformTextLayoutContext*)this)->unk160, (const Block*)&((ScaleformTextLayoutContext*)this)->unk20);
+                    unk78 = ((ScaleformTextLayoutContext*)this)->unk78;
+                }
+                if ((float)unk78 > (unk490 * 0.5f) && !((ScaleformTextLayoutContext*)this)->unk2B8)
+                    ScaleformTextBlock_assign((Block*)&((ScaleformTextLayoutContext*)this)->unk270, (const Block*)&((ScaleformTextLayoutContext*)this)->unk20);
+            }
+        }
+
+        ((ScaleformTextLayoutContext*)this)->unk49C = 1;
+        if (imageDesc)
+            ((void (*)(void* p))GRefCountNTSImpl_Release)(imageDesc);
+        imageDesc = nullptr;
+
+        long long v149 = 0;
+        unsigned long long v150 = 0;
+        if (((ScaleformTextLayoutContext*)this)->unk00->unk30) {
+            Struct_140e4a3c0_v24* remainingData = (Struct_140e4a3c0_v24*)GParagraph_CharactersIterator_GetRemainingTextPtr(&((ScaleformTextLayoutContext*)this)->unk90, &v149);
+            imageDesc = (int*)Scaleform_Render_Text_DocView_ImageSubstitutor_FindImageDesc(*(long long**)&((Struct_140e49d30*)(((ScaleformTextLayoutContext*)this)->unk00))->unk30, (long long)remainingData, v149, &v150);
+            if (imageDesc) {
+                ++imageDesc[2];
+                ((ScaleformTextLayoutContext*)this)->unk49C = v150;
+            }
+        }
+        if (!imageDesc) {
+            Struct_140e4a3c0* unk00 = (Struct_140e4a3c0*)textRun->unk00;
+            if (unk00 && (unk00->unk42 & 0x200) != 0 && textRun->unk10) {
+                int* unk28 = (int*)unk00->unk28;
+                unsigned int newFlags = layoutFlags | 4;
+                if (unk28) {
+                    ++unk28[2];
+                    unk28 = (int*)unk00->unk28;
+                }
+                Opaque_140e4a3c0_sharedRef* sharedRef = nullptr;  // src: GUESS (low)
+                if ((newFlags & 8) != 0) {
+                    newFlags &= ~8u;
+                    if (sharedRef)
+                        ((void (*)(void* p))GRefCountNTSImpl_Release)(sharedRef);
+                }
+                layoutFlags = newFlags & ~4u;
+                if (unk28) {
+                    ((void (*)(void* p))GRefCountNTSImpl_Release)(unk28);
+                    ++unk28[2];
+                }
+                imageDesc = unk28;
+            }
+        }
+
+        ((ScaleformTextLayoutContext*)this)->unk6C0 = 0;
+        *(uint32_t*)&((ScaleformTextLayoutContext*)this)->unk6D0 = 0x3F800000;
+        *(uint32_t*)&((ScaleformTextLayoutContext*)this)->unk6EC = 0xBF800000;
+
+        void** imageSlot = (void**)&((ScaleformTextLayoutContext*)this)->unk148;
+        void** unk20 = &((ScaleformTextLayoutContext*)this)->unk20;
+        int unk6E0 = 0;
+
+        if (imageDesc) {
+            *imageSlot = textRun->unk00;
+            float v75 = (float)(unsigned int)imageDesc[10];
+            double v77 = (v75 <= 0.0f) ? ((double)v75 - 0.5) : ((double)v75 + 0.5);
+            unk6E0 = v77;
+            float scaleFactor = ((ScaleformTextLayoutContext*)this)->scaleFactor;
+            ((ScaleformTextLayoutContext*)this)->unk6E0 = unk6E0;
+            ((ScaleformTextLayoutContext*)this)->unk6D8 = (float)unk6E0 + 40.0f;
+            double unk6DC = (scaleFactor <= 0.0f) ? ((double)scaleFactor - 0.5) : ((double)scaleFactor + 0.5);
+            ((ScaleformTextLayoutContext*)this)->unk6D4 = 0xFFFFFFFF;
+            *(uint16_t*)&((ScaleformTextLayoutContext*)this)->unk6F0 = 0;
+            ((ScaleformTextLayoutContext*)this)->unk6DC = unk6DC;
+        } else {
+            uint16_t v29 = textRun->unk10;
+            ((ScaleformTextLayoutContext*)this)->unk6F1 = (v29 == 0xA0);
+            uint16_t v30 = textRun->unk10;
+            bool unk6F0 = true;
+            if (v30) {
+                int64_t mask = 0x100002200LL;
+                if (v29 == 0xA0 || ((v30 > 0x20u || !_bittest64(&mask, v30)) && v30 != 0x3000))
+                    unk6F0 = false;
+            }
+            int* unk158 = (int*)((ScaleformTextLayoutContext*)this)->unk158;
+            ((ScaleformTextLayoutContext*)this)->unk6F0 = unk6F0;
+            Struct_140e4a3c0_v36* font = nullptr;
+            if (unk158 && (char*)*imageSlot == (char*)textRun->unk00) {
+                ++*unk158;
+                int* unk6C8 = (int*)((ScaleformTextLayoutContext*)this)->unk6C8;
+                if (unk6C8)
+                    ((void (*)(int* self))sub_140d4fb80)(unk6C8);
+                font = (Struct_140e4a3c0_v36*)((ScaleformTextLayoutContext*)this)->unk158;
+                ((ScaleformTextLayoutContext*)this)->unk6C8 = font;
+            } else {
+                *imageSlot = textRun->unk00;
+                font = (Struct_140e4a3c0_v36*)Scaleform_Render_Text_DocView_FindFont(((ScaleformTextLayoutContext*)this)->unk00, (long long*)&((ScaleformTextLayoutContext*)this)->unk140, textRun->unk10 == 0);
+                if (font)
+                    ++font->unk00;
+                int* unk6C8 = (int*)((ScaleformTextLayoutContext*)this)->unk6C8;
+                if (unk6C8)
+                    ((void (*)(int* self))sub_140d4fb80)(unk6C8);
+                ((ScaleformTextLayoutContext*)this)->unk6C8 = font;
+                if (!font)
+                    goto LABEL_192;
+            }
+
+            Struct_140e50360* unk30 = (Struct_140e50360*)font->unk30;
+            ((ScaleformTextLayoutContext*)this)->unk6C0 = unk30;
+            float scaleFactor = Scaleform_Render_Text_ParagraphFormatter_GetActualFontSize(((ScaleformTextLayoutContext*)this));
+            ((ScaleformTextLayoutContext*)this)->unk6EC = scaleFactor;
+            float unk6D0 = (scaleFactor * 20.0f) * 0.0009765625f;
+            ((ScaleformTextLayoutContext*)this)->unk6D0 = unk6D0;
+            Struct_140e4a3c0_v44* v44 = (Struct_140e4a3c0_v44*)((ScaleformTextLayoutContext*)this)->unk00->unk10;
+            uint16_t v45 = (v44->unk40 & 2) ? 0xD : 0xA;
+            uint16_t v46 = textRun->unk10;
+            float v63 = 0.0f;
+
+            if (v46 == v45 || !v46) {
+                void* f18 = unk30->unk18;
+                uint32_t unk6D4 = ((uint32_t(__fastcall*)(void*, uint32_t))(*(const FontFace_vtbl**)f18)->GetGlyphIndex)(f18, 0x20);  // class: GUESS (confidence: low) (placeholder: class not known)
+                ((ScaleformTextLayoutContext*)this)->unk6D4 = unk6D4;
+                void* f18_2 = ((ScaleformTextLayoutContext*)this)->unk6C0->unk18;
+                float adv = ((float(__fastcall*)(void*, uint32_t))(*(const FontFace_vtbl**)f18_2)->GetAdvance)(f18_2, unk6D4) * 0.5f;  // class: GUESS (confidence: low) (placeholder: class not known)
+                v63 = adv * ((ScaleformTextLayoutContext*)this)->unk6D0;
+            } else if (v46 == 9) {
+                ((ScaleformTextLayoutContext*)this)->unk6D4 = 0xFFFFFFFF;
+                v63 = 0.0f;
+            } else {
+                void* f18 = unk30->unk18;
+                uint32_t unk6D4 = ((uint32_t(__fastcall*)(void*, uint16_t))(*(const FontFace_vtbl**)f18)->GetGlyphIndex)(f18, v46);  // class: GUESS (confidence: low) (placeholder: class not known)
+                ((ScaleformTextLayoutContext*)this)->unk6D4 = unk6D4;
+                if (unk6D4 == 0xFFFFFFFF && ((ScaleformTextLayoutContext*)this)->unkB10 && ((uint8_t)((ScaleformTextLayoutContext*)this)->unk00->unk1C8 & 0x10) == 0) {
+                    struct {
+                        int v156;
+                        int pad;
+                        char* v157[6];  // sub_140cfcaa0 initialises 0x30 bytes from here
+                    } logObj;
+                    logObj.v156 = 1;
+                    GStringBuffer_ctor_fcaa0((char*)logObj.v157, (char*)(*(void**)&GMemory_pGlobalHeap));
+                    GFxTextFormatRecord* textFormatRecord = (GFxTextFormatRecord*)*imageSlot;
+                    uint16_t unk42 = textFormatRecord->unk42;
+                    uint8_t unk1C6 = ((ScaleformTextLayoutContext*)this)->unk00->unk1C6;
+                    uint8_t unk40 = textFormatRecord->unk40;
+                    Struct_140cfea00* loadParams = (Struct_140cfea00*)sub_140dfebb0(textFormatRecord);
+                    ScaleformFontRecord* fontHandle = GFxFontManager_CreateFontHandle(
+                        ((ScaleformTextLayoutContext*)this)->unk00->unk18,
+                        (const char*)((loadParams->unk00 & ~3ULL) + 0xC),
+                        (2u * (unk40 & 1u)) | (((unk40 & 2u) | (unk1C6 & 0x20u)) >> 1),
+                        (unk42 & 0x1000) == 0,
+                        &logObj.v156);
+                    void* v55 = ((ScaleformTextLayoutContext*)this)->unk00->unk20;
+                    u64 v151 = 0;
+                    unsigned long long v152 = 0;
+                    unsigned long long* string = nullptr;
+                    unsigned int v56 = layoutFlags;
+                    if (v55) {
+                        v56 |= 1;
+                        string = ((unsigned long long*(__fastcall*)(void*, unsigned long long*))(*(const FontFace_vtbl**)v55)->GetKerning)(v55, &v152);  // class: GUESS (confidence: low) (placeholder: class not known)
+                    } else {
+                        v56 |= 2;
+                        string = GString_ctor_fc9d0(&v151);
+                    }
+                    u64 v145 = 0;
+                    GString_ctor_fc640(&v145, string);
+                    if (v56 & 2) {
+                        v56 &= ~2u;
+                        uint64_t p = v151 & ~3ULL;
+                        if (_InterlockedExchangeAdd((volatile long*)&((Struct_140e4a3c0_140e4a3c0*)p)->unk08[0], -1) == 1)
+                            ((void(__fastcall*)(void*, uint64_t))(*(const GMemoryHeap_vtbl**)(*(void**)&GMemory_pGlobalHeap))->Free)((*(void**)&GMemory_pGlobalHeap), p);  // class: GUESS (confidence: medium) (read, not recorded)
+                    }
+                    if (v56 & 1) {
+                        v56 &= ~1u;
+                        uint64_t p = v152 & ~3ULL;
+                        if (_InterlockedExchangeAdd((volatile long*)&((Struct_140e4a3c0_140e4a3c0*)p)->unk08[0], -1) == 1)
+                            ((void(__fastcall*)(void*, uint64_t))(*(const GMemoryHeap_vtbl**)(*(void**)&GMemory_pGlobalHeap))->Free)((*(void**)&GMemory_pGlobalHeap), p);  // class: GUESS (confidence: medium) (read, not recorded)
+                    }
+                    layoutFlags = v56;
+                    uint64_t v144 = 0;
+                    void* f18_3 = ((ScaleformTextLayoutContext*)this)->unk6C0->unk18;
+                    ((void(__fastcall*)(void*, uint64_t*))(*(const FontFace_vtbl**)f18_3)->Slot_11)(f18_3, &v144);  // class: GUESS (confidence: low) (placeholder: class not known)
+                    void* f18_4 = ((ScaleformTextLayoutContext*)this)->unk6C0->unk18;
+                    int v59 = ((int(__fastcall*)(void*))(*(const FontFace_vtbl**)f18_4)->Slot_0E)(f18_4);  // class: GUESS (confidence: low) (placeholder: class not known)
+                    const char* v58 = logObj.v157[0] ? logObj.v157[0] : str_141b58020;
+                    uint64_t v60 = v144 & ~3ULL;
+                    uint64_t v61 = v145 & ~3ULL;
+                    Struct_140cfea00* v62 = (Struct_140cfea00*)sub_140dfebb0((GFxTextFormatRecord*)(*imageSlot));
+                    uint16_t ch = textRun->unk10;
+                    GFxLogBase_LogError_FromSubobject(
+                        (char*)((Struct_140e4a3c0_unkB10*)((ScaleformTextLayoutContext*)this)->unkB10)->unk18,
+                        "Missing \"%s\" glyph '%c' (0x%x) in \"%s\".\nFont has %u glyphs, ranges %s.\nSearch log: \n%s",
+                        (const char*)((v62->unk00 & ~3ULL) + 0xC),
+                        (int)(int8_t)ch,
+                        (unsigned int)ch,
+                        (const char*)(v61 + 0xC),
+                        v59,
+                        (const char*)(v60 + 0xC),
+                        v58);
+                    *(uint8_t*)&((ScaleformTextLayoutContext*)this)->unk00->unk1C8 |= 0x10u;
+                    {
+                        uint64_t p = v144 & ~3ULL;
+                        if (_InterlockedExchangeAdd((volatile long*)&((Struct_140e4a3c0_140e4a3c0*)p)->unk08[0], -1) == 1)
+                            ((void(__fastcall*)(void*, uint64_t))(*(const GMemoryHeap_vtbl**)(*(void**)&GMemory_pGlobalHeap))->Free)((*(void**)&GMemory_pGlobalHeap), p);  // class: GUESS (confidence: medium) (read, not recorded)
+                    }
+                    {
+                        uint64_t p = v145 & ~3ULL;
+                        if (_InterlockedExchangeAdd((volatile long*)&((Struct_140e4a3c0_140e4a3c0*)p)->unk08[0], -1) == 1)
+                            ((void(__fastcall*)(void*, uint64_t))(*(const GMemoryHeap_vtbl**)(*(void**)&GMemory_pGlobalHeap))->Free)((*(void**)&GMemory_pGlobalHeap), p);  // class: GUESS (confidence: medium) (read, not recorded)
+                    }
+                    if (fontHandle)
+                        ((void (*)(int* self))sub_140d4fb80)((int*)fontHandle);
+                    sub_140cfd1d0((char*)logObj.v157);
+                    unk6D4 = ((ScaleformTextLayoutContext*)this)->unk6D4;
+                }
+                void* f18_5 = ((ScaleformTextLayoutContext*)this)->unk6C0->unk18;
+                // (fix 2026-10-27: no "* 0.5f" here. Retail halves only the newline/end-of-text advance (half a
+                // space, the branch above); a normal glyph's advance goes straight to the font scale at +0x6d0
+                // (asm 0x140e4ad53 -> JMP 0x140e4ad97). The extra 0.5 halved every advance: squashed menu text.)
+                float adv = ((float(__fastcall*)(void*, uint32_t))(*(const FontFace_vtbl**)f18_5)->GetAdvance)(f18_5, unk6D4);  // class: GUESS (confidence: low) (placeholder: class not known)
+                v63 = adv * ((ScaleformTextLayoutContext*)this)->unk6D0;
+            }
+
+            ((ScaleformTextLayoutContext*)this)->unk6D8 = v63;
+            float reloadedScaleFactor = 0.0f;
+            if (((ScaleformTextLayoutContext*)this)->unk20) {
+                float v66 = 0.0f;
+                if (((ScaleformTextLayoutContext*)this)->unk124) {
+                    void* f18_k = ((Struct_140e4a3c0_unk30_b*)(((Struct_140e4a3c0_unk28*)((ScaleformTextLayoutContext*)this)->unk28)->unk30))->unk18;
+                    v66 = ((float(__fastcall*)(void*, uint32_t, uint16_t))(*(const FontFace_vtbl**)f18_k)->GetKerning)(  // class: GUESS (confidence: low) (placeholder: class not known)
+                              f18_k, ((ScaleformTextLayoutContext*)this)->unk30, textRun->unk10) *
+                          ((ScaleformTextLayoutContext*)this)->unk6D0;
+                }
+                reloadedScaleFactor = v66 + ((ScaleformTextLayoutContext*)this)->scaleFactor;
+            } else {
+                reloadedScaleFactor = ((ScaleformTextLayoutContext*)this)->scaleFactor;
+            }
+            double unk6DC = (reloadedScaleFactor <= 0.0f) ? ((double)reloadedScaleFactor - 0.5) : ((double)reloadedScaleFactor + 0.5);
+            ((ScaleformTextLayoutContext*)this)->unk6DC = unk6DC;
+            float v71 = ((ScaleformTextLayoutContext*)this)->unk6D8;
+            double v73 = (v71 <= 0.0f) ? ((double)v71 - 0.5) : ((double)v71 + 0.5);
+            int iv73 = v73;
+            ((ScaleformTextLayoutContext*)this)->unk6E0 = iv73;
+            unk6E0 = (((ScaleformTextLayoutContext*)this)->unk6F0 == 0) ? iv73 : 0;
+        }
+
+        ((ScaleformTextLayoutContext*)this)->unk6E4 = unk6E0;
+        ((ScaleformTextLayoutContext*)this)->unk6E8 = ((ScaleformTextLayoutContext*)this)->unk78 + ((ScaleformTextLayoutContext*)this)->unk6DC;
+        if (GFxParagraphFormatter_CheckWordWrap((char*)((ScaleformTextLayoutContext*)this)))
+            goto LABEL_192;
+
+        if ((*unk20)) {
+            Struct_140e4a3c0_v81* v81 = (Struct_140e4a3c0_v81*)(*unk20);
+            int unk6DC = ((ScaleformTextLayoutContext*)this)->unk6DC;
+            uint16_t unk06 = v81->unk06;
+            if (unk6DC < 0) {
+                v81->unk02 = -unk6DC;
+                v81->unk06 = unk06 | 0x40u;
+            } else {
+                v81->unk02 = unk6DC;
+                v81->unk06 = unk06 & 0xFFBFu;
+            }
+        }
+
+        uint16_t* v87 = (uint16_t*)&((Struct_140e4a3c0_unkF8_el*)((ScaleformTextLayoutContext*)this)->unkF8)[((ScaleformTextLayoutContext*)this)->unk108];
+        ((Struct_140e4a3c0_v87*)v87)->unk04 = 0;
+        v87[0] = *(uint16_t*)&((ScaleformTextLayoutContext*)this)->unk6D4;
+
+        Struct_140e4a3c0_v88* unk48 = (Struct_140e4a3c0_v88*)((ScaleformTextLayoutContext*)this)->unk48;
+        if (unk48 && GetWideStringLength_40870(&unk48->unk28)) {
+            Struct_140e4a3c0_v89* v89 = (Struct_140e4a3c0_v89*)GFxTextParagraph_CharactersIterator_times((unsigned long long*)&((ScaleformTextLayoutContext*)this)->unk90);
+            Struct_140e4a3c0_v90* v90 = (Struct_140e4a3c0_v90*)((ScaleformTextLayoutContext*)this)->unk48;
+            if (v89->unk08 + ((Struct_140e4a3c0_unk70*)((ScaleformTextLayoutContext*)this)->unk70)->unk38 >= v90->unk60 && ((ScaleformTextLayoutContext*)this)->unk60 < GetWideStringLength_40870(&v90->unk28)) {
+                v87[3] |= 4u;
+            }
+        }
+
+        if (imageDesc) {
+            ((Struct_140e4a3c0_unkF8_el*)((ScaleformTextLayoutContext*)this)->unkF8)[((ScaleformTextLayoutContext*)this)->unk108].unk06 |= 0x4000u;
+            ((Struct_140e4a3c0_unkF8_el*)((ScaleformTextLayoutContext*)this)->unkF8)[((ScaleformTextLayoutContext*)this)->unk108].unk06 |= 0x800u;
+            ((Struct_140e4a3c0_unk100_el*)(((ScaleformTextLayoutContext*)this)->unk100))[(((ScaleformTextLayoutContext*)this)->unk110)++].unk00 = imageDesc;
+            u64 v142 = 0;
+            ++imageDesc[2];
+            v87[2] = (v87[2] & 0xFFFu) | (*(uint16_t*)&((ScaleformTextLayoutContext*)this)->unk49C << 12);
+            ((ScaleformTextLayoutContext*)this)->unk124 = 0;
+            float v147[4] = {0};
+            GMatrix2D_Transform(imageDesc + 12, v147, &v142);
+            Struct_140e4a3c0_v92_2* v92 = (Struct_140e4a3c0_v92_2*)*imageSlot;
+            float v93 = -v147[1];
+            float cur84 = ((ScaleformTextLayoutContext*)this)->unk84;
+            ((ScaleformTextLayoutContext*)this)->unk84 = (cur84 > v93) ? cur84 : v93;
+            int v94 = imageDesc[11];
+            float cur88 = ((ScaleformTextLayoutContext*)this)->unk88;
+            ((ScaleformTextLayoutContext*)this)->unk11C = 0;
+            ((ScaleformTextLayoutContext*)this)->unk7C = ((ScaleformTextLayoutContext*)this)->unk6E8 + ((ScaleformTextLayoutContext*)this)->unk6E4;
+            float diff = (float)(unsigned int)v94 - v93;
+            ((ScaleformTextLayoutContext*)this)->unk88 = (cur88 > diff) ? cur88 : diff;
+            bool v96 = (v92->unk42 & 0x100) != 0 && GString_GetLength(&((Struct_140e4a3c0_v92_3*)v92)->unk18);
+            v87[3] = v96 ? (v87[3] | 0x80u) : (v87[3] & 0xFF7Fu);
+        } else {
+            float unk6EC = ((ScaleformTextLayoutContext*)this)->unk6EC;
+            int unk40 = *(int*)&((GFxTextFormatRecord*)(*imageSlot))->unk38;
+            int v102 = 0;
+            if (unk6EC < 256.0f && ((v102 = unk6EC * 16.0f), (v102 & 0xF) != 0)) {
+                v87[3] |= 0x10u;
+            } else {
+                v87[3] &= ~0x10u;
+                v102 = unk6EC;
+            }
+            v87[2] ^= (v87[2] ^ (uint16_t)v102) & 0xFFFu;
+            int* unk6C8 = (int*)((ScaleformTextLayoutContext*)this)->unk6C8;
+            if (unk6C8 != (int*)((ScaleformTextLayoutContext*)this)->unk28) {
+                ((Struct_140e4a3c0_unkF8_el*)((ScaleformTextLayoutContext*)this)->unkF8)[((ScaleformTextLayoutContext*)this)->unk108].unk06 |= 0x4000u;
+                ((Struct_140e4a3c0_unkF8_el*)((ScaleformTextLayoutContext*)this)->unkF8)[((ScaleformTextLayoutContext*)this)->unk108].unk06 |= 0x2000u;
+                ((Struct_140e4a3c0_unk100_el*)(((ScaleformTextLayoutContext*)this)->unk100))[(((ScaleformTextLayoutContext*)this)->unk110)++].unk00 = unk6C8;
+                ++*unk6C8;
+            }
+            if (unk40 != ((ScaleformTextLayoutContext*)this)->unk40) {
+                ((Struct_140e4a3c0_unkF8_el*)((ScaleformTextLayoutContext*)this)->unkF8)[((ScaleformTextLayoutContext*)this)->unk108].unk06 |= 0x4000u;
+                ((Struct_140e4a3c0_unkF8_el*)((ScaleformTextLayoutContext*)this)->unkF8)[((ScaleformTextLayoutContext*)this)->unk108].unk06 |= 0x1000u;
+                *(int*)&((Struct_140e4a3c0_unk100_el*)(((ScaleformTextLayoutContext*)this)->unk100))[(((ScaleformTextLayoutContext*)this)->unk110)++].unk00 = unk40;
+            }
+            uint16_t v104 = textRun->unk10;
+            uint16_t v105 = (((Struct_140e4a3c0_unk10*)((ScaleformTextLayoutContext*)this)->unk00->unk10)->unk40 & 2) ? 0xD : 0xA;
+            if (v104 != v105 && v104) {
+                if (((ScaleformTextLayoutContext*)this)->unk6F0 || ((ScaleformTextLayoutContext*)this)->unk6F1) {
+                    v87[3] |= 2u;
+                    int unk6D4 = ((ScaleformTextLayoutContext*)this)->unk6D4;
+                    if (unk6D4 >= 0) {
+                        float v148[4] = {0, 0, 0, 0};
+                        void* f18_b = ((ScaleformTextLayoutContext*)this)->unk6C0->unk18;
+                        ((void(__fastcall*)(void*, int, float*))(*(const FontFace_vtbl**)f18_b)->GetGlyphBounds)(f18_b, unk6D4, v148);  // class: GUESS (confidence: low) (placeholder: class not known)
+                        if (v148[0] >= v148[2] || v148[1] >= v148[3])
+                            v87[3] |= 0x200u;
+                    } else {
+                        v87[3] |= 0x200u;
+                    }
+                    ++((ScaleformTextLayoutContext*)this)->unk118;
+                    if (((ScaleformTextLayoutContext*)this)->unk6F0) {
+                        ++((ScaleformTextLayoutContext*)this)->unk11C;
+                    } else {
+                        ((ScaleformTextLayoutContext*)this)->unk11C = 0;
+                        ((ScaleformTextLayoutContext*)this)->unk7C = ((ScaleformTextLayoutContext*)this)->unk6E8 + ((ScaleformTextLayoutContext*)this)->unk6E4;
+                    }
+                } else {
+                    ((ScaleformTextLayoutContext*)this)->unk11C = 0;
+                    ((ScaleformTextLayoutContext*)this)->unk7C = ((ScaleformTextLayoutContext*)this)->unk6E8 + ((ScaleformTextLayoutContext*)this)->unk6E4;
+                }
+                v87[2] = (v87[2] & 0xFFFu) | 0x1000u;
+                Scaleform_Render_Text_GFxLineCursor_TrackFontParams(unk20, ((ScaleformTextLayoutContext*)this)->unk6C0, ((ScaleformTextLayoutContext*)this)->unk6D0);
+            } else {
+                uint16_t v109 = v87[2] & 0xFFFu;
+                if (v104)
+                    v109 |= 0x1000u;
+                v87[3] |= 0x300u;
+                v87[2] = v109;
+                ((ScaleformTextLayoutContext*)this)->unk6E0 = 0;
+                ((ScaleformTextLayoutContext*)this)->unk125 = 1;
+                if (!textRun->unk08)
+                    Scaleform_Render_Text_GFxLineCursor_TrackFontParams(unk20, ((ScaleformTextLayoutContext*)this)->unk6C0, ((ScaleformTextLayoutContext*)this)->unk6D0);
+            }
+            v87[3] = (((GFxTextFormatRecord*)(*imageSlot))->unk40 & 4) ? (v87[3] | 0x400u) : (v87[3] & 0xFBFFu);
+            bool v113 = (((GFxTextFormatRecord*)(*imageSlot))->unk42 & 0x100) != 0 && GString_GetLength((unsigned long long*)&((GFxTextFormatRecord*)(*imageSlot))->unk18);
+            v87[3] = v113 ? (v87[3] | 0x80u) : (v87[3] & 0xFF7Fu);
+            int* v117 = (int*)((ScaleformTextLayoutContext*)this)->unk6C8;
+            if (v117)
+                ++*v117;
+            int* unk28 = (int*)((ScaleformTextLayoutContext*)this)->unk28;
+            if (unk28)
+                ((void (*)(int* self))sub_140d4fb80)(unk28);
+            ((ScaleformTextLayoutContext*)this)->unk28 = ((ScaleformTextLayoutContext*)this)->unk6C8;
+            ((ScaleformTextLayoutContext*)this)->unk40 = unk40;
+            ((ScaleformTextLayoutContext*)this)->unk124 = (((GFxTextFormatRecord*)(*imageSlot))->unk40 & 8) != 0;
+        }
+
+        if (textRun->unk10 == 9) {
+            uint32_t unk498 = ((ScaleformTextLayoutContext*)this)->unk498;
+            if (unk498 >= ((ScaleformTextLayoutContext*)this)->unk494) {
+                double v124 = floor(((((ScaleformTextLayoutContext*)this)->unk6EC + ((ScaleformTextLayoutContext*)this)->unk6EC) + 8.0f) * 0.125f);
+                float unk6E8 = ((ScaleformTextLayoutContext*)this)->unk6E8;
+                float v126 = v124 * 8.0 * 20.0;
+                float v127 = floor((unk6E8 + v126) / v126) * (double)v126;
+                ((ScaleformTextLayoutContext*)this)->unk6D8 = v127 - unk6E8;
+            } else {
+                int v121 = widthTable[unk498];
+                ((ScaleformTextLayoutContext*)this)->unk498 = unk498 + 1;
+                int unk6E8 = ((ScaleformTextLayoutContext*)this)->unk6E8;
+                if (20 * v121 > unk6E8)
+                    ((ScaleformTextLayoutContext*)this)->unk6D8 = 20 * v121 - unk6E8;
+            }
+        }
+
+        Struct_140e4a3c0_v128* v128 = (Struct_140e4a3c0_v128*)(*imageSlot);
+        float unk6D8 = ((ScaleformTextLayoutContext*)this)->unk6D8;
+        ((ScaleformTextLayoutContext*)this)->unk80 += v87[2] >> 12;
+        *unk20 = v87;
+        ((ScaleformTextLayoutContext*)this)->unk30 = textRun->unk10;
+        ((ScaleformTextLayoutContext*)this)->unk78 = ((ScaleformTextLayoutContext*)this)->unk6E8;
+        ((ScaleformTextLayoutContext*)this)->unk34 = ((ScaleformTextLayoutContext*)this)->unk6D4;
+        ((ScaleformTextLayoutContext*)this)->scaleFactor = unk6D8;
+        if ((v128->unk42 & 2) != 0)
+            ((ScaleformTextLayoutContext*)this)->scaleFactor = (((float)(int16_t)v128->unk3C / 20.0f) * 20.0f) + unk6D8;
+        ((ScaleformTextLayoutContext*)this)->unk3C = ((ScaleformTextLayoutContext*)this)->unk6E0;
+        if (((ScaleformTextLayoutContext*)this)->unkF8) {
+            uint32_t unk108 = ((ScaleformTextLayoutContext*)this)->unk108;
+            if (unk108 < ((ScaleformTextLayoutContext*)this)->unk10C)
+                ((ScaleformTextLayoutContext*)this)->unk108 = unk108 + 1;
+        }
+
+    LABEL_192:
+        Struct_140e4a3c0_v131* v131 = (Struct_140e4a3c0_v131*)((ScaleformTextLayoutContext*)this)->unk48;
+        uint64_t unk49C = ((ScaleformTextLayoutContext*)this)->unk49C;
+        if (v131 && GetWideStringLength_40870(&v131->unk28)) {
+            Struct_140e4a3c0_v133* v133 = (Struct_140e4a3c0_v133*)((ScaleformTextLayoutContext*)this)->unk48;
+            uint64_t v134 = ((ScaleformTextLayoutContext*)this)->unkC8 + ((Struct_140e4a3c0_unk70*)((ScaleformTextLayoutContext*)this)->unk70)->unk38;
+            uint64_t unk60 = v133->unk60;
+            if (v134 <= unk60) {
+                u64 v136 = unk49C;
+                if (v134 + unk49C >= unk60) {
+                    u64 v137 = unk60 - v134;
+                    if (v137 < unk49C)
+                        unk49C = v137;
+                    uint64_t wideStringLength = GetWideStringLength_40870(&v133->unk28);
+                    uint64_t v139 = v136 + ((ScaleformTextLayoutContext*)this)->unk60 - unk49C;
+                    if (v139 <= wideStringLength) {
+                        ((ScaleformTextLayoutContext*)this)->unk128 += v136 - unk49C;
+                    } else {
+                        unk49C = v136 + ((ScaleformTextLayoutContext*)this)->unk60 - GetWideStringLength_40870(((Struct_140e4a3c0_unk48*)((ScaleformTextLayoutContext*)this)->unk48)->unk28);
+                        uint64_t v140 = GetWideStringLength_40870(((Struct_140e4a3c0_unk48*)((ScaleformTextLayoutContext*)this)->unk48)->unk28);
+                        ((ScaleformTextLayoutContext*)this)->unk128 += v140;
+                        v139 = v140;
+                    }
+                    ((ScaleformTextLayoutContext*)this)->unk60 = v139;
+                }
+            }
+        }
+        if ((uint32_t)unk49C) {
+            sub_140e3bc70((char*)&((ScaleformTextLayoutContext*)this)->unk90, (uint32_t)unk49C);
+            ((ScaleformTextLayoutContext*)this)->unk128 += (uint32_t)unk49C;
+        }
+    }
+
+    if (((ScaleformTextLayoutContext*)this)->unk18)
+        result = (Struct_140e4a3c0_result*)Scaleform_Render_Text_ParagraphFormatter_FinalizeLine((char*)((ScaleformTextLayoutContext*)this));
+    char* pendingBuf = (char*)((ScaleformTextLayoutContext*)this)->unk6B0;  // src: GUESS (low)
+    if (pendingBuf) {
+        result = (Struct_140e4a3c0_result*)&((ScaleformTextLayoutContext*)this)->unk4AE;
+        if (pendingBuf != (char*)&((ScaleformTextLayoutContext*)this)->unk4AE) {
+            sub_140e3e8f0((char*)((ScaleformTextLayoutContext*)this)->unk00->unk10);
+            ((void(__fastcall*)(void*, char*))(*(const GMemoryHeap_vtbl**)(*(void**)&GMemory_pGlobalHeap))->Free)((*(void**)&GMemory_pGlobalHeap), (char*)((ScaleformTextLayoutContext*)this)->unk6B0);  // class: GUESS (confidence: medium) (read, not recorded)
+        }
+    }
+    if (imageDesc)
+        ((void (*)(void* p))GRefCountNTSImpl_Release)(imageDesc);
+    return (uint64_t)result;
+}
+
+// sub_140e4c750  name: Scaleform::Render::Text::ParagraphFormatter::GetActualFontSize  // src: FO4_PDB (?GetActualFontSize@ParagraphFormatter@Text@Render@Scaleform@@QEAAMXZ, best candidate within its source file (tools: small pool), confidence: medium: score 9.4, 6.4 above the next one)
+// sub_140e4c750: compute scaled float from sub-objects at +0x148, +0x158, and +0x0
+float Scaleform__Render__Text__ParagraphFormatter::GetActualFontSize() {
+    SKD_FN(140e4c750);
+    ScaleformTextLayoutContext* self /* src: GUESS (medium) */ = (ScaleformTextLayoutContext*)this;
+    // +0x148/+0x158 are not in the header layout, so they stay as raw byte offsets
+    Struct_140e4a3c0* obj148 = self->unk148;  // src: GUESS (low)
+    Struct_140e4c750_obj158* obj158 = (Struct_140e4c750_obj158*)self->unk158;  // src: GUESS (low)
+
+    float scale = (float)(obj148->unk3E) / 20.0f;  // src: GUESS (medium)
+    float multiplier = obj158->unk20;  // src: GUESS (medium)
+    if (multiplier != 1.0f) {
+        scale *= multiplier;
+    }
+
+    Struct_140e49d30* head = self->unk00;  // src: GUESS (low)
+    if (((uint8_t)head->unk1C8 & 4) != 0) {
+        scale *= (float)(head->unk1C2) / 20.0f;
+    }
+
+    return scale;  // src: GUESS (low)
+}
+
+// sub_140e4df70  name: Scaleform::Render::Text::ParagraphFormatter::HandleCustomWordWrap  // src: FO4_PDB (?HandleCustomWordWrap@ParagraphFormatter@Text@Render@Scaleform@@QEAA_NXZ, matched within its source file (tools: small pool), confidence: medium: score 12.2, gap 6.8)
+// The part of the paragraph formatter that has to do with breaking a line. Asks the document's listener where to break the line, if
+// it wants to say so; when the listener has chosen another place, the formatter goes back to a state saved before that place, and
+// the result is true. Then adds a hyphen to the line if one is needed.
+bool Scaleform__Render__Text__ParagraphFormatter::HandleCustomWordWrap() {
+    SKD_FN(140e4df70);
+    if (!((Formatter*)this)->current.font)
+        return false;
+    if (((Formatter*)this)->mode == kAsksListener) {
+        if (((Formatter*)this)->asksListener && AskListener(((Formatter*)this)))
+            return true;
+    } else if (((Formatter*)this)->mode == kGoesBack) {
+        StopGoingBack(((Formatter*)this));
+    }
+    if (((Formatter*)this)->needsHyphen)
+        AddHyphen(((Formatter*)this));
+    return false;
+}

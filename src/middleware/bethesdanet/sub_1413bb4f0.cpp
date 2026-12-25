@@ -1,0 +1,56 @@
+// name: bnet::Account::RecoverUsernameRequest::RecoverUsernameRequest  // src: GUESS (confidence: medium) (constructor: sets up the base request, sets the vtable 141b06a60 and stores the arguments; class from url /accounts/recover/username)
+// sub_1413bb4f0: builds the /accounts/recover/username request (Accept header, email_address field) and returns self.
+#include "types/Struct_14134dc00.h"
+#include <windows.h>
+#include <stddef.h>
+
+struct Q;
+
+extern "C" char DAT_141b06918[];
+extern "C" char DAT_141af2038[];
+extern "C" char DAT_141af2028[];
+extern "C" char DAT_141b0d650[];
+extern "C" char DAT_141b06a60[];
+extern "C" char DAT_141b04048[];
+extern "C" char DAT_141af2398[];
+
+extern "C" void JsonWriter_ctor_ffec0(void* self);  // 1412ffec0
+extern "C" void JsonWriter_WriteTextMember(void* self, void* a, void* b);  // 14128ab20
+extern "C" void JsonWriter_BeginObject(char* self);  // 141301070
+extern "C" void JsonWriter_EndObject(Q* self);  // 1413010b0
+extern "C" void bnet_Request_AddHeader_49740(char* self, void* /*unused*/, void** src);  // 141349740
+extern "C" void bnet_Request_AddAgentHeader_4a520(void* req);  // 14134a520
+extern "C" void* bnet_Request_ctor_d39a0(void* self, int id, void* arg, int q, unsigned char a, unsigned char b);  // 1413d39a0
+extern "C" void bnet_Request_AddStandardHeaders(void* req);  // 1413d4000
+extern "C" void bnet_Request_AddHeader_d4050(void* a, void* b);  // 1413d4050
+extern "C" void sub_1413d4330(long long param_1, void* param_2);
+
+namespace {
+struct EhGuard {
+    char* p;
+    ~EhGuard() {}
+};
+}
+
+extern "C" void* sub_1413bb4f0(Struct_14134dc00* self, void* a2, void** a3) {
+    EhGuard g{(char*)self};
+    bnet_Request_ctor_d39a0(self, 1, DAT_141b06918, 1, 0, 1);
+    self->unk00 = DAT_141af2038;
+    JsonWriter_ctor_ffec0(&self->unk21FB8);
+    self->unk23028 = a3[0];
+    self->unk23030 = a3[1];
+    a3[0] = 0;
+    a3[1] = 0;
+    self->unk23038 = 0;
+    bnet_Request_AddAgentHeader_4a520(self);
+    const wchar_t* v8 = L"application/json";
+    bnet_Request_AddHeader_49740((char*)self, DAT_141af2028, (void**)&v8);
+    self->unk00 = DAT_141b06a60;
+    sub_1413d4330((long long)self, DAT_141b04048);
+    bnet_Request_AddStandardHeaders(self);
+    bnet_Request_AddHeader_d4050(self, DAT_141af2398);
+    JsonWriter_BeginObject((char*)&self->unk21FB8);
+    JsonWriter_WriteTextMember(&self->unk21FB8, DAT_141b04048, a2);
+    JsonWriter_EndObject((Q*)&self->unk21FB8);
+    return self;
+}

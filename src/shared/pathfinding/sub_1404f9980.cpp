@@ -1,0 +1,268 @@
+// name: `anonymous namespace'::PathBuilderClosePointPath::BuildPath  // src: LE_MAP (?BuildPath@PathBuilderClosePointPath@?A0xbab7648d@@QBE_NABV?$BSTSmartPointer@VPathingRequestClosePoint@@UBSTSmartPointerIntrusiveRefCount@@@@AAV?$BSTSmartPointer@VBSPathingSolution@@UBSTSmartPointerIntrusiveRefCount@@@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// Reconstruct sub_1404f9980: navmesh triangle center resolution and pathing update
+#include "types/Struct_140502030.h"
+#include "polymorphic_object.h"
+#include "types/PathingQueryObject.h"
+#include <stdint.h>
+#include <intrin.h>
+#include "types/Struct_1411b6f20.h"
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_1404f9980_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1404f9980_data_el {
+    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char _pad_8[0x18];
+};
+static_assert(sizeof(Struct_1404f9980_data_el) == 0x20, "Struct_1404f9980_data_el layout");
+}
+
+namespace {
+// Struct_1404f9980_unk28_el: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1404f9980_unk28_el {
+    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char _pad_8[0x8];
+};
+static_assert(sizeof(Struct_1404f9980_unk28_el) == 0x10, "Struct_1404f9980_unk28_el layout");
+}
+
+namespace {
+// Struct_1404f9980_mesh: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1404f9980_mesh {
+    unsigned char _pad_0[0x10];
+    void* unk10;  // 10
+    unsigned char _pad_18[0x10];
+    Struct_1404f9980_unk28_el* unk28;  // 28
+};
+static_assert(sizeof(Struct_1404f9980_mesh) == 0x30, "Struct_1404f9980_mesh layout");
+}
+
+namespace {
+struct ScrapArray;
+struct Rec;
+}
+
+extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+
+extern "C" void* vtbl_1417e1408;
+extern "C" void* vtbl_1417efb40;
+extern "C" float DAT_14331c458[];
+
+extern "C" void* NavMeshSearchClosePoint_ctor(char* s);  // 1404e77c0
+extern "C" void NavMeshSearchClosePoint_dtor(char* self);  // 1404e78d0
+extern "C" char NavMeshSearchClosePoint_BuildNodePath(void* a1, void* a2, void* a3, void* a4, void* a5);  // 1404e7920
+extern "C" unsigned PathBuilderFlight_AppendWaypoint(char* a1, Struct_1411b6f20* a2);  // 1404f3a10
+extern "C" unsigned BSTArray_Add_f9830(Struct_140502030* a1, Struct_1411b6f20* a2, float* a3);  // 1404f9830
+extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
+extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void*** obj, unsigned int n, unsigned int a);  // 140ce09f0
+extern "C" void BSTArrayBase_dtor_e0ca0(...);  // 140ce0ca0
+extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);  // 140ce11f0
+extern "C" char* sub_1411b66b0(char* out, char* src);
+extern "C" void BSPathingLocation_dtor_b6ab0(void* self);  // 1411b6ab0
+extern "C" Rec* BSPathingLocation_assign(Rec* self, const Rec* src);  // 1411b6ae0
+extern "C" char BSPathingLocation_GetNavMeshAndTriangle_b6f20(char* self, void* unused, unsigned short* out);  // 1411b6f20
+extern "C" char BSPathingLocation_ResolveToClosestNavmeshAndTriangle_b7580(char* a);  // 1411b7580
+extern "C" void BSPathingSolution_SetLoadedVirtualNodeIndices(char* a, char* b, char* c);  // 1411d7bc0
+extern "C" void BSNavmeshMath_RandomPointOnTriangle(const float* a, const float* b, const float* c, float* out);  // 1411fcda0
+
+namespace {
+
+struct TagScope {
+    unsigned old;
+    __forceinline TagScope(unsigned tag) {
+        old = core1_tlsAllocTag;
+        core1_tlsAllocTag = tag;
+    }
+    __forceinline ~TagScope() {
+        core1_tlsAllocTag = old;
+    }
+};
+
+struct RefObj {
+    void (**vtbl)(RefObj*, unsigned int);
+    volatile long refCount;
+};
+
+struct RefGuard {
+    RefObj* p;
+    __forceinline RefGuard() : p(nullptr) {}
+    __forceinline ~RefGuard() {
+        if (p && _InterlockedExchangeAdd(&p->refCount, -1) == 1) {
+            ((PolymorphicObject*)p)->DeletingDtor(1);
+        }
+    }
+};
+
+struct BigObj {
+    char buf[0x210];
+    __forceinline BigObj() {
+        NavMeshSearchClosePoint_ctor(buf);
+    }
+    __forceinline ~BigObj() {
+        NavMeshSearchClosePoint_dtor(buf);
+    }
+};
+
+struct ScrapAlloc {
+    void* allocator;
+    Struct_1404f9980_data_el* data;
+    unsigned int cap;
+    unsigned int pad;
+};
+
+struct ScrapArray {
+    ScrapAlloc alloc;
+    unsigned int size;
+    unsigned int pad;
+};
+
+struct AllocFunctor {
+    void** vptr;
+    void* alloc;
+    __forceinline AllocFunctor(void* a) : vptr(&vtbl_1417efb40), alloc(a) {}
+    __forceinline ~AllocFunctor() {
+        vptr = &vtbl_1417e1408;
+    }
+};
+
+struct ScrapArrayBaseGuard {
+    ScrapArray arr;
+    __forceinline ScrapArrayBaseGuard() {
+        arr.alloc.allocator = nullptr;
+        arr.alloc.data = nullptr;
+        arr.alloc.cap = 0;
+        BSTArrayBase_ctor((char*)&arr.size);
+        arr.size = 0;
+    }
+    __forceinline ~ScrapArrayBaseGuard() {
+        if (arr.alloc.data) {
+            BSScrapArrayAllocator_Deallocate(&arr);
+            arr.size = 0;
+        }
+        BSTArrayBase_dtor_e0ca0(&arr.size);
+    }
+};
+
+struct PosInfo {
+    void* mesh;
+    uint16_t tri;
+    uint16_t pad[3];
+    float x;
+    float y;
+    float z;
+    uint32_t pad2;
+};
+
+struct Rec {
+    char buf[0x38];
+};
+
+struct RecGuard {
+    Rec r;
+    __forceinline RecGuard(PosInfo* src) {
+        sub_1411b66b0(r.buf, (char*)src);
+    }
+    __forceinline ~RecGuard() {
+        BSPathingLocation_dtor_b6ab0(r.buf);
+    }
+};
+
+struct Elem32 {
+    Struct_1404f9980_mesh* mesh;
+    uint16_t tri;
+    uint8_t pad[22];
+};
+
+}  // namespace
+
+extern "C" uint8_t sub_1404f9980(void* a1, PathingQueryObject** a2, Struct_140502030** a3) {
+    (void)a1;
+    uint8_t res = 0;
+    TagScope tag(0x4B);
+
+    if (BSPathingLocation_ResolveToClosestNavmeshAndTriangle_b7580((char*)&((PathingQueryObject*)(*a2))->posX)) {
+        RefGuard ref;
+        uint16_t idx = 0xFFFF;
+        if (BSPathingLocation_GetNavMeshAndTriangle_b6f20((char*)&((PathingQueryObject*)(*a2))->posX, &ref.p, &idx)) {
+            PosInfo info1;
+            info1.x = 0.0f;
+            info1.y = 0.0f;
+            info1.z = 0.0f;
+            info1.mesh = ref.p;
+            info1.tri = idx;
+
+            BigObj big;
+
+            ScrapArrayBaseGuard arr1;
+            {
+                AllocFunctor func1(&arr1.arr.alloc);
+                BSTArrayBase_InitialReserve(&arr1.arr.size, &func1.vptr, 0x20, 0x20);
+            }
+
+            ScrapArrayBaseGuard arr2;
+            {
+                AllocFunctor func2(&arr2.arr.alloc);
+                BSTArrayBase_InitialReserve(&arr2.arr.size, &func2.vptr, 0x20, 0x18);
+            }
+
+            if (NavMeshSearchClosePoint_BuildNodePath(big.buf, a2, &info1, &arr1.arr, &arr2.arr)) {
+                PathingQueryObject* p2 = *a2;
+                if (!p2->unk139) {
+                    Elem32* elem = (Elem32*)(arr1.arr.alloc.data)[arr1.arr.size - 1].unk00;
+                    Struct_1404f9980_mesh* mesh = elem->mesh;
+                    uint32_t triIdx = elem->tri;
+
+                    float verts[9] = {0.0f};
+                    float center[3] = {0.0f};
+
+                    uint16_t* triPtr = (uint16_t*)(mesh->unk28)[triIdx].unk00;
+
+                    float* vbase0 = (float*)mesh->unk10;
+                    uint32_t v0 = triPtr[0] * 3;
+                    verts[0] = vbase0[v0];
+                    verts[1] = vbase0[v0 + 1];
+                    verts[2] = vbase0[v0 + 2];
+
+                    float* vbase1 = (float*)mesh->unk10;
+                    uint32_t v1 = triPtr[1] * 3;
+                    verts[3] = vbase1[v1];
+                    verts[4] = vbase1[v1 + 1];
+                    verts[5] = vbase1[v1 + 2];
+
+                    float* vbase2 = (float*)mesh->unk10;
+                    uint32_t v2 = triPtr[2] * 3;
+                    verts[6] = vbase2[v2];
+                    verts[7] = vbase2[v2 + 1];
+                    verts[8] = vbase2[v2 + 2];
+
+                    BSNavmeshMath_RandomPointOnTriangle(&verts[0], &verts[3], &verts[6], center);
+
+                    PosInfo info2;
+                    info2.mesh = mesh;
+                    info2.tri = triIdx;
+                    info2.x = center[0];
+                    info2.y = center[1];
+                    info2.z = center[2];
+
+                    {
+                        RecGuard rec(&info2);
+                        PathingQueryObject* dstObj = *a2;
+                        uint8_t savedByte = dstObj->unk83;
+                        BSPathingLocation_assign((Rec*)&dstObj->flags, &rec.r);
+                        dstObj->unk83 = savedByte;
+                    }
+                    p2 = *a2;
+                }
+
+                Struct_1411b6f20* arg2 = (Struct_1411b6f20*)(&p2->posX);
+                PathBuilderFlight_AppendWaypoint((char*)*a3, arg2);
+                PathBuilderFlight_AppendWaypoint((char*)*a3, arg2);
+                BSPathingSolution_SetLoadedVirtualNodeIndices((char*)*a3, nullptr, (char*)1);
+                BSTArray_Add_f9830(*a3, arg2, NiPoint3_ZERO);
+                BSTArray_Add_f9830(*a3, arg2, NiPoint3_ZERO);
+                res = 1;
+            }
+        }
+    }
+    return res;
+}

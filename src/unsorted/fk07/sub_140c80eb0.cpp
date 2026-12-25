@@ -1,0 +1,20 @@
+// name: hkpSymmetricAgentLinearCast<hkpMoppAgent>::updateShapeCollectionFilter  // src: HAVOK_SDK (slot 0x8 of hkpBvTreeAgent: void updateShapeCollectionFilter(hkpCdBody* bodyA, hkpCdBody* bodyB, h; class hkpSymmetricAgentLinearCast<hkpMoppAgent> by the exe's RTTI, vtbl_141a1a178+0x40)
+// Swaps the second and third arguments and forwards to sub_140c7d670.
+
+// Opaque_140c80eb0_a1: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_140c80eb0_a1;
+
+// Opaque_140c80eb0_a2: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_140c80eb0_a2;
+
+// Opaque_140c80eb0_a3: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_140c80eb0_a3;
+
+// Opaque_140c80eb0_a4: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_140c80eb0_a4;
+
+extern "C" void* hkpBvTreeAgent_updateShapeCollectionFilter(void* a1, void* a2, void* a3, void* a4, void* a5);  // 140c7d670
+
+extern "C" void* sub_140c80eb0(Opaque_140c80eb0_a1* a1, Opaque_140c80eb0_a2* a2, Opaque_140c80eb0_a3* a3, Opaque_140c80eb0_a4* a4, void* a5) {
+    return hkpBvTreeAgent_updateShapeCollectionFilter(a1, a3, a2, a4, a5);
+}

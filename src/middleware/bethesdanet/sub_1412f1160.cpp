@@ -1,0 +1,33 @@
+// name: bnet::Messages::NewListRequest  // src: GUESS (confidence: medium) (allocates 0x23040 bytes and constructs the request; class from error text of GetMultiMessageRequest)
+// locals: src: GUESS (confidence: medium) (named from their use)
+#include <windows.h>
+#include <intrin.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_1412f1160_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1412f1160_v7 {
+    unsigned char _pad_0[0x8];
+    int unk08;  // 08
+};
+static_assert(sizeof(Struct_1412f1160_v7) == 0xC, "Struct_1412f1160_v7 layout");
+}
+
+extern "C" void* (*DAT_143356368)(unsigned int);
+extern "C" long long bnet_Messages_ListRequest_ctor(void*, void*, long long, long long);  // 14137c5d0
+
+extern "C" long long sub_1412f1160(long long* a1, long long a2, long long a3) {
+    void* memory = g_bnet_ModDetails_dtor_pItem(0x23040);
+    Struct_1412f1160_v7* controlBlock = (Struct_1412f1160_v7*)a1[1];
+    void* request = memory;
+    __m128i v11 = _mm_setzero_si128();
+    if (controlBlock) {
+        _InterlockedIncrement((volatile long*)&controlBlock->unk08);
+        controlBlock = (Struct_1412f1160_v7*)a1[1];
+    }
+    long long sessionObject = *a1;
+    long long* p = (long long*)&v11;
+    p[1] = (long long)controlBlock;
+    p[0] = sessionObject;
+    return bnet_Messages_ListRequest_ctor(request, &v11, a2, a3);
+}

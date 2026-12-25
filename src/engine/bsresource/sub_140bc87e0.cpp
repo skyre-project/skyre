@@ -1,0 +1,109 @@
+// name: BSResource::EntryDB::RemoveEntry  // src: GUESS (confidence: medium) (tombstones entry in open-addressed table under lock, then releases owned objects and frees it)
+// sub_140bc87e0 -- try to retire a cached entry: takes the table's try-lock, tombstones the
+// entry in the open-addressed pointer table, then frees it (releasing its owned objects);
+// falls back to the slow path (sub_140bc8620) if the lock/state is contended.
+#include "polymorphic_object.h"
+#include "types/BSResourceCacheEntry.h"
+#include <intrin.h>
+#include "global_names.h"  // global names
+
+// Opaque_140bc87e0_ownedObj: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_140bc87e0_ownedObj;
+
+// Opaque_140bc87e0_slots: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_140bc87e0_slots;
+
+namespace {
+// Struct_140bc87e0_refObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140bc87e0_refObj {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x8];
+    int unk10;  // 10
+    unsigned char _pad_14[0x4];
+};
+static_assert(sizeof(Struct_140bc87e0_refObj) == 0x18, "Struct_140bc87e0_refObj layout");
+}
+
+namespace {
+// Struct_140bc87e0_cache: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140bc87e0_cache {
+    unsigned char _pad_0[0x40];
+    void* unk40;                        // 40
+    int unk48;                          // 48
+    int unk4C;                          // 4C
+    int unk50;                          // 50
+    unsigned char _pad_54[0x8];
+    unsigned int unk5C;  // 5C
+    unsigned char _pad_60[0xC8];
+    unsigned char unk128[0x1];  // 128 only its address is used: extent unknown
+};
+static_assert(sizeof(Struct_140bc87e0_cache) == 0x130, "Struct_140bc87e0_cache layout");
+}
+
+extern "C" {
+bool BShkbHkxDB_DBTraits_IsReleasable(void*, void*);
+void hkReferencedObject_RemoveReference(void*);
+void sub_140bc8620(void*, void*, unsigned);
+void operator_delete_sized(void*, unsigned long long);  // sized free
+extern char DAT_1420c5a50[];  // tombstone marker
+}
+
+#define F_(T, p, off) (*(T*)((char*)(p) + (off)))
+
+// cache: table object (lock at +0x5c, slow-path state at +0x128)
+// entry: cached record being retired
+extern "C" long long sub_140bc87e0(Struct_140bc87e0_cache* cache /* src: GUESS (medium) */,
+                                   BSResourceCacheEntry* entry /* src: GUESS (medium) */,
+                                   int generation /* src: GUESS (low) */) {
+    if (_InterlockedCompareExchange((volatile long*)&cache->unk5C, 0x80000000, 0)) {
+        sub_140bc8620(&cache->unk128, entry, generation + 1);
+        return 0;
+    }
+
+    int retireState = 2;  // src: GUESS (medium) 2 = slow path, 3 = refcount check, 0 = done
+    if (BShkbHkxDB_DBTraits_IsReleasable(entry, entry->unk28) && _InterlockedCompareExchange((volatile long*)&entry->refCount, 0x70000000, 0x40000000) == 0x40000000) {
+        int probesLeft = cache->unk48;  // src: GUESS (medium) table capacity
+        retireState = 3;
+        Opaque_140bc87e0_slots* slots = (Opaque_140bc87e0_slots*)cache->unk40;  // src: GUESS (medium) open-addressed slot array
+        int mask = probesLeft - 1;  // src: GUESS (medium) capacity mask
+        unsigned slotIndex = (unsigned)mask & entry->unk00;  // src: GUESS (low) hash index
+        for (;;) {
+            if (((char**)slots)[slotIndex] == (char*)entry) {
+                ((char**)slots)[slotIndex] = g_BSResource_EntryDB_GetOrCreateEntry_c70d0_pEntry;  // replace entry with tombstone
+                ++cache->unk4C;
+                --cache->unk50;
+                retireState = 0;
+                break;
+            }
+            slotIndex = (unsigned)mask & (5 * slotIndex + 1);  // probe sequence
+            if (!--probesLeft) break;
+        }
+        _mm_mfence();
+    }
+    cache->unk5C = 0;  // release try-lock
+    if (retireState) {
+        if (retireState != 3 || _InterlockedCompareExchange((volatile long*)&entry->refCount, 0x70000000, 0x40000000) != 0x40000000) {
+            sub_140bc8620(&cache->unk128, entry, generation + 1);
+            return 0;
+        }
+    }
+    Opaque_140bc87e0_ownedObj* ownedObj = (Opaque_140bc87e0_ownedObj*)entry->unk28;  // src: GUESS (medium) object owned by entry
+    if (ownedObj) {
+        hkReferencedObject_RemoveReference(ownedObj);
+        entry->unk28 = 0;
+    }
+    Struct_140bc87e0_refObj* refObj = (Struct_140bc87e0_refObj*)entry->unk20;  // src: GUESS (medium) refcounted object
+    if (refObj) {
+        long refCount = refObj->unk10;  // src: GUESS (medium) current refcount
+        long oldRef, newRef;  // src: GUESS (medium) CAS loop temporaries
+        do {
+            oldRef = refCount;
+            newRef = refCount - 0x1000;  // drop one reference (count lives in units of 0x1000)
+            refCount = _InterlockedCompareExchange((volatile long*)&refObj->unk10, newRef, refCount);
+        } while (refCount != oldRef);
+        if ((newRef & 0xfffff000) == 0)
+            ((PolymorphicObject*)refObj)->DeletingDtor(1);
+    }
+    operator_delete_sized(entry, 0x30);
+    return 0;
+}

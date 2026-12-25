@@ -1,0 +1,52 @@
+// name: GFxMovieRoot::TranslateToScreen  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.678, 2 matched callees agree; declared GPoint<float> GFxMovieRoot::TranslateToScreen(GPoint<float> const &,GMatrix2D))
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_140d53d10: finds first non-null entry in a[+0x40] table, transforms a1's vector at +0xE8 by it, writes result to a2.
+#include "types/GFxMovieRoot.h"
+#include <windows.h>
+#include <intrin.h>
+
+namespace {
+// Struct_140d53d10_arr_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
+struct Struct_140d53d10_arr_el {
+    unsigned int unk00;  // 00
+    unsigned char _pad_4[0x4];
+    char* unk08;  // 08
+};
+}
+
+#pragma strict_gs_check(on)
+
+extern "C" float* GMatrix2D_Prepend(float* a, const float* b);  // 140d039e0
+extern "C" void GFxCharacter_GetWorldMatrix_35960(char* self, unsigned* out);  // 140d35960
+extern "C" void GFxMatrix2D_SetIdentity(void* out);  // 140d03aa0
+extern "C" void GMatrix2D_Transform(float* a, float* b, float* c);  // 140d03e90
+
+extern "C" float* sub_140d53d10(GFxMovieRoot* self, float* a2, float* pointIn /* src: GUESS (medium) */, float* userMatrix) {
+    unsigned long long n = self->MovieLevels_Size;
+    char* obj = 0;
+    unsigned idx = 0;
+    float v19[6];
+    float v16[6];
+    float pointTwips[2];
+    if (n) {
+        char* arr = (char*)self->MovieLevels;
+        unsigned long long j = 0;
+        while (*(unsigned*)&((Struct_140d53d10_arr_el*)arr)[j].unk00) {
+            j = ++idx;
+            if (idx >= n) goto L7;
+        }
+        obj = ((Struct_140d53d10_arr_el*)arr)[j].unk08;
+    }
+L7:
+    GFxMatrix2D_SetIdentity(v19);
+    GFxCharacter_GetWorldMatrix_35960(obj, (unsigned*)v19);
+    _mm_storeu_ps(v16, _mm_loadu_ps((float*)&self->ViewportMatrix_M_));
+    v16[5] = self->unkFC;
+    v16[4] = self->unkF8;
+    GMatrix2D_Prepend(v16, userMatrix);
+    GMatrix2D_Prepend(v16, v19);
+    pointTwips[0] = pointIn[0] * 20.0f;
+    pointTwips[1] = pointIn[1] * 20.0f;
+    GMatrix2D_Transform(v16, a2, pointTwips);
+    return a2;
+}

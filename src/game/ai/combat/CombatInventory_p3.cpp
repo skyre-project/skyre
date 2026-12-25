@@ -1,0 +1,232 @@
+// CombatInventory: the methods of the class, one per function of the original (docs/code-layout.md).
+// Layout: types/CombatInventory.h
+// Part 3: methods whose helper headers / declarations cannot share a translation unit with CombatInventory.cpp.
+#include "types/CombatInventory.h"
+#include "types/CombatInventoryItem.h"
+#include "types/TESBoundObject.h"
+#include "types/Struct_140823ef0.h"
+#include "types/CombatAgentState.h"
+#include "types/NiRefObject.h"
+#include <intrin.h>
+#include <stdint.h>
+#include "skd_ints.h"
+#include "global_names.h"  // global names
+#include "types/TESForm.h"
+#include "types/MagicItem.h"
+namespace {
+// Struct_CombatAgentState_unk178_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_CombatAgentState_unk178_el {
+    unsigned char unk00[0x10];  // 00
+};
+}
+namespace {
+// Struct_140824260_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140824260_unk00 {
+    unsigned char _pad_0[0x10];
+    void* unk10;  // 10
+};
+static_assert(sizeof(Struct_140824260_unk00) == 0x18, "Struct_140824260_unk00 layout");
+}
+namespace {
+// Struct_140824260_resolved: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140824260_resolved {
+    unsigned char _pad_0[0xF8];
+    char* unkF8;  // F8
+};
+static_assert(sizeof(Struct_140824260_resolved) == 0x100, "Struct_140824260_resolved layout");
+}
+namespace {
+// Struct_140824260_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140824260_slot {
+    Struct_140824260_unk00* unk00;  // 00
+};
+static_assert(sizeof(Struct_140824260_slot) == 0x8, "Struct_140824260_slot layout");
+}
+// Opaque_140824260_cmp: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_140824260_cmp;
+// Opaque_140824260_expected: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_140824260_expected;
+namespace {
+// Struct_140824260_item: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140824260_item {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x8];
+    void* unk10;  // 10
+    unsigned char _pad_18[0x8];
+    void* unk20;  // 20
+};
+static_assert(sizeof(Struct_140824260_item) == 0x28, "Struct_140824260_item layout");
+}
+extern "C" void* BGSEquipType_GetEquipSlotForForm(void* p);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);
+extern "C" TESBoundObject* AIProcess_GetEquippedItem(char* self, void* key);
+extern "C" void CombatInventory_UpdateInventory(CombatAgentState* self);
+extern "C" void CombatInventory_DetermineEquipment(void* self);
+extern "C" int sub_14082a100(void* a, void* b);
+extern "C" void QuickSortPointerArray_2a320(void* arr, void* cmp, unsigned int lo, unsigned int hi);
+extern "C" void BSTArray_NiPointer_EraseRange(void* arr, unsigned int idx, unsigned int count);
+extern "C" void* DAT_1431df2c0;
+extern "C" float DAT_14324430c;
+namespace {
+
+struct HandlePair {
+    unsigned int handle;
+    char* ptr;
+};
+
+struct RefGuard {
+    char* ref;
+    char* volatile held;
+
+    __forceinline ~RefGuard() {
+        if (ref) {
+            char* rc = ref + 0x20;
+            if (((_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)rc)->_refCount, -1) - 1) & 0x3FF) == 0) {
+                ((NiRefObject*)rc)->DeleteThis();
+            }
+        }
+    }
+};
+
+}
+struct BGSDefaultObjectManager;
+struct BGSEquipSlot;
+struct CombatInventoryItemMagicT;
+struct MagicItem;
+struct TESForm;
+// Opaque_140827cd0_r: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_140827cd0_r;
+extern "C" int DAT_14369a278_dummy;
+extern "C" unsigned int DAT_14369a278;
+extern "C" int DAT_14219deb8;
+extern "C" char DAT_14219d180[];
+extern "C" char DAT_14219dd57;
+extern "C" long long DAT_14219d258;
+extern "C" BGSDefaultObjectManager* BGSDefaultObjectManager_ctor(void* self);
+extern "C" int crt_atexit(void (*func)(void));
+extern "C" void crt_Init_thread_footer(void* guard);
+extern "C" void crt_Init_thread_header(void* guard);
+extern "C" void dtor_14173c080(void);
+extern "C" bool CombatInventory_CheckSlot(void* a, const BGSEquipSlot* b);
+extern "C" CombatInventoryItemMagicT* CombatInventory_CreateMagicInventoryItem(void* a, unsigned int k, TESForm* b, MagicItem* c);
+extern "C" bool CombatInventory_AddItem_269a0(void* a, void* b, BGSEquipSlot* c);
+
+// sub_140824260  name: CombatInventory::PeriodicUpdate  // src: GUESS (confidence: low) (dirty flag reset, interval timer at 1.0s, sorts 7 groups, then prunes stale entries via handle looku)
+// Reconstruct sub_140824260: periodic update, sort, and entry validation pass
+void CombatInventory::PeriodicUpdate() {
+    SKD_FN(140824260);
+    CombatAgentState* self /* src: GUESS (medium) */ = (CombatAgentState*)this;
+    // Dirty flag: reset the pending state before the update pass
+    if (self->unk1C4) {
+        CombatInventory_UpdateInventory(self);
+        self->unk1C4 = 0;
+        *(uint32_t*)&self->attackRangeMax = 0xBF800000u;
+    }
+
+    // Timer check: run the update once the interval has elapsed
+    if (AITimer_fTimer - self->attackRangeMin > self->attackRangeMax) {
+        unsigned int* sizePtr = &self->unk18;  // src: GUESS (medium)
+        u64 groupsLeft = 7;  // src: GUESS (medium)
+        do {
+            unsigned int idx = 0;  // src: GUESS (high)
+            unsigned int count = *sizePtr;  // src: GUESS (medium)
+            // Refresh the sort key of every element in this group
+            for (; idx < *sizePtr; count = *sizePtr) {
+                char** data = *(char***)(sizePtr - 4);  // src: GUESS (low)
+                CombatInventoryItem* elem = (CombatInventoryItem*)data[idx];  // src: GUESS (low)
+                elem->itemScore =
+                    elem->CalculateScore(self->unk00);
+                ++idx;
+            }
+            Opaque_140824260_cmp* cmp = (Opaque_140824260_cmp*)&sub_14082a100;  // src: GUESS (medium)
+            // Sort the group by the refreshed keys
+            if (count > 1) {
+                QuickSortPointerArray_2a320(sizePtr - 4, &cmp, 0, count - 1);
+            }
+            sizePtr += 6;
+            --groupsLeft;
+        } while (groupsLeft);
+
+        {
+            Struct_140823ef0* owner = (Struct_140823ef0*)self->unk00;  // src: GUESS (medium)
+            Struct_140824260_resolved* resolved;  // src: GUESS (medium)
+            unsigned int handle;  // src: GUESS (medium)
+            if (owner->unkC8 != 0) {
+                resolved = (Struct_140824260_resolved*)owner->unkD0;
+                handle = 0;
+            } else {
+                handle = owner->unk28;
+                resolved = nullptr;
+            }
+
+            HandlePair hp;  // src: GUESS (medium)
+            hp.handle = handle;
+            hp.ptr = (char*)resolved;
+
+            RefGuard guard;  // src: GUESS (medium)
+            guard.ref = nullptr;
+            char* outRef = nullptr;  // src: GUESS (medium)
+            // Resolve the handle to a live reference; the guard releases it on scope exit
+            if (handle != 0) {
+                BSPointerHandleManagerInterface_GetSmartPointer_676c0(&hp.handle, &outRef);
+                guard.ref = outRef;
+                resolved = (Struct_140824260_resolved*)outRef;
+                guard.held = outRef;
+            } else {
+                guard.held = (char*)resolved;
+            }
+
+            // Walk the entry list and drop entries whose key no longer matches
+            for (unsigned int j = 0; j < self->unk188; ++j) {  // src: GUESS (medium)
+                Struct_140824260_slot* slot = (Struct_140824260_slot*)&((Struct_CombatAgentState_unk178_el*)self->unk178)[j];  // src: GUESS (medium)
+                if (BGSEquipType_GetEquipSlotForForm(slot->unk00->unk10)) {
+                    Struct_140824260_item* item = (Struct_140824260_item*)slot->unk00;  // src: GUESS (medium)
+                    Opaque_140824260_expected* keyObj = (Opaque_140824260_expected*)item->unk10;  // src: GUESS (low)
+                    void* expected = nullptr;  // src: GUESS (low)
+                    if (keyObj != pUnarmed) {
+                        expected = keyObj;
+                    }
+                    if (AIProcess_GetEquippedItem(resolved->unkF8, item->unk20) != expected) {
+                        char* dead = (char*)slot->unk00;  // src: GUESS (medium)
+                        ((CombatInventoryItem*)dead)->Unequip(self->unk00);  // class: GUESS (confidence: medium) (read, not recorded)
+                        // Erase the stale entry; j-- rechecks the slot that shifts into place
+                        BSTArray_NiPointer_EraseRange(&self->unk178, j--, 1);
+                    }
+                }
+            }
+        }
+
+        CombatInventory_DetermineEquipment(self);
+        self->attackRangeMin = AITimer_fTimer;
+        *(uint32_t*)&self->attackRangeMax = 0x3F800000u;
+    }
+}
+
+// sub_140827e20  name: CombatInventory::CombatUtil_CanTargetWithClearLOS  // src: GUESS (confidence: low) (TLS-guarded static init then gated predicate on self/other; body builds a node and tests it, suggest)
+// sub_140827e20: TLS-guarded static init of a global, then gated call chain returning char.
+char CombatInventory::CombatUtil_CanTargetWithClearLOS(MagicItem* other /* src: GUESS (low) */) {
+    SKD_FN(140827e20);
+    CombatAgentState* self /* src: GUESS (low) */ = (CombatAgentState*)this;
+    try {
+        // Per-thread guard check; the first-time init runs the setup chain once.
+        if (Papyrus_ObjectReference_Say_guard > *(int*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x2A08)) {
+            crt_Init_thread_header(&Papyrus_ObjectReference_Say_guard);
+            if (Papyrus_ObjectReference_Say_guard == -1) {
+                BGSDefaultObjectManager_ctor(g_BGSDefaultObjectManager);
+                crt_atexit(dtor_14173c080);
+                crt_Init_thread_footer(&Papyrus_ObjectReference_Say_guard);
+            }
+        }
+        long long flag /* src: GUESS (low) */ = 0;
+        if (g_CombatInventory_AddItem_26ba0_flag)
+            flag = g_CombatInventory_AddItem_26ba0_ptr;
+        // Gate: bail out unless the first predicate passes.
+        if (!CombatInventory_CheckSlot(self, (const BGSEquipSlot*)flag))
+            return 0;
+        // Build an attack record for the pair, then test it (CombatMagicItemData_BuildAttackRecord / CombatInventory::InsertRecursive per known names).
+        Opaque_140827cd0_r* node /* src: GUESS (low) */ = (Opaque_140827cd0_r*)CombatInventory_CreateMagicInventoryItem(self, 7, other, other);
+        return CombatInventory_AddItem_269a0(self, node, (BGSEquipSlot*)flag);
+    } catch (...) {
+        throw;
+    }
+}

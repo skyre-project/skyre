@@ -1,0 +1,123 @@
+// name: hkpMultiThreadedSimulation::hkpMultiThreadedSimulation  // src: HAVOK_SDK (between matched neighbours of the same object 0.702, 5 matched callees agree; the same declaration in the 2010.2.0-r1 x86 libraries; declared hkpMultiThreadedSimulation::hkpMultiThreadedSimulation(hkpWorld *))
+#include "types/hkpWorld.h"
+#include <windows.h>
+#include "types/hkpTypedBroadPhaseDispatcher.h"
+
+namespace {
+// Struct_1410d9f90_r14: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1410d9f90_r14 {
+    void* unk00;                        // 00
+    void* unk08;                        // 08
+};
+static_assert(sizeof(Struct_1410d9f90_r14) == 0x10, "Struct_1410d9f90_r14 layout");
+}
+
+namespace {
+// Struct_1410d9f90_rsi: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1410d9f90_rsi {
+    void* unk00;                        // 00
+    void* unk08;                        // 08
+};
+static_assert(sizeof(Struct_1410d9f90_rsi) == 0x10, "Struct_1410d9f90_rsi layout");
+}
+
+namespace {
+// Struct_1410d9f90_rdi: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1410d9f90_rdi {
+    void* unk00;                        // 00
+    void* unk08;                        // 08
+};
+static_assert(sizeof(Struct_1410d9f90_rdi) == 0x10, "Struct_1410d9f90_rdi layout");
+}
+
+namespace {
+// Struct_1410d9f90_a1_unk18: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_1410d9f90_a1::unk18; class not known)
+struct Struct_1410d9f90_a1_unk18 {
+    unsigned char _pad_0[0x88];
+    void* unk88;  // 88
+};
+static_assert(sizeof(Struct_1410d9f90_a1_unk18) == 0x90, "Struct_1410d9f90_a1_unk18 layout");
+}
+
+namespace {
+// Struct_1410d9f90_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1410d9f90_a1 {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x10];
+    Struct_1410d9f90_a1_unk18* unk18;  // 18
+    unsigned char _pad_20[0x50];
+    unsigned char unk70[0x8];           // 70  src: SHAPE (embedded object: address only)
+    void* unk78;                        // 78
+    unsigned char unk80[0x8];           // 80  src: SHAPE (embedded object: address only)
+    void* unk88;                        // 88
+    unsigned char unk90[0x8];           // 90  src: SHAPE (embedded object: address only)
+    void* unk98;                        // 98
+    unsigned char unkA0;                // A0
+    unsigned char _pad_A1[0x7];
+    void* unkA8;                        // A8
+    unsigned int unkB0;                 // B0
+    unsigned int unkB4;                 // B4
+    unsigned char unkB8[0x28];          // B8  src: SHAPE (embedded object: address only)
+    void* unkE0;                        // E0
+    unsigned int unkE8;                 // E8
+    unsigned int unkEC;                 // EC
+    unsigned char unkF0[0x28];          // F0  src: SHAPE (embedded object: address only)
+    unsigned char unk118[0x10];         // 118  src: SHAPE (embedded object: address only)
+    void* unk128;                       // 128
+    unsigned char _pad_130[0x10];
+    unsigned char unk140[0x40];         // 140  src: SHAPE (embedded object: address only)
+    unsigned char unk180[0x8];          // 180  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1410d9f90_a1) == 0x188, "Struct_1410d9f90_a1 layout");
+}
+extern "C" void* hkpContinuousSimulation_ctor(void* a1, hkpWorld* a2);  // 1410d4140
+extern "C" void* hkCriticalSection_ctor(void* cs, unsigned long spin);  // 140aa9b80
+extern "C" char* sub_140b531b0(char* a);
+extern "C" void* hkpBroadPhase_enableMultiThreading(void* a, unsigned);  // 140c1ef50
+extern "C" char DAT_141a964b8[];
+extern "C" char DAT_141a96458[];
+extern "C" char DAT_141a96478[];
+extern "C" char DAT_141a96498[];
+// hkpMultiThreadedSimulation ctor: init base, vtables, critical sections, listener wiring
+extern "C" void* sub_1410d9f90(Struct_1410d9f90_a1* self, hkpWorld* a2) {
+    Struct_1410d9f90_a1* a1 = self;
+    hkpContinuousSimulation_ctor(self, a2);
+    a1->unk00 = DAT_141a964b8;
+    Struct_1410d9f90_rdi* rdi = (Struct_1410d9f90_rdi*)&a1->unk70;
+    rdi->unk08 = 0;
+    rdi->unk00 = DAT_141a96458;
+    Struct_1410d9f90_rsi* rsi = (Struct_1410d9f90_rsi*)&a1->unk80;
+    rsi->unk08 = 0;
+    rsi->unk00 = DAT_141a96478;
+    Struct_1410d9f90_r14* r14 = (Struct_1410d9f90_r14*)&a1->unk90;
+    r14->unk08 = 0;
+    r14->unk00 = DAT_141a96498;
+    a1->unkA8 = 0;
+    a1->unkB0 = 0;
+    a1->unkB4 = 0x80000000u;
+    hkCriticalSection_ctor(&a1->unkB8, 0xfa0);
+    a1->unkE0 = 0;
+    a1->unkE8 = 0;
+    a1->unkEC = 0x80000000u;
+    hkCriticalSection_ctor(&a1->unkF0, 0xfa0);
+    sub_140b531b0((char*)&a1->unk118);
+    hkCriticalSection_ctor(&a1->unk140, 0xfa0);
+    char* rbx = (char*)&a1->unk180;
+    hkCriticalSection_ctor(rbx, 0xfa0);
+    a1->unk128 = 0;
+    a1->unkA0 = 0;
+    hkpBroadPhase_enableMultiThreading(a1->unk18->unk88, 0x2710);
+    a1->unk88 = rbx;
+    a1->unk78 = a1;
+    *(char**)&a2->broadPhaseDispatcher->broadPhaseListeners[1][1] = (char*)rdi;
+    *(char**)&a2->broadPhaseDispatcher->broadPhaseListeners[2][1] = (char*)rsi;
+    *(char**)&a2->broadPhaseDispatcher->broadPhaseListeners[1][2] = (char*)rsi;
+    *(char**)((char*)a2->broadPhaseDispatcher + offsetof(hkpTypedBroadPhaseDispatcher, broadPhaseListeners[2][2])) = (char*)rsi;
+    a1->unk98 = rbx;
+    *(char**)&a2->broadPhaseDispatcher->broadPhaseListeners[1][3] = (char*)r14;
+    *(char**)&a2->broadPhaseDispatcher->broadPhaseListeners[3][1] = (char*)r14;
+    *(char**)&a2->broadPhaseDispatcher->broadPhaseListeners[2][3] = (char*)r14;
+    *(char**)((char*)a2->broadPhaseDispatcher + offsetof(hkpTypedBroadPhaseDispatcher, broadPhaseListeners[3][2])) = (char*)r14;
+    *(char**)&a2->broadPhaseDispatcher->broadPhaseListeners[3][3] = (char*)r14;
+    return self;
+}

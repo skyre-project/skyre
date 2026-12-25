@@ -1,0 +1,227 @@
+// name: hkpConvexVerticesShape::castRayImpl  // src: HAVOK_SDK (by vtable slot, confidence: high: slot 0x8 of hkpShape; Havok's name for it; CommonLib: CastRayImpl)
+// sub_140c3b5c0: hkpConvexVerticesShape::castRayImpl (plane equations with GSK fallback)
+#include "types/hkpConvexVerticesShape.h"
+#include <windows.h>
+#include <intrin.h>
+#include <stdint.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140c3b5c0_a4_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140c3b5c0_a4_h {
+    unsigned char _pad_0[0x20];
+    unsigned char unk20[0x8];  // 20
+};
+}
+
+namespace {
+// Struct_140c3b5c0_cur: the fields this code uses; src: SHAPE (2 accesses, class not known)
+struct Struct_140c3b5c0_cur {
+    unsigned char _pad_0[0x8];
+    unsigned int unk08;  // 08
+};
+}
+
+namespace {
+// Struct_140c3b5c0_unk08: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140c3b5c0_unk08 {
+    unsigned char _pad_0[0x8];
+    unsigned int unk08;  // 08
+};
+}
+
+namespace {
+// Struct_140c3b5c0_unk08_2: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140c3b5c0_unk08_2 {
+    unsigned char _pad_0[0x8];
+    unsigned int unk08;  // 08
+};
+}
+
+namespace {
+// Struct_140c3b5c0_unk08_3: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140c3b5c0_unk08_3 {
+    unsigned char _pad_0[0x8];
+    unsigned int unk08;  // 08
+};
+}
+
+namespace {
+// Struct_140c3b5c0_a4: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140c3b5c0_a4 {
+    unsigned char _pad_0[0x10];
+    float unk10;  // 10
+    unsigned char _pad_14[0x2C];
+    int unk40;  // 40
+    unsigned char _pad_44[0x4];
+};
+static_assert(sizeof(Struct_140c3b5c0_a4) == 0x48, "Struct_140c3b5c0_a4 layout");
+}
+
+namespace {
+// Struct_140c3b5c0_tls2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140c3b5c0_tls2 {
+    unsigned char _pad_0[0x8];
+    unsigned long long unk08;  // 08
+    unsigned char _pad_10[0x8];
+    unsigned long long unk18;  // 18
+};
+static_assert(sizeof(Struct_140c3b5c0_tls2) == 0x20, "Struct_140c3b5c0_tls2 layout");
+}
+
+namespace {
+// Struct_140c3b5c0_tlsHit: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140c3b5c0_tlsHit {
+    unsigned char _pad_0[0x8];
+    unsigned long long unk08;  // 08
+    unsigned char _pad_10[0x8];
+    unsigned long long unk18;  // 18
+};
+static_assert(sizeof(Struct_140c3b5c0_tlsHit) == 0x20, "Struct_140c3b5c0_tlsHit layout");
+}
+
+namespace {
+// Struct_140c3b5c0_tlsMiss: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140c3b5c0_tlsMiss {
+    unsigned char _pad_0[0x8];
+    unsigned long long unk08;  // 08
+    unsigned char _pad_10[0x8];
+    unsigned long long unk18;  // 18
+};
+static_assert(sizeof(Struct_140c3b5c0_tlsMiss) == 0x20, "Struct_140c3b5c0_tlsMiss layout");
+}
+
+extern "C" unsigned int DAT_14325a8e0;
+extern "C" char DAT_1419c09c0[];
+
+extern "C" unsigned char* hkpGsk_castRay(void* a1, void* a2, void* a3, void* a4, void* a5);  // 140c96900
+
+namespace {
+struct GskWorkBuffer {
+    char pad0[0x10];
+    int field10;
+    char pad14[0x16C];
+};
+}
+
+extern "C" unsigned char* sub_140c3b5c0(hkpConvexVerticesShape* a1, unsigned char* a2, __m128* a3, Struct_140c3b5c0_a4* a4) {
+    float v43;
+    if (a1->planeEquations.size == 0) {
+        void* v8 = a1->externalObject;
+        void (*v9)(void*, void*) = (void (*)(void*, void*))a1->getFaceNormals;
+        if (!v8 || !v9) {
+            uint64_t* tls = static_cast<uint64_t*>(TlsGetValue(hkMonitorStream_m_instance));
+            uint64_t cur = tls[1];
+            if (cur < tls[3]) {
+                *reinterpret_cast<const char**>(cur) = "TtconvexVertCastRayGSK";
+                *(uint32_t*)&((Struct_140c3b5c0_cur*)cur)->unk08 = static_cast<uint32_t>(__rdtsc());
+                tls[1] = cur + 0x10;
+            }
+            GskWorkBuffer work;
+            work.field10 = 0;
+            unsigned char res = *hkpGsk_castRay(&work, &v43, a1, a3, a4);
+            Struct_140c3b5c0_tls2* tls2 = (Struct_140c3b5c0_tls2*)(static_cast<uint64_t*>(TlsGetValue(hkMonitorStream_m_instance)));
+            uint64_t cur2 = tls2->unk08;
+            if (cur2 < tls2->unk18) {
+                *reinterpret_cast<void**>(cur2) = str_Et;
+                *(uint32_t*)&((Struct_140c3b5c0_unk08*)cur2)->unk08 = static_cast<uint32_t>(__rdtsc());
+                tls2->unk08 = cur2 + 0x10;
+            }
+            *a2 = res;
+            return a2;
+        }
+        v9(v8, (char*)&a1->planeEquations);
+    }
+
+    uint64_t* tls = static_cast<uint64_t*>(TlsGetValue(hkMonitorStream_m_instance));
+    uint64_t cur = tls[1];
+    if (cur < tls[3]) {
+        *reinterpret_cast<const char**>(cur) = "TtconvexVertCastRayPlaneEq";
+        *(uint32_t*)&((Struct_140c3b5c0_cur*)cur)->unk08 = static_cast<uint32_t>(__rdtsc());
+        tls[1] = cur + 0x10;
+    }
+
+    __m128 bestPlane = _mm_setzero_ps();
+    int countM1 = a1->planeEquations.size - 1;
+    float maxEnter = -1.0f;
+    float minExit = a4->unk10;
+
+    if (countM1 >= 0) {
+        __m128 zero = _mm_setzero_ps();
+        __m128 rayFrom = a3[0];
+        __m128 rayTo = a3[1];
+        int64_t idx = countM1;
+        int64_t offset = idx << 4;
+
+        do {
+            __m128 plane = *reinterpret_cast<__m128*>((char*)a1->planeEquations.data + offset);
+            __m128 prod1 = _mm_mul_ps(plane, rayFrom);
+            __m128 w = _mm_shuffle_ps(plane, plane, 0xFF);
+            __m128 sum1a = _mm_add_ss(_mm_shuffle_ps(prod1, prod1, 0x55), prod1);
+            __m128 sum1b = _mm_add_ss(_mm_shuffle_ps(prod1, prod1, 0xAA), w);
+            float distFrom = _mm_cvtss_f32(_mm_add_ps(sum1a, sum1b));
+
+            __m128 prod2 = _mm_mul_ps(plane, rayTo);
+            __m128 sum2a = _mm_add_ss(_mm_shuffle_ps(prod2, prod2, 0xAA), w);
+            __m128 sum2b = _mm_add_ss(_mm_shuffle_ps(prod2, prod2, 0x55), prod2);
+            v43 = _mm_cvtss_f32(_mm_add_ps(sum2a, sum2b));
+            float distTo = v43;
+
+            if (distFrom < _mm_cvtss_f32(zero)) {
+                if (distTo >= _mm_cvtss_f32(zero)) {
+                    float t = distFrom / (distFrom - distTo);
+                    if (minExit >= t) {
+                        minExit = t;
+                    }
+                    if (minExit < maxEnter) {
+                        goto miss;
+                    }
+                }
+            } else {
+                if (distTo >= _mm_cvtss_f32(zero)) {
+                    goto miss;
+                }
+                float t = distFrom / (distFrom - distTo);
+                if (maxEnter <= t) {
+                    maxEnter = t;
+                    bestPlane = plane;
+                }
+                if (minExit < maxEnter) {
+                    goto miss;
+                }
+            }
+
+            offset -= 0x10;
+            --idx;
+        } while (idx >= 0);
+
+        if (maxEnter >= _mm_cvtss_f32(zero)) {
+            int64_t hitIdx = a4->unk40;
+            a4->unk10 = maxEnter;
+            *reinterpret_cast<__m128*>(a4) = bestPlane;
+            ((uint32_t*)((Struct_140c3b5c0_a4_h*)a4)->unk20)[hitIdx] = 0xFFFFFFFF;
+
+            Struct_140c3b5c0_tlsHit* tlsHit = (Struct_140c3b5c0_tlsHit*)(static_cast<uint64_t*>(TlsGetValue(hkMonitorStream_m_instance)));
+            uint64_t curHit = tlsHit->unk08;
+            if (curHit < tlsHit->unk18) {
+                *reinterpret_cast<void**>(curHit) = str_Et;
+                *(uint32_t*)&((Struct_140c3b5c0_unk08_2*)curHit)->unk08 = static_cast<uint32_t>(__rdtsc());
+                tlsHit->unk08 = curHit + 0x10;
+            }
+            *a2 = 1;
+            return a2;
+        }
+    }
+
+miss:
+    Struct_140c3b5c0_tlsMiss* tlsMiss = (Struct_140c3b5c0_tlsMiss*)(static_cast<uint64_t*>(TlsGetValue(hkMonitorStream_m_instance)));
+    uint64_t curMiss = tlsMiss->unk08;
+    if (curMiss < tlsMiss->unk18) {
+        uint64_t tsc = __rdtsc();
+        *(uint32_t*)&((Struct_140c3b5c0_unk08_3*)curMiss)->unk08 = static_cast<uint32_t>(tsc);
+        *reinterpret_cast<void**>(curMiss) = str_Et;
+        tlsMiss->unk08 = curMiss + 0x10;
+    }
+    *a2 = 0;
+    return a2;
+}

@@ -1,0 +1,21 @@
+// name: ConcreteFormFactory<BGSDualCastData,129>::~ConcreteFormFactory  // src: GUESS (confidence: medium) (vtable swaps, base teardown call, conditional free of 16 bytes on flags&1)
+// Ctor/scalar-deleting dtor for ConcreteFormFactory<BGSDualCastData,129>: vtable swap, base teardown, optional free(16).
+#include "types/ConcreteFormFactory.h"
+#include "global_names.h"  // global names
+extern "C" void IFormFactory_UnregisterFormFactory(unsigned char idx);  // 1401e2e40
+extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
+extern "C" char DAT_1417dfad8[];
+extern "C" char DAT_1417df350[];
+
+extern "C" void* sub_140146b30(ConcreteFormFactory* self, char flags) {
+  try {
+    *(char**)self = DAT_1417dfad8;
+    IFormFactory_UnregisterFormFactory(0x81);
+    *(char**)self = IFormFactory_vftable;
+    if (flags & 1)
+      operator_delete_sized((void*)self, 0x10);
+  } catch (...) {
+    throw;
+  }
+  return (void*)self;
+}

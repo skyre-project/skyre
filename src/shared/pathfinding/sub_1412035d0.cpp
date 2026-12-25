@@ -1,0 +1,33 @@
+// name: HashMapFind  // src: GUESS (confidence: low) (hash bucket chain lookup, writes value on hit)
+#include "types/_nested.h"
+#include <stddef.h>
+
+namespace {
+// Struct_1412035d0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1412035d0_node {
+    unsigned int unk00;                 // 00
+    unsigned int unk04;                 // 04
+    void* unk08;                        // 08
+};
+static_assert(sizeof(Struct_1412035d0_node) == 0x10, "Struct_1412035d0_node layout");
+}
+extern "C" void BSCRC32_CRC_4Bytes(void* out, unsigned long long key);  // 140ce2570
+extern "C" unsigned int sub_1412035d0(clib::BSTScatterTable* hashMap /* src: GUESS (medium) (offset 0x28 bucket array, 0x18 chain end) */, unsigned* key /* src: GUESS (medium) (dereferenced as lookup key) */, unsigned* outValue /* src: GUESS (medium) (receives value at node+4 on hit) */) {
+    unsigned hash;  // src: GUESS (medium) (hash returned by sub_140ce2570)
+    BSCRC32_CRC_4Bytes(&hash, *key);
+    char* buckets = (char*)hashMap->entries;  // src: GUESS (medium) (bucket array base)
+    unsigned char found = 0;  // src: GUESS (high) (set to 1 on hit, returned)
+    if (buckets) {
+        // bucket index = hash & (capacity - 1); capacity is a power of two
+        Struct_1412035d0_node* node = &((Struct_1412035d0_node*)buckets)[(unsigned long long)(hash & (hashMap->capacity - 1))];  // src: GUESS (medium) (chain head node, 16-byte entries)
+        if (node->unk08) {
+            while (node->unk00 != *key) {
+                node = (Struct_1412035d0_node*)node->unk08;
+                if ((char*)node == (char*)hashMap->sentinel) return 0;
+            }
+            found = 1;
+            *outValue = node->unk04;
+        }
+    }
+    return (unsigned char)(found);
+}

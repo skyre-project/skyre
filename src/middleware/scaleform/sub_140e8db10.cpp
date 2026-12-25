@@ -1,0 +1,168 @@
+// name: GTessellator::Monotonize  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.655, 4 matched callees agree; declared void GTessellator::Monotonize(void))
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_140e8db10: Scaleform tessellator sweep-line driver. Sizes the work arrays, then walks the sorted vertex list
+// (paged arrays: +0x108 index pages of u32, +0x70 vertex pages of 8-byte (x,y)) in y order, handing each scanline band to
+// sub_140e91620 and then to the edge processors, compacting the active list (+0x110/+0x118) between bands; finally
+// optionally rotates the stored points (x,y) -> (y,-x).
+#include "types/GMemoryHeap.h"
+#include "types/Struct_140e8db10.h"
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_vertY_vi_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_vertY_vi_el {
+    unsigned char _pad_0[0x4];
+    float unk04;  // 04
+};
+}
+
+namespace {
+// Struct_140e8db10_ev: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140e8db10_ev {
+    unsigned char _pad_0[0x8];
+    float unk08;  // 08
+};
+}
+
+namespace {
+// Struct_140e8db10_curIndex_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140e8db10_curIndex_el {
+    unsigned char unk00[0x8];  // 00
+};
+}
+
+namespace {
+// Struct_140e8db10_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140e8db10_a1 {
+    unsigned char _pad_0[0x140];
+    unsigned char unk140[0xC8];         // 140  src: SHAPE (embedded object: address only)
+    unsigned char unk208[0x18];         // 208  src: SHAPE (embedded object: address only)
+    unsigned char unk220[0x8];          // 220  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140e8db10_a1) == 0x228, "Struct_140e8db10_a1 layout");
+}
+
+namespace {
+// Struct_140e8db10_v5: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140e8db10_v5 {
+    unsigned long long unk00;           // 00
+    unsigned long long unk08;           // 08
+    unsigned long long unk10;           // 10
+};
+static_assert(sizeof(Struct_140e8db10_v5) == 0x18, "Struct_140e8db10_v5 layout");
+}
+extern "C" GMemoryHeap* DAT_143275ae0;
+
+extern "C" unsigned char* sub_140e8e180(Struct_140e8db10* self, unsigned int idx, unsigned char val);
+extern "C" void GArrayUnsafeBase_Reserve_8e020(void** a1, unsigned long long a2, unsigned long long a3);  // 140e8e020
+extern "C" void GArrayUnsafeBase_Reserve_8df70(unsigned long long* a1, unsigned long long a2, unsigned long long a3);  // 140e8df70
+extern "C" void GPodBVector_ReserveAndClear(long long* a1, unsigned long long a2, long long a3);  // 140e8e0d0
+extern "C" unsigned long long sub_140e92260(Struct_140e8db10* a1, unsigned long long* a2);
+extern "C" void GTessellator_optimizeDirection(Struct_140e8db10* a1);  // 140e91e80
+extern "C" void GTessellator_prepareChainsAndScanbeams(Struct_140e8db10* a1);  // 140e92360
+extern "C" int sub_140e91620(char* a1, float y0, float y1, unsigned start, unsigned count);
+extern "C" void GTessellator_processInterior(Struct_140e8db10* a1, float y0, float y1, unsigned flags);  // 140e925f0
+extern "C" void GTessellator_sweepScanbeam(char* a1, void* arr, float y);  // 140e93170
+
+namespace {
+inline float vertY(char* a1, unsigned idx) {
+    long long* pt = *(long long**)&((Struct_140e8db10*)a1)->unk108;
+    unsigned vi = ((unsigned*)pt[idx >> 10])[idx & 0x3FF];
+    long long* vp = *(long long**)&((Struct_140e8db10*)a1)->unk70;
+    return ((Struct_vertY_vi_el*)(vp[vi >> 10]))[(vi & 0x3FF)].unk04;
+}
+}  // namespace
+
+extern "C" void sub_140e8db10(Struct_140e8db10* self) {
+    if (!self->unkF0) return;
+
+    Struct_140e8db10_v5* unk190 = (Struct_140e8db10_v5*)&self->unk190;
+    unsigned long long unk1AC = (unsigned)(self->unk1AC + 1);
+    if (unk1AC > unk190->unk10) {
+        GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)unk190->unk00);
+        int tag = 0x85;
+        unk190->unk10 = unk1AC + 0x20;
+        unk190->unk00 = (unsigned long long)GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, unk190, 4 * (unk1AC + 0x20), &tag);
+    }
+    unk190->unk08 = unk1AC;
+    sub_140e8e180(self, self->unk1AC + 1, 1);
+    self->unk200 = 0xF149F2CA;
+    self->unk204 = 0xF149F2CA;
+    if (self->unk04) GTessellator_optimizeDirection(self);
+    GTessellator_prepareChainsAndScanbeams(self);
+
+    unsigned index = 0, innerIndex = 0, edgeIndex = 0;
+    GArrayUnsafeBase_Reserve_8e020(&self->unk110, self->unkB8, 0x20);
+    GArrayUnsafeBase_Reserve_8e020(&self->unk128, self->unkB8, 0x20);
+    GArrayUnsafeBase_Reserve_8df70((unsigned long long*)((Struct_140e8db10_a1*)self)->unk140, self->unkB8, 0x20);
+    unsigned long long unkB8 = self->unkB8;
+    GArrayUnsafeBase_Reserve_8df70((unsigned long long*)&self->unk158, unkB8, 0x20);
+    self->unk160 = unkB8;
+    GPodBVector_ReserveAndClear((long long*)((Struct_140e8db10_a1*)self)->unk208, self->unkB8, 0x20);
+    GPodBVector_ReserveAndClear((long long*)((Struct_140e8db10_a1*)self)->unk220, self->unkB8, 0x20);
+    self->unk238 = 0;
+    self->unk258 = 0;
+
+    float yTop = vertY((char*)self, 0);
+    unsigned long long count = self->unkF0;
+    float curYTop = yTop;
+    if (count) {
+        unsigned long long curEdgeIndex = 0;
+        do {
+            ++innerIndex;
+            if ((unsigned long long)innerIndex < count) yTop = vertY((char*)self, innerIndex);
+            unsigned long long unkE0 = self->unkE0;
+            unsigned v20 = edgeIndex;
+            if (curEdgeIndex < unkE0) {
+                char* ev = (char*)self->unkD8;
+                do {
+                    if (curYTop < ((Struct_140e8db10_ev*)(((char**)ev)[curEdgeIndex]))->unk08) break;
+                    ++edgeIndex;
+                    curEdgeIndex = edgeIndex;
+                } while ((unsigned long long)edgeIndex < unkE0);
+            }
+            unsigned perceiveFlag = sub_140e91620((char*)self, curYTop, yTop, v20, edgeIndex - v20);
+            if (self->unk170) {
+                GTessellator_processInterior(self, curYTop, yTop, perceiveFlag);
+            } else {
+                if (perceiveFlag) sub_140e92260(self, (unsigned long long*)&self->unk110);
+                GTessellator_sweepScanbeam((char*)self, &self->unk110, curYTop);
+            }
+            if (perceiveFlag & 2) {
+                unsigned long long chainCount = self->unk118;
+                unsigned unk118 = 0;
+                unsigned i = 0;
+                if (chainCount) {
+                    unsigned long long chainIndex = 0;
+                    do {
+                        char** arr = (char**)self->unk110;
+                        char* e = arr[chainIndex];
+                        if (!(e[0x30] & 2)) {
+                            unsigned k = unk118++;
+                            arr[k] = e;
+                        }
+                        chainCount = self->unk118;
+                        ++i;
+                        chainIndex = i;
+                    } while ((unsigned long long)i < chainCount);
+                }
+                if ((unsigned long long)unk118 < chainCount) self->unk118 = unk118;
+            }
+            count = self->unkF0;
+            curYTop = yTop;
+        } while ((unsigned long long)innerIndex < count);
+    }
+    if (self->unk08 && self->unk1E0) {
+        unsigned long long curIndex = 0;
+        do {
+            unsigned long long* pg = (unsigned long long*)self->unk1F8;
+            float* p = (float*)&((Struct_140e8db10_curIndex_el*)(pg[curIndex >> 10]))[(curIndex & 0x3FF)];
+            ++index;
+            float x = p[0];
+            float y = p[1];
+            p[1] = -x;
+            p[0] = y;
+            curIndex = index;
+        } while ((unsigned long long)index < self->unk1E0);
+    }
+}

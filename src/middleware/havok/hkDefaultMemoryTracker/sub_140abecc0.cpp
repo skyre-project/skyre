@@ -1,0 +1,49 @@
+// name: hkDefaultMemoryTracker::_addClassAlloc  // src: HAVOK_SDK (called from a matched function 0.709, 1 matched callees agree; the same declaration in the 2010.2.0-r1 x86 libraries; declared hkDefaultMemoryTracker::ClassAlloc * hkDefaultMemoryTracker::_addClassAlloc(char const *,unsigned int,void *,int))
+// Pops/allocates a node from the free list or bump region, fills it, inserts into map(s) under the CS.
+#include "types/hkDefaultMemoryTracker__ClassAlloc.h"
+#include "types/hkDefaultMemoryTracker.h"
+#include <windows.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140abecc0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140abecc0_node {
+    void* unk00;                        // 00
+    void* unk08;                        // 08
+    unsigned long long unk10;           // 10
+    int unk18;                          // 18
+    unsigned char _pad_1C[0x4];
+};
+static_assert(sizeof(Struct_140abecc0_node) == 0x20, "Struct_140abecc0_node layout");
+}
+
+extern "C" void* hkFreeList_addSpace(void* p);  // 140abbf50
+extern "C" unsigned long long hkMapBase_insert_a6a60(void* m, void* p2, unsigned long long key, unsigned long long val);  // 140aa6a60
+extern "C" void* DAT_14325bb10;
+
+extern "C" hkDefaultMemoryTracker__ClassAlloc* sub_140abecc0(hkDefaultMemoryTracker* self, void* a2, void* a3, unsigned long long a4, int a5) {
+    Struct_140abecc0_node* node;
+    EnterCriticalSection((LPCRITICAL_SECTION)&self->criticalSection);
+    node = (Struct_140abecc0_node*)self->classAllocFreeList.free;
+    if (node) {
+        --*(long long*)&self->classAllocFreeList.numFreeElements;
+        *(void**)&self->classAllocFreeList.free = node->unk00;
+    } else {
+        node = (Struct_140abecc0_node*)self->classAllocFreeList.top;
+        if ((unsigned long long)node < (unsigned long long)self->classAllocFreeList.blockEnd) {
+            --*(long long*)&self->classAllocFreeList.numFreeElements;
+            *(char**)&self->classAllocFreeList.top = (char*)node + (long long)self->classAllocFreeList.elementSize;
+        } else {
+            node = (Struct_140abecc0_node*)hkFreeList_addSpace(&self->classAllocFreeList);
+        }
+    }
+    node->unk18 = a5;
+    node->unk00 = a2;
+    node->unk08 = a3;
+    node->unk10 = a4;
+    hkMapBase_insert_a6a60(&self->classAllocMap, hkDefaultMemoryTrackerAllocator_s_allocator, a4, (unsigned long long)node);
+    if (self->trackingEnabled)
+        hkMapBase_insert_a6a60(&self->createdMap, hkDefaultMemoryTrackerAllocator_s_allocator, a4, (unsigned long long)node);
+    LeaveCriticalSection((LPCRITICAL_SECTION)&self->criticalSection);
+    return (hkDefaultMemoryTracker__ClassAlloc*)node;
+}

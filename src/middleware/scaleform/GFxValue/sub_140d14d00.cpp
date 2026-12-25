@@ -1,0 +1,133 @@
+// name: GHashSetBase<GHashNode<GASString,GASObject::Watchpoint>>::setRawCapacity  // src: GUESS (confidence: medium) (frees the table for 0, else makes one of the next power of two and puts the entries in again)
+// sub_140d14d00: clear-and-free (a3==0) or rehash/grow (a3!=0) of a 0x48-byte-entry table at *a1.
+#include "types/GMemoryHeap.h"
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140d14d00_old_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140d14d00_old_b {
+    unsigned char _pad_0[0x18];
+    char* unk18;  // 18
+};
+}
+
+namespace {
+// Struct_140d14d00_old: the fields this code uses; src: SHAPE (7 accesses, class not known)
+struct Struct_140d14d00_old {
+    unsigned char _pad_0[0x10];
+    unsigned long long unk10;           // 10
+    void* unk18;                        // 18
+};
+}
+
+namespace {
+// Struct_GASObject_Members: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_GASObject_Members {
+    unsigned char _pad_0[0x8];
+    unsigned long long unk08;  // 08
+};
+}
+
+namespace {
+// Struct_140d14d00_x18: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140d14d00_x18 {
+    unsigned char _pad_0[0x14];
+    unsigned int unk14;  // 14
+};
+}
+
+namespace {
+// Struct_140d14d00_o: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140d14d00_o {
+    unsigned char _pad_0[0x10];
+    int unk10;  // 10
+};
+static_assert(sizeof(Struct_140d14d00_o) == 0x14, "Struct_140d14d00_o layout");
+}
+
+namespace {
+// Struct_140d14d00_newt: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140d14d00_newt {
+    unsigned long long unk00;           // 00
+    unsigned long long unk08;           // 08
+};
+static_assert(sizeof(Struct_140d14d00_newt) == 0x10, "Struct_140d14d00_newt layout");
+}
+struct Obj;
+extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
+extern "C" char GASObject_Watchpoint_dtor(char* self);  // 140d11940
+extern "C" void GHashSetBase_add_10440(void** tbl, void* ctx, void** slot, unsigned int hash);  // 140d10440
+extern "C" float crt_logf(float x);  // 1415a993c
+extern "C" GMemoryHeap* DAT_143275ae0;
+
+extern "C" void* sub_140d14d00(void** a1, void* a2, unsigned long long a3) {
+    void* result;
+    if (a3 == 0) {
+        result = *a1;
+        if (*a1) {
+            unsigned long long off = 0;
+            unsigned long long cnt = ((unsigned long long*)*a1)[1] + 1;
+            do {
+                char* old = (char*)*a1;
+                if (((Struct_140d14d00_old*)((char*)old + off))->unk10 != 0xFFFFFFFFFFFFFFFEULL) {
+                    GASObject_Watchpoint_dtor(old + off + 0x20);
+                    Struct_140d14d00_o* o = (Struct_140d14d00_o*)((Struct_140d14d00_old*)((char*)old + off))->unk18;
+                    if (--o->unk10 == 0)
+                        GASStringNode_ReleaseNode((Obj*)o);
+                    ((Struct_140d14d00_old*)((char*)old + off))->unk10 = 0xFFFFFFFFFFFFFFFEULL;
+                }
+                off += 0x48;
+                --cnt;
+            } while (cnt);
+            void* mgr = GMemory_pGlobalHeap;
+            result = ((void* (*)(GMemoryHeap*, void*))((GMemoryHeap*)mgr)->vtbl->Free)((GMemoryHeap*)mgr, *a1);
+            *a1 = 0;
+        }
+    } else {
+        unsigned long long v11;
+        if (a3 >= 8) {
+            float v12 = (float)(long long)(a3 - 1);
+            if ((long long)(a3 - 1) < 0)
+                v12 = v12 + 1.8446744e19f;
+            v11 = 1ULL << (int)(crt_logf(v12) / 0.69314718f + 1.0f);
+        } else {
+            v11 = 8;
+        }
+        int tag = 0x143;
+        void* mgr = GMemory_pGlobalHeap;
+        Struct_140d14d00_newt* newt = (Struct_140d14d00_newt*)((GMemoryHeap*)mgr)->vtbl->AllocAutoHeap_E((GMemoryHeap*)mgr, a2, (v11 * 9) * 8 + 0x10, &tag);
+        newt->unk00 = 0;
+        newt->unk08 = v11 - 1;
+        if (v11) {
+            unsigned long long k = 0;
+            do {
+                k += 9;
+                ((unsigned long long*)newt)[k - 7] = 0xFFFFFFFFFFFFFFFEULL;
+                --v11;
+            } while (v11);
+        }
+        if (*a1) {
+            unsigned long long off = 0;
+            unsigned long long cnt = ((Struct_GASObject_Members*)(*a1))->unk08 + 1;
+            do {
+                char* old = (char*)*a1;
+                if (((Struct_140d14d00_old*)((char*)old + off))->unk10 != 0xFFFFFFFFFFFFFFFEULL) {
+                    GHashSetBase_add_10440((void**)&newt, a2, (void**)(old + off + 0x18),
+                                           ((Struct_140d14d00_x18*)(((Struct_140d14d00_old_b*)((char*)old + off))->unk18))->unk14);
+                    GASObject_Watchpoint_dtor(old + off + 0x20);
+                    Struct_140d14d00_o* o = (Struct_140d14d00_o*)((Struct_140d14d00_old*)((char*)old + off))->unk18;
+                    if (--o->unk10 == 0)
+                        GASStringNode_ReleaseNode((Obj*)o);
+                    ((Struct_140d14d00_old*)((char*)old + off))->unk10 = 0xFFFFFFFFFFFFFFFEULL;
+                }
+                off += 0x48;
+                --cnt;
+            } while (cnt);
+            mgr = GMemory_pGlobalHeap;
+            ((GMemoryHeap*)mgr)->vtbl->Free((GMemoryHeap*)mgr, *a1);
+        }
+        result = newt;
+        *a1 = newt;
+    }
+    return result;
+}

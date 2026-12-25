@@ -1,0 +1,144 @@
+// name: GASStringManager::~GASStringManager  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.712; declared GASStringManager::~GASStringManager(void))
+// sub_140d08c20 -- GASStringManager destructor (non-deleting): walks the string-node pages (+0x28), counting live
+// nodes; logs "ActionScript Memory leaks in movie '%s', including %d string nodes" plus a "'a', 'b'" list of the first
+// 16 leaked strings through the log at +0x48; recycles short string blocks (<0x10) onto the free list (+0x30) and frees
+// the rest; frees the spare pages (+0x38), drops the movie-name block (+0x50) and log (+0x48), clears the hash table
+// (+0x10) and tail-calls the base reset sub_140cf3100.
+#include "types/GASStringManager__StringNodePage.h"
+#include "types/GString__DataDesc.h"
+#include "types/GASStringManager__TextPage.h"
+#include "types/Struct_140d08c20.h"
+#include "types/GMemoryHeap.h"
+#include "types/GASStringManager.h"
+#include <intrin.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140d08c20_t: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140d08c20_t {
+    unsigned char _pad_0[0x10];
+    long long unk10;  // 10
+};
+}
+
+namespace {
+// Struct_140d08c20_log: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140d08c20_log {
+    unsigned char _pad_0[0x18];
+    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140d08c20_log) == 0x20, "Struct_140d08c20_log layout");
+}
+
+namespace {
+// Struct_140d08c20_rbx: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
+struct Struct_140d08c20_rbx {
+    unsigned char _pad_0[0x14];
+    unsigned int unk14;                 // 14
+    unsigned int unk18;                 // 18
+    unsigned char _pad_1C[0x4];
+};
+static_assert(sizeof(Struct_140d08c20_rbx) == 0x20, "Struct_140d08c20_rbx layout");
+}
+
+namespace {
+// Struct_140d08c20_unk48: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140d08c20_unk48 {
+    unsigned char _pad_0[0x18];
+    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140d08c20_unk48) == 0x20, "Struct_140d08c20_unk48 layout");
+}
+
+extern "C" GMemoryHeap* DAT_143275ae0;
+extern "C" char DAT_141b58020[];
+extern "C" char vtbl_141a27a60[];
+
+extern "C" char* GStringBuffer_ctor_fcaa0(char* a, char* b);  // 140cfcaa0
+extern "C" void Scaleform_StringBuffer_AppendString(long long* p1, const void* p2, unsigned long long p3);  // 140cfdf30
+extern "C" __int64 GFxLogBase_GFxLog_LogScriptError(__int64 a1, const char* a2, ...);  // 140d0a640
+extern "C" void sub_140cfd1d0(char* a);
+extern "C" void RefCountImpl_Release(void* p);  // 140cf3250
+extern "C" void GRefCountImplCore_dtor_f3100(void** a);  // 140cf3100
+
+namespace {
+inline void HFree(void* p) {
+    GMemoryHeap* h = GMemory_pGlobalHeap;
+    h->vtbl->Free(h, p);
+}
+}  // namespace
+
+extern "C" void sub_140d08c20(GASStringManager* a1) {
+    *(void**)a1 = vtbl_141a27a60;
+    long long buf[6];  // GStringBuffer (0x30 bytes) built by sub_140cfcaa0
+    GStringBuffer_ctor_fcaa0((char*)buf, (char*)GMemory_pGlobalHeap);
+
+    unsigned int i = 0;
+    for (GASStringManager__StringNodePage* page = a1->pStringNodePages; page; page = a1->pStringNodePages) {
+        Struct_140d08c20_rbx* rbx = (Struct_140d08c20_rbx*)&page->Nodes;
+        *(void**)&a1->pStringNodePages = (char*)page->pNext;
+        char* rbp = (char*)&page->Nodes;
+        long long n = 0x3f;
+        do {
+            if (*(void**)rbx && rbp != (char*)a1->pEmptyStringNode) {
+                if (i < 0x10) {
+                    Scaleform_StringBuffer_AppendString(buf, i ? ", '" : "'", -1);
+                    Scaleform_StringBuffer_AppendString(buf, *(void**)rbx, -1);
+                    Scaleform_StringBuffer_AppendString(buf, "'", -1);
+                }
+                ++i;
+                if ((rbx->unk14 & 0x40000000) == 0) {
+                    void** blk = *(void***)rbx;
+                    if (rbx->unk18 >= 0x10) {
+                        HFree(blk);
+                    } else {
+                        *blk = a1->pFreeTextBuffers;
+                        *(void**)&a1->pFreeTextBuffers = blk;
+                    }
+                }
+            }
+            rbp += 0x20;
+            ++rbx;
+            --n;
+        } while (n);
+        HFree(page);
+    }
+
+    while (a1->pTextBufferPages) {
+        GASStringManager__TextPage* sp = a1->pTextBufferPages;
+        void* blk = sp->pMem;
+        *(void**)&a1->pTextBufferPages = (void*)sp->pNext;
+        HFree(blk);
+    }
+
+    if (i) {
+        Struct_140d08c20_log* log = (Struct_140d08c20_log*)a1->pLog;
+        if (log) {
+            GFxLogBase_GFxLog_LogScriptError((__int64)&log->unk18, "ActionScript Memory leaks in movie '%s', including %d string nodes\n",
+                                             ((GString__DataDesc*)(a1->FileName & ~3ULL))->Data, i);
+            const char* content = str_Empty_19;
+            if (buf[0]) content = (const char*)buf[0];
+            GFxLogBase_GFxLog_LogScriptError((__int64)((Struct_140d08c20_unk48*)a1->pLog)->unk18, "Leaked string content: %s\n", content);
+        }
+    }
+    sub_140cfd1d0((char*)buf);
+
+    GString__DataDesc* nameBlk = (GString__DataDesc*)(a1->FileName & ~3ULL);
+    if (_InterlockedDecrement((volatile long*)(int*)&nameBlk->RefCount) == 0) HFree(nameBlk);
+    if (a1->pLog) RefCountImpl_Release(a1->pLog);
+
+    Struct_140d08c20* tbl = (Struct_140d08c20*)a1->StringSet;
+    if (tbl) {
+        unsigned long long cnt = tbl->unk08 + 1;
+        unsigned long long off = 0;
+        do {
+            char* t = (char*)a1->StringSet;
+            if (((Struct_140d08c20_t*)((char*)t + off))->unk10 != -2LL) *(long long*)(t + off + 0x10) = -2LL;
+            off += 0x10;
+            --cnt;
+        } while (cnt);
+        HFree(a1->StringSet);
+        a1->StringSet = 0;
+    }
+    GRefCountImplCore_dtor_f3100((void**)a1);
+}

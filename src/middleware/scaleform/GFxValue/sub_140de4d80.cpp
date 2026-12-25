@@ -1,0 +1,54 @@
+// name: GASPrototype<GASColorMatrixFilterObject,GASEnvironment>::ForEachChild_GC<GRefCountBaseGC<323>::MarkInCycleFunctor>  // src: GUESS (confidence: high) (ExecuteForEachChild_GC, a named library slot, calls it for operation 1)
+// sub_140de4d80: release/relink loop over the array at +0x140, then two sub-calls
+#include "types/GRefCountBaseGC_323.h"
+#include "types/Struct_140ddd240.h"
+#include "types/GRefCountCollector_323.h"
+
+namespace {
+// Struct_140de4d80_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140de4d80_result {
+    unsigned char _pad_0[0x8];
+    long long unk08;                    // 08
+    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    long long unk18;                    // 18
+};
+static_assert(sizeof(Struct_140de4d80_result) == 0x20, "Struct_140de4d80_result layout");
+}
+
+namespace {
+// Struct_140de4d80_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140de4d80_v5 {
+    unsigned char _pad_0[0x8];
+    unsigned long long unk08;  // 08
+};
+static_assert(sizeof(Struct_140de4d80_v5) == 0x10, "Struct_140de4d80_v5 layout");
+}
+extern "C" void GASObject_ForEachChild_GC(long long p1, GRefCountCollector_323* p2);  // 140d0fbb0
+extern "C" long long GASFunctionRefBase_ForEachChild_GC_15850(void* p1, long long p2);  // 140d15850
+
+extern "C" long long sub_140de4d80(void* a1, GRefCountCollector_323* a2) {
+    Struct_140ddd240* self = (Struct_140ddd240*)a1;
+    Struct_140de4d80_result* result;
+    GASObject_ForEachChild_GC((long long)a1, a2);
+    GASFunctionRefBase_ForEachChild_GC_15850(&self->unk110, (long long)a2);
+    result = (Struct_140de4d80_result*)GASFunctionRefBase_ForEachChild_GC_15850(&self->unk128, (long long)a2);
+    Struct_140de4d80_v5* v5 = (Struct_140de4d80_v5*)self->unk140;
+    if (v5) {
+        unsigned long long n = v5->unk08;
+        for (unsigned long long i = 0; i < n; ++i) {
+            result = (Struct_140de4d80_result*)((long long*)(*(char**)(self->unk140)))[i];
+            if (result) {
+                unsigned int* rc = (unsigned int*)&result->unk10;
+                if ((--*rc & 0x8000000u) == 0) {
+                    result->unk18 = (long long)((GRefCountBaseGC_323*)((char*)a2->pLastPtr->pNext))->pPrev;
+                    result->unk08 = (long long)(char*)a2->pLastPtr->pNext;
+                    *(long long*)&((GRefCountBaseGC_323*)((char*)a2->pLastPtr->pNext))->pPrev = (long long)result;
+                    *(long long*)(char**)&a2->pLastPtr->pNext = (long long)result;
+                    a2->pLastPtr = (GRefCountBaseGC_323*)result;
+                    *rc |= 0x8000000u;
+                }
+            }
+        }
+    }
+    return (long long)result;
+}

@@ -1,0 +1,82 @@
+// name: GFxCachedStroke::AddShapePathVertices  // src: GUESS (confidence: medium) (adds a path's points, scaled to 16-bit numbers, to the vertex array and notes the new number of vertices)
+// sub_140e64390: append one path's scaled (x,y) points as int16 pairs to a vertex buffer and record the new vertex count in a u32 list.
+#include "types/Struct_140e64390.h"
+
+namespace {
+// Struct_140e64390_a3_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140e64390_a3_el {
+    unsigned char unk00[0x20];  // 00
+};
+}
+
+namespace {
+// Struct_140e64390_ent_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140e64390_ent_b {
+    unsigned char _pad_0[0x20];
+    char** unk20;  // 20
+};
+}
+
+namespace {
+// Struct_140e64390_ent: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140e64390_ent {
+    unsigned char _pad_0[0x8];
+    unsigned int unk08;                 // 08
+    unsigned int unk0C;                 // 0C
+    unsigned char _pad_10[0x8];
+    unsigned int unk18;  // 18
+};
+static_assert(sizeof(Struct_140e64390_ent) == 0x1C, "Struct_140e64390_ent layout");
+}
+
+namespace {
+// Struct_140e64390_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140e64390_a1 {
+    unsigned int unk00;  // 00
+    unsigned char _pad_4[0x4];
+    void* unk08;                        // 08
+    unsigned long long unk10;           // 10
+    unsigned char _pad_18[0x18];
+    void* unk30;                        // 30
+    unsigned long long unk38;           // 38
+    unsigned long long unk40;           // 40
+};
+static_assert(sizeof(Struct_140e64390_a1) == 0x48, "Struct_140e64390_a1 layout");
+}
+extern "C" void GArrayData_Resize_67f50(void* self, unsigned long long n);  // 140e67f50
+extern "C" void GArrayDataBase_unsigned_int_Reserve(long long* a1, long long a2, unsigned long long a3);  // 140e67af0
+
+extern "C" long long sub_140e64390(Struct_140e64390_a1* a1, Struct_140e64390* a2, unsigned a3, float scale) {
+    unsigned i = 0;
+    unsigned long long oldSize = a1->unk10;
+    Struct_140e64390_ent* ent = (Struct_140e64390_ent*)&((Struct_140e64390_a3_el*)(((char**)a2->unk40)[a3 >> 6]))[(a3 & 0x3f)];
+    unsigned base = oldSize;
+    if (!oldSize) {
+        base = 0;
+        a1->unk00 = ent->unk18;
+    }
+    unsigned n = ent->unk08;
+    GArrayData_Resize_67f50(&a1->unk08, (unsigned)(2 * n + base));
+    for (; i < n; ++i) {
+        unsigned idx = ent->unk0C + i;
+        float* pg = (float*)((((Struct_140e64390_ent_b*)(*(char**)ent))->unk20)[idx >> 8]);
+        unsigned slot = (idx & 0xff) * 2;
+        short* out = (short*)a1->unk08;
+        out[(unsigned)(base + 2 * i)] = (short)(int)(scale * pg[slot]);
+        out = (short*)a1->unk08;
+        out[(unsigned)(base + 2 * i + 1)] = (short)(int)(scale * pg[slot + 1]);
+    }
+    unsigned long long sz = a1->unk38;
+    unsigned long long cap = a1->unk40;
+    unsigned long long nsz = sz + 1;
+    if (nsz >= sz) {
+        if (nsz >= cap)
+            GArrayDataBase_unsigned_int_Reserve((long long*)&a1->unk30, (long long)&a1->unk30, nsz + (nsz >> 2));
+    } else if (nsz < (cap >> 1)) {
+        GArrayDataBase_unsigned_int_Reserve((long long*)&a1->unk30, (long long)&a1->unk30, nsz);
+    }
+    char* data = (char*)a1->unk30;
+    a1->unk38 = nsz;
+    *(unsigned*)(data + 4 * nsz - 4) = 2 * n;
+    return (long long)data;
+}

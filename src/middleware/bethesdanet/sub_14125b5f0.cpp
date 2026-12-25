@@ -1,0 +1,39 @@
+// name: BSPlatform::ContentId::ContentId_FromNumber  // src: GUESS (confidence: high) (format a 64-bit value via "%lld", call BSPlatform::ContentId::Set with it, then release the temp under a once-guard)
+// sub_14125b5f0: format a 64-bit value via "%lld", call sub_14125b7a0 with it, then release the temp under a once-guard.
+#include "types/MemoryManager.h"
+#include "global_names.h"  // global names
+extern "C" char DAT_141b58020[];
+extern "C" char DAT_141b5b7cc[];
+extern "C" char DAT_14369a810[];
+extern "C" volatile int DAT_14369ac98;
+
+extern "C" void FormatString_27190(void* a, void* b, void* c, void* d);  // 140127190
+extern "C" void* BSPlatform_ContentId_ctor_5ac80(void* self);  // 14125ac80
+extern "C" void BSPlatform_ContentId_Set(void* self, unsigned int a, unsigned int b, const char* s);  // 14125b7a0
+
+namespace {
+struct TmpStr {
+    void* p;
+    int n;
+    ~TmpStr() {}
+};
+}
+
+extern "C" unsigned int* sub_14125b5f0(unsigned int* self, unsigned int a2, unsigned int a3, void* a4) {
+    BSPlatform_ContentId_ctor_5ac80(self);
+    TmpStr t;
+    t.p = nullptr;
+    t.n = 0;
+    FormatString_27190(&t, str_D, a4, nullptr);
+    const char* v8 = str_Empty_19;
+    void* v9 = t.p;
+    if (t.p)
+        v8 = (const char*)t.p;
+    BSPlatform_ContentId_Set(self, a2, a3, v8);
+    if (v9) {
+        if (MemoryManager_Instance_uiinitFence != 2)
+            ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
+        ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(v9, false);
+    }
+    return self;
+}

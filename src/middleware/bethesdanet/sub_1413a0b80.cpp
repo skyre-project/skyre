@@ -1,0 +1,97 @@
+// name: bnet::Wallet::PurchaseRequest::PurchaseRequest_1413a0b80  // src: GUESS (confidence: medium) (constructor: sets up the base request, sets the vtable 141b018b0 and stores the arguments; class from the error texts of its answer handler)
+// locals: src: GUESS (confidence: medium) (named from their use)
+#include "types/Struct_14134dc00.h"
+#include <intrin.h>
+
+namespace {
+// Struct_1413a0b80_rc: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1413a0b80_rc {
+    unsigned char _pad_0[0x8];
+    int unk08;  // 08
+};
+static_assert(sizeof(Struct_1413a0b80_rc) == 0xC, "Struct_1413a0b80_rc layout");
+}
+// sub_1413a0b80: builds the /mtx/purchase request object (init, Accept header, body copy, release of input refs).
+extern "C" char DAT_141afa730[];
+extern "C" char DAT_141b017b0[];
+extern "C" char DAT_141b018b0[];
+extern "C" char DAT_141af2398[];
+extern "C" wchar_t DAT_141af2028[];
+extern "C" wchar_t DAT_141b0d650[];
+
+struct Q;
+struct Client;
+struct SP {
+    void* p;
+    void* rc;
+};
+
+extern "C" void JsonWriter_BeginObject(char* self);  // 141301070
+extern "C" void JsonWriter_EndObject(Q* self);  // 1413010b0
+extern "C" void bnet_Request_AddHeader_49740(char* self, void* /*unused*/, void** src);  // 141349740
+extern "C" void* bnet_Request_ctor_d39a0(void* self, int id, void* arg, int q, unsigned char a, unsigned char b);  // 1413d39a0
+extern "C" void bnet_Request_AddStandardHeaders(void* req);  // 1413d4000
+extern "C" void bnet_Request_AddHeader_d4050(void* a, void* b);  // 1413d4050
+extern "C" void bnet_Request_AddSessionToken(Client* self, SP sp, bool flag);  // 1413d48b0
+extern "C" void JsonWriter_ctor_ffec0(void* self);  // 1412ffec0
+extern "C" void bnet_Request_AddAgentHeader_73540(void* self);  // 141373540
+extern "C" void bnet_Request_AddNumberHeader(void* self);  // 1413d3e90
+extern "C" void sub_1413d3e40(void* self);
+extern "C" void sub_1413d3f00(void* self, SP* sp);
+extern "C" void JsonWriter_WritePriceId_a1220(void* self, void* body);  // 1413a1220
+
+extern "C" void* sub_1413a0b80(Struct_14134dc00* self, SP* object /* src: GUESS (low) */, void* a3, SP* a4) {
+    bnet_Request_ctor_d39a0(self, 0x13, DAT_141b017b0, 1, 0, 0);
+    self->unk00 = DAT_141afa730;
+    JsonWriter_ctor_ffec0(&self->unk21FB8);
+    self->unk23028 = a4->p;
+    self->unk23030 = a4->rc;
+    a4->p = 0;
+    a4->rc = 0;
+    self->unk23038 = 0;
+    bnet_Request_AddAgentHeader_73540(self);
+    void* v15 = DAT_141b0d650;
+    bnet_Request_AddHeader_49740((char*)self, DAT_141af2028, &v15);
+    self->unk00 = DAT_141b018b0;
+    bnet_Request_AddStandardHeaders(self);
+
+    SP v14;
+    v14.p = 0;
+    v14.rc = 0;
+    Struct_1413a0b80_rc* rc = (Struct_1413a0b80_rc*)object->rc;
+    if (rc) {
+        _InterlockedIncrement((volatile long*)&rc->unk08);
+        rc = (Struct_1413a0b80_rc*)object->rc;
+    }
+    v14.p = object->p;
+    v14.rc = rc;
+    bnet_Request_AddSessionToken((Client*)self, v14, false);
+    bnet_Request_AddNumberHeader(self);
+    sub_1413d3e40(self);
+
+    SP copy;
+    copy.p = 0;
+    copy.rc = 0;
+    rc = (Struct_1413a0b80_rc*)object->rc;
+    if (rc) {
+        _InterlockedIncrement((volatile long*)&rc->unk08);
+        rc = (Struct_1413a0b80_rc*)object->rc;
+    }
+    copy.p = object->p;
+    copy.rc = rc;
+    sub_1413d3f00(self, &copy);
+    bnet_Request_AddHeader_d4050(self, DAT_141af2398);
+    JsonWriter_BeginObject((char*)&self->unk21FB8);
+    JsonWriter_WritePriceId_a1220(&self->unk21FB8, a3);
+    JsonWriter_EndObject((Q*)&self->unk21FB8);
+
+    volatile long* controlBlock = (volatile long*)object->rc;
+    if (controlBlock) {
+        if (_InterlockedExchangeAdd(controlBlock + 2, 0xFFFFFFFF) == 1) {
+            (*(void (**)(void*))(*(char**)controlBlock))((void*)controlBlock);
+            if (_InterlockedExchangeAdd(controlBlock + 3, 0xFFFFFFFF) == 1)
+                (*(void (**)(void*))(*(char**)controlBlock + 8))((void*)controlBlock);
+        }
+    }
+    return self;
+}

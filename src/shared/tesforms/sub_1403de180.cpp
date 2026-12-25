@@ -1,0 +1,36 @@
+// name: ClearLinkedNodeList  // src: GUESS (confidence: low) (recursively frees nodes chained at offset +8 with a 0x10-byte deallocator, then nulls the head)
+// Recursive linked-list teardown: frees each node in a1[1] chain, then clears a1[0].
+
+namespace {
+// Struct_1403de180_listArg: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1403de180_listArg {
+    unsigned long long unk00;           // 00
+    unsigned long long unk08;           // 08
+};
+static_assert(sizeof(Struct_1403de180_listArg) == 0x10, "Struct_1403de180_listArg layout");
+}
+
+extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
+
+extern "C" void* sub_1403de180(Struct_1403de180_listArg* list /* src: GUESS (medium) */) {
+    void* ret;  // src: GUESS (low)
+    Struct_1403de180_listArg* next = (Struct_1403de180_listArg*)list->unk08;  // src: GUESS (medium)
+    if (next) {
+        do {
+            // Detach the next link from the current node before freeing it.
+            ret = &next->unk08;
+            next = (Struct_1403de180_listArg*)next->unk08;
+            *(unsigned long long*)ret = 0;
+            Struct_1403de180_listArg* node = (Struct_1403de180_listArg*)list->unk08;  // src: GUESS (medium)
+            if (node) {
+                sub_1403de180(node);
+                ret = ((void* (*)(void*, int))operator_delete_sized)(node, 0x10);
+            }
+            list->unk08 = (unsigned long long)next;
+        } while (next);
+        list->unk00 = 0;
+    } else {
+        list->unk00 = 0;
+    }
+    return ret;  // src: GUESS (low)
+}

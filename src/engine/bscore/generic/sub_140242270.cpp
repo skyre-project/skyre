@@ -1,0 +1,32 @@
+// name: `anonymous namespace'::CollectUsedUniqueIDsVisitor::Visit  // src: LE_MAP (by vtable slot, confidence: high: slot 0x1 of InventoryChanges::IItemChangeVisitor; 2 of 2 other functions with a known name in this slot have it; the LE vtable of the class too)
+// Walks a linked list of keys at list+8, resolves each via sub_140171e90, and forwards nonzero results to sub_14023fc90 on self+0x10; returns 1.
+#include "types/Struct_140231280.h"
+#include "types/InventoryEntryData.h"
+#include "types/_A0x3f954fdf__CollectUsedUniqueIDsVisitor.h"
+#include "types/BaseExtraList.h"
+#include "scatter_body.h"  // SCATTER_BODY: the BSTScatterTableBody (+8) of a BSTScatterTable member
+
+// Opaque_140242270_extra: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_140242270_extra;
+
+extern "C" void ExtraDataList_GetUniqueID(void* a, void* o16, void* o32);  // 140171e90
+extern "C" char sub_14023fc90(void* self, void* key, void* flag, void* extra);
+
+extern "C" long long sub_140242270(_A0x3f954fdf__CollectUsedUniqueIDsVisitor* self, InventoryEntryData* list) {
+    Struct_140231280* entry = (Struct_140231280*)list->extraLists;  // src: GUESS (medium) list node cursor
+    unsigned resultValue = 0;  // src: GUESS (medium) out-param of sub_140171e90
+    while (entry) {
+        BaseExtraList* key = (BaseExtraList*)(entry->unk00);  // src: GUESS (medium) list payload
+        if (!key)
+            break;
+        entry = entry->unk08;  // advance before resolving so the loop survives the call
+        unsigned short resultKey = 0;  // src: GUESS (medium) out-param of sub_140171e90
+        ExtraDataList_GetUniqueID(key, &resultKey, &resultValue);
+        if (resultKey) {
+            bool found = true;  // src: GUESS (low) flag passed to InsertOrUpdate
+            Opaque_140242270_extra* extra;  // src: GUESS (low) unused output of InsertOrUpdate
+            sub_14023fc90((char*)SCATTER_BODY(&self->unk08), &resultKey, &found, &extra);
+        }
+    }
+    return 1;
+}

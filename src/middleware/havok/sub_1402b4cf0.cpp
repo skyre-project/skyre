@@ -1,0 +1,91 @@
+// name: CellTerrainPhysicsData_Init  // src: GUESS (confidence: low) (constructs an array of four counted pointers at +0x4860 and sets the bounds behind it to the largest float)
+// locals: src: GUESS (confidence: medium) (named from their use)
+#include "types/hkReferencedObject.h"
+#include "types/hkpMoppCode.h"
+#include <intrin.h>
+#include <emmintrin.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_1402b4cf0_v2_2: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1402b4cf0_v2_2 {
+    unsigned char _pad_0[0x8];
+    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1402b4cf0_v2_2) == 0x10, "Struct_1402b4cf0_v2_2 layout");
+}
+
+namespace {
+// Struct_1402b4cf0_v2: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1402b4cf0_v2 {
+    unsigned char _pad_0[0x30];
+    void* unk30;  // 30
+};
+static_assert(sizeof(Struct_1402b4cf0_v2) == 0x38, "Struct_1402b4cf0_v2 layout");
+}
+
+namespace {
+// Struct_1402b4cf0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1402b4cf0_a1 {
+    unsigned char _pad_0[0x4860];
+    unsigned char unk4860;  // 4860
+    unsigned char _pad_4861[0x1F];
+    unsigned long long unk4880;         // 4880
+    unsigned int unk4888;               // 4888
+    unsigned int unk488C;               // 488C
+    unsigned char _pad_4890[0xE0];
+    unsigned char unk4970;  // 4970
+    unsigned char _pad_4971[0x3F];
+    unsigned long long unk49B0;         // 49B0
+    unsigned long long unk49B8;         // 49B8
+    unsigned int unk49C0;               // 49C0
+    unsigned char _pad_49C4[0x4];
+};
+static_assert(sizeof(Struct_1402b4cf0_a1) == 0x49C8, "Struct_1402b4cf0_a1 layout");
+}
+// sub_1402b4cf0: ctor for hkpMoppCode holder at this+0x4860 (array helper, slot release loop, MOPP init)
+extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
+extern "C" long long NiPointerRelease_b5fc0(void** a1);  // 1402b5fc0
+extern "C" long long sub_1402b5ed0(void** a1);
+extern "C" char DAT_141820be0[];
+extern "C" void* DAT_1431def00;
+
+extern "C" char* sub_1402b4cf0(Struct_1402b4cf0_a1* physicsData /* src: GUESS (medium) */) {
+    try {
+        Struct_1402b4cf0_v2* v2 = (Struct_1402b4cf0_v2*)&physicsData->unk4860;
+        int remaining = 4;
+        EHVectorConstructorIterator(&physicsData->unk4860, 8, 4,
+                                    (void(__cdecl*)(void*))sub_1402b5ed0,
+                                    (void(__cdecl*)(void*))NiPointerRelease_b5fc0);
+        physicsData->unk4880 = 0;
+        physicsData->unk4888 = 0x7F7FFFFF;
+        physicsData->unk488C = 0xFF7FFFFF;
+        hkpMoppCode* r = (hkpMoppCode*)&physicsData->unk4970;
+        *(unsigned int*)&r->memSizeAndFlags = 0x1FFFF;
+        *(void**)r = hkpMoppCode_vftable;
+        _mm_storeu_si128((__m128i*)&r->info, _mm_setzero_si128());
+        r->data.data = 0;
+        r->data.size = 0;
+        r->data.capacityAndFlags = 0x80000000;
+        r->buildType = 2;
+        physicsData->unk49B0 = 0;
+        physicsData->unk49B8 = 0;
+        physicsData->unk49C0 = 0;
+        do {
+            *(unsigned long long*)((char*)v2 - 0x4860) = 0;
+            volatile long* v4 = *(volatile long**)v2;
+            if (v4) {
+                *(void**)v2 = 0;
+                if (_InterlockedExchangeAdd(v4 + 2, -1) == 1)
+                    (*(void (**)(void*))(*(char**)v4 + 8))((void*)v4);
+            }
+            v2->unk30 = pDefText;
+            v2 = (Struct_1402b4cf0_v2*)((Struct_1402b4cf0_v2_2*)v2)->unk08;
+            --remaining;
+        } while (remaining);
+        r->AddReference();
+        return (char*)physicsData;
+    } catch (...) {
+        throw;
+    }
+}

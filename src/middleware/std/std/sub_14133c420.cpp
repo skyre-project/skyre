@@ -1,0 +1,30 @@
+// name: std::_Func_impl_no_alloc::_Move_14133c420  // src: EXE (RTTI: vtable slot 1 of std::_Func_impl_no_alloc<<>,void,BSPlatform::BNetResult,u64,BSTArray<> const &>)
+
+namespace {
+// Struct_14133c420_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14133c420_a1 {
+    unsigned char _pad_0[0x8];
+    void* unk08;                        // 08
+    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_14133c420_a1) == 0x18, "Struct_14133c420_a1 layout");
+}
+
+namespace {
+// Struct_14133c420_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_14133c420_a2 {
+    void* unk00;                        // 00
+    void* unk08;                        // 08
+    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_14133c420_a2) == 0x18, "Struct_14133c420_a2 layout");
+}
+extern "C" char DAT_141aefba8[];
+extern "C" void std_function_ctor_34f70(void* dst, void* src);  // 141334f70
+
+extern "C" void* sub_14133c420(Struct_14133c420_a1* a1, Struct_14133c420_a2* a2) {
+    a2->unk00 = DAT_141aefba8;
+    a2->unk08 = a1->unk08;
+    std_function_ctor_34f70(&a2->unk10, &a1->unk10);
+    return a2;
+}

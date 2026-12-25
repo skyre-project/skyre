@@ -1,0 +1,411 @@
+// Scaleform__Render__Text__StyledText: the methods of the class, one per function of the original (docs/code-layout.md).
+// Layout: types/Scaleform__Render__Text__StyledText.h
+#include "types/Scaleform__Render__Text__StyledText.h"
+#include "types/StyledTextBuffer.h"
+#include "types/Struct_140dfd750.h"
+#include "types/GFxStyledText.h"
+#include "types/StyledTextContextRecord.h"
+#include "types/ScaleformStyledTextRecord.h"
+#include "types/GFxTextDocView__DocumentText.h"
+#include "types/Struct_140d403b0.h"
+#include <string.h>
+#include "skd_ints.h"
+#include "types/BSTask.h"
+#include <stdint.h>
+#include <stddef.h>
+#include "types/BSScaleformResourceTable.h"
+#include "global_names.h"  // global names
+struct StyledTextBuffer;
+struct StyledTextContextRecord;
+// Opaque_140e3c150_createdRec: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_140e3c150_createdRec;
+namespace {
+// Struct_140e3c150_topRecord: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140e3c150_topRecord {
+    long long unk00;                    // 00
+    long long unk08;                    // 08
+    unsigned char _pad_10[0x28];
+    long long unk38;  // 38
+};
+static_assert(sizeof(Struct_140e3c150_topRecord) == 0x40, "Struct_140e3c150_topRecord layout");
+}
+extern "C" StyledTextContextRecord* sub_140e3e8f0(void* self);
+extern "C" long long* GFxTextAllocator_AllocateParagraph_3bf70(StyledTextContextRecord* x);
+extern "C" void GArrayDataBase_ResizeNoConstruct(void* arr, void* arr2, unsigned long long n);
+extern "C" void GFxTextParagraph_SetFormat_45450(StyledTextBuffer* rec, void* a, void* p);
+struct GFxTextFormat;
+struct IntervalRangeArray;
+struct ScaleformStyledTextRecord;
+namespace {
+// Struct_140e3c730_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140e3c730_unk00 {
+    unsigned char _pad_0[0x10];
+    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140e3c730_unk00) == 0x18, "Struct_140e3c730_unk00 layout");
+}
+// Opaque_140e3c730_dst: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_140e3c730_dst;
+namespace {
+}
+namespace {
+// Struct_140e3c730_para: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140e3c730_para {
+    long long unk00;                    // 00
+    unsigned long long unk08;           // 08
+    unsigned char _pad_10[0x10];
+    unsigned char unk20[0x18];          // 20  src: SHAPE (embedded object: address only)
+    long long unk38;                    // 38
+    unsigned char _pad_40[0x4];
+    unsigned short unk44;  // 44
+    unsigned char _pad_46[0x2];
+};
+static_assert(sizeof(Struct_140e3c730_para) == 0x48, "Struct_140e3c730_para layout");
+}
+extern "C" void GFxTextParagraph_RemoveTermNull(IntervalRangeArray* para);
+extern "C" unsigned long long crt_wcslen(const void* s);
+extern "C" unsigned long long GString_GetLength(void* p);
+extern "C" ScaleformStyledTextRecord* Scaleform_Render_Text_StyledText_AppendNewParagraph(void* doc, void* fmt);
+extern "C" void GRangeDataArray_GPtr_GArrayLH_GRangeData_2_GArrayDefaultPolicy_ExpandRange(IntervalRangeArray* p, long long pos, long long len);
+extern "C" long long GFxTextParagraph_TextBuffer_CreatePosition(void* para, void* ctx, long long pos, long long len);
+extern "C" void TextContainer_SetFormatForRange(void* para, void* ctx, const void* fmt, unsigned long long pos, unsigned long long z);
+extern "C" void GFxTextParagraph_AppendTermNull(void* para, void* ctx, GFxTextFormat* fmt);
+struct BSScaleformResourceTable;
+namespace {
+// Struct_140e3dc20_a2: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140e3dc20_a2 {
+    unsigned char _pad_0[0x18];
+    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140e3dc20_a2) == 0x20, "Struct_140e3dc20_a2 layout");
+}
+typedef uint64_t u64;
+extern "C" void* AppendNode_3c060(void* a1, void* a2);
+extern "C" void Reset_3ccc0(void* p1);
+extern "C" void StyledText_InsertStyledRange(void* a1, BSScaleformResourceTable* a2, void* a3, long long a4, long long a5, unsigned long long a6);
+extern "C" unsigned long long* GFxStyledText_EnsureTermNull(void* a1);
+extern "C" long long StyledText_GetTextLength(void* a1);
+extern "C" char DAT_141b58020;
+namespace {
+
+struct Paragraph {
+    uint16_t* text;
+    uint64_t length;
+    uint64_t unk10;
+    void* style;
+    uint64_t unk20;
+    uint64_t unk28;
+    uint64_t unk30;
+    uint64_t startIndex;
+
+    __forceinline uint16_t* GetCharPtr(uint64_t index) const {
+        if (!text || index >= length)
+            return nullptr;
+        return text + index;
+    }
+
+    __forceinline uint64_t GetContentLength() const {
+        uint64_t len = length;
+        if (len != 0) {
+            if (*GetCharPtr(len - 1) == 0)
+                --len;
+        }
+        return len;
+    }
+};
+
+struct ParaArray {
+    Paragraph** data;
+    uint64_t size;
+    uint64_t capacity;
+};
+
+__forceinline bool IsValidIndex(const ParaArray* arr, int64_t idx) {
+    return arr && idx >= 0 && idx < (int32_t)arr->size;
+}
+
+}
+
+// sub_140e3c150  name: Scaleform::Render::Text::StyledText::AppendNewParagraph  // src: FO4_PDB (?AppendNewParagraph@StyledText@Text@Render@Scaleform@@IEAAPEAVParagraph@234@PEBVParagraphFormat@234@@Z, best candidate within its source file (tools: small pool), confidence: medium: score 8.2, 2.9 above the next one)
+// sub_140e3c150 -- push a new record onto the array at self+0x18 (count +0x20): remember the end pointer of the previous top record
+// (rec->+0x38 + length, trimming a trailing zero u16), create via sub_140e3bf70(sub_140e3e8f0(self)), grow with sub_140e44f80, store,
+// init with sub_140e45450(rec, self->+0x10, p ? p : self->+0x30), rec->+0x38 = remembered end. Returns rec.
+ScaleformStyledTextRecord* Scaleform__Render__Text__StyledText::AppendNewParagraph(Struct_140dfd750* initData /* src: GUESS (low) */) {
+    SKD_FN(140e3c150);
+    GFxStyledText* self /* src: GUESS (high) */ = (GFxStyledText*)this;
+    short* prevEnd = nullptr;  // src: GUESS (medium)
+    if (self->Paragraphs_Size != nullptr) {
+        Struct_140e3c150_topRecord* topRecord = (Struct_140e3c150_topRecord*)((long long**)self->Paragraphs)[(long long)self->Paragraphs_Size - 1];  // src: GUESS (medium)
+        unsigned long long recLen = topRecord->unk08;  // src: GUESS (medium)
+        if (recLen != 0) {
+            unsigned long long trimmedLen = recLen - 1;  // src: GUESS (medium)
+            if (topRecord->unk00 != 0 && trimmedLen < recLen) prevEnd = &((short*)topRecord->unk00)[trimmedLen];
+            if (*prevEnd == 0) recLen = trimmedLen;
+        }
+        prevEnd = (short*)(recLen + topRecord->unk38);
+    }
+    Opaque_140e3c150_createdRec* createdRec = (Opaque_140e3c150_createdRec*)GFxTextAllocator_AllocateParagraph_3bf70(sub_140e3e8f0(self));  // src: GUESS (medium)
+    GArrayDataBase_ResizeNoConstruct(&*(long long*)&self->Paragraphs, &*(long long*)&self->Paragraphs, (long long)self->Paragraphs_Size + 1);
+    ((void**)self->Paragraphs)[(long long)self->Paragraphs_Size - 1] = createdRec;
+    StyledTextBuffer* newRec = (StyledTextBuffer*)((char**)self->Paragraphs)[(long long)self->Paragraphs_Size - 1];  // src: GUESS (high)
+    if (initData == nullptr) initData = (Struct_140dfd750*)self->pDefaultParagraphFormat;
+    GFxTextParagraph_SetFormat_45450(newRec, self->pTextAllocator, initData);  // src: GUESS (low)
+    newRec->unk38 = prevEnd;
+    return (ScaleformStyledTextRecord*)newRec;  // src: GUESS (low)
+}
+
+// sub_140e3c730  name: Scaleform::Render::Text::StyledText::AppendString  // src: FO4_PDB (Scaleform::Render::Text::StyledText::AppendString, grow rv6 G1)
+// sub_140e3c730: Scaleform text-document append. Splits the UTF-16 run [text, text+textLen) at CR/LF boundaries
+// into paragraphs of the document doc (continuing the last paragraph on the first pass), copies each
+// piece in, applies the formats (format/paraFormat) and terminates paragraphs with the document's newline
+// convention (flag bit 1 of doc+0x40 selects CR over LF). Returns the number of characters consumed.
+long long Scaleform__Render__Text__StyledText::AppendString(unsigned short* text /* src: GUESS (high) */, u64 textLen /* src: GUESS (high) */, int noCrLfPairing /* src: GUESS (low) */, Struct_140d403b0* format /* src: GUESS (medium) */, s64 paraFormat /* src: GUESS (medium) */) {
+    SKD_FN(140e3c730);
+    Scaleform__Render__Text__StyledText* doc /* src: GUESS (high) */ = this;
+    int lastChar = 0;  // src: GUESS (medium)
+    unsigned long long remaining = textLen;  // src: GUESS (medium)
+    GFxStyledText* curDoc = (GFxStyledText*)doc;  // src: GUESS (medium)
+    unsigned short* cursor = text;  // src: GUESS (medium)
+    Struct_140e3c730_para* para;  // src: GUESS (medium)
+    long long lastParaStart;  // src: GUESS (medium)
+    long long paraFmt;  // src: GUESS (medium)
+    int firstPass;  // src: GUESS (medium)
+    int nextFirstPass;  // src: GUESS (medium)
+    unsigned long long insertPos;  // src: GUESS (medium)
+    s64 docPos;  // src: GUESS (medium)
+    unsigned short* textEnd;  // src: GUESS (medium)
+    s64 totalChunks;  // src: GUESS (medium)
+    long long consumed;  // src: GUESS (medium)
+    Opaque_140e3c730_dst* dst;  // src: GUESS (medium)
+    unsigned long long chunkLen;  // src: GUESS (medium)
+
+    if (textLen == 0xFFFFFFFFFFFFFFFFULL)
+        remaining = crt_wcslen(text);
+    textEnd = &cursor[remaining];
+    long long paraCount = (long long)curDoc->Paragraphs_Size;  // src: GUESS (medium)
+    long long lastParaIdx = paraCount - 1;  // src: GUESS (medium)
+    if (lastParaIdx < 0 || lastParaIdx >= (int)paraCount) {
+        para = 0;
+        lastParaStart = 0;
+    } else {
+        para = (Struct_140e3c730_para*)((char**)curDoc->Paragraphs)[lastParaIdx];
+        if (!para)
+            lastParaStart = 0;
+        else
+            lastParaStart = para->unk38;
+    }
+    docPos = lastParaStart;
+    ((void (*)(char*, long long, unsigned long long, unsigned short*))(*(const GFxTextDocView__DocumentText_vtbl**)curDoc)->OnTextInserting)((char*)curDoc, lastParaStart, remaining, cursor);
+    paraFmt = paraFormat;
+    firstPass = 0;
+    totalChunks = 0;
+    for (;;) {
+        nextFirstPass = firstPass + 1;
+        if (firstPass || !para) {
+            para = (Struct_140e3c730_para*)Scaleform_Render_Text_StyledText_AppendNewParagraph(curDoc, (void*)paraFmt);
+            insertPos = 0;
+            para->unk38 = lastParaStart;
+        } else {
+            GFxTextParagraph_RemoveTermNull((IntervalRangeArray*)para);
+            insertPos = para->unk08;
+            if (insertPos) {
+                unsigned long long lastIdx = insertPos - 1;  // src: GUESS (medium)
+                unsigned short* lastCharPtr;  // src: GUESS (medium)
+                if (para->unk00 && lastIdx < insertPos)
+                    lastCharPtr = &((unsigned short*)para->unk00)[lastIdx];
+                else
+                    lastCharPtr = 0;
+                if (!*lastCharPtr)
+                    insertPos = lastIdx;
+            }
+            if (!insertPos) {
+                if (paraFmt)
+                    GFxTextParagraph_SetFormat_45450((StyledTextBuffer*)para, curDoc->pTextAllocator, (void*)paraFmt);
+            }
+        }
+        chunkLen = 0;
+        if (!noCrLfPairing && lastChar == 0xD && *cursor == 0xA) {
+            ++cursor;
+            if (!--remaining) {
+                consumed = totalChunks;
+                break;
+            }
+        }
+        if (remaining) {
+            for (;;) {
+                lastChar = cursor[chunkLen];
+                if (lastChar == 0xA)
+                    goto L34;
+                if (lastChar != 0xD) {
+                    if (cursor[chunkLen]) {
+                        if (++chunkLen < remaining)
+                            continue;
+                    }
+                }
+                break;
+            }
+        }
+        if (lastChar == 0xA || lastChar == 0xD) {
+        L34:
+            ++chunkLen;
+        }
+        if (chunkLen) {
+            dst = (Opaque_140e3c730_dst*)GFxTextParagraph_TextBuffer_CreatePosition(para, curDoc->pTextAllocator, insertPos, chunkLen);
+            GRangeDataArray_GPtr_GArrayLH_GRangeData_2_GArrayDefaultPolicy_ExpandRange((IntervalRangeArray*)&para->unk20, insertPos, chunkLen);
+            ++para->unk44;
+        } else {
+            dst = 0;
+        }
+        memcpy(dst, cursor, 2 * chunkLen);
+        cursor += chunkLen;
+        remaining -= chunkLen;
+        if (lastChar == 0xA || lastChar == 0xD) {
+            curDoc = (GFxStyledText*)doc;
+            int newlineChar = 0xA;  // src: GUESS (medium)
+            char docFlags = doc->unk40;  // src: GUESS (medium)
+            if (docFlags & 2)
+                newlineChar = 0xD;
+            if (lastChar != newlineChar) {
+                unsigned long long len2 = para->unk08;  // src: GUESS (medium)
+                if (len2) {
+                    unsigned long long idx2 = len2 - 1;  // src: GUESS (medium)
+                    unsigned short* ptr2;  // src: GUESS (medium)
+                    if (para->unk00 && idx2 < len2)
+                        ptr2 = &((unsigned short*)para->unk00)[idx2];
+                    else
+                        ptr2 = 0;
+                    if (!*ptr2)
+                        len2 = idx2;
+                    if (len2) {
+                        short newlineWide = 0xA;  // src: GUESS (medium)
+                        if (docFlags & 2)
+                            newlineWide = 0xD;
+                        ((short*)para->unk00)[len2 - 1] = newlineWide;
+                        docFlags = doc->unk40;
+                    }
+                }
+                lastChar = 0xA;
+                if (docFlags & 2)
+                    lastChar = 0xD;
+            }
+        } else {
+            curDoc = (GFxStyledText*)doc;
+        }
+        TextContainer_SetFormatForRange(para, curDoc->pTextAllocator, format, insertPos, 0xFFFFFFFFFFFFFFFFULL);
+        docPos += chunkLen + insertPos;
+        consumed = chunkLen + totalChunks;
+        totalChunks += chunkLen;
+        if (cursor < textEnd) {
+            paraFmt = paraFormat;
+            lastParaStart = docPos;
+            firstPass = nextFirstPass;
+            if (lastChar)
+                continue;
+        }
+        paraFmt = paraFormat;
+        break;
+    }
+    int expectedNewline = 0xA;  // src: GUESS (medium)
+    if ((char)curDoc->RTFlags & 2)
+        expectedNewline = 0xD;
+    if (lastChar == expectedNewline)
+        para = (Struct_140e3c730_para*)Scaleform_Render_Text_StyledText_AppendNewParagraph(curDoc, (void*)paraFmt);
+    GFxTextParagraph_AppendTermNull(para, curDoc->pTextAllocator, (GFxTextFormat*)format);
+    if (!(format->unk42 & 0x100))
+        return consumed;  // src: GUESS (low)
+    bool runEmpty = GString_GetLength(&format->unk18) == 0;  // src: GUESS (low)
+    s64 consumedResult = consumed;  // src: GUESS (medium)
+    if (!runEmpty)
+        *(char*)&curDoc->RTFlags |= 1;
+    return consumedResult;  // src: GUESS (low)
+}
+
+// sub_140e3dc20  name: Scaleform::Render::Text::StyledText::CopyStyledText  // src: FO4_PDB (?CopyStyledText@StyledText@Text@Render@Scaleform@@QEBAXPEAV1234@_K1@Z, matched within its source file (tools: small pool), confidence: medium: score 11.6, gap 3.7)
+// sub_140e3dc20: extracts a character range [startPos, endPos) from a source styled text object into a destination styled text object.
+u64* Scaleform__Render__Text__StyledText::CopyStyledText(BSTask* a2, uint64_t a3, uint64_t a4) {
+    SKD_FN(140e3dc20);
+    char* a1 = (char*)this;
+    if (a4 == (uint64_t)-1) {
+        a4 = StyledText_GetTextLength(a1);
+    }
+    uint64_t remLen = a4 - a3;
+    Reset_3ccc0(a2);
+    ((void (*)(char*, uint64_t, uint64_t, char*))(*(BSTask_vtbl**)(a2))->Run)((char*)a2, a3, remLen, &str_Empty_19);
+
+    ParaArray* srcArr = (ParaArray*)(a1 + 0x18);
+    int64_t count = srcArr->size;
+    u64 low = 0;
+    while (count > 0) {
+        s64 half = count >> 1;
+        u64 mid = (uint64_t)half + low;
+        Paragraph* p = srcArr->data[mid];
+        uint64_t start = p->startIndex;
+        if ((a3 >= start && a3 < start + p->length) || (int32_t)start - (int32_t)a3 >= 0) {
+            count = half;
+        } else {
+            low = mid + 1;
+            count += -1 - half;
+        }
+    }
+
+    if (low < srcArr->size) {
+        Paragraph* p0 = srcArr->data[low];
+        uint64_t start0 = p0->startIndex;
+        if ((a3 >= start0 && a3 < start0 + p0->length) || (int32_t)start0 - (int32_t)a3 == 0) {
+            ptrdiff_t idx = (int32_t)low;
+            Paragraph* p = srcArr->data[idx];
+            uint64_t offsetInPara = a3 - p->startIndex;
+            if (IsValidIndex(srcArr, idx)) {
+                if (offsetInPara != 0) {
+                    char* newPara = (char*)Scaleform_Render_Text_StyledText_AppendNewParagraph(a2, p->style);
+                    uint64_t len = p->GetContentLength();
+                    uint64_t copyLen = len - offsetInPara;
+                    if (copyLen >= remLen)
+                        copyLen = remLen;
+                    BSScaleformResourceTable* alloc = (BSScaleformResourceTable*)sub_140e3e8f0(a2);
+                    StyledText_InsertStyledRange(newPara, alloc, p, offsetInPara, 0, copyLen);
+                    remLen -= copyLen;
+                    if (idx < (int64_t)srcArr->size)
+                        ++idx;
+                }
+                while (idx >= 0 && idx < (int32_t)srcArr->size && remLen != 0) {
+                    Paragraph* cur = srcArr->data[idx];
+                    uint64_t len = cur->GetContentLength();
+                    if (len > remLen) {
+                        char* newPara = (char*)Scaleform_Render_Text_StyledText_AppendNewParagraph(a2, cur->style);
+                        BSScaleformResourceTable* alloc = (BSScaleformResourceTable*)sub_140e3e8f0(a2);
+                        StyledText_InsertStyledRange(newPara, alloc, cur, 0, 0, remLen);
+                        break;
+                    }
+                    AppendNode_3c060(a2, cur);
+                    remLen -= len;
+                    if (idx < (int64_t)srcArr->size)
+                        ++idx;
+                }
+            }
+        }
+    }
+
+    ParaArray* dstArr = (ParaArray*)((Struct_140e3dc20_a2*)a2)->unk18;
+    int64_t dstSize = dstArr->size;
+    s64 lastIdx = dstSize - 1;
+    if (lastIdx >= 0 && lastIdx < (int32_t)dstSize) {
+        Paragraph* lastPara = dstArr->data[lastIdx];
+        if (lastPara) {
+            uint64_t len = lastPara->length;
+            if (len != 0) {
+                uint16_t* chPtr = lastPara->GetCharPtr(len - 1);
+                uint16_t ch = *chPtr;
+                if (ch == 0x0D || ch == 0x0A) {
+                    Scaleform_Render_Text_StyledText_AppendNewParagraph(a2, lastPara->style);
+                }
+            }
+        }
+    }
+
+    u64* res = GFxStyledText_EnsureTermNull(a2);
+    if (a1[0x40] & 1) {
+        ((char*)a2)[0x40] |= 1;
+    }
+    return res;
+}

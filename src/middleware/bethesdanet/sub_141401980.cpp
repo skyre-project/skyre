@@ -1,0 +1,46 @@
+// name: bnet::Mods::ConvertStatsData  // src: GUESS (confidence: high) (ConvertStatsData: writes *a3=0, then chains field conversions (bookmarks..rating) via bnet::Json::ReadNumberMember, stopping on first failure)
+// ConvertStatsData: writes *a3=0, then chains field conversions (bookmarks..rating) via sub_141448370, stopping on first failure.
+
+namespace {
+// Struct_141401980_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141401980_a2 {
+    unsigned char _pad_0[0x8];
+    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
+    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    unsigned char unk30[0x8];           // 30  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_141401980_a2) == 0x38, "Struct_141401980_a2 layout");
+}
+extern "C" bool bnet_Json_ReadNumberMember(void* ctx, const char* name, void* out, bool flag, bool flag2);  // 141448370
+
+extern "C" bool sub_141401980(void* a1, Struct_141401980_a2* stats /* src: GUESS (medium) */, long long* out /* src: GUESS (medium) */, void* a4) {
+    void* v[5];
+    v[2] = out;
+    *out = 0;
+    v[1] = a1;
+    v[3] = a4;
+    v[0] = "ConvertStatsData";
+    bool result = bnet_Json_ReadNumberMember(v, "bookmarks", stats, false, false);
+    if (result) {
+        result = bnet_Json_ReadNumberMember(v, "downloads", &stats->unk08, false, false);
+        if (result) {
+            result = bnet_Json_ReadNumberMember(v, "enableds", &stats->unk10, false, false);
+            if (result) {
+                result = bnet_Json_ReadNumberMember(v, "likes", &stats->unk18, false, false);
+                if (result) {
+                    result = bnet_Json_ReadNumberMember(v, "subscribes", &stats->unk20, false, false);
+                    if (result) {
+                        result = bnet_Json_ReadNumberMember(v, "views", &stats->unk28, false, false);
+                        if (result) {
+                            return bnet_Json_ReadNumberMember(v, "rating", &stats->unk30, true, false);
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return result;
+}

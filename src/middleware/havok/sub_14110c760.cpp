@@ -1,0 +1,45 @@
+// name: hkpRayCastQueryJobQueueUtils::registerWithJobQueue  // src: GUESS (confidence: medium) (fills the job type table with its pop and finish functions and registers it for job type 8)
+extern "C" __int64 sub_140bf9680(__int64, int, void*);
+extern "C" void hkpRayCastQueryJobQueueUtils_popRayCastQueryJob();  // 141124990
+extern "C" int hkpRayCastQueryJobQueueUtils_finishRayCastQueryJob(void* a1, void* a2, char* a3, char* a4);  // 141124a70
+extern "C" void hkCpuShapeRayCastJob();  // 1411262c0
+extern "C" void hkCpuWorldRayCastJob();  // 141126b40
+extern "C" int hkCpuKdTreeBuildJobFast(void* lpCriticalSection, __int64 a2);  // 141127860
+extern "C" void hkCpuKdTreeBuildFastDistributedJob();  // 141127960
+extern "C" unsigned int hkCpuKdTreeBuildFastDistributedSubJob(void* a1, char* a2);  // 141127d30
+extern "C" unsigned int hkCpuKdTreeBuildSetupJob(void* self, char* a2);  // 141127720
+extern "C" void hkCpuKdTreeBuildCoordinatorJob();  // 1411274f0
+extern "C" long long hkCpuAutoRayBundleJob(void* p, char* a2);  // 141127f70
+extern "C" void* DAT_14333adc0[];
+
+namespace {
+struct Pair16 {
+    void* lo;
+    void* hi;
+};
+struct Desc {
+    void* p;
+    unsigned n;
+    unsigned pad;
+    void* f0;
+    void* f1;
+};
+}
+
+// Builds a 2-entry descriptor and fills the 8-slot dispatch table at DAT_14333adc0, then calls sub_140bf9680.
+extern "C" __int64 sub_14110c760(__int64 a1) {
+    Desc v4;
+    v4.p = &DAT_14333adc0[0];
+    v4.n = 8;
+    v4.f0 = (void*)&hkpRayCastQueryJobQueueUtils_popRayCastQueryJob;
+    v4.f1 = (void*)&hkpRayCastQueryJobQueueUtils_finishRayCastQueryJob;
+    DAT_14333adc0[0] = (void*)&hkCpuShapeRayCastJob;
+    DAT_14333adc0[1] = (void*)&hkCpuWorldRayCastJob;
+    DAT_14333adc0[2] = (void*)&hkCpuKdTreeBuildJobFast;
+    DAT_14333adc0[3] = (void*)&hkCpuKdTreeBuildFastDistributedJob;
+    DAT_14333adc0[4] = (void*)&hkCpuKdTreeBuildFastDistributedSubJob;
+    DAT_14333adc0[5] = (void*)&hkCpuKdTreeBuildSetupJob;
+    DAT_14333adc0[6] = (void*)&hkCpuKdTreeBuildCoordinatorJob;
+    DAT_14333adc0[7] = (void*)&hkCpuAutoRayBundleJob;
+    return sub_140bf9680(a1, 3, &v4);
+}

@@ -1,0 +1,20 @@
+// name: hkCpuWorldRayCastCollector::addLeaf  // src: HAVOK_SDK (slot of the vtable at +16 of hkCpuWorldRayCastCollector; the class has there hkCpuWorldRayCastCollector::addLeaf there (same slot count); `this` is the subobject at that offset)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_141126790: forwards (this-0x10, &local, *(a2+0x20)) to sub_141126850, returns *(float*)(a1+0x18).
+#include "types/hkCpuWorldRayCastCollector.h"
+
+namespace {
+// Struct_141126790_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141126790_a2 {
+    unsigned char _pad_0[0x20];
+    unsigned long long unk20;  // 20
+};
+static_assert(sizeof(Struct_141126790_a2) == 0x28, "Struct_141126790_a2 layout");
+}
+extern "C" void hkCpuWorldRayCastCollector_testCollidable(void* self, void* out, unsigned long long v);  // 141126850
+
+extern "C" float sub_141126790(hkCpuWorldRayCastCollector* self, Struct_141126790_a2* leaf) {
+    char castResult;
+    hkCpuWorldRayCastCollector_testCollidable((char*)self - 0x10, &castResult, leaf->unk20);
+    return self->unk18;
+}

@@ -1,0 +1,92 @@
+// name: bnet::Callback::CopyToHeap_1412bc6d0  // src: EXE (RTTI: vtable slot 3 of bnet::Callback<>)
+// locals: src: GUESS (confidence: medium) (named from their use)
+#include <intrin.h>
+// Builds bnet VerifiedCreatorCheckResponse CallbackImpl (0x4C8 bytes), moves source pair, returns {obj, invoker} via a2.
+#include <windows.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_1412bc6d0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1412bc6d0_obj {
+    char* unk00;                        // 00
+    long long unk08;                    // 08
+    long long unk10;                    // 10
+    unsigned char unk18[0x60];          // 18  src: SHAPE (embedded object: address only)
+    long long unk78;                    // 78
+    unsigned char unk80;                // 80
+    unsigned char _pad_81[0x7];
+    long long unk88;                    // 88
+    long long unk90;                    // 90
+    unsigned char _pad_98[0x8];
+    long long unkA0;                    // A0
+    unsigned char unkA8;                // A8
+    unsigned char _pad_A9[0x207];
+    long long unk2B0;                   // 2B0
+    unsigned char unk2B8;               // 2B8
+    unsigned char _pad_2B9[0x1FF];
+    long long unk4B8;                   // 4B8
+    unsigned char unk4C0;               // 4C0
+    unsigned char _pad_4C1[0x7];
+};
+static_assert(sizeof(Struct_1412bc6d0_obj) == 0x4C8, "Struct_1412bc6d0_obj layout");
+}
+
+namespace {
+struct Pair {
+    long long a;
+    void (*f)(long long);
+};
+}
+
+extern "C" void* (*DAT_143356368)(unsigned int);
+extern "C" char DAT_141add9a8[];
+extern "C" char DAT_141add9c8[];
+extern "C" void* bnet_DeleteObject_baca0(void* p);  // 1412baca0
+
+extern "C" long long* sub_1412bc6d0(long long* a1, long long* out /* src: GUESS (medium) */) {
+    Struct_1412bc6d0_obj* obj = (Struct_1412bc6d0_obj*)g_bnet_ModDetails_dtor_pItem(0x4C8);
+    obj->unk00 = DAT_141add9a8;
+    long long* movedPair;
+    unsigned char cleanupFlags;
+    long long unk08;
+    Pair p12;
+    Pair p10;
+    long long callable = a1[1];
+    if (callable) {
+        movedPair = (long long*)(*(void* (**)(void*, void*, void*, unsigned, int))(*(char**)callable + 0x10))(
+            (void*)callable, &p12, &obj->unk18, 0x60u, 0);
+        cleanupFlags = 4;
+        unk08 = *movedPair;
+    } else {
+        p10.f = 0;
+        movedPair = (long long*)&p10;
+        cleanupFlags = 8;
+        unk08 = 0;
+    }
+    obj->unk08 = unk08;
+    obj->unk10 = movedPair[1];
+    movedPair[0] = 0;
+    movedPair[1] = 0;
+    if (cleanupFlags & 8) {
+        cleanupFlags &= ~8u;
+        if (p10.f) p10.f(p10.a);
+    }
+    if ((cleanupFlags & 4) && p12.f) p12.f(p12.a);
+    obj->unk78 = -1;
+    obj->unk80 = 0;
+    obj->unk88 = 0;
+    obj->unk90 = -1;
+    obj->unkA0 = 0;
+    obj->unkA8 = 0;
+    obj->unk2B0 = 0;
+    obj->unk2B8 = 0;
+    obj->unk4B8 = 0;
+    obj->unk4C0 = 0;
+    _ReadWriteBarrier();
+    obj->unk78 = a1[0xF];
+    obj->unk4B8 = a1[0x97];
+    obj->unk00 = DAT_141add9c8;
+    *(char**)out = (char*)obj;
+    ((void**)out)[1] = (void*)&bnet_DeleteObject_baca0;
+    return out;
+}

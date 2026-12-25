@@ -1,0 +1,20 @@
+// name: BSScript_FindNameBucket  // src: GUESS (confidence: low) (scans bucket table at +0x30, case-insensitive _stricmp on tagged names, returns first hit)
+#include "types/Struct_141492010.h"
+#include <string.h>
+// Scans the bucket table at this+0x30 (count from this+0x20) for a case-insensitive name match; returns the first hit.
+#include <stddef.h>
+extern "C" __declspec(dllimport) int __cdecl _stricmp(const char*, const char*);
+
+extern "C" unsigned long long* sub_141496840(Struct_141492010* self /* src: GUESS (high) */, const char* name /* src: GUESS (high) */) {
+    unsigned long long* bucket = (unsigned long long*)self->unk30;  // src: GUESS (medium) bucket table base
+    unsigned long long* found = 0;  // src: GUESS (high) first match, null if none
+    unsigned long long* end = &bucket[(self->unk20 >> 2) & 0x3f];  // src: GUESS (medium) one past last bucket
+    for (; bucket != end; ++bucket) {
+        if (found)
+            break;
+        // Low bit of each bucket entry is a flag; mask it off before comparing the name.
+        if (!_stricmp((const char*)(*bucket & 0xFFFFFFFFFFFFFFFEull), name))
+            found = bucket;
+    }
+    return found;  // src: GUESS (low)
+}

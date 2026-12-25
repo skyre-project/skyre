@@ -1,0 +1,159 @@
+// BGSBtrDB__OutputModelInfoFunctor: the methods of the class, one per function of the original (docs/code-layout.md).
+// Layout: types/BGSBtrDB__OutputModelInfoFunctor.h
+#include "types/BGSBtrDB__OutputModelInfoFunctor.h"
+#include "types/NiRefObject.h"
+#include <intrin.h>
+#include <stdint.h>
+#include "global_names.h"  // global names
+namespace {
+struct Struct_140511e10_owner;
+}
+namespace {
+// Struct_140511e10_p: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140511e10_p {
+    unsigned char _pad_0[0x28];
+    Struct_140511e10_owner* unk28;  // 28
+};
+static_assert(sizeof(Struct_140511e10_p) == 0x30, "Struct_140511e10_p layout");
+}
+namespace {
+// Struct_140511e10_p_2: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140511e10_p_2 {
+    unsigned char _pad_0[0x8];
+    unsigned int unk08;  // 08
+    unsigned char _pad_C[0x4];
+    char* unk10;  // 10
+    unsigned char _pad_18[0x60];
+    float unk78;  // 78
+    unsigned char _pad_7C[0x4];
+};
+static_assert(sizeof(Struct_140511e10_p_2) == 0x80, "Struct_140511e10_p_2 layout");
+}
+namespace {
+// Struct_140511e10_entryPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140511e10_entryPtr {
+    unsigned char _pad_0[0xC];
+    unsigned int unk0C;  // 0C
+};
+static_assert(sizeof(Struct_140511e10_entryPtr) == 0x10, "Struct_140511e10_entryPtr layout");
+}
+namespace {
+struct Struct_140511e10_ctx;
+}
+namespace {
+// Struct_140511e10_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140511e10_ctx {
+    void* unk00;                        // 00
+    unsigned char unk08[0x184];         // 08  src: SHAPE (embedded object: address only)
+    unsigned int unk18C;                // 18C
+};
+static_assert(sizeof(Struct_140511e10_ctx) == 0x190, "Struct_140511e10_ctx layout");
+}
+namespace {
+// Struct_140511e10_ctxSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140511e10_ctxSlot {
+    Struct_140511e10_ctx* unk00;  // 00
+};
+static_assert(sizeof(Struct_140511e10_ctxSlot) == 0x8, "Struct_140511e10_ctxSlot layout");
+}
+namespace {
+// Struct_140511e10_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140511e10_owner {
+    unsigned char _pad_0[0x18];
+    void* unk18;  // 18
+};
+static_assert(sizeof(Struct_140511e10_owner) == 0x20, "Struct_140511e10_owner layout");
+}
+namespace {
+}
+extern "C" void sub_140514ca0(char* base, char* val, unsigned int param3);
+extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);
+extern "C" unsigned int NiBinaryStream_PutS(void* a1, char* a2);
+extern "C" char DAT_1420b3360[];
+extern "C" char* DAT_1431fd0e8;
+namespace {
+struct EntryPtr {
+    char* p;
+    __forceinline EntryPtr(char* e) : p(e) {
+        _InterlockedIncrement((volatile long*)(e + 0xC));
+    }
+    __forceinline ~EntryPtr() {
+        if (p) {
+            char* mgr = BSResource_EntryDB_BGSBtrDB_DB_pInstance;  // src: GUESS (medium)
+            long curCount = *(volatile long*)(p + 0xC);  // src: GUESS (low)
+            for (;;) {
+                long prevCount = curCount;  // src: GUESS (low)
+                if (curCount == 0x30000001) {
+                    curCount = _InterlockedCompareExchange((volatile long*)(p + 0xC), 0x40000000, 0x30000001);
+                    if (curCount == 0x30000001) {
+                        char* base = mgr + 0x1F8;  // src: GUESS (low)
+                        sub_140514ca0(base, p, *(unsigned int*)(base + 0x30) + 1);
+                        break;
+                    }
+                } else {
+                    curCount = _InterlockedCompareExchange((volatile long*)(p + 0xC), curCount - 1, curCount);
+                    if (curCount == prevCount)
+                        break;
+                }
+            }
+        }
+    }
+};
+
+struct NodePtr {
+    char* p;
+    __forceinline NodePtr(char* n) : p(n) {
+        if (n)
+            _InterlockedIncrement((volatile long*)(n + 8));
+    }
+    __forceinline ~NodePtr() {
+        if (_InterlockedExchangeAdd((volatile long*)(p + 8), -1) == 1) {
+            ((NiRefObject*)p)->DeleteThis();
+        }
+    }
+};
+}
+
+// sub_140511e10  name: BGSBtrDB::OutputModelInfoFunctor::operator()  // src: LE_MAP (??ROutputModelInfoFunctor@BGSBtrDB@@QAE?AW4ForEachResult@BSContainer@@ABUID@BSResource@@ABV?$BSTSmartPointer@V?$Entry@PAVBGSTerrainChunk@@UCArgs@?$EntryDBTraits@UDBTraits@BGSBtrDB@@V?$EntryDB@UDBTraits@BGSBtrDB@@@BSResource@@@BSResource@@@BSResource@@UHandleOPol@?$EntryDBTraits@UDBTraits@BGSBtrDB@@V?$EntryDB@UDBTraits@BGSBtrDB@@@BSResource@@@2@@@@Z, matched within its source file (tools: small pool), confidence: medium: score 10.8, gap 4.5)
+// sub_140511e10: table visitor formatting and logging node info
+void BGSBtrDB__OutputModelInfoFunctor::sub_140511e10(void* ctxSlot__p) {
+    SKD_FN(140511e10);
+    BGSBtrDB__OutputModelInfoFunctor* table /* src: GUESS (medium) */ = this;
+    Struct_140511e10_ctxSlot* ctxSlot /* src: GUESS (medium) */ = (Struct_140511e10_ctxSlot*)ctxSlot__p;
+    // spin-acquire the table's lock word (low 31 bits hold the reader count)
+    long lockWord = table->unk1C;  // src: GUESS (medium)
+    long expectedWord;  // src: GUESS (medium)
+    do {
+        expectedWord = lockWord & 0x7FFFFFFF;
+        lockWord = _InterlockedCompareExchange((volatile long*)&table->unk1C, expectedWord + 1, expectedWord);
+    } while (lockWord != expectedWord);
+
+    unsigned int entryIdx = 0;  // src: GUESS (medium)
+    if (table->unk08 > 0) {
+        do {
+            Struct_140511e10_entryPtr* entryPtr = (Struct_140511e10_entryPtr*)((char**)table->unk00)[entryIdx];  // src: GUESS (medium)
+            if (entryPtr && (char*)entryPtr != g_BSResource_EntryDB_FindOrCreateEntry_12f80_pEntry) {
+                unsigned int entryState = (entryPtr->unk0C & 0x70000000u) + 0xD0000000u;  // src: GUESS (low)
+                if ((entryState & 0xEFFFFFFFu) == 0) {
+                    EntryPtr entryGuard(((char**)table->unk00)[entryIdx]);  // src: GUESS (low)
+                    Struct_140511e10_ctx* ctx = ctxSlot->unk00;  // src: GUESS (medium)
+                    Struct_140511e10_owner* owner = ((Struct_140511e10_p*)entryGuard.p)->unk28;  // src: GUESS (low)
+                    NodePtr nodeRef((char*)owner->unk18);  // src: GUESS (low)
+                    unsigned int refCount = ((Struct_140511e10_p_2*)nodeRef.p)->unk08;  // src: GUESS (medium)
+                    if (refCount > ctx->unk18C) {
+                        const char* nodeName = ((Struct_140511e10_p_2*)nodeRef.p)->unk10;  // src: GUESS (medium)
+                        if (!nodeName)
+                            nodeName = "unnamed node";
+                        crt_sprintf_s_18990((char*)&ctx->unk08, 0x184, "\t%4d\t%s\t%.02f\r\n", refCount, nodeName, ((Struct_140511e10_p_2*)nodeRef.p)->unk78);  // src: GUESS (low)
+                        if (ctx->unk00)
+                            NiBinaryStream_PutS(ctx->unk00, (char*)&ctx->unk08);
+                    }
+                }
+            }
+            ++entryIdx;
+        } while (entryIdx < table->unk08);
+    }
+
+    _InterlockedDecrement((volatile long*)&table->unk1C);
+    _mm_mfence();
+}

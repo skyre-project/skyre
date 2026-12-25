@@ -1,0 +1,41 @@
+// name: bnet::Mods::NewSearchContentListRequest_1412d96f0  // src: GUESS (confidence: medium) (allocates 0x23040 bytes and constructs the request; class from error text of SearchContentRequest)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// Allocates a 0x23040 block, packs a1's (ptr, refcounted holder) pair into a stack record, and forwards to sub_1413671e0.
+#include <windows.h>
+#include <intrin.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_1412d96f0_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1412d96f0_v7 {
+    unsigned char _pad_0[0x8];
+    int unk08;  // 08
+};
+static_assert(sizeof(Struct_1412d96f0_v7) == 0xC, "Struct_1412d96f0_v7 layout");
+}
+
+extern "C" void* (*DAT_143356368)(unsigned int size);
+extern "C" void* sub_1413671e0(void* a1, __int64* a2, char* a3, const wchar_t* a4);
+
+namespace {
+struct Pair16 {
+    long long lo;
+    long long hi;
+};
+}
+
+extern "C" long long sub_1412d96f0(long long* a1, char* a2, const wchar_t* a3) {
+    void* memory = g_bnet_ModDetails_dtor_pItem(0x23040);
+    Struct_1412d96f0_v7* v7 = (Struct_1412d96f0_v7*)a1[1];
+    Pair16 pair;
+    pair.lo = 0;
+    pair.hi = 0;
+    if (v7) {
+        _InterlockedIncrement((volatile long*)&v7->unk08);
+        v7 = (Struct_1412d96f0_v7*)a1[1];
+    }
+    long long v9 = a1[0];
+    pair.hi = (long long)v7;
+    pair.lo = v9;
+    return (long long)sub_1413671e0(memory, (__int64*)&pair, a2, a3);
+}

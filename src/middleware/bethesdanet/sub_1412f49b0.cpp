@@ -1,0 +1,16 @@
+// name: std::_Uninitialized_copy<0x58>  // src: GUESS (confidence: high) (for each 0x58-byte record in [a2,a3), call BSPlatform::StringRecord58::StringRecord58_Copy(dst, src) and advance dst; returns end dst)
+// sub_1412f49b0: for each 0x58-byte record in [a2,a3), call sub_1412f4160(dst, src) and advance dst; returns end dst.
+extern "C" void sub_1412f4160(void*, void*);
+
+extern "C" char* sub_1412f49b0(long long unusedArg /* src: GUESS (low) */, char* a2, char* a3, char* object /* src: GUESS (low) */) {
+    char* i;
+    try {
+        for (i = a2; i != a3; i += 0x58) {
+            sub_1412f4160(object, i);
+            object += 0x58;
+        }
+    } catch (...) {
+        throw;
+    }
+    return object;
+}

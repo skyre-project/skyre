@@ -1,0 +1,37 @@
+// name: bnet_std::Functional::Callable::Clone_141409140  // src: GUESS (confidence: medium) (allocates 0x18 bytes and copies the 32-bit number and the pointer)
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_141409140_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141409140_a1 {
+    unsigned char _pad_0[0x8];
+    unsigned int unk08;  // 08
+    unsigned char _pad_C[0x4];
+    unsigned int unk10;  // 10
+};
+static_assert(sizeof(Struct_141409140_a1) == 0x14, "Struct_141409140_a1 layout");
+}
+
+namespace {
+// Struct_141409140_r: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141409140_r {
+    unsigned char _pad_0[0x8];
+    unsigned int unk08;  // 08
+    unsigned char _pad_C[0x4];
+    unsigned int unk10;  // 10
+};
+static_assert(sizeof(Struct_141409140_r) == 0x14, "Struct_141409140_r layout");
+}
+extern "C" void* (*DAT_143356368)(unsigned int);
+extern "C" char DAT_141b10480[];
+extern "C" char DAT_141b105e8[];
+
+extern "C" void* sub_141409140(Struct_141409140_a1* a1) {
+    Struct_141409140_r* r = (Struct_141409140_r*)g_bnet_ModDetails_dtor_pItem(0x18);
+    void* volatile* vp = (void* volatile*)r;
+    *vp = DAT_141b10480;
+    *vp = DAT_141b105e8;
+    r->unk08 = a1->unk08;
+    r->unk10 = a1->unk10;
+    return r;
+}

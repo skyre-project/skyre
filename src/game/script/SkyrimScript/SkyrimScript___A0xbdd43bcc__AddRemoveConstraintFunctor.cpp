@@ -1,0 +1,160 @@
+// SkyrimScript___A0xbdd43bcc__AddRemoveConstraintFunctor: the methods of the class, one per function of the original (docs/code-layout.md).
+// Layout: types/SkyrimScript___A0xbdd43bcc__AddRemoveConstraintFunctor.h
+#include "types/BSStorage.h"
+#include "polymorphic_object.h"
+#include "types/BSScript__IVirtualMachine.h"
+#include "types/Struct_140a43b40.h"
+#include "types/Struct_140a23420.h"
+#include "types/SkyrimScript__DelayFunctor.h"
+#include "types/SkyrimScript___A0xbdd43bcc__AddRemoveConstraintFunctor.h"
+#include "types/SkyrimVM.h"
+#include <intrin.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140a23590_oldRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140a23590_oldRef {
+    char* unk00;                        // 00
+    int unk08;                          // 08
+    unsigned char _pad_C[0x4];
+};
+static_assert(sizeof(Struct_140a23590_oldRef) == 0x10, "Struct_140a23590_oldRef layout");
+}
+
+namespace {
+// Struct_140a23420_stream: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140a23420_stream {
+    unsigned char _pad_0[0x10];
+    void* unk10;                        // 10
+    char unk18;                         // 18
+    unsigned char _pad_19[0x7];
+};
+static_assert(sizeof(Struct_140a23420_stream) == 0x20, "Struct_140a23420_stream layout");
+}
+struct Stream;
+extern "C" int BSStorage_PrepareStreamBuffer(Stream* s, unsigned long long n);  // 1402fec00
+extern "C" char sub_1409d1ad0(char* s, char* p);
+extern "C" int Stream_WriteStringWithLength(char* s, void* p, int z);  // 1402fedf0
+extern "C" long long BinaryWriter_WriteFloat(void* a1, float a2);  // 140a29800
+extern "C" unsigned char SkyrimScript_LoadObjectReferenceHandle(char* a1, void* a2);  // 1409d1b80
+extern "C" unsigned ReadLengthPrefixedString_2ea70(char* a1, void* a2, char a3);  // 140a2ea70
+extern "C" SkyrimVM* DAT_1421a36e0;
+struct BSStringPool__Entry;
+extern "C" void SkyrimScript_DelayFunctor_dtor_b2650(void** a);  // 1409b2650
+extern "C" void BSFixedString_Release(BSStringPool__Entry* str);  // 140eb1100
+extern "C" void operator_delete_sized(void**);  // 1415a743c
+
+// sub_140a23420  name: SkyrimScript::`anonymous namespace'::AddRemoveConstraintFunctor::Save  // src: LE_MAP (?Save@AddRemoveConstraintFunctor@?A0xb57ff8e7@SkyrimScript@@UBE_NAAVBSStorage@@@Z, grow rv6 G3)
+// Validates a2 against a1's fields, then emits one flag byte into a2's buffer (or delegates via vtable +0x28).
+char SkyrimScript___A0xbdd43bcc__AddRemoveConstraintFunctor::WriteFlagIfMatching(char* stream /* src: GUESS (low) */) {
+    SKD_FN(140a23420);
+    bool flag;  // src: GUESS (medium) (cached entry+0x48 flag written to the output)
+    // Every check must pass before the flag is considered for output.
+    if (((SkyrimScript__DelayFunctor*)this)->Save(stream) && sub_1409d1ad0(stream, (char*)&this->unk38[0]) && sub_1409d1ad0(stream, (char*)&this->unk3C[0]) && !Stream_WriteStringWithLength(stream, *(void**)&this->refANode, 0) && !Stream_WriteStringWithLength(stream, *(void**)&this->refBNode, 0) && !BinaryWriter_WriteFloat(stream, this->unk10) && !BinaryWriter_WriteFloat(stream, this->unk14) && !BinaryWriter_WriteFloat(stream, this->unk18) && !BinaryWriter_WriteFloat(stream, this->unk1C) && !BinaryWriter_WriteFloat(stream, this->unk20) && !BinaryWriter_WriteFloat(stream, this->unk24)) {
+        flag = this->unk48 != 0;
+        // Buffered path when the stream has a write buffer; otherwise delegate via vtable.
+        if (((Struct_140a23420_stream*)stream)->unk18 && ((Struct_140a23420_stream*)stream)->unk10) {
+            if (!BSStorage_PrepareStreamBuffer((Stream*)stream, 1ull)) {
+                Struct_140a23420* buffer = (Struct_140a23420*)*(char**)&((Struct_140a23420_stream*)stream)->unk10;  // src: GUESS (medium) (context field at +0x10 holds the write buffer)
+                Struct_140a43b40* dst = buffer->unk10;  // src: GUESS (medium) (write cursor inside the buffer)
+                dst->unk00 = flag;
+                (*(char**)&buffer->unk10)++;
+                return 1;
+            }
+        } else if (!((BSStorage*)stream)->Write(1, (const void*)&flag)) {
+            return 1;
+        }
+    }
+    return 0;
+}
+
+// sub_140a23590  name: SkyrimScript::`anonymous namespace'::AddRemoveConstraintFunctor::Load  // src: LE_MAP (?Load@AddRemoveConstraintFunctor@?A0xb57ff8e7@SkyrimScript@@MAE_NABVBSStorage@@I@Z, grow rv6 G3)
+// Deserialize transform/flag record from reader a2 into a1; swaps refcounted ref at a1+0x40. Returns success.
+unsigned int SkyrimScript___A0xbdd43bcc__AddRemoveConstraintFunctor::sub_140a23590(char* reader /* src: GUESS (medium) */) {
+    SKD_FN(140a23590);
+    unsigned char succeeded;  // src: GUESS (medium) return value in al
+    unsigned char flagByte;  // src: GUESS (medium) byte read into this+0x48
+    float field10;  // src: GUESS (low) float stored at this+0x10
+    float field14;  // src: GUESS (low) float stored at this+0x14
+    float field18;  // src: GUESS (low) float stored at this+0x18
+    float field1C;  // src: GUESS (low) float stored at this+0x1C
+    float field20;  // src: GUESS (low) float stored at this+0x20
+    float field24[6];  // src: GUESS (low) floats; field24[0] goes to this+0x24
+    unsigned char flagValue;  // src: GUESS (low) raw byte read from reader
+
+    if (!((SkyrimScript__DelayFunctor*)this)->ReadFormID((BSStorage*)reader) || !SkyrimScript_LoadObjectReferenceHandle(reader, &this->unk38[0]) || !SkyrimScript_LoadObjectReferenceHandle(reader, &this->unk3C[0]) || ReadLengthPrefixedString_2ea70(reader, &this->refANode, 0) || ReadLengthPrefixedString_2ea70(reader, &this->refBNode, 0) || ((BSStorage*)reader)->Read(4, (void*)&field10))
+        goto fail;
+    this->unk10 = field10;
+    if (reader[0xC])
+        *(unsigned int*)&this->unk10 = _byteswap_ulong((*(unsigned*)&this->unk10));
+
+    if (((BSStorage*)reader)->Read(4, (void*)&field14))
+        goto fail;
+    this->unk14 = field14;
+    if (reader[0xC])
+        *(unsigned int*)&this->unk14 = _byteswap_ulong((*(unsigned*)&this->unk14));
+
+    if (((BSStorage*)reader)->Read(4, (void*)&field18))
+        goto fail;
+    this->unk18 = field18;
+    if (reader[0xC])
+        *(unsigned int*)&this->unk18 = _byteswap_ulong((*(unsigned*)&this->unk18));
+
+    if (((BSStorage*)reader)->Read(4, (void*)&field1C))
+        goto fail;
+    this->unk1C = field1C;
+    if (reader[0xC])
+        *(unsigned int*)&this->unk1C = _byteswap_ulong((*(unsigned*)&this->unk1C));
+
+    if (((BSStorage*)reader)->Read(4, (void*)&field20))
+        goto fail;
+    this->unk20 = field20;
+    if (reader[0xC])
+        *(unsigned int*)&this->unk20 = _byteswap_ulong((*(unsigned*)&this->unk20));
+
+    if (((BSStorage*)reader)->Read(4, (void*)&field24[0]))
+        goto fail;
+    this->unk24 = field24[0];
+    if (reader[0xC])
+        *(unsigned int*)&this->unk24 = _byteswap_ulong((*(unsigned*)&this->unk24));
+
+    if (((BSStorage*)reader)->Read(1, (void*)&flagValue))
+        goto fail;
+    flagByte = flagValue;
+    succeeded = 1;
+    goto join;
+
+fail:
+    succeeded = 0;
+    flagByte = 0;
+
+join:
+    this->unk48 = flagByte != 0;
+    {
+        SkyrimVM* vm = GameVM_pInstance;  // src: GUESS (medium) global VM singleton
+        Struct_140a23590_oldRef* oldRef = (Struct_140a23590_oldRef*)this->unk40;  // src: GUESS (low)
+        BSScript__IVirtualMachine* newRef = vm->impl;  // src: GUESS (low) refcounted ref loaded from VM+0x210
+        if ((char*)newRef != (char*)oldRef) {
+            if (newRef)
+                _InterlockedIncrement((volatile long*)&newRef->_refCount);
+            this->unk40 = newRef;
+            if (oldRef && _InterlockedExchangeAdd((volatile long*)&oldRef->unk08, -1) == 1)
+                ((PolymorphicObject*)oldRef)->DeletingDtor(1);
+        }
+    }
+    return (unsigned int)(unsigned char)(succeeded);
+}
+
+// sub_140a28d50  name: SkyrimScript::`anonymous namespace'::AddRemoveConstraintFunctor::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of SkyrimScript::DelayFunctor; the LE vtable of the class has the same number of slots and this function there; 8 of 8 other sourced functions in this slot have the name)
+SkyrimScript___A0xbdd43bcc__AddRemoveConstraintFunctor* SkyrimScript___A0xbdd43bcc__AddRemoveConstraintFunctor::Destruct_140a28d50(char flags /* src: GUESS (low) */) {
+    SKD_FN(140a28d50);
+    BSScript__IVirtualMachine* refObj = (BSScript__IVirtualMachine*)this->unk40;  // src: GUESS (medium) member at +0x40 is a refcounted object
+    if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) == 1)
+        ((void (*)(void*, int))(*(const BSScript__IVirtualMachine_vtbl**)refObj)->__vecDelDtor)(refObj, 1);
+    BSFixedString_Release((BSStringPool__Entry*)((char*)this + 0x30));
+    BSFixedString_Release((BSStringPool__Entry*)((char*)this + 0x28));
+    SkyrimScript_DelayFunctor_dtor_b2650((void**)this);  // src: GUESS (low)
+    if ((flags & 1) != 0)
+        operator_delete_sized((void**)this);  // src: GUESS (low)
+    return this;  // src: GUESS (low)
+}

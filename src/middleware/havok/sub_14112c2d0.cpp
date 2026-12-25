@@ -1,0 +1,35 @@
+// name: hkpMoppDefaultAssembler::assembleCutAndTerminalCommand  // src: HAVOK_SDK (the callees / constants / strings it shares with a function of a neighbour's object 0.667, 2 matched callees agree; declared int hkpMoppDefaultAssembler::assembleCutAndTerminalCommand(hkpMoppTreeNode *,hkpMoppAssemblerNodeInfo const &,hkpMoppAssemblerNodeInfo &))
+// sub_14112c2d0: calls 14112d510/e420/e5f0, bumps this+0x40, stores a2+0x60 and returns field delta
+#include "types/hkpMoppDefaultAssembler.h"
+#include "types/Struct_14112c260.h"
+
+namespace {
+// Struct_14112c2d0_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_14112c2d0_unk20 {
+    unsigned char _pad_0[0x14];
+    int unk14;  // 14
+};
+static_assert(sizeof(Struct_14112c2d0_unk20) == 0x18, "Struct_14112c2d0_unk20 layout");
+}
+
+struct hkpMoppAssemblerNodeInfo;  // src: HAVOK_SDK (no layout known, the code only passes it on)
+
+struct hkpMoppTreeNode;  // src: HAVOK_SDK (no layout known, the code only passes it on)
+extern "C" void sub_14112d510(unsigned long long, void*);
+extern "C" void hkpMoppDefaultAssembler_addTerminals(void*, void*, void*, void*);  // 14112e420
+extern "C" void hkpMoppDefaultAssembler_addCut(void*, void*, void*);  // 14112e5f0
+
+extern "C" unsigned __int64 sub_14112c2d0(hkpMoppDefaultAssembler* self, hkpMoppTreeNode* a2, hkpMoppAssemblerNodeInfo* a3, hkpMoppAssemblerNodeInfo* a4) {
+    hkpMoppDefaultAssembler* p = self;
+    Struct_14112c260* q = (Struct_14112c260*)a2;
+    int unk14;
+    sub_14112d510(0, a2);
+    unk14 = ((Struct_14112c2d0_unk20*)p->unk20)->unk14;
+    ++p->unk40;
+    hkpMoppDefaultAssembler_addTerminals(self, a2, a3, a4);
+    hkpMoppDefaultAssembler_addCut(self, a2, a4);
+    q->unk60 = ((Struct_14112c2d0_unk20*)p->unk20)->unk14;
+    unsigned __int64 result = (unsigned)(((Struct_14112c2d0_unk20*)p->unk20)->unk14 - unk14);
+    q->unk3C = 1;
+    return result;
+}

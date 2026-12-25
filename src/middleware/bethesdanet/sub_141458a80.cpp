@@ -1,0 +1,40 @@
+// name: bnet::FixedVector<bnet::CustomData::Entry>::operator=_Move  // src: GUESS (confidence: medium) (move-assign of a small-buffer container (0x50-byte inline elements at +0x20); returns a1)
+// sub_141458a80: move-assign of a small-buffer container (0x50-byte inline elements at +0x20); returns a1.
+extern "C" void bnet_FixedVector_clear_59c40(void* c);  // 141459c40
+extern "C" void std_vector_dtor_59ba0(void* c);  // 141459ba0
+extern "C" void bnet_CustomData_Entry_Entry_Move(char* dst, char* src);  // 141457c90
+
+#define EH(x) try { x; } catch (...) { throw; }
+
+extern "C" char* sub_141458a80(char* a1, char* a2) {
+    EH(bnet_FixedVector_clear_59c40(a1));
+    unsigned long long* s = (unsigned long long*)a2;
+    unsigned long long* d = (unsigned long long*)a1;
+    if (s[0] == s[1]) {
+        unsigned long long i = 0;
+        if (s[3]) {
+            char* p = a1 + 0x20;
+            do {
+                EH(bnet_CustomData_Entry_Entry_Move(p, p + (a2 - a1)));
+                ++i;
+                p += 0x50;
+            } while (i < s[3]);
+        }
+        d[3] = s[3];
+        EH(bnet_FixedVector_clear_59c40(a2));
+    } else {
+        unsigned long long zero = 0;
+        if (a1 != a2) {
+            EH(std_vector_dtor_59ba0(a1));
+            d[0] = s[0];
+            d[1] = s[1];
+            d[2] = s[2];
+            s[0] = zero;
+            s[1] = zero;
+            s[2] = zero;
+        }
+        d[3] = s[3];
+        s[3] = zero;
+    }
+    return a1;
+}

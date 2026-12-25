@@ -1,0 +1,63 @@
+// name: hkDefaultError::message  // src: HAVOK_SDK (vtable slot 0x3 of hkDefaultError, declared by hkError: std::int32_t message(std::int32_t m, std::int32_t id, const char* description, const char* file, std::int32_t line))
+// sub_140ab8030: Havok error/report handler dispatch
+#include "types/hkDefaultError.h"
+#include <stdint.h>
+
+namespace {
+// Struct_140ab8030_a1: the fields this code uses; src: SHAPE (2 accesses, class not known)
+struct Struct_140ab8030_a1 {
+    unsigned char _pad_0[0x28];
+    unsigned char unk28[0x20];          // 28
+    unsigned char unk48[0x8];           // 48
+};
+}
+
+extern "C" char DAT_1419bfc31[];
+extern "C" char DAT_1419bfc34[];
+extern "C" char DAT_1419bfc40[];
+extern "C" char DAT_1419bfc48[];
+extern "C" char DAT_1419bfc50[];
+
+// retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and this is a
+// virtual: its callers may test eax). The value in al is unchanged.
+extern "C" unsigned int sub_140ab8030(hkDefaultError* a1, int a2, unsigned int a3, const char* a4, const char* a5, int a6) {
+    unsigned int id = a3;
+    if (a3 == 0xFFFFFFFF) {
+        int count = a1->sectionIds.size;
+        if (count != 0) {
+            unsigned int* arr = (unsigned int*)a1->sectionIds.data;
+            id = arr[count - 1];
+        }
+    }
+
+    char enabled;
+    typedef char*(__fastcall * CheckFn)(void*, char*, unsigned int);
+    CheckFn check = *(CheckFn*)&((Struct_140ab8030_a1*)(*(char**)a1))->unk28[0];
+    if (!*check(a1, &enabled, id))
+        return (unsigned int)(bool)(false);
+
+    bool isError = false;
+    const char* msg = DAT_1419bfc31;
+    switch (a2) {
+    case 0:
+        msg = DAT_1419bfc34;
+        break;
+    case 1:
+        msg = DAT_1419bfc40;
+        break;
+    case 2:
+        msg = DAT_1419bfc48;
+        isError = true;
+        break;
+    case 3:
+        msg = DAT_1419bfc50;
+        isError = true;
+        break;
+    }
+
+    typedef void(__fastcall * PrintFn)(void*, const char*, unsigned int, const char*, const char*, int, bool);
+    PrintFn print = *(PrintFn*)&((Struct_140ab8030_a1*)(*(char**)a1))->unk48[0];
+    print(a1, msg, id, a4, a5, a6, isError);
+
+    return (unsigned int)(bool)((unsigned int)(a2 - 2) <= 1);
+}

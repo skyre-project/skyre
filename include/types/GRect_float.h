@@ -1,0 +1,20 @@
+// GRect_float -- Scaleform class: a Scaleform library class (src: SCALEFORM_SDK): the name (retail functions matched to the class's methods);
+// fields as the 4 retail functions matched to its methods and to functions declared with it access it (unk<offset>), sizeof is the known prefix; 2 offsets that the accesses use with different sizes or overlapping stay unnamed.
+// Layout from the accesses in the code and the names' source (docs/naming.md).
+// First generated from CommonLib-based layout data; hand-maintained since
+#pragma once
+#include <stddef.h>
+#include <stdint.h>
+#include "types/_nested.h"
+#include "types/_hk.h"
+
+
+struct GRect_float {
+    unsigned char _pad_0[0x8];
+    float unk08;                              // 08
+    float unk0C;                              // 0C
+};
+
+static_assert(sizeof(GRect_float) == 0x10, "GRect_float layout");
+static_assert(offsetof(GRect_float, unk08) == 0x08, "GRect_float layout");
+static_assert(offsetof(GRect_float, unk0C) == 0x0C, "GRect_float layout");

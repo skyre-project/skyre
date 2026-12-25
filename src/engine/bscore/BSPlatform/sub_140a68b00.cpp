@@ -1,0 +1,85 @@
+// name: BSPlatform::LookupNamedRecord  // src: GUESS (confidence: low) (takes a name, queries ctx+8 via sub_140a6d1e0, fills out ints and two strings, falls back to default)
+// sub_140a68b00: looks up a name via a1+8 into a 0x28 record; on success fills a3 (2 ints + 2 strings), else falls back to a default lookup.
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140a68b00_ctx: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140a68b00_ctx {
+    unsigned char _pad_0[0x8];
+    void* unk08;  // 08
+};
+static_assert(sizeof(Struct_140a68b00_ctx) == 0x10, "Struct_140a68b00_ctx layout");
+}
+struct Rec;
+struct BSStr;
+extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
+extern "C" Rec* BSPlatform_ContentId_ContentId_Copy(Rec* dst, const Rec* src);  // 140584b00
+extern "C" int* BSPlatform_ContentId_assign(int* dst, int* src);  // 14058ef50
+extern "C" void* sub_1406041b0(void* a1, const char* a2);
+extern "C" bool sub_140a6d1e0(void* a1, void* a2, unsigned int* a3);
+extern "C" Rec* sub_140ce7930(Rec* self, int id, void* a3, void* a4);
+extern "C" void FreeBlockAndNull_Member08(char* a);  // 140ce7b10
+extern "C" void* BSPlatform_ContentId_ctor_5ac80(void* self);  // 14125ac80
+extern "C" void BSPlatform_ContentId_dtor(char* self);  // 14125ad10
+extern "C" bool BSPlatform_ContentId_IsSet_AndRelease(int* rec);  // 14125b1d0
+extern "C" char DAT_141b58020[];
+
+namespace {
+struct Pair {
+    int a;
+    int b;
+    const char* s1;
+    char pad[8];
+    const char* s2;
+    char tail[8];
+};
+
+struct PairG {
+    Pair p;
+    PairG() { BSPlatform_ContentId_ctor_5ac80(&p); }
+    ~PairG() { BSPlatform_ContentId_dtor((char*)&p); }
+};
+
+struct StrG {
+    char d[0x18];
+    StrG() { sub_140ce7930((Rec*)d, 0, nullptr, nullptr); }
+    ~StrG() { FreeBlockAndNull_Member08(d); }
+};
+}
+
+extern "C" bool sub_140a68b00(char* ctx /* src: GUESS (medium) */, const char* name /* src: GUESS (medium) */, int* out /* src: GUESS (medium) */) {
+    char recBuf[0x28];  // src: GUESS (medium)
+    const char* str;  // src: GUESS (medium)
+    bool ok;  // src: GUESS (medium)
+    Rec* ret;  // src: GUESS (medium)
+    int* found;  // src: GUESS (medium)
+
+    if (((Struct_140a68b00_ctx*)ctx)->unk08) {
+        // ONE 0x40 output object (retail rsp0-0x48): g14 (0x28) and g17 (+0x28, rsp0-0x20); sub_140a6d1e0 writes into
+        // both (+0x28 dword)
+        struct {
+            PairG g14;
+            StrG g17;
+        } scratch;  // src: GUESS (medium)
+        static_assert(sizeof(PairG) == 0x28, "g17 must sit at +0x28");
+        PairG& g14 = scratch.g14;  // src: GUESS (medium)
+        StrG& g17 = scratch.g17;  // src: GUESS (medium)
+        if (sub_140a6d1e0(((Struct_140a68b00_ctx*)ctx)->unk08, (void*)name, (unsigned int*)&scratch)) {
+            out[0] = g14.p.a;
+            out[1] = g14.p.b;
+            str = g14.p.s1 ? g14.p.s1 : (const char*)str_Empty_19;
+            BSString_Set_0d710((BSStr*)(out + 2), str, 0);
+            str = g14.p.s2 ? g14.p.s2 : (const char*)str_Empty_19;
+            BSString_Set_0d710((BSStr*)(out + 6), str, 0);
+            ret = BSPlatform_ContentId_ContentId_Copy((Rec*)recBuf, (const Rec*)out);
+            ok = BSPlatform_ContentId_IsSet_AndRelease((int*)ret);  // src: GUESS (low)
+            return ok;  // src: GUESS (low)
+        }
+    }
+
+    found = (int*)sub_1406041b0(recBuf, name);
+    BSPlatform_ContentId_assign(out, found);
+    BSPlatform_ContentId_dtor(recBuf);
+    ret = BSPlatform_ContentId_ContentId_Copy((Rec*)recBuf, (const Rec*)out);
+    return BSPlatform_ContentId_IsSet_AndRelease((int*)ret);
+}

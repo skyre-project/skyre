@@ -1,0 +1,158 @@
+// name: `anonymous namespace'::Reader::_parseMemberValue  // src: LE_MAP (?_parseMemberValue@Reader@?A0xab437399@@IAE?AW4hkResult@@ABUMemberInfo@hkDataClass@@AAVValue@hkDataObject@@@Z, grow rv6 G1)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_140c6ed90: deserializes a typed member/array/tuple field from a stream/reader
+#include "types/Struct_140c6d970.h"
+#include <stdint.h>
+
+namespace {
+// Struct_140c6ed90_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140c6ed90_a2 {
+    long long unk00;  // 00
+    unsigned char _pad_8[0x8];
+    int unk10;  // 10
+    unsigned char _pad_14[0x4];
+    void* unk18;                        // 18
+    int unk20;                          // 20
+    unsigned char _pad_24[0x4];
+};
+static_assert(sizeof(Struct_140c6ed90_a2) == 0x28, "Struct_140c6ed90_a2 layout");
+}
+
+extern "C" char* sub_140c5a8d0(char* a);
+extern "C" char* hkRefPtr_ctor(char* a, char* b);  // 140c5a8f0
+extern "C" char* hkDataObject_Value_asArray(char* a1, char* a2);  // 140c5ac30
+extern "C" void sub_140c5ad30(char* a, char* b, char* c);
+extern "C" long long hkDataObject_at_5ad50(void** a1, long long a2, ...);  // 140c5ad50
+extern "C" char* hkDataObject_ctor_5b100(char* a, char* b);  // 140c5b100
+extern "C" void sub_140c5b180(char* a, ...);
+extern "C" int Reader_ReadObjectReference_6dad0(Struct_140c6d970* a1, char* a2);  // 140c6dad0
+extern "C" unsigned int sub_140c6e5c0(Struct_140c6d970* a1, char* a2, char* a3);
+extern "C" int Reader_readIntBlock(Struct_140c6d970* a1, char* a2, char* a3);  // 140c6ebf0
+extern "C" int hkXmlTagfileReader_ReadRealElement(Struct_140c6d970* a1, char* a2, char* a3);  // 140c6f1d0
+extern "C" long long Reader_parseRealVector(char* a1, char* a2, int a3);  // 140c6f370
+extern "C" long long Reader_popBlock(void* a1);  // 140c6f700
+extern "C" void* Reader_pushBlock(void* a1);  // 140c6f770
+extern "C" int hkXmlStreamParser_advance_c0c70(Struct_140c6d970* a1);  // 140cc0c70
+extern "C" int hkXmlStreamParser_getIntAttribute(void* a1, void* a2, void* a3);  // 140cc0df0
+extern "C" bool* hkXmlStreamParser_hasAttribute(__int64 a1, bool* a2, __int64 a3);  // 140cc0ed0
+
+extern "C" char* hkSubString_equals_bb490(void* a1, void* a2, const char* a3);  // 140abb490
+extern "C" void hkRefPtr_Release(void* a1);  // 140c5aa10
+extern "C" void sub_140c5aa80(void* a1, int a2);
+extern "C" void hkDataObject_Value_assign_hkReal(void* a1, float a2);  // 140c5aac0
+extern "C" void sub_140c5ab30(void* a1, __int64 a2);
+extern "C" void hkDataObject_Value_assign_const_hkDataObject(void* a1, void* a2);  // 140c5ab70
+extern "C" void sub_140c5b120(void* a1);
+extern "C" unsigned int Reader_parseArrayItems(void* a1, unsigned int a2, void* a3);  // 140c6e6b0
+extern "C" unsigned int Reader_parseString(void* a1, void* a2);  // 140c6f410
+extern "C" void* hkXmlStreamParser_getBlockName(void* a1, void* a2);  // 140cc0d30
+
+extern "C" __int64 sub_140c6ed90(Struct_140c6d970* self /* src: GUESS (medium) */, Struct_140c6ed90_a2* object /* src: GUESS (low) */, __int64* a3) {
+    int unk10 = object->unk10;
+    __int64 v16;
+    void* objectReference;
+    char storage[16];
+    char buffer[64];
+    __int64 v20;
+    __int64 v21;
+
+    if ((unk10 & 0x20) != 0) {
+        *(int*)&v21 = object->unk20;
+        if (!*hkXmlStreamParser_hasAttribute((__int64)self, (bool*)&v20, (__int64)"size"))
+            goto LABEL_5;
+        int res = hkXmlStreamParser_getIntAttribute(self, "size", &v21);
+        if (res)
+            return res;
+        if (*(int*)&v21 == object->unk20) {
+        LABEL_5:
+            hkRefPtr_ctor((char*)&objectReference, (char*)*a3);
+            char* memberSlot = (char*)hkDataObject_at_5ad50(&objectReference, (long long)storage, object->unk00);
+            hkDataObject_Value_asArray(memberSlot, (char*)&v16);
+            unsigned int result;
+            if (self->unkB0 == 1 && *hkSubString_equals_bb490(hkXmlStreamParser_getBlockName(self, storage), &v20, "tuple")) {
+                Reader_pushBlock(self);
+                hkXmlStreamParser_advance_c0c70(self);
+                result = Reader_parseArrayItems(self, object->unk20, &v16);
+                if (!result)
+                    result = Reader_popBlock(self);
+            } else {
+                result = 1;
+            }
+            sub_140c5b120(&v16);
+            hkRefPtr_Release(&objectReference);
+            return result;
+        }
+        return 1;
+    } else if ((unk10 & 0x10) != 0) {
+        int res = hkXmlStreamParser_getIntAttribute(self, "size", &v20);
+        if (res)
+            return res;
+        hkRefPtr_ctor((char*)&objectReference, (char*)*a3);
+        void* obj = self->unkB8;
+        char* resolvedObject = (*(char* (**)(void*, void*, __int64))(*(char**)obj + 0x28))(obj, &objectReference, (__int64)object);
+        hkDataObject_ctor_5b100((char*)&v21, resolvedObject);
+        sub_140c5b180((char*)&v21, *(unsigned int*)&v20);
+        Reader_pushBlock(self);
+        hkXmlStreamParser_advance_c0c70(self);
+        unsigned int result;
+        if (Reader_parseArrayItems(self, *(unsigned int*)&v20, &v21))
+            result = 1;
+        else
+            result = Reader_popBlock(self);
+        sub_140c5b120(&v21);
+        hkRefPtr_Release(&objectReference);
+        return result;
+    } else {
+        const char* v13;
+        switch (unk10) {
+        case 1:
+            v13 = "byte";
+            goto LABEL_20;
+        case 2:
+            v13 = "int";
+        LABEL_20: {
+            int res = Reader_readIntBlock(self, (char*)v13, (char*)&v20);
+            if (res)
+                return res;
+            sub_140c5aa80(a3, *(int*)&v20);
+            return 0;
+        }
+        case 3: {
+            int res = hkXmlTagfileReader_ReadRealElement(self, "real", (char*)&v20);
+            if (res)
+                return res;
+            hkDataObject_Value_assign_hkReal(a3, *(float*)&v20);
+            return 0;
+        }
+        case 4:
+        case 6:
+        case 7: {
+            int v14 = 4 * unk10 - 12;
+            if ((unsigned int)Reader_parseRealVector((char*)self, buffer, v14))
+                return 1;
+            sub_140c5ad30((char*)a3, buffer, (char*)(uintptr_t)(unsigned int)v14);
+            return 0;
+        }
+        case 8:
+            return (unsigned int)Reader_ReadObjectReference_6dad0(self, (char*)a3);
+        case 9: {
+            sub_140c5a8d0((char*)&v20);
+            unsigned int result = sub_140c6e5c0(self, (char*)object->unk18, (char*)&v20);
+            if (result) {
+                hkRefPtr_Release(&v20);
+                return result;
+            }
+            hkDataObject_Value_assign_const_hkDataObject(a3, &v20);
+            hkRefPtr_Release(&v20);
+            return 0;
+        }
+        case 10:
+            if (Reader_parseString(self, &v20))
+                return 1;
+            sub_140c5ab30(a3, v20);
+            return 0;
+        default:
+            return 1;
+        }
+    }
+}

@@ -1,0 +1,20 @@
+// name: Setting_fVATSRangedPercentMin_VATS_AtExit  // src: EXE (the SettingT<INISettingCollection> at 1420b9680 is the setting "fVATSRangedPercentMin:VATS")
+// sub_1417a1100: stores a vtable into DAT_1420b9680, calls INI collection vfunc+0x10 with it, then calls sub_140fc2320 on it.
+#include "types/Setting.h"
+#include "types/INISettingCollection.h"
+#include "global_names.h"  // global names
+struct Setting;
+extern "C" void* SettingT_INISettingCollection_InitCollection(void);  // 14019d780
+extern "C" char DAT_1417ee3f8[];
+extern "C" void* DAT_1420b9680;
+
+extern "C" void sub_1417a1100() {
+  try {
+    DAT_1420b9680 = SettingT_INISettingCollection_vftable;
+    INISettingCollection* v0 = (INISettingCollection*)SettingT_INISettingCollection_InitCollection();
+    v0->RemoveSetting(&DAT_1420b9680);
+    ((Setting*)&DAT_1420b9680)->Destroy();
+  } catch (...) {
+    throw;
+  }
+}

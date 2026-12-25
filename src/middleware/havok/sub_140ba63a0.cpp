@@ -1,0 +1,34 @@
+// name: hkpGroupCollisionFilter::isCollisionEnabled  // src: HAVOK_SDK (slot of the vtable at +24 of hkpGroupCollisionFilter; the class has there hkpGroupCollisionFilter::isCollisionEnabled there (same slot count); `this` is the subobject at that offset)
+// sub_140ba63a0: vcall on a6 with a7, walk a4 down the +0x18 chain, forward to sub_140ba60c0, return a2.
+
+namespace {
+// Struct_140ba63a0_i: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140ba63a0_i {
+    unsigned char _pad_0[0x18];
+    char* unk18;  // 18
+};
+static_assert(sizeof(Struct_140ba63a0_i) == 0x20, "Struct_140ba63a0_i layout");
+}
+
+namespace {
+// Struct_140ba63a0_a4: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140ba63a0_a4 {
+    unsigned char _pad_0[0x18];
+    void* unk18;  // 18
+    unsigned char _pad_20[0xC];
+    unsigned int unk2C;  // 2C
+};
+static_assert(sizeof(Struct_140ba63a0_a4) == 0x30, "Struct_140ba63a0_a4 layout");
+}
+extern "C" void hkpGroupCollisionFilter_isCollisionEnabled_a60c0(char* self, bool* out, unsigned int v, int r);  // 140ba60c0
+
+extern "C" bool* sub_140ba63a0(char* self, bool* a2, void* unusedArg2 /* src: GUESS (low) */, Struct_140ba63a0_a4* object /* src: GUESS (low) */, int unusedArg4 /* src: GUESS (low) */, char* a6, unsigned int a7) {
+    int v10 = (*(int (**)(void*, unsigned int))(*(char**)a6 + 0x20))(a6, a7);
+    Struct_140ba63a0_i* i = (Struct_140ba63a0_i*)object->unk18;
+    while (i) {
+        object = (Struct_140ba63a0_a4*)i;
+        i = (Struct_140ba63a0_i*)i->unk18;
+    }
+    hkpGroupCollisionFilter_isCollisionEnabled_a60c0(self - 0x18, a2, object->unk2C, v10);
+    return a2;
+}

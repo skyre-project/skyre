@@ -1,0 +1,177 @@
+// name: UserContentManager::RebuildEntries  // src: GUESS (confidence: low) (fills a1+0x6C8 array with BSUserContent copies from a vector, returns change flag)
+// sub_14133cfc0: populates an array of 0x2A8-byte user content entries from a vector of 0x5768-byte items
+#include <stdint.h>
+#include <stddef.h>
+#include <intrin.h>
+#include <new>
+struct BSPlatform__BSUserContent;
+
+namespace {
+// Struct_14133cfc0_cur: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_14133cfc0_cur {
+    unsigned char _pad_0[0xD58];
+    unsigned char unkD58[0x8];  // D58  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_14133cfc0_cur) == 0xD60, "Struct_14133cfc0_cur layout");
+}
+
+namespace {
+// Struct_14133cfc0_arr_2: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_14133cfc0_arr_2 {
+    unsigned char _pad_0[0x10];
+    unsigned int unk10;  // 10
+};
+static_assert(sizeof(Struct_14133cfc0_arr_2) == 0x14, "Struct_14133cfc0_arr_2 layout");
+}
+
+namespace {
+// Struct_14133cfc0_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14133cfc0_arr {
+    unsigned char _pad_0[0x8];
+    unsigned int unk08;  // 08
+};
+static_assert(sizeof(Struct_14133cfc0_arr) == 0xC, "Struct_14133cfc0_arr layout");
+}
+
+// Opaque_14133cfc0_dst: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_14133cfc0_dst;
+
+namespace {
+// Struct_14133cfc0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14133cfc0_a1 {
+    unsigned char _pad_0[0x78];
+    unsigned long long unk78;           // 78
+    unsigned char unk80;                // 80
+    unsigned char _pad_81[0x647];
+    unsigned char unk6C8[0x10];         // 6C8  src: SHAPE (embedded object: address only)
+    unsigned int unk6D8;                // 6D8
+    unsigned char _pad_6DC[0x14];
+    unsigned int unk6F0;  // 6F0
+    unsigned char _pad_6F4[0x4];
+};
+static_assert(sizeof(Struct_14133cfc0_a1) == 0x6F8, "Struct_14133cfc0_a1 layout");
+}
+
+namespace {
+// Struct_14133cfc0_s: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_14133cfc0_s {
+    void* unk00;                        // 00
+    void* unk08;                        // 08
+    unsigned char _pad_10[0x8];
+    unsigned long long unk18;           // 18
+    unsigned char unk20[0x1];           // 20 only its address is used: extent unknown
+};
+static_assert(sizeof(Struct_14133cfc0_s) == 0x28, "Struct_14133cfc0_s layout");
+}
+
+struct IAllocatorFunctor;
+struct UserContent;
+
+extern "C" void* vtbl_1417e1408[];
+extern "C" void* vtbl_1417e16e8[];
+
+extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
+extern "C" BSPlatform__BSUserContent* BSPlatform_BSUserContent_ctor_5cf90(BSPlatform__BSUserContent* a1, void* a2, int aw3, int aw4);  // 14125cf90
+extern "C" void BSPlatform_BSUserContent_dtor_5d0f0(void* self);  // 14125d0f0
+extern "C" bool bnet_IsForThisPlatform(const void* a1);  // 1412b4760
+extern "C" char sub_14125d340(void* self);
+extern "C" void* BSPlatform_BSUserContent_ctor_84ba0(void* dst, const void* src);  // 140584ba0
+
+struct IAllocatorFunctor {
+    void* vtbl;
+    void* alloc;
+};
+
+struct UserContent {
+    char data[0x2A8];
+};
+
+namespace {
+
+struct ScopedUserContent {
+    UserContent uc;
+    __forceinline ScopedUserContent(char* src) {
+        BSPlatform_BSUserContent_ctor_5cf90((BSPlatform__BSUserContent*)uc.data, src, 0, 0);
+    }
+    __forceinline ~ScopedUserContent() {
+        BSPlatform_BSUserContent_dtor_5d0f0(&uc);
+    }
+};
+
+struct ScopedAllocFunctor {
+    IAllocatorFunctor f;
+    __forceinline ScopedAllocFunctor(void* a) {
+        f.vtbl = vtbl_1417e16e8;
+        f.alloc = a;
+    }
+    __forceinline ~ScopedAllocFunctor() {
+        f.vtbl = vtbl_1417e1408;
+    }
+};
+
+struct Elem {
+    char pad[0x5768];
+};
+
+struct Vec {
+    char pad[0x28];
+    Elem* begin;
+    Elem* end;
+};
+
+struct StrView {
+    const void* ptr;
+    uint64_t len;
+};
+
+}  // namespace
+
+extern "C" bool sub_14133cfc0(Struct_14133cfc0_a1* a1, Vec* a2) {
+    int64_t count = 0;
+    if (a2) {
+        Elem* cur = a2->begin;
+        count = a2->end - cur;
+        if (cur != cur + count) {
+            do {
+                Struct_14133cfc0_s* s = (Struct_14133cfc0_s*)((Struct_14133cfc0_cur*)cur)->unkD58;
+                uint64_t len = s->unk18;
+                const void* p = s->unk00;
+                if (p == (const void*)s->unk08) {
+                    p = &s->unk20;
+                }
+                StrView sv;
+                sv.ptr = p;
+                sv.len = len;
+                StrView sv_copy = sv;
+                if (bnet_IsForThisPlatform(&sv_copy)) {
+                    ScopedUserContent temp((char*)cur);
+                    if (sub_14125d340(&temp.uc)) {
+                        Struct_14133cfc0_arr* arr = (Struct_14133cfc0_arr*)&a1->unk6C8;
+                        unsigned idx;
+                        {
+                            ScopedAllocFunctor func(((char*)arr));
+                            idx = BSTArrayBase_AddUninitialized(&((Struct_14133cfc0_arr_2*)arr)->unk10, &func.f, arr->unk08, 0x2A8u);
+                        }
+                        if (idx != 0xFFFFFFFFu) {
+                            Opaque_14133cfc0_dst* dst = (Opaque_14133cfc0_dst*)(*(char**)arr + (uint64_t)idx * 0x2A8ULL);
+                            if (dst) {
+                                BSPlatform_BSUserContent_ctor_84ba0(dst, &temp.uc);
+                            }
+                        }
+                    }
+                }
+                ++cur;
+            } while (cur != a2->begin + (a2->end - a2->begin));
+        }
+    }
+    bool changed;
+    if (a1->unk80) {
+        changed = (count != (int64_t)a1->unk78);
+    } else {
+        changed = true;
+    }
+    if (changed) {
+        return true;
+    }
+    return a1->unk6D8 >= a1->unk6F0;
+}

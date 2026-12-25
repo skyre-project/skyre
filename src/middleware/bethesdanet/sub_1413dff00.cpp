@@ -1,0 +1,21 @@
+// name: std::vector::~vector_1413dff00  // src: GUESS (confidence: high) (release/zero a 3-slot handle at this[0..2], calling a global release hook; returns member-call result)
+// sub_1413dff00: release/zero a 3-slot handle at this[0..2], calling a global release hook; returns member-call result.
+#include "global_names.h"  // global names
+extern "C" void* sub_141343410(void*);
+extern "C" void* DAT_143356368;
+extern "C" void* DAT_143356370;
+
+extern "C" long long sub_1413dff00(void** a1) {
+    long long result = (long long)sub_141343410(a1 + 0x2F7);
+    if (a1[0]) {
+        if (g_bnet_ModDetails_dtor_pItem) {
+            if (g_bnet_ModDetails_dtor_ptr)
+                ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)(a1[0]);
+        }
+        a1[0] = 0;
+        a1[1] = 0;
+        a1[2] = 0;
+        return 0;
+    }
+    return result;
+}

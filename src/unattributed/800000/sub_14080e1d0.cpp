@@ -1,0 +1,34 @@
+// name: CachedStateGate_Evaluate  // src: GUESS (confidence: low) (lazily caches a state int at +0x80, returns 0 when state is 2, else forwards to sub_1405481b0)
+// sub_14080e1d0: cached-state gate; computes state at +0x80 once, then returns 0 or forwards to sub_1405481b0.
+struct Actor;
+struct MovementWeightedPoseTrack;
+
+namespace {
+// Struct_14080e1d0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14080e1d0_self {
+    unsigned char _pad_0[0x8];
+    long long unk08;  // 08
+    unsigned char _pad_10[0x18];
+    unsigned char unk28[0x38];          // 28  src: SHAPE (embedded object: address only)
+    unsigned char unk60[0x20];          // 60  src: SHAPE (embedded object: address only)
+    int unk80;                          // 80
+    unsigned char _pad_84[0x4];
+};
+static_assert(sizeof(Struct_14080e1d0_self) == 0x88, "Struct_14080e1d0_self layout");
+}
+extern "C" unsigned char AnimationSystemUtils_GetClipInfoFromEvent_477a0(Actor* param_1, void* param_2, void* param_3);  // 1405477a0
+extern "C" bool sub_1405481b0(MovementWeightedPoseTrack* s, void* p2, void* out);
+
+extern "C" char sub_14080e1d0(Struct_14080e1d0_self* self /* src: GUESS (medium) */, void* input /* src: GUESS (low) */, float* output /* src: GUESS (low) */) {
+    // state is cached at +0x80; 0 means not yet computed
+    int state = self->unk80;  // src: GUESS (medium)
+    if (!state) {
+        // sub_1405477a0 is MovementControllerNPC::DispatchToCurrentTarget (comment only)
+        state = 2 - ((unsigned char)AnimationSystemUtils_GetClipInfoFromEvent_477a0((Actor*)self->unk08, &self->unk28, &self->unk60) != 0);
+        self->unk80 = state;
+    }
+    if (state == 2)
+        return 0;
+    // sub_1405481b0 is QueryEntriesMinWeightedValue (comment only)
+    return sub_1405481b0((MovementWeightedPoseTrack*)&self->unk60, input, output);
+}

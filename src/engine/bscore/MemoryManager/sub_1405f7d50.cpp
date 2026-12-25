@@ -1,0 +1,103 @@
+// name: PostRequestResponse  // src: GUESS (confidence: low) (allocates 0x48-byte refcounted block, fills request id, text and response code, then passes a ref pa)
+// Builds a refcounted BNET RequestResponse block, hands a ref pair to sub_1405f7ea0, then releases the block.
+#include "types/MemoryManager.h"
+#include <windows.h>
+#include <intrin.h>
+#include <stdint.h>
+#include "global_names.h"  // global names
+struct MemoryManager;
+
+namespace {
+// Struct_1405f7d50_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1405f7d50_unk00 {
+    unsigned char _pad_0[0x8];
+    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1405f7d50_unk00) == 0x10, "Struct_1405f7d50_unk00 layout");
+}
+
+namespace {
+// Struct_1405f7d50_request: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1405f7d50_request {
+    int unk00;  // 00
+    unsigned char _pad_4[0x4];
+    void* unk08;  // 08
+};
+static_assert(sizeof(Struct_1405f7d50_request) == 0x10, "Struct_1405f7d50_request layout");
+}
+
+namespace {
+// Struct_1405f7d50_block: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1405f7d50_block {
+    void* unk00;                        // 00
+    int unk08;                          // 08
+    int unk0C;                          // 0C
+    int unk10;                          // 10
+    unsigned char _pad_14[0x4];
+    long long unk18;                    // 18
+    int unk20;                          // 20
+    unsigned char _pad_24[0x4];
+    int unk28;  // 28
+    unsigned char _pad_2C[0xC];
+    long long unk38;                    // 38
+    int unk40;                          // 40
+    unsigned char _pad_44[0x4];
+};
+static_assert(sizeof(Struct_1405f7d50_block) == 0x48, "Struct_1405f7d50_block layout");
+}
+
+struct BSStr;
+extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
+extern "C" void sub_1405f7ea0(void* self, void* pair);
+extern "C" char DAT_141b58020[];
+extern "C" volatile int DAT_14369ac98;
+extern "C" MemoryManager DAT_14369a810;
+extern "C" char DAT_1418ffce0[];
+
+namespace {
+struct RefPair {
+    void* a;
+    void* b;
+};
+}
+
+extern "C" long long sub_1405f7d50(void* owner /* src: GUESS (low) */, Struct_1405f7d50_request* request /* src: GUESS (medium) */, int respCode /* src: GUESS (low) */) {
+    const char* srcStr = (char*)request->unk08;  // src: GUESS (medium)
+    const char* text = srcStr ? srcStr : str_Empty_19;  // src: GUESS (medium)
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
+    Struct_1405f7d50_block* block = (Struct_1405f7d50_block*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x48, 0, 0);  // src: GUESS (medium)
+    if (block) {
+        block->unk08 = 1;
+        block->unk0C = 1;
+        block->unk00 = std_Ref_count_obj_BNETRequester_RequestResponse_vftable;
+        block->unk10 = request->unk00;
+        block->unk18 = 0;
+        block->unk20 = 0;
+        BSString_Set_0d710(&block->unk18, text, 0);
+        block->unk28 = respCode;
+        block->unk38 = 0;
+        block->unk40 = 0;
+    } else {
+        block = 0;
+    }
+    RefPair pair;  // src: GUESS (medium)
+    pair.a = 0;
+    pair.b = 0;
+    if (block)
+        _InterlockedIncrement((volatile long*)&block->unk08);
+    pair.a = &block->unk10;
+    pair.b = block;
+    sub_1405f7ea0(owner, &pair);
+    long long ret;  // src: GUESS (medium)
+    if (block) {
+        ret = (unsigned)_InterlockedExchangeAdd((volatile long*)&block->unk08, -1);
+        if ((int)ret == 1) {
+            ret = (*(long long (**)(void*))(block->unk00))(block);
+            if (_InterlockedExchangeAdd((volatile long*)&block->unk0C, -1) == 1)
+                return (*(long long (**)(void*))((Struct_1405f7d50_unk00*)block->unk00)->unk08)(block);
+        }
+    }
+    return ret;  // src: GUESS (low)
+}

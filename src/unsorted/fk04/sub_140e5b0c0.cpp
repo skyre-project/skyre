@@ -1,0 +1,26 @@
+// name: HashTable::CheckResize  // src: GUESS (confidence: medium) (null-table path allocates 8 buckets; otherwise grows to 2*mask+2 when count exceeds 0.8 load factor)
+// sub_140e5b0c0: Scaleform hash-table load-factor check and rehash trigger
+#include "types/Struct_140e5b0c0.h"
+#include <stdint.h>
+
+namespace {
+// Struct_140e5b0c0_t: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140e5b0c0_t {
+    unsigned long long unk00;           // 00
+    unsigned long long unk08;           // 08
+};
+static_assert(sizeof(Struct_140e5b0c0_t) == 0x10, "Struct_140e5b0c0_t layout");
+}
+
+extern "C" void* sub_140e62250(void* a1, long long a2, unsigned long long a3);
+
+extern "C" void* sub_140e5b0c0(Struct_140e5b0c0* a1, long long a2) {
+    Struct_140e5b0c0_t* t = (Struct_140e5b0c0_t*)a1->unk00;
+    if (!t)
+        return sub_140e62250(a1, a2, 8);
+    unsigned long long mask = t->unk08;
+    unsigned long long count = t->unk00;
+    if (5 * count > 4 * mask + 4)
+        return sub_140e62250(a1, a2, 2 * mask + 2);
+    return (void*)count;
+}

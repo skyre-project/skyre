@@ -1,0 +1,140 @@
+// name: GASMouseCtorFunction::OnMouseDown  // src: SCALEFORM_SDK (the callees / constants / strings it shares with a function of a neighbour's object 0.375, 3 matched callees agree; declared void GASMouseCtorFunction::OnMouseDown(GASEnvironment *,unsigned int,unsigned int,GFxASCharacter *)const)
+// Scaleform mouse event / double-click check and event dispatcher
+#include "types/GFxCharacterHandle.h"
+#include "types/GFxASCharacter.h"
+#include "types/GASEnvironment.h"
+#include <stdint.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140dc0d70_state_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140dc0d70_state_h {
+    unsigned char _pad_0[0x9C8];
+    unsigned char unk9C8[0x8];  // 9C8
+};
+}
+
+namespace {
+// Struct_GASEnvironment_StringContext_pContext: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_GASEnvironment_StringContext_pContext {
+    unsigned char _pad_0[0x558];
+    unsigned char unk558;  // 558
+};
+}
+
+namespace {
+// Struct_140dc0d70_state_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140dc0d70_state_el {
+    unsigned char unk00[0x30];  // 00
+};
+}
+
+namespace {
+// Struct_140dc0d70_posPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140dc0d70_posPtr {
+    float unk00;                        // 00
+    float unk04;                        // 04
+};
+static_assert(sizeof(Struct_140dc0d70_posPtr) == 0x8, "Struct_140dc0d70_posPtr layout");
+}
+
+namespace {
+// Struct_140dc0d70_sub: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140dc0d70_sub {
+    unsigned char _pad_0[0x18];
+    void* unk18;  // 18
+};
+static_assert(sizeof(Struct_140dc0d70_sub) == 0x20, "Struct_140dc0d70_sub layout");
+}
+
+namespace {
+struct Obj {
+    char pad[0x10];
+    int refCount;
+};
+
+struct EventPayload {
+    void* vtbl;
+    int idx;
+    int eventId;
+    Obj** objPtr;
+    int arg4;
+    int zero;
+    bool isDoubleClick;
+};
+}
+
+extern "C" unsigned long long GTimer_GetTicks(void);  // 140df0f70
+extern "C" void GASEnvironment_GetMovieRoot(char* a);  // 140d27d70
+extern "C" GFxCharacterHandle* GFxASCharacter_CreateCharacterHandle(GFxASCharacter* p);  // 140d31c90
+extern "C" char GASAsBroadcaster_BroadcastMessageWithCallback(GASEnvironment* a1, long long* a2, long long a3, long long a4);  // 140db8f90
+extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
+
+extern "C" void* DAT_141a35ea0[];
+extern "C" float DAT_141b5be8c;
+
+namespace {
+__forceinline char* call_get_state(char* a) {
+    typedef char* (*Fn)(char*);
+    return ((Fn)(void*)&GASEnvironment_GetMovieRoot)(a);
+}
+}
+
+extern "C" int sub_140dc0d70(int* a1, GASEnvironment* a2, unsigned int a3, int a4, GFxASCharacter* a5) {
+    bool isDbl = false;
+    uint64_t idx = a3;
+
+    if (((Struct_GASEnvironment_StringContext_pContext*)(*(int64_t*)&a2->StringContext_pContext))->unk558 == 1) {
+        uint64_t ticks = GTimer_GetTicks() / 1000ULL;
+        char* state = call_get_state((char*)a2);
+        Struct_140dc0d70_posPtr* posPtr = (Struct_140dc0d70_posPtr*)((a3 < 4) ? ((char*)&((Struct_140dc0d70_state_el*)((Struct_140dc0d70_state_h*)state)->unk9C8)[idx]) : (char*)0x20);
+        int x = posPtr->unk00 / kFloat_20;
+        int y = posPtr->unk04 / kFloat_20;
+        if ((uint32_t)ticks <= (uint32_t)(a1[6] + 300) && a1[4] == x && a1[5] == y) {
+            isDbl = true;
+        }
+        a1[6] = ticks;
+        a1[4] = x;
+        a1[5] = y;
+    }
+
+    EventPayload ev;
+    if (a5) {
+        Struct_140dc0d70_sub* sub = (Struct_140dc0d70_sub*)a5->pNameHandle;
+        if (!sub) {
+            sub = (Struct_140dc0d70_sub*)GFxASCharacter_CreateCharacterHandle(a5);
+        }
+        Obj* obj = (Obj*)sub->unk18;
+        ev.vtbl = DAT_141a35ea0;
+        Obj* held = obj;
+        ev.objPtr = &held;
+        ++obj->refCount;
+
+        char* base = (char*)a1 - 0x70;
+        long long target = (long long)(*(int64_t*)&a2->StringContext_pContext) + 0x348;
+        ev.zero = 0;
+        ev.idx = idx;
+        ev.eventId = 0x67;
+        long long* arg2 = base ? (long long*)(base + 0x20) : nullptr;
+        ev.arg4 = a4;
+        ev.isDoubleClick = isDbl;
+
+        char res = GASAsBroadcaster_BroadcastMessageWithCallback(a2, arg2, target, (long long)&ev);
+        if (--held->refCount == 0) {
+            GASStringNode_ReleaseNode(held);
+        }
+        return res;
+    } else {
+        long long target = (long long)(*(int64_t*)&a2->StringContext_pContext) + 0x348;
+        char* base = (char*)a1 - 0x70;
+        ev.idx = idx;
+        ev.vtbl = DAT_141a35ea0;
+        long long* arg2 = base ? (long long*)(base + 0x20) : nullptr;
+        ev.eventId = 0x67;
+        ev.objPtr = nullptr;
+        ev.zero = 0;
+        ev.arg4 = a4;
+        ev.isDoubleClick = isDbl;
+        return GASAsBroadcaster_BroadcastMessageWithCallback(a2, arg2, target, (long long)&ev);
+    }
+}

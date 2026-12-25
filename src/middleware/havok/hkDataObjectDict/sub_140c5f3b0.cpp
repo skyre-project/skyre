@@ -1,0 +1,66 @@
+// name: hkDataObjectDict::accessByName  // src: HAVOK_SDK (vtable slot 0x3 of hkDataObjectDict, declared by hkDataObjectImpl)
+// Lookup-or-insert in a table reached via a1->+0x10->+0x10->+0x10 (+0x78); writes (a1, result) to out pair a2.
+#include "types/hkDataObjectDict.h"
+#include <windows.h>
+
+namespace {
+// Struct_140c5f3b0_r14: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140c5f3b0_r14 {
+    unsigned char _pad_0[0x78];
+    unsigned char unk78[0x8];  // 78  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140c5f3b0_r14) == 0x80, "Struct_140c5f3b0_r14 layout");
+}
+
+namespace {
+// Struct_140c5f3b0_r9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140c5f3b0_r9 {
+    unsigned char _pad_0[0x10];
+    char* unk10;  // 10
+};
+static_assert(sizeof(Struct_140c5f3b0_r9) == 0x18, "Struct_140c5f3b0_r9 layout");
+}
+
+namespace {
+// Struct_140c5f3b0_rax: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140c5f3b0_rax {
+    unsigned char _pad_0[0x10];
+    void* unk10;  // 10
+};
+static_assert(sizeof(Struct_140c5f3b0_rax) == 0x18, "Struct_140c5f3b0_rax layout");
+}
+
+namespace {
+// Struct_140c5f3b0_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140c5f3b0_a2 {
+    void* unk00;                        // 00
+    void* unk08;                        // 08
+};
+static_assert(sizeof(Struct_140c5f3b0_a2) == 0x10, "Struct_140c5f3b0_a2 layout");
+}
+
+struct Tab140ab5b10;
+
+extern "C" void hkString_strDup_a5e80(void* self);  // 140aa5e80
+extern "C" void* hkCachedHashMap_getWithDefault(void* a, void* b, void* c);  // 140ab5ab0
+extern "C" void hkCachedHashMap_insert_b5b10(Tab140ab5b10* t, const char* key, void* val);
+
+extern "C" void** sub_140c5f3b0(hkDataObjectDict* self /* src: GUESS (medium) */, Struct_140c5f3b0_a2* out /* src: GUESS (medium) */, void* object /* src: GUESS (low) */) {
+    void* v7;
+    if (object) {
+        Struct_140c5f3b0_rax* rax = (Struct_140c5f3b0_rax*)self->unk10;
+        Struct_140c5f3b0_r9* r9 = (Struct_140c5f3b0_r9*)rax->unk10;
+        Struct_140c5f3b0_r14* r14 = (Struct_140c5f3b0_r14*)r9->unk10;
+        v7 = hkCachedHashMap_getWithDefault(&r14->unk78, object, 0);
+        if (!v7) {
+            typedef void* (*fn_t)(void*);
+            v7 = ((fn_t)&hkString_strDup_a5e80)(object);
+            hkCachedHashMap_insert_b5b10((Tab140ab5b10*)&r14->unk78, (const char*)v7, v7);
+        }
+    } else {
+        v7 = 0;
+    }
+    out->unk00 = self;
+    out->unk08 = v7;
+    return (void**)out;
+}

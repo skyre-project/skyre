@@ -1,0 +1,40 @@
+// name: GFxGlyphSlotQueue::CleanUpTexture  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.919, 1 matched callees agree; declared void GFxGlyphSlotQueue::CleanUpTexture(unsigned int))
+// Processes and relinks matching nodes in the intrusive list at +0x48.
+#include "types/Struct_140ea0ae0.h"
+#include "types/GFxGlyphSlotQueue.h"
+#include <stdint.h>
+
+namespace {
+// Struct_140e9eb10_cur: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140e9eb10_cur {
+    void* unk00;                        // 00
+    void* unk08;                        // 08
+    unsigned char _pad_10[0x30];
+    unsigned short unk40;  // 40
+    unsigned char _pad_42[0x6];
+};
+static_assert(sizeof(Struct_140e9eb10_cur) == 0x48, "Struct_140e9eb10_cur layout");
+}
+
+extern "C" long long GFxGlyphSlotQueue_releaseSlot(char* a1, Struct_140ea0ae0* a2);  // 140ea2440
+
+extern "C" void sub_140e9eb10(GFxGlyphSlotQueue* a1, int a2) {
+    Struct_140e9eb10_cur* head = (Struct_140e9eb10_cur*)&a1->SlotQueue;
+    Struct_140ea0ae0* cur = (Struct_140ea0ae0*)a1->unk50;
+    if ((Struct_140e9eb10_cur*)cur != head) {
+        do {
+            uint16_t tag = cur->unk40;
+            Struct_140ea0ae0* next = cur->unk08;
+            if ((int)(tag & 0x3FFFu) == a2) {
+                GFxGlyphSlotQueue_releaseSlot((char*)a1, cur);
+                cur->unk00->unk08 = cur->unk08;
+                *(char**)cur->unk08 = (char*)cur->unk00;
+                *(void**)&cur->unk08 = head->unk08;
+                *(void**)&cur->unk00 = head;
+                *(char**)head->unk08 = (char*)cur;
+                head->unk08 = cur;
+            }
+            cur = next;
+        } while ((Struct_140e9eb10_cur*)cur != head);
+    }
+}

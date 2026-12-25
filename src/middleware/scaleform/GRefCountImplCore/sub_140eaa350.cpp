@@ -1,0 +1,35 @@
+// name: GFILEFile::GFILEFile  // src: GUESS (confidence: high) (constructor: sets GFILEFile's vtable 141a41320 and stores the argument at +0x28)
+// sub_140eaa350: constructs GRefCountImpl-derived object (vptr, refcount=1, member init, stores arg at +0x28), returns this
+#include <windows.h>
+#include <stdint.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140eaa350_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140eaa350_self {
+    void* unk00;                        // 00
+    int unk08;                          // 08
+    unsigned char _pad_C[0x4];
+    unsigned long long unk10;  // 10
+    unsigned char _pad_18[0x10];
+    int unk28;  // 28
+    unsigned char _pad_2C[0x4];
+};
+static_assert(sizeof(Struct_140eaa350_self) == 0x30, "Struct_140eaa350_self layout");
+}
+
+extern "C" char DAT_1418ef390[];
+extern "C" char DAT_141a41320[];
+extern "C" unsigned long long* GString_ctor_fc640(unsigned long long* self, unsigned long long* src);  // 140cfc640
+extern "C" void GFILEFile_init(void* self);  // 140eaacf0
+
+extern "C" void* sub_140eaa350(Struct_140eaa350_self* object /* src: GUESS (low) */, void* path /* src: GUESS (medium) */, int a3) {
+    Struct_140eaa350_self* self = object;
+    *(void* volatile*)&self->unk00 = GRefCountImplCore_vftable;
+    self->unk08 = 1;
+    self->unk00 = DAT_141a41320;
+    GString_ctor_fc640(&self->unk10, (unsigned long long*)path);
+    self->unk28 = a3;
+    GFILEFile_init(object);
+    return object;
+}

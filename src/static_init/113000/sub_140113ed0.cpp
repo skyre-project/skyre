@@ -1,0 +1,24 @@
+// name: BSString::Find  // src: GUESS (confidence: medium) (computes strlen of needle, picks SSO or heap buffer by capacity at +0x18, forwards to a find helper )
+
+namespace {
+// Struct_140113ed0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140113ed0_a1 {
+    char* unk00;                        // 00
+    unsigned char _pad_8[0x8];
+    unsigned long long unk10;           // 10
+    unsigned long long unk18;           // 18
+};
+static_assert(sizeof(Struct_140113ed0_a1) == 0x20, "Struct_140113ed0_a1 layout");
+}
+extern "C" unsigned long long StrFindSubstring(long long hay, unsigned long long size, unsigned long long pos, const char* needle, unsigned long long nlen);  // 140115560
+
+extern "C" unsigned long long sub_140113ed0(Struct_140113ed0_a1* object /* src: GUESS (low) */, const char* a2, unsigned long long a3) {
+    unsigned long long n = 0xFFFFFFFFFFFFFFFFull;
+    do {
+        ++n;
+    } while (a2[n]);
+    char* p = (char*)object;
+    if (object->unk18 >= 0x10ull)
+        p = object->unk00;
+    return StrFindSubstring((long long)p, object->unk10, a3, a2, n);
+}

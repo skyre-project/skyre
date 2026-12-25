@@ -1,0 +1,81 @@
+// name: std::vector::_Emplace_reallocate  // src: GUESS (confidence: high) (MSVC STL grow-and-relocate pattern; 0x380 element size; reallocates, moves old elements, inserts new)
+// sub_14144a7e0: std::vector<T>::_Emplace_reallocate for 0x380-byte elements
+#include <stdint.h>
+#include <stddef.h>
+#include "skd_ints.h"
+#include "global_names.h"  // global names
+
+extern "C" void* move_constructor_fb6b0(void* a1, void* a2);  // 1413fb6b0
+extern "C" void std_vector_Change_array_4c3d0(void* a1, void* a2, unsigned long long a3, unsigned long long a4);  // 14144c3d0
+extern "C" __declspec(noreturn) void std_vector_Xlen_742a0();
+extern "C" char* (*DAT_143356368)(size_t);
+
+namespace {
+struct Elem {
+    char data[0x380];
+};
+}
+
+extern "C" Elem* sub_14144a7e0(Elem** a1, Elem* a2, Elem* a3) {
+    ptrdiff_t off = a2 - a1[0];
+    size_t old_size = a1[1] - a1[0];
+    if (old_size == 0x49249249249249ULL)
+        std_vector_Xlen_742a0();
+    size_t new_size = old_size + 1;
+    size_t old_cap = a1[2] - a1[0];
+    u64 half = old_cap >> 1;
+    size_t new_cap;
+    if (old_cap <= 0x49249249249249ULL - half) {
+        new_cap = half + old_cap;
+        if (new_cap < new_size)
+            new_cap = new_size;
+    } else {
+        new_cap = new_size;
+    }
+
+    Elem* new_vec;
+    Elem* constructed_first;
+    Elem* constructed_last;
+    try {
+        new_vec = (Elem*)g_bnet_ModDetails_dtor_pItem(new_cap * sizeof(Elem));
+        Elem* insert_pos = new_vec + off;
+        constructed_last = insert_pos + 1;
+        move_constructor_fb6b0(insert_pos, a3);
+        constructed_first = insert_pos;
+
+        Elem* old_last = a1[1];
+        if (a2 == old_last) {
+            Elem* cur = a1[0];
+            if (cur != old_last) {
+                ptrdiff_t diff = (char*)new_vec - (char*)cur;
+                do {
+                    move_constructor_fb6b0((char*)cur + diff, cur);
+                    ++cur;
+                } while (cur != old_last);
+            }
+        } else {
+            Elem* cur = a1[0];
+            if (cur != a2) {
+                ptrdiff_t diff = (char*)new_vec - (char*)cur;
+                do {
+                    move_constructor_fb6b0((char*)cur + diff, cur);
+                    ++cur;
+                } while (cur != a2);
+                old_last = a1[1];
+            }
+            constructed_first = new_vec;
+            if (a2 != old_last) {
+                ptrdiff_t diff = (char*)(new_vec + off + 1) - (char*)a2;
+                do {
+                    move_constructor_fb6b0((char*)a2 + diff, a2);
+                    ++a2;
+                } while (a2 != old_last);
+            }
+        }
+    } catch (...) {
+        throw;
+    }
+
+    std_vector_Change_array_4c3d0(a1, new_vec, new_size, new_cap);
+    return a1[0] + off;
+}

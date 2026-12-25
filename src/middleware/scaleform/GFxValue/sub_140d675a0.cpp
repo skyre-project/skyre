@@ -1,0 +1,31 @@
+// name: GASMovieClipObject::Set__proto__::MemberVisitor::Visit  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.682; a local class of GASMovieClipObject::Set__proto__)
+// sub_140d675a0: forwards to sub_140d60db0(a1->+0x10, a2); if its low word is nonzero, sets byte [a1->+8 + 0x72] = 1.
+
+namespace {
+// Struct_140d675a0_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140d675a0_result {
+    unsigned char _pad_0[0x72];
+    char unk72;  // 72
+};
+static_assert(sizeof(Struct_140d675a0_result) == 0x73, "Struct_140d675a0_result layout");
+}
+
+namespace {
+// Struct_140d675a0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140d675a0_a1 {
+    unsigned char _pad_0[0x8];
+    long long unk08;                    // 08
+    void* unk10;                        // 10
+};
+static_assert(sizeof(Struct_140d675a0_a1) == 0x18, "Struct_140d675a0_a1 layout");
+}
+extern "C" __int64 sub_140d60db0(void* a, void* b);
+
+extern "C" __int64 sub_140d675a0(Struct_140d675a0_a1* self, void* name) {
+    Struct_140d675a0_result* result = (Struct_140d675a0_result*)sub_140d60db0(self->unk10, name);
+    if ((unsigned short)(char*)result) {
+        result = (Struct_140d675a0_result*)(self->unk08);
+        result->unk72 = 1;
+    }
+    return (__int64)result;
+}

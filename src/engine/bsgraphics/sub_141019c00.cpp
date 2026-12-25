@@ -1,0 +1,405 @@
+// name: BSTriShape::PickIntersect  // src: GUESS (confidence: medium) (transforms ray to model space, tests triangles, appends pick records to pick data array on hit)
+// sub_141019c00: pick a BSTriShape / BSDynamicTriShape (geometry type 3, 4, 7) with a ray -- transform the ray
+// into model space, test every triangle (sub_140f25230), and append a pick record {NiPointer geom, pos, normal,
+// t} to the pick data's array for each hit (world-space when pick+0xc == 1).  Returns true when anything was hit.
+// Written from the retail binary (SkyrimSE.exe 1.7.104.0).  Retail quirks kept: the type-7 vertex pair from the
+// pool is never freed, type 3 frees it with a sized delete (also when it is null), the early "first hit only"
+// exit skips the type-4 unlock, the normal stream is indexed with (stride*index)*2 bytes.
+#include "types/NiObject.h"
+#include "types/BSDynamicTriShape.h"
+#include "types/NiRefObject.h"
+#include "types/MemoryManager.h"
+#include <intrin.h>
+#include <stddef.h>
+#include <stdint.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_NiGeometryData_normal_el_2: the fields this code uses; src: SHAPE (2 accesses, class not known)
+struct Struct_NiGeometryData_normal_el_2 {
+    unsigned char unk00[0x2];  // 00
+};
+}
+
+namespace {
+// Struct_141019c00_norms: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_141019c00_norms {
+    unsigned int unk00;  // 00
+};
+}
+
+namespace {
+// Struct_141019c00_norms_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_141019c00_norms_b {
+    unsigned int unk00;  // 00
+};
+}
+
+namespace {
+// Struct_141019c00_norms_c: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_141019c00_norms_c {
+    unsigned int unk00;  // 00
+};
+}
+
+namespace {
+// Struct_141019c00_data: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_141019c00_data {
+    unsigned char _pad_0[0x20];
+    char* unk20;                        // 20
+    void* unk28;                        // 28
+    void* unk30;                        // 30
+};
+static_assert(sizeof(Struct_141019c00_data) == 0x38, "Struct_141019c00_data layout");
+}
+
+namespace {
+// Struct_141019c00_geom: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141019c00_geom {
+    unsigned char _pad_0[0x8];
+    unsigned char unk08[0x74];          // 08  src: SHAPE (embedded object: address only)
+    float unk7C;                        // 7C
+    float unk80;                        // 80
+    float unk84;                        // 84
+    float unk88;                        // 88
+    float unk8C;                        // 8C
+    float unk90;                        // 90
+    float unk94;                        // 94
+    float unk98;                        // 98
+    float unk9C;                        // 9C
+    float unkA0;                        // A0
+    float unkA4;                        // A4
+    float unkA8;                        // A8
+    float unkAC;                        // AC
+    unsigned char _pad_B0[0x88];
+    char* unk138;  // 138
+    unsigned char _pad_140[0x8];
+    unsigned long long unk148;          // 148
+    unsigned char unk150;               // 150
+    unsigned char _pad_151[0x7];
+    unsigned short unk158;  // 158
+    unsigned char _pad_15A[0x6];
+};
+static_assert(sizeof(Struct_141019c00_geom) == 0x160, "Struct_141019c00_geom layout");
+}
+
+// Opaque_141019c00_slot: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_141019c00_slot;
+
+namespace {
+// Struct_141019c00_pick: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141019c00_pick {
+    unsigned int unk00;                 // 00
+    unsigned int unk04;                 // 04
+    unsigned char _pad_8[0x4];
+    unsigned int unk0C;                 // 0C
+    bool unk10;                         // 10
+    unsigned char _pad_11[0xF];
+    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+    void* unk28;                        // 28
+    unsigned char _pad_30[0x2];
+    unsigned short unk32;  // 32
+    unsigned char _pad_34[0x4];
+    unsigned int unk38;  // 38
+    unsigned char _pad_3C[0xD];
+    unsigned char unk49;  // 49
+    unsigned char _pad_4A[0x6];
+};
+static_assert(sizeof(Struct_141019c00_pick) == 0x50, "Struct_141019c00_pick layout");
+}
+
+namespace {
+// Struct_141019c00_pair: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_141019c00_pair {
+    unsigned long long unk00;           // 00
+    unsigned long long unk08;           // 08
+};
+static_assert(sizeof(Struct_141019c00_pair) == 0x10, "Struct_141019c00_pair layout");
+}
+
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
+extern "C" char* BSDynamicTriShape_LockDynamicDataForRead(char* dyn);  // 140efd6b0
+extern "C" void BSDynamicTriShape_Unlock(char* dyn);  // 140efd710
+extern "C" void NiTArray_SetSize_230c0(char* array, unsigned index, void** value);  // 140f230c0
+extern "C" bool NiCollision_RayTriangleIntersect(const float* origin, const float* dir, const float* v0, const float* v1,
+                                                 const float* v2, bool cull, float* hitPos, float* t, float* u, float* v);
+extern "C" void* NiBSScrapAdapter_AllocateFromBSScrap(unsigned size);  // 14156aca0
+extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
+
+extern "C" float DAT_14331c458;
+extern "C" float DAT_14331c45c;
+extern "C" float DAT_14331c460;
+extern "C" MemoryManager DAT_14369a810;
+extern "C" volatile int DAT_14369ac98;
+
+namespace {
+
+struct NiPoint3 {
+    float x, y, z;
+};
+
+struct PickRecord {
+    char* geom;  // NiPointer<BSGeometry>
+    NiPoint3 pos;                       // +0x08
+    NiPoint3 normal;                    // +0x14
+    float t;                            // +0x20
+    unsigned pad;                       // +0x24 (left uninitialised)
+
+    static void* operator new(size_t n) { return NiBSScrapAdapter_AllocateFromBSScrap(n); }
+    static void operator delete(void* p) noexcept { operator_delete_sized(p, 0x28); }
+
+    __forceinline PickRecord() : geom(nullptr) {
+        pos.x = NiPoint3_ZERO;
+        pos.y = g_HighProcessData_ctor_float;
+        pos.z = g_HighProcessData_ctor_float_2;
+        normal.x = NiPoint3_ZERO;
+        normal.y = g_HighProcessData_ctor_float;
+        normal.z = g_HighProcessData_ctor_float_2;
+        t = 0.0f;
+    }
+};
+static_assert(sizeof(PickRecord) == 0x28, "PickRecord size");
+static_assert(offsetof(PickRecord, normal) == 0x14, "PickRecord normal");
+static_assert(offsetof(PickRecord, t) == 0x20, "PickRecord t");
+
+__forceinline float Sqrt(float x) { return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(x))); }
+
+__forceinline float UnpackByte(uint32_t raw, int shift) {
+    float f = (float)(int)(uint8_t)(raw >> shift) * 0.0039215689f;
+    return (f + f) - 1.0f;
+}
+
+__forceinline void Normalize(float x, float y, float z, NiPoint3& out) {
+    float len = Sqrt((y * y + x * x) + z * z);
+    if (len > 0.000001f) {
+        float inv = 1.0f / len;
+        out.x = x * inv;
+        out.y = y * inv;
+        out.z = inv * z;
+    } else {
+        out.x = 0.0f;
+        out.y = 0.0f;
+        out.z = 0.0f;
+    }
+}
+
+__forceinline __m128 Load3(const NiPoint3& p) {
+    return _mm_movelh_ps(_mm_castpd_ps(_mm_load_sd((const double*)&p.x)), _mm_load_ss(&p.z));
+}
+
+}  // namespace
+
+extern "C" bool sub_141019c00(const float* origin, const float* dir, Struct_141019c00_pick* pick, Struct_141019c00_geom* geom) {
+    const float dx = origin[0] - geom->unkA0;
+    const float dy = origin[1] - geom->unkA4;
+    const float dz = origin[2] - geom->unkA8;
+    const float invScale = 1.0f / geom->unkAC;
+
+    const float m00 = geom->unk7C, m01 = geom->unk80, m02 = geom->unk84;
+    const float m10 = geom->unk88, m11 = geom->unk8C, m12 = geom->unk90;
+    const float m20 = geom->unk94, m21 = geom->unk98, m22 = geom->unk9C;
+
+    // model-space ray: R^T * (p - t) / s, R^T * d / s
+    float lo[3];
+    float oz = (m12 * dy + m02 * dx) + m22 * dz;
+    float oy = (m11 * dy + m01 * dx) + m21 * dz;
+    float ox = (m10 * dy + m00 * dx) + m20 * dz;
+    lo[0] = ox * invScale;
+    lo[1] = oy * invScale;
+    lo[2] = oz * invScale;
+
+    const float d1 = dir[1], d0 = dir[0], d2 = dir[2];
+    float ld[3];
+    float rz = (m12 * d1 + m02 * d0) + m22 * d2;
+    float ry = (m11 * d1 + m01 * d0) + m21 * d2;
+    float rx = (m10 * d1 + m00 * d0) + m20 * d2;
+    ld[0] = rx * invScale;
+    ld[1] = ry * invScale;
+    ld[2] = rz * invScale;
+
+    bool hit = false;
+    const uint8_t type = geom->unk150;
+    if (((uint8_t)(type - 3) & 0xFA) != 0 || type == 8)
+        return false;
+
+    Struct_141019c00_pair* pair = nullptr;  // type 3/7: pool pair {vertices, indices}; type 4: the locked vertex block
+    const uint32_t normOff = (*(uint32_t*)&geom->unk148 >> 15) & 0x1E;
+    BSDynamicTriShape* dyn = nullptr;
+    char* verts;
+    uint16_t* tris;
+    char* norms;
+    uint32_t stride;
+
+    if (type == 7 || type == 3) {
+        Struct_141019c00_data* data = (Struct_141019c00_data*)geom->unk138;
+        if (!data)
+            goto cleanup;
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
+        pair = (Struct_141019c00_pair*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
+        verts = data->unk20;
+        pair->unk00 = (uint64_t)verts;
+        tris = (uint16_t*)data->unk28;
+        pair->unk08 = (uint64_t)tris;
+        norms = normOff ? (char*)&((Struct_NiGeometryData_normal_el_2*)verts)[(uint64_t)normOff] : nullptr;
+        stride = (uint32_t)(geom->unk148 << 2) >> 2;
+    } else {
+        if (type != 4)
+            goto cleanup;
+        dyn = (BSDynamicTriShape*)((NiObject*)geom)->AsDynamicTriShape();
+        Struct_141019c00_data* data = (Struct_141019c00_data*)dyn->rendererData;
+        verts = BSDynamicTriShape_LockDynamicDataForRead((char*)dyn);
+        pair = (Struct_141019c00_pair*)verts;
+        norms = normOff ? (char*)&((Struct_NiGeometryData_normal_el_2*)verts)[(uint64_t)normOff] : nullptr;
+        tris = (uint16_t*)data->unk30;
+        stride = (uint32_t)(geom->unk148 >> 2) >> 2;
+    }
+    stride &= 0xF;
+    if (!verts || !tris)
+        goto cleanup;
+
+    {
+        const uint32_t triCount = geom->unk158;
+        NiPoint3 v0 = {0.0f, 0.0f, 0.0f};
+        NiPoint3 v1 = {0.0f, 0.0f, 0.0f};
+        NiPoint3 v2 = {0.0f, 0.0f, 0.0f};
+
+        for (uint32_t i = 0; i < triCount; ++i) {
+            const uint32_t b = i * 3;
+            const uint32_t i0 = tris[b];
+            const uint32_t i1 = tris[b + 1];
+            const uint32_t i2 = tris[b + 2];
+
+            const size_t off0 = (uint32_t)(stride * i0);
+            __m128 p = _mm_loadu_ps(&((const float*)verts)[off0]);
+            v0.x = _mm_cvtss_f32(p);
+            v0.y = _mm_cvtss_f32(_mm_shuffle_ps(p, p, 0x55));
+            v0.z = _mm_cvtss_f32(_mm_shuffle_ps(p, p, 0xAA));
+            const size_t off1 = (uint32_t)(stride * i1);
+            p = _mm_loadu_ps(&((const float*)verts)[off1]);
+            v1.x = _mm_cvtss_f32(p);
+            v1.y = _mm_cvtss_f32(_mm_shuffle_ps(p, p, 0x55));
+            v1.z = _mm_cvtss_f32(_mm_shuffle_ps(p, p, 0xAA));
+            const size_t off2 = (uint32_t)(stride * i2);
+            p = _mm_loadu_ps(&((const float*)verts)[off2]);
+            v2.x = _mm_cvtss_f32(p);
+            v2.y = _mm_cvtss_f32(_mm_shuffle_ps(p, p, 0x55));
+            v2.z = _mm_cvtss_f32(_mm_shuffle_ps(p, p, 0xAA));
+
+            NiPoint3 hp = {0.0f, 0.0f, 0.0f};
+            float t, u, v;
+            if (!NiCollision_RayTriangleIntersect(lo, ld, &v0.x, &v1.x, &v2.x, pick->unk10, &hp.x, &t, &u, &v))
+                continue;
+
+            hit = true;
+            PickRecord* rec;
+            const uint32_t size = pick->unk38;
+            if (size < pick->unk32) {
+                rec = ((PickRecord**)pick->unk28)[size];
+                NiRefObject* old = (NiRefObject*)rec->geom;
+                if ((char*)old != (char*)geom) {
+                    _InterlockedIncrement((volatile long*)&geom->unk08);
+                    rec->geom = (char*)geom;
+                    if (old && _InterlockedExchangeAdd((volatile long*)&old->_refCount, -1) == 1)
+                        old->DeleteThis();
+                }
+            } else {
+                PickRecord* fresh = new PickRecord();
+                _InterlockedIncrement((volatile long*)&geom->unk08);
+                rec = fresh;
+                rec->geom = (char*)geom;
+                Opaque_141019c00_slot* slot = (Opaque_141019c00_slot*)fresh;
+                NiTArray_SetSize_230c0((char*)&pick->unk20, pick->unk32, (void**)&slot);
+            }
+            ++pick->unk38;
+
+            if (pick->unk0C == 1) {
+                const float s = geom->unkAC;
+                const float px = hp.x, py = hp.y, pz = hp.z;
+                hp.x = ((py * geom->unk80 + px * geom->unk7C) + pz * geom->unk84) * s + geom->unkA0;
+                hp.y = ((py * geom->unk8C + px * geom->unk88) + pz * geom->unk90) * s + geom->unkA4;
+                hp.z = ((px * geom->unk94 + py * geom->unk98) + pz * geom->unk9C) * s + geom->unkA8;
+            }
+            rec->pos.x = hp.x;
+            rec->pos.y = hp.y;
+            rec->pos.z = hp.z;
+            rec->t = t;
+
+            if (pick->unk49) {
+                float nx, ny, nz;
+                if (norms) {
+                    const __m128 w0 = _mm_set_ps1(1.0f - (u + v));
+                    const __m128 wu = _mm_set_ps1(u);
+                    const __m128 wv = _mm_set_ps1(v);
+
+                    const uint32_t r0 = ((Struct_141019c00_norms*)(&((unsigned short*)norms)[off0]))->unk00;
+                    const float a0 = UnpackByte(r0, 0), a1 = UnpackByte(r0, 8), a2 = UnpackByte(r0, 16);
+                    const uint32_t r1 = ((Struct_141019c00_norms_b*)(&((unsigned short*)norms)[off1]))->unk00;
+                    const float b0 = UnpackByte(r1, 0), b1 = UnpackByte(r1, 8), b2 = UnpackByte(r1, 16);
+                    const uint32_t r2 = ((Struct_141019c00_norms_c*)(&((unsigned short*)norms)[off2]))->unk00;
+                    const float c0 = UnpackByte(r2, 0), c1 = UnpackByte(r2, 8), c2 = UnpackByte(r2, 16);
+
+                    NiPoint3 n0, n1, n2;
+                    Normalize(a0, a1, a2, n0);
+                    Normalize(b0, b1, b2, n1);
+                    Normalize(c0, c1, c2, n2);
+
+                    __m128 n = _mm_add_ps(_mm_add_ps(_mm_mul_ps(Load3(n1), wu), _mm_mul_ps(Load3(n0), w0)),
+                                          _mm_mul_ps(Load3(n2), wv));
+                    nx = _mm_cvtss_f32(n);
+                    ny = _mm_cvtss_f32(_mm_shuffle_ps(n, n, 0x55));
+                    nz = _mm_cvtss_f32(_mm_shuffle_ps(n, n, 0xAA));
+                } else {
+                    const float e1x = v1.x - v0.x, e1y = v1.y - v0.y, e1z = v1.z - v0.z;
+                    const float e2x = v2.x - v0.x, e2y = v2.y - v0.y, e2z = v2.z - v0.z;
+                    nx = e2z * e1y - e2y * e1z;
+                    ny = e2x * e1z - e2z * e1x;
+                    nz = e2y * e1x - e2x * e1y;
+                }
+
+                const float len = Sqrt((ny * ny + nx * nx) + nz * nz);
+                if (len > 0.000001f) {
+                    const float inv = 1.0f / len;
+                    nx = nx * inv;
+                    ny = ny * inv;
+                    nz = nz * inv;
+                } else {
+                    nx = 0.0f;
+                    ny = 0.0f;
+                    nz = 0.0f;
+                }
+
+                if (pick->unk0C == 1) {
+                    const float wx = (ny * geom->unk80 + nx * geom->unk7C) + nz * geom->unk84;
+                    const float wy = (ny * geom->unk8C + nx * geom->unk88) + nz * geom->unk90;
+                    const float wz = (ny * geom->unk98 + nx * geom->unk94) + nz * geom->unk9C;
+                    nx = wx;
+                    ny = wy;
+                    nz = wz;
+                }
+                rec->normal.x = nx;
+                rec->normal.y = ny;
+                rec->normal.z = nz;
+            } else {
+                rec->normal.x = NiPoint3_ZERO;
+                rec->normal.y = g_HighProcessData_ctor_float;
+                rec->normal.z = g_HighProcessData_ctor_float_2;
+            }
+
+            if (pick->unk00 == 1 && pick->unk04 == 1) {
+                if (geom->unk150 == 3)
+                    operator_delete_sized(pair, 0x10);
+                return true;
+            }
+        }
+    }
+
+cleanup: {
+    const uint8_t endType = geom->unk150;
+    if (endType == 3)
+        operator_delete_sized(pair, 0x10);
+    else if (endType == 4)
+        BSDynamicTriShape_Unlock((char*)dyn);
+}
+    return hit;
+}

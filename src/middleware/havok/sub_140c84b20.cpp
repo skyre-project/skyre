@@ -1,0 +1,187 @@
+// name: hkpCapsuleCapsuleAgent::processCollision  // src: HAVOK_SDK (vtable slot 0x6 of hkpCapsuleCapsuleAgent, declared by hkpCollisionAgent: void processCollision(hkpCdBody* a, hkpCdBody* b, hkpProcessCollisionInput* input, hkpProcessCollisionOutput* result))
+// sub_140c84b20: hkpCapsuleCapsuleAgent manifold / contact processing
+#include "types/hkpProcessCdPoint.h"
+#include "types/hkpProcessCollisionOutput.h"
+#include "types/hkpProcessCollisionInput.h"
+#include "types/hkpCapsuleCapsuleAgent.h"
+#include <windows.h>
+#include <intrin.h>
+#include <stdint.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140c84b20_shapeA: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140c84b20_shapeA {
+    unsigned char _pad_0[0x20];
+    float unk20;  // 20
+};
+static_assert(sizeof(Struct_140c84b20_shapeA) == 0x24, "Struct_140c84b20_shapeA layout");
+}
+
+namespace {
+// Struct_140c84b20_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140c84b20_cur {
+    char* unk00;                        // 00
+    unsigned int unk08;                 // 08
+    unsigned char _pad_C[0x4];
+    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140c84b20_cur) == 0x18, "Struct_140c84b20_cur layout");
+}
+
+namespace {
+// Struct_140c84b20_curEnd: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140c84b20_curEnd {
+    void* unk00;                        // 00
+    unsigned int unk08;                 // 08
+    unsigned char _pad_C[0x4];
+    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140c84b20_curEnd) == 0x18, "Struct_140c84b20_curEnd layout");
+}
+
+namespace {
+// Struct_140c84b20_tls: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140c84b20_tls {
+    unsigned char _pad_0[0x8];
+    unsigned long long unk08;  // 08
+    unsigned char _pad_10[0x8];
+    unsigned long long unk18;  // 18
+};
+static_assert(sizeof(Struct_140c84b20_tls) == 0x20, "Struct_140c84b20_tls layout");
+}
+
+namespace {
+// Struct_140c84b20_tlsEnd: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140c84b20_tlsEnd {
+    unsigned char _pad_0[0x8];
+    unsigned long long unk08;  // 08
+    unsigned char _pad_10[0x8];
+    unsigned long long unk18;  // 18
+};
+static_assert(sizeof(Struct_140c84b20_tlsEnd) == 0x20, "Struct_140c84b20_tlsEnd layout");
+}
+
+extern "C" unsigned int DAT_14325a8e0;
+extern "C" char DAT_1419c09c0[];
+extern "C" void hkCollideCapsuleUtilManifoldCapsVsCaps(__m128* ptsA, float radA, __m128* ptsB, float radB, void* outManifold);  // 140c94190
+
+namespace {
+struct ContactPoint {
+    __m128 pos;
+    __m128 sepNormal;
+};
+}
+
+extern "C" void sub_140c84b20(
+    hkpCapsuleCapsuleAgent* a1,
+    __m128** a2,
+    __m128** a3,
+    hkpProcessCollisionInput* a4,
+    hkpProcessCollisionOutput* a5) {
+    Struct_140c84b20_tls* tls = (Struct_140c84b20_tls*)TlsGetValue(hkMonitorStream_m_instance);
+    Struct_140c84b20_cur* cur = (Struct_140c84b20_cur*)tls->unk08;
+    if ((uint64_t)cur < tls->unk18) {
+        cur->unk00 = "TtCapsCaps";
+        uint64_t tsc = __rdtsc();
+        cur->unk08 = tsc;
+        tls->unk08 = (uint64_t)&cur->unk10;
+    }
+
+    __m128 ptsB[2];
+    __m128 ptsA[2];
+    ContactPoint contacts[3];
+
+    float tol = a4->tolerance;
+    contacts[0].sepNormal.m128_f32[3] = tol;
+    contacts[1].sepNormal.m128_f32[3] = tol;
+    contacts[2].sepNormal.m128_f32[3] = tol;
+
+    __m128* shapeA = a2[0];
+    __m128* shapeB = a3[0];
+
+    __m128* xfA = a2[2];
+    __m128 aCol0 = xfA[0];
+    __m128 aCol1 = xfA[1];
+    __m128 aCol2 = xfA[2];
+    __m128 aCol3 = xfA[3];
+    for (intptr_t i = 1; i >= 0; --i) {
+        __m128 v = shapeA[i + 3];
+        ptsA[i] = _mm_add_ps(
+            _mm_add_ps(
+                _mm_mul_ps(_mm_shuffle_ps(v, v, 0x55), aCol1),
+                _mm_mul_ps(_mm_shuffle_ps(v, v, 0x00), aCol0)),
+            _mm_add_ps(
+                _mm_mul_ps(_mm_shuffle_ps(v, v, 0xAA), aCol2),
+                aCol3));
+    }
+
+    __m128* xfB = a3[2];
+    __m128 bCol0 = xfB[0];
+    __m128 bCol1 = xfB[1];
+    __m128 bCol2 = xfB[2];
+    __m128 bCol3 = xfB[3];
+    for (intptr_t i = 1; i >= 0; --i) {
+        __m128 v = shapeB[i + 3];
+        ptsB[i] = _mm_add_ps(
+            _mm_add_ps(
+                _mm_mul_ps(_mm_shuffle_ps(v, v, 0x55), bCol1),
+                _mm_mul_ps(_mm_shuffle_ps(v, v, 0x00), bCol0)),
+            _mm_add_ps(
+                _mm_mul_ps(_mm_shuffle_ps(v, v, 0xAA), bCol2),
+                bCol3));
+    }
+
+    hkCollideCapsuleUtilManifoldCapsVsCaps(
+        ptsA,
+        ((Struct_140c84b20_shapeA*)shapeA)->unk20,
+        ptsB,
+        ((Struct_140c84b20_shapeA*)shapeB)->unk20,
+        contacts);
+
+    ContactPoint* cp = contacts;
+    uint16_t* ids = &a1->contactPointId[0];
+    ContactPoint* cpArg = contacts;
+    intptr_t count = 3;
+    do {
+        if (a4->tolerance > cp->sepNormal.m128_f32[3]) {
+            if (*ids == 0xFFFF) {
+                hkpContactMgr* mgr = a1->contactMgr;
+                typedef uint16_t(__fastcall * AddFn)(void*, __m128**, __m128**, uintptr_t, uintptr_t*, uint64_t, void*);
+                uint16_t id = (*(AddFn*)(*(uintptr_t*)mgr + 0x18))(mgr, a2, a3, (uintptr_t)a4, (uintptr_t*)a5, 0, cpArg);
+                *ids = id;
+                if (id == 0xFFFF) {
+                    goto next_iter;
+                }
+            }
+            hkpProcessCdPoint* out = a5->firstFreeContactPoint;
+            __m128 r0 = cp->pos;
+            *(uintptr_t*)&a5->firstFreeContactPoint = (uintptr_t)out + 0x30;
+            *(__m128*)out = r0;
+            (*(__m128*)&out->contact.separatingNormal.x) = cp->sepNormal;
+            out->contactPointId = *ids;
+        } else {
+            uint16_t id = *ids;
+            if (id != 0xFFFF) {
+                hkpContactMgr* mgr = a1->contactMgr;
+                typedef void(__fastcall * RemFn)(void*, uintptr_t, uintptr_t);
+                (*(RemFn*)(*(uintptr_t*)mgr + 0x28))(mgr, id, (uintptr_t)a5->constraintOwner);
+                *ids = 0xFFFF;
+            }
+        }
+    next_iter:
+        ++cpArg;
+        ++ids;
+        ++cp;
+        --count;
+    } while (count);
+
+    Struct_140c84b20_tlsEnd* tlsEnd = (Struct_140c84b20_tlsEnd*)TlsGetValue(hkMonitorStream_m_instance);
+    Struct_140c84b20_curEnd* curEnd = (Struct_140c84b20_curEnd*)tlsEnd->unk08;
+    if ((uint64_t)curEnd < tlsEnd->unk18) {
+        curEnd->unk00 = str_Et;
+        uint64_t tsc = __rdtsc();
+        curEnd->unk08 = tsc;
+        tlsEnd->unk08 = (uint64_t)&curEnd->unk10;
+    }
+}

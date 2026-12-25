@@ -1,0 +1,37 @@
+// name: BSResource::LockedForwardCall  // src: GUESS (confidence: low) (spin-locks dword at self+4, forwards to sub_140ecc610self+0x28, then releases; exact method name unk)
+// sub_140ecc800 -- locked forwarder: spin (Sleep(0) between tries) on the lock dword at +4, then call sub_140ecc610(self+0x28, ...) and release the lock.
+#include <windows.h>
+#include <intrin.h>
+#include "skd_ints.h"
+
+namespace {
+// Struct_140ecc800_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140ecc800_self {
+    unsigned char _pad_0[0x4];
+    int unk04;  // 04
+    unsigned char _pad_8[0x20];
+    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140ecc800_self) == 0x30, "Struct_140ecc800_self layout");
+}
+extern "C" long long BSBufferedStream_Read(void*, long long, long long, long long, long long);  // 140ecc610
+namespace {
+struct SpinGuard {
+    volatile long* p;
+    explicit SpinGuard(volatile long* l) : p(l) {
+        while (_InterlockedCompareExchange(p, 1, 0)) Sleep(0);
+        _mm_mfence();
+    }
+    ~SpinGuard() {
+        if (p) {
+            *p = 0;
+            _mm_mfence();
+        }
+    }
+};
+}
+extern "C" long long sub_140ecc800(Struct_140ecc800_self* self, long long arg1 /* src: GUESS (low) */, long long arg2 /* src: GUESS (low) */, s64 arg3 /* src: GUESS (low) */, long long arg4 /* src: GUESS (low) */) {
+    // Lock dword at +4 guards the forwarded call on the sub-object at +0x28.
+    SpinGuard g((volatile long*)&self->unk04);
+    return BSBufferedStream_Read(&self->unk28, arg1, arg2, arg3, arg4);
+}

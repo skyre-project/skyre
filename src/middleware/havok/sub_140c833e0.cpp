@@ -1,0 +1,210 @@
+// name: hkpSphereTriangleAgent::staticGetClosestPoints  // src: HAVOK_SDK (the callees / constants / strings it shares with a function of a neighbour's object 0.286; declared static void hkpSphereTriangleAgent::staticGetClosestPoints(hkpCdBody const &,hkpCdBody const &,hkpCollisionInput const &,hkpCdPointCollector &))
+// sub_140c833e0: "TtSphereTri" profiled collision callback. Transforms the 3 triangle points of a2's shape by a2[2]'s
+// matrix, asks sub_140c93a60 for the closest point, and if within range optionally refines through the shape's
+// vfunc +0x80 before reporting the contact through a4's vfunc +8.
+#include "types/hkpCdPointCollector.h"
+#include "types/hkpClosestCdPointCollector.h"
+#include "types/hkpCollisionInput.h"
+#include "types/hkpCdBody.h"
+#include <intrin.h>
+#include <xmmintrin.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140c833e0_mat: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140c833e0_mat {
+    unsigned char _pad_0[0x10];
+    unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
+    unsigned char unk20[0x10];          // 20  src: SHAPE (embedded object: address only)
+    unsigned char unk30[0x8];           // 30  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140c833e0_mat) == 0x38, "Struct_140c833e0_mat layout");
+}
+
+namespace {
+// Struct_140c833e0_v48: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140c833e0_v48 {
+    unsigned char _pad_0[0x20];
+    float unk20;  // 20
+};
+static_assert(sizeof(Struct_140c833e0_v48) == 0x24, "Struct_140c833e0_v48 layout");
+}
+
+namespace {
+// Struct_140c833e0_v14: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140c833e0_v14 {
+    unsigned char _pad_0[0x30];
+    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140c833e0_v14) == 0x38, "Struct_140c833e0_v14 layout");
+}
+
+namespace {
+// Struct_140c833e0_A: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140c833e0_A {
+    unsigned char _pad_0[0x20];
+    float unk20;  // 20
+    unsigned char _pad_24[0xC];
+    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140c833e0_A) == 0x38, "Struct_140c833e0_A layout");
+}
+
+namespace {
+// Struct_140c833e0_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140c833e0_cur {
+    char* unk00;                        // 00
+    unsigned int unk08;                 // 08
+    unsigned char _pad_C[0x4];
+    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140c833e0_cur) == 0x18, "Struct_140c833e0_cur layout");
+}
+
+namespace {
+// Struct_140c833e0_cur2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140c833e0_cur2 {
+    char* unk00;                        // 00
+    unsigned int unk08;                 // 08
+    unsigned char _pad_C[0x4];
+    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140c833e0_cur2) == 0x18, "Struct_140c833e0_cur2 layout");
+}
+
+namespace {
+// Struct_140c833e0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140c833e0_a1 {
+    long long unk00;  // 00
+    unsigned char _pad_8[0x8];
+    long long unk10;  // 10
+};
+static_assert(sizeof(Struct_140c833e0_a1) == 0x18, "Struct_140c833e0_a1 layout");
+}
+
+namespace {
+// Struct_140c833e0_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140c833e0_a2 {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x8];
+    void* unk10;  // 10
+};
+static_assert(sizeof(Struct_140c833e0_a2) == 0x18, "Struct_140c833e0_a2 layout");
+}
+
+namespace {
+// Struct_140c833e0_tls: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140c833e0_tls {
+    unsigned char _pad_0[0x8];
+    unsigned long long unk08;  // 08
+    unsigned char _pad_10[0x8];
+    unsigned long long unk18;  // 18
+};
+static_assert(sizeof(Struct_140c833e0_tls) == 0x20, "Struct_140c833e0_tls layout");
+}
+
+namespace {
+// Struct_140c833e0_tls2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140c833e0_tls2 {
+    unsigned char _pad_0[0x8];
+    unsigned long long unk08;  // 08
+    unsigned char _pad_10[0x8];
+    unsigned long long unk18;  // 18
+};
+static_assert(sizeof(Struct_140c833e0_tls2) == 0x20, "Struct_140c833e0_tls2 layout");
+}
+
+extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long);
+extern "C" unsigned long DAT_14325a8e0;
+extern "C" char DAT_1419c09c0[];
+extern "C" void hkpCollideTriangleUtil_setupClosestPointTriangleCache(void* p, void* out);  // 140c938a0
+extern "C" int hkpCollideTriangleUtil_closestPointTriangle(void* a1, void* pts, void* a3, void* a4, char* a5);  // 140c93a60
+
+namespace {
+struct Out {
+    __m128 p0, p1, p2;
+    void* a;
+    void* b;
+};
+struct Loc {
+    char v45;
+    char pad0[7];
+    char v46;
+    char pad1;
+    char v47[6];
+    long long v48;
+};
+}
+
+extern "C" void* sub_140c833e0(hkpCdBody* a1, hkpCdBody* a2, hkpCollisionInput* a3, hkpClosestCdPointCollector* a4) {
+    Struct_140c833e0_tls* tls = (Struct_140c833e0_tls*)TlsGetValue(hkMonitorStream_m_instance);
+    Struct_140c833e0_cur* cur = (Struct_140c833e0_cur*)tls->unk08;
+    if ((unsigned long long)cur < tls->unk18) {
+        cur->unk00 = "TtSphereTri";
+        unsigned long long t = __rdtsc();
+        cur->unk08 = t;
+        tls->unk08 = (unsigned long long)&cur->unk10;
+    }
+    Struct_140c833e0_A* A = (Struct_140c833e0_A*)a2->shape;
+    __m128 v38[1];
+    hkpCollideTriangleUtil_setupClosestPointTriangleCache(&A->unk30, v38);
+    Struct_140c833e0_v14* v14 = (Struct_140c833e0_v14*)a1->motion;
+    Loc loc;
+    loc.v48 = (long long)a1->shape;
+    Struct_140c833e0_mat* mat = (Struct_140c833e0_mat*)a2->motion;
+    __m128 m0 = *(__m128*)(mat), m1 = *(__m128*)mat->unk10, m2 = *(__m128*)mat->unk20, m3 = *(__m128*)mat->unk30;
+    Out o;
+    __m128* src = (__m128*)&A->unk30;
+    __m128* dst = &o.p0;
+    for (int i = 2; i >= 0; --i) {
+        __m128 x = src[i];
+        dst[i] = _mm_add_ps(
+            _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(x, x, 0), m0), _mm_mul_ps(_mm_shuffle_ps(x, x, 0x55), m1)),
+            _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(x, x, 0xAA), m2), m3));
+    }
+    __m128 v39[2];
+    hkpCollideTriangleUtil_closestPointTriangle(&v14->unk30, &o, v38, v39, &loc.v46);
+    float rA = A->unk20;
+    float v23 = ((float*)&v39[1])[0];
+    float v24 = rA + ((Struct_140c833e0_v48*)loc.v48)->unk20;
+    if (v23 < v24 + a3->tolerance) {
+        bool zero = a3->weldClosestPoints == 0;
+        float d = rA - v23;
+        loc.v45 = loc.v46;
+        __m128 dv = _mm_set1_ps(d);
+        __m128 v26 = _mm_add_ps(_mm_mul_ps(dv, v39[0]), *(__m128*)&v14->unk30);
+        __m128 v40 = v39[0];
+        ((float*)&v40)[3] = v23 - v24;
+        v39[1] = v40;
+        __m128 v27 = v40;
+        bool report = true;
+        if (!(zero || !loc.v46)) {
+            __m128 v37 = v40;
+            v39[0] = v26;
+            typedef int (*F)(void*, void*, void*, void*, void*, void*, void*, void*);
+            int r = (*(F*)(*(char**)A + 0x80))(A, loc.v47, &loc.v45, &v39[0], a2->motion, a1->shape, a1->motion, &v37);
+            if (!a3->forceAcceptContactPoints && !r) {
+                report = false;
+            } else if (r == 1) {
+                v27 = _mm_shuffle_ps(v37, _mm_unpackhi_ps(v37, v27), 0xC4);
+            }
+        }
+        if (report) {
+            o.p0 = v26;
+            o.p1 = v27;
+            o.p2 = v27;
+            o.a = a1;
+            o.b = a2;
+            ((hkpCdPointCollector*)a4)->addCdPoint(&o);
+        }
+    }
+    Struct_140c833e0_tls2* tls2 = (Struct_140c833e0_tls2*)TlsGetValue(hkMonitorStream_m_instance);
+    Struct_140c833e0_cur2* cur2 = (Struct_140c833e0_cur2*)tls2->unk08;
+    if ((unsigned long long)cur2 < tls2->unk18) {
+        cur2->unk00 = str_Et;
+        unsigned long long t2 = __rdtsc();
+        cur2->unk08 = t2;
+        tls2->unk08 = (unsigned long long)&cur2->unk10;
+    }
+    return tls2;
+}

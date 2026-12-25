@@ -1,0 +1,11 @@
+// name: hkAabbTreeQueryUtils<hkAabbTreeData::hkAabbTreeAabb16,unsigned short>::Collector::`scalar deleting destructor'  // src: LE_MAP (??_GCollector@?$hkAabbTreeQueryUtils@UhkAabbTreeAabb16@hkAabbTreeData@@G@@UAEPAXI@Z, matched by vtable slot 0x0 of Collector@?$hkAabbTreeQueryUtils@UhkAabbTreeAabb16@hkAabbTreeData@@G)
+extern "C" char DAT_141a98640[];
+extern "C" void operator_delete_sized();  // 1415a743c
+
+// Collector scalar deleting dtor: set vtable, free (size 8) if flag bit 0 set, return this.
+extern "C" void** sub_1411253c0(void** a1, char a2) {
+    *a1 = DAT_141a98640;
+    if ((a2 & 1) != 0)
+        ((void (*)(void*, unsigned))operator_delete_sized)(a1, 8);
+    return a1;
+}

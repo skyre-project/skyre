@@ -1,0 +1,18 @@
+// name: hkConstraintCinfo::~hkConstraintCinfo_1410b8bd0  // src: EXE (destructor, RTTI: sets the vtable of hkConstraintCinfo)
+// sub_1410b8bd0: hkConstraintCinfo ctor -- set vptr, call base init(this, 0)
+#include <windows.h>
+extern "C" char DAT_141864f48[];
+extern "C" void hkConstraintCinfo_SetData(char* a, char* b);  // 141091250
+namespace {
+struct Obj_sub_1410b8bd0 {
+    void* __vftable;
+};
+}
+extern "C" void sub_1410b8bd0(Obj_sub_1410b8bd0* a1) {
+    try {
+        a1->__vftable = DAT_141864f48;
+        hkConstraintCinfo_SetData((char*)a1, nullptr);
+    } catch (...) {
+        throw;
+    }
+}

@@ -1,0 +1,56 @@
+// NiIntersector -- layout inferred: bases from the exe's RTTI, fields from how
+// this codebase's functions of the class access `this` (unk<offset>; types as accessed); sizeof is the
+// known prefix. First generated from CommonLib-based layout data; hand-maintained since
+// CLASS MODE: virtual slots and the methods of src/netimmerse/NiCollision/NiIntersector.cpp;
+// keep it in step with the class file.
+#pragma once
+#include <stddef.h>
+#include <stdint.h>
+#include "types/_nested.h"
+#include "skd.h"
+
+struct NiIntersector;
+
+struct NiIntersector_vtbl {
+    /* 000 */ void* vf0;
+    /* 001 */ void* Test;  // src: FO4_PDB
+    /* 002 */ void* Find;  // src: FO4_PDB
+    /* 003 */ void* Pseudodistance;  // src: FO4_PDB
+    /* 004 */ void* ComputeContactInformation;  // src: FO4_PDB
+};
+static_assert(sizeof(NiIntersector_vtbl) == 0x28, "NiIntersector vtable");
+
+struct NiIntersector {
+    // virtual functions in retail slot order (implicit vtable pointer at 00)
+    virtual ~NiIntersector();                    // slot 000
+    virtual void Test();                                // slot 001  signature unknown
+    virtual void Find();                                // slot 002  signature unknown
+    virtual void Pseudodistance();                      // slot 003  signature unknown
+    virtual void ComputeContactInformation();           // slot 004  signature unknown
+
+    // flat union member was: const NiIntersector_vtbl* vtbl;               // classhdr: vtable access
+
+    float unk08;                              // 08
+    float unk0C;                              // 0C
+    float unk10;                              // 10
+    float unk14;                              // 14
+    int32_t unk18;                            // 18  std::int32_t
+    int32_t intersectionType;                 // 1C  std::int32_t  // src: FO4_PDB +0x1C (old: unk1C)
+    float contactTime;                        // 20  // src: FO4_PDB +0x20 (old: unk20)
+    float unk24;                              // 24
+
+    // ---- class methods (classhdr.py) ----
+    SKD_METHOD void Find(float* pointA /* src: GUESS (low) */, float* pointB /* src: GUESS (low) */);            // sub_140f43710
+    SKD_METHOD NiIntersector* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140f43980
+    SKD_METHOD NiIntersector* Construct_140f43660(float value0 /* src: GUESS (low) */, float value1 /* src: GUESS (low) */, float value2 /* src: GUESS (low) */, int a5); // sub_140f43660
+};
+
+static_assert(sizeof(NiIntersector) == 0x28, "NiIntersector layout");
+static_assert(offsetof(NiIntersector, unk08) == 0x08, "NiIntersector layout");
+static_assert(offsetof(NiIntersector, unk0C) == 0x0C, "NiIntersector layout");
+static_assert(offsetof(NiIntersector, unk10) == 0x10, "NiIntersector layout");
+static_assert(offsetof(NiIntersector, unk14) == 0x14, "NiIntersector layout");
+static_assert(offsetof(NiIntersector, unk18) == 0x18, "NiIntersector layout");
+static_assert(offsetof(NiIntersector, intersectionType) == 0x1C, "NiIntersector layout");
+static_assert(offsetof(NiIntersector, contactTime) == 0x20, "NiIntersector layout");
+static_assert(offsetof(NiIntersector, unk24) == 0x24, "NiIntersector layout");

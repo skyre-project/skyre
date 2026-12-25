@@ -1,0 +1,337 @@
+// name: GFxDrawText::ProcessImageTags  // src: EXE ('img://')
+// GFxDrawText::ProcessImageTags (sub_141182f20)
+#include "types/GMemoryHeap.h"
+#include "types/GFxMovieDefImpl.h"
+#include "types/Struct_140e4b740.h"
+#include "types/Struct_140cfea00.h"
+#include "types/Struct_141180f60.h"
+#include <stdint.h>
+#include <stddef.h>
+#include <string.h>
+#include <intrin.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_141182f20_unk18: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_141182f20_unk18 {
+    unsigned char _pad_0[0x8];
+    char* unk08;  // 08
+};
+static_assert(sizeof(Struct_141182f20_unk18) == 0x10, "Struct_141182f20_unk18 layout");
+}
+
+namespace {
+// Struct_141182f20_log1: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_141182f20_log1 {
+    unsigned char _pad_0[0x18];
+    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_141182f20_log1) == 0x20, "Struct_141182f20_log1 layout");
+}
+
+namespace {
+// Struct_141182f20_imgRes: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141182f20_imgRes {
+    unsigned char _pad_0[0x18];
+    void* unk18;  // 18
+};
+static_assert(sizeof(Struct_141182f20_imgRes) == 0x20, "Struct_141182f20_imgRes layout");
+}
+
+// Opaque_141182f20_sub1: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_141182f20_sub1;
+
+// Opaque_141182f20_sub2: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_141182f20_sub2;
+
+namespace {
+// Struct_141182f20_dst: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141182f20_dst {
+    unsigned char _pad_0[0x38];
+    float unk38;  // 38
+    unsigned char _pad_3C[0x8];
+    float unk44;  // 44
+};
+static_assert(sizeof(Struct_141182f20_dst) == 0x48, "Struct_141182f20_dst layout");
+}
+
+namespace {
+// Struct_141182f20_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141182f20_elem {
+    unsigned char _pad_0[0x10];
+    void* unk10;  // 10
+};
+static_assert(sizeof(Struct_141182f20_elem) == 0x18, "Struct_141182f20_elem layout");
+}
+
+namespace {
+// Struct_141182f20_imgInfo: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141182f20_imgInfo {
+    unsigned char _pad_0[0x8];
+    unsigned int unk08;  // 08
+    unsigned char _pad_C[0x4];
+};
+static_assert(sizeof(Struct_141182f20_imgInfo) == 0x10, "Struct_141182f20_imgInfo layout");
+}
+
+namespace {
+// Struct_141182f20_entries: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_141182f20_entries {
+    unsigned long long unk00;           // 00
+    unsigned long long unk08;           // 08
+};
+static_assert(sizeof(Struct_141182f20_entries) == 0x10, "Struct_141182f20_entries layout");
+}
+
+namespace {
+// Struct_141182f20_allocRes: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_141182f20_allocRes {
+    void* unk00;                        // 00
+    unsigned int unk08;                 // 08
+    unsigned char _pad_C[0x4];
+    unsigned long long unk10;           // 10
+    Struct_141182f20_imgInfo* unk18;    // 18
+    unsigned char unk20[0x10];          // 20  src: SHAPE (embedded object: address only)
+    unsigned int unk30;                 // 30
+    unsigned char _pad_34[0x4];
+};
+static_assert(sizeof(Struct_141182f20_allocRes) == 0x38, "Struct_141182f20_allocRes layout");
+}
+
+struct RefObj;
+
+extern "C" long RefCountImpl_AddRef(char* self);  // 140cf31e0
+extern "C" void RefCountImpl_Release(RefObj* p);  // 140cf3250
+extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
+extern "C" unsigned long long GString_GetLength(Struct_140cfea00* p);  // 140cfeb40
+extern "C" void* GString_Substring(unsigned long long* a1, void** a2, unsigned long long a3, unsigned long long a4);  // 140cff530
+extern "C" unsigned long long* sub_140cff5f0(unsigned long long* param_1, unsigned long long* param_2);
+extern "C" char* GFxResourceKey_ctor_06980(char* a);  // 140d06980
+extern "C" void GFxResource_AddRef_077d0(void* self);  // 140d077d0
+extern "C" void GFxResource_Release_07fb0(void** self);  // 140d07fb0
+extern "C" long long GFxLogBase_GFxLog_LogScriptWarning(void* a1, void* a2, ...);  // 140d4c2b0
+extern "C" bool GFxMovieDefImpl_GetExportedResource(char* a1, void** a2, unsigned long long a3, void* a4);  // 140d7f870
+extern "C" char* sub_140e249e0(void* p, unsigned int flags);
+extern "C" void GFxResource_AddRef_26370(void* p);  // 140e26370
+extern "C" void GFxResource_Release_2b2b0(void* p);  // 140e2b2b0
+extern "C" long long GFxShapeWithStyles_SetToImage(char* a1, char* a2, char a3);  // 140e2b960
+
+extern "C" void* DAT_143275ae0;
+extern "C" char vtbl_141a2b938[];
+extern "C" char vtbl_141a3be78[];
+
+namespace {
+struct ResourceBindData {
+    Struct_141182f20_imgRes* pResource;
+    void* pBinding;
+};
+
+__forceinline void ReleaseGFxStringData(unsigned long long raw) {
+    char* node = (char*)(raw & ~3ULL);
+    if (_InterlockedExchangeAdd((volatile long*)(node + 8), -1) == 1) {
+        void* heap = GMemory_pGlobalHeap;
+        ((GMemoryHeap*)heap)->vtbl->Free((GMemoryHeap*)heap, node);
+    }
+}
+}  // namespace
+
+extern "C" void sub_141182f20(Struct_140e4b740* self /* src: GUESS (medium) */, Struct_141180f60* taskState /* src: GUESS (low) */, Struct_141182f20_entries* entries /* src: GUESS (low) */) {
+    RefObj* stateC = nullptr;
+    char* stateBag = (char*)&taskState->unk10;
+    uint64_t count = entries->unk08;
+    RefObj* imgLoader = nullptr;
+    GFxMovieDefImpl* movieDef = (GFxMovieDefImpl*)((Struct_141182f20_unk18*)taskState->unk18)->unk08;
+
+    RefObj* tmpC = (*(RefObj * (**)(char*, unsigned int))(*(char**)stateBag + 0x18))(stateBag, 0xC);
+    if (tmpC) {
+        RefCountImpl_Release(tmpC);
+        RefObj* sC = (*(RefObj * (**)(char*, unsigned int))(*(char**)stateBag + 0x18))(stateBag, 0xC);
+        stateC = sC;
+        if (sC)
+            RefCountImpl_AddRef((char*)sC);
+        if (stateC)
+            RefCountImpl_Release(stateC);
+    }
+
+    RefObj* tmp5 = (*(RefObj * (**)(char*, unsigned int))(*(char**)stateBag + 0x18))(stateBag, 5);
+    if (tmp5) {
+        RefCountImpl_Release(tmp5);
+        RefObj* s5 = (*(RefObj * (**)(char*, unsigned int))(*(char**)stateBag + 0x18))(stateBag, 5);
+        imgLoader = s5;
+        if (s5)
+            RefCountImpl_AddRef((char*)s5);
+        if (imgLoader)
+            RefCountImpl_Release(imgLoader);
+    }
+
+    if (count) {
+        uint64_t offset = 0;
+        do {
+            bool loadedFromDef = false;
+            uint64_t base = entries->unk00;
+            Struct_141182f20_imgRes* imgRes = nullptr;
+            Struct_140cfea00* strPtr = (Struct_140cfea00*)(base + offset + 8);
+
+            if (GString_GetLength(strPtr) && (((*(unsigned char*)((strPtr->unk00 & ~3ULL) + 0xC) - 0x49) & 0xDF) == 0)) {
+                unsigned long long lowerStr = 0;
+                sub_140cff5f0((unsigned long long*)strPtr, &lowerStr);
+
+                Opaque_141182f20_sub1* sub1 = nullptr;
+                Struct_140cfea00* s1 = (Struct_140cfea00*)GString_Substring(&lowerStr, (void**)&sub1, 0, 6);
+                int cmp1 = strcmp((const char*)((s1->unk00 & ~3ULL) + 0xC), "img://");
+                ReleaseGFxStringData((unsigned long long)sub1);
+
+                bool isImgProtocol;
+                if (cmp1 == 0) {
+                    isImgProtocol = true;
+                } else {
+                    Opaque_141182f20_sub2* sub2 = nullptr;
+                    Struct_140cfea00* s2 = (Struct_140cfea00*)GString_Substring(&lowerStr, (void**)&sub2, 0, 8);
+                    int cmp2 = strcmp((const char*)((s2->unk00 & ~3ULL) + 0xC), "imgps://");
+                    ReleaseGFxStringData((unsigned long long)sub2);
+                    isImgProtocol = (cmp2 == 0);
+                }
+
+                ReleaseGFxStringData(lowerStr);
+
+                if (isImgProtocol) {
+                    const char* url = (const char*)((strPtr->unk00 & ~3ULL) + 0xC);
+                    if (!imgLoader) {
+                        RefObj* log1 = (*(RefObj * (**)(char*, unsigned int))(*(char**)stateBag + 0x18))(stateBag, 4);
+                        GFxLogBase_GFxLog_LogScriptWarning(
+                            ((Struct_141182f20_log1*)log1)->unk18,
+                            "GFxDrawText::ProcessImageTags - No GFxImageLoader found for loading '%s'\n",
+                            url);
+                        if (log1)
+                            RefCountImpl_Release(log1);
+                        goto log_unable;
+                    }
+
+                    Struct_141182f20_imgInfo* imgInfo = (Struct_141182f20_imgInfo*)(*(char* (**)(RefObj*, const char*))(*(char**)imgLoader + 8))(imgLoader, url);
+                    void* heap = (taskState->unk20);
+                    Struct_141182f20_allocRes* allocRes = (Struct_141182f20_allocRes*)(*(char* (**)(void*, size_t, size_t))(*(char**)heap + 0x50))(heap, 0x38, 0);
+                    imgRes = (Struct_141182f20_imgRes*)allocRes;
+                    if (allocRes) {
+                        allocRes->unk10 = 0;
+                        allocRes->unk00 = vtbl_141a2b938;
+                        allocRes->unk08 = 1;
+                        allocRes->unk00 = vtbl_141a3be78;
+                        allocRes->unk18 = 0;
+                        GFxResourceKey_ctor_06980((char*)&allocRes->unk20);
+                        if (imgInfo)
+                            ++imgInfo->unk08;
+                        Struct_141182f20_imgInfo* oldInfo = allocRes->unk18;
+                        if (oldInfo)
+                            GRefCountNTSImpl_Release(oldInfo);
+                        allocRes->unk18 = imgInfo;
+                        allocRes->unk30 = 1;
+                    } else {
+                        imgRes = nullptr;
+                    }
+                    if (imgInfo)
+                        GRefCountNTSImpl_Release(imgInfo);
+                    goto process_image;
+                }
+            }
+
+            if (!movieDef)
+                goto log_unable;
+
+            {
+                ResourceBindData bindData = {nullptr, nullptr};
+                if (GFxMovieDefImpl_GetExportedResource((char*)movieDef, (void**)&bindData, (unsigned long long)strPtr, nullptr) &&
+                    (((*(unsigned int (**)(void*))(*(char**)bindData.pResource + 0x10))(bindData.pResource) & 0xFF00) == 0x100)) {
+                    imgRes = bindData.pResource;
+                    if (bindData.pResource)
+                        GFxResource_AddRef_077d0(bindData.pResource);
+                    loadedFromDef = true;
+                }
+                if (bindData.pResource)
+                    GFxResource_Release_07fb0((void**)bindData.pResource);
+                if (!loadedFromDef)
+                    goto log_unable;
+            }
+
+        process_image: {
+            void* heap = (taskState->unk20);
+            void* rawDesc = (*(void* (**)(void*, size_t, size_t))(*(char**)heap + 0x50))(heap, 0xD0, 0);
+            char* imgDesc = rawDesc ? sub_140e249e0(rawDesc, 0x1FF0) : nullptr;
+            GFxShapeWithStyles_SetToImage(imgDesc, (char*)imgRes, 1);
+
+            Struct_141182f20_elem* elem = (Struct_141182f20_elem*)*(char**)(base + offset);
+            if (imgDesc)
+                GFxResource_AddRef_26370(imgDesc);
+            void* oldDesc = elem->unk10;
+            if (oldDesc)
+                GFxResource_Release_2b2b0(oldDesc);
+            elem->unk10 = imgDesc;
+
+            int rect[4];
+            void* imgBase = imgRes->unk18;
+            (*(void (**)(void*, int*))(*(char**)imgBase + 0x28))(imgBase, rect);
+
+            float origW = (rect[2] - rect[0]) * 20;
+            float targetW = origW;
+            float origH = (rect[3] - rect[1]) * 20;
+            float targetH = origH;
+
+            int reqW = *(int*)(base + offset + 0x28);
+            if (reqW)
+                targetW = reqW;
+            int reqH = *(int*)(base + offset + 0x2C);
+            if (reqH)
+                targetH = reqH;
+
+            float baseLineY = *(int*)(base + offset + 0x30);
+            *(int*)(*(char**)(base + offset) + 0x28) = (int)(long long)targetW;
+            float scaleX = targetW / origW;
+            *(int*)(*(char**)(base + offset) + 0x2C) = (int)(long long)targetH;
+            float scaleY = targetH / origH;
+
+            Struct_141182f20_dst* dst = (Struct_141182f20_dst*)*(char**)(base + offset);
+            dst->unk38 = dst->unk38 + 0.0f;
+            dst->unk44 = dst->unk44 - ((origH - 20.0f) + baseLineY);
+
+            float* m = *(float**)(base + offset);
+            float m0 = scaleX * m[12];
+            float m1 = scaleX * m[13];
+            float m2 = scaleX * m[14];
+            m[12] = m0;
+            float m3 = scaleY * m[15];
+            m[13] = m1;
+            float m4 = scaleY * m[16];
+            float m5 = scaleY * m[17];
+            m[15] = m3;
+            m[16] = m4;
+            m[14] = m2;
+            m[17] = m5;
+
+            self->unk1C8 |= 2u;
+            if (imgDesc)
+                GFxResource_Release_2b2b0(imgDesc);
+            goto cleanup_iter;
+        }
+
+        log_unable: {
+            const char* url2 = (const char*)((strPtr->unk00 & ~3ULL) + 0xC);
+            RefObj* log2 = (*(RefObj * (**)(char*, unsigned int))(*(char**)stateBag + 0x18))(stateBag, 4);
+            GFxLogBase_GFxLog_LogScriptWarning(
+                ((Struct_141182f20_log1*)log2)->unk18,
+                "GFxDrawText::ProcessImageTags - Unable to load '%s'\n",
+                url2);
+            if (log2)
+                RefCountImpl_Release(log2);
+        }
+
+        cleanup_iter:
+            if (imgRes)
+                GFxResource_Release_07fb0((void**)imgRes);
+            offset += 0x40;
+        } while (--count);
+    }
+
+    if (imgLoader)
+        RefCountImpl_Release(imgLoader);
+    if (stateC)
+        RefCountImpl_Release(stateC);
+}

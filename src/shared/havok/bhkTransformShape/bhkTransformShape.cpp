@@ -1,0 +1,892 @@
+// bhkTransformShape: the methods of the class, one per function of the original (docs/code-layout.md).
+// Layout: types/bhkTransformShape.h
+#include "module_tls.h"
+#include "types/hkReferencedObject.h"
+#include "types/hkMemoryRouter.h"
+#include "types/hkpShape.h"
+#include "types/hkpTransformShape.h"
+#include "types/bhkMoppBvTreeShape.h"
+#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
+#include "types/NiObject.h"
+#include "types/hkMemoryAllocator.h"
+#include "types/Struct_1410b4230.h"
+#include "types/bhkSphereShape.h"
+#include "types/MemoryManager.h"
+#include "types/NiRefObject.h"
+#include "types/NiStream.h"
+#include "types/BSStream.h"
+#include "types/bhkTransformShape.h"
+#include <intrin.h>
+#include "types/bhkRefObject.h"
+#include <windows.h>
+#include "types/bhkShape.h"
+#include <stdint.h>
+#include "types/bhkSerializable.h"
+#include <stddef.h>
+#include "types/ScrapHeap.h"
+#include "global_names.h"  // global names
+#include <string.h>
+
+namespace {
+// Struct_1410b3fa0_scaleSource_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_1410b3fa0_scaleSource_b {
+    unsigned char _pad_0[0x10];
+    char* unk10;  // 10
+};
+}
+
+namespace {
+// Struct_1410b35e0_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1410b35e0_base {
+    unsigned char _pad_0[0x10];
+    unsigned char unk10[0x758];         // 10  src: SHAPE (embedded object: address only)
+    unsigned char unk768[0x8];          // 768  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1410b35e0_base) == 0x770, "Struct_1410b35e0_base layout");
+}
+
+namespace {
+// Struct_1410b35e0_scaled: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1410b35e0_scaled {
+    unsigned char _pad_0[0x40];
+    unsigned char unk40[0x8];  // 40  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1410b35e0_scaled) == 0x48, "Struct_1410b35e0_scaled layout");
+}
+
+namespace {
+// Struct_1410b3850_refObj: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1410b3850_refObj {
+    unsigned char _pad_0[0x28];
+    char* unk28;  // 28
+};
+static_assert(sizeof(Struct_1410b3850_refObj) == 0x30, "Struct_1410b3850_refObj layout");
+}
+
+namespace {
+// Struct_1410b3c60_block: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1410b3c60_block {
+    unsigned char _pad_0[0x24];
+    int unk24;  // 24
+};
+static_assert(sizeof(Struct_1410b3c60_block) == 0x28, "Struct_1410b3c60_block layout");
+}
+
+namespace {
+// Struct_1410b3e20_transform: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1410b3e20_transform {
+    unsigned char _pad_0[0x8];
+    void* unk08;                        // 08
+    unsigned char unk10[0x8];           // 10
+    unsigned char unk18[0x8];           // 18
+    unsigned char unk20[0x8];           // 20
+    unsigned char unk28[0x8];           // 28
+    unsigned char unk30[0x8];           // 30
+    unsigned char unk38[0x8];           // 38
+    unsigned char unk40[0x8];           // 40
+    unsigned char unk48[0x8];           // 48
+};
+static_assert(sizeof(Struct_1410b3e20_transform) == 0x50, "Struct_1410b3e20_transform layout");
+}
+
+namespace {
+// Struct_1410b3fa0_xform: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1410b3fa0_xform {
+    unsigned char _pad_0[0x8];
+    char* unk08;  // 08
+};
+static_assert(sizeof(Struct_1410b3fa0_xform) == 0x10, "Struct_1410b3fa0_xform layout");
+}
+
+namespace {
+// Struct_1410b3fa0_scaleSource: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1410b3fa0_scaleSource {
+    unsigned char _pad_0[0x68];
+    float unk68;  // 68
+};
+static_assert(sizeof(Struct_1410b3fa0_scaleSource) == 0x6C, "Struct_1410b3fa0_scaleSource layout");
+}
+
+namespace {
+// Struct_1410b3fa0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1410b3fa0_unk00 {
+    unsigned char _pad_0[0x1A8];
+    unsigned char unk1A8[0x8];  // 1A8  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1410b3fa0_unk00) == 0x1B0, "Struct_1410b3fa0_unk00 layout");
+}
+
+namespace {
+// Struct_1410b4160_refData: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1410b4160_refData {
+    unsigned char _pad_0[0x10];
+    char* unk10;  // 10
+};
+static_assert(sizeof(Struct_1410b4160_refData) == 0x18, "Struct_1410b4160_refData layout");
+}
+
+namespace {
+// Struct_1410b35e0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1410b35e0_entry {
+    unsigned char _pad_0[0x8];
+    unsigned long long unk08;           // 08
+    unsigned int unk10;                 // 10
+    unsigned int unk14;                 // 14
+    unsigned int unk18;                 // 18
+    unsigned int unk1C;                 // 1C
+    unsigned int unk20;                 // 20
+    unsigned int unk24;                 // 24
+    unsigned int unk28;                 // 28
+    unsigned int unk2C;                 // 2C
+    unsigned int unk30;                 // 30
+    unsigned int unk34;                 // 34
+    unsigned int unk38;                 // 38
+    unsigned int unk3C;                 // 3C
+    unsigned int unk40;                 // 40
+    unsigned int unk44;                 // 44
+    unsigned int unk48;                 // 48
+    unsigned int unk4C;                 // 4C
+};
+static_assert(sizeof(Struct_1410b35e0_entry) == 0x50, "Struct_1410b35e0_entry layout");
+}
+
+namespace {
+// Struct_1410b3850_inner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1410b3850_inner {
+    unsigned char _pad_0[0x10];
+    char* unk10;  // 10
+};
+static_assert(sizeof(Struct_1410b3850_inner) == 0x18, "Struct_1410b3850_inner layout");
+}
+
+namespace {
+// Struct_1410b38a0_record: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1410b38a0_record {
+    unsigned char _pad_0[0x8];
+    long long unk08;                    // 08
+    unsigned int unk10;                 // 10
+    unsigned int unk14;                 // 14
+    unsigned int unk18;                 // 18
+    unsigned int unk1C;                 // 1C
+    unsigned int unk20;                 // 20
+    unsigned int unk24;                 // 24
+    unsigned int unk28;                 // 28
+    unsigned int unk2C;                 // 2C
+    unsigned int unk30;                 // 30
+    unsigned int unk34;                 // 34
+    unsigned int unk38;                 // 38
+    unsigned int unk3C;                 // 3C
+    unsigned int unk40;                 // 40
+    unsigned int unk44;                 // 44
+    unsigned int unk48;                 // 48
+    unsigned int unk4C;                 // 4C
+};
+static_assert(sizeof(Struct_1410b38a0_record) == 0x50, "Struct_1410b38a0_record layout");
+}
+
+namespace {
+// Struct_1410b38a0_recordCopy: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1410b38a0_recordCopy {
+    unsigned char _pad_0[0x8];
+    long long unk08;                    // 08
+    unsigned int unk10;                 // 10
+    unsigned int unk14;                 // 14
+    unsigned int unk18;                 // 18
+    unsigned int unk1C;                 // 1C
+    unsigned int unk20;                 // 20
+    unsigned int unk24;                 // 24
+    unsigned int unk28;                 // 28
+    unsigned int unk2C;                 // 2C
+    unsigned int unk30;                 // 30
+    unsigned int unk34;                 // 34
+    unsigned int unk38;                 // 38
+    unsigned int unk3C;                 // 3C
+    unsigned int unk40;                 // 40
+    unsigned int unk44;                 // 44
+    unsigned int unk48;                 // 48
+    unsigned int unk4C;                 // 4C
+};
+static_assert(sizeof(Struct_1410b38a0_recordCopy) == 0x50, "Struct_1410b38a0_recordCopy layout");
+}
+
+namespace {
+struct Struct_1410b3e20_p3;
+}
+
+namespace {
+// Struct_1410b3730_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1410b3730_owner {
+    unsigned char _pad_0[0x8];
+    void* unk08;  // 08
+};
+static_assert(sizeof(Struct_1410b3730_owner) == 0x10, "Struct_1410b3730_owner layout");
+}
+
+namespace {
+// Struct_1410b38a0_refData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1410b38a0_refData {
+    unsigned char _pad_0[0x10];
+    void* unk10;  // 10
+};
+static_assert(sizeof(Struct_1410b38a0_refData) == 0x18, "Struct_1410b38a0_refData layout");
+}
+
+namespace {
+// Struct_1410b3e20_mem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1410b3e20_mem {
+    unsigned char _pad_0[0x8];
+    unsigned short unk08;  // 08
+    unsigned char _pad_A[0x6];
+};
+static_assert(sizeof(Struct_1410b3e20_mem) == 0x10, "Struct_1410b3e20_mem layout");
+}
+
+namespace {
+// Struct_1410b3e20_p2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1410b3e20_p2 {
+    unsigned char _pad_0[0x10];
+    Struct_1410b3e20_p3* unk10;  // 10
+};
+static_assert(sizeof(Struct_1410b3e20_p2) == 0x18, "Struct_1410b3e20_p2 layout");
+}
+
+namespace {
+// Struct_1410b3e20_p3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1410b3e20_p3 {
+    unsigned char _pad_0[0x20];
+    unsigned int unk20;  // 20
+    unsigned char _pad_24[0x4];
+};
+static_assert(sizeof(Struct_1410b3e20_p3) == 0x28, "Struct_1410b3e20_p3 layout");
+}
+
+namespace {
+// Struct_1410b3e20_tlsVal: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1410b3e20_tlsVal {
+    unsigned char _pad_0[0x58];
+    void* unk58;  // 58
+};
+static_assert(sizeof(Struct_1410b3e20_tlsVal) == 0x60, "Struct_1410b3e20_tlsVal layout");
+}
+
+namespace {
+// Struct_1410b3fa0_childShape: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1410b3fa0_childShape {
+    Struct_1410b3fa0_unk00* unk00;  // 00
+    unsigned char _pad_8[0x8];
+    void* unk10;  // 10
+};
+static_assert(sizeof(Struct_1410b3fa0_childShape) == 0x18, "Struct_1410b3fa0_childShape layout");
+}
+extern "C" void NiStream_ReadLinkID(char* self) noexcept;  // 140ee50f0
+extern "C" long long sub_1407ea080(char* p);
+extern "C" char DAT_141867590[];
+extern "C" char DAT_141826ec8[];
+extern "C" char DAT_141827e28[];
+extern "C" char DAT_141827fe0[];
+extern "C" char DAT_141828f00[];
+extern "C" MemoryManager DAT_14369a810;
+extern "C" int DAT_14369ac98;
+extern "C" int DAT_143337858;
+extern "C" int DAT_1433378c8;
+extern "C" int DAT_1433378e0;
+extern "C" int DAT_143337978;
+extern "C" float DAT_141b5be28;
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
+extern "C" void* NiStream_GetObjectFromLinkID(void* s);  // 140ee5390
+extern "C" void bhkShape_LinkObject();  // 141082d50
+extern "C" void bhkShape_RegisterStreamables();  // 141082d60
+extern "C" __int64 bhkShape_SaveBinary(bhkShape* base /* src: GUESS (medium) */, NiStream* stream /* src: GUESS (medium) */);  // 141082d70
+extern "C" void** bhkShape_dtor_82e30(bhkShape* self);  // 141082e30
+extern "C" char DAT_141a8dd58[];
+extern "C" int DAT_143338920;
+extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" char vtbl_141826ec8[];
+extern "C" char vtbl_141a8dd58[];
+extern "C" void SpinLock_Acquire(void);  // 141082bf0
+extern "C" void SpinLock_Release(void);  // 141082ca0
+namespace {
+struct TagScope {
+    unsigned old;
+    __forceinline TagScope(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
+    __forceinline ~TagScope() { core1_tlsAllocTag = old; }
+};
+
+struct BhkTransformShape {
+    void* vftable;
+    void* pad08;
+    void* pad10;
+    void* field18;
+    unsigned int field20;
+    unsigned int pad24;
+
+    static void* operator new(size_t sz) {
+        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
+            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
+        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+    }
+    static void operator delete(void*, size_t) noexcept {}
+
+    __forceinline BhkTransformShape() {
+        ((bhkRefObject*)&vftable)->bhkRefObject::Construct();
+        field18 = nullptr;
+        vftable = vtbl_141826ec8;
+        field20 = 0;
+        ++(*(volatile int*)&bhkShape_iCount);
+        vftable = vtbl_141a8dd58;
+        ++(*(volatile int*)&g_bhkTransformShape_count);
+    }
+};
+}
+typedef uint64_t u64;
+extern "C" unsigned DAT_14369a278;
+extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
+extern "C" void sub_1410b4230(bhkRefObject* self, char* obj);
+namespace {
+struct TagScope_1410b3c60 {
+    char* base;
+    unsigned old;
+    TagScope_1410b3c60(char* b) : base(b) {
+        old = ((ModuleTls*)b)->allocTag;
+        ((ModuleTls*)b)->allocTag = 0x35;
+    }
+    ~TagScope_1410b3c60() { ((ModuleTls*)base)->allocTag = old; }
+};
+}
+typedef unsigned long long u64;
+namespace {
+struct TagScope_1410b3d70 {
+    int* slot;
+    int old;
+    TagScope_1410b3d70(int* s, int v) : slot(s), old(*s) { *s = v; }
+    ~TagScope_1410b3d70() { *slot = old; }
+};
+}
+extern "C" unsigned int DAT_14325a844;
+namespace {
+struct RefObj {
+    void* vftable;
+};
+
+struct TagScope_1410b3e20 {
+    unsigned old;
+    __forceinline TagScope_1410b3e20(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
+    __forceinline ~TagScope_1410b3e20() { core1_tlsAllocTag = old; }
+};
+}
+extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
+extern "C" char* hkpTransformShape_ctor(char* a1, void* a2, void* a3);  // 140b46670
+extern "C" long long bhkShape_CopyMembers(bhkShape* shape /* src: GUESS (low) */, bhkShape* extraArg /* src: GUESS (low) */, char* scaleSource /* src: GUESS (low) */);  // 141082e70
+extern "C" char bhkShape_CanShare(bhkShape* a1, float* a2);  // 141082ee0
+extern "C" void bhkShape_AdjustRefCount(char* a, char* b);  // 141082f90
+extern "C" void* __readgsqword_dummy_unused;
+namespace {
+struct TagScope_1410b4160 {
+    unsigned* slot;  // src: GUESS (medium)
+    unsigned old;  // src: GUESS (medium)
+    TagScope_1410b4160(unsigned* s /* src: GUESS (medium) */, unsigned v /* src: GUESS (medium) */) : slot(s), old(*s) { *s = v; }
+    ~TagScope_1410b4160() { *slot = old; }
+};
+}
+extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
+struct MemoryManager;
+namespace {
+struct TagScope_1410b4330 {
+    int* slot;
+    int old;
+    TagScope_1410b4330(int* s) : slot(s), old(*s) { *s = 0x35; }
+    ~TagScope_1410b4330() { *slot = old; }
+};
+}
+namespace {
+// Struct_1410b4230_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1410b4230_src {
+    unsigned char _pad_0[0x10];
+    float unk10;  // 10
+    unsigned char _pad_14[0xC];
+    float unk20;  // 20
+    unsigned char _pad_24[0xC];
+    float unk30;  // 30
+};
+static_assert(sizeof(Struct_1410b4230_src) == 0x34, "Struct_1410b4230_src layout");
+}
+namespace {
+// Struct_1410b4230_refObj: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1410b4230_refObj {
+    unsigned char _pad_0[0x50];
+    unsigned char unk50[0x8];  // 50  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1410b4230_refObj) == 0x58, "Struct_1410b4230_refObj layout");
+}
+namespace {
+// Struct_1410b4230_out: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1410b4230_out {
+    unsigned char _pad_0[0x14];
+    unsigned char unk14[0x8];           // 14  src: SHAPE (embedded object: address only)
+    unsigned char unk1C[0x8];           // 1C  src: SHAPE (embedded object: address only)
+    unsigned char unk24[0x8];           // 24  src: SHAPE (embedded object: address only)
+    unsigned char unk2C[0x8];           // 2C  src: SHAPE (embedded object: address only)
+    unsigned char unk34[0x8];           // 34  src: SHAPE (embedded object: address only)
+    unsigned char unk3C[0x8];           // 3C  src: SHAPE (embedded object: address only)
+    unsigned char unk44[0x8];           // 44  src: SHAPE (embedded object: address only)
+    unsigned char unk4C[0x4];           // 4C  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1410b4230_out) == 0x50, "Struct_1410b4230_out layout");
+}
+extern "C" unsigned long long sub_141082fb0(bhkRefObject*, void*);
+extern "C" char DAT_14325a850[];
+namespace {
+__forceinline void stf(char* p, __m128 v) { _mm_store_ss((float*)p, v); }
+}
+
+// sub_1410b35e0  name: bhkTransformShape::LoadBinary  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x18 of NiObject; 196 of 201 other sourced functions in this slot have the name)
+void bhkTransformShape::LoadBinary(NiStream* record /* src: GUESS (low) */) {
+    SKD_FN(1410b35e0);
+    char scratch0[8];  // src: GUESS (low)
+    char scratch1[8];  // src: GUESS (low)
+    NiStream_ReadLinkID((char*)record);
+    this->bhkShape::LoadBinary(record);
+    Struct_1410b35e0_entry* entry = (Struct_1410b35e0_entry*)this->CreateCinfo((bool*)scratch0);  // src: GUESS (low)
+    Struct_1410b35e0_base* base = (Struct_1410b35e0_base*)entry;  // src: GUESS (low)
+    entry->unk08 = 0;
+    // record flag at 0x20D != 1: the stored transform words are big-endian, swap them in place
+    if (record->sourceIsLittleEndian != 1) {
+        entry->unk40 = _byteswap_ulong(entry->unk40);
+        entry->unk44 = _byteswap_ulong(entry->unk44);
+        entry->unk48 = _byteswap_ulong(entry->unk48);
+        entry->unk4C = _byteswap_ulong(entry->unk4C);
+        entry->unk10 = _byteswap_ulong(entry->unk10);
+        entry->unk14 = _byteswap_ulong(entry->unk14);
+        entry->unk18 = _byteswap_ulong(entry->unk18);
+        entry->unk1C = _byteswap_ulong(entry->unk1C);
+        entry->unk20 = _byteswap_ulong(entry->unk20);
+        entry->unk24 = _byteswap_ulong(entry->unk24);
+        entry->unk28 = _byteswap_ulong(entry->unk28);
+        entry->unk2C = _byteswap_ulong(entry->unk2C);
+        entry->unk30 = _byteswap_ulong(entry->unk30);
+        entry->unk34 = _byteswap_ulong(entry->unk34);
+        entry->unk38 = _byteswap_ulong(entry->unk38);
+        entry->unk3C = _byteswap_ulong(entry->unk3C);
+    }
+    unsigned sizeField = record->header.version;  // src: GUESS (low)
+    char* tail = (char*)&base->unk10;  // src: GUESS (low)
+    if (sizeField < 0x2F) {
+        // small record: rescale the vec at +0x40 by the constant at DAT_141867590
+        Struct_1410b35e0_scaled* scaled = (Struct_1410b35e0_scaled*)this->CreateCinfo((bool*)scratch1);  // src: GUESS (low)
+        *(__m128*)scaled->unk40 = _mm_mul_ps(*(__m128*)kVec4_0p1, *(__m128*)scaled->unk40);
+        sizeField = record->header.version;
+    }
+    if (sizeField < 0x32)
+        return (void)(sub_1407ea080(tail));
+    return;  // src: GUESS (low)
+}
+
+// sub_1410b3730  name: bhkTransformShape::LinkObject  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x19 of NiObject; 103 of 107 other functions with a known name in this slot have it)
+// sub_1410b3730: fetch shape from vcall +0x178, reuse or allocate a bhkSphereShape, link it into *(v4+8), tail-call sub_141082d50.
+void bhkTransformShape::LinkObject(BSStream* key /* src: GUESS (low) */) {
+    SKD_FN(1410b3730);
+    struct {
+        int v7;
+        float v8;
+    } pr;  // src: GUESS (low) (scratch pair passed to the vcall and sphere init)
+    Struct_1410b3730_owner* owner = (Struct_1410b3730_owner*)this->CreateCinfo((bool*)&pr.v7);  // src: GUESS (low)
+    bhkSphereShape* sphere = (bhkSphereShape*)NiStream_GetObjectFromLinkID(key);  // src: GUESS (low)
+    if (!sphere) {
+        pr.v7 = 0;
+        pr.v8 = kFloat_1_copy10;
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
+        bhkSphereShape* alloc = (bhkSphereShape*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);  // src: GUESS (low)
+        sphere = alloc;
+        if (alloc) {
+            alloc->bhkRefObject::Construct();
+            sphere->serializable = 0;
+            *(void**)sphere = bhkShape_vftable;
+            sphere->materialID = 0;
+            ++bhkShape_iCount;
+            *(void**)sphere = bhkSphereRepShape_vftable;
+            ++bhkSphereRepShape_iCount;
+            *(void**)sphere = bhkConvexShape_vftable;
+            ++bhkConvexShape_iCount;
+            *(void**)sphere = bhkSphereShape_vftable;
+            sphere->Init_141089d10((char*)&pr.v7);
+            ++bhkSphereShape_iCount;
+        } else {
+            sphere = 0;
+        }
+    }
+    owner->unk08 = sphere->referencedObject;
+    ((void (*)(char*, void*))bhkShape_LinkObject)((char*)this, key);
+}
+
+// sub_1410b3850  name: bhkTransformShape::RegisterStreamables  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x1a of NiObject; 107 of 109 other sourced functions in this slot have the name)
+// sub_1410b3850: null-checked 3-level member chain, vcall slot 0xd0, then tail-call sub_141082d60(this, a2).
+long long bhkTransformShape::DetachChildShape(NiStream* extra /* src: GUESS (low) */) {
+    SKD_FN(1410b3850);
+    hkReferencedObject* refObj = this->referencedObject;  // src: GUESS (medium)
+    if (refObj) {
+        // hkReferencedObject layout is not in the headers, so the chain stays as byte offsets
+        Struct_1410b3850_inner* inner = (Struct_1410b3850_inner*)((Struct_1410b3850_refObj*)refObj)->unk28;  // src: GUESS (low)
+        if (inner) {
+            char* leaf = inner->unk10;  // src: GUESS (low)
+            if (leaf)
+                (*(void (**)(void*))(*(char**)leaf + 0xD0))(leaf);
+        }
+    }
+    return ((long long (*)(void*, long long))bhkShape_RegisterStreamables)(this, (long long)extra);
+}
+
+// sub_1410b38a0  name: bhkTransformShape::SaveBinary  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x1b of NiObject; 188 of 190 other sourced functions in this slot have the name)
+// sub_1410b38a0: fetch record via vtbl+0x178, byteswap fields (if a2[0x20C]!=1), call sub_141082d70, byteswap again
+__int64 bhkTransformShape::SaveBinary_1410b38a0(NiStream* stream /* src: GUESS (high) (SaveBinary callee takes stream) */) {
+    SKD_FN(1410b38a0);
+    bhkShape* selfBytes = this;  // src: GUESS (low)
+    NiStream* streamBytes = stream;  // src: GUESS (medium)
+    hkReferencedObject* refObj = this->referencedObject;  // src: GUESS (medium)
+    Struct_1410b38a0_refData* refData;  // src: GUESS (low)
+    NiObject* objectPtr;  // src: GUESS (low)
+    if (refObj && (refData = (Struct_1410b38a0_refData*)((Struct_1410b3850_refObj*)refObj)->unk28) != 0)
+        objectPtr = (NiObject*)refData->unk10;
+    else
+        objectPtr = 0;
+    streamBytes->SaveLinkID(objectPtr);
+    char scratch;  // src: GUESS (low)
+    Struct_1410b38a0_record* record = (Struct_1410b38a0_record*)selfBytes->CreateCinfo((bool*)&scratch);  // src: GUESS (medium)
+    Struct_1410b38a0_recordCopy* recordCopy = (Struct_1410b38a0_recordCopy*)record;  // src: GUESS (low)
+    record->unk08 = 0;
+    // Big-endian stream: swap the record's fields before writing.
+    if ((unsigned char)((char*)streamBytes)[0x20C] != 1) {
+        record->unk40 = _byteswap_ulong(record->unk40);
+        record->unk44 = _byteswap_ulong(record->unk44);
+        record->unk48 = _byteswap_ulong(record->unk48);
+        record->unk4C = _byteswap_ulong(record->unk4C);
+        record->unk10 = _byteswap_ulong(record->unk10);
+        record->unk14 = _byteswap_ulong(record->unk14);
+        record->unk18 = _byteswap_ulong(record->unk18);
+        record->unk1C = _byteswap_ulong(record->unk1C);
+        record->unk20 = _byteswap_ulong(record->unk20);
+        record->unk24 = _byteswap_ulong(record->unk24);
+        record->unk28 = _byteswap_ulong(record->unk28);
+        record->unk2C = _byteswap_ulong(record->unk2C);
+        record->unk30 = _byteswap_ulong(record->unk30);
+        record->unk34 = _byteswap_ulong(record->unk34);
+        record->unk38 = _byteswap_ulong(record->unk38);
+        record->unk3C = _byteswap_ulong(record->unk3C);
+    }
+    __int64 ret = bhkShape_SaveBinary(selfBytes, streamBytes);  // src: GUESS (medium)
+    recordCopy->unk08 = 0;
+    // Swap back after the save call.
+    if ((unsigned char)((char*)streamBytes)[0x20C] != 1) {
+        recordCopy->unk40 = _byteswap_ulong(recordCopy->unk40);
+        recordCopy->unk44 = _byteswap_ulong(recordCopy->unk44);
+        recordCopy->unk48 = _byteswap_ulong(recordCopy->unk48);
+        recordCopy->unk4C = _byteswap_ulong(recordCopy->unk4C);
+        recordCopy->unk10 = _byteswap_ulong(recordCopy->unk10);
+        recordCopy->unk14 = _byteswap_ulong(recordCopy->unk14);
+        recordCopy->unk18 = _byteswap_ulong(recordCopy->unk18);
+        recordCopy->unk1C = _byteswap_ulong(recordCopy->unk1C);
+        recordCopy->unk20 = _byteswap_ulong(recordCopy->unk20);
+        recordCopy->unk24 = _byteswap_ulong(recordCopy->unk24);
+        recordCopy->unk28 = _byteswap_ulong(recordCopy->unk28);
+        recordCopy->unk2C = _byteswap_ulong(recordCopy->unk2C);
+        recordCopy->unk30 = _byteswap_ulong(recordCopy->unk30);
+        recordCopy->unk34 = _byteswap_ulong(recordCopy->unk34);
+        recordCopy->unk38 = _byteswap_ulong(recordCopy->unk38);
+        ret = _byteswap_ulong(recordCopy->unk3C);
+        recordCopy->unk3C = ret;
+    }
+    return ret;  // src: GUESS (low)
+}
+
+// sub_1410b3b20  name: bhkTransformShape::~bhkTransformShape  // src: GUESS (confidence: high) (vptr store, base dtor call, tail-jump to sub_141082e30)
+// Dtor for bhkTransformShape: set vptr, call base dtor, decrement global, tail-jump to sub_141082e30.
+void** bhkTransformShape::Destruct() {
+    SKD_FN(1410b3b20);
+    try {
+        *((void**)this) = bhkTransformShape_vftable;
+        this->bhkSerializable::Kill();
+        --g_bhkTransformShape_count;
+        return bhkShape_dtor_82e30(this);
+    } catch (...) {
+        throw;
+    }
+}
+
+// sub_1410b3b60  name: bhkTransformShape::CreateClone  // src: LE_MAP (by vtable slot, confidence: high: slot 0x17 of NiObject; 214 of 214 other sourced functions in this slot have the name)
+// sub_1410b3b60: creates a bhkTransformShape and registers/initializes it via a1->vfunc_190
+void* bhkTransformShape::Create(void* initArg /* src: GUESS (low) */) {
+    SKD_FN(1410b3b60);
+    TagScope scope(0x35);
+    BhkTransformShape* shape = new BhkTransformShape();  // src: GUESS (medium)
+    SpinLock_Acquire();
+    // vtbl slot 0x32 registers the new shape with the this
+    this->CopyMembers((bhkShape*)shape, initArg);
+    SpinLock_Release();
+    return shape;  // src: GUESS (low)
+}
+
+// sub_1410b3c60  name: bhkTransformShape::CreateCinfo  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x2f of bhkSerializable; the LE vtable of the class has another number of slots; between two known ones equally many are open, and this is the function there)
+// sub_1410b3c60: TLS tag-scoped lazy alloc of 0x50-byte object into a1+0x18, optional init via sub_1410b4230.
+long long bhkTransformShape::GetOrCreateSerializable(bool* outWasNull /* src: GUESS (medium) */) {
+    SKD_FN(1410b3c60);
+    ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium) TLS slot base
+    TagScope_1410b3c60 tag((char*)tlsBase);
+    u64 existing = (u64)this->serializable;  // src: GUESS (high) current serializable slot
+    *outWasNull = (existing == 0);
+    if (!existing) {
+        if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
+            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
+        ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (medium) memory heap from manager
+        Struct_1410b4230* block = (Struct_1410b4230*)heap->Allocate(0x50, 0x10);  // src: GUESS (medium) 0x50-byte allocation
+        if (block) {
+            block->unk00 = 0;
+            block->unk08 = 0;
+            block->unk10 = 0;
+            block->unk18 = 0;
+            block->unk20 = 0;
+            block->unk28 = 0;
+            block->unk30 = 0;
+            block->unk38 = 0;
+            *(int*)&block->unk10 = 0x3F800000;
+            ((Struct_1410b3c60_block*)block)->unk24 = 0x3F800000;
+            *(int*)&block->unk38 = 0x3F800000;
+            block->unk40 = 0;
+            block->unk48 = 0;
+        } else {
+            block = 0;
+        }
+        *(char**)&this->serializable = (char*)block;
+        if ((u64)this->referencedObject)
+            sub_1410b4230(this, (char*)block);
+    }
+    return (long long)this->serializable;
+}
+
+// sub_1410b3d70  name: bhkTransformShape::KillCinfo  // src: LE_MAP (by vtable slot, confidence: high: slot 0x2b of bhkSerializable; 4 of 4 other sourced functions in this slot have the name)
+// sub_1410b3d70: TLS-tag-scoped conditional release of heap block at a1+0x18 via mgr singleton.
+void bhkTransformShape::ReleaseSerializable(char release /* src: GUESS (medium) */) {
+    SKD_FN(1410b3d70);
+    ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)((char*)__readgsqword(0x58) + (unsigned long long)(g_tls_index) * 8);  // src: GUESS (low)
+    // scope a per-thread tag around the release
+    TagScope_1410b3d70 tag((int*)&tlsBlock->allocTag, 0x35);  // src: GUESS (low)
+    if (release) {
+        bhkSerializable* block = this->serializable;  // src: GUESS (medium)
+        if (block) {
+            if (MemoryManager_Instance_uiinitFence != 2)
+                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
+            ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (medium)
+            heap->Deallocate((u64)block);
+            this->serializable = nullptr;
+        }
+    }
+}
+
+// sub_1410b3e20  name: bhkTransformShape::Init  // src: LE_MAP (by vtable slot, confidence: high: slot 0x2e of bhkSerializable; 6 of 6 other sourced functions in this slot have the name)
+// sub_1410b3e20: builds a Havok transform shape from a2's transposed 4x4 matrix and attaches it to a1
+void bhkTransformShape::Init_1410b3e20(char* transform /* src: GUESS (medium) (matrix source read at +0x10..+0x4c) */) {
+    SKD_FN(1410b3e20);
+    TagScope_1410b3e20 scope(0x35);  // src: GUESS (medium) (allocation tag scope)
+
+    hkMemoryRouter* tlsVal = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (medium) (TLS allocator block)
+    hkMemoryAllocator* allocObj = tlsVal->heap;  // src: GUESS (medium) (allocator object from TLS block)
+    Struct_1410b3e20_mem* mem = (Struct_1410b3e20_mem*)allocObj->blockAlloc(0x90);  // src: GUESS (medium) (raw 0x90-byte allocation)
+    mem->unk08 = 0x90;
+
+    // Gather the 4x4 matrix, transposed into four column registers.
+    __m128 m[4];  // src: GUESS (medium) (transposed matrix rows)
+    m[0] = _mm_unpacklo_ps(
+        _mm_unpacklo_ps(_mm_load_ss((const float*)&((Struct_1410b3e20_transform*)transform)->unk10[0]), _mm_load_ss((const float*)&((Struct_1410b3e20_transform*)transform)->unk18[0])),
+        _mm_unpacklo_ps(_mm_load_ss((const float*)&((Struct_1410b3e20_transform*)transform)->unk10[4]), _mm_load_ss((const float*)&((Struct_1410b3e20_transform*)transform)->unk18[4])));
+    m[1] = _mm_unpacklo_ps(
+        _mm_unpacklo_ps(_mm_load_ss((const float*)&((Struct_1410b3e20_transform*)transform)->unk20[0]), _mm_load_ss((const float*)&((Struct_1410b3e20_transform*)transform)->unk28[0])),
+        _mm_unpacklo_ps(_mm_load_ss((const float*)&((Struct_1410b3e20_transform*)transform)->unk20[4]), _mm_load_ss((const float*)&((Struct_1410b3e20_transform*)transform)->unk28[4])));
+    m[2] = _mm_unpacklo_ps(
+        _mm_unpacklo_ps(_mm_load_ss((const float*)&((Struct_1410b3e20_transform*)transform)->unk30[0]), _mm_load_ss((const float*)&((Struct_1410b3e20_transform*)transform)->unk38[0])),
+        _mm_unpacklo_ps(_mm_load_ss((const float*)&((Struct_1410b3e20_transform*)transform)->unk30[4]), _mm_load_ss((const float*)&((Struct_1410b3e20_transform*)transform)->unk38[4])));
+    m[3] = _mm_unpacklo_ps(
+        _mm_unpacklo_ps(_mm_load_ss((const float*)&((Struct_1410b3e20_transform*)transform)->unk40[0]), _mm_load_ss((const float*)&((Struct_1410b3e20_transform*)transform)->unk48[0])),
+        _mm_unpacklo_ps(_mm_load_ss((const float*)&((Struct_1410b3e20_transform*)transform)->unk40[4]), _mm_load_ss((const float*)&((Struct_1410b3e20_transform*)transform)->unk48[4])));
+
+    RefObj* shape = (RefObj*)hkpTransformShape_ctor((char*)mem, ((Struct_1410b3e20_transform*)transform)->unk08, m);  // src: GUESS (medium) (new Havok shape)
+    this->SetReferencedObject((hkReferencedObject*)shape);
+    hkReferencedObject_RemoveReference(shape);  // release local reference after handing it to this
+    // vtbl slot 0x31 is not yet named in the header; called with (this, transform).
+    this->PostInit(transform);
+
+    // Copy a 32-bit value from the shape's nested chain into this's filter slot.
+    hkReferencedObject* p1 = this->referencedObject;  // src: GUESS (medium) (referenced Havok object)
+    if (p1) {
+        Struct_1410b3e20_p2* p2 = (Struct_1410b3e20_p2*)((Struct_1410b3850_refObj*)p1)->unk28;  // src: GUESS (low) (inner object)
+        if (p2) {
+            Struct_1410b3e20_p3* p3 = p2->unk10;  // src: GUESS (low) (innermost object)
+            if (p3) {
+                this->materialID = p3->unk20;
+            }
+        }
+    }
+}
+
+// sub_1410b3fa0  name: bhkTransformShape::CopyMembers  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x32 of bhkShape; the LE vtable of the class has 50 slots, here 54; between two slots with known names the same number is open, and this is the function there)
+// sub_1410b3fa0: scale v6[4] by a3->float[0x68] (or store v6->[8] = result), then tail-call sub_141082e70.
+long long bhkTransformShape::CopyMembers(bhkTransformShape* extra /* src: GUESS (low) */, char* scaleSource /* src: GUESS (medium) */) {
+    SKD_FN(1410b3fa0);
+    char shapeData;  // src: GUESS (low)  out-param of Unk_2F, address taken
+    __m128* xform = (__m128*)this->CreateCinfo((bool*)&shapeData);  // src: GUESS (medium)
+    Struct_1410b3fa0_childShape* childShape = (Struct_1410b3fa0_childShape*)((Struct_1410b3fa0_xform*)xform)->unk08;  // src: GUESS (medium)
+    if (childShape)
+        childShape = (Struct_1410b3fa0_childShape*)childShape->unk10;
+    float scale = ((Struct_1410b3fa0_scaleSource*)scaleSource)->unk68;  // src: GUESS (medium)
+    __m128 scaleVec = _mm_set_ss(scale);  // src: GUESS (medium)
+    __m128 scaleBroadcast = _mm_shuffle_ps(scaleVec, scaleVec, 0);  // src: GUESS (medium)
+    if (scale != 1.0f) {
+        xform[4] = _mm_mul_ps(xform[4], scaleBroadcast);
+        goto LABEL_7;
+    }
+    if (childShape && !((unsigned char (*)(void*, char*))(*(const bhkShape_vtbl**)childShape)->CanShare)(childShape, scaleSource))  // class: GUESS (confidence: medium) (read, not recorded)
+        goto LABEL_7;
+    return bhkShape_CopyMembers(this, extra, scaleSource);
+LABEL_7:
+    // Replace the cached child with the one returned by vslot 0xB8.
+    ((Struct_1410b3fa0_xform*)xform)->unk08 =
+        ((Struct_1410b3fa0_scaleSource_b*)(((NiObject*)childShape)->CreateClone(scaleSource)))->unk10;
+    return bhkShape_CopyMembers(this, extra, scaleSource);
+}
+
+// sub_1410b4050  name: bhkTransformShape::CanShare  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x35 of bhkShape; the LE vtable of the class has 50 slots, here 54; between two slots with known names the same number is open, and this is the function there)
+// sub_1410b4050: if sub_141082ee0(a1,a2) succeeds, walk a1->[0x10]->[0x28]->[0x10] and call its vslot 0x1a8(a2).
+char bhkTransformShape::ForwardQueryToChildShape(float* query /* src: GUESS (low) */) {
+    SKD_FN(1410b4050);
+    char hit;  // src: GUESS (medium) result of the first check
+    hkpTransformShape* refObj;  // src: GUESS (medium) this->referencedObject, walked at raw offsets
+    hkpShape* owner;  // src: GUESS (low) object at refObj+0x28
+    bhkMoppBvTreeShape* target;  // src: GUESS (low) object at owner+0x10, receives the virtual call [retyped target -> bhkMoppBvTreeShape: GUESS (confidence: medium), read off the code]
+    hit = bhkShape_CanShare(this, query);  // src: GUESS (low)
+    if (hit) {
+        refObj = (hkpTransformShape*)this->referencedObject;
+        if (refObj) {
+            // raw offsets: the child chain's classes have no shared header yet
+            owner = refObj->childShape.childShape;
+            if (owner) {
+                target = (bhkMoppBvTreeShape*)owner->userData;
+                if (target)
+                    // vslot 0x1A8 = index 0x35 on the target's vtable (no header for it yet)
+                    return ((char (*)(void*, float*))(*(const bhkShape_vtbl**)target)->CanShare)(target, query);
+            }
+        }
+    }
+    return hit;  // src: GUESS (low)
+}
+
+// sub_1410b4160  name: bhkTransformShape::AdjustRefCount  // src: GUESS (confidence: high) (by vtable slot: slot 0x26 of bhkRefObject; 5 of 5 other functions with a known name in this slot have it)
+void bhkTransformShape::UpdateReferencedObjectRef(bool acquire /* src: GUESS (medium) */) {
+    SKD_FN(1410b4160);
+    if (acquire) {
+        Struct_1410b3850_refObj* refObj = (Struct_1410b3850_refObj*)this->referencedObject;  // src: GUESS (medium)
+        if (refObj) {
+            Struct_1410b4160_refData* refData = (Struct_1410b4160_refData*)refObj->unk28;  // src: GUESS (low)
+            if (refData) {
+                char* refTarget = refData->unk10;  // src: GUESS (low)
+                if (refTarget)
+                    _InterlockedIncrement((volatile long*)&((NiRefObject*)refTarget)->_refCount);
+            }
+        }
+    } else {
+        // Tag slot guards the release path; restored when the scope ends.
+        ModuleTlsBlock* tb = (ModuleTlsBlock*)*((char**)__readgsqword(0x58) + g_tls_index);  // src: GUESS (low)
+        TagScope_1410b4160 g((unsigned*)&tb->allocTag, 0x35);  // src: GUESS (medium)
+        char* refObj = (char*)this->referencedObject;  // src: GUESS (medium)
+        if (refObj) {
+            char* refData = (char*)((hkpTransformShape*)refObj)->childShape.childShape;  // src: GUESS (low)
+            if (refData) {
+                char* refTarget = (char*)((hkpShape*)refData)->userData;  // src: GUESS (low)
+                if (refTarget) {
+                    if (_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)refTarget)->_refCount, -1) == 1)
+                        ((NiRefObject*)refTarget)->DeleteThis();
+                }
+            }
+        }
+    }
+    bhkShape_AdjustRefCount((char*)this, (char*)(uintptr_t)(unsigned char)acquire);
+}
+
+// sub_1410b4460  name: bhkTransformShape::~bhkTransformShape  // src: FNV_XBOX_PDB (vtable slot 0x0 of bhkTransformShape, by order between named slots)
+// bhkTransformShape scalar deleting dtor (sub_1410b4460)
+bhkTransformShape* bhkTransformShape::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
+    SKD_FN(1410b4460);
+    try {
+        *(void**)this = bhkTransformShape_vftable;
+        this->bhkSerializable::Kill();
+        --g_bhkTransformShape_count;
+        bhkShape_dtor_82e30(this);
+        if ((flags & 1) != 0)
+            operator_delete_sized(this, 0x28);
+        return this;
+    } catch (...) {
+        throw;
+    }
+}
+
+// sub_1410b4330  name: bhkTransformShape::Create  // src: GUESS (confidence: medium) (allocates 0x28-byte object, runs bhkRefObject ctor, sets vtables, returns it or null)
+// Allocates a 0x28-byte bhkTransformShape-derived object, initialises its vtables/counters, and returns it (or null); TLS tag 0x768 saved/restored around it.
+// static
+void** bhkTransformShape::Create_1410b4330() {
+    SKD_FN(1410b4330);
+    TagScope_1410b4330 g((int*)(((char**)__readgsqword(0x58))[(*(int*)&g_tls_index)] + 0x768));  // src: GUESS (low)
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
+    bhkTransformShape* obj = (bhkTransformShape*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);  // src: GUESS (medium)
+    void** result;  // src: GUESS (high)
+    if (obj) {
+        obj->Construct();
+        obj->serializable = nullptr;  // serializable slot (0x18) cleared
+        (*(void**)obj) = bhkShape_vftable;
+        obj->materialID = 0;  // materialID
+        ++bhkShape_iCount;
+        (*(void**)obj) = bhkTransformShape_vftable;
+        ++g_bhkTransformShape_count;
+        result = (void**)obj;
+    } else {
+        result = nullptr;
+    }
+    return result;
+}
+
+// sub_1410b4230  name: bhkTransformShape::GetTransform  // src: GUESS (confidence: low) (copies a 4x4 matrix from referencedObject+0x50 or a default into out, transposing lanes; returns the)
+// sub_1410b4230: calls sub_141082fb0, stores this->[0x10]->[0x28] at out+8, copies 4x xmm block (from [0x10]+0x50 or default) to out+0x10 lane-wise.
+void* bhkTransformShape::GetTransform_1410b4230(Struct_1410b4230* out /* src: GUESS (medium) */) {
+    SKD_FN(1410b4230);
+    bhkRefObject* self /* src: GUESS (high) */ = (bhkRefObject*)this;
+    sub_141082fb0(self, out);
+    void* refField28 = self->referencedObject;  // src: GUESS (low)
+    if (refField28)
+        refField28 = ((hkpTransformShape*)refField28)->childShape.childShape;
+    out->unk08 = refField28;  // src: GUESS (medium) stored as out+8
+    Struct_1410b4230_src* src;  // src: GUESS (medium) block source: referencedObject+0x50, else default table
+    hkReferencedObject* refObj = self->referencedObject;  // src: GUESS (low)
+    if (refObj)
+        src = (Struct_1410b4230_src*)((Struct_1410b4230_refObj*)refObj)->unk50;
+    else
+        src = (Struct_1410b4230_src*)hkTransformIdentity;
+    __m128 row0 = _mm_loadu_ps((float*)src);  // src: GUESS (medium) 4x4 matrix row
+    __m128 row1 = _mm_loadu_ps(&src->unk10);  // src: GUESS (medium) 4x4 matrix row
+    __m128 row2 = _mm_loadu_ps(&src->unk20);  // src: GUESS (medium) 4x4 matrix row
+    __m128 row0Alias = row0;  // src: GUESS (low) copy kept so shuffles match original lane order
+    __m128 row3 = _mm_loadu_ps(&src->unk30);  // src: GUESS (medium) 4x4 matrix row
+    stf((char*)&out->unk10, row0);
+    stf((char*)((Struct_1410b4230_out*)out)->unk14, _mm_shuffle_ps(row0, row0, 0x55));
+    stf((char*)&out->unk18, _mm_shuffle_ps(row0Alias, row0, 0xAA));
+    stf((char*)((Struct_1410b4230_out*)out)->unk1C, _mm_shuffle_ps(row0, row0, 0xFF));
+    stf((char*)((Struct_1410b4230_out*)out)->unk24, _mm_shuffle_ps(row1, row1, 0x55));
+    stf((char*)&out->unk28, _mm_shuffle_ps(row1, row1, 0xAA));
+    stf((char*)&out->unk20, row1);
+    stf((char*)((Struct_1410b4230_out*)out)->unk2C, _mm_shuffle_ps(row1, row1, 0xFF));
+    stf((char*)((Struct_1410b4230_out*)out)->unk34, _mm_shuffle_ps(row2, row2, 0x55));
+    stf((char*)&out->unk38, _mm_shuffle_ps(row2, row2, 0xAA));
+    stf((char*)&out->unk30, row2);
+    stf((char*)((Struct_1410b4230_out*)out)->unk3C, _mm_shuffle_ps(row2, row2, 0xFF));
+    stf((char*)&out->unk40, row3);
+    stf((char*)((Struct_1410b4230_out*)out)->unk4C, _mm_shuffle_ps(row3, row3, 0xFF));
+    stf((char*)((Struct_1410b4230_out*)out)->unk44, _mm_shuffle_ps(row3, row3, 0x55));
+    stf((char*)&out->unk48, _mm_shuffle_ps(row3, row3, 0xAA));
+    return src;  // src: GUESS (low)
+}

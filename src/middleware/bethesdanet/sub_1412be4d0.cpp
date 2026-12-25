@@ -1,0 +1,235 @@
+// name: BSPlatform::BNet::UserContentManager::QueryAllProviders  // src: GUESS (confidence: medium) (dispatches user-content queries across providers and collects handles into a shared state)
+// sub_1412be4d0: dispatches user-content queries across providers and collects handles into a shared state
+#include <stdint.h>
+#include <intrin.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_1412be4d0_c: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1412be4d0_c {
+    unsigned char _pad_0[0xC];
+    int unk0C;  // 0C
+};
+static_assert(sizeof(Struct_1412be4d0_c) == 0x10, "Struct_1412be4d0_c layout");
+}
+
+namespace {
+// Struct_1412be4d0_ctrl: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1412be4d0_ctrl {
+    unsigned char _pad_0[0x8];
+    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1412be4d0_ctrl) == 0x10, "Struct_1412be4d0_ctrl layout");
+}
+
+namespace {
+// Struct_1412be4d0_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1412be4d0_data_el {
+    char* unk00;  // 00
+    unsigned char _pad_8[0x8];
+};
+static_assert(sizeof(Struct_1412be4d0_data_el) == 0x10, "Struct_1412be4d0_data_el layout");
+}
+
+namespace {
+struct Struct_1412be4d0_v0;
+}
+namespace {
+// Struct_1412be4d0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1412be4d0_a1 {
+    Struct_1412be4d0_v0* unk00;         // 00
+    char* unk08;                        // 08
+    unsigned char _pad_10[0x8];
+    unsigned int unk18;  // 18
+    unsigned char _pad_1C[0x4];
+    char* unk20;  // 20
+};
+static_assert(sizeof(Struct_1412be4d0_a1) == 0x28, "Struct_1412be4d0_a1 layout");
+}
+
+namespace {
+// Struct_1412be4d0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1412be4d0_obj {
+    unsigned char _pad_0[0x58];
+    unsigned long long unk58;           // 58
+    unsigned char unk60[0x8];           // 60  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1412be4d0_obj) == 0x68, "Struct_1412be4d0_obj layout");
+}
+
+namespace {
+// Struct_1412be4d0_subArr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1412be4d0_subArr {
+    char* unk00;                        // 00
+    unsigned int unk08;                 // 08
+    unsigned char _pad_C[0x4];
+    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1412be4d0_subArr) == 0x18, "Struct_1412be4d0_subArr layout");
+}
+
+namespace {
+// Struct_1412be4d0_v0: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1412be4d0_v0 {
+    unsigned char _pad_0[0xA];
+    char unk0A;  // 0A
+};
+static_assert(sizeof(Struct_1412be4d0_v0) == 0xB, "Struct_1412be4d0_v0 layout");
+}
+
+namespace {
+struct IAllocatorFunctor {
+    void* vtbl;
+    void* data;
+};
+}
+
+extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
+extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
+extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
+extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
+extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
+extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
+extern "C" void BSTArrayHeapAllocator_dtor();  // 140ce0f30
+extern "C" uint64_t* BSPlatform_BNet_ContentQuery_Make(uint64_t* a1, long long a2, int a3, ...);  // 1412c0f10
+extern "C" void sub_1412cc510(char* a1, char* a2, char* a3);
+
+extern "C" char vtbl_1417e1408[];
+extern "C" char vtbl_1417e16e8[];
+extern "C" char vtbl_141adea90[];
+extern "C" char DAT_141b58020[];
+
+namespace {
+struct StdFuncArg {
+    char storage[0x38];
+    void* impl;
+    ~StdFuncArg() {
+        void* p = impl;
+        if (p) {
+            bool notSelf = (p != (void*)this);
+            (*(void (**)(void*, bool))(*(char**)p + 0x20))(p, notSelf);
+            impl = nullptr;
+        }
+    }
+};
+
+struct SharedPair {
+    Struct_1412be4d0_obj* ptr;
+    char* ctrl;
+};
+
+struct TempArray {
+    void** data;
+    uint64_t pad08;
+    uint32_t size;
+    uint32_t pad14;
+};
+}
+
+extern "C" uint64_t sub_1412be4d0(Struct_1412be4d0_a1* a1, char* a2, unsigned int a3, StdFuncArg* a4) {
+    uint64_t result = 0xFFFFFFFFFFFFFFFFULL;
+    Struct_1412be4d0_v0* v0 = a1->unk00;
+    if (v0 && v0->unk0A) {
+        StdFuncArg fnCopy;
+        fnCopy.impl = nullptr;
+        void* srcImpl = a4->impl;
+        if (srcImpl) {
+            fnCopy.impl = (*(void* (**)(void*, void*))(*(char**)srcImpl + 0x0))(srcImpl, &fnCopy);
+        }
+
+        SharedPair sp;
+        BSPlatform_BNet_ContentQuery_Make((uint64_t*)&sp, (long long)&fnCopy, 4, 0, a2);
+
+        unsigned int idx = 0;
+        Struct_1412be4d0_ctrl* ctrl = (Struct_1412be4d0_ctrl*)sp.ctrl;
+        Struct_1412be4d0_obj* obj = sp.ptr;
+        char* curA2 = a2;
+
+        while (idx < a1->unk18) {
+            TempArray arr;
+            BSTArrayHeapAllocator_ctor((char*)&arr);
+            BSTArrayBase_ctor((char*)&arr.size);
+
+            char* provider = ((char**)(a1->unk08))[idx];
+            sub_1412cc510(a1->unk20, curA2, (char*)&arr);
+
+            unsigned int count = arr.size;
+            if (count) {
+                unsigned int j = 0;
+                Struct_1412be4d0_subArr* subArr = (Struct_1412be4d0_subArr*)&obj->unk60;
+                uint64_t* lastSlot = &obj->unk58;
+                do {
+                    if (ctrl) {
+                        _InterlockedIncrement((volatile long*)&ctrl->unk08);
+                        ctrl = (Struct_1412be4d0_ctrl*)sp.ctrl;
+                        obj = sp.ptr;
+                    }
+
+                    void* cb[8];
+                    cb[0] = vtbl_141adea90;
+                    cb[1] = obj;
+                    cb[2] = ctrl;
+                    cb[7] = &cb[0];
+
+                    const char* str = ((Struct_1412be4d0_data_el*)arr.data)[(size_t)j].unk00;
+                    if (!str) {
+                        str = str_Empty_19;
+                    }
+
+                    uint64_t h = (*(uint64_t (**)(char*, const char*, unsigned int, void**))(*(char**)provider + 0x38))(
+                        provider, str, a3, cb);
+
+                    IAllocatorFunctor functor;
+                    functor.vtbl = vtbl_1417e16e8;
+                    functor.data = subArr;
+                    unsigned int slot = BSTArrayBase_AddUninitialized((unsigned int*)&subArr->unk10, &functor, subArr->unk08, 8u);
+                    functor.vtbl = vtbl_1417e1408;
+                    if (slot != 0xFFFFFFFFu) {
+                        ((uint64_t*)(subArr->unk00))[slot] = h;
+                    }
+                    *lastSlot = h;
+                    ++j;
+                    count = arr.size;
+                } while (j < count);
+            }
+
+            void** elems = arr.data;
+            if (elems) {
+                if (count) {
+                    uint64_t rem = count;
+                    do {
+                        FreeBlockAndNull(elems);
+                        elems += 2;
+                        --rem;
+                    } while (rem);
+                }
+                BSTArrayHeapAllocator_Deallocate((void**)&arr);
+                arr.size = 0;
+            }
+            BSTArrayBase_dtor_e0ca0();
+            BSTArrayHeapAllocator_dtor();
+
+            ++idx;
+            curA2 = a2;
+        }
+
+        result = obj->unk58;
+        if (ctrl) {
+            if (_InterlockedExchangeAdd((volatile long*)&ctrl->unk08, -1) == 1) {
+                Struct_1412be4d0_c* c = (Struct_1412be4d0_c*)sp.ctrl;
+                (*(void (**)(char*))(*(char**)c + 0x0))((char*)c);
+                if (_InterlockedExchangeAdd((volatile long*)&c->unk0C, -1) == 1) {
+                    (*(void (**)(char*))(*(char**)sp.ctrl + 0x8))(sp.ctrl);
+                }
+            }
+        }
+    }
+
+    void* p = a4->impl;
+    if (p) {
+        bool notSelf = (p != (void*)a4);
+        (*(void (**)(void*, bool))(*(char**)p + 0x20))(p, notSelf);
+        a4->impl = nullptr;
+    }
+    return result;
+}

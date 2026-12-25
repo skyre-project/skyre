@@ -1,0 +1,12 @@
+// name: std::vector<0x760>::_Destroy_all  // src: GUESS (confidence: high) (for each non-null 0x760-byte element in [a1[0], a1[1]), call bnet::Entitlements::CombinedItem::~CombinedItem(elem))
+// sub_1413cf8a0: for each non-null 0x760-byte element in [a1[0], a1[1]), call sub_1413cf970(elem).
+extern "C" void sub_1413cf970(void* p);
+
+extern "C" void sub_1413cf8a0(long long* a1) {
+    char* end = (char*)a1[1];
+    char* i = (char*)a1[0];
+    for (; i != end; i += 0x760) {
+        if (i)
+            sub_1413cf970(i);
+    }
+}

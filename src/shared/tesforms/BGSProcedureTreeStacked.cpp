@@ -1,0 +1,198 @@
+// BGSProcedureTreeStacked: the methods of the class, one per function of the original (docs/code-layout.md).
+// Layout: types/BGSProcedureTreeStacked.h
+#include "types/BGSProcedureTreeProcedure.h"
+#include "types/IProcedureTreeItem.h"
+#include "placeholder_slots.h"
+#include "types/PackageProcedureNodeState.h"
+#include "types/BGSProcedureTreeStacked.h"
+#include <stdint.h>
+
+namespace {
+// Struct_14048b6a0_14048b6a0: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
+struct Struct_14048b6a0_14048b6a0 {
+    unsigned char _pad_0[0x18];
+    unsigned long long unk18;  // 18
+};
+}
+
+namespace {
+// Struct_14048b6a0_arContext: the fields this code uses; src: SHAPE (2 accesses, class not known)
+struct Struct_14048b6a0_arContext {
+    unsigned char _pad_0[0xF8];
+    unsigned long long unkF8;  // F8
+};
+}
+
+namespace {
+// Struct_14048b6a0_arContext_b: the fields this code uses; src: SHAPE (2 accesses, class not known)
+struct Struct_14048b6a0_arContext_b {
+    unsigned char _pad_0[0x21];
+    signed char unk21;  // 21
+};
+}
+
+namespace {
+// Struct_14048b6a0_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_14048b6a0_p {
+    unsigned char _pad_0[0x8];
+    char* unk08;  // 08
+};
+}
+
+namespace {
+// Struct_14048b6a0_p2: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
+struct Struct_14048b6a0_p2 {
+    unsigned char _pad_0[0x10];
+    unsigned long long unk10;  // 10
+};
+}
+struct AIProcess;
+struct ConditionEvalContext;
+struct IProcedureTreeExecState;
+struct PackageProcedureNodeState;
+struct TESCondition;
+struct TESForm;
+
+namespace {
+// Struct_14048b6a0_state: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_14048b6a0_state {
+    unsigned long long unk00;           // 00
+    unsigned long long unk08;           // 08
+    unsigned int unk10;                 // 10
+    unsigned char _pad_14[0x4];
+};
+static_assert(sizeof(Struct_14048b6a0_state) == 0x18, "Struct_14048b6a0_state layout");
+}
+extern "C" void* BGSProcedureTreeBranch_dtor(void*);  // 14048a880
+extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
+typedef uint64_t u64;
+extern "C" void BGSProcedureTreeOneChildExecState_SetChildState(void* a1, IProcedureTreeExecState* a2, void* a3);  // 14048b140
+extern "C" long long ApplyFlagOverrides(void* a1, void* a2);  // 14048cfd0
+extern "C" void BGSProcessContext_SetNodeSucceeded(void* a1);  // 1404965e0
+extern "C" void BGSProcessContext_SetNodeFailed(void* a);  // 140496600
+extern "C" char* ConditionCheckParams_ctor(void* a);  // 1404a6630
+extern "C" void ConditionCheckParams_InitFromForm(ConditionEvalContext* self, const TESForm* form);  // 1404a6710
+extern "C" bool TESCondition_IsTrue_a6e70(TESCondition* a1, ConditionEvalContext* a2);  // 1404a6e70
+extern "C" PackageProcedureNodeState* sub_1407220d0(AIProcess* a1);
+namespace {
+struct CondParam {
+    u64 f0;
+    u64 f8;
+    u64 f10;
+    u64 f18;
+    u64 f20;
+    u64 f28;
+    u64 f30;
+};
+
+struct ActionParam {
+    u64 f0;
+    u64 f8;
+    uint16_t f10;
+    char f12;
+};
+}
+
+// sub_1404592e0  name: BGSProcedureTreeStacked::`scalar deleting destructor'  // src: FO4_PDB (order: between 140459160 and 140459320; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 85, here 52)
+// sub_1404592e0: calls sub_14048a880; if (a2 & 1) calls sub_1415a743c(a1, 0x30); returns a1.
+BGSProcedureTreeStacked* BGSProcedureTreeStacked::DeletingDtor(char flags /* src: GUESS (low) */) {
+    SKD_FN(1404592e0);
+    BGSProcedureTreeBranch_dtor(this);
+    if ((flags & 1) != 0)
+        operator_delete_sized(this, 0x30);
+    return this;
+}
+
+// sub_14048b6a0  name: BGSProcedureTreeStacked::Process  // src: LE_MAP (?Process@BGSProcedureTreeStacked@@EBEXAAVBGSProcessContext@@@Z, matched by vtable slot 0x4 of BGSProcedureTreeStacked)
+// sub_14048b6a0: evaluates and dispatches a package/procedure item on its target state
+void BGSProcedureTreeStacked::Process(uint64_t** arContext /* name src: FO4_PDB */) {
+    SKD_FN(14048b6a0);
+    uint32_t count = this->unk20;  // src: GUESS (medium)
+    Struct_14048b6a0_state* state = (Struct_14048b6a0_state*)arContext[1];  // src: GUESS (low)
+    BGSProcedureTreeProcedure* item = nullptr;  // src: GUESS (medium)
+
+    PackageProcedureNodeState* targetObj = sub_1407220d0((AIProcess*)((Struct_14048b6a0_arContext*)(**arContext))->unkF8);  // src: GUESS (low)
+    u64 targetVal = targetObj ? (u64)targetObj->unk08 : 0;  // src: GUESS (low)
+
+    if ((u64)state->unk08 != 0 && ((Struct_14048b6a0_arContext_b*)(*arContext))->unk21 == 0) {
+        uint32_t idx = ((uint32_t(__fastcall*)(char*))((const StackedProcedureState_vtbl*)state->unk00)->GetRunningIndex)((char*)state);  // class: GUESS (confidence: low) (placeholder: class not known)
+        item = (BGSProcedureTreeProcedure*)((char**)this->unk10)[idx];
+    } else {
+        CondParam condParam;  // src: GUESS (low)
+        ConditionCheckParams_ctor(&condParam);
+        u64* p = *arContext;
+        condParam.f0 = *p;
+        // SetPackageContextFromForm
+        ConditionCheckParams_InitFromForm((ConditionEvalContext*)&condParam, (const TESForm*)((Struct_14048b6a0_p*)((Struct_14048b6a0_14048b6a0*)p)->unk18)->unk08);
+        u64* p2 = *arContext;
+        condParam.f20 = *p2;
+        condParam.f30 = ((Struct_14048b6a0_p2*)p2)->unk10;
+
+        uint32_t oldIdx = ((uint32_t(__fastcall*)(char*))((const StackedProcedureState_vtbl*)state->unk00)->GetRunningIndex)((char*)state);  // src: GUESS (medium); class: GUESS (confidence: low) (placeholder: class not known)
+        uint32_t i = 0;
+        if (count != 0) {
+            u64 offset = 0;
+            do {
+                if (item != nullptr)
+                    break;
+                BGSProcedureTreeProcedure* cand = (BGSProcedureTreeProcedure*)*(char**)(offset + (u64)this->unk10);  // src: GUESS (medium)
+                if (((bool(__fastcall*)(char*, u64**))(*(const BGSProcedureTreeProcedure_vtbl**)cand)->Validate)((char*)cand, arContext) &&  // class: GUESS (confidence: medium) (read, not recorded)
+                    TESCondition_IsTrue_a6e70((TESCondition*)&cand->unk08[0], (ConditionEvalContext*)&condParam)) {
+                    item = cand;
+                    state->unk10 = i;
+                }
+                ++i;
+                offset += 8;
+            } while (i < count);
+        }
+
+        if ((u64)state->unk08 != 0) {
+            uint32_t newIdx = ((uint32_t(__fastcall*)(char*))((const StackedProcedureState_vtbl*)state->unk00)->GetRunningIndex)((char*)state);  // src: GUESS (medium); class: GUESS (confidence: low) (placeholder: class not known)
+            if (oldIdx != newIdx || item == nullptr) {
+                // TESForm::SetBoundObject
+                BGSProcedureTreeOneChildExecState_SetChildState(state, 0, arContext);
+            }
+        }
+    }
+
+    if (item != nullptr) {
+        bool hasSub = ((u64)state->unk08 != 0);
+        char flag = ((Struct_14048b6a0_arContext_b*)(*arContext))->unk21;  // src: GUESS (low)
+        if (!hasSub) {
+            u64 v = ((u64(__fastcall*)(char*))(*(const IProcedureTreeItem_vtbl**)item)->CreateExecState)((char*)item);  // class: GUESS (confidence: medium) (read, not recorded)
+            BGSProcedureTreeOneChildExecState_SetChildState(state, (IProcedureTreeExecState*)v, arContext);
+            goto call_cfd0;
+        }
+        if (flag != 0) {
+        call_cfd0:
+            // Actor::UpdateAIProcess
+            ApplyFlagOverrides(arContext, item);
+        }
+
+        u64 subData = state->unk08;  // src: GUESS (low)
+        char c40 = ((char(__fastcall*)(char*))(*(const IProcedureTreeItem_vtbl**)item)->GetSuccessCompletesPackage)((char*)item);  // class: GUESS (confidence: medium) (read, not recorded)
+        ActionParam actionParam;  // src: GUESS (low)
+        actionParam.f12 = c40;
+        actionParam.f0 = (u64)*arContext;
+        actionParam.f8 = subData;
+        actionParam.f10 = 0;
+        ((void(__fastcall*)(char*, ActionParam*))(*(const IProcedureTreeItem_vtbl**)item)->Process)((char*)item, &actionParam);  // class: GUESS (confidence: medium) (read, not recorded)
+
+        PackageProcedureNodeState* obj2 = sub_1407220d0((AIProcess*)((Struct_14048b6a0_arContext*)(**arContext))->unkF8);  // src: GUESS (low)
+        u64 val2 = obj2 ? (u64)obj2->unk08 : 0;  // src: GUESS (low)
+
+        if (obj2 == targetObj && val2 == targetVal && (char)actionParam.f10 != 0) {
+            if ((this->unk28 & 1) != 0) {
+                BGSProcedureTreeOneChildExecState_SetChildState(state, 0, arContext);
+                state->unk10 = 0;
+            } else {
+                BGSProcessContext_SetNodeSucceeded(arContext);
+            }
+        }
+    } else {
+        BGSProcedureTreeOneChildExecState_SetChildState(state, 0, arContext);
+        if ((this->unk28 & 1) == 0) {
+            BGSProcessContext_SetNodeFailed(arContext);
+        }
+    }
+}

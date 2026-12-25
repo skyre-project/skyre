@@ -1,0 +1,70 @@
+// name: NiAVObject::UpdateControllersRecursive  // src: GUESS (confidence: low) (recurses over node children at +0x118/+0x122, applies controller vfunc +0x170 per node)
+// sub_14106b940: recursive node traversal invoking controller vfunc +0x170
+#include <stdint.h>
+
+namespace {
+// Struct_14106b940_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_14106b940_unk00 {
+    unsigned char _pad_0[0x18];
+    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_14106b940_unk00) == 0x20, "Struct_14106b940_unk00 layout");
+}
+
+namespace {
+// Struct_14106b940_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_14106b940_a1 {
+    Struct_14106b940_unk00* unk00;  // 00
+    unsigned char _pad_8[0x38];
+    void* unk40;  // 40
+};
+static_assert(sizeof(Struct_14106b940_a1) == 0x48, "Struct_14106b940_a1 layout");
+}
+
+namespace {
+// Struct_14106b940_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_14106b940_node {
+    unsigned char _pad_0[0x118];
+    void* unk118;  // 118
+    unsigned char _pad_120[0x2];
+    unsigned short unk122;  // 122
+    unsigned char _pad_124[0x4];
+};
+static_assert(sizeof(Struct_14106b940_node) == 0x128, "Struct_14106b940_node layout");
+}
+
+extern "C" uint32_t sub_14106b940(Struct_14106b940_a1* a1, const uint8_t* a2) {
+    uint32_t res = 0;
+    if (!a1)
+        return 0;
+
+    char* ctrl = (char*)a1->unk40;
+    if (ctrl) {
+        char* sub = (*(char* (**)(char*))(*(char**)ctrl + 0x90))(ctrl);
+        if (sub) {
+            (*(void (**)(char*, uint32_t, uint32_t, uint8_t))(*(char**)sub + 0x170))(
+                sub, *(const uint32_t*)a2, 0, a2[4]);
+        }
+    }
+
+    Struct_14106b940_node* node = (Struct_14106b940_node*)(*(char* (**)(char*))(a1->unk00)->unk18)((char*)a1);
+    if (!node)
+        return 0;
+
+    uint32_t count = node->unk122;
+    if (!count)
+        return 0;
+
+    uint32_t i = 0;
+    size_t offset = 0;
+    do {
+        if (res == 1)
+            break;
+        char* children = (char*)node->unk118;
+        res = sub_14106b940((Struct_14106b940_a1*)(*(char**)(children + offset)), a2);
+        ++i;
+        offset += 8;
+    } while (i < count);
+
+    return res;
+}

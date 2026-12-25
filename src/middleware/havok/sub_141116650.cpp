@@ -1,0 +1,15 @@
+// name: hkpMoppShapeMediator::hkpMoppShapeMediator  // src: HAVOK_SDK (between matched neighbours of the same object 0.758; the same declaration in the 2010.2.0-r1 x86 libraries; declared hkpMoppShapeMediator::hkpMoppShapeMediator(hkpShapeContainer const *))
+#include "types/hkpMoppShapeMediator.h"
+#include "types/hkpShapeContainer.h"
+
+extern "C" char DAT_141a98340[];
+// hkpMoppShapeMediator vftable
+extern "C" void* sub_141116650(hkpMoppShapeMediator* a1, hkpShapeContainer* a2);
+
+extern "C" void* sub_141116650(hkpMoppShapeMediator* self, hkpShapeContainer* shape) {
+    *(unsigned int*)&self->memSizeAndFlags = 0x1ffff;
+    (*(void**)self) = DAT_141a98340;
+    self->unk10 = shape;
+    self->unk18 = (*(const hkpShapeContainer_vtbl**)shape)->getNumChildShapes(shape);
+    return self;
+}

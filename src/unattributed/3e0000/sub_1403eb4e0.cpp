@@ -1,0 +1,71 @@
+// name: ReleaseRecordArray  // src: GUESS (confidence: medium) (walks 0x18-byte records at self+0x20, frees payloads, deallocates array, zeroes count and capacity)
+// sub_1403eb4e0: cloned from sub_140436a80 (same instruction shape; address references re-pointed by shapeclone.py)
+#include "types/MemoryManager.h"
+#include "types/NiRefObject.h"
+#include <intrin.h>
+// sub_1403eb4e0: release array of 0x18-byte records at this+0x20 (count at +4), reset header
+#include <windows.h>
+#include "skd_ints.h"
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_1403eb4e0_records: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1403eb4e0_records {
+    unsigned char _pad_0[0x8];
+    char* unk08;                        // 08
+    void* unk10;                        // 10
+};
+static_assert(sizeof(Struct_1403eb4e0_records) == 0x18, "Struct_1403eb4e0_records layout");
+}
+
+namespace {
+// Struct_1403eb4e0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1403eb4e0_self {
+    unsigned char _pad_0[0x4];
+    int unk04;  // 04
+    unsigned char _pad_8[0x4];
+    unsigned int unk0C;  // 0C
+    unsigned char _pad_10[0x10];
+    void* unk20;  // 20
+};
+static_assert(sizeof(Struct_1403eb4e0_self) == 0x28, "Struct_1403eb4e0_self layout");
+}
+
+extern "C" void EmptyFunction_ebea0();  // 1403ebea0
+extern "C" void BSFixedString_Release(void* str);  // 140eb1100
+extern "C" MemoryManager DAT_14369a810;
+extern "C" int DAT_14369ac98;
+
+extern "C" long long sub_1403eb4e0(Struct_1403eb4e0_self* self /* src: GUESS (medium) */) {
+    Struct_1403eb4e0_records* records = (Struct_1403eb4e0_records*)self->unk20;  // src: GUESS (medium) record array base
+    s64 result;  // src: GUESS (low) never assigned on this path
+    if (records) {
+        int remaining = self->unk04;  // src: GUESS (medium) record count
+        if (remaining) {
+            do {
+                --remaining;
+                // Release the record's payload only if it was set.
+                if (records->unk10) {
+                    ((void (*)(void*, void*))EmptyFunction_ebea0)(records, &records->unk08);
+                    records->unk10 = 0;
+                    NiRefObject* owner = (NiRefObject*)records->unk08;  // src: GUESS (medium) refcounted object
+                    if (owner && _InterlockedExchangeAdd((volatile long*)&owner->_refCount, -1) == 1)
+                        owner->DeleteThis();
+                    BSFixedString_Release(records);
+                }
+                ++records;
+            } while (remaining);
+            records = (Struct_1403eb4e0_records*)self->unk20;
+        }
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
+        MemoryManager_Instance_cbuffer.Deallocate(records, false);
+        *(unsigned long long*)&self->unk04 = 0;
+        self->unk20 = 0;
+        self->unk0C = 0;
+    } else {
+        *(unsigned long long*)&self->unk04 = 0;
+        self->unk0C = 0;
+    }
+    return result;
+}

@@ -1,0 +1,19 @@
+// name: bnet_std::Functional::Callable::Call_StartJob_14146b9f0  // src: GUESS (confidence: medium) (passes its arguments on to the connection's StartJob)
+// sub_14146b9f0: copies *a3 to a local, forwards to sub_14147b9b0(this+0x10, a2, &local, a4, a5), returns a2.
+#include <intrin.h>
+
+namespace {
+// Struct_14146b9f0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14146b9f0_a1 {
+    unsigned char _pad_0[0x10];
+    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_14146b9f0_a1) == 0x18, "Struct_14146b9f0_a1 layout");
+}
+extern "C" void sub_14147b9b0(void* a1, long long a2, void* a3, void** a4, long long a5);
+// fwdwidth fix: retail forwards r9 untouched (no 32-bit op) into sub_14147b9b0 (mov r15,r9; mov rax,[r15]), which uses it as a 64-bit pointer -- widened from int.
+extern "C" long long sub_14146b9f0(Struct_14146b9f0_a1* self /* src: GUESS (medium) */, long long out /* src: GUESS (low) */, __m128i* a3, void** a4, long long a5) {
+    __m128i v7 = *a3;
+    sub_14147b9b0(&self->unk10, out, &v7, a4, a5);
+    return out;
+}

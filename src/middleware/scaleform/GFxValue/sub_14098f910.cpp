@@ -1,0 +1,186 @@
+// name: UISaveLoadManager::RequestSaveList  // src: GUESS (confidence: medium) (queues a BuildSaveListRequest for the entries, or fills the list at once)
+// sub_14098f910: queues a bgs::saveload::BuildSaveListRequest from the latest save entry or falls back to sub_14098fb90
+#include "types/BGSSaveLoadManager.h"
+#include "types/UISaveLoadManager.h"
+#include "types/MemoryManager.h"
+#include <intrin.h>
+#include <stddef.h>
+#include <stdint.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_14098f910_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14098f910_arr {
+    unsigned char _pad_0[0x10];
+    unsigned int unk10;  // 10
+    unsigned char _pad_14[0x4];
+};
+static_assert(sizeof(Struct_14098f910_arr) == 0x18, "Struct_14098f910_arr layout");
+}
+
+namespace {
+// Struct_14098f910_arr2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_14098f910_arr2 {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x8];
+    unsigned int unk10;  // 10
+    unsigned char _pad_14[0x4];
+};
+static_assert(sizeof(Struct_14098f910_arr2) == 0x18, "Struct_14098f910_arr2 layout");
+}
+
+extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
+extern "C" char* BGSSaveLoadManager_GetSaveFileList(char* a);  // 1406239f0
+extern "C" void* BGSSaveLoadManager_UpdateCurrentCharacter(char* a1, char* a2);  // 1406245d0
+extern "C" void sub_1406259e0(char* a1, void* a2);
+extern "C" void* BGSSaveLoadRequest_ctor(void* a1, int a2, int a3);  // 140632b30
+extern "C" long long UISaveLoadManager_PopulateEntryList(UISaveLoadManager* a1, void** a2);  // 14098fb90
+extern "C" void* bgs_saveload_BuildSaveListRequest_dtor(void* a1, char a2);  // 140991560
+extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
+extern "C" void* BSSaveDataSystemUtility_Entry_ctor(void* a);  // 14159acc0
+extern "C" unsigned int BSSaveDataSystemUtility_Entry_GetCharacterID(char* a);  // 14159aea0
+extern "C" void BSSaveDataSystemUtility_Entry_ParseFileName(void* a, void* b);  // 14159bbc0
+
+extern "C" void* vtbl_141985150[];
+extern "C" char* DAT_143223e60;
+extern "C" char DAT_14369a810[];
+extern "C" volatile int DAT_14369ac98;
+
+namespace {
+
+struct SaveEntryTemp {
+    char pad0[0x120];
+    void* str16;
+    void* str16_2;
+    void* str17;
+    void* str17_2;
+    void* str18;
+    void* str18_2;
+    void* str19;
+    void* str19_2;
+    void* buf20;
+    char pad1a8[0x29];
+    unsigned char flag21;
+    char pad1d2[0x36];
+
+    __forceinline SaveEntryTemp() {
+        BSSaveDataSystemUtility_Entry_ctor(this);
+    }
+
+    __forceinline ~SaveEntryTemp() {
+        void* p = buf20;
+        if (p) {
+            if (MemoryManager_Instance_uiinitFence != 2)
+                ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
+            ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(p, false);
+        }
+        FreeBlockAndNull(&str19);
+        FreeBlockAndNull(&str18);
+        FreeBlockAndNull(&str17);
+        FreeBlockAndNull(&str16);
+    }
+};
+
+struct BuildSaveListRequest {
+    void** vftable;
+    volatile long refCount;
+    int pad0C;
+    uint64_t unk10;
+    uint64_t params;
+
+    static void* operator new(size_t sz) {
+        if (MemoryManager_Instance_uiinitFence != 2)
+            ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
+        return MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, sz, 0, false);
+    }
+
+    static void operator delete(void* p) noexcept {
+        if (MemoryManager_Instance_uiinitFence != 2)
+            ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
+        ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(p, false);
+    }
+
+    __forceinline BuildSaveListRequest(const uint64_t& p) {
+        BGSSaveLoadRequest_ctor(this, 0x50000020, 1);
+        vftable = vtbl_141985150;
+        params = p;
+    }
+};
+
+struct SmartReq {
+    BuildSaveListRequest* p;
+
+    __forceinline SmartReq(BuildSaveListRequest* req) : p(req) {
+        if (req)
+            _InterlockedIncrement(&req->refCount);
+    }
+
+    __forceinline ~SmartReq() {
+        BuildSaveListRequest* c = p;
+        if (c) {
+            if (_InterlockedExchangeAdd(&c->refCount, -1) == 1) {
+                ((void (*)(BuildSaveListRequest*, unsigned int))(*c->vftable))(c, 1);
+            }
+        }
+    }
+};
+
+}  // namespace
+
+extern "C" void sub_14098f910(UISaveLoadManager* a1, void** a2, bool a3) {
+    if (!*a2 || (a1->entryList.type & 0x8F) != 7 || a1->batchSize <= 0) {
+        UISaveLoadManager_PopulateEntryList(a1, a2);
+        return;
+    }
+
+    BGSSaveLoadManager* mgr = (BGSSaveLoadManager*)pSaveLoadManager;
+    unsigned int v3 = mgr->displayCharacterID;
+    bool v4 = (*(unsigned char*)&mgr->displayCharacterModded & 1) != 0;
+    a1->unk50 = 0;
+
+    if (a3) {
+        struct {
+            unsigned int id;
+            unsigned int flags;
+        } v22 = {0, 0};
+
+        Struct_14098f910_arr* arr = (Struct_14098f910_arr*)BGSSaveLoadManager_GetSaveFileList(pSaveLoadManager);
+        if (arr->unk10 != 0) {
+            Struct_14098f910_arr2* arr2 = (Struct_14098f910_arr2*)BGSSaveLoadManager_GetSaveFileList(pSaveLoadManager);
+            void** data = (void**)arr2->unk00;
+            unsigned int count = arr2->unk10;
+            void** elem = (void**)data[count - 1];
+            if (elem) {
+                SaveEntryTemp temp;
+                BSSaveDataSystemUtility_Entry_ParseFileName(&temp, *elem);
+                v22.id = BSSaveDataSystemUtility_Entry_GetCharacterID((char*)&temp);
+                if (temp.flag21)
+                    v22.flags |= 1u;
+                else
+                    v22.flags &= ~1u;
+            }
+        }
+        if (v22.id != 0) {
+            BGSSaveLoadManager_UpdateCurrentCharacter(pSaveLoadManager, (char*)&v22);
+            v3 = v22.id;
+            v4 = (v22.flags & 1) != 0;
+        }
+    }
+
+    struct {
+        unsigned int id;
+        unsigned int flags;
+    } v23;
+
+    unsigned int f = (v3 != 0xFFFFFFFF) ? 2 : 0;
+    if (v4)
+        f |= 4u;
+    else
+        f &= ~4u;
+    v23.flags = f;
+    v23.id = v3;
+
+    BuildSaveListRequest* req = new BuildSaveListRequest(*(uint64_t*)&v23);
+    SmartReq sp(req);
+    sub_1406259e0(pSaveLoadManager, &sp);
+}

@@ -1,0 +1,48 @@
+// name: doSteepestDescent  // src: GUESS (confidence: low) (the closest library function by callees, constants and strings (score 0.429))
+// locals: src: GUESS (confidence: medium) (named from their use)
+// Iterative step/refine search over a 48-byte state block (a5), returns float score.
+#include <windows.h>
+#include <intrin.h>
+
+extern "C" float sub_141114f30(void* a1, unsigned a2, unsigned a3, const __m128* a4);
+extern "C" void hkGeometryUtils_CalcObbGradient(void* a1, unsigned a2, unsigned a3, void* a5, float step, void* buf);  // 141115100
+extern "C" float sub_141115390(void* a1, unsigned a2, unsigned a3, void* a5, float step, void* buf, int a6);
+extern "C" void hkGeometryUtils_MakeAxes(void* p, void* buf, float f, void* q);  // 141116490
+
+struct Opaque_141113b80_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
+extern "C" float sub_141113b80(Opaque_141113b80_a1* vertices /* src: GUESS (medium) */, unsigned numVertices /* src: GUESS (medium) */, unsigned stride /* src: GUESS (medium) */, __m128* startRotation /* src: GUESS (medium) */, __m128* bestRotation /* src: GUESS (medium) */, int maxIterations /* src: GUESS (medium) */) {
+    float v9 = 0.001f;
+    float volumeForAngle = sub_141114f30(vertices, numVertices, stride, startRotation);
+    bestRotation[0] = startRotation[0];
+    bestRotation[1] = startRotation[1];
+    bestRotation[2] = startRotation[2];
+    if (maxIterations <= 0)
+        return volumeForAngle;
+    int iteration = 0;
+    for (;;) {
+        __m128 savedRowA = bestRotation[0];
+        __m128 savedRowB = bestRotation[1];
+        __m128 savedRowC = bestRotation[2];
+        char buffer[32];
+        unsigned sb = 0x38D1B717u;
+        float stepc = *(float*)&sb;
+        hkGeometryUtils_CalcObbGradient(vertices, numVertices, stride, bestRotation, stepc, buffer);
+        float newStep = sub_141115390(vertices, numVertices, stride, bestRotation, v9, buffer, maxIterations);
+        v9 = newStep;
+        if (newStep < 0.0f)
+            return volumeForAngle;
+        hkGeometryUtils_MakeAxes(bestRotation, buffer, newStep, bestRotation);
+        float result = volumeForAngle;
+        float r = sub_141114f30(vertices, numVertices, stride, bestRotation);
+        volumeForAngle = r;
+        if (result < r) {
+            bestRotation[0] = savedRowA;
+            bestRotation[1] = savedRowB;
+            bestRotation[2] = savedRowC;
+            return result;
+        }
+        if (v9 >= 0.0000011920929f && ++iteration < maxIterations)
+            continue;
+        return r;
+    }
+}

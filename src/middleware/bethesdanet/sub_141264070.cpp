@@ -1,0 +1,67 @@
+// name: std::vector::assign<0x380>  // src: GUESS (confidence: high) (std::vector<Elem0x380>::assign(first, last))
+// sub_141264070: std::vector<Elem0x380>::assign(first, last)
+#include <stdint.h>
+#include "global_names.h"  // global names
+
+extern "C" void* std_Uninitialized_copy_0x380(void* a1, char* a2, char* a3, char* a4);  // 141268c20
+extern "C" void sub_14126ef60(char* a1) noexcept;
+extern "C" char std_vector_Buy_736f0(long long* a1, unsigned long long a2, long long a3);  // 1412736f0
+extern "C" void std_copy_645d0(char* first, char* last, char* dest, void* tag);  // 1412645d0
+extern "C" __declspec(noreturn) void std_vector_Xlen_742a0();
+
+extern "C" uint64_t DAT_143356368;
+extern "C" void (*DAT_143356370)(void*);
+
+extern "C" void sub_141264070(long long* a1, char* a2, char* a3) {
+    char* first = (char*)a1[0];
+    char* last = (char*)a1[1];
+    char* end = (char*)a1[2];
+
+    uint64_t new_size = (a3 - a2) / 0x380;
+    uint64_t old_size = (last - first) / 0x380;
+    uint64_t old_cap = (end - first) / 0x380;
+
+    if (new_size > old_cap) {
+        if (new_size > 0x49249249249249ULL) {
+            std_vector_Xlen_742a0();
+        }
+        uint64_t half = old_cap >> 1;
+        uint64_t new_cap = new_size;
+        if (old_cap <= 0x49249249249249ULL - half) {
+            new_cap = half + old_cap;
+            if (new_cap < new_size) {
+                new_cap = new_size;
+            }
+        }
+        if (first) {
+            for (char* p = first; p != last; p += 0x380) {
+                if (p) {
+                    sub_14126ef60(p);
+                }
+            }
+            first = (char*)a1[0];
+            if (g_bnet_ModDetails_dtor_pItem) {
+                void (*dealloc_fn)(void*) = g_bnet_ModDetails_dtor_ptr;
+                if (dealloc_fn) {
+                    dealloc_fn(first);
+                }
+            }
+        }
+        std_vector_Buy_736f0(a1, new_cap, old_size);
+        a1[1] = (long long)std_Uninitialized_copy_0x380(a1, a2, a3, (char*)a1[0]);
+    } else if (new_size > old_size) {
+        char* mid = a2 + old_size * 0x380;
+        std_copy_645d0(a2, mid, first, nullptr);
+        a1[1] = (long long)std_Uninitialized_copy_0x380(a1, mid, a3, (char*)a1[1]);
+    } else {
+        char* new_last = first + new_size * 0x380;
+        std_copy_645d0(a2, a3, first, nullptr);
+        char* cur_last = (char*)a1[1];
+        for (char* p = new_last; p != cur_last; p += 0x380) {
+            if (p) {
+                sub_14126ef60(p);
+            }
+        }
+        a1[1] = (long long)new_last;
+    }
+}

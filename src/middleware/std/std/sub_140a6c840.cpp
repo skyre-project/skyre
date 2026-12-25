@@ -1,0 +1,90 @@
+// name: std::_Func_impl_no_alloc::_Do_call_140a6c840  // src: EXE (RTTI: vtable slot 2 of std::_Func_impl_no_alloc<<>,void,BSPlatform::BNetResult,u64,BSPlatform::BSContentId>)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_140a6c840: cleanup/update of a node pair in the owner's tables (size 268, rva 0xa6c840)
+#include <windows.h>
+
+namespace {
+// Struct_140a6c840_v12: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140a6c840_v12 {
+    unsigned char _pad_0[0x48];
+    int unk48;  // 48
+};
+static_assert(sizeof(Struct_140a6c840_v12) == 0x4C, "Struct_140a6c840_v12 layout");
+}
+
+namespace {
+// Struct_140a6c840_a1_unk08: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_140a6c840_a1::unk08; class not known)
+struct Struct_140a6c840_a1_unk08 {
+    unsigned char _pad_0[0x8];
+    long long unk08;  // 08
+    unsigned char _pad_10[0x34];
+    int unk44;  // 44
+};
+static_assert(sizeof(Struct_140a6c840_a1_unk08) == 0x48, "Struct_140a6c840_a1_unk08 layout");
+}
+
+namespace {
+// Struct_140a6c840_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140a6c840_a1 {
+    unsigned char _pad_0[0x8];
+    Struct_140a6c840_a1_unk08* unk08;   // 08
+    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140a6c840_a1) == 0x18, "Struct_140a6c840_a1 layout");
+}
+
+namespace {
+// Struct_140a6c840_v14: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140a6c840_v14 {
+    unsigned char _pad_0[0x8];
+    void* unk08;  // 08
+    unsigned char _pad_10[0x34];
+    int unk44;  // 44
+};
+static_assert(sizeof(Struct_140a6c840_v14) == 0x48, "Struct_140a6c840_v14 layout");
+}
+struct Rec {
+    char d[0x28];
+};
+extern "C" Rec* BSPlatform_ContentId_ContentId_Copy(Rec* dst, const Rec* src);  // 140584b00
+extern "C" int* BSPlatform_ContentId_assign(int* dst, int* src);  // 14058ef50
+extern "C" void ContentCatalog_Load_Thunk(void* a);  // 140a6d480
+extern "C" void BSPlatform_ContentId_dtor(char* self);  // 14125ad10
+extern "C" void sub_140a6db30(void* a, void* b, void* c);
+extern "C" void* sub_140a6b3e0(void* a, void* b);
+
+extern "C" void sub_140a6c840(Struct_140a6c840_a1* self /* src: GUESS (medium) */, int* a2, void* unusedArg /* src: GUESS (low) */, Rec* a4) {
+    union {
+        Rec* v16;
+        char v16_room[0x30];
+    };  // stackobj: retail rsp0-0x80 next 0x28 room 0x78; sub_140584b00 touches 0x24 through it
+    Rec v17;
+    union {
+        long long v18;
+        char v18_room[0x30];
+    };  // stackobj: retail rsp0-0x80 next 0x28 room 0x78; sub_140584b00 touches 0x24 through it
+    Rec* recordCopy = BSPlatform_ContentId_ContentId_Copy((Rec*)&v18, a4);
+    if (!*a2) {
+        char* unk10;
+        if (self->unk08->unk08) {
+            Rec* copy = BSPlatform_ContentId_ContentId_Copy((Rec*)&v16, recordCopy);
+            unk10 = (char*)&self->unk10;
+            Rec* recordKey = BSPlatform_ContentId_ContentId_Copy(&v17, (Rec*)unk10);
+            sub_140a6db30((void*)self->unk08->unk08, recordKey, copy);
+        } else {
+            unk10 = (char*)&self->unk10;
+        }
+        Rec* v11 = BSPlatform_ContentId_ContentId_Copy(&v17, (Rec*)unk10);
+        Struct_140a6c840_v12* entry = (Struct_140a6c840_v12*)sub_140a6b3e0(self->unk08, v11);
+        if (entry) {
+            Rec* valueCopy = BSPlatform_ContentId_ContentId_Copy((Rec*)&v16, recordCopy);
+            BSPlatform_ContentId_assign(&entry->unk48, (int*)valueCopy);
+            BSPlatform_ContentId_dtor((char*)valueCopy);
+        }
+    }
+    --self->unk08->unk44;
+    Struct_140a6c840_v14* unk08 = (Struct_140a6c840_v14*)self->unk08;
+    if (unk08->unk44 <= 0)
+        ContentCatalog_Load_Thunk(unk08->unk08);
+    BSPlatform_ContentId_dtor((char*)recordCopy);
+}

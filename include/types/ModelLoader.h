@@ -1,0 +1,55 @@
+// ModelLoader -- the class owns functions of the original (names from its link map / debug information); its members are known in part (below)
+// Declares the methods of src/engine/bscore/BSReadWriteLock/ModelLoader.cpp;
+// keep it in step with the class file.
+#pragma once
+#include <stddef.h>
+#include <stdint.h>
+#include "skd.h"
+#include "skd_ints.h"
+
+struct QueuedReference;  // classhdr: method type
+struct TESObjectREFR;  // classhdr: method type
+struct TESObjectCELL;  // classhdr: method type
+struct NiObjectNET;  // classhdr: method type
+struct QueuedFile;  // classhdr: method type
+struct QueuedCharacter;  // classhdr: method type
+struct IOManager;  // classhdr: method type
+struct ModelLoader {
+    SKD_METHOD long long Construct_1401952c0();         // sub_1401952c0
+    SKD_METHOD void Destruct_140195680();               // sub_140195680
+    SKD_METHOD void QueueHead(unsigned* key_src /* src: GUESS (medium) */, long long* head_slot /* src: GUESS (medium) */, unsigned init_flags /* src: GUESS (low) */, QueuedReference* init_arg /* src: GUESS (low) */); // sub_140195830
+    SKD_METHOD void QueueReference(TESObjectREFR* ref /* src: GUESS (medium) */, unsigned lodLevel /* src: GUESS (medium) */, char deferFlag /* src: GUESS (low) */); // sub_140195c90
+    SKD_METHOD void CancelReference(TESObjectREFR* apRef /* name src: FO4_PDB */); // sub_140196070
+    SKD_METHOD void CancelReferencesForCell(TESObjectCELL* cell /* src: GUESS (medium) */); // sub_1401960c0
+    SKD_METHOD unsigned long long UpdateQueuedReferencePriorities(void* arg__p); // sub_1401966e0
+    SKD_METHOD bool UpdateReferencesToQueue();          // sub_140196880
+    SKD_METHOD __int64 RemoveReferenceFromMap(int* key /* src: GUESS (medium) */); // sub_140196cc0
+    SKD_METHOD char* BuildNIFFileList(const char* apBaseFilename /* name src: FO4_PDB */); // sub_1401971c0
+    SKD_METHOD long long* CopyFilenameList(void* srcList__p, void* dstList__p, void* param_4__p); // sub_140197260
+    SKD_METHOD bool IsFileQueuedForCell(TESObjectCELL* obj /* src: GUESS (medium) */); // sub_140197410
+    SKD_METHOD void CancelAllFiles();                   // sub_140197440
+    SKD_METHOD void LoadAddonNodes(void* flagsObj__p, NiObjectNET* refObj /* src: GUESS (low) */); // sub_140197a30
+    SKD_METHOD void LoadAddons(void* node__p);          // sub_140197aa0
+    SKD_METHOD void DebugMessage(const char* fmt /* src: GUESS (high) (printf-style format string) */, ...); // sub_140197c80
+    SKD_METHOD void CancelReferenceHelper(TESObjectREFR* ref /* src: GUESS (medium) */, void* key__p, QueuedReference* item /* src: GUESS (medium) */); // sub_140197d10
+    SKD_METHOD int DisplayDebugLoadingText();           // sub_140196ad0
+    SKD_METHOD void GetOrCreateCollection(long long* srcRef /* src: GUESS (low) */, QueuedFile** outColl /* src: GUESS (medium) */, unsigned ctorFlags /* src: GUESS (low) */, QueuedCharacter* ctorArg /* src: GUESS (low) */); // sub_140195980
+    SKD_METHOD IOManager* ResetThreadState();           // sub_140196be0
+    SKD_METHOD unsigned GetPendingCount();              // sub_140196ff0
+    SKD_METHOD unsigned GetAvailableCount();            // sub_140197050
+
+    // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
+    unsigned char _pad_0[0x8];
+    unsigned char unk08[0x8];                // 08
+    unsigned char unk10[0x4];                // 10
+    int32_t unk14;                           // 14
+    int32_t unk18;                           // 18
+    unsigned char _pad_1C[0x1C];
+    unsigned char unk38[0x30];               // 38
+    unsigned char unk68[0x30];               // 68
+    uint32_t lockReferences;                 // 98  // src: FO4_PDB (confidence: medium) (ModelLoader::LockReferences)
+    unsigned char _pad_9C[0x4];
+    unsigned char unkA0[0x10];               // A0
+    void* unkB0;                             // B0
+};
+static_assert(offsetof(ModelLoader, unkB0) == 0xB0, "ModelLoader layout");

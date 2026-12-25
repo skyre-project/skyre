@@ -1,0 +1,26 @@
+// name: BSPlatform::BSBNETFile::Buffer40::~Buffer40  // src: GUESS (confidence: low) (conditional MM-freeing teardown of a 0x40-byte object; returns this)
+// sub_141294680: conditional MM-freeing teardown of a 0x40-byte object; returns this.
+#include "types/MemoryManager.h"
+#include "global_names.h"  // global names
+extern "C" volatile int DAT_14369ac98;
+extern "C" char DAT_14369a810[];
+extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
+extern "C" void operator_delete_sized();  // 1415a743c
+
+extern "C" void** sub_141294680(void** self, char flags) {
+    void* v4 = self[3];
+    if (v4) {
+        if (MemoryManager_Instance_uiinitFence != 2)
+            ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
+        ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(v4, false);
+    }
+    if (*self) {
+        void** obj = (void**)*self;
+        ((void (*)(void*, int))((void**)*obj)[0])(obj, 1);
+    }
+    FreeBlockAndNull(self + 5);
+    FreeBlockAndNull(self + 1);
+    if (flags & 1)
+        ((void (*)(void*, unsigned))operator_delete_sized)(self, 0x40);
+    return self;
+}

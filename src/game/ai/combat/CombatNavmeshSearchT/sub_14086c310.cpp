@@ -1,0 +1,322 @@
+// name: NavMeshRaycast_WalkTriangleEdges  // src: GUESS (confidence: low) (loops crossing triangle edges via portal lookups, capped at 1000 iterations, writes final NavResult )
+// sub_14086c310: navmesh raycast / path step traversal across triangle edges
+#include "types/BSNavmesh.h"
+#include <stdint.h>
+#include <intrin.h>
+
+namespace {
+// Struct_14086c310_unk40_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_14086c310_unk40_el {
+    unsigned char unk00[0xC];  // 00
+};
+}
+
+namespace {
+// Struct_14086c310_triangles_data_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_14086c310_triangles_data_el {
+    unsigned char unk00[0x10];  // 00
+};
+static_assert(sizeof(Struct_14086c310_triangles_data_el) == 0x10, "Struct_14086c310_triangles_data_el layout");
+}
+
+namespace {
+// Struct_14086c310_unk28_el: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_14086c310_unk28_el {
+    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char _pad_8[0x8];
+};
+static_assert(sizeof(Struct_14086c310_unk28_el) == 0x10, "Struct_14086c310_unk28_el layout");
+}
+
+namespace {
+// Struct_14086c310_mesh: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_14086c310_mesh {
+    unsigned char _pad_0[0x28];
+    char* unk28;  // 28
+    unsigned char _pad_30[0x10];
+    char* unk40;  // 40
+    unsigned char _pad_48[0x8];
+    unsigned int unk50;  // 50
+    unsigned char _pad_54[0x4];
+};
+static_assert(sizeof(Struct_14086c310_mesh) == 0x58, "Struct_14086c310_mesh layout");
+}
+
+namespace {
+// Struct_14086c310_nMesh: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14086c310_nMesh {
+    unsigned char _pad_0[0x10];
+    void* unk10;  // 10
+    unsigned char _pad_18[0x10];
+    Struct_14086c310_unk28_el* unk28;  // 28
+};
+static_assert(sizeof(Struct_14086c310_nMesh) == 0x30, "Struct_14086c310_nMesh layout");
+}
+
+namespace {
+struct V3_1411df7f0 {
+    float x;
+    float y;
+    float z;
+};
+
+struct NavLoc {
+    char* mesh;
+    uint16_t tri;
+    uint16_t padA;
+    uint32_t padC;
+    int32_t edge;
+    uint32_t pad14;
+};
+
+struct NavResult {
+    char* mesh;
+    uint16_t tri;
+    uint16_t padA;
+    uint32_t padC;
+    int32_t edge;
+    uint32_t pad14;
+    V3_1411df7f0 pos;
+};
+
+struct RayInput {
+    NavResult* start;
+    V3_1411df7f0* endPos;
+};
+}  // namespace
+
+extern "C" bool BSNavmesh_GetEdgeVertices_df7f0(char* self, unsigned short tri, unsigned c, V3_1411df7f0* out1, V3_1411df7f0* out2);
+extern "C" unsigned char BSNavmesh_GetMatchingEdge_e0100(char* d, char* o);  // 1411e0100
+extern "C" long long BSNavmesh_ComputeTriangleZForLocation(long long p1, unsigned short p2, float* p3, float* p4);  // 1411e3a50
+extern "C" int CombatNavmeshSearchT_TestTriangleEdgeCrossing(BSNavmesh* param_1, unsigned short param_2, int param_3, void* param_4, void* param_5, void* param_6, char* param_7, char* param_8);  // 1411e52c0
+extern "C" unsigned char BSNavmeshMath_LineSegmentToLine2DIntersection_fb290(V3_1411df7f0* p1, V3_1411df7f0* p2, V3_1411df7f0* p3, V3_1411df7f0* p4, float* p5);  // 1411fb290
+
+namespace {
+// Struct_14086c310_tris_a_eC: an element of the array at C, the fields this code uses; src: SHAPE (class not known)
+struct Struct_14086c310_tris_a_eC {
+    long unk00;  // 00
+    unsigned char _pad_4[0xC];
+};
+static_assert(sizeof(Struct_14086c310_tris_a_eC) == 0x10, "Struct_14086c310_tris_a_eC layout");
+// Struct_14086c310_tris_a: the arrays this code reads in it (one element each, the length is not known); src: SHAPE (class not known)
+struct Struct_14086c310_tris_a {
+    unsigned char _pad_0[0x6];
+    unsigned short unk06[1];  // 06
+    unsigned char _pad_8[0x4];
+    Struct_14086c310_tris_a_eC unk0C[1];  // 0C
+};
+}
+
+extern "C" bool sub_14086c310(RayInput* rayIn /* src: GUESS (medium) */, void* unusedA /* src: GUESS (low) */, void* unusedB /* src: GUESS (low) */, NavResult* outResult /* src: GUESS (medium) */) {
+    (void)unusedA;
+    (void)unusedB;
+
+    NavResult* start = rayIn->start;
+    char* mesh = start->mesh;
+    bool ok = (mesh != nullptr);
+    if (!mesh) {
+        return ok;
+    }
+
+    V3_1411df7f0* endIn = rayIn->endPos;
+    unsigned int iter = 0;
+
+    V3_1411df7f0 curPos;
+    curPos.x = start->pos.x;
+    curPos.y = start->pos.y;
+    curPos.z = start->pos.z;
+
+    V3_1411df7f0 targetPos;
+    targetPos.x = endIn->x;
+    targetPos.y = endIn->y;
+    targetPos.z = endIn->z;
+
+    NavLoc curLoc;
+    curLoc.mesh = mesh;
+    curLoc.tri = start->tri;
+    int edge = start->edge;
+    curLoc.edge = edge;
+
+    V3_1411df7f0 hitPos;
+    hitPos.x = start->pos.x;
+    hitPos.y = start->pos.y;
+    hitPos.z = start->pos.z;
+
+    char flagEnd = 0;
+    float frac = 0.0f;
+    NavLoc nextLoc;
+
+    while (true) {
+        flagEnd = 0;
+        *(char*)&frac = 0;
+        int nextEdge = CombatNavmeshSearchT_TestTriangleEdgeCrossing((BSNavmesh*)curLoc.mesh, curLoc.tri, edge, &curPos, &targetPos, &hitPos, (char*)&frac, &flagEnd);
+        edge = nextEdge;
+        curLoc.edge = nextEdge;
+
+        if (*(char*)&frac) {
+            BSNavmesh* m = (BSNavmesh*)(curLoc.mesh);
+            uint16_t t = curLoc.tri;
+            float* verts = (float*)m->vertices.data;
+            uint16_t* triPtr = (uint16_t*)&((Struct_14086c310_triangles_data_el*)m->triangles.data)[t];
+            uint16_t i0 = triPtr[0];
+            uint16_t i1 = triPtr[1];
+            uint16_t i2 = triPtr[2];
+
+            float cx = (verts[3 * i0] + verts[3 * i1] + verts[3 * i2]) * 0.33333299f;
+            float cy = (verts[3 * i1 + 1] + verts[3 * i0 + 1] + verts[3 * i2 + 1]) * 0.33333299f;
+            float cz = (verts[3 * i1 + 2] + verts[3 * i0 + 2] + verts[3 * i2 + 2]) * 0.33333299f;
+
+            curPos.x = curPos.x + (cx - curPos.x) * 0.0099999998f;
+            curPos.y = curPos.y + (cy - curPos.y) * 0.0099999998f;
+            curPos.z = curPos.z + (cz - curPos.z) * 0.0099999998f;
+
+            edge = CombatNavmeshSearchT_TestTriangleEdgeCrossing(m, t, nextEdge, &curPos, &targetPos, &hitPos, (char*)&frac, &flagEnd);
+            curLoc.edge = edge;
+        }
+
+        if (edge == -1) {
+            goto LABEL_27;
+        }
+
+        ok = (++iter < 1000);
+        if (iter >= 1000) {
+            goto LABEL_27;
+        }
+
+        int32_t* portal = nullptr;
+        if ((unsigned int)edge <= 2) {
+            char* tris = ((Struct_14086c310_mesh*)curLoc.mesh)->unk28;
+            long flags = ((Struct_14086c310_tris_a*)tris)->unk0C[(unsigned long long)curLoc.tri].unk00;
+            if (_bittest(&flags, edge)) {
+                uint32_t idx = *(uint16_t*)&((Struct_14086c310_tris_a*)tris)->unk06[(unsigned long long)(edge + 8LL * curLoc.tri)];
+                if (idx < ((Struct_14086c310_mesh*)curLoc.mesh)->unk50) {
+                    portal = (int32_t*)&((Struct_14086c310_unk40_el*)(((Struct_14086c310_mesh*)curLoc.mesh)->unk40))[idx];
+                }
+            }
+        }
+
+        if (!BSNavmesh_GetMatchingEdge_e0100((char*)&curLoc, (char*)&nextLoc) || (portal && *portal == 1)) {
+            ok = false;
+            edge = curLoc.edge;
+            break;
+        }
+
+        ok = true;
+        Struct_14086c310_nMesh* nMesh;
+        uint16_t nTri;
+        float tx;
+        float ty;
+
+        if (portal) {
+            V3_1411df7f0 p1 = {0.0f, 0.0f, 0.0f};
+            V3_1411df7f0 p2 = {0.0f, 0.0f, 0.0f};
+            ok = BSNavmesh_GetEdgeVertices_df7f0(nextLoc.mesh, nextLoc.tri, nextLoc.edge, &p1, &p2);
+            if (!ok) {
+                edge = curLoc.edge;
+                break;
+            }
+
+            frac = 0.5f;
+            BSNavmeshMath_LineSegmentToLine2DIntersection_fb290(&p1, &p2, &curPos, &targetPos, &frac);
+            float f = frac;
+            if (f > 1.0f) {
+                f = 1.0f;
+                frac = f;
+            } else if (f < 0.0f) {
+                f = 0.0f;
+                frac = f;
+            }
+
+            float dx = p2.x - p1.x;
+            float dy = p2.y - p1.y;
+            float dz = p2.z - p1.z;
+
+            nMesh = (Struct_14086c310_nMesh*)nextLoc.mesh;
+            nTri = nextLoc.tri;
+
+            float px = dx * f + p1.x;
+            float py = dy * f + p1.y;
+            float pz = dz * f + p1.z;
+            curPos.x = px;
+            curPos.y = py;
+            curPos.z = pz;
+
+            float* verts = (float*)nMesh->unk10;
+            uint16_t* triPtr = (uint16_t*)(nMesh->unk28)[nTri].unk00;
+            uint16_t i0 = triPtr[0];
+            uint16_t i1 = triPtr[1];
+            uint16_t i2 = triPtr[2];
+
+            ty = targetPos.y;
+            float ny = ((verts[3 * i1 + 1] + verts[3 * i0 + 1] + verts[3 * i2 + 1]) * 0.33333299f - py) * 0.0099999998f + py;
+            float nx = ((verts[3 * i1] + verts[3 * i0] + verts[3 * i2]) * 0.33333299f - px) * 0.0099999998f + px;
+            tx = targetPos.x;
+            float nz = ((verts[3 * i1 + 2] + verts[3 * i0 + 2] + verts[3 * i2 + 2]) * 0.33333299f - pz) * 0.0099999998f + pz;
+
+            curPos.y = ny;
+            curPos.x = nx;
+            curPos.z = nz;
+
+            if ((ty - ny) * dx - (tx - nx) * dy <= 0.0f) {
+                tx = nx;
+                targetPos.z = nz;
+                ty = ny;
+                targetPos.x = nx;
+                targetPos.y = ny;
+            }
+        } else {
+            ty = targetPos.y;
+            tx = targetPos.x;
+            nTri = nextLoc.tri;
+            nMesh = (Struct_14086c310_nMesh*)nextLoc.mesh;
+        }
+
+        if (flagEnd) {
+            float* verts = (float*)nMesh->unk10;
+            uint16_t* triPtr = (uint16_t*)(nMesh->unk28)[nTri].unk00;
+            uint16_t i0 = triPtr[0];
+            uint16_t i1 = triPtr[1];
+            uint16_t i2 = triPtr[2];
+
+            float ntx = tx + ((verts[3 * i0] + verts[3 * i1] + verts[3 * i2]) * 0.33333299f - tx) * 0.0099999998f;
+            float nty = ty + ((verts[3 * i1 + 1] + verts[3 * i0 + 1] + verts[3 * i2 + 1]) * 0.33333299f - ty) * 0.0099999998f;
+            float ntz = targetPos.z + ((verts[3 * i1 + 2] + verts[3 * i0 + 2] + verts[3 * i2 + 2]) * 0.33333299f - targetPos.z) * 0.0099999998f;
+
+            targetPos.x = ntx;
+            targetPos.y = nty;
+            targetPos.z = ntz;
+        }
+
+        edge = nextLoc.edge;
+        curLoc.edge = edge;
+        curLoc.mesh = (char*)nMesh;
+        curLoc.tri = nTri;
+
+    LABEL_27:
+        if (!ok || edge == -1) {
+            break;
+        }
+    }
+
+    float hx = hitPos.x;
+    float hy = hitPos.y;
+    outResult->mesh = curLoc.mesh;
+    uint16_t cTri = curLoc.tri;
+    outResult->edge = edge;
+    outResult->tri = cTri;
+    outResult->pos.x = hx;
+    outResult->pos.z = hitPos.z;
+    outResult->pos.y = hy;
+
+    if (ok) {
+        frac = targetPos.z;
+        outResult->edge = -1;
+        BSNavmesh_ComputeTriangleZForLocation((long long)outResult->mesh, outResult->tri, &targetPos.x, &frac);
+        float fty = targetPos.y;
+        outResult->pos.x = targetPos.x;
+        outResult->pos.z = frac;
+        outResult->pos.y = fty;
+    }
+
+    return ok;
+}

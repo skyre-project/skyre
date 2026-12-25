@@ -1,0 +1,29 @@
+// name: NiTMap_char_Setting_::~NiTMap  // src: GUESS (confidence: medium) (scalar deleting destructor; resets vtable, runs base cleanup, frees the bucket array at a1+0x10, del)
+// sub_140147a00: NiTMap<char const*, Setting*> destructor (conditional delete, size 0x20)
+#include "types/NiTMap.h"
+#include <windows.h>
+
+namespace {
+// Struct_140147a00_self: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140147a00_self {
+    unsigned char _pad_0[0x10];
+    char* unk10;                        // 10
+};
+static_assert(sizeof(Struct_140147a00_self) == 0x18, "Struct_140147a00_self layout");
+}
+extern "C" char DAT_1417e0450[];
+extern "C" char DAT_1417e03c8[];
+extern "C" void BSTHashMap_Clear_49b10(char* param_1);  // 140149b10
+extern "C" void crt_NiFree(char* a);  // 140eaca30
+extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
+
+extern "C" char* sub_140147a00(NiTMap* self, char a2) {
+  *(void**)self = (void*)DAT_1417e0450;
+  BSTHashMap_Clear_49b10((char*)self);
+  *(void**)self = (void*)DAT_1417e03c8;
+  BSTHashMap_Clear_49b10((char*)self);
+  crt_NiFree(((Struct_140147a00_self*)self)->unk10);
+  if ((a2 & 1) != 0)
+    operator_delete_sized((char*)self, 0x20);
+  return (char*)self;
+}

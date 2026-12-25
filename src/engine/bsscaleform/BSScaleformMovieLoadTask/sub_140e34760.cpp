@@ -1,0 +1,79 @@
+// name: ClearMovieTable  // src: GUESS (confidence: low) (walks slot table tearing down live items, releases refcount at table[2], tail-calls a base teardown)
+// sub_140e34760: walk slot table at *a1 tearing down live entries, release refcount at a1[2], tail-call sub_140e346b0.
+#include "types/Struct_140d403b0.h"
+#include "types/Struct_140e346b0.h"
+#include "types/Struct_140e34760.h"
+#include <intrin.h>
+#include "types/GMemoryHeap.h"
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140e34760_item: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140e34760_item {
+    unsigned char _pad_0[0x48];
+    unsigned char unk48[0x8];  // 48  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140e34760_item) == 0x50, "Struct_140e34760_item layout");
+}
+
+namespace {
+// Struct_140e34760_head: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140e34760_head {
+    unsigned char _pad_0[0x8];
+    long long unk08;  // 08
+};
+static_assert(sizeof(Struct_140e34760_head) == 0x10, "Struct_140e34760_head layout");
+}
+
+extern "C" void GFxTextFormat_dtor(void* self);  // 140d403b0
+extern "C" void GFxTextParagraphFormat_FreeTabStops(void* self);  // 140dfeaf0
+extern "C" long long sub_140e34980(void* self);
+extern "C" long long sub_140e346b0(void* self);
+extern "C" GMemoryHeap* DAT_143275ae0;
+
+extern "C" long long sub_140e34760(Struct_140e34760* table /* src: GUESS (medium) */) {
+    Struct_140e346b0* entries = table->unk00;  // src: GUESS (medium)
+    long long* cursor = 0;  // src: GUESS (low)
+    unsigned long long index = 0;  // src: GUESS (medium)
+    if (table->unk00) {
+        unsigned long long count = entries->unk08;  // src: GUESS (medium)
+        unsigned long long* slot = (unsigned long long*)((long long)entries + 0x10);  // src: GUESS (medium)
+        do {
+            if (*slot != 0xFFFFFFFFFFFFFFFEull)
+                break;
+            ++index;
+            slot += 5;
+        } while (index <= count);
+        cursor = (long long*)table;
+    }
+    while (cursor) {
+        Struct_140e34760_head* head = (Struct_140e34760_head*)*cursor;  // src: GUESS (medium)
+        if (!*cursor || (long long)index > head->unk08)
+            break;
+        Struct_140d403b0* item = (Struct_140d403b0*)*(char**)((long long)head + 0x28 * index + 0x30);  // src: GUESS (medium)
+        if (item) {
+            // ReleaseMovieHandle, then per-item teardown and virtual release via the global manager
+            GFxTextParagraphFormat_FreeTabStops(((Struct_140e34760_item*)item)->unk48);
+            GFxTextFormat_dtor(item);
+            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, item);
+            head = (Struct_140e34760_head*)*cursor;
+        }
+        unsigned long long count2 = head->unk08;  // src: GUESS (medium)
+        if ((long long)index <= (long long)count2 && ++index <= count2) {
+            unsigned long long* slot2 = (unsigned long long*)((long long)head + 0x28 * index + 0x10);  // src: GUESS (medium)
+            do {
+                if (*slot2 != 0xFFFFFFFFFFFFFFFEull)
+                    break;
+                ++index;
+                slot2 += 5;
+            } while (index <= count2);
+        }
+    }
+    // ReleaseRefCountedEntryTable on the table itself
+    sub_140e34980(table);
+    // drop the refcount held at table[2] (low two bits are tag bits); free when it hits zero
+    if (_InterlockedExchangeAdd((volatile long*)(((long long)table->unk10 & 0xFFFFFFFFFFFFFFFCull) + 8), -1) == 1)
+        GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)((long long)table->unk10 & 0xFFFFFFFFFFFFFFFCull));
+    // tail call: BSScaleformMovieLoadTask_ReleaseRecordTable (base teardown)
+    return sub_140e346b0(table);
+}

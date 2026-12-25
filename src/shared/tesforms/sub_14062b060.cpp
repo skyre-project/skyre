@@ -1,0 +1,170 @@
+// name: BSScatterTable::Insert  // src: GUESS (confidence: medium) (chained scatter table insert with free-list and grow fallback; returns false on existing key)
+// sub_14062b060: insert into a chained scatter table (32-bit key, 0x18-byte nodes, value copied via sub_140eb1040); true if inserted, false if the key exists
+// Hash-map insert-or-find (32-bit key, 0x18-byte nodes); returns true if inserted, false if key exists.
+#include "types/_nested.h"
+#include <windows.h>
+#include <string.h>
+#include <stdint.h>
+
+namespace {
+// Struct_Holder_cap_el: the fields this code uses; src: SHAPE (3 accesses, class not known)
+struct Struct_Holder_cap_el {
+    unsigned char unk00[0x18];  // 00
+};
+}
+
+namespace {
+// Struct_14062b060_candidate: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14062b060_candidate {
+    unsigned char _pad_0[0x10];
+    char* unk10;  // 10
+};
+static_assert(sizeof(Struct_14062b060_candidate) == 0x18, "Struct_14062b060_candidate layout");
+}
+
+namespace {
+// Struct_14062b060_homeOfOccupant: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14062b060_homeOfOccupant {
+    unsigned char _pad_0[0x10];
+    char* unk10;  // 10
+};
+static_assert(sizeof(Struct_14062b060_homeOfOccupant) == 0x18, "Struct_14062b060_homeOfOccupant layout");
+}
+
+namespace {
+// Struct_14062b060_walk: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14062b060_walk {
+    unsigned char _pad_0[0x10];
+    char* unk10;  // 10
+};
+static_assert(sizeof(Struct_14062b060_walk) == 0x18, "Struct_14062b060_walk layout");
+}
+
+namespace {
+struct Struct_14062b060_freeSlot;
+}
+
+namespace {
+// Struct_14062b060_freeSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14062b060_freeSlot {
+    unsigned int unk00;  // 00
+    unsigned char _pad_4[0x4];
+    unsigned long long unk08;           // 08
+    Struct_14062b060_freeSlot* unk10;   // 10
+};
+static_assert(sizeof(Struct_14062b060_freeSlot) == 0x18, "Struct_14062b060_freeSlot layout");
+}
+
+namespace {
+struct Struct_14062b060_bucket;
+}
+
+// Opaque_14062b060_valueSrc: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_14062b060_valueSrc;
+
+namespace {
+// Struct_14062b060_bucket: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14062b060_bucket {
+    unsigned int unk00;  // 00
+    unsigned char _pad_4[0x4];
+    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    Struct_14062b060_bucket* unk10;     // 10
+};
+static_assert(sizeof(Struct_14062b060_bucket) == 0x18, "Struct_14062b060_bucket layout");
+}
+
+extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned long long key);  // 140ce2570
+extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 140eb1040
+extern "C" void BSScatterTable_Resize_2fa80(void* self);  // 14062fa80
+
+namespace {
+struct Pair16 {
+    unsigned long long a, b;
+};
+}
+
+extern "C" bool sub_14062b060(clib::BSTScatterTableBody* self /* src: GUESS (medium) */, unsigned* keyPtr /* src: GUESS (medium) */, Opaque_14062b060_valueSrc* valueSrc /* src: GUESS (medium) */) {
+    unsigned hashOfKey;  // src: GUESS (medium)
+    unsigned newHash[14];  // src: GUESS (medium)
+    char* buckets;  // src: GUESS (medium)
+    Struct_14062b060_bucket* bucket;  // src: GUESS (medium)
+    Struct_14062b060_bucket* node;  // src: GUESS (medium)
+    Struct_14062b060_freeSlot* freeSlot;  // src: GUESS (medium)
+    Struct_14062b060_candidate* candidate;  // src: GUESS (medium)
+    Struct_14062b060_homeOfOccupant* homeOfOccupant;  // src: GUESS (medium)
+    char* nextNode;  // src: GUESS (medium)
+    Struct_14062b060_walk* walk;  // src: GUESS (medium)
+    char* savedNext;  // src: GUESS (medium)
+    char* savedNextFree;  // src: GUESS (medium)
+    int hashVal;  // src: GUESS (medium)
+    int mask;  // src: GUESS (medium)
+    int freeCount;  // src: GUESS (medium)
+    unsigned freeIdx;  // src: GUESS (medium)
+    unsigned key;  // src: GUESS (high)
+
+    BSCRC32_CRC_4Bytes(&hashOfKey, *keyPtr);
+    hashVal = hashOfKey;
+    for (;;) {
+        buckets = (char*)self->entries;
+        if (buckets) {
+            mask = self->capacity - 1;
+            bucket = (Struct_14062b060_bucket*)&((Struct_Holder_cap_el*)buckets)[(hashVal & (unsigned)mask)];
+            if (bucket->unk10) {
+                // Home bucket is occupied: scan the chain for the key first.
+                key = *keyPtr;
+                node = bucket;
+                do {
+                    if (node->unk00 == key)
+                        return false;  // key already present
+                    node = node->unk10;
+                } while ((char*)node != (char*)self->sentinel);
+                // Key not found: take a node from the free list.
+                freeCount = self->free;
+                freeSlot = 0;
+                if (!freeCount)
+                    goto L13;  // no free nodes: grow the table and retry
+                freeIdx = self->good;
+                do {
+                    freeIdx = mask & (freeIdx - 1);
+                    self->good = freeIdx;
+                    candidate = (Struct_14062b060_candidate*)&((Struct_Holder_cap_el*)buckets)[freeIdx];
+                    if (candidate->unk10)
+                        candidate = (Struct_14062b060_candidate*)freeSlot;
+                    freeSlot = (Struct_14062b060_freeSlot*)candidate;
+                } while (!candidate);
+                self->free = freeCount - 1;
+                // Relocate the occupant of the home bucket if it belongs elsewhere.
+                BSCRC32_CRC_4Bytes(newHash, bucket->unk00);
+                homeOfOccupant = (Struct_14062b060_homeOfOccupant*)&((Struct_Holder_cap_el*)buckets)[(newHash[0] & (unsigned)(self->capacity - 1))];
+                if ((char*)bucket == (char*)homeOfOccupant) {
+                    nextNode = (char*)bucket->unk10;
+                    freeSlot->unk00 = *keyPtr;
+                    BSFixedString_ctor_b1040((void**)&freeSlot->unk08, (void* const*)valueSrc);
+                    *(char**)&freeSlot->unk10 = nextNode;
+                    *(char**)&bucket->unk10 = (char*)freeSlot;
+                } else {
+                    for (walk = (Struct_14062b060_walk*)homeOfOccupant->unk10; (char*)walk != (char*)bucket; walk = (Struct_14062b060_walk*)walk->unk10)
+                        homeOfOccupant = (Struct_14062b060_homeOfOccupant*)walk;
+                    *(Pair16*)freeSlot = *(Pair16*)bucket;
+                    *(unsigned long long*)&freeSlot->unk10 = (unsigned long long)bucket->unk10;
+                    homeOfOccupant->unk10 = (char*)freeSlot;
+                    savedNextFree = (char*)self->sentinel;
+                    bucket->unk00 = *keyPtr;
+                    BSFixedString_ctor_b1040((void**)&bucket->unk08, (void* const*)valueSrc);
+                    *(char**)&bucket->unk10 = savedNextFree;
+                }
+            } else {
+                // Home bucket is empty: store the new entry directly.
+                savedNext = (char*)self->sentinel;
+                bucket->unk00 = *keyPtr;
+                BSFixedString_ctor_b1040((void**)&bucket->unk08, (void* const*)valueSrc);
+                *(char**)&bucket->unk10 = savedNext;
+                --*(int*)&self->free;
+            }
+            break;
+        }
+    L13:
+        BSScatterTable_Resize_2fa80(self);  // grow/rehash, then loop to retry
+    }
+    return true;
+}

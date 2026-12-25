@@ -1,0 +1,28 @@
+// name: ReleaseStaticSharedPtr  // src: GUESS (confidence: low) (decrements refcount at +8 of a global object, calls vtable[0] on last ref, then vtable[1] when weak )
+#include "polymorphic_object.h"
+#include "public_slots.h"
+#include <intrin.h>
+
+namespace {
+// Struct_1417b9660_v0: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1417b9660_v0 {
+    void* unk00;                        // 00
+    int unk08;                          // 08
+    int unk0C;                          // 0C
+};
+static_assert(sizeof(Struct_1417b9660_v0) == 0x10, "Struct_1417b9660_v0 layout");
+}
+extern "C" void* DAT_143359110;
+extern "C" __int64 sub_1417b9660() {
+  Struct_1417b9660_v0* v0 = (Struct_1417b9660_v0*)DAT_143359110;
+  __int64 result = 0;
+  if (v0) {
+    result = (unsigned int)_InterlockedExchangeAdd((volatile long*)&v0->unk08, -1);
+    if ((unsigned int)result == 1) {
+      ((PolymorphicObject*)v0)->DeletingDtor(1);
+      if (_InterlockedExchangeAdd((volatile long*)&v0->unk0C, -1) == 1)
+        ((void (*)(void *))(*(StdRefCountBase_vtbl**)v0)->DeleteThis)(v0);  // class: GUESS (confidence: low) (read, not recorded)
+    }
+  }
+  return result;
+}

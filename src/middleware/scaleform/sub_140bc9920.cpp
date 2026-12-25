@@ -1,0 +1,81 @@
+// name: `anonymous namespace'::GraphPhysicsStepListener::FinishPhysicsStepImpl  // src: LE_MAP (by vtable slot, confidence: high: slot 0x2 of bhkIWorldStepListener; the LE vtable of the class has the same number of slots and this function there)
+#include "types/_A0xfa78e63f__GraphPhysicsStepListener.h"
+#include <intrin.h>
+
+namespace {
+// Struct_140bc9920_self: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140bc9920_self {
+    unsigned char _pad_0[0x8];
+    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140bc9920_self) == 0x10, "Struct_140bc9920_self layout");
+}
+
+namespace {
+// Struct_140bc9920_v5: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140bc9920_v5 {
+    unsigned char _pad_0[0x18];
+    void* unk18;  // 18
+};
+static_assert(sizeof(Struct_140bc9920_v5) == 0x20, "Struct_140bc9920_v5 layout");
+}
+// sub_140bc9920: lock a1+8, release refcounted entries in two arrays, reset counts, unlock.
+extern "C" void BShkbAnimationGraph_ReadRagdollPostStep(void* p, void* buf);  // 140bcab40
+extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
+extern "C" void BSReadWriteLock_LockForWrite(volatile unsigned long* lock);  // 140ce32d0
+extern "C" void BSReadWriteLock_UnlockForWrite(char* lock);  // 140ce3520
+
+namespace {
+struct LockGuard {
+    char* l;
+    LockGuard(char* p) : l(p) { BSReadWriteLock_LockForWrite((volatile unsigned long*)p); }
+    ~LockGuard() { BSReadWriteLock_UnlockForWrite(l); }
+};
+}
+
+extern "C" void sub_140bc9920(_A0xfa78e63f__GraphPhysicsStepListener* self) {
+    char buf[0x8030];
+    LockGuard g((char*)self->unk08);
+    if (self->unk10) {
+        unsigned i = 0;
+        do {
+            Struct_140bc9920_v5* v5 = (Struct_140bc9920_v5*)(&((unsigned long long*)self)[(size_t)i]);
+            BShkbAnimationGraph_ReadRagdollPostStep(v5->unk18, buf);
+            Struct_140bc9920_self* obj = (Struct_140bc9920_self*)v5->unk18;
+            if (obj) {
+                v5->unk18 = 0;
+                if (_InterlockedExchangeAdd((volatile long*)obj->unk08, -1) == 1)
+                    (*(void (**)(void*, int))(*(char**)obj))(obj, 1);
+            }
+            ++i;
+        } while (i < self->unk10);
+        unsigned n = self->unk118;
+        if (n) {
+            size_t k = 0;
+            size_t cnt = n;
+            do {
+                BShkbAnimationGraph_ReadRagdollPostStep(*(void**)((char*)self->unk108 + k), buf);
+                k += 8;
+                --cnt;
+            } while (cnt);
+        }
+        self->unk10 = 0;
+        void** holder = &self->unk108;
+        void** arr = (void**)*holder;
+        if (arr) {
+            unsigned m = self->unk118;
+            if (m) {
+                size_t cnt2 = m;
+                do {
+                    Struct_140bc9920_self* obj = (Struct_140bc9920_self*)*arr;
+                    if (obj && _InterlockedExchangeAdd((volatile long*)obj->unk08, -1) == 1)
+                        (*(void (**)(void*, int))(*(char**)obj))(obj, 1);
+                    ++arr;
+                    --cnt2;
+                } while (cnt2);
+            }
+            BSTArrayHeapAllocator_Deallocate(holder);
+            self->unk118 = 0;
+        }
+    }
+}

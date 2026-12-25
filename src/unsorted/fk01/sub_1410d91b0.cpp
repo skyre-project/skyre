@@ -1,0 +1,67 @@
+// name: hkLs_toiActivateConstraintsLinkingActivatedEntities  // src: LE_MAP (?hkLs_toiActivateConstraintsLinkingActivatedEntities@@YAXAAV?$hkArray@UhkpConstraintSchemaInfo@@UhkContainerHeapAllocator@@@@AAHAAV?$hkFixedArray@E@@@Z, best candidate within its source file (tools: small pool), confidence: low: score 6.3, 2.0 above the next one)
+// sub_1410d91b0: partitions 24-byte array elements matching node byte flags == 0x10
+#include <stdint.h>
+
+namespace {
+// Struct_1410d91b0_data_ptr: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_1410d91b0_data_ptr {
+    unsigned char _pad_0[0x60];
+    char* unk60;  // 60
+};
+}
+
+namespace {
+// Struct_1410d91b0_c1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1410d91b0_c1 {
+    unsigned char _pad_0[0xFC];
+    unsigned short unkFC;  // FC
+    unsigned char _pad_FE[0x2];
+};
+static_assert(sizeof(Struct_1410d91b0_c1) == 0x100, "Struct_1410d91b0_c1 layout");
+}
+
+namespace {
+// Struct_1410d91b0_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1410d91b0_p {
+    unsigned char _pad_0[0x8];
+    void* unk08;                        // 08
+    void* unk10;                        // 10
+};
+static_assert(sizeof(Struct_1410d91b0_p) == 0x18, "Struct_1410d91b0_p layout");
+}
+
+namespace {
+struct Elem24 {
+    void* ptr;
+    uint64_t b;
+    uint64_t c;
+};
+
+struct Array24 {
+    Elem24* data;
+    int32_t size;
+    int32_t cap;
+};
+
+struct FlagTable {
+    const uint8_t* flags;
+};
+}
+
+extern "C" void sub_1410d91b0(Array24* a1, int32_t* a2, const FlagTable* a3) {
+    for (int32_t i = *a2; i < a1->size; ++i) {
+        const uint8_t* flags = a3->flags;
+        Struct_1410d91b0_p* p = (Struct_1410d91b0_p*)((Struct_1410d91b0_data_ptr*)a1->data[i].ptr)->unk60;
+        Struct_1410d91b0_c1* c1 = (Struct_1410d91b0_c1*)p->unk08;
+        if (flags[c1->unkFC] == 0x10) {
+            Struct_1410d91b0_c1* c2 = (Struct_1410d91b0_c1*)p->unk10;
+            if (flags[c2->unkFC] == 0x10) {
+                int32_t idx = (*a2)++;
+                Elem24* base = a1->data;
+                Elem24 tmp = base[idx];
+                base[idx] = base[i];
+                base[i] = tmp;
+            }
+        }
+    }
+}

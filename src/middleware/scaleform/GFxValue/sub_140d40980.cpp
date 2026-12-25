@@ -1,0 +1,73 @@
+// name: GFxMovieRoot::ActionEntry::`scalar deleting destructor'  // src: GUESS (confidence: medium) (destroys the arguments, drops the function, session and action buffer and by the flags frees the entry)
+// sub_140d40980: teardown of two refcounted members at +0x30/+0x38, clears slots, optional virtual/free dispatch on a2 flags; returns this.
+#include "types/Struct_140d42df0.h"
+#include "types/GMemoryHeap.h"
+#include "types/Struct_140d40980.h"
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140d40980_self: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140d40980_self {
+    unsigned char _pad_0[0x50];
+    unsigned char unk50[0x8];  // 50  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140d40980_self) == 0x58, "Struct_140d40980_self layout");
+}
+
+namespace {
+// Struct_140d40980_q: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140d40980_q {
+    unsigned char _pad_0[0x10];
+    unsigned int unk10;  // 10
+    unsigned char _pad_14[0x4];
+};
+static_assert(sizeof(Struct_140d40980_q) == 0x18, "Struct_140d40980_q layout");
+}
+extern "C" void GArray_GASValue_2_GArrayDefaultPolicy_dtor(void* p);  // 140d3f180
+extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
+extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
+extern "C" void crt_global_delete();  // 141177a80
+extern "C" GMemoryHeap* DAT_143275ae0;
+
+extern "C" Struct_140d40980* sub_140d40980(Struct_140d40980* self, char a2) {
+    GArray_GASValue_2_GArrayDefaultPolicy_dtor(((Struct_140d40980_self*)self)->unk50);
+    unsigned char v4 = self->unk40;
+    if ((v4 & 2) == 0) {
+        Struct_140d42df0* p = (Struct_140d42df0*)self->unk30;
+        if (p) {
+            unsigned int v = p->unk10;
+            if ((v & 0x3ffffff) != 0) {
+                p->unk10 = v - 1;
+                GRefCountBaseGC_323_ReleaseInternal((char*)p);
+                v4 = self->unk40;
+            }
+        }
+    }
+    self->unk30 = 0;
+    if ((v4 & 1) == 0) {
+        Struct_140d40980_q* q = (Struct_140d40980_q*)self->unk38;
+        if (q) {
+            unsigned int w = q->unk10;
+            if ((w & 0x3ffffff) != 0) {
+                q->unk10 = w - 1;
+                GRefCountBaseGC_323_ReleaseInternal((char*)q);
+            }
+        }
+    }
+    self->unk38 = 0;
+    char* r = (char*)self->unk18;
+    if (r)
+        GRefCountNTSImpl_Release(r);
+    char* s = (char*)self->unk10;
+    if (s)
+        GRefCountNTSImpl_Release(s);
+    if ((a2 & 1) != 0) {
+        if ((a2 & 4) == 0) {
+            GMemoryHeap* g = GMemory_pGlobalHeap;
+            g->vtbl->Free(g, self);
+            return self;
+        }
+        ((void (*)(char*, int))crt_global_delete)((char*)self, 0x70);
+    }
+    return self;
+}

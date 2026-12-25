@@ -1,0 +1,173 @@
+// name: GASArraySortOnFunctor::GASArraySortOnFunctor  // src: GUESS (confidence: medium) (keeps the object, field names, flags and environment and makes a comparison for each field)
+#include <stdint.h>
+#include <string.h>
+
+namespace {
+// Struct_140d6aeb0_unk20_el: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140d6aeb0_unk20_el {
+    unsigned char _pad_0[0x18];
+    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char _pad_20[0x18];
+};
+static_assert(sizeof(Struct_140d6aeb0_unk20_el) == 0x38, "Struct_140d6aeb0_unk20_el layout");
+}
+
+namespace {
+// Struct_140d6aeb0_p: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
+struct Struct_140d6aeb0_p {
+    unsigned char _pad_0[0x8];
+    char unk08;  // 08
+    unsigned char _pad_9[0x2F];
+};
+static_assert(sizeof(Struct_140d6aeb0_p) == 0x38, "Struct_140d6aeb0_p layout");
+}
+
+namespace {
+// Struct_140d6aeb0_c: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140d6aeb0_c {
+    unsigned char _pad_0[0x10];
+    int unk10;  // 10
+};
+static_assert(sizeof(Struct_140d6aeb0_c) == 0x14, "Struct_140d6aeb0_c layout");
+}
+
+namespace {
+// Struct_140d6aeb0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140d6aeb0_a1 {
+    long long unk00;                    // 00
+    long long unk08;                    // 08
+    long long unk10;                    // 10
+    long long unk18;                    // 18
+    long long unk20;                    // 20
+    long long unk28;                    // 28
+    long long unk30;                    // 30
+};
+static_assert(sizeof(Struct_140d6aeb0_a1) == 0x38, "Struct_140d6aeb0_a1 layout");
+}
+
+namespace {
+// Struct_140d6aeb0_a4: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140d6aeb0_a4 {
+    unsigned long long unk00;           // 00
+    unsigned long long unk08;           // 08
+};
+static_assert(sizeof(Struct_140d6aeb0_a4) == 0x10, "Struct_140d6aeb0_a4 layout");
+}
+
+namespace {
+// Struct_140d6aeb0_dst: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140d6aeb0_dst {
+    long long unk00;                    // 00
+    int unk08;                          // 08
+    unsigned char _pad_C[0x4];
+    long long unk10;  // 10
+    unsigned char _pad_18[0x10];
+    long long unk28;                    // 28
+    long long unk30;                    // 30
+};
+static_assert(sizeof(Struct_140d6aeb0_dst) == 0x38, "Struct_140d6aeb0_dst layout");
+}
+
+extern "C" void GArrayData_GASArraySortFunctor_Resize(long long* a1, void* a2, unsigned long long a3);  // 140d6d750
+extern "C" void GASFunctionRefBase_Assign(long long* p1, long long* p2);  // 140d16820
+extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
+
+namespace {
+struct TempItem {
+    long long f0;
+    int f8;
+    int padC;
+    Struct_140d6aeb0_c* p10;
+    Struct_140d6aeb0_c* p18;
+    unsigned char flags;
+    char pad21[7];
+    long long f28;
+    long long f30;
+};
+}
+
+extern "C" long long* sub_140d6aeb0(
+    Struct_140d6aeb0_a1* a1,
+    long long a2,
+    long long a3,
+    Struct_140d6aeb0_a4* a4,
+    long long a5,
+    long long a6) {
+    a1->unk00 = a2;
+    a1->unk08 = a3;
+    a1->unk10 = a5;
+    a1->unk18 = a6;
+    a1->unk20 = 0;
+    a1->unk28 = 0;
+    a1->unk30 = 0;
+
+    unsigned long long count = a4->unk08;
+    unsigned long long oldSize = a1->unk28;
+    GArrayData_GASArraySortFunctor_Resize(&a1->unk20, &a1->unk20, count);
+
+    if (count > oldSize) {
+        unsigned long long diff = count - oldSize;
+        if (diff != 0) {
+            Struct_140d6aeb0_p* p = (Struct_140d6aeb0_p*)((Struct_140d6aeb0_unk20_el*)a1->unk20)[oldSize].unk18;
+            do {
+                p->unk08 = 0;
+                *(long long*)((char*)p - 8) = 0;
+                *(long long*)p = 0;
+                ++p;
+                --diff;
+            } while (diff != 0);
+        }
+    }
+
+    unsigned int i = 0;
+    if ((unsigned long long)a1->unk28 > 0) {
+        unsigned long long idx = 0;
+        do {
+            Struct_140d6aeb0_dst* dst = &((Struct_140d6aeb0_dst*)a1->unk20)[idx];
+            int val = ((int*)a4->unk00)[idx];
+
+            TempItem tmp;
+            tmp.f8 = val;
+            tmp.f0 = a2;
+            tmp.flags = 0;
+            tmp.p10 = nullptr;
+            tmp.p18 = nullptr;
+            tmp.f28 = a5;
+            tmp.f30 = a6;
+
+            dst->unk00 = a2;
+            dst->unk08 = tmp.f8;
+            GASFunctionRefBase_Assign(&dst->unk10, (long long*)&tmp.p10);
+            dst->unk28 = tmp.f28;
+            dst->unk30 = tmp.f30;
+
+            unsigned char fl = tmp.flags;
+            if ((fl & 2) == 0) {
+                Struct_140d6aeb0_c* c = tmp.p10;
+                if (c) {
+                    int rc = c->unk10;
+                    if ((rc & 0x3FFFFFF) != 0) {
+                        c->unk10 = rc - 1;
+                        GRefCountBaseGC_323_ReleaseInternal((char*)c);
+                        fl = tmp.flags;
+                    }
+                }
+            }
+            tmp.p10 = nullptr;
+            if ((fl & 1) == 0) {
+                Struct_140d6aeb0_c* c = tmp.p18;
+                if (c) {
+                    int rc = c->unk10;
+                    if ((rc & 0x3FFFFFF) != 0) {
+                        c->unk10 = rc - 1;
+                        GRefCountBaseGC_323_ReleaseInternal((char*)c);
+                    }
+                }
+            }
+            ++i;
+            idx = i;
+        } while (idx < (unsigned long long)a1->unk28);
+    }
+
+    return (long long*)a1;
+}

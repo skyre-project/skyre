@@ -1,0 +1,192 @@
+// bhkCharacterController: the methods of the class, one per function of the original (docs/code-layout.md).
+// Layout: types/bhkCharacterController.h
+// Part 3: methods whose helper headers / declarations cannot share a translation unit with bhkCharacterController.cpp.
+#include "game_memory.h"
+#include "types/bhkCharacterController.h"
+#include "types/NiRefObject.h"
+#include "types/hkpWorldObject.h"
+#include <intrin.h>
+#include <stdint.h>
+#include "scatter_body.h"  // SCATTER_BODY: the BSTScatterTableBody (+8) of a BSTScatterTable member
+#include "global_names.h"  // global names
+extern "C" void bhkCharacterController_dtor_63c10(bhkCharacterController* controller);
+extern "C" void crt_global_delete(void* block, unsigned int size);
+// 141177a80: operator delete with a size
+namespace {
+// The flags the compiler passes to a deleting destructor
+const unsigned int kDelete_Free = 1;
+const unsigned int kDelete_Global = 4;
+}
+namespace {
+// Struct_141066c60_p10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141066c60_p10 {
+    unsigned char _pad_0[0x230];
+    unsigned char unk230[0x8];  // 230  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_141066c60_p10) == 0x238, "Struct_141066c60_p10 layout");
+}
+extern "C" float DAT_1417f423c;
+extern "C" __m128 DAT_1419ba670;
+extern "C" float DAT_141b5be28;
+namespace {
+
+struct RefObj {
+    void** vtbl;
+    volatile long refCount;
+    void* pad10;
+};
+
+struct SmartPtr {
+    RefObj* ptr;
+    __forceinline SmartPtr() : ptr(nullptr) {}
+    __forceinline ~SmartPtr() {
+        if (ptr) {
+            if (_InterlockedExchangeAdd(&ptr->refCount, -1) == 1) {
+                ((NiRefObject*)ptr)->DeleteThis();
+            }
+        }
+    }
+};
+
+struct Table;
+
+struct Value {
+    SmartPtr sp;
+    float p0x;
+    float p0y;
+    float p0z;
+    float p1x;
+    float p1y;
+    float p1z;
+    float vx;
+    float vy;
+    float vz;
+};
+
+}
+extern "C" bool BSScatterTable_Insert_688d0(void* a1, const void* a2, const void* a3);
+
+// sub_141069680  name: bhkCharacterController::~bhkCharacterController  // src: COMMONLIB (vtable slot 0x0; FO4_PDB: its scalar deleting destructor)
+// sub_141069680: destroys a character controller; the flags say whether to release its memory too, and how.
+bhkCharacterController* bhkCharacterController::Destruct_141069680(unsigned int flags /* src: GUESS (high) */) {
+    SKD_FN(141069680);
+    bhkCharacterController_dtor_63c10(this);
+    if (flags & kDelete_Free) {
+        if (flags & kDelete_Global)
+            crt_global_delete(this, sizeof(bhkCharacterController));
+        else
+            game::Memory()->Deallocate(this, true);
+    }
+    return this;
+}
+
+// sub_141066c60  name: bhkCharacterController::ProcessHurtfulBody  // src: COMMONLIB (CommonLibSSE-po3)
+// sub_141066c60: scales and projects a Havok rigid-body velocity vector and inserts a record into table +0x2D8.
+void bhkCharacterController::ProcessHurtfulBody(hkpWorldObject* a2, void* a3__p) {
+    SKD_FN(141066c60);
+    const __m128* a3 = (const __m128*)a3__p;
+    RefObj* obj = a2 ? (RefObj*)a2->userData : nullptr;
+    uint64_t key = (uint64_t)obj;
+    if (!obj) {
+        return;
+    }
+
+    Struct_141066c60_p10* p10 = (Struct_141066c60_p10*)obj->pad10;
+    const __m128* srcVec = p10 ? (const __m128*)&p10->unk230 : &kVec4_Zero_copy2;
+    __m128 v9 = *srcVec;
+
+    volatile float s0, s1, s2;
+    volatile float d0, d1, d2;
+    volatile float a0x, a0y, a0z;
+    volatile float a1x, a1y, a1z;
+
+    float scale = kFloat_69p99125;
+
+    float x0 = _mm_cvtss_f32(_mm_shuffle_ps(v9, v9, 0x00));
+    s0 = x0;
+    float vx = x0 * scale;
+
+    __m128 v9_y = _mm_shuffle_ps(v9, v9, 0x55);
+    float y0 = _mm_cvtss_f32(_mm_shuffle_ps(v9_y, v9_y, 0x00));
+    s1 = y0;
+    float vy = y0 * scale;
+
+    float z0 = _mm_cvtss_f32(_mm_shuffle_ps(v9, v9, 0xAA));
+    s2 = z0;
+    float vz = z0 * scale;
+
+    float lenSq = (vy * vy + vx * vx) + vz * vz;
+    if (lenSq <= 0.0f) {
+        return;
+    }
+
+    __m128 dirBuf[4];
+    this->GetLinearVelocityImpl(dirBuf);
+
+    __m128 dir = dirBuf[0];
+    __m128 dir_y = _mm_shuffle_ps(dir, dir, 0x55);
+    float dy = _mm_cvtss_f32(_mm_shuffle_ps(dir_y, dir_y, 0x00));
+    float dx = _mm_cvtss_f32(dir);
+    float dz = _mm_cvtss_f32(_mm_shuffle_ps(dir, dir, 0xAA));
+
+    d0 = dy;
+    float dot = dy * scale * vy;
+    d1 = dx;
+    dot += dx * scale * vx;
+    d2 = dz;
+    dot += dz * scale * vz;
+
+    float invLenSq = kFloat_1_copy10 / lenSq;
+    float projZ = (dot * vz) * invLenSq;
+    float projY = (dot * vy) * invLenSq;
+    float projX = (dot * vx) * invLenSq;
+
+    if ((projY * vy + projX * vx) + projZ * vz > 0.0f) {
+        vx -= projX;
+        vy -= projY;
+        vz -= projZ;
+        lenSq = (vy * vy + vx * vx) + vz * vz;
+    }
+
+    if (lenSq <= 0.0f) {
+        return;
+    }
+
+    Value val;
+    if (obj) {
+        _InterlockedIncrement(&obj->refCount);
+    }
+    val.sp.ptr = obj;
+
+    __m128 v19 = a3[0];
+    float f0x = _mm_cvtss_f32(v19);
+    a0x = f0x;
+    val.p0x = f0x * scale;
+
+    float f0y = _mm_cvtss_f32(_mm_shuffle_ps(v19, v19, 0x55));
+    a0y = f0y;
+    val.p0y = f0y * scale;
+
+    float f0z = _mm_cvtss_f32(_mm_shuffle_ps(v19, v19, 0xAA));
+    a0z = f0z;
+    val.p0z = f0z * scale;
+
+    __m128 v20 = a3[1];
+    float f1x = _mm_cvtss_f32(v20);
+    a1x = f1x;
+    val.p1x = f1x * scale;
+
+    float f1y = _mm_cvtss_f32(_mm_shuffle_ps(v20, v20, 0x55));
+    a1y = f1y;
+    val.p1y = f1y * scale;
+
+    float f1z = _mm_cvtss_f32(_mm_shuffle_ps(v20, v20, 0xAA));
+    a1z = f1z;
+    val.p1z = f1z * scale;
+
+    val.vx = vx;
+    val.vy = vy;
+    val.vz = vz;
+
+    BSScatterTable_Insert_688d0((Table*)((char*)SCATTER_BODY(&this->damageImpacts)), &key, &val);
+}

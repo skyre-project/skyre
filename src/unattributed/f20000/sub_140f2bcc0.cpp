@@ -1,0 +1,154 @@
+// name: ShapeCastState::TestSeparatingAxis  // src: GUESS (confidence: medium) (sorts three projected values, tests a sweep time of impact, and writes a contact record)
+// sub_140f2bcc0: 1D separating-axis interval test and contact feature update
+#include <stdint.h>
+
+namespace {
+// Struct_140f2bcc0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140f2bcc0_self {
+    unsigned char _pad_0[0x128];
+    float unk128;  // 128
+    unsigned char _pad_12C[0x14];
+    float unk140;                       // 140
+    float unk144;                       // 144
+    float unk148;                       // 148
+    float unk14C;                       // 14C
+    float unk150;                       // 150
+    float unk154;                       // 154
+    float unk158;                       // 158
+    float unk15C;                       // 15C
+    unsigned char _pad_160[0x4];
+    float unk164;                       // 164
+    float unk168;                       // 168
+    unsigned char _pad_16C[0x4];
+    float unk170;                       // 170
+    float unk174;                       // 174
+    unsigned char _pad_178[0xA0];
+    unsigned int unk218;                // 218
+    unsigned char unk21C[0xC];          // 21C  src: SHAPE (embedded object: address only)
+    unsigned char unk228[0xC];          // 228  src: SHAPE (embedded object: address only)
+    unsigned char unk234[0xC];          // 234  src: SHAPE (embedded object: address only)
+    unsigned char unk240[0xC];          // 240  src: SHAPE (embedded object: address only)
+    float unk24C;                       // 24C
+    float unk250;                       // 250
+    unsigned char _pad_254[0x4];
+};
+static_assert(sizeof(Struct_140f2bcc0_self) == 0x258, "Struct_140f2bcc0_self layout");
+}
+
+namespace {
+struct Vec3f {
+    float x, y, z;
+};
+struct Vec3i {
+    int x, y, z;
+};
+}  // namespace
+
+extern "C" bool sub_140f2bcc0(Struct_140f2bcc0_self* self /* src: GUESS (medium) */) {
+    float d0 = self->unk144 - self->unk140;  // src: GUESS (medium)
+    float e1 = self->unk164 - self->unk158;  // src: GUESS (low)
+    float e2 = self->unk168 - self->unk15C;  // src: GUESS (low)
+    float neg_r = -self->unk128;  // src: GUESS (medium)
+    float d1 = d0 + e1;  // src: GUESS (medium)
+    float axisDot = self->unk150 - self->unk14C;  // src: GUESS (medium) sweep velocity along the axis
+    float d2 = d0 + e2;  // src: GUESS (medium)
+
+    // Cache the projected interval values back into the object.
+    self->unk170 = e1;
+    self->unk174 = e2;
+    self->unk148 = d0;
+    self->unk154 = axisDot;
+
+    Vec3f f0;  // src: GUESS (medium) contact normal, reused for both hit paths
+    f0.x = neg_r;
+    f0.y = neg_r;
+    f0.z = 0.0f;
+
+    Vec3i i0;  // src: GUESS (medium) feature indices for the contact
+    i0.x = 1;
+    i0.y = 2;
+    i0.z = 0;
+
+    Vec3f s;  // src: GUESS (medium) sorted interval values
+    Vec3i idx;  // src: GUESS (medium) permutation matching the sorted order
+
+    // Sort the three projected values d0, d1, d2 ascending, tracking their source indices.
+    if (d2 >= d1) {
+        if (d1 >= d0) {
+            s.x = d0;
+            s.y = d1;
+            s.z = d2;
+            idx.x = 0;
+            idx.y = 1;
+            idx.z = 2;
+        } else {
+            s.x = d1;
+            if (d2 >= d0) {
+                s.y = d0;
+                s.z = d2;
+                idx.x = 1;
+                idx.y = 0;
+                idx.z = 2;
+            } else {
+                s.y = d2;
+                s.z = d0;
+                idx.x = 1;
+                idx.y = 2;
+                idx.z = 0;
+            }
+        }
+    } else {
+        if (d2 >= d0) {
+            s.x = d0;
+            s.y = d2;
+            s.z = d1;
+            idx.x = 0;
+            idx.y = 2;
+            idx.z = 1;
+        } else {
+            s.x = d2;
+            if (d1 >= d0) {
+                s.y = d0;
+                s.z = d1;
+                idx.x = 2;
+                idx.y = 0;
+                idx.z = 1;
+            } else {
+                s.y = d1;
+                s.z = d0;
+                idx.x = 2;
+                idx.y = 1;
+                idx.z = 0;
+            }
+        }
+    }
+
+    if (s.x > 0.0f) {
+        // Reject if the interval is already separated by the sweep over the time window.
+        if (axisDot * self->unk24C + s.x > 0.0f)
+            return false;
+        float t = (-1.0f / axisDot) * s.x;  // src: GUESS (medium) time of impact
+        if (t > self->unk250) {
+            self->unk250 = t;
+            self->unk218 = 0x2000;
+            (*(Vec3f*)&self->unk21C) = f0;
+            (*(Vec3i*)&self->unk234) = i0;
+            (*(Vec3f*)&self->unk228) = s;
+            (*(Vec3i*)&self->unk240) = idx;
+        }
+    } else if (s.z < neg_r) {
+        if (axisDot * self->unk24C + s.z < neg_r)
+            return false;
+        float t = (neg_r - s.z) / axisDot;  // src: GUESS (medium) time of impact
+        if (t > self->unk250) {
+            self->unk250 = t;
+            self->unk218 = 0x2000;
+            (*(Vec3f*)&self->unk21C) = f0;
+            (*(Vec3i*)&self->unk234) = i0;
+            (*(Vec3f*)&self->unk228) = s;
+            (*(Vec3i*)&self->unk240) = idx;
+        }
+    }
+
+    return true;
+}

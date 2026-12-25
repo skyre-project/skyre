@@ -1,0 +1,33 @@
+// name: hkgpMeshInternals::SimpleCollector::`scalar deleting destructor'  // src: LE_MAP (??_GSimpleCollector@hkgpMeshInternals@@UAEPAXI@Z, matched by vtable slot 0x0 of hkgpMeshInternals::SimpleCollector)
+// sub_1411517b0: hkAabbTreeQueryUtils Collector reset; frees buffer via allocator vtbl+0x20, sets vptr, optional deleting dtor.
+#include "types/hkMemoryAllocator.h"
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_1411517b0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1411517b0_self {
+    void* unk00;                        // 00
+    void* unk08;                        // 08
+    unsigned int unk10;                 // 10
+    int unk14;                          // 14
+};
+static_assert(sizeof(Struct_1411517b0_self) == 0x18, "Struct_1411517b0_self layout");
+}
+extern "C" char DAT_1420bce08[];
+extern "C" char DAT_141a98488[];
+extern "C" void operator_delete_sized();  // 1415a743c
+
+extern "C" void* sub_1411517b0(void* a1, char flags) {
+    Struct_1411517b0_self* self = (Struct_1411517b0_self*)a1;
+    int unk14 = self->unk14;
+    self->unk10 = 0;
+    if (unk14 >= 0) {
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(self->unk08, (unsigned int)((unk14 & 0x3fffffff) << 3));
+    }
+    self->unk08 = 0;
+    self->unk14 = 0x80000000;
+    self->unk00 = DAT_141a98488;
+    if ((flags & 1) != 0)
+        ((void (*)(void*, unsigned int))operator_delete_sized)(a1, 0x18);
+    return a1;
+}

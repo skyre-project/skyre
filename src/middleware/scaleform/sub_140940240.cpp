@@ -1,0 +1,20 @@
+// name: ItemList_CalcItemValue  // src: GUESS (confidence: medium) (stores InventoryEntryData::GetValue at +0x30)
+// sub_140940240: calls sub_1402289c0(a2->+8) and stores its int result at a2->+0x30.
+
+namespace {
+// Struct_140940240_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140940240_a2 {
+    unsigned char _pad_0[0x8];
+    void* unk08;  // 08
+    unsigned char _pad_10[0x20];
+    int unk30;  // 30
+    unsigned char _pad_34[0x4];
+};
+static_assert(sizeof(Struct_140940240_a2) == 0x38, "Struct_140940240_a2 layout");
+}
+extern "C" int InventoryEntryData_GetValue(void** p);  // 1402289c0
+
+extern "C" void sub_140940240(void* a1, Struct_140940240_a2* a2) {
+    int r = InventoryEntryData_GetValue((void**)a2->unk08);
+    a2->unk30 = r;
+}

@@ -1,0 +1,11 @@
+// name: hkpConvexTranslateShape::getCentreImpl  // src: HAVOK_SDK (vtable slot 0x11 of hkpConvexTranslateShape, declared by hkpConvexShape: void getCentreImpl(void* centreOut))
+#include "types/hkpConvexTranslateShape.h"
+#include <intrin.h>
+#include "types/hkpConvexShape.h"
+
+extern "C" long long sub_140b42220(hkpConvexTranslateShape* self, __m128* a2) {
+    hkpConvexShape* child = (hkpConvexShape*)self->childShape.childShape;
+    long long result = ((long long (*)(hkpConvexShape*))(*(const hkpConvexShape_vtbl**)child)->getCentreImpl)(child);
+    *a2 = _mm_add_ps((*(__m128*)&self->translation.x), *a2);
+    return result;
+}

@@ -1,0 +1,117 @@
+// Pathing__AddAvoidNodesForActorFunctor: the methods of the class, one per function of the original (docs/code-layout.md).
+// Layout: types/Pathing__AddAvoidNodesForActorFunctor.h
+#include "types/Pathing__AddAvoidNodesForActorFunctor.h"
+#include "types/IMovementState.h"
+#include "types/TESObjectREFR.h"
+#include "types/NiRefObject.h"
+#include "mem_ref_hold_crc_array_swap.h"
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_1404db970_arr_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_1404db970_arr_el {
+    unsigned char unk00[0x24];  // 00
+};
+}
+namespace {
+// Struct_1404db970_node: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1404db970_node {
+    unsigned char _pad_0[0xC0];
+    char* unkC0;  // C0
+};
+static_assert(sizeof(Struct_1404db970_node) == 0xC8, "Struct_1404db970_node layout");
+}
+namespace {
+// Struct_1404db970_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1404db970_arr {
+    unsigned char _pad_0[0x8];
+    unsigned int unk08;  // 08
+    unsigned char _pad_C[0x4];
+    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1404db970_arr) == 0x18, "Struct_1404db970_arr layout");
+}
+namespace {
+// Struct_1404db970_rec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1404db970_rec {
+    int unk00;                          // 00
+    int unk04;                          // 04
+    int unk08;                          // 08
+    unsigned char unk0C[0x8];           // 0C
+    int unk14;                          // 14
+    float unk18;                        // 18
+    float unk1C;                        // 1C
+    int unk20;                          // 20
+    unsigned char _pad_24[0x4];
+};
+static_assert(sizeof(Struct_1404db970_rec) == 0x28, "Struct_1404db970_rec layout");
+}
+namespace {
+}
+extern "C" char DAT_1417e16e8[];
+extern "C" char DAT_1417e1408[];
+// BSTArrayBase::IAllocatorFunctor vtable
+namespace {
+// the functor retail builds: {0x1417e16e8, array}, reset to 0x1417e1408 when it goes out of scope. (HeapAllocFn from
+// mem_ref_hold_crc_array_swap.h is an invented C++ class: its compiler vptr made the grow callee call empty methods.)
+struct RetailHeapFn {
+    void* vt;
+    void* arr;
+    explicit RetailHeapFn(void* a /* src: GUESS (low) */) : vt(BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable), arr(a) {}
+    ~RetailHeapFn() { vt = BSTArrayBase_IAllocatorFunctor_vftable; }
+};
+}
+extern "C" bool sub_14018ff80(void* in /* src: GUESS (medium) */, void* out /* src: GUESS (medium) */);
+namespace {
+struct NodeRef {
+    char* p;
+    NodeRef() : p(0) {}
+    ~NodeRef() {
+        if (p) {
+            char* b = p + 0x20;  // src: GUESS (low)
+            if ((_InterlockedDecrement((volatile long*)&((NiRefObject*)b)->_refCount) & 0x3ff) == 0) ((NiRefObject*)b)->DeleteThis();
+        }
+    }
+};
+}
+
+// sub_1404db970  name: Pathing::AddAvoidNodesForActorFunctor::operator()  // src: FO4_PDB (??RAddAvoidNodesForActorFunctor@Pathing@@QEAA_NV?$BSPointerHandle@VActor@@V?$BSUntypedPointerHandle@$0BF@$04@@@@@Z, matched within its source file (tools: small pool), confidence: medium: score 11.3, gap 5.9)
+// sub_1404db970 -- append a sphere record to a 0x24-byte-element array. Resolves `a2` to a referenced node
+// (sub_14018ff80 -> out-pointer), and if it is not the cached node at self+0x18 and lies within
+// (radius + self[0x24])^2 of the point at self[0..2], grows the array at self+0x10 (sub_140ce0a20 with an
+// allocator functor) and stores {node pos xyz, 0, 0, radius + self[0x20], radius, 0}. Always returns 1.
+char Pathing__AddAvoidNodesForActorFunctor::sub_1404db970(void* handle /* src: GUESS (medium) */) {
+    SKD_FN(1404db970);
+    NodeRef ref;  // src: GUESS (medium)
+    sub_14018ff80(handle, &ref.p);
+    TESObjectREFR* node = (TESObjectREFR*)ref.p;  // src: GUESS (medium)
+    if (node && (char*)node != (char*)this->unk18) {
+        float dz = this->unk08 - node->data.location.z;  // src: GUESS (medium)
+        float dy = this->unk04 - node->data.location.y;  // src: GUESS (medium)
+        float dx = this->unk00 - node->data.location.x;  // src: GUESS (medium)
+        float distSq = dx * dx + dy * dy + dz * dz;  // src: GUESS (medium)
+        float radius = ((IMovementState*)&((Struct_1404db970_node*)node)->unkC0)->DoGetMovementRadius();  // src: GUESS (medium)
+        float limit = radius + this->unk24;  // src: GUESS (medium)
+        if (distSq < limit * limit) {
+            float sphereRadius = radius + this->unk20;  // src: GUESS (medium)
+            Struct_1404db970_arr* arr = (Struct_1404db970_arr*)this->unk10;  // src: GUESS (medium)
+            unsigned slot;  // src: GUESS (medium)
+            {
+                RetailHeapFn f(((char*)arr));  // src: GUESS (low)
+                slot = BSTArrayBase_AddUninitialized(&arr->unk10, &f, arr->unk08, 0x24);
+            }
+            if (slot != 0xffffffffu) {
+                Struct_1404db970_rec* rec = (Struct_1404db970_rec*)&((Struct_1404db970_arr_el*)(*(char**)arr))[(unsigned long long)slot];  // src: GUESS (medium)
+                rec->unk00 = *(int*)&node->data.location.x;
+                rec->unk04 = *(int*)&node->data.location.y;
+                rec->unk08 = *(int*)&node->data.location.z;
+                (*(long long*)&rec->unk0C) = 0;
+                rec->unk14 = 0;
+                rec->unk18 = sphereRadius;
+                rec->unk1C = radius;
+                rec->unk20 = 0;
+            }
+        }
+    }
+    return 1;
+}

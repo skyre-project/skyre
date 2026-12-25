@@ -1,0 +1,27 @@
+// BSFaceGenDB__TRI__TriData -- the class owns functions of the original (names from its link map / debug information); its members are known in part (below)
+// Declares the methods of src/engine/facegen/BSFaceGenDB__TRI__TriData.cpp;
+// keep it in step with the class file.
+#pragma once
+#include <stddef.h>
+#include <stdint.h>
+#include "skd.h"
+
+struct FutBinaryFileC;  // classhdr: method type
+struct Struct_140428120;  // classhdr: method type
+struct BSFaceGenDB__TRI__TriData {
+    SKD_METHOD char* TriData(FutBinaryFileC* src /* src: GUESS (medium) */, char* unusedArg3 /* src: GUESS (low) */, Struct_140428120* settings /* src: GUESS (medium) */); // sub_140428120
+    SKD_METHOD void Destruct_1404282c0();               // sub_1404282c0
+
+    // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
+    int32_t unk00;                           // 00
+    unsigned char _pad_4[0x4];
+    unsigned char unk08[0x8];                // 08
+    unsigned char data[0x10];                // 10  // src: FO4_PDB (confidence: high) (BSFaceGenDB::TRI::TriData::Data)
+    unsigned char unk20[0x8];                // 20
+    unsigned char unk28[0x10];               // 28
+    unsigned char unk38[0x8];                // 38
+    unsigned char unk40[0x10];               // 40
+    unsigned char unk50[0x8];                // 50
+    uint64_t unk58;                          // 58
+};
+static_assert(offsetof(BSFaceGenDB__TRI__TriData, unk58) == 0x58, "BSFaceGenDB__TRI__TriData layout");

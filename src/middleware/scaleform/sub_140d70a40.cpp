@@ -1,0 +1,46 @@
+// name: GSwitchFormatter::`scalar deleting destructor'  // src: GUESS (confidence: medium) (drops the texts of its table, frees the table and, with bit 0 of the flags, the object)
+// Teardown of object with vtable at +0 and 0x28-byte element array at +0x20; optionally frees self (size 0x48).
+#include "types/GMemoryHeap.h"
+#include "types/GVClass_141a2d290.h"
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140d70a40_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140d70a40_p {
+    unsigned char _pad_0[0x10];
+    long long unk10;  // 10
+};
+}
+
+namespace {
+// Struct_140d70a40_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140d70a40_arr {
+    unsigned char _pad_0[0x8];
+    long long unk08;  // 08
+};
+static_assert(sizeof(Struct_140d70a40_arr) == 0x10, "Struct_140d70a40_arr layout");
+}
+extern "C" char DAT_141a2cf50[];
+extern "C" GMemoryHeap* DAT_143275ae0;
+extern "C" void operator_delete_sized();  // 1415a743c
+
+extern "C" GVClass_141a2d290* sub_140d70a40(GVClass_141a2d290* a1, char a2) {
+    Struct_140d70a40_arr* arr = (Struct_140d70a40_arr*)a1->unk20;
+    if (arr) {
+        long long n = arr->unk08 + 1;
+        long long off = 0;
+        do {
+            char* p = (char*)a1->unk20;
+            if (((Struct_140d70a40_p*)((char*)p + off))->unk10 != -2)
+                *(long long*)(p + off + 0x10) = -2;
+            off += 0x28;
+            --n;
+        } while (n);
+        GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, a1->unk20);
+        a1->unk20 = 0;
+    }
+    ((void**)a1)[0] = DAT_141a2cf50;
+    if (a2 & 1)
+        ((void (*)(void*, unsigned))operator_delete_sized)(a1, 0x48);
+    return a1;
+}

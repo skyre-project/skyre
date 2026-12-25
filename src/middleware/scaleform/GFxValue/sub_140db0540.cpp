@@ -1,0 +1,41 @@
+// name: GASStageCtorFunction::CreateRectangleObject  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.692, 4 matched callees agree; declared GASValue GASStageCtorFunction::CreateRectangleObject(GASEnvironment *,GRect<float> const &))
+// sub_140db0540: zero *out, fetch provider handle, convert float4 to double[4], dispatch, release ref if count bits set
+#include "types/GASEnvironment.h"
+#include "types/GASStageCtorFunction.h"
+#include "types/GASObject.h"
+#include "types/Struct_140cf42d0.h"
+
+namespace {
+// Struct_140db0540_prov: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140db0540_prov {
+    unsigned char _pad_0[0x88];
+    unsigned char unk88[0x4A0];         // 88  src: SHAPE (embedded object: address only)
+    char* unk528;                       // 528
+};
+static_assert(sizeof(Struct_140db0540_prov) == 0x530, "Struct_140db0540_prov layout");
+}
+extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
+extern "C" void GASValue_SetAsObject(char* var, char* obj);  // 140d0d6d0
+extern "C" GASObject* GASEnvironment_OperatorNew_2c5e0(void* ctx, char* prov, void* key, unsigned a4, unsigned a5);  // 140d2c5e0
+extern "C" void GASRectangleObject_SetProperties_a9780(void* obj, char* ctx, double* rect);  // 140da9780
+
+extern "C" char* sub_140db0540(GASStageCtorFunction* a1, GASEnvironment* a2, float* a3) {
+    double v[4];
+    *(char*)a1 = 0;
+    Struct_140db0540_prov* prov = (Struct_140db0540_prov*)(void*)a2->StringContext_pContext;
+    GASObject* rbx = GASEnvironment_OperatorNew_2c5e0(a2, prov->unk528, &prov->unk88, 0, 0xFFFFFFFF);
+    v[0] = a3[0];
+    v[1] = a3[1];
+    v[2] = a3[2];
+    v[3] = a3[3];
+    GASRectangleObject_SetProperties_a9780(rbx, (char*)a2, v);
+    GASValue_SetAsObject((char*)a1, (char*)rbx);
+    if (rbx) {
+        unsigned eax = (unsigned int)(int32_t)rbx->RefCount;
+        if (eax & 0x3ffffff) {
+            rbx->RefCount = eax - 1;
+            GRefCountBaseGC_323_ReleaseInternal((char*)rbx);
+        }
+    }
+    return (char*)a1;
+}

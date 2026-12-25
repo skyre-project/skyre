@@ -1,0 +1,31 @@
+// name: hkStackTracer::CallTree::CallTree  // src: HAVOK_SDK (between matched neighbours of the same object 0.780, 1 matched callees agree; the same declaration in the 2010.2.0-r1 x86 libraries; declared hkStackTracer::CallTree::CallTree(hkStackTracer::CallTree const &))
+// sub_140ab26e0: copy-init of a 0x20-byte record from *a2 (sets sentinel 0x80000000 at +0xC), calls sub_140ab32a0, returns a1
+#include "types/hkStackTracer__CallTree.h"
+
+namespace {
+// Struct_140ab26e0_src: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140ab26e0_src {
+    void* unk00;                        // 00
+    unsigned int unk08;                 // 08
+    unsigned char _pad_C[0x4];
+    void* unk10;                        // 10
+    unsigned int unk18;                 // 18
+    unsigned int unk1C;                 // 1C
+};
+static_assert(sizeof(Struct_140ab26e0_src) == 0x20, "Struct_140ab26e0_src layout");
+}
+extern "C" void* hkArrayBase_hkStackTracer_CallTree_Node_insertAt(void* a1, void* v3, unsigned r8, void* r9, unsigned stk);  // 140ab32a0
+
+extern "C" void* sub_140ab26e0(hkStackTracer__CallTree* a1, Struct_140ab26e0_src* rhs /* name src: FO4_PDB */) {
+    hkStackTracer__CallTree* self = a1;
+    Struct_140ab26e0_src* src = rhs;
+    *(unsigned int*)&self->nodes.capacityAndFlags = 0x80000000u;
+    *(unsigned long long*)&self->nodes.data = 0;
+    *(unsigned int*)&self->nodes.size = 0;
+    void* v3 = src->unk10;
+    *(void**)&self->allocator = v3;
+    hkArrayBase_hkStackTracer_CallTree_Node_insertAt(a1, v3, 0, src->unk00, src->unk08);
+    *(unsigned int*)&self->rootNode = src->unk18;
+    *(unsigned int*)&self->firstFreeNode = src->unk1C;
+    return a1;
+}

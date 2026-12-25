@@ -1,0 +1,78 @@
+// name: TESObjectCELL::ProcessCellReferenceHandle  // src: GUESS (confidence: low) (type-checks form, dispatches on mode, queues model, then calls RebuildReferenceScene on a cell and r)
+#include "types/NiRefObject.h"
+#include "types/Struct_14017bca0.h"
+#include "types/TESObjectREFR.h"
+#include <intrin.h>
+#include "global_names.h"  // global names
+struct TESObjectREFR;
+
+namespace {
+// Struct_1402d1fe0_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1402d1fe0_unk20 {
+    unsigned char _pad_0[0x8];
+    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1402d1fe0_unk20) == 0x10, "Struct_1402d1fe0_unk20 layout");
+}
+
+namespace {
+// Struct_1402d1fe0_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1402d1fe0_obj {
+    long long unk00;  // 00
+    unsigned char _pad_8[0x8];
+    unsigned int unk10;  // 10
+    unsigned char _pad_14[0xC];
+    Struct_1402d1fe0_unk20* unk20;  // 20
+    unsigned char _pad_28[0x18];
+    long long unk40;  // 40
+};
+static_assert(sizeof(Struct_1402d1fe0_obj) == 0x48, "Struct_1402d1fe0_obj layout");
+}
+// sub_1402d1fe0: type-checks *a2 against three globals, dispatches via vtable, then releases the refcount.
+extern "C" long long DAT_1431df250;
+extern "C" long long DAT_1431df240;
+extern "C" long long DAT_1431df258;
+extern "C" long long DAT_14219e5e8;
+extern "C" long long sub_14017bca0(void* param_1);
+extern "C" void TESObjectCELL_AttachReference3D(long long param_1, long long* param_2);  // 1402d77d0
+extern "C" void ModelLoader_QueueReference(void* param_1, TESObjectREFR* param_2, unsigned int param_3, char param_4);  // 140195c90
+extern "C" bool TESObjectREFR_IsProceduralWater(TESObjectREFR* self);  // 1402e3f50
+
+extern "C" long long sub_1402d1fe0(int** dispatch /* src: GUESS (low) */, Struct_14017bca0* formSlot /* src: GUESS (medium) */) {
+    Struct_1402d1fe0_obj* obj = (Struct_1402d1fe0_obj*)formSlot->unk00;  // src: GUESS (medium)
+    if (obj) {
+        long long formType = obj->unk40;  // src: GUESS (medium)
+        bool isMatchingType = formType && (formType == pRoomMarker || formType == pBoundMarker || formType == pPortalMarker);  // src: GUESS (medium)
+        int mode = **dispatch;  // src: GUESS (low)
+        if (mode) {
+            if (mode == 1 && isMatchingType) {
+                sub_14017bca0(formSlot);
+                return 1;
+            }
+        } else if (!isMatchingType) {
+            if (obj) {
+                long newRefCount = _InterlockedExchangeAdd((volatile long*)((long long)obj + 0x28), -1) - 1;  // src: GUESS (medium)
+                // release the ref block once every 1024 references
+                if ((newRefCount & 0x3ff) == 0)
+                    ((NiRefObject*)&obj->unk20)->DeleteThis();
+            }
+            return 1;
+        }
+        unsigned flags = obj->unk10;  // src: GUESS (medium)
+        if ((flags & 0x800) == 0 && (flags & 0x20) == 0) {
+            (*(void (**)(long long))(obj->unk00 + 0x488))((long long)obj);
+            ModelLoader_QueueReference((void*)ModelLoader_pInstance, (TESObjectREFR*)formSlot->unk00, *dispatch[1], 0);
+            if (((TESObjectREFR*)formSlot->unk00)->Get3D2()) {
+                if (!(*(unsigned char (**)(long long))(*(long long*)formSlot->unk00 + 0x150))((long long)formSlot->unk00) || !TESObjectREFR_IsProceduralWater((TESObjectREFR*)formSlot->unk00))
+                    TESObjectCELL_AttachReference3D((long long)dispatch[2], (long long*)formSlot->unk00);
+            }
+        }
+    }
+    if (formSlot->unk00) {
+        long newRefCount = _InterlockedExchangeAdd((volatile long*)((long long)formSlot->unk00 + 0x28), -1) - 1;  // src: GUESS (medium)
+        // release the ref block once every 1024 references
+        if ((newRefCount & 0x3ff) == 0)
+            ((NiRefObject*)((long long)formSlot->unk00 + 0x20))->DeleteThis();
+    }
+    return 1;
+}

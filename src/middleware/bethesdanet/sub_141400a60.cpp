@@ -1,0 +1,94 @@
+// name: bnet::Mods::ConvertMediaItem  // src: GUESS (confidence: high) (ConvertMediaItem: zero out-slot, validate a1+0x30, parse media fields into a2 via chained callees)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// ConvertMediaItem: zero out-slot, validate a1+0x30, parse media fields into a2 via chained callees.
+
+namespace {
+// Struct_141400a60_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141400a60_a2 {
+    unsigned char _pad_0[0x48];
+    unsigned long long unk48;           // 48
+    unsigned long long unk50;           // 50
+    unsigned char unk58[0x60];          // 58  src: SHAPE (embedded object: address only)
+    unsigned char unkB8[0x420];         // B8  src: SHAPE (embedded object: address only)
+    unsigned char unk4D8[0x88];         // 4D8  src: SHAPE (embedded object: address only)
+    unsigned char unk560[0x30];         // 560  src: SHAPE (embedded object: address only)
+    unsigned char unk590[0x4];          // 590  src: SHAPE (embedded object: address only)
+    unsigned char unk594[0x4];          // 594  src: SHAPE (embedded object: address only)
+    unsigned char unk598[0x8];          // 598  src: SHAPE (embedded object: address only)
+    unsigned char unk5A0[0x8];          // 5A0  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_141400a60_a2) == 0x5A8, "Struct_141400a60_a2 layout");
+}
+
+namespace {
+// Struct_141400a60_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141400a60_a1 {
+    unsigned char _pad_0[0x30];
+    unsigned long long unk30;  // 30
+};
+static_assert(sizeof(Struct_141400a60_a1) == 0x38, "Struct_141400a60_a1 layout");
+}
+extern "C" unsigned long long bnet_Json_ReadString_Required(unsigned long long* p1, unsigned long long p2, unsigned long long p3, char p4, char p5);  // 1413ee540
+extern "C" char ReadJsonEnum_eccb0(unsigned long long* p1, unsigned long long p2, unsigned long long p3, unsigned long long*, char p5);  // 1413eccb0
+extern "C" char ReadJsonEnum_eceb0(unsigned long long* p1, unsigned long long p2, unsigned long long p3, unsigned long long*, char p5);  // 1413eceb0
+extern "C" char ReadJsonString_ee900(unsigned long long* p1, unsigned long long p2, unsigned long long p3, char p4, char p5);  // 1413ee900
+extern "C" char ReadJsonString_eecc0(unsigned long long* p1, unsigned long long p2, unsigned long long p3, char p4, char p5);  // 1413eecc0
+extern "C" char ReadJsonString_ef1e0(unsigned long long* p1, unsigned long long p2, unsigned long long p3, char p4, char p5);  // 1413ef1e0
+extern "C" char ReadJsonString_ed8a0(unsigned long long* p1, unsigned long long p2, unsigned long long p3, char p4, char p5);  // 1413ed8a0
+extern "C" char ReadJsonInt(unsigned long long* p1, unsigned long long p2, unsigned long long p3, char p4, char p5);  // 1414481a0
+extern "C" char bnet_Json_ReadNumberMember(unsigned long long* p1, unsigned long long p2, unsigned long long p3, char p4, char p5);  // 141448370
+extern "C" char ReadJsonBool(unsigned long long* p1, unsigned long long p2, unsigned long long p3, char p4, char p5);  // 141447b10
+extern "C" __int64 ClassificationFromText(__int64 a1, const char* a2);  // 141400950
+extern "C" __int64 MediaStatusFromText(__int64 a1, const char* a2);  // 141400c90
+extern "C" char DAT_141b0fae0[];
+
+extern "C" char sub_141400a60(Struct_141400a60_a1* self /* src: GUESS (medium) */, Struct_141400a60_a2* object /* src: GUESS (low) */, unsigned long long* out /* src: GUESS (medium) */, unsigned long long* a4) {
+    unsigned long long v8[4], sizeContext[4], urlContext[4], typeContext[4], idContext[4];
+    char r = 0;
+    *out = 0;
+    if (self->unk30 == 0)
+        return r;
+    idContext[0] = (unsigned long long)DAT_141b0fae0;
+    sizeContext[0] = (unsigned long long)DAT_141b0fae0;
+    urlContext[0] = (unsigned long long)DAT_141b0fae0;
+    v8[0] = (unsigned long long)DAT_141b0fae0;
+    typeContext[0] = (unsigned long long)DAT_141b0fae0;
+    idContext[1] = (unsigned long long)self;
+    idContext[2] = (unsigned long long)out;
+    idContext[3] = (unsigned long long)a4;
+    sizeContext[1] = (unsigned long long)self;
+    sizeContext[2] = (unsigned long long)out;
+    sizeContext[3] = (unsigned long long)a4;
+    urlContext[1] = (unsigned long long)self;
+    urlContext[2] = (unsigned long long)out;
+    urlContext[3] = (unsigned long long)a4;
+    v8[1] = (unsigned long long)self;
+    v8[2] = (unsigned long long)out;
+    v8[3] = (unsigned long long)a4;
+    typeContext[1] = (unsigned long long)self;
+    typeContext[2] = (unsigned long long)out;
+    typeContext[3] = (unsigned long long)a4;
+
+    r = bnet_Json_ReadString_Required(v8, (unsigned long long)"media_id", (unsigned long long)object, 0, 0);
+    if (!r) return r;
+    r = ReadJsonEnum_eccb0(sizeContext, (unsigned long long)"classification", (unsigned long long)ClassificationFromText, &object->unk48, 0);
+    if (!r) return r;
+    r = ReadJsonEnum_eceb0(sizeContext, (unsigned long long)"media_status", (unsigned long long)MediaStatusFromText, &object->unk50, 0);
+    if (!r) return r;
+    r = ReadJsonString_ee900(v8, (unsigned long long)"s3bucket", (unsigned long long)&object->unk58, 0, 0);
+    if (!r) return r;
+    r = ReadJsonString_eecc0(v8, (unsigned long long)"s3key", (unsigned long long)&object->unkB8, 0, 0);
+    if (!r) return r;
+    r = ReadJsonString_ef1e0(v8, (unsigned long long)"filename", (unsigned long long)&object->unk4D8, 0, 0);
+    if (!r) return r;
+    r = ReadJsonString_ed8a0(v8, (unsigned long long)"file_type", (unsigned long long)&object->unk560, 0, 0);
+    if (!r) return r;
+    r = ReadJsonInt(urlContext, (unsigned long long)"width", (unsigned long long)&object->unk590, 0, 0);
+    if (!r) return r;
+    r = ReadJsonInt(urlContext, (unsigned long long)"height", (unsigned long long)&object->unk594, 0, 0);
+    if (!r) return r;
+    r = bnet_Json_ReadNumberMember(typeContext, (unsigned long long)"order", (unsigned long long)&object->unk598, 0, 0);
+    if (!r) return r;
+    r = ReadJsonBool(idContext, (unsigned long long)"draft_deleted", (unsigned long long)&object->unk5A0, 0, 0);
+    return r;
+}

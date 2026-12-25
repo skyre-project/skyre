@@ -1,0 +1,122 @@
+// name: UGCCollectionRequest::UGCCollectionRequest  // src: GUESS (confidence: medium) (sets vtables, builds "/ugcmods/v2/collection/" path, adds JSON Accept header, takes shared-ptr clien)
+// sub_141351f00: constructs a BNet "/ugcmods/v2/collection/" HTTP request object.
+#include <stdint.h>
+#include <intrin.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_141351f00_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_141351f00_a1 {
+    unsigned char _pad_0[0x21FB8];
+    unsigned char unk21FB8[0x8];  // 21FB8  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_141351f00_a1) == 0x21FC0, "Struct_141351f00_a1 layout");
+}
+
+namespace {
+struct Client;
+struct SP {
+    void* ptr;
+    void* ctrl;
+};
+}  // namespace
+
+extern "C" void* JsonWriter_ctor_ffec0(void* self);  // 1412ffec0
+extern "C" void bnet_Request_AddHeader_49740(void* self, const void* /*unused*/, void* src);  // 141349740
+extern "C" void bnet_Request_AddAgentHeader_4a520(void* req);  // 14134a520
+extern "C" void* bnet_Request_ctor_d39a0(void* self, int id, void* arg, int q, unsigned char a, unsigned char b);  // 1413d39a0
+extern "C" void bnet_Request_AddStandardHeaders(void* req);  // 1413d4000
+extern "C" void bnet_Request_AddSessionToken(Client* self, SP sp, bool flag);  // 1413d48b0
+extern "C" char* bnet_Url_ctor(void* self, const void* a2);  // 1413e5980
+extern "C" void bnet_Url_AppendPath(void* self, const char* s);  // 1413e5f70
+
+extern "C" char vtbl_141af2038[];
+extern "C" char vtbl_141af36c0[];
+extern "C" void* DAT_143356368;
+extern "C" void (*DAT_143356370)(void*);
+
+namespace {
+struct RefCtrl {
+    virtual void Destroy() = 0;
+    virtual void DeleteThis() = 0;
+    volatile long uses;
+    volatile long weaks;
+};
+
+struct SharedPtrArg {
+    void* ptr;
+    RefCtrl* ctrl;
+    ~SharedPtrArg() {
+        RefCtrl* c = ctrl;
+        if (c) {
+            if (_InterlockedExchangeAdd(&c->uses, -1) == 1) {
+                c->Destroy();
+                if (_InterlockedExchangeAdd(&c->weaks, -1) == 1) {
+                    c->DeleteThis();
+                }
+            }
+        }
+    }
+};
+
+struct StrBuilder {
+    void* p0;
+    void* p1;
+    void* p2;
+    char buf[0xfb8];
+
+    __forceinline StrBuilder(const char* s, const char* arg) {
+        bnet_Url_ctor(this, s);
+        bnet_Url_AppendPath(this, arg);
+    }
+    __forceinline ~StrBuilder() {
+        if (p0) {
+            if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr) {
+                g_bnet_ModDetails_dtor_ptr(p0);
+            }
+            p0 = nullptr;
+            p1 = nullptr;
+            p2 = nullptr;
+        }
+    }
+    __forceinline void* c_str() const {
+        void* r = p0;
+        if (p2 == r) {
+            r = (char*)this + 0x20;
+        }
+        return r;
+    }
+};
+}  // namespace
+
+extern "C" void* sub_141351f00(void** a1, SharedPtrArg* a2, const char* a3, void** a4) {
+    {
+        StrBuilder sb("/ugcmods/v2/collection/", a3);
+        bnet_Request_ctor_d39a0(a1, 10, sb.c_str(), 3, 0, 0);
+        *a1 = vtbl_141af2038;
+        JsonWriter_ctor_ffec0(((Struct_141351f00_a1*)a1)->unk21FB8);
+        a1[0x4605] = a4[0];
+        a1[0x4606] = a4[1];
+        a4[0] = nullptr;
+        a4[1] = nullptr;
+        a1[0x4607] = nullptr;
+        bnet_Request_AddAgentHeader_4a520(a1);
+        const wchar_t* acceptVal = L"application/json";
+        bnet_Request_AddHeader_49740(a1, L"Accept", &acceptVal);
+    }
+    *a1 = vtbl_141af36c0;
+    bnet_Request_AddStandardHeaders(a1);
+
+    SP sp = {nullptr, nullptr};
+    RefCtrl* c = a2->ctrl;
+    if (c) {
+        _InterlockedIncrement(&c->uses);
+        c = a2->ctrl;
+    }
+    sp.ptr = a2->ptr;
+    sp.ctrl = c;
+    bnet_Request_AddSessionToken((Client*)a1, sp, false);
+
+    a2->~SharedPtrArg();
+    return a1;
+}

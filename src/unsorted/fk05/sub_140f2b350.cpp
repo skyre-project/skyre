@@ -1,0 +1,168 @@
+// name: SweptAxisOverlapTest  // src: GUESS (confidence: low) (sorts three projected vertex values, runs a swept time-of-impact interval check, stores contact time)
+// sub_140f2b350: swept 1D interval overlap test for projected vertices
+#include <stdint.h>
+
+namespace {
+// Struct_140f2b350_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140f2b350_a1 {
+    unsigned char _pad_0[0x1C4];
+    float unk1C4;  // 1C4
+    unsigned char _pad_1C8[0x14];
+    float unk1DC;                       // 1DC
+    float unk1E0;                       // 1E0
+    float unk1E4;                       // 1E4
+    float unk1E8;                       // 1E8
+    float unk1EC;                       // 1EC
+    float unk1F0;                       // 1F0
+    float unk1F4;                       // 1F4
+    float unk1F8;                       // 1F8
+    unsigned char _pad_1FC[0x4];
+    float unk200;                       // 200
+    float unk204;                       // 204
+    unsigned char _pad_208[0x4];
+    float unk20C;                       // 20C
+    float unk210;                       // 210
+    unsigned char _pad_214[0x4];
+    unsigned int unk218;                // 218
+    unsigned char unk21C[0xC];          // 21C  src: SHAPE (embedded object: address only)
+    unsigned char unk228[0xC];          // 228  src: SHAPE (embedded object: address only)
+    unsigned char unk234[0xC];          // 234  src: SHAPE (embedded object: address only)
+    unsigned char unk240[0xC];          // 240  src: SHAPE (embedded object: address only)
+    float unk24C;                       // 24C
+    float unk250;                       // 250
+    unsigned char _pad_254[0x4];
+};
+static_assert(sizeof(Struct_140f2b350_a1) == 0x258, "Struct_140f2b350_a1 layout");
+}
+
+namespace {
+struct Float3 {
+    float x;
+    float y;
+    float z;
+};
+
+struct Int3 {
+    int x;
+    int y;
+    int z;
+};
+}
+
+extern "C" bool sub_140f2b350(Struct_140f2b350_a1* a1) {
+    float d1 = a1->unk1E0 - a1->unk1DC;
+    float p0_1 = a1->unk200 - a1->unk1F4;
+    float p0_2 = a1->unk204 - a1->unk1F8;
+    float v = a1->unk1EC - a1->unk1E8;
+    float d0 = d1 - a1->unk1C4;
+
+    Float3 val1;
+    val1.x = d0;
+    val1.y = d0;
+    val1.z = d1;
+
+    Int3 idx1;
+    idx1.x = 1;
+    idx1.y = 2;
+    idx1.z = 0;
+
+    a1->unk20C = p0_1;
+    a1->unk210 = p0_2;
+    a1->unk1E4 = d1;
+    a1->unk1F0 = v;
+
+    Float3 val0;
+    Int3 idx0;
+    float min0;
+    float max0;
+
+    if (p0_2 >= p0_1) {
+        if (p0_1 >= 0.0f) {
+            min0 = 0.0f;
+            max0 = p0_2;
+            val0.x = 0.0f;
+            val0.y = p0_1;
+            val0.z = p0_2;
+            idx0.x = 0;
+            idx0.y = 1;
+            idx0.z = 2;
+        } else {
+            val0.x = p0_1;
+            min0 = p0_1;
+            if (p0_2 >= 0.0f) {
+                max0 = p0_2;
+                val0.y = 0.0f;
+                val0.z = p0_2;
+                idx0.x = 1;
+                idx0.y = 0;
+                idx0.z = 2;
+            } else {
+                max0 = 0.0f;
+                val0.y = p0_2;
+                val0.z = 0.0f;
+                idx0.x = 1;
+                idx0.y = 2;
+                idx0.z = 0;
+            }
+        }
+    } else {
+        if (p0_2 >= 0.0f) {
+            min0 = 0.0f;
+            max0 = p0_1;
+            val0.x = 0.0f;
+            val0.y = p0_2;
+            val0.z = p0_1;
+            idx0.x = 0;
+            idx0.y = 2;
+            idx0.z = 1;
+        } else {
+            val0.x = p0_2;
+            min0 = p0_2;
+            if (p0_1 >= 0.0f) {
+                max0 = p0_1;
+                val0.y = 0.0f;
+                val0.z = p0_1;
+                idx0.x = 2;
+                idx0.y = 0;
+                idx0.z = 1;
+            } else {
+                max0 = 0.0f;
+                val0.y = p0_1;
+                val0.z = 0.0f;
+                idx0.x = 2;
+                idx0.y = 1;
+                idx0.z = 0;
+            }
+        }
+    }
+
+    if (d0 > max0) {
+        if (v * a1->unk24C + d0 > max0) {
+            return false;
+        }
+        float t = (max0 - d0) / v;
+        if (t <= a1->unk250) {
+            return true;
+        }
+        a1->unk250 = t;
+    } else {
+        if (d1 >= min0) {
+            return true;
+        }
+        if (v * a1->unk24C + d1 < min0) {
+            return false;
+        }
+        float t = (min0 - d1) / v;
+        if (t <= a1->unk250) {
+            return true;
+        }
+        a1->unk250 = t;
+    }
+
+    a1->unk218 = 0x10000;
+    (*(Float3*)&a1->unk21C) = val0;
+    (*(Int3*)&a1->unk234) = idx0;
+    (*(Float3*)&a1->unk228) = val1;
+    (*(Int3*)&a1->unk240) = idx1;
+    return true;
+}

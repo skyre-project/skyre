@@ -1,0 +1,9 @@
+// name: FixedStringW::Assign_Utf8_14141ff60  // src: GUESS (confidence: high) (converts a UTF-8 text, its length taken with strlen, to UTF-16 and stores it)
+// sub_14141ff60: computes sub_14128eb90(a2) + 1 and tail-calls sub_14141ffa0(a1, a2, n).
+extern "C" long long FixedStringW_AssignFromChar(long long a1, long long a2, unsigned long long n);  // 14141ffa0
+extern "C" unsigned long long bnet_StringLength(long long a2);  // 14128eb90
+
+extern "C" long long sub_14141ff60(long long a1, long long a2) {
+    unsigned long long v = bnet_StringLength(a2);
+    return FixedStringW_AssignFromChar(a1, a2, v + 1);
+}

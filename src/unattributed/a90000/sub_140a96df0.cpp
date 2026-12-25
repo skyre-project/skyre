@@ -1,0 +1,122 @@
+// name: CloneBlockWithPayload  // src: GUESS (confidence: medium) (allocates a 0x1BE8 block and optional payload via callbacks at src+0x30/0x38, copies header and reba)
+// Clone a 0x1BE8-byte object plus optional payload via allocator callbacks in a2; returns 0 / -2 / -4.
+#include <intrin.h>
+#include <stdint.h>
+#include <stddef.h>
+
+namespace {
+// Struct_140a96df0_dst_2: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140a96df0_dst_2 {
+    float unk00;  // 00
+};
+static_assert(sizeof(Struct_140a96df0_dst_2) == 0x4, "Struct_140a96df0_dst_2 layout");
+}
+
+namespace {
+// Struct_140a96df0_dst: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140a96df0_dst {
+    unsigned char _pad_0[0x10];
+    unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
+    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+    char* unk28;                        // 28
+    unsigned char unk30[0x10];          // 30  src: SHAPE (embedded object: address only)
+    unsigned char unk40[0x10];          // 40  src: SHAPE (embedded object: address only)
+    unsigned long long unk50;           // 50
+};
+static_assert(sizeof(Struct_140a96df0_dst) == 0x58, "Struct_140a96df0_dst layout");
+}
+
+namespace {
+// Struct_140a96df0_newBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140a96df0_newBlock {
+    unsigned char _pad_0[0x38];
+    void* unk38;  // 38
+    unsigned char _pad_40[0x18];
+    unsigned char unk58[0x8];           // 58  src: SHAPE (embedded object: address only)
+    unsigned char unk60[0x20];          // 60  src: SHAPE (embedded object: address only)
+    unsigned char unk80[0x8];           // 80  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140a96df0_newBlock) == 0x88, "Struct_140a96df0_newBlock layout");
+}
+
+// Opaque_140a96df0_extraBuf: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_140a96df0_extraBuf;
+
+namespace {
+// Struct_140a96df0_src: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140a96df0_src {
+    float unk00;  // 00
+    unsigned char _pad_4[0xC];
+    float unk10;  // 10
+    unsigned char _pad_14[0xC];
+    float unk20;  // 20
+    unsigned char _pad_24[0x4];
+    void* unk28;                        // 28
+    void* unk30;                        // 30
+    void* unk38;                        // 38
+    void* unk40;                        // 40
+    unsigned char _pad_48[0x8];
+    unsigned long long unk50;  // 50
+};
+static_assert(sizeof(Struct_140a96df0_src) == 0x58, "Struct_140a96df0_src layout");
+}
+
+namespace {
+// Struct_140a96df0_srcSub: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140a96df0_srcSub {
+    unsigned char _pad_0[0x28];
+    unsigned int unk28;  // 28
+    unsigned char _pad_2C[0xC];
+    void* unk38;  // 38
+    unsigned char _pad_40[0x18];
+    unsigned long long unk58;           // 58
+    unsigned long long unk60;           // 60
+    unsigned char _pad_68[0x18];
+    unsigned long long unk80;  // 80
+    unsigned char _pad_88[0x4C0];
+    unsigned char unk548[0x168C];       // 548
+    unsigned char unk1BD4[0x1];         // 1BD4 only its address is used: extent unknown
+};
+static_assert(sizeof(Struct_140a96df0_srcSub) == 0x1BD8, "Struct_140a96df0_srcSub layout");
+}
+
+extern "C" void* crt_memcpy(void* dst, const void* src, unsigned long long n);  // 1415a97ec
+
+extern "C" int sub_140a96df0(Struct_140a96df0_dst* dst /* src: GUESS (medium) */, Struct_140a96df0_src* src /* src: GUESS (medium) */) {
+    if (!dst) return -2;
+    if (!src) return -2;
+    Struct_140a96df0_srcSub* srcSub = (Struct_140a96df0_srcSub*)src->unk28;  // src: GUESS (medium) sub-object holding sizes and payload pointer
+    if (!srcSub) return -2;
+    if (!src->unk30 || !src->unk38) return -2;
+    Struct_140a96df0_newBlock* newBlock = (Struct_140a96df0_newBlock*)(((void* (*)(void*, unsigned int, unsigned int))src->unk30))(src->unk40, 1u, 0x1BE8u);  // src: GUESS (medium) allocated 0x1BE8 clone
+    if (!newBlock) return -4;
+    Opaque_140a96df0_extraBuf* extraBuf = nullptr;  // src: GUESS (medium) optional payload buffer
+    if (srcSub->unk38 != nullptr) {
+        extraBuf = (Opaque_140a96df0_extraBuf*)(((void* (*)(void*, unsigned int, unsigned int))src->unk30))(src->unk40, 1u << srcSub->unk28, 1u);
+        if (extraBuf == nullptr) {
+            (((void (*)(void*, void*))src->unk38))(src->unk40, newBlock);  // free clone on failure
+            return -4;
+        }
+    }
+    // copy the 0x58-byte header of the source object into dst
+    _mm_storeu_ps(&((Struct_140a96df0_dst_2*)dst)->unk00, _mm_loadu_ps(&src->unk00));
+    _mm_storeu_ps((float*)&dst->unk10, _mm_loadu_ps(&src->unk10));
+    _mm_storeu_ps((float*)&dst->unk20, _mm_loadu_ps(&src->unk20));
+    _mm_storeu_ps((float*)&dst->unk30, _mm_loadu_ps((const float*)&src->unk30));
+    _mm_storeu_ps((float*)&dst->unk40, _mm_loadu_ps((const float*)&src->unk40));
+    dst->unk50 = src->unk50;
+    crt_memcpy(newBlock, srcSub, 0x1BE8u);  // bulk copy of the sub-object into the clone
+    uintptr_t ptrField = srcSub->unk58;  // src: GUESS (low) self-pointer field to rebase
+    // rebase self-relative pointers from the source buffer into the clone
+    if (ptrField >= (uintptr_t)(&srcSub->unk548) && ptrField <= (uintptr_t)(&srcSub->unk1BD4)) {
+        *(uintptr_t*)&newBlock->unk58 = (uintptr_t)((char*)newBlock + 4 * (((intptr_t)(ptrField - (uintptr_t)srcSub) - 0x548) >> 2) + 0x548);
+        *(uintptr_t*)&newBlock->unk60 = (uintptr_t)((char*)newBlock + 4 * (((intptr_t)((uintptr_t)srcSub->unk60 - (uintptr_t)srcSub) - 0x548) >> 2) + 0x548);
+    }
+    *(uintptr_t*)&newBlock->unk80 = (uintptr_t)((char*)newBlock + 4 * (((intptr_t)((uintptr_t)srcSub->unk80 - (uintptr_t)srcSub) - 0x548) >> 2) + 0x548);
+    if (extraBuf != nullptr) {
+        crt_memcpy(extraBuf, srcSub->unk38, 1u << srcSub->unk28);
+    }
+    newBlock->unk38 = extraBuf;
+    dst->unk28 = (char*)newBlock;
+    return 0;
+}

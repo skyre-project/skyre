@@ -1,0 +1,19 @@
+// name: Setting_iPersuasionMiddle_AtExit  // src: EXE (the SettingT<GameSettingCollection> at 1420a8328 is the setting "iPersuasionMiddle")
+// SettingT<GameSettingCollection> static: set vptr into global, virtual-dispatch on getter result, then release it
+#include "types/Setting.h"
+#include "types/GameSettingCollection.h"
+struct Setting;
+extern "C" void* GameSettingCollection_GetSingleton(void);  // 1401499e0
+extern "C" char vtbl_1417e0360[];
+extern "C" void* DAT_1420a8328;
+
+extern "C" void sub_141776690() {
+  try {
+    DAT_1420a8328 = vtbl_1417e0360;
+    GameSettingCollection* v = (GameSettingCollection*)GameSettingCollection_GetSingleton();
+    v->Remove((void*)&DAT_1420a8328);
+    ((Setting*)&DAT_1420a8328)->Destroy();
+  } catch (...) {
+    throw;
+  }
+}

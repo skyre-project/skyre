@@ -1,0 +1,8 @@
+// name: BSImagespaceShaderDepthOfField::~BSImagespaceShaderDepthOfField`adjustor{16}'  // src: GUESS (confidence: high) (slot 0 of BSImagespaceShaderDepthOfField's vtable for its +0x10 subobject (RTTI); adjustor thunk: this-0x10 then jmp sub_1415081c0 = BSImagespaceShaderDepthOfField::~BSImagespaceShaderDepthOfField)
+// sub_141507288: adjustor thunk (-0x10) to sub_1415081c0
+#include "types/BSImagespaceShaderDepthOfField.h"
+#include "skd_derived.h"
+
+extern "C" BSImagespaceShaderDepthOfField* sub_141507288(NiBoneMatrixSetterI* a1, char a2) {
+    return (BSImagespaceShaderDepthOfField*)SKD_DERIVED(BSImagespaceShaderDepthOfField, a1)->DeletingDtor(a2);
+}

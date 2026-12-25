@@ -1,0 +1,242 @@
+// SkyrimScript__QuestMgrInternal__WaitingOnQuestStartScripts: the methods of the class, one per function of the original (docs/code-layout.md).
+// Layout: types/SkyrimScript__QuestMgrInternal__WaitingOnQuestStartScripts.h
+#include "types/SkyrimScript__QuestMgrInternal__WaitingOnQuestStartScripts.h"
+#include "polymorphic_object.h"
+#include "types/BSScript__IVirtualMachine.h"
+#include "types/SkyrimScript__QuestCallbackMgr.h"
+#include "types/TESForm.h"
+#include <windows.h>
+#include <intrin.h>
+#include <stdint.h>
+#include <stddef.h>
+#include "global_names.h"  // global names
+namespace {
+// Struct_1409c83f0_RefPtr_cur: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_1409c83f0_RefPtr_cur {
+    unsigned char _pad_0[0x10];
+    unsigned char unk10[0x8];  // 10
+};
+static_assert(sizeof(Struct_1409c83f0_RefPtr_cur) == 0x18, "Struct_1409c83f0_RefPtr_cur layout");
+}
+namespace {
+// Struct_1409c83f0_data: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1409c83f0_data {
+    unsigned char _pad_0[0x10];
+    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1409c83f0_data) == 0x18, "Struct_1409c83f0_data layout");
+}
+namespace {
+// Struct_1409c83f0_unk08_el: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1409c83f0_unk08_el {
+    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char _pad_8[0x10];
+};
+static_assert(sizeof(Struct_1409c83f0_unk08_el) == 0x18, "Struct_1409c83f0_unk08_el layout");
+}
+namespace {
+// Struct_1409c83f0_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1409c83f0_obj {
+    unsigned char _pad_0[0x8];
+    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1409c83f0_obj) == 0x10, "Struct_1409c83f0_obj layout");
+}
+namespace {
+// Struct_1409c83f0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1409c83f0_p {
+    long unk00;  // 00
+    unsigned char _pad_4[0x10];
+    unsigned int unk14;                 // 14
+    unsigned int unk18;                 // 18
+};
+static_assert(sizeof(Struct_1409c83f0_p) == 0x1C, "Struct_1409c83f0_p layout");
+}
+namespace {
+// Struct_1409c83f0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1409c83f0_a1 {
+    unsigned char _pad_0[0x8];
+    Struct_1409c83f0_unk08_el* unk08;  // 08
+    unsigned char _pad_10[0x8];
+    unsigned int unk18;  // 18
+    unsigned char _pad_1C[0x4];
+};
+static_assert(sizeof(Struct_1409c83f0_a1) == 0x20, "Struct_1409c83f0_a1 layout");
+}
+namespace {
+// Struct_1409c83f0_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1409c83f0_arr {
+    Struct_1409c83f0_data* unk00;  // 00
+    unsigned char _pad_8[0x8];
+    unsigned int unk10;  // 10
+    unsigned char _pad_14[0x4];
+};
+static_assert(sizeof(Struct_1409c83f0_arr) == 0x18, "Struct_1409c83f0_arr layout");
+}
+namespace {
+struct Variant {
+    uint64_t type;
+    uint64_t val;
+};
+}
+extern "C" char* DAT_1432590b0;
+extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" void** BSAutoLock_BSSpinLock_ctor(void** guard, volatile unsigned long* lock);  // 140199fa0
+extern "C" char TESQuest_SetStage(char* a1, unsigned short a2);  // 1403d0dc0
+extern "C" bool GameScript_QuestCallbackMgr_WaitForQuestStage(char* a1, unsigned int a2, unsigned int a3, unsigned int a4, void* a5);  // 1409c6480
+extern "C" long long RemoveEntryByValue(char* a1, int a2, int a3);  // 1409c8bb0
+extern "C" void ScatterTable_Clear_cae60(char* a1);  // 1409cae60
+extern "C" bool sub_1409cb510(char* a1, unsigned* a2, volatile long** a3);
+extern "C" bool BSTHashMap_Erase_cc6d0(char* a1, unsigned* a2);  // 1409cc6d0
+extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
+extern "C" void BSScript_Variable_Cleanup(Variant* v);  // 141491a00
+extern "C" void operator_delete_sized(void* p, size_t size);  // 1415a743c
+// 1415a743c
+namespace {
+
+struct Entry {
+    unsigned char flag;
+    unsigned int field4;
+    unsigned int field8;
+    void* obj;
+};
+
+struct LockGuard {
+    volatile unsigned long* lock;
+    __forceinline LockGuard(volatile unsigned long* l) {
+        BSAutoLock_BSSpinLock_ctor((void**)&lock, l);
+    }
+    __forceinline ~LockGuard() {
+        volatile unsigned long* l = lock;
+        if (l) {
+            _mm_lfence();
+            if (*l == GetCurrentThreadId()) {
+                if (l[1] == 1) {
+                    *l = 0;
+                    _mm_mfence();
+                    _InterlockedCompareExchange((volatile long*)&l[1], 0, 1);
+                } else {
+                    _InterlockedDecrement((volatile long*)&l[1]);
+                }
+            }
+        }
+    }
+};
+
+struct RefPtr {
+    volatile long* p;
+    __forceinline RefPtr() : p(nullptr) {}
+    __forceinline ~RefPtr() {
+        volatile long* ptr = p;
+        if (ptr && _InterlockedExchangeAdd(ptr, -1) == 1) {
+            volatile long* cur = p;
+            ScatterTable_Clear_cae60((char*)((Struct_1409c83f0_RefPtr_cur*)cur)->unk10);
+            operator_delete_sized((void*)cur, 0x38);
+        }
+    }
+};
+
+struct TagScope {
+    unsigned old;
+    __forceinline TagScope(unsigned tag) {
+        old = core1_tlsAllocTag;
+        core1_tlsAllocTag = tag;
+    }
+    __forceinline ~TagScope() {
+        core1_tlsAllocTag = old;
+    }
+};
+
+struct ScopedVariant {
+    Variant v;
+    __forceinline ScopedVariant(bool b) {
+        uint64_t t = 0;
+        *(unsigned int*)&t = 5;
+        v.type = t;
+        v.val = (unsigned char)b;
+    }
+    __forceinline ~ScopedVariant() {
+        BSScript_Variable_Cleanup(&v);
+    }
+};
+
+}
+
+// sub_1409c83f0  name: SkyrimScript::QuestMgrInternal::WaitingOnQuestStartScripts::ResumeAllScripts  // src: LE_MAP (?ResumeAllScripts@WaitingOnQuestStartScripts@QuestMgrInternal@SkyrimScript@@QAEXPAVTESQuest@@_N1@Z, best candidate within its source file (tools: small pool), confidence: medium: score 8.8, 3.3 above the next one)
+// sub_1409c83f0: processes pending script query entries, updating or invoking completion callbacks, then clears the array
+void SkyrimScript__QuestMgrInternal__WaitingOnQuestStartScripts::ResumeAllScripts(TESForm* a2, bool a3, bool a4) {
+    SKD_FN(1409c83f0);
+    Struct_1409c83f0_a1* a1 = (Struct_1409c83f0_a1*)this;
+    unsigned int idx = 0;
+    if (a1->unk18 != 0) {
+        bool not_a4 = !a4;
+        do {
+            Entry* entry = (Entry*)(a1->unk08)[(size_t)idx].unk00;
+            unsigned int f4 = entry->field4;
+            bool res = not_a4;
+
+            if (!a2 || !a3 || a4) {
+                goto invoke_vfunc;
+            }
+            if (entry->flag == 0) {
+                res = true;
+                goto invoke_vfunc;
+            }
+            res = GameScript_QuestCallbackMgr_WaitForQuestStage(GameScript_QuestCallbackMgr_pInstance, a2->formID, f4, entry->field8, entry->obj);
+            if (!res) {
+                goto invoke_vfunc;
+            }
+            res = TESQuest_SetStage((char*)a2, f4);
+            if (!res) {
+                unsigned int key = a2->formID;
+                unsigned int f8 = entry->field8;
+                SkyrimScript__QuestCallbackMgr* mgr = (SkyrimScript__QuestCallbackMgr*)GameScript_QuestCallbackMgr_pInstance;
+                {
+                    LockGuard guard((volatile unsigned long*)&mgr->unk58);  // src: GUESS (confidence: low) (read off the code: member SkyrimScript__QuestCallbackMgr)
+                    RefPtr item;
+                    clib::BSTScatterTable* map = &mgr->unk60;  // src: GUESS (confidence: low) (read off the code: map -> clib::BSTScatterTable)
+                    bool found = sub_1409cb510((char*)map, &key, &item.p);
+                    volatile Struct_1409c83f0_p* p = (Struct_1409c83f0_p*)item.p;
+                    if (found && p) {
+                        TagScope tag(0x14);
+                        RemoveEntryByValue((char*)p, f4, f8);
+                        if (*(unsigned int*)&p->unk14 == *(unsigned int*)&p->unk18) {
+                            BSTHashMap_Erase_cc6d0((char*)map, &key);
+                        }
+                    }
+                }
+                goto invoke_vfunc;
+            }
+            goto next_iter;
+
+        invoke_vfunc: {
+            void* obj = entry->obj;
+            ScopedVariant var(res);
+            ((BSScript__IVirtualMachine*)obj)->ReturnFromLatent(entry->field8, &var.v);
+        }
+
+        next_iter:
+            ++idx;
+        } while (idx < a1->unk18);
+    }
+
+    Struct_1409c83f0_arr* arr = (Struct_1409c83f0_arr*)&a1->unk08;
+    Struct_1409c83f0_data* data = arr->unk00;
+    if (data) {
+        unsigned int count = a1->unk18;
+        if (count) {
+            void** pObj = (void**)&data->unk10;
+            size_t rem = count;
+            do {
+                Struct_1409c83f0_obj* obj = (Struct_1409c83f0_obj*)*pObj;
+                if (obj && _InterlockedExchangeAdd((volatile long*)obj->unk08, -1) == 1) {
+                    ((PolymorphicObject*)obj)->DeletingDtor(1);
+                }
+                pObj += 3;
+                --rem;
+            } while (rem);
+        }
+        BSTArrayHeapAllocator_Deallocate((void**)arr);
+        arr->unk10 = 0;
+    }
+}

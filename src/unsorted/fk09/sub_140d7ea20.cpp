@@ -1,0 +1,37 @@
+// name: BSTHashMap_ReserveForInsert  // src: GUESS (confidence: medium) (null table gets capacity 8; otherwise load-factor check count*5 > cap*4+4 triggers resize to 2*mask+)
+// sub_140d7ea20: hash table grow/reserve check before insertion
+#include "types/Struct_140cfe3d0.h"
+
+namespace {
+struct Struct_140d7ea20_p;
+}
+
+namespace {
+// Struct_140d7ea20_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140d7ea20_a1 {
+    Struct_140d7ea20_p* unk00;  // 00
+};
+static_assert(sizeof(Struct_140d7ea20_a1) == 0x8, "Struct_140d7ea20_a1 layout");
+}
+
+namespace {
+// Struct_140d7ea20_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140d7ea20_p {
+    unsigned long long unk00;           // 00
+    unsigned long long unk08;           // 08
+};
+static_assert(sizeof(Struct_140d7ea20_p) == 0x10, "Struct_140d7ea20_p layout");
+}
+extern "C" void BSTScatterTable_Resize_84290(void* a1, void* a2, unsigned long long a3);  // 140d84290
+
+extern "C" void sub_140d7ea20(Struct_140d7ea20_a1* object /* src: GUESS (low) */, Struct_140cfe3d0* a2) {
+    Struct_140d7ea20_p* p = object->unk00;
+    if (!p) {
+        BSTScatterTable_Resize_84290(object, a2, 8);
+        return;
+    }
+    unsigned long long mask = p->unk08;
+    if (5 * p->unk00 > 4 * mask + 4) {
+        BSTScatterTable_Resize_84290(object, a2, 2 * mask + 2);
+    }
+}

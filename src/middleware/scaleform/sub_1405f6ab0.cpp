@@ -1,0 +1,89 @@
+// name: BNETRequester::CancelRequest  // src: GUESS (confidence: medium) (takes a request out of the list by its handle and drops its reference)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_1405f6ab0: locked lookup/unlink of a keyed node in a1's list (refcounted payload handoff), returns bool.
+#include "types/Struct_1405f3e70.h"
+#include "types/Struct_1405f3c30.h"
+#include <intrin.h>
+#include <windows.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_1405f6ab0_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1405f6ab0_v9 {
+    unsigned char _pad_0[0x8];
+    int unk08;  // 08
+};
+static_assert(sizeof(Struct_1405f6ab0_v9) == 0xC, "Struct_1405f6ab0_v9 layout");
+}
+
+namespace {
+// Struct_1405f6ab0_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1405f6ab0_a1 {
+    unsigned char _pad_0[0x10];
+    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1405f6ab0_a1) == 0x20, "Struct_1405f6ab0_a1 layout");
+}
+
+extern "C" unsigned char FileStreamRequests_Cancel(char* a);  // 1405fe6a0
+extern "C" void* sub_1405fcc20(void* p, char a2);
+extern "C" void sub_1405fccb0(char* key, void* pair, char* out);
+extern "C" void BSPlatform_BSBethesdaPlatform_CancelRequest_Thunk(char* a, char* b);  // 141257f70
+extern "C" char* DAT_1431e0138;
+
+namespace {
+struct CsGuard {
+    CRITICAL_SECTION* p;
+    ~CsGuard() {
+        if (p)
+            LeaveCriticalSection(p);
+    }
+};
+}
+
+extern "C" unsigned char sub_1405f6ab0(Struct_1405f3c30* self /* src: GUESS (medium) */, char* a2) {
+    unsigned char r = FileStreamRequests_Cancel(a2);
+    if (r)
+        return r;
+    CsGuard g;
+    g.p = (CRITICAL_SECTION*)((Struct_1405f6ab0_a1*)self)->unk18;
+    EnterCriticalSection(g.p);
+    --*(int*)&self->unk40;
+    Struct_1405f3e70* unk08 = (Struct_1405f3e70*)self->unk08;
+    Struct_1405f3e70* previousEntry = 0;
+    unsigned char result;
+    if (unk08) {
+        while ((char*)unk08->unk30 != a2) {
+            previousEntry = unk08;
+            unk08 = (Struct_1405f3e70*)unk08->unk48;
+            if (!unk08)
+                goto LABEL_5;
+        }
+        if (unk08->unk38) {
+            unsigned long long v11[2];
+            _mm_storeu_si128((__m128i*)v11, _mm_setzero_si128());
+            Struct_1405f6ab0_v9* unk40 = (Struct_1405f6ab0_v9*)unk08->unk40;
+            if (unk40) {
+                _InterlockedIncrement((volatile long*)&unk40->unk08);
+                g.p = (CRITICAL_SECTION*)((Struct_1405f6ab0_a1*)self)->unk18;
+            }
+            v11[0] = (unsigned long long)unk08->unk38;
+            v11[1] = (unsigned long long)unk08->unk40;
+            sub_1405fccb0((char*)unk08->unk30, v11, (char*)((Struct_1405f6ab0_a1*)self)->unk10);
+        } else {
+            BSPlatform_BSBethesdaPlatform_CancelRequest_Thunk(g_pBSPlatform_BSBethesdaPlatform, 0);
+        }
+        char* unk48 = (char*)unk08->unk48;
+        if (previousEntry)
+            previousEntry->unk48 = unk48;
+        else
+            self->unk08 = unk48;
+        sub_1405fcc20(unk08, 1);
+        result = 1;
+    } else {
+    LABEL_5:
+        result = 0;
+    }
+    return result;
+}

@@ -1,0 +1,250 @@
+// name: UserContentManager::StartSearch  // src: GUESS (confidence: medium) (loops over registered providers, runs each provider's search callbacks, stores results into a2 array)
+// sub_1412c0be0: initiates platform user-content search requests across registered providers
+#include <stdint.h>
+#include <intrin.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_1412c0be0_arr1_2: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1412c0be0_arr1_2 {
+    unsigned char _pad_0[0x10];
+    unsigned int unk10;  // 10
+};
+static_assert(sizeof(Struct_1412c0be0_arr1_2) == 0x14, "Struct_1412c0be0_arr1_2 layout");
+}
+
+namespace {
+// Struct_1412c0be0_arr1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1412c0be0_arr1 {
+    unsigned char _pad_0[0x8];
+    unsigned int unk08;  // 08
+};
+static_assert(sizeof(Struct_1412c0be0_arr1) == 0xC, "Struct_1412c0be0_arr1 layout");
+}
+
+namespace {
+// Struct_1412c0be0_arr2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1412c0be0_arr2 {
+    unsigned char _pad_0[0x8];
+    unsigned int unk08;  // 08
+};
+static_assert(sizeof(Struct_1412c0be0_arr2) == 0xC, "Struct_1412c0be0_arr2 layout");
+}
+
+namespace {
+// Struct_1412c0be0_ptr1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1412c0be0_ptr1 {
+    unsigned char _pad_0[0x58];
+    unsigned long long unk58;           // 58
+    unsigned char unk60[0x8];           // 60  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1412c0be0_ptr1) == 0x68, "Struct_1412c0be0_ptr1 layout");
+}
+
+namespace {
+// Struct_1412c0be0_ptr2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1412c0be0_ptr2 {
+    unsigned char _pad_0[0x58];
+    unsigned long long unk58;           // 58
+    unsigned char unk60[0x8];           // 60  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1412c0be0_ptr2) == 0x68, "Struct_1412c0be0_ptr2 layout");
+}
+
+namespace {
+// Struct_1412c0be0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1412c0be0_a1 {
+    unsigned char _pad_0[0x8];
+    unsigned long long unk08;  // 08
+    unsigned char _pad_10[0x8];
+    unsigned int unk18;  // 18
+    unsigned char _pad_1C[0x4];
+};
+static_assert(sizeof(Struct_1412c0be0_a1) == 0x20, "Struct_1412c0be0_a1 layout");
+}
+
+namespace {
+// Struct_1412c0be0_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1412c0be0_a3 {
+    unsigned char _pad_0[0x8];
+    unsigned long long unk08;           // 08
+    unsigned int unk10;                 // 10
+    unsigned char _pad_14[0x4];
+};
+static_assert(sizeof(Struct_1412c0be0_a3) == 0x18, "Struct_1412c0be0_a3 layout");
+}
+
+namespace {
+// Struct_1412c0be0_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1412c0be0_a2 {
+    unsigned long long unk00;           // 00
+    unsigned long long unk08;           // 08
+};
+static_assert(sizeof(Struct_1412c0be0_a2) == 0x10, "Struct_1412c0be0_a2 layout");
+}
+
+struct IAllocatorFunctor {
+    void* vtbl;
+    void* data;
+};
+
+extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
+extern "C" void BSTArray_BSString_dtor(char* self);  // 140144690
+extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
+extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
+extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
+extern "C" unsigned char BSPlatform_BNet_FillCategorySearch(char* a1, char* a2, char* a3);  // 1412c00e0
+extern "C" uint64_t* BSPlatform_BNet_ContentQuery_Make(uint64_t* a1, long long a2, int a3, ...);  // 1412c0f10
+
+extern "C" char vtbl_1417e1408[];
+extern "C" char vtbl_1417e16e8[];
+extern "C" int DAT_141acdecc;
+extern "C" char vtbl_141adeb00[];
+extern "C" char vtbl_141adeb38[];
+
+namespace {
+
+struct BSStringPart {
+    void* data;
+    uint32_t len;
+    uint32_t pad;
+    __forceinline BSStringPart() : data(nullptr), len(0) {}
+    __forceinline ~BSStringPart() { FreeBlockAndNull(&data); }
+};
+
+struct Sub58Part {
+    char buf[16];
+    __forceinline Sub58Part() { BSTArrayHeapAllocator_ctor(buf); }
+    __forceinline ~Sub58Part() { BSTArray_BSString_dtor(buf); }
+};
+
+struct Sub48Part {
+    char buf[8];
+    __forceinline Sub48Part() { BSTArrayBase_ctor(buf); }
+};
+
+struct SearchQuery {
+    uint64_t f0;
+    uint64_t f8;
+    uint64_t f10;
+    uint32_t f18;
+    uint32_t pad1C;
+    uint64_t pad20;
+    BSStringPart s28;
+    BSStringPart s38;
+    Sub58Part p48;
+    Sub48Part p58;
+
+    __forceinline SearchQuery()
+        : f0(1), f8((int64_t)kInt32_100_copy2), f10(~0ULL), f18(0xFFFFFFFFu), s28(), s38(), p48(), p58() {}
+};
+
+struct AllocFunctorScope : IAllocatorFunctor {
+    __forceinline AllocFunctorScope(void* arr) {
+        vtbl = vtbl_1417e16e8;
+        data = arr;
+    }
+    __forceinline ~AllocFunctorScope() {
+        vtbl = vtbl_1417e1408;
+    }
+};
+
+struct FuncStorage {
+    char storage[0x38];
+    void* impl;
+};
+
+struct CallbackArg {
+    void* vtbl;
+    uint64_t p0;
+    uint64_t p1;
+    uint64_t pad[4];
+    void* self;
+};
+
+}  // namespace
+
+extern "C" uint64_t* sub_1412c0be0(Struct_1412c0be0_a1* a1, Struct_1412c0be0_a2* a2, Struct_1412c0be0_a3* a3, FuncStorage* a4) {
+    int mode = 0;
+    switch (a3->unk10) {
+    case 2:
+    case 3:
+        mode = 1;
+        break;
+    case 12:
+        mode = 3;
+        break;
+    case 13:
+        mode = 4;
+        break;
+    }
+
+    FuncStorage cbCopy;
+    cbCopy.impl = nullptr;
+    if (a4->impl) {
+        cbCopy.impl = (*(void* (**)(void*, void*))(*(uint64_t*)a4->impl))(a4->impl, &cbCopy);
+    }
+
+    BSPlatform_BNet_ContentQuery_Make((uint64_t*)a2, (long long)&cbCopy, mode, a3->unk08, "Search");
+
+    uint32_t i = 0;
+    if (a1->unk18 > 0) {
+        do {
+            void* provider = *(void**)(a1->unk08 + 8ULL * i);
+            SearchQuery query;
+            if (BSPlatform_BNet_FillCategorySearch((char*)a1, (char*)a3, (char*)&query)) {
+                uint64_t ref1 = a2->unk08;
+                if (ref1) {
+                    _InterlockedIncrement((volatile long*)(ref1 + 8));
+                    ref1 = a2->unk08;
+                }
+                Struct_1412c0be0_ptr1* ptr1 = (Struct_1412c0be0_ptr1*)a2->unk00;
+                CallbackArg cb1;
+                cb1.vtbl = vtbl_141adeb00;
+                cb1.p0 = (uint64_t)ptr1;
+                cb1.p1 = ref1;
+                cb1.self = &cb1;
+                uint64_t res1 = (*(uint64_t (**)(void*, SearchQuery*, CallbackArg*))(*(uint64_t*)provider + 0x30))(provider, &query, &cb1);
+                {
+                    Struct_1412c0be0_arr1* arr1 = (Struct_1412c0be0_arr1*)&ptr1->unk60;
+                    AllocFunctorScope fn1(((char*)arr1));
+                    unsigned idx1 = BSTArrayBase_AddUninitialized(&((Struct_1412c0be0_arr1_2*)arr1)->unk10, &fn1, arr1->unk08, 8u);
+                    if (idx1 != 0xFFFFFFFFu) {
+                        *(uint64_t*)(*(uint64_t*)arr1 + 8ULL * idx1) = res1;
+                    }
+                }
+                ptr1->unk58 = res1;
+
+                uint64_t ref2 = a2->unk08;
+                if (ref2) {
+                    _InterlockedIncrement((volatile long*)(ref2 + 8));
+                    ref2 = a2->unk08;
+                }
+                Struct_1412c0be0_ptr2* ptr2 = (Struct_1412c0be0_ptr2*)a2->unk00;
+                CallbackArg cb2;
+                cb2.vtbl = vtbl_141adeb38;
+                cb2.p0 = (uint64_t)ptr2;
+                cb2.p1 = ref2;
+                cb2.self = &cb2;
+                uint64_t res2 = (*(uint64_t (**)(void*, SearchQuery*, CallbackArg*))(*(uint64_t*)provider + 0x28))(provider, &query, &cb2);
+                {
+                    Struct_1412c0be0_arr2* arr2 = (Struct_1412c0be0_arr2*)&ptr2->unk60;
+                    AllocFunctorScope fn2(((char*)arr2));
+                    unsigned idx2 = BSTArrayBase_AddUninitialized(&((Struct_1412c0be0_arr1_2*)arr2)->unk10, &fn2, arr2->unk08, 8u);
+                    if (idx2 != 0xFFFFFFFFu) {
+                        *(uint64_t*)(*(uint64_t*)arr2 + 8ULL * idx2) = res2;
+                    }
+                }
+                ptr2->unk58 = res2;
+            }
+            ++i;
+        } while (i < a1->unk18);
+    }
+
+    if (a4->impl) {
+        (*(void (**)(void*, bool))(*(uint64_t*)a4->impl + 0x20))(a4->impl, a4->impl != (void*)a4);
+        a4->impl = nullptr;
+    }
+
+    return (uint64_t*)a2;
+}

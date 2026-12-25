@@ -1,0 +1,59 @@
+// name: hkgpMesh::collideConvexShape  // src: GUESS (confidence: medium) (asks the shape for its box and tests the triangles of the tree that overlap, with a CollideShapeTriangle callback)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_141147180: builds a CollideShapeTriangle context on the stack, queries a2 via vfunc +0x18, runs sub_14113bf30 on this+0x50, returns ctx.flag.
+#include <windows.h>
+#include <intrin.h>
+#include <string.h>
+#include <stdint.h>
+#include <stddef.h>
+
+namespace {
+// Struct_141147180_v5: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_141147180_v5 {
+    unsigned char _pad_0[0x18];
+    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_141147180_v5) == 0x20, "Struct_141147180_v5 layout");
+}
+
+namespace {
+// Struct_141147180_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141147180_a1 {
+    unsigned char _pad_0[0x40];
+    void* unk40;  // 40
+    unsigned char _pad_48[0x8];
+    unsigned char unk50[0x8];  // 50  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_141147180_a1) == 0x58, "Struct_141147180_a1 layout");
+}
+
+extern "C" char DAT_141a98fc0[];
+extern "C" void sub_14113bf30(void* a, void* b, void* c);
+
+namespace {
+struct TriCtx {
+    void* vt;
+    float t;
+    void* pa;
+    void* pb;
+    void* pc;
+    unsigned char flag;
+    char f2;
+};
+}
+
+extern "C" unsigned char sub_141147180(Struct_141147180_a1* self /* src: GUESS (medium) */, void** a2, float value /* src: GUESS (low) */, char a4) {
+    unsigned char buf[32];
+    TriCtx ctx;
+    ctx.pb = a2;
+    ctx.t = value;
+    ctx.vt = DAT_141a98fc0;
+    ctx.pa = self->unk40;
+    Struct_141147180_v5* shapeVtable = (Struct_141147180_v5*)*a2;
+    ctx.pc = 0;
+    ctx.flag = 0;
+    ctx.f2 = a4;
+    void* container = (*(void* (**)(void*, void*))shapeVtable->unk18)(a2, buf);
+    sub_14113bf30(&self->unk50, container, &ctx);
+    return ctx.flag;
+}

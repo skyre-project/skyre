@@ -1,0 +1,44 @@
+// name: AnimationSaveData::~AnimationSaveData  // src: GUESS (confidence: medium) (destroys the 12 scrap arrays and tables that the constructor sub_140bd74b0 makes)
+
+namespace {
+// Struct_140bd9100_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140bd9100_a1 {
+    unsigned char _pad_0[0x20];
+    unsigned char unk20[0x20];          // 20  src: SHAPE (embedded object: address only)
+    unsigned char unk40[0x20];          // 40  src: SHAPE (embedded object: address only)
+    unsigned char unk60[0x20];          // 60  src: SHAPE (embedded object: address only)
+    unsigned char unk80[0x20];          // 80  src: SHAPE (embedded object: address only)
+    unsigned char unkA0[0x20];          // A0  src: SHAPE (embedded object: address only)
+    unsigned char unkC0[0x20];          // C0  src: SHAPE (embedded object: address only)
+    unsigned char unkE0[0x20];          // E0  src: SHAPE (embedded object: address only)
+    unsigned char unk100[0x20];         // 100  src: SHAPE (embedded object: address only)
+    unsigned char unk120[0x20];         // 120  src: SHAPE (embedded object: address only)
+    unsigned char unk140[0x20];         // 140  src: SHAPE (embedded object: address only)
+    unsigned char unk160[0x8];          // 160  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140bd9100_a1) == 0x168, "Struct_140bd9100_a1 layout");
+}
+struct Cont23;
+extern "C" void BSScrapArray_32_byte_named_items_dtor(void* p);  // 140bd7a60
+extern "C" void BSScrapArray_16_byte_named_items_dtor(void* p);  // 140bd7950
+extern "C" void BSTArray_dtor_d7bf0(void* p);  // 140bd7bf0
+extern "C" void BSScrapArray_NamePairRecord0x20_dtor(void* p);  // 140bd7ae0
+extern "C" void BSScrapArray_160_byte_named_items_dtor(void* p);  // 140bd7b70
+extern "C" void BSScrapArray_NamedRecord0x48_dtor(void* p);  // 140bd79d0
+extern "C" void BSScrapArray_Record0x28_dtor(Cont23* s);  // 140bd7d50
+extern "C" void BSScrapArray_NamedValue0x10_dtor(void* p);  // 140bd7c70
+extern "C" long long sub_140bd9100(Struct_140bd9100_a1* a1) {
+    BSScrapArray_32_byte_named_items_dtor(&a1->unk160);
+    BSScrapArray_160_byte_named_items_dtor(&a1->unk140);
+    BSTArray_dtor_d7bf0(&a1->unk120);
+    BSScrapArray_NamedValue0x10_dtor(&a1->unk100);
+    BSScrapArray_NamedRecord0x48_dtor(&a1->unkE0);
+    BSScrapArray_16_byte_named_items_dtor(&a1->unkC0);
+    BSScrapArray_16_byte_named_items_dtor(&a1->unkA0);
+    BSScrapArray_Record0x28_dtor((Cont23*)&a1->unk80);
+    BSScrapArray_NamedValue0x10_dtor(&a1->unk60);
+    BSScrapArray_16_byte_named_items_dtor(&a1->unk40);
+    BSScrapArray_16_byte_named_items_dtor(&a1->unk20);
+    BSScrapArray_NamePairRecord0x20_dtor(a1);
+    return 0;
+}

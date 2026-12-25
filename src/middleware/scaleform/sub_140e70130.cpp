@@ -1,0 +1,68 @@
+// name: GFxFontCacheManagerImpl::ReleaseBatchPackage  // src: SCALEFORM_SDK (called from a matched function 0.974, 2 matched callees agree; declared void GFxFontCacheManagerImpl::ReleaseBatchPackage(GFxBatchPackage *))
+// Critical-section-guarded node unlink/relink on the list headed at this+0x70 (CS at this+0xeb0).
+#include "types/GFxFontCacheManagerImpl.h"
+#include "types/GFxBatchPackage.h"
+#include <windows.h>
+#include <stdint.h>
+
+namespace {
+// Struct_140e70130_node_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140e70130_node_b {
+    unsigned char _pad_0[0x8];
+    unsigned char unk08[0x8];  // 08
+};
+}
+
+namespace {
+// Struct_140e70130_node_2: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140e70130_node_2 {
+    unsigned char _pad_0[0x8];
+    unsigned long long unk08;  // 08
+};
+static_assert(sizeof(Struct_140e70130_node_2) == 0x10, "Struct_140e70130_node_2 layout");
+}
+
+namespace {
+// Struct_140e70130_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140e70130_base {
+    unsigned char _pad_0[0x70];
+    unsigned char unk70[0xE40];         // 70  src: SHAPE (embedded object: address only)
+    unsigned char unkEB0[0x8];          // EB0  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140e70130_base) == 0xEB8, "Struct_140e70130_base layout");
+}
+
+namespace {
+// Struct_140e70130_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140e70130_node {
+    unsigned long long unk00;           // 00
+    unsigned long long unk08;           // 08
+    unsigned long long unk10;           // 10
+    unsigned long long unk18;           // 18
+};
+static_assert(sizeof(Struct_140e70130_node) == 0x20, "Struct_140e70130_node layout");
+}
+
+extern "C" void GFxBatchPackageData_delete(void* p, int flag);  // 140e6df20
+
+extern "C" void sub_140e70130(GFxFontCacheManagerImpl* self, GFxBatchPackage* a2) {
+    GFxBatchPackage* node = a2;
+    Struct_140e70130_base* base = (Struct_140e70130_base*)self;
+    EnterCriticalSection((LPCRITICAL_SECTION)&base->unkEB0);
+    if (node) {
+        void* v4 = node->Package;
+        if ((void*)node->Owner == self) {
+            if (v4)
+                GFxBatchPackageData_delete(v4, 1);
+            *(ULONG_PTR*)&((Struct_140e70130_node_b*)(*(unsigned long long*)node))->unk08[0] = ((Struct_140e70130_node_2*)node)->unk08;
+            *(ULONG_PTR*)((Struct_140e70130_node_2*)node)->unk08 = *(unsigned long long*)node;
+            (*(unsigned long long*)node) = *(ULONG_PTR*)&base->unk70;
+            *(ULONG_PTR*)&base->unk70 = (ULONG_PTR)node;
+        } else {
+            if (v4)
+                GFxBatchPackageData_delete(v4, 1);
+            node->Package = 0;
+        }
+    }
+    LeaveCriticalSection((LPCRITICAL_SECTION)&base->unkEB0);
+}

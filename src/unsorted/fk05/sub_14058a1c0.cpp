@@ -1,0 +1,294 @@
+// name: QuestObjectiveEntry::InitFromRecord  // src: GUESS (confidence: low) (copies name string, flags, shared ptrs and array from source record into display fields; class name )
+// 2026-11-16 fix: the virtual calls written `(*(R (**)(A))obj->vtbl[N])(..)` / `(*(R (**)(A))(*(void***)obj)[N])(..)` cast the
+// slot VALUE to a pointer-to-function-pointer and dereferenced it once more (call [[vtbl+8N]]); now &slot.
+// retail control-block releases: call [rax] (destroy) / call [rax+8] (delete this).
+// sub_14058a1c0: populates quest/perk entry display data from a source record
+#include "types/MarketplaceContent.h"
+#include "types/MarketplaceContentRecord.h"
+#include <intrin.h>
+#include <stdint.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_14058a1c0_a2_2: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_14058a1c0_a2_2 {
+    unsigned char _pad_0[0x98];
+    unsigned char unk98[0x8];  // 98  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_14058a1c0_a2_2) == 0xA0, "Struct_14058a1c0_a2_2 layout");
+}
+
+namespace {
+// Struct_14058a1c0_arr_2: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_14058a1c0_arr_2 {
+    unsigned char _pad_0[0x10];
+    unsigned int unk10;  // 10
+};
+static_assert(sizeof(Struct_14058a1c0_arr_2) == 0x14, "Struct_14058a1c0_arr_2 layout");
+}
+
+namespace {
+// Struct_14058a1c0_ptr: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_14058a1c0_ptr {
+    unsigned char _pad_0[0x98];
+    char* unk98;  // 98
+};
+static_assert(sizeof(Struct_14058a1c0_ptr) == 0xA0, "Struct_14058a1c0_ptr layout");
+}
+
+namespace {
+// Struct_14058a1c0_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14058a1c0_arr {
+    unsigned char _pad_0[0x8];
+    unsigned int unk08;  // 08
+};
+static_assert(sizeof(Struct_14058a1c0_arr) == 0xC, "Struct_14058a1c0_arr layout");
+}
+
+namespace {
+// Struct_14058a1c0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_14058a1c0_a1 {
+    unsigned char _pad_0[0x50];
+    unsigned int unk50;  // 50
+    unsigned char _pad_54[0x14];
+    unsigned long long unk68;           // 68
+    unsigned long long unk70;           // 70
+    unsigned char _pad_78[0x8];
+    unsigned short unk80;  // 80
+    unsigned char _pad_82[0x7];
+    unsigned char unk89;                // 89
+    unsigned char unk8A;                // 8A
+    unsigned char unk8B;                // 8B
+    unsigned char unk8C;                // 8C
+    unsigned char unk8D;                // 8D
+    unsigned char _pad_8E[0x1];
+    unsigned char unk8F;  // 8F
+    unsigned char _pad_90[0x18];
+    void* unkA8;  // A8
+    unsigned char _pad_B0[0x8];
+    void* unkB8;  // B8
+    unsigned char _pad_C0[0x18];
+    unsigned int unkD8;  // D8
+    unsigned char _pad_DC[0x4];
+};
+static_assert(sizeof(Struct_14058a1c0_a1) == 0xE0, "Struct_14058a1c0_a1 layout");
+}
+
+namespace {
+// Struct_14058a1c0_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_14058a1c0_a2 {
+    unsigned char _pad_0[0x88];
+    void* unk88;  // 88
+    unsigned char _pad_90[0x68];
+    unsigned long long unkF8;  // F8
+    unsigned char _pad_100[0x4];
+    unsigned char unk104;               // 104
+    unsigned char unk105;               // 105
+    unsigned char _pad_106[0x6];
+    unsigned char unk10C;  // 10C
+    unsigned char _pad_10D[0x5];
+    unsigned char unk112;  // 112
+    unsigned char _pad_113[0x25];
+    unsigned long long unk138;  // 138
+    unsigned char _pad_140[0x50];
+    void* unk190;                       // 190
+    void* unk198;                       // 198
+    void* unk1A0;                       // 1A0
+    void* unk1A8;                       // 1A8
+    unsigned char _pad_1B0[0x10];
+    unsigned int unk1C0;  // 1C0
+    unsigned char _pad_1C4[0xCC];
+    unsigned long long unk290;          // 290
+    unsigned long long unk298;          // 298
+};
+static_assert(sizeof(Struct_14058a1c0_a2) == 0x2A0, "Struct_14058a1c0_a2 layout");
+}
+
+namespace {
+struct BSStr;
+struct IAllocatorFunctor;
+struct Rec {
+    unsigned int val;
+    unsigned int pad;
+    char* str;
+    void* unk;
+
+    __forceinline Rec(const Rec* o);
+    __forceinline ~Rec();
+};
+}
+
+extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
+extern "C" void* std_shared_ptr_assign_8eec0(void** a1, void** a2);  // 14058eec0
+extern "C" void DownloadQueue_Update();  // 14059bc40
+extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
+extern "C" Rec* Rec_ctor_e7ac0(Rec* self, const Rec* o);  // 140ce7ac0
+extern "C" void FreeBlockAndNull_Member08(char* a);  // 140ce7b10
+extern "C" bool sub_141257a00(char* a, const char* b);
+extern "C" void* sub_14125dfb0(char* self, unsigned long long* out, unsigned int idx);
+extern "C" void* sub_14125e360(char* a1, void** a2);
+
+extern "C" char vtbl_1417e1408[];
+extern "C" char vtbl_1417e16e8[];
+extern "C" char str_141b58020[];
+extern "C" char* DAT_1431e0138;
+
+namespace {
+__forceinline Rec::Rec(const Rec* o) {
+    Rec_ctor_e7ac0(this, o);
+}
+__forceinline Rec::~Rec() {
+    FreeBlockAndNull_Member08((char*)this);
+}
+
+struct RefBlock {
+    void** vtbl;
+    volatile long uses;
+    volatile long weaks;
+};
+
+struct SharedPtr {
+    void* ptr;
+    RefBlock* ctrl;
+
+    __forceinline SharedPtr() {}
+    __forceinline ~SharedPtr() {
+        RefBlock* c = ctrl;
+        if (c) {
+            if (_InterlockedExchangeAdd(&c->uses, -1) == 1) {
+                (*(void (**)(RefBlock*))&c->vtbl[0])(c);
+                if (_InterlockedExchangeAdd(&c->weaks, -1) == 1) {
+                    (*(void (**)(RefBlock*))&c->vtbl[1])(c);
+                }
+            }
+        }
+    }
+};
+
+struct IAllocatorFunctor {
+    void* vtbl;
+    void* alloc;
+
+    __forceinline IAllocatorFunctor(void* a) : vtbl(vtbl_1417e16e8), alloc(a) {}
+    __forceinline ~IAllocatorFunctor() { vtbl = vtbl_1417e1408; }
+};
+
+__forceinline void ReleaseCtrl(RefBlock* volatile& slot) {
+    if (slot) {
+        if (_InterlockedExchangeAdd(&slot->uses, -1) == 1) {
+            RefBlock* b = slot;
+            (*(void (**)(RefBlock*))&b->vtbl[0])(b);
+            if (_InterlockedExchangeAdd(&b->weaks, -1) == 1) {
+                (*(void (**)(RefBlock*))&slot->vtbl[1])(slot);
+            }
+        }
+    }
+}
+}
+
+extern "C" void sub_14058a1c0(MarketplaceContent* a1, MarketplaceContentRecord* a2) {
+    const char* defStr = str_141b58020;
+    {
+        Rec rec((const Rec*)((Struct_14058a1c0_a2_2*)a2)->unk98);
+        a1->unk50 = rec.val;
+        const char* s = defStr;
+        if (rec.str)
+            s = rec.str;
+        BSString_Set_0d710((BSStr*)&a1->unk58, s, 0);
+    }
+
+    (a1->unk70) = a2->unk138;
+    a1->unk89 = a2->unk10C;
+    (a1->unk8F) = a2->unk112;
+    if (a2->unk298 > 0)
+        a1->unk8B = a2->unk105;
+    else
+        a1->unk8B = a2->unk104;
+    a1->unk8A = a2->unk104;
+    a1->unk68 = a2->unk290;
+
+    const char* s88 = (const char*)a2->unk88;
+    const char* arg = defStr;
+    if (s88)
+        arg = s88;
+    if (sub_141257a00(g_pBSPlatform_BSBethesdaPlatform, arg)) {
+        const char* s88_2 = (const char*)a2->unk88;
+        const char* arg2 = defStr;
+        if (s88_2)
+            arg2 = s88_2;
+        BSString_Set_0d710((BSStr*)&a1->unk98, arg2, 0);
+    }
+
+    void* obj1 = a1->unkA8;
+    if (!obj1 || !(**(bool (***)(void*))obj1)(obj1)) {  // FIX vcall0: retail `mov rax,[p]; call [rax]` = vtable slot 0, was calling the vtable pointer
+        RefBlock* c1 = (RefBlock*)a2->unk198;
+        if (c1) {
+            _InterlockedIncrement(&c1->uses);
+            c1 = (RefBlock*)a2->unk198;
+        }
+        struct {
+            void* p;
+            RefBlock* volatile c;
+        } tmp1;
+        tmp1.p = a2->unk190;
+        tmp1.c = c1;
+        std_shared_ptr_assign_8eec0(&a1->unkA8, &tmp1.p);
+        ReleaseCtrl(tmp1.c);
+    }
+
+    void* obj2 = a1->unkB8;
+    if (!obj2 || !(**(bool (***)(void*))obj2)(obj2)) {  // FIX vcall0: retail `mov rax,[p]; call [rax]` = vtable slot 0, was calling the vtable pointer
+        RefBlock* c2 = (RefBlock*)a2->unk1A8;
+        if (c2) {
+            _InterlockedIncrement(&c2->uses);
+            c2 = (RefBlock*)a2->unk1A8;
+        }
+        struct {
+            void* p;
+            RefBlock* volatile c;
+        } tmp2;
+        tmp2.p = a2->unk1A0;
+        tmp2.c = c2;
+        std_shared_ptr_assign_8eec0(&a1->unkB8, &tmp2.p);
+        ReleaseCtrl(tmp2.c);
+    }
+
+    if (a1->unkD8 == 0) {
+        unsigned int count = a2->unk1C0;
+        if (count != 0) {
+            Struct_14058a1c0_arr* arr = (Struct_14058a1c0_arr*)&a1->unkC8;
+            for (unsigned int i = 0; i < count; ++i) {
+                SharedPtr sp;
+                uint64_t* src = (uint64_t*)sub_14125dfb0((char*)a2, (unsigned long long*)&sp, i);
+                unsigned int idx;
+                {
+                    IAllocatorFunctor func(((char*)arr));
+                    idx = BSTArrayBase_AddUninitialized(&((Struct_14058a1c0_arr_2*)arr)->unk10, &func, arr->unk08, 0x10);
+                }
+                uint64_t* dst = (uint64_t*)(*(char**)arr + ((uint64_t)idx << 4));
+                dst[0] = 0;
+                dst[1] = 0;
+                dst[0] = src[0];
+                dst[1] = src[1];
+                src[0] = 0;
+                src[1] = 0;
+            }
+            defStr = str_141b58020;
+        }
+    }
+
+    if (a1->unk80 == 0) {
+        SharedPtr sp2;
+        sub_14125e360((char*)a2, &sp2.ptr);
+        if (sp2.ptr) {
+            const char* pstr = ((Struct_14058a1c0_ptr*)sp2.ptr)->unk98;
+            if (pstr)
+                defStr = pstr;
+            BSString_Set_0d710((BSStr*)&a1->unk78, defStr, 0);
+        }
+    }
+
+    a1->unk8C = 1;
+    (a1->unk8D) = a2->unkF8 != nullptr;
+    ((void (*)(char*))DownloadQueue_Update)((char*)a1);
+}

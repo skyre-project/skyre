@@ -1,0 +1,65 @@
+// name: bnet::Client::StartOperation_Shared  // src: GUESS (confidence: low) (makes a new reference to the shared object of a3 and starts the operation with it)
+// locals: src: GUESS (confidence: medium) (named from their use)
+#include <intrin.h>
+
+namespace {
+// Struct_1412fae90_c: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1412fae90_c {
+    long unk00;  // 00
+    unsigned char _pad_4[0x4];
+    int unk08;  // 08
+};
+static_assert(sizeof(Struct_1412fae90_c) == 0xC, "Struct_1412fae90_c layout");
+}
+
+namespace {
+// Struct_1412fae90_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1412fae90_v6 {
+    long unk00;  // 00
+    unsigned char _pad_4[0x4];
+    int unk08;                          // 08
+    int unk0C;                          // 0C
+};
+static_assert(sizeof(Struct_1412fae90_v6) == 0x10, "Struct_1412fae90_v6 layout");
+}
+
+namespace {
+// Struct_1412fae90_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1412fae90_a1 {
+    unsigned char _pad_0[0xB7C0];
+    unsigned char unkB7C0[0x8];  // B7C0  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1412fae90_a1) == 0xB7C8, "Struct_1412fae90_a1 layout");
+}
+// sub_1412fae90: copy-shared-ptr into member at a1+0xB7C0 via sub_141386f00, then release source control block.
+extern "C" void sub_141386f00(void* self, long long a2, void* sp);
+
+extern "C" long long sub_1412fae90(Struct_1412fae90_a1* self /* src: GUESS (medium) */, long long out /* src: GUESS (low) */, void** a3) {
+    try {
+        struct {
+            void* p;
+            volatile long* c;
+        } v8;
+        v8.p = 0;
+        v8.c = 0;
+        volatile Struct_1412fae90_c* c = (Struct_1412fae90_c*)a3[1];
+        if (c) {
+            _InterlockedIncrement((volatile long*)&c->unk08);
+            c = (Struct_1412fae90_c*)a3[1];
+        }
+        v8.p = a3[0];
+        v8.c = &c->unk00;
+        sub_141386f00(&self->unkB7C0, out, &v8);
+        volatile Struct_1412fae90_v6* controlBlock = (Struct_1412fae90_v6*)a3[1];
+        if (controlBlock) {
+            if (_InterlockedExchangeAdd((volatile long*)&controlBlock->unk08, -1) == 1) {
+                (*(void (**)(void*))(*(char**)controlBlock))((void*)controlBlock);
+                if (_InterlockedExchangeAdd((volatile long*)&controlBlock->unk0C, -1) == 1)
+                    (*(void (**)(void*))(*(char**)controlBlock + 8))((void*)controlBlock);
+            }
+        }
+        return out;
+    } catch (...) {
+        throw;
+    }
+}

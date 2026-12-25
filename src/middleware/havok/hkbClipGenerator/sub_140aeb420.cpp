@@ -1,0 +1,151 @@
+// name: hkbClipGenerator::activateInternal  // src: HAVOK_SDK (declared in hkbClipGenerator.h; puts the crop amounts and the start time into the animation control, then sorts the triggers)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_140aeb420: per-frame float state update (clamp/recompute) then tail-call sub_140aea660.
+#include <intrin.h>
+#include <windows.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140aeb420_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140aeb420_v10 {
+    unsigned char _pad_0[0x10];
+    float unk10;  // 10
+};
+static_assert(sizeof(Struct_140aeb420_v10) == 0x14, "Struct_140aeb420_v10 layout");
+}
+
+namespace {
+// Struct_140aeb420_v13: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140aeb420_v13 {
+    unsigned char _pad_0[0x10];
+    float unk10;  // 10
+};
+static_assert(sizeof(Struct_140aeb420_v13) == 0x14, "Struct_140aeb420_v13 layout");
+}
+
+namespace {
+// Struct_140aeb420_v6_unk18: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_140aeb420_v6::unk18; class not known)
+struct Struct_140aeb420_v6_unk18 {
+    unsigned char _pad_0[0x14];
+    float unk14;  // 14
+};
+static_assert(sizeof(Struct_140aeb420_v6_unk18) == 0x18, "Struct_140aeb420_v6_unk18 layout");
+}
+
+namespace {
+// Struct_140aeb420_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140aeb420_v6 {
+    unsigned char _pad_0[0x18];
+    Struct_140aeb420_v6_unk18* unk18;  // 18
+};
+static_assert(sizeof(Struct_140aeb420_v6) == 0x20, "Struct_140aeb420_v6 layout");
+}
+
+namespace {
+// Struct_140aeb420_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140aeb420_self {
+    unsigned char _pad_0[0x58];
+    float unk58;                        // 58
+    float unk5C;                        // 5C
+    unsigned char _pad_60[0x4];
+    float unk64;  // 64
+    unsigned char _pad_68[0x4];
+    float unk6C;  // 6C
+    unsigned char _pad_70[0x2];
+    unsigned char unk72;  // 72
+    unsigned char _pad_73[0x15];
+    void* unk88;  // 88
+    unsigned char _pad_90[0x20];
+    unsigned char unkB0[0x10];          // B0  src: SHAPE (embedded object: address only)
+    unsigned char unkC0[0x10];          // C0  src: SHAPE (embedded object: address only)
+    unsigned char unkD0[0x20];          // D0  src: SHAPE (embedded object: address only)
+    float unkF0;                        // F0
+    unsigned int unkF4;                 // F4
+    unsigned int unkF8;                 // F8
+    unsigned char _pad_FC[0x8];
+    unsigned char unk104;               // 104
+    unsigned char unk105;               // 105
+    unsigned char unk106;               // 106
+    unsigned char _pad_107[0x1];
+};
+static_assert(sizeof(Struct_140aeb420_self) == 0x108, "Struct_140aeb420_self layout");
+}
+
+namespace {
+// Struct_140aeb420_v5: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140aeb420_v5 {
+    unsigned char _pad_0[0x10];
+    float unk10;  // 10
+    unsigned char _pad_14[0x24];
+    void* unk38;  // 38
+    unsigned char _pad_40[0x5C];
+    float unk9C;                        // 9C
+    float unkA0;                        // A0
+    unsigned char _pad_A4[0x4];
+};
+static_assert(sizeof(Struct_140aeb420_v5) == 0xA8, "Struct_140aeb420_v5 layout");
+}
+
+extern "C" float hkbClipGenerator_getDurationLocalTime(void* self);  // 140ae9710
+extern "C" float hkbClipGenerator_computeStartTime(void* self);  // 140aea620
+extern "C" void* hkbClipGenerator_sortTriggers(void* self);  // 140aea660
+extern "C" char DAT_1419ba510[];
+extern "C" char DAT_141829440[];
+
+extern "C" void* sub_140aeb420(Struct_140aeb420_self* a1) {
+    Struct_140aeb420_self* self = a1;
+    Struct_140aeb420_v5* unk88 = (Struct_140aeb420_v5*)self->unk88;
+    float unk58 = self->unk58;
+    unk88->unk9C = unk58;
+    if (!(unk58 <= unk88->unk10))
+        unk88->unk10 = unk58;
+
+    Struct_140aeb420_v5* animationControl = (Struct_140aeb420_v5*)self->unk88;
+    Struct_140aeb420_v6* unk38 = (Struct_140aeb420_v6*)animationControl->unk38;
+    if (unk38) {
+        if (unk38->unk18) {
+            float unk5C = self->unk5C;
+            animationControl->unkA0 = unk5C;
+            float v8 = unk38->unk18->unk14 - unk5C;
+            if (v8 <= animationControl->unk10)
+                animationControl->unk10 = v8;
+        }
+    }
+
+    if (self->unk72 == 2) {
+        float timeRemaining = hkbClipGenerator_getDurationLocalTime(self);
+        Struct_140aeb420_v10* heldControl = (Struct_140aeb420_v10*)self->unk88;
+        float v11 = (float)(timeRemaining * self->unk6C) + self->unk58;
+        self->unkF0 = v11;
+        heldControl->unk10 = v11;
+    } else {
+        if (!self->unk105) {
+            float v12 = hkbClipGenerator_computeStartTime(self) + self->unk58;
+            Struct_140aeb420_v13* secondControl = (Struct_140aeb420_v13*)self->unk88;
+            self->unkF0 = v12;
+            secondControl->unk10 = v12;
+        }
+        Struct_140aeb420_v5* thirdControl = (Struct_140aeb420_v5*)self->unk88;
+        float unk9C = thirdControl->unk9C;
+        float copy = self->unkF0 - unk9C;
+        float timeRemaining = hkbClipGenerator_getDurationLocalTime(self);
+        if (self->unk64 >= 0.0f) {
+            if (copy == timeRemaining)
+                copy = 0.0f;
+        } else if (copy == 0.0f) {
+            copy = timeRemaining;
+        }
+        float unk10 = unk9C + copy;
+        self->unkF0 = unk10;
+        thirdControl->unk10 = unk10;
+    }
+
+    self->unk104 = 0;
+    (*(__m128*)&self->unkB0) = _mm_setzero_ps();
+    (*(__m128*)&self->unkC0) = *(__m128*)kVec4_0_0_0_1_copy2;
+    *(__m128*)&self->unkD0 = *(__m128*)kVec4_1;
+    self->unk106 = 0;
+    self->unkF8 = *(unsigned int*)&self->unk6C;
+    self->unkF4 = 0;
+    return hkbClipGenerator_sortTriggers(self);
+}

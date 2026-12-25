@@ -1,0 +1,52 @@
+// name: BSPlatform::SetDefaultStringIfEmpty  // src: GUESS (confidence: low) (returns early if slot at +0x4c0 is set, else clears and assigns a2 via sub_141328a50)
+// sub_14132ae00 -- if the string slot at +0x4b8 of the service object (+0x23028) is empty, reset it (+8 = 0, +0x10 = 0)
+// and assign a2 through sub_141328a50.
+// retail runs it before the main menu. From the bytes.
+
+namespace {
+// Struct_14132ae00_service_2: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_14132ae00_service_2 {
+    unsigned char _pad_0[0x4B8];
+    unsigned char unk4B8[0x8];  // 4B8  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_14132ae00_service_2) == 0x4C0, "Struct_14132ae00_service_2 layout");
+}
+
+namespace {
+// Struct_14132ae00_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14132ae00_self {
+    unsigned char _pad_0[0x23028];
+    char* unk23028;  // 23028
+};
+static_assert(sizeof(Struct_14132ae00_self) == 0x23030, "Struct_14132ae00_self layout");
+}
+
+namespace {
+// Struct_14132ae00_service: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14132ae00_service {
+    unsigned char _pad_0[0x4C0];
+    void* unk4C0;  // 4C0
+};
+static_assert(sizeof(Struct_14132ae00_service) == 0x4C8, "Struct_14132ae00_service layout");
+}
+
+namespace {
+// Struct_14132ae00_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14132ae00_slot {
+    unsigned char _pad_0[0x8];
+    void* unk08;                        // 08
+    unsigned char unk10;                // 10
+    unsigned char _pad_11[0x7];
+};
+static_assert(sizeof(Struct_14132ae00_slot) == 0x18, "Struct_14132ae00_slot layout");
+}
+extern "C" void FixedString_Append_28a50(void* slot /* src: GUESS (medium) */, const char* text /* src: GUESS (low) */);  // 141328a50
+
+extern "C" void sub_14132ae00(Struct_14132ae00_self* self, const char* text /* src: GUESS (low) */) {
+    Struct_14132ae00_service* service = (Struct_14132ae00_service*)self->unk23028;  // src: GUESS (medium)
+    if (service->unk4C0) return;  // slot already holds a value, keep it
+    Struct_14132ae00_slot* slot = (Struct_14132ae00_slot*)((Struct_14132ae00_service_2*)service)->unk4B8;  // src: GUESS (medium)
+    slot->unk08 = nullptr;
+    slot->unk10 = 0;
+    FixedString_Append_28a50(slot, text);
+}

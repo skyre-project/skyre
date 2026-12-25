@@ -1,0 +1,76 @@
+// name: GASValue::SetPropertyValue  // src: SCALEFORM_SDK (same string literals 0.645, 5 matched callees agree; declared void GASValue::SetPropertyValue(GASEnvironment *,GASObjectInterface *,GASValue const &))
+// sub_140d0da30: setter dispatch with ctx buffer push/pop and "setter method is null" error path.
+#include "types/GASEnvironment.h"
+#include "types/GASObjectInterface.h"
+#include "types/Struct_140d0da30.h"
+#include "types/GASValue.h"
+#include <windows.h>
+#include <stdint.h>
+
+extern "C" char DAT_141a23588[];
+
+extern "C" void* GASFnCall_dtor(char* self);  // 140cf3380
+extern "C" void GASPagedStack_GASValue_32_PopPage(long long* p);  // 140cf69d0
+extern "C" void GASPagedStack_GASValue_32_PushPage(long long* p);  // 140cf6b80
+extern "C" void* GASValue_ctor_0b700(char* p1, char* p2);  // 140d0b700
+extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
+extern "C" void GASEnvironment_LogScriptError(char* a1, const char* a2, ...);  // 140d2b910
+
+namespace {
+struct CtxGuard {
+    void* vt;
+    unsigned char* buf;
+    void* a3;
+    unsigned long long v16[2];
+    unsigned char flag;
+    char* ctx;
+    int one;
+    int val;
+};
+}
+
+extern "C" void sub_140d0da30(GASValue* a1, GASEnvironment* a2, GASObjectInterface* a3, GASValue* a4) {
+    if (a1->T == 9 && a2) {
+        Struct_140d0da30* obj = (Struct_140d0da30*)a1->unk08;
+        if (obj->unk38) {
+            *(long long*)&*(void**)&a2->Stack += 0x20;
+            char* p = (char*)(void*)a2->Stack;
+            unsigned char buf[32];
+            buf[0] = 0;
+            if ((unsigned long long)p >= a2->Stack_pPageEnd) {
+                GASPagedStack_GASValue_32_PushPage((long long*)&(void*)a2->Stack);
+                p = (char*)(void*)a2->Stack;
+            }
+            GASValue_ctor_0b700(p, (char*)a4);
+            int edx = a2->Stack_Pages_Size;
+            Struct_140d0da30* r8 = (Struct_140d0da30*)a1->unk08;
+            long long rcx = (long long)(void*)a2->Stack - (long long)(uint64_t)a2->Stack_pPageStart;
+            CtxGuard g;
+            g.vt = DAT_141a23588;
+            g.buf = buf;
+            g.a3 = a3;
+            g.flag = 0;
+            g.v16[0] = 0;
+            g.v16[1] = 0;
+            g.ctx = (char*)a2;
+            g.one = 1;
+            g.val = (int)(rcx >> 5) + 0x20 * edx - 0x20;
+            (*(void (**)(void*, void*, void*, int))(*(char**)(r8->unk38) + 0x50))(
+                r8->unk38, &g, r8->unk40, 0);
+            GASFnCall_dtor((char*)&g);
+            unsigned char* q = (unsigned char*)(void*)a2->Stack;
+            if (*q >= 5) {
+                GASValue_DropRefs(q);
+                q = (unsigned char*)(void*)a2->Stack;
+            }
+            char* n = (char*)q - 0x20;
+            *(void**)&a2->Stack = n;
+            if ((unsigned long long)n < (uint64_t)a2->Stack_pPageStart)
+                GASPagedStack_GASValue_32_PopPage((long long*)&(void*)a2->Stack);
+            if (buf[0] >= 5)
+                GASValue_DropRefs(buf);
+        } else if ((*(unsigned char (**)(char*))(*(char**)a2 + 8))((char*)a2)) {
+            GASEnvironment_LogScriptError((char*)a2, "Error: setter method is null.");
+        }
+    }
+}

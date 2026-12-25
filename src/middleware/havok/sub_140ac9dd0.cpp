@@ -1,0 +1,218 @@
+// name: hkbRagdollDriver::saveRagdollPoseHiResLocal  // src: HAVOK_SDK (declared in hkbRagdollDriver.h; keeps the ragdoll's pose, mapped back to the animation skeleton)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_140ac9dd0: guarded TLS bump-allocation setup for a1[0x14]/a1[0x12] pipeline; releases scratch blocks.
+#include "types/hkMemoryRouter.h"
+#include "types/Struct_140ac8b80.h"
+#include <windows.h>
+#include <stdint.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140ac9dd0_x50_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140ac9dd0_x50_b {
+    unsigned char _pad_0[0x20];
+    unsigned long long unk20;  // 20
+};
+}
+
+namespace {
+// Struct_140ac9dd0_context: the fields this code uses; src: SHAPE (2 accesses, class not known)
+struct Struct_140ac9dd0_context {
+    unsigned char _pad_0[0x50];
+    unsigned long long unk50;  // 50
+};
+}
+
+namespace {
+// Struct_140ac9dd0_x20: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140ac9dd0_x20 {
+    unsigned char _pad_0[0x30];
+    int unk30;  // 30
+};
+}
+
+namespace {
+// Struct_140ac9dd0_x50: the fields this code uses; src: SHAPE (2 accesses, class not known)
+struct Struct_140ac9dd0_x50 {
+    unsigned char _pad_0[0x20];
+    unsigned long long unk20;           // 20
+    unsigned long long unk28;           // 28
+};
+}
+
+namespace {
+// Struct_140ac9dd0_unk40: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140ac9dd0_unk40 {
+    unsigned char _pad_0[0x30];
+    int unk30;  // 30
+};
+}
+
+namespace {
+// Struct_140ac9dd0_output: the fields this code uses; src: SHAPE (3 accesses, class not known)
+struct Struct_140ac9dd0_output {
+    unsigned char _pad_0[0x4];
+    int unk04;  // 04
+    unsigned char _pad_8[0xC];
+    short unk14;  // 14
+    unsigned char _pad_16[0x1C];
+    short unk32;  // 32
+};
+}
+
+namespace {
+// Struct_140ac9dd0_unk50: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140ac9dd0_unk50 {
+    unsigned char _pad_0[0x20];
+    unsigned long long unk20;  // 20
+};
+}
+
+namespace {
+// Struct_140ac9dd0_unk88: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140ac9dd0_unk88 {
+    unsigned char _pad_0[0x40];
+    unsigned long long unk40;  // 40
+};
+static_assert(sizeof(Struct_140ac9dd0_unk88) == 0x48, "Struct_140ac9dd0_unk88 layout");
+}
+
+namespace {
+// Struct_140ac9dd0_unk80: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140ac9dd0_unk80 {
+    unsigned char _pad_0[0x50];
+    unsigned long long unk50;  // 50
+};
+static_assert(sizeof(Struct_140ac9dd0_unk80) == 0x58, "Struct_140ac9dd0_unk80 layout");
+}
+
+namespace {
+// Struct_140ac9dd0_v13: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140ac9dd0_v13 {
+    unsigned char _pad_0[0x18];
+    unsigned long long unk18;  // 18
+    unsigned char _pad_20[0x10];
+    int unk30;  // 30
+    unsigned char _pad_34[0x4];
+};
+static_assert(sizeof(Struct_140ac9dd0_v13) == 0x38, "Struct_140ac9dd0_v13 layout");
+}
+
+namespace {
+// Struct_140ac9dd0_v15: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140ac9dd0_v15 {
+    unsigned char _pad_0[0x10];
+    int unk10;  // 10
+    unsigned char _pad_14[0x4];
+    unsigned long long unk18;           // 18
+    unsigned long long unk20;           // 20
+};
+static_assert(sizeof(Struct_140ac9dd0_v15) == 0x28, "Struct_140ac9dd0_v15 layout");
+}
+
+namespace {
+// Struct_140ac9dd0_v21: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140ac9dd0_v21 {
+    unsigned char _pad_0[0x10];
+    int unk10;  // 10
+    unsigned char _pad_14[0x4];
+    unsigned long long unk18;  // 18
+    unsigned char _pad_20[0x8];
+    unsigned long long unk28;  // 28
+};
+static_assert(sizeof(Struct_140ac9dd0_v21) == 0x30, "Struct_140ac9dd0_v21 layout");
+}
+
+namespace {
+// Struct_140ac9dd0_v23: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140ac9dd0_v23 {
+    unsigned char _pad_0[0x10];
+    int unk10;  // 10
+    unsigned char _pad_14[0x4];
+    unsigned long long unk18;  // 18
+    unsigned char _pad_20[0x8];
+    unsigned long long unk28;  // 28
+};
+static_assert(sizeof(Struct_140ac9dd0_v23) == 0x30, "Struct_140ac9dd0_v23 layout");
+}
+
+namespace {
+// Struct_140ac9dd0_v9: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140ac9dd0_v9 {
+    unsigned char _pad_0[0x10];
+    int unk10;  // 10
+    unsigned char _pad_14[0x4];
+    unsigned long long unk18;           // 18
+    unsigned long long unk20;           // 20
+};
+static_assert(sizeof(Struct_140ac9dd0_v9) == 0x28, "Struct_140ac9dd0_v9 layout");
+}
+
+struct Lifo;
+
+extern "C" unsigned long DAT_14325a844;
+extern "C" void* hkLifoAllocator_allocateFromNewSlab(Lifo* self, int n0);  // 140aa31a0
+extern "C" void* hkMemoryRouter_easyAlloc(void** alloc, int n);  // 140aa3a10
+extern "C" void hkLifoAllocator_slowBlockFree(void* self, void* p, int n);  // 140aa3430
+extern "C" void sub_140bf1590(int a, long long b, void* c, void* d);
+extern "C" void hkbGeneratorOutputUtils_setPoseLocalSpaceMapped(void* a, void* b, void* c, void* d);  // 140ad8860
+extern "C" void hkaSkeletonUtils_transformModelPoseToLocalPose(long long a, void* b, void* c, void* d);  // 140bf1410
+
+extern "C" void __fastcall sub_140ac9dd0(Struct_140ac8b80* self, unsigned long long context, unsigned long long* output) {
+    if (!self->unkA0 && self->unk90) {
+        int numPoses = ((Struct_140ac9dd0_x20*)(((Struct_140ac9dd0_x50_b*)(*(unsigned long long*)(*(unsigned long long*)context + 0x50)))->unk20))->unk30;
+        hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        self->unkA0 = hkMemoryRouter_easyAlloc((void**)(unsigned long long)Value->heap, (int)(0x30 * numPoses));
+
+        // retail: mov rax,[rbp+0x88]; mov rcx,[rax+0x40]; mov ebx,[rcx+0x30] (ours dereferenced unk88 once more)
+        int v8 = ((Struct_140ac9dd0_unk40*)(((Struct_140ac9dd0_unk88*)self->unk88)->unk40))->unk30;
+        hkMemoryRouter* memoryRouter = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        unsigned long long current = (unsigned long long)memoryRouter->stack.cur;
+        int v11 = (0x30 * v8 + 0x7F) & 0xFFFFFF80;
+        unsigned long long newCurrent = current + (long long)v11;
+        if (v11 > memoryRouter->stack.slabSize || newCurrent > (unsigned long long)memoryRouter->stack.end)
+            current = (unsigned long long)hkLifoAllocator_allocateFromNewSlab((Lifo*)memoryRouter, v11);
+        else
+            *(unsigned long long*)&memoryRouter->stack.cur = newCurrent;
+
+        sub_140bf1590(v8, (long long)*output + ((Struct_140ac9dd0_output*)(*output))->unk14,
+                      (void*)self->unk90, (void*)current);
+
+        Struct_140ac9dd0_v13* skeleton = (Struct_140ac9dd0_v13*)((Struct_140ac9dd0_unk50*)(((Struct_140ac9dd0_unk80*)self->unk80)->unk50))->unk20;
+        int unk30 = skeleton->unk30;
+        hkMemoryRouter* object = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        int paddedBytes = 0x30 * unk30 + 0x7F;
+        unsigned long long reloadedCurrent = (unsigned long long)object->stack.cur;
+        int allocatedBytes = paddedBytes & 0xFFFFFF80;
+        unsigned long long newWorldCurrent = reloadedCurrent + (long long)allocatedBytes;
+        if (allocatedBytes > object->stack.slabSize || newWorldCurrent > (unsigned long long)object->stack.end)
+            reloadedCurrent = (unsigned long long)hkLifoAllocator_allocateFromNewSlab((Lifo*)object, allocatedBytes);
+        else
+            *(unsigned long long*)&object->stack.cur = newWorldCurrent;
+
+        hkbGeneratorOutputUtils_setPoseLocalSpaceMapped((void*)current, output,
+                                                        (void*)((Struct_140ac9dd0_x50*)(((Struct_140ac9dd0_context*)(*(unsigned long long*)context))->unk50))->unk28,
+                                                        (void*)reloadedCurrent);
+
+        long long v20;
+        if (((Struct_140ac9dd0_output*)(*output))->unk04 <= 2)
+            v20 = 0;
+        else
+            v20 = (unsigned int)((Struct_140ac9dd0_output*)(*output))->unk32;
+        hkaSkeletonUtils_transformModelPoseToLocalPose(v20, (void*)skeleton->unk18, (void*)reloadedCurrent, self->unkA0);
+
+        hkMemoryRouter* releaseRouter = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        int v22 = (allocatedBytes + 0xF) & 0xFFFFFFF0;
+        if (allocatedBytes > releaseRouter->stack.slabSize || reloadedCurrent + (long long)v22 != (unsigned long long)releaseRouter->stack.cur || (unsigned long long)releaseRouter->stack.firstNonLifoEnd == reloadedCurrent)
+            hkLifoAllocator_slowBlockFree(releaseRouter, (void*)reloadedCurrent, v22);
+        else
+            *(unsigned long long*)&releaseRouter->stack.cur = reloadedCurrent;
+
+        hkMemoryRouter* stackReleaser = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        int releasedBytes = (v11 + 0xF) & 0xFFFFFFF0;
+        if (v11 > stackReleaser->stack.slabSize || current + (long long)releasedBytes != (unsigned long long)stackReleaser->stack.cur || (unsigned long long)stackReleaser->stack.firstNonLifoEnd == current)
+            hkLifoAllocator_slowBlockFree(stackReleaser, (void*)current, releasedBytes);
+        else
+            *(unsigned long long*)&stackReleaser->stack.cur = current;
+    }
+}

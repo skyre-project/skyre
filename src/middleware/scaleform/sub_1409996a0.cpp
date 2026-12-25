@@ -1,0 +1,42 @@
+// name: MapMenu_SelectMarkerByHandle  // src: GUESS (confidence: low) (looks for the visible target of a marker and opens it when its handle is still valid, else -1)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// Table-validated lookup: resolves a handle via sub_140999780, checks the 0x1421a4280 entry, then dispatches to sub_14099a680 or returns -1.
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_1409996a0_unk08: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1409996a0_unk08 {
+    unsigned char _pad_0[0x8];
+    unsigned int unk08;  // 08
+};
+static_assert(sizeof(Struct_1409996a0_unk08) == 0xC, "Struct_1409996a0_unk08 layout");
+}
+
+namespace {
+// Struct_1409996a0_e: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1409996a0_e {
+    unsigned int unk00;  // 00
+    unsigned char _pad_4[0x4];
+    Struct_1409996a0_unk08* unk08;  // 08
+};
+static_assert(sizeof(Struct_1409996a0_e) == 0x10, "Struct_1409996a0_e layout");
+}
+extern "C" int* Map_GetVisibleTarget(int* out, int* in, void* p, int a5, bool f);  // 140999780
+extern "C" unsigned char AreMarkersInSameWorld(void* p);  // 14099a5a0
+extern "C" __int64 MapMenu_AddTarget(__int64, int* p, int a4, int a5, long long a6);  // 14099a680
+extern "C" char DAT_1421a4280[];
+extern "C" int DAT_143230774;
+
+extern "C" int sub_1409996a0(long long menu /* src: GUESS (medium) */, int* handlePtr /* src: GUESS (medium) */, void* a3, int a4, int a5, long long a6) {
+    int v13 = *handlePtr;
+    int visibleTarget;
+    Map_GetVisibleTarget(&visibleTarget, &v13, a3, a5, true);
+    int savedVisibleTarget = visibleTarget;
+    unsigned idx = (unsigned)savedVisibleTarget & 0xFFFFFu;
+    Struct_1409996a0_e* e = &((Struct_1409996a0_e*)BSPointerHandleManager_5_HandleEntries)[(size_t)idx];
+    if ((e->unk00 & 0x4000000u) == 0 || (((unsigned)savedVisibleTarget ^ e->unk00) & 0x3F00000u) != 0 || (e->unk08->unk08 >> 11) != idx || savedVisibleTarget == hPlayer || !AreMarkersInSameWorld(a3)) {
+        return -1;
+    }
+    v13 = savedVisibleTarget;
+    return MapMenu_AddTarget(menu, &v13, a4, a5, a6);
+}

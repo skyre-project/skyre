@@ -1,0 +1,36 @@
+// name: hkSerializeMultiMap<void const *, int, hkPointerMap<void const *, int, hkContainerHeapAllocator> >::insert  // src: HAVOK_SDK (similar code, object vote 0.867, 1 matched callees agree; the same name in the 2010.2.0-r1 x86 libraries; declared int hkSerializeMultiMap<void const *,int,hkPointerMap<void const *,int,hkContainerHeapAllocator> >::insert(void const *,int const &))
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_140c59ca0: map-insert wrapper (lookup, index alloc, store pair, tail-call insert)
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140c59ca0_unk00_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
+struct Struct_140c59ca0_unk00_el {
+    int unk00;                          // 00
+    int unk04;                          // 04
+};
+}
+
+namespace {
+// Struct_140c59ca0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140c59ca0_a1 {
+    char* unk00;  // 00
+    unsigned char _pad_8[0x8];
+    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140c59ca0_a1) == 0x18, "Struct_140c59ca0_a1 layout");
+}
+extern "C" char DAT_1420bce08[];
+struct Map;
+extern "C" int hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(void* m, unsigned long long key, unsigned long long k2);  // 140aa6960
+extern "C" long long hkSerializeMultiMap_getFreeIndex_59c40(char* a1);  // 140c59c40
+extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* p2, unsigned long long key, unsigned long long val);  // 140aa6a60
+
+extern "C" int sub_140c59ca0(Struct_140c59ca0_a1* self, unsigned long long a2, int* a3) {
+    int nextNode = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(&self->unk10, a2, 0xFFFFFFFFFFFFFFFFULL);
+    int freeIndex = hkSerializeMultiMap_getFreeIndex_59c40((char*)self);
+    char* unk00 = self->unk00;
+    ((Struct_140c59ca0_unk00_el*)unk00)[(long long)freeIndex].unk00 = *a3;
+    ((Struct_140c59ca0_unk00_el*)unk00)[(long long)freeIndex].unk04 = nextNode;
+    return hkMapBase_insert_a6a60((Map*)&self->unk10, hkContainerHeapAllocator_s_alloc, a2, (unsigned long long)(long long)freeIndex);
+}

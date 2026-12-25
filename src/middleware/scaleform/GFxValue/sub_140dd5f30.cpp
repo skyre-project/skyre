@@ -1,0 +1,110 @@
+// name: GFxIMEManager::StartComposition  // src: GUESS (confidence: medium) (gives the focused text field a composition string at the cursor when it has none)
+// sub_140dd5f30: refcounted object slot swap / release over a table entry
+#include "types/GMemoryHeap.h"
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140dd5f30_obj_el: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140dd5f30_obj_el {
+    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char _pad_8[0x48];
+};
+static_assert(sizeof(Struct_140dd5f30_obj_el) == 0x50, "Struct_140dd5f30_obj_el layout");
+}
+
+namespace {
+// Struct_140dd5f30_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140dd5f30_obj {
+    unsigned char _pad_0[0x2B4C];
+    unsigned char unk2B4C;  // 2B4C
+};
+static_assert(sizeof(Struct_140dd5f30_obj) == 0x2B4D, "Struct_140dd5f30_obj layout");
+}
+
+namespace {
+// Struct_140dd5f30_a1_unk18: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_140dd5f30_a1::unk18; class not known)
+struct Struct_140dd5f30_a1_unk18 {
+    unsigned char _pad_0[0x8];
+    char* unk08;  // 08
+};
+static_assert(sizeof(Struct_140dd5f30_a1_unk18) == 0x10, "Struct_140dd5f30_a1_unk18 layout");
+}
+
+namespace {
+// Struct_140dd5f30_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140dd5f30_a1 {
+    unsigned char _pad_0[0x18];
+    Struct_140dd5f30_a1_unk18* unk18;  // 18
+};
+static_assert(sizeof(Struct_140dd5f30_a1) == 0x20, "Struct_140dd5f30_a1 layout");
+}
+
+namespace {
+// Struct_140dd5f30_pq: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140dd5f30_pq {
+    void* unk00;                        // 00
+    void* unk08;                        // 08
+    void* unk10;                        // 10
+};
+static_assert(sizeof(Struct_140dd5f30_pq) == 0x18, "Struct_140dd5f30_pq layout");
+}
+
+namespace {
+// Struct_140dd5f30_v5: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140dd5f30_v5 {
+    int unk00;  // 00
+    unsigned char _pad_4[0x4];
+    void* unk08;  // 08
+};
+static_assert(sizeof(Struct_140dd5f30_v5) == 0x10, "Struct_140dd5f30_v5 layout");
+}
+extern "C" long long GRefCountNTSImpl_Release(void* p);  // 140cf3270
+extern "C" char DAT_141a273a8[];
+extern "C" GMemoryHeap* DAT_143275ae0;
+
+extern "C" long long sub_140dd5f30(Struct_140dd5f30_a1* a1) {
+    char* p = (char*)a1->unk18;
+    long long result = (long long)p;
+    Struct_140dd5f30_obj* obj = (Struct_140dd5f30_obj*)*(char**)p;
+    if (obj) {
+        long long* v4 = (long long*)((Struct_140dd5f30_obj_el*)obj)[((unsigned long long)obj->unk2B4C + 0x7b)].unk00;
+        Struct_140dd5f30_v5* v5 = (Struct_140dd5f30_v5*)*v4;
+        if (v5) {
+            int* v6 = (int*)v5->unk08;
+            if (v6) {
+                ++v6[2];
+                ++v6[2];
+                GRefCountNTSImpl_Release(v6);
+                if ((*(int (**)(void*))(*(char**)v6 + 0x160))(v6) == 4) {
+                    ++v6[2];
+                    if ((*(unsigned char (**)(void*))(*(char**)v6 + 0x328))(v6)) {
+                        Struct_140dd5f30_pq* q = (Struct_140dd5f30_pq*)a1->unk18;
+                        ++v6[2];
+                        void* old = q->unk08;
+                        if (old) GRefCountNTSImpl_Release(old);
+                        q->unk08 = v6;
+                        void** o = (void**)a1->unk18->unk08;
+                        long long a = (*(long long (**)(void*))((char*)*o + 0x308))(o);
+                        long long b = (*(long long (**)(void*))((char*)*o + 0x300))(o);
+                        (*(void (**)(void*, void*, long long, long long, long long))((char*)*o + 0x320))(o, str_Empty_15, b, a, -1);
+                        Struct_140dd5f30_pq* pq = (Struct_140dd5f30_pq*)a1->unk18;
+                        void* o2 = pq->unk08;
+                        *(long long*)&pq->unk10 = (*(long long (**)(void*))(*(char**)o2 + 0x300))(o2);
+                        pq = (Struct_140dd5f30_pq*)a1->unk18;
+                        o2 = pq->unk08;
+                        (*(void (**)(void*, void*, void*))(*(char**)o2 + 0x2f0))(o2, pq->unk10, pq->unk10);
+                        pq = (Struct_140dd5f30_pq*)a1->unk18;
+                        (*(void (**)(void*))(*(char**)(pq->unk08) + 0x330))(pq->unk08);
+                    }
+                    GRefCountNTSImpl_Release(v6);
+                }
+                return GRefCountNTSImpl_Release(v6);
+            } else {
+                if ((v5->unk00)-- == 1)
+                    result = ((long long (*)(void*, void*))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, v5);
+                *v4 = 0;
+            }
+        }
+    }
+    return result;
+}

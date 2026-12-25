@@ -1,0 +1,77 @@
+// name: GHashNode<GASString, GASFunctionRef, GASStringHashFunctor>::~GHashNode  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.671, 2 matched callees agree; declared GHashNode<GASString,GASFunctionRef,GASStringHashFunctor>::~GHashNode<GASString,GASFunctionRef,GASStringHashFunctor>(void))
+// Releases two refcounted slots (+0x8 gated by flag bit 2, +0x10 by bit 1) and the owner at +0x0.
+
+namespace {
+// Struct_140d1c7f0_o: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140d1c7f0_o {
+    unsigned char _pad_0[0x10];
+    int unk10;  // 10
+};
+static_assert(sizeof(Struct_140d1c7f0_o) == 0x14, "Struct_140d1c7f0_o layout");
+}
+
+namespace {
+// Struct_140d1c7f0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140d1c7f0_p {
+    unsigned char _pad_0[0x10];
+    int unk10;  // 10
+    unsigned char _pad_14[0x4];
+};
+static_assert(sizeof(Struct_140d1c7f0_p) == 0x18, "Struct_140d1c7f0_p layout");
+}
+
+namespace {
+// Struct_140d1c7f0_q: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140d1c7f0_q {
+    unsigned char _pad_0[0x10];
+    int unk10;  // 10
+    unsigned char _pad_14[0x4];
+};
+static_assert(sizeof(Struct_140d1c7f0_q) == 0x18, "Struct_140d1c7f0_q layout");
+}
+
+namespace {
+// Struct_140d1c7f0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140d1c7f0_self {
+    void* unk00;                        // 00
+    void* unk08;                        // 08
+    void* unk10;                        // 10
+    char unk18;                         // 18
+    unsigned char _pad_19[0x7];
+};
+static_assert(sizeof(Struct_140d1c7f0_self) == 0x20, "Struct_140d1c7f0_self layout");
+}
+struct Obj;
+extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
+extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
+
+extern "C" char sub_140d1c7f0(Struct_140d1c7f0_self* self) {
+    unsigned v2 = (unsigned char)self->unk18;
+    if ((v2 & 2) == 0) {
+        Struct_140d1c7f0_p* p = (Struct_140d1c7f0_p*)self->unk08;
+        if (p) {
+            int rc = p->unk10;
+            if ((rc & 0x3ffffff) != 0) {
+                p->unk10 = rc - 1;
+                GRefCountBaseGC_323_ReleaseInternal((char*)p);
+                v2 = (unsigned char)self->unk18;
+            }
+        }
+    }
+    self->unk08 = 0;
+    if ((v2 & 1) == 0) {
+        Struct_140d1c7f0_q* q = (Struct_140d1c7f0_q*)self->unk10;
+        if (q) {
+            int rc2 = q->unk10;
+            if ((rc2 & 0x3ffffff) != 0) {
+                q->unk10 = rc2 - 1;
+                GRefCountBaseGC_323_ReleaseInternal((char*)q);
+            }
+        }
+    }
+    self->unk10 = 0;
+    Obj* o = (Obj*)self->unk00;
+    if ((((Struct_140d1c7f0_o*)o)->unk10)-- == 1)
+        GASStringNode_ReleaseNode(o);
+    return v2;
+}

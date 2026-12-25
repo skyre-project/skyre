@@ -1,0 +1,51 @@
+// name: ContentMenu_SetImageLoadState_1405740e0  // src: GUESS (confidence: medium) (writes imageLoadState as 0 or 2 by a flag and calls onDataObjectChange)
+// Queries "imageLoadState" on a4, conditionally calls sub_140cf6890, then dispatches "onDataObjectChange" on a1.
+
+namespace {
+// Struct_1405740e0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1405740e0_a1 {
+    unsigned char _pad_0[0x50];
+    void* unk50;                        // 50
+    int unk58;                          // 58
+    unsigned char _pad_5C[0x4];
+    void* unk60;  // 60
+};
+static_assert(sizeof(Struct_1405740e0_a1) == 0x68, "Struct_1405740e0_a1 layout");
+}
+
+namespace {
+// Struct_1405740e0_a4: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1405740e0_a4 {
+    void* unk00;                        // 00
+    int unk08;                          // 08
+    unsigned char _pad_C[0x4];
+    void* unk10;  // 10
+};
+static_assert(sizeof(Struct_1405740e0_a4) == 0x18, "Struct_1405740e0_a4 layout");
+}
+extern "C" bool GFxValue_ObjectInterface_SetMember(void** self, char* slot2, void* key, void* arg, char resolve);  // 140cf8350
+extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
+extern "C" unsigned char GFxValue_ObjectInterface_Invoke(void** self, char* slot2, long long extra, const char* name, char* recs, unsigned count, char resolve);  // 140cf6160
+
+namespace {
+struct Scope {
+    long long v7;
+    volatile int v8;
+    int pad;
+    double v9;
+    ~Scope() {}
+};
+}
+
+extern "C" long long sub_1405740e0(Struct_1405740e0_a1* menu /* src: GUESS (medium) */, unsigned char loadState /* src: GUESS (medium) */, long long unusedArg /* src: GUESS (low) */, Struct_1405740e0_a4* pargs) {
+    Scope s;
+    s.v7 = 0;
+    s.v8 = 3;
+    s.v9 = (double)(unsigned int)(2 * loadState);
+    GFxValue_ObjectInterface_SetMember((void**)pargs->unk00, (char*)pargs->unk10, "imageLoadState", &s.v7,
+                                       (pargs->unk08 & 0x8F) == 8);
+    if ((s.v8 >> 6) & 1)
+        GFxValue_ObjectInterface_ObjectRelease((void*)s.v7, (char*)&s.v7, (int*)*(long long*)&s.v9);
+    return GFxValue_ObjectInterface_Invoke((void**)menu->unk50, (char*)menu->unk60, 0, "onDataObjectChange", (char*)pargs, 1,
+                                           (menu->unk58 & 0x8F) == 8);
+}

@@ -1,0 +1,69 @@
+// name: hkMapBase<hkDataObject_Handle,hkDataObject_Handle>::insert  // src: GUESS (confidence: high) (stores a handle for a handle (0x20-byte slots); the table grows when more than half full)
+// sub_140c67350: hash-table insert/overwrite (16-byte key, 16-byte value, 0x20-byte slots, linear probe, grow when 2*count > mask)
+#include <windows.h>
+#include <intrin.h>
+#include <stdint.h>
+
+namespace {
+// Struct_140c67350_base_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
+struct Struct_140c67350_base_el {
+    unsigned char unk00[0x20];  // 00
+};
+}
+
+namespace {
+// Struct_140c67350_unk00: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140c67350_unk00 {
+    unsigned char _pad_0[0x10];
+    unsigned char unk10[0x8];  // 10
+};
+}
+
+namespace {
+// Struct_140c67350_e: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140c67350_e {
+    unsigned long long unk00;           // 00
+    unsigned long long unk08;           // 08
+};
+static_assert(sizeof(Struct_140c67350_e) == 0x10, "Struct_140c67350_e layout");
+}
+
+namespace {
+// Struct_140c67350_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140c67350_a1 {
+    void* unk00;                        // 00
+    unsigned int unk08;                 // 08
+    unsigned int unk0C;                 // 0C
+};
+static_assert(sizeof(Struct_140c67350_a1) == 0x10, "Struct_140c67350_a1 layout");
+}
+
+extern "C" void hkMapBase_hkDataObject_Handle_hkDataObject_Handle_resizeTable(char* self, __int64 a2, unsigned int newCap);  // 140c67de0
+
+extern "C" unsigned int sub_140c67350(Struct_140c67350_a1* a1, __int64 a2, unsigned long long* a3, unsigned long long* a4) {
+    int cnt0 = a1->unk08 & 0x7fffffffu;
+    unsigned int mask0 = a1->unk0C;
+    if ((int)(cnt0 * 2) > (int)mask0)
+        hkMapBase_hkDataObject_Handle_hkDataObject_Handle_resizeTable((char*)a1, a2, 2 * mask0 + 2);
+
+    unsigned int r = 1;
+    unsigned int m = a1->unk0C;
+    char* base = (char*)a1->unk00;
+    unsigned int idx = m & (0x9E3779B1u * (unsigned int)(a3[0] >> 4));
+    Struct_140c67350_e* e = (Struct_140c67350_e*)&((Struct_140c67350_base_el*)base)[(size_t)idx];
+    if (e->unk00 != 0xFFFFFFFFFFFFFFFFull) {
+        while (e->unk00 != a3[0] || e->unk08 != a3[1]) {
+            idx = m & (idx + 1);
+            e = (Struct_140c67350_e*)&((Struct_140c67350_base_el*)base)[(size_t)idx];
+            if (e->unk00 == 0xFFFFFFFFFFFFFFFFull)
+                goto done;
+        }
+        r = 0;
+    }
+done:
+    a1->unk08 += r;
+    size_t off = 0x20 * (size_t)idx;
+    _mm_storeu_si128((__m128i*)(base + off), _mm_loadu_si128((const __m128i*)a3));
+    _mm_storeu_si128((__m128i*)&((Struct_140c67350_unk00*)((char*)a1->unk00 + off))->unk10[0], _mm_loadu_si128((const __m128i*)a4));
+    return r;
+}

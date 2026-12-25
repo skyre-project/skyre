@@ -1,0 +1,58 @@
+// name: bnet::Mods::ContentResponse::~ContentResponse  // src: GUESS (confidence: low) (tear down the array at +0xab38 (per-entry releases, optional free hook), then the subsystems at +0xaa18/+0xa0f8/+0x5cf8/+0x5750, then the object itself)
+// sub_141358f60: tear down the array at +0xab38 (per-entry releases, optional free hook), then the subsystems at +0xaa18/+0xa0f8/+0x5cf8/+0x5750, then the object itself.
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_141358f60_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141358f60_a1 {
+    unsigned char _pad_0[0x5750];
+    unsigned char unk5750[0x5A8];       // 5750  src: SHAPE (embedded object: address only)
+    unsigned char unk5CF8[0x4400];      // 5CF8  src: SHAPE (embedded object: address only)
+    unsigned char unkA0F8[0x920];       // A0F8  src: SHAPE (embedded object: address only)
+    unsigned char unkAA18[0x120];       // AA18  src: SHAPE (embedded object: address only)
+    char* unkAB38;                      // AB38
+    char* unkAB40;                      // AB40
+    void* unkAB48;                      // AB48
+};
+static_assert(sizeof(Struct_141358f60_a1) == 0xAB50, "Struct_141358f60_a1 layout");
+}
+extern "C" void* DAT_143356368;
+extern "C" void* DAT_143356370;
+
+extern "C" void std_vector_dtor_6e6c0(void* self);  // 14126e6c0
+extern "C" void bnet_FixedVector_dtor_6dfc0(char* self);  // 14126dfc0
+extern "C" void bnet_FixedVector_dtor_6df90(char* self);  // 14126df90
+extern "C" void bnet_AccountRecord_dtor(char* self) noexcept;  // 14126ee30
+extern "C" long long sub_14126eab0(char* self);
+extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
+extern "C" long long std_vector_dtor_6e7a0(char* a1);  // 14126e7a0
+
+extern "C" long long sub_141358f60(Struct_141358f60_a1* a1) {
+    if (!a1) return 0;
+    char* rbx = a1->unkAB38;
+    if (rbx) {
+        char* rsi = a1->unkAB40;
+        if (rbx != rsi) {
+            do {
+                if (rbx) {
+                    std_vector_dtor_6e6c0(rbx + 0x18);
+                    std_vector_dtor_6e6c0(rbx);
+                }
+                rbx += 0x38;
+            } while (rbx != rsi);
+            rbx = a1->unkAB38;
+        }
+        if (g_bnet_ModDetails_dtor_pItem) {
+            if (g_bnet_ModDetails_dtor_ptr)
+                ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)(rbx);
+        }
+        a1->unkAB38 = 0;
+        a1->unkAB40 = 0;
+        a1->unkAB48 = 0;
+    }
+    CRT_EHVectorDestructorIterator(&a1->unkAA18, 0x18, 0xC, (void (*)(void*))std_vector_dtor_6e7a0);
+    bnet_FixedVector_dtor_6dfc0((char*)&a1->unkA0F8);
+    bnet_FixedVector_dtor_6df90((char*)&a1->unk5CF8);
+    bnet_AccountRecord_dtor((char*)&a1->unk5750);
+    return sub_14126eab0((char*)a1);
+}

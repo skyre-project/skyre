@@ -1,0 +1,84 @@
+// name: GASPrototype<GASTransformObject, GASEnvironment>::GetMemberRaw  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.638, 1 matched callees agree; declared bool GASPrototype<GASTransformObject,GASEnvironment>::GetMemberRaw(GASStringContext *,GASString const &,GASValue *))
+// Scaleform AS2 member access handler checking builtin property keys at +0x290 and +0x288.
+#include "types/GASStringNode.h"
+#include "types/GASValue.h"
+#include "types/GASString.h"
+#include "types/GASStringContext.h"
+#include <stdint.h>
+
+namespace {
+// Struct_140daaf70_unk290: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140daaf70_unk290 {
+    unsigned char _pad_0[0x8];
+    long long unk08;  // 08
+};
+static_assert(sizeof(Struct_140daaf70_unk290) == 0x10, "Struct_140daaf70_unk290 layout");
+}
+
+namespace {
+// Struct_140daaf70_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140daaf70_v7 {
+    unsigned char _pad_0[0x8];
+    long long unk08;  // 08
+};
+static_assert(sizeof(Struct_140daaf70_v7) == 0x10, "Struct_140daaf70_v7 layout");
+}
+
+namespace {
+// Struct_140daaf70_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140daaf70_a2 {
+    long long unk00;                    // 00
+    unsigned char unk08;                // 08
+    unsigned char _pad_9[0x7];
+};
+static_assert(sizeof(Struct_140daaf70_a2) == 0x10, "Struct_140daaf70_a2 layout");
+}
+
+namespace {
+// Struct_140daaf70_v12: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140daaf70_v12 {
+    unsigned char _pad_0[0x288];
+    long long unk288;                   // 288
+    long long unk290;                   // 290
+};
+static_assert(sizeof(Struct_140daaf70_v12) == 0x298, "Struct_140daaf70_v12 layout");
+}
+
+typedef unsigned long long u64;
+
+extern "C" void GASString_ResolveLowercase_Impl(u64* self);  // 140d0aa20
+extern "C" char GASObject_GetMemberRaw(long long param_1, long long* param_2, long long* param_3, unsigned char* param_4);  // 140d12990
+extern "C" unsigned char GASPrototypeBase_GetMemberRawConstructor(long long a1, long long a2, long long a3, long long* a4, unsigned char* a5, char a6);  // 140d12b80
+
+extern "C" char sub_140daaf70(long long a1, GASStringContext* stringContext, GASString* name, GASValue* value) {
+    Struct_140daaf70_v12* context = (Struct_140daaf70_v12*)stringContext->pContext;
+    GASStringNode* node = name->pNode;
+    bool match1;
+    if (stringContext->SWFVersion <= 6u) {
+        if (!node->pLower) {
+            GASString_ResolveLowercase_Impl((u64*)node);
+            node = name->pNode;
+        }
+        match1 = ((Struct_140daaf70_unk290*)context->unk290)->unk08 == (long long)node->pLower;
+    } else {
+        match1 = context->unk290 == (long long)node;
+    }
+
+    char isConstructor2 = match1;
+    if (!isConstructor2) {
+        Struct_140daaf70_v12* reloadedContext = (Struct_140daaf70_v12*)stringContext->pContext;
+        bool match2;
+        if (stringContext->SWFVersion <= 6u) {
+            if (!node->pLower) {
+                GASString_ResolveLowercase_Impl((u64*)node);
+                node = name->pNode;
+            }
+            match2 = ((Struct_140daaf70_unk290*)reloadedContext->unk288)->unk08 == (long long)node->pLower;
+        } else {
+            match2 = reloadedContext->unk288 == (long long)node;
+        }
+        if (!match2)
+            return GASObject_GetMemberRaw(a1, (long long*)stringContext, (long long*)name, (unsigned char*)value);
+    }
+    return GASPrototypeBase_GetMemberRawConstructor(a1 + 0x70, a1 - 0x20, (long long)stringContext, (long long*)name, (unsigned char*)value, isConstructor2);
+}

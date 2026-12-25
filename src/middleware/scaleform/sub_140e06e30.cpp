@@ -1,0 +1,24 @@
+// name: GFxDrawingContext::CreateLineComplexFill  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.914, 1 matched callees agree; declared GFxFillStyle * GFxDrawingContext::CreateLineComplexFill(void))
+// sub_140e06e30: if !(a1->b[0xB9]) a1->i[0x20] = sub_140e06ca0(a1->p[0x10], a1+0x98); tail-call sub_140e04690(p[0xA0]-0x20 + (p[0xA8]<<5)).
+#include "types/GFxFillStyle.h"
+#include "types/GFxDrawingContext.h"
+
+namespace {
+// Struct_140e06e30_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140e06e30_p {
+    unsigned char _pad_0[0xA0];
+    long long unkA0;                    // A0
+    long long unkA8;                    // A8
+};
+static_assert(sizeof(Struct_140e06e30_p) == 0xB0, "Struct_140e06e30_p layout");
+}
+extern "C" int GFxDrawingContext_AddLineStyle(void* a, void* b);  // 140e06ca0
+extern "C" GFxFillStyle* GFxLineStyle_CreateComplexFill(long long a);  // 140e04690
+
+extern "C" GFxFillStyle* sub_140e06e30(GFxDrawingContext* a1) {
+    if (!a1->FreshLineStyle)
+        a1->PathPacker_Line = GFxDrawingContext_AddLineStyle(a1->Shapes, &a1->LineStyle);
+    Struct_140e06e30_p* p = (Struct_140e06e30_p*)a1->Shapes;
+    long long t = p->unkA0 - 0x20 + (p->unkA8 << 5);
+    return GFxLineStyle_CreateComplexFill(t);
+}

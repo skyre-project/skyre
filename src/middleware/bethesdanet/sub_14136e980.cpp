@@ -1,0 +1,20 @@
+// name: bnet::Mods::UpdateContentStatusOnlyRequest::`scalar deleting destructor'  // src: GUESS (confidence: low) (vtable set, optional fn-ptr call on +0x23028, clear field, member teardown, conditional free(this,0x23040), return this)
+// sub_14136e980: vtable set, optional fn-ptr call on +0x23028, clear field, member teardown, conditional free(this,0x23040), return this.
+#include "types/Struct_141328320.h"
+extern "C" char DAT_141af2038[];
+extern "C" void bnet_TextBuffers_Clear(void** self);  // 14128b600
+extern "C" void bnet_Request_dtor_283c0(char* self);  // 1413283c0
+extern "C" void operator_delete_sized();  // 1415a743c
+
+extern "C" void* sub_14136e980(Struct_141328320* self, char flags) {
+    self->unk00 = DAT_141af2038;
+    void (*fp)(void*) = *(void (**)(void*))(&self->unk23030);
+    if (fp)
+        fp(self->unk23028);
+    self->unk23028 = 0;
+    bnet_TextBuffers_Clear((void**)&self->unk21FB8);
+    bnet_Request_dtor_283c0((char*)self);
+    if (flags & 1)
+        ((void (*)(void*, unsigned))operator_delete_sized)(self, 0x23040);
+    return self;
+}

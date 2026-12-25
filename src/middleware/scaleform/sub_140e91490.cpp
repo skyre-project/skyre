@@ -1,0 +1,59 @@
+// name: GTessellator::growMonotoneAndConnect  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.877, 1 matched callees agree; declared void GTessellator::growMonotoneAndConnect(GTessellator::ScanChainType *,unsigned int,bool))
+// Conditional cache-slot update: store the masked id on float match, else dispatch to sub_140e8f500 / sub_140e8fa10 / sub_140e91320.
+#include "types/GTessellator__ScanChainType.h"
+#include "types/GTessellator.h"
+#include <stdint.h>
+
+namespace {
+// Struct_140e91490_ent_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140e91490_ent_el {
+    unsigned char _pad_0[0x4];
+    float unk04;  // 04
+};
+}
+
+namespace {
+// Struct_140e91490_v5: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140e91490_v5 {
+    unsigned char _pad_0[0xC];
+    unsigned int unk0C;  // 0C
+};
+static_assert(sizeof(Struct_140e91490_v5) == 0x10, "Struct_140e91490_v5 layout");
+}
+
+namespace {
+// Struct_140e91490_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140e91490_v4 {
+    unsigned char _pad_0[0x18];
+    void* unk18;  // 18
+};
+static_assert(sizeof(Struct_140e91490_v4) == 0x20, "Struct_140e91490_v4 layout");
+}
+
+extern "C" void GTessellator_connectPendingToLeft(void* a1, GTessellator__ScanChainType* a2, unsigned int a3);  // 140e8f500
+extern "C" void GTessellator_growMonotone(GTessellator* a1, void* a2, unsigned int a3);  // 140e91320
+extern "C" void GTessellator_connectPendingToRight(void* a1, GTessellator__ScanChainType* a2, unsigned int a3);  // 140e8fa10
+
+extern "C" void sub_140e91490(GTessellator* self, GTessellator__ScanChainType* chain, unsigned int vertex) {
+    if (!chain)
+        return;
+    Struct_140e91490_v4* unk08 = (Struct_140e91490_v4*)(void*)chain->monotone;
+    if (!unk08)
+        return;
+    Struct_140e91490_v5* unk18 = (Struct_140e91490_v5*)unk08->unk18;
+    if (!unk18) {
+        GTessellator_growMonotone(self, unk08, vertex);
+        return;
+    }
+    uint64_t idx = vertex & 0xBFFFFFFFu;
+    char* tbl = (char*)self->EventVertices_Pages;
+    char* ent = ((char**)tbl)[(idx >> 10)];
+    float ref = ((Struct_140e91490_ent_el*)ent)[(idx & 0x3FF)].unk04;
+    if (*(float*)unk18 == ref) {
+        unk18->unk0C = idx;
+    } else if (vertex & 0x40000000u) {
+        GTessellator_connectPendingToLeft(self, chain, vertex);
+    } else {
+        GTessellator_connectPendingToRight(self, chain, vertex);
+    }
+}

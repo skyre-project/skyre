@@ -1,0 +1,56 @@
+// name: BSPlatform::ModCategories::Request  // src: GUESS (confidence: medium) (lazy-register BNet callback functor on a[+0x30], then set state at +0x20 (0x2F/0x03))
+// sub_1412cc830: lazy-register BNet callback functor on a[+0x30], then set state at +0x20 (0x2F/0x03)
+#include <string.h>
+#include <stdint.h>
+
+namespace {
+// Struct_1412cc830_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1412cc830_a1 {
+    unsigned char _pad_0[0x8];
+    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char unk10[0x20];          // 10  src: SHAPE (embedded object: address only)
+    unsigned char unk30[0x8];           // 30  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1412cc830_a1) == 0x38, "Struct_1412cc830_a1 layout");
+}
+
+namespace {
+// Struct_1412cc830_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1412cc830_result {
+    unsigned char _pad_0[0xA];
+    unsigned char unk0A[0x6];  // 0A  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1412cc830_result) == 0x10, "Struct_1412cc830_result layout");
+}
+
+extern "C" char DAT_141ae0d58[];
+extern "C" void bnet_TitleStorage_Get(void* rcx, unsigned edx, int r8, int r9, void* stack);  // 14127bbb0
+extern "C" unsigned char BSPlatform_Mods_ListCategories(void* p);  // 1412cc8c0
+
+namespace {
+struct CbFunctor {
+    void* vt;
+    unsigned* a1;
+    char pad[0x30];
+    void* self;
+};
+}
+
+extern "C" long long sub_1412cc830(Struct_1412cc830_a1* a1) {
+    Struct_1412cc830_result* result = (Struct_1412cc830_result*)*((long long*)a1->unk08);
+    if (result && *(char*)&result->unk0A) {
+        if (!*((long long*)a1->unk30)) {
+            CbFunctor f;
+            f.vt = DAT_141ae0d58;
+            f.a1 = (unsigned int*)a1;
+            *(void**)((char*)&f + 0x38) = &f;
+            bnet_TitleStorage_Get(*((void**)a1->unk10), ((unsigned int*)a1)[0], 0, 0, &f);
+        }
+        result = (Struct_1412cc830_result*)BSPlatform_Mods_ListCategories(a1);
+        if ((char)(long long)result)
+            ((unsigned int*)a1)[8] = 0x2F;
+    } else {
+        ((unsigned int*)a1)[8] = 3;
+    }
+    return (long long)result;
+}

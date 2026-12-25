@@ -1,0 +1,37 @@
+// name: std::vector<Json::PathArgument>::~vector  // src: GUESS (confidence: high) (destroy a 0x28-stride vector-like container (release buffer, zero begin/cur/end))
+// sub_140a7c3c0: destroy a 0x28-stride vector-like container (release buffer, zero begin/cur/end)
+
+namespace {
+// Struct_140a7c3c0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140a7c3c0_a1 {
+    void* unk00;                        // 00
+    void* unk08;                        // 08
+    long long unk10;                    // 10
+};
+static_assert(sizeof(Struct_140a7c3c0_a1) == 0x18, "Struct_140a7c3c0_a1 layout");
+}
+extern "C" void operator_delete_sized();  // 1415a743c
+extern "C" void std_Destroy_range_78f30(void*, void*, void*);  // 140a78f30
+extern "C" void _invalid_parameter_noinfo_noreturn();
+
+extern "C" unsigned long long sub_140a7c3c0(Struct_140a7c3c0_a1* object /* src: GUESS (low) */) {
+    unsigned long long result = 0;
+    Struct_140a7c3c0_a1* self = object;
+    char* unk00 = (char*)object->unk00;
+    if (unk00) {
+        std_Destroy_range_78f30(unk00, object->unk08, object);
+        long long v3 = (long long)object->unk00;
+        long long n = (object->unk10 - (long long)object->unk00) / 0x28LL;
+        if ((unsigned long long)(0x28ULL * (unsigned long long)n) >= 0x1000ULL) {
+            if ((unsigned long long)(v3 - *(long long*)(v3 - 8) - 8) > 0x1FULL)
+                _invalid_parameter_noinfo_noreturn();
+            v3 = *(long long*)(v3 - 8);
+        }
+        ((void (*)(long long))operator_delete_sized)(v3);
+        result = 0;
+        self->unk00 = 0;
+        self->unk08 = 0;
+        self->unk10 = 0;
+    }
+    return result;
+}

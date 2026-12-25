@@ -1,0 +1,23 @@
+// name: hkpPhysicsSystemWithContacts_finishLoadedObject  // src: EXE (hkTypeInfo record 143265c40 "hkpPhysicsSystemWithContacts": finish function)
+
+namespace {
+// Struct_140b9b640_a: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140b9b640_a {
+    unsigned char _pad_0[0x50];
+    unsigned char unk50[0x8];  // 50  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140b9b640_a) == 0x58, "Struct_140b9b640_a layout");
+}
+extern "C" char* hkStringPtr_ctor_a77c0(char* a);  // 140aa77c0
+extern "C" char DAT_1419f4a70[];
+extern "C" char DAT_1419fa790[];
+
+extern "C" void** sub_140b9b640(Struct_140b9b640_a* a) {
+    if (a) {
+        ((void**)a)[0] = DAT_1419f4a70;
+        hkStringPtr_ctor_a77c0((char*)&a->unk50);
+        ((void**)a)[0] = DAT_1419fa790;
+        return (void**)DAT_1419fa790;
+    }
+    return 0;
+}

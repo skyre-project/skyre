@@ -1,0 +1,58 @@
+// name: std::_Tree_Erase_140ea5aa0  // src: GUESS (confidence: medium) (frees a subtree with the texts of its nodes)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// Recursively destroys a red-black tree subtree: frees each node's string buffer (cap>=8) and the node itself.
+#include <windows.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140ea5aa0_i: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140ea5aa0_i {
+    char* unk00;  // 00
+    unsigned char _pad_8[0x8];
+    char* unk10;  // 10
+    unsigned char _pad_18[0x1];
+    unsigned char unk19[0x7];  // 19  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140ea5aa0_i) == 0x20, "Struct_140ea5aa0_i layout");
+}
+
+namespace {
+// Struct_140ea5aa0_v2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140ea5aa0_v2 {
+    unsigned char _pad_0[0x20];
+    void* unk20;  // 20
+    unsigned char _pad_28[0x8];
+    void* unk30;                        // 30
+    unsigned long long unk38;           // 38
+};
+static_assert(sizeof(Struct_140ea5aa0_v2) == 0x40, "Struct_140ea5aa0_v2 layout");
+}
+
+extern "C" void* DAT_143280d90;
+extern "C" void free(void* p);
+
+extern "C" void sub_140ea5aa0(long long a1, char* a2) {
+    Struct_140ea5aa0_v2* object = (Struct_140ea5aa0_v2*)a2;
+    for (Struct_140ea5aa0_i* i = (Struct_140ea5aa0_i*)a2; !*(char*)&i->unk19; object = (Struct_140ea5aa0_v2*)i) {
+        sub_140ea5aa0(a1, i->unk10);
+        i = (Struct_140ea5aa0_i*)i->unk00;
+        if (object->unk38 >= 8u) {
+            void* p = object->unk20;
+            if (p) {
+                if (g_scePad_Shutdown_data)
+                    ((void (*)(void*))g_scePad_Shutdown_data)(p);
+                else
+                    free(p);
+            }
+        }
+        object->unk30 = 0;
+        object->unk38 = 7;
+        *(unsigned short*)&object->unk20 = 0;
+        if (object) {
+            if (g_scePad_Shutdown_data)
+                ((void (*)(void*))g_scePad_Shutdown_data)(object);
+            else
+                free(object);
+        }
+    }
+}

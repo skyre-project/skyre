@@ -1,0 +1,136 @@
+// CompactingStore__BatchDeallocateOperation: the methods of the class, one per function of the original (docs/code-layout.md).
+// Layout: types/CompactingStore__BatchDeallocateOperation.h
+#include "types/CompactingStore__BatchDeallocateOperation.h"
+#include <windows.h>
+#include "types/Struct_140ce7470.h"
+namespace {
+}
+extern "C" void* MemoryManager_GetThreadScrapHeap_e3f00(void* out);
+namespace {
+// Struct_140ce72b0_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140ce72b0_owner {
+    unsigned char _pad_0[0x298];
+    unsigned int batchDeallocateTlsSlot;  // 298  // src: FO4_PDB (confidence: medium) (CompactingStore::Store::uiBatchDeallocateTlsSlot)
+    unsigned char _pad_29C[0x4];
+};
+static_assert(sizeof(Struct_140ce72b0_owner) == 0x2A0, "Struct_140ce72b0_owner layout");
+}
+namespace {
+}
+extern "C" void sub_140ce7470(void* pool /* src: GUESS (low) */, unsigned char release /* src: GUESS (low) */);
+extern "C" void ScrapHeapAllocator_Dtor(void* self);
+extern "C" void CompactingStore_Store_ProcessBatchDeallocate(void* owner /* src: GUESS (low) */, void* store /* src: GUESS (low) */);
+namespace {
+// Struct_140ce7470_link: the fields this code uses; src: SHAPE (class not known)
+struct Struct_140ce7470_link {
+    unsigned char _pad_0[0x100];
+    unsigned long long unk100;  // 100
+};
+}
+namespace {
+// Struct_140ce7470_chunk: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140ce7470_chunk {
+    unsigned char _pad_0[0x100];
+    unsigned char unk100[0x8];  // 100  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140ce7470_chunk) == 0x108, "Struct_140ce7470_chunk layout");
+}
+extern "C" void DeallocateFromScrapHeap(char* pool, unsigned long long chunk);
+extern "C" void sub_140ce7590(void* pool, char a2);
+
+// sub_140ce7260  name: CompactingStore::BatchDeallocateOperation::BatchDeallocateOperation  // src: FO4_PDB (CompactingStore::BatchDeallocateOperation::BatchDeallocateOperation, Diaphora partial match (Local affinity, ratio 0.902), agrees with candidate rank 1)
+void* CompactingStore__BatchDeallocateOperation::BatchDeallocateOperation() {
+    SKD_FN(140ce7260);
+    CompactingStore__BatchDeallocateOperation* self /* src: GUESS (high) */ = this;
+    CompactingStore__BatchDeallocateOperation* fields = self;  // src: GUESS (medium) byte view for offset-based field init
+    MemoryManager_GetThreadScrapHeap_e3f00(self);  // src: GUESS (low)
+    fields->unk08 = 0;
+    fields->unk10 = &fields->unk08;  // self-linked list head
+    fields->unk18 = 0;
+    fields->unk20 = 0;
+    fields->unk28 = 0;
+    fields->unk30 = 0;
+    fields->unk38 = 0;
+    fields->store = 0;
+    fields->unk48 = 0;
+    fields->unk50 = 0;
+    return self;  // src: GUESS (low)
+}
+
+// sub_140ce72b0  name: CompactingStore::BatchDeallocateOperation::~BatchDeallocateOperation  // src: FO4_PDB (CompactingStore::BatchDeallocateOperation::~BatchDeallocateOperation, Diaphora partial match (Local affinity, ratio 0.784), agrees with candidate rank 1)
+// sub_140ce72b0: release TLS slot of object at +0x40, then run sub_140ce7470(self,true) and sub_140ce3f60(self).
+void CompactingStore__BatchDeallocateOperation::Destruct_140ce72b0() {
+    SKD_FN(140ce72b0);
+    CompactingStore__BatchDeallocateOperation* self /* src: GUESS (medium) */ = this;
+    try {
+        Struct_140ce72b0_owner* owner = (Struct_140ce72b0_owner*)self->store;  // src: GUESS (medium)
+        if (owner) {
+            CompactingStore_Store_ProcessBatchDeallocate(owner, self);
+            // Clear this object's TLS slot before the teardown calls below.
+            TlsSetValue(owner->batchDeallocateTlsSlot, nullptr);
+        }
+        sub_140ce7470(self, true);
+        ScrapHeapAllocator_Dtor(self);
+    } catch (...) {
+        throw;
+    }
+}
+
+// sub_140ce7470  name: CompactingStore::BatchDeallocateOperation::Reset  // src: GUESS (confidence: low) (walks chunk list, frees or recycles 0x100-byte chunks, clears pool counters, optional release flag)
+// sub_140ce7470 -- tears down a chunked object pool (chunks are 0x100 bytes, singly linked through
+// their last qword at +0x100): clears the pending-slot counter, then walks the chunk list at +8,
+// either releasing each chunk via sub_140ce3f90 (when a2) or moving it onto the free list at +0x20,
+// and finally (when a2) releases the free list too.
+void CompactingStore__BatchDeallocateOperation::Reset(unsigned char releaseChunks /* src: GUESS (medium) */) {
+    SKD_FN(140ce7470);
+    Struct_140ce7470* pool /* src: GUESS (medium) */ = (Struct_140ce7470*)this;
+    typedef unsigned long long ull;
+    if (pool->unk38) {
+        do {
+            *(ull*)pool->unk30 = 0;
+            ull chunkStart = pool->unk08;  // src: GUESS (medium)
+            *(ull*)&pool->unk30 += 8;
+            if ((ull)pool->unk30 >= chunkStart + 0x100)
+                sub_140ce7590(pool, releaseChunks);
+        } while ((pool->unk38)-- != 1);
+    }
+    ull chunk = pool->unk08;  // src: GUESS (medium)
+    ull* headLink = &pool->unk08;  // src: GUESS (medium)
+    ull nextChunk;  // src: GUESS (medium)
+    if (chunk) {
+        do {
+            nextChunk = *(ull*)((Struct_140ce7470_chunk*)chunk)->unk100;
+            ull nextPending;  // src: GUESS (low)
+            if (chunk == (ull)pool->unk18) {
+                pool->unk28 = 0;
+                nextPending = 0;
+                pool->unk10 = headLink;
+                pool->unk18 = 0;
+            } else {
+                nextPending = *(ull*)((Struct_140ce7470_chunk*)chunk)->unk100;
+            }
+            *(ull*)&pool->unk30 = nextPending;
+            if (releaseChunks) {
+                DeallocateFromScrapHeap((char*)pool, *headLink);
+            } else {
+                ((Struct_140ce7470_link*)*headLink)->unk100 = pool->unk20;
+                pool->unk20 = *headLink;
+            }
+            *headLink = nextChunk;
+            chunk = nextChunk;
+        } while (nextChunk);
+    }
+    pool->unk10 = headLink;
+    pool->unk18 = 0;
+    pool->unk28 = 0;
+    pool->unk30 = 0;
+    if (releaseChunks && pool->unk20) {
+        ull nextFree;  // src: GUESS (medium)
+        do {
+            ull freeChunk = pool->unk20;  // src: GUESS (medium)
+            nextFree = *(ull*)((Struct_140ce7470_chunk*)freeChunk)->unk100;
+            DeallocateFromScrapHeap((char*)pool, freeChunk);
+            pool->unk20 = nextFree;
+        } while (nextFree);
+    }
+}

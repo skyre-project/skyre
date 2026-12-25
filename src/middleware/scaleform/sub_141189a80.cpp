@@ -1,0 +1,47 @@
+// name: GRendererD3D1xImpl::CreateTexture  // src: SCALEFORM_SDK (slot 2 of the vtable 141ab7768, where the header GRenderer.h has GRenderer::CreateTexture)
+// sub_141189a80: lock self+0x640, allocate 0x80-byte object via vtable+0x50, init it (vptr, self backref, sub-init), unlock; returns object or null
+#include "types/GMemoryHeap.h"
+#include "types/GVClass_141ab7618.h"
+#include <windows.h>
+#include <stdint.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_141189a80_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141189a80_p {
+    unsigned char _pad_0[0x620];
+    unsigned char unk620[0x20];         // 620  src: SHAPE (embedded object: address only)
+    unsigned char unk640[0x8];          // 640  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_141189a80_p) == 0x648, "Struct_141189a80_p layout");
+}
+
+extern "C" void GRendererD3D1xImpl_ReleaseQueuedResources(void* self);  // 14118eaf0
+extern "C" void GRendererNode_LinkIntoList(void* obj, void* sub);  // 1411a3d60
+extern "C" GMemoryHeap* DAT_143275ae0;
+extern "C" char DAT_141ab7618[];
+
+extern "C" GVClass_141ab7618* sub_141189a80(void* self) {
+    Struct_141189a80_p* p = (Struct_141189a80_p*)self;
+    GVClass_141ab7618* v3;
+    GRendererD3D1xImpl_ReleaseQueuedResources(self);
+    EnterCriticalSection((LPCRITICAL_SECTION)&p->unk640);
+    v3 = (GVClass_141ab7618*)GMemory_pGlobalHeap->vtbl->Alloc_A(GMemory_pGlobalHeap, 0x80, 0);
+    if (v3) {
+        GRendererNode_LinkIntoList(v3, &p->unk620);
+        v3->unk68 = (GVClass_141ab7768*)self;
+        *(void**)v3 = DAT_141ab7618;
+        v3->unk70 = 0;
+        v3->unk78 = 0;
+        *(uint64_t*)&v3->unk38 = 0;
+        v3->unk40 = 0;
+        *(uint64_t*)&v3->unk48 = 0;
+        v3->unk50 = 0;
+        *(uint64_t*)&v3->unk58 = 0;
+        v3->unk60 = 0;
+    } else {
+        v3 = 0;
+    }
+    LeaveCriticalSection((LPCRITICAL_SECTION)&p->unk640);
+    return v3;
+}

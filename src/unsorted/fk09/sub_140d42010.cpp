@@ -1,0 +1,203 @@
+// name: UIMovie::RegisterFrameCallback  // src: GUESS (confidence: low) (resolves a movie path/frame target, allocates a 0xD0 entry, registers it via sub_140d42820)
+// sub_140d42010: resolves a Scaleform member/frame target and allocates/registers a 0xD0-byte entry
+#include "types/GASEnvironment.h"
+#include "types/GFxCharacterHandle.h"
+#include "types/GFxSprite.h"
+#include "types/Struct_140d3ddb0.h"
+#include "types/GFxASCharacter.h"
+#include "types/Struct_140d3db60.h"
+#include <intrin.h>
+#include <stdint.h>
+#include "types/GMemoryHeap.h"
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140d42010_unk24A0: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140d42010_unk24A0 {
+    unsigned char _pad_0[0x4F8];
+    long long unk4F8;  // 4F8
+};
+static_assert(sizeof(Struct_140d42010_unk24A0) == 0x500, "Struct_140d42010_unk24A0 layout");
+}
+
+// Opaque_140d42010_a2: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_140d42010_a2;
+
+// Opaque_140d42010_a6: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_140d42010_a6;
+
+namespace {
+struct Obj {
+    char pad[0x10];
+    int refCount;
+    int pad14;
+    int field18;
+};
+}  // namespace
+
+extern "C" char str_141b58020[];
+extern "C" GMemoryHeap* DAT_143275ae0;
+
+extern "C" void** GString_ctor_fc860(void** out, const char* str);  // 140cfc860
+extern "C" void** GString_ctor_fc9d0(void** self);  // 140cfc9d0
+extern "C" void GString_assign_fd1f0(unsigned long long* self, unsigned long long* src);  // 140cfd1f0
+extern "C" void** GASStringManager_CreateStringNode_09c80(long long p1, char* p2);  // 140d09c80
+extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
+extern "C" void GASValue_SetAsObject(char* var, char* obj);  // 140d0d6d0
+extern "C" GFxSprite* GASObjectInterface_ToSprite_14810(void** self);  // 140d14810
+extern "C" GFxASCharacter* GASEnvironment_FindTarget(GASEnvironment* a1, char*** a2, char a3, long long a4);  // 140d24cb0
+extern "C" void GFxCharacterHandle_dtor(char* p);  // 140d30920
+extern "C" GFxCharacterHandle* GFxASCharacter_CreateCharacterHandle(GFxASCharacter* p);  // 140d31c90
+extern "C" void* GFxCharacter_GetVersion(void* self);  // 140d35710
+extern "C" long long GFxMovieRoot_AddMovieLoadQueueEntry(Struct_140d3ddb0* a1, Struct_140d3db60* a2);  // 140d42820
+extern "C" int GFxMovieRoot_ParseLevelName(char* a1, char** a2, char a3);  // 140d4c9c0
+
+extern "C" void sub_140d42010(Struct_140d3ddb0* a1, Opaque_140d42010_a2* a2, const char* a3, GASEnvironment* a4, int a5, Opaque_140d42010_a6* a6) {  // src: GUESS (confidence: low) (read off the code: a4 -> GASEnvironment)
+    unsigned long long str1;
+    unsigned long long str2;
+    Obj* s1;
+    char* endPtr;
+    Obj* s2;
+
+    *(int*)&s2 = 0;
+    long long mgr = ((Struct_140d42010_unk24A0*)a1->unk24A0)->unk4F8;
+    unsigned flags;
+    GFxASCharacter* target;
+
+    if (a4) {
+        s1 = (Obj*)GASStringManager_CreateStringNode_09c80(mgr, (char*)a2);
+        ++s1->refCount;
+        target = GASEnvironment_FindTarget(a4, (char***)&s1, 0, (long long)a4);
+        flags = 1;
+    } else {
+        s2 = (Obj*)GASStringManager_CreateStringNode_09c80(mgr, (char*)a2);
+        ++s2->refCount;
+        GFxSprite* p58 = (GFxSprite*)a1->unk58;  // src: GUESS (confidence: low) (read off the code: p58 -> GFxSprite)
+        if (p58 && s2->field18 != 0) {
+            GASEnvironment* root = (GASEnvironment*)((char* (*)(void*))p58->vtbl->vf1C)(p58);
+            target = GASEnvironment_FindTarget(root, (char***)&s2, 0, 0);
+        } else {
+            target = nullptr;
+        }
+        flags = 2;
+    }
+
+    if (flags & 2) {
+        flags &= ~2u;
+        if (--s2->refCount == 0)
+            GASStringNode_ReleaseNode(s2);
+    }
+    if (flags & 1) {
+        if (--s1->refCount == 0)
+            GASStringNode_ReleaseNode(s1);
+    }
+
+    int frameIdx;
+    Struct_140d3db60* node;
+    unsigned long long strVal;
+
+    if (target) {
+        GFxSprite* sub = GASObjectInterface_ToSprite_14810(&target->unk98);
+        if (sub) {
+            frameIdx = sub->Level;
+            if (frameIdx != -1)
+                goto alloc_frame;
+        }
+
+        void* heap = a1->unk38;
+        node = (Struct_140d3db60*)(*(char* (**)(void*, size_t, long long))(*(char**)heap + 0x50))(heap, 0xD0, 0);
+        if (!node)
+            return;
+
+        GString_ctor_fc860((void**)&str1, a3);
+        int* objD0 = (int*)target->pNameHandle;
+        if (!objD0)
+            objD0 = (int*)GFxASCharacter_CreateCharacterHandle(target);
+
+        GString_ctor_fc9d0((void**)&node->unk10);
+        node->unk20 = nullptr;
+        node->unk30 = 0;
+        node->unk50 = 0;
+        node->unk78 = 0;
+        node->unk98 = nullptr;
+        node->unkA0 = 0;
+        node->unkC0 = nullptr;
+        node->unk08 = ((str1 & ~3ULL) + 0xC) == 0;
+
+        if (objD0)
+            ++*objD0;
+
+        int* old20 = (int*)node->unk20;
+        if (old20) {
+            if (--*old20 <= 0) {
+                GFxCharacterHandle_dtor((char*)old20);
+                void* gHeap = GMemory_pGlobalHeap;
+                ((GMemoryHeap*)gHeap)->vtbl->Free((GMemoryHeap*)gHeap, old20);
+            }
+        }
+
+        node->unk20 = objD0;
+        node->unk0C = a5;
+        *(int*)&node->unk18 = -1;
+        node->unk00 = nullptr;
+        GString_assign_fd1f0(&node->unk10, &str1);
+        node->unk28 = 0;
+        node->unk70 = -1;
+        node->unkC8 = 0;
+        strVal = str1;
+    } else {
+        GFxSprite* p58 = (GFxSprite*)a1->unk58;
+        endPtr = str_141b58020;
+        unsigned ver = (unsigned)(uintptr_t)GFxCharacter_GetVersion(p58);
+        frameIdx = GFxMovieRoot_ParseLevelName((char*)a2, &endPtr, ver > 6);
+        if (*endPtr != 0 || frameIdx == -1)
+            return;
+
+    alloc_frame:
+        void* heap = a1->unk38;
+        node = (Struct_140d3db60*)(*(char* (**)(void*, size_t, long long))(*(char**)heap + 0x50))(heap, 0xD0, 0);
+        if (!node)
+            return;
+
+        GString_ctor_fc860((void**)&str2, a3);
+        GString_ctor_fc9d0((void**)&node->unk10);
+        node->unk20 = nullptr;
+        node->unk30 = 0;
+        node->unk50 = 0;
+        node->unk78 = 0;
+        node->unk98 = nullptr;
+        node->unkA0 = 0;
+        node->unkC0 = nullptr;
+        node->unk08 = (((str2 & ~3ULL) + 0xC) != 0) ? 2 : 3;
+
+        int* old20 = (int*)node->unk20;
+        if (old20) {
+            if (--*old20 <= 0) {
+                GFxCharacterHandle_dtor((char*)old20);
+                void* gHeap = GMemory_pGlobalHeap;
+                ((GMemoryHeap*)gHeap)->vtbl->Free((GMemoryHeap*)gHeap, old20);
+            }
+        }
+
+        node->unk20 = nullptr;
+        node->unk0C = a5;
+        node->unk18 = frameIdx;
+        node->unk00 = nullptr;
+        GString_assign_fd1f0(&node->unk10, &str2);
+        node->unk28 = 0;
+        node->unk70 = -1;
+        node->unkC8 = 0;
+        strVal = str2;
+    }
+
+    char* strBuf = (char*)(strVal & ~3ULL);
+    if (_InterlockedExchangeAdd((volatile long*)(strBuf + 8), -1) == 1) {
+        void* gHeap = GMemory_pGlobalHeap;
+        ((GMemoryHeap*)gHeap)->vtbl->Free((GMemoryHeap*)gHeap, strBuf);
+    }
+
+    if (node) {
+        GASValue_SetAsObject(&node->unk30, (char*)a6);
+        GFxMovieRoot_AddMovieLoadQueueEntry(a1, node);
+    }
+}

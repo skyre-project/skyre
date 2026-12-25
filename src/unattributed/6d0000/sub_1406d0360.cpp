@@ -1,0 +1,48 @@
+// name: ClearLinkedNodeList  // src: GUESS (confidence: low) (walks the chain at list+8, frees each 16-byte node via sub_1415a743c, nulls head; called from Projec)
+// sub_1406d0360: recursive list teardown; frees nodes at a1[1] chain (size 16), clears head/link fields.
+
+namespace {
+struct Struct_1406d0360_node;
+}
+
+namespace {
+// Struct_1406d0360_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1406d0360_node {
+    void* unk00;                        // 00
+    Struct_1406d0360_node* unk08;       // 08
+};
+static_assert(sizeof(Struct_1406d0360_node) == 0x10, "Struct_1406d0360_node layout");
+}
+
+namespace {
+// Struct_1406d0360_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1406d0360_list {
+    void* unk00;                        // 00
+    void* unk08;                        // 08
+};
+static_assert(sizeof(Struct_1406d0360_list) == 0x10, "Struct_1406d0360_list layout");
+}
+extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
+extern "C" void* sub_1406d0360(Struct_1406d0360_list* list /* src: GUESS (medium) */);
+
+extern "C" void* sub_1406d0360(Struct_1406d0360_list* list /* src: GUESS (medium) */) {
+    Struct_1406d0360_node* node = (Struct_1406d0360_node*)list->unk08;  // src: GUESS (medium) current node in the chain
+    char* lastLink = 0;  // src: GUESS (medium) link field of the last node visited
+    if (node) {
+        do {
+            lastLink = (char*)&node->unk08;
+            node = node->unk08;
+            *(void**)lastLink = 0;
+            Struct_1406d0360_node* oldHead = (Struct_1406d0360_node*)list->unk08;  // src: GUESS (medium) head before this node is pushed
+            if (oldHead) {
+                sub_1406d0360((Struct_1406d0360_list*)(list->unk08));
+                operator_delete_sized(oldHead, 0x10u);
+            }
+            list->unk08 = node;
+        } while (node);
+        list->unk00 = 0;
+    } else {
+        list->unk00 = 0;
+    }
+    return lastLink;  // src: GUESS (low)
+}

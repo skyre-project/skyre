@@ -1,0 +1,2761 @@
+// UI_detailsPage: the methods of the class, one per function of the original (docs/code-layout.md).
+// Layout: types/UI_detailsPage.h
+#include "types/Struct_1415c7b20.h"
+#include "types/UI_Text.h"
+#include "types/_nested.h"
+#include "types/UIImageTextureSlot.h"
+#include "types/UI_image.h"
+#include "types/DescriptionBox.h"
+#include "types/UI_Text3.h"
+#include "types/Struct_1415c8860.h"
+#include "types/DetailsPageEntry.h"
+#include "types/UIMenuListNode.h"
+#include "types/DownloadProgressBar.h"
+#include "types/MemoryManager.h"
+#include "types/UI_element.h"
+#include "types/UI_Button3.h"
+#include "types/UI_detailsPage.h"
+#include <stdint.h>
+#include <stddef.h>
+#include <intrin.h>
+#include <windows.h>
+#include <string.h>
+#include "types/MarketplaceContent.h"
+#include "skd_ints.h"
+#include "ui_tween.h"
+#include "types/Likes.h"
+#include "types/Struct_1415c6540.h"
+#include "types/Struct_1415c5d40.h"
+#include "types/UI_page.h"
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_1415c8860_unk68: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1415c8860_unk68 {
+    unsigned char _pad_0[0x100];
+    unsigned long long unk100;  // 100
+};
+static_assert(sizeof(Struct_1415c8860_unk68) == 0x108, "Struct_1415c8860_unk68 layout");
+}
+
+namespace {
+struct Struct_1415c8860_val;
+}
+namespace {
+// Struct_1415c8860_node: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1415c8860_node {
+    unsigned char _pad_0[0x28];
+    Struct_1415c8860_val* unk28;        // 28
+    Struct_1415c8860_node* unk30;       // 30
+};
+static_assert(sizeof(Struct_1415c8860_node) == 0x38, "Struct_1415c8860_node layout");
+}
+
+namespace {
+// Struct_1415c8860_val: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1415c8860_val {
+    unsigned char _pad_0[0x8];
+    float unk08;                        // 08
+    float unk0C;                        // 0C
+};
+static_assert(sizeof(Struct_1415c8860_val) == 0x10, "Struct_1415c8860_val layout");
+}
+
+namespace {
+// Struct_1415c8860_found: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1415c8860_found {
+    unsigned char _pad_0[0x8];
+    unsigned int unk08;  // 08
+};
+static_assert(sizeof(Struct_1415c8860_found) == 0xC, "Struct_1415c8860_found layout");
+}
+
+namespace {
+struct Struct_1415c8860_p;
+}
+namespace {
+// Struct_1415c8860_item: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1415c8860_item {
+    unsigned char _pad_0[0x10];
+    float unk10;  // 10
+    unsigned char _pad_14[0x1C];
+    Struct_1415c8860_p* unk30;  // 30
+    unsigned char _pad_38[0x64];
+    unsigned int unk9C;  // 9C
+};
+static_assert(sizeof(Struct_1415c8860_item) == 0xA0, "Struct_1415c8860_item layout");
+}
+
+namespace {
+// Struct_1415c8860_unk138: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1415c8860_unk138 {
+    unsigned char _pad_0[0xC];
+    float unk0C;  // 0C
+};
+static_assert(sizeof(Struct_1415c8860_unk138) == 0x10, "Struct_1415c8860_unk138 layout");
+}
+
+namespace {
+// Struct_1415c8860_p: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1415c8860_p {
+    unsigned char _pad_0[0xC];
+    float unk0C;                        // 0C
+    float unk10;                        // 10
+    unsigned char _pad_14[0x1C];
+    Struct_1415c8860_p* unk30;  // 30
+};
+static_assert(sizeof(Struct_1415c8860_p) == 0x38, "Struct_1415c8860_p layout");
+}
+
+namespace {
+// Struct_1415c8860_layoutRect: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1415c8860_layoutRect {
+    unsigned char _pad_0[0x8];
+    unsigned char unk08[0x4];           // 08  src: SHAPE (embedded object: address only)
+    unsigned int unk0C;                 // 0C
+    unsigned char _pad_10[0x4];
+    unsigned int unk14;  // 14
+};
+static_assert(sizeof(Struct_1415c8860_layoutRect) == 0x18, "Struct_1415c8860_layoutRect layout");
+}
+
+namespace {
+// Struct_1415ca750_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1415ca750_unk00 {
+    unsigned char _pad_0[0x30];
+    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1415ca750_unk00) == 0x38, "Struct_1415ca750_unk00 layout");
+}
+
+namespace {
+// Struct_1415c73e0_res: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1415c73e0_res {
+    unsigned char _pad_0[0x70];
+    float unk70;                        // 70
+    float unk74;                        // 74
+    float unk78;                        // 78
+    int unk7C;                          // 7C
+    float unk80;                        // 80
+    unsigned char unk84[0x4C];          // 84  src: SHAPE (embedded object: address only)
+    float unkD0;                        // D0
+    float unkD4;                        // D4
+    float unkD8;                        // D8
+    unsigned char unkDC[0x8];           // DC  src: SHAPE (embedded object: address only)
+    unsigned char unkE4[0x4];           // E4  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1415c73e0_res) == 0xE8, "Struct_1415c73e0_res layout");
+}
+
+namespace {
+// Struct_1415c7c10_vtable: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1415c7c10_vtable {
+    unsigned char _pad_0[0x20];
+    void* unk20;  // 20
+};
+static_assert(sizeof(Struct_1415c7c10_vtable) == 0x28, "Struct_1415c7c10_vtable layout");
+}
+
+namespace {
+// Struct_1415c86e0_vtable: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1415c86e0_vtable {
+    unsigned char _pad_0[0x10];
+    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1415c86e0_vtable) == 0x18, "Struct_1415c86e0_vtable layout");
+}
+
+namespace {
+// Struct_1415c8860_unk180: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1415c8860_unk180 {
+    unsigned char _pad_0[0x68];
+    void* unk68;  // 68
+};
+static_assert(sizeof(Struct_1415c8860_unk180) == 0x70, "Struct_1415c8860_unk180 layout");
+}
+
+namespace {
+// Struct_1415c8860_unk58: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1415c8860_unk58 {
+    unsigned char _pad_0[0x70];
+    void* unk70;  // 70
+};
+static_assert(sizeof(Struct_1415c8860_unk58) == 0x78, "Struct_1415c8860_unk58 layout");
+}
+
+namespace {
+// Struct_1415c8860_obj1E0: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1415c8860_obj1E0 {
+    unsigned char _pad_0[0xB0];
+    void* unkB0;  // B0
+};
+static_assert(sizeof(Struct_1415c8860_obj1E0) == 0xB8, "Struct_1415c8860_obj1E0 layout");
+}
+
+namespace {
+// Struct_1415ca750_lastResult: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1415ca750_lastResult {
+    unsigned char _pad_0[0xA0];
+    unsigned int unkA0;  // A0
+    unsigned char _pad_A4[0x4];
+    unsigned int unkA8;  // A8
+};
+static_assert(sizeof(Struct_1415ca750_lastResult) == 0xAC, "Struct_1415ca750_lastResult layout");
+}
+
+// Opaque_1415c7b20_a3: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_1415c7b20_a3;
+
+// Opaque_1415c7b20_a4: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_1415c7b20_a4;
+
+// Opaque_1415c7c10_result__p: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_1415c7c10_result__p;
+
+// Opaque_1415c8860_img0: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_1415c8860_img0;
+
+namespace {
+// Struct_1415c7ab0_slots: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1415c7ab0_slots {
+    Struct_1415c7c10_vtable* unk00;  // 00
+};
+static_assert(sizeof(Struct_1415c7ab0_slots) == 0x8, "Struct_1415c7ab0_slots layout");
+}
+
+// Opaque_1415c1cc0_extraArg: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_1415c1cc0_extraArg;
+
+namespace {
+// Struct_1415c8860_obj1A8: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1415c8860_obj1A8 {
+    unsigned long long unk00;  // 00
+    unsigned char _pad_8[0xA8];
+    long long unkB0;  // B0
+};
+static_assert(sizeof(Struct_1415c8860_obj1A8) == 0xB8, "Struct_1415c8860_obj1A8 layout");
+}
+
+namespace {
+// Struct_1415c8860_v132: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1415c8860_v132 {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x4];
+    unsigned char unk0C[0x8];           // 0C
+    float unk14;                        // 14
+    float unk18;                        // 18
+    unsigned char _pad_1C[0x14];
+    Struct_1415c8860_p* unk30;  // 30
+};
+static_assert(sizeof(Struct_1415c8860_v132) == 0x38, "Struct_1415c8860_v132 layout");
+}
+
+namespace {
+// Struct_1415c8860_v45: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1415c8860_v45 {
+    unsigned char _pad_0[0xCC];
+    int unkCC;  // CC
+    unsigned char _pad_D0[0x4];
+    char unkD4;                         // D4
+    char unkD5;                         // D5
+    unsigned char _pad_D6[0x3];
+    char unkD9;  // D9
+    unsigned char _pad_DA[0x1];
+    char unkDB;  // DB
+    unsigned char _pad_DC[0x2];
+    char unkDE;  // DE
+    unsigned char _pad_DF[0x2];
+    char unkE1;  // E1
+    unsigned char _pad_E2[0x3];
+    char unkE5;  // E5
+    unsigned char _pad_E6[0x2];
+    char unkE8;  // E8
+    unsigned char _pad_E9[0x7];
+};
+static_assert(sizeof(Struct_1415c8860_v45) == 0xF0, "Struct_1415c8860_v45 layout");
+}
+
+namespace {
+// Struct_1415ca750_button_unk70: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_1415ca750_button::unk70; class not known)
+struct Struct_1415ca750_button_unk70 {
+    unsigned char _pad_0[0xA4];
+    unsigned int unkA4;  // A4
+};
+static_assert(sizeof(Struct_1415ca750_button_unk70) == 0xA8, "Struct_1415ca750_button_unk70 layout");
+}
+
+namespace {
+// Struct_1415ca750_button: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1415ca750_button {
+    Struct_1415ca750_unk00* unk00;  // 00
+    unsigned char _pad_8[0x1];
+    unsigned char unk09;  // 09
+    unsigned char _pad_A[0x5A];
+    unsigned int unk64;                    // 64
+    void* unk68;                           // 68
+    Struct_1415ca750_button_unk70* unk70;  // 70
+};
+static_assert(sizeof(Struct_1415ca750_button) == 0x78, "Struct_1415ca750_button layout");
+}
+struct DetailsPageSlot;
+extern "C" void sub_1415c1cc0(unsigned code, void* a2, void* a3, Opaque_1415c1cc0_extraArg* a4);
+extern "C" long long I_detailsPage_SetFocused(DetailsPageEntry* menuObj, bool focused);  // 1415c5000
+extern "C" char I_detailsPage_SetFocusedSlot(DetailsPageSlot* self, unsigned newSlot);  // 1415c51c0
+extern "C" void UI_Button3_SetFromRgba(void* self, unsigned v);  // 1415f1470
+extern "C" void sub_1415f2070(char* self, char flag);
+extern "C" void UI_Text_SetColor(char* self, int v);  // 1415f51f0
+typedef unsigned long long u64;
+extern "C" __m128i DAT_141b5c0d0;
+extern "C" __m128 DAT_141b5c670;
+extern "C" uint64_t DAT_14369acd8;
+extern "C" char str_141b58678[];
+extern "C" char str_141b586a8[];
+extern "C" char str_141b586c8[];
+extern "C" char str_141b586e8[];
+extern "C" char str_141b58708[];
+extern "C" char str_141b58728[];
+extern "C" char str_141b58748[];
+extern "C" char str_141b58768[];
+extern "C" char str_141b58788[];
+extern "C" char str_141b587b0[];
+extern "C" char str_141b587d8[];
+extern "C" char str_141b58800[];
+extern "C" long long* std_string_assign_0d1b0(long long* self, const void* src, unsigned long long n);  // 14010d1b0
+extern "C" u64* StringInternMap_GetOrInsert(const char* s);  // 1415c0f90
+extern "C" void* UIMessageManager_CreateDialogMessage(void* msgData /* src: GUESS (medium) */, void* key /* src: GUESS (medium) */);  // 1415f90c0
+extern "C" void operator_delete_sized(__int64 block /* src: GUESS (low) */);  // 1415a743c
+extern "C" __declspec(dllimport) __declspec(noreturn) void _invalid_parameter_noinfo_noreturn(void);
+namespace {
+struct StdString {
+    union {
+        char buf[16];
+        char* ptr;
+    };
+    uint64_t size;
+    uint64_t res;
+
+    __forceinline StdString() {
+        _mm_storeu_si128((__m128i*)&size, _mm_load_si128(&kInt4_0_0_f_0));
+        buf[0] = 0;
+    }
+    __forceinline ~StdString() {
+        if (res >= 0x10) {
+            uint64_t sz = res + 1;  // src: GUESS (low)
+            char* p = ptr;  // src: GUESS (low)
+            char* orig = p;  // src: GUESS (low)
+            if (sz >= 0x1000) {
+                sz += 0x27;
+                p = ((char**)p)[-1];
+                if ((uint64_t)(orig - p - 8) > 0x1F) {
+                    _invalid_parameter_noinfo_noreturn();
+                }
+            }
+            operator_delete_sized((__int64)p);
+        }
+    }
+};
+}
+extern "C" char DAT_141b58f90[];
+extern "C" void ImageScroller_SetCompact(void* a, unsigned b);  // 1415c4820
+extern "C" char UI_Button3_Activate(void* a, void* b, void* c);  // 1415f1da0
+extern "C" char DAT_141b58450[];
+typedef char (*VFn0)(void*);
+typedef char (*VFn2)(void*, float*, void*);
+typedef char (*VFn3)(void*, float*, void*, void*);
+extern "C" char DAT_141b5c5f0[];
+extern "C" char DAT_141b582f0[];
+extern "C" void* DAT_14369aea8;
+extern "C" void sub_1415d38f0(void* a1, void** a2);
+namespace {
+struct Ctx {
+    void* arr;
+    unsigned* idx;
+    float* rect;
+};
+struct IAllocatorFunctor {
+    void* vtbl;
+    void* alloc;
+};
+struct ScrapArray {
+    void* unk0;
+    void** data;
+    unsigned cap;
+    unsigned pad14;
+    unsigned size;
+    unsigned pad1C;
+};
+struct TC;
+}
+extern "C" void SetupChildImageFromSource(Ctx* ctx, int key, float alpha);  // 140119760
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
+extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
+extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
+extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
+extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);  // 140ce11f0
+extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
+extern "C" float* MeasureTextExtent(char* self, float* out, void* p3, float p4, const TC* p5);  // 141182970
+extern "C" void UIImageListMenu_UpdateImageLayout(void* a1, float a2, void* a3);  // 1415c41f0
+extern "C" long long sub_1415e3c30(unsigned long long key);
+extern "C" char AnimatedFloat_Update(char* p, float a2);  // 1415ed0f0
+extern "C" long long sub_1415f5aa0(void* a1, void* a2);
+extern "C" char vtbl_1417efb40[];
+extern "C" char vtbl_141b59880[];
+extern "C" char vtbl_141b599b8[];
+extern "C" char vtbl_141b59cc8[];
+extern "C" char vtbl_141b5a398[];
+extern "C" __m128 DAT_141b5c4e0;
+extern "C" __m128 DAT_141b5c5e0;
+extern "C" __m128 DAT_141b5c210;
+extern "C" __m128 DAT_141b5c220;
+extern "C" char DAT_1420db890[];
+extern "C" void* DAT_14369aff8;
+extern "C" MemoryManager DAT_14369a810;
+extern "C" volatile int DAT_14369ac98;
+extern "C" char* DAT_14369ade0;
+namespace {
+struct ScrapArrayGuard {
+    ScrapArray arr;
+    ScrapArrayGuard() {
+        arr.unk0 = nullptr;
+        arr.data = nullptr;
+        arr.cap = 0;
+        BSTArrayBase_ctor((char*)&arr.size);
+    }
+    ~ScrapArrayGuard() {
+        if (arr.data) {
+            BSScrapArrayAllocator_Deallocate(&arr);
+            arr.size = 0;
+        }
+        BSTArrayBase_dtor_e0ca0();
+    }
+    __forceinline void push(void* val) {
+        IAllocatorFunctor f;
+        f.vtbl = vtbl_1417efb40;
+        f.alloc = &arr;
+        unsigned idx = BSTArrayBase_AddUninitialized(&arr.size, &f, arr.cap, 8);
+        if (idx != 0xFFFFFFFFu) {
+            arr.data[idx] = val;
+        }
+    }
+};
+
+__forceinline void UIImage_SetVisible(void* obj, bool vis) {
+    if (*(void**)obj == (void*)vtbl_141b59880) {
+        *((uint8_t*)obj + 8) = vis;
+    } else {
+        (*(void(__fastcall**)(void*, bool))(*(uint64_t*)obj + 0x28))(obj, vis);
+    }
+}
+
+__forceinline void UIImage_SetRect(void* obj, __m128* rect, float x0, float y0, float x1, float y1) {
+    if (*(void**)obj == (void*)vtbl_141b59880) {
+        float* f = (float*)((char*)obj + 0xC);
+        f[0] = x0;
+        f[1] = y0;
+        f[2] = x1;
+        f[3] = y1;
+    } else {
+        (*(void(__fastcall**)(void*, __m128*))(*(uint64_t*)obj + 0x40))(obj, rect);
+    }
+}
+}
+extern "C" char DAT_141b59cc8[];
+extern "C" void ClearOwnedElementVector(char** v);  // 140131400
+namespace {
+
+// Where the player is on the page; src: GUESS (confidence: medium) (what the keys do in each)
+enum { kFocus_Buttons = 0,
+       kFocus_Description = 1,
+       kFocus_Screenshots = 2,
+       kFocus_LowerButton = 3 };
+
+// Struct_1415c7e60_input: the keys pressed since the last frame, as the menu keeps them; src: SHAPE (unk<offset>, no class identity)
+struct Struct_1415c7e60_input {
+    unsigned char _pad_0[0x8];
+    int unk08;                          // 08  the wheel turned up so many times
+    int unk0C;                          // 0C  and down
+    unsigned char _pad_10[0x17];
+    bool unk27;  // 27  a controller is in use
+    unsigned char _pad_28[0x10];
+    bool unk38;  // 38  left
+    unsigned char _pad_39[0x13];
+    bool unk4C;  // 4C  right
+    unsigned char _pad_4D[0x13];
+    bool unk60;  // 60  up
+    unsigned char _pad_61[0x13];
+    bool unk74;  // 74  down
+    unsigned char _pad_75[0x13];
+    bool unk88;  // 88
+    unsigned char _pad_89[0x27];
+    bool unkB0;  // B0
+    unsigned char _pad_B1[0x13];
+    bool unkC4;  // C4
+    unsigned char _pad_C5[0x13];
+    bool unkD8;  // D8
+    unsigned char _pad_D9[0x3B];
+    bool unk114;  // 114
+    unsigned char _pad_115[0x63];
+    bool unk178;  // 178  Cancel
+    unsigned char _pad_179[0x13];
+    bool unk18C;  // 18C  Accept
+    unsigned char _pad_18D[0x63];
+    bool unk1F0;  // 1F0  the key came from the stick of the controller
+    unsigned char _pad_1F1[0x3];
+};
+static_assert(sizeof(Struct_1415c7e60_input) == 0x1F4, "Struct_1415c7e60_input layout");
+
+// Struct_1415c7e60_text: UI_Text with the members this function uses; src: SHAPE (unk<offset>)
+struct Struct_1415c7e60_text {
+    unsigned char _pad_0[0x98];
+    unsigned int unk98;  // 98  colour
+    unsigned char _pad_9C[0x3C];
+    void* unkD8;  // D8  the text as laid out for that colour
+};
+static_assert(sizeof(Struct_1415c7e60_text) == 0xE0, "Struct_1415c7e60_text layout");
+
+// Struct_1415c7e60_button: UI_Button3 with the members this function uses; src: SHAPE (unk<offset>)
+struct Struct_1415c7e60_button {
+    unsigned char _pad_0[0x9];
+    bool unk09;  // 09  can be pressed
+    unsigned char _pad_A[0x5E];
+    Struct_1415c7e60_text* unk68;  // 68  its text
+    unsigned char _pad_70[0x24];
+    unsigned int unk94;                 // 94  a colour
+    unsigned int unk98;                 // 98  the colour of its text
+    unsigned char _pad_9C[0x4];
+};
+static_assert(sizeof(Struct_1415c7e60_button) == 0xA0, "Struct_1415c7e60_button layout");
+
+// Struct_1415c7e60_description: DescriptionBox with the members this function uses; src: SHAPE (unk<offset>)
+struct Struct_1415c7e60_description {
+    unsigned char _pad_0[0xA8];
+    ui::Tween unkA8;                    // A8  how far it is scrolled
+    float unkC4;                        // C4  the height of a step
+    int unkC8;                          // C8  the step it is at
+    unsigned char _pad_CC[0x4];
+    ui::Tween unkD0;                    // D0  how bright its frame is
+    bool unkEC;                         // EC  it was scrolled
+};
+static_assert(sizeof(Struct_1415c7e60_description) == 0xF0, "Struct_1415c7e60_description layout");
+
+// Struct_1415c7e60_screenshots: ImageScroller with the members this function uses; src: SHAPE (unk<offset>)
+struct Struct_1415c7e60_screenshots {
+    unsigned char _pad_0[0x68];
+    int unk68;  // 68  how many pictures
+    unsigned char _pad_6C[0x24];
+    int unk90;  // 90  the one shown
+};
+static_assert(sizeof(Struct_1415c7e60_screenshots) == 0x94, "Struct_1415c7e60_screenshots layout");
+
+// Struct_1415c7e60_history: the pages the player came through; src: SHAPE (no class identity)
+struct Struct_1415c7e60_history {
+    int* first;                         // 00
+    int* last;                          // 08
+};
+
+// Struct_1415c7e60_page: UI_detailsPage with the members this function uses; src: SHAPE (unk<offset>)
+struct Struct_1415c7e60_page {
+    unsigned char _pad_0[0x60];
+    Struct_1415c7e60_history* unk60;  // 60
+    unsigned char _pad_68[0x8];
+    Struct_1415c7e60_button** unk70;  // 70  the buttons
+    unsigned char _pad_78[0x10];
+    int unk88;                          // 88  where the player is
+    int unk8C;                          // 8C  where the player was before the screenshots
+    unsigned char _pad_90[0x40];
+    int unkD0;                          // D0  the chosen button
+    int unkD4;                          // D4  how many there are
+    unsigned char _pad_D8[0x8];
+    Struct_1415c7e60_button* unkE0;  // E0  the button below them
+    unsigned char _pad_E8[0x18];
+    Struct_1415c7e60_description* unk100;  // 100
+    unsigned char _pad_108[0x88];
+    Struct_1415c7e60_screenshots* unk190;  // 190
+};
+static_assert(sizeof(Struct_1415c7e60_page) == 0x198, "Struct_1415c7e60_page layout");
+
+const unsigned int kColor_White = 0xFFFFFFFF;  // src: GUESS (confidence: medium)
+const unsigned int kColor_Faded = 0x89FFFFFF;  // src: GUESS (confidence: medium)
+
+enum { kEvent_Sound = 3 };
+// Pages of the menu that the other buttons of a controller go to; src: GUESS (confidence: low)
+enum { kPage_2 = 2,
+       kPage_3 = 3,
+       kPage_5 = 5,
+       kPage_7 = 7 };
+const unsigned int kAction_4B = 0x4B;  // src: GUESS (confidence: low)
+
+}
+extern "C" void sub_1415c1c10(unsigned int code);
+extern "C" void ScrollBar_ScrollToNextStep(Struct_1415c7e60_description* box);  // 1415ea640
+extern "C" void ScrollBar_StepForward(Struct_1415c7e60_description* box);  // 1415ea7d0
+extern "C" void I_detailsPage_StepToPrevIndex(Struct_1415c7e60_description* box);  // 1415ea900
+extern "C" void sub_1415ee420(Struct_1415c7e60_history* history, int page, void* details, bool back);
+// UI_Button3::SetChosen
+namespace {
+
+// A key counts once: reading it takes it.
+__forceinline bool Take(bool& key) {
+    const bool pressed = key;
+    key = false;
+    return pressed;
+}
+
+// Retail reads the index as an unsigned number.
+__forceinline Struct_1415c7e60_button* Button(Struct_1415c7e60_page* page, unsigned int index) { return page->unk70[index]; }
+
+__forceinline void PlaySound(const char* sound) { ((void (*)(unsigned int code, const char* sound))sub_1415c1cc0)(kEvent_Sound, sound); }
+
+// Retail's compares in this function take a NaN as equal (a ui::Tween compare does not).
+__forceinline bool SameOrNaN(float a, float b) { return !(a < b || a > b); }
+
+__forceinline void Accept(Struct_1415c7e60_page* page) {
+    if (page->unk88 == kFocus_LowerButton) {
+        ((void (*)(Struct_1415c7e60_button* button))UI_Button3_Activate)(page->unkE0);
+    } else if (page->unk88 == kFocus_Buttons) {
+        if (page->unkD0 >= page->unkD4) {
+            ((void (*)(Struct_1415c7e60_screenshots* screenshots, bool compact))ImageScroller_SetCompact)(page->unk190, false);
+            page->unk8C = page->unk88;
+            page->unk88 = kFocus_Screenshots;
+        } else {
+            Struct_1415c7e60_button* button = Button(page, page->unkD0);
+            if (!button->unk09)
+                return;
+            ((void (*)(Struct_1415c7e60_button* button))UI_Button3_Activate)(button);
+        }
+    } else {
+        return;
+    }
+    PlaySound("UIMenuOK");
+}
+
+__forceinline void SetTextColor(Struct_1415c7e60_text* text, unsigned int color) {
+    if (text->unk98 == color)
+        return;
+    if (text->unkD8)
+        GRefCountNTSImpl_Release(text->unkD8);
+    text->unkD8 = nullptr;
+    text->unk98 = color;
+}
+
+// The second button goes back to its plain look.
+__forceinline void FadeSecondButton(Struct_1415c7e60_page* page) {
+    if (Button(page, 1)->unk94 != kColor_White)
+        Button(page, 1)->unk94 = kColor_White;
+    Struct_1415c7e60_button* button = Button(page, 1);
+    if (button->unk98 == kColor_Faded)
+        return;
+    button->unk98 = kColor_Faded;
+    if (button->unk68)
+        SetTextColor(button->unk68, kColor_Faded);
+}
+
+__forceinline void Cancel(Struct_1415c7e60_page* page) {
+    if (page->unk88 == kFocus_Screenshots) {
+        page->unk88 = page->unk8C;
+        ((void (*)(Struct_1415c7e60_screenshots* screenshots, bool compact))ImageScroller_SetCompact)(page->unk190, true);
+        ((void (*)(Struct_1415c7e60_screenshots* screenshots, bool focused))I_detailsPage_SetFocused)(page->unk190, true);
+    } else {
+        FadeSecondButton(page);
+        const Struct_1415c7e60_history* history = page->unk60;
+        const unsigned long long count = (unsigned long long)(history->last - history->first);
+        sub_1415ee420(page->unk60, count <= 1 ? 0 : history->first[count - 2], nullptr, true);
+    }
+    PlaySound("UIMenuCancel");
+}
+
+// Up from the first button goes to the button below them all.
+__forceinline void Up(Struct_1415c7e60_page* page, bool withSound) {
+    const int index = page->unkD0;
+    const int above = index - 1;
+    if (above < 0) {
+        ((void (*)(Struct_1415c7e60_button* button, bool chosen))sub_1415f2070)(Button(page, index), false);
+        ((void (*)(Struct_1415c7e60_button* button, bool chosen))sub_1415f2070)(page->unkE0, true);
+        page->unk88 = kFocus_LowerButton;
+        if (withSound)
+            PlaySound("UIMenuFocus");
+        return;
+    }
+    if (above == index)
+        return;
+    if (withSound)
+        PlaySound("UIMenuFocus");
+    if (page->unkD0 < page->unkD4) {
+        ((void (*)(Struct_1415c7e60_button* button, bool chosen))sub_1415f2070)(Button(page, page->unkD0), false);
+        page->unkD0 = above;
+        ((void (*)(Struct_1415c7e60_button* button, bool chosen))sub_1415f2070)(Button(page, above), true);
+        return;
+    }
+    page->unkD0 = page->unkD4 - 1;
+    ((void (*)(Struct_1415c7e60_button* button, bool chosen))sub_1415f2070)(Button(page, page->unkD0), true);
+    ((void (*)(Struct_1415c7e60_screenshots* screenshots, bool focused))I_detailsPage_SetFocused)(page->unk190, false);
+}
+
+// Below the last button are the screenshots.
+__forceinline void Down(Struct_1415c7e60_page* page, int below) {
+    const int count = page->unkD4;
+    ((void (*)(Struct_1415c7e60_button* button, bool chosen))sub_1415f2070)(Button(page, page->unkD0), false);
+    page->unkD0 = below;
+    if (below < count)
+        ((void (*)(Struct_1415c7e60_button* button, bool chosen))sub_1415f2070)(Button(page, below), true);
+    else
+        ((void (*)(Struct_1415c7e60_screenshots* screenshots, bool focused))I_detailsPage_SetFocused)(page->unk190, true);
+}
+
+__forceinline void DownWithController(Struct_1415c7e60_page* page) {
+    if (page->unk88 == kFocus_LowerButton) {
+        page->unk88 = kFocus_Buttons;
+        ((void (*)(Struct_1415c7e60_button* button, bool chosen))sub_1415f2070)(page->unkE0, false);
+        page->unkD0 = 0;
+        ((void (*)(Struct_1415c7e60_button* button, bool chosen))sub_1415f2070)(Button(page, 0), true);
+        PlaySound("UIMenuFocus");
+        return;
+    }
+    if (page->unk88 != kFocus_Buttons)
+        return;
+    const int index = page->unkD0;
+    const int below = index + 1 <= page->unkD4 ? index + 1 : page->unkD4;
+    if (below == index)
+        return;
+    PlaySound("UIMenuFocus");
+    Down(page, below);
+}
+
+__forceinline void DownWithKeys(Struct_1415c7e60_page* page) {
+    if (page->unk88 == kFocus_LowerButton) {
+        page->unk88 = kFocus_Buttons;
+        ((void (*)(Struct_1415c7e60_button* button, bool chosen))sub_1415f2070)(page->unkE0, false);
+        ((void (*)(Struct_1415c7e60_button* button, bool chosen))sub_1415f2070)(Button(page, page->unkD0), true);
+        return;
+    }
+    if (page->unk88 == kFocus_Description) {
+        ScrollBar_StepForward(page->unk100);
+        return;
+    }
+    if (page->unk88 != kFocus_Buttons)
+        return;
+    const int index = page->unkD0;
+    const int below = index + 1 > page->unkD4 ? 4 : index + 1;  // retail jumps to 4 here, not to the count
+    if (below == index)
+        return;
+    Down(page, below);
+}
+
+__forceinline void ShowScreenshot(Struct_1415c7e60_page* page, bool next) {
+    Struct_1415c7e60_screenshots* screenshots = page->unk190;
+    const int shown = screenshots->unk90;
+    int index;
+    if (!next) {
+        index = shown - 1 > 0 ? shown - 1 : 0;
+    } else {
+        index = screenshots->unk68 - 1;
+        if (shown + 1 < index)
+            index = shown + 1;
+    }
+    if (index != shown)
+        ((void (*)(Struct_1415c7e60_screenshots* screenshots, int index))I_detailsPage_SetFocusedSlot)(screenshots, index);
+}
+
+__forceinline bool OnScreenshots(const Struct_1415c7e60_page* page) {
+    return page->unk88 == kFocus_Screenshots || page->unkD0 >= page->unkD4;
+}
+
+// With the keys, left goes from the description back to the buttons and lights the frame up at once.
+__forceinline void Left(Struct_1415c7e60_page* page) {
+    if (OnScreenshots(page)) {
+        ShowScreenshot(page, false);
+        return;
+    }
+    page->unk88 = kFocus_Buttons;
+    ((void (*)(Struct_1415c7e60_button* button, bool chosen))sub_1415f2070)(Button(page, page->unkD0), true);
+    page->unk100->unkD0.Set(0.6f, 3);
+}
+
+// And right goes from the buttons to the description, whose frame fades to full brightness.
+__forceinline void Right(Struct_1415c7e60_page* page) {
+    if (OnScreenshots(page)) {
+        ShowScreenshot(page, true);
+        return;
+    }
+    page->unk88 = kFocus_Description;
+    ((void (*)(Struct_1415c7e60_button* button, bool chosen))sub_1415f2070)(Button(page, page->unkD0), false);
+    ui::Tween& frame = page->unk100->unkD0;
+    const float current = frame.value;
+    const bool there = SameOrNaN(current, 1.0f);
+    frame.value = there ? 1.0f : current;
+    frame.from = current;
+    frame.to = 1.0f;
+    frame.curve = 5;
+    frame.elapsed = 0.0f;
+    frame.delay = 0.0f;
+    frame.duration = there ? 0.0f : 0.15f;
+}
+
+__forceinline void GoToPage(Struct_1415c7e60_page* page, int target) {
+    sub_1415ee420(page->unk60, target, nullptr, false);
+    PlaySound("UIMenuOK");
+}
+
+__forceinline void ScrollUp(Struct_1415c7e60_description* box) {
+    const int step = box->unkC8 - 1 >= 0 ? box->unkC8 - 1 : 0;
+    if (step == box->unkC8)
+        return;
+    box->unkEC = true;
+    box->unkC8 = step;
+    const float current = box->unkA8.value;
+    const float target = (float)step * box->unkC4;
+    const bool there = SameOrNaN(current, target);
+    box->unkA8.value = there ? target : current;
+    box->unkA8.from = current;
+    box->unkA8.to = target;
+    box->unkA8.duration = there ? 0.0f : 0.35f;
+    box->unkA8.curve = 1;
+    box->unkA8.elapsed = 0.0f;
+    box->unkA8.delay = 0.0f;
+}
+
+}
+namespace {
+// Struct_1415cc240_arr210: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1415cc240_arr210 {
+    unsigned char _pad_0[0x10];
+    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1415cc240_arr210) == 0x18, "Struct_1415cc240_arr210 layout");
+}
+namespace {
+// Struct_1415cc240_da: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1415cc240_da {
+    unsigned char _pad_0[0x10];
+    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1415cc240_da) == 0x18, "Struct_1415cc240_da layout");
+}
+namespace {
+// Struct_1415cc240_sub: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1415cc240_sub {
+    unsigned char _pad_0[0x98];
+    unsigned int unk98;  // 98
+    unsigned char _pad_9C[0x3C];
+    void* unkD8;  // D8
+};
+static_assert(sizeof(Struct_1415cc240_sub) == 0xE0, "Struct_1415cc240_sub layout");
+}
+namespace {
+// Struct_1415cc240_vt: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1415cc240_vt {
+    unsigned char _pad_0[0x40];
+    unsigned char unk40[0x8];  // 40  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1415cc240_vt) == 0x48, "Struct_1415cc240_vt layout");
+}
+namespace {
+// Struct_1415cc240_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1415cc240_unk00 {
+    unsigned char _pad_0[0x78];
+    unsigned char unk78[0x8];  // 78  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1415cc240_unk00) == 0x80, "Struct_1415cc240_unk00 layout");
+}
+namespace {
+// Struct_1415cc240_vt160: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1415cc240_vt160 {
+    unsigned char _pad_0[0x70];
+    unsigned char unk70[0x28];          // 70  src: SHAPE (embedded object: address only)
+    unsigned char unk98[0x8];           // 98  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1415cc240_vt160) == 0xA0, "Struct_1415cc240_vt160 layout");
+}
+namespace {
+// Struct_1415cc240_vt148: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1415cc240_vt148 {
+    unsigned char _pad_0[0x88];
+    unsigned char unk88[0x8];  // 88  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1415cc240_vt148) == 0x90, "Struct_1415cc240_vt148 layout");
+}
+namespace {
+// Struct_1415cc240_p178: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1415cc240_p178 {
+    unsigned char _pad_0[0xC];
+    unsigned char unk0C[0x4];  // 0C  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1415cc240_p178) == 0x10, "Struct_1415cc240_p178 layout");
+}
+namespace {
+// Struct_1415cc240_p180: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1415cc240_p180 {
+    unsigned char _pad_0[0x10];
+    float unk10;  // 10
+    unsigned char _pad_14[0x4];
+    float unk18;  // 18
+};
+static_assert(sizeof(Struct_1415cc240_p180) == 0x1C, "Struct_1415cc240_p180 layout");
+}
+namespace {
+// Struct_1415cc240_p1E0: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1415cc240_p1E0 {
+    unsigned char _pad_0[0xC];
+    unsigned int unk0C;                 // 0C
+    unsigned int unk10;                 // 10
+    unsigned int unk14;                 // 14
+    unsigned int unk18;                 // 18
+};
+static_assert(sizeof(Struct_1415cc240_p1E0) == 0x1C, "Struct_1415cc240_p1E0 layout");
+}
+// Opaque_1415cc240_img1E8: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_1415cc240_img1E8;
+// Opaque_1415cc240_outSlot: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_1415cc240_outSlot;
+// Opaque_1415cc240_tempSlot: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_1415cc240_tempSlot;
+namespace {
+// Struct_1415cc240_curBtn: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1415cc240_curBtn {
+    unsigned char _pad_0[0x68];
+    void* unk68;  // 68
+};
+static_assert(sizeof(Struct_1415cc240_curBtn) == 0x70, "Struct_1415cc240_curBtn layout");
+}
+namespace {
+// Struct_1415cc240_valSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1415cc240_valSlot {
+    void* unk00;                        // 00
+    unsigned long long unk08;           // 08
+    unsigned int unk10;                 // 10
+    unsigned char _pad_14[0x14];
+    void* unk28;  // 28
+};
+static_assert(sizeof(Struct_1415cc240_valSlot) == 0x30, "Struct_1415cc240_valSlot layout");
+}
+// Opaque_1415c9cc0_ctx: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_1415c9cc0_ctx;
+// Opaque_1415c9b00_unusedArg: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_1415c9b00_unusedArg;
+// Opaque_1415c9a40_ctx: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_1415c9a40_ctx;
+namespace {
+// Struct_1415cc240_arr70: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1415cc240_arr70 {
+    void* unk00;                        // 00
+    unsigned int unk08;                 // 08
+    unsigned char _pad_C[0x4];
+    unsigned unk10;  // 10
+};
+static_assert(sizeof(Struct_1415cc240_arr70) == 0x18, "Struct_1415cc240_arr70 layout");
+}
+namespace {
+// Struct_1415cc240_bs: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1415cc240_bs {
+    unsigned long long unk00;           // 00
+    unsigned int unk08;                 // 08
+    unsigned char _pad_C[0x4];
+};
+static_assert(sizeof(Struct_1415cc240_bs) == 0x10, "Struct_1415cc240_bs layout");
+}
+namespace {
+// Struct_1415cc240_s148_unk58: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_1415cc240_s148::unk58; class not known)
+struct Struct_1415cc240_s148_unk58 {
+    unsigned char _pad_0[0x8];
+    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1415cc240_s148_unk58) == 0x10, "Struct_1415cc240_s148_unk58 layout");
+}
+namespace {
+// Struct_1415cc240_s148: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1415cc240_s148 {
+    Struct_1415cc240_unk00* unk00;  // 00
+    unsigned char _pad_8[0x50];
+    Struct_1415cc240_s148_unk58* unk58;  // 58
+};
+static_assert(sizeof(Struct_1415cc240_s148) == 0x60, "Struct_1415cc240_s148 layout");
+}
+namespace {
+// Struct_1415cc240_img1D0: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1415cc240_img1D0 {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x4];
+    unsigned char unk0C[0x8];           // 0C
+    unsigned int unk14;                 // 14
+    unsigned int unk18;                 // 18
+    unsigned char _pad_1C[0x4];
+};
+static_assert(sizeof(Struct_1415cc240_img1D0) == 0x20, "Struct_1415cc240_img1D0 layout");
+}
+namespace {
+// Struct_1415cc240_btn: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1415cc240_btn {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x4];
+    unsigned char unk0C[0x8];           // 0C
+    unsigned int unk14;                 // 14
+    unsigned int unk18;                 // 18
+    unsigned char _pad_1C[0x3C];
+    float unk58;                        // 58
+    float unk5C;                        // 5C
+    unsigned char _pad_60[0x8];
+    void* unk68;  // 68
+};
+static_assert(sizeof(Struct_1415cc240_btn) == 0x70, "Struct_1415cc240_btn layout");
+}
+namespace {
+// Struct_1415cc240_item: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1415cc240_item {
+    void* unk00;                        // 00
+    unsigned long long unk08;           // 08
+    unsigned int unk10;                 // 10
+    unsigned char unk14[0x8];           // 14
+    unsigned char unk1C[0x8];           // 1C
+    unsigned char _pad_24[0x4];
+    void* unk28;  // 28
+};
+static_assert(sizeof(Struct_1415cc240_item) == 0x30, "Struct_1415cc240_item layout");
+}
+namespace {
+struct BSStr;
+struct Elem16 {
+    void* a;
+    void* b;
+};
+struct IAllocatorFunctor_1415cc240 {
+    void* vt;
+    void* alloc;
+};
+struct RefCountObj;
+struct Str;
+struct Rect {
+    float v[4];
+};
+struct Rect16 {
+    float v[4];
+};
+struct Fn;
+struct Bar;
+typedef unsigned long long u64;
+
+struct StdStr {
+    char buf[16];
+    uint64_t len;
+    uint64_t cap;
+};
+
+struct Func64 {
+    void* vt;
+    void* fn;
+    void* obj;
+    uint64_t pad[4];
+    void* self;
+};
+}
+extern "C" char DAT_141b58020[];
+extern "C" char vtbl_1417e1408[];
+extern "C" char vtbl_1417e16e8[];
+extern "C" char vtbl_141b58118[];
+extern "C" char vtbl_141b58240[];
+extern "C" char vtbl_141b582f0[];
+extern "C" char vtbl_141b58368[];
+extern "C" char vtbl_141b58418[];
+extern "C" __m128 DAT_141b5c180;
+extern "C" __m128 DAT_141b5c1d0;
+extern "C" __m128 DAT_141b5c260;
+extern "C" __m128 DAT_141b5c2e0;
+extern "C" __m128 DAT_141b5c320;
+extern "C" __m128 DAT_141b5c330;
+extern "C" __m128 DAT_141b5c400;
+extern "C" __m128 DAT_141b5c550;
+extern "C" __m128 DAT_141b5c590;
+extern "C" __m128 DAT_141b5c660;
+extern "C" __m128 DAT_141b5c680;
+extern "C" __m128 DAT_141b5c6e0;
+extern "C" __m128 DAT_141b5c700;
+extern "C" float DAT_141b5be6c;
+extern "C" float DAT_141b5beb4;
+extern "C" float DAT_141b5becc;
+extern "C" float DAT_141b5c024;
+extern "C" void* MemoryManager_func_0b9b0(void);  // 14010b9b0
+extern "C" void SharedPtrControlBlock_Decref(void* a1);  // 14010bd30
+extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
+extern "C" void BSTArray_EmplaceMove(char* arr, Elem16* src) noexcept;  // 140111c10
+extern "C" char* ImageScroller_ctor(char* self, UI_element* parent);  // 140118f20
+extern "C" void** std_vector_void_Reallocate_insert_2cb60(long long* vec, void* pos, long long* val);  // 14012cb60
+extern "C" void** std_vector_Insert_one(char* v, void** out, void** where, void** val);  // 140134150
+extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
+extern "C" char* UI_detailsPage_OnSale_ctor(void* self, void* parent);  // 1415c2e00
+extern "C" void sub_1415c32d0(Likes* self);
+extern "C" void sub_1415c5cf0(void* a1);
+extern "C" void sub_1415c9a40(Struct_1415c6540* a1, Opaque_1415c9a40_ctx* a2, char**** a3, int a4);
+extern "C" void* IDetailsPage_HandleCreationsRequest(Struct_1415c5d40* a1, Opaque_1415c9b00_unusedArg* a2, char**** a3, int a4);
+extern "C" void sub_1415c9cc0(char* a1, Opaque_1415c9cc0_ctx* a2, char**** a3, int a4);
+extern "C" void sub_1415cbf60(void* unused, char* obj, void* unused2, int a, int b);
+extern "C" long long* sub_1415e49d0(long long* out, unsigned a, long long* b, unsigned c);
+extern "C" UI_Text3* UI_Text3_ctor(UI_Text3* self, void* a2, Str* s, void* /*a4*/, const Rect* r);  // 1415e8bd0
+extern "C" void* DescriptionBox_ctor_eb390(char* a1, void* a2, unsigned a3, const __m128* a4);  // 1415eb390
+extern "C" void UI_Button3_AddCallback(UI_Button3* self, Fn* src);  // 1415f1e80
+extern "C" void UI_Button3_SetText(char* self, const char* text);  // 1415f2210
+extern "C" char* UI_Button3_ctor(char* self, void* a2, void* a3, const Rect16* r);  // 1415f2370
+extern "C" void StorageSpaceBar_InitLayout(char* a1);  // 1415f3850
+extern "C" Bar* StorageSpaceBar_ctor(Bar* self, UI_page* parent);  // 1415f4200
+extern "C" void UIComponent_SetLabelText(UI_Text* self, const char* s);  // 1415f54c0
+extern "C" char* UI_image_ctor(char* self, void* a2);  // 1415f5e30
+// 1415f5e30
+namespace {
+__forceinline void* AllocMM(unsigned long long size) {
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
+    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+}
+
+__forceinline void* AllocText3(void* parent, StdStr* s, __m128* r) {
+    UI_Text3* p = (UI_Text3*)AllocMM(0xF8);
+    if (!p)
+        return nullptr;
+    s->len = 0;
+    s->cap = 0xF;
+    s->buf[0] = 0;
+    std_string_assign_0d1b0((long long*)s, str_Empty_19, 0);
+    *r = kVec4_0_0_1_1;
+    return UI_Text3_ctor(p, parent, (Str*)s, nullptr, (const Rect*)r);
+}
+
+__forceinline void ClearRefD8(char* obj) {
+    if (*(uint8_t*)(obj + 0xBA)) {
+        RefCountObj* rc = *(RefCountObj**)(obj + 0xD8);
+        if (rc)
+            ((void (*)(RefCountObj* self))GRefCountNTSImpl_Release)(rc);
+        *(void**)(obj + 0xD8) = nullptr;
+        *(uint16_t*)(obj + 0xB9) = 0;
+    }
+}
+
+__forceinline char* AllocBoxSizer(void* parent, unsigned id, const __m128& rect, int orient) {
+    char* p = (char*)AllocMM(0x80);
+    if (!p)
+        return nullptr;
+    __m128 r = rect;
+    ((UI_element*)p)->Construct(parent, id, (const float*)&r);
+    *(uint64_t*)(p + 0x58) = 0;
+    *(uint64_t*)(p + 0x60) = 0;
+    *(uint64_t*)(p + 0x68) = 0;
+    *(uint32_t*)(p + 0x50) = 0xF;
+    *(void**)p = vtbl_141b5a398;
+    *(uint32_t*)(p + 0x78) = orient;
+    return p;
+}
+
+__forceinline char* AllocImage3_MM(void* parent) {
+    char* p = (char*)AllocMM(0xB8);
+    if (!p)
+        return nullptr;
+    UI_image_ctor(p, parent);
+    *(void**)p = vtbl_141b59880;
+    return p;
+}
+
+__forceinline char* AllocImage3_Heap(void* parent) {
+    char* p = (char*)MemoryManager_Allocate_size_align_aligned((MemoryManager*)MemoryManager_func_0b9b0(), 0xB8, 0, false);
+    if (!p)
+        return nullptr;
+    UI_image_ctor(p, parent);
+    *(void**)p = vtbl_141b59880;
+    return p;
+}
+
+__forceinline void* FindNode(void* root, uint32_t key) {
+    char* cur = (char*)root;
+    while (cur) {
+        if (*(uint32_t*)cur == key)
+            return *(void**)(cur + 0x28);
+        cur = *(char**)(cur + 0x30);
+    }
+    return nullptr;
+}
+
+__forceinline void SetupImageTex(char* img, void* tex, float defSz) {
+    *(void**)(img + 0xB0) = tex;
+    float w = defSz;
+    float h = defSz;
+    if (tex) {
+        h = *(float*)((char*)tex + 0xC);
+        w = *(float*)((char*)tex + 0x8);
+    }
+    struct {
+        uint64_t xy;
+        float w;
+        float h;
+    } r = {0, w, h};
+    (*(void (**)(void*, void*))(*(char**)img + 0x40))(img, &r);
+}
+
+__forceinline void SetParentInline(char* child, char* parent, void* expectedVtbl, void** tempSlot) {
+    void* vt = *(void**)child;
+    void (*fn)(void*, void*) = *(void (**)(void*, void*))((char*)vt + 0x48);
+    if (vt == expectedVtbl) {
+        if (parent) {
+            *tempSlot = child;
+            *(void**)(child + 0x30) = parent;
+            char* vec = parent + 0x38;
+            void** pos = *(void***)(vec + 0x8);
+            if (*(void***)(vec + 0x10) == pos) {
+                std_vector_void_Reallocate_insert_2cb60((long long*)vec, pos, (long long*)tempSlot);
+            } else {
+                *pos = child;
+                *(uint64_t*)(vec + 0x8) += 8;
+            }
+            char* p = *(char**)(child + 0x30);
+            *(void**)(child + 0x20) = *(void**)(p + 0x20);
+        } else {
+            *(void**)(child + 0x30) = nullptr;
+            *(void**)(child + 0x20) = g_MenuManager_UpdateViewportLayout_vector_4;
+        }
+    } else {
+        fn(child, parent);
+    }
+}
+
+__forceinline void SizerAddSpacer(char* sizer, float sp) {
+    void* vt = *(void**)sizer;
+    void (*fn90)(void*, int) = *(void (**)(void*, int))((char*)vt + 0x90);
+    if (vt == vtbl_141b5a398) {
+        void (*fn70)(void*, float, float, int, int, int) = *(void (**)(void*, float, float, int, int, int))((char*)vt + 0x70);
+        if (*(uint32_t*)(sizer + 0x78) == 1)
+            fn70(sizer, sp, 0.0f, 0, 0, 0);
+        else
+            fn70(sizer, 0.0f, sp, 0, 0, 0);
+    } else {
+        fn90(sizer, 5);
+    }
+}
+}
+
+// sub_1415c73e0  name: I_DetailsPage::ProcessMessage  // src: GUESS (confidence: medium) (switches on message type, drives focus, selection, and fade state for the details page)
+// sub_1415c73e0: UI menu focus, selection, and fade state handler
+void UI_detailsPage::ProcessMessage(char* msg__p /* src: GUESS (medium) */) {
+    clib::BSTArray<void>* msg = (clib::BSTArray<void>*)msg__p;
+    SKD_FN(1415c73e0);
+    UI_detailsPage* self /* src: GUESS (medium) */ = this;
+    int msgType = msg->pad14;  // src: GUESS (medium)
+    if (msgType == 5) {
+        int prevState = self->unk88;  // src: GUESS (low)
+        if (prevState == 1 || prevState == 3) {
+            self->unk88 = 0;
+        } else if (prevState == 2) {
+            goto LABEL_30;
+        }
+
+        I_detailsPage_SetFocused(self->unk190, true);
+        int startIdx = self->unkD0;  // src: GUESS (low)
+        int count = self->unkD4;  // src: GUESS (low)
+        if (startIdx < count) {
+            sub_1415f2070(((char**)self->unk70.data)[startIdx], 0);
+            count = self->unkD4;
+        }
+        UI_Button3* child = self->unkE0;  // src: GUESS (medium)
+        self->unkD0 = count;
+        sub_1415f2070((char*)child, 0);
+        I_detailsPage_SetFocusedSlot((DetailsPageSlot*)self->unk190, msg->pad0C);
+        goto LABEL_30;
+    }
+
+    if (msgType == 1) {
+        if ((int)msg->size == 3)
+            goto LABEL_42;
+
+        I_detailsPage_SetFocused(self->unk190, false);
+        int msgSub = msg->size;  // src: GUESS (low)
+        if (msgSub == 0) {
+            int curIdx = self->unkD0;  // src: GUESS (low)
+            self->unk88 = 0;
+            int newIdx = msg->pad0C;  // src: GUESS (low)
+            if (curIdx != newIdx) {
+                int count2 = self->unkD4;  // src: GUESS (low)
+                if (curIdx < count2) {
+                    sub_1415f2070(((char**)self->unk70.data)[curIdx], 0);
+                    newIdx = msg->pad0C;
+                    count2 = self->unkD4;
+                }
+                self->unkD0 = newIdx;
+                if (newIdx < count2) {
+                    UI_element* item = (UI_element*)(((char**)self->unk70.data)[newIdx]);  // src: GUESS (low)
+                    if (item->enabled != 0) {
+                        sub_1415f2070((char*)item, 1);
+                    }
+                }
+                sub_1415c1cc0(3, "UIMenuFocus", 0, 0);
+                sub_1415f2070((char*)self->unkE0, 0);
+            }
+        } else if (msgSub == 2) {
+            if (self->unk88 != 3)
+                sub_1415c1cc0(3, "UIMenuFocus", 0, 0);
+            UI_Button3* owner = self->unkE0;  // src: GUESS (medium)
+            UI_Text3* target = owner->unk68;  // src: GUESS (low)
+            owner->unk64 = 1;
+            if (target)
+                UI_Text_SetColor((char*)target, owner->unk94);
+            if (owner->image3)
+                UI_Button3_SetFromRgba(owner, owner->unk9C);
+            int idx = self->unkD0;  // src: GUESS (low)
+            int cnt = self->unkD4;  // src: GUESS (low)
+            self->unk88 = 3;
+            if (idx < cnt) {
+                sub_1415f2070(((char**)self->unk70.data)[idx], 0);
+                cnt = self->unkD4;
+            }
+            self->unkD0 = cnt;
+        }
+        goto LABEL_30;
+    }
+
+    if (msgType == 0xC || (int)msg->size == 3) {
+    LABEL_42:
+        if (self->unk88 != 1) {
+            I_detailsPage_SetFocused(self->unk190, false);
+            self->unk88 = 1;
+        }
+        DescriptionBox* fade = self->unk100;  // src: GUESS (medium)
+        float fadeStart = 1.0f;  // src: GUESS (low)
+        float fadeTime = 0.15f;  // src: GUESS (low)
+        float fadeCur = fade->unkD0;  // src: GUESS (low)
+        if (fadeCur == 1.0f)
+            fadeTime = 0.0f;
+        else
+            fadeStart = fadeCur;
+        fade->unkD0 = fadeStart;
+        fade->unkD4 = fadeCur;
+        *(float*)&fade->unkD8 = 1.0f;
+        fade->unkDC = 5;
+        *(uint64_t*)&fade->unkE4 = 0;
+        *(float*)&fade->unkE0 = fadeTime;
+        int selIdx = self->unkD0;  // src: GUESS (low)
+        if (selIdx < self->unkD4)
+            sub_1415f2070(((char**)self->unk70.data)[selIdx], 0);
+        sub_1415f2070((char*)self->unkE0, 0);
+        return;
+    }
+
+    if (msgType != 0xE) {
+        goto LABEL_30;
+    }
+
+    {
+        Struct_1415c73e0_res* res = (Struct_1415c73e0_res*)msg->data;  // src: GUESS (low)
+        if (res && res->unk78 != 1.0f) {
+            float fadeStart2 = 1.0f;  // src: GUESS (low)
+            float fadeCur2 = res->unk70;  // src: GUESS (low)
+            float fadeTime2 = 0.25f;  // src: GUESS (low)
+            if (fadeCur2 == 1.0f)
+                fadeTime2 = 0.0f;
+            else
+                fadeStart2 = fadeCur2;
+            res->unk70 = fadeStart2;
+            *(uint64_t*)res->unk84 = 0;
+            res->unk74 = fadeCur2;
+            res->unk80 = fadeTime2;
+            res->unk78 = 1.0f;
+            res->unk7C = 1;
+        }
+        return;
+    }
+
+LABEL_30:
+    Struct_1415c73e0_res* res = (Struct_1415c73e0_res*)self->unk100;  // src: GUESS (low)
+    float blend = res->unkD0;  // src: GUESS (low)
+    res->unkD0 = 0.6f;
+    res->unkD4 = blend;
+    res->unkD8 = 0.6f;
+    *(uint64_t*)res->unkDC = 3;
+    *(uint64_t*)res->unkE4 = 0;
+}
+
+// sub_1415c78b0  name: I_detailsPage::ShowCreationsRequestError  // src: GUESS (confidence: medium) (formats failure string, shows error notification)
+// Reconstructs sub_1415c78b0: formats Creations request failure string and displays error notification.
+void UI_detailsPage::ShowCreationsRequestError(int errorCode /* src: GUESS (medium) */) {
+    SKD_FN(1415c78b0);
+    (void)((void*)this);
+    StdString str;  // src: GUESS (low)
+    const char* message;  // src: GUESS (medium)
+    u64 length;  // src: GUESS (medium)
+    switch (errorCode) {
+    case -12:
+        length = 0x24;
+        message = str_CreationsRequestFailNotEnoughCredits;
+        break;
+    case -11:
+        length = 0x29;
+        message = str_141b58678;
+        break;
+    case -10:
+        length = 0x21;
+        message = str_CreationsRequestFailPurchaseError;
+        break;
+    case -9:
+        length = 0x24;
+        message = str_CreationsRequestFailNetworkException;
+        break;
+    case -8:
+        length = 0x18;
+        message = str_CreationsRequestFailData;
+        break;
+    case -7:
+        length = 0x19;
+        message = str_CreationsRequestFailLogic;
+        break;
+    case -6:
+        length = 0x1A;
+        message = str_CreationsRequestFailMemory;
+        break;
+    case -4:
+        length = 0x1F;
+        message = str_CreationsRequestFailPermissions;
+        break;
+    case -3:
+        length = 0x1D;
+        message = str_CreationsRequestFailIoBadData;
+        break;
+    case -2:
+        length = 0x1D;
+        message = str_CreationsRequestFailIoNoSpace;
+        break;
+    case -1:
+        message = str_CreationsRequestFailNetwork;
+        length = 0x1B;
+        break;
+    default:
+        message = str_CreationsRequestFailUnknown;
+        length = 0x1B;
+        break;
+    }
+    std_string_assign_0d1b0((long long*)&str, message, length);  // src: GUESS (low)
+    const char* text = str.buf;  // src: GUESS (high)
+    if (str.res >= 0x10)
+        text = str.ptr;
+    u64* internedKey = StringInternMap_GetOrInsert(text);  // src: GUESS (medium)
+    __m128 msg;  // src: GUESS (medium)
+    _mm_storeu_ps((float*)&msg, kVec4_1220_680_2620_1480);
+    if (g_UI_DialogMessage_dtor_pUI_DialogMessage == 0) {
+        UIMessageManager_CreateDialogMessage(&msg, internedKey);
+    }
+}
+
+// sub_1415c7ab0  name: I_detailsPage::ResetSelection  // src: GUESS (confidence: medium) (deselects the button at the current index, resets index to 0, then selects slot 0 via SetComponentMo)
+void UI_detailsPage::ResetSelection() {
+    SKD_FN(1415c7ab0);
+    UI_detailsPage* self /* src: GUESS (medium) */ = this;
+    self->unk188->unk70 = 0;
+    I_detailsPage_SetFocused(self->unk190, 0);
+    unsigned slotIndex = self->unkD0;  // src: GUESS (low) index into the 4-entry table at +0x70
+    if ((int)slotIndex < 4)
+        sub_1415f2070(*(char**)((char*)self->unk70.data + 8 * slotIndex), 0);
+    Struct_1415c7ab0_slots* slots = (Struct_1415c7ab0_slots*)self->unk70.data;  // src: GUESS (medium) pointer array at +0x70
+    self->unkD0 = 0;
+    sub_1415f2070((char*)slots->unk00, 1);
+}
+
+// sub_1415c7b20  name: I_detailsPage::HandleEvent  // src: GUESS (confidence: medium) (switches on event code at event+0x14, handles scroll-style subcodes on a list, forwards code 1 to a )
+// Dispatch on event code in a2 (UI menu state transitions, tail-calls into helpers).
+char UI_detailsPage::HandleEvent(Struct_1415c7b20* event /* src: GUESS (medium) */, Opaque_1415c7b20_a3* a3, Opaque_1415c7b20_a4* a4) {
+    SKD_FN(1415c7b20);
+    int value;  // src: GUESS (low)
+    DetailsPageEntry* list;  // src: GUESS (medium)
+    unsigned index;  // src: GUESS (medium)
+    int count;  // src: GUESS (medium)
+    DetailsPageEntry* list2;  // src: GUESS (medium)
+    int count2;  // src: GUESS (medium)
+    int limit;  // src: GUESS (medium)
+    value = event->unk14;
+    if (value == 5) {
+        // Code 5: change state to 2 unless already there, remembering the previous state.
+        if (this->unk88 != 2) {
+            ImageScroller_SetCompact(this->unk190, 0);
+            this->unk8C = this->unk88;
+            this->unk88 = 2;
+            sub_1415c1cc0(3, str_UIMenuOK, 0, 0);
+            return value;
+        }
+        return value;
+    }
+    if (value == 0xE) {
+        // Code 0xE: list scrolling, subcode in event+0x18 (2 = step back, 3 = step forward).
+        value = event->unk18;
+        if (value != 2)
+            goto L97;
+        list = this->unk190;
+        index = 0;
+        count = list->state;
+        value = count - 1;
+        if (value > 0)
+            index = value;
+        if (index == (unsigned)count)
+            return value;
+        I_detailsPage_SetFocusedSlot((DetailsPageSlot*)list, index);
+    L97:
+        value = event->unk18;
+        if (value != 3)
+            return value;
+        list2 = this->unk190;
+        count2 = list2->state;
+        limit = (int)list2->flags - 1;
+        value = count2 + 1;
+        if (value < limit)
+            limit = value;
+        if (limit == count2)
+            return value;
+        return I_detailsPage_SetFocusedSlot((DetailsPageSlot*)list2, limit);
+    }
+    // Code 1 with a valid target forwards the event to UI_Button3::Activate.
+    if (value == 1 && event->unk00)
+        return UI_Button3_Activate(event->unk00, event, a3);
+    return value;
+}
+
+// sub_1415c7c10  name: I_detailsPage::HitTest  // src: GUESS (confidence: medium) (bounds-checks pos against self rect, dispatches virtual hit-tests to children, writes result record)
+// Hit-test dispatch over child widgets (ImageScroller special-case); writes result record to a3.
+char UI_detailsPage::HitTest(float* pos /* src: GUESS (high) */, Opaque_1415c7c10_result__p* result__p /* src: GUESS (high) */) {
+    clib::BSTArray<void>* result = (clib::BSTArray<void>*)result__p;
+    SKD_FN(1415c7c10);
+    float posY;  // src: GUESS (medium)
+    DetailsPageEntry* child;  // src: GUESS (medium)
+    void* childFn;  // src: GUESS (medium)
+    unsigned int childCount;  // src: GUESS (medium)
+    float posY2;  // src: GUESS (medium)
+    DetailsPageEntry* item;  // src: GUESS (medium)
+    unsigned long long entryIndex;  // src: GUESS (medium)
+    Struct_1415c7ab0_slots* entry;  // src: GUESS (medium)
+
+    // Reject points outside this widget's rect (x: +0xC..+0x14, y: +0x10..+0x18).
+    if (pos[0] > this->right) goto LABEL_37;
+    if (pos[0] < this->left) goto LABEL_37;
+    posY = pos[1];
+    if (posY > this->bottom || posY < this->top) goto LABEL_37;
+    if (((VFn0)(*(void**)(*(char**)this->unk58 + 0x20)))(this->unk58)) {
+        result->size = 1;
+        return 1;
+    }
+    child = this->unk190;
+    childFn = ((Struct_1415c7c10_vtable*)child->vtable)->unk20;
+    // Generic child: delegate the hit-test and stop on success.
+    if ((char*)child->vtable != ImageScroller_vftable) {
+        if (((VFn2)childFn)(child, pos, result)) return 1;
+        goto LABEL_28;
+    }
+    // ImageScroller special-case: same rect test on the child, then its sub-widgets.
+    childCount = child->flags;
+    if (!childCount) goto LABEL_28;
+    if (pos[0] > child->boundsRight) goto LABEL_28;
+    if (pos[0] < child->boundsLeft) goto LABEL_28;
+    posY2 = pos[1];
+    if (posY2 > child->boundsBottom || posY2 < child->boundsTop) goto LABEL_28;
+    if (childCount > 5 || child->unk9D) {
+        if (((VFn3)(*(void**)(*(char**)(child->unkA0) + 0x20)))(child->unkA0, pos, result, childFn))
+            return 1;
+        if (((VFn2)(*(void**)(*(char**)(child->unkB0) + 0x20)))(child->unkB0, pos, result))
+            return 1;
+    }
+    item = (DetailsPageEntry*)((char**)child->unk58)[child->state];
+    if (child->unk9D) {
+        result->data = item->unk58;
+    LABEL_20:
+        result->pad0C = child->state;
+        return 1;
+    }
+    if (((VFn3)(((Struct_1415c7c10_vtable*)item->vtable)->unk20))(item, pos, result, childFn))
+        goto LABEL_20;
+    // Scan the child's entries, skipping the one at index +0x90.
+    entryIndex = 0;
+    if (!child->flags) goto LABEL_28;
+    for (;;) {
+        if (child->state != (unsigned int)entryIndex) {
+            entry = (Struct_1415c7ab0_slots*)((char**)child->unk58)[entryIndex];
+            if (((VFn2)(entry->unk00->unk20))(entry, pos, result))
+                break;
+        }
+        entryIndex = (unsigned int)(entryIndex + 1);
+        if ((unsigned int)entryIndex >= child->flags) goto LABEL_28;
+    }
+    result->pad0C = entryIndex;
+    return 1;
+
+LABEL_28:
+    // Fallback: try self's sub-widgets (+0x138, +0x160, +0x100) unless mode 2 is set.
+    if ((unsigned int)this->unk88 != 2) {
+        if (((VFn2)(*(void**)(*(char**)this->unk138 + 0x20)))(this->unk138, pos, result)) {
+            result->size = 0;
+            return 1;
+        }
+        if (((VFn2)(*(void**)(*(char**)this->unk160 + 0x20)))(this->unk160, pos, result)) {
+            result->size = 2;
+            return 1;
+        }
+        if (((VFn2)(*(void**)(*(char**)this->unk100 + 0x20)))(this->unk100, pos, result)) {
+            result->size = 3;
+        } else {
+            result->data = this;
+            result->pad14 = this->unk50;
+        }
+        return 1;
+    }
+LABEL_37:
+    // Miss: clear the result record.
+    result->data = 0;
+    result->pad14 = 0x10;
+    return 0;
+}
+
+// sub_1415c86e0  name: I_detailsPage::Shutdown  // src: GUESS (confidence: medium) (Calls slot-2 vcall on about a dozen subobjects at self+0x58..0x1e8, then tail-returns one; reads lik)
+// sub_1415c86e0: teardown of subsystem objects at this+0x58..0x1e8; list lookup for tag 5, then tail vcall.
+long long UI_detailsPage::Shutdown() {
+    SKD_FN(1415c86e0);
+    UIMenuListNode* node = (UIMenuListNode*)g_pListNode_2;  // src: GUESS (medium) list head, walked for tag 5
+    UIImageTextureSlot* tagEntry;  // src: GUESS (medium) entry payload found for tag 5, or null
+    DownloadProgressBar* handler;  // src: GUESS (low) object at self+0x188 whose vtable is checked
+    void (*vcall)(void*);  // src: GUESS (low) cached vtable slot 2 of handler
+    long long ret;  // src: GUESS (medium) result of the slot-2 call at self+0x58
+    __m128i key = *(const __m128i*)kVec4_70_1086_1920_1093;  // src: GUESS (low) lookup key copied from a global
+    if (node) {
+        while (node->id != 5) {
+            node = node->next;
+            if (!node) goto L4;
+        }
+        tagEntry = node->data;
+    } else {
+    L4:
+        tagEntry = 0;
+    }
+    sub_1415d38f0(&key, (void**)tagEntry);
+    (*(void (**)(void*))(*(char**)this->unk1A8 + 0x10))(this->unk1A8);
+    (*(void (**)(void*))(*(char**)this->unk1B0 + 0x10))(this->unk1B0);
+    (*(void (**)(void*))(*(char**)this->unk180 + 0x10))(this->unk180);
+    (*(void (**)(void*))(*(char**)this->unk1E8 + 0x10))(this->unk1E8);
+    this->unk198->vf2();
+    this->unkD8->vf2();
+    if (this->unk92) {
+        handler = this->unk188;
+        vcall = (void (*)(void*))(*(void***)handler)[2];
+        // Known singleton type: release its two members directly instead of the generic vcall.
+        if (*(char**)handler == DownloadProgressBar_vftable) {
+            if (handler->unk70) {
+                (*(void (**)(void*))(*(char**)handler->unk58 + 0x10))(handler->unk58);
+                handler->unk60->vf2();
+            }
+        } else {
+            vcall(this->unk188);
+        }
+    }
+    (*(void (**)(void*))(*(char**)this->unk138 + 0x10))(this->unk138);
+    this->unk100->vf2();
+    (*(void (**)(void*))(*(char**)this->unk160 + 0x10))(this->unk160);
+    ((void (*)(void* obj, bool flag))ImageScroller_SetCompact)(this->unk190, this->unk88 != 2);
+    if (this->unk88 == 2)
+        (*(void (**)(void*))((Struct_1415c86e0_vtable*)this->unk190->vtable)->unk10)(this->unk190);
+    ret = (*(long long (**)(void*))(*(char**)this->unk58 + 0x10))(this->unk58);
+    // Tail call: the object at self+0x190 is released only when the state at self+0x88 is not 2.
+    if (this->unk88 != 2)
+        return (*(long long (**)(void*))((Struct_1415c86e0_vtable*)this->unk190->vtable)->unk10)(this->unk190);
+    return ret;  // src: GUESS (low)
+}
+
+// sub_1415c8860  name: I_detailsPage::RefreshDisplay  // src: GUESS (confidence: medium) (Folder is I_detailsPage; body sets visibility, rects, sizer children, and text colors on the page's )
+// sub_1415c8860: updates UI elements, layout sizers, and text formatting for a menu screen
+void UI_detailsPage::RefreshDisplay(float alpha /* src: GUESS (medium) */) {
+    SKD_FN(1415c8860);
+    UIImageListMenu_UpdateImageLayout(this->unk190, alpha, this->unk68);
+
+    Struct_1415c8860_v45* owner = (Struct_1415c8860_v45*)this->unk68;  // src: GUESS (medium)
+    bool vis = ((int)this->unkD0 == 1) && (this->unk88 == 0) && (owner->unkDB != 0 || owner->unkCC == 0) && (owner->unkDE == 0);
+
+    Opaque_1415c8860_img0* img0 = (Opaque_1415c8860_img0*)((Struct_1415c8860_unk180*)this->unk180)->unk68;
+    UIImage_SetVisible(img0, vis);
+
+    void* obj180 = this->unk180;
+    (*(void(__fastcall**)(void*, float))(*(uint64_t*)obj180 + 0x18))(obj180, alpha);
+
+    Struct_1415c8860_layoutRect* layoutRect = (Struct_1415c8860_layoutRect*)&this->unk11C;  // src: GUESS (low)
+    AnimatedFloat_Update((char*)layoutRect, alpha);
+
+    void* obj58_70 = ((Struct_1415c8860_unk58*)this->unk58)->unk70;
+    (*(void(__fastcall**)(void*))(*(uint64_t*)obj58_70 + 0xB0))(obj58_70);
+
+    void* obj58 = this->unk58;
+    (*(void(__fastcall**)(void*, float))(*(uint64_t*)obj58 + 0x18))(obj58, alpha);
+
+    __m128 rectTmp = kVec4_65_150_1940_350;
+    UI_Text3* objD8 = this->unkD8;
+    objD8->vf8(&rectTmp);
+
+    UIImageTextureSlot* v7 = (UIImageTextureSlot*)sub_1415e3c30(((Struct_1415c8860_unk68*)this->unk68)->unk100);
+    Struct_1415c8860_obj1A8* obj1A8 = (Struct_1415c8860_obj1A8*)this->unk1A8;
+    obj1A8->unkB0 = (long long)v7;
+
+    float w = 50.0f;
+    float h = 50.0f;
+    if (v7) {
+        h = v7->height;
+        w = v7->width;
+    }
+    float rect142[4] = {0.0f, 0.0f, w, h};
+    (*(void(__fastcall**)(void*, float*))(obj1A8->unk00 + 0x40))(obj1A8, rect142);
+
+    rectTmp = kVec4_451_448_1489_1032;
+    UIImage_SetRect(this->unk1A8, &rectTmp, 451.0f, 448.0f, 1489.0f, 1032.0f);
+    UIImage_SetVisible(this->unk1A8, true);
+    UIImage_SetVisible(this->unk1B0, false);
+
+    Struct_1415c8860_v45* v16 = (Struct_1415c8860_v45*)this->unk68;
+    if (v16->unkD5 || v16->unkE5) {
+        Struct_1415c8860_node* node = (Struct_1415c8860_node*)g_pPictureRecord;
+        Struct_1415c8860_val* val = nullptr;
+        while (node) {
+            if (*(int*)node == 1) {
+                val = node->unk28;
+                break;
+            }
+            node = node->unk30;
+        }
+        Struct_1415c8860_obj1E0* obj1E0 = (Struct_1415c8860_obj1E0*)this->unk1E0;
+        obj1E0->unkB0 = val;
+        float w2 = 50.0f;
+        float h2 = 50.0f;
+        if (val) {
+            h2 = val->unk0C;
+            w2 = val->unk08;
+        }
+        rect142[0] = 0.0f;
+        rect142[1] = 0.0f;
+        rect142[2] = w2;
+        rect142[3] = h2;
+        (*(void(__fastcall**)(void*, float*))(*(uint64_t*)obj1E0 + 0x40))(obj1E0, rect142);
+    } else if (v16->unkD4) {
+        Struct_1415c8860_node* node = (Struct_1415c8860_node*)g_pPictureRecord;
+        void* val = nullptr;
+        while (node) {
+            if (*(int*)node == 0x13) {
+                val = node->unk28;
+                break;
+            }
+            node = node->unk30;
+        }
+        sub_1415f5aa0(this->unk1E0, val);
+    }
+
+    rectTmp = kVec4_Neg5_Neg4_54_55;
+    UIImage_SetRect(this->unk1E0, &rectTmp, -5.0f, -4.0f, 54.0f, 55.0f);
+
+    Struct_1415c8860_v45* v24 = (Struct_1415c8860_v45*)this->unk68;
+    if (v24->unkD5 || v24->unkE5 || v24->unkD4) {
+        void* target = this->unk1E0;
+        uint64_t* sizer = (uint64_t*)this->unk170;
+        Struct_1415c8860_found* found = nullptr;
+        if ((void*)*sizer == (void*)vtbl_141b5a398) {
+            void*** cur = (void***)sizer[0xB];
+            size_t count = (sizer[0xC] - (uint64_t)cur) >> 3;
+            for (size_t idx = 0; idx < count; ++idx, ++cur) {
+                if (**cur == target) {
+                    found = (Struct_1415c8860_found*)*cur;
+                    break;
+                }
+            }
+        } else {
+            found = (Struct_1415c8860_found*)(*(char*(__fastcall**)(void*, void*))(*sizer + 0xD8))(sizer, target);
+        }
+        found->unk08 &= ~0x800u;
+    } else {
+        void* target = this->unk1E0;
+        uint64_t* sizer = (uint64_t*)this->unk170;
+        Struct_1415c8860_found* found = nullptr;
+        if ((void*)*sizer == (void*)vtbl_141b5a398) {
+            void*** cur = (void***)sizer[0xB];
+            size_t count = (sizer[0xC] - (uint64_t)cur) >> 3;
+            for (size_t idx = 0; idx < count; ++idx, ++cur) {
+                if (**cur == target) {
+                    found = (Struct_1415c8860_found*)*cur;
+                    break;
+                }
+            }
+        } else {
+            found = (Struct_1415c8860_found*)(*(char*(__fastcall**)(void*, void*))(*sizer + 0xD8))(sizer, target);
+        }
+        found->unk08 |= 0x800u;
+    }
+
+    __m128 v144 = kVec4_0_0_55_55;
+    unsigned v151 = 0;
+    ScrapArrayGuard guard;
+    guard.push(this->unk1B8);
+    guard.push(this->unk1C0);
+    guard.push(this->unk1C8);
+    guard.push(this->unk1D0);
+
+    Ctx ctx;
+    ctx.arr = &guard.arr;
+    ctx.idx = &v151;
+    ctx.rect = (float*)&v144;
+
+    Struct_1415c8860_v45* v40 = (Struct_1415c8860_v45*)this->unk68;
+    float alpha30 = 0.30000001f;
+    if (v40->unkE8) {
+        SetupChildImageFromSource(&ctx, 4, 1.0f);
+    } else {
+        SetupChildImageFromSource(&ctx, 3, v40->unkD9 ? 1.0f : alpha30);
+    }
+
+    Struct_1415c8860_v45* v45 = (Struct_1415c8860_v45*)this->unk68;
+    if (!v45->unkDB && (v45->unkCC || v45->unkE8)) {
+        SetupChildImageFromSource(&ctx, 0, ((int)this->unkD0 == 1) ? 1.0f : alpha30);
+        uint32_t col = ((int)this->unkD0 == 1 && !this->unk208) ? 0xFFFFFFFFu : 0x66FFFFFFu;
+        UI_Text3* v48 = this->unkE8;
+        if (v48->unk98 != col) {
+            if (v48->debugText)
+                GRefCountNTSImpl_Release(v48->debugText);
+            v48->debugText = nullptr;
+            v48->unk98 = col;
+        }
+    } else if (this->unkD4 > 1) {
+        SetupChildImageFromSource(&ctx, 10, v45->unkDE ? 1.0f : alpha30);
+        UI_Text3* v48 = this->unkF8;
+        uint32_t col = ((char*)this->unk68)[0xDE] ? 0xFFFFFFFFu : 0x66FFFFFFu;
+        if (v48->unk98 != col) {
+            if (v48->debugText)
+                GRefCountNTSImpl_Release(v48->debugText);
+            v48->debugText = nullptr;
+            v48->unk98 = col;
+        }
+    } else {
+        UIImage_SetVisible(this->unk1C0, false);
+        ++v151;
+    }
+
+    Struct_1415c8860_v45* v54 = (Struct_1415c8860_v45*)this->unk68;
+    if (v54->unkCC > 0 && v54->unkDB) {
+        UI_Text3* v55 = this->unkE8;
+        if (v55->unk98 != 0xFFFFFFFFu) {
+            if (v55->debugText)
+                GRefCountNTSImpl_Release(v55->debugText);
+            v55->debugText = nullptr;
+            v55->unk98 = 0xFFFFFFFFu;
+        }
+    }
+
+    if (!*(char*)&this->unk90) {
+        Struct_1415c8860_v45* v57 = (Struct_1415c8860_v45*)this->unk68;
+        if (v57->unkDE) {
+            SetupChildImageFromSource(&ctx, 8, v57->unkE1 ? 1.0f : alpha30);
+        }
+    }
+
+    MarketplaceContent* v58 = (MarketplaceContent*)this->unk68;
+    if (!((char*)v58)[0xE8] && v58->ReleaseScrapEntries()) {
+        SetupChildImageFromSource(&ctx, 4, 1.0f);
+    }
+
+    for (; v151 < guard.arr.size; ++v151) {
+        Struct_1415c8860_item* item = (Struct_1415c8860_item*)guard.arr.data[v151];
+        item->unk9C = 0;
+        UIImage_SetVisible(guard.arr.data[v151], false);
+    }
+
+    float* r144 = (float*)&v144;
+    rect142[0] = r144[0];
+    rect142[1] = r144[1];
+    rect142[2] = r144[2];
+    rect142[3] = r144[3];
+    UIImage_SetRect(this->unk1C8, (__m128*)rect142, rect142[0], rect142[1], rect142[2], rect142[3]);
+
+    for (int i = 0; i < (int)this->unk70.size; ++i) {
+        char* btn = ((char**)this->unk70.data)[i];
+        bool bvis = i < this->unkD4;
+        if (*(void**)btn == (void*)vtbl_141b59cc8) {
+            btn[8] = bvis;
+        } else {
+            (*(void(__fastcall**)(void*, bool))(*(uint64_t*)btn + 0x28))(btn, bvis);
+        }
+        uint64_t* btn2 = ((uint64_t**)this->unk70.data)[i];
+        if ((void*)*btn2 == (void*)vtbl_141b59cc8) {
+            for (size_t j = 0; j < ((btn2[8] - btn2[7]) >> 3); ++j) {
+                void* child = ((void**)btn2[7])[j];
+                (*(void(__fastcall**)(void*, float))(*(uint64_t*)child + 0x18))(child, alpha);
+            }
+        } else {
+            (*(void(__fastcall**)(void*, float))(*btn2 + 0x18))(btn2, alpha);
+        }
+    }
+
+    void* sizer138 = this->unk138;
+    (*(void(__fastcall**)(void*))(*(uint64_t*)sizer138 + 0xB0))(sizer138);
+    uint64_t* sizer138_2 = (uint64_t*)this->unk138;
+    if ((void*)*sizer138_2 == (void*)vtbl_141b5a398) {
+        for (size_t k = 0; k < ((sizer138_2[8] - sizer138_2[7]) >> 3); ++k) {
+            void* child = ((void**)sizer138_2[7])[k];
+            (*(void(__fastcall**)(void*, float))(*(uint64_t*)child + 0x18))(child, alpha);
+        }
+    } else {
+        (*(void(__fastcall**)(void*, float))(*sizer138_2 + 0x18))(sizer138_2, alpha);
+    }
+
+    void* sizer160 = this->unk160;
+    (*(void(__fastcall**)(void*))(*(uint64_t*)sizer160 + 0xB0))(sizer160);
+    uint64_t* sizer160_2 = (uint64_t*)this->unk160;
+    if ((void*)*sizer160_2 == (void*)vtbl_141b5a398) {
+        for (size_t m = 0; m < ((sizer160_2[8] - sizer160_2[7]) >> 3); ++m) {
+            void* child = ((void**)sizer160_2[7])[m];
+            (*(void(__fastcall**)(void*, float))(*(uint64_t*)child + 0x18))(child, alpha);
+        }
+    } else {
+        (*(void(__fastcall**)(void*, float))(*sizer160_2 + 0x18))(sizer160_2, alpha);
+    }
+
+    UIImage_SetVisible(this->unk1E8, false);
+
+    int v78 = this->unkD0;
+    if (v78 < this->unkD4 && this->unk88 == 0) {
+        float x0 = ((Struct_1415c8860_unk138*)this->unk138)->unk0C - 56.0f;
+        float x1 = x0 + 50.0f;
+        Struct_1415c8860_item* item = (Struct_1415c8860_item*)((char**)this->unk70.data)[v78];
+        float y = item->unk10;
+        for (Struct_1415c8860_p* p = item->unk30; p; p = p->unk30)
+            y += p->unk10;
+        float y0 = y + 5.0f;
+        float y1 = y0 + 55.0f;
+        rect142[0] = x0;
+        rect142[1] = y0;
+        rect142[2] = x1;
+        rect142[3] = y1;
+        UIImage_SetRect(this->unk1E8, (__m128*)rect142, x0, y0, x1, y1);
+        UIImage_SetVisible(this->unk1E8, true);
+    } else if (this->unk88 == 3) {
+        UI_Button3* item = this->unkE0;
+        float x = item->left;
+        char* p0 = ((char*)item->button3);
+        for (Struct_1415c8860_p* p = (Struct_1415c8860_p*)p0; p; p = p->unk30)
+            x += p->unk0C;
+        float x0 = x - 45.0f;
+        float x1 = x0 + 43.0f;
+        float y = item->top;
+        for (Struct_1415c8860_p* p = (Struct_1415c8860_p*)p0; p; p = p->unk30)
+            y += p->unk10;
+        float y0 = y + 8.0f;
+        float y1 = y0 + 49.5f;
+        rect142[0] = x0;
+        rect142[1] = y0;
+        rect142[2] = x1;
+        rect142[3] = y1;
+        UIImage_SetRect(this->unk1E8, (__m128*)rect142, x0, y0, x1, y1);
+        UIImage_SetVisible(this->unk1E8, true);
+    }
+
+    UI_Text3* obj198 = this->unk198;
+    float v93 = (*(float(__fastcall**)(void*))(*(uint64_t*)obj198 + 0x58))(obj198);
+    float v94 = this->unk190->unk98 - 300.0f;
+    obj198 = this->unk198;
+    rect142[0] = 65.0f;
+    rect142[1] = v94;
+    rect142[2] = v93 + 115.0f;
+    rect142[3] = v94 + 140.0f;
+    obj198->vf8(rect142);
+
+    if (this->unk118) {
+        UI_Text3* textD8 = this->unkD8;
+        float v98 = (*(float(__fastcall**)(void*))(*(uint64_t*)textD8 + 0x58))(textD8);
+        float v99 = this->unk12C;
+        if ((v99 <= 0.0f || (v99 - this->unk130) == 0.0f) && this->unk124 == 0.0f) {
+            float v100 = v98 * 0.0040000002f;
+            float diff = v98 - 1400.0f;
+            float v101 = *(float*)layoutRect;
+            float v102;
+            if (v101 == diff) {
+                v100 = 0.0f;
+                v102 = diff;
+            } else if (v100 > 0.0f) {
+                v102 = v101;
+            } else {
+                v102 = diff;
+            }
+            ((float*)layoutRect)[0] = v102;
+            ((float*)layoutRect)[1] = v101;
+            *(float*)&layoutRect->unk08 = diff;
+            layoutRect->unk0C = 0;
+            ((float*)layoutRect)[6] = 2.0f;
+            ((float*)layoutRect)[4] = v100;
+            layoutRect->unk14 = 0;
+        } else if (v99 <= 0.0f || (v99 - this->unk130) == 0.0f) {
+            float v103 = 0.01f;
+            float v104 = *(float*)layoutRect;
+            float v11_2 = 0.0f;
+            if (v104 == 0.0f) {
+                v103 = 0.0f;
+            } else {
+                v11_2 = v104;
+            }
+            ((float*)layoutRect)[0] = v11_2;
+            ((float*)layoutRect)[1] = v104;
+            *(uint64_t*)layoutRect->unk08 = 0;
+            ((float*)layoutRect)[6] = 1.5f;
+            ((float*)layoutRect)[4] = v103;
+            layoutRect->unk14 = 0;
+        }
+
+        UI_Text3* d8 = this->unkD8;
+        float y1_d8 = d8->bottom;
+        float x0_d8 = 50.0f - *(float*)layoutRect;
+        rect142[0] = x0_d8;
+        rect142[1] = 155.0f;
+        rect142[2] = x0_d8 + v98;
+        rect142[3] = y1_d8;
+        d8->vf8(rect142);
+
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
+        uint32_t* v108 = (uint32_t*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x34, 0, false);
+        if (v108) {
+            const uint32_t* src = (const uint32_t*)g_MenuManager_UpdateViewportLayout_vector_4;
+            v108[0] = src[0];
+            v108[1] = src[1];
+            v108[2] = src[2];
+            v108[3] = src[3];
+            v108[4] = src[4];
+            v108[5] = src[5];
+            v108[12] = src[12];
+            v108[6] = src[6];
+            v108[7] = src[7];
+            v108[8] = src[8];
+            v108[9] = src[9];
+            ((float*)v108)[10] = ((const float*)src)[10];
+            ((float*)v108)[11] = ((const float*)src)[11];
+        } else {
+            v108 = nullptr;
+        }
+        v108[6] = 0x19;
+        v108[7] = 0x4B;
+        v108[8] = 0x3B6;
+        v108[9] = 0x190;
+        v108[12] |= 4u;
+
+        UI_Text3* v109 = this->unkD8;
+        if ((void*)*(uint64_t*)v109 == (void*)vtbl_141b599b8) {
+            v109->unk20 = (uint64_t)v108;
+            for (int idx = 0; (size_t)idx < ((v109->childrenEnd - (uint64_t)v109->childrenBegin) >> 3); ++idx) {
+                void* ch = ((void**)v109->childrenBegin)[idx];
+                (*(void(__fastcall**)(void*, void*))(*(uint64_t*)ch + 0x50))(ch, v108);
+            }
+        } else {
+            (*(void(__fastcall**)(void*, void*))(*(uint64_t*)v109 + 0x50))(v109, v108);
+        }
+    } else {
+        UI_Text3* v113 = this->unkD8;
+        if ((void*)*(uint64_t*)v113 == (void*)vtbl_141b599b8) {
+            v113->unk20 = (uint64_t)g_MenuManager_UpdateViewportLayout_vector_4;
+            for (int idx = 0; (size_t)idx < ((v113->childrenEnd - (uint64_t)v113->childrenBegin) >> 3); ++idx) {
+                void* ch = ((void**)v113->childrenBegin)[idx];
+                (*(void(__fastcall**)(void*, void*))(*(uint64_t*)ch + 0x50))(ch, g_MenuManager_UpdateViewportLayout_vector_4);
+            }
+        } else {
+            (*(void(__fastcall**)(void*, void*))(*(uint64_t*)v113 + 0x50))(v113, g_MenuManager_UpdateViewportLayout_vector_4);
+        }
+    }
+
+    Struct_1415c8860* v116 = this->unk178;
+    if (v116 && v116->unk78) {
+        UI_Text3* v117 = this->unkE8;
+        float w1 = v117->right - v117->left;
+        float out1[2], out2[2], out3[2];
+        float v120;
+        if (v117->unkE0) {
+            void* str = &v117->unk78;
+            if (v117->unk90 >= 0x10)
+                str = *(void**)str;
+            MeasureTextExtent(g_pGFxDrawTextManager, out1, str, w1, (const TC*)&v117->unk98);
+            v120 = out1[1];
+        } else {
+            void* str = &v117->unk58;
+            if (v117->unk70 >= 0x10)
+                str = *(void**)str;
+            MeasureTextExtent(g_pGFxDrawTextManager, out2, str, w1, (const TC*)&v117->unk98);
+            v120 = out2[1];
+        }
+
+        UI_Text3* v122 = this->unkE8;
+        float w2 = v122->right - v122->left;
+        float v125;
+        if (v122->unkE0) {
+            void* str = &v122->unk78;
+            if (v122->unk90 >= 0x10)
+                str = *(void**)str;
+            MeasureTextExtent(g_pGFxDrawTextManager, out3, str, w2, (const TC*)&v122->unk98);
+            v125 = out3[0];
+        } else {
+            void* str = &v122->unk58;
+            if (v122->unk70 >= 0x10)
+                str = *(void**)str;
+            MeasureTextExtent(g_pGFxDrawTextManager, rect142, str, w2, (const TC*)&v122->unk98);
+            v125 = rect142[0];
+        }
+
+        UI_Text3* v127 = this->unkE8;
+        float py = v127->top;
+        float px = v127->left;
+        for (Struct_1415c8860_p* p = (Struct_1415c8860_p*)*(char**)&v127->button3; p; p = p->unk30) {
+            px += p->unk0C;
+            py += p->unk10;
+        }
+
+        Struct_1415c8860* v131 = this->unk178;
+        Struct_1415c8860_v132* v132 = (Struct_1415c8860_v132*)v131->unk58;
+        for (Struct_1415c8860_p* p = v132->unk30; p; p = p->unk30) {
+            px -= p->unk0C;
+            py -= p->unk10;
+        }
+
+        float* rTmp = (float*)&rectTmp;
+        *(uint64_t*)rTmp = 0;
+        rTmp[2] = v125;
+        rTmp[3] = 20.0f;
+        if (v132->unk00 == (void*)vtbl_141b59880) {
+            (*(uint64_t*)&v132->unk0C) = 0;
+            v132->unk14 = v125;
+            v132->unk18 = 20.0f;
+        } else {
+            (*(void(__fastcall**)(void*, __m128*))((uint64_t)v132->unk00 + 0x40))(v132, &rectTmp);
+        }
+
+        float cy = v120 * 0.5f + py;
+        float cx = v125 * 0.5f + px;
+        float* v136 = (float*)v131->unk58;
+        if (*(void**)v136 == (void*)vtbl_141b59880) {
+            float y1 = v136[6];
+            float y0 = v136[4];
+            float x1 = v136[5];
+            float x0 = v136[3];
+            float dy = cy - (y0 + y1) * 0.5f;
+            float dx = cx - (x0 + x1) * 0.5f;
+            v136[3] = x0 + dx;
+            v136[5] = x1 + dx;
+            v136[4] = y0 + dy;
+            v136[6] = y1 + dy;
+        } else {
+            (*(void(__fastcall**)(void*, float, float))(*(uint64_t*)v136 + 0x38))(v136, cx, cy);
+        }
+        v131->unk78 = 0;
+    }
+
+    DescriptionBox* obj100 = this->unk100;
+    (*(void(__fastcall**)(void*, float))(*(uint64_t*)obj100 + 0x18))(obj100, alpha);
+}
+
+// sub_1415ca750  name: I_detailsPage::ResetButtons  // src: GUESS (confidence: low) (loops four slots at self+0x70, resets UI_Button3 state and sets 0.1f floats, else calls a vfunc)
+// sub_1415ca750: loops 4 slots at a1+0x70; for UI_Button3 objects resets state and sets three 0.1f floats, else calls vfunc+0x30.
+__int64 UI_detailsPage::ResetButtons(__int64 unused /* src: GUESS (low) */) {
+    SKD_FN(1415ca750);
+    __int64 slotOffset = 0;  // src: GUESS (medium) byte offset into the 4-entry slot array
+    int remaining = 4;  // src: GUESS (high) loop counter
+    Struct_1415ca750_lastResult* lastResult = 0;  // src: GUESS (low) value of the last field read or vfunc return
+    do {
+        // clears the owned element vector at +0x78 of each slot
+        ClearOwnedElementVector((char**)(*(char**)(slotOffset + (long long)this->unk70.data) + 0x78));
+        Struct_1415ca750_button* button = (Struct_1415ca750_button*)*(char**)(slotOffset + (long long)this->unk70.data);  // src: GUESS (medium) slot object
+        if ((char*)button->unk00 == UI_Button3_vftable) {
+            // UI_Button3 path: reset state and set the three 0.1f values
+            UI_Text* child = (UI_Text*)button->unk68;  // src: GUESS (low) sub-object passed to sub_1415f51f0
+            button->unk09 = 0;
+            button->unk64 = 2;
+            if (child)
+                UI_Text_SetColor((char*)child, 0x61a0a0a0);
+            lastResult = (Struct_1415ca750_lastResult*)button->unk70;
+            if (lastResult) {
+                lastResult->unkA0 = 0x3DCCCCCD;
+                button->unk70->unkA4 = 0x3DCCCCCD;
+                lastResult = (Struct_1415ca750_lastResult*)button->unk70;
+                lastResult->unkA8 = 0x3DCCCCCD;
+            }
+        } else {
+            // other objects: call vtable slot 6 (+0x30)
+            lastResult = (Struct_1415ca750_lastResult*)(*(__int64 (**)(void*, int))(button->unk00)->unk30)(button, 0);
+        }
+        slotOffset += 8;
+        --remaining;
+    } while (remaining);
+    return (__int64)lastResult;  // src: GUESS (low)
+}
+
+// sub_1415c7e60  name: UI_detailsPage::ProcessInput  // src: GUESS (confidence: high) (slot 0xE of the RTTI class UI_detailsPage, the slot that gets the player's input)
+// sub_1415c7e60: the player's keys on the details page of the Creations menu: up and down move between the buttons, the button below them and the
+// description; left and right page through the screenshots; Accept presses the button, Cancel goes back. The mouse wheel scrolls the description.
+void UI_detailsPage::ProcessInput(void* input__p) {
+    SKD_FN(1415c7e60);
+    Struct_1415c7e60_page* page /* src: GUESS (high) */ = (Struct_1415c7e60_page*)this;
+    Struct_1415c7e60_input* input /* src: GUESS (high) */ = (Struct_1415c7e60_input*)input__p;
+    if (Take(input->unk18C))
+        Accept(page);
+    if (Take(input->unk178))
+        Cancel(page);
+
+    if (Take(input->unk60)) {
+        if (input->unk27) {
+            if (Take(input->unk1F0))
+                I_detailsPage_StepToPrevIndex(page->unk100);
+            else if (page->unk88 == kFocus_Buttons)
+                Up(page, true);
+        } else if (page->unk88 == kFocus_Buttons) {
+            Up(page, false);
+        } else if (page->unk88 == kFocus_Description) {
+            I_detailsPage_StepToPrevIndex(page->unk100);
+        }
+    }
+
+    if (Take(input->unk74)) {
+        if (!input->unk27)
+            DownWithKeys(page);
+        else if (Take(input->unk1F0))
+            ScrollBar_StepForward(page->unk100);
+        else
+            DownWithController(page);
+    }
+
+    // With a controller, left and right only page through the screenshots.
+    if (Take(input->unk38)) {
+        if (!input->unk27)
+            Left(page);
+        else if (!Take(input->unk1F0) && OnScreenshots(page))
+            ShowScreenshot(page, false);
+    }
+    if (Take(input->unk4C)) {
+        if (!input->unk27)
+            Right(page);
+        else if (!Take(input->unk1F0) && OnScreenshots(page))
+            ShowScreenshot(page, true);
+    }
+
+    if (Take(input->unk88))
+        GoToPage(page, kPage_5);
+    if (Take(input->unk114))
+        GoToPage(page, kPage_7);
+    if (Take(input->unkB0)) {
+        sub_1415c1c10(kAction_4B);
+        PlaySound("UIMenuOK");
+    }
+    if (Take(input->unkC4))
+        GoToPage(page, kPage_2);
+    if (Take(input->unkD8))
+        GoToPage(page, kPage_3);
+
+    for (; input->unk08 > 0; --input->unk08)
+        ScrollUp(page->unk100);
+    for (; input->unk0C > 0; --input->unk0C)
+        ScrollBar_ScrollToNextStep(page->unk100);
+}
+
+// sub_1415cc240  name: UI_detailsPage::UI_detailsPage  // src: GUESS (confidence: high) (writes the page vtable to a1, initializes member arrays, and builds child text, button, image, and s)
+// sub_1415cc240: UI_detailsPage constructor
+UI_detailsPage* UI_detailsPage::Construct_1415cc240() {
+    SKD_FN(1415cc240);
+    __m128 rectTmp = kVec4_0_0_1_1;
+    this->UI_element::Construct(nullptr, 0, (const float*)&rectTmp);
+    *(void**)this = vtbl_141b58240;
+
+    Struct_1415cc240_arr70* arr70 = (Struct_1415cc240_arr70*)&this->unk70;
+    BSTArrayHeapAllocator_ctor((char*)arr70);
+    BSTArrayBase_ctor((char*)&arr70->unk10);
+
+    this->unk98 = 0;
+    this->unkA0 = 0;
+    this->unkA8 = 0;
+    this->unkB0 = 0;
+    this->unkB8 = 0;
+    this->unkC0 = 0;
+    this->unkC8 = 0;
+    *(uint64_t*)&this->unk11C = 0;
+    *(uint64_t*)&this->unk124 = 0;
+    *(uint64_t*)&this->unk12C = 0;
+    this->unk134 = 0;
+
+    Struct_1415cc240_arr210* arr210 = (Struct_1415cc240_arr210*)&this->unk210;
+    BSTArrayHeapAllocator_ctor((char*)arr210);
+    BSTArrayBase_ctor((char*)&arr210->unk10);
+
+    *(void**)&this->unk20 = g_MenuManager_UpdateViewportLayout_vector_4;
+    this->unk68 = 0;
+    this->unkD0 = 0;
+    this->unk88 = 0;
+    this->unk50 = 0xA;
+    this->unkD4 = 4;
+    *(uint32_t*)&this->unk90 = 0;
+    this->unk208 = 0;
+    this->unk200 = 0;
+
+    StdStr strTmp;
+    this->unkD8 = (UI_Text3*)AllocText3(this, &strTmp, &rectTmp);
+    this->unkE8 = (UI_Text3*)AllocText3(nullptr, &strTmp, &rectTmp);
+    this->unkF8 = (UI_Text3*)AllocText3(nullptr, &strTmp, &rectTmp);
+    this->unkF0 = (UI_Text3*)AllocText3(nullptr, &strTmp, &rectTmp);
+    this->unk108 = (UI_Text3*)AllocText3(this, &strTmp, &rectTmp);
+    this->unk110 = (UI_Text3*)AllocText3(nullptr, &strTmp, &rectTmp);
+    this->unk198 = (UI_Text3*)AllocText3(this, &strTmp, &rectTmp);
+
+    char* btnE0 = (char*)AllocMM(0xA8);
+    if (btnE0) {
+        rectTmp = _mm_setzero_ps();
+        btnE0 = UI_Button3_ctor(btnE0, nullptr, nullptr, (const Rect16*)&rectTmp);
+    } else {
+        btnE0 = nullptr;
+    }
+    this->unkE0 = (UI_Button3*)btnE0;
+    UI_Button3_SetText(btnE0, str_Empty_19);
+
+    sub_1415cbf60(nullptr, (char*)this->unkD8, nullptr, 0x62, 0);
+    sub_1415cbf60(nullptr, (char*)this->unkE0->unk68, nullptr, 0x32, 0);
+    sub_1415cbf60(nullptr, (char*)this->unkF8, nullptr, 0x37, 0);
+    sub_1415cbf60(nullptr, (char*)this->unkE8, nullptr, 0x37, 0);
+    sub_1415cbf60(nullptr, (char*)this->unkF0, nullptr, 0x37, 0);
+    sub_1415cbf60(nullptr, (char*)this->unk110, nullptr, 0x2F, 1);
+
+    char* p100 = (char*)AllocMM(0xF8);
+    if (p100) {
+        rectTmp = kVec4_2000_180_3800_1500;
+        p100 = (char*)DescriptionBox_ctor_eb390(p100, this, 0x1F4, &rectTmp);
+    } else {
+        p100 = nullptr;
+    }
+    this->unk100 = (DescriptionBox*)p100;
+
+    u64* gal = StringInternMap_GetOrInsert("GALLERY");
+    UIComponent_SetLabelText(this->unk198, (const char*)gal);
+    sub_1415cbf60(nullptr, (char*)this->unk198, nullptr, 0x52, 0);
+
+    char* p190 = (char*)AllocMM(0xC0);
+    if (p190)
+        p190 = ImageScroller_ctor(p190, this);
+    else
+        p190 = nullptr;
+    *(void**)&this->unk190 = p190;
+
+    rectTmp = kVec4_100_100_1850_1900;
+    UI_Text3* d8 = this->unkD8;
+    d8->vf8(&rectTmp);
+    ClearRefD8((char*)this->unkD8);
+
+    this->unk118 = 0;
+    float f11c = this->unk11C;
+    *(uint32_t*)&this->unk11C = 0;
+    this->unk120 = f11c;
+    *(uint32_t*)&this->unk124 = 0;
+    *(uint64_t*)&this->unk128 = 3;
+    *(uint64_t*)&this->unk130 = 0;
+
+    rectTmp = kVec4_100_105_1850_1905;
+    UI_Text3* e8 = this->unkE8;
+    e8->vf8(&rectTmp);
+
+    rectTmp = kVec4_100_105_1850_1905;
+    UI_Text3* f8 = this->unkF8;
+    f8->vf8(&rectTmp);
+
+    char* e0_68 = (char*)this->unkE0->unk68;
+    rectTmp = kVec4_0_0_1850_80;
+    (*(void (**)(void*, __m128*))(*(char**)e0_68 + 0x40))(e0_68, &rectTmp);
+
+    rectTmp = kVec4_0_0_1850_80;
+    UI_Button3* e0 = this->unkE0;
+    e0->vf8(&rectTmp);
+
+    UI_Button3* b_e0 = this->unkE0;
+    if (b_e0->unk98 != 0xFFFFFFFF) {
+        *(uint32_t*)&b_e0->unk98 = 0xFFFFFFFF;
+        Struct_1415cc240_sub* sub = (Struct_1415cc240_sub*)*(char**)&b_e0->unk68;
+        if (sub && sub->unk98 != 0xFFFFFFFF) {
+            RefCountObj* rc = (RefCountObj*)sub->unkD8;
+            if (rc)
+                ((void (*)(RefCountObj* self))GRefCountNTSImpl_Release)(rc);
+            sub->unkD8 = nullptr;
+            sub->unk98 = 0xFFFFFFFF;
+        }
+    }
+    b_e0 = this->unkE0;
+    if (b_e0->unk94 != 0xFFFFFFFF)
+        *(uint32_t*)&b_e0->unk94 = 0xFFFFFFFF;
+
+    ClearRefD8((char*)this->unkF8);
+    ClearRefD8((char*)this->unkE8);
+    ClearRefD8((char*)this->unkF0);
+
+    this->unk138 = AllocBoxSizer(this, 0x226, kVec4_125_1115_1921_1355, 2);
+
+    float c65 = kFloat_65;
+    for (int i = 0; i < 4; ++i) {
+        Struct_1415cc240_btn* btn = (Struct_1415cc240_btn*)AllocMM(0xA8);
+        if (btn) {
+            __m128 z = _mm_setzero_ps();
+            btn = (Struct_1415cc240_btn*)UI_Button3_ctor((char*)btn, nullptr, nullptr, (const Rect16*)&z);
+        } else {
+            btn = nullptr;
+        }
+        UI_Button3_SetText((char*)btn, "If you see this, there's a bug");
+        __m128 r260 = kVec4_0_0_1200_65;
+        void* vt = btn->unk00;
+        void (*fn40)(void*, __m128*) = *(void (**)(void*, __m128*))((Struct_1415cc240_vt*)vt)->unk40;
+        if (vt == vtbl_141b59cc8) {
+            (*(uint64_t*)&btn->unk0C) = 0;
+            btn->unk14 = 0x44960000;
+            btn->unk18 = 0x42820000;
+            float buttonValue = btn->unk58;  // src: GUESS (confidence: low)
+            float diff = c65 - buttonValue;
+            float v5c = btn->unk5C;
+            char* sub = (char*)btn->unk68;
+            if (sub) {
+                struct {
+                    float a;
+                    float b;
+                    uint32_t c;
+                    float d;
+                } sr = {v5c, buttonValue, 0x44960000, diff};
+                (*(void (**)(void*, void*))(*(char**)sub + 0x40))(sub, &sr);
+            }
+        } else {
+            fn40(btn, &r260);
+        }
+
+        IAllocatorFunctor_1415cc240 af;
+        af.vt = vtbl_1417e16e8;
+        af.alloc = arr70;
+        unsigned idx = ((unsigned (*)(unsigned* size, IAllocatorFunctor_1415cc240* alloc, unsigned cap, unsigned arg))BSTArrayBase_AddUninitialized)(&arr70->unk10, &af, arr70->unk08, 8);
+        af.vt = vtbl_1417e1408;
+        if (idx != 0xFFFFFFFF)
+            ((char**)arr70->unk00)[idx] = (char*)btn;
+        Struct_1415cc240_curBtn* curBtn = (Struct_1415cc240_curBtn*)((char**)arr70->unk00)[i];
+        sub_1415cbf60(curBtn, (char*)curBtn->unk68, nullptr, 0x35, 0);
+    }
+
+    struct {
+        void* vt;
+        void* fn;
+        char* obj;
+        uint64_t pad[4];
+        void* self;
+    } fnBind;
+    fnBind.vt = vtbl_141b58418;
+    fnBind.fn = (void*)&sub_1415c5cf0;
+    fnBind.obj = (char*)this;
+    fnBind.self = &fnBind;
+    UI_Button3_AddCallback(this->unkE0, (Fn*)&fnBind);
+
+    this->unk140 = AllocBoxSizer(this->unk138, 0x227, kVec4_0_0_1200_65, 1);
+    char* img1B8 = AllocImage3_MM(this->unk140);
+    this->unk1B8 = img1B8;
+
+    float def50 = kFloat_50;
+    SetupImageTex(img1B8, FindNode(g_pPictureRecord, 3), def50);
+
+    __m128 r220 = kVec4_0_0_55_55;
+    Struct_1415cc240_img1D0* p1B8 = (Struct_1415cc240_img1D0*)this->unk1B8;
+    if (p1B8->unk00 == vtbl_141b59880) {
+        (*(uint64_t*)&p1B8->unk0C) = 0;
+        p1B8->unk14 = 0x425C0000;
+        p1B8->unk18 = 0x425C0000;
+    } else {
+        (*(void (**)(void*, __m128*))((Struct_1415cc240_vt*)p1B8->unk00)->unk40)(p1B8, &r220);
+    }
+
+    Opaque_1415cc240_tempSlot* tempSlot;
+    SetParentInline(((char**)arr70->unk00)[0], (char*)this->unk140, vtbl_141b59cc8, (void**)&tempSlot);
+
+    char* s140 = (char*)this->unk140;
+    (*(void (**)(void*, void*, int, int, int))(*(char**)s140 + 0x78))(s140, ((char**)arr70->unk00)[0], 1, 0x20, 0);
+    s140 = (char*)this->unk140;
+    (*(void (**)(void*, void*, int, int, int))(*(char**)s140 + 0x78))(s140, this->unk1B8, 0, 0, 0);
+
+    this->unk148 = AllocBoxSizer(this->unk138, 0x228, kVec4_0_0_1200_65, 1);
+    Struct_1415cc240_img1D0* img1C0 = (Struct_1415cc240_img1D0*)AllocImage3_MM(this->unk148);
+    this->unk1C0 = img1C0;
+
+    r220 = kVec4_0_0_55_55;
+    if (img1C0->unk00 == vtbl_141b59880) {
+        (*(uint64_t*)&img1C0->unk0C) = 0;
+        img1C0->unk14 = 0x425C0000;
+        img1C0->unk18 = 0x425C0000;
+    } else {
+        (*(void (**)(void*, __m128*))((Struct_1415cc240_vt*)img1C0->unk00)->unk40)(img1C0, &r220);
+    }
+
+    SetParentInline(((char**)arr70->unk00)[1], ((char*)this->unk148), vtbl_141b59cc8, (void**)&tempSlot);
+    SetParentInline((char*)this->unkF8, ((char*)this->unk148), vtbl_141b599b8, (void**)&tempSlot);
+    SetParentInline((char*)this->unkE8, ((char*)this->unk148), vtbl_141b599b8, (void**)&tempSlot);
+    SetParentInline((char*)this->unkF0, ((char*)this->unk148), vtbl_141b599b8, (void**)&tempSlot);
+
+    Struct_1415cc240_s148* s148 = (Struct_1415cc240_s148*)(*(char**)&this->unk148);
+    (*(void (**)(void*, void*, int, int, int))(s148->unk00)->unk78)(s148, ((char**)arr70->unk00)[1], 1, 0x20, 0);
+    s148 = (Struct_1415cc240_s148*)(*(char**)&this->unk148);
+    (*(void (**)(void*, void*, int, int, int))(s148->unk00)->unk78)(s148, this->unkF8, 0, 0x410, 0xF);
+    s148 = (Struct_1415cc240_s148*)(*(char**)&this->unk148);
+    (*(void (**)(void*, void*, int, int, int))(s148->unk00)->unk78)(s148, this->unk1C0, 0, 0, 0);
+    s148 = (Struct_1415cc240_s148*)(*(char**)&this->unk148);
+    (*(void (**)(void*, void*, int, int, int))(s148->unk00)->unk78)(s148, this->unkF0, 0, 0x400, 0);
+    s148 = (Struct_1415cc240_s148*)(*(char**)&this->unk148);
+    (*(void (**)(void*, void*, int, int, int))(s148->unk00)->unk78)(s148, this->unkE8, 0, 2, 5);
+
+    this->unk150 = AllocBoxSizer(this->unk138, 0x229, kVec4_0_0_1200_65, 1);
+    char* img1C8 = AllocImage3_MM(this->unk150);
+    this->unk1C8 = img1C8;
+
+    SetupImageTex(img1C8, FindNode(g_pPictureRecord, 8), def50);
+
+    r220 = kVec4_0_0_55_55;
+    Struct_1415cc240_img1D0* p1C8 = (Struct_1415cc240_img1D0*)this->unk1C8;
+    if (p1C8->unk00 == vtbl_141b59880) {
+        (*(uint64_t*)&p1C8->unk0C) = 0;
+        p1C8->unk14 = 0x425C0000;
+        p1C8->unk18 = 0x425C0000;
+    } else {
+        (*(void (**)(void*, __m128*))((Struct_1415cc240_vt*)p1C8->unk00)->unk40)(p1C8, &r220);
+    }
+
+    char* btn2 = ((char**)arr70->unk00)[2];
+    (*(void (**)(void*, void*))(*(char**)btn2 + 0x48))(btn2, this->unk150);
+    char* s150 = ((char*)this->unk150);
+    (*(void (**)(void*, void*, int, int, int))(*(char**)s150 + 0x78))(s150, ((char**)arr70->unk00)[2], 1, 0x20, 0);
+    s150 = ((char*)this->unk150);
+    (*(void (**)(void*, void*, int, int, int))(*(char**)s150 + 0x78))(s150, this->unk1C8, 0, 0, 0);
+
+    this->unk158 = AllocBoxSizer(this->unk138, 0x22A, kVec4_0_0_1200_65, 1);
+    Struct_1415cc240_img1D0* img1D0 = (Struct_1415cc240_img1D0*)AllocImage3_MM(this->unk158);
+    this->unk1D0 = img1D0;
+
+    r220 = kVec4_0_0_55_55;
+    if (img1D0->unk00 == vtbl_141b59880) {
+        (*(uint64_t*)&img1D0->unk0C) = 0;
+        img1D0->unk14 = 0x425C0000;
+        img1D0->unk18 = 0x425C0000;
+    } else {
+        (*(void (**)(void*, __m128*))((Struct_1415cc240_vt*)img1D0->unk00)->unk40)(img1D0, &r220);
+    }
+
+    char* btn3 = ((char**)arr70->unk00)[3];
+    (*(void (**)(void*, void*))(*(char**)btn3 + 0x48))(btn3, this->unk158);
+    char* s158 = ((char*)this->unk158);
+    (*(void (**)(void*, void*, int, int, int))(*(char**)s158 + 0x78))(s158, ((char**)arr70->unk00)[3], 1, 0x20, 0);
+    s158 = ((char*)this->unk158);
+    (*(void (**)(void*, void*, int, int, int))(*(char**)s158 + 0x78))(s158, this->unk1D0, 0, 0, 0);
+
+    float sp5 = kFloat_5_copy2;
+    char* s138 = (char*)this->unk138;
+    (*(void (**)(void*, void*, int, int, int))(*(char**)s138 + 0x78))(s138, this->unk140, 1, 0x20, 0);
+    SizerAddSpacer((char*)this->unk138, sp5);
+
+    s138 = (char*)this->unk138;
+    (*(void (**)(void*, void*, int, int, int))(*(char**)s138 + 0x78))(s138, this->unk148, 1, 0x20, 0);
+    SizerAddSpacer((char*)this->unk138, sp5);
+
+    s138 = (char*)this->unk138;
+    (*(void (**)(void*, void*, int, int, int))(*(char**)s138 + 0x78))(s138, this->unk150, 1, 0x20, 0);
+    SizerAddSpacer((char*)this->unk138, sp5);
+
+    s138 = (char*)this->unk138;
+    (*(void (**)(void*, void*, int, int, int))(*(char**)s138 + 0x78))(s138, this->unk158, 1, 0x20, 0);
+    s138 = (char*)this->unk138;
+    (*(void (**)(void*))(*(char**)s138 + 0xB0))(s138);
+
+    this->unk160 = AllocBoxSizer(this, 0x230, kVec4_125_260_1921_450, 1);
+    this->unk168 = AllocBoxSizer(this->unk160, 0x231, kVec4_0_0_350_190, 2);
+    this->unk170 = AllocBoxSizer(this->unk168, 0x232, kVec4_0_0_420_85, 1);
+
+    char* img1E0 = AllocImage3_MM(this->unk170);
+    this->unk1E0 = img1E0;
+    SetupImageTex(img1E0, FindNode(g_pPictureRecord, 0x13), def50);
+
+    __m128 r210 = kVec4_Neg5_Neg4_54_55;
+    Struct_1415cc240_p1E0* p1E0 = (Struct_1415cc240_p1E0*)this->unk1E0;
+    if (*(void**)p1E0 == vtbl_141b59880) {
+        p1E0->unk0C = 0xC0A00000;
+        p1E0->unk10 = 0xC0800000;
+        p1E0->unk14 = 0x42580000;
+        p1E0->unk18 = 0x425C0000;
+    } else {
+        (*(void (**)(void*, __m128*))(*(char**)p1E0 + 0x40))(p1E0, &r210);
+    }
+
+    e0 = this->unkE0;
+    e0->vf9(this->unk170);
+    char* s170 = (char*)this->unk170;
+    (*(void (**)(void*, void*, int, int, int))(*(char**)s170 + 0x78))(s170, this->unkE0, 0, 0, 0);
+    s170 = (char*)this->unk170;
+    (*(void (**)(void*, void*, int, int, int))(*(char**)s170 + 0x78))(s170, this->unk1E0, 0, 0, 0);
+
+    Likes* likes = (Likes*)AllocMM(0x68);
+    if (likes) {
+        __m128 r2e0 = kVec4_0_0_250_80;
+        likes->UI_element::Construct(this->unk168, 0, (const float*)&r2e0);
+        *(void**)likes = vtbl_141b58118;
+        likes->unk58 = AllocImage3_MM(likes);
+        likes->unk60 = (UI_Text3*)AllocText3(likes, &strTmp, &rectTmp);
+        likes->unk50 = 0x10;
+    } else {
+        likes = nullptr;
+    }
+    this->unk1F8 = likes;
+    sub_1415c32d0(likes);
+
+    char* s168 = ((char*)this->unk168);
+    (*(void (**)(void*, void*, int, int, int))(*(char**)s168 + 0x78))(s168, this->unk170, 0, 0, 0);
+    s168 = ((char*)this->unk168);
+    (*(void (**)(void*, void*, int, int, int))(*(char**)s168 + 0x78))(s168, this->unk1F8, 1, 0, 0);
+
+    char* img1D8 = AllocImage3_MM(this->unk160);
+    this->unk1D8 = img1D8;
+    SetupImageTex(img1D8, FindNode(g_pPictureRecord, 3), def50);
+
+    __m128 r1d0 = kVec4_0_0_40_40;
+    Struct_1415cc240_img1D0* p1D8 = (Struct_1415cc240_img1D0*)(*(char**)&this->unk1D8);
+    if (p1D8->unk00 == vtbl_141b59880) {
+        (*(uint64_t*)&p1D8->unk0C) = 0;
+        p1D8->unk14 = 0x42200000;
+        p1D8->unk18 = 0x42200000;
+    } else {
+        (*(void (**)(void*, __m128*))((Struct_1415cc240_vt*)p1D8->unk00)->unk40)(p1D8, &r1d0);
+    }
+
+    UI_Text3* t110 = this->unk110;
+    t110->vf9(this->unk160);
+    char* s160 = (char*)this->unk160;
+    (*(void (**)(void*, void*, int, int, int))(*(char**)s160 + 0x78))(s160, this->unk168, 0, 0, 0);
+
+    s160 = (char*)this->unk160;
+    void* vt160 = *(void**)s160;
+    void (*fn98)(void*, int) = *(void (**)(void*, int))((Struct_1415cc240_vt160*)vt160)->unk98;
+    if (vt160 == vtbl_141b5a398) {
+        (*(void (**)(void*, float, float, int, int, int))((Struct_1415cc240_vt160*)vt160)->unk70)(s160, 0.0f, 0.0f, 1, 0, 0);
+    } else {
+        fn98(s160, 1);
+    }
+
+    s160 = (char*)this->unk160;
+    (*(void (**)(void*, void*, int, int, int))(*(char**)s160 + 0x78))(s160, this->unk1D8, 0, 0, 0);
+    s160 = (char*)this->unk160;
+    (*(void (**)(void*, void*, int, int, int))(*(char**)s160 + 0x78))(s160, this->unk110, 0, 0, 0);
+    s160 = (char*)this->unk160;
+    (*(void (**)(void*))(*(char**)s160 + 0xB0))(s160);
+
+    Bar* bar = (Bar*)MemoryManager_Allocate_size_align_aligned((MemoryManager*)MemoryManager_func_0b9b0(), 0xD8, 0, false);
+    if (bar)
+        bar = StorageSpaceBar_ctor(bar, this);
+    else
+        bar = nullptr;
+    this->unk180 = bar;
+    StorageSpaceBar_InitLayout((char*)bar);
+
+    Struct_1415cc240_p180* p180 = (Struct_1415cc240_p180*)this->unk180;
+    float x10 = p180->unk10;
+    float dx = kFloat_1370 - x10;
+    p180->unk10 = x10 + dx;
+    p180->unk18 = dx + p180->unk18;
+
+    DownloadProgressBar* dlBar = (DownloadProgressBar*)MemoryManager_Allocate_size_align_aligned((MemoryManager*)MemoryManager_func_0b9b0(), 0xA0, 0, false);
+    if (dlBar) {
+        __m128 r590 = kVec4_120_760_1920_815;
+        dlBar->UI_element::Construct(this, 0, (const float*)&r590);
+        *(void**)dlBar = vtbl_141b582f0;
+        dlBar->unk68 = 0;
+        dlBar->unk6C = 0x44D84000;
+        dlBar->unk70 = 0;
+        Struct_1415cc240_bs* bs = (Struct_1415cc240_bs*)&dlBar->unk78;
+        bs->unk00 = 0;
+        bs->unk08 = 0;
+        BSString_Set_0d710((BSStr*)bs, str_Empty_19, 0);
+        Struct_1415cc240_da* da = (Struct_1415cc240_da*)&dlBar->unk88;
+        BSTArrayHeapAllocator_ctor((char*)da);
+        BSTArrayBase_ctor((char*)&da->unk10);
+        dlBar->unk58 = AllocImage3_Heap(dlBar);
+        dlBar->unk60 = (UI_image*)AllocImage3_Heap(dlBar);
+    } else {
+        dlBar = nullptr;
+    }
+    this->unk188 = dlBar;
+    dlBar->Init();
+
+    char* img1A0 = AllocImage3_Heap(this);
+    this->unk1A0 = img1A0;
+    SetupImageTex(img1A0, FindNode(g_pListNode_2, 0xA), def50);
+
+    Opaque_1415cc240_img1E8* img1E8 = (Opaque_1415cc240_img1E8*)AllocImage3_Heap(this);
+    this->unk1E8 = img1E8;
+    SetupImageTex((char*)img1E8, FindNode(g_pListNode_2, 0x1A), def50);
+
+    this->unk1A8 = AllocImage3_Heap(this);
+    this->unk1B0 = AllocImage3_Heap(this);
+
+    Struct_1415cc240_p178* p178 = (Struct_1415cc240_p178*)MemoryManager_Allocate_size_align_aligned((MemoryManager*)MemoryManager_func_0b9b0(), 0x80, 0, false);
+    if (p178)
+        p178 = (Struct_1415cc240_p178*)UI_detailsPage_OnSale_ctor(p178, this->unk148);
+    else
+        p178 = nullptr;
+    *(void**)&this->unk178 = p178;
+
+    s148 = (Struct_1415cc240_s148*)(*(char**)&this->unk148);
+    void* vt148 = s148->unk00;
+    void (*fn88)(void*, int, void*, int, int, int) = *(void (**)(void*, int, void*, int, int, int))((Struct_1415cc240_vt148*)vt148)->unk88;
+    if (vt148 == vtbl_141b5a398) {
+        Struct_1415cc240_item* item = (Struct_1415cc240_item*)MemoryManager_Allocate_size_align_aligned((MemoryManager*)MemoryManager_func_0b9b0(), 0x30, 0, false);
+        if (item) {
+            item->unk00 = p178;
+            (*(uint64_t*)&item->unk14) = 0;
+            (*(uint64_t*)&item->unk1C) = 0;
+            item->unk28 = s148;
+            item->unk08 = 0;
+            item->unk10 = 0;
+            *(__m128*)&item->unk14 = *(__m128*)p178->unk0C;
+        } else {
+            item = nullptr;
+        }
+        Struct_1415cc240_valSlot* valSlot = (Struct_1415cc240_valSlot*)item;
+        Opaque_1415cc240_outSlot* outSlot;
+        std_vector_Insert_one((char*)&s148->unk58, (void**)&outSlot, (void**)&s148->unk58->unk08, (void**)&valSlot);
+    } else {
+        fn88(s148, 1, p178, 0, 0, 0);
+    }
+
+    struct {
+        void* vt;
+        void* fn;
+        uint8_t p1;
+        uint8_t p2;
+        uint8_t p3;
+        uint8_t pad[5];
+        char* obj;
+        uint64_t fpad[3];
+        void* self;
+    } evFn;
+    Elem16 evOut;
+
+    evFn.vt = vtbl_141b58368;
+    evFn.fn = (void*)&sub_1415c9cc0;
+    evFn.p1 = (uint8_t)(uintptr_t)this;
+    evFn.p2 = (uint8_t)(uintptr_t)this;
+    evFn.p3 = (uint8_t)(uintptr_t)this;
+    evFn.obj = (char*)this;
+    evFn.self = &evFn;
+    Elem16* r1 = (Elem16*)sub_1415e49d0((long long*)&evOut, 6, (long long*)&evFn, 0);
+    BSTArray_EmplaceMove((char*)&this->unk210, r1);
+    if (evOut.b)
+        SharedPtrControlBlock_Decref(evOut.b);
+
+    evFn.vt = vtbl_141b58368;
+    evFn.fn = (void*)&IDetailsPage_HandleCreationsRequest;
+    evFn.p1 = (uint8_t)(uintptr_t)this;
+    evFn.p2 = (uint8_t)(uintptr_t)this;
+    evFn.p3 = (uint8_t)(uintptr_t)this;
+    evFn.obj = (char*)this;
+    evFn.self = &evFn;
+    Elem16* r2 = (Elem16*)sub_1415e49d0((long long*)&evOut, 5, (long long*)&evFn, 0);
+    BSTArray_EmplaceMove((char*)&this->unk210, r2);
+    if (evOut.b)
+        SharedPtrControlBlock_Decref(evOut.b);
+
+    evFn.vt = vtbl_141b58368;
+    evFn.fn = (void*)&sub_1415c9a40;
+    evFn.p1 = (uint8_t)(uintptr_t)this;
+    evFn.p2 = (uint8_t)(uintptr_t)this;
+    evFn.p3 = (uint8_t)(uintptr_t)this;
+    evFn.obj = (char*)this;
+    evFn.self = &evFn;
+    Elem16* r3 = (Elem16*)sub_1415e49d0((long long*)&evOut, 0x40, (long long*)&evFn, 0);
+    BSTArray_EmplaceMove((char*)&this->unk210, r3);
+    if (evOut.b)
+        SharedPtrControlBlock_Decref(evOut.b);
+
+    this->unk209 = 0;
+    return this;
+}

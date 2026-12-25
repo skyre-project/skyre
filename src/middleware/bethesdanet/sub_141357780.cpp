@@ -1,0 +1,156 @@
+// name: bnet::Mods::GetContentRequest::GetContentRequest_141357780  // src: GUESS (confidence: medium) (constructor: sets up the base request, sets the vtable 141af4a68 and stores the arguments; class from the error texts of its answer handler)
+// Builds /ugcmods/v2/content/ request URL (draft/product query), sets up request object, releases SP args.
+#include <windows.h>
+#include <intrin.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_141357780_c: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141357780_c {
+    unsigned char _pad_0[0x8];
+    int unk08;  // 08
+};
+static_assert(sizeof(Struct_141357780_c) == 0xC, "Struct_141357780_c layout");
+}
+
+namespace {
+// Struct_141357780_c2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141357780_c2 {
+    unsigned char _pad_0[0x8];
+    int unk08;  // 08
+};
+static_assert(sizeof(Struct_141357780_c2) == 0xC, "Struct_141357780_c2 layout");
+}
+
+namespace {
+// Struct_141357780_v14: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141357780_v14 {
+    char* unk00;                        // 00
+    unsigned char unk08[0x4];           // 08  src: SHAPE (embedded object: address only)
+    int unk0C;                          // 0C
+};
+static_assert(sizeof(Struct_141357780_v14) == 0x10, "Struct_141357780_v14 layout");
+}
+
+namespace {
+// Struct_141357780_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141357780_p {
+    char* unk00;  // 00
+    unsigned char _pad_8[0x8];
+    char* unk10;  // 10
+};
+static_assert(sizeof(Struct_141357780_p) == 0x18, "Struct_141357780_p layout");
+}
+
+namespace {
+// Struct_141357780_r14: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141357780_r14 {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x8];
+    void* unk10;  // 10
+    unsigned char _pad_18[0x8];
+    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_141357780_r14) == 0x28, "Struct_141357780_r14 layout");
+}
+
+namespace {
+// Struct_141357780_sp: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141357780_sp {
+    void* unk00;                        // 00
+    char* unk08;                        // 08
+};
+static_assert(sizeof(Struct_141357780_sp) == 0x10, "Struct_141357780_sp layout");
+}
+
+extern "C" char DAT_1420da488[];
+extern "C" char DAT_141af4988[];
+extern "C" char DAT_141af40f8[];
+extern "C" char DAT_141aed590[];
+extern "C" char DAT_141836cb0[];
+extern "C" char DAT_141836cb8[];
+extern "C" char DAT_141af4a68[];
+extern "C" void* DAT_143356368;
+extern "C" void* DAT_143356370;
+
+extern "C" unsigned char bnet_IsNullOrEmpty(char* a);  // 14128eed0
+extern "C" void bnet_Request_AddStandardHeaders(void* req);  // 1413d4000
+extern "C" void AddLanguageHeader(void* self, void* sp);  // 1413d40c0
+extern "C" void bnet_Request_AddSessionToken(void* self, void* sp, bool flag);  // 1413d48b0
+extern "C" char* bnet_Url_ctor(void* self, const char* s);  // 1413e5980
+extern "C" void bnet_Url_AppendPath(void* self, const char* s);  // 1413e5f70
+extern "C" void bnet_Url_AppendParameter(void* a, const char* name, const void* val);  // 1413e5fe0
+extern "C" void bnet_Mods_ContentRequest_Base_ctor(void* self, unsigned int n, const void* name, unsigned int z, const wchar_t* w, bool b1, bool b2);  // 141357580
+extern "C" void crt_security_check_cookie(unsigned long long cookie);  // 1415a89e0
+
+namespace {
+struct SP2 {
+    void* p;
+    void* c;
+};
+}
+
+extern "C" void* sub_141357780(char* self, Struct_141357780_sp* sp, Struct_141357780_p* p, const wchar_t* a4) {
+    unsigned long long buf[506];
+    unsigned long long ck = *(unsigned long long*)security_cookie ^ (unsigned long long)&ck;
+
+    Struct_141357780_r14* r14 = (Struct_141357780_r14*)bnet_Url_ctor(buf, DAT_141af4988);
+    bnet_Url_AppendPath(buf, p->unk00);
+    if (((char*)p)[9]) {
+        const char* v = str_false;
+        if (((char*)p)[8])
+            v = str_true;
+        bnet_Url_AppendParameter(buf, DAT_141af40f8, v);
+    }
+    if (!bnet_IsNullOrEmpty(p->unk10))
+        bnet_Url_AppendParameter(buf, DAT_141aed590, p->unk10);
+
+    void* data = r14->unk00;
+    const void* name = (r14->unk10 == data) ? (const void*)&r14->unk20 : (const void*)data;
+    bnet_Mods_ContentRequest_Base_ctor(self, 10, name, 0, a4, false, false);
+
+    if (buf[0]) {
+        if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
+            ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)((void*)buf[0]);
+        buf[0] = 0;
+        buf[1] = 0;
+        buf[2] = 0;
+    }
+
+    *(void**)self = DAT_141af4a68;
+    bnet_Request_AddStandardHeaders(self);
+
+    SP2 v17 = {0, 0};
+    Struct_141357780_c* c = (Struct_141357780_c*)sp->unk08;
+    if (c) {
+        _InterlockedIncrement((volatile long*)&c->unk08);
+        c = (Struct_141357780_c*)sp->unk08;
+    }
+    v17.p = sp->unk00;
+    v17.c = c;
+    bnet_Request_AddSessionToken(self, &v17, true);
+
+    if (((char*)p)[0x18]) {
+        SP2 v16 = {0, 0};
+        Struct_141357780_c2* c2 = (Struct_141357780_c2*)sp->unk08;
+        if (c2) {
+            _InterlockedIncrement((volatile long*)&c2->unk08);
+            c2 = (Struct_141357780_c2*)sp->unk08;
+        }
+        v16.p = sp->unk00;
+        v16.c = c2;
+        AddLanguageHeader(self, &v16);
+    }
+
+    Struct_141357780_v14* v14 = (Struct_141357780_v14*)sp->unk08;
+    if (v14) {
+        if (_InterlockedExchangeAdd((volatile long*)&v14->unk08, -1) == 1) {
+            (*(void (**)(char*))(v14->unk00))((char*)v14);
+            if (_InterlockedExchangeAdd((volatile long*)&v14->unk0C, -1) == 1)
+                (*(void (**)(char*))(v14->unk00 + 8))((char*)v14);
+        }
+    }
+
+    crt_security_check_cookie(ck ^ (unsigned long long)&ck);
+    return self;
+}

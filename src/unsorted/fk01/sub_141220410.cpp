@@ -1,0 +1,64 @@
+// name: ClearEntryTable  // src: GUESS (confidence: low) (loops over 24-byte entries at +0x318 destroying each, then zeroes count at +0x4 and +0xC)
+// Clears and destroys entries in the 24-byte-stride table at +0x318, resetting counts at +0x4 and +0xC.
+#include <stdint.h>
+
+namespace {
+// Struct_141220410_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_141220410_a1 {
+    unsigned char _pad_0[0x4];
+    unsigned int unk04;  // 04
+    unsigned char _pad_8[0x4];
+    unsigned int unk0C;  // 0C
+    unsigned char _pad_10[0x308];
+    void* unk318;  // 318
+};
+static_assert(sizeof(Struct_141220410_a1) == 0x320, "Struct_141220410_a1 layout");
+}
+
+extern "C" void BSFixedString_Release(void* str);  // 140eb1100
+extern "C" void EmptyFunction_204f0(void*, void*);  // 1412204f0
+
+namespace {
+
+struct InnerStr {
+    char* str;
+    void* obj;
+    __forceinline ~InnerStr() {
+        BSFixedString_Release(&str);
+    }
+};
+
+struct Entry {
+    void* unk0;
+    InnerStr inner;
+    __forceinline ~Entry() {
+        if (inner.obj) {
+            EmptyFunction_204f0(this, &inner);
+            inner.obj = nullptr;
+        }
+    }
+};
+
+}  // namespace
+
+extern "C" void sub_141220410(Struct_141220410_a1* a1) {
+    Entry* p = (Entry*)a1->unk318;
+    if (p) {
+        uint32_t count = a1->unk04;
+        if (count) {
+            do {
+                --count;
+                if (p->inner.obj) {
+                    p->Entry::~Entry();
+                }
+                ++p;
+            } while (count);
+        }
+        *(uint64_t*)&a1->unk04 = 0;
+        a1->unk318 = nullptr;
+        a1->unk0C = 0;
+    } else {
+        *(uint64_t*)&a1->unk04 = 0;
+        a1->unk0C = 0;
+    }
+}

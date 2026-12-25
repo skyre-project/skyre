@@ -1,0 +1,105 @@
+// name: fk11::fk11  // src: GUESS (confidence: low) (zeroes many member fields with barriers, returns this; constructor-style init)
+// sub_1413356d0: initializes flag bytes and 32-byte member blocks on the object and returns this
+#include <stdint.h>
+#include <intrin.h>
+
+namespace {
+// Struct_1413356d0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1413356d0_a1 {
+    unsigned char _pad_0[0x4];
+    unsigned char unk04;  // 04
+    unsigned char _pad_5[0x7];
+    unsigned char unk0C;  // 0C
+    unsigned char _pad_D[0xB];
+    unsigned char unk18;  // 18
+    unsigned char _pad_19[0xF];
+    unsigned char unk28;  // 28
+    unsigned char _pad_29[0xF];
+    unsigned char unk38;  // 38
+    unsigned char _pad_39[0x117];
+    unsigned char unk150;  // 150
+    unsigned char _pad_151[0x7];
+    unsigned char unk158;  // 158
+    unsigned char _pad_159[0x67];
+    unsigned char unk1C0;  // 1C0
+    unsigned char _pad_1C1[0xDF];
+    unsigned char unk2A0;  // 2A0
+    unsigned char _pad_2A1[0x8];
+    unsigned char unk2A9;  // 2A9
+    unsigned char _pad_2AA[0x6];
+    unsigned long long unk2B0;          // 2B0
+    unsigned long long unk2B8;          // 2B8
+    unsigned long long unk2C0;          // 2C0
+    unsigned long long unk2C8;          // 2C8
+    unsigned char _pad_2D0[0x48];
+    unsigned long long unk318;          // 318
+    unsigned long long unk320;          // 320
+    unsigned long long unk328;          // 328
+    unsigned long long unk330;          // 330
+    unsigned char _pad_338[0x20];
+    unsigned long long unk358;          // 358
+    unsigned long long unk360;          // 360
+    unsigned long long unk368;          // 368
+    unsigned long long unk370;          // 370
+    unsigned char _pad_378[0x80];
+    unsigned char unk3F8;  // 3F8
+    unsigned char _pad_3F9[0x4F];
+    unsigned char unk448;  // 448
+    unsigned char _pad_449[0x7];
+    unsigned long long unk450;          // 450
+    unsigned long long unk458;          // 458
+    unsigned long long unk460;          // 460
+    unsigned long long unk468;          // 468
+    unsigned char _pad_470[0x180];
+    unsigned long long unk5F0;          // 5F0
+    unsigned long long unk5F8;          // 5F8
+    unsigned long long unk600;          // 600
+    unsigned long long unk608;          // 608
+    unsigned char _pad_610[0x21];
+    unsigned char unk631;  // 631
+    unsigned char _pad_632[0x6];
+};
+static_assert(sizeof(Struct_1413356d0_a1) == 0x638, "Struct_1413356d0_a1 layout");
+}
+
+extern "C" void* sub_1413356d0(Struct_1413356d0_a1* a1) {
+    a1->unk04 = 0;
+    a1->unk0C = 0;
+    a1->unk18 = 0;
+    a1->unk28 = 0;
+    a1->unk38 = 0;
+    a1->unk150 = 0;
+    a1->unk158 = 1;
+    a1->unk1C0 = 0;
+    a1->unk2A0 = 0;
+    a1->unk2A9 = 0;
+    a1->unk2B0 = 0;
+    a1->unk2B8 = 0;
+    _ReadWriteBarrier();
+    a1->unk2C0 = 0;
+    a1->unk2C8 = 0;
+    a1->unk318 = 0;
+    a1->unk320 = 0;
+    _ReadWriteBarrier();
+    a1->unk328 = 0;
+    a1->unk330 = 0;
+    a1->unk358 = 0;
+    a1->unk360 = 0;
+    _ReadWriteBarrier();
+    a1->unk368 = 0;
+    a1->unk370 = 0;
+    a1->unk3F8 = 0;
+    a1->unk448 = 0;
+    a1->unk450 = 0;
+    a1->unk458 = 0;
+    _ReadWriteBarrier();
+    a1->unk460 = 0;
+    a1->unk468 = 0;
+    a1->unk5F0 = 0;
+    a1->unk5F8 = 0;
+    _ReadWriteBarrier();
+    a1->unk600 = 0;
+    a1->unk608 = 0;
+    a1->unk631 = 0;
+    return a1;
+}

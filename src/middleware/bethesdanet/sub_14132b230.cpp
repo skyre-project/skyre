@@ -1,0 +1,65 @@
+// name: BSTArray_DestroyElements_AndForEach_14132b230  // src: GUESS (confidence: low) (empties the array of the answer, then calls the platform with a function that fills it; 5 when the platform is off)
+// Teardown of holder array, gated dispatch of a no-alloc functor via vfunc[1], returns out-result (5 on gate fail).
+#include <windows.h>
+
+namespace {
+// Struct_14132b230_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14132b230_holder {
+    unsigned char _pad_0[0x10];
+    unsigned int unk10;  // 10
+};
+static_assert(sizeof(Struct_14132b230_holder) == 0x14, "Struct_14132b230_holder layout");
+}
+
+namespace {
+// Struct_14132b230_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14132b230_self {
+    unsigned char _pad_0[0x8];
+    char* unk08;  // 08
+};
+static_assert(sizeof(Struct_14132b230_self) == 0x10, "Struct_14132b230_self layout");
+}
+
+extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
+extern "C" char BSPlatform_BSBethesdaPlatform_IsAvailable(char* self);  // 141252f90
+extern "C" unsigned BSPlatform_BSAsyncRequestMap_Wait(unsigned long long key);  // 1412b2be0
+extern "C" char DAT_141aefa90[];
+
+namespace {
+struct Functor {
+    void* vt;
+    void* holder;
+    unsigned* out;
+};
+}
+
+extern "C" unsigned sub_14132b230(Struct_14132b230_self* self, Struct_14132b230_holder* holder) {
+    unsigned v14 = 2;
+    char* v3 = (char*)((void**)holder)[0];
+    if (v3) {
+        unsigned cnt = holder->unk10;
+        if (cnt) {
+            unsigned long long n = cnt;
+            do {
+                (*(void (**)(void*, unsigned))(*(char**)v3))(v3, 0);
+                v3 += 0x2a8;
+                --n;
+            } while (n);
+        }
+        BSTArrayHeapAllocator_Deallocate((void**)holder);
+        holder->unk10 = 0;
+    }
+    if (!BSPlatform_BSBethesdaPlatform_IsAvailable(self->unk08))
+        return 5;
+    alignas(8) unsigned char f_ff[0x40];  // frame_fix: retail frame object v11 (f), class 25
+    typedef Functor f_ff_t;
+    f_ff_t& f = *reinterpret_cast<f_ff_t*>(f_ff + 0x0);
+    f.vt = DAT_141aefa90;
+    f.holder = holder;
+    f.out = &v14;
+    *(void**)((char*)&f + 0x38) = &f;  // frame_fix: std::function _Impl -> its own storage
+    unsigned long long r =
+        (*(unsigned long long (**)(void*, void*))(*(char**)self + 8))(self, &f);
+    BSPlatform_BSAsyncRequestMap_Wait(r);
+    return v14;
+}

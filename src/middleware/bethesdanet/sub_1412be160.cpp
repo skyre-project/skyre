@@ -1,0 +1,105 @@
+// name: BSPlatform::BNet::UserContentManager::QueryAuthoredAndWait  // src: GUESS (confidence: low) (Drains a 0x2a8-stride object array, invokes a lambda-callback producer, then releases the returned shared control block)
+// Drains a 0x2a8-stride object array, invokes a lambda-callback producer, then releases the returned shared control block.
+#include <windows.h>
+#include <intrin.h>
+#include <stddef.h>
+
+namespace {
+// Struct_1412be160_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1412be160_a2 {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x8];
+    unsigned int unk10;  // 10
+    unsigned char _pad_14[0x4];
+};
+static_assert(sizeof(Struct_1412be160_a2) == 0x18, "Struct_1412be160_a2 layout");
+}
+
+namespace {
+// Struct_1412be160_s: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1412be160_s {
+    unsigned char _pad_0[0x50];
+    unsigned int unk50;  // 50
+    unsigned char _pad_54[0xC];
+    void* unk60;  // 60
+    unsigned char _pad_68[0x8];
+    unsigned int unk70;  // 70
+    unsigned char _pad_74[0x4];
+};
+static_assert(sizeof(Struct_1412be160_s) == 0x78, "Struct_1412be160_s layout");
+}
+
+extern "C" void sub_1412c05e0(void* self, void* out, void* fn);
+extern "C" unsigned BSPlatform_BSAsyncRequestMap_Wait(unsigned long long key);  // 1412b2be0
+extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
+extern "C" char DAT_141ade978[];
+
+namespace {
+struct Ctrl {
+    void** vt;
+    volatile long use;
+    volatile long weak;
+};
+struct Caps {
+    void* a;
+    void* b;
+};
+struct FuncImpl {
+    void** vt;
+    Caps caps;
+};
+struct Release {
+    Caps* sp;
+    ~Release() {
+        Ctrl* c = (Ctrl*)sp->b;
+        if (c) {
+            if (_InterlockedExchangeAdd(&c->use, -1) == 1) {
+                ((void (*)(Ctrl*))c->vt[0])(c);
+                if (_InterlockedExchangeAdd(&c->weak, -1) == 1)
+                    ((void (*)(Ctrl*))c->vt[1])(c);
+            }
+        }
+    }
+};
+}
+
+extern "C" unsigned int sub_1412be160(void** a1, Struct_1412be160_a2* a2) {
+    unsigned v15 = 2;
+    void** arr = (void**)a2->unk00;
+    if (arr) {
+        size_t n = a2->unk10;
+        if (n) {
+            char* e = (char*)arr;
+            do {
+                void** vt = *(void***)e;
+                ((void (*)(void*, int))vt[0])(e, 0);
+                e += 0x2a8;
+                --n;
+            } while (n);
+        }
+        BSTArrayHeapAllocator_Deallocate((void**)a2);
+        a2->unk10 = 0;
+    }
+    if (*a1 && ((unsigned char*)*a1)[0xa]) {
+        Caps v11 = {(void*)a2, &v15};
+        alignas(8) unsigned char impl_ff[0x40];  // frame_fix: retail frame object v12 (impl), class 25
+        typedef FuncImpl impl_ff_t;
+        impl_ff_t& impl = *reinterpret_cast<impl_ff_t*>(impl_ff + 0x0);
+        impl.vt = (void**)DAT_141ade978;
+        impl.caps = v11;
+        void*** volatile v14 = &impl.vt;
+        Release g = {&v11};
+        *(void**)((char*)&impl + 0x38) = &impl;  // frame_fix: std::function _Impl -> its own storage
+        sub_1412c05e0(a1, &v11, &impl);
+        Struct_1412be160_s* s = (Struct_1412be160_s*)v11.a;
+        unsigned i = 0;
+        if (s->unk70) {
+            do {
+                BSPlatform_BSAsyncRequestMap_Wait((unsigned long long)(((void**)s->unk60)[i]));
+                ++i;
+            } while (i < s->unk70);
+        }
+        v15 = s->unk50;
+    }
+    return v15;
+}

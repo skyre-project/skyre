@@ -1,0 +1,43 @@
+// name: bhkRefObject::GetReferencedDataBlock  // src: GUESS (confidence: low) (calls base helper, copies 16 bytes from referencedObject+0x30 or global default, returns source poin)
+// sub_141089810: call sub_141083d00((bhkRefObject*)a1, a2); copy 16 bytes from (a1->[0x10] ? +0x30 : DAT_1419ba670) into a2[4..7]; return source ptr.
+#include "types/bhkRefObject.h"
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_141089810_refData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141089810_refData {
+    unsigned char _pad_0[0x30];
+    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_141089810_refData) == 0x38, "Struct_141089810_refData layout");
+}
+
+namespace {
+// Struct_141089810_src: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_141089810_src {
+    unsigned int unk00;                 // 00
+    unsigned int unk04;                 // 04
+    unsigned int unk08;                 // 08
+    unsigned int unk0C;                 // 0C
+};
+static_assert(sizeof(Struct_141089810_src) == 0x10, "Struct_141089810_src layout");
+}
+extern "C" hkReferencedObject* sub_141083d00(bhkRefObject* self, void* out);
+extern "C" char DAT_1419ba670[];
+
+extern "C" void* sub_141089810(bhkRefObject* self, unsigned int* out /* src: GUESS (medium) */) {
+    // Base helper, known as bhkRefObject::GetHavokObjectAndMargin.
+    sub_141083d00(self, out);
+    // Source is the referenced object's embedded block at +0x30, or a global fallback when none is set.
+    Struct_141089810_refData* refData = (Struct_141089810_refData*)self->referencedObject;  // src: GUESS (medium)
+    Struct_141089810_src* src;  // src: GUESS (medium)
+    if (refData)
+        src = (Struct_141089810_src*)&refData->unk30;
+    else
+        src = (Struct_141089810_src*)kVec4_Zero_copy2;
+    out[4] = src->unk00;
+    out[5] = src->unk04;
+    out[6] = src->unk08;
+    out[7] = src->unk0C;
+    return src;  // src: GUESS (low)
+}

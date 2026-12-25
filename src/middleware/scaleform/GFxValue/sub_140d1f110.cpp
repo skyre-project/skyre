@@ -1,0 +1,119 @@
+// name: GASExecutionContext::EnumerateOpCode  // src: SCALEFORM_SDK (the callees / constants / strings it shares with a function of a neighbour's object 0.333, 4 matched callees agree; declared void GASExecutionContext::EnumerateOpCode(int))
+// locals: src: GUESS (confidence: medium) (named from their use)
+// Reconstructed: builds a 0x20-stride object-stack entry, dispatches on a2 (0x55 vs other) and calls a vtable slot 0x40 on the resolved object.
+#include "types/GASExecutionContext.h"
+
+namespace {
+// Struct_140d1f110_unk00: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140d1f110_unk00 {
+    unsigned char _pad_0[0x10];
+    char* unk10;  // 10
+};
+}
+
+namespace {
+// Struct_140d1f110_v4: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140d1f110_v4 {
+    unsigned char _pad_0[0x10];
+    char* unk10;                        // 10
+    unsigned long long unk18;           // 18
+};
+static_assert(sizeof(Struct_140d1f110_v4) == 0x20, "Struct_140d1f110_v4 layout");
+}
+
+namespace {
+// Struct_140d1f110_v5: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140d1f110_v5 {
+    unsigned char _pad_0[0x10];
+    long long unk10;  // 10
+    unsigned char _pad_18[0x8];
+    unsigned long long unk20;  // 20
+};
+static_assert(sizeof(Struct_140d1f110_v5) == 0x28, "Struct_140d1f110_v5 layout");
+}
+
+namespace {
+// Struct_140d1f110_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140d1f110_a1 {
+    long long unk00;  // 00
+    unsigned char _pad_8[0x30];
+    long long unk38;  // 38
+};
+static_assert(sizeof(Struct_140d1f110_a1) == 0x40, "Struct_140d1f110_a1 layout");
+}
+struct Obj;
+extern "C" void GASPagedStack_GASValue_32_PopPage(long long* p);  // 140cf69d0
+extern "C" void GASPagedStack_GASValue_32_PushPage(long long* p);  // 140cf6b80
+extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
+extern "C" void* GASValue_ctor_0b700(char* p1, char* p2);  // 140d0b700
+extern "C" void GASValue_dtor(char* a);  // 140d0be30
+extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
+extern "C" long long GASValue_ToObjectInterface(char* v, long long ctx);  // 140d0e5f0
+extern "C" long long* GASValue_ToStringImpl(char* v, long long* out, long long ctx, int base, char noMeta);  // 140d0ead0
+extern "C" unsigned char GASEnvironment_GetVariable(long long ctx, long long* a, char* b, long long c, long long d, long long e, long long f);  // 140d27e80
+extern "C" char DAT_141a293e8[];
+extern "C" char DAT_141a23598[];
+
+extern "C" void sub_140d1f110(GASExecutionContext* self, int a2) {
+    char buffer[40];
+    char v17[32];
+    char presult[32];
+    long long varname;
+    void* visitorStorage[3];
+    long long enumeratedObject;
+    long long unk00, environment;
+
+    GASValue_ctor_0b700(buffer, ((Struct_140d1f110_unk00*)self->unk00)->unk10);
+    unk00 = (long long)self->unk00;
+    GASValue_dtor(((Struct_140d1f110_v4*)unk00)->unk10);
+    *(long long*)&((Struct_140d1f110_v4*)unk00)->unk10 -= 0x20;
+    if ((unsigned long long)((Struct_140d1f110_v4*)unk00)->unk10 < ((Struct_140d1f110_v4*)unk00)->unk18)
+        GASPagedStack_GASValue_32_PopPage((long long*)&((Struct_140d1f110_v4*)unk00)->unk10);
+    v17[0] = 0;
+    GASValue_DropRefs((unsigned char*)v17);
+    environment = (long long)self->unk00;
+    v17[0] = 1;
+    ((Struct_140d1f110_v5*)environment)->unk10 += 0x20;
+    if (((Struct_140d1f110_v5*)environment)->unk10 >= ((Struct_140d1f110_v5*)environment)->unk20)
+        GASPagedStack_GASValue_32_PushPage((long long*)&((Struct_140d1f110_v5*)environment)->unk10);
+    GASValue_ctor_0b700((char*)((Struct_140d1f110_v5*)environment)->unk10, v17);
+    if (a2 == 0x55) {
+        enumeratedObject = GASValue_ToObjectInterface(buffer, (long long)self->unk00);
+        if (enumeratedObject)
+            goto LABEL_12;
+    } else {
+        GASValue_ToStringImpl(buffer, &varname, (long long)self->unk00, -1, 0);
+        long long pwithStack = (long long)self->unk38;
+        long long v9 = (long long)self->unk00;
+        presult[0] = 0;
+        if (GASEnvironment_GetVariable(v9, &varname, presult, pwithStack, 0, 0, 0)) {
+            enumeratedObject = GASValue_ToObjectInterface(presult, (long long)self->unk00);
+            if (enumeratedObject) {
+                GASValue_dtor(presult);
+                int* rc = (int*)(varname + 0x10);
+                if ((*rc)-- == 1)
+                    GASStringNode_ReleaseNode((Obj*)varname);
+                goto LABEL_12;
+            }
+        }
+        GASValue_dtor(presult);
+        int* rc2 = (int*)(varname + 0x10);
+        if ((*rc2)-- == 1)
+            GASStringNode_ReleaseNode((Obj*)varname);
+    }
+    GASValue_dtor(v17);
+    GASValue_dtor(buffer);
+    return;
+
+LABEL_12: {
+    long long environmentPointer = (long long)self->unk00;
+    visitorStorage[0] = DAT_141a293e8;
+    visitorStorage[1] = (void*)environmentPointer;
+    visitorStorage[2] = (long long*)self + 8;
+    (*(void (**)(void*, void*, void*, int, long long))(*(char**)enumeratedObject + 0x40))(
+        (void*)enumeratedObject, (void*)(environmentPointer + 0xF0), visitorStorage, 0xB, 0);
+    visitorStorage[0] = DAT_141a23598;
+}
+    GASValue_dtor(v17);
+    GASValue_dtor(buffer);
+}

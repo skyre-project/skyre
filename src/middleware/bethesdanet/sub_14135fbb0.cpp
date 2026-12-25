@@ -1,0 +1,116 @@
+// name: bnet::Mods::ListCategoriesRequest::ListCategoriesRequest  // src: GUESS (confidence: medium) (constructor: sets up the base request, sets the vtable 141af6590 and stores the arguments; class from the error texts of its answer handler)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// Builds the /ugcmods/v2/categories request object; sets Accept header and records invalid-product error.
+#include "types/Struct_14134dc00.h"
+#include <string.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_14135fbb0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14135fbb0_a2 {
+    void* unk00;                        // 00
+    void* unk08;                        // 08
+};
+static_assert(sizeof(Struct_14135fbb0_a2) == 0x10, "Struct_14135fbb0_a2 layout");
+}
+
+namespace {
+// Struct_14135fbb0_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14135fbb0_a3 {
+    void* unk00;                        // 00
+    void* unk08;                        // 08
+};
+static_assert(sizeof(Struct_14135fbb0_a3) == 0x10, "Struct_14135fbb0_a3 layout");
+}
+
+namespace {
+// Struct_14135fbb0_rbx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14135fbb0_rbx {
+    unsigned char _pad_0[0x2B0];
+    unsigned char unk2B0[0x8];          // 2B0  src: SHAPE (embedded object: address only)
+    void* unk2B8;                       // 2B8
+    unsigned char unk2C0;               // 2C0
+    unsigned char _pad_2C1[0x7];
+};
+static_assert(sizeof(Struct_14135fbb0_rbx) == 0x2C8, "Struct_14135fbb0_rbx layout");
+}
+
+namespace {
+// Struct_14135fbb0_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14135fbb0_v6 {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x8];
+    void* unk10;  // 10
+    unsigned char _pad_18[0x8];
+    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_14135fbb0_v6) == 0x28, "Struct_14135fbb0_v6 layout");
+}
+
+extern "C" char DAT_141af62e8[];
+extern "C" char DAT_141aed590[];
+extern "C" char DAT_141af6680[];
+extern "C" char DAT_141af6508[];
+extern "C" char DAT_141af2028[];
+extern "C" char DAT_141b0d650[];
+extern "C" char DAT_141af6590[];
+extern "C" char DAT_141af6618[];
+extern "C" void* DAT_143356368;
+extern "C" void* DAT_143356370;
+
+extern "C" void bnet_Request_AddAgentHeader_5ff40(char* self);  // 14135ff40
+extern "C" void JsonWriter_ctor_ffec0(char* self);  // 1412ffec0
+extern "C" unsigned char bnet_IsNullOrEmpty(char* a);  // 14128eed0
+extern "C" void bnet_Request_AddHeader_49740(char* self, void* /*unused*/, void** src);  // 141349740
+extern "C" void* bnet_Request_ctor_d39a0(void* self, int id, void* arg, int q, unsigned char a, unsigned char b);  // 1413d39a0
+extern "C" void bnet_Request_AddStandardHeaders(void* req);  // 1413d4000
+extern "C" char* bnet_Url_ctor(char* self);  // 1413e5980
+extern "C" void bnet_Url_AppendParameter(void* a, void* unused, void* c);  // 1413e5fe0
+extern "C" unsigned long long GetPlatformName_d2850(void* a);  // 1413d2850
+extern "C" unsigned long long bnet_StringLength(char* a);  // 14128eb90
+extern "C" void FixedString_Append_8baf0(char* self, const void* src, unsigned long long n);  // 14128baf0
+
+extern "C" char* sub_14135fbb0(Struct_14134dc00* self, Struct_14135fbb0_a2* object /* src: GUESS (low) */, Struct_14135fbb0_a3* a3) {
+    void* v12[3];
+    void* destination[506];
+    v12[1] = (void*)0xFFFFFFFFFFFFFFFEULL;
+    v12[2] = self;
+    Struct_14135fbb0_v6* url = (Struct_14135fbb0_v6*)((char* (*)(void*, const char*))bnet_Url_ctor)(destination, DAT_141af62e8);
+    bnet_Url_AppendParameter(destination, DAT_141aed590, object->unk00);
+    if (((char*)object)[0x10]) {
+        unsigned long long platformName = GetPlatformName_d2850(object->unk08);
+        bnet_Url_AppendParameter(destination, DAT_141af6680, (void*)platformName);
+    }
+    void* unk00 = url->unk00;
+    if (url->unk10 == url->unk00)
+        unk00 = &url->unk20;
+    bnet_Request_ctor_d39a0(self, 0xA, unk00, 0, 0, 0);
+    self->unk00 = DAT_141af6508;
+    JsonWriter_ctor_ffec0((char*)&self->unk21FB8);
+    self->unk23028 = a3->unk00;
+    self->unk23030 = a3->unk08;
+    a3->unk00 = 0;
+    a3->unk08 = 0;
+    self->unk23038 = 0;
+    bnet_Request_AddAgentHeader_5ff40((char*)self);
+    v12[0] = DAT_141b0d650;
+    bnet_Request_AddHeader_49740((char*)self, DAT_141af2028, v12);
+    if (destination[0]) {
+        if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
+            ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)(destination[0]);
+        memset(destination, 0, 0x18);
+    }
+    self->unk00 = DAT_141af6590;
+    bnet_Request_AddStandardHeaders(self);
+    if (bnet_IsNullOrEmpty((char*)object->unk00)) {
+        *(unsigned long long*)&self->unk23038 = 0x1000000000001ULL;
+        Struct_14135fbb0_rbx* rbx = (Struct_14135fbb0_rbx*)self->unk23028;
+        if (rbx->unk2B8 == 0) {
+            rbx->unk2B8 = 0;
+            rbx->unk2C0 = 0;
+            unsigned long long n = bnet_StringLength(DAT_141af6618);
+            FixedString_Append_8baf0((char*)&rbx->unk2B0, DAT_141af6618, n);
+        }
+    }
+    return (char*)self;
+}

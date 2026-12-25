@@ -1,0 +1,154 @@
+// name: bnet::CustomDataConverter::ReadObject  // src: GUESS (confidence: high) (deserializes JSON custom data values into a container)
+// sub_14140a910: deserializes JSON custom data values into a container
+#include <stdint.h>
+#include <stddef.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_14140a910_a5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14140a910_a5 {
+    unsigned char _pad_0[0x10];
+    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_14140a910_a5) == 0x18, "Struct_14140a910_a5 layout");
+}
+
+namespace {
+// Struct_14140a910_ptr: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_14140a910_ptr {
+    unsigned char _pad_0[0x8];
+    int unk08;  // 08
+};
+static_assert(sizeof(Struct_14140a910_ptr) == 0xC, "Struct_14140a910_ptr layout");
+}
+
+extern "C" bool bnet_Logger_GoesToReport(int a1, unsigned int a2);  // 14128c1a0
+extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
+extern "C" bool bnet_Logger_IsMuted(unsigned int a1, int a2);  // 14128c360
+extern "C" bool bnet_Logger_IsStarted();  // 14128c380
+extern "C" void bnet_Log_BDK_Internal(void* a, const char* fmt, ...);  // 1412d7c70
+extern "C" void bnet_ReportLog_bdk_internal(void* a, const char* fmt, ...);  // 1412d7cb0
+extern "C" int bnet_Json_CollectElements_256(void* a1, void* a2, void* a3);  // 141408db0
+extern "C" void SetConversionError(char* a1, void* a2);  // 1414097e0
+extern "C" void** ReadCustomData_0ade0(void** a1, char* a2, int a3, char* a4, char* a5);  // 14140ade0
+
+extern "C" unsigned int DAT_1420d5040;
+extern "C" uint64_t DAT_143356368;
+extern "C" void (*DAT_143356370)(void*);
+
+namespace {
+
+struct UniqueVal {
+    void* ptr;
+    void (*deleter)(void*);
+
+    __forceinline ~UniqueVal() {
+        if (deleter) {
+            deleter(ptr);
+        }
+    }
+};
+
+struct SmallVec {
+    char** begin;
+    char** end;
+    uint64_t cap;
+    uint64_t size;
+    char* inline_buf[256];
+
+    __forceinline SmallVec() : begin(nullptr), end(nullptr), cap(0), size(0) {}
+
+    __forceinline ~SmallVec() {
+        char** b = begin;
+        char** e = end;
+        if (b != e) {
+            e = b;
+        }
+        end = e;
+        size = 0;
+        if (b && g_bnet_ModDetails_dtor_pItem) {
+            void (*free_fn)(void*) = g_bnet_ModDetails_dtor_ptr;
+            if (free_fn) {
+                free_fn(b);
+            }
+        }
+    }
+};
+
+}  // namespace
+
+extern "C" void sub_14140a910(void* a1, void* a2, void* a3, uint64_t* a4, Struct_14140a910_a5* a5) {
+    SmallVec vec;
+    int err = bnet_Json_CollectElements_256(a1, a2, &vec);
+    if (err == 0x21) {
+        return;
+    }
+    if (err != 0) {
+        SetConversionError((char*)a5, a2);
+        *a4 = 0x1000000010002ULL;
+        if (!bnet_Logger_IsMuted(g_bnet_ResultFromCoreError_int, 1)) {
+            if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_ResultFromCoreError_int) <= 1) {
+                bnet_Log_BDK_Internal((void*)1, "JSON response error in CustomDataConverter: %s", (char*)&a5->unk10);
+            }
+            if (bnet_Logger_GoesToReport(1, g_bnet_ResultFromCoreError_int)) {
+                bnet_ReportLog_bdk_internal((void*)1, "JSON response error in CustomDataConverter: %s", (char*)&a5->unk10);
+            }
+        }
+        return;
+    }
+
+    uint64_t i = 0;
+    if (vec.size == 0) {
+        return;
+    }
+
+    uint64_t err_code = 0x1000000010002ULL;
+    for (;;) {
+        char** elem_ptr;
+        if (0 < vec.size) {
+            if (vec.begin == vec.end) {
+                elem_ptr = &vec.inline_buf[i];
+            } else {
+                elem_ptr = &vec.begin[i];
+            }
+        } else {
+            elem_ptr = &vec.inline_buf[0];
+        }
+
+        int expected_type = (*(int (**)(void*))(*(uintptr_t*)a3 + 0x48))(a3);
+        UniqueVal val;
+        ReadCustomData_0ade0(&val.ptr, *elem_ptr, expected_type, (char*)a4, (char*)a5);
+        if (*a4 != 0) {
+            break;
+        }
+
+        int actual_type = ((Struct_14140a910_ptr*)val.ptr)->unk08;
+        if ((*(int (**)(void*))(*(uintptr_t*)a3 + 0x48))(a3) == actual_type) {
+            (*(void (**)(void*, UniqueVal*))(*(uintptr_t*)a3 + 0x58))(a3, &val);
+        } else {
+            *((uint64_t*)a3 + 3) = err_code;
+            if (!bnet_Logger_IsMuted(g_bnet_ResultFromCoreError_int, 1)) {
+                if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_ResultFromCoreError_int) <= 1) {
+                    bnet_Log_BDK_Internal((void*)1, "JSON response type mismatch error in CustomDataValue");
+                }
+                if (bnet_Logger_GoesToReport(1, g_bnet_ResultFromCoreError_int)) {
+                    bnet_ReportLog_bdk_internal((void*)1, "JSON response type mismatch error in CustomDataValue");
+                }
+            }
+        }
+
+        if (*((uint64_t*)a3 + 3) != 0) {
+            break;
+        }
+
+        if (val.deleter) {
+            val.deleter(val.ptr);
+        }
+        val.ptr = nullptr;
+        val.deleter = nullptr;
+
+        if (++i >= vec.size) {
+            break;
+        }
+    }
+}

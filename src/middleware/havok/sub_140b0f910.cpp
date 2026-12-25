@@ -1,0 +1,222 @@
+// name: hkbGetHandleOnBoneModifier::Activate  // src: COMMONLIB (vtable slot 0x4 of hkbGetHandleOnBoneModifier, declared by hkbGetHandleOnBoneModifier (CommonLib))
+// sub_140b0f910: resolves animation/bone target info into *(a1 + 0x50)
+#include "types/hkpRigidBody.h"
+#include "types/hkbHandle.h"
+#include "types/hkbGetHandleOnBoneModifier.h"
+#include <stdint.h>
+#include "global_names.h"  // global names
+#include "types/hkbCharacter.h"
+
+namespace {
+// Struct_140b0f910_a2: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140b0f910_a2 {
+    unsigned char _pad_0[0x50];
+    char* unk50;  // 50
+};
+}
+
+namespace {
+// Struct_140b0f910_x50: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140b0f910_x50 {
+    unsigned char _pad_0[0x20];
+    char* unk20;  // 20
+};
+}
+
+namespace {
+// Struct_140b0f910_dst: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140b0f910_dst {
+    unsigned char _pad_0[0x10];
+    unsigned long long unk10;           // 10
+    unsigned long long unk18;           // 18
+    unsigned long long unk20;           // 20
+    unsigned short unk28;               // 28
+    unsigned char _pad_2A[0x6];
+};
+static_assert(sizeof(Struct_140b0f910_dst) == 0x30, "Struct_140b0f910_dst layout");
+}
+
+namespace {
+// Struct_140b0f910_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140b0f910_node {
+    unsigned char _pad_0[0x2B0];
+    void* unk2B0;  // 2B0
+};
+static_assert(sizeof(Struct_140b0f910_node) == 0x2B8, "Struct_140b0f910_node layout");
+}
+
+namespace {
+// Struct_140b0f910_container: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140b0f910_container {
+    unsigned char _pad_0[0x68];
+    void* unk68;                        // 68
+    int unk70;                          // 70
+    unsigned char _pad_74[0x4];
+};
+static_assert(sizeof(Struct_140b0f910_container) == 0x78, "Struct_140b0f910_container layout");
+}
+
+namespace {
+// Struct_140b0f910_tbl: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140b0f910_tbl {
+    unsigned char _pad_0[0x10];
+    void* unk10;  // 10
+    unsigned char _pad_18[0x18];
+    void* unk30;  // 30
+};
+static_assert(sizeof(Struct_140b0f910_tbl) == 0x38, "Struct_140b0f910_tbl layout");
+}
+
+extern "C" unsigned long long hkString_strLen(const char* s);  // 140aa5a90
+extern "C" unsigned long long hkbRagdollDriver_getRagdoll(char* a);  // 140ac6cb0
+extern "C" char* sub_140acae70(void* a);
+extern "C" void hkbClosestLocalFrameCollector_ctor(void* a1, const char* a2);  // 140b279a0
+extern "C" void sub_140b27b50(void* a1, void* a2);
+extern "C" void sub_140b27b70(void* a1, void* a2, uint16_t a3);
+extern "C" __int64 hkpWorld_lock(__int64 a1);  // 140b58b50
+extern "C" void hkpWorld_unlock(char* a);  // 140b58b80
+
+extern "C" float DAT_141867468;
+extern "C" char DAT_1419ba670[];
+
+namespace {
+struct FindCtx {
+    char pad00[0x20];
+    uint64_t f20;
+    uint64_t f28;
+    uint64_t f30;
+    uint16_t f38;
+    char pad3A[0x56];  // 0x90: ctor sub_140b279a0 writes +0x80 / +0x88 (retail room 0x90)
+};
+
+struct PropEntry {
+    uint32_t key;
+    uint32_t pad;
+    uint64_t val;
+};
+
+struct MapEntry {
+    void* ptr;
+    int32_t id;
+    int32_t pad;
+};
+}  // namespace
+
+extern "C" void sub_140b0f910(hkbGetHandleOnBoneModifier* a1, void** a2) {
+    hkbHandle* out = a1->handleOut;
+    if (!out)
+        return;
+
+    *(uint16_t*)&out->animationBoneIndex = 0xFFFF;
+    out->frame = nullptr;
+    out->rigidBody = nullptr;
+    out->character = nullptr;
+
+    char* v6 = *(char**)&((hkbCharacter*)(*a2))->ragdollDriver;
+    Struct_140b0f910_tbl* tbl = (Struct_140b0f910_tbl*)(v6 ? (char*)hkbRagdollDriver_getRagdoll(v6) : nullptr);
+
+    int16_t idx = (unsigned short)a1->ragdollBoneIndex;
+    if (idx >= 0) {
+        if (!tbl)
+            return;
+
+        int32_t mapped = ((int32_t*)tbl->unk30)[idx];
+        Struct_140b0f910_node* node = (Struct_140b0f910_node*)((mapped >= 0) ? ((char**)tbl->unk10)[mapped] : nullptr);
+
+        const char* str = (const char*)((uint64_t)a1->localFrameName._data & ~1ULL);
+        if (str && (int)hkString_strLen(str) > 0) {
+            void* vobj = node->unk2B0;
+            if (vobj) {
+                FindCtx ctx;
+                hkbClosestLocalFrameCollector_ctor(&ctx, (const char*)((uint64_t)a1->localFrameName._data & ~1ULL));
+                sub_140b27b50(&ctx, node);
+                (*(void (**)(void*, void*, float, FindCtx*))(*(char**)vobj + 0x30))(
+                    vobj, kVec4_Zero_copy2, kFloat_3p40282e38, &ctx);
+                if (ctx.f28 || ctx.f30) {
+                    Struct_140b0f910_dst* dst = (Struct_140b0f910_dst*)a1->handleOut;
+                    dst->unk10 = ctx.f20;
+                    dst->unk18 = ctx.f28;
+                    dst->unk20 = ctx.f30;
+                    dst->unk28 = ctx.f38;
+
+                    hkpWorld_lock((__int64)sub_140acae70(a2));
+
+                    uint64_t foundVal = 0;
+                    int countIdx = 0;
+                    hkpRigidBody* holder = (hkpRigidBody*)*(char**)&a1->handleOut->rigidBody;
+                    int64_t cnt = holder->properties.size;
+                    if (cnt > 0) {
+                        PropEntry* arr = (PropEntry*)holder->properties.data;
+                        PropEntry* cur = arr;
+                        int64_t i = 0;
+                        while (cur->key != 0x1400) {
+                            ++countIdx;
+                            ++i;
+                            ++cur;
+                            if (i >= cnt)
+                                goto done_prop;
+                        }
+                        foundVal = arr[countIdx].val;
+                    }
+                done_prop:
+                    hkpWorld_unlock(sub_140acae70(a2));
+                    *(uint64_t*)&a1->handleOut->character = foundVal;
+                }
+            }
+        } else {
+            *(void**)&a1->handleOut->character = *a2;
+            *(char**)&a1->handleOut->rigidBody = (char*)node;
+        }
+    } else {
+        if (a1->animationBoneIndex == -1) {
+            *(void**)&a1->handleOut->character = *a2;
+            return;
+        }
+
+        const char* str = (const char*)((uint64_t)a1->localFrameName._data & ~1ULL);
+        if (str && (int)hkString_strLen(str) > 0) {
+            Struct_140b0f910_container* container = (Struct_140b0f910_container*)((Struct_140b0f910_x50*)(((Struct_140b0f910_a2*)(*a2))->unk50))->unk20;
+            if (!container)
+                return;
+
+            int64_t cnt = container->unk70;
+            int32_t targetId = a1->animationBoneIndex;
+            if (cnt <= 0)
+                return;
+
+            MapEntry* entries = (MapEntry*)container->unk68;
+            int32_t idx2 = 0;
+            int64_t i = 0;
+            int32_t* pId = &entries[0].id;
+            while (*pId != targetId) {
+                if (*pId > targetId)
+                    return;
+                ++idx2;
+                ++i;
+                pId += 4;
+                if (i >= cnt)
+                    return;
+            }
+
+            void* vobj = entries[idx2].ptr;
+            if (!vobj)
+                return;
+
+            FindCtx ctx;
+            hkbClosestLocalFrameCollector_ctor(&ctx, (const char*)((uint64_t)a1->localFrameName._data & ~1ULL));
+            sub_140b27b70(&ctx, *a2, a1->animationBoneIndex);
+            (*(void (**)(void*, void*, float, FindCtx*))(*(char**)vobj + 0x30))(
+                vobj, kVec4_Zero_copy2, kFloat_3p40282e38, &ctx);
+            if (ctx.f28 || ctx.f30) {
+                Struct_140b0f910_dst* dst = (Struct_140b0f910_dst*)a1->handleOut;
+                dst->unk10 = ctx.f20;
+                dst->unk18 = ctx.f28;
+                dst->unk20 = ctx.f30;
+                dst->unk28 = ctx.f38;
+            }
+        } else {
+            *(void**)&a1->handleOut->character = *a2;
+            a1->handleOut->animationBoneIndex = (uint16_t)a1->animationBoneIndex;
+        }
+    }
+}

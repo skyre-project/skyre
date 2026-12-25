@@ -1,0 +1,74 @@
+// name: hkpConstraintChainUtil::addConstraintToBallSocketChain  // src: HAVOK_SDK (the callees / constants / strings it shares with a function of a neighbour's object 0.667, 2 matched callees agree; declared static void hkpConstraintChainUtil::addConstraintToBallSocketChain(hkpConstraintChainInstance *,hkpEntity *,hkVector4 const &))
+// sub_140bab730: transform point by last node and new node transforms, then submit and append node
+#include "types/hkpConstraintChainInstance.h"
+#include "types/hkpLinkedCollidable.h"
+#include "types/hkpEntity.h"
+#include <intrin.h>
+
+namespace {
+// Struct_140bab730_lastElem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140bab730_lastElem {
+    unsigned char _pad_0[0x20];
+    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140bab730_lastElem) == 0x28, "Struct_140bab730_lastElem layout");
+}
+
+namespace {
+// Struct_140bab730_t1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140bab730_t1 {
+    unsigned char _pad_0[0x170];
+    unsigned char unk170[0x8];  // 170  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140bab730_t1) == 0x178, "Struct_140bab730_t1 layout");
+}
+
+namespace {
+// Struct_140bab730_t2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140bab730_t2 {
+    unsigned char _pad_0[0x170];
+    unsigned char unk170[0x8];  // 170  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140bab730_t2) == 0x178, "Struct_140bab730_t2 layout");
+}
+
+namespace {
+// Struct_140bab730_p2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140bab730_p2 {
+    unsigned char _pad_0[0x20];
+    signed char unk20;  // 20
+};
+static_assert(sizeof(Struct_140bab730_p2) == 0x21, "Struct_140bab730_p2 layout");
+}
+
+namespace {
+// Struct_140bab730_p1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140bab730_p1 {
+    unsigned char _pad_0[0x20];
+    signed char unk20;  // 20
+    unsigned char _pad_21[0x7];
+    unsigned char unk28;  // 28
+};
+static_assert(sizeof(Struct_140bab730_p1) == 0x29, "Struct_140bab730_p1 layout");
+}
+
+extern "C" void hkVector4_setTransformedInversePos(__m128* out, const __m128* M, const __m128* v);  // 140aa7200
+extern "C" unsigned int hkpBallSocketChainData_addConstraintInfoInBodySpace(char* a1, __m128* a2, __m128* a3);  // 140b76920
+extern "C" void hkpConstraintChainInstance_addEntity(hkpConstraintChainInstance* self, char* obj);
+
+extern "C" void sub_140bab730(hkpConstraintChainInstance* a1, hkpEntity* a2, const __m128* a3) {
+    char* subObj = (char*)(void*)a1->data;
+    Struct_140bab730_lastElem* lastElem = (Struct_140bab730_lastElem*)((char**)a1->chainedEntities.data)[a1->chainedEntities.size - 1];
+    Struct_140bab730_p1* p1 = (Struct_140bab730_p1*)&lastElem->unk20;
+    Struct_140bab730_t1* t1 = (Struct_140bab730_t1*)((p1->unk28 == 1) ? ((char*)p1 + p1->unk20) : nullptr);
+
+    hkpLinkedCollidable* p2 = &a2->collidable;
+    Struct_140bab730_t2* t2 = (Struct_140bab730_t2*)(((unsigned char)a2->collidable.broadPhaseHandle.type == 1) ? ((char*)p2 + (signed char)p2->ownerOffset) : nullptr);
+
+    __m128 out1;
+    __m128 out2;
+    hkVector4_setTransformedInversePos(&out1, (const __m128*)&t1->unk170, a3);
+    hkVector4_setTransformedInversePos(&out2, (const __m128*)&t2->unk170, a3);
+    hkpBallSocketChainData_addConstraintInfoInBodySpace(subObj, &out1, &out2);
+    hkpConstraintChainInstance_addEntity(a1, (char*)a2);
+}

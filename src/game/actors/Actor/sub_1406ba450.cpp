@@ -1,0 +1,52 @@
+// name: Actor::ClearRefCountedEntries  // src: GUESS (confidence: low) (releases refcounted entries at self+8, zeroes count at self+0x18, and is called from SaveGame/LoadGa)
+#include "types/MovementControllerAI.h"
+#include <intrin.h>
+
+namespace {
+// Struct_1406ba450_entries: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1406ba450_entries {
+    unsigned char _pad_0[0x8];
+    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1406ba450_entries) == 0x10, "Struct_1406ba450_entries layout");
+}
+
+namespace {
+// Struct_1406ba450_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1406ba450_self {
+    unsigned char _pad_0[0x8];
+    char* unk08;  // 08
+    unsigned char _pad_10[0x8];
+    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1406ba450_self) == 0x20, "Struct_1406ba450_self layout");
+}
+// Release refcounted entries of a 16-byte-stride array at self+8 (count at self+0x18), then tail-call sub_140ce0ca0.
+struct ScrapArray;
+extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
+extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
+extern "C" void BSPathingSolution_dtor(MovementControllerAI* self);  // 1411d7300
+extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
+
+extern "C" __int64 sub_1406ba450(Struct_1406ba450_self* self /* src: GUESS (medium) */) {
+    Struct_1406ba450_entries* entries = (Struct_1406ba450_entries*)self->unk08;  // src: GUESS (medium)
+    unsigned* countPtr = (unsigned*)&self->unk18;  // src: GUESS (medium)
+    if (entries) {
+        if (*countPtr) {
+            char** entry = (char**)&entries->unk08;  // src: GUESS (medium)
+            unsigned long long remaining = *countPtr;  // src: GUESS (medium)
+            do {
+                MovementControllerAI* refObj = (MovementControllerAI*)(*entry);  // src: GUESS (medium) // refcounted object; drop one ref
+                if (refObj && _InterlockedExchangeAdd((volatile long*)refObj, -1) == 1) {
+                    BSPathingSolution_dtor(refObj);
+                    operator_delete_sized(refObj, 0xb0);
+                }
+                entry += 2;
+                --remaining;
+            } while (remaining);
+        }
+        BSScrapArrayAllocator_Deallocate(self);
+        *countPtr = 0;
+    }
+    return ((__int64 (*)(unsigned*))BSTArrayBase_dtor_e0ca0)(countPtr);
+}

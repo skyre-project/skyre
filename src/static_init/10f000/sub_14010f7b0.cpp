@@ -1,0 +1,27 @@
+// name: BSScrapArray::Reserve  // src: GUESS (confidence: medium) (builds a scrap-allocator functor over the array and passes current size +0x10 and requested count to)
+// sub_14010f7b0: builds a BSScrapArrayAllocator functor on the stack and forwards to sub_140ce0c10(this+0x18, &functor, this->+0x10, a2, 0x10).
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_14010f7b0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14010f7b0_a1 {
+    unsigned char _pad_0[0x10];
+    unsigned int unk10;                 // 10
+    unsigned char _pad_14[0x4];
+    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_14010f7b0_a1) == 0x20, "Struct_14010f7b0_a1 layout");
+}
+extern "C" unsigned char BSTArrayBase_SetAllocSize(unsigned* minp, void*** alloc, unsigned cur, unsigned req, int extra);  // 140ce0c10
+extern "C" char DAT_1417efb40[];
+
+extern "C" unsigned char sub_14010f7b0(Struct_14010f7b0_a1* object /* src: GUESS (low) */, unsigned a2) {
+  void** v3[2];  // {vtable, array}
+  try {
+    v3[0] = (void**)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
+    v3[1] = (void**)object;  // functor+8 = the array (retail: the first argument)
+    return BSTArrayBase_SetAllocSize((unsigned*)&object->unk18, (void***)&v3, object->unk10, a2, 0x10);
+  } catch (...) {
+    throw;
+  }
+}

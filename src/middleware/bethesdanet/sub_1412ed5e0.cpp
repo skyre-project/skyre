@@ -1,0 +1,31 @@
+// name: std::_Ref_count_obj::_Destroy_1412ed5e0  // src: GUESS (confidence: medium) (when the object is there, destroys the part at +0x10)
+// sub_1412ed5e0: if this->+8 is non-null, leave the critical section at (that pointer + 0x10).
+
+namespace {
+// Struct_1412ed5e0_v1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1412ed5e0_v1 {
+    unsigned char _pad_0[0x10];
+    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1412ed5e0_v1) == 0x18, "Struct_1412ed5e0_v1 layout");
+}
+
+namespace {
+// Struct_1412ed5e0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1412ed5e0_a1 {
+    unsigned char _pad_0[0x8];
+    char* unk08;  // 08
+};
+static_assert(sizeof(Struct_1412ed5e0_a1) == 0x10, "Struct_1412ed5e0_a1 layout");
+}
+typedef void (*LeaveFn)(void*);
+extern "C" void bnet_CriticalSection_Unlock();  // 1412ed4a0
+extern "C" void sub_1412ed5e0(Struct_1412ed5e0_a1* a1) {
+    try {
+        Struct_1412ed5e0_v1* v1 = (Struct_1412ed5e0_v1*)a1->unk08;
+        if (v1)
+            ((LeaveFn)bnet_CriticalSection_Unlock)(&v1->unk10);
+    } catch (...) {
+        throw;
+    }
+}

@@ -1,0 +1,51 @@
+// name: GFxLoadProcess::AddImportData  // src: FO4_PDB (order: Scaleform::GFx::LoadProcess::AddImportData; same size, bytes alike, no other candidate close; FO4 size 94, here 94)
+// sub_140df8650: assigns a sequential ID to a node and appends it to a queue/list
+#include "types/Struct_140df8650.h"
+#include <stdint.h>
+
+namespace {
+// Struct_140df8650_tail: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140df8650_tail {
+    unsigned char _pad_0[0x28];
+    void* unk28;  // 28
+};
+static_assert(sizeof(Struct_140df8650_tail) == 0x30, "Struct_140df8650_tail layout");
+}
+
+namespace {
+// Struct_140df8650_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140df8650_a2 {
+    unsigned char _pad_0[0x24];
+    unsigned int unk24;                 // 24
+    void* unk28;                        // 28
+};
+static_assert(sizeof(Struct_140df8650_a2) == 0x30, "Struct_140df8650_a2 layout");
+}
+
+namespace {
+// Struct_140df8650_v2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140df8650_v2 {
+    unsigned char _pad_0[0x100];
+    void* unk100;                       // 100
+    void* unk108;                       // 108
+};
+static_assert(sizeof(Struct_140df8650_v2) == 0x110, "Struct_140df8650_v2 layout");
+}
+
+extern "C" void sub_140df8650(Struct_140df8650* self, Struct_140df8650_a2* pimportData /* src: GUESS (medium) */) {
+    pimportData->unk24 = self->unk344;
+    self->unk344 += 1;
+    if (!self->unk368)
+        self->unk368 = pimportData;
+    Struct_140df8650_v2* unk38 = (Struct_140df8650_v2*)self->unk38;
+    if (!unk38->unk100) {
+        unk38->unk100 = pimportData;
+        unk38->unk108 = pimportData;
+        self->unk350 += 1;
+    } else {
+        Struct_140df8650_tail* tail = (Struct_140df8650_tail*)unk38->unk108;
+        tail->unk28 = pimportData;
+        unk38->unk108 = pimportData;
+        self->unk350 += 1;
+    }
+}

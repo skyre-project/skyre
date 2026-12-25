@@ -1,0 +1,141 @@
+// name: bnet::Request::Request_1413d3800  // src: GUESS (confidence: medium) (constructor: sets the vtable 141aed450 and stores the arguments; class from the base of all request classes)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_1413d3800: constructs the object at rcx (vtable 141aed450), initialises its member blocks, returns this.
+
+namespace {
+// Struct_1413d3800_unk1A70: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1413d3800_unk1A70 {
+    unsigned char _pad_0[0xB488];
+    char* unkB488;  // B488
+};
+static_assert(sizeof(Struct_1413d3800_unk1A70) == 0xB490, "Struct_1413d3800_unk1A70 layout");
+}
+
+namespace {
+// Struct_1413d3800_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1413d3800_a1 {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x4];
+    unsigned char unk0C[0x4];           // 0C  src: SHAPE (embedded object: address only)
+    unsigned char unk10[0xA8];          // 10  src: SHAPE (embedded object: address only)
+    short unkB8;                        // B8
+    unsigned char _pad_BA[0xA6];
+    unsigned char unk160[0x8];          // 160  src: SHAPE (embedded object: address only)
+    void* unk168;                       // 168
+    unsigned char _pad_170[0x8];
+    unsigned char unk178[0x238];        // 178  src: SHAPE (embedded object: address only)
+    int unk3B0;                         // 3B0
+    unsigned char _pad_3B4[0x4];
+    void* unk3B8;                       // 3B8
+    void* unk3C0;                       // 3C0
+    void* unk3C8;                       // 3C8
+    void* unk3D0;                       // 3D0
+    short unk3D8;                       // 3D8
+    unsigned char _pad_3DA[0xF9E];
+    void* unk1378;                      // 1378
+    void* unk1380;                      // 1380
+    void* unk1388;                      // 1388
+    void* unk1390;                      // 1390
+    unsigned char _pad_1398[0x20400];
+    unsigned char unk21798[0x10];       // 21798  src: SHAPE (embedded object: address only)
+    unsigned char unk217A8[0x8];        // 217A8  src: SHAPE (embedded object: address only)
+    unsigned char unk217B0[0x10];       // 217B0  src: SHAPE (embedded object: address only)
+    unsigned char unk217C0[0x10];       // 217C0  src: SHAPE (embedded object: address only)
+    void* unk217D0;                     // 217D0
+    unsigned char unk217D8[0x20];       // 217D8  src: SHAPE (embedded object: address only)
+    void* unk217F8;                     // 217F8
+    unsigned char _pad_21800[0x1E0];
+    void* unk219E0;  // 219E0
+    unsigned char _pad_219E8[0x1E0];
+    void* unk21BC8;  // 21BC8
+    unsigned char _pad_21BD0[0x1E0];
+    void* unk21DB0;  // 21DB0
+    unsigned char _pad_21DB8[0x1E0];
+    unsigned char unk21F98[0x8];        // 21F98  src: SHAPE (embedded object: address only)
+    void* unk21FA0;                     // 21FA0
+};
+static_assert(sizeof(Struct_1413d3800_a1) == 0x21FA8, "Struct_1413d3800_a1 layout");
+}
+
+namespace {
+// Struct_1413d3800_r: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1413d3800_r {
+    unsigned char _pad_0[0x1A70];
+    Struct_1413d3800_unk1A70* unk1A70;  // 1A70
+};
+static_assert(sizeof(Struct_1413d3800_r) == 0x1A78, "Struct_1413d3800_r layout");
+}
+
+namespace {
+// Struct_1413d3800_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1413d3800_v11 {
+    void* unk00;                        // 00
+    void* unk08;                        // 08
+    void* unk10;                        // 10
+    void* unk18;                        // 18
+    unsigned char unk20[0x80];          // 20  src: SHAPE (embedded object: address only)
+    unsigned char unkA0[0x8];           // A0  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1413d3800_v11) == 0xA8, "Struct_1413d3800_v11 layout");
+}
+extern "C" char DAT_141aed450[];
+extern "C" void FixedString_Assign_OrWarn_d4f30(void* self, void* a2);  // 1413d4f30
+extern "C" unsigned long long bnet_GetGlobalContext();  // 1412fc5f0
+extern "C" void bnet_RequestBuffers_ctor(void* self);  // 1413d2cc0
+extern "C" unsigned long long bnet_StringLength(void* a);  // 14128eb90
+extern "C" void FixedStringW_Assign_Utf8_d6de0(void* self, void* a, unsigned long long n);  // 1413d6de0
+extern "C" void bnet_RetryDelay_ctor(void* self);  // 14143c3f0
+
+namespace {
+struct EhGuard {
+    ~EhGuard() {}
+};
+}
+
+extern "C" void* sub_1413d3800(Struct_1413d3800_a1* self, void* a2, short a3, void* path /* src: GUESS (medium) */, int a5, char a6, char a7, char a8) {
+    EhGuard g;
+    self->unk00 = DAT_141aed450;
+    *(char*)&self->unk0C = 0;
+    Struct_1413d3800_v11* unk10 = (Struct_1413d3800_v11*)&self->unk10;
+    *(char*)&unk10->unkA0 = 1;
+    unk10->unk00 = 0;
+    unk10->unk08 = 0;
+    unk10->unk10 = 0;
+    unk10->unk18 = 0;
+    *(char*)&unk10->unk20 = 0;
+    unk10->unk08 = unk10->unk00;
+    FixedString_Assign_OrWarn_d4f30(unk10, a2);
+    self->unkB8 = a3;
+    *(char*)&self->unk160 = 0;
+    self->unk168 = 0;
+    Struct_1413d3800_r* r = (Struct_1413d3800_r*)bnet_GetGlobalContext();
+    char* userAgentSource = r->unk1A70->unkB488 + 0x180;
+    (*(void (**)(void*))(*(char**)userAgentSource + 0x10))(userAgentSource);
+    bnet_RequestBuffers_ctor(&self->unk178);
+    self->unk3B0 = a5;
+    self->unk3B8 = 0;
+    self->unk3C0 = 0;
+    self->unk3C8 = 0;
+    self->unk3D0 = 0;
+    self->unk3D8 = 0;
+    self->unk3C0 = self->unk3B8;
+    unsigned long long n = bnet_StringLength(path);
+    FixedStringW_Assign_Utf8_d6de0(&self->unk3B8, path, n + 1);
+    self->unk1378 = 0;
+    self->unk1380 = 0;
+    self->unk1388 = 0;
+    self->unk1390 = 0;
+    *(char*)&self->unk21798 = a6;
+    *(char*)&self->unk217A8 = 0;
+    bnet_RetryDelay_ctor(&self->unk217B0);
+    *(char*)&self->unk217C0 = a7;
+    self->unk217D0 = 0;
+    *(char*)&self->unk217D8 = 0;
+    self->unk217F8 = 0;
+    self->unk219E0 = 0;
+    self->unk21BC8 = 0;
+    self->unk21DB0 = 0;
+    *(char*)&self->unk21F98 = a8;
+    self->unk21FA0 = 0;
+    return self;
+}

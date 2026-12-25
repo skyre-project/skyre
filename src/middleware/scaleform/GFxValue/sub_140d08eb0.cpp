@@ -1,0 +1,26 @@
+// name: GASStringManager_CreateString  // src: GUESS (confidence: low) (makes a string from a text and stores it, counted)
+// locals: src: GUESS (confidence: medium) (named from their use)
+
+namespace {
+// Struct_140d08eb0_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140d08eb0_v4 {
+    unsigned char _pad_0[0x10];
+    int unk10;  // 10
+};
+static_assert(sizeof(Struct_140d08eb0_v4) == 0x14, "Struct_140d08eb0_v4 layout");
+}
+
+extern "C" void** GASStringManager_CreateStringNode_0a130(long long p1, char* p2, unsigned long long p3);  // 140d0a130
+extern "C" long long GASStringNode_Release(long long p1);  // 140d0a680
+
+extern "C" long long sub_140d08eb0(long long* a1, char* a2) {
+    unsigned long long n = 0xFFFFFFFFFFFFFFFFull;
+    do {
+        ++n;
+    } while (a2[n]);
+    Struct_140d08eb0_v4* stringNode = (Struct_140d08eb0_v4*)GASStringManager_CreateStringNode_0a130(*(long long*)(*a1 & 0xFFFFFFFFFFFFF800ll), a2, n);
+    ++stringNode->unk10;
+    long long result = GASStringNode_Release(*a1);
+    *a1 = (long long)stringNode;
+    return result;
+}

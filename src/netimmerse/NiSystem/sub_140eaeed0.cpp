@@ -1,0 +1,25 @@
+// name: BSThread::Suspend  // src: GUESS (confidence: medium) (calls SuspendThread on handle at +0x30, returns previous count, sets suspended flag +0x24)
+// sub_140eaeed0 -- suspend the worker thread whose HANDLE sits at +0x30.  Returns the previous
+// suspend count, or -1 when there is no handle / the call fails; marks the object suspended (+0x24=1).
+struct Opaque_140eaeed0_threadHandle;
+
+namespace {
+// Struct_140eaeed0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140eaeed0_self {
+    unsigned char _pad_0[0x24];
+    unsigned int unk24;  // 24
+    unsigned char _pad_28[0x8];
+    void* unk30;  // 30
+};
+static_assert(sizeof(Struct_140eaeed0_self) == 0x38, "Struct_140eaeed0_self layout");
+}
+extern "C" __declspec(dllimport) unsigned long __stdcall SuspendThread(void* h);
+
+extern "C" unsigned long sub_140eaeed0(Struct_140eaeed0_self* self) {
+    Opaque_140eaeed0_threadHandle* threadHandle = (Opaque_140eaeed0_threadHandle*)(self->unk30);  // src: GUESS (high) (worker thread HANDLE per header comment)
+    if (!threadHandle) return 0xFFFFFFFFul;
+    unsigned long prevCount = SuspendThread(threadHandle);  // src: GUESS (high) (previous suspend count per comment)
+    // Only mark suspended when the call succeeded.
+    if (prevCount != 0xFFFFFFFFul) self->unk24 = 1;
+    return prevCount;  // src: GUESS (low)
+}

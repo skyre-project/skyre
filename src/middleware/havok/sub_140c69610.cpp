@@ -1,0 +1,161 @@
+// name: `anonymous namespace'::Reader::readBinaryValue  // src: GUESS (confidence: low) (the closest library function by callees, constants and strings (score 0.250))
+// sub_140c69610: reads a typed value or array from stream into a GFxValue-like target
+#include "types/Struct_140c68730.h"
+#include <stdint.h>
+#include <intrin.h>
+
+namespace {
+// Struct_140c69610_localDesc: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140c69610_localDesc {
+    unsigned char _pad_0[0x18];
+    void* unk18;  // 18
+};
+}
+
+namespace {
+// Struct_140c69610_a3: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140c69610_a3 {
+    unsigned char _pad_0[0x10];
+    int unk10;  // 10
+    unsigned char _pad_14[0x4];
+    void* unk18;                        // 18
+    int unk20;                          // 20
+    unsigned char _pad_24[0x4];
+};
+static_assert(sizeof(Struct_140c69610_a3) == 0x28, "Struct_140c69610_a3 layout");
+}
+
+namespace {
+// Struct_140c69610_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140c69610_a1 {
+    unsigned char _pad_0[0x8];
+    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140c69610_a1) == 0x10, "Struct_140c69610_a1 layout");
+}
+
+extern "C" char* hkRefPtr_ctor(char* a, char* b);  // 140c5a8f0
+extern "C" void hkRefPtr_Release(void* a);  // 140c5aa10
+extern "C" void sub_140c5aa80(void* a, unsigned b);  // forwards edx as r8d (mov r8d, edx) to vfunc +0x88
+extern "C" void hkDataObject_Value_assign_hkInt64(void* a, unsigned long long b);  // 140c5aaa0
+extern "C" void hkDataObject_Value_assign_hkReal(void* a, float b);  // 140c5aac0
+extern "C" void sub_140c5ab30(void* a, void* b);
+extern "C" void hkDataObject_Value_assign_const_hkDataObject(void* a, void* b);  // 140c5ab70
+extern "C" unsigned int hkDataObject_Value_getType(long long* a1);  // 140c5acb0
+extern "C" void sub_140c5ad30(char* a, char* b, char* c);
+extern "C" char* hkDataObject_ctor_5b100(char* a, char* b);  // 140c5b100
+extern "C" void sub_140c5b120(void* a);
+// hkfix: tail-jumps (*a)->vfn[0x20] with rdx forwarded -- takes the count.
+extern "C" void sub_140c5b180(char* a, int n);
+extern "C" unsigned int ReadPackedInt(char* a1);  // 140c68470
+extern "C" unsigned long long hkBinaryTagfileReader_ReadPackedInt64(char* a1);  // 140c68680
+extern "C" void* ReadObjectInto_68880(Struct_140c68730* a1, char* a2);  // 140c68880
+extern "C" void Reader_readArrayItems(char* a1, void* a2, int a3);  // 140c68df0
+extern "C" void* sub_140c69c20(Struct_140c68730* a1, char* a2, int a3, char* a4);
+extern "C" void* Reader_readString(char* a1);  // 140c6a500
+extern "C" void hkIArchive_readArrayGeneric(char* self, unsigned char* p, int size, unsigned count);  // 140cc05c0
+
+namespace {
+struct Desc48 {
+    __m128 row0;
+    __m128 row1;
+    __m128 row2;
+};
+
+struct Val16 {
+    __m128 v;
+};
+}  // namespace
+
+extern "C" void sub_140c69610(Struct_140c68730* a1, long long* a2, Desc48* a3) {
+    int type = ((Struct_140c69610_a3*)a3)->unk10;
+    char* v22;
+    char* v23;
+
+    if ((type & 0x20) != 0) {
+        hkRefPtr_ctor((char*)&v23, (char*)*a2);
+        void* mgr = a1->unk28;
+        char* res = (*(char* (**)(void*, char**, Desc48*))(*(char**)mgr + 0x28))(mgr, &v23, a3);
+        hkDataObject_ctor_5b100((char*)&v22, res);
+        Reader_readArrayItems((char*)a1, &v22, ((Struct_140c69610_a3*)a3)->unk20);
+        sub_140c5b120(&v22);
+        hkRefPtr_Release(&v23);
+        return;
+    }
+
+    if ((type & 0x10) != 0) {
+        Desc48 localDesc = *a3;
+        int count = ReadPackedInt((char*)a1);
+        if (hkDataObject_Value_getType(a2) == 0x19 && ((Struct_140c69610_a3*)a3)->unk18 == nullptr) {
+            int idx = ReadPackedInt((char*)a1);
+            ((Struct_140c69610_localDesc*)(&localDesc))->unk18 = ((void**)a1->unk38)[(long long)idx];
+        }
+        hkRefPtr_ctor((char*)&v23, (char*)*a2);
+        void* mgr = a1->unk28;
+        char* res = (*(char* (**)(void*, char**, Desc48*))(*(char**)mgr + 0x28))(mgr, &v23, &localDesc);
+        hkDataObject_ctor_5b100((char*)&v22, res);
+        sub_140c5b180((char*)&v22, count);
+        Reader_readArrayItems((char*)a1, &v22, count);
+        sub_140c5b120(&v22);
+        hkRefPtr_Release(&v23);
+        return;
+    }
+
+    switch (type) {
+    case 1: {
+        unsigned char b;
+        hkIArchive_readArrayGeneric((char*)((Struct_140c69610_a1*)a1)->unk08, &b, 1, 1);
+        sub_140c5aa80(a2, b);  // retail +0x163: movzx edx, byte [rbp+0x38] (the raw byte, zero-extended)
+        break;
+    }
+    case 2: {
+        unsigned long long v = hkBinaryTagfileReader_ReadPackedInt64((char*)a1);
+        hkDataObject_Value_assign_hkInt64(a2, v);
+        break;
+    }
+    case 3: {
+        float f;
+        hkIArchive_readArrayGeneric((char*)((Struct_140c69610_a1*)a1)->unk08, (unsigned char*)&f, 4, 1);
+        hkDataObject_Value_assign_hkReal(a2, f);
+        break;
+    }
+    case 4:
+    case 6:
+    case 7: {
+        float buf[16];  // hkfix: type 7 reads 7*4-12 = 16 floats (rbp-0x48..-0x8); was 12 -> stack overrun
+        int n = type * 4 - 12;
+        for (int i = 0; i < n; ++i) {
+            float f;
+            hkIArchive_readArrayGeneric((char*)((Struct_140c69610_a1*)a1)->unk08, (unsigned char*)&f, 4, 1);
+            buf[i] = f;
+        }
+        sub_140c5ad30((char*)a2, (char*)buf, (char*)(uintptr_t)(unsigned int)n);
+        break;
+    }
+    case 8: {
+        Val16 tmp;
+        tmp.v = _mm_loadu_ps((const float*)a2);
+        ReadObjectInto_68880(a1, (char*)&tmp);
+        break;
+    }
+    case 9: {
+        if (a1->unk00 >= 2) {
+            void* s = sub_140c69c20(a1, (char*)&v22, 3, (char*)((Struct_140c69610_a3*)a3)->unk18);
+            hkDataObject_Value_assign_const_hkDataObject(a2, s);
+            hkRefPtr_Release(&v22);
+        } else {
+            Val16 tmp;
+            tmp.v = _mm_loadu_ps((const float*)a2);
+            ReadObjectInto_68880(a1, (char*)&tmp);
+        }
+        break;
+    }
+    case 10: {
+        void* p = Reader_readString((char*)a1);
+        sub_140c5ab30(a2, p);
+        break;
+    }
+    default:
+        break;
+    }
+}

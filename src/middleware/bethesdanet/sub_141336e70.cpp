@@ -1,0 +1,26 @@
+// name: bnet::Mods::SearchParamsWithFunction::~SearchParamsWithFunction_141336e70  // src: GUESS (confidence: medium) (dtor - member dtor at +0x360, clear flag at +0x359, tail-call base dtor bnet::SearchParams::Clear)
+// sub_141336e70: dtor - member dtor at +0x360, clear flag at +0x359, tail-call base dtor sub_141281fb0.
+
+namespace {
+// Struct_141336e70_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141336e70_a1 {
+    unsigned char _pad_0[0x359];
+    unsigned char unk359;  // 359
+    unsigned char _pad_35A[0x6];
+    unsigned char unk360[0x8];  // 360  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_141336e70_a1) == 0x368, "Struct_141336e70_a1 layout");
+}
+extern "C" void bnet_Buffer_Close_6ded0(void*);  // 14126ded0
+extern "C" void bnet_SearchParams_Clear(void*);  // 141281fb0
+
+extern "C" void sub_141336e70(Struct_141336e70_a1* a1) {
+    try {
+        bnet_Buffer_Close_6ded0(&a1->unk360);
+    } catch (...) {
+        throw;
+    }
+    if (a1->unk359)
+        a1->unk359 = 0;
+    bnet_SearchParams_Clear(a1);
+}

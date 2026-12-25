@@ -1,0 +1,265 @@
+// name: hkbAttachmentModifier::attach  // src: FO4_PDB (hkbAttachmentModifier::attach, obj order: same position between paired neighbours, sim 0.94)
+// sub_140b05850: activates an hkbConstraintModifier by preparing its rigid body, building its hkbHandle pair, and creating the constraint instance.
+#include "types/hkbBehaviorGraph.h"
+#include "types/hkbContext.h"
+#include "types/hkpEntity.h"
+#include "types/Struct_140afc150.h"
+#include <stdint.h>
+
+namespace {
+// Struct_140b05850_unk90: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140b05850_unk90 {
+    unsigned char _pad_0[0x2C];
+    unsigned char unk2C;  // 2C
+};
+static_assert(sizeof(Struct_140b05850_unk90) == 0x2D, "Struct_140b05850_unk90 layout");
+}
+
+namespace {
+// Struct_140b05850_body: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140b05850_body {
+    unsigned char _pad_0[0x4A];
+    char unk4A;  // 4A
+    unsigned char _pad_4B[0x1];
+    unsigned int unk4C;  // 4C
+    unsigned char _pad_50[0x110];
+    char unk160;  // 160
+    unsigned char _pad_161[0x3];
+};
+static_assert(sizeof(Struct_140b05850_body) == 0x164, "Struct_140b05850_body layout");
+}
+
+namespace {
+// Struct_140b05850_unkB0: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140b05850_unkB0 {
+    unsigned char _pad_0[0x10];
+    char* unk10;  // 10
+};
+static_assert(sizeof(Struct_140b05850_unkB0) == 0x18, "Struct_140b05850_unkB0 layout");
+}
+
+namespace {
+// Struct_140b05850_chB: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140b05850_chB {
+    unsigned char _pad_0[0x30];
+    char* unk30;  // 30
+};
+static_assert(sizeof(Struct_140b05850_chB) == 0x38, "Struct_140b05850_chB layout");
+}
+
+namespace {
+// Struct_140b05850_data: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140b05850_data {
+    unsigned char _pad_0[0x2C];
+    unsigned char unk2C;  // 2C
+};
+static_assert(sizeof(Struct_140b05850_data) == 0x2D, "Struct_140b05850_data layout");
+}
+
+namespace {
+// Struct_140b05850_rbA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140b05850_rbA {
+    unsigned char _pad_0[0x10];
+    long long unk10;  // 10
+};
+static_assert(sizeof(Struct_140b05850_rbA) == 0x18, "Struct_140b05850_rbA layout");
+}
+
+namespace {
+// Struct_140b05850_rbB: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140b05850_rbB {
+    unsigned char _pad_0[0x10];
+    long long unk10;  // 10
+};
+static_assert(sizeof(Struct_140b05850_rbB) == 0x18, "Struct_140b05850_rbB layout");
+}
+
+namespace {
+// Struct_140b05850_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140b05850_a1 {
+    unsigned char _pad_0[0x50];
+    int unk50;  // 50
+    unsigned char _pad_54[0x4];
+    void* unk58;                        // 58
+    int unk60;                          // 60
+    unsigned char _pad_64[0x4];
+    void* unk68;  // 68
+    unsigned char _pad_70[0x20];
+    void* unk90;                        // 90
+    void* unk98;                        // 98
+    void* unkA0;                        // A0
+    unsigned int unkA8;                 // A8
+    unsigned char _pad_AC[0x4];
+    void* unkB0;                        // B0
+    char unkB8;                         // B8
+    unsigned char _pad_B9[0x3];
+    unsigned int unkBC;                 // BC
+    void* unkC0;                        // C0
+};
+static_assert(sizeof(Struct_140b05850_a1) == 0xC8, "Struct_140b05850_a1 layout");
+}
+
+extern "C" char vtbl_1419dd4b8[];
+
+extern "C" void hkbRagdollDriver_addAttachedRigidBody(char* a1, unsigned long long a2);  // 140ac8f70
+extern "C" void* sub_140acae70(void* a1);
+extern "C" void* sub_140acaec0(void* a1);
+extern "C" void hkbSharedEventQueue_Enqueue(char* a1, int* a2, char* a3, char* a4);  // 140acaf90
+extern "C" Struct_140afc150* hkbAttachmentManager_attach(void* a1, void* a2, void* a3, char* a4);
+extern "C" __int64 hkpRigidBody_setMotionType(char* a1, int a2, int a3, int a4);  // 140b4d3f0
+extern "C" void hkpWorld_updateCollisionFilterOnEntity(char* self, char* obj, int p3, int p4);  // 140b56fd0
+extern "C" __int64 hkpWorld_lock(__int64 a1);  // 140b58b50
+extern "C" void hkpWorld_unlock(char* a);  // 140b58b80
+
+namespace {
+
+struct HkbHandle {
+    void* vftable;
+    uint32_t memSizeAndFlags;
+    void* frame;
+    void* rigidBody;
+    Struct_140b05850_chB* character;
+    int16_t animationBoneIndex;
+
+    __forceinline HkbHandle()
+        : vftable(vtbl_1419dd4b8),
+          memSizeAndFlags(0x1FFFF),
+          frame(nullptr),
+          rigidBody(nullptr),
+          character(nullptr),
+          animationBoneIndex(-1) {}
+
+    __forceinline void copyFrom(const HkbHandle* src) {
+        frame = src->frame;
+        rigidBody = src->rigidBody;
+        character = src->character;
+        animationBoneIndex = src->animationBoneIndex;
+    }
+};
+
+struct EventInfo {
+    int id;
+    void* payload;
+    void* sender;
+};
+
+}  // namespace
+
+extern "C" void sub_140b05850(Struct_140b05850_a1* a1, hkbContext* context /* src: FO4_PDB */ /* name src: FO4_PDB */) {
+    HkbHandle* hA = (HkbHandle*)a1->unk98;
+    if (!hA)
+        return;
+
+    HkbHandle* hB = (HkbHandle*)a1->unkA0;
+    if (!hB)
+        return;
+
+    if (!hA->rigidBody && !hA->character)
+        return;
+
+    if (!hB->rigidBody && !hB->character)
+        return;
+
+    Struct_140b05850_data* data = (Struct_140b05850_data*)a1->unk90;
+    uint8_t type = data->unk2C;
+    if ((uint8_t)(type - 1) <= 1u) {
+        if (!hA->rigidBody || !hB->rigidBody)
+            return;
+    }
+    if (type == 3) {
+        if (!hA->character || !hB->character)
+            return;
+    }
+
+    Struct_140b05850_rbB* rbB = (Struct_140b05850_rbB*)hB->rigidBody;
+    a1->unkB0 = rbB;
+    if (rbB) {
+        __int64 rbBInner = rbB->unk10;
+        if (!rbBInner) {
+            a1->unkB0 = nullptr;
+            return;
+        }
+        Struct_140b05850_rbA* rbA = (Struct_140b05850_rbA*)hA->rigidBody;
+        if (rbA && !rbA->unk10)
+            return;
+
+        hkpWorld_lock(rbBInner);
+
+        if (((Struct_140b05850_unk90*)a1->unk90)->unk2C == 0) {
+            Struct_140b05850_body* body = (Struct_140b05850_body*)a1->unkB0;
+            char motionType = body->unk160;
+            if (motionType != 4 || body->unk4A != 1) {
+                a1->unkB8 = motionType;
+                hkpRigidBody_setMotionType((char*)body, 4, 1, 0);
+                body->unk4A = 1;
+            }
+        }
+
+        HkbHandle* hB2 = (HkbHandle*)a1->unkA0;
+        Struct_140b05850_body* body = (Struct_140b05850_body*)a1->unkB0;
+        Struct_140b05850_chB* chB = hB2->character;
+        if (chB) {
+            char* driver = chB->unk30;
+            if (driver)
+                hkbRagdollDriver_addAttachedRigidBody(driver, (unsigned long long)body);
+        }
+
+        uint32_t filterInfo = a1->unkA8;
+        uint32_t oldFilter = body->unk4C;
+        a1->unkBC = oldFilter;
+        if (filterInfo == 0xFFFFFFFF) {
+            HkbHandle* hA2 = (HkbHandle*)a1->unk98;
+            hkpEntity* rbA2 = (hkpEntity*)hA2->rigidBody;
+            if (rbA2) {
+                uint32_t aFilter = rbA2->collidable.broadPhaseHandle.collisionFilterInfo;
+                uint32_t grp = (aFilter >> 5) & 0x1F;
+                body->unk4C =
+                    (oldFilter & 0x1F) | ((grp | ((grp | ((aFilter >> 16) << 6)) << 5)) << 5);
+            }
+        } else {
+            body->unk4C =
+                filterInfo | ((((oldFilter >> 5) & 0x1F) | ((((oldFilter >> 10) & 0x1F) | ((oldFilter >> 16) << 6)) << 5)) << 5);
+        }
+
+        char* world = (char*)sub_140acae70(context);
+        hkpWorld_updateCollisionFilterOnEntity(world, (char*)body, 0, 1);
+        hkpWorld_unlock(((Struct_140b05850_unkB0*)a1->unkB0)->unk10);
+    }
+
+    HkbHandle* srcA = (HkbHandle*)a1->unk98;
+    void* cData = a1->unk90;
+    HkbHandle handles[2];
+    handles[0].copyFrom(srcA);
+    HkbHandle* srcB = (HkbHandle*)a1->unkA0;
+    handles[1].copyFrom(srcB);
+
+    void* arg2 = sub_140acae70(context);
+    void* arg1 = sub_140acaec0(context);
+    Struct_140afc150* inst = hkbAttachmentManager_attach(arg1, arg2, cData, (char*)handles);
+    a1->unkC0 = inst;
+
+    hkbBehaviorGraph* ctxSub = context->behavior;
+    char* ptr58 = (char*)inst->unk58;
+    char* symTab = (char*)ctxSub->eventIDMap.unk00;
+
+    int evId1 = a1->unk60;
+    if (evId1 != -1 && ptr58) {
+        void* payload1 = a1->unk68;
+        EventInfo ev;
+        ev.id = evId1;
+        ev.payload = payload1;
+        ev.sender = nullptr;
+        hkbSharedEventQueue_Enqueue((char*)context, &ev.id, ptr58, symTab);
+    }
+
+    int evId2 = a1->unk50;
+    char* ptr28 = (char*)inst->unk28;
+    if (evId2 != -1 && ptr28) {
+        void* payload2 = a1->unk58;
+        EventInfo ev;
+        ev.id = evId2;
+        ev.payload = payload2;
+        ev.sender = nullptr;
+        hkbSharedEventQueue_Enqueue((char*)context, &ev.id, ptr28, symTab);
+    }
+}

@@ -1,0 +1,117 @@
+// name: bnet::Catalog::ConvertItem  // src: GUESS (confidence: high) (the text ConvertItem names it; reads fulfillment_id, deliverable_id, repeatable and further keys)
+#include <string.h>
+#include <stdint.h>
+#include <stddef.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_1414786a0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1414786a0_a2 {
+    unsigned char _pad_0[0x8];
+    unsigned char unk08[0x30];          // 08  src: SHAPE (embedded object: address only)
+    unsigned char unk38[0x240];         // 38  src: SHAPE (embedded object: address only)
+    unsigned char unk278[0x8];          // 278  src: SHAPE (embedded object: address only)
+    unsigned char unk280[0x8];          // 280  src: SHAPE (embedded object: address only)
+    unsigned char unk288[0x8];          // 288  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1414786a0_a2) == 0x290, "Struct_1414786a0_a2 layout");
+}
+
+extern "C" int _stricmp(const char*, const char*);
+extern "C" char bnet_Json_ReadNumberMember(void** a1, const char* a2, long long* a3, char a4, char a5);  // 141448370
+extern "C" char ReadJsonFlag(char** a1, const char* a2, bool* a3, char a4);  // 141448430
+extern "C" char ReadJsonUInt64(void** a1, char* a2, unsigned long long* a3, char a4, char a5);  // 141448b90
+extern "C" char ReadJsonString_4ea40(void** a1, char* a2, unsigned long long* a3, char a4, char a5);  // 14144ea40
+extern "C" char ReadJsonString_77a50(void** a1, char* a2, void* a3, char a4, char a5);  // 141477a50
+extern "C" void ConvertDetails_FromJson(void* a1, char* a2, void* a3, void* a4);  // 141478170
+
+extern "C" long long DAT_143356368;
+extern "C" void (*DAT_143356370)(void*);
+
+namespace {
+struct DynStr {
+    char* ptr;
+    long long len;
+    char* cap_ptr;
+    long long unk18;
+    char inline_buf[16];
+
+    __forceinline DynStr()
+        : ptr(nullptr), cap_ptr(nullptr), unk18(0) {
+        inline_buf[0] = 0;
+        len = 0;
+    }
+
+    __forceinline ~DynStr() {
+        if (ptr && g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr) {
+            g_bnet_ModDetails_dtor_ptr(ptr);
+        }
+    }
+};
+}  // namespace
+
+extern "C" void sub_1414786a0(void* a1, Struct_1414786a0_a2* a2, void* a3, void* a4) {
+    unsigned long long disp_prio;
+    void* ctx11[4];
+    void* ctx12[4];
+    char* ctx13[4];
+    void* ctx14[4];
+    void* ctx15[4];
+
+    const char* name = "ConvertItem";
+    ctx14[0] = const_cast<char*>(name);
+    ctx14[1] = a1;
+    ctx14[2] = a3;
+    ctx14[3] = a4;
+
+    ctx13[0] = const_cast<char*>(name);
+    ctx13[1] = static_cast<char*>(a1);
+    ctx13[2] = static_cast<char*>(a3);
+    ctx13[3] = static_cast<char*>(a4);
+
+    ctx11[0] = const_cast<char*>(name);
+    ctx11[1] = a1;
+    ctx11[2] = a3;
+    ctx11[3] = a4;
+
+    ctx15[0] = const_cast<char*>(name);
+    ctx15[1] = a1;
+    ctx15[2] = a3;
+    ctx15[3] = a4;
+
+    *static_cast<unsigned long long*>(a3) = 0;
+
+    ctx12[0] = const_cast<char*>(name);
+    ctx12[1] = a1;
+    ctx12[2] = a3;
+    ctx12[3] = a4;
+
+    if (ReadJsonUInt64(ctx12, "fulfillment_id", reinterpret_cast<unsigned long long*>(a2), 0, 0) &&
+        ReadJsonString_4ea40(ctx11, "deliverable_id", reinterpret_cast<unsigned long long*>((char*)&a2->unk08), 0, 0) &&
+        ReadJsonFlag(ctx13, "repeatable", reinterpret_cast<bool*>((char*)&a2->unk280), 0) &&
+        bnet_Json_ReadNumberMember(ctx14, "quantity", reinterpret_cast<long long*>((char*)&a2->unk278), 0, 0)) {
+        if (ReadJsonUInt64(ctx15, "display_priority", &disp_prio, 1, 1)) {
+            bool z = (((char*)a2)[0x290] == 0);
+            *(unsigned long long*)&a2->unk288 = disp_prio;
+            if (z) {
+                ((char*)a2)[0x290] = 1;
+            }
+        }
+
+        ((char*)a2)[0x281] = 0;
+        {
+            DynStr type_str;
+            if (ReadJsonString_77a50(ctx11, "type", &type_str, 0, 0)) {
+                const char* s = type_str.inline_buf;
+                if (type_str.cap_ptr != type_str.ptr) {
+                    s = type_str.ptr;
+                }
+                if (!_stricmp(s, "CURRENCY_EXPIRING")) {
+                    ((char*)a2)[0x281] = 1;
+                }
+            }
+        }
+
+        ConvertDetails_FromJson(a1, (char*)&a2->unk38, a3, a4);
+    }
+}

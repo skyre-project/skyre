@@ -1,0 +1,75 @@
+// name: hkpSymmetricAgentLinearCast<hkpCapsuleTriangleAgent>::processCollision  // src: LE_MAP (?processCollision@?$hkpSymmetricAgentLinearCast@VhkpCapsuleTriangleAgent@@@@UAEXABVhkpCdBody@@0ABUhkpProcessCollisionInput@@AAUhkpProcessCollisionOutput@@@Z, matched by vtable slot 0x6 of ?$hkpSymmetricAgentLinearCast@VhkpCapsuleTriangleAgent@@; was: hkpSymmetricAgentLinearCast<hkpCapsuleTriangleAgent>::processCollision (src: FNV_XBOX_PDB))
+#include "types/hkpProcessCollisionOutput.h"
+#include <intrin.h>
+#include <stdint.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140c86040_s_2: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140c86040_s_2 {
+    unsigned char _pad_0[0x3020];
+    unsigned char unk3020[0x10];        // 3020  src: SHAPE (embedded object: address only)
+    float unk3030;                      // 3030
+};
+static_assert(sizeof(Struct_140c86040_s_2) == 0x3034, "Struct_140c86040_s_2 layout");
+}
+
+namespace {
+// Struct_140c86040_s: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140c86040_s {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x3028];
+    float unk3030;  // 3030
+    unsigned char _pad_3034[0x14];
+    unsigned char unk3048;              // 3048
+    unsigned char unk3049;              // 3049
+    unsigned char unk304A;              // 304A
+    unsigned char _pad_304B[0x5];
+};
+static_assert(sizeof(Struct_140c86040_s) == 0x3050, "Struct_140c86040_s layout");
+}
+
+extern "C" char hkpCapsuleTriangleAgent_processCollision(long long, long long, long long, long long, void*);  // 140c86170
+extern "C" char DAT_1418ea790[];
+
+extern "C" char sub_140c86040(long long a1, long long a2, long long a3, long long a4, hkpProcessCollisionOutput* a5) {
+    Struct_140c86040_s_2* s = (Struct_140c86040_s_2*)a5;
+    __m128* v5 = *(__m128**)s;
+    float v6 = s->unk3030;
+    unsigned char res = hkpCapsuleTriangleAgent_processCollision(a1, a3, a2, a4, a5);
+    if ((unsigned long long)v5 < *(unsigned long long*)s) {
+        __m128* v8 = v5 + 1;
+        do {
+            v8[-1] = _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(*v8, *v8, 0xFF), *v8), v8[-1]);
+            *v8 = _mm_xor_ps(*v8, *(const __m128*)kMask_SSS0);
+            v8 += 3;
+            res = (unsigned long long)v8 - 0x10;
+        } while ((unsigned long long)((char*)v8 - 0x10) < *(unsigned long long*)s);
+    }
+    if (v6 != s->unk3030) {
+        *(__m128*)s->unk3020 = _mm_xor_ps(*(__m128*)s->unk3020, *(const __m128*)kMask_SSS0);
+        unsigned char dl = ((unsigned char*)s)[0x3048];
+        unsigned char c = ((unsigned char*)s)[0x304a];
+        unsigned char al = ((unsigned char*)s)[0x3049];
+        unsigned char nc = (c >> 4) | ((c & 0xf) << 4);
+        ((unsigned char*)s)[0x304a] = nc;
+        ((unsigned char*)s)[0x3049] = dl;
+        ((unsigned char*)s)[0x3048] = al;
+        uint16_t* w = &((hkpProcessCollisionOutput*)s)->toi.gskCache.vertices[0];
+        uint16_t r8w = w[0];
+        int idx = (int)dl + ((int)al - 1);
+        uint16_t ax = w[idx];
+        w[0] = ax;
+        w[idx] = r8w;
+        unsigned char al2 = ((unsigned char*)s)[0x3048] & ((unsigned char*)s)[0x3049];
+        res = al2;
+        if (al2 == 2) {
+            uint16_t cx = w[1];
+            uint16_t ax2 = w[2];
+            w[1] = ax2;
+            w[2] = cx;
+            res = ax2;
+        }
+    }
+    return res;
+}

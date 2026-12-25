@@ -1,0 +1,13 @@
+// name: Pathing::FindPotentialNavmeshesForLocation2  // src: COMMONLIB (vtable slot 0x4: virtual void FindPotentialNavmeshesForLocation2(BSPathingLocation& a_location, float a_radius, BSTArray<BSTSmartPointer<BSNavmesh>>& a_navMeshesOut) = 0)
+// sub_1404da700: wrapper forwarding (a2, xmm2, a4, 0) to sub_1404dc740
+#include <stdint.h>
+struct Opaque_1404da700_a1;
+struct Opaque_1404da700_a2;
+struct Opaque_1404da700_a4;
+
+extern "C" uint64_t Pathing_FindPotentialNavmeshes(void* a1, float a2, void* a3, uint32_t a4);  // 1404dc740
+
+extern "C" uint64_t sub_1404da700(Opaque_1404da700_a1* unusedArg /* src: GUESS (low) */, Opaque_1404da700_a2* object /* src: GUESS (low) */, float value /* src: GUESS (low) */, Opaque_1404da700_a4* a4) {
+    (void)unusedArg;
+    return Pathing_FindPotentialNavmeshes(object, value, a4, 0);
+}

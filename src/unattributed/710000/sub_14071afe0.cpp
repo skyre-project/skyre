@@ -1,0 +1,263 @@
+// name: HandleQuestTargetHandoff  // src: GUESS (confidence: medium) (loops a handle array at +0x30, compares and resets pending target at process+0x10+0x2B4, logs "got a)
+// sub_14071afe0: processes quest-target handoff across handle array at +0x30
+#include "types/TESForm.h"
+#include "types/NiRefObject.h"
+#include "types/ProcessLists.h"
+#include <intrin.h>
+#include <stdint.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_14071afe0_a0: the fields this code uses; src: SHAPE (3 accesses, class not known)
+struct Struct_14071afe0_a0 {
+    unsigned char _pad_0[0x10];
+    char* unk10;  // 10
+};
+}
+
+namespace {
+// Struct_14071afe0_unkF8: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_14071afe0_unkF8 {
+    unsigned char _pad_0[0x10];
+    char* unk10;  // 10
+};
+}
+
+namespace {
+// Struct_14071afe0_GetHandlePtr_proc: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_14071afe0_GetHandlePtr_proc {
+    unsigned char _pad_0[0x10];
+    char* unk10;  // 10
+};
+static_assert(sizeof(Struct_14071afe0_GetHandlePtr_proc) == 0x18, "Struct_14071afe0_GetHandlePtr_proc layout");
+}
+
+namespace {
+struct Struct_14071afe0_proc0;
+}
+namespace {
+// Struct_14071afe0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_14071afe0_p {
+    unsigned char _pad_0[0xF8];
+    Struct_14071afe0_proc0* unkF8;  // F8
+};
+static_assert(sizeof(Struct_14071afe0_p) == 0x100, "Struct_14071afe0_p layout");
+}
+
+namespace {
+// Struct_14071afe0_high1b: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_14071afe0_high1b {
+    unsigned char _pad_0[0x2B0];
+    float unk2B0;  // 2B0
+    unsigned char _pad_2B4[0x1BD];
+    unsigned char unk471;  // 471
+    unsigned char _pad_472[0x2];
+};
+static_assert(sizeof(Struct_14071afe0_high1b) == 0x474, "Struct_14071afe0_high1b layout");
+}
+
+namespace {
+// Struct_14071afe0_p_2: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_14071afe0_p_2 {
+    unsigned char _pad_0[0xF8];
+    char* unkF8;  // F8
+    unsigned char _pad_100[0x104];
+    unsigned int unk204;  // 204
+};
+static_assert(sizeof(Struct_14071afe0_p_2) == 0x208, "Struct_14071afe0_p_2 layout");
+}
+
+namespace {
+struct Struct_14071afe0_high1End;
+}
+
+namespace {
+// Struct_14071afe0_actor1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14071afe0_actor1 {
+    unsigned char _pad_0[0xF8];
+    unsigned char unkF8[0x10C];         // F8  src: SHAPE (embedded object: address only)
+    unsigned int unk204;                // 204
+};
+static_assert(sizeof(Struct_14071afe0_actor1) == 0x208, "Struct_14071afe0_actor1 layout");
+}
+
+namespace {
+// Struct_14071afe0_high0: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14071afe0_high0 {
+    unsigned char _pad_0[0x2B0];
+    float unk2B0;                       // 2B0
+    unsigned int unk2B4;                // 2B4
+};
+static_assert(sizeof(Struct_14071afe0_high0) == 0x2B8, "Struct_14071afe0_high0 layout");
+}
+
+namespace {
+// Struct_14071afe0_high1End: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14071afe0_high1End {
+    unsigned char _pad_0[0x2B4];
+    unsigned int unk2B4;  // 2B4
+};
+static_assert(sizeof(Struct_14071afe0_high1End) == 0x2B8, "Struct_14071afe0_high1End layout");
+}
+
+namespace {
+// Struct_14071afe0_high3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14071afe0_high3 {
+    unsigned char _pad_0[0x471];
+    unsigned char unk471;  // 471
+    unsigned char _pad_472[0x6];
+};
+static_assert(sizeof(Struct_14071afe0_high3) == 0x478, "Struct_14071afe0_high3 layout");
+}
+
+namespace {
+// Struct_14071afe0_proc1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14071afe0_proc1 {
+    unsigned char _pad_0[0x10];
+    Struct_14071afe0_high1End* unk10;  // 10
+};
+static_assert(sizeof(Struct_14071afe0_proc1) == 0x18, "Struct_14071afe0_proc1 layout");
+}
+
+namespace {
+// Struct_14071afe0_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14071afe0_target {
+    unsigned int unk00;                 // 00
+    unsigned char unk04;                // 04
+    unsigned char _pad_5[0x3];
+};
+static_assert(sizeof(Struct_14071afe0_target) == 0x8, "Struct_14071afe0_target layout");
+}
+
+namespace {
+// Struct_14071afe0_proc0: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_14071afe0_proc0 {
+    unsigned char _pad_0[0x10];
+    Struct_14071afe0_high0* unk10;  // 10
+};
+static_assert(sizeof(Struct_14071afe0_proc0) == 0x18, "Struct_14071afe0_proc0 layout");
+}
+
+extern "C" bool sub_14018ff80(unsigned* handle, char** out);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
+extern "C" float GetRandomFloatInRange(float a, float b);  // 14041fa20
+extern "C" void DebugLog_Printf(const char* fmt, ...);  // 1401b5300
+
+extern "C" float DAT_14209f8d8;
+extern "C" float DAT_14209f8f0;
+extern "C" unsigned int DAT_14219e55c;
+
+namespace {
+
+struct RefGuard {
+    char* p;
+    __forceinline RefGuard() : p(nullptr) {}
+    __forceinline ~RefGuard() {
+        if (p) {
+            char* rc = p + 0x20;
+            if (((_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)rc)->_refCount, -1) - 1) & 0x3FF) == 0) {
+                ((NiRefObject*)rc)->DeleteThis();
+            }
+        }
+    }
+};
+
+__forceinline unsigned int* GetHandlePtr(Struct_14071afe0_GetHandlePtr_proc* proc, unsigned int* fallback) {
+    char* sub = proc->unk10;
+    return sub ? (unsigned int*)(sub + 0x36C) : fallback;
+}
+
+__forceinline const char* GetName(char* actor) {
+    return ((TESForm*)actor)->GetFormEditorID();  // class: GUESS (confidence: medium) (read, not recorded)
+}
+
+}  // namespace
+
+extern "C" void sub_14071afe0(ProcessLists* handoffList /* src: GUESS (medium) */, Struct_14071afe0_target* target /* src: GUESS (medium) */) {
+    bool cont = true;
+    for (unsigned int i = 0; i < handoffList->highActorHandles.size; ++i) {
+        if (!cont)
+            break;
+
+        unsigned int h0 = ((unsigned int*)handoffList->highActorHandles.data)[i];
+        cont = true;
+        RefGuard g0;
+        sub_14018ff80(&h0, &g0.p);
+
+        if (!g0.p)
+            continue;
+        Struct_14071afe0_proc0* proc0 = ((Struct_14071afe0_p*)g0.p)->unkF8;
+        if (!proc0)
+            continue;
+
+        Struct_14071afe0_high0* high0 = proc0->unk10;
+        unsigned int curTarget0 = high0 ? high0->unk2B4 : 0xFFFFFFFFu;
+        if (curTarget0 != target->unk00)
+            continue;
+
+        unsigned int h1 = *GetHandlePtr((Struct_14071afe0_GetHandlePtr_proc*)proc0, &BSUntypedPointerHandle_16_10_hNull);
+        RefGuard g1;
+        BSPointerHandleManagerInterface_GetSmartPointer_676c0(&h1, &g1.p);
+        Struct_14071afe0_actor1* actor1 = (Struct_14071afe0_actor1*)g1.p;
+        if (actor1) {
+            void** proc1Slot = (void**)&actor1->unkF8;
+            if ((*proc1Slot)) {
+                unsigned int h2 = *GetHandlePtr((Struct_14071afe0_GetHandlePtr_proc*)*proc1Slot, &BSUntypedPointerHandle_16_10_hNull);
+                RefGuard g2;
+                BSPointerHandleManagerInterface_GetSmartPointer_676c0(&h2, &g2.p);
+
+                Struct_14071afe0_high1End* high1 = (Struct_14071afe0_high1End*)((Struct_14071afe0_a0*)(*proc1Slot))->unk10;
+                if (target->unk04) {
+                    unsigned int target1 = high1 ? high1->unk2B4 : 0xFFFFFFFFu;
+                    if (target1 == target->unk00) {
+                        actor1->unk204 |= 0x10u;
+                        Struct_14071afe0_proc1* proc1 = (Struct_14071afe0_proc1*)*proc1Slot;
+                        float delay = GetRandomFloatInRange(fAISocialTimerForConversationsMin, fAISocialTimerForConversationsMax);
+                        Struct_14071afe0_high1b* high1b = (Struct_14071afe0_high1b*)proc1->unk10;
+                        if (high1b)
+                            high1b->unk2B0 = delay;
+                        DebugLog_Printf(" %s got a quest back ", GetName((char*)actor1));
+                    } else if (g2.p) {
+                        DebugLog_Printf(" %s got a quest back but target does not match", GetName(g2.p));
+                    }
+                } else {
+                    unsigned int target1 = high1 ? high1->unk2B4 : 0xFFFFFFFFu;
+                    if (target1 == target->unk00) {
+                        actor1->unk204 &= ~0x10u;
+                        Struct_14071afe0_high1b* high1b = (Struct_14071afe0_high1b*)((Struct_14071afe0_a0*)(*proc1Slot))->unk10;
+                        if (high1b)
+                            high1b->unk471 = 0;
+
+                        unsigned int h3 = *GetHandlePtr((Struct_14071afe0_GetHandlePtr_proc*)*proc1Slot, &BSUntypedPointerHandle_16_10_hNull);
+                        RefGuard g3;
+                        BSPointerHandleManagerInterface_GetSmartPointer_676c0(&h3, &g3.p);
+                        if (g3.p) {
+                            ((Struct_14071afe0_p_2*)g3.p)->unk204 &= ~0x10u;
+                            Struct_14071afe0_high3* high3 = (Struct_14071afe0_high3*)((Struct_14071afe0_unkF8*)(((Struct_14071afe0_p_2*)g3.p)->unkF8))->unk10;
+                            if (high3)
+                                high3->unk471 = 0;
+                        }
+                        DebugLog_Printf(" %s failed to get a quest ", GetName((char*)actor1));
+                    } else {
+                        DebugLog_Printf(" %s did not get a quest back but target does not matchs", GetName((char*)actor1));
+                    }
+                }
+
+                // reset the pending target on the actor's process after handling
+                Struct_14071afe0_high1End* high1End = (Struct_14071afe0_high1End*)((Struct_14071afe0_a0*)(*proc1Slot))->unk10;
+                if (high1End)
+                    high1End->unk2B4 = 0xFFFFFFFFu;
+            }
+        }
+
+        // reset the pending target on the first process, then apply its delay
+        Struct_14071afe0_high0* high0End = proc0->unk10;
+        if (high0End)
+            high0End->unk2B4 = 0xFFFFFFFFu;
+        float delay0 = GetRandomFloatInRange(fAISocialTimerForConversationsMin, fAISocialTimerForConversationsMax);
+        Struct_14071afe0_high0* high0End2 = proc0->unk10;
+        if (high0End2)
+            high0End2->unk2B0 = delay0;
+        cont = false;
+    }
+}

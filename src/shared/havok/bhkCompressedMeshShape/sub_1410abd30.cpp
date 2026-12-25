@@ -1,0 +1,138 @@
+// name: bhkCompressedMeshShape::AddNamedEntry  // src: GUESS (confidence: low) (strncmp of names, then appends to two growable arrays and registers the matched record)
+// sub_1410abd30: if a2's name matches a1's string, append entries to a1's two growable arrays and register a2's record
+#include <string.h>
+#include "skd_ints.h"
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_1410abd30_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1410abd30_entry {
+    unsigned char _pad_0[0x10];
+    char* unk10;  // 10
+};
+static_assert(sizeof(Struct_1410abd30_entry) == 0x18, "Struct_1410abd30_entry layout");
+}
+
+namespace {
+struct Struct_1410abd30_shapeData;
+}
+
+namespace {
+// Struct_1410abd30_entrySlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1410abd30_entrySlot {
+    int unk00;                          // 00
+    int unk04;                          // 04
+};
+static_assert(sizeof(Struct_1410abd30_entrySlot) == 0x8, "Struct_1410abd30_entrySlot layout");
+}
+
+namespace {
+// Struct_1410abd30_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1410abd30_obj {
+    unsigned char _pad_0[0x120];
+    Struct_1410abd30_shapeData* unk120;  // 120
+};
+static_assert(sizeof(Struct_1410abd30_obj) == 0x128, "Struct_1410abd30_obj layout");
+}
+
+namespace {
+// Struct_1410abd30_shapeData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1410abd30_shapeData {
+    unsigned char _pad_0[0x50];
+    int unk50;  // 50
+    unsigned char _pad_54[0x4];
+};
+static_assert(sizeof(Struct_1410abd30_shapeData) == 0x58, "Struct_1410abd30_shapeData layout");
+}
+
+namespace {
+// Struct_1410abd30_elem: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1410abd30_elem {
+    long long unk00;                    // 00
+    int unk08;                          // 08
+    int unk0C;                          // 0C
+    long long unk10;                    // 10
+    int unk18;                          // 18
+    int unk1C;                          // 1C
+};
+static_assert(sizeof(Struct_1410abd30_elem) == 0x20, "Struct_1410abd30_elem layout");
+}
+
+namespace {
+// Struct_1410abd30_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1410abd30_self {
+    int unk00;  // 00
+    unsigned char _pad_4[0x4];
+    void* unk08;                        // 08
+    void* unk10;                        // 10
+    int unk18;                          // 18
+    int unk1C;                          // 1C
+    void* unk20;                        // 20
+    int unk28;                          // 28
+    int unk2C;                          // 2C
+};
+static_assert(sizeof(Struct_1410abd30_self) == 0x30, "Struct_1410abd30_self layout");
+}
+
+struct ArrData;
+extern "C" char DAT_1420bce08[];
+extern "C" int hkArrayUtil_reserveMore(void* alloc, void* d, int elemSize);  // 140aa3780
+extern "C" long long BSFixedString_length(void* self);  // 140eb1380
+extern "C" void sub_1410ac2f0(void* obj, void* elem, unsigned int idx);
+
+extern "C" long long sub_1410abd30(Struct_1410abd30_self* self /* src: GUESS (medium) */, Struct_1410abd30_entry* entry /* src: GUESS (medium) */) {
+    if (!entry)
+        return 0;
+    unsigned selfNameLen = BSFixedString_length(&self->unk08);  // src: GUESS (medium)
+    if (selfNameLen <= (unsigned)BSFixedString_length(&entry->unk10)) {
+        char* entryName = entry->unk10;  // src: GUESS (medium)
+        char* selfName = (char*)self->unk08;  // src: GUESS (medium)
+        unsigned nameLen = BSFixedString_length(&self->unk08);  // src: GUESS (medium)
+        if (!strncmp(selfName, entryName, nameLen)) {
+            Struct_1410abd30_obj* obj = (Struct_1410abd30_obj*)(*(void* (**)(void*))(*(char**)entry + 0x70))(entry);  // src: GUESS (low)
+            if (obj) {
+                Struct_1410abd30_shapeData* shapeData = obj->unk120;  // src: GUESS (low)
+                if (shapeData) {
+                    int count = self->unk28;  // src: GUESS (medium)
+                    if (count == (self->unk2C & 0x3FFFFFFF)) {
+                        hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, &self->unk20, 8);
+                        count = self->unk28;
+                    }
+                    char* list = (char*)self->unk20;  // src: GUESS (medium)
+                    s64* slot = (s64*)(list + 8LL * count);  // src: GUESS (medium)
+                    if (slot) {
+                        *slot = 0;
+                    }
+                    int index = self->unk28;  // src: GUESS (medium)
+                    list = (char*)self->unk20;
+                    Struct_1410abd30_entrySlot* entrySlot = (Struct_1410abd30_entrySlot*)(list + 8LL * index);  // src: GUESS (medium)
+                    self->unk28 = index + 1;
+                    entrySlot->unk04 = shapeData->unk50;
+                    entrySlot->unk00 = self->unk00;
+                    int cap = self->unk18;  // src: GUESS (medium)
+                    int index2 = cap;  // src: GUESS (medium)
+                    if (cap == (self->unk1C & 0x3FFFFFFF)) {
+                        hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, &self->unk10, 0x20);
+                        cap = self->unk18;
+                        index2 = cap;
+                    }
+                    char* elems = (char*)self->unk10;  // src: GUESS (medium)
+                    Struct_1410abd30_elem* elem = (Struct_1410abd30_elem*)(elems + 0x20LL * cap);  // src: GUESS (medium)
+                    if (elem) {
+                        elem->unk00 = 0;
+                        elem->unk08 = 0;
+                        elem->unk0C = 0x80000000;
+                        elem->unk10 = 0;
+                        elem->unk18 = 0;
+                        elem->unk1C = 0x80000000;
+                        index2 = self->unk18;
+                        elems = (char*)self->unk10;
+                    }
+                    self->unk18 = index2 + 1;
+                    sub_1410ac2f0(shapeData, elems + 0x20LL * index2, self->unk28 - 1);
+                }
+            }
+        }
+    }
+    return 0;
+}

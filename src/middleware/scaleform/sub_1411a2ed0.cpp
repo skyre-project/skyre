@@ -1,0 +1,47 @@
+// name: png_set_hIST  // src: LIBPNG (between matched neighbours of the same object 0.776, 2 matched callees agree; declared png_set_hIST)
+// sub_1411a2ed0 -- libpng png_set_hIST(png, info, hist)
+#include "types/PngInfo.h"
+
+namespace {
+// Struct_1411a2ed0_png: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1411a2ed0_png {
+    unsigned char _pad_0[0x3A0];
+    void* unk3A0;  // 3A0
+};
+static_assert(sizeof(Struct_1411a2ed0_png) == 0x3A8, "Struct_1411a2ed0_png layout");
+}
+extern "C" void png_warning_a16f0(void*, const char*);  // 1411a16f0
+extern "C" void png_free_data(void*, PngInfo*, int, int);  // 141196d20
+extern "C" void* png_malloc_warn(void*, int);  // 1411a6fd0
+extern "C" void sub_1411a2ed0(Struct_1411a2ed0_png* png, PngInfo* info, unsigned short* hist) {
+    if (png != 0 && info != 0) {
+        const char* msg;
+        if ((unsigned short)((short)info->numPalette - 1U) <= 0xff) {
+            png_free_data(png, info, 8, 0);
+            void* buf = png_malloc_warn(png, 0x200);
+            png->unk3A0 = buf;
+            if (buf != 0) {
+                unsigned long long off = 0;
+                unsigned long long i = off;
+                if ((short)info->numPalette != 0) {
+                    unsigned n;
+                    do {
+                        n = (int)i + 1;
+                        *(short*)(off + (long long)png->unk3A0) = *(short*)(off + (char*)hist);
+                        off = off + 2;
+                        i = n;
+                    } while ((int)n < (int)(unsigned)info->numPalette);
+                }
+                void* h = png->unk3A0;
+                info->valid = info->valid | 0x40;
+                info->unkDC = info->unkDC | 8;
+                info->unk90 = h;
+                return;
+            }
+            msg = "Insufficient memory for hIST chunk data.";
+        } else {
+            msg = "Invalid palette size, hIST allocation skipped.";
+        }
+        png_warning_a16f0(png, msg);
+    }
+}

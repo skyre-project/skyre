@@ -1,0 +1,164 @@
+// name: bhkThreadPool::InitForCurrentThread  // src: GUESS (confidence: medium) (on the first call notes the thread and makes the job queue and the thread pool; bhkWorld::Update calls it)
+// sub_1410a1c10: initializes job queue and thread pool on first call
+#include "types/hkJobQueue.h"
+#include "types/hkMemoryAllocator.h"
+#include "types/hkCpuJobThreadPool.h"
+#include <windows.h>
+#include <stdint.h>
+#include <stddef.h>
+#include <new>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_Obj340_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_Obj340_p {
+    unsigned char _pad_0[0x8];
+    unsigned short unk08;  // 08
+};
+}
+
+namespace {
+// Struct_1410a1c10_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1410a1c10_a1 {
+    unsigned char _pad_0[0x10];
+    int unk10;  // 10
+    unsigned char _pad_14[0xC];
+    unsigned int unk20;  // 20
+    unsigned char _pad_24[0x4];
+    void* unk28;                        // 28
+    void* unk30;                        // 30
+};
+static_assert(sizeof(Struct_1410a1c10_a1) == 0x38, "Struct_1410a1c10_a1 layout");
+}
+
+extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" unsigned int DAT_14325a844;
+extern "C" void* DAT_1420bce08;
+
+extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);  // 140aa3c80
+extern "C" void* hkJobQueueHwSetup_ctor(void* a1);  // 140bf84e0
+extern "C" hkJobQueue* hkJobQueue_ctor(char* a1, char* a2);
+extern "C" void hkJobQueueHwSetup_dtor(void* a1);  // 140bfa080
+extern "C" long long RegisterPhysicsJobs(void* a1);  // 1410e4a20
+extern "C" long long hkpCollideAndSolveJobs_registerWithJobQueue(long long a1);  // 1410e4b50
+extern "C" char* HavokWorkerThreadInfo_ctor(char* a1);  // 1410e4c60
+
+namespace {
+
+struct TagScope {
+    unsigned int* slot;
+    unsigned int old;
+    __forceinline TagScope(unsigned int tag) {
+        slot = &core1_tlsAllocTag;
+        old = *slot;
+        *slot = tag;
+    }
+    __forceinline ~TagScope() {
+        *slot = old;
+    }
+};
+
+__forceinline void* hkTlsAlloc(unsigned int sz) {
+    void** tls = (void**)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    void* router = tls[11];
+    return ((hkMemoryAllocator*)router)->blockAlloc(sz);
+}
+
+__forceinline void hkTlsFree(void* p, unsigned int sz) {
+    void** tls = (void**)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    void* router = tls[11];
+    ((hkMemoryAllocator*)router)->blockFree(p, sz);
+}
+
+struct CInfo1 {
+    int f0;
+    int f4;
+    int f8;
+    int fc;
+    void* data;
+    int size;
+    int capAndFlags;
+    const char* name;  // +0x20: sub_1410e4c60 stores "HavokWorkerThread" (retail slot 0x30)
+
+    __forceinline CInfo1() {
+        HavokWorkerThreadInfo_ctor((char*)this);
+    }
+    __forceinline ~CInfo1() {
+        size = 0;
+        int cap = capAndFlags;
+        if (cap >= 0) {
+            unsigned int byteSize = (cap & 0x3FFFFFFF) * 4;
+            void* alloc = &hkContainerHeapAllocator_s_alloc;
+            (*(void(__fastcall**)(void*, void*, unsigned int))((char*)hkContainerHeapAllocator_s_alloc + 0x20))(alloc, data, byteSize);
+        }
+    }
+};
+
+struct CInfo2 {
+    int f0;
+    char f4;
+    char pad[0x1B];
+    int f20;
+    int f24;
+
+    __forceinline CInfo2() {
+        hkJobQueueHwSetup_ctor(this);
+    }
+    __forceinline ~CInfo2() {
+        hkJobQueueHwSetup_dtor(this);
+    }
+};
+
+struct Obj340 {
+    char pad[0x340];
+    static void* operator new(size_t) {
+        void* p = hkTlsAlloc(0x340);
+        *(uint16_t*)&((Struct_Obj340_p*)p)->unk08 = 0x340;
+        return p;
+    }
+    static void operator delete(void* p) {
+        if (p) hkTlsFree(p, 0x340);
+    }
+};
+
+struct Obj420 {
+    char pad[0x420];
+    static void* operator new(size_t) {
+        return hkTlsAlloc(0x420);
+    }
+    static void operator delete(void* p) {
+        if (p) hkTlsFree(p, 0x420);
+    }
+    __forceinline Obj420(CInfo2& ci) {
+        hkJobQueue_ctor((char*)this, (char*)&ci);
+    }
+};
+
+}  // namespace
+
+extern "C" void sub_1410a1c10(Struct_1410a1c10_a1* a1) {
+    DWORD tid = GetCurrentThreadId();
+    if (a1->unk20 == 0) {
+        TagScope tag(0x2F);
+        a1->unk20 = tid;
+
+        CInfo1 ci1;
+        ci1.f0 = a1->unk10;
+
+        hkCpuJobThreadPool* p1 = (hkCpuJobThreadPool*)hkTlsAlloc(0x340);
+        p1->memSizeAndFlags = 0x340;
+        a1->unk30 = p1->sub_1410e4c90((char*)&ci1);
+
+        {
+            CInfo2 ci2;
+            ci2.f20 = 0x14;
+            ci2.f0 = 1;
+            ci2.f4 = 0;
+
+            Obj420* p2 = new Obj420(ci2);
+            a1->unk28 = p2;
+            RegisterPhysicsJobs(p2);
+            hkpCollideAndSolveJobs_registerWithJobQueue((long long)a1->unk28);
+        }
+    }
+}

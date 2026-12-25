@@ -1,0 +1,121 @@
+// name: BTree::SplitNode  // src: GUESS (confidence: medium) (splits full node into two halves of 0x19 keys, inserts pending key, pushes middle key up; caller is )
+// sub_140ecbdb0 -- B+tree node split: move the upper half of full node a2 into new node a1 (key slots are 12 bytes, 0x19 per half, child pointers at +0x258) while inserting the pending key a3 / child a4 at slot a5; the middle key is left in *a3 and its child in a1's first child slot for the caller to push up.
+
+namespace {
+// Struct_140ecbdb0_Move8_s: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140ecbdb0_Move8_s {
+    unsigned char _pad_0[0x4];
+    unsigned int unk04;  // 04
+};
+static_assert(sizeof(Struct_140ecbdb0_Move8_s) == 0x8, "Struct_140ecbdb0_Move8_s layout");
+}
+
+namespace {
+// Struct_140ecbdb0_fullNode_2: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140ecbdb0_fullNode_2 {
+    unsigned char _pad_0[0x120];
+    unsigned char unk120[0xC];          // 120  src: SHAPE (embedded object: address only)
+    unsigned char unk12C[0x4];          // 12C  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140ecbdb0_fullNode_2) == 0x130, "Struct_140ecbdb0_fullNode_2 layout");
+}
+
+namespace {
+// Struct_140ecbdb0_fullNode: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140ecbdb0_fullNode {
+    unsigned char _pad_0[0x128];
+    unsigned int unk128;  // 128
+    unsigned char _pad_12C[0x8];
+    unsigned int unk134;  // 134
+    unsigned char _pad_138[0x1E8];
+    long long unk320;                   // 320
+    long long unk328;                   // 328
+    unsigned char _pad_330[0xCC];
+    unsigned int unk3FC;  // 3FC
+};
+static_assert(sizeof(Struct_140ecbdb0_fullNode) == 0x400, "Struct_140ecbdb0_fullNode layout");
+}
+
+namespace {
+// Struct_140ecbdb0_newNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140ecbdb0_newNode {
+    unsigned char _pad_0[0x258];
+    long long unk258;                   // 258
+    unsigned char unk260[0x19C];        // 260  src: SHAPE (embedded object: address only)
+    unsigned int unk3FC;                // 3FC
+};
+static_assert(sizeof(Struct_140ecbdb0_newNode) == 0x400, "Struct_140ecbdb0_newNode layout");
+}
+extern "C" void crt_memcpy_s_0c240(void*, unsigned long long, const void*, unsigned long long);  // 14010c240
+extern "C" void sub_140ecca80(void*, unsigned int, int);
+extern "C" void sub_140ecc140(void*, unsigned, void*, unsigned, unsigned);
+static __forceinline void Move8(unsigned* d, Struct_140ecbdb0_Move8_s* s) {
+    unsigned long long t = ((unsigned long long)s->unk04 << 32) | *(const unsigned*)s;
+    d[0] = t;
+    d[1] = t >> 32;
+}
+namespace {
+// Struct_140ecbdb0_fullNode_a: the arrays this code reads in it (one element each, the length is not known); src: SHAPE (class not known)
+struct Struct_140ecbdb0_fullNode_a {
+    unsigned char _pad_0[0x4];
+    unsigned int unk04[1];              // 04
+    unsigned int unk08[1];              // 08
+    unsigned char _pad_C[0x24C];
+    long long unk258[1];  // 258
+};
+}
+
+namespace {
+// Struct_140ecbdb0_newNode_a: the arrays this code reads in it (one element each, the length is not known); src: SHAPE (class not known)
+struct Struct_140ecbdb0_newNode_a {
+    unsigned char _pad_0[0x4];
+    unsigned int unk04[1];              // 04
+    unsigned int unk08[1];              // 08
+    unsigned char _pad_C[0x24C];
+    long long unk258[1];  // 258
+};
+}
+
+extern "C" void sub_140ecbdb0(Struct_140ecbdb0_newNode* newNode /* src: GUESS (medium) */, Struct_140ecbdb0_fullNode* fullNode /* src: GUESS (medium) */, unsigned* midKey /* src: GUESS (medium) */, long long midChild /* src: GUESS (medium) */, unsigned insertSlot /* src: GUESS (medium) */) {
+    long long pushedChild = midChild;  // src: GUESS (low)
+    if (insertSlot < 0x19) {
+        unsigned oldKey2 = midKey[2];  // src: GUESS (low)
+        unsigned oldKey0 = midKey[0];  // src: GUESS (low)
+        unsigned oldKey1 = midKey[1];  // src: GUESS (low)
+        midKey[2] = fullNode->unk128;
+        Move8(midKey, (Struct_140ecbdb0_Move8_s*)((Struct_140ecbdb0_fullNode_2*)fullNode)->unk120);
+        pushedChild = fullNode->unk320;
+        crt_memcpy_s_0c240(newNode, 0x12C, ((Struct_140ecbdb0_fullNode_2*)fullNode)->unk12C, 0x12C);
+        crt_memcpy_s_0c240(&newNode->unk260, 0xC8, &fullNode->unk328, 0xC8);
+        sub_140ecca80(fullNode, insertSlot, 0x18);
+        unsigned long long slotOff = 3ull * insertSlot;  // src: GUESS (low)
+        ((unsigned*)fullNode)[slotOff] = oldKey0;
+        *(unsigned*)&((Struct_140ecbdb0_fullNode_a*)fullNode)->unk04[slotOff] = oldKey1;
+        *(unsigned*)&((Struct_140ecbdb0_fullNode_a*)fullNode)->unk08[slotOff] = oldKey2;
+        ((Struct_140ecbdb0_fullNode_a*)fullNode)->unk258[(insertSlot + 1)] = midChild;
+    } else {
+        unsigned splitIdx = 0;  // src: GUESS (low)
+        unsigned long long tailIdx = insertSlot - 0x19u;  // src: GUESS (low)
+        if (insertSlot != 0x19) {
+            unsigned keyA2 = midKey[2];  // src: GUESS (low)
+            unsigned keyA0 = midKey[0];  // src: GUESS (low)
+            unsigned keyA1 = midKey[1];  // src: GUESS (low)
+            midKey[2] = fullNode->unk134;
+            Move8(midKey, (Struct_140ecbdb0_Move8_s*)((Struct_140ecbdb0_fullNode_2*)fullNode)->unk12C);
+            pushedChild = fullNode->unk328;
+            sub_140ecc140(newNode, 0, fullNode, 0x1A, insertSlot - 0x1A);
+            unsigned long long slotOff = 3ull * (insertSlot - 0x1A);  // src: GUESS (low)
+            splitIdx = insertSlot - 0x19;
+            ((unsigned*)newNode)[slotOff] = keyA0;
+            *(unsigned*)&((Struct_140ecbdb0_newNode_a*)newNode)->unk04[slotOff] = keyA1;
+            *(unsigned*)&((Struct_140ecbdb0_newNode_a*)newNode)->unk08[slotOff] = keyA2;
+            ((Struct_140ecbdb0_newNode_a*)newNode)->unk258[tailIdx] = midChild;
+            if ((unsigned)tailIdx < 0x19) sub_140ecc140(newNode, splitIdx, fullNode, splitIdx + 0x19, 0x19 - splitIdx);
+        } else {
+            sub_140ecc140(newNode, splitIdx, fullNode, splitIdx + 0x19, 0x19 - splitIdx);
+        }
+    }
+    newNode->unk3FC = 0x19;
+    fullNode->unk3FC = 0x19;
+    newNode->unk258 = pushedChild;
+}

@@ -1,0 +1,56 @@
+// name: SideBar::UpdateScrollTarget  // src: GUESS (confidence: medium) (computes clamped scroll target, toggles ArrowScroller visibility, starts scroll interpolation fields)
+// Scrolls list up by one item step and updates ArrowScroller visibility and scroll interpolation.
+#include <stdint.h>
+#include "types/SideBar.h"
+// Opaque_1415c1cc0_extraArg: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_1415c1cc0_extraArg;
+
+extern "C" void sub_1415c1cc0(unsigned int code, const void* a2, void* a3, void* a4);
+extern "C" char vtbl_141b59b80[];
+extern "C" char str_141b58fa0[];
+
+namespace {
+struct ArrowScroller {  // src: GUESS (medium) (scroller object with visibility flag and vtable)
+    void** vftable;
+    bool visible;
+};
+
+__forceinline void SetScrollerVisible(ArrowScroller* s, bool vis) {
+    if ((char*)s->vftable == vtbl_141b59b80) {
+        s->visible = vis;
+    } else {
+        ((void(__fastcall*)(ArrowScroller*, bool))s->vftable[5])(s, vis);
+    }
+}
+}  // namespace
+
+extern "C" void sub_1415fbb70(SideBar* self /* src: GUESS (high) */) {
+    float target /* src: GUESS (medium) */ = self->unkA0 + self->unk88;
+    if (target > 0.0f) {
+        target = 0.0f;
+        SetScrollerVisible((ArrowScroller*)self->unkE8, false);
+    } else {
+        SetScrollerVisible((ArrowScroller*)self->unkF0, true);
+        SetScrollerVisible((ArrowScroller*)self->unkE8, true);
+        sub_1415c1cc0(3, str_141b58fa0, nullptr, nullptr);
+    }
+
+    if (target != self->unk88) {
+        float cur /* src: GUESS (medium) */ = self->unk80;
+        float dur /* src: GUESS (low) */ = 0.2f;
+        float start /* src: GUESS (low) */;
+        if (cur == target) {
+            dur = 0.0f;
+            start = target;
+        } else {
+            start = cur;
+        }
+        self->unk80 = start;
+        // clears the 64-bit field spanning unk94/unk98 in one store
+        *(uint64_t*)&self->unk94 = 0;
+        self->unk84 = cur;
+        self->unk88 = target;
+        self->unk90 = dur;
+        self->unk8C = 1;
+    }
+}

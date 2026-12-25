@@ -1,0 +1,8 @@
+// name: BSImagespaceShaderISDownsampleIgnoreBrightest::~BSImagespaceShaderISDownsampleIgnoreBrightest`adjustor{144}'  // src: GUESS (confidence: high) (slot 0 of BSImagespaceShaderISDownsampleIgnoreBrightest's vtable for its +0x90 subobject (RTTI); adjustor thunk: this-0x90 then jmp sub_1415089d0 = BSImagespaceShaderISDownsampleIgnoreBrightest::~BSImagespaceShaderISDownsampleIgnoreBrightest (deleting dtor))
+// Adjustor thunk (-0x90) to sub_1415089d0
+#include "types/BSImagespaceShaderISDownsampleIgnoreBrightest.h"
+#include "skd_derived.h"
+
+extern "C" BSImagespaceShaderISDownsampleIgnoreBrightest* sub_141507594(ImageSpaceEffect* a1, char a2) {
+    return (BSImagespaceShaderISDownsampleIgnoreBrightest*)SKD_DERIVED(BSImagespaceShaderISDownsampleIgnoreBrightest, a1)->DeletingDtor(a2);
+}

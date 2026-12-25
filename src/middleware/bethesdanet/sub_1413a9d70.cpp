@@ -1,0 +1,34 @@
+// name: bnet_std::Functional::CopyableCallable::Copy_1413a9d70  // src: GUESS (confidence: medium) (copies the stored value into a new callable, in the caller's buffer when it fits, and returns it)
+#include <windows.h>
+
+namespace {
+// Struct_1413a9d70_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1413a9d70_self {
+    unsigned char _pad_0[0x8];
+    void* unk08;  // 08
+};
+static_assert(sizeof(Struct_1413a9d70_self) == 0x10, "Struct_1413a9d70_self layout");
+}
+
+namespace {
+struct Holder {
+    void* p;
+    void (*fn)(void*);
+    ~Holder() {
+        if (fn) fn(p);
+    }
+};
+}
+
+extern "C" void* bnet_std_Functional_ctor_a6ed0(void* ret, void** key, void**, unsigned __int64);  // 1413a6ed0
+
+extern "C" void* sub_1413a9d70(Struct_1413a9d70_self* self, void** out, void** a3, unsigned __int64 a4) {
+    Holder h;
+    void* key = self->unk08;
+    void** r = (void**)bnet_std_Functional_ctor_a6ed0(&h, &key, a3, a4);
+    out[0] = r[0];
+    out[1] = r[1];
+    r[0] = 0;
+    r[1] = 0;
+    return out;
+}

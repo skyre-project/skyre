@@ -1,0 +1,49 @@
+// name: bnet::Uri::FindScheme  // src: GUESS (confidence: medium) (search UTF-16 string (ptr,len) for global needle; write match {ptr,index} to out struct)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_1413dc240: search UTF-16 string (ptr,len) for global needle; write match {ptr,index} to out struct
+#include <stddef.h>
+
+extern "C" int crt_memcmp(const void* a, const void* b, size_t n);  // 1415a9804
+extern "C" long long DAT_1420d6240;
+extern "C" void* DAT_1420d6238;
+
+namespace {
+struct StrRef {
+    char* p;
+    long long n;
+};
+}
+
+extern "C" StrRef* sub_1413dc240(StrRef* self /* src: GUESS (medium) */, StrRef* address /* src: GUESS (medium) */) {
+    long long textLength = address->n;
+    char* v4 = address->p;
+    char* cursor = address->p;
+    long long byteLength = 2 * textLength;
+    char* textEnd = address->p + 2 * textLength;
+    const void* v8 = DAT_1420d6238;
+    size_t v9 = (size_t)(2 * DAT_1420d6240);
+    long long markLength = (long long)(v9 >> 1);
+    if (textLength >= markLength) {
+        char* lastStart = textEnd - 2 * markLength;
+        if (!crt_memcmp(v4, DAT_1420d6238, v9))
+            goto found;
+        while (cursor != lastStart) {
+            cursor += 2;
+            if (!crt_memcmp(cursor, v8, v9))
+                goto found;
+        }
+    }
+    cursor = textEnd;
+found:
+    char* copy = nullptr;
+    long long schemeLength;
+    if (cursor == v4 + byteLength)
+        schemeLength = 0;
+    else
+        schemeLength = (cursor - v4) >> 1;
+    if (cursor != v4 + byteLength)
+        copy = v4;
+    self->p = copy;
+    self->n = schemeLength;
+    return self;
+}

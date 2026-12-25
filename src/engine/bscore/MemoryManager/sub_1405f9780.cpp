@@ -1,0 +1,132 @@
+// name: CreationListRequestResponse::Create  // src: GUESS (confidence: medium) (builds ref-counted response object, hands shared_ptr pair to sub_1405f7ea0)
+// Builds a CreationListRequestResponse ref-counted object and hands a shared_ptr pair to sub_1405f7ea0.
+#include "types/Struct_1405fbd30.h"
+#include "types/MemoryManager.h"
+#include "types/NiRefObject.h"
+#include <windows.h>
+#include <intrin.h>
+
+namespace {
+// Struct_1405f9780_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1405f9780_owner {
+    unsigned char _pad_0[0x48];
+    unsigned char unk48[0x8];  // 48  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1405f9780_owner) == 0x50, "Struct_1405f9780_owner layout");
+}
+
+namespace {
+// Struct_1405f9780_req: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1405f9780_req {
+    void* unk00;                        // 00
+    int unk08;                          // 08
+    int unk0C;                          // 0C
+    int unk10;                          // 10
+    unsigned char _pad_14[0x4];
+    void* unk18;                        // 18
+    int unk20;                          // 20
+    unsigned char _pad_24[0x4];
+    int unk28;  // 28
+    unsigned char _pad_2C[0x4];
+    int unk30;                          // 30
+    int unk34;                          // 34
+    void* unk38;                        // 38
+    int unk40;                          // 40
+    unsigned char _pad_44[0x4];
+    unsigned char unk48[0x1];  // 48 only its address is used: extent unknown
+};
+static_assert(sizeof(Struct_1405f9780_req) == 0x50, "Struct_1405f9780_req layout");
+}
+
+namespace {
+// Struct_1405f9780_srcDesc: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1405f9780_srcDesc {
+    int unk00;  // 00
+    unsigned char _pad_4[0x4];
+    void* unk08;  // 08
+    unsigned char _pad_10[0x8];
+    int unk18;                          // 18
+    int unk1C;                          // 1C
+    void* unk20;                        // 20
+};
+static_assert(sizeof(Struct_1405f9780_srcDesc) == 0x28, "Struct_1405f9780_srcDesc layout");
+}
+
+extern "C" char DAT_141b58020[];
+extern "C" char DAT_1418ffec0[];
+extern "C" MemoryManager DAT_14369a810;
+extern "C" volatile int DAT_14369ac98;
+
+extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710: BSString::Set
+extern "C" char* BSTArray_ModListRecord_ctor(void* self, void* src);  // 1405fbd30
+#include <stdint.h>
+#include "global_names.h"  // global names
+struct MemoryManager;
+extern "C" void sub_1405f7ea0(void* self, void* pair);  // BSTaskPool::EnqueueRequest
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250: MemoryManager::GetThreadScrapHeap
+
+namespace {
+struct SharedPair {
+    void* a;
+    void* b;
+};
+struct RefGuard {
+    char* obj;  // src: GUESS (medium) (refcounted request object, released on scope exit)
+    RefGuard() : obj(0) {}
+    ~RefGuard() {
+        // Drop one strong ref; last strong ref runs the destructor vfunc, last weak ref frees.
+        if (obj && _InterlockedExchangeAdd((volatile long*)(obj + 8), -1) == 1) {
+            (*(void (**)(char*))(*(char**)obj))(obj);
+            if (_InterlockedExchangeAdd((volatile long*)(obj + 0xC), -1) == 1)
+                ((NiRefObject*)obj)->DeleteThis();
+        }
+    }
+};
+}
+
+extern "C" void sub_1405f9780(Struct_1405f9780_owner* owner /* src: GUESS (low) */, int flags /* src: GUESS (low) */,
+                              Struct_1405f9780_srcDesc* srcDesc /* src: GUESS (medium) */, Struct_1405fbd30* srcData /* src: GUESS (low) */) {
+    RefGuard g;
+    const char* defaultName = str_Empty_19;  // src: GUESS (medium) (fallback name string)
+    const char* name = str_Empty_19;  // src: GUESS (medium) (name from srcDesc, else default)
+    if (srcDesc->unk08)
+        name = (char*)srcDesc->unk08;
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
+    Struct_1405f9780_req* obj = (Struct_1405f9780_req*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x60, 0, 0);  // src: GUESS (medium) (new 0x60-byte request object)
+    Struct_1405f9780_req* req = obj;  // src: GUESS (medium) (request pointer, null if alloc failed)
+    SharedPair pair;  // src: GUESS (medium) (shared_ptr pair passed to sub_1405f7ea0)
+    char* ptrOut;  // src: GUESS (medium) (pair element pointing at ref-count block)
+    if (obj) {
+        obj->unk08 = 1;
+        obj->unk0C = 1;
+        obj->unk00 = std_Ref_count_obj_BNETRequester_CreationListRequestResponse_vftable;
+        pair.a = &obj->unk10;
+        obj->unk10 = srcDesc->unk00;
+        obj->unk18 = 0;
+        obj->unk20 = 0;
+        BSString_Set_0d710(&obj->unk18, name, 0);
+        req->unk28 = flags;
+        req->unk38 = 0;
+        req->unk40 = 0;
+        BSTArray_ModListRecord_ctor(&req->unk48, srcData);
+    } else {
+        req = 0;
+    }
+    g.obj = (char*)req;
+    ptrOut = (char*)&req->unk10;
+    req->unk30 = srcDesc->unk18;
+    req->unk34 = srcDesc->unk1C;
+    if (srcDesc->unk20)
+        defaultName = (char*)srcDesc->unk20;
+    BSString_Set_0d710(&req->unk38, defaultName, 0);
+    pair.a = 0;
+    pair.b = 0;
+    if (req) {
+        _InterlockedIncrement((volatile long*)&req->unk08);
+        ptrOut = (char*)&req->unk10;
+    }
+    pair.a = ptrOut;
+    pair.b = req;
+    sub_1405f7ea0(&owner->unk48, &pair);
+}

@@ -1,0 +1,20 @@
+// name: Setting_fCartRot1_Cart_AtExit  // src: EXE (the SettingT<INISettingCollection> at 14209e190 is the setting "fCartRot1:Cart")
+// sub_14174d3f0: store INISettingCollection vtable into global, virtual-dispatch on sub_14019d780() result, then sub_140fc2320 on the global.
+#include "types/Setting.h"
+#include "types/INISettingCollection.h"
+#include "global_names.h"  // global names
+struct Setting;
+extern "C" void* SettingT_INISettingCollection_InitCollection(void);  // 14019d780
+extern "C" char DAT_1417ee3f8[];
+extern "C" void* DAT_14209e190;
+
+extern "C" void sub_14174d3f0(void) {
+  try {
+    DAT_14209e190 = SettingT_INISettingCollection_vftable;
+    INISettingCollection* v0 = (INISettingCollection*)SettingT_INISettingCollection_InitCollection();
+    v0->RemoveSetting(&DAT_14209e190);
+    ((Setting*)&DAT_14209e190)->Destroy();
+  } catch (...) {
+    throw;
+  }
+}

@@ -1,0 +1,401 @@
+// name: PathBuilderOptimalLocation::BuildOptimalLocationPath  // src: LE_MAP (?BuildOptimalLocationPath@PathBuilderOptimalLocation@@YA_NABV?$BSTSmartPointer@VPathingRequestOptimalLocation@@UBSTSmartPointerIntrusiveRefCount@@@@ABV?$BSTSmartPointer@VBSPathingSolution@@UBSTSmartPointerIntrusiveRefCount@@@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// sub_140503a30: navmesh raycast / pathfinding query and fallback check
+#include "types/BSPathingCellManager.h"
+#include "types/Pathing.h"
+#include "types/NavMeshSearchMaxCost.h"
+#include <stdint.h>
+#include <intrin.h>
+#include <math.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140503a30_o: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140503a30_o {
+    unsigned char _pad_0[0x108];
+    float unk108;                       // 108
+    float unk10C;                       // 10C
+};
+static_assert(sizeof(Struct_140503a30_o) == 0x110, "Struct_140503a30_o layout");
+}
+
+// Opaque_140503a30_ctx: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_140503a30_ctx;
+
+// Opaque_140503a30_m1: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_140503a30_m1;
+
+// Opaque_140503a30_m2: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_140503a30_m2;
+
+// Opaque_140503a30_outObj: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_140503a30_outObj;
+
+namespace {
+// Struct_140503a30_a1_unk00: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_140503a30_a1::unk00; class not known)
+struct Struct_140503a30_a1_unk00 {
+    unsigned char _pad_0[0x10];
+    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140503a30_a1_unk00) == 0x18, "Struct_140503a30_a1_unk00 layout");
+}
+
+namespace {
+// Struct_140503a30_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140503a30_a1 {
+    Struct_140503a30_a1_unk00* unk00;  // 00
+};
+static_assert(sizeof(Struct_140503a30_a1) == 0x8, "Struct_140503a30_a1 layout");
+}
+
+namespace {
+// Struct_140503a30_m: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140503a30_m {
+    unsigned char _pad_0[0x10];
+    void* unk10;  // 10
+    unsigned char _pad_18[0x10];
+    void* unk28;  // 28
+};
+static_assert(sizeof(Struct_140503a30_m) == 0x30, "Struct_140503a30_m layout");
+}
+
+namespace {
+// Struct_140503a30_fallback: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140503a30_fallback {
+    unsigned char _pad_0[0x8];
+    void* unk08;  // 08
+    unsigned char _pad_10[0x8];
+    float unk18;                        // 18
+    float unk1C;                        // 1C
+    float unk20;                        // 20
+    unsigned char _pad_24[0x4];
+};
+static_assert(sizeof(Struct_140503a30_fallback) == 0x28, "Struct_140503a30_fallback layout");
+}
+
+namespace {
+// Struct_140503a30_lastElem: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140503a30_lastElem {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x8];
+    float unk10;                        // 10
+    float unk14;                        // 14
+    float unk18;                        // 18
+    unsigned char _pad_1C[0x4];
+};
+static_assert(sizeof(Struct_140503a30_lastElem) == 0x20, "Struct_140503a30_lastElem layout");
+}
+
+namespace {
+// Struct_140503a30_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140503a30_obj {
+    unsigned char _pad_0[0x10];
+    float unk10;                        // 10
+    float unk14;                        // 14
+    float unk18;                        // 18
+    unsigned char _pad_1C[0x3C];
+    float unk58;                        // 58
+    float unk5C;                        // 5C
+    float unk60;                        // 60
+    unsigned char _pad_64[0x9C];
+    float unk100;                       // 100
+    float unk104;                       // 104
+};
+static_assert(sizeof(Struct_140503a30_obj) == 0x108, "Struct_140503a30_obj layout");
+}
+
+namespace {
+struct ScrapArray {
+    void* unk0;
+    void* data;
+    uint32_t cap;
+    uint32_t pad14;
+    uint32_t size;
+    uint32_t pad1C;
+};
+}
+
+extern "C" NavMeshSearchMaxCost* NavMeshSearchMaxCost_ctor(void* self, void* a2, void* a3, void* a4);  // 1404f0140
+extern "C" void NavMeshSearchMaxCost_dtor(void** a);  // 1404f01c0
+extern "C" uint8_t NavMeshSearchMaxCost_BuildNodePath(char* a1, uint64_t* a2, char* a3, char* a4, char* a5);  // 1404f01e0
+extern "C" unsigned sub_1404fae40(char* a1, float* a2, void* a3);
+extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
+extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void*** obj, unsigned int n, unsigned int a);  // 140ce09f0
+extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
+extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);  // 140ce11f0
+extern "C" unsigned* BSPathingLocation_ctor_b6950(unsigned* param_1, unsigned* param_2, long long param_3, long long param_4);  // 1411b6950
+extern "C" void BSPathingLocation_dtor_b6ab0(void* self);  // 1411b6ab0
+extern "C" char BSPathingLocation_GetNavMeshAndTriangle_b6f20(char* self, void* unused, unsigned short* out);  // 1411b6f20
+extern "C" char* BSPathingLocation_GetCell(char* a);  // 1411b7070
+extern "C" bool BSPathingLocation_ResolveNavMeshInfo_b70b0(char* a);  // 1411b70b0
+extern "C" bool BSPathingLocation_ResolveToClosestNavmeshAndTriangle_b7580(char* a);  // 1411b7580
+extern "C" bool BSPathing_Pathfind(void* a1, void* a2, void* a3);  // 1411b9480
+extern "C" bool BSPathing_PathSmoother_SplitWaterAndLedges(void* a1, void* a2, void* a3, float* a4, float* a5, void* a6, void* a7);  // 1411becf0
+extern "C" void* ExpiredNavmeshesAutoReadLock_ctor(void* p1);  // 1411c1260
+extern "C" void ReleasePathingReadLock(void);  // 1411c1290
+extern "C" void BSPathingSolution_SetLoadedVirtualNodeIndices(char* a, char* b, char* c);  // 1411d7bc0
+extern "C" unsigned long long BSNavmesh_QNavmeshInfo(char* a);  // 1411deea0
+
+extern "C" void* vtbl_1417e1408;
+extern "C" void* vtbl_1417efb40;
+extern "C" uint32_t DAT_1417ed6c0[4];
+extern "C" float DAT_141824804;
+extern "C" float DAT_141b5bdb0;
+extern "C" float DAT_141b5be14;
+extern "C" float DAT_141b5be28;
+extern "C" Pathing* DAT_1431df208;
+extern "C" void* DAT_1431ec8d8;
+extern "C" void* DAT_1431eccb8;
+
+namespace {
+
+struct Vec3 {
+    float x, y, z;
+};
+
+struct RefObj {
+    void (**vtbl)(RefObj*, uint32_t);
+    volatile long refCount;
+};
+
+struct RefPtr {
+    RefObj* p;
+    __forceinline RefPtr() : p(nullptr) {}
+    __forceinline explicit RefPtr(RefObj* obj) : p(obj) {
+        if (obj) _InterlockedIncrement(&obj->refCount);
+    }
+    __forceinline ~RefPtr() {
+        if (p) {
+            if (_InterlockedExchangeAdd(&p->refCount, -1) == 1) {
+                p->vtbl[0](p, 1);
+            }
+        }
+    }
+};
+
+struct Guard75 {
+    char buf[16];
+    __forceinline Guard75() { ExpiredNavmeshesAutoReadLock_ctor(buf); }
+    __forceinline ~Guard75() { ReleasePathingReadLock(); }
+};
+
+struct Guard69 {
+    unsigned char buf[42];
+    unsigned char flag;
+    unsigned char pad[5];
+    __forceinline Guard69(void* pt, char* src) {
+        BSPathingLocation_ctor_b6950((unsigned*)buf, (unsigned*)pt, (long long)src, 0);
+    }
+    __forceinline ~Guard69() { BSPathingLocation_dtor_b6ab0(buf); }
+};
+
+struct ScrapAllocFunctor {
+    void* vtbl;
+    void* alloc;
+    __forceinline ScrapAllocFunctor(void* a) : vtbl(&vtbl_1417efb40), alloc(a) {}
+    __forceinline ~ScrapAllocFunctor() { vtbl = &vtbl_1417e1408; }
+};
+
+struct ScrapArrayGuard {
+    ScrapArray a;
+    __forceinline ScrapArrayGuard() {
+        a.unk0 = nullptr;
+        a.data = nullptr;
+        a.cap = 0;
+        BSTArrayBase_ctor((char*)&a.size);
+    }
+    __forceinline void reserve(uint32_t count, uint32_t elemSize) {
+        a.size = 0;
+        ScrapAllocFunctor fn(&a);
+        BSTArrayBase_InitialReserve(&a.size, (void***)&fn, count, elemSize);
+    }
+    __forceinline ~ScrapArrayGuard() {
+        if (a.data) {
+            BSScrapArrayAllocator_Deallocate(&a);
+            a.size = 0;
+        }
+        BSTArrayBase_dtor_e0ca0();
+    }
+};
+
+struct Guard72 {
+    void* q[35];
+    char* ptr198;
+    char pad[0x248 - 0x1A0];
+    float flt248;
+    char pad2[0x280 - 0x24C];
+    __forceinline Guard72(void* a2, void* a3, void* a4) {
+        NavMeshSearchMaxCost_ctor(q, a2, a3, a4);
+    }
+    __forceinline ~Guard72() {
+        NavMeshSearchMaxCost_dtor(q);
+    }
+};
+
+struct NodeInfo {
+    char* mesh;
+    uint16_t tri;
+    uint16_t pad1;
+    uint32_t pad2;
+    float cx, cy, cz;
+    uint32_t pad3;
+};
+
+}  // namespace
+
+extern "C" uint8_t sub_140503a30(Struct_140503a30_a1* a1, Struct_140503a30_a1* a2) {
+    uint8_t result = 0;
+    if (!BSPathingLocation_ResolveToClosestNavmeshAndTriangle_b7580((char*)&a1->unk00->unk10))
+        return result;
+
+    RefPtr meshRef;
+    uint16_t triIdx = 0xFFFF;
+    if (BSPathingLocation_GetNavMeshAndTriangle_b6f20((char*)&a1->unk00->unk10, &meshRef.p, &triIdx)) {
+        Struct_140503a30_obj* obj = (Struct_140503a30_obj*)a1->unk00;
+        float radius = (obj->unk104 + obj->unk100) * kFloat_0p5_copy3;
+        float* pos1 = &obj->unk10;
+        float x2 = obj->unk58;
+        float y2 = obj->unk5C;
+        float z2 = obj->unk60;
+        float dz = z2 - pos1[2];
+        float dy = y2 - pos1[1];
+        float dx = x2 - pos1[0];
+        float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dx * dx + dy * dy + dz * dz)));
+        float nx = 0.0f;
+        float ny, nz;
+        if (dist <= kFloat_1em6_copy2) {
+            ny = 0.0f;
+            nz = 0.0f;
+            dist = 0.0f;
+        } else {
+            float inv = kFloat_1_copy10 / dist;
+            nx = inv * dx;
+            ny = inv * dy;
+            nz = inv * dz;
+        }
+
+        Vec3 targetPos;
+        targetPos.x = x2 - nx * radius;
+        targetPos.y = y2 - ny * radius;
+        targetPos.z = z2 - nz * radius;
+
+        float rem = radius - dist;
+        __m128 mask = _mm_load_ss((const float*)kMask_AllA);
+        float absRem = _mm_cvtss_f32(_mm_and_ps(_mm_set_ss(rem), mask));
+
+        Vec3 hitPos;
+        *(uint64_t*)&hitPos.x = 0;
+        hitPos.z = 0.0f;
+
+        Pathing* mgr = Pathing_pInstance;
+        Opaque_140503a30_ctx* ctx = (Opaque_140503a30_ctx*)BSPathingLocation_GetCell((char*)pos1);
+        if (mgr->FindValidPositionOnNavmesh(ctx, &targetPos, &hitPos.x)) {
+            float hdz = hitPos.z - targetPos.z;
+            float hdy = hitPos.y - targetPos.y;
+            float hdx = hitPos.x - targetPos.x;
+            float hdistSq = hdx * hdx + hdy * hdy + hdz * hdz;
+            float remSqAbs = _mm_cvtss_f32(_mm_and_ps(_mm_set_ss(rem * rem), mask));
+            if (hdistSq <= remSqAbs) {
+                Guard75 g75;
+                Guard69 g69(&hitPos, (char*)&a1->unk00->unk10);
+
+                NodeInfo node;
+                Struct_140503a30_m* m = (Struct_140503a30_m*)meshRef.p;
+                node.mesh = (char*)m;
+                node.tri = triIdx;
+
+                uint16_t* triPtr = (uint16_t*)((char*)m->unk28 + ((size_t)triIdx << 4));
+                float* verts = (float*)m->unk10;
+                size_t i0 = (size_t)triPtr[0] * 3;
+                size_t i1 = (size_t)triPtr[1] * 3;
+                size_t i2 = (size_t)triPtr[2] * 3;
+                float third = kFloat_0p333333;
+                float cx = (verts[i1] + verts[i0] + verts[i2]) * third;
+                float cy = (verts[i1 + 1] + verts[i0 + 1] + verts[i2 + 1]) * third;
+                float cz = (verts[i1 + 2] + verts[i0 + 2] + verts[i2 + 2]) * third;
+                node.cx = cx;
+                node.cy = cy;
+                node.cz = cz;
+
+                Struct_140503a30_obj* curObj = (Struct_140503a30_obj*)a1->unk00;
+                Vec3 startPos;
+                startPos.x = curObj->unk10;
+                startPos.y = curObj->unk14;
+                startPos.z = curObj->unk18;
+
+                if (!BSPathingLocation_ResolveNavMeshInfo_b70b0((char*)g69.buf))
+                    g69.flag |= 2;
+
+                ScrapArrayGuard arr56;
+                void* navGlobal = BSPathingCellManager_pInstance;
+                absRem = absRem + absRem;
+                ((BSPathingCellManager*)navGlobal)->FindConnectedNavmeshesForLocation3(g69.buf, absRem, &arr56.a);
+
+                ScrapArrayGuard arr61;
+                Guard72 g72((char*)a1->unk00, &arr56.a, &arr61.a);
+
+                ScrapArrayGuard arr48;
+                arr48.reserve(0x20, 0x20);
+
+                ScrapArrayGuard arr53;
+                arr53.reserve(0x20, 0x18);
+
+                g72.flt248 = absRem;
+
+                Vec3 endPos;
+                *(uint64_t*)&endPos.x = 0;
+                endPos.z = 0.0f;
+
+                char* endMesh = nullptr;
+                float ex, ey, ez;
+                bool checkRange = true;
+
+                if (NavMeshSearchMaxCost_BuildNodePath((char*)g72.q, (uint64_t*)&node, (char*)g69.buf, (char*)&arr48.a, (char*)&arr53.a)) {
+                    Struct_140503a30_lastElem* lastElem = (Struct_140503a30_lastElem*)((char*)arr48.a.data + ((size_t)(arr48.a.size - 1) << 5));
+                    endMesh = (char*)lastElem->unk00;
+                    ex = lastElem->unk10;
+                    ey = lastElem->unk14;
+                    ez = lastElem->unk18;
+                    if (!(g69.flag & 2)) {
+                        ex = hitPos.x;
+                        ey = hitPos.y;
+                        ez = hitPos.z;
+                    }
+                } else if (arr48.a.size != 0) {
+                    Struct_140503a30_fallback* fallback = (Struct_140503a30_fallback*)g72.ptr198;
+                    endMesh = (char*)fallback->unk08;
+                    ex = fallback->unk18;
+                    ey = fallback->unk1C;
+                    ez = fallback->unk20;
+                } else {
+                    checkRange = false;
+                    Struct_140503a30_o* o = (Struct_140503a30_o*)a1->unk00;
+                    if (o->unk10C < dist) {
+                        RefPtr oRef((RefObj*)o);
+                        result = BSPathing_Pathfind(BSPathing_pInstance, &oRef.p, a2);
+                    }
+                }
+
+                if (checkRange) {
+                    endPos.x = ex;
+                    endPos.y = ey;
+                    endPos.z = ez;
+                    Struct_140503a30_o* o = (Struct_140503a30_o*)a1->unk00;
+                    float maxD = o->unk10C;
+                    float minD = o->unk108;
+                    float dSq = (ey - y2) * (ey - y2) + (ex - x2) * (ex - x2) + (ez - z2) * (ez - z2);
+                    if (dSq >= minD * minD && dSq <= maxD * maxD) {
+                        Opaque_140503a30_outObj* outObj = (Opaque_140503a30_outObj*)a2->unk00;
+                        Opaque_140503a30_m1* m1 = (Opaque_140503a30_m1*)BSNavmesh_QNavmeshInfo(node.mesh);
+                        sub_1404fae40((char*)outObj, &startPos.x, m1);
+                        outObj = (Opaque_140503a30_outObj*)a2->unk00;
+                        Opaque_140503a30_m2* m2 = (Opaque_140503a30_m2*)BSNavmesh_QNavmeshInfo(endMesh);
+                        sub_1404fae40((char*)outObj, &endPos.x, m2);
+                        BSPathingSolution_SetLoadedVirtualNodeIndices((char*)a2->unk00, nullptr, (char*)1);
+                        result = BSPathing_PathSmoother_SplitWaterAndLedges(BSPathing_pInstance, a1->unk00, a2->unk00, &startPos.x, &endPos.x, &arr48.a, &arr53.a);
+                    }
+                }
+            }
+        }
+    }
+    return result;
+}

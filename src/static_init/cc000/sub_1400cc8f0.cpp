@@ -1,0 +1,6 @@
+// name: StaticInit_Copy_1420be228_To_1420bf078  // src: GUESS (confidence: medium) (copies one global to another at start-up; no other use in our code)
+// sub_1400cc8f0 -- .CRT$XCU static initialiser (generated from the retail bytes by boothost/geninit.py): copy the qword DAT_1420be228 into DAT_1420bf078
+extern "C" unsigned long long DAT_1420be228;
+extern "C" unsigned long long DAT_1420bf078;
+
+extern "C" unsigned long long sub_1400cc8f0() { return DAT_1420bf078 = DAT_1420be228; }

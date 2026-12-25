@@ -1,0 +1,23 @@
+// name: bnet::Callback::`scalar deleting destructor'_141282ba0  // src: EXE (RTTI: vtable slot 0 of bnet::Callback<bnet::UniquePtr<>,bnet::HttpResponseInfo>)
+// sub_141282ba0: release two owned callbacks/pointers at +0x80/+0x8, optional sized free (0x4d0), return this
+#include "types/Struct_1412817b0.h"
+extern "C" void operator_delete_sized();  // 1415a743c
+
+extern "C" void* sub_141282ba0(void* a1, char a2) {
+    Struct_1412817b0* p = (Struct_1412817b0*)a1;
+    try {
+        void (*f1)(void*) = *(void (**)(void*))(&p->unk88);
+        if (f1)
+            f1(p->unk80);
+        p->unk80 = 0;
+        void (*f2)(void*) = *(void (**)(void*))(&p->unk10);
+        if (f2)
+            f2(p->unk08);
+        p->unk08 = 0;
+        if ((a2 & 1) != 0)
+            ((void (*)(void*, unsigned int))operator_delete_sized)(a1, 0x4d0u);
+    } catch (...) {
+        throw;
+    }
+    return a1;
+}

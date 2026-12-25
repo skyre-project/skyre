@@ -1,0 +1,51 @@
+// name: hkaNURBS::WithinTolerance  // src: FO4_PDB (order: between 140cb6b40 and 140cb6fe0; bytes alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 316, here 294)
+// Check all curve points against distance threshold
+#include <stdint.h>
+#include <intrin.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140cb6eb0_140cb1f30_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140cb6eb0_140cb1f30_el {
+    unsigned char unk00[0x10];  // 00
+};
+}
+
+extern "C" float DAT_1417ed698;
+extern "C" float hkaNURBS_ControlPoint_Dist(void* a1, float* a2);  // 140cb2350
+extern "C" float* hkaNURBS_CurvePoint_b3070(float* a1, unsigned int a2, int a3, void* a4, char** a5, float a6);  // 140cb3070
+extern "C" float hkaNURBS_ProjectPoint(int a1, int a2, __int64* a3, __int64* a4, float* a5, int a6, int a7, float a8, float a9);  // 140cb7f20
+
+extern "C" uint8_t* sub_140cb6eb0(
+    uint8_t* a1,
+    unsigned int a2,
+    int a3,
+    __int64* a4,
+    __int64* a5,
+    int a6,
+    char** a7,
+    float a8) {
+    int i = 0;
+    if (a6 >= 0) {
+        intptr_t offset = 0;
+        float tol = kFloat_0p0001;
+        while (true) {
+            char* base = *a7;
+            float* elem = (float*)&((Struct_140cb6eb0_140cb1f30_el*)base)[(intptr_t)i];
+            __m128 pt = _mm_loadu_ps((const float*)(base + offset));
+            float param = hkaNURBS_ProjectPoint(a2, a3, a5, a4, elem, 100, 10, tol, tol);
+            float evalBuf[4];
+            hkaNURBS_CurvePoint_b3070(evalBuf, a2, a3, a5, (char**)a4, param);
+            if (hkaNURBS_ControlPoint_Dist(&pt, evalBuf) > a8) {
+                *a1 = 0;
+                return a1;
+            }
+            ++i;
+            offset += 16;
+            if (i > a6)
+                break;
+        }
+    }
+    *a1 = 1;
+    return a1;
+}

@@ -1,0 +1,41 @@
+// name: hkpEaseConstraintsAction::SetEaseTime  // src: GUESS (confidence: low) (stores a float at +0x40, zeroes the int at +0x44, and resets a sub-object only when the float is zer)
+// sub_140c40e50: sets float at +0x40, zeroes +0x44, and calls sub_140c41140 if the float is 0.0f.
+
+namespace {
+// Struct_140c40e50_a1_3: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140c40e50_a1_3 {
+    unsigned char _pad_0[0x40];
+    float unk40;                        // 40
+    int unk44;                          // 44
+};
+static_assert(sizeof(Struct_140c40e50_a1_3) == 0x48, "Struct_140c40e50_a1_3 layout");
+}
+
+namespace {
+// Struct_140c40e50_a1_2: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140c40e50_a1_2 {
+    unsigned char _pad_0[0x48];
+    unsigned char unk48[0x10];          // 48  src: SHAPE (embedded object: address only)
+    long long unk58;                    // 58
+};
+static_assert(sizeof(Struct_140c40e50_a1_2) == 0x60, "Struct_140c40e50_a1_2 layout");
+}
+
+namespace {
+// Struct_140c40e50_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140c40e50_a1 {
+    unsigned char _pad_0[0x40];
+    float unk40;                        // 40
+    int unk44;                          // 44
+};
+static_assert(sizeof(Struct_140c40e50_a1) == 0x48, "Struct_140c40e50_a1 layout");
+}
+extern "C" void hkpEaseConstraintsAction_restoreLimits(void* a1, void* a2);  // 140c41140
+
+extern "C" void sub_140c40e50(Struct_140c40e50_a1_2* a1, float a2) {
+    (((Struct_140c40e50_a1_3*)a1)->unk40) = a2;
+    (((Struct_140c40e50_a1_3*)a1)->unk44) = 0;
+    if (a2 == 0.0f) {
+        hkpEaseConstraintsAction_restoreLimits(a1->unk48, &a1->unk58);
+    }
+}

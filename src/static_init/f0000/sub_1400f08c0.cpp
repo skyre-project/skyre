@@ -1,0 +1,81 @@
+// name: InitStaticPointerTable  // src: GUESS (confidence: medium) (CRT$XCU initialiser copying about 27 qwords from one global table DAT_1420d32f8 range into another D)
+// sub_1400f08c0 -- .CRT$XCU static initialiser, written from the original\'s instructions
+// (instruction-level translation; registers are locals, X16 = an xmm register)
+#include "skd_ints.h"
+extern "C" char DAT_1420d32f8[];
+extern "C" char DAT_1420d3300[];
+extern "C" char DAT_1420d3308[];
+extern "C" char DAT_1420d3310[];
+extern "C" char DAT_1420d3318[];
+extern "C" char DAT_1420d3320[];
+extern "C" char DAT_1420d3328[];
+extern "C" char DAT_1420d3330[];
+extern "C" char DAT_1420d3338[];
+extern "C" char DAT_1420d3340[];
+extern "C" char DAT_1420d3348[];
+extern "C" char DAT_1420d3350[];
+extern "C" char DAT_1420d3358[];
+extern "C" char DAT_1420d3360[];
+extern "C" char DAT_1420d3368[];
+extern "C" char DAT_1420d3370[];
+extern "C" char DAT_1420d3378[];
+extern "C" char DAT_1420d3380[];
+extern "C" char DAT_143340820[];
+extern "C" char DAT_143340828[];
+extern "C" char DAT_143340830[];
+extern "C" char DAT_143340838[];
+extern "C" char DAT_143340840[];
+extern "C" char DAT_143340848[];
+extern "C" char DAT_143340850[];
+extern "C" char DAT_143340858[];
+extern "C" char DAT_143340860[];
+extern "C" char DAT_143340868[];
+extern "C" char DAT_143340870[];
+extern "C" char DAT_143340878[];
+extern "C" char DAT_143340880[];
+extern "C" char DAT_143340888[];
+extern "C" char DAT_143340890[];
+extern "C" char DAT_143340898[];
+extern "C" char DAT_1433408a0[];
+extern "C" char DAT_1433408a8[];
+
+extern "C" unsigned long long sub_1400f08c0() {
+    u64 rax = 0;
+    rax = *(unsigned long long*)DAT_1420d32f8;
+    *(unsigned long long*)DAT_143340820 = rax;
+    rax = *(unsigned long long*)DAT_1420d3300;
+    *(unsigned long long*)DAT_143340828 = rax;
+    rax = *(unsigned long long*)DAT_1420d3308;
+    *(unsigned long long*)DAT_143340830 = rax;
+    rax = *(unsigned long long*)DAT_1420d3310;
+    *(unsigned long long*)DAT_143340838 = rax;
+    rax = *(unsigned long long*)DAT_1420d3318;
+    *(unsigned long long*)DAT_143340840 = rax;
+    rax = *(unsigned long long*)DAT_1420d3320;
+    *(unsigned long long*)DAT_143340848 = rax;
+    rax = *(unsigned long long*)DAT_1420d3328;
+    *(unsigned long long*)DAT_143340850 = rax;
+    rax = *(unsigned long long*)DAT_1420d3330;
+    *(unsigned long long*)DAT_143340858 = rax;
+    rax = *(unsigned long long*)DAT_1420d3338;
+    *(unsigned long long*)DAT_143340860 = rax;
+    rax = *(unsigned long long*)DAT_1420d3340;
+    *(unsigned long long*)DAT_143340868 = rax;
+    rax = *(unsigned long long*)DAT_1420d3348;
+    *(unsigned long long*)DAT_143340870 = rax;
+    rax = *(unsigned long long*)DAT_1420d3358;
+    *(unsigned long long*)DAT_143340878 = rax;
+    rax = *(unsigned long long*)DAT_1420d3368;
+    *(unsigned long long*)DAT_143340880 = rax;
+    rax = *(unsigned long long*)DAT_1420d3378;
+    *(unsigned long long*)DAT_143340888 = rax;
+    rax = *(unsigned long long*)DAT_1420d3350;
+    *(unsigned long long*)DAT_143340890 = rax;
+    rax = *(unsigned long long*)DAT_1420d3360;
+    *(unsigned long long*)DAT_143340898 = rax;
+    rax = *(unsigned long long*)DAT_1420d3370;
+    *(unsigned long long*)DAT_1433408a0 = rax;
+    rax = *(unsigned long long*)DAT_1420d3380;
+    *(unsigned long long*)DAT_1433408a8 = rax;
+    return rax;
+}

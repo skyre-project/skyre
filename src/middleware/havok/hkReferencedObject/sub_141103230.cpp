@@ -1,0 +1,56 @@
+// name: _SharedShapeData::setReplacement  // src: HAVOK_SDK (the callees / constants / strings it shares with a function of a neighbour's object 1.000, 2 matched callees agree; declared hkResult _SharedShapeData::setReplacement(hkpShape const *,hkpShape const *))
+// sub_141103230: find entry whose key matches at +0 or +8; replace its +8 value (releasing old) and return 0, else 1.
+
+namespace {
+// Struct_141103230_unk00: the fields this code uses; src: SHAPE (2 accesses, class not known)
+struct Struct_141103230_unk00 {
+    unsigned char _pad_0[0x8];
+    void* unk08;  // 08
+};
+}
+
+namespace {
+// Struct_141103230_v7: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
+struct Struct_141103230_v7 {
+    unsigned char _pad_0[0x8];
+    long long unk08;  // 08
+    unsigned char _pad_10[0x8];
+};
+static_assert(sizeof(Struct_141103230_v7) == 0x18, "Struct_141103230_v7 layout");
+}
+
+namespace {
+// Struct_141103230_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_141103230_self {
+    void* unk00;                        // 00
+    int unk08;                          // 08
+    unsigned char _pad_C[0x4];
+};
+static_assert(sizeof(Struct_141103230_self) == 0x10, "Struct_141103230_self layout");
+}
+struct RefObj;
+extern "C" void hkReferencedObject_AddReference(char* obj);  // 140aa26b0
+extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
+
+extern "C" int sub_141103230(Struct_141103230_self* self, long long key, RefObj* val) {
+    int v4 = 0;
+    long long v8 = 0;
+    long long n = self->unk08;
+    if (n <= 0)
+        return 1;
+    Struct_141103230_v7* v7 = (Struct_141103230_v7*)self->unk00;
+    while (*(long long*)v7 != key && v7->unk08 != key) {
+        ++v4;
+        ++v8;
+        ++v7;
+        if (v8 >= n)
+            return 1;
+    }
+    hkReferencedObject_AddReference((char*)val);
+    long long off = (long long)v4 * 0x18;
+    RefObj* old = *(RefObj**)&((Struct_141103230_unk00*)((char*)self->unk00 + off))->unk08;
+    if (old)
+        hkReferencedObject_RemoveReference(old);
+    *(RefObj**)&((Struct_141103230_unk00*)((char*)self->unk00 + off))->unk08 = val;
+    return 0;
+}

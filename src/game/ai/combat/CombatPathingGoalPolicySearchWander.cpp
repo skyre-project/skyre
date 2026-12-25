@@ -1,0 +1,379 @@
+// CombatPathingGoalPolicySearchWander: the methods of the class, one per function of the original (docs/code-layout.md).
+// Layout: types/CombatPathingGoalPolicySearchWander.h
+#include "types/CombatPathingGoalPolicySearchWander.h"
+#include "global_names.h"  // global names
+#include "types/BSHandleRefObject.h"
+#include "types/TESObjectREFR.h"
+#include "types/CombatNavmeshSearchT.h"
+#include "types/MemoryManager.h"
+#include "types/Struct_141202bd0.h"
+#include <intrin.h>
+#include <windows.h>
+#include <stdint.h>
+#include "types/BGSLoadGameBuffer.h"
+#include "polymorphic_object.h"
+#include "types/BSPathingLOSGridMap.h"
+#include "types/Struct_141202c70.h"
+namespace {
+// Struct_1408c9d50_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1408c9d50_entry {
+    void* unk00;                        // 00
+    unsigned short unk08;               // 08
+    unsigned char _pad_A[0x6];
+    float unk10;                        // 10
+    float unk14;                        // 14
+    float unk18;                        // 18
+};
+static_assert(sizeof(Struct_1408c9d50_entry) == 0x20, "Struct_1408c9d50_entry layout");
+}
+namespace {
+// Struct_1408c9d50_self_unk28: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_1408c9d50_self::unk28; class not known)
+struct Struct_1408c9d50_self_unk28 {
+    unsigned char _pad_0[0x168];
+    void* unk168;  // 168
+};
+static_assert(sizeof(Struct_1408c9d50_self_unk28) == 0x170, "Struct_1408c9d50_self_unk28 layout");
+}
+namespace {
+// Struct_1408c9d50_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1408c9d50_self {
+    unsigned char _pad_0[0x20];
+    void* unk20;                         // 20
+    Struct_1408c9d50_self_unk28* unk28;  // 28
+};
+static_assert(sizeof(Struct_1408c9d50_self) == 0x30, "Struct_1408c9d50_self layout");
+}
+namespace {
+// Struct_1408c9d50_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1408c9d50_node {
+    unsigned int unk00;                 // 00
+    unsigned int unk04;                 // 04
+    void* unk08;                        // 08
+};
+static_assert(sizeof(Struct_1408c9d50_node) == 0x10, "Struct_1408c9d50_node layout");
+}
+namespace {
+// Struct_1408c9d50_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1408c9d50_table {
+    unsigned char _pad_0[0xC];
+    unsigned int unk0C;  // 0C
+    unsigned char _pad_10[0x8];
+    void* unk18;  // 18
+    unsigned char _pad_20[0x8];
+    void* unk28;                        // 28
+    void* unk30;                        // 30
+    unsigned char _pad_38[0x18];
+    unsigned int unk50;  // 50
+    unsigned char _pad_54[0x4];
+};
+static_assert(sizeof(Struct_1408c9d50_table) == 0x58, "Struct_1408c9d50_table layout");
+}
+extern "C" void BSCRC32_CRC_4Bytes(void* out, unsigned long long key);
+extern "C" float DAT_1420a3b80;
+struct MemoryManager;
+namespace {
+// Struct_1408c9eb0_hostNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1408c9eb0_hostNode {
+    unsigned char _pad_0[0xE0];
+    unsigned char unkE0[0x8];  // E0  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1408c9eb0_hostNode) == 0xE8, "Struct_1408c9eb0_hostNode layout");
+}
+namespace {
+// Struct_1408c9eb0_smartPtr: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1408c9eb0_smartPtr {
+    unsigned char _pad_0[0x160];
+    char* unk160;  // 160
+};
+static_assert(sizeof(Struct_1408c9eb0_smartPtr) == 0x168, "Struct_1408c9eb0_smartPtr layout");
+}
+namespace {
+// Struct_1408c9eb0_rec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1408c9eb0_rec {
+    unsigned char _pad_0[0x10];
+    float unk10;                        // 10
+    float unk14;                        // 14
+    float unk18;                        // 18
+    unsigned char _pad_1C[0x4];
+};
+static_assert(sizeof(Struct_1408c9eb0_rec) == 0x20, "Struct_1408c9eb0_rec layout");
+}
+namespace {
+// Struct_1408c9eb0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1408c9eb0_self {
+    unsigned char _pad_0[0x8];
+    void* unk08;                        // 08
+    float unk10;                        // 10
+    float unk14;                        // 14
+    float unk18;                        // 18
+    unsigned char _pad_1C[0x4];
+    void* unk20;                        // 20
+    void* unk28;                        // 28
+};
+static_assert(sizeof(Struct_1408c9eb0_self) == 0x30, "Struct_1408c9eb0_self layout");
+}
+namespace {
+// Struct_1408c9eb0_xform: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1408c9eb0_xform {
+    unsigned char _pad_0[0x40];
+    float unk40;                        // 40
+    float unk44;                        // 44
+    float unk48;                        // 48
+    unsigned char _pad_4C[0x24];
+    float unk70;  // 70
+    unsigned char _pad_74[0x4];
+};
+static_assert(sizeof(Struct_1408c9eb0_xform) == 0x78, "Struct_1408c9eb0_xform layout");
+}
+extern "C" bool sub_14018ff80(void* handle, void* out);
+extern "C" float BSRandom_Float(float a, float b);
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
+extern "C" void operator_delete_sized(void* block, unsigned long long size);
+extern "C" void* BSTSmartPointer_CombatSearchVolume_assign(void* a, void* b);
+extern "C" char* BSPathingLOSMap_ctor(void* obj, void* triple, float r);
+extern "C" long long BSPathingLOSMap_dtor(void* obj);
+extern "C" char BSPathingLOSGridMap_SetLOSMapFromSeenTriangles(void* obj, void* slot);
+extern "C" int DAT_14369ac98;
+extern "C" MemoryManager DAT_14369a810;
+extern "C" char DAT_141b5c730[];
+namespace {
+// Struct_1408ca110_self: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1408ca110_self {
+    unsigned char _pad_0[0x10];
+    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1408ca110_self) == 0x18, "Struct_1408ca110_self layout");
+}
+// Opaque_1408ca110_self: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_1408ca110_self;
+namespace {
+}
+namespace {
+// Struct_1408ce940_dstRc: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1408ce940_dstRc {
+    char* unk00;  // 00
+    unsigned char _pad_8[0x78];
+    int unk80;  // 80
+    unsigned char _pad_84[0x4];
+};
+static_assert(sizeof(Struct_1408ce940_dstRc) == 0x88, "Struct_1408ce940_dstRc layout");
+}
+namespace {
+// Struct_1408ce940_srcRc: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1408ce940_srcRc {
+    unsigned char _pad_0[0x80];
+    int unk80;  // 80
+};
+static_assert(sizeof(Struct_1408ce940_srcRc) == 0x84, "Struct_1408ce940_srcRc layout");
+}
+namespace {
+}
+namespace {
+// Struct_1408cfb00_tlsBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1408cfb00_tlsBlock {
+    unsigned char _pad_0[0x2A08];
+    int unk2A08;  // 2A08
+    unsigned char _pad_2A0C[0x4];
+};
+static_assert(sizeof(Struct_1408cfb00_tlsBlock) == 0x2A10, "Struct_1408cfb00_tlsBlock layout");
+}
+extern "C" int DAT_14369a278;
+extern "C" int DAT_1432556e8;
+extern "C" int DAT_1432556e4;
+extern "C" char DAT_141964bc8[];
+extern "C" int BSCRC32_GenerateCRC_e2240(void* out, const char* s, int mode);
+extern "C" void crt_Init_thread_footer(void* guard);
+extern "C" void crt_Init_thread_header(void* guard);
+
+// sub_1408c9d50  name: CombatPathingGoalPolicySearchWander::IsGoal  // src: LE_MAP (?IsGoal@CombatPathingGoalPolicySearchWander@@QAE?AW4RESULT@CombatPathingGoalPolicy@@ABUBSFastNavmeshTriLocation@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// sub_1408c9d50: squared-distance gate, then hashed lookup of a keyed entry; returns 0/1/2.
+int CombatPathingGoalPolicySearchWander::IsGoal(void* entry__p) {
+    SKD_FN(1408c9d50);
+    Struct_1408c9d50_self* self /* src: GUESS (high) */ = (Struct_1408c9d50_self*)this;
+    Struct_1408c9d50_entry* entry /* src: GUESS (medium) */ = (Struct_1408c9d50_entry*)entry__p;
+    float* target = (float*)self->unk28->unk168;  // src: GUESS (medium)
+    float dy = entry->unk14 - target[5];
+    float dx = entry->unk10 - target[4];
+    float dz = entry->unk18 - target[6];
+    float distSq = (dy * dy + dx * dx) + dz * dz;  // src: GUESS (high)
+    // Outside the gate radius: nothing to do.
+    if (distSq <= fCombatSearchWanderDistance * fCombatSearchWanderDistance)
+        return 0;
+    Struct_1408c9d50_table* table = (Struct_1408c9d50_table*)self->unk20;  // src: GUESS (medium)
+    if (!table)
+        return 1;
+    unsigned short flags = entry->unk08;  // src: GUESS (low)
+    unsigned key = (*(unsigned (**)(void*))(*(char**)entry->unk00 + 8))(entry->unk00);  // src: GUESS (medium)
+    int hash;  // src: GUESS (medium)
+    BSCRC32_CRC_4Bytes(&hash, key);
+    char* buckets = (char*)table->unk28;  // src: GUESS (medium)
+    if (!buckets)
+        return 2;
+    unsigned long long bucketIndex = (unsigned long long)(table->unk0C - 1) & (unsigned long long)(unsigned)hash;  // src: GUESS (medium)
+    Struct_1408c9d50_node* node = (Struct_1408c9d50_node*)(buckets + 0x10 * bucketIndex);  // src: GUESS (medium)
+    if (!node->unk08)
+        return 2;
+    // Walk the collision chain until the key matches or we wrap to the sentinel.
+    while (node->unk00 != key) {
+        node = (Struct_1408c9d50_node*)node->unk08;
+        if ((char*)node == (char*)table->unk18)
+            return 2;
+    }
+    unsigned index = node->unk04 + (unsigned)flags;  // src: GUESS (low)
+    if (index < table->unk50 && *(unsigned char*)((char*)table->unk30 + index) != 0x7f)
+        return 1;
+    return 2;
+}
+
+// sub_1408c9eb0  name: CombatPathingGoalPolicySearchWander::Setup  // src: LE_MAP (?Setup@CombatPathingGoalPolicySearchWander@@QAEXPAVCombatNavmeshSearch@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// sub_1408c9eb0: updates self cached handle/transform state from node (scene node), returns node->+0x168 record.
+void* CombatPathingGoalPolicySearchWander::Setup(CombatNavmeshSearchT* node /* src: GUESS (medium) */) {
+    SKD_FN(1408c9eb0);
+    Struct_1408c9eb0_self* self /* src: GUESS (medium) */ = (Struct_1408c9eb0_self*)this;
+    char* newObj = 0;  // src: GUESS (medium)
+    if (!self->unk08) {
+        TESObjectREFR* handleOut = 0;  // src: GUESS (medium)
+        sub_14018ff80(self, &handleOut);
+        TESObjectREFR* smartPtr = handleOut;  // src: GUESS (medium)
+        if (smartPtr) {
+            void** hostRec = (void**)((Struct_1408c9eb0_smartPtr*)smartPtr)->unk160;  // src: GUESS (low)
+            if (hostRec) {
+                Struct_1408c9eb0_hostNode* hostNode = (Struct_1408c9eb0_hostNode*)*hostRec;  // src: GUESS (low)
+                if (hostNode)
+                    BSTSmartPointer_CombatSearchVolume_assign(&self->unk08, &hostNode->unkE0);
+            }
+        }
+        if (smartPtr) {
+            BSHandleRefObject* ptrBase = &static_cast<BSHandleRefObject&>(*smartPtr);  // src: GUESS (low)
+            // release the smart pointer's refcount; destroy at last reference
+            if ((_InterlockedExchangeAdd((volatile long*)&smartPtr->_refCount, -1) - 1 & 0x3FF) == 0)
+                ptrBase->DeleteThis();
+        }
+    }
+    if (self->unk08) {
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
+        Struct_141202bd0* obj = (Struct_141202bd0*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x78, 0, 0);  // src: GUESS (medium)
+        if (obj) {
+            Struct_1408c9eb0_xform* xform = (Struct_1408c9eb0_xform*)self->unk08;  // src: GUESS (medium)
+            float tri[3];  // src: GUESS (medium)
+            tri[0] = xform->unk40;
+            tri[1] = xform->unk44;
+            tri[2] = xform->unk48;
+            newObj = BSPathingLOSMap_ctor(obj, tri, xform->unk70);  // retail xmm2 = [xform+0x70]
+        }
+        char* oldObj = (char*)self->unk20;  // src: GUESS (medium)
+        if (newObj != oldObj) {
+            if (newObj)
+                _InterlockedIncrement((volatile long*)(newObj + 0x70));
+            self->unk20 = newObj;
+            // release the previous object; destroy at last reference
+            if (oldObj && _InterlockedExchangeAdd((volatile long*)(oldObj + 0x70), -1) == 1) {
+                BSPathingLOSMap_dtor(oldObj);
+                operator_delete_sized(oldObj, 0x78);
+            }
+        }
+        BSPathingLOSGridMap_SetLOSMapFromSeenTriangles(self->unk08, &self->unk20);
+    }
+    float epsilon = fCombatSearchWanderDistance;  // src: GUESS (low)
+    float negEps = -epsilon;  // src: GUESS (low)
+    float dy = BSRandom_Float(negEps, epsilon);  // src: GUESS (low)
+    float dx = BSRandom_Float(negEps, epsilon);  // src: GUESS (low)
+    Struct_1408c9eb0_rec* rec = (Struct_1408c9eb0_rec*)node->request;  // src: GUESS (medium)
+    self->unk10 = dx + rec->unk10;
+    self->unk14 = dy + rec->unk14;
+    self->unk18 = rec->unk18;
+    self->unk28 = node;
+    return rec;  // src: GUESS (low)
+}
+
+// sub_1408ca110  name: CombatPathingGoalPolicySearchWander::LoadGame  // src: FO4_PDB (?LoadGame@CombatPathingGoalPolicySearchWander@@QEAAXPEAVBGSLoadGameBuffer@@@Z, matched within its source file (tools: small pool), confidence: medium: score 11.4, gap 5.7)
+// sub_1408ca110: calls sub_140442b40(a2,a1), then tail-calls sub_140637e70(a2, a1+0x10, 12).
+// sub_140637e70 is BGSLoadGameBuffer::LoadDataEndian per known names; it reads 12 bytes into self+0x10.
+void CombatPathingGoalPolicySearchWander::LoadGame(BGSLoadGameBuffer* loadBuffer /* src: GUESS (low) */) {
+    SKD_FN(1408ca110);
+    Opaque_1408ca110_self* self /* src: GUESS (low) */ = (Opaque_1408ca110_self*)this;
+    loadBuffer->LoadFormID_140442b40((unsigned int*)self);
+    // 12 bytes = one 3-float vector field, read straight into self+0x10
+    return loadBuffer->LoadDataEndian(((Struct_1408ca110_self*)self)->unk10, 12u);
+}
+
+// sub_1408ce880  name: CombatPathingGoalPolicySearchWander::~CombatPathingGoalPolicySearchWander  // src: FO4_PDB (??1CombatPathingGoalPolicySearchWander@@QEAA@XZ, matched within its source file (tools: small pool), confidence: medium: score 13.4, gap 8.1)
+long long CombatPathingGoalPolicySearchWander::Destruct_1408ce880() {
+    SKD_FN(1408ce880);
+    CombatPathingGoalPolicySearchWander* self /* src: GUESS (low) */ = this;
+    long long result = 0;  // src: GUESS (medium) value of the last refcount decrement
+    Struct_141202c70* subA = (Struct_141202c70*)self->unk20;  // src: GUESS (low) first refcounted sub-object
+    if (subA) {
+        result = (unsigned int)_InterlockedExchangeAdd((volatile long*)&subA->unk70, -1);
+        if ((int)result == 1) {
+            BSPathingLOSMap_dtor(subA);
+            operator_delete_sized(subA, 0x7a);  // retail frees (p, size); this was sub_1415a743c() with no arguments
+        }
+    }
+    BSPathingLOSGridMap* subB = (BSPathingLOSGridMap*)self->unk08;  // src: GUESS (low) second refcounted sub-object [retyped subB -> BSPathingLOSGridMap: GUESS (confidence: medium), read off the code]
+    if (subB) {
+        // last reference: tail-call the object's virtual slot 0 (destructor-style release)
+        if (_InterlockedExchangeAdd((volatile long*)&subB->refCount, -1) == 1)
+            return (long long)((PolymorphicObject*)subB)->DeletingDtor(1);
+    }
+    return result;
+}
+
+// sub_1408ce940  name: CombatPathingGoalPolicySearchWander::operator=  // src: FO4_PDB (CombatPathingGoalPolicySearchWander::operator=, grow rv6 G1)
+char* CombatPathingGoalPolicySearchWander::sub_1408ce940(void* src__p) {
+    SKD_FN(1408ce940);
+    CombatPathingGoalPolicySearchWander* dst /* src: GUESS (high) */ = this;
+    CombatPathingGoalPolicySearchWander* src /* src: GUESS (high) */ = (CombatPathingGoalPolicySearchWander*)src__p;
+    long neg = -1;  // src: GUESS (high) (decrement delta for _InterlockedExchangeAdd)
+    dst->unk00 = src->unk00;
+    Struct_1408ce940_srcRc* srcRc = (Struct_1408ce940_srcRc*)src->unk08;  // src: GUESS (medium)
+    Struct_1408ce940_dstRc* dstRc = (Struct_1408ce940_dstRc*)dst->unk08;  // src: GUESS (medium)
+    if ((char*)srcRc != (char*)dstRc) {
+        if (srcRc)
+            _InterlockedIncrement((volatile long*)&srcRc->unk80);
+        dst->unk08 = srcRc;
+        if (dstRc && _InterlockedExchangeAdd((volatile long*)&dstRc->unk80, neg) == 1)
+            ((PolymorphicObject*)dstRc)->DeletingDtor(1);
+    }
+    dst->unk10 = src->unk10;
+    dst->unk14 = src->unk14;
+    dst->unk18 = src->unk18;
+    Struct_141202c70* srcRc2 = (Struct_141202c70*)src->unk20;  // src: GUESS (medium)
+    Struct_141202c70* dstRc2 = (Struct_141202c70*)dst->unk20;  // src: GUESS (medium)
+    if (srcRc2 != dstRc2) {
+        if (srcRc2)
+            _InterlockedIncrement((volatile long*)&srcRc2->unk70);
+        dst->unk20 = srcRc2;
+        if (dstRc2 && _InterlockedExchangeAdd((volatile long*)&dstRc2->unk70, neg) == 1) {
+            BSPathingLOSMap_dtor(dstRc2);
+            int code = neg + 0x77;  // src: GUESS (low) (constant offset passed to callee)
+            operator_delete_sized(dstRc2, code);
+        }
+    }
+    dst->unk28 = src->unk28;
+    return (char*)dst;  // src: GUESS (low)
+}
+
+// sub_1408cfb00  name: CombatPathingGoalPolicySearchWander::GetClassType  // src: LE_MAP (?GetClassType@CombatPathingGoalPolicySearchWander@@SAIXZ, LE matcher string_inl candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 3)
+// static
+int CombatPathingGoalPolicySearchWander::GetClassType() {
+    SKD_FN(1408cfb00);
+    try {
+        char* tlsSlots = (char*)__readgsqword(0x58);  // src: GUESS (high) (gs:0x58 is the TLS slot array)
+        Struct_1408cfb00_tlsBlock* tlsBlock = (Struct_1408cfb00_tlsBlock*)*(char**)(tlsSlots + (unsigned long long)(unsigned)g_tls_index * 8);  // src: GUESS (medium) (per-thread block for this module)
+        // Fast path: the per-thread generation already covers the guard.
+        if (CombatPathingGoalPolicySearchWander_GetClassType_guard <= tlsBlock->unk2A08)
+            return CombatPathingGoalPolicySearchWander_GetClassType_static_int;
+        crt_Init_thread_header(&CombatPathingGoalPolicySearchWander_GetClassType_guard);
+        if (CombatPathingGoalPolicySearchWander_GetClassType_guard != -1)
+            return CombatPathingGoalPolicySearchWander_GetClassType_static_int;
+        unsigned cachedId = 0;  // src: GUESS (medium) (out-param filled from the named string)
+        BSCRC32_GenerateCRC_e2240(&cachedId, str_CombatPathingGoalPolicySearchWander, 0);
+        CombatPathingGoalPolicySearchWander_GetClassType_static_int = cachedId;
+        crt_Init_thread_footer(&CombatPathingGoalPolicySearchWander_GetClassType_guard);
+        return CombatPathingGoalPolicySearchWander_GetClassType_static_int;
+    } catch (...) {
+        throw;
+    }
+}

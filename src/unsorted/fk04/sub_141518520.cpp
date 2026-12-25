@@ -1,0 +1,26 @@
+// name: ToggleFlagBit9IfType6  // src: GUESS (confidence: low) (checks type byte +0x2B == 6, then sets or clears bit 0x200 of dword +0x2C; the owning class is uncle)
+// sub_141518520: sets or clears bit 9 of the flags dword at +0x2C when byte +0x2B is 6, returning 1.
+#include <stdint.h>
+
+namespace {
+// Struct_141518520_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_141518520_a1 {
+    unsigned char _pad_0[0x2C];
+    unsigned int unk2C;  // 2C
+};
+static_assert(sizeof(Struct_141518520_a1) == 0x30, "Struct_141518520_a1 layout");
+}
+
+extern "C" int sub_141518520(Struct_141518520_a1* a1, bool a2) {
+    if ((uint8_t)((char*)a1)[0x2B] == 6) {
+        uint32_t flags = a1->unk2C;
+        if ((bool)((flags >> 9) & 1) != a2) {
+            if (a2)
+                a1->unk2C = flags | 0x200u;
+            else
+                a1->unk2C = flags & ~0x200u;
+            return 1;
+        }
+    }
+    return 1;
+}

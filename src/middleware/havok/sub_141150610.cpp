@@ -1,0 +1,51 @@
+// name: hkgpTriangulatorBase::EdgeDataPolicy::restoreBothEdgeData  // src: FO4_PDB (order: hkgpTriangulatorBase::EdgeDataPolicy<hkgpTriangulatorBase::DefaultEdgeData<hkContainerHeapAllocator> >::restoreBothEdgeData<hkgpTriangulatorType<hkContainerHeapAllocator,hkgpTriangulatorBase::VertexBase,hkgpTriangulatorBase::TriangleBase,hkgpTriangulatorBase::DefaultEdgeData<hkContainerHeapAllocator>,hkgpTriangulatorBase::SparseEdgeDataPolicy<hkgpTriangulatorBase::DefaultEdgeData<hkContainerHeapAllocator>,hkContainerHeapAllocator>,-1,4,15,0>,hkgpTriangulatorType<hkContainerHeapAllocator,hkgpTriangulatorBase::VertexBase,hkgpTriangulatorBase::TriangleBase,hkgpTriangulatorBase::DefaultEdgeData<hkContainerHeapAllocator>,hkgpTriangulatorBase::SparseEdgeDataPolicy<hkgpTriangulatorBase::DefaultEdgeData<hkContainerHeapAllocator>,hkContainerHeapAllocator>,-1,4,15,0>::Edge>; same size, bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 165, here 165)
+// sub_141150610: traverse up to 2 linked half-edges and conditionally invoke callback
+#include <stdint.h>
+#include <intrin.h>
+
+namespace {
+// Struct_141150610_ptr_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_141150610_ptr_h {
+    unsigned char _pad_0[0x28];
+    unsigned char unk28[0x8];  // 28
+};
+}
+
+namespace {
+// Struct_141150610_a4_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_141150610_a4_el {
+    unsigned char _pad_0[0x8];
+    unsigned char unk08[0x20];  // 08
+};
+}
+
+extern "C" void hkgpTriangulatorBase_EdgeData_Append_AtOffset_0x460(void* a, __int64 aw2, __int64 aw3);  // 141159270
+
+namespace {
+struct EdgeRef {
+    uint64_t ptr;
+    int32_t idx;
+    int32_t pad;
+};
+}
+
+struct Opaque_141150610_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
+extern "C" void sub_141150610(void* a1, Opaque_141150610_a2* a2, EdgeRef* a3, char* a4) {
+    (void)a1;
+    int i = 0;
+    char* p = a4;
+    do {
+        if (*p)
+            hkgpTriangulatorBase_EdgeData_Append_AtOffset_0x460(a2, (__int64)a3, (__int64)((char*)&((Struct_141150610_a4_el*)a4)[(int64_t)i].unk08[0]));
+        int64_t idx = a3->idx;
+        uint64_t link = ((uint64_t*)((Struct_141150610_ptr_h*)a3->ptr)->unk28)[idx];
+        if ((link & ~3ULL) == 0)
+            break;
+        ++i;
+        EdgeRef next;
+        next.ptr = link & ~3ULL;
+        next.idx = link & 3;
+        p += 0x28;
+        *(__m128i*)a3 = _mm_loadu_si128((const __m128i*)&next);
+    } while (i < 2);
+}

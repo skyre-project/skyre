@@ -1,0 +1,59 @@
+// name: PathStack_Pop  // src: GUESS (confidence: low) (decrements count at +0x78, emits a float record on underflow, else pops via sub_141613100 and return)
+// sub_141612ed0: decrement stack count at +0x78; if it goes negative, write a float record to a2, else pop via sub_141613100.
+#include "types/Struct_141612df0.h"
+
+namespace {
+// Struct_141612ed0_record_2: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_141612ed0_record_2 {
+    unsigned char _pad_0[0x14];
+    unsigned char unk14[0x4];  // 14  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_141612ed0_record_2) == 0x18, "Struct_141612ed0_record_2 layout");
+}
+
+namespace {
+// Struct_141612ed0_record: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_141612ed0_record {
+    float unk00;                        // 00
+    float unk04;                        // 04
+    float unk08;                        // 08
+    int unk0C;                          // 0C
+    int unk10;                          // 10
+    unsigned char _pad_14[0x4];
+};
+static_assert(sizeof(Struct_141612ed0_record) == 0x18, "Struct_141612ed0_record layout");
+}
+extern "C" unsigned long long SearchResultsPage_SetFocusIndex(void* a1, void* a2, int a3);  // 141613100
+
+extern "C" bool sub_141612ed0(Struct_141612df0* self /* src: GUESS (medium) */, Struct_141612ed0_record* record /* src: GUESS (medium) */) {
+    int stackCount = self->unk78;  // src: GUESS (medium)
+    int newCount = stackCount - 1;  // src: GUESS (medium)
+    if (newCount < 0) {
+        // Underflow: emit a float record from the current value and the per-step delta.
+        float savedX = record->unk00;  // src: GUESS (low)
+        int flags = 0x3E800000;  // src: GUESS (low)
+        float negDelta = -((float)stackCount * self->unk7C);  // src: GUESS (low)
+        float newX;  // src: GUESS (low)
+        if (record->unk00 == negDelta) {
+            flags = 0;
+            newX = -((float)stackCount * self->unk7C);
+        } else {
+            newX = record->unk00;
+        }
+        record->unk00 = newX;
+        *(unsigned long long*)((Struct_141612ed0_record_2*)record)->unk14 = 0;
+        record->unk04 = savedX;
+        record->unk08 = negDelta;
+        record->unk10 = flags;
+        record->unk0C = 1;
+        return true;
+    }
+    if (newCount != stackCount) {
+        unsigned int base = self->unk74;  // src: GUESS (low)
+        self->unk78 = newCount;
+        // Pop path: store the new count, then reposition via the focus-index helper.
+        SearchResultsPage_SetFocusIndex(self, record, base + 4 * (unsigned int)newCount);
+        stackCount = self->unk78;
+    }
+    return stackCount == 0;  // src: GUESS (low)
+}

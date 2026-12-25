@@ -1,0 +1,310 @@
+// name: BSScript::UnlinkedTypes::Function::ConvertFunction  // src: LE_MAP (?ConvertFunction@Function@UnlinkedTypes@BSScript@@QAE_NABVBSFixedStringCI@@000PBV?$BSTScrapHashMap@VBSFixedStringCI@@I@@AAVConvertTypeFunctor@123@PAV?$BSScrapArray@I@@AAVErrorLogger@3@AAV?$BSTSmartPointer@VIFunction@BSScript@@UBSTSmartPoint..., matched by unique string "%s.%s() is flagged as a non-normal function. Nat...")
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_1414d9830: builds the Papyrus native-function stub object for a function description a1 and stores it
+// (ref-counted) in *a10. a2/a3/a4/a5 point at the BSFixedString handles for the (return type, class, state, function)
+// names; a7 is the type resolver (vtable slot 8 maps a type-name handle to its type value), a9 the log.
+// If a1+0x10 is set it makes a NativeFunctionStub (0x50 bytes); otherwise it builds the full function record
+// (0x80 bytes via sub_1414e50c0), registers the parameter table in a1+0xA0 and hands back the displaced
+// local-variable table through a8.
+#include "polymorphic_object.h"
+#include "ref_release.h"
+#include "types/NiRefObject.h"
+#include "types/BSScript__IFunction.h"
+#include "types/MemoryManager.h"
+#include "types/BSScript__UnlinkedTypes__Function__ConvertTypeFunctor.h"
+#include "types/BSScript__ErrorLogger.h"
+#include "types/BSScript__Internal__ScriptFunction.h"
+#include "types/Struct_1414a1170.h"
+#include <intrin.h>
+#include "skd_ints.h"
+
+namespace {
+// Struct_1414d9830_a10: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_1414d9830_a10 {
+    unsigned char _pad_0[0x8];
+    unsigned char unk08[0x8];  // 08
+};
+}
+
+namespace {
+// Struct_1414d9830_data_el: the fields this code uses; src: SHAPE (3 accesses, class not known)
+struct Struct_1414d9830_data_el {
+    unsigned char unk00[0x10];  // 00
+};
+}
+
+namespace {
+// Struct_1414d9830_unk41: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_1414d9830_unk41 {
+    unsigned char _pad_0[0x3];
+    unsigned char unk03;  // 03
+};
+}
+
+namespace {
+// Struct_1414d9830_v19: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1414d9830_v19 {
+    unsigned char _pad_0[0x40];
+    unsigned char unk40[0x1];           // 40  src: SHAPE (embedded object: address only)
+    unsigned char unk41[0x7];           // 41  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1414d9830_v19) == 0x48, "Struct_1414d9830_v19 layout");
+}
+
+namespace {
+// Struct_1414d9830_rec: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1414d9830_rec {
+    unsigned char _pad_0[0x8];
+    unsigned char unk08[0x8];  // +08
+    unsigned char unk10[0x8];  // +10
+    unsigned char unk18[0x18];          // 18  src: SHAPE (embedded object: address only)
+    unsigned char unk30;                // 30
+    unsigned char _pad_31[0x3];
+    int unk34;                          // 34
+    int unk38;                          // 38
+    unsigned char _pad_3C[0x4];
+    unsigned char unk40[0x8];  // +40
+    unsigned char unk48[0x10];  // +48
+    unsigned char unk58[0x8];  // +58
+    unsigned char unk60[0x8];           // 60  src: SHAPE (embedded object: address only)
+    unsigned char unk68[0x8];           // 68  src: SHAPE (embedded object: address only)
+    int unk70;                          // 70
+    int unk74;                          // 74
+};
+static_assert(sizeof(Struct_1414d9830_rec) == 0x78, "Struct_1414d9830_rec layout");
+}
+
+namespace {
+// Struct_1414d9830_v30: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1414d9830_v30 {
+    unsigned long long unk00;           // 00
+    unsigned long long unk08;           // 08
+    int unk10;                          // 10
+    unsigned char _pad_14[0x4];
+    int unk18;  // 18
+    unsigned char _pad_1C[0x4];
+};
+static_assert(sizeof(Struct_1414d9830_v30) == 0x20, "Struct_1414d9830_v30 layout");
+}
+
+extern "C" {
+long long* InputEvent_QUserEvent_7eed0();
+void* BSFixedString_ctor_b1040(void* dst, const void* src);  // BSFixedString copy-construct
+void* BSFixedString_assign_b11e0(void* dst, const void* src);  // BSFixedString assign
+void BSFixedString_Release(void* s);  // BSFixedString release
+void* BSScript_Internal_VDescTable_ctor(void* arr, unsigned n, unsigned extra);
+void* BSScript_ParameterArray_Init(void* arr);
+void* sub_1414dd140(void* dst, void* src);
+void BSScript_Internal_VDescTable_RemoveTable(void* arr);
+void* BSScript_Internal_StackIndexMap_ctor(void* dst, void* src);
+void BSScript_Internal_StackIndexMap_dtor(void* arr);
+void BSScript_UnlinkedTypes_InstructionStream_LookupVariables(long long tbl, void* params, void* tmp, long long a6, long long log, const char** cls,
+                                                              const char** fn);
+void BSScript_UnlinkedTypes_InstructionStream_BuildLinkedStreamAndClearSelf(long long tbl, void* rec);
+void* BSScript_Internal_ScriptFunction_CreationParameters_ctor(void* rec);
+void BSScript_ByteCode_PackedInstructionStream_dtor(void* p);
+void BSScrapArrayAllocator_Deallocate(void* arr);
+int crt_sprintf_s_18990(char* buf, unsigned long long size, const char* fmt, ...);
+void BSScript_FormatError_9b120(const char* src, int a, char* dst, unsigned size);
+#include <stdint.h>
+#include "global_names.h"  // global names
+struct MemoryManager;
+void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);
+
+extern int DAT_14369ac98;
+extern MemoryManager DAT_14369a810;
+extern char vtbl_141b2d150[];
+}
+
+typedef unsigned long long Q;
+
+namespace {
+struct TA {  // parameter table: entries are 16 bytes {BSFixedString name; type}
+    Q data;
+    unsigned short n;
+    unsigned short total;
+    unsigned pad;
+};
+
+__forceinline void StoreRef(Q* out, Q* newv) {
+    Q* cur = (Q*)*out;
+    if (newv != cur) {
+        if (newv) _InterlockedIncrement((volatile long*)&((BSScript__IFunction*)newv)->_refCount);
+        *out = (Q)newv;
+        if (cur) refs::Release((refs::CountedObject*)cur);
+    }
+}
+}  // namespace
+
+extern "C" unsigned char sub_1414d9830(Struct_1414a1170* self, long long* a2, s64* a3, void** a4, s64* a5,
+                                       long long a6, BSScript__UnlinkedTypes__Function__ConvertTypeFunctor* resolver /* src: GUESS (medium) type resolver from a7 [retyped vcall BSScript__UnlinkedTypes__Function__ConvertTypeFunctor: GUESS (confidence: medium), read off the code] */, Struct_1414d9830_v30* a8, BSScript__ErrorLogger* scriptErrorLogger, Q* a10) {
+    char Buffer[0x400];
+    char Msg[0x400];
+    Q outVal[2];  // src: GUESS (low) out-param of the resolver call
+    outVal[0] = 0;
+    unsigned char ok = resolver->ConvertVariableType(self, outVal);  // src: GUESS (low) result of type lookup
+    Q oldFunction = *a10;
+    if (oldFunction) {
+        *a10 = 0;
+        if (_InterlockedExchangeAdd((volatile long*)&((Struct_1414d9830_a10*)oldFunction)->unk08[0], -1) == 1) ((PolymorphicObject*)oldFunction)->DeletingDtor(1);
+    }
+    if (ok) {
+        unsigned unk38 = self->unk38;
+        TA* arr;
+        if (self->unk10) {
+            TA params;  // src: GUESS (medium) parameter table for native stub
+            BSScript_Internal_VDescTable_ctor(&params, unk38, 0);
+            Q v70;
+            BSFixedString_ctor_b1040(&v70, InputEvent_QUserEvent_7eed0());
+            unsigned index = 0;
+            while (index < params.n) {
+                Q* parameterEntry = (Q*)&((Struct_1414d9830_data_el*)params.data)[index];
+                BSFixedString_assign_b11e0(parameterEntry, (void*)(*(Q*)&self->unk28 + 8ull * index));
+                BSFixedString_assign_b11e0(&v70, (void*)(*(Q*)&self->unk48 + 8ull * index));
+                ok = resolver->ConvertVariableType(&v70, parameterEntry + 1);
+                ++index;
+                if (!ok) goto LABEL_24;
+            }
+            if (self->unk14) {
+                crt_sprintf_s_18990(Buffer, 0x400, "%s.%s() is flagged as a non-normal function. Native functions must be normal.",
+                                    (const char*)(*a3), (const char*)(*a5));
+                BSScript_FormatError_9b120(Buffer, 2, Msg, 0x400);
+                scriptErrorLogger->RecordError(Msg, 2);
+                ok = 0;
+            } else {
+                Q v41, v42, stateCopy, returnType;
+                unsigned char buffer[16];
+                unsigned char unk11;
+                int functionFlags;
+                Q docString;
+                BSFixedString_ctor_b1040(&v41, InputEvent_QUserEvent_7eed0());
+                BSFixedString_ctor_b1040(&v42, InputEvent_QUserEvent_7eed0());
+                BSFixedString_ctor_b1040(&stateCopy, InputEvent_QUserEvent_7eed0());
+                returnType = 0;
+                BSScript_ParameterArray_Init(buffer);
+                unk11 = 0;
+                functionFlags = 0;
+                BSFixedString_ctor_b1040(&docString, InputEvent_QUserEvent_7eed0());
+                BSFixedString_assign_b11e0(&v41, a5);
+                BSFixedString_assign_b11e0(&v42, a3);
+                BSFixedString_assign_b11e0(&stateCopy, a4);
+                returnType = outVal[0];
+                sub_1414dd140(buffer, &params);
+                unk11 = self->unk11;
+                functionFlags = self->unk18;
+                BSFixedString_assign_b11e0(&docString, (void*)&self->docString[0]);
+                if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
+                int* v18 = (int*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);
+                Struct_1414d9830_v19* object = (Struct_1414d9830_v19*)v18;
+                outVal[1] = (Q)v18;
+                if (v18) {
+                    v18[2] = 0;
+                    *(void**)v18 = vtbl_141b2d150;
+                    BSFixedString_ctor_b1040(v18 + 4, &v41);
+                    BSFixedString_ctor_b1040((int*)object + 6, &v42);
+                    BSFixedString_ctor_b1040((int*)object + 8, &stateCopy);
+                    *((Q*)object + 5) = returnType;
+                    BSScript_ParameterArray_Init((int*)object + 0xC);
+                    *((unsigned char*)object->unk40) = unk11;
+                    *((unsigned char*)object->unk41) = 0;
+                    *(int*)&((Struct_1414d9830_unk41*)object->unk41)->unk03 = functionFlags;
+                    BSFixedString_ctor_b1040((Q*)object + 9, &docString);
+                    sub_1414dd140((int*)object + 0xC, buffer);
+                } else {
+                    object = 0;
+                }
+                StoreRef(a10, (Q*)object);
+                BSFixedString_Release(&docString);
+                BSScript_Internal_VDescTable_RemoveTable(buffer);
+                BSFixedString_Release(&stateCopy);
+                BSFixedString_Release(&v42);
+                BSFixedString_Release(&v41);
+            }
+        LABEL_24:
+            BSFixedString_Release(&v70);
+            arr = &params;
+            BSScript_Internal_VDescTable_RemoveTable(arr);
+        } else {
+            TA params;  // src: GUESS (medium) parameter table for full record
+            BSScript_Internal_VDescTable_ctor(&params, unk38, self->unk78);
+            Q va;
+            BSFixedString_ctor_b1040(&va, InputEvent_QUserEvent_7eed0());
+            unsigned index = 0;
+            do {
+                if (index >= params.n) break;
+                Q* v25 = (Q*)&((Struct_1414d9830_data_el*)params.data)[index];
+                BSFixedString_assign_b11e0(v25, (void*)(*(Q*)&self->unk28 + 8ull * index));
+                BSFixedString_assign_b11e0(&va, (void*)(*(Q*)&self->unk48 + 8ull * index));
+                ok = resolver->ConvertVariableType(&va, v25 + 1);
+                ++index;
+            } while (ok);
+            Q v26 = 0;
+            if (ok) {
+                while ((unsigned)v26 < (unsigned)params.total - (unsigned)params.n) {
+                    Q* v27 = (Q*)&((Struct_1414d9830_data_el*)params.data)[(params.n + (unsigned)v26)];
+                    BSFixedString_assign_b11e0(v27, (void*)(8 * v26 + *(Q*)&self->unk68));
+                    BSFixedString_assign_b11e0(&va, (void*)(8 * v26 + *(Q*)&self->unk88));
+                    ok = resolver->ConvertVariableType(&va, v27 + 1);
+                    v26 = (unsigned)(v26 + 1);
+                    if (!ok) goto LABEL_47;
+                }
+                unsigned char buffer[0x18];
+                BSScript_Internal_StackIndexMap_ctor(buffer, &params);
+                s64* v28 = a5;
+                s64* v29 = a3;
+                BSScript_UnlinkedTypes_InstructionStream_LookupVariables((unsigned long long)&self->scrapHeap, &params, buffer, a6, (long long)scriptErrorLogger, (const char**)a3, (const char**)a5);
+                BSScript_Internal_StackIndexMap_dtor(buffer);
+                // function record (0x80 bytes)
+                unsigned char rec[0x80];  // src: GUESS (medium) function record being built
+                BSScript_Internal_ScriptFunction_CreationParameters_ctor(rec);
+                BSFixedString_assign_b11e0(rec + 0x00, v28);
+                BSFixedString_assign_b11e0((char*)&((Struct_1414d9830_rec*)rec)->unk08[0], v29);
+                BSFixedString_assign_b11e0((char*)&((Struct_1414d9830_rec*)rec)->unk10[0], a4);
+                *(Q*)((Struct_1414d9830_rec*)rec)->unk18 = outVal[0];
+                sub_1414dd140((char*)&((Struct_1414d9830_rec*)rec)->unk18[8], &params);
+                BSFixedString_assign_b11e0((char*)&((Struct_1414d9830_rec*)rec)->unk58[0], a2);
+                ((Struct_1414d9830_rec*)rec)->unk30 = self->unk11;
+                ((Struct_1414d9830_rec*)rec)->unk34 = self->unk14;
+                ((Struct_1414d9830_rec*)rec)->unk38 = self->unk18;
+                BSFixedString_assign_b11e0((char*)&((Struct_1414d9830_rec*)rec)->unk40[0], (void*)&self->docString[0]);
+                BSScript_UnlinkedTypes_InstructionStream_BuildLinkedStreamAndClearSelf((unsigned long long)&self->scrapHeap, (char*)&((Struct_1414d9830_rec*)rec)->unk48[0]);
+                Struct_1414d9830_v30* copy = a8;
+                if (copy) {
+                    int unk18 = copy->unk18;
+                    copy->unk18 = ((Struct_1414d9830_rec*)rec)->unk74;
+                    ((Struct_1414d9830_rec*)rec)->unk74 = unk18;
+                    Q unk00 = copy->unk00;
+                    copy->unk00 = *(Q*)((Struct_1414d9830_rec*)rec)->unk60;
+                    *(Q*)((Struct_1414d9830_rec*)rec)->unk60 = unk00;
+                    Q unk08 = copy->unk08;
+                    copy->unk08 = *(Q*)((Struct_1414d9830_rec*)rec)->unk68;
+                    *(Q*)((Struct_1414d9830_rec*)rec)->unk68 = unk08;
+                    int unk10 = copy->unk10;
+                    copy->unk10 = ((Struct_1414d9830_rec*)rec)->unk70;
+                    ((Struct_1414d9830_rec*)rec)->unk70 = unk10;
+                }
+                if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
+                BSScript__Internal__ScriptFunction* scriptFunction = (BSScript__Internal__ScriptFunction*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x80, 0, 0);
+                outVal[1] = (Q)scriptFunction;
+                if (scriptFunction) scriptFunction = scriptFunction->BSScript_Internal_ScriptFunction((char*)rec);
+                StoreRef(a10, (Q*)scriptFunction);
+                if (*(Q*)((Struct_1414d9830_rec*)rec)->unk68) {
+                    BSScrapArrayAllocator_Deallocate((char*)&((Struct_1414d9830_rec*)rec)->unk60[0]);
+                    ((Struct_1414d9830_rec*)rec)->unk74 = 0;
+                }
+                BSFixedString_Release((char*)&((Struct_1414d9830_rec*)rec)->unk58[0]);
+                BSScript_ByteCode_PackedInstructionStream_dtor((char*)&((Struct_1414d9830_rec*)rec)->unk48[0]);
+                BSFixedString_Release((char*)&((Struct_1414d9830_rec*)rec)->unk40[0]);
+                BSScript_Internal_VDescTable_RemoveTable((char*)&((Struct_1414d9830_rec*)rec)->unk18[8]);
+                BSFixedString_Release((char*)&((Struct_1414d9830_rec*)rec)->unk10[0]);
+                BSFixedString_Release((char*)&((Struct_1414d9830_rec*)rec)->unk08[0]);
+                BSFixedString_Release(rec + 0x00);
+            }
+        LABEL_47:
+            BSFixedString_Release(&va);
+            arr = &params;
+            BSScript_Internal_VDescTable_RemoveTable(arr);
+        }
+    }
+    return ok;  // src: GUESS (low)
+}

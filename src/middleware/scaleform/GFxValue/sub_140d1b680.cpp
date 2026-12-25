@@ -1,0 +1,186 @@
+// name: GHashSetBase<GHashNode<GASString,GPtr<GASObject>>>::Add  // src: GUESS (confidence: medium) (makes the table larger when needed and puts an entry into its chained place by the hash)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_140d1b680: hash-map insert/relink (0x20-byte entries), grows via sub_140d2f370 when load is high.
+#include "types/Struct_140d2f370.h"
+#include "types/Struct_140d1e7a0.h"
+#include <windows.h>
+
+namespace {
+// Struct_140d1b680_v11_el: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140d1b680_v11_el {
+    unsigned char unk00[0x10];          // 00  src: SHAPE (embedded object: address only)
+    long long unk10;                    // 10
+    unsigned char _pad_18[0x8];
+};
+static_assert(sizeof(Struct_140d1b680_v11_el) == 0x20, "Struct_140d1b680_v11_el layout");
+}
+
+namespace {
+// Struct_140d1b680_v17: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140d1b680_v17 {
+    unsigned char _pad_0[0x10];
+    int unk10;  // 10
+};
+static_assert(sizeof(Struct_140d1b680_v17) == 0x14, "Struct_140d1b680_v17 layout");
+}
+
+namespace {
+// Struct_140d1b680_unk18: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140d1b680_unk18 {
+    unsigned char _pad_0[0x14];
+    unsigned int unk14;  // 14
+};
+static_assert(sizeof(Struct_140d1b680_unk18) == 0x18, "Struct_140d1b680_unk18 layout");
+}
+
+namespace {
+// Struct_140d1b680_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140d1b680_v11 {
+    unsigned char _pad_0[0x8];
+    unsigned long long unk08;  // 08
+};
+static_assert(sizeof(Struct_140d1b680_v11) == 0x10, "Struct_140d1b680_v11 layout");
+}
+
+namespace {
+// Struct_140d1b680_k: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140d1b680_k {
+    unsigned char _pad_0[0x10];
+    int unk10;  // 10
+};
+static_assert(sizeof(Struct_140d1b680_k) == 0x14, "Struct_140d1b680_k layout");
+}
+
+namespace {
+// Struct_140d1b680_v12: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140d1b680_v12 {
+    unsigned char _pad_0[0x10];
+    long long unk10;                    // 10
+    void* unk18;                        // 18
+    long long unk20;                    // 20
+    long long unk28;                    // 28
+};
+static_assert(sizeof(Struct_140d1b680_v12) == 0x30, "Struct_140d1b680_v12 layout");
+}
+
+namespace {
+// Struct_140d1b680_v15: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140d1b680_v15 {
+    long long unk00;                    // 00
+    long long unk08;                    // 08
+};
+static_assert(sizeof(Struct_140d1b680_v15) == 0x10, "Struct_140d1b680_v15 layout");
+}
+
+namespace {
+// Struct_140d1b680_v20: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140d1b680_v20 {
+    unsigned char _pad_0[0x10];
+    long long unk10;                    // 10
+    long long unk18;                    // 18
+    long long unk20;                    // 20
+    long long unk28;                    // 28
+};
+static_assert(sizeof(Struct_140d1b680_v20) == 0x30, "Struct_140d1b680_v20 layout");
+}
+
+namespace {
+// Struct_140d1b680_v4: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140d1b680_v4 {
+    long long unk00;                    // 00
+    long long unk08;                    // 08
+};
+static_assert(sizeof(Struct_140d1b680_v4) == 0x10, "Struct_140d1b680_v4 layout");
+}
+extern "C" long long GHashSetBase_GHashNode_GASString_GPtr_GASObject_setRawCapacity(Struct_140d1e7a0* a1, void* a2, unsigned long long a3);  // 140d2f370
+extern "C" long long GHashNode_assign_1cd60(long long* a1, long long** a2);  // 140d1cd60
+
+extern "C" long long sub_140d1b680(Struct_140d1e7a0* self /* src: GUESS (medium) */, void* a2, long long** a3, unsigned long long a4) {
+    long long result;
+    Struct_140d2f370* unk00;
+    unsigned long long v8, unk08, slotIndex, sizeMask, freeIndex, naturalIndex;
+    Struct_140d2f370* tableData;
+    Struct_140d1b680_v12* occupiedEntry;
+    Struct_140d1b680_v20* freeEntry;
+    long long unk10, oldNode, v17, unk18, movedObject, movedNode, chainedObject, i;
+    Struct_140d2f370* newValue;
+    long long* chainLink;
+    Struct_140d1b680_k* k;
+    unk00 = self->unk00;
+    if (unk00) {
+        unk08 = unk00->unk08;
+        if (5ULL * (unsigned long long)unk00->unk00 <= (unsigned long long)(4 * unk08 + 4))
+            goto L6;
+        v8 = 2 * unk08 + 2;
+    } else {
+        v8 = 8;
+    }
+    GHashSetBase_GHashNode_GASString_GPtr_GASObject_setRawCapacity(self, a2, v8);
+L6:
+    slotIndex = (unsigned long long)self->unk00->unk08 & a4;
+    ++*(long long*)&self->unk00->unk00;
+    tableData = self->unk00;
+    occupiedEntry = (Struct_140d1b680_v12*)((Struct_140d1b680_v11_el*)tableData)[slotIndex].unk00;
+    unk10 = occupiedEntry->unk10;
+    if (unk10 == -2) {
+        occupiedEntry->unk10 = -1;
+        k = (Struct_140d1b680_k*)**a3;
+        occupiedEntry->unk18 = k;
+        ++k->unk10;
+        newValue = (Struct_140d2f370*)a3[1];
+        result = newValue->unk00;
+        occupiedEntry->unk20 = result;
+        v17 = newValue->unk08;
+        if (v17) {
+            result = (((Struct_140d1b680_v17*)v17)->unk10 + 1) & 0x8fffffff;
+            ((Struct_140d1b680_v17*)v17)->unk10 = result;
+            v17 = newValue->unk08;
+        }
+        occupiedEntry->unk28 = v17;
+    } else {
+        sizeMask = tableData->unk08;
+        freeIndex = slotIndex;
+        do {
+            freeIndex = sizeMask & (freeIndex + 1);
+        } while (((Struct_140d1b680_v11_el*)tableData)[freeIndex].unk10 != -2);
+        freeEntry = (Struct_140d1b680_v20*)((Struct_140d1b680_v11_el*)tableData)[freeIndex].unk00;
+        naturalIndex = (unsigned long long)((Struct_140d1b680_unk18*)occupiedEntry->unk18)->unk14 & sizeMask;
+        if (naturalIndex == slotIndex) {
+            freeEntry->unk10 = unk10;
+            unk18 = (long long)occupiedEntry->unk18;
+            freeEntry->unk18 = unk18;
+            ++((Struct_140d1b680_v17*)unk18)->unk10;
+            freeEntry->unk20 = occupiedEntry->unk20;
+            movedObject = occupiedEntry->unk28;
+            if (movedObject) {
+                ((Struct_140d1b680_v17*)movedObject)->unk10 = (((Struct_140d1b680_v17*)movedObject)->unk10 + 1) & 0x8fffffff;
+                movedObject = occupiedEntry->unk28;
+            }
+            freeEntry->unk28 = movedObject;
+            result = GHashNode_assign_1cd60((long long*)&occupiedEntry->unk18, a3);
+            occupiedEntry->unk10 = freeIndex;
+        } else {
+            chainLink = &((Struct_140d1b680_v11_el*)tableData)[naturalIndex].unk10;
+            i = *chainLink;
+            while (i != (long long)slotIndex) {
+                chainLink = &((Struct_140d1b680_v11_el*)tableData)[i].unk10;
+                i = *chainLink;
+            }
+            freeEntry->unk10 = unk10;
+            movedNode = (long long)occupiedEntry->unk18;
+            freeEntry->unk18 = movedNode;
+            ++((Struct_140d1b680_v17*)movedNode)->unk10;
+            freeEntry->unk20 = occupiedEntry->unk20;
+            chainedObject = occupiedEntry->unk28;
+            if (chainedObject) {
+                ((Struct_140d1b680_v17*)chainedObject)->unk10 = (((Struct_140d1b680_v17*)chainedObject)->unk10 + 1) & 0x8fffffff;
+                chainedObject = occupiedEntry->unk28;
+            }
+            freeEntry->unk28 = chainedObject;
+            *chainLink = freeIndex;
+            result = GHashNode_assign_1cd60((long long*)&occupiedEntry->unk18, a3);
+            occupiedEntry->unk10 = -1;
+        }
+    }
+    return result;
+}

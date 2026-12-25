@@ -1,0 +1,49 @@
+// name: GASMovieClipObject::GASMovieClipObject  // src: SCALEFORM_SDK (the callees / constants / strings it shares with a function of a neighbour's object 0.600, 3 matched callees agree; declared GASMovieClipObject::GASMovieClipObject(GASEnvironment *))
+// sub_140d5d800: allocate 0x78-byte object via vcall, init sub-objects, vtable stores, zero tail fields.
+#include "types/GASMovieClipObject.h"
+#include "types/GASObject.h"
+#include "types/Struct_140d16ab0.h"
+#include "types/GASEnvironment.h"
+#include <windows.h>
+#include <stdint.h>
+
+namespace {
+// Struct_140d5d800_v4: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140d5d800_v4 {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x18];
+    void* unk20;  // 20
+    unsigned char _pad_28[0x40];
+    unsigned long long unk68;           // 68
+    unsigned short unk70;               // 70
+    unsigned char unk72;                // 72
+    unsigned char _pad_73[0x5];
+};
+static_assert(sizeof(Struct_140d5d800_v4) == 0x78, "Struct_140d5d800_v4 layout");
+}
+
+extern "C" char DAT_141a2bf30[];
+extern "C" char DAT_141a2bf78[];
+extern "C" void** GASObject_ctor_10f50(void** self, char* ctx);  // 140d10f50
+extern "C" GASObject* GASGlobalContext_GetActualPrototype(void* a, void* b, unsigned int c);  // 140d27540
+extern "C" void GASMovieClipObject_Set_proto(void* self, void* src, void* r8);  // 140d672c0
+
+extern "C" void* sub_140d5d800(GASMovieClipObject* a1, void** a2) {
+    GASEnvironment* p = (GASEnvironment*)a2;
+    Struct_140d16ab0* f0 = (Struct_140d16ab0*)(*(int64_t*)&p->StringContext_pContext);
+    void* o = f0->unk520;
+    void* result = (*(void* (**)(void*, unsigned int, unsigned int))(*(char**)o + 0x50))(o, 0x78u, 0u);
+    Struct_140d5d800_v4* v4 = (Struct_140d5d800_v4*)result;
+    if (result) {
+        GASObject_ctor_10f50((void**)v4, (char*)a2);
+        v4->unk00 = DAT_141a2bf30;
+        v4->unk20 = DAT_141a2bf78;
+        v4->unk68 = 0;
+        v4->unk70 = 0;
+        v4->unk72 = 0;
+        GASObject* v5 = GASGlobalContext_GetActualPrototype((void*)(*(int64_t*)&p->StringContext_pContext), a2, 6u);
+        GASMovieClipObject_Set_proto(&v4->unk20, &p->StringContext_pContext, v5);
+        return v4;
+    }
+    return result;
+}

@@ -1,0 +1,115 @@
+// name: CombatBehaviorContextFlankingMovement::CheckShouldStalk  // src: FO4_PDB (?CheckShouldStalk@CombatBehaviorContextFlankingMovement@@QEBA_NXZ, best candidate within its source file (tools: small pool), confidence: medium: score 9.5, 5.1 above the next one)
+// sub_140896ce0: checks if squared threshold exceeds distance metric between two TLS-context handles/objects
+#include "types/CombatController.h"
+#include "types/Struct_14088d9d0.h"
+#include "types/NiRefObject.h"
+#include <intrin.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140896ce0_unk158: the fields this code uses; src: SHAPE (3 accesses, class not known)
+struct Struct_140896ce0_unk158 {
+    unsigned char _pad_0[0x20];
+    char* unk20;  // 20
+};
+}
+struct TESObjectREFR;
+
+namespace {
+// Struct_140896ce0_ptr_tls6a0: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140896ce0_ptr_tls6a0 {
+    unsigned char _pad_0[0x158];
+    char* unk158;  // 158
+};
+static_assert(sizeof(Struct_140896ce0_ptr_tls6a0) == 0x160, "Struct_140896ce0_ptr_tls6a0 layout");
+}
+
+namespace {
+// Struct_140896ce0_unk10: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140896ce0_unk10 {
+    unsigned char _pad_0[0x19C];
+    float unk19C;  // 19C
+};
+static_assert(sizeof(Struct_140896ce0_unk10) == 0x1A0, "Struct_140896ce0_unk10 layout");
+}
+
+extern "C" __declspec(thread) void* ptr_tls6a0;
+extern "C" float DAT_1420a2338;
+
+// BSPointerHandle::get
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(void* handle /* src: GUESS (medium) */, void* out /* src: GUESS (medium) */);  // 1402676c0
+// GetDistanceBetweenPoints
+extern "C" float CombatUtilities_CalculateDistanceSquared_6a730(const TESObjectREFR* a /* src: GUESS (low) */, const TESObjectREFR* b /* src: GUESS (low) */);  // 14086a730
+
+namespace {
+
+struct HandleEntry {
+    unsigned handle;
+    char* ptr;
+};
+
+struct RefPair {
+    char* ref;
+    char* ptr;
+
+    __forceinline RefPair(const HandleEntry& e) : ref(nullptr) {
+        if (e.handle) {
+            unsigned h = e.handle;  // src: GUESS (medium) handle copy passed by address
+            BSPointerHandleManagerInterface_GetSmartPointer_676c0(&h, &ref);
+            ptr = ref;
+        } else {
+            ptr = e.ptr;
+        }
+    }
+
+    __forceinline ~RefPair() {
+        if (ref) {
+            char* base = ref + 0x20;  // src: GUESS (medium) refcounted block header at +0x20
+            if (((_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)base)->_refCount, -1) - 1) & 0x3FF) == 0) {
+                ((NiRefObject*)base)->DeleteThis();
+            }
+        }
+    }
+};
+
+__forceinline HandleEntry GetEntryA() {
+    CombatController* ctx = (CombatController*)((Struct_140896ce0_unk158*)(((Struct_140896ce0_ptr_tls6a0*)ptr_tls6a0)->unk158))->unk20;  // src: GUESS (medium) per-thread context
+    HandleEntry e;
+    if (ctx->cacheCount) {
+        e.ptr = (char*)ctx->cachedAttacker;
+        e.handle = 0;
+    } else {
+        e.handle = ctx->attackerHandle;
+        e.ptr = nullptr;
+    }
+    return e;
+}
+
+__forceinline HandleEntry GetEntryB() {
+    CombatController* ctx = (CombatController*)((Struct_140896ce0_unk158*)(((Struct_140896ce0_ptr_tls6a0*)ptr_tls6a0)->unk158))->unk20;  // src: GUESS (medium) per-thread context
+    HandleEntry e;
+    if (ctx->cacheCount) {
+        e.ptr = (char*)ctx->cachedTarget;
+        e.handle = 0;
+    } else {
+        e.handle = ctx->targetHandle;
+        e.ptr = nullptr;
+    }
+    return e;
+}
+
+}  // namespace
+
+extern "C" unsigned int sub_140896ce0() {
+    Struct_14088d9d0* ctx = (Struct_14088d9d0*)((Struct_140896ce0_unk158*)(((Struct_140896ce0_ptr_tls6a0*)ptr_tls6a0)->unk158))->unk20;  // src: GUESS (medium) per-thread context
+    float thresh = fCombatFlankingStalkRange + ((Struct_140896ce0_unk10*)ctx->unk10)->unk19C;  // src: GUESS (medium) base threshold plus offset
+
+    HandleEntry e1 = GetEntryA();  // src: GUESS (medium) first handle entry
+    RefPair p1(e1);  // src: GUESS (medium) resolved first object
+
+    HandleEntry e2 = GetEntryB();  // src: GUESS (medium) second handle entry
+    RefPair p2(e2);  // src: GUESS (medium) resolved second object
+
+    float dist = CombatUtilities_CalculateDistanceSquared_6a730((const TESObjectREFR*)p1.ptr, (const TESObjectREFR*)p2.ptr);  // src: GUESS (medium) distance between the two objects
+    return (thresh * thresh) > dist;
+}

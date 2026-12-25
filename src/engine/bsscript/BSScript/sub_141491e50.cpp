@@ -1,0 +1,31 @@
+// name: IsPropertyAccessible  // src: GUESS (confidence: low) (gates on low 2 bits of self+0x20 flags, looks up key, returns a result bit)
+// sub_141491e50: flag-gated lookup via sub_141496840, returns low bit of result byte or 0
+#include "types/Struct_141492010.h"
+
+namespace {
+// Struct_141491e50_key: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141491e50_key {
+    void* unk00;  // 00
+};
+static_assert(sizeof(Struct_141491e50_key) == 0x8, "Struct_141491e50_key layout");
+}
+
+namespace {
+// Struct_141491e50_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141491e50_result {
+    unsigned char unk00;  // 00
+    unsigned char _pad_1[0x7];
+};
+static_assert(sizeof(Struct_141491e50_result) == 0x8, "Struct_141491e50_result layout");
+}
+extern "C" unsigned long long* sub_141496840(void* self, const char* key);
+
+extern "C" char sub_141491e50(Struct_141492010* self /* src: GUESS (high) */, Struct_141491e50_key* key /* src: GUESS (medium) */, bool notFinal /* src: GUESS (low) */) {
+    unsigned flags = self->unk20 & 3;  // src: GUESS (medium)
+    if (flags == 3 || (!notFinal && flags == 2)) {
+        Struct_141491e50_result* result = (Struct_141491e50_result*)sub_141496840(self, (const char*)key->unk00);  // src: GUESS (medium)
+        if (result)
+            return result->unk00 & 1;
+    }
+    return 0;
+}

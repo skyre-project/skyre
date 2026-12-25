@@ -1,0 +1,38 @@
+// name: BSGraphics::State::GetCurrentDepthStencilValue  // src: GUESS (confidence: low) (indexes state table by current index with 0x1c stride, returns second dword; fallback table at 0xcb4)
+// Render state manager: second word of the current depth-stencil entry (see sub_1410154e0).
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_141015520_stateBase_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_141015520_stateBase_h {
+    unsigned char _pad_0[0xCB4];
+    unsigned char unkCB4[0x8];  // CB4
+};
+}
+
+namespace {
+// Struct_141015520_stateBase_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_141015520_stateBase_el {
+    unsigned char _pad_0[0x4];
+    unsigned int unk04;                 // 04
+    unsigned char _pad_8[0x14];         // 08
+};
+}
+
+namespace {
+// Struct_141015520_stateBase_el_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_141015520_stateBase_el_b {
+    unsigned int unk00;                 // 00
+    unsigned char _pad_4[0xC];          // 04
+};
+}
+extern "C" int DAT_1420cfc18;
+extern "C" unsigned int DAT_1420cfc38;
+
+extern "C" unsigned int sub_141015520(char* stateBase /* src: GUESS (low) */) {
+    if (g_ImageSpaceManager_RenderEffectPasses_data >= 0)
+        return ((Struct_141015520_stateBase_el*)stateBase)[g_ImageSpaceManager_RenderEffectPasses_data].unk04;
+    if (g_BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget_qword > 0xc)
+        return 0;
+    return ((Struct_141015520_stateBase_el_b*)((Struct_141015520_stateBase_h*)stateBase)->unkCB4)[(int)g_BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget_qword].unk00;
+}

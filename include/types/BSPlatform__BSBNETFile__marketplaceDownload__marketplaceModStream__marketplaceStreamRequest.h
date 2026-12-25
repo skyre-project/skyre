@@ -1,0 +1,31 @@
+// BSPlatform__BSBNETFile__marketplaceDownload__marketplaceModStream__marketplaceStreamRequest -- layout inferred: bases from the exe's RTTI, fields from how
+// this codebase's functions of the class access `this` (unk<offset>; types as accessed); sizeof is the
+// size of its allocation. First generated from CommonLib-based layout data; hand-maintained since
+// CLASS MODE: virtual slots; the class has no class file yet
+// (in class mode so that it can be, or have, a real base).
+#pragma once
+#include <stddef.h>
+#include <stdint.h>
+#include "types/_nested.h"
+#include "skd.h"
+
+
+struct BSPlatform__BSBNETFile__marketplaceDownload__marketplaceModStream__marketplaceStreamRequest {
+    // virtual functions in retail slot order (implicit vtable pointer at 00)
+    virtual ~BSPlatform__BSBNETFile__marketplaceDownload__marketplaceModStream__marketplaceStreamRequest(); // slot 000 (no vtable struct)
+
+    uint8_t unk08[16];                        // 08  std::uint8_t [0x10]
+    unsigned char _pad_18[0x30];
+    uint8_t unk48[56];                        // 48  std::uint8_t [0x38]
+    void* unk80;                              // 80
+    void* unk88;                              // 88
+    uint8_t unk90;                            // 90  std::uint8_t
+    unsigned char _pad_91[0x7];
+};
+
+static_assert(sizeof(BSPlatform__BSBNETFile__marketplaceDownload__marketplaceModStream__marketplaceStreamRequest) == 0x98, "BSPlatform__BSBNETFile__marketplaceDownload__marketplaceModStream__marketplaceStreamRequest layout");
+static_assert(offsetof(BSPlatform__BSBNETFile__marketplaceDownload__marketplaceModStream__marketplaceStreamRequest, unk08) == 0x08, "BSPlatform__BSBNETFile__marketplaceDownload__marketplaceModStream__marketplaceStreamRequest layout");
+static_assert(offsetof(BSPlatform__BSBNETFile__marketplaceDownload__marketplaceModStream__marketplaceStreamRequest, unk48) == 0x48, "BSPlatform__BSBNETFile__marketplaceDownload__marketplaceModStream__marketplaceStreamRequest layout");
+static_assert(offsetof(BSPlatform__BSBNETFile__marketplaceDownload__marketplaceModStream__marketplaceStreamRequest, unk80) == 0x80, "BSPlatform__BSBNETFile__marketplaceDownload__marketplaceModStream__marketplaceStreamRequest layout");
+static_assert(offsetof(BSPlatform__BSBNETFile__marketplaceDownload__marketplaceModStream__marketplaceStreamRequest, unk88) == 0x88, "BSPlatform__BSBNETFile__marketplaceDownload__marketplaceModStream__marketplaceStreamRequest layout");
+static_assert(offsetof(BSPlatform__BSBNETFile__marketplaceDownload__marketplaceModStream__marketplaceStreamRequest, unk90) == 0x90, "BSPlatform__BSBNETFile__marketplaceDownload__marketplaceModStream__marketplaceStreamRequest layout");

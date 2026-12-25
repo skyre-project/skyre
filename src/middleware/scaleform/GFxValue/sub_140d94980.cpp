@@ -1,0 +1,68 @@
+// name: GArrayBase<GArrayData<GRangeData<void*>>>::InsertAt  // src: GUESS (confidence: medium) (makes room, moves the later 0x18-byte ranges up and stores the new one)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// Insert 24-byte element at index a2 in a growable array {data, count}; returns a3[2].
+#include "skd_ints.h"
+#include "types/Struct_140d990a0.h"
+#include <stdint.h>
+
+namespace {
+// Struct_140d94980_unk00_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140d94980_unk00_h {
+    unsigned char _pad_0[0x18];
+    unsigned char unk18[0x8];  // 18
+};
+}
+
+namespace {
+// Struct_140d94980_unk00_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140d94980_unk00_el {
+    unsigned char unk00[0x18];  // 00
+};
+}
+
+namespace {
+// Struct_140d94980_unk00_el_b: the fields this code uses; src: SHAPE (2 accesses, class not known)
+struct Struct_140d94980_unk00_el_b {
+    unsigned char unk00[0x18];  // 00
+};
+}
+
+namespace {
+// Struct_140d94980_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140d94980_a3 {
+    unsigned long long unk00;           // 00
+    unsigned long long unk08;           // 08
+    unsigned long long unk10;           // 10
+};
+static_assert(sizeof(Struct_140d94980_a3) == 0x18, "Struct_140d94980_a3 layout");
+}
+
+namespace {
+// Struct_140d94980_v7: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140d94980_v7 {
+    unsigned long long unk00;           // 00
+    unsigned long long unk08;           // 08
+    unsigned long long unk10;           // 10
+};
+static_assert(sizeof(Struct_140d94980_v7) == 0x18, "Struct_140d94980_v7 layout");
+}
+
+extern "C" void GArrayData_GRangeData_GAllocatorLH_GArrayDefaultPolicy_Resize(Struct_140d990a0* a1, unsigned long long n);  // 140d99230
+extern "C" void* crt_memmove(void* dst, const void* src, unsigned long long n);  // 1415a97f2
+
+extern "C" unsigned long long sub_140d94980(Struct_140d990a0* self /* src: GUESS (medium) */, u64 a2, Struct_140d94980_a3* object /* src: GUESS (low) */) {
+    GArrayData_GRangeData_GAllocatorLH_GArrayDefaultPolicy_Resize(self, (unsigned long long)self->unk08 + 1);
+    s64 unk08 = (unsigned long long)self->unk08;
+    if (a2 < unk08 - 1) {
+        crt_memmove((char*)&((Struct_140d94980_unk00_el*)((Struct_140d94980_unk00_h*)self->unk00)->unk18)[a2],
+                    (char*)&((Struct_140d94980_unk00_el_b*)self->unk00)[a2],
+                    0x18 * (unk08 - a2) - 0x18);
+    }
+    Struct_140d94980_v7* entry = (Struct_140d94980_v7*)&((Struct_140d94980_unk00_el_b*)self->unk00)[a2];
+    s64 rangeLength = object->unk08;
+    entry->unk00 = object->unk00;
+    entry->unk08 = rangeLength;
+    s64 result = object->unk10;
+    entry->unk10 = result;
+    return result;
+}

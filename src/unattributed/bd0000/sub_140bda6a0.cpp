@@ -1,0 +1,170 @@
+// name: BSTHashMap::Resize  // src: GUESS (confidence: medium) (doubles bucket count, reallocates array, rehashes 24-byte chained nodes; called from Insert)
+// sub_140bda6a0: grow/rehash chained hash table (24-byte nodes) into the new bucket array
+#include "types/Struct_140bd5ab0.h"
+#include <windows.h>
+#include <intrin.h>
+#include <string.h>
+#include <stdint.h>
+
+namespace {
+// Struct_140bda6a0_newNodes: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140bda6a0_newNodes {
+    unsigned char _pad_0[0x10];
+    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140bda6a0_newNodes) == 0x18, "Struct_140bda6a0_newNodes layout");
+}
+
+namespace {
+// Struct_140bda6a0_oldNodes: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140bda6a0_oldNodes {
+    unsigned char _pad_0[0x10];
+    unsigned long long unk10;  // 10
+};
+static_assert(sizeof(Struct_140bda6a0_oldNodes) == 0x18, "Struct_140bda6a0_oldNodes layout");
+}
+
+namespace {
+// Struct_140bda6a0_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140bda6a0_cur {
+    unsigned char _pad_0[0x10];
+    char* unk10;  // 10
+};
+static_assert(sizeof(Struct_140bda6a0_cur) == 0x18, "Struct_140bda6a0_cur layout");
+}
+
+namespace {
+// Struct_140bda6a0_freeNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140bda6a0_freeNode {
+    unsigned char _pad_0[0x10];
+    unsigned long long unk10;  // 10
+};
+static_assert(sizeof(Struct_140bda6a0_freeNode) == 0x18, "Struct_140bda6a0_freeNode layout");
+}
+
+namespace {
+// Struct_140bda6a0_prev: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140bda6a0_prev {
+    unsigned char _pad_0[0x10];
+    char* unk10;  // 10
+};
+static_assert(sizeof(Struct_140bda6a0_prev) == 0x18, "Struct_140bda6a0_prev layout");
+}
+
+namespace {
+// Struct_140bda6a0_probe: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140bda6a0_probe {
+    unsigned char _pad_0[0x10];
+    unsigned long long unk10;  // 10
+};
+static_assert(sizeof(Struct_140bda6a0_probe) == 0x18, "Struct_140bda6a0_probe layout");
+}
+
+namespace {
+// Struct_140bda6a0_bucket: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140bda6a0_bucket {
+    unsigned long long unk00;  // 00
+    unsigned char _pad_8[0x8];
+    void* unk10;  // 10
+};
+static_assert(sizeof(Struct_140bda6a0_bucket) == 0x18, "Struct_140bda6a0_bucket layout");
+}
+
+extern "C" void BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
+extern "C" __declspec(dllimport) int* __cdecl _errno(void);
+extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
+
+extern "C" long long sub_140bda6a0(Struct_140bd5ab0* self /* src: GUESS (high) */) {
+    unsigned oldBucketCount = self->unk04;  // src: GUESS (medium)
+    Struct_140bda6a0_oldNodes* oldNodes = (Struct_140bda6a0_oldNodes*)*(char**)&self->unkD8;  // src: GUESS (medium)
+    unsigned long long resultVal = (unsigned)(2 * oldBucketCount);  // src: GUESS (low)
+    if (!oldBucketCount)
+        resultVal = 8;
+    self->unk04 = resultVal;
+    Struct_140bda6a0_newNodes* newNodes = (Struct_140bda6a0_newNodes*)&self->unk18;  // src: GUESS (medium)
+    self->unk08 = resultVal;
+    *(char**)&self->unkD8 = (char*)newNodes;
+    self->unk0C = resultVal;
+    if (newNodes && (unsigned)resultVal) {
+        char* cursor = (char*)&newNodes->unk10;  // src: GUESS (medium)
+        do {
+            *(unsigned long long*)cursor = 0;
+            cursor += 0x18;
+            resultVal = (unsigned)(resultVal - 1);
+        } while ((unsigned)resultVal);
+    }
+    if (oldNodes && oldBucketCount) {
+        unsigned hashOld, hashNew;  // src: GUESS (low)
+        do {
+            --oldBucketCount;
+            if (oldNodes->unk10) {
+                BSCRC32_CRC_8Bytes(&hashOld, *(unsigned long long*)oldNodes);
+                char* buckets = (char*)self->unkD8;  // src: GUESS (medium)
+                if (buckets) {
+                    unsigned mask = self->unk04 - 1;  // src: GUESS (medium)
+                    Struct_140bda6a0_bucket* bucket = (Struct_140bda6a0_bucket*)(buckets + 0x18ULL * (hashOld & mask));  // src: GUESS (medium)
+                    if (bucket->unk10) {
+                        unsigned count = self->unk08;  // src: GUESS (medium)
+                        Struct_140bda6a0_freeNode* freeNode = 0;  // src: GUESS (medium)
+                        if (count) {
+                            unsigned idx = self->unk0C;  // src: GUESS (low)
+                            Struct_140bda6a0_probe* probe;  // src: GUESS (low)
+                            do {
+                                idx = mask & (idx - 1);
+                                self->unk0C = idx;
+                                probe = (Struct_140bda6a0_probe*)(buckets + 0x18ULL * idx);
+                                if (probe->unk10)
+                                    probe = (Struct_140bda6a0_probe*)freeNode;
+                                freeNode = (Struct_140bda6a0_freeNode*)probe;
+                            } while (!probe);
+                            self->unk08 = count - 1;
+                        }
+                        BSCRC32_CRC_8Bytes(&hashNew, bucket->unk00);
+                        Struct_140bda6a0_prev* prev = (Struct_140bda6a0_prev*)(buckets + 0x18ULL * (hashNew & (unsigned)(self->unk04 - 1)));  // src: GUESS (low)
+                        if ((char*)bucket == (char*)prev) {
+                            if (freeNode) {
+                                _mm_storeu_si128((__m128i*)freeNode, _mm_loadu_si128((__m128i*)oldNodes));
+                                freeNode->unk10 = oldNodes->unk10;
+                                resultVal = (unsigned long long)bucket->unk10;
+                                freeNode->unk10 = resultVal;
+                                bucket->unk10 = freeNode;
+                            } else {
+                                *_errno() = 0x16;
+                                _invalid_parameter_noinfo();
+                                resultVal = (unsigned long long)bucket->unk10;
+                                freeNode->unk10 = resultVal;
+                                *(unsigned long long*)&bucket->unk10 = 0;
+                            }
+                        } else {
+                            Struct_140bda6a0_cur* cur = (Struct_140bda6a0_cur*)prev->unk10;  // src: GUESS (low)
+                            while ((char*)cur != (char*)bucket) {
+                                prev = (Struct_140bda6a0_prev*)cur;
+                                cur = (Struct_140bda6a0_cur*)cur->unk10;
+                            }
+                            if (freeNode) {
+                                _mm_storeu_si128((__m128i*)freeNode, _mm_loadu_si128((__m128i*)bucket));
+                                freeNode->unk10 = (unsigned long long)bucket->unk10;
+                            } else {
+                                *_errno() = 0x16;
+                                _invalid_parameter_noinfo();
+                            }
+                            prev->unk10 = (char*)freeNode;
+                            _mm_storeu_si128((__m128i*)bucket, _mm_loadu_si128((__m128i*)oldNodes));
+                            *(unsigned long long*)&bucket->unk10 = oldNodes->unk10;
+                            resultVal = self->unk10;
+                            *(unsigned long long*)&bucket->unk10 = resultVal;
+                        }
+                    } else {
+                        _mm_storeu_si128((__m128i*)bucket, _mm_loadu_si128((__m128i*)oldNodes));
+                        *(unsigned long long*)&bucket->unk10 = oldNodes->unk10;
+                        resultVal = self->unk10;
+                        *(unsigned long long*)&bucket->unk10 = resultVal;
+                        --self->unk08;
+                    }
+                }
+            }
+            ++oldNodes;
+        } while (oldBucketCount);
+    }
+    return resultVal;
+}

@@ -1,0 +1,11 @@
+// ClaimSessionRequest -- the class owns functions of the original (names from its link map / debug information); its members are not known yet.
+// Declares the methods of src/engine/bsscript/BSScript_ObjectBindPolicy/ClaimSessionRequest.cpp;
+// keep it in step with the class file.
+#pragma once
+#include <stddef.h>
+#include <stdint.h>
+#include "skd.h"
+
+struct ClaimSessionRequest {
+    SKD_METHOD void* Construct_141435180(const char* a2, void* a3__p); // sub_141435180
+};

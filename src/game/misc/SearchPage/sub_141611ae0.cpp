@@ -1,0 +1,48 @@
+// name: SearchPage::OnMenuCancel  // src: GUESS (confidence: medium) (clears the std::string at a1+0x68 and posts the "UIMenuCancel" event)
+// Clears the UIMenuCancel string field at self+0x68 and posts the UIMenuCancel event.
+
+namespace {
+// Struct_141611ae0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141611ae0_self {
+    unsigned char _pad_0[0x68];
+    unsigned char unk68[0x8];  // 68  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_141611ae0_self) == 0x70, "Struct_141611ae0_self layout");
+}
+
+namespace {
+// Struct_141611ae0_strBuf: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141611ae0_strBuf {
+    char* unk00;  // 00
+    unsigned char _pad_8[0x8];
+    unsigned long long unk10;           // 10
+    unsigned long long unk18;           // 18
+    unsigned char _pad_20[0x10];
+    unsigned int unk30;  // 30
+    unsigned char _pad_34[0x4];
+};
+static_assert(sizeof(Struct_141611ae0_strBuf) == 0x38, "Struct_141611ae0_strBuf layout");
+}
+
+// Opaque_141611ae0_r8Arg: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_141611ae0_r8Arg;
+
+// Opaque_141611ae0_r9Arg: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_141611ae0_r9Arg;
+extern "C" void sub_1415c1c10(unsigned int code);
+extern "C" void sub_1415c1cc0(unsigned int code, const void* a2, void* a3, void* a4);
+
+extern "C" char sub_141611ae0(Struct_141611ae0_self* self /* src: GUESS (high) */) {
+    sub_1415c1c10(0x17);
+    Struct_141611ae0_strBuf* strBuf = (Struct_141611ae0_strBuf*)&self->unk68;  // src: GUESS (medium) std::string at 0x68, kept as raw bytes (not in header)
+    strBuf->unk30 = 0;
+    unsigned long long capacity = strBuf->unk18;  // src: GUESS (medium)
+    strBuf->unk10 = 0;
+    if (capacity >= 0x10)
+        strBuf = (Struct_141611ae0_strBuf*)strBuf->unk00;  // heap buffer used when capacity exceeds small-string size
+    *(char*)strBuf = 0;
+    Opaque_141611ae0_r8Arg* r8Arg;  // src: GUESS (low) uninitialised register argument
+    Opaque_141611ae0_r9Arg* r9Arg;  // src: GUESS (low) uninitialised register argument
+    sub_1415c1cc0(3, "UIMenuCancel", r8Arg, r9Arg);
+    return 0;
+}

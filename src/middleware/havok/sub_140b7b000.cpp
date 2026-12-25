@@ -1,0 +1,28 @@
+// name: hkpPhysicsSystem::removePhantom  // src: HAVOK_SDK (declared in hkpPhysicsSystem.h; releases it and puts the last one in its place)
+// sub_140b7b000: release slot a2 of array at this+0x40, decrement count at this+0x48, swap-remove last entry.
+
+namespace {
+// Struct_140b7b000_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140b7b000_self {
+    unsigned char _pad_0[0x40];
+    void* unk40;                        // 40
+    int unk48;                          // 48
+    unsigned char _pad_4C[0x4];
+};
+static_assert(sizeof(Struct_140b7b000_self) == 0x50, "Struct_140b7b000_self layout");
+}
+extern "C" void hkReferencedObject_RemoveReference(void* obj);  // 140aa2770
+
+extern "C" __int64 sub_140b7b000(Struct_140b7b000_self* a1, int a2) {
+    Struct_140b7b000_self* self = a1;
+    __int64 idx = a2;
+    __int64 off = idx * 8;
+    hkReferencedObject_RemoveReference(*(void**)((char*)self->unk40 + off));
+    __int64 result = --self->unk48;
+    if ((int)result != a2) {
+        char* arr = (char*)self->unk40;
+        result = ((__int64*)arr)[result];
+        *(__int64*)(arr + off) = result;
+    }
+    return result;
+}

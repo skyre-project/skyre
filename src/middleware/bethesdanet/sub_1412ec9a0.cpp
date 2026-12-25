@@ -1,0 +1,71 @@
+// name: BSPlatform::Translations::FindOrAdd  // src: GUESS (confidence: medium) (find existing node via FindByName or allocate a 0x20-byte pair node and append it to global array)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_1412ec9a0: find existing node via sub_1412ed340 or allocate a 0x20-byte pair node and append it to global array
+#include "types/MemoryManager.h"
+#include <stdint.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_1412ec9a0_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1412ec9a0_v4 {
+    unsigned char _pad_0[0x10];
+    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1412ec9a0_v4) == 0x18, "Struct_1412ec9a0_v4 layout");
+}
+
+namespace {
+// Struct_1412ec9a0_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1412ec9a0_v7 {
+    unsigned long long unk00;           // 00
+    unsigned int unk08;                 // 08
+    unsigned char _pad_C[0x4];
+    unsigned long long unk10;           // 10
+    unsigned int unk18;                 // 18
+    unsigned char _pad_1C[0x4];
+};
+static_assert(sizeof(Struct_1412ec9a0_v7) == 0x20, "Struct_1412ec9a0_v7 layout");
+}
+
+struct BSStr;
+struct IAllocatorFunctor;
+
+extern "C" char* FindByName_ed340(char* self);  // 1412ed340
+extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
+extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
+extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
+
+extern "C" char DAT_1417e16e8[];
+extern "C" char DAT_14369a810[];
+extern "C" volatile int DAT_14369ac98;
+extern "C" char DAT_143356578[];
+extern "C" unsigned int DAT_143356570;
+extern "C" void* DAT_143356568;
+
+extern "C" char sub_1412ec9a0(char* a1, char* a2) {
+    Struct_1412ec9a0_v4* translation = (Struct_1412ec9a0_v4*)FindByName_ed340(a1);
+    if (translation) {
+        return BSString_Set_0d710((BSStr*)&translation->unk10, a2, 0);
+    }
+    if (MemoryManager_Instance_uiinitFence != 2)
+        ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
+    Struct_1412ec9a0_v7* v7 = (Struct_1412ec9a0_v7*)MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0x20, 0, 0);
+    if (v7) {
+        v7->unk00 = 0;
+        v7->unk08 = 0;
+        BSString_Set_0d710((BSStr*)v7, a1, 0);
+        v7->unk10 = 0;
+        v7->unk18 = 0;
+        BSString_Set_0d710((BSStr*)&v7->unk10, a2, 0);
+    } else {
+        v7 = 0;
+    }
+    unsigned long long v10[4];
+    v10[0] = (unsigned long long)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+    v10[1] = (unsigned long long)&DAT_143356568;
+    unsigned slotIndex = BSTArrayBase_AddUninitialized((unsigned*)DAT_143356578, (IAllocatorFunctor*)v10, DAT_143356570, 8u);
+    if (slotIndex != 0xFFFFFFFFu) {
+        ((void**)DAT_143356568)[slotIndex] = v7;
+    }
+    return (char)(unsigned long long)DAT_143356568;
+}

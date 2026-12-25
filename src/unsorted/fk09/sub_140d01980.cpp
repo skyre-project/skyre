@@ -1,0 +1,36 @@
+// name: NiMatrix4::MakeOrthographic  // src: GUESS (confidence: medium) (writes 2/width, 2/height, 1/far-near, -near/far-near into a 4x4 matrix, zeroing the rest)
+// sub_140d01980: initializes a 4x4 orthographic projection matrix
+#include <stdint.h>
+
+namespace {
+// Struct_140d01980_mat: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140d01980_mat {
+    float unk00;                        // 00
+    unsigned char unk04[0x8];           // 04
+    unsigned char unk0C[0x8];           // 0C
+    float unk14;                        // 14
+    unsigned long long unk18;           // 18
+    unsigned long long unk20;           // 20
+    float unk28;                        // 28
+    unsigned char unk2C[0x8];           // 2C
+    unsigned int unk34;                 // 34
+    float unk38;                        // 38
+    unsigned int unk3C;                 // 3C
+};
+static_assert(sizeof(Struct_140d01980_mat) == 0x40, "Struct_140d01980_mat layout");
+}
+
+extern "C" void sub_140d01980(Struct_140d01980_mat* mat, float width, float height, float zNear, float zFar) {
+    float dz = zFar - zNear;
+    (*(uint64_t*)&mat->unk04) = 0;
+    (*(uint64_t*)&mat->unk0C) = 0;
+    mat->unk18 = 0;
+    mat->unk20 = 0;
+    (*(uint64_t*)&mat->unk2C) = 0;
+    mat->unk34 = 0;
+    mat->unk3C = 0x3f800000u;
+    mat->unk00 = 2.0f / width;
+    mat->unk28 = 1.0f / dz;
+    mat->unk14 = 2.0f / height;
+    mat->unk38 = -(zNear / dz);
+}

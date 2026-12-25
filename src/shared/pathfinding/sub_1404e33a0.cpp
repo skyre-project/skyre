@@ -1,0 +1,126 @@
+// name: BSTScatterTable<int,...>::InsertOrAssign  // src: GUESS (confidence: medium) (hash-probe insert-or-assign, Robin-Hood relocation)
+// sub_1404e33a0 -- BSTScatterTable (int key; sibling of sub_1404f34a0) (open-addressing + chaining) insert-or-assign.
+//   Hash the int key (sub_140ce2570), probe home slot (mask = this+4 - 1). Empty
+//   -> store {key,val,next=end}. Walk chain on collision: key match -> overwrite
+//   value; else evict/relocate the squatter (find a free slot by backward probe
+//   from this+0xc cursor) to keep the home slot for the new key (Robin-Hood
+//   relocation). Grow via sub_1404e3640 when full. No EH.
+#include "types/Struct_1404e33a0.h"
+#include "skd_ints.h"
+
+namespace {
+// Struct_1404e33a0_prev: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1404e33a0_prev {
+    int unk00;  // 00
+    unsigned char _pad_4[0xC];
+    void* unk10;  // 10
+};
+static_assert(sizeof(Struct_1404e33a0_prev) == 0x18, "Struct_1404e33a0_prev layout");
+}
+
+namespace {
+// Struct_1404e33a0_squatterHome: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1404e33a0_squatterHome {
+    unsigned char _pad_0[0x10];
+    void* unk10;  // 10
+};
+static_assert(sizeof(Struct_1404e33a0_squatterHome) == 0x18, "Struct_1404e33a0_squatterHome layout");
+}
+
+namespace {
+// Struct_1404e33a0_freeSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1404e33a0_freeSlot {
+    int unk00;  // 00
+    unsigned char _pad_4[0x4];
+    void* unk08;                        // 08
+    unsigned long long unk10;           // 10
+};
+static_assert(sizeof(Struct_1404e33a0_freeSlot) == 0x18, "Struct_1404e33a0_freeSlot layout");
+}
+
+namespace {
+// Struct_1404e33a0_probeNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1404e33a0_probeNode {
+    int unk00;  // 00
+    unsigned char _pad_4[0x4];
+    unsigned long long unk08;           // 08
+    void* unk10;                        // 10
+};
+static_assert(sizeof(Struct_1404e33a0_probeNode) == 0x18, "Struct_1404e33a0_probeNode layout");
+}
+
+extern "C" void BSCRC32_CRC_4Bytes(void*, int);  // 140ce2570
+extern "C" unsigned long long BSTScatterTable_Resize_e3640(void*);  // 1404e3640
+
+extern "C" unsigned long long sub_1404e33a0(Struct_1404e33a0* self /* src: GUESS (high) */, int* key /* src: GUESS (high) */, u64* value /* src: GUESS (medium) */) {
+    unsigned keyHashRes[2];  // src: GUESS (medium)
+    unsigned squatterHashRes[4];  // src: GUESS (medium)
+    BSCRC32_CRC_4Bytes(keyHashRes, *key);
+    for (;;) {
+        long long slots = self->unk618;  // src: GUESS (medium)
+        if (slots != 0) {
+            unsigned bucketMask = self->unk04 - 1;  // src: GUESS (medium)
+            unsigned long long homeIndex = bucketMask & keyHashRes[0];  // src: GUESS (medium)
+            Struct_1404e33a0_freeSlot* homeSlot = (Struct_1404e33a0_freeSlot*)(slots + homeIndex * 0x18);  // src: GUESS (medium)
+            if (*(long long*)(slots + 0x10 + homeIndex * 0x18) == 0) {
+                unsigned long long endNode = self->unk10;  // src: GUESS (medium)
+                homeSlot->unk00 = *key;
+                int* storedVal = (int*)(*value);  // src: GUESS (medium)
+                homeSlot->unk08 = storedVal;
+                homeSlot->unk10 = endNode;
+                self->unk08 = self->unk08 - 1;
+                return (unsigned long long)((unsigned long long)storedVal & 0xffffffffffffff00ULL) | 1;
+            }
+            Struct_1404e33a0_probeNode* probeNode = (Struct_1404e33a0_probeNode*)&homeSlot->unk00;  // src: GUESS (medium)
+            do {
+                if (probeNode->unk00 == *key) {
+                    probeNode->unk08 = *value;
+                    return (unsigned long long)((unsigned long long)probeNode & 0xffffffffffffff00ULL) | 1;
+                }
+                probeNode = (Struct_1404e33a0_probeNode*)probeNode->unk10;
+            } while (&probeNode->unk00 != (int*)self->unk10);
+            if (self->unk08 != 0) {
+                unsigned cursor = self->unk0C;  // src: GUESS (medium)
+                Struct_1404e33a0_freeSlot* freeSlot = 0;  // src: GUESS (medium)
+                do {
+                    cursor = (cursor - 1) & bucketMask;
+                    self->unk0C = cursor;
+                    int* candidate = (int*)(slots + (unsigned long long)cursor * 0x18);  // src: GUESS (low)
+                    if (*(long long*)(slots + 0x10 + (unsigned long long)cursor * 0x18) != 0)
+                        candidate = &freeSlot->unk00;
+                    freeSlot = (Struct_1404e33a0_freeSlot*)candidate;
+                } while (freeSlot == 0);
+                self->unk08 = self->unk08 - 1;
+                if (freeSlot != 0) {
+                    BSCRC32_CRC_4Bytes(squatterHashRes, homeSlot->unk00);
+                    Struct_1404e33a0_squatterHome* squatterHome = (Struct_1404e33a0_squatterHome*)(slots + (unsigned long long)(self->unk04 - 1U & squatterHashRes[0]) * 0x18);  // src: GUESS (medium)
+                    int* retVal;  // src: GUESS (medium)
+                    if (&homeSlot->unk00 == (int*)squatterHome) {
+                        unsigned long long nextNode = homeSlot->unk10;  // src: GUESS (medium)
+                        freeSlot->unk00 = *key;
+                        retVal = (int*)(*value);
+                        freeSlot->unk08 = retVal;
+                        freeSlot->unk10 = nextNode;
+                        *(int**)&homeSlot->unk10 = &freeSlot->unk00;
+                    } else {
+                        Struct_1404e33a0_prev* prev;  // src: GUESS (medium)
+                        for (prev = (Struct_1404e33a0_prev*)squatterHome->unk10; &prev->unk00 != &homeSlot->unk00; prev = (Struct_1404e33a0_prev*)prev->unk10)
+                            squatterHome = (Struct_1404e33a0_squatterHome*)&prev->unk00;
+                        unsigned long long tmp = (unsigned long long)homeSlot->unk08;  // src: GUESS (medium)
+                        *(unsigned long long*)freeSlot = *(unsigned long long*)homeSlot;
+                        *(unsigned long long*)&freeSlot->unk08 = tmp;
+                        freeSlot->unk10 = homeSlot->unk10;
+                        squatterHome->unk10 = &freeSlot->unk00;
+                        unsigned long long endNode = self->unk10;  // src: GUESS (medium)
+                        homeSlot->unk00 = *key;
+                        retVal = (int*)(*value);
+                        homeSlot->unk08 = retVal;
+                        homeSlot->unk10 = endNode;
+                    }
+                    return (unsigned long long)((unsigned long long)retVal & 0xffffffffffffff00ULL) | 1;
+                }
+            }
+        }
+        BSTScatterTable_Resize_e3640(self);
+    }
+}

@@ -1,0 +1,12 @@
+// name: hkpWorldDeletionListener::~hkpWorldDeletionListener  // src: EXE (RTTI: slot 0 of hkpWorldDeletionListener's vtable, the deleting destructor)
+// sub_140b7cfd0: hkpWorldDeletionListener scalar deleting dtor (set vptr; if (flags&1) free(this))
+#include "types/hkpWorldDeletionListener.h"
+extern "C" void operator_delete_sized(void*);  // 1415a743c
+extern "C" char DAT_1419f5f40[];
+
+extern "C" void* sub_140b7cfd0(hkpWorldDeletionListener* a1, char a2) {
+    *(void**)a1 = DAT_1419f5f40;
+    if ((a2 & 1) != 0)
+        operator_delete_sized(a1);
+    return a1;
+}

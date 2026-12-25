@@ -1,0 +1,107 @@
+// name: GHashSetBase<GHashNode<GASString,GFxMovieRoot::StickyVarNode*>>::setRawCapacity  // src: GUESS (confidence: medium) (frees the table for 0, else makes one of the next power of two and puts the entries in again)
+// Rehash a hash table into a new power-of-two bucket array, reinserting live entries and freeing the old one.
+#include "types/Struct_140d45060.h"
+#include "types/Struct_140d45370.h"
+#include "types/GMemoryHeap.h"
+#include <stdint.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140d55680_old: the fields this code uses; src: SHAPE (2 accesses, class not known)
+struct Struct_140d55680_old {
+    unsigned char _pad_0[0x10];
+    long long unk10;  // 10
+};
+}
+
+namespace {
+// Struct_140d55680_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140d55680_unk00 {
+    unsigned char _pad_0[0x8];
+    long long unk08;  // 08
+};
+static_assert(sizeof(Struct_140d55680_unk00) == 0x10, "Struct_140d55680_unk00 layout");
+}
+
+namespace {
+// Struct_140d55680_unk18: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140d55680_unk18 {
+    unsigned char _pad_0[0x14];
+    unsigned int unk14;  // 14
+};
+static_assert(sizeof(Struct_140d55680_unk18) == 0x18, "Struct_140d55680_unk18 layout");
+}
+
+namespace {
+// Struct_140d55680_v: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140d55680_v {
+    unsigned char _pad_0[0x10];
+    int unk10;  // 10
+};
+static_assert(sizeof(Struct_140d55680_v) == 0x14, "Struct_140d55680_v layout");
+}
+
+namespace {
+// Struct_140d55680_e: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140d55680_e {
+    unsigned char _pad_0[0x18];
+    Struct_140d55680_unk18* unk18;  // 18
+};
+static_assert(sizeof(Struct_140d55680_e) == 0x20, "Struct_140d55680_e layout");
+}
+
+struct Obj;
+
+extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
+extern "C" void* sub_140d45370(void** a1);
+extern "C" void GHashSetBase_GHashNode_GASString_GFxMovieRoot_StickyVarNode_add(void** table, void* a2, void* slot, unsigned hash);  // 140d3cfc0
+extern "C" float crt_logf(float x);  // 1415a993c
+extern "C" GMemoryHeap* DAT_143275ae0;
+
+extern "C" void* sub_140d55680(Struct_140d45060* a1, void* a2, unsigned long long a3) {
+    if (!a3)
+        return sub_140d45370((void**)a1);
+
+    long long n;
+    if (a3 < 8) {
+        n = 8;
+    } else {
+        float f = a3 - 1;
+        n = 1LL << (int)(crt_logf(f) / 0.69314718f + 1.0f);
+    }
+
+    int tag = 0x143;
+    GMemoryHeap* mm = GMemory_pGlobalHeap;
+    Struct_140d45370* tbl = (Struct_140d45370*)mm->vtbl->AllocAutoHeap_E(mm, a2, n * 0x18 + 0x10, &tag);
+    Struct_140d45370* nt = tbl;
+    nt->unk00 = 0;
+    nt->unk08 = n - 1;
+    if (n) {
+        long long off = 0;
+        do {
+            off += 0x18;
+            *(long long*)((char*)nt + off - 8) = -2;
+        } while (--n);
+    }
+
+    long long i = 0;
+    if (a1->unk00) {
+        long long cnt = ((Struct_140d55680_unk00*)a1->unk00)->unk08 + 1;
+        do {
+            char* old = (char*)a1->unk00;
+            if (((Struct_140d55680_old*)((char*)old + i))->unk10 != -2) {
+                Struct_140d55680_e* e = (Struct_140d55680_e*)(old + i);
+                GHashSetBase_GHashNode_GASString_GFxMovieRoot_StickyVarNode_add((void**)&nt, a2, &e->unk18, e->unk18->unk14);
+                Obj* v = (Obj*)e->unk18;
+                if (--((Struct_140d55680_v*)v)->unk10 == 0)
+                    GASStringNode_ReleaseNode(v);
+                ((Struct_140d55680_old*)((char*)old + i))->unk10 = -2;
+            }
+            i += 0x18;
+        } while (--cnt);
+        GMemoryHeap* m = GMemory_pGlobalHeap;
+        m->vtbl->Free(m, a1->unk00);
+    }
+    a1->unk00 = nt;
+    return nt;
+}

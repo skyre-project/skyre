@@ -1,0 +1,46 @@
+// name: hkgpMesh::collideTransformedConvexShape  // src: GUESS (confidence: medium) (as sub_141147180, with a transform for the shape)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// Builds a CollideShapeTriangle record, queries a2 via vfunc+0x18, forwards to sub_14113bf30, returns the result byte.
+#include <windows.h>
+#include <stddef.h>
+
+namespace {
+// Struct_1411471f0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1411471f0_a1 {
+    unsigned char _pad_0[0x40];
+    void* unk40;  // 40
+    unsigned char _pad_48[0x8];
+    unsigned char unk50[0x8];  // 50  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1411471f0_a1) == 0x58, "Struct_1411471f0_a1 layout");
+}
+
+extern "C" char DAT_141a98fc0[];
+extern "C" void sub_14113bf30(void* a, void* b, void* c);
+
+namespace {
+struct TriPack {
+    void* vt;
+    float f;
+    void* p;
+    void* q;
+    void* r;
+    unsigned char res;
+    unsigned char flag;
+};
+}
+
+extern "C" unsigned char sub_1411471f0(Struct_1411471f0_a1* self /* src: GUESS (medium) */, void* a2, void* a3, float margin /* src: GUESS (medium) */, char a5) {
+    char containerBuffer[32];
+    TriPack pk;
+    pk.q = a2;
+    pk.f = margin;
+    pk.vt = DAT_141a98fc0;
+    pk.p = self->unk40;
+    pk.flag = a5;
+    pk.res = 0;
+    pk.r = a3;
+    void* container = (*(void* (**)(void*, void*))(*(char**)a2 + 0x18))(a2, containerBuffer);
+    sub_14113bf30(&self->unk50, container, &pk);
+    return pk.res;
+}

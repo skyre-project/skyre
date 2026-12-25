@@ -1,0 +1,129 @@
+// name: `anonymous namespace'::Writer::writeBinaryValue  // src: LE_MAP (?writeBinaryValue@Writer@?A0x2b836a43@@QAEXABVValue@hkDataObject@@ABUMemberInfo@hkDataClass@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_140c6cf30: serializes/deserializes a typed property or array value based on type flags
+#include "types/Struct_140c5ac30.h"
+#include <stdint.h>
+#include <intrin.h>
+
+namespace {
+// Struct_140c6cf30_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140c6cf30_a1 {
+    unsigned char _pad_0[0x78];
+    char* unk78;  // 78
+};
+static_assert(sizeof(Struct_140c6cf30_a1) == 0x80, "Struct_140c6cf30_a1 layout");
+}
+
+// Opaque_140c6cf30_v22: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_140c6cf30_v22;
+
+namespace {
+// Struct_140c6cf30_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140c6cf30_a3 {
+    unsigned char _pad_0[0x18];
+    long long unk18;  // 18
+};
+static_assert(sizeof(Struct_140c6cf30_a3) == 0x20, "Struct_140c6cf30_a3 layout");
+}
+
+extern "C" void* hkCachedHashMap_getWithDefault(void* a, void* b, void* c);  // 140ab5ab0
+extern "C" long long hkOArchive_write8u(void* a1, char a2);  // 140ab7940
+extern "C" long long hkOArchive_writeFloat32(void* a1, float a2);  // 140ab7a90
+extern "C" void sub_140ab7bf0(void* a, void* b, void* c);
+extern "C" void hkRefPtr_Release(void* a);  // 140c5aa10
+extern "C" void hkDataObject_Value_asInt(void* a);  // 140c5abd0
+extern "C" void hkDataObject_Value_asReal(void* a);  // 140c5abf0
+extern "C" void hkDataObject_Value_asString(void* a);  // 140c5ac10
+extern "C" char* hkDataObject_Value_asArray(void* a1, void* a2);  // 140c5ac30
+extern "C" char* hkDataObject_Value_asObject(void* a1, void* a2);  // 140c5ac60
+extern "C" char* hkDataObject_Value_asVec(void* a1, unsigned int a2);  // 140c5ac90
+extern "C" unsigned int hkDataObject_Value_getType(void* a1);  // 140c5acb0
+extern "C" __m128i* hkDataObject_getHandle(void** a1, __m128i* a2);  // 140c5adb0
+extern "C" void sub_140c5b120(void* a);
+extern "C" int hkDataArray_getSize(void* a);  // 140c5b160
+extern "C" int hkDataArray_getType(void* a);  // 140c5b1e0
+extern "C" char* hkDataArray_getClass(char** a1, char* a2);  // 140c5b1f0
+extern "C" void hkDataClass_dtor(void*);  // 140c5b3e0
+extern "C" void hkDataClass_getName(char* a);  // 140c5b400
+extern "C" void Writer_writeArrayItems(void* a1, const void* a2, int a3);  // 140c6afb0
+extern "C" void Writer_writeMembersCommon(void* a1, void* a2, void* a3);  // 140c6b6c0
+extern "C" unsigned int hkMapBase_getWithDefault_6bf10(void* a1, void* a2, unsigned int a3);  // 140c6bf10
+extern "C" long long Writer_writeInt(void* a1, long long a2);  // 140c6d4a0
+extern "C" char* hkBinaryTagfileWriter_WriteObjectReference(void* a1, void* a2);  // 140c6d670
+extern "C" long long sub_140c6d840(char* a1, long long a2);
+
+extern "C" void sub_140c6cf30(char* object /* src: GUESS (low) */, Struct_140c5ac30* a2, Struct_140c6cf30_a3* writer /* src: GUESS (medium) */) {  // src: GUESS (confidence: low) (read off the code: a2 -> Struct_140c5ac30)
+    Opaque_140c6cf30_v22* v22;
+    __m128i v20;
+    __m128i buffer;
+
+    if ((hkDataObject_Value_getType(a2) & 0x20) != 0) {
+        hkDataObject_Value_asArray(a2, &v22);
+        int count = hkDataArray_getSize(&v22);
+        Writer_writeArrayItems(object, &v22, count);
+        sub_140c5b120(&v22);
+        return;
+    }
+
+    if ((hkDataObject_Value_getType(a2) & 0x10) != 0) {
+        hkDataObject_Value_asArray(a2, &v22);
+        __int64 count = hkDataArray_getSize(&v22);
+        Writer_writeInt(object, count);
+        if (hkDataArray_getType(&v22) == 9 && writer->unk18 == 0) {
+            hkDataArray_getClass((char**)&v22, (char*)&v20);
+            void* p = ((void* (*)(char*))hkDataClass_getName)((char*)&v20);
+            int idx = (int)(__int64)hkCachedHashMap_getWithDefault(object + 0x38, p, 0);
+            Writer_writeInt(object, idx);
+            hkDataClass_dtor(&v20);
+        }
+        Writer_writeArrayItems(object, &v22, count);
+        sub_140c5b120(&v22);
+    } else {
+        switch (hkDataObject_Value_getType(a2)) {
+        case 1: {
+            char val = ((char (*)(char*))hkDataObject_Value_asInt)((char*)a2);
+            hkOArchive_write8u(object, val);
+            break;
+        }
+        case 2: {
+            int val = ((int (*)(char*))hkDataObject_Value_asInt)((char*)a2);
+            Writer_writeInt(object, val);
+            break;
+        }
+        case 3: {
+            float val = ((float (*)(char*))hkDataObject_Value_asReal)((char*)a2);
+            hkOArchive_writeFloat32(object, val);
+            break;
+        }
+        case 4:
+        case 6:
+        case 7: {
+            unsigned int sz = 4 * hkDataObject_Value_getType(a2) - 12;
+            char* p = hkDataObject_Value_asVec(a2, sz);
+            sub_140ab7bf0(object, p, (char*)(uintptr_t)sz);
+            break;
+        }
+        case 8: {
+            char* p = hkDataObject_Value_asObject(a2, &v22);
+            hkBinaryTagfileWriter_WriteObjectReference(object, p);
+            hkRefPtr_Release(&v22);
+            break;
+        }
+        case 9: {
+            char* p = hkDataObject_Value_asObject(a2, &v22);
+            v20 = _mm_loadu_si128(hkDataObject_getHandle((void**)p, &buffer));
+            int idx = hkMapBase_getWithDefault_6bf10(object + 0x58, &v20, 0xFFFFFFFF);
+            Writer_writeMembersCommon(object, p, ((Struct_140c6cf30_a1*)object)->unk78 + 24LL * idx);
+            hkRefPtr_Release(&v22);
+            break;
+        }
+        case 10: {
+            long long val = ((long long (*)(char*))hkDataObject_Value_asString)((char*)a2);
+            sub_140c6d840(object, val);
+            break;
+        }
+        default:
+            break;
+        }
+    }
+}

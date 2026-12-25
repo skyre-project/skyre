@@ -1,0 +1,330 @@
+// AnimationEventHandlers: the methods of the class, one per function of the original (docs/code-layout.md).
+// Layout: types/AnimationEventHandlers.h
+#include "types/AnimationEventHandlers.h"
+#include <stdint.h>
+extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" void* sub_1407d77b0();
+extern "C" void BSTScatterTable_Insert_cfae0(void* mgr, void* key, void* creatorPtr, void* outResult);
+extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);
+extern "C" float BSFixedString_Release(void* str);
+extern "C" int crt_atexit(void (*func)(void));
+extern "C" void crt_Init_thread_footer(int* guard);
+extern "C" void crt_Init_thread_header(int* guard);
+extern "C" void sub_14179fdd0();
+extern "C" void sub_14179fde0();
+extern "C" void sub_14179fdf0();
+extern "C" void sub_14179fe00();
+extern "C" void sub_14179fe10();
+extern "C" void sub_14179fe20();
+extern "C" void sub_14179fe30();
+extern "C" void sub_14179fe40();
+extern "C" void sub_14179fe50();
+extern "C" void sub_14179fe60();
+extern "C" void sub_14179fe70();
+extern "C" void sub_14179fe80();
+extern "C" void sub_14179fe90();
+extern "C" void sub_14179fea0();
+extern "C" void sub_14179feb0();
+extern "C" void sub_14179fec0();
+extern "C" void sub_14179fed0();
+extern "C" void sub_14179fee0();
+extern "C" void sub_14179fef0();
+extern "C" void sub_14179ff00();
+extern "C" void sub_14179ff10();
+extern "C" void sub_14179ff20();
+extern "C" void sub_14179ff30();
+extern "C" void sub_14179ff40();
+extern "C" void sub_14179ff50();
+extern "C" void sub_14179ff60();
+extern "C" void sub_14179ff70();
+extern "C" void sub_14179ff80();
+extern "C" void sub_14179ff90();
+extern "C" void sub_14179ffa0();
+extern "C" void sub_14179ffb0();
+extern "C" void sub_14179ffc0();
+extern "C" void sub_14179ffd0();
+extern "C" void sub_14179ffe0();
+extern "C" void sub_14179fff0();
+extern "C" void sub_1417a0000();
+extern "C" void sub_1417a0010();
+extern "C" void sub_1417a0020();
+extern "C" void sub_1417a0030();
+extern "C" void sub_1417a0040();
+extern "C" void sub_1417a0050();
+extern "C" void sub_1417a0060();
+extern "C" void sub_1417a0070();
+extern "C" void sub_1417a0080();
+extern "C" void sub_1417a0090();
+extern "C" void sub_1417a00a0();
+extern "C" void sub_1417a00b0();
+extern "C" void sub_1417a00c0();
+extern "C" void sub_1417a00d0();
+extern "C" void sub_1417a00e0();
+extern "C" void sub_1417a00f0();
+extern "C" void sub_1417a0100();
+extern "C" void sub_1417a0110();
+extern "C" void sub_1417a0120();
+extern "C" void sub_1417a0130();
+extern "C" void sub_1417a0140();
+extern "C" void sub_1417a0150();
+extern "C" void sub_1417a0160();
+extern "C" void sub_1417a0170();
+extern "C" void sub_1417a0180();
+extern "C" void sub_1417a0190();
+extern "C" void sub_1417a01a0();
+extern "C" void sub_1417a01b0();
+extern "C" void sub_1417a01c0();
+extern "C" void sub_1417a01d0();
+extern "C" void sub_1417a01e0();
+extern "C" void sub_1417a01f0();
+extern "C" void sub_1417a0200();
+extern "C" void sub_1417a0210();
+extern "C" void sub_1417a0220();
+extern "C" void sub_1417a0230();
+extern "C" void sub_1417a0240();
+extern "C" void sub_1417a0250();
+extern "C" void sub_1417a0260();
+extern "C" void sub_1417a0270();
+extern "C" void sub_1417a0280();
+extern "C" void sub_1417a0290();
+extern "C" void sub_1417a02a0();
+extern "C" void sub_1417a02b0();
+extern "C" void sub_1417a02c0();
+extern "C" void sub_1417a02d0();
+extern "C" void sub_1417a02e0();
+extern "C" void sub_1417a02f0();
+extern "C" void sub_1417a0300();
+extern "C" void sub_1417a0310();
+extern "C" void sub_1417a0320();
+extern "C" void sub_1417a0330();
+extern "C" void sub_1417a0340();
+extern "C" void sub_1417a0350();
+extern "C" void sub_1417a0360();
+extern "C" void sub_1417a0370();
+extern "C" void sub_1417a0380();
+extern "C" void sub_1417a03e0();
+#define DECL_PAIR(idx, tbl, grd, vt1, vt2) \
+    extern "C" void* DAT_##tbl; \
+    extern "C" int DAT_##grd; \
+    extern "C" char vtbl_##vt1[]; \
+    extern "C" char vtbl_##vt2[];
+DECL_PAIR(0, 143252088, 143252090, 141938740, 141938760)
+DECL_PAIR(1, 143252098, 1432520a0, 1419387a0, 1419387c0)
+DECL_PAIR(2, 1432520a8, 1432520b0, 141938800, 141938820)
+DECL_PAIR(3, 1432520b8, 1432520c0, 141938860, 141938880)
+DECL_PAIR(4, 1432520c8, 1432520d0, 1419388c0, 1419388e0)
+DECL_PAIR(5, 1432520d8, 1432520e0, 141938920, 141938940)
+DECL_PAIR(6, 1432520e8, 1432520f0, 141938980, 1419389a0)
+DECL_PAIR(7, 1432520f8, 143252100, 1419389e0, 141938a00)
+DECL_PAIR(8, 143252108, 143252110, 141938a40, 141938a60)
+DECL_PAIR(9, 143252118, 143252120, 141938aa0, 141938ac0)
+DECL_PAIR(10, 143252128, 143252130, 141938b00, 141938b20)
+DECL_PAIR(11, 143252138, 143252140, 141938b60, 141938b80)
+DECL_PAIR(12, 143252148, 143252150, 141938bc0, 141938be0)
+DECL_PAIR(13, 143252158, 143252160, 141938c20, 141938c40)
+DECL_PAIR(14, 143252168, 143252170, 141938c80, 141938ca0)
+DECL_PAIR(15, 143252178, 143252180, 141938ce0, 141938d00)
+DECL_PAIR(16, 143252188, 143252190, 141938d40, 141938d60)
+DECL_PAIR(17, 143252198, 1432521a0, 141938da0, 141938dc0)
+DECL_PAIR(18, 1432521a8, 1432521b0, 141938e00, 141938e20)
+DECL_PAIR(19, 1432521b8, 1432521c0, 141938e60, 141938e80)
+DECL_PAIR(20, 1432521c8, 1432521d0, 141938ec0, 141938ee0)
+DECL_PAIR(21, 1432521d8, 1432521e0, 141938f20, 141938f40)
+DECL_PAIR(22, 1432521e8, 1432521f0, 141938f80, 141938fa0)
+DECL_PAIR(23, 1432521f8, 143252200, 141938fe0, 141939000)
+DECL_PAIR(24, 143252208, 143252210, 141939040, 141939060)
+DECL_PAIR(25, 143252218, 143252220, 1419390a0, 1419390c0)
+DECL_PAIR(26, 143252228, 143252230, 141939100, 141939120)
+DECL_PAIR(27, 143252238, 143252240, 141939160, 141939180)
+DECL_PAIR(28, 143252248, 143252250, 1419391c0, 1419391e0)
+DECL_PAIR(29, 143252258, 143252260, 141939220, 141939240)
+DECL_PAIR(30, 143252268, 143252270, 141939280, 1419392a0)
+DECL_PAIR(31, 143252278, 143252280, 1419392e0, 141939300)
+DECL_PAIR(32, 143252288, 143252290, 141939340, 141939360)
+DECL_PAIR(33, 143252298, 1432522a0, 1419393a0, 1419393c0)
+DECL_PAIR(34, 1432522a8, 1432522b0, 141939400, 141939420)
+DECL_PAIR(35, 1432522b8, 1432522c0, 141939460, 141939480)
+DECL_PAIR(36, 1432522c8, 1432522d0, 1419394c0, 1419394e0)
+DECL_PAIR(37, 1432522d8, 1432522e0, 141939520, 141939540)
+DECL_PAIR(38, 1432522e8, 1432522f0, 141939580, 1419395a0)
+DECL_PAIR(39, 1432522f8, 143252300, 1419395e0, 141939600)
+DECL_PAIR(40, 143252308, 143252310, 141939640, 141939660)
+DECL_PAIR(41, 143252318, 143252320, 1419396a0, 1419396c0)
+DECL_PAIR(42, 143252328, 143252330, 141939700, 141939720)
+DECL_PAIR(43, 143252338, 143252340, 141939760, 141939780)
+DECL_PAIR(44, 143252348, 143252350, 1419397c0, 1419397e0)
+DECL_PAIR(45, 143252358, 143252360, 141939820, 141939840)
+DECL_PAIR(46, 143252368, 143252370, 141939880, 1419398a0)
+DECL_PAIR(47, 143252378, 143252380, 1419398e0, 141939900)
+DECL_PAIR(48, 143252388, 143252390, 141939940, 141939960)
+DECL_PAIR(49, 143252398, 1432523a0, 1419399a0, 1419399c0)
+DECL_PAIR(50, 1432523a8, 1432523b0, 141939a00, 141939a20)
+DECL_PAIR(51, 1432523b8, 1432523c0, 141939a60, 141939a80)
+DECL_PAIR(52, 1432523c8, 1432523d0, 141939ac0, 141939ae0)
+DECL_PAIR(53, 1432523d8, 1432523e0, 141939b20, 141939b40)
+DECL_PAIR(54, 1432523e8, 1432523f0, 141939b80, 141939ba0)
+DECL_PAIR(55, 1432523f8, 143252400, 141939be0, 141939c00)
+DECL_PAIR(56, 143252408, 143252410, 141939c40, 141939c60)
+DECL_PAIR(57, 143252418, 143252420, 141939ca0, 141939cc0)
+DECL_PAIR(58, 143252428, 143252430, 141939d00, 141939d20)
+DECL_PAIR(59, 143252438, 143252440, 141939d60, 141939d80)
+DECL_PAIR(60, 143252448, 143252450, 141939dc0, 141939de0)
+DECL_PAIR(61, 143252458, 143252460, 141939e20, 141939e40)
+DECL_PAIR(62, 143252468, 143252470, 141939e80, 141939ea0)
+DECL_PAIR(63, 143252478, 143252480, 141939ee0, 141939f00)
+DECL_PAIR(64, 143252488, 143252490, 141939f40, 141939f60)
+DECL_PAIR(65, 143252498, 1432524a0, 141939fa0, 141939fc0)
+DECL_PAIR(66, 1432524a8, 1432524b0, 14193a000, 14193a020)
+DECL_PAIR(67, 1432524b8, 1432524c0, 14193a060, 14193a080)
+DECL_PAIR(68, 1432524c8, 1432524d0, 14193a0c0, 14193a0e0)
+DECL_PAIR(69, 1432524d8, 1432524e0, 14193a120, 14193a140)
+DECL_PAIR(70, 1432524e8, 1432524f0, 14193a180, 14193a1a0)
+DECL_PAIR(71, 1432524f8, 143252500, 14193a1e0, 14193a200)
+DECL_PAIR(72, 143252508, 143252510, 14193a240, 14193a260)
+DECL_PAIR(73, 143252518, 143252520, 14193a2a0, 14193a2c0)
+DECL_PAIR(74, 143252528, 143252530, 14193a300, 14193a320)
+DECL_PAIR(75, 143252538, 143252540, 14193a360, 14193a380)
+DECL_PAIR(76, 143252548, 143252550, 14193a3c0, 14193a3e0)
+DECL_PAIR(77, 143252558, 143252560, 14193a420, 14193a440)
+DECL_PAIR(78, 143252568, 143252570, 14193a480, 14193a4a0)
+DECL_PAIR(79, 143252578, 143252580, 14193a4e0, 14193a500)
+DECL_PAIR(80, 143252588, 143252590, 14193a540, 14193a560)
+DECL_PAIR(81, 143252598, 1432525a0, 14193a5a0, 14193a5c0)
+DECL_PAIR(82, 1432525a8, 1432525b0, 14193a600, 14193a620)
+DECL_PAIR(83, 1432525b8, 1432525c0, 14193a660, 14193a680)
+DECL_PAIR(84, 1432525c8, 1432525d0, 14193a6c0, 14193a6e0)
+DECL_PAIR(85, 1432525d8, 1432525e0, 14193a720, 14193a740)
+DECL_PAIR(86, 1432525e8, 1432525f0, 14193a780, 14193a7a0)
+DECL_PAIR(87, 1432525f8, 143252600, 14193a7e0, 14193a800)
+DECL_PAIR(88, 143252608, 143252610, 14193a840, 14193a860)
+DECL_PAIR(89, 143252618, 143252620, 14193a8a0, 14193a8c0)
+DECL_PAIR(90, 143252628, 143252630, 14193a900, 14193a920)
+DECL_PAIR(91, 143252638, 143252640, 14193a960, 14193a980)
+DECL_PAIR(92, 143252648, 143252650, 14193a9c0, 14193a9e0)
+
+namespace {
+struct FixedStrCI {
+    char* data;
+    __forceinline FixedStrCI(const char* s) { BSFixedString_ctor_b0f90(&data, s); }
+    __forceinline ~FixedStrCI() { BSFixedString_Release(&data); }
+};
+}
+#define REG_HANDLER(tbl, grd, vt1, vt2, name, dtor_fn) \
+    if (DAT_##grd > *epoch) { \
+        crt_Init_thread_header(&DAT_##grd); \
+        if (DAT_##grd == -1) { \
+            { \
+                FixedStrCI key(name); \
+                DAT_##tbl = (void*)vtbl_##vt1; \
+                void* pCreator = &DAT_##tbl; \
+                char* mgr = (char*)sub_1407d77b0(); \
+                void* dummy; \
+                BSTScatterTable_Insert_cfae0(mgr + 8, &key, &pCreator, &dummy); \
+                DAT_##tbl = (void*)vtbl_##vt2; \
+            } \
+            crt_atexit(dtor_fn); \
+            crt_Init_thread_footer(&DAT_##grd); \
+        } \
+    }
+
+// sub_1407c89f0  name: AnimationEventHandlers::InitSDM  // src: LE_MAP (?InitSDM@AnimationEventHandlers@@YAXXZ, LE matcher string pair, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1, Diaphora SE-FO4 run 1)
+// sub_1407c89f0: registers 93 Actor animation handler factories into BSTCreateFactoryManager
+// static
+void AnimationEventHandlers::InitSDM() {
+    SKD_FN(1407c89f0);
+    int* epoch = &boot_tls2a08;  // src: GUESS (medium) once-guard epoch from TLS
+
+    REG_HANDLER(143252088, 143252090, 141938740, 141938760, "WeaponRightSwingHandler", sub_1417a0370)
+    REG_HANDLER(143252098, 1432520a0, 1419387a0, 1419387c0, "WeaponLeftSwingHandler", sub_1417a0360)
+    REG_HANDLER(1432520a8, 1432520b0, 141938800, 141938820, "AttackWinStartHandler", sub_14179fec0)
+    REG_HANDLER(1432520b8, 1432520c0, 141938860, 141938880, "AttackWinEndHandler", sub_14179feb0)
+    REG_HANDLER(1432520c8, 1432520d0, 1419388c0, 1419388e0, "AttackStopHandler", sub_14179fea0)
+    REG_HANDLER(1432520d8, 1432520e0, 141938920, 141938940, "RecoilStopHandler", sub_1417a0290)
+    REG_HANDLER(1432520e8, 1432520f0, 141938980, 1419389a0, "LeftHandSpellFireHandler", sub_1417a01c0)
+    REG_HANDLER(1432520f8, 143252100, 1419389e0, 141938a00, "RightHandSpellFireHandler", sub_1417a02d0)
+    REG_HANDLER(143252108, 143252110, 141938a40, 141938a60, "VoiceSpellFireHandler", sub_1417a0330)
+    REG_HANDLER(143252118, 143252120, 141938aa0, 141938ac0, "LeftHandSpellCastHandler", sub_1417a01b0)
+    REG_HANDLER(143252128, 143252130, 141938b00, 141938b20, "RightHandSpellCastHandler", sub_1417a02c0)
+    REG_HANDLER(143252138, 143252140, 141938b60, 141938b80, "VoiceSpellCastHandler", sub_1417a0320)
+    REG_HANDLER(143252148, 143252150, 141938bc0, 141938be0, "WeaponBeginDrawRightHandler", sub_1417a0340)
+    REG_HANDLER(143252158, 143252160, 141938c20, 141938c40, "WeaponBeginSheatheRightHandler", sub_1417a0350)
+    REG_HANDLER(143252168, 143252170, 141938c80, 141938ca0, "CameraOverrideStartHandler", sub_14179ff30)
+    REG_HANDLER(143252178, 143252180, 141938ce0, 141938d00, "CameraOverrideStopHandler", sub_14179ff40)
+    REG_HANDLER(143252188, 143252190, 141938d40, 141938d60, "RightHandWeaponDrawHandler", sub_1417a02e0)
+    REG_HANDLER(143252198, 1432521a0, 141938da0, 141938dc0, "RightHandWeaponSheatheHandler", sub_1417a02f0)
+    REG_HANDLER(1432521a8, 1432521b0, 141938e00, 141938e20, "HitFrameHandler", sub_1417a0140)
+    REG_HANDLER(1432521b8, 1432521c0, 141938e60, 141938e80, "AnticipateAttackHandler", sub_14179fe60)
+    REG_HANDLER(1432521c8, 1432521d0, 141938ec0, 141938ee0, "StaggeredStopHandler", sub_1417a0300)
+    REG_HANDLER(1432521d8, 1432521e0, 141938f20, 141938f40, "ChairEnterHandler", sub_14179ff60)
+    REG_HANDLER(1432521e8, 1432521f0, 141938f80, 141938fa0, "BedEnterHandler", sub_14179fed0)
+    REG_HANDLER(1432521f8, 143252200, 141938fe0, 141939000, "ChairFurnitureExitHandler", sub_14179ff70)
+    REG_HANDLER(143252208, 143252210, 141939040, 141939060, "BedFurnitureExitHandler", sub_14179fee0)
+    REG_HANDLER(143252218, 143252220, 1419390a0, 1419390c0, "PlayerChairEnterHandler", sub_1417a0270)
+    REG_HANDLER(143252228, 143252230, 141939100, 141939120, "PlayerBedEnterHandler", sub_1417a0260)
+    REG_HANDLER(143252238, 143252240, 141939160, 141939180, "PlayerFurnitureExitHandler", sub_1417a0280)
+    REG_HANDLER(143252248, 143252250, 1419391c0, 1419391e0, "KillActorHandler", sub_1417a0180)
+    REG_HANDLER(143252258, 143252260, 141939220, 141939240, "DecapitateHandler", sub_14179ffa0)
+    REG_HANDLER(143252268, 143252270, 141939280, 1419392a0, "FlightTakeOffHandler", sub_1417a00f0)
+    REG_HANDLER(143252278, 143252280, 1419392e0, 141939300, "FlightCruisingHandler", sub_1417a0090)
+    REG_HANDLER(143252288, 143252290, 141939340, 141939360, "FlightHoveringHandler", sub_1417a00a0)
+    REG_HANDLER(143252298, 1432522a0, 1419393a0, 1419393c0, "FlightLandingHandler", sub_1417a00d0)
+    REG_HANDLER(1432522a8, 1432522b0, 141939400, 141939420, "FlightPerchingHandler", sub_1417a00e0)
+    REG_HANDLER(1432522b8, 1432522c0, 141939460, 141939480, "FlightLandHandler", sub_1417a00c0)
+    REG_HANDLER(1432522c8, 1432522d0, 1419394c0, 1419394e0, "FlightLandEndHandler", sub_1417a00b0)
+    REG_HANDLER(1432522d8, 1432522e0, 141939520, 141939540, "FlightActionHandler", sub_1417a0060)
+    REG_HANDLER(1432522e8, 1432522f0, 141939580, 1419395a0, "FlightActionEntryEndHandler", sub_1417a0040)
+    REG_HANDLER(1432522f8, 143252300, 1419395e0, 141939600, "FlightActionEndHandler", sub_1417a0030)
+    REG_HANDLER(143252308, 143252310, 141939640, 141939660, "FlightActionGrabHandler", sub_1417a0050)
+    REG_HANDLER(143252318, 143252320, 1419396a0, 1419396c0, "FlightActionReleaseHandler", sub_1417a0070)
+    REG_HANDLER(143252328, 143252330, 141939700, 141939720, "FlightCrashLandStartHandler", sub_1417a0080)
+    REG_HANDLER(143252338, 143252340, 141939760, 141939780, "HeadTrackingOnHandler", sub_1417a0130)
+    REG_HANDLER(143252348, 143252350, 1419397c0, 1419397e0, "HeadTrackingOffHandler", sub_1417a0120)
+    REG_HANDLER(143252358, 143252360, 141939820, 141939840, "BowDrawnHandler", sub_14179fef0)
+    REG_HANDLER(143252368, 143252370, 141939880, 1419398a0, "BowReleaseHandler", sub_14179ff00)
+    REG_HANDLER(143252378, 143252380, 1419398e0, 141939900, "arrowAttachHandler", sub_14179fe70)
+    REG_HANDLER(143252388, 143252390, 141939940, 141939960, "arrowDetachHandler", sub_14179fe80)
+    REG_HANDLER(143252398, 1432523a0, 1419399a0, 1419399c0, "arrowReleaseHandler", sub_14179fe90)
+    REG_HANDLER(1432523a8, 1432523b0, 141939a00, 141939a20, "BowZoomStartHandler", sub_14179ff10)
+    REG_HANDLER(1432523b8, 1432523c0, 141939a60, 141939a80, "BowZoomStopHandler", sub_14179ff20)
+    REG_HANDLER(1432523c8, 1432523d0, 141939ac0, 141939ae0, "InterruptCastHandler", sub_1417a0160)
+    REG_HANDLER(1432523d8, 1432523e0, 141939b20, 141939b40, "EndSummonAnimationHandler", sub_1417a0000)
+    REG_HANDLER(1432523e8, 1432523f0, 141939b80, 141939ba0, "PickNewIdleHandler", sub_1417a0230)
+    REG_HANDLER(1432523f8, 143252400, 141939be0, 141939c00, "DeathStopHandler", sub_14179ff90)
+    REG_HANDLER(143252408, 143252410, 141939c40, 141939c60, "ActionActivateDoneHandler", sub_14179fdd0)
+    REG_HANDLER(143252418, 143252420, 141939ca0, 141939cc0, "StopHorseCameraHandler", sub_1417a0310)
+    REG_HANDLER(143252428, 143252430, 141939d00, 141939d20, "KillMoveStartHandler", sub_1417a01a0)
+    REG_HANDLER(143252438, 143252440, 141939d60, 141939d80, "KillMoveEndHandler", sub_1417a0190)
+    REG_HANDLER(143252448, 143252450, 141939dc0, 141939de0, "PairedStopHandler", sub_1417a0220)
+    REG_HANDLER(143252458, 143252460, 141939e20, 141939e40, "CameraShakeHandler", sub_14179ff50)
+    REG_HANDLER(143252468, 143252470, 141939e80, 141939ea0, "DeathEmoteHandler", sub_14179ff80)
+    REG_HANDLER(143252478, 143252480, 141939ee0, 141939f00, "MotionDrivenHandler", sub_1417a01e0)
+    REG_HANDLER(143252488, 143252490, 141939f40, 141939f60, "AnimationDrivenHandler", sub_14179fe30)
+    REG_HANDLER(143252498, 1432524a0, 141939fa0, 141939fc0, "AllowRotationHandler", sub_14179fdf0)
+    REG_HANDLER(1432524a8, 1432524b0, 14193a000, 14193a020, "AddRagdollHandler", sub_14179fde0)
+    REG_HANDLER(1432524b8, 1432524c0, 14193a060, 14193a080, "RemoveRagdollHandler", sub_1417a02b0)
+    REG_HANDLER(1432524c8, 1432524d0, 14193a0c0, 14193a0e0, "RemoveCharacterControllerHandler", sub_1417a02a0)
+    REG_HANDLER(1432524d8, 1432524e0, 14193a120, 14193a140, "GetUpStartHandler", sub_1417a0110)
+    REG_HANDLER(1432524e8, 1432524f0, 14193a180, 14193a1a0, "GetUpEndHandler", sub_1417a0100)
+    REG_HANDLER(1432524f8, 143252500, 14193a1e0, 14193a200, "MountDismountEndHandler", sub_1417a01f0)
+    REG_HANDLER(143252508, 143252510, 14193a240, 14193a260, "ExitCartBeginHandler", sub_1417a0010)
+    REG_HANDLER(143252518, 143252520, 14193a2a0, 14193a2c0, "ExitCartEndHandler", sub_1417a0020)
+    REG_HANDLER(143252528, 143252530, 14193a300, 14193a320, "EnableCharacterBumperHandler", sub_14179ffe0)
+    REG_HANDLER(143252538, 143252540, 14193a360, 14193a380, "DisableCharacterBumperHandler", sub_14179ffc0)
+    REG_HANDLER(143252548, 143252550, 14193a3c0, 14193a3e0, "AnimationObjectLoadHandler", sub_14179fe50)
+    REG_HANDLER(143252558, 143252560, 14193a420, 14193a440, "AnimationObjectDrawHandler", sub_14179fe40)
+    REG_HANDLER(143252568, 143252570, 14193a480, 14193a4a0, "EnableCharacterPitchHandler", sub_14179fff0)
+    REG_HANDLER(143252578, 143252580, 14193a4e0, 14193a500, "DisableCharacterPitchHandler", sub_14179ffd0)
+    REG_HANDLER(143252588, 143252590, 14193a540, 14193a560, "JumpAnimEventHandler", sub_1417a0170)
+    REG_HANDLER(143252598, 1432525a0, 14193a5a0, 14193a5c0, "IdleDialogueEnterHandler", sub_1417a0150)
+    REG_HANDLER(1432525a8, 1432525b0, 14193a600, 14193a620, "IdleDialogueExitHandler", sub_14179ffb0)
+    REG_HANDLER(1432525b8, 1432525c0, 14193a660, 14193a680, "AnimatedCameraStartHandler", sub_14179fe20)
+    REG_HANDLER(1432525c8, 1432525d0, 14193a6c0, 14193a6e0, "AnimatedCameraDeltaStartHandler", sub_14179fe00)
+    REG_HANDLER(1432525d8, 1432525e0, 14193a720, 14193a740, "AnimatedCameraEndHandler", sub_14179fe10)
+    REG_HANDLER(1432525e8, 1432525f0, 14193a780, 14193a7a0, "NPCAttachHandler", sub_1417a0200)
+    REG_HANDLER(1432525f8, 143252600, 14193a7e0, 14193a800, "NPCDetachHandler", sub_1417a0210)
+    REG_HANDLER(143252608, 143252610, 14193a840, 14193a860, "PitchOverrideStartHandler", sub_1417a0250)
+    REG_HANDLER(143252618, 143252620, 14193a8a0, 14193a8c0, "PitchOverrideEndHandler", sub_1417a0240)
+    REG_HANDLER(143252628, 143252630, 14193a900, 14193a920, "MTStateHandler", sub_1417a01d0)
+    REG_HANDLER(143252638, 143252640, 14193a960, 14193a980, "ZeroPitchHandler", sub_1417a0380)
+    REG_HANDLER(143252648, 143252650, 14193a9c0, 14193a9e0, "VampireFeedEndHandler", sub_1417a03e0)
+}

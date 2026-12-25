@@ -1,0 +1,145 @@
+// name: hkNativePackfileUtils_LoadSections  // src: GUESS (confidence: medium) (copies the sections in their order, then applies the local and global fixups and returns the contents)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_140c3c950: unpacks and relocates sections in a serialized container
+#include "types/Struct_140c3c8c0.h"
+#include <stdint.h>
+#include "global_names.h"  // global names
+#include "types/hkPackfileSectionHeader.h"
+
+namespace {
+// Struct_140c3c950_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140c3c950_a1 {
+    unsigned char _pad_0[0x40];
+    unsigned char unk40[0x8];  // 40  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140c3c950_a1) == 0x48, "Struct_140c3c950_a1 layout");
+}
+
+namespace {
+// Struct_140c3c950_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140c3c950_a3 {
+    unsigned int unk00;                 // 00
+    int unk04;                          // 04
+    unsigned char unk08[0x10];          // 08  src: SHAPE (embedded object: address only)
+    unsigned char unk18[0x10];          // 18  src: SHAPE (embedded object: address only)
+    void* unk28;                        // 28
+    unsigned char unk30[0x8];           // 30  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140c3c950_a3) == 0x38, "Struct_140c3c950_a3 layout");
+}
+
+namespace {
+// Struct_140c3c950_v15: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140c3c950_v15 {
+    unsigned char _pad_0[0x2C];
+    int unk2C;  // 2C
+};
+static_assert(sizeof(Struct_140c3c950_v15) == 0x30, "Struct_140c3c950_v15 layout");
+}
+
+namespace {
+// Struct_140c3c950_v8: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140c3c950_v8 {
+    void* unk00;                        // 00
+    int unk08;                          // 08
+    int unk0C;                          // 0C
+};
+static_assert(sizeof(Struct_140c3c950_v8) == 0x10, "Struct_140c3c950_v8 layout");
+}
+
+namespace {
+// Struct_140c3c950_v_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140c3c950_v_arr {
+    void* unk00;                        // 00
+    int unk08;                          // 08
+    int unk0C;                          // 0C
+};
+static_assert(sizeof(Struct_140c3c950_v_arr) == 0x10, "Struct_140c3c950_v_arr layout");
+}
+
+extern "C" void* DAT_143260f70;
+
+extern "C" unsigned long long FixupGlobalReferences(int* a1, char* a2, char* a3, long long a4, char* a5);  // 140c3d380
+extern "C" void hkNativePackfileUtils_ApplyLocalFixups(char* a1, char* a2, int a3, char* a4, char* a5);  // 140c3d420
+extern "C" long long hkNativePackfileUtils_ApplyGlobalFixups(int* a1, char* a2, char* a3, char* a4, char* a5, char* a6, void* a7);  // 140c3d490
+extern "C" void sub_140c3d680(char* a1, char* a2, int a3, char* a4, char* a5, int a6, int a7);
+
+extern "C" char* sub_140c3c950(Struct_140c3c8c0* object /* src: GUESS (low) */, int a2, Struct_140c3c950_a3* a3, int a4, void* a5) {
+    char* unk40 = (char*)((Struct_140c3c950_a1*)object)->unk40;
+    if (object->unk14 <= 0)
+        unk40 = nullptr;
+
+    Struct_140c3c950_v8* unk18 = (Struct_140c3c950_v8*)&a3->unk18;
+    a3->unk00 = 0xD5109142u;
+
+    if (unk18 != nullptr) {
+        int count = object->unk14;
+        unk18->unk08 = count;
+        unk18->unk0C = count | 0x80000000;
+        unk18->unk00 = &a3->unk30;
+    }
+
+    int count = object->unk14;
+    int index = 0;
+    int sum = 0x30 * (count + 1);
+    if (count > 0) {
+        intptr_t off = 0;
+        do {
+            Struct_140c3c950_v15* v15 = (Struct_140c3c950_v15*)((char*)unk18->unk00 + off);
+            char* item = (char*)&((hkPackfileSectionHeader*)unk40)[index];
+            sub_140c3d680(item, (char*)v15, sum, (char*)object, (char*)a3, a2, a4);
+            if (index == object->unk18)
+                a3->unk04 = sum + object->unk1C;
+            hkNativePackfileUtils_ApplyLocalFixups(item, (char*)v15, sum, (char*)object, (char*)a3);
+            sum += v15->unk2C;
+            ++index;
+            unk18 = (Struct_140c3c950_v8*)&a3->unk18;
+            off += 0x30;
+        } while (index < object->unk14);
+        unk18 = (Struct_140c3c950_v8*)&a3->unk18;
+    }
+
+    int innerIndex = 0;
+    if (object->unk14 > 0) {
+        intptr_t off = 0;
+        do {
+            int* item = (int*)(unk40 + off);
+            if (item[8] != item[7]) {
+                char* base = (char*)unk18->unk00;
+                FixupGlobalReferences(item, (char*)&((hkPackfileSectionHeader*)base)[innerIndex], (char*)object, (long long)a3, base);
+            }
+            ++innerIndex;
+            off += 0x30;
+        } while (innerIndex < object->unk14);
+    }
+
+    Struct_140c3c950_v_arr* v_arr = (Struct_140c3c950_v_arr*)&a3->unk08;
+    if (v_arr != nullptr) {
+        v_arr->unk08 = 0;
+        v_arr->unk00 = (char*)a3 + sum;
+        v_arr->unk0C = (a4 - sum) | 0x80000000;
+    }
+
+    void* v18 = a5;
+    if (!a5) {
+        void* singleton = hkSingleton_hkBuiltinTypeRegistry_s_instance;
+        v18 = (*(void* (**)(void*))(*(char**)singleton + 0x18))(singleton);
+    }
+
+    a3->unk28 = nullptr;
+    int idx = 0;
+    if (object->unk14 > 0) {
+        intptr_t off = 0;
+        do {
+            int* item = (int*)(unk40 + off);
+            if (item[9] != item[8]) {
+                char* base = (char*)unk18->unk00;
+                hkNativePackfileUtils_ApplyGlobalFixups(item, (char*)&((hkPackfileSectionHeader*)base)[idx], (char*)object, (char*)a3, base, (char*)v_arr, v18);
+            }
+            ++idx;
+            off += 0x30;
+        } while (idx < object->unk14);
+    }
+
+    return (char*)a3 + a3->unk04;
+}

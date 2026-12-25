@@ -1,0 +1,41 @@
+// name: bnet_std::Functional::Callable::Clone_1414093c0  // src: GUESS (confidence: medium) (allocates 0x18 bytes and copies the two stored values)
+// Allocates a 0x18-byte object with vtable 0x141b10678, copying dword +8 and qword +0x10 from a1.
+#include <intrin.h>
+#include <stddef.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_1414093c0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1414093c0_a1 {
+    unsigned char _pad_0[0x8];
+    int unk08;  // 08
+    unsigned char _pad_C[0x4];
+    void* unk10;  // 10
+};
+static_assert(sizeof(Struct_1414093c0_a1) == 0x18, "Struct_1414093c0_a1 layout");
+}
+
+namespace {
+// Struct_1414093c0_r: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1414093c0_r {
+    void* unk00;                        // 00
+    int unk08;                          // 08
+    unsigned char _pad_C[0x4];
+    void* unk10;  // 10
+};
+static_assert(sizeof(Struct_1414093c0_r) == 0x18, "Struct_1414093c0_r layout");
+}
+
+extern "C" void* (*DAT_143356368)(size_t);
+extern "C" char DAT_141b10480[];
+extern "C" char DAT_141b10678[];
+
+extern "C" void* sub_1414093c0(Struct_1414093c0_a1* a1) {
+    Struct_1414093c0_r* r = (Struct_1414093c0_r*)g_bnet_ModDetails_dtor_pItem(0x18);
+    r->unk00 = DAT_141b10480;
+    _ReadWriteBarrier();
+    r->unk00 = DAT_141b10678;
+    r->unk08 = a1->unk08;
+    r->unk10 = a1->unk10;
+    return r;
+}

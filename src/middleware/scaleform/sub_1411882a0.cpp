@@ -1,0 +1,38 @@
+// name: GRendererD3D1xImpl::ApplyBlendMode  // src: GUESS (confidence: medium) (sets the D3D blend state of a blend mode, with or without writing alpha)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_1411882a0: guarded virtual dispatch via this->+0x498 vtable slot +0x118 with a stack-copied constant buffer.
+#include "types/GVClass_141ab7768.h"
+#include <intrin.h>
+#include "global_names.h"  // global names
+#include "d3d11_slots.h"
+
+namespace {
+// Struct_1411882a0_self: the fields this code uses; src: SHAPE (2 accesses, class not known)
+struct Struct_1411882a0_self {
+    unsigned char _pad_0[0x3D8];
+    void* unk3D8;  // 3D8
+    unsigned char _pad_3E0[0x38];
+    void* unk418;  // 418
+};
+}
+
+extern "C" char DAT_141829440[];
+extern "C" int DAT_141aafc58[];
+extern "C" void crt_security_check_cookie(unsigned long long cookie);  // 1415a89e0
+
+extern "C" void sub_1411882a0(GVClass_141ab7768* self /* src: GUESS (medium) */, unsigned int blendMode /* src: GUESS (medium) */, bool sourceAlpha /* src: GUESS (medium) */) {
+    if (self->unk490 && !self->unk4A0) {
+        void* unk498 = self->unk498;
+        unsigned long long blendFactor[2];
+        __m128 c = *(const __m128*)kVec4_1;
+        unsigned int checkedMode = blendMode < 0xF ? blendMode : 0;
+        _mm_storeu_ps((float*)blendFactor, c);
+        long long blendIndex = DAT_141aafc58[checkedMode];
+        void* blendState;
+        if (sourceAlpha)
+            blendState = ((Struct_1411882a0_self*)(&((unsigned long long*)self)[blendIndex]))->unk418;
+        else
+            blendState = ((Struct_1411882a0_self*)(&((unsigned long long*)self)[blendIndex]))->unk3D8;
+        ((void (*)(void*, void*, void*, int))(*(ID3D11DeviceContext_vtbl**)unk498)->OMSetBlendState)(unk498, blendState, blendFactor, -1);
+    }
+}

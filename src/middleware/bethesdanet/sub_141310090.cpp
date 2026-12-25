@@ -1,0 +1,33 @@
+// name: bnet::Wallet::NewPurchaseRequest  // src: GUESS (confidence: medium) (allocates 0x23040 bytes and constructs the request; class from the error texts of its answer handler)
+// locals: src: GUESS (confidence: medium) (named from their use)
+#include <intrin.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_141310090_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141310090_v9 {
+    unsigned char _pad_0[0x8];
+    int unk08;  // 08
+};
+static_assert(sizeof(Struct_141310090_v9) == 0xC, "Struct_141310090_v9 layout");
+}
+
+extern "C" __int64 bnet_Wallet_PurchaseRequest_ctor_a0d40(void* a, void* b, __int64 c, __int64 d, __int64 e);  // 1413a0d40
+extern "C" void* (*DAT_143356368)(unsigned int);
+
+extern "C" __int64 sub_141310090(__int64* a1, __int64* a2, __int64* a3, __int64 a4) {
+    void* v8 = g_bnet_ModDetails_dtor_pItem(0x23040);
+    __int64 copy[2];
+    copy[0] = 0;
+    copy[1] = 0;
+    Struct_141310090_v9* controlBlock = (Struct_141310090_v9*)a1[1];
+    if (controlBlock) {
+        _InterlockedIncrement((volatile long*)&controlBlock->unk08);
+        controlBlock = (Struct_141310090_v9*)a1[1];
+    }
+    __int64 v10 = *a3;
+    __int64 v11 = *a2;
+    copy[0] = a1[0];
+    copy[1] = (__int64)controlBlock;
+    return bnet_Wallet_PurchaseRequest_ctor_a0d40(v8, copy, v11, v10, a4);
+}

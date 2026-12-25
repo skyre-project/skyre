@@ -1,0 +1,45 @@
+// BSScrapNavmeshInfoPath: the methods of the class, one per function of the original (docs/code-layout.md).
+// Layout: types/BSScrapNavmeshInfoPath.h
+#include "types/BSScrapNavmeshInfoPath.h"
+#include "types/Struct_14036d610.h"
+namespace {
+// Struct_1411b8d60_block1: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1411b8d60_block1 {
+    long long unk00;                    // 00
+    long long unk08;                    // 08
+    unsigned int unk10;                 // 10
+    unsigned char _pad_14[0x4];
+    unsigned char unk18[0x8];  // 18
+};
+static_assert(sizeof(Struct_1411b8d60_block1) == 0x20, "Struct_1411b8d60_block1 layout");
+}
+extern "C" char* BSTArrayBase_ctor(void* p);
+extern "C" unsigned char BSTArrayBase_SetAllocSize(void* arr, void* functor, unsigned int n, unsigned int a, int b);
+extern "C" char vtbl_1417efb40[];
+#define EH(x) try { x; } catch (...) { throw; }
+namespace { struct Functor { void* vt; void* owner; }; }
+
+// sub_1411b8d60  name: BSScrapNavmeshInfoPath::BSScrapNavmeshInfoPath  // src: LE_MAP (??0BSScrapNavmeshInfoPath@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// sub_1411b8d60 -- ctor: two (ptr,ptr,int,BSTArray) blocks at +0 and +0x20, each given a scrap-array allocator with 8-byte-aligned 0x20-elem grow
+Struct_14036d610* BSScrapNavmeshInfoPath::Construct_1411b8d60() {
+    SKD_FN(1411b8d60);
+    Struct_14036d610* self = (Struct_14036d610*)this;
+  self->unk00 = 0;
+  self->unk08 = 0;
+  self->unk10 = 0;
+  EH(BSTArrayBase_ctor((char*)&self->unk18));
+  char* block1 = (char*)&self->unk20;  // src: GUESS (medium) second block at +0x20
+  ((Struct_1411b8d60_block1*)block1)->unk00 = 0;
+  ((Struct_1411b8d60_block1*)block1)->unk08 = 0;
+  ((Struct_1411b8d60_block1*)block1)->unk10 = 0;
+  EH(BSTArrayBase_ctor((char*)&((Struct_1411b8d60_block1*)block1)->unk18[0]));
+  Functor f1;  // src: GUESS (low) functor for first scrap array, owner = self
+  f1.vt = vtbl_1417efb40;
+  f1.owner = self;
+  EH(BSTArrayBase_SetAllocSize((char*)&self->unk18, &f1, self->unk10, 0x20, 8));
+  Functor f2;  // src: GUESS (low) functor for second scrap array, owner = block1
+  f2.vt = vtbl_1417efb40;
+  f2.owner = block1;
+  EH(BSTArrayBase_SetAllocSize((char*)&((Struct_1411b8d60_block1*)block1)->unk18[0], &f2, *(unsigned*)&((Struct_1411b8d60_block1*)block1)->unk10, 0x20, 8));
+  return self;
+}

@@ -1,0 +1,211 @@
+// name: bnet::JsonNode::ReadIntArray  // src: GUESS (confidence: high) (parses a JSON array of integer strings into a FixedVector<int, 8>)
+// sub_141426770: parses a JSON array of integer strings into a FixedVector<int, 8>
+#include <stdint.h>
+#include <stddef.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_141426770_cur: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
+struct Struct_141426770_cur {
+    unsigned char _pad_0[0x18];
+    char* unk18;                        // 18
+    unsigned long long unk20;           // 20
+    unsigned char _pad_28[0x20];
+};
+static_assert(sizeof(Struct_141426770_cur) == 0x48, "Struct_141426770_cur layout");
+}
+
+namespace {
+// Struct_141426770_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141426770_base {
+    unsigned char _pad_0[0x30];
+    unsigned long long unk30;           // 30
+    char* unk38;                        // 38
+};
+static_assert(sizeof(Struct_141426770_base) == 0x40, "Struct_141426770_base layout");
+}
+
+namespace {
+// Struct_141426770_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141426770_node {
+    unsigned char _pad_0[0x30];
+    unsigned long long unk30;           // 30
+    char* unk38;                        // 38
+};
+static_assert(sizeof(Struct_141426770_node) == 0x40, "Struct_141426770_node layout");
+}
+
+extern "C" void bnet_Logger_Log_bnet_BdkMemoryLogT(void* a, const char* fmt, ...);  // 1412586a0
+extern "C" void bnet_ReportLog_bdk_memory(void* a, const char* fmt, ...);  // 1412586e0
+extern "C" bool bnet_Logger_GoesToReport(unsigned int a1, unsigned int a2);  // 14128c1a0
+extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
+extern "C" bool bnet_Logger_IsMuted(unsigned int a1, unsigned int a2);  // 14128c360
+extern "C" bool bnet_Logger_IsStarted();  // 14128c380
+extern "C" void FixedString_Append_fb060(unsigned long long* a1, const char* a2, unsigned long long a3);  // 1412fb060
+extern "C" void bnet_Vector4_EmplaceReallocateValue(void* a1, void* a2, const void* a3);  // 141344c50
+extern "C" __int64 std_vector_Reallocate_48cb0(__int64* a1, __int64 a2);  // 141348cb0
+extern "C" __declspec(noreturn) void std_vector_Xlen_48e80(void);
+extern "C" int crt_atoi_da7d0(const char* str);  // 1413da7d0
+extern "C" int FindJsonMember_e6be0(char* a1, char* a2, void** a3, int a4);  // 1413e6be0
+extern "C" void std_vector_Emplace_reallocate_27290(void* a1, void* a2, const void* a3);  // 141427290
+
+extern "C" unsigned int DAT_1420d5024;
+extern "C" unsigned long long DAT_143356368;
+extern "C" void (*DAT_143356370)(void*);
+
+namespace {
+
+struct TempStr {
+    char* p0;
+    char* p1;
+    char* p2;
+    unsigned long long cap;
+    char buf[128];
+
+    __forceinline TempStr(const char* s, unsigned long long n) {
+        p0 = nullptr;
+        p2 = nullptr;
+        cap = 0;
+        buf[0] = 0;
+        p1 = nullptr;
+        FixedString_Append_fb060((unsigned long long*)this, s, n);
+    }
+
+    __forceinline ~TempStr() {
+        if (p0 && g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr) {
+            g_bnet_ModDetails_dtor_ptr(p0);
+        }
+    }
+};
+
+}  // namespace
+
+extern "C" __int64 sub_141426770(char* a1, char* a2, __int64* a3) {
+    if (a3[0] != a3[1]) {
+        a3[1] = a3[0];
+    }
+    a3[3] = 0;
+
+    Struct_141426770_node* node = nullptr;
+    unsigned int err = FindJsonMember_e6be0(a1, a2, (void**)&node, 2);
+    if (err != 0) {
+        return err;
+    }
+
+    Struct_141426770_cur* cur = (Struct_141426770_cur*)node->unk38;
+    unsigned long long count = node->unk30;
+    __int64 first = a3[0];
+    unsigned long long cap;
+    if (first == a3[1]) {
+        cap = 8;
+    } else {
+        cap = (a3[2] - first) >> 2;
+    }
+
+    if (count > cap && count > (unsigned long long)((a3[2] - first) >> 2)) {
+        if (count > 0x3FFFFFFFFFFFFFFFULL) {
+            std_vector_Xlen_48e80();
+        }
+        std_vector_Reallocate_48cb0(a3, count);
+    }
+
+    for (;;) {
+        Struct_141426770_base* base = (Struct_141426770_base*)node;
+        if ((char*)cur == base->unk38 + 0x48ULL * base->unk30) {
+            return err;
+        }
+        if (*(unsigned int*)cur != 4) {
+            return 0x18;
+        }
+
+        int val;
+        int valCopy;
+        {
+            TempStr str((const char*)cur->unk18, cur->unk20);
+            const char* cstr = str.buf;
+            if (str.p2 != str.p0) {
+                cstr = str.p0;
+            }
+            val = crt_atoi_da7d0(cstr);
+            valCopy = val;
+        }
+
+        int* endPtr = (int*)a3[1];
+        if ((int*)a3[0] != endPtr) {
+            if ((int*)a3[2] == endPtr) {
+                std_vector_Emplace_reallocate_27290(a3, endPtr, &valCopy);
+                a3[3] = (a3[1] - a3[0]) >> 2;
+                ++cur;
+                continue;
+            }
+            *endPtr = val;
+            a3[1] += 4;
+            a3[3] = (a3[1] - a3[0]) >> 2;
+            ++cur;
+            continue;
+        }
+
+        unsigned long long newSize = (unsigned long long)a3[3] + 1;
+        if (newSize <= 8) {
+            *((int*)a3 + newSize + 7) = val;
+            a3[3]++;
+            ++cur;
+            continue;
+        }
+
+        if (!bnet_Logger_IsMuted(g_BSPlatform_BNet_FillContentInfo_index, 3)) {
+            if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_BSPlatform_BNet_FillContentInfo_index) <= 3) {
+                bnet_Logger_Log_bnet_BdkMemoryLogT(
+                    (void*)3,
+                    "FixedVector Warning: %s\nAdd BNET_FIXED_VECTOR_ASSERTS preprocessor flag to trigger assert.",
+                    "FixedVector size exceeded original capacity, memory will be allocated");
+            }
+            if (bnet_Logger_GoesToReport(3, g_BSPlatform_BNet_FillContentInfo_index)) {
+                bnet_ReportLog_bdk_memory(
+                    (void*)3,
+                    "FixedVector Warning: %s\nAdd BNET_FIXED_VECTOR_ASSERTS preprocessor flag to trigger assert.",
+                    "FixedVector size exceeded original capacity, memory will be allocated");
+            }
+        }
+
+        int* capPtr = (int*)a3[2];
+        if (newSize > (unsigned long long)(((char*)capPtr - (char*)a3[0]) >> 2)) {
+            if (newSize > 0x3FFFFFFFFFFFFFFFULL) {
+                std_vector_Xlen_48e80();
+            }
+            std_vector_Reallocate_48cb0(a3, newSize);
+            capPtr = (int*)a3[2];
+        }
+
+        unsigned long long i = 0;
+        if ((unsigned long long)a3[3] > 0) {
+            int* inlineData = (int*)(a3 + 4);
+            do {
+                int* curEnd = (int*)a3[1];
+                if ((int*)a3[2] == curEnd) {
+                    bnet_Vector4_EmplaceReallocateValue(a3, curEnd, inlineData);
+                } else {
+                    *curEnd = *inlineData;
+                    a3[1] += 4;
+                }
+                endPtr = (int*)a3[1];
+                ++i;
+                ++inlineData;
+            } while (i < (unsigned long long)a3[3]);
+            capPtr = (int*)a3[2];
+        } else {
+            endPtr = (int*)a3[1];
+        }
+
+        if (capPtr == endPtr) {
+            std_vector_Emplace_reallocate_27290(a3, endPtr, &valCopy);
+            a3[3] = (a3[1] - a3[0]) >> 2;
+            ++cur;
+        } else {
+            *endPtr = val;
+            a3[1] += 4;
+            a3[3] = (a3[1] - a3[0]) >> 2;
+            ++cur;
+        }
+    }
+}

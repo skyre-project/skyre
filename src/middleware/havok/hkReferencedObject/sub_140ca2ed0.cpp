@@ -1,0 +1,28 @@
+// name: hkxNode::getNumDescendants  // src: GUESS (confidence: medium) (the number of children and, by itself again, of theirs)
+// sub_140ca2ed0: recursively sums child counts over the pointer array at +0x40 (count at +0x48).
+
+namespace {
+// Struct_140ca2ed0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140ca2ed0_a1 {
+    unsigned char _pad_0[0x40];
+    char* unk40;                        // 40
+    int unk48;                          // 48
+    unsigned char _pad_4C[0x4];
+};
+static_assert(sizeof(Struct_140ca2ed0_a1) == 0x50, "Struct_140ca2ed0_a1 layout");
+}
+extern "C" int sub_140ca2ed0(Struct_140ca2ed0_a1* a1);
+
+extern "C" int sub_140ca2ed0(Struct_140ca2ed0_a1* a1) {
+    int total = a1->unk48;
+    int i = 0;
+    if (total > 0) {
+        long long off = 0;
+        do {
+            total += sub_140ca2ed0((Struct_140ca2ed0_a1*)(*(void**)(off + a1->unk40)));
+            off += 8;
+            ++i;
+        } while (i < a1->unk48);
+    }
+    return total;
+}

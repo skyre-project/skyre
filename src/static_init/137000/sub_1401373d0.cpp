@@ -1,0 +1,33 @@
+// name: BSTArray_PushBack  // src: GUESS (confidence: medium) (calls ReserveSlot on the array's size field, then stores a2 at the returned index)
+// Appends a pointer to a BSTArray-style array (data at +0, count at +8); stores a2 at the index returned by sub_140ce0a20.
+#include <windows.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_1401373d0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1401373d0_a1 {
+    void* unk00;                        // 00
+    unsigned int unk08;                 // 08
+    unsigned char _pad_C[0x4];
+    unsigned int unk10;                 // 10
+    unsigned char _pad_14[0x4];
+};
+static_assert(sizeof(Struct_1401373d0_a1) == 0x18, "Struct_1401373d0_a1 layout");
+}
+extern "C" char DAT_1417e16e8[];
+struct IAllocatorFunctor;
+extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
+
+extern "C" unsigned sub_1401373d0(Struct_1401373d0_a1* object /* src: GUESS (low) */, void* element /* src: GUESS (medium) */) {
+  try {
+    void* v5[4];
+    v5[0] = (void*)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+    v5[1] = object;
+    unsigned r = BSTArrayBase_AddUninitialized((unsigned*)&object->unk10, (IAllocatorFunctor*)v5, object->unk08, 8);
+    if (r != 0xFFFFFFFF)
+      ((void**)object->unk00)[r] = element;
+    return r;
+  } catch (...) {
+    throw;
+  }
+}

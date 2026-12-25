@@ -1,0 +1,15 @@
+// ExtraWeaponAttackSound: the methods of the class, one per function of the original (docs/code-layout.md).
+// Layout: types/ExtraWeaponAttackSound.h
+#include "types/ExtraWeaponAttackSound.h"
+#include "global_names.h"  // global names
+extern "C" char DAT_1417e5f20[];
+extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
+
+// sub_14017deb0  name: ExtraWeaponAttackSound::~ExtraWeaponAttackSound  // src: COMMONLIB (vtable slot 0x0: virtual ~ExtraWeaponAttackSound())
+ExtraWeaponAttackSound* ExtraWeaponAttackSound::DeletingDtor(char deleteFlags /* src: GUESS (medium) */) {
+    SKD_FN(14017deb0);
+    *(void**)this = BSExtraData_vftable;
+    if (deleteFlags & 1)
+        operator_delete_sized(this, 0x20);
+    return this;  // src: GUESS (low)
+}

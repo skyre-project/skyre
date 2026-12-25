@@ -1,0 +1,21 @@
+// name: std::_Func_impl_no_alloc<lambda_011e18ed>::_Do_call  // src: EXE (RTTI: vtable slot 2 of std::_Func_impl_no_alloc<<lambda_011e18ed6303dee988fa3bd3cbcd3f6c>,void,BSPlatform::BNetResult,unsigned __int64,BSTArray<BSPlatform::BSUserContent> const &>; calls ContentQuery::OnPageReceived)
+// sub_1412c3330: dereference wrapper forwarding to sub_1412c1200
+#include "skd_ints.h"
+
+// Opaque_1412c3330_a4: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_1412c3330_a4;
+
+namespace {
+// Struct_1412c3330_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1412c3330_a1 {
+    unsigned char _pad_0[0x8];
+    void* unk08;  // 08
+};
+static_assert(sizeof(Struct_1412c3330_a1) == 0x10, "Struct_1412c3330_a1 layout");
+}
+
+extern "C" long long sub_1412c1200(char* a1, int a2, unsigned long long a3, char* a4);
+
+extern "C" long long sub_1412c3330(Struct_1412c3330_a1* a1, int* a2, u64* page /* src: GUESS (medium) */, Opaque_1412c3330_a4* a4) {
+    return sub_1412c1200((char*)a1->unk08, *a2, *page, (char*)a4);
+}

@@ -1,0 +1,9 @@
+// name: hkCpuWorldRayCastCollector::`vector deleting destructor'  // src: LE_MAP (??_EhkCpuWorldRayCastCollector@@W7AEPAXI@Z, matched by vtable slot 0x0 of hkCpuWorldRayCastCollector (+0x10))
+// Adjuster thunk (-0x10) to scalar deleting destructor sub_141127450.
+struct Opaque_141127438_a1;
+
+extern "C" void* hkCpuWorldRayCastCollector_dtor(void* a1, char a2);  // 141127450
+
+extern "C" void* sub_141127438(Opaque_141127438_a1* a1, char a2) {
+    return hkCpuWorldRayCastCollector_dtor((char*)a1 - 0x10, a2);
+}

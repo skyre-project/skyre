@@ -1,0 +1,56 @@
+// name: GRendererD3D1xImpl::PopBlendMode  // src: SCALEFORM_SDK (slot 18 of the vtable 141ab7768, where the header GRenderer.h has GRenderer::PopBlendMode)
+// sub_14118d9a0: pop state stack and update controller cursor/state
+#include "types/GVClass_141ab7768.h"
+#include <stdint.h>
+#include <intrin.h>
+#include "global_names.h"  // global names
+#include "d3d11_slots.h"
+
+namespace {
+// Struct_14118d9a0_self_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_14118d9a0_self_h {
+    unsigned char _pad_0[0x3D8];
+    unsigned char unk3D8[0x8];  // 3D8
+};
+}
+
+extern "C" void GArrayDataBase_GRenderer_BlendType_Resize(void* rcx, unsigned long long rdx);  // 14118f960
+extern "C" __m128 DAT_141829440;
+extern "C" int32_t DAT_141aafc58[];
+
+extern "C" void sub_14118d9a0(GVClass_141ab7768* self) {
+    uint64_t count = self->unk730;
+    if (!count)
+        return;
+
+    int32_t idx = (int32_t)count - 1;
+    uint32_t lookupIdx = 0;
+    uint32_t foundVal = 0;
+    if (idx >= 0) {
+        int32_t* data = (int32_t*)self->unk728;
+        int64_t i = idx;
+        int32_t* ptr = data + i;
+        while (*ptr <= 2) {
+            --idx;
+            --ptr;
+            if (--i < 0)
+                goto after_loop;
+        }
+        foundVal = data[idx];
+    }
+
+after_loop:
+    GArrayDataBase_GRenderer_BlendType_Resize(&self->unk728, self->unk730 - 1);
+    if (foundVal != self->unk720) {
+        self->unk720 = foundVal;
+        if (self->unk490 != nullptr && self->unk4A0 == 0) {
+            void* ctrl = self->unk498;
+            __m128 tmp = kVec4_1;
+            if (foundVal < 0xFu)
+                lookupIdx = foundVal;
+            int64_t slot = DAT_141aafc58[(int32_t)lookupIdx];
+            void* arg2 = ((void**)((Struct_14118d9a0_self_h*)self)->unk3D8)[slot];
+            ((void (*)(void*, void*, __m128*, uint32_t))(*(ID3D11DeviceContext_vtbl**)ctrl)->OMSetBlendState)(ctrl, arg2, &tmp, 0xFFFFFFFFu);
+        }
+    }
+}

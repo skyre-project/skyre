@@ -1,0 +1,130 @@
+// name: BSScript::Internal::VirtualMachine::SaveSuspendQueues  // src: LE_MAP (?SaveSuspendQueues@VirtualMachine@Internal@BSScript@@AAE_NAAVBSStorage@@@Z, LE matcher tufill candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 2)
+// Save-game suspended-stack writer: writes a dword, runs fixup pairs, logs on failure.
+#include "types/BSScript__Internal__VirtualMachine.h"
+#include "types/Struct_140ec2310.h"
+#include "types/BSStorage.h"
+#include <intrin.h>
+#include "types/SaveStorageWrapper.h"
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_1414c1e80_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1414c1e80_unk00 {
+    unsigned char _pad_0[0x18];
+    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1414c1e80_unk00) == 0x20, "Struct_1414c1e80_unk00 layout");
+}
+
+namespace {
+// Struct_1414c1e80_mgr_unk9308: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_1414c1e80_mgr::unk9308; class not known)
+struct Struct_1414c1e80_mgr_unk9308 {
+    unsigned char _pad_0[0x810];
+    unsigned int unk810;  // 810
+};
+static_assert(sizeof(Struct_1414c1e80_mgr_unk9308) == 0x814, "Struct_1414c1e80_mgr_unk9308 layout");
+}
+
+namespace {
+// Struct_1414c1e80_mgr_unk9310: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_1414c1e80_mgr::unk9310; class not known)
+struct Struct_1414c1e80_mgr_unk9310 {
+    unsigned char _pad_0[0x10];
+    unsigned int unk10;  // 10
+};
+static_assert(sizeof(Struct_1414c1e80_mgr_unk9310) == 0x14, "Struct_1414c1e80_mgr_unk9310 layout");
+}
+
+namespace {
+// Struct_1414c1e80_mgr_unk9300: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_1414c1e80_mgr::unk9300; class not known)
+struct Struct_1414c1e80_mgr_unk9300 {
+    unsigned char _pad_0[0x10];
+    unsigned int unk10;  // 10
+};
+static_assert(sizeof(Struct_1414c1e80_mgr_unk9300) == 0x14, "Struct_1414c1e80_mgr_unk9300 layout");
+}
+
+namespace {
+// Struct_1414c1e80_mgr_unk92F8: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_1414c1e80_mgr::unk92F8; class not known)
+struct Struct_1414c1e80_mgr_unk92F8 {
+    unsigned char _pad_0[0x810];
+    unsigned int unk810;  // 810
+};
+static_assert(sizeof(Struct_1414c1e80_mgr_unk92F8) == 0x814, "Struct_1414c1e80_mgr_unk92F8 layout");
+}
+
+namespace {
+// Struct_1414c1e80_mgr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1414c1e80_mgr {
+    Struct_1414c1e80_unk00* unk00;  // 00
+    unsigned char _pad_8[0x10];
+    unsigned char unk18[0x92E0];            // 18
+    Struct_1414c1e80_mgr_unk92F8* unk92F8;  // 92F8
+    Struct_1414c1e80_mgr_unk9300* unk9300;  // 9300
+    Struct_1414c1e80_mgr_unk9308* unk9308;  // 9308
+    Struct_1414c1e80_mgr_unk9310* unk9310;  // 9310
+};
+static_assert(sizeof(Struct_1414c1e80_mgr) == 0x9318, "Struct_1414c1e80_mgr layout");
+}
+
+struct Stream;
+extern "C" int BSStorage_PrepareStreamBuffer(void* s, unsigned long long n);  // 1402fec00
+extern "C" int BSStream_WriteUInt32(void* self, unsigned int value);  // 1409b0ce0
+extern "C" unsigned int sub_1414c3d80(void* a, void* b);
+extern "C" int sub_1414c3be0(void* a, void* b);
+extern "C" char DAT_141b2b5f0[];
+
+extern "C" unsigned char sub_1414c1e80(Struct_1414c1e80_mgr* mgr /* src: GUESS (low) */, BSStorage* akStorage /* name src: FO4_PDB */) {
+    // ONE 0x18 object {a2, a1+0x18, ok-flag @+0x10} (retail rsp0-0x28): sub_1414c3d80 / sub_1414c3be0 read and
+    // write the flag at +0x10, which is ok
+    struct {
+        void* p[2];
+        unsigned char ok;
+    } ctx;
+    void*(&ctxRefs)[2] = ctx.p;  // src: GUESS (medium) (ctx pointer pair)
+    unsigned char& ok = ctx.ok;  // src: GUESS (high) (flag at +0x10, read by callees)
+    ok = 1;
+    unsigned int value;  // src: GUESS (medium) (dword being written)
+    unsigned char success;  // src: GUESS (medium) (carries ok into the fixup path)
+    unsigned char result;  // src: GUESS (medium) (return value)
+    int err;  // src: GUESS (medium) (nonzero means write failed)
+
+    ctxRefs[0] = akStorage;
+    ctxRefs[1] = &mgr->unk18;
+    value = mgr->unk9308->unk810 + mgr->unk9310->unk10;
+    if ((char)akStorage->swapBytes != 0)
+        value = _byteswap_ulong(value);
+
+    if ((char)akStorage->useStreamBuffer != 0 && akStorage->streamBuffer != 0) {
+        err = BSStorage_PrepareStreamBuffer(akStorage, 4);
+        if (err == 0) {
+            Struct_140ec2310* buf = akStorage->streamBuffer;  // src: GUESS (medium) (write cursor buffer)
+            *(unsigned int*)buf->head = value;
+            *(unsigned long long*)&buf->head += 4;
+        }
+    } else {
+        err = akStorage->Write(4, &value);  // src: GUESS (confidence: low) (read off the code: vcall BSStorage)
+    }
+
+    success = (err == 0);
+    if (err == 0) {
+        sub_1414c3d80(mgr->unk9308, &ctx);
+        sub_1414c3be0(mgr->unk9310, &ctx);
+        success = ok;
+    }
+
+    if (!success) {
+        result = 0;
+    } else if (BSStream_WriteUInt32(akStorage,
+                                    mgr->unk9300->unk10 + mgr->unk92F8->unk810)) {
+        result = 0;
+    } else {
+        sub_1414c3d80(mgr->unk92F8, &ctx);
+        sub_1414c3be0(mgr->unk9300, &ctx);
+        result = ok;
+        if (result)
+            return result;
+    }
+
+    ((BSScript__Internal__VirtualMachine*)mgr)->PostErrorToLogger_3((const char*)str_FailedToWriteSuspendedStackToSaveGame, 2);
+    return result;
+}

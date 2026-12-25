@@ -1,0 +1,107 @@
+// name: GHashSetBase<GFxFontCacheManagerImpl::VectorGlyphKey>::add  // src: GUESS (confidence: medium) (makes the table larger when needed and puts an entry into its chained place)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_140e6d690 -- Scaleform GHash<> insert (0x28-byte buckets: +0x10 chain link (-2 free, -1 end), +0x18 home index, +0x20 16-byte key, +0x30 value): grows via sub_140e736a0 when the load is over 5/4, then places the new key/value at its home bucket or moves the colliding entry to a free bucket and relinks the chain.
+#include "types/Struct_140e6e980.h"
+#include "types/Struct_140e6e410.h"
+#include <windows.h>
+#include <intrin.h>
+#include <stdint.h>
+
+namespace {
+// Struct_140e6e410_unk00_el: the fields this code uses; src: SHAPE (4 accesses, class not known)
+struct Struct_140e6e410_unk00_el {
+    unsigned char unk00[0x10];          // 00
+    long long unk10;                    // 10
+    unsigned char _pad_18[0x10];        // 18
+};
+}
+
+namespace {
+// Struct_140e6d690_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140e6d690_v11 {
+    unsigned char _pad_0[0x8];
+    long long unk08;  // 08
+};
+static_assert(sizeof(Struct_140e6d690_v11) == 0x10, "Struct_140e6d690_v11 layout");
+}
+
+namespace {
+// Struct_140e6d690_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140e6d690_a3 {
+    long long unk00;                    // 00
+    void* unk08;                        // 08
+};
+static_assert(sizeof(Struct_140e6d690_a3) == 0x10, "Struct_140e6d690_a3 layout");
+}
+
+namespace {
+// Struct_140e6d690_v13: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140e6d690_v13 {
+    unsigned char _pad_0[0x10];
+    long long unk10;                    // 10
+    long long unk18;                    // 18
+    unsigned char unk20[0x10];  // +20
+    long long unk30;  // 30
+};
+static_assert(sizeof(Struct_140e6d690_v13) == 0x38, "Struct_140e6d690_v13 layout");
+}
+
+extern "C" void GHashSetBase_setRawCapacity_736a0(Struct_140e6e410* a1, long long a2, long long a3);  // 140e736a0
+
+extern "C" long long sub_140e6d690(Struct_140e6e410* self, long long pmemAddr /* src: GUESS (medium) */, Struct_140e6d690_a3* key /* src: GUESS (medium) */, unsigned long long hashValue /* src: GUESS (medium) */) {
+    Struct_140e6e980* unk00 = (Struct_140e6e980*)self->unk00;
+    long long v8;
+    if (unk00) {
+        long long unk08 = unk00->unk08;
+        if ((unsigned long long)(5 * (long long)unk00->unk00) <= (unsigned long long)(4 * unk08 + 4))
+            goto LABEL_6;
+        v8 = 2 * unk08 + 2;
+    } else {
+        v8 = 8;
+    }
+    GHashSetBase_setRawCapacity_736a0(self, pmemAddr, v8);
+LABEL_6:;
+    unsigned long long homeSlot = (unsigned long long)(*(long long*)&((Struct_140e6e980*)self->unk00)->unk08) & hashValue;
+    ++*(long long*)self->unk00;
+    Struct_140e6d690_v11* table = (Struct_140e6d690_v11*)self->unk00;
+    long long v12 = ((Struct_140e6e410_unk00_el*)self->unk00)[homeSlot].unk10;
+    Struct_140e6d690_v13* homeEntry = (Struct_140e6d690_v13*)&((Struct_140e6e410_unk00_el*)self->unk00)[homeSlot];
+    long long result;
+    if (v12 == -2) {
+        homeEntry->unk10 = -1;
+        *(__m128i*)&homeEntry->unk20[0] = *(__m128i*)key->unk00;
+        result = (long long)key->unk08;
+        homeEntry->unk30 = *(long long*)result;
+    } else {
+        result = homeSlot;
+        do {
+            result = table->unk08 & (result + 1);
+        } while (((Struct_140e6e410_unk00_el*)table)[result].unk10 != -2);
+        Struct_140e6d690_v13* entry = (Struct_140e6d690_v13*)&((Struct_140e6e410_unk00_el*)table)[result];
+        long long unk18 = homeEntry->unk18;
+        if (unk18 == (long long)homeSlot) {
+            entry->unk10 = v12;
+            entry->unk18 = homeEntry->unk18;
+            *(__m128i*)&entry->unk20[0] = *(__m128i*)&homeEntry->unk20[0];
+            entry->unk30 = homeEntry->unk30;
+            *(__m128i*)&homeEntry->unk20[0] = *(__m128i*)key->unk00;
+            homeEntry->unk30 = *(long long*)key->unk08;
+            homeEntry->unk10 = result;
+        } else {
+            long long* chainLink = &((long long*)table)[(5 * unk18 + 2)];
+            for (long long i = *chainLink; *chainLink != (long long)homeSlot; i = *chainLink)
+                chainLink = &((long long*)table)[(5 * i + 2)];
+            entry->unk10 = v12;
+            entry->unk18 = homeEntry->unk18;
+            *(__m128i*)&entry->unk20[0] = *(__m128i*)&homeEntry->unk20[0];
+            entry->unk30 = homeEntry->unk30;
+            *chainLink = result;
+            *(__m128i*)&homeEntry->unk20[0] = *(__m128i*)key->unk00;
+            result = (long long)key->unk08;
+            homeEntry->unk30 = *(long long*)result;
+            homeEntry->unk10 = -1;
+        }
+    }
+    homeEntry->unk18 = homeSlot;
+    return result;
+}

@@ -1,0 +1,52 @@
+// name: SpanCursor::AdvanceToValue  // src: GUESS (confidence: medium) (loops advancing cursor index and accumulated value until entry value reaches target; calls SpanCurso)
+// sub_140e466d0: advance a1 cursor over sorted (value,delta) entries until value >= a2 (rva 0xe466d0)
+#include "types/GFxTextSpanRecord.h"
+#include "types/Struct_140e3b9a0.h"
+#include <windows.h>
+
+namespace {
+// Struct_140e466d0_rec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140e466d0_rec {
+    unsigned long long unk00;           // 00
+    unsigned long long unk08;           // 08
+};
+static_assert(sizeof(Struct_140e466d0_rec) == 0x10, "Struct_140e466d0_rec layout");
+}
+extern "C" long long* GFxTextParagraph_FormatRunIterator_times(void* p);  // 140e3b9a0: SpanCursor::Reset
+extern "C" void* sub_140e466d0(Struct_140e3b9a0* self /* src: GUESS (medium) cursor object */, long long a2 /* src: GUESS (medium) target value */) {
+    GFxTextSpanRecord* entry = (GFxTextSpanRecord*)self->unk38;  // src: GUESS (low)
+    if (self->unk40 < entry->unk08) {
+        unsigned long long cur;  // src: GUESS (medium) running accumulated value
+        do {
+            entry = (GFxTextSpanRecord*)GFxTextParagraph_FormatRunIterator_times(self);  // SpanCursor::Reset; src: GUESS (low)
+            if (*(long long*)&entry->unk08 >= a2)
+                break;
+            long long index = self->unk30;  // src: GUESS (medium) index into entry table
+            if (index < 0 || (unsigned long long)index >= *(unsigned long long*)((char*)self->unk28 + 8)) {
+                // past the end of the table: clamp to the sentinel entry
+                entry = (GFxTextSpanRecord*)self->unk38;
+                cur = entry->unk08;
+                self->unk40 = cur;
+            } else {
+                long long entryOff = 3 * index;  // 24-byte entries
+                char* entries = *(char**)(*(char**)&self->unk28);  // src: GUESS (low)
+                unsigned long long pos = self->unk40;
+                Struct_140e466d0_rec* rec = (Struct_140e466d0_rec*)(entries + 8 * entryOff);
+                cur = rec->unk00;
+                if (pos >= rec->unk00) {
+                    // consume this entry: add its delta and step to the next index
+                    cur = pos + rec->unk08;
+                    self->unk40 = cur;
+                    long long next = self->unk30;
+                    if (next < *(long long*)((char*)self->unk28 + 8))
+                        self->unk30 = next + 1;
+                    entry = (GFxTextSpanRecord*)self->unk38;
+                } else {
+                    self->unk40 = cur;
+                    entry = (GFxTextSpanRecord*)self->unk38;
+                }
+            }
+        } while (cur < entry->unk08);
+    }
+    return entry;  // src: GUESS (low)
+}

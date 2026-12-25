@@ -1,0 +1,52 @@
+// name: BSPlatform::BSBethesdaPlatform::CallProvider_1412577a0  // src: GUESS (confidence: medium) (when the platform is enabled and has its content service (+0xC8), passes the call and a copy of the callback on to BSPlatform::BNet::UserContentManager::CallProvider; -1 otherwise)
+// Conditional virtual-dispatch helper: calls a1->[0xC8] via a stack buffer, then releases a2->[0x38].
+
+namespace {
+// Struct_1412577a0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1412577a0_a1 {
+    unsigned char _pad_0[0x9];
+    unsigned char unk09[0xBF];          // 09  src: SHAPE (embedded object: address only)
+    void* unkC8;                        // C8
+};
+static_assert(sizeof(Struct_1412577a0_a1) == 0xD0, "Struct_1412577a0_a1 layout");
+}
+
+namespace {
+// Struct_1412577a0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1412577a0_a2 {
+    unsigned char _pad_0[0x38];
+    void* unk38;  // 38
+};
+static_assert(sizeof(Struct_1412577a0_a2) == 0x40, "Struct_1412577a0_a2 layout");
+}
+extern "C" long long sub_1412bea20(void* obj, void* buf);
+
+extern "C" long long sub_1412577a0(Struct_1412577a0_a1* a1, Struct_1412577a0_a2* a2) {
+    long long v4 = -1;
+    if (*(char*)&a1->unk09) {
+        void* c = a1->unkC8;
+        if (c) {
+            // splitlocal_fix: retail stack record rsp+0x28..0x68 {buf (retail v9) +0x0, v10 +0x38} as ONE object (were separate locals)
+            alignas(16) unsigned char slf_buf[0x8 + 0x40];
+            using slf_buf_t0 = char[56];
+            slf_buf_t0& buf = *reinterpret_cast<slf_buf_t0*>(slf_buf + 0x8 + 0x0);
+            static_assert(sizeof(slf_buf_t0) <= 0x38, "splitlocal_fix: buf overruns its retail slot");
+            using slf_buf_t1 = volatile long long;
+            slf_buf_t1& v10 = *reinterpret_cast<slf_buf_t1*>(slf_buf + 0x8 + 0x38);
+            static_assert(sizeof(slf_buf_t1) <= 0x8, "splitlocal_fix: v10 overruns its retail slot");
+            v10 = 0;
+            void* o = a2->unk38;
+            if (o) {
+                v10 = (*(long long (**)(void*, void*))(*(char**)o + 0))(o, buf);
+                c = a1->unkC8;
+            }
+            v4 = sub_1412bea20(c, buf);
+        }
+    }
+    void* v7 = a2->unk38;
+    if (v7) {
+        (*(void (**)(void*, char))(*(char**)v7 + 0x20))(v7, v7 != a2);
+        a2->unk38 = 0;
+    }
+    return v4;
+}

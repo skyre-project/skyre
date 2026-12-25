@@ -1,0 +1,40 @@
+// name: bnet::CustomData::Container::Container_Move  // src: GUESS (confidence: medium) (ctor-like init; sets vptrs, copies dword @+8, zeroes +0x10..+0x28, calls bnet::FixedVector<>::operator=_Move, returns this)
+// sub_141458650: ctor-like init; sets vptrs, copies dword @+8, zeroes +0x10..+0x28, calls sub_141458a80, returns this
+
+namespace {
+// Struct_141458650_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141458650_p {
+    void* unk00;                        // 00
+    unsigned int unk08;                 // 08
+    unsigned char _pad_C[0x4];
+    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_141458650_p) == 0x18, "Struct_141458650_p layout");
+}
+
+namespace {
+// Struct_141458650_s: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141458650_s {
+    unsigned char _pad_0[0x8];
+    unsigned int unk08;  // 08
+    unsigned char _pad_C[0x4];
+    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_141458650_s) == 0x18, "Struct_141458650_s layout");
+}
+extern "C" char DAT_141b10480[];
+extern "C" char DAT_141b1a8b8[];
+extern "C" void bnet_FixedVector_bnet_CustomData_Entry_assign_Move(void*, void*);  // 141458a80
+
+extern "C" void* sub_141458650(Struct_141458650_p* p, Struct_141458650_s* s) {
+    p->unk00 = DAT_141b10480;
+    p->unk08 = s->unk08;
+    p->unk00 = DAT_141b1a8b8;
+    void** q = (void**)&p->unk10;
+    q[0] = 0;
+    q[1] = 0;
+    q[2] = 0;
+    q[3] = 0;
+    bnet_FixedVector_bnet_CustomData_Entry_assign_Move(q, &s->unk10);
+    return p;
+}

@@ -1,0 +1,24 @@
+// name: BSShader::LoadShaderTables_141552240  // src: GUESS (confidence: medium) (reads the vertex and pixel shader tables at +0x28 and +0x58 from a stream with LoadCountedRecords and returns true)
+// sub_141552240: forwards a1 (+0x28,+0x58) and a2 to sub_141562800 with the global context, then calls sub_141562bf0 and returns true.
+#include "types/BSIStream.h"
+#include "global_names.h"  // global names
+struct BSIStream;
+
+namespace {
+// Struct_141552240_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141552240_self {
+    unsigned char _pad_0[0x28];
+    unsigned char unk28[0x30];          // 28  src: SHAPE (embedded object: address only)
+    unsigned char unk58[0x8];           // 58  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_141552240_self) == 0x60, "Struct_141552240_self layout");
+}
+extern "C" void* DAT_1432309e0;
+extern "C" long long sub_141562800(void*, BSIStream*, void*, void*);
+extern "C" unsigned int sub_141562bf0(void*);
+
+extern "C" char sub_141552240(Struct_141552240_self* self /* src: GUESS (medium) */, BSIStream* context /* src: GUESS (low) */) {
+    sub_141562800(g_BSShaderManager_Free_ptr, context, &self->unk28, &self->unk58);
+    sub_141562bf0(g_BSShaderManager_Free_ptr);
+    return 1;
+}

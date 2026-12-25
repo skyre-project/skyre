@@ -1,0 +1,123 @@
+// name: png_write_info_before_PLTE  // src: FO4_PDB (png_write_info_before_PLTE, obj ?, callerprop sim 0.78)
+// sub_14119a850: libpng png_write_info_before_PLTE
+#include "types/Struct_141199f70.h"
+#include <stdint.h>
+#include <stddef.h>
+
+namespace {
+// Struct_14119a850_info_ptr: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_14119a850_info_ptr {
+    unsigned char _pad_0[0x50];
+    unsigned char unk50[0x8];  // 50  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_14119a850_info_ptr) == 0x58, "Struct_14119a850_info_ptr layout");
+}
+
+namespace {
+// Struct_14119a850_png_ptr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14119a850_png_ptr {
+    unsigned char _pad_0[0x14C];
+    unsigned int unk14C;                // 14C
+    unsigned int unk150;                // 150
+    unsigned char _pad_154[0x2BC];
+    unsigned int unk410;  // 410
+};
+static_assert(sizeof(Struct_14119a850_png_ptr) == 0x414, "Struct_14119a850_png_ptr layout");
+}
+
+extern "C" long long png_write_sig(char* a1);  // 1411af710
+extern "C" void png_warning_a16f0(char* a1, const char* a2);  // 1411a16f0
+extern "C" void png_write_IHDR(char* a1, unsigned int a2, unsigned int a3, int a4, int a5, int a6, int a7, int a8);  // 1411ac3e0
+extern "C" void WritePNGGammaChunk_ae690(char* a1, double a2);  // 1411ae690
+extern "C" long long png_write_sRGB(char* a1, int a2);  // 1411af620
+extern "C" void png_write_iCCP(void* Buf, const char* a2, int a3, const unsigned char* a4, int a5);  // 1411ae9b0
+extern "C" void png_write_sBIT(char* a1, void* a2, int a3);  // 1411af0c0
+extern "C" void png_write_cHRM(char* a1, double a2, double a3, double a4, double a5, double a6, double a7, double a8, double a9);  // 1411acc10
+extern "C" int png_handle_as_unknown(char* a1, void* a2);  // 1411971c0
+extern "C" long long png_write_chunk_end_ad240(char* a1, long long a2, long long a3, long long a4);  // 1411ad240
+
+namespace {
+struct PngUnknownChunk {
+    unsigned char name[5];
+    unsigned char pad1[3];
+    unsigned char* data;
+    size_t size;
+    unsigned char location;
+    unsigned char pad2[7];
+};
+}  // namespace
+
+extern "C" void sub_14119a850(Struct_14119a850_png_ptr* png_ptr, Struct_141199f70* info_ptr) {
+    if (!png_ptr || !info_ptr)
+        return;
+
+    if ((png_ptr->unk14C & 0x400) != 0)
+        return;
+
+    png_write_sig((char*)png_ptr);
+
+    if ((png_ptr->unk14C & 0x1000) != 0 && png_ptr->unk410 != 0) {
+        png_warning_a16f0((char*)png_ptr, "MNG features are not allowed in a PNG datastream");
+        png_ptr->unk410 = 0;
+    }
+
+    png_write_IHDR(
+        (char*)png_ptr,
+        info_ptr->unk00,
+        info_ptr->unk04,
+        info_ptr->unk1C,
+        info_ptr->unk1D,
+        info_ptr->unk1E,
+        info_ptr->unk1F,
+        info_ptr->unk20);
+
+    if ((*(uint8_t*)&info_ptr->unk08 & 1) != 0) {
+        WritePNGGammaChunk_ae690((char*)png_ptr, info_ptr->unk2C);
+    }
+
+    if ((info_ptr->unk08 & 0x800) != 0) {
+        png_write_sRGB((char*)png_ptr, info_ptr->unk30);
+    }
+
+    if ((info_ptr->unk08 & 0x1000) != 0) {
+        png_write_iCCP(
+            png_ptr,
+            (const char*)info_ptr->unkF0,
+            0,
+            (const unsigned char*)info_ptr->unkF8,
+            info_ptr->unk100);
+    }
+
+    if ((*(uint8_t*)&info_ptr->unk08 & 2) != 0) {
+        png_write_sBIT((char*)png_ptr, ((Struct_14119a850_info_ptr*)info_ptr)->unk50, info_ptr->unk1D);
+    }
+
+    if ((*(uint8_t*)&info_ptr->unk08 & 4) != 0) {
+        png_write_cHRM(
+            (char*)png_ptr,
+            info_ptr->unk98,
+            info_ptr->unk9C,
+            info_ptr->unkA0,
+            info_ptr->unkA4,
+            info_ptr->unkA8,
+            info_ptr->unkAC,
+            info_ptr->unkB0,
+            info_ptr->unkB4);
+    }
+
+    if (info_ptr->unkE8 != 0) {
+        PngUnknownChunk* up = (PngUnknownChunk*)info_ptr->unkE0;
+        for (; up < (PngUnknownChunk*)info_ptr->unkE0 + info_ptr->unkE8; ++up) {
+            int keep = png_handle_as_unknown((char*)png_ptr, up->name);
+            if (keep != 1 &&
+                up->location &&
+                !(up->location & 2) &&
+                !(up->location & 4) &&
+                ((up->name[3] & 0x20) || keep == 3 || (png_ptr->unk150 & 0x10000) != 0)) {
+                png_write_chunk_end_ad240((char*)png_ptr, (long long)up->name, (long long)up->data, up->size);
+            }
+        }
+    }
+
+    png_ptr->unk14C |= 0x400u;
+}

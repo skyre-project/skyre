@@ -1,0 +1,8 @@
+// name: BSImagespaceShaderISPerlinNoiseCS::~BSImagespaceShaderISPerlinNoiseCS`adjustor{16}'  // src: GUESS (confidence: high) (slot 0 of BSImagespaceShaderISPerlinNoiseCS's vtable for its +0x10 subobject (RTTI); adjustor thunk: this-0x10 then jmp sub_141508cd0 = BSImagespaceShaderISPerlinNoiseCS::~BSImagespaceShaderISPerlinNoiseCS)
+// sub_1415076a8: adjustor thunk (-0x10) to sub_141508cd0
+#include "types/BSImagespaceShaderISPerlinNoiseCS.h"
+#include "skd_derived.h"
+
+extern "C" BSImagespaceShaderISPerlinNoiseCS* sub_1415076a8(NiBoneMatrixSetterI* a1, char a2) {
+    return (BSImagespaceShaderISPerlinNoiseCS*)SKD_DERIVED(BSImagespaceShaderISPerlinNoiseCS, a1)->DeletingDtor(a2);
+}

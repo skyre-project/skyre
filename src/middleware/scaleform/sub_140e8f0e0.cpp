@@ -1,0 +1,38 @@
+// name: GArrayPagedBase::allocatePage_140e8f0e0  // src: GUESS (confidence: medium) (makes the page table larger when needed and allocates a page; a part of GTessellator's arrays)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_140e8f0e0: table append (grow slot array if index >= capacity, allocate entry, store at index, ++count)
+#include "types/GMemoryHeap.h"
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140e8f0e0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140e8f0e0_a1 {
+    unsigned char _pad_0[0x8];
+    unsigned long long unk08;           // 08
+    unsigned long long unk10;           // 10
+    unsigned long long unk18;           // 18
+};
+static_assert(sizeof(Struct_140e8f0e0_a1) == 0x20, "Struct_140e8f0e0_a1 layout");
+}
+extern "C" GMemoryHeap* DAT_143275ae0;
+
+extern "C" __int64 sub_140e8f0e0(Struct_140e8f0e0_a1* self, unsigned __int64 a2) {
+    unsigned __int64 unk10 = self->unk10;
+    if (a2 >= unk10) {
+        void* unk18 = (void*)self->unk18;
+        void* v6;
+        if (unk18) {
+            v6 = GMemory_pGlobalHeap->vtbl->Realloc(GMemory_pGlobalHeap, unk18, 8 * unk10 + 0x200);
+        } else {
+            int allocInfo = 0x85;
+            v6 = GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, self, 0x200, &allocInfo);
+        }
+        self->unk18 = (unsigned __int64)v6;
+        self->unk10 += 0x40;
+    }
+    int v8 = 0x85;
+    __int64 result = (__int64)GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, self, 0x400, &v8);
+    ((__int64*)self->unk18)[a2] = result;
+    ++self->unk08;
+    return result;
+}

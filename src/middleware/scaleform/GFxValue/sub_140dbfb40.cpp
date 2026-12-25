@@ -1,0 +1,75 @@
+// name: GASMouseCtorFunction::ForEachChild_GC<GRefCountBaseGC<323>::ScanInUseFunctor>  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.744; declared void GASMouseCtorFunction::ForEachChild_GC<GRefCountBaseGC<323>::ScanInUseFunctor>(GRefCountCollector<323> *)const)
+#include "types/Struct_140dbf7f0.h"
+
+namespace {
+// Struct_140dbfb40_unk18: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140dbfb40_unk18 {
+    unsigned char _pad_0[0x8];
+    char* unk08;  // 08
+};
+static_assert(sizeof(Struct_140dbfb40_unk18) == 0x10, "Struct_140dbfb40_unk18 layout");
+}
+
+namespace {
+// Struct_140dbfb40_unk08: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140dbfb40_unk08 {
+    unsigned char _pad_0[0x18];
+    char* unk18;  // 18
+};
+static_assert(sizeof(Struct_140dbfb40_unk08) == 0x20, "Struct_140dbfb40_unk08 layout");
+}
+
+namespace {
+// Struct_140dbfb40_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140dbfb40_self {
+    unsigned char _pad_0[0x78];
+    char* unk78;  // 78
+    unsigned char _pad_80[0x10];
+    unsigned char unk90[0x8];  // 90  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140dbfb40_self) == 0x98, "Struct_140dbfb40_self layout");
+}
+
+namespace {
+// Struct_140dbfb40_b_unk58: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_140dbfb40_b::unk58; class not known)
+struct Struct_140dbfb40_b_unk58 {
+    unsigned char _pad_0[0x8];
+    char* unk08;  // 08
+};
+static_assert(sizeof(Struct_140dbfb40_b_unk58) == 0x10, "Struct_140dbfb40_b_unk58 layout");
+}
+
+namespace {
+// Struct_140dbfb40_b: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140dbfb40_b {
+    unsigned char _pad_0[0x58];
+    Struct_140dbfb40_b_unk58* unk58;  // 58
+};
+static_assert(sizeof(Struct_140dbfb40_b) == 0x60, "Struct_140dbfb40_b layout");
+}
+extern "C" void GASFunctionRefBase_ForEachChild_GC_15c20(long long p1, long long p2);  // 140d15c20
+extern "C" void GASObject_ForEachChild_GC_GRefCountBaseGC_323_ScanInUseFunctor(long long p1, long long p2);  // 140d10210
+
+// Ref-count bump on a1->[0x78] node; if flag bit 27 set, relink it into a2->[0x58]->[8] list; tail-call sub_140d10210.
+extern "C" void sub_140dbfb40(void* a1, Struct_140dbfb40_b* a2) {
+    Struct_140dbfb40_self* self = (Struct_140dbfb40_self*)a1;
+    Struct_140dbfb40_b* b = a2;
+    GASFunctionRefBase_ForEachChild_GC_15c20((long long)&self->unk90, (long long)b);
+    Struct_140dbf7f0* r8 = (Struct_140dbf7f0*)self->unk78;
+    if (r8) {
+        unsigned eax = ++r8->unk10;
+        if (eax & 0x70000000) {
+            eax &= 0x8fffffff;
+            r8->unk10 = eax;
+            if (eax & 0x8000000) {
+                ((Struct_140dbfb40_unk18*)r8->unk18)->unk08 = (char*)r8->unk08;
+                ((Struct_140dbfb40_unk08*)r8->unk08)->unk18 = (char*)r8->unk18;
+                r8->unk18 = ((Struct_140dbfb40_unk08*)b->unk58->unk08)->unk18;
+                r8->unk08 = b->unk58->unk08;
+                ((Struct_140dbfb40_unk08*)b->unk58->unk08)->unk18 = (char*)r8;
+                b->unk58->unk08 = (char*)r8;
+            }
+        }
+    }
+    GASObject_ForEachChild_GC_GRefCountBaseGC_323_ScanInUseFunctor((long long)a1, (long long)a2);
+}

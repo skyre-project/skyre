@@ -1,0 +1,32 @@
+// name: GASPrototype<GASStyleSheetObject,GASEnvironment>::`scalar deleting destructor'  // src: SCALEFORM_SDK (slot 2 of GASPrototype<GASStyleSheetObject,GASEnvironment>'s vtable 141a3f640 in the GFx 3.3.94 library)
+// Ctor-style init: sets 3 vtables, runs sub-inits at +0x88/+0x68/base, then flag-driven dispose/free.
+#include "types/GMemoryHeap.h"
+#include "types/GVClass_141a3f640.h"
+#include "global_names.h"  // global names
+
+struct Rec;
+extern "C" char DAT_141a3f640[];
+extern "C" char DAT_141a3f688[];
+extern "C" char DAT_141a3f730[];
+extern "C" GMemoryHeap* DAT_143275ae0;
+extern "C" void GASPrototypeBase_dtor(Rec* r);  // 140d11840
+extern "C" void sub_140e34760(void* p);
+extern "C" void GASObject_dtor(char* self);  // 140d116d0
+extern "C" void crt_global_delete();  // 141177a80
+
+extern "C" GVClass_141a3f640* sub_140e55870(GVClass_141a3f640* self, char flags) {
+    *(void**)self = DAT_141a3f640;
+    self->unk20 = DAT_141a3f688;
+    self->unk88 = DAT_141a3f730;
+    GASPrototypeBase_dtor((Rec*)&self->unk88);
+    sub_140e34760(&self->unk68);
+    GASObject_dtor((char*)self);
+    if (flags & 1) {
+        if (!(flags & 4)) {
+            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, self);
+            return self;
+        }
+        reinterpret_cast<void (*)(void*, unsigned)>(&crt_global_delete)(self, 0xc8);
+    }
+    return self;
+}

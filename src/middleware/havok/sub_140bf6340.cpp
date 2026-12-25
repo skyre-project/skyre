@@ -1,0 +1,37 @@
+// name: hkaDefaultAnimationControl::setSkeletonMapper  // src: HAVOK_SDK (declared in hkaDefaultAnimationControl.h; drops the old mapper data and makes the 0x48-byte record for the new one)
+// sub_140bf6340: release current object at +0xb8; if a2, allocate 0x48-byte record via TLS allocator and rebuild it into +0xb8, else null +0xb8.
+#include "types/hkMemoryAllocator.h"
+#include "types/hkMemoryRouter.h"
+#include "types/hkaDefaultAnimationControlMapperData.h"
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140bf6340_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140bf6340_a1 {
+    unsigned char _pad_0[0x38];
+    void* unk38;  // 38
+    unsigned char _pad_40[0x78];
+    void* unkB8;  // B8
+};
+static_assert(sizeof(Struct_140bf6340_a1) == 0xC0, "Struct_140bf6340_a1 layout");
+}
+struct RefObj;
+extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
+extern "C" hkaDefaultAnimationControlMapperData* hkaDefaultAnimationControlMapperData_ctor(hkaDefaultAnimationControlMapperData* a, void* b, void* c);  // 140bf6700
+extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long idx);
+extern "C" unsigned int DAT_14325a844;
+
+extern "C" void sub_140bf6340(Struct_140bf6340_a1* a1, void* a2) {
+    RefObj* v4 = (RefObj*)a1->unkB8;
+    if (v4)
+        hkReferencedObject_RemoveReference(v4);
+    if (a2) {
+        hkMemoryRouter* value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        hkMemoryAllocator* obj = value->heap;
+        hkaDefaultAnimationControlMapperData* v6 = (hkaDefaultAnimationControlMapperData*)obj->blockAlloc(0x48);
+        v6->memSizeAndFlags = 0x48;
+        a1->unkB8 = hkaDefaultAnimationControlMapperData_ctor(v6, a2, a1->unk38);
+    } else {
+        a1->unkB8 = 0;
+    }
+}

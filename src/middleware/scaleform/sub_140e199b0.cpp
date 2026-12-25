@@ -1,0 +1,198 @@
+// name: GFxFontResource::CreateFontResource  // src: SCALEFORM_SDK (the callees / constants / strings it shares with a function of a neighbour's object 0.222, 4 matched callees agree; declared static GFxFontResource * GFxFontResource::CreateFontResource(char const *,unsigned int,GFxFontProvider *,GFxResourceWeakLib *))
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_140e199b0: creates and initializes Scaleform resource key and resource node records
+#include "types/GString__DataDesc.h"
+#include "types/GFxResourceWeakLib.h"
+#include "types/GFxFontProvider.h"
+#include "types/GFxFontResource.h"
+#include "types/GMemoryHeap.h"
+#include <intrin.h>
+#include "types/GFxResourceKey.h"
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140e199b0_v24: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140e199b0_v24 {
+    unsigned char _pad_0[0x8];
+    int unk08;  // 08
+};
+static_assert(sizeof(Struct_140e199b0_v24) == 0xC, "Struct_140e199b0_v24 layout");
+}
+
+namespace {
+// Struct_140e199b0_v18: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140e199b0_v18 {
+    void* unk00;                        // 00
+    int unk08;                          // 08
+    unsigned char _pad_C[0x4];
+    void* unk10;                        // 10
+    void* unk18;                        // 18
+    void* unk20;                        // 20
+    void* unk28;                        // 28
+    unsigned char unk30[0x10];          // 30  src: SHAPE (embedded object: address only)
+    char unk40;                         // 40
+    unsigned char _pad_41[0x7];
+    void* unk48;                        // 48
+    int unk50;                          // 50
+    unsigned char _pad_54[0x4];
+};
+static_assert(sizeof(Struct_140e199b0_v18) == 0x58, "Struct_140e199b0_v18 layout");
+}
+
+namespace {
+// Struct_140e199b0_v8: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140e199b0_v8 {
+    void* unk00;                        // 00
+    int unk08;                          // 08
+    unsigned char _pad_C[0x4];
+    void* unk10;                        // 10
+    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
+    unsigned int unk20;                 // 20
+    unsigned char _pad_24[0x4];
+};
+static_assert(sizeof(Struct_140e199b0_v8) == 0x28, "Struct_140e199b0_v8 layout");
+}
+
+namespace {
+struct RefObj {
+    void* vtbl;
+    int refCount;
+};
+struct OutRec {
+    int kind;
+    int pad;
+    char* ptr;
+};
+}
+
+extern "C" GMemoryHeap* DAT_143275ae0;
+extern "C" char vtbl_1418ef390[];
+extern "C" char vtbl_141a2b938[];
+extern "C" char vtbl_141a3e110[];
+extern "C" char vtbl_141a3e5c0[];
+extern "C" char DAT_141b58020[];
+extern "C" char DAT_1420ce600[];
+
+extern "C" long RefCountImpl_AddRef(char* self);  // 140cf31e0
+extern "C" void RefCountImpl_Release(RefObj* p);  // 140cf3250
+extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
+extern "C" void** GString_ctor_fc860(void** out, const char* str);  // 140cfc860
+extern "C" void GString_ctor_fc9d0(void* self);  // 140cfc9d0
+extern "C" void GString_assign_fd1f0(unsigned long long* self, unsigned long long* src);  // 140cfd1f0
+extern "C" unsigned long long* sub_140cff5f0(unsigned long long* param_1, unsigned long long* param_2);
+extern "C" GFxResourceKey* GFxResourceKey_ctor_06930(unsigned long long* out, long long* obj, unsigned long long v);  // 140d06930
+extern "C" char* GFxResourceKey_ctor_06980(char* a);  // 140d06980
+extern "C" void** GFxResourceKey_assign(void** dst, void** src);  // 140d06f30
+extern "C" unsigned GFxResourceWeakLib_BindResourceKey(char* self, int* out, long long* key);  // 140d07810
+extern "C" void GFxResourceLib_ResourceSlot_CancelResolve(char* self, void* arg);  // 140d079d0
+extern "C" void GFxResource_Release_07fb0(void** self);  // 140d07fb0
+extern "C" void GFxResourceLib_ResourceSlot_Resolve(char* self, char* res);  // 140d08160
+extern "C" long long GFxResourceLib_BindHandle_WaitForResolve(int* rec);  // 140d084d0
+
+extern "C" GFxFontResource* sub_140e199b0(const char* name, unsigned int fontFlags, GFxFontProvider* pprovider, GFxResourceWeakLib* plib) {
+    GMemoryHeap* heap = GMemory_pGlobalHeap;
+    Struct_140e199b0_v8* memory = (Struct_140e199b0_v8*)(char*)heap->vtbl->Alloc_A(heap, 0x28, 0);
+    Struct_140e199b0_v8* keyData = memory;
+    if (memory) {
+        memory->unk00 = vtbl_1418ef390;
+        _ReadWriteBarrier();
+        memory->unk08 = 1;
+        memory->unk00 = vtbl_141a3e5c0;
+        memory->unk10 = 0;
+        GString_ctor_fc9d0(&memory->unk18);
+
+        unsigned long long v28;
+        void* v29;
+        unsigned long long* v10 = (unsigned long long*)GString_ctor_fc860(&v29, name);
+        unsigned long long* sourceText = sub_140cff5f0(v10, &v28);
+        GString_assign_fd1f0((unsigned long long*)&keyData->unk18, sourceText);
+
+        GString__DataDesc* p28 = (GString__DataDesc*)(v28 & ~3ULL);
+        if (_InterlockedExchangeAdd((volatile long*)(int*)&p28->RefCount, -1) == 1) {
+            void* h = GMemory_pGlobalHeap;
+            ((GMemoryHeap*)h)->vtbl->Free((GMemoryHeap*)h, p28);
+        }
+        GString__DataDesc* p29 = (GString__DataDesc*)((unsigned long long)v29 & ~3ULL);
+        if (_InterlockedExchangeAdd((volatile long*)(int*)&p29->RefCount, -1) == 1) {
+            void* h = GMemory_pGlobalHeap;
+            ((GMemoryHeap*)h)->vtbl->Free((GMemoryHeap*)h, p29);
+        }
+
+        keyData->unk20 = fontFlags & 3;
+        if (pprovider)
+            RefCountImpl_AddRef((char*)pprovider);
+        RefObj* old10 = (RefObj*)keyData->unk10;
+        if (old10)
+            RefCountImpl_Release(old10);
+        keyData->unk10 = pprovider;
+    } else {
+        keyData = 0;
+    }
+
+    unsigned long long v32[2];
+    GFxResourceKey_ctor_06930(v32, (long long*)DAT_1420ce600, (unsigned long long)keyData);
+    if (keyData)
+        RefCountImpl_Release((RefObj*)keyData);
+
+    OutRec outRec;
+    outRec.kind = 0;
+    outRec.ptr = 0;
+
+    long long result;
+    if (GFxResourceWeakLib_BindResourceKey((char*)plib, &outRec.kind, (long long*)v32) == 3) {
+        char* unk18 = (*(char* (**)(char*, const char*, unsigned int))(*(char**)pprovider + 8))((char*)pprovider, name, fontFlags);
+        Struct_140e199b0_v18* pres = 0;
+        if (unk18) {
+            void* h = GMemory_pGlobalHeap;
+            pres = (Struct_140e199b0_v18*)(char*)((GMemoryHeap*)h)->vtbl->Alloc_A((GMemoryHeap*)h, 0x58, 0);
+        }
+        if (unk18 && pres) {
+            result = (long long)pres;
+            pres->unk10 = 0;
+            pres->unk00 = vtbl_141a2b938;
+            _ReadWriteBarrier();
+            pres->unk08 = 1;
+            pres->unk00 = vtbl_141a3e110;
+            pres->unk18 = 0;
+            pres->unk20 = 0;
+            pres->unk28 = 0;
+            GFxResourceKey_ctor_06980((char*)&pres->unk30);
+            RefCountImpl_AddRef(unk18);
+            RefObj* refObj = (RefObj*)pres->unk18;
+            if (refObj)
+                RefCountImpl_Release(refObj);
+            pres->unk18 = unk18;
+            Struct_140e199b0_v24* exportFont = (Struct_140e199b0_v24*)(*(char* (**)(char*))(*(char**)unk18 + 8))(unk18);
+            if (exportFont)
+                ++exportFont->unk08;
+            void* unk20 = pres->unk20;
+            if (unk20)
+                GRefCountNTSImpl_Release(unk20);
+            pres->unk20 = exportFont;
+            pres->unk40 = 0;
+            pres->unk48 = 0;
+            GFxResourceKey_assign((void**)&pres->unk30, (void**)v32);
+            pres->unk50 = 0;
+            GFxResourceLib_ResourceSlot_Resolve(outRec.ptr, (char*)pres);
+        } else {
+            GFxResourceLib_ResourceSlot_CancelResolve(outRec.ptr, str_Empty_19);
+            result = 0;
+        }
+        if (unk18)
+            RefCountImpl_Release((RefObj*)unk18);
+    } else {
+        result = GFxResourceLib_BindHandle_WaitForResolve(&outRec.kind);
+    }
+
+    if (outRec.kind == 1) {
+        GFxResource_Release_07fb0((void**)outRec.ptr);
+    } else if (outRec.kind >= 2) {
+        RefCountImpl_Release((RefObj*)outRec.ptr);
+    }
+
+    if (v32[0]) {
+        (*(void (**)(unsigned long long, unsigned long long))(*(char**)v32[0] + 0x10))(v32[0], v32[1]);
+    }
+
+    return (GFxFontResource*)result;
+}

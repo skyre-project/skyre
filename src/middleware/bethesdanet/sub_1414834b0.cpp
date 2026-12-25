@@ -1,0 +1,24 @@
+// name: bnet_std::Functional::CopyableCallable::Copy_1414834b0  // src: GUESS (confidence: medium) (copies the stored value into a new callable, in the caller's buffer when it fits, and returns it)
+// sub_1414834b0: move-assign a 2-qword pair from sub_14147ef20 result into *out, release holder fn
+extern "C" void* bnet_std_Functional_ctor_7ef20(void*, void*, void*, unsigned long long);  // 14147ef20
+
+namespace {
+struct Holder {
+    long long obj;
+    void (*fn)(long long);
+    ~Holder() {
+        if (fn) fn(obj);
+    }
+};
+}
+
+extern "C" unsigned long long* sub_1414834b0(unsigned long long* a1, unsigned long long* out /* src: GUESS (medium) */, void* a3, unsigned long long a4) {
+    Holder h;
+    unsigned long long tmp = a1[1];
+    unsigned long long* functional = (unsigned long long*)bnet_std_Functional_ctor_7ef20(&h, &tmp, a3, a4);
+    out[0] = functional[0];
+    out[1] = functional[1];
+    functional[0] = 0;
+    functional[1] = 0;
+    return out;
+}

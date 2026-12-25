@@ -1,0 +1,57 @@
+// name: GFxMovieRoot::AttachDisplayCallback  // src: SCALEFORM_SDK (slot of a matched vtable 0.726, 1 matched callees agree; declared bool GFxMovieRoot::AttachDisplayCallback(char const *,void (__cdecl*)(void *),void *))
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_140d449e0: resolve object via a1->[0x58] vcall chain, call sub_140d27e80, dispatch vfunc +0x220 on success; returns bool.
+#include "types/GASGlobalContext.h"
+#include "types/GASEnvironment.h"
+#include "types/GFxASCharacter.h"
+#include "types/GFxSprite.h"
+#include "types/GFxMovieRoot.h"
+
+namespace {
+// Struct_140d449e0_v18: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140d449e0_v18 {
+    unsigned char _pad_0[0x10];
+    int unk10;  // 10
+};
+static_assert(sizeof(Struct_140d449e0_v18) == 0x14, "Struct_140d449e0_v18 layout");
+}
+
+namespace {
+// Struct_140d449e0_v12: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140d449e0_v12 {
+    unsigned char _pad_0[0x10];
+    int unk10;  // 10
+};
+static_assert(sizeof(Struct_140d449e0_v12) == 0x14, "Struct_140d449e0_v12 layout");
+}
+struct Obj;
+extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
+extern "C" void GASValue_dtor(char* a);  // 140d0be30
+extern "C" GFxASCharacter* GASValue_ToASCharacter(char* v, void* x);  // 140d0dda0
+extern "C" void* GASStringManager_CreateStringNode_09c80(void* a, void* b);  // 140d09c80
+extern "C" char GASEnvironment_GetVariable(GASEnvironment* o, void* pp, void* out, void* a4, void* a5, void* a6, unsigned a7);  // 140d27e80
+
+extern "C" char sub_140d449e0(GFxMovieRoot* self, void* pathToObject, void* callback, void* userPtr) {
+    GFxSprite* level0Movie = self->pLevel0Movie;
+    if (!level0Movie)
+        return 0;
+    GASEnvironment* v10 = (GASEnvironment*)((void* (*)(void*))level0Movie->vtbl->vf1C)(level0Movie);
+    void* presult[4];
+    *(char*)presult = 0;
+    Struct_140d449e0_v18* varname = (Struct_140d449e0_v18*)GASStringManager_CreateStringNode_09c80((void*)((GASGlobalContext*)((void*)v10->StringContext_pContext))->StringManager, pathToObject);
+    ++varname->unk10;
+    char variable = GASEnvironment_GetVariable(v10, &varname, presult, nullptr, nullptr, nullptr, 0);
+    Struct_140d449e0_v12* v12 = (Struct_140d449e0_v12*)varname;
+    if (--v12->unk10 == 0)
+        GASStringNode_ReleaseNode((Obj*)v12);
+    char result = 0;
+    if (variable) {
+        GFxASCharacter* asCharacter = GASValue_ToASCharacter((char*)presult, v10);
+        if (asCharacter) {
+            ((void (*)(GFxASCharacter*, void*, void*))(*(const GFxASCharacter_vtbl**)asCharacter)->vf44)(asCharacter, callback, userPtr);
+            result = 1;
+        }
+    }
+    GASValue_dtor((char*)presult);
+    return result;
+}

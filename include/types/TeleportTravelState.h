@@ -1,0 +1,28 @@
+// name: TeleportTravelState  // src: GUESS (confidence: medium) (Haiku naming from its users' functions and variables); placeholder was Struct_140a22920
+// TeleportTravelState -- a plain struct, found by its use: the same objects reach
+// variables of 2 functions; fields as the code accesses
+// them (unk<offset>), sizeof is the known prefix.
+// src: SHAPE (access shapes of 2 functions, 2 unified variables; no class identity)
+// First generated from CommonLib-based layout data; hand-maintained since
+#pragma once
+#include <stddef.h>
+#include <stdint.h>
+#include "types/_nested.h"
+
+
+struct TeleportTravelState {
+    unsigned char _pad_0[0x8];
+    int64_t unk08;                            // 08  std::int64_t
+    int64_t unk10;                            // 10  std::int64_t
+    void* unk18;                              // 18
+    int32_t unk20;                            // 20  std::int32_t
+    uint8_t unk24;                            // 24  std::uint8_t
+    unsigned char _pad_25[0x3];
+};
+
+static_assert(sizeof(TeleportTravelState) == 0x28, "TeleportTravelState layout");
+static_assert(offsetof(TeleportTravelState, unk08) == 0x08, "TeleportTravelState layout");
+static_assert(offsetof(TeleportTravelState, unk10) == 0x10, "TeleportTravelState layout");
+static_assert(offsetof(TeleportTravelState, unk18) == 0x18, "TeleportTravelState layout");
+static_assert(offsetof(TeleportTravelState, unk20) == 0x20, "TeleportTravelState layout");
+static_assert(offsetof(TeleportTravelState, unk24) == 0x24, "TeleportTravelState layout");

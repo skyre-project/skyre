@@ -1,0 +1,34 @@
+// name: bnet::Mods::SearchContentListRequest::Base::Base  // src: GUESS (confidence: medium) (constructor: sets up the base request, sets the vtable 141af80c8 and stores the arguments; class named after the one behind it, SearchContentListRequest)
+// Init object at this (vtable, sub-object at +0x21fb8, copies 16-byte src at +0x23028, sets Accept: application/json header).
+#include "types/Struct_14134dc00.h"
+#include <windows.h>
+#include <stdint.h>
+
+extern "C" char DAT_141af80c8[];
+extern "C" char DAT_141b0d650[];
+extern "C" char DAT_141af2028[];
+
+extern "C" void* bnet_Request_ctor_d39a0(void* self, int id, void* arg, int q, unsigned char a, unsigned char b);  // 1413d39a0
+extern "C" void JsonWriter_ctor_ffec0(void* self);  // 1412ffec0
+extern "C" void bnet_Request_AddAgentHeader_676f0(void* self);  // 1413676f0
+extern "C" void bnet_Request_AddHeader_49740(char* self, void* /*unused*/, void** src);  // 141349740
+
+extern "C" void* sub_141367130(Struct_14134dc00* self, int a2, void* a3, int a4, void* a5, unsigned char a6, unsigned char a7) {
+    try {
+        bnet_Request_ctor_d39a0(self, a2, a3, a4, a6, a7);
+        self->unk00 = DAT_141af80c8;
+        JsonWriter_ctor_ffec0(&self->unk21FB8);
+        void** src = (void**)a5;
+        self->unk23028 = src[0];
+        self->unk23030 = src[1];
+        src[0] = 0;
+        src[1] = 0;
+        self->unk23038 = 0;
+        bnet_Request_AddAgentHeader_676f0(self);
+        a5 = DAT_141b0d650;
+        bnet_Request_AddHeader_49740((char*)self, DAT_141af2028, &a5);
+    } catch (...) {
+        throw;
+    }
+    return self;
+}

@@ -1,0 +1,103 @@
+// name: BSTScatterTable::Insert  // src: GUESS (confidence: medium) (open-addressed hash insert with grow-on-load, chained 0x18-byte nodes, displacement relinking, retur)
+// sub_140d7abd0: hash-table insert (open addressing, 0x18-byte nodes, grow-on-load) returning the new/moved value slot
+#include "types/Struct_140d7abd0.h"
+#include "types/Struct_140cfe3d0.h"
+#include "skd_ints.h"
+
+namespace {
+// Struct_140d7abd0_unk00: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140d7abd0_unk00 {
+    unsigned char _pad_0[0x8];
+    unsigned long long unk08;  // 08
+};
+static_assert(sizeof(Struct_140d7abd0_unk00) == 0x10, "Struct_140d7abd0_unk00 layout");
+}
+
+struct GString;
+
+namespace {
+// Struct_140d7abd0_tbl_el: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140d7abd0_tbl_el {
+    unsigned char unk00[0x10];          // 00  src: SHAPE (embedded object: address only)
+    unsigned long long unk10;           // 10
+};
+static_assert(sizeof(Struct_140d7abd0_tbl_el) == 0x18, "Struct_140d7abd0_tbl_el layout");
+}
+
+namespace {
+// Struct_140d7abd0_dstNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140d7abd0_dstNode {
+    unsigned char _pad_0[0x10];
+    unsigned long long unk10;           // 10
+    unsigned long long unk18;           // 18
+    unsigned long long unk20;           // 20
+};
+static_assert(sizeof(Struct_140d7abd0_dstNode) == 0x28, "Struct_140d7abd0_dstNode layout");
+}
+
+extern "C" unsigned long long* GString_ctor_fc640(GString* self, void* src);  // 140cfc640
+extern "C" void GString_assign_fd1f0(void* self, void* src);  // 140cfd1f0
+extern "C" void BSTScatterTable_Resize_84290(unsigned long long** table /* src: GUESS (medium) */, unsigned long long* ctx /* src: GUESS (low) */, unsigned long long newSize /* src: GUESS (medium) */, unsigned long long* allocCtx /* src: GUESS (low) */);  // 140d84290
+
+extern "C" unsigned long long* sub_140d7abd0(Struct_140cfe3d0* table /* src: GUESS (medium) */, Struct_140cfe3d0* ctx /* src: GUESS (low) */, Struct_140cfe3d0* valueSrc /* src: GUESS (medium) */, u64 hash /* src: GUESS (medium) */) {
+    Struct_140d7abd0* oldTable = (Struct_140d7abd0*)table->unk00;  // src: GUESS (medium)
+    unsigned long long newSize;  // src: GUESS (low)
+    unsigned long long bucket;  // src: GUESS (medium)
+    Struct_140d7abd0* tbl;  // src: GUESS (medium)
+    unsigned long long* slot;  // src: GUESS (medium)
+    if (oldTable) {
+        newSize = oldTable->unk08;
+        if (5ULL * oldTable->unk00 <= 4 * newSize + 4)
+            goto L6;
+        newSize = 2 * newSize + 2;
+    } else {
+        newSize = 8;
+    }
+    BSTScatterTable_Resize_84290((unsigned long long**)table, (unsigned long long*)ctx, newSize, (unsigned long long*)ctx);
+L6:
+    bucket = ((Struct_140d7abd0_unk00*)table->unk00)->unk08 & hash;
+    ++((unsigned long long*)table->unk00)[0];
+    tbl = (Struct_140d7abd0*)table->unk00;
+    {
+        unsigned long long key = ((Struct_140d7abd0_tbl_el*)tbl)[bucket].unk10;  // src: GUESS (medium)
+        Struct_140d7abd0_dstNode* node = (Struct_140d7abd0_dstNode*)((Struct_140d7abd0_tbl_el*)tbl)[bucket].unk00;  // src: GUESS (medium)
+        if (key == 0xFFFFFFFFFFFFFFFEULL) {
+            // empty bucket: claim it directly
+            node->unk10 = 0xFFFFFFFFFFFFFFFFULL;
+            slot = GString_ctor_fc640((GString*)&node->unk20, valueSrc);  // src: GUESS (low)
+            node->unk18 = bucket;
+        } else {
+            unsigned long long probe = bucket;  // src: GUESS (low)
+            u64 mask = tbl->unk08;  // src: GUESS (medium)
+            Struct_140d7abd0_dstNode* dstNode;  // src: GUESS (low)
+            unsigned long long homeBucket;  // src: GUESS (low)
+            u64* prev;  // src: GUESS (low)
+            do {
+                probe = mask & (probe + 1);
+            } while (((Struct_140d7abd0_tbl_el*)tbl)[probe].unk10 != 0xFFFFFFFFFFFFFFFEULL);
+            dstNode = (Struct_140d7abd0_dstNode*)((Struct_140d7abd0_tbl_el*)tbl)[probe].unk00;
+            homeBucket = node->unk18;
+            if (homeBucket == bucket) {
+                // occupant belongs to its home bucket: move the new key to the free slot
+                dstNode->unk10 = key;
+                dstNode->unk18 = node->unk18;
+                GString_ctor_fc640((GString*)&dstNode->unk20, &node->unk20);
+                GString_assign_fd1f0(&node->unk20, valueSrc);
+                node->unk10 = probe;
+            } else {
+                // occupant is displaced: relink its predecessor chain to the moved node
+                prev = &((unsigned long long*)tbl)[3 * homeBucket + 2];
+                while (*prev != bucket)
+                    prev = &((unsigned long long*)tbl)[3 * *prev + 2];
+                dstNode->unk10 = key;
+                dstNode->unk18 = node->unk18;
+                GString_ctor_fc640((GString*)&dstNode->unk20, &node->unk20);
+                *prev = probe;
+                GString_assign_fd1f0(&node->unk20, valueSrc);
+                node->unk10 = 0xFFFFFFFFFFFFFFFFULL;
+            }
+            node->unk18 = bucket;
+        }
+    }
+    return slot;  // src: GUESS (low)
+}

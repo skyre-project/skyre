@@ -1,0 +1,30 @@
+// name: FaceGenMorphEntry  // src: GUESS (confidence: medium) (Haiku naming from its users' functions and variables); placeholder was Struct_140436ff0
+// FaceGenMorphEntry -- a plain struct, found by its use: the same objects reach
+// variables of 6 functions; fields as the code accesses
+// them (unk<offset>), sizeof is the known prefix.
+// src: SHAPE (access shapes of 6 functions, 12 unified variables; no class identity)
+// First generated from CommonLib-based layout data; hand-maintained since
+#pragma once
+#include <stddef.h>
+#include <stdint.h>
+#include "types/_nested.h"
+
+
+struct FaceGenMorphEntry {
+    void* unk00;                              // 00
+    char unk08;                               // 08
+    unsigned char _pad_9[0x7];
+    uint32_t morphIndex;                      // 10  std::uint32_t  // src: GUESS (confidence: medium) +0x10 (old: unk10)
+    unsigned char _pad_14[0x4];
+    void* unk18;                              // 18
+    unsigned char _pad_20[0x8];
+    uint32_t morphType;                       // 28  std::uint32_t  // src: GUESS (confidence: medium) +0x28 (old: unk28)
+    unsigned char _pad_2C[0x4];
+};
+
+static_assert(sizeof(FaceGenMorphEntry) == 0x30, "FaceGenMorphEntry layout");
+static_assert(offsetof(FaceGenMorphEntry, unk00) == 0x00, "FaceGenMorphEntry layout");
+static_assert(offsetof(FaceGenMorphEntry, unk08) == 0x08, "FaceGenMorphEntry layout");
+static_assert(offsetof(FaceGenMorphEntry, morphIndex) == 0x10, "FaceGenMorphEntry layout");
+static_assert(offsetof(FaceGenMorphEntry, unk18) == 0x18, "FaceGenMorphEntry layout");
+static_assert(offsetof(FaceGenMorphEntry, morphType) == 0x28, "FaceGenMorphEntry layout");

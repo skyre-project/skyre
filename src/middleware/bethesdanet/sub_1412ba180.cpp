@@ -1,0 +1,137 @@
+// name: BSPlatform::Mods_Telemetry_SendBinaryDownloadEndEvent  // src: GUESS (confidence: medium) (writes the text "bnet::Mods::Telemetry::SendBinaryDownloadEndEvent" to the log for the service call it makes)
+// sub_1412ba180: if the bnet session is ready, build a Callback+lambda, dispatch it, and send the SendBinaryDownloadEndEvent telemetry; then release the a2+0x38 handler.
+#include "types/MemoryManager.h"
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_1412ba180_fr: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1412ba180_fr {
+    unsigned char _pad_0[0x8];
+    void* unk08;                        // 08
+    void* unk10;                        // 10
+};
+static_assert(sizeof(Struct_1412ba180_fr) == 0x18, "Struct_1412ba180_fr layout");
+}
+
+namespace {
+// Struct_1412ba180_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1412ba180_a2 {
+    unsigned char _pad_0[0x38];
+    long long unk38;  // 38
+};
+static_assert(sizeof(Struct_1412ba180_a2) == 0x40, "Struct_1412ba180_a2 layout");
+}
+
+namespace {
+// Struct_1412ba180_lam: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1412ba180_lam {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x58];
+    long long unk60;  // 60
+    unsigned char _pad_68[0x8];
+    long long unk70;                    // 70
+    long long unk78;                    // 78
+    unsigned char _pad_80[0x8];
+    long long unk88;                    // 88
+    unsigned char unk90;                // 90
+    unsigned char _pad_91[0x207];
+    long long unk298;                   // 298
+    unsigned char unk2A0;               // 2A0
+    unsigned char _pad_2A1[0x1F7];
+    long long unk498;                   // 498
+    unsigned char unk4A0;               // 4A0
+    unsigned char _pad_4A1[0x3F];
+    void* unk4E0;  // 4E0
+};
+static_assert(sizeof(Struct_1412ba180_lam) == 0x4E8, "Struct_1412ba180_lam layout");
+}
+extern "C" void* DAT_1431e0138;
+extern "C" int DAT_14369ac98;
+extern "C" char DAT_14369a810[];
+extern "C" char DAT_141adde08[];
+extern "C" char DAT_141ad4928[];
+extern "C" char DAT_141adda78[];
+extern "C" char DAT_141addaf0[];
+extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
+extern "C" char BSPlatform_BSBethesdaPlatform_IsAvailable(char* self);  // 141252f90
+extern "C" void std_shared_ptr_dtor_84e80(void** self);  // 141284e80
+extern "C" void** BSPlatform_BSAsyncRequest_ctor_99a70(void** self, void* unused, void** src);  // 141299a70
+extern "C" void BSPlatform_BSAsyncRequestMap_SetRequestName(void* a, const char* name, unsigned long long unused3, unsigned long long unused4);  // 1412b1d50
+extern "C" unsigned char BSPlatform_BSAsyncRequestMap_Add(long long a, unsigned long long b);  // 1412b2ab0
+extern "C" void sub_1412b71c0();
+extern "C" void DestroyObject_bd590(void*** a);  // 1412bd590
+extern "C" unsigned int sub_1412e28b0();
+extern "C" void bnet_Mods_StartStatsRequest_290e0();  // 1413290e0
+
+extern "C" long long sub_1412ba180(unsigned long long* a1, Struct_1412ba180_a2* a2) {
+    long long v4 = -1;
+    if (BSPlatform_BSBethesdaPlatform_IsAvailable((char*)g_pBSPlatform_BSBethesdaPlatform)) {
+        // splitlocal_fix: retail stack record rsp+0x28..0x60 {v12 +0x0, v13 +0x30} as ONE object (were separate locals)
+        alignas(16) unsigned char slf_v12[0x8 + 0x40];
+        using slf_v12_t0 = unsigned long long[6];
+        slf_v12_t0& v12 = *reinterpret_cast<slf_v12_t0*>(slf_v12 + 0x8 + 0x0);
+        static_assert(sizeof(slf_v12_t0) <= 0x30, "splitlocal_fix: v12 overruns its retail slot");
+        using slf_v12_t1 = long long;
+        slf_v12_t1& v13 = *reinterpret_cast<slf_v12_t1*>(slf_v12 + 0x8 + 0x30);
+        static_assert(sizeof(slf_v12_t1) <= 0x8, "splitlocal_fix: v13 overruns its retail slot");
+        unsigned long long out[2];
+        void* v17[3];
+        unsigned char fr[0x500];
+        Struct_1412ba180_lam* lam = (Struct_1412ba180_lam*)(fr + 0x18);
+
+        v12[0] = 0;
+        v13 = 0;
+        v12[1] = a1[0];
+        v12[2] = (unsigned long long)DAT_141adda78;
+        v12[3] = a1[1];
+        v12[4] = a1[2];
+        v12[5] = 1;
+        v13 = sub_1412e28b0();
+
+        lam->unk00 = DAT_141adde08;
+        ((Struct_1412ba180_fr*)fr)->unk08 = lam;
+        ((Struct_1412ba180_fr*)fr)->unk10 = (void*)DestroyObject_bd590;
+        lam->unk60 = -1;
+        lam->unk70 = 0;
+        lam->unk78 = -1;
+        lam->unk88 = 0;
+        lam->unk90 = 0;
+        lam->unk298 = 0;
+        lam->unk2A0 = 0;
+        lam->unk498 = 0;
+        lam->unk4A0 = 0;
+        *(void**)fr = DAT_141ad4928;
+
+        void** v7 = ((void** (*)())sub_1412b71c0)();
+        ((void (*)(void*, void*, void*, void*))bnet_Mods_StartStatsRequest_290e0)(out, *v7, v12, fr);
+
+        if (((Struct_1412ba180_fr*)fr)->unk10)
+            ((void (*)(void*))((Struct_1412ba180_fr*)fr)->unk10)(((Struct_1412ba180_fr*)fr)->unk08);
+        ((Struct_1412ba180_fr*)fr)->unk08 = nullptr;
+
+        long long rbx = out[1];
+        v4 = rbx;
+        if (rbx != -1) {
+            if (MemoryManager_Instance_uiinitFence != 2)
+                ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
+            void* p = MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0x88, 0, 0);
+            lam->unk4E0 = p;
+            void** r9;
+            if (p)
+                r9 = BSPlatform_BSAsyncRequest_ctor_99a70((void**)p, out, (void**)a2);
+            else
+                r9 = nullptr;
+            BSPlatform_BSAsyncRequestMap_Add(rbx, (unsigned long long)r9);
+            BSPlatform_BSAsyncRequestMap_SetRequestName((void*)rbx, DAT_141addaf0, 0, 0);
+        }
+        std_shared_ptr_dtor_84e80(v17);
+    }
+
+    long long v10 = a2->unk38;
+    if (v10) {
+        unsigned char dl = (v10 != (long long)a2);
+        (*(void (**)(void*, unsigned char))(*(char**)v10 + 0x20))((void*)v10, dl);
+        a2->unk38 = 0;
+    }
+    return v4;
+}

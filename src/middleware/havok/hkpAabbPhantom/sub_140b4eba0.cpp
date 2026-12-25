@@ -1,0 +1,35 @@
+// name: hkpAabbPhantom::addOverlappingCollidable  // src: HAVOK_SDK (by vtable slot, confidence: high: slot 0x8 of hkpPhantom; Havok's name for it; CommonLib: AddOverlappingCollidable)
+// Append pointer a2 to array at this+0x110 (grow via sub_140aa3780 when full), set dirty flag at +0x120.
+#include "types/hkpCollidable.h"
+#include "types/hkpPhantom.h"
+#include "types/hkpAabbPhantom.h"
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140b4eba0_rbx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140b4eba0_rbx {
+    void* unk00;                        // 00
+    int unk08;                          // 08
+    int unk0C;                          // 0C
+};
+static_assert(sizeof(Struct_140b4eba0_rbx) == 0x10, "Struct_140b4eba0_rbx layout");
+}
+extern "C" unsigned int hkpPhantom_fireCollidableAdded(hkpPhantom* self, void*);  // 140b4f280
+extern "C" void hkArrayUtil_reserveMore(void*** alloc, void* d, int elemSize);  // 140aa3780
+extern "C" char DAT_1420bce08[];
+
+extern "C" unsigned long long sub_140b4eba0(hkpAabbPhantom* a1, hkpCollidable* a2 /* src: LE_MAP */) {
+    hkpAabbPhantom* const self_ = (hkpAabbPhantom*)a1;
+    unsigned int r = hkpPhantom_fireCollidableAdded((hkpPhantom*)self_, a2);
+    if (r)
+        return r;
+    Struct_140b4eba0_rbx* rbx = (Struct_140b4eba0_rbx*)&a1->overlappingCollidables;
+    if (rbx->unk08 == (rbx->unk0C & 0x3fffffff))
+        hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, rbx, 8);
+    int idx = rbx->unk08;
+    void** data = (void**)rbx->unk00;
+    data[idx] = a2;
+    ++rbx->unk08;
+    *(char*)&self_->orderDirty = 1;
+    return (unsigned long long)data;
+}

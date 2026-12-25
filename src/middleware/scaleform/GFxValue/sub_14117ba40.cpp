@@ -1,0 +1,137 @@
+// name: SetButtonMappings_AddDeviceButtons  // src: GUESS (confidence: low) (goes over the buttons of a device and adds an object with name and picture for each to the movie's array)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_14117ba40 -- for every flagged 0x18-byte record in the list at (a1+0x60)[a2.int@+8], build a GFx Value object via
+// a2's vslot 0x68, set its "mapName" (the record's string at +0) and "buttonName" (looked up by sub_140cf96c0) members,
+// and append it to the array held by a2[2]; then destroy the temporaries.
+#include "types/ControlMap.h"
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_14117ba40_unk00_el: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_14117ba40_unk00_el {
+    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char _pad_8[0x10];
+};
+static_assert(sizeof(Struct_14117ba40_unk00_el) == 0x18, "Struct_14117ba40_unk00_el layout");
+}
+
+namespace {
+// Struct_14117ba40_v4: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
+struct Struct_14117ba40_v4 {
+    unsigned char _pad_0[0x8];
+    unsigned int unk08;  // 08
+    unsigned char _pad_C[0x1];
+    unsigned char unk0D;  // 0D
+    unsigned char _pad_E[0xA];
+};
+static_assert(sizeof(Struct_14117ba40_v4) == 0x18, "Struct_14117ba40_v4 layout");
+}
+
+namespace {
+struct Struct_14117ba40_q;
+}
+namespace {
+// Struct_14117ba40_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_14117ba40_a2 {
+    long long unk00;                    // 00
+    int unk08;                          // 08
+    unsigned char _pad_C[0x4];
+    Struct_14117ba40_q* unk10;  // 10
+};
+static_assert(sizeof(Struct_14117ba40_a2) == 0x18, "Struct_14117ba40_a2 layout");
+}
+
+namespace {
+// Struct_14117ba40_q: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_14117ba40_q {
+    long long unk00;  // 00
+    unsigned char _pad_8[0x8];
+    long long unk10;  // 10
+};
+static_assert(sizeof(Struct_14117ba40_q) == 0x18, "Struct_14117ba40_q layout");
+}
+
+namespace {
+// Struct_14117ba40_v3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_14117ba40_v3 {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x8];
+    unsigned int unk10;  // 10
+    unsigned char _pad_14[0x4];
+};
+static_assert(sizeof(Struct_14117ba40_v3) == 0x18, "Struct_14117ba40_v3 layout");
+}
+extern "C" char* DAT_143204b30;
+extern "C" char DAT_141a9c3d0[];  // "mapName"
+extern "C" char DAT_141988e70[];  // "buttonName"
+
+extern "C" void GDelegatedFile_IsValid_f96c0(char* mgr, int a, unsigned b, void** out);  // 140cf96c0
+extern "C" int BSFixedString_length(void** v);  // 140eb1380
+extern "C" void BSFixedString_Release(void** v);  // 140eb1100
+extern "C" void GFxValue_ObjectInterface_SetMember(long long p, long long x, const char* key, void* val, unsigned char flag);  // 140cf8350
+extern "C" void GFxValue_ObjectInterface_PushBack(long long a, long long b, void* val);  // 140cf6ab0
+extern "C" void GFxValue_ObjectInterface_ObjectRelease(long long p, void* g, long long x);  // 140cf6890
+
+struct GV {
+    long long p;
+    unsigned t;
+    unsigned pad;
+    long long x;
+};
+
+extern "C" long long sub_14117ba40(ControlMap* controlMap, Struct_14117ba40_a2* mappingRequest /* src: GUESS (medium) */) {
+    int idx = mappingRequest->unk08;
+    Struct_14117ba40_v3* inputMappings = &((Struct_14117ba40_v3*)controlMap->controlMap[0])[(long long)idx];
+    Struct_14117ba40_v4* unk00 = 0;
+    long long result;
+    if (inputMappings->unk10)
+        unk00 = (Struct_14117ba40_v4*)inputMappings->unk00;
+    for (;;) {
+        unsigned unk10 = inputMappings->unk10;
+        result = unk10 ? (long long)((Struct_14117ba40_unk00_el*)inputMappings->unk00)[(unsigned long long)unk10].unk00 : 0;
+        if ((long long)unk00 == result)
+            break;
+        if (unk00->unk0D) {
+            unsigned buttonKey = unk00->unk08;
+            void* v18 = 0;
+            GDelegatedFile_IsValid_f96c0(g_Main_ctor_ptr, idx, buttonKey, &v18);
+            if (BSFixedString_length(&v18)) {
+                GV v12, nameValue, buttonValue;
+                v12.p = 0;
+                v12.t = 0;
+                nameValue.p = 0;
+                nameValue.t = 0;
+                typedef void (*MkFn)(void*, GV*, int, int, int);
+                (*(MkFn*)(*(char**)mappingRequest->unk00 + 0x68))((void*)mappingRequest->unk00, &v12, 0, 0, 0);
+                long long eventName = *(long long*)unk00;
+                if (nameValue.t & 0x40) {
+                    GFxValue_ObjectInterface_ObjectRelease(nameValue.p, &nameValue, nameValue.x);
+                    nameValue.p = 0;
+                }
+                nameValue.t = 4;
+                nameValue.x = eventName;
+                GFxValue_ObjectInterface_SetMember(v12.p, v12.x, DAT_141a9c3d0, &nameValue, (v12.t & 0x8f) == 8);
+                GDelegatedFile_IsValid_f96c0(g_Main_ctor_ptr, idx, buttonKey, &v18);
+                buttonValue.p = 0;
+                buttonValue.t = 4;
+                buttonValue.x = (long long)v18;
+                GFxValue_ObjectInterface_SetMember(v12.p, v12.x, DAT_141988e70, &buttonValue, (v12.t & 0x8f) == 8);
+                Struct_14117ba40_q* q = mappingRequest->unk10;
+                GFxValue_ObjectInterface_PushBack(q->unk00, q->unk10, &v12);
+                if (buttonValue.t & 0x40) {
+                    GFxValue_ObjectInterface_ObjectRelease(buttonValue.p, &buttonValue, buttonValue.x);
+                    buttonValue.p = 0;
+                }
+                if (nameValue.t & 0x40) {
+                    GFxValue_ObjectInterface_ObjectRelease(nameValue.p, &nameValue, nameValue.x);
+                    nameValue.p = 0;
+                }
+                if (v12.t & 0x40)
+                    GFxValue_ObjectInterface_ObjectRelease(v12.p, &v12, v12.x);
+            }
+            BSFixedString_Release(&v18);
+        }
+        ++unk00;
+    }
+    return result;
+}

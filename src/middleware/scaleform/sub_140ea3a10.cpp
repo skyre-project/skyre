@@ -1,0 +1,50 @@
+// name: scePad_FinishOutputReport  // src: GUESS (confidence: low) (writes the output report of a controller and gives it to the write queue)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_140ea3a10: resets a 0x20-byte slot pair on a looked-up record and dispatches the free list via sub_140ea67c0.
+#include "skd_ints.h"
+#include "types/Struct_140ea3a10.h"
+
+namespace {
+// Struct_140ea3a10_v6: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140ea3a10_v6 {
+    long long unk00;                    // 00
+    long long unk08;                    // 08
+    long long unk10;                    // 10
+    long long unk18;                    // 18
+};
+static_assert(sizeof(Struct_140ea3a10_v6) == 0x20, "Struct_140ea3a10_v6 layout");
+}
+extern "C" unsigned int libpadGiantLock();  // 140ea4a00
+extern "C" void* sub_140ea4790(unsigned int id);
+extern "C" void scePad_QueueOutputReport(unsigned int, void*, unsigned int, void*);  // 140ea67c0
+extern "C" void libpadGiantUnlock();  // 140ea4a30
+extern "C" __int64 sub_140ea3a10(__int64 a1, __int64 a2, unsigned int a3);
+
+extern "C" __int64 sub_140ea3a10(s64 unusedArg /* src: GUESS (low) */, s64 a2, unsigned int a3) {
+    unsigned int result = libpadGiantLock();
+    if (result == 0) {
+        Struct_140ea3a10* activeEntry = (Struct_140ea3a10*)sub_140ea4790(a3);
+        if (activeEntry) {
+            Struct_140ea3a10_v6* unk2390 = (Struct_140ea3a10_v6*)activeEntry->unk2390;
+            if (unk2390) {
+                unk2390->unk00 = 0;
+                unk2390->unk08 = 0;
+                unk2390->unk10 = 0;
+                unk2390->unk18 = 0;
+            }
+            s64 unk2398 = activeEntry->unk2398;
+            if (unk2398) {
+                *(long long*)&activeEntry->unk2390 = unk2398;
+                activeEntry->unk2398 = 0;
+            } else {
+                activeEntry->unk2390 = 0;
+            }
+            Struct_140ea3a10_v6* v8 = (Struct_140ea3a10_v6*)activeEntry->unk2390;
+            if (v8)
+                scePad_QueueOutputReport(activeEntry->unk08, v8, 0x20, (void*)sub_140ea3a10);
+        }
+        libpadGiantUnlock();
+        return 0;
+    }
+    return result;
+}

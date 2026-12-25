@@ -1,0 +1,22 @@
+// name: std::_Func_impl_no_alloc::_Move_140a6c9e0  // src: EXE (RTTI: vtable slot 1 of std::_Func_impl_no_alloc<<>,void,BSPlatform::BNetResult,u64,BSPlatform::BSContentId>)
+// Construct _Func_impl_no_alloc lambda wrapper: vtable, captured qword, embedded sub-object; returns self.
+
+namespace {
+// Struct_140a6c9e0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140a6c9e0_a1 {
+    unsigned char _pad_0[0x8];
+    void* unk08;                        // 08
+    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140a6c9e0_a1) == 0x18, "Struct_140a6c9e0_a1 layout");
+}
+struct Rec;
+extern "C" Rec* BSPlatform_ContentId_ContentId_Copy(Rec* dst, const Rec* src);  // 140584b00
+extern "C" char DAT_1419b36d8[];
+
+extern "C" void** sub_140a6c9e0(Struct_140a6c9e0_a1* a1, void** a2) {
+    *a2 = DAT_1419b36d8;
+    a2[1] = a1->unk08;
+    BSPlatform_ContentId_ContentId_Copy((Rec*)(a2 + 2), (const Rec*)&a1->unk10);
+    return a2;
+}

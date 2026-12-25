@@ -1,0 +1,15 @@
+// name: GASBevelFilterObject::GASBevelFilterObject  // src: GUESS (confidence: medium) (constructor: GASBitmapFilterObject's with the kind of this filter, then its own vtables)
+// Constructor: runs base init sub_140ddd540(this, a2, 3, 6), then sets vtable and secondary vptr-like slot at +0x20; returns this.
+#include "types/GVClass_141a3aaa8.h"
+// Opaque_140de30b0_a2: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_140de30b0_a2;
+extern "C" char DAT_141a3aaa8[];
+extern "C" char DAT_141a3aaf0[];
+extern "C" void GASBitmapFilterObject_ctor(void* self, void* a2, int a3, int a4);  // 140ddd540
+
+extern "C" GVClass_141a3aaa8* sub_140de30b0(GVClass_141a3aaa8* a1, Opaque_140de30b0_a2* a2) {
+    GASBitmapFilterObject_ctor(a1, a2, 3, 6);
+    *(void**)a1 = DAT_141a3aaa8;
+    a1->unk20 = DAT_141a3aaf0;
+    return a1;
+}

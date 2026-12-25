@@ -1,0 +1,25 @@
+// name: Setting_fStatsRotationSpeedMax_AtExit  // src: EXE (the SettingT<GameSettingCollection> at 1420ada70 is the setting "fStatsRotationSpeedMax")
+// sub_14177add0: register global GameSettingCollection setting (vftable store, virtual +0x10 call), then Setting dtor on scope exit.
+#include "types/Setting.h"
+#include "types/GameSettingCollection.h"
+#include <windows.h>
+#include "global_names.h"  // global names
+
+struct Setting;
+
+extern "C" void* GameSettingCollection_GetSingleton(void);  // 1401499e0
+extern "C" char DAT_1417e0360[];
+extern "C" void* DAT_1420ada70;
+
+namespace {
+struct SettingGuard {
+    ~SettingGuard() { ((Setting*)&DAT_1420ada70)->Destroy(); }
+};
+}
+
+extern "C" void sub_14177add0() {
+    SettingGuard g;
+    DAT_1420ada70 = (void*)SettingT_GameSettingCollection_vftable;
+    GameSettingCollection* obj = (GameSettingCollection*)GameSettingCollection_GetSingleton();
+    obj->Remove((void*)&DAT_1420ada70);
+}

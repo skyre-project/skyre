@@ -1,0 +1,44 @@
+// name: hkpCollisionCallbackUtil_FindSharedListener  // src: GUESS (confidence: low) (looks in the properties of two objects for the entry with the wanted key)
+
+namespace {
+// Struct_140b82e60_unk100_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140b82e60_unk100_el {
+    long long unk00;                    // 00
+    unsigned char _pad_8[0x38];         // 08
+};
+}
+
+namespace {
+// Struct_140b82e60_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140b82e60_obj {
+    unsigned char _pad_0[0x100];
+    char* unk100;                       // 100
+    unsigned short unk108;              // 108
+    unsigned char _pad_10A[0x6];
+};
+static_assert(sizeof(Struct_140b82e60_obj) == 0x110, "Struct_140b82e60_obj layout");
+}
+extern "C" long long sub_140b82e60(long long a1, long long a2) {
+    long long v[2];
+    v[0] = a1;
+    v[1] = a2;
+    long long* k = &v[1];
+    for (long long i = 0; i < 2; ++i, --k) {
+        Struct_140b82e60_obj* obj = (Struct_140b82e60_obj*)v[i];
+        int idx = 0;
+        long long j = 0;
+        unsigned short cnt = obj->unk108;
+        if (cnt) {
+            long long* p = (long long*)(obj->unk100 + 8);
+            while (((long long)obj ^ p[0] ^ p[1]) != *k) {
+                ++idx;
+                ++j;
+                p += 8;
+                if (j >= cnt) goto next;
+            }
+            return ((Struct_140b82e60_unk100_el*)obj->unk100)[(long long)idx].unk00;
+        }
+    next:;
+    }
+    return 0;
+}

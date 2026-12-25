@@ -1,0 +1,26 @@
+// GFxTextureGlyphData -- Scaleform class: a Scaleform library class (src: SCALEFORM_SDK): the name (retail functions matched to the class's methods);
+// fields as the 3 retail functions matched to its methods and to functions declared with it access it (unk<offset>), sizeof is the known prefix.
+// Layout from the accesses in the code and the names' source (docs/naming.md).
+// First generated from CommonLib-based layout data; hand-maintained since
+#pragma once
+#include <stddef.h>
+#include <stdint.h>
+#include "types/_nested.h"
+#include "types/_hk.h"
+
+
+struct GFxTextureGlyphData {
+    unsigned char _pad_0[0x8];
+    int32_t RefCount;                         // 08  // src: SCALEFORM_SDK +0x8 (old: unk08)
+    unsigned char _pad_C[0x1C];
+    void* TextureGlyphs;                      // 28  // src: SCALEFORM_SDK +0x28 (old: unk28)
+    uint64_t TextureGlyphs_Size;              // 30  // src: SCALEFORM_SDK +0x30 (old: unk30)
+    unsigned char _pad_38[0x8];
+    unsigned char unk40[0x8];                 // 40
+};
+
+static_assert(sizeof(GFxTextureGlyphData) == 0x48, "GFxTextureGlyphData layout");
+static_assert(offsetof(GFxTextureGlyphData, RefCount) == 0x08, "GFxTextureGlyphData layout");
+static_assert(offsetof(GFxTextureGlyphData, TextureGlyphs) == 0x28, "GFxTextureGlyphData layout");
+static_assert(offsetof(GFxTextureGlyphData, TextureGlyphs_Size) == 0x30, "GFxTextureGlyphData layout");
+static_assert(offsetof(GFxTextureGlyphData, unk40) == 0x40, "GFxTextureGlyphData layout");

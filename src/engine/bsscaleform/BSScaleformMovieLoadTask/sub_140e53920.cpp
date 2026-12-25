@@ -1,0 +1,72 @@
+// name: Initialize  // src: GUESS (confidence: medium) (clears per-object state, loops over index table, rebuilds helper chain from params and key, then tai)
+// sub_140e53920: reset per-object state, run table loop, rebuild helper chain, tail-call sub_140e53400.
+#include "types/BSScaleformLoadedMovieRecord.h"
+#include "types/Struct_140d90240.h"
+#include "types/BSScaleformMovieLoadRecord.h"
+#include "skd_ints.h"
+struct BSScaleformMovieLoadRecord;
+struct GFxTextAllocator;
+struct GFxTextFormat;
+struct GFxTextParagraph;
+
+namespace {
+// Struct_140e53920_self: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140e53920_self {
+    unsigned char _pad_0[0xD0];
+    unsigned int unkD0;  // D0
+};
+static_assert(sizeof(Struct_140e53920_self) == 0xD4, "Struct_140e53920_self layout");
+}
+
+namespace {
+// Struct_140e53920_unk18: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140e53920_unk18 {
+    unsigned char _pad_0[0x10];
+    void* unk10;  // 10
+};
+static_assert(sizeof(Struct_140e53920_unk18) == 0x18, "Struct_140e53920_unk18 layout");
+}
+
+namespace {
+// Struct_140e53920_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140e53920_owner {
+    unsigned char _pad_0[0x10];
+    void* unk10;  // 10
+};
+static_assert(sizeof(Struct_140e53920_owner) == 0x18, "Struct_140e53920_owner layout");
+}
+extern "C" char* Scaleform_Render_Text_DocView_CreateHighlighterManager(void* p);  // 140e48c80
+extern "C" BSScaleformMovieLoadRecord* sub_140e76f30(void* p, int idx);
+extern "C" void sub_140e503d0(void* p);
+extern "C" void GParagraph_Clear(void* p);  // 140e3ce20
+extern "C" void GFxTextParagraph_SetText(GFxTextParagraph* self, GFxTextAllocator* p2, void* p3, unsigned long long p4);  // 140e45e90
+extern "C" void TextContainer_SetFormatForRange(void* self, void* p2, const void* p3, unsigned long long p4, unsigned long long p5);  // 140e46150
+extern "C" void GFxTextParagraph_AppendTermNull(void* self, void* p2, GFxTextFormat* p3);  // 140e3ca90
+extern "C" void GFxTextCompositionString_Reformat(void* self);  // 140e53400
+
+extern "C" void sub_140e53920(Struct_140d90240* self /* src: GUESS (high) */, unsigned short* params /* src: GUESS (low) */, unsigned long long key /* src: GUESS (low) */) {
+    // Byte-width writes to self+0x78 and self[0xf8] are kept as-is; they are not header-typed fields.
+    Struct_140e53920_owner* owner = (Struct_140e53920_owner*)self->unk18;  // src: GUESS (low)
+    self->unk78 = 0;
+    // GetOrCreateLoadedObject result, used as the lookup table for the index loop
+    BSScaleformLoadedMovieRecord* loadedObject = (BSScaleformLoadedMovieRecord*)Scaleform_Render_Text_DocView_CreateHighlighterManager(owner->unk10);  // src: GUESS (medium)
+    u64 i = 0;
+    if (self->unkF8) {
+        unsigned int* indexPtr = &((Struct_140e53920_self*)self)->unkD0;  // src: GUESS (medium) per-entry index array
+        do {
+            // Look up each indexed record and zero its two qwords
+            BSScaleformMovieLoadRecord* record = sub_140e76f30(loadedObject, *indexPtr);  // src: GUESS (low)
+            record->movieHandle = 0;
+            record->movieName = 0;
+            sub_140e503d0(((Struct_140e53920_unk18*)self->unk18)->unk10);
+            ++indexPtr;
+            ++i;
+        } while (i < (unsigned char)self->unkF8);
+    }
+    self->unkF8 = 0;
+    GParagraph_Clear(&self->unk28);
+    GFxTextParagraph_SetText((GFxTextParagraph*)&self->unk28, (GFxTextAllocator*)self->unk20, params, key);
+    TextContainer_SetFormatForRange(&self->unk28, (void*)self->unk20, (const void*)(self->unk10), 0, (self->unk30));
+    GFxTextParagraph_AppendTermNull(&self->unk28, (void*)self->unk20, (GFxTextFormat*)self->unk10);
+    GFxTextCompositionString_Reformat(self);
+}

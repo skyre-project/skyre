@@ -1,0 +1,296 @@
+// name: GFxPathPacker::Pack  // src: GUESS (confidence: medium) (packs the header, styles and edges of the collected path into the path data and starts a new one)
+// sub_140e29220 -- Scaleform shape path serializer: flush the path builder a1 (header ints +0/+4/+8, start +0xc/+0x10,
+// 20-byte records at +0x20 with count +0x38, counters +0x3c/+0x40, widest bit length +0x44, "empty path" flag +0x45)
+// into the byte stream allocator a2 (sub_140e26770 / sub_140e26820 reserve the bytes) in one of three encodings:
+// an empty 1-byte record; a compact record (<= 8-bit header values, <= 16-bit coords, <= 4 records, 1-byte flag/align);
+// or the general record with 1/2/4-byte header fields and 2/4-byte coordinates plus per-16/32 move-flag words.
+// If a3 is given it receives the first record pointer/offset and the record counters. Resets the builder counters.
+
+namespace {
+// Struct_140e29220_unk20: the fields this code uses; src: SHAPE (8 accesses, class not known)
+struct Struct_140e29220_unk20 {
+    unsigned char _pad_0[0x4];
+    unsigned int unk04;                 // 04
+    unsigned int unk08;                 // 08
+    unsigned int unk0C;                 // 0C
+};
+}
+
+namespace {
+// Struct_140e29220_p: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140e29220_p {
+    unsigned char _pad_0[0x2];
+    unsigned short unk02;               // 02
+    unsigned int unk04;                 // 04
+};
+static_assert(sizeof(Struct_140e29220_p) == 0x8, "Struct_140e29220_p layout");
+}
+
+namespace {
+// Struct_140e29220_rec: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140e29220_rec {
+    unsigned char _pad_0[0x8];
+    unsigned short unk08;  // 08
+    unsigned char _pad_A[0x6];
+    unsigned char unk10;  // 10
+    unsigned char _pad_11[0x1];
+};
+static_assert(sizeof(Struct_140e29220_rec) == 0x12, "Struct_140e29220_rec layout");
+}
+
+namespace {
+// Struct_140e29220_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140e29220_a1 {
+    unsigned int unk00;                 // 00
+    unsigned int unk04;                 // 04
+    unsigned int unk08;                 // 08
+    unsigned short unk0C;               // 0C
+    unsigned char _pad_E[0x2];
+    unsigned short unk10;  // 10
+    unsigned char _pad_12[0xE];
+    char* unk20;  // 20
+    unsigned char _pad_28[0x10];
+    unsigned int unk38;                 // 38
+    unsigned int unk3C;                 // 3C
+    unsigned int unk40;                 // 40
+    unsigned char unk44;                // 44
+    unsigned char unk45;                // 45
+    unsigned char _pad_46[0x2];
+};
+static_assert(sizeof(Struct_140e29220_a1) == 0x48, "Struct_140e29220_a1 layout");
+}
+
+namespace {
+// Struct_140e29220_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140e29220_a2 {
+    unsigned char _pad_0[0x8];
+    unsigned short unk08;  // 08
+};
+static_assert(sizeof(Struct_140e29220_a2) == 0xA, "Struct_140e29220_a2 layout");
+}
+
+namespace {
+// Struct_140e29220_r8p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140e29220_r8p {
+    unsigned short unk00;               // 00
+    unsigned short unk02;               // 02
+    unsigned short unk04;               // 04
+    unsigned char _pad_6[0x2];
+    unsigned int unk08;  // 08
+};
+static_assert(sizeof(Struct_140e29220_r8p) == 0xC, "Struct_140e29220_r8p layout");
+}
+
+namespace {
+// Struct_140e29220_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140e29220_a3 {
+    unsigned long long unk00;           // 00
+    unsigned int unk08;                 // 08
+    unsigned int unk0C;                 // 0C
+    unsigned short unk10;               // 10
+    unsigned char _pad_12[0x6];
+};
+static_assert(sizeof(Struct_140e29220_a3) == 0x18, "Struct_140e29220_a3 layout");
+}
+
+namespace {
+// Struct_140e29220_r12: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140e29220_r12 {
+    unsigned char unk00;                // 00
+    unsigned char unk01;                // 01
+    unsigned char unk02;                // 02
+    unsigned char unk03;                // 03
+    unsigned char _pad_4[0x1];
+    unsigned char unk05[0x3];  // +05
+};
+static_assert(sizeof(Struct_140e29220_r12) == 0x8, "Struct_140e29220_r12 layout");
+}
+extern "C" unsigned long long GFxPathAllocator_AllocMemoryBlock(char* a1, unsigned int a2, unsigned int a3);  // 140e26770
+extern "C" unsigned long long GFxPathAllocator_AllocPath(char* a1, unsigned int a2, unsigned int a3, unsigned int a4);  // 140e26820
+
+namespace {
+inline unsigned int bitLength(unsigned int v) {
+    unsigned int n = 0;
+    while (v) {
+        ++n;
+        v >>= 1;
+    }
+    return n;
+}
+}  // namespace
+
+extern "C" void sub_140e29220(Struct_140e29220_a1* a1, Struct_140e29220_a2* a2, Struct_140e29220_a3* a3) {
+    unsigned int bits = bitLength(a1->unk04 | a1->unk00 | a1->unk08);
+    Struct_140e29220_r12* r12;
+    unsigned int ebp = 0;
+    if (a1->unk45) {
+        r12 = (Struct_140e29220_r12*)GFxPathAllocator_AllocMemoryBlock((char*)a2, 1, 1);
+        r12->unk00 = 0;
+    } else if (bits > 8 || a1->unk44 > 0x10 || (ebp = a1->unk38) > 4) {
+        unsigned int esi = 2;
+        unsigned int v19 = 1;
+        unsigned char v20;
+        if (bits > 8) {
+            if (bits > 0x10) {
+                v20 = 6;
+                v19 = 4;
+            } else {
+                v20 = 4;
+                v19 = 2;
+            }
+        } else {
+            v20 = 2;
+        }
+        unsigned int cl = a1->unk44;
+        unsigned int r8d = a1->unk38;
+        if (cl > 0x10 || r8d > 0xffff) {
+            v20 |= 8;
+            esi = 4;
+        }
+        if (r8d < 0x10)
+            v20 |= (unsigned char)(r8d << 4);
+        unsigned int r9d = (r8d >= 0x10) ? esi : 0;
+        unsigned int v24;
+        if (cl > 0x10)
+            v24 = ((r8d + 0x1f) >> 5) << 2;
+        else
+            v24 = ((r8d + 0xf) >> 4) * 2;
+        unsigned int size = r9d + 2 * esi * (a1->unk40 + 2 * a1->unk3C + 1) + v24;
+        r12 = (Struct_140e29220_r12*)GFxPathAllocator_AllocPath((char*)a2, size, v19, esi);
+        r12->unk00 = v20;
+        Struct_140e29220_r8p* r8p = (Struct_140e29220_r8p*)(((unsigned long long)r12 + v19) & (0 - (unsigned long long)v19));
+        if (v19 == 1) {
+            ((unsigned char*)r8p)[0] = *(unsigned char*)a1;
+            ((unsigned char*)r8p)[1] = *(unsigned char*)&a1->unk04;
+            *(unsigned char*)&r8p->unk02 = *(unsigned char*)&a1->unk08;
+        } else if (v19 == 2) {
+            r8p->unk00 = *(unsigned short*)a1;
+            r8p->unk02 = *(unsigned short*)&a1->unk04;
+            r8p->unk04 = *(unsigned short*)&a1->unk08;
+        } else if (v19 == 4) {
+            *(unsigned int*)r8p = a1->unk00;
+            *(unsigned int*)&r8p->unk04 = a1->unk04;
+            r8p->unk08 = a1->unk08;
+        }
+        unsigned int v26 = a1->unk38;
+        Struct_140e29220_p* p =
+            (Struct_140e29220_p*)(((unsigned long long)r8p + 3 * v19 + esi - 1) & (0 - (unsigned long long)esi));
+        if (esi == 2) {
+            if (v26 >= 0x10) {
+                *(unsigned short*)p = v26;
+                p = (Struct_140e29220_p*)&p->unk02;
+            }
+            *(unsigned short*)p = a1->unk0C;
+            p->unk02 = a1->unk10;
+            p = (Struct_140e29220_p*)&p->unk04;
+            unsigned short* flagw = 0;
+            unsigned int bit = 0;
+            unsigned int k = 0;
+            if (a1->unk38) {
+                do {
+                    if ((k & 0xf) == 0) {
+                        flagw = (unsigned short*)p;
+                        bit = 1;
+                        p = (Struct_140e29220_p*)&p->unk02;
+                        *flagw = 0;
+                    }
+                    unsigned long long off = 0x14ULL * k;
+                    Struct_140e29220_rec* rec = (Struct_140e29220_rec*)(a1->unk20 + off);
+                    if (rec->unk10 == 0) {
+                        *(unsigned short*)p = *(unsigned short*)rec;
+                        p->unk02 = *(unsigned short*)&((Struct_140e29220_unk20*)((char*)a1->unk20 + off))->unk04;
+                        p = (Struct_140e29220_p*)&p->unk04;
+                        *flagw |= (unsigned short)bit;
+                    }
+                    *(unsigned short*)p = *(unsigned short*)&((Struct_140e29220_unk20*)((char*)a1->unk20 + off))->unk08;
+                    ++k;
+                    bit += bit;
+                    p->unk02 = *(unsigned short*)&((Struct_140e29220_unk20*)((char*)a1->unk20 + off))->unk0C;
+                    p = (Struct_140e29220_p*)&p->unk04;
+                } while (k < a1->unk38);
+            }
+        } else {
+            if (v26 >= 0x10) {
+                *(unsigned int*)p = v26;
+                p = (Struct_140e29220_p*)&p->unk04;
+            }
+            *(unsigned int*)p = *(unsigned int*)&a1->unk0C;
+            p->unk04 = *(unsigned int*)&a1->unk10;
+            ++p;
+            unsigned int* flagw = 0;
+            unsigned int bit = 0;
+            unsigned int k = 0;
+            if (a1->unk38) {
+                do {
+                    if ((k & 0x1f) == 0) {
+                        flagw = (unsigned int*)p;
+                        bit = 1;
+                        p = (Struct_140e29220_p*)&p->unk04;
+                        *flagw = 0;
+                    }
+                    unsigned long long off = 0x14ULL * k;
+                    Struct_140e29220_rec* rec = (Struct_140e29220_rec*)(a1->unk20 + off);
+                    if (rec->unk10 == 0) {
+                        *(unsigned int*)p = *(unsigned int*)rec;
+                        p->unk04 = ((Struct_140e29220_unk20*)((char*)a1->unk20 + off))->unk04;
+                        ++p;
+                        *flagw |= bit;
+                    }
+                    *(unsigned int*)p = ((Struct_140e29220_unk20*)((char*)a1->unk20 + off))->unk08;
+                    ++k;
+                    bit += bit;
+                    p->unk04 = ((Struct_140e29220_unk20*)((char*)a1->unk20 + off))->unk0C;
+                    ++p;
+                } while (k < a1->unk38);
+            }
+        }
+        ebp = 0;
+    } else {
+        unsigned char flags = 0;
+        unsigned char hdr = 2 * (((unsigned char)ebp - 1) & 3);
+        r12 = (Struct_140e29220_r12*)GFxPathAllocator_AllocPath(
+            (char*)a2, 4 * (a1->unk40 + 2 * a1->unk3C) + 4, 1, 2);
+        unsigned char k = 0;
+        unsigned char bit = 1;
+        r12->unk01 = *(unsigned char*)a1;
+        unsigned short* j = (unsigned short*)(((unsigned long long)&r12->unk05[0]) & ~1ULL);
+        r12->unk02 = *(unsigned char*)&a1->unk04;
+        r12->unk03 = *(unsigned char*)&a1->unk08;
+        j[0] = a1->unk0C;
+        j[1] = a1->unk10;
+        j += 2;
+        if (a1->unk38) {
+            do {
+                unsigned long long off = 0x14ULL * k;
+                Struct_140e29220_rec* rec = (Struct_140e29220_rec*)(a1->unk20 + off);
+                if (rec->unk10 == 0) {
+                    j[0] = *(unsigned short*)rec;
+                    j[1] = *(unsigned short*)&((Struct_140e29220_unk20*)((char*)a1->unk20 + off))->unk04;
+                    j += 2;
+                    rec = (Struct_140e29220_rec*)(a1->unk20 + off);
+                    flags |= bit;
+                }
+                ++k;
+                j[0] = rec->unk08;
+                bit += bit;
+                j[1] = *(unsigned short*)&((Struct_140e29220_unk20*)((char*)a1->unk20 + off))->unk0C;
+                j += 2;
+            } while (k < a1->unk38);
+        }
+        r12->unk00 = ((flags & 0xf) << 3) | hdr | 1;
+        ebp = 0;
+    }
+
+    if (a3) {
+        if (a3->unk00 == 0) {
+            a3->unk10 = (unsigned short)(unsigned long long)r12 - a2->unk08;
+            a3->unk00 = (unsigned long long)r12;
+        }
+        if (a1->unk45)
+            ++a3->unk0C;
+        ++a3->unk08;
+    }
+    *(unsigned long long*)&a1->unk3C = 0;
+    a1->unk38 = ebp;
+    a1->unk45 = 0;
+}

@@ -1,0 +1,52 @@
+// name: hkReferencedObject::removeReferences  // src: GUESS (confidence: high) (drops a reference of each of a number of objects, under the global lock unless the thread holds it (declared in hkReferencedObject.h))
+// sub_140aa29b0: TLS-owner-gated critical section wrapper; calls sub_140aa2890 on each strided element (count=a2, stride=a3).
+#include "types/Struct_140aa26b0.h"
+#include <windows.h>
+
+namespace {
+// Struct_140aa29b0_g: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140aa29b0_g {
+    unsigned char _pad_0[0x28];
+    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140aa29b0_g) == 0x30, "Struct_140aa29b0_g layout");
+}
+
+extern "C" void RefCountedObject_Release(void* p);  // 140aa2890
+extern "C" unsigned int DAT_14325a840;
+extern "C" char* DAT_14325a808;
+
+extern "C" void sub_140aa29b0(char* a1, int a2, int a3) {
+    Struct_140aa26b0* g = (Struct_140aa26b0*)DAT_14325a808;
+    long long stride = a3;
+    if (g->unk10 == 0 || (unsigned int)(size_t)TlsGetValue(DAT_14325a840) == 0x23DF4554) {
+        if (a2 > 0) {
+            long long n = a2;
+            do {
+                RefCountedObject_Release(*(void**)a1);
+                a1 += stride;
+                --n;
+            } while (n);
+        }
+    } else {
+        if ((unsigned int)(size_t)TlsGetValue(DAT_14325a840) == 0x23DF4554) {
+            ++g->unk14;
+        } else {
+            EnterCriticalSection((LPCRITICAL_SECTION)((Struct_140aa29b0_g*)g)->unk28);
+            g->unk14 = 1;
+            TlsSetValue(DAT_14325a840, (LPVOID)(size_t)0x23DF4554);
+        }
+        if (a2 > 0) {
+            long long n = a2;
+            do {
+                RefCountedObject_Release(*(void**)a1);
+                a1 += stride;
+                --n;
+            } while (n);
+        }
+        if (--g->unk14 <= 0) {
+            TlsSetValue(DAT_14325a840, nullptr);
+            LeaveCriticalSection((LPCRITICAL_SECTION)((Struct_140aa29b0_g*)g)->unk28);
+        }
+    }
+}

@@ -1,0 +1,187 @@
+// name: UGCCollectionRequest::UGCCollectionRequest  // src: GUESS (confidence: medium) (builds "/ugcmods/v2/collection/" path, sets vtables, Accept: application/json header, so a request c)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_14136cc40: BNet UGC collection request constructor
+#include <intrin.h>
+#include <stdint.h>
+#include <stddef.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_14136cc40_a1_3: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_14136cc40_a1_3 {
+    unsigned char _pad_0[0x23028];
+    void* unk23028;                     // 23028
+    void* unk23030;                     // 23030
+    void* unk23038;                     // 23038
+};
+static_assert(sizeof(Struct_14136cc40_a1_3) == 0x23040, "Struct_14136cc40_a1_3 layout");
+}
+
+namespace {
+// Struct_14136cc40_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14136cc40_v11 {
+    unsigned char _pad_0[0x8];
+    unsigned char unk08[0x4];           // 08  src: SHAPE (embedded object: address only)
+    int unk0C;                          // 0C
+};
+static_assert(sizeof(Struct_14136cc40_v11) == 0x10, "Struct_14136cc40_v11 layout");
+}
+
+namespace {
+// Struct_14136cc40_a1_2: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_14136cc40_a1_2 {
+    unsigned char _pad_0[0x21FB8];
+    unsigned char unk21FB8[0x8];  // 21FB8  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_14136cc40_a1_2) == 0x21FC0, "Struct_14136cc40_a1_2 layout");
+}
+
+namespace {
+// Struct_14136cc40_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14136cc40_a1 {
+    unsigned char _pad_0[0x23028];
+    void* unk23028;                     // 23028
+    void* unk23030;                     // 23030
+    void* unk23038;                     // 23038
+};
+static_assert(sizeof(Struct_14136cc40_a1) == 0x23040, "Struct_14136cc40_a1 layout");
+}
+
+namespace {
+// Struct_14136cc40_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14136cc40_v10 {
+    unsigned char _pad_0[0x8];
+    int unk08;  // 08
+};
+static_assert(sizeof(Struct_14136cc40_v10) == 0xC, "Struct_14136cc40_v10 layout");
+}
+
+// Opaque_14136cc40_a4: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_14136cc40_a4;
+
+namespace {
+// Struct_14136cc40_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_14136cc40_a2 {
+    void* unk00;                        // 00
+    void* unk08;                        // 08
+};
+static_assert(sizeof(Struct_14136cc40_a2) == 0x10, "Struct_14136cc40_a2 layout");
+}
+
+namespace {
+// Struct_14136cc40_v8: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_14136cc40_v8 {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x8];
+    void* unk10;  // 10
+    unsigned char _pad_18[0x8];
+    unsigned char unk20[0x1];  // 20 only its address is used: extent unknown
+};
+static_assert(sizeof(Struct_14136cc40_v8) == 0x28, "Struct_14136cc40_v8 layout");
+}
+
+namespace {
+struct SP {
+    void* ptr;
+    void* ctrl;
+};
+}  // namespace
+
+typedef void Client;
+
+extern "C" void* JsonWriter_ctor_ffec0(char* self);  // 1412ffec0
+extern "C" void bnet_Request_AddHeader_49740(char* self, void* /*unused*/, void** src);  // 141349740
+extern "C" void* bnet_Request_AddAgentHeader_4e500(char* a1);  // 14134e500
+extern "C" void ContentMetadata_WriteManifest(void* self, void* a2);  // 14136d180
+extern "C" void* bnet_Request_ctor_d39a0(void* self, int id, void* arg, int q, unsigned char a, unsigned char b);  // 1413d39a0
+extern "C" void bnet_Request_AddStandardHeaders(void* req);  // 1413d4000
+extern "C" void bnet_Request_AddHeader_d4050(void* a, void* b);  // 1413d4050
+extern "C" void bnet_Request_AddSessionToken(Client* self, SP sp, bool flag);  // 1413d48b0
+extern "C" char* bnet_Url_ctor(char* self, void* a2);  // 1413e5980
+extern "C" void bnet_Url_AppendPath(char* self, const char* s);  // 1413e5f70
+
+extern "C" char vtbl_141af2bd8[];
+extern "C" char vtbl_141af9210[];
+extern "C" void* DAT_143356368;
+extern "C" void (*DAT_143356370)(void*);
+
+namespace {
+struct TempBuf {
+    void* p0;
+    void* p1;
+    void* p2;
+    char pad[0xFB8];
+
+    __forceinline TempBuf(const char* s, int* flag) {
+        bnet_Url_ctor((char*)this, (void*)s);
+        *flag = 1;
+    }
+    __forceinline ~TempBuf() {
+        if (p0) {
+            if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr) {
+                g_bnet_ModDetails_dtor_ptr(p0);
+            }
+            p0 = nullptr;
+            p1 = nullptr;
+            p2 = nullptr;
+        }
+    }
+};
+}  // namespace
+
+extern "C" void* sub_14136cc40(Struct_14136cc40_a1_2* self, Struct_14136cc40_a2* object /* src: GUESS (low) */, const char* a3, Opaque_14136cc40_a4* a4, Struct_14136cc40_a2* a5) {
+    int flag = 0;
+    {
+        TempBuf url("/ugcmods/v2/collection/", &flag);
+        Struct_14136cc40_v8* urlText = (Struct_14136cc40_v8*)&url;
+        bnet_Url_AppendPath((char*)&url, a3);
+
+        void* unk00 = urlText->unk00;
+        if (urlText->unk10 == unk00) {
+            unk00 = &urlText->unk20;
+        }
+
+        bnet_Request_ctor_d39a0(self, 10, unk00, 2, 0, 0);
+        *(void**)self = vtbl_141af2bd8;
+        JsonWriter_ctor_ffec0((char*)self->unk21FB8);
+
+        (((Struct_14136cc40_a1_3*)self)->unk23028) = a5->unk00;
+        (((Struct_14136cc40_a1_3*)self)->unk23030) = a5->unk08;
+        a5->unk00 = nullptr;
+        a5->unk08 = nullptr;
+        (((Struct_14136cc40_a1_3*)self)->unk23038) = nullptr;
+
+        bnet_Request_AddAgentHeader_4e500((char*)self);
+
+        void* contentType = L"application/json";
+        bnet_Request_AddHeader_49740((char*)self, L"Accept", &contentType);
+    }
+
+    *(void**)self = vtbl_141af9210;
+    bnet_Request_AddStandardHeaders(self);
+
+    SP sp = {nullptr, nullptr};
+    Struct_14136cc40_v10* unk08 = (Struct_14136cc40_v10*)object->unk08;
+    if (unk08) {
+        _InterlockedIncrement((volatile long*)&unk08->unk08);
+        unk08 = (Struct_14136cc40_v10*)object->unk08;
+    }
+    sp.ptr = object->unk00;
+    sp.ctrl = unk08;
+
+    bnet_Request_AddSessionToken(self, sp, false);
+    bnet_Request_AddHeader_d4050(self, "application/json");
+    ContentMetadata_WriteManifest(self, a4);
+
+    Struct_14136cc40_v11* v11 = (Struct_14136cc40_v11*)object->unk08;
+    if (v11) {
+        if (_InterlockedExchangeAdd((volatile long*)&v11->unk08, -1) == 1) {
+            (**(void (***)(void*))v11)(v11);  // FIX vcall0: retail `mov rax,[p]; call [rax]` = vtable slot 0, was calling the vtable pointer
+            if (_InterlockedExchangeAdd((volatile long*)&v11->unk0C, -1) == 1) {
+                (*(void (**)(void*))(*(char**)v11 + 8))(v11);
+            }
+        }
+    }
+
+    return self;
+}

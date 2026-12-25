@@ -1,0 +1,40 @@
+// name: Json::Exception::~Exception  // src: GUESS (confidence: high) (Json::Exception dtor body (string free, then std::exception destroy, tail-jump))
+// sub_140a7c770: Json::Exception dtor body (string free, then std::exception destroy, tail-jump)
+
+namespace {
+// Struct_140a7c770_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140a7c770_p {
+    void* unk00;                        // 00
+    unsigned char unk08[0x10];          // 08  src: SHAPE (embedded object: address only)
+    char* unk18;                        // 18
+    unsigned char _pad_20[0x8];
+    unsigned long long unk28;           // 28
+    unsigned long long unk30;           // 30
+};
+static_assert(sizeof(Struct_140a7c770_p) == 0x38, "Struct_140a7c770_p layout");
+}
+extern "C" void operator_delete_sized();  // 1415a743c
+extern "C" void crt_std_exception_destroy(void*);  // 1415a9816
+extern "C" void _invalid_parameter_noinfo_noreturn();
+extern "C" char DAT_1419b60e0[];
+extern "C" char DAT_1419b5980[];
+
+extern "C" void sub_140a7c770(Struct_140a7c770_p* p) {
+    p->unk00 = DAT_1419b60e0;
+    unsigned long long cap = p->unk30;
+    if (cap >= 0x10) {
+        char* v3 = p->unk18;
+        if (cap + 1 >= 0x1000) {
+            unsigned long long hdr = *(unsigned long long*)(v3 - 8);
+            if ((unsigned long long)(v3 - hdr - 8) > 0x1F)
+                _invalid_parameter_noinfo_noreturn();
+            v3 = *(char**)(v3 - 8);
+        }
+        ((void (*)(void*))operator_delete_sized)(v3);
+    }
+    p->unk28 = 0;
+    p->unk30 = 0xF;
+    ((char*)p)[0x18] = 0;
+    p->unk00 = DAT_1419b5980;
+    crt_std_exception_destroy(&p->unk08);
+}

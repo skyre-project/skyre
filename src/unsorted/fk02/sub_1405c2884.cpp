@@ -1,0 +1,8 @@
+// name: ActorMagicCaster::~ActorMagicCaster`adjustor{96}'  // src: COMMONLIB (vtable slot 0x0: virtual ~BSTEventSink() = default)
+// sub_1405c2884: adjustor thunk (-0x60) to sub_1405c28e0
+#include "types/ActorMagicCaster.h"
+extern "C" ActorMagicCaster* ActorMagicCaster_dtor_c28e0(char* a1, bool a2);  // 1405c28e0
+
+extern "C" ActorMagicCaster* sub_1405c2884(char* a1, bool a2) {
+    return ActorMagicCaster_dtor_c28e0(a1 - 0x60, a2);
+}

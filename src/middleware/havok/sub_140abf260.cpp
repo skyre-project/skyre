@@ -1,0 +1,68 @@
+// name: hkCachedHashMap<hkStringMapOperations, hkDefaultMemoryTrackerAllocator>::findOrInsertKey  // src: HAVOK_SDK (between matched neighbours of the same object 0.730, 1 matched callees agree; the same name in the 2010.2.0-r1 x86 libraries; declared Dummy * hkCachedHashMap<hkStringMapOperations,hkDefaultMemoryTrackerAllocator>::findOrInsertKey(unsigned long,unsigned long))
+// Hash-table find-or-insert for a string key (grows via sub_140abf970 when load > 50%).
+#include "types/Struct_140abf260.h"
+#include <stdint.h>
+
+namespace {
+// Struct_140abf260_unk00: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140abf260_unk00 {
+    unsigned char _pad_0[0x8];
+    void* unk08;  // 08
+};
+}
+
+namespace {
+// Struct_140abf260_unk00_b: the fields this code uses; src: SHAPE (2 accesses, class not known)
+struct Struct_140abf260_unk00_b {
+    unsigned char _pad_0[0x8];
+    void* unk08;                        // 08
+    long long unk10;                    // 10
+};
+}
+
+namespace {
+// Struct_140abf260_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140abf260_a2 {
+    signed char unk00;  // 00
+    unsigned char _pad_1[0x7];
+};
+static_assert(sizeof(Struct_140abf260_a2) == 0x8, "Struct_140abf260_a2 layout");
+}
+
+extern "C" void hkCachedHashMap_resizeTable_bf970(Struct_140abf260* table, unsigned int newMask);  // 140abf970
+extern "C" int hkString_strCmp(void* a, void* b);  // 140aa58f0
+
+extern "C" unsigned long long sub_140abf260(Struct_140abf260* a1, Struct_140abf260_a2* a2, long long a3) {
+    int cap = a1->unk0C;
+    if (2 * a1->unk08 > cap)
+        hkCachedHashMap_resizeTable_bf970(a1, 2 * cap + 2);
+
+    signed char c = a2->unk00;
+    long long h = 0;
+    if (a2->unk00) {
+        signed char* p = (signed char*)a2;
+        do {
+            ++p;
+            h = c + 0x1F * h;
+            c = *p;
+        } while (*p);
+    }
+    unsigned long long key = (unsigned long long)h & 0x7FFFFFFFFFFFFFFFULL;
+    unsigned long long i = key & (unsigned long long)(long long)a1->unk0C;
+
+    for (;; i = (unsigned long long)(long long)a1->unk0C & (i + 1)) {
+        unsigned long long off = 0x18 * i;
+        if (*(unsigned long long*)((char*)a1->unk00 + off) == key &&
+            !hkString_strCmp(a2, ((Struct_140abf260_unk00*)((char*)a1->unk00 + off))->unk08))
+            break;
+        if (*(unsigned long long*)((char*)a1->unk00 + off) == 0xFFFFFFFFFFFFFFFFULL) {
+            unsigned long long o2 = 0x18 * i;
+            *(unsigned long long*)((char*)a1->unk00 + o2) = key;
+            ((Struct_140abf260_unk00_b*)((char*)a1->unk00 + o2))->unk08 = a2;
+            ((Struct_140abf260_unk00_b*)((char*)a1->unk00 + o2))->unk10 = a3;
+            ++a1->unk08;
+            return i;
+        }
+    }
+    return i;
+}

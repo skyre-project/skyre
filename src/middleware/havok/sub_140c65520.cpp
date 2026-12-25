@@ -1,0 +1,23 @@
+// name: hkDataObjectNative::getClass  // src: HAVOK_SDK (vtable slot 0x2 of hkDataObjectNative, declared by hkDataObjectImpl: hkDataClassImpl* getClass())
+// sub_140c65520: if a1->+0x18 is set, forward sub_140ab16c0(a1->+0x18) to vfunc+0x48 of a1->+0x20; else return 0.
+#include "types/hkDataClassImpl.h"
+
+namespace {
+// Struct_140c65520_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140c65520_a1 {
+    unsigned char _pad_0[0x18];
+    void* unk18;                        // 18
+    void* unk20;                        // 20
+};
+static_assert(sizeof(Struct_140c65520_a1) == 0x28, "Struct_140c65520_a1 layout");
+}
+extern "C" unsigned long long hkClass_getName(char* a);  // 140ab16c0
+
+extern "C" hkDataClassImpl* /* src: LE_MAP */ sub_140c65520(Struct_140c65520_a1* a1) {
+    char* v2 = (char*)a1->unk18;
+    if (!v2)
+        return nullptr;
+    char* vt = *(char**)a1->unk20;
+    unsigned long long r = hkClass_getName(v2);
+    return (hkDataClassImpl*)((*(unsigned long long (**)(void*, unsigned long long))(vt + 0x48))(a1->unk20, r));
+}

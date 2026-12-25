@@ -1,0 +1,453 @@
+// name: CombatNavmeshSearchT<CombatPathingGoalPolicyExitWater,CombatPathingSearchPolicyStandard>::GetNodeConnections  // src: LE_MAP (?GetNodeConnections@?$CombatNavmeshSearchT@VCombatPathingGoalPolicyExitWater@@VCombatPathingSearchPolicyStandard@@@@MAE_NPBV?$AStarNode@UBSFastNavmeshTriLocation@@UBSFastNavmeshEdgeHandle@@@@AAV?$BSTSmallArray@PAV?$AStarNode@UBSFastNavmeshT..., matched by vtable slot 0x1 of ?$CombatNavmeshSearchT@VCombatPathingGoalPolicyExitWater@@VCombatPathingSearchPolicyStandard@@)
+// sub_1408be2a0: expands adjacent navmesh triangles during pathfinding search
+#include "types/NavSearchNodePage.h"
+#include "types/CombatNavmeshSearchFilter.h"
+#include "types/CombatNavmeshSearchT.h"
+#include <stdint.h>
+#include <intrin.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_1408be2a0_a2_3: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1408be2a0_a2_3 {
+    unsigned char _pad_0[0x48];
+    char* unk48;  // 48
+};
+static_assert(sizeof(Struct_1408be2a0_a2_3) == 0x50, "Struct_1408be2a0_a2_3 layout");
+}
+
+namespace {
+// Struct_1408be2a0_unk28_el: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1408be2a0_unk28_el {
+    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char _pad_8[0x8];
+};
+static_assert(sizeof(Struct_1408be2a0_unk28_el) == 0x10, "Struct_1408be2a0_unk28_el layout");
+}
+
+namespace {
+// Struct_1408be2a0_a2_2: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1408be2a0_a2_2 {
+    unsigned char _pad_0[0x8];
+    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1408be2a0_a2_2) == 0x10, "Struct_1408be2a0_a2_2 layout");
+}
+
+namespace {
+// Struct_1408be2a0_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1408be2a0_a1 {
+    unsigned char _pad_0[0x48];
+    unsigned char unk48[0x1B8];         // 48  src: SHAPE (embedded object: address only)
+    void* unk200;                       // 200
+};
+static_assert(sizeof(Struct_1408be2a0_a1) == 0x208, "Struct_1408be2a0_a1 layout");
+}
+
+namespace {
+// Struct_1408be2a0_a3: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1408be2a0_a3 {
+    unsigned char _pad_0[0x8];
+    void* unk08;  // 08
+};
+static_assert(sizeof(Struct_1408be2a0_a3) == 0x10, "Struct_1408be2a0_a3 layout");
+}
+
+namespace {
+// Struct_1408be2a0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1408be2a0_a2 {
+    unsigned char _pad_0[0x48];
+    char* unk48;  // 48
+};
+static_assert(sizeof(Struct_1408be2a0_a2) == 0x50, "Struct_1408be2a0_a2 layout");
+}
+
+namespace {
+// Struct_1408be2a0_curInfo: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1408be2a0_curInfo {
+    unsigned char _pad_0[0x8];
+    unsigned short unk08;  // 08
+    unsigned char _pad_A[0x6];
+    float unk10;                        // 10
+    float unk14;                        // 14
+    float unk18;                        // 18
+};
+static_assert(sizeof(Struct_1408be2a0_curInfo) == 0x1C, "Struct_1408be2a0_curInfo layout");
+}
+
+// Opaque_1408be2a0_savedPrevMesh: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_1408be2a0_savedPrevMesh;
+
+namespace {
+// Struct_1408be2a0_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1408be2a0_item {
+    void* unk00;                        // 00
+    unsigned short unk08;               // 08
+    unsigned char _pad_A[0x6];
+    unsigned int unk10;  // 10
+    unsigned char _pad_14[0x4];
+};
+static_assert(sizeof(Struct_1408be2a0_item) == 0x18, "Struct_1408be2a0_item layout");
+}
+
+namespace {
+// Struct_1408be2a0_prevNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1408be2a0_prevNode {
+    unsigned char _pad_0[0x8];
+    void* unk08;                        // 08
+    unsigned short unk10;               // 10
+    unsigned char _pad_12[0x6];
+};
+static_assert(sizeof(Struct_1408be2a0_prevNode) == 0x18, "Struct_1408be2a0_prevNode layout");
+}
+
+namespace {
+struct Struct_1408be2a0_node;
+}
+namespace {
+// Struct_1408be2a0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1408be2a0_entry {
+    unsigned long long unk00;           // 00
+    Struct_1408be2a0_node* unk08;       // 08
+    Struct_1408be2a0_entry* unk10;      // 10
+};
+static_assert(sizeof(Struct_1408be2a0_entry) == 0x18, "Struct_1408be2a0_entry layout");
+}
+
+namespace {
+// Struct_1408be2a0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1408be2a0_node {
+    float unk00;                        // 00
+    unsigned int unk04;                 // 04
+    void* unk08;                        // 08
+    unsigned short unk10;               // 10
+    unsigned char _pad_12[0x6];
+    float unk18;                        // 18
+    float unk1C;                        // 1C
+    float unk20;                        // 20
+    unsigned char _pad_24[0x4];
+    void* unk28;                        // 28
+    unsigned short unk30;               // 30
+    unsigned char _pad_32[0x6];
+    unsigned int unk38;  // 38
+    unsigned char _pad_3C[0x4];
+    unsigned long long unk40;           // 40
+    unsigned long long unk48;           // 48
+    void* unk50;                        // 50
+    void* unk58;                        // 58
+};
+static_assert(sizeof(Struct_1408be2a0_node) == 0x60, "Struct_1408be2a0_node layout");
+}
+
+extern "C" char vtbl_1417e1408[];
+extern "C" char vtbl_1418de258[];
+extern "C" float DAT_1420a3cd0;
+
+namespace {
+struct IAllocatorFunctor {
+    void* vtbl;
+    void* alloc;
+    IAllocatorFunctor(void* a) : vtbl(vtbl_1418de258), alloc(a) {}
+    ~IAllocatorFunctor() { vtbl = vtbl_1417e1408; }
+};
+
+struct V3_1411df7f0 {
+    float x, y, z;
+};
+
+struct ScrapArray {
+    void* unk0;
+    char* data;
+    uint32_t unk10;
+    uint32_t pad14;
+    uint32_t size;
+    uint32_t cap;
+};
+
+struct EdgeRef {
+    void* mesh;
+    uint16_t tri;
+    uint16_t padA;
+    uint32_t padC;
+    uint32_t edge;
+    uint32_t pad14;
+};
+
+struct NeighborRec {
+    void* mesh;
+    uint16_t tri;
+    uint16_t padA;
+    uint32_t padC;
+    float x, y, z;
+    uint32_t pad1C;
+    void* fromMesh;
+    uint16_t fromTri;
+    uint16_t pad2A;
+    uint32_t pad2C;
+    uint32_t fromEdge;
+    uint32_t pad34;
+};
+}
+
+extern "C" bool BSTScatterTable_InsertOrAssign_e8cf0(long long param_1, long long* param_2, long long* param_3);  // 1404e8cf0
+extern "C" NavSearchNodePage* PagePool_Allocate(char* self);  // 1404ea810
+extern "C" unsigned CombatNavmeshSearchT_AddNode_5efd0(char* a1, char* a2, char* a3);  // 14085efd0
+extern "C" char CombatPathingSearchPolicyStandard_CanCrossEdge(char* a1, char* a2, char* a3);  // 1408e3ed0
+extern "C" float CombatPathingSearchPolicyStandard_CalculateCost(void** self, char* a, char* b);  // 1408e3fc0
+extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
+extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
+extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
+extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);  // 140ce11f0
+extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
+extern "C" bool BSNavmesh_GetEdgeVertices_df7f0(char* self, unsigned short tri, unsigned c, V3_1411df7f0* out1, V3_1411df7f0* out2);
+extern "C" unsigned char BSNavmesh_GetMatchingEdge_e0100(char* d, char* o);  // 1411e0100
+
+namespace {
+struct ScrapArrayGuard : ScrapArray {
+    ScrapArrayGuard() {
+        unk0 = nullptr;
+        data = nullptr;
+        unk10 = 0;
+        BSTArrayBase_ctor((char*)&size);
+    }
+    ~ScrapArrayGuard() {
+        if (data) {
+            BSScrapArrayAllocator_Deallocate(this);
+            size = 0;
+        }
+        BSTArrayBase_dtor_e0ca0();
+    }
+};
+}
+
+extern "C" char sub_1408be2a0(CombatNavmeshSearchT* a1, Struct_1408be2a0_a2_2* a2, Struct_1408be2a0_a3* a3) {
+    Struct_1408be2a0_curInfo* curInfo = (Struct_1408be2a0_curInfo*)a2->unk08;
+    ScrapArrayGuard neighbors;
+
+    Struct_1408be2a0_prevNode* prevNode = (Struct_1408be2a0_prevNode*)(((Struct_1408be2a0_a2_3*)a2)->unk48);
+    uint32_t prevTri;
+    void* prevMesh;
+    if (prevNode) {
+        prevTri = prevNode->unk10;
+        prevMesh = prevNode->unk08;
+    } else {
+        prevMesh = nullptr;
+        prevTri = 0xFFFF;
+    }
+
+    uint32_t savedPrevTri = prevTri;
+    Opaque_1408be2a0_savedPrevMesh* savedPrevMesh = (Opaque_1408be2a0_savedPrevMesh*)prevMesh;
+
+    unsigned fltMaxBits = 0x7F7FFFFF;
+    float fltMax = *(float*)&fltMaxBits;
+
+    for (uint32_t i = 0; i < 3; ++i) {
+        EdgeRef curEdge;
+        curEdge.mesh = *(void**)curInfo;
+        curEdge.tri = curInfo->unk08;
+        curEdge.edge = i;
+
+        EdgeRef adjEdge;
+        if (BSNavmesh_GetMatchingEdge_e0100((char*)&curEdge, (char*)&adjEdge)) {
+            CombatNavmeshSearchT* adjMesh = (CombatNavmeshSearchT*)adjEdge.mesh;
+            uint16_t adjTri = adjEdge.tri;
+            if (prevMesh != adjMesh || (uint16_t)prevTri != adjTri) {
+                uint16_t* triPtr = (uint16_t*)((Struct_1408be2a0_unk28_el*)adjMesh->unk28)[adjTri].unk00;
+                float* verts = (float*)adjMesh->unk10;
+                size_t i0 = 3ULL * triPtr[0];
+                size_t i1 = 3ULL * triPtr[1];
+                size_t i2 = 3ULL * triPtr[2];
+
+                float cx = (verts[i0] + verts[i1] + verts[i2]) * 0.33333299f;
+                float cy = (verts[i1 + 1] + verts[i0 + 1] + verts[i2 + 1]) * 0.33333299f;
+                float cz = (verts[i1 + 2] + verts[i0 + 2] + verts[i2 + 2]) * 0.33333299f;
+
+                float* params = ((float*)a1->request);
+                float maxR = params[0x42];
+                float dx0 = cx - params[4];
+                float dy0 = cy - params[5];
+                float dz0 = cz - params[6];
+                if (maxR >= fltMax || (dx0 * dx0 + dy0 * dy0 + dz0 * dz0) <= (maxR * maxR)) {
+                    CombatNavmeshSearchFilter* blockedList = (CombatNavmeshSearchFilter*)(*(char**)&a1->unk1D8);
+                    bool isBlocked = false;
+                    if (blockedList) {
+                        uint32_t idx = 0xFFFFFFFF;
+                        uint32_t count = blockedList->count;
+                        if (count) {
+                            uint32_t k = 0;
+                            while (idx == 0xFFFFFFFF) {
+                                char* items = (char*)blockedList->data;
+                                Struct_1408be2a0_item* item = (Struct_1408be2a0_item*)(items + 0x18ULL * k);
+                                bool match = (item->unk00 == curEdge.mesh &&
+                                              item->unk08 == curEdge.tri &&
+                                              item->unk10 == curEdge.edge);
+                                idx = match ? k : 0xFFFFFFFF;
+                                ++k;
+                                if (k >= count) {
+                                    if (idx != 0xFFFFFFFF)
+                                        isBlocked = true;
+                                    break;
+                                }
+                            }
+                            if (idx != 0xFFFFFFFF)
+                                isBlocked = true;
+                        }
+                    }
+
+                    if (!isBlocked && CombatPathingSearchPolicyStandard_CanCrossEdge((char*)&((Struct_1408be2a0_a1*)a1)->unk200, (char*)&curEdge, (char*)&adjEdge)) {
+                        V3_1411df7f0 v[2] = {{0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}};
+                        BSNavmesh_GetEdgeVertices_df7f0((char*)adjEdge.mesh, adjEdge.tri, adjEdge.edge, &v[0], &v[1]);
+
+                        float ex = v[1].x - v[0].x;
+                        float ey = v[1].y - v[0].y;
+                        float ez = v[1].z - v[0].z;
+
+                        float lenSq = ex * ex + ey * ey + ez * ez;
+                        float denom = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(lenSq), _mm_set_ss(0.000099999997f)));
+
+                        float px = curInfo->unk10 - v[0].x;
+                        float py = curInfo->unk14 - v[0].y;
+                        float pz = curInfo->unk18 - v[0].z;
+
+                        float t = (px * ex + ey * py + ez * pz) / denom;
+                        t = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(t), _mm_set_ss(0.0f)));
+                        t = _mm_cvtss_f32(_mm_min_ss(_mm_set_ss(t), _mm_set_ss(1.0f)));
+
+                        float projX = v[0].x + t * ex;
+                        float projY = v[0].y + t * ey;
+                        float projZ = v[0].z + t * ez;
+
+                        float factor = fCombatPathingLocationCenterOffsetMult;
+                        float nx = (cx - projX) * factor + projX;
+                        float ny = (cy - projY) * factor + projY;
+                        float nz = (cz - projZ) * factor + projZ;
+
+                        float* params2 = ((float*)a1->request);
+                        float r2 = params2[0x2B];
+                        float dx2 = params2[0x28] - nx;
+                        float dy2 = params2[0x29] - ny;
+                        float dz2 = params2[0x2A] - nz;
+                        if (r2 == fltMax || r2 <= 0.0f || (dx2 * dx2 + dy2 * dy2 + dz2 * dz2) <= (r2 * r2)) {
+                            EdgeRef copyCur;
+                            copyCur.mesh = curEdge.mesh;
+                            copyCur.tri = curEdge.tri;
+                            copyCur.edge = curEdge.edge;
+
+                            NeighborRec rec;
+                            rec.mesh = adjMesh;
+                            rec.tri = adjTri;
+                            rec.x = nx;
+                            rec.y = ny;
+                            rec.z = nz;
+
+                            CombatNavmeshSearchT_AddNode_5efd0((char*)&neighbors, (char*)&rec, (char*)&copyCur);
+                        }
+                    }
+                }
+            }
+        }
+        prevMesh = savedPrevMesh;
+        prevTri = savedPrevTri;
+    }
+
+    for (uint32_t idx = 0; idx < neighbors.size; ++idx) {
+        NeighborRec* rec = (NeighborRec*)(neighbors.data + 0x38ULL * idx);
+        float cost = CombatPathingSearchPolicyStandard_CalculateCost(&((Struct_1408be2a0_a1*)a1)->unk200, (char*)a2->unk08, (char*)rec);
+        if (cost >= fltMax)
+            continue;
+
+        float totalCost = cost + *(float*)a2;
+        uint32_t meshId = (*(uint32_t(__fastcall**)(void*))(*(uint64_t*)rec->mesh + 8ULL))(rec->mesh);
+        uint64_t key = (meshId << 16) | rec->tri;
+        long long keyLocal = key;
+
+        unsigned hashVal;
+        BSCRC32_CRC_8Bytes(&hashVal, key);
+
+        char* table = ((char*)a1->nodeMapEntries);
+        Struct_1408be2a0_node* node = nullptr;
+        int state = 0;
+
+        if (table) {
+            uint32_t mask = a1->nodeMapCapacity - 1;
+            Struct_1408be2a0_entry* entry = (Struct_1408be2a0_entry*)(table + 0x18ULL * (hashVal & mask));
+            if (entry->unk10 != 0) {
+                while (true) {
+                    if (entry->unk00 == key) {
+                        node = entry->unk08;
+                        if (node->unk00 > totalCost) {
+                            uint64_t* prevPtr = (uint64_t*)node->unk50;
+                            if (prevPtr)
+                                *prevPtr = (uint64_t)node->unk58;
+                            NavSearchNodePage* nextPtr = (NavSearchNodePage*)node->unk58;
+                            if (nextPtr)
+                                nextPtr->unk50 = (uint64_t)node->unk50;
+                            node->unk50 = 0;
+                            node->unk58 = 0;
+                            node->unk00 = totalCost;
+                            state = 1;
+                        } else {
+                            state = 2;
+                        }
+                        break;
+                    }
+                    entry = entry->unk10;
+                    if ((uint64_t*)entry == ((uint64_t*)a1->nodeMapSentinel))
+                        break;
+                }
+            }
+        }
+
+        if (!node) {
+            node = (Struct_1408be2a0_node*)PagePool_Allocate((char*)&a1->nodeHeap);
+            node->unk04 = 0;
+            *(uint64_t*)&node->unk18 = 0;
+            *(uint32_t*)&node->unk20 = 0;
+            node->unk48 = 0;
+            node->unk50 = 0;
+            node->unk58 = 0;
+            NavSearchNodePage* nodeLocal = (NavSearchNodePage*)node;
+            node->unk40 = key;
+            node->unk00 = totalCost;
+            BSTScatterTable_InsertOrAssign_e8cf0((long long)((Struct_1408be2a0_a1*)a1)->unk48, &keyLocal, (long long*)&nodeLocal);
+            state = 0;
+        }
+
+        unsigned allocIdx;
+        if (state == 0) {
+            node->unk08 = rec->mesh;
+            node->unk10 = rec->tri;
+            node->unk18 = rec->x;
+            node->unk1C = rec->y;
+            node->unk20 = rec->z;
+            node->unk04 = 0;
+            node->unk28 = rec->fromMesh;
+            node->unk30 = rec->fromTri;
+            node->unk38 = rec->fromEdge;
+
+            IAllocatorFunctor func(((unsigned int*)a3));
+            allocIdx = BSTArrayBase_AddUninitialized((unsigned int*)a3 + 8, &func, *(unsigned int*)a3 & 0x7FFFFFFFu, 8);
+        } else if (state == 1) {
+            node->unk28 = rec->fromMesh;
+            node->unk30 = rec->fromTri;
+            node->unk38 = rec->fromEdge;
+            node->unk18 = rec->x;
+            node->unk1C = rec->y;
+            node->unk20 = rec->z;
+
+            IAllocatorFunctor func(((unsigned int*)a3));
+            allocIdx = BSTArrayBase_AddUninitialized((unsigned int*)a3 + 8, &func, *(unsigned int*)a3 & 0x7FFFFFFFu, 8);
+        } else {
+            continue;
+        }
+
+        if (allocIdx != 0xFFFFFFFFu) {
+            char** arrData = (char**)&a3->unk08;
+            if ((*(unsigned int*)a3 & 0x80000000u) == 0)
+                arrData = (char**)a3->unk08;
+            arrData[allocIdx] = (char*)node;
+        }
+    }
+
+    return 1;
+}

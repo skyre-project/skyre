@@ -1,0 +1,63 @@
+// name: _getShapeChildren  // src: GUESS (confidence: medium) (the closest library function by code (stage callgraph, score 0.789))
+// Reconstructs sub_141103010: collects child shape pointers into an hkArray.
+#include <stdint.h>
+#include <stddef.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_141103010_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_141103010_a1 {
+    unsigned char _pad_0[0x18];
+    int unk18;  // 18
+    unsigned char _pad_1C[0x4];
+    unsigned char unk20;  // 20
+    unsigned char _pad_21[0x7];
+    unsigned long long unk28;           // 28
+    void* unk30;                        // 30
+};
+static_assert(sizeof(Struct_141103010_a1) == 0x38, "Struct_141103010_a1 layout");
+}
+
+namespace {
+struct ArrData {
+    uint64_t* data;
+    int size;
+    int capacityAndFlags;
+};
+}
+
+extern "C" void** DAT_1420bce08[];
+extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
+
+extern "C" void sub_141103010(Struct_141103010_a1* a1, ArrData* a2) {
+    int type = a1->unk18;
+    uint64_t val;
+    if (type == 9) {
+        int idx = 0;
+        char* container = (char*)&a1->unk20;
+        if ((*(int(__fastcall**)(char*))(*(char**)container + 8))(container) > 0) {
+            int64_t offset = 0;
+            do {
+                uint64_t elem = *(uint64_t*)((char*)a1->unk30 + offset);
+                if (a2->size == (a2->capacityAndFlags & 0x3FFFFFFF)) {
+                    hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, a2, 8);
+                }
+                ++idx;
+                offset += 0x20;
+                a2->data[a2->size++] = elem;
+            } while (idx < (*(int(__fastcall**)(char*))(*(char**)container + 8))(container));
+        }
+        return;
+    } else if (type == 11 || type == 12) {
+        val = (uint64_t)a1->unk30;
+    } else if (type == 15) {
+        val = a1->unk28;
+    } else {
+        return;
+    }
+
+    if (a2->size == (a2->capacityAndFlags & 0x3FFFFFFF)) {
+        hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, a2, 8);
+    }
+    a2->data[a2->size++] = val;
+}

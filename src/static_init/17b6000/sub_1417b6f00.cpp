@@ -1,0 +1,20 @@
+// name: Setting_fAvoidanceTimeDelta_Pathfinding_AtExit  // src: EXE (the SettingT<INISettingCollection> at 1420d4560 is the setting "fAvoidanceTimeDelta:Pathfinding")
+// sub_1417b6f00: init global SettingT<INISettingCollection> vtable, call virtual on sub_14019d780 result, then sub_140fc2320 on global
+#include "types/Setting.h"
+#include "types/INISettingCollection.h"
+#include "global_names.h"  // global names
+struct Setting;
+extern "C" char DAT_1420d4560[];
+extern "C" char DAT_1417ee3f8[];
+extern "C" void* SettingT_INISettingCollection_InitCollection(void);  // 14019d780
+
+extern "C" void sub_1417b6f00(void) {
+  try {
+    *(void**)DAT_1420d4560 = (void*)SettingT_INISettingCollection_vftable;
+    INISettingCollection* v0 = (INISettingCollection*)SettingT_INISettingCollection_InitCollection();
+    v0->RemoveSetting((void*)DAT_1420d4560);
+    ((Setting*)DAT_1420d4560)->Destroy();
+  } catch (...) {
+    throw;
+  }
+}

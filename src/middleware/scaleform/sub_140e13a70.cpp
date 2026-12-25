@@ -1,0 +1,12 @@
+// name: GMutexImpl::~GMutexImpl  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.900; declared GMutexImpl::~GMutexImpl(void))
+// sub_140e13a70: CloseHandle(*(HANDLE*)this); this->vtbl = &DAT_141a2d350; return it.
+#include "types/GMutexImpl.h"
+#include <windows.h>
+
+extern "C" char DAT_141a2d350[];
+
+extern "C" void* sub_140e13a70(GMutexImpl* a1) {
+    CloseHandle((HANDLE)a1->unk00);
+    a1->unk10 = DAT_141a2d350;
+    return DAT_141a2d350;
+}

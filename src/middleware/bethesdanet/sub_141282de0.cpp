@@ -1,0 +1,23 @@
+// name: bnet::CallbackImpl::`scalar deleting destructor'_141282de0  // src: EXE (RTTI: vtable slot 0 of bnet::detail::CallbackImpl<1,bnet::UniquePtr<>,bnet::HttpResponseInfo>)
+// Clears two callback slots in an object (+0x88/+0x80, +0x10/+0x08); if a2&1, calls the deleter sub_1415a743c(obj,0x4d0); returns obj.
+#include "types/Struct_1412817b0.h"
+extern "C" void operator_delete_sized();  // 1415a743c
+
+extern "C" void* sub_141282de0(void* a1, char a2) {
+    Struct_1412817b0* p = (Struct_1412817b0*)a1;
+    try {
+        void (*f0)(void*) = *(void (**)(void*))(&p->unk88);
+        if (f0)
+            f0(p->unk80);
+        p->unk80 = 0;
+        void (*f1)(void*) = *(void (**)(void*))(&p->unk10);
+        if (f1)
+            f1(p->unk08);
+        p->unk08 = 0;
+        if (a2 & 1)
+            ((void (*)(void*, unsigned))operator_delete_sized)(a1, 0x4d0);
+    } catch (...) {
+        throw;
+    }
+    return a1;
+}

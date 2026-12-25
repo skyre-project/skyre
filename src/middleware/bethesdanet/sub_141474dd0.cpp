@@ -1,0 +1,36 @@
+// name: bnet::JsonParser::ParseObject  // src: GUESS (confidence: medium) (parses the members with jReadParam and sorts them by name)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_141474dd0: forwards a4's range {begin,count*0x48} to sub_141474960 after sub_141475500 call
+#include <intrin.h>
+
+namespace {
+// Struct_141474dd0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141474dd0_p {
+    unsigned char _pad_0[0x30];
+    long long unk30;                    // 30
+    char* unk38;                        // 38
+};
+static_assert(sizeof(Struct_141474dd0_p) == 0x40, "Struct_141474dd0_p layout");
+}
+
+extern "C" long long jReadParam(char*, char*, void*, int, void*);  // 141475500
+extern "C" void std_Sort_unchecked_bnet_JsonNode(void* begin, void* end, unsigned long long n, unsigned char f);  // 141474960
+
+// Retail takes FOUR arguments; the byte passed on (an empty comparator by value) is its own r8 home slot
+// ([rsp+58h], never written). As an invented 5th parameter it was read from the caller's frame.
+extern "C" long long sub_141474dd0(long long a1, long long a2, long long a3, long long a4) {
+    unsigned char a5 = 0;  // HARMLESS: empty comparator by value (retail reads its never-written r9 home slot [rsp+58h])
+    long long result = jReadParam((char*)a1, (char*)a2, (void*)a3, 0, (void*)a4);
+    long long parseResult = result;
+    if (a4) {
+        Struct_141474dd0_p* p = (Struct_141474dd0_p*)a4;
+        char* unk38 = p->unk38;
+        long long nodesBytes = 0x48LL * p->unk30;
+        char* v9 = unk38 + nodesBytes;
+        long long hi = __mulh(nodesBytes, 0xE38E38E38E38E39ULL);
+        unsigned long long countBits = hi >> 2;
+        std_Sort_unchecked_bnet_JsonNode(unk38, v9, countBits + (countBits >> 0x3F), a5);
+        return parseResult;
+    }
+    return result;
+}

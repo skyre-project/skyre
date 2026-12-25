@@ -1,0 +1,88 @@
+// name: hkpStorageSampledHeightFieldShape::hkpStorageSampledHeightFieldShape  // src: LE_MAP (??0hkpStorageSampledHeightFieldShape@@QAE@PBVhkpSampledHeightFieldShape@@@Z, grow rv6 G1)
+// hkpStorageSampledHeightFieldShape-style ctor: copy-init from source sampled heightfield and fill sample grid.
+#include "types/hkpStorageSampledHeightFieldShape.h"
+#include <windows.h>
+#include <intrin.h>
+#include <stdint.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140b48b90_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140b48b90_unk00 {
+    unsigned char _pad_0[0x68];
+    unsigned char unk68[0x8];           // 68  src: SHAPE (embedded object: address only)
+    unsigned char unk70[0x8];           // 70  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140b48b90_unk00) == 0x78, "Struct_140b48b90_unk00 layout");
+}
+
+namespace {
+// Struct_140b48b90_s_2: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140b48b90_s_2 {
+    unsigned char _pad_0[0x30];
+    unsigned char unk30[0x10];          // 30  src: SHAPE (embedded object: address only)
+    unsigned char unk40[0x10];          // 40  src: SHAPE (embedded object: address only)
+    unsigned char unk50[0x10];          // 50  src: SHAPE (embedded object: address only)
+    unsigned char unk60[0x8];           // 60  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140b48b90_s_2) == 0x68, "Struct_140b48b90_s_2 layout");
+}
+
+namespace {
+// Struct_140b48b90_s: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140b48b90_s {
+    Struct_140b48b90_unk00* unk00;  // 00
+    unsigned char _pad_8[0x18];
+    int unk20;                          // 20
+    int unk24;                          // 24
+    int unk28;                          // 28
+    unsigned char _pad_2C[0x4];
+};
+static_assert(sizeof(Struct_140b48b90_s) == 0x30, "Struct_140b48b90_s layout");
+}
+
+struct ArrData;
+
+extern "C" char DAT_1419ead18[];
+extern "C" char DAT_1420bce08[];
+extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
+
+extern "C" void* sub_140b48b90(hkpStorageSampledHeightFieldShape* p, Struct_140b48b90_s* src) {
+    hkpStorageSampledHeightFieldShape* self = p;
+    Struct_140b48b90_s* s = src;
+    *(int*)&self->memSizeAndFlags = 0x1FFFF;
+    *(void**)self = DAT_1419ead18;
+    *(void**)&self->userData = 0;
+    self->type = 0xD;
+    self->storage.data = 0;
+    self->storage.size = 0;
+    self->storage.capacityAndFlags = 0x80000000;
+    self->heightfieldType = 0;
+    self->xRes = s->unk20;
+    self->zRes = s->unk24;
+    unsigned char flag;
+    (*(void (**)(void*, unsigned char*))(s->unk00)->unk70)(s, &flag);
+    int v4 = self->zRes * self->xRes;
+    *(char*)&self->triangleFlip = flag;
+    *(int*)&self->heightCenter = s->unk28;
+    (*(__m128*)&self->intToFloatScale.x) = *(__m128*)((Struct_140b48b90_s_2*)s)->unk30;
+    (*(__m128*)&self->floatToIntScale.x) = *(__m128*)((Struct_140b48b90_s_2*)s)->unk40;
+    (*(__m128*)&self->floatToIntOffsetFloorCorrected.x) = *(__m128*)((Struct_140b48b90_s_2*)s)->unk50;
+    (*(__m128*)&self->extents.x) = *(__m128*)((Struct_140b48b90_s_2*)s)->unk60;
+    int v5 = self->storage.capacityAndFlags & 0x3FFFFFFF;
+    if (v5 < v4) {
+        int v6 = 2 * v5;
+        int v7 = v4;
+        if (v4 < v6) v7 = v6;
+        hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&self->storage, v7, 4);
+    }
+    self->storage.size = v4;
+    for (int j = 0; j < self->zRes; ++j) {
+        for (int i = 0; i < self->xRes; ++i) {
+            float v = (*(float (**)(void*, int, int))(s->unk00)->unk68)(s, i, j);
+            int idx = self->xRes * j + i;
+            ((float*)self->storage.data)[idx] = v;
+        }
+    }
+    return p;
+}

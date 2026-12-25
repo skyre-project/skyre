@@ -1,0 +1,378 @@
+// name: GFxSprite::GetMember  // src: SCALEFORM_SDK (the callees / constants / strings it shares with a function of a neighbour's object 0.667, 13 matched callees agree; declared bool GFxSprite::GetMember(GASEnvironment *,GASStringContext *,GASString const &,GASValue *))
+// sub_140d61380: Scaleform GFx member/property getter for movie clip / display object
+#include "types/GASValue.h"
+#include "types/GASObject.h"
+#include "types/GRefCountBaseGC_323.h"
+#include "types/GASMovieClipObject.h"
+#include "types/GASEnvironment.h"
+#include "types/GFxSprite.h"
+#include <stdint.h>
+#include <stddef.h>
+#include <intrin.h>
+#include "types/GVClass_141a2c670.h"
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140d61380_a3: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140d61380_a3 {
+    unsigned char _pad_0[0x280];
+    long long unk280;  // 280
+};
+}
+
+namespace {
+// Struct_140d61380_p0: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140d61380_p0 {
+    unsigned char _pad_0[0x10];
+    unsigned char unk10[0x8];  // 10
+};
+}
+
+namespace {
+// Struct_140d61380_unkF0_2: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140d61380_unkF0_2 {
+    unsigned char _pad_0[0x4F8];
+    char* unk4F8;  // 4F8
+    unsigned char _pad_500[0x20];
+    char* unk520;  // 520
+};
+static_assert(sizeof(Struct_140d61380_unkF0_2) == 0x528, "Struct_140d61380_unkF0_2 layout");
+}
+
+namespace {
+// Struct_140d61380_r0: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140d61380_r0 {
+    unsigned char _pad_0[0xF0];
+    char* unkF0;  // F0
+};
+static_assert(sizeof(Struct_140d61380_r0) == 0xF8, "Struct_140d61380_r0 layout");
+}
+
+namespace {
+// Struct_140d61380_unkF0: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140d61380_unkF0 {
+    unsigned char _pad_0[0x280];
+    long long unk280;  // 280
+    unsigned char _pad_288[0x298];
+    char* unk520;  // 520
+};
+static_assert(sizeof(Struct_140d61380_unkF0) == 0x528, "Struct_140d61380_unkF0 layout");
+}
+
+namespace {
+// Struct_140d61380_res: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140d61380_res {
+    unsigned char _pad_0[0x38];
+    double unk38;                       // 38
+    double unk40;                       // 40
+    double unk48;                       // 48
+    double unk50;                       // 50
+};
+static_assert(sizeof(Struct_140d61380_res) == 0x58, "Struct_140d61380_res layout");
+}
+
+namespace {
+// Struct_140d61380_p318_2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140d61380_p318_2 {
+    unsigned char _pad_0[0x30];
+    void* unk30;  // 30
+};
+static_assert(sizeof(Struct_140d61380_p318_2) == 0x38, "Struct_140d61380_p318_2 layout");
+}
+
+namespace {
+// Struct_140d61380_s: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140d61380_s {
+    unsigned char _pad_0[0x10];
+    int unk10;  // 10
+    unsigned char _pad_14[0x4];
+};
+static_assert(sizeof(Struct_140d61380_s) == 0x18, "Struct_140d61380_s layout");
+}
+
+// 16 bytes kept at a 4/8-aligned offset by retail: __m128 & co would force 16-byte alignment and shift the
+// fields after them, so these hold the bytes and convert with unaligned loads / stores
+struct M128U {
+    float v[4];
+    M128U() = default;
+    __forceinline M128U(__m128 x) { _mm_storeu_ps(v, x); }
+    __forceinline operator __m128() const { return _mm_loadu_ps(v); }
+    __forceinline M128U& operator=(__m128 x) {
+        _mm_storeu_ps(v, x);
+        return *this;
+    }
+};
+struct M128IU {
+    float v[4];
+    M128IU() = default;
+    __forceinline M128IU(__m128i x) { _mm_storeu_si128((__m128i*)v, x); }
+    __forceinline operator __m128i() const { return _mm_loadu_si128((const __m128i*)v); }
+    __forceinline M128IU& operator=(__m128i x) {
+        _mm_storeu_si128((__m128i*)v, x);
+        return *this;
+    }
+};
+struct M128DU {
+    float v[4];
+    M128DU() = default;
+    __forceinline M128DU(__m128d x) { _mm_storeu_pd((double*)v, x); }
+    __forceinline operator __m128d() const { return _mm_loadu_pd((const double*)v); }
+    __forceinline M128DU& operator=(__m128d x) {
+        _mm_storeu_pd((double*)v, x);
+        return *this;
+    }
+};
+
+namespace {
+struct Obj;
+typedef unsigned long long u64;
+
+struct StackBlock {
+    void* p0;                           // +0x00 (rbp-0x61)
+    M128DU m1;                          // +0x08 (rbp-0x59)
+    double d3;                          // +0x18 (rbp-0x49)
+    u64 sub_obj[3];                     // +0x20 (rbp-0x41 .. rbp-0x29)
+    double d7;                          // +0x38 (rbp-0x29)
+    double d8;                          // +0x40 (rbp-0x21)
+    M128DU m9;                          // +0x48 (rbp-0x19)
+};
+static_assert(sizeof(StackBlock) == 0x58, "StackBlock layout");
+static_assert(offsetof(StackBlock, d3) == 0x18, "StackBlock layout");
+static_assert(offsetof(StackBlock, d7) == 0x38, "StackBlock layout");
+static_assert(offsetof(StackBlock, m9) == 0x48, "StackBlock layout");
+}
+
+extern "C" __m128d DAT_14183f3d0;
+extern "C" float DAT_1420cce10[];
+
+extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
+extern "C" long long GFxMatrix2D_SetIdentity(unsigned long long* a1);  // 140d03aa0
+extern "C" unsigned long long* GASStringManager_CreateConstStringNode(char* pool, const char* str, size_t len, unsigned flags);  // 140d09b20
+extern "C" unsigned long long GASString_GetLength(long long* p);  // 140d0a470
+extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
+extern "C" void GASValue_dtor(char* a);  // 140d0be30
+extern "C" void GASValue_DropRefs(GASValue* self);
+extern "C" void GASValue_SetAsCharacter(GASValue* a1, long long* a2);  // 140d0d5c0
+extern "C" void GASValue_SetAsObject(GASValue* var, char* obj);  // 140d0d6d0
+extern "C" char* GASEnvironment_CheckGlobalAndLevels(char* a1, char* a2, u64** a3);  // 140d1e890
+extern "C" char GASValue_SetNumber(unsigned char* a1, double a2);  // 140d2e430
+extern "C" void* GFxASCharacter_GetGeomData(char* a1, char* a2);  // 140d33ab0
+extern "C" float GFxCharacter_GetPerspectiveFOV(char* self, bool a2);  // 140d34010
+extern "C" int GFxASCharacter_GetStandardMemberConstant(long long* a1, long long* a2);  // 140d35390
+extern "C" char GFxASCharacter_IsStandardMember(long long* a1, long long* a2);  // 140d36040
+extern "C" long long GFxDisplayList_GetCharacterByName(long long* a1, long long a2, long long* a3);  // 140d3ab60
+extern "C" GVClass_141a2c670* GASArrayObject_ctor_6aaf0(char* a1, char* a2);  // 140d6aaf0
+extern "C" void GASArrayObject_Resize(char* a1, int a2);  // 140d6d6a0
+extern "C" void GASArrayObject_SetElement(char* a1, int a2, unsigned char* a3);  // 140d6d860
+extern "C" void** GASTransformObject_ctor(void** a1, char* a2, void* a3);  // 140daa200
+
+namespace {
+__forceinline void ReleaseRef(char* obj) {
+    if (obj) {
+        int rc = ((GRefCountBaseGC_323*)obj)->RefCount;
+        if (rc & 0x3ffffff) {
+            ((GRefCountBaseGC_323*)obj)->RefCount = rc - 1;
+            GRefCountBaseGC_323_ReleaseInternal(obj);
+        }
+    }
+}
+
+__forceinline void AddRef(char* obj) {
+    if (obj) {
+        *(int*)&((GRefCountBaseGC_323*)obj)->RefCount = (*(int*)&((GRefCountBaseGC_323*)obj)->RefCount + 1) & 0x8fffffff;
+    }
+}
+
+__forceinline void InitStackBlock(StackBlock& blk) {
+    GFxMatrix2D_SetIdentity(blk.sub_obj);
+    __m128d v = DAT_14183f3d0;
+    __m128d z = _mm_setzero_pd();
+    blk.d3 = _mm_cvtsd_f64(z);
+    blk.d7 = _mm_cvtsd_f64(z);
+    blk.d8 = _mm_cvtsd_f64(v);
+    blk.m1 = v;
+    blk.p0 = nullptr;
+    blk.m9 = z;
+}
+}
+
+extern "C" bool sub_140d61380(GFxSprite* a1, GASEnvironment* a2, char* a3, long long* a4, GASValue* a5) {
+    StackBlock blk;
+
+    if (GFxASCharacter_IsStandardMember(a4, nullptr)) {
+        int prop = GFxASCharacter_GetStandardMemberConstant((long long*)a1, a4);
+        if (((unsigned char (*)(GFxSprite*, int, unsigned char*, int))a1->vtbl->vf48)(a1, prop, (unsigned char*)a5, 0))
+            return true;
+
+        switch (prop) {
+        case 0x23: {
+            Struct_140d61380_r0* r0 = (Struct_140d61380_r0*)((char* (*)(GFxSprite*))a1->vtbl->vf1C)(a1);
+            char* heap = ((Struct_140d61380_unkF0_2*)r0->unkF0)->unk520;
+            void** mem = (*(void** (**)(char*, int, int))(*(char**)heap + 0x50))(heap, 0x90, 0);
+            char* obj;
+            if (mem) {
+                char* r1 = ((char* (*)(GFxSprite*))a1->vtbl->vf1C)(a1);
+                obj = (char*)GASTransformObject_ctor(mem, r1, a1);
+            } else {
+                obj = nullptr;
+            }
+            GASValue_SetAsObject(a5, obj);
+            ReleaseRef(obj);
+            return true;
+        }
+        case 0x72: {
+            if (a1->Level < 0)
+                break;
+            Struct_140d61380_r0* r0 = (Struct_140d61380_r0*)((char* (*)(GFxSprite*))a1->vtbl->vf1C)(a1);
+            char* pool = ((Struct_140d61380_unkF0_2*)r0->unkF0)->unk4F8;
+            Struct_140d61380_s* s = (Struct_140d61380_s*)GASStringManager_CreateConstStringNode(pool, "WIN 8,0,0,0", 0xb, 0);
+            ++s->unk10;
+            if (a5->T >= 5u)
+                GASValue_DropRefs(a5);
+            a5->T = 5;
+            a5->unk08 = s;
+            int rc = s->unk10;
+            s->unk10 = rc;
+            if (!rc)
+                GASStringNode_ReleaseNode((Obj*)s);
+            return true;
+        }
+        case 0x70: {
+            const float* src = (const float*)(a1->pMatrix3D_1);
+            if (!src)
+                src = g_GMatrix3D_MatrixInverse_vector;
+            char* heap = ((Struct_140d61380_unkF0*)(*(int64_t*)&a2->StringContext_pContext))->unk520;
+            char* mem = (*(char* (**)(char*, int, int))(*(char**)heap + 0x50))(heap, 0x98, 0);
+            char* arr;
+            if (mem) {
+                char* r0 = ((char* (*)(GFxSprite*))a1->vtbl->vf1C)(a1);
+                arr = (char*)GASArrayObject_ctor_6aaf0(mem, r0);
+            } else {
+                arr = nullptr;
+            }
+            GASArrayObject_Resize(arr, 0x10);
+            for (int i = 0; i < 0x10; ++i, ++src) {
+                double val = *src;
+                *(unsigned char*)&blk.p0 = 3;
+                *(double*)&blk.m1 = val;
+                GASArrayObject_SetElement(arr, i, (unsigned char*)&blk.p0);
+                GASValue_dtor((char*)&blk.p0);
+            }
+            GASValue_SetAsObject(a5, arr);
+            ReleaseRef(arr);
+            return true;
+        }
+        case 0x71: {
+            InitStackBlock(blk);
+            float f = GFxCharacter_GetPerspectiveFOV((char*)a1, false);
+            GASValue_SetNumber((unsigned char*)a5, f);
+            return true;
+        }
+        case 0x6c: {
+            InitStackBlock(blk);
+            Struct_140d61380_res* res = (Struct_140d61380_res*)GFxASCharacter_GetGeomData((char*)a1, (char*)&blk.p0);
+            GASValue_SetNumber((unsigned char*)a5, res->unk38);
+            return true;
+        }
+        case 0x6d: {
+            InitStackBlock(blk);
+            Struct_140d61380_res* res = (Struct_140d61380_res*)GFxASCharacter_GetGeomData((char*)a1, (char*)&blk.p0);
+            GASValue_SetNumber((unsigned char*)a5, res->unk40);
+            return true;
+        }
+        case 0x6e: {
+            InitStackBlock(blk);
+            Struct_140d61380_res* res = (Struct_140d61380_res*)GFxASCharacter_GetGeomData((char*)a1, (char*)&blk.p0);
+            GASValue_SetNumber((unsigned char*)a5, res->unk48);
+            return true;
+        }
+        case 0x6f: {
+            InitStackBlock(blk);
+            Struct_140d61380_res* res = (Struct_140d61380_res*)GFxASCharacter_GetGeomData((char*)a1, (char*)&blk.p0);
+            GASValue_SetNumber((unsigned char*)a5, res->unk50);
+            return true;
+        }
+        default:
+            break;
+        }
+    }
+
+    if ((a2 && *a4 == ((Struct_140d61380_unkF0*)(*(int64_t*)&a2->StringContext_pContext))->unk280) ||
+        (a3 && *a4 == ((Struct_140d61380_a3*)(*(char**)a3))->unk280)) {
+        GASValue_SetAsObject(a5, (char*)a1->pProto);
+        return true;
+    }
+
+    Struct_140d61380_p318_2* p318 = (Struct_140d61380_p318_2*)a1->ASMovieClipObj;
+    if (p318) {
+        char* saved = (char*)p318->unk30;
+        if (saved) {
+            AddRef(saved);
+            saved = (char*)p318->unk30;
+            ReleaseRef(saved);
+        }
+        p318->unk30 = nullptr;
+
+        int ok = 0;
+        if (a2 && (*(unsigned char (**)(char*, char*, long long*, unsigned char*))(((char*)a1->ASMovieClipObj->unk20) + 0x20))(
+                      (char*)&a1->ASMovieClipObj->unk20, (char*)a2, a4, (unsigned char*)a5)) {
+            ok = 1;
+        } else if (a3) {
+            if ((*(unsigned char (**)(char*, char*, long long*, unsigned char*))(((char*)a1->ASMovieClipObj->unk20) + 0x58))(
+                    (char*)&a1->ASMovieClipObj->unk20, a3, a4, (unsigned char*)a5)) {
+                ok = 1;
+            }
+        }
+
+        Struct_140d61380_p318_2* p318_2 = (Struct_140d61380_p318_2*)a1->ASMovieClipObj;
+        char* cur = (char*)p318_2->unk30;
+        if (cur) {
+            AddRef(cur);
+            cur = (char*)p318_2->unk30;
+        }
+        char* to_rel = cur;
+        if (saved) {
+            AddRef(saved);
+            to_rel = (char*)p318_2->unk30;
+        }
+        ReleaseRef(to_rel);
+        p318_2->unk30 = saved;
+        ReleaseRef(cur);
+
+        if (ok) {
+            ReleaseRef(saved);
+            return true;
+        }
+        ReleaseRef(saved);
+    }
+
+    long long found = GFxDisplayList_GetCharacterByName((long long*)&a1->DisplayList_DisplayObjectArray, (long long)&a1->ASEnvironment_StringContext_pContext, a4);
+    if (found) {
+        GASValue_SetAsCharacter(a5, (long long*)found);
+        return true;
+    }
+
+    GASObject* pa8 = a1->pProto;
+    if (pa8) {
+        if (a2 && (*(unsigned char (**)(char*, char*, long long*, unsigned char*))((char*)pa8->unk20 + 0x20))(
+                      (char*)&(char*)pa8->unk20, (char*)a2, a4, (unsigned char*)a5))
+            return true;
+        if (a3 && (*(unsigned char (**)(char*, char*, long long*, unsigned char*))((char*)pa8->unk20 + 0x58))(
+                      (char*)&(char*)pa8->unk20, a3, a4, (unsigned char*)a5))
+            return true;
+    }
+
+    if (GASString_GetLength(a4) && **(unsigned char**)a4 == 0x5f) {
+        unsigned char out_flag[4];
+        blk.p0 = a4;
+        *(unsigned char**)&blk.m1 = (unsigned char*)a5;
+        blk.sub_obj[0] = 0;
+        *(int*)&blk.sub_obj[1] = 0;
+        _mm_storeu_si128((__m128i*)&((Struct_140d61380_p0*)(&blk.p0))->unk10[0], _mm_setzero_si128());
+        GASEnvironment_CheckGlobalAndLevels((char*)&a1->ASEnvironment, (char*)out_flag, (u64**)&blk.p0);
+        if (out_flag[0])
+            return out_flag[0] == 1;
+    }
+
+    return false;
+}

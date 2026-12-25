@@ -1,0 +1,136 @@
+// name: GFxMovieRoot::DragState::InitCenterDelta  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.822, 4 matched callees agree; declared void GFxMovieRoot::DragState::InitCenterDelta(bool))
+// Sets a flag byte; when clear, computes screen offset from a view object and stores two floats back into self.
+#include "types/GMatrix3D.h"
+#include <string.h>
+#include <stdint.h>
+
+namespace {
+// Struct_140d4a890_q_2: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140d4a890_q_2 {
+    unsigned char _pad_0[0x110];
+    unsigned char unk110[0x8];  // 110  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140d4a890_q_2) == 0x118, "Struct_140d4a890_q_2 layout");
+}
+
+namespace {
+// Struct_140d4a890_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140d4a890_unk00 {
+    unsigned char _pad_0[0xA8];
+    unsigned char unkA8[0x8];  // A8  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140d4a890_unk00) == 0xB0, "Struct_140d4a890_unk00 layout");
+}
+
+namespace {
+// Struct_140d4a890_q: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140d4a890_q {
+    unsigned char _pad_0[0x120];
+    void* unk120;                       // 120
+    void* unk128;                       // 128
+    void* unk130;                       // 130
+};
+static_assert(sizeof(Struct_140d4a890_q) == 0x138, "Struct_140d4a890_q layout");
+}
+
+namespace {
+// Struct_140d4a890_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140d4a890_obj {
+    Struct_140d4a890_unk00* unk00;  // 00
+    unsigned char _pad_8[0x28];
+    void* unk30;  // 30
+    unsigned char _pad_38[0x28];
+    float unk60;  // 60
+    unsigned char _pad_64[0x8];
+    float unk6C;  // 6C
+};
+static_assert(sizeof(Struct_140d4a890_obj) == 0x70, "Struct_140d4a890_obj layout");
+}
+
+namespace {
+// Struct_140d4a890_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140d4a890_p {
+    unsigned char _pad_0[0x9C8];
+    float unk9C8;                       // 9C8
+    float unk9CC;                       // 9CC
+};
+static_assert(sizeof(Struct_140d4a890_p) == 0x9D0, "Struct_140d4a890_p layout");
+}
+
+namespace {
+// Struct_140d4a890_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140d4a890_self {
+    void* unk00;                        // 00
+    bool unk08;                         // 08
+    unsigned char _pad_9[0x13];
+    float unk1C;                        // 1C
+    float unk20;                        // 20
+    unsigned char _pad_24[0x4];
+};
+static_assert(sizeof(Struct_140d4a890_self) == 0x28, "Struct_140d4a890_self layout");
+}
+
+extern "C" void GFxMatrix2D_SetIdentity(void* out);  // 140d03aa0
+extern "C" void GFxCharacter_GetWorldMatrix_35960(char* self, unsigned* out);  // 140d35960
+extern "C" void GMatrix2D_TransformByInverse(float* in, float* out, float* ref);  // 140d03ee0
+extern "C" char sub_140d35f00(void* self, bool b);
+extern "C" GMatrix3D* GFxCharacter_GetPerspective3D(void* self, bool b);  // 140d33fa0
+extern "C" GMatrix3D* GFxCharacter_GetView3D(void* self, bool b);  // 140d35730
+extern "C" void NiMatrix4_SetIdentity(void* buf);  // 140d02350
+extern "C" void GFxCharacter_GetWorldMatrix3D(void* self, void* buf);  // 140d35810
+extern "C" void GScreenToWorld_GetWorldPoint(void* self, float* v);  // 140def570
+
+typedef void* (*GetFn)(void*);
+
+extern "C" void sub_140d4a890(Struct_140d4a890_self* self, bool flag) {
+    self->unk08 = flag;
+    if (!flag) {
+        float v17[6];
+        float v14[6];
+        float v12[2];
+        float v13[2];
+        char v20[64];
+
+        GFxMatrix2D_SetIdentity(v17);
+        Struct_140d4a890_obj* obj = (Struct_140d4a890_obj*)self->unk00;
+        char* inner = (char*)obj->unk30;
+        if (inner) {
+            GFxMatrix2D_SetIdentity(v14);
+            GFxCharacter_GetWorldMatrix_35960(inner, (unsigned*)v14);
+            memcpy(v17, v14, 16);
+            float a = v14[4];
+            float b = v14[5];
+            v17[4] = a;
+            v17[5] = b;
+        }
+        Struct_140d4a890_p* p = (Struct_140d4a890_p*)(*(GetFn*)(obj->unk00)->unkA8)(obj);
+        float y = p->unk9CC;
+        float x = p->unk9C8;
+        v13[0] = x;
+        v13[1] = y;
+        GMatrix2D_TransformByInverse(v17, v12, v13);
+        if (sub_140d35f00(obj, true)) {
+            GMatrix3D* r14 = GFxCharacter_GetPerspective3D(obj, true);
+            GMatrix3D* rbx = GFxCharacter_GetView3D(obj, true);
+            if (r14) {
+                Struct_140d4a890_q* q = (Struct_140d4a890_q*)(*(GetFn*)(obj->unk00)->unkA8)(obj);
+                q->unk120 = r14;
+            }
+            if (rbx) {
+                Struct_140d4a890_q* q = (Struct_140d4a890_q*)(*(GetFn*)(obj->unk00)->unkA8)(obj);
+                q->unk128 = rbx;
+            }
+            void* in2 = obj->unk30;
+            NiMatrix4_SetIdentity(v20);
+            GFxCharacter_GetWorldMatrix3D(in2, v20);
+            Struct_140d4a890_q* q = (Struct_140d4a890_q*)(*(GetFn*)(obj->unk00)->unkA8)(obj);
+            q->unk130 = v20;
+            q = (Struct_140d4a890_q*)(*(GetFn*)(obj->unk00)->unkA8)(obj);
+            GScreenToWorld_GetWorldPoint(((Struct_140d4a890_q_2*)q)->unk110, v12);
+        }
+        float ry = obj->unk6C;
+        float rx = obj->unk60;
+        self->unk1C = rx - v12[0];
+        self->unk20 = ry - v12[1];
+    }
+}

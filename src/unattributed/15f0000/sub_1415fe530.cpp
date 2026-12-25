@@ -1,0 +1,50 @@
+// name: UIContainer::DispatchToSelectedChild  // src: GUESS (confidence: low) (indexes a child array by self+0x68, forwards to ScrollingList selection or vfunc +0xe0)
+// Dispatch on indexed child: ScrollingList forwards to selected item (tail-call vfunc +0x88), else vfunc +0xe0.
+#include <windows.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_1415fe530_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1415fe530_unk00 {
+    unsigned char _pad_0[0xE0];
+    unsigned char unkE0[0x8];  // E0  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1415fe530_unk00) == 0xE8, "Struct_1415fe530_unk00 layout");
+}
+
+namespace {
+// Struct_1415fe530_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1415fe530_self {
+    unsigned char _pad_0[0x68];
+    unsigned int unk68;  // 68
+    unsigned char _pad_6C[0x74];
+    void* unkE0;  // E0
+};
+static_assert(sizeof(Struct_1415fe530_self) == 0xE8, "Struct_1415fe530_self layout");
+}
+
+namespace {
+// Struct_1415fe530_child: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1415fe530_child {
+    Struct_1415fe530_unk00* unk00;  // 00
+    unsigned char _pad_8[0x78];
+    int unk80;  // 80
+    unsigned char _pad_84[0x1C];
+    void* unkA0;                        // A0
+    void* unkA8;                        // A8
+};
+static_assert(sizeof(Struct_1415fe530_child) == 0xB0, "Struct_1415fe530_child layout");
+}
+extern "C" char DAT_141b5b570[];
+extern "C" long long sub_1415fe530(Struct_1415fe530_self* self /* src: GUESS (high) */) {
+    Struct_1415fe530_child* child = (Struct_1415fe530_child*)((char**)self->unkE0)[self->unk68];  // src: GUESS (medium)
+    if (child->unk00 != (void*)UI_ScrollingList_vftable)
+        return (*(long long (**)(void*))(child->unk00)->unkE0)(child);
+    char* itemsBegin = (char*)child->unkA0;  // src: GUESS (medium)
+    long long count = ((char*)child->unkA8 - itemsBegin) >> 3;  // src: GUESS (medium)
+    if (count) {
+        char* selectedItem = *(char**)(itemsBegin + 8ull * child->unk80);  // src: GUESS (low)
+        return (*(long long (**)(void*))(*(char**)selectedItem + 0x88))(selectedItem);
+    }
+    return count;  // src: GUESS (low)
+}

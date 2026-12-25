@@ -1,0 +1,275 @@
+// GASArrayObject: the methods of the class, one per function of the original (docs/code-layout.md).
+// Layout: types/GASArrayObject.h
+#include "types/GASArrayObject.h"
+#include "types/Struct_140da1da0.h"
+#include "types/Struct_140d5f5e0.h"
+#include "types/Struct_140d0cd70.h"
+#include "types/GASFnCall.h"
+#include "types/Struct_140d12200.h"
+#include "types/GASEnvironment.h"
+#include <stdint.h>
+#include "global_names.h"  // global names
+#include "types/Struct_140cf4d20.h"
+struct GASEnvironment;
+struct GMemoryHeap;
+struct GStringBuffer;
+namespace {
+// Struct_140d67b60_arrObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140d67b60_arrObj {
+    unsigned char _pad_0[0x94];
+    unsigned char unk94;  // 94
+};
+static_assert(sizeof(Struct_140d67b60_arrObj) == 0x95, "Struct_140d67b60_arrObj layout");
+}
+// Opaque_140d67b60_data: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_140d67b60_data;
+namespace {
+// Struct_140d67b60_sepStr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140d67b60_sepStr {
+    void* unk00;  // 00
+};
+static_assert(sizeof(Struct_140d67b60_sepStr) == 0x8, "Struct_140d67b60_sepStr layout");
+}
+namespace {
+struct Obj {
+    const char* pData;
+    uint64_t pad08;
+    int32_t refCount;
+};
+}
+extern "C" char DAT_141b58020[];
+extern "C" char* GStringBuffer_ctor_fcaa0(GStringBuffer* a, GMemoryHeap* b);
+extern "C" void sub_140cfd1d0(GStringBuffer* a);
+extern "C" void* GASStringManager_CreateStringNode_0a130(void* p1, void* p2, unsigned long long p3);
+extern "C" void GASStringNode_ReleaseNode(void* o);
+extern "C" char* GASFnCall_Arg(void* self, int depth);
+extern "C" bool GASFnCall_CheckThisPtr(GASFnCall* self, int id);
+extern "C" void GASValue_DropRefs(void* self);
+extern "C" void GASFnCall_ThisPtrError(void* a, const void* b, int aw3, int aw4);
+extern "C" long long* GASValue_ToStringImpl(void* v, void* out, GASEnvironment* ctx, int base, char noMeta);
+extern "C" void GASArrayObject_JoinToString(const void* a1, void* a2, GStringBuffer* a3, const char* a4);
+struct GASFnCall;
+namespace {
+// Struct_140d693f0_env: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140d693f0_env {
+    unsigned char _pad_0[0xF0];
+    char* unkF0;  // F0
+};
+static_assert(sizeof(Struct_140d693f0_env) == 0xF8, "Struct_140d693f0_env layout");
+}
+namespace {
+// Struct_140d693f0_strCtx: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140d693f0_strCtx {
+    unsigned char _pad_0[0x10];
+    char* unk10;  // 10
+    unsigned char _pad_18[0x508];
+    char* unk520;  // 520
+};
+static_assert(sizeof(Struct_140d693f0_strCtx) == 0x528, "Struct_140d693f0_strCtx layout");
+}
+namespace {
+// Struct_140d693f0_emptyStr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140d693f0_emptyStr {
+    unsigned char _pad_0[0x10];
+    int unk10;  // 10
+};
+static_assert(sizeof(Struct_140d693f0_emptyStr) == 0x14, "Struct_140d693f0_emptyStr layout");
+}
+namespace {
+// Struct_140d693f0_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140d693f0_arr {
+    unsigned char _pad_0[0x68];
+    long long unk68;  // 68
+    unsigned char _pad_70[0x20];
+    int unk90;  // 90
+    unsigned char _pad_94[0x4];
+};
+static_assert(sizeof(Struct_140d693f0_arr) == 0x98, "Struct_140d693f0_arr layout");
+}
+namespace {
+struct Obj_140d693f0;
+}
+extern "C" __int64 GFxLogBase_GFxLog_LogScriptError(__int64 a1, const char* a2, ...);
+// 140d6c910
+namespace {
+struct Buffer {
+    char* pData;
+    unsigned long long size;
+    char pad[0x20];
+};
+}
+namespace {
+// Struct_140d69610_env: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140d69610_env {
+    unsigned char _pad_0[0xF0];
+    char* unkF0;  // F0
+};
+static_assert(sizeof(Struct_140d69610_env) == 0xF8, "Struct_140d69610_env layout");
+}
+namespace {
+// Struct_140d69610_sc: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140d69610_sc {
+    unsigned char _pad_0[0x10];
+    char* unk10;  // 10
+    unsigned char _pad_18[0x508];
+    char* unk520;  // 520
+};
+static_assert(sizeof(Struct_140d69610_sc) == 0x528, "Struct_140d69610_sc layout");
+}
+namespace {
+// Struct_140d69610_emptyStr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140d69610_emptyStr {
+    unsigned char _pad_0[0x10];
+    int unk10;  // 10
+};
+static_assert(sizeof(Struct_140d69610_emptyStr) == 0x14, "Struct_140d69610_emptyStr layout");
+}
+namespace {
+// Struct_140d69610_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140d69610_arr {
+    unsigned char _pad_0[0x68];
+    long long unk68;  // 68
+    unsigned char _pad_70[0x20];
+    int unk90;  // 90
+    unsigned char _pad_94[0x4];
+};
+static_assert(sizeof(Struct_140d69610_arr) == 0x98, "Struct_140d69610_arr layout");
+}
+namespace {
+// Struct_140d69610_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140d69610_a1 {
+    unsigned char _pad_0[0x8];
+    void* unk08;                        // 08
+    void* unk10;                        // 10
+    unsigned char _pad_18[0x18];
+    void* unk30;  // 30
+};
+static_assert(sizeof(Struct_140d69610_a1) == 0x38, "Struct_140d69610_a1 layout");
+}
+namespace {
+struct Obj_140d69610;
+struct StringBuffer {
+    char* pData;
+    unsigned long long size;
+    unsigned long long bufferSize;
+    unsigned long long growSize;
+    bool lengthIsSize;
+    char pad[7];
+    void* pHeap;
+};
+}
+
+// sub_140d67b60  name: GASArrayObject::GAS_ArrayJoin  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.738, 3 matched callees agree; declared void GASArrayObject::GAS_ArrayJoin(GASFnCall const &))
+// sub_140d67b60: Scaleform GASArrayObject::Join method implementation
+void GASArrayObject::GAS_ArrayJoin() {
+    SKD_FN(140d67b60);
+    GASFnCall* a1 = (GASFnCall*)this;
+    if (!GASFnCall_CheckThisPtr(a1, 7)) {
+        GASFnCall_ThisPtrError(a1, "Array", 0, 0);
+        return;
+    }
+
+    char* pThis = (char*)a1->ThisPtr;
+    Struct_140d67b60_arrObj* arrObj = (Struct_140d67b60_arrObj*)(pThis ? (pThis - 0x20) : nullptr);
+
+    long long buf[6];
+    Struct_140d5f5e0* env = (Struct_140d5f5e0*)a1->Env;
+    Struct_140da1da0* strMgr = env->unkF0;
+    GStringBuffer_ctor_fcaa0((GStringBuffer*)buf, (GMemoryHeap*)strMgr->unk520);
+
+    arrObj->unk94 = 0;
+
+    long long envVal = (long long)a1->Env;
+    if ((unsigned int)a1->NArgs == 0) {
+        GASArrayObject_JoinToString(arrObj, (void*)envVal, (GStringBuffer*)buf, ",");
+    } else {
+        Struct_140d67b60_sepStr* sepStr = 0;
+        char* arg0 = GASFnCall_Arg(a1, 0);
+        GASValue_ToStringImpl(arg0, &sepStr, (GASEnvironment*)envVal, -1, 0);
+        GASArrayObject_JoinToString(arrObj, a1->Env, (GStringBuffer*)buf, (const char*)sepStr->unk00);
+        Obj* s = (Obj*)sepStr;
+        if (--s->refCount == 0) {
+            GASStringNode_ReleaseNode(s);
+        }
+    }
+
+    Opaque_140d67b60_data* data = (Opaque_140d67b60_data*)(buf[0] ? (char*)buf[0] : str_Empty_19);
+    unsigned long long len = buf[1];
+    GASEnvironment* env2 = a1->Env;
+    Struct_140d12200* strMgr2 = (Struct_140d12200*)(*(int64_t*)&env2->StringContext_pContext);
+    Obj* resStr = (Obj*)GASStringManager_CreateStringNode_0a130(strMgr2->unk4F8, data, len);
+
+    resStr->refCount++;
+
+    Struct_140d0cd70* retVal = (Struct_140d0cd70*)a1->Result;
+    if (retVal->unk00 >= 5u) {
+        GASValue_DropRefs(retVal);
+    }
+    retVal->unk00 = 5;
+    retVal->unk08 = resStr;
+
+    int rc = resStr->refCount;
+    resStr->refCount = rc;
+    if (rc == 0) {
+        GASStringNode_ReleaseNode(resStr);
+    }
+
+    sub_140cfd1d0((GStringBuffer*)buf);
+}
+
+// sub_140d693f0  name: GASArrayObject::GAS_ArrayToString  // src: SCALEFORM_SDK (similar code, object vote 0.759, 4 matched callees agree; declared void GASArrayObject::GAS_ArrayToString(GASFnCall const &))
+// sub_140d693f0: Scaleform GASArrayObject::ToString method
+void GASArrayObject::GAS_ArrayToString() {
+    SKD_FN(140d693f0);
+    GASFnCall* a1 = (GASFnCall*)this;
+    if (!GASFnCall_CheckThisPtr(a1, 7)) {
+        GASFnCall_ThisPtrError(a1, "Array", 0, 0);
+        return;
+    }
+
+    char* pThis = (char*)a1->ThisPtr;
+    Struct_140d693f0_arr* arr = (Struct_140d693f0_arr*)(pThis ? (pThis - 0x20) : nullptr);
+
+    if (++arr->unk90 >= 255) {
+        GFxLogBase_GFxLog_LogScriptError(arr->unk68 + 0x18, "256 levels of recursion is reached\n");
+        Struct_140d0cd70* retVal = (Struct_140d0cd70*)a1->Result;  // src: GUESS (confidence: low) (read off the code: retVal -> Struct_140d0cd70)
+        Struct_140d693f0_env* env = (Struct_140d693f0_env*)a1->Env;
+        Struct_140d693f0_strCtx* strCtx = (Struct_140d693f0_strCtx*)env->unkF0;
+        if (retVal->unk00 >= 5u) {
+            GASValue_DropRefs(retVal);
+        }
+        retVal->unk00 = 5;
+        Struct_140d693f0_emptyStr* emptyStr = (Struct_140d693f0_emptyStr*)strCtx->unk10;
+        retVal->unk08 = emptyStr;
+        ++emptyStr->unk10;
+    } else {
+        Buffer buf;
+        Struct_140d693f0_env* env = (Struct_140d693f0_env*)a1->Env;
+        Struct_140d693f0_strCtx* strCtx = (Struct_140d693f0_strCtx*)env->unkF0;
+        GStringBuffer_ctor_fcaa0((GStringBuffer*)&buf, (GMemoryHeap*)strCtx->unk520);
+        GASArrayObject_JoinToString(arr, a1->Env, (GStringBuffer*)&buf, ",");
+
+        char* cstr = buf.pData ? buf.pData : const_cast<char*>("");
+        GASEnvironment* env2 = a1->Env;
+        Struct_140d12200* strCtx2 = (Struct_140d12200*)(*(int64_t*)&env2->StringContext_pContext);
+        Struct_140cf4d20* newStr = (Struct_140cf4d20*)GASStringManager_CreateStringNode_0a130(strCtx2->unk4F8, cstr, buf.size);
+        ++newStr->unk10;
+
+        Struct_140d0cd70* retVal = (Struct_140d0cd70*)a1->Result;
+        if (retVal->unk00 >= 5u) {
+            GASValue_DropRefs(retVal);
+        }
+        retVal->unk00 = 5;
+        retVal->unk08 = newStr;
+
+        int rc = newStr->unk10;
+        newStr->unk10 = rc;
+        if (rc == 0) {
+            GASStringNode_ReleaseNode(newStr);
+        }
+
+        sub_140cfd1d0((GStringBuffer*)&buf);
+    }
+
+    --arr->unk90;
+}

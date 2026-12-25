@@ -1,0 +1,29 @@
+// hkTrackerStringPtrLayoutHandler: the methods of the class, one per function of the original (docs/code-layout.md).
+// Layout: types/hkTrackerStringPtrLayoutHandler.h
+#include "types/hkTrackerStringPtrLayoutHandler.h"
+#include <stdint.h>
+struct Opaque_140ac6380_a2;
+struct Opaque_140ac6380_a3;
+namespace {
+// Struct_140ac6380_a4: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140ac6380_a4 {
+    unsigned long long unk00;           // 00
+    unsigned int unk08;                 // 08
+    unsigned short unk0C;               // 0C
+    unsigned char _pad_E[0x2];
+};
+static_assert(sizeof(Struct_140ac6380_a4) == 0x10, "Struct_140ac6380_a4 layout");
+}
+
+// sub_140ac6380  name: hkTrackerStringPtrLayoutHandler::calcTypeInfo  // src: LE_MAP (?calcTypeInfo@hkTrackerStringPtrLayoutHandler@@UAE?AW4hkResult@@PBVhkTrackerTypeTreeNode@@PAVhkTrackerLayoutCalculator@@AAUhkTrackerLayoutTypeInfo@@@Z, matched by vtable slot 0x5 of hkTrackerStringPtrLayoutHandler)
+// sub_140ac6380: initializes a 14-byte output struct at r9 and returns 0
+uint64_t hkTrackerStringPtrLayoutHandler::calcTypeInfo_140ac6380(void* a2__p, void* a3__p, void* a4__p) {
+    SKD_FN(140ac6380);
+    Opaque_140ac6380_a2* a2 = (Opaque_140ac6380_a2*)a2__p;
+    Opaque_140ac6380_a3* a3 = (Opaque_140ac6380_a3*)a3__p;
+    Struct_140ac6380_a4* a4 = (Struct_140ac6380_a4*)a4__p;
+    a4->unk00 = 8;
+    a4->unk08 = 8;
+    a4->unk0C = 0x101;
+    return 0;
+}

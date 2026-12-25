@@ -1,0 +1,57 @@
+// name: bnet::FileReadOperation::OnChunk_Callback  // src: GUESS (confidence: medium) (copies the callback's parameters and calls FileReadOperation::OnChunk)
+// locals: src: GUESS (confidence: medium) (named from their use)
+#include <intrin.h>
+
+namespace {
+// Struct_1412f00b0_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1412f00b0_v4 {
+    void* unk00;                        // 00
+    int unk08;                          // 08
+    int unk0C;                          // 0C
+};
+static_assert(sizeof(Struct_1412f00b0_v4) == 0x10, "Struct_1412f00b0_v4 layout");
+}
+
+namespace {
+// Struct_1412f00b0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1412f00b0_a1 {
+    unsigned char _pad_0[0x8];
+    void* unk08;  // 08
+};
+static_assert(sizeof(Struct_1412f00b0_a1) == 0x10, "Struct_1412f00b0_a1 layout");
+}
+
+namespace {
+// Struct_1412f00b0_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1412f00b0_v6 {
+    unsigned char _pad_0[0x10];
+    char* unk10;  // 10
+};
+static_assert(sizeof(Struct_1412f00b0_v6) == 0x18, "Struct_1412f00b0_v6 layout");
+}
+// sub_1412f00b0: build temp via sub_141281140, call sub_1412f0200, then release refcounted object at +0x10.
+extern "C" void* bnet_CallbackParams_ctor_81140(void* buf, void* a2);  // 141281140
+extern "C" long long sub_1412f0200(void* a, void* b);
+
+namespace {
+struct Tmp1120 {
+    char d[0x460];
+    ~Tmp1120() {}
+};
+}
+
+extern "C" long long sub_1412f00b0(Struct_1412f00b0_a1* self /* src: GUESS (medium) */, void* a2) {
+    Tmp1120 t;
+    Struct_1412f00b0_v6* callbackParams = (Struct_1412f00b0_v6*)bnet_CallbackParams_ctor_81140(&t, a2);
+    long long result = sub_1412f0200(self->unk08, callbackParams);
+    Struct_1412f00b0_v4* unk10 = (Struct_1412f00b0_v4*)callbackParams->unk10;
+    if (unk10) {
+        result = (unsigned int)_InterlockedExchangeAdd((volatile long*)&unk10->unk08, -1);
+        if ((int)result == 1) {
+            result = (*(long long (**)(void*))(unk10->unk00))(unk10);
+            if (_InterlockedExchangeAdd((volatile long*)&unk10->unk0C, -1) == 1)
+                return (*(long long (**)(void*))(((char*)unk10->unk00) + 8))(unk10);
+        }
+    }
+    return result;
+}

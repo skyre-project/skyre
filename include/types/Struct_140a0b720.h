@@ -1,0 +1,23 @@
+// Struct_140a0b720 -- a plain struct (no vtable) found by its use: allocated with this size and
+// constructed by sub_140a0b720; fields from how its constructor and member functions access it (unk<offset>,
+// types as accessed). First generated from CommonLib-based layout data; hand-maintained since
+#pragma once
+#include <stddef.h>
+#include <stdint.h>
+#include "types/_nested.h"
+
+
+struct Struct_140a0b720 {
+    void* unk00;                              // 00
+    unsigned char _pad_8[0x20];
+    int64_t unk28;                            // 28  std::int64_t
+    void* unk30;                              // 30
+    unsigned char _pad_38[0x18];
+    int64_t unk50;                            // 50  std::int64_t
+};
+
+static_assert(sizeof(Struct_140a0b720) == 0x58, "Struct_140a0b720 layout");
+static_assert(offsetof(Struct_140a0b720, unk00) == 0x00, "Struct_140a0b720 layout");
+static_assert(offsetof(Struct_140a0b720, unk28) == 0x28, "Struct_140a0b720 layout");
+static_assert(offsetof(Struct_140a0b720, unk30) == 0x30, "Struct_140a0b720 layout");
+static_assert(offsetof(Struct_140a0b720, unk50) == 0x50, "Struct_140a0b720 layout");

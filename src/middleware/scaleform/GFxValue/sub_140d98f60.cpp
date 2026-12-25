@@ -1,0 +1,35 @@
+// name: GArrayDataBase<GFxTextKeyMap::KeyMapEntry>::Reserve  // src: GUESS (confidence: medium) (allocates, moves or frees the block of 16-byte entries for a new capacity)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_140d98f60: resize/alloc/free helper over MM singleton; stores ptr at a1[0], rounded count at a1[2].
+#include "types/GMemoryHeap.h"
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140d98f60_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140d98f60_a1 {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x8];
+    void* unk10;  // 10
+};
+static_assert(sizeof(Struct_140d98f60_a1) == 0x18, "Struct_140d98f60_a1 layout");
+}
+extern "C" GMemoryHeap* DAT_143275ae0;
+
+extern "C" void sub_140d98f60(Struct_140d98f60_a1* self, long long pheapAddr /* src: GUESS (medium) */, unsigned long long newCapacity /* src: GUESS (medium) */) {
+    void* unk00 = self->unk00;
+    unsigned long long unk10 = 0;
+    (void)pheapAddr;
+    if (newCapacity) {
+        unk10 = (newCapacity + 3) & ~3ULL;
+        if (unk00) {
+            self->unk00 = GMemory_pGlobalHeap->vtbl->Realloc(GMemory_pGlobalHeap, unk00, unk10 * 16);
+        } else {
+            int v6 = 2;
+            self->unk00 = GMemory_pGlobalHeap->vtbl->Alloc_A(GMemory_pGlobalHeap, unk10 * 16, &v6);
+        }
+    } else if (unk00) {
+        GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, unk00);
+        self->unk00 = 0;
+    }
+    self->unk10 = (void*)unk10;
+}

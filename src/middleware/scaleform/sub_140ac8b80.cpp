@@ -1,0 +1,151 @@
+// name: hkbRagdollDriver_DriveOrSavePose  // src: GUESS (confidence: low) (by the driver's flags saves the ragdoll's pose or drives the ragdoll toward the generated one)
+// Reconstruct sub_140ac8b80
+#include "types/hkMemoryRouter.h"
+#include "types/Struct_140ac8b80.h"
+#include <windows.h>
+#include <intrin.h>
+#include <stdint.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140ac8b80_a3: the fields this code uses; src: SHAPE (2 accesses, class not known)
+struct Struct_140ac8b80_a3 {
+    unsigned char _pad_0[0x34];
+    short unk34;  // 34
+};
+}
+
+namespace {
+// Struct_140ac8b80_anim: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140ac8b80_anim {
+    unsigned char _pad_0[0x4];
+    int unk04;  // 04
+    unsigned char _pad_8[0x2A];
+    short unk32;  // 32
+    unsigned char _pad_34[0x24];
+    float unk58;  // 58
+    unsigned char _pad_5C[0x1C];
+    float unk78;  // 78
+};
+static_assert(sizeof(Struct_140ac8b80_anim) == 0x7C, "Struct_140ac8b80_anim layout");
+}
+
+struct Lifo {
+    char pad0[0x10];
+    int m_slabSize;
+    int pad14;
+    char* m_cur;
+    char* m_end;
+    char* m_firstNonLifoEnd;
+    char pad30[0x28];
+    void* m_heap;
+};
+
+extern "C" unsigned int DAT_14325a844;
+
+extern "C" void* hkLifoAllocator_allocateFromNewSlab(Lifo* self, int n0);  // 140aa31a0
+extern "C" void hkLifoAllocator_slowBlockFree(Lifo* self, void* p, int n);  // 140aa3430
+extern "C" void hkMemoryAllocator_SizedHeaderFree(void* heap, void* p);  // 140aa3a70
+extern "C" void hkString_memCpy(char* a, char* b, char* c);  // 140aa5f70
+extern "C" void __fastcall hkbRagdollDriver_saveRagdollPoseHiResLocal(Struct_140ac8b80* a1, unsigned long long a2, unsigned long long a3);  // 140ac9dd0
+extern "C" unsigned int* hkbRagdollDriver_updateRagdollPoseWS(char* a1);  // 140aca000
+extern "C" void hkbRagdollDriver_discardRagdollPoseWS(char* self);  // 140aca2d0
+extern "C" void hkbRagdollDriver_mapRagdollPoseToHighRes(
+    Struct_140ac8b80* self,
+    unsigned long long a2,
+    char** a3,
+    float f1,
+    float f2,
+    bool b1,
+    bool b2,
+    int i1,
+    int i2,
+    int i3);
+extern "C" void hkaSkeletonUtils_blendPoses(unsigned int n, long long a2, long long a3, float t, __m128* out);  // 140bf1d70
+
+namespace {
+__forceinline bool IsPositive(float v) {
+    return v > 0.0f;
+}
+}  // namespace
+
+extern "C" void sub_140ac8b80(Struct_140ac8b80* a1, unsigned long long a2, void** a3) {
+    if (a1->unk88 && a1->unkC6) {
+        if (!a1->unkC8 && !a1->unkC7) {
+            hkbRagdollDriver_saveRagdollPoseHiResLocal(a1, a2, (unsigned long long)a3);
+            if (a1->unk10 > a1->unkC0) {
+                hkbRagdollDriver_discardRagdollPoseWS((char*)a1);
+                if (a1->unkA0) {
+                    Struct_140ac8b80_anim* anim = (Struct_140ac8b80_anim*)*a3;
+                    float ratio = a1->unkC0 / a1->unk10;
+                    int count = (anim->unk04 > 2) ? anim->unk32 : 0;
+                    Lifo* tls = (Lifo*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+                    int byteCount = (count * 3) << 4;
+                    char* cur = tls->m_cur;
+                    int alignedSize = (byteCount + 0x7F) & ~0x7F;
+                    char* next = cur + alignedSize;
+                    char* buf;
+                    if (alignedSize > tls->m_slabSize || (uintptr_t)next > (uintptr_t)tls->m_end) {
+                        buf = (char*)hkLifoAllocator_allocateFromNewSlab(tls, alignedSize);
+                    } else {
+                        tls->m_cur = next;
+                        buf = cur;
+                    }
+                    char* dst = (char*)*a3 + ((Struct_140ac8b80_a3*)(*a3))->unk34;
+                    hkaSkeletonUtils_blendPoses(
+                        count,
+                        (long long)a1->unkA0,
+                        (long long)dst,
+                        ratio,
+                        (__m128*)buf);
+                    char* dst2 = (char*)*a3 + ((Struct_140ac8b80_a3*)(*a3))->unk34;
+                    hkString_memCpy(dst2, buf, (char*)(uintptr_t)(unsigned int)byteCount);
+                    hkMemoryRouter* tls2 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+                    int releaseAligned = (alignedSize + 0xF) & ~0xF;
+                    if (alignedSize <= tls2->stack.slabSize &&
+                        buf + releaseAligned == (char*)tls2->stack.cur &&
+                        (char*)tls2->stack.firstNonLifoEnd != buf) {
+                        tls2->stack.cur = buf;
+                        *(unsigned long long*)&a1->unkB4 = 0;
+                        return;
+                    }
+                    hkLifoAllocator_slowBlockFree((Lifo*)tls2, buf, releaseAligned);
+                }
+            }
+            *(unsigned long long*)&a1->unkB4 = 0;
+        } else {
+            void* oldBuf = a1->unkA0;
+            if (oldBuf) {
+                Lifo* tls = (Lifo*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+                hkMemoryAllocator_SizedHeaderFree(tls->m_heap, oldBuf);
+                a1->unkA0 = nullptr;
+            }
+            hkbRagdollDriver_updateRagdollPoseWS((char*)a1);
+            Struct_140ac8b80_anim* anim = (Struct_140ac8b80_anim*)*a3;
+            float f6 = 0.0f;
+            float f7 = 0.0f;
+            int state = anim->unk04;
+            if (state > 4 && IsPositive(anim->unk58)) {
+                f7 = anim->unk58;
+            }
+            if (state > 6 && IsPositive(anim->unk78)) {
+                f6 = anim->unk78;
+            }
+            if (!a1->unkCA && !a1->unkCB) {
+                hkbRagdollDriver_mapRagdollPoseToHighRes(
+                    a1,
+                    a2,
+                    (char**)a3,
+                    f7,
+                    f6,
+                    true,
+                    a1->unk56 == 2,
+                    -1,
+                    -1,
+                    -1);
+            }
+            a1->unkB4 = f7;
+            a1->unkB8 = f6;
+        }
+    }
+}

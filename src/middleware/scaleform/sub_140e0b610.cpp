@@ -1,0 +1,106 @@
+// name: GFx_DefineFontLoader  // src: SCALEFORM_SDK (same string literals 0.773, 2 matched callees agree; declared void GFx_DefineFontLoader(GFxLoadProcess *,GFxTagInfo const &))
+// sub_140e0b610: font-record dispatcher (logs font id, allocates per-tag record via vtable factory, builds it, finalizes).
+#include <windows.h>
+
+namespace {
+// Struct_140e0b610_unk18: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140e0b610_unk18 {
+    unsigned char _pad_0[0x10];
+    char* unk10;  // 10
+};
+}
+
+namespace {
+// Struct_140e0b610_x10: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140e0b610_x10 {
+    unsigned char _pad_0[0x48];
+    void* unk48;  // 48
+};
+}
+
+namespace {
+// Struct_140e0b610_task: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140e0b610_task {
+    unsigned char _pad_0[0x18];
+    char* unk18;  // 18
+    unsigned char _pad_20[0x18];
+    char* unk38;  // 38
+};
+static_assert(sizeof(Struct_140e0b610_task) == 0x40, "Struct_140e0b610_task layout");
+}
+
+namespace {
+// Struct_140e0b610_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140e0b610_owner {
+    unsigned char _pad_0[0x38];
+    char* unk38;  // 38
+    unsigned char _pad_40[0x38];
+    int unk78;  // 78
+    unsigned char _pad_7C[0x4];
+};
+static_assert(sizeof(Struct_140e0b610_owner) == 0x80, "Struct_140e0b610_owner layout");
+}
+
+namespace {
+struct UnusedR9 {};
+struct OutBuf {
+    unsigned int v14;
+    unsigned int pad;
+    void** v15;
+};
+}
+
+extern "C" char DAT_141a3d0a8[];
+extern "C" unsigned short GFxLoadProcess_ReadU16(char* self);  // 140d4faa0
+extern "C" void GFxLogBase_LogParse_2b8b0(void*, void*, ...);  // 140d2b8b0
+extern "C" char* sub_140e17d70(void*);
+extern "C" char* sub_140e17dd0(void*);
+extern "C" char* sub_140e17e40(void*);
+extern "C" void GFxFontData_Read(char*, char*, int*, UnusedR9);  // 140e1b3a0
+extern "C" long long GFxFontDataCompactedGfx_Read(char*, char*, int*, UnusedR9);  // 140e1c390
+extern "C" void GFxFontDataCompactedSwf_Read(char*, char*, int*);  // 140e1c5b0
+extern "C" unsigned int* GFxLoadProcess_AddFontDataResource(char* a1, unsigned int* a2, unsigned int* a3, char* a4);  // 140df82c0
+extern "C" void GFxResource_Release_07fb0(void** self);  // 140d07fb0
+extern "C" void RefCountImpl_Release(void* p);  // 140cf3250
+
+extern "C" void sub_140e0b610(char* p /* name src: FO4_PDB */, int* tagInfo /* name src: FO4_PDB */) {
+    char* const task = p;  // src: GUESS (medium)
+    unsigned int key = GFxLoadProcess_ReadU16(p);  // src: GUESS (medium)
+    GFxLogBase_LogParse_2b8b0(p + 0x20, DAT_141a3d0a8, key);
+    Struct_140e0b610_owner* owner = (Struct_140e0b610_owner*)(((Struct_140e0b610_task*)task)->unk38);  // src: GUESS (medium)
+    char* record = 0;  // src: GUESS (medium)
+    bool hasFlag = false;  // src: GUESS (medium)
+    char* flagRec = 0;  // src: GUESS (medium)
+    if (owner->unk78)
+        flagRec = (char*)&owner->unk78;
+    if (flagRec)
+        hasFlag = (flagRec[0x1c] & 0x10) != 0;
+    int kind = *tagInfo;  // src: GUESS (low)
+    // Tag kinds pick the record type; each has its own allocation size (0x98 / 0xA8 / 0x70).
+    if (kind == 0x3ed) {
+        char* factory = owner->unk38;  // src: GUESS (medium)
+        void* alloc = (*(void* (**)(void*, unsigned int, void*))(*(char**)factory + 0x50))(factory, 0x98u, nullptr);  // src: GUESS (medium)
+        if (alloc)
+            record = sub_140e17dd0(alloc);
+        GFxFontDataCompactedGfx_Read(record, p, tagInfo, UnusedR9());
+    } else if ((kind == 0x30 || kind == 0x4B) && !hasFlag && ((Struct_140e0b610_x10*)(((Struct_140e0b610_unk18*)(((Struct_140e0b610_task*)task)->unk18))->unk10))->unk48) {
+        char* factory = owner->unk38;  // src: GUESS (medium)
+        void* alloc = (*(void* (**)(void*, unsigned int, void*))(*(char**)factory + 0x50))(factory, 0xA8u, nullptr);  // src: GUESS (medium)
+        if (alloc)
+            record = sub_140e17e40(alloc);
+        GFxFontDataCompactedSwf_Read(record, p, tagInfo);
+    } else {
+        char* factory = owner->unk38;  // src: GUESS (medium)
+        void* alloc = (*(void* (**)(void*, unsigned int, void*))(*(char**)factory + 0x50))(factory, 0x70u, nullptr);  // src: GUESS (medium)
+        if (alloc)
+            record = sub_140e17d70(alloc);
+        GFxFontData_Read(record, p, tagInfo, UnusedR9());
+    }
+    unsigned int key2 = key;  // src: GUESS (low)
+    OutBuf out;
+    GFxLoadProcess_AddFontDataResource(p, &out.v14, &key2, record);
+    if (!out.v14 && out.v15)
+        GFxResource_Release_07fb0(out.v15);
+    if (record)
+        RefCountImpl_Release(record);
+}

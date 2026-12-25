@@ -1,0 +1,28 @@
+// Struct_140a9f120 -- middleware struct: a plain struct of middleware functions, found by its use: the same objects reach
+// variables of 2 functions; fields as they access them (unk<offset>), sizeof is the known prefix. Placeholder name: lowest function address.
+// First generated from CommonLib-based layout data; hand-maintained since
+#pragma once
+#include <stddef.h>
+#include <stdint.h>
+#include "types/_nested.h"
+#include "types/_hk.h"
+
+
+struct Struct_140a9f120 {
+    void* unk00;                              // 00
+    void* unk08;                              // 08
+    unsigned char _pad_10[0x8];
+    void* unk18;                              // 18
+    unsigned char _pad_20[0x8];
+    void* unk28;                              // 28
+    unsigned char _pad_30[0x8];
+    uint16_t unk38;                           // 38
+    unsigned char _pad_3A[0x6];
+};
+
+static_assert(sizeof(Struct_140a9f120) == 0x40, "Struct_140a9f120 layout");
+static_assert(offsetof(Struct_140a9f120, unk00) == 0x00, "Struct_140a9f120 layout");
+static_assert(offsetof(Struct_140a9f120, unk08) == 0x08, "Struct_140a9f120 layout");
+static_assert(offsetof(Struct_140a9f120, unk18) == 0x18, "Struct_140a9f120 layout");
+static_assert(offsetof(Struct_140a9f120, unk28) == 0x28, "Struct_140a9f120 layout");
+static_assert(offsetof(Struct_140a9f120, unk38) == 0x38, "Struct_140a9f120 layout");

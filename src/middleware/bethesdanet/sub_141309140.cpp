@@ -1,0 +1,45 @@
+// name: bnet::Session::SetAccountInfo_Locked  // src: GUESS (confidence: low) (swap a1[+0x30,+0x38] with a2[0,1], invoke old a2[1] callback, clear a2[0], SRW-unlock a1+0x18)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_141309140: swap a1[+0x30,+0x38] with a2[0,1], invoke old a2[1] callback, clear a2[0], SRW-unlock a1+0x18.
+#include <windows.h>
+#include <stddef.h>
+
+namespace {
+// Struct_141309140_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141309140_self {
+    unsigned char _pad_0[0x18];
+    unsigned char unk18[0x18];          // 18  src: SHAPE (embedded object: address only)
+    void* unk30;                        // 30
+    void* unk38;                        // 38
+};
+static_assert(sizeof(Struct_141309140_self) == 0x40, "Struct_141309140_self layout");
+}
+
+extern "C" void bnet_SharedMutex_lock();  // 1413821f0
+extern "C" void bnet_SharedMutex_unlock();  // 141382250
+
+namespace {
+struct LockGuard {
+    void* p;
+    ~LockGuard() {
+        if (p)
+            ((void (*)(void*))bnet_SharedMutex_unlock)(p);
+    }
+};
+}
+
+extern "C" void sub_141309140(Struct_141309140_self* self, void** a2) {
+    LockGuard g = {(char*)&self->unk18};
+    if (g.p)
+        ((void (*)(void*))bnet_SharedMutex_lock)(g.p);
+    void* ptr = self->unk38;
+    self->unk38 = a2[1];
+    a2[1] = ptr;
+    void* unk30 = self->unk30;
+    self->unk30 = a2[0];
+    a2[0] = unk30;
+    void (*function)(void*) = (void (*)(void*))a2[1];
+    if (function)
+        function(unk30);
+    a2[0] = nullptr;
+}

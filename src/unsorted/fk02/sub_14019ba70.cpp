@@ -1,0 +1,10 @@
+// name: QueuedHelmet::`vector deleting destructor'  // src: LE_MAP (??_EQueuedHelmet@@WCI@AEPAXI@Z, matched by vtable slot 0x0 of QueuedHelmet (+0x38))
+// Thunk adjusting this by -0x38 and forwarding to sub_14019c130.
+#include "types/QueuedHelmet.h"
+struct QueuedHelmet;
+struct Opaque_14019ba70_a1;
+extern "C" QueuedHelmet* QueuedHelmet_dtor_9c130(void* a1, char a2);  // 14019c130
+
+extern "C" QueuedHelmet* sub_14019ba70(Opaque_14019ba70_a1* a1, char a2) {
+    return QueuedHelmet_dtor_9c130((char*)a1 - 0x38, a2);
+}

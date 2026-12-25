@@ -1,0 +1,340 @@
+// name: BSPlatform::UpdateActiveFileList  // src: GUESS (confidence: low) (diffs incoming records against a self-owned list, rebuilds it, sets flags; folder class is only a gu)
+// sub_140a696a0: updates active plugin/file list from an incoming array of records
+#include "types/_nested.h"
+#include "types/Struct_140a6b3e0.h"
+#include "types/Struct_140a762e0.h"
+#include "types/Struct_140a68fd0.h"
+#include "types/Struct_140a67fa0.h"
+#include <stdint.h>
+#include <stddef.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140a696a0_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140a696a0_data_el {
+    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char _pad_8[0x30];
+};
+static_assert(sizeof(Struct_140a696a0_data_el) == 0x38, "Struct_140a696a0_data_el layout");
+}
+
+namespace {
+// Struct_140a696a0_inElem: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140a696a0_inElem {
+    unsigned int unk00;                 // 00
+    unsigned int unk04;                 // 04
+    char* unk08;                        // 08
+    unsigned char _pad_10[0x8];
+    char* unk18;  // 18
+    unsigned char _pad_20[0x8];
+    void* unk28;                        // 28
+    char unk30;                         // 30
+    unsigned char _pad_31[0x7];
+};
+static_assert(sizeof(Struct_140a696a0_inElem) == 0x38, "Struct_140a696a0_inElem layout");
+}
+
+namespace {
+// Struct_140a696a0_found: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140a696a0_found {
+    unsigned char _pad_0[0xA9];
+    char unkA9;  // A9
+    unsigned char _pad_AA[0x2];
+    char unkAC;  // AC
+    unsigned char _pad_AD[0x3];
+};
+static_assert(sizeof(Struct_140a696a0_found) == 0xB0, "Struct_140a696a0_found layout");
+}
+
+namespace {
+// Struct_140a696a0_listPtr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140a696a0_listPtr {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x8];
+    unsigned int unk10;  // 10
+    unsigned char _pad_14[0x4];
+};
+static_assert(sizeof(Struct_140a696a0_listPtr) == 0x18, "Struct_140a696a0_listPtr layout");
+}
+
+namespace {
+// Struct_140a696a0_cur: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140a696a0_cur {
+    unsigned char _pad_0[0x48];
+    unsigned int unk48;                 // 48
+    unsigned int unk4C;                 // 4C
+    void* unk50;                        // 50
+    unsigned char _pad_58[0x8];
+    void* unk60;  // 60
+    unsigned char _pad_68[0x30];
+    void* unk98;  // 98
+};
+static_assert(sizeof(Struct_140a696a0_cur) == 0xA0, "Struct_140a696a0_cur layout");
+}
+
+struct BSStr {
+    const char* data;
+    uint32_t len;
+    uint32_t pad;
+};
+
+struct IAllocatorFunctor {
+    void* vtbl;
+    void* alloc;
+};
+
+namespace {
+struct FileEntryRec {
+    uint32_t f0;
+    uint32_t f4;
+    BSStr s1;
+    BSStr s2;
+};
+
+struct PtrArray {
+    void** data;
+    uint32_t cap;
+    uint32_t pad0;
+    uint32_t size;
+    uint32_t pad1;
+};
+}  // namespace
+
+extern "C" char vtbl_1417e1408[];
+extern "C" char vtbl_1417e16e8[];
+extern "C" char DAT_141b58020;
+
+extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
+extern "C" long long sub_140a6a940(char* a1);
+extern "C" char BSTArrayBase_CopyAssign(void* p1, void* p2);  // 140a6bbb0
+extern "C" void sub_140a76bb0(Struct_140a6b3e0* a1, char** a2, char a3);
+extern "C" Struct_140a68fd0* FindEntryByNameAndId(void* a1, void* a2);  // 140a76d00
+extern "C" Struct_140a762e0* sub_140a76dd0(const char* String2, void* a2);
+extern "C" unsigned AppendMatchingStrings(const char* a1, void* a2, void* a3);  // 140a76f60
+extern "C" char sub_140a77390(Struct_140a762e0* a1, char a2);
+extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
+extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
+extern "C" void BSTArrayBase_dtor_e0ca0(void* a);  // 140ce0ca0
+extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
+extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
+extern "C" void BSTArrayHeapAllocator_dtor(void* a);  // 140ce0f30
+extern "C" long long BSFixedString_length(char* const* self);  // 140eb1380
+extern "C" void BSPlatform_ContentId_dtor(char* self);  // 14125ad10
+extern "C" bool BSPlatform_ContentId_IsSet_AndRelease(int* rec);  // 14125b1d0
+
+// self: owner of the active list (list at +0x10, count at +0x20, flag at +0x40)
+// inRecs: incoming record array (elements of 0x38 bytes, count at +0x10)
+extern "C" uint8_t sub_140a696a0(Struct_140a67fa0* self /* src: GUESS (medium) */, clib::BSTArray<void>* inRecs /* src: GUESS (medium) */) {
+    uint8_t changed = 0;
+    uint32_t inCount = inRecs->size;
+    if (!inCount || inCount != self->unk20)
+        changed = 1;
+
+    uint32_t idx = 0;
+    if (inCount) {
+        while (true) {
+            if (idx < self->unk20) {
+                Struct_140a696a0_cur* cur = (Struct_140a696a0_cur*)*(char**)((char*)self->unk10 + 8ULL * idx);
+                Struct_140a696a0_inElem* inElem = (Struct_140a696a0_inElem*)((Struct_140a696a0_data_el*)inRecs->data)[idx].unk00;
+                const uint8_t* sA = (const uint8_t*)cur->unk98;
+                bool eq;
+                if (sA && *sA && *(const uint8_t*)inElem->unk28) {
+                    const uint8_t* sB = (const uint8_t*)inElem->unk28;
+                    ptrdiff_t diff = sB - sA;
+                    int cmp;
+                    int cB;
+                    do {
+                        cB = sA[diff];
+                        cmp = (int)*sA - cB;
+                        if (cmp)
+                            break;
+                        ++sA;
+                    } while (cB);
+                    eq = (cmp == 0);
+                } else {
+                    FileEntryRec rec;
+                    rec.f0 = cur->unk48;
+                    rec.f4 = cur->unk4C;
+                    rec.s1.data = nullptr;
+                    rec.s1.len = 0;
+                    const char* p1 = (const char*)cur->unk50;
+                    BSString_Set_0d710(&rec.s1, p1 ? p1 : &str_Empty_19, 0);
+                    rec.s2.data = nullptr;
+                    rec.s2.len = 0;
+                    const char* p2 = (const char*)cur->unk60;
+                    BSString_Set_0d710(&rec.s2, p2 ? p2 : &str_Empty_19, 0);
+
+                    const uint8_t* s1 = (const uint8_t*)(rec.s2.data ? rec.s2.data : &str_Empty_19);
+                    const uint8_t* s2 = (const uint8_t*)inElem->unk28;
+                    ptrdiff_t diff = s2 - s1;
+                    int cmp;
+                    int c2;
+                    do {
+                        c2 = s1[diff];
+                        cmp = (int)*s1 - c2;
+                        if (cmp)
+                            break;
+                        ++s1;
+                    } while (c2);
+                    BSPlatform_ContentId_dtor((char*)&rec);
+                    eq = (cmp == 0);
+                }
+                if (!eq) {
+                    changed = 1;
+                    break;
+                }
+            }
+            if (++idx >= inRecs->size)
+                break;
+        }
+    }
+
+    uint32_t i2 = 0;
+    Struct_140a696a0_listPtr* listPtr = (Struct_140a696a0_listPtr*)&self->unk10;
+    if (inRecs->size) {
+        do {
+            Struct_140a696a0_inElem* inElem = (Struct_140a696a0_inElem*)((Struct_140a696a0_data_el*)inRecs->data)[i2].unk00;
+            Struct_140a762e0* found = sub_140a76dd0((char*)inElem->unk28, listPtr);
+            if (found) {
+                char flag = inElem->unk30;
+                if ((char)found->unkA9 != flag) {
+                    sub_140a77390(found, flag);
+                    changed = 1;
+                }
+                if (!found->unkAC && found->unkA9)
+                    self->unk40 = 2;
+            }
+            ++i2;
+        } while (i2 < inRecs->size);
+    }
+
+    if (!changed)
+        return 0;
+
+    // rebuild the list: new array from incoming records, old array kept for diffing
+    PtrArray arrNew;
+    BSTArrayHeapAllocator_ctor((char*)&arrNew.data);
+    BSTArrayBase_ctor((char*)&arrNew.size);
+
+    PtrArray arrOld;
+    BSTArrayHeapAllocator_ctor((char*)&arrOld.data);
+    BSTArrayBase_ctor((char*)&arrOld.size);
+
+    BSTArrayBase_CopyAssign(listPtr, &arrOld);
+
+    uint32_t i3 = 0;
+    if (inRecs->size) {
+        do {
+            Struct_140a696a0_inElem* inElem = (Struct_140a696a0_inElem*)((Struct_140a696a0_data_el*)inRecs->data)[i3].unk00;
+            char** item = nullptr;
+            if ((uint32_t)BSFixedString_length((char* const*)&inElem->unk28))
+                item = (char**)sub_140a76dd0((char*)inElem->unk28, &arrOld);
+
+            if (!item) {
+                FileEntryRec temp1;
+                temp1.f0 = inElem->unk00;
+                temp1.f4 = inElem->unk04;
+                temp1.s1.data = nullptr;
+                temp1.s1.len = 0;
+                const char* s1 = inElem->unk08;
+                BSString_Set_0d710(&temp1.s1, s1 ? s1 : &str_Empty_19, 0);
+                temp1.s2.data = nullptr;
+                temp1.s2.len = 0;
+                const char* s2 = inElem->unk18;
+                BSString_Set_0d710(&temp1.s2, s2 ? s2 : &str_Empty_19, 0);
+
+                if (BSPlatform_ContentId_IsSet_AndRelease((int*)&temp1)) {
+                    FileEntryRec temp2;
+                    temp2.f0 = inElem->unk00;
+                    temp2.f4 = inElem->unk04;
+                    temp2.s1.data = nullptr;
+                    temp2.s1.len = 0;
+                    const char* t1 = inElem->unk08;
+                    BSString_Set_0d710(&temp2.s1, t1 ? t1 : &str_Empty_19, 0);
+                    temp2.s2.data = nullptr;
+                    temp2.s2.len = 0;
+                    const char* t2 = inElem->unk18;
+                    BSString_Set_0d710(&temp2.s2, t2 ? t2 : &str_Empty_19, 0);
+
+                    item = (char**)FindEntryByNameAndId(&temp2, &arrOld);
+                }
+            }
+
+            if (item) {
+                IAllocatorFunctor func1;
+                func1.vtbl = vtbl_1417e16e8;
+                func1.alloc = &arrNew.data;
+                unsigned pos1 = BSTArrayBase_AddUninitialized(&arrNew.size, &func1, arrNew.cap, 8);
+                func1.vtbl = vtbl_1417e1408;
+                if (pos1 != 0xFFFFFFFF)
+                    arrNew.data[pos1] = item;
+
+                sub_140a76bb0((Struct_140a6b3e0*)item, (char**)&arrOld, 0);
+
+                PtrArray subArr;
+                BSTArrayHeapAllocator_ctor((char*)&subArr.data);
+                BSTArrayBase_ctor((char*)&subArr.size);
+
+                const char* name = *item ? *item : &str_Empty_19;
+                if (AppendMatchingStrings(name, &arrOld, &subArr)) {
+                    for (uint32_t k = 0; k < subArr.size; ++k) {
+                        Struct_140a6b3e0* subItem = (Struct_140a6b3e0*)(subArr.data[k]);
+                        IAllocatorFunctor func2;
+                        func2.vtbl = vtbl_1417e16e8;
+                        func2.alloc = &arrNew.data;
+                        unsigned pos2 = BSTArrayBase_AddUninitialized(&arrNew.size, &func2, arrNew.cap, 8);
+                        func2.vtbl = vtbl_1417e1408;
+                        if (pos2 != 0xFFFFFFFF)
+                            arrNew.data[pos2] = subItem;
+                        sub_140a76bb0(subItem, (char**)&arrOld, 0);
+                    }
+                }
+
+                if (subArr.data) {
+                    BSTArrayHeapAllocator_Deallocate((void**)&subArr.data);
+                    subArr.size = 0;
+                }
+                BSTArrayBase_dtor_e0ca0(&subArr.size);
+                BSTArrayHeapAllocator_dtor(&subArr.data);
+            }
+            ++i3;
+        } while (i3 < inRecs->size);
+    }
+
+    if (arrOld.size) {
+        for (uint32_t j = 0; j < arrOld.size; ++j) {
+            Struct_140a762e0* remItem = (Struct_140a762e0*)(arrOld.data[j]);
+            sub_140a77390(remItem, 0);
+            IAllocatorFunctor func3;
+            func3.vtbl = vtbl_1417e16e8;
+            func3.alloc = &arrNew.data;
+            unsigned pos3 = BSTArrayBase_AddUninitialized(&arrNew.size, &func3, arrNew.cap, 8);
+            func3.vtbl = vtbl_1417e1408;
+            if (pos3 != 0xFFFFFFFF)
+                arrNew.data[pos3] = remItem;
+        }
+    }
+
+    if (listPtr->unk00) {
+        BSTArrayHeapAllocator_Deallocate((void**)listPtr);
+        listPtr->unk10 = 0;
+    }
+    BSTArrayBase_CopyAssign(&arrNew, listPtr);
+    sub_140a6a940((char*)self);
+
+    if (arrOld.data) {
+        BSTArrayHeapAllocator_Deallocate((void**)&arrOld.data);
+        arrOld.size = 0;
+    }
+    BSTArrayBase_dtor_e0ca0(&arrOld.size);
+    BSTArrayHeapAllocator_dtor(&arrOld.data);
+
+    if (arrNew.data) {
+        BSTArrayHeapAllocator_Deallocate((void**)&arrNew.data);
+        arrNew.size = 0;
+    }
+    BSTArrayBase_dtor_e0ca0(&arrNew.size);
+    BSTArrayHeapAllocator_dtor(&arrNew.data);
+
+    return changed;
+}

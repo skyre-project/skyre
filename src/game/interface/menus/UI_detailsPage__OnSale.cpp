@@ -1,0 +1,91 @@
+// UI_detailsPage__OnSale: the methods of the class, one per function of the original (docs/code-layout.md).
+// Layout: types/UI_detailsPage__OnSale.h
+#include "types/UI_Text3.h"
+#include "types/UI_image.h"
+#include "types/UI_detailsPage__OnSale.h"
+#include "skd_ints.h"
+#include "ui_image.h"
+#include "ui_text_style.h"
+
+extern "C" void* vtbl_141b583a0[];
+namespace {
+
+enum { kPicture_Line = 0x20,
+       kPicture_Frame = 0x21 };  // src: GUESS (confidence: low)
+
+// The corners of the frame keep their size of 20; the numbers are where they end in the picture.
+__forceinline void SetBorders(UI_image* frame) {
+    frame->unk6C = 20.0f;
+    frame->unk74 = 20.0f;
+    frame->unk7C = 20.0f;
+    frame->unk84 = 20.0f;
+}
+
+__forceinline void SetBordersInPicture(UI_image* frame) {
+    frame->unk70 = 0.3f;
+    frame->unk78 = 0.3f;
+    frame->unk80 = 0.4f;
+    frame->unk88 = 0.3f;
+}
+
+}
+
+// sub_1415c2a30  name: UI_detailsPage__OnSale::Shutdown  // src: GUESS (confidence: low) (flag at +8 gates three vtable slot-2 release calls on owned sub-objects, returns last result)
+// sub_1415c2a30: if (flag@+8) { vcall2(+0x58); vcall2(+0x68); return vcall2(+0x60); } return rax;
+__int64 UI_detailsPage__OnSale::Shutdown() {
+    SKD_FN(1415c2a30);
+    s64 result;
+    // flag at +8 gates the release sequence; otherwise result is returned unset
+    if (this->visible) {
+        void* obj58 = this->unk58;  // src: GUESS (low)
+        (*(void (**)(void*))(*(char**)obj58 + 0x10))(obj58);
+        UI_image* obj68 = this->unk68;  // src: GUESS (low)
+        obj68->vf2();
+        UI_Text3* obj60 = this->unk60;  // src: GUESS (low)
+        return obj60->vf2();
+    }
+    return result;
+}
+
+// sub_1415c2c00  name: UI_detailsPage__OnSale::SetValue  // src: GUESS (confidence: low) (forwards one float to three sub-objects via vtable slot +0x18, returning the last call's result)
+// Virtual dispatch on three sub-objects (+0x58, +0x68, +0x60) forwarding a float; tail-calls the last.
+long long UI_detailsPage__OnSale::SetValue(float value /* src: GUESS (low) */) {
+    SKD_FN(1415c2c00);
+    void* first = this->unk58;  // src: GUESS (low)
+    (*(void (**)(void*, float))(*(char**)first + 0x18))(first, value);
+    UI_image* second = this->unk68;  // src: GUESS (low)
+    ((void (*)(void*, float))(*(UI_image_vtbl**)second)->vf3)(second, value);
+    UI_Text3* last = this->unk60;  // src: GUESS (low)
+    return ((long long (*)(void*, float))(*(UI_Text3_vtbl**)last)->vf3)(last, value);
+}
+
+// sub_1415c2e00  name: UI_detailsPage::OnSale::OnSale  // src: GUESS (confidence: high) (writes the class's vtable first, makes its three children)
+// sub_1415c2e00: the constructor of the part of the Creations menu's details page that shows a lowered price: a frame, the text in it and a line that
+// strikes out the old price.
+UI_detailsPage__OnSale* UI_detailsPage__OnSale::OnSale(UI_element* parent /* src: GUESS (high) */) {
+    SKD_FN(1415c2e00);
+    const float unit[4] = {0.0f, 0.0f, 1.0f, 1.0f};  // src: GUESS (high)
+    this->Construct(parent, 0, unit);
+    *(void**)this = vtbl_141b583a0;
+    this->unk78 = 0;
+    this->unk70 = 0;
+
+    this->unk60 = ui::NewText(this, "");
+    ui::SetRect(this->unk60, 0.0f, 0.0f, 420.0f, 65.0f);
+    ui::SetFontSize(this->unk60, 52.0f);
+    ui::SetAlignment(this->unk60, ui::kAlign_0);
+
+    UI_image* line = ui::NewImage(this);  // src: GUESS (low)
+    this->unk58 = line;
+    ui::SetPicture(line, ui::FindPicture(kPicture_Line));
+    ui::SetRect((UI_image*)this->unk58, 0.0f, 0.0f, 50.0f, 20.0f);
+    ui::Slots((UI_image*)this->unk58)->MoveCenterTo(555.0f, 32.0f);
+
+    UI_image* frame = ui::NewImage(this);  // src: GUESS (medium)
+    this->unk68 = frame;
+    ui::SetPicture(frame, ui::FindPicture(kPicture_Frame));
+    SetBorders(this->unk68);
+    SetBordersInPicture(this->unk68);
+    ui::SetRect(this->unk68, 0.0f, 0.0f, 420.0f, 65.0f);
+    return this;
+}

@@ -1,0 +1,51 @@
+// name: hkMapBase<hkDataObject_Handle,int,hkMapOperations<hkDataObject_Handle>>::getWithDefault  // src: FO4_PDB (order: hkMapBase<hkDataObject_Handle,int,hkMapOperations<hkDataObject_Handle> >::getWithDefault; position, no other candidate close, 1 direct neighbour paired; FO4 size 137, here 128)
+
+namespace {
+// Struct_140c670b0_e: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140c670b0_e {
+    long long unk00;                    // 00
+    unsigned long long unk08;           // 08
+    unsigned int unk10;                 // 10
+    unsigned char _pad_14[0x4];
+};
+static_assert(sizeof(Struct_140c670b0_e) == 0x18, "Struct_140c670b0_e layout");
+}
+
+namespace {
+// Struct_140c670b0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140c670b0_a1 {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x4];
+    int unk0C;  // 0C
+};
+static_assert(sizeof(Struct_140c670b0_a1) == 0x10, "Struct_140c670b0_a1 layout");
+}
+
+namespace {
+// Struct_140c670b0_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140c670b0_a2 {
+    unsigned long long unk00;           // 00
+    unsigned long long unk08;           // 08
+};
+static_assert(sizeof(Struct_140c670b0_a2) == 0x10, "Struct_140c670b0_a2 layout");
+}
+extern "C" unsigned int sub_140c670b0(Struct_140c670b0_a1* a1, Struct_140c670b0_a2* a2, unsigned int a3) {
+    int n = a1->unk0C;
+    if (n <= 0)
+        return a3;
+    unsigned long long k = a2->unk00;
+    char* t = (char*)a1->unk00;
+    unsigned int i = (unsigned int)((unsigned int)(k >> 4) * 0x9E3779B1u) & (unsigned int)n;
+    unsigned long long idx = i;
+    Struct_140c670b0_e* e = &((Struct_140c670b0_e*)t)[idx];
+    if (e->unk00 == -1LL)
+        return a3;
+    while ((unsigned long long)e->unk00 != k || e->unk08 != a2->unk08) {
+        i = (unsigned int)n & (i + 1);
+        idx = i;
+        e = &((Struct_140c670b0_e*)t)[idx];
+        if (e->unk00 == -1LL)
+            return a3;
+    }
+    return e->unk10;
+}

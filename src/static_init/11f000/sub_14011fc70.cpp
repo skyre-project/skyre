@@ -1,0 +1,34 @@
+// name: BSTArray_Reserve  // src: GUESS (confidence: medium) (builds a BSTArrayAllocatorFunctor, forwards array at this+0x10 with count and element size 0x28)
+// sub_14011fc70: builds a BSTArrayAllocatorFunctor on stack and forwards to sub_140ce09f0(this+0x10, &functor, n, 0x28).
+#include <windows.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_14011fc70_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14011fc70_a1 {
+    unsigned char _pad_0[0x10];
+    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_14011fc70_a1) == 0x18, "Struct_14011fc70_a1 layout");
+}
+
+extern "C" char DAT_1417e16e8[];
+extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void*** obj, unsigned int n, unsigned int a);  // 140ce09f0
+
+namespace {
+struct Functor {
+    void** vt;
+    char* self;
+};
+}
+
+extern "C" char sub_14011fc70(Struct_14011fc70_a1* a1, unsigned int a2) {
+    try {
+        Functor f;
+        f.vt = (void**)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+        f.self = (char*)a1;
+        return BSTArrayBase_InitialReserve((char*)&a1->unk10, (void***)&f, a2, 0x28);
+    } catch (...) {
+        throw;
+    }
+}

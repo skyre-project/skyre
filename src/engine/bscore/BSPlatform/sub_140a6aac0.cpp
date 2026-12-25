@@ -1,0 +1,147 @@
+// name: BSPlatform::QueueRecordSubmit  // src: GUESS (confidence: low) (looks up a record in a1+8 table, copies result into a2+0x10, submits via sub_140a762e0 to array a1+0)
+// sub_140a6aac0: look up the record a2[0] in the table at a1+8 into a local T; if found, store a copy of it into
+// the entry at a2+0x10 and submit it (with a copy of the local Rec) via sub_140a762e0 to either the array at
+// a1+0x28 (T valid) or a1+0x10 (after sub_140a6dba0); if not found submit a default T/Rec(0) to a1+0x10.
+// Optionally (a3) finish with sub_140a6a940(a1).
+// T = {int a; int b; BSStr s1 @+8; BSStr s2 @+0x18} (0x28, dtor sub_14125ad10); Rec = {int id; BSStr s @+8} (0x18, dtor sub_140ce7b10).
+// The T / Rec arguments of sub_140a762e0 are hidden-pointer by-value copies that the callee destroys.
+#include "types/Struct_140a6aac0.h"
+#include "types/Struct_140a6b4e0.h"
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140a6aac0_a2: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140a6aac0_a2 {
+    unsigned char _pad_0[0x10];
+    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140a6aac0_a2) == 0x18, "Struct_140a6aac0_a2 layout");
+}
+
+namespace {
+// Struct_140a6aac0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140a6aac0_self {
+    unsigned char _pad_0[0x10];
+    unsigned char unk10[0x18];          // 10  src: SHAPE (embedded object: address only)
+    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140a6aac0_self) == 0x30, "Struct_140a6aac0_self layout");
+}
+
+namespace {
+struct BSStr {
+    char* p;
+    unsigned n;
+};
+struct T {
+    int a;
+    int b;
+    BSStr s1;
+    BSStr s2;
+};
+struct Rec {
+    int id;
+    int pad;
+    BSStr s;
+};
+}
+
+extern "C" char DAT_141b58020[];
+extern "C" void* BSPlatform_ContentId_ctor_5ac80(void* self);  // 14125ac80
+extern "C" long long BSPlatform_ContentId_dtor(void* self);  // 14125ad10
+extern "C" bool sub_14125b020(void* self);
+extern "C" void* sub_140ce7930(void* self, int id, void* r8, void* r9);  // r8/r9 are forwarded unread to the "%d" formatter
+extern "C" void* Rec_ctor_e7ac0(void* self, const void* o);  // 140ce7ac0
+extern "C" void FreeBlockAndNull_Member08(void* self);  // 140ce7b10
+extern "C" bool sub_140a6d1e0(void* a1, const void* a2, void* a3);
+extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
+extern "C" int* BSPlatform_ContentId_assign(void* dst, void* src);  // 14058ef50
+extern "C" void* BSPlatform_ContentId_ContentId_Copy(void* dst, const void* src);  // 140584b00
+extern "C" unsigned long long sub_140a6dba0(void* a1, void* a2);
+extern "C" void sub_140a762e0(const char* a1, const char* a2, void* a3, void* a4, void* a5, bool a6, bool a7);
+extern "C" long long sub_140a6a940(void* a1);
+
+namespace {
+__forceinline void copyT(T& d, const T& s) {
+    d.a = s.a;
+    d.b = s.b;
+    d.s1.p = 0;
+    d.s1.n = 0;
+    BSString_Set_0d710(&d.s1, s.s1.p ? s.s1.p : str_Empty_19, 0);
+    d.s2.p = 0;
+    d.s2.n = 0;
+    BSString_Set_0d710(&d.s2, s.s2.p ? s.s2.p : str_Empty_19, 0);
+}
+}
+
+extern "C" long long sub_140a6aac0(Struct_140a6aac0* self /* src: GUESS (medium) */, Struct_140a6b4e0* a2, unsigned char a3, unsigned char a4, bool a5) {  // src: GUESS (confidence: low) (read off the code: self -> Struct_140a6aac0)
+    struct {
+        T id;       // 00
+        Rec rec;    // 28
+    } found;  // sub_140a6d1e0 fills both
+    static_assert(sizeof(found) == 0x40, "content ID with its record");
+    T& A = found.id;
+    Rec& rec1 = found.rec;
+    BSPlatform_ContentId_ctor_5ac80(&A);
+    sub_140ce7930(&rec1, 0, 0, 0);
+    if (sub_140a6d1e0(self->unk08, a2->unk00, &A)) {
+        T B;  // src: GUESS (low)
+        Rec rec2;  // src: GUESS (low)
+        copyT(B, A);
+        Rec_ctor_e7ac0(&rec2, &rec1);
+        {
+            T D;  // src: GUESS (low)
+            copyT(D, B);
+            BSPlatform_ContentId_assign(((Struct_140a6aac0_a2*)a2)->unk10, &D);
+            BSPlatform_ContentId_dtor(&D);
+        }
+        bool valid;  // src: GUESS (low)
+        {
+            T D;  // src: GUESS (low)
+            copyT(D, B);
+            valid = sub_14125b020(&D);
+            BSPlatform_ContentId_dtor(&D);
+        }
+        if (valid) {
+            Rec d2;  // src: GUESS (low)
+            T c;  // src: GUESS (low)
+            Rec* r9 = (Rec*)Rec_ctor_e7ac0(&d2, &rec2);  // src: GUESS (low)
+            T* r8 = (T*)BSPlatform_ContentId_ContentId_Copy(&c, &B);  // src: GUESS (low)
+            sub_140a762e0((const char*)a2->unk00, (const char*)a2->unk08, r8, r9, ((Struct_140a6aac0_self*)self)->unk28, false, false);
+        } else {
+            Rec d2;  // src: GUESS (low)
+            T c;  // src: GUESS (low)
+            Rec* r9 = (Rec*)Rec_ctor_e7ac0(&d2, &rec2);  // src: GUESS (low)
+            T* r8 = (T*)BSPlatform_ContentId_ContentId_Copy(&c, &B);  // src: GUESS (low)
+            bool al = false;  // src: GUESS (low)
+            if (self->unk08)
+                al = sub_140a6dba0(self->unk08, a2->unk00);
+            sub_140a762e0((const char*)a2->unk00, (const char*)a2->unk08, r8, r9, ((Struct_140a6aac0_self*)self)->unk10, al, a4);
+        }
+        FreeBlockAndNull_Member08(&rec2);
+        BSPlatform_ContentId_dtor(&B);
+    } else {
+        T C;  // src: GUESS (low)
+        Rec rec2;  // src: GUESS (low)
+        BSPlatform_ContentId_ctor_5ac80(&C);
+        sub_140ce7930(&rec2, 0, 0, 0);
+        Rec d2;  // src: GUESS (low)
+        Rec* r9 = (Rec*)Rec_ctor_e7ac0(&d2, &rec2);  // src: GUESS (low)
+        T B;  // src: GUESS (low)
+        B.a = C.a;
+        B.b = C.b;
+        B.s1.p = 0;
+        B.s1.n = 0;
+        BSString_Set_0d710(&B.s1, C.s1.p ? C.s1.p : str_Empty_19, 0);
+        B.s2.p = 0;
+        B.s2.n = 0;
+        BSString_Set_0d710(&B.s2, C.s2.p ? C.s2.p : str_Empty_19, 0);
+        sub_140a762e0((const char*)a2->unk00, (const char*)a2->unk08, &B, r9, ((Struct_140a6aac0_self*)self)->unk10, a5, false);
+        FreeBlockAndNull_Member08(&rec2);
+        BSPlatform_ContentId_dtor(&C);
+    }
+    if (a3)
+        sub_140a6a940(self);
+    FreeBlockAndNull_Member08(&rec1);
+    return BSPlatform_ContentId_dtor(&A);
+}

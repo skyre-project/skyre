@@ -1,0 +1,36 @@
+// name: bnet::Callback::~Callback_FunctionOnly_141281b20  // src: GUESS (confidence: high) (releases the function at +8 by its deleter)
+// Calls the functor at +0x10 with the payload at +0x8, clears the payload slot, returns the call result.
+
+namespace {
+// Struct_141281b20_a1_2: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_141281b20_a1_2 {
+    unsigned char _pad_0[0x10];
+    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_141281b20_a1_2) == 0x18, "Struct_141281b20_a1_2 layout");
+}
+
+namespace {
+// Struct_141281b20_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141281b20_a1 {
+    unsigned char _pad_0[0x8];
+    void* unk08;  // 08
+};
+static_assert(sizeof(Struct_141281b20_a1) == 0x10, "Struct_141281b20_a1 layout");
+}
+extern "C" void* sub_141281b20(Struct_141281b20_a1* a1) {
+    void* r;
+    try {
+        void* (*fn)(void*) = *(void* (**)(void*))((Struct_141281b20_a1_2*)a1)->unk10;
+        if (fn) {
+            r = fn(a1->unk08);
+            a1->unk08 = 0;
+        } else {
+            r = fn;
+            a1->unk08 = 0;
+        }
+    } catch (...) {
+        throw;
+    }
+    return r;
+}

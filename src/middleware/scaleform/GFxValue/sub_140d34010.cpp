@@ -1,0 +1,61 @@
+// name: GFxCharacter::GetPerspectiveFOV  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.769; declared float GFxCharacter::GetPerspectiveFOV(bool)const)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_140d34010: walk +0x30 parent chain for nonzero +0x88 float (vfunc+0xA8 fallback), returns float
+#include "types/GFxCharacter.h"
+
+namespace {
+// Struct_140d34010_curSelf: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140d34010_curSelf {
+    unsigned char _pad_0[0x138];
+    float unk138;  // 138
+};
+}
+
+namespace {
+// Struct_140d34010_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140d34010_unk00 {
+    unsigned char _pad_0[0xA8];
+    unsigned char unkA8[0x8];  // A8  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140d34010_unk00) == 0xB0, "Struct_140d34010_unk00 layout");
+}
+
+namespace {
+// Struct_140d34010_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140d34010_v3 {
+    unsigned char _pad_0[0x88];
+    float unk88;  // 88
+    unsigned char _pad_8C[0x4];
+};
+static_assert(sizeof(Struct_140d34010_v3) == 0x90, "Struct_140d34010_v3 layout");
+}
+
+namespace {
+// Struct_140d34010_v2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140d34010_v2 {
+    Struct_140d34010_unk00* unk00;  // 00
+    unsigned char _pad_8[0x28];
+    Struct_140d34010_v3* unk30;  // 30
+    unsigned char _pad_38[0x50];
+    float unk88;  // 88
+    unsigned char _pad_8C[0x4];
+};
+static_assert(sizeof(Struct_140d34010_v2) == 0x90, "Struct_140d34010_v2 layout");
+}
+extern "C" float sub_140d34010(GFxCharacter* self, bool checkAncestors) {
+    Struct_140d34010_v2* curSelf = (Struct_140d34010_v2*)self;
+    if (self->PerspFOV == 0.0f) {
+        while (checkAncestors) {
+            Struct_140d34010_v3* unk30 = curSelf->unk30;
+            if (!unk30) {
+                if (!(*(void* (**)(void*))(curSelf->unk00)->unkA8)(curSelf))
+                    return curSelf->unk88;
+                return ((Struct_140d34010_curSelf*)((*(void* (**)(void*))(curSelf->unk00)->unkA8)(curSelf)))->unk138;
+            }
+            curSelf = (Struct_140d34010_v2*)unk30;
+            if (unk30->unk88 != 0.0f)
+                return curSelf->unk88;
+        }
+    }
+    return curSelf->unk88;
+}

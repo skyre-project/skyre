@@ -1,0 +1,48 @@
+// name: ReleaseRefHolder3  // src: GUESS (confidence: low) (refcount decrement-to-zero, releases three child refcounted blocks at +8/+0x10/+0x18, then frees 0x2)
+// Releases a refcounted triple holder: when its count drops to zero, drops the three child
+// refcounted blocks (+0x18, +0x10, +8; each 0x18 bytes: two members destroyed via sub_140eb1100)
+// and frees the holder itself (0x20 bytes).
+#include <intrin.h>
+
+namespace {
+// Struct_1409b9000_releaseChild_child: the fields this code uses; src: SHAPE (2 accesses, class not known)
+struct Struct_1409b9000_releaseChild_child {
+    unsigned char _pad_0[0x8];
+    unsigned char unk08[0x8];           // 08
+    unsigned char unk10[0x8];           // 10
+};
+static_assert(sizeof(Struct_1409b9000_releaseChild_child) == 0x18, "Struct_1409b9000_releaseChild_child layout");
+}
+
+namespace {
+// Struct_1409b9000_self: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1409b9000_self {
+    unsigned char _pad_0[0x8];
+    void* unk08;                        // 08
+    void* unk10;                        // 10
+    void* unk18;                        // 18
+};
+static_assert(sizeof(Struct_1409b9000_self) == 0x20, "Struct_1409b9000_self layout");
+}
+
+extern "C" void BSFixedString_Release(void* p);  // 140eb1100
+extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
+
+namespace {
+__forceinline void releaseChild(volatile long* child /* src: GUESS (high) */) {
+    if (child && _InterlockedExchangeAdd(child, -1) == 1) {
+        BSFixedString_Release(((Struct_1409b9000_releaseChild_child*)child)->unk10);
+        BSFixedString_Release(((Struct_1409b9000_releaseChild_child*)child)->unk08);
+        operator_delete_sized((void*)child, 0x18);
+    }
+}
+}
+
+extern "C" void sub_1409b9000(volatile Struct_1409b9000_self* self /* src: GUESS (high) */) {
+    if (self && _InterlockedExchangeAdd((volatile long*)self, -1) == 1) {
+        releaseChild(*(volatile long**)&self->unk18);
+        releaseChild(*(volatile long**)&self->unk10);
+        releaseChild(*(volatile long**)&self->unk08);
+        operator_delete_sized((void*)self, 0x20);
+    }
+}

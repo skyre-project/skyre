@@ -1,0 +1,128 @@
+// NiBoolInterpController: the methods of the class, one per function of the original (docs/code-layout.md).
+// Layout: types/NiBoolInterpController.h
+#include "types/NiRefObject.h"
+#include "types/NiInterpolator.h"
+#include "types/MemoryManager.h"
+#include "types/NiBoolInterpolator.h"
+#include "types/NiBoolInterpController.h"
+#include <windows.h>
+#include "types/NiBlendBoolInterpolator.h"
+#include "types/NiSingleInterpController.h"
+#include <intrin.h>
+#include <stdint.h>
+#include "global_names.h"  // global names
+struct MemoryManager;
+
+namespace {
+// Struct_140f98840_rtti: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140f98840_rtti {
+    unsigned char _pad_0[0x8];
+    char* unk08;  // 08
+};
+static_assert(sizeof(Struct_140f98840_rtti) == 0x10, "Struct_140f98840_rtti layout");
+}
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
+extern "C" long long NiBoolInterpolator_ctor_75ae0(NiBoolInterpolator* self, unsigned char b);  // 140f75ae0
+extern "C" MemoryManager DAT_14369a810;
+extern "C" int DAT_14369ac98;
+extern "C" char DAT_14331eda8[];
+extern "C" long long NiBoolInterpolator_SetPoseValue(void* a, char b);  // 140f75c00
+extern "C" char DAT_141a5e938[];
+extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
+extern "C" long long sub_140f62de0(void*, void*, void*);
+
+// sub_140f987c0  name: NiBoolInterpController::CreatePoseInterpolator  // src: FNV_XBOX_PDB (vtable slot 0x37 of NiBoolInterpController, by order between named slots)
+NiInterpolator* NiBoolInterpController::CreatePoseInterpolator(uint16_t index) {
+    SKD_FN(140f987c0);
+    unsigned char bValue /* name src: FO4_PDB */;  // name was: poseFlag (GUESS low) (byte out-param of vf3D)
+    ((void (*)(char*, unsigned char*))(*(const NiBoolInterpController_vtbl**)this)->GetTargetBoolValue)((char*)this, &bValue);
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
+    NiBoolInterpolator* interp = (NiBoolInterpolator*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, 0);  // src: GUESS (medium) (0x30-byte allocation sized for NiBoolInterpolator)
+    if (interp)
+        return (NiInterpolator*)(NiBoolInterpolator_ctor_75ae0(interp, bValue));
+    return nullptr;
+}
+
+// sub_140f98840  name: NiBoolInterpController::SynchronizePoseInterpolator  // src: FNV_XBOX_PDB (vtable slot 0x38 of NiBoolInterpController, by order between named slots)
+void NiBoolInterpController::SynchronizePoseInterpolator(NiInterpolator* obj /* src: GUESS (medium) */, uint16_t index) {
+    SKD_FN(140f98840);
+    NiInterpolator* target;  // src: GUESS (medium)
+    unsigned char isMatch;  // src: GUESS (medium)
+    char bValue /* name src: FO4_PDB */;  // name was: outFlag (GUESS low)
+    if (obj) {
+        // Walk the object's RTTI parent chain looking for the known type.
+        Struct_140f98840_rtti* rtti = (Struct_140f98840_rtti*)obj->GetRTTI();  // src: GUESS (medium)
+        if (rtti) {
+            while ((char*)rtti != NiBoolInterpolator_ms_RTTI) {
+                rtti = (Struct_140f98840_rtti*)rtti->unk08;
+                if (!rtti)
+                    goto L6;
+            }
+            isMatch = 1;
+        } else {
+        L6:
+            isMatch = 0;
+        }
+        target = 0;
+        if (isMatch)
+            target = obj;
+    } else {
+        target = 0;
+    }
+    ((void (*)(void*, char*))(*(const NiBoolInterpController_vtbl**)this)->GetTargetBoolValue)(this, &bValue);
+    return (void)(NiBoolInterpolator_SetPoseValue(target, bValue));
+}
+
+// sub_140f988d0  name: NiBoolInterpController::CreateBlendInterpolator  // src: FNV_XBOX_PDB (vtable slot 0x39 of NiBoolInterpController, by order between named slots)
+// sub_140f988d0: lazy-init MM singleton, allocate 0x50 bytes, forward to sub_140f72bc0 (else return 0).
+NiBlendInterpolator* NiBoolInterpController::CreateBlendInterpolator(uint16_t index /* src: GUESS (low) */, bool managerControlled /* src: GUESS (medium) */, bool accumulateAnimations /* src: GUESS (low) */, float weightThreshold /* src: GUESS (medium) */, unsigned char arraySize /* src: GUESS (low) */) {
+    SKD_FN(140f988d0);
+    try {
+        // one-time init of the memory manager singleton
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
+        NiBlendBoolInterpolator* blend = (NiBlendBoolInterpolator*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);  // src: GUESS (medium)
+        if (blend)
+            return blend->Construct_140f72bc0(managerControlled, weightThreshold, arraySize);
+        return nullptr;
+    } catch (...) {
+        throw;
+    }
+}
+
+// sub_140f98950  name: NiBoolInterpController::NiBoolInterpController  // src: LE_MAP (??0NiBoolInterpController@@IAE@XZ, matched by the vtables it references: NiBoolInterpController)
+// sub_140f98950: NiBoolInterpController constructor (base ctor call, vptr store, return this)
+NiBoolInterpController* NiBoolInterpController::Construct() {
+    SKD_FN(140f98950);
+    this->NiSingleInterpController::Construct();
+    *(void**)this = NiBoolInterpController_vftable;
+    return this;
+}
+
+// sub_140f98990  name: NiBoolInterpController::~NiBoolInterpController  // src: FNV_XBOX_PDB (vtable slot 0x0 of NiBoolInterpController, by order between named slots)
+// Deleting-style teardown: release shared ptr at +0x48, base dtor sub_140ef82c0, optional sized free (0x50).
+NiBoolInterpController* NiBoolInterpController::DeletingDtor(char freeMemory /* src: GUESS (medium) */) {
+    SKD_FN(140f98990);
+    try {
+        // release the interpolator's shared reference count (+0x48); +8 inside it is the refcount
+        volatile NiInterpolator* refCount = this->interpolator;  // src: GUESS (high)
+        if (refCount && _InterlockedExchangeAdd((volatile long*)&refCount->_refCount, -1) == 1) {
+            void** vtable = *(void***)refCount;  // src: GUESS (high)
+            ((NiRefObject*)refCount)->DeleteThis();
+        }
+        this->dtor();
+        if ((freeMemory & 1) != 0)
+            operator_delete_sized(this, 0x50u);
+        return this;
+    } catch (...) {
+        throw;
+    }
+}
+
+// sub_140f98760  name: NiBoolInterpController::CopyMembers  // src: FO4_PDB (NiBoolInterpController::CopyMembers; confidence: medium; stands at the same place in 1 paired function; size 1.0)
+long long NiBoolInterpController::CopyMembers_140f98760(void* b, void* c) {
+    SKD_FN(140f98760);
+    void* a = (void*)this;
+    return sub_140f62de0(a, b, c);
+}

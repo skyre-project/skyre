@@ -1,0 +1,21 @@
+// name: InsertNodeIntoTree  // src: GUESS (confidence: low) (looks up a node, then inserts it into a tree keyed by node+0x20; returns out-slot)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_1401292e0: looks up a record via sub_140129370, calls sub_1401293a0 with key=rec+0x20, returns out-slot.
+
+namespace {
+// Struct_1401292e0_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1401292e0_v8 {
+    unsigned char _pad_0[0x20];
+    unsigned long long unk20;           // 20
+};
+static_assert(sizeof(Struct_1401292e0_v8) == 0x28, "Struct_1401292e0_v8 layout");
+}
+struct Tree;
+struct Node;
+extern "C" char* sub_140129370(void* a, void* b, long long** c);
+extern "C" Node** std_Tree_Emplace_hint(Tree* t, Node** out, Node* where, unsigned long long* key, Node* nn);  // 1401293a0
+extern "C" Node** sub_1401292e0(Tree* object /* src: GUESS (low) */, Node** a2, Node* a3, void* unusedArg /* src: GUESS (low) */, long long** keyArgs /* src: GUESS (medium) */) {
+  Struct_1401292e0_v8* mapNode = (Struct_1401292e0_v8*)sub_140129370(object, a2, keyArgs);
+  std_Tree_Emplace_hint(object, a2, a3, (unsigned long long*)&mapNode->unk20, (Node*)mapNode);
+  return a2;
+}

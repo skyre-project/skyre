@@ -1,0 +1,183 @@
+// BSPlatform__BSUserContent -- layout inferred: bases from the exe's RTTI, fields from how
+// this codebase's functions of the class access `this` (unk<offset>; types as accessed); sizeof is the
+// known prefix. First generated from CommonLib-based layout data; hand-maintained since
+// CLASS MODE: virtual slots and the methods of src/engine/bscore/BSPlatform/BSPlatform__BSUserContent.cpp, src/engine/bscore/BSPlatform/BSPlatform__BSUserContent_p2.cpp;
+// keep it in step with the class file.
+#pragma once
+#include <stddef.h>
+#include <stdint.h>
+#include "types/_nested.h"
+#include "skd.h"
+
+
+struct BSPlatform__BSUserContent {
+    // virtual functions in retail slot order (implicit vtable pointer at 00)
+    virtual ~BSPlatform__BSUserContent();        // slot 000 (no vtable struct)
+
+    clib::BSString unk08;                     // 08  BSString
+    clib::BSString unk18;                     // 18  BSString
+    clib::BSString unk28;                     // 28  BSString
+    clib::BSString unk38;                     // 38  BSString
+    clib::BSString unk48;                     // 48  BSString
+    clib::BSString unk58;                     // 58  BSString
+    clib::BSString unk68;                     // 68  BSString
+    clib::BSString unk78;                     // 78  BSString
+    clib::BSString unk88;                     // 88  BSString
+    uint8_t unk98[24];                        // 98  std::uint8_t [0x18]
+    clib::BSString unkB0;                     // B0  BSString
+    uint64_t unkC0;                           // C0  std::uint64_t
+    uint64_t unkC8;                           // C8  std::uint64_t
+    uint32_t unkD0;                           // D0  std::uint32_t
+    uint32_t unkD4;                           // D4  std::uint32_t
+    uint64_t unkD8;                           // D8  std::uint64_t
+    unsigned char _pad_E0[0x8];
+    uint64_t unkE8;                           // E8  std::uint64_t
+    unsigned char _pad_F0[0x8];
+    uint64_t unkF8;                           // F8  std::uint64_t
+    uint8_t unk100;                           // 100  std::uint8_t
+    uint8_t unk101;                           // 101  std::uint8_t
+    uint8_t unk102;                           // 102  std::uint8_t
+    uint8_t unk103;                           // 103  std::uint8_t
+    uint8_t unk104;                           // 104  std::uint8_t
+    uint8_t unk105;                           // 105  std::uint8_t
+    uint8_t unk106;                           // 106  std::uint8_t
+    uint8_t unk107;                           // 107  std::uint8_t
+    uint8_t unk108;                           // 108  std::uint8_t
+    uint8_t unk109;                           // 109  std::uint8_t
+    uint8_t unk10A;                           // 10A  std::uint8_t
+    uint8_t unk10B;                           // 10B  std::uint8_t
+    uint8_t unk10C;                           // 10C  std::uint8_t
+    uint8_t unk10D;                           // 10D  std::uint8_t
+    uint8_t unk10E;                           // 10E  std::uint8_t
+    uint8_t unk10F;                           // 10F  std::uint8_t
+    uint8_t unk110;                           // 110  std::uint8_t
+    uint8_t unk111;                           // 111  std::uint8_t
+    uint8_t unk112;                           // 112  std::uint8_t
+    unsigned char _pad_113[0x1];
+    uint32_t unk114;                          // 114  std::uint32_t
+    uint32_t unk118;                          // 118  std::uint32_t
+    unsigned char _pad_11C[0x4];
+    clib::BSString unk120;                    // 120  BSString
+    uint32_t unk130;                          // 130  std::uint32_t
+    unsigned char _pad_134[0x4];
+    uint64_t unk138;                          // 138  std::uint64_t
+    uint64_t unk140;                          // 140  std::uint64_t
+    uint64_t unk148;                          // 148  std::uint64_t
+    uint32_t unk150;                          // 150  std::uint32_t
+    uint32_t unk154;                          // 154  std::uint32_t
+    uint64_t unk158;                          // 158  std::uint64_t
+    uint64_t unk160;                          // 160  std::uint64_t
+    uint64_t unk168;                          // 168  std::uint64_t
+    uint64_t unk170;                          // 170  std::uint64_t
+    uint64_t unk178;                          // 178  std::uint64_t
+    uint64_t unk180;                          // 180  std::uint64_t
+    uint64_t unk188;                          // 188  std::uint64_t
+    uint64_t unk190;                          // 190  std::uint64_t
+    void* unk198;                             // 198
+    uint64_t unk1A0;                          // 1A0  std::uint64_t
+    void* unk1A8;                             // 1A8
+    clib::BSTArray<void> unk1B0;              // 1B0  BSTArray<void>
+    clib::BSTArray<void> unk1C8;              // 1C8  BSTArray<void>
+    clib::BSTArray<void> unk1E0;              // 1E0  BSTArray<void>
+    clib::BSTArray<void> unk1F8;              // 1F8  BSTArray<void>
+    clib::BSTArray<void> unk210;              // 210  BSTArray<void>
+    clib::BSTArray<void> unk228;              // 228  BSTArray<void>
+    clib::BSTArray<void> unk240;              // 240  BSTArray<void>
+    uint8_t unk258;                           // 258  std::uint8_t
+    uint8_t unk259;                           // 259  std::uint8_t
+    unsigned char _pad_25A[0x6];
+    clib::BSString unk260;                    // 260  BSString
+    clib::BSString unk270;                    // 270  BSString
+    uint8_t unk280;                           // 280  std::uint8_t
+    unsigned char _pad_281[0x7];
+    uint64_t unk288;                          // 288  std::uint64_t
+    uint64_t unk290;                          // 290  std::uint64_t
+    uint64_t unk298;                          // 298  std::uint64_t
+    uint64_t unk2A0;                          // 2A0  std::uint64_t
+
+    // ---- class methods (classhdr.py) ----
+    SKD_METHOD BSPlatform__BSUserContent* Destruct_140585a10(char flags); // sub_140585a10
+    SKD_METHOD BSPlatform__BSUserContent* BSUserContent(); // sub_14125cd20
+    SKD_METHOD BSPlatform__BSUserContent* BSUserContentCollection(long long a2); // sub_14125cf40
+    SKD_METHOD BSPlatform__BSUserContent* BSUserContent_14125cf90(char* src /* src: GUESS (medium) */); // sub_14125cf90
+    SKD_METHOD BSPlatform__BSUserContent* BSUserContentCollection_14125d050(long long arg2 /* src: GUESS (low) */); // sub_14125d050
+    SKD_METHOD BSPlatform__BSUserContent* BSUserContentCollection_14125d0a0(long long arg /* src: GUESS (low) */); // sub_14125d0a0
+    SKD_METHOD void Destruct_14125d0f0();               // sub_14125d0f0
+    SKD_METHOD void Reset();                            // sub_14125e550
+    SKD_METHOD long long Destruct_140599c40();          // sub_140599c40
+};
+
+static_assert(sizeof(BSPlatform__BSUserContent) == 0x2A8, "BSPlatform__BSUserContent layout");
+static_assert(offsetof(BSPlatform__BSUserContent, unk08) == 0x08, "BSPlatform__BSUserContent layout");
+static_assert(offsetof(BSPlatform__BSUserContent, unk18) == 0x18, "BSPlatform__BSUserContent layout");
+static_assert(offsetof(BSPlatform__BSUserContent, unk28) == 0x28, "BSPlatform__BSUserContent layout");
+static_assert(offsetof(BSPlatform__BSUserContent, unk38) == 0x38, "BSPlatform__BSUserContent layout");
+static_assert(offsetof(BSPlatform__BSUserContent, unk48) == 0x48, "BSPlatform__BSUserContent layout");
+static_assert(offsetof(BSPlatform__BSUserContent, unk58) == 0x58, "BSPlatform__BSUserContent layout");
+static_assert(offsetof(BSPlatform__BSUserContent, unk68) == 0x68, "BSPlatform__BSUserContent layout");
+static_assert(offsetof(BSPlatform__BSUserContent, unk78) == 0x78, "BSPlatform__BSUserContent layout");
+static_assert(offsetof(BSPlatform__BSUserContent, unk88) == 0x88, "BSPlatform__BSUserContent layout");
+static_assert(offsetof(BSPlatform__BSUserContent, unk98) == 0x98, "BSPlatform__BSUserContent layout");
+static_assert(offsetof(BSPlatform__BSUserContent, unkB0) == 0xB0, "BSPlatform__BSUserContent layout");
+static_assert(offsetof(BSPlatform__BSUserContent, unkC0) == 0xC0, "BSPlatform__BSUserContent layout");
+static_assert(offsetof(BSPlatform__BSUserContent, unkC8) == 0xC8, "BSPlatform__BSUserContent layout");
+static_assert(offsetof(BSPlatform__BSUserContent, unkD0) == 0xD0, "BSPlatform__BSUserContent layout");
+static_assert(offsetof(BSPlatform__BSUserContent, unkD4) == 0xD4, "BSPlatform__BSUserContent layout");
+static_assert(offsetof(BSPlatform__BSUserContent, unkD8) == 0xD8, "BSPlatform__BSUserContent layout");
+static_assert(offsetof(BSPlatform__BSUserContent, unkE8) == 0xE8, "BSPlatform__BSUserContent layout");
+static_assert(offsetof(BSPlatform__BSUserContent, unkF8) == 0xF8, "BSPlatform__BSUserContent layout");
+static_assert(offsetof(BSPlatform__BSUserContent, unk100) == 0x100, "BSPlatform__BSUserContent layout");
+static_assert(offsetof(BSPlatform__BSUserContent, unk101) == 0x101, "BSPlatform__BSUserContent layout");
+static_assert(offsetof(BSPlatform__BSUserContent, unk102) == 0x102, "BSPlatform__BSUserContent layout");
+static_assert(offsetof(BSPlatform__BSUserContent, unk103) == 0x103, "BSPlatform__BSUserContent layout");
+static_assert(offsetof(BSPlatform__BSUserContent, unk104) == 0x104, "BSPlatform__BSUserContent layout");
+static_assert(offsetof(BSPlatform__BSUserContent, unk105) == 0x105, "BSPlatform__BSUserContent layout");
+static_assert(offsetof(BSPlatform__BSUserContent, unk106) == 0x106, "BSPlatform__BSUserContent layout");
+static_assert(offsetof(BSPlatform__BSUserContent, unk107) == 0x107, "BSPlatform__BSUserContent layout");
+static_assert(offsetof(BSPlatform__BSUserContent, unk108) == 0x108, "BSPlatform__BSUserContent layout");
+static_assert(offsetof(BSPlatform__BSUserContent, unk109) == 0x109, "BSPlatform__BSUserContent layout");
+static_assert(offsetof(BSPlatform__BSUserContent, unk10A) == 0x10A, "BSPlatform__BSUserContent layout");
+static_assert(offsetof(BSPlatform__BSUserContent, unk10B) == 0x10B, "BSPlatform__BSUserContent layout");
+static_assert(offsetof(BSPlatform__BSUserContent, unk10C) == 0x10C, "BSPlatform__BSUserContent layout");
+static_assert(offsetof(BSPlatform__BSUserContent, unk10D) == 0x10D, "BSPlatform__BSUserContent layout");
+static_assert(offsetof(BSPlatform__BSUserContent, unk10E) == 0x10E, "BSPlatform__BSUserContent layout");
+static_assert(offsetof(BSPlatform__BSUserContent, unk10F) == 0x10F, "BSPlatform__BSUserContent layout");
+static_assert(offsetof(BSPlatform__BSUserContent, unk110) == 0x110, "BSPlatform__BSUserContent layout");
+static_assert(offsetof(BSPlatform__BSUserContent, unk111) == 0x111, "BSPlatform__BSUserContent layout");
+static_assert(offsetof(BSPlatform__BSUserContent, unk112) == 0x112, "BSPlatform__BSUserContent layout");
+static_assert(offsetof(BSPlatform__BSUserContent, unk114) == 0x114, "BSPlatform__BSUserContent layout");
+static_assert(offsetof(BSPlatform__BSUserContent, unk118) == 0x118, "BSPlatform__BSUserContent layout");
+static_assert(offsetof(BSPlatform__BSUserContent, unk120) == 0x120, "BSPlatform__BSUserContent layout");
+static_assert(offsetof(BSPlatform__BSUserContent, unk130) == 0x130, "BSPlatform__BSUserContent layout");
+static_assert(offsetof(BSPlatform__BSUserContent, unk138) == 0x138, "BSPlatform__BSUserContent layout");
+static_assert(offsetof(BSPlatform__BSUserContent, unk140) == 0x140, "BSPlatform__BSUserContent layout");
+static_assert(offsetof(BSPlatform__BSUserContent, unk148) == 0x148, "BSPlatform__BSUserContent layout");
+static_assert(offsetof(BSPlatform__BSUserContent, unk150) == 0x150, "BSPlatform__BSUserContent layout");
+static_assert(offsetof(BSPlatform__BSUserContent, unk154) == 0x154, "BSPlatform__BSUserContent layout");
+static_assert(offsetof(BSPlatform__BSUserContent, unk158) == 0x158, "BSPlatform__BSUserContent layout");
+static_assert(offsetof(BSPlatform__BSUserContent, unk160) == 0x160, "BSPlatform__BSUserContent layout");
+static_assert(offsetof(BSPlatform__BSUserContent, unk168) == 0x168, "BSPlatform__BSUserContent layout");
+static_assert(offsetof(BSPlatform__BSUserContent, unk170) == 0x170, "BSPlatform__BSUserContent layout");
+static_assert(offsetof(BSPlatform__BSUserContent, unk178) == 0x178, "BSPlatform__BSUserContent layout");
+static_assert(offsetof(BSPlatform__BSUserContent, unk180) == 0x180, "BSPlatform__BSUserContent layout");
+static_assert(offsetof(BSPlatform__BSUserContent, unk188) == 0x188, "BSPlatform__BSUserContent layout");
+static_assert(offsetof(BSPlatform__BSUserContent, unk190) == 0x190, "BSPlatform__BSUserContent layout");
+static_assert(offsetof(BSPlatform__BSUserContent, unk198) == 0x198, "BSPlatform__BSUserContent layout");
+static_assert(offsetof(BSPlatform__BSUserContent, unk1A0) == 0x1A0, "BSPlatform__BSUserContent layout");
+static_assert(offsetof(BSPlatform__BSUserContent, unk1A8) == 0x1A8, "BSPlatform__BSUserContent layout");
+static_assert(offsetof(BSPlatform__BSUserContent, unk1B0) == 0x1B0, "BSPlatform__BSUserContent layout");
+static_assert(offsetof(BSPlatform__BSUserContent, unk1C8) == 0x1C8, "BSPlatform__BSUserContent layout");
+static_assert(offsetof(BSPlatform__BSUserContent, unk1E0) == 0x1E0, "BSPlatform__BSUserContent layout");
+static_assert(offsetof(BSPlatform__BSUserContent, unk1F8) == 0x1F8, "BSPlatform__BSUserContent layout");
+static_assert(offsetof(BSPlatform__BSUserContent, unk210) == 0x210, "BSPlatform__BSUserContent layout");
+static_assert(offsetof(BSPlatform__BSUserContent, unk228) == 0x228, "BSPlatform__BSUserContent layout");
+static_assert(offsetof(BSPlatform__BSUserContent, unk240) == 0x240, "BSPlatform__BSUserContent layout");
+static_assert(offsetof(BSPlatform__BSUserContent, unk258) == 0x258, "BSPlatform__BSUserContent layout");
+static_assert(offsetof(BSPlatform__BSUserContent, unk259) == 0x259, "BSPlatform__BSUserContent layout");
+static_assert(offsetof(BSPlatform__BSUserContent, unk260) == 0x260, "BSPlatform__BSUserContent layout");
+static_assert(offsetof(BSPlatform__BSUserContent, unk270) == 0x270, "BSPlatform__BSUserContent layout");
+static_assert(offsetof(BSPlatform__BSUserContent, unk280) == 0x280, "BSPlatform__BSUserContent layout");
+static_assert(offsetof(BSPlatform__BSUserContent, unk288) == 0x288, "BSPlatform__BSUserContent layout");
+static_assert(offsetof(BSPlatform__BSUserContent, unk290) == 0x290, "BSPlatform__BSUserContent layout");
+static_assert(offsetof(BSPlatform__BSUserContent, unk298) == 0x298, "BSPlatform__BSUserContent layout");
+static_assert(offsetof(BSPlatform__BSUserContent, unk2A0) == 0x2A0, "BSPlatform__BSUserContent layout");

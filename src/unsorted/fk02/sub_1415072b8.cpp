@@ -1,0 +1,10 @@
+// name: BSImagespaceShaderDepthOfFieldMaskedFogged::__vecDelDtor`adjustor{16}'  // src: GUESS (confidence: medium) (adjustor thunk: this-0x10 then jmp sub_141508240 = BSImagespaceShaderDepthOfFieldMaskedFogged::__vecDelDtor)
+// Adjuster thunk (-0x10) to scalar deleting destructor sub_141508240.
+#include "types/BSImagespaceShaderDepthOfFieldMaskedFogged.h"
+#include "types/NiBoneMatrixSetterI.h"
+struct BSImagespaceShaderDepthOfFieldMaskedFogged;
+extern "C" BSImagespaceShaderDepthOfFieldMaskedFogged* BSImagespaceShaderDepthOfFieldSplitScreen_delete(void* a1, char a2);  // 141508240
+
+extern "C" BSImagespaceShaderDepthOfFieldMaskedFogged* sub_1415072b8(NiBoneMatrixSetterI* a1, char a2) {
+    return BSImagespaceShaderDepthOfFieldSplitScreen_delete((char*)a1 - 0x10, a2);
+}

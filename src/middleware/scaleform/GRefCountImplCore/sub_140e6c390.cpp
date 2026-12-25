@@ -1,0 +1,36 @@
+// name: GImageInfoBaseImpl::~GImageInfoBaseImpl  // src: SCALEFORM_SDK (called from a matched function 0.875; declared GImageInfoBaseImpl::~GImageInfoBaseImpl(void))
+// locals: src: GUESS (confidence: medium) (named from their use)
+#include "types/GTexture.h"
+#include "types/GImageInfoBaseImpl.h"
+#include <intrin.h>
+
+namespace {
+// Struct_140e6c390_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140e6c390_v3 {
+    void* unk00;                        // 00
+    int unk08;                          // 08
+    unsigned char _pad_C[0x4];
+};
+static_assert(sizeof(Struct_140e6c390_v3) == 0x10, "Struct_140e6c390_v3 layout");
+}
+
+extern "C" char DAT_141a3fc60[];
+extern "C" char DAT_141a3fc98[];
+extern "C" char DAT_141a3fbf0[];
+extern "C" void GRefCountImplCore_dtor_f3100(void** a);  // 140cf3100
+
+extern "C" void sub_140e6c390(GImageInfoBaseImpl* self) {
+    ((void**)self)[0] = DAT_141a3fc60;
+    self->__vftable_10 = DAT_141a3fc98;
+    GTexture* texture = (GTexture*)self->pTexture;
+    if (texture) {
+        texture->vtbl->RemoveChangeHandler(texture, &self->__vftable_10);
+        Struct_140e6c390_v3* heldTexture = (Struct_140e6c390_v3*)(*(void**)&self->pTexture);
+        if (heldTexture) {
+            if (_InterlockedExchangeAdd((volatile long*)&heldTexture->unk08, -1) == 1)
+                (*(void (**)(void*, int))(heldTexture->unk00))(heldTexture, 1);
+        }
+    }
+    self->__vftable_10 = DAT_141a3fbf0;
+    GRefCountImplCore_dtor_f3100((void**)self);
+}

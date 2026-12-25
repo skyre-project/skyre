@@ -1,0 +1,25 @@
+// name: hkpConstraintCollisionFilter::constraintRepairedCallback  // src: HAVOK_SDK (similar code, object vote 0.900, 1 matched callees agree; the same declaration in the 2010.2.0-r1 x86 libraries; declared void hkpConstraintCollisionFilter::constraintRepairedCallback(hkpConstraintRepairedEvent const &))
+// sub_140b71ca0: if obj->+0xf8 != 0 send msg{0x24,a1-0x60,a2[1],0} to sub_140b5c280, else tail-call sub_140b71d00(a1-0x60,a2[1],0).
+#include "types/hkpWorld.h"
+#include "types/hkpConstraintRepairedEvent.h"
+
+extern "C" void hkpWorld_queueOperation(char* a);  // 140b5c280
+extern "C" __int64 hkpConstraintCollisionFilter_constraintBreakingCallbackImmediate(char* a, void* b, int c);  // 140b71d00
+
+extern "C" __int64 sub_140b71ca0(char* a1, hkpConstraintRepairedEvent* a2) {
+    if (a2->world->criticalOperationsLockCount != 0) {
+        struct Msg {
+            char tag;
+            char pad[7];
+            char* self;
+            void* data;
+            char flag;
+        } m;
+        m.tag = 0x24;
+        m.self = a1 - 0x60;
+        m.data = a2->constraintInstance;
+        m.flag = 0;
+        return ((__int64 (*)(char*, void*))hkpWorld_queueOperation)((char*)a2->world, &m);
+    }
+    return hkpConstraintCollisionFilter_constraintBreakingCallbackImmediate(a1 - 0x60, a2->constraintInstance, 0);
+}

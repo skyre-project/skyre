@@ -1,0 +1,31 @@
+// name: bnet::CustomData::SplitLastDot  // src: GUESS (confidence: medium) (Finds the last '.' in a string, stores the result fields in the object at a2, and returns the pointer past the '.' (or null))
+// locals: src: GUESS (confidence: medium) (named from their use)
+// Finds the last '.' in a string, stores the result fields in the object at a2, and returns the pointer past the '.' (or null).
+
+namespace {
+// Struct_1414594d0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1414594d0_a2 {
+    void* unk00;                        // 00
+    void* unk08;                        // 08
+    unsigned char _pad_10[0x8];
+    long long unk18;  // 18
+};
+static_assert(sizeof(Struct_1414594d0_a2) == 0x20, "Struct_1414594d0_a2 layout");
+}
+extern "C" void bnet_FindChar(char* a, char* b, char* c);  // 14128ee70
+extern "C" void FixedString_Append_58f90(void* self, const char* s);  // 141458f90
+extern "C" void FixedString_Append_ae090(void* self, const char* s, unsigned long long n);  // 1412ae090
+
+extern "C" char* sub_1414594d0(const char* a1, Struct_1414594d0_a2* textOut /* src: GUESS (medium) */) {
+    char* dotPosition = ((char* (*)(char*, char*, char*))bnet_FindChar)((char*)a1, (char*)0x2e, 0);
+    textOut->unk18 = 0;
+    char* savedDot = dotPosition;
+    ((char*)textOut)[0x20] = 0;
+    textOut->unk08 = textOut->unk00;
+    if (dotPosition) {
+        FixedString_Append_ae090(textOut, a1, dotPosition - (char*)a1);
+        return savedDot + 1;
+    }
+    FixedString_Append_58f90(textOut, a1);
+    return 0;
+}

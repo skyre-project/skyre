@@ -1,0 +1,73 @@
+// name: GASValue::ForEachChild_GC<GRefCountBaseGC<323>::ScanInUseFunctor>  // src: GUESS (confidence: medium) (by the kind of value visits the object, function or property it holds; the array's function of that name calls it)
+// sub_140d0b670: Scaleform Value / RefCounted GC mark & list-move helper
+#include <stdint.h>
+#include <intrin.h>
+
+namespace {
+// Struct_140d0b670_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140d0b670_a1 {
+    unsigned char _pad_0[0x8];
+    void* unk08;  // 08
+};
+static_assert(sizeof(Struct_140d0b670_a1) == 0x10, "Struct_140d0b670_a1 layout");
+}
+
+extern "C" void GASFunctionRefBase_ForEachChild_GC_15c20(void* a1, void* a2);  // 140d15c20
+
+namespace {
+struct GCNode {
+    void* pad0;
+    GCNode* volatile next;
+    volatile uint32_t refCount;
+    uint32_t pad14;
+    GCNode* volatile prev;
+};
+
+struct GCList {
+    void* pad0;
+    GCNode* head;
+};
+
+struct GCContext {
+    char pad0[0x58];
+    GCList* volatile list;
+};
+
+__forceinline bool TestBit27(uint32_t v) {
+    return (uint8_t)(v >> 0x1B) & 1;
+}
+}  // namespace
+
+extern "C" void sub_140d0b670(Struct_140d0b670_a1* a1, GCContext* a2) {
+    uint8_t t = *(uint8_t*)a1;
+    if (t == 8) {
+        GASFunctionRefBase_ForEachChild_GC_15c20(&a1->unk08, a2);
+        return;
+    }
+    GCNode* node;
+    if (t == 6) {
+        node = (GCNode*)a1->unk08;
+        if (!node) {
+            return;
+        }
+    } else if (t == 9) {
+        node = (GCNode*)a1->unk08;
+    } else {
+        return;
+    }
+
+    ++node->refCount;
+    uint32_t rc = node->refCount;
+    if ((rc & 0x70000000u) != 0) {
+        uint32_t newRc = rc & 0x8FFFFFFFu;
+        node->refCount = newRc;
+        if (TestBit27(newRc)) {
+            node->prev->next = node->next;
+            node->next->prev = node->prev;
+            node->prev = a2->list->head->prev;
+            node->next = a2->list->head;
+            a2->list->head->prev = node;
+            a2->list->head = node;
+        }
+    }
+}

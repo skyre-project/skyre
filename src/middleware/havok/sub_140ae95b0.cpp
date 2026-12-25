@@ -1,0 +1,62 @@
+// name: hkbClipGenerator::calcContentStatistics  // src: HAVOK_SDK (by vtable slot, confidence: high: slot 0x2 of hkReferencedObject; Havok's name for it; CommonLib: CalcContentStatistics)
+// sub_140ae95b0: emit echo/animation-control records for a1 into writer a2, then tail-call sub_140aa2c40.
+#include "types/hkReferencedObject.h"
+#include "types/hkbClipGenerator.h"
+#include <windows.h>
+#include <stdint.h>
+#include "global_names.h"  // global names
+#include "array_element.h"
+
+namespace {
+// Struct_hkbClipGenerator_echos_data_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_hkbClipGenerator_echos_data_el {
+    unsigned char unk00[0x10];  // 00
+};
+}
+
+namespace {
+// Struct_140ae95b0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140ae95b0_unk00 {
+    unsigned char _pad_0[0x18];
+    unsigned char unk18[0x10];          // 18  src: SHAPE (embedded object: address only)
+    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140ae95b0_unk00) == 0x30, "Struct_140ae95b0_unk00 layout");
+}
+
+namespace {
+// Struct_140ae95b0_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140ae95b0_a2 {
+    Struct_140ae95b0_unk00* unk00;  // 00
+    unsigned char _pad_8[0x18];
+    char unk20;  // 20
+    unsigned char _pad_21[0x7];
+};
+static_assert(sizeof(Struct_140ae95b0_a2) == 0x28, "Struct_140ae95b0_a2 layout");
+}
+
+extern "C" void hkStatisticsCollectorUtil_addClassContents(void* a, void* b, void* c);  // 140aa89f0
+extern "C" unsigned hkStatisticsCollector_getAllocatedSize(void* p, unsigned v);  // 140ab0710
+extern "C" void hkStatisticsCollector_addNormalChunk(void* w, const char* name, void* p, int size, int flags);  // 140ab05c0
+extern "C" char DAT_14325cf30[];
+extern "C" char DAT_14325d3b0[];
+extern "C" char str_1419e36c4[];
+extern "C" char str_1419e36cc[];
+extern "C" char str_1419e36d8[];
+
+extern "C" void sub_140ae95b0(hkbClipGenerator* a1, Struct_140ae95b0_a2* a2) {
+    hkStatisticsCollectorUtil_addClassContents(a1, hkbClipGeneratorClass, a2);
+    int v4 = a1->echos.capacityAndFlags;
+    if (v4 >= 0 || a2->unk20) {
+        if (v4 < 0)
+            v4 &= 0x3fffffff;
+        unsigned v5 = hkStatisticsCollector_getAllocatedSize(a1->echos.data, (unsigned)v4 << 4);
+        (*(void (**)(char*, int, const char*, void*, unsigned, unsigned))((char*)(a2->unk00)->unk28))(
+            (char*)a2, 3, str_1419e36c4, a1->echos.data, (unsigned int)a1->echos.size << 4, v5);
+    }
+    for (int i = 0; i < a1->echos.size; ++i)
+        hkStatisticsCollector_addNormalChunk(a2, str_1419e36cc, (char*)ARRAY_ELEMENT(Struct_hkbClipGenerator_echos_data_el, a1->echos.data, i), 16, 0);
+    (*(void (**)(char*, const char*, void*, int))((char*)(a2->unk00)->unk18))(
+        (char*)a2, str_1419e36d8, (void*)a1->animationControl, 0);
+    return a1->hkReferencedObject::calcContentStatistics(a2, hkbGeneratorClass);
+}

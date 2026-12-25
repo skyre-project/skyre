@@ -1,0 +1,37 @@
+// name: bnet::User::GetText_Locked_141305590  // src: GUESS (confidence: medium) (under the shared lock at +8 reads a text of the data at +0x10)
+// sub_141305590: SRW-locked (shared) read of this+0x10 string via sub_141308c10, with default fallback.
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_141305590_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_141305590_a1 {
+    unsigned char _pad_0[0x8];
+    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    void* unk10;                        // 10
+};
+static_assert(sizeof(Struct_141305590_a1) == 0x18, "Struct_141305590_a1 layout");
+}
+extern "C" void bnet_SharedMutex_lock_shared();  // 141382200
+extern "C" void bnet_SharedMutex_unlock_shared();  // 141382260
+extern "C" void* bnet_Session_GetText_Locked_08c10(void*);  // 141308c10
+extern "C" char DAT_141b58020[];
+
+extern "C" const char* sub_141305590(void* a1) {
+    struct Guard {
+        void* p;
+        ~Guard() {
+            if (p) ((void (*)(void*))bnet_SharedMutex_unlock_shared)(p);
+        }
+    };
+    void* lk = ((Struct_141305590_a1*)a1)->unk08;
+    Guard g;
+    g.p = lk;
+    if (lk) ((void (*)(void*))bnet_SharedMutex_lock_shared)(lk);
+    void* ptr = ((Struct_141305590_a1*)a1)->unk10;
+    const char* v4;
+    if (ptr)
+        v4 = (const char*)bnet_Session_GetText_Locked_08c10(ptr);
+    else
+        v4 = str_Empty_19;
+    return v4;
+}

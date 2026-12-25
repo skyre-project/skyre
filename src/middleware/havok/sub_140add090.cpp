@@ -1,0 +1,19 @@
+// name: hkRefMember_At10::release_140add090  // src: GUESS (confidence: medium) (drops the counted object at +0x10 and sets it to null)
+// sub_140add090: if this->+0x10 is non-null, call sub_140aa2770 on it, then null the slot.
+
+namespace {
+// Struct_140add090_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140add090_a1 {
+    unsigned char _pad_0[0x10];
+    void* unk10;  // 10
+};
+static_assert(sizeof(Struct_140add090_a1) == 0x18, "Struct_140add090_a1 layout");
+}
+struct RefObj;
+extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
+extern "C" void sub_140add090(Struct_140add090_a1* a1) {
+    void* v2 = a1->unk10;
+    if (v2)
+        hkReferencedObject_RemoveReference((RefObj*)v2);
+    a1->unk10 = 0;
+}

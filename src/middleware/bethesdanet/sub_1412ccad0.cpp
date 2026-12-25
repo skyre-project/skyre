@@ -1,0 +1,34 @@
+// name: BSPlatform::CategoryTranslations::Request  // src: GUESS (confidence: medium) (if obj+0x30 is set return true; else invoke bnet::TitleStorage::Get with a stack functor and return (result != -1))
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_1412ccad0: if obj+0x30 is set return true; else invoke sub_14127bbb0 with a stack functor and return (result != -1).
+
+namespace {
+// Struct_1412ccad0_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1412ccad0_a1 {
+    unsigned char _pad_0[0x10];
+    void* unk10;  // 10
+    unsigned char _pad_18[0x18];
+    unsigned long long unk30;  // 30
+};
+static_assert(sizeof(Struct_1412ccad0_a1) == 0x38, "Struct_1412ccad0_a1 layout");
+}
+extern "C" unsigned long long bnet_TitleStorage_Get(void* p, unsigned int v, int r8, int r9, void* fn);  // 14127bbb0
+extern "C" char DAT_141ae0d58[];
+
+extern "C" bool sub_1412ccad0(Struct_1412ccad0_a1* self /* src: GUESS (medium) */) {
+    unsigned long long unk30 = self->unk30;
+    bool result = unk30 != 0;
+    if (unk30)
+        return result;
+    unsigned int v3 = *(unsigned int*)self;
+    void* callbackStorage[9];
+    callbackStorage[0] = DAT_141ae0d58;
+    callbackStorage[1] = self;
+    void* unk10 = self->unk10;
+    callbackStorage[7] = callbackStorage;
+    unsigned long long titleStorage = bnet_TitleStorage_Get(unk10, v3, 0, 0, callbackStorage);
+    bool wasStarted = result;
+    if (titleStorage != 0xFFFFFFFFFFFFFFFFull)
+        return true;
+    return wasStarted;
+}

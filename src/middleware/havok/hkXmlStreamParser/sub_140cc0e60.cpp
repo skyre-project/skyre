@@ -1,0 +1,34 @@
+// name: hkXmlStreamParser::getRealAttribute  // src: LE_MAP (?getRealAttribute@hkXmlStreamParser@@QBE?AW4hkResult@@PBDAAM@Z, Diaphora SE-LE pick (sharded run), its LE name = the FO4 name (exact key); FO4 side agrees: Diaphora SE-FO4 run 1)
+// Unwraps a double-quoted string span (begin/end pointers) and forwards to sub_140cc13d0; returns 1 on failure.
+#include <intrin.h>
+
+namespace {
+// Struct_140cc0e60_s: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140cc0e60_s {
+    void* unk00;                        // 00
+    void* unk08;                        // 08
+};
+static_assert(sizeof(Struct_140cc0e60_s) == 0x10, "Struct_140cc0e60_s layout");
+}
+
+extern "C" int hkXmlStreamParser_getValue(void* a1, void* a2, void* out);  // 140cc0d80
+extern "C" int ParseFloatFromStringSpan(void* span, void* a3);  // 140cc13d0
+
+struct Opaque_140cc0e60_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
+struct Opaque_140cc0e60_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
+struct Opaque_140cc0e60_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
+extern "C" int sub_140cc0e60(Opaque_140cc0e60_a1* a1, Opaque_140cc0e60_a2* a2, Opaque_140cc0e60_a3* a3) {
+    __m128i v = _mm_setzero_si128();
+    Struct_140cc0e60_s* s = (Struct_140cc0e60_s*)&v;
+    if (hkXmlStreamParser_getValue(a1, a2, &v))
+        return 1;
+    char* b = (char*)s->unk00;
+    if (*b != 0x22)
+        return 1;
+    char* e = (char*)s->unk08 - 1;
+    if (*e != 0x22)
+        return 1;
+    s->unk08 = e;
+    s->unk00 = b + 1;
+    return ParseFloatFromStringSpan(&v, a3);
+}

@@ -1,0 +1,315 @@
+// name: bnet::WinHttp::OpenRequest  // src: GUESS (confidence: high) (initializes a WinHttp request handle, configures client certs, timeouts, security options, headers, and status callback)
+// sub_1413de1f0: initializes a WinHttp request handle, configures client certs, timeouts, security options, headers, and status callback.
+#include <windows.h>
+#include <stdint.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_1413de1f0_it_2: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1413de1f0_it_2 {
+    unsigned char _pad_0[0x20];
+    unsigned short unk20;  // 20
+    unsigned char _pad_22[0x7E];
+    unsigned short unkA0;  // A0
+};
+static_assert(sizeof(Struct_1413de1f0_it_2) == 0xA2, "Struct_1413de1f0_it_2 layout");
+}
+
+namespace {
+// Struct_1413de1f0_it: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
+struct Struct_1413de1f0_it {
+    unsigned char _pad_0[0x10];
+    char* unk10;                        // 10
+    unsigned long long unk18;           // 18
+    unsigned char _pad_20[0x60];
+    void* unk80;  // 80
+    unsigned char _pad_88[0x8];
+    char* unk90;                        // 90
+    unsigned long long unk98;           // 98
+    unsigned char _pad_A0[0x1FA0];
+};
+static_assert(sizeof(Struct_1413de1f0_it) == 0x2040, "Struct_1413de1f0_it layout");
+}
+
+namespace {
+// Struct_1413de1f0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1413de1f0_a1 {
+    unsigned char _pad_0[0x3B0];
+    int unk3B0;  // 3B0
+    unsigned char _pad_3B4[0xFC4];
+    char* unk1378;                      // 1378
+    char* unk1380;                      // 1380
+    unsigned char _pad_1388[0x8];
+    unsigned long long unk1390;         // 1390
+    unsigned char unk1398[0x20400];     // 1398  src: SHAPE (embedded object: address only)
+    unsigned char unk21798;             // 21798
+    unsigned char _pad_21799[0x7];
+    unsigned long long unk217A0;        // 217A0
+    unsigned char unk217A8;             // 217A8
+    unsigned char _pad_217A9[0x7EF];
+    unsigned char unk21F98;  // 21F98
+    unsigned char _pad_21F99[0x7];
+};
+static_assert(sizeof(Struct_1413de1f0_a1) == 0x21FA0, "Struct_1413de1f0_a1 layout");
+}
+
+namespace {
+// Struct_1413de1f0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1413de1f0_a2 {
+    unsigned char _pad_0[0x8];
+    void* unk08;                        // 08
+    unsigned char unk10;                // 10
+    unsigned char _pad_11[0x7];
+};
+static_assert(sizeof(Struct_1413de1f0_a2) == 0x18, "Struct_1413de1f0_a2 layout");
+}
+
+namespace {
+// Struct_1413de1f0_v15: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1413de1f0_v15 {
+    unsigned char _pad_0[0x1A70];
+    char* unk1A70;  // 1A70
+};
+static_assert(sizeof(Struct_1413de1f0_v15) == 0x1A78, "Struct_1413de1f0_v15 layout");
+}
+
+namespace {
+// Struct_1413de1f0_v20: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1413de1f0_v20 {
+    unsigned char _pad_0[0x1A70];
+    char* unk1A70;  // 1A70
+};
+static_assert(sizeof(Struct_1413de1f0_v20) == 0x1A78, "Struct_1413de1f0_v20 layout");
+}
+
+extern "C" void bnet_Logger_Log_bnet_BdkMemoryLogT(void* a, const char* fmt, ...);  // 1412586a0
+extern "C" void bnet_ReportLog_bdk_memory(void* a, const char* fmt, ...);  // 1412586e0
+extern "C" bool bnet_Logger_GoesToReport(unsigned int a, unsigned int b);  // 14128c1a0
+extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
+extern "C" bool bnet_Logger_IsMuted(unsigned int a, unsigned int b);  // 14128c360
+extern "C" bool bnet_Logger_IsStarted();  // 14128c380
+extern "C" unsigned long long wcslen16(const unsigned short* s);  // 14128ebf0
+extern "C" unsigned long long bnet_GetGlobalContext();  // 1412fc5f0
+extern "C" void* bnet_FindClientCertificate(char* a1, long long* a2);  // 1412fc620
+extern "C" void* bnet_GetLibrarySettings(void);  // 1412fc810
+extern "C" void sub_1412fd790(char* a, char* b);
+extern "C" bool sub_1412fe130(char* a);
+extern "C" void FixedString_Append_dde60(long long* a1, const unsigned short* a2, unsigned long long a3);  // 1413dde60
+extern "C" long long bnet_ErrorFromLastWindowsError(void);  // 1413e2fc0
+
+extern "C" __declspec(dllimport) void* __stdcall WinHttpOpenRequest(
+    void* hConnect,
+    const wchar_t* pwszVerb,
+    const wchar_t* pwszObjectName,
+    const wchar_t* pwszVersion,
+    const wchar_t* pwszReferrer,
+    const wchar_t** ppwszAcceptTypes,
+    unsigned long dwFlags);
+extern "C" __declspec(dllimport) int __stdcall WinHttpCloseHandle(void* hInternet);
+extern "C" __declspec(dllimport) int __stdcall WinHttpSetOption(
+    void* hInternet,
+    unsigned long dwOption,
+    void* lpBuffer,
+    unsigned long dwBufferLength);
+extern "C" __declspec(dllimport) int __stdcall WinHttpSetTimeouts(
+    void* hInternet,
+    int nResolveTimeout,
+    int nConnectTimeout,
+    int nSendTimeout,
+    int nReceiveTimeout);
+extern "C" __declspec(dllimport) int __stdcall WinHttpAddRequestHeaders(
+    void* hRequest,
+    const wchar_t* lpszHeaders,
+    unsigned long dwHeadersLength,
+    unsigned long dwModifiers);
+extern "C" __declspec(dllimport) void* __stdcall WinHttpSetStatusCallback(
+    void* hInternet,
+    void* lpfnInternetCallback,
+    unsigned long dwNotificationFlags,
+    uintptr_t dwReserved);
+
+extern "C" unsigned int DAT_1420d5024;
+extern "C" const wchar_t* DAT_1420d61a0[];
+extern "C" const wchar_t* DAT_1420d6248;
+extern "C" unsigned long long DAT_143356368;
+extern "C" void (*DAT_143356370)(void*);
+
+namespace {
+struct HeaderFixedWString {
+    unsigned short* data;
+    unsigned short* end1;
+    unsigned short* cap;
+    unsigned long long len;
+    unsigned short buf[3024];
+
+    __forceinline HeaderFixedWString() {
+        data = nullptr;
+        cap = nullptr;
+        len = 0;
+        buf[0] = 0;
+        end1 = nullptr;
+    }
+
+    __forceinline ~HeaderFixedWString() {
+        if (data && g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr) {
+            g_bnet_ModDetails_dtor_ptr(data);
+        }
+    }
+};
+}  // namespace
+
+extern "C" long long sub_1413de1f0(
+    Struct_1413de1f0_a1* a1,
+    Struct_1413de1f0_a2* a2,
+    void* a3,
+    unsigned char a4,
+    void** a5) {
+    const wchar_t* verb = DAT_1420d61a0[a1->unk3B0];
+    void* hConnect = a2->unk08;
+    unsigned long dwFlags = ((unsigned long)a4 << 8) | (a2->unk10 != 0 ? 0x800000u : 0u);
+    const wchar_t* objName = (*(const wchar_t* (**)(char*))(*(unsigned long long*)a1 + 0x70))((char*)a1);
+
+    void* hReq = WinHttpOpenRequest(hConnect, verb, objName, nullptr, nullptr, nullptr, dwFlags);
+    *a5 = hReq;
+    if (!hReq) {
+        long long err = bnet_ErrorFromLastWindowsError();
+        if (*a5) {
+            WinHttpCloseHandle(*a5);
+        }
+        *a5 = nullptr;
+        return err;
+    }
+
+    if (a2->unk10 && !a1->unk21F98) {
+        char* v14 = (char*)bnet_GetLibrarySettings();
+        if (sub_1412fe130(v14)) {
+            long long certErr = 0;
+            Struct_1413de1f0_v15* v15 = (Struct_1413de1f0_v15*)bnet_GetGlobalContext();
+            void* certCtx = bnet_FindClientCertificate(v15->unk1A70, &certErr);
+            void* curHandle = *a5;
+            if (!certCtx) {
+                if (curHandle) {
+                    WinHttpCloseHandle(curHandle);
+                }
+                *a5 = nullptr;
+                return certErr;
+            }
+            if (!WinHttpSetOption(curHandle, 0x2Fu, certCtx, 0x28u)) {
+                certErr = bnet_ErrorFromLastWindowsError();
+                if (*a5) {
+                    WinHttpCloseHandle(*a5);
+                }
+                *a5 = nullptr;
+                return certErr;
+            }
+            Struct_1413de1f0_v20* v20 = (Struct_1413de1f0_v20*)bnet_GetGlobalContext();
+            sub_1412fd790(v20->unk1A70, (char*)certCtx);
+        }
+    }
+
+    if (a1->unk21798) {
+        if (!WinHttpSetTimeouts(*a5, -1, -1, -1, -1)) {
+            long long err = bnet_ErrorFromLastWindowsError();
+            if (*a5) {
+                WinHttpCloseHandle(*a5);
+            }
+            *a5 = nullptr;
+            return err;
+        }
+    } else if (a1->unk217A8) {
+        int timeout = a1->unk217A0;
+        if (!WinHttpSetTimeouts(*a5, -1, timeout, timeout, timeout)) {
+            long long err = bnet_ErrorFromLastWindowsError();
+            if (*a5) {
+                WinHttpCloseHandle(*a5);
+            }
+            *a5 = nullptr;
+            return err;
+        }
+    }
+
+    if ((*(bool (**)(char*))(*(unsigned long long*)a1 + 0x78))((char*)a1)) {
+        unsigned int secFlags = 0x3300;
+        WinHttpSetOption(*a5, 0x1Fu, &secFlags, 4u);
+    }
+
+    HeaderFixedWString hdrStr;
+    unsigned short* curData = nullptr;
+
+    char* begin = a1->unk1378;
+    char* end;
+    if (begin == a1->unk1380) {
+        begin = (char*)&a1->unk1398;
+        end = (char*)&a1->unk1398 + (a1->unk1390 * 0x2040ull);
+    } else {
+        end = begin + (a1->unk1390 * 0x2040ull);
+    }
+
+    for (Struct_1413de1f0_it* it = (Struct_1413de1f0_it*)begin; (char*)it != end;) {
+        hdrStr.len = 0;
+        hdrStr.buf[0] = 0;
+        hdrStr.end1 = curData;
+
+        const unsigned short* kPtr = *(const unsigned short**)it;
+        if ((((const char*)it->unk10 - (const char*)kPtr) >> 1) == 0) {
+            kPtr = &((Struct_1413de1f0_it_2*)it)->unk20;
+        }
+        FixedString_Append_dde60((long long*)&hdrStr, kPtr, it->unk18);
+
+        const wchar_t* sep = DAT_1420d6248;
+        if (sep) {
+            unsigned long long sepLen = wcslen16((const unsigned short*)sep);
+            FixedString_Append_dde60((long long*)&hdrStr, (const unsigned short*)sep, sepLen);
+        } else if (!bnet_Logger_IsMuted(g_BSPlatform_BNet_FillContentInfo_index, 3)) {
+            if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_BSPlatform_BNet_FillContentInfo_index) <= 3) {
+                bnet_Logger_Log_bnet_BdkMemoryLogT(
+                    (void*)3,
+                    "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.",
+                    "Appending FixedString with nullptr");
+            }
+            if (bnet_Logger_GoesToReport(3, g_BSPlatform_BNet_FillContentInfo_index)) {
+                bnet_ReportLog_bdk_memory(
+                    (void*)3,
+                    "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.",
+                    "Appending FixedString with nullptr");
+            }
+        }
+
+        const unsigned short* vPtr = (const unsigned short*)it->unk80;
+        if ((((const char*)it->unk90 - (const char*)vPtr) >> 1) == 0) {
+            vPtr = &((Struct_1413de1f0_it_2*)it)->unkA0;
+        }
+        FixedString_Append_dde60((long long*)&hdrStr, vPtr, it->unk98);
+
+        const wchar_t* hPtr = (const wchar_t*)hdrStr.buf;
+        if (((char*)hdrStr.cap - (char*)hdrStr.data) >> 1) {
+            hPtr = (const wchar_t*)hdrStr.data;
+        }
+
+        if (WinHttpAddRequestHeaders(*a5, hPtr, hdrStr.len, 0x10000000u) < 0) {
+            long long err = bnet_ErrorFromLastWindowsError();
+            if (*a5) {
+                WinHttpCloseHandle(*a5);
+            }
+            *a5 = nullptr;
+            return err;
+        }
+
+        ++it;
+        if ((char*)it == end) {
+            break;
+        }
+        curData = hdrStr.data;
+    }
+
+    if (WinHttpSetStatusCallback(*a5, a3, 0x97E0C00u, 0) == (void*)-1LL) {
+        long long err = bnet_ErrorFromLastWindowsError();
+        if (*a5) {
+            WinHttpCloseHandle(*a5);
+        }
+        *a5 = nullptr;
+        return err;
+    }
+
+    return 0;
+}

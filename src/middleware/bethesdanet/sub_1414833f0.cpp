@@ -1,0 +1,40 @@
+// name: bnet_std::Functional::CopyableCallable::Copy_1414833f0  // src: GUESS (confidence: medium) (copies the stored value into a new callable, in the caller's buffer when it fits, and returns it)
+// sub_1414833f0: moves a 16-byte pair out of sub_14147ed20's result into *a2, then runs the guard's deleter.
+#include <windows.h>
+
+namespace {
+// Struct_1414833f0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1414833f0_a1 {
+    unsigned char _pad_0[0x8];
+    void* unk08;  // 08
+};
+static_assert(sizeof(Struct_1414833f0_a1) == 0x10, "Struct_1414833f0_a1 layout");
+}
+
+struct Pair {
+    void* a;
+    void* b;
+};
+
+namespace {
+struct Out {
+    void* p;
+    void (*f)(void*);
+    ~Out() {
+        if (f) f(p);
+    }
+};
+}
+
+extern "C" Pair* bnet_std_Functional_ctor_7ed20(Out* out, void** in, void* a3, unsigned long long a4);  // 14147ed20
+
+extern "C" Pair* sub_1414833f0(Struct_1414833f0_a1* self /* src: GUESS (medium) */, Pair* out /* src: GUESS (medium) */, void* a3, unsigned long long a4) {
+    Out o;
+    void* unk08 = self->unk08;
+    Pair* functional = bnet_std_Functional_ctor_7ed20(&o, &unk08, a3, a4);
+    out->a = functional->a;
+    out->b = functional->b;
+    functional->a = 0;
+    functional->b = 0;
+    return out;
+}

@@ -1,0 +1,63 @@
+// name: bnet::Mods::ConvertContentVersion  // src: GUESS (confidence: high) (ConvertContentVersion: reads content_id/load_order and note_id.server/client into the record at a2)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// ConvertContentVersion: reads content_id/load_order and note_id.server/client into the record at a2.
+#include <windows.h>
+
+namespace {
+// Struct_1413ff420_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1413ff420_a2 {
+    unsigned char _pad_0[0x48];
+    unsigned char unk48[0x48];          // 48  src: SHAPE (embedded object: address only)
+    unsigned char unk90[0x8];           // 90  src: SHAPE (embedded object: address only)
+    unsigned char unk98[0x8];           // 98  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1413ff420_a2) == 0xA0, "Struct_1413ff420_a2 layout");
+}
+extern "C" char DAT_141b0f9e8[];
+extern "C" char DAT_141aed5f8[];
+extern "C" char DAT_141af2d38[];
+extern "C" char DAT_141b0fa00[];
+extern "C" char DAT_141b0fa10[];
+extern "C" void sub_141448b90_decl_unused();
+extern "C" unsigned char ReadJsonUInt64(void* p1, void* p2, void* p3, char p4, char p5);  // 141448b90
+extern "C" bool bnet_Json_ReadString_Required(unsigned long long* p1, unsigned long long p2, unsigned long long p3, char p4, char p5);  // 1413ee540: retail sets only al; callers test al
+extern "C" void bnet_JsonNode_ReadStringView(void* a, void* b, unsigned long long* out);  // 1413e71d0
+extern "C" void UnescapeJsonText_bf730(void* a, void* b);  // 1413bf730
+
+extern "C" void sub_1413ff420(void* object /* src: GUESS (low) */, Struct_1413ff420_a2* a2, void* a3, void* a4) {
+    // splitlocal_fix: retail stack record rsp+0x30..0x50 {v6 +0x0, v7 +0x8, v8 +0x10, v9 +0x18} as ONE object (were separate locals)
+    alignas(16) unsigned char slf_v6[0x0 + 0x20];
+    using slf_v6_t0 = void*;
+    slf_v6_t0& v6 = *reinterpret_cast<slf_v6_t0*>(slf_v6 + 0x0 + 0x0);
+    static_assert(sizeof(slf_v6_t0) <= 0x8, "splitlocal_fix: v6 overruns its retail slot");
+    using slf_v6_t1 = void*;
+    slf_v6_t1& curObject = *reinterpret_cast<slf_v6_t1*>(slf_v6 + 0x0 + 0x8);
+    static_assert(sizeof(slf_v6_t1) <= 0x8, "splitlocal_fix: v7 overruns its retail slot");
+    using slf_v6_t2 = void* volatile;
+    slf_v6_t2& errorSlot = *reinterpret_cast<slf_v6_t2*>(slf_v6 + 0x0 + 0x10);
+    static_assert(sizeof(slf_v6_t2) <= 0x8, "splitlocal_fix: v8 overruns its retail slot");
+    using slf_v6_t3 = void* volatile;
+    slf_v6_t3& requestSlot = *reinterpret_cast<slf_v6_t3*>(slf_v6 + 0x0 + 0x18);
+    static_assert(sizeof(slf_v6_t3) <= 0x8, "splitlocal_fix: v9 overruns its retail slot");
+    errorSlot = a3;
+    requestSlot = a4;
+    v6 = DAT_141b0f9e8;
+    curObject = object;
+    void* v10[5];
+    v10[0] = DAT_141b0f9e8;
+    v10[1] = object;
+    v10[2] = a3;
+    v10[3] = a4;
+    if (bnet_Json_ReadString_Required((unsigned long long*)&v6, (unsigned long long)DAT_141aed5f8,
+                                      (unsigned long long)&a2->unk98, 0, 0) &&
+        ReadJsonUInt64(v10, DAT_141af2d38, &a2->unk90, 0, 0)) {
+        v6 = nullptr;
+        curObject = 0;
+        if (!((unsigned (*)(void*, void*, unsigned long long*))bnet_JsonNode_ReadStringView)(object, DAT_141b0fa00, (unsigned long long*)&v6))
+            UnescapeJsonText_bf730(&v6, a2);
+        v6 = nullptr;
+        curObject = 0;
+        if (!((unsigned (*)(void*, void*, unsigned long long*))bnet_JsonNode_ReadStringView)(object, DAT_141b0fa10, (unsigned long long*)&v6))
+            UnescapeJsonText_bf730(&v6, &a2->unk48);
+    }
+}

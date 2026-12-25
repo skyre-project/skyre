@@ -1,0 +1,36 @@
+// name: MenuCursorState  // src: GUESS (confidence: medium) (Haiku naming from its users' functions and variables); placeholder was Struct_1405b7c80
+// MenuCursorState -- a plain struct, found by its use: the same objects reach
+// variables of 9 functions; fields as the code accesses
+// them (unk<offset>), sizeof is the known prefix.
+// src: SHAPE (access shapes of 9 functions, 10 unified variables; no class identity)
+// First generated from CommonLib-based layout data; hand-maintained since
+#pragma once
+#include <stddef.h>
+#include <stdint.h>
+#include "types/_nested.h"
+
+
+struct MenuCursorState {
+    unsigned char _pad_0[0x4];
+    float cursorX;                            // 04  // src: GUESS (confidence: medium) +0x4 (old: unk04)
+    float cursorY;                            // 08  // src: GUESS (confidence: medium) +0x8 (old: unk08)
+    float unk0C;                              // 0C
+    float unk10;                              // 10
+    float unk14;                              // 14
+    float unk18;                              // 18
+    float unk1C;                              // 1C
+    unsigned char _pad_20[0x8];
+    float unk28;                              // 28
+    int32_t cursorVisible;                    // 2C  std::int32_t  // src: GUESS (confidence: medium) +0x2C (old: unk2C)
+};
+
+static_assert(sizeof(MenuCursorState) == 0x30, "MenuCursorState layout");
+static_assert(offsetof(MenuCursorState, cursorX) == 0x04, "MenuCursorState layout");
+static_assert(offsetof(MenuCursorState, cursorY) == 0x08, "MenuCursorState layout");
+static_assert(offsetof(MenuCursorState, unk0C) == 0x0C, "MenuCursorState layout");
+static_assert(offsetof(MenuCursorState, unk10) == 0x10, "MenuCursorState layout");
+static_assert(offsetof(MenuCursorState, unk14) == 0x14, "MenuCursorState layout");
+static_assert(offsetof(MenuCursorState, unk18) == 0x18, "MenuCursorState layout");
+static_assert(offsetof(MenuCursorState, unk1C) == 0x1C, "MenuCursorState layout");
+static_assert(offsetof(MenuCursorState, unk28) == 0x28, "MenuCursorState layout");
+static_assert(offsetof(MenuCursorState, cursorVisible) == 0x2C, "MenuCursorState layout");

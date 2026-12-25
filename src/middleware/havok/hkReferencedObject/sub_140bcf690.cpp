@@ -1,0 +1,94 @@
+// name: BShkbAnimationGraph::HasEvent  // src: GUESS (confidence: low) (under an allocation tag looks a name up in the table at +0x200 and asks an object about it)
+// sub_140bcf690: TLS-tagged hash lookup on a1->[0x200] table, then virtual dispatch; returns bool.
+#include "types/ahkpWorld.h"
+#include "types/BShkbHkxDB__ProjectDBData.h"
+#include "types/bhkSerializable.h"
+#include "types/Struct_140bcf570.h"
+#include "types/hkbBehaviorGraph.h"
+#include "types/BShkbAnimationGraph.h"
+#include <intrin.h>
+#include <string.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140bcf690_bucket: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140bcf690_bucket {
+    unsigned char _pad_0[0x18];
+    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140bcf690_bucket) == 0x20, "Struct_140bcf690_bucket layout");
+}
+
+namespace {
+// Struct_140bcf690_e: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140bcf690_e {
+    unsigned long long unk00;           // 00
+    unsigned int unk08;                 // 08
+    unsigned char _pad_C[0x4];
+    unsigned long long unk10;  // 10
+};
+static_assert(sizeof(Struct_140bcf690_e) == 0x18, "Struct_140bcf690_e layout");
+}
+
+extern "C" unsigned int DAT_14369a278;
+
+extern "C" char* hkbContext_ctor(char* a, char* b, char* c, char* d, unsigned long long e);  // 140acae30
+extern "C" void BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
+
+namespace {
+struct TagScope {
+    unsigned* slot;
+    unsigned old;
+    TagScope(unsigned* s, unsigned v) : slot(s), old(*s) { *s = v; }
+    ~TagScope() { *slot = old; }
+};
+}
+
+extern "C" bool sub_140bcf690(BShkbAnimationGraph* self, unsigned long long* a2) {
+    char** tlsArr = (char**)__readgsqword(0x58);
+    unsigned* slot = (unsigned*)(tlsArr[g_tls_index] + 0x768);
+    TagScope tag(slot, 0x3a);
+    bool v6 = false;
+    hkbBehaviorGraph* a = self->behaviorGraph;
+    if (a && a->isActive) {
+        BShkbHkxDB__ProjectDBData* d = self->projectDBData;
+        if (d && d->projectData) {
+            unsigned v19;
+            BSCRC32_CRC_8Bytes(&v19, *a2);
+            Struct_140bcf690_bucket* bucket = (Struct_140bcf690_bucket*)d->unkC8;
+            if (bucket) {
+                Struct_140bcf690_e* e = &((Struct_140bcf690_e*)bucket)[(v19 & (unsigned)(d->unkAC - 1))];
+                if (e->unk10) {
+                    while (e->unk00 != *a2) {
+                        e = (Struct_140bcf690_e*)e->unk10;
+                        if ((unsigned long long)e == (unsigned long long)d->unkB8)
+                            return v6;
+                    }
+                    unsigned v11 = e->unk08;
+                    ahkpWorld* v13;
+                    bhkSerializable* r12 = (bhkSerializable*)self->physicsWorld;
+                    if (r12)
+                        v13 = r12->GetWorld2();
+                    else
+                        v13 = 0;
+                    char buf[120];
+                    hkbContext_ctor(buf, (char*)&self->characterInstance, (char*)v13, 0, 0);
+                    hkbBehaviorGraph* v14 = self->behaviorGraph;
+                    // ONE 0x18-byte event record (retail rsp+0x38: id; +0x40: payload, sender = 0), was two locals
+                    struct {
+                        unsigned id;
+                        unsigned pad;
+                        unsigned long long payload;
+                        unsigned long long sender;
+                    } ev;
+                    ev.id = v11;
+                    ev.payload = 0;
+                    ev.sender = 0;
+                    ((void (*)(hkbBehaviorGraph*, void*, void*))(*(const hkbBehaviorGraph_vtbl**)v14)->handleEvent)(v14, buf, &ev);
+                    v6 = buf[0x30] != 0;
+                }
+            }
+        }
+    }
+    return v6;
+}

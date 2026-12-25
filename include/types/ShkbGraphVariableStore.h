@@ -1,0 +1,48 @@
+// name: ShkbGraphVariableStore  // src: GUESS (confidence: medium) (Haiku naming from its users' functions and variables); placeholder was Struct_140bd0660
+// ShkbGraphVariableStore -- a plain struct, found by its use: the same objects reach
+// variables of 16 functions; fields as the code accesses
+// them (unk<offset>), sizeof is the known prefix.
+// src: SHAPE (access shapes of 16 functions, 20 unified variables; no class identity)
+// First generated from CommonLib-based layout data; hand-maintained since
+#pragma once
+#include <stddef.h>
+#include <stdint.h>
+#include "types/_nested.h"
+
+
+struct ShkbGraphVariableStore {
+    unsigned char _pad_0[0x40];
+    void* unk40;                              // 40
+    unsigned char _pad_48[0x8];
+    uint32_t unk50;                           // 50  std::uint32_t
+    unsigned char _pad_54[0xC];
+    void* unk60;                              // 60
+    uint32_t unk68;                           // 68  std::uint32_t
+    unsigned char _pad_6C[0x10];
+    uint32_t entryCount;                      // 7C  std::uint32_t  // src: GUESS (confidence: medium) +0x7C (old: unk7C)
+    unsigned char _pad_80[0x8];
+    void* entries;                            // 88  // src: GUESS (confidence: medium) +0x88 (old: unk88)
+    unsigned char _pad_90[0x8];
+    void* valueArray;                         // 98  // src: GUESS (confidence: medium) +0x98 (old: unk98)
+    uint8_t unkA0[144];                       // A0  std::uint8_t [0x90]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)
+    void* unk130;                             // 130
+    unsigned char _pad_138[0x8];
+    uint32_t unk140;                          // 140  std::uint32_t
+    unsigned char _pad_144[0x2C];
+    void* unk170;                             // 170
+    void* unk178;                             // 178
+};
+
+static_assert(sizeof(ShkbGraphVariableStore) == 0x180, "ShkbGraphVariableStore layout");
+static_assert(offsetof(ShkbGraphVariableStore, unk40) == 0x40, "ShkbGraphVariableStore layout");
+static_assert(offsetof(ShkbGraphVariableStore, unk50) == 0x50, "ShkbGraphVariableStore layout");
+static_assert(offsetof(ShkbGraphVariableStore, unk60) == 0x60, "ShkbGraphVariableStore layout");
+static_assert(offsetof(ShkbGraphVariableStore, unk68) == 0x68, "ShkbGraphVariableStore layout");
+static_assert(offsetof(ShkbGraphVariableStore, entryCount) == 0x7C, "ShkbGraphVariableStore layout");
+static_assert(offsetof(ShkbGraphVariableStore, entries) == 0x88, "ShkbGraphVariableStore layout");
+static_assert(offsetof(ShkbGraphVariableStore, valueArray) == 0x98, "ShkbGraphVariableStore layout");
+static_assert(offsetof(ShkbGraphVariableStore, unkA0) == 0xA0, "ShkbGraphVariableStore layout");
+static_assert(offsetof(ShkbGraphVariableStore, unk130) == 0x130, "ShkbGraphVariableStore layout");
+static_assert(offsetof(ShkbGraphVariableStore, unk140) == 0x140, "ShkbGraphVariableStore layout");
+static_assert(offsetof(ShkbGraphVariableStore, unk170) == 0x170, "ShkbGraphVariableStore layout");
+static_assert(offsetof(ShkbGraphVariableStore, unk178) == 0x178, "ShkbGraphVariableStore layout");

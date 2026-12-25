@@ -1,0 +1,179 @@
+// name: GHashSetBase<GStringLH_HashNode<GASMovieClipLoader::ProgressDesc>>::setRawCapacity  // src: GUESS (confidence: medium) (frees the table for 0, else makes one of the next power of two and puts the entries in again)
+// sub_140d86680 -- rehash/resize a string-keyed hash table (open chaining inside the slot array,
+// "Brent" style: entry i = base+0x10+0x20*i {+0 next, +8 natural index, +0x10 key (tagged string ptr),
+// +0x18 value}; header {+0 count, +8 mask}; -2 = empty, -1 = end of chain).
+//   a1 = table holder (*a1 = table), a2 = allocator tag, a3 = new capacity (0 = just clear and free).
+// Capacity = 1 << (int)(logf((float)(a3-1)) / ln2 + 1.0f), min 8.  Every live entry is re-inserted
+// (hash = sub_140cfe240(chars, len & 0x7fff..., 0x1505)), the old key's string refcount (buf+8) is dropped
+// (freed through the MemoryManager vfunc +0x60 on 0), then the old table is freed (+0x60, 3rd arg 0x7fff..).
+#include "types/GString__DataDesc.h"
+#include "types/Struct_140d854c0.h"
+#include "types/GMemoryHeap.h"
+#include <math.h>
+#include <intrin.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140d86680_old: the fields this code uses; src: SHAPE (2 accesses, class not known)
+struct Struct_140d86680_old {
+    unsigned char _pad_0[0x10];
+    unsigned long long unk10;  // 10
+};
+}
+
+namespace {
+// Struct_140d86680_t: the fields this code uses; src: SHAPE (3 accesses, class not known)
+struct Struct_140d86680_t {
+    unsigned char _pad_0[0x10];
+    unsigned long long unk10;  // 10
+    unsigned char _pad_18[0x8];
+    unsigned long long unk20;  // 20
+};
+}
+
+namespace {
+// Struct_140d86680_e: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140d86680_e {
+    unsigned char _pad_0[0x10];
+    unsigned long long unk10;           // 10
+    unsigned long long unk18;           // 18
+    unsigned char _pad_20[0x8];
+    unsigned long long unk28;  // 28
+};
+static_assert(sizeof(Struct_140d86680_e) == 0x30, "Struct_140d86680_e layout");
+}
+
+namespace {
+// Struct_140d86680_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140d86680_slot {
+    unsigned long long unk00;           // 00
+    unsigned long long unk08;           // 08
+};
+static_assert(sizeof(Struct_140d86680_slot) == 0x10, "Struct_140d86680_slot layout");
+}
+
+extern "C" unsigned long long GString_BernsteinHashFunctionCIS(const void* p, unsigned long long len, unsigned int seed);  // 140cfe240
+extern "C" unsigned long long GStringLH_CopyConstructHelper(unsigned long long* out, unsigned long long* src);  // 140cfe4b0
+extern "C" void GString_assign_fd1f0(unsigned long long* self, unsigned long long* src);  // 140cfd1f0
+extern "C" long long sub_140d854c0(long long* a1);
+extern "C" void BSTHashMap_CheckAndGrow_857b0(unsigned long long** tbl, unsigned long long a2);  // 140d857b0
+extern "C" GMemoryHeap* DAT_143275ae0;
+
+namespace {
+inline unsigned long long* E(unsigned long long* base, unsigned long long i) {
+    return (unsigned long long*)((char*)base + (i << 5));
+}
+typedef void (*MmFree)(void* mm, unsigned long long p, unsigned long long z);
+typedef unsigned long long* (*MmAlloc)(void* mm, unsigned long long tag, unsigned long long size, int* flags);
+
+inline void releaseKey(unsigned long long key) {
+    unsigned long long p = key & ~3ULL;
+    if (_InterlockedExchangeAdd(&((GString__DataDesc*)p)->RefCount, -1) == 1) {
+        void* mm = GMemory_pGlobalHeap;
+        (*(MmFree*)(*(char**)mm + 0x60))(mm, p, 0);
+    }
+}
+}
+
+extern "C" long long sub_140d86680(unsigned long long* a1, unsigned long long a2, unsigned long long a3) {
+    if (a3) {
+        unsigned long long cap;
+        if (a3 >= 8) {
+            unsigned long long x = a3 - 1;
+            float f = (float)(long long)x;
+            if ((long long)x < 0)
+                f = f + 1.8446744e19f;
+            cap = 1ULL << (int)((logf(f) / 0.69314718f) + 1.0f);
+        } else {
+            cap = 8;
+        }
+        int flags = 2;
+        void* mm = GMemory_pGlobalHeap;
+        Struct_140d854c0* v35 = (Struct_140d854c0*)(*(MmAlloc*)(*(char**)mm + 0x70))(mm, a2, (cap << 5) + 0x10, &flags);
+        v35->unk00 = 0;
+        v35->unk08 = cap - 1;
+        for (unsigned long long k = 0; k != cap; ++k)
+            E((unsigned long long*)v35, k)
+            [2] = 0xFFFFFFFFFFFFFFFEULL;
+
+        if (*a1) {
+            unsigned long long off = 0;
+            unsigned long long left = ((unsigned long long*)*a1)[1] + 1;
+            do {
+                char* old = (char*)*a1;
+                if (((Struct_140d86680_old*)((char*)old + off))->unk10 != 0xFFFFFFFFFFFFFFFEULL) {
+                    Struct_140d86680_slot* slot = (Struct_140d86680_slot*)(old + off + 0x20);
+                    GString__DataDesc* sp = (GString__DataDesc*)(slot->unk00 & ~3ULL);
+                    unsigned long long h = GString_BernsteinHashFunctionCIS(&sp->Data[0], *(unsigned long long*)sp & 0x7FFFFFFFFFFFFFFFULL, 0x1505);
+                    BSTHashMap_CheckAndGrow_857b0((unsigned long long**)&v35, a2);
+                    unsigned long long b = v35->unk08 & h;
+                    ++v35->unk00;
+                    Struct_140d854c0* base = v35;
+                    Struct_140d86680_e* e = (Struct_140d86680_e*)E((unsigned long long*)base, b);
+                    unsigned long long link = e->unk10;
+                    if (link == 0xFFFFFFFFFFFFFFFEULL) {
+                        e->unk10 = 0xFFFFFFFFFFFFFFFFULL;
+                        GStringLH_CopyConstructHelper((unsigned long long*)e + 4, (unsigned long long*)slot);
+                        e->unk28 = slot->unk08;
+                    } else {
+                        unsigned long long f = b;
+                        do {
+                            f = base->unk08 & (f + 1);
+                        } while (E((unsigned long long*)base, f)[2] != 0xFFFFFFFFFFFFFFFEULL);
+                        Struct_140d86680_e* fe = (Struct_140d86680_e*)E((unsigned long long*)base, f);
+                        if (e->unk18 == b) {
+                            fe->unk10 = link;
+                            fe->unk18 = e->unk18;
+                            GStringLH_CopyConstructHelper((unsigned long long*)fe + 4, (unsigned long long*)e + 4);
+                            fe->unk28 = e->unk28;
+                            GString_assign_fd1f0((unsigned long long*)e + 4, (unsigned long long*)slot);
+                            e->unk28 = slot->unk08;
+                            e->unk10 = f;
+                        } else {
+                            unsigned long long* pl = &E((unsigned long long*)base, e->unk18)[2];
+                            while (*pl != b)
+                                pl = &E((unsigned long long*)base, *pl)[2];
+                            fe->unk10 = link;
+                            fe->unk18 = e->unk18;
+                            GStringLH_CopyConstructHelper((unsigned long long*)fe + 4, (unsigned long long*)e + 4);
+                            fe->unk28 = e->unk28;
+                            *pl = f;
+                            GString_assign_fd1f0((unsigned long long*)e + 4, (unsigned long long*)slot);
+                            e->unk28 = slot->unk08;
+                            e->unk10 = 0xFFFFFFFFFFFFFFFFULL;
+                        }
+                    }
+                    e->unk18 = b;
+                    releaseKey(slot->unk00);
+                    ((Struct_140d86680_old*)((char*)old + off))->unk10 = 0xFFFFFFFFFFFFFFFEULL;
+                }
+                off += 0x20;
+                --left;
+            } while (left);
+            GMemoryHeap* mm2 = GMemory_pGlobalHeap;
+            (*(MmFree*)(*(char**)mm2 + 0x60))(mm2, *a1, 0x7FFFFFFFFFFFFFFFULL);
+        }
+        *a1 = (unsigned long long)v35;
+        v35 = 0;
+        return sub_140d854c0((long long*)&v35);
+    }
+    long long result = *a1;
+    if (result) {
+        unsigned long long off = 0;
+        unsigned long long left = ((unsigned long long*)result)[1] + 1;
+        do {
+            char* t = (char*)*a1;
+            if (((Struct_140d86680_t*)((char*)t + off))->unk10 != 0xFFFFFFFFFFFFFFFEULL) {
+                releaseKey(((Struct_140d86680_t*)((char*)t + off))->unk20);
+                ((Struct_140d86680_t*)((char*)t + off))->unk10 = 0xFFFFFFFFFFFFFFFEULL;
+            }
+            off += 0x20;
+            --left;
+        } while (left);
+        void* mm = GMemory_pGlobalHeap;
+        ((GMemoryHeap*)mm)->vtbl->Free((GMemoryHeap*)mm, (void*)(*a1));
+        *a1 = 0;
+        result = 0;
+    }
+    return result;
+}

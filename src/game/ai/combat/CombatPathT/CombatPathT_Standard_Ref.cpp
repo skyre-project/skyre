@@ -1,0 +1,130 @@
+// CombatPathT_Standard_Ref -- class file (docs/code-layout.md): methods REHOMED from src/game/ai/combat/CombatPathT/CombatPathT.cpp by our tools:
+// retail proves their `this` is a CombatPathT_Standard_Ref (it reaches members CombatPathT_Standard_Ref has beyond its CombatPathT part, or passes
+// `this` to such a method). Methods of CombatPathT's class files keep their address tags and SKD_FN markers.
+#include "types/NiRefObject.h"
+#include "polymorphic_object.h"
+#include "types/MemoryManager.h"
+#include "types/BGSSaveGameBuffer.h"
+#include "types/CombatPath.h"
+#include "types/CombatPathT.h"
+#include "types/BGSLoadGameBuffer.h"
+#include <intrin.h>
+#include <windows.h>
+#include <stddef.h>
+#include "types/BSPathingRequest.h"
+#include "types/PathingRequestFlyOrbit.h"
+#include <stdint.h>
+#include "types/PathingRequestFlyAction.h"
+#include "types/Actor.h"
+#include "types/CombatPathingRequestAdapter.h"
+#include "types/CombatPathT_Standard_Ref.h"
+#include "types/CombatPathDestinationRef.h"
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_CombatPathT_Standard_Ref_request: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_CombatPathT_Standard_Ref_request {
+    unsigned char _pad_0[0x8];
+    unsigned char unk08[0x8];  // 08
+};
+}
+struct BGSLoadGameBuffer;
+struct BGSSaveGameBuffer;
+
+namespace {
+// Struct_1408eab60_p: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1408eab60_p {
+    unsigned char _pad_0[0x8];
+    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1408eab60_p) == 0x10, "Struct_1408eab60_p layout");
+}
+extern "C" void CombatPath_Queue(void* self);  // 1408d8fd0
+extern "C" void CombatPath_dtor_d8c20(CombatPath* p1, void* p2, void* p3, void* p4);  // 1408d8c20
+extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
+extern "C" void sub_1408f0eb0(void* self, BGSSaveGameBuffer* w);
+extern "C" void sub_1408f0c90(void* slot, BGSLoadGameBuffer* src);
+extern "C" void* DAT_143254a80;
+extern "C" unsigned char CombatPathManager_QueueRequest(void* g, void* self, void* out);  // 1408dc9d0
+extern "C" void CombatPathT_Save(void* self, BGSSaveGameBuffer* stream);  // 1408dbf70
+extern "C" void CombatPathDestinationRef_LoadGame(void* self, BGSLoadGameBuffer* r);  // 1408dbfe0
+extern "C" char sub_1408da4d0(void* p);
+namespace {
+struct RefGuard {
+    void* p;
+    ~RefGuard() {
+        if (p && _InterlockedExchangeAdd((volatile long*)&((NiRefObject*)p)->_refCount, -1) == 1) {
+            ((PolymorphicObject*)p)->DeletingDtor(1);
+        }
+    }
+};
+}
+extern "C" char DAT_141969ba8[];
+
+// sub_1408eaa50  name: CombatPathT<CombatPathRequestStandard,CombatPathDestinationRef>::SaveGame  // src: LE_MAP (by vtable slot, confidence: high: slot 0x3 of CombatObject; the LE vtable of the class has the same number of slots and this function there; 47 of 47 other sourced functions in this slot have the name)
+// sub_1408eaa50: calls sub_1408d9cf0 on self, sub_1408f0eb0 on self+0x38, then tail-returns sub_1408dbf70 on self+0x48.
+void* CombatPathT_Standard_Ref::SaveGame_1408eaa50(BGSSaveGameBuffer* buf /* src: GUESS (medium) */) {
+    SKD_FN(1408eaa50);
+    ((CombatPath*)this)->CombatPath::SaveGame(buf);
+    sub_1408f0eb0(&this->request, buf);
+    // Result of the last sub-call is returned directly (tail call).
+    return ((void* (*)(char* self, BGSSaveGameBuffer* w))CombatPathT_Save)((char*)&this->unk48, buf);
+}
+// sub_1408eaa90  name: CombatPathT<CombatPathRequestStandard,CombatPathDestinationRef>::LoadGame  // src: LE_MAP (by vtable slot, confidence: high: slot 0x4 of CombatObject; the LE vtable of the class has the same number of slots and this function there; 48 of 48 other sourced functions in this slot have the name)
+// sub_1408eaa90: init three sub-objects, then conditionally call sub_1408d8fd0 when state==6
+void* CombatPathT_Standard_Ref::LoadGame_1408eaa90(BGSLoadGameBuffer* r /* src: GUESS (low) */) {
+    SKD_FN(1408eaa90);
+    // base class load first
+    ((CombatPath*)this)->CombatPath::LoadGame(r);
+    sub_1408f0c90(&this->request, r);
+    CombatPathDestinationRef_LoadGame(&this->unk48, r);
+    // state word at +0x14 is a byte array in the header, so read it as int as the original does
+    if ((int)this->state == 6) {
+        CombatPath_Queue(this);
+    }
+    return 0;
+}
+// sub_1408eaae0  name: CombatPathT<CombatPathRequestStandard,CombatPathDestinationRef>::UpdateDestination  // src: LE_MAP (by vtable slot, confidence: high: slot 0x6 of CombatPath; the LE vtable of the class has the same number of slots and this function there; 4 of 4 other sourced functions in this slot have the name)
+// sub_1408eaae0: dispatch on sub_1408dbeb0 result; case 0 sets [+0x14]=5, case 1 runs da4d0 then d9000
+int CombatPathT_Standard_Ref::Update_1408eaae0() {
+    SKD_FN(1408eaae0);
+    // result is 0-based: 0 = case 0, 1 = case 1
+    int dispatch = ((CombatPathDestinationRef*)((CombatPath*)&this->unk48))->Update((CombatPath*)this) - 1;  // src: GUESS (medium)
+    if (dispatch) {
+        if (dispatch == 1) {
+            sub_1408da4d0(this);
+            ((CombatPath*)this)->Start();  // CombatPath::Start
+        }
+    } else {
+        this->state = 5;
+    }
+    return dispatch;  // src: GUESS (low)
+}
+// sub_1408eab60  name: CombatPathT<CombatPathRequestStandard,CombatPathDestinationRef>::QueueRequest  // src: LE_MAP (by vtable slot, confidence: high: slot 0xa of CombatPath; the LE vtable of the same class and base has the same number of slots (13) and this function there)
+// sub_1408eab60: copies refcounted ptr at this+0x38, calls sub_1408dc9d0 with it, releases the ref, returns the call's bool.
+unsigned int CombatPathT_Standard_Ref::ProcessHeldTargetRef() {
+    SKD_FN(1408eab60);
+    RefGuard guard;  // src: GUESS (medium) holds a temporary ref to the object at +0x38
+    guard.p = this->request;
+    if (guard.p)
+        _InterlockedIncrement((volatile long*)((Struct_1408eab60_p*)guard.p)->unk08);
+    bool callResult = ((bool (*)(void*, void*, void**))CombatPathManager_QueueRequest)(CombatPathManager_pInstance, this, &guard.p);  // src: GUESS (medium) result of the helper call
+    return (unsigned int)(bool)(callResult);
+}
+// sub_1408eabf0  name: CombatPathT<CombatPathRequestStandard,CombatPathDestinationRef>::`scalar deleting destructor'  // src: LE_MAP (??_G?$CombatPathT@VCombatPathRequestStandard@@VCombatPathDestinationRef@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$CombatPathT@VCombatPathRequestStandard@@VCombatPathDestinationRef@@)
+// Scalar deleting dtor for CombatPathT<CombatPathRequestStandard,CombatPathDestinationRef>.
+long long CombatPathT_Standard_Ref::Destruct_1408eabf0(char deleteFlags /* src: GUESS (high) */) {
+    SKD_FN(1408eabf0);
+    // Install this class's vtable before tearing down members.
+    (*(void**)this) = CombatPathT_CombatPathRequestStandard_CombatPathDestinationRef_vftable;
+    ((CombatPath*)this)->Stop();
+    char* sharedObj = (char*)this->request;  // src: GUESS (medium)
+    // Drop one reference; the last owner also runs the object's deleting dtor.
+    if (sharedObj && _InterlockedExchangeAdd((volatile long*)&((Struct_CombatPathT_Standard_Ref_request*)sharedObj)->unk08[0], -1) == 1)
+        ((PolymorphicObject*)sharedObj)->DeletingDtor(1);
+    ((void (*)(char*))CombatPath_dtor_d8c20)((char*)this);
+    // Bit 0 requests freeing the memory block (size 0x78).
+    if ((deleteFlags & 1) != 0)
+        operator_delete_sized(this, 0x78);
+    return (long long)this;
+}

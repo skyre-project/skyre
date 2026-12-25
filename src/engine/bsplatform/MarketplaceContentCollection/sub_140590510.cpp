@@ -1,0 +1,81 @@
+// name: MarketplaceContentCollection::GetContentPath  // src: GUESS (confidence: low) (reads string at self+0x20 with default fallback, builds a buffer, outputs into a2, dispatches event )
+// locals: src: GUESS (confidence: medium) (named from their use)
+// Reconstructed sub_140590510: default-or-self string init, container fill, optional free with size check, buffer dtor.
+#include "global_names.h"  // global names
+struct MarketplaceContentCollection;
+
+namespace {
+// Struct_140590510_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140590510_self {
+    unsigned char _pad_0[0x20];
+    void* unk20;  // 20
+};
+static_assert(sizeof(Struct_140590510_self) == 0x28, "Struct_140590510_self layout");
+}
+
+namespace {
+// Struct_140590510_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140590510_a2 {
+    unsigned char _pad_0[0xB0];
+    unsigned int unkB0;                 // B0
+    unsigned int unkB4;                 // B4
+    void* unkB8;                        // B8
+    unsigned char _pad_C0[0x8];
+    void* unkC8;  // C8
+};
+static_assert(sizeof(Struct_140590510_a2) == 0xD0, "Struct_140590510_a2 layout");
+}
+extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
+extern "C" long long vector_void_ptr_Emplace_reallocate(void* v, void* where, void* val);  // 14011a950
+extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
+extern "C" void sub_1415bb460(unsigned int code, void* arg2, unsigned int arg3);
+extern "C" void MarketplaceContentCollection_dtor_bfad0(void* self) noexcept;  // 1415bfad0
+extern "C" void sub_14058bd60(void* a, void* b);
+extern "C" char* sub_1415bfca0(void* a, void* b);
+extern "C" bool MarketplaceContentCollection_TryActivateContent(MarketplaceContentCollection* a);  // 1415be1d0
+extern "C" void _invalid_parameter_noinfo_noreturn();
+extern "C" char DAT_141b58020[];
+
+namespace {
+struct Buf264 {
+    char d[264];
+    ~Buf264() { MarketplaceContentCollection_dtor_bfad0(d); }
+};
+}
+
+extern "C" void sub_140590510(Struct_140590510_self* self, Struct_140590510_a2* object /* src: GUESS (low) */) {
+    Buf264 record;
+    struct {
+        long long a;
+        long long b;
+        long long c;
+    } v7;
+    void* content;
+    const char* unk20 = str_Empty_19;
+    if (self->unk20)
+        unk20 = (const char*)self->unk20;
+    (*(void (**)(void*))(*(char**)self + 0x38))(self);
+    content = &v7;
+    v7.a = 0;
+    *(unsigned*)&v7.b = 0;
+    BSString_Set_0d710(&v7, unk20, 0);
+    sub_1415bfca0(record.d, &v7);
+    if (MarketplaceContentCollection_TryActivateContent((MarketplaceContentCollection*)record.d)) {
+        sub_14058bd60(object, record.d);
+        v7.a = 0;
+        v7.b = 0;
+        v7.c = 0;
+        content = record.d;
+        vector_void_ptr_Emplace_reallocate(&v7, nullptr, &content);
+        sub_1415bb460(0x3B, &v7, 0);
+        long long v5 = v7.a;
+        if (v7.a) {
+            if ((unsigned long long)(8 * ((v7.c - v7.a) >> 3)) >= 0x1000) {
+                v5 = *(long long*)(v7.a - 8);
+                if ((unsigned long long)(v7.a - v5 - 8) > 0x1F)
+                    _invalid_parameter_noinfo_noreturn();
+            }
+            ((void (*)(long long))operator_delete_sized)(v5);
+        }
+    }
+}

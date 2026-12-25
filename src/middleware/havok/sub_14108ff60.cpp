@@ -1,0 +1,88 @@
+// name: hkMalleableConstraintCinfo::CloneData  // src: LE_MAP (by vtable slot, confidence: high: slot 0x1 of hkConstraintCinfo; the LE vtable of the class has the same number of slots and this function there; 3 of 3 other sourced functions in this slot have the name)
+// sub_14108ff60: clone/initialize 0x40-byte object from [rcx+8] and invoke sub_1410910a0
+#include "types/hkMalleableConstraintCinfo.h"
+#include "types/hkMemoryAllocator.h"
+#include "types/hkMemoryRouter.h"
+#include <windows.h>
+#include <stdint.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_14108ff60_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14108ff60_a2 {
+    unsigned char _pad_0[0x20];
+    unsigned char unk20[0x18];          // 20  src: SHAPE (embedded object: address only)
+    unsigned int unk38;                 // 38
+};
+static_assert(sizeof(Struct_14108ff60_a2) == 0x3C, "Struct_14108ff60_a2 layout");
+}
+
+namespace {
+// Struct_14108ff60_mem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14108ff60_mem {
+    unsigned char _pad_0[0x8];
+    unsigned short unk08;  // 08
+};
+static_assert(sizeof(Struct_14108ff60_mem) == 0xA, "Struct_14108ff60_mem layout");
+}
+
+namespace {
+// Struct_14108ff60_src: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_14108ff60_src {
+    unsigned char _pad_0[0x18];
+    void* unk18;  // 18
+    unsigned char _pad_20[0x18];
+    unsigned int unk38;  // 38
+    unsigned char _pad_3C[0x4];
+};
+static_assert(sizeof(Struct_14108ff60_src) == 0x40, "Struct_14108ff60_src layout");
+}
+
+struct RefObj;
+
+extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" unsigned int DAT_14325a844;
+
+extern "C" char* ahkpMalleableConstraintData_ctor(char* a1);  // 141090810
+extern "C" long long sub_1410cf530(char* a1, char* a2);
+extern "C" void ahkpMalleableConstraintData_SetChild(char* a1, char* a2);  // 14108fed0
+extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
+extern "C" char* hkpBridgeConstraintAtom_init(char* a, char* b);  // 140b70360
+extern "C" void hkConstraintCinfo_CloneData(char* a1, char* a2);  // 1410910a0
+
+namespace {
+struct TagScope {
+    unsigned old;
+    __forceinline TagScope(unsigned tag) : old(core1_tlsAllocTag) {
+        core1_tlsAllocTag = tag;
+    }
+    __forceinline ~TagScope() {
+        core1_tlsAllocTag = old;
+    }
+};
+}  // namespace
+
+extern "C" void sub_14108ff60(hkMalleableConstraintCinfo* a1, Struct_14108ff60_a2* a2, char* a3) {
+    TagScope scope(0x32);
+    Struct_14108ff60_src* src = (Struct_14108ff60_src*)a1->unk08;
+    if (!a2) {
+        hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        hkMemoryAllocator* heap = tls->heap;
+        Struct_14108ff60_mem* mem = (Struct_14108ff60_mem*)(char*)heap->blockAlloc(0x40);
+        mem->unk08 = 0x40;
+        a2 = (Struct_14108ff60_a2*)ahkpMalleableConstraintData_ctor((char*)mem);
+    }
+
+    char* sub = (char*)src->unk18;
+    if (sub) {
+        char* cloned = (char*)sub_1410cf530(sub, a3);
+        if (cloned) {
+            ahkpMalleableConstraintData_SetChild((char*)a2, cloned);
+            hkReferencedObject_RemoveReference((RefObj*)cloned);
+        }
+    }
+
+    a2->unk38 = src->unk38;
+    hkpBridgeConstraintAtom_init((char*)&a2->unk20, (char*)a2);
+    ((void(__fastcall*)(char*, char*, char*))hkConstraintCinfo_CloneData)((char*)a1, (char*)a2, a3);
+}

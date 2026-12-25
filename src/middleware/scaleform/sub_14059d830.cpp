@@ -1,0 +1,63 @@
+// name: SynchronizedQueue<TextureCreator::createTask*>::SynchronizedQueue  // src: EXE (RTTI ?$SynchronizedQueue@PEAUcreateTask@TextureCreator; stores vtbl_1418f2d48 as its own vptr)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// SynchronizedQueue<TextureCreator::createTask*> in-place ctor: vtable, TLS tag guard, three MM allocations.
+#include "types/SynchronizedQueue.h"
+#include "types/MemoryManager.h"
+#include <intrin.h>
+#include <stdint.h>
+#include "types/Struct_14019a5f0.h"
+#include "global_names.h"  // global names
+
+extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
+extern "C" Struct_14019a5f0* SynchronizedQueue_AllocateTable(void* p, unsigned int n);  // 14059d9a0
+extern "C" char DAT_1418f2d48[];
+extern "C" char DAT_14369a810[];
+extern "C" volatile int DAT_14369ac98;
+extern "C" unsigned int DAT_14369a278;
+
+namespace {
+struct TagScope {
+    int* p;
+    int old;
+    TagScope(int* q) : p(q) {
+        old = *q;
+        *q = 4;
+    }
+    ~TagScope() { *p = old; }
+};
+}
+
+extern "C" SynchronizedQueue* sub_14059d830(SynchronizedQueue* self /* src: GUESS (medium) */, unsigned int a2, int maxCount /* src: GUESS (medium) */) {
+    *(void**)self = SynchronizedQueue_TextureCreator_createTask_Ptr_vftable;
+    *(unsigned long long*)&self->unk34 = 0;
+    char* tls = (char*)__readgsqword(0x58);
+    int* p = (int*)(((char**)tls)[(unsigned long long)g_tls_index] + 0x768);
+    TagScope ts(p);
+    self->unk30 = 0;
+    if (MemoryManager_Instance_uiinitFence != 2)
+        ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
+    void** node = (void**)MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0x10, 0, 0);
+    if (node) {
+        node[0] = 0;
+        node[1] = 0;
+    } else {
+        node = 0;
+    }
+    *(void***)&self->unk08 = node;
+    *(void***)&self->unk10 = node;
+    *(int*)&self->unk18 = maxCount;
+    unsigned long long hi;
+    unsigned long long lo = _umul128(8ull, (unsigned long long)(unsigned int)(a2 + a2), &hi);
+    unsigned long long v10 = hi ? ~0ull : lo;
+    if (MemoryManager_Instance_uiinitFence != 2)
+        ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
+    self->unk20 = MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, v10, 0, 0);
+    if (MemoryManager_Instance_uiinitFence != 2)
+        ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
+    void* lockMemory = MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0x18, 0, 0);
+    Struct_14019a5f0* table = 0;
+    if (lockMemory)
+        table = SynchronizedQueue_AllocateTable(lockMemory, a2);
+    *(void**)&self->unk28 = table;
+    return self;
+}

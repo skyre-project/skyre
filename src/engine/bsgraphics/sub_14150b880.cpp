@@ -1,0 +1,46 @@
+// name: NiTPrimitiveArray::SetAt  // src: GUESS (confidence: high) (Gamebryo SetAt signature; grows logical size past index; tracks non-null element count on slot trans)
+// sub_14150b880: NiTPrimitiveArray<ImageSpaceEffect*>::SetAt(idx, const T& elem) -- data +0x8, size u16 +0x12,
+// element count u16 +0x14.
+
+namespace {
+// Struct_14150b880_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14150b880_elem {
+    void* unk00;  // 00
+};
+static_assert(sizeof(Struct_14150b880_elem) == 0x8, "Struct_14150b880_elem layout");
+}
+
+namespace {
+// Struct_14150b880_array: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_14150b880_array {
+    unsigned char _pad_0[0x8];
+    void* unk08;  // 08
+    unsigned char _pad_10[0x2];
+    unsigned short unk12;               // 12
+    unsigned short unk14;               // 14
+    unsigned char _pad_16[0x2];
+};
+static_assert(sizeof(Struct_14150b880_array) == 0x18, "Struct_14150b880_array layout");
+}
+extern "C" void sub_14150b880(Struct_14150b880_array* array /* src: GUESS (medium) */, unsigned index /* src: GUESS (medium) */, Struct_14150b880_elem* elem /* src: GUESS (medium) */) {
+    unsigned short& size = array->unk12;  // src: GUESS (medium)
+    unsigned short& elementCount = array->unk14;  // src: GUESS (medium)
+    void** data;  // src: GUESS (medium)
+    if (index >= size) {
+        // Grow the logical size to cover the new index.
+        size = index + 1;
+        if (elem->unk00)
+            ++elementCount;
+        data = (void**)array->unk08;
+    } else {
+        data = (void**)array->unk08;
+        // Track whether the slot goes from empty to filled or filled to empty.
+        if (elem->unk00) {
+            if (!data[index])
+                ++elementCount;
+        } else if (data[index]) {
+            --elementCount;
+        }
+    }
+    data[index] = elem->unk00;
+}

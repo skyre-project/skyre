@@ -1,0 +1,66 @@
+// name: QueueEventRecord  // src: GUESS (confidence: low) (pops pooled record, stores float weight/threshold and refcounted owner, then submits via sub_14098ee)
+// sub_14098ddd0: build record from global pool, set fields, swap refcounted ptr, tail-call sub_14098ee00
+#include "polymorphic_object.h"
+#include "types/IUIMessageData.h"
+#include <windows.h>
+#include <intrin.h>
+#include "types/InterfaceStrings.h"
+#include "global_names.h"  // global names
+struct IUIMessageData;
+
+namespace {
+// Struct_14098ddd0_refcounted: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_14098ddd0_refcounted {
+    unsigned char _pad_0[0x8];
+    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_14098ddd0_refcounted) == 0x10, "Struct_14098ddd0_refcounted layout");
+}
+
+namespace {
+// Struct_14098ddd0_rec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_14098ddd0_rec {
+    unsigned char _pad_0[0x10];
+    void* unk10;                        // 10
+    unsigned char unk18;                // 18
+    unsigned char _pad_19[0x3];
+    float unk1C;                        // 1C
+    float unk20;                        // 20
+    unsigned short unk24;               // 24
+    unsigned char unk26;                // 26
+    unsigned char unk27;                // 27
+};
+static_assert(sizeof(Struct_14098ddd0_rec) == 0x28, "Struct_14098ddd0_rec layout");
+}
+
+extern "C" InterfaceStrings* DAT_1421a05c8;  // class: InterfaceStrings (src: COMMONLIB InterfaceStrings::Singleton; layout checked against the original constructor)
+extern "C" IUIMessageData* BSTCreateFactoryManager_BSFixedString_IUIMessageData_16_Create(void* key);  // 14062e6a0: MenuManager::GetRegisteredMenuValue
+extern "C" void sub_14098ee00(IUIMessageData* p);  // MenuManager::SendConditionalMenuMessage
+
+extern "C" void sub_14098ddd0(float weight /* src: GUESS (low) */, Struct_14098ddd0_refcounted* refcounted /* src: GUESS (medium) */, float threshold /* src: GUESS (low) */) {
+    Struct_14098ddd0_rec* rec = (Struct_14098ddd0_rec*)BSTCreateFactoryManager_BSFixedString_IUIMessageData_16_Create(&g_pInterfaceStrings->faderData);  // src: GUESS (medium)
+    rec->unk20 = weight;
+    rec->unk24 = 0x100;
+    rec->unk26 = 1;
+    rec->unk18 = 7;
+    if (refcounted) {
+        // take a reference on the new holder, release the previous one
+        _InterlockedIncrement((volatile long*)refcounted->unk08);
+        Struct_14098ddd0_refcounted* oldPtr = (Struct_14098ddd0_refcounted*)rec->unk10;  // src: GUESS (medium)
+        if (refcounted != oldPtr) {
+            _InterlockedIncrement((volatile long*)refcounted->unk08);
+            rec->unk10 = refcounted;
+            if (oldPtr) {
+                if (_InterlockedExchangeAdd((volatile long*)oldPtr->unk08, -1) == 1)
+                    ((PolymorphicObject*)oldPtr)->DeletingDtor(1);
+            }
+        }
+        if (_InterlockedExchangeAdd((volatile long*)refcounted->unk08, -1) == 1)
+            ((PolymorphicObject*)refcounted)->DeletingDtor(1);
+    }
+    if (threshold != 0.0f) {
+        rec->unk1C = threshold;
+        rec->unk27 = 1;
+    }
+    sub_14098ee00((IUIMessageData*)rec);
+}

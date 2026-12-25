@@ -1,0 +1,601 @@
+// CombatTargetMap: the methods of the class, one per function of the original (docs/code-layout.md).
+// Layout: types/CombatTargetMap.h
+#include "types/CombatTargetMap.h"
+#include "types/Struct_14085bd20.h"
+#include <windows.h>
+#include <stdint.h>
+#include "types/_nested.h"
+#include "types/CombatTargetLocation.h"
+#include "types/MemoryManager.h"
+#include <stddef.h>
+#include "skd_ints.h"
+#include "types/Struct_140859230.h"
+#include <string.h>
+#include <intrin.h>
+#include "global_names.h"  // global names
+#include <math.h>
+extern "C" unsigned int* BSReadWriteLock_ctor(void* p);
+extern "C" char DAT_1420b9d70[];
+namespace {
+struct MemberInit {
+    unsigned int* p;
+    __forceinline MemberInit(unsigned int* q) : p(q) { BSReadWriteLock_ctor(q); }
+    ~MemberInit() {}
+};
+}
+namespace {
+// Struct_14085be50_self: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_14085be50_self {
+    unsigned char _pad_0[0x30];
+    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_14085be50_self) == 0x38, "Struct_14085be50_self layout");
+}
+// Opaque_14085be50_a5: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_14085be50_a5;
+namespace {
+// Struct_14085be50_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_14085be50_node {
+    unsigned int unk00;  // 00
+    unsigned char _pad_4[0x4];
+    void* unk08;                        // 08
+    void* unk10;                        // 10
+};
+static_assert(sizeof(Struct_14085be50_node) == 0x18, "Struct_14085be50_node layout");
+}
+extern "C" char CombatTargetReservation_FindTargetReservations(void* self, int* key, int a4, void* a5);
+extern "C" char* BSTArrayBase_ctor(void* a);
+extern "C" void BSTArrayBase_dtor_e0ca0(void*);
+extern "C" char* BSTArrayHeapAllocator_ctor(void* a);
+extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);
+extern "C" void BSTArrayHeapAllocator_dtor();
+extern "C" void BSCRC32_CRC_4Bytes(void* out, unsigned long long key);
+extern "C" void BSReadWriteLock_LockForRead(void* lock);
+extern "C" void BSReadWriteLock_UnlockForRead(void* p);
+// 140ce3510: BSReadWriteLock::UnlockForRead
+namespace {
+struct UnlockGuard {
+    char* p;
+    ~UnlockGuard() {
+        if (p) BSReadWriteLock_UnlockForRead(p);
+    }
+};
+}
+struct CombatTargetLocation;
+struct MemoryManager;
+namespace {
+// Struct_14085c1a0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_14085c1a0_self {
+    unsigned char _pad_0[0x8];
+    unsigned char unk08[0x28];          // 08  src: SHAPE (embedded object: address only)
+    unsigned char unk30[0x8];           // 30  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_14085c1a0_self) == 0x38, "Struct_14085c1a0_self layout");
+}
+extern "C" CombatTargetLocation* CombatTargetReservation_ReserveTarget_5b170(void* a1, void* a2, const void* a3);
+extern "C" char BSTScatterTable_Insert_5fd60(void* a1, void* a2, void* a3, void* a4);
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
+extern "C" void BSReadWriteLock_LockForWrite(void* lock);
+extern "C" void BSReadWriteLock_UnlockForWrite(void* lock);
+extern "C" MemoryManager DAT_14369a810;
+extern "C" volatile int DAT_14369ac98;
+namespace {
+
+struct LockGuard {
+    char* lock;
+    __forceinline LockGuard(char* l) : lock(l) {
+        BSReadWriteLock_LockForWrite(l);
+    }
+    __forceinline ~LockGuard() {
+        if (lock) {
+            BSReadWriteLock_UnlockForWrite(lock);
+        }
+    }
+};
+
+struct SubA {
+    char pad[0x10];
+    __forceinline SubA() { BSTArrayHeapAllocator_ctor(pad); }
+};
+
+struct SubB {
+    char pad[0x08];
+    __forceinline SubB() { BSTArrayBase_ctor(pad); }
+};
+
+struct Inner {
+    SubA a;
+    SubB b;
+    __forceinline Inner() : a(), b() {}
+};
+
+struct Node {
+    unsigned int key;
+    unsigned int pad;
+    Inner inner;
+
+    static void* operator new(size_t s) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
+        }
+        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, s, 0, false);
+    }
+    static void operator delete(void*) noexcept {}
+
+    __forceinline Node(unsigned int k) : key(k), inner() {}
+};
+
+struct Bucket {
+    unsigned int key;
+    unsigned int pad;
+    int* val;
+    Bucket* next;
+};
+
+}
+extern "C" void MergeAngularSectors(void* arr, unsigned int idx);
+extern "C" void operator_delete_sized(__int64 aw1);
+extern "C" __declspec(dllimport) int* _errno();
+extern "C" __declspec(dllimport) void _invalid_parameter_noinfo();
+namespace {
+
+struct SpinLockGuard {
+    char* lock;
+    __forceinline SpinLockGuard(char* l) : lock(l) {
+        BSReadWriteLock_LockForWrite(l);
+    }
+    __forceinline ~SpinLockGuard() {
+        if (lock)
+            BSReadWriteLock_UnlockForWrite(lock);
+    }
+};
+
+struct Elem {
+    uint64_t f0;
+    uint64_t f8;
+    uint64_t f10;
+};
+
+struct BucketObj {
+    uint64_t pad0;
+    Elem* data;
+    uint64_t cap;
+    uint32_t size;
+    uint32_t pad1C;
+
+    __forceinline ~BucketObj() {
+        if (data) {
+            BSTArrayHeapAllocator_Deallocate(&data);
+            size = 0;
+        }
+        BSTArrayBase_dtor_e0ca0(&size);
+        ((void (*)(void* self))BSTArrayHeapAllocator_dtor)(&data);
+    }
+
+    static void operator delete(void* p, size_t) noexcept {
+        operator_delete_sized((__int64)p);
+    }
+};
+
+struct TableNode {
+    uint32_t key;
+    uint32_t pad4;
+    BucketObj* val;
+    TableNode* next;
+};
+
+}
+namespace {
+// Struct_14085c8c0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_14085c8c0_self {
+    unsigned char _pad_0[0x30];
+    unsigned int unk30;  // 30
+};
+static_assert(sizeof(Struct_14085c8c0_self) == 0x34, "Struct_14085c8c0_self layout");
+}
+// Opaque_14085c8c0_entry: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_14085c8c0_entry;
+namespace {
+// Struct_14085c8c0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_14085c8c0_node {
+    unsigned int unk00;  // 00
+    unsigned char _pad_4[0x4];
+    void* unk08;                        // 08
+    void* unk10;                        // 10
+};
+static_assert(sizeof(Struct_14085c8c0_node) == 0x18, "Struct_14085c8c0_node layout");
+}
+extern "C" char CombatTargetReservation_GetUnreservedAngle(void* obj, void* key, float t, void* out);
+// 14085b750
+namespace {
+struct LockGuard_14085c8c0 {
+    void* p;
+    ~LockGuard_14085c8c0() {
+        if (p)
+            BSReadWriteLock_UnlockForRead(p);
+    }
+};
+}
+namespace {
+// Struct_14085bfa0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14085bfa0_node {
+    unsigned char _pad_0[0x8];
+    long long unk08;  // 08
+};
+static_assert(sizeof(Struct_14085bfa0_node) == 0x10, "Struct_14085bfa0_node layout");
+}
+namespace {
+struct Struct_14085bfa0_bucket;
+}
+namespace {
+// Struct_14085bfa0_bucket: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14085bfa0_bucket {
+    unsigned int unk00;  // 00
+    unsigned char _pad_4[0x4];
+    void* unk08;                        // 08
+    Struct_14085bfa0_bucket* unk10;     // 10
+};
+static_assert(sizeof(Struct_14085bfa0_bucket) == 0x18, "Struct_14085bfa0_bucket layout");
+}
+namespace {
+// Struct_14085bfa0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14085bfa0_p {
+    unsigned char _pad_0[0x10];
+    int unk10;  // 10
+    unsigned char _pad_14[0x4];
+};
+static_assert(sizeof(Struct_14085bfa0_p) == 0x18, "Struct_14085bfa0_p layout");
+}
+namespace {
+struct ScrapArray;
+}
+extern "C" void sub_14085f090(void* a1, unsigned int a2);
+extern "C" char BSTArray_CombatSector_Assign_5f470(void* a1, void* a2);
+extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);
+// 140ce3510
+namespace {
+
+struct LockGuard_14085bfa0 {
+    unsigned* lock;
+    __forceinline LockGuard_14085bfa0(unsigned* l) : lock(l) {
+        BSReadWriteLock_LockForRead(lock);
+    }
+    __forceinline ~LockGuard_14085bfa0() {
+        if (lock)
+            BSReadWriteLock_UnlockForRead(lock);
+    }
+};
+
+struct Entry {
+    float angle;
+    float limit;
+    uint64_t pad8;
+    uint64_t ptr;
+};
+
+struct ScrapAlloc {
+    unsigned int size;
+    __forceinline ScrapAlloc() {
+        BSTArrayBase_ctor(this);
+    }
+    __forceinline ~ScrapAlloc() {
+        ((void (*)())BSTArrayBase_dtor_e0ca0)();
+    }
+};
+
+struct ScrapArray {
+    uint64_t v0;
+    Entry* data;
+    uint64_t cap;
+    ScrapAlloc alloc;
+
+    __forceinline ScrapArray() : v0(0), data(nullptr), cap(0), alloc() {}
+    __forceinline ~ScrapArray() {
+        if (data) {
+            BSScrapArrayAllocator_Deallocate(this);
+            alloc.size = 0;
+        }
+    }
+};
+
+}
+
+// sub_14085bd20  name: CombatTargetMap::CombatTargetMap  // src: LE_MAP (??0CombatTargetMap@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// sub_14085bd20: init object (zero fields, set vtbl at +0x18), construct member at +0x30, return this
+Struct_14085bd20* CombatTargetMap::Construct_14085bd20() {
+    SKD_FN(14085bd20);
+    Struct_14085bd20* self /* src: GUESS (medium) */ = (Struct_14085bd20*)this;
+    *(unsigned long long*)&self->unk0C = 0;
+    self->unk14 = 0;
+    self->unk18 = g_CombatTargetMap_ctor_data;
+    self->unk28 = 0;
+    MemberInit memberInit((unsigned int*)&self->lock);  // src: GUESS (low) member constructed at +0x30
+    return self;  // src: GUESS (low)
+}
+
+// sub_14085be50  name: CombatTargetMap::FindTargetReservations  // src: FO4_PDB (?FindTargetReservations@CombatTargetMap@@QEBA_NIV?$BSPointerHandle@VActor@@V?$BSUntypedPointerHandle@$0BF@$04@@@@IAEAV?$BSScrapArray@VCombatTargetLocationAngle@@@@@Z, matched within its source file (tools: small pool), confidence: medium: score 12.2, gap 6.8)
+// sub_14085be50: locked hash-table lookup of key a2; calls sub_14085aad0 on the found or newly built entry, then unlocks.
+bool CombatTargetMap::FindTargetReservations(unsigned key /* src: GUESS (high) */, int* keyRef /* src: GUESS (low) */, int a4 /* src: GUESS (low) */, void* a5__p) {
+    SKD_FN(14085be50);
+    clib::BSTScatterTable* self /* src: GUESS (high) */ = (clib::BSTScatterTable*)this;
+    Opaque_14085be50_a5* a5 /* src: GUESS (low) */ = (Opaque_14085be50_a5*)a5__p;
+    char* lock = (char*)((Struct_14085be50_self*)self)->unk30;  // src: GUESS (medium)
+    UnlockGuard unlockGuard{lock};  // src: GUESS (medium)
+    BSReadWriteLock_LockForRead(lock);
+    unsigned hash;  // src: GUESS (medium)
+    BSCRC32_CRC_4Bytes(&hash, key);
+    bool result;  // src: GUESS (medium)
+    char* bucketTable = (char*)self->entries;  // src: GUESS (medium)
+    if (bucketTable) {
+        unsigned long long mask = self->capacity - 1;  // src: GUESS (medium)
+        mask &= (unsigned long long)hash;
+        Struct_14085be50_node* node = (Struct_14085be50_node*)(bucketTable + 0x18 * mask);  // src: GUESS (medium)
+        if (node->unk10) {
+            do {
+                if (node->unk00 == key) {
+                    int keyCopy = *keyRef;  // src: GUESS (medium)
+                    result = CombatTargetReservation_FindTargetReservations(node->unk08, &keyCopy, a4, a5);
+                    return result;
+                }
+                node = (Struct_14085be50_node*)node->unk10;
+            } while ((char*)node != (char*)self->sentinel);
+        }
+    }
+    {
+        unsigned keyVal = key;  // src: GUESS (medium)
+        int slotKey;  // src: GUESS (medium)
+        // one BSTArray (retail rsp+0x40): {data, cap} with the size at +0x10
+        struct {
+            void* h[2];
+            char n[16];
+        } arrObj;
+        void*(&arrData)[2] = arrObj.h;  // src: GUESS (medium)
+        char(&arrBuf)[16] = arrObj.n;  // src: GUESS (medium)
+        BSTArrayHeapAllocator_ctor(arrData);
+        BSTArrayBase_ctor(arrBuf);
+        slotKey = *keyRef;
+        result = CombatTargetReservation_FindTargetReservations(&keyVal, &slotKey, a4, a5);
+        if (arrData[0]) {
+            BSTArrayHeapAllocator_Deallocate(arrData);
+            *(int*)arrBuf = 0;
+        }
+        BSTArrayHeapAllocator_dtor();
+    }
+    return result;
+}
+
+// sub_14085c1a0  name: CombatTargetMap::ReserveTarget  // src: LE_MAP (?ReserveTarget@CombatTargetMap@@QAEPAVCombatTargetLocation@@IV?$BSPointerHandle@VActor@@V?$BSUntypedPointerHandle@$0BA@$09@@@@ABVCombatTargetLocationAngle@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// sub_14085c1a0: looks up or allocates a 0x20-byte entry by integer key in a locked scatter table and delegates to sub_14085b170.
+CombatTargetLocation* CombatTargetMap::ReserveTarget(unsigned int key /* src: GUESS (high) */, int* srcVal /* src: GUESS (low) */, const float* scale /* src: GUESS (low) */) {
+    SKD_FN(14085c1a0);
+    clib::BSTScatterTable* self /* src: GUESS (medium) */ = (clib::BSTScatterTable*)this;
+    LockGuard guard((char*)((Struct_14085c1a0_self*)self)->unk30);  // src: GUESS (medium) lock held for the whole lookup
+
+    clib::BSTScatterTableBody* table = (clib::BSTScatterTableBody*)((Struct_14085c1a0_self*)self)->unk08;  // src: GUESS (medium) scatter table base [retyped table -> clib::BSTScatterTableBody: GUESS (confidence: medium), read off the code]
+    unsigned int hash;  // src: GUESS (medium) hash of key
+    BSCRC32_CRC_4Bytes(&hash, key);
+
+    Bucket* buckets = (Bucket*)self->entries;
+    int* entry = nullptr;  // src: GUESS (medium) found or new entry
+    if (buckets) {
+        Bucket* b = &buckets[hash & (self->capacity - 1)];  // src: GUESS (medium) bucket chain head
+        for (bool done = (b->next == nullptr); !done; done = (b == (Bucket*)self->sentinel)) {
+            if (b->key == key) {
+                entry = b->val;
+                goto found;
+            }
+            b = b->next;
+        }
+    }
+
+    entry = (int*)new Node(key);
+    {
+        unsigned long long val = (unsigned long long)entry;  // src: GUESS (low) entry as 64-bit slot value
+        u64 out4 = 0;  // retail +0xef: r9 = &[rsp+0x70] (the hash slot, reused as the 4th argument)
+        BSTScatterTable_Insert_5fd60(table, &key, &val, &out4);
+    }
+
+found:
+    int tmp = *srcVal;  // src: GUESS (low) copy of the caller's value
+    return CombatTargetReservation_ReserveTarget_5b170(entry, &tmp, scale);
+}
+
+// sub_14085c300  name: CombatTargetMap::UnreserveTarget  // src: FO4_PDB (?UnreserveTarget@CombatTargetMap@@QEAAXPEAVCombatTargetLocation@@@Z, matched within its source file (tools: small pool), confidence: medium: score 13.2, gap 6.8)
+// sub_14085c300: removes an entry from a bucketed array in a lock-protected scatter table, deleting and unlinking the bucket if emptied.
+void CombatTargetMap::UnreserveTarget(CombatTargetLocation* a2) {
+    SKD_FN(14085c300);
+    Struct_140859230* a1 = (Struct_140859230*)this;
+    SpinLockGuard guard((char*)&a1->lock[0]);
+
+    uint32_t key = a2->targetID;
+    unsigned hash;
+    BSCRC32_CRC_4Bytes(&hash, key);
+
+    TableNode* table = (TableNode*)a1->unk28;
+    if (table) {
+        TableNode* node = &table[hash & (a1->unk0C - 1)];
+        for (bool empty = (node->next == nullptr); !empty; empty = (node == (TableNode*)a1->unk18)) {
+            if (node->key == key) {
+                BucketObj* b = node->val;
+                uint32_t idx = 0;
+                if (b->size > 0) {
+                    Elem* elems = b->data;
+                    while ((char*)elems[idx].f10 != (char*)a2) {
+                        if (++idx >= b->size)
+                            goto check_empty;
+                    }
+                    MergeAngularSectors(&b->data, idx);
+                }
+            check_empty:
+                if (b->size == 0) {
+                    delete b;
+
+                    uint32_t key2 = a2->targetID;
+                    BSCRC32_CRC_4Bytes(&hash, key2);
+                    TableNode* table2 = (TableNode*)a1->unk28;
+                    if (table2) {
+                        TableNode* cur = &table2[hash & (a1->unk0C - 1)];
+                        if (cur->next != nullptr) {
+                            TableNode* prev = nullptr;
+                            while (cur->key != key2) {
+                                prev = cur;
+                                cur = cur->next;
+                                if (cur == (TableNode*)a1->unk18)
+                                    return;
+                            }
+                            TableNode* nextNode = cur->next;
+                            TableNode* sentinel = (TableNode*)a1->unk18;
+                            if (nextNode == sentinel) {
+                                if (prev)
+                                    prev->next = sentinel;
+                                cur->next = nullptr;
+                            } else {
+                                cur->next = nullptr;
+                                if (nextNode) {
+                                    memcpy(cur, nextNode, sizeof(TableNode));
+                                } else {
+                                    memset(cur, 0, sizeof(TableNode));
+                                    *_errno() = 0x16;
+                                    _invalid_parameter_noinfo();
+                                }
+                                nextNode->next = nullptr;
+                            }
+                            ++a1->unk10;
+                        }
+                    }
+                }
+                break;
+            }
+            node = node->next;
+        }
+    }
+}
+
+// sub_14085c8c0  name: CombatTargetMap::GetUnreservedAngle  // src: FO4_PDB (?GetUnreservedAngle@CombatTargetMap@@QEBA_NIV?$BSPointerHandle@VActor@@V?$BSUntypedPointerHandle@$0BF@$04@@@@MAEAVCombatTargetLocationAngle@@@Z, matched within its source file (tools: small pool), confidence: medium: score 11.5, gap 9.4)
+// Table lookup under lock; on miss, normalizes angle pair (a4 +/- pi) into [0,2pi) and stores to *a5.
+unsigned char CombatTargetMap::GetUnreservedAngle(unsigned key /* src: GUESS (medium) */, int* keyIn /* src: GUESS (medium) */, float angle /* src: GUESS (medium) */, void* out__p) {
+    SKD_FN(14085c8c0);
+    clib::BSTScatterTable* self /* src: GUESS (high) */ = (clib::BSTScatterTable*)this;
+    __m128* out /* src: GUESS (medium) */ = (__m128*)out__p;
+    LockGuard_14085c8c0 g = {(char*)&((Struct_14085c8c0_self*)self)->unk30};
+    __m128 pair;  // src: GUESS (low)
+    unsigned hash;  // src: GUESS (medium)
+    unsigned char result;  // src: GUESS (high)
+    char* bucket;  // src: GUESS (medium)
+    Struct_14085c8c0_node* node;  // src: GUESS (medium)
+    Opaque_14085c8c0_entry* entry;  // src: GUESS (medium)
+    int lookupKey;  // src: GUESS (medium)
+    pair.m128_u64[0] = (unsigned long long)(&((Struct_14085c8c0_self*)self)->unk30);
+    BSReadWriteLock_LockForRead(&((Struct_14085c8c0_self*)self)->unk30);
+    result = 1;
+    BSCRC32_CRC_4Bytes(&hash, key);
+    bucket = (char*)self->entries;
+    if (bucket) {
+        node = (Struct_14085c8c0_node*)(bucket + 0x18 * (unsigned long long)(hash & (unsigned)(self->capacity - 1)));
+        for (bool i = node->unk10 == 0; !i; i = (char*)node == (char*)self->sentinel) {
+            if (node->unk00 == key) {
+                entry = (Opaque_14085c8c0_entry*)node->unk08;
+                if (!entry)
+                    break;
+                lookupKey = *keyIn;
+                result = CombatTargetReservation_GetUnreservedAngle(entry, &lookupKey, angle, out);
+                goto LABEL_17;
+            }
+            node = (Struct_14085c8c0_node*)node->unk10;
+        }
+    }
+    {
+        __m128 tmp;  // src: GUESS (low)
+        float lo, hi;  // src: GUESS (low)
+        pair.m128_f32[0] = angle;
+        pair.m128_i32[1] = 0x40c90fdb;
+        // Wrap angle-pi and angle+pi into [0, 2pi).
+        lo = angle - 3.1415927f;
+        for (; lo < 0.0f; lo = lo + 6.2831855f);
+        for (; lo > 6.2831855f; lo = lo + -6.2831855f);
+        pair.m128_f32[2] = lo;
+        hi = angle + 3.1415927f;
+        for (; hi < 0.0f; hi = hi + 6.2831855f);
+        for (; hi > 6.2831855f; hi = hi + -6.2831855f);
+        tmp = _mm_shuffle_ps(pair, pair, 0x93);
+        tmp.m128_f32[0] = hi;
+        *out = _mm_shuffle_ps(tmp, tmp, 0x39);
+    }
+LABEL_17:
+    return result;
+}
+
+// sub_14085bfa0  name: CombatTargetMap::CanReserveTarget  // src: FO4_PDB (?CanReserveTarget@CombatTargetMap@@QEBA_NIV?$BSPointerHandle@VActor@@V?$BSUntypedPointerHandle@$0BF@$04@@@@AEBVCombatTargetLocationAngle@@@Z, best candidate within its source file (tools: small pool), confidence: low: score 6.9, 4.0 above the next one)
+// Reconstruct sub_14085bfa0: lock scatter table, query scrap array of angle entries, and test angular delta threshold.
+bool CombatTargetMap::CanReserveTarget(unsigned int a2, int* a3, float* a4) {
+    SKD_FN(14085bfa0);
+    Struct_14085bd20* a1 = (Struct_14085bd20*)this;
+    LockGuard_14085bfa0 guard((unsigned*)&a1->lock);
+
+    unsigned int hash;
+    BSCRC32_CRC_4Bytes(&hash, a2);
+
+    char* table = (char*)a1->unk28;
+    if (table) {
+        Struct_14085bfa0_bucket* bucket = &((Struct_14085bfa0_bucket*)table)[(hash & ((unsigned int)a1->unk0C - 1))];
+        for (bool empty = (bucket->unk10 == nullptr); !empty; empty = ((char*)bucket == (char*)a1->unk18)) {
+            if (bucket->unk00 == a2) {
+                Struct_14085bfa0_node* node = (Struct_14085bfa0_node*)bucket->unk08;
+                int target = *a3;
+                bool res = false;
+
+                ScrapArray arr;
+                BSTArray_CombatSector_Assign_5f470(&node->unk08, &arr);
+
+                unsigned int idx = 0;
+                unsigned int count = arr.alloc.size;
+                Entry* entries = arr.data;
+                if (count) {
+                    while (true) {
+                        Struct_14085bfa0_p* p = (Struct_14085bfa0_p*)entries[idx].ptr;
+                        if (p && p->unk10 == target) {
+                            sub_14085f090(&arr, idx);
+                            count = arr.alloc.size;
+                            entries = arr.data;
+                            break;
+                        }
+                        if (++idx >= count)
+                            break;
+                    }
+
+                    if (count) {
+                        unsigned int i = 0;
+                        while (true) {
+                            if (!entries[i].ptr) {
+                                float diff = a4[0] - entries[i].angle;
+                                if (diff != 0.0f) {
+                                    if (diff < 0.0f) {
+                                        if (diff <= -3.1415927f)
+                                            diff += 6.2831855f;
+                                    } else {
+                                        if (diff > 3.1415927f)
+                                            diff = 6.2831855f - diff;
+                                    }
+                                }
+                                float abs_diff = fabsf(diff);
+                                if (entries[i].limit - (abs_diff + abs_diff) > a4[1]) {
+                                    res = true;
+                                    break;
+                                }
+                            }
+                            if (++i >= count)
+                                break;
+                        }
+                    } else {
+                        res = true;
+                    }
+                } else {
+                    res = true;
+                }
+                return res;
+            }
+            bucket = bucket->unk10;
+        }
+    }
+    return true;
+}

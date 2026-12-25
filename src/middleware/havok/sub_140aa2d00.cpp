@@ -1,0 +1,35 @@
+// name: hkReferencedObjectLock::hkReferencedObjectLock  // src: FO4_PDB (hkReferencedObjectLock::hkReferencedObjectLock, vtref sim 0.81)
+// hkReferencedObjectLock ctor: init vtable, lock fields, critical section, return this
+
+namespace {
+// Struct_140aa2d00_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140aa2d00_self {
+    void* unk00;                        // 00
+    unsigned int unk08;                 // 08
+    unsigned char _pad_C[0x4];
+    unsigned int unk10;                 // 10
+    unsigned int unk14;                 // 14
+    unsigned int unk18;                 // 18
+    unsigned char _pad_1C[0x4];
+    unsigned short unk20;  // 20
+    unsigned char _pad_22[0x6];
+    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140aa2d00_self) == 0x30, "Struct_140aa2d00_self layout");
+}
+extern "C" char DAT_1419ba278[];
+extern "C" void* hkCriticalSection_ctor(void* cs, unsigned long spin);  // 140aa9b80
+extern "C" void hkMultiThreadCheck_enableChecks(void* p);  // 140aa96a0
+
+extern "C" void* sub_140aa2d00(Struct_140aa2d00_self* a1) {
+    Struct_140aa2d00_self* self = a1;
+    self->unk08 = 0x1ffff;
+    self->unk00 = DAT_1419ba278;
+    self->unk18 = 0xfffffff1u;
+    self->unk20 = 0x8000;
+    hkCriticalSection_ctor(&self->unk28, 0xfa0);
+    self->unk10 = 1;
+    hkMultiThreadCheck_enableChecks(&self->unk18);
+    self->unk14 = 0;
+    return a1;
+}

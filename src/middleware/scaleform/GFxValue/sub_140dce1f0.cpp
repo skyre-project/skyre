@@ -1,0 +1,43 @@
+// name: GArrayDataBase<GASObject *, GAllocatorGH<GASObject *, 2>, GArrayDefaultPolicy>::Reserve  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.888; declared void GArrayDataBase<GASObject *,GAllocatorGH<GASObject *,2>,GArrayDefaultPolicy>::Reserve(void const *,unsigned __int64))
+// locals: src: GUESS (confidence: medium) (named from their use)
+#include "types/GMemoryHeap.h"
+#include <stdint.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140dce1f0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140dce1f0_a1 {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x8];
+    void* unk10;  // 10
+};
+static_assert(sizeof(Struct_140dce1f0_a1) == 0x18, "Struct_140dce1f0_a1 layout");
+}
+
+extern "C" GMemoryHeap* DAT_143275ae0;
+
+// Resize/free an 8-byte-element slot array at a1[0] (count at a1[2]) via the MM singleton vtable.
+extern "C" void sub_140dce1f0(Struct_140dce1f0_a1* self, void* pheapAddr, unsigned long long newCapacity) {
+    (void)pheapAddr;
+    void* unk00 = self->unk00;
+    unsigned long long unk10;
+    if (!newCapacity) {
+        unk10 = 0;
+        if (unk00) {
+            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, unk00);
+            self->unk00 = 0;
+            self->unk10 = 0;
+            return;
+        }
+    } else {
+        unk10 = (newCapacity + 3) & ~3ULL;
+        if (unk00) {
+            self->unk00 = GMemory_pGlobalHeap->vtbl->Realloc(GMemory_pGlobalHeap, unk00, 8 * unk10);
+            self->unk10 = (void*)unk10;
+            return;
+        }
+        int v6 = 2;
+        self->unk00 = GMemory_pGlobalHeap->vtbl->Alloc_A(GMemory_pGlobalHeap, 8 * unk10, &v6);
+    }
+    self->unk10 = (void*)unk10;
+}

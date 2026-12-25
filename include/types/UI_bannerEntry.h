@@ -1,0 +1,132 @@
+// UI_bannerEntry -- layout inferred: bases from the exe's RTTI, fields from how
+// this codebase's functions of the class access `this` (unk<offset>; types as accessed); sizeof is the
+// size of its allocation. First generated from CommonLib-based layout data; hand-maintained since
+// CLASS MODE: virtual slots and the methods of src/game/misc/UI_bannerEntry.cpp;
+// keep it in step with the class file.
+// REAL BASES: UI_listEntry at 00 as the exe's RTTI records them; their members and
+// virtual slots are inherited, not repeated here.
+// inherit.py: bases at UI_listEntry=0
+#pragma once
+#include <stddef.h>
+#include <stdint.h>
+#include "types/_nested.h"
+#include "skd.h"
+#include "types/UI_listEntry.h"
+
+struct UI_Text;
+struct UI_image;
+struct UI_bannerEntry;
+
+struct UI_bannerEntry_vtbl {
+    /* 000 */ void* vf0;
+    /* 001 */ void* vf1;
+    /* 002 */ void* vf2;
+    /* 003 */ void* vf3;
+    /* 004 */ void* vf4;
+    /* 005 */ void* vf5;
+    /* 006 */ void* vf6;
+    /* 007 */ void* vf7;
+    /* 008 */ void* vf8;
+    /* 009 */ void* vf9;
+    /* 00A */ void* vfA;
+    /* 00B */ void* vfB;
+    /* 00C */ void* vfC;
+    /* 00D */ void* vfD;
+    /* 00E */ void* vfE;
+    /* 00F */ void* vfF;
+    /* 010 */ void* vf10;
+    /* 011 */ void* vf11;
+};
+static_assert(sizeof(UI_bannerEntry_vtbl) == 0x90, "UI_bannerEntry vtable");
+
+struct UI_ScrollingList;  // classhdr: method type
+struct UI_bannerEntry : public UI_listEntry {
+    // virtual functions in retail slot order (implicit vtable pointer at 00)
+    virtual ~UI_bannerEntry();                   // slot 000
+    virtual int64_t vf2() override;                     // slot 002  retail: sub_1416264e0
+    virtual void vf3() override;                        // slot 003  retail: sub_141626790
+    virtual void vfE() override;                        // slot 00E  retail: sub_141627120
+    virtual void vfF() override;                        // slot 00F  retail: sub_141627670
+
+    // flat union member was: const UI_bannerEntry_vtbl* vtbl;              // classhdr: vtable access
+
+    UI_Text* unk148;                          // 148  (retail code: UI_Text)
+    void* unk150;                             // 150
+    void* unk158;                             // 158
+    uint64_t unk160;                          // 160  std::uint64_t
+    UI_image* unk168;                         // 168  (retail code: UI_image)
+    UI_image* unk170;                         // 170  (retail code: UI_image)
+
+    // ---- class methods (classhdr.py) ----
+    SKD_METHOD void Render();                           // sub_1416264e0
+    SKD_METHOD void Destruct_141627790();               // sub_141627790
+    SKD_METHOD void SetSelected_141627670(bool selected /* src: GUESS (high) */); // sub_141627670
+    SKD_METHOD void* Construct_141627820(UI_ScrollingList* arg2 /* src: GUESS (low) */, void* arg3__p); // sub_141627820
+    SKD_METHOD void Update_141626790(float seconds /* src: GUESS (high) */); // sub_141626790
+    SKD_METHOD void PopulateItemDetails();              // sub_141627120
+};
+
+static_assert(sizeof(UI_bannerEntry) == 0x178, "UI_bannerEntry layout");
+static_assert(offsetof(UI_bannerEntry, visible) == 0x08, "UI_bannerEntry layout");
+static_assert(offsetof(UI_bannerEntry, enabled) == 0x09, "UI_bannerEntry layout");
+static_assert(offsetof(UI_bannerEntry, unk0A) == 0x0A, "UI_bannerEntry layout");
+static_assert(offsetof(UI_bannerEntry, left) == 0x0C, "UI_bannerEntry layout");
+static_assert(offsetof(UI_bannerEntry, top) == 0x10, "UI_bannerEntry layout");
+static_assert(offsetof(UI_bannerEntry, right) == 0x14, "UI_bannerEntry layout");
+static_assert(offsetof(UI_bannerEntry, bottom) == 0x18, "UI_bannerEntry layout");
+static_assert(offsetof(UI_bannerEntry, unk20) == 0x20, "UI_bannerEntry layout");
+static_assert(offsetof(UI_bannerEntry, unk28) == 0x28, "UI_bannerEntry layout");
+static_assert(offsetof(UI_bannerEntry, button3) == 0x30, "UI_bannerEntry layout");
+static_assert(offsetof(UI_bannerEntry, childrenBegin) == 0x38, "UI_bannerEntry layout");
+static_assert(offsetof(UI_bannerEntry, childrenEnd) == 0x40, "UI_bannerEntry layout");
+static_assert(offsetof(UI_bannerEntry, childrenCapacityEnd) == 0x48, "UI_bannerEntry layout");
+static_assert(offsetof(UI_bannerEntry, unk50) == 0x50, "UI_bannerEntry layout");
+static_assert(offsetof(UI_bannerEntry, unk58) == 0x58, "UI_bannerEntry layout");
+static_assert(offsetof(UI_bannerEntry, unk60) == 0x60, "UI_bannerEntry layout");
+static_assert(offsetof(UI_bannerEntry, unk68) == 0x68, "UI_bannerEntry layout");
+static_assert(offsetof(UI_bannerEntry, unk70) == 0x70, "UI_bannerEntry layout");
+static_assert(offsetof(UI_bannerEntry, unk74) == 0x74, "UI_bannerEntry layout");
+static_assert(offsetof(UI_bannerEntry, unk78) == 0x78, "UI_bannerEntry layout");
+static_assert(offsetof(UI_bannerEntry, unk7C) == 0x7C, "UI_bannerEntry layout");
+static_assert(offsetof(UI_bannerEntry, unk80) == 0x80, "UI_bannerEntry layout");
+static_assert(offsetof(UI_bannerEntry, unk84) == 0x84, "UI_bannerEntry layout");
+static_assert(offsetof(UI_bannerEntry, unk88) == 0x88, "UI_bannerEntry layout");
+static_assert(offsetof(UI_bannerEntry, unk8C) == 0x8C, "UI_bannerEntry layout");
+static_assert(offsetof(UI_bannerEntry, unk90) == 0x90, "UI_bannerEntry layout");
+static_assert(offsetof(UI_bannerEntry, unk98) == 0x98, "UI_bannerEntry layout");
+static_assert(offsetof(UI_bannerEntry, unkA0) == 0xA0, "UI_bannerEntry layout");
+static_assert(offsetof(UI_bannerEntry, unkA8) == 0xA8, "UI_bannerEntry layout");
+static_assert(offsetof(UI_bannerEntry, unkB0) == 0xB0, "UI_bannerEntry layout");
+static_assert(offsetof(UI_bannerEntry, unkB8) == 0xB8, "UI_bannerEntry layout");
+static_assert(offsetof(UI_bannerEntry, unkC0) == 0xC0, "UI_bannerEntry layout");
+static_assert(offsetof(UI_bannerEntry, unkC8) == 0xC8, "UI_bannerEntry layout");
+static_assert(offsetof(UI_bannerEntry, unkD0) == 0xD0, "UI_bannerEntry layout");
+static_assert(offsetof(UI_bannerEntry, unkD8) == 0xD8, "UI_bannerEntry layout");
+static_assert(offsetof(UI_bannerEntry, unkE0) == 0xE0, "UI_bannerEntry layout");
+static_assert(offsetof(UI_bannerEntry, unkE8) == 0xE8, "UI_bannerEntry layout");
+static_assert(offsetof(UI_bannerEntry, unkF0) == 0xF0, "UI_bannerEntry layout");
+static_assert(offsetof(UI_bannerEntry, unkF8) == 0xF8, "UI_bannerEntry layout");
+static_assert(offsetof(UI_bannerEntry, unk100) == 0x100, "UI_bannerEntry layout");
+static_assert(offsetof(UI_bannerEntry, unk108) == 0x108, "UI_bannerEntry layout");
+static_assert(offsetof(UI_bannerEntry, unk10C) == 0x10C, "UI_bannerEntry layout");
+static_assert(offsetof(UI_bannerEntry, unk110) == 0x110, "UI_bannerEntry layout");
+static_assert(offsetof(UI_bannerEntry, unk114) == 0x114, "UI_bannerEntry layout");
+static_assert(offsetof(UI_bannerEntry, unk118) == 0x118, "UI_bannerEntry layout");
+static_assert(offsetof(UI_bannerEntry, unk11C) == 0x11C, "UI_bannerEntry layout");
+static_assert(offsetof(UI_bannerEntry, unk120) == 0x120, "UI_bannerEntry layout");
+static_assert(offsetof(UI_bannerEntry, unk124) == 0x124, "UI_bannerEntry layout");
+static_assert(offsetof(UI_bannerEntry, unk128) == 0x128, "UI_bannerEntry layout");
+static_assert(offsetof(UI_bannerEntry, unk12C) == 0x12C, "UI_bannerEntry layout");
+static_assert(offsetof(UI_bannerEntry, unk130) == 0x130, "UI_bannerEntry layout");
+static_assert(offsetof(UI_bannerEntry, unk134) == 0x134, "UI_bannerEntry layout");
+static_assert(offsetof(UI_bannerEntry, unk138) == 0x138, "UI_bannerEntry layout");
+static_assert(offsetof(UI_bannerEntry, unk13C) == 0x13C, "UI_bannerEntry layout");
+static_assert(offsetof(UI_bannerEntry, unk140) == 0x140, "UI_bannerEntry layout");
+static_assert(offsetof(UI_bannerEntry, unk144) == 0x144, "UI_bannerEntry layout");
+static_assert(offsetof(UI_bannerEntry, unk145) == 0x145, "UI_bannerEntry layout");
+static_assert(offsetof(UI_bannerEntry, unk148) == 0x148, "UI_bannerEntry layout");
+static_assert(offsetof(UI_bannerEntry, unk150) == 0x150, "UI_bannerEntry layout");
+static_assert(offsetof(UI_bannerEntry, unk158) == 0x158, "UI_bannerEntry layout");
+static_assert(offsetof(UI_bannerEntry, unk160) == 0x160, "UI_bannerEntry layout");
+static_assert(offsetof(UI_bannerEntry, unk168) == 0x168, "UI_bannerEntry layout");
+static_assert(offsetof(UI_bannerEntry, unk170) == 0x170, "UI_bannerEntry layout");

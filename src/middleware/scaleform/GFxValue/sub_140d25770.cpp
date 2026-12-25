@@ -1,0 +1,409 @@
+// name: GASExecutionContext::Function1OpCode  // src: GUESS (confidence: medium) (runs the DefineFunction action: makes a function object with parameters and body and stores or pushes it)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_140d25770 -- Scaleform GFx AS: execute a DefineFunction2-style action record from the action buffer a1 (cursor at
+// a1+0x28; a2 = function name/env): creates the 0xd0-byte function object (sub_140d15e20), reads the name and the
+// (name, register) parameter table into its param array at obj+0xa0 (16-byte entries), the body length (obj+0x9c, also
+// advancing a1+0x24), builds the closure object (sub_140d16250, prototype looked up in the context's int-keyed table
+// at ctx+0x500: key 1, 7), wires prototype/constructor and either declares the function by name through the context's
+// member table or pushes it onto the context value stack (when anonymous).
+#include "types/GRefCountBaseGC_323.h"
+#include "types/GASEnvironment.h"
+
+namespace {
+// Struct_140d25770_unk10: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140d25770_unk10 {
+    unsigned char _pad_0[0x1];
+    unsigned char unk01;  // 01
+};
+}
+
+namespace {
+// Struct_140d25770_unk18_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140d25770_unk18_el {
+    unsigned char unk00[0x10];  // 00
+};
+}
+
+namespace {
+// Struct_140d25770_v36: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140d25770_v36 {
+    unsigned char _pad_0[0x18];
+    unsigned char unk18[0x4E8];         // 18  src: SHAPE (embedded object: address only)
+    unsigned char unk500[0x8];          // 500  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140d25770_v36) == 0x508, "Struct_140d25770_v36 layout");
+}
+
+namespace {
+// Struct_140d25770_v41: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140d25770_v41 {
+    unsigned char _pad_0[0x48];
+    unsigned char unk48[0x4B8];         // 48  src: SHAPE (embedded object: address only)
+    unsigned char unk500[0x8];          // 500  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140d25770_v41) == 0x508, "Struct_140d25770_v41 layout");
+}
+
+namespace {
+// Struct_140d25770_unkF0: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140d25770_unkF0 {
+    unsigned char _pad_0[0x520];
+    void* unk520;  // 520
+};
+static_assert(sizeof(Struct_140d25770_unkF0) == 0x528, "Struct_140d25770_unkF0 layout");
+}
+
+namespace {
+// Struct_140d25770_unkF0_2: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140d25770_unkF0_2 {
+    unsigned char _pad_0[0x4F8];
+    void* unk4F8;  // 4F8
+    unsigned char _pad_500[0x20];
+    void* unk520;  // 520
+};
+static_assert(sizeof(Struct_140d25770_unkF0_2) == 0x528, "Struct_140d25770_unkF0_2 layout");
+}
+
+namespace {
+// Struct_140d25770_v23: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140d25770_v23 {
+    unsigned char _pad_0[0x10];
+    int unk10;  // 10
+};
+static_assert(sizeof(Struct_140d25770_v23) == 0x14, "Struct_140d25770_v23 layout");
+}
+
+namespace {
+// Struct_140d25770_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140d25770_ctx {
+    unsigned char _pad_0[0xF0];
+    Struct_140d25770_unkF0* unkF0;  // F0
+};
+static_assert(sizeof(Struct_140d25770_ctx) == 0xF8, "Struct_140d25770_ctx layout");
+}
+
+namespace {
+// Struct_140d25770_v35: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140d25770_v35 {
+    unsigned char _pad_0[0xF0];
+    Struct_140d25770_v36* unkF0;  // F0
+};
+static_assert(sizeof(Struct_140d25770_v35) == 0xF8, "Struct_140d25770_v35 layout");
+}
+
+namespace {
+// Struct_140d25770_v40: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140d25770_v40 {
+    unsigned char _pad_0[0xF0];
+    Struct_140d25770_v41* unkF0;  // F0
+};
+static_assert(sizeof(Struct_140d25770_v40) == 0xF8, "Struct_140d25770_v40 layout");
+}
+
+namespace {
+// Struct_140d25770_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140d25770_v6 {
+    unsigned char _pad_0[0x10];
+    unsigned int unk10;  // 10
+    unsigned char _pad_14[0x88];
+    unsigned int unk9C;                 // 9C
+    unsigned char unkA0[0x8];           // A0  src: SHAPE (embedded object: address only)
+    unsigned long long unkA8;           // A8
+};
+static_assert(sizeof(Struct_140d25770_v6) == 0xB0, "Struct_140d25770_v6 layout");
+}
+
+namespace {
+// Struct_140d25770_a1_unk00: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_140d25770_a1::unk00; class not known)
+struct Struct_140d25770_a1_unk00 {
+    unsigned char _pad_0[0xF0];
+    Struct_140d25770_unkF0_2* unkF0;  // F0
+};
+static_assert(sizeof(Struct_140d25770_a1_unk00) == 0xF8, "Struct_140d25770_a1_unk00 layout");
+}
+
+namespace {
+// Struct_140d25770_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140d25770_a1 {
+    Struct_140d25770_a1_unk00* unk00;  // 00
+    unsigned char _pad_8[0x8];
+    long long unk10;  // 10
+    unsigned char _pad_18[0xC];
+    int unk24;                          // 24
+    int unk28;                          // 28
+    unsigned char _pad_2C[0xC];
+    void* unk38;  // 38
+};
+static_assert(sizeof(Struct_140d25770_a1) == 0x40, "Struct_140d25770_a1 layout");
+}
+
+namespace {
+// Struct_140d25770_v14: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140d25770_v14 {
+    long long unk00;                    // 00
+    unsigned long long unk08;           // 08
+    unsigned long long unk10;           // 10
+    int unk18;                          // 18
+    unsigned char _pad_1C[0x4];
+    Struct_140d25770_v23* unk20;  // 20
+};
+static_assert(sizeof(Struct_140d25770_v14) == 0x28, "Struct_140d25770_v14 layout");
+}
+
+namespace {
+// Struct_140d25770_v15: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140d25770_v15 {
+    unsigned char _pad_0[0x10];
+    int unk10;  // 10
+    unsigned char _pad_14[0x4];
+    int unk18;  // 18
+    unsigned char _pad_1C[0x4];
+};
+static_assert(sizeof(Struct_140d25770_v15) == 0x20, "Struct_140d25770_v15 layout");
+}
+
+namespace {
+// Struct_140d25770_v45_unkE8: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_140d25770_v45::unkE8; class not known)
+struct Struct_140d25770_v45_unkE8 {
+    unsigned char _pad_0[0x98];
+    unsigned char unk98[0x8];  // 98  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140d25770_v45_unkE8) == 0xA0, "Struct_140d25770_v45_unkE8 layout");
+}
+
+namespace {
+// Struct_140d25770_v45: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140d25770_v45 {
+    unsigned char _pad_0[0x10];
+    unsigned long long unk10;  // 10
+    unsigned char _pad_18[0x8];
+    unsigned long long unk20;  // 20
+    unsigned char _pad_28[0xC0];
+    Struct_140d25770_v45_unkE8* unkE8;  // E8
+    void* unkF0;                        // F0
+    unsigned char _pad_F8[0x90];
+    long long unk188;                   // 188
+    long long unk190;                   // 190
+};
+static_assert(sizeof(Struct_140d25770_v45) == 0x198, "Struct_140d25770_v45 layout");
+}
+
+namespace {
+// Struct_140d25770_v62: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140d25770_v62 {
+    unsigned char _pad_0[0x10];
+    int unk10;  // 10
+    unsigned char _pad_14[0x4];
+    int unk18;  // 18
+    unsigned char _pad_1C[0x4];
+};
+static_assert(sizeof(Struct_140d25770_v62) == 0x20, "Struct_140d25770_v62 layout");
+}
+extern "C" long long GASAsFunctionObject_ctor(void* mem, void* ctx, long long a2, int pc, int x, void* extra, int y);  // 140d15e20
+extern "C" long long GASStringManager_CreateStringNode_09c80(void* strMgr, const char* s);  // 140d09c80
+extern "C" void GArrayDataBase_GASAsFunctionObject_ArgSpec_Reserve(void* arr, void* arr2, unsigned long long n);  // 140d2d8c0
+extern "C" void GASStringNode_ReleaseNode(void* o);  // 140d0a7e0
+extern "C" void GRefCountBaseGC_323_ReleaseInternal(void* o);  // 140cf6c80
+extern "C" void GASPagedStack_GASValue_32_PushPage(void* top);  // 140cf6b80
+extern "C" void GASValue_ctor_0b700(void* dst, void* src);  // 140d0b700
+extern "C" void GASValue_dtor(void* v);  // 140d0be30
+extern "C" void GASFunctionRefBase_SetLocalFrame(void* pv, long long x, int y);  // 140d17890
+extern "C" void* GASValue_ctor_0baa0(void* out, void* src);  // 140d0baa0
+extern "C" long long* GHash_int_Get(void* tbl, int* key);  // 140d273e0
+extern "C" void GASGlobalContext_ResolveFunctionName(void* ctx, void* x);  // 140d2def0
+extern "C" long long GASFunctionProto_ctor(void* mem, void* ctx, long long proto, void* pv, unsigned char flag);  // 140d16250
+extern "C" void GASFunctionObject_SetProtoAndCtor(long long a, void* ctx, long long b);  // 140d17950
+extern "C" void GASFunctionObject_SetPrototype(long long fn, void* ctx, long long closure);  // 140d17a90
+
+struct SPair {
+    long long a;
+    long long b;
+    unsigned char flags;
+};
+struct Val {
+    unsigned char type;
+    unsigned char pad[7];
+    long long x;
+    long long y;
+};
+
+typedef void* (*AllocFn)(void*, int, int);
+typedef void (*MemberFn)(void*, void*, void*, void*, void*);
+
+__forceinline static void relRef(long long p) {
+    if (p) {
+        unsigned c = ((GRefCountBaseGC_323*)p)->RefCount;
+        if (c & 0x3ffffff) {
+            ((GRefCountBaseGC_323*)p)->RefCount = c - 1;
+            GRefCountBaseGC_323_ReleaseInternal((void*)p);
+        }
+    }
+}
+
+__forceinline static void relPlain(long long p) {
+    if (--*(int*)&((GRefCountBaseGC_323*)p)->RefCount == 0)
+        GASStringNode_ReleaseNode((void*)p);
+}
+
+extern "C" void sub_140d25770(Struct_140d25770_a1* self /* src: GUESS (medium) */, long long a2) {
+    SPair constructor;
+    alignas(8) unsigned char v60_ff[0x20];  // frame_fix: retail frame object v60 (v60), class 20
+    typedef Val v60_ff_t;
+    v60_ff_t& v60 = *reinterpret_cast<v60_ff_t*>(v60_ff + 0x0);
+    int v61;
+    Struct_140d25770_v62* stringNode;
+    Struct_140d25770_ctx* ctx = (Struct_140d25770_ctx*)self->unk00;
+    void* heap = ctx->unkF0->unk520;
+    void* v5 = (*(AllocFn*)(*(char**)heap + 0x50))(heap, 0xd0, 0);
+    Struct_140d25770_v6* asFunctionObject;
+    if (v5)
+        asFunctionObject = (Struct_140d25770_v6*)GASAsFunctionObject_ctor(v5, self->unk00, a2, self->unk24, 0, self->unk38, 1);
+    else
+        asFunctionObject = 0;
+    int namePosition = self->unk28 + 3;
+    long long savedAsFunctionObject = (long long)asFunctionObject;
+    stringNode = (Struct_140d25770_v62*)GASStringManager_CreateStringNode_09c80(self->unk00->unkF0->unk4F8, (const char*)(self->unk10 + namePosition));
+    ++stringNode->unk10;
+    long long unk10 = self->unk10;
+    int argumentPosition = namePosition + stringNode->unk18;
+    unsigned argumentCount = *(unsigned short*)&((Struct_140d25770_unk10*)((char*)unk10 + argumentPosition))->unk01;
+    int copy = argumentPosition + 3;
+    v61 = copy;
+    if (argumentCount != 0) {
+        Struct_140d25770_v14* unkA0 = (Struct_140d25770_v14*)&asFunctionObject->unkA0;
+        unsigned long long remaining = argumentCount;
+        do {
+            Struct_140d25770_v15* object = (Struct_140d25770_v15*)GASStringManager_CreateStringNode_09c80(self->unk00->unkF0->unk4F8, (const char*)(self->unk10 + copy));
+            ++object->unk10;
+            unsigned long long unk08 = unkA0->unk08;
+            unsigned long long v17 = asFunctionObject->unkA8 + 1;
+            if (v17 >= unk08) {
+                if (v17 >= unkA0->unk10)
+                    GArrayDataBase_GASAsFunctionObject_ArgSpec_Reserve(unkA0, unkA0, v17 + (v17 >> 2));
+            } else {
+                unsigned long long releasedCount = unk08 - v17;
+                if (unk08 != v17) {
+                    long long releasedSlot = unkA0->unk00 + 0x10 * unk08 - 8;
+                    do {
+                        relPlain(*(long long*)releasedSlot);
+                        releasedSlot -= 0x10;
+                        --releasedCount;
+                    } while (releasedCount);
+                }
+                if (v17 < (unkA0->unk10 >> 1))
+                    GArrayDataBase_GASAsFunctionObject_ArgSpec_Reserve(unkA0, unkA0, v17);
+                asFunctionObject = (Struct_140d25770_v6*)savedAsFunctionObject;
+            }
+            unkA0->unk08 = v17;
+            if (v17 > unk08) {
+                int* cursor = (int*)&((Struct_140d25770_unk18_el*)unkA0->unk00)[unk08];
+                unsigned long long addedCount = v17 - unk08;
+                do {
+                    *cursor = unkA0->unk18;
+                    cursor += 4;
+                    Struct_140d25770_v23* unk20 = unkA0->unk20;
+                    *(long long*)(cursor - 2) = (long long)unk20;
+                    ++unk20->unk10;
+                    --addedCount;
+                } while (addedCount);
+                v17 = unkA0->unk08;
+            }
+            long long argumentEnd = unkA0->unk00 + 0x10 * v17;
+            *(int*)(argumentEnd - 0x10) = 0;
+            ++object->unk10;
+            relPlain(*(long long*)(argumentEnd - 8));
+            int textPosition = v61 + 1;
+            *(long long*)(argumentEnd - 8) = (long long)object;
+            copy = object->unk18 + textPosition;
+            bool z = (--object->unk10) == 0;
+            v61 = copy;
+            if (z) {
+                GASStringNode_ReleaseNode(object);
+                copy = v61;
+            }
+            --remaining;
+        } while (remaining);
+        unk10 = self->unk10;
+    }
+    unsigned unk9C = *(unsigned short*)(copy + unk10);
+    asFunctionObject->unk9C = unk9C;
+    *(unsigned int*)&self->unk24 += unk9C;
+    constructor.flags = 0;
+    constructor.a = (long long)asFunctionObject;
+    asFunctionObject->unk10 = (asFunctionObject->unk10 + 1) & 0x8fffffffu;
+    GASEnvironment* environment = (GASEnvironment*)self->unk00;
+    constructor.b = 0;
+    long long localFrameCount = environment->LocalFrames_Size;
+    if (localFrameCount) {
+        long long localFrame = *(long long*)((long long)(*(int64_t*)&environment->LocalFrames) + 8 * localFrameCount - 8);
+        if (localFrame)
+            GASFunctionRefBase_SetLocalFrame(&constructor, localFrame, 0);
+    }
+    GASValue_ctor_0baa0(&v60, &constructor);
+    if (stringNode->unk18) {
+        Struct_140d25770_v45* c2 = (Struct_140d25770_v45*)self->unk00;
+        void* unk98 = &c2->unkE8->unk98;
+        unsigned char fl = 0;
+        v61 = 0;
+        (*(MemberFn*)(*(char**)unk98 + 0x50))(unk98, &c2->unkF0, &stringNode, &v60, &fl);
+    }
+    void* heap2 = self->unk00->unkF0->unk520;
+    void* protoMemory = (*(AllocFn*)(*(char**)heap2 + 0x50))(heap2, 0xa8, 0);
+    long long pprototype;
+    if (protoMemory) {
+        Struct_140d25770_v35* unk00 = (Struct_140d25770_v35*)self->unk00;
+        v61 = 1;
+        Struct_140d25770_v36* unkF0 = unk00->unkF0;
+        long long* hash = GHash_int_Get(&unkF0->unk500, &v61);
+        long long prototype;
+        if (hash) {
+            prototype = *hash;
+        } else {
+            GASGlobalContext_ResolveFunctionName(unkF0, &unkF0->unk18);
+            hash = GHash_int_Get(&unkF0->unk500, &v61);
+            unk00 = (Struct_140d25770_v35*)self->unk00;
+            prototype = 0;
+            if (hash)
+                prototype = *hash;
+        }
+        pprototype = GASFunctionProto_ctor(protoMemory, &unk00->unkF0, prototype, &constructor, 0);
+    } else {
+        pprototype = 0;
+    }
+    Struct_140d25770_v40* v40 = (Struct_140d25770_v40*)self->unk00;
+    v61 = 7;
+    Struct_140d25770_v41* globalContext = v40->unkF0;
+    long long* prototypePtr = GHash_int_Get(&globalContext->unk500, &v61);
+    if (!prototypePtr) {
+        GASGlobalContext_ResolveFunctionName(globalContext, &globalContext->unk48);
+        prototypePtr = GHash_int_Get(&globalContext->unk500, &v61);
+        v40 = (Struct_140d25770_v40*)self->unk00;
+    }
+    long long v43 = prototypePtr ? *prototypePtr : 0;
+    GASFunctionObject_SetProtoAndCtor(constructor.a, &v40->unkF0, v43);
+    long long functionObject = savedAsFunctionObject;
+    GASFunctionObject_SetPrototype(savedAsFunctionObject, &self->unk00->unkF0, pprototype);
+    if (!stringNode->unk18) {
+        GASEnvironment* unk00 = (GASEnvironment*)self->unk00;
+        *(long long*)&unk00->Stack += 0x20;
+        unsigned long long v46 = (unsigned long long)(*(void**)&unk00->Stack);
+        if (v46 >= (unsigned long long)(*(void**)&unk00->Stack_pPageEnd)) {
+            GASPagedStack_GASValue_32_PushPage(&unk00->Stack);
+            v46 = (unsigned long long)(*(void**)&unk00->Stack);
+        }
+        GASValue_ctor_0b700((void*)v46, &v60);
+    }
+    relRef(pprototype);
+    GASValue_dtor(&v60);
+    unsigned char flags = constructor.flags;
+    if (!(flags & 2)) {
+        relRef(constructor.a);
+        flags = constructor.flags;
+    }
+    constructor.a = 0;
+    if (!(flags & 1))
+        relRef(constructor.b);
+    constructor.b = 0;
+    relPlain((long long)stringNode);
+    relRef(functionObject);
+}

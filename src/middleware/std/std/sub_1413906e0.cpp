@@ -1,0 +1,35 @@
+// name: std::exception::exception_Copy  // src: GUESS (confidence: medium) (copies the text by __std_exception_copy and sets the vtable)
+#include <stddef.h>
+
+namespace {
+// Struct_1413906e0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1413906e0_a2 {
+    unsigned char _pad_0[0x8];
+    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1413906e0_a2) == 0x10, "Struct_1413906e0_a2 layout");
+}
+
+namespace {
+// Struct_1413906e0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1413906e0_self {
+    void* unk00;                        // 00
+    void* unk08;                        // 08
+    void* unk10;                        // 10
+};
+static_assert(sizeof(Struct_1413906e0_self) == 0x18, "Struct_1413906e0_self layout");
+}
+
+extern "C" char DAT_1419b5980[];
+extern "C" char DAT_141b003b0[];
+extern "C" void crt_std_exception_copy(void* src, void* dst);  // 1415a9840
+
+extern "C" void* sub_1413906e0(Struct_1413906e0_self* a1, Struct_1413906e0_a2* a2) {
+    Struct_1413906e0_self* self = a1;
+    self->unk00 = DAT_1419b5980;
+    self->unk08 = 0;
+    self->unk10 = 0;
+    crt_std_exception_copy(&a2->unk08, &self->unk08);
+    self->unk00 = DAT_141b003b0;
+    return self;
+}

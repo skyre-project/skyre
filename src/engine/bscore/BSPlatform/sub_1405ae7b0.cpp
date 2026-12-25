@@ -1,0 +1,151 @@
+// name: BSPlatform_CollectFilteredRecords  // src: GUESS (confidence: low) (gathers 0x88 records, filters via sub_14125b1d0, appends matches to output array a1 or forwards to a)
+// sub_1405ae7b0 -- gather the global list of 0x88-byte records (filled by sub_140a694a0 from DAT_1421a36f8), and for
+// each enabled record (flag @+0x80) that passes the filter sub_14125b1d0 either append a 0x40-byte entry
+// {copy of the 0x28-byte key, record index, name string} to the output array a1 (when its resolved owner has a
+// name that fails sub_140ce7690), or forward the record to sub_14058f0e0(a2, rec). The temp copy of the key made
+// in the loop is deliberately not destroyed on the continue/forward paths (retail leaves it).
+#include "types/MarketplaceContent.h"
+#include "types/Struct_1405869a0.h"
+#include "types/_nested.h"
+#include "global_names.h"  // global names
+struct MarketplaceContent;
+
+namespace {
+// Struct_1405ae7b0_e: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1405ae7b0_e {
+    unsigned char _pad_0[0x80];
+    char unk80;  // 80
+};
+static_assert(sizeof(Struct_1405ae7b0_e) == 0x81, "Struct_1405ae7b0_e layout");
+}
+
+// Opaque_1405ae7b0_a2: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_1405ae7b0_a2;
+
+namespace {
+// Struct_1405ae7b0_dst: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1405ae7b0_dst {
+    unsigned char _pad_0[0x28];
+    long long unk28;                    // 28
+    unsigned long long unk30;           // 30
+    int unk38;                          // 38
+    unsigned char _pad_3C[0x4];
+};
+static_assert(sizeof(Struct_1405ae7b0_dst) == 0x40, "Struct_1405ae7b0_dst layout");
+}
+
+extern "C" char* BSTArrayHeapAllocator_ctor(void* arr);  // 140ce0cb0
+extern "C" char* BSTArrayBase_ctor(void* cnt);  // 140ce0970
+extern "C" unsigned int sub_140a694a0(void* owner, void* arr);
+extern "C" bool BSString_Set_0d710(void* slot, const char* s, unsigned int n);  // 14010d710
+extern "C" void FreeBlockAndNull(void* slot);  // 14010d6a0
+extern "C" bool BSPlatform_ContentId_IsSet_AndRelease(void* key);  // 14125b1d0
+extern "C" MarketplaceContent* sub_1405869a0(void* rec);
+extern "C" char IsStringBlank(const void* name);  // 140ce7690
+extern "C" void* BSPlatform_ContentId_ContentId_Copy(void* dst, const void* src);  // 140584b00
+extern "C" void BSPlatform_ContentId_dtor(void* key);  // 14125ad10
+extern "C" unsigned int BSTArrayBase_AddUninitialized(void* arr, void* functor, unsigned int count, unsigned int elemSize);  // 140ce0a20
+extern "C" unsigned int sub_14058f0e0(void* a2, void* rec);
+extern "C" void BSTArrayHeapAllocator_Deallocate(void* arr);  // 140ce0ed0
+extern "C" void BSTArrayBase_dtor_e0ca0(void* cnt);  // 140ce0ca0
+extern "C" void BSTArrayHeapAllocator_dtor(void* arr);  // 140ce0f30
+extern "C" void BSFixedString_Release(void* p);  // 140eb1100
+extern "C" void FreeBlockAndNull_Member08(void* p);  // 140ce7b10
+extern "C" void* DAT_1421a36f8;
+extern "C" char DAT_141b58020[];
+extern "C" char DAT_1417e16e8[];
+extern "C" char DAT_1417e1408[];
+
+namespace {
+struct Key28 {
+    unsigned a, b;
+    char* s1;
+    int p1;
+    char* s2;
+    int p2;
+};
+struct Rec40 {
+    char key[0x28];
+    long long idx;
+    char* name;
+    int pad;
+};
+struct Functor {
+    void* vt;
+    void* owner;
+    Functor(void* o) : vt(BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable), owner(o) {}  // src: GUESS (low) ctor argument
+    ~Functor() { vt = BSTArrayBase_IAllocatorFunctor_vftable; }
+};
+struct Arr {
+    char* data;
+    unsigned long long x;
+    unsigned count;
+    Arr() {
+        BSTArrayHeapAllocator_ctor(this);
+        BSTArrayBase_ctor(&count);
+    }
+    ~Arr() {
+        if (data) {
+            if (count) {
+                char* p = data + 0x50;  // src: GUESS (medium) walks 0x88-byte records from data+0x50
+                for (unsigned long long n = count; n; --n, p += 0x88) {  // src: GUESS (medium) record count
+                    BSFixedString_Release(p + 0x28);
+                    BSPlatform_ContentId_dtor(p);
+                    BSFixedString_Release(p - 0x10);
+                    FreeBlockAndNull_Member08(p - 0x28);
+                    BSPlatform_ContentId_dtor(p - 0x50);
+                }
+            }
+            BSTArrayHeapAllocator_Deallocate(this);
+            count = 0;
+        }
+        BSTArrayBase_dtor_e0ca0(&count);
+        BSTArrayHeapAllocator_dtor(this);
+    }
+};
+inline const char* orDefault(char* s) { return s ? s : str_Empty_19; }
+}
+
+extern "C" void sub_1405ae7b0(clib::BSTArray<void>* a1, Opaque_1405ae7b0_a2* a2) {
+    Arr arr;  // src: GUESS (high) gathered record list
+    sub_140a694a0(g_Main_Init_ptr, &arr);
+    for (unsigned i = 0; i < arr.count; ++i) {  // src: GUESS (high) loop index
+        Struct_1405869a0* e = (Struct_1405869a0*)(arr.data + 0x88ull * i);  // src: GUESS (high) current record
+        if (!(((Struct_1405ae7b0_e*)e)->unk80)) continue;
+        Key28 k;  // src: GUESS (medium) filter key copied from record
+        k.a = e->unk00;
+        k.b = e->unk04;
+        k.s1 = 0;
+        k.p1 = 0;
+        BSString_Set_0d710(&k.s1, orDefault((char*)e->unk08), 0);
+        k.s2 = 0;
+        k.p2 = 0;
+        BSString_Set_0d710(&k.s2, orDefault((char*)e->unk18), 0);
+        if (!BSPlatform_ContentId_IsSet_AndRelease(&k)) continue;
+        MarketplaceContent* owner = sub_1405869a0(e);  // src: GUESS (medium) resolved owner of record
+        if (owner && !IsStringBlank(orDefault((char*)owner->unk78))) {
+            const char* nm = orDefault((char*)owner->unk78);  // src: GUESS (medium) owner name
+            Rec40 r;  // src: GUESS (medium) output entry
+            BSPlatform_ContentId_ContentId_Copy(r.key, BSPlatform_ContentId_ContentId_Copy(&k, e));
+            BSPlatform_ContentId_dtor(&k);
+            r.idx = i;
+            r.name = 0;
+            r.pad = 0;
+            BSString_Set_0d710(&r.name, nm, 0);
+            {
+                Functor f((char*)a1);  // src: GUESS (low) reserve functor over output array
+                unsigned at = BSTArrayBase_AddUninitialized(&a1->size, &f, a1->capacity, 0x40);  // src: GUESS (medium) new entry index
+                Struct_1405ae7b0_dst* dst = (Struct_1405ae7b0_dst*)(*(char**)a1 + ((unsigned long long)at << 6));  // src: GUESS (medium) new entry slot
+                BSPlatform_ContentId_ContentId_Copy(dst, r.key);
+                dst->unk28 = r.idx;
+                dst->unk30 = 0;
+                dst->unk38 = 0;
+                BSString_Set_0d710(&dst->unk30, orDefault(r.name), 0);
+            }
+            FreeBlockAndNull(&r.name);
+            BSPlatform_ContentId_dtor(r.key);
+            continue;
+        }
+        sub_14058f0e0(a2, e);
+    }
+}

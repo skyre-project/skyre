@@ -1,0 +1,37 @@
+// name: GASStringContext_GetObjectPrototype  // src: GUESS (confidence: low) (goes through the object at +0x518 to its prototype, null when there is none)
+// Returns *(this + 0x518)->(+0x28)->(+0x18), or nullptr if *(this + 0x518) is null.
+#include <stdint.h>
+
+namespace {
+// Struct_140d27aa0_unk28: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140d27aa0_unk28 {
+    unsigned char _pad_0[0x18];
+    void* unk18;  // 18
+};
+static_assert(sizeof(Struct_140d27aa0_unk28) == 0x20, "Struct_140d27aa0_unk28 layout");
+}
+
+namespace {
+// Struct_140d27aa0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140d27aa0_p {
+    unsigned char _pad_0[0x28];
+    Struct_140d27aa0_unk28* unk28;  // 28
+};
+static_assert(sizeof(Struct_140d27aa0_p) == 0x30, "Struct_140d27aa0_p layout");
+}
+
+namespace {
+// Struct_140d27aa0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140d27aa0_self {
+    unsigned char _pad_0[0x518];
+    Struct_140d27aa0_p* unk518;  // 518
+};
+static_assert(sizeof(Struct_140d27aa0_self) == 0x520, "Struct_140d27aa0_self layout");
+}
+
+extern "C" void* sub_140d27aa0(Struct_140d27aa0_self* self) {
+    Struct_140d27aa0_p* p = self->unk518;
+    if (p)
+        return (p->unk28)->unk18;
+    return nullptr;
+}

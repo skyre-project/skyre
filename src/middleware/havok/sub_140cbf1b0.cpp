@@ -1,0 +1,39 @@
+// name: hkMapBase<hkDataObject_Handle,int,hkMapOperations<hkDataObject_Handle> >::get  // src: GUESS (confidence: medium) (the closest library function by code (stage gap, score 0.655))
+// sub_140cbf1b0: indexed table lookup; out-of-range index returns 1, else stores entry dword and returns 0.
+#include <windows.h>
+
+namespace {
+// Struct_140cbf1b0_base_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140cbf1b0_base_el {
+    unsigned char _pad_0[0x10];
+    int unk10;                          // 10
+    unsigned char _pad_14[0x4];         // 14
+};
+}
+
+namespace {
+// Struct_140cbf1b0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140cbf1b0_a1 {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x4];
+    int unk0C;  // 0C
+};
+static_assert(sizeof(Struct_140cbf1b0_a1) == 0x10, "Struct_140cbf1b0_a1 layout");
+}
+
+extern "C" int hkMapBase_hkDataObject_Handle_int_findKey_669b0(void* self, void* key);  // 140c669b0
+
+struct Key16 {
+    unsigned long long lo, hi;
+};
+
+extern "C" long long sub_140cbf1b0(Struct_140cbf1b0_a1* a1, void* a2, void* a3) {
+    Key16 k = *(Key16*)a2;
+    int idx = hkMapBase_hkDataObject_Handle_int_findKey_669b0(a1, &k);
+    if (idx > a1->unk0C)
+        return 1;
+    long long i = idx;
+    char* base = (char*)a1->unk00;
+    *(int*)a3 = ((Struct_140cbf1b0_base_el*)base)[i].unk10;
+    return 0;
+}

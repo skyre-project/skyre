@@ -1,0 +1,16 @@
+// name: GHashSetBase<GHashNode<GASString,GPtr<GASObject>>>::CheckExpand  // src: GUESS (confidence: medium) (makes the table when there is none and larger when it is more than 4/5 full)
+// sub_140d1e7a0: hash table reserve/grow check
+#include "types/Struct_140d2f370.h"
+#include "types/Struct_140d1e7a0.h"
+extern "C" long long GHashSetBase_GHashNode_GASString_GPtr_GASObject_setRawCapacity(Struct_140d1e7a0* a1, void* a2, unsigned long long a3);  // 140d2f370
+
+extern "C" unsigned long long sub_140d1e7a0(Struct_140d1e7a0* a1, void* a2) {
+    Struct_140d2f370* p = a1->unk00;
+    if (!p)
+        return GHashSetBase_GHashNode_GASString_GPtr_GASObject_setRawCapacity(a1, a2, 8);
+    unsigned long long cap = p->unk08;
+    unsigned long long count = p->unk00;
+    if (5 * count > 4 * cap + 4)
+        return GHashSetBase_GHashNode_GASString_GPtr_GASObject_setRawCapacity(a1, a2, 2 * cap + 2);
+    return count;
+}

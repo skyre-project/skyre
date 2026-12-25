@@ -1,0 +1,15 @@
+// name: BNETRequester::StartRequest_1405f6870  // src: GUESS (confidence: low) (one of the functions that start a request of the client library; the request has a name and one more argument)
+// Starts a request for a name; sub_1405f9ea0 gets the answer. Returns the number of the operation, -1 if there is none.
+#include "bethesda_requests.h"
+#include "global_names.h"  // global names
+
+extern "C" char DAT_1418efac8[];  // vtable of the callback
+extern "C" void sub_1405f9ea0(int id, void*);
+extern "C" long long BSPlatform_BSBethesdaPlatform_CredentialsAuthenticate(BethesdaPlatform* platform, const char* name, const void* argument, bethesda::Callback* callback);  // 141253010
+
+extern "C" long long sub_1405f6870(bethesda::Requester* self, unsigned requestId, const char* name, const void* argument) {
+    if (!bethesda::IsLoggedIn())
+        return bethesda::RefuseRequest(self, requestId, name);
+    bethesda::Callback callback(DAT_1418efac8, sub_1405f9ea0);
+    return bethesda::TrackRequest(self, requestId, name, BSPlatform_BSBethesdaPlatform_CredentialsAuthenticate(g_pBSPlatform_BSBethesdaPlatform, name, argument, &callback));
+}

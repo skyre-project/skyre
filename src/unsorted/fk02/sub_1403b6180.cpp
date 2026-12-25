@@ -1,0 +1,13 @@
+// name: TESFaction::~TESFaction`adjustor{48}'  // src: COMMONLIB (vtable slot 0x0: ~TESReactionForm() override)
+// sub_1403b6180: this-adjustor thunk (-0x30) to sub_1403b6190
+#include "types/TESFaction.h"
+#include <stdint.h>
+#include "skd_derived.h"
+#include "skd_ints.h"
+struct TESFaction;
+
+extern "C" void* TESFaction_dtor_b6190(TESFaction* a1, unsigned int a2);  // 1403b6190
+
+extern "C" TESFaction* sub_1403b6180(TESReactionForm* a1, u64 a2) {
+    return (TESFaction*)TESFaction_dtor_b6190(SKD_DERIVED(TESFaction, a1), a2);
+}

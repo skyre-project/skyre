@@ -1,0 +1,66 @@
+// name: Json::Reader::getLocationLineAndColumn  // src: FO4_PDB (order: between 140a85a70 and 140a85cf0; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 222, here 224)
+// sub_140a85bb0: scan text buffer to offset a3 counting lines (CR/LF), format "Line %d, Column %d" and assign to out string.
+
+namespace {
+// Struct_140a85bb0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140a85bb0_a1 {
+    unsigned char _pad_0[0x70];
+    void* unk70;                        // 70
+    void* unk78;                        // 78
+};
+static_assert(sizeof(Struct_140a85bb0_a1) == 0x80, "Struct_140a85bb0_a1 layout");
+}
+
+namespace {
+// Struct_140a85bb0_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140a85bb0_a2 {
+    char unk00;  // 00
+    unsigned char _pad_1[0xF];
+    long long unk10;                    // 10
+    long long unk18;                    // 18
+};
+static_assert(sizeof(Struct_140a85bb0_a2) == 0x20, "Struct_140a85bb0_a2 layout");
+}
+#pragma strict_gs_check(on)
+extern "C" long long* std_string_assign_0d1b0(long long* self, const void* src, unsigned long long n);  // 14010d1b0
+extern "C" void crt_security_check_cookie(unsigned long long cookie);  // 1415a89e0
+extern "C" int crt_sprintf_s_95650(char* Buffer, unsigned long long BufferCount, char* Format, ...);  // 140a95650
+
+extern "C" long long* sub_140a85bb0(Struct_140a85bb0_a1* a1, Struct_140a85bb0_a2* a2, unsigned long long a3) {
+    char* v3 = (char*)a1->unk70;
+    char* lineStart = v3;
+    int line = 0;
+    if ((unsigned long long)v3 < a3) {
+        char* end = (char*)a1->unk78;
+        for (;;) {
+            char* v8 = v3;
+            if (v3 == end)
+                break;
+            char c = *v3++;
+            if (c == 0xD) {
+                char* p = v3;
+                if (*v3 != 0xA)
+                    p = v8;
+                v3 = p + 1;
+                ++line;
+            } else if (c == 0xA) {
+                lineStart = v3;
+                ++line;
+            }
+            if ((unsigned long long)v3 >= a3)
+                break;
+        }
+    }
+    char Buffer[56];
+    unsigned int col = (unsigned int)a3 - (unsigned int)(unsigned long long)lineStart + 1;
+    crt_sprintf_s_95650(Buffer, 0x33, "Line %d, Column %d", line + 1, (int)col);
+    a2->unk10 = 0;
+    a2->unk18 = 0xF;
+    a2->unk00 = 0;
+    unsigned long long n = 0xFFFFFFFFFFFFFFFFull;
+    do
+        ++n;
+    while (Buffer[n]);
+    std_string_assign_0d1b0((long long*)a2, Buffer, n);
+    return (long long*)a2;
+}

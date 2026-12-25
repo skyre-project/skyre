@@ -1,0 +1,17 @@
+// Script__CompiledBufferHolder: the methods of the class, one per function of the original (docs/code-layout.md).
+// Layout: types/Script__CompiledBufferHolder.h
+#include "types/Script__CompiledBufferHolder.h"
+#include "types/Script.h"
+extern "C" void sub_140ce3e00(Script* a1);
+
+// sub_140611120  name: Script::CompiledBufferHolder::~CompiledBufferHolder  // src: GUESS (confidence: medium) (calls Script::ReleaseCompiledBuffer)
+// sub_140611120: single-argument forwarding thunk to sub_140ce3e00 under an EH frame.
+void Script__CompiledBufferHolder::Destruct_140611120() {
+    SKD_FN(140611120);
+    Script* a1 = (Script*)this;
+    try {
+        sub_140ce3e00(a1);
+    } catch (...) {
+        throw;
+    }
+}

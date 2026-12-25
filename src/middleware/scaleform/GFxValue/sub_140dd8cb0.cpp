@@ -1,0 +1,246 @@
+// name: GFxButtonCharacter::OnButtonEvent  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.667, 5 matched callees agree; declared bool GFxButtonCharacter::OnButtonEvent(GFxEventId const &))
+// sub_140dd8cb0: Scaleform GFx sprite/button input event handler (state transitions + action queueing)
+#include "types/GFxEventId.h"
+#include "types/Struct_140d4aca0.h"
+#include "types/GFxButtonCharacter.h"
+#include <stdint.h>
+#include <stddef.h>
+#include <intrin.h>
+#include "types/GASActionBuffer.h"
+
+namespace {
+// Struct_140dd8cb0_mgr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140dd8cb0_mgr {
+    unsigned char _pad_0[0x2510];
+    unsigned char unk2510[0x8];  // 2510  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140dd8cb0_mgr) == 0x2518, "Struct_140dd8cb0_mgr layout");
+}
+
+namespace {
+// Struct_140dd8cb0_parent: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140dd8cb0_parent {
+    unsigned char _pad_0[0x98];
+    unsigned char unk98[0x8];  // 98  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140dd8cb0_parent) == 0xA0, "Struct_140dd8cb0_parent layout");
+}
+
+namespace {
+// Struct_140dd8cb0_root: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140dd8cb0_root {
+    unsigned char _pad_0[0xF0];
+    unsigned char unkF0[0x8];  // F0  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140dd8cb0_root) == 0xF8, "Struct_140dd8cb0_root layout");
+}
+
+namespace {
+// Struct_140dd8cb0_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140dd8cb0_ctx {
+    unsigned char _pad_0[0xF0];
+    char* unkF0;  // F0
+};
+static_assert(sizeof(Struct_140dd8cb0_ctx) == 0xF8, "Struct_140dd8cb0_ctx layout");
+}
+
+namespace {
+// Struct_140dd8cb0_heapContainer: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140dd8cb0_heapContainer {
+    unsigned char _pad_0[0x520];
+    void* unk520;  // 520
+};
+static_assert(sizeof(Struct_140dd8cb0_heapContainer) == 0x528, "Struct_140dd8cb0_heapContainer layout");
+}
+
+namespace {
+// Struct_140dd8cb0_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140dd8cb0_item {
+    unsigned char _pad_0[0x10];
+    void* unk10;                        // 10
+    unsigned int unk18;                 // 18
+    unsigned char _pad_1C[0x4];
+};
+static_assert(sizeof(Struct_140dd8cb0_item) == 0x20, "Struct_140dd8cb0_item layout");
+}
+
+namespace {
+// Struct_140dd8cb0_strPtr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140dd8cb0_strPtr {
+    unsigned char _pad_0[0x10];
+    int unk10;  // 10
+    unsigned char _pad_14[0x4];
+    unsigned int unk18;  // 18
+    unsigned char _pad_1C[0x4];
+};
+static_assert(sizeof(Struct_140dd8cb0_strPtr) == 0x20, "Struct_140dd8cb0_strPtr layout");
+}
+
+namespace {
+struct Obj;
+struct ActionEntry {
+    int32_t flags;
+    int32_t pad04;
+    char** items;
+    uint64_t count;
+    uint64_t pad18;
+};
+struct ActionArray {
+    char pad00[0x40];
+    ActionEntry* data;
+    uint64_t size;
+};
+}
+
+extern "C" void GRefCountNTSImpl_Release(void* a1);  // 140cf3270
+extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
+extern "C" void GASValue_dtor(char* a);  // 140d0be30
+extern "C" void** GASObjectInterface_ToSprite_14810(void** self);  // 140d14810
+extern "C" GASActionBuffer* GASActionBuffer_ctor(char* a1, void** a2, char* a3);  // 140d1c1c0
+extern "C" int sub_140d1edf0(void* a1);
+extern "C" unsigned long long* GASValueProperty_delete_27890(void* a1, unsigned long long* a2, char** a3);  // 140d27890
+extern "C" void* GFxMovieRoot_ActionQueueType_InsertEntry(char* a1, int a2);  // 140d4aca0
+extern "C" __int64 GFxSprite_AddActionBuffer(char* a1, char* a2, int a3);  // 140d5b920
+extern "C" void GFxButtonCharacter_RecreateCharacters(GFxButtonCharacter* a1);  // 140dda760
+
+// retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and this is a
+// virtual: its callers may test eax). The value in al is unchanged.
+extern "C" unsigned int sub_140dd8cb0(GFxButtonCharacter* a1, GFxEventId* a2) {
+    uint16_t flags96 = a1->Flags;
+    if ((flags96 & 0x100) != 0)
+        return 0;
+    if (a1->Depth < -1)
+        return 0;
+    if (((uint8_t)(flags96 >> 4) & 1) != 0)
+        return 0;
+    uint32_t flagsE8 = *(uint32_t*)&a1->unkE8;
+    if (((uint8_t)(flagsE8 >> 4) & 1) == 0)
+        return 0;
+
+    bool handled = false;
+    if (a2->RollOverCnt == 0) {
+        uint32_t evType = a2->Id;
+        switch (evType) {
+        case 0x400:
+        case 0x8000:
+            a1->unk140 = 1;
+            break;
+        case 0x800:
+        case 0x2000:
+            a1->unk140 = 2;
+            break;
+        case 0x1000:
+        case 0x4000:
+            a1->unk140 = 0;
+            break;
+        case 0x10000:
+            a1->unk140 = ((~(flagsE8 >> 13)) & 1u) * 2u;
+            break;
+        case 0x20000:
+            break;
+        default:
+            return 0;
+        }
+
+        uint32_t evType2 = a2->Id;
+        int keyCode = 0;
+        int mask = 0;
+        if (evType2 == 0x2000) {
+            mask = 1;
+        } else if (evType2 == 0x4000) {
+            mask = 2;
+        } else if (evType2 == 0x400) {
+            mask = 4;
+        } else if (evType2 == 0x800) {
+            mask = 8;
+        } else if (evType2 == 0x10000) {
+            mask = 0x10;
+        } else if (evType2 == 0x8000) {
+            mask = 0x20;
+        } else if (evType2 == 0x1000) {
+            mask = 0x40;
+        } else if (evType2 == 0x20000) {
+            keyCode = sub_140d1edf0(a2);
+        }
+
+        GFxButtonCharacter_RecreateCharacters(a1);
+        Struct_140dd8cb0_parent* parent = (Struct_140dd8cb0_parent*)a1->pParent;
+        if (parent) {
+            void** target = GASObjectInterface_ToSprite_14810((void**)&parent->unk98);
+            if (target) {
+                ActionArray* arr = (ActionArray*)a1->unk110;
+                uint32_t idx = 0;
+                if (arr->size > 0) {
+                    do {
+                        ActionEntry* entry = &arr->data[idx];
+                        int eflags = entry->flags;
+                        if ((eflags & mask) != 0 || (keyCode > 0 && ((eflags >> 9) & 0x7F) == keyCode)) {
+                            Struct_140dd8cb0_ctx* ctx = (Struct_140dd8cb0_ctx*)(*(char* (**)(void*))(*(char**)target + 0xE0))(target);
+                            arr = (ActionArray*)a1->unk110;
+                            uint64_t itemCount = arr->data[idx].count;
+                            if (itemCount != 0) {
+                                for (uint64_t j = 0; j < itemCount; ++j) {
+                                    arr = (ActionArray*)a1->unk110;
+                                    Struct_140dd8cb0_item* item = (Struct_140dd8cb0_item*)arr->data[idx].items[j];
+                                    if (item->unk18 >= 1 && *(uint8_t*)item->unk10 != 0) {
+                                        Struct_140dd8cb0_heapContainer* heapContainer = (Struct_140dd8cb0_heapContainer*)ctx->unkF0;
+                                        void* allocObj = heapContainer->unk520;
+                                        char* mem = (*(char* (**)(void*, uint64_t, uint64_t))(*(char**)allocObj + 0x50))(allocObj, 0x40, 0);
+                                        char* constructed = nullptr;
+                                        if (mem) {
+                                            arr = (ActionArray*)a1->unk110;
+                                            constructed = (char*)GASActionBuffer_ctor(mem, (void**)&ctx->unkF0, arr->data[idx].items[j]);
+                                        }
+                                        GFxSprite_AddActionBuffer((char*)target, constructed, 4);
+                                        if (constructed)
+                                            GRefCountNTSImpl_Release(constructed);
+                                    }
+                                }
+                                handled = true;
+                            }
+                        }
+                        arr = (ActionArray*)a1->unk110;
+                        ++idx;
+                    } while ((uint64_t)idx < arr->size);
+                }
+            }
+        }
+    }
+
+    Struct_140dd8cb0_root* root = (Struct_140dd8cb0_root*)((char* (*)(char*))((const GFxButtonCharacter_vtbl*)a1->__vftable)->GetASEnvironment_1C)((char*)a1);
+    if (root) {
+        char** envPtr = (char**)&root->unkF0;
+        unsigned long long strObj = 0;
+        GASValueProperty_delete_27890(a2, &strObj, envPtr);
+        Struct_140dd8cb0_strPtr* strPtr = (Struct_140dd8cb0_strPtr*)strObj;
+        if (strPtr->unk18 > 0) {
+            char localBuf[40];
+            localBuf[0] = 0;
+            void* subObj = &a1->unk98;
+            if ((*(uint8_t (**)(void*, char**, unsigned long long*, char*))(*(char**)subObj + 0x58))(subObj, envPtr, &strObj, localBuf)) {
+                handled = true;
+                Struct_140dd8cb0_mgr* mgr = (Struct_140dd8cb0_mgr*)((char* (*)(char*))((const GFxButtonCharacter_vtbl*)a1->__vftable)->GetMovieRoot)((char*)a1);
+                Struct_140d4aca0* qentry = (Struct_140d4aca0*)GFxMovieRoot_ActionQueueType_InsertEntry((char*)&mgr->unk2510, 4);
+                if (qentry) {
+                    __m128i evCopy = _mm_loadu_si128((const __m128i*)a2);
+                    qentry->unk08 = 2;
+                    a1->RefCount += 1;
+                    void* old10 = qentry->unk10;
+                    if (old10)
+                        GRefCountNTSImpl_Release(old10);
+                    qentry->unk10 = a1;
+                    void* old18 = qentry->unk18;
+                    if (old18)
+                        GRefCountNTSImpl_Release(old18);
+                    qentry->unk18 = 0;
+                    _mm_storeu_si128((__m128i*)&qentry->unk20, evCopy);
+                }
+            }
+            GASValue_dtor(localBuf);
+            strPtr = (Struct_140dd8cb0_strPtr*)strObj;
+        }
+        if ((strPtr->unk10 -= 1) == 0)
+            GASStringNode_ReleaseNode((Obj*)strPtr);
+    }
+    return (unsigned int)(unsigned char)(handled ? 1 : 0);
+}

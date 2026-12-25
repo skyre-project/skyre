@@ -1,0 +1,35 @@
+// name: GASString::ToUpper  // src: SCALEFORM_SDK (declared in GFxASString.h; the upper case text as a new string)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_140d0ac90: resolve name via sub_140cfc860/sub_140cff7e0, call sub_140d0a130, store result to *a2 with refcount bump.
+#include "types/GASStringNode.h"
+#include "types/GMemoryHeap.h"
+#include <windows.h>
+#include <intrin.h>
+#include "global_names.h"  // global names
+
+extern "C" void** GString_ctor_fc860(void** out, const char* str);  // 140cfc860
+extern "C" void BSScaleform_ReadFormattedString(void** p, void** out);  // 140cff7e0
+extern "C" void** GASStringManager_CreateStringNode_0a130(long long p1, char* p2, unsigned long long p3);  // 140d0a130
+extern "C" GMemoryHeap* DAT_143275ae0;
+
+extern "C" long long* sub_140d0ac90(char*** self, long long* out /* src: GUESS (medium) */) {
+    void* sourceText;
+    void* v7;
+    void** v4 = GString_ctor_fc860(&sourceText, **self);
+    BSScaleform_ReadFormattedString(v4, &v7);
+    if (_InterlockedExchangeAdd((volatile long*)((char*)((unsigned long long)sourceText & ~3ULL) + 8), -1) == 1) {
+        void* g = GMemory_pGlobalHeap;
+        ((GMemoryHeap*)g)->vtbl->Free((GMemoryHeap*)g, (void*)((unsigned long long)sourceText & ~3ULL));
+    }
+    GASStringNode* stringNode = (GASStringNode*)GASStringManager_CreateStringNode_0a130(
+        *(long long*)((unsigned long long)*self & 0xFFFFFFFFFFFFF800ULL),
+        (char*)((unsigned long long)v7 & ~3ULL) + 0xC,
+        *(unsigned long long*)((unsigned long long)v7 & ~3ULL) & 0x7FFFFFFFFFFFFFFFULL);
+    *out = (long long)stringNode;
+    ++stringNode->RefCount;
+    if (_InterlockedExchangeAdd((volatile long*)((char*)((unsigned long long)v7 & ~3ULL) + 8), -1) == 1) {
+        void* g = GMemory_pGlobalHeap;
+        ((GMemoryHeap*)g)->vtbl->Free((GMemoryHeap*)g, (void*)((unsigned long long)v7 & ~3ULL));
+    }
+    return out;
+}

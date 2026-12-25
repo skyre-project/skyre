@@ -1,0 +1,118 @@
+// name: ImageLoader_DeleteRemovedEntries  // src: GUESS (confidence: medium) (under the lock deletes the entries of the array at +0x20 and frees it)
+// sub_140576bc0: locks array, releases and deletes all elements, then frees array buffer
+#include <stdint.h>
+#include <intrin.h>
+
+namespace {
+// Struct_140576bc0_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140576bc0_refObj {
+    unsigned long long unk00;           // 00
+    unsigned char unk08[0x4];           // 08  src: SHAPE (embedded object: address only)
+    int unk0C;                          // 0C
+};
+static_assert(sizeof(Struct_140576bc0_refObj) == 0x10, "Struct_140576bc0_refObj layout");
+}
+
+namespace {
+// Struct_140576bc0_fnBox: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140576bc0_fnBox {
+    unsigned char _pad_0[0x38];
+    void* unk38;  // 38
+};
+static_assert(sizeof(Struct_140576bc0_fnBox) == 0x40, "Struct_140576bc0_fnBox layout");
+}
+
+namespace {
+// Struct_140576bc0_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140576bc0_item {
+    unsigned char _pad_0[0x10];
+    unsigned char unk10[0x18];          // 10  src: SHAPE (embedded object: address only)
+    char* unk28;                        // 28
+    unsigned char _pad_30[0x8];
+    unsigned char unk38[0x8];  // 38  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140576bc0_item) == 0x40, "Struct_140576bc0_item layout");
+}
+
+namespace {
+// Struct_140576bc0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140576bc0_a1 {
+    unsigned char _pad_0[0x10];
+    void* unk10;                        // 10
+    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
+    void* unk20;                        // 20
+    unsigned char _pad_28[0x8];
+    unsigned int unk30;  // 30
+    unsigned char _pad_34[0x4];
+};
+static_assert(sizeof(Struct_140576bc0_a1) == 0x38, "Struct_140576bc0_a1 layout");
+}
+
+extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
+extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
+extern "C" void* sub_140576df0(int* a1);
+extern "C" void ModManager_LoadPNGIntoScaleformTexture(char* a1, char* a2, char* a3);  // 140577690
+extern "C" void BSReadWriteLock_LockForWrite(volatile unsigned long* lock);  // 140ce32d0
+extern "C" void BSReadWriteLock_UnlockForWrite(char* lock);  // 140ce3520
+extern "C" void operator_delete_sized(void* p, uint64_t sz);  // 1415a743c
+
+namespace {
+struct LockGuard {
+    char* lock;
+    __forceinline LockGuard(char* l) : lock(l) {
+        BSReadWriteLock_LockForWrite((volatile unsigned long*)l);
+    }
+    __forceinline ~LockGuard() {
+        if (lock) {
+            BSReadWriteLock_UnlockForWrite(lock);
+        }
+    }
+};
+}
+
+extern "C" void sub_140576bc0(Struct_140576bc0_a1* a1) {
+    LockGuard guard((char*)&a1->unk18);
+
+    uint32_t count = a1->unk30;
+    char** begin;
+    char** end;
+    if (count) {
+        begin = (char**)a1->unk20;
+        end = begin + count;
+    } else {
+        begin = nullptr;
+        end = nullptr;
+    }
+
+    for (; begin != end; ++begin) {
+        Struct_140576bc0_item* item = (Struct_140576bc0_item*)*begin;
+        void* ctx = sub_140576df0((int*)a1);
+        ModManager_LoadPNGIntoScaleformTexture((char*)item, (char*)ctx, (char*)a1->unk10);
+        if (item) {
+            Struct_140576bc0_fnBox* fnBox = (Struct_140576bc0_fnBox*)&item->unk38;
+            void* fnTarget = fnBox->unk38;
+            if (fnTarget) {
+                bool notInline = (fnTarget != (void*)fnBox);
+                (*(void (**)(void*, bool))(*(uint64_t*)fnTarget + 0x20))(fnTarget, notInline);
+                fnBox->unk38 = nullptr;
+            }
+            Struct_140576bc0_refObj* refObj = (Struct_140576bc0_refObj*)item->unk28;
+            if (refObj) {
+                if (_InterlockedExchangeAdd((volatile long*)&refObj->unk08, -1) == 1) {
+                    (*(void (**)(void*))(refObj->unk00))(refObj);
+                    if (_InterlockedExchangeAdd((volatile long*)&refObj->unk0C, -1) == 1) {
+                        (*(void (**)(void*))(refObj->unk00 + 0x8))(refObj);
+                    }
+                }
+            }
+            FreeBlockAndNull((void**)&item->unk10);
+            FreeBlockAndNull((void**)item);
+            operator_delete_sized(item, 0x80);
+        }
+    }
+
+    if (a1->unk20) {
+        BSTArrayHeapAllocator_Deallocate(&a1->unk20);
+        a1->unk30 = 0;
+    }
+}

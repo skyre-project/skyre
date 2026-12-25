@@ -1,0 +1,188 @@
+// name: GFxAmpViewStats::RecordTime_140deac90  // src: GUESS (confidence: low) (finds or makes the entry of a caller and function pair and adds the time to it)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_140deac90: hashed-table find-or-insert keyed by (a2,a3), adds a4 to the entry count at +0x30
+#include <string.h>
+
+namespace {
+// Struct_140deac90_unk60_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140deac90_unk60_h {
+    unsigned char _pad_0[0x30];
+    unsigned char unk30[0x8];  // 30
+};
+}
+
+namespace {
+// Struct_140deac90_tableData: the fields this code uses; src: SHAPE (2 accesses, class not known)
+struct Struct_140deac90_tableData {
+    unsigned char _pad_0[0x20];
+    unsigned char unk20[0x10];          // 20
+    unsigned long long unk30;           // 30
+};
+}
+
+namespace {
+// Struct_140deac90_unk60_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140deac90_unk60_el {
+    unsigned long long unk00;           // 00
+    unsigned char _pad_8[0x20];         // 08
+};
+}
+
+namespace {
+// Struct_140deac90_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140deac90_a1 {
+    unsigned char _pad_0[0x60];
+    unsigned char unk60[0x8];  // 60  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140deac90_a1) == 0x68, "Struct_140deac90_a1 layout");
+}
+
+namespace {
+// Struct_140deac90_v4_2: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140deac90_v4_2 {
+    unsigned char _pad_0[0x10];
+    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140deac90_v4_2) == 0x18, "Struct_140deac90_v4_2 layout");
+}
+
+namespace {
+// Struct_140deac90_v19: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140deac90_v19 {
+    unsigned char _pad_0[0x8];
+    unsigned long long unk08;  // 08
+};
+static_assert(sizeof(Struct_140deac90_v19) == 0x10, "Struct_140deac90_v19 layout");
+}
+
+namespace {
+// Struct_140deac90_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140deac90_v4 {
+    unsigned char _pad_0[0x8];
+    unsigned long long unk08;  // 08
+};
+static_assert(sizeof(Struct_140deac90_v4) == 0x10, "Struct_140deac90_v4 layout");
+}
+
+namespace {
+// Struct_140deac90_v13: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140deac90_v13 {
+    unsigned long long unk00;           // 00
+    unsigned long long unk08;           // 08
+    unsigned long long unk10;           // 10
+    unsigned int unk18;                 // 18
+    unsigned char _pad_1C[0x4];
+};
+static_assert(sizeof(Struct_140deac90_v13) == 0x20, "Struct_140deac90_v13 layout");
+}
+
+namespace {
+// Struct_140deac90_v18: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140deac90_v18 {
+    unsigned long long unk00;           // 00
+    unsigned long long unk08;           // 08
+    unsigned long long unk10;           // 10
+    unsigned int unk18;                 // 18
+    unsigned char _pad_1C[0x4];
+};
+static_assert(sizeof(Struct_140deac90_v18) == 0x20, "Struct_140deac90_v18 layout");
+}
+
+namespace {
+// Struct_140deac90_v22: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140deac90_v22 {
+    unsigned long long unk00;           // 00
+    unsigned long long unk08;           // 08
+    unsigned long long unk10;           // 10
+    unsigned int unk18;                 // 18
+    unsigned char _pad_1C[0x4];
+};
+static_assert(sizeof(Struct_140deac90_v22) == 0x20, "Struct_140deac90_v22 layout");
+}
+
+struct Key16 {
+    unsigned long long k;
+    unsigned int f;
+    unsigned int pad;
+};
+extern "C" unsigned long long ScaleformHashTable_HashKey(void* out, void* key);  // 140de77a0
+extern "C" void GHash_Add(void* self, void* self2, void* arg, unsigned long long h);  // 140de66e0
+extern "C" void crt_security_check_cookie(unsigned long long cookie);  // 1415a89e0
+
+extern "C" long long sub_140deac90(Struct_140deac90_a1* ampViewStats, unsigned long long nameHandle /* src: GUESS (medium) */, unsigned int lineNumber /* src: GUESS (medium) */, unsigned long long elapsedTime /* src: GUESS (medium) */) {
+    void** unk60 = (void**)&ampViewStats->unk60;
+    Struct_140deac90_v4* tableData = (Struct_140deac90_v4*)*unk60;
+    Key16 key;
+    unsigned long long initialTime;
+    void* keyValuePair[2];
+    unsigned char tmp[8];
+    unsigned long long slotIndex, unk00, wordIndex, keyHash, insertIndex, searchIndex, entryOffset, foundIndex, foundOffset;
+    Struct_140deac90_v13* entry;
+    Struct_140deac90_v18* insertEntry;
+    Struct_140deac90_v19* reloadedTable;
+    Struct_140deac90_v22* foundEntry;
+    long long result;
+
+    key.k = nameHandle;
+    key.f = lineNumber;
+    if (!tableData) goto L11;
+    slotIndex = tableData->unk08 & ScaleformHashTable_HashKey(tmp, &key);
+    unk00 = slotIndex;
+    wordIndex = slotIndex + 4 * slotIndex + 2;
+    entry = (Struct_140deac90_v13*)(&((unsigned long long*)tableData)[wordIndex]);
+    if (entry->unk00 == 0xFFFFFFFFFFFFFFFEULL || entry->unk08 != slotIndex) goto L11;
+    while (entry->unk08 != slotIndex || entry->unk10 != nameHandle || entry->unk18 != lineNumber) {
+        unk00 = entry->unk00;
+        if (unk00 == 0xFFFFFFFFFFFFFFFFULL) goto L11;
+        entry = (Struct_140deac90_v13*)(&((unsigned long long*)tableData)[unk00 + 4 * unk00 + 2]);
+    }
+    if ((long long)unk00 >= 0 && (long long)unk00 <= (long long)tableData->unk08) goto L_result;
+
+L11:
+    initialTime = 0;
+    keyValuePair[0] = &key;
+    keyValuePair[1] = &initialTime;
+    keyHash = ScaleformHashTable_HashKey(tmp, &key);
+    if (!tableData) goto L21;
+    insertIndex = keyHash & tableData->unk08;
+    searchIndex = insertIndex;
+    entryOffset = 0x28 * insertIndex;
+    insertEntry = (Struct_140deac90_v18*)((char*)((Struct_140deac90_v4_2*)tableData)->unk10 + entryOffset);
+    if (insertEntry->unk00 == 0xFFFFFFFFFFFFFFFEULL || insertEntry->unk08 != insertIndex) goto L21;
+    while (insertEntry->unk08 != insertIndex || insertEntry->unk10 != nameHandle || insertEntry->unk18 != lineNumber) {
+        searchIndex = insertEntry->unk00;
+        if (searchIndex == 0xFFFFFFFFFFFFFFFFULL) goto L21;
+        entryOffset = 0x28 * searchIndex;
+        insertEntry = (Struct_140deac90_v18*)((char*)((Struct_140deac90_v4_2*)tableData)->unk10 + entryOffset);
+    }
+    if ((long long)searchIndex >= 0) {
+        *(Key16*)&((Struct_140deac90_tableData*)((char*)tableData + entryOffset))->unk20[0] = key;
+        ((Struct_140deac90_tableData*)((char*)tableData + entryOffset))->unk30 = initialTime;
+    } else {
+    L21:
+        GHash_Add(unk60, unk60, keyValuePair, keyHash);
+    }
+
+    reloadedTable = (Struct_140deac90_v19*)*unk60;
+    if (!reloadedTable) goto L31;
+    foundIndex = reloadedTable->unk08 & ScaleformHashTable_HashKey(tmp, &key);
+    unk00 = foundIndex;
+    foundOffset = foundIndex + 4 * foundIndex + 2;
+    foundEntry = (Struct_140deac90_v22*)(&((unsigned long long*)reloadedTable)[foundOffset]);
+    if (foundEntry->unk00 == 0xFFFFFFFFFFFFFFFEULL || foundEntry->unk08 != foundIndex) goto L31;
+    while (foundEntry->unk08 != foundIndex || foundEntry->unk10 != key.k || foundEntry->unk18 != key.f) {
+        unk00 = foundEntry->unk00;
+        if (unk00 == 0xFFFFFFFFFFFFFFFFULL) goto L31;
+        foundEntry = (Struct_140deac90_v22*)(&((unsigned long long*)reloadedTable)[unk00 + 4 * unk00 + 2]);
+    }
+    if ((long long)unk00 < 0) {
+    L31:
+        unk60 = nullptr;
+        unk00 = 0;
+    }
+
+L_result:
+    result = (long long)(*unk60);
+    ((Struct_140deac90_unk60_el*)((Struct_140deac90_unk60_h*)(*unk60))->unk30)[unk00].unk00 += elapsedTime;
+    return result;
+}

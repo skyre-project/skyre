@@ -1,0 +1,82 @@
+// name: bnet::SecureSocket::ReceiveTask::ReceiveTask  // src: GUESS (confidence: medium) (multi-vtable constructor initializing base/member sub-objects and invoking virtual factory method)
+// sub_141480fc0: multi-vtable constructor initializing base/member sub-objects and invoking virtual factory method
+#include <stdint.h>
+#include <intrin.h>
+
+namespace {
+// Struct_141480fc0_unk190: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_141480fc0_unk190 {
+    unsigned char _pad_0[0x78];
+    unsigned long long unk78;  // 78
+};
+static_assert(sizeof(Struct_141480fc0_unk190) == 0x80, "Struct_141480fc0_unk190 layout");
+}
+
+namespace {
+// Struct_141480fc0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141480fc0_self {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x10];
+    void* unk18;  // 18
+    unsigned char _pad_20[0x100];
+    void* unk120;                       // 120
+    unsigned long long unk128;          // 128
+    unsigned char _pad_130[0x18];
+    unsigned long long unk148;          // 148
+    unsigned long long unk150;          // 150
+    unsigned long long unk158;          // 158
+    unsigned long long unk160;          // 160
+    unsigned long long unk168;          // 168
+    unsigned char unk170[0x10];         // 170  src: SHAPE (embedded object: address only)
+    unsigned long long unk180;          // 180
+    unsigned long long unk188;          // 188
+    Struct_141480fc0_unk190* unk190;    // 190
+    unsigned char _pad_198[0x8];
+    unsigned long long unk1A0;          // 1A0
+    unsigned long long unk1A8;          // 1A8
+};
+static_assert(sizeof(Struct_141480fc0_self) == 0x1B0, "Struct_141480fc0_self layout");
+}
+
+extern "C" void** sub_141390450(void** self);
+extern "C" void* bnet_StepsOperation_ctor(void* a1);  // 1413a4710
+
+extern "C" char vtbl_141b20ca8[];
+extern "C" char vtbl_141b20cf8[];
+extern "C" char vtbl_141b20d08[];
+
+extern "C" void* sub_141480fc0(
+    void* a1,
+    uint64_t a2,
+    uint64_t a3,
+    uint64_t a4,
+    uint64_t a5,
+    uint64_t a6,
+    const __m128* a7,
+    const uint64_t* a8,
+    void* a9) {
+    Struct_141480fc0_self* self = (Struct_141480fc0_self*)a1;
+    bnet_StepsOperation_ctor(self);
+    sub_141390450(&self->unk120);
+
+    self->unk00 = vtbl_141b20ca8;
+    self->unk18 = vtbl_141b20cf8;
+    self->unk120 = vtbl_141b20d08;
+
+    self->unk148 = a2;
+    self->unk150 = a3;
+    self->unk158 = a4;
+    self->unk160 = a5;
+    self->unk168 = a6;
+    _mm_storeu_ps((float*)&self->unk170, _mm_loadu_ps((const float*)a7));
+    self->unk180 = 0;
+    self->unk188 = *a8;
+
+    (*(void (**)(void*, void*))(*(char**)a9 + 0x18))(a9, &self->unk190);
+
+    self->unk1A0 = 0;
+    self->unk1A8 = 0;
+    self->unk190->unk78 = self->unk128;
+
+    return a1;
+}

@@ -1,0 +1,47 @@
+// name: HashMap::TryGet  // src: GUESS (confidence: medium) (hash lookup, refcounted value out)
+#include "types/_nested.h"
+#include <intrin.h>
+
+namespace {
+// Struct_1409b76e0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1409b76e0_node {
+    unsigned int unk00;  // 00
+    unsigned char _pad_4[0x4];
+    void* unk08;                        // 08
+    void* unk10;                        // 10
+};
+static_assert(sizeof(Struct_1409b76e0_node) == 0x18, "Struct_1409b76e0_node layout");
+}
+extern "C" void BSCRC32_CRC_4Bytes(void* out, unsigned long long key);  // 140ce2570
+extern "C" void sub_1409b9000(void* p);
+
+// Hash-table lookup by 32-bit key; on hit, assigns refcounted value into *a3 and returns 1.
+extern "C" unsigned char sub_1409b76e0(clib::BSTScatterTable* map /* src: GUESS (medium) */, unsigned* key /* src: GUESS (medium) */, volatile long** outValue /* src: GUESS (medium) */) {
+    unsigned hash;  // src: GUESS (high)
+    BSCRC32_CRC_4Bytes(&hash, *key);
+    char* buckets = (char*)map->entries;  // src: GUESS (medium)
+    unsigned char result = 0;  // src: GUESS (high)
+    if (buckets) {
+        // mask = bucket count - 1 (power-of-two table)
+        unsigned long long idx = (unsigned long long)(map->capacity - 1) & hash;
+        Struct_1409b76e0_node* node = &((Struct_1409b76e0_node*)buckets)[idx];  // src: GUESS (medium)
+        if (node->unk10) {
+            // walk the collision chain until the stored key matches
+            while (node->unk00 != *key) {
+                node = (Struct_1409b76e0_node*)node->unk10;
+                if ((char*)node == (char*)map->sentinel)
+                    return 0;
+            }
+            volatile long* newValue = (volatile long*)node->unk08;  // src: GUESS (medium)
+            volatile long* oldValue = *outValue;  // src: GUESS (medium)
+            if (newValue != oldValue) {
+                if (newValue)
+                    _InterlockedIncrement(newValue);
+                *outValue = newValue;
+                sub_1409b9000((void*)oldValue);
+            }
+            return 1;
+        }
+    }
+    return result;
+}

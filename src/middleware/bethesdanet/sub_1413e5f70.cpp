@@ -1,0 +1,41 @@
+// name: bnet::Url::AppendPath  // src: GUESS (confidence: high) (path-append on a FixedString<char,0x30> {begin,?,end,len@+0x18,inline buf@+0x20}: no-op when the "locked" flag byte at +0xfc0 is set or the source is null/empty)
+// sub_1413e5f70 -- path-append on a FixedString<char,0x30> {begin,?,end,len@+0x18,inline buf@+0x20}:
+// no-op when the "locked" flag byte at +0xfc0 is set or the source is null/empty; otherwise make sure the
+// existing path ends in '/' (append "/" via sub_1413e5ca0 if not) and append the source (sub_1413e5e30).
+
+namespace {
+// Struct_1413e5f70_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1413e5f70_self {
+    char* unk00;  // 00
+    unsigned char _pad_8[0x8];
+    char* unk10;                        // 10
+    long long unk18;                    // 18
+    unsigned char unk20[0xFA0];         // 20  src: SHAPE (embedded object: address only)
+    char unkFC0;                        // FC0
+    unsigned char _pad_FC1[0x7];
+};
+static_assert(sizeof(Struct_1413e5f70_self) == 0xFC8, "Struct_1413e5f70_self layout");
+}
+extern "C" void FixedString_Append_e5ca0(void*, const char*, int);  // 1413e5ca0
+extern "C" void AppendEscaped_e5e30(void*, const char*);  // 1413e5e30
+extern "C" char str_14190b1c0[];  // "/"
+
+extern "C" void sub_1413e5f70(Struct_1413e5f70_self* self, const char* s) {
+    if (self->unkFC0 != 0)
+        return;
+    if (s == 0)
+        return;
+    if (*s == 0)
+        return;
+    long long len = self->unk18;
+    if (len != 0) {
+        char* p = self->unk00;
+        if (self->unk10 == p)
+            p = (char*)&self->unk20;
+        if (p[len - 1] == '/')
+            goto append;
+    }
+    FixedString_Append_e5ca0(self, str_14190b1c0, 1);
+append:
+    AppendEscaped_e5e30(self, s);
+}

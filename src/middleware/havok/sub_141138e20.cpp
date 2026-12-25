@@ -1,0 +1,32 @@
+// name: hkAabbTreeQueryUtils<hkAabbTreeData::hkAabbTreeAabb,unsigned int>::AllHitsCollector::~AllHitsCollector  // src: EXE (destructor, RTTI: sets the vtable of hkAabbTreeQueryUtils<hkAabbTreeData::hkAabbTreeAabb,unsigned int>::AllHitsCollector first and that of hkAabbTreeQueryUtils<hkAabbTreeData::hkAabbTreeAabb,unsigned int>::Collector last)
+// sub_141138e20: hkAabbTreeQueryUtils AllHitsCollector dtor (free buffer if owned, reset to Collector vtable)
+#include "types/hkMemoryAllocator.h"
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_141138e20_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_141138e20_a1 {
+    void* unk00;                        // 00
+    void* unk08;                        // 08
+    int unk10;                          // 10
+    int unk14;                          // 14
+};
+static_assert(sizeof(Struct_141138e20_a1) == 0x18, "Struct_141138e20_a1 layout");
+}
+extern "C" char DAT_141a98de8[];
+extern "C" char DAT_141a98488[];
+extern "C" char DAT_1420bce08[];
+
+extern "C" void** sub_141138e20(Struct_141138e20_a1* self) {
+    self->unk00 = DAT_141a98de8;
+    int unk14 = self->unk14;
+    self->unk10 = 0;
+    if (unk14 >= 0) {
+        unsigned int n = ((unsigned int)unk14 & 0x3fffffffu) << 3;
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(self->unk08, n);
+    }
+    self->unk08 = 0;
+    self->unk14 = 0x80000000;
+    self->unk00 = DAT_141a98488;
+    return (void**)DAT_141a98488;
+}

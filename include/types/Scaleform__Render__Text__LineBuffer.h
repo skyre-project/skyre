@@ -1,0 +1,23 @@
+// Scaleform__Render__Text__LineBuffer -- the class owns functions of the original (names from its link map / debug information); its members are known in part (below)
+// Declares the methods of src/engine/bsscaleform/Scaleform__Render__Text__LineBuffer.cpp;
+// keep it in step with the class file.
+#pragma once
+#include <stddef.h>
+#include <stdint.h>
+#include "skd.h"
+
+struct Scaleform__Render__Text__LineBuffer {
+    SKD_METHOD void* FindLineAtYOffset(void* result__p, float keyTime /* src: GUESS (medium) */); // sub_140e32ce0
+    SKD_METHOD __int64 FindLineByTextPos(void* resultRecord__p, unsigned __int64 key /* src: GUESS (medium) */); // sub_140e32e40
+    SKD_METHOD bool IsLineVisible(unsigned int index /* src: GUESS (high) */, float threshold /* src: GUESS (medium) */); // sub_140e33470
+    SKD_METHOD void RemoveLines(unsigned int start /* src: GUESS (high) */, unsigned int count /* src: GUESS (high) */); // sub_140e33810
+    SKD_METHOD bool Scale(float scaleFactor /* name src: FO4_PDB */); // sub_140e33b60
+    SKD_METHOD unsigned* InsertNewLine(unsigned idx /* src: GUESS (medium) */, unsigned countA /* src: GUESS (low) */, unsigned countB /* src: GUESS (low) */, int kind /* src: GUESS (medium) */); // sub_140e33360
+
+    // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
+    void* unk00;                             // 00
+    int64_t unk08;                           // 08
+    unsigned char _pad_10[0x78];
+    uint8_t unk88;                           // 88
+};
+static_assert(offsetof(Scaleform__Render__Text__LineBuffer, unk88) == 0x88, "Scaleform__Render__Text__LineBuffer layout");

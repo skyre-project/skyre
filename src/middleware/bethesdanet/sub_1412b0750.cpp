@@ -1,0 +1,78 @@
+// name: bnet::Callback::MoveToHeap_1412b0750  // src: EXE (RTTI: vtable slot 4 of bnet::Callback<bnet::UniquePtr<>,bnet::HttpResponseInfo>)
+// sub_1412b0750: cloned from sub_1412ce600 (same instruction shape; address references re-pointed by shapeclone.py)
+// sub_1412b0750: clone bnet CallbackImpl (ListCategoriesResponse) into new heap object, return {obj, invoker}
+#include <stddef.h>
+
+namespace {
+// Struct_1412b0750_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1412b0750_obj {
+    void* unk00;                        // 00
+    unsigned char unk08[0x10];          // 08  src: SHAPE (embedded object: address only)
+    unsigned char unk18[0x60];          // 18  src: SHAPE (embedded object: address only)
+    unsigned char unk78[0x8];           // 78  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1412b0750_obj) == 0x80, "Struct_1412b0750_obj layout");
+}
+
+namespace {
+// Struct_1412b0750_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1412b0750_src {
+    unsigned char _pad_0[0x8];
+    unsigned char unk08[0x10];          // 08  src: SHAPE (embedded object: address only)
+    unsigned char unk18[0x60];          // 18  src: SHAPE (embedded object: address only)
+    unsigned char unk78[0x8];           // 78  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1412b0750_src) == 0x80, "Struct_1412b0750_src layout");
+}
+
+extern "C" __declspec(dllimport) void* imp_alloc_143356368(size_t);
+extern "C" void bnet_std_Functional_assign_acc60(void* dst, void* src);  // 1412acc60
+extern "C" void bnet_CallbackParams_ctor_ab970(void* dst, void* src);  // 1412ab970
+extern "C" void* bnet_DeleteObject_a8fa0(void* a1);  // 1412a8fa0
+extern "C" char DAT_141ad83d0[];
+extern "C" char DAT_141ad83f0[];
+
+namespace {
+typedef void (*DelFn)(void*);
+struct Held {
+    void* p;
+    DelFn d;
+    ~Held() {
+        if (d) d(p);
+        p = 0;
+    }
+};
+}
+
+extern "C" void** sub_1412b0750(Struct_1412b0750_src* src, void** out) {
+    Struct_1412b0750_obj* obj = (Struct_1412b0750_obj*)imp_alloc_143356368(0x4d0);
+    obj->unk00 = DAT_141ad83d0;
+    void** dst = (void**)&obj->unk08;
+    dst[0] = 0;
+    dst[1] = 0;
+    void** s = (void**)&src->unk08;
+    if (dst != s) {
+        void* f = *s;
+        if (f && f == (void*)&src->unk18) {
+            {
+                Held t;
+                void* r = (*(void* (**)(void*, Held*, void*, int))(*(char**)f + 0x18))(f, &t, &obj->unk18, 0x60);
+                bnet_std_Functional_assign_acc60(dst, r);
+            }
+            DelFn d = (DelFn)s[1];
+            s[1] = 0;
+            void* p = s[0];
+            s[0] = 0;
+            if (d) d(p);
+            if (d) d(0);
+        } else {
+            bnet_std_Functional_assign_acc60(dst, s);
+        }
+    }
+    bnet_CallbackParams_ctor_ab970(&obj->unk78, &src->unk78);
+    ((char*)obj)[0x4c8] = ((char*)src)[0x4c8];
+    obj->unk00 = DAT_141ad83f0;
+    out[0] = obj;
+    out[1] = (void*)bnet_DeleteObject_a8fa0;
+    return out;
+}

@@ -1,0 +1,27 @@
+// name: hkbHandIkModifier::cloneNode  // src: LE_MAP (?cloneNode@hkbHandIkModifier@@UBEPAVhkbNode@@AAVhkbBehaviorGraph@@@Z, matched by vtable slot 0xc of hkbHandIkModifier)
+#include "types/hkMemoryRouter.h"
+#include "types/hkbHandIkModifier.h"
+#include <windows.h>
+#include "types/hkMemoryAllocator.h"
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140b11ab0_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140b11ab0_v3 {
+    unsigned char _pad_0[0x8];
+    unsigned short unk08;  // 08
+};
+static_assert(sizeof(Struct_140b11ab0_v3) == 0xA, "Struct_140b11ab0_v3 layout");
+}
+
+extern "C" unsigned int DAT_14325a844;
+extern "C" long long hkbHandIkModifier_ctor_11300(void* a, void* b);  // 140b11300
+
+extern "C" long long sub_140b11ab0(hkbHandIkModifier* a1) {
+    hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    unsigned int sz = 0x78;
+    hkMemoryAllocator* obj = tls->heap;
+    Struct_140b11ab0_v3* v3 = (Struct_140b11ab0_v3*)obj->blockAlloc(sz);
+    v3->unk08 = 0x78;
+    return hkbHandIkModifier_ctor_11300(v3, a1);
+}

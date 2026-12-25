@@ -1,0 +1,49 @@
+// name: BSOrderedNode::UpdateOrderedBound  // src: FO4_PDB (?UpdateOrderedBound@BSOrderedNode@@IEAAXXZ, best candidate within its source file (tools: small pool), confidence: medium: score 9.3, 9.3 above the next one)
+// sub_1415707f0: BSOrderedNode — when flag bit 13 of +0xf4 is set and the byte at +0x138 is non-zero, recompute the
+// world-space ordering origin (+0xe4..+0xec) = R * (+0x128..+0x130) * scale(+0xac) + translate(+0xa0..), and the
+// scaled radius at +0xf0 = scale * (+0x134). Returns flags >> 13 (32-bit, as left in eax).
+#include "types/NiAVObject.h"
+
+namespace {
+// Struct_1415707f0_a0: the fields this code uses; src: SHAPE (5 accesses, class not known)
+struct Struct_1415707f0_a0 {
+    unsigned char _pad_0[0x128];
+    float unk128;                       // 128
+    float unk12C;                       // 12C
+    float unk130;                       // 130
+    float unk134;                       // 134
+};
+}
+
+namespace {
+// Struct_1415707f0_self: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_1415707f0_self {
+    unsigned char _pad_0[0x138];
+    signed char unk138;  // 138
+};
+static_assert(sizeof(Struct_1415707f0_self) == 0x139, "Struct_1415707f0_self layout");
+}
+
+namespace {
+__forceinline float& FL(char* p, int off) { return *(float*)(p + off); }
+}
+
+extern "C" unsigned sub_1415707f0(NiAVObject* self) {
+    unsigned s = self->flags >> 13;
+    if ((unsigned char)s & 1) {
+        if (((Struct_1415707f0_self*)self)->unk138) {
+            float scale = *(float*)&self->world.scale;
+            float v6 = *(float*)&((Struct_1415707f0_a0*)self)->unk12C;
+            float v3 = *(float*)&((Struct_1415707f0_a0*)self)->unk130;
+            float v4 = *(float*)&((Struct_1415707f0_a0*)self)->unk128;
+            float v5 = v4 * *(float*)&self->world.rotate.entry[2][0];
+            float y = ((v4 * *(float*)&self->world.rotate.entry[1][0] + v6 * *(float*)&self->world.rotate.entry[1][1]) + v3 * *(float*)&self->world.rotate.entry[1][2]) * scale + *(float*)&self->world.translate.y;
+            float z = ((v5 + v6 * *(float*)&self->world.rotate.entry[2][1]) + v3 * *(float*)&self->world.rotate.entry[2][2]) * scale + *(float*)&self->world.translate.z;
+            *(float*)&self->worldBound.center.x = ((v6 * *(float*)&self->world.rotate.entry[0][1] + *(float*)&((Struct_1415707f0_a0*)self)->unk128 * *(float*)&self->world.rotate.entry[0][0]) + v3 * *(float*)&self->world.rotate.entry[0][2]) * scale + *(float*)&self->world.translate.x;
+            *(float*)&self->worldBound.center.y = y;
+            *(float*)&self->worldBound.center.z = z;
+            *(float*)&self->worldBound.radius = scale * *(float*)&((Struct_1415707f0_a0*)self)->unk134;
+        }
+    }
+    return s;
+}

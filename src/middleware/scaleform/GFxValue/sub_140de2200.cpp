@@ -1,0 +1,43 @@
+// name: GASBlurFilterCtorFunction::CreateNewObject  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.919, 1 matched callees agree; declared GASObject * GASBlurFilterCtorFunction::CreateNewObject(GASEnvironment *)const)
+// sub_140de2200: allocate 0x108-byte object from a2->+0xf0->+0x520 factory, init it, set vtables.
+#include "types/GASEnvironment.h"
+#include "types/GASBlurFilterCtorFunction.h"
+#include "types/GASObject.h"
+#include <windows.h>
+
+namespace {
+// Struct_140de2200_unkF0: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140de2200_unkF0 {
+    unsigned char _pad_0[0x520];
+    char* unk520;  // 520
+};
+static_assert(sizeof(Struct_140de2200_unkF0) == 0x528, "Struct_140de2200_unkF0 layout");
+}
+
+namespace {
+// Struct_140de2200_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140de2200_p {
+    unsigned char _pad_0[0xF0];
+    char* unkF0;  // F0
+};
+static_assert(sizeof(Struct_140de2200_p) == 0xF8, "Struct_140de2200_p layout");
+}
+
+extern "C" void GASBitmapFilterObject_ctor(void* obj, void* a2, int r8, int r9);  // 140ddd540
+extern "C" char DAT_141a3a678[];
+extern "C" char DAT_141a3a6c0[];
+
+extern "C" GASObject* sub_140de2200(GASBlurFilterCtorFunction* a1, GASEnvironment* a2) {
+    (void)(void*)a1;
+    GASEnvironment* p = a2;
+    char* mgr = ((Struct_140de2200_unkF0*)(*(int64_t*)&p->StringContext_pContext))->unk520;
+    void* result = (*(void* (**)(void*, unsigned int, unsigned int))(*(char**)mgr + 0x50))(mgr, 0x108, 0);
+    void** v4 = (void**)result;
+    if (result) {
+        GASBitmapFilterObject_ctor(result, a2, 1, 1);
+        *v4 = DAT_141a3a678;
+        v4[4] = DAT_141a3a6c0;
+        return (GASObject*)v4;
+    }
+    return (GASObject*)result;
+}

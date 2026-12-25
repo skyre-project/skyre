@@ -1,0 +1,26 @@
+// name: hkKdTreeBuildingUtils::buildTree_FromCommand  // src: GUESS (confidence: medium) (calls buildTree with the fields of a command when it has primitives)
+// Guarded forwarder: if a2->count (+0x14) > 0, forwards fields of a2 to sub_1411605e0.
+
+namespace {
+// Struct_1411606e0_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1411606e0_a2 {
+    void* unk00;                        // 00
+    unsigned int unk08;                 // 08
+    unsigned char _pad_C[0x4];
+    unsigned char unk10[0x4];           // 10  src: SHAPE (embedded object: address only)
+    int unk14;                          // 14
+    unsigned char _pad_18[0x4];
+    unsigned int unk1C;                 // 1C
+    void* unk20;                        // 20
+};
+static_assert(sizeof(Struct_1411606e0_a2) == 0x28, "Struct_1411606e0_a2 layout");
+}
+extern "C" void hkKdTreeBuildingUtils_buildTree(void* a1, void* a2, void* a3, unsigned a4, int a5, unsigned a6, void* a7);  // 1411605e0
+
+struct Opaque_1411606e0_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
+extern "C" void sub_1411606e0(Opaque_1411606e0_a1* object /* src: GUESS (low) */, Struct_1411606e0_a2* a2) {
+    int numPrims = a2->unk14;
+    if (numPrims > 0)
+        hkKdTreeBuildingUtils_buildTree(object, a2->unk00, a2->unk20, a2->unk08,
+                                        numPrims, a2->unk1C, &a2->unk10);
+}

@@ -1,0 +1,99 @@
+// name: BSPlatform::CuratedContentWatcher::SetCallback  // src: GUESS (confidence: low) (Swaps a std::function callback into this+0x48, triggers handler at this+0x80 if ready, and destroys the source functor)
+// Swaps a std::function callback into this+0x48, triggers handler at this+0x80 if ready, and destroys the source functor.
+#include <stdint.h>
+
+namespace {
+// Struct_1412b7e80_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1412b7e80_a1 {
+    unsigned char _pad_0[0x10];
+    unsigned int unk10;  // 10
+    unsigned char _pad_14[0x4];
+    unsigned char unk18[0x10];          // 18  src: SHAPE (embedded object: address only)
+    unsigned int unk28;                 // 28
+    unsigned char _pad_2C[0x1C];
+    unsigned char unk48[0x38];          // 48  src: SHAPE (embedded object: address only)
+    void* unk80;                        // 80
+};
+static_assert(sizeof(Struct_1412b7e80_a1) == 0x88, "Struct_1412b7e80_a1 layout");
+}
+
+extern "C" void std_function_Reset_move_b9260(void* a1, void* a2);  // 1412b9260
+
+namespace {
+struct FuncBase {
+    virtual FuncBase* Copy(void* dst) = 0;
+    virtual FuncBase* Move(void* dst) = 0;
+    virtual void vfunc2() = 0;
+    virtual void vfunc3() = 0;
+    virtual void DeleteThis(bool dealloc) = 0;
+};
+
+struct FuncStorage {
+    char buf[0x38];
+    FuncBase* impl;
+};
+
+struct Arg2Guard {
+    FuncStorage* p;
+    ~Arg2Guard() {
+        FuncBase* f = p->impl;
+        if (f) {
+            f->DeleteThis((void*)f != (void*)p);
+            p->impl = nullptr;
+        }
+    }
+};
+}  // namespace
+
+extern "C" uint64_t sub_1412b7e80(Struct_1412b7e80_a1* a1, FuncStorage* a2) {
+    Arg2Guard guard{a2};
+
+    FuncStorage* dst = (FuncStorage*)&a1->unk48;
+    FuncStorage tmp1;
+    FuncStorage tmp2;
+
+    tmp1.impl = nullptr;
+    FuncBase* srcImpl = a2->impl;
+    FuncBase* copied = nullptr;
+    if (srcImpl) {
+        copied = srcImpl->Copy(&tmp1);
+        tmp1.impl = copied;
+    }
+
+    FuncBase* toDestroy;
+    if ((void*)copied != (void*)&tmp1 && (void*)dst->impl != (void*)dst) {
+        toDestroy = dst->impl;
+        dst->impl = copied;
+    } else {
+        tmp2.impl = nullptr;
+        if (copied) {
+            if ((void*)copied != (void*)&tmp1) {
+                tmp2.impl = copied;
+                tmp1.impl = nullptr;
+            } else {
+                tmp2.impl = copied->Move(&tmp2);
+                if (tmp1.impl) {
+                    tmp1.impl->DeleteThis((void*)tmp1.impl != (void*)&tmp1);
+                    tmp1.impl = nullptr;
+                }
+            }
+        }
+        std_function_Reset_move_b9260(&tmp1, dst);
+        std_function_Reset_move_b9260(dst, &tmp2);
+        if (tmp2.impl) {
+            tmp2.impl->DeleteThis((void*)tmp2.impl != (void*)&tmp2);
+        }
+        toDestroy = tmp1.impl;
+    }
+
+    if (toDestroy) {
+        toDestroy->DeleteThis((void*)toDestroy != (void*)&tmp1);
+    }
+
+    void* handler = a1->unk80;
+    if (handler && a1->unk10 == 0 && a1->unk28 > 0) {
+        (*(void (**)(void*, void*))(*(char**)handler + 0x10))(handler, &a1->unk18);
+    }
+
+    return 0;
+}

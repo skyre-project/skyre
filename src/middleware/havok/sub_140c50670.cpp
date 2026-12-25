@@ -1,0 +1,14 @@
+// name: hkaSplineCompressedAnimation::endianSwapRotation  // src: GUESS (confidence: medium) (swaps the byte order of a rotation track: knots, then the curve, then aligns to 4; handleEndian calls it)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_140c50670: if low byte of a1 is nonzero, call helpers then align *a3 up to 4 bytes.
+extern "C" unsigned int hkaSplineCompressedAnimation_handleEndianKnots(unsigned __int64, unsigned __int64*);  // 140c506d0
+extern "C" void SwapRotationTrackBytes(unsigned char, unsigned int, unsigned int, unsigned __int64*);  // 140c50820
+
+extern "C" void sub_140c50670(unsigned __int64 a1, unsigned int a2, unsigned __int64* a3) {
+    if ((unsigned char)a1) {
+        unsigned char splineCompressedAnimation = a1;
+        unsigned int v6 = hkaSplineCompressedAnimation_handleEndianKnots(a1, a3);
+        SwapRotationTrackBytes(splineCompressedAnimation, v6, a2, a3);
+        *a3 = (*a3 + 3) & 0xFFFFFFFFFFFFFFFCull;
+    }
+}

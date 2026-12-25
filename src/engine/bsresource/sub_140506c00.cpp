@@ -1,0 +1,95 @@
+// name: BSScrapAllocator::FreeAllBlocks  // src: GUESS (confidence: low) (walks 0x400-byte block links freeing each via allocator, then resets head/tail fields)
+// sub_140506c00: drain block list at a1+0x8 (0x400-byte link), then tail-call sub_140ce3f60
+
+namespace {
+// Struct_140506c00_nextBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140506c00_nextBlock {
+    unsigned char _pad_0[0x400];
+    char* unk400;  // 400
+};
+static_assert(sizeof(Struct_140506c00_nextBlock) == 0x408, "Struct_140506c00_nextBlock layout");
+}
+
+namespace {
+// Struct_140506c00_linkEnd: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140506c00_linkEnd {
+    void* unk00;  // 00
+};
+static_assert(sizeof(Struct_140506c00_linkEnd) == 0x8, "Struct_140506c00_linkEnd layout");
+}
+
+namespace {
+// Struct_140506c00_blockList: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140506c00_blockList {
+    unsigned char _pad_0[0x8];
+    unsigned char unk08[0x8];           // 08
+    void* unk10;                        // 10
+    void* unk18;                        // 18
+    void* unk20;                        // 20
+    unsigned long long unk28;           // 28
+    void* unk30;                        // 30
+    int unk38;                          // 38
+    unsigned char _pad_3C[0x4];
+};
+static_assert(sizeof(Struct_140506c00_blockList) == 0x40, "Struct_140506c00_blockList layout");
+}
+extern "C" void ScrapHeapAllocator_Dtor();  // 140ce3f60
+extern "C" void DeallocateFromScrapHeap(void* allocator /* src: GUESS (medium) */, void* block /* src: GUESS (medium) */);  // 140ce3f90: free(block) through the allocator *allocator
+
+extern "C" void sub_140506c00(Struct_140506c00_blockList* blockList /* src: GUESS (medium) */) {
+    void** headSlot = (void**)&blockList->unk08;  // src: GUESS (medium) pointer to the list head link
+    Struct_140506c00_nextBlock* nextBlock;  // src: GUESS (medium)
+    if (blockList->unk38) {
+        do {
+            *(unsigned long long*)&blockList->unk30 += 8;
+            Struct_140506c00_linkEnd* linkEnd = (Struct_140506c00_linkEnd*)((char*)*headSlot + 0x400);  // src: GUESS (medium) end of the 0x400-byte link
+            if ((unsigned long long)blockList->unk30 < (unsigned long long)linkEnd) {
+                nextBlock = (Struct_140506c00_nextBlock*)*headSlot;
+            } else {
+                nextBlock = (Struct_140506c00_nextBlock*)linkEnd->unk00;
+                if ((char*)*headSlot == (char*)blockList->unk18) {
+                    blockList->unk28 = 0;
+                    *(unsigned long long*)&blockList->unk30 = 0;
+                    blockList->unk10 = headSlot;
+                    blockList->unk18 = nullptr;
+                } else {
+                    blockList->unk30 = nextBlock;
+                }
+                DeallocateFromScrapHeap(blockList, *headSlot);
+                *headSlot = nextBlock;
+            }
+        } while ((blockList->unk38)-- != 1);
+    } else {
+        nextBlock = (Struct_140506c00_nextBlock*)*headSlot;
+    }
+    if (nextBlock) {
+        char* followBlock;  // src: GUESS (medium)
+        do {
+            followBlock = nextBlock->unk400;
+            if ((char*)nextBlock == (char*)blockList->unk18) {
+                blockList->unk28 = 0;
+                *(unsigned long long*)&blockList->unk30 = 0;
+                blockList->unk10 = headSlot;
+                blockList->unk18 = nullptr;
+            } else {
+                blockList->unk30 = followBlock;
+            }
+            DeallocateFromScrapHeap(blockList, nextBlock);
+            *headSlot = followBlock;
+            nextBlock = (Struct_140506c00_nextBlock*)followBlock;
+        } while (followBlock);
+    }
+    blockList->unk10 = headSlot;
+    blockList->unk18 = nullptr;
+    blockList->unk28 = 0;
+    blockList->unk30 = nullptr;
+    if (blockList->unk20) {
+        char* nextList;  // src: GUESS (medium)
+        do {
+            nextList = *(char**)((char*)blockList->unk20 + 0x400);
+            DeallocateFromScrapHeap(blockList, blockList->unk20);
+            blockList->unk20 = nextList;
+        } while (nextList);
+    }
+    return ScrapHeapAllocator_Dtor();
+}

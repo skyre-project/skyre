@@ -1,0 +1,22 @@
+// name: hkpCapsuleTriangleAgent::registerAgent  // src: HAVOK_SDK (declared in hkpCapsuleTriangleAgent.h; registers both orders (3, 5) and (5, 3))
+// sub_140c84e60 -- builds callback records via helper fns (record = 4 fn ptrs + 2 flag bytes) and registers them with sub_140b34770.
+#include "types/hkpCollisionDispatcher.h"
+struct Rec {
+    void* f[4];
+    bool b0, b1;
+};
+extern "C" void hkpCollisionDispatcher_registerCollisionAgent(void* reg, Rec* rec, int a, int b);  // 140b34770
+extern "C" void hkpCapsuleTriangleAgent_initAgentFuncInverse(Rec*);  // 140c84e20
+extern "C" void hkpCapsuleTriangleAgent_initAgentFunc(Rec*);  // 140c84de0
+
+extern "C" void sub_140c84e60(hkpCollisionDispatcher* reg) {
+    Rec r;
+    r.b0 = false;
+    r.b1 = false;
+    hkpCapsuleTriangleAgent_initAgentFuncInverse(&r);
+    hkpCollisionDispatcher_registerCollisionAgent(reg, &r, 3, 5);
+    r.b0 = false;
+    r.b1 = false;
+    hkpCapsuleTriangleAgent_initAgentFunc(&r);
+    hkpCollisionDispatcher_registerCollisionAgent(reg, &r, 5, 3);
+}

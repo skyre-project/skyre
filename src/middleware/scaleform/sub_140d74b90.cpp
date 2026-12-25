@@ -1,0 +1,53 @@
+// name: GSemaphore::operator--  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.764, 2 matched callees agree; declared int GSemaphore::operator--(int))
+// locals: src: GUESS (confidence: medium) (named from their use)
+#include "types/GSemaphore.h"
+#include "types/GMemoryHeap.h"
+#include <intrin.h>
+// sub_140d74b90: refcounted-member release/teardown; returns this->+0x24 count
+#include <windows.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140d74b90_v7: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140d74b90_v7 {
+    unsigned char _pad_0[0x8];
+    void* unk08;  // 08
+    unsigned char _pad_10[0x10];
+    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140d74b90_v7) == 0x28, "Struct_140d74b90_v7 layout");
+}
+
+extern "C" void GLock_dtor();  // 140d6eb90
+extern "C" void GWaitable_HandlerArray_CallWaitHandlers(char* self);  // 140d759b0
+extern "C" void GMutex_Lock(char* self);  // 140e14600
+extern "C" void GMutex_Unlock(char* a);  // 140e14e40
+extern "C" void GWaitCondition_Notify(char* self);  // 140e14680
+extern "C" GMemoryHeap* DAT_143275ae0;
+
+extern "C" unsigned int sub_140d74b90(GSemaphore* self /* src: GUESS (medium) */) {
+    GMutex_Lock((char*)&self->unk28);
+    if (self->unk24 > 0)
+        --self->unk24;
+    GWaitCondition_Notify((char*)&self->unk50);
+    volatile LONG* unk10 = (volatile LONG*)self->unk10;
+    char* v3 = 0;
+    volatile LONG* object = 0;
+    volatile LONG* curUnk10 = 0;
+    if (unk10) {
+        v3 = (char*)self->unk10;
+        _InterlockedExchangeAdd(unk10, 1);
+        object = unk10;
+        curUnk10 = unk10;
+    }
+    GMutex_Unlock((char*)&self->unk28);
+    if (curUnk10)
+        GWaitable_HandlerArray_CallWaitHandlers(v3);
+    unsigned int unk24 = self->unk24;
+    if (object && _InterlockedExchangeAdd(object, -1) == 1) {
+        ((void (*)(void*))GLock_dtor)(((Struct_140d74b90_v7*)object)->unk20);
+        GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, ((Struct_140d74b90_v7*)object)->unk08);
+        GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)object);
+    }
+    return unk24;
+}

@@ -1,0 +1,67 @@
+// name: bhkEntityListener::~bhkEntityListener  // src: GUESS (confidence: medium) (releases the entities in the list at +0x10, frees its nodes and the sentinel and puts the vtable back; TESWindListener's destructor calls it)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// Clears the node list at a1+0x10 (release each node's refcount, free it), frees the sentinel, sets vtable.
+#include "types/HavokListenerListNode.h"
+#include "types/NiRefObject.h"
+#include "types/MemoryManager.h"
+#include "types/bhkEntityListener.h"
+#include <intrin.h>
+#include <string.h>
+#include <stdint.h>
+#include <stddef.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_1402d1b00_v2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1402d1b00_v2 {
+    char* unk00;                        // 00
+    char* unk08;                        // 08
+};
+static_assert(sizeof(Struct_1402d1b00_v2) == 0x10, "Struct_1402d1b00_v2 layout");
+}
+
+namespace {
+// Struct_1402d1b00_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1402d1b00_v3 {
+    char* unk00;  // 00
+    unsigned char _pad_8[0x8];
+    char* unk10;  // 10
+};
+static_assert(sizeof(Struct_1402d1b00_v3) == 0x18, "Struct_1402d1b00_v3 layout");
+}
+
+extern "C" char DAT_14369a810[];
+extern "C" volatile int DAT_14369ac98;
+extern "C" char DAT_141823fe8[];
+
+extern "C" void** sub_1402d1b00(bhkEntityListener* self) {
+    HavokListenerListNode* unk10 = self->unk10;
+    char* unk00;
+    if (unk10) {
+        Struct_1402d1b00_v3* next = (Struct_1402d1b00_v3*)unk10->next;
+        if ((char*)next != (char*)unk10) {
+            do {
+                unk00 = next->unk00;
+                NiRefObject* refObject = (NiRefObject*)next->unk10;
+                if (refObject && _InterlockedExchangeAdd((volatile long*)&refObject->_refCount, -1) == 1)
+                    refObject->DeleteThis();
+                if (MemoryManager_Instance_uiinitFence != 2)
+                    ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
+                ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(next, 0);
+                next = (Struct_1402d1b00_v3*)unk00;
+                unk10 = self->unk10;
+            } while (unk00 != (char*)unk10);
+        }
+        unk10->prev = unk10;
+        *(char**)*(char**)&self->unk10 = (char*)self->unk10;
+        char* v6 = (char*)self->unk10;
+        if (v6) {
+            if (MemoryManager_Instance_uiinitFence != 2)
+                ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
+            ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(v6, 0);
+            self->unk10 = nullptr;
+        }
+    }
+    *(char**)self = hkpEntityListener_vftable;
+    return (void**)hkpEntityListener_vftable;
+}

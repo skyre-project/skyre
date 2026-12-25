@@ -1,0 +1,200 @@
+// name: SecureSocketStream::DecryptMessage  // src: GUESS (confidence: medium) (calls SSPI DecryptMessage via fn table at +0xD0, handles SEC_E_INCOMPLETE_MESSAGE and context-expire)
+// sub_141483510: SSPI DecryptMessage step for secure socket stream
+#include <stdint.h>
+#include <intrin.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_141483510_v15: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141483510_v15 {
+    unsigned char _pad_0[0x20];
+    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_141483510_v15) == 0x28, "Struct_141483510_v15 layout");
+}
+
+namespace {
+// Struct_141483510_dst: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_141483510_dst {
+    unsigned char _pad_0[0x80];
+    unsigned char unk80[0x8];  // 80  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_141483510_dst) == 0x88, "Struct_141483510_dst layout");
+}
+
+// Opaque_141483510_pv: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_141483510_pv;
+
+namespace {
+// Struct_141483510_fnTable: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141483510_fnTable {
+    unsigned char _pad_0[0xD0];
+    unsigned long long unkD0;  // D0
+};
+static_assert(sizeof(Struct_141483510_fnTable) == 0xD8, "Struct_141483510_fnTable layout");
+}
+
+namespace {
+// Struct_141483510_a1_unk68: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_141483510_a1::unk68; class not known)
+struct Struct_141483510_a1_unk68 {
+    unsigned char _pad_0[0xD0];
+    unsigned long long unkD0;  // D0
+};
+static_assert(sizeof(Struct_141483510_a1_unk68) == 0xD8, "Struct_141483510_a1_unk68 layout");
+}
+
+namespace {
+// Struct_141483510_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_141483510_a1 {
+    unsigned long long unk00;  // 00
+    unsigned char _pad_8[0x9];
+    unsigned char unk11[0x37];          // 11
+    void* unk48;                        // 48
+    void* unk50;                        // 50
+    void* unk58;                        // 58
+    unsigned char _pad_60[0x8];
+    Struct_141483510_a1_unk68* unk68;  // 68
+};
+static_assert(sizeof(Struct_141483510_a1) == 0x70, "Struct_141483510_a1 layout");
+}
+
+namespace {
+// Struct_141483510_v1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_141483510_v1 {
+    unsigned long long unk00;           // 00
+    unsigned long long unk08;           // 08
+    unsigned char _pad_10[0x8];
+    long long unk18;  // 18
+    unsigned char _pad_20[0x1000];
+    unsigned long long unk1020;         // 1020
+    unsigned long long unk1028;         // 1028
+};
+static_assert(sizeof(Struct_141483510_v1) == 0x1030, "Struct_141483510_v1 layout");
+}
+
+extern "C" bool bnet_Logger_GoesToReport(int a1, int a2);  // 14128c1a0
+extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
+extern "C" bool bnet_Logger_IsMuted(int a1, int a2);  // 14128c360
+extern "C" bool bnet_Logger_IsStarted();  // 14128c380
+extern "C" void bnet_Log_BDK_Internal(void* a, const char* fmt, ...);  // 1412d7c70
+extern "C" void bnet_ReportLog_bdk_internal(void* a, const char* fmt, ...);  // 1412d7cb0
+extern "C" __int64 bnet_ErrorFromSecurityStatus(unsigned int a1);  // 1413e3000
+extern "C" char* FixedVector_resize_6e500(long long* a1, unsigned long long a2, long long a3, long long a4);  // 14146e500
+extern "C" long long bnet_SecureSocket_ReportError_Decrypt(void* a1, long long a2, void* a3);  // 141486650
+extern "C" __int64 sub_141486c70(void* a1);
+
+extern "C" int DAT_1420d5040;
+
+namespace {
+struct SecBufferItem {
+    unsigned int cbBuffer;
+    unsigned int BufferType;
+    void* pvBuffer;
+};
+
+struct SecBufferDescFrame {
+    SecBufferItem bufs[4];
+    unsigned int ulVersion;
+    unsigned int cBuffers;
+    SecBufferItem* pBuffers;
+};
+}  // namespace
+
+extern "C" __int64 sub_141483510(Struct_141483510_a1* a1) {
+    SecBufferDescFrame frame;
+    Struct_141483510_v1* v1 = (Struct_141483510_v1*)a1->unk58;
+    int64_t v2 = 0;
+
+    frame.ulVersion = 0;
+    frame.cBuffers = 4;
+    frame.pBuffers = frame.bufs;
+
+    char* base = (char*)v1->unk00;
+    if (v1->unk00 == v1->unk08)
+        base = (char*)((uint64_t*)v1 + 4);
+
+    Opaque_141483510_pv* pv = (Opaque_141483510_pv*)(base + v1->unk1020);
+    frame.bufs[0].cbBuffer = v1->unk1028;
+
+    Struct_141483510_fnTable* fnTable = (Struct_141483510_fnTable*)a1->unk48;
+    frame.bufs[0].pvBuffer = pv;
+    frame.bufs[0].BufferType = 1;
+    frame.bufs[1].cbBuffer = 0;
+    frame.bufs[1].BufferType = 0;
+    frame.bufs[1].pvBuffer = nullptr;
+    frame.bufs[2].cbBuffer = 0;
+    frame.bufs[2].BufferType = 0;
+    frame.bufs[2].pvBuffer = nullptr;
+    frame.bufs[3].cbBuffer = 0;
+    frame.bufs[3].BufferType = 0;
+    frame.bufs[3].pvBuffer = nullptr;
+
+    typedef int(__fastcall * DecryptMessageFn)(void*, void*, unsigned int, unsigned int*);
+    DecryptMessageFn fn = (DecryptMessageFn)fnTable->unkD0;
+    int status;
+    if (!fn) {
+        status = 0x80090304;
+        goto err_out;
+    }
+
+    status = fn(a1->unk50, &frame.ulVersion, 0, nullptr);
+    if (status == (int)0x80090318) {
+        Struct_141483510_v1* v9 = (Struct_141483510_v1*)a1->unk58;
+        long long v10 = v9->unk00;
+        long long v11 = v9->unk08;
+        char* start = (char*)v10;
+        if (v10 == v11)
+            start = (char*)((long long*)v9 + 4);
+        long long v13 = v9->unk18;
+        long long v14 = v10 + v13;
+        Struct_141483510_v15* v15 = (Struct_141483510_v15*)((char*)v9 + v13);
+        char* end = (char*)v14;
+        if (v10 == v11)
+            end = (char*)&v15->unk20;
+        if (start != end) {
+            char* e2 = (char*)v14;
+            char* s2 = (char*)v10;
+            if (v10 == v11) {
+                e2 = (char*)&v15->unk20;
+                s2 = (char*)((long long*)v9 + 4);
+            }
+            v2 = e2 - s2;
+        }
+        uint64_t off = v9->unk1020;
+        uint64_t len = v9->unk1028;
+        if ((uint64_t)v2 - off == len)
+            FixedVector_resize_6e500((long long*)v9, len + 0x1000 + off, v14, v11);
+        return sub_141486c70(a1);
+    }
+
+    if (status < 0) {
+    err_out:
+        __int64 msg = bnet_ErrorFromSecurityStatus(status);
+        return bnet_SecureSocket_ReportError_Decrypt(a1, msg, "Decrypt Message");
+    }
+
+    if (status == 0x90317) {
+        if (!bnet_Logger_IsMuted(g_bnet_ResultFromCoreError_int, 1)) {
+            if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)(unsigned int)g_bnet_ResultFromCoreError_int) <= 1)
+                bnet_Log_BDK_Internal((void*)1, "Context expired error in secure socket: %08X", 0x90317);
+            if (bnet_Logger_GoesToReport(1, g_bnet_ResultFromCoreError_int))
+                bnet_ReportLog_bdk_internal((void*)1, "Context expired error in secure socket: %08X", 0x90317);
+        }
+        a1->unk68->unkD0 = 0x8000BAD0F00D0001ULL;
+    } else if (status == 0x90321) {
+        if (!bnet_Logger_IsMuted(g_bnet_ResultFromCoreError_int, 1)) {
+            if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)(unsigned int)g_bnet_ResultFromCoreError_int) <= 1)
+                bnet_Log_BDK_Internal((void*)1, "The context data must be renegotiated with the peer in secure socket: %08X", 0x90321);
+            if (bnet_Logger_GoesToReport(1, g_bnet_ResultFromCoreError_int))
+                bnet_ReportLog_bdk_internal((void*)1, "The context data must be renegotiated with the peer in secure socket: %08X", 0x90321);
+        }
+        a1->unk68->unkD0 = 0x8000BAD0F00D0002ULL;
+    }
+
+    Struct_141483510_dst* dst = (Struct_141483510_dst*)a1->unk68;
+    *(SecBufferDescFrame*)dst->unk80 = frame;
+    ((char*)dst)[0x300] = 1;
+    if (_InterlockedExchange8((char*)&a1->unk11, 1) == 0)
+        return (*(__int64(__fastcall**)(char*))(a1->unk00 + 0x20))((char*)a1);
+    return (__int64)dst;
+}

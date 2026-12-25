@@ -1,0 +1,25 @@
+// name: `anonymous namespace'::FavoriteItemHandler<TESObjectWEAP,WeaponAttack::Event>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BSTEventSink<WeaponAttack::Event>; the LE vtable of the class has the same number of slots and this function there; 1 of 1 other sourced functions in this slot have the name)
+// sub_1409a34a0: BSTEventSink<WeaponAttack::Event> teardown (conditional delete when a2&1)
+#include "types/FavoriteItemHandler.h"
+#include <windows.h>
+#include "global_names.h"  // global names
+
+extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
+extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
+extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
+extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
+extern "C" char DAT_141988088[];
+
+extern "C" FavoriteItemHandler* sub_1409a34a0(FavoriteItemHandler* sink /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
+    FavoriteItemHandler* self = sink;  // src: GUESS (medium) object the teardown works on
+    if (sink->unk08.data) {
+        BSTArrayHeapAllocator_Deallocate(&self->unk08);
+        sink->unk08.size = 0;
+    }
+    BSTArrayBase_dtor_e0ca0(&self->unk08.size);
+    BSTArrayHeapAllocator_dtor(&self->unk08);
+    sink->__vftable = BSTEventSink_WeaponAttack_Event_vftable;  // reset vtable to this class's
+    if ((flags & 1) != 0)
+        operator_delete_sized(self, 0x20);
+    return self;
+}

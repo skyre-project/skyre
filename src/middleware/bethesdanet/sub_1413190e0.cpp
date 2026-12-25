@@ -1,0 +1,32 @@
+// name: bnet::Legal::NewListUnacceptedLegalDocumentsRequest_1413190e0  // src: GUESS (confidence: medium) (allocates 0x170 bytes and constructs the request; class as in its named functions)
+#include <intrin.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_1413190e0_cb: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1413190e0_cb {
+    unsigned char _pad_0[0x8];
+    int unk08;  // 08
+};
+static_assert(sizeof(Struct_1413190e0_cb) == 0xC, "Struct_1413190e0_cb layout");
+}
+extern "C" char DAT_143356368[];
+extern "C" void sub_1413a47b0();
+extern "C" void* bnet_DeleteObject_193b0(void* p);  // 1413193b0
+extern "C" void** sub_1413190e0(void** a1, void** a2, int a3, unsigned char* includeAccepted /* src: GUESS (medium) */, long long a5, long long a6) {
+    void* obj = (*(void* (**)(unsigned)) & g_bnet_ModDetails_dtor_pItem)(0x170);
+    void* tmp[2];
+    tmp[0] = 0;
+    tmp[1] = 0;
+    Struct_1413190e0_cb* cb = (Struct_1413190e0_cb*)a2[1];
+    if (cb) {
+        _InterlockedIncrement((volatile long*)&cb->unk08);
+        cb = (Struct_1413190e0_cb*)a2[1];
+    }
+    tmp[0] = a2[0];
+    tmp[1] = cb;
+    void* r = ((void* (*)(void*, void*, int, unsigned char, long long, long long))sub_1413a47b0)(obj, tmp, a3, *includeAccepted, a5, a6);
+    a1[0] = r;
+    a1[1] = (void*)bnet_DeleteObject_193b0;
+    return a1;
+}

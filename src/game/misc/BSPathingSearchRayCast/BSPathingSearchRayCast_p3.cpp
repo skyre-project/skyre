@@ -1,0 +1,190 @@
+// BSPathingSearchRayCast: the methods of the class, one per function of the original (docs/code-layout.md).
+// Layout: types/BSPathingSearchRayCast.h
+// Part 3: methods whose helper headers / declarations cannot share a translation unit with BSPathingSearchRayCast.cpp.
+#include "types/bhkWorld.h"
+#include "types/hkMemoryRouter.h"
+#include "types/Struct_141240710.h"
+#include "types/BSPathingSearchRayCast.h"
+#include <stdint.h>
+#include <intrin.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_141240a20_res_2: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_141240a20_res_2 {
+    unsigned char _pad_0[0x24];
+    unsigned char unk24[0x4];  // 24  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_141240a20_res_2) == 0x28, "Struct_141240a20_res_2 layout");
+}
+
+namespace {
+// Struct_141240a20_req: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_141240a20_req {
+    unsigned char _pad_0[0x10];
+    float unk10;  // 10
+    unsigned char _pad_14[0x7C];
+    float unk90;  // 90
+};
+static_assert(sizeof(Struct_141240a20_req) == 0x94, "Struct_141240a20_req layout");
+}
+
+namespace {
+// Struct_141240a20_res: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141240a20_res {
+    unsigned char _pad_0[0x8];
+    unsigned int unk08;  // 08
+    unsigned char _pad_C[0x14];
+    unsigned int unk20;  // 20
+    unsigned char _pad_24[0xC];
+    unsigned int unk30;  // 30
+    unsigned char _pad_34[0x1C];
+    unsigned int unk50;  // 50
+    unsigned char _pad_54[0xC];
+    unsigned long long unk60;  // 60
+};
+static_assert(sizeof(Struct_141240a20_res) == 0x68, "Struct_141240a20_res layout");
+}
+extern "C" void hkLifoAllocator_slowBlockFree(void* a, void* b, int c);  // 140aa3430
+extern "C" __declspec(dllimport) void* TlsGetValue(unsigned int idx);
+extern "C" unsigned int DAT_14325a844;
+extern "C" float DAT_1417fde5c;
+extern "C" __m128 DAT_1419ba670;
+extern "C" float DAT_1420ced68;
+extern "C" float DAT_1420ced6c;
+extern "C" float DAT_1420ced70;
+namespace {
+__forceinline __m128 PackVec4(float x, float y, float z, __m128& slot) {
+    slot.m128_i32[3] = 0;
+    __m128 v = slot;
+    v = _mm_move_ss(v, _mm_set_ss(x));
+    v = _mm_shuffle_ps(v, v, 0xE1);
+    v = _mm_move_ss(v, _mm_set_ss(y));
+    v = _mm_shuffle_ps(v, v, 0xC6);
+    v = _mm_move_ss(v, _mm_set_ss(z));
+    v = _mm_shuffle_ps(v, v, 0xC9);
+    return v;
+}
+}
+
+// sub_1412404c0  name: BSPathingSearchRayCast::ReleaseBuffer  // src: GUESS (confidence: medium) (frees the block at self+0x90 and zeroes its size at +0x98; returns it to a TLS allocator record)
+// Clears a block pointer/size pair at +0x90/+0x98, returning the block via the TLS allocator record (or extending its tail).
+long long BSPathingSearchRayCast::ReleaseBuffer() {
+    SKD_FN(1412404c0);
+    char* block = (char*)this->unk90;  // src: GUESS (medium) pointer stored at +0x90
+    if (block) {
+        int alignedSize = ((int)this->unk98 + 0x7f) & 0xffffff80;  // src: GUESS (medium) size rounded up to 128-byte multiple
+        hkMemoryRouter* allocRecord = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (medium) per-thread allocator record
+        // Return the block to the allocator unless it can be merged into the record's tail.
+        if (alignedSize > allocRecord->stack.slabSize || block + alignedSize != (char*)allocRecord->stack.cur || (char*)allocRecord->stack.firstNonLifoEnd == block)
+            hkLifoAllocator_slowBlockFree(allocRecord, block, alignedSize);
+        else
+            allocRecord->stack.cur = block;
+        this->unk90 = 0;
+        this->unk98 = 0;
+        return 0;
+    } else {
+        this->unk90 = 0;
+        this->unk98 = 0;
+        return 0;
+    }
+}
+
+// sub_141240a20  name: BSPathingSearchRayCast::RayCast  // src: FO4_PDB (?RayCast@BSPathingSearchRayCast@@QEAA_NAEBVNiPoint3@@0AEAV2@M@Z, matched within its source file (tools: small pool), confidence: high: second source: the LE pair found the same way)
+// sub_141240a20: performs a two-stage raycast query and computes the hit point
+bool BSPathingSearchRayCast::RayCast(const float* startPt /* src: GUESS (medium) */, const float* endPt /* src: GUESS (medium) */, float* hitPt /* src: GUESS (medium) */) {
+    SKD_FN(141240a20);
+    float off = *(float*)&this->maxJump;  // src: GUESS (low)
+    float upX = g_BSCubeMapCamera_SetFace_float_6 * off;  // src: GUESS (low)
+    float upY = g_BSCubeMapCamera_SetFace_float_7 * off;  // src: GUESS (low)
+    float upZ = g_BSCubeMapCamera_SetFace_float_8 * off;  // src: GUESS (low)
+
+    float p1x = upX + startPt[0];  // src: GUESS (low)
+    float p1y = upY + startPt[1];  // src: GUESS (low)
+    float p1z = upZ + startPt[2];  // src: GUESS (low)
+
+    float p2x = upX + endPt[0];  // src: GUESS (low)
+    float p2y = upY + endPt[1];  // src: GUESS (low)
+    float p2z = upZ + endPt[2];  // src: GUESS (low)
+
+    float scale = kFloat_0p0142875;  // src: GUESS (low)
+
+    Struct_141240710* req = (Struct_141240710*)*(char**)&this->unkA8;  // src: GUESS (medium)
+    req->unk80 = 0;
+    req->unk40 = 0x3F800000;
+    *(uint64_t*)&req->unk44 = ~0ULL;
+    req->unk70 = 0;
+    req->unk50 = 0xFFFFFFFF;
+
+    Struct_141240a20_res* res = (Struct_141240a20_res*)*(char**)&this->unkB0;  // src: GUESS (medium)
+    res->unk60 = 0;
+    res->unk20 = 0x3F800000;
+    *(uint64_t*)((Struct_141240a20_res_2*)res)->unk24 = ~0ULL;
+    res->unk50 = 0;
+    res->unk30 = 0xFFFFFFFF;
+    res->unk08 = 0x3F800000;
+
+    ++this->unkB8;
+
+    __m128 tmp;  // src: GUESS (low)
+    __m128 vStart1 = PackVec4(p1x * scale, p1y * scale, p1z * scale, tmp);  // src: GUESS (low)
+    req = (Struct_141240710*)*(char**)&this->unkA8;
+    _mm_storeu_ps((float*)req, vStart1);
+
+    req = (Struct_141240710*)*(char**)&this->unkA8;
+    tmp = vStart1;
+    _mm_storeu_ps(&((Struct_141240a20_req*)req)->unk90, kVec4_Zero_copy2);
+    __m128 vEnd1 = PackVec4(p2x * scale, p2y * scale, p2z * scale, tmp);  // src: GUESS (low)
+    _mm_storeu_ps((float*)&req->unk10, vEnd1);
+    tmp = vEnd1;
+
+    void* world = (void*)this->unkA0;  // src: GUESS (medium)
+    typedef bool (*RayCastFn)(void*, void*);
+    if (((bhkWorld*)world)->PickObject((void*)this->unkA8)) {  // class: RECORDED (receiver seen in the original game)
+        return false;
+    }
+
+    ++this->unkB8;
+    float dist = (*(float*)&this->maxStep) + (*(float*)&this->maxJump);  // src: GUESS (low)
+
+    float p3x = p2x - dist * g_BSCubeMapCamera_SetFace_float_6;  // src: GUESS (low)
+    float p3y = p2y - dist * g_BSCubeMapCamera_SetFace_float_7;  // src: GUESS (low)
+    float p3z = p2z - dist * g_BSCubeMapCamera_SetFace_float_8;  // src: GUESS (low)
+
+    req = (Struct_141240710*)*(char**)&this->unkA8;
+    req->unk80 = 0;
+    req->unk40 = 0x3F800000;
+    *(uint64_t*)&req->unk44 = ~0ULL;
+    req->unk70 = 0;
+    req->unk50 = 0xFFFFFFFF;
+
+    res = (Struct_141240a20_res*)*(char**)&this->unkB0;
+    res->unk60 = 0;
+    res->unk20 = 0x3F800000;
+    *(uint64_t*)((Struct_141240a20_res_2*)res)->unk24 = ~0ULL;
+    res->unk50 = 0;
+    res->unk30 = 0xFFFFFFFF;
+    res->unk08 = 0x3F800000;
+
+    __m128 vStart2 = PackVec4(p2x * scale, p2y * scale, p2z * scale, tmp);  // src: GUESS (low)
+    req = (Struct_141240710*)*(char**)&this->unkA8;
+    _mm_storeu_ps((float*)req, vStart2);
+
+    req = (Struct_141240710*)*(char**)&this->unkA8;
+    tmp = vStart2;
+    _mm_storeu_ps(&((Struct_141240a20_req*)req)->unk90, kVec4_Zero_copy2);
+    __m128 vEnd2 = PackVec4(p3x * scale, p3y * scale, p3z * scale, tmp);  // src: GUESS (low)
+    _mm_storeu_ps((float*)&req->unk10, vEnd2);
+
+    world = (void*)this->unkA0;
+    if (!((bhkWorld*)world)->PickObject((void*)this->unkA8)) {  // class: RECORDED (receiver seen in the original game)
+        return false;
+    }
+
+    res = (Struct_141240a20_res*)*(char**)&this->unkB0;
+    float frac = *(float*)&res->unk20;  // src: GUESS (low)
+    hitPt[0] = (p3x - p2x) * frac + p2x;
+    hitPt[1] = (p3y - p2y) * frac + p2y;
+    hitPt[2] = (p3z - p2z) * frac + p2z;
+    return true;
+}

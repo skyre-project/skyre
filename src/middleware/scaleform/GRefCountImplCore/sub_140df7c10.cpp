@@ -1,0 +1,10 @@
+// name: GFxLogBase<GFxLoadProcess>::`scalar deleting destructor'  // src: GUESS (confidence: medium) (sets the base vtable 141a3c300 and frees 8 bytes with bit 0 of the flags)
+// sub_140df7c10: sets vptr to off_141A3C300; if (a2&1) releases this with size 8; returns this.
+#include "types/GFxLoadProcess__GFxLogBase.h"
+extern "C" void operator_delete_sized();  // 1415a743c
+extern "C" char DAT_141a3c300[];
+extern "C" void* sub_140df7c10(GFxLoadProcess__GFxLogBase* a1 /* src: EXE (the objects of vtable 141a3c300 this stores) */, char a2) {
+    a1->__vftable = DAT_141a3c300;
+    if (a2 & 1) ((void (*)(void*, unsigned))operator_delete_sized)(a1, 8);
+    return a1;
+}

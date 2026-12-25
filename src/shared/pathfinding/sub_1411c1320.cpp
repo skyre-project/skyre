@@ -1,0 +1,40 @@
+// name: EdgeSortFunction  // src: FO4_PDB (?EdgeSortFunction@@YAHPEBX0@Z, matched within its source file (tools: small pool), confidence: medium: score 12.1, gap 5.1)
+// sub_1411c1320: qsort-style comparator on records: records whose float at +0x2c lies inside (C1, C2) sort first;
+// ties broken by the float at +0x28 (ascending). Returns -1 / 0 / 1.
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_1411c1320_rec1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1411c1320_rec1 {
+    unsigned char _pad_0[0x28];
+    float unk28;                        // 28
+    float unk2C;                        // 2C
+};
+static_assert(sizeof(Struct_1411c1320_rec1) == 0x30, "Struct_1411c1320_rec1 layout");
+}
+
+extern "C" char DAT_14193fa40[];
+extern "C" char DAT_141b5bf44[];
+
+extern "C" int sub_1411c1320(Struct_1411c1320_rec1* rec1 /* src: GUESS (medium) */, Struct_1411c1320_rec1* rec2 /* src: GUESS (medium) */) {
+    float lo = *(float*)kFloat_Neg64;  // src: GUESS (medium) range lower bound
+    float hi = *(float*)kFloat_180;  // src: GUESS (medium) range upper bound
+    float key1 = rec1->unk2C;  // src: GUESS (medium) primary sort key
+    char in1 = (key1 > lo) && (key1 < hi);  // src: GUESS (medium) key inside range
+    float key2 = rec2->unk2C;  // src: GUESS (medium) primary sort key
+    char in2 = (key2 > lo) && (key2 < hi);  // src: GUESS (medium) key inside range
+    if (in1) {
+        if (!in2)
+            return -1;
+    } else {
+        if (in2)
+            return 1;
+    }
+    float t1 = rec1->unk28;  // src: GUESS (medium) tie-break key
+    float t2 = rec2->unk28;  // src: GUESS (medium) tie-break key
+    if (!(t1 >= t2))
+        return -1;
+    if (t1 > t2)
+        return 1;
+    return 0;
+}

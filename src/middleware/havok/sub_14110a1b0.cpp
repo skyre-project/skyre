@@ -1,0 +1,561 @@
+// name: hkpSingleThreadedJobsOnIsland::cpuBroadPhaseJob  // src: LE_MAP (?cpuBroadPhaseJob@hkpSingleThreadedJobsOnIsland@@SA?AW4JobStatus@hkJobQueue@@AAUhkpMtThreadStructure@@AAV3@AAUJobQueueEntry@3@@Z, matched by unique string "TtWaitForSolverCallbacks")
+// sub_14110a1b0: Havok broadphase job execution, agent add/remove, and follow-up solver job dispatch
+#include "types/hkMemoryAllocator.h"
+#include "types/hkMemoryRouter.h"
+#include "types/hkJobQueue.h"
+#include "types/hkMemorySystem.h"
+#include "types/Struct_14110a1b0.h"
+#include "types/Struct_1410db0c0.h"
+#include "types/Struct_1410d4ee0.h"
+#include "types/Struct_140b61e10.h"
+#include <windows.h>
+#include <intrin.h>
+#include <stdint.h>
+#include <stddef.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_LogTimer_cur_2: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_LogTimer_cur_2 {
+    unsigned char _pad_0[0x8];
+    unsigned int unk08;  // 08
+};
+}
+
+namespace {
+// Struct_LogTimer2_cur: the fields this code uses; src: SHAPE (2 accesses, class not known)
+struct Struct_LogTimer2_cur {
+    unsigned char _pad_0[0x8];
+    unsigned int unk08;  // 08
+    unsigned char _pad_C[0x4];
+    void* unk10;  // 10
+};
+}
+
+namespace {
+// Struct_14110a1b0_v3_60: the fields this code uses; src: SHAPE (2 accesses, class not known)
+struct Struct_14110a1b0_v3_60 {
+    unsigned char _pad_0[0x130];
+    void* unk130;  // 130
+};
+}
+
+namespace {
+// Struct_14110a1b0_d0: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14110a1b0_d0 {
+    unsigned char _pad_0[0x10];
+    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_14110a1b0_d0) == 0x18, "Struct_14110a1b0_d0 layout");
+}
+
+namespace {
+// Struct_14110a1b0_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_14110a1b0_unk20 {
+    unsigned char _pad_0[0x28];
+    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_14110a1b0_unk20) == 0x30, "Struct_14110a1b0_unk20 layout");
+}
+
+namespace {
+// Struct_14110a1b0_tls: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_14110a1b0_tls {
+    unsigned char _pad_0[0x10];
+    int unk10;  // 10
+};
+static_assert(sizeof(Struct_14110a1b0_tls) == 0x14, "Struct_14110a1b0_tls layout");
+}
+
+namespace {
+// Struct_14110a1b0_v3: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_14110a1b0_v3 {
+    unsigned char _pad_0[0x78];
+    unsigned char unk78[0x20];          // 78  src: SHAPE (embedded object: address only)
+    unsigned char unk98[0x8];           // 98  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_14110a1b0_v3) == 0xA0, "Struct_14110a1b0_v3 layout");
+}
+
+namespace {
+// Struct_14110a1b0_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_14110a1b0_obj {
+    unsigned char _pad_0[0x2B0];
+    unsigned char unk2B0[0x8];  // 2B0  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_14110a1b0_obj) == 0x2B8, "Struct_14110a1b0_obj layout");
+}
+
+namespace {
+// Struct_14110a1b0_dst_2: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_14110a1b0_dst_2 {
+    unsigned char _pad_0[0x1];
+    unsigned char unk01;  // 01
+};
+static_assert(sizeof(Struct_14110a1b0_dst_2) == 0x2, "Struct_14110a1b0_dst_2 layout");
+}
+
+namespace {
+// Struct_14110a1b0_shared: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_14110a1b0_shared {
+    unsigned char _pad_0[0x10];
+    unsigned long long unk10;  // 10
+};
+static_assert(sizeof(Struct_14110a1b0_shared) == 0x18, "Struct_14110a1b0_shared layout");
+}
+
+namespace {
+// Struct_14110a1b0_j: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14110a1b0_j {
+    unsigned char unk00;  // 00
+    unsigned char _pad_1[0x2F];
+    void* unk30;  // 30
+    unsigned char _pad_38[0x28];
+    long long unk60;  // 60
+};
+static_assert(sizeof(Struct_14110a1b0_j) == 0x68, "Struct_14110a1b0_j layout");
+}
+
+namespace {
+// Struct_14110a1b0_a1_unk00: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_14110a1b0_a1::unk00; class not known)
+struct Struct_14110a1b0_a1_unk00 {
+    unsigned char _pad_0[0x41C];
+    int unk41C;  // 41C
+};
+static_assert(sizeof(Struct_14110a1b0_a1_unk00) == 0x420, "Struct_14110a1b0_a1_unk00 layout");
+}
+
+namespace {
+// Struct_14110a1b0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_14110a1b0_a1 {
+    Struct_14110a1b0_a1_unk00* unk00;  // 00
+    unsigned char _pad_8[0x148];
+    void* unk150;  // 150
+};
+static_assert(sizeof(Struct_14110a1b0_a1) == 0x158, "Struct_14110a1b0_a1 layout");
+}
+
+namespace {
+// Struct_14110a1b0_curNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_14110a1b0_curNode {
+    unsigned int unk00;  // 00
+    unsigned char _pad_4[0x4];
+    void* unk08;                        // 08
+    unsigned int unk10;                 // 10
+    unsigned char _pad_14[0x4];
+};
+static_assert(sizeof(Struct_14110a1b0_curNode) == 0x18, "Struct_14110a1b0_curNode layout");
+}
+
+namespace {
+// Struct_14110a1b0_dst: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_14110a1b0_dst {
+    unsigned short unk00;               // 00
+    unsigned char unk02;                // 02
+    unsigned char _pad_3[0x1];
+    unsigned short unk04;               // 04
+    unsigned short unk06;               // 06
+    unsigned char _pad_8[0x8];
+    unsigned short unk10;  // 10
+    unsigned char _pad_12[0x6];
+    unsigned long long unk18;           // 18
+    unsigned long long unk20;           // 20
+    unsigned long long unk28;           // 28
+    unsigned long long unk30;           // 30
+    unsigned short unk38;               // 38
+    unsigned short unk3A;               // 3A
+    unsigned short unk3C;               // 3C
+    unsigned char unk3E;                // 3E
+    unsigned char _pad_3F[0x1];
+    unsigned long long unk40;  // 40
+    unsigned char _pad_48[0x8];
+    float unk50;  // 50
+    unsigned char _pad_54[0xC];
+    unsigned long long unk60;           // 60
+    unsigned short unk68;               // 68
+    unsigned char _pad_6A[0x6];
+};
+static_assert(sizeof(Struct_14110a1b0_dst) == 0x70, "Struct_14110a1b0_dst layout");
+}
+
+namespace {
+// Struct_14110a1b0_sub: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_14110a1b0_sub {
+    unsigned short unk00;  // 00
+    unsigned char _pad_2[0x6];
+    unsigned long long unk08;           // 08
+    int unk10;                          // 10
+    unsigned char _pad_14[0x4];
+};
+static_assert(sizeof(Struct_14110a1b0_sub) == 0x18, "Struct_14110a1b0_sub layout");
+}
+
+namespace {
+// Struct_14110a1b0_tlsFree: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_14110a1b0_tlsFree {
+    unsigned char _pad_0[0x10];
+    int unk10;  // 10
+    unsigned char _pad_14[0x4];
+    unsigned long long unk18;  // 18
+    unsigned char _pad_20[0x8];
+    unsigned long long unk28;  // 28
+};
+static_assert(sizeof(Struct_14110a1b0_tlsFree) == 0x30, "Struct_14110a1b0_tlsFree layout");
+}
+
+namespace {
+struct Lifo;
+}
+
+extern "C" unsigned int DAT_14325a8e0;
+extern "C" unsigned int DAT_14325a844;
+extern "C" void* DAT_1420bce08;
+extern "C" char DAT_1419c09c0[];
+
+extern "C" void* hkLifoAllocator_allocateFromNewSlab(Lifo* self, int n0);  // 140aa31a0
+extern "C" void hkLifoAllocator_slowBlockFree(void* self, void* ptr, int n0);  // 140aa3430
+extern "C" void hkMemoryAllocator_SizedHeaderFree(void* a1, void* a2);  // 140aa3a70
+extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);  // 140aa3c80
+extern "C" unsigned long long hkMemorySystem_getInstance();  // 140abfb50
+extern "C" void sub_140b58bc0(char* a, void* b);
+extern "C" void sub_140b58c00(char* a, void* b);
+extern "C" void hkpWorldOperationUtil_markIslandInactiveMt(char* a1, Struct_140b61e10* a2);
+extern "C" unsigned __int64 hkpWorldCallbackUtil_fireContactImpulseLimitBreached(char* a1, __int64 a2, unsigned int a3);  // 140b6c6b0
+extern "C" void hkJobQueue_addJob_f9700(void* cs, __int64 a2, unsigned a3, __int64 a4);  // 140bf9700
+extern "C" unsigned int hkJobQueue_finishJobAndGetNextJob(void* lpCriticalSection, unsigned char* a2, void* a3, int a4);  // 140bf9980
+extern "C" int hkJobQueue_finishAddAndGetNextJob(void* lpCriticalSection, int a2, unsigned int a3, void* a4, int a5);  // 140bf9b90
+extern "C" void hkpTypedBroadPhaseDispatcher_addPairs(char* self, char** e, int n, char** cmp);  // 140c04200
+extern "C" void hkpTypedBroadPhaseDispatcher_removePairs(char* tbl, char** pair, int n);  // 140c042b0
+extern "C" void hkpContinuousSimulation_collideEntitiesBroadPhaseContinuousFindPairs(void* a1, void* a2, unsigned int a3, void* a4, void* a5, void* a6);  // 1410d4ee0
+extern "C" unsigned int* hkpAgentSectorHeader_allocate(unsigned int a1, int a2);  // 141107890
+
+namespace {
+
+struct LifoArray {
+    char** m_data;
+    unsigned int m_size;
+    int m_capacityAndFlags;
+    char** m_localMemory;
+    int m_initialCapacity;
+    int m_pad;
+};
+
+__forceinline void LogTimer(const void* tag) {
+    uint64_t* tls = (uint64_t*)TlsGetValue(hkMonitorStream_m_instance);
+    uint64_t cur = tls[1];
+    if (cur < tls[3]) {
+        *(const void**)cur = tag;
+        uint64_t tsc = __rdtsc();
+        *(uint32_t*)&((Struct_LogTimer_cur_2*)cur)->unk08 = tsc;
+        tls[1] = cur + 0x10;
+    }
+}
+
+__forceinline void LogTimer2(const void* tag1, const void* tag2) {
+    uint64_t* tls = (uint64_t*)TlsGetValue(hkMonitorStream_m_instance);
+    uint64_t cur = tls[1];
+    if (cur < tls[3]) {
+        *(const void**)cur = tag1;
+        *(const void**)&((Struct_LogTimer2_cur*)cur)->unk10 = tag2;
+        uint64_t tsc = __rdtsc();
+        *(uint32_t*)&((Struct_LogTimer2_cur*)cur)->unk08 = tsc;
+        tls[1] = cur + 0x18;
+    }
+}
+
+__forceinline void InitLifoArray(LifoArray& arr, int cap) {
+    arr.m_data = nullptr;
+    arr.m_size = 0;
+    arr.m_capacityAndFlags = 0x80000000;
+    arr.m_initialCapacity = cap;
+    char** mem = nullptr;
+    if (cap) {
+        uint64_t* tls = (uint64_t*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        int alignedSize = (cap * 16 + 0x7F) & ~0x7F;
+        uint64_t cur = tls[3];
+        uint64_t next = cur + (int64_t)alignedSize;
+        if (alignedSize > ((Struct_14110a1b0_tls*)tls)->unk10 || next > tls[4]) {
+            mem = (char**)hkLifoAllocator_allocateFromNewSlab((Lifo*)tls, alignedSize);
+        } else {
+            tls[3] = next;
+            mem = (char**)cur;
+        }
+    }
+    arr.m_data = mem;
+    arr.m_localMemory = mem;
+    arr.m_capacityAndFlags = cap | 0x80000000;
+}
+
+__forceinline void DestroyLifoArray(LifoArray& arr) {
+    char** localMem = arr.m_localMemory;
+    unsigned int sz = arr.m_size;
+    if (localMem == arr.m_data) {
+        sz = 0;
+    }
+    arr.m_size = sz;
+    int alignedSize = (arr.m_initialCapacity * 16 + 0x7F) & ~0x7F;
+    uint64_t* tls = (uint64_t*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    int alignedSize16 = (alignedSize + 0xF) & ~0xF;
+    if (alignedSize <= ((Struct_14110a1b0_tls*)tls)->unk10 &&
+        (uint64_t)((char*)localMem + (int64_t)alignedSize16) == tls[3] &&
+        tls[5] != (uint64_t)localMem) {
+        tls[3] = (uint64_t)localMem;
+    } else {
+        hkLifoAllocator_slowBlockFree(tls, localMem, alignedSize16);
+    }
+    arr.m_size = 0;
+    if (arr.m_capacityAndFlags >= 0) {
+        void** alloc = &hkContainerHeapAllocator_s_alloc;
+        ((void (*)(hkMemoryAllocator*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)alloc)->bufFree)((hkMemoryAllocator*)alloc, arr.m_data, (arr.m_capacityAndFlags & 0x3FFFFFFF) * 16);
+    }
+    arr.m_data = nullptr;
+    arr.m_capacityAndFlags = 0x80000000;
+}
+
+}  // namespace
+
+extern "C" unsigned int sub_14110a1b0(Struct_14110a1b0_a1* a1, hkJobQueue* a2, Struct_1410db0c0* a3) {
+    Struct_140b61e10* v3 = (Struct_140b61e10*)a3->unk18;
+    Struct_1410db0c0* v5 = a3;
+
+    LogTimer("TtBroadphase");
+
+    Struct_14110a1b0* jobData = (Struct_14110a1b0*)v5->unk20;
+    if (jobData->unk08 != 0 &&
+        ((char*)a1->unk00)[0x155] != 0 &&
+        (v3->unk32 & 0xC) != 0 &&
+        (v3->unk31 & 0xC) == 0) {
+        hkpWorldOperationUtil_markIslandInactiveMt((char*)a1->unk00, v3);
+    }
+
+    int32_t v9 = 0;
+    volatile uint8_t* v10 = ((Struct_14110a1b0_unk20*)v5->unk20)->unk28;
+
+    LifoArray arrAdd;
+    InitLifoArray(arrAdd, a1->unk00->unk41C);
+
+    LifoArray arrRem;
+    InitLifoArray(arrRem, a1->unk00->unk41C);
+
+    Struct_14110a1b0* v24 = (Struct_14110a1b0*)v5->unk20;
+    hkpContinuousSimulation_collideEntitiesBroadPhaseContinuousFindPairs(a1->unk150, v3->unk60, v3->unk68, a1->unk00, &arrAdd, &arrRem);
+
+    int32_t numThreads = v24->unk10;
+    int32_t targetCount = 1 - numThreads;
+    int32_t prevCount;
+    if (v24->unk10 == 1) {
+        prevCount = v24->unk0C;
+        v24->unk0C = prevCount - 1;
+    } else {
+        prevCount = _InterlockedExchangeAdd((volatile long*)&v24->unk0C, -1);
+    }
+
+    if (prevCount == v24->unk10) {
+        if (v10) {
+            LogTimer("TtWaitForExport");
+            while (*v10 != 1 && *v10 != 2) {
+            }
+            LogTimer(str_Et);
+        }
+        Struct_14110a1b0_curNode* list = (Struct_14110a1b0_curNode*)v24->unk30;
+        if (list) {
+            unsigned int total = 0;
+            do {
+                total += list->unk00;
+                list = (Struct_14110a1b0_curNode*)list->unk08;
+            } while (list);
+
+            Struct_14110a1b0_tls* tls = (Struct_14110a1b0_tls*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+            int allocBytes = (total * 32 + 0x7F) & ~0x7F;
+            uint64_t buf = ((uint64_t*)tls)[3];
+            uint64_t next = buf + (int64_t)allocBytes;
+            if (allocBytes > tls->unk10 || next > ((uint64_t*)tls)[4]) {
+                buf = (uint64_t)hkLifoAllocator_allocateFromNewSlab((Lifo*)tls, allocBytes);
+            } else {
+                ((uint64_t*)tls)[3] = next;
+            }
+
+            Struct_14110a1b0_curNode* curNode = (Struct_14110a1b0_curNode*)v24->unk30;
+            for (int offset = 0; curNode; curNode = (Struct_14110a1b0_curNode*)curNode->unk08) {
+                uint32_t* src = &curNode->unk10;
+                int countDwords = 8 * curNode->unk00;
+                if (countDwords > 0) {
+                    int64_t diff = (int64_t)buf + 32LL * offset - (int64_t)src;
+                    uint64_t n = (unsigned int)countDwords;
+                    do {
+                        *(uint32_t*)((char*)src + diff) = *src;
+                        ++src;
+                        --n;
+                    } while (n);
+                }
+                offset += (int)curNode->unk00;
+            }
+
+            hkpWorldCallbackUtil_fireContactImpulseLimitBreached((char*)a1->unk00, buf, total);
+
+            hkMemoryRouter* tlsFree = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+            int freeAligned = (allocBytes + 0xF) & ~0xF;
+            if (allocBytes <= tlsFree->stack.slabSize &&
+                buf + (int64_t)freeAligned == (unsigned long long)tlsFree->stack.cur &&
+                (unsigned long long)tlsFree->stack.firstNonLifoEnd != buf) {
+                *(unsigned long long*)&tlsFree->stack.cur = buf;
+            } else {
+                hkLifoAllocator_slowBlockFree(tlsFree, (void*)buf, freeAligned);
+            }
+        }
+        *v10 = 2;
+    } else {
+        if (*v10 != 2) {
+            LogTimer("TtWaitForSolverCallbacks");
+            while (*v10 != 2) {
+            }
+            LogTimer(str_Et);
+        }
+        v9 = -1;
+        if (v24->unk10 > 2) {
+            v9 = _InterlockedExchangeAdd((volatile long*)&v24->unk0C, -1) - 1;
+        }
+    }
+
+    if ((int)(arrRem.m_size + arrAdd.m_size) > 0) {
+        LogTimer2("LtAddRemoveAgnts", "StInit");
+        Struct_1410d4ee0* v54 = (Struct_1410d4ee0*)a1->unk00;
+        char* v3_60 = (char*)v3->unk60;
+        if ((int)(arrRem.m_size + arrAdd.m_size) > 0) {
+            LogTimer("StRemoveAgt");
+            sub_140b58bc0((char*)v54, ((Struct_14110a1b0_v3_60*)(*(char**)v3_60))->unk130);
+            hkpTypedBroadPhaseDispatcher_removePairs((char*)v54->unkA0, arrRem.m_data, arrRem.m_size);
+            unsigned int addCount = arrAdd.m_size;
+            hkMemorySystem* mgr = (hkMemorySystem*)hkMemorySystem_getInstance();
+            if (mgr->heapCanAllocTotal(addCount << 10)) {
+                LogTimer("StAddAgt");
+                Struct_14110a1b0_d0* d0 = (Struct_14110a1b0_d0*)v54->unkD0;
+                char** cmp = d0 ? (char**)&d0->unk10 : nullptr;
+                hkpTypedBroadPhaseDispatcher_addPairs((char*)v54->unkA0, arrAdd.m_data, arrAdd.m_size, cmp);
+            }
+            sub_140b58c00((char*)v54, ((Struct_14110a1b0_v3_60*)(*(char**)v3_60))->unk130);
+        }
+        LogTimer("lt");
+    }
+
+    if (v9 == targetCount) {
+        uint64_t* tls = (uint64_t*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        while (v24->unk98) {
+            void** node = (void**)v24->unk98;
+            v24->unk98 = *node;
+            hkMemoryAllocator_SizedHeaderFree((void*)tls[10], node);
+        }
+        while (v24->unkB8) {
+            void** node = (void**)v24->unkB8;
+            v24->unkB8 = *node;
+            uint64_t* tlsCur = (uint64_t*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+            void* alloc = (void*)tlsCur[11];
+            ((hkMemoryAllocator*)alloc)->blockFree(node, 0x40);
+        }
+        void* p18 = v24->unk18;
+        if (p18) {
+            unsigned int sz24 = v24->unk24;
+            uint64_t* tlsCur = (uint64_t*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+            void* alloc = (void*)tlsCur[13];
+            ((hkMemoryAllocator*)alloc)->bufFree(p18, sz24);
+            v24->unk18 = nullptr;
+        }
+        if (v24->unk10 > 1) {
+            unsigned int cnt82 = v24->unk82;
+            void* p78 = v24->unk78;
+            uint64_t* tlsCur = (uint64_t*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+            void* alloc = (void*)tlsCur[11];
+            ((hkMemoryAllocator*)alloc)->bufFree(p78, cnt82 * 8);
+            v24->unk78 = nullptr;
+        }
+        hkMemoryAllocator_SizedHeaderFree((void*)tls[10], v24);
+    }
+
+    char localJobBuf[0x150];
+    char* jobPtrs[2];
+    jobPtrs[0] = (char*)a3;
+    jobPtrs[1] = localJobBuf;
+
+    char* subStructs[2];
+    subStructs[0] = (char*)((Struct_14110a1b0_v3*)v3)->unk98;
+    subStructs[1] = (char*)((Struct_14110a1b0_v3*)v3)->unk78;
+
+    char** curJobPtr = jobPtrs;
+    int validJobs = 0;
+    int totalBatches = 0;
+    int iter = 0;
+
+    for (int64_t idx = 0; idx < 2; ++idx, ++iter) {
+        Struct_14110a1b0_sub* sub = (Struct_14110a1b0_sub*)subStructs[idx];
+        Struct_1410d4ee0* obj = (Struct_1410d4ee0*)a1->unk00;
+        int divisor = idx ? obj->unk160 : obj->unk164;
+        int count = sub->unk10;
+        uint64_t dataPtr = sub->unk08;
+        if (count > 0) {
+            int batches = (count - 1) / divisor + 1;
+            Struct_14110a1b0_dst* dst = (Struct_14110a1b0_dst*)*curJobPtr;
+            if (dst) {
+                uint16_t subTag = sub->unk00;
+                dst->unk00 = 0xD;
+                dst->unk02 = 1;
+                dst->unk04 = 0x70;
+                dst->unk06 = 0xFFFF;
+                dst->unk10 = a3->unk10;
+                dst->unk18 = (uint64_t)a3->unk18;
+                dst->unk20 = (uint64_t)a3->unk20;
+                dst->unk28 = (uint64_t)a3->unk28;
+                _mm_storeu_ps(&dst->unk50, _mm_load_ps((const float*)((Struct_14110a1b0_obj*)obj)->unk2B0));
+                dst->unk10 = a3->unk10;
+                dst->unk38 = 0;
+                dst->unk3E = (iter == 0) + 1;
+                dst->unk40 = dataPtr;
+                dst->unk3A = count;
+                dst->unk3C = divisor;
+                dst->unk30 = 0;
+                dst->unk60 = 0;
+                ((Struct_14110a1b0_dst_2*)dst)->unk01 = 1;
+                dst->unk68 = subTag;
+            } else {
+                dst = nullptr;
+            }
+            ++validJobs;
+            dst->unk38 = totalBatches;
+            ++curJobPtr;
+            totalBatches += batches;
+        }
+    }
+
+    unsigned int result;
+    if (validJobs) {
+        if (totalBatches <= 1) {
+            a3->unk60 = 0;
+        } else {
+            Struct_14110a1b0_shared* shared = (Struct_14110a1b0_shared*)hkpAgentSectorHeader_allocate(totalBatches, 0x30);
+            shared->unk10 = 0;
+            ((unsigned int*)shared)[6] = 0;
+            int dispatched = 0;
+            for (int64_t i = 0; i < validJobs; ++i) {
+                Struct_14110a1b0_j* j = (Struct_14110a1b0_j*)jobPtrs[i];
+                bool isTypeE = (j->unk00 == 0xE);
+                j->unk30 = shared;
+                if (isTypeE) {
+                    j->unk60 = 16LL * (*(int32_t*)&j->unk60);
+                }
+                if (dispatched) {
+                    hkJobQueue_addJob_f9700(a2, (int64_t)j, 1, 0);
+                }
+                ++dispatched;
+            }
+        }
+        LogTimer(str_Et);
+        result = hkJobQueue_finishAddAndGetNextJob(a2, 0, 1, a3, 0);
+    } else {
+        LogTimer(str_Et);
+        result = hkJobQueue_finishJobAndGetNextJob(a2, (unsigned char*)a3, a3, 0);
+    }
+
+    DestroyLifoArray(arrRem);
+    DestroyLifoArray(arrAdd);
+
+    return result;
+}

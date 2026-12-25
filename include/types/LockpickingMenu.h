@@ -1,0 +1,194 @@
+// LockpickingMenu -- layout from CommonLib (powerof3 CommonLibSSE, GPL-3.0-or-later / CommonLibSSE-NG, MIT), flattened;
+// checked against this codebase's accesses. First generated from CommonLib-based layout
+// data; hand-maintained since.
+// CLASS MODE: virtual slots and the methods of src/game/interface/menus/LockpickingMenu/LockpickingMenu.cpp, src/game/interface/menus/LockpickingMenu/LockpickingMenu_p2.cpp;
+// keep it in step with the class file.
+// REAL BASES: IMenu at 00, MenuEventHandler at 30, BSTEventSink<MenuOpenCloseEvent> (the class template BSTEventSinkT of types/BSTEvent.h; RTTI: BSTEventSink<MenuOpenCloseEvent>) at 40 as the exe's RTTI records them; their members and
+// virtual slots are inherited, not repeated here.
+// inherit.py: bases at IMenu=0, MenuEventHandler=30, BSTEventSink<MenuOpenCloseEvent>=40
+// inherit.py: was _refCount_38 -> BSIntrusiveRefCounted::_refCount
+// inherit.py: was __vftable_BSTEventSink_ -> the vtable pointer of base BSTEventSink<MenuOpenCloseEvent> at 40
+// inherit.py: was __vftable_MenuEventHandler_ -> the vtable pointer of base MenuEventHandler at 30
+#pragma once
+#include <stddef.h>
+#include <stdint.h>
+#include "types/_nested.h"
+#include "skd.h"
+#include "types/IMenu.h"
+#include "types/MenuEventHandler.h"
+#include "types/BSTEvent.h"
+
+struct NiControllerManager;
+struct NiControllerSequence;
+struct LockpickingMenu;
+
+struct UIMessage;  // classhdr: method type
+struct MenuOpenCloseEvent;  // classhdr: method type
+struct ButtonEvent;  // classhdr: method type
+struct Struct_14094d980;  // classhdr: method type
+struct Opaque_14094f380_arg;  // classhdr: method type
+struct LockpickingMenu_vtbl {
+    /* 000 */ void* (*__vecDelDtor)(LockpickingMenu* self, unsigned int flags);
+    /* 001 */ void (*Accept)(LockpickingMenu* self, void* cbReg);
+    /* 002 */ void (*PostCreate)(LockpickingMenu* self);
+    /* 003 */ void* MovieLoaded;  // src: LE_MAP
+    /* 004 */ void* ProcessMessage;
+    /* 005 */ void (*AdvanceMovie)(LockpickingMenu* self, float interval, uint32_t currentTime);
+    /* 006 */ void (*PostDisplay)(LockpickingMenu* self);
+    /* 007 */ void (*PreDisplay)(LockpickingMenu* self);
+    /* 008 */ void (*RefreshPlatform)(LockpickingMenu* self);
+};
+static_assert(sizeof(LockpickingMenu_vtbl) == 0x48, "LockpickingMenu vtable");
+
+struct LockpickingMenu : public IMenu, public MenuEventHandler, public BSTEventSinkT<MenuOpenCloseEvent> {
+    // virtual functions in retail slot order (implicit vtable pointer at 00)
+    virtual ~LockpickingMenu();                  // slot 000
+    virtual __int64 ProcessMessage(UIMessage* message /* src: GUESS (medium) */) override; // slot 004  retail: sub_14094d350
+    virtual void PostDisplay() override;                // slot 006  retail: sub_14094d580
+    virtual void RefreshPlatform() override;            // slot 008  retail: sub_14094d630
+
+    // flat union member was: const LockpickingMenu_vtbl* vtbl;             // classhdr: vtable access
+
+    using IMenu::_refCount;                  // inherit.py: the flat header's `_refCount` (other bases have the name too)
+
+    clib::ModelDBHandle lockModel;            // 48  ModelDBHandle
+    clib::ModelDBHandle pickModel;            // 50  ModelDBHandle
+    clib::NiMatrix3 pickRotation;             // 58  NiMatrix3
+    clib::NiPoint3 lockRotCenter;             // 7C  NiPoint3
+    NiControllerManager* lockController;      // 88
+    NiControllerSequence* lockIntro;          // 90
+    NiControllerSequence* lockRotate;         // 98
+    NiControllerManager* pickController;      // A0
+    NiControllerSequence* pickIntro;          // A8
+    NiControllerSequence* pickDamage;         // B0
+    NiControllerSequence* pickBreak;          // B8
+    NiControllerSequence* currentPickSequence; // C0
+    float pickKeyTime;                        // C8
+    uint32_t unk0CC;                          // CC  std::uint32_t
+    NiControllerSequence* currentLockSequence; // D0
+    float lockKeyTime;                        // D8
+    float pickAngle;                          // DC
+    float lockAngle;                          // E0
+    float damagePickAngle;                    // E4
+    float pickBreakSeconds;                   // E8
+    clib::BSSoundHandle pickTensionSound;     // EC  BSSoundHandle
+    float sweetSpotCenter;                    // F8  // src: FO4_PDB +0xF8 (old: unk0F8)
+    float sweetSpotAngle;                     // FC
+    float partialPickAngle;                   // 100
+    uint32_t numBrokenPicks;                  // 104  std::uint32_t
+    bool init3DElements;                      // 108
+    bool animating;                           // 109
+    bool turningLock;                         // 10A  // src: FO4_PDB +0x10A (old: unk10A)
+    bool menuCleared;                         // 10B
+    bool animationFinished;                   // 10C
+    bool isLockpickingCrime;                  // 10D
+    uint8_t unk10E;                           // 10E  std::uint8_t
+    uint8_t pad10F;                           // 10F  std::uint8_t
+    float unk110;                             // 110
+    float unk114;                             // 114
+    uint32_t unk118;                          // 118  std::uint32_t
+    bool unk11C;                              // 11C
+    bool unk11D;                              // 11D
+    bool unk11E;                              // 11E
+    bool menuCleanedUp;                       // 11F  // src: FO4_PDB (confidence: high) LockpickingMenu::bMenuCleanedUp (old: unk11F)
+    bool tutorialMenuOpening;                 // 120  // src: FO4_PDB (confidence: medium) LockpickingMenu::bTutorialMenuOpening (old: unk120)
+    bool crimeDetected;                       // 121  // src: FO4_PDB (confidence: medium) LockpickingMenu::bCrimeDetected (old: unk121)
+    bool unk122;                              // 122
+    uint8_t pad123[5];                        // 123  std::uint8_t [5]
+
+    // ---- class methods (classhdr.py) ----
+    SKD_METHOD LockpickingMenu* Construct();            // sub_14094ce20
+    SKD_METHOD unsigned int ProcessMessage_14094d350(UIMessage* message /* src: GUESS (medium) */); // sub_14094d350
+    SKD_METHOD void* PostDisplay_14094d580();           // sub_14094d580
+    virtual SKD_METHOD BSEventNotifyControl ProcessEvent(const MenuOpenCloseEvent* a_event, BSTEventSourceT<MenuOpenCloseEvent>* a_eventSource) override; // base BSTEventSink<MenuOpenCloseEvent> at 40, slot 001  sub_14094d5d0
+    SKD_METHOD bool CanProcess(char* event /* src: GUESS (medium) */);           // sub_14094d640
+    SKD_METHOD char HandleEvent(ButtonEvent* event /* src: GUESS (high) */);             // sub_14094d700
+    SKD_METHOD char HandleEvent(char* ref /* src: GUESS (low) */);       // sub_14094d7d0
+    SKD_METHOD char ProcessButton(char* obj /* src: GUESS (medium) */);    // sub_14094d840
+    SKD_METHOD long long OpenLockpickingMenu();         // sub_14094dc60
+    SKD_METHOD LockpickingMenu* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140950740
+    SKD_METHOD void Destruct();                         // sub_14094d2a0
+    SKD_METHOD char ProcessSixaxis(Struct_14094d980* a_event /* src: GUESS (low) */);    // sub_14094d980
+    SKD_METHOD void Init3DElements();                   // sub_14094dde0
+    SKD_METHOD void CleanupMenu();                      // sub_14094e2d0
+    SKD_METHOD void SendLockInfoToMenu();               // sub_14094e440
+    SKD_METHOD long long ResetLock();                   // sub_14094ef90
+    SKD_METHOD void PlayPickIntroAnimation();           // sub_14094f000
+    SKD_METHOD void OnLockOpen();                       // sub_14094f0c0
+    SKD_METHOD char PlayAnimation(char* slot /* src: GUESS (low) */, NiControllerSequence* sequence /* src: GUESS (high) */);    // sub_14094f2e0
+    SKD_METHOD void UpdateAnimations(Opaque_14094f380_arg* arg /* src: GUESS (low) */); // sub_14094f380
+    SKD_METHOD void OnAnimationFinished(char* key /* src: GUESS (medium) */); // sub_14094f530
+    SKD_METHOD void DamageLockpick();                   // sub_14094f6d0
+    SKD_METHOD void RotateLockpick(float delta /* src: GUESS (high) */); // sub_14094fad0
+    SKD_METHOD long long RotateLockpickModel(float angle /* src: GUESS (medium) */); // sub_14094fd40
+    SKD_METHOD void RotateLock(float delta /* src: GUESS (high) */); // sub_14094ffd0
+    SKD_METHOD double RotateLockModel(float scale /* src: GUESS (medium) */);      // sub_140950280
+    SKD_METHOD void RotateLockInputHelper(float turnInput /* src: GUESS (medium) */); // sub_1409502f0
+    SKD_METHOD void* GetLockCenterOffset(void* out__p); // sub_14094e3d0
+    SKD_METHOD unsigned char CheckForLockpickingCrime(); // sub_140950420
+    SKD_METHOD void CreateSweetSpot();                  // sub_14094eb10
+    static SKD_METHOD int QueueLockpickMeshes();        // sub_14094db30
+    static SKD_METHOD void ReleaseNodes();              // sub_14094dbf0
+};
+
+static_assert(sizeof(LockpickingMenu) == 0x128, "LockpickingMenu layout");
+static_assert(offsetof(LockpickingMenu, _refCount) == 0x08, "LockpickingMenu layout");
+static_assert(offsetof(LockpickingMenu, _pad0C) == 0x0C, "LockpickingMenu layout");
+static_assert(offsetof(LockpickingMenu, uiMovie) == 0x10, "LockpickingMenu layout");
+static_assert(offsetof(LockpickingMenu, depthPriority) == 0x18, "LockpickingMenu layout");
+static_assert(offsetof(LockpickingMenu, pad19) == 0x19, "LockpickingMenu layout");
+static_assert(offsetof(LockpickingMenu, unk1A) == 0x1A, "LockpickingMenu layout");
+static_assert(offsetof(LockpickingMenu, menuFlags) == 0x1C, "LockpickingMenu layout");
+static_assert(offsetof(LockpickingMenu, inputContext) == 0x20, "LockpickingMenu layout");
+static_assert(offsetof(LockpickingMenu, pad24) == 0x24, "LockpickingMenu layout");
+static_assert(offsetof(LockpickingMenu, fxDelegate) == 0x28, "LockpickingMenu layout");
+// inherit.py: base MenuEventHandler at 0x30 (was offsetof(LockpickingMenu, __vftable_MenuEventHandler_); `inherit.py verify` checks it)
+static_assert(offsetof(LockpickingMenu, BSIntrusiveRefCounted::_refCount) == 0x38, "LockpickingMenu layout");
+static_assert(offsetof(LockpickingMenu, registered) == 0x3C, "LockpickingMenu layout");
+static_assert(offsetof(LockpickingMenu, unk0D) == 0x3D, "LockpickingMenu layout");
+static_assert(offsetof(LockpickingMenu, pad0E) == 0x3E, "LockpickingMenu layout");
+// inherit.py: base BSTEventSink<MenuOpenCloseEvent> at 0x40 (was offsetof(LockpickingMenu, __vftable_BSTEventSink_); `inherit.py verify` checks it)
+static_assert(offsetof(LockpickingMenu, lockModel) == 0x48, "LockpickingMenu layout");
+static_assert(offsetof(LockpickingMenu, pickModel) == 0x50, "LockpickingMenu layout");
+static_assert(offsetof(LockpickingMenu, pickRotation) == 0x58, "LockpickingMenu layout");
+static_assert(offsetof(LockpickingMenu, lockRotCenter) == 0x7C, "LockpickingMenu layout");
+static_assert(offsetof(LockpickingMenu, lockController) == 0x88, "LockpickingMenu layout");
+static_assert(offsetof(LockpickingMenu, lockIntro) == 0x90, "LockpickingMenu layout");
+static_assert(offsetof(LockpickingMenu, lockRotate) == 0x98, "LockpickingMenu layout");
+static_assert(offsetof(LockpickingMenu, pickController) == 0xA0, "LockpickingMenu layout");
+static_assert(offsetof(LockpickingMenu, pickIntro) == 0xA8, "LockpickingMenu layout");
+static_assert(offsetof(LockpickingMenu, pickDamage) == 0xB0, "LockpickingMenu layout");
+static_assert(offsetof(LockpickingMenu, pickBreak) == 0xB8, "LockpickingMenu layout");
+static_assert(offsetof(LockpickingMenu, currentPickSequence) == 0xC0, "LockpickingMenu layout");
+static_assert(offsetof(LockpickingMenu, pickKeyTime) == 0xC8, "LockpickingMenu layout");
+static_assert(offsetof(LockpickingMenu, unk0CC) == 0xCC, "LockpickingMenu layout");
+static_assert(offsetof(LockpickingMenu, currentLockSequence) == 0xD0, "LockpickingMenu layout");
+static_assert(offsetof(LockpickingMenu, lockKeyTime) == 0xD8, "LockpickingMenu layout");
+static_assert(offsetof(LockpickingMenu, pickAngle) == 0xDC, "LockpickingMenu layout");
+static_assert(offsetof(LockpickingMenu, lockAngle) == 0xE0, "LockpickingMenu layout");
+static_assert(offsetof(LockpickingMenu, damagePickAngle) == 0xE4, "LockpickingMenu layout");
+static_assert(offsetof(LockpickingMenu, pickBreakSeconds) == 0xE8, "LockpickingMenu layout");
+static_assert(offsetof(LockpickingMenu, pickTensionSound) == 0xEC, "LockpickingMenu layout");
+static_assert(offsetof(LockpickingMenu, sweetSpotCenter) == 0xF8, "LockpickingMenu layout");
+static_assert(offsetof(LockpickingMenu, sweetSpotAngle) == 0xFC, "LockpickingMenu layout");
+static_assert(offsetof(LockpickingMenu, partialPickAngle) == 0x100, "LockpickingMenu layout");
+static_assert(offsetof(LockpickingMenu, numBrokenPicks) == 0x104, "LockpickingMenu layout");
+static_assert(offsetof(LockpickingMenu, init3DElements) == 0x108, "LockpickingMenu layout");
+static_assert(offsetof(LockpickingMenu, animating) == 0x109, "LockpickingMenu layout");
+static_assert(offsetof(LockpickingMenu, turningLock) == 0x10A, "LockpickingMenu layout");
+static_assert(offsetof(LockpickingMenu, menuCleared) == 0x10B, "LockpickingMenu layout");
+static_assert(offsetof(LockpickingMenu, animationFinished) == 0x10C, "LockpickingMenu layout");
+static_assert(offsetof(LockpickingMenu, isLockpickingCrime) == 0x10D, "LockpickingMenu layout");
+static_assert(offsetof(LockpickingMenu, unk10E) == 0x10E, "LockpickingMenu layout");
+static_assert(offsetof(LockpickingMenu, pad10F) == 0x10F, "LockpickingMenu layout");
+static_assert(offsetof(LockpickingMenu, unk110) == 0x110, "LockpickingMenu layout");
+static_assert(offsetof(LockpickingMenu, unk114) == 0x114, "LockpickingMenu layout");
+static_assert(offsetof(LockpickingMenu, unk118) == 0x118, "LockpickingMenu layout");
+static_assert(offsetof(LockpickingMenu, unk11C) == 0x11C, "LockpickingMenu layout");
+static_assert(offsetof(LockpickingMenu, unk11D) == 0x11D, "LockpickingMenu layout");
+static_assert(offsetof(LockpickingMenu, unk11E) == 0x11E, "LockpickingMenu layout");
+static_assert(offsetof(LockpickingMenu, menuCleanedUp) == 0x11F, "LockpickingMenu layout");
+static_assert(offsetof(LockpickingMenu, tutorialMenuOpening) == 0x120, "LockpickingMenu layout");
+static_assert(offsetof(LockpickingMenu, crimeDetected) == 0x121, "LockpickingMenu layout");
+static_assert(offsetof(LockpickingMenu, unk122) == 0x122, "LockpickingMenu layout");
+static_assert(offsetof(LockpickingMenu, pad123) == 0x123, "LockpickingMenu layout");

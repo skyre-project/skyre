@@ -1,0 +1,189 @@
+// name: hkbPoseMatchingGenerator::updateInternal  // src: LE_MAP (?updateInternal@hkbPoseMatchingGenerator@@AAEXABVhkbContext@@M@Z, matched by call graph: the one unmatched callee of a matched caller)
+// sub_140b04d20: ragdoll pose-matching / animation track weight update
+#include "types/hkbPoseMatchingGenerator.h"
+#include "types/hkbContext.h"
+#include "types/hkaSkeleton.h"
+#include "types/hkaRagdollInstance.h"
+#include <windows.h>
+#include <intrin.h>
+#include <stdint.h>
+#include "types/hkbCharacter.h"
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140b04d20_track: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140b04d20_track {
+    unsigned char _pad_0[0x40];
+    int unk40;  // 40
+};
+static_assert(sizeof(Struct_140b04d20_track) == 0x44, "Struct_140b04d20_track layout");
+}
+
+namespace {
+// Struct_140b04d20_rb: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140b04d20_rb {
+    unsigned char _pad_0[0x230];
+    unsigned char unk230[0x8];  // 230  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140b04d20_rb) == 0x238, "Struct_140b04d20_rb layout");
+}
+
+namespace {
+// Struct_140b04d20_activeTrack: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140b04d20_activeTrack {
+    unsigned char _pad_0[0x40];
+    unsigned int unk40;  // 40
+};
+static_assert(sizeof(Struct_140b04d20_activeTrack) == 0x44, "Struct_140b04d20_activeTrack layout");
+}
+
+namespace {
+struct Lifo {
+    char pad00[0x10];
+    int maxFastSize;
+    int pad14;
+    char* cur;
+    char* end;
+    char* firstNonLifo;
+};
+}  // namespace
+
+extern "C" unsigned int DAT_14325a844;
+extern "C" __m128 DAT_141829440;
+extern "C" float DAT_141b5be28;
+
+extern "C" void* hkLifoAllocator_allocateFromNewSlab(Lifo* self, int n0);  // 140aa31a0
+extern "C" void hkLifoAllocator_slowBlockFree(Lifo* self, void* p, int n);  // 140aa3430
+extern "C" unsigned long long hkbRagdollDriver_getRagdoll(char* a);  // 140ac6cb0
+extern "C" void hkbRagdollDriver_scalePose(unsigned char param_1, int param_2, void* param_3, void* param_4, float param_5);  // 140ac9010
+extern "C" __m128* hkaRagdollInstance_getPoseModelSpace(hkaRagdollInstance* a1, long long a2, __m128* a3);  // 140bf4090
+extern "C" unsigned hkaPoseMatchingUtility_findBestCandidatePoseIndex(char* a1, void* a2, float* a3);  // 140bf54a0
+
+namespace {
+__forceinline void* lifoAlloc(int numBones, int& outSize) {
+    Lifo* lifo = (Lifo*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    int sz = ((numBones * 3) * 16 + 0x7F) & ~0x7F;
+    outSize = sz;
+    char* p = lifo->cur;
+    char* next = p + (intptr_t)sz;
+    if (sz <= lifo->maxFastSize && (uintptr_t)next <= (uintptr_t)lifo->end) {
+        lifo->cur = next;
+        return p;
+    }
+    return hkLifoAllocator_allocateFromNewSlab(lifo, sz);
+}
+
+__forceinline void lifoFree(void* p, int sz) {
+    Lifo* lifo = (Lifo*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    int aligned = (sz + 0xF) & ~0xF;
+    if (sz <= lifo->maxFastSize && (char*)p + (intptr_t)aligned == lifo->cur && lifo->firstNonLifo != (char*)p) {
+        lifo->cur = (char*)p;
+    } else {
+        hkLifoAllocator_slowBlockFree(lifo, p, aligned);
+    }
+}
+}  // namespace
+
+extern "C" void sub_140b04d20(hkbPoseMatchingGenerator* a1, hkbContext* context /* name src: FO4_PDB */, float timestep /* name src: FO4_PDB */) {
+    int i = 0;
+    float one = kFloat_1_copy10;
+    if ((unsigned char)a1->mode == 0 && a1->poseMatchingUtility != nullptr) {
+        char* arg = (char*)context->character->ragdollDriver;
+        if (arg != nullptr) {
+            hkaRagdollInstance* ragdoll = (hkaRagdollInstance*)hkbRagdollDriver_getRagdoll(arg);
+            if (ragdoll != 0) {
+                hkaSkeleton* skel = ragdoll->skeleton;
+                __m128 xform[3];
+                xform[0] = _mm_setzero_ps();
+                xform[1] = *(__m128*)&a1->worldFromModelRotation;
+                xform[2] = kVec4_1;
+
+                int size1;
+                void* buf1 = lifoAlloc(skel->bones.size, size1);
+                hkaRagdollInstance_getPoseModelSpace(ragdoll, (long long)buf1, xform);
+
+                int size2;
+                void* buf2 = lifoAlloc(skel->bones.size, size2);
+                hkbRagdollDriver_scalePose(0, skel->bones.size, buf1, buf2, one);
+
+                int matched = hkaPoseMatchingUtility_findBestCandidatePoseIndex((char*)a1->poseMatchingUtility, buf2, &a1->error);
+                int curTrack = a1->currentMatch;
+                if (matched < 0)
+                    matched = 0;
+
+                if (curTrack == -1) {
+                    int k = 0;
+                    a1->currentMatch = matched;
+                    if (a1->children.size > 0) {
+                        intptr_t off = 0;
+                        do {
+                            Struct_140b04d20_track* track = (Struct_140b04d20_track*)*(char**)((char*)a1->children.data + off);
+                            off += 8;
+                            ++k;
+                            track->unk40 = 0;
+                        } while (k < a1->children.size);
+                    }
+                    Struct_140b04d20_activeTrack* activeTrack = (Struct_140b04d20_activeTrack*)((char**)a1->children.data)[a1->currentMatch];
+                    activeTrack->unk40 = 0x3F800000u;
+                } else {
+                    if (matched == a1->bestMatch)
+                        a1->timeSinceBetterMatch = timestep + a1->timeSinceBetterMatch;
+                    else
+                        *(int*)&a1->timeSinceBetterMatch = 0;
+                    a1->bestMatch = matched;
+
+                    float err = a1->error;
+                    bool ready = matched != curTrack &&
+                                 ((one - err) * a1->minSwitchTimeNoError + err * a1->minSwitchTimeFullError) < a1->timeSinceBetterMatch;
+
+                    int16_t boneIdx = a1->pelvisIndex;
+                    float speed = 0.0f;
+                    if (boneIdx >= 0 && (int)boneIdx < skel->bones.size) {
+                        intptr_t rbIdx = ((int*)ragdoll->boneToRigidBodyMap.data)[boneIdx];
+                        if ((int)rbIdx >= 0) {
+                            char** bodies = (char**)ragdoll->rigidBodies.data;
+                            if (bodies[rbIdx] != nullptr) {
+                                Struct_140b04d20_rb* rb = (Struct_140b04d20_rb*)((int)rbIdx < 0 ? nullptr : bodies[rbIdx]);
+                                __m128 v = *(__m128*)&rb->unk230;
+                                __m128 v2 = _mm_mul_ps(v, v);
+                                __m128 sum = _mm_add_ss(_mm_shuffle_ps(v2, v2, 0x55), v2);
+                                __m128 z = _mm_shuffle_ps(v2, v2, 0xAA);
+                                z = _mm_add_ss(z, sum);
+                                z = _mm_shuffle_ps(z, z, 0);
+                                volatile float tmp;
+                                _mm_store_ss((float*)&tmp, _mm_sqrt_ss(z));
+                                speed = tmp;
+                            }
+                        }
+                    }
+                    if (speed >= a1->minSpeedToSwitch && ready) {
+                        a1->currentMatch = matched;
+                        *(int*)&a1->timeSinceBetterMatch = 0;
+                    }
+                }
+
+                lifoFree(buf2, size2);
+                lifoFree(buf1, size1);
+            }
+        }
+    }
+
+    if (a1->children.size > 0) {
+        intptr_t off = 0;
+        do {
+            float delta = timestep * a1->blendSpeed;
+            Struct_140b04d20_track* track = (Struct_140b04d20_track*)*(char**)((char*)a1->children.data + off);
+            if (i == a1->currentMatch) {
+                __m128 w = _mm_add_ss(_mm_set_ss(delta), _mm_load_ss((float*)&track->unk40));
+                w = _mm_min_ss(w, _mm_set_ss(one));
+                _mm_store_ss((float*)&track->unk40, w);
+            } else {
+                __m128 w = _mm_sub_ss(_mm_load_ss((float*)&track->unk40), _mm_set_ss(delta));
+                w = _mm_max_ss(w, _mm_setzero_ps());
+                _mm_store_ss((float*)&track->unk40, w);
+            }
+            ++i;
+            off += 8;
+        } while (i < a1->children.size);
+    }
+}

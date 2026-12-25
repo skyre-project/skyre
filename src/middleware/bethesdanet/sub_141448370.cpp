@@ -1,0 +1,32 @@
+// name: bnet::Json::ReadNumberMember  // src: GUESS (confidence: high) (JSON field getter; on failure logs the error and stores an error code through a1[2])
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_141448370: JSON field getter; on failure logs the error and stores an error code through a1[2]
+#include <windows.h>
+
+extern "C" int bnet_JsonNode_ReadInt64(void* obj, const char* key, void* out);  // 1413e6ad0
+extern "C" char* FixedText512_Format(char* buf, const char* fmt, ...);  // 1413a06d0
+
+extern "C" char sub_141448370(void** a1, const char* a2, long long* a3, char a4, char a5) {
+    int readResult = bnet_JsonNode_ReadInt64(a1[1], a2, a3);
+    if (!readResult)
+        return 1;
+    long long errorCode;
+    if (readResult == 0x22) {
+        if (a5)
+            return 0;
+        FixedText512_Format((char*)a1[3], "%s: \"%s\" was null in JSON", (const char*)a1[0], a2);
+        errorCode = 0x1000000010002LL;
+    } else {
+        if (a4)
+            return 0;
+        if (readResult == 0x21) {
+            FixedText512_Format((char*)a1[3], "%s: \"%s\" not found in JSON", (const char*)a1[0], a2);
+            errorCode = 0x1000000010001LL;
+        } else {
+            FixedText512_Format((char*)a1[3], "%s: \"%s\" was invalid in JSON", (const char*)a1[0], a2);
+            errorCode = 0x1000000010002LL;
+        }
+    }
+    *(long long*)a1[2] = errorCode;
+    return 0;
+}

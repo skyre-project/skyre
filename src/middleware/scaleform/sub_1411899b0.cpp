@@ -1,0 +1,41 @@
+// name: GRendererD3D1xImpl::CreateRenderTarget  // src: SCALEFORM_SDK (slot 6 of the vtable 141ab7768, where the header GRenderer.h has GRenderer::CreateRenderTarget)
+// sub_1411899b0: lock a1+0x640, allocate 0x70-byte object via singleton vslot 0x50, init it, unlock, return it
+#include "types/GMemoryHeap.h"
+#include "types/GVClass_141ab7728.h"
+#include <windows.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_1411899b0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1411899b0_a1 {
+    unsigned char _pad_0[0x630];
+    unsigned char unk630[0x10];         // 630  src: SHAPE (embedded object: address only)
+    unsigned char unk640[0x8];          // 640  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1411899b0_a1) == 0x648, "Struct_1411899b0_a1 layout");
+}
+
+extern "C" void GRendererD3D1xImpl_ReleaseQueuedResources(void* p);  // 14118eaf0
+extern "C" void sub_1411a3d10(void* p, void* q);
+extern "C" char DAT_141ab7728[];
+extern "C" GMemoryHeap* DAT_143275ae0;
+
+extern "C" GVClass_141ab7728* sub_1411899b0(Struct_1411899b0_a1* a1) {
+    GVClass_141ab7728* v3;
+    GRendererD3D1xImpl_ReleaseQueuedResources(a1);
+    EnterCriticalSection((LPCRITICAL_SECTION)&a1->unk640);
+    v3 = (GVClass_141ab7728*)GMemory_pGlobalHeap->vtbl->Alloc_A(GMemory_pGlobalHeap, 0x70, 0);
+    if (v3) {
+        sub_1411a3d10(v3, &a1->unk630);
+        *(void**)v3 = DAT_141ab7728;
+        v3->unk38 = nullptr;
+        v3->unk40 = nullptr;
+        v3->unk48 = a1;
+        *(void**)&v3->unk50 = nullptr;
+        *(void**)&v3->unk58 = nullptr;
+    } else {
+        v3 = nullptr;
+    }
+    LeaveCriticalSection((LPCRITICAL_SECTION)&a1->unk640);
+    return v3;
+}

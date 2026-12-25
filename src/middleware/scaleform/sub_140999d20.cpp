@@ -1,0 +1,245 @@
+// name: MapMarker::SetMarkerDescription  // src: LE_MAP (?SetMarkerDescription@MapMarker@@SAXAAVGFxValue@@ABV?$BSTArray@VMapMarker@@VBSTArrayHeapAllocator@@@@IPAVGFxMovieView@@@Z, matched by unique string "SetDescription")
+// sub_140999d20: fills the map marker description ("SetDescription") for the marker under the cursor
+#include "types/NiRefObject.h"
+#include "types/BGSLocation.h"
+#include "types/TESObjectREFR.h"
+#include <intrin.h>
+#include <stdint.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140999d20_d: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140999d20_d {
+    unsigned char _pad_0[0x8];
+    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140999d20_d) == 0x10, "Struct_140999d20_d layout");
+}
+
+namespace {
+// Struct_140999d20_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140999d20_obj {
+    unsigned char _pad_0[0x30];
+    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140999d20_obj) == 0x38, "Struct_140999d20_obj layout");
+}
+
+namespace {
+// Struct_140999d20_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140999d20_a1 {
+    void* unk00;                        // 00
+    unsigned int unk08;                 // 08
+    unsigned char _pad_C[0x4];
+    char* unk10;  // 10
+};
+static_assert(sizeof(Struct_140999d20_a1) == 0x18, "Struct_140999d20_a1 layout");
+}
+
+struct TESObjectREFR;
+
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
+extern "C" char* SkipIDTagPrefix(char** p);  // 14020d100
+extern "C" void* BGSDefaultObjectManager_ctor(void** self);  // 14031b830
+extern "C" unsigned char TESQuest_GetActive(char* a);  // 1403d0720
+extern "C" void* GFxValue_ctor_75550(char* self);  // 140575550
+extern "C" unsigned GFxValue_Release(char* a1);  // 140575960
+extern "C" __int64 GFxValue_SetString(char* a1, char* a2);  // 14093cf80
+extern "C" void MapMarker_AddDescriptionItem(char* a1, char* a2, void* a3, void* a4);  // 14099ab10
+extern "C" unsigned int GFxValue_ObjectInterface_GetArraySize(char* a, char* b);  // 140cf54a0
+extern "C" unsigned char GFxValue_ObjectInterface_Invoke(void** self, char* slot2, long long extra, const char* name, char* recs, unsigned count, char resolve);  // 140cf6160
+extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
+extern "C" char GFxValue_ObjectInterface_RemoveElements(void* unused, char* o, unsigned start, int count);  // 140cf6f40
+extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
+extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
+extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
+extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
+extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
+extern "C" void dtor_14173c080();
+
+extern "C" int* DAT_1420ad3a0;
+extern "C" void* DAT_14219d848;
+extern "C" unsigned char DAT_14219de15;
+extern "C" int DAT_14219deb8;
+extern "C" void* DAT_14219d180;
+extern "C" __declspec(thread) int boot_tls2a08;
+
+namespace {
+
+struct ItemEntry {
+    char* ptr0;
+    unsigned int handle;
+    unsigned int padC;
+    char* fallback10;
+    unsigned int type18;
+    unsigned int pad1C;
+    unsigned int nextIdx20;
+    unsigned int pad24;
+    char* cond28;
+    uint64_t pad30;
+};
+
+struct ItemArray {
+    ItemEntry* data;
+    uint64_t pad8;
+    unsigned int size;
+    unsigned int pad14;
+};
+
+struct RefGuard {
+    char* p;
+    __forceinline RefGuard() : p(nullptr) {}
+    __forceinline ~RefGuard() {
+        if (p) {
+            char* base = p + 0x20;
+            if (((_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)base)->_refCount, -1) - 1) & 0x3FF) == 0) {
+                ((NiRefObject*)base)->DeleteThis();
+            }
+        }
+    }
+};
+
+struct GFxValElem {
+    uint64_t f0;
+    unsigned int type;
+    unsigned int padC;
+    uint64_t f10;
+    __forceinline GFxValElem() {
+        GFxValue_ctor_75550((char*)this);
+    }
+    __forceinline ~GFxValElem() {
+        GFxValue_Release((char*)this);
+    }
+};
+
+struct GFxTempVal {
+    void* f0;
+    unsigned int type;
+    unsigned int padC;
+    int* val;
+    __forceinline GFxTempVal(int* v) : f0(nullptr), type(4), val(v) {}
+    __forceinline ~GFxTempVal() {
+        if ((type >> 6) & 1) {
+            GFxValue_ObjectInterface_ObjectRelease(f0, (char*)this, val);
+        }
+    }
+};
+
+struct OutPair {
+    char* a;
+    uint64_t b;
+    char* c;
+};
+
+__forceinline char* get_entry_str(ItemEntry* e) {
+    char** p = (char**)(e->ptr0 + 8);
+    if (!e->ptr0)
+        p = &e->fallback10;
+    return SkipIDTagPrefix(p);
+}
+
+}  // namespace
+
+extern "C" void sub_140999d20(Struct_140999d20_a1* a1, ItemArray* a2, unsigned int a3, void* a4) {
+    unsigned int flags = a1->unk08;
+    if (((flags & 0x8F) - 6) > 2 || !a4)
+        return;
+
+    ItemEntry* entry = &a2->data[a3];
+    unsigned int handle = entry->handle;
+    RefGuard ref;
+    BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&handle, &ref.p);
+
+    GFxValElem vals[2];
+
+    // retail: ONE array of two values at rbp-0x49 (eh vector ctor, count 2); the movie's CreateArray (vfunc +0x70)
+    // fills vals[1] (rbp-0x31). The draft had a separate, uninitialised record here (type flag 0x40 by chance ->
+    // release of a garbage object).
+    OutPair& v37 = *reinterpret_cast<OutPair*>(&vals[1]);
+    (*(void (**)(void*, OutPair*))(*(uint64_t*)a4 + 0x70))(a4, &v37);
+
+    char* refPtr = ref.p;
+    if (entry->type18 == 1) {
+        unsigned int i = 0;
+        if (a2->size > 0) {
+            do {
+                if ((vals[0].type & 0x8F) != 0)
+                    break;
+                ItemEntry* cur = &a2->data[i];
+                if (cur->type18 == 0 && cur->handle == entry->handle) {
+                    char* s = get_entry_str(cur);
+                    GFxValue_SetString((char*)vals, s);
+                }
+                ++i;
+            } while (i < a2->size);
+        }
+
+        if (entry->nextIdx20 == 0xFFFFFFFF) {
+            Struct_140999d20_d* d = (Struct_140999d20_d*)entry->ptr0;
+            char** p = (char**)&d->unk08;
+            char** alt = &entry->fallback10;
+            if ((vals[0].type & 0x8F) == 0) {
+                if (!d)
+                    p = alt;
+                char* s = SkipIDTagPrefix(p);
+                GFxValue_SetString((char*)vals, s);
+            } else {
+                if (!d)
+                    p = alt;
+                char* s = SkipIDTagPrefix(p);
+                GFxTempVal tmp((int*)s);
+                MapMarker_AddDescriptionItem((char*)&v37, nullptr, &tmp, a4);
+            }
+        } else {
+            unsigned int lastValid = 0xFFFFFFFF;
+            if (a3 != 0xFFFFFFFF) {
+                do {
+                    if (a3 < a2->size) {
+                        ItemEntry* cur = &a2->data[a3];
+                        if (!cur->cond28 || TESQuest_GetActive(cur->cond28)) {
+                            lastValid = a3;
+                            ItemEntry* cur2 = &a2->data[a3];
+                            char* s = get_entry_str(cur2);
+                            GFxTempVal tmp((int*)s);
+                            MapMarker_AddDescriptionItem((char*)&v37, nullptr, &tmp, a4);
+                        }
+                    }
+                    a3 = a2->data[a3].nextIdx20;
+                } while (a3 != 0xFFFFFFFF);
+            }
+            if ((vals[0].type & 0x8F) == 0 && GFxValue_ObjectInterface_GetArraySize(v37.a, v37.c) == 1 && lastValid < a2->size) {
+                char* s = get_entry_str(&a2->data[lastValid]);
+                GFxValue_SetString((char*)vals, s);
+                GFxValue_ObjectInterface_RemoveElements(v37.a, v37.c, 0, -1);
+            }
+        }
+    } else {
+        char* s = get_entry_str(entry);
+        GFxValue_SetString((char*)vals, s);
+        if (entry->type18 == 0 && refPtr) {
+            BGSLocation* obj = ((TESObjectREFR*)refPtr)->GetCurrentLocation();
+            if (obj) {
+                if (Papyrus_ObjectReference_Say_guard > boot_tls2a08) {
+                    crt_Init_thread_header(&Papyrus_ObjectReference_Say_guard);
+                    if (Papyrus_ObjectReference_Say_guard == -1) {
+                        BGSDefaultObjectManager_ctor(&g_BGSDefaultObjectManager);
+                        crt_atexit(dtor_14173c080);
+                        crt_Init_thread_footer(&Papyrus_ObjectReference_Say_guard);
+                    }
+                }
+                if (DAT_14219de15 && DAT_14219d848) {
+                    char* subObj = (char*)((Struct_140999d20_obj*)obj)->unk30;
+                    if ((*(unsigned char (**)(char*, void*))(*(uint64_t*)subObj + 0x20))(subObj, DAT_14219d848)) {
+                        if ((unsigned char)obj->everCleared != 0) {
+                            GFxTempVal tmp(sCleared);
+                            MapMarker_AddDescriptionItem((char*)&v37, nullptr, &tmp, a4);
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    char resolve = ((a1->unk08 & 0x8F) == 8);
+    GFxValue_ObjectInterface_Invoke((void**)a1->unk00, a1->unk10, 0, "SetDescription", (char*)vals, 2, resolve);
+}

@@ -1,0 +1,51 @@
+// name: ContentMenu_OnLoginPlatformError  // src: GUESS (confidence: medium) (keeps the code and, when not 0, calls ShowLoginScreen_AfterFailure with BNET_UNKNOWN_ERROR)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_140573820: store error flag at +0x120, on failure call ShowLoginScreen_AfterFailure and emit BNET error record
+
+namespace {
+// Struct_140573820_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140573820_a1 {
+    unsigned char _pad_0[0x68];
+    void* unk68;                        // 68
+    int unk70;                          // 70
+    unsigned char _pad_74[0x4];
+    void* unk78;  // 78
+    unsigned char _pad_80[0xA0];
+    int unk120;  // 120
+    unsigned char _pad_124[0x4];
+};
+static_assert(sizeof(Struct_140573820_a1) == 0x128, "Struct_140573820_a1 layout");
+}
+extern "C" unsigned char GFxValue_ObjectInterface_Invoke(void** self, char* slot2, long long extra, const char* name, char* recs, unsigned count, char resolve);  // 140cf6160
+extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
+
+namespace {
+struct BnetRec {
+    long long a;
+    int b;
+    const char* c;
+};
+struct BnetGuard {
+    BnetRec rec;
+    ~BnetGuard() {
+        if ((rec.b >> 6) & 1)
+            GFxValue_ObjectInterface_ObjectRelease((void*)rec.a, (char*)&rec, (int*)rec.c);
+    }
+};
+}
+
+extern "C" bool sub_140573820(Struct_140573820_a1* menu /* src: GUESS (medium) */, int a2) {
+    BnetGuard g;
+    g.rec.a = 0;
+    g.rec.b = 4;
+    g.rec.c = "BNET_UNKNOWN_ERROR";
+    menu->unk120 = a2;
+    bool result = a2 == 0;
+    if (a2) {
+        GFxValue_ObjectInterface_Invoke((void**)menu->unk68, (char*)menu->unk78, 0,
+                                        "ShowLoginScreen_AfterFailure", (char*)&g.rec, 1,
+                                        (menu->unk70 & 0x8F) == 8);
+        result = menu->unk120 == 0;
+    }
+    return result;
+}

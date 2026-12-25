@@ -1,0 +1,19 @@
+// name: GFxVertexInterface_XY16iCF32::InitVertex  // src: SCALEFORM_SDK (slot 1 of GFxVertexInterface_XY16iCF32's vtable in the GFx 3.3.94 library)
+// sub_140e87270 -- like sub_140e87250, and also clears the dword at out+8 first.
+
+namespace {
+// Struct_140e87270_out: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140e87270_out {
+    unsigned char _pad_0[0x2];
+    short unk02;                        // 02
+    unsigned int unk04;                 // 04
+    unsigned int unk08;                 // 08
+};
+static_assert(sizeof(Struct_140e87270_out) == 0xC, "Struct_140e87270_out layout");
+}
+extern "C" void sub_140e87270(void* unusedArg /* src: GUESS (low) */, Struct_140e87270_out* out, float x /* src: GUESS (medium) */, float value1 /* src: GUESS (low) */, unsigned a5) {
+    out->unk08 = 0;
+    *(short*)out = (short)(int)x;
+    out->unk02 = (short)(int)value1;
+    out->unk04 = a5;
+}

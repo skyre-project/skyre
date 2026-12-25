@@ -1,0 +1,22 @@
+// name: InsertNodeWithKey  // src: GUESS (confidence: low) (allocates or finds a node, then inserts it keyed at +0x20 into a tree; returns out-param)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_140125780: forwards a5 to sub_140125820, then calls sub_140125880 with the result (+0x20 as key); returns a2.
+
+namespace {
+// Struct_140125780_v7: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140125780_v7 {
+    unsigned char _pad_0[0x20];
+    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140125780_v7) == 0x28, "Struct_140125780_v7 layout");
+}
+struct Node;
+struct Str;
+extern "C" Node* sub_140125820(void* a1, Node** a2, Node* a3, Str*);
+extern "C" Node** std_Tree_Emplace_hint_unique(void* a1, Node** out, Node* where, Str* key, Node* nn);  // 140125880
+
+extern "C" Node** sub_140125780(void* object /* src: GUESS (low) */, Node** a2, Node* a3, Str* a4, Node* a5) {
+    Node* staticInitRecord = sub_140125820(object, a2, a5, a4);
+    std_Tree_Emplace_hint_unique(object, a2, a3, (Str*)((Struct_140125780_v7*)staticInitRecord)->unk20, staticInitRecord);
+    return a2;
+}

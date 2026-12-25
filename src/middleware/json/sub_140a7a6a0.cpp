@@ -1,0 +1,142 @@
+// name: std::_Tree<std::string,Json::Value>::_Insert_nohint  // src: GUESS (confidence: high) (std::map-style tree search; writes {node*, bool} to out and returns out)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_140a7a6a0: std::map-style tree search; writes {node*, bool} to out and returns out
+#include "types/Struct_140a7a6a0.h"
+#include <windows.h>
+
+namespace {
+// Struct_140a7a6a0_v14: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140a7a6a0_v14 {
+    unsigned char _pad_0[0x19];
+    unsigned char unk19[0x7];  // 19  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140a7a6a0_v14) == 0x20, "Struct_140a7a6a0_v14 layout");
+}
+
+namespace {
+// Struct_140a7a6a0_v15: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140a7a6a0_v15 {
+    unsigned char _pad_0[0x20];
+    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140a7a6a0_v15) == 0x28, "Struct_140a7a6a0_v15 layout");
+}
+
+namespace {
+// Struct_140a7a6a0_v10: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140a7a6a0_v10 {
+    unsigned char _pad_0[0x20];
+    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140a7a6a0_v10) == 0x28, "Struct_140a7a6a0_v10 layout");
+}
+
+namespace {
+// Struct_140a7a6a0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140a7a6a0_unk00 {
+    unsigned char _pad_0[0x10];
+    char* unk10;  // 10
+    unsigned char _pad_18[0x1];
+    unsigned char unk19[0x7];  // 19  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140a7a6a0_unk00) == 0x20, "Struct_140a7a6a0_unk00 layout");
+}
+
+namespace {
+// Struct_140a7a6a0_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140a7a6a0_a2 {
+    unsigned long long unk00;           // 00
+    char unk08;                         // 08
+    unsigned char _pad_9[0x7];
+};
+static_assert(sizeof(Struct_140a7a6a0_a2) == 0x10, "Struct_140a7a6a0_a2 layout");
+}
+
+namespace {
+// Struct_140a7a6a0_v8: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140a7a6a0_v8 {
+    void* unk00;                        // 00
+    void* unk08;                        // 08
+};
+static_assert(sizeof(Struct_140a7a6a0_v8) == 0x10, "Struct_140a7a6a0_v8 layout");
+}
+
+extern "C" int std_string_compare_10870(void* a, void* b);  // 140110870
+extern "C" unsigned long long* std_Tree_std_string_Json_Value_Insert_at(void* self, void* outIter, bool ins, void* node, void* key, bool left);  // 140a79ef0
+
+// a5 (stack byte) is passed on as sub_140a79ef0's 6th argument. sub_140a79ef0's 2nd argument is an OUT iterator
+// slot (retail: a1's home slot / rsp+0x38), not the tree -- passing a1 there overwrote the tree's head pointer.
+extern "C" void* sub_140a7a6a0(void** a1, Struct_140a7a6a0_a2* out /* src: GUESS (medium) */, bool insertLeft /* src: GUESS (medium) */, void* object /* src: GUESS (low) */, bool a5) {
+    void* it;
+    char* v7 = (char*)a1;
+    Struct_140a7a6a0_v8* headNode = (Struct_140a7a6a0_v8*)*a1;
+    Struct_140a7a6a0* v9 = (Struct_140a7a6a0*)headNode;
+    Struct_140a7a6a0* unk08 = (Struct_140a7a6a0*)headNode->unk08;
+    bool v11 = true;
+    if (!unk08->unk19) {
+        do {
+            v9 = unk08;
+            if (insertLeft) {
+                int whereOrder = std_string_compare_10870(((Struct_140a7a6a0_v10*)unk08)->unk20, object);
+                v11 = whereOrder >= 0;
+            } else {
+                unsigned isLess = (unsigned)std_string_compare_10870(object, ((Struct_140a7a6a0_v10*)unk08)->unk20) >> 0x1F;
+                v11 = isLess != 0;
+            }
+            if (v11)
+                unk08 = (Struct_140a7a6a0*)unk08->unk00;
+            else
+                unk08 = (Struct_140a7a6a0*)unk08->unk10;
+        } while (!unk08->unk19);
+        v7 = (char*)a1;
+    }
+    try {
+        Struct_140a7a6a0_v14* unk10 = (Struct_140a7a6a0_v14*)v9;
+        Struct_140a7a6a0_v15* copy = (Struct_140a7a6a0_v15*)v9;
+        if (v11) {
+            if ((char*)v9 == (char*)headNode->unk00) {
+                out->unk00 = *std_Tree_std_string_Json_Value_Insert_at(v7, &it, true, v9, object, a5);
+                out->unk08 = 1;
+                return out;
+            }
+            if (v9->unk19) {
+                unk10 = (Struct_140a7a6a0_v14*)v9->unk10;
+            } else {
+                if (*((char*)((Struct_140a7a6a0_unk00*)v9->unk00)->unk19)) {
+                    Struct_140a7a6a0* rightChild = (Struct_140a7a6a0*)v9->unk08;
+                    if (!rightChild->unk19) {
+                        char* insertNode = (char*)v9;
+                        do {
+                            copy = (Struct_140a7a6a0_v15*)insertNode;
+                            if (insertNode != (char*)rightChild->unk00) break;
+                            unk10 = (Struct_140a7a6a0_v14*)rightChild;
+                            rightChild = (Struct_140a7a6a0*)rightChild->unk08;
+                            insertNode = (char*)unk10;
+                            copy = (Struct_140a7a6a0_v15*)unk10;
+                        } while (!rightChild->unk19);
+                    }
+                    if (!*(char*)&unk10->unk19) {
+                        unk10 = (Struct_140a7a6a0_v14*)rightChild;
+                        copy = (Struct_140a7a6a0_v15*)rightChild;
+                    }
+                    goto LABEL_25;
+                }
+                unk10 = (Struct_140a7a6a0_v14*)v9->unk00;
+                for (Struct_140a7a6a0* i = (Struct_140a7a6a0*)((Struct_140a7a6a0_unk00*)v9->unk00)->unk10; !i->unk19; i = (Struct_140a7a6a0*)i->unk10)
+                    unk10 = (Struct_140a7a6a0_v14*)i;
+            }
+            copy = (Struct_140a7a6a0_v15*)unk10;
+        }
+    LABEL_25:
+        if (std_string_compare_10870(&copy->unk20, object) >= 0) {
+            out->unk00 = (unsigned long long)unk10;
+            out->unk08 = 0;
+        } else {
+            out->unk00 = *std_Tree_std_string_Json_Value_Insert_at(v7, &it, v11, v9, object, a5);
+            out->unk08 = 1;
+        }
+        return out;
+    } catch (...) {
+        throw;
+    }
+}

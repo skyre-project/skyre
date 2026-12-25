@@ -1,0 +1,58 @@
+// name: BSTArray_DestroyElements_AndForEach_14132b830  // src: GUESS (confidence: low) (empties the array of the answer, then calls the platform with a function that fills it; 5 when the platform is off)
+// sub_14132b830: drain holder elements (vfunc0 each, stride 0x2a8), reset count, gate on sub_141252f90(a1[1]), dispatch lambda via a1 vtbl[3], return flag.
+#include <windows.h>
+#include <intrin.h>
+#include <string.h>
+#include <stdint.h>
+#include <stddef.h>
+
+namespace {
+// Struct_14132b830_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14132b830_a2 {
+    unsigned char _pad_0[0x10];
+    unsigned int unk10;  // 10
+};
+static_assert(sizeof(Struct_14132b830_a2) == 0x14, "Struct_14132b830_a2 layout");
+}
+
+extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
+extern "C" char BSPlatform_BSBethesdaPlatform_IsAvailable(char* self);  // 141252f90
+extern "C" unsigned BSPlatform_BSAsyncRequestMap_Wait(unsigned long long key);  // 1412b2be0
+extern "C" char DAT_141aefac8[];
+
+namespace {
+struct LambdaFunc {
+    void* vt;
+    void** holder;
+    unsigned* out;
+};
+}
+
+extern "C" unsigned sub_14132b830(void** a1, Struct_14132b830_a2* a2) {
+    unsigned v14 = 2;
+    char* p = (char*)((void**)a2)[0];
+    if (p) {
+        unsigned long long n = a2->unk10;
+        if (n) {
+            char* obj = p;
+            do {
+                void** vt = *(void***)obj;
+                ((void (*)(void*, unsigned long long))vt[0])(obj, 0);
+                obj += 0x2a8;
+                --n;
+            } while (n);
+        }
+        BSTArrayHeapAllocator_Deallocate((void**)a2);
+        a2->unk10 = 0;
+    }
+    if (!BSPlatform_BSBethesdaPlatform_IsAvailable((char*)a1[1]))
+        return 5;
+    LambdaFunc f;
+    f.vt = DAT_141aefac8;
+    f.holder = (void**)a2;
+    f.out = &v14;
+    void** vt = (void**)a1[0];
+    unsigned long long r = ((unsigned long long (*)(void**, void*))vt[3])(a1, &f);
+    BSPlatform_BSAsyncRequestMap_Wait(r);
+    return v14;
+}

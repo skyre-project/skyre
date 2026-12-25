@@ -1,0 +1,128 @@
+// name: GHashSetBase<GHashNode<unsigned short, unsigned short, GIdentityHash<unsigned short> >, GHashNode<unsigned short, unsigned short, GIdentityHash<unsigned short> >::NodeHashF, GHashNode<unsigned short, unsigned short, GIdentityHash<unsigned short> >::NodeAltHashF, GAllocatorLH<unsigned short, 2>, GHashsetNodeEntry<GHashNode<unsigned short, unsigned short, GIdentityHash<unsigned short> >, GHashNode<unsigned short, unsigned short, GIdentityHash<unsigned short> >::NodeHashF> >::add<GHashNode<unsigned short, unsigned short, GIdentityHash<unsigned short> >::NodeRef>  // src: SCALEFORM_SDK (called from a matched function 0.787; declared void GHashSetBase<GHashNode<unsigned short,unsigned short,GIdentityHash<unsigned short> >,GHashNode<unsigned short,unsigned short,GIdentityHash<unsigned short> >::NodeHashF,GHashNode<unsigned short,unsigned short,GIdentityHash<unsigned short> >::NodeAltHashF,GAllocatorLH<unsigned short,2>,GHashsetNodeEntry<GHashNode<unsigned short,unsigned short,GIdentityHash<unsigned short> >,GHashNode<unsigned short,unsigned short,GIdentityHash<unsigned short> >::NodeHashF> >::add<GHashNode<unsigned short,unsigned short,GIdentityHash<unsigned short> >::NodeRef>(void *,GHashNode<unsigned short,unsigned short,GIdentityHash<unsigned short> >::NodeRef const &,unsigned __int64))
+// locals: src: GUESS (confidence: medium) (named from their use)
+#include "types/Struct_140e1fa70.h"
+#include <windows.h>
+#include <stdint.h>
+
+namespace {
+// Struct_140e17770_b2_el: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140e17770_b2_el {
+    unsigned long long unk00;  // 00
+    unsigned char _pad_8[0x8];
+};
+static_assert(sizeof(Struct_140e17770_b2_el) == 0x10, "Struct_140e17770_b2_el layout");
+}
+
+namespace {
+// Struct_140e17770_a3: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140e17770_a3 {
+    unsigned char _pad_0[0x8];
+    void* unk08;  // 08
+};
+static_assert(sizeof(Struct_140e17770_a3) == 0x10, "Struct_140e17770_a3 layout");
+}
+
+namespace {
+// Struct_140e17770_b2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140e17770_b2 {
+    unsigned char _pad_0[0x8];
+    unsigned long long unk08;  // 08
+};
+static_assert(sizeof(Struct_140e17770_b2) == 0x10, "Struct_140e17770_b2 layout");
+}
+
+namespace {
+// Struct_140e17770_base: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140e17770_base {
+    unsigned long long unk00;           // 00
+    unsigned long long unk08;           // 08
+};
+static_assert(sizeof(Struct_140e17770_base) == 0x10, "Struct_140e17770_base layout");
+}
+
+namespace {
+// Struct_140e17770_v12: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140e17770_v12 {
+    unsigned long long unk00;           // 00
+    unsigned short unk08;               // 08
+    unsigned short unk0A;               // 0A
+    unsigned char _pad_C[0x4];
+};
+static_assert(sizeof(Struct_140e17770_v12) == 0x10, "Struct_140e17770_v12 layout");
+}
+
+namespace {
+// Struct_140e17770_v18: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140e17770_v18 {
+    unsigned long long unk00;           // 00
+    unsigned short unk08;               // 08
+    unsigned short unk0A;               // 0A
+    unsigned char _pad_C[0x4];
+};
+static_assert(sizeof(Struct_140e17770_v18) == 0x10, "Struct_140e17770_v18 layout");
+}
+
+extern "C" void GHashSetBase_UInt16Pair_SetRawCapacity(void* map, void* a2, long long newcap);  // 140e1fa70
+
+extern "C" uint16_t* sub_140e17770(long long* object /* src: GUESS (low) */, long long a2, uint16_t** keyValuePair /* src: GUESS (medium) */, unsigned long long hashValue /* src: GUESS (medium) */) {
+    Struct_140e1fa70* tableData = (Struct_140e1fa70*)*object;
+    long long v8;
+    if (*object) {
+        unsigned long long unk08 = tableData->unk08;
+        if (5ULL * (unsigned long long)tableData->unk00 <= (unsigned long long)(4 * unk08 + 4))
+            goto L6;
+        v8 = 2 * unk08 + 2;
+    } else {
+        v8 = 8;
+    }
+    GHashSetBase_UInt16Pair_SetRawCapacity(object, (void*)a2, v8);
+L6:;
+    {
+        Struct_140e1fa70* base = (Struct_140e1fa70*)*object;
+        unsigned long long maskedBits = (unsigned long long)base->unk08 & hashValue;
+        ++*(unsigned long long*)&base->unk00;
+        Struct_140e17770_b2* b2 = (Struct_140e17770_b2*)*object;
+        Struct_140e17770_v12* element = &((Struct_140e17770_v12*)b2)[maskedBits + 1];
+        unsigned long long unk00 = element->unk00;
+        uint16_t* result;
+        if (unk00 == 0xFFFFFFFFFFFFFFFEULL) {
+            element->unk00 = 0xFFFFFFFFFFFFFFFFULL;
+            element->unk08 = **(uint16_t**)keyValuePair;
+            result = (uint16_t*)((Struct_140e17770_a3*)keyValuePair)->unk08;
+            element->unk0A = *result;
+        } else {
+            unsigned long long unk08 = b2->unk08;
+            unsigned long long freeIndex = maskedBits;
+            do {
+                freeIndex = unk08 & (freeIndex + 1);
+            } while (((Struct_140e17770_b2_el*)b2)[freeIndex + 1].unk00 != 0xFFFFFFFFFFFFFFFEULL);
+            unsigned long long naturalIndex = (uint16_t)(unk08 & element->unk08);
+            Struct_140e17770_v18* freeEntry = &((Struct_140e17770_v18*)b2)[freeIndex + 1];
+            if (naturalIndex == maskedBits) {
+                freeEntry->unk00 = unk00;
+                freeEntry->unk08 = element->unk08;
+                freeEntry->unk0A = element->unk0A;
+                element->unk08 = **(uint16_t**)keyValuePair;
+                result = (uint16_t*)((Struct_140e17770_a3*)keyValuePair)->unk08;
+                element->unk0A = *result;
+                element->unk00 = freeIndex;
+            } else {
+                unsigned long long* chainLink = &((Struct_140e17770_b2_el*)b2)[naturalIndex + 1].unk00;
+                unsigned long long i = *chainLink;
+                while (*chainLink != maskedBits) {
+                    chainLink = &((Struct_140e17770_b2_el*)b2)[i + 1].unk00;
+                    i = *chainLink;
+                }
+                freeEntry->unk00 = unk00;
+                freeEntry->unk08 = element->unk08;
+                freeEntry->unk0A = element->unk0A;
+                *chainLink = freeIndex;
+                element->unk08 = **(uint16_t**)keyValuePair;
+                result = (uint16_t*)((Struct_140e17770_a3*)keyValuePair)->unk08;
+                element->unk0A = *result;
+                element->unk00 = 0xFFFFFFFFFFFFFFFFULL;
+            }
+        }
+        return result;
+    }
+}

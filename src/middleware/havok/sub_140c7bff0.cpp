@@ -1,0 +1,142 @@
+// name: hkpBvTreeAgent::staticGetPenetrations  // src: HAVOK_SDK (called from a matched function 0.709, 1 matched callees agree; the same declaration in the 2010.2.0-r1 x86 libraries; declared static void hkpBvTreeAgent::staticGetPenetrations(hkpCdBody const &,hkpCdBody const &,hkpCollisionInput const &,hkpCdBodyPairCollector &))
+// sub_140c7bff0: Havok collision agent "symmetric flip" query: runs a bounding-volume tree query for the
+// pair, then walks the resulting key list and dispatches the narrow-phase function registered for each hit.
+// Havok stat timers (TlsGetValue(dword_14325A8E0) -> {.., cur@+8, ..., end@+0x18}) bracket the phases.
+#include "types/hkpCollisionInput.h"
+#include "types/hkpCdBody.h"
+#include "types/hkpBvTreeShape.h"
+#include "types/hkpCdBodyPairCollector.h"
+#include <windows.h>
+#include <intrin.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140c7bff0_DAT_1420bce08: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140c7bff0_DAT_1420bce08 {
+    unsigned char _pad_0[0x20];
+    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140c7bff0_DAT_1420bce08) == 0x28, "Struct_140c7bff0_DAT_1420bce08 layout");
+}
+
+namespace {
+// Struct_140c7bff0_rec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140c7bff0_rec {
+    unsigned char _pad_0[0x18];
+    int unk18;  // 18
+};
+static_assert(sizeof(Struct_140c7bff0_rec) == 0x1C, "Struct_140c7bff0_rec layout");
+}
+
+namespace {
+// Struct_140c7bff0_cur: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140c7bff0_cur {
+    void* unk00;                        // 00
+    unsigned int unk08;                 // 08
+    unsigned char _pad_C[0x4];
+    void* unk10;                        // 10
+    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140c7bff0_cur) == 0x20, "Struct_140c7bff0_cur layout");
+}
+
+namespace {
+// Struct_140c7bff0_t: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140c7bff0_t {
+    unsigned char _pad_0[0x8];
+    void* unk08;  // 08
+    unsigned char _pad_10[0x8];
+    void* unk18;  // 18
+};
+static_assert(sizeof(Struct_140c7bff0_t) == 0x20, "Struct_140c7bff0_t layout");
+}
+
+extern "C" unsigned long dword_14325A8E0;
+extern "C" char DAT_141a19e68[];
+extern "C" char DAT_141a11dd0[];
+extern "C" char DAT_141a19e78[];
+extern "C" char DAT_1419ba240[];
+extern "C" void* DAT_1420bce08;  // hkMemoryRouter-style allocator object (vtable at [0])
+extern "C" void hkpBvTreeAgent_staticCalcAabb(char* a1, char* a2, long long* a3, char* out);  // 140c7e470
+
+namespace {
+struct IntArray {
+    unsigned* data;
+    int size;
+    unsigned capFlags;
+};
+}
+
+extern "C" void sub_140c7bff0(hkpCdBody* a1, hkpCdBody* a2, hkpCollisionInput* a3, hkpCdBodyPairCollector* a4) {
+    Struct_140c7bff0_t* t = (Struct_140c7bff0_t*)TlsGetValue(dword_14325A8E0);
+    Struct_140c7bff0_cur* cur = (Struct_140c7bff0_cur*)t->unk08;
+    if ((char*)cur < (char*)t->unk18) {
+        cur->unk00 = DAT_141a19e68;
+        cur->unk10 = DAT_141a11dd0;
+        cur->unk08 = __rdtsc();
+        t->unk08 = &cur->unk18;
+    }
+    alignas(16) char query[32];  // hkAabb: the tree query reads it with aligned loads (sub_140b411e0: maxps xmm0,[rdx])
+    hkpBvTreeAgent_staticCalcAabb((char*)a1, (char*)a2, (long long*)a3, query);
+    hkpBvTreeShape* v11 = (hkpBvTreeShape*)a2->shape;
+    unsigned keyBuf[128];
+    IntArray keys;
+    keys.data = keyBuf;
+    keys.size = 0;
+    keys.capFlags = 0x80000080;
+    v11->queryAabb(query, &keys);
+
+    t = (Struct_140c7bff0_t*)TlsGetValue(dword_14325A8E0);
+    cur = (Struct_140c7bff0_cur*)t->unk08;
+    if ((char*)cur < (char*)t->unk18) {
+        cur->unk00 = DAT_141a19e78;
+        cur->unk08 = __rdtsc();
+        t->unk08 = &cur->unk10;
+    }
+    unsigned* it = keys.data;
+    long long idx = *(int*)&a1->shape->type;
+    unsigned* end = it + keys.size;
+    // hkfix: the child body passed to the narrow-phase func is a full 0x20-byte hkpCdBody at rsp+0x40:
+    // {shape (+0), shapeKey (+8), motion = a2->motion (+0x10, [rsp+0x50]), parent = a2 (+0x18, [rsp+0x58])}.
+    // Only the first two fields were built, so the callee walked a garbage parent chain.
+    long long motion = (long long)a2->motion;
+    char* list = (char*)v11->getContainer();
+    for (; it != end; ++it) {
+        char* sub = (char*)a3->filter + 0x18;
+        char hit[8];
+        char* r = (*(char* (**)(char*, char*, long long*, char*, char*, char*, unsigned))(*(char**)sub + 8))(
+            sub, hit, (long long*)a3, (char*)a1, (char*)a2, list, *it);
+        if (*r) {
+            alignas(16) char tmp[512];  // hkpShapeBuffer
+            Struct_140c7bff0_rec* rec = (Struct_140c7bff0_rec*)(*(long long* (**)(char*, unsigned, char*))(*(char**)list + 0x28))(list, *it, tmp);
+            long long tbl = (long long)a3->dispatcher;
+            struct {
+                long long p;
+                unsigned k;
+                unsigned pad;
+                long long motion;
+                char* parent;
+            } arg;
+            arg.motion = motion;
+            arg.parent = (char*)a2;
+            arg.k = *it;
+            arg.p = (long long)rec;
+            unsigned kind = *(unsigned char*)(0x20 * idx + tbl + rec->unk18 + 0x2b0);
+            (*(void (**)(char*, void*, long long*, char*))(tbl + 0x28 * kind + 0xab8))((char*)a1, &arg, (long long*)a3, (char*)a4);
+            if (a4->earlyOut)
+                break;
+        }
+    }
+
+    t = (Struct_140c7bff0_t*)TlsGetValue(dword_14325A8E0);
+    cur = (Struct_140c7bff0_cur*)t->unk08;
+    if ((char*)cur < (char*)t->unk18) {
+        cur->unk00 = DAT_1419ba240;
+        cur->unk08 = __rdtsc();
+        t->unk08 = &cur->unk10;
+    }
+    keys.size = 0;
+    if ((int)keys.capFlags >= 0)
+        (*(void (**)(void*, void*, unsigned))((Struct_140c7bff0_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk20)(&hkContainerHeapAllocator_s_alloc, keys.data,
+                                                                                                                         (keys.capFlags & 0x3fffffff) * 4);
+}

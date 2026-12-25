@@ -1,0 +1,11 @@
+// name: PlayerPrisonEvent_RemoveSink  // src: GUESS (confidence: low) (takes the listener out of the static event source of GetPrisonStaticData)
+// sub_14073e330: r = sub_14076ed90(); return sub_140773a20(r, a1);
+#include "types/BSTEventSource.h"
+#include "types/BSTEventSink.h"
+extern "C" BSTEventSource* sub_14076ed90(void);
+extern "C" long long BSTEventSource_RemoveEventSink_73a20(void* a, BSTEventSink* b);  // 140773a20
+
+extern "C" long long sub_14073e330(BSTEventSink* a1) {
+    BSTEventSource* prisonSource = sub_14076ed90();  // src: GUESS (confidence: medium)
+    return BSTEventSource_RemoveEventSink_73a20(prisonSource, a1);
+}

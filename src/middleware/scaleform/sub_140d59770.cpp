@@ -1,0 +1,82 @@
+// name: GASPrototype<GASMovieClipObject,GASEnvironment>::ForEachChild_GC<GRefCountBaseGC<323>::ScanInUseFunctor>  // src: GUESS (confidence: high) (ExecuteForEachChild_GC, a named library slot, calls it for operation 2)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_140d59770: per-object refresh; init sub-objects, then unlink/relink flagged list nodes into a2's list.
+#include "types/Struct_140d59770.h"
+#include "types/Struct_140d595a0.h"
+
+namespace {
+// Struct_140d59770_unk18: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140d59770_unk18 {
+    unsigned char _pad_0[0x8];
+    char* unk08;  // 08
+};
+static_assert(sizeof(Struct_140d59770_unk18) == 0x10, "Struct_140d59770_unk18 layout");
+}
+
+namespace {
+// Struct_140d59770_unk08: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140d59770_unk08 {
+    unsigned char _pad_0[0x18];
+    char* unk18;  // 18
+};
+static_assert(sizeof(Struct_140d59770_unk08) == 0x20, "Struct_140d59770_unk08 layout");
+}
+
+namespace {
+// Struct_140d59770_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140d59770_v4 {
+    unsigned char _pad_0[0x8];
+    unsigned long long unk08;  // 08
+};
+static_assert(sizeof(Struct_140d59770_v4) == 0x10, "Struct_140d59770_v4 layout");
+}
+
+namespace {
+// Struct_140d59770_ctx_unk58: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_140d59770_ctx::unk58; class not known)
+struct Struct_140d59770_ctx_unk58 {
+    unsigned char _pad_0[0x8];
+    char* unk08;  // 08
+};
+static_assert(sizeof(Struct_140d59770_ctx_unk58) == 0x10, "Struct_140d59770_ctx_unk58 layout");
+}
+
+namespace {
+// Struct_140d59770_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140d59770_ctx {
+    unsigned char _pad_0[0x58];
+    Struct_140d59770_ctx_unk58* unk58;  // 58
+};
+static_assert(sizeof(Struct_140d59770_ctx) == 0x60, "Struct_140d59770_ctx layout");
+}
+extern "C" void GASObject_ForEachChild_GC_GRefCountBaseGC_323_ScanInUseFunctor(long long p1, long long p2);  // 140d10210
+extern "C" void GASFunctionRefBase_ForEachChild_GC_15c20(long long p1, long long p2);  // 140d15c20
+
+extern "C" void sub_140d59770(void* object /* src: GUESS (low) */, long long prcc /* src: GUESS (medium) */) {
+    Struct_140d59770* self = (Struct_140d59770*)object;
+    Struct_140d59770_ctx* ctx = (Struct_140d59770_ctx*)prcc;
+    GASObject_ForEachChild_GC_GRefCountBaseGC_323_ScanInUseFunctor((long long)object, prcc);
+    GASFunctionRefBase_ForEachChild_GC_15c20((long long)(&self->unk80), prcc);
+    GASFunctionRefBase_ForEachChild_GC_15c20((long long)(&self->unk98), prcc);
+    Struct_140d59770_v4* unkB0 = (Struct_140d59770_v4*)self->unkB0;
+    if (unkB0) {
+        unsigned long long unk08 = unkB0->unk08;
+        for (unsigned long long i = 0; i < unk08; ++i) {
+            Struct_140d595a0* v7 = (Struct_140d595a0*)((char**)(*(char**)(self->unkB0)))[i];
+            if (v7) {
+                int newRefCount = ++*(int*)&v7->unk10;
+                if ((newRefCount & 0x70000000) != 0) {
+                    unsigned int unk10 = newRefCount & 0x8FFFFFFF;
+                    v7->unk10 = unk10;
+                    if ((unk10 & 0x8000000) != 0) {
+                        ((Struct_140d59770_unk18*)v7->unk18)->unk08 = (char*)v7->unk08;
+                        ((Struct_140d59770_unk08*)v7->unk08)->unk18 = (char*)v7->unk18;
+                        v7->unk18 = ((Struct_140d59770_unk08*)ctx->unk58->unk08)->unk18;
+                        v7->unk08 = ctx->unk58->unk08;
+                        ((Struct_140d59770_unk08*)ctx->unk58->unk08)->unk18 = (char*)v7;
+                        ctx->unk58->unk08 = (char*)v7;
+                    }
+                }
+            }
+        }
+    }
+}

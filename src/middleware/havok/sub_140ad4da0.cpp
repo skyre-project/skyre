@@ -1,0 +1,152 @@
+// name: hkbFootIkDriver::computeGroundNormal  // src: HAVOK_SDK (declared in hkbFootIkDriver.h; the ground normal under two or more feet)
+// sub_140ad4da0: Havok constraint/contact axis calculation with hkLifoAllocator scratch buffer
+#include "types/hkMemoryRouter.h"
+#include "types/Struct_140ad4da0.h"
+#include <windows.h>
+#include <intrin.h>
+#include <stdint.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140ad4da0_x50: the fields this code uses; src: SHAPE (2 accesses, class not known)
+struct Struct_140ad4da0_x50 {
+    unsigned char _pad_0[0x40];
+    char* unk40;  // 40
+};
+}
+
+namespace {
+// Struct_140ad4da0_x40: the fields this code uses; src: SHAPE (2 accesses, class not known)
+struct Struct_140ad4da0_x40 {
+    unsigned char _pad_0[0x30];
+    unsigned char unk30[0x58];          // 30
+    char* unk88;                        // 88
+};
+}
+
+namespace {
+// Struct_140ad4da0_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140ad4da0_a3 {
+    unsigned char _pad_0[0x10];
+    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140ad4da0_a3) == 0x18, "Struct_140ad4da0_a3 layout");
+}
+
+namespace {
+// Struct_140ad4da0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140ad4da0_p {
+    unsigned char _pad_0[0x10];
+    unsigned char unk10[0x30];          // 10  src: SHAPE (embedded object: address only)
+    unsigned char unk40[0x8];           // 40  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140ad4da0_p) == 0x48, "Struct_140ad4da0_p layout");
+}
+
+namespace {
+struct Lifo {
+    char pad0[0x10];
+    int m_slabSize;
+    int pad14;
+    char* m_cur;
+    char* m_end;
+    char* m_firstNonLifoEnd;
+};
+}
+
+extern "C" __m128 DAT_1419ba520;
+extern "C" float DAT_141b5be14;
+extern "C" float DAT_141b5be60;
+extern "C" unsigned int DAT_14325a844;
+
+extern "C" void* hkLifoAllocator_allocateFromNewSlab(Lifo* self, int n0);  // 140aa31a0
+extern "C" void hkLifoAllocator_slowBlockFree(Lifo* self, void* p, int n);  // 140aa3430
+extern "C" void hkbFootIkDriver_computeGroundNormalByRaycasts(Struct_140ad4da0* a1, void* a2, int a3, void* a4, void* a5, void* a6, __m128* a7);  // 140ad5030
+extern "C" void sub_140ad5ac0(void* a1, void* a2, void* a3, __m128* a4);
+extern "C" bool hkCharacter_FitPlaneToPoints(void* a1, void* a2, int a3, void* a4, __m128* a5);  // 140ad6220
+
+struct Opaque_140ad4da0_a4;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
+extern "C" void sub_140ad4da0(Struct_140ad4da0* a1, void* a2, Struct_140ad4da0_a3* a3, Opaque_140ad4da0_a4* a4, __m128* a5) {
+    intptr_t count = a1->unk18;
+    char* v10 = ((Struct_140ad4da0_x40*)(((Struct_140ad4da0_x50*)(*(char**)(*(char**)a2 + 0x50)))->unk40))->unk88;
+
+    if ((int)count == 2) {
+        Struct_140ad4da0_p* p = (Struct_140ad4da0_p*)a1->unk10;
+        __m128 sum = _mm_add_ps(*(__m128*)&p->unk40, *(__m128*)&p->unk10);
+        __m128 sq = _mm_mul_ps(sum, sum);
+        __m128 y = _mm_shuffle_ps(sq, sq, 0x55);
+        __m128 xy = _mm_add_ss(y, sq);
+        __m128 z = _mm_shuffle_ps(sq, sq, 0xAA);
+        __m128 lenSq = _mm_add_ss(z, xy);
+        __m128 zero = _mm_setzero_ps();
+        lenSq = _mm_shuffle_ps(lenSq, lenSq, 0x00);
+        __m128 rsqrt = _mm_rsqrt_ss(lenSq);
+        __m128 cmp = _mm_cmpeq_ss(lenSq, zero);
+        __m128 three = _mm_load_ss(&kFloat_3_copy2);
+        __m128 half = _mm_load_ss(&kFloat_0p5_copy3);
+        __m128 t0 = _mm_mul_ss(_mm_mul_ss(lenSq, rsqrt), rsqrt);
+        __m128 invLen = _mm_mul_ss(_mm_mul_ss(half, rsqrt), _mm_sub_ss(three, t0));
+        __m128 masked = _mm_andnot_ps(cmp, invLen);
+        *a5 = _mm_mul_ps(_mm_shuffle_ps(masked, masked, 0x00), sum);
+        sub_140ad5ac0(a1, a2, a3, a5);
+        return;
+    }
+
+    hkMemoryRouter* lifo = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    int allocSize = (((int)count << 4) + 0x7F) & ~0x7F;
+    char* cur = (char*)lifo->stack.cur;
+    char* next = cur + allocSize;
+    __m128* buf;
+    if (allocSize > lifo->stack.slabSize || next > (char*)lifo->stack.end) {
+        buf = (__m128*)hkLifoAllocator_allocateFromNewSlab((Lifo*)lifo, allocSize);
+    } else {
+        lifo->stack.cur = next;
+        buf = (__m128*)cur;
+    }
+
+    intptr_t rem = count;
+    if ((int)count > 0) {
+        intptr_t off = 0;
+        __m128* dst = buf;
+        do {
+            char* base = (char*)a1->unk10;
+            ++dst;
+            off += 0x30;
+            dst[-1] = *(__m128*)(base + off - 0x30);
+            --rem;
+        } while (rem != 0);
+    }
+
+    if (v10[0x42] != 0) {
+        hkbFootIkDriver_computeGroundNormalByRaycasts(a1, buf, count, a2, a3, a4, a5);
+    } else if (hkCharacter_FitPlaneToPoints(a1, buf, count, a4, a5)) {
+        sub_140ad5ac0(a1, a2, a3, a5);
+    } else {
+        __m128 q = *(__m128*)&a3->unk10;
+        __m128 qw = _mm_shuffle_ps(q, q, 0xFF);
+        __m128 v = *(__m128*)&((Struct_140ad4da0_x40*)(((Struct_140ad4da0_x50*)(*(char**)(*(char**)a2 + 0x50)))->unk40))->unk30[0];
+        __m128 prod = _mm_mul_ps(q, v);
+        __m128 py = _mm_shuffle_ps(prod, prod, 0x55);
+        __m128 pxy = _mm_add_ss(py, prod);
+        __m128 pz = _mm_shuffle_ps(prod, prod, 0xAA);
+        __m128 dot = _mm_add_ss(pz, pxy);
+        dot = _mm_shuffle_ps(dot, dot, 0x00);
+
+        __m128 c1 = _mm_mul_ps(_mm_shuffle_ps(q, q, 0xC9), _mm_shuffle_ps(v, v, 0xD2));
+        __m128 c2 = _mm_mul_ps(_mm_shuffle_ps(q, q, 0xD2), _mm_shuffle_ps(v, v, 0xC9));
+        __m128 cross = _mm_mul_ps(_mm_sub_ps(c1, c2), qw);
+
+        __m128 w2 = _mm_add_ps(_mm_mul_ps(qw, qw), kVec4_Neg0p5);
+        __m128 term = _mm_add_ps(_mm_mul_ps(w2, v), _mm_mul_ps(dot, q));
+        __m128 res = _mm_add_ps(cross, term);
+        *a5 = _mm_add_ps(res, res);
+    }
+
+    hkMemoryRouter* lifoFree = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    int alignedSize = (allocSize + 0xF) & ~0xF;
+    if (allocSize > lifoFree->stack.slabSize || (char*)buf + alignedSize != (char*)lifoFree->stack.cur || (char*)lifoFree->stack.firstNonLifoEnd == (char*)buf) {
+        hkLifoAllocator_slowBlockFree((Lifo*)lifoFree, buf, alignedSize);
+    } else {
+        lifoFree->stack.cur = buf;
+    }
+}

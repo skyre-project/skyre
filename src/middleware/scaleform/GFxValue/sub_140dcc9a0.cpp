@@ -1,0 +1,23 @@
+// name: GASSharedObjectCtorFunction::GASSharedObjectCtorFunction  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.818, 1 matched callees agree; declared GASSharedObjectCtorFunction::GASSharedObjectCtorFunction(GASStringContext *))
+// sub_140dcc9a0: ctor-like init (base ctor, two vtable stores, zero field at +0x70, registration call), returns this.
+#include "types/GASSharedObjectCtorFunction.h"
+#include <windows.h>
+#include "types/GASCFunctionObject.h"
+// Opaque_140dcc9a0_a2: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_140dcc9a0_a2;
+
+extern "C" GASCFunctionObject* GASCFunctionObject_ctor_16080(void** self, void** str, void* owner);  // 140d16080
+extern "C" void GASNameFunction_AddConstMembers(void** reg, long long* ctx, long long* list, unsigned char flag);  // 140d1d920
+extern "C" void GASSharedObjectCtorFunction_GlobalCtor(char* self);  // 140dcda50
+extern "C" char DAT_141a37a58[];
+extern "C" char DAT_141a37ae0[];
+extern "C" char DAT_141a37700[];
+
+extern "C" GASSharedObjectCtorFunction* sub_140dcc9a0(GASSharedObjectCtorFunction* a1, Opaque_140dcc9a0_a2** a2) {
+    GASCFunctionObject_ctor_16080((void**)a1, (void**)a2, (void*)GASSharedObjectCtorFunction_GlobalCtor);
+    ((void**)a1)[0] = DAT_141a37a58;
+    a1->unk20 = DAT_141a37ae0;
+    a1->SharedObjects = 0;
+    GASNameFunction_AddConstMembers(&a1->unk20, (long long*)a2, (long long*)DAT_141a37700, 7);
+    return a1;
+}

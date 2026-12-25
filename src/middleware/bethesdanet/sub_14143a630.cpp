@@ -1,0 +1,17 @@
+// name: bnet::Entitlements::ConvertCreateResponse  // src: GUESS (confidence: high) (ConvertCreateResponse("entitlementMappingID") helper; on success zeroes *a3)
+// sub_14143a630: ConvertCreateResponse("entitlementMappingID") helper; on success zeroes *a3.
+extern "C" char DAT_141b172a0[];
+extern "C" char DAT_141b170d0[];
+extern "C" bool bnet_Json_ReadNumberMember(void* ctx, const char* key, long long* a, int b, bool c);  // 141448370
+
+extern "C" bool sub_14143a630(void* a1, long long numberOut /* src: GUESS (medium) */, unsigned long long* out /* src: GUESS (medium) */, long long a4) {
+    void* v[4];
+    v[0] = DAT_141b172a0;
+    v[1] = a1;
+    v[2] = out;
+    v[3] = (void*)a4;
+    bool r = bnet_Json_ReadNumberMember(v, DAT_141b170d0, (long long*)numberOut, 0, false);
+    if (r)
+        *out = 0;
+    return r;
+}

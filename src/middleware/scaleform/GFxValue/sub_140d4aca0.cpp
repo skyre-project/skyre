@@ -1,0 +1,88 @@
+// name: GFxMovieRoot::ActionQueueType::InsertEntry  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.754; declared GFxMovieRoot::ActionEntry * GFxMovieRoot::ActionQueueType::InsertEntry(GFxActionPriority::Priority))
+// Pops a node from the free list (or allocates a 0x70-byte node), links it into bucket a2, returns it.
+#include "types/GMemoryHeap.h"
+#include "types/GFxMovieRoot__ActionQueueType.h"
+
+namespace {
+// Struct_140d4aca0_n: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140d4aca0_n {
+    void* unk00;                        // 00
+    int unk08;                          // 08
+    unsigned char _pad_C[0x4];
+    void* unk10;                        // 10
+    void* unk18;                        // 18
+    void* unk20;                        // 20
+    int unk28;                          // 28
+    unsigned short unk2C;               // 2C
+    unsigned char _pad_2E[0x2];
+    void* unk30;                        // 30
+    void* unk38;                        // 38
+    unsigned char unk40;                // 40
+    unsigned char _pad_41[0xF];
+    void* unk50;                        // 50
+    void* unk58;                        // 58
+    void* unk60;                        // 60
+    int unk68;                          // 68
+    unsigned char _pad_6C[0x4];
+};
+static_assert(sizeof(Struct_140d4aca0_n) == 0x70, "Struct_140d4aca0_n layout");
+}
+
+namespace {
+// Struct_140d4aca0_bucket: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140d4aca0_bucket {
+    void* unk00;                        // 00
+    void* unk08;                        // 08
+    void* unk10;                        // 10
+};
+static_assert(sizeof(Struct_140d4aca0_bucket) == 0x18, "Struct_140d4aca0_bucket layout");
+}
+extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
+
+extern "C" void* sub_140d4aca0(GFxMovieRoot__ActionQueueType* a1, int a2) {
+    Struct_140d4aca0_n* n;
+    long long idx = a2;
+    void* head = a1->pFreeEntry;
+    if (head) {
+        n = (Struct_140d4aca0_n*)head;
+        *(void**)&a1->pFreeEntry = n->unk00;
+        n->unk00 = 0;
+        --*(int*)&a1->FreeEntriesCount;
+    } else {
+        GMemoryHeap* alloc = a1->pHeap;
+        n = (Struct_140d4aca0_n*)alloc->vtbl->Alloc_A(alloc, 0x70, 0);
+        if (!n) return n;
+        n->unk10 = 0;
+        n->unk18 = 0;
+        n->unk20 = 0;
+        n->unk28 = 0xFF000000;
+        n->unk2C = 0;
+        n->unk40 = 0;
+        n->unk30 = 0;
+        n->unk38 = 0;
+        n->unk50 = 0;
+        n->unk58 = 0;
+        n->unk60 = 0;
+        n->unk00 = 0;
+        n->unk08 = 0;
+        void* p = *(void* volatile*)&n->unk18;
+        if (p) GRefCountNTSImpl_Release(p);
+        n->unk18 = 0;
+        n->unk68 = 0;
+    }
+    Struct_140d4aca0_bucket* bucket = &((Struct_140d4aca0_bucket*)a1)[idx];
+    void* v7 = bucket->unk08;
+    if (v7) {
+        n->unk00 = *(void**)v7;
+        *(void**)bucket->unk08 = n;
+    } else {
+        n->unk00 = bucket->unk00;
+        bucket->unk00 = n;
+    }
+    bucket->unk08 = n;
+    if (!n->unk00)
+        bucket->unk10 = n;
+    n->unk68 = a1->CurrentSessionId;
+    ++a1->ModId;
+    return n;
+}

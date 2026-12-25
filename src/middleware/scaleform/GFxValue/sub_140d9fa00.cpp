@@ -1,0 +1,138 @@
+// name: GASColorProto::SetRGB  // src: GUESS (confidence: medium) (ActionScript Color.setRGB: takes the three channels from a number as added values)
+// sub_140d9fa00 -- Scaleform AS2 Color.setRGB: when the target is a Color holder (sub_140d0c840 id 0x15), resolves the
+// controlled sprite via the weak ref at (this_obj-0x20)+0x68 (acquiring it; an expired ref is freed and cleared) and, with
+// one argument, writes the packed 0xRRGGBB value into the sprite's colour transform as additive terms
+// (floats +0x38..+0x4c = {0, R, 0, G, 0, B}, alpha terms kept), then notifies it (vfunc +8, then +0x40(0)).
+// Otherwise falls through to the generic "Color" member handler sub_140d0dd80(a1, "Color", 0, 0).
+#include "types/GMemoryHeap.h"
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140d9fa00_r: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140d9fa00_r {
+    unsigned char _pad_0[0x8];
+    int unk08;  // 08
+};
+static_assert(sizeof(Struct_140d9fa00_r) == 0xC, "Struct_140d9fa00_r layout");
+}
+
+namespace {
+// Struct_140d9fa00_vt: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140d9fa00_vt {
+    unsigned char _pad_0[0x8];
+    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140d9fa00_vt) == 0x10, "Struct_140d9fa00_vt layout");
+}
+
+namespace {
+// Struct_140d9fa00_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140d9fa00_unk00 {
+    unsigned char _pad_0[0x40];
+    unsigned char unk40[0x8];  // 40  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140d9fa00_unk00) == 0x48, "Struct_140d9fa00_unk00 layout");
+}
+
+namespace {
+// Struct_140d9fa00_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140d9fa00_v3 {
+    void* unk00;                        // 00
+    int unk08;                          // 08
+    unsigned char _pad_C[0x2C];
+    unsigned char unk38[0x8];  // 38  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140d9fa00_v3) == 0x40, "Struct_140d9fa00_v3 layout");
+}
+
+namespace {
+// Struct_140d9fa00_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140d9fa00_v4 {
+    unsigned char _pad_0[0x68];
+    char* unk68;  // 68
+};
+static_assert(sizeof(Struct_140d9fa00_v4) == 0x70, "Struct_140d9fa00_v4 layout");
+}
+
+namespace {
+// Struct_140d9fa00_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140d9fa00_self {
+    unsigned char _pad_0[0x10];
+    void* unk10;  // 10
+    unsigned char _pad_18[0x18];
+    void* unk30;                        // 30
+    int unk38;                          // 38
+    unsigned char _pad_3C[0x4];
+};
+static_assert(sizeof(Struct_140d9fa00_self) == 0x40, "Struct_140d9fa00_self layout");
+}
+
+namespace {
+// Struct_140d9fa00_v5: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140d9fa00_v5 {
+    int unk00;  // 00
+    unsigned char _pad_4[0x4];
+    Struct_140d9fa00_r* unk08;  // 08
+};
+static_assert(sizeof(Struct_140d9fa00_v5) == 0x10, "Struct_140d9fa00_v5 layout");
+}
+struct Val;
+
+extern "C" bool GASFnCall_CheckThisPtr(void** self, int id);  // 140d0c840
+extern "C" void GASFnCall_ThisPtrError(char* a, const char* b, long long c, long long d);  // 140d0dd80
+extern "C" double GASValue_ToNumber(Val* v, char* env);  // 140d0e090
+extern "C" char* GASFnCall_Arg(void** self, int idx);  // 140d0c7f0
+extern "C" void GRefCountNTSImpl_Release(char* p);  // 140cf3270
+extern "C" GMemoryHeap* DAT_143275ae0;
+
+extern "C" void sub_140d9fa00(void** a1) {
+    Struct_140d9fa00_self* self = (Struct_140d9fa00_self*)a1;
+    if (!GASFnCall_CheckThisPtr(a1, 0x15)) {
+        GASFnCall_ThisPtrError((char*)self, "Color", 0, 0);
+        return;
+    }
+    char* rax = (char*)self->unk10;
+    Struct_140d9fa00_v3* v3 = 0;
+    Struct_140d9fa00_v4* v4 = (Struct_140d9fa00_v4*)(rax - 0x20);
+    if (!rax)
+        v4 = 0;
+    if (v4) {
+        Struct_140d9fa00_v5* v5 = (Struct_140d9fa00_v5*)v4->unk68;
+        if (v5) {
+            Struct_140d9fa00_r* r = v5->unk08;
+            if (r) {
+                v3 = (Struct_140d9fa00_v3*)r;
+                v3->unk08 = r->unk08 + 1;
+                v3->unk08 = v3->unk08 + 1;
+                GRefCountNTSImpl_Release((char*)v3);
+            } else {
+                if (--v5->unk00 == 0)
+                    GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, v5);
+                v4->unk68 = (char*)v3;
+            }
+        }
+        if (self->unk38 >= 1) {
+            if (!v3)
+                return;
+            char* v7 = GASFnCall_Arg(a1, 0);
+            double v8 = GASValue_ToNumber((Val*)v7, (char*)self->unk30);
+            long long c = v8;
+            float r = (float)(unsigned char)((unsigned)c >> 16);
+            float g = (float)(unsigned char)((unsigned)c >> 8);
+            float b = (float)(unsigned char)c;
+            Struct_140d9fa00_vt* vt = (Struct_140d9fa00_vt*)v3->unk00;
+            float* p = (float*)&v3->unk38;
+            // retail rewrites both 16-byte lanes; the alpha terms (p[6], p[7]) keep their old values
+            p[0] = 0;
+            p[1] = r;
+            p[2] = 0;
+            p[3] = g;
+            p[4] = 0;
+            p[5] = b;
+            (*(void (**)(void*))vt->unk08)(v3);
+            (*(void (**)(void*, int))((Struct_140d9fa00_unk00*)v3->unk00)->unk40)(v3, 0);
+        }
+        if (v3)
+            GRefCountNTSImpl_Release((char*)v3);
+    }
+}

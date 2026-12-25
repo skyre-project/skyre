@@ -1,0 +1,20 @@
+// name: bnet::JobRecord::JobRecord  // src: GUESS (confidence: low) (stores two values and copies the lists behind them)
+
+namespace {
+// Struct_141345d60_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141345d60_a1 {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x8];
+    unsigned char unk10[0x70];          // 10  src: SHAPE (embedded object: address only)
+    long long unk80;                    // 80
+};
+static_assert(sizeof(Struct_141345d60_a1) == 0x88, "Struct_141345d60_a1 layout");
+}
+extern "C" void bnet_JobLists_JobLists_Copy(void*, void*);  // 141345ec0
+extern "C" void* sub_141345d60(Struct_141345d60_a1* self, void* a2, void* a3, void* a4) {
+    self->unk00 = a2;
+    *((void**)self + 1) = a3;
+    bnet_JobLists_JobLists_Copy(&self->unk10, a4);
+    self->unk80 = 0;
+    return self;
+}

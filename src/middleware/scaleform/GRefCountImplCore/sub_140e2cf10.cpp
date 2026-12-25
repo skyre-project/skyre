@@ -1,0 +1,41 @@
+// name: GArrayPagedBase<GRectPacker::RectType>::allocatePage  // src: GUESS (confidence: medium) (makes the page table larger when needed and allocates a page)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// Append-or-grow array slot: ensure capacity for idx via allocator vtable, store new entry at idx, bump count.
+#include "types/GMemoryHeap.h"
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140e2cf10_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140e2cf10_a1 {
+    unsigned char _pad_0[0x8];
+    unsigned long long unk08;           // 08
+    unsigned long long unk10;           // 10
+    unsigned long long unk18;           // 18
+};
+static_assert(sizeof(Struct_140e2cf10_a1) == 0x20, "Struct_140e2cf10_a1 layout");
+}
+extern "C" GMemoryHeap* DAT_143275ae0;
+extern "C" unsigned long long sub_140e2cf10(Struct_140e2cf10_a1* self, unsigned long long pageIndex /* src: GUESS (medium) */) {
+    unsigned long long unk10 = self->unk10;
+    unsigned long long newPages;
+    int v8;
+    if (pageIndex >= unk10) {
+        unsigned long long unk18 = self->unk18;
+        if (unk18) {
+            void* obj = GMemory_pGlobalHeap;
+            newPages = (unsigned long long)((GMemoryHeap*)obj)->vtbl->Realloc((GMemoryHeap*)obj, (void*)unk18, 8 * unk10 + 0x200);
+        } else {
+            v8 = 2;
+            void* obj = GMemory_pGlobalHeap;
+            newPages = (unsigned long long)((GMemoryHeap*)obj)->vtbl->AllocAutoHeap_E((GMemoryHeap*)obj, (unsigned long long*)self, 0x200, &v8);
+        }
+        self->unk18 = newPages;
+        self->unk10 += 0x40;
+    }
+    v8 = 2;
+    GMemoryHeap* obj2 = GMemory_pGlobalHeap;
+    unsigned long long result = (unsigned long long)obj2->vtbl->AllocAutoHeap_E(obj2, (unsigned long long*)self, 0xC00, &v8);
+    ((unsigned long long*)self->unk18)[pageIndex] = result;
+    ++self->unk08;
+    return result;
+}

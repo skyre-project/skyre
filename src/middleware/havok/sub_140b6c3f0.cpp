@@ -1,0 +1,103 @@
+// name: hkpWorldCallbackUtil::fireWorldRemoveAll  // src: HAVOK_SDK (called from a matched function 0.744; the same declaration in the 2010.2.0-r1 x86 libraries; declared static void hkpWorldCallbackUtil::fireWorldRemoveAll(hkpWorld *))
+#include "types/hkpWorld.h"
+#include <intrin.h>
+#include <stdint.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140b6c3f0_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140b6c3f0_v5 {
+    char* unk00;                        // 00
+    unsigned int unk08;                 // 08
+    unsigned char _pad_C[0x4];
+    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140b6c3f0_v5) == 0x18, "Struct_140b6c3f0_v5 layout");
+}
+
+namespace {
+// Struct_140b6c3f0_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140b6c3f0_v9 {
+    char* unk00;                        // 00
+    unsigned int unk08;                 // 08
+    unsigned char _pad_C[0x4];
+    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140b6c3f0_v9) == 0x18, "Struct_140b6c3f0_v9 layout");
+}
+
+namespace {
+// Struct_140b6c3f0_V2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140b6c3f0_V2 {
+    unsigned char _pad_0[0x8];
+    unsigned long long unk08;  // 08
+    unsigned char _pad_10[0x8];
+    unsigned long long unk18;  // 18
+};
+static_assert(sizeof(Struct_140b6c3f0_V2) == 0x20, "Struct_140b6c3f0_V2 layout");
+}
+
+namespace {
+// Struct_140b6c3f0_Value: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140b6c3f0_Value {
+    unsigned char _pad_0[0x8];
+    unsigned long long unk08;  // 08
+    unsigned char _pad_10[0x8];
+    unsigned long long unk18;  // 18
+};
+static_assert(sizeof(Struct_140b6c3f0_Value) == 0x20, "Struct_140b6c3f0_Value layout");
+}
+
+extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long);
+extern "C" unsigned long DAT_14325a8e0;
+extern "C" char DAT_1419f57d8[];
+extern "C" char DAT_1419c09c0[];
+
+extern "C" uint64_t sub_140b6c3f0(hkpWorld* self) {
+    uint64_t result = (unsigned int)(self->worldDeletionListeners.size - 1);
+    int64_t i = (int)result;
+    for (; i >= 0; --i) {
+        result = (uint64_t)self->worldDeletionListeners.data;
+        if (((char**)result)[i]) {
+            Struct_140b6c3f0_Value* Value = (Struct_140b6c3f0_Value*)TlsGetValue(hkMonitorStream_m_instance);
+            Struct_140b6c3f0_v5* v5 = (Struct_140b6c3f0_v5*)Value->unk08;
+            if ((uint64_t)v5 < Value->unk18) {
+                v5->unk00 = DAT_1419f57d8;
+                uint64_t t = __rdtsc();
+                v5->unk08 = t;
+                Value->unk08 = (uint64_t)&v5->unk10;
+            }
+            char* v7 = ((char**)self->worldDeletionListeners.data)[i];
+            (*(void (**)(void*, void*, void*))(*(char**)v7 + 0x10))(v7, self, Value);
+            Struct_140b6c3f0_V2* V2 = (Struct_140b6c3f0_V2*)TlsGetValue(hkMonitorStream_m_instance);
+            result = (uint64_t)V2;
+            Struct_140b6c3f0_v9* v9 = (Struct_140b6c3f0_v9*)V2->unk08;
+            if ((uint64_t)v9 < V2->unk18) {
+                v9->unk00 = str_Et;
+                result = __rdtsc();
+                v9->unk08 = result;
+                V2->unk08 = (uint64_t)&v9->unk10;
+            }
+        }
+    }
+    int v10 = self->worldDeletionListeners.size - 1;
+    for (int64_t j = v10; j >= 0; --j) {
+        char** arr = (char**)self->worldDeletionListeners.data;
+        result = (uint64_t)(arr + j);
+        if (arr[j] == 0) {
+            int v14 = 8 * (--self->worldDeletionListeners.size - v10);
+            if (v14 > 0) {
+                uint64_t v15 = ((unsigned int)(v14 - 1) >> 3) + 1;
+                char** p = (char**)result;
+                do {
+                    *p = p[1];
+                    p++;
+                    --v15;
+                } while (v15);
+                result = (uint64_t)p;
+            }
+        }
+        --v10;
+    }
+    return result;
+}

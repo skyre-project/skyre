@@ -1,0 +1,12 @@
+// name: bnet_std::Functional::Functional  // src: GUESS (confidence: high) (the string 'bnet_std::Functional - allocation! (%zu)' names the class; constructor from what the code does)
+// Builds a functional from a lambda that captures nothing, in the caller's buffer or on the heap. Takes CallbackParams<void_t,
+// HttpResponseInfo>&&.
+#include "bnet_callable.h"
+
+extern "C" char DAT_141ae0160[];  // the callable's vtable
+extern "C" void bnet_DeleteObject_c6fe0(void* callable);  // 1412c6fe0: destroys and frees it
+extern "C" void DestroyObject_cbb90(void* callable);  // 1412cbb90: destroys it
+
+extern "C" bnet::OwnedPointer* sub_1412c79a0(bnet::OwnedPointer* self, const void* /*lambda*/, bnet::EmptyCallable* buffer, size_t room) {
+    return bnet::ConstructFunctional(self, buffer, room, {DAT_141ae0160, bnet_DeleteObject_c6fe0, DestroyObject_cbb90});
+}

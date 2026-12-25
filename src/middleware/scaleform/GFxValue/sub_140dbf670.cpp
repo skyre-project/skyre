@@ -1,0 +1,53 @@
+// name: GASMouseCtorFunction::Show  // src: SCALEFORM_SDK (same string literals 0.873, 1 matched callees agree; declared void GASMouseCtorFunction::Show(GASFnCall const &))
+// locals: src: GUESS (confidence: medium) (named from their use)
+// Mouse.show-style helper: clears flag byte, dispatches vtbl[1] on user event handler or warns.
+#include "types/GASValue.h"
+#include "types/GASFnCall.h"
+#include <windows.h>
+
+namespace {
+// Struct_140dbf670_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140dbf670_v3 {
+    unsigned char _pad_0[0x150];
+    void* unk150;  // 150
+};
+static_assert(sizeof(Struct_140dbf670_v3) == 0x158, "Struct_140dbf670_v3 layout");
+}
+extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
+extern "C" unsigned long long GASValue_ToUInt32(char* v);  // 140d0eff0
+extern "C" void GASEnvironment_GetMovieRoot(char* a);  // 140d27d70
+extern "C" void GASEnvironment_LogScriptWarning(char* a1, const char* a2, ...);  // 140d2bd90
+extern "C" char DAT_141a36010[];
+
+extern "C" char* GASFnCall_Arg(char* a, int b);  // 140d0c7f0
+
+namespace {
+struct EventArgs {
+    long long a;
+    int b;
+};
+typedef unsigned long long (*Fn0EFF)(char*, char*);
+typedef char* (*Fn27D70)(char*);
+}
+
+extern "C" void sub_140dbf670(GASFnCall* fnCall) {
+    GASValue* resultValue = fnCall->Result;
+    GASValue_DropRefs((unsigned char*)resultValue);
+    resultValue->T = 0;
+    Struct_140dbf670_v3* movieRoot = (Struct_140dbf670_v3*)((Fn27D70)GASEnvironment_GetMovieRoot)((char*)fnCall->Env);
+    char* unk150 = (char*)movieRoot->unk150;
+    if (unk150) {
+        int mouseIndex = 0;
+        if (fnCall->NArgs >= 1) {
+            char* v6 = GASFnCall_Arg((char*)fnCall, 0);
+            mouseIndex = ((Fn0EFF)GASValue_ToUInt32)(v6, (char*)fnCall->Env);
+            unk150 = (char*)movieRoot->unk150;
+        }
+        EventArgs s;
+        s.a = 0xA;
+        s.b = mouseIndex;
+        (*(void (**)(char*, char*, EventArgs*))(*(char**)unk150 + 8))(unk150, (char*)movieRoot, &s);
+    } else {
+        GASEnvironment_LogScriptWarning((char*)fnCall->Env, DAT_141a36010);
+    }
+}

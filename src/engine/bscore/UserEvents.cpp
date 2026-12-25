@@ -1,0 +1,118 @@
+// UserEvents: the methods of the class, one per function of the original (docs/code-layout.md).
+// Layout: types/UserEvents.h
+#include "types/UserEvents.h"
+#include <stdint.h>
+#include "global_names.h"  // global names
+struct UserEvents;
+extern "C" void BSFixedString_Release(void*);
+extern "C" UserEvents* DAT_1432048d0;
+
+// sub_1406611a0  name: UserEvents::~UserEvents  // src: LE_MAP (??1UserEvents@@QAE@XZ, best candidate within its source file (tools: small pool), confidence: low: score 7.1, 2.1 above the next one)
+// sub_1406611a0: destroys 103 8-byte member slots (+0x338..+0x8) and clears singleton DAT_1432048d0
+void UserEvents::Destruct_1406611a0() {
+    SKD_FN(1406611a0);
+    BSFixedString_Release(&this->itemZoom);
+    BSFixedString_Release(&this->localMapMoveMode);
+    BSFixedString_Release(&this->localMap);
+    BSFixedString_Release(&this->playerPosition);
+    BSFixedString_Release(&this->unk318);
+    BSFixedString_Release(&this->chargeItem);
+    BSFixedString_Release(&this->yButton);
+    BSFixedString_Release(&this->xButton);
+    BSFixedString_Release(&this->placePlayerMarker);
+    BSFixedString_Release(&this->setActiveQuest);
+    BSFixedString_Release(&this->prevFocus);
+    BSFixedString_Release(&this->nextFocus);
+    BSFixedString_Release(&this->rotate);
+    BSFixedString_Release(&this->dropItem);
+    BSFixedString_Release(&this->equip);
+    BSFixedString_Release(&this->mapLookMode);
+    BSFixedString_Release(&this->click);
+    BSFixedString_Release(&this->wait);
+    BSFixedString_Release(&this->toggleCursor);
+    BSFixedString_Release(&this->quickMap);
+    BSFixedString_Release(&this->quickStats);
+    BSFixedString_Release(&this->quickMagic);
+    BSFixedString_Release(&this->quickInventory);
+    BSFixedString_Release(&this->hotkey8);
+    BSFixedString_Release(&this->hotkey7);
+    BSFixedString_Release(&this->hotkey6);
+    BSFixedString_Release(&this->hotkey5);
+    BSFixedString_Release(&this->hotkey4);
+    BSFixedString_Release(&this->hotkey3);
+    BSFixedString_Release(&this->hotkey2);
+    BSFixedString_Release(&this->hotkey1);
+    BSFixedString_Release(&this->favorites);
+    BSFixedString_Release(&this->toggleFavorite);
+    BSFixedString_Release(&this->rightEquip);
+    BSFixedString_Release(&this->leftEquip);
+    BSFixedString_Release(&this->nextSubPage);
+    BSFixedString_Release(&this->prevSubPage);
+    BSFixedString_Release(&this->nextPage);
+    BSFixedString_Release(&this->prevPage);
+    BSFixedString_Release(&this->leftStick);
+    BSFixedString_Release(&this->rotateItem);
+    BSFixedString_Release(&this->zoomOut);
+    BSFixedString_Release(&this->zoomIn);
+    BSFixedString_Release(&this->unequip);
+    BSFixedString_Release(&this->reverseDirection);
+    BSFixedString_Release(&this->attackPowerStart);
+    BSFixedString_Release(&this->attackStart);
+    BSFixedString_Release(&this->blockBash);
+    BSFixedString_Release(&this->blockStop);
+    BSFixedString_Release(&this->blockStart);
+    BSFixedString_Release(&this->sneakStop);
+    BSFixedString_Release(&this->sneakStart);
+    BSFixedString_Release(&this->sprintStop);
+    BSFixedString_Release(&this->sprintStart);
+    BSFixedString_Release(&this->kinect);
+    BSFixedString_Release(&this->cursor);
+    BSFixedString_Release(&this->pickPrevious);
+    BSFixedString_Release(&this->pickNext);
+    BSFixedString_Release(&this->pick);
+    BSFixedString_Release(&this->pageDown);
+    BSFixedString_Release(&this->pageUp);
+    BSFixedString_Release(&this->right);
+    BSFixedString_Release(&this->left);
+    BSFixedString_Release(&this->down);
+    BSFixedString_Release(&this->up);
+    BSFixedString_Release(&this->cancel);
+    BSFixedString_Release(&this->accept);
+    BSFixedString_Release(&this->takeAll);
+    BSFixedString_Release(&this->tweenMenu);
+    BSFixedString_Release(&this->cameraPath);
+    BSFixedString_Release(&this->console);
+    BSFixedString_Release(&this->multiScreenshot);
+    BSFixedString_Release(&this->screenshot);
+    BSFixedString_Release(&this->map);
+    BSFixedString_Release(&this->stats);
+    BSFixedString_Release(&this->inventory);
+    BSFixedString_Release(&this->newSave);
+    BSFixedString_Release(&this->quickload);
+    BSFixedString_Release(&this->quicksave);
+    BSFixedString_Release(&this->autoMove);
+    BSFixedString_Release(&this->toggleRun);
+    BSFixedString_Release(&this->run);
+    BSFixedString_Release(&this->grab);
+    BSFixedString_Release(&this->kinectShout);
+    BSFixedString_Release(&this->shout);
+    BSFixedString_Release(&this->sneak);
+    BSFixedString_Release(&this->sprint);
+    BSFixedString_Release(&this->journal);
+    BSFixedString_Release(&this->jump);
+    BSFixedString_Release(&this->togglePOV);
+    BSFixedString_Release(&this->readyWeapon);
+    BSFixedString_Release(&this->pause);
+    BSFixedString_Release(&this->forceRelease);
+    BSFixedString_Release(&this->dualAttack);
+    BSFixedString_Release(&this->rightAttack);
+    BSFixedString_Release(&this->leftAttack);
+    BSFixedString_Release(&this->activate);
+    BSFixedString_Release(&this->look);
+    BSFixedString_Release(&this->move);
+    BSFixedString_Release(&this->strafeRight);
+    BSFixedString_Release(&this->strafeLeft);
+    BSFixedString_Release(&this->back);
+    BSFixedString_Release(&this->forward);
+    g_pUserEvents = 0;
+}

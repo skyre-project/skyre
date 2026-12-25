@@ -1,0 +1,154 @@
+// name: MarketplaceMenu_ShowError  // src: GUESS (confidence: medium) (builds the message for an error code and shows it once in a message box or hands it to the menu)
+// MarketplaceMenu error dialog: builds the message text from the two string lookups, then (once) allocates a
+// message object whose string is "$CreateAcct_BNET_CANNOT_CONNECT", button "$CONTINUE", with an error callback.
+#include "types/MarketplaceMenu__errorCallback.h"
+#include <stddef.h>
+#include <intrin.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_14057f5d0_prev: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14057f5d0_prev {
+    void* unk00;                        // 00
+    int unk08;                          // 08
+    unsigned char _pad_C[0x4];
+};
+static_assert(sizeof(Struct_14057f5d0_prev) == 0x10, "Struct_14057f5d0_prev layout");
+}
+
+namespace {
+// Struct_14057f5d0_v10: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_14057f5d0_v10 {
+    unsigned char _pad_0[0x10];
+    void* unk10;                        // 10
+    unsigned short unk18;               // 18
+    unsigned short unk1A;               // 1A
+    unsigned char _pad_1C[0x4];
+    unsigned char unk20[0x18];          // 20  src: SHAPE (embedded object: address only)
+    int unk38;                          // 38
+    unsigned char _pad_3C[0x4];
+    void* unk40;                        // 40
+    int unk48;                          // 48
+    unsigned char _pad_4C[0x4];
+};
+static_assert(sizeof(Struct_14057f5d0_v10) == 0x50, "Struct_14057f5d0_v10 layout");
+}
+
+extern "C" const char* BSPlatform_BSBethesdaPlatform_GetBNetResultString(unsigned id);  // 1412580f0
+extern "C" unsigned GetShownMenuErrorCode(unsigned id);  // 140992350
+extern "C" void BSString_Set_0d710(void* buf, const char* s, int n);  // 14010d710
+extern "C" void sub_14060f790();
+extern "C" void* MessageBoxData_ctor_821b0(void* obj);  // 1405821b0
+extern "C" void BSTArray_AppendStringSlot(void* dst, const char* src);  // 1401447d0
+extern "C" int crt_memmove_s_0c1d0(void* dest, unsigned long long destSize, const void* src, unsigned long long count);  // 14010c1d0
+extern "C" void crt_memcpy_s_0c240(char* dst, unsigned long long dstSize, const char* src, unsigned long long n);  // 14010c240
+extern "C" void MessageBoxMenu_QueueMessage(void* obj);  // 140962a90
+extern "C" void MemoryManager_OneTimeInit(char* mm, volatile int* once);  // 140cde810
+extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, int align, int aligned);  // 140cde250
+extern "C" void MemoryManager_Deallocate_de6a0(char* mm, void* p, bool aligned);  // 140cde6a0
+extern "C" char unk_14369a810[];
+extern "C" volatile int DAT_14369ac98;
+extern "C" char vtbl_1418f0488[];
+
+namespace {
+__forceinline void mmFree(void* p) {
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_OneTimeInit(unk_14369a810, &MemoryManager_Instance_uiinitFence);
+    MemoryManager_Deallocate_de6a0(unk_14369a810, p, false);
+}
+__forceinline void* mmAlloc(unsigned long long n) {
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_OneTimeInit(unk_14369a810, &MemoryManager_Instance_uiinitFence);
+    return MemoryManager_Allocate_size_align_aligned(unk_14369a810, n, 0, 0);
+}
+
+// Heap text buffer; the owned block is released on scope exit.
+struct TextBuf {
+    char* data;
+    int len;
+    TextBuf() : data(0), len(0) {}
+    ~TextBuf() {
+        if (data)
+            mmFree(data);
+    }
+};
+
+struct MsgObj {
+    static void* operator new(size_t n) { return mmAlloc(n); }
+    static void operator delete(void* p) { mmFree(p); }
+    char d[0x50];
+    MsgObj() { MessageBoxData_ctor_821b0(this); }
+};
+}
+
+extern "C" void sub_14057f5d0(char* a1, unsigned a2) {
+    TextBuf buf;
+    BSString_Set_0d710(&buf, BSPlatform_BSBethesdaPlatform_GetBNetResultString(a2), 0);
+    BSString_Set_0d710(&buf, BSPlatform_BSBethesdaPlatform_GetBNetResultString(GetShownMenuErrorCode(a2)), 0);
+    if (a1[0x48])
+        return;
+    sub_14060f790();
+    Struct_14057f5d0_v10* v10 = (Struct_14057f5d0_v10*)new MsgObj;
+    // BSString::Set(v10 + 0x10, "$CreateAcct_BNET_CANNOT_CONNECT", 31)
+    const char* lit = "$CreateAcct_BNET_CANNOT_CONNECT";
+    unsigned v11 = 0x1f;
+    char* old = (char*)v10->unk10;
+    unsigned short cap = v10->unk1A;
+    char* data = old;
+    char* cur = old;
+    unsigned v16 = 0x20;
+    if (cap < 0x20) {
+        void* p = mmAlloc(0x20);
+        v10->unk10 = p;
+        unsigned nc = p ? 0x20 : 0;
+        v10->unk1A = nc;
+        cap = nc;
+        if (nc < 0x20)
+            v16 = nc;
+        data = (char*)v10->unk10;
+        cur = data;
+        if (v16 <= 0x1f)
+            v11 = v16 - 1;
+    }
+    if (data) {
+        if (!cap) {
+            v10->unk18 = 0;
+        } else {
+            bool same = data == lit;
+            if (data > lit && data <= lit + v11) {
+                crt_memmove_s_0c1d0(data, cap, lit, v11);
+            } else {
+                if (!same)
+                    crt_memcpy_s_0c240(data, cap, lit, v11);
+            }
+            *(char*)((char*)v10->unk10 + v11) = 0;
+            unsigned short l = 0xffff;
+            if (v11 <= 0xffff)
+                l = v11;
+            v10->unk18 = l;
+            cur = (char*)v10->unk10;
+        }
+        if (old != cur && old)
+            mmFree(old);
+    }
+    v10->unk38 = 0x19;
+    BSTArray_AppendStringSlot(&v10->unk20, "$CONTINUE");
+    MarketplaceMenu__errorCallback* cb = (MarketplaceMenu__errorCallback*)mmAlloc(0x10);
+    if (cb) {
+        cb->_refCount = 0;
+        *(void**)cb = vtbl_1418f0488;
+    } else {
+        cb = 0;
+    }
+    Struct_14057f5d0_prev* prev = (Struct_14057f5d0_prev*)v10->unk40;
+    if ((long long*)cb != (long long*)prev) {
+        if (cb)
+            _InterlockedIncrement((volatile long*)&cb->_refCount);
+        v10->unk40 = cb;
+        if (prev && _InterlockedExchangeAdd((volatile long*)&prev->unk08, -1) == 1)
+            (*(void (**)(void*, int))prev->unk00)(prev, 1);
+    }
+    v10->unk48 = 0xa;
+    MessageBoxMenu_QueueMessage(v10);
+    a1[0x48] = 1;
+}

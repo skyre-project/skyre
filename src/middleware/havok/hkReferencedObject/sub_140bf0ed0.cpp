@@ -1,0 +1,29 @@
+// name: hkaPose::~hkaPose_140bf0ed0  // src: GUESS (confidence: low) (drops the object at +0x58 and frees the arrays; the ragdoll controller's destructor calls it)
+#include "types/Struct_140bf0bb0.h"
+#include "global_names.h"  // global names
+typedef void (*FreeFn)(void*, void*, unsigned);
+extern "C" void hkReferencedObject_RemoveReference(void*);  // 140aa2770
+extern "C" void* DAT_1420bce08[];
+extern "C" void sub_140bf0ed0(Struct_140bf0bb0* s) {
+    hkReferencedObject_RemoveReference(s->unk58);
+    s->unk68 = 0;
+    if (-1 < (int)s->unk6C)
+        ((FreeFn)((void**)hkContainerHeapAllocator_s_alloc[0])[4])(hkContainerHeapAllocator_s_alloc, s->unk60, (s->unk6C & 0x3fffffff) * 2);
+    s->unk60 = 0;
+    s->unk6C = 0x80000000;
+    s->unk50 = 0;
+    if (-1 < s->unk54)
+        ((FreeFn)((void**)hkContainerHeapAllocator_s_alloc[0])[4])(hkContainerHeapAllocator_s_alloc, s->unk48, s->unk54 << 6);
+    s->unk48 = 0;
+    s->unk54 = 0x80000000;
+    s->unk18 = 0;
+    if (-1 < s->unk1C)
+        ((FreeFn)((void**)hkContainerHeapAllocator_s_alloc[0])[4])(hkContainerHeapAllocator_s_alloc, (void*)s->unk10, s->unk1C << 2);
+    s->unk10 = 0;
+    s->unk1C = 0x80000000;
+    s->unk08 = 0;
+    if (-1 < (int)s->unk0C)
+        ((FreeFn)((void**)hkContainerHeapAllocator_s_alloc[0])[4])(hkContainerHeapAllocator_s_alloc, s->unk00, (s->unk0C & 0x3fffffff) * 0x30);
+    s->unk0C = 0x80000000;
+    s->unk00 = 0;
+}

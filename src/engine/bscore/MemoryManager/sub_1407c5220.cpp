@@ -1,0 +1,383 @@
+// name: PathingRequestQueue::ProcessRequests  // src: GUESS (confidence: low) (time-sliced queue drain under spin lock, distance-to-player checks, scrap heap scope)
+// sub_1407c5220: processes priority-queued items with ref-counted resources and spin-lock synchronization
+#include "types/Actor.h"
+#include "types/DetectionState.h"
+#include "types/ActorKnowledge.h"
+#include "types/PathingRequestHeap.h"
+#include "types/MemoryManager.h"
+#include "types/NiRefObject.h"
+#include "types/ScrapHeap.h"
+#include <windows.h>
+#include <intrin.h>
+#include <stdint.h>
+#include <stddef.h>
+#include <new>
+#include "types/ProcessLists.h"
+#include "skd_ints.h"
+#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_1407c5220_p: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1407c5220_p {
+    unsigned char _pad_0[0x20];
+    void* unk20;  // 20
+    unsigned char _pad_28[0x18];
+    unsigned int unk40;                 // 40
+    float unk44;                        // 44
+};
+static_assert(sizeof(Struct_1407c5220_p) == 0x48, "Struct_1407c5220_p layout");
+}
+
+namespace {
+// Struct_1407c5220_p_2: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1407c5220_p_2 {
+    unsigned char _pad_0[0x10];
+    unsigned int unk10;  // 10
+};
+static_assert(sizeof(Struct_1407c5220_p_2) == 0x14, "Struct_1407c5220_p_2 layout");
+}
+
+namespace {
+struct IAllocatorFunctor {
+    void* vftable;
+    void* alloc;
+};
+
+struct NiPoint3 {
+    float x, y, z;
+};
+
+struct RefObj {
+    void** vftable;
+    volatile long refCount;
+};
+
+__forceinline void ReleaseRef(RefObj* p) {
+    if (p && _InterlockedExchangeAdd(&p->refCount, -1) == 1) {
+        ((void(__fastcall*)(RefObj*))((const NiRefObject_vtbl*)p->vftable)->DeleteThis)(p);  // class: GUESS (confidence: medium) (read, not recorded)
+    }
+}
+
+__forceinline void ReleaseHandleRef(char* p) {
+    if (p) {
+        char* base = p + 0x20;
+        if (((_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)base)->_refCount, -1) - 1) & 0x3FF) == 0) {
+            ((NiRefObject*)base)->DeleteThis();
+        }
+    }
+}
+
+struct PtrGuard {
+    RefObj* p;
+    __forceinline PtrGuard(RefObj* ptr = nullptr) : p(ptr) {}
+    __forceinline ~PtrGuard() { ReleaseRef(p); }
+};
+
+struct HandleGuard {
+    char* p;
+    __forceinline HandleGuard() : p(nullptr) {}
+    __forceinline ~HandleGuard() { ReleaseHandleRef(p); }
+};
+}  // namespace
+
+extern "C" unsigned int _tls_index;
+extern "C" char vtbl_1417e1408[];
+extern "C" char vtbl_1417e16e8[];
+extern "C" float DAT_141937980;
+extern "C" float DAT_141b5be14;
+extern "C" float DAT_141b5be68;
+extern "C" float DAT_1420ccad4;
+extern "C" float DAT_1420ccad8;
+extern "C" ProcessLists* DAT_14219e570;  // class: ProcessLists (te: singleton (methods retail calls on it))
+extern "C" char* DAT_143230778;
+extern "C" float DAT_14324430c;
+extern "C" float DAT_14331c458;
+extern "C" float DAT_14331c45c;
+extern "C" float DAT_14331c460;
+extern "C" MemoryManager DAT_14369a810;
+extern "C" volatile int DAT_14369ac98;
+
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
+extern "C" float BGSWorldLocation_GetDistanceSquared(void* a1, void* a2);  // 1402a0ef0
+extern "C" unsigned* TESObjectREFR_GetWorldLocation(char* self, unsigned* out);  // 1402f0b70
+extern "C" void Actor_CalculateDetectionFormula(char* a1, char* a2, unsigned int* a3, bool* a4, bool* a5, int* a6, NiPoint3* a7, float* a8, float* a9, float* a10);  // 1406a33b0
+extern "C" long long ActorKnowledge_UpdateDetectionState(char* a1, volatile long* a2);  // 1407c3fc0
+extern "C" void SiftDownMinHeap(PathingRequestHeap* self, unsigned int idx);  // 1407c61e0
+extern "C" RefObj* DetectionState_ctor(void* mem);  // 1407c6510
+extern "C" void DetectionState_SetState(RefObj* a1, unsigned int a2, unsigned char a3, unsigned char a4, int a5, float* a6, NiPoint3* a7);  // 1407c6600
+extern "C" void DetectionState_Reset(RefObj* a1);  // 1407c66b0
+extern "C" void sub_1407c6760(RefObj* a1, RefObj* a2);
+extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
+extern "C" void ScrapHeap_SetKeepPages(char* a);  // 140cdfe00
+extern "C" void ScrapHeap_ClearKeepPages(char* a);  // 140cdfe10
+extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
+extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
+extern "C" unsigned char BSTArrayBase_SetAllocSize(unsigned* minp, void*** alloc, unsigned cur, unsigned req, int extra);  // 140ce0c10
+extern "C" long long BSPrecisionTimer_GetTimer();  // 140ce43d0
+
+extern "C" long long sub_1407c5220(PathingRequestHeap* self /* src: GUESS (low) */) {
+    unsigned int tlsIdx = _tls_index;
+    ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[tlsIdx];
+    unsigned int oldTag = tlsBase->allocTag;
+    tlsBase->allocTag = 0x73;
+
+    if (MemoryManager_Instance_uiinitFence != 2) {
+        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
+    }
+    ScrapHeap* scrap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);
+    ScrapHeap_SetKeepPages((char*)scrap);
+
+    long long startTime = BSPrecisionTimer_GetTimer();
+    long long maxDuration = BSPrecisionTimer_fFrequencyMS * kFloat_4;
+
+    if (self->unk48 < 0x80u) {
+        ActorKnowledge* arr7 = (ActorKnowledge*)&self->unk38;
+        unsigned int req = self->unk30 + arr7->owner;
+        unsigned int cur = arr7->_refCount;
+        bool ok = true;
+        if (cur < req) {
+            IAllocatorFunctor func;
+            func.vftable = vtbl_1417e16e8;
+            func.alloc = arr7;
+            ok = BSTArrayBase_SetAllocSize(&arr7->owner, (void***)&func, cur, req, 8) != 0;
+        }
+        if (ok) {
+            unsigned int count = self->unk30;
+            if (count != 0) {
+                RefObj** begin = (RefObj**)self->unk20;
+                RefObj** end = begin + count;
+                if (begin != end) {
+                    do {
+                        IAllocatorFunctor func;
+                        func.vftable = vtbl_1417e16e8;
+                        func.alloc = arr7;
+                        unsigned int idx = BSTArrayBase_AddUninitialized(&arr7->owner, &func, arr7->_refCount, 8);
+                        func.vftable = vtbl_1417e1408;
+                        if (idx != 0xFFFFFFFFu) {
+                            RefObj** dst = *(RefObj***)arr7;
+                            dst[idx] = *begin;
+                            RefObj* item = *begin;
+                            if (item) {
+                                _InterlockedIncrement(&item->refCount);
+                            }
+                            dst[idx] = item;
+                        }
+                        ++begin;
+                    } while (begin != end);
+                    tlsIdx = _tls_index;
+                }
+            }
+        }
+    }
+
+    RefObj** arr4 = (RefObj**)self->unk20;
+    if (arr4) {
+        unsigned int count = self->unk30;
+        if (count) {
+            u64 n = count;
+            do {
+                ReleaseRef(*arr4);
+                ++arr4;
+                --n;
+            } while (n);
+        }
+        self->unk30 = 0;
+    }
+
+    unsigned int qCount = self->count;
+    bool done = (qCount == 0);
+    if (qCount != 0) {
+        do {
+            DWORD tid = GetCurrentThreadId();
+            _mm_lfence();
+            // spin-lock on (self + 0x1c) with owner thread id at (self + 0x18)
+            if ((DWORD)self->capacity == tid) {
+                _InterlockedIncrement((volatile long*)&self->unk1C);
+            } else {
+                unsigned int spins = 0;
+                if (_InterlockedCompareExchange((volatile long*)&self->unk1C, 1, 0) != 0) {
+                    _mm_pause();
+                    if (_InterlockedCompareExchange((volatile long*)&self->unk1C, 1, 0) != 0) {
+                        DWORD sleepMs = 0;
+                        for (;;) {
+                            ++spins;
+                            for (;;) {
+                                Sleep(sleepMs);
+                                if (_InterlockedCompareExchange((volatile long*)&self->unk1C, 1, 0) == 0)
+                                    goto lock_acquired;
+                                if (spins < 0x2710u)
+                                    break;
+                                sleepMs = 1;
+                            }
+                        }
+                    }
+                lock_acquired:
+                    _mm_lfence();
+                }
+                self->capacity = tid;
+                _mm_sfence();
+            }
+
+            PtrGuard itemGuard(nullptr);
+            if (self->count == 0) {
+                done = true;
+            } else {
+                RefObj* top = *(RefObj**)self->data;
+                if (top) {
+                    _InterlockedIncrement(&top->refCount);
+                    itemGuard.p = top;
+                }
+                float diff = ((Struct_1407c5220_p*)itemGuard.p)->unk44 - AITimer_fTimer;
+                if (diff <= 0.0f || (float)(BSPrecisionTimer_GetTimer() - startTime) * BSPrecisionTimer_fFrequencyMSRecip <= (kFloat_0p5_copy3 - diff)) {
+                    unsigned int curSize = self->count;
+                    if (curSize != 0) {
+                        if (curSize == 1) {
+                            ReleaseRef(*(RefObj**)self->data);
+                            BSTArrayBase_MoveItems(&self->count, (char*)self->data, 0, self->count, 0, 8);
+                            --self->count;
+                        } else {
+                            RefObj** base = (RefObj**)self->data;
+                            RefObj* first = *base;
+                            unsigned int lastIdx = curSize - 1;
+                            base[0] = base[lastIdx];
+                            base[lastIdx] = first;
+                            ReleaseRef(((RefObj**)self->data)[self->count - 1]);
+                            --self->count;
+                            SiftDownMinHeap(self, 0);
+                        }
+                    }
+                } else {
+                    done = true;
+                }
+            }
+
+            _mm_lfence();
+            if ((DWORD)self->capacity == GetCurrentThreadId()) {
+                if ((DWORD)self->unk1C == 1) {
+                    self->capacity = 0;
+                    _mm_mfence();
+                    _InterlockedCompareExchange((volatile long*)&self->unk1C, 0, 1);
+                } else {
+                    _InterlockedDecrement((volatile long*)&self->unk1C);
+                }
+            }
+
+            if (!done) {
+                PtrGuard workerGuard(nullptr);
+                if (self->unk48 > 0) {
+                    RefObj** pool = (RefObj**)self->unk38;
+                    RefObj* w = pool[self->unk48 - 1];
+                    if (w) {
+                        _InterlockedIncrement(&w->refCount);
+                        workerGuard.p = w;
+                    }
+                    DetectionState_Reset(workerGuard.p);
+                    ReleaseRef(((RefObj**)self->unk38)[self->unk48 - 1]);
+                    --self->unk48;
+                } else {
+                    if (MemoryManager_Instance_uiinitFence != 2) {
+                        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
+                    }
+                    DetectionState* mem = (DetectionState*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x48, 0, false);
+                    RefObj* w = mem ? DetectionState_ctor(mem) : nullptr;
+                    if (w) {
+                        _InterlockedIncrement(&w->refCount);
+                        workerGuard.p = w;
+                    }
+                }
+
+                bool flag = (*(unsigned char*)&ProcessLists_pInstance->runDetection) != 0;
+                ActorKnowledge* itemPtr = (ActorKnowledge*)itemGuard.p;
+
+                unsigned int h1 = itemPtr->owner;
+                HandleGuard hg1;
+                BSPointerHandleManagerInterface_GetSmartPointer_676c0(&h1, &hg1.p);
+
+                unsigned int h2 = itemPtr->target;
+                HandleGuard hg2;
+                BSPointerHandleManagerInterface_GetSmartPointer_676c0(&h2, &hg2.p);
+
+                Actor* obj2 = (Actor*)hg2.p;
+                if (itemPtr->_refCount > 1u && hg1.p && obj2 && (((Struct_1407c5220_p_2*)hg1.p)->unk10 & 0x820) == 0) {
+                    if ((obj2->formFlags & 0x820) != 0) {
+                        flag = false;
+                    } else {
+                        unsigned int pos1[6];
+                        unsigned int posGlobal[6];
+                        TESObjectREFR_GetWorldLocation(hg1.p, pos1);
+                        TESObjectREFR_GetWorldLocation(g_pPlayer, posGlobal);
+                        if (BGSWorldLocation_GetDistanceSquared(pos1, posGlobal) > kFloat_6p710886e7) {
+                            flag = false;
+                        } else {
+                            unsigned int pos2[6];
+                            obj2->GetWorldLocation(pos2);
+                            if (BGSWorldLocation_GetDistanceSquared(pos1, pos2) > kFloat_6p710886e7) {
+                                flag = false;
+                            }
+                        }
+                    }
+                } else {
+                    flag = false;
+                    ((Struct_1407c5220_p*)itemGuard.p)->unk40 |= 1u;
+                }
+
+                RefObj* subObj = (RefObj*)((Struct_1407c5220_p*)itemGuard.p)->unk20;
+                if (subObj) {
+                    _InterlockedIncrement(&subObj->refCount);
+                    obj2 = (Actor*)hg2.p;
+                }
+                PtrGuard subGuard(subObj);
+                if (subObj) {
+                    ActorKnowledge* arr4Ptr = (ActorKnowledge*)&self->unk20;
+                    IAllocatorFunctor func;
+                    func.vftable = vtbl_1417e16e8;
+                    func.alloc = arr4Ptr;
+                    unsigned int idx = BSTArrayBase_AddUninitialized(&arr4Ptr->owner, &func, arr4Ptr->_refCount, 8);
+                    func.vftable = vtbl_1417e1408;
+                    if (idx != 0xFFFFFFFFu) {
+                        RefObj** dst = *(RefObj***)arr4Ptr;
+                        dst[idx] = subObj;
+                        _InterlockedIncrement(&subObj->refCount);
+                        dst[idx] = subObj;
+                        obj2 = (Actor*)hg2.p;
+                    }
+                    sub_1407c6760(workerGuard.p, subObj);
+                }
+
+                unsigned int v74 = 0xFFFFFC18u;
+                bool v72 = false;
+                bool v73 = false;
+                int v75 = 0;
+                NiPoint3 pt;
+                pt.x = NiPoint3_ZERO;
+                pt.y = g_HighProcessData_ctor_float;
+                pt.z = g_HighProcessData_ctor_float_2;
+
+                if (flag) {
+                    float f1 = 0.0f;
+                    float f2 = 0.0f;
+                    float f3 = 0.0f;
+                    Actor_CalculateDetectionFormula(hg1.p, (char*)obj2, &v74, &v72, &v73, &v75, &pt, &f1, &f2, &f3);
+                }
+
+                float* pFloat = obj2 ? (float*)&obj2->data.location.x : &NiPoint3_ZERO;
+                DetectionState_SetState(workerGuard.p, v74, v72, v73, v75, pFloat, &pt);
+                ActorKnowledge_UpdateDetectionState((char*)itemGuard.p, &workerGuard.p->refCount - 2);
+                done = (BSPrecisionTimer_GetTimer() - startTime) > maxDuration;
+            }
+        } while (!done);
+        tlsIdx = _tls_index;
+    }
+
+    if (MemoryManager_Instance_uiinitFence != 2) {
+        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
+    }
+    ScrapHeap* scrapEnd = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);
+    ScrapHeap_ClearKeepPages((char*)scrapEnd);
+
+    ModuleTlsBlock* tlsBaseEnd = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[tlsIdx];
+    tlsBaseEnd->allocTag = oldTag;
+    return oldTag;
+}

@@ -1,0 +1,37 @@
+// name: hkpBvAgent::registerAgent  // src: HAVOK_SDK (declared in hkpBvAgent.h; registers its functions for both orders)
+// sub_140c7b460 -- registers 2 callback records (4 fn ptrs + 2 flag bytes) with sub_140b34770.
+#include "types/hkpCollisionDispatcher.h"
+#include "types/hkpCdBody.h"
+#include "types/hkpCollisionInput.h"
+#include "types/hkpAllCdBodyPairTempCollector.h"
+struct Rec {
+    void* f[4];
+    bool b0, b1;
+};
+extern "C" void hkpCollisionDispatcher_registerCollisionAgent(hkpCollisionDispatcher* reg, Rec* rec, int a, int b);  // 140b34770
+extern "C" void* hkpBvAgent_createShapeBvAgent(void* a1, void* a2, void* a3, void* a4);  // 140c7b660
+extern "C" void* hkpSymmetricAgentLinearCast_hkpBvAgent_staticGetPenetrations(void* a1, void* a2, void* a3, long long a4);  // 140c7bda0
+extern "C" void* hkpSymmetricAgentLinearCast_hkpBvAgent_staticGetClosestPoints(void* a1, void* a2, void* a3, void* a4);  // 140c7bd60
+extern "C" void hkpSymmetricAgent_staticLinearCast_7bde0();  // 140c7bde0
+extern "C" void* hkpBvAgent_createBvShapeAgent(void* a1, void* a2, void* a3, void* a4);  // 140c7b5d0
+extern "C" void hkpBvAgent_staticGetPenetrations(hkpCdBody* a1, hkpCdBody* a2, hkpCollisionInput* a3, hkpAllCdBodyPairTempCollector* a4);  // 140c7b0a0
+extern "C" void* hkpBvAgent_staticGetClosestPoints(void** a1, void** a2, void** a3, void* a4);  // 140c7ad00
+extern "C" void** hkpBvAgent_staticLinearCast(void** a1, void** a2, void** a3, void* a4, void* a5);  // 140c7a920
+
+extern "C" void sub_140c7b460(hkpCollisionDispatcher* reg) {
+    Rec r;
+    r.b0 = true;
+    r.b1 = true;
+    r.f[0] = (void*)hkpBvAgent_createShapeBvAgent;
+    r.f[1] = (void*)hkpSymmetricAgentLinearCast_hkpBvAgent_staticGetPenetrations;
+    r.f[2] = (void*)hkpSymmetricAgentLinearCast_hkpBvAgent_staticGetClosestPoints;
+    r.f[3] = (void*)hkpSymmetricAgent_staticLinearCast_7bde0;
+    hkpCollisionDispatcher_registerCollisionAgent(reg, &r, 9, 28);
+    r.b0 = false;
+    r.b1 = true;
+    r.f[0] = (void*)hkpBvAgent_createBvShapeAgent;
+    r.f[1] = (void*)hkpBvAgent_staticGetPenetrations;
+    r.f[2] = (void*)hkpBvAgent_staticGetClosestPoints;
+    r.f[3] = (void*)hkpBvAgent_staticLinearCast;
+    hkpCollisionDispatcher_registerCollisionAgent(reg, &r, 28, 9);
+}

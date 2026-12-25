@@ -1,0 +1,22 @@
+// name: `anonymous namespace'::IsTeleportDoorOnPath::operator()  // src: FO4_PDB (order: between 14122fac0 and 1412308d0; same size, bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 78, here 78)
+#include "types/Struct_141204080.h"
+#include "types/_A0x9d0d3146__IsTeleportDoorOnPath.h"
+
+namespace {
+// Struct_1412302c0_unk30: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1412302c0_unk30 {
+    unsigned char _pad_0[0x10];
+    long long unk10;  // 10
+};
+static_assert(sizeof(Struct_1412302c0_unk30) == 0x18, "Struct_1412302c0_unk30 layout");
+}
+extern "C" bool BSPathingNode_IsTeleportDoorNode(void* p);  // 141204080
+
+// Returns 1 if the validity check on `other` fails; otherwise stores a match flag into self+0x10.
+// The flag records whether other's linked field equals the value reached through self+8.
+extern "C" long long sub_1412302c0(_A0x9d0d3146__IsTeleportDoorOnPath* self /* src: GUESS (medium) */, Struct_141204080* other /* src: GUESS (medium) */) {
+    if (!BSPathingNode_IsTeleportDoorNode(other))
+        return 1;
+    self->unk10 = (char)(((Struct_1412302c0_unk30*)other->actionAtNode)->unk10 == *(long long*)self->unk08);
+    return 0;
+}

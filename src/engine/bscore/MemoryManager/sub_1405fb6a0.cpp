@@ -1,0 +1,153 @@
+// name: LegalDocumentListRequestResponse::Create  // src: GUESS (confidence: medium) (allocates 0x60 refcounted object with vtable, fills ID/name/value, copies 64-byte list items, return)
+// Allocates and fills a Ref_count_obj<LegalDocumentListRequestResponse>; returns {obj+0x10, ctrl} pair.
+#include "types/MemoryManager.h"
+#include <intrin.h>
+#include <string.h>
+#include <stdint.h>
+#include <stddef.h>
+#include "global_names.h"  // global names
+struct MemoryManager;
+
+namespace {
+// Struct_1405fb6a0_payload: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1405fb6a0_payload {
+    unsigned char _pad_0[0x38];
+    unsigned char unk38[0x8];  // 38  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1405fb6a0_payload) == 0x40, "Struct_1405fb6a0_payload layout");
+}
+
+namespace {
+// Struct_1405fb6a0_innerVec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1405fb6a0_innerVec {
+    unsigned char _pad_0[0x8];
+    unsigned int unk08;  // 08
+    unsigned char _pad_C[0x4];
+    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1405fb6a0_innerVec) == 0x18, "Struct_1405fb6a0_innerVec layout");
+}
+
+namespace {
+// Struct_1405fb6a0_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1405fb6a0_list {
+    unsigned long long unk00;  // 00
+    unsigned char _pad_8[0x8];
+    unsigned int unk10;  // 10
+    unsigned char _pad_14[0x4];
+};
+static_assert(sizeof(Struct_1405fb6a0_list) == 0x18, "Struct_1405fb6a0_list layout");
+}
+
+namespace {
+// Struct_1405fb6a0_outPair: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1405fb6a0_outPair {
+    void* unk00;                        // 00
+    void* unk08;                        // 08
+};
+static_assert(sizeof(Struct_1405fb6a0_outPair) == 0x10, "Struct_1405fb6a0_outPair layout");
+}
+
+namespace {
+// Struct_1405fb6a0_refCountObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1405fb6a0_refCountObj {
+    void* unk00;                        // 00
+    int unk08;                          // 08
+    int unk0C;                          // 0C
+    unsigned int unk10;                 // 10
+    unsigned char _pad_14[0x4];
+    void* unk18;                        // 18
+    int unk20;                          // 20
+    unsigned char _pad_24[0x4];
+    int unk28;  // 28
+    unsigned char _pad_2C[0xC];
+    void* unk38;                        // 38
+    int unk40;                          // 40
+    unsigned char _pad_44[0x4];
+};
+static_assert(sizeof(Struct_1405fb6a0_refCountObj) == 0x48, "Struct_1405fb6a0_refCountObj layout");
+}
+
+struct BSStr;
+struct IAllocatorFunctor;
+
+namespace {
+struct EhGuard {
+    void* held;
+    EhGuard() : held(0) {}
+    ~EhGuard() {}
+};
+}
+
+extern "C" char DAT_1418ffe20[];
+extern "C" char DAT_1417e16e8[];
+extern "C" char DAT_1417e1408[];
+extern "C" MemoryManager DAT_14369a810;
+extern "C" int DAT_14369ac98;
+
+extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
+extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
+extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void* obj, unsigned int n, unsigned int a);  // 140ce09f0
+extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
+extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
+extern "C" void* sub_14125c3c0(void* a1, const void* a2);
+
+extern "C" void* sub_1405fb6a0(Struct_1405fb6a0_outPair* outPair /* src: GUESS (medium) */,
+                               unsigned* srcId /* src: GUESS (low) */,
+                               const char** srcName /* src: GUESS (low) */,
+                               int* srcVal /* src: GUESS (low) */,
+                               Struct_1405fb6a0_list* list /* src: GUESS (medium) */) {
+    EhGuard guard;  // src: GUESS (medium) (EH cleanup object, holds the allocation until return)
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
+    Struct_1405fb6a0_refCountObj* refCountObj = (Struct_1405fb6a0_refCountObj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x60, 0, 0);  // src: GUESS (medium)
+    guard.held = refCountObj;
+    if (refCountObj) {
+        refCountObj->unk08 = 1;
+        refCountObj->unk0C = 1;
+        refCountObj->unk00 = std_Ref_count_obj_BNETRequester_LegalDocumentListRequestResponse_vftable;
+        Struct_1405fb6a0_payload* payload = (Struct_1405fb6a0_payload*)&refCountObj->unk10;  // src: GUESS (medium)
+        int val = *srcVal;  // src: GUESS (low)
+        const char* name = *srcName;  // src: GUESS (low)
+        refCountObj->unk10 = *srcId;
+        refCountObj->unk18 = 0;
+        refCountObj->unk20 = 0;
+        BSString_Set_0d710(&refCountObj->unk18, name, 0);
+        refCountObj->unk28 = val;
+        refCountObj->unk38 = 0;
+        refCountObj->unk40 = 0;
+        Struct_1405fb6a0_innerVec* innerVec = (Struct_1405fb6a0_innerVec*)&payload->unk38;  // src: GUESS (medium)
+        BSTArrayHeapAllocator_ctor(innerVec);
+        BSTArrayBase_ctor(&innerVec->unk10);
+        void* functorA[2];  // src: GUESS (low)
+        functorA[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+        functorA[1] = innerVec;
+        BSTArrayBase_InitialReserve(&innerVec->unk10, functorA, list->unk10, 0x40);
+        functorA[0] = BSTArrayBase_IAllocatorFunctor_vftable;
+        unsigned count = list->unk10;  // src: GUESS (medium)
+        if (count) {
+            char* cur = (char*)list->unk00;  // src: GUESS (medium)
+            char* end = (char*)list->unk00 + ((unsigned long long)count << 6);  // src: GUESS (medium)
+            if ((char*)list->unk00 != end) {
+                do {
+                    void* functorB[2];  // src: GUESS (low)
+                    functorB[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+                    functorB[1] = innerVec;
+                    unsigned idx = BSTArrayBase_AddUninitialized(&innerVec->unk10, functorB, innerVec->unk08, 0x40);  // src: GUESS (low)
+                    functorB[0] = BSTArrayBase_IAllocatorFunctor_vftable;
+                    if (idx != 0xFFFFFFFF)
+                        sub_14125c3c0(*(char**)innerVec + ((unsigned long long)idx << 6), cur);
+                    cur += 0x40;
+                } while (cur != end);
+            }
+        }
+        outPair->unk00 = &refCountObj->unk10;
+        outPair->unk08 = refCountObj;
+        return outPair;  // src: GUESS (low)
+    }
+    refCountObj = 0;
+    outPair->unk00 = &refCountObj->unk10;
+    outPair->unk08 = refCountObj;
+    return outPair;  // src: GUESS (low)
+}

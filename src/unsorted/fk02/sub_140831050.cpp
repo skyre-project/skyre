@@ -1,0 +1,9 @@
+// name: [thunk]:AutoRegisterCombatMagicCaster<CombatMagicCasterLight>::`scalar deleting destructor'`adjustor{32}'  // src: EXE (adjustor thunk: takes 32 off this and jumps to sub_140845440; RTTI: vtable slot 0 of the AutoRegisterCombatMagicCaster<CombatMagicCasterLight> base at +20)
+// Adjustor thunk (-0x20) to sub_140845440
+#include "types/AutoRegisterCombatMagicCaster.h"
+struct AutoRegisterCombatMagicCaster;
+extern "C" AutoRegisterCombatMagicCaster* AutoRegisterCombatMagicCaster_CombatMagicCasterLight_delete(AutoRegisterCombatMagicCaster* a1, char a2);  // 140845440
+
+extern "C" AutoRegisterCombatMagicCaster* sub_140831050(char* a1, char a2) {
+    return AutoRegisterCombatMagicCaster_CombatMagicCasterLight_delete((AutoRegisterCombatMagicCaster*)(a1 - 0x20), a2);
+}

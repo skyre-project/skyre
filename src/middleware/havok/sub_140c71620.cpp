@@ -1,0 +1,26 @@
+// name: hkMapBase<hkDataObject_Handle,int,`anonymous namespace'::HandleOps>::remove  // src: FO4_PDB (order: between 140c71320 and 140c718b0; position, no other candidate close, 1 direct neighbour paired; FO4 size 91, here 62)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_140c71620: copy 16-byte key, call sub_140c70ec0, range-check against [this+0xC], then call sub_140c71660 and return 0 (1 if out of range).
+#include <windows.h>
+#include <intrin.h>
+
+namespace {
+// Struct_140c71620_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140c71620_a1 {
+    unsigned char _pad_0[0xC];
+    int unk0C;  // 0C
+};
+static_assert(sizeof(Struct_140c71620_a1) == 0x10, "Struct_140c71620_a1 layout");
+}
+
+extern "C" long long hkMapBase_hkDataObject_Handle_int_findKey_70ec0(void* a1, void* a2);  // 140c70ec0
+extern "C" void hkMapBase_hkDataObject_Handle_int_remove_Slot(void* a1, long long a2);  // 140c71660
+
+extern "C" long long sub_140c71620(Struct_140c71620_a1* self /* src: GUESS (medium) */, __m128i* a2) {
+    __m128i v5 = *a2;
+    long long iterator = hkMapBase_hkDataObject_Handle_int_findKey_70ec0(self, &v5);
+    if ((int)iterator > self->unk0C)
+        return 1;
+    hkMapBase_hkDataObject_Handle_int_remove_Slot(self, iterator);
+    return 0;
+}

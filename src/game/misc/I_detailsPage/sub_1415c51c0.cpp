@@ -1,0 +1,147 @@
+// name: I_detailsPage::SetFocusedSlot  // src: GUESS (confidence: medium) (switches focus slot index at self+0x90, resets old/new slot objects, clamps scroll range, sets UIMen)
+// flags: -Ot -fp:fast
+// sub_1415c51c0: UI focus-slot switch; resets old/new slot state, clamps scroll range, updates flags, returns low byte of slot index.
+#include "types/DetailsPageSlot.h"
+// Opaque_1415c1cc0_extraArg: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_1415c1cc0_extraArg;
+
+namespace {
+// Struct_1415c51c0_newSlotObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1415c51c0_newSlotObj {
+    unsigned char _pad_0[0x68];
+    unsigned int unk68;                 // 68
+    unsigned int unk6C;                 // 6C
+    float unk70;                        // 70
+    unsigned int unk74;                 // 74
+    unsigned int unk78;                 // 78
+    unsigned char unk7C[0x8];           // 7C
+    unsigned char unk84;                // 84
+    unsigned char _pad_85[0x3];
+};
+static_assert(sizeof(Struct_1415c51c0_newSlotObj) == 0x88, "Struct_1415c51c0_newSlotObj layout");
+}
+
+namespace {
+// Struct_1415c51c0_oldSlotObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1415c51c0_oldSlotObj {
+    unsigned char _pad_0[0x68];
+    unsigned int unk68;                 // 68
+    unsigned char unk6C[0x4];           // 6C
+    float unk70;                        // 70
+    unsigned int unk74;                 // 74
+    unsigned int unk78;                 // 78
+    unsigned char unk7C[0x8];           // 7C
+    unsigned char unk84;                // 84
+    unsigned char _pad_85[0x3];
+};
+static_assert(sizeof(Struct_1415c51c0_oldSlotObj) == 0x88, "Struct_1415c51c0_oldSlotObj layout");
+}
+
+namespace {
+// Struct_1415c51c0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1415c51c0_self {
+    unsigned char _pad_0[0x58];
+    void* unk58;  // 58
+    unsigned char _pad_60[0x8];
+    unsigned int unk68;  // 68
+    unsigned char _pad_6C[0x4];
+    float unk70;                        // 70
+    float unk74;                        // 74
+    float unk78;                        // 78
+    float unk7C;                        // 7C
+    int unk80;                          // 80
+    int unk84;                          // 84
+    unsigned long long unk88;           // 88
+    int unk90;                          // 90
+    unsigned char _pad_94[0x9];
+    unsigned char unk9D;  // 9D
+    unsigned char _pad_9E[0xA];
+    unsigned char unkA8;  // A8
+    unsigned char _pad_A9[0xF];
+    unsigned char unkB8;  // B8
+    unsigned char _pad_B9[0x7];
+};
+static_assert(sizeof(Struct_1415c51c0_self) == 0xC0, "Struct_1415c51c0_self layout");
+}
+extern "C" void sub_1415c1cc0(unsigned int code, const void* a2, void* a3, void* a4);
+
+extern "C" char sub_1415c51c0(DetailsPageSlot* self /* src: GUESS (medium) */, unsigned newSlot /* src: GUESS (high) */) {
+    unsigned slotIndex = self->slotIndex;  // src: GUESS (medium) current slot; reused as return flag
+    if (newSlot != slotIndex && self->flags > 0) {
+        Struct_1415c51c0_oldSlotObj* oldSlotObj = (Struct_1415c51c0_oldSlotObj*)((char**)self->owner)[(unsigned long long)slotIndex];  // src: GUESS (medium)
+        float oldScale = oldSlotObj->unk70;  // src: GUESS (medium)
+        oldSlotObj->unk84 = 0;
+        if (oldScale != 0.0f) {
+            oldSlotObj->unk68 = 0x3E800000;
+            *(unsigned long long*)&oldSlotObj->unk6C = 0x3E800000;
+            oldSlotObj->unk74 = 1;
+            (*(unsigned long long*)&oldSlotObj->unk7C) = 0;
+            oldSlotObj->unk78 = 0x3E19999A;
+        }
+        char* slotArr = (char*)self->owner;  // src: GUESS (medium)
+        self->slotIndex = newSlot;
+        Struct_1415c51c0_newSlotObj* newSlotObj = (Struct_1415c51c0_newSlotObj*)*(char**)(slotArr + 8 * (unsigned long long)newSlot);  // src: GUESS (medium)
+        float newScale = newSlotObj->unk70;  // src: GUESS (medium)
+        newSlotObj->unk84 = 1;
+        if (newScale != 1.0f) {
+            newSlotObj->unk68 = 0x3E800000;
+            newSlotObj->unk6C = 0x3E800000;
+            newSlotObj->unk70 = 1.0f;
+            newSlotObj->unk74 = 1;
+            (*(unsigned long long*)&newSlotObj->unk7C) = 0;
+            newSlotObj->unk78 = 0x3E19999A;
+        }
+        sub_1415c1cc0(3u, "UIMenuFocus", nullptr, 0);
+        int flagHi = 0x3E800000;  // src: GUESS (low)
+        float scrollPos = (float)self->slotIndex * self->unk70;  // src: GUESS (medium)
+        float scrollEnd = scrollPos + self->unk7C;  // src: GUESS (medium)
+        if (scrollEnd <= -300.0f) {
+            float negPos = -scrollPos;  // src: GUESS (medium)
+            int flagLo = 0x3E800000;  // src: GUESS (low)
+            float prevVal = self->unk74;  // src: GUESS (low)
+            float newVal;  // src: GUESS (low)
+            if (prevVal == negPos) {
+                flagLo = 0;
+                newVal = negPos;
+            } else {
+                newVal = self->unk74;
+            }
+            self->unk74 = newVal;
+            self->unk78 = prevVal;
+            self->unk7C = negPos;
+            self->unk84 = flagLo;
+            self->unk80 = 1;
+            self->unk88 = 0;
+        }
+        if (scrollEnd >= 3250.0f) {
+            float prevVal2 = self->unk74;  // src: GUESS (low)
+            float targetVal = (0.44999999f - (float)(self->slotIndex - 4)) * self->unk70;  // src: GUESS (low)
+            float newVal2;  // src: GUESS (low)
+            if (prevVal2 == targetVal) {
+                flagHi = 0;
+                newVal2 = (0.44999999f - (float)(self->slotIndex - 4)) * self->unk70;
+            } else {
+                newVal2 = self->unk74;
+            }
+            self->unk74 = newVal2;
+            self->unk78 = prevVal2;
+            self->unk7C = targetVal;
+            self->unk84 = flagHi;
+            self->unk80 = 1;
+            self->unk88 = 0;
+        }
+        int maxIndex = (int)self->flags - 1;  // src: GUESS (medium)
+        if (self->unk9D) {
+            int curSlot = self->slotIndex;  // src: GUESS (medium)
+            self->unkA8 = curSlot != 0;
+            self->unkB8 = curSlot != maxIndex;
+            slotIndex = curSlot != maxIndex;
+        } else {
+            float scrollOffset = self->unk7C;  // src: GUESS (medium)
+            self->unkA8 = !(scrollOffset >= -380.0f);
+            slotIndex = (float)((float)maxIndex * self->unk70) + scrollOffset > 3550.0f;
+            self->unkB8 = slotIndex;
+        }
+    }
+    return slotIndex;
+}

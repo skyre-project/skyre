@@ -1,0 +1,31 @@
+// name: GMemoryHeapPT::AddRef  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.857; declared void GMemoryHeapPT::AddRef(void))
+// Enter a critical section in the global object, increment a counter at +0x20 of a1, leave the section.
+#include <windows.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_14117c0e0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14117c0e0_a1 {
+    unsigned char _pad_0[0x20];
+    unsigned int unk20;  // 20
+};
+static_assert(sizeof(Struct_14117c0e0_a1) == 0x24, "Struct_14117c0e0_a1 layout");
+}
+
+namespace {
+// Struct_14117c0e0_v1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14117c0e0_v1 {
+    unsigned char _pad_0[0x888];
+    unsigned char unk888[0x8];  // 888  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_14117c0e0_v1) == 0x890, "Struct_14117c0e0_v1 layout");
+}
+
+extern "C" void* DAT_14333fdf0;
+
+extern "C" void sub_14117c0e0(Struct_14117c0e0_a1* a1) {
+    Struct_14117c0e0_v1* v1 = (Struct_14117c0e0_v1*)Scaleform_HeapPT_GlobalRoot;
+    EnterCriticalSection((LPCRITICAL_SECTION)&v1->unk888);
+    ++a1->unk20;
+    LeaveCriticalSection((LPCRITICAL_SECTION)&v1->unk888);
+}

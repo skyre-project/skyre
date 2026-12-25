@@ -1,0 +1,63 @@
+// name: hkAgentNnMachine_FindAgent  // src: LE_MAP (matched by hand, confidence: medium: body, callers; hkAgentNnMachine_FindAgent: looks the agent of two linked collidables up in the shorter of their two lists; the collision listeners remove the result)
+// Searches the smaller array of 16-byte pairs at +0x70/+0x78 for the other node and returns the paired value.
+#include <stdint.h>
+#include "skd_ints.h"
+
+namespace {
+// Struct_140c07010_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140c07010_a1 {
+    unsigned char _pad_0[0x78];
+    int unk78;  // 78
+};
+static_assert(sizeof(Struct_140c07010_a1) == 0x7C, "Struct_140c07010_a1 layout");
+}
+
+namespace {
+// Struct_140c07010_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140c07010_a2 {
+    unsigned char _pad_0[0x78];
+    int unk78;  // 78
+};
+static_assert(sizeof(Struct_140c07010_a2) == 0x7C, "Struct_140c07010_a2 layout");
+}
+
+namespace {
+// Struct_140c07010_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140c07010_src {
+    unsigned char _pad_0[0x70];
+    void* unk70;                        // 70
+    int unk78;                          // 78
+    unsigned char _pad_7C[0x4];
+};
+static_assert(sizeof(Struct_140c07010_src) == 0x80, "Struct_140c07010_src layout");
+}
+
+namespace {
+struct PairEntry {
+    void* value;
+    void* other;
+};
+}  // namespace
+
+extern "C" void* sub_140c07010(Struct_140c07010_a1* a1, Struct_140c07010_a2* a2) {
+    char* target = (char*)a2;
+    Struct_140c07010_src* src;
+    if (a1->unk78 <= a2->unk78) {
+        src = (Struct_140c07010_src*)a1;
+    } else {
+        src = (Struct_140c07010_src*)a2;
+        target = (char*)a1;
+    }
+
+    int count = src->unk78;
+    int i = 0;
+    if (count > 0) {
+        PairEntry* entries = (PairEntry*)src->unk70;
+        for (s64 idx = 0; idx < count; ++i, ++idx) {
+            if (entries[idx].other == target) {
+                return entries[i].value;
+            }
+        }
+    }
+    return nullptr;
+}

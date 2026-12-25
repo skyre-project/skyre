@@ -1,0 +1,207 @@
+// name: stbi__parse_huffman_block  // src: GUESS (confidence: medium) (decodes zlib Huffman literals, length/distance pairs and copies output in a stb_image-style zlib sta)
+// sub_1405a4eb0: stbi__parse_huffman_block (zlib Huffman block decoder)
+#include "types/Struct_1405a4eb0.h"
+#include <stdint.h>
+#include <string.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_1405a4eb0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1405a4eb0_self {
+    unsigned char _pad_0[0x818];
+    unsigned char unk818[0x8];  // 818  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1405a4eb0_self) == 0x820, "Struct_1405a4eb0_self layout");
+}
+
+extern "C" long long BSBufferedWriter_Grow(void* a1, void* a2, int a3);  // 1405a7590
+extern "C" int DecodeHuffmanSymbol_a7680(void* a1, void* a2);  // 1405a7680
+
+extern "C" int DAT_1420b406c[];
+extern "C" int DAT_1420b40ec[];
+extern "C" int DAT_1420b4570[];
+extern "C" int DAT_1420b45f0[];
+extern "C" const char* DAT_143211020;
+
+// zs: zlib decoder state; offsets 0x00 read ptr, 0x08 read end, 0x10 bit count, 0x14 bit buffer, 0x18 out ptr, 0x20 out start, 0x28 out end, 0x34 literal table, 0x818 distance table
+extern "C" int sub_1405a4eb0(Struct_1405a4eb0* self /* src: GUESS (medium) */) {
+    char* zout = (char*)self->unk18;
+    for (;;) {
+        int num_bits = self->unk10;
+        unsigned int code_buffer = self->unk14;
+        if (num_bits < 16) {
+            unsigned char* zbuffer_end = (unsigned char*)self->unk08;
+            do {
+                unsigned char* zbuffer = (unsigned char*)self->unk00;
+                unsigned char c;
+                if (zbuffer < zbuffer_end) {
+                    c = *zbuffer;
+                    self->unk00 = zbuffer + 1;
+                } else {
+                    c = 0;
+                }
+                int shift = c << num_bits;
+                num_bits += 8;
+                code_buffer |= shift;
+                self->unk10 = num_bits;
+                self->unk14 = code_buffer;
+            } while (num_bits <= 24);
+        }
+
+        unsigned int fast = *(uint16_t*)((char*)&self->unk34 + 2 * (code_buffer & 0x1FF));
+        int z;
+        if (fast) {
+            unsigned int len = fast >> 9;
+            self->unk14 = code_buffer >> len;
+            z = fast & 0x1FF;
+            self->unk10 = num_bits - len;
+        } else {
+            z = DecodeHuffmanSymbol_a7680(self, &self->unk34);
+        }
+
+        if (z < 256) {
+            if (z < 0) {
+                g_LoadJpegImage_a01a0_ptr = "bad huffman code";
+                return 0;
+            }
+            if ((uintptr_t)zout >= self->unk28) {
+                if (!(int)BSBufferedWriter_Grow(self, zout, 1))
+                    return 0;
+                zout = (char*)self->unk18;
+            }
+            *zout++ = z;
+        } else {
+            if (z == 256) {
+                *(char**)&self->unk18 = zout;
+                return 1;
+            }
+
+            int nb = self->unk10;
+            unsigned int cb = self->unk14;
+            int extra = g_stbi_parse_huffman_block_a4eb0_data_2[z];
+            int len = g_stbi_parse_huffman_block_a4eb0_data[z];
+            unsigned int cb_after;
+            if (extra) {
+                if (nb < extra) {
+                    unsigned char* zbuffer_end = (unsigned char*)self->unk08;
+                    do {
+                        unsigned char* zbuffer = (unsigned char*)self->unk00;
+                        unsigned char c;
+                        if (zbuffer < zbuffer_end) {
+                            c = *zbuffer;
+                            self->unk00 = zbuffer + 1;
+                        } else {
+                            c = 0;
+                        }
+                        int shift = c << nb;
+                        nb += 8;
+                        cb |= shift;
+                        self->unk10 = nb;
+                        self->unk14 = cb;
+                    } while (nb <= 24);
+                }
+                nb -= extra;
+                self->unk10 = nb;
+                cb_after = cb >> extra;
+                self->unk14 = cb_after;
+                len += cb & ((1 << extra) - 1);
+            } else {
+                cb_after = cb;
+            }
+
+            unsigned int cb2;
+            if (nb < 16) {
+                unsigned char* zbuffer_end = (unsigned char*)self->unk08;
+                do {
+                    unsigned char* zbuffer = (unsigned char*)self->unk00;
+                    unsigned char c;
+                    if (zbuffer < zbuffer_end) {
+                        c = *zbuffer;
+                        self->unk00 = zbuffer + 1;
+                    } else {
+                        c = 0;
+                    }
+                    int shift = c << nb;
+                    nb += 8;
+                    cb2 = cb_after | shift;
+                    self->unk10 = nb;
+                    self->unk14 = cb2;
+                    cb_after = cb2;
+                } while (nb <= 24);
+            } else {
+                cb2 = cb_after;
+            }
+
+            unsigned int fast_dist = *(uint16_t*)((char*)((Struct_1405a4eb0_self*)self)->unk818 + 2 * (cb2 & 0x1FF));
+            int d;
+            if (fast_dist) {
+                unsigned int dlen = fast_dist >> 9;
+                self->unk14 = cb2 >> dlen;
+                d = fast_dist & 0x1FF;
+                self->unk10 = nb - dlen;
+            } else {
+                d = DecodeHuffmanSymbol_a7680(self, ((Struct_1405a4eb0_self*)self)->unk818);
+            }
+
+            if (d < 0) {
+                g_LoadJpegImage_a01a0_ptr = "bad huffman code";
+                return 0;
+            }
+
+            int dextra = g_stbi_parse_huffman_block_a4eb0_data_4[d];
+            int dist = g_stbi_parse_huffman_block_a4eb0_data_3[d];
+            if (dextra) {
+                int nb3 = self->unk10;
+                unsigned int cb3 = self->unk14;
+                if (nb3 < dextra) {
+                    unsigned char* zbuffer_end = (unsigned char*)self->unk08;
+                    do {
+                        unsigned char* zbuffer = (unsigned char*)self->unk00;
+                        unsigned char c;
+                        if (zbuffer < zbuffer_end) {
+                            c = *zbuffer;
+                            self->unk00 = zbuffer + 1;
+                        } else {
+                            c = 0;
+                        }
+                        int shift = c << nb3;
+                        nb3 += 8;
+                        cb3 |= shift;
+                        self->unk10 = nb3;
+                        self->unk14 = cb3;
+                    } while (nb3 <= 24);
+                }
+                self->unk10 = nb3 - dextra;
+                self->unk14 = cb3 >> dextra;
+                dist += cb3 & ((1 << dextra) - 1);
+            }
+
+            if (zout - (char*)self->unk20 < (ptrdiff_t)dist) {
+                g_LoadJpegImage_a01a0_ptr = "bad dist";
+                return 0;
+            }
+
+            if ((uintptr_t)(zout + len) > self->unk28) {
+                if (!(int)BSBufferedWriter_Grow(self, zout, len))
+                    return 0;
+                zout = (char*)self->unk18;
+            }
+
+            char* p = zout - dist;
+            if (dist == 1) {
+                char v = *p;
+                if (len) {
+                    do {
+                        *zout++ = v;
+                    } while (--len);
+                }
+            } else {
+                if (len) {
+                    do {
+                        *zout++ = *p++;
+                    } while (--len);
+                }
+            }
+        }
+    }
+}

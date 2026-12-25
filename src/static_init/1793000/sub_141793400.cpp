@@ -1,0 +1,46 @@
+// name: StaticInit_FlushAndDestroyRecordArray  // src: GUESS (confidence: low) (loops 0x48-byte records, calls vtable+0x20 on each holder at +0x38, then tears down the global array)
+// sub_141793400: flush loop over 0x48-byte records at DAT_143220b48 (count DAT_143220b58), then teardown calls.
+#include "public_slots.h"
+#include <windows.h>
+
+namespace {
+// Struct_141793400_rbx: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
+struct Struct_141793400_rbx {
+    unsigned char _pad_0[0x38];
+    void* unk38;                        // 38
+    unsigned char _pad_40[0x8];
+};
+static_assert(sizeof(Struct_141793400_rbx) == 0x48, "Struct_141793400_rbx layout");
+}
+extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
+extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
+extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
+extern "C" void* DAT_143220b48;
+extern "C" unsigned int DAT_143220b58;
+
+extern "C" void sub_141793400(void) {
+  try {
+    Struct_141793400_rbx* rbx = (Struct_141793400_rbx*)DAT_143220b48;
+    if (rbx) {
+      unsigned int n = DAT_143220b58;
+      if (n) {
+        do {
+          void* v4 = rbx->unk38;
+          if (v4) {
+            bool b = v4 != (void*)rbx;
+            ((void (*)(void *, bool))(*(StdFunctionImpl_vtbl**)v4)->DeleteThis)(v4, b);  // class: GUESS (confidence: medium) (read, not recorded)
+            rbx->unk38 = 0;
+          }
+          ++rbx;
+          --n;
+        } while (n);
+      }
+      BSTArrayHeapAllocator_Deallocate((void**)&DAT_143220b48);
+      DAT_143220b58 = 0;
+    }
+    BSTArrayBase_dtor_e0ca0((void*)&DAT_143220b58);
+    BSTArrayHeapAllocator_dtor((void*)&DAT_143220b48);
+  } catch (...) {
+    throw;
+  }
+}

@@ -1,0 +1,42 @@
+// name: `anonymous namespace'::Writer::MemberWriteFlags::MemberWriteFlags  // src: FO4_PDB (order: between 140c6a5b0 and 140c6aa80; bytes partly alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 192, here 175)
+#include <string.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140c6a9d0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140c6a9d0_self {
+    void* unk00;                        // 00
+    int unk08;                          // 08
+    unsigned int unk0C;                 // 0C
+};
+static_assert(sizeof(Struct_140c6a9d0_self) == 0x10, "Struct_140c6a9d0_self layout");
+}
+struct ArrData;
+extern "C" char DAT_1420bce00[];
+extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
+
+extern "C" void* sub_140c6a9d0(Struct_140c6a9d0_self* a1, int a2) {
+    Struct_140c6a9d0_self* self = a1;
+    self->unk0C = 0x80000000u;
+    self->unk00 = 0;
+    self->unk08 = 0;
+    int v4 = (a2 + 7) & ~7;
+    if (v4 > 0) {
+        hkArrayUtil_reserve((void***)hkContainerTempAllocator_s_alloc, (ArrData*)a1, v4, 1);
+    }
+    long long v6 = self->unk08;
+    int d = v4 - (int)v6;
+    if (d > 0)
+        memset((char*)self->unk00 + v6, 0, d);
+    self->unk08 = v4;
+    int cap = (int)self->unk0C & 0x3fffffff;
+    if (cap < a2) {
+        int c2 = cap * 2;
+        int cnt = a2;
+        if (a2 < c2)
+            cnt = c2;
+        hkArrayUtil_reserve((void***)hkContainerTempAllocator_s_alloc, (ArrData*)a1, cnt, 1);
+    }
+    self->unk08 = a2;
+    return a1;
+}

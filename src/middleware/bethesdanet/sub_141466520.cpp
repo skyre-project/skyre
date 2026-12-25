@@ -1,0 +1,101 @@
+// name: InitJob::Start  // src: GUESS (confidence: low) (the text "InitJob was aborted before starting" is in this function; the object at +0x18 takes the callback)
+// sub_141466520: starts the InitJob step. If the job was aborted before it started, it fails the operation with the text
+// "InitJob was aborted before starting" and releases the text; otherwise it builds the step's callback and hands it to
+// the object at +0x18 through that object's first virtual slot.
+
+#include <cstddef>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_141466520_job: the job fields this function uses (unk<offset>); src: SHAPE (class not known)
+struct Struct_141466520_job {
+    unsigned char _pad_0[0x11];
+    unsigned char aborted;  // 11  src: GUESS (confidence: medium) (nonzero: the job was aborted before it started)
+    unsigned char _pad_12[0x6];
+    void* unk18;  // 18  object whose vtable slot 0 takes the callback; its address is used
+    unsigned char _pad_20[0x138];
+    void* unk158;  // 158 address used as the first argument of sub_14145f2b0
+    unsigned char _pad_160[0x20];
+    void* unk180;  // 180 begin of a 16-bit text
+    unsigned char _pad_188[0x8];
+    void* unk190;  // 190 end of that text
+    unsigned char _pad_198[0x8];
+    unsigned char unk1A0[0x20];  // 1A0 inline buffer the text falls back to
+    unsigned char _pad_1C0[0x200];
+    unsigned short unk3C0;  // 3C0 address used as the key argument
+};
+static_assert(offsetof(Struct_141466520_job, aborted) == 0x11, "Struct_141466520_job aborted");
+static_assert(offsetof(Struct_141466520_job, unk18) == 0x18, "Struct_141466520_job unk18");
+static_assert(offsetof(Struct_141466520_job, unk158) == 0x158, "Struct_141466520_job unk158");
+static_assert(offsetof(Struct_141466520_job, unk180) == 0x180, "Struct_141466520_job unk180");
+static_assert(offsetof(Struct_141466520_job, unk190) == 0x190, "Struct_141466520_job unk190");
+static_assert(offsetof(Struct_141466520_job, unk1A0) == 0x1A0, "Struct_141466520_job unk1A0");
+static_assert(offsetof(Struct_141466520_job, unk3C0) == 0x3C0, "Struct_141466520_job unk3C0");
+
+// Struct_141466520_text: the message object passed to Operation::Fail; src: SHAPE (class not known)
+struct Struct_141466520_text {
+    void* unk00;                        // 00  owned buffer, released through DAT_143356370
+    unsigned long long unk08;           // 08
+    unsigned long long unk10;           // 10
+    unsigned long long unk18;           // 18
+    unsigned char unk20;                // 20
+};
+static_assert(offsetof(Struct_141466520_text, unk20) == 0x20, "Struct_141466520_text unk20");
+
+// Struct_141466520_callback: the continuation handed to the object at +0x18; src: SHAPE (class not known)
+struct Struct_141466520_callback {
+    unsigned long long unk00;           // 00  result of sub_14145f2b0
+    void (*unk08)(void*);               // 08  sub_14145d100
+    unsigned long long unk10;           // 10  0xFFFFFFFFFFFFFFFE
+    unsigned long long unk18;           // 18
+    unsigned long long unk20;           // 20
+};
+static_assert(sizeof(Struct_141466520_callback) == 0x28, "Struct_141466520_callback layout");
+
+__forceinline void** VTable(void* object) { return *(void***)object; }
+}  // namespace
+
+extern "C" const char DAT_141b1cf60[];
+extern "C" void* DAT_143356368;
+extern "C" void* DAT_143356370;
+
+extern "C" unsigned long long bnet_StringLength(const char* text);  // 14128eb90: src: GUESS (high) (string length)
+extern "C" void FixedString_512_Append(void* text, const char* chars, unsigned long long length);  // 1413049c0: src: GUESS (medium) (appends chars to the text)
+extern "C" unsigned long long sub_14146a160(void* self, unsigned long long error, void* message);  // src: GUESS (low) (Operation::Fail)
+extern "C" unsigned long long sub_14145f2b0(void* owner, void** name, const void* key, unsigned long long* extra, void** job);  // src: GUESS (low) (builds the step's handle)
+extern "C" void bnet_DeleteObject_5d100(void* p);  // 14145d100: src: GUESS (low) (invoke of the callback)
+
+extern "C" unsigned long long sub_141466520(Struct_141466520_job* self /* src: GUESS (high) */) {
+    Struct_141466520_callback callback;
+    callback.unk10 = 0xFFFFFFFFFFFFFFFEull;
+
+    if (self->aborted) {
+        Struct_141466520_text text;
+        text.unk00 = nullptr;
+        text.unk08 = 0;
+        text.unk10 = 0;
+        text.unk18 = 0;
+        text.unk20 = 0;
+        unsigned long long length = bnet_StringLength(DAT_141b1cf60);
+        FixedString_512_Append(&text, DAT_141b1cf60, length);
+        unsigned long long result = sub_14146a160(self, 0x2000000000012ull, &text);
+        if (text.unk00 && g_bnet_ModDetails_dtor_pItem) {
+            result = (unsigned long long)g_bnet_ModDetails_dtor_ptr;
+            if (g_bnet_ModDetails_dtor_ptr)
+                return ((unsigned long long (*)(void*))g_bnet_ModDetails_dtor_ptr)(text.unk00);
+        }
+        return result;
+    }
+
+    void* name = self->unk180;
+    long long span = (unsigned long long)self->unk190 - (unsigned long long)self->unk180;
+    if ((span >> 1) == 0)
+        name = self->unk1A0;
+    void* job = self;
+    unsigned long long extra = 0;
+    callback.unk00 = sub_14145f2b0(&self->unk158, &name, &self->unk3C0, &extra, &job);
+    callback.unk08 = bnet_DeleteObject_5d100;
+    callback.unk18 = 0;
+    callback.unk20 = 0;
+    return ((unsigned long long (*)(void*, void*))VTable(&self->unk18)[0])(&self->unk18, &callback);
+}

@@ -1,0 +1,25 @@
+// name: std::_Uninitialized_copy<0x5A8>  // src: GUESS (confidence: high) (for each 0x5A8-byte record in [a2,a3), call bnet::AccountRecord::AccountRecord(dst, rec) and advance dst; returns the advanced dst)
+// sub_141268ba0: for each 0x5A8-byte record in [a2,a3), call sub_14126d710(dst, rec) and advance dst; returns the advanced dst.
+#include <windows.h>
+
+extern "C" void sub_14126d710(void* dst, void* src);
+
+namespace {
+struct ArrGuard {
+    char* begin;
+    char* cur;
+    void* owner;
+    __forceinline ArrGuard(char* b, char* c, void* o) : begin(b), cur(c), owner(o) {}
+    ~ArrGuard() {}
+};
+}
+
+extern "C" char* sub_141268ba0(void* a1, char* a2, char* a3, char* object /* src: GUESS (low) */) {
+    ArrGuard g(object, object, a1);
+    for (char* i = a2; i != a3; i += 0x5a8) {
+        sub_14126d710(object, i);
+        object += 0x5a8;
+        g.cur = object;
+    }
+    return object;
+}

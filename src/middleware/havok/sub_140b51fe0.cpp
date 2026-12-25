@@ -1,0 +1,30 @@
+// name: hkpHingeLimitsData::~hkpHingeLimitsData  // src: EXE (RTTI: slot 0 of hkpHingeLimitsData's vtable, the deleting destructor)
+#include "types/hkpHingeLimitsData.h"
+#include "types/hkMemoryAllocator.h"
+#include "types/hkMemoryRouter.h"
+#include "global_names.h"  // global names
+extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long);
+extern "C" unsigned int DAT_14325a844;
+extern "C" char DAT_141820b98[];
+extern "C" void crt_global_delete();  // 141177a80
+
+extern "C" hkpHingeLimitsData* sub_140b51fe0(hkpHingeLimitsData* a1, char a2) {
+    *(void**)a1 = hkBaseObject_vftable;
+    if ((a2 & 1) == 0)
+        return a1;
+    if ((a2 & 4) != 0) {
+        ((void (*)(void*, unsigned int))crt_global_delete)(a1, 0xB0);
+        return a1;
+    } else {
+        unsigned short w = a1->memSizeAndFlags;
+        unsigned int v4;
+        if (w == 0xFFFF)
+            v4 = 0xB0;
+        else
+            v4 = w;
+        hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        hkMemoryAllocator* obj = tls->heap;
+        obj->blockFree(a1, v4);
+        return a1;
+    }
+}

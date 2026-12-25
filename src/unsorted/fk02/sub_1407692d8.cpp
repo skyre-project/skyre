@@ -1,0 +1,9 @@
+// name: PlayerCharacter::~PlayerCharacter`adjustor{712}'  // src: COMMONLIB (slot 0 of PlayerCharacter's vtable for its +0x2c8 subobject (RTTI); adjustor thunk: this-0x2c8 then jmp sub_140769500 = PlayerCharacter::~PlayerCharacter; target named by COMMONLIB [vtable slot 0x0: ~PlayerCharacter[] override])
+// sub_1407692d8: adjustor thunk (-0x2C8) to sub_140769500
+#include "types/PlayerCharacter.h"
+struct PlayerCharacter;
+extern "C" PlayerCharacter* PlayerCharacter_dtor_69500(PlayerCharacter* a1, char a2);  // 140769500
+
+extern "C" PlayerCharacter* sub_1407692d8(char* a1, char a2) {
+    return PlayerCharacter_dtor_69500((PlayerCharacter*)(a1 - 0x2C8), a2);
+}

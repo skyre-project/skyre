@@ -1,0 +1,79 @@
+// name: std_map_FindOrInsertUnique  // src: GUESS (confidence: medium) (lower_bound walk on key *a3, returns existing node or inserts with hint, pair-style result)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_140115d20: std::map lower_bound on *a3; returns existing node (flag 0) or inserts via hint (flag 1).
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140115d20_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140115d20_v7 {
+    unsigned char _pad_0[0x20];
+    unsigned long long unk20;           // 20
+};
+static_assert(sizeof(Struct_140115d20_v7) == 0x28, "Struct_140115d20_v7 layout");
+}
+
+namespace {
+// Struct_140115d20_DAT_14369ad38: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140115d20_DAT_14369ad38 {
+    unsigned char _pad_0[0x8];
+    char* unk08;                        // 08
+};
+static_assert(sizeof(Struct_140115d20_DAT_14369ad38) == 0x10, "Struct_140115d20_DAT_14369ad38 layout");
+}
+
+namespace {
+// Struct_140115d20_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140115d20_v4 {
+    unsigned char _pad_0[0x20];
+    unsigned long long unk20;           // 20
+};
+static_assert(sizeof(Struct_140115d20_v4) == 0x28, "Struct_140115d20_v4 layout");
+}
+
+namespace {
+// Struct_140115d20_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140115d20_v5 {
+    char* unk00;                        // 00
+    unsigned char _pad_8[0x8];
+    char* unk10;                        // 10
+    unsigned char _pad_18[0x8];
+    unsigned long long unk20;           // 20
+};
+static_assert(sizeof(Struct_140115d20_v5) == 0x28, "Struct_140115d20_v5 layout");
+}
+struct Node;
+extern "C" char* StringInternMap_CreateNode(void* a, void* b, long long** c);  // 140116010
+extern "C" Node** MapU64_InsertHint(void* a1, Node** out, Node* where, unsigned long long* key, Node* nn);  // 140116050
+extern "C" char* DAT_14369ad38;
+
+extern "C" void* sub_140115d20(void* a1, char* out /* src: GUESS (medium) */, unsigned long long* keyPtr /* src: GUESS (medium) */) {
+    Struct_140115d20_v4* v4;
+    Struct_140115d20_v5* unk08;
+    void* insertPos;
+    v4 = (Struct_140115d20_v4*)g_pNode_3;
+    unk08 = (Struct_140115d20_v5*)((Struct_140115d20_DAT_14369ad38*)g_pNode_3)->unk08;
+    if (((char*)unk08)[0x19])
+        goto LABEL_10;
+    a1 = (void*)*keyPtr;
+    do {
+        if (unk08->unk20 >= (unsigned long long)a1) {
+            v4 = (Struct_140115d20_v4*)(char*)unk08;
+            unk08 = (Struct_140115d20_v5*)unk08->unk00;
+        } else {
+            unk08 = (Struct_140115d20_v5*)unk08->unk10;
+        }
+    } while (!((char*)unk08)[0x19]);
+    if ((char*)v4 == g_pNode_3 || (unsigned long long)a1 < v4->unk20) {
+LABEL_10:
+        insertPos = keyPtr;
+        Struct_140115d20_v7* newNode = (Struct_140115d20_v7*)StringInternMap_CreateNode(a1, g_pNode_3, (long long**)&insertPos);
+        MapU64_InsertHint(a1, (Node**)&insertPos, (Node*)v4, (unsigned long long*)&newNode->unk20, (Node*)newNode);
+        *(void**)out = insertPos;
+        out[8] = 1;
+        return out;
+    } else {
+        *(char**)out = (char*)v4;
+        out[8] = 0;
+        return out;
+    }
+}

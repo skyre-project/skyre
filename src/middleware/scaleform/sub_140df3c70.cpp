@@ -1,0 +1,12 @@
+// name: GFxLogBase<GFxLoaderImpl>::`scalar deleting destructor'  // src: GUESS (confidence: medium) (sets the base vtable 141a3be28 and frees 8 bytes with bit 0 of the flags)
+// sub_140df3c70: scalar deleting dtor; sets vtable, frees 8-byte object if (flags & 1), returns this
+#include "types/GVClass_141a3be28.h"
+extern "C" void operator_delete_sized();  // 1415a743c
+extern "C" char DAT_141a3be28[];
+
+extern "C" void** sub_140df3c70(GVClass_141a3be28* a1 /* src: EXE (the objects of vtable 141a3be28 this stores) */, char a2) {
+    a1->__vftable = DAT_141a3be28;
+    if ((a2 & 1) != 0)
+        ((void (*)(void**, int))operator_delete_sized)((void**)a1, 8);
+    return (void**)a1;
+}

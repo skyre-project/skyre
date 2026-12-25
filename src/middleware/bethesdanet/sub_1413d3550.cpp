@@ -1,0 +1,35 @@
+// name: FixedString::FixedString_Move_1413d3550  // src: GUESS (confidence: medium) (clears the string, takes the text of the other over and clears it there)
+#include <windows.h>
+
+namespace {
+// Struct_1413d3550_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1413d3550_a1 {
+    unsigned char _pad_0[0x8];
+    unsigned long long unk08;           // 08
+    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1413d3550_a1) == 0x18, "Struct_1413d3550_a1 layout");
+}
+
+namespace {
+// Struct_1413d3550_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1413d3550_a2 {
+    unsigned char _pad_0[0x8];
+    unsigned long long unk08;           // 08
+    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1413d3550_a2) == 0x18, "Struct_1413d3550_a2 layout");
+}
+extern "C" void FixedString_Append_79590(void* dst, void* src, unsigned long long n);  // 141379590
+extern "C" void* sub_1413d3550(Struct_1413d3550_a1* a1, Struct_1413d3550_a2* a2) {
+    try {
+        a1->unk08 = 0;
+        *(char*)&a1->unk10 = 0;
+        FixedString_Append_79590(a1, &a2->unk10, a2->unk08);
+        a2->unk08 = 0;
+        *(char*)&a2->unk10 = 0;
+        return a1;
+    } catch (...) {
+        throw;
+    }
+}

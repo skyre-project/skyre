@@ -1,0 +1,9 @@
+// name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorChildSelector<ValueChildSelector> >::Update  // src: COMMONLIB (slot 0x4 of CombatBehaviorTreeNode: virtual void Update(CombatBehaviorThread* a_thread) { a_thread->Ascend; class CombatBehaviorTreeNodeObjectBase<CombatBehaviorChildSelector<ValueChildSelector> > by the exe's RTTI, vtbl_141958bb0+0x20)
+// sub_14087d980: tail-call sub_140872fa0 on the per-thread pointer at TLS +0x6a0.
+
+extern "C" __declspec(thread) char* core_tls6a0;
+extern "C" void CombatBehaviorThread_Ascend(char* a);  // 140872fa0
+
+extern "C" void sub_14087d980() {
+    CombatBehaviorThread_Ascend(core_tls6a0);
+}

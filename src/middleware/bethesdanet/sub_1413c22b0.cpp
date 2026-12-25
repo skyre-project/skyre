@@ -1,0 +1,16 @@
+// name: bnet::Account::ExternalServiceRetrieveAccountRequest::Base::~Base  // src: GUESS (confidence: medium) (sets the vtable 141b07f28, releases the kept answer and destroys the base request; class named after the one behind it, ExternalServiceRetrieveAccountRequest)
+// sub_1413c22b0: destructor; clears vptr-slot callback, runs member dtor, tail-calls base dtor.
+#include "types/Struct_141328320.h"
+extern "C" void bnet_TextBuffers_Clear(void** self);  // 14128b600
+extern "C" void bnet_Request_dtor_283c0(char* self);  // 1413283c0
+extern "C" char DAT_141b07f28[];
+
+extern "C" void sub_1413c22b0(Struct_141328320* a1) {
+    a1->unk00 = DAT_141b07f28;
+    void (*fn)(void*) = *(void (**)(void*))(&a1->unk23030);
+    if (fn)
+        fn(a1->unk23028);
+    a1->unk23028 = 0;
+    bnet_TextBuffers_Clear((void**)&a1->unk21FB8);
+    return bnet_Request_dtor_283c0((char*)a1);
+}

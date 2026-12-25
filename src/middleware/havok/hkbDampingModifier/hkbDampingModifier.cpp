@@ -1,0 +1,123 @@
+// hkbDampingModifier: the methods of the class, one per function of the original (docs/code-layout.md).
+// Layout: types/hkbDampingModifier.h
+#include "types/hkbDampingModifier.h"
+#include <stdint.h>
+#include <intrin.h>
+namespace {
+// Struct_140b07130_a1_2: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140b07130_a1_2 {
+    unsigned char _pad_0[0x80];
+    float unk80;  // 80
+    unsigned char _pad_84[0xC];
+    float unk90;  // 90
+    unsigned char _pad_94[0xC];
+    float unkA0;  // A0
+};
+static_assert(sizeof(Struct_140b07130_a1_2) == 0xA4, "Struct_140b07130_a1_2 layout");
+}
+namespace {
+// Struct_140b07130_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140b07130_a1 {
+    unsigned char _pad_0[0x64];
+    unsigned int unk64;  // 64
+    unsigned char _pad_68[0x48];
+    unsigned long long unkB0;  // B0
+};
+static_assert(sizeof(Struct_140b07130_a1) == 0xB8, "Struct_140b07130_a1 layout");
+}
+namespace {
+// Struct_140b07280_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140b07280_a1 {
+    unsigned char _pad_0[0x64];
+    unsigned int unk64;  // 64
+    unsigned char _pad_68[0x18];
+    unsigned char unk80[0x10];          // 80  src: SHAPE (embedded object: address only)
+    unsigned char unk90[0x10];          // 90  src: SHAPE (embedded object: address only)
+    unsigned char unkA0[0x10];          // A0  src: SHAPE (embedded object: address only)
+    unsigned int unkB0;                 // B0
+    unsigned int unkB4;                 // B4
+};
+static_assert(sizeof(Struct_140b07280_a1) == 0xB8, "Struct_140b07280_a1 layout");
+}
+namespace {
+// Struct_140b07280_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140b07280_a2 {
+    unsigned char _pad_0[0x10];
+    unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
+    unsigned char unk20[0x10];          // 20  src: SHAPE (embedded object: address only)
+    unsigned char unk30[0x10];          // 30  src: SHAPE (embedded object: address only)
+    unsigned int unk40;                 // 40
+    unsigned int unk44;                 // 44
+    unsigned int unk48;                 // 48
+};
+static_assert(sizeof(Struct_140b07280_a2) == 0x4C, "Struct_140b07280_a2 layout");
+}
+namespace {
+// Struct_140b072c0_dst: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140b072c0_dst {
+    unsigned char _pad_0[0x64];
+    unsigned int unk64;  // 64
+    unsigned char _pad_68[0x18];
+    unsigned char unk80[0x10];          // 80  src: SHAPE (embedded object: address only)
+    unsigned char unk90[0x10];          // 90  src: SHAPE (embedded object: address only)
+    unsigned char unkA0[0x10];          // A0  src: SHAPE (embedded object: address only)
+    unsigned int unkB0;                 // B0
+    unsigned int unkB4;                 // B4
+};
+static_assert(sizeof(Struct_140b072c0_dst) == 0xB8, "Struct_140b072c0_dst layout");
+}
+namespace {
+// Struct_140b072c0_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140b072c0_src {
+    unsigned char _pad_0[0x10];
+    unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
+    unsigned char unk20[0x10];          // 20  src: SHAPE (embedded object: address only)
+    unsigned char unk30[0x10];          // 30  src: SHAPE (embedded object: address only)
+    unsigned int unk40;                 // 40
+    unsigned int unk44;                 // 44
+    unsigned int unk48;                 // 48
+};
+static_assert(sizeof(Struct_140b072c0_src) == 0x4C, "Struct_140b072c0_src layout");
+}
+
+// sub_140b07130  name: hkbDampingModifier::Activate  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x4 of hkbNode; the name our header has for it from CommonLib; LE: activate)
+// sub_140b07130: clears fields at +0x64 and +0x80..+0xB7, returns 0
+uint64_t hkbDampingModifier::Activate_140b07130() {
+    SKD_FN(140b07130);
+    Struct_140b07130_a1* a1 = (Struct_140b07130_a1*)this;
+    __m128 zero = _mm_setzero_ps();
+    a1->unk64 = 0;
+    _mm_store_ps(&((Struct_140b07130_a1_2*)a1)->unk80, zero);
+    a1->unkB0 = 0;
+    _mm_store_ps(&((Struct_140b07130_a1_2*)a1)->unk90, zero);
+    _mm_store_ps(&((Struct_140b07130_a1_2*)a1)->unkA0, zero);
+    return 0;
+}
+
+// sub_140b07280  name: hkbDampingModifier::getInternalState  // src: LE_MAP (?getInternalState@hkbDampingModifier@@UBEXAAVhkReferencedObject@@@Z, matched by vtable slot 0xe of hkbDampingModifier)
+// sub_140b07280: copies 3 aligned xmmwords (+0x80..+0xAF) and 3 dwords (+0x64, +0xB0, +0xB4) to dst (+0x10..+0x48)
+void hkbDampingModifier::getInternalState_140b07280(void* a2__p) {
+    SKD_FN(140b07280);
+    const Struct_140b07280_a1* a1 = (const Struct_140b07280_a1*)this;
+    Struct_140b07280_a2* a2 = (Struct_140b07280_a2*)a2__p;
+    (*(__m128*)&a2->unk10) = *(const __m128*)&a1->unk80;
+    (*(__m128*)&a2->unk20) = *(const __m128*)&a1->unk90;
+    (*(__m128*)&a2->unk30) = *(const __m128*)&a1->unkA0;
+    a2->unk40 = a1->unk64;
+    a2->unk44 = a1->unkB0;
+    a2->unk48 = a1->unkB4;
+}
+
+// sub_140b072c0  name: hkbDampingModifier::setInternalState  // src: LE_MAP (?setInternalState@hkbDampingModifier@@UAEXABVhkReferencedObject@@@Z, matched by vtable slot 0x10 of hkbDampingModifier)
+// sub_140b072c0: copies transform/bound vectors and three 32-bit fields from source to target
+void hkbDampingModifier::setInternalState_140b072c0(void* src__p) {
+    SKD_FN(140b072c0);
+    Struct_140b072c0_dst* dst = (Struct_140b072c0_dst*)this;
+    const Struct_140b072c0_src* src = (const Struct_140b072c0_src*)src__p;
+    (*(__m128*)&dst->unk80) = *(const __m128*)&src->unk10;
+    (*(__m128*)&dst->unk90) = *(const __m128*)&src->unk20;
+    (*(__m128*)&dst->unkA0) = *(const __m128*)&src->unk30;
+    dst->unk64 = src->unk40;
+    dst->unkB0 = src->unk44;
+    dst->unkB4 = src->unk48;
+}

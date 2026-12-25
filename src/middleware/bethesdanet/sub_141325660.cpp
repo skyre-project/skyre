@@ -1,0 +1,26 @@
+// name: bnet::Entitlements::NewRequest_141325660  // src: GUESS (confidence: low) (makes a new request by sub_1413cd9f0)
+// locals: src: GUESS (confidence: medium) (named from their use)
+#include <intrin.h>
+#include "global_names.h"  // global names
+extern "C" void* DAT_143356368;
+extern "C" long long bnet_Entitlements_SearchRequest_ctor_cd9f0(void*, void*, long long, long long);  // 1413cd9f0
+extern "C" long long sub_141325660(long long* a1, long long a2, long long a3) {
+    struct Pair {
+        long long p;
+        long long q;
+    };
+    void* (*alloc)(unsigned int) = (void* (*)(unsigned int))g_bnet_ModDetails_dtor_pItem;
+    void* memory = alloc(0x23040);
+    long long controlBlock = a1[1];
+    Pair pair;
+    pair.p = 0;
+    pair.q = 0;
+    if (controlBlock) {
+        _InterlockedIncrement((volatile long*)(controlBlock + 8));
+        controlBlock = a1[1];
+    }
+    long long sessionObject = *a1;
+    pair.q = controlBlock;
+    pair.p = sessionObject;
+    return bnet_Entitlements_SearchRequest_ctor_cd9f0(memory, &pair, a2, a3);
+}

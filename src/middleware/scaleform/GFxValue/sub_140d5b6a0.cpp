@@ -1,0 +1,28 @@
+// name: GASMovieClipObject::ActsAsButton  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.875; declared bool GASMovieClipObject::ActsAsButton(void)const)
+// sub_140d5b6a0: linked-list walk over +0x30 nodes with vfunc(+0x20) == 0xB search; returns 1/0 per flags.
+#include "types/GASMovieClipObject.h"
+#include "types/Struct_140d5b6a0.h"
+
+extern "C" char sub_140d5b6a0(GASMovieClipObject* self) {
+    Struct_140d5b6a0* i = (Struct_140d5b6a0*)self;
+    if (self->ButtonEventMask == 0) {
+        for (;;) {
+            if (i->unk72 != 0)
+                break;
+            char** v2 = (char**)&i->unk30;
+            i = (Struct_140d5b6a0*)i->unk30;
+            for (;;) {
+                if (!i)
+                    return 0;
+                char* obj = *(char**)v2 + 0x20;
+                if ((*(unsigned int (**)(void*))(*(char**)obj + 0x10))(obj) == 0xB)
+                    break;
+                i = (Struct_140d5b6a0*)i->unk30;
+            }
+            if (i->unk70 == 0)
+                continue;
+            break;
+        }
+    }
+    return 1;
+}

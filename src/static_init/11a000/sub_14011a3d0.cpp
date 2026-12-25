@@ -1,0 +1,23 @@
+// name: InitTwoSubobjects  // src: GUESS (confidence: low) (calls two sub-initializers on this and this+0x10, returns this; owning class unknown)
+// sub_14011a3d0: calls sub_140ce0cb0(this) then sub_140ce0970(this+0x10), returns this.
+
+namespace {
+// Struct_14011a3d0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14011a3d0_a1 {
+    unsigned char _pad_0[0x10];
+    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_14011a3d0_a1) == 0x18, "Struct_14011a3d0_a1 layout");
+}
+extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
+extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
+
+extern "C" char* sub_14011a3d0(Struct_14011a3d0_a1* a1) {
+  try {
+    BSTArrayHeapAllocator_ctor((char*)a1);
+    BSTArrayBase_ctor((char*)&a1->unk10);
+  } catch (...) {
+    throw;
+  }
+  return (char*)a1;
+}

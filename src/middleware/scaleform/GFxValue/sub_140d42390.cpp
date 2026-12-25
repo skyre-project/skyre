@@ -1,0 +1,211 @@
+// name: GFxMovieRoot::AddLoadQueueEntryMT  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.874, 6 matched callees agree; declared void GFxMovieRoot::AddLoadQueueEntryMT(GFxLoadQueueEntry *))
+// sub_140d42390: creates the display/timeline node for record a2 according to its kind flags (+8: 4, 8, 0x10, else),
+// allocating the node from the owner's heap (a1+0x38, vslot 0x50), flags any matching existing sibling in the
+// list at a1+0x2bd8 (+0xc8 = 1), numbers a2 (+0x70) and appends the node to the list. Failure -> sub_140d40be0(a2, 1).
+#include "types/GFxMovieRoot.h"
+#include "types/Struct_140d3db60.h"
+#include "types/GFxLoadQueueEntryMT_LoadMovie.h"
+
+namespace {
+// Struct_140d42390_unk20: the fields this code uses; src: SHAPE (2 accesses, class not known)
+struct Struct_140d42390_unk20 {
+    unsigned char _pad_0[0x78];
+    signed char unk78;  // 78
+    unsigned char _pad_79[0x27];
+    signed char unkA0;  // A0
+    unsigned char _pad_A1[0x27];
+    unsigned char unkC8[0x8];  // C8
+};
+}
+
+namespace {
+// Struct_140d42390_n: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140d42390_n {
+    unsigned char _pad_0[0x8];
+    char* unk08;  // 08
+    unsigned char _pad_10[0x10];
+    char* unk20;  // 20
+};
+static_assert(sizeof(Struct_140d42390_n) == 0x28, "Struct_140d42390_n layout");
+}
+
+namespace {
+// Struct_140d42390_result: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140d42390_result {
+    unsigned char _pad_0[0x8];
+    long long unk08;  // 08
+};
+static_assert(sizeof(Struct_140d42390_result) == 0x10, "Struct_140d42390_result layout");
+}
+
+namespace {
+// Struct_140d42390_tail: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140d42390_tail {
+    unsigned char _pad_0[0x8];
+    long long unk08;  // 08
+};
+static_assert(sizeof(Struct_140d42390_tail) == 0x10, "Struct_140d42390_tail layout");
+}
+
+namespace {
+// Struct_140d42390_v25: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140d42390_v25 {
+    unsigned char _pad_0[0x18];
+    long long unk18;  // 18
+};
+static_assert(sizeof(Struct_140d42390_v25) == 0x20, "Struct_140d42390_v25 layout");
+}
+
+namespace {
+// Struct_140d42390_v26: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140d42390_v26 {
+    unsigned char _pad_0[0x18];
+    long long unk18;  // 18
+};
+static_assert(sizeof(Struct_140d42390_v26) == 0x20, "Struct_140d42390_v26 layout");
+}
+
+namespace {
+// Struct_140d42390_v23: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140d42390_v23 {
+    unsigned char _pad_0[0x18];
+    int unk18;  // 18
+    unsigned char _pad_1C[0x4];
+    void* unk20;  // 20
+};
+static_assert(sizeof(Struct_140d42390_v23) == 0x28, "Struct_140d42390_v23 layout");
+}
+
+namespace {
+// Struct_140d42390_v24: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140d42390_v24 {
+    unsigned char _pad_0[0x18];
+    int unk18;  // 18
+    unsigned char _pad_1C[0x4];
+    void* unk20;  // 20
+    unsigned char _pad_28[0xA0];
+    char unkC8;  // C8
+    unsigned char _pad_C9[0x7];
+};
+static_assert(sizeof(Struct_140d42390_v24) == 0xD0, "Struct_140d42390_v24 layout");
+}
+
+namespace {
+// Struct_140d42390_v6_unk20: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_140d42390_v6::unk20; class not known)
+struct Struct_140d42390_v6_unk20 {
+    unsigned char _pad_0[0x78];
+    unsigned char unk78[0x28];          // 78  src: SHAPE (embedded object: address only)
+    unsigned char unkA0[0x8];           // A0  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140d42390_v6_unk20) == 0xA8, "Struct_140d42390_v6_unk20 layout");
+}
+
+namespace {
+// Struct_140d42390_v6: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140d42390_v6 {
+    unsigned char _pad_0[0x10];
+    void* unk10;  // 10
+    unsigned char _pad_18[0x8];
+    Struct_140d42390_v6_unk20* unk20;  // 20
+};
+static_assert(sizeof(Struct_140d42390_v6) == 0x28, "Struct_140d42390_v6 layout");
+}
+extern "C" long long GFxLoadStates_delete_40be0(void* a2, int fail);  // 140d40be0
+extern "C" void* GFxLoadQueueEntryMT_LoadVars_ctor(void* mem, void* a2, void* a1);  // 140d3e040
+extern "C" void* GFxLoadQueueEntryMT_LoadXML_ctor(void* mem, Struct_140d3db60* a2, void* a1);  // 140d3e230
+extern "C" void* GFxLoadQueueEntryMT_LoadCSS_ctor(void* mem, Struct_140d3db60* a2, void* a1);
+extern "C" GFxLoadQueueEntryMT_LoadMovie* GFxLoadQueueEntryMT_LoadMovie_ctor(void* mem, Struct_140d3db60* a2, GFxMovieRoot* a1);
+extern "C" void* GString_GetLength(void* p);  // 140cfeb40
+extern "C" long long GASValue_ToObject(void* p, void* q);  // 140d0e3b0
+
+static __forceinline void* heapAlloc(char* a1, int size) {
+    char* h = *(char**)&(void*)((GFxMovieRoot*)a1)->pHeap;
+    return (*(void* (**)(char*, int, int))(*(char**)h + 0x50))(h, size, 0);
+}
+
+extern "C" long long sub_140d42390(GFxMovieRoot* a1, Struct_140d3db60* a2) {
+    unsigned flags = a2->unk08;
+    Struct_140d42390_v6* v6;
+    if (flags & 4) {
+        void* m = heapAlloc((char*)a1, 0x38);
+        if (!m)
+            return GFxLoadStates_delete_40be0(a2, 1);
+        v6 = (Struct_140d42390_v6*)GFxLoadQueueEntryMT_LoadVars_ctor(m, a2, a1);
+    } else if (flags & 8) {
+        if (!GString_GetLength(&a2->unk10))
+            return GFxLoadStates_delete_40be0(a2, 1);
+        void* m = heapAlloc((char*)a1, 0x38);
+        if (!m)
+            return GFxLoadStates_delete_40be0(a2, 1);
+        v6 = (Struct_140d42390_v6*)GFxLoadQueueEntryMT_LoadXML_ctor(m, a2, a1);
+        if (!v6)
+            return GFxLoadStates_delete_40be0(a2, 1);
+        if (GASValue_ToObject(&v6->unk20->unk78, 0)) {
+            long long id = GASValue_ToObject(&v6->unk20->unk78, 0);
+            for (Struct_140d42390_n* n = (Struct_140d42390_n*)(GFxLoadQueueEntryMT_LoadMovie*)a1->pLoadQueueMTHead; n; n = (Struct_140d42390_n*)n->unk08) {
+                char* o = n->unk20;
+                char c = *(char*)&((Struct_140d42390_unk20*)o)->unk78;
+                if (c && c != 0xA && id == GASValue_ToObject((char*)&((Struct_140d42390_unk20*)o)->unk78, 0))
+                    *((char*)&((Struct_140d42390_unk20*)o)->unkC8[0]) = 1;
+            }
+        }
+    } else if (flags & 0x10) {
+        if (!GString_GetLength(&a2->unk10))
+            return GFxLoadStates_delete_40be0(a2, 1);
+        void* m = heapAlloc((char*)a1, 0x38);
+        if (!m)
+            return GFxLoadStates_delete_40be0(a2, 1);
+        v6 = (Struct_140d42390_v6*)GFxLoadQueueEntryMT_LoadCSS_ctor(m, a2, a1);
+        if (!v6)
+            return GFxLoadStates_delete_40be0(a2, 1);
+        if (GASValue_ToObject(&v6->unk20->unkA0, 0)) {
+            long long id = GASValue_ToObject(&v6->unk20->unkA0, 0);
+            for (Struct_140d42390_n* n = (Struct_140d42390_n*)(GFxLoadQueueEntryMT_LoadMovie*)a1->pLoadQueueMTHead; n; n = (Struct_140d42390_n*)n->unk08) {
+                char* o = n->unk20;
+                char c = *(char*)&((Struct_140d42390_unk20*)o)->unkA0;
+                if (c && c != 0xA && id == GASValue_ToObject((char*)&((Struct_140d42390_unk20*)o)->unkA0, 0))
+                    *((char*)&((Struct_140d42390_unk20*)o)->unkC8[0]) = 1;
+            }
+        }
+    } else {
+        void* m = heapAlloc((char*)a1, 0x58);
+        if (!m)
+            return GFxLoadStates_delete_40be0(a2, 1);
+        v6 = (Struct_140d42390_v6*)GFxLoadQueueEntryMT_LoadMovie_ctor(m, a2, a1);
+        if (!v6)
+            return GFxLoadStates_delete_40be0(a2, 1);
+        for (Struct_140d42390_n* n = (Struct_140d42390_n*)(GFxLoadQueueEntryMT_LoadMovie*)a1->pLoadQueueMTHead; n; n = (Struct_140d42390_n*)n->unk08) {
+            Struct_140d42390_v23* v23 = (Struct_140d42390_v23*)v6->unk20;
+            Struct_140d42390_v24* v24 = (Struct_140d42390_v24*)n->unk20;
+            Struct_140d42390_v25* v25 = (Struct_140d42390_v25*)v23->unk20;
+            bool eq;
+            if (v25) {
+                Struct_140d42390_v26* v26 = (Struct_140d42390_v26*)v24->unk20;
+                if (!v26)
+                    continue;
+                eq = v26->unk18 == v25->unk18;
+            } else {
+                int v28 = v24->unk18;
+                if (v28 == -1)
+                    continue;
+                eq = v28 == v23->unk18;
+            }
+            if (eq)
+                v24->unkC8 = 1;
+        }
+    }
+    if (!v6)
+        return GFxLoadStates_delete_40be0(a2, 1);
+    long long result = (unsigned int)++a1->LastLoadQueueEntryCnt;
+    a2->unk70 = result;
+    Struct_140d42390_tail* tail = (Struct_140d42390_tail*)(GFxLoadQueueEntryMT_LoadMovie*)a1->pLoadQueueMTHead;
+    if (tail) {
+        for (result = tail->unk08; result; result = ((Struct_140d42390_result*)result)->unk08)
+            tail = (Struct_140d42390_tail*)result;
+        *(char**)&tail->unk08 = (char*)v6;
+        v6->unk10 = tail;
+    } else {
+        a1->pLoadQueueMTHead = (GFxLoadQueueEntryMT_LoadMovie*)v6;
+    }
+    return result;
+}

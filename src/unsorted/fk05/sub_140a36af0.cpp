@@ -1,0 +1,88 @@
+// name: BSScript::NativeFunction1<TESFaction,void,unsigned int>::MarshallAndDispatch  // src: LE_MAP (?MarshallAndDispatch@?$NativeFunction1@VTESFaction@@XI@BSScript@@MBE_NAAVVariable@2@AAVVirtualMachine@Internal@2@I0ABVStackFrame@2@@Z, matched by vtable slot 0x16 of ?$NativeFunction1@VTESFaction@@XI@BSScript)
+// sub_140a36af0: Papyrus native latent/callback thunk with optional non-negative int arg
+#include "types/PendingScriptNode.h"
+#include "types/NativeFunction1.h"
+#include <stdint.h>
+struct BSScript__Stack;
+
+// Opaque_140a36af0_a3: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_140a36af0_a3;
+
+// Opaque_140a36af0_defVar: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_140a36af0_defVar;
+
+struct Variant;
+
+extern "C" void* BSScript_GetNoneVariable(void);  // 1409f1e30
+extern "C" long long BSScript_TypeTraits_TESFaction_ExtractFromVariable(unsigned* a1);  // 140a365d0
+extern "C" void BSScript_Variable_Cleanup(void* v);  // 141491a00
+extern "C" void BSScript_Variable_Assign(void* dst, void* src);  // 141491b00
+extern "C" unsigned int BSScript_Stack_GetPageForFrame(void* self, const void* addr);  // 14149e7f0
+extern "C" long long BSScript_Stack_GetStackFrameVariable(BSScript__Stack* self, void* a, void* b, unsigned int idx);  // 14149e860
+
+namespace {
+
+struct TypeInfo {
+    unsigned long long rawType;
+    __forceinline TypeInfo() : rawType(0) {
+        *(unsigned int*)&rawType = 0;
+    }
+};
+
+struct Variable : TypeInfo {
+    unsigned long long data;
+
+    __forceinline Variable() : TypeInfo(), data(0) {}
+    __forceinline ~Variable() noexcept(false) {
+        BSScript_Variable_Cleanup(this);
+    }
+    __forceinline Variable& operator=(const Variable& rhs) {
+        BSScript_Variable_Assign(this, (unsigned long long*)&rhs);
+        return *this;
+    }
+};
+
+__forceinline unsigned int GetUnmangledType(const int* v) {
+    unsigned int t = v[0];
+    if (t < 0x10)
+        return t;
+    bool isArray = ((unsigned int)(t - 0xB) <= 4) || ((t & 1) != 0);
+    return isArray ? 0xBu : 1u;
+}
+
+}  // namespace
+
+// retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and this is a
+// virtual: its callers may test eax). The value in al is unchanged.
+extern "C" unsigned int sub_140a36af0(NativeFunction1* a1, unsigned* a2, Opaque_140a36af0_a3* a3, unsigned int a4, unsigned long long* a5, PendingScriptNode* a6) {
+    unsigned int pageHint = BSScript_Stack_GetPageForFrame(a6->parent, a6);
+    unsigned int arg0 = 0;
+    if (a6->size > 0) {
+        int* var = (int*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)a6->parent, a6, 0, pageHint);
+        int val;
+        if (GetUnmangledType(var) == 3) {
+            val = var[2];
+        } else {
+            val = 0;
+        }
+        arg0 = (val >= 0) ? (unsigned int)val : 0;
+    }
+
+    typedef void(__fastcall * CallbackFn)(void*, unsigned int, long long, unsigned int);
+    CallbackFn fn = (CallbackFn)a1->stub;  // src: GUESS (confidence: low) (read off the code: member none)
+    bool result = true;
+    long long obj = BSScript_TypeTraits_TESFaction_ExtractFromVariable(a2);
+    if (obj) {
+        fn(a3, a4, obj, arg0);
+    } else {
+        result = false;
+    }
+
+    Opaque_140a36af0_defVar* defVar = (Opaque_140a36af0_defVar*)BSScript_GetNoneVariable();
+    {
+        Variable tmp;
+        BSScript_Variable_Assign(&tmp, defVar);
+        BSScript_Variable_Assign(a5, &tmp);
+    }
+    return (unsigned int)(bool)(result);
+}

@@ -1,0 +1,37 @@
+// name: bnet::Task::~Task_141425570  // src: GUESS (confidence: medium) (sets the vtables of a task class, ends its subscription and releases its members)
+// Ctor: sets vtables at this+0 and this+0x18, runs member init/dtor calls, returns final vtable.
+
+namespace {
+// Struct_141425570_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141425570_self {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x10];
+    void* unk18;  // 18
+    unsigned char _pad_20[0x20];
+    unsigned char unk40[0x38];          // 40  src: SHAPE (embedded object: address only)
+    unsigned char unk78[0x2D0];         // 78  src: SHAPE (embedded object: address only)
+    unsigned char unk348[0x8];          // 348  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_141425570_self) == 0x350, "Struct_141425570_self layout");
+}
+extern "C" char DAT_141b13bd8[];
+extern "C" char DAT_141b13c10[];
+extern "C" char DAT_141ae8920[];
+extern "C" char DAT_141afd3e0[];
+extern "C" void std_shared_ptr_dtor_84e80(void** self);  // 141284e80
+extern "C" void bnet_Operation_dtor_03f90(void** self);  // 141303f90
+extern "C" void bnet_Subscription_Detach(char* self);  // 14130a840
+extern "C" void bnet_Callback_dtor_03d50(char* self);  // 141303d50
+
+extern "C" void** sub_141425570(Struct_141425570_self* self) {
+    self->unk00 = DAT_141b13bd8;
+    self->unk18 = DAT_141b13c10;
+    bnet_Subscription_Detach((char*)&self->unk18);
+    std_shared_ptr_dtor_84e80((void**)&self->unk348);
+    bnet_Callback_dtor_03d50((char*)&self->unk78);
+    bnet_Operation_dtor_03f90((void**)&self->unk40);
+    self->unk18 = DAT_141ae8920;
+    bnet_Subscription_Detach((char*)&self->unk18);
+    self->unk00 = DAT_141afd3e0;
+    return (void**)DAT_141afd3e0;
+}

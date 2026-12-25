@@ -1,0 +1,64 @@
+// name: hkGeometryProcessing::PoolAllocator<hkgpIndexedMeshDefinitions::Vertex,32,hkContainerHeapAllocator>::~PoolAllocator<hkgpIndexedMeshDefinitions::Vertex,32,hkContainerHeapAllocator>  // src: FO4_PDB (hkGeometryProcessing::PoolAllocator<hkgpIndexedMeshDefinitions::Vertex,32,hkContainerHeapAllocator>::~PoolAllocator<hkgpIndexedMeshDefinitions::Vertex,32,hkContainerHeapAllocator>, confidence: high; stands at the same place in 2 paired functions; 3 neighbours of the same source file paired; size 1.0; callees same 0, other 0)
+#include "types/hkContainerHeapAllocator__Allocator.h"
+#include "global_names.h"  // global names
+// name: UhkContainerHeapAllocator::FreeNodeList  // src: GUESS (confidence: medium) (loops over list head, unlinks 0x608/0x610 links, frees each 0x620 node via allocator vtable slot 2)
+
+namespace {
+struct Struct_1410eb860_nextAfterUnlink;
+struct Struct_1410eb860_prevNode;
+}
+
+namespace {
+// Struct_1410eb860_listHead: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1410eb860_listHead {
+    Struct_1410eb860_nextAfterUnlink* unk00;  // 00
+};
+static_assert(sizeof(Struct_1410eb860_listHead) == 0x8, "Struct_1410eb860_listHead layout");
+}
+
+namespace {
+// Struct_1410eb860_nextAfterUnlink: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1410eb860_nextAfterUnlink {
+    unsigned char _pad_0[0x608];
+    Struct_1410eb860_prevNode* unk608;         // 608
+    Struct_1410eb860_nextAfterUnlink* unk610;  // 610
+};
+static_assert(sizeof(Struct_1410eb860_nextAfterUnlink) == 0x618, "Struct_1410eb860_nextAfterUnlink layout");
+}
+
+namespace {
+// Struct_1410eb860_prevNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1410eb860_prevNode {
+    unsigned char _pad_0[0x610];
+    Struct_1410eb860_nextAfterUnlink* unk610;  // 610
+};
+static_assert(sizeof(Struct_1410eb860_prevNode) == 0x618, "Struct_1410eb860_prevNode layout");
+}
+
+namespace {
+// Struct_1410eb860_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1410eb860_node {
+    unsigned char _pad_0[0x608];
+    void* unk608;                       // 608
+    void* unk610;                       // 610
+};
+static_assert(sizeof(Struct_1410eb860_node) == 0x618, "Struct_1410eb860_node layout");
+}
+extern "C" char DAT_1420bce08[];
+
+extern "C" void sub_1410eb860(Struct_1410eb860_listHead* listHead /* src: GUESS (medium) */) {
+    while (listHead->unk00) {
+        Struct_1410eb860_node* node = (Struct_1410eb860_node*)listHead->unk00;  // src: GUESS (medium)
+        Struct_1410eb860_prevNode* prevNode = (Struct_1410eb860_prevNode*)node->unk608;  // src: GUESS (medium)
+        char* nextNode = (char*)node->unk610;  // src: GUESS (medium)
+        if (prevNode)
+            *(char**)&prevNode->unk610 = nextNode;
+        else
+            *(void**)&listHead->unk00 = nextNode;
+        Struct_1410eb860_nextAfterUnlink* nextAfterUnlink = (Struct_1410eb860_nextAfterUnlink*)node->unk610;  // src: GUESS (medium)
+        if (nextAfterUnlink)
+            *(char**)&nextAfterUnlink->unk608 = (char*)node->unk608;
+        // Free the node through the allocator's vtable (slot 2).
+        ((void (*)(void*, void*, unsigned int))(*(hkContainerHeapAllocator__Allocator_vtbl**)hkContainerHeapAllocator_s_alloc)->blockFree)(hkContainerHeapAllocator_s_alloc, node, 0x620);
+    }
+}

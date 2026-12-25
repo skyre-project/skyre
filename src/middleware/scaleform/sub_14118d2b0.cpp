@@ -1,0 +1,33 @@
+// name: GPrimitiveBufferD3D1x::SetVertexData  // src: GUESS (confidence: medium) (copies vertices of the source into the mapped buffer and binds it)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_14118d2b0: allocate-or-get buffer via sub_14118d6b0, copy a3 records from a1->data[a2], notify via vtable on a1->+8, return success flag.
+#include "types/Struct_14118b320.h"
+#include <string.h>
+
+namespace {
+// Struct_14118d2b0_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_14118d2b0_a1 {
+    unsigned char _pad_0[0x64];
+    unsigned char unk64[0xC];           // 64  src: SHAPE (embedded object: address only)
+    unsigned char unk70[0x8];           // 70  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_14118d2b0_a1) == 0x78, "Struct_14118d2b0_a1 layout");
+}
+
+extern "C" void* D3D1xRenderer_LockVertices(Struct_14118b320*, unsigned, unsigned);  // 14118d6b0
+
+extern "C" char sub_14118d2b0(Struct_14118b320* self /* src: GUESS (medium) */, int firstVertex /* src: GUESS (medium) */, unsigned a3) {
+    void* destination = D3D1xRenderer_LockVertices(self, a3, self->unk2C);
+    if (destination) {
+        memcpy(destination,
+               (char*)self->unk18 + (unsigned)(firstVertex * (int)self->unk2C),
+               (size_t)(unsigned)(a3 * self->unk2C));
+        char* obj = (char*)self->unk08;
+        (*(void (**)(void*, void*, unsigned))(*(char**)obj + 0x78))(obj, self->unk40, 0);
+        obj = (char*)self->unk08;
+        (*(void (**)(void*, unsigned, int, void*, void*, void*))(*(char**)obj + 0x90))(
+            obj, 0, 1, &self->unk40, ((Struct_14118d2b0_a1*)self)->unk70, ((Struct_14118d2b0_a1*)self)->unk64);
+        *(char*)&destination = 1;
+    }
+    return *(char*)&destination;
+}

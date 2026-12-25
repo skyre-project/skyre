@@ -1,0 +1,21 @@
+// name: _Func_impl_no_alloc::_Do_call  // src: GUESS (confidence: low) (slot 2 of a std::_Func_impl_no_alloc lambda vtable; unpacks args and tail-calls sub_1412c1200)
+#include "skd_ints.h"
+// sub_1412c3500: unpacks pointer args and tail-calls sub_1412c1200
+
+// Opaque_1412c3500_a4: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_1412c3500_a4;
+
+namespace {
+// Struct_1412c3500_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1412c3500_a1 {
+    unsigned char _pad_0[0x8];
+    void* unk08;  // 08
+};
+static_assert(sizeof(Struct_1412c3500_a1) == 0x10, "Struct_1412c3500_a1 layout");
+}
+
+extern "C" long long sub_1412c1200(char* a1, int a2, unsigned long long a3, char* a4);
+
+extern "C" long long sub_1412c3500(Struct_1412c3500_a1* a1, int* a2, u64* page /* src: GUESS (medium) */, Opaque_1412c3500_a4* a4) {
+    return sub_1412c1200((char*)a1->unk08, *a2, *page, (char*)a4);
+}

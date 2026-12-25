@@ -1,0 +1,110 @@
+// name: build_tree  // src: GUESS (confidence: high) (heap seeding, forced two-code minimum, depth-based merge loop and gen_codes/gen_bitlen calls match z)
+// sub_140a9c660 -- build_tree (zlib trees.c): builds the Huffman tree for one tree descriptor in the deflate
+// state s: seeds the heap with non-zero frequencies, forces at least two codes, merges to a single root, then
+// generates bit lengths and codes.
+#include "types/Struct_140a97980.h"
+#include "mem_tag_field_ref_release.h"
+
+namespace {
+// Struct_140a9c660_desc: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140a9c660_desc {
+    long long unk00;                    // 00
+    int unk08;                          // 08
+    unsigned char _pad_C[0x4];
+    long long unk10;  // 10
+};
+static_assert(sizeof(Struct_140a9c660_desc) == 0x18, "Struct_140a9c660_desc layout");
+}
+
+namespace {
+// Struct_140a9c660_stat: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140a9c660_stat {
+    long long unk00;  // 00
+    unsigned char _pad_8[0xC];
+    int unk14;  // 14
+};
+static_assert(sizeof(Struct_140a9c660_stat) == 0x18, "Struct_140a9c660_stat layout");
+}
+extern "C" {
+void gen_bitlen(void* s /* src: GUESS (high) */, void* desc /* src: GUESS (high) */);
+void pqdownheap(void* s /* src: GUESS (high) */, void* tree /* src: GUESS (high) */, int k /* src: GUESS (high) */);
+void BuildHuffmanCodeTable(void* tree /* src: GUESS (high) */, int max_code /* src: GUESS (high) */, void* bl_count /* src: GUESS (high) */);
+}
+struct CT {
+    unsigned short fc, dl;
+};
+extern "C" void sub_140a9c660(Struct_140a97980* s /* src: GUESS (high) */, Struct_140a9c660_desc* desc /* src: GUESS (high) */) {
+    Struct_140a9c660_stat* stat = (Struct_140a9c660_stat*)desc->unk10;  // src: GUESS (medium) static tree descriptor
+    CT* tree = (CT*)desc->unk00;  // src: GUESS (medium) tree frequency/code array
+    CT* stree = (CT*)stat->unk00;  // src: GUESS (medium) static tree array
+    int elems = stat->unk14;  // src: GUESS (medium) number of elements
+    int max_code = -1;  // src: GUESS (medium) largest symbol index with non-zero frequency
+    int n = 0;
+    s->unk149C = 0;
+    s->unk14A0 = 0x23d;
+    for (; n < elems; n++) {
+        if (tree[n].fc != 0) {
+            int hl = s->unk149C;  // src: GUESS (medium) heap length
+            max_code = n;
+            s->unk149C = hl + 1;
+            ((int*)s)[hl + 0x2eb] = n;
+            *((unsigned char*)s + n + 0x14a4) = 0;
+        } else {
+            tree[n].dl = 0;
+        }
+    }
+    int hl = s->unk149C;  // src: GUESS (medium) heap length
+    while (hl < 2) {
+        int new_max = max_code + 1;  // src: GUESS (medium) forced code index
+        int node = max_code + 1;  // src: GUESS (medium) forced code index
+        if (max_code >= 2) {
+            new_max = max_code;
+            node = 0;
+        }
+        max_code = new_max;
+        s->unk149C = hl + 1;
+        ((int*)s)[hl + 0x2eb] = node;
+        tree[node].fc = 1;
+        *((unsigned char*)s + node + 0x14a4) = 0;
+        --*(int*)&s->unk1700;
+        if (stree) *(int*)&s->unk1704 -= stree[node].dl;
+        hl = s->unk149C;
+    }
+    desc->unk08 = max_code;
+    int heap_len = s->unk149C;  // src: GUESS (medium) heap length
+    int pqidx = heap_len / 2;  // src: GUESS (medium) sift-down start index
+    if (pqidx >= 1) {
+        do { pqdownheap(s, tree, pqidx--); } while (pqidx >= 1);
+        heap_len = s->unk149C;
+    }
+    int node = elems;  // src: GUESS (medium) next internal node index
+    do {
+        int n1 = s->unkBAC;  // src: GUESS (medium) lowest-frequency node popped
+        s->unkBAC = ((int*)s)[heap_len + 0x2ea];
+        --s->unk149C;
+        pqdownheap(s, tree, 1);
+        int n2 = s->unkBAC;  // src: GUESS (medium) second node popped
+        int heap_max = s->unk14A0;  // src: GUESS (medium) top of the stack of merged nodes
+        s->unk14A0 = heap_max - 1;
+        ((int*)s)[heap_max + 0x2e9] = n1;
+        heap_max = s->unk14A0;
+        s->unk14A0 = heap_max - 1;
+        ((int*)s)[heap_max + 0x2e9] = n2;
+        tree[node].fc = tree[n1].fc + tree[n2].fc;
+        unsigned char depth1 = *((unsigned char*)s + n1 + 0x14a4);  // src: GUESS (medium) depth of n1
+        unsigned char depth2 = *((unsigned char*)s + n2 + 0x14a4);  // src: GUESS (medium) depth of n2
+        if (depth1 < depth2) depth1 = depth2;
+        *((unsigned char*)s + node + 0x14a4) = depth1 + 1;
+        tree[n2].dl = node;
+        tree[n1].dl = node;
+        s->unkBAC = node;
+        node++;
+        pqdownheap(s, tree, 1);
+        heap_len = s->unk149C;
+    } while (heap_len >= 2);
+    int heap_max = s->unk14A0;  // src: GUESS (medium) top of the stack of merged nodes
+    s->unk14A0 = heap_max - 1;
+    ((int*)s)[heap_max + 0x2e9] = s->unkBAC;
+    gen_bitlen(s, desc);
+    BuildHuffmanCodeTable(tree, max_code, &s->unkB88);
+}

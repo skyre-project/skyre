@@ -1,0 +1,40 @@
+// name: bnet::Logger::Start  // src: GUESS (confidence: medium) (Calls bnet_std::Functional::operator=_Move on a fixed table, fills 10 dwords at DAT_1420d4ff0 with a2, sets a flag byte)
+// Calls sub_14128b700 on a fixed table, fills 10 dwords at DAT_1420d4ff0 with a2, sets a flag byte.
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_14128c390_DAT_1420d4ff0: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_14128c390_DAT_1420d4ff0 {
+    int unk00;                          // 00
+    int unk04;                          // 04
+    int unk08;                          // 08
+    int unk0C;                          // 0C
+    int unk10;                          // 10
+    int unk14;                          // 14
+    int unk18;                          // 18
+    int unk1C;                          // 1C
+    int unk20;                          // 20
+    int unk24;                          // 24
+};
+static_assert(sizeof(Struct_14128c390_DAT_1420d4ff0) == 0x28, "Struct_14128c390_DAT_1420d4ff0 layout");
+}
+extern "C" void* bnet_std_Functional_assign_Move(void* table, void* a1);  // 14128b700
+extern "C" char DAT_143351380[];
+extern "C" char DAT_1420d4ff0[];
+extern "C" char DAT_143351350[];
+
+extern "C" void* sub_14128c390(void* a1, int a2) {
+    void* result = bnet_std_Functional_assign_Move(DAT_143351380, a1);
+    ((Struct_14128c390_DAT_1420d4ff0*)DAT_1420d4ff0)->unk00 = a2;
+    ((Struct_14128c390_DAT_1420d4ff0*)DAT_1420d4ff0)->unk04 = a2;
+    ((Struct_14128c390_DAT_1420d4ff0*)DAT_1420d4ff0)->unk08 = a2;
+    ((Struct_14128c390_DAT_1420d4ff0*)DAT_1420d4ff0)->unk0C = a2;
+    ((Struct_14128c390_DAT_1420d4ff0*)DAT_1420d4ff0)->unk10 = a2;
+    ((Struct_14128c390_DAT_1420d4ff0*)DAT_1420d4ff0)->unk14 = a2;
+    ((Struct_14128c390_DAT_1420d4ff0*)DAT_1420d4ff0)->unk18 = a2;
+    ((Struct_14128c390_DAT_1420d4ff0*)DAT_1420d4ff0)->unk1C = a2;
+    ((Struct_14128c390_DAT_1420d4ff0*)DAT_1420d4ff0)->unk20 = a2;
+    ((Struct_14128c390_DAT_1420d4ff0*)DAT_1420d4ff0)->unk24 = a2;
+    *(unsigned char*)g_bnet_Logger_Start_flag = 1;
+    return result;
+}

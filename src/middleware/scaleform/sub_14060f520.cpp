@@ -1,0 +1,16 @@
+// name: BNetLogin_StartWithoutCallback_14060f520  // src: GUESS (confidence: medium) (sub_14060f560 with an empty callback)
+// sub_14060f520: zero a stack qword, call sub_14060f560(buf, 0) with a 56-byte local buffer, return its result.
+extern "C" void BNetLogin_Start(void* a1, void* a2);  // 14060f560
+
+extern "C" void sub_14060f520() {
+    // splitlocal_fix: retail stack record rsp+0x20..0x60 {v1 +0x0, v2 +0x38} as ONE object (were separate locals)
+    alignas(16) unsigned char slf_v1[0x0 + 0x40];
+    using slf_v1_t0 = char[56];
+    slf_v1_t0& v1 = *reinterpret_cast<slf_v1_t0*>(slf_v1 + 0x0 + 0x0);
+    static_assert(sizeof(slf_v1_t0) <= 0x38, "splitlocal_fix: v1 overruns its retail slot");
+    using slf_v1_t1 = long long;
+    slf_v1_t1& v2 = *reinterpret_cast<slf_v1_t1*>(slf_v1 + 0x0 + 0x38);
+    static_assert(sizeof(slf_v1_t1) <= 0x8, "splitlocal_fix: v2 overruns its retail slot");
+    v2 = 0;
+    BNetLogin_Start(v1, 0);
+}

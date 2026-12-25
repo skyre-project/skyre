@@ -1,0 +1,57 @@
+// name: I_DetailsPage::ProcessStateMachine  // src: GUESS (confidence: low) (switches on self+0x88 with states 0/1/3; advances a button index and toggles UI_Button3 component mo)
+// Reconstructed state dispatch on self+0x88 (state 3 reset, state 0 index advance, state 1 forward).
+struct DetailsPageEntry;
+struct UI_Button3;
+
+namespace {
+// Struct_1415c6ea0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1415c6ea0_self {
+    unsigned char _pad_0[0x70];
+    void* unk70;  // 70
+    unsigned char _pad_78[0x10];
+    unsigned int unk88;  // 88
+    unsigned char _pad_8C[0x44];
+    int unkD0;                          // D0
+    int unkD4;                          // D4
+    unsigned char _pad_D8[0x8];
+    void* unkE0;  // E0
+    unsigned char _pad_E8[0x18];
+    void* unk100;  // 100
+    unsigned char _pad_108[0x88];
+    void* unk190;  // 190
+};
+static_assert(sizeof(Struct_1415c6ea0_self) == 0x198, "Struct_1415c6ea0_self layout");
+}
+extern "C" void sub_1415f2070(UI_Button3* self, char flag);
+extern "C" long long I_detailsPage_SetFocused(DetailsPageEntry* self, bool flag);  // 1415c5000
+extern "C" void ScrollBar_StepForward(void* self);  // 1415ea7d0
+
+extern "C" void sub_1415c6ea0(Struct_1415c6ea0_self* self /* src: GUESS (high) */) {
+    unsigned state = self->unk88;  // src: GUESS (medium) (state field at +0x88)
+    if (state == 3) {
+        self->unk88 = 0;
+        sub_1415f2070((UI_Button3*)self->unkE0, 0);
+        sub_1415f2070((UI_Button3*)((char**)self->unk70)[(unsigned long long)(unsigned int)self->unkD0], 1);
+        return;
+    }
+    if (state == 0) {
+        int buttonIndex = self->unkD0;  // src: GUESS (medium) (current index)
+        int limit = self->unkD4;  // src: GUESS (medium) (count limit)
+        int nextIndex = buttonIndex + 1;  // src: GUESS (medium) (next index)
+        if (nextIndex > limit)
+            nextIndex = 4;
+        if (nextIndex != buttonIndex) {
+            sub_1415f2070((UI_Button3*)((char**)self->unk70)[(unsigned long long)buttonIndex], 0);
+            self->unkD0 = nextIndex;
+            if (nextIndex >= limit) {
+                I_detailsPage_SetFocused((DetailsPageEntry*)self->unk190, 1);
+                return;
+            }
+            sub_1415f2070((UI_Button3*)((char**)self->unk70)[(unsigned long long)nextIndex], 1);
+        }
+        return;
+    }
+    if (state == 1) {
+        ScrollBar_StepForward(self->unk100);
+    }
+}

@@ -1,0 +1,52 @@
+// name: GASPrototype<GASColorObject,GASEnvironment>::`scalar deleting destructor'  // src: SCALEFORM_SDK (slot 2 of GASPrototype<GASColorObject,GASEnvironment>'s vtable 141a30950 in the GFx 3.3.94 library)
+// sub_140da0140: scalar deleting destructor (sets vtables, releases +0x68 refcount, frees per flags bit0/bit2)
+#include "types/GMemoryHeap.h"
+#include <windows.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140da0140_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140da0140_p {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x18];
+    void* unk20;  // 20
+    unsigned char _pad_28[0x40];
+    void* unk68;                        // 68
+    unsigned char unk70[0x8];           // 70  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140da0140_p) == 0x78, "Struct_140da0140_p layout");
+}
+struct Rec;
+extern "C" char DAT_141a30950[];
+extern "C" char DAT_141a30998[];
+extern "C" char DAT_141a30a40[];
+extern "C" GMemoryHeap* DAT_143275ae0;
+extern "C" void GASPrototypeBase_dtor(Rec* r);  // 140d11840
+extern "C" void crt_global_delete();  // 141177a80
+extern "C" void GASObject_dtor(char* self);  // 140d116d0
+
+extern "C" void* sub_140da0140(Struct_140da0140_p* self, char a2) {
+    Struct_140da0140_p* p = self;
+    p->unk00 = DAT_141a30950;
+    p->unk20 = DAT_141a30998;
+    void** sub = (void**)&self->unk70;
+    *sub = DAT_141a30a40;
+    GASPrototypeBase_dtor((Rec*)sub);
+    int* rc = (int*)p->unk68;
+    if (rc) {
+        if ((*rc)-- == 1) {
+            void* mm = GMemory_pGlobalHeap;
+            ((GMemoryHeap*)mm)->vtbl->Free((GMemoryHeap*)mm, rc);
+        }
+    }
+    GASObject_dtor((char*)self);
+    if (a2 & 1) {
+        if (!(a2 & 4)) {
+            void* mm = GMemory_pGlobalHeap;
+            ((GMemoryHeap*)mm)->vtbl->Free((GMemoryHeap*)mm, self);
+            return self;
+        }
+        ((void (*)(void*, unsigned int))crt_global_delete)(self, 0xB0);
+    }
+    return self;
+}

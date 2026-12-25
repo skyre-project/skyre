@@ -1,0 +1,157 @@
+// name: hkbBehaviorLinkingUtils::compileExpressions  // src: HAVOK_SDK (declared in hkbBehaviorLinkingUtils.h (behavior, doNestedBehaviors); by the type of each node)
+// Reconstructs sub_140b2cca0: iterates 0x90-byte entries from sub_140aef720 and dispatches via type tables.
+#include <stdint.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140b2cca0_data: the fields this code uses; src: SHAPE (2 accesses, class not known)
+struct Struct_140b2cca0_data {
+    unsigned char _pad_0[0x50];
+    char* unk50;  // 50
+    unsigned char _pad_58[0x8];
+    unsigned long long unk60;  // 60
+};
+}
+
+namespace {
+// Struct_140b2cca0_p50: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140b2cca0_p50 {
+    unsigned char _pad_0[0x10];
+    long long unk10;  // 10
+};
+static_assert(sizeof(Struct_140b2cca0_p50) == 0x18, "Struct_140b2cca0_p50 layout");
+}
+
+namespace {
+// Struct_140b2cca0_pA0: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140b2cca0_pA0 {
+    unsigned char _pad_0[0x10];
+    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140b2cca0_pA0) == 0x18, "Struct_140b2cca0_pA0 layout");
+}
+
+namespace {
+// Struct_140b2cca0_base: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140b2cca0_base {
+    unsigned char _pad_0[0x8];
+    unsigned long long unk08;  // 08
+};
+static_assert(sizeof(Struct_140b2cca0_base) == 0x10, "Struct_140b2cca0_base layout");
+}
+
+namespace {
+// Struct_140b2cca0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140b2cca0_unk00 {
+    unsigned char _pad_0[0x58];
+    unsigned char unk58[0x8];  // 58  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140b2cca0_unk00) == 0x60, "Struct_140b2cca0_unk00 layout");
+}
+
+namespace {
+// Struct_140b2cca0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140b2cca0_a1 {
+    unsigned char _pad_0[0x80];
+    void* unk80;  // 80
+};
+static_assert(sizeof(Struct_140b2cca0_a1) == 0x88, "Struct_140b2cca0_a1 layout");
+}
+
+namespace {
+// Struct_140b2cca0_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140b2cca0_elem {
+    unsigned char _pad_0[0x50];
+    Struct_140b2cca0_p50* unk50;  // 50
+};
+static_assert(sizeof(Struct_140b2cca0_elem) == 0x58, "Struct_140b2cca0_elem layout");
+}
+
+namespace {
+// Struct_140b2cca0_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140b2cca0_obj {
+    Struct_140b2cca0_unk00* unk00;  // 00
+    unsigned char _pad_8[0x88];
+    void* unk90;                        // 90
+    int unk98;                          // 98
+    unsigned char _pad_9C[0x4];
+    Struct_140b2cca0_pA0* unkA0;  // A0
+};
+static_assert(sizeof(Struct_140b2cca0_obj) == 0xA8, "Struct_140b2cca0_obj layout");
+}
+
+namespace {
+struct hkArray90 {
+    char* data;
+    int size;
+    int capacityAndFlags;
+};
+
+struct Context40 {
+    char base[0x78];
+};
+}  // namespace
+
+extern "C" char* hkClass_isSuperClass(char* a1, char* a2, char* a3);  // 140ab1720
+extern "C" char* hkbContext_ctor(char* a, char* b, char* c, char* d, unsigned long long e);  // 140acae30
+extern "C" void hkbUtils_collectNodesLeafFirst(long long a1, long long a2, int a3, long long a4, long long a5);  // 140aef720
+extern "C" void hkbBehaviorLinkingUtils_compileExpressionConditions(void* a1, long long* a2);  // 140b2d810
+
+extern "C" void* DAT_1420bce08;
+extern "C" char DAT_14325dfb0[];
+extern "C" char DAT_143260380[];
+extern "C" void* DAT_143260f70;
+
+extern "C" void sub_140b2cca0(Struct_140b2cca0_a1* a1, char a2) {
+    hkArray90 arr;
+    Context40 ctx;
+    char v21;
+    char v22;
+
+    arr.data = 0;
+    arr.size = 0;
+    arr.capacityAndFlags = 0x80000000;
+
+    int flags = a2 ? 0 : 4;
+    void* ptr80 = a1->unk80;
+    ((void (*)(void*, void*, int, void*, long long))hkbUtils_collectNodesLeafFirst)(ptr80, a1, flags, &arr, 0);
+    hkbContext_ctor(ctx.base, 0, 0, 0, 0);
+
+    int64_t count = arr.size;
+    if (count > 0) {
+        uintptr_t offset = 0;
+        do {
+            ((Struct_140b2cca0_base*)ctx.base)->unk08 = *(uint64_t*)&((Struct_140b2cca0_data*)((char*)arr.data + offset))->unk60;
+            Struct_140b2cca0_obj* obj = (Struct_140b2cca0_obj*)((Struct_140b2cca0_data*)((char*)arr.data + offset))->unk50;
+            void* mgr = (*(void* (**)(void*))(*(char**)hkSingleton_hkBuiltinTypeRegistry_s_instance + 0x28))(hkSingleton_hkBuiltinTypeRegistry_s_instance);
+            char* key = (*(char* (**)(void*, char*))(*(char**)mgr + 0x20))(mgr, (char*)obj);
+            if (*hkClass_isSuperClass(DAT_14325dfb0, &v22, key)) {
+                (*(void (**)(char*, char*))(obj->unk00)->unk58)((char*)obj, ctx.base);
+            } else if (*hkClass_isSuperClass(hkbStateMachineClass, &v21, key)) {
+                int64_t subCount = obj->unk98;
+                for (int64_t i = 0; i < subCount; ++i) {
+                    Struct_140b2cca0_elem* elem = (Struct_140b2cca0_elem*)((char**)obj->unk90)[i];
+                    Struct_140b2cca0_p50* p50 = elem->unk50;
+                    if (p50) {
+                        hkbBehaviorLinkingUtils_compileExpressionConditions(ctx.base, &p50->unk10);
+                    }
+                }
+                Struct_140b2cca0_pA0* pA0 = obj->unkA0;
+                if (pA0 && (&pA0->unk10) != nullptr) {
+                    hkbBehaviorLinkingUtils_compileExpressionConditions(ctx.base, (long long*)&pA0->unk10);
+                }
+            }
+            offset += 0x90;
+            --count;
+        } while (count);
+    }
+
+    int cap = arr.capacityAndFlags;
+    arr.size = 0;
+    if (cap >= 0) {
+        (*(void (**)(void*, void*, unsigned int))((char*)hkContainerHeapAllocator_s_alloc + 0x20))(
+            &hkContainerHeapAllocator_s_alloc,
+            arr.data,
+            (cap & 0x3FFFFFFF) * 0x90);
+    }
+}

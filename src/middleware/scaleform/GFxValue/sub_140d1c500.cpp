@@ -1,0 +1,100 @@
+// name: GFxActionLogger::GFxActionLogger  // src: GUESS (confidence: medium) (takes the log and the verbose flags from the character and the file name without its folder when asked)
+// constructs object: caches flags from a2->vfunc_a8(), compares string a3 with name, strips directory prefix
+
+namespace {
+// Struct_140d1c500_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140d1c500_unk00 {
+    unsigned char _pad_0[0x8];
+    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140d1c500_unk00) == 0x10, "Struct_140d1c500_unk00 layout");
+}
+
+namespace {
+// Struct_140d1c500_o: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140d1c500_o {
+    void* unk00;                        // 00
+    void* unk08;                        // 08
+    char unk10;                         // 10
+    char unk11;                         // 11
+    char unk12;                         // 12
+    unsigned char _pad_13[0x5];
+    void* unk18;  // 18
+};
+static_assert(sizeof(Struct_140d1c500_o) == 0x20, "Struct_140d1c500_o layout");
+}
+
+namespace {
+// Struct_140d1c500_v6: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140d1c500_v6 {
+    Struct_140d1c500_unk00* unk00;  // 00
+    unsigned char _pad_8[0x8];
+    unsigned char unk10[0x138];         // 10  src: SHAPE (embedded object: address only)
+    void* unk148;                       // 148
+    unsigned char _pad_150[0x2490];
+    unsigned int unk25E0;  // 25E0
+    unsigned char _pad_25E4[0x4];
+};
+static_assert(sizeof(Struct_140d1c500_v6) == 0x25E8, "Struct_140d1c500_v6 layout");
+}
+extern "C" void RefCountImpl_AddRef(void*);  // 140cf31e0
+extern "C" void RefCountImpl_Release(void*);  // 140cf3250
+extern "C" char DAT_141a28cf8[];
+
+extern "C" void* sub_140d1c500(Struct_140d1c500_o* self, void* a2, const char* a3) {
+    Struct_140d1c500_o* o = self;
+    o->unk00 = DAT_141a28cf8;
+    Struct_140d1c500_v6* v6 = (Struct_140d1c500_v6*)(*(void* (**)(void*))(*(char**)a2 + 0xa8))(a2);
+    o->unk10 = (v6->unk25E0 >> 2) & 1;
+    unsigned f2 = v6->unk25E0 >> 6;
+    *(const char**)&o->unk18 = a3;
+    o->unk11 = ~(unsigned char)f2 & 1;
+    char r;
+    if (a3) {
+        void* t = (*(void* (**)(void*))(v6->unk00)->unk08)(v6);
+        const char* base = (const char*)o->unk18;
+        const unsigned char* p = (const unsigned char*)(*(void* (**)(void*))(*(char**)t + 0x60))(t);
+        unsigned fl = v6->unk25E0;
+        long long d = (const unsigned char*)base - p;
+        int c, diff;
+        do {
+            c = p[d];
+            diff = *p - c;
+            if (diff) break;
+            ++p;
+        } while (c);
+        unsigned v = diff ? (fl >> 4) : (fl >> 3);
+        r = v & 1;
+    } else {
+        r = 0;
+    }
+    o->unk12 = r;
+    if (!((v6->unk25E0 >> 1) & 1)) {
+        void* sub = &v6->unk10;
+        void* nw = (*(void* (**)(void*, int))(*(char**)sub + 0x18))(sub, 4);
+        if (nw) RefCountImpl_AddRef(nw);
+        void* old = v6->unk148;
+        if (old) RefCountImpl_Release(old);
+        v6->unk148 = nw;
+        if (nw) RefCountImpl_Release(nw);
+    }
+    bool z = o->unk12 == 0;
+    o->unk08 = v6->unk148;
+    if (!z && !((v6->unk25E0 >> 5) & 1)) {
+        long long n = -1;
+        do { ++n; } while (a3[n]);
+        if (n > 0) {
+            const char* b = (const char*)o->unk18;
+            const char* p = b + n;
+            do {
+                char ch = *p;
+                if (ch == '/' || ch == '\\') {
+                    *(const char**)&o->unk18 = p + 1;
+                    return self;
+                }
+                --p;
+            } while (p - b > 0);
+        }
+    }
+    return self;
+}

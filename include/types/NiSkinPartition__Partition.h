@@ -1,0 +1,22 @@
+// NiSkinPartition__Partition -- the class owns functions of the original (names from its link map / debug information); its members are not known yet.
+// Declares the methods of src/netimmerse/NiMain/NiSkinPartition__Partition.cpp;
+// keep it in step with the class file.
+#pragma once
+#include <stddef.h>
+#include <stdint.h>
+#include "skd.h"
+#include "skd_ints.h"
+
+struct NiStream;  // classhdr: method type
+struct NiSkinPartition__Partition {
+    SKD_METHOD char* Partition();                       // sub_140f07490
+    SKD_METHOD void LoadBinary(NiStream* stream /* src: GUESS (medium) */, unsigned long long arg3 /* src: GUESS (low) */); // sub_140f075f0
+    SKD_METHOD void SaveBinary(NiStream* stream /* src: GUESS (high) */); // sub_140f07b20
+    SKD_METHOD bool IsEqual(void* rhs__p);              // sub_140f07f70
+    SKD_METHOD unsigned GetStripLengthSum();            // sub_140f08160
+    SKD_METHOD void CreateTriangleList(int value /* src: GUESS (high) */, unsigned int* items /* src: GUESS (high) */, unsigned int count /* src: GUESS (high) */); // sub_140f08e30
+    SKD_METHOD void* Destruct_140f09050(unsigned int flags /* src: GUESS (high) */); // sub_140f09050
+    SKD_METHOD void ReleaseBuffers();                   // sub_140f074d0
+    SKD_METHOD void MakeGlobalIndex();                  // sub_140f075a0
+    SKD_METHOD void PostPrecache(char skipOptional /* src: GUESS (low) */); // sub_140f080f0
+};

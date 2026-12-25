@@ -1,0 +1,138 @@
+// UI_image3: the methods of the class, one per function of the original (docs/code-layout.md).
+// Layout: types/UI_image3.h
+#include "types/UIImageTextureSlot.h"
+#include "types/UIDisplayNode.h"
+#include "types/UI_image3.h"
+#include <intrin.h>
+#include <stdint.h>
+#include "global_names.h"  // global names
+extern "C" char* GRenderer_Cxform_ctor(void* a);  // 140d6dcf0
+extern "C" int sub_1415d3220();
+extern "C" unsigned long long sub_1415d3280(void* a1);
+extern "C" long long sub_1415d3460();
+extern "C" void DrawFrameImage(void* a1, float a2, float a3, float a4, float a5);  // 1415d5770
+extern "C" void DrawFrameImage_four_borders(void* a1, float a2, float a3, float a4, float a5, float a6, float a7, float a8, float a9);  // 1415d54d0
+extern "C" void* DAT_14369ae18;
+extern "C" __m128 DAT_141b5c180;
+extern "C" char DAT_1420cce50[];
+namespace {
+
+struct RefObj {
+    void (**vtbl)(RefObj*, unsigned int);
+    volatile long refCount;
+};
+
+struct SmartPtr {
+    RefObj* p;
+    __forceinline SmartPtr(RefObj* ptr) : p(ptr) {}
+    __forceinline ~SmartPtr() {
+        if (p && _InterlockedExchangeAdd(&p->refCount, -1) == 1) {
+            p->vtbl[0](p, 1);
+        }
+    }
+};
+
+struct Color {
+    uint8_t r;
+    uint8_t g;
+    uint8_t b;
+    uint8_t a;
+    __forceinline Color(uint8_t r_, uint8_t g_, uint8_t b_, uint8_t a_)
+        : r(r_), g(g_), b(b_), a(a_) {}
+};
+
+struct Matrix2D {
+    float m[8];
+};
+
+struct QuadDesc {
+    float bounds[4];
+    __m128 uv;
+    uint32_t color;
+};
+
+}
+
+// sub_1415e7b80  name: UIElement::Draw  // src: GUESS (confidence: low) (builds 2D transform, walks child list at +0x30 accumulating bounds, dispatches quad or nine-slice dr)
+// sub_1415e7b80: UI element render/draw routine with 2D transform and quad/nine-slice dispatch
+void UI_image3::Draw() {
+    SKD_FN(1415e7b80);
+    if (this->unkB0 && this->visible) {
+        sub_1415d3280((char*)this->unk20);
+        sub_1415d3460();
+
+        Matrix2D mat;  // src: GUESS (medium)
+        GRenderer_Cxform_ctor(&mat);
+        mat.m[0] = this->unkA0;
+        mat.m[2] = this->unkA4;
+        mat.m[4] = this->unkA8;
+        mat.m[6] = this->unk9C;
+        mat.m[1] = 0.0f;
+        mat.m[3] = 0.0f;
+        mat.m[5] = 0.0f;
+        mat.m[7] = 0.0f;
+
+        void* renderer = g_pGRenderer;  // src: GUESS (medium)
+        (*(void (**)(void*, Matrix2D*))(*(char**)renderer + 0x80))(renderer, &mat);
+
+        // Rect corners; the child loop accumulates per-node offsets into them.
+        float bottom = this->bottom;  // src: GUESS (low)
+        float right = this->right;  // src: GUESS (low)
+        float top = this->top;  // src: GUESS (low)
+        float left = this->left;  // src: GUESS (low)
+
+        for (UIDisplayNode* i = this->button3; i != nullptr; i = i->parent) {  // src: GUESS (low)
+            left += i->unk0C;
+            right += i->unk0C;
+            top += i->unk10;
+            bottom += i->unk10;
+        }
+
+        UIImageTextureSlot* subObj = this->unkB0;  // src: GUESS (medium)
+        if (this->unk59) {
+            float f78 = this->unk78;  // src: GUESS (low)
+            float f6c = this->unk6C;  // src: GUESS (low)
+            float f70 = this->unk70;  // src: GUESS (low)
+            if (this->unk58) {
+                float f74 = this->unk74;  // src: GUESS (low)
+                ((float*)subObj)[4] = left;
+                ((float*)subObj)[5] = top;
+                ((float*)subObj)[6] = right;
+                ((float*)subObj)[7] = bottom;
+                DrawFrameImage(subObj, f70, f6c, f78, f74);
+            } else {
+                float f84 = this->unk84;  // src: GUESS (low)
+                float f88 = this->unk88;  // src: GUESS (low)
+                float f7c = this->unk7C;  // src: GUESS (low)
+                float f80 = this->unk80;  // src: GUESS (low)
+                float f74 = this->unk74;  // src: GUESS (low)
+                ((float*)subObj)[4] = left;
+                ((float*)subObj)[5] = top;
+                ((float*)subObj)[6] = right;
+                ((float*)subObj)[7] = bottom;
+                DrawFrameImage_four_borders(subObj, f70, f6c, f78, f74, f80, f7c, f88, f84);
+            }
+        } else {
+            QuadDesc q;  // src: GUESS (medium)
+            q.bounds[0] = left;
+            q.bounds[1] = top;
+            q.bounds[2] = right;
+            q.bounds[3] = bottom;
+            q.uv = kVec4_0_0_1_1;
+            Color c(0xFF, 0xFF, 0xFF, 0xFF);  // src: GUESS (medium)
+            q.color = *(uint32_t*)&c;
+
+            RefObj* tex = (RefObj*)subObj->texture;  // src: GUESS (medium)
+            if (tex) {
+                _InterlockedExchangeAdd(&tex->refCount, 1);
+                tex = (RefObj*)subObj->texture;
+            }
+            SmartPtr guard(tex);  // src: GUESS (medium)
+
+            void* r = g_pGRenderer;  // src: GUESS (low)
+            (*(void (**)(void*, QuadDesc*, uint32_t, uint32_t, uint32_t, RefObj*, void*, void*))(*(char**)r + 0x130))(
+                r, &q, 1, 0, 1, tex, g_MapMenu_GetVisibleRect_vector, nullptr);
+        }
+        sub_1415d3220();
+    }
+}

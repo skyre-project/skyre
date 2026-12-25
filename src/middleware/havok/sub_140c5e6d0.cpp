@@ -1,0 +1,51 @@
+// name: hkDataObjectDict::~hkDataObjectDict  // src: EXE (RTTI: slot 0 of hkDataObjectDict's vtable, the deleting destructor)
+// hkDataObjectDict scalar deleting dtor (sub_140c5e6d0): reset vtables, release held ref, optional free.
+#include "types/hkMemoryAllocator.h"
+#include "types/hkDataObjectDict.h"
+#include <windows.h>
+#include "types/hkMemoryRouter.h"
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140c5e6d0_v: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140c5e6d0_v {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x4];
+    int unk0C;  // 0C
+};
+static_assert(sizeof(Struct_140c5e6d0_v) == 0x10, "Struct_140c5e6d0_v layout");
+}
+
+extern "C" char DAT_141a17680[];
+extern "C" char DAT_141a173a0[];
+extern "C" unsigned long DAT_14325a844;
+extern "C" void crt_global_delete();  // 141177a80
+extern "C" void hkDataObjectDict_selfDestruct(void*);  // 140c62ae0
+
+extern "C" void* sub_140c5e6d0(hkDataObjectDict* self, char a2) {
+    (*(void**)self) = DAT_141a17680;
+    hkDataObjectDict_selfDestruct(self);
+    Struct_140c5e6d0_v* v = (Struct_140c5e6d0_v*)self->unk10;
+    if (v) {
+        if (--v->unk0C == 0)
+            (*(void (**)(void*, int))(v->unk00))(v, 1);
+    }
+    self->unk10 = 0;
+    (*(void**)self) = hkDataRefCounted_vftable;
+    if ((a2 & 1) == 0)
+        return self;
+    if ((a2 & 4) != 0) {
+        ((void (*)(void*, int))crt_global_delete)(self, 0x28);
+        return self;
+    }
+    unsigned short w = self->memSize;
+    unsigned int v7;
+    if (w == 0xFFFF)
+        v7 = 0x28;
+    else
+        v7 = w;
+    hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    hkMemoryAllocator* obj = tls->heap;
+    obj->blockFree(self, v7);
+    return self;
+}

@@ -1,0 +1,319 @@
+// name: BuildGroupedIdTable  // src: GUESS (confidence: low) (counts record ids into scrap array, resizes id and group arrays, appends record indices into per-id )
+// sub_140545f80: rebuilds the grouped id table at a1 from the 0xC-byte records of a2 (id at +8, count at +0x18).
+// a1 = { small array<u32> ids (cap/flag +0, data/inline +8, count +0x10);
+//        small array<{u32* data; u32 cap/size...}, 0x18 bytes> groups (cap/flag +0x18, data/inline +0x20, count +0x38) }.
+// Counts the occurrences of every id in a scrap array, resizes both arrays to the number of distinct ids, stores
+// each id and reserves its slot list, then appends the record ids (field +0) into the slot list of their group.
+#include "types/_nested.h"
+#include <stdint.h>
+#include <stddef.h>
+
+namespace {
+// Struct_140545f80_data_el_b: the fields this code uses; src: SHAPE (3 accesses, class not known)
+struct Struct_140545f80_data_el_b {
+    unsigned int unk00;                 // 00
+    unsigned int unk04;                 // 04
+};
+}
+
+namespace {
+// Struct_140545f80_scrapData_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
+struct Struct_140545f80_scrapData_el {
+    unsigned int unk00;                 // 00
+    unsigned int unk04;                 // 04
+};
+}
+
+namespace {
+// Struct_140545f80_140545f80_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
+struct Struct_140545f80_140545f80_el {
+    unsigned char unk00[0x18];  // 00
+};
+}
+
+namespace {
+// Struct_140545f80_GroupData_a1: the fields this code uses; src: SHAPE (3 accesses, class not known)
+struct Struct_140545f80_GroupData_a1 {
+    unsigned char _pad_0[0x18];
+    int unk18;  // 18
+    unsigned char _pad_1C[0x4];
+    char* unk20;  // 20
+};
+static_assert(sizeof(Struct_140545f80_GroupData_a1) == 0x28, "Struct_140545f80_GroupData_a1 layout");
+}
+
+namespace {
+// Struct_140545f80_IdData_a1: the fields this code uses; src: SHAPE (2 accesses, class not known)
+struct Struct_140545f80_IdData_a1 {
+    unsigned char _pad_0[0x8];
+    unsigned* unk08;  // 08
+};
+static_assert(sizeof(Struct_140545f80_IdData_a1) == 0x10, "Struct_140545f80_IdData_a1 layout");
+}
+
+namespace {
+// Struct_140545f80_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140545f80_data_el {
+    unsigned char unk00[0x8];           // 00  src: SHAPE (embedded object: address only)
+    unsigned int unk08;                 // 08
+};
+static_assert(sizeof(Struct_140545f80_data_el) == 0xC, "Struct_140545f80_data_el layout");
+}
+
+namespace {
+// Struct_140545f80_grpCur_2: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
+struct Struct_140545f80_grpCur_2 {
+    unsigned char _pad_0[0x10];
+    unsigned int unk10;  // 10
+    unsigned char _pad_14[0x4];
+};
+static_assert(sizeof(Struct_140545f80_grpCur_2) == 0x18, "Struct_140545f80_grpCur_2 layout");
+}
+
+namespace {
+// Struct_140545f80_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140545f80_elem {
+    unsigned char _pad_0[0x8];
+    unsigned int unk08;  // 08
+    unsigned char _pad_C[0x4];
+    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140545f80_elem) == 0x18, "Struct_140545f80_elem layout");
+}
+
+namespace {
+// Struct_140545f80_grp: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140545f80_grp {
+    unsigned char _pad_0[0x8];
+    unsigned int unk08;  // 08
+    unsigned char _pad_C[0x4];
+    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140545f80_grp) == 0x18, "Struct_140545f80_grp layout");
+}
+
+namespace {
+// Struct_140545f80_grpCur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140545f80_grpCur {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x8];
+    unsigned int unk10;  // 10
+    unsigned char _pad_14[0x4];
+};
+static_assert(sizeof(Struct_140545f80_grpCur) == 0x18, "Struct_140545f80_grpCur layout");
+}
+
+namespace {
+// Struct_140545f80_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140545f80_a1 {
+    unsigned int unk00;  // 00
+    unsigned char _pad_4[0xC];
+    unsigned int unk10;  // 10
+    unsigned char _pad_14[0x4];
+    int unk18;  // 18
+    unsigned char _pad_1C[0x4];
+    unsigned char unk20[0x18];          // 20
+    unsigned int unk38;                 // 38
+    unsigned char _pad_3C[0x4];
+};
+static_assert(sizeof(Struct_140545f80_a1) == 0x40, "Struct_140545f80_a1 layout");
+}
+
+extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
+extern "C" char BSTArrayBase_InitialReserve(void* unused, void*** obj, unsigned int n, unsigned int a);  // 140ce09f0
+extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* alloc, unsigned cap, unsigned arg);  // 140ce0a20
+extern "C" bool BSTSmallArrayHeapAllocatorCore_Reallocate(unsigned* arr, unsigned newCount, unsigned nFront, unsigned gap, unsigned nBack,
+                                                          unsigned elemSize, unsigned inlineBytes);
+extern "C" bool BSTSmallArrayHeapAllocatorCore_Allocate(unsigned* self, unsigned a, unsigned b, unsigned c);  // 140ce26c0
+extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
+extern "C" void BSTArrayHeapAllocator_dtor(void* p);  // 140ce0f30
+extern "C" long long sub_140545180(char* a1, unsigned int a2, unsigned int a3);
+extern "C" void sub_140545120(char* a1, unsigned int a2, unsigned int a3);
+extern "C" unsigned char BSTArrayBase_SetAllocSize(unsigned* minp, void* alloc, unsigned cur, unsigned req, int extra);  // 140ce0c10
+extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
+extern "C" void BSTArrayBase_dtor_e0ca0(void* p);  // 140ce0ca0
+
+extern "C" char vtbl_1417efb40[];  // BSTArrayAllocatorFunctor<BSScrapArrayAllocator>
+extern "C" char vtbl_1417e16e8[];  // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>
+extern "C" char vtbl_1417e1408[];  // BSTArrayBase::IAllocatorFunctor
+
+namespace {
+struct Scrap {
+    void* p0;
+    char* data;  // element block: {u32 id; u32 count} per entry
+    unsigned cap;
+    unsigned pad;
+    unsigned size;
+};
+struct Functor {
+    void* vt;
+    void* arr;
+};
+__forceinline unsigned* IdData(Struct_140545f80_IdData_a1* a1) {
+    return *(int*)a1 >= 0 ? a1->unk08 : (unsigned*)&a1->unk08;
+}
+__forceinline char* GroupData(Struct_140545f80_GroupData_a1* a1) {
+    return *(int*)&a1->unk18 >= 0 ? *(char**)&a1->unk20 : (char*)&a1->unk20;
+}
+}  // namespace
+
+extern "C" void sub_140545f80(Struct_140545f80_a1* a1, clib::BSScrapArray<void>* a2) {
+    Scrap s = {nullptr, nullptr, 0, 0, 0};  // src: GUESS (medium)
+    BSTArrayBase_ctor((char*)&s.size);
+    {
+        Functor f = {vtbl_1417efb40, &s};  // src: GUESS (medium)
+        BSTArrayBase_InitialReserve(&s.size, (void***)&f, 0x18, 8);
+        f.vt = vtbl_1417e1408;
+    }
+    unsigned rec = 0;  // src: GUESS (medium)
+    if (a2->size) {
+        do {
+            unsigned recId = ((Struct_140545f80_data_el*)a2->data)[rec].unk08;  // src: GUESS (medium)
+            unsigned idx = 0xFFFFFFFFu;  // src: GUESS (medium)
+            bool found = false;  // src: GUESS (medium)
+            if (s.size) {
+                unsigned probe = 0;  // src: GUESS (low)
+                unsigned* probeKey = (unsigned*)s.data;  // src: GUESS (low)
+                while (idx == 0xFFFFFFFFu) {
+                    idx = probe;
+                    if (recId != *probeKey)
+                        idx = 0xFFFFFFFFu;
+                    ++probe;
+                    probeKey += 2;
+                    if (probe >= s.size) {
+                        if (idx != 0xFFFFFFFFu)
+                            found = true;
+                        break;
+                    }
+                }
+                if (idx != 0xFFFFFFFFu)
+                    found = true;
+            }
+            if (found) {
+                ++*(unsigned*)&((Struct_140545f80_data_el_b*)s.data)[idx].unk04;
+            } else {
+                Functor f = {vtbl_1417efb40, &s};  // src: GUESS (medium)
+                unsigned newIdx = BSTArrayBase_AddUninitialized(&s.size, &f, s.cap, 8);  // src: GUESS (medium)
+                f.vt = vtbl_1417e1408;
+                if (newIdx != 0xFFFFFFFFu) {
+                    char* scrapData = s.data;  // src: GUESS (medium)
+                    *(unsigned*)&((Struct_140545f80_scrapData_el*)scrapData)[newIdx].unk00 = recId;
+                    *(unsigned*)&((Struct_140545f80_scrapData_el*)scrapData)[newIdx].unk04 = 1;
+                }
+            }
+            ++rec;
+        } while (rec < a2->size);
+    }
+
+    // resize the id array to the number of distinct ids
+    unsigned idCount = s.size;  // src: GUESS (medium)
+    unsigned newIdCount = s.size;  // src: GUESS (medium)
+    unsigned oldIdCount = a1->unk10;  // src: GUESS (medium)
+    unsigned idCap = a1->unk00 & 0x7FFFFFFFu;  // src: GUESS (medium)
+    bool setCount;
+    if (!newIdCount || newIdCount == oldIdCount || newIdCount <= idCap) {
+        setCount = true;
+    } else {
+        bool ok = idCap ? BSTSmallArrayHeapAllocatorCore_Reallocate((unsigned*)a1, newIdCount, oldIdCount, 0, 0, 4, 4) : BSTSmallArrayHeapAllocatorCore_Allocate((unsigned*)a1, newIdCount, 4, 4);  // src: GUESS (medium)
+        idCount = s.size;
+        setCount = ok;
+    }
+    if (setCount)
+        a1->unk10 = newIdCount;
+
+    unsigned groupCount = idCount;  // src: GUESS (medium)
+    // resize the group array
+    bool skipToFill = false;  // src: GUESS (low)
+    if (!idCount) {
+        int grpFlag = a1->unk18;  // src: GUESS (medium)
+        char* base = (char*)&a1->unk20;  // src: GUESS (medium)
+        Struct_140545f80_grpCur* grpData = (Struct_140545f80_grpCur*)(grpFlag >= 0 ? *(char**)base : base);  // src: GUESS (medium)
+        if (grpData && a1->unk38) {
+            Struct_140545f80_grpCur_2* grpCur = (Struct_140545f80_grpCur_2*)(grpFlag >= 0 ? *(char**)base : base);  // src: GUESS (medium)
+            unsigned long long remaining = a1->unk38;  // src: GUESS (medium)
+            do {
+                if (*(void**)grpCur) {
+                    BSTArrayHeapAllocator_Deallocate((void**)grpCur);
+                    grpCur->unk10 = 0;
+                }
+                BSTArrayBase_dtor_e0ca0(&grpCur->unk10);
+                BSTArrayHeapAllocator_dtor(grpCur);
+                ++grpCur;
+                --remaining;
+            } while (remaining);
+            idCount = s.size;
+        }
+        a1->unk38 = groupCount;
+    } else {
+        unsigned oldGroupCount = a1->unk38;  // src: GUESS (medium)
+        if (idCount == oldGroupCount) {
+            a1->unk38 = groupCount;
+        } else {
+            unsigned groupCap = (unsigned int)a1->unk18 & 0x7FFFFFFFu;  // src: GUESS (medium)
+            bool store = true;  // src: GUESS (medium)
+            if (idCount <= groupCap) {
+                if (idCount < oldGroupCount) {
+                    sub_140545180((char*)&a1->unk18, idCount, oldGroupCount - idCount);
+                } else {
+                    sub_140545120((char*)&a1->unk18, oldGroupCount, groupCount - oldGroupCount);
+                }
+                idCount = s.size;
+            } else {
+                bool ok = groupCap == 0 ? BSTSmallArrayHeapAllocatorCore_Allocate((unsigned*)&a1->unk18, idCount, 0x18, 0x18)
+                                        : BSTSmallArrayHeapAllocatorCore_Reallocate((unsigned*)&a1->unk18, idCount, oldGroupCount, 0, 0, 0x18, 0x18);
+                if (ok) {
+                    oldGroupCount = a1->unk38;
+                    sub_140545120((char*)&a1->unk18, oldGroupCount, groupCount - oldGroupCount);
+                    idCount = s.size;
+                } else {
+                    idCount = s.size;
+                    store = false;
+                }
+            }
+            if (store)
+                a1->unk38 = groupCount;
+        }
+    }
+
+    // fill ids and reserve each group's slot list
+    unsigned long long k = 0;  // src: GUESS (medium)
+    if (idCount) {
+        do {
+            IdData((Struct_140545f80_IdData_a1*)a1)[k] = *(unsigned*)&((Struct_140545f80_data_el_b*)s.data)[k].unk00;
+            char* g = GroupData((Struct_140545f80_GroupData_a1*)a1);  // src: GUESS (medium)
+            unsigned cnt = *(unsigned*)&((Struct_140545f80_data_el_b*)s.data)[k].unk04;  // src: GUESS (medium)
+            Struct_140545f80_elem* elem = (Struct_140545f80_elem*)&((Struct_140545f80_140545f80_el*)g)[k];  // src: GUESS (medium)
+            Functor f = {vtbl_1417e16e8, (char*)elem};  // src: GUESS (medium)
+            BSTArrayBase_SetAllocSize((unsigned*)&elem->unk10, &f, elem->unk08, cnt, 4);
+            f.vt = vtbl_1417e1408;
+            k = (unsigned)(k + 1);
+        } while ((unsigned)k < s.size);
+    }
+
+    // append each record's id (+0) to the slot list of its group
+    for (unsigned long long i = 0; (unsigned)i < a2->size; i = (unsigned)(i + 1)) {
+        unsigned* recPtr = (unsigned*)((Struct_140545f80_data_el*)a2->data)[i].unk00;  // src: GUESS (medium)
+        unsigned slot = 0xFFFFFFFFu;  // src: GUESS (medium)
+        unsigned idTotal = a1->unk10;  // src: GUESS (medium)
+        for (unsigned long long j = 0; (unsigned)j < idTotal; j = (unsigned)(j + 1)) {
+            if (slot != 0xFFFFFFFFu)
+                break;
+            unsigned* ids = IdData((Struct_140545f80_IdData_a1*)a1);  // src: GUESS (medium)
+            slot = j;
+            if (ids[j] != recPtr[2])
+                slot = 0xFFFFFFFFu;
+        }
+        unsigned recValue = *recPtr;  // src: GUESS (medium)
+        char* g = GroupData((Struct_140545f80_GroupData_a1*)a1);  // src: GUESS (medium)
+        Struct_140545f80_grp* grp = (Struct_140545f80_grp*)&((Struct_140545f80_140545f80_el*)g)[slot];  // src: GUESS (medium)
+        Functor f = {vtbl_1417e16e8, (char*)grp};  // src: GUESS (medium)
+        unsigned pos = BSTArrayBase_AddUninitialized((unsigned*)&grp->unk10, &f, grp->unk08, 4);  // src: GUESS (medium)
+        f.vt = vtbl_1417e1408;
+        ((unsigned*)(*(char**)grp))[pos] = recValue;
+    }
+    if (s.data) {
+        BSScrapArrayAllocator_Deallocate(&s);
+        s.size = 0;
+    }
+    BSTArrayBase_dtor_e0ca0(&s.size);
+}

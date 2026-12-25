@@ -1,0 +1,192 @@
+// name: hkCpuKdTreeBuildCoordinatorJob  // src: LE_MAP (?hkCpuKdTreeBuildCoordinatorJob@@YA?AW4JobStatus@hkJobQueue@@AAV2@AAUJobQueueEntry@2@@Z, matched by unique string "TtCpuKdTreeBuildCoord")
+// sub_1411274f0: builds up to 4 CPU KD-tree build coordinator jobs and dispatches them
+#include "types/hkJobQueue.h"
+#include "types/hkJobQueue__DynamicData.h"
+#include <windows.h>
+#include <intrin.h>
+#include <stdint.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_KdTreeJob_this: the fields this code uses; src: SHAPE (4 accesses, class not known)
+struct Struct_KdTreeJob_this {
+    unsigned char _pad_0[0x1];
+    unsigned char unk01;                // 01
+    unsigned char unk02;                // 02
+    unsigned char _pad_3[0x1];
+    unsigned short unk04;               // 04
+    unsigned short unk06;               // 06
+};
+}
+
+namespace {
+// Struct_1411274f0_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1411274f0_cur {
+    void* unk00;                        // 00
+    unsigned int unk08;                 // 08
+    unsigned char _pad_C[0x4];
+    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1411274f0_cur) == 0x18, "Struct_1411274f0_cur layout");
+}
+
+namespace {
+// Struct_1411274f0_cur2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1411274f0_cur2 {
+    void* unk00;                        // 00
+    unsigned int unk08;                 // 08
+    unsigned char _pad_C[0x4];
+    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1411274f0_cur2) == 0x18, "Struct_1411274f0_cur2 layout");
+}
+
+namespace {
+// Struct_1411274f0_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1411274f0_a2 {
+    unsigned char _pad_0[0x10];
+    unsigned long long unk10;           // 10
+    void* unk18;                        // 18
+    unsigned char _pad_20[0x8];
+    unsigned long long unk28;           // 28
+    unsigned long long unk30;           // 30
+    unsigned long long unk38;           // 38
+    unsigned long long unk40;           // 40
+    unsigned long long unk48;           // 48
+    unsigned long long unk50;           // 50
+    unsigned long long unk58;           // 58
+    int unk60;                          // 60
+    int unk64;                          // 64
+    int unk68;                          // 68
+    unsigned char _pad_6C[0x4];
+    void* unk70;  // 70
+};
+static_assert(sizeof(Struct_1411274f0_a2) == 0x78, "Struct_1411274f0_a2 layout");
+}
+
+namespace {
+// Struct_1411274f0_tls: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1411274f0_tls {
+    unsigned char _pad_0[0x8];
+    unsigned long long unk08;  // 08
+    unsigned char _pad_10[0x8];
+    unsigned long long unk18;  // 18
+};
+static_assert(sizeof(Struct_1411274f0_tls) == 0x20, "Struct_1411274f0_tls layout");
+}
+
+namespace {
+// Struct_1411274f0_tls2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1411274f0_tls2 {
+    unsigned char _pad_0[0x8];
+    unsigned long long unk08;  // 08
+    unsigned char _pad_10[0x8];
+    unsigned long long unk18;  // 18
+};
+static_assert(sizeof(Struct_1411274f0_tls2) == 0x20, "Struct_1411274f0_tls2 layout");
+}
+
+extern "C" uint32_t DAT_14325a8e0;
+extern "C" char str_141a98908[];
+extern "C" char DAT_1419c09c0[];
+
+extern "C" void InitWorkSliceDescriptors(void* a1, int a2, void* a3, void* a4, int a5, void* a6);  // 14115bb40
+extern "C" hkJobQueue__DynamicData* hkJobQueue_lockQueue(void* a1);  // 140bf9f60
+extern "C" long long hkJobQueue_addJobQueueLocked(void* a1, void* a2, void* a3, int a4);  // 140bf9770
+extern "C" void hkJobQueue_unlockQueue();  // 140bf9f80
+extern "C" unsigned int hkJobQueue_finishJobAndGetNextJob(void* lpCriticalSection, unsigned char* a2, void* a3, int a4);  // 140bf9980
+
+namespace {
+struct KdTreeJob {
+    uint8_t pad0[0x10];
+    uint64_t f10;
+    uint64_t f18;
+    uint64_t f20;
+    uint64_t f28;
+    uint64_t f30;
+    uint64_t f38;
+    uint64_t f40;
+    uint64_t f48;
+    uint64_t f50;
+    uint64_t f58;
+    int32_t f60;
+    int32_t f64;
+    int32_t f68;
+    uint8_t pad6C[0x1C];
+    int32_t f88;
+    int32_t pad8C;
+
+    __forceinline KdTreeJob() {
+        *(uint16_t*)&((Struct_KdTreeJob_this*)this)->unk01 = 0x203;
+        *(uint16_t*)&((Struct_KdTreeJob_this*)this)->unk06 = 0xFFFF;
+        f10 = 0;
+        f20 = 0;
+        *(uint8_t*)&((Struct_KdTreeJob_this*)this)->unk02 = 1;
+        f50 = 0;
+        f18 = 0;
+        f88 = 0;
+        *(uint8_t*)((char*)this + 0) = 5;
+        *(uint16_t*)&((Struct_KdTreeJob_this*)this)->unk04 = 0x90;
+    }
+};
+}  // namespace
+
+extern "C" unsigned int sub_1411274f0(hkJobQueue* a1, Struct_1411274f0_a2* a2) {
+    Struct_1411274f0_tls* tls = (Struct_1411274f0_tls*)TlsGetValue(hkMonitorStream_m_instance);
+    Struct_1411274f0_cur* cur = (Struct_1411274f0_cur*)tls->unk08;
+    if ((uint64_t)cur < tls->unk18) {
+        cur->unk00 = str_141a98908;
+        cur->unk08 = __rdtsc();
+        tls->unk08 = (uint64_t)&cur->unk10;
+    }
+
+    KdTreeJob jobs[4];
+    volatile char padStack[0x2A0];
+    (void)padStack;
+
+    int count = a2->unk60;
+    if (count > 4) {
+        count = 4;
+    }
+    *(int32_t*)a2->unk18 = count;
+
+    if (count > 0) {
+        uint64_t v10 = a2->unk10;
+        uint64_t v30 = a2->unk30;
+        int32_t v60 = a2->unk60;
+        void* v70 = a2->unk70;
+
+        jobs[0].f18 = (uint64_t)a2->unk18;
+        jobs[0].f28 = a2->unk28;
+        jobs[0].f38 = a2->unk38;
+        jobs[0].f40 = a2->unk40;
+        jobs[0].f48 = a2->unk48;
+        jobs[0].f50 = a2->unk50;
+        jobs[0].f64 = a2->unk64;
+        jobs[0].f58 = a2->unk58;
+        jobs[0].f68 = a2->unk68;
+        jobs[0].f10 = v10;
+        jobs[0].f30 = v30;
+        jobs[0].f60 = v60;
+        jobs[0].f88 = 1;
+
+        InitWorkSliceDescriptors(v70, v60, (void*)v30, (void*)v10, count, jobs);
+        hkJobQueue__DynamicData* tok = hkJobQueue_lockQueue(a1);
+        for (int i = 0; i < count; ++i) {
+            hkJobQueue_addJobQueueLocked(a1, tok, &jobs[i], 0);
+        }
+        ((void (*)(void*, void*))hkJobQueue_unlockQueue)(a1, tok);  // retail: mov rdx,r14; mov rcx,rsi (LeaveCriticalSection)
+    }
+
+    unsigned int res = hkJobQueue_finishJobAndGetNextJob(a1, (unsigned char*)a2, a2, 0);
+
+    Struct_1411274f0_tls2* tls2 = (Struct_1411274f0_tls2*)TlsGetValue(hkMonitorStream_m_instance);
+    Struct_1411274f0_cur2* cur2 = (Struct_1411274f0_cur2*)tls2->unk08;
+    if ((uint64_t)cur2 < tls2->unk18) {
+        cur2->unk00 = str_Et;
+        cur2->unk08 = __rdtsc();
+        tls2->unk08 = (uint64_t)&cur2->unk10;
+    }
+
+    return res;
+}

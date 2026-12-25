@@ -1,0 +1,14 @@
+// name: hkPrismaticConstraintCinfo::`scalar deleting destructor'  // src: LE_MAP (??_GhkPrismaticConstraintCinfo@@UAEPAXI@Z, API3 amb_w1 Haiku 5.5 pick c1 (vtable, matcher candidates, single-name LE address; class precision on held-out truth 588/588 with truth among candidates, 625/625 counting CommonLib-vs-LE naming differences))
+// sub_1403f94e0: hkConstraintCinfo scalar deleting destructor (vtable set, base dtor, sized delete if a2&1)
+#include "types/hkPrismaticConstraintCinfo.h"
+extern "C" char DAT_141864f48[];
+extern "C" void hkConstraintCinfo_SetData(char* a, char* b);  // 141091250
+extern "C" void operator_delete_sized();  // 1415a743c
+
+extern "C" void* sub_1403f94e0(hkPrismaticConstraintCinfo* a1, char a2) {
+    *(char**)a1 = DAT_141864f48;
+    hkConstraintCinfo_SetData((char*)a1, nullptr);
+    if ((a2 & 1) != 0)
+        ((void (*)(void*, unsigned))operator_delete_sized)(a1, 0x28);
+    return a1;
+}

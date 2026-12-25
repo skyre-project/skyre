@@ -1,0 +1,29 @@
+// name: hkgpMesh::checkTriangleOverlap  // src: LE_MAP (?checkTriangleOverlap@hkgpMesh@@QBEHABVhkVector4@@00@Z, matched by the vtables it references: hkgpMeshInternals::TriangleOverlap)
+// Builds a triangle AABB, queries a tree at +0x50 with a TriangleOverlap visitor, returns its hit count.
+#include "types/hkgpMesh.h"
+#include <intrin.h>
+
+extern "C" char DAT_141a991c8[];
+extern "C" void ComputeAABBFromPoints(void*, int, void*);  // 140aa7bb0
+extern "C" void sub_14113bf30(void*, void*, void*);
+
+namespace {
+struct Visitor {
+    void* vt;
+    unsigned n;
+};
+}
+
+extern "C" unsigned sub_14114e080(hkgpMesh* a1, __m128* a /* name src: FO4_PDB */, __m128* b /* name src: FO4_PDB */, __m128* c /* name src: FO4_PDB */) {
+    __m128 aabb[2];
+    Visitor v;
+    __m128 tri[3];
+    tri[0] = *a;
+    tri[1] = *b;
+    tri[2] = *c;
+    v.vt = DAT_141a991c8;
+    v.n = 0;
+    ComputeAABBFromPoints(tri, 3, aabb);
+    sub_14113bf30(&a1->unk50, aabb, &v);
+    return v.n;
+}

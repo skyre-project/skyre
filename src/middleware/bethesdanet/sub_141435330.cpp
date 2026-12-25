@@ -1,0 +1,71 @@
+// name: bnet::Session::ExternalAuthRequest::ExternalAuthRequest  // src: GUESS (confidence: medium) (constructor: sets the vtable 141b161c8 and stores the arguments; class from url /external-login)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_141435330: builds the /external-login request (scheme/token/language fields) into a1 and clears the a3 flag byte.
+
+namespace {
+// Struct_141435330_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141435330_a1 {
+    char* unk00;  // 00
+    unsigned char _pad_8[0x21FB0];
+    unsigned char unk21FB8[0x8];  // 21FB8  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_141435330_a1) == 0x21FC0, "Struct_141435330_a1 layout");
+}
+
+namespace {
+// Struct_141435330_a3: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_141435330_a3 {
+    unsigned char _pad_0[0x4];
+    unsigned char unk04[0x4];  // 04  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_141435330_a3) == 0x8, "Struct_141435330_a3 layout");
+}
+
+namespace {
+// Struct_141435330_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141435330_a2 {
+    unsigned char _pad_0[0x8];
+    unsigned int unk08;  // 08
+    unsigned char _pad_C[0x4];
+    void* unk10;  // 10
+    unsigned char _pad_18[0x8];
+    void* unk20;  // 20
+    unsigned char _pad_28[0x8];
+    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_141435330_a2) == 0x38, "Struct_141435330_a2 layout");
+}
+struct Q;
+extern "C" char DAT_141b161c8[];
+extern "C" char DAT_141b16190[];
+extern "C" char DAT_141b16250[];
+extern "C" char DAT_141afaa60[];
+extern "C" char DAT_141a398c0[];
+extern "C" void SessionTokenRequest_ctor(void* self, char* s, bool b, void** i, int j);  // 14145a330
+extern "C" void* GetPlatformName_18980(unsigned int v);  // 141318980
+extern "C" void JsonWriter_WriteTextMember(void* self, void* a, void* b);  // 14128ab20
+extern "C" void bnet_GetLanguageTag_Thunk();  // 14128f360
+extern "C" void JsonWriter_BeginObject(char* self);  // 141301070
+extern "C" void JsonWriter_EndObject(Q* self);  // 1413010b0
+extern "C" void sub_1413d4330(long long param_1, void* param_2);
+
+extern "C" void* sub_141435330(Struct_141435330_a1* self, Struct_141435330_a2* object /* src: GUESS (low) */, Struct_141435330_a3* a3, long long a4) {
+    SessionTokenRequest_ctor(self, DAT_141b16190, true, (void**)a4, 0x10);
+    self->unk00 = DAT_141b161c8;
+    sub_1413d4330((long long)self, DAT_141afaa60);
+    JsonWriter_BeginObject((char*)&self->unk21FB8);
+    void* platformName = GetPlatformName_18980(object->unk08);
+    JsonWriter_WriteTextMember(&self->unk21FB8, DAT_141b16250, platformName);
+    void* unk10 = object->unk10;
+    if (object->unk20 == unk10)
+        unk10 = &object->unk30;
+    JsonWriter_WriteTextMember(&self->unk21FB8, DAT_141afaa60, unk10);
+    if (*((char*)a3->unk04)) {
+        void* languageName = ((void* (*)(unsigned int))bnet_GetLanguageTag_Thunk)(*(unsigned*)a3);
+        JsonWriter_WriteTextMember(&self->unk21FB8, DAT_141a398c0, languageName);
+    }
+    JsonWriter_EndObject((Q*)&self->unk21FB8);
+    if (*((char*)a3->unk04))
+        *((char*)a3->unk04) = 0;
+    return self;
+}

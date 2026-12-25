@@ -1,0 +1,66 @@
+// name: BSTHashMap_LookupAndAssignRef  // src: GUESS (confidence: low) (hashes key, probes buckets, on hit swaps refcounted value into *outRef, releases old value)
+#include "types/_nested.h"
+#include <intrin.h>
+
+namespace {
+// Struct_1409b7860_oldValue: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1409b7860_oldValue {
+    long unk00;  // 00
+    unsigned char _pad_4[0xC];
+    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1409b7860_oldValue) == 0x18, "Struct_1409b7860_oldValue layout");
+}
+
+namespace {
+struct Struct_1409b7860_node;
+}
+
+namespace {
+// Struct_1409b7860_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1409b7860_node {
+    unsigned int unk00;  // 00
+    unsigned char _pad_4[0x4];
+    void* unk08;                        // 08
+    Struct_1409b7860_node* unk10;       // 10
+};
+static_assert(sizeof(Struct_1409b7860_node) == 0x18, "Struct_1409b7860_node layout");
+}
+// sub_1409b7860: hash-map lookup by key; on hit, retargets *a3 to the node's shared value (refcounted) and returns 1
+extern "C" void BSCRC32_CRC_4Bytes(void* out, unsigned long long key);  // 140ce2570
+extern "C" void ReleaseEntryArray_b7200(void* p);  // 1409b7200
+extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
+
+extern "C" unsigned char sub_1409b7860(clib::BSTScatterTable* self /* src: GUESS (medium) */, unsigned* key /* src: GUESS (medium) */, long** outRef /* src: GUESS (medium) */) {
+    unsigned hash;  // src: GUESS (high)
+    BSCRC32_CRC_4Bytes(&hash, *key);
+    char* buckets = (char*)self->entries;  // src: GUESS (medium)
+    unsigned char result = 0;  // src: GUESS (low) (returned unchanged when the bucket chain misses)
+    if (buckets) {
+        unsigned long long idx = (unsigned long long)hash & (unsigned long long)(self->capacity - 1);  // src: GUESS (medium)
+        Struct_1409b7860_node* node = &((Struct_1409b7860_node*)buckets)[idx];  // src: GUESS (medium)
+        if (node->unk10 != nullptr) {
+            while (node->unk00 != *key) {
+                node = node->unk10;
+                if ((char*)node == (char*)self->sentinel)
+                    return 0;
+            }
+            long* newValue = (long*)node->unk08;  // src: GUESS (medium)
+            Struct_1409b7860_oldValue* oldValue = (Struct_1409b7860_oldValue*)*outRef;  // src: GUESS (medium)
+            if (newValue != &oldValue->unk00) {
+                if (newValue)
+                    _InterlockedIncrement(newValue);
+                *outRef = newValue;
+                if (oldValue) {
+                    // last reference dropped: release the old value
+                    if (_InterlockedDecrement(&oldValue->unk00) == 0) {
+                        ReleaseEntryArray_b7200(&oldValue->unk10);
+                        operator_delete_sized(oldValue, 0x38);
+                    }
+                }
+            }
+            return 1;
+        }
+    }
+    return result;
+}

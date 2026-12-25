@@ -1,0 +1,92 @@
+// name: ReleaseSharedRefPair  // src: GUESS (confidence: low) (increments and then decrements the refcount at pair[1]+8, with a lookup and status dispatch in betwe)
+// Releases a shared-ref pair: runs a 2F0 lookup under a Tmp guard, dispatches on result, then drops the refcount.
+#include "types/Struct_140575800.h"
+#include "types/NiRefObject.h"
+#include <intrin.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_14059a480_rc: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14059a480_rc {
+    unsigned char _pad_0[0x8];
+    int unk08;  // 08
+};
+static_assert(sizeof(Struct_14059a480_rc) == 0xC, "Struct_14059a480_rc layout");
+}
+
+extern "C" void* BSPlatform_ContentId_ctor_5ac80(void* self);  // 14125ac80
+extern "C" void BSPlatform_ContentId_dtor(void* self);  // 14125ad10
+extern "C" void sub_140598330(void);
+extern "C" void sub_140598e00(void);
+extern "C" void MemoryManager_ReportStatusEvent(unsigned a, unsigned b);  // 140597ee0
+extern "C" int sub_14059a2f0(void* a, void* b, const void* c);
+extern "C" void sub_140597d50(void);
+extern "C" void MarketplaceMenu_ShowError(void* a, unsigned int b);  // 14057f5d0
+extern "C" long long sub_140597320(const void* a, unsigned int b, unsigned int c);
+extern "C" void sub_140598020(void* a, long long b);
+extern "C" long long ReleaseSharedControlBlock_75800(void* self);
+extern "C" void* DAT_143210eb8;
+extern "C" void* DAT_143210fb0;
+
+namespace {
+struct Tmp {
+    char d[0x30];
+    __forceinline Tmp() { BSPlatform_ContentId_ctor_5ac80(this); }
+    __forceinline ~Tmp() { BSPlatform_ContentId_dtor(this); }
+};
+struct Pair {
+    void* p;
+    char* q;
+};
+}
+
+extern "C" char sub_14059a480(Struct_140575800* pair /* src: GUESS (high) */) {
+    int keepGoing = 1;  // src: GUESS (high) (cleared only on status == -1)
+    {
+        Tmp guard;  // src: GUESS (medium) (RAII guard around the lookup)
+        Pair key = {0, 0};  // src: GUESS (medium) (argument block for the lookup)
+        Struct_14059a480_rc* rc = (Struct_14059a480_rc*)pair->unk08;  // src: GUESS (medium) (refcount object)
+        if (rc) {
+            _InterlockedIncrement((volatile long*)&rc->unk08);
+            rc = (Struct_14059a480_rc*)pair->unk08;
+        }
+        key.p = pair->unk00;
+        key.q = (char*)rc;
+        const char* errMsg;  // src: GUESS (low) (out-param of the lookup)
+        int status = sub_14059a2f0(&key, &guard, &errMsg);  // src: GUESS (medium) (lookup result code)
+        if (status >= (int)0xFFFFFFFD) {
+            if (status <= (int)0xFFFFFFFE) {
+                if (g_MissingContent_CancelAndClear_pNode)
+                    sub_140598e00();
+                else
+                    sub_140598330();
+                MemoryManager_ReportStatusEvent(0x19u, 0xFFFFFFFFu);
+            } else {
+                if (status == -1) {
+                    keepGoing = 0;
+                } else if (!status) {
+                    long long index = sub_140597320(&guard, 0xFFu, 0x102u);  // src: GUESS (low) (slot index from the lookup)
+                    if (index == -1LL) {
+                        if (g_MemoryManager_InitWithRootPath_ptr) {
+                            sub_140597d50();
+                            MarketplaceMenu_ShowError(g_MemoryManager_InitWithRootPath_ptr, 2u);
+                        }
+                    } else {
+                        sub_140598020(&guard, index);
+                    }
+                }
+            }
+        }
+    }
+    if (keepGoing == 0) {
+        ReleaseSharedControlBlock_75800(pair);
+        return 0;
+    }
+    NiRefObject* rcRelease = (NiRefObject*)pair->unk08;  // src: GUESS (medium) (refcount object to release)
+    if (rcRelease && _InterlockedDecrement((volatile long*)&rcRelease->_refCount) == 0) {
+        ((void (*)(void*))(*(NiRefObject_vtbl**)rcRelease)->__vecDelDtor)(rcRelease);
+        if (_InterlockedExchangeAdd((volatile long*)&rcRelease->unk0C, -1) == 1)
+            rcRelease->DeleteThis();
+    }
+    return 1;
+}

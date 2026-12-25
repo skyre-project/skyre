@@ -1,0 +1,60 @@
+// name: hkbGeneratorOutput_FillMissingBones  // src: GUESS (confidence: medium) (fills the bones that are not valid from the reference pose and marks all as valid)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// Builds a record span from a1's table, calls sub_140aecd20, fills -1 dwords, and conditionally calls a vtable method on DAT_1420bce08.
+#include "types/hkMemoryAllocator.h"
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140aece40_v2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140aece40_v2 {
+    unsigned char _pad_0[0x4];
+    int unk04;  // 04
+    unsigned char _pad_8[0x2A];
+    short unk32;                        // 32
+    short unk34;                        // 34
+    unsigned char _pad_36[0x2];
+};
+static_assert(sizeof(Struct_140aece40_v2) == 0x38, "Struct_140aece40_v2 layout");
+}
+extern "C" __int64 fillMissingTransforms(int, __int64, __int64*, __int64);  // 140aecd20
+extern "C" char DAT_1420bce08[];
+
+namespace {
+struct Span {
+    __int64 v11;
+    int v12;
+    unsigned int v13;
+    int v14;
+};
+}
+
+extern "C" __int64 sub_140aece40(__int64* a1, __int64 a2) {
+    Struct_140aece40_v2* track = (Struct_140aece40_v2*)*a1;
+    int unk32;
+    if (track->unk04 > 2)
+        unk32 = track->unk32;
+    else
+        unk32 = 0;
+    __int64 v5 = (__int64)track + track->unk34;
+    Span s;
+    s.v14 = unk32 + 1;
+    int numWords = (s.v14 + 0x1f) >> 5;
+    s.v12 = numWords;
+    s.v13 = (unsigned int)numWords | 0x80000000u;
+    __int64 v7 = v5 + 0x30LL * unk32;
+    s.v11 = v7;
+    __int64 result = fillMissingTransforms(unk32, v5, &s.v11, a2);
+    if (numWords > 0) {
+        __int64 remaining = numWords;
+        result = 0xFFFFFFFFLL;
+        unsigned int* cursor = (unsigned int*)v7;
+        while (remaining) {
+            *cursor++ = 0xFFFFFFFFu;
+            --remaining;
+        }
+    }
+    if ((int)s.v13 >= 0) {
+        result = ((__int64 (*)(hkMemoryAllocator*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, (void*)v7, (s.v13 & 0x3fffffffu) << 2);
+    }
+    return result;
+}

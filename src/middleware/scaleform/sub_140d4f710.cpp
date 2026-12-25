@@ -1,0 +1,120 @@
+// name: GFxMovieRoot::QueueSetFocusTo  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.639, 1 matched callees agree; declared void GFxMovieRoot::QueueSetFocusTo(GFxASCharacter *,GFxASCharacter *,unsigned int,GFxFocusMovedType))
+// Resolves the group's weak last-focused pointer (dropping a dead proxy), and when it differs from the new
+// character: lets the state at self+0x10 (key 0x1b) remap the new focus (sub_140dd4cc0), asks the old character
+// whether it accepts losing focus, informs the new one, and passes the change to the level-0 sprite
+// (entry with level 0 in the array at +0x40 / +0x48).
+#include "types/GFxASCharacter.h"
+#include "types/GFxMovieRoot.h"
+#include "types/GMemoryHeap.h"
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140d4f710_a1: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140d4f710_a1 {
+    unsigned char _pad_0[0x2B4C];
+    unsigned char unk2B4C;  // 2B4C
+};
+}
+
+namespace {
+// Struct_140d4f710_levels_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
+struct Struct_140d4f710_levels_el {
+    int unk00;  // 00
+    unsigned char _pad_4[0x4];
+    void* unk08;  // 08
+};
+}
+
+namespace {
+// Struct_140d4f710_a1_el: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140d4f710_a1_el {
+    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char _pad_8[0x48];
+};
+static_assert(sizeof(Struct_140d4f710_a1_el) == 0x50, "Struct_140d4f710_a1_el layout");
+}
+
+namespace {
+// Struct_140d4f710_cur: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140d4f710_cur {
+    void* unk00;                        // 00
+    int unk08;                          // 08
+    unsigned char _pad_C[0x24];
+    void* unk30;  // 30
+};
+static_assert(sizeof(Struct_140d4f710_cur) == 0x38, "Struct_140d4f710_cur layout");
+}
+
+namespace {
+// Struct_140d4f710_proxy: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140d4f710_proxy {
+    int unk00;  // 00
+    unsigned char _pad_4[0x4];
+    void* unk08;  // 08
+};
+static_assert(sizeof(Struct_140d4f710_proxy) == 0x10, "Struct_140d4f710_proxy layout");
+}
+extern "C" void GASSelection_QueueSetFocus(void* a1, void* a2, unsigned a3, unsigned a4);  // 140dc5be0
+extern "C" void RefCountImpl_Release(void* p);  // 140cf3250
+extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
+extern "C" GFxASCharacter* GFxIMEManager_HandleFocus(void*, char*, void*, void*, void*);  // 140dd4cc0
+extern "C" GMemoryHeap* DAT_143275ae0;
+
+extern "C" void sub_140d4f710(GFxMovieRoot* a1, GFxASCharacter* a2, GFxASCharacter* a3, unsigned a4, unsigned a5) {
+    char* newFocus = (char*)a2;
+    Struct_140d4f710_cur* cur = 0;
+    unsigned long long group = (unsigned long long)((Struct_140d4f710_a1*)((char*)a1 + a4))->unk2B4C + 0x7b;
+    char** slot = (char**)((char*)((Struct_140d4f710_a1_el*)a1)[group].unk00);
+    Struct_140d4f710_proxy* proxy = (Struct_140d4f710_proxy*)*slot;
+    if (proxy) {
+        char* obj = (char*)proxy->unk08;
+        if (obj) {
+            cur = (Struct_140d4f710_cur*)obj;
+            cur->unk08 = cur->unk08 + 1;
+            cur->unk08 = cur->unk08 + 1;
+            GRefCountNTSImpl_Release(cur);
+        } else {
+            if (--proxy->unk00 == 0)
+                ((void (*)(void*, void*))(*(void***)GMemory_pGlobalHeap)[0x60 / 8])(GMemory_pGlobalHeap, proxy);
+            *slot = 0;
+        }
+    }
+    if ((char*)cur != newFocus) {
+        void* states = (char*)&a1->unk10;
+        void* state = ((void* (*)(void*, unsigned))(*(void***)states)[3])(states, 0x1b);
+        bool same = false;
+        if (state) {
+            newFocus = (char*)GFxIMEManager_HandleFocus(state, (char*)a1, cur, newFocus, (void*)a3);
+            if ((char*)cur == newFocus)
+                same = true;
+        }
+        if (!same) {
+            if (!cur || !cur->unk30 ||
+                ((bool (*)(void*, void*, unsigned, unsigned))((void**)cur->unk00)[0x1e0 / 8])(cur, newFocus, a4, a5)) {
+                if (newFocus)
+                    ((void (*)(void*, unsigned))(*(void***)newFocus)[0x1d8 / 8])(newFocus, a4);
+                unsigned long long count = a1->MovieLevels_Size;
+                void* level0 = 0;
+                if (count) {
+                    char* levels = (char*)a1->MovieLevels;
+                    unsigned i = 0;
+                    unsigned long long idx = 0;
+                    do {
+                        if (((Struct_140d4f710_levels_el*)levels)[idx].unk00 == 0) {
+                            level0 = ((Struct_140d4f710_levels_el*)levels)[idx].unk08;
+                            break;
+                        }
+                        ++i;
+                        idx = i;
+                    } while (idx < count);
+                }
+                void* target = ((void* (*)(void*))(*(void***)level0)[0xe0 / 8])(level0);
+                GASSelection_QueueSetFocus(target, newFocus, a4, a5);
+            }
+        }
+        if (state)
+            RefCountImpl_Release(state);
+    }
+    if (cur)
+        GRefCountNTSImpl_Release(cur);
+}

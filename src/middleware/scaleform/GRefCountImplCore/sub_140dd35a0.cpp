@@ -1,0 +1,60 @@
+// name: GFxIMEManager::GFxIMEManager  // src: SCALEFORM_SDK (similar code, object vote 0.897; declared GFxIMEManager::GFxIMEManager(void))
+// sub_140dd35a0: object init; allocates 0x30-byte record via allocator vfunc +0x50, inits it, stores at +0x18, sets +0x20=3
+#include "types/GFxIMEManager.h"
+#include "types/GMemoryHeap.h"
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140dd35a0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140dd35a0_p {
+    unsigned long long unk00;           // 00
+    unsigned long long unk08;           // 08
+    unsigned char _pad_10[0x8];
+    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
+    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140dd35a0_p) == 0x28, "Struct_140dd35a0_p layout");
+}
+
+namespace {
+// Struct_140dd35a0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140dd35a0_self {
+    void* unk00;                        // 00
+    int unk08;                          // 08
+    unsigned char _pad_C[0x4];
+    int unk10;  // 10
+    unsigned char _pad_14[0x4];
+    void* unk18;                        // 18
+    int unk20;                          // 20
+    unsigned char _pad_24[0x4];
+};
+static_assert(sizeof(Struct_140dd35a0_self) == 0x28, "Struct_140dd35a0_self layout");
+}
+extern "C" char DAT_1418ef390[];
+extern "C" char DAT_141a389d0[];
+extern "C" GMemoryHeap* DAT_143275ae0;
+extern "C" void GString_ctor_fc9d0(void* self);  // 140cfc9d0
+extern "C" void BSFixedString_Set(unsigned long long* self, const char* str);  // 140cfd440
+
+extern "C" void* sub_140dd35a0(GFxIMEManager* a1) {
+    Struct_140dd35a0_self* self = (Struct_140dd35a0_self*)a1;
+    self->unk10 = 0x1b;
+    self->unk00 = GRefCountImplCore_vftable;
+    self->unk08 = 1;
+    self->unk00 = DAT_141a389d0;
+    GMemoryHeap* mm = GMemory_pGlobalHeap;
+    Struct_140dd35a0_p* p = (Struct_140dd35a0_p*)mm->vtbl->Alloc_A(mm, 0x30, 0);
+    if (p) {
+        p->unk00 = 0;
+        p->unk08 = 0;
+        GString_ctor_fc9d0(&p->unk18);
+        GString_ctor_fc9d0(&p->unk20);
+        ((char*)p)[0x28] = 0;
+        BSFixedString_Set((unsigned long long*)&p->unk18, "IME.swf");
+    } else {
+        p = 0;
+    }
+    self->unk18 = p;
+    self->unk20 = 3;
+    return a1;
+}

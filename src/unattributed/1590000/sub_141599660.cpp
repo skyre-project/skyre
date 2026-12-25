@@ -1,0 +1,21 @@
+// name: ExecuteAndClearPendingCallback  // src: GUESS (confidence: low) (calls stored function pointer at +0x108 on a singleton's +0x6b8 subobject, then nulls the pointer)
+#include "types/BSGameDataSystemUtility.h"
+
+namespace {
+// Struct_141599660_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_141599660_self {
+    unsigned char _pad_0[0x108];
+    void* unk108;  // 108
+};
+static_assert(sizeof(Struct_141599660_self) == 0x110, "Struct_141599660_self layout");
+}
+extern "C" BSGameDataSystemUtility* sub_1415999d0(void);
+
+extern "C" void sub_141599660(Struct_141599660_self* self) {
+    if (self->unk108) {
+        BSGameDataSystemUtility* mgr = sub_1415999d0();  // src: GUESS (low) (singleton-like object returned by sub_1415999d0)
+        // Invoke the stored callback once with the subobject at +0x6b8, then clear it.
+        (((void (*)(void*))self->unk108))(&mgr->unk6B8);
+        self->unk108 = 0;
+    }
+}

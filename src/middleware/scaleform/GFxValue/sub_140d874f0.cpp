@@ -1,0 +1,121 @@
+// name: GASLoadVarsProto::GASLoadVarsProto  // src: SCALEFORM_SDK (the callees / constants / strings it shares with a function of a neighbour's object 0.222, 2 matched callees agree; declared GASLoadVarsProto::GASLoadVarsProto(GASStringContext *,GASObject *,GASFunctionRef const &))
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_140d874f0: object ctor - sets vtables/default fields, runs sub-inits, then calls vfunc+0x50 with the "onData" pool entry.
+
+namespace {
+// Struct_140d874f0_stringContext: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140d874f0_stringContext {
+    unsigned char _pad_0[0x4F8];
+    char* unk4F8;  // 4F8
+};
+}
+
+namespace {
+// Struct_140d874f0_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140d874f0_unk20 {
+    unsigned char _pad_0[0x50];
+    unsigned char unk50[0x8];  // 50  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140d874f0_unk20) == 0x58, "Struct_140d874f0_unk20 layout");
+}
+
+namespace {
+// Struct_140d874f0_v14: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140d874f0_v14 {
+    unsigned char _pad_0[0x10];
+    int unk10;  // 10
+};
+static_assert(sizeof(Struct_140d874f0_v14) == 0x14, "Struct_140d874f0_v14 layout");
+}
+
+namespace {
+// Struct_140d874f0_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140d874f0_v9 {
+    unsigned char _pad_0[0x10];
+    int unk10;  // 10
+};
+static_assert(sizeof(Struct_140d874f0_v9) == 0x14, "Struct_140d874f0_v9 layout");
+}
+
+namespace {
+// Struct_140d874f0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140d874f0_a1 {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x18];
+    void* unk20;  // 20
+    unsigned char _pad_28[0x40];
+    unsigned long long unk68;           // 68
+    unsigned long long unk70;           // 70
+    void* unk78;                        // 78
+    unsigned long long unk80;           // 80
+    unsigned long long unk88;           // 88
+    unsigned char unk90;                // 90
+    unsigned char _pad_91[0x7];
+    unsigned long long unk98;           // 98
+    unsigned long long unkA0;           // A0
+    unsigned char unkA8;                // A8
+    unsigned char _pad_A9[0x7];
+    unsigned long long unkB0;  // B0
+};
+static_assert(sizeof(Struct_140d874f0_a1) == 0xB8, "Struct_140d874f0_a1 layout");
+}
+struct Obj;
+extern "C" Obj* GASObject_ctor_10ff0(Obj* self, void** src);  // 140d10ff0
+extern "C" void GASObject_Set_proto(void** self, long long* ctx, char* ref);  // 140cf8630
+extern "C" unsigned long long* GASStringManager_CreateConstStringNode(char* pool, const char* str, size_t len, unsigned flags);  // 140d09b20
+extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
+extern "C" void GASValue_dtor(char* a);  // 140d0be30
+extern "C" void GASObject_SetConstMemberRaw(char* self, char* p2, long long** p3, void* p4);  // 140d13210
+extern "C" void GASPrototypeBase_InitFunctionMembers(unsigned long long p1, long long p2, long long* p3, long long* p4, unsigned long long p5);  // 140d13360
+extern "C" long long GASValue_ctor_0bc20(char* out, long long* ctx, void* fn);  // 140d0bc20
+extern "C" void LoadVars_Load();  // 140d87af0
+extern "C" char DAT_141a2e8f0[];
+extern "C" char DAT_141a2e938[];
+extern "C" char DAT_141a2e9e0[];
+extern "C" char DAT_141a2ea28[];
+extern "C" char DAT_141a2ead0[];
+extern "C" char DAT_141a2ead8[];
+extern "C" char DAT_141a2eb20[];
+extern "C" char DAT_141a2ebc8[];
+extern "C" char DAT_141a2e860[];
+extern "C" char DAT_141a2d8e0[];
+
+extern "C" char* sub_140d874f0(Struct_140d874f0_a1* self, long long* stringContext, char* pprototype, void* constructor) {
+    char buffer[32];
+    char flags;
+    Struct_140d874f0_v14* constStringNode;
+    long long methodValue;
+    Struct_140d874f0_v9* v9;
+    GASObject_ctor_10ff0((Obj*)self, (void**)stringContext);
+    self->unk00 = DAT_141a2e8f0;
+    self->unk20 = DAT_141a2e938;
+    GASObject_Set_proto(&self->unk20, stringContext, pprototype);
+    self->unk68 = 0xBFF0000000000000ULL;
+    self->unk70 = 0xBFF0000000000000ULL;
+    self->unk90 = 0;
+    self->unk80 = 0;
+    self->unk88 = 0;
+    self->unkA8 = 0;
+    self->unk98 = 0;
+    self->unkA0 = 0;
+    self->unkB0 = 0;
+    self->unk00 = DAT_141a2e9e0;
+    self->unk20 = DAT_141a2ea28;
+    self->unk78 = DAT_141a2ead0;
+    GASObject_SetConstMemberRaw((char*)&self->unk78, (char*)self, (long long**)stringContext, constructor);
+    flags = 1;
+    self->unk00 = DAT_141a2ead8;
+    self->unk20 = DAT_141a2eb20;
+    self->unk78 = DAT_141a2ebc8;
+    GASPrototypeBase_InitFunctionMembers((unsigned long long)&self->unk78, (long long)self, stringContext, (long long*)DAT_141a2e860, (unsigned long long)&flags);
+    flags = 1;
+    methodValue = GASValue_ctor_0bc20(buffer, stringContext, (void*)LoadVars_Load);
+    constStringNode = (Struct_140d874f0_v14*)GASStringManager_CreateConstStringNode(((Struct_140d874f0_stringContext*)(*stringContext))->unk4F8, DAT_141a2d8e0, 6, 0);
+    ++constStringNode->unk10;
+    (*(void (**)(void*, long long*, long long*, long long, char*))((Struct_140d874f0_unk20*)self->unk20)->unk50)(&self->unk20, stringContext, (long long*)&constStringNode, methodValue, &flags);
+    v9 = (Struct_140d874f0_v9*)constStringNode;
+    if (--v9->unk10 == 0)
+        GASStringNode_ReleaseNode((Obj*)v9);
+    GASValue_dtor(buffer);
+    return (char*)self;
+}

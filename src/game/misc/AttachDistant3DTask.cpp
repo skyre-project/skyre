@@ -1,0 +1,69 @@
+// AttachDistant3DTask: the methods of the class, one per function of the original (docs/code-layout.md).
+// Layout: types/AttachDistant3DTask.h
+#include "types/TES.h"
+#include "types/BSFadeNode.h"
+#include "types/NiRefObject.h"
+#include "types/TESObjectREFR.h"
+#include "types/NiNode.h"
+#include "types/AttachDistant3DTask.h"
+#include <intrin.h>
+#include "types/BSTask.h"
+#include <windows.h>
+#include "global_names.h"  // global names
+struct NiAVObject;
+struct NiNode;
+struct TESObjectREFR;
+
+namespace {
+// Struct_140192e40_ref: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140192e40_ref {
+    unsigned char _pad_0[0x60];
+    void* unk60;  // 60
+};
+static_assert(sizeof(Struct_140192e40_ref) == 0x68, "Struct_140192e40_ref layout");
+}
+struct TES;
+
+extern "C" void TESObjectREFR_Set3DSimple(TESObjectREFR* self, NiAVObject* a);  // 1402eb8f0
+extern "C" NiNode* TESObjectREFR_Get3D2(void* ref);  // 1402ebce0
+extern "C" void sub_1402e4a30(TESObjectREFR* self, bool b);
+extern "C" TES* DAT_1432303b8;
+extern "C" void BSTask_dtor_c26b0(BSTask* self);  // 140fc26b0
+extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
+
+// sub_140192e40  name: AttachDistant3DTask::PostProcess  // src: LE_MAP (?PostProcess@AttachDistant3DTask@@UAEXXZ, matched by vtable slot 0x6 of AttachDistant3DTask)
+// sub_140192e40: release/refcount helper on struct +0x18 (object) / +0x20 (refcounted ptr); else-branch re-init and tail call.
+void AttachDistant3DTask::PostProcess_140192e40() {
+    SKD_FN(140192e40);
+    TESObjectREFR* ref = (TESObjectREFR*)(this->ref);  // src: GUESS (medium)
+    if (!ref || TESObjectREFR_Get3D2(ref)) {
+        // unk20 holds a refcounted object; drop our reference when it is released
+        BSFadeNode* refCounted = this->node;  // src: GUESS (medium)
+        if (refCounted) {
+            this->node = 0;
+            if (_InterlockedExchangeAdd((volatile long*)&refCounted->_refCount, -1) == 1)
+                ((NiRefObject*)refCounted)->DeleteThis();
+        }
+    } else {
+        // ref is still loaded but not yet attached: finish the attach and lock its 3D
+        TESObjectREFR_Set3DSimple((TESObjectREFR*)this->ref, this->node);
+        g_tes->AttachModel((TESObjectREFR*)this->ref, (TESObjectCELL*)((Struct_140192e40_ref*)this->ref)->unk60, 0, false, 0);
+        sub_1402e4a30((TESObjectREFR*)this->ref, true);
+    }
+}
+
+// sub_14019bda0  name: AttachDistant3DTask::~AttachDistant3DTask  // src: FNV_XBOX_PDB (vtable slot 0x0 of AttachDistant3DTask, by order between named slots)
+AttachDistant3DTask* AttachDistant3DTask::DeletingDtor(char flags /* src: GUESS (medium) */) {
+    SKD_FN(14019bda0);
+    try {
+        BSFadeNode* refCounted = this->node;  // src: GUESS (medium)
+        if (refCounted && _InterlockedExchangeAdd((volatile long*)&refCounted->_refCount, -1) == 1)
+            ((NiRefObject*)refCounted)->DeleteThis();
+        BSTask_dtor_c26b0(this);
+        if (flags & 1)
+            operator_delete_sized(this, 0x28);
+    } catch (...) {
+        throw;
+    }
+    return this;
+}

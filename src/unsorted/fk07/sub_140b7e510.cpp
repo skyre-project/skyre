@@ -1,0 +1,52 @@
+// name: hkpReportContactMgr::hkpReportContactMgr  // src: GUESS (confidence: high) (sets vtable and fields, called from hkpReportContactMgr::Factory::createContactMgr, comment says con)
+// sub_140b7e510: hkpReportContactMgr constructor
+#include <stdint.h>
+
+// Opaque_140b7e510_a2: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_140b7e510_a2;
+
+namespace {
+// Struct_140b7e510_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140b7e510_a3 {
+    unsigned char _pad_0[0xFE];
+    unsigned short unkFE;  // FE
+};
+static_assert(sizeof(Struct_140b7e510_a3) == 0x100, "Struct_140b7e510_a3 layout");
+}
+
+namespace {
+// Struct_140b7e510_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140b7e510_self {
+    void* unk00;                        // 00
+    unsigned int unk08;                 // 08
+    unsigned char _pad_C[0x4];
+    unsigned int unk10;  // 10
+    unsigned char _pad_14[0x4];
+    void* unk18;                        // 18
+    void* unk20;                        // 20
+    void* unk28;                        // 28
+    unsigned short unk30;               // 30
+    unsigned char _pad_32[0x6];
+};
+static_assert(sizeof(Struct_140b7e510_self) == 0x38, "Struct_140b7e510_self layout");
+}
+
+extern "C" char vtbl_1419f6278[];
+
+extern "C" void* sub_140b7e510(Struct_140b7e510_self* self, Opaque_140b7e510_a2* world /* src: GUESS (medium) */, Struct_140b7e510_a3* bodyA /* src: GUESS (medium) */, Struct_140b7e510_a3* bodyB /* src: GUESS (medium) */) {
+    self->unk08 = 0x1FFFF;
+    self->unk10 = 1;
+    self->unk00 = vtbl_1419f6278;
+
+    uint16_t unkFE = bodyA->unkFE;
+    uint16_t v5 = bodyB->unkFE;
+
+    self->unk18 = world;
+    self->unk20 = bodyA;
+    self->unk28 = bodyB;
+    if (unkFE < v5)
+        v5 = unkFE;
+    self->unk30 = v5;
+
+    return self;
+}

@@ -1,0 +1,11 @@
+// name: hkpRigidBody::hkpRigidBody  // src: HAVOK_SDK (between matched neighbours of the same object 0.900; the same declaration in the 2010.2.0-r1 x86 libraries; declared hkpRigidBody::hkpRigidBody(hkFinishLoadedObjectFlag))
+// sub_140b4cda0: hkpRigidBody ctor wrapper -- base init, set vptr, return this.
+#include "types/hkpRigidBody.h"
+extern "C" void hkpEntity_ctor_4b930(void* self, int a2);  // 140b4b930
+extern "C" char DAT_1419ebbe8[];
+
+extern "C" void* sub_140b4cda0(hkpRigidBody* a1, int a2) {
+    hkpEntity_ctor_4b930(a1, a2);
+    *(void**)a1 = DAT_1419ebbe8;
+    return a1;
+}

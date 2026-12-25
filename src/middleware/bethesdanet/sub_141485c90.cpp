@@ -1,0 +1,36 @@
+// name: bnet_std::Functional::CopyableCallable::Move_141485c90  // src: GUESS (confidence: medium) (moves the stored value into a new callable, in the caller's buffer when it fits, and returns it)
+// sub_141485c90: copies 16-byte result of sub_14147e720 to out, clears source, runs local cleanup callback.
+#include <windows.h>
+#include <stdint.h>
+
+namespace {
+// Struct_141485c90_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141485c90_self {
+    unsigned char _pad_0[0x8];
+    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_141485c90_self) == 0x10, "Struct_141485c90_self layout");
+}
+
+extern "C" unsigned long long* bnet_std_Functional_ctor_7e720(void* ret, void* self, void* a3, unsigned long long a4);  // 14147e720
+
+namespace {
+struct Tmp {
+    unsigned long long a;
+    void (*f)(unsigned long long);
+    Tmp() {}
+    ~Tmp() {
+        if (f) f(a);
+    }
+};
+}
+
+extern "C" unsigned long long* sub_141485c90(Struct_141485c90_self* self, unsigned long long* out, void* a3, unsigned long long a4) {
+    Tmp t;
+    unsigned long long* v = bnet_std_Functional_ctor_7e720(&t, &self->unk08, a3, a4);
+    out[0] = v[0];
+    out[1] = v[1];
+    v[0] = 0;
+    v[1] = 0;
+    return out;
+}

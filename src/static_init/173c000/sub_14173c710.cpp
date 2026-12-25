@@ -1,0 +1,42 @@
+// name: EffectSettingCollection::Shutdown  // src: GUESS (confidence: low) (resets a global vtbl, deletes list entries via virtual dtor, frees list nodes, then tail-calls free)
+// sub_14173c710: EffectSettingCollection-style static teardown (vtbl store, list dtor walk, list free, tail call).
+#include "polymorphic_object.h"
+#include <intrin.h>
+
+namespace {
+// Struct_14173c710_a0: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
+struct Struct_14173c710_a0 {
+    unsigned char _pad_0[0x8];
+    void* unk08;                        // 08
+};
+}
+extern "C" char DAT_1417e1850[];
+extern "C" void* DAT_142076648;
+extern "C" char DAT_142076650[];
+extern "C" void* DAT_142076658;
+extern "C" void* BSSimpleList_dtor_4c550(void*);  // 14014c550
+extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
+
+extern "C" void* sub_14173c710() {
+    DAT_142076648 = DAT_1417e1850;
+    void** v0 = (void**)DAT_142076650;
+    do {
+        if (!*v0)
+            break;
+        void* obj = *v0;
+        ((PolymorphicObject*)obj)->DeletingDtor(1);
+        v0 = (void**)((Struct_14173c710_a0*)v0)->unk08;
+    } while (v0);
+    for (void* i = DAT_142076658; i; DAT_142076658 = i) {
+        void** p = (void**)i + 1;
+        i = *p;
+        *p = 0;
+        void* v3 = DAT_142076658;
+        if (v3) {
+            BSSimpleList_dtor_4c550(v3);
+            operator_delete_sized(v3, 0x10);
+        }
+    }
+    *(void**)DAT_142076650 = 0;
+    return BSSimpleList_dtor_4c550((void*)DAT_142076650);
+}

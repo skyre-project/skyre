@@ -1,0 +1,8 @@
+// name: BSImagespaceShaderLensFlare::~BSImagespaceShaderLensFlare`adjustor{144}'  // src: GUESS (confidence: high) (slot 0 of BSImagespaceShaderLensFlare's vtable for its +0x90 subobject (RTTI); adjustor thunk: this-0x90 then jmp sub_1415307b0 = BSImagespaceShaderLensFlare::~BSImagespaceShaderLensFlare)
+// sub_141530780 - adjustor thunk (-0x90) to sub_1415307b0
+#include "types/BSImagespaceShaderLensFlare.h"
+#include "skd_derived.h"
+
+extern "C" BSImagespaceShaderLensFlare* sub_141530780(ImageSpaceEffect* a1, char a2) {
+    return (BSImagespaceShaderLensFlare*)SKD_DERIVED(BSImagespaceShaderLensFlare, a1)->DeletingDtor(a2);
+}

@@ -1,0 +1,37 @@
+// name: RegisterMovementMessageActivateDoorType  // src: GUESS (confidence: low) (one-time static init, registers a vtable/type via sub_1407a6be0, then atexit teardown of sub_1417b6a)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_1400f29c0: static-init thunk registering MovementMessageActivateDoor factory/pathing vtable, atexit teardown
+#include <windows.h>
+#include "global_names.h"  // global names
+
+extern "C" int DAT_143350a74;
+extern "C" void* DAT_143350a68;
+extern "C" char DAT_141ac45b0[];
+extern "C" char DAT_141ac4418[];
+extern "C" char DAT_141ac4458[];
+extern "C" void sub_1417b6a70(void);
+
+extern "C" int BSCRC32_GenerateCRC_e2240(unsigned* out, const char* s, int mode);  // 140ce2240
+extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
+extern "C" void* sub_1407a6e20(void* a1);
+extern "C" void BSTScatterTable_Insert_a6be0(void* p, int* v, void** pp, char* ctx);  // 1407a6be0
+
+extern "C" int sub_1400f29c0(void* a1) {
+    try {
+        int savedID = MovementMessageActivateDoor_GetClassType_icrc;
+        if (!savedID) {
+            BSCRC32_GenerateCRC_e2240((unsigned*)&MovementMessageActivateDoor_GetClassType_icrc, (const char*)DAT_141ac45b0, 0);
+            savedID = MovementMessageActivateDoor_GetClassType_icrc;
+        }
+        int v5 = savedID;
+        DAT_143350a68 = (void*)DAT_141ac4418;
+        void** factory = &DAT_143350a68;
+        char inserted;
+        char* factoryTable = (char*)sub_1407a6e20(a1) + 8;
+        BSTScatterTable_Insert_a6be0(factoryTable, &v5, (void**)&factory, &inserted);
+        DAT_143350a68 = (void*)DAT_141ac4458;
+        return crt_atexit(sub_1417b6a70);
+    } catch (...) {
+        throw;
+    }
+}

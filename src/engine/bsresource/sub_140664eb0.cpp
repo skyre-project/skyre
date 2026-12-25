@@ -1,0 +1,109 @@
+// name: BSResource::EntryDB::RemoveEntry  // src: GUESS (confidence: medium) (takes cache lock, probes hash table at +0x40 to clear the node, else defers to recycler, then delete)
+// sub_140664eb0 -- retire cache node from hash table at a1+0x40 or return it to recycler at a1+0x128
+#include "types/BSResource__StreamBase.h"
+#include "polymorphic_object.h"
+#include "types/Struct_140508860.h"
+#include "types/NiRefObject.h"
+#include <intrin.h>
+#include <stddef.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140664eb0_cache: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140664eb0_cache {
+    unsigned char _pad_0[0x40];
+    void* unk40;                        // 40
+    unsigned int unk48;                 // 48
+    unsigned int unk4C;                 // 4C
+    unsigned int unk50;                 // 50
+    unsigned char _pad_54[0x8];
+    unsigned int unk5C;  // 5C
+    unsigned char _pad_60[0xC8];
+    unsigned char unk128[0x1];  // 128 only its address is used: extent unknown
+};
+static_assert(sizeof(Struct_140664eb0_cache) == 0x130, "Struct_140664eb0_cache layout");
+}
+
+extern "C" void sub_140664e40(void* base, void* node, unsigned int idx);  // BSResource_AppendToStripedList
+extern "C" void BSTSmartPointerRelease(void* slot);  // 140fd5d50: BSTSmartPointerRelease
+extern "C" bool sub_140fd5dd0(void* self, void* ref);
+extern "C" void operator_delete_sized(void* p, unsigned long long sz);  // 1415a743c
+extern "C" char DAT_1420b6390[];
+
+typedef volatile long VL;
+
+namespace {
+struct Rel20 {
+    char* p;
+    __forceinline ~Rel20() {
+        BSResource__StreamBase* c = (BSResource__StreamBase*)p;
+        if (c) {
+            int v = c->flags;
+            int nv;
+            for (;;) {
+                int s = v;
+                nv = v - 0x1000;
+                v = _InterlockedCompareExchange((VL*)&c->flags, nv, v);
+                if (v == s) break;
+            }
+            if ((nv & 0xFFFFF000) == 0) ((PolymorphicObject*)c)->DeletingDtor(1);
+        }
+    }
+};
+struct Rel28 {
+    char* p;
+    __forceinline ~Rel28() {
+        char* c = p;
+        if (c && _InterlockedExchangeAdd((VL*)&((NiRefObject*)c)->_refCount, -1) == 1)
+            ((NiRefObject*)c)->DeleteThis();
+    }
+};
+struct Node {
+    char pad[0x20];
+    Rel20 m20;
+    Rel28 m28;
+    __forceinline ~Node() {}
+    static void operator delete(void* p, size_t n) { operator_delete_sized(p, n); }
+};
+}
+
+// cache: owner with hash table at +0x40 and recycler at +0x128; node: entry being retired
+extern "C" void sub_140664eb0(Struct_140664eb0_cache* cache /* src: GUESS (medium) */,
+                              Struct_140508860* node /* src: GUESS (medium) */,
+                              int idx /* src: GUESS (low) */) {
+    // Bail to the recycler path if the cache's lock word at +0x5C is already held
+    if (_InterlockedCompareExchange((VL*)&cache->unk5C, 0x80000000, 0) != 0) {
+        sub_140664e40(&cache->unk128, node, idx + 0x1F);
+        return;
+    }
+    int state = 2;  // src: GUESS (medium)
+    if (sub_140fd5dd0(node, &node->unk28) &&
+        _InterlockedCompareExchange((VL*)&node->unk0C, 0x70000000, 0x40000000) == 0x40000000) {
+        unsigned cap = cache->unk48;  // src: GUESS (medium)
+        unsigned mask = cap - 1;  // src: GUESS (medium)
+        unsigned h = node->unk00 & mask;  // src: GUESS (medium)
+        state = 3;
+        long long* tbl = (long long*)cache->unk40;  // src: GUESS (medium)
+        // Probe sequence: h = (5*h + 1) & mask, bounded by the table size
+        while (tbl[h] != (long long)node) {
+            h = mask & (5 * h + 1);
+            if (!--cap) goto done;
+        }
+        tbl[h] = (long long)BSResource_QTombstone_deadbeef;
+        ++cache->unk4C;
+        --cache->unk50;
+        state = 0;
+    done:
+        _mm_mfence();
+    }
+    cache->unk5C = 0;
+    if (state) {
+        if (state != 3 || !sub_140fd5dd0(node, &node->unk28) ||
+            _InterlockedCompareExchange((VL*)&node->unk0C, 0x70000000, 0x40000000) != 0x40000000) {
+            sub_140664e40(&cache->unk128, node, idx + 0x1F);
+            return;
+        }
+    }
+    BSTSmartPointerRelease(&node->unk28);
+    delete (Node*)node;
+}

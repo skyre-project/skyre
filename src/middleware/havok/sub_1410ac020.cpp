@@ -1,0 +1,48 @@
+// name: hkpCompressedMeshShapeShared::`scalar deleting destructor'  // src: EXE (RTTI: vtable slot 0; drops the counted object at +0x130 and destroys the shape, freed with bit 0 of the flags)
+#include "types/hkMemoryRouter.h"
+#include "types/NiRefObject.h"
+#include "types/hkMemoryAllocator.h"
+#include <intrin.h>
+// sub_1410ac020: release a1+0x130 refcount, run sub_1410ab140, then flag-dispatch (TLS object vfunc +0x10) or sub_141177a80.
+#include <windows.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_1410ac020_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1410ac020_a1 {
+    unsigned char _pad_0[0x8];
+    unsigned short unk08;  // 08
+    unsigned char _pad_A[0x126];
+    void* unk130;  // 130
+};
+static_assert(sizeof(Struct_1410ac020_a1) == 0x138, "Struct_1410ac020_a1 layout");
+}
+
+extern "C" void* hkpCompressedMeshShapeData_dtor(void*, __int64, __int64, __int64);  // 1410ab140
+extern "C" void crt_global_delete();  // 141177a80
+extern "C" unsigned long DAT_14325a844;
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
+
+extern "C" __int64 sub_1410ac020(Struct_1410ac020_a1* a1, __int64 a2, __int64 a3, __int64 a4) {
+    char flags = a2;
+    try {
+        volatile long* p = (volatile long*)a1->unk130;
+        if (p && _InterlockedExchangeAdd(p + 2, -1) == 1)
+            ((NiRefObject*)p)->DeleteThis();
+        hkpCompressedMeshShapeData_dtor(a1, a2, a3, a4);
+        if ((flags & 1) == 0)
+            return (__int64)a1;
+        if ((flags & 4) != 0) {
+            ((void (*)(void*, unsigned int))crt_global_delete)(a1, 0x140);
+            return (__int64)a1;
+        }
+        unsigned short w = a1->unk08;
+        unsigned int v8 = (w == 0xFFFF) ? 0x140u : (unsigned int)w;
+        hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        hkMemoryAllocator* obj = Value->heap;
+        obj->blockFree(a1, v8);
+        return (__int64)a1;
+    } catch (...) {
+        throw;
+    }
+}

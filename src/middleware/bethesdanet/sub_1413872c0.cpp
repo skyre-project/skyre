@@ -1,0 +1,41 @@
+// name: bnet::UserTimers::SetRefreshing  // src: GUESS (confidence: medium) (Conditional flag set under SRW lock at this+0x58 (flag at +1); returns new flag state)
+// Conditional flag set under SRW lock at this+0x58 (flag at +1); returns new flag state.
+#include <windows.h>
+#include <intrin.h>
+
+namespace {
+// Struct_1413872c0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1413872c0_p {
+    unsigned char _pad_0[0x1];
+    unsigned char unk01[0x57];          // 01  src: SHAPE (embedded object: address only)
+    unsigned char unk58[0x8];           // 58  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1413872c0_p) == 0x60, "Struct_1413872c0_p layout");
+}
+
+extern "C" void bnet_SharedMutex_lock();  // 1413821f0
+extern "C" void bnet_SharedMutex_unlock();  // 141382250
+
+namespace {
+struct SrwRelease {
+    void* lock;
+    ~SrwRelease() {
+        if (lock)
+            ((void (*)(void*))bnet_SharedMutex_unlock)(lock);
+    }
+};
+}
+
+extern "C" bool sub_1413872c0(Struct_1413872c0_p* p, char a2) {
+    SrwRelease g{(char*)&p->unk58};
+    if ((&p->unk58))
+        ((void (*)(void*))bnet_SharedMutex_lock)(&p->unk58);
+    bool r;
+    if (a2 && ((char*)p)[0]) {
+        r = false;
+    } else {
+        _InterlockedExchange8((char volatile*)&p->unk01, a2);
+        r = *(char*)&p->unk01 != 0;
+    }
+    return r;
+}

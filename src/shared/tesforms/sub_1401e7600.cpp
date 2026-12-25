@@ -1,0 +1,71 @@
+// name: TESForm::ClearEntryArray  // src: GUESS (confidence: low) (releases live 0x18-stride entries, frees buffer via MemoryManager::Deallocate, resets count and capa)
+// Clears a 0x18-stride entry array owned by this (releasing each live entry), then resets the array header.
+#include "types/MemoryManager.h"
+#include <stdint.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_1401e7600_entries_2: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1401e7600_entries_2 {
+    unsigned char _pad_0[0x8];
+    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1401e7600_entries_2) == 0x10, "Struct_1401e7600_entries_2 layout");
+}
+
+namespace {
+// Struct_1401e7600_entries: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1401e7600_entries {
+    unsigned char _pad_0[0x10];
+    void* unk10;  // 10
+};
+static_assert(sizeof(Struct_1401e7600_entries) == 0x18, "Struct_1401e7600_entries layout");
+}
+
+namespace {
+// Struct_1401e7600_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1401e7600_self {
+    unsigned char _pad_0[0x4];
+    int unk04;  // 04
+    unsigned char _pad_8[0x4];
+    int unk0C;  // 0C
+    unsigned char _pad_10[0x10];
+    void* unk20;  // 20
+};
+static_assert(sizeof(Struct_1401e7600_self) == 0x28, "Struct_1401e7600_self layout");
+}
+
+extern "C" void BSTScatterTableKernel_NoOpFunctor_e7cd0(void*, void*);  // 1401e7cd0
+extern "C" void BSFixedString_Release(void* str);  // 140eb1100
+
+extern "C" MemoryManager DAT_14369a810;
+extern "C" int DAT_14369ac98;
+
+extern "C" void sub_1401e7600(Struct_1401e7600_self* self) {
+    Struct_1401e7600_entries* entries = (Struct_1401e7600_entries*)self->unk20;  // src: GUESS (medium)
+    if (entries) {
+        int count = self->unk04;  // src: GUESS (medium)
+        if (count) {
+            do {
+                --count;
+                if (entries->unk10) {
+                    // release the live entry before clearing its slot
+                    BSTScatterTableKernel_NoOpFunctor_e7cd0(entries, ((Struct_1401e7600_entries_2*)entries)->unk08);
+                    entries->unk10 = 0;
+                    BSFixedString_Release(entries);
+                }
+                ++entries;
+            } while (count);
+            entries = (Struct_1401e7600_entries*)self->unk20;
+        }
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
+        MemoryManager_Instance_cbuffer.Deallocate(entries, false);
+        *(uint64_t*)&self->unk04 = 0;
+        self->unk20 = 0;
+        self->unk0C = 0;
+    } else {
+        *(uint64_t*)&self->unk04 = 0;
+        self->unk0C = 0;
+    }
+}

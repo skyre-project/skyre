@@ -1,0 +1,242 @@
+// name: GASTransformObject::GetMember  // src: SCALEFORM_SDK (the callees / constants / strings it shares with a function of a neighbour's object 0.633, 8 matched callees agree; declared bool GASTransformObject::GetMember(GASEnvironment *,GASString const &,GASValue *))
+// sub_140daaaf0: Scaleform GASTransformObject::GetMember
+#include "types/GASEnvironment.h"
+#include "types/GASValue.h"
+#include "types/GASTransformObject__GASObjectInterface.h"
+#include <string.h>
+#include <stdint.h>
+#include <stddef.h>
+
+namespace {
+// Struct_140daaaf0_ch_2: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140daaaf0_ch_2 {
+    unsigned char _pad_0[0x58];
+    unsigned char unk58[0x8];  // 58  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140daaaf0_ch_2) == 0x60, "Struct_140daaaf0_ch_2 layout");
+}
+
+namespace {
+// Struct_140daaaf0_cur_2: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140daaaf0_cur_2 {
+    unsigned char _pad_0[0x38];
+    unsigned char unk38[0x20];          // 38  src: SHAPE (embedded object: address only)
+    float unk58;                        // 58
+};
+static_assert(sizeof(Struct_140daaaf0_cur_2) == 0x5C, "Struct_140daaaf0_cur_2 layout");
+}
+
+namespace {
+// Struct_140daaaf0_ch: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140daaaf0_ch {
+    unsigned char _pad_0[0x8];
+    int unk08;  // 08
+    unsigned char _pad_C[0x2C];
+    unsigned char unk38[0x8];  // 38  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140daaaf0_ch) == 0x40, "Struct_140daaaf0_ch layout");
+}
+
+namespace {
+// Struct_140daaaf0_cur: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140daaaf0_cur {
+    unsigned char _pad_0[0x30];
+    Struct_140daaaf0_cur* unk30;  // 30
+};
+static_assert(sizeof(Struct_140daaaf0_cur) == 0x38, "Struct_140daaaf0_cur layout");
+}
+
+namespace {
+// Struct_140daaaf0_unkF0: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140daaaf0_unkF0 {
+    unsigned char _pad_0[0x520];
+    void* unk520;  // 520
+};
+static_assert(sizeof(Struct_140daaaf0_unkF0) == 0x528, "Struct_140daaaf0_unkF0 layout");
+}
+
+namespace {
+// Struct_140daaaf0_ct: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140daaaf0_ct {
+    unsigned char _pad_0[0x68];
+    unsigned char unk68[0x8];  // 68  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140daaaf0_ct) == 0x70, "Struct_140daaaf0_ct layout");
+}
+
+namespace {
+// Struct_140daaaf0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140daaaf0_obj {
+    unsigned char _pad_0[0x10];
+    int unk10;  // 10
+    unsigned char _pad_14[0x54];
+    unsigned char unk68[0x8];  // 68  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140daaaf0_obj) == 0x70, "Struct_140daaaf0_obj layout");
+}
+
+extern "C" void GRefCountNTSImpl_Release(void* self);  // 140cf3270
+extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
+extern "C" float* GMatrix2D_Prepend(float* a, const float* b);  // 140d039e0
+extern "C" long long GFxMatrix2D_SetIdentity(unsigned long long* a1);  // 140d03aa0
+extern "C" unsigned char* GASValue_ctor_0bb00(unsigned char* out, char* o);  // 140d0bb00
+extern "C" void GASValue_dtor(char* a);  // 140d0be30
+extern "C" void GASValue_assign(unsigned char* dst, unsigned char* src);  // 140d0be80
+extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
+extern "C" void GASValue_SetAsObject(char* var, char* obj);  // 140d0d6d0
+extern "C" void GASObjectInterface_GetMember(char* a, char* b);  // 140d12890
+extern "C" char* GFxCharacterHandle_ResolveCharacter(void* a1, void* a2);  // 140d37030
+extern "C" char* GRenderer_Cxform_ctor(char* a);  // 140d6dcf0
+extern "C" void sub_140d6e3e0(char* a, const char* b);
+extern "C" void** GASMatrixObject_ctor(void** a1, char* a2);  // 140da25b0
+extern "C" void GASMatrixObject_SetMatrixTwips(char* a1, char* a2, const float* a3);  // 140da3b80
+extern "C" void** GASColorTransformObject_ctor(void** a1, GASEnvironment* a2);
+extern "C" void GASRectangleObject_SetProperties_a9780(char* a1, char* a2, double* a3);  // 140da9780
+
+namespace {
+struct RectF {
+    float x1, y1, x2, y2;
+};
+
+struct RectD {
+    double x, y, w, h;
+};
+
+struct Cxform {
+    uint64_t d[4];
+};
+}  // namespace
+
+extern "C" bool sub_140daaaf0(GASTransformObject__GASObjectInterface* a1, GASEnvironment* a2, const char*** a3, GASValue* a4) {
+    const char* name = **a3;
+    if (!strcmp(name, "pixelBounds")) {
+        void* h = a1->unk48;
+        if (h) {
+            Struct_140daaaf0_ch* ch = (Struct_140daaaf0_ch*)GFxCharacterHandle_ResolveCharacter(a1->unk50, h);
+            if (ch) {
+                ++ch->unk08;
+                RectF r;
+                (*(void (**)(char*, RectF*, char*))(*(uintptr_t*)ch + 0x68))((char*)ch, &r, (char*)((Struct_140daaaf0_ch_2*)ch)->unk58);
+                char* rectObj = (char*)a1->unk68;
+                RectD d;
+                d.y = (double)(int)((r.y1 / 20.0f) + 0.5f);
+                d.x = (double)(int)((r.x1 / 20.0f) + 0.5f);
+                d.w = (double)(int)(((r.x2 - r.x1) / 20.0f) + 0.5f) + d.x;
+                d.h = (double)(int)(((r.y2 - r.y1) / 20.0f) + 0.5f) + d.y;
+                GASRectangleObject_SetProperties_a9780(rectObj, (char*)a2, &d.x);
+                GASValue_SetAsObject((char*)a4, (char*)a1->unk68);
+                GRefCountNTSImpl_Release(ch);
+                return true;
+            }
+        }
+        GASValue_DropRefs((unsigned char*)a4);
+        a4->T = 0;
+        return false;
+    }
+
+    if (!strcmp(name, "colorTransform")) {
+        void* h = a1->unk48;
+        if (h) {
+            Struct_140daaaf0_ch* ch = (Struct_140daaaf0_ch*)GFxCharacterHandle_ResolveCharacter(a1->unk50, h);
+            if (ch) {
+                ++ch->unk08;
+                Struct_140daaaf0_ct* ct = (Struct_140daaaf0_ct*)a1->unk60;
+                *(Cxform*)&ct->unk68 = *(const Cxform*)ch->unk38;
+                GASValue_SetAsObject((char*)a4, (char*)a1->unk60);
+                GRefCountNTSImpl_Release(ch);
+                return true;
+            }
+        }
+        GASValue_DropRefs((unsigned char*)a4);
+        a4->T = 0;
+        return false;
+    }
+
+    if (!strcmp(name, "matrix")) {
+        void* h = a1->unk48;
+        if (h) {
+            Struct_140daaaf0_ch* ch = (Struct_140daaaf0_ch*)GFxCharacterHandle_ResolveCharacter(a1->unk50, h);
+            if (ch) {
+                ++ch->unk08;
+                char* matObj = (char*)a1->unk58;
+                float m[6];
+                memcpy(m, ((Struct_140daaaf0_ch_2*)ch)->unk58, sizeof(m));
+                GASMatrixObject_SetMatrixTwips(matObj, (char*)(void**)&a2->StringContext_pContext, m);
+                GASValue_SetAsObject((char*)a4, (char*)a1->unk58);
+                GRefCountNTSImpl_Release(ch);
+                return true;
+            }
+        }
+        GASValue_DropRefs((unsigned char*)a4);
+        a4->T = 0;
+        return false;
+    }
+
+    Struct_140daaaf0_obj* obj = nullptr;
+    if (!strcmp(name, "concatenatedColorTransform")) {
+        Cxform cx;
+        GRenderer_Cxform_ctor((char*)&cx);
+        void* h = a1->unk48;
+        if (h) {
+            Struct_140daaaf0_ch* ch = (Struct_140daaaf0_ch*)GFxCharacterHandle_ResolveCharacter(a1->unk50, h);
+            if (ch) {
+                Struct_140daaaf0_cur* cur = (Struct_140daaaf0_cur*)ch;
+                ++ch->unk08;
+                do {
+                    sub_140d6e3e0((char*)&cx, (char*)((Struct_140daaaf0_cur_2*)cur)->unk38);
+                    cur = cur->unk30;
+                } while (cur);
+                GRefCountNTSImpl_Release(ch);
+            }
+        }
+        void* heap = ((Struct_140daaaf0_unkF0*)(void*)a2->StringContext_pContext)->unk520;
+        void** mem = (*(void** (**)(void*, size_t, int))(*(uintptr_t*)heap + 0x50))(heap, 0x88, 0);
+        if (mem) {
+            obj = (Struct_140daaaf0_obj*)GASColorTransformObject_ctor(mem, a2);
+        }
+        *(Cxform*)&obj->unk68 = cx;
+        unsigned char val[32];
+        unsigned char* v = GASValue_ctor_0bb00(val, (char*)obj);
+        GASValue_assign((unsigned char*)a4, v);
+        GASValue_dtor((char*)val);
+    } else if (!strcmp(name, "concatenatedMatrix")) {
+        float m[6];
+        GFxMatrix2D_SetIdentity((unsigned long long*)m);
+        void* h = a1->unk48;
+        if (h) {
+            Struct_140daaaf0_ch* ch = (Struct_140daaaf0_ch*)GFxCharacterHandle_ResolveCharacter(a1->unk50, h);
+            if (ch) {
+                Struct_140daaaf0_cur* cur = (Struct_140daaaf0_cur*)ch;
+                ++ch->unk08;
+                do {
+                    GMatrix2D_Prepend(m, &((Struct_140daaaf0_cur_2*)cur)->unk58);
+                    cur = cur->unk30;
+                } while (cur);
+                GRefCountNTSImpl_Release(ch);
+            }
+        }
+        void* heap = ((Struct_140daaaf0_unkF0*)(void*)a2->StringContext_pContext)->unk520;
+        void** mem = (*(void** (**)(void*, size_t, int))(*(uintptr_t*)heap + 0x50))(heap, 0x68, 0);
+        if (mem) {
+            obj = (Struct_140daaaf0_obj*)GASMatrixObject_ctor(mem, (char*)a2);
+        }
+        GASMatrixObject_SetMatrixTwips((char*)obj, (char*)(void**)&a2->StringContext_pContext, m);
+        unsigned char val[32];
+        unsigned char* v = GASValue_ctor_0bb00(val, (char*)obj);
+        GASValue_assign((unsigned char*)a4, v);
+        GASValue_dtor((char*)val);
+        if (!obj) {
+            return true;
+        }
+    } else {
+        typedef bool (*BaseGetMemberFn)(char*, char*, const char***, unsigned char*);
+        return ((BaseGetMemberFn)(uintptr_t)GASObjectInterface_GetMember)((char*)a1, (char*)a2, a3, (unsigned char*)a4);
+    }
+
+    int rc = obj->unk10;
+    if ((rc & 0x3FFFFFF) != 0) {
+        obj->unk10 = rc - 1;
+        GRefCountBaseGC_323_ReleaseInternal((char*)obj);
+    }
+    return true;
+}

@@ -1,0 +1,62 @@
+// BSNavmeshObstacleUndoData -- layout inferred: bases from the exe's RTTI, fields from how
+// this codebase's functions of the class access `this` (unk<offset>; types as accessed); sizeof is the
+// size of its allocation. First generated from CommonLib-based layout data; hand-maintained since
+// CLASS MODE: virtual slots and the methods of src/shared/pathfinding/BSNavmeshObstacleUndoData.cpp;
+// keep it in step with the class file.
+// REAL BASES: NiRefObject at 00 as the exe's RTTI records them; their members and
+// virtual slots are inherited, not repeated here.
+// inherit.py: bases at NiRefObject=0
+#pragma once
+#include <stddef.h>
+#include <stdint.h>
+#include "types/_nested.h"
+#include "skd.h"
+#include "types/NiRefObject.h"
+
+struct BSNavmeshObstacleData;
+struct BSNavmeshObstacleUndoData;
+
+struct BSNavmeshObstacleUndoData_vtbl {
+    /* 000 */ void* (*__vecDelDtor)(BSNavmeshObstacleUndoData* self, unsigned int flags);
+    /* 001 */ void (*DeleteThis)(BSNavmeshObstacleUndoData* self);
+};
+static_assert(sizeof(BSNavmeshObstacleUndoData_vtbl) == 0x10, "BSNavmeshObstacleUndoData vtable");
+
+struct BSNavmeshObstacleUndoData : public NiRefObject {
+    // virtual functions in retail slot order (implicit vtable pointer at 00)
+    virtual ~BSNavmeshObstacleUndoData();        // slot 000
+
+    // flat union member was: const BSNavmeshObstacleUndoData_vtbl* vtbl;   // classhdr: vtable access
+
+    uint32_t unk10;                           // 10  std::uint32_t  // src: SHAPE (gap member: 3 accesses in 2 functions, width from our code; no class evidence)
+    unsigned char _pad_14[0x4];
+    BSNavmeshObstacleData* navmeshObstacleData; // 18  (run time: BSNavmeshObstacleData)  // src: GUESS (confidence: medium) +0x18 (old: unk18)
+    uint32_t unk20;                           // 20  std::uint32_t  // src: SHAPE (gap member: 1 accesses in 1 functions, width from our code; no class evidence)
+    unsigned char _pad_24[0x4];
+    uint16_t unk28;                           // 28  std::uint16_t
+    unsigned char _pad_2A[0x2];
+    uint32_t unk2C;                           // 2C  std::uint32_t
+    clib::BSTArray<void> unk30;               // 30  BSTArray<void>
+    clib::BSTArray<void> unk48;               // 48  BSTArray<void>
+    unsigned char _pad_60[0x8];
+    uint8_t unk68[40];                        // 68  std::uint8_t [0x28]
+    clib::BSTArray<void> unk90;               // 90  BSTArray<void>
+    clib::BSTArray<void> unkA8;               // A8  BSTArray<void>
+
+    // ---- class methods (classhdr.py) ----
+    SKD_METHOD BSNavmeshObstacleUndoData* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_141250330
+};
+
+static_assert(sizeof(BSNavmeshObstacleUndoData) == 0xC0, "BSNavmeshObstacleUndoData layout");
+static_assert(offsetof(BSNavmeshObstacleUndoData, _refCount) == 0x08, "BSNavmeshObstacleUndoData layout");
+static_assert(offsetof(BSNavmeshObstacleUndoData, unk0C) == 0x0C, "BSNavmeshObstacleUndoData layout");
+static_assert(offsetof(BSNavmeshObstacleUndoData, unk10) == 0x10, "BSNavmeshObstacleUndoData layout");
+static_assert(offsetof(BSNavmeshObstacleUndoData, navmeshObstacleData) == 0x18, "BSNavmeshObstacleUndoData layout");
+static_assert(offsetof(BSNavmeshObstacleUndoData, unk20) == 0x20, "BSNavmeshObstacleUndoData layout");
+static_assert(offsetof(BSNavmeshObstacleUndoData, unk28) == 0x28, "BSNavmeshObstacleUndoData layout");
+static_assert(offsetof(BSNavmeshObstacleUndoData, unk2C) == 0x2C, "BSNavmeshObstacleUndoData layout");
+static_assert(offsetof(BSNavmeshObstacleUndoData, unk30) == 0x30, "BSNavmeshObstacleUndoData layout");
+static_assert(offsetof(BSNavmeshObstacleUndoData, unk48) == 0x48, "BSNavmeshObstacleUndoData layout");
+static_assert(offsetof(BSNavmeshObstacleUndoData, unk68) == 0x68, "BSNavmeshObstacleUndoData layout");
+static_assert(offsetof(BSNavmeshObstacleUndoData, unk90) == 0x90, "BSNavmeshObstacleUndoData layout");
+static_assert(offsetof(BSNavmeshObstacleUndoData, unkA8) == 0xA8, "BSNavmeshObstacleUndoData layout");

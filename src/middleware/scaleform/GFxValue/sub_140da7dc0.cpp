@@ -1,0 +1,65 @@
+// name: GASPrototype<GASRectangleObject, GASEnvironment>::ForEachChild_GC<GRefCountBaseGC<323>::ScanInUseFunctor>  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.741; declared void GASPrototype<GASRectangleObject,GASEnvironment>::ForEachChild_GC<GRefCountBaseGC<323>::ScanInUseFunctor>(GRefCountCollector<323> *)const)
+// locals: src: GUESS (confidence: medium) (named from their use)
+#include "types/GRefCountBaseGC_323.h"
+#include "types/Struct_140d0fdd0.h"
+#include "types/GRefCountCollector_323.h"
+#include "types/Struct_140da7bf0.h"
+
+namespace {
+// Struct_140da7dc0_unk18: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140da7dc0_unk18 {
+    unsigned char _pad_0[0x8];
+    char* unk08;  // 08
+};
+static_assert(sizeof(Struct_140da7dc0_unk18) == 0x10, "Struct_140da7dc0_unk18 layout");
+}
+
+namespace {
+// Struct_140da7dc0_unk08: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140da7dc0_unk08 {
+    unsigned char _pad_0[0x18];
+    char* unk18;  // 18
+};
+static_assert(sizeof(Struct_140da7dc0_unk08) == 0x20, "Struct_140da7dc0_unk08 layout");
+}
+
+namespace {
+// Struct_140da7dc0_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140da7dc0_v4 {
+    unsigned char _pad_0[0x8];
+    unsigned long long unk08;  // 08
+};
+static_assert(sizeof(Struct_140da7dc0_v4) == 0x10, "Struct_140da7dc0_v4 layout");
+}
+extern "C" void GASFunctionRefBase_ForEachChild_GC_15c20(long long p1, long long p2);  // 140d15c20
+extern "C" void GASObject_ForEachChild_GC_GRefCountBaseGC_323_ScanInUseFunctor(long long p1, GRefCountCollector_323* p2);  // 140d10210
+extern "C" void sub_140da7dc0(void* a1, GRefCountCollector_323* a2);
+
+extern "C" void sub_140da7dc0(void* object /* src: GUESS (low) */, GRefCountCollector_323* prcc) {
+    Struct_140d0fdd0* self = (Struct_140d0fdd0*)object;
+    GASObject_ForEachChild_GC_GRefCountBaseGC_323_ScanInUseFunctor((long long)object, prcc);
+    GASFunctionRefBase_ForEachChild_GC_15c20((long long)(&self->unk70), (long long)prcc);
+    GASFunctionRefBase_ForEachChild_GC_15c20((long long)(&self->unk88), (long long)prcc);
+    Struct_140da7dc0_v4* unkA0 = (Struct_140da7dc0_v4*)self->unkA0;
+    if (unkA0) {
+        unsigned long long n = unkA0->unk08;
+        for (unsigned long long i = 0; i < n; ++i) {
+            Struct_140da7bf0* v7 = (Struct_140da7bf0*)((char**)(*(char**)self->unkA0))[i];
+            if (v7) {
+                int newRefCount = ++*(int*)&v7->unk10;
+                if ((newRefCount & 0x70000000) != 0) {
+                    unsigned unk10 = newRefCount & 0x8FFFFFFF;
+                    v7->unk10 = unk10;
+                    if ((unk10 & 0x8000000) != 0) {
+                        ((Struct_140da7dc0_unk18*)v7->unk18)->unk08 = (char*)v7->unk08;
+                        ((Struct_140da7dc0_unk08*)v7->unk08)->unk18 = (char*)v7->unk18;
+                        v7->unk18 = (char*)((GRefCountBaseGC_323*)((char*)prcc->pLastPtr->pNext))->pPrev;
+                        v7->unk08 = (char*)prcc->pLastPtr->pNext;
+                        *(char**)&((GRefCountBaseGC_323*)((char*)prcc->pLastPtr->pNext))->pPrev = (char*)v7;
+                        *(char**)&prcc->pLastPtr->pNext = (char*)v7;
+                    }
+                }
+            }
+        }
+    }
+}

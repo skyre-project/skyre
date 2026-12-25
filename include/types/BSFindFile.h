@@ -1,0 +1,18 @@
+// BSFindFile -- the class owns functions of the original (names from its link map / debug information); its members are known in part (below)
+// Declares the methods of src/engine/bsresource/BSFindFile.cpp;
+// keep it in step with the class file.
+#pragma once
+#include <stddef.h>
+#include <stdint.h>
+#include "skd.h"
+
+struct BSFindFile {
+    SKD_METHOD void Destruct_140ec0b30();               // sub_140ec0b30
+    SKD_METHOD unsigned Close();                        // sub_140ec0e20
+
+    // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
+    uint64_t unk00;                          // 00
+    unsigned char _pad_8[0x244];
+    uint32_t unk24C;                         // 24C
+};
+static_assert(offsetof(BSFindFile, unk24C) == 0x24C, "BSFindFile layout");

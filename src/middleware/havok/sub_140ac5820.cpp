@@ -1,0 +1,21 @@
+// name: hkMap0x10::remove_ByKeyAndValue_140ac5820  // src: GUESS (confidence: medium) (finds the slot with the key and the value and removes it; returns 0 (HK_SUCCESS) or 1)
+// sub_140ac5820: if sub_140ac4ce0(a1) > a1->[0xC] return 1; else sub_140ac58a0(a1, v) and return 0
+
+namespace {
+// Struct_140ac5820_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140ac5820_a1 {
+    unsigned char _pad_0[0xC];
+    int unk0C;  // 0C
+};
+static_assert(sizeof(Struct_140ac5820_a1) == 0x10, "Struct_140ac5820_a1 layout");
+}
+extern "C" long long hkMultiMap_int_findPair(void* a1, long long, long long);  // 140ac4ce0
+extern "C" void hkMapBase_remove_c58a0(void* a1, long long v);  // 140ac58a0
+
+extern "C" int sub_140ac5820(Struct_140ac5820_a1* self /* src: GUESS (medium) */, long long a2, long long value /* src: GUESS (low) */) {
+    long long v = hkMultiMap_int_findPair(self, a2, value);
+    if ((int)v > self->unk0C)
+        return 1;
+    hkMapBase_remove_c58a0(self, v);
+    return 0;
+}

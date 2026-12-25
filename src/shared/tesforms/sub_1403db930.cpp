@@ -1,0 +1,209 @@
+// name: TESQuest_ProcessLinkedRefAliases  // src: GUESS (confidence: low) (iterates a pointer list, checks vtable/flag/hash table, locks owner, resolves a handle to a ref, and)
+// Iterates a pointer array, filters entries via vtable check + flag/table lookup, performs locked map lookup and refcounted release; returns 1.
+#include "types/BGSBaseAlias.h"
+#include "types/NiRefObject.h"
+#include "types/ExtraTextDisplayData.h"
+#include <windows.h>
+#include <intrin.h>
+#include "global_names.h"  // global names
+#include "array_element.h"
+
+namespace {
+// Struct_RefRel_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_RefRel_p {
+    unsigned char _pad_0[0x20];
+    unsigned char unk20[0x8];  // +20
+    unsigned char unk28[0x8];  // 28
+};
+}
+
+namespace {
+// Struct_1403db930_refr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1403db930_refr {
+    unsigned char _pad_0[0x70];
+    unsigned char unk70[0x8];  // 70  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1403db930_refr) == 0x78, "Struct_1403db930_refr layout");
+}
+
+namespace {
+// Struct_1403db930_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1403db930_unk00 {
+    unsigned char _pad_0[0x18];
+    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1403db930_unk00) == 0x20, "Struct_1403db930_unk00 layout");
+}
+
+namespace {
+// Struct_1403db930_refHandle: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1403db930_refHandle {
+    void* unk00;  // 00
+};
+static_assert(sizeof(Struct_1403db930_refHandle) == 0x8, "Struct_1403db930_refHandle layout");
+}
+
+namespace {
+// Struct_1403db930_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1403db930_list {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x8];
+    unsigned int unk10;  // 10
+    unsigned char _pad_14[0x4];
+};
+static_assert(sizeof(Struct_1403db930_list) == 0x18, "Struct_1403db930_list layout");
+}
+
+namespace {
+// Struct_1403db930_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1403db930_owner {
+    unsigned char _pad_0[0x7C];
+    unsigned int unk7C;  // 7C
+    unsigned char _pad_80[0x8];
+    void* unk88;  // 88
+    unsigned char _pad_90[0x8];
+    void* unk98;  // 98
+    unsigned char _pad_A0[0x30];
+    unsigned char unkD0[0x1];  // D0 only its address is used: extent unknown
+};
+static_assert(sizeof(Struct_1403db930_owner) == 0xD8, "Struct_1403db930_owner layout");
+}
+
+namespace {
+// Struct_1403db930_bucket: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1403db930_bucket {
+    unsigned int unk00;                 // 00
+    unsigned int unk04;                 // 04
+    void* unk08;                        // 08
+};
+static_assert(sizeof(Struct_1403db930_bucket) == 0x10, "Struct_1403db930_bucket layout");
+}
+
+namespace {
+// Struct_1403db930_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1403db930_node {
+    void* unk00;                        // 00
+    void* unk08;                        // 08
+    void* unk10;                        // 10
+};
+static_assert(sizeof(Struct_1403db930_node) == 0x18, "Struct_1403db930_node layout");
+}
+
+namespace {
+// Struct_1403db930_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1403db930_entry {
+    Struct_1403db930_unk00* unk00;  // 00
+    unsigned char _pad_8[0x8];
+    Struct_1403db930_owner* unk10;      // 10
+    unsigned int unk18;                 // 18
+    unsigned int unk1C;                 // 1C
+};
+static_assert(sizeof(Struct_1403db930_entry) == 0x20, "Struct_1403db930_entry layout");
+}
+
+extern "C" ExtraTextDisplayData* ExtraDataList_GetTextData(void* self);  // 140162e90
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
+extern "C" void sub_140189840(ExtraTextDisplayData* self);
+extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned long long key);  // 140ce2570
+extern "C" void BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
+extern "C" void BSReadWriteLock_LockForRead(unsigned* lock);  // 140ce3250
+extern "C" void BSReadWriteLock_UnlockForRead(void* p);  // 140ce3510
+
+extern "C" void* DAT_1431e0290;
+extern "C" char* DAT_14209a4c0;
+extern "C" unsigned DAT_14209a4a4;
+extern "C" char* DAT_14209a4b0;
+extern "C" unsigned DAT_14219e55c;
+
+namespace {
+struct RefRel {
+    char* p;
+    __forceinline ~RefRel() {
+        if (p && ((_InterlockedExchangeAdd((volatile long*)&((Struct_RefRel_p*)p)->unk28[0], -1) - 1) & 0x3ff) == 0)
+            ((NiRefObject*)&((Struct_RefRel_p*)p)->unk20[0])->DeleteThis();
+    }
+};
+}
+
+namespace {
+struct LockRel {
+    char* p;
+    __forceinline ~LockRel() {
+        if (p) BSReadWriteLock_UnlockForRead(p);
+    }
+};
+}
+
+extern "C" long long sub_1403db930(Struct_1403db930_list* list /* src: GUESS (low) */) {
+    unsigned count = list->unk10;  // src: GUESS (medium)
+    if (count) {
+        char** p = (char**)list->unk00;
+        char** last = p + count;  // src: GUESS (medium)
+        if (p != last) {
+            do {
+                Struct_1403db930_entry* entry = (Struct_1403db930_entry*)*p;  // src: GUESS (medium)
+                if (entry) {
+                    Struct_1403db930_refHandle* refHandle = (Struct_1403db930_refHandle*)((BGSBaseAlias*)entry)->QType();  // src: GUESS (low); class: RECORDED (receiver seen in the original game)
+                    if (refHandle->unk00 == g_strRef) {
+                        bool hasFlag = ((entry->unk1C >> 14) & 1) != 0;  // src: GUESS (low)
+                        if (!hasFlag) {
+                            unsigned hash;  // src: GUESS (low)
+                            BSCRC32_CRC_8Bytes(&hash, (unsigned long long)entry);
+                            char* table = g_BGSRefAlias_ptr_6;  // src: GUESS (low)
+                            if (table) {
+                                Struct_1403db930_node* node = ARRAY_ELEMENT(Struct_1403db930_node, table, (hash & (g_BGSRefAlias_int_6 - 1)));  // src: GUESS (low)
+                                if (node->unk10) {
+                                    char* sentinel = g_BGSRefAlias_ptr_5;  // src: GUESS (low)
+                                    for (;;) {
+                                        if (node->unk00 == (void*)entry) {
+                                            hasFlag = node->unk08 != 0;
+                                            break;
+                                        }
+                                        node = (Struct_1403db930_node*)node->unk10;
+                                        if ((char*)node == sentinel) break;
+                                    }
+                                }
+                            }
+                        }
+                        if (hasFlag) {
+                            unsigned formId = entry->unk18;  // src: GUESS (low)
+                            Struct_1403db930_owner* owner = entry->unk10;  // src: GUESS (low)
+                            char* lock = (char*)&owner->unkD0;  // src: GUESS (medium)
+                            BSReadWriteLock_LockForRead((unsigned*)lock);
+                            LockRel lg;
+                            lg.p = lock;
+                            unsigned handle = BSUntypedPointerHandle_16_10_hNull;  // src: GUESS (low)
+                            unsigned hashKey;  // src: GUESS (low)
+                            BSCRC32_CRC_4Bytes(&hashKey, formId);
+                            char* buckets = (char*)owner->unk98;  // src: GUESS (low)
+                            if (buckets) {
+                                Struct_1403db930_bucket* bucket = ARRAY_ELEMENT(Struct_1403db930_bucket, buckets, (hashKey & (owner->unk7C - 1)));  // src: GUESS (low)
+                                bool atEnd = bucket->unk08 == 0;  // src: GUESS (low)
+                                while (!atEnd) {
+                                    if (bucket->unk00 == formId) {
+                                        handle = bucket->unk04;
+                                        break;
+                                    }
+                                    bucket = (Struct_1403db930_bucket*)bucket->unk08;
+                                    atEnd = (char*)bucket == (char*)owner->unk88;
+                                }
+                            }
+                            lg.p = 0;
+                            if (lock) BSReadWriteLock_UnlockForRead(lock);
+                            RefRel g;
+                            g.p = 0;
+                            BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&handle, &g.p);
+                            Struct_1403db930_refr* refr = (Struct_1403db930_refr*)g.p;  // src: GUESS (low)
+                            if (refr) {
+                                ExtraTextDisplayData* linked = ExtraDataList_GetTextData(&refr->unk70);  // src: GUESS (low)
+                                if (linked)
+                                    sub_140189840(linked);
+                            }
+                        }
+                    }
+                }
+            } while (++p != last);
+        }
+    }
+    return 1;
+}

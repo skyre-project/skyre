@@ -1,0 +1,81 @@
+// name: GASPrototype<GASColorTransformObject,GASEnvironment>::ForEachChild_GC<GRefCountBaseGC<323>::MarkInCycleFunctor>  // src: GUESS (confidence: high) (ExecuteForEachChild_GC, a named library slot, calls it for operation 1)
+// sub_140da44f0: calls two sub-inits, then walks the array at this+0xc0 and splices live nodes onto the list at a2+0x58.
+#include "types/Struct_140da44f0.h"
+
+namespace {
+// Struct_140da44f0_unk08: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140da44f0_unk08 {
+    unsigned char _pad_0[0x18];
+    long long unk18;  // 18
+};
+static_assert(sizeof(Struct_140da44f0_unk08) == 0x20, "Struct_140da44f0_unk08 layout");
+}
+
+namespace {
+// Struct_140da44f0_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140da44f0_result {
+    unsigned char _pad_0[0x8];
+    long long unk08;                    // 08
+    unsigned int unk10;                 // 10
+    unsigned char _pad_14[0x4];
+    long long unk18;  // 18
+};
+static_assert(sizeof(Struct_140da44f0_result) == 0x20, "Struct_140da44f0_result layout");
+}
+
+namespace {
+// Struct_140da44f0_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140da44f0_v5 {
+    unsigned char _pad_0[0x8];
+    unsigned long long unk08;  // 08
+};
+static_assert(sizeof(Struct_140da44f0_v5) == 0x10, "Struct_140da44f0_v5 layout");
+}
+
+namespace {
+// Struct_140da44f0_b_unk58: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_140da44f0_b::unk58; class not known)
+struct Struct_140da44f0_b_unk58 {
+    unsigned char _pad_0[0x8];
+    Struct_140da44f0_unk08* unk08;  // 08
+};
+static_assert(sizeof(Struct_140da44f0_b_unk58) == 0x10, "Struct_140da44f0_b_unk58 layout");
+}
+
+namespace {
+// Struct_140da44f0_b: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140da44f0_b {
+    unsigned char _pad_0[0x58];
+    Struct_140da44f0_b_unk58* unk58;  // 58
+};
+static_assert(sizeof(Struct_140da44f0_b) == 0x60, "Struct_140da44f0_b layout");
+}
+extern "C" void GASObject_ForEachChild_GC(long long p1, long long p2);  // 140d0fbb0
+extern "C" long long GASFunctionRefBase_ForEachChild_GC_15850(long long p1, long long p2);  // 140d15850
+
+extern "C" long long sub_140da44f0(long long* a1, long long a2) {
+    Struct_140da44f0* self = (Struct_140da44f0*)a1;
+    Struct_140da44f0_b* b = (Struct_140da44f0_b*)a2;
+    Struct_140da44f0_result* result;
+    GASObject_ForEachChild_GC((long long)a1, a2);
+    GASFunctionRefBase_ForEachChild_GC_15850((long long)(&self->unk90), a2);
+    result = (Struct_140da44f0_result*)GASFunctionRefBase_ForEachChild_GC_15850((long long)(&self->unkA8), a2);
+    Struct_140da44f0_v5* v5 = (Struct_140da44f0_v5*)self->unkC0;
+    if (v5) {
+        unsigned long long v6 = v5->unk08;
+        for (unsigned long long i = 0; i < v6; ++i) {
+            result = (Struct_140da44f0_result*)((long long*)(*(char**)(self->unkC0)))[i];
+            if (result) {
+                unsigned v = --result->unk10;
+                if (!(v & 0x8000000)) {
+                    result->unk18 = b->unk58->unk08->unk18;
+                    result->unk08 = (long long)b->unk58->unk08;
+                    b->unk58->unk08->unk18 = (long long)result;
+                    *(long long*)&b->unk58->unk08 = (long long)result;
+                    *(long long*)&b->unk58 = (long long)result;
+                    result->unk10 |= 0x8000000u;
+                }
+            }
+        }
+    }
+    return (long long)result;
+}

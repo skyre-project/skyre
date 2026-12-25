@@ -1,0 +1,89 @@
+// name: GASStringProto::StringSlice  // src: GUESS (confidence: medium) (ActionScript slice: the part between two positions, which may count from the end)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// Typed-value range lookup: validates arg, resolves up to two operands, returns cached/derived value.
+#include "types/GASGlobalContext.h"
+#include "types/GASValue.h"
+#include "types/GASEnvironment.h"
+#include "types/GASFnCall.h"
+#include "types/Struct_140db2240.h"
+
+namespace {
+// Struct_140db2240_result: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140db2240_result {
+    unsigned char _pad_0[0x10];
+    int unk10;  // 10
+};
+static_assert(sizeof(Struct_140db2240_result) == 0x14, "Struct_140db2240_result layout");
+}
+
+namespace {
+// Struct_140db2240_v18: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140db2240_v18 {
+    unsigned char _pad_0[0x10];
+    int unk10;  // 10
+};
+static_assert(sizeof(Struct_140db2240_v18) == 0x14, "Struct_140db2240_v18 layout");
+}
+struct Obj;
+struct Val;
+extern "C" char DAT_14183dd78[];
+extern "C" void* GASFnCall_Arg(char* self, int id);  // 140d0c7f0
+extern "C" char** GASStringProto_StringSubstring_b40d0(Obj** out, char* base, int a, unsigned b);  // 140db40d0
+extern "C" unsigned long long GASString_GetLength(long long* p);  // 140d0a470
+extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
+extern "C" bool GASFnCall_CheckThisPtr(GASFnCall* self, int id);  // 140d0c840
+extern "C" void GASValue_DropRefs(GASValue* self);
+extern "C" void GASFnCall_ThisPtrError(char* a, char* b);  // 140d0dd80
+extern "C" double GASValue_ToNumber(Val* v, char* env);  // 140d0e090
+
+extern "C" long long sub_140db2240(GASFnCall* fnCall) {
+    if (!GASFnCall_CheckThisPtr(fnCall, 8))
+        return ((long long (*)(char*, char*))GASFnCall_ThisPtrError)((char*)fnCall, DAT_14183dd78);
+    char* thisPtr = (char*)fnCall->ThisPtr;
+    int sum = 0;
+    unsigned v5 = 0xFFFFFFFFu;
+    if (fnCall->NArgs >= 1) {
+        char* v6 = (char*)GASFnCall_Arg((char*)fnCall, 0);
+        sum = GASValue_ToNumber((Val*)v6, (char*)fnCall->Env);
+        if (sum < 0) {
+            long long v7 = (long long)thisPtr + 0x48;
+            if (!thisPtr) v7 = 0x68;
+            sum += (int)GASString_GetLength((long long*)v7);
+        }
+    }
+    if (fnCall->NArgs >= 2) {
+        char* v8 = (char*)GASFnCall_Arg((char*)fnCall, 1);
+        int v9 = GASValue_ToNumber((Val*)v8, (char*)fnCall->Env);
+        if (v9 < 0) {
+            long long v10 = (long long)thisPtr + 0x48;
+            if (!thisPtr) v10 = 0x68;
+            v9 += (int)GASString_GetLength((long long*)v10);
+        }
+        if (v9 < sum) {
+            GASEnvironment* environment = fnCall->Env;
+            GASValue* emptyResult = fnCall->Result;
+            GASGlobalContext* unkF0 = environment->StringContext_pContext;
+            if (emptyResult->T >= 5) GASValue_DropRefs(emptyResult);
+            emptyResult->T = 5;
+            Struct_140db2240_result* result = (Struct_140db2240_result*)*(int64_t*)&unkF0->Builtins;
+            emptyResult->unk08 = result;
+            ++result->unk10;
+            return (long long)result;
+        }
+        v5 = v9 - sum;
+    }
+    long long stringAddress = (long long)thisPtr + 0x48;
+    if (!thisPtr) stringAddress = 0x68;
+    Obj* substringHolder;
+    Struct_140db2240* substring = (Struct_140db2240*)GASStringProto_StringSubstring_b40d0(&substringHolder, (char*)stringAddress, sum, v5);
+    GASValue* resultValue = fnCall->Result;
+    if (resultValue->T >= 5) GASValue_DropRefs(resultValue);
+    resultValue->T = 5;
+    Struct_140db2240_result* result = (Struct_140db2240_result*)substring->unk00;
+    resultValue->unk08 = substring->unk00;
+    ++result->unk10;
+    Struct_140db2240_v18* v18 = (Struct_140db2240_v18*)substringHolder;
+    if ((v18->unk10)-- == 1)
+        return ((long long (*)(Obj*))GASStringNode_ReleaseNode)((Obj*)v18);
+    return (long long)result;
+}

@@ -1,0 +1,168 @@
+// name: bnet::WinHttpFileTransport::OnHeaders  // src: GUESS (confidence: high) (HTTP response header / Content-Length check and WinHttpQueryDataAvailable trigger)
+// Reconstruct sub_141375500: HTTP response header / Content-Length check and WinHttpQueryDataAvailable trigger.
+#include <windows.h>
+#include <intrin.h>
+#include <string.h>
+#include <stdint.h>
+#include <stddef.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_141375500_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141375500_v5 {
+    void* unk00;                        // 00
+    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_141375500_v5) == 0x10, "Struct_141375500_v5 layout");
+}
+
+namespace {
+// Struct_141375500_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141375500_a1 {
+    unsigned char _pad_0[0x120];
+    unsigned char unk120[0x48];         // 120  src: SHAPE (embedded object: address only)
+    void* unk168;                       // 168
+    unsigned char _pad_170[0x20];
+    unsigned long long unk190;  // 190
+    unsigned char _pad_198[0x80];
+    void* unk218;  // 218
+    unsigned char _pad_220[0x4];
+    unsigned int unk224;                // 224
+    char* unk228;                       // 228
+    char* unk230;                       // 230
+    unsigned char _pad_238[0x10];
+    unsigned char unk248[0xFA3];        // 248  src: SHAPE (embedded object: address only)
+    unsigned char unk11EB[0x5];         // 11EB  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_141375500_a1) == 0x11F0, "Struct_141375500_a1 layout");
+}
+
+extern "C" bool bnet_Logger_GoesToReport(unsigned int a1, unsigned int a2);  // 14128c1a0
+extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
+extern "C" bool bnet_Logger_IsMuted(unsigned int a1, unsigned int a2);  // 14128c360
+extern "C" bool bnet_Logger_IsStarted();  // 14128c380
+extern "C" void bnet_HttpTransport_ReleaseBuffers(char* self);  // 1413435c0
+extern "C" void bnet_Log_BDK_Network_74e30(unsigned int a1, wchar_t* a2, ...);  // 141374e30
+extern "C" void bnet_ReportLog_bdk_network_74e70(void* a1, wchar_t* a2, ...);  // 141374e70
+extern "C" void bnet_WinHttpFileTransport_CloseRequestHandle(char* a1);  // 141375120
+extern "C" unsigned long long bnet_GetNetwork_B618_7b480();  // 14137b480
+extern "C" void sub_1413da870(char* a);
+extern "C" int bnet_WinHttp_ReadHeaders(void* a1, void* a2);  // 1413de660
+extern "C" long long HttpResponse_ctor(char* a1, long long a2, char* a3, long long a4, long long a5, unsigned long long* a6);  // 1413dfd20
+extern "C" char* bnet_HttpResponse_FindHeader(void* a1, const void* a2);  // 1413e0d00
+extern "C" void crt_report_rangecheckfailure(void);  // 1415a8630
+extern "C" void crt_security_check_cookie(unsigned long long cookie);  // 1415a89e0
+
+extern "C" __declspec(dllimport) int __stdcall WinHttpQueryDataAvailable(void* hRequest, unsigned long* lpdwNumberOfBytesAvailable);
+
+extern "C" unsigned long long DAT_141afbde8;
+extern "C" unsigned int DAT_1420d5020;
+
+namespace {
+
+struct HeaderMap {
+    char data[0x1E40];
+
+    __forceinline HeaderMap(long long a2, char* a3, long long a4, long long a5, unsigned long long* a6) {
+        HttpResponse_ctor(data, a2, a3, a4, a5, a6);
+    }
+
+    __forceinline ~HeaderMap() {
+        bnet_HttpTransport_ReleaseBuffers(data);
+    }
+};
+
+}  // namespace
+
+extern "C" void sub_141375500(Struct_141375500_a1* a1) {
+    int err = bnet_WinHttp_ReadHeaders(a1->unk218, &a1->unk228);
+    if (err) {
+        if (a1->unk224 == 0) {
+            a1->unk224 = err;
+            bnet_WinHttpFileTransport_CloseRequestHandle((char*)a1);
+        }
+        return;
+    }
+
+    if (a1->unk190 != DAT_141afbde8) {
+        unsigned long long v14 = bnet_GetNetwork_B618_7b480();
+        char* v3 = a1->unk228;
+        if (v3 == a1->unk230) {
+            v3 = (char*)&a1->unk248;
+        }
+        void* subObj = &a1->unk120;
+        long long v4 = (*(long long (**)(void*))(*(char**)subObj + 0x10))(subObj);
+
+        HeaderMap hdr(v4, v3, 0, 0, &v14);
+
+        Struct_141375500_v5* v5 = (Struct_141375500_v5*)bnet_HttpResponse_FindHeader(hdr.data, "Content-Length");
+        if (v5) {
+            size_t len = *(size_t*)&v5->unk08;
+            if (len > 0x1F) {
+                len = 0x1F;
+            }
+            const void* src = v5->unk00;
+            char buf[32];
+            if (len) {
+                if (src && len <= 0x20) {
+                    memcpy(buf, src, len);
+                } else {
+                    memset(buf, 0, sizeof(buf));
+                    if (!src) {
+                        *_errno() = 0x16;
+                        _invalid_parameter_noinfo();
+                    } else if (len > 0x20) {
+                        *_errno() = 0x22;
+                        _invalid_parameter_noinfo();
+                    }
+                }
+            }
+            if (len >= 0x20) {
+                crt_report_rangecheckfailure();
+            }
+            buf[len] = 0;
+
+            unsigned long long parsed = ((unsigned long long (*)(char*))sub_1413da870)(buf);
+            if (parsed != a1->unk190) {
+                if (!bnet_Logger_IsMuted(g_bnet_WebSocketJob_CheckReceiveFrame_index, 3)) {
+                    if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_WebSocketJob_CheckReceiveFrame_index) <= 3) {
+                        void* req = a1->unk168;
+                        unsigned long long expected = a1->unk190;
+                        long long url = (*(long long (**)(void*))(*(char**)req + 0x70))(req);
+                        bnet_Log_BDK_Network_74e30(
+                            3u,
+                            L"Content-Length mismatch for %ls: expected %llu but server reports %llu",
+                            url,
+                            expected,
+                            parsed);
+                    }
+                    if (bnet_Logger_GoesToReport(3, g_bnet_WebSocketJob_CheckReceiveFrame_index)) {
+                        void* req = a1->unk168;
+                        unsigned long long expected = a1->unk190;
+                        long long url = (*(long long (**)(void*))(*(char**)req + 0x70))(req);
+                        bnet_ReportLog_bdk_network_74e70(
+                            (void*)3,
+                            L"Content-Length mismatch for %ls: expected %llu but server reports %llu",
+                            url,
+                            expected,
+                            parsed);
+                    }
+                }
+                if (a1->unk224 == 0) {
+                    a1->unk224 = 0xD;
+                    bnet_WinHttpFileTransport_CloseRequestHandle((char*)a1);
+                }
+                return;
+            }
+        }
+    }
+
+    if (!WinHttpQueryDataAvailable(a1->unk218, nullptr)) {
+        DWORD lastErr = GetLastError();
+        if (a1->unk224 == 0 && lastErr != 0) {
+            a1->unk224 = lastErr;
+            bnet_WinHttpFileTransport_CloseRequestHandle((char*)a1);
+        }
+    }
+    _InterlockedExchange8((char*)&a1->unk11EB, 1);
+}

@@ -1,0 +1,24 @@
+// name: bnet::Mods::NewSetMediaOrderRequest  // src: GUESS (confidence: medium) (allocates 0x23040 bytes and constructs the request; class as in its named functions)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_1412d90b0: allocate 0x23040 bytes, copy refcounted pair from a1 to stack, call sub_1413627d0(obj, &pair, a2, a3).
+#include <windows.h>
+#include <intrin.h>
+#include "global_names.h"  // global names
+
+extern "C" void* (*DAT_143356368)(unsigned int);
+extern "C" void* bnet_Mods_SetMediaOrderRequest_ctor(void* a1, void* a2, void* a3, const wchar_t* a4);  // 1413627d0
+
+extern "C" __int64 sub_1412d90b0(__int64* a1, __int64 mediaIds /* src: GUESS (medium) */, __int64 a3) {
+    void* memory = g_bnet_ModDetails_dtor_pItem(0x23040);
+    __int64 controlBlock = a1[1];
+    void* v8 = memory;
+    __m128i copy = _mm_setzero_si128();
+    if (controlBlock) {
+        _InterlockedIncrement((volatile long*)(controlBlock + 8));
+        controlBlock = a1[1];
+    }
+    __int64 sessionObject = *a1;
+    ((__int64*)&copy)[1] = controlBlock;
+    ((__int64*)&copy)[0] = sessionObject;
+    return (__int64)bnet_Mods_SetMediaOrderRequest_ctor(v8, &copy, (void*)mediaIds, (const wchar_t*)a3);
+}

@@ -1,0 +1,22 @@
+// name: hkpSymmetricAgentLinearCast<hkpMultiSphereTriangleAgent>::getClosestPoints  // src: LE_MAP (?getClosestPoints@?$hkpSymmetricAgentLinearCast@VhkpMultiSphereTriangleAgent@@@@UAEXABVhkpCdBody@@0ABUhkpCollisionInput@@AAVhkpCdPointCollector@@@Z, matched by vtable slot 0x4 of ?$hkpSymmetricAgentLinearCast@VhkpMultiSphereTriangleAgent@@; was: hkpSymmetricAgentLinearCast<hkpMultiSphereTriangleAgent>::getClosestPoints (src: FNV_XBOX_PDB))
+// sub_140c883a0: builds {vtbl, float, a5} on stack and tail-forwards to sub_140c87b90 with reordered args.
+#include "types/hkpCdBody.h"
+#include <windows.h>
+#include "global_names.h"  // global names
+
+extern "C" void* hkpMultiSphereTriangleAgent_getClosestPoints(long long, void*, void*, long long, void*);  // 140c87b90
+extern "C" char DAT_141a19ad8[];
+extern "C" float DAT_141867468;
+
+struct Opaque_140c883a0_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
+extern "C" void* sub_140c883a0(long long a1, hkpCdBody* a2, Opaque_140c883a0_a3* a3, long long a4, long long a5) {
+    struct {
+        void* vt;
+        float f;
+        long long x;
+    } b;
+    b.vt = DAT_141a19ad8;
+    b.x = a5;
+    b.f = kFloat_3p40282e38;
+    return hkpMultiSphereTriangleAgent_getClosestPoints(a1, a3, a2, a4, &b);
+}

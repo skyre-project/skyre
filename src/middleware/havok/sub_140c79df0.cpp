@@ -1,0 +1,170 @@
+// name: hkpBoxBoxAgent::staticGetPenetrations  // src: LE_MAP (?staticGetPenetrations@hkpBoxBoxAgent@@SAXABVhkpCdBody@@0ABUhkpCollisionInput@@AAVhkpCdBodyPairCollector@@@Z, grow rv6 G3)
+// sub_140c79df0: hkpBoxBoxAgent::staticGetClosestPoints
+#include <windows.h>
+#include <intrin.h>
+#include <stdint.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140c79df0_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140c79df0_a3 {
+    unsigned char _pad_0[0x10];
+    float unk10;  // 10
+};
+static_assert(sizeof(Struct_140c79df0_a3) == 0x14, "Struct_140c79df0_a3 layout");
+}
+
+namespace {
+// Struct_140c79df0_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140c79df0_cur {
+    void* unk00;                        // 00
+    unsigned int unk08;                 // 08
+    unsigned char _pad_C[0x4];
+    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140c79df0_cur) == 0x18, "Struct_140c79df0_cur layout");
+}
+
+namespace {
+// Struct_140c79df0_curEnd: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140c79df0_curEnd {
+    void* unk00;                        // 00
+    unsigned int unk08;                 // 08
+    unsigned char _pad_C[0x4];
+    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140c79df0_curEnd) == 0x18, "Struct_140c79df0_curEnd layout");
+}
+
+namespace {
+// Struct_140c79df0_tls: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140c79df0_tls {
+    unsigned char _pad_0[0x8];
+    unsigned long long unk08;  // 08
+    unsigned char _pad_10[0x8];
+    unsigned long long unk18;  // 18
+};
+static_assert(sizeof(Struct_140c79df0_tls) == 0x20, "Struct_140c79df0_tls layout");
+}
+
+namespace {
+// Struct_140c79df0_tlsEnd: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140c79df0_tlsEnd {
+    unsigned char _pad_0[0x8];
+    unsigned long long unk08;  // 08
+    unsigned char _pad_10[0x8];
+    unsigned long long unk18;  // 18
+};
+static_assert(sizeof(Struct_140c79df0_tlsEnd) == 0x20, "Struct_140c79df0_tlsEnd layout");
+}
+
+extern "C" unsigned int DAT_14325a8e0;
+extern "C" float DAT_141b5bdd0;
+extern "C" char str_141a19ac0[];
+extern "C" char DAT_1419c09c0[];
+
+extern "C" void hkTransform_setMulInverseMul_a4460(__m128* out, const __m128* A, const __m128* B);  // 140aa4460
+extern "C" void hkpBoxBoxCollisionDetection_calcClosestPoint(void* ctx, char* hasHit, void* outPt);  // 140c92130
+
+namespace {
+struct BoxBoxCtx {
+    void* bodyA;
+    void* bodyB;
+    __m128 pad10;
+    uint64_t zero20;
+    const __m128* xfA;
+    const __m128* xfB;
+    __m128 relXf[4];
+    __m128 radiusA;
+    __m128 radiusB;
+    __m128 tolVec;
+    __m128 extTolA;
+    __m128 extTolB;
+    float tolerance;
+    float eps;
+    float padD8[2];
+    __m128 padE0[2];
+    char scratch[0x50];  // +0x100: sub_140c92130 writes up to +0x150 (retail frame: ctx rbp-0x40 .. xmm saves)
+};
+static_assert(sizeof(BoxBoxCtx) == 0x150, "retail box-box context");
+
+struct ClosestPointOut {
+    __m128 pos;
+    __m128 normal;
+};
+
+struct CdPoint {
+    __m128 pos;
+    __m128 normal;
+    __m128 unweldedNormal;
+    void* bodyA;
+    void* bodyB;
+};
+}  // namespace
+
+extern "C" void sub_140c79df0(__m128** a1, __m128** a2, Struct_140c79df0_a3* a3, void* a4) {
+    Struct_140c79df0_tls* tls = (Struct_140c79df0_tls*)TlsGetValue(hkMonitorStream_m_instance);
+    Struct_140c79df0_cur* cur = (Struct_140c79df0_cur*)tls->unk08;
+    if ((uint64_t)cur < tls->unk18) {
+        cur->unk00 = str_141a19ac0;
+        uint64_t tsc = __rdtsc();
+        cur->unk08 = tsc;
+        tls->unk08 = (uint64_t)&cur->unk10;
+    }
+
+    const __m128* shapeB = a2[0];
+    const __m128* shapeA = a1[0];
+    __m128 rB = _mm_load_ss((const float*)&shapeB[2]);
+    __m128 rA = _mm_load_ss((const float*)&shapeA[2]);
+    __m128 extB = _mm_add_ps(_mm_shuffle_ps(rB, rB, 0), shapeB[3]);
+    __m128 extA = _mm_add_ps(_mm_shuffle_ps(rA, rA, 0), shapeA[3]);
+
+    __m128 relXf[4];
+    hkTransform_setMulInverseMul_a4460(relXf, a1[2], a2[2]);
+
+    float tol = *(const float*)&a3->unk10;
+    __m128 tolS = _mm_load_ss(&tol);
+    __m128 tolV = _mm_shuffle_ps(tolS, tolS, 0);
+
+    BoxBoxCtx ctx;
+    ctx.pad10 = _mm_setzero_ps();
+    ctx.relXf[0] = relXf[0];
+    ctx.relXf[1] = relXf[1];
+    ctx.relXf[2] = relXf[2];
+    ctx.relXf[3] = relXf[3];
+    ctx.eps = kFloat_0p01_copy3;
+    ctx.tolVec = tolV;
+    ctx.xfA = a1[2];
+    ctx.xfB = a2[2];
+    ctx.tolerance = tol;
+    ctx.bodyA = a1;
+    ctx.extTolA = _mm_add_ps(tolV, extA);
+    ctx.bodyB = a2;
+    ctx.zero20 = 0;
+    ctx.radiusA = extA;
+    ctx.radiusB = extB;
+    ctx.extTolB = _mm_add_ps(tolV, extB);
+
+    char hasHit;
+    ClosestPointOut ptOut;
+    hkpBoxBoxCollisionDetection_calcClosestPoint(&ctx, &hasHit, &ptOut);
+
+    if (hasHit) {
+        CdPoint cdPt;
+        cdPt.pos = ptOut.pos;
+        cdPt.normal = ptOut.normal;
+        cdPt.unweldedNormal = ptOut.normal;
+        cdPt.bodyA = a1;
+        cdPt.bodyB = a2;
+        (*(void (**)(void*, CdPoint*))(*(uintptr_t*)a4 + 8))(a4, &cdPt);
+    }
+
+    Struct_140c79df0_tlsEnd* tlsEnd = (Struct_140c79df0_tlsEnd*)TlsGetValue(hkMonitorStream_m_instance);
+    Struct_140c79df0_curEnd* curEnd = (Struct_140c79df0_curEnd*)tlsEnd->unk08;
+    if ((uint64_t)curEnd < tlsEnd->unk18) {
+        curEnd->unk00 = str_Et;
+        uint64_t tsc = __rdtsc();
+        curEnd->unk08 = tsc;
+        tlsEnd->unk08 = (uint64_t)&curEnd->unk10;
+    }
+}

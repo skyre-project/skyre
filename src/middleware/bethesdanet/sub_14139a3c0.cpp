@@ -1,0 +1,67 @@
+// name: bnet::Connection::SendText_Locked  // src: GUESS (confidence: medium) (locks shared_ptr control block, dispatches to bnet::Connection::SendFrame or fallback path, releases control block)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_14139a3c0: locks shared_ptr control block, dispatches to sub_14139acf0 or fallback path, releases control block.
+#include <windows.h>
+#include <intrin.h>
+#include <string.h>
+#include <stdint.h>
+#include <stddef.h>
+
+namespace {
+// Struct_14139a3c0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14139a3c0_a1 {
+    unsigned char _pad_0[0x20];
+    char* unk20;                        // 20
+    void* unk28;                        // 28
+};
+static_assert(sizeof(Struct_14139a3c0_a1) == 0x30, "Struct_14139a3c0_a1 layout");
+}
+
+extern "C" void crt_Lock_shared_ptr_spin_lock(void* a, void* b);  // 1415a6ef6
+extern "C" void crt_Unlock_shared_ptr_spin_lock();  // 1415a6efc
+extern "C" void std_shared_ptr_dtor_84e80(void** self);  // 141284e80
+extern "C" void** bnet_AsyncOperationProxy_AsyncOperationProxy_Empty(void** self);  // 1412ed570
+extern "C" void bnet_MakeSocketTerminatedError(void* a1, void* out, void* a7, void* a8);  // 1413977f0
+extern "C" void bnet_Connection_SendFrame(void* self, void* a2, unsigned short a3, unsigned short a4, long long a5, void* p, void* a7, long long a8);  // 14139acf0
+
+namespace {
+struct CbRef {
+    volatile long* p;
+    ~CbRef() {
+        if (p) {
+            if (_InterlockedExchangeAdd(p + 2, -1) == 1) {
+                (*(void (**)(volatile long*))(*(char**)p))(p);
+                if (_InterlockedExchangeAdd(p + 3, -1) == 1)
+                    (*(void (**)(volatile long*))(*(char**)p + 8))(p);
+            }
+        }
+    }
+};
+}
+
+extern "C" void* sub_14139a3c0(Struct_14139a3c0_a1* self /* src: GUESS (medium) */, void* proxyOut /* src: GUESS (medium) */, unsigned short a3, unsigned short a4, long long a5, void* a6, void** a7, long long a8) {
+    volatile long* cb;
+    char* obj;
+    __m128 v18;
+    long long errorResult;
+    void* errorHolder[4];
+
+    crt_Lock_shared_ptr_spin_lock(self, proxyOut);
+    cb = (volatile long*)self->unk28;
+    if (cb) {
+        _InterlockedIncrement(cb + 2);
+        cb = (volatile long*)self->unk28;
+    }
+    obj = self->unk20;
+    CbRef g = {cb};
+    crt_Unlock_shared_ptr_spin_lock();
+    if (obj) {
+        v18 = _mm_loadu_ps((float*)a6);
+        bnet_Connection_SendFrame(obj, proxyOut, a3, a4, a5, &v18, a7, a8);
+    } else {
+        bnet_MakeSocketTerminatedError(self, &errorResult, a7, (void*)a8);
+        std_shared_ptr_dtor_84e80(errorHolder);
+        bnet_AsyncOperationProxy_AsyncOperationProxy_Empty((void**)proxyOut);
+    }
+    return proxyOut;
+}

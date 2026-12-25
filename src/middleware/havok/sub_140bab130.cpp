@@ -1,0 +1,110 @@
+// name: hkpSaveContactPointsUtil::loadContactPointsInternal  // src: HAVOK_SDK (the callees / constants / strings it shares with a function of a neighbour's object 0.333, 2 matched callees agree; declared static void hkpSaveContactPointsUtil::loadContactPointsInternal(hkpSaveContactPointsUtil::LoadPointsInput const &,hkpPhysicsSystemWithContacts *,hkpWorld *,hkpSaveContactPointsUtil::EntitySelector &))
+// sub_140bab130: constraint array backward filter and dispatch with world lock scope
+#include "types/hkpSaveContactPointsUtil__EntitySelector.h"
+#include "types/hkpPhysicsSystemWithContacts.h"
+#include "types/hkpWorld.h"
+#include "types/Struct_140bab130.h"
+#include <stdint.h>
+
+namespace {
+// Struct_140bab130_bodyA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140bab130_bodyA {
+    unsigned char _pad_0[0x20];
+    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140bab130_bodyA) == 0x28, "Struct_140bab130_bodyA layout");
+}
+
+namespace {
+// Struct_140bab130_bodyB: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140bab130_bodyB {
+    unsigned char _pad_0[0x20];
+    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140bab130_bodyB) == 0x28, "Struct_140bab130_bodyB layout");
+}
+
+namespace {
+// Struct_140bab130_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140bab130_a1 {
+    unsigned char unk00;  // 00
+    unsigned char _pad_1[0x7];
+    void* unk08;  // 08
+};
+static_assert(sizeof(Struct_140bab130_a1) == 0x10, "Struct_140bab130_a1 layout");
+}
+
+namespace {
+// Struct_140bab130_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140bab130_a2 {
+    unsigned char _pad_0[0x68];
+    void* unk68;                        // 68
+    int unk70;                          // 70
+    unsigned char _pad_74[0x4];
+};
+static_assert(sizeof(Struct_140bab130_a2) == 0x78, "Struct_140bab130_a2 layout");
+}
+
+namespace {
+struct RefObj {
+    void** vtbl;
+    volatile long refCount;
+};
+}
+
+extern "C" void* sub_140c07010(void* a1, void* a2);
+extern "C" __int64 sub_140bae970(void* a1, Struct_140bab130* a2);  // a1 is a 64-bit pointer (was int, truncated: 2026-11-12)
+extern "C" unsigned char hkpSaveContactPointsUtil_deserializeCollisionEntry(unsigned char* a1, unsigned char* a2, char* a3, char* a4, __int64 a5, void* a6);  // 140ba9d30
+extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
+extern "C" void hkpWorld_executePendingOperations(char* a);  // 140b5c3e0
+extern "C" void hkpWorld_executePendingBodyOperations(char* a);  // 140b5c400
+
+extern "C" void sub_140bab130(Struct_140bab130_a1* a1, hkpPhysicsSystemWithContacts* a2, hkpWorld* a3, hkpSaveContactPointsUtil__EntitySelector* a4) {
+    ++a3->criticalOperationsLockCount;
+
+    int idx = a2->contacts.size - 1;
+    for (long long i = idx; i >= 0; --idx, --i) {
+        Struct_140bab130* item = (Struct_140bab130*)((unsigned char**)a2->contacts.data)[i];
+        Struct_140bab130_bodyA* bodyA;
+        Struct_140bab130_bodyB* bodyB;
+        if (item->unk30) {
+            char* (*resolve)(void*) = (char* (*)(void*))a1->unk08;
+            bodyA = (Struct_140bab130_bodyA*)resolve(item->unk20);
+            bodyB = (Struct_140bab130_bodyB*)resolve(item->unk28);
+        } else {
+            bodyA = (Struct_140bab130_bodyA*)item->unk10;
+            bodyB = (Struct_140bab130_bodyB*)item->unk18;
+        }
+
+        if (bodyA && bodyB) {
+            unsigned char (**vtable)(void*, char*) = *(unsigned char (***)(void*, char*))a4;
+            if (vtable[1](a4, (char*)bodyA) || vtable[1](a4, (char*)bodyB)) {
+                void* pair = sub_140c07010(&bodyA->unk20, &bodyB->unk20);
+                if (pair) {
+                    if (item->unk160 != 0x103) {
+                        sub_140bae970(a3->collisionInput, item);
+                    }
+                    unsigned char ok = hkpSaveContactPointsUtil_deserializeCollisionEntry((unsigned char*)a1, (unsigned char*)item, (char*)bodyA, (char*)bodyB, (long long)a3->collisionInput, pair);
+                    if (a1->unk00 && ok) {
+                        RefObj** arr = (RefObj**)a2->contacts.data;
+                        hkReferencedObject_RemoveReference(arr[i]);
+                        int newCount = --a2->contacts.size;
+                        if (newCount != idx) {
+                            RefObj** arr2 = (RefObj**)a2->contacts.data;
+                            arr2[i] = arr2[newCount];
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    if (--a3->criticalOperationsLockCount == 0 && (unsigned char)a3->blockExecutingPendingOperations == 0) {
+        if (a3->pendingOperationsCount) {
+            hkpWorld_executePendingOperations((char*)a3);
+        }
+        if (a3->pendingOperationQueueCount == 1 && a3->pendingBodyOperationsCount) {
+            hkpWorld_executePendingBodyOperations((char*)a3);
+        }
+    }
+}

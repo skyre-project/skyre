@@ -1,0 +1,132 @@
+// name: bnet::Mods::UpdateContentPreferenceRequest::UpdateContentPreferenceRequest  // src: GUESS (confidence: medium) (constructor: sets up the base request, sets the vtable 141af99a8 and stores the arguments; class from url /ugcmods/v2/content preference)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_14136f390: builds a JSON request object (Accept: application/json) from a2's shared buffer, stores result in a3, returns a1.
+#include "types/Struct_14134b2f0.h"
+#include <windows.h>
+#include <intrin.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_14136f390_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14136f390_a3 {
+    unsigned char _pad_0[0x20];
+    void* unk20;  // 20
+};
+static_assert(sizeof(Struct_14136f390_a3) == 0x28, "Struct_14136f390_a3 layout");
+}
+
+namespace {
+// Struct_14136f390_v10p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14136f390_v10p {
+    unsigned char _pad_0[0x8];
+    int unk08;  // 08
+};
+static_assert(sizeof(Struct_14136f390_v10p) == 0xC, "Struct_14136f390_v10p layout");
+}
+
+namespace {
+// Struct_14136f390_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14136f390_v8 {
+    unsigned long long unk00;  // 00
+    unsigned char _pad_8[0x8];
+    unsigned long long unk10;  // 10
+    unsigned char _pad_18[0x8];
+    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_14136f390_v8) == 0x28, "Struct_14136f390_v8 layout");
+}
+
+extern "C" void bnet_Request_AddHeader_49740(char* self, void* unused, void** src);  // 141349740
+extern "C" void bnet_Request_AddAgentHeader_4a520(void* req);  // 14134a520
+extern "C" void* bnet_Request_ctor_d39a0(void* self, int id, void* arg, int q, unsigned char a, unsigned char b);  // 1413d39a0
+extern "C" void bnet_Request_AddStandardHeaders(void* req);  // 1413d4000
+extern "C" void bnet_Request_AddHeader_d4050(void* a, void* b);  // 1413d4050
+extern "C" void bnet_Request_AddSessionToken(void* self, void* sp, bool flag);  // 1413d48b0
+extern "C" char* bnet_Url_ctor(void* self, void* s);  // 1413e5980
+extern "C" void bnet_Url_AppendPath(void* self, const void* s);  // 1413e5f70
+extern "C" void bnet_Request_AddNumberHeader(void* self);  // 1413d3e90
+extern "C" void sub_1413d3e40(void* self);
+extern "C" void sub_1413d3f00(void* self, void* sp);
+extern "C" void WritePreferenceRequest(void* out, void* src);  // 1413d2740
+extern "C" void JsonWriter_ctor_ffec0(void* self);  // 1412ffec0
+extern "C" void crt_security_check_cookie(unsigned long long cookie);  // 1415a89e0
+
+extern "C" char DAT_141af2038[];
+extern "C" char DAT_141af2028[];
+extern "C" char DAT_141af2398[];
+extern "C" char DAT_141af9908[];
+extern "C" char DAT_141af9920[];
+extern "C" char DAT_141af99a8[];
+extern "C" char DAT_141b0d650[];
+extern "C" void* DAT_143356368;
+extern "C" void* DAT_143356370;
+
+extern "C" void* sub_14136f390(Struct_14134b2f0* self, unsigned long long* a2, Struct_14136f390_a3* a3, unsigned long long* a4) {
+    unsigned long long v20[506];
+    unsigned long long tokenSession[2];
+    unsigned long long userSession[2];
+    void* v15;
+    Struct_14136f390_v8* url;
+    void* arg;
+    volatile long* controlBlock;
+    Struct_14136f390_v10p* sessionBlock;
+
+    url = (Struct_14136f390_v8*)bnet_Url_ctor(v20, DAT_141af9908);
+    bnet_Url_AppendPath(v20, a3->unk20);
+    bnet_Url_AppendPath(v20, DAT_141af9920);
+    if (url->unk10 == url->unk00)
+        arg = &url->unk20;
+    else
+        arg = (void*)url->unk00;
+    bnet_Request_ctor_d39a0(self, 0xA, arg, 2, 0, 0);
+    self->unk00 = DAT_141af2038;
+    JsonWriter_ctor_ffec0(&self->unk21FB8);
+    self->unk23028 = a4[0];
+    self->unk23030 = a4[1];
+    a4[0] = 0;
+    a4[1] = 0;
+    self->unk23038 = 0;
+    bnet_Request_AddAgentHeader_4a520(self);
+    v15 = DAT_141b0d650;
+    bnet_Request_AddHeader_49740((char*)self, DAT_141af2028, &v15);
+    if (v20[0]) {
+        if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
+            ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)((void*)v20[0]);
+        v20[0] = 0;
+        v20[1] = 0;
+        v20[2] = 0;
+    }
+    self->unk00 = DAT_141af99a8;
+    bnet_Request_AddStandardHeaders(self);
+    tokenSession[0] = 0;
+    tokenSession[1] = 0;
+    sessionBlock = (Struct_14136f390_v10p*)a2[1];
+    if (sessionBlock) {
+        _InterlockedIncrement((volatile long*)&sessionBlock->unk08);
+    }
+    tokenSession[0] = a2[0];
+    tokenSession[1] = a2[1];
+    bnet_Request_AddSessionToken(self, tokenSession, false);
+    bnet_Request_AddNumberHeader(self);
+    sub_1413d3e40(self);
+    userSession[0] = 0;
+    userSession[1] = 0;
+    sessionBlock = (Struct_14136f390_v10p*)a2[1];
+    if (sessionBlock) {
+        _InterlockedIncrement((volatile long*)&sessionBlock->unk08);
+    }
+    userSession[0] = a2[0];
+    userSession[1] = a2[1];
+    sub_1413d3f00(self, userSession);
+    bnet_Request_AddHeader_d4050(self, DAT_141af2398);
+    WritePreferenceRequest(a3, &self->unk21FB8);
+    controlBlock = (volatile long*)a2[1];
+    if (controlBlock) {
+        if (_InterlockedExchangeAdd(controlBlock + 2, -1) == 1) {
+            (**(void (***)(volatile long*))controlBlock)(controlBlock);
+            if (_InterlockedExchangeAdd(controlBlock + 3, -1) == 1)
+                (*(void (**)(volatile long*))(*(char**)controlBlock + 8))(controlBlock);
+        }
+    }
+    return self;
+}

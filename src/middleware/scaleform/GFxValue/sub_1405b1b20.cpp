@@ -1,0 +1,49 @@
+// name: ModManagerMenu_BuildFolderPaths  // src: GUESS (confidence: medium) (builds the folder paths of the downloaded mods and makes those folders)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_1405b1b20: builds several "%s..." path strings via sub_1401c9390 and registers them through sub_140127190.
+#include "types/BSGameDataSystemUtility.h"
+#include <windows.h>
+#include "global_names.h"  // global names
+// Opaque_1405b1b20_a1: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_1405b1b20_a1;
+// Opaque_1405b1b20_v7: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_1405b1b20_v7;
+// Opaque_1405b1b20_v1: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_1405b1b20_v1;
+
+extern "C" void FormatString_27190(void* a, void* b, void* c, void* d);  // 140127190
+extern "C" int BSString_Format_c9390(char* self0, const char* fmt, ...);  // 1401c9390
+extern "C" void sub_140ec0d80(void* a);
+extern "C" void* sub_1415999d0(void);
+
+extern "C" const char* DAT_1420b4760;
+extern "C" char DAT_141b58020[];
+extern "C" char DAT_143211208[];
+
+namespace {
+struct Frame {
+    char v11[264];
+    const char* v12;
+    int v13;
+};
+}
+
+extern "C" void sub_1405b1b20(Opaque_1405b1b20_a1* unusedArg /* src: GUESS (low) */) {
+    try {
+        Frame f;
+        f.v12 = nullptr;
+        f.v13 = 0;
+        Opaque_1405b1b20_v1* folderName = (Opaque_1405b1b20_v1*)(g_pszMods);
+        BSGameDataSystemUtility* lazyStaticSingleton = (BSGameDataSystemUtility*)sub_1415999d0();
+        BSString_Format_c9390(f.v11, "%s%s", (char*)&lazyStaticSingleton->unk454, (char*)folderName);
+        sub_140ec0d80(f.v12 ? (void*)f.v12 : (void*)str_Empty_19);
+        BSGameDataSystemUtility* gameDataSystemUtility = (BSGameDataSystemUtility*)sub_1415999d0();
+        BSString_Format_c9390(f.v11, "%sdata", (char*)&gameDataSystemUtility->unk454);
+        sub_140ec0d80(f.v12 ? (void*)f.v12 : (void*)str_Empty_19);
+        Opaque_1405b1b20_v7* v7 = (Opaque_1405b1b20_v7*)(g_pszMods);
+        BSGameDataSystemUtility* dataUtility = (BSGameDataSystemUtility*)sub_1415999d0();
+        FormatString_27190(DAT_143211208, "%s%s/", &dataUtility->unk454, v7);
+    } catch (...) {
+        throw;
+    }
+}

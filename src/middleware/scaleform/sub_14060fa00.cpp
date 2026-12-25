@@ -1,0 +1,27 @@
+// name: BNetLogin_BeginRequest  // src: GUESS (confidence: medium) (answers at once when a session is there, else starts the platform's login with a callback and reports error 0x1E when that fails)
+// sub_14060fa00: init DAT_1420b5240 to -1; if sub_141274e20() call sub_14060f8d0(0), else register a no-alloc func via sub_141253100 and report failure (0x1e) on -1.
+#include "skd_ints.h"
+#include "global_names.h"  // global names
+extern "C" long long DAT_1420b5240;
+extern "C" void* DAT_1431e0138;
+extern "C" char DAT_1418efac8[];
+extern "C" void BNetLogin_OnResult_Thunk();  // 14060f9f0
+extern "C" bool ReturnFalse_74e20();  // 141274e20
+extern "C" long long sub_141253100(void*, void*);
+extern "C" void sub_14060f8d0(int);
+
+extern "C" void sub_14060fa00() {
+    DAT_1420b5240 = -1;
+    if (ReturnFalse_74e20()) {
+        sub_14060f8d0(0);
+        return;
+    }
+    s64 v0[9];
+    v0[0] = (unsigned long long)DAT_1418efac8;
+    v0[1] = (unsigned long long)BNetLogin_OnResult_Thunk;
+    v0[7] = (unsigned long long)v0;
+    s64 r = sub_141253100(g_pBSPlatform_BSBethesdaPlatform, v0);
+    DAT_1420b5240 = r;
+    if (r == -1)
+        sub_14060f8d0(0x1e);
+}

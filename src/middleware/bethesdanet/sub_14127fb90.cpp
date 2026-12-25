@@ -1,0 +1,85 @@
+// name: bnet::Callback::Clone_DownloadData  // src: GUESS (confidence: medium) (clone bnet::Callback<UniquePtr<TitleStorage::DownloadData>, HttpResponseInfo>)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_14127fb90: clone bnet::Callback<UniquePtr<TitleStorage::DownloadData>, HttpResponseInfo>
+#include <stdint.h>
+#include <stddef.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_14127fb90_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14127fb90_a1 {
+    unsigned char _pad_0[0x8];
+    unsigned char unk08[0x70];          // 08  src: SHAPE (embedded object: address only)
+    unsigned char unk78[0x450];         // 78  src: SHAPE (embedded object: address only)
+    unsigned char unk4C8;               // 4C8
+};
+static_assert(sizeof(Struct_14127fb90_a1) == 0x4C9, "Struct_14127fb90_a1 layout");
+}
+
+namespace {
+// Struct_14127fb90_v2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14127fb90_v2 {
+    void* unk00;                        // 00
+    unsigned char unk08[0x70];          // 08  src: SHAPE (embedded object: address only)
+    unsigned char unk78[0x450];         // 78  src: SHAPE (embedded object: address only)
+    unsigned char unk4C8;               // 4C8
+    unsigned char _pad_4C9[0x7];
+};
+static_assert(sizeof(Struct_14127fb90_v2) == 0x4D0, "Struct_14127fb90_v2 layout");
+}
+
+extern "C" void* (*DAT_143356368)(size_t);
+extern "C" char vtbl_141ad1698[];
+extern "C" char vtbl_141ad16b8[];
+
+extern "C" char* bnet_CallbackParams_ctor_80f40(char* a1, char* a2);  // 141280f40
+extern "C" long long* bnet_OwnedPointer_assign_82540(long long* a1, long long* a2);  // 141282540
+
+namespace {
+struct UniqueDeleterPair {
+    void* ptr;
+    void (*deleter)(void*);
+    ~UniqueDeleterPair() {
+        if (deleter) {
+            deleter(ptr);
+        }
+    }
+};
+}
+
+extern "C" void* sub_14127fb90(Struct_14127fb90_a1* self /* src: GUESS (medium) */) {
+    Struct_14127fb90_v2* result = (Struct_14127fb90_v2*)g_bnet_ModDetails_dtor_pItem(0x4D0);
+    result->unk00 = vtbl_141ad1698;
+    long long* rsi = (long long*)&result->unk08;
+    rsi[0] = 0;
+    rsi[1] = 0;
+    long long* rbx = (long long*)&self->unk08;
+    if (rsi != rbx) {
+        long long sourceCallable = *rbx;
+        if (sourceCallable && sourceCallable == (long long)(rbx + 2)) {
+            UniqueDeleterPair tmp;
+            long long* v5 = (*(long long* (**)(long long, UniqueDeleterPair*, char*, unsigned int))(*(long long*)sourceCallable + 0x18))(
+                sourceCallable, &tmp, (char*)(rsi + 2), 0x60u);
+            bnet_OwnedPointer_assign_82540(rsi, v5);
+            if (tmp.deleter) {
+                tmp.deleter(tmp.ptr);
+            }
+            tmp.ptr = nullptr;
+            tmp.deleter = nullptr;
+            void (*function)(long long) = (void (*)(long long))rbx[1];
+            rbx[1] = 0;
+            long long count = *rbx;
+            *rbx = 0;
+            if (function) {
+                function(count);
+                function(0);
+            }
+        } else {
+            bnet_OwnedPointer_assign_82540(rsi, rbx);
+        }
+    }
+    bnet_CallbackParams_ctor_80f40((char*)&result->unk78, (char*)&self->unk78);
+    result->unk4C8 = self->unk4C8;
+    result->unk00 = vtbl_141ad16b8;
+    return result;
+}

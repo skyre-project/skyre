@@ -1,0 +1,62 @@
+// name: hkSerializeMultiMap<hkDataClassDict *,hkDataClassDict *,hkPointerMap<hkDataClassDict *,int,hkContainerHeapAllocator> >::removeKey  // src: HAVOK_SDK (matching code (stage gap, score 0.855))
+// locals: src: GUESS (confidence: medium) (named from their use)
+#include <windows.h>
+
+namespace {
+// Struct_140c62110_unk10_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140c62110_unk10_el {
+    unsigned char _pad_0[0x8];
+    int unk08;                          // 08
+    unsigned char _pad_C[0x4];          // 0C
+};
+}
+
+namespace {
+// Struct_140c62110_unk00: the fields this code uses; src: SHAPE (2 accesses, class not known)
+struct Struct_140c62110_unk00 {
+    unsigned char _pad_0[0x8];
+    int unk08;  // 08
+};
+}
+
+namespace {
+// Struct_140c62110_unk00_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140c62110_unk00_el {
+    unsigned char _pad_0[0x8];
+    int unk08;                          // 08
+    unsigned char _pad_C[0x4];          // 0C
+};
+}
+
+namespace {
+// Struct_140c62110_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140c62110_a1 {
+    long long unk00;  // 00
+    unsigned char _pad_8[0x8];
+    long long unk10;  // 10
+    unsigned char _pad_18[0x8];
+    int unk20;  // 20
+    unsigned char _pad_24[0x4];
+};
+static_assert(sizeof(Struct_140c62110_a1) == 0x28, "Struct_140c62110_a1 layout");
+}
+
+extern "C" int hkMapBase_findKey(long long* self, unsigned long long k);  // 140aa6700
+extern "C" void hkMapBase_unsigned_long_long_unsigned_long_long_remove(long long* self, unsigned long long idxq);  // 140aa6bf0
+
+extern "C" void sub_140c62110(Struct_140c62110_a1* self, unsigned long long a2) {
+    int index = hkMapBase_findKey(&self->unk10, a2);
+    long long v4 = ((Struct_140c62110_unk10_el*)self->unk10)[index].unk08;
+    hkMapBase_unsigned_long_long_unsigned_long_long_remove(&self->unk10, index);
+    if ((int)v4 != -1) {
+        long long unk00 = self->unk00;
+        long long nodeOffset = 0x10LL * v4;
+        int i = v4;
+        while (((Struct_140c62110_unk00*)((char*)unk00 + nodeOffset))->unk08 != -1) {
+            i = ((Struct_140c62110_unk00*)((char*)unk00 + nodeOffset))->unk08;
+            nodeOffset = 0x10LL * i;
+        }
+        ((Struct_140c62110_unk00_el*)unk00)[i].unk08 = self->unk20;
+        self->unk20 = v4;
+    }
+}

@@ -1,0 +1,95 @@
+// name: GASStringProto::StringSubstr  // src: GUESS (confidence: medium) (ActionScript substr: a number of characters from a position on)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_140db2510: parse two optional numeric args (default -1), build pair via sub_140db40d0, swap refcounted slot
+#include "types/GASValue.h"
+#include "types/Struct_140db2240.h"
+
+namespace {
+// Struct_140db2510_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140db2510_result {
+    unsigned char _pad_0[0x10];
+    int unk10;  // 10
+};
+static_assert(sizeof(Struct_140db2510_result) == 0x14, "Struct_140db2510_result layout");
+}
+
+namespace {
+// Struct_140db2510_v13: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140db2510_v13 {
+    unsigned char _pad_0[0x10];
+    int unk10;  // 10
+};
+static_assert(sizeof(Struct_140db2510_v13) == 0x14, "Struct_140db2510_v13 layout");
+}
+
+namespace {
+// Struct_140db2510_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140db2510_p {
+    unsigned char _pad_0[0x8];
+    void* unk08;                        // 08
+    long long unk10;                    // 10
+    unsigned char _pad_18[0x18];
+    void* unk30;                        // 30
+    int unk38;                          // 38
+    unsigned char _pad_3C[0x4];
+};
+static_assert(sizeof(Struct_140db2510_p) == 0x40, "Struct_140db2510_p layout");
+}
+
+namespace {
+// Struct_140db2510_v11: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140db2510_v11 {
+    unsigned char unk00;  // 00
+    unsigned char _pad_1[0x7];
+    long long unk08;  // 08
+};
+static_assert(sizeof(Struct_140db2510_v11) == 0x10, "Struct_140db2510_v11 layout");
+}
+struct Obj;
+struct Val;
+extern "C" char DAT_14183dd78[];
+extern "C" unsigned long long GASString_GetLength(long long* p);  // 140d0a470
+extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
+extern "C" bool GASFnCall_CheckThisPtr(void** self, int id);  // 140d0c840
+extern "C" void GASValue_DropRefs(GASValue* self);
+extern "C" void GASFnCall_ThisPtrError(char* a, char* b);  // 140d0dd80
+extern "C" double GASValue_ToNumber(Val* v, char* env);  // 140d0e090
+extern "C" void* GASFnCall_Arg(void** self, int id);  // 140d0c7f0
+extern "C" void* GASStringProto_StringSubstring_b40d0(long long* out, char* env, int a, int b);  // 140db40d0
+
+extern "C" long long sub_140db2510(void** object /* src: GUESS (low) */) {
+    if (!GASFnCall_CheckThisPtr(object, 8))
+        return ((long long (*)(char*, char*))GASFnCall_ThisPtrError)((char*)object, DAT_14183dd78);
+    Struct_140db2510_p* p = (Struct_140db2510_p*)object;
+    long long unk10 = p->unk10;
+    int sum = 0;
+    int v5 = -1;
+    if (p->unk38 >= 1) {
+        void* v6 = GASFnCall_Arg(object, 0);
+        sum = GASValue_ToNumber((Val*)v6, (char*)p->unk30);
+        if (sum < 0) {
+            long long v7 = unk10 + 0x48;
+            if (!unk10) v7 = 0x68;
+            sum += (int)GASString_GetLength((long long*)v7);
+        }
+    }
+    if (p->unk38 >= 2) {
+        void* v8 = GASFnCall_Arg(object, 1);
+        v5 = GASValue_ToNumber((Val*)v8, (char*)p->unk30);
+        if (v5 < 0) v5 = 0;
+    }
+    long long sourceText = unk10 + 0x48;
+    if (!unk10) sourceText = 0x68;
+    long long substringNode;
+    Struct_140db2240* substringText = (Struct_140db2240*)GASStringProto_StringSubstring_b40d0(&substringNode, (char*)sourceText, sum, v5);
+    GASValue* unk08 = (GASValue*)p->unk08;
+    if (unk08->T >= 5) GASValue_DropRefs(unk08);
+    unk08->T = 5;
+    Struct_140db2510_result* result = (Struct_140db2510_result*)substringText->unk00;
+    unk08->unk08 = result;
+    ++result->unk10;
+    Struct_140db2510_v13* v13 = (Struct_140db2510_v13*)substringNode;
+    if (--v13->unk10 == 0)
+        return ((long long (*)(Obj*))GASStringNode_ReleaseNode)((Obj*)v13);
+    return (long long)result;
+}

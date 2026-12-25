@@ -1,0 +1,24 @@
+// name: bnet::Mods::ListAuthoredCollectionRequest::`scalar deleting destructor'  // src: GUESS (confidence: medium) (slot 0 of the vtable 141af5cb8: destroys the object and by the flag frees it; class from url /ugcmods/v2/collection/me, caller ListAuthoredCollection)
+// Deleting-dtor style teardown: reset vtbl, flush callback, sub-dtors, optional free (flags&1).
+#include "types/Struct_141328320.h"
+extern "C" char DAT_141af5c30[];
+extern "C" void bnet_TextBuffers_Clear(void** self);  // 14128b600
+extern "C" void bnet_Request_dtor_283c0(char* self);  // 1413283c0
+extern "C" void operator_delete_sized(void* self, unsigned size);  // 1415a743c
+
+extern "C" void* sub_14135d770(Struct_141328320* self, char flags) {
+    try {
+        self->unk00 = DAT_141af5c30;
+        void (*fn)(void*) = *(void (**)(void*))(&self->unk23030);
+        if (fn)
+            fn(self->unk23028);
+        self->unk23028 = 0;
+        bnet_TextBuffers_Clear((void**)&self->unk21FB8);
+        bnet_Request_dtor_283c0((char*)self);
+        if (flags & 1)
+            operator_delete_sized(self, 0x23040);
+    } catch (...) {
+        throw;
+    }
+    return self;
+}

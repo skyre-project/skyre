@@ -1,0 +1,37 @@
+// name: GRenderTargetD3D1x::ReleaseTargets  // src: GUESS (confidence: medium) (releases the colour and depth views, or tells the texture, and clears both pointers)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_14118ebd0: conditional release of the pair at +0x50/+0x58 (or +0x48 callee path), then zero both slots; returns 0
+#include "types/GVClass_141ab7728.h"
+extern "C" void sub_141187fa0(void* a, void* b);
+
+extern "C" long long sub_14118ebd0(GVClass_141ab7728* renderTargetD3D1x) {
+    void* unk48;
+    void* unk50;
+    void* unk58;
+    if (renderTargetD3D1x->unk38) {
+        unk48 = renderTargetD3D1x->unk48;
+        if (unk48) {
+            sub_141187fa0(unk48, (void*)renderTargetD3D1x->unk50);
+            sub_141187fa0(renderTargetD3D1x->unk48, (void*)renderTargetD3D1x->unk58);
+            goto LABEL_4;
+        }
+        unk50 = (void*)renderTargetD3D1x->unk50;
+        if (unk50)
+            (*(void (**)(void*))(*(char**)unk50 + 0x10))(unk50);
+        unk58 = (void*)renderTargetD3D1x->unk58;
+        if (!unk58)
+            goto LABEL_4;
+        (*(void (**)(void*))(*(char**)unk58 + 0x10))(unk58);
+        *(void**)&renderTargetD3D1x->unk50 = 0;
+        *(void**)&renderTargetD3D1x->unk58 = 0;
+        return 0;
+    } else {
+        *(void**)&renderTargetD3D1x->unk50 = 0;
+        *(void**)&renderTargetD3D1x->unk58 = 0;
+        return 0;
+    }
+LABEL_4:
+    *(void**)&renderTargetD3D1x->unk50 = 0;
+    *(void**)&renderTargetD3D1x->unk58 = 0;
+    return 0;
+}

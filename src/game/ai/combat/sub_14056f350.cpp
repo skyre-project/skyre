@@ -1,0 +1,57 @@
+// name: CombatTargetFilter_Callback  // src: GUESS (confidence: low) (builds a distance block from state and target deltas, then passes it to a predicate)
+// sub_14056f350: build {tag, a1 fields, a2 deltas, squared dist, last} on stack and call sub_14056cbd0.
+#include <windows.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_14056f350_state: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14056f350_state {
+    unsigned char _pad_0[0x8];
+    float unk08;                        // 08
+    float unk0C;                        // 0C
+    float unk10;                        // 10
+    int unk14;                          // 14
+    float unk18;                        // 18
+    float unk1C;                        // 1C
+    float unk20;                        // 20
+    unsigned char _pad_24[0x4];
+};
+static_assert(sizeof(Struct_14056f350_state) == 0x28, "Struct_14056f350_state layout");
+}
+
+extern "C" unsigned int DAT_1432049a4;
+extern "C" bool sub_14056cbd0(void* blk, float* p);
+
+namespace {
+struct Blk {
+    unsigned int tag;
+    float f1;
+    float f2;
+    float f3;
+    float dx;
+    float dy;
+    float dz;
+    float d2;
+    int last;
+};
+
+}  // namespace
+// retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and its
+// address is taken -- a callback / function-pointer table entry: the indirect caller may test eax). The value in al is unchanged.
+extern "C" unsigned int sub_14056f350(Struct_14056f350_state* state /* src: GUESS (low) */, float* target /* src: GUESS (low) */) {
+    Blk b;  // src: GUESS (medium) (block passed to the predicate)
+    float dx = state->unk18 - target[0xB];  // src: GUESS (medium) (delta of position fields)
+    float dy = state->unk1C - target[0xC];  // src: GUESS (medium) (delta of position fields)
+    float dz = state->unk20 - target[0xD];  // src: GUESS (medium) (delta of position fields)
+    float f2 = state->unk0C;  // src: GUESS (low) (copied field)
+    b.dy = dy;
+    b.tag = g_InitCollisionPairDispatchTable_index_2;
+    b.f1 = state->unk08;
+    b.f3 = state->unk10;
+    b.f2 = f2;
+    b.last = state->unk14;
+    b.dx = dx;
+    b.dz = dz;
+    b.d2 = (float)((float)(dy * dy) + (float)(dx * dx)) + (float)(dz * dz);
+    return (unsigned int)(bool)(sub_14056cbd0(&b, target + 1));
+}

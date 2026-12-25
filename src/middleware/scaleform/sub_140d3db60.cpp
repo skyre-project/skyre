@@ -1,0 +1,148 @@
+// name: GFxLoadQueueEntryMT_LoadCSS::GFxLoadQueueEntryMT_LoadCSS  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.643, 3 matched callees agree; declared GFxLoadQueueEntryMT_LoadCSS::GFxLoadQueueEntryMT_LoadCSS(GFxLoadQueueEntry *,GFxMovieRoot *))
+// locals: src: GUESS (confidence: medium) (named from their use)
+#include "types/GFxMovieDefImpl.h"
+#include "types/GFxMovieRoot.h"
+#include "types/GMemoryHeap.h"
+#include "types/Struct_140d3db60.h"
+#include "types/GFxLoadQueueEntryMT_LoadCSS.h"
+#include <intrin.h>
+#include "types/GFxLoadStates.h"
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140d3db60_xFFFFFFFFFFFFFFFCull: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140d3db60_xFFFFFFFFFFFFFFFCull {
+    unsigned char _pad_0[0x8];
+    unsigned char unk08[0x8];  // 08
+};
+}
+
+namespace {
+// Struct_140d3db60_rcx60: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140d3db60_rcx60 {
+    unsigned char _pad_0[0x28];
+    void* unk28;  // 28
+};
+static_assert(sizeof(Struct_140d3db60_rcx60) == 0x30, "Struct_140d3db60_rcx60 layout");
+}
+
+namespace {
+// Struct_140d3db60_v13: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140d3db60_v13 {
+    unsigned long long unk00;           // 00
+    unsigned int unk08;                 // 08
+    unsigned char _pad_C[0x4];
+    unsigned int unk10;                 // 10
+    unsigned int unk14;                 // 14
+    void* unk18;                        // 18
+    unsigned long long unk20;           // 20
+    unsigned long long unk28;           // 28
+    void* unk30;                        // 30
+    unsigned int unk38;                 // 38
+    unsigned char _pad_3C[0x4];
+};
+static_assert(sizeof(Struct_140d3db60_v13) == 0x40, "Struct_140d3db60_v13 layout");
+}
+// Constructs an object: stores fields, allocates a 0x98 and a 0x40 block via MM vtable, wires a refcounted 0x40 object, releases temps.
+extern "C" GMemoryHeap* DAT_143275ae0;
+extern "C" char DAT_141a2add0[];
+extern "C" char DAT_141a2aa40[];
+extern "C" char DAT_141a2adb8[];
+extern "C" char DAT_1418ef390[];
+
+extern "C" unsigned long long* GString_ctor_fc640(unsigned long long* self, unsigned long long* src);  // 140cfc640
+extern "C" void GString_ctor_fc9d0(unsigned long long* s);  // 140cfc9d0
+extern "C" void BSFixedString_Set(unsigned long long* self, const char* str);  // 140cfd440
+extern "C" unsigned char StripFilenameFromPath(unsigned long long* s);  // 140df2d50
+extern "C" void GString_Clear(unsigned long long* s);  // 140cfe280
+extern "C" GFxLoadStates* GFxLoadStates_ctor_f71d0(void* a, void* b, void* c, long long);  // 140df71d0
+extern "C" void* GASValue_ctor_0b700(char* p1, char* p2);  // 140d0b700
+extern "C" void GASValue_dtor(char* a);  // 140d0be30
+extern "C" void RefCountImpl_AddRef(void* p);  // 140cf31e0
+extern "C" void RefCountImpl_Release(void* p);  // 140cf3250
+
+extern "C" unsigned long long* sub_140d3db60(GFxLoadQueueEntryMT_LoadCSS* self, Struct_140d3db60* pqueueEntry, char* pmovieRoot) {
+    unsigned long long v22;
+    char buffer[32];
+    void* unkC0;
+    void* memory;
+    GFxLoadStates* newStates;
+    Struct_140d3db60_v13* styleSheetLoader;
+    void* v18;
+
+    *(void**)&self->pMovieRoot = pmovieRoot;
+    *(void**)&self->pQueueEntry = pqueueEntry;
+    self->pNext = 0;
+    self->pPrev = 0;
+    *(void**)self = DAT_141a2add0;
+    self->pTask = 0;
+    self->pLoadStates = 0;
+
+    memory = GMemory_pGlobalHeap->vtbl->Alloc_A(GMemory_pGlobalHeap, 0x98, 0);
+    if (memory) {
+        GFxMovieRoot* r8 = self->pMovieRoot;
+        Struct_140d3db60_rcx60* rcx60 = (Struct_140d3db60_rcx60*)(void*)r8->pLevel0Def;
+        void* rbx = rcx60->unk28;
+        void* rax = (*(void* (**)(void*))(r8->unk10))(&r8->unk10);
+        newStates = GFxLoadStates_ctor_f71d0(memory, rbx, rax, 0);
+    } else {
+        newStates = 0;
+    }
+    if (self->pLoadStates)
+        RefCountImpl_Release(self->pLoadStates);
+    self->pLoadStates = newStates;
+
+    GString_ctor_fc9d0(&v22);
+    {
+        GFxMovieRoot* r11 = self->pMovieRoot;
+        if (!(void*)r11->pLevel0Movie || (BSFixedString_Set(&v22,
+                                                            (const char*)((void* (*)(GFxMovieDefImpl*))(*(const GFxMovieDefImpl_vtbl**)r11->pLevel0Def)->vfC)(r11->pLevel0Def)),
+                                          !StripFilenameFromPath(&v22))) {
+            GString_Clear(&v22);
+        }
+    }
+
+    styleSheetLoader = (Struct_140d3db60_v13*)GMemory_pGlobalHeap->vtbl->Alloc_A(GMemory_pGlobalHeap, 0x40, 0);
+    if (styleSheetLoader) {
+        GASValue_ctor_0b700(buffer, &pqueueEntry->unkA0);
+        unkC0 = pqueueEntry->unkC0;
+        if (unkC0) {
+            RefCountImpl_AddRef(unkC0);
+            unkC0 = pqueueEntry->unkC0;
+        }
+        GFxLoadStates* loadStates = self->pLoadStates;
+        *(void* volatile*)&styleSheetLoader->unk00 = GRefCountImplCore_vftable;
+        *(void* volatile*)&styleSheetLoader->unk00 = DAT_141a2aa40;
+        styleSheetLoader->unk08 = 1;
+        styleSheetLoader->unk10 = 0x20001;
+        *(void* volatile*)&styleSheetLoader->unk00 = DAT_141a2adb8;
+        styleSheetLoader->unk14 = 0;
+        if (loadStates)
+            RefCountImpl_AddRef(loadStates);
+        styleSheetLoader->unk18 = loadStates;
+        GString_ctor_fc640(&styleSheetLoader->unk20, &v22);
+        GString_ctor_fc640(&styleSheetLoader->unk28, &pqueueEntry->unk10);
+        if (unkC0)
+            RefCountImpl_AddRef(unkC0);
+        styleSheetLoader->unk30 = unkC0;
+        styleSheetLoader->unk38 = 0;
+        if (unkC0)
+            RefCountImpl_Release(unkC0);
+        GASValue_dtor(buffer);
+    } else {
+        styleSheetLoader = 0;
+    }
+
+    if (self->pTask)
+        RefCountImpl_Release(self->pTask);
+    *(void**)&self->pTask = styleSheetLoader;
+
+    v18 = (*(void* (**)(void*, unsigned))(((char*)self->pMovieRoot->unk10) + 0x18))(&self->pMovieRoot->unk10, 0x17);
+    (*(void (**)(void*, void*))(*(char**)v18 + 8))(v18, self->pTask);
+    RefCountImpl_Release(v18);
+
+    if (_InterlockedExchangeAdd((volatile long*)&((Struct_140d3db60_xFFFFFFFFFFFFFFFCull*)(v22 & 0xFFFFFFFFFFFFFFFCull))->unk08[0], -1) == 1)
+        GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)(v22 & 0xFFFFFFFFFFFFFFFCull));
+
+    return (unsigned long long*)self;
+}

@@ -1,0 +1,98 @@
+// name: ReleaseSlotRefs  // src: GUESS (confidence: low) (refcount release loop over 0x18-stride array)
+// Releases refcounted slot entries in a 0x18-stride array at a1+0x20 (count a1+4); optionally frees the array via sub_140cde6a0 under a lock.
+#include "types/MemoryManager.h"
+#include <windows.h>
+#include <intrin.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_1409cdfd0_refHolder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1409cdfd0_refHolder {
+    unsigned char _pad_0[0x8];
+    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1409cdfd0_refHolder) == 0x10, "Struct_1409cdfd0_refHolder layout");
+}
+
+namespace {
+// Struct_1409cdfd0_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1409cdfd0_entry {
+    unsigned char _pad_0[0x8];
+    char* unk08;                        // 08
+    long long unk10;                    // 10
+};
+static_assert(sizeof(Struct_1409cdfd0_entry) == 0x18, "Struct_1409cdfd0_entry layout");
+}
+
+namespace {
+// Struct_1409cdfd0_arrayToFree: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1409cdfd0_arrayToFree {
+    unsigned char _pad_0[0x8];
+    void* unk08;                        // 08
+    long long unk10;                    // 10
+};
+static_assert(sizeof(Struct_1409cdfd0_arrayToFree) == 0x18, "Struct_1409cdfd0_arrayToFree layout");
+}
+
+namespace {
+// Struct_1409cdfd0_slotTable: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1409cdfd0_slotTable {
+    unsigned char _pad_0[0x4];
+    int unk04;                          // 04
+    int unk08;                          // 08
+    int unk0C;                          // 0C
+    unsigned char _pad_10[0x10];
+    void* unk20;  // 20
+};
+static_assert(sizeof(Struct_1409cdfd0_slotTable) == 0x28, "Struct_1409cdfd0_slotTable layout");
+}
+
+extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
+extern "C" void ReleaseAllEntries(void* p);  // 1409cad00
+extern "C" MemoryManager DAT_14369a810;
+extern "C" int DAT_14369ac98;
+
+extern "C" long long sub_1409cdfd0(Struct_1409cdfd0_slotTable* slotTable /* src: GUESS (low) */, long long (*release)(void*, void*) /* src: GUESS (low) */, bool freeArray /* src: GUESS (medium) */) {
+    long long retval = 0;  // src: GUESS (low) (last value returned by the release callback)
+    Struct_1409cdfd0_entry* entry = (Struct_1409cdfd0_entry*)slotTable->unk20;  // src: GUESS (medium) (first 0x18-byte slot)
+    int remaining;  // src: GUESS (medium) (loop counter over slots)
+    if (entry) {
+        remaining = slotTable->unk04;
+        if (remaining) {
+            do {
+                --remaining;
+                if (entry->unk10) {
+                    retval = release(entry, &entry->unk08);
+                    Struct_1409cdfd0_refHolder* refHolder = (Struct_1409cdfd0_refHolder*)entry->unk08;  // src: GUESS (medium) (refcounted object in slot)
+                    entry->unk10 = 0;
+                    if (refHolder) {
+                        retval = (unsigned)_InterlockedExchangeAdd((volatile long*)refHolder, -1);
+                        if ((int)retval == 1) {
+                            // last reference dropped: release the object's entries, then free it
+                            ReleaseAllEntries(&refHolder->unk08);  // ReleaseAllEntries
+                            operator_delete_sized(refHolder, 0x20);
+                        }
+                    }
+                }
+                ++entry;
+            } while (remaining);
+            remaining = slotTable->unk04;
+        }
+        if (freeArray) {
+            Struct_1409cdfd0_arrayToFree* arrayToFree = (Struct_1409cdfd0_arrayToFree*)slotTable->unk20;  // src: GUESS (medium) (slot array base)
+            // one-time init of the memory manager guarded by DAT_14369ac98 (2 = initialised)
+            if (MemoryManager_Instance_uiinitFence != 2)
+                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);  // MemoryManager::OneTimeInit
+            MemoryManager_Instance_cbuffer.Deallocate(arrayToFree, false);  // MemoryManager::Deallocate
+            slotTable->unk04 = 0;
+            remaining = 0;
+            slotTable->unk20 = 0;
+        }
+        slotTable->unk08 = remaining;
+        slotTable->unk0C = remaining;
+    } else {
+        *(long long*)&slotTable->unk04 = 0;
+        slotTable->unk0C = 0;
+    }
+    return retval;  // src: GUESS (low)
+}

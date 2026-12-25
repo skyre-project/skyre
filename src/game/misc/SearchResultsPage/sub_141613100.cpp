@@ -1,0 +1,118 @@
+// name: SearchResultsPage::SetFocusIndex  // src: GUESS (confidence: medium) (swaps focus flag via vtbl+0x78 on old and new item, stores index at self+0x70, updates scroll range )
+// Updates UI menu focus index on a[0x70], dispatches focus-change vtbl calls, and fills the 2-slot float range record at a2.
+#include "types/SearchResultsPage.h"
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_141613100_range_2: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_141613100_range_2 {
+    unsigned char _pad_0[0x14];
+    unsigned char unk14[0x4];  // 14  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_141613100_range_2) == 0x18, "Struct_141613100_range_2 layout");
+}
+// Opaque_1415c1cc0_extraArg: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_1415c1cc0_extraArg;
+
+namespace {
+// Struct_141613100_range: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_141613100_range {
+    float unk00;                        // 00
+    float unk04;                        // 04
+    float unk08;                        // 08
+    int unk0C;                          // 0C
+    float unk10;                        // 10
+    unsigned char _pad_14[0x4];
+};
+static_assert(sizeof(Struct_141613100_range) == 0x18, "Struct_141613100_range layout");
+}
+
+namespace {
+// Struct_141613100_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_141613100_self {
+    unsigned char _pad_0[0x58];
+    long long unk58;                    // 58
+    long long unk60;                    // 60
+    unsigned char _pad_68[0x8];
+    int unk70;  // 70
+    unsigned char _pad_74[0x4];
+    int unk78;                          // 78
+    float unk7C;                        // 7C
+    unsigned char _pad_80[0x4];
+    float unk84;                        // 84
+    float unk88;                        // 88
+    int unk8C;                          // 8C
+};
+static_assert(sizeof(Struct_141613100_self) == 0x90, "Struct_141613100_self layout");
+}
+
+// self stays a byte-offset char* here: the fields at 0x70 and 0x78+ are accessed with mixed int/float/pointer widths that the header types don't match.
+extern "C" void sub_1415c1cc0(unsigned int code, const void* a2, void* a3, void* a4);
+extern "C" char DAT_141b58fa0[];
+
+extern "C" unsigned long long sub_141613100(Struct_141613100_self* self /* src: GUESS (medium) */, Struct_141613100_range* range /* src: GUESS (medium) */, int focusIndex /* src: GUESS (medium) */) {
+    unsigned long long retval = *(long long*)&self->unk70;  // src: GUESS (medium)
+    if (focusIndex != self->unk70) {
+        if (self->unk70 >= 0) {
+            long long itemsBegin = self->unk58;  // src: GUESS (medium)
+            if ((unsigned long long)self->unk70 < (unsigned long long)((self->unk60 - itemsBegin) >> 3)) {
+                void* focused = *(void**)(itemsBegin + 8 * (long long)self->unk70);  // src: GUESS (medium)
+                (*(void (**)(void*, int))(*(char**)focused + 0x78))(focused, 0);
+            }
+        }
+        self->unk70 = focusIndex;
+        sub_1415c1cc0(3u, str_UIMenuFocus_copy2, 0, 0);
+        if (self->unk70 >= 0) {
+            long long itemsBegin2 = self->unk58;  // src: GUESS (medium)
+            unsigned long long index = self->unk70;  // src: GUESS (medium)
+            if (index < (unsigned long long)((self->unk60 - itemsBegin2) >> 3)) {
+                void* focused2 = *(void**)(itemsBegin2 + 8 * index);  // src: GUESS (medium)
+                (*(void (**)(void*, bool))(*(char**)focused2 + 0x78))(focused2, true);
+            }
+        }
+        retval = (unsigned long long)(unsigned int)self->unk78;
+        float step = self->unk7C;  // src: GUESS (medium)
+        float pos = (float)(self->unk78) * step + range->unk08;  // src: GUESS (medium)
+        if (pos >= self->unk88) {
+            int diff = self->unk78 - self->unk8C;  // src: GUESS (low)
+            retval = (unsigned long long)(unsigned int)diff;
+            float rangeLo = range->unk00;  // src: GUESS (low)
+            float rangeHi = -((float)diff * step) - 50.0f;  // src: GUESS (low)
+            float tail = 0.25f;  // src: GUESS (low)
+            float newLo;  // src: GUESS (low)
+            if (rangeLo == rangeHi) {
+                tail = 0.0f;
+                newLo = rangeHi;
+            } else {
+                newLo = rangeLo;
+            }
+            range->unk00 = newLo;
+            range->unk04 = rangeLo;
+            range->unk08 = rangeHi;
+            range->unk10 = tail;
+            range->unk0C = 1;
+            *(long long*)((Struct_141613100_range_2*)range)->unk14 = 0;
+        }
+        if (pos <= self->unk84) {
+            float lo2 = range->unk00;  // src: GUESS (low)
+            int diff2 = self->unk78 - self->unk8C + 2;  // src: GUESS (low)
+            retval = (unsigned long long)(unsigned int)diff2;
+            float hi2 = -((float)diff2 * self->unk7C) - 50.0f;  // src: GUESS (low)
+            float tail2 = 0.25f;  // src: GUESS (low)
+            float newLo2;  // src: GUESS (low)
+            if (lo2 == hi2) {
+                tail2 = 0.0f;
+                newLo2 = hi2;
+            } else {
+                newLo2 = lo2;
+            }
+            range->unk00 = newLo2;
+            range->unk04 = lo2;
+            range->unk08 = hi2;
+            range->unk10 = tail2;
+            range->unk0C = 1;
+            *(long long*)((Struct_141613100_range_2*)range)->unk14 = 0;
+        }
+    }
+    return retval;  // src: GUESS (low)
+}

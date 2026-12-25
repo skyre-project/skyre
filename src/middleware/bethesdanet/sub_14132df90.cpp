@@ -1,0 +1,65 @@
+// name: BSTArray_DestroyElements_AndForEach_14132df90  // src: GUESS (confidence: low) (empties the array of the answer, then calls the platform with a function that fills it; 5 when the platform is off)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// Clears the holder's element vtables, gates on sub_141252f90, then dispatches a func_impl through vfunc +0x68.
+
+namespace {
+// Struct_14132df90_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14132df90_a1 {
+    unsigned char _pad_0[0x8];
+    char* unk08;  // 08
+};
+static_assert(sizeof(Struct_14132df90_a1) == 0x10, "Struct_14132df90_a1 layout");
+}
+
+namespace {
+// Struct_14132df90_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14132df90_a2 {
+    char* unk00;  // 00
+    unsigned char _pad_8[0x8];
+    unsigned int unk10;  // 10
+    unsigned char _pad_14[0x4];
+};
+static_assert(sizeof(Struct_14132df90_a2) == 0x18, "Struct_14132df90_a2 layout");
+}
+extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
+extern "C" char BSPlatform_BSBethesdaPlatform_IsAvailable(char* self);  // 141252f90
+extern "C" unsigned BSPlatform_BSAsyncRequestMap_Wait(unsigned long long key);  // 1412b2be0
+extern "C" char DAT_141aefbe0[];
+
+namespace {
+struct FuncImplNoAlloc {
+    void* vt;
+    char* a;
+    unsigned* r;
+};
+}
+
+extern "C" unsigned sub_14132df90(Struct_14132df90_a1* a1, Struct_14132df90_a2* object /* src: GUESS (low) */) {
+    char* unk00 = object->unk00;
+    unsigned result = 2;
+    if (unk00) {
+        unsigned unk10 = object->unk10;
+        if (unk10) {
+            unsigned long long remaining = unk10;
+            do {
+                (*(void (**)(void*, unsigned))(*(char**)unk00 + 0))(unk00, 0);
+                unk00 += 0x198;
+                --remaining;
+            } while (remaining);
+        }
+        BSTArrayHeapAllocator_Deallocate((void**)object);
+        object->unk10 = 0;
+    }
+    if (!BSPlatform_BSBethesdaPlatform_IsAvailable(a1->unk08))
+        return 5;
+    alignas(8) unsigned char f_ff[0x40];  // frame_fix: retail frame object v11 (f), class 25
+    typedef FuncImplNoAlloc f_ff_t;
+    f_ff_t& f = *reinterpret_cast<f_ff_t*>(f_ff + 0x0);
+    f.vt = DAT_141aefbe0;
+    f.a = (char*)object;
+    f.r = &result;
+    *(void**)((char*)&f + 0x38) = &f;  // frame_fix: std::function _Impl -> its own storage
+    unsigned long long v8 = (*(unsigned long long (**)(char*, void*))(*(char**)a1 + 0x68))((char*)a1, &f);
+    BSPlatform_BSAsyncRequestMap_Wait(v8);
+    return result;
+}

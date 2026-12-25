@@ -1,0 +1,34 @@
+// GVClass_141a2fcd0 -- Scaleform class: a Scaleform class without RTTI, found by its use: the objects vtable 141a2fcd0 is stored in;
+// fields as its 10-slot vtable's functions and constructors access `this` (unk<offset>), sizeof is the known prefix. Placeholder name: the vtable address.
+// First generated from CommonLib-based layout data; hand-maintained since
+#pragma once
+#include <stddef.h>
+#include <stdint.h>
+#include "types/_nested.h"
+#include "types/_hk.h"
+
+struct GVClass_141a2fcd0;
+
+struct GVClass_141a2fcd0_vtbl {
+    /* 000 */ void* vf0;
+    /* 001 */ void* vf1;
+    /* 002 */ void* vf2;
+    /* 003 */ void* vf3;
+    /* 004 */ void* vf4;
+    /* 005 */ void* vf5;
+    /* 006 */ void* vf6;
+    /* 007 */ void* vf7;
+    /* 008 */ void* vf8;
+    /* 009 */ void* vf9;
+};
+static_assert(sizeof(GVClass_141a2fcd0_vtbl) == 0x50, "GVClass_141a2fcd0 vtable");
+
+struct GVClass_141a2fcd0 {
+    union {
+    void* __vftable;                          // 00
+    const GVClass_141a2fcd0_vtbl* vtbl;
+    };
+};
+
+static_assert(sizeof(GVClass_141a2fcd0) == 0x8, "GVClass_141a2fcd0 layout");
+static_assert(offsetof(GVClass_141a2fcd0, __vftable) == 0x00, "GVClass_141a2fcd0 layout");

@@ -1,0 +1,406 @@
+// name: GFxShapeBase::PointInShape<GFxPathData>  // src: GUESS (confidence: medium) (counts the crossings of a ray with the filled paths and tests the point against the widened lines)
+// sub_140e22050: shape point hit test (fill: crossing count over the packed path stream; strokes: stroke the paths
+// with the stroke styles of vfunc +0x50 and test the result). Returns true on a hit. Mouse hit tests of menu
+// buttons go through here (trapping stub on the play-test 2026-11-21: Tween menu buttons not clickable).
+// From the fk09 draft, checked block by block against the retail asm (stack records at retail's rsp+0x68 / rbp-0x60).
+#include "types/GFxPathData__PathsIterator.h"
+#include "types/GMemoryHeap.h"
+#include <stdint.h>
+#include <stddef.h>
+#include <intrin.h>
+#include "global_names.h"  // global names
+#include "array_element.h"
+
+namespace {
+// Struct_140e22050_unk18_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140e22050_unk18_el {
+    unsigned char unk00[0x8];  // 00
+};
+}
+
+namespace {
+// Struct_140e22050_unk98: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140e22050_unk98 {
+    unsigned char _pad_0[0x8];
+    unsigned int unk08;  // 08
+};
+}
+
+namespace {
+// Struct_140e22050_unk90_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140e22050_unk90_el {
+    unsigned char unk00[0x20];  // 00
+};
+}
+
+namespace {
+// Struct_140e22050_pageBase: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140e22050_pageBase {
+    unsigned char _pad_0[0x8];
+    int unk08;  // 08
+};
+static_assert(sizeof(Struct_140e22050_pageBase) == 0xC, "Struct_140e22050_pageBase layout");
+}
+
+namespace {
+// Struct_140e22050_pathEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140e22050_pathEntry {
+    unsigned char _pad_0[0x18];
+    int unk18;  // 18
+};
+static_assert(sizeof(Struct_140e22050_pathEntry) == 0x1C, "Struct_140e22050_pathEntry layout");
+}
+
+namespace {
+// Struct_140e22050_style: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140e22050_style {
+    unsigned char _pad_0[0x8];
+    unsigned short unk08;  // 08
+    unsigned char _pad_A[0xE];
+    unsigned short unk18;  // 18
+    unsigned char _pad_1A[0x2];
+    unsigned int unk1C;  // 1C
+};
+static_assert(sizeof(Struct_140e22050_style) == 0x20, "Struct_140e22050_style layout");
+}
+
+namespace {
+// Struct_140e22050_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140e22050_arr {
+    unsigned long long unk00;           // 00
+    unsigned long long unk08;           // 08
+    unsigned char _pad_10[0x8];
+    unsigned long long unk18;  // 18
+};
+static_assert(sizeof(Struct_140e22050_arr) == 0x20, "Struct_140e22050_arr layout");
+}
+
+namespace {
+// Struct_140e22050_helper: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140e22050_helper {
+    unsigned char _pad_0[0x10];
+    float unk10;                        // 10
+    float unk14;                        // 14
+    unsigned int unk18;                 // 18
+    unsigned int unk1C;                 // 1C
+    unsigned int unk20;                 // 20
+    unsigned int unk24;                 // 24
+    unsigned char _pad_28[0x28];
+    float unk50;  // 50
+    unsigned char _pad_54[0x4];
+    unsigned char unk58[0x20];          // 58  src: SHAPE (embedded object: address only)
+    unsigned int unk78;                 // 78
+    unsigned char _pad_7C[0x14];
+    unsigned long long unk90;           // 90
+    unsigned long long unk98;           // 98
+    unsigned char _pad_A0[0x20];
+    unsigned char unkC0[0x8];  // C0  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140e22050_helper) == 0xC8, "Struct_140e22050_helper layout");
+}
+
+namespace {
+// Struct_140e22050_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140e22050_p {
+    unsigned char unk00;                // 00
+    char unk01;                         // 01
+    char unk02;                         // 02
+    char unk03;                         // 03
+    unsigned char unk04[0x4];           // 04  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140e22050_p) == 0x8, "Struct_140e22050_p layout");
+}
+
+namespace {
+// Struct_140e22050_v6: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140e22050_v6 {
+    unsigned char _pad_0[0x8];
+    void* unk08;                        // 08
+    void* unk10;                        // 10
+    unsigned char _pad_18[0x8];
+    unsigned short unk20;  // 20
+    unsigned char _pad_22[0x6];
+    unsigned int unk28;                 // 28
+    unsigned int unk2C;                 // 2C
+};
+static_assert(sizeof(Struct_140e22050_v6) == 0x30, "Struct_140e22050_v6 layout");
+}
+
+namespace {
+struct RefCountObj;
+struct DecodeState {  // retail rsp+0x68 .. rsp+0xa0
+    void* unk00;
+    uint32_t curEdge;                   // +0x08
+    uint32_t numEdges;                  // +0x0c
+    int32_t startX;                     // +0x10
+    int32_t startY;                     // +0x14
+    void* unk18;
+    char* nextPos0;                     // +0x20
+    char* nextPos1;                     // +0x28
+    float mul;                          // +0x30
+    uint32_t pad34;
+};
+static_assert(sizeof(DecodeState) == 0x38, "decoder state");
+static_assert(offsetof(DecodeState, mul) == 0x30, "decoder state");
+struct DecodeOut {  // retail rbp-0x60 .. rbp-0x48
+    float cx;
+    float cy;
+    float ax;
+    float ay;
+    char isCurve;  // +0x10
+    char pad11[7];
+};
+static_assert(sizeof(DecodeOut) == 0x18, "edge record");
+struct PathContainer;
+}
+
+extern "C" GMemoryHeap* DAT_143275ae0;
+
+extern "C" void GRefCountNTSImpl_Release(RefCountObj* self);  // 140cf3270
+extern "C" void GFxScale9GridInfo_Scale9Grid_TransformPoint(float* a1, float* x, float* y);  // 140deefe0
+extern "C" void* GFxPathData_EdgesIterator_ctor(void* a1, GFxPathData__PathsIterator* a2);  // 140e24520
+extern "C" char* GFxRenderGenStroker_ctor(char* a1);  // 140e247d0
+extern "C" unsigned char GFxShape_CheckCurveCrossing(float x0, float y0, float x1, float y1, float x2, float y2, float px, float py);  // 140e26a70
+extern "C" char GFxPathData_PathsIterator_EdgesIterator_GetEdge(DecodeState* s, DecodeOut* out, char half);  // 140e27bd0
+extern "C" short GFxPathData_PathsIterator_SkipComplex(void* a1);  // 140e2bc10
+extern "C" unsigned long long GArrayPagedBase_allocatePage_2bf20(void* a1, unsigned long long a2);  // 140e2bf20
+extern "C" long long GCompoundShape_AddCurve(long long* a1, float a2, float a3, float a4, float a5);  // 140e62780
+extern "C" long long GCompoundShape_BeginPath_629a0(long long a1, int a2, int a3, int a4, float a5, float a6);  // 140e629a0
+extern "C" unsigned int GCompoundShape_ctor(char* a);  // 140e62ae0
+extern "C" bool GCompoundShape_PointInShape(const PathContainer* a1, float x, float y, bool nonZero);  // 140e630a0
+extern "C" void sub_140e636a0(float* a1, float a2);
+extern "C" void sub_140e84130(void* stroker, void* srcPath, void* dstPath, bool closed);
+
+extern "C" bool sub_140e22050(char* a1, Struct_140e22050_v6* a2, float* a3, float a4, float a5) {
+    uint32_t numStrokeStyles = 0;
+    GFxPathData__PathsIterator* v6 = (GFxPathData__PathsIterator*)a2;
+    char* strokeStyles = (*(char* (**)(char*, uint32_t*))(*(uintptr_t*)a1 + 0x50))(a1, &numStrokeStyles);
+
+    bool testStrokes;
+    if (numStrokeStyles != 0 && (a1[0x38] & 0x40) != 0)
+        testStrokes = true;
+    else
+        testStrokes = false;
+
+    uint32_t curPath = v6->CurIndex;
+    uint32_t numPaths = (v6->Count);
+    Struct_140e22050_helper* helper = nullptr;
+    int inside = 0;
+
+    if (curPath < numPaths) {
+        do {
+            Struct_140e22050_p* p = (Struct_140e22050_p*)v6->CurPathsPtr;
+            uint8_t b = p->unk00;
+            if ((b & 7) != 0) {
+                uint32_t f0, f1, ls;
+                if ((b & 1) != 0 || ((b & 6) == 2)) {
+                    f0 = (uint8_t)p->unk01;
+                    f1 = (uint8_t)p->unk02;
+                    ls = (uint8_t)p->unk03;
+                } else if ((b & 6) == 4) {
+                    uint16_t* w = (uint16_t*)((uintptr_t)&p->unk02 & ~(uintptr_t)1);
+                    f0 = w[0];
+                    f1 = w[1];
+                    ls = w[2];
+                } else {
+                    uint32_t* d = (uint32_t*)((uintptr_t)&p->unk04 & ~(uintptr_t)3);
+                    f0 = d[0];
+                    f1 = d[1];
+                    ls = d[2];
+                }
+
+                if (ls == 0 && (f0 == 0) == (f1 == 0)) {
+                    GFxPathData_PathsIterator_SkipComplex(v6);
+                } else {
+                    DecodeState dec;
+                    GFxPathData_EdgesIterator_ctor(&dec, v6);
+                    float x0 = (float)dec.startX * dec.mul;
+                    float y0 = (float)dec.startY * dec.mul;
+                    if (a3)
+                        GFxScale9GridInfo_Scale9Grid_TransformPoint(a3, &x0, &y0);
+
+                    if (testStrokes && ls != 0) {
+                        if (!helper) {
+                            char* mem = (char*)GMemory_pGlobalHeap->vtbl->Alloc_A(GMemory_pGlobalHeap, 0x130, 0);
+                            if (mem)
+                                helper = (Struct_140e22050_helper*)GFxRenderGenStroker_ctor(mem);
+                            else
+                                helper = nullptr;
+                            sub_140e636a0(&helper->unk50, 20.0f);
+                            sub_140e636a0((float*)&helper->unkC0, helper->unk50);
+                        }
+                        GCompoundShape_BeginPath_629a0((long long)&helper->unk50, -1, -1, ls - 1, x0, y0);
+                    }
+
+                    if (dec.curEdge < dec.numEdges) {
+                        int f0Zero = (f0 == 0);
+                        int f1Zero = (f1 == 0);
+                        do {
+                            DecodeOut out;
+                            GFxPathData_PathsIterator_EdgesIterator_GetEdge(&dec, &out, 0);
+                            if (a3)
+                                GFxScale9GridInfo_Scale9Grid_TransformPoint(a3, &out.ax, &out.ay);
+
+                            float yLow = y0;
+                            float outAy = out.ay;
+                            float xLow = x0;
+                            float yHigh = outAy;
+                            float outAx = out.ax;
+                            float xHigh = outAx;
+                            if (yLow > yHigh) {
+                                xLow = xHigh;
+                                yLow = yHigh;
+                                xHigh = x0;
+                                yHigh = y0;
+                            }
+
+                            char isCurve = out.isCurve;
+                            if (isCurve) {
+                                if (a3) {
+                                    GFxScale9GridInfo_Scale9Grid_TransformPoint(a3, &out.cx, &out.cy);
+                                    isCurve = out.isCurve;
+                                    outAy = out.ay;
+                                    outAx = out.ax;
+                                }
+                                if (f0Zero != f1Zero &&
+                                    GFxShape_CheckCurveCrossing(xLow, yLow, out.cx, out.cy, xHigh, yHigh, a4, a5)) {
+                                    inside ^= 1;
+                                }
+                            } else {
+                                if (f0Zero != f1Zero &&
+                                    a5 >= yLow && yHigh > a5 &&
+                                    ((a4 - xHigh) * (yHigh - yLow) - (xHigh - xLow) * (a5 - yHigh)) > 0.0f) {
+                                    inside ^= 1;
+                                }
+                            }
+
+                            if (testStrokes && ls != 0) {
+                                if (isCurve) {
+                                    GCompoundShape_AddCurve((long long*)&helper->unk50, out.cx, out.cy, outAx, outAy);
+                                } else {
+                                    Struct_140e22050_arr* arr = (Struct_140e22050_arr*)&helper->unk58;
+                                    uint64_t sz = arr->unk00;
+                                    uint64_t page = sz >> 8;
+                                    if (page >= arr->unk08) {
+                                        GArrayPagedBase_allocatePage_2bf20(arr, page);
+                                        sz = arr->unk00;
+                                    }
+                                    float* slot = (float*)&((Struct_140e22050_unk18_el*)(((uintptr_t*)arr->unk18)[page]))[(uint8_t)sz];
+                                    slot[0] = outAx;
+                                    slot[1] = outAy;
+                                    arr->unk00++;
+                                    (*(uint32_t*)&((Struct_140e22050_unk98*)helper->unk98)->unk08)++;
+                                }
+                                outAx = out.ax;
+                                outAy = out.ay;
+                            }
+                            x0 = outAx;
+                            y0 = outAy;
+                        } while (dec.curEdge < dec.numEdges);
+                        v6 = (GFxPathData__PathsIterator*)a2;
+                    }
+
+                    char* nextP = dec.nextPos0 ? dec.nextPos0 : dec.nextPos1;
+                    Struct_140e22050_pageBase* pageBase = (Struct_140e22050_pageBase*)((char*)v6->Paths - v6->Paths_PathsPageOffset);
+                    (*(unsigned int*)&v6->CurIndex)++;
+                    v6->CurPathsPtr = nextP;
+                    if ((nextP - (char*)pageBase - 0x0C) >= (ptrdiff_t)pageBase->unk08) {
+                        char* nextBlock = *(char**)pageBase;
+                        char* newP = nextBlock ? (nextBlock + 0x0C) : nullptr;
+                        v6->CurPathsPtr = newP;
+                        if (nextBlock) {
+                            *(void**)&v6->Paths = newP;
+                            v6->Paths_PathsPageOffset = (uintptr_t)newP - (uintptr_t)nextBlock;
+                        }
+                    }
+                }
+            } else {
+                if (inside)
+                    goto hit;
+                if (curPath < numPaths) {
+                    char* nextP = &p->unk01;
+                    Struct_140e22050_pageBase* pageBase = (Struct_140e22050_pageBase*)v6->Paths;
+                    v6->CurPathsPtr = nextP;
+                    v6->CurIndex = curPath + 1;
+                    pageBase = (Struct_140e22050_pageBase*)((char*)pageBase - v6->Paths_PathsPageOffset);
+                    if ((nextP - (char*)pageBase - 0x0C) >= (ptrdiff_t)pageBase->unk08) {
+                        char* nextBlock = *(char**)pageBase;
+                        char* newP = nextBlock ? (nextBlock + 0x0C) : nullptr;
+                        v6->CurPathsPtr = newP;
+                        if (nextBlock) {
+                            *(void**)&v6->Paths = newP;
+                            v6->Paths_PathsPageOffset = (uintptr_t)newP - (uintptr_t)nextBlock;
+                        }
+                    }
+                }
+                inside = 0;
+            }
+            curPath = v6->CurIndex;
+            numPaths = (v6->Count);
+        } while (curPath < numPaths);
+
+        if (inside)
+            goto hit;
+
+        if (helper) {
+            uint32_t i = 0;
+            if (helper->unk78 > 0) {
+                do {
+                    Struct_140e22050_pathEntry* pathEntry = (Struct_140e22050_pathEntry*)ARRAY_ELEMENT(Struct_140e22050_unk90_el, (*(char**)((uintptr_t)helper->unk90 + ((uintptr_t)(i >> 6) * 8))), (i & 0x3F));
+                    Struct_140e22050_style* style = &((Struct_140e22050_style*)strokeStyles)[(ptrdiff_t)pathEntry->unk18];
+                    float w = style->unk08;
+                    float halfW = ((20.0f > w) ? 20.0f : w) * 0.5f;
+                    helper->unk10 = halfW;
+                    if (0.0f > halfW)
+                        halfW = -halfW;
+                    helper->unk14 = halfW;
+
+                    uint16_t flags = style->unk18;
+                    uint32_t joinMode;
+                    if ((flags & 0x30) == 0x10)
+                        joinMode = 4;
+                    else
+                        joinMode = ((flags & 0x30) == 0x20) ? 0 : 3;
+                    helper->unk18 = joinMode;
+
+                    uint32_t startCap;
+                    if ((flags & 0xC0) == 0x40)
+                        startCap = 0;
+                    else if ((flags & 0xC0) == 0x80)
+                        startCap = 1;
+                    else
+                        startCap = 2;
+                    helper->unk1C = startCap;
+
+                    uint32_t endCap;
+                    uint16_t endFlags = (flags >> 2) & 0xC0;
+                    if (endFlags == 0x40)
+                        endCap = 0;
+                    else if (endFlags == 0x80)
+                        endCap = 1;
+                    else
+                        endCap = 2;
+                    helper->unk20 = endCap;
+
+                    if ((*(uint8_t*)&style->unk18 & 0x30) == 0x20)
+                        helper->unk24 = style->unk1C;
+
+                    GCompoundShape_ctor((char*)&helper->unkC0);
+                    sub_140e84130(&helper->unk10, pathEntry, &helper->unkC0, true);
+                    if (GCompoundShape_PointInShape((const PathContainer*)&helper->unkC0, a4, a5, true))
+                        goto hit;
+                    ++i;
+                } while (i < helper->unk78);
+            }
+        }
+    }
+
+    if (helper)
+        GRefCountNTSImpl_Release((RefCountObj*)helper);
+    return false;
+
+hit:
+    if (helper)
+        GRefCountNTSImpl_Release((RefCountObj*)helper);
+    return true;
+}

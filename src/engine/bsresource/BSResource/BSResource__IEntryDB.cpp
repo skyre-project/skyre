@@ -1,0 +1,155 @@
+// BSResource__IEntryDB: the methods of the class, one per function of the original (docs/code-layout.md).
+// Layout: types/BSResource__IEntryDB.h
+#include "types/BSResource__IEntryDB.h"
+#include <intrin.h>
+#include "types/Struct_140ec9c20.h"
+
+namespace {
+// Struct_140ecd7c0_this_el: the fields this code uses; src: SHAPE (3 accesses, class not known)
+struct Struct_140ecd7c0_this_el {
+    unsigned char _pad_0[0x8];
+    int unk08;                          // 08
+    unsigned char _pad_C[0xC];          // 0C
+};
+}
+
+namespace {
+// Struct_140ecd450_entries: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140ecd450_entries {
+    unsigned char _pad_0[0xC0];
+    unsigned int unkC0;  // C0
+};
+static_assert(sizeof(Struct_140ecd450_entries) == 0xC4, "Struct_140ecd450_entries layout");
+}
+
+namespace {
+// Struct_140ecd7c0_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140ecd7c0_slot {
+    int unk00;  // 00
+    unsigned char _pad_4[0x4];
+    long long unk08;                    // 08
+    long long unk10;                    // 10
+};
+static_assert(sizeof(Struct_140ecd7c0_slot) == 0x18, "Struct_140ecd7c0_slot layout");
+}
+extern "C" char vtbl_141a440d0[];
+extern "C" void InitEmptyBucketSlot(void*);  // 140ecdd80
+extern "C" void EmptyElementDestructor_cdda0(void*);  // 140ecdda0
+#include <stdint.h>
+#include "global_names.h"  // global names
+extern "C" void EHVectorConstructorIterator(void*, unsigned long long, unsigned long long, void (*)(void*), void (*)(void*));  // 1415a7fc4
+extern "C" void CRT_EHVectorDestructorIterator(void* ptr, size_t size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
+extern "C" __declspec(dllimport) void Sleep(unsigned long ms);
+namespace {
+__forceinline void spin_lock(volatile long* lk) {
+    while (_InterlockedCompareExchange(lk, 1L, 0L) != 0L) {
+        Sleep(0);
+    }
+}
+}
+extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
+extern "C" char* sub_140ec7ef0(void*);
+extern "C" void sub_140ec7f60(void*);
+extern "C" char sub_140ec8eb0(void*, void*);
+namespace {
+struct Helper {
+    char b[0xc0];
+    Helper() { sub_140ec7ef0(b); }
+    ~Helper() { sub_140ec7f60(b); }
+};
+}
+extern "C" __declspec(dllimport) unsigned long GetCurrentThreadId(void);
+extern "C" unsigned long DAT_14331b508;
+
+// sub_140ecd450  name: IEntryDB::IEntryDB  // src: GUESS (confidence: high) (sets vtable at self, builds 8-element array at +8 with ctor/dtor pair, clears +0xc8, returns this)
+// sub_140ecd450 -- BSResource::IEntryDB constructor: set vtable, construct the 8 x 0x18-byte entries at +8 with sub_140ecdd80 (dtor sub_140ecdda0 for unwinding), clear the dword at +0xc8; returns this.
+BSResource__IEntryDB* BSResource__IEntryDB::IEntryDB() {
+    SKD_FN(140ecd450);
+    *((void**)this) = vtbl_141a440d0;
+    Struct_140ecd450_entries* entries = (Struct_140ecd450_entries*)&((BSResource__IEntryDB*)((void**)this))->postFlushNotifyQueue;  // src: GUESS (medium) (entry array starting at +8)
+    EHVectorConstructorIterator(entries, 0x18, 8, InitEmptyBucketSlot, EmptyElementDestructor_cdda0);
+    entries->unkC0 = 0;
+    return this;
+}
+
+// sub_140ecd4c0  name: BSResource::IEntryDB::~IEntryDB  // src: GUESS (confidence: medium) (sets IEntryDB vtable, then destroys the 8 x 0x18-byte entry array at +8)
+// sub_140ecd4c0 -- BSResource::IEntryDB destructor body: set vtable, destroy the 8 x 0x18-byte entries at +8 via sub_140ecdda0.
+void BSResource__IEntryDB::Destruct_140ecd4c0() {
+    SKD_FN(140ecd4c0);
+    try {
+        *((void**)this) = vtbl_141a440d0;
+        CRT_EHVectorDestructorIterator((void**)this + 1, 0x18, 8, EmptyElementDestructor_cdda0);
+    } catch (...) { throw; }
+}
+
+// sub_140ecd7c0  name: BSResource::IEntryDB::FlushLoads  // src: FO4_PDB (?FlushLoads@IEntryDB@BSResource@@QEAAIPEAUNotifyLoadDone@12@I@Z, matched within its source file (tools: small pool), confidence: medium: score 10.2, gap 4.7)
+// sub_140ecd7c0 -- flush-and-move: calls vtbl[4](self), then while (count from param2 down to
+// param3) moves one 0x18-byte ring slot's pending list onto the ready ring at index self[0xc8].
+// Each slot is guarded by a spin-lock dword at its +0 (CAS 0->1, Sleep(0) on contention).
+void BSResource__IEntryDB::sub_140ecd7c0(unsigned int count /* src: GUESS (low) */, unsigned int floor /* src: GUESS (low) */) {
+    SKD_FN(140ecd7c0);
+    this->DoMergeLoadsFromTo();
+    if (floor < count) {
+        unsigned long long readyIndex = this->unkC8;  // src: GUESS (medium) ready-ring index at this+0xC8
+        int remaining = count - floor;  // src: GUESS (medium) slots left to process
+        unsigned long long slotIndex = readyIndex;  // src: GUESS (medium) ring cursor, advanced per slot
+        while (remaining != 0) {
+            long long nextPending = 0;  // src: GUESS (medium) next pointer taken from the pending list
+            --remaining;
+            slotIndex = (unsigned int)((int)slotIndex + 1) & 7u;
+            Struct_140ecd7c0_slot* slot = (Struct_140ecd7c0_slot*)&((Struct_140ecd7c0_this_el*)((long long*)this))[slotIndex].unk08;  // src: GUESS (medium) 0x18-byte ring slot, lock at +0
+            spin_lock((volatile long*)slot);
+            long long pendingHead = slot->unk08;  // src: GUESS (medium) pending list head
+            long long moved = nextPending;  // src: GUESS (medium) list to splice onto the ready ring
+            if (pendingHead != 0) {
+                nextPending = slot->unk10;
+                slot->unk10 = (long long)&slot->unk08;
+                slot->unk08 = 0;
+                moved = pendingHead;
+            }
+            slot->unk00 = 0;
+            if (pendingHead != 0 && moved != 0) {
+                spin_lock((volatile long*)&((Struct_140ecd7c0_this_el*)((long long*)this))[readyIndex].unk08);
+                *(long long*)((long long*)this)[readyIndex * 3 + 3] = moved;
+                ((long long*)this)[readyIndex * 3 + 3] = nextPending;
+                *(volatile long*)&((Struct_140ecd7c0_this_el*)((long long*)this))[readyIndex].unk08 = 0;
+            }
+        }
+    }
+}
+
+// sub_140ecddb0  name: BSResource::IEntryDB::~IEntryDB  // src: GUESS (confidence: medium) (resets vtable, destroys 8-element array at +8, frees 0xd0 bytes when flag bit 0 set)
+// sub_140ecddb0: scalar deleting destructor of BSResource::IEntryDB (0xd0 bytes): resets the
+// vtable, runs the destructor of the 8-element slot array at +8 (0x18-byte elements), then
+// frees the object when bit 0 of the flags is set.
+BSResource__IEntryDB* BSResource__IEntryDB::Destruct_140ecddb0(unsigned flags /* src: GUESS (medium) */) {
+    SKD_FN(140ecddb0);
+    try {
+        ((void**)this)[0] = vtbl_141a440d0;
+        CRT_EHVectorDestructorIterator((void**)this + 1, 0x18, 8, &EmptyElementDestructor_cdda0);
+        if (flags & 1)
+            operator_delete_sized(this, 0xd0);
+    } catch (...) {
+        throw;
+    }
+    return this;
+}
+
+// sub_140ecd760  name: BSResource::IEntryDB::ExistsIn  // src: FO4_PDB (BSResource::IEntryDB::ExistsIn, grow rv6 G1)
+// sub_140ecd760 -- construct a stack helper object (ctor sub_140ec7ef0 / dtor sub_140ec7f60), run its
+// member operation sub_140ec8eb0(helper+8, b) and return the result.
+char BSResource__IEntryDB::ExistsIn(Struct_140ec9c20* b) {
+    SKD_FN(140ecd760);
+    void* a = (void*)this;
+    Helper h;
+    char r = sub_140ec8eb0(h.b + 8, b);
+    return r;
+}
+
+// sub_140ecdb80  name: BSResource::IEntryDB::QIsPrimaryLoadingThread  // src: FO4_PDB (BSResource::IEntryDB::QIsPrimaryLoadingThread, exact hash of the masked bytes, unique on both sides)
+// sub_140ecdb80 -- returns whether the current thread is the owning thread (GetCurrentThreadId == DAT).
+// static
+bool BSResource__IEntryDB::QIsPrimaryLoadingThread() {
+    SKD_FN(140ecdb80);
+    return GetCurrentThreadId() == BSResource_IEntryDB_uiPrimaryLoadingThreadID;
+}

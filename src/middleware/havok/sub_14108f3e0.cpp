@@ -1,0 +1,104 @@
+// name: hkLimitedHingeConstraintCinfo::LoadBinary  // src: LE_MAP (by vtable slot, confidence: high: slot 0x2 of hkConstraintCinfo; the LE vtable of the class has the same number of slots and this function there; 10 of 10 other sourced functions in this slot have the name)
+// sub_14108f3e0: size-gated buffer refresh + coefficient scaling on a per-object record, finishes via sub_140aa4160.
+#include "types/hkLimitedHingeConstraintCinfo.h"
+#include "types/NiStream.h"
+#include "types/NiBinaryStream.h"
+#include "types/BSStream.h"
+#include <windows.h>
+#include <intrin.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_14108f3e0_rdi: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14108f3e0_rdi {
+    unsigned char _pad_0[0x30];
+    unsigned char unk30[0x30];          // 30  src: SHAPE (embedded object: address only)
+    unsigned char unk60[0x10];          // 60  src: SHAPE (embedded object: address only)
+    unsigned char unk70[0x30];          // 70  src: SHAPE (embedded object: address only)
+    unsigned char unkA0[0x22];          // A0  src: SHAPE (embedded object: address only)
+    unsigned char unkC2[0x1E];          // C2  src: SHAPE (embedded object: address only)
+    float unkE0;                        // E0
+    unsigned char _pad_E4[0x4];
+    unsigned char unkE8[0x4];           // E8  src: SHAPE (embedded object: address only)
+    unsigned char unkEC[0x4];           // EC  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_14108f3e0_rdi) == 0xF0, "Struct_14108f3e0_rdi layout");
+}
+
+struct RefObj;
+
+extern "C" void hkConstraintCinfo_LoadBinary(void*, NiStream*);  // 141091110
+extern "C" void* hkConstraintCinfo_LoadMotor(void* a, NiStream* b);  // 1410912f0
+extern "C" void hkpLimitedHingeConstraintData_setMotor(void* a, void* b);  // 140b64ca0
+extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
+extern "C" void hkRotation_renormalize(void* p);  // 140aa4160
+extern "C" void SwapTransformBytes(void* p);  // 14108fe70
+extern "C" char DAT_141867590[];
+extern "C" float DAT_141b5be80;
+
+extern "C" void sub_14108f3e0(hkLimitedHingeConstraintCinfo* a1, BSStream* a2) {
+    Struct_14108f3e0_rdi* rdi;
+    BSStream* rsi = a2;
+    int v17;
+    int r;
+    NiBinaryStream* obj;
+
+    hkConstraintCinfo_LoadBinary(a1, (NiStream*)a2);
+    // retail loads a1->+8 AFTER sub_141091110 (which creates/sets it); reading it first used a stale/null pointer
+    rdi = (Struct_14108f3e0_rdi*)a1->unk08;
+
+    obj = rsi->iStr;
+    r = (((int (*)(void*, void*, int, void*, int))obj->_readFn))(obj, (char*)&rdi->unk30, 0x40, 0, 0);
+    *(int*)&obj->_absoluteCurrentPos += r;
+
+    obj = rsi->iStr;
+    r = (((int (*)(void*, void*, int, void*, int))obj->_readFn))(obj, (char*)&rdi->unk70, 0x40, 0, 0);
+    v17 = 4;
+    *(int*)&obj->_absoluteCurrentPos += r;
+
+    obj = rsi->iStr;
+    r = (((int (*)(void*, void*, int, int*, int))obj->_readFn))(obj, (char*)&rdi->unkE8, 4, &v17, 1);
+    v17 = 4;
+    *(int*)&obj->_absoluteCurrentPos += r;
+
+    obj = rsi->iStr;
+    r = (((int (*)(void*, void*, int, int*, int))obj->_readFn))(obj, (char*)&rdi->unkEC, 4, &v17, 1);
+    v17 = 4;
+    *(int*)&obj->_absoluteCurrentPos += r;
+
+    obj = rsi->iStr;
+    *(int*)&obj->_absoluteCurrentPos += (((int (*)(void*, void*, int, int*, int))obj->_readFn))(obj, (char*)&rdi->unkE0, 4, &v17, 1);
+
+    if (rsi->sourceIsLittleEndian != 1) {
+        SwapTransformBytes((char*)&rdi->unk30);
+        SwapTransformBytes((char*)&rdi->unk70);
+    }
+
+    if (rsi->header.version > 0x1d) {
+        void* v13 = hkConstraintCinfo_LoadMotor(a1, (NiStream*)a2);
+        hkpLimitedHingeConstraintData_setMotor(rdi, v13);
+        if (v13) {
+            obj = rsi->iStr;
+            v17 = 1;
+            *(int*)&obj->_absoluteCurrentPos += (((int (*)(void*, void*, int, int*, int))obj->_readFn))(obj, (char*)&rdi->unkC2, 1, &v17, 1);
+            hkReferencedObject_RemoveReference((RefObj*)v13);
+        }
+    }
+
+    if (0.0f == rdi->unkE0)
+        *(unsigned int*)&rdi->unkE0 = 0x3C23D70A;
+
+    if (rsi->header.version < 0x2f) {
+        _mm_storeu_ps((float*)&rdi->unk60, _mm_mul_ps(_mm_loadu_ps((float*)&rdi->unk60), *(__m128*)kVec4_0p1));
+        _mm_storeu_ps((float*)&rdi->unkA0, _mm_mul_ps(*(__m128*)kVec4_0p1, _mm_loadu_ps((float*)&rdi->unkA0)));
+    }
+
+    if (rsi->header.version < 0x36) {
+        float c = kFloat_10;
+        if (c == rdi->unkE0)
+            *(unsigned int*)&rdi->unkE0 = 0x3C23D70A;
+    }
+
+    hkRotation_renormalize((char*)&rdi->unk30);
+    return hkRotation_renormalize((char*)&rdi->unk70);
+}

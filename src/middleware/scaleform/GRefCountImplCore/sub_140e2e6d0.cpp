@@ -1,0 +1,30 @@
+// name: GFxWStringBuffer::Resize  // src: SCALEFORM_SDK (called from a matched function 0.839; declared bool GFxWStringBuffer::Resize(unsigned __int64))
+// sub_140e2e6d0: wide-string buffer ensure-capacity/assign (resize to a2 chars, NUL-terminate)
+#include "types/Struct_140e2e6d0.h"
+#include "types/GMemoryHeap.h"
+#include "global_names.h"  // global names
+extern "C" GMemoryHeap* DAT_143275ae0;
+extern "C" void* crt_memcpy(void*, const void*, unsigned long long);  // 1415a97ec
+
+extern "C" char sub_140e2e6d0(Struct_140e2e6d0* self, unsigned long long size) {
+    Struct_140e2e6d0* b = self;
+    if (size <= b->unk08 || size < b->unk18) {
+        unsigned short* unk00 = (unsigned short*)b->unk00;
+        if (unk00)
+            unk00[size] = 0;
+        b->unk08 = size;
+        return 1;
+    }
+    GMemoryHeap* obj = GMemory_pGlobalHeap;
+    unsigned short* v5 = (unsigned short*)obj->vtbl->Alloc_A(obj, 2 * size + 2, 0);
+    if (!v5)
+        return 0;
+    if (b->unk00)
+        crt_memcpy(v5, b->unk00, 2 * b->unk08 + 2);
+    v5[size] = 0;
+    if (b->unk00 != b->unk10 && b->unk00)
+        obj->vtbl->Free(obj, b->unk00);
+    b->unk00 = v5;
+    b->unk08 = size;
+    return 1;
+}

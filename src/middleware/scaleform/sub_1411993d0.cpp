@@ -1,0 +1,100 @@
+// name: png_set_filter  // src: LIBPNG (same string literals 0.638, 4 matched callees agree; declared png_set_filter)
+// Row-filter setup on a PNG-style writer object (sub_1411993d0).
+
+namespace {
+// Struct_1411993d0_b: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1411993d0_b {
+    unsigned char _pad_0[0x1E4];
+    unsigned int unk1E4;  // 1E4
+    unsigned char _pad_1E8[0x10];
+    void* unk1F8;                       // 1F8
+    void* unk200;                       // 200
+    void* unk208;                       // 208
+    void* unk210;                       // 210
+    void* unk218;                       // 218
+    void* unk220;                       // 220
+    unsigned char _pad_228[0x2D];
+    unsigned char unk255;  // 255
+    unsigned char _pad_256[0x1BA];
+    unsigned char unk410;  // 410
+    unsigned char _pad_411[0x7];
+};
+static_assert(sizeof(Struct_1411993d0_b) == 0x418, "Struct_1411993d0_b layout");
+}
+extern "C" void png_warning_a16f0(char* obj, const char* s);  // 1411a16f0
+extern "C" void png_error(char* obj, const char* s);  // 1411a14b0
+extern "C" void* png_malloc(char* ctx, unsigned size);  // 1411a6f40
+
+extern "C" void sub_1411993d0(Struct_1411993d0_b* b, unsigned edx, unsigned char a3) {
+    if (!b)
+        return;
+    if (((b->unk410 & 4) && edx == 0x40) || !edx) {
+        switch (a3) {
+        case 0:
+            goto L7;
+        case 1:
+            b->unk255 = 0x10;
+            break;
+        case 2:
+            b->unk255 = 0x20;
+            break;
+        case 3:
+            b->unk255 = 0x40;
+            break;
+        case 4:
+            b->unk255 = 0x80;
+            break;
+        case 5:
+        case 6:
+        case 7:
+            png_warning_a16f0((char*)b, "Unknown row filter for method 0");
+        L7:
+            b->unk255 = 8;
+            break;
+        default:
+            b->unk255 = a3;
+            break;
+        }
+        if (b->unk200) {
+            if ((b->unk255 & 0x10) && !b->unk208) {
+                unsigned char* p = (unsigned char*)png_malloc((char*)b, b->unk1E4 + 1);
+                b->unk208 = p;
+                *p = 1;
+            }
+            if ((b->unk255 & 0x20) && !b->unk210) {
+                if (b->unk1F8) {
+                    unsigned char* p = (unsigned char*)png_malloc((char*)b, b->unk1E4 + 1);
+                    b->unk210 = p;
+                    *p = 2;
+                } else {
+                    png_warning_a16f0((char*)b, "Can't add Up filter after starting");
+                    b->unk255 &= 0xdf;
+                }
+            }
+            if ((b->unk255 & 0x40) && !b->unk218) {
+                if (b->unk1F8) {
+                    unsigned char* p = (unsigned char*)png_malloc((char*)b, b->unk1E4 + 1);
+                    b->unk218 = p;
+                    *p = 3;
+                } else {
+                    png_warning_a16f0((char*)b, "Can't add Average filter after starting");
+                    b->unk255 &= 0xbf;
+                }
+            }
+            if ((b->unk255 & 0x80) && !b->unk220) {
+                if (b->unk1F8) {
+                    unsigned char* p = (unsigned char*)png_malloc((char*)b, b->unk1E4 + 1);
+                    b->unk220 = p;
+                    *p = 4;
+                } else {
+                    png_warning_a16f0((char*)b, "Can't add Paeth filter after starting");
+                    b->unk255 &= 0x7f;
+                }
+            }
+            if (!b->unk255)
+                b->unk255 = 8;
+        }
+    } else {
+        png_error((char*)b, "Unknown custom filter method");
+    }
+}

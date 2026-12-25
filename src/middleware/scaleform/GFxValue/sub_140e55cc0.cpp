@@ -1,0 +1,27 @@
+// name: GASPrototype<GASStyleSheetObject,GASEnvironment>::Finalize_GC_140e55cc0  // src: SCALEFORM_SDK (slot 1 of GASPrototype<GASStyleSheetObject,GASEnvironment>'s vtable 141a3f640 in the GFx 3.3.94 library)
+// sub_140e55cc0: conditional vcall pair on global, then sub_140e34760(this+0x68) and tail-call sub_140d125c0(this)
+#include "types/GMemoryHeap.h"
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140e55cc0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140e55cc0_a1 {
+    unsigned char _pad_0[0x68];
+    unsigned char unk68[0x58];          // 68  src: SHAPE (embedded object: address only)
+    void* unkC0;                        // C0
+};
+static_assert(sizeof(Struct_140e55cc0_a1) == 0xC8, "Struct_140e55cc0_a1 layout");
+}
+extern "C" void* GASObject_Finalize_GC(void*);  // 140d125c0
+extern "C" void sub_140e34760(void*);
+extern "C" GMemoryHeap* DAT_143275ae0;
+
+extern "C" void* sub_140e55cc0(Struct_140e55cc0_a1* a1) {
+    void** v1 = (void**)a1->unkC0;
+    if (v1) {
+        GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, *v1);
+        GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, a1->unkC0);
+    }
+    sub_140e34760(&a1->unk68);
+    return GASObject_Finalize_GC(a1);
+}

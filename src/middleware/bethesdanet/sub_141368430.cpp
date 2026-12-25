@@ -1,0 +1,37 @@
+// name: bnet::Mods::ListCollectionRequest::Base::Base  // src: GUESS (confidence: medium) (constructor: sets up the base request, sets the vtable 141af5c30 and stores the arguments; class from base of the collection list requests)
+// sub_141368430: ctor-like init; sets vtable, moves 16-byte src pair to +0x23028, adds "Accept: application/json" header.
+
+namespace {
+// Struct_141368430_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141368430_self {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x21FB0];
+    unsigned char unk21FB8[0x1070];     // 21FB8  src: SHAPE (embedded object: address only)
+    unsigned long long unk23028;        // 23028
+    unsigned long long unk23030;        // 23030
+    unsigned long long unk23038;        // 23038
+};
+static_assert(sizeof(Struct_141368430_self) == 0x23040, "Struct_141368430_self layout");
+}
+extern "C" void* bnet_Request_ctor_d39a0(void* self, int id, void* arg, int q, unsigned char a, unsigned char b);  // 1413d39a0
+extern "C" void JsonWriter_ctor_ffec0(void* self);  // 1412ffec0
+extern "C" void bnet_Request_AddAgentHeader_5d7f0(void* self);  // 14135d7f0
+extern "C" void bnet_Request_AddHeader_49740(char* self, void* /*unused*/, void** src);  // 141349740
+extern "C" char DAT_141af5c30[];
+extern "C" char DAT_141af2028[];
+extern "C" char DAT_141b0d650[];
+
+extern "C" void* sub_141368430(Struct_141368430_self* self, int a2, void* a3, int a4, void* a5, unsigned char a6, unsigned char a7) {
+    bnet_Request_ctor_d39a0(self, a2, a3, a4, a6, a7);
+    self->unk00 = DAT_141af5c30;
+    JsonWriter_ctor_ffec0(&self->unk21FB8);
+    self->unk23028 = *(unsigned long long*)a5;
+    self->unk23030 = *((unsigned long long*)a5 + 1);
+    *(unsigned long long*)a5 = 0;
+    *((unsigned long long*)a5 + 1) = 0;
+    self->unk23038 = 0;
+    bnet_Request_AddAgentHeader_5d7f0(self);
+    a5 = DAT_141b0d650;
+    bnet_Request_AddHeader_49740((char*)self, DAT_141af2028, &a5);
+    return self;
+}

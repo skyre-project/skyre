@@ -1,0 +1,33 @@
+// name: GArrayDataBase<GPtr<FuncTreeItem>, GAllocatorLH<GPtr<FuncTreeItem>, 2>, GArrayConstPolicy<0, 4, 1> >::Reserve  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.968; declared void GArrayDataBase<GPtr<FuncTreeItem>,GAllocatorLH<GPtr<FuncTreeItem>,2>,GArrayConstPolicy<0,4,1> >::Reserve(void const *,unsigned __int64))
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_140deb3a0: ensure array capacity (rounded up to multiple of 4 elements) via global allocator vtable
+#include "types/Struct_140deb3a0.h"
+#include "types/GMemoryHeap.h"
+#include "global_names.h"  // global names
+extern "C" GMemoryHeap* DAT_143275ae0;
+
+extern "C" void sub_140deb3a0(Struct_140deb3a0* self /* src: GUESS (medium) */, void* a2, unsigned long long a3) {
+    if (a3 >= (unsigned long long)self->unk10) {
+        void* unk00 = self->unk00;
+        if (!a3) {
+            if (unk00) {
+                GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, unk00);
+                self->unk00 = 0;
+                self->unk10 = 0;
+                return;
+            }
+            self->unk10 = 0;
+        } else {
+            unsigned long long unk10 = (a3 + 3) & ~3ULL;
+            unsigned long long v7 = 8 * unk10;
+            if (unk00) {
+                self->unk00 = GMemory_pGlobalHeap->vtbl->Realloc(GMemory_pGlobalHeap, unk00, v7);
+                self->unk10 = (void*)unk10;
+                return;
+            }
+            int flag = 2;
+            self->unk00 = GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, a2, v7, &flag);
+            self->unk10 = (void*)unk10;
+        }
+    }
+}

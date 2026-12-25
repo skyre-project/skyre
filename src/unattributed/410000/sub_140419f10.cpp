@@ -1,0 +1,38 @@
+// name: FixedSizePool::Allocate  // src: GUESS (confidence: low) (bump/free-list pool of fixed 0x108-byte blocks, count at +0x38, refilled via sub_140ce3f70)
+// sub_140419f10: pool allocator for 0x108-byte blocks (free list at +0x20, bump at +0x28, count at +0x38).
+#include "types/Struct_14040e8b0.h"
+#include "types/Struct_14040d030.h"
+#include <stdint.h>
+
+namespace {
+// Struct_140419f10_block: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140419f10_block {
+    unsigned char _pad_0[0x8];
+    unsigned char unk08[0xF8];          // 08  src: SHAPE (embedded object: address only)
+    char* unk100;                       // 100
+};
+static_assert(sizeof(Struct_140419f10_block) == 0x108, "Struct_140419f10_block layout");
+}
+extern "C" void AllocateFromScrapHeap(void* pool /* src: GUESS (medium) */, void* blockSize /* src: GUESS (medium) */);  // 140ce3f70
+extern "C" char* sub_140419f10(Struct_14040d030* self /* src: GUESS (medium) */) {
+    Struct_14040e8b0* curBlock = (Struct_14040e8b0*)*(char**)&self->unk18;  // src: GUESS (medium) current block chunk
+    Struct_140419f10_block* block;  // src: GUESS (medium) block being handed out
+    if (!curBlock || (block = (Struct_140419f10_block*)*(char**)&self->unk28, (char*)block == (char*)&curBlock->unk100)) {
+        block = (Struct_140419f10_block*)*(char**)&self->unk20;  // reuse from free list first
+        if (block)
+            self->unk20 = block->unk100;
+        else
+            block = (Struct_140419f10_block*)((char* (*)(char*, char*))AllocateFromScrapHeap)((char*)self, (char*)(uintptr_t)0x108);
+        block->unk100 = 0;
+        *(char**)self->unk10 = (char*)block;
+        self->unk10 = &block->unk100;
+        bool hadNoTail = (char*)self->unk30 == 0;  // src: GUESS (low) list tail empty before append
+        *(char**)&self->unk18 = (char*)block;
+        *(char**)&self->unk28 = (char*)block;
+        if (hadNoTail)
+            *(char**)&self->unk30 = (char*)block;
+    }
+    ++*(int*)&self->unk38;
+    *(char**)&self->unk28 = (char*)&block->unk08;
+    return (char*)block;  // src: GUESS (low)
+}

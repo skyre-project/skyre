@@ -1,0 +1,97 @@
+// name: GFxShapeBase::Display  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.655, 3 matched callees agree; declared void GFxShapeBase::Display(GFxDisplayContext &,GFxCharacter *))
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_140e27610 -- Scaleform display-object draw step: build the per-node traversal record (parent context,
+// 2x3 cxform copy, 2x4 matrix copy, node id), cull the node against the view bounds when it has no mask
+// (a1+0x38 & 0x10) and, if it passes, optionally query a1's vfunc +0x60 (flag 0x40) and hand off to sub_140e271e0.
+#include "types/GFxCharacter.h"
+#include "types/GFxShapeBase.h"
+#include "types/GFxDisplayContext.h"
+
+namespace {
+// Struct_140e27610_unk68: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140e27610_unk68 {
+    unsigned char _pad_0[0x24];
+    unsigned int unk24;  // 24
+};
+static_assert(sizeof(Struct_140e27610_unk68) == 0x28, "Struct_140e27610_unk68 layout");
+}
+
+extern "C" float* GMatrix2D_Prepend(float* a, const float* b);  // 140d039e0
+extern "C" void sub_140d6e3e0(float* a, const float* b);
+extern "C" int GFxCharacter_GetActiveBlendMode(void* p);  // 140d33620
+extern "C" void GMatrix2D_EncloseTransform(float* a1, float* a2, float* a3);  // 140d035f0
+extern "C" void GFxShapeBase_Display_271e0(GFxShapeBase* a1, void* a2, bool a3, char* a4);  // 140e271e0
+
+namespace {
+#pragma pack(push, 4)
+struct Rec {  // one stack object (&v14 is passed to sub_140e271e0)
+    void* parent;                       // +0x00
+    long long v15;                      // +0x08
+    long long v16;                      // +0x10
+    float cx[6];                        // +0x18
+    float mat[8];                       // +0x30
+    int id;                             // +0x50
+    long long v23;                      // +0x54 (two floats written by the +0x60 vfunc: +0x54 and +0x58)
+};
+#pragma pack(pop)
+}  // namespace
+
+extern "C" void sub_140e27610(GFxShapeBase* self, GFxDisplayContext* context, GFxCharacter* inst) {
+    float v11[6];
+    float worldBounds[4];
+    float v24[8];
+    float* p = (float*)(*(void**)&context->pParentMatrix);
+    v11[0] = p[0];
+    v11[1] = p[1];
+    v11[2] = p[2];
+    v11[3] = p[3];
+    v11[4] = p[4];
+    v11[5] = p[5];
+    GMatrix2D_Prepend(v11, (const float*)&inst->Matrix_1);
+    float* q = (float*)(*(void**)&context->pParentCxform);
+    v24[0] = q[0];
+    v24[1] = q[1];
+    v24[2] = q[2];
+    v24[3] = q[3];
+    v24[4] = q[4];
+    v24[5] = q[5];
+    v24[6] = q[6];
+    v24[7] = q[7];
+    sub_140d6e3e0(v24, (const float*)&inst->ColorTransform);
+    int id = GFxCharacter_GetActiveBlendMode(inst);
+    Rec r;
+    r.parent = context;
+    r.cx[0] = v11[0];
+    r.cx[1] = v11[1];
+    r.cx[2] = v11[2];
+    r.cx[3] = v11[3];
+    r.v15 = 0;
+    r.cx[4] = v11[4];
+    r.v16 = 0;
+    r.cx[5] = v11[5];
+    for (int k = 0; k < 8; ++k)
+        r.mat[k] = v24[k];
+    r.id = id;
+    r.v23 = 0;
+
+    bool pass;
+    if (context->pParentMatrix3D != nullptr || (self->unk38 & 0x10) == 0) {
+        pass = true;
+    } else {
+        worldBounds[0] = 0;
+        worldBounds[1] = 0;
+        worldBounds[2] = 0;
+        worldBounds[3] = 0;
+        GMatrix2D_EncloseTransform(r.cx, worldBounds, (float*)&self->unk08);
+        float* pixelScale = ((float* (*)(void*))((void**)(*(void**)inst))[0xa8 / 8])(inst);
+        pass = pixelScale[0x35] >= worldBounds[1] && worldBounds[3] >= pixelScale[0x33] && worldBounds[2] >= pixelScale[0x32] && pixelScale[0x34] >= worldBounds[0];
+        if (!pass)
+            pass = (((Struct_140e27610_unk68*)(*(void**)&context->pRenderConfig))->unk24 & 0x100) != 0;
+    }
+    if (pass) {
+        if (self->unk38 & 0x40)
+            ((void (*)(char*, void*, void*, void*, void*))((void**)(*(void**)self))[0x60 / 8])(
+                (char*)self, &r.v15, &r.v23, &r.v16, (char*)&r.v23 + 4);
+        GFxShapeBase_Display_271e0(self, &r, inst->ClipDepth != 0, (char*)inst);
+    }
+}

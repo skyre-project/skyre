@@ -1,0 +1,914 @@
+// BSShadowDirectionalLight: the methods of the class, one per function of the original (docs/code-layout.md).
+// Layout: types/BSShadowDirectionalLight.h
+// Part 2: methods whose helper headers / declarations cannot share a translation unit with BSShadowDirectionalLight.cpp.
+#include "array_element.h"
+#include "types/BSGeometryListCullingProcess.h"
+#include "types/NiRefObject.h"
+#include "types/NiLight.h"
+#include "types/BSShaderAccumulator.h"
+#include "types/MemoryManager.h"
+#include "types/ScrapHeap.h"
+#include "types/NiAVObject.h"
+#include "types/NiCamera.h"
+#include "types/BSShadowDirectionalLight.h"
+#include <stdint.h>
+#include <string.h>
+#include <intrin.h>
+#include <xmmintrin.h>
+#include "skd_ints.h"
+#include "global_names.h"  // global names
+#include "types/BSUtilities.h"
+namespace {
+// Struct_14157f080_shadowMap: the fields this code uses; src: SHAPE (class not known)
+struct Struct_14157f080_shadowMap {
+    unsigned char _pad_0[0x40];
+    char* unk40;                        // 40
+    char* unk48;                        // 48
+    unsigned char _pad_50[0x90];
+    char* unkE0;  // E0
+};
+}
+
+namespace {
+// Struct_14157f080_i: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_14157f080_i {
+    unsigned char _pad_0[0x11F];
+    signed char unk11F;  // 11F
+};
+}
+
+namespace {
+// Struct_14157f080_data: the fields this code uses; src: SHAPE (27 accesses, class not known)
+struct Struct_14157f080_data {
+    unsigned char _pad_0[0x40];
+    char* unk40;                        // 40
+    char* unk48;                        // 48
+    unsigned char _pad_50[0x7C];
+    float unkCC;                        // CC
+    unsigned int unkD0;                 // D0
+    unsigned int unkD4;                 // D4
+    unsigned int unkD8;                 // D8
+    unsigned int unkDC;                 // DC
+    char* unkE0;                        // E0
+};
+}
+
+namespace {
+// Struct_14157f080_ents: the fields this code uses; src: SHAPE (2 accesses, class not known)
+struct Struct_14157f080_ents {
+    unsigned char _pad_0[0x40];
+    char* unk40;  // 40
+    unsigned char _pad_48[0x14];
+    unsigned char unk5C[0x8];  // 5C
+};
+}
+
+namespace {
+// Struct_14157f080_ents2: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_14157f080_ents2 {
+    unsigned char _pad_0[0x6C];
+    unsigned char unk6C[0x8];  // 6C
+};
+}
+
+namespace {
+// Struct_14157f080_x40: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_14157f080_x40 {
+    unsigned char _pad_0[0x174];
+    unsigned char unk174[0x8];  // 174
+};
+}
+
+namespace {
+// Struct_14157f080_xe0: the fields this code uses; src: SHAPE (2 accesses, class not known)
+struct Struct_14157f080_xe0 {
+    unsigned char _pad_0[0xAC];
+    unsigned char unkAC[0x73];          // AC
+    signed char unk11F;                 // 11F
+};
+}
+
+namespace {
+// Struct_14157f080_x48: the fields this code uses; src: SHAPE (4 accesses, class not known)
+struct Struct_14157f080_x48 {
+    unsigned char _pad_0[0x12C];
+    signed char unk12C;                 // 12C
+    signed char unk12D;                 // 12D
+    unsigned char _pad_12E[0x1A];
+    unsigned long long unk148;          // 148
+    unsigned int unk150;                // 150
+};
+}
+
+namespace {
+// Struct_14157f080_DAT_1420d94c8: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_14157f080_DAT_1420d94c8 {
+    unsigned char _pad_0[0x8];
+    unsigned char unk08;  // 08
+};
+}
+
+namespace {
+// Struct_14157f080_planes1_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
+struct Struct_14157f080_planes1_el {
+    unsigned char unk00[0x10];  // 00
+};
+static_assert(sizeof(Struct_14157f080_planes1_el) == 0x10, "Struct_14157f080_planes1_el layout");
+}
+
+namespace {
+// Struct_14157f080_DAT_1420d94e0: the fields this code uses; src: SHAPE (2 accesses, class not known)
+struct Struct_14157f080_DAT_1420d94e0 {
+    unsigned char _pad_0[0x8];
+    float unk08;  // 08
+};
+static_assert(sizeof(Struct_14157f080_DAT_1420d94e0) == 0xC, "Struct_14157f080_DAT_1420d94e0 layout");
+}
+
+namespace {
+// Struct_14157f080_F: the fields this code uses; src: SHAPE (7 accesses, class not known)
+struct Struct_14157f080_F {
+    unsigned char _pad_0[0x40];
+    unsigned char unk40[0x10];          // 40
+    unsigned int unk50;                 // 50
+    unsigned char _pad_54[0xC];
+    unsigned char unk60[0x8];  // 60
+};
+static_assert(sizeof(Struct_14157f080_F) == 0x68, "Struct_14157f080_F layout");
+}
+
+namespace {
+// Struct_14157f080_node_2: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_14157f080_node_2 {
+    unsigned char _pad_0[0x7C];
+    unsigned char unk7C[0x4];  // 7C  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_14157f080_node_2) == 0x80, "Struct_14157f080_node_2 layout");
+}
+
+namespace {
+// Struct_14157f080_c_2: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_14157f080_c_2 {
+    unsigned char _pad_0[0x48];
+    unsigned char unk48[0x8];  // 48  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_14157f080_c_2) == 0x50, "Struct_14157f080_c_2 layout");
+}
+
+namespace {
+// Struct_14157f080_viewCamera: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_14157f080_viewCamera {
+    unsigned char _pad_0[0x7C];
+    float unk7C;  // 7C
+    unsigned char _pad_80[0x20];
+    float unkA0;                        // A0
+    float unkA4;                        // A4
+    float unkA8;                        // A8
+    unsigned char _pad_AC[0x28];
+    float unkD4;                        // D4
+    float unkD8;                        // D8
+    float unkDC;                        // DC
+};
+static_assert(sizeof(Struct_14157f080_viewCamera) == 0xE0, "Struct_14157f080_viewCamera layout");
+}
+
+namespace {
+// Struct_14157f080_DAT_1420d94f8: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_14157f080_DAT_1420d94f8 {
+    unsigned char _pad_0[0x8];
+    unsigned char unk08;  // 08
+};
+static_assert(sizeof(Struct_14157f080_DAT_1420d94f8) == 0x9, "Struct_14157f080_DAT_1420d94f8 layout");
+}
+
+namespace {
+// Struct_14157f080_DAT_1420d9468: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_14157f080_DAT_1420d9468 {
+    unsigned char _pad_0[0x8];
+    float unk08;  // 08
+};
+static_assert(sizeof(Struct_14157f080_DAT_1420d9468) == 0xC, "Struct_14157f080_DAT_1420d9468 layout");
+}
+
+namespace {
+// Struct_14157f080_this: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_14157f080_this {
+    unsigned char _pad_0[0x5A4];
+    unsigned char unk5A4[0x4];  // 5A4  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_14157f080_this) == 0x5A8, "Struct_14157f080_this layout");
+}
+
+namespace {
+// Struct_14157f080_c: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_14157f080_c {
+    unsigned char _pad_0[0x6C];
+    float unk6C;                        // 6C
+    float unk70;                        // 70
+    float unk74;                        // 74
+};
+static_assert(sizeof(Struct_14157f080_c) == 0x78, "Struct_14157f080_c layout");
+}
+
+namespace {
+// Struct_14157f080_e: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_14157f080_e {
+    unsigned char _pad_0[0x40];
+    char* unk40;  // 40
+    unsigned char _pad_48[0x84];
+    float unkCC;  // CC
+    unsigned char _pad_D0[0x4];
+    unsigned int unkD4;                 // D4
+    unsigned int unkD8;                 // D8
+    unsigned int unkDC;                 // DC
+};
+static_assert(sizeof(Struct_14157f080_e) == 0xE0, "Struct_14157f080_e layout");
+}
+
+namespace {
+// Struct_14157f080_lc: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14157f080_lc {
+    unsigned char _pad_0[0x48];
+    unsigned char unk48[0x24];          // 48  src: SHAPE (embedded object: address only)
+    float unk6C;                        // 6C
+    float unk70;                        // 70
+    float unk74;                        // 74
+};
+static_assert(sizeof(Struct_14157f080_lc) == 0x78, "Struct_14157f080_lc layout");
+}
+
+namespace {
+// Struct_14157f080_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14157f080_node {
+    unsigned char _pad_0[0x7C];
+    unsigned char unk7C[0x78];          // 7C  src: SHAPE (embedded object: address only)
+    unsigned char unkF4;                // F4
+};
+static_assert(sizeof(Struct_14157f080_node) == 0xF5, "Struct_14157f080_node layout");
+}
+struct ShadowSceneNode;
+
+// Opaque_14157f080_hull2: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_14157f080_hull2;
+
+// Opaque_14157f080_pts1: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_14157f080_pts1;
+
+// Opaque_14157f080_pts2: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_14157f080_pts2;
+
+namespace {
+// Struct_14157f080_e2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14157f080_e2 {
+    unsigned char _pad_0[0xD8];
+    unsigned int unkD8;                 // D8
+    unsigned int unkDC;                 // DC
+};
+static_assert(sizeof(Struct_14157f080_e2) == 0xE0, "Struct_14157f080_e2 layout");
+}
+
+namespace {
+// Struct_14157f080_planes1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14157f080_planes1 {
+    unsigned char _pad_0[0x60];
+    unsigned int unk60;                 // 60
+    unsigned int unk64;                 // 64
+};
+static_assert(sizeof(Struct_14157f080_planes1) == 0x68, "Struct_14157f080_planes1 layout");
+}
+
+extern "C" void NiPoint3_Unitize(float* p);  // 1402b6540
+extern "C" void sub_141581730(BSShadowDirectionalLight* self, float* dir, int oldMoving);
+extern "C" float* NiFrustum_ctor_f89f0(float* self, float left, float right, float top, float bottom, float nearD, float farD, bool ortho);  // 140ef89f0
+extern "C" void NiCamera_SetViewFrustum(char* cam, const float* frustum);  // 140eefae0
+extern "C" void NiAVObject_Update(NiAVObject* obj, void* updateData);  // 140ee0930
+extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
+extern "C" void* NiPlane_ctor_f7430(void* plane);  // 140ef7430
+extern "C" char* NiCamera_ctor(void* mem);  // 140eef9a0
+extern "C" float* NiPlane_ctor_f74a0(float* out, const float* normal, const float* point);  // 140ef74a0
+extern "C" char* BSShaderAccumulator_ctor(void* mem, unsigned type);  // 14151dea0
+extern "C" float crt_powf(float x, float y);  // 1415a98ca
+extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" MemoryManager DAT_14369a810;
+extern "C" char DAT_14369ac98[];
+extern "C" char DAT_1434869a8[];
+extern "C" char DAT_14331c458[];
+extern "C" char DAT_1433362d4[];
+extern "C" char DAT_1420d9458[];
+extern "C" char DAT_1420d9468[];
+extern "C" char DAT_1420d94e0[];
+extern "C" char DAT_1420d94c8[];
+extern "C" char DAT_1420d94f8[];
+extern "C" char DAT_1420d68dc[];
+extern "C" char DAT_1420d94b8[];
+extern "C" char DAT_1420ced58[];
+extern "C" ShadowSceneNode* DAT_1420d68b0;
+// u64
+namespace {
+
+struct Vec3 {
+    float x, y, z;
+};
+
+// Retail's inlined ceilf/floorf (cvttss2si + sign-bit fixup), bit-exact.
+__forceinline float r_ceil(float x) {
+    int i = x;
+    if (i != (int)0x80000000 && (float)i != x) {
+        i += (_mm_movemask_ps(_mm_unpacklo_ps(_mm_set_ss(x), _mm_set_ss(x))) & 1) ^ 1;
+        return i;
+    }
+    return x;
+}
+__forceinline float r_floor(float x) {
+    int i = x;
+    if (i != (int)0x80000000 && (float)i != x) {
+        i -= _mm_movemask_ps(_mm_unpacklo_ps(_mm_set_ss(x), _mm_set_ss(x))) & 1;
+        return i;
+    }
+    return x;
+}
+__forceinline float r_sqrt(float x) { return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(x))); }
+
+__forceinline void mm_init() {
+    if (*(volatile int*)MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)MemoryManager_Instance_uiinitFence);
+}
+
+// NiPointer<T> assignment (refcount at +8, DeleteThis = vtable slot 1).
+__forceinline void assign_ref(char** slot, char* nv) {
+    char* old = *slot;
+    if (old != nv) {
+        if (nv) _InterlockedIncrement((volatile long*)&((BSShaderAccumulator*)nv)->_refCount);
+        *slot = nv;
+        if (old && _InterlockedExchangeAdd((volatile long*)&((NiRefObject*)old)->_refCount, -1) == 1)
+            ((void (*)(char*))(*(const NiRefObject_vtbl**)old)->DeleteThis)(old);
+    }
+}
+
+// Stack frame of retail, offsets relative to rsp after the prologue (rbp = rsp + 0x100).
+// Every object whose address reaches a callee lives here at retail's offset.
+#define FR(T, off) (*(T*)(F + (off)))
+#define RB(off) (0x100 + (off))
+
+}
+
+// sub_14157f080  name: BSShadowDirectionalLight::UpdateCamerasI  // src: LE_MAP (?UpdateCamerasI@BSShadowDirectionalLight@@MAE_NPBVNiCamera@@@Z, matched within its source file (tools: small pool), confidence: high: second source: both programs; CommonLib: BSShadowDirectionalLight::UpdateCamera)
+// sub_14157f080 -- BSShadowDirectionalLight: per-frame cascade (split) camera setup.
+// Orients the light camera (self+0x578) from the (optionally smoothed) light direction, projects the main
+// camera's frustum corners into it to build the light's culling plane set, then for each of the
+// self+0x140 cascades computes near/far split distances, (re)creates the cascade NiCamera / shader
+// accumulator, snaps the cascade centre to its texel grid, fits an ortho frustum to the projected corners
+// and writes the viewport. Reconstructed from the retail asm (float op order kept exactly; inline
+// ceil/floor sequences reproduced bit-exactly; NaN-sensitive compares follow the retail branch forms).
+bool BSShadowDirectionalLight::UpdateCamera(NiCamera* viewCamera) {
+    SKD_FN(14157f080);
+    alignas(16) unsigned char F[0x4e0];
+
+    NiLight* node = this->light;
+    if (*(unsigned char*)&node->flags & 1)
+        return true;
+
+    Vec3& dir = *(Vec3*)((Struct_14157f080_F*)F)->unk40;  // light direction, later cascade camera world X axis
+    Vec3& colA = *(Vec3*)((Struct_14157f080_F*)F)->unk60;  // main camera world rotate column 0
+    unsigned& cnt2 = FR(unsigned, RB(-0x78));
+    float* vp = &FR(float, RB(-0x70));  // cascade viewport {l, r, t, b}
+    unsigned& cnt1 = FR(unsigned, RB(-0x54));
+    float* o3 = &FR(float, RB(-0x50));  // projection outputs (light camera pass)
+    Vec3* corners = &FR(Vec3, RB(-0x40));  // 8 frustum corners (relative to the eye)
+    u64* upd2 = &FR(unsigned long long, RB(0x20));
+    Vec3& center = FR(Vec3, RB(0x28));
+    float* vpFull = &FR(float, RB(0x50));
+    float* rot = &FR(float, RB(0x60));  // light rotation rows (9 floats, rbp+0x60..0x83)
+    Vec3& pt2 = FR(Vec3, RB(0x90));
+    Vec3& negA = FR(Vec3, RB(0xa0));
+    u64* upd1 = &FR(unsigned long long, RB(0x100));
+    Vec3& farPt = FR(Vec3, RB(0x128));
+    Vec3& pt1 = FR(Vec3, RB(0x138));
+    Vec3& pos = FR(Vec3, RB(0x148));
+    float* split = &FR(float, RB(0x158));
+    Vec3& nearPt = FR(Vec3, RB(0x168));
+    Struct_14157f080_planes1* planes2 = (Struct_14157f080_planes1*)&FR(unsigned char, RB(0x180));  // 6 NiPlane + 4 dwords (0x70)
+    Struct_14157f080_planes1* planes1 = (Struct_14157f080_planes1*)&FR(unsigned char, RB(0x1f0));
+    float* proj = &FR(float, RB(0x290));  // [8][3] projected corners (cascade pass)
+    float* frust1 = &FR(float, RB(0x350));
+    float* frust2 = &FR(float, RB(0x370));
+    float* frust3 = &FR(float, RB(0x390));
+    float* plTmp1 = &FR(float, RB(0x3b0));
+    float* plTmp2 = &FR(float, RB(0x3c0));
+
+    // ---- main camera frustum + rotation columns
+    float frRight = viewCamera->viewFrustum.fRight;
+    float frTop = viewCamera->viewFrustum.fTop;
+    float tNear = viewCamera->viewFrustum.fNear;
+    float frFar = viewCamera->viewFrustum.fFar;
+    unsigned char ortho = *(unsigned char*)&viewCamera->viewFrustum.bOrtho;
+    float cap = *(float*)g_BSShaderManager_Initialize_float_5;
+    float s = (cap < frFar) ? cap : frFar;
+
+    const float* m = &((Struct_14157f080_viewCamera*)viewCamera)->unk7C;
+    colA.x = m[0];
+    colA.y = m[3];
+    colA.z = m[6];
+    float Bx = m[1], By = m[4], Bz = m[7];
+    float Cx = m[2], Cy = m[5], Cz = m[8];
+    if (!ortho) {
+        Bx = Bx * frTop;
+        By = By * frTop;
+        Bz = Bz * frTop;
+        Cx = Cx * frRight;
+        Cy = Cy * frRight;
+        Cz = Cz * frRight;
+    }
+
+    const float* nm = (const float*)&(*(unsigned char(*)[120])((Struct_14157f080_node_2*)node)->unk7C);
+    dir.x = nm[0];
+    dir.y = nm[3];
+    dir.z = nm[6];
+
+    float* stored = (float*)&this->sunVector;
+    NiPoint3_Unitize(stored);
+
+    {
+        float dx = ((Struct_14157f080_viewCamera*)viewCamera)->unkA0 - ((Struct_14157f080_viewCamera*)viewCamera)->unkD4;
+        float dy = ((Struct_14157f080_viewCamera*)viewCamera)->unkA4 - ((Struct_14157f080_viewCamera*)viewCamera)->unkD8;
+        float dz = ((Struct_14157f080_viewCamera*)viewCamera)->unkA8 - ((Struct_14157f080_viewCamera*)viewCamera)->unkDC;
+        float d = r_sqrt((dx * dx + dy * dy) + dz * dz);
+        int oldMoving = this->sunUpdateMode;
+        int moving = d > 0.01f;
+        this->sunUpdateMode = moving;
+        if (((Struct_14157f080_DAT_1420d94f8*)Setting_bDisableShadowJumps_Display)->unk08) {
+            float timer = this->sunUpdate;
+            if (timer > 1.0f || moving == 1) {
+                float x = dir.x, y = dir.y, z = dir.z;
+                float l = r_sqrt((y * y + x * x) + z * z);
+                if (l > 1e-6f) {
+                    float inv = 1.0f / l;
+                    x = x * inv;
+                    y = y * inv;
+                    z = z * inv;
+                } else {
+                    x = 0.0f;
+                    y = 0.0f;
+                    z = 0.0f;
+                }
+                dir.z = z;
+                dir.y = y;
+                dir.x = x;
+                stored[0] = x;
+                stored[1] = y;
+                stored[2] = z;
+                *(int*)&this->sunUpdate = 0;
+            } else {
+                float g = *(float*)fSunStaticTimeUpdateScale_Display;
+                float mx = (g > 1e-6f) ? g : 1e-6f;
+                this->sunUpdate = *(float*)g_BSShadowDirectionalLight_float / mx + timer;
+                dir.x = stored[0];
+                dir.y = stored[1];
+                dir.z = stored[2];
+            }
+        } else {
+            ::sub_141581730(this, &dir.x, oldMoving);
+        }
+    }
+
+    // ---- light basis: R = -normalize(G x D), U = -normalize(D x R)
+    float Dx = dir.x, Dy = dir.y, Dz = dir.z;
+    const float* G = (const float*)NiPoint3_UNIT_Y;
+    float cz = Dy * G[0] - Dx * G[1];
+    float cy = Dx * G[2] - Dz * G[0];
+    float cx = Dz * G[1] - Dy * G[2];
+    float r1, r2, r3;
+    {
+        float l = r_sqrt((cx * cx + cy * cy) + cz * cz);
+        if (l > 1e-6f) {
+            float inv = 1.0f / l;
+            r3 = inv * cz;
+            r2 = inv * cy;
+            r1 = inv * cx;
+        } else {
+            r1 = 0.0f;
+            r2 = 0.0f;
+            r3 = 0.0f;
+        }
+    }
+    float Rz = -r3, Ry = -r2, Rx = -r1;
+    float e4 = Dx * Ry - Dy * Rx;
+    float e9 = Dz * Rx - Dx * Rz;
+    float e6 = Dy * Rz - Dz * Ry;
+    float q0, q1, q2;
+    {
+        float l = r_sqrt((e6 * e6 + e9 * e9) + e4 * e4);
+        if (l > 1e-6f) {
+            float inv = 1.0f / l;
+            q1 = inv * e4;
+            q2 = inv * e9;
+            q0 = inv * e6;
+        } else {
+            q0 = 0.0f;
+            q1 = 0.0f;
+            q2 = 0.0f;
+        }
+    }
+    float Uz = -q1, Uy = -q2, Ux = -q0;
+
+    memset(proj, 0, 0x60);
+
+    // ---- frustum corners: near rectangle at distance s, far rectangle at tNear
+    float nCz = -Cz, nCy = -Cy, nCx = -Cx;
+    {
+        float Azs = colA.z * s, Ays = colA.y * s, Axs = colA.x * s;
+        float Bzs = Bz * s, Bys = By * s, Bxs = Bx * s;
+        float Czs = Cz * s, Cys = Cy * s, Cxs = Cx * s;
+        float nCzs = nCz * s, nCys = nCy * s, nCxs = nCx * s;
+        corners[0].x = (Cxs + Bxs) + Axs;
+        corners[0].y = (Cys + Bys) + Ays;
+        corners[0].z = (Czs + Bzs) + Azs;
+        corners[1].x = (Bxs + nCxs) + Axs;
+        corners[1].y = (Bys + nCys) + Ays;
+        corners[1].z = (Bzs + nCzs) + Azs;
+        corners[2].x = (Cxs - Bxs) + Axs;
+        corners[2].y = (Cys - Bys) + Ays;
+        corners[2].z = (Czs - Bzs) + Azs;
+        corners[3].x = Axs + (nCxs - Bxs);
+        corners[3].y = (nCys - Bys) + Ays;
+        corners[3].z = (nCzs - Bzs) + Azs;
+    }
+    {
+        float t = tNear;
+        float Azt = colA.z * t, Ayt = colA.y * t, Axt = colA.x * t;
+        float Bzt = Bz * t, Byt = By * t, Bxt = Bx * t;
+        float Czt = t * Cz, Cyt = t * Cy, Cxt = Cx * t;
+        corners[4].x = Axt + (Bxt + Cxt);
+        corners[4].y = (Cyt + Byt) + Ayt;
+        corners[4].z = (Czt + Bzt) + Azt;
+        float nCzt = nCz * t, nCyt = nCy * t, nCxt = nCx * t;
+        corners[5].x = Axt + (Bxt + nCxt);
+        corners[5].y = (nCyt + Byt) + Ayt;
+        corners[5].z = (nCzt + Bzt) + Azt;
+        corners[6].x = Axt + (Cxt - Bxt);
+        corners[6].y = (Cyt - Byt) + Ayt;
+        corners[6].z = (Czt - Bzt) + Azt;
+        corners[7].x = Axt + (nCxt - Bxt);
+        corners[7].y = (nCyt - Byt) + Ayt;
+        corners[7].z = (nCzt - Bzt) + Azt;
+    }
+
+    // ---- orient the light camera
+    pos.x = viewCamera->world.translate.x;
+    pos.y = viewCamera->world.translate.y;
+    pos.z = viewCamera->world.translate.z;
+    {
+        Struct_14157f080_lc* lc = (Struct_14157f080_lc*)this->fullFrustumCamera;
+        lc->unk6C = pos.x - Dx * 15000.0f;
+        lc->unk70 = pos.y - Dy * 15000.0f;
+        lc->unk74 = pos.z - Dz * 15000.0f;
+        lc = (Struct_14157f080_lc*)this->fullFrustumCamera;
+        rot[0] = Dx;
+        rot[1] = Ux;
+        rot[2] = Rx;
+        rot[3] = Dy;
+        rot[4] = Uy;
+        rot[5] = Ry;
+        rot[6] = Dz;
+        rot[7] = Uz;
+        rot[8] = Rz;
+        memcpy(&lc->unk48, rot, 0x24);
+    }
+    NiFrustum_ctor_f89f0(frust1, 0.0f, 1.0f, 1.0f, 0.0f, 10.0f, 15000.0f, true);
+    NiCamera_SetViewFrustum((char*)this->fullFrustumCamera, frust1);
+    vp[0] = 0.0f;
+    vp[1] = 1.0f;
+    vp[2] = 1.0f;
+    vp[3] = 0.0f;
+    memcpy(&this->fullFrustumCamera->port, vp, 0x10);
+    *upd1 = 0;
+    NiAVObject_Update(this->fullFrustumCamera, upd1);
+
+    // ---- project the corners into the light camera, hull them, build the light's plane set
+    mm_init();
+    ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);
+    Opaque_14157f080_pts1* pts1 = (Opaque_14157f080_pts1*)heap->Allocate(0x40, 8);
+    unsigned idx = ((Struct_14157f080_F*)F)->unk50;  // retail reads its slot uninitialised on the first pass
+    {
+        float maxZ = -3.402823466e+38f;
+        int* p = (int*)pts1;
+        for (unsigned i = 0; i < 8; ++i) {
+            pt1.x = pos.x + corners[i].x;
+            pt1.y = pos.y + corners[i].y;
+            pt1.z = pos.z + corners[i].z;
+            o3[0] = ((const float*)NiPoint3_ZERO)[0];
+            o3[1] = ((const float*)NiPoint3_ZERO)[1];
+            o3[2] = ((const float*)NiPoint3_ZERO)[2];
+            this->fullFrustumCamera->WorldPtToScreenPtNoClip(&pt1.x, &o3[0], &o3[1], &o3[2], 1e-5f);
+            p[0] = r_ceil(o3[0]);
+            p[1] = r_ceil(o3[1]);
+            if (o3[2] > maxZ) {
+                idx = i;
+                maxZ = o3[2];
+            }
+            p += 2;
+        }
+    }
+    ((Struct_14157f080_F*)F)->unk50 = idx;
+    char* hull1 = (char*)heap->Allocate(0x20, 8);
+    FR(char*, RB(0x260)) = hull1;
+    cnt1 = 0;
+    BSUtilities::GenerateConvexHull2D(heap, 8, (int*)pts1, &cnt1, (long long)hull1);
+    for (int k = 0; k < 6; ++k)
+        NiPlane_ctor_f7430(ARRAY_ELEMENT(Struct_14157f080_planes1_el, planes1, k));
+    planes1->unk60 = 0x3f;
+    planes1->unk64 = 0x3f;
+    this->ComputeCullingPlanesFromHull(planes1, &corners[0].x, (const unsigned int*)hull1, cnt1, &dir.x, &pos.x, idx);
+    for (unsigned i = 0; i < this->fullFrustumCullingProcessArray.size; ++i) {
+        char* e = ((char*)this->fullFrustumCullingProcessArray.items[i]);
+        memcpy(&((BSGeometryListCullingProcess*)e)->customCullPlanes, planes1, 0x70);
+        *(char*)&((Struct_14157f080_i*)this->fullFrustumCullingProcessArray.items[i])->unk11F = 1;
+    }
+    heap->Deallocate((unsigned long long)pts1);
+    heap->Deallocate((unsigned long long)hull1);
+
+    // ---- cascade split distances
+    unsigned res = *(unsigned*)g_BSShadowDirectionalLight_UpdateCamerasI_int;
+    FR(unsigned, RB(0x3c)) = res;
+    unsigned n = this->shadowMapCount;
+    {
+        float g = *(float*)fShadowDistance_Display;
+        float h = ((Struct_14157f080_DAT_1420d9468*)Setting_fFirstSliceDistance_Display)->unk08;
+        h = (h > 500.0f) ? h : 500.0f;
+        float a = g / (float)n;
+        a = (a < h) ? a : h;
+        split[0] = a / g;
+        if (n > 1) {
+            float inv = 1.0f / (float)(n - 1);
+            float s0 = split[0];
+            for (unsigned k = 1;;) {
+                split[k] = ((1.0f - s0) * (float)k) * inv + s0;
+                ++k;
+                if (k >= n) break;
+                s0 = split[0];
+            }
+        }
+    }
+
+    if (n != 0) {
+        float ratio = s / tNear;
+        float range = s - tNear;
+        vpFull[0] = 0.0f;
+        vpFull[1] = 1.0f;
+        vpFull[2] = 1.0f;
+        vpFull[3] = 0.0f;
+        vp[0] = 0.0f;
+        float resF = res;
+        float invRes = 1.0f / resF;
+        float nearD = tNear;
+        unsigned i = 0;
+        do {
+            float sp = split[i];
+            float pw = crt_powf(ratio, sp);
+            ((float*)(&this->unk598))[i] = nearD;
+            *ARRAY_ELEMENT(float, (((Struct_14157f080_this*)this)->unk5A4), i) =
+                (((range * sp + tNear) + pw * tNear) * 0.5f) + ((Struct_14157f080_DAT_1420d94e0*)Setting_fSplitOverlap_Display)->unk08;
+            unsigned long long eo = (unsigned long long)i * 0xf0;
+
+            // cascade camera
+            if (((Struct_14157f080_data*)((char*)this->shadowMapDataList.data + eo))->unk40 == 0) {
+                unsigned savedTag = core1_tlsAllocTag;
+                core1_tlsAllocTag = 0x1d;
+                mm_init();
+                void* mem = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x188, 0, false);
+                char* c = mem ? NiCamera_ctor(mem) : 0;
+                assign_ref((char**)&((Struct_14157f080_data*)((char*)this->shadowMapDataList.data + eo))->unk40, c);
+                core1_tlsAllocTag = savedTag;
+            }
+            *upd2 = 0;
+            {
+                char* c = ((Struct_14157f080_data*)((char*)this->shadowMapDataList.data + eo))->unk40;
+                memcpy(&((NiAVObject*)c)->local, rot, 0x24);
+                c = ((Struct_14157f080_data*)((char*)this->shadowMapDataList.data + eo))->unk40;
+                ((void (*)(char*, void*))(*(const NiAVObject_vtbl**)c)->UpdateWorldData)(c, upd2);
+            }
+            char* ents = (char*)this->shadowMapDataList.data;
+            const float* W = (const float*)(((Struct_14157f080_ents*)((char*)ents + eo))->unk40 + 0x7c);
+            float w02 = W[2], w12 = W[5], w22 = W[8], w01 = W[1], w11 = W[4], w21 = W[7];
+            float w00 = W[0], w10 = W[3], w20 = W[6];
+            dir.x = w00;
+            dir.y = w10;
+            dir.z = w20;
+
+            // near / far planes along the view axis
+            {
+                float nd = *ARRAY_ELEMENT(float, (&this->unk598), i);
+                nearPt.x = nd * colA.x + ((Struct_14157f080_viewCamera*)viewCamera)->unkA0;
+                nearPt.y = nd * colA.y + ((Struct_14157f080_viewCamera*)viewCamera)->unkA4;
+                nearPt.z = nd * colA.z + ((Struct_14157f080_viewCamera*)viewCamera)->unkA8;
+                float* pl = NiPlane_ctor_f74a0(plTmp1, &colA.x, &nearPt.x);
+                memcpy((char*)&((Struct_14157f080_ents*)((char*)ents + eo))->unk5C[0], pl, 0x10);
+            }
+            {
+                float fd = *ARRAY_ELEMENT(float, (&this->unk598[12]), i);
+                farPt.x = fd * colA.x + ((Struct_14157f080_viewCamera*)viewCamera)->unkA0;
+                farPt.y = fd * colA.y + ((Struct_14157f080_viewCamera*)viewCamera)->unkA4;
+                farPt.z = fd * colA.z + ((Struct_14157f080_viewCamera*)viewCamera)->unkA8;
+                negA.x = -colA.x;
+                negA.y = -colA.y;
+                negA.z = -colA.z;
+                char* ents2 = (char*)this->shadowMapDataList.data;
+                float* pl = NiPlane_ctor_f74a0(plTmp2, &negA.x, &farPt.x);
+                memcpy((char*)&((Struct_14157f080_ents2*)((char*)ents2 + eo))->unk6C[0], pl, 0x10);
+            }
+
+            // corners: the previous far rectangle becomes the near one, new far rectangle at far[i]
+            memcpy(&corners[0], &corners[4], 0x30);
+            {
+                float f = *ARRAY_ELEMENT(float, (((Struct_14157f080_this*)this)->unk5A4), i);
+                float fAz = f * colA.z, fAy = f * colA.y, fAx = f * colA.x;
+                corners[4].x = (Cx + Bx) * f + fAx;
+                corners[4].y = (Cy + By) * f + fAy;
+                corners[4].z = (Cz + Bz) * f + fAz;
+                corners[5].x = (Bx + nCx) * f + fAx;
+                corners[5].y = (By + nCy) * f + fAy;
+                corners[5].z = (Bz + nCz) * f + fAz;
+                corners[6].x = fAx + (f * Cx - f * Bx);
+                corners[6].y = (f * Cy - f * By) + fAy;
+                corners[6].z = (f * Cz - f * Bz) + fAz;
+                corners[7].x = fAx + (f * nCx - f * Bx);
+                corners[7].y = (nCy * f - f * By) + fAy;
+                corners[7].z = (nCz * f - f * Bz) + fAz;
+            }
+
+            // snap the cascade centre to its texel grid
+            float sc0 = ((Struct_14157f080_data*)((char*)this->shadowMapDataList.data + eo))->unkCC;
+            float px = ((Struct_14157f080_viewCamera*)viewCamera)->unkA0, py = ((Struct_14157f080_viewCamera*)viewCamera)->unkA4;
+            float a, b, c3;
+            if (sc0 >= 1.0f) {
+                float k = (float)(unsigned)sc0;
+                float ik = 1.0f / k;
+                c3 = r_floor(((w12 * py + w02 * px) + w22 * *(float*)((char*)viewCamera + offsetof(NiCamera, world.translate.z))) * ik) * k;
+                b = r_floor(((w11 * ((Struct_14157f080_viewCamera*)viewCamera)->unkA4 + w01 * px) + w21 * ((Struct_14157f080_viewCamera*)viewCamera)->unkA8) * ik) * k;
+                a = r_floor(((w10 * ((Struct_14157f080_viewCamera*)viewCamera)->unkA4 + w00 * px) + w20 * ((Struct_14157f080_viewCamera*)viewCamera)->unkA8) * ik) * k;
+            } else {
+                float k = (float)(unsigned)(1.0f / sc0);
+                float f3 = r_floor(((w12 * py + w02 * px) + w22 * *(float*)((char*)viewCamera + offsetof(NiCamera, world.translate.z))) * k);
+                float ik = 1.0f / k;
+                c3 = ik * f3;
+                b = ik * r_floor(((w11 * ((Struct_14157f080_viewCamera*)viewCamera)->unkA4 + w01 * px) + w21 * ((Struct_14157f080_viewCamera*)viewCamera)->unkA8) * k);
+                a = ik * r_floor(((w10 * ((Struct_14157f080_viewCamera*)viewCamera)->unkA4 + w00 * px) + w20 * ((Struct_14157f080_viewCamera*)viewCamera)->unkA8) * k);
+            }
+            float cZ = (w22 * c3 + w21 * b) + w20 * a;
+            float cY = (w12 * c3 + w11 * b) + w10 * a;
+            float cX = (w01 * b + w02 * c3) + w00 * a;
+            center.x = cX;
+            center.y = cY;
+            center.z = cZ;
+            {
+                Struct_14157f080_c* c = (Struct_14157f080_c*)((Struct_14157f080_data*)((char*)this->shadowMapDataList.data + eo))->unk40;
+                c->unk6C = cX - w00 * 15000.0f;
+                c->unk70 = cY - w10 * 15000.0f;
+                c->unk74 = cZ - w20 * 15000.0f;
+                c = (Struct_14157f080_c*)((Struct_14157f080_data*)((char*)this->shadowMapDataList.data + eo))->unk40;
+                memcpy(((Struct_14157f080_c_2*)c)->unk48, rot, 0x24);
+            }
+            NiFrustum_ctor_f89f0(frust2, 0.0f, 1.0f, 1.0f, 0.0f, 10.0f, 15000.0f, true);
+            NiCamera_SetViewFrustum(((Struct_14157f080_data*)((char*)this->shadowMapDataList.data + eo))->unk40, frust2);
+            memcpy((char*)&((Struct_14157f080_x40*)(((Struct_14157f080_shadowMap*)((char*)this->shadowMapDataList.data + eo))->unk40))->unk174[0], vpFull, 0x10);
+            NiAVObject_Update((NiAVObject*)(((Struct_14157f080_data*)((char*)this->shadowMapDataList.data + eo))->unk40), upd2);
+
+            // project the cascade corners into the cascade camera
+            mm_init();
+            ScrapHeap* heap2 = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);
+            FR(void*, RB(-0x80)) = heap2;
+            Opaque_14157f080_pts2* pts2 = (Opaque_14157f080_pts2*)heap2->Allocate(0x40, 8);
+            float minX = 3.402823466e+38f, minY = 3.402823466e+38f, minZ = 3.402823466e+38f;
+            float maxX = -3.402823466e+38f, maxY = -3.402823466e+38f, maxZ = -3.402823466e+38f;
+            {
+                unsigned id = ((Struct_14157f080_F*)F)->unk50;
+                int* p = (int*)pts2;
+                for (unsigned j = 0; j < 8; ++j) {
+                    float* o = proj + j * 3;
+                    pt2.x = cX + corners[j].x;
+                    pt2.y = cY + corners[j].y;
+                    pt2.z = cZ + corners[j].z;
+                    ((NiCamera*)((Struct_14157f080_data*)((char*)this->shadowMapDataList.data + eo))->unk40)->WorldPtToScreenPtNoClip(&pt2.x, &o[0], &o[1], &o[2], 1e-5f);
+                    p[0] = r_ceil(o[0]);
+                    p[1] = r_ceil(o[1]);
+                    float x = o[0], y = o[1], z = o[2];
+                    minX = (x < minX) ? x : minX;
+                    minY = (y < minY) ? y : minY;
+                    minZ = (z < minZ) ? z : minZ;
+                    float nX = (x > maxX) ? x : maxX;
+                    float nY = (y > maxY) ? y : maxY;
+                    float nZ = (z > maxZ) ? z : maxZ;
+                    if (z > maxZ)
+                        id = j;
+                    if (minX >= x) minX = x;
+                    if (minY >= y) minY = y;
+                    if (minZ >= z) minZ = z;
+                    maxX = nX;
+                    if (!(maxX > x)) maxX = x;
+                    maxY = nY;
+                    if (!(maxY > y)) maxY = y;
+                    maxZ = nZ;
+                    if (!(maxZ > z)) maxZ = z;
+                    p += 2;
+                }
+                ((Struct_14157f080_F*)F)->unk50 = id;
+            }
+            Opaque_14157f080_hull2* hull2 = (Opaque_14157f080_hull2*)heap2->Allocate(0x20, 8);
+            cnt2 = 0;
+            BSUtilities::GenerateConvexHull2D(heap2, 8, (int*)pts2, &cnt2, (long long)hull2);
+            for (int k = 0; k < 6; ++k)
+                NiPlane_ctor_f7430(ARRAY_ELEMENT(Struct_14157f080_planes1_el, planes2, k));
+            planes2->unk60 = 0x3f;
+            planes2->unk64 = 0x3f;
+            // retail passes the first pass's (already freed) hull buffer here, not hull2
+            this->ComputeCullingPlanesFromHull(planes2, &corners[0].x, (const unsigned int*)FR(char*, RB(0x260)), cnt2, &dir.x, &center.x, ((Struct_14157f080_F*)F)->unk50);
+            memcpy((char*)&((Struct_14157f080_xe0*)(((Struct_14157f080_shadowMap*)((char*)this->shadowMapDataList.data + eo))->unkE0))->unkAC[0], planes2, 0x70);
+            *(char*)&((Struct_14157f080_xe0*)(((Struct_14157f080_shadowMap*)((char*)this->shadowMapDataList.data + eo))->unkE0))->unk11F = 1;
+            heap2->Deallocate((unsigned long long)pts2);
+            heap2->Deallocate((unsigned long long)hull2);
+
+            float farZ = maxZ * 14980.0f + 20.0f;
+            float nearZ = minZ * 14980.0f - 20.0f;
+            *(unsigned*)&((Struct_14157f080_data*)((char*)this->shadowMapDataList.data + eo))->unkD0 = 0;
+            *(unsigned*)&((Struct_14157f080_data*)((char*)this->shadowMapDataList.data + eo))->unkD4 = FR(unsigned, RB(0x3c));
+            *(unsigned*)&((Struct_14157f080_data*)((char*)this->shadowMapDataList.data + eo))->unkDC = 0;
+            *(unsigned*)&((Struct_14157f080_data*)((char*)this->shadowMapDataList.data + eo))->unkD8 = FR(unsigned, RB(0x3c));
+
+            if (!((Struct_14157f080_DAT_1420d94c8*)Setting_bDirShadowMapFullViewPort_Display)->unk08) {
+                bool snapped = false;
+                int dxi = r_floor(maxX - minX);
+                int dyi = r_floor(maxY - minY);
+                unsigned short w16 = ((unsigned short)dxi > (unsigned short)dyi) ? (unsigned short)dxi
+                                                                                 : (unsigned short)dyi;
+                float w = (float)(int)w16;
+                float* sc = (float*)&((Struct_14157f080_data*)((char*)this->shadowMapDataList.data + eo))->unkCC;
+                if (w > resF * *sc) {
+                    float q = w * invRes;
+                    *sc = r_ceil(q);
+                    sc = (float*)&((Struct_14157f080_data*)((char*)this->shadowMapDataList.data + eo))->unkCC;
+                    if (!(1.0f < *sc || 1.0f > *sc) && !(q >= 0.5f))
+                        *sc = 1.0f / r_floor(resF / w);
+                } else if (!(w * invRes >= 1.0f)) {
+                    *sc = r_floor(resF / w);
+                    snapped = true;
+                }
+                Struct_14157f080_e* e = (Struct_14157f080_e*)((char*)this->shadowMapDataList.data + eo);
+                float kk = (float)(unsigned)e->unkCC;
+                float ik = 1.0f / kk;
+                if (snapped) {
+                    maxX = r_ceil(kk * maxX) * ik;
+                    minX = r_floor(kk * minX) * ik;
+                    maxY = r_ceil(kk * maxY) * ik;
+                    minY = r_floor(kk * minY) * ik;
+                } else {
+                    maxX = r_ceil(ik * maxX) * kk;
+                    minX = r_floor(ik * minX) * kk;
+                    maxY = r_ceil(ik * maxY) * kk;
+                    minY = r_floor(ik * minY) * kk;
+                }
+                int ex = r_floor(maxX - minX);
+                int ey = r_floor(maxY - minY);
+                float mul = snapped ? kk : ik;
+                e->unkD4 = (unsigned short)(int)r_ceil((float)(int)(unsigned short)ex * mul);
+                unsigned short hh = (unsigned short)(int)r_ceil((float)(int)(unsigned short)ey * mul);
+                Struct_14157f080_e2* e2 = (Struct_14157f080_e2*)((char*)this->shadowMapDataList.data + eo);
+                e2->unkD8 = (unsigned)hh + e2->unkDC;
+            }
+
+            NiFrustum_ctor_f89f0(frust3, minX, maxX, maxY, minY, nearZ, farZ, true);
+            NiCamera_SetViewFrustum(((Struct_14157f080_data*)((char*)this->shadowMapDataList.data + eo))->unk40, frust3);
+            {
+                Struct_14157f080_e* e = (Struct_14157f080_e*)((char*)this->shadowMapDataList.data + eo);
+                float v = (float)e->unkD4 * invRes;
+                vp[1] = (v > 1.0f) ? 1.0f : v;
+                vp[3] = (float)e->unkDC * invRes;
+                v = (float)e->unkD8 * invRes;
+                vp[2] = (v > 1.0f) ? 1.0f : v;
+                memcpy(e->unk40 + 0x174, vp, 0x10);
+            }
+            NiAVObject_Update((NiAVObject*)(((Struct_14157f080_data*)((char*)this->shadowMapDataList.data + eo))->unk40), upd2);
+
+            // cascade shader accumulator
+            if (((Struct_14157f080_data*)((char*)this->shadowMapDataList.data + eo))->unk48 == 0) {
+                unsigned savedTag = core1_tlsAllocTag;
+                core1_tlsAllocTag = 0x1d;
+                mm_init();
+                void* mem = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x180, 0, false);
+                BSShaderAccumulator* acc = (BSShaderAccumulator*)(mem ? BSShaderAccumulator_ctor(mem, 0x63) : 0);
+                assign_ref((char**)&((Struct_14157f080_data*)((char*)this->shadowMapDataList.data + eo))->unk48, (char*)acc);
+                *(unsigned*)&((Struct_14157f080_x48*)(((Struct_14157f080_shadowMap*)((char*)this->shadowMapDataList.data + eo))->unk48))->unk150 = 0xe;
+                *(char*)&((Struct_14157f080_x48*)(((Struct_14157f080_shadowMap*)((char*)this->shadowMapDataList.data + eo))->unk48))->unk12C = 0;
+                *(char*)&((Struct_14157f080_x48*)(((Struct_14157f080_shadowMap*)((char*)this->shadowMapDataList.data + eo))->unk48))->unk12D = 1;
+                core1_tlsAllocTag = savedTag;
+            }
+            ((Struct_14157f080_x48*)(((Struct_14157f080_shadowMap*)((char*)this->shadowMapDataList.data + eo))->unk48))->unk148 =
+                (unsigned long long)g_pMainShadowSceneNode;
+
+            nearD = *ARRAY_ELEMENT(float, (((Struct_14157f080_this*)this)->unk5A4), i) - ((Struct_14157f080_DAT_1420d94e0*)Setting_fSplitOverlap_Display)->unk08 * 2.0f;
+            ++i;
+        } while (i < this->shadowMapCount);
+    }
+    this->unk0D0 = 0;
+    return true;
+}

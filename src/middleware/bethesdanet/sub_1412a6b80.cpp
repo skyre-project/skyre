@@ -1,0 +1,83 @@
+// name: BSPlatform::MakeSteamAuthInfo  // src: GUESS (confidence: medium) (Builds a shared_ptr<SteamExternalAuthInfo> out-pair from a1's getter, releasing the old control block)
+// locals: src: GUESS (confidence: medium) (named from their use)
+#include "types/MemoryManager.h"
+#include <intrin.h>
+// Builds a shared_ptr<SteamExternalAuthInfo> out-pair from a1's getter, releasing the old control block.
+#include <windows.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_1412a6b80_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1412a6b80_v6 {
+    unsigned char _pad_0[0x10];
+    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1412a6b80_v6) == 0x18, "Struct_1412a6b80_v6 layout");
+}
+
+namespace {
+// Struct_1412a6b80_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1412a6b80_v7 {
+    char* unk00;                        // 00
+    unsigned char unk08[0x4];           // 08  src: SHAPE (embedded object: address only)
+    int unk0C;                          // 0C
+};
+static_assert(sizeof(Struct_1412a6b80_v7) == 0x10, "Struct_1412a6b80_v7 layout");
+}
+
+namespace {
+// Struct_1412a6b80_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1412a6b80_v5 {
+    void* unk00;                        // 00
+    int unk08;                          // 08
+    int unk0C;                          // 0C
+    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1412a6b80_v5) == 0x18, "Struct_1412a6b80_v5 layout");
+}
+
+extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
+extern "C" void* BSWin32SystemUtility_func(void);  // 141598ef0
+extern "C" void bnet_SteamExternalAuthInfo_ctor(void* dst, void* src, unsigned long long n);  // 14131a960
+extern "C" char DAT_14369a810[];
+extern "C" volatile int DAT_14369ac98;
+extern "C" char DAT_141ad8440[];
+
+extern "C" void** sub_1412a6b80(char* object /* src: GUESS (low) */, void** a2) {
+    a2[0] = 0;
+    a2[1] = 0;
+    char* obj = *(char**)object;
+    if (obj && obj[0xa]) {
+        char* ticketSource = (char*)((void* (*)(char*))BSWin32SystemUtility_func)(object);
+        void* ticketData;
+        unsigned long long v9;
+        (*(void (**)(char*, void**, unsigned long long*))(*(char**)ticketSource + 0x18))(ticketSource, &ticketData, &v9);
+        char* v4 = (char*)ticketData;
+        if (v4 && v9 > 0) {
+            volatile char* copy = v4;
+            if (MemoryManager_Instance_uiinitFence != 2)
+                ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
+            Struct_1412a6b80_v5* newAuthInfo = (Struct_1412a6b80_v5*)MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0x468, 0, false);
+            Struct_1412a6b80_v6* authInfo = (Struct_1412a6b80_v6*)newAuthInfo;
+            if (newAuthInfo) {
+                newAuthInfo->unk08 = 1;
+                newAuthInfo->unk0C = 1;
+                newAuthInfo->unk00 = DAT_141ad8440;
+                bnet_SteamExternalAuthInfo_ctor(&newAuthInfo->unk10, v4, v9);
+            } else {
+                authInfo = 0;
+            }
+            a2[0] = &authInfo->unk10;
+            Struct_1412a6b80_v7* controlBlock = (Struct_1412a6b80_v7*)a2[1];
+            a2[1] = authInfo;
+            if (controlBlock) {
+                if (_InterlockedExchangeAdd((volatile long*)&controlBlock->unk08, -1) == 1) {
+                    (*(void (**)(char*))(controlBlock->unk00))((char*)controlBlock);
+                    if (_InterlockedExchangeAdd((volatile long*)&controlBlock->unk0C, -1) == 1)
+                        (*(void (**)(char*))(controlBlock->unk00 + 8))((char*)controlBlock);
+                }
+            }
+        }
+    }
+    return a2;
+}

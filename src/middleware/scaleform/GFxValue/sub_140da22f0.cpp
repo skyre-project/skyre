@@ -1,0 +1,55 @@
+// name: GASPrototype<GASMatrixObject,GASEnvironment>::ForEachChild_GC<GRefCountBaseGC<323>::MarkInCycleFunctor>  // src: GUESS (confidence: high) (ExecuteForEachChild_GC, a named library slot, calls it for operation 1)
+// sub_140da22f0: call two helpers, then walk the array at this+0xA0 and relink each node with refcount bit 27 clear onto the list at a2+0x58.
+#include "types/GRefCountBaseGC_323.h"
+#include "types/Struct_140d0fdd0.h"
+#include "types/GRefCountCollector_323.h"
+
+namespace {
+// Struct_140da22f0_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140da22f0_v5 {
+    unsigned char _pad_0[0x8];
+    unsigned long long unk08;  // 08
+};
+static_assert(sizeof(Struct_140da22f0_v5) == 0x10, "Struct_140da22f0_v5 layout");
+}
+
+namespace {
+// Struct_140da22f0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140da22f0_node {
+    unsigned char _pad_0[0x8];
+    void* unk08;                        // 08
+    unsigned int unk10;                 // 10
+    unsigned char _pad_14[0x4];
+    void* unk18;  // 18
+};
+static_assert(sizeof(Struct_140da22f0_node) == 0x20, "Struct_140da22f0_node layout");
+}
+extern "C" void GASObject_ForEachChild_GC(long long p1, GRefCountCollector_323* p2);  // 140d0fbb0
+extern "C" long long GASFunctionRefBase_ForEachChild_GC_15850(void* p1, long long p2);  // 140d15850
+
+extern "C" long long sub_140da22f0(void* p1, GRefCountCollector_323* p2) {
+    Struct_140d0fdd0* self = (Struct_140d0fdd0*)p1;
+    char* result;
+    GASObject_ForEachChild_GC((long long)p1, p2);
+    GASFunctionRefBase_ForEachChild_GC_15850(&self->unk70, (long long)p2);
+    result = (char*)(GASFunctionRefBase_ForEachChild_GC_15850(&self->unk88, (long long)p2));
+    Struct_140da22f0_v5* v5 = (Struct_140da22f0_v5*)self->unkA0;
+    if (v5) {
+        unsigned long long v6 = v5->unk08;
+        for (unsigned long long i = 0; i < v6; ++i) {
+            result = (char*)(((long long*)(*(char**)(self->unkA0)))[i]);
+            if (result) {
+                Struct_140da22f0_node* node = (Struct_140da22f0_node*)result;
+                if ((--node->unk10 & 0x8000000u) == 0) {
+                    node->unk18 = (void*)((GRefCountBaseGC_323*)((char*)p2->pLastPtr->pNext))->pPrev;
+                    node->unk08 = (char*)p2->pLastPtr->pNext;
+                    *(void**)&((GRefCountBaseGC_323*)((char*)p2->pLastPtr->pNext))->pPrev = node;
+                    *(void**)(char**)&p2->pLastPtr->pNext = node;
+                    p2->pLastPtr = (GRefCountBaseGC_323*)node;
+                    node->unk10 |= 0x8000000u;
+                }
+            }
+        }
+    }
+    return (long long)result;
+}

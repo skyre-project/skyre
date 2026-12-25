@@ -1,0 +1,96 @@
+// name: GASImeProto::GASImeProto  // src: GUESS (confidence: high) (constructor: GASObject's, then the vtables up to GASImeProto)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_140dd1850: init object at a1 (vtables, zeroed state fields, helper calls), returns a1
+
+namespace {
+// Struct_140dd1850_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140dd1850_a1 {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x18];
+    void* unk20;  // 20
+    unsigned char _pad_28[0x8];
+    void* unk30;  // 30
+    unsigned char _pad_38[0x30];
+    void* unk68;                        // 68
+    long long unk70;                    // 70
+    long long unk78;                    // 78
+    unsigned char unk80;                // 80
+    unsigned char _pad_81[0x7];
+    long long unk88;                    // 88
+    long long unk90;                    // 90
+    unsigned char unk98;                // 98
+    unsigned char _pad_99[0x7];
+    long long unkA0;  // A0
+};
+static_assert(sizeof(Struct_140dd1850_a1) == 0xA8, "Struct_140dd1850_a1 layout");
+}
+
+namespace {
+// Struct_140dd1850_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140dd1850_a3 {
+    unsigned char _pad_0[0x10];
+    unsigned int unk10;  // 10
+    unsigned char _pad_14[0x4];
+};
+static_assert(sizeof(Struct_140dd1850_a3) == 0x18, "Struct_140dd1850_a3 layout");
+}
+struct Obj;
+extern "C" Obj* GASObject_ctor_10ff0(Obj* self, void** src);  // 140d10ff0
+extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
+extern "C" void GASValue_dtor(char* a);  // 140d0be30
+extern "C" unsigned char GASObject_SetMemberRaw(long long* p1, long long* p2, long long* p3, char* p4, unsigned char* p5);  // 140d14300
+extern "C" void GASObject_SetConstMemberRaw(char* self, char* p2, long long** p3, void* p4);  // 140d13210
+extern "C" void GASPrototypeBase_InitFunctionMembers(unsigned long long p1, long long p2, long long* p3, long long* p4, unsigned long long p5);  // 140d13360
+extern "C" char DAT_141a384e0[];
+extern "C" char DAT_141a38528[];
+extern "C" char DAT_141a385d0[];
+extern "C" char DAT_141a38618[];
+extern "C" char DAT_141a386c0[];
+extern "C" char DAT_141a386c8[];
+extern "C" char DAT_141a38710[];
+extern "C" char DAT_141a387b8[];
+extern "C" char DAT_141a38250[];
+
+extern "C" void* sub_140dd1850(Struct_140dd1850_a1* self, long long* stringContext /* src: GUESS (medium) */, Struct_140dd1850_a3* pprototype /* src: GUESS (medium) */, void* constructor /* src: GUESS (medium) */) {
+    char buffer[56];
+    unsigned char flags;
+    GASObject_ctor_10ff0((Obj*)self, (void**)stringContext);
+    self->unk00 = DAT_141a384e0;
+    self->unk20 = DAT_141a38528;
+    if (!self->unk30) {
+        long long* v8 = (long long*)(*stringContext + 0x280);
+        flags = 3;
+        buffer[0] = 0xA;
+        GASObject_SetMemberRaw((long long*)&self->unk20, stringContext, v8, buffer, &flags);
+        GASValue_dtor(buffer);
+    }
+    if (pprototype) {
+        pprototype->unk10 = (pprototype->unk10 + 1) & 0x8FFFFFFF;
+    }
+    Struct_140dd1850_a3* unk30 = (Struct_140dd1850_a3*)self->unk30;
+    if (unk30) {
+        unsigned unk10 = unk30->unk10;
+        if (unk10 & 0x3FFFFFF) {
+            unk30->unk10 = unk10 - 1;
+            GRefCountBaseGC_323_ReleaseInternal((char*)unk30);
+        }
+    }
+    self->unk30 = pprototype;
+    self->unk80 = 0;
+    self->unk70 = 0;
+    self->unk78 = 0;
+    self->unk98 = 0;
+    self->unk88 = 0;
+    self->unk90 = 0;
+    self->unkA0 = 0;
+    self->unk00 = DAT_141a385d0;
+    self->unk20 = DAT_141a38618;
+    self->unk68 = DAT_141a386c0;
+    GASObject_SetConstMemberRaw((char*)&self->unk68, (char*)self, (long long**)stringContext, constructor);
+    flags = 1;
+    self->unk00 = DAT_141a386c8;
+    self->unk20 = DAT_141a38710;
+    self->unk68 = DAT_141a387b8;
+    GASPrototypeBase_InitFunctionMembers((unsigned long long)&self->unk68, (long long)self, stringContext, (long long*)DAT_141a38250, (unsigned long long)&flags);
+    return self;
+}

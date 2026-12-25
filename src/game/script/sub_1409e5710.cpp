@@ -1,0 +1,119 @@
+// name: ScriptCounterBlock::WriteToStream  // src: GUESS (confidence: low) (takes a lock, writes a 32-bit counter delta to a stream with optional byteswap, then fires a callbac)
+// sub_1409e5710: lock-guarded 32-bit stream write (bswap if flagged) with optional callback; releases lock on exit.
+#include <windows.h>
+#include <intrin.h>
+#include <stdint.h>
+
+namespace {
+// Struct_1409e5710_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1409e5710_unk00 {
+    unsigned char _pad_0[0x28];
+    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1409e5710_unk00) == 0x30, "Struct_1409e5710_unk00 layout");
+}
+
+namespace {
+// Struct_1409e5710_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1409e5710_self {
+    unsigned char _pad_0[0x8950];
+    unsigned char unk8950[0x10];        // 8950  src: SHAPE (embedded object: address only)
+    unsigned char unk8960[0x4];         // 8960  src: SHAPE (embedded object: address only)
+    unsigned int unk8964;               // 8964
+    unsigned int unk8968;               // 8968
+};
+static_assert(sizeof(Struct_1409e5710_self) == 0x896C, "Struct_1409e5710_self layout");
+}
+
+// Opaque_1409e5710_cbCtx: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_1409e5710_cbCtx;
+
+namespace {
+// Struct_1409e5710_buf: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1409e5710_buf {
+    unsigned char _pad_0[0x10];
+    void* unk10;  // 10
+};
+static_assert(sizeof(Struct_1409e5710_buf) == 0x18, "Struct_1409e5710_buf layout");
+}
+
+namespace {
+// Struct_1409e5710_stream: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1409e5710_stream {
+    Struct_1409e5710_unk00* unk00;  // 00
+    unsigned char _pad_8[0x4];
+    char unk0C;  // 0C
+    unsigned char _pad_D[0x3];
+    Struct_1409e5710_buf* unk10;        // 10
+    char unk18;                         // 18
+    unsigned char _pad_19[0x7];
+};
+static_assert(sizeof(Struct_1409e5710_stream) == 0x20, "Struct_1409e5710_stream layout");
+}
+
+struct Stream;
+extern "C" void BSRecursiveLock_Lock(void* lock, unsigned int spins);  // 1401b4d80
+extern "C" int BSStorage_PrepareStreamBuffer(void* s, unsigned long long n);  // 1402fec00
+extern "C" bool sub_1409eae70(void* self, void* st);
+
+namespace {
+struct CbArg {
+    unsigned char f;
+    char pad[7];
+    void* s;
+    void* a;
+};
+
+// Releases the recursive lock when the function scope exits.
+struct LockRelease {
+    char* p;
+    ~LockRelease() {
+        char* lockWord = p;  // src: GUESS (medium) lock word pointer
+        if (lockWord) {
+            _mm_lfence();
+            if (*(unsigned*)lockWord == GetCurrentThreadId()) {
+                if (*(unsigned*)(lockWord + 4) == 1) {
+                    *(unsigned*)lockWord = 0;
+                    _mm_mfence();
+                    _InterlockedCompareExchange((volatile long*)(lockWord + 4), 0, 1);
+                } else {
+                    _InterlockedDecrement((volatile long*)(lockWord + 4));
+                }
+            }
+        }
+    }
+};
+}
+
+extern "C" unsigned char sub_1409e5710(Struct_1409e5710_self* self /* src: GUESS (medium) */, Opaque_1409e5710_cbCtx* cbCtx /* src: GUESS (low) */, Struct_1409e5710_stream* stream /* src: GUESS (medium) */) {
+    char* lock = (char*)&self->unk8950;  // src: GUESS (high) lock guarding the counter block
+    LockRelease g{lock};
+    BSRecursiveLock_Lock(lock, 0);
+    char* callbackList = (char*)&self->unk8960;  // src: GUESS (low) callback list passed to sub_1409eae70
+    unsigned value = self->unk8964 - self->unk8968;  // src: GUESS (medium) counter delta
+    if (stream->unk0C) {
+        value = _byteswap_ulong(value);
+    }
+    int result;  // src: GUESS (high) 0 on success
+    if (stream->unk18 && stream->unk10) {
+        result = BSStorage_PrepareStreamBuffer(stream, 4);
+        if (result == 0) {
+            Struct_1409e5710_buf* buf = stream->unk10;  // src: GUESS (medium) output buffer
+            unsigned* dst = (unsigned int*)buf->unk10;  // src: GUESS (medium) write cursor
+            *dst = value;
+            *(char**)&buf->unk10 += 4;
+        }
+    } else {
+        result = (*(int (**)(void*, unsigned, unsigned*))(stream->unk00)->unk28)(stream, 4, &value);
+    }
+    unsigned char ret = (result == 0);  // src: GUESS (medium) success flag
+    if (result == 0) {
+        CbArg cb;
+        cb.f = 1;
+        cb.s = stream;
+        cb.a = cbCtx;
+        sub_1409eae70(callbackList, &cb);
+        ret = cb.f;
+    }
+    return ret;  // src: GUESS (low)
+}

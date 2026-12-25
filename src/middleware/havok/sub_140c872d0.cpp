@@ -1,0 +1,33 @@
+// name: hkpSphereBoxAgent::createBoxSphereAgent  // src: LE_MAP (?createBoxSphereAgent@hkpSphereBoxAgent@@KAPAVhkpCollisionAgent@@ABVhkpCdBody@@0ABUhkpCollisionInput@@PAVhkpContactMgr@@@Z, matched by the vtables it references: ?$hkpSymmetricAgentLinearCast@VhkpSphereBoxAgent@@)
+// sub_140c872d0: TLS-based allocate 0x20 bytes via allocator vfunc, init hkpSphereBoxAgent cast record.
+#include "types/hkMemoryAllocator.h"
+#include "types/hkMemoryRouter.h"
+#include <windows.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140c872d0_result: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140c872d0_result {
+    void* unk00;                        // 00
+    unsigned int unk08;                 // 08
+    unsigned char _pad_C[0x4];
+    void* unk10;                        // 10
+    unsigned short unk18;               // 18
+    unsigned char _pad_1A[0x6];
+};
+static_assert(sizeof(Struct_140c872d0_result) == 0x20, "Struct_140c872d0_result layout");
+}
+
+extern "C" unsigned int DAT_14325a844;
+extern "C" char DAT_141a1a780[];
+
+extern "C" void* sub_140c872d0(void* a1, void* a2, void* a3, void* a4) {
+    hkMemoryRouter* value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    hkMemoryAllocator* alloc = value->heap;
+    Struct_140c872d0_result* result = (Struct_140c872d0_result*)alloc->blockAlloc(0x20);
+    result->unk08 = 0x1FFFF;
+    result->unk10 = a4;
+    result->unk18 = 0xFFFF;
+    result->unk00 = DAT_141a1a780;
+    return result;
+}

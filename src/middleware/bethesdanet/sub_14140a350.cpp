@@ -1,0 +1,96 @@
+// name: bnet::CustomDataConverter::ReadString  // src: GUESS (confidence: high) (converts JSON string field into a3 or logs a CustomDataConverter error)
+// sub_14140a350: converts JSON string field into a3 or logs a CustomDataConverter error
+#include <stdint.h>
+#include <stddef.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_14140a350_a5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14140a350_a5 {
+    unsigned char _pad_0[0x10];
+    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_14140a350_a5) == 0x18, "Struct_14140a350_a5 layout");
+}
+
+extern "C" unsigned int ReadJsonBase64(void* a1, void* a2, long long* a3);  // 1413e6570
+extern "C" void SetConversionError(char* a1, void* a2);  // 1414097e0
+extern "C" bool bnet_Logger_IsMuted(unsigned int a1, unsigned int a2);  // 14128c360
+extern "C" bool bnet_Logger_IsStarted();  // 14128c380
+extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
+extern "C" bool bnet_Logger_GoesToReport(unsigned int a1, unsigned int a2);  // 14128c1a0
+extern "C" void bnet_Log_BDK_Internal(void* a, const char* fmt, ...);  // 1412d7c70
+extern "C" void bnet_ReportLog_bdk_internal(void* a, const char* fmt, ...);  // 1412d7cb0
+extern "C" long long std_vector_unsigned_char_reserve(long long* a1, long long a2);  // 1412f0d80
+extern "C" __declspec(noreturn) void std_vector_Xlen_f0e40();
+extern "C" int crt_memcpy_s_0ba30(void* a1, size_t a2, const void* a3, size_t a4);  // 14140ba30
+
+extern "C" unsigned int DAT_1420d5040;
+extern "C" void* DAT_143356368;
+extern "C" void (*DAT_143356370)(void*);
+
+namespace {
+struct LocalBuffer {
+    char* begin;
+    char* end;
+    int64_t cap;
+    uint64_t size;
+    char sso[0x410];
+
+    LocalBuffer() : begin(nullptr), end(nullptr), cap(0), size(0) {}
+    ~LocalBuffer() {
+        char* p = end;
+        if (begin != end) {
+            p = begin;
+        }
+        end = p;
+        size = 0;
+        if (begin && g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr) {
+            g_bnet_ModDetails_dtor_ptr(begin);
+        }
+    }
+};
+}
+
+extern "C" void sub_14140a350(void* a1, void* a2, int64_t* a3, uint64_t* a4, Struct_14140a350_a5* a5) {
+    LocalBuffer buf;
+    unsigned int err = ReadJsonBase64(a1, a2, (long long*)&buf.begin);
+    if (err != 0x21) {
+        if (err != 0) {
+            SetConversionError((char*)a5, a2);
+            *a4 = 0x1000000010002ULL;
+            if (!bnet_Logger_IsMuted(g_bnet_ResultFromCoreError_int, 1)) {
+                if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_ResultFromCoreError_int) <= 1) {
+                    bnet_Log_BDK_Internal((void*)1, "JSON response error in CustomDataConverter: %s", (char*)&a5->unk10);
+                }
+                if (bnet_Logger_GoesToReport(1, g_bnet_ResultFromCoreError_int)) {
+                    bnet_ReportLog_bdk_internal((void*)1, "JSON response error in CustomDataConverter: %s", (char*)&a5->unk10);
+                }
+            }
+        } else {
+            int64_t v9 = a3[2];
+            int64_t v10 = a3[3];
+            uint64_t cap = (v9 == v10) ? 0x80ULL : (uint64_t)(a3[4] - v9);
+            uint64_t sz = buf.size;
+            if (sz > cap && sz > (uint64_t)(a3[4] - v9)) {
+                if (sz > 0x7FFFFFFFFFFFFFFFULL) {
+                    std_vector_Xlen_f0e40();
+                }
+                std_vector_unsigned_char_reserve(a3 + 2, sz);
+                v9 = a3[2];
+                v10 = a3[3];
+                sz = buf.size;
+            }
+            const char* src = buf.begin;
+            if (buf.begin == buf.end) {
+                src = buf.sso;
+            }
+            void* dst = (void*)v9;
+            if (v9 == v10) {
+                dst = a3 + 6;
+            }
+            crt_memcpy_s_0ba30(dst, a3[5], src, sz);
+            *a4 = 0;
+        }
+    }
+}

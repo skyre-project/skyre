@@ -1,0 +1,108 @@
+// name: GFxFontCompactor::AddKerningPair  // src: GUESS (confidence: low) (finds both glyphs in the table and adds a record of two codes and a distance)
+// sub_140e7d780: two-key hash-table lookup (a2, a3) then append packed {a2,a3,a4} to chunked vector at a1+0xB8.
+#include "types/Struct_140e7d780.h"
+#include <windows.h>
+#include <stdint.h>
+
+namespace {
+// Struct_findEntry_t_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
+struct Struct_findEntry_t_el {
+    unsigned char unk00[0x8];  // 00
+};
+}
+
+namespace {
+// Struct_140e7d780_t_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
+struct Struct_140e7d780_t_el {
+    unsigned char unk00[0x8];  // 00
+};
+}
+
+namespace {
+// Struct_findEntry_a0: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_findEntry_a0 {
+    unsigned char _pad_0[0x8];
+    unsigned long long unk08;  // 08
+};
+}
+
+namespace {
+// Struct_140e7d780_140e7d780_el: the fields this code uses; src: SHAPE (7 accesses, class not known)
+struct Struct_140e7d780_140e7d780_el {
+    unsigned char unk00[0x8];           // 00
+    unsigned long long unk08;           // 08
+    unsigned short unk10;               // 10
+};
+}
+
+namespace {
+// Struct_140e7d780_packed: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140e7d780_packed {
+    unsigned char _pad_0[0x4];
+    int unk04;  // 04
+};
+}
+
+namespace {
+// Struct_140e7d780_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140e7d780_a1 {
+    unsigned char _pad_0[0x90];
+    char* unk90;  // 90
+    unsigned char _pad_98[0x20];
+    unsigned char unkB8[0x8];  // B8  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140e7d780_a1) == 0xC0, "Struct_140e7d780_a1 layout");
+}
+
+extern "C" void GArrayPagedBase_GFxFontCompactor_KerningPairType_allocatePage(void* vec, unsigned long long idx);  // 140e81330
+
+namespace {
+__forceinline long long findEntry(char* t, unsigned short k) {
+    unsigned long long h = ((unsigned long long)(unsigned char)k +
+                            0x1003FULL * ((unsigned long long)(unsigned char)(k >> 8) + 0x150A2C3BULL)) &
+                           ((Struct_findEntry_a0*)t)->unk08;
+    char* e = (char*)&((Struct_findEntry_t_el*)t)[(3 * h + 2)];
+    if (*(long long*)e == -2) return -1;
+    if (((Struct_140e7d780_140e7d780_el*)e)->unk08 != h) return -1;
+    long long cur = h;
+    while (((Struct_140e7d780_140e7d780_el*)e)->unk08 != h || ((Struct_140e7d780_140e7d780_el*)e)->unk10 != k) {
+        cur = *(long long*)e;
+        if (cur == -1) return -1;
+        e = (char*)&((Struct_findEntry_t_el*)t)[(3 * cur + 2)];
+    }
+    return cur;
+}
+}
+
+extern "C" unsigned long long sub_140e7d780(Struct_140e7d780_a1* a1, unsigned short a2, unsigned short a3, int a4) {
+    char* t = a1->unk90;
+    unsigned long long result;
+    unsigned long long packed;
+    unsigned short* pw = (unsigned short*)&packed;
+    if (t) {
+        result = (unsigned char)a2;
+        long long i = findEntry(t, a2);
+        if (i >= 0 && (char*)&((Struct_140e7d780_t_el*)t)[(3 * i + 4)]) {
+            result = (unsigned char)a3;
+            long long j = findEntry(t, a3);
+            if (j >= 0 && (char*)&((Struct_140e7d780_t_el*)t)[(3 * j + 4)]) {
+                pw[1] = a3;
+                pw[0] = a2;
+                ((Struct_140e7d780_packed*)(&packed))->unk04 = a4;
+                Struct_140e7d780* vb = (Struct_140e7d780*)&a1->unkB8;
+                unsigned long long v19 = vb->unk00;
+                unsigned long long v20 = v19 >> 6;
+                if (v20 >= vb->unk08) {
+                    GArrayPagedBase_GFxFontCompactor_KerningPairType_allocatePage(vb, v20);
+                    v19 = vb->unk00;
+                }
+                unsigned long long** tbl = (unsigned long long**)vb->unk18;
+                unsigned long long* blk = tbl[v20];
+                blk[v19 & 0x3f] = packed;
+                ++vb->unk00;
+                return packed;
+            }
+        }
+    }
+    return result;
+}

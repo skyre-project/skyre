@@ -1,0 +1,20 @@
+// name: Papyrus_Alias_RegisterForSingleUpdateGameTime  // src: EXE (Papyrus native registration "Alias"."RegisterForSingleUpdateGameTime")
+// sub_140a13bd0: vcall chain on a1 (+0x168, then +0x20 with 0x8b, a3), tail-calls sub_1409d96a0(global, a4, result, true)
+#include "types/BSScript__IObjectHandlePolicy.h"
+#include "types/BSScript__Internal__VirtualMachine.h"
+#include "types/BGSBaseAlias.h"
+#include "types/SkyrimVM.h"
+#include "global_names.h"  // global names
+
+// Opaque_140a13bd0_a2: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_140a13bd0_a2;
+extern "C" __int64 SkyrimVM_RegisterSleepEvent(SkyrimVM* a1, float a2, void* a3, bool a4);  // 1409d96a0
+extern "C" SkyrimVM* DAT_1421a36e0;
+
+extern "C" __int64 sub_140a13bd0(BSScript__Internal__VirtualMachine* self /* src: GUESS (medium) */, Opaque_140a13bd0_a2* a2 /* src: GUESS (low) */, BGSBaseAlias* a3 /* src: GUESS (low) */, float a4 /* src: GUESS (low) */) {
+    void* subObject = self->GetObjectHandlePolicy1();  // src: GUESS (medium)
+    SkyrimVM* global = GameVM_pInstance;  // src: GUESS (medium)
+    void* result = (void*)((BSScript__IObjectHandlePolicy*)subObject)->GetHandleForObject(0x8b, a3);  // src: GUESS (low)
+    // Tail call forwards to SkyrimVM::RegisterSleepEvent (known from the callee list).
+    return SkyrimVM_RegisterSleepEvent(global, a4, result, true);
+}

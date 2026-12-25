@@ -1,0 +1,29 @@
+// name: hkpWorld::addWorldPostIntegrateListener  // src: HAVOK_SDK (declared in hkpWorld.h; adds to the array at +0x218)
+// sub_140b59200: append pointer to array at self+0x218 (grow via sub_140aa3780 when full); returns data ptr
+#include "types/hkpWorld.h"
+#include <windows.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140b59200_b: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140b59200_b {
+    void* unk00;                        // 00
+    int unk08;                          // 08
+    int unk0C;                          // 0C
+};
+static_assert(sizeof(Struct_140b59200_b) == 0x10, "Struct_140b59200_b layout");
+}
+struct ArrData;
+extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
+extern "C" char DAT_1420bce08[];
+
+extern "C" void** sub_140b59200(hkpWorld* p, void* v) {
+    Struct_140b59200_b* b = (Struct_140b59200_b*)&p->worldPostIntegrateListeners.data;
+    if (b->unk08 == (b->unk0C & 0x3fffffff))
+        hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)b, 8);
+    int idx = b->unk08;
+    void** data = (void**)b->unk00;
+    data[idx] = v;
+    ++b->unk08;
+    return data;
+}

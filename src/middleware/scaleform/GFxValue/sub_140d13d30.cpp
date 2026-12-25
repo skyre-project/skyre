@@ -1,0 +1,349 @@
+// name: GASObject::SetMember  // src: SCALEFORM_SDK (slot of a matched vtable 0.505, 10 matched callees agree; declared bool GASObject::SetMember(GASEnvironment *,GASString const &,GASValue const &,GASPropFlags const &))
+// GFx Object::SetMember-style dispatch: looks the member name (a3) up in this object's own member table and then
+// along the prototype chain; assigns directly when found, otherwise falls back to the virtual SetMember handler,
+// special-casing the built-in property names held by the context (a2+0xf0) and refcounted value temporaries.
+#include "types/GASObject.h"
+#include "types/GRefCountBaseGC_323.h"
+#include "types/GASStringNode.h"
+#include "types/GASValue.h"
+#include "types/GASString.h"
+#include "types/GASPropFlags.h"
+#include "types/GASEnvironment.h"
+#include <intrin.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_findRec_a1: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_findRec_a1 {
+    unsigned char _pad_0[0xF8];
+    unsigned char unkF8;  // F8
+};
+}
+
+namespace {
+// Struct_findRec_key: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_findRec_key {
+    unsigned char _pad_0[0x8];
+    long long unk08;  // 08
+};
+}
+
+namespace {
+// Struct_recValid_table: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_recValid_table {
+    unsigned char _pad_0[0x8];
+    long long unk08;  // 08
+};
+}
+
+namespace {
+// Struct_140d13d30_table_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140d13d30_table_el {
+    unsigned char _pad_0[0x20];
+    unsigned char unk20;                // 20
+    unsigned char _pad_21[0xF];         // 21
+};
+}
+
+namespace {
+// Struct_140d13d30_table_el_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140d13d30_table_el_b {
+    unsigned char _pad_0[0x20];
+    unsigned char unk20[0x10];  // 20
+};
+}
+
+namespace {
+// Struct_140d13d30_tls: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140d13d30_tls {
+    unsigned char _pad_0[0x2A08];
+    int unk2A08;  // 2A08
+};
+static_assert(sizeof(Struct_140d13d30_tls) == 0x2A0C, "Struct_140d13d30_tls layout");
+}
+
+namespace {
+// Struct_140d13d30_v35: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140d13d30_v35 {
+    unsigned char _pad_0[0x8];
+    long long unk08;  // 08
+};
+static_assert(sizeof(Struct_140d13d30_v35) == 0x10, "Struct_140d13d30_v35 layout");
+}
+
+namespace {
+// Struct_140d13d30_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140d13d30_obj {
+    unsigned char _pad_0[0x30];
+    char* unk30;                        // 30
+    unsigned char unk38[0x28];          // 38  src: SHAPE (embedded object: address only)
+    unsigned char unk60;                // 60
+    unsigned char _pad_61[0x7];
+};
+static_assert(sizeof(Struct_140d13d30_obj) == 0x68, "Struct_140d13d30_obj layout");
+}
+
+namespace {
+// Struct_140d13d30_v28: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140d13d30_v28 {
+    unsigned char _pad_0[0x8];
+    int unk08;  // 08
+    unsigned char _pad_C[0x8C];
+    unsigned char unk98[0x8];  // 98  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140d13d30_v28) == 0xA0, "Struct_140d13d30_v28 layout");
+}
+
+namespace {
+// Struct_140d13d30_ctxObj_unk280: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_140d13d30_ctxObj::unk280; class not known)
+struct Struct_140d13d30_ctxObj_unk280 {
+    unsigned char _pad_0[0x8];
+    long long unk08;  // 08
+};
+static_assert(sizeof(Struct_140d13d30_ctxObj_unk280) == 0x10, "Struct_140d13d30_ctxObj_unk280 layout");
+}
+
+namespace {
+// Struct_140d13d30_ctxObj_unk2A0: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_140d13d30_ctxObj::unk2A0; class not known)
+struct Struct_140d13d30_ctxObj_unk2A0 {
+    unsigned char _pad_0[0x8];
+    long long unk08;  // 08
+};
+static_assert(sizeof(Struct_140d13d30_ctxObj_unk2A0) == 0x10, "Struct_140d13d30_ctxObj_unk2A0 layout");
+}
+
+namespace {
+// Struct_140d13d30_ctxObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140d13d30_ctxObj {
+    unsigned char _pad_0[0x280];
+    Struct_140d13d30_ctxObj_unk280* unk280;  // 280
+    unsigned char _pad_288[0x18];
+    Struct_140d13d30_ctxObj_unk2A0* unk2A0;  // 2A0
+    unsigned char _pad_2A8[0x98];
+    long long unk340;  // 340
+};
+static_assert(sizeof(Struct_140d13d30_ctxObj) == 0x348, "Struct_140d13d30_ctxObj layout");
+}
+
+extern "C" long long GHashSetBase_GHashNode_GASString_GASMember_findIndex_NoCase(char* table, long long** key);  // 140d10c40
+extern "C" long long GHashSetBase_GHashNode_GASString_GASMember_findIndex(char* table, long long* key);  // 140d10dc0
+extern "C" void GASString_ResolveLowercase_Impl(void* name);  // 140d0aa20
+extern "C" void GASValue_ctor_0b700(void* dst, void* src);  // 140d0b700
+extern "C" void GASValue_SetPropertyValue(void* val, char* ctx, char* thisPtr, char* newVal);  // 140d0da30
+extern "C" void* GASValue_ToFunction(char* val, void* tmp, char* ctx);  // 140d0df40
+extern "C" void* GASValue_ToObject(char* val, char* ctx);  // 140d0e3b0
+extern "C" char GASObject_InvokeWatchpoint(char* self, GASEnvironment* ctx, long long* name, char* val, char* out);  // 140d135f0
+extern "C" void GASFunctionRefBase_Assign(char* dst, void* src);  // 140d16820
+extern "C" void sub_140d2b1c0(char* ctx);
+extern "C" void GASValue_dtor(void* val);  // 140d0be30
+extern "C" void GASValue_assign(char* dst, char* src);  // 140d0be80
+extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
+extern "C" void GRefCountBaseGC_323_ReleaseInternal(void* p);  // 140cf6c80
+extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
+extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
+extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
+extern "C" void GASValue_Destroy_GASValue_On(void);  // 1417b1530
+extern "C" int DAT_1432765c0;
+extern "C" unsigned DAT_14369a278;
+extern "C" char unk_1420cce68[];
+
+namespace {
+// {table, index} result of a member-table lookup.
+struct Rec {
+    char* table;
+    long long idx;
+};
+// Value temporary produced by sub_140d0df40: two refcounted slots plus ownership flags.
+struct Tmp {
+    char* p;
+    char* q;
+    unsigned char flags;
+};
+
+__forceinline void findRec(Rec* out, char* ctx, char* table, long long* key) {
+    if (((Struct_findRec_a1*)ctx)->unkF8 <= 6) {
+        long long* vk = key;
+        long long h = *key;
+        if (!((Struct_findRec_key*)h)->unk08)
+            GASString_ResolveLowercase_Impl((void*)h);
+        long long r = GHashSetBase_GHashNode_GASString_GASMember_findIndex_NoCase(table, &vk);
+        if (r < 0) {
+            out->table = 0;
+            out->idx = 0;
+        } else {
+            out->table = table;
+            out->idx = r;
+        }
+    } else {
+        long long r = GHashSetBase_GHashNode_GASString_GASMember_findIndex(table, key);
+        if (r < 0) {
+            out->table = 0;
+            out->idx = 0;
+        } else {
+            out->table = table;
+            out->idx = r;
+        }
+    }
+}
+__forceinline bool recValid(const Rec& r) {
+    return r.table && *(char**)r.table && r.idx <= ((Struct_recValid_table*)(*(char**)r.table))->unk08;
+}
+__forceinline void releaseRef(char* p) {
+    int rc = *(int*)(p + 0x10);
+    if (rc & 0x3ffffff) {
+        *(int*)(p + 0x10) = rc - 1;
+        GRefCountBaseGC_323_ReleaseInternal(p);
+    }
+}
+__forceinline void dropTmp(Tmp* t) {
+    unsigned char fl = t->flags;
+    if (!(fl & 2)) {
+        char* p = t->p;
+        if (p) {
+            int rc = ((GRefCountBaseGC_323*)p)->RefCount;
+            if (rc & 0x3ffffff) {
+                ((GRefCountBaseGC_323*)p)->RefCount = rc - 1;
+                GRefCountBaseGC_323_ReleaseInternal(p);
+                fl = t->flags;
+            }
+        }
+    }
+    t->p = 0;
+    if (!(fl & 1)) {
+        char* q = t->q;
+        if (q) {
+            int rc = ((GRefCountBaseGC_323*)q)->RefCount;
+            if (rc & 0x3ffffff) {
+                ((GRefCountBaseGC_323*)q)->RefCount = rc - 1;
+                GRefCountBaseGC_323_ReleaseInternal(q);
+            }
+        }
+    }
+}
+}
+
+extern "C" char sub_140d13d30(GASObject* a1, GASEnvironment* a2, GASString* a3, GASValue* a4, GASPropFlags* a5) {
+    // one-time static init guard (registers the member-table destructor)
+    {
+        Struct_140d13d30_tls* tls = (Struct_140d13d30_tls*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);
+        if (DAT_1432765c0 > tls->unk2A08) {
+            crt_Init_thread_header(&DAT_1432765c0);
+            if (DAT_1432765c0 == -1) {
+                crt_atexit(GASValue_Destroy_GASValue_On);
+                crt_Init_thread_footer(&DAT_1432765c0);
+            }
+        }
+    }
+    char flag63 = 0;
+    Rec rec52;
+    findRec(&rec52, (char*)a2, (char*)&a1->unk18, (long long*)a3);
+    long long v15;
+    if (!recValid(rec52)) {
+        for (Struct_140d13d30_obj* obj = (Struct_140d13d30_obj*)*(char**)&a1->RefCount; obj; obj = (Struct_140d13d30_obj*)obj->unk30) {
+            if (obj->unk60) {
+                Rec rec54;
+                findRec(&rec54, (char*)a2, (char*)&obj->unk38, (long long*)a3);
+                if (recValid(rec54)) {
+                    if (((Struct_140d13d30_table_el*)(*(char**)rec54.table))[rec54.idx].unk20 == 9)
+                        rec52 = rec54;
+                    break;
+                }
+            }
+        }
+    }
+    v15 = rec52.idx;
+    char* v23 = 0;
+    char* v25;
+    if (!recValid(rec52)) {
+        v25 = 0;
+        flag63 = a5->Flags;
+    } else {
+        v25 = (char*)&((Struct_140d13d30_table_el_b*)(*(char**)rec52.table))[v15].unk20[0];
+        flag63 = v25[1];
+        if (*v25 == 9) {
+            char v62[88];
+            GASValue_ctor_0b700(v62, v25);
+            char* base = (char*)a1 - 0x20;
+            Struct_140d13d30_v28* v28 = (Struct_140d13d30_v28*)(*(char* (**)(char*))(*(char**)base + 0x38))(base);
+            if (v28) {
+                v23 = (char*)&v28->unk98;
+                ++v28->unk08;
+            } else if ((char*)a1 != (char*)0x20) {
+                v23 = (char*)a1;
+            }
+            GASValue_SetPropertyValue(v62, (char*)a2, v23, (char*)a4);
+            if (v28)
+                GRefCountNTSImpl_Release(v28);
+            GASValue_dtor(v62);
+            return 1;
+        }
+        if (flag63 & 4)
+            return 0;
+    }
+
+    // LABEL_49
+    char* v31 = (char*)a4;
+    alignas(8) unsigned char v61_ff[0x20];  // frame_fix: retail frame object v61 (v61), class 20
+    typedef char v61_ff_t[8];
+    v61_ff_t& v61 = *reinterpret_cast<v61_ff_t*>(v61_ff + 0x0);
+    v61[0] = 0;
+    if ((long long)a1->Members) {
+        char ok = GASObject_InvokeWatchpoint((char*)a1 - 0x20, a2, (long long*)a3, (char*)a4, v61);
+        if (ok)
+            v31 = v61;
+    }
+    char result;
+    if (!v25) {
+        result = (*(char (**)(char*, char*, long long*, char*, char*))((*(char**)a1) + 0x50))((char*)a1, (char*)&a2->StringContext_pContext, (long long*)a3, v31, &flag63);
+    } else {
+        if ((char)a4->T == 9)
+            ((char*)a1)[0x40] = 1;
+        GASStringNode* v35 = a3->pNode;
+        bool special = false;  // v35 is the context's third special name
+        int which = 0;  // 1 = first special, 2 = second special
+        Struct_140d13d30_ctxObj* ctxObj = (Struct_140d13d30_ctxObj*)(*(int64_t*)&a2->StringContext_pContext);
+        if (a2->StringContext_SWFVersion <= 6) {
+            if (!v35->pLower) {
+                GASString_ResolveLowercase_Impl(v35);
+                v35 = a3->pNode;
+            }
+            long long h = (long long)v35->pLower;
+            if (ctxObj->unk280->unk08 == h)
+                which = 1;
+            else if (ctxObj->unk2A0->unk08 == h)
+                which = 2;
+            else
+                special = (long long)v35 == ctxObj->unk340;
+        } else {
+            if ((long long)v35 == (long long)ctxObj->unk280)
+                which = 1;
+            else if ((long long)v35 == (long long)ctxObj->unk2A0)
+                which = 2;
+            else
+                special = (long long)v35 == ctxObj->unk340;
+        }
+        if (which == 1) {
+            if ((char)a4->T != 10) {
+                char* self = (*(char**)a1);
+                void* r = GASValue_ToObject((char*)a4, (char*)a2);
+                (*(void (**)(char*, char*, void*))(self + 0x68))((char*)a1, (char*)&a2->StringContext_pContext, r);
+                sub_140d2b1c0((char*)a2);
+            }
+            v31 = unk_1420cce68;
+        } else if (which == 2) {
+            if ((char)a4->T != 10) {
+                Tmp t;
+                void* r = GASValue_ToFunction((char*)a4, &t, (char*)a2);
+                GASFunctionRefBase_Assign((char*)&a1->unk20, r);
+                dropTmp(&t);
+            }
+            v31 = unk_1420cce68;
+        } else if (special) {
+            sub_140d2b1c0((char*)a2);
+        }
+        GASValue_assign(v25, v31);
+        result = 1;
+    }
+    GASValue_dtor(v61);
+    return result;
+}

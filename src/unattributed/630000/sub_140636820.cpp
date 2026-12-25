@@ -1,0 +1,49 @@
+// name: BSSimpleList<MiscSaveStat * __ptr64>::~BSSimpleList<MiscSaveStat * __ptr64>  // src: FO4_PDB (BSSimpleList<MiscSaveStat * __ptr64>::~BSSimpleList<MiscSaveStat * __ptr64>, confidence: medium; stands at the same place in 1 paired function; 6 neighbours of the same source file paired; size 0.88; callees same 0, other 1)
+struct Opaque_140636820_result;
+
+namespace {
+struct Struct_140636820_cur;
+}
+
+namespace {
+// Struct_140636820_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140636820_cur {
+    void* unk00;                        // 00
+    Struct_140636820_cur* unk08;        // 08
+};
+static_assert(sizeof(Struct_140636820_cur) == 0x10, "Struct_140636820_cur layout");
+}
+
+namespace {
+// Struct_140636820_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140636820_list {
+    void* unk00;                        // 00
+    void* unk08;                        // 08
+};
+static_assert(sizeof(Struct_140636820_list) == 0x10, "Struct_140636820_list layout");
+}
+extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
+extern "C" void* sub_140636820(Struct_140636820_list* list /* src: GUESS (low) */);
+
+// Walks the chain at list[1], clearing each link and freeing nested chains.
+extern "C" void* sub_140636820(Struct_140636820_list* list /* src: GUESS (low) */) {
+    Struct_140636820_cur* cur = (Struct_140636820_cur*)list->unk08;  // src: GUESS (medium)
+    Opaque_140636820_result* result;  // src: GUESS (medium)
+    if (cur) {
+        do {
+            result = (Opaque_140636820_result*)(&cur->unk08);
+            cur = cur->unk08;
+            *(void**)result = 0;
+            Struct_140636820_cur* head = (Struct_140636820_cur*)list->unk08;  // src: GUESS (medium)
+            if (head) {
+                sub_140636820((Struct_140636820_list*)list->unk08);  // src: GUESS (low)
+                result = (Opaque_140636820_result*)(((void* (*)(void*, unsigned))operator_delete_sized)(head, 0x10));
+            }
+            list->unk08 = cur;
+        } while (cur);
+        list->unk00 = 0;
+    } else {
+        list->unk00 = 0;
+    }
+    return result;
+}

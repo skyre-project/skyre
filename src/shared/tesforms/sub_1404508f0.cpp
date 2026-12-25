@@ -1,0 +1,40 @@
+// name: sub_1404508f0 hash-bucket lookup  // src: GUESS (confidence: medium) (keyed 64-bit hash table, calls vfunc[1] on hit)
+#include "types/BSTDerivedCreator.h"
+#include "types/Struct_1404524f0.h"
+#include "skd_ints.h"
+
+namespace {
+// Struct_1404508f0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1404508f0_entry {
+    unsigned long long unk00;           // 00
+    void* unk08;                        // 08
+    void* unk10;                        // 10
+};
+static_assert(sizeof(Struct_1404508f0_entry) == 0x18, "Struct_1404508f0_entry layout");
+}
+extern "C" Struct_1404524f0* sub_140450ac0(void);
+extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0
+
+// Hash-bucket lookup keyed by *keyPtr; on hit, invokes vfunc[1] on the stored value.
+extern "C" long long sub_1404508f0(u64* keyPtr /* src: GUESS (medium) */) {
+    Struct_1404524f0* self = sub_140450ac0();  // src: GUESS (medium)
+    unsigned hash;  // src: GUESS (medium)
+    BSCRC32_CRC_8Bytes(&hash, *keyPtr);
+    char* buckets = (char*)self->unk1820;  // src: GUESS (medium)
+    if (!buckets)
+        return 0;
+    // Each bucket entry is 24 bytes: key, value, next-link.
+    Struct_1404508f0_entry* entry = (Struct_1404508f0_entry*)(buckets + (unsigned long long)(hash & (self->unk0C - 1)) * 3 * 8);  // src: GUESS (medium)
+    if (!entry->unk10)
+        return 0;
+    // Walk the chain until the stored key matches; stop at the chain sentinel.
+    while (entry->unk00 != *keyPtr) {
+        entry = (Struct_1404508f0_entry*)entry->unk10;
+        if ((char*)entry == (char*)self->unk18)
+            return 0;
+    }
+    BSTDerivedCreator* value = (BSTDerivedCreator*)entry->unk08;  // src: GUESS (medium)
+    if (!value)
+        return 0;
+    return (long long)value->CreateImpl();
+}

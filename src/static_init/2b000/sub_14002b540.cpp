@@ -1,0 +1,24 @@
+// name: Setting_fFavorCostNonLoadDoor_Init  // src: EXE (the SettingT<GameSettingCollection> at 14209f540 is the setting "fFavorCostNonLoadDoor")
+// Static-initializer thunk: TagScope(TLS+0x768 = 0x66) around
+// sub_1401499e0()->Register(&global), then atexit(dtor).
+// VA 0x14002b540, 116 bytes.
+struct Registry { virtual void v0(); virtual void Register(const void* tag); };
+extern "C" Registry* GameSettingCollection_GetSingleton();  // 1401499e0
+extern "C" int crt_atexit(void (*)());  // 1415a7930: atexit
+extern "C" void dtor_1417529c0();
+extern "C" const char DAT_14209f540[];
+extern "C" __declspec(thread) unsigned int tls_tag_768;
+
+struct TagScope {
+  unsigned int saved;
+  TagScope() : saved(tls_tag_768) { tls_tag_768 = 0x66; }
+  ~TagScope() { tls_tag_768 = saved; }
+};
+
+extern "C" void sub_14002b540() {
+  {
+    TagScope g;
+    GameSettingCollection_GetSingleton()->Register(DAT_14209f540);
+  }
+  crt_atexit(dtor_1417529c0);
+}

@@ -1,0 +1,87 @@
+// name: GHashSetBase<GHashNode<GASObject *, GASObject *, GIdentityHash<GASObject *> >, GHashNode<GASObject *, GASObject *, GIdentityHash<GASObject *> >::NodeHashF, GHashNode<GASObject *, GASObject *, GIdentityHash<GASObject *> >::NodeAltHashF, GAllocatorGH<GASObject *, 2>, GHashsetNodeEntry<GHashNode<GASObject *, GASObject *, GIdentityHash<GASObject *> >, GHashNode<GASObject *, GASObject *, GIdentityHash<GASObject *> >::NodeHashF> >::add<GHashNode<GASObject *, GASObject *, GIdentityHash<GASObject *> >::NodeRef>  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.613; declared void GHashSetBase<GHashNode<GASObject *,GASObject *,GIdentityHash<GASObject *> >,GHashNode<GASObject *,GASObject *,GIdentityHash<GASObject *> >::NodeHashF,GHashNode<GASObject *,GASObject *,GIdentityHash<GASObject *> >::NodeAltHashF,GAllocatorGH<GASObject *,2>,GHashsetNodeEntry<GHashNode<GASObject *,GASObject *,GIdentityHash<GASObject *> >,GHashNode<GASObject *,GASObject *,GIdentityHash<GASObject *> >::NodeHashF> >::add<GHashNode<GASObject *,GASObject *,GIdentityHash<GASObject *> >::NodeRef>(void *,GHashNode<GASObject *,GASObject *,GIdentityHash<GASObject *> >::NodeRef const &,unsigned __int64))
+// Scaleform hash table raw insertion for 24-byte entries
+#include <stdint.h>
+
+namespace {
+// Struct_140dcc5b0_base_el: the fields this code uses; src: SHAPE (3 accesses, class not known)
+struct Struct_140dcc5b0_base_el {
+    unsigned char unk00[0x10];          // 00
+    unsigned long long unk10;           // 10
+};
+}
+
+namespace {
+// Struct_140dcc5b0_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140dcc5b0_base {
+    unsigned char _pad_0[0x8];
+    unsigned long long unk08;  // 08
+};
+static_assert(sizeof(Struct_140dcc5b0_base) == 0x10, "Struct_140dcc5b0_base layout");
+}
+
+namespace {
+// Struct_140dcc5b0_t: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140dcc5b0_t {
+    unsigned long long unk00;           // 00
+    unsigned long long unk08;           // 08
+};
+static_assert(sizeof(Struct_140dcc5b0_t) == 0x10, "Struct_140dcc5b0_t layout");
+}
+
+extern "C" void* GHashSetBase_GHashNode_GAllocatorGH_GHashsetNodeEntry_setRawCapacity(void** a1, long long a2, unsigned long long a3);  // 140dcea60
+
+extern "C" void sub_140dcc5b0(void** a1, long long a2, uint64_t** a3, uint64_t a4) {
+    Struct_140dcc5b0_t* t = (Struct_140dcc5b0_t*)*a1;
+    uint64_t new_cap;
+    if (t) {
+        uint64_t mask = t->unk08;
+        if (5 * t->unk00 <= 4 * mask + 4)
+            goto insert;
+        new_cap = 2 * mask + 2;
+    } else {
+        new_cap = 8;
+    }
+    GHashSetBase_GHashNode_GAllocatorGH_GHashsetNodeEntry_setRawCapacity(a1, a2, new_cap);
+
+insert:
+    Struct_140dcc5b0_t* table = (Struct_140dcc5b0_t*)*a1;
+    uint64_t idx = table->unk08 & a4;
+    ++table->unk00;
+    Struct_140dcc5b0_base* base = (Struct_140dcc5b0_base*)*a1;
+    uint64_t* entry = (uint64_t*)&((Struct_140dcc5b0_base_el*)base)[idx];
+    uint64_t next = entry[2];
+    if (next == 0xFFFFFFFFFFFFFFFEULL) {
+        entry[2] = 0xFFFFFFFFFFFFFFFFULL;
+        entry[3] = *a3[0];
+        entry[4] = *a3[1];
+    } else {
+        uint64_t mask = base->unk08;
+        uint64_t free_idx = idx;
+        do {
+            free_idx = (free_idx + 1) & mask;
+        } while (*(uint64_t*)&((Struct_140dcc5b0_base_el*)base)[free_idx].unk10 != 0xFFFFFFFFFFFFFFFEULL);
+
+        uint64_t natural = entry[3] & mask;
+        uint64_t* free_entry = (uint64_t*)&((Struct_140dcc5b0_base_el*)base)[free_idx];
+        if (natural == idx) {
+            free_entry[2] = next;
+            free_entry[3] = entry[3];
+            free_entry[4] = entry[4];
+            entry[3] = *a3[0];
+            entry[4] = *a3[1];
+            entry[2] = free_idx;
+        } else {
+            unsigned long long* prev_next = &((unsigned long long*)base)[(natural + 2 * (natural + 1))];
+            for (uint64_t i = *prev_next; i != idx; i = *prev_next) {
+                prev_next = &((unsigned long long*)base)[(3 * i + 2)];
+            }
+            free_entry[2] = next;
+            free_entry[3] = entry[3];
+            free_entry[4] = entry[4];
+            *prev_next = free_idx;
+            entry[3] = *a3[0];
+            entry[4] = *a3[1];
+            entry[2] = 0xFFFFFFFFFFFFFFFFULL;
+        }
+    }
+}

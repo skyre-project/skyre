@@ -1,0 +1,20 @@
+// name: bnet::Account::DeviceAuthStatusRequest::`scalar deleting destructor'  // src: GUESS (confidence: medium) (slot 0 of the vtable 141b06458: destroys the object and by the flag frees it; class from url /v1/device-auth with a token)
+// sub_1413b96d0: class dtor body (vptr reset, release callback, member/base dtors, conditional sized delete)
+#include "types/Struct_141328320.h"
+extern "C" char DAT_141b063d0[];
+extern "C" void bnet_TextBuffers_Clear(void** self);  // 14128b600
+extern "C" void bnet_Request_dtor_283c0(char* self);  // 1413283c0
+extern "C" void operator_delete_sized();  // 1415a743c
+
+extern "C" void* sub_1413b96d0(Struct_141328320* self, char flags) {
+    self->unk00 = DAT_141b063d0;
+    void (*cb)(void*) = *(void (**)(void*))(&self->unk23030);
+    if (cb)
+        cb(self->unk23028);
+    self->unk23028 = 0;
+    bnet_TextBuffers_Clear((void**)&self->unk21FB8);
+    bnet_Request_dtor_283c0((char*)self);
+    if (flags & 1)
+        ((void (*)(char*, unsigned))operator_delete_sized)((char*)self, 0x23040);
+    return self;
+}

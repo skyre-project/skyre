@@ -1,0 +1,177 @@
+// name: Actor::UpdateAimPosition  // src: GUESS (confidence: medium) (updates tracker position with jitter timers, normalizes offset to target, returns tracked point)
+// sub_1406fe930: updates target tracking position and jitter timers
+#include "types/Actor.h"
+#include <stdint.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_1406fe930_p: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1406fe930_p {
+    unsigned char _pad_0[0x164];
+    float unk164;                       // 164
+    float unk168;                       // 168
+    float unk16C;                       // 16C
+    float unk170;                       // 170
+    float unk174;                       // 174
+};
+static_assert(sizeof(Struct_1406fe930_p) == 0x178, "Struct_1406fe930_p layout");
+}
+
+namespace {
+// Struct_1406fe930_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1406fe930_target {
+    unsigned char _pad_0[0x54];
+    float unk54;                        // 54
+    float unk58;                        // 58
+    float unk5C;                        // 5C
+};
+static_assert(sizeof(Struct_1406fe930_target) == 0x60, "Struct_1406fe930_target layout");
+}
+
+namespace {
+// Struct_1406fe930_self_unk10: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_1406fe930_self::unk10; class not known)
+struct Struct_1406fe930_self_unk10 {
+    unsigned char _pad_0[0x164];
+    unsigned char unk164[0x4];  // 164  src: SHAPE (embedded object: address only)
+    unsigned char _pad_168[0x8];
+    float unk170;                       // 170
+    unsigned int unk174;                // 174
+};
+static_assert(sizeof(Struct_1406fe930_self_unk10) == 0x178, "Struct_1406fe930_self_unk10 layout");
+}
+
+namespace {
+// Struct_1406fe930_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1406fe930_self {
+    unsigned char _pad_0[0x10];
+    Struct_1406fe930_self_unk10* unk10;  // 10
+};
+static_assert(sizeof(Struct_1406fe930_self) == 0x18, "Struct_1406fe930_self layout");
+}
+
+namespace {
+// Struct_1406fe930_tracker: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1406fe930_tracker {
+    unsigned char _pad_0[0x164];
+    float unk164;                       // 164
+    float unk168;                       // 168
+    float unk16C;                       // 16C
+};
+static_assert(sizeof(Struct_1406fe930_tracker) == 0x170, "Struct_1406fe930_tracker layout");
+}
+
+extern "C" float BSRandom_Float(float a, float b);  // 1401d6e40
+extern "C" void* GetSharedRandomGenerator();  // 1401ea850
+extern "C" unsigned BSRandom_UnsignedInt(unsigned* rng, unsigned n);  // 140ce44e0
+extern "C" float NiPoint3_GetUnclampedZAngleFromVector(float* p);  // 140edbe70
+
+extern "C" float DAT_1417f7cf0;
+extern "C" float DAT_1420a0058;
+extern "C" float DAT_1420a0070;
+extern "C" float DAT_1420a00b8;
+extern "C" float DAT_1420a00d0;
+extern "C" float DAT_1420a00e8;
+extern "C" float DAT_1420a0100;
+extern "C" float DAT_1420a0118;
+extern "C" float DAT_1420a0130;
+extern "C" float DAT_1420a0148;
+extern "C" float DAT_143275608;
+extern "C" float DAT_14331c458;
+extern "C" float DAT_14331c45c;
+extern "C" float DAT_14331c460;
+
+extern "C" float* sub_1406fe930(Struct_1406fe930_self* self /* src: GUESS (medium) */,
+                                Struct_1406fe930_target* target /* src: GUESS (medium) */,
+                                char* ref /* src: GUESS (medium) */,
+                                const float* newPos /* src: GUESS (medium) */,
+                                bool useAltTiming /* src: GUESS (medium) */) {
+    // self+0x10 holds the tracking data block; bail out with the default vector if absent
+    Struct_1406fe930_tracker* tracker = (Struct_1406fe930_tracker*)self->unk10;  // src: GUESS (low)
+    if (!tracker)
+        return &NiPoint3_ZERO;
+
+    // First-time init: if the stored target is still the zero vector, seed it with newPos
+    if (NiPoint3_ZERO == tracker->unk164 &&
+        g_HighProcessData_ctor_float == tracker->unk168 &&
+        g_HighProcessData_ctor_float_2 == tracker->unk16C) {
+        tracker->unk164 = newPos[0];
+        tracker->unk168 = newPos[1];
+        tracker->unk16C = newPos[2];
+    }
+
+    // formType 0x3E gates whether ref is treated as an actor
+    Actor* actorRef = (Actor*)((ref[0x1a] == 0x3e) ? ref : nullptr);  // src: GUESS (low)
+
+    float min_range = fAIHeadTrackOffsetRandomValueMin;
+    float max_range = fAIHeadTrackOffsetRandomValueMax;
+    unsigned rnd = BSRandom_UnsignedInt((unsigned*)GetSharedRandomGenerator(), 0xFFFFFFFFu);
+    float spread = (float)(uint64_t)rnd * kFloat_2p328306em10 * (max_range - min_range) + min_range;
+
+    float t_min = fAIHeadTrackDialogueStayInOffsetMin;
+    float t_max = fAIHeadTrackDialogueStayInOffsetMax;
+    float thresh_high = fAIHeadTrackResetPositionTimer;
+    float thresh_low = fAIHeadTrackPickNewOffsetTimer;
+
+    // Alternate tuning constants when the caller requests the alt timing
+    if (useAltTiming) {
+        spread = fAIHeadTrackDialogueOffsetRandomValue;
+        t_min = t_max;
+        thresh_low = fAIHeadTrackDialoguePickNewOffsetTimer;
+        thresh_high = fAIHeadTrackDialogueResetPositionTimer;
+    }
+
+    if (actorRef && actorRef->IsMoving())  // src: GUESS (low)
+    {
+        // Moving actor: snap the tracked position straight to newPos
+        Struct_1406fe930_p* p = (Struct_1406fe930_p*)self->unk10;
+        p->unk164 = newPos[0];
+        p->unk168 = newPos[1];
+        p->unk16C = newPos[2];
+    } else {
+        Struct_1406fe930_p* p = (Struct_1406fe930_p*)self->unk10;
+        float t174 = p->unk174;
+        if (t174 >= thresh_high) {
+            p->unk164 = newPos[0];
+            p->unk168 = newPos[1];
+            p->unk16C = newPos[2];
+            self->unk10->unk174 = 0;
+        } else {
+            float t170 = p->unk170;
+            if (t170 >= t_max && t174 >= thresh_low) {
+                // Jitter the tracked position around newPos and reroll the timer
+                float neg_spread = -spread;
+                float dy = BSRandom_Float(neg_spread, spread);
+                float dx = BSRandom_Float(neg_spread, spread);
+                Struct_1406fe930_tracker* p2 = (Struct_1406fe930_tracker*)self->unk10;
+                float ny = dy + newPos[1];
+                float nz = newPos[2];
+                p2->unk164 = dx + newPos[0];
+                p2->unk16C = nz;
+                p2->unk168 = ny;
+                float nt = BSRandom_Float(t_min, t_max);
+                *(float*)((char*)self->unk10 + 0x170) = nt;
+                self->unk10->unk174 = 0;
+            } else if (t170 < t_max) {
+                p->unk170 = t170 + appTimer_2;
+            } else {
+                p->unk174 = t174 + appTimer_2;
+            }
+        }
+    }
+
+    // Offset from the target's position to the tracked point, then normalise it
+    Struct_1406fe930_p* p = (Struct_1406fe930_p*)self->unk10;
+    float diff[3];
+    float dz = p->unk16C - target->unk5C;
+    float dy = p->unk168 - target->unk58;
+    float dx = p->unk164 - target->unk54;
+    diff[2] = dz;
+    diff[1] = dy;
+    diff[0] = dx;
+    NiPoint3_GetUnclampedZAngleFromVector(diff);
+
+    // Notify the target via its virtual slot 0x520 (no payload)
+    (*(void (**)(char*, void*))(*(char**)target + 0x520))((char*)target, nullptr);
+
+    return (float*)&self->unk10->unk164;
+}

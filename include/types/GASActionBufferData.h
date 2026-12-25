@@ -1,0 +1,21 @@
+// GASActionBufferData -- Scaleform class: a Scaleform library class (src: SCALEFORM_SDK): the name (retail functions matched to the class's methods);
+// fields as the 2 retail functions matched to its methods and to functions declared with it access it (unk<offset>), sizeof is the known prefix.
+// Layout from the accesses in the code and the names' source (docs/naming.md).
+// First generated from CommonLib-based layout data; hand-maintained since
+#pragma once
+#include <stddef.h>
+#include <stdint.h>
+#include "types/_nested.h"
+#include "types/_hk.h"
+
+
+struct GASActionBufferData {
+    unsigned char _pad_0[0x10];
+    void* pBuffer;                            // 10  // src: SCALEFORM_SDK +0x10 (old: unk10)
+    uint32_t BufferLen;                       // 18  // src: SCALEFORM_SDK +0x18 (old: unk18)
+    unsigned char _pad_1C[0x4];
+};
+
+static_assert(sizeof(GASActionBufferData) == 0x20, "GASActionBufferData layout");
+static_assert(offsetof(GASActionBufferData, pBuffer) == 0x10, "GASActionBufferData layout");
+static_assert(offsetof(GASActionBufferData, BufferLen) == 0x18, "GASActionBufferData layout");

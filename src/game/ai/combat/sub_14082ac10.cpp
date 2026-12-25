@@ -1,0 +1,165 @@
+// name: CombatInventory::BuildSortedItemList  // src: GUESS (confidence: medium) (filters items by score and usability, then binary-searches sorted insert into a scrap array of score)
+// sub_14082ac10: filter and sorted-insert elements into a BSScrapArray
+#include "types/CombatCandidateContext.h"
+#include "types/CombatInventoryItem.h"
+#include <stdint.h>
+#include "global_names.h"  // global names
+struct CombatCandidateContext;
+struct CombatInventoryItem;
+
+namespace {
+// Struct_14082ac10_unk08_el: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_14082ac10_unk08_el {
+    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char _pad_8[0x8];
+};
+static_assert(sizeof(Struct_14082ac10_unk08_el) == 0x10, "Struct_14082ac10_unk08_el layout");
+}
+
+namespace {
+// Struct_14082ac10_ctxPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14082ac10_ctxPtr {
+    void* unk00;  // 00
+};
+static_assert(sizeof(Struct_14082ac10_ctxPtr) == 0x8, "Struct_14082ac10_ctxPtr layout");
+}
+
+namespace {
+// Struct_14082ac10_container: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14082ac10_container {
+    unsigned char _pad_0[0x8];
+    void* unk08;                        // 08
+    unsigned int unk10;                 // 10
+    unsigned char _pad_14[0x4];
+    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_14082ac10_container) == 0x20, "Struct_14082ac10_container layout");
+}
+
+namespace {
+// Struct_14082ac10_dst: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_14082ac10_dst {
+    float unk00;  // 00
+    unsigned char _pad_4[0x4];
+    void* unk08;  // 08
+};
+static_assert(sizeof(Struct_14082ac10_dst) == 0x10, "Struct_14082ac10_dst layout");
+}
+
+namespace {
+// Struct_14082ac10_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_14082ac10_list {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x8];
+    unsigned int unk10;  // 10
+    unsigned char _pad_14[0x4];
+};
+static_assert(sizeof(Struct_14082ac10_list) == 0x18, "Struct_14082ac10_list layout");
+}
+
+extern "C" bool CombatInventory_IsItemEquipped(CombatCandidateContext* combatGroup /* src: GUESS (low) */, CombatInventoryItem* handle /* src: GUESS (low) */);  // 140824770
+extern "C" bool CombatInventory_CheckMinimumRange(CombatCandidateContext* ctx /* src: GUESS (low) */, CombatInventoryItem* item /* src: GUESS (medium) */);  // 140829cc0
+extern "C" int CompareFloatsAscending(const void* lhs /* src: GUESS (medium) */, const void* rhs /* src: GUESS (medium) */);  // 14082a1a0
+extern "C" bool BSTArrayBase_InsertUninitialized(void* count, void* alloc, void* data, unsigned int cap, unsigned int index, int elem);  // 140ce0ab0
+extern "C" unsigned char BSTArrayBase_SetAllocSize(void* minp, void* alloc, unsigned int cur, unsigned int req, int extra);  // 140ce0c10
+
+extern "C" void* vtbl_1417e1408[];
+extern "C" void* vtbl_1417efb40[];
+extern "C" float DAT_1417ed698;
+extern "C" float DAT_1420a34c0;
+
+namespace {
+struct FunctorReset {
+    void*** p;
+    ~FunctorReset() { *p = vtbl_1417e1408; }
+};
+struct Entry {
+    float score;
+    uint32_t pad;
+    void* ptr;
+};
+}
+
+extern "C" void sub_14082ac10(Struct_14082ac10_list* list /* src: GUESS (medium) */, Struct_14082ac10_container* container /* src: GUESS (medium) */, Struct_14082ac10_ctxPtr* ctxPtr /* src: GUESS (medium) */) {
+    unsigned int reqCount = list->unk10;  // src: GUESS (medium)
+    if (!reqCount)
+        return;
+
+    unsigned int* countPtr = (unsigned int*)&container->unk18;
+    if (container->unk08 != nullptr) {
+        *countPtr = 0;
+        reqCount = list->unk10;
+    }
+
+    void* functor[2];
+    {
+        functor[0] = vtbl_1417efb40;
+        functor[1] = container;
+        BSTArrayBase_SetAllocSize(countPtr, functor, container->unk10, reqCount, 0x10);
+    }
+
+    unsigned int idx = 0;  // src: GUESS (medium)
+    if (list->unk10 == 0)
+        return;
+
+    float step = kFloat_0p0001;
+    do {
+        void** srcData = (void**)list->unk00;
+        CombatInventoryItem* item = (CombatInventoryItem*)(srcData[idx]);
+        CombatCandidateContext* ctx = (CombatCandidateContext*)ctxPtr->unk00;
+        if (item->itemScore > 0.0f && CombatInventory_CheckMinimumRange(ctx, item)) {
+            float score = item->itemScore;
+            float bonus;
+            if (ctx->handle == 0 || CombatInventory_IsItemEquipped(ctx, item))
+                bonus = fCombatInventoryEquippedScoreBonus;
+            else
+                bonus = 0.0f;
+            score += bonus;
+            if (score > 0.0f) {
+                Entry entry;
+                entry.score = score - (float)(unsigned int)idx * step;
+                entry.ptr = srcData[idx];
+
+                unsigned int ins = 0xFFFFFFFF;
+                int curCount = *countPtr;
+                if (curCount == 0) {
+                    ins = 0;
+                } else {
+                    int low = 0;
+                    int high = curCount - 1;
+                    if (high >= 0) {
+                        while (ins == 0xFFFFFFFF) {
+                            unsigned int mid = low + ((high - low) >> 1);
+                            int cmp = CompareFloatsAscending(&entry, ((Struct_14082ac10_unk08_el*)container->unk08)[mid].unk00);
+                            if (cmp > 0) {
+                                low = (int)mid + 1;
+                            } else if (cmp < 0) {
+                                high = (int)mid - 1;
+                            } else {
+                                ins = mid;
+                            }
+                            if (low > high)
+                                break;
+                        }
+                    }
+                    if (ins == 0xFFFFFFFF)
+                        ins = low;
+                }
+
+                if (ins != 0xFFFFFFFF) {
+                    functor[0] = vtbl_1417efb40;
+                    functor[1] = container;
+                    FunctorReset reset{(void***)&functor[0]};
+                    bool ok = BSTArrayBase_InsertUninitialized(countPtr, functor, container->unk08, container->unk10, ins, 0x10);
+                    *reset.p = vtbl_1417e1408;
+                    if (ok) {
+                        Struct_14082ac10_dst* dst = &((Struct_14082ac10_dst*)container->unk08)[ins];
+                        dst->unk00 = entry.score;
+                        dst->unk08 = entry.ptr;
+                    }
+                }
+            }
+        }
+        ++idx;
+    } while (idx < list->unk10);
+}

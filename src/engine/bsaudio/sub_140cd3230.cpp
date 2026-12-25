@@ -1,0 +1,47 @@
+// name: BSTHashMap::Lookup  // src: GUESS (confidence: medium) (hashes a 64-bit key, masks by bucket count, walks chained nodes, returns the mapped value or 0)
+#include "skd_ints.h"
+// Hash-bucket chain lookup: returns mapped value for *key in table at this, or 0 if absent.
+
+namespace {
+// Struct_140cd3230_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140cd3230_node {
+    unsigned long long unk00;           // 00
+    unsigned long long unk08;           // 08
+    unsigned long long unk10;           // 10
+};
+static_assert(sizeof(Struct_140cd3230_node) == 0x18, "Struct_140cd3230_node layout");
+}
+
+namespace {
+// Struct_140cd3230_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140cd3230_self {
+    unsigned char _pad_0[0xC];
+    unsigned int unk0C;  // 0C
+    unsigned char _pad_10[0x8];
+    void* unk18;  // 18
+    unsigned char _pad_20[0xC0];
+    unsigned long long unkE0;  // E0
+};
+static_assert(sizeof(Struct_140cd3230_self) == 0xE8, "Struct_140cd3230_self layout");
+}
+extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0
+
+extern "C" unsigned long long sub_140cd3230(Struct_140cd3230_self* self /* src: GUESS (medium) */, u64* key /* src: GUESS (high) */) {
+    u64 result = 0;  // src: GUESS (medium)
+    unsigned hash;  // src: GUESS (medium)
+    BSCRC32_CRC_8Bytes(&hash, *key);  // hash of the key (CRC32Calculator::SizeOf64 per known names)
+    unsigned long long buckets = self->unkE0;  // src: GUESS (medium)
+    if (buckets) {
+        Struct_140cd3230_node* node = &((Struct_140cd3230_node*)buckets)[(hash & (unsigned long long)(self->unk0C - 1))];  // src: GUESS (medium)
+        if (node->unk10) {
+            // walk the chain until the stored key matches or we wrap back to the sentinel node
+            while (node->unk00 != *key) {
+                node = (Struct_140cd3230_node*)node->unk10;
+                if ((unsigned long long*)node == (unsigned long long*)self->unk18)
+                    return 0;
+            }
+            return node->unk08;  // src: GUESS (low)
+        }
+    }
+    return result;
+}

@@ -1,0 +1,62 @@
+// name: RefCounted_ReleaseAndDestroy  // src: GUESS (confidence: low) (atomic decrement to zero, tears down entry array, then frees 0x68-byte object)
+// sub_1403ec3b0: release-on-last-ref teardown (drops array entries, clears holders, final free-thunk call)
+#include "types/MemoryManager.h"
+#include <intrin.h>
+#include <stdint.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_1403ec3b0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1403ec3b0_self {
+    unsigned char _pad_0[0x10];
+    unsigned char unk10[0x28];          // 10  src: SHAPE (embedded object: address only)
+    void* unk38;                        // 38
+    unsigned char _pad_40[0x8];
+    unsigned char unk48[0x8];           // 48  src: SHAPE (embedded object: address only)
+    unsigned char unk50[0x8];           // 50  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1403ec3b0_self) == 0x58, "Struct_1403ec3b0_self layout");
+}
+
+extern "C" void BSTArray_BSFixedString_dtor(void* self);  // 1401c6510
+extern "C" void BSTArrayBase_Destroy_eb420(void* self);  // 1403eb420
+extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
+extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
+extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
+extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
+
+extern "C" MemoryManager DAT_14369a810;
+extern "C" int DAT_14369ac98;
+
+extern "C" void sub_1403ec3b0(Struct_1403ec3b0_self* self /* src: GUESS (high) */) {
+    // Refcount dropped to zero: release owned entries, then free the object.
+    if (self && _InterlockedExchangeAdd((volatile long*)self, -1) == 1) {
+        BSTArray_BSFixedString_dtor(&self->unk50);  // BSTArray::~BSTArray
+        uint64_t* entries = (uint64_t*)self->unk38;  // src: GUESS (medium)
+        unsigned* entryCount = (unsigned*)&self->unk48;  // src: GUESS (medium)
+        if (entries) {
+            if (*entryCount) {
+                unsigned remaining = *entryCount;  // src: GUESS (medium)
+                do {
+                    // Each entry holds two tagged pointers (low bit is a flag); free both.
+                    uint64_t ptrHi = entries[2] & ~1ULL;  // src: GUESS (low)
+                    if (MemoryManager_Instance_uiinitFence != 2)
+                        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);  // MemoryManager::OneTimeInit
+                    MemoryManager_Instance_cbuffer.Deallocate((void*)ptrHi, false);  // MemoryManager::Deallocate
+                    uint64_t ptrLo = *entries & ~1ULL;  // src: GUESS (low)
+                    if (MemoryManager_Instance_uiinitFence != 2)
+                        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);  // MemoryManager::OneTimeInit
+                    MemoryManager_Instance_cbuffer.Deallocate((void*)ptrLo, false);  // MemoryManager::Deallocate
+                    entries += 5;
+                    --remaining;
+                } while (remaining);
+            }
+            BSTArrayHeapAllocator_Deallocate(&self->unk38);  // BSTArrayBase::FreeBuffer
+            *entryCount = 0;
+        }
+        BSTArrayBase_dtor_e0ca0(&self->unk48);
+        BSTArrayHeapAllocator_dtor(&self->unk38);
+        BSTArrayBase_Destroy_eb420(&self->unk10);  // BSTArrayBase::Destroy
+        operator_delete_sized(self, 0x68);
+    }
+}

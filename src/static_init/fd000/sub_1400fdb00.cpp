@@ -1,0 +1,6 @@
+// name: StaticInit_RegisterAtexitDtor_fd000  // src: GUESS (confidence: medium) (CRT$XCU initialiser tail-calls atexit with sub_1417c0290 as the callback)
+// sub_1400fdb00 -- .CRT$XCU static initialiser (generated from the retail bytes by boothost/geninit.py): sub_1415a7930(&sub_1417c0290) (tail call)
+extern "C" void ReleaseStaticSharedPtr_c0290();  // 1417c0290
+extern "C" void* crt_atexit(void*);  // 1415a7930
+
+extern "C" void* sub_1400fdb00() { return crt_atexit((void*)ReleaseStaticSharedPtr_c0290); }

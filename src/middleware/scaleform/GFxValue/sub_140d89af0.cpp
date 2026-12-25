@@ -1,0 +1,202 @@
+// name: GFxEditTextCharacter::SetTextFormat  // src: SCALEFORM_SDK (the callees / constants / strings it shares with a function of a neighbour's object 0.333, 3 matched callees agree; declared static void GFxEditTextCharacter::SetTextFormat(GASFnCall const &))
+// sub_140d89af0: GFx TextField replaceText method implementation
+#include "types/GASFnCall.h"
+#include "types/GMemoryHeap.h"
+#include <stdint.h>
+#include <stddef.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140d89af0_sObj: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140d89af0_sObj {
+    unsigned char _pad_0[0x10];
+    int unk10;  // 10
+};
+static_assert(sizeof(Struct_140d89af0_sObj) == 0x14, "Struct_140d89af0_sObj layout");
+}
+
+namespace {
+// Struct_140d89af0_dispObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140d89af0_dispObj {
+    unsigned char _pad_0[0x25E0];
+    unsigned int unk25E0;  // 25E0
+};
+static_assert(sizeof(Struct_140d89af0_dispObj) == 0x25E4, "Struct_140d89af0_dispObj layout");
+}
+
+namespace {
+// Struct_140d89af0_docView: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140d89af0_docView {
+    unsigned char _pad_0[0x10];
+    void* unk10;  // 10
+};
+static_assert(sizeof(Struct_140d89af0_docView) == 0x18, "Struct_140d89af0_docView layout");
+}
+
+namespace {
+// Struct_140d89af0_docView3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140d89af0_docView3 {
+    unsigned char _pad_0[0x180];
+    char* unk180;  // 180
+};
+static_assert(sizeof(Struct_140d89af0_docView3) == 0x188, "Struct_140d89af0_docView3 layout");
+}
+
+namespace {
+// Struct_140d89af0_docView4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140d89af0_docView4 {
+    unsigned char _pad_0[0x180];
+    char* unk180;  // 180
+};
+static_assert(sizeof(Struct_140d89af0_docView4) == 0x188, "Struct_140d89af0_docView4 layout");
+}
+
+namespace {
+// Struct_140d89af0_docView2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140d89af0_docView2 {
+    unsigned char _pad_0[0x10];
+    void* unk10;  // 10
+    unsigned char _pad_18[0x168];
+    void* unk180;  // 180
+};
+static_assert(sizeof(Struct_140d89af0_docView2) == 0x188, "Struct_140d89af0_docView2 layout");
+}
+
+namespace {
+// Struct_140d89af0_tf: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140d89af0_tf {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x110];
+    void* unk118;  // 118
+    unsigned char _pad_120[0x50];
+    void* unk170;  // 170
+};
+static_assert(sizeof(Struct_140d89af0_tf) == 0x178, "Struct_140d89af0_tf layout");
+}
+
+namespace {
+struct Obj;
+struct Val;
+}
+
+extern "C" GMemoryHeap* DAT_143275ae0;
+
+extern "C" long long GUTF8Util_DecodeString(unsigned short* a1, const char* a2, long long a3);  // 140d04c20
+extern "C" unsigned long long GASString_GetLength(long long* p);  // 140d0a470
+extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
+extern "C" char* GASFnCall_Arg(char* a1, unsigned int a2);  // 140d0c7f0
+extern "C" double GASValue_ToNumber(Val* v, char* env);  // 140d0e090
+extern "C" long long* GASValue_ToStringImpl(char* v, long long* out, long long ctx, int base, char noMeta);  // 140d0ead0
+extern "C" void* GFxTextFormat_Release(char* self);  // 140d98ce0
+extern "C" void GFxTextParagraphFormat_Release(int* self);  // 140d98d10
+extern "C" unsigned long long StyledText_GetTextLength(unsigned long long* a1);  // 140e40800
+extern "C" bool GFxStyledText_GetTextAndParagraphFormat(unsigned long long* a1, unsigned long long* a2, unsigned long long* a3, unsigned long long a4);  // 140e41ca0
+extern "C" long long GDocView_ReplaceTextA(char* self, const unsigned short* a2, unsigned long long a3, unsigned long long a4, unsigned long long a5);  // 140e4f8e0
+extern "C" void GFxTextDocView_SetParagraphFormat(char* self, void* a2, unsigned long long a3, unsigned long long a4);  // 140e4fe00
+extern "C" void GFxTextDocView_SetTextFormat(char* self, void* a2, unsigned long long a3, unsigned long long a4);  // 140e50030
+extern "C" unsigned long long GFxTextEditorKit_GetCursorPos(char* a);  // 140e51d30
+extern "C" char GFxTextEditorKit_SetCursorPos(char* a1, unsigned long long a2, bool a3);  // 140e536d0
+
+extern "C" void sub_140d89af0(GASFnCall* a1) {
+    void* obj = (void*)(*(int64_t*)&a1->ThisPtr);
+    if (!obj)
+        return;
+
+    unsigned int type = (*(unsigned int (**)(void*))(*(void***)obj + 2))(obj);
+    if (type != 4)
+        return;
+
+    char* raw = (char*)(*(int64_t*)&a1->ThisPtr);
+    Struct_140d89af0_tf* tf = (Struct_140d89af0_tf*)(raw ? (raw - 0x98) : nullptr);
+
+    void** pLock = (void**)tf->unk170;
+    if (pLock && *pLock)
+        return;
+
+    if (a1->NArgs < 3)
+        return;
+
+    char* arg0 = GASFnCall_Arg((char*)a1, 0);
+    double dStart = GASValue_ToNumber((Val*)arg0, (char*)(*(void**)&a1->Env));
+
+    char* arg1 = GASFnCall_Arg((char*)a1, 1);
+    double dEnd = GASValue_ToNumber((Val*)arg1, (char*)(*(void**)&a1->Env));
+
+    long long env = (long long)(*(void**)&a1->Env);
+    char* arg2 = GASFnCall_Arg((char*)a1, 2);
+
+    long long strHolder;
+    GASValue_ToStringImpl(arg2, &strHolder, env, -1, 0);
+    unsigned int repLen = GASString_GetLength(&strHolder);
+
+    long long startIdx64 = dStart;
+    long long endIdx64 = dEnd;
+    unsigned int startIdx = startIdx64;
+    unsigned int endIdx = endIdx64;
+
+    if (dStart >= 0.0 && dEnd >= 0.0 && startIdx <= endIdx) {
+        Struct_140d89af0_docView* docView = (Struct_140d89af0_docView*)tf->unk118;
+        unsigned long long curLen = StyledText_GetTextLength((unsigned long long*)docView->unk10);
+
+        Struct_140d89af0_docView2* docView2 = (Struct_140d89af0_docView2*)tf->unk118;
+        unsigned long long startPos = startIdx;
+        unsigned long long newLen = curLen + (unsigned long long)repLen - (unsigned long long)(endIdx - startIdx);
+        unsigned long long* styledText = (unsigned long long*)docView2->unk10;
+
+        unsigned long long fmt1 = 0;
+        unsigned long long fmt2 = 0;
+
+        if (startPos >= curLen) {
+            fmt2 = styledText[7];
+            fmt1 = ((unsigned long long*)docView2->unk10)[6];
+        } else {
+            GFxStyledText_GetTextAndParagraphFormat(styledText, &fmt2, &fmt1, startPos);
+        }
+
+        if (fmt2)
+            ++*(int*)fmt2;
+        if (fmt1)
+            ++*(int*)fmt1;
+
+        unsigned short stackBuf[1024];
+        if (repLen < 0x400) {
+            GUTF8Util_DecodeString(stackBuf, *(const char**)strHolder, -1);
+            GDocView_ReplaceTextA((char*)tf->unk118, stackBuf, startPos, endIdx, -1);
+        } else {
+            GMemoryHeap* heap = GMemory_pGlobalHeap;
+            unsigned short* heapBuf = (unsigned short*)heap->vtbl->Alloc_A(heap, 2ULL * (repLen + 1), 0);
+            GUTF8Util_DecodeString(heapBuf, *(const char**)strHolder, -1);
+            GDocView_ReplaceTextA((char*)tf->unk118, heapBuf, startPos, endIdx, -1);
+            GMemoryHeap* heap2 = GMemory_pGlobalHeap;
+            heap2->vtbl->Free(heap2, heapBuf);
+        }
+
+        Struct_140d89af0_docView3* docView3 = (Struct_140d89af0_docView3*)tf->unk118;
+        char* editorKit = docView3->unk180;
+        if (editorKit && GFxTextEditorKit_GetCursorPos(editorKit) > newLen) {
+            Struct_140d89af0_docView4* docView4 = (Struct_140d89af0_docView4*)tf->unk118;
+            GFxTextEditorKit_SetCursorPos(docView4->unk180, newLen, false);
+        }
+
+        unsigned int endNewPos = startIdx + repLen;
+        if (fmt1) {
+            GFxTextDocView_SetParagraphFormat((char*)tf->unk118, (void*)fmt1, startPos, endNewPos);
+        }
+        if (fmt2) {
+            GFxTextDocView_SetTextFormat((char*)tf->unk118, (void*)fmt2, startPos, endNewPos);
+            if (fmt2)
+                GFxTextFormat_Release((char*)fmt2);
+        }
+        if (fmt1) {
+            GFxTextParagraphFormat_Release((int*)fmt1);
+        }
+
+        Struct_140d89af0_dispObj* dispObj = (Struct_140d89af0_dispObj*)(*(char* (**)(char*))((void**)tf->unk00 + 21))((char*)tf);
+        if (dispObj)
+            dispObj->unk25E0 |= 0x400u;
+    }
+
+    Obj* sObj = (Obj*)strHolder;
+    if ((((Struct_140d89af0_sObj*)sObj)->unk10)-- == 1)
+        GASStringNode_ReleaseNode(sObj);
+}

@@ -1,0 +1,33 @@
+// name: bnet::StreamRequest::~StreamRequest  // src: GUESS (confidence: medium) (sets the vtables 141afad30, 141afada8 and 141afadb8, closes the buffer at +0x228 and destroys the downloader base)
+// Derived-object finalizer: sets vptrs, finalizes member at +0x228, tail-calls base finalizer.
+
+namespace {
+// Struct_141375030_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141375030_self {
+    char* unk00;  // 00
+    unsigned char _pad_8[0x10];
+    char* unk18;  // 18
+    unsigned char _pad_20[0x100];
+    char* unk120;  // 120
+    unsigned char _pad_128[0x20];
+    char* unk148;  // 148
+    unsigned char _pad_150[0xD8];
+    unsigned char unk228[0x8];  // 228  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_141375030_self) == 0x230, "Struct_141375030_self layout");
+}
+extern "C" char DAT_141afad30[];
+extern "C" char DAT_141afada8[];
+extern "C" char DAT_141afadb8[];
+extern "C" char DAT_141afade0[];
+extern "C" void bnet_Buffer_Close_434a0(void*);  // 1413434a0
+extern "C" void BaseFileDownloader_dtor(void*);  // 14137a730
+
+extern "C" void sub_141375030(Struct_141375030_self* self) {
+    self->unk00 = DAT_141afad30;
+    self->unk18 = DAT_141afada8;
+    self->unk120 = DAT_141afadb8;
+    self->unk148 = DAT_141afade0;
+    bnet_Buffer_Close_434a0(&self->unk228);
+    BaseFileDownloader_dtor(self);
+}

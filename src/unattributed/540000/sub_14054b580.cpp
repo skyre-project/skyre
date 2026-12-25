@@ -1,0 +1,187 @@
+// name: ShadowSceneNode::UpdateChildGeometryFlags  // src: GUESS (confidence: low) (iterates child array under spin lock, RTTI-filters children, writes three flag bytes into 0x38-byte )
+// Iterates child nodes, matches RTTI, looks up scatter-table index, and updates 3 flag bytes from virtual property queries.
+#include <windows.h>
+#include <intrin.h>
+#include <stdint.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_14054b580_unk10: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_14054b580_unk10 {
+    unsigned char _pad_0[0x38];
+    unsigned char unk38[0x8];  // 38  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_14054b580_unk10) == 0x40, "Struct_14054b580_unk10 layout");
+}
+
+namespace {
+// Struct_14054b580_ctxPtr_unk00: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_14054b580_ctxPtr::unk00; class not known)
+struct Struct_14054b580_ctxPtr_unk00 {
+    unsigned char _pad_0[0xC0];
+    unsigned char unkC0[0x8];  // C0  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_14054b580_ctxPtr_unk00) == 0xC8, "Struct_14054b580_ctxPtr_unk00 layout");
+}
+
+namespace {
+// Struct_14054b580_ctxPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14054b580_ctxPtr {
+    Struct_14054b580_ctxPtr_unk00* unk00;  // 00
+};
+static_assert(sizeof(Struct_14054b580_ctxPtr) == 0x8, "Struct_14054b580_ctxPtr layout");
+}
+
+namespace {
+// Struct_14054b580_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_14054b580_ctx {
+    unsigned long long unk00;           // 00
+    unsigned long long unk08;           // 08
+    Struct_14054b580_unk10* unk10;      // 10
+};
+static_assert(sizeof(Struct_14054b580_ctx) == 0x18, "Struct_14054b580_ctx layout");
+}
+
+namespace {
+// Struct_14054b580_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_14054b580_self {
+    unsigned char _pad_0[0x40];
+    int unk40;  // 40
+    unsigned char _pad_44[0x4];
+    void* unk48;                        // 48
+    unsigned int unk50;                 // 50
+    unsigned char _pad_54[0x4];
+    unsigned char _pad_58[0x48];
+    unsigned long unkA0;  // A0
+};
+static_assert(sizeof(Struct_14054b580_self) == 0xA8, "Struct_14054b580_self layout");
+}
+
+extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+
+extern "C" void** BSAutoLock_BSSpinLock_ctor(void** guard, volatile unsigned long* lock);  // 140199fa0
+extern "C" void* BShkbAnimationGraph_GetClassID();  // 140bd2ff0
+extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
+
+extern "C" void* DAT_14326fb50;
+extern "C" char DAT_1432047c0[];
+extern "C" char DAT_1432047c8[];
+extern "C" char DAT_1432047d0[];
+
+namespace {
+
+struct TagScope {
+    unsigned* ptr;
+    unsigned old;
+    __forceinline TagScope(unsigned tag) {
+        ptr = &core1_tlsAllocTag;
+        old = *ptr;
+        *ptr = tag;
+    }
+    __forceinline ~TagScope() {
+        *ptr = old;
+    }
+};
+
+struct SpinLockGuard {
+    volatile unsigned long* lock;
+    __forceinline SpinLockGuard(volatile unsigned long* l) {
+        BSAutoLock_BSSpinLock_ctor((void**)&lock, l);
+    }
+    __forceinline ~SpinLockGuard() {
+        volatile unsigned long* p = lock;
+        if (p) {
+            _mm_lfence();
+            if (p[0] == GetCurrentThreadId()) {
+                if (p[1] == 1) {
+                    p[0] = 0;
+                    _mm_mfence();
+                    _InterlockedCompareExchange((volatile long*)&p[1], 0, 1);
+                } else {
+                    _InterlockedDecrement((volatile long*)&p[1]);
+                }
+            }
+        }
+    }
+};
+
+struct ScatterEntry {
+    uint64_t key;
+    uint32_t pad8;
+    uint32_t value;
+    ScatterEntry* next;
+};
+
+struct ScatterTable {
+    uint64_t pad0;
+    uint32_t pad8;
+    uint32_t capacity;
+    uint64_t pad10;
+    ScatterEntry* sentinel;
+    uint64_t pad20;
+    ScatterEntry* entries;
+};
+
+}  // namespace
+
+extern "C" void sub_14054b580(Struct_14054b580_self* self /* src: GUESS (high) */, Struct_14054b580_ctxPtr* ctxPtr /* src: GUESS (low) */) {
+    TagScope tag(0x3A);
+    SpinLockGuard guard((volatile unsigned long*)&self->unkA0);
+
+    unsigned count = self->unk50;
+    for (unsigned i = 0; i < count; ++i) {
+        void** base = &self->unk48;
+        if (self->unk40 >= 0) {
+            base = (void**)self->unk48;
+        }
+        Struct_14054b580_ctxPtr* slot = (Struct_14054b580_ctxPtr*)&base[i];  // src: GUESS (medium)
+        if (slot->unk00) {
+            Struct_14054b580_ctxPtr* rtti = (Struct_14054b580_ctxPtr*)BShkbAnimationGraph_GetClassID();  // src: GUESS (medium)
+            if (rtti->unk00 == BShkbAnimationGraph_GraphTypeName) {
+                // Hash lookup keyed by the child's address + 0xC0.
+                char* key = (char*)&slot->unk00->unkC0;  // src: GUESS (medium)
+                Struct_14054b580_ctx* ctx = (Struct_14054b580_ctx*)ctxPtr->unk00;  // src: GUESS (medium)
+                ScatterTable* tbl = (ScatterTable*)ctx->unk00;  // src: GUESS (medium)
+                unsigned hash = 0;  // src: GUESS (medium)
+                BSCRC32_CRC_8Bytes(&hash, (unsigned long long)key);
+                ScatterEntry* entries = tbl->entries;
+                if (entries) {
+                    ScatterEntry* cur = &entries[hash & (tbl->capacity - 1)];  // src: GUESS (medium)
+                    if (cur->next != nullptr) {
+                        for (;;) {
+                            if (cur->key == (uint64_t)key) {
+                                uint32_t idx = cur->value;  // src: GUESS (medium)
+                                if (idx != 0xFFFFFFFFu) {
+                                    uint8_t b0 = 0;  // src: GUESS (low)
+                                    uint8_t b1 = 0;  // src: GUESS (low)
+                                    uint8_t b2 = 0;  // src: GUESS (low)
+
+                                    // Query three flags through the object's virtual getter (slot 0x90).
+                                    char* vobj = (char*)(ctx->unk10)->unk38;  // src: GUESS (medium)
+                                    (*(void(__fastcall**)(void*, void*, uint8_t*))(*(char**)vobj + 0x90))(vobj, g_strbIsSynced, &b0);
+
+                                    vobj = (char*)(ctx->unk10)->unk38;
+                                    (*(void(__fastcall**)(void*, void*, uint8_t*))(*(char**)vobj + 0x90))(vobj, g_strFootIKEnable, &b1);
+
+                                    vobj = (char*)(ctx->unk10)->unk38;
+                                    (*(void(__fastcall**)(void*, void*, uint8_t*))(*(char**)vobj + 0x90))(vobj, g_strbLegCastResults, &b2);
+
+                                    char* arr = *(char**)ctx->unk08;  // src: GUESS (medium)
+                                    size_t off = (size_t)idx * 0x38;  // src: GUESS (medium)  // 0x38-byte records
+                                    *(uint8_t*)(arr + off + 0x2F) = b0;
+                                    *(uint8_t*)(arr + off + 0x30) = b1;
+                                    *(uint8_t*)(arr + off + 0x31) = b2;
+                                }
+                                break;
+                            }
+                            cur = cur->next;
+                            if (cur == tbl->sentinel) {
+                                break;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        count = self->unk50;
+    }
+}

@@ -1,0 +1,43 @@
+// name: hkBinaryTagfileWriter_WriteObjectReference  // src: GUESS (confidence: medium) (writes the number of an object by its handle, null objects included, and returns the stream)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_140c6d670: resolve key via table lookups, dispatch sub_140c6d4a0 with mapped int, return sub_140c5aa10 result.
+#include "types/Struct_140c6cf30.h"
+#include <windows.h>
+#include <intrin.h>
+
+namespace {
+// Struct_140c6d670_unk78_el: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140c6d670_unk78_el {
+    unsigned char _pad_0[0x14];
+    int unk14;  // 14
+};
+static_assert(sizeof(Struct_140c6d670_unk78_el) == 0x18, "Struct_140c6d670_unk78_el layout");
+}
+
+extern "C" int sub_140c5ae30(void* a);
+extern "C" char* hkDataObject_getHandle(void* a, char* b);  // 140c5adb0
+extern "C" int hkMapBase_getWithDefault_6bf10(char* a, char* b, int c);  // 140c6bf10
+extern "C" char* hkRefPtr_ctor(char* a, char* b);  // 140c5a8f0
+extern "C" char* hkDataObject_ctor_5a910(char* a, void* b);  // 140c5a910
+extern "C" char* hkRefPtr_Release(char* a);  // 140c5aa10
+extern "C" void Writer_writeInt(char* a, __int64);  // 140c6d4a0
+
+struct Opaque_140c6d670_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
+extern "C" char* sub_140c6d670(Struct_140c6cf30* object /* src: GUESS (low) */, Opaque_140c6d670_a2* a2) {
+    char* v9;
+    __m128i resolvedObject, v8;
+    int objectIndex;
+    if (!object->unk88 || sub_140c5ae30(a2) ||
+        (hkDataObject_getHandle(a2, (char*)&resolvedObject),
+         v8 = resolvedObject,
+         objectIndex = hkMapBase_getWithDefault_6bf10((char*)&object->unk90, (char*)&v8, -1),
+         objectIndex == -1)) {
+        hkDataObject_ctor_5a910((char*)&v9, a2);
+    } else {
+        hkRefPtr_ctor((char*)&v9, *(char**)((char**)object->unkA0)[objectIndex]);
+    }
+    v8 = *(__m128i*)hkDataObject_getHandle(&v9, (char*)&resolvedObject);
+    int v5 = hkMapBase_getWithDefault_6bf10((char*)&object->unk58, (char*)&v8, -1);
+    Writer_writeInt((char*)object, ((Struct_140c6d670_unk78_el*)object->unk78)[v5].unk14);
+    return hkRefPtr_Release((char*)&v9);
+}

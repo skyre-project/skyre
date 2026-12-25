@@ -1,0 +1,344 @@
+// name: hkCpuWorldLinearCastJob  // src: LE_MAP (?hkCpuWorldLinearCastJob@@YA?AW4JobStatus@hkJobQueue@@AAV2@AAUJobQueueEntry@2@@Z, matched by unique string "TtCollQueryWorldLinearCast")
+// sub_1411259e0: Havok world linear cast job (TtCollQueryWorldLinearCast)
+#include <windows.h>
+#include <intrin.h>
+#include <stdint.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_1411259e0_motion: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1411259e0_motion {
+    unsigned char _pad_0[0x30];
+    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1411259e0_motion) == 0x38, "Struct_1411259e0_motion layout");
+}
+
+namespace {
+// Struct_1411259e0_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1411259e0_cur {
+    char* unk00;                        // 00
+    unsigned int unk08;                 // 08
+    unsigned char _pad_C[0x4];
+    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1411259e0_cur) == 0x18, "Struct_1411259e0_cur layout");
+}
+
+namespace {
+// Struct_1411259e0_cur2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1411259e0_cur2 {
+    void* unk00;                        // 00
+    unsigned int unk08;                 // 08
+    unsigned char _pad_C[0x4];
+    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1411259e0_cur2) == 0x18, "Struct_1411259e0_cur2 layout");
+}
+
+namespace {
+// Struct_1411259e0_shape: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1411259e0_shape {
+    unsigned char _pad_0[0x18];
+    unsigned int unk18;  // 18
+};
+static_assert(sizeof(Struct_1411259e0_shape) == 0x1C, "Struct_1411259e0_shape layout");
+}
+
+namespace {
+// Struct_1411259e0_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1411259e0_a2 {
+    unsigned char _pad_0[0x20];
+    void* unk20;  // 20
+    unsigned char _pad_28[0x10];
+    void* unk38;                        // 38
+    int unk40;                          // 40
+    unsigned char _pad_44[0x4];
+    void* unk48;                        // 48
+    void* unk50;                        // 50
+    void* unk58;                        // 58
+    void* unk60;                        // 60
+};
+static_assert(sizeof(Struct_1411259e0_a2) == 0x68, "Struct_1411259e0_a2 layout");
+}
+
+namespace {
+// Struct_1411259e0_cmd: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1411259e0_cmd {
+    unsigned char _pad_0[0x10];
+    float unk10;                        // 10
+    float unk14;                        // 14
+    unsigned char _pad_18[0x8];
+    void* unk20;                        // 20
+    unsigned long long unk28;           // 28
+    unsigned int unk30;                 // 30
+    unsigned int unk34;                 // 34
+};
+static_assert(sizeof(Struct_1411259e0_cmd) == 0x38, "Struct_1411259e0_cmd layout");
+}
+
+namespace {
+// Struct_1411259e0_coll2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1411259e0_coll2 {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x8];
+    void* unk10;  // 10
+};
+static_assert(sizeof(Struct_1411259e0_coll2) == 0x18, "Struct_1411259e0_coll2 layout");
+}
+
+namespace {
+// Struct_1411259e0_src: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1411259e0_src {
+    unsigned long long unk00;           // 00
+    unsigned int unk08;                 // 08
+    unsigned int unk0C;                 // 0C
+    float unk10;                        // 10
+    unsigned char _pad_14[0x4];
+    unsigned long long unk18;           // 18
+    unsigned long long unk20;           // 20
+    unsigned int unk28;                 // 28
+    unsigned char _pad_2C[0x4];
+    unsigned char unk30[0x10];  // +30
+    unsigned char unk40[0x10];  // +40
+    unsigned char unk50[0x40];  // +50
+    unsigned long long unk90;  // 90
+};
+static_assert(sizeof(Struct_1411259e0_src) == 0x98, "Struct_1411259e0_src layout");
+}
+
+namespace {
+// Struct_1411259e0_tls: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1411259e0_tls {
+    unsigned char _pad_0[0x8];
+    unsigned long long unk08;  // 08
+    unsigned char _pad_10[0x8];
+    unsigned long long unk18;  // 18
+};
+static_assert(sizeof(Struct_1411259e0_tls) == 0x20, "Struct_1411259e0_tls layout");
+}
+
+namespace {
+// Struct_1411259e0_tls2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1411259e0_tls2 {
+    unsigned char _pad_0[0x8];
+    unsigned long long unk08;  // 08
+    unsigned char _pad_10[0x8];
+    unsigned long long unk18;  // 18
+};
+static_assert(sizeof(Struct_1411259e0_tls2) == 0x20, "Struct_1411259e0_tls2 layout");
+}
+
+extern "C" unsigned int DAT_14325a8e0;
+extern "C" float DAT_141829400;
+extern "C" __m128 DAT_14183dd50;
+extern "C" __m128 DAT_1419ba490;
+extern "C" char vtbl_14193f248[];
+extern "C" char vtbl_141a98730[];
+extern "C" char vtbl_141a98748[];
+extern "C" char vtbl_141a98770[];
+extern "C" char vtbl_141a98788[];
+extern "C" char DAT_1419c09c0[];
+
+extern "C" unsigned int hkJobQueue_finishJobAndGetNextJob(void* lpCriticalSection, unsigned char* a2, void* a3, int a4);  // 140bf9980
+extern "C" void hkAabbTree_linearCast_39f00(void* a1, void* a2, void* a3, void* a4, float a5, void* a6, int a7);  // 141139f00
+extern "C" void hkAabbTreeQueryUtils_castAabb(void* a1, void* a2, void* a3, void* a4, float a5, void* a6, int a7);  // 141139950
+extern "C" void sub_14115b250(void* a1, void* a2, void* a3, void* a4, float a5);
+
+namespace {
+struct FixedBufferCollector {
+    void* vftable;
+    float earlyOutHitFraction;
+    uint32_t pad0C;
+    uint64_t points;
+    uint32_t capacity;
+    uint32_t numPoints;
+};
+
+struct Aabb {
+    __m128 min;
+    __m128 max;
+};
+
+struct CastInput {
+    __m128 from;
+    __m128 to;
+    __m128 halfExtents;
+    uint64_t userData;
+    uint64_t pad38;
+};
+
+struct LinearCastCollector {
+    void* vftable0;
+    void* vftable1;
+    void* vftable2;
+    void* vftable3;
+    uint64_t filter;
+    void* castCollector;
+    uint64_t collidable;
+    uint32_t type;
+    uint32_t pad3C;
+    uint64_t field40;
+    uint32_t field48;
+    uint32_t field4C;
+    float maxExtraPenetration;
+    uint32_t pad54;
+    uint64_t field58;
+    uint64_t field60;
+    uint32_t field68;
+    uint32_t pad6C;
+    __m128 field70;
+    __m128 field80;
+    __m128 field90;
+    __m128 path;
+    float hitFraction;
+    float pathLen;
+    uint64_t fieldB8;
+    char padC0[0x98];
+};
+}  // namespace
+
+struct Opaque_1411259e0_lpCriticalSection;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
+extern "C" unsigned int sub_1411259e0(Opaque_1411259e0_lpCriticalSection* lpCriticalSection, Struct_1411259e0_a2* a2) {
+    Struct_1411259e0_tls* tls = (Struct_1411259e0_tls*)TlsGetValue(hkMonitorStream_m_instance);
+    Struct_1411259e0_cur* cur = (Struct_1411259e0_cur*)tls->unk08;
+    if ((uint64_t)cur < tls->unk18) {
+        cur->unk00 = "TtCollQueryWorldLinearCast";
+        uint64_t tsc = __rdtsc();
+        cur->unk08 = tsc;
+        tls->unk08 = (uint64_t)&cur->unk10;
+    }
+
+    Struct_1411259e0_src* src = (Struct_1411259e0_src*)a2->unk20;
+
+    FixedBufferCollector fixedColl;
+    Aabb aabb;
+    CastInput castIn;
+    LinearCastCollector collector;
+    uint64_t dummyOut;
+
+    collector.vftable0 = vtbl_141a98730;
+    collector.field4C = 0;
+    int i = 0;
+    collector.vftable1 = vtbl_141a98748;
+    collector.hitFraction = kFloat_1p192093em7;
+    collector.vftable2 = vtbl_141a98770;
+    collector.vftable3 = vtbl_141a98788;
+
+    fixedColl.vftable = vtbl_14193f248;
+    fixedColl.points = 0;
+    *(uint64_t*)&fixedColl.capacity = 1;
+    *(uint32_t*)&fixedColl.earlyOutHitFraction = 0x7f7fffee;
+
+    collector.filter = src->unk18;
+    collector.castCollector = &fixedColl;
+    collector.field40 = src->unk00;
+    collector.field48 = src->unk08;
+    collector.field4C = src->unk0C;
+    collector.maxExtraPenetration = src->unk10;
+    collector.field58 = src->unk18;
+    collector.field60 = src->unk20;
+    collector.field68 = src->unk28;
+    collector.field70 = *(__m128*)&src->unk30[0];
+    collector.field80 = *(__m128*)&src->unk40[0];
+    collector.field90 = *(__m128*)&src->unk50[0];
+    collector.fieldB8 = src->unk90;
+
+    if (a2->unk40 > 0) {
+        int64_t offset = 0;
+        do {
+            Struct_1411259e0_cmd* cmd = (Struct_1411259e0_cmd*)((uint8_t*)a2->unk38 + offset);
+            uint64_t pts = cmd->unk28;
+            uint32_t cap = cmd->unk30;
+            fixedColl.points = pts;
+            fixedColl.vftable = vtbl_14193f248;
+            fixedColl.capacity = cap;
+            fixedColl.numPoints = 0;
+            *(uint32_t*)&fixedColl.earlyOutHitFraction = 0x7f7fffee;
+
+            Struct_1411259e0_coll2* coll = (Struct_1411259e0_coll2*)cmd->unk20;
+            __m128 to = *(__m128*)cmd;
+            Struct_1411259e0_motion* motion = (Struct_1411259e0_motion*)coll->unk10;
+            __m128 diff = _mm_sub_ps(to, *(__m128*)&motion->unk30[0]);
+            collector.collidable = (uint64_t)coll;
+
+            Struct_1411259e0_shape* shape = (Struct_1411259e0_shape*)coll->unk00;
+            __m128 sq = _mm_mul_ps(diff, diff);
+            collector.type = shape->unk18;
+            collector.hitFraction = cmd->unk10;
+            float maxExtra = cmd->unk14;
+            __m128 y = _mm_shuffle_ps(sq, sq, 0x55);
+            __m128 xy = _mm_add_ss(y, sq);
+            __m128 z = _mm_shuffle_ps(sq, sq, 0xaa);
+            collector.maxExtraPenetration = maxExtra;
+            collector.path = diff;
+            __m128 sum = _mm_add_ss(z, xy);
+            __m128 sum0 = _mm_shuffle_ps(sum, sum, 0);
+            float len = _mm_cvtss_f32(_mm_sqrt_ss(sum0));
+            collector.pathLen = len;
+
+            Struct_1411259e0_coll2* coll2 = (Struct_1411259e0_coll2*)cmd->unk20;
+            float tol = cmd->unk14;
+            if (a2->unk48 != nullptr) {
+                castIn.userData = 0;
+                uint8_t* sh = (uint8_t*)coll2->unk00;
+                (*(void(__fastcall**)(void*, void*, float, void*))(*(uint64_t*)sh + 0x38))(
+                    sh, coll2->unk10, tol, &aabb);
+                __m128 vmax = aabb.max;
+                __m128 half = _mm_shuffle_ps(hkQuadRealHalf, hkQuadRealHalf, 0);
+                __m128 one = kVec4_1_copy2;
+                __m128 ext = _mm_sub_ps(vmax, aabb.min);
+                void* bp = a2->unk48;
+                castIn.userData = 0;
+                __m128 half2 = _mm_shuffle_ps(half, half, 0);
+                __m128 invHalf = _mm_sub_ps(one, half2);
+                __m128 maxScaled = _mm_mul_ps(vmax, half2);
+                castIn.halfExtents = _mm_mul_ps(ext, half);
+                __m128 minScaled = _mm_mul_ps(invHalf, aabb.min);
+                __m128 center = _mm_add_ps(minScaled, maxScaled);
+                castIn.from = center;
+                castIn.to = _mm_add_ps(center, diff);
+                (*(void(__fastcall**)(void*, void*, void*))(*(uint64_t*)bp + 0xe8))(
+                    bp, &castIn, &collector.vftable0);
+            } else {
+                uint8_t* sh = (uint8_t*)coll2->unk00;
+                (*(void(__fastcall**)(void*, void*, float, void*))(*(uint64_t*)sh + 0x38))(
+                    sh, coll2->unk10, tol, &aabb);
+                __m128 vmax = aabb.max;
+                __m128 half = _mm_shuffle_ps(hkQuadRealHalf, hkQuadRealHalf, 0);
+                __m128 center = _mm_mul_ps(_mm_add_ps(vmax, aabb.min), half);
+                __m128 ext = _mm_mul_ps(_mm_sub_ps(vmax, aabb.min), half);
+                __m128 endPt = _mm_add_ps(center, diff);
+                void* p50 = a2->unk50;
+                if (p50 != 0 || a2->unk58 != 0) {
+                    castIn.from = center;
+                    castIn.to = endPt;
+                    castIn.halfExtents = ext;
+                    hkAabbTree_linearCast_39f00(p50, &aabb, &castIn, &collector.vftable2, 0.0f, 0, 0);
+                    hkAabbTreeQueryUtils_castAabb(a2->unk58, &aabb, &castIn, &collector.vftable3, 0.0f, 0, 0);
+                }
+                void* p60 = a2->unk60;
+                if (p60 != 0) {
+                    castIn.from = center;
+                    castIn.to = endPt;
+                    castIn.halfExtents = ext;
+                    sub_14115b250(&dummyOut, p60, &castIn, &collector.vftable1, 0.0f);
+                }
+            }
+            ++i;
+            cmd->unk34 = fixedColl.numPoints;
+            offset += 0x40;
+        } while (i < a2->unk40);
+    }
+
+    Struct_1411259e0_tls2* tls2 = (Struct_1411259e0_tls2*)TlsGetValue(hkMonitorStream_m_instance);
+    Struct_1411259e0_cur2* cur2 = (Struct_1411259e0_cur2*)tls2->unk08;
+    if ((uint64_t)cur2 < tls2->unk18) {
+        cur2->unk00 = str_Et;
+        uint64_t tsc = __rdtsc();
+        cur2->unk08 = tsc;
+        tls2->unk08 = (uint64_t)&cur2->unk10;
+    }
+
+    return hkJobQueue_finishJobAndGetNextJob(lpCriticalSection, (unsigned char*)a2, a2, 0);
+}

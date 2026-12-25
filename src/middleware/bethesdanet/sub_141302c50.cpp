@@ -1,0 +1,13 @@
+// name: bnet::NewTask_0x2C0  // src: GUESS (confidence: medium) (Allocate 0x2C0-byte object via allocator pointer, run move constructor init, set vtable, return object)
+// Allocate 0x2C0-byte object via allocator pointer, run sub_141303770 init, set vtable, return object.
+#include "global_names.h"  // global names
+extern "C" void* (*DAT_143356368)(unsigned int);
+extern "C" char DAT_141ae7b00[];
+extern "C" void move_constructor_03770(void* self, void* a1);  // 141303770
+
+extern "C" void* sub_141302c50(void* a1) {
+    void* v2 = g_bnet_ModDetails_dtor_pItem(0x2c0);
+    move_constructor_03770(v2, a1);
+    *(void**)v2 = DAT_141ae7b00;
+    return v2;
+}

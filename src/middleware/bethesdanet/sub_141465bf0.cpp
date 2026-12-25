@@ -1,0 +1,100 @@
+// name: bnet::Subscription::Cancel_141465bf0  // src: GUESS (confidence: medium) (Locks owner/child critical sections, unlinks a node, releases a refcounted object via vtable and optional callback)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// Locks owner/child critical sections, unlinks a node, releases a refcounted object via vtable and optional callback.
+#include <intrin.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_141465bf0_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141465bf0_result {
+    unsigned char _pad_0[0x10];
+    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_141465bf0_result) == 0x18, "Struct_141465bf0_result layout");
+}
+
+namespace {
+// Struct_141465bf0_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141465bf0_v5 {
+    unsigned char _pad_0[0x10];
+    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_141465bf0_v5) == 0x18, "Struct_141465bf0_v5 layout");
+}
+
+namespace {
+// Struct_141465bf0_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141465bf0_v7 {
+    char* unk00;                        // 00
+    int unk08;                          // 08
+    unsigned char _pad_C[0x4];
+};
+static_assert(sizeof(Struct_141465bf0_v7) == 0x10, "Struct_141465bf0_v7 layout");
+}
+
+namespace {
+// Struct_141465bf0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141465bf0_a1 {
+    unsigned char _pad_0[0x10];
+    char* unk10;                        // 10
+    char* unk18;                        // 18
+    void* unk20;                        // 20
+};
+static_assert(sizeof(Struct_141465bf0_a1) == 0x28, "Struct_141465bf0_a1 layout");
+}
+
+namespace {
+// Struct_141465bf0_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141465bf0_v4 {
+    void* unk00;                        // 00
+    char* unk08;                        // 08
+    void* unk10;                        // 10
+};
+static_assert(sizeof(Struct_141465bf0_v4) == 0x18, "Struct_141465bf0_v4 layout");
+}
+
+extern "C" void bnet_CriticalSection_Lock();  // 1412ed490
+extern "C" void bnet_CriticalSection_Unlock();  // 1412ed4a0
+extern "C" void* DAT_143356368;
+extern "C" void* DAT_143356370;
+
+extern "C" unsigned long long sub_141465bf0(Struct_141465bf0_a1* subscription) {
+    Struct_141465bf0_result* result = (Struct_141465bf0_result*)subscription->unk18;
+    unsigned int r = 0;
+    if (result) {
+        char* unk10 = (char*)&result->unk10;
+        ((void (*)(void*))bnet_CriticalSection_Lock)(unk10);
+        Struct_141465bf0_v4* subscribers = (Struct_141465bf0_v4*)subscription->unk10;
+        if (subscribers) {
+            Struct_141465bf0_v5* unk08 = (Struct_141465bf0_v5*)subscribers->unk08;
+            char* v6;
+            if (unk08) {
+                v6 = (char*)&unk08->unk10;
+                ((void (*)(void*))bnet_CriticalSection_Lock)(v6);
+            } else {
+                v6 = (char*)0x10;
+            }
+            subscribers->unk10 = subscription->unk20;
+            subscribers->unk00 = 0;
+            if (unk08)
+                ((void (*)(void*))bnet_CriticalSection_Unlock)(v6);
+        }
+        ((void (*)(void*))bnet_CriticalSection_Unlock)(unk10);
+        Struct_141465bf0_v7* unk18 = (Struct_141465bf0_v7*)subscription->unk18;
+        long old = _InterlockedExchangeAdd((long*)&unk18->unk08, -1);
+        r = old - 1;
+        if (old <= 1) {
+            if (unk18) {
+                (*(void* (**)(void*, int))(unk18->unk00))(unk18, 0);
+                if (g_bnet_ModDetails_dtor_pItem) {
+                    void* f = g_bnet_ModDetails_dtor_ptr;
+                    if (f) {
+                        ((void* (*)(void*))f)(unk18);
+                    }
+                }
+            }
+        }
+        subscription->unk18 = 0;
+    }
+    return r;
+}

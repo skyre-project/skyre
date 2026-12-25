@@ -1,0 +1,62 @@
+// name: bnet::Mods::ConvertCategoryCount  // src: GUESS (confidence: high) (ConvertCategoryCount JSON/metadata reader)
+// sub_1413fdcb0: ConvertCategoryCount JSON/metadata reader
+#include <stddef.h>
+#include <stdint.h>
+
+namespace {
+// Struct_1413fdcb0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1413fdcb0_a2 {
+    unsigned char _pad_0[0x60];
+    unsigned long long unk60;           // 60
+    unsigned long long unk68;           // 68
+};
+static_assert(sizeof(Struct_1413fdcb0_a2) == 0x70, "Struct_1413fdcb0_a2 layout");
+}
+
+extern "C" void FindJsonMemberDefault(char* a, char* b, char* c);  // 1413e6bd0
+extern "C" char bnet_Json_ReadStringMember(void** a1, char* a2, char* a3, char a4, char a5);  // 1413eeea0
+extern "C" char ReadJsonUInt64(void** a1, char* a2, unsigned long long* a3, char a4, char a5);  // 141448b90
+
+extern "C" char DAT_141974148[];
+extern "C" char DAT_141b0f670[];
+extern "C" char DAT_141b0f688[];
+extern "C" char DAT_141b0f698[];
+extern "C" char DAT_141b0f6a8[];
+
+namespace {
+struct ConvertCtx {
+    void* funcName;
+    void* node;
+    void* errOut;
+    void* user;
+};
+}  // namespace
+
+extern "C" char sub_1413fdcb0(char* a1, Struct_1413fdcb0_a2* object /* src: GUESS (low) */, unsigned long long* out /* src: GUESS (medium) */, void* a4) {
+    ConvertCtx ctx;
+    *out = 0;
+    ctx.funcName = DAT_141b0f670;
+    ctx.node = a1;
+    ctx.errOut = out;
+    ctx.user = a4;
+
+    if (!bnet_Json_ReadStringMember((void**)&ctx, DAT_141974148, (char*)object, 0, 0))
+        return 0;
+
+    object->unk60 = 0;
+    object->unk68 = 0;
+
+    void* metaNode = nullptr;
+    int err = ((int (*)(char*, char*, char*))FindJsonMemberDefault)(a1, DAT_141b0f688, (char*)&metaNode);
+    if (err != 0)
+        return 1;
+
+    ctx.funcName = DAT_141b0f670;
+    ctx.node = metaNode;
+    ctx.errOut = out;
+    ctx.user = a4;
+    if (!ReadJsonUInt64((void**)&ctx, DAT_141b0f698, &object->unk60, 0, 0))
+        return 1;
+
+    return ReadJsonUInt64((void**)&ctx, DAT_141b0f6a8, &object->unk68, 0, 0);
+}

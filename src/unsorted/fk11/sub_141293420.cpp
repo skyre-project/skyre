@@ -1,0 +1,131 @@
+// name: MarketplaceStreamRequestCallback  // src: GUESS (confidence: medium) (async handler validates key, releases RefBlock refs, dynamic-casts a request object, then signals co)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_141293420: BSBNETFile::marketplaceDownload::marketplaceModStream::marketplaceStreamRequest async callback handler
+#include "types/BSPlatform__BSBNETFile__marketplaceDownload__marketplaceModStream__marketplaceStreamRequest.h"
+#include <intrin.h>
+#include "global_names.h"  // global names
+struct BSAsyncRequest;
+
+// Opaque_141293420_v11: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_141293420_v11;
+
+namespace {
+// Struct_141293420_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141293420_a1 {
+    void* unk00;  // 00
+};
+static_assert(sizeof(Struct_141293420_a1) == 0x8, "Struct_141293420_a1 layout");
+}
+
+namespace {
+// Struct_141293420_p1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141293420_p1 {
+    unsigned char _pad_0[0x30];
+    long long unk30;                    // 30
+    long long unk38;                    // 38
+};
+static_assert(sizeof(Struct_141293420_p1) == 0x40, "Struct_141293420_p1 layout");
+}
+
+namespace {
+// Struct_141293420_s: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_141293420_s {
+    long long unk00;                    // 00
+    long long unk08;                    // 08
+};
+static_assert(sizeof(Struct_141293420_s) == 0x10, "Struct_141293420_s layout");
+}
+
+namespace {
+// Struct_141293420_v15: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_141293420_v15 {
+    unsigned char _pad_0[0x38];
+    long long unk38;                    // 38
+    long long unk40;                    // 40
+};
+static_assert(sizeof(Struct_141293420_v15) == 0x48, "Struct_141293420_v15 layout");
+}
+
+extern "C" void std_shared_ptr_dtor_81be0(void* a1);  // 141281be0
+extern "C" void std_function_call_94300(const void*, int, void*, int, void*, void*);  // 141294300
+extern "C" void BSPlatform_BSBNETFile_OnStreamComplete(unsigned long long a1, int a2, void* a3, int a4);  // 141295d40
+extern "C" BSAsyncRequest* BSPlatform_BSAsyncRequestMap_Find(unsigned long long key);  // 1412b2b60
+extern "C" unsigned int BSPlatform_GetBNetResultFromError(const void* a1);  // 1412b4840
+extern "C" long long bnet_FileChunk_GetNextChunk(void* a1, void* a2, unsigned long long a3);  // 1412ed9c0
+extern "C" void* RTDynamicCast_a97da(void* a1, long a2, void* a3, void* a4, int a5);  // 1415a97da
+
+extern "C" long long DAT_141ae4400;
+extern "C" char desc_14217baf8[];
+extern "C" char desc_14217e020[];
+
+namespace {
+
+struct RefBlock {
+    void (**vtbl)(RefBlock*);
+    volatile long uses;
+    volatile long weaks;
+};
+
+struct Arg2 {
+    unsigned long long key;
+    long long* ptr1;
+    RefBlock* ref;
+    const void* ptr3;
+
+    ~Arg2() {
+        std_shared_ptr_dtor_81be0(this);
+    }
+};
+
+}  // namespace
+
+extern "C" void sub_141293420(Struct_141293420_a1* object /* src: GUESS (low) */, Arg2 a2) {
+    unsigned long long key = a2.key;
+    if (!BSPlatform_BSAsyncRequestMap_Find(key)) {
+        RefBlock* reference = a2.ref;
+        if (reference) {
+            if (_InterlockedExchangeAdd(&reference->uses, -1) == 1) {
+                reference->vtbl[0](reference);
+                if (_InterlockedExchangeAdd(&reference->weaks, -1) == 1) {
+                    reference->vtbl[1](reference);
+                }
+            }
+        }
+        return;
+    }
+
+    unsigned int status = BSPlatform_GetBNetResultFromError(a2.ptr3);
+    int result;
+    int curStatus;
+    if (status) {
+        result = 2;
+        curStatus = status;
+    } else {
+        Opaque_141293420_v11* asyncRequestMap = (Opaque_141293420_v11*)BSPlatform_BSAsyncRequestMap_Find(key);
+        BSPlatform__BSBNETFile__marketplaceDownload__marketplaceModStream__marketplaceStreamRequest* marketplaceStreamRequest = (BSPlatform__BSBNETFile__marketplaceDownload__marketplaceModStream__marketplaceStreamRequest*)RTDynamicCast_a97da(asyncRequestMap, 0, desc_14217baf8, desc_14217e020, 0);
+        if (marketplaceStreamRequest) {
+            char unk90 = marketplaceStreamRequest->unk90;
+            if (!unk90) {
+                Struct_141293420_p1* p1 = (Struct_141293420_p1*)a2.ptr1;
+                std_function_call_94300(&marketplaceStreamRequest->unk48[0], 0, (void*)key, 0, (void*)p1->unk30, (void*)p1->unk38);
+                unk90 = marketplaceStreamRequest->unk90;
+                if (!unk90) {
+                    Struct_141293420_v15* ptr1 = (Struct_141293420_v15*)a2.ptr1;
+                    long long unk40 = ptr1->unk40;
+                    bool isUnregistered = (unk40 == kInt64_0xFFFFFFFFFFFFFFFF) ? (ptr1->unk38 == 0) : (unk40 == 0);
+                    unk90 = 0;
+                    if (!isUnregistered) {
+                        Struct_141293420_s* s = (Struct_141293420_s*)object->unk00;
+                        bnet_FileChunk_GetNextChunk(ptr1, (void*)s->unk00, s->unk08);
+                        return;
+                    }
+                }
+            }
+            curStatus = unk90 ? 0x33 : 0;
+        } else {
+            curStatus = 0;
+        }
+        result = 1;
+    }
+    BSPlatform_BSBNETFile_OnStreamComplete(key, curStatus, object->unk00, result);
+}

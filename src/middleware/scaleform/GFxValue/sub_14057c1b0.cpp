@@ -1,0 +1,74 @@
+// name: BNetAccountMenu_OnLoginFailedByType  // src: GUESS (confidence: medium) (makes the text for the login type and calls BackToLogin or ShowLoginScreen_AfterFailure)
+// sub_14057c1b0: login failure handler; builds a login-type string and calls BackToLogin / ShowLoginScreen_AfterFailure.
+#include "types/MemoryManager.h"
+#include "global_names.h"  // global names
+struct BSStr;
+typedef void* (*GetStrFn)(unsigned int);
+
+extern "C" unsigned int DAT_143204d28;
+extern "C" unsigned int DAT_143204d40;
+extern "C" void** DAT_143204d20;
+extern "C" char* DAT_143204d30;
+extern "C" void** DAT_143204d38;
+extern "C" char* DAT_143204d48;
+extern "C" int DAT_14369ac98;
+extern "C" char DAT_14369a810[];
+extern "C" char DAT_141b58020[];
+extern "C" char DAT_1418eee4c[];
+extern "C" char DAT_1418eee58[];
+extern "C" char DAT_1418eed98[];
+
+extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
+extern "C" void* BSString_Append_497e0(void* param_1_, const char* param_2);  // 1401497e0
+extern "C" unsigned char GFxValue_ObjectInterface_Invoke(void** self, char* slot2, long long extra, const char* name, char* recs, unsigned count, char resolve);  // 140cf6160
+extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
+extern "C" void BSPlatform_BSBethesdaPlatform_GetBNetResultString();  // 1412580f0
+extern "C" unsigned int GetShownMenuErrorCode(unsigned int);  // 140992350
+extern "C" unsigned char sub_140992430(unsigned int);
+extern "C" void sub_14060f790();
+
+extern "C" long long sub_14057c1b0(unsigned int a1) {
+    unsigned long long result = g_LoginMenu_ResetGlobals_int & 0x8f;
+    if ((unsigned int)result >= 2) {
+        struct {
+            const char* p;
+            int n;
+        } s;
+        struct {
+            void* a;
+            unsigned b;
+            const char* c;
+        } rec;
+        char* v3 = (char*)((GetStrFn)BSPlatform_BSBethesdaPlatform_GetBNetResultString)(a1);
+        s.p = 0;
+        s.n = 0;
+        BSString_Set_0d710((BSStr*)&s, v3, 0);
+        if (a1 == 0x61) {
+            BSString_Append_497e0(&s, DAT_1418eee4c);
+        } else {
+            unsigned int v4 = GetShownMenuErrorCode(a1);
+            char* v5 = (char*)((GetStrFn)BSPlatform_BSBethesdaPlatform_GetBNetResultString)(v4);
+            BSString_Set_0d710((BSStr*)&s, v5, 0);
+        }
+        GFxValue_ObjectInterface_Invoke(g_LoginMenu_ResetGlobals_pGFxValue_2, g_BNetAccountMenu_InitState_ptr, 0, DAT_1418eee58, 0, 0, (g_LoginMenu_ResetGlobals_int_2 & 0x8f) == 8);
+        const char* v7 = s.p;
+        const char* v6 = v7 ? v7 : (const char*)str_Empty_19;
+        rec.a = 0;
+        rec.b = 4;
+        rec.c = v6;
+        GFxValue_ObjectInterface_Invoke(g_LoginMenu_ResetGlobals_pGFxValue, g_pVObj, 0, DAT_1418eed98, (char*)&rec, 1, (g_LoginMenu_ResetGlobals_int & 0x8f) == 8);
+        if (!sub_140992430(a1))
+            sub_14060f790();
+        result = rec.b >> 6;
+        if ((unsigned char)(rec.b >> 6) & 1) {
+            GFxValue_ObjectInterface_ObjectRelease(rec.a, (char*)&rec, (int*)rec.c);
+            rec.a = 0;
+        }
+        if (v7) {
+            if (MemoryManager_Instance_uiinitFence != 2)
+                ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
+            ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate((void*)v7, false);
+        }
+    }
+    return result;
+}

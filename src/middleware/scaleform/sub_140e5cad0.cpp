@@ -1,0 +1,112 @@
+// name: GFxAmpImageInfo::Read  // src: GUESS (confidence: low) (reads a record from the stream, with the fields that the version has)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_140e5cad0: read a versioned record from a stream object via vtable+0x50 into struct fields at a1
+#include <windows.h>
+#include <stdint.h>
+
+namespace {
+// Struct_140e5cad0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140e5cad0_a1 {
+    unsigned char _pad_0[0x10];
+    unsigned int unk10;  // 10
+    unsigned char _pad_14[0x4];
+    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
+    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    unsigned char unk30[0x8];           // 30  src: SHAPE (embedded object: address only)
+    unsigned char unk38[0x8];           // 38  src: SHAPE (embedded object: address only)
+    void* unk40;                        // 40
+    unsigned char _pad_48[0x10];
+    unsigned int unk58;                 // 58
+    unsigned int unk5C;                 // 5C
+    unsigned int unk60;                 // 60
+    unsigned int unk64;                 // 64
+    long long unk68;                    // 68
+    unsigned int unk70;                 // 70
+    unsigned int unk74;                 // 74
+};
+static_assert(sizeof(Struct_140e5cad0_a1) == 0x78, "Struct_140e5cad0_a1 layout");
+}
+
+extern "C" unsigned long long GString_AppendChar(unsigned long long* a1, unsigned int a2);  // 140cfdb70
+extern "C" void GArray_GString_Resize(void* p, unsigned long long a2);  // 140e5f9c0
+extern "C" long long readString_621d0(void* a1, void* a2);  // 140e621d0
+
+#define RDV(o, b, n) ((*(void (**)(void*, void*, unsigned int))(*(char**)(o) + 0x50))((o), (b), (n)))
+
+extern "C" __int64 sub_140e5cad0(Struct_140e5cad0_a1* self /* src: GUESS (medium) */, void** a2, unsigned int a3) {
+    __int64 unk68;
+    __int64 result;
+    unsigned long long remaining;
+    unsigned long long charsLeft;
+    char* imageInfo;
+    long long offset;
+    unsigned int v9;
+
+    *(unsigned int*)&unk68 = 0;
+    RDV(a2, &unk68, 4);
+    self->unk10 = *(unsigned int*)&unk68;
+
+    if (a3 >= 0x14) {
+        *(unsigned int*)&unk68 = 0;
+        RDV(a2, &unk68, 4);
+        self->unk74 = *(unsigned int*)&unk68;
+    }
+    readString_621d0(a2, &self->unk18);
+    if (a3 >= 5)
+        readString_621d0(a2, &self->unk20);
+    readString_621d0(a2, &self->unk28);
+    readString_621d0(a2, &self->unk30);
+    readString_621d0(a2, &self->unk38);
+
+    *(unsigned int*)&unk68 = 0;
+    RDV(a2, &unk68, 4);
+    v9 = *(unsigned int*)&unk68;
+    remaining = v9;
+    GArray_GString_Resize(&self->unk40, v9);
+    if (v9) {
+        offset = 0;
+        do {
+            char* unk40 = (char*)self->unk40;
+            *(unsigned int*)&unk68 = 0;
+            imageInfo = unk40 + offset;
+            RDV(a2, &unk68, 4);
+            if (*(unsigned int*)&unk68) {
+                charsLeft = *(unsigned int*)&unk68;
+                do {
+                    *(char*)&unk68 = 0;
+                    RDV(a2, &unk68, 1);
+                    GString_AppendChar((unsigned long long*)imageInfo, (unsigned int)(int)*(char*)&unk68);
+                    --charsLeft;
+                } while (charsLeft);
+            }
+            offset += 8;
+            --remaining;
+        } while (remaining);
+    }
+
+    *(unsigned int*)&unk68 = 0;
+    RDV(a2, &unk68, 4);
+    self->unk58 = *(unsigned int*)&unk68;
+    *(unsigned int*)&unk68 = 0;
+    RDV(a2, &unk68, 4);
+    self->unk5C = *(unsigned int*)&unk68;
+    *(unsigned int*)&unk68 = 0;
+    RDV(a2, &unk68, 4);
+    self->unk60 = *(unsigned int*)&unk68;
+
+    *(unsigned int*)&unk68 = 0;
+    result = (*(__int64 (**)(void*, void*, unsigned int))((char*)*a2 + 0x50))(a2, &unk68, 4);
+    self->unk64 = *(unsigned int*)&unk68;
+
+    if (a3 >= 0xA) {
+        unk68 = 0;
+        RDV(a2, &unk68, 8);
+        self->unk68 = unk68;
+        a3 = 0;
+        RDV(a2, &a3, 4);
+        result = a3;
+        self->unk70 = a3;
+    }
+    return result;
+}

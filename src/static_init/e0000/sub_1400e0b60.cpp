@@ -1,0 +1,11 @@
+// name: RegisterHkpFastMeshShapeClass  // src: GUESS (confidence: medium) (static initializer passing the "hkpFastMeshShape" name and size 0x80 to a shared registration routin)
+// sub_1400e0b60: calls sub_140ab1660 with the "hkpFastMeshShape" name, size 0x80, and zeroed stack args.
+extern "C" char DAT_143271450[];
+extern "C" char DAT_143271520[];
+extern "C" char DAT_141a10da0[];
+extern "C" long long hkClass_ctor(void* a1, const char* a2, void* a3, unsigned int a4, void* a5, int a6, void* a7, int a8, void* a9, unsigned int a10, void* a11, void* a12, int a13, int a14);  // 140ab1660
+
+extern "C" long long sub_1400e0b60() {
+    return hkClass_ctor(DAT_143271450, (const char*)DAT_141a10da0, DAT_143271520, 0x80,
+                         (void*)0, 0, (void*)0, 0, (void*)0, 0, (void*)0, (void*)0, 0, 0);
+}

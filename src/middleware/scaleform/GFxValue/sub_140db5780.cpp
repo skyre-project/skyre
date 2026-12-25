@@ -1,0 +1,19 @@
+// name: GASNumberObject::ToString  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.957; declared char const * GASNumberObject::ToString(int)const)
+// sub_140db5780: format a double at self+0x68 into a 64-byte stack buffer, append to self+0x70, return (self[0x70] & ~3) + 0xC with cookie check.
+#include "skd_ints.h"
+#include "types/GASNumberObject.h"
+#include <windows.h>
+#include <intrin.h>
+// Opaque_140db5780_v3: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_140db5780_v3;
+
+extern "C" char* GASNumberUtil_ToString(double a1, char* a2, unsigned long long a3, int a4);  // 140d0b270
+extern "C" void BSFixedString_Set(unsigned long long* self, const char* str);  // 140cfd440
+
+extern "C" unsigned long long sub_140db5780(GASNumberObject* self, int a2) {
+    char buf[0x40];
+    Opaque_140db5780_v3* v3 = (Opaque_140db5780_v3*)(GASNumberUtil_ToString(self->Value, buf, 0x40u, a2));
+    BSFixedString_Set((unsigned long long*)&self->StringValue, (char*)v3);
+    s64 r = ((unsigned long long)self->StringValue & 0xFFFFFFFFFFFFFFFCULL) + 0xC;
+    return r;
+}

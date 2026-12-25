@@ -1,0 +1,23 @@
+// name: KeywordFormFactory::~KeywordFormFactory  // src: GUESS (confidence: medium) (atexit teardown restores vtables and unregisters form type 4 KYWD from the factory table)
+// sub_14174b120 -- atexit destructor of a static ConcreteFormFactory (DAT_14209a240, registered by the static
+// initialiser sub_14001ef60): restore the derived factory vtable, unregister form type 4 from the factory
+// table (sub_1401e2e40), then drop to the IFormFactory base vtable. Not a function head in the Ghidra/IDA
+// databases; generated from the bytes (same shape as sub_141749970).
+extern "C" {
+extern char vtbl_141855c10[];
+extern char vtbl_1417df350[];
+extern void* DAT_14209a240;
+void IFormFactory_UnregisterFormFactory(unsigned char formType);
+}
+
+namespace {
+struct FactoryVptr {
+  ~FactoryVptr() { DAT_14209a240 = vtbl_1417df350; }
+};
+}
+
+extern "C" void sub_14174b120(void) {
+  DAT_14209a240 = vtbl_141855c10;
+  FactoryVptr base;
+  IFormFactory_UnregisterFormFactory(4);
+}

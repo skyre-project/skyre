@@ -1,0 +1,14 @@
+// name: bnet::Log_BDK_Network_141374e30  // src: GUESS (confidence: medium) (when its level is on, logs the formatted text in the category BDK_Network)
+// Variadic debug-log wrapper: if DAT_1420d501a is set, forwards (a1, DAT_1420d5020, "BDK Network", fmt, va) to sub_14128c5f0.
+#include "global_names.h"  // global names
+extern "C" char DAT_1420d501a;
+extern "C" int DAT_1420d5020;
+extern "C" char DAT_141ae63c8[];
+extern "C" void bnet_WriteLogLine(unsigned int, int, const char*, wchar_t*, void*);  // 14128c5f0
+
+extern "C" void sub_141374e30(unsigned int a1, wchar_t* a2, ...) {
+    char* va = (char*)&a2 + sizeof(void*);
+    if (DAT_1420d501a) {
+        bnet_WriteLogLine(a1, g_bnet_WebSocketJob_CheckReceiveFrame_index, DAT_141ae63c8, a2, va);
+    }
+}

@@ -1,0 +1,56 @@
+// name: AppendPathWaypoint  // src: GUESS (confidence: low) (appends a 0x20-byte element via ReserveSlot at array+0x108, copying two pointers and a dword; owner )
+// BSTArray append: reserve slot via allocator, copy 0x20-byte element from a2, return index.
+#include "types/Struct_1407a2010.h"
+#include <stdint.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_1407a2010_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1407a2010_slot {
+    unsigned char _pad_0[0x8];
+    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    void* unk10;                        // 10
+    unsigned int unk18;                 // 18
+    unsigned char _pad_1C[0x4];
+};
+static_assert(sizeof(Struct_1407a2010_slot) == 0x20, "Struct_1407a2010_slot layout");
+}
+
+namespace {
+// Struct_1407a2010_array: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1407a2010_array {
+    unsigned int unk00;  // 00
+    unsigned char _pad_4[0x4];
+    char* unk08;  // 08
+    unsigned char _pad_10[0xF8];
+    unsigned char unk108[0x8];  // 108  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1407a2010_array) == 0x110, "Struct_1407a2010_array layout");
+}
+struct IAllocatorFunctor;
+extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
+extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
+extern "C" char DAT_14192fb58[];
+extern "C" char DAT_1417e1408[];
+
+extern "C" unsigned sub_1407a2010(Struct_1407a2010_array* array /* src: GUESS (medium) */, Struct_1407a2010* element /* src: GUESS (medium) */) {
+    void* allocCtx[4];  // src: GUESS (medium)
+    allocCtx[0] = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_256_vftable;
+    allocCtx[1] = array;
+    unsigned capacity = array->unk00 & 0x7FFFFFFFu;  // src: GUESS (medium)
+    // reserve the slot; size counter lives at array+0x108
+    unsigned index = BSTArrayBase_AddUninitialized(&array->unk108, allocCtx, capacity, 0x20);  // src: GUESS (medium)
+    allocCtx[0] = BSTArrayBase_IAllocatorFunctor_vftable;
+    char* base;  // src: GUESS (medium)
+    // high bit of the size word set: data is stored inline at +8
+    if ((int)array->unk00 >= 0)
+        base = array->unk08;
+    else
+        base = (char*)&array->unk08;
+    Struct_1407a2010_slot* slot = &((Struct_1407a2010_slot*)base)[(unsigned long long)index];  // src: GUESS (medium)
+    BSFixedString_ctor_b1040(slot, element);
+    BSFixedString_ctor_b1040(&slot->unk08, &element->unk08[0]);
+    slot->unk10 = (void*)element->unk10;
+    slot->unk18 = element->unk18;
+    return index;  // src: GUESS (low)
+}

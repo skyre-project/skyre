@@ -1,0 +1,153 @@
+// name: hkSolver_PoweredChain_WriteBlock  // src: GUESS (confidence: low) (writes the header and the entries of the powered chain solver block; hkpPoweredChainData::buildJacobian calls it)
+// sub_140c54590: writes a chain solver block into the output buffer: a 0x20-byte header, the per-link word table and the
+// 64-byte link records copied from the setup, then lets sub_140c54760 fill the rest and moves the buffer pointer past the block.
+#include <cstdint>
+#include <cstddef>
+#include <xmmintrin.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140c54590_header_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
+struct Struct_140c54590_header_el {
+    unsigned char _pad_0[0x40];
+    unsigned char unk40[0x4B0];  // 40
+};
+}
+
+namespace {
+// Struct_140c54590_header_el_2: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140c54590_header_el_2 {
+    unsigned char _pad_0[0x44];
+    unsigned char unk44[0x4B0];  // 44
+};
+}
+
+namespace {
+// Struct_140c54590_recordDst: the fields this code uses; src: SHAPE (3 accesses, class not known)
+struct Struct_140c54590_recordDst {
+    unsigned char _pad_0[0x10];
+    unsigned char unk10[0x10];          // 10
+    unsigned char unk20[0x10];          // 20
+    unsigned char unk30[0x8];           // 30
+};
+}
+
+namespace {
+// Struct_140c54590_a2: the fields this code uses; src: SHAPE (3 accesses, class not known)
+struct Struct_140c54590_a2 {
+    unsigned char _pad_0[0x10];
+    unsigned char unk10[0x10];          // 10
+    unsigned char unk20[0x10];          // 20
+    unsigned char unk30[0x8];           // 30
+};
+}
+
+namespace {
+// Struct_140c54590_base_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140c54590_base_el {
+    unsigned char _pad_0[0x20];
+    unsigned char unk20[0x10];  // 20
+};
+}
+
+namespace {
+// Struct_140c54590_header_el_3: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140c54590_header_el_3 {
+    unsigned char _pad_0[0x20];
+    unsigned char unk20[0xD0];  // 20
+};
+}
+
+namespace {
+// Struct_140c54590_setup: the chain setup as this function reads it; src: SHAPE (unk<offset>, size is the known prefix)
+struct Struct_140c54590_setup {
+    int count;                          // 00  src: GUESS (confidence: medium) (number of links; sizes every table)
+    float unk04;                        // 04
+    float unk08;                        // 08
+    unsigned char unk0C[0x14];          // 0C  passed by address
+    const uint32_t* unk20;              // 20  count + 1 words
+    void* unk28;                        // 28
+    const unsigned char* unk30;         // 30  count records of 0x40 bytes
+    uint32_t unk38;                     // 38
+    uint64_t unk40;                     // 40
+};
+static_assert(sizeof(Struct_140c54590_setup) == 0x48, "Struct_140c54590_setup layout");
+static_assert(offsetof(Struct_140c54590_setup, unk0C) == 0x0C, "unk0C");
+static_assert(offsetof(Struct_140c54590_setup, unk20) == 0x20, "unk20");
+static_assert(offsetof(Struct_140c54590_setup, unk30) == 0x30, "unk30");
+static_assert(offsetof(Struct_140c54590_setup, unk38) == 0x38, "unk38");
+static_assert(offsetof(Struct_140c54590_setup, unk40) == 0x40, "unk40");
+
+// Struct_140c54590_header: the head of the block written into the output buffer; src: SHAPE (unk<offset>)
+struct Struct_140c54590_header {
+    union {
+        float unk00;                    // 00
+        unsigned char unk00Byte;        // 00  overwritten with 0x20 after the float
+    };
+    uint16_t unk04;  // 04  link count
+    unsigned char _pad_6[0x2];
+    uint64_t unk08;                     // 08
+    uint32_t unk10;                     // 10  src: GUESS (confidence: high) (block size; added to the buffer pointer)
+    uint32_t unk14;                     // 14
+    float unk18;                        // 18
+    float unk1C;                        // 1C
+};
+static_assert(sizeof(Struct_140c54590_header) == 0x20, "Struct_140c54590_header layout");
+static_assert(offsetof(Struct_140c54590_header, unk10) == 0x10, "unk10");
+}
+
+// Opaque_140c54590_queryIn: passed in, never used; src: SHAPE (opaque placeholder)
+struct Opaque_140c54590_queryIn;
+
+extern "C" void sub_140c54760(int count, const void* p0C, const unsigned char* records, char* a, char* b, char* c,
+                              void* d, char* e, int f);
+
+extern "C" float DAT_141829400;  // FLT_EPSILON
+
+extern "C" void sub_140c54590(const Struct_140c54590_setup* setup /* src: GUESS (high) */,
+                              const Opaque_140c54590_queryIn* in /* src: GUESS (medium) */,
+                              char** out /* src: GUESS (high) */) {
+    (void)in;
+    Struct_140c54590_header* header = (Struct_140c54590_header*)*out;
+    const int count = setup->count;
+    const uint64_t value40 = setup->unk40;
+    const unsigned char* records = setup->unk30;
+    const float value08 = setup->unk08;
+    const float value04 = setup->unk04;
+    const uint32_t* words = setup->unk20;
+    const float first = header->unk00 + kFloat_1p192093em7;
+    const unsigned int links = (uint16_t)count;
+
+    header->unk08 = value40;
+    header->unk00 = first;
+    header->unk18 = value04;
+    header->unk1C = value08;
+    header->unk00Byte = 0x20;
+    header->unk10 = (links * 0x534 + 0x53) & 0xFFFFFFF0u;
+    header->unk04 = count;
+
+    uint32_t* wordDst = (uint32_t*)&((Struct_140c54590_header_el*)header)[(size_t)links].unk40[0];
+#pragma loop(no_vector)
+    for (int i = 0; i < count + 1; ++i)
+        wordDst[i] = words[i];
+
+    unsigned char* recordDst = (unsigned char*)&((Struct_140c54590_header_el_2*)header)[(size_t)header->unk04].unk44[0];
+    for (int i = 0; i < count; ++i) {
+        _mm_storeu_ps((float*)(recordDst + 0x00), _mm_loadu_ps((const float*)(records + 0x00)));
+        _mm_storeu_ps((float*)&((Struct_140c54590_recordDst*)recordDst)->unk10[0], _mm_loadu_ps((const float*)&((Struct_140c54590_a2*)records)->unk10[0]));
+        _mm_storeu_ps((float*)&((Struct_140c54590_recordDst*)recordDst)->unk20[0], _mm_loadu_ps((const float*)&((Struct_140c54590_a2*)records)->unk20[0]));
+        _mm_storeu_ps((float*)&((Struct_140c54590_recordDst*)recordDst)->unk30[0], _mm_loadu_ps((const float*)&((Struct_140c54590_a2*)records)->unk30[0]));
+        recordDst += 0x40;
+        records += 0x40;
+    }
+
+    header->unk14 = setup->unk38;
+    header->unk08 = setup->unk40;
+    const size_t stored = header->unk04;
+    char* base = *out;
+    sub_140c54760(setup->count, setup->unk0C, setup->unk30, base + 0x20,
+                  (char*)&((Struct_140c54590_base_el*)base)[(ptrdiff_t)(3 * count)].unk20[0],
+                  (char*)&((Struct_140c54590_header_el*)header)[stored].unk40[0], setup->unk28,
+                  (char*)&((Struct_140c54590_header_el_3*)header)[stored].unk20[0], count * 0x3C0);
+    *out += header->unk10;
+}

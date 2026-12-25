@@ -1,0 +1,58 @@
+// name: bnet::RetryRequestTask::`scalar deleting destructor'  // src: GUESS (confidence: medium) (slot 0 of the vtable 141b131e0: destroys the object and by the flag frees it; class from a task class that BNetHttpClient::SendRequest uses)
+// sub_141421560: ctor-like init of object at +0x0/+0x18/+0x178 vtables, releases +0x1c0/+0x1a8, optional delete (flag bit0).
+#include <windows.h>
+#include <intrin.h>
+
+namespace {
+// Struct_141421560_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141421560_self {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x10];
+    void* unk18;  // 18
+    unsigned char _pad_20[0xC8];
+    void* unkE8;  // E8
+    unsigned char _pad_F0[0x8];
+    unsigned char unkF8[0x80];          // F8  src: SHAPE (embedded object: address only)
+    void* unk178;                       // 178
+    unsigned char _pad_180[0x28];
+    void* unk1A8;  // 1A8
+    unsigned char _pad_1B0[0x10];
+    void* unk1C0;                       // 1C0
+    unsigned char unk1C8[0x8];          // 1C8  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_141421560_self) == 0x1D0, "Struct_141421560_self layout");
+}
+
+extern "C" char DAT_141b131e0[];
+extern "C" char DAT_141b13230[];
+extern "C" char DAT_141b13240[];
+extern "C" char DAT_141ae8920[];
+extern "C" char DAT_141ae63e8[];
+
+extern "C" void bnet_Subscription_Detach(char* self);  // 14130a840
+extern "C" void bnet_TaskList_dtor(void** self) noexcept;  // 1413825b0
+extern "C" void operator_delete_sized();  // 1415a743c
+extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
+extern "C" void bnet_JobShard_dtor_f9f20(void* p);  // 1412f9f20
+
+extern "C" void* sub_141421560(Struct_141421560_self* self, char a2) {
+    self->unk00 = DAT_141b131e0;
+    self->unk18 = DAT_141b13230;
+    self->unk178 = DAT_141b13240;
+    bnet_Subscription_Detach((char*)&self->unk178);
+    void (*fn)(void*) = *(void (**)(void*))(&self->unk1C8);
+    if (fn)
+        fn(self->unk1C0);
+    self->unk1C0 = nullptr;
+    volatile long* rc = *(volatile long**)&self->unk1A8;
+    if (rc && _InterlockedExchangeAdd(rc + 3, -1) == 1)
+        (*(void (**)(volatile long*))(*(char**)rc + 8))(rc);
+    self->unk178 = DAT_141ae8920;
+    bnet_Subscription_Detach((char*)&self->unk178);
+    CRT_EHVectorDestructorIterator(&self->unkF8, 0x40, 2, bnet_JobShard_dtor_f9f20);
+    self->unkE8 = DAT_141ae63e8;
+    bnet_TaskList_dtor((void**)self);
+    if (a2 & 1)
+        ((void (*)(char*, unsigned))operator_delete_sized)((char*)self, 0x1d0);
+    return self;
+}

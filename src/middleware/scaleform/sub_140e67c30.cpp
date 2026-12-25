@@ -1,0 +1,43 @@
+// name: GArrayDataBase<GFxMeshSet_StyleRecord0x14>::Reserve  // src: GUESS (confidence: low) (allocates, moves or frees the block of 0x14-byte elements for a new capacity)
+// sub_140e67c30 -- GArray<T> capacity setter for 0x14-byte elements ({data at +0, capacity at +0x10}); a2 = heap owner,
+// a3 = requested count (rounded up to a multiple of 4). Global allocator: +0x58 realloc, +0x60 free, +0x70 alloc(owner, size, &flags).
+#include "types/GMemoryHeap.h"
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140e67c30_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140e67c30_a1 {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x8];
+    void* unk10;  // 10
+};
+static_assert(sizeof(Struct_140e67c30_a1) == 0x18, "Struct_140e67c30_a1 layout");
+}
+extern "C" GMemoryHeap* DAT_143275ae0;
+
+extern "C" void sub_140e67c30(Struct_140e67c30_a1* a1, void* a2, unsigned long long a3) {
+    void* old = a1->unk00;
+    unsigned long long cap;
+    if (a3) {
+        cap = (a3 + 3) & ~3ULL;
+        unsigned long long bytes = 0x14 * cap;
+        void* mgr = GMemory_pGlobalHeap;
+        if (old) {
+            a1->unk00 = ((void* (*)(void*, void*, unsigned long long))(*(void***)mgr)[0x58 / 8])(mgr, old, bytes);
+            a1->unk10 = (void*)cap;
+            return;
+        }
+        int flags = 2;
+        a1->unk00 = ((void* (*)(void*, void*, unsigned long long, int*))(*(void***)mgr)[0x70 / 8])(mgr, a2, bytes, &flags);
+    } else {
+        cap = 0;
+        if (old) {
+            void* mgr = GMemory_pGlobalHeap;
+            ((void (*)(void*, void*))(*(void***)mgr)[0x60 / 8])(mgr, old);
+            a1->unk00 = 0;
+            a1->unk10 = 0;
+            return;
+        }
+    }
+    a1->unk10 = (void*)cap;
+}

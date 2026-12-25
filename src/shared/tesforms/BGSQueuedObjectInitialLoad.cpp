@@ -1,0 +1,138 @@
+// BGSQueuedObjectInitialLoad: the methods of the class, one per function of the original (docs/code-layout.md).
+// Layout: types/BGSQueuedObjectInitialLoad.h
+#include "types/Struct_14051c5b0.h"
+#include "types/Struct_14051b430.h"
+#include "types/BGSQueuedObjectLoadEntry.h"
+#include "types/BGSQueuedObjectInitialLoad.h"
+#include <stdint.h>
+#include <intrin.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_BGSQueuedObjectLoadEntry_owner_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_BGSQueuedObjectLoadEntry_owner_el {
+    unsigned char unk00[0x50];  // 00
+};
+}
+
+namespace {
+// Struct_14051b460_loadState: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_14051b460_loadState {
+    unsigned char _pad_0[0x28];
+    void* unk28;  // 28
+};
+static_assert(sizeof(Struct_14051b460_loadState) == 0x30, "Struct_14051b460_loadState layout");
+}
+
+namespace {
+// Struct_14051c240_manager: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14051c240_manager {
+    unsigned char _pad_0[0x1F8];
+    unsigned char unk1F8[0x30];         // 1F8  src: SHAPE (embedded object: address only)
+    int unk228;                         // 228
+};
+static_assert(sizeof(Struct_14051c240_manager) == 0x22C, "Struct_14051c240_manager layout");
+}
+
+namespace {
+// Struct_14051c5b0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14051c5b0_entry {
+    unsigned char _pad_0[0x40];
+    unsigned int unk40;  // 40
+    unsigned char _pad_44[0x4];
+};
+static_assert(sizeof(Struct_14051c5b0_entry) == 0x48, "Struct_14051c5b0_entry layout");
+}
+extern "C" void BSResource_ReleaseEntry_09980(long long);  // 140509980
+extern "C" void BGSDistantObjectBlock_Attach(void*, long long, long long);  // 140505710
+extern "C" void sub_140509820(char* base, char* val, unsigned int param3);
+extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
+extern "C" char DAT_1431eeb80[];
+extern "C" char DAT_1418e3018[];
+namespace {
+struct Flags {
+    unsigned lo : 7, b7 : 1;
+};
+}
+
+// sub_14051b430  name: BGSQueuedObjectInitialLoad::QReady  // src: FO4_PDB (order: between 14051b3b0 and 14051b460; bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 33, here 32)
+// sub_14051b430: true when the object at +0x18 exists and its flags (+0xC) have top-nibble type 1 and bits 0..27 clear of bit 28 mask
+unsigned int BGSQueuedObjectInitialLoad::IsQueuedObjectTypeValid() {
+    SKD_FN(14051b430);
+    Struct_14051b430* obj = this->newBlock;  // src: GUESS (medium) object pointer held at +0x18
+    if (!obj) return 0;
+    uint32_t flags = obj->unk0C;  // src: GUESS (medium) flags word at +0xC
+    return (unsigned int)(unsigned char)((((flags & 0x70000000u) + 0xD0000000u) & 0xEFFFFFFFu) == 0);
+}
+
+// sub_14051b460  name: BGSQueuedObjectInitialLoad::Perform  // src: LE_MAP (?Perform@BGSQueuedObjectInitialLoad@@UAEXXZ, matched by vtable slot 0x2 of BGSQueuedObjectInitialLoad)
+// sub_14051b460: conditional relink of a1->+0x18 into object, flag update, then walk +0x38 chain clearing bit 5 flag state.
+void* BGSQueuedObjectInitialLoad::Perform(long long arg2 /* src: GUESS (low) unused */, long long attachArg /* src: GUESS (low) forwarded to Attach */) {
+    SKD_FN(14051b460);
+    long long linkTarget = (int64_t)this->newBlock;  // src: GUESS (medium) value being relinked into the owner
+    BGSQueuedObjectLoadEntry* owner = this->unk08;  // src: GUESS (medium) object at +0x08
+    long long oldLink = owner->loadState;  // src: GUESS (medium) previous link at +0x10
+    if (linkTarget != oldLink) {
+        this->newBlock = nullptr;
+        owner->loadState = linkTarget;
+        BSResource_ReleaseEntry_09980(oldLink);
+        owner = this->unk08;
+    }
+    owner->flags &= 0xFFFFFE9Fu;
+    owner->flags |= 0x80u;
+    BGSDistantObjectBlock_Attach(((Struct_14051b460_loadState*)this->unk08->loadState)->unk28, linkTarget, attachArg);
+    BGSQueuedObjectLoadEntry* resultNode = this->unk08;  // src: GUESS (medium) returned object
+    Struct_14051c5b0* chain = resultNode->resultNode;  // src: GUESS (medium) chain walked via +0x38
+    while (chain) {
+        unsigned int flags = chain->unk40;  // src: GUESS (medium) state flags at +0x40
+        if (!((flags >> 5) & 1)) break;
+        chain->unk40 = (flags & 0xFFFFFE5Fu) | 0x40u;
+        chain = (Struct_14051c5b0*)chain->unk38;
+    }
+    return resultNode;  // src: GUESS (low)
+}
+
+// sub_14051c240  name: BGSQueuedObjectInitialLoad::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BGSQueuedTerrainUpdate; 3 of 3 other functions with a known name in this slot have it; the LE vtable of the class too)
+BGSQueuedObjectInitialLoad* BGSQueuedObjectInitialLoad::DeletingDtor(char freeSelf /* src: GUESS (medium) */) {
+    SKD_FN(14051c240);
+    Struct_14051b430* refHolder = this->newBlock;  // src: GUESS (medium) (refcounted member at +0x18)
+    if (refHolder) {
+        Struct_14051c240_manager* manager = (Struct_14051c240_manager*)*(char**)BSResource_EntryDB_BGSBtoDB_DB_pInstance;  // src: GUESS (medium) (global manager pointer)
+        long refCount = refHolder->unk0C;  // src: GUESS (medium) (refcount field at +0xC)
+        long expected;  // src: GUESS (low) (CAS comparison value)
+        do {
+            for (;;) {
+                expected = refCount;
+                if (refCount == 0x30000001)
+                    break;
+                refCount = _InterlockedCompareExchange((volatile long*)&refHolder->unk0C, refCount - 1, refCount);
+                if (refCount == expected)
+                    goto LABEL_6;
+            }
+            refCount = _InterlockedCompareExchange((volatile long*)&refHolder->unk0C, 0x40000000, 0x30000001);
+        } while (refCount != 0x30000001);
+        sub_140509820((char*)&manager->unk1F8, (char*)refHolder, manager->unk228 + 1);
+    }
+LABEL_6:
+    (*(void**)this) = BGSQueuedTerrainUpdate_vftable;  // vtable reset, same 8-byte store
+    if (freeSelf & 1)
+        operator_delete_sized(this, 0x20);
+    return this;  // src: GUESS (low)
+}
+
+// sub_14051c5b0  name: BGSQueuedObjectInitialLoad::CheckValid  // src: LE_MAP (?CheckValid@BGSQueuedObjectInitialLoad@@UAE_NXZ, matched by vtable slot 0x3 of BGSQueuedObjectInitialLoad)
+// sub_14051c5b0: false if the secondary record has flag 0x80; otherwise true only when all four 0x50-byte entries carry none of 0x120
+unsigned int BGSQueuedObjectInitialLoad::AreAllEntriesFlagged() {
+    SKD_FN(14051c5b0);
+    BGSQueuedObjectLoadEntry* owner = this->unk08;  // src: GUESS (low) holder reached through unk08
+    Struct_14051c5b0* secondary = owner->resultNode;  // src: GUESS (medium) secondary record per the header comment
+    if (secondary && ((Flags*)&secondary->unk40)->b7) return 0;
+    char* entries = (char*)owner->owner;  // src: GUESS (medium) base of four 0x50-byte entries
+    for (uint32_t i = 0; i < 4; i++) {
+        if (!entries) continue;
+        Struct_14051c5b0_entry* entry = (Struct_14051c5b0_entry*)&((Struct_BGSQueuedObjectLoadEntry_owner_el*)entries)[(uint64_t)i];  // src: GUESS (medium) current 0x50-byte entry
+        if (!entry) continue;
+        if ((entry->unk40 & 0x120) == 0) return 0;
+    }
+    return 1;
+}

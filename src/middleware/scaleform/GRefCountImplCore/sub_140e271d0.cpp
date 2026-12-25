@@ -1,0 +1,13 @@
+// name: [thunk]:GFxShapeBase::Display`adjustor{-32}'  // src: GUESS (confidence: high) (adjustor thunk: takes -32 off this and jumps to sub_140e27610)
+// sub_140e271d0 -- adjustor thunk: sub_140e27610 on the sub-object at +0x20.
+
+namespace {
+// Struct_140e271d0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140e271d0_a1 {
+    unsigned char _pad_0[0x20];
+    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140e271d0_a1) == 0x28, "Struct_140e271d0_a1 layout");
+}
+extern "C" void GFxShapeBase_Display_27610(char* a1, void** a2, char* a3);  // 140e27610
+extern "C" void sub_140e271d0(Struct_140e271d0_a1* self /* src: GUESS (medium) */, void** context, char* inst) { GFxShapeBase_Display_27610((char*)&self->unk20, context, inst); }

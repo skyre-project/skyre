@@ -1,0 +1,72 @@
+// name: CacheNode_Create  // src: GUESS (confidence: low) (allocates a cache node, links it and stores type, handle and renderer)
+// locals: src: GUESS (confidence: medium) (named from their use)
+#include "types/GMemoryHeap.h"
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_1411a43b0_a6: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1411a43b0_a6 {
+    void* unk00;                        // 00
+    char unk08;                         // 08
+    unsigned char _pad_9[0x7];
+};
+static_assert(sizeof(Struct_1411a43b0_a6) == 0x10, "Struct_1411a43b0_a6 layout");
+}
+
+namespace {
+// Struct_1411a43b0_v12: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1411a43b0_v12 {
+    void* unk00;                        // 00
+    void* unk08;                        // 08
+    void* unk10;                        // 10
+    void* unk18;                        // 18
+    int unk20;                          // 20
+    unsigned char _pad_24[0x4];
+};
+static_assert(sizeof(Struct_1411a43b0_v12) == 0x28, "Struct_1411a43b0_v12 layout");
+}
+
+namespace {
+// Struct_1411a43b0_v9: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1411a43b0_v9 {
+    void* unk00;                        // 00
+    void* unk08;                        // 08
+};
+static_assert(sizeof(Struct_1411a43b0_v9) == 0x10, "Struct_1411a43b0_v9 layout");
+}
+extern "C" GMemoryHeap* DAT_143275ae0;
+extern "C" void* sub_1411a43b0(Struct_1411a43b0_v12* object /* src: GUESS (low) */, void* cachedTexture /* src: GUESS (medium) */, void* unusedArg /* src: GUESS (low) */, void* a4, int a5, Struct_1411a43b0_a6* a6) {
+    Struct_1411a43b0_v9* unk00;
+    void* oldTexture;
+    Struct_1411a43b0_v12* unk08;
+    if (cachedTexture && (unk00 = (Struct_1411a43b0_v9*)a6->unk00, cachedTexture == *(void**)a6->unk00)) {
+        if (unk00)
+            return unk00;
+    } else {
+        unk00 = (Struct_1411a43b0_v9*)a6->unk00;
+    }
+    oldTexture = unk00->unk00;
+    if (unk00->unk00 != cachedTexture) {
+        if (oldTexture)
+            (*(void (**)(void*, void**))(*(char**)oldTexture + 0xE8))(oldTexture, (void**)unk00);
+        unk00->unk00 = 0;
+        unk00->unk08 = 0;
+    }
+    *(void**)a6->unk00 = cachedTexture;
+    unk00 = (Struct_1411a43b0_v9*)a6->unk00;
+    a6->unk08 = 0;
+    if (!unk00)
+        return 0;
+    unk08 = (Struct_1411a43b0_v12*)GMemory_pGlobalHeap->vtbl->Alloc_A(GMemory_pGlobalHeap, 0x28, 0);
+    if (unk08) {
+        unk08->unk08 = object->unk08;
+        unk08->unk00 = object;
+        *(void**)object->unk08 = unk08;
+        object->unk08 = unk08;
+        unk08->unk18 = a4;
+        unk08->unk20 = a5;
+        unk08->unk10 = unk00;
+    }
+    unk00->unk08 = unk08;
+    return unk00;
+}

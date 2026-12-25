@@ -1,0 +1,17 @@
+// name: bnet::Account::QuickCreateParameters::AddItem  // src: GUESS (confidence: low) (Forwards (this+0x188, &arg) to bnet::FixedVector::push_back and returns its result)
+// Forwards (this+0x188, &arg) to sub_141318ca0 and returns its result.
+
+namespace {
+// Struct_141318540_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141318540_a1 {
+    unsigned char _pad_0[0x188];
+    unsigned char unk188[0x8];  // 188  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_141318540_a1) == 0x190, "Struct_141318540_a1 layout");
+}
+extern "C" long long bnet_FixedVector_push_back_18ca0(void* p, int* pv);  // 141318ca0
+
+extern "C" long long sub_141318540(Struct_141318540_a1* self /* src: GUESS (medium) */, int a2) {
+    int v3 = a2;
+    return bnet_FixedVector_push_back_18ca0(&self->unk188, &v3);
+}

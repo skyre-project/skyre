@@ -1,0 +1,44 @@
+// name: GFxStaticTextCharacterDef::GFxStaticTextCharacterDef  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.820; declared GFxStaticTextCharacterDef::GFxStaticTextCharacterDef(void))
+#include "types/GFxStaticTextCharacterDef.h"
+
+namespace {
+// Struct_140e07f10_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140e07f10_p {
+    void* unk00;                        // 00
+    int unk08;                          // 08
+    unsigned char _pad_C[0x4];
+    long long unk10;                    // 10
+    unsigned int unk18;                 // 18
+    unsigned char _pad_1C[0x4];
+    long long unk20;                    // 20
+    long long unk28;                    // 28
+    unsigned char unk30[0x18];          // 30  src: SHAPE (embedded object: address only)
+    long long unk48;                    // 48
+    long long unk50;                    // 50
+    long long unk58;                    // 58
+    unsigned char unk60;                // 60
+    unsigned char _pad_61[0x7];
+};
+static_assert(sizeof(Struct_140e07f10_p) == 0x68, "Struct_140e07f10_p layout");
+}
+extern "C" __declspec(selectany) char DAT_141a2b938_dummy_unused_guard = 0;
+extern "C" char DAT_141a2b938[];
+extern "C" char DAT_141a3c950[];
+extern "C" void GFxMatrix2D_SetIdentity(void* p);  // 140d03aa0
+
+extern "C" void* sub_140e07f10(GFxStaticTextCharacterDef* a1) {
+    Struct_140e07f10_p* p = (Struct_140e07f10_p*)a1;
+    p->unk00 = DAT_141a2b938;
+    p->unk08 = 1;
+    p->unk10 = 0;
+    p->unk18 = 0x40000;
+    p->unk00 = DAT_141a3c950;
+    p->unk20 = 0;
+    p->unk28 = 0;
+    GFxMatrix2D_SetIdentity(&p->unk30);
+    p->unk48 = 0;
+    p->unk50 = 0;
+    p->unk58 = 0;
+    p->unk60 = 0;
+    return a1;
+}

@@ -1,0 +1,28 @@
+// name: bnet::Account::NewCredentialsAuthenticateTask  // src: GUESS (confidence: medium) (allocate 0x1B8 block, snapshot (a1[0], addref'd a1[1]) pair, forward to bnet::Account::CredentialsAuthenticateRequest::CredentialsAu)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_14131ee10: allocate 0x1B8 block, snapshot (a1[0], addref'd a1[1]) pair, forward to sub_1413b7260.
+#include <windows.h>
+#include <intrin.h>
+#include "global_names.h"  // global names
+
+extern "C" void* (*DAT_143356368)(unsigned long);
+extern "C" long long sub_1413b7260(void* rcx, void* rdx, long long r8, long long r9,
+                                   long long s5, long long s6, long long s7);
+
+extern "C" long long sub_14131ee10(long long* a1, long long* userNamePtr /* src: GUESS (medium) */, long long* passwordPtr /* src: GUESS (medium) */, long long* a4,
+                                   long long a5, long long a6) {
+    void* blk = g_bnet_ModDetails_dtor_pItem(0x1B8);
+    long long controlBlock = a1[1];
+    long long t = *a4;
+    long long v12 = t ? t + 8 : 0;
+    __m128i v = _mm_setzero_si128();
+    if (controlBlock) {
+        _InterlockedIncrement((volatile long*)(controlBlock + 8));
+        controlBlock = a1[1];
+    }
+    long long v13 = *passwordPtr;
+    long long v14 = *userNamePtr;
+    ((long long*)&v)[0] = a1[0];
+    ((long long*)&v)[1] = controlBlock;
+    return sub_1413b7260(blk, &v, v14, v13, v12, a5, a6);
+}

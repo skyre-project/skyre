@@ -1,0 +1,39 @@
+// name: GArrayDataBase<GASValue *, GAllocatorLH<GASValue *, 2>, GArrayDefaultPolicy>::Reserve  // src: SCALEFORM_SDK (called from a matched function 0.967; declared void GArrayDataBase<GASValue *,GAllocatorLH<GASValue *,2>,GArrayDefaultPolicy>::Reserve(void const *,unsigned __int64))
+// locals: src: GUESS (confidence: medium) (named from their use)
+#include "types/GMemoryHeap.h"
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140d6d440_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140d6d440_a1 {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x8];
+    void* unk10;  // 10
+};
+static_assert(sizeof(Struct_140d6d440_a1) == 0x18, "Struct_140d6d440_a1 layout");
+}
+extern "C" GMemoryHeap* DAT_143275ae0;
+
+extern "C" void sub_140d6d440(Struct_140d6d440_a1* self, void* pheapAddr, unsigned long long newCapacity) {
+    void* unk00 = self->unk00;
+    if (newCapacity == 0) {
+        if (unk00) {
+            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, unk00);
+            self->unk00 = 0;
+            self->unk10 = 0;
+            return;
+        }
+        self->unk10 = 0;
+        return;
+    }
+    unsigned long long unk10 = (newCapacity + 3) & ~3ULL;
+    unsigned long long v7 = 8 * unk10;
+    if (unk00) {
+        self->unk00 = GMemory_pGlobalHeap->vtbl->Realloc(GMemory_pGlobalHeap, unk00, v7);
+        self->unk10 = (void*)unk10;
+        return;
+    }
+    int v8 = 2;
+    self->unk00 = GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, pheapAddr, v7, &v8);
+    self->unk10 = (void*)unk10;
+}

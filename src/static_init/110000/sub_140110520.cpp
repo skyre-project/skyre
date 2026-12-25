@@ -1,0 +1,20 @@
+// name: ResetOwnedSubobject  // src: GUESS (confidence: low) (calls vfunc 0x20 on member at +0x38 with a self-embedded flag, then nulls the pointer)
+// sub_140110520: if (self->+0x38) { r = vfunc20(p, p != self); self->+0x38 = 0; } return r;
+
+namespace {
+// Struct_140110520_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140110520_self {
+    unsigned char _pad_0[0x38];
+    char* unk38;                        // 38
+};
+static_assert(sizeof(Struct_140110520_self) == 0x40, "Struct_140110520_self layout");
+}
+extern "C" long long sub_140110520(Struct_140110520_self* self) {
+    char* v3 = self->unk38;
+    long long result;
+    if (v3) {
+        result = (*(long long (**)(void*, bool))(*(char**)v3 + 0x20))(v3, v3 != (char*)self);
+        self->unk38 = 0;
+    }
+    return result;
+}

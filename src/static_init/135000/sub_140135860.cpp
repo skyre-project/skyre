@@ -1,0 +1,46 @@
+// name: DestroyBufferedObject  // src: GUESS (confidence: low) (frees three owned buffers at +0xE0/+0xF0/+0x98, calls base teardown, then conditionally frees `this`)
+// sub_140135860: teardown of object at +0xE0/+0xF0/+0x98 buffers; optionally frees this (a2&1).
+#include "types/UI_homePage.h"
+
+namespace {
+// Struct_140135860_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140135860_p {
+    unsigned char _pad_0[0xE0];
+    unsigned char unkE0[0x10];          // E0  src: SHAPE (embedded object: address only)
+    unsigned char unkF0[0x8];           // F0  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140135860_p) == 0xF8, "Struct_140135860_p layout");
+}
+extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
+extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
+extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
+extern "C" void operator_delete_sized();  // 1415a743c
+extern "C" void UI_element_dtor(long long* self);  // 1415e7980
+extern "C" __declspec(dllimport) __declspec(noreturn) void __cdecl _invalid_parameter_noinfo_noreturn(void);
+
+extern "C" long long sub_140135860(UI_homePage* uiHomePage, char flags /* src: GUESS (low) */) {
+    UI_homePage* const self_ = (UI_homePage*)((long long)uiHomePage);
+    Struct_140135860_p* p = (Struct_140135860_p*)((long long)uiHomePage);
+    if (*(long long*)&self_->scrollingLists.data) {
+        BSTArrayHeapAllocator_Deallocate((void**)&p->unkE0);
+        *(int*)&self_->scrollingLists.size = 0;
+    }
+    BSTArrayBase_dtor_e0ca0((char*)&p->unkF0);
+    BSTArrayHeapAllocator_dtor((char*)&p->unkE0);
+    unsigned long long v5 = *(unsigned long long*)&self_->unk98;
+    if (v5) {
+        if (((self_->unkA8 - v5) & 0xFFFFFFFFFFFFFFFCULL) >= 0x1000) {
+            if ((v5 - *(unsigned long long*)(v5 - 8) - 8) > 0x1F)
+                _invalid_parameter_noinfo_noreturn();
+            v5 = *(unsigned long long*)(v5 - 8);
+        }
+        ((void (*)(void*))operator_delete_sized)((void*)v5);
+        *(unsigned long long*)&self_->unk98 = 0;
+        self_->unkA0 = 0;
+        self_->unkA8 = 0;
+    }
+    UI_element_dtor((long long*)p);
+    if (flags & 1)
+        ((void (*)(void*))operator_delete_sized)((void*)p);
+    return ((long long)uiHomePage);
+}

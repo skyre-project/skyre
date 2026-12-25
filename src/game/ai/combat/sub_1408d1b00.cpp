@@ -1,0 +1,155 @@
+// name: CombatBinding_UpdateCachedFloat  // src: GUESS (confidence: low) (writes float at +0x98 of a bound object from a looked-up value, sets flag 0x400, releases a refcount)
+// Updates a bound object's float field (+0x98) from a looked-up value and releases a refcounted temp.
+#include "types/NiRefObject.h"
+#include "types/Actor.h"
+#include "types/Struct_1408b3f80.h"
+#include "types/Struct_14055f110.h"
+#include <intrin.h>
+#include "skd_ints.h"
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_1408d1b00_unk6A0: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1408d1b00_unk6A0 {
+    unsigned char _pad_0[0x128];
+    unsigned char unk128[0x8];  // 128  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1408d1b00_unk6A0) == 0x130, "Struct_1408d1b00_unk6A0 layout");
+}
+
+namespace {
+// Struct_1408d1b00_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1408d1b00_unk20 {
+    unsigned char _pad_0[0x8];
+    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1408d1b00_unk20) == 0x10, "Struct_1408d1b00_unk20 layout");
+}
+
+namespace {
+struct Struct_1408d1b00_ctxB;
+struct Struct_1408d1b00_ctxC;
+}
+
+namespace {
+// Struct_1408d1b00_ctxB: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1408d1b00_ctxB {
+    unsigned char _pad_0[0x158];
+    Struct_1408d1b00_ctxC* unk158;  // 158
+};
+static_assert(sizeof(Struct_1408d1b00_ctxB) == 0x160, "Struct_1408d1b00_ctxB layout");
+}
+
+namespace {
+// Struct_1408d1b00_ctxC: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1408d1b00_ctxC {
+    unsigned char _pad_0[0x20];
+    void* unk20;                        // 20
+    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1408d1b00_ctxC) == 0x30, "Struct_1408d1b00_ctxC layout");
+}
+
+namespace {
+// Struct_1408d1b00_threadCtx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1408d1b00_threadCtx {
+    unsigned char _pad_0[0x6A0];
+    Struct_1408d1b00_ctxB* unk6A0;  // 6A0
+};
+static_assert(sizeof(Struct_1408d1b00_threadCtx) == 0x6A8, "Struct_1408d1b00_threadCtx layout");
+}
+
+namespace {
+// Struct_1408d1b00_src: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1408d1b00_src {
+    unsigned char _pad_0[0x28];
+    unsigned int unk28;  // 28
+    unsigned char _pad_2C[0x9C];
+    unsigned int unkC8;  // C8
+    unsigned char _pad_CC[0x4];
+    void* unkD0;  // D0
+};
+static_assert(sizeof(Struct_1408d1b00_src) == 0xD8, "Struct_1408d1b00_src layout");
+}
+
+namespace {
+// Struct_1408d1b00_target_unk18: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_1408d1b00_target::unk18; class not known)
+struct Struct_1408d1b00_target_unk18 {
+    unsigned char _pad_0[0x3C];
+    unsigned int unk3C;  // 3C
+    unsigned char _pad_40[0x58];
+    float unk98;  // 98
+};
+static_assert(sizeof(Struct_1408d1b00_target_unk18) == 0x9C, "Struct_1408d1b00_target_unk18 layout");
+}
+
+namespace {
+// Struct_1408d1b00_target: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1408d1b00_target {
+    unsigned char _pad_0[0x18];
+    Struct_1408d1b00_target_unk18* unk18;  // 18
+    void* unk20;                           // 20
+};
+static_assert(sizeof(Struct_1408d1b00_target) == 0x28, "Struct_1408d1b00_target layout");
+}
+
+extern "C" unsigned DAT_14369a278;
+extern "C" char DAT_1420a3040[];
+extern "C" Struct_14055f110* ByteBuffer_ReserveAdvance(void** self, Struct_14055f110* out, unsigned n);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
+extern "C" void CombatBehaviorContextMagic_ctor(void* a, void* b);  // 1408b3f80
+extern "C" int TESShout_GetHighestVariation(void* p);  // 140387e20
+extern "C" float sub_1406d9310(void* a, int b);
+
+extern "C" Struct_14055f110* sub_1408d1b00(void** base /* src: GUESS (low) */, Struct_14055f110* entry /* src: GUESS (low) */, void** (**resolver)(void*)/* src: GUESS (low) */) {
+    ByteBuffer_ReserveAdvance(base, entry, 0x28);  // src: GUESS (low)
+    Struct_1408d1b00_target* target = (Struct_1408d1b00_target*)((char*)*base + entry->unk08);  // src: GUESS (medium)
+    Struct_1408d1b00_threadCtx* threadCtx = (Struct_1408d1b00_threadCtx*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
+    __m128i loaded = _mm_loadu_si128((__m128i*)((Struct_1408d1b00_unk6A0*)threadCtx->unk6A0)->unk128);  // src: GUESS (medium)
+    unsigned key[6];  // src: GUESS (low)
+    _mm_storeu_si128((__m128i*)key, loaded);
+    Struct_1408d1b00_ctxC* heldRef = 0;  // src: GUESS (medium)
+    unsigned long long lookupArg = 0;  // src: GUESS (medium)
+    u64* ptr = (u64*)_mm_cvtsi128_si64(loaded);  // src: GUESS (low)
+    if (ptr)
+        lookupArg = *ptr + key[2];
+    // retail: call [r15]; mov rbx,[rax] -- ONE dereference of the returned pointer (cover3, 2026-11-22: a second
+    // `v11 = *v11` handed sub_1408b3f80 a garbage node -> read of -1 in sub_1401536e0 on the dragon fight)
+    Struct_1408b3f80* node = (Struct_1408b3f80*)(*(*resolver)((void*)lookupArg));  // src: GUESS (low)
+    CombatBehaviorContextMagic_ctor(target, node);
+    target->unk20 = node->unk10;
+    if (target->unk18) {
+        Struct_1408d1b00_ctxB* ctxB = threadCtx->unk6A0;  // src: GUESS (low)
+        Struct_1408d1b00_ctxC* ctxC = ctxB->unk158;  // src: GUESS (low)
+        Struct_1408d1b00_src* src = (Struct_1408d1b00_src*)ctxC->unk20;  // src: GUESS (low)
+        unsigned keyLo;  // src: GUESS (low)
+        Actor* keyPtr;  // src: GUESS (low)
+        if (src->unkC8) {
+            keyPtr = (Actor*)src->unkD0;
+            keyLo = 0;
+        } else {
+            keyLo = src->unk28;
+            keyPtr = 0;
+        }
+        key[0] = keyLo;
+        *(void**)&key[2] = keyPtr;
+        void* outRef[2];  // src: GUESS (low)
+        outRef[0] = 0;
+        if (keyLo) {
+            BSPointerHandleManagerInterface_GetSmartPointer_676c0(key, (char**)outRef);  // BSPointerHandle::get
+            heldRef = (Struct_1408d1b00_ctxC*)outRef[0];
+            keyPtr = (Actor*)outRef[0];
+        }
+        outRef[1] = keyPtr;
+        float baseValue = *(float*)fCombatShoutReleaseTime;  // src: GUESS (medium)
+        int scale = TESShout_GetHighestVariation(target->unk20);  // src: GUESS (medium)
+        target->unk18->unk98 = sub_1406d9310(keyPtr, scale) + baseValue;
+        target->unk18->unk3C |= 0x400u;
+        if (heldRef) {
+            long prevCount = _InterlockedExchangeAdd((volatile long*)&heldRef->unk28, -1);  // src: GUESS (medium)
+            if (((prevCount - 1) & 0x3ff) == 0)
+                ((NiRefObject*)&heldRef->unk20)->DeleteThis();
+        }
+    }
+    return entry;  // src: GUESS (low)
+}

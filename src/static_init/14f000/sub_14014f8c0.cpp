@@ -1,0 +1,128 @@
+// name: BSTScatterTable::Insert  // src: GUESS (confidence: medium) (open-addressing set with free count, probe cursor, chain sentinel, rehash-on-full; looks like a Beth)
+// sub_14014f8c0 -- insert a key into an open-addressing hash set with chained collision
+// resolution (each bucket is {key, next}; the table base is self+0x20, capacity-1 mask at
+// self+4, free count at self+8, probe cursor at self+0xc, chain sentinel at self+0x10).
+// Hashes the key (sub_140ce25f0), finds/creates its home bucket, follows the chain to detect
+// duplicates, and on a collision relocates the occupant of the home slot to a free bucket.
+// Rehashes (sub_14014fd90) and retries when the table is absent or full. Returns true.
+
+namespace {
+// Struct_14014f8c0_home: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 7 accesses, class not known)
+struct Struct_14014f8c0_home {
+    unsigned char _pad_0[0x8];
+    long long unk08;                    // 08
+};
+}
+
+namespace {
+// Struct_14014f8c0_tbl_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_14014f8c0_tbl_el {
+    unsigned char unk00[0x10];          // 00
+};
+}
+
+namespace {
+// Struct_14014f8c0_slot: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 3 accesses, class not known)
+struct Struct_14014f8c0_slot {
+    unsigned char _pad_0[0x8];
+    long long unk08;                    // 08
+};
+}
+
+namespace {
+// Struct_14014f8c0_hb: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 2 accesses, class not known)
+struct Struct_14014f8c0_hb {
+    unsigned char _pad_0[0x8];
+    long long unk08;                    // 08
+};
+}
+
+namespace {
+// Struct_14014f8c0_it: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
+struct Struct_14014f8c0_it {
+    unsigned char _pad_0[0x8];
+    long long unk08;                    // 08
+};
+}
+
+namespace {
+// Struct_14014f8c0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14014f8c0_p {
+    unsigned char _pad_0[0x4];
+    unsigned int unk04;                 // 04
+    int unk08;                          // 08
+    unsigned int unk0C;                 // 0C
+    long long unk10;                    // 10
+    unsigned char _pad_18[0x8];
+    long long unk20;                    // 20
+};
+static_assert(sizeof(Struct_14014f8c0_p) == 0x28, "Struct_14014f8c0_p layout");
+}
+extern "C" void BSCRC32_CRC_8Bytes(void*, long long);  // 140ce25f0
+extern "C" void BSTScatterTable_Grow_4fd90(void*);  // 14014fd90
+
+extern "C" char sub_14014f8c0(long long param_1, long long* param_2) {
+    Struct_14014f8c0_p* p = (Struct_14014f8c0_p*)param_1;
+    unsigned h[2];
+    BSCRC32_CRC_8Bytes(h, *param_2);
+    unsigned hv = h[0];
+
+    for (;;) {
+        long long tbl = p->unk20;
+        if (tbl != 0) {
+            unsigned   mask = p->unk04 - 1;
+            long long* home = (long long*)((unsigned long long)(mask & hv) * 0x10 + tbl);
+
+            if (((Struct_14014f8c0_home*)home)->unk08 == 0) {
+                home[0] = *param_2;
+                ((Struct_14014f8c0_home*)home)->unk08 = p->unk10;
+                p->unk08 -= 1;
+                return 1;
+            }
+
+            long long* cur = home;
+            do {
+                if (cur[0] == *param_2) return 1;
+                cur = (long long*)((Struct_14014f8c0_home*)cur)->unk08;
+            } while (cur != (long long*)p->unk10);
+
+            if (p->unk08 != 0) {
+                unsigned   cursor = p->unk0C;
+                long long* slot = 0;
+                long long* cand;
+                do {
+                    cursor = (cursor - 1) & mask;
+                    cand = (long long*)&((Struct_14014f8c0_tbl_el*)tbl)[(unsigned long long)cursor];
+                    p->unk0C = cursor;
+                    if (((Struct_14014f8c0_slot*)cand)->unk08 != 0) cand = slot;
+                    slot = cand;
+                } while (cand == 0);
+
+                p->unk08 -= 1;
+                if (cand != 0) {
+                    unsigned h2[2];
+                    BSCRC32_CRC_8Bytes(h2, home[0]);
+                    long long* hb = (long long*)((unsigned long long)(mask & h2[0]) * 0x10 + tbl);
+                    if (home == hb) {
+                        long long nx = ((Struct_14014f8c0_home*)home)->unk08;
+                        cand[0] = *param_2;
+                        ((Struct_14014f8c0_slot*)cand)->unk08 = nx;
+                        ((Struct_14014f8c0_home*)home)->unk08 = (long long)cand;
+                    } else {
+                        long long* pred = hb;
+                        for (long long* it = (long long*)((Struct_14014f8c0_hb*)hb)->unk08; it != home; it = (long long*)((Struct_14014f8c0_it*)it)->unk08)
+                            pred = it;
+                        long long nx = ((Struct_14014f8c0_home*)home)->unk08;
+                        cand[0] = home[0];
+                        ((Struct_14014f8c0_slot*)cand)->unk08 = nx;
+                        ((Struct_14014f8c0_hb*)pred)->unk08 = (long long)cand;
+                        home[0] = *param_2;
+                        ((Struct_14014f8c0_home*)home)->unk08 = p->unk10;
+                    }
+                    return 1;
+                }
+            }
+        }
+        BSTScatterTable_Grow_4fd90(p);
+    }
+}

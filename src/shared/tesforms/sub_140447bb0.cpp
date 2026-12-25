@@ -1,0 +1,66 @@
+// name: BGSAIWorldLocation::LoadLocation  // src: LE_MAP (?LoadLocation@BGSAIWorldLocation@@SAPAVIAIWorldLocation@@PAVBGSLoadFormBuffer@@@Z, matched by call graph: the one unmatched callee of a matched caller)
+// sub_140447bb0: look up key in bucket table at a[0x1A0]; if found, call vfunc 0xA8 on the result with a1.
+#include "types/IAIWorldLocation.h"
+#include "types/BGSLoadGameBuffer.h"
+
+namespace {
+// Struct_140447bb0_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140447bb0_owner {
+    unsigned char _pad_0[0xC];
+    unsigned int unk0C;  // 0C
+    unsigned char _pad_10[0x8];
+    void* unk18;  // 18
+    unsigned char _pad_20[0x180];
+    void* unk1A0;  // 1A0
+};
+static_assert(sizeof(Struct_140447bb0_owner) == 0x1A8, "Struct_140447bb0_owner layout");
+}
+
+namespace {
+// Struct_140447bb0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140447bb0_node {
+    unsigned long long unk00;           // 00
+    unsigned long long unk08;           // 08
+    unsigned long long unk10;           // 10
+};
+static_assert(sizeof(Struct_140447bb0_node) == 0x18, "Struct_140447bb0_node layout");
+}
+extern "C" void* sub_140449860(void*);
+struct BSStringPool__Entry;
+extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0
+extern "C" void BSFixedString_Release(void* str);  // 140eb1100
+
+extern "C" IAIWorldLocation* /* src: FO4_PDB */ sub_140447bb0(BGSLoadGameBuffer* source /* src: GUESS (low) */) {
+    IAIWorldLocation* result = 0;  // src: GUESS (high) returned to caller
+    char bhasLocation /* name src: FO4_PDB */;  // name was: hasFlag (GUESS medium) byte read from source
+    source->LoadDataEndian(&bhasLocation, 1);
+    if (bhasLocation) {
+        struct KeyGuard {
+            unsigned long long v;
+            ~KeyGuard() { BSFixedString_Release(&v); }
+        } keyGuard;  // src: GUESS (medium) RAII wrapper that runs sub_140eb1100 on exit
+        keyGuard.v = 0;
+        source->LoadStringA_140637c30(&keyGuard.v);
+        Struct_140447bb0_owner* owner = (Struct_140447bb0_owner*)sub_140449860(source);  // src: GUESS (medium) object owning the bucket table
+        unsigned hashLow;  // src: GUESS (medium) 32-bit hash of the key
+        BSCRC32_CRC_8Bytes(&hashLow, keyGuard.v);
+        char* bucketTable = (char*)owner->unk1A0;  // src: GUESS (medium) bucket array base
+        if (bucketTable) {
+            unsigned long long bucketIdx = (owner->unk0C - 1u) & hashLow;  // src: GUESS (medium) masked bucket index
+            Struct_140447bb0_node* node = (Struct_140447bb0_node*)(bucketTable + bucketIdx * 24);  // src: GUESS (medium) current bucket node
+            if (node->unk10) {
+                while (node->unk00 != keyGuard.v) {
+                    node = (Struct_140447bb0_node*)node->unk10;
+                    if ((unsigned long long*)node == (unsigned long long*)owner->unk18)
+                        goto done;
+                }
+                char* entry = (char*)node->unk08;  // src: GUESS (medium) matching entry
+                if (entry)
+                    result = (IAIWorldLocation*)(*(char* (**)(char*))(*(char**)entry + 8))(entry);
+            }
+        }
+    done:
+        (*(void (**)(char*, char*))(*(char**)result + 0xA8))((char*)result, (char*)source);
+    }
+    return result;
+}

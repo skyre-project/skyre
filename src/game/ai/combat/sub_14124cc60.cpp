@@ -1,0 +1,30 @@
+// name: CombatController::Init  // src: GUESS (confidence: low) (caches two inputs in self, conditional range call on a3 count, then two field-setting calls, returns)
+// sub_14124cc60: stores a2/a3 into self, conditional sub_1411e1ee0 call, then sub_1404c0f60/sub_1404c0ee0 calls; returns 1.
+#include "types/BSNavmeshObstacleUndoData.h"
+#include "types/Struct_14124cc60.h"
+#include "types/Struct_14124b080.h"
+#include "types/BSNavmesh.h"
+struct BSNavmesh;
+
+extern "C" char BSNavmesh_RemoveTrianglesFromGrid(BSNavmesh* a, unsigned short b, unsigned short c);  // 1411e1ee0
+extern "C" bool BSTArray_Resize_c0f60(void* a, unsigned int b);  // 1404c0f60
+extern "C" char BSTArray_Resize_c0ee0(void* a, unsigned int b);  // 1404c0ee0
+
+extern "C" char sub_14124cc60(Struct_14124b080* self, BSNavmesh* items /* src: GUESS (low) */, BSNavmeshObstacleUndoData* range /* src: GUESS (low) */) {
+    // Cache both inputs in self so the later calls can reload them.
+    self->navmesh = items;  // src: GUESS (medium)
+    *(char**)&self->unk50 = (char*)range;  // src: GUESS (medium)
+    BSNavmesh* cur = items;  // src: GUESS (medium)
+    int count = ((range->unk2C));  // src: GUESS (medium)
+    if (count) {
+        // Range call: start index at range+0x28, end index = start + count - 1.
+        BSNavmesh_RemoveTrianglesFromGrid(items, (range->unk28), count + (range->unk28) - 1);
+        // The call above may change the cached pointers, so reload them.
+        range = (BSNavmeshObstacleUndoData*)self->unk50;
+        cur = self->navmesh;
+    }
+    // BSTArray-style field updates (sub_1404c0f60 / sub_1404c0ee0 are BSTArray::Resize per the known names).
+    BSTArray_Resize_c0f60(&cur->vertices, (range->unk20));
+    BSTArray_Resize_c0ee0(&((BSNavmesh*)self->navmesh)->triangles, *(unsigned int*)&((BSNavmeshObstacleUndoData*)self->unk50)->unk28);
+    return 1;
+}

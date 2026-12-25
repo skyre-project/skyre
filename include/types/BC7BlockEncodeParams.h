@@ -1,0 +1,24 @@
+// name: BC7BlockEncodeParams  // src: GUESS (confidence: medium) (Haiku naming from its users' functions and variables); placeholder was Struct_14103b990
+// BC7BlockEncodeParams -- a plain struct, found by its use: the same objects reach
+// variables of 4 functions; fields as the code accesses
+// them (unk<offset>), sizeof is the known prefix.
+// src: SHAPE (access shapes of 4 functions, 4 unified variables; no class identity)
+// First generated from CommonLib-based layout data; hand-maintained since
+#pragma once
+#include <stddef.h>
+#include <stdint.h>
+#include "types/_nested.h"
+
+
+struct BC7BlockEncodeParams {
+    unsigned char _pad_0[0x4];
+    uint8_t unk04;                            // 04  std::uint8_t
+    uint8_t unk05;                            // 05  std::uint8_t
+    uint8_t unk06;                            // 06  std::uint8_t
+    unsigned char _pad_7[0x1];
+};
+
+static_assert(sizeof(BC7BlockEncodeParams) == 0x8, "BC7BlockEncodeParams layout");
+static_assert(offsetof(BC7BlockEncodeParams, unk04) == 0x04, "BC7BlockEncodeParams layout");
+static_assert(offsetof(BC7BlockEncodeParams, unk05) == 0x05, "BC7BlockEncodeParams layout");
+static_assert(offsetof(BC7BlockEncodeParams, unk06) == 0x06, "BC7BlockEncodeParams layout");

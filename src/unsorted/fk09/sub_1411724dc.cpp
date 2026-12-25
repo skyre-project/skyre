@@ -1,0 +1,8 @@
+// name: [thunk]:DejaGFxLogger::`scalar deleting destructor'`adjustor{24}'  // src: EXE (adjustor thunk: takes 24 off this and jumps to sub_141172460; RTTI: vtable slot 0 of the DejaGFxLogger base at +18)
+// sub_1411724dc: adjustor thunk (-0x18) to sub_141172460
+struct _A0x3b91968a__DejaGFxLogger;
+extern "C" void* GFxState_dtor_72460(_A0x3b91968a__DejaGFxLogger* a1, char a2);  // 141172460
+
+extern "C" void** sub_1411724dc(char* a1, char a2) {
+    return (void**)GFxState_dtor_72460((_A0x3b91968a__DejaGFxLogger*)(a1 - 0x18), a2);
+}

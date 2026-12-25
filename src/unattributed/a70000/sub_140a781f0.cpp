@@ -1,0 +1,134 @@
+// name: RemoveNamedEntry  // src: GUESS (confidence: low) (scans array at self+0x18 comparing name string and id to key, frees the matched 0x38 entry, compacts)
+// Scan a name/tag array for a matching entry, release it and compact the array (sub_140a781f0).
+#include <string.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140a781f0_removed: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140a781f0_removed {
+    unsigned char _pad_0[0x8];
+    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140a781f0_removed) == 0x18, "Struct_140a781f0_removed layout");
+}
+
+namespace {
+// Struct_140a781f0_key: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140a781f0_key {
+    int unk00;  // 00
+    unsigned char _pad_4[0x4];
+    void* unk08;  // 08
+};
+static_assert(sizeof(Struct_140a781f0_key) == 0x10, "Struct_140a781f0_key layout");
+}
+
+namespace {
+// Struct_140a781f0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140a781f0_self {
+    unsigned char _pad_0[0x18];
+    void* unk18;  // 18
+    unsigned char _pad_20[0x8];
+    int unk28;  // 28
+    unsigned char _pad_2C[0x4];
+};
+static_assert(sizeof(Struct_140a781f0_self) == 0x30, "Struct_140a781f0_self layout");
+}
+
+namespace {
+// Struct_140a781f0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140a781f0_entry {
+    unsigned char _pad_0[0x10];
+    int unk10;                          // 10
+    int unk14;                          // 14
+    void* unk18;                        // 18
+    unsigned char _pad_20[0x8];
+    void* unk28;  // 28
+};
+static_assert(sizeof(Struct_140a781f0_entry) == 0x30, "Struct_140a781f0_entry layout");
+}
+
+struct BSStr;
+extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710: BSString::Set
+extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980: ArrayBase::MoveElements
+extern "C" void BSFixedString_Release(void*);  // 140eb1100: BSFixedString::Release
+extern "C" void BSPlatform_ContentId_dtor(void* self);  // 14125ad10
+extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
+extern "C" char DAT_141b58020[];
+
+extern "C" void sub_140a781f0(Struct_140a781f0_self* self /* src: GUESS (medium) */, Struct_140a781f0_key* key /* src: GUESS (medium) */) {
+    unsigned idx = 0;  // src: GUESS (high)
+    if (self->unk28) {
+        while (1) {
+            Struct_140a781f0_entry* entry = (Struct_140a781f0_entry*)((char**)self->unk18)[idx];  // src: GUESS (medium)
+            // ONE 0x28 record (retail rsp0-0x50): ids v16 (+0x0), BSString String2/v18 (+0x8), BSString v19_s (+0x18);
+            // its dtor sub_14125ad10 frees both strings (they were separate locals)
+            struct {
+                int v16[2];
+                struct {
+                    char* a;
+                    int b;
+                } s8;
+                struct {
+                    char* a;
+                    int b;
+                } s18;
+            } rec;
+            static_assert(sizeof(rec) == 0x28, "retail size");
+            int(&v16)[2] = rec.v16;
+            v16[0] = entry->unk10;
+            v16[1] = entry->unk14;
+            char*& String2 = rec.s8.a;
+            int& v18 = rec.s8.b;
+            String2 = 0;
+            v18 = 0;
+            char* v6 = str_Empty_19;
+            if (entry->unk18)
+                v6 = (char*)entry->unk18;
+            BSString_Set_0d710(&rec.s8, v6, 0);
+            auto& v19_s = rec.s18;
+            v19_s.a = 0;
+            v19_s.b = 0;
+            char*& v19 = v19_s.a;
+            int& v20 = v19_s.b;
+            char* v7 = str_Empty_19;
+            if (entry->unk28)
+                v7 = (char*)entry->unk28;
+            BSString_Set_0d710(&v19_s, v7, 0);
+            char* entryName = str_Empty_19;  // src: GUESS (medium)
+            if (String2)
+                entryName = String2;
+            char* keyName = (char*)key->unk08;  // src: GUESS (medium)
+            const char* keyStr = str_Empty_19;  // src: GUESS (medium)
+            if (keyName)
+                keyStr = keyName;
+            bool namesMatch = entryName ? _stricmp(keyStr, entryName) == 0 : keyName == 0;  // src: GUESS (medium)
+            bool match = namesMatch && key->unk00 == v16[0];  // src: GUESS (medium)
+            BSPlatform_ContentId_dtor(&rec);
+            if (match)
+                break;
+            if (++idx >= (unsigned int)self->unk28) {
+                BSPlatform_ContentId_dtor(key);
+                return;
+            }
+        }
+        Struct_140a781f0_removed* removed = (Struct_140a781f0_removed*)((char**)self->unk18)[idx];  // src: GUESS (medium)
+        if (removed) {
+            // release both strings, then free the 0x38-byte entry
+            BSPlatform_ContentId_dtor(&removed->unk10);
+            BSFixedString_Release(&removed->unk08);
+            BSFixedString_Release(removed);
+            operator_delete_sized(removed, 0x38);
+        }
+        int count = self->unk28;  // src: GUESS (medium)
+        if (count == 1) {
+            if (self->unk18)
+                self->unk28 = 0;
+        } else {
+            // close the gap left by the removed entry
+            BSTArrayBase_MoveItems(&self->unk28, self->unk18, idx, idx + 1, count - idx - 1, 8);
+            --self->unk28;
+        }
+    }
+    BSPlatform_ContentId_dtor(key);
+}

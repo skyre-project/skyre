@@ -1,0 +1,145 @@
+// name: BSTaskPool::QueueTask  // src: GUESS (confidence: low) (weak_ptr lock, builds closure Elem, pushes it into a queue under a lock, returns the output handle)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_141398c10: schedules a task closure under an exclusive lock and returns the output handle
+#include <intrin.h>
+#include <stdint.h>
+#include "skd_ints.h"
+
+namespace {
+// Struct_141398c10_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141398c10_a1 {
+    unsigned char _pad_0[0x1358];
+    unsigned char unk1358[0x8];         // 1358  src: SHAPE (embedded object: address only)
+    unsigned char unk1360[0x8];         // 1360  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_141398c10_a1) == 0x1368, "Struct_141398c10_a1 layout");
+}
+
+// Opaque_141398c10_a2: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_141398c10_a2;
+
+// Opaque_141398c10_a4: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_141398c10_a4;
+
+// Opaque_141398c10_v10: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_141398c10_v10;
+
+namespace {
+struct Vec;
+struct Elem {
+    long long d0;
+    long long d1;
+    void* ctx;
+    void (*fn)(void*);
+    long long pad[5];
+    ~Elem() {
+        if (fn)
+            fn(ctx);
+        ctx = nullptr;
+    }
+};
+
+struct RefBlock {
+    void (**vtbl)(RefBlock*);
+    volatile long uses;
+    volatile long weaks;
+};
+
+struct SharedArg {
+    long long ptr;
+    RefBlock* ref;
+    ~SharedArg() {
+        RefBlock* b = ref;
+        if (b) {
+            if (_InterlockedExchangeAdd(&b->uses, -1) == 1) {
+                b->vtbl[0](b);
+                if (_InterlockedExchangeAdd(&b->weaks, -1) == 1)
+                    b->vtbl[1](b);
+            }
+        }
+    }
+};
+
+struct LockGuard {
+    void* lock;
+    __forceinline explicit LockGuard(void* l) : lock(l) {
+        if (lock)
+            Acquire();
+    }
+    __forceinline ~LockGuard() {
+        if (lock)
+            Release();
+    }
+    static void Acquire();
+    static void Release();
+};
+}  // namespace
+
+extern "C" unsigned long long bnet_GetGlobalContext();  // 1412fc5f0
+extern "C" void bnet_SharedMutex_lock(void*);  // 1413821f0
+extern "C" void bnet_SharedMutex_unlock(void*);  // 141382250
+extern "C" void* sub_141390590(void* a1, void* a2, void* a3, void* a4, void* a5);
+extern "C" void bnet_FixedVector_0x20_2_push_back(void* a1, void* a2);  // 14139c330
+extern "C" void* std_weak_ptr_lock(void* self, void* out);  // 14139cb90
+extern "C" unsigned long long sub_141418010(void* a);
+extern "C" void* bnet_NotificationSubscribers_Subscribe(void* a1, void* a2, void* a3);  // 141418040
+
+__forceinline void LockGuard::Acquire() { bnet_SharedMutex_lock(nullptr); }
+__forceinline void LockGuard::Release() { bnet_SharedMutex_unlock(nullptr); }
+
+namespace {
+struct ScopedLock {
+    char* p;
+    __forceinline explicit ScopedLock(char* l) : p(l) {
+        if (p)
+            bnet_SharedMutex_lock(p);
+    }
+    __forceinline ~ScopedLock() {
+        if (p)
+            bnet_SharedMutex_unlock(p);
+    }
+};
+}  // namespace
+
+extern "C" void* sub_141398c10(Struct_141398c10_a1* object /* src: GUESS (low) */, Opaque_141398c10_a2* a2, SharedArg* a3, Opaque_141398c10_a4* a4, long long a5) {
+    int state = 0;
+    (void)state;
+    long long counterBase = *(long long*)(bnet_GetGlobalContext() + 0x1A70) + 0xCCF0LL;
+    void* ownerLock[2];
+    Opaque_141398c10_v10* lockedOwner = (Opaque_141398c10_v10*)std_weak_ptr_lock(*(char**)object + 8, ownerLock);
+    s64 v20 = counterBase;
+    bnet_NotificationSubscribers_Subscribe(a2, lockedOwner, &v20);
+
+    long long v17[2];
+    v17[0] = 0;
+    v17[1] = 0;
+    RefBlock* rb = a3->ref;
+    if (rb) {
+        _InterlockedIncrement(&rb->uses);
+        rb = a3->ref;
+    }
+    v17[0] = a3->ptr;
+    v17[1] = (long long)rb;
+
+    unsigned long long v12 = sub_141418010(a2);
+    Elem element;
+    Elem* streamHolder = (Elem*)sub_141390590(&element, v17, (void*)v12, a4, (void*)a5);
+    {
+        ScopedLock lk((char*)&object->unk1358);
+        bnet_FixedVector_0x20_2_push_back(&object->unk1360, streamHolder);
+    }
+    if (streamHolder->fn)
+        streamHolder->fn(streamHolder->ctx);
+    streamHolder->ctx = nullptr;
+    element.fn = nullptr;
+
+    RefBlock* reference = a3->ref;
+    if (reference) {
+        if (_InterlockedExchangeAdd(&reference->uses, -1) == 1) {
+            reference->vtbl[0](reference);
+            if (_InterlockedExchangeAdd(&reference->weaks, -1) == 1)
+                reference->vtbl[1](reference);
+        }
+    }
+    return a2;
+}

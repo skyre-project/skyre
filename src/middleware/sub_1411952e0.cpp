@@ -1,0 +1,46 @@
+// name: GHeapAllocEngine::freeSegment  // src: SCALEFORM_SDK (called from a matched function 0.881, 1 matched callees agree; declared void GHeapAllocEngine::freeSegment(GHeapSegment *))
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_1411952e0: release/unlink a memory block record via allocator vtable and tail-call sub_141192b60
+#include "types/Struct_141193f40.h"
+#include "types/Struct_141193720.h"
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_1411952e0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1411952e0_unk00 {
+    unsigned char _pad_0[0x8];
+    unsigned long long unk08;  // 08
+};
+static_assert(sizeof(Struct_1411952e0_unk00) == 0x10, "Struct_1411952e0_unk00 layout");
+}
+extern "C" long long GHeapBookkeeper_Free(void* p, void* a, unsigned long long b);  // 141192b60
+extern "C" void Scaleform_HeapPT_PageTable_UnmapRange(void* a, void* b, unsigned long long c);  // 141190ce0
+extern "C" void* DAT_1433408b0;
+
+extern "C" long long sub_1411952e0(Struct_141193720* self, Struct_141193f40* seg /* name src: FO4_PDB */) {
+    unsigned long long unk30 = seg->unk30;
+    void* unk748 = self->unk748;
+    if (unk748)
+        (*(void (**)(void*, void*, unsigned long long))(*(char**)unk748 + 0x10))(unk748, self->unk00, unk30);
+    self->unk718 -= unk30;
+    Scaleform_HeapPT_PageTable_UnmapRange(Scaleform_HeapPT_GlobalPageTable, seg->unk38, unk30);
+    unsigned long long r11 = 1ULL << seg->unk1C;
+    unsigned long long unk20 = seg->unk20;
+    char* unk08 = (char*)self->unk08;
+    if (unk20 & 0x80000000ULL) {
+        unsigned long long m = unk20 & 0x7FFFFFFFULL;
+        self->unk718 -= m;
+        unsigned long long headerSize = seg->unk20 & 0x7FFFFFFFULL;
+        (*(void (**)(void*, unsigned long long, unsigned long long, unsigned long long))(*(char**)unk08 + 0x40))(
+            unk08, (unsigned long long)seg->unk38 - headerSize, headerSize + unk30, r11);
+    } else {
+        unsigned long long curR11 = 0x1000;
+        if (r11 > 0x1000)
+            curR11 = r11;
+        (*(void (**)(void*, unsigned long long, unsigned long long, unsigned long long))(*(char**)unk08 + 0x28))(
+            unk08, (unsigned long long)seg->unk38, unk30, curR11);
+    }
+    ((Struct_1411952e0_unk00*)seg->unk00)->unk08 = (unsigned long long)seg->unk08;
+    *(unsigned long long*)seg->unk08 = (unsigned long long)seg->unk00;
+    return GHeapBookkeeper_Free(self->unk10, seg, seg->unk10);
+}

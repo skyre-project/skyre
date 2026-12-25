@@ -1,0 +1,10 @@
+// name: PlayerControls::~PlayerControls`adjustor{8}'  // src: COMMONLIB (vtable slot 0x0: virtual ~BSTEventSink() = default)
+// sub_1407b1938: [thunk]: adjustor{8} for scalar deleting destructor sub_1407b1c40
+#include "types/PlayerControls.h"
+struct PlayerControls;
+
+extern "C" PlayerControls* PlayerControls_dtor_b1c40(void* a1, char a2);  // 1407b1c40
+
+extern "C" PlayerControls* sub_1407b1938(char* a1, char a2) {
+    return PlayerControls_dtor_b1c40(a1 - 8, a2);
+}

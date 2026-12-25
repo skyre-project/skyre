@@ -1,0 +1,44 @@
+// name: GHashNode<GFxResourceId, GFxResourcePtr<GFxImageResource>, GFixedSizeHash<GFxResourceId> >::operator=  // src: SCALEFORM_SDK (between matched neighbours of the same object 1.000, 1 matched callees agree; declared void GHashNode<GFxResourceId,GFxResourcePtr<GFxImageResource>,GFixedSizeHash<GFxResourceId> >::operator=(GHashNode<GFxResourceId,GFxResourcePtr<GFxImageResource>,GFixedSizeHash<GFxResourceId> >::NodeRef const &))
+// sub_140e18470: copy {u32 flag, void* ptr} from *(a2+8) into a1, releasing old ptrs when flags are zero; returns new ptr.
+#include "types/Struct_140e18470.h"
+#include "types/Struct_140e17a90.h"
+// Opaque_140e18470_result: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_140e18470_result;
+// Opaque_140e18470_v5: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_140e18470_v5;
+// Opaque_140e18470_v4: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_140e18470_v4;
+
+namespace {
+// Struct_140e18470_b: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140e18470_b {
+    unsigned int unk00;  // 00
+    unsigned char _pad_4[0x4];
+    unsigned int unk08;  // 08
+    unsigned char _pad_C[0x4];
+    void* unk10;  // 10
+};
+static_assert(sizeof(Struct_140e18470_b) == 0x18, "Struct_140e18470_b layout");
+}
+extern "C" void GFxResource_AddRef_077d0(void** self);  // 140d077d0
+extern "C" void GFxResource_Release_07fb0(void** self);  // 140d07fb0
+
+extern "C" void* sub_140e18470(Struct_140e18470_b* a1, Struct_140e17a90* object /* src: GUESS (low) */) {
+    Struct_140e18470_b* b = a1;
+    Struct_140e18470* unk08 = object->unk08;
+    b->unk00 = *(unsigned*)object->unk00;
+    if (unk08->unk00 == 0) {
+        Opaque_140e18470_v4* v4 = (Opaque_140e18470_v4*)(unk08->unk08);
+        if (v4)
+            GFxResource_AddRef_077d0((void**)v4);
+    }
+    if (b->unk08 == 0) {
+        Opaque_140e18470_v5* unk10 = (Opaque_140e18470_v5*)(b->unk10);
+        if (unk10)
+            GFxResource_Release_07fb0((void**)unk10);
+    }
+    b->unk08 = unk08->unk00;
+    Opaque_140e18470_result* result = (Opaque_140e18470_result*)(unk08->unk08);
+    b->unk10 = result;
+    return result;
+}

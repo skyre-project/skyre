@@ -1,0 +1,20 @@
+// name: bnet::OwnedPointer::~OwnedPointer_1412dcf40  // src: GUESS (confidence: high) (calls the stored deleter with the object and clears it)
+// sub_1412dcf40: if a1[1] is non-null, call it with *a1, then zero *a1; returns the call result.
+typedef void* (*FnT_1412dcf40)(void*);
+
+extern "C" void* sub_1412dcf40(void** a1) {
+    FnT_1412dcf40 fn = (FnT_1412dcf40)a1[1];
+    void* r;
+    try {
+        if (fn) {
+            r = fn(*a1);
+            *a1 = 0;
+        } else {
+            *a1 = 0;
+            r = fn;
+        }
+    } catch (...) {
+        throw;
+    }
+    return r;
+}

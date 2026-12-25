@@ -1,0 +1,25 @@
+// name: bnet::SecureSocket::IsClosing  // src: GUESS (confidence: medium) (true without a handler, with its flag at +0x1269 or with a closed socket)
+// locals: src: GUESS (confidence: medium) (named from their use)
+
+namespace {
+// Struct_1414859d0_v1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1414859d0_v1 {
+    unsigned char _pad_0[0x1A0];
+    unsigned char unk1A0[0x10C9];       // 1A0  src: SHAPE (embedded object: address only)
+    unsigned char unk1269;              // 1269
+};
+static_assert(sizeof(Struct_1414859d0_v1) == 0x126A, "Struct_1414859d0_v1 layout");
+}
+extern "C" char sub_14147b3e0(void* p);
+
+extern "C" char sub_1414859d0(char*** a1) {
+    Struct_1414859d0_v1* channel = (Struct_1414859d0_v1*)**a1;
+    if (!channel)
+        return 1;
+    if (channel->unk1269)
+        return 1;
+    char result = sub_14147b3e0(&channel->unk1A0);
+    if (result)
+        return 1;
+    return result;
+}

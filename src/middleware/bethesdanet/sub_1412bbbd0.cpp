@@ -1,0 +1,18 @@
+// name: std::_Destroy_range<0x88>_1412bbbd0  // src: GUESS (confidence: high) (Loops BSString::BSString over [a1,a2) in 0x88 strides writing into a3, then calls std::_Destroy_range and returns the advanced a3)
+// sub_1412bbbd0: cloned from sub_14139f050 (same instruction shape; address references re-pointed by shapeclone.py)
+// Loops sub_1412bbc60 over [a1,a2) in 0x88 strides writing into a3, then calls sub_1412bb990 and returns the advanced a3.
+extern "C" void sub_1412bbc60(void*, void*, void*);
+extern "C" void std_Destroy_range_bb990(void*, void*, void*);  // 1412bb990
+
+extern "C" void* sub_1412bbbd0(char* a1, char* a2, char* object /* src: GUESS (low) */, void* a4) {
+    char* i = a1;
+    if (a1 != a2) {
+        do {
+            sub_1412bbc60(a4, object, i);
+            object += 0x88;
+            i += 0x88;
+        } while (i != a2);
+    }
+    std_Destroy_range_bb990(object, object, a4);
+    return object;
+}

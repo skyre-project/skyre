@@ -1,0 +1,20 @@
+// name: CombatGroup::ProcessRecordAt  // src: GUESS (confidence: low) (indexes a 16-byte record array at self+0x28 by index, then tail-calls a worker with that record)
+// sub_1411df560: computes record ptr = *(a1+0x28) + ((u16)a2 << 4) and tail-calls sub_1411fe0d0.
+
+// Opaque_1411df560_record: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_1411df560_record;
+
+namespace {
+// Struct_1411df560_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1411df560_self {
+    unsigned char _pad_0[0x28];
+    void* unk28;  // 28
+};
+static_assert(sizeof(Struct_1411df560_self) == 0x30, "Struct_1411df560_self layout");
+}
+extern "C" long long sub_1411fe0d0(void* p, unsigned short a3, unsigned short a4, unsigned char a5, unsigned char a6);
+
+extern "C" long long sub_1411df560(Struct_1411df560_self* self /* src: GUESS (low) */, unsigned short index /* src: GUESS (medium) */, unsigned short a3 /* src: GUESS (low) */, unsigned short a4 /* src: GUESS (low) */, unsigned char a5 /* src: GUESS (low) */, unsigned char a6 /* src: GUESS (low) */) {
+    Opaque_1411df560_record* record = (Opaque_1411df560_record*)((char*)self->unk28 + ((unsigned long long)index << 4));  // src: GUESS (medium) record base indexed by index
+    return sub_1411fe0d0(record, a3, a4, a5, a6);
+}

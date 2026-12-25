@@ -1,0 +1,122 @@
+// name: GFxEditTextCharacter::GetLineText  // src: SCALEFORM_SDK (the callees / constants / strings it shares with a function of a neighbour's object 0.273, 3 matched callees agree; declared static void GFxEditTextCharacter::GetLineText(GASFnCall const &))
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_140d8aa70: Scaleform method handler resolving string by index via sub_140e4d950
+#include "types/GASStringNode.h"
+#include "types/GASFnCall.h"
+#include "types/GString__DataDesc.h"
+#include "types/GASValue.h"
+#include "types/Struct_140d0cbf0.h"
+#include "types/GMemoryHeap.h"
+#include <intrin.h>
+#include <stddef.h>
+#include <stdint.h>
+#include "types/Struct_140d192f0.h"
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140d8aa70_unkF0: the fields this code uses; src: SHAPE (2 accesses, class not known)
+struct Struct_140d8aa70_unkF0 {
+    unsigned char _pad_0[0x4F8];
+    long long unk4F8;  // 4F8
+};
+}
+
+namespace {
+// Struct_140d8aa70_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140d8aa70_v3 {
+    unsigned char _pad_0[0x80];
+    unsigned char unk80[0x8];  // 80  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140d8aa70_v3) == 0x88, "Struct_140d8aa70_v3 layout");
+}
+
+namespace {
+struct Obj {};
+struct Val {};
+}
+
+extern "C" GMemoryHeap* DAT_143275ae0;
+extern "C" char DAT_141b58020;
+
+extern "C" void GString_ctor_fc9d0(unsigned long long* a1);  // 140cfc9d0
+extern "C" void GString_AppendString_fde30(unsigned long long* a1, void* a2, unsigned long long a3);  // 140cfde30
+extern "C" unsigned long long* GASStringManager_CreateConstStringNode(char* pool, const char* str, size_t len, unsigned flags);  // 140d09b20
+extern "C" void** GASStringManager_CreateStringNode_0a130(long long p1, char* p2, unsigned long long p3);  // 140d0a130
+extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
+extern "C" Val* GASFnCall_Arg(GASFnCall* self, int idx);
+extern "C" void GASValue_DropRefs(GASValue* self);
+extern "C" unsigned int GASValue_ToInt32(Val* a1, char* a2);  // 140d0dfc0
+extern "C" long long GFxTextDocView_GetLineText(char* a1, unsigned int a2, unsigned long long* a3);  // 140e4d950
+
+extern "C" void sub_140d8aa70(GASFnCall* self /* src: GUESS (medium) */) {
+    void* unk10 = (void*)self->ThisPtr;
+    if (!unk10) {
+        return;
+    }
+    if ((*(unsigned int (**)(void*))(*(char**)unk10 + 0x10))(unk10) != 4) {
+        return;
+    }
+
+    Struct_140d8aa70_v3* textField = (Struct_140d8aa70_v3*)(void*)self->ThisPtr;
+    if ((*(int*)(uint32_t*)&self->NArgs) < 1) {
+        return;
+    }
+
+    Val* v4 = GASFnCall_Arg(self, 0);
+    int lineIndex = GASValue_ToInt32(v4, (char*)(Struct_140d192f0*)self->Env);
+    if (lineIndex < 0) {
+        unsigned char* resultValue = ((unsigned char*)(uint64_t)self->Result);
+        GASValue_DropRefs((GASValue*)resultValue);
+        *resultValue = 0;
+        return;
+    }
+
+    unsigned long long plen = 0;
+    char** p7 = (char**)(textField ? (char*)&textField->unk80 : (char*)0x118ULL);
+    long long lineText = GFxTextDocView_GetLineText(*p7, lineIndex, &plen);
+    if (lineText) {
+        unsigned long long v15;
+        GString_ctor_fc9d0(&v15);
+        GString_AppendString_fde30(&v15, (void*)lineText, plen);
+
+        unsigned long long node = v15 & ~3ULL;
+        long long pool = ((Struct_140d8aa70_unkF0*)((Struct_140d192f0*)self->Env)->unkF0)->unk4F8;
+        GASStringNode* stringNode = (GASStringNode*)GASStringManager_CreateStringNode_0a130(pool, (char*)&((GString__DataDesc*)node)->Data[0], *(unsigned long long*)node & 0x7FFFFFFFFFFFFFFFULL);
+        ++stringNode->RefCount;
+
+        GASValue* stringResult = (GASValue*)(*(unsigned char**)(uint64_t*)&self->Result);
+        if (stringResult->T >= 5u) {
+            GASValue_DropRefs(stringResult);
+        }
+        stringResult->T = 5;
+        stringResult->unk08 = stringNode;
+
+        int rc = *(volatile int*)&stringNode->RefCount;
+        stringNode->RefCount = rc;
+        if (!rc) {
+            GASStringNode_ReleaseNode((Obj*)stringNode);
+        }
+
+        GString__DataDesc* p15 = (GString__DataDesc*)(v15 & ~3ULL);
+        if (_InterlockedExchangeAdd((volatile long*)(int*)&p15->RefCount, -1) == 1) {
+            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, p15);
+        }
+    } else {
+        char* pool = *(char**)&((Struct_140d8aa70_unkF0*)((Struct_140d192f0*)self->Env)->unkF0)->unk4F8;
+        Struct_140d0cbf0* constStringNode = (Struct_140d0cbf0*)GASStringManager_CreateConstStringNode(pool, &str_Empty_19, 0, 0);
+        ++constStringNode->unk10;
+
+        GASValue* emptyResult = (GASValue*)(*(unsigned char**)(uint64_t*)&self->Result);
+        if (emptyResult->T >= 5u) {
+            GASValue_DropRefs(emptyResult);
+        }
+        emptyResult->T = 5;
+        emptyResult->unk08 = constStringNode;
+
+        int rc = *(volatile int*)&constStringNode->unk10;
+        constStringNode->unk10 = rc;
+        if (!rc) {
+            GASStringNode_ReleaseNode((Obj*)constStringNode);
+        }
+    }
+}

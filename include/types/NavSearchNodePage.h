@@ -1,0 +1,41 @@
+// name: NavSearchNodePage  // src: GUESS (confidence: medium) (Haiku naming from its users' functions and variables); placeholder was Struct_1404ecf40
+// NavSearchNodePage -- a plain struct, found by its use: the same objects reach
+// variables of 2 functions; fields as the code accesses
+// them (unk<offset>), sizeof is the known prefix.
+// src: SHAPE (access shapes of 2 functions, 3 unified variables; no class identity)
+// First generated from CommonLib-based layout data; hand-maintained since
+#pragma once
+#include <stddef.h>
+#include <stdint.h>
+#include "types/_nested.h"
+
+
+struct NavSearchNodePage {
+    int64_t unk00;                            // 00  std::int64_t
+    uint64_t unk08;                           // 08  std::uint64_t
+    uint16_t unk10;                           // 10  std::uint16_t
+    unsigned char _pad_12[0x6];
+    float posX;                               // 18  // src: GUESS (confidence: medium) +0x18 (old: unk18)
+    float posY;                               // 1C  // src: GUESS (confidence: medium) +0x1C (old: unk1C)
+    float posZ;                               // 20  // src: GUESS (confidence: medium) +0x20 (old: unk20)
+    unsigned char _pad_24[0x1C];
+    uint64_t unk40;                           // 40  std::uint64_t
+    int64_t unk48;                            // 48  std::int64_t
+    int64_t unk50;                            // 50  std::int64_t
+    int64_t unk58;                            // 58  std::int64_t
+    unsigned char _pad_60[0xBFA0];
+    void* nextPage;                           // C000  // src: GUESS (confidence: medium) +0xC000 (old: unkC000)
+};
+
+static_assert(sizeof(NavSearchNodePage) == 0xC008, "NavSearchNodePage layout");
+static_assert(offsetof(NavSearchNodePage, unk00) == 0x00, "NavSearchNodePage layout");
+static_assert(offsetof(NavSearchNodePage, unk08) == 0x08, "NavSearchNodePage layout");
+static_assert(offsetof(NavSearchNodePage, unk10) == 0x10, "NavSearchNodePage layout");
+static_assert(offsetof(NavSearchNodePage, posX) == 0x18, "NavSearchNodePage layout");
+static_assert(offsetof(NavSearchNodePage, posY) == 0x1C, "NavSearchNodePage layout");
+static_assert(offsetof(NavSearchNodePage, posZ) == 0x20, "NavSearchNodePage layout");
+static_assert(offsetof(NavSearchNodePage, unk40) == 0x40, "NavSearchNodePage layout");
+static_assert(offsetof(NavSearchNodePage, unk48) == 0x48, "NavSearchNodePage layout");
+static_assert(offsetof(NavSearchNodePage, unk50) == 0x50, "NavSearchNodePage layout");
+static_assert(offsetof(NavSearchNodePage, unk58) == 0x58, "NavSearchNodePage layout");
+static_assert(offsetof(NavSearchNodePage, nextPage) == 0xC000, "NavSearchNodePage layout");

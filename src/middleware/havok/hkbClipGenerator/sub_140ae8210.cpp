@@ -1,0 +1,232 @@
+// name: hkbClipGenerator::Update  // src: COMMONLIB (vtable slot 0x5: void Update(const hkbContext& a_context, float a_timestep) override)
+// sub_140ae8210: hkbClipGenerator::update
+#include "types/IAnimationClipLoaderSingleton.h"
+#include "types/Struct_140ae8210.h"
+#include "types/hkbClipGenerator.h"
+#include <windows.h>
+#include <intrin.h>
+#include <math.h>
+#include <stdint.h>
+#include "types/hkaDefaultAnimationControl.h"
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140ae8210_arr: the fields this code uses; src: SHAPE (3 accesses, class not known)
+struct Struct_140ae8210_arr {
+    unsigned char _pad_0[0x4];
+    float unk04;                        // 04
+    float unk08;                        // 08
+};
+}
+
+namespace {
+// Struct_140ae8210_p88: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140ae8210_p88 {
+    unsigned char _pad_0[0x10];
+    float unk10;  // 10
+    unsigned char _pad_14[0x48];
+    float unk5C;  // 5C
+};
+static_assert(sizeof(Struct_140ae8210_p88) == 0x60, "Struct_140ae8210_p88 layout");
+}
+
+namespace {
+// Struct_140ae8210_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140ae8210_a1 {
+    unsigned char _pad_0[0xC0];
+    unsigned char unkC0[0x10];          // C0  src: SHAPE (embedded object: address only)
+    unsigned char unkD0[0x8];           // D0  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140ae8210_a1) == 0xD8, "Struct_140ae8210_a1 layout");
+}
+
+namespace {
+// Struct_140ae8210_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140ae8210_unk00 {
+    unsigned char _pad_0[0x80];
+    void* unk80;  // 80
+};
+static_assert(sizeof(Struct_140ae8210_unk00) == 0x88, "Struct_140ae8210_unk00 layout");
+}
+
+namespace {
+// Struct_140ae8210_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140ae8210_cur {
+    char* unk00;                        // 00
+    unsigned int unk08;                 // 08
+    unsigned char _pad_C[0x4];
+    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140ae8210_cur) == 0x18, "Struct_140ae8210_cur layout");
+}
+
+namespace {
+// Struct_140ae8210_cur2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140ae8210_cur2 {
+    char* unk00;                        // 00
+    unsigned int unk08;                 // 08
+    unsigned char _pad_C[0x4];
+    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140ae8210_cur2) == 0x18, "Struct_140ae8210_cur2 layout");
+}
+
+namespace {
+// Struct_140ae8210_tls: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140ae8210_tls {
+    unsigned char _pad_0[0x8];
+    unsigned long long unk08;  // 08
+    unsigned char _pad_10[0x8];
+    unsigned long long unk18;  // 18
+};
+static_assert(sizeof(Struct_140ae8210_tls) == 0x20, "Struct_140ae8210_tls layout");
+}
+
+namespace {
+// Struct_140ae8210_tls2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140ae8210_tls2 {
+    unsigned char _pad_0[0x8];
+    unsigned long long unk08;  // 08
+    unsigned char _pad_10[0x8];
+    unsigned long long unk18;  // 18
+};
+static_assert(sizeof(Struct_140ae8210_tls2) == 0x20, "Struct_140ae8210_tls2 layout");
+}
+
+extern "C" unsigned int DAT_14325a8e0;
+extern "C" void* DAT_14325bb90;
+extern "C" char str_1419e3638[];
+extern "C" char DAT_1419c09c0[];
+
+extern "C" void* hkbClipGenerator_activateInternal(void* a1);  // 140aeb420
+
+extern "C" void sub_140ae8210(hkbClipGenerator* a1 /* src: LE_MAP */, Struct_140ae8210* a2, float a3) {
+    hkbClipGenerator* const self_ = a1;
+    Struct_140ae8210_tls* tls = (Struct_140ae8210_tls*)TlsGetValue(hkMonitorStream_m_instance);
+    Struct_140ae8210_cur* cur = (Struct_140ae8210_cur*)tls->unk08;
+    if ((uint64_t)cur < tls->unk18) {
+        cur->unk00 = str_1419e3638;
+        uint64_t tsc = __rdtsc();
+        cur->unk08 = tsc;
+        tls->unk08 = (uint64_t)&cur->unk10;
+    }
+
+    if (self_->userData == 8) {
+        void* g = IAnimationClipLoaderSingleton_pInstance;
+        if (!g || ((IAnimationClipLoaderSingleton*)g)->Load(a2, a1, 0)) {
+            self_->Activate(a2);
+        }
+    }
+
+    float speed = self_->playbackSpeed;
+    if (fabsf(speed) < 0.001f) {
+        self_->playbackSpeed = (speed > 0.0f) ? 0.001f : -0.001f;
+    }
+
+    self_->animationControl->localTime = a1->localTime;
+
+    if (*(char*)&self_->atEnd != 0 && self_->mode != 0) {
+        hkbClipGenerator_activateInternal(a1);
+    }
+
+    int i = 0;
+    if ((char)self_->mode == 2) {
+        float t = self_->userControlledTimeFraction;
+        if (t < 0.0f) {
+            *(int*)&a1->userControlledTimeFraction = 0;
+        } else if (t > 1.0f) {
+            *(uint32_t*)&a1->userControlledTimeFraction = 0x3f800000;
+        }
+    }
+
+    self_->sub_140aeb5c0();
+
+    unsigned int v32;
+    float v33;
+    char v35;
+    float v36;
+    self_->sub_140aea1b0(a3, &v33, &v36, &v32, (bool*)&v35);
+
+    if (*(char*)&self_->atEnd == 0) {
+        float t = v36;
+        Struct_140ae8210_p88* p88 = (Struct_140ae8210_p88*)self_->animationControl;
+        self_->localTime = t;
+        p88->unk10 = t;
+    }
+
+    float t0 = v33;
+    __m128 v34[3];
+    self_->sub_140aea3c0((char*)a2, t0, v36, v32, (char*)v34);
+
+    __m128 m0 = v34[0];
+    __m128 m1 = v34[1];
+    *(__m128*)&a1->extractedMotion = m0;
+    __m128 m2 = v34[2];
+    *(__m128*)((Struct_140ae8210_a1*)a1)->unkD0 = m2;
+    *(__m128*)((Struct_140ae8210_a1*)a1)->unkC0 = m1;
+
+    if (*(char*)&self_->atEnd == 0) {
+        *(char*)&self_->atEnd = v35;
+        void* ctx = a2->unk18;
+        if (!ctx) {
+            ctx = ((Struct_140ae8210_unk00*)a2->unk00)->unk80;
+        }
+        self_->sub_140ae9b60(t0, v36, v32, (long long)ctx, (long long)a2);
+        if (v32 & 1) {
+            if ((char)self_->mode == 2) {
+                goto done;
+            }
+            *(char*)&self_->pingPongBackward = (*(char*)&self_->pingPongBackward == 0);
+        }
+    }
+
+    if ((char)self_->mode != 2) {
+        Struct_140ae8210_p88* p88 = (Struct_140ae8210_p88*)self_->animationControl;
+        float delta = a3 * p88->unk5C;
+        void* ctx = a2->unk18;
+        if (!ctx) {
+            ctx = ((Struct_140ae8210_unk00*)a2->unk00)->unk80;
+        }
+        float curTime = self_->time;
+        self_->sub_140ae9d30(curTime, curTime + delta, ctx, (char**)a2);
+        self_->time = delta + self_->time;
+
+        if (self_->echos.size > 0) {
+            int64_t off = 0;
+            do {
+                char* arr = (char*)self_->echos.data;
+                float val = (a3 * ((Struct_140ae8210_arr*)((char*)arr + off))->unk08) + ((Struct_140ae8210_arr*)((char*)arr + off))->unk04;
+                ((Struct_140ae8210_arr*)((char*)arr + off))->unk04 = val;
+                if (val <= 0.0f) {
+                    --self_->echos.size;
+                    int rem = (self_->echos.size - i) << 4;
+                    uint64_t* dst = (uint64_t*)((char*)self_->echos.data + off);
+                    if (rem > 0) {
+                        uint64_t cnt = ((unsigned int)(rem - 1) >> 3) + 1;
+                        do {
+                            *dst = dst[2];
+                            ++dst;
+                            --cnt;
+                        } while (cnt);
+                    }
+                    --i;
+                    off -= 0x10;
+                }
+                ++i;
+                off += 0x10;
+            } while (i < self_->echos.size);
+        }
+    }
+
+done:
+    a1->previousUserControlledTimeFraction = a1->userControlledTimeFraction;
+
+    Struct_140ae8210_tls2* tls2 = (Struct_140ae8210_tls2*)TlsGetValue(hkMonitorStream_m_instance);
+    Struct_140ae8210_cur2* cur2 = (Struct_140ae8210_cur2*)tls2->unk08;
+    if ((uint64_t)cur2 < tls2->unk18) {
+        cur2->unk00 = str_Et;
+        uint64_t tsc2 = __rdtsc();
+        cur2->unk08 = tsc2;
+        tls2->unk08 = (uint64_t)&cur2->unk10;
+    }
+}

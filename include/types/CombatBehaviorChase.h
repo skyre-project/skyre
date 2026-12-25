@@ -1,0 +1,23 @@
+// CombatBehaviorChase -- the class owns functions of the original (names from its link map / debug information); its members are known in part (below)
+// Declares the methods of src/game/ai/combat/CombatBehaviorChase.cpp;
+// keep it in step with the class file.
+#pragma once
+#include <stddef.h>
+#include <stdint.h>
+#include "skd.h"
+
+struct BGSSaveGameBuffer;  // classhdr: method type
+struct BGSLoadGameBuffer;  // classhdr: method type
+struct CombatBehaviorChase {
+    SKD_METHOD void Enter();                            // sub_140897b80
+    SKD_METHOD void Update();                           // sub_1408980d0
+    SKD_METHOD void SaveGame(BGSSaveGameBuffer* stream /* src: GUESS (medium) */); // sub_140898370
+    SKD_METHOD __int64 LoadGame(BGSLoadGameBuffer* source /* src: GUESS (low) */); // sub_1408983c0
+
+    // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
+    void* unk00;                             // 00
+    void* targetLocationSearch;              // 08  // src: FO4_PDB (confidence: medium) (CombatBehaviorChase::spTargetLocationSearch)
+    void* targetLocationSearchResult;        // 10  // src: FO4_PDB (confidence: medium) (CombatBehaviorChase::spTargetLocationSearchResult)
+    void* unk18;                             // 18
+};
+static_assert(offsetof(CombatBehaviorChase, unk18) == 0x18, "CombatBehaviorChase layout");

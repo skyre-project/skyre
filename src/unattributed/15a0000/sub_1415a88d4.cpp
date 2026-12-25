@@ -1,0 +1,16 @@
+// name: __GSHandlerCheck  // src: GUESS (confidence: high) (MSVC /GS exception handler stub; forwards a4+0x38 to the common checker and returns 1)
+// __GSHandlerCheck: forwards (a2, a4, *(a4+0x38)) to __GSHandlerCheckCommon and returns 1.
+#include "types/Struct_1415a88d4.h"
+struct Opaque_1415a88d4_a2;
+
+// Opaque_1415a88d4_a1: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_1415a88d4_a1;
+
+// Opaque_1415a88d4_a3: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_1415a88d4_a3;
+extern "C" void crt_GSHandlerCheckCommon(void* a, Struct_1415a88d4* b, void* c);  // 1415a88f4
+
+extern "C" int sub_1415a88d4(Opaque_1415a88d4_a1* a1, Opaque_1415a88d4_a2* a2, Opaque_1415a88d4_a3* a3, Struct_1415a88d4* a4) {
+    crt_GSHandlerCheckCommon(a2, a4, a4->unk38);
+    return 1;
+}

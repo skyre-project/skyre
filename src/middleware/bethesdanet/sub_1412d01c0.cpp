@@ -1,0 +1,19 @@
+// name: bnet::OwnedPointer::OwnedPointer_Checked_1412d01c0  // src: GUESS (confidence: high) (stores object and deleter; asserts that an object has a deleter)
+// sub_1412d01c0: construct unique-ptr pair {m_ptr=a2, m_deleter=a3}; assert no deleter with null pointer, then debugbreak.
+#include <intrin.h>
+
+extern "C" char bnet_ReportAssert(void* a, void* b, void* c, unsigned d);  // 14128e9d0
+extern "C" char DAT_141acd3e0[];
+extern "C" char DAT_141acd460[];
+extern "C" char DAT_141acd488[];
+
+extern "C" __int64* sub_1412d01c0(__int64* self, __int64 a2, __int64 a3) {
+    *self = a2;
+    self[1] = a3;
+    if (a2 && !a3 &&
+        bnet_ReportAssert(DAT_141acd3e0, DAT_141acd460, DAT_141acd488,
+                          (unsigned)a3 + 0x6b)) {
+        __debugbreak();
+    }
+    return self;
+}

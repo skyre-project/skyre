@@ -1,0 +1,199 @@
+// name: MarketplaceContent::GatherUniqueContent  // src: GUESS (confidence: medium) (walks an in-order red-black tree color byte +0x19, builds 0x170 records, appends only name-unique en)
+// sub_14058ce10: walk registry node tree, build 0x170 records, append those whose name is not already in vector a1
+#include <windows.h>
+#include <string.h>
+#include <stdint.h>
+#include "global_names.h"  // global names
+struct MarketplaceContent;
+
+namespace {
+// Struct_14058ce10_d: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
+struct Struct_14058ce10_d {
+    unsigned char _pad_0[0x80];
+    char* unk80;  // 80
+    unsigned char _pad_88[0xE8];
+};
+static_assert(sizeof(Struct_14058ce10_d) == 0x170, "Struct_14058ce10_d layout");
+}
+
+namespace {
+struct Struct_14058ce10_it;
+}
+namespace {
+struct Struct_14058ce10_reg;
+}
+namespace {
+// Struct_14058ce10_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14058ce10_node {
+    unsigned char _pad_0[0x8];
+    Struct_14058ce10_it* unk08;         // 08
+    char* unk10;                        // 10
+    unsigned char _pad_18[0x28];
+    Struct_14058ce10_reg* unk40;  // 40
+};
+static_assert(sizeof(Struct_14058ce10_node) == 0x48, "Struct_14058ce10_node layout");
+}
+
+// Opaque_14058ce10_arg3: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_14058ce10_arg3;
+
+// Opaque_14058ce10_arg4: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_14058ce10_arg4;
+
+namespace {
+// Struct_14058ce10_reg: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14058ce10_reg {
+    unsigned char _pad_0[0x20];
+    void* unk20;  // 20
+};
+static_assert(sizeof(Struct_14058ce10_reg) == 0x28, "Struct_14058ce10_reg layout");
+}
+
+namespace {
+// Struct_14058ce10_records: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_14058ce10_records {
+    Struct_14058ce10_d* unk00;          // 00
+    long long unk08;                    // 08
+    long long unk10;                    // 10
+};
+static_assert(sizeof(Struct_14058ce10_records) == 0x18, "Struct_14058ce10_records layout");
+}
+
+namespace {
+// Struct_14058ce10_it_unk00: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_14058ce10_it::unk00; class not known)
+struct Struct_14058ce10_it_unk00 {
+    unsigned char _pad_0[0x19];
+    unsigned char unk19[0x7];  // 19  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_14058ce10_it_unk00) == 0x20, "Struct_14058ce10_it_unk00 layout");
+}
+
+namespace {
+// Struct_14058ce10_it: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_14058ce10_it {
+    Struct_14058ce10_it_unk00* unk00;   // 00
+    void* unk08;                        // 08
+    void* unk10;                        // 10
+    unsigned char _pad_18[0x1];
+    char unk19;  // 19
+    unsigned char _pad_1A[0x6];
+};
+static_assert(sizeof(Struct_14058ce10_it) == 0x20, "Struct_14058ce10_it layout");
+}
+
+struct BSStr {
+    char* p;
+    int len;
+};
+struct Vec;
+
+extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
+extern "C" char* vector_Emplace_reallocate_1de30(void* v, MarketplaceContent* where, MarketplaceContent* val);  // 14011de30
+extern "C" char* sub_14011e4b0(MarketplaceContent* self, const char* src);
+extern "C" void MarketplaceContent_dtor_bdb80(MarketplaceContent* self) noexcept;  // 1415bdb80
+extern "C" void* MarketplaceContent_ctor_bde20(char* p1, long long* p2, void* p3, void* p4);  // 1415bde20
+extern "C" bool sub_1415bd060(void* a1);
+extern "C" char DAT_141b58020[];
+// Sentinel head node of the registry's in-order tree; the walk stops when it is reached again.
+extern "C" char* DAT_143210e88;
+
+namespace {
+struct Rec {
+    char d[0x170];
+    __forceinline ~Rec() { MarketplaceContent_dtor_bdb80((MarketplaceContent*)d); }
+};
+}
+
+extern "C" long long sub_14058ce10(Struct_14058ce10_records* records /* src: GUESS (medium) */) {
+    Struct_14058ce10_it* it;  // src: GUESS (medium)
+    Struct_14058ce10_node* node;  // src: GUESS (medium)
+    char* nextLeft;  // src: GUESS (low)
+    char dupFound;  // src: GUESS (medium)
+    Struct_14058ce10_d* recIt;  // src: GUESS (medium)
+    char* recEnd;  // src: GUESS (medium)
+    const char* prevName;  // src: GUESS (medium)
+    const char* curName;  // src: GUESS (medium)
+    const char* cmpName;  // src: GUESS (medium)
+    int cmpRes;  // src: GUESS (medium)
+
+    it = (Struct_14058ce10_it*)g_pNode;
+    node = (Struct_14058ce10_node*)*(char**)g_pNode;
+    if ((char*)node == g_pNode)
+        return (long long)it;
+
+    do {
+        {
+            Rec rec;
+            Struct_14058ce10_reg* reg = node->unk40;  // src: GUESS (medium)
+            const char* name = str_Empty_19;  // src: GUESS (medium)
+            if (reg->unk20)
+                name = (const char*)reg->unk20;
+            struct {
+                BSStr a;
+                unsigned b;
+            } nameStr_s = {};  // BSString {data, len|cap}: one object (callee reads +8..+0xb)
+            BSStr& nameStr = nameStr_s.a;  // src: GUESS (medium)
+            nameStr.p = 0;
+            nameStr.len = 0;
+            BSString_Set_0d710(&nameStr, name, 0);
+            Opaque_14058ce10_arg3* arg3;  // src: GUESS (low)
+            Opaque_14058ce10_arg4* arg4;  // src: GUESS (low)
+            MarketplaceContent_ctor_bde20(rec.d, (long long*)&nameStr, arg3, arg4);
+            if (sub_1415bd060(rec.d) && rec.d[0xD5]) {
+                dupFound = 0;
+                recIt = records->unk00;
+                recEnd = (char*)records->unk08;
+                if ((char*)recIt != recEnd) {
+                    prevName = ((Struct_14058ce10_d*)rec.d)->unk80;
+                    do {
+                        curName = str_Empty_19;
+                        if (recIt->unk80)
+                            curName = recIt->unk80;
+                        cmpName = str_Empty_19;
+                        if (prevName)
+                            cmpName = prevName;
+                        if (!curName) {
+                            if (!prevName)
+                                dupFound = 1;
+                        } else {
+                            cmpRes = _stricmp(cmpName, curName);
+                            prevName = ((Struct_14058ce10_d*)rec.d)->unk80;
+                            if (!cmpRes)
+                                dupFound = 1;
+                        }
+                        ++recIt;
+                        recEnd = (char*)records->unk08;
+                    } while ((char*)recIt != recEnd);
+                }
+                if (!dupFound) {
+                    if ((char*)records->unk10 == recEnd) {
+                        vector_Emplace_reallocate_1de30(records, (MarketplaceContent*)recEnd, (MarketplaceContent*)rec.d);
+                    } else {
+                        sub_14011e4b0((MarketplaceContent*)recEnd, rec.d);
+                        records->unk08 += 0x170;
+                    }
+                }
+            }
+        }
+        it = (Struct_14058ce10_it*)node->unk10;
+        if (it->unk19) {
+            for (it = node->unk08; !it->unk19; it = (Struct_14058ce10_it*)it->unk08) {
+                if ((char*)node != (char*)it->unk10)
+                    break;
+                node = (Struct_14058ce10_node*)it;
+            }
+            node = (Struct_14058ce10_node*)it;
+        } else {
+            node = (Struct_14058ce10_node*)node->unk10;
+            nextLeft = (char*)it->unk00;
+            if (!*(char*)&it->unk00->unk19) {
+                do {
+                    node = (Struct_14058ce10_node*)nextLeft;
+                    it = (Struct_14058ce10_it*)*(char**)nextLeft;
+                    nextLeft = (char*)it->unk00;
+                } while (!it->unk19);
+            }
+        }
+    } while ((char*)node != g_pNode);
+    return (long long)it;
+}

@@ -1,0 +1,69 @@
+// name: GFxLoadXMLTask::GFxLoadXMLTask  // src: GUESS (confidence: high) (constructor: sets the vtables of GFxTask and then GFxLoadXMLTask (141a2ad88) and stores the arguments)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_140d3e530: GRefCountImplCore-derived object init (vptr chain, add-ref a2, copy a5+0x20 with add-ref, release a5)
+#include <windows.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140d3e530_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140d3e530_a1 {
+    unsigned long long unk00;           // 00
+    unsigned int unk08;                 // 08
+    unsigned char _pad_C[0x4];
+    unsigned int unk10;                 // 10
+    unsigned int unk14;                 // 14
+    void* unk18;                        // 18
+    unsigned long long unk20;           // 20
+    unsigned long long unk28;           // 28
+    void* unk30;                        // 30
+    unsigned int unk38;                 // 38
+    unsigned char _pad_3C[0x4];
+};
+static_assert(sizeof(Struct_140d3e530_a1) == 0x40, "Struct_140d3e530_a1 layout");
+}
+
+namespace {
+// Struct_140d3e530_a5: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140d3e530_a5 {
+    unsigned char _pad_0[0x20];
+    void* unk20;  // 20
+};
+static_assert(sizeof(Struct_140d3e530_a5) == 0x28, "Struct_140d3e530_a5 layout");
+}
+
+extern "C" char DAT_1418ef390[];
+extern "C" char DAT_141a2aa40[];
+extern "C" char DAT_141a2ad88[];
+
+extern "C" void RefCountImpl_AddRef(void* p);  // 140cf31e0
+extern "C" void RefCountImpl_Release(void* p);  // 140cf3250
+extern "C" unsigned long long* GString_ctor_fc640(unsigned long long* self, unsigned long long* src);  // 140cfc640
+extern "C" void GASValue_dtor(char* a);  // 140d0be30
+
+extern "C" char* sub_140d3e530(Struct_140d3e530_a1* self, char* pls /* src: GUESS (medium) */, unsigned long long* level0Path /* src: GUESS (medium) */, unsigned long long* url /* src: GUESS (medium) */, Struct_140d3e530_a5* xmlholder /* src: GUESS (medium) */) {
+    char* unk20;
+    char* oldHolder;
+    self->unk10 = 0x20001;
+    *(void* volatile*)&self->unk00 = GRefCountImplCore_vftable;
+    *(void* volatile*)&self->unk00 = DAT_141a2aa40;
+    *(void* volatile*)&self->unk00 = DAT_141a2ad88;
+    self->unk08 = 1;
+    self->unk14 = 0;
+    if (pls)
+        RefCountImpl_AddRef(pls);
+    self->unk18 = pls;
+    GString_ctor_fc640(&self->unk20, level0Path);
+    GString_ctor_fc640(&self->unk28, url);
+    unk20 = (char*)xmlholder->unk20;
+    if (unk20) {
+        RefCountImpl_AddRef(unk20);
+        unk20 = (char*)xmlholder->unk20;
+    }
+    self->unk30 = unk20;
+    self->unk38 = 0;
+    oldHolder = (char*)xmlholder->unk20;
+    if (oldHolder)
+        RefCountImpl_Release(oldHolder);
+    GASValue_dtor((char*)xmlholder);
+    return (char*)self;
+}

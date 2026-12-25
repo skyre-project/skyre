@@ -1,0 +1,162 @@
+// name: hkpTransformCollapseUtil::transformTransformShape  // src: HAVOK_SDK (the callees / constants / strings it shares with a function of a neighbour's object 0.364, 3 matched callees agree; declared static hkpShape const * hkpTransformCollapseUtil::transformTransformShape(hkpShape const *,hkTransform const &))
+// sub_141101cc0: wraps or simplifies a Havok hkpShape with a transform (hkTransform)
+#include "types/hkMemoryAllocator.h"
+#include "types/hkpShape.h"
+#include <windows.h>
+#include <intrin.h>
+#include "types/hkpConvexTransformShapeBase.h"
+#include "global_names.h"  // global names
+#include "types/hkpConvexTranslateShape.h"
+
+namespace {
+// Struct_141101cc0_a1_2: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_141101cc0_a1_2 {
+    unsigned char _pad_0[0x40];
+    unsigned char unk40[0x10];          // 40  src: SHAPE (embedded object: address only)
+    unsigned char unk50[0x8];           // 50  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_141101cc0_a1_2) == 0x58, "Struct_141101cc0_a1_2 layout");
+}
+
+namespace {
+// Struct_141101cc0_child: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_141101cc0_child {
+    unsigned char _pad_0[0x20];
+    float unk20;  // 20
+};
+static_assert(sizeof(Struct_141101cc0_child) == 0x24, "Struct_141101cc0_child layout");
+}
+
+namespace {
+// Struct_141101cc0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_141101cc0_p {
+    unsigned char _pad_0[0x38];
+    int unk38;  // 38
+    unsigned char _pad_3C[0x4];
+    unsigned char unk40[0x8];  // 40  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_141101cc0_p) == 0x48, "Struct_141101cc0_p layout");
+}
+
+namespace {
+// Struct_141101cc0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_141101cc0_unk00 {
+    unsigned char _pad_0[0x28];
+    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_141101cc0_unk00) == 0x30, "Struct_141101cc0_unk00 layout");
+}
+
+namespace {
+// Struct_141101cc0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_141101cc0_a1 {
+    Struct_141101cc0_unk00* unk00;  // 00
+    unsigned char _pad_8[0x10];
+    int unk18;  // 18
+    unsigned char _pad_1C[0xC];
+    void* unk28;                        // 28
+    Struct_141101cc0_child* unk30;      // 30
+};
+static_assert(sizeof(Struct_141101cc0_a1) == 0x38, "Struct_141101cc0_a1 layout");
+}
+
+extern "C" void hkReferencedObject_AddReference(char* obj);  // 140aa26b0
+extern "C" bool* hkTransform_isApproximatelyEqual(__m128* a1, bool* a2, __m128* a3, float a4);  // 140aa42b0
+extern "C" void hkTransform_setMul(void* a1, const void* a2, const void* a3);  // 140aa43a0
+extern "C" bool* hkMatrix3_isApproximatelyEqual(__m128* a1, bool* a2, __m128* a3, float a4);  // 140aaaa50
+extern "C" hkpConvexTransformShapeBase* hkpConvexTransformShapeBase_ctor(char* a1, int a2, float a3, char* a4, int a5);  // 140b37830
+extern "C" void* hkpConvexTransformShape_ctor(void* a1, void* a2, void* a3, int a4);  // 140b41880
+extern "C" char* hkpTransformShape_ctor(char* a1, void* a2, void* a3);  // 140b46670
+
+extern "C" __m128 DAT_1418ea7a0;
+extern "C" char vtbl_1419e9fa8[];
+extern "C" float DAT_141b5bdc4;
+extern "C" unsigned int DAT_14325a844;
+extern "C" __m128 DAT_14325a850[];
+
+namespace {
+
+struct HkTransform {
+    __m128 col0;
+    __m128 col1;
+    __m128 col2;
+    __m128 translation;
+};
+
+__forceinline char* hkThreadAlloc(int size) {
+    void** tls = (void**)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    hkMemoryAllocator* mem = (hkMemoryAllocator*)tls[11];
+    char* p = (char*)mem->blockAlloc(size);
+    *(unsigned short*)&((hkpConvexTranslateShape*)p)->memSizeAndFlags = size;
+    return p;
+}
+
+}  // namespace
+
+extern "C" hkpShape* sub_141101cc0(Struct_141101cc0_a1* a1, __m128* a2) {
+    bool isIdent;
+    float eps = kFloat_0p001;
+    if (*hkTransform_isApproximatelyEqual(a2, &isIdent, hkTransformIdentity, eps)) {
+        hkReferencedObject_AddReference((char*)a1);
+        return (hkpShape*)a1;
+    }
+
+    HkTransform t1;
+    HkTransform t2;
+
+    switch (a1->unk18) {
+    case 0xB: {
+        if (!*hkMatrix3_isApproximatelyEqual(a2, &isIdent, hkTransformIdentity, eps))
+            break;
+        __m128 zero = _mm_setzero_ps();
+        t1.col0 = zero;
+        t1.col1 = zero;
+        t1.col2 = zero;
+        t1.translation = *(__m128*)((Struct_141101cc0_a1_2*)a1)->unk40;
+        unsigned int one = 0x3F800000;
+        *(unsigned int*)&t1.col0 = one;
+        *((unsigned int*)&t1.col1 + 1) = one;
+        *((unsigned int*)&t1.col2 + 2) = one;
+        hkTransform_setMul(&t2, a2, &t1);
+        if (*hkTransform_isApproximatelyEqual((__m128*)&t2, &isIdent, hkTransformIdentity, eps)) {
+            char* child = (char*)a1->unk30;
+            hkReferencedObject_AddReference(child);
+            return (hkpShape*)child;
+        }
+        Struct_141101cc0_p* p = (Struct_141101cc0_p*)hkThreadAlloc(0x50);
+        Struct_141101cc0_child* child = a1->unk30;
+        hkpConvexTransformShapeBase_ctor((char*)p, 0xB, child->unk20, (char*)child, 1);
+        *(void**)p = vtbl_1419e9fa8;
+        *(__m128*)p->unk40 = _mm_and_ps(t2.translation, kMask_FFF0);
+        p->unk38 = 0;
+        return (hkpShape*)p;
+    }
+    case 0xC: {
+        hkTransform_setMul(&t1, a2, ((Struct_141101cc0_a1_2*)a1)->unk40);
+        if (*hkTransform_isApproximatelyEqual((__m128*)&t1, &isIdent, hkTransformIdentity, eps)) {
+            char* child = (char*)a1->unk30;
+            hkReferencedObject_AddReference(child);
+            return (hkpShape*)child;
+        }
+        char* p = hkThreadAlloc(0x80);
+        return (hkpShape*)hkpConvexTransformShape_ctor(p, a1->unk30, &t1, 1);
+    }
+    case 0xF: {
+        hkTransform_setMul(&t1, a2, ((Struct_141101cc0_a1_2*)a1)->unk50);
+        if (*hkTransform_isApproximatelyEqual((__m128*)&t1, &isIdent, hkTransformIdentity, eps)) {
+            char* child = (char*)a1->unk28;
+            hkReferencedObject_AddReference(child);
+            return (hkpShape*)child;
+        }
+        char* p = hkThreadAlloc(0x90);
+        return (hkpShape*)hkpTransformShape_ctor(p, a1->unk28, &t1);
+    }
+    }
+
+    if ((*(bool (**)(char*))(a1->unk00)->unk28)((char*)a1)) {
+        char* p = hkThreadAlloc(0x80);
+        return (hkpShape*)hkpConvexTransformShape_ctor(p, a1, a2, 1);
+    }
+    char* p = hkThreadAlloc(0x90);
+    return (hkpShape*)hkpTransformShape_ctor(p, a1, a2);
+}

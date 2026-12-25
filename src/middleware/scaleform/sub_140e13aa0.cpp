@@ -1,0 +1,32 @@
+// name: GThread::~GThread  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.892, 1 matched callees agree; declared GThread::~GThread(void))
+// sub_140e13aa0: object dtor - reset vtables, CloseHandle(+0x48) if set, tail-call base dtor sub_140d74ab0.
+#include "types/GThread.h"
+
+namespace {
+// Struct_140e13aa0_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140e13aa0_p {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x10];
+    void* unk18;  // 18
+    unsigned char _pad_20[0x28];
+    void* unk48;  // 48
+};
+static_assert(sizeof(Struct_140e13aa0_p) == 0x50, "Struct_140e13aa0_p layout");
+}
+extern "C" char DAT_141a3dc80[];
+extern "C" char DAT_141a3dcb8[];
+extern "C" char DAT_141a2d350[];
+extern "C" void GWaitable_dtor(void*);  // 140d74ab0
+extern "C" __declspec(dllimport) int CloseHandle(void*);
+
+extern "C" void sub_140e13aa0(GThread* self) {
+    Struct_140e13aa0_p* p = (Struct_140e13aa0_p*)self;
+    p->unk00 = DAT_141a3dc80;
+    p->unk18 = DAT_141a3dcb8;
+    void* h = p->unk48;
+    if (h)
+        CloseHandle(h);
+    p->unk48 = 0;
+    p->unk18 = DAT_141a2d350;
+    GWaitable_dtor(self);
+}

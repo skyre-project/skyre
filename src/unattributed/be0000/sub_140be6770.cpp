@@ -1,0 +1,127 @@
+// name: BSScatterTable::Resize  // src: GUESS (confidence: medium) (doubles capacity, reinserts live entries via chain links, frees old array; called from InsertOrUpdat)
+// sub_140be6770 -- hash-table grow/rehash (scatter table, 0x18-byte entries, chain link at +0x10).
+// Doubles capacity (min 8), re-inserts every live entry using coalesced-chain collision handling, frees the old array.
+#include "types/_nested.h"
+struct ScrapHeap;
+
+namespace {
+// Struct_140be6770_newEntries: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140be6770_newEntries {
+    unsigned char _pad_0[0x10];
+    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140be6770_newEntries) == 0x18, "Struct_140be6770_newEntries layout");
+}
+
+namespace {
+// Struct_140be6770_cursor: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140be6770_cursor {
+    unsigned char _pad_0[0x18];
+    unsigned long long unk18;  // 18
+};
+static_assert(sizeof(Struct_140be6770_cursor) == 0x20, "Struct_140be6770_cursor layout");
+}
+
+namespace {
+// Struct_140be6770_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140be6770_slot {
+    long long unk00;  // 00
+    unsigned char _pad_8[0x8];
+    unsigned long long unk10;  // 10
+};
+static_assert(sizeof(Struct_140be6770_slot) == 0x18, "Struct_140be6770_slot layout");
+}
+extern "C" unsigned long long* ScrapHeap_Allocate(ScrapHeap*, unsigned long long, unsigned long long);  // 140cdf660
+extern "C" void ScrapHeap_Deallocate(ScrapHeap*, void*);  // 140cdfc60
+extern "C" unsigned long long BSCRC32_CRC_8Bytes(void*, unsigned long long);  // 140ce25f0
+extern "C" __declspec(dllimport) int* __cdecl _errno(void);
+extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
+namespace {
+struct Ent {
+    char b[0x18];
+};
+}
+#define NEXTOF(p) (*(unsigned long long*)((char*)(p) + 0x10))
+extern "C" void sub_140be6770(clib::BSTScatterTableBody* table /* src: GUESS (medium) */) {
+    int oldCapacity = table->capacity;  // src: GUESS (medium)
+    char* oldEntries = (char*)table->entries;  // src: GUESS (medium)
+    unsigned long long newCap = (unsigned)(oldCapacity * 2);  // src: GUESS (medium)
+    if (oldCapacity == 0) newCap = 8;  // minimum capacity
+    int newCapInt = newCap;  // src: GUESS (medium)
+    Struct_140be6770_newEntries* newEntries = (Struct_140be6770_newEntries*)ScrapHeap_Allocate((ScrapHeap*)table->allocPad, newCap * 0x18, 8);  // src: GUESS (medium)
+    table->entries = newEntries;
+    table->capacity = newCapInt;
+    table->free = newCapInt;
+    table->good = newCapInt;
+    if (newEntries != 0 && newCapInt != 0) {
+        Struct_140be6770_cursor* cursor = (Struct_140be6770_cursor*)&newEntries->unk10;  // src: GUESS (medium)
+        do {
+            *(unsigned long long*)cursor = 0;
+            cursor = (Struct_140be6770_cursor*)&cursor->unk18;
+            newCap = (unsigned)((int)newCap - 1);
+        } while ((unsigned)newCap != 0);
+    }
+    if (oldEntries == 0) return;
+    char* oldEnt = oldEntries;  // src: GUESS (medium)
+    while (oldCapacity != 0) {
+        oldCapacity = oldCapacity - 1;
+        if (NEXTOF(oldEnt) != 0) {
+            unsigned hashOut[2];  // src: GUESS (medium)
+            BSCRC32_CRC_8Bytes(hashOut, *(long long*)oldEnt);
+            char* entries = (char*)table->entries;  // src: GUESS (medium)
+            if (entries != 0) {
+                unsigned capMask = table->capacity - 1u;  // src: GUESS (medium)
+                Struct_140be6770_slot* slot = (Struct_140be6770_slot*)(entries + (unsigned long long)(capMask & hashOut[0]) * 0x18);  // src: GUESS (medium)
+                if (slot->unk10 == 0) {
+                    *(Ent*)slot = *(Ent*)oldEnt;
+                    slot->unk10 = (unsigned long long)table->sentinel;
+                    table->free = table->free - 1;
+                } else {
+                    char* freeSlot = 0;  // src: GUESS (medium)
+                    if (table->free != 0) {
+                        unsigned freeIdx = table->good;  // src: GUESS (medium)
+                        char* prev = 0;  // src: GUESS (medium)
+                        do {
+                            freeIdx = (freeIdx - 1) & capMask;
+                            table->good = freeIdx;
+                            freeSlot = entries + (unsigned long long)freeIdx * 0x18;
+                            if (NEXTOF(freeSlot) != 0) freeSlot = prev;
+                            prev = freeSlot;
+                        } while (freeSlot == 0);
+                        table->free = table->free - 1;
+                    }
+                    unsigned homeHashOut[2];  // src: GUESS (medium)
+                    BSCRC32_CRC_8Bytes(homeHashOut, slot->unk00);
+                    char* home = entries + (unsigned long long)((table->capacity - 1u) & homeHashOut[0]) * 0x18;  // src: GUESS (medium)
+                    if ((char*)slot == home) {
+                        if (freeSlot == 0) {
+                            *_errno() = 0x16;
+                            _invalid_parameter_noinfo();
+                        } else {
+                            *(Ent*)freeSlot = *(Ent*)oldEnt;
+                        }
+                        NEXTOF(freeSlot) = slot->unk10;
+                        slot->unk10 = (unsigned long long)freeSlot;
+                    } else {
+                        char* chainCur = (char*)NEXTOF(home);  // src: GUESS (medium)
+                        while (chainCur != (char*)slot) {
+                            home = chainCur;
+                            chainCur = (char*)NEXTOF(chainCur);
+                        }
+                        if (freeSlot == 0) {
+                            *_errno() = 0x16;
+                            _invalid_parameter_noinfo();
+                        } else {
+                            *(Ent*)freeSlot = *(Ent*)slot;
+                        }
+                        NEXTOF(home) = (unsigned long long)freeSlot;
+                        *(Ent*)slot = *(Ent*)oldEnt;
+                        slot->unk10 = (unsigned long long)table->sentinel;
+                    }
+                }
+            }
+        }
+        oldEnt += 0x18;
+    }
+    ScrapHeap_Deallocate((ScrapHeap*)table->allocPad, oldEntries);
+}

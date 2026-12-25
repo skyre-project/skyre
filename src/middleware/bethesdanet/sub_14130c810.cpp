@@ -1,0 +1,108 @@
+// name: bnet::Telemetry::EventOperation::EventOperation  // src: GUESS (confidence: medium) (constructs the object at a1 (vtables, embedded sub-objects, 0x38-byte heap block, virtual init on a3), returns a1)
+// sub_14130c810: constructs the object at a1 (vtables, embedded sub-objects, 0x38-byte heap block, virtual init on a3), returns a1.
+
+namespace {
+// Struct_14130c810_unk148: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_14130c810_unk148 {
+    unsigned char _pad_0[0x78];
+    void* unk78;  // 78
+};
+static_assert(sizeof(Struct_14130c810_unk148) == 0x80, "Struct_14130c810_unk148 layout");
+}
+
+namespace {
+// Struct_14130c810_rdi: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14130c810_rdi {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x8];
+    void* unk10;                        // 10
+    void* unk18;                        // 18
+    void* unk20;                        // 20
+};
+static_assert(sizeof(Struct_14130c810_rdi) == 0x28, "Struct_14130c810_rdi layout");
+}
+
+namespace {
+// Struct_14130c810_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14130c810_self {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x10];
+    void* unk18;  // 18
+    unsigned char _pad_20[0xC0];
+    void* unkE0;                        // E0
+    unsigned int unkE8;                 // E8
+    unsigned char _pad_EC[0x4];
+    unsigned char unkF0[0x30];          // F0  src: SHAPE (embedded object: address only)
+    unsigned char unk120[0x8];          // 120  src: SHAPE (embedded object: address only)
+    void* unk128;                       // 128
+    unsigned char _pad_130[0x18];
+    Struct_14130c810_unk148* unk148;  // 148
+    unsigned char _pad_150[0x8];
+    void* unk158;                       // 158
+    void* unk160;                       // 160
+    unsigned int unk168;                // 168
+    unsigned char _pad_16C[0x4];
+};
+static_assert(sizeof(Struct_14130c810_self) == 0x170, "Struct_14130c810_self layout");
+}
+
+namespace {
+// Struct_14130c810_v: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14130c810_v {
+    void* unk00;                        // 00
+    unsigned int unk08;                 // 08
+    unsigned char _pad_C[0x4];
+    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_14130c810_v) == 0x18, "Struct_14130c810_v layout");
+}
+extern "C" char DAT_141ae8860[];
+extern "C" char DAT_141ae88b0[];
+extern "C" char DAT_141ae8830[];
+extern "C" char DAT_141ae88c0[];
+extern "C" char DAT_141ae8910[];
+extern "C" char DAT_141ae8920[];
+extern "C" char DAT_141ae87c8[];
+extern "C" char DAT_141ae90f0[];
+extern "C" char DAT_141ae9140[];
+extern "C" char DAT_141ae9150[];
+extern "C" void* (*qword_143356368)(unsigned int);
+extern "C" void bnet_TaskList_ctor(void*);  // 141382570
+extern "C" void bnet_AsyncOperation_ctor(void*);  // 1413744b0
+extern "C" void sub_14130f150(void*);
+extern "C" void std_vector_ctor_09fe0(void*);  // 141309fe0
+extern "C" void std_vector_dtor_0a340(void*);  // 14130a340
+extern "C" void* bnet_CriticalSection_ctor(void* cs);  // 1412ed460
+extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
+
+extern "C" void* sub_14130c810(void* object /* src: GUESS (low) */, void* eventPtr /* src: GUESS (medium) */, void* callback /* src: GUESS (medium) */) {
+    Struct_14130c810_self* self = (Struct_14130c810_self*)object;
+    bnet_TaskList_ctor(object);
+    self->unk00 = DAT_141ae8860;
+    self->unk18 = DAT_141ae88b0;
+    self->unkE0 = DAT_141ae8830;
+    self->unkE8 = 0;
+    EHVectorConstructorIterator(&self->unkF0, 0x18, 2, std_vector_ctor_09fe0, std_vector_dtor_0a340);
+    self->unk00 = DAT_141ae88c0;
+    self->unk18 = DAT_141ae8910;
+    Struct_14130c810_rdi* rdi = (Struct_14130c810_rdi*)&self->unk120;
+    bnet_AsyncOperation_ctor(rdi);
+    rdi->unk00 = DAT_141ae8920;
+    rdi->unk10 = 0;
+    Struct_14130c810_v* v = (Struct_14130c810_v*)qword_143356368(0x38);
+    v->unk08 = 1;
+    v->unk00 = DAT_141ae87c8;
+    bnet_CriticalSection_ctor(&v->unk10);
+    rdi->unk18 = v;
+    rdi->unk20 = 0;
+    self->unk00 = DAT_141ae90f0;
+    self->unk18 = DAT_141ae9140;
+    rdi->unk00 = DAT_141ae9150;
+    (*(void (**)(void*, void*))(*(char**)callback + 0x18))(callback, &self->unk148);
+    self->unk158 = *(void**)eventPtr;
+    self->unk160 = 0;
+    self->unk168 = 0;
+    self->unk148->unk78 = self->unk128;
+    sub_14130f150(object);
+    return object;
+}

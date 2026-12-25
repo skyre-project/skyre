@@ -1,0 +1,10 @@
+// name: BSTObjectDictionary<BSTSmartPointer<BSResponse<BSFixedStringCI,Actor,BSFixedStringCI,DoNothingUnhandledPolicy>,BSTSmartPointerIntrusiveRefCount>,BSFixedStringCI,ResponseDefinitionMissPolicy,PreloadResponsesInitializationPolicy>::~BSTObjectDictionary`adjustor{8}'  // src: GUESS (confidence: medium) (slot 0 of BSTObjectDictionary<BSTSmartPointer<BSResponse<BSFixedString's vtable for its +0x8 subobject (RTTI); adjustor thunk: this-0x8 then jmp sub_1407db040 = ResponseDefinitionMissPolicy::~ResponseDefinitionMissPolicy)
+// sub_1407db01c: adjustor thunk (-8) to sub_1407db040
+#include "types/BSTObjectDictionary.h"
+#include "types/PreloadResponsesInitializationPolicy.h"
+struct BSTObjectDictionary;
+extern "C" BSTObjectDictionary* sub_1407db040(void* a1, unsigned char a2);  // 1407db040
+
+extern "C" BSTObjectDictionary* sub_1407db01c(PreloadResponsesInitializationPolicy* a1, unsigned char a2) {
+    return sub_1407db040((char*)a1 - 8, a2);
+}

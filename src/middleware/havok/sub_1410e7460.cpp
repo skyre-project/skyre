@@ -1,0 +1,228 @@
+// name: hkpCompressedMeshShapeBuilder::addConvexPiece  // src: GUESS (confidence: low) (the closest library function by callees, constants and strings (score 0.316))
+// sub_1410e7460: Havok geometry/polytope processing and array packing
+#include "types/Struct_1410e7460.h"
+#include <stdint.h>
+#include <stddef.h>
+#include <intrin.h>
+#include <new>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_1410e7460_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1410e7460_a3 {
+    unsigned char _pad_0[0xB8];
+    unsigned char unkB8[0x8];  // B8  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1410e7460_a3) == 0xC0, "Struct_1410e7460_a3 layout");
+}
+
+namespace {
+// Struct_1410e7460_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1410e7460_data_el {
+    unsigned short unk00;  // 00
+    unsigned char _pad_2[0x2];
+};
+static_assert(sizeof(Struct_1410e7460_data_el) == 0x4, "Struct_1410e7460_data_el layout");
+}
+
+namespace {
+// Struct_1410e7460_data_el_2: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1410e7460_data_el_2 {
+    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char _pad_8[0x48];
+};
+static_assert(sizeof(Struct_1410e7460_data_el_2) == 0x50, "Struct_1410e7460_data_el_2 layout");
+}
+
+namespace {
+// Struct_1410e7460_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1410e7460_a1 {
+    unsigned char _pad_0[0x58];
+    int unk58;  // 58
+};
+static_assert(sizeof(Struct_1410e7460_a1) == 0x5C, "Struct_1410e7460_a1 layout");
+}
+
+namespace {
+struct ArrData {
+    void* data;
+    int size;
+    int capAndFlags;
+};
+
+struct ArrSrc {
+    uint64_t ptr;
+    int count;
+    int stride;
+};
+
+struct Obj50 {
+    __m128 vec;
+    ArrData a0;
+    ArrData a1;
+    ArrData a2;
+    int extra;
+};
+}
+
+extern "C" __m128 DAT_1417f3db0;
+extern "C" float DAT_1418350ac;
+extern "C" __m128 DAT_1419bb0f0;
+extern "C" float DAT_141b5be28;
+extern "C" void** DAT_1420bce08;
+
+extern "C" void ComputeAABBFromPoints(void* a1, int a2, __m128* a3);  // 140aa7bb0
+extern "C" void hkgpConvexHull_BuildConfig_ctor(void* a1);  // 1410f0e20
+extern "C" void* hkgpConvexHull_ctor(void* a1);  // 1410f0e90
+extern "C" void** hkgpConvexHull_dtor_f0f00(void** a1);  // 1410f0f00
+extern "C" unsigned int hkgpConvexHull_build_f1130(void* a1, ArrSrc* a2, void* a3);  // 1410f1130
+extern "C" void sub_1410f52b0(void* a1, int a2, void* a3, void* a4, char a5);
+extern "C" void hkgpConvexHull_fetchPositions(char* a1, int a2, char* a3);  // 1410f5070
+extern "C" void hkpCompressedMeshShapeBuilder_snapVertex(__m128* a1, float a2);  // 1410e95c0
+extern "C" long long hkpCompressedMeshShapeBuilder_quantizeVertices(float a1, __m128* a2, char* a3, char* a4);  // 1410e9700
+extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
+extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
+extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);  // 140aa3c80
+extern "C" char* hkpCompressedMeshShape_ConvexPiece_ctor(char* a1, char* a2);  // 1410eb4e0
+
+namespace {
+__forceinline void FreeArr(ArrData& a, int elemShift) {
+    int cap = a.capAndFlags;
+    a.size = 0;
+    if (cap >= 0) {
+        typedef void(__fastcall * FreeFn)(void***, void*, int);
+        FreeFn fn = (FreeFn)(hkContainerHeapAllocator_s_alloc[4]);
+        fn(&hkContainerHeapAllocator_s_alloc, a.data, (cap & 0x3FFFFFFF) << elemShift);
+    }
+    a.data = nullptr;
+    a.capAndFlags = 0x80000000;
+}
+}
+
+extern "C" bool sub_1410e7460(Struct_1410e7460_a1* a1, Struct_1410e7460* a2, Struct_1410e7460_a3* a3) {
+    __m128 bounds[2];
+    ComputeAABBFromPoints((void*)a2->unk00, a2->unk08, bounds);
+
+    __m128 diff = _mm_sub_ps(bounds[1], bounds[0]);
+    __m128 v6 = _mm_and_ps(_mm_and_ps(diff, kMask_AllA_copy2), kMask_FFF0_copy2);
+    __m128 v7 = _mm_max_ps(_mm_shuffle_ps(v6, v6, 0x4E), v6);
+    __m128 v8 = _mm_max_ps(v7, _mm_shuffle_ps(v7, v7, 0xB1));
+    int mask = _mm_movemask_ps(_mm_cmple_ps(v8, v6));
+    int idx = (0xAA50LL >> (unsigned char)(mask * 2)) & 3;
+
+    float thresh = (*(float*)a1 * kFloat_65535) - kFloat_1_copy10;
+    if (thresh <= ((float*)&diff)[idx]) {
+        return false;
+    }
+
+    char v43[16];
+    hkgpConvexHull_BuildConfig_ctor(v43);
+    v43[0] = 1;
+
+    void* v45[6];
+    hkgpConvexHull_ctor(v45);
+
+    ArrSrc src;
+    src.ptr = a2->unk00;
+    src.count = a2->unk08;
+    src.stride = 0x10;
+    hkgpConvexHull_build_f1130(v45, &src, v43);
+
+    ArrData arr23;
+    arr23.data = nullptr;
+    arr23.size = 0;
+    arr23.capAndFlags = 0x80000000;
+
+    ArrData arr26;
+    arr26.data = nullptr;
+    arr26.size = 0;
+    arr26.capAndFlags = 0x80000000;
+
+    sub_1410f52b0(v45, 1, &arr23, &arr26, 1);
+
+    bool res;
+    if (arr23.size <= 0x40) {
+        ArrData arr29;
+        arr29.data = nullptr;
+        arr29.size = 0;
+        arr29.capAndFlags = 0x80000000;
+
+        hkgpConvexHull_fetchPositions((char*)v45, 1, (char*)&arr29);
+
+        if (arr29.size <= 0x20) {
+            a1->unk58 += arr29.size;
+
+            Obj50 obj;
+            obj.vec = bounds[0];
+            obj.a0.data = nullptr;
+            obj.a0.size = 0;
+            obj.a0.capAndFlags = 0x80000000;
+            obj.a1.data = nullptr;
+            obj.a1.size = 0;
+            obj.a1.capAndFlags = 0x80000000;
+            obj.a2.data = nullptr;
+            obj.a2.size = 0;
+            *(uint64_t*)&obj.a2.capAndFlags = 0xFFFFFFFF80000000ULL;
+
+            hkpCompressedMeshShapeBuilder_snapVertex(&obj.vec, *(float*)a1);
+            hkpCompressedMeshShapeBuilder_quantizeVertices(*(float*)a1, &obj.vec, (char*)&arr29, (char*)&obj.a0);
+
+            int n24 = arr23.size;
+            int cap2 = obj.a2.capAndFlags & 0x3FFFFFFF;
+            if (cap2 < n24) {
+                int req = n24;
+                if (n24 < cap2 * 2) {
+                    req = cap2 * 2;
+                }
+                hkArrayUtil_reserve(&hkContainerHeapAllocator_s_alloc, &obj.a2, req, 2);
+            }
+            obj.a2.size = n24;
+
+            int n27 = arr26.size;
+            int cap1 = obj.a1.capAndFlags & 0x3FFFFFFF;
+            if (cap1 < n27) {
+                int req = n27;
+                if (n27 < cap1 * 2) {
+                    req = cap1 * 2;
+                }
+                hkArrayUtil_reserve(&hkContainerHeapAllocator_s_alloc, &obj.a1, req, 1);
+            }
+            obj.a1.size = n27;
+
+            for (int i = 0; i < arr26.size; ++i) {
+                *((uint8_t*)obj.a1.data + i) = *((uint8_t*)&((unsigned int*)arr26.data)[i]);
+            }
+
+            uint16_t sum = 0;
+            for (int i = 0; i < arr23.size; ++i) {
+                *((uint16_t*)obj.a2.data + i) = sum;
+                sum += ((Struct_1410e7460_data_el*)arr23.data)[i].unk00;
+            }
+
+            ArrData* dstArr = (ArrData*)&a3->unkB8;
+            if (dstArr->size == (dstArr->capAndFlags & 0x3FFFFFFF)) {
+                hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, dstArr, 0x50);
+            }
+            char* elem = (char*)((Struct_1410e7460_data_el_2*)dstArr->data)[(intptr_t)dstArr->size].unk00;
+            if (elem) {
+                hkpCompressedMeshShape_ConvexPiece_ctor(elem, (char*)&obj);
+            }
+            dstArr->size++;
+            res = true;
+
+            FreeArr(obj.a2, 1);
+            FreeArr(obj.a1, 0);
+            FreeArr(obj.a0, 1);
+        } else {
+            res = false;
+        }
+        FreeArr(arr29, 4);
+    } else {
+        res = false;
+    }
+
+    FreeArr(arr26, 2);
+    FreeArr(arr23, 2);
+    hkgpConvexHull_dtor_f0f00(v45);
+    return res;
+}

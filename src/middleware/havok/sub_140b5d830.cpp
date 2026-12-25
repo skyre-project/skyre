@@ -1,0 +1,73 @@
+// name: hkpWorldObject_SetPropertyByKey  // src: GUESS (confidence: medium) (replaces the value for a key in the array of 16-byte {key, value} pairs at +0xB8 or adds the pair)
+// Find key in 16-byte {int key; void* val} array at obj+0xB8; update val or append (grow via sub_140aa3780).
+#include <intrin.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140b5d830_unkB8_el: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140b5d830_unkB8_el {
+    unsigned char _pad_0[0x8];
+    long long unk08;  // 08
+};
+static_assert(sizeof(Struct_140b5d830_unkB8_el) == 0x10, "Struct_140b5d830_unkB8_el layout");
+}
+
+namespace {
+// Struct_140b5d830_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140b5d830_a1 {
+    unsigned char _pad_0[0xB8];
+    Struct_140b5d830_unkB8_el* unkB8;   // B8
+    int unkC0;                          // C0
+    unsigned char _pad_C4[0x4];
+};
+static_assert(sizeof(Struct_140b5d830_a1) == 0xC8, "Struct_140b5d830_a1 layout");
+}
+
+namespace {
+// Struct_140b5d830_e: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140b5d830_e {
+    int unk00;  // 00
+    unsigned char _pad_4[0x4];
+    long long unk08;  // 08
+};
+static_assert(sizeof(Struct_140b5d830_e) == 0x10, "Struct_140b5d830_e layout");
+}
+
+struct ArrData {
+    char* data;
+    int count;
+    unsigned cap;
+};
+
+extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
+extern "C" char DAT_1420bce08[];
+
+extern "C" __int64 sub_140b5d830(Struct_140b5d830_a1* a1, int a2, __int64 a3) {
+    int v3 = 0;
+    __int64 n = a1->unkC0;
+    if (n > 0) {
+        char* p = (char*)a1->unkB8;
+        __int64 v6 = 0;
+        while (*(int*)p != a2) {
+            ++v3;
+            ++v6;
+            p += 0x10;
+            if (v6 >= n)
+                goto notfound;
+        }
+        a1->unkB8[v3].unk08 = a3;
+        return 2LL * v3;
+    }
+notfound:
+    ArrData* d = (ArrData*)&a1->unkB8;
+    if (a1->unkC0 == (int)(d->cap & 0x3fffffffu)) {
+        hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, d, 0x10);
+        a3 = a3;
+    }
+    int idx = d->count;
+    Struct_140b5d830_e* e = &((Struct_140b5d830_e*)d->data)[(__int64)idx];
+    d->count = idx + 1;
+    e->unk08 = a3;
+    e->unk00 = a2;
+    return (__int64)(unsigned)(idx + 1);
+}

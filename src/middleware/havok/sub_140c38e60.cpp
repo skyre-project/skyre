@@ -1,0 +1,123 @@
+// name: hkpInertiaTensorComputer::computeGeometryVolumeMassPropertiesFromMesh  // src: GUESS (confidence: medium) (volume integrals about the box centre, scaled to the mass; returns 1 without volume)
+// Reconstruct sub_140c38e60: compute mesh volume mass properties with error return on non-positive volume/mass
+#include <intrin.h>
+#include <stdint.h>
+#include "global_names.h"  // global names
+
+namespace {
+struct MeshGeometry {
+    void* verts;
+    unsigned int numVerts;
+};
+
+struct VolumeIntegrals {
+    char pad[100];
+    float volume;
+    char rest[0x28];  // retail room 0xb0 (rsp0-0xb8 .. saved regs); sub_140c3a380 touches up to +0x8c
+};
+
+struct BoxMassProps {
+    float volume;
+    float mass;
+    float pad0[2];
+    __m128 centerOfMass;
+    __m128 inertia0;
+    __m128 inertia1;
+    __m128 inertia2;
+};
+
+struct MassProperties {
+    float volume;
+    float mass;
+    float pad0[2];
+    __m128 centerOfMass;
+    __m128 inertia0;
+    __m128 inertia1;
+    __m128 inertia2;
+};
+}
+
+extern "C" void ComputeAABBCenterAndExtent(void* a1, unsigned int a2, __m128* a3, __m128* a4);  // 140c3a770
+extern "C" long long hkpInertiaTensorComputer_computeBoxVolumeMassProperties(float* a1, float a2, void* a3);  // 140c364c0
+extern "C" void hkpVolumeIntegrals_ComputeVolumeIntegrals(VolumeIntegrals* self, const MeshGeometry* geom, const __m128* offset);  // 140c3a380
+extern "C" float* computeInertiaFromIntegrals(float* a1, float a2, float a3, float* a4, float* a5);  // 140c39890
+
+extern "C" __m128 DAT_141864da0;
+extern "C" float DAT_141b5bde4;
+
+extern "C" int sub_140c38e60(const MeshGeometry* a1, float a2, MassProperties* a3) {
+    __m128 zero = _mm_setzero_ps();
+    if (a2 <= 0.0f) {
+        return 1;
+    }
+
+    __m128 center;
+    __m128 halfExtents;
+    ComputeAABBCenterAndExtent(a1->verts, a1->numVerts, &center, &halfExtents);
+
+    BoxMassProps boxProps;
+    *(long long*)&boxProps.volume = 0;
+    boxProps.centerOfMass = zero;
+    boxProps.inertia0 = zero;
+    boxProps.inertia1 = zero;
+    boxProps.inertia2 = zero;
+
+    hkpInertiaTensorComputer_computeBoxVolumeMassProperties((float*)&halfExtents, a2, &boxProps);
+
+    halfExtents = _mm_xor_ps(kMask_AllS, center);
+
+    VolumeIntegrals integrals;
+    hkpVolumeIntegrals_ComputeVolumeIntegrals(&integrals, a1, &halfExtents);
+
+    float vol = integrals.volume;
+    if (vol <= 0.0f) {
+        return 1;
+    }
+
+    a3->volume = vol;
+    a3->mass = a2;
+    float* inertiaPtr = (float*)&a3->inertia0;
+    computeInertiaFromIntegrals((float*)&integrals, a2, a2 / vol, (float*)&a3->centerOfMass, inertiaPtr);
+
+    a3->centerOfMass = _mm_add_ps(a3->centerOfMass, center);
+    float scale = kFloat_0p1;
+    float minIxx = boxProps.inertia0.m128_f32[0] * scale;
+
+    if (minIxx > inertiaPtr[0]) {
+        float cx = center.m128_f32[0];
+        inertiaPtr[0] = minIxx;
+        a3->centerOfMass.m128_f32[0] = cx;
+        float v1 = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(inertiaPtr[1]), zero));
+        inertiaPtr[4] = v1;
+        float v2 = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(inertiaPtr[2]), zero));
+        inertiaPtr[1] = v1;
+        inertiaPtr[8] = v2;
+        inertiaPtr[2] = v2;
+    }
+
+    float minIyy = boxProps.inertia1.m128_f32[1] * scale;
+    if (minIyy > inertiaPtr[5]) {
+        inertiaPtr[5] = minIyy;
+        a3->centerOfMass.m128_f32[1] = center.m128_f32[1];
+        float v1 = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(inertiaPtr[4]), zero));
+        inertiaPtr[1] = v1;
+        inertiaPtr[4] = v1;
+        float v2 = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(inertiaPtr[6]), zero));
+        inertiaPtr[9] = v2;
+        inertiaPtr[6] = v2;
+    }
+
+    float minIzz = boxProps.inertia2.m128_f32[2] * scale;
+    if (minIzz > inertiaPtr[10]) {
+        inertiaPtr[10] = minIzz;
+        a3->centerOfMass.m128_f32[2] = center.m128_f32[2];
+        float v1 = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(inertiaPtr[8]), zero));
+        inertiaPtr[2] = v1;
+        inertiaPtr[8] = v1;
+        float v2 = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(inertiaPtr[9]), zero));
+        inertiaPtr[6] = v2;
+        inertiaPtr[9] = v2;
+    }
+
+    return 0;
+}

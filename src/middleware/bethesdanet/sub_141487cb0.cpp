@@ -1,0 +1,69 @@
+// name: bnet::Entitlements::FulfillFirstPartyRequest::FulfillFirstPartyRequest_141487cb0  // src: GUESS (confidence: medium) (constructor: sets up the base request, sets the vtable 141b214f8 and stores the arguments; class from url /fulfillment/update_first_party_entitlements)
+// sub_141487cb0: builds the /fulfillment/update_first_party_entitlements request (token auth, JSON Accept header) on self, copies a4 pair into self+0x23028, appends token from a3, returns self.
+#include "types/Struct_14134dc00.h"
+#include <windows.h>
+
+namespace {
+// Struct_141487cb0_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141487cb0_a3 {
+    unsigned char _pad_0[0x10];
+    void* unk10;  // 10
+    unsigned char _pad_18[0x8];
+    void* unk20;  // 20
+    unsigned char _pad_28[0x8];
+    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_141487cb0_a3) == 0x38, "Struct_141487cb0_a3 layout");
+}
+
+struct Q;
+
+extern "C" char DAT_141af2038[];
+extern "C" char DAT_141b214f8[];
+extern "C" char DAT_141af2398[];
+extern "C" char DAT_141afaa60[];
+extern "C" char DAT_141b0d650[];
+extern "C" char DAT_141af2028[];
+
+extern "C" void JsonWriter_ctor_ffec0(void* self);  // 1412ffec0
+extern "C" void JsonWriter_WriteTextMember(void* self, void* a, void* b);  // 14128ab20
+extern "C" void JsonWriter_BeginObject(char* self);  // 141301070
+extern "C" void JsonWriter_EndObject(Q* self);  // 1413010b0
+extern "C" void bnet_Request_AddHeader_49740(char* self, void* /*unused*/, void** src);  // 141349740
+extern "C" void bnet_Request_AddAgentHeader_4a520(void* req);  // 14134a520
+extern "C" void* bnet_Request_ctor_d39a0(void* self, int id, void* arg, int q, unsigned char a, unsigned char b);  // 1413d39a0
+extern "C" void bnet_Request_AddStandardHeaders(void* req);  // 1413d4000
+extern "C" void bnet_Request_AddHeader_d4050(void* a, void* b);  // 1413d4050
+extern "C" void sub_1413d4070();
+extern "C" void sub_1413d4330(long long param_1, void* param_2);
+extern "C" void* bnet_Request_AddHeader_d4890(void* a1, void* a2);  // 1413d4890
+
+extern "C" void* sub_141487cb0(Struct_14134dc00* self, void* a2, Struct_141487cb0_a3* object /* src: GUESS (low) */, void** a4) {
+    void* unk10;
+    const wchar_t* v10;
+
+    bnet_Request_ctor_d39a0(self, 0x13, "/fulfillment/update_first_party_entitlements", 1, 0, 1);
+    self->unk00 = DAT_141af2038;
+    JsonWriter_ctor_ffec0(&self->unk21FB8);
+    self->unk23028 = a4[0];
+    self->unk23030 = a4[1];
+    a4[0] = 0;
+    a4[1] = 0;
+    self->unk23038 = 0;
+    bnet_Request_AddAgentHeader_4a520(self);
+    v10 = L"application/json";
+    bnet_Request_AddHeader_49740((char*)self, L"Accept", (void**)&v10);
+    self->unk00 = DAT_141b214f8;
+    sub_1413d4330((long long)self, "token");
+    bnet_Request_AddStandardHeaders(self);
+    sub_1413d4070();
+    bnet_Request_AddHeader_d4890(self, a2);
+    bnet_Request_AddHeader_d4050(self, "application/json");
+    unk10 = object->unk10;
+    if (object->unk20 == unk10)
+        unk10 = &object->unk30;
+    JsonWriter_BeginObject((char*)&self->unk21FB8);
+    JsonWriter_WriteTextMember(&self->unk21FB8, "token", unk10);
+    JsonWriter_EndObject((Q*)&self->unk21FB8);
+    return self;
+}

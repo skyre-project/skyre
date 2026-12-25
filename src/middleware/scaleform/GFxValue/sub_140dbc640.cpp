@@ -1,0 +1,67 @@
+// name: GASPrototype<GASDate,GASEnvironment>::ForEachChild_GC<GRefCountBaseGC<323>::MarkInCycleFunctor>  // src: GUESS (confidence: high) (ExecuteForEachChild_GC, a named library slot, calls it for operation 1)
+// sub_140dbc640: calls two helpers, then walks the array at this+0xd0 and relinks each zero-refcount entry into the list at a2+0x58.
+#include "types/GRefCountBaseGC_323.h"
+#include "types/GRefCountCollector_323.h"
+
+namespace {
+// Struct_140dbc640_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140dbc640_result {
+    unsigned char _pad_0[0x8];
+    long long unk08;                    // 08
+    unsigned int unk10;                 // 10
+    unsigned char _pad_14[0x4];
+    long long unk18;  // 18
+};
+static_assert(sizeof(Struct_140dbc640_result) == 0x20, "Struct_140dbc640_result layout");
+}
+
+namespace {
+// Struct_140dbc640_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140dbc640_v5 {
+    unsigned char _pad_0[0x8];
+    unsigned long long unk08;  // 08
+};
+static_assert(sizeof(Struct_140dbc640_v5) == 0x10, "Struct_140dbc640_v5 layout");
+}
+
+namespace {
+// Struct_140dbc640_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140dbc640_a1 {
+    unsigned char _pad_0[0xA0];
+    unsigned char unkA0[0x18];          // A0  src: SHAPE (embedded object: address only)
+    unsigned char unkB8[0x18];          // B8  src: SHAPE (embedded object: address only)
+    void* unkD0;                        // D0
+};
+static_assert(sizeof(Struct_140dbc640_a1) == 0xD8, "Struct_140dbc640_a1 layout");
+}
+extern "C" void GASObject_ForEachChild_GC(long long p1, GRefCountCollector_323* p2);  // 140d0fbb0
+extern "C" long long GASFunctionRefBase_ForEachChild_GC_15850(long long p1, long long p2);  // 140d15850
+
+extern "C" long long sub_140dbc640(Struct_140dbc640_a1* self, GRefCountCollector_323* prcc /* src: GUESS (medium) */) {
+    Struct_140dbc640_result* result;
+    GASObject_ForEachChild_GC((long long)self, prcc);
+    GASFunctionRefBase_ForEachChild_GC_15850((long long)&self->unkA0, (long long)prcc);
+    result = (Struct_140dbc640_result*)GASFunctionRefBase_ForEachChild_GC_15850((long long)&self->unkB8, (long long)prcc);
+    Struct_140dbc640_v5* unkD0 = (Struct_140dbc640_v5*)self->unkD0;
+    if (unkD0) {
+        unsigned long long unk08 = unkD0->unk08;
+        for (unsigned long long i = 0; i < unk08; ++i) {
+            result = (Struct_140dbc640_result*)(*(long long*)(*(long long*)(self->unkD0)) + 0); /* placeholder replaced below */
+            result = (Struct_140dbc640_result*)*(long long*)((long long)self->unkD0 + 0);
+            result = (Struct_140dbc640_result*)*(long long*)(*(char**)self->unkD0 + 0);
+            result = (Struct_140dbc640_result*)((long long*)(*(long long*)self->unkD0))[i];
+            if (result) {
+                unsigned int f = --result->unk10;
+                if (((f >> 27) & 1) == 0) {
+                    result->unk18 = (long long)((GRefCountBaseGC_323*)(*(long long*)&prcc->pLastPtr->pRCC))->pPrev;
+                    result->unk08 = (long long)prcc->pLastPtr->pNext;
+                    *(long long*)&((GRefCountBaseGC_323*)(*(long long*)&prcc->pLastPtr->pRCC))->pPrev = (long long)result;
+                    *(long long*)&prcc->pLastPtr->pNext = (long long)result;
+                    prcc->pLastPtr = (GRefCountBaseGC_323*)result;
+                    result->unk10 |= 0x8000000u;
+                }
+            }
+        }
+    }
+    return (long long)result;
+}

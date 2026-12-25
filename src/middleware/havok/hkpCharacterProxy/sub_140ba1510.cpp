@@ -1,0 +1,44 @@
+// name: hkpCharacterProxy::updateNearTriggerVolumes  // src: HAVOK_SDK (between matched neighbours of the same object 0.691; the same declaration in the 2010.2.0-r1 x86 libraries; declared void hkpCharacterProxy::updateNearTriggerVolumes(hkLocalArray<hkpTriggerVolume *> &,hkLocalArray<hkpRootCdPoint> &,hkArrayBase<hkpTriggerVolume *> &,float))
+// sub_140ba1510: dispatch sub_140ba1490 for entries whose threshold at +0x1C is below a5
+#include "types/ahkpCharacterProxy.h"
+#include <stdint.h>
+
+namespace {
+// Struct_140ba1510_offset: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140ba1510_offset {
+    unsigned char _pad_0[0x1C];
+    float unk1C;  // 1C
+};
+}
+
+extern "C" char hkpCharacterProxy_triggerVolumeTouched(void* a1, unsigned long long a2, void* a3);  // 140ba1490
+
+namespace {
+struct PtrList {
+    unsigned long long* data;
+    int32_t size;
+    int32_t cap;
+};
+
+struct EntryList {
+    char* data;
+    int32_t size;
+    int32_t cap;
+};
+}
+
+struct Opaque_140ba1510_a4;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
+extern "C" void sub_140ba1510(ahkpCharacterProxy* self, PtrList* a2, EntryList* a3, Opaque_140ba1510_a4* a4, float a5) {
+    int64_t count = a3->size;
+    int64_t i = 0;
+    if (count > 0) {
+        int64_t offset = 0;
+        do {
+            if (a5 > ((Struct_140ba1510_offset*)((char*)(a3->data) + offset))->unk1C) {
+                hkpCharacterProxy_triggerVolumeTouched(self, a2->data[i], a4);
+            }
+            ++i;
+            offset += 0x40;
+        } while (i < count);
+    }
+}

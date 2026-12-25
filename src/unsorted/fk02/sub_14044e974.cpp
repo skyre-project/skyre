@@ -1,0 +1,10 @@
+// name: BGSPackageDataBasicTemplate<IAITarget,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<20,6> >,&BSFixedString const kPackageDataRefTypeName,0>::~BGSPackageDataBasicTemplate`adjustor{8}'  // src: GUESS (confidence: medium) (slot 0 of BGSPackageDataBasicTemplate<IAITarget,BSPointerHandle<TESObj's vtable for its +0x8 subobject (RTTI); adjustor thunk: this-0x8 then jmp sub_14044f040 = IAIWorldLocationHandle::~IAIWorldLocationHandle)
+// sub_14044e974: adjustor thunk (-8) to sub_14044f040
+#include "types/BGSPackageDataBasicTemplate.h"
+struct BGSPackageDataBasicTemplate;
+struct Opaque_14044e974_a1;
+extern "C" BGSPackageDataBasicTemplate* sub_14044f040(void* a1, char a2);  // 14044f040
+
+extern "C" BGSPackageDataBasicTemplate* sub_14044e974(Opaque_14044e974_a1* a1, char a2) {
+    return sub_14044f040((char*)a1 - 8, a2);
+}

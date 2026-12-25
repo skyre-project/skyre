@@ -1,0 +1,140 @@
+// name: hkbBehaviorGraph::initializeGlobalTransitionDataForLinkedGraph  // src: GUESS (confidence: low) (makes the global transition record for a linked graph and collects the event ids that start global transitions; hkbWorld::link calls it)
+// sub_140ace8e0: TLS-backed hkbBehaviorGraph transition-data setup, populates an out-list and frees/reallocates its buffer.
+#include "types/hkMemoryRouter.h"
+#include "types/hkbBehaviorGraph__GlobalTransitionData.h"
+#include "types/hkbBehaviorGraph.h"
+#include <windows.h>
+#include "types/hkMemoryAllocator.h"
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140ace8e0_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140ace8e0_p {
+    unsigned char _pad_0[0x50];
+    char* unk50;  // 50
+};
+}
+
+namespace {
+// Struct_140ace8e0_b: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140ace8e0_b {
+    unsigned char _pad_0[0x10];
+    void* unk10;                        // 10
+    int unk18;                          // 18
+    int unk1C;                          // 1C
+    void* unk20;                        // 20
+    int unk28;                          // 28
+    int unk2C;                          // 2C
+    void* unk30;                        // 30
+    int unk38;                          // 38
+    int unk3C;                          // 3C
+    void* unk40;                        // 40
+    int unk48;                          // 48
+    int unk4C;                          // 4C
+    void* unk50;                        // 50
+    int unk58;                          // 58
+    int unk5C;                          // 5C
+};
+static_assert(sizeof(Struct_140ace8e0_b) == 0x60, "Struct_140ace8e0_b layout");
+}
+
+namespace {
+// Struct_140ace8e0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140ace8e0_unk00 {
+    unsigned char _pad_0[0x50];
+    unsigned char unk50[0x8];  // 50  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140ace8e0_unk00) == 0x58, "Struct_140ace8e0_unk00 layout");
+}
+
+namespace {
+// Struct_140ace8e0_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140ace8e0_v9 {
+    unsigned char _pad_0[0x40];
+    short unk40;  // 40
+};
+static_assert(sizeof(Struct_140ace8e0_v9) == 0x42, "Struct_140ace8e0_v9 layout");
+}
+
+struct RefObj;
+struct Map;
+
+extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
+extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* p2, unsigned long long key, unsigned long long val);  // 140aa6a60
+extern "C" void hkbUtils_collectNodesLeafFirst(void* a, void* b, int c, void* d, void* e);  // 140aef720
+
+extern "C" unsigned int DAT_14325a844;
+extern "C" char DAT_1419c09d0[];
+extern "C" char DAT_143260380[];
+extern "C" void* DAT_143260f70;
+extern "C" char DAT_1420bce08[];
+
+namespace {
+struct Out {
+    void* p;
+    int n;
+    unsigned cap;
+};
+}
+
+extern "C" unsigned long long sub_140ace8e0(hkbBehaviorGraph* a1) {
+    if (a1->globalTransitionData.unk00 == 0) {
+        hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        hkMemoryAllocator* al = tls->heap;
+        hkbBehaviorGraph__GlobalTransitionData* b = (hkbBehaviorGraph__GlobalTransitionData*)al->blockAlloc(0x60);
+        *(int*)&b->memSizeAndFlags = 0x1FFFF;
+        *(void**)b = DAT_1419c09d0;
+        ((Struct_140ace8e0_b*)b)->unk10 = 0;
+        ((Struct_140ace8e0_b*)b)->unk18 = 0;
+        ((Struct_140ace8e0_b*)b)->unk1C = 0x80000000;
+        ((Struct_140ace8e0_b*)b)->unk20 = 0;
+        ((Struct_140ace8e0_b*)b)->unk28 = 0;
+        ((Struct_140ace8e0_b*)b)->unk2C = 0x80000000;
+        ((Struct_140ace8e0_b*)b)->unk30 = 0;
+        ((Struct_140ace8e0_b*)b)->unk38 = 0;
+        ((Struct_140ace8e0_b*)b)->unk3C = 0xFFFFFFFF;
+        ((Struct_140ace8e0_b*)b)->unk40 = 0;
+        ((Struct_140ace8e0_b*)b)->unk48 = 0;
+        ((Struct_140ace8e0_b*)b)->unk4C = 0xFFFFFFFF;
+        ((Struct_140ace8e0_b*)b)->unk50 = 0;
+        ((Struct_140ace8e0_b*)b)->unk58 = 0;
+        ((Struct_140ace8e0_b*)b)->unk5C = 0xFFFFFFFF;
+        void* v4 = a1->globalTransitionData.unk00;
+        if (v4 && v4 != (void*)b)
+            hkReferencedObject_RemoveReference((RefObj*)v4);
+        a1->globalTransitionData.unk00 = b;
+    }
+
+    Out out;
+    out.p = 0;
+    out.n = 0;
+    out.cap = 0x80000000;
+    hkbUtils_collectNodesLeafFirst(a1->rootGenerator, a1, 0, &out, 0);
+
+    int v6 = out.n;
+    int v7 = 0;
+    if (v6 > 0) {
+        long long v8 = 0;
+        do {
+            Struct_140ace8e0_v9* v9 = (Struct_140ace8e0_v9*)((Struct_140ace8e0_p*)((char*)out.p + v8))->unk50;
+            v9->unk40 = v7;
+            char* v10 = (char*)(*(void* (**)(void*))(*(char**)hkSingleton_hkBuiltinTypeRegistry_s_instance + 0x28))(hkSingleton_hkBuiltinTypeRegistry_s_instance);
+            if ((char*)(*(void* (**)(void*, void*))(*(char**)v10 + 0x20))(v10, v9) == hkbStateMachineClass)
+                hkMapBase_insert_a6a60((Map*)((Struct_140ace8e0_unk00*)a1->globalTransitionData.unk00)->unk50, hkContainerHeapAllocator_s_alloc,
+                                       (unsigned long long)(long long)v9->unk40, (unsigned long long)v9);
+            ++v7;
+            v8 += 0x90;
+        } while (v7 < v6);
+    }
+
+    unsigned long long result = out.cap;
+    a1->numStaticNodes = v6;
+    a1->nextUniqueID = v6;
+    a1->uniqueIDPool.size = 0;
+    out.n = 0;
+    if ((int)result >= 0) {
+        unsigned sz = 0x90 * ((unsigned)result & 0x3FFFFFFF);
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(out.p, sz);
+    }
+    return result;
+}

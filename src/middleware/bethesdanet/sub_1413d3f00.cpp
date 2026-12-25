@@ -1,0 +1,64 @@
+// name: bnet::Request::AddUserHeader  // src: GUESS (confidence: low) (copy shared handle, call helpers, release control block refs)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_1413d3f00: copy shared handle, call helpers, release control block refs
+#include <windows.h>
+#include <intrin.h>
+
+namespace {
+// Struct_1413d3f00_r8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1413d3f00_r8 {
+    long unk00;  // 00
+    unsigned char _pad_4[0x4];
+    int unk08;  // 08
+};
+static_assert(sizeof(Struct_1413d3f00_r8) == 0xC, "Struct_1413d3f00_r8 layout");
+}
+
+namespace {
+// Struct_1413d3f00_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1413d3f00_v6 {
+    long unk00;  // 00
+    unsigned char _pad_4[0x4];
+    int unk08;                          // 08
+    int unk0C;                          // 0C
+};
+static_assert(sizeof(Struct_1413d3f00_v6) == 0x10, "Struct_1413d3f00_v6 layout");
+}
+
+namespace {
+struct SP {
+    void* p;
+    volatile long* c;
+};
+}
+
+extern "C" bool std_shared_ptr_ReleaseAndTest(SP* p);  // 141305bc0
+extern "C" void* sub_141305620(void* p);
+extern "C" long long bnet_Request_AddHeader_FixedString(void* self, void* tbl, void* out);  // 1413d32b0
+extern "C" char DAT_1420d6210[];
+
+extern "C" long long sub_1413d3f00(void* object /* src: GUESS (low) */, SP* a2) {
+    SP v7;
+    v7.p = 0;
+    v7.c = 0;
+    volatile Struct_1413d3f00_r8* r8 = (Struct_1413d3f00_r8*)a2->c;
+    if (r8) {
+        _InterlockedIncrement((volatile long*)&r8->unk08);
+        r8 = (Struct_1413d3f00_r8*)a2->c;
+    }
+    v7.p = a2->p;
+    v7.c = &r8->unk00;
+    std_shared_ptr_ReleaseAndTest(&v7);
+    void* text = sub_141305620(a2->p);
+    long long result = bnet_Request_AddHeader_FixedString(object, DAT_1420d6210, &text);
+    volatile Struct_1413d3f00_v6* controlBlock = (Struct_1413d3f00_v6*)a2->c;
+    if (controlBlock) {
+        result = (unsigned int)_InterlockedExchangeAdd((long*)&controlBlock->unk08, -1);
+        if ((unsigned int)result == 1) {
+            result = (*(long long (**)(void*))(*(char**)controlBlock))((void*)controlBlock);
+            if (_InterlockedExchangeAdd((long*)&controlBlock->unk0C, -1) == 1)
+                return (*(long long (**)(void*))(*(char**)controlBlock + 8))((void*)controlBlock);
+        }
+    }
+    return result;
+}

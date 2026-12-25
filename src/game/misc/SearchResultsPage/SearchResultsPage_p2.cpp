@@ -1,0 +1,501 @@
+// SearchResultsPage: the methods of the class, one per function of the original (docs/code-layout.md).
+// Layout: types/SearchResultsPage.h
+// Part 2: methods whose helper headers / declarations cannot share a translation unit with SearchResultsPage.cpp.
+#include "types/MemoryManager.h"
+#include "types/UI_Text.h"
+#include "types/SearchResultsPage.h"
+#include <stdint.h>
+#include <stddef.h>
+#include <intrin.h>
+#include "types/UI_Text3.h"
+#include "types/InfiniteList.h"
+#include "types/MenuPageHost.h"
+#include "types/UI_Button3.h"
+#include <new>
+#include "types/DebugText.h"
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_1416157d0_str: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1416157d0_str {
+    unsigned char _pad_0[0x18];
+    unsigned long long unk18;  // 18
+};
+static_assert(sizeof(Struct_1416157d0_str) == 0x20, "Struct_1416157d0_str layout");
+}
+
+namespace {
+// Struct_141616410_img1: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_141616410_img1 {
+    unsigned char _pad_0[0xB0];
+    void* unkB0;  // B0
+};
+static_assert(sizeof(Struct_141616410_img1) == 0xB8, "Struct_141616410_img1 layout");
+}
+struct MemoryManager;
+
+// Opaque_1416157d0_altData: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_1416157d0_altData;
+typedef unsigned long long u64;
+extern "C" u64* StringInternMap_GetOrInsert(const char* s);  // 1415c0f90
+extern "C" void UIComponent_SetLabelText(UI_Text* self, const char* s);  // 1415f54c0
+extern "C" void operator_delete_sized(__int64 aw1);  // 1415a743c
+extern "C" bool sub_1415d0ee0(char* a1, unsigned int a2);
+extern "C" void sub_1415e4c80(unsigned int a1, unsigned int a2, void* a3);
+extern "C" void sub_1415c2260(unsigned int a1, unsigned int a2, void* a3);
+extern "C" void sub_141615970(SearchResultsPage* a1, const char* a2, void* a3);
+extern "C" void sub_141612f70(InfiniteList* a1, int a2);
+extern "C" void _invalid_parameter_noinfo_noreturn(void);
+extern "C" char DAT_141b58020[];
+namespace {
+struct ScopedVec {
+    char* first;  // src: GUESS (medium)
+    char* last;  // src: GUESS (medium)
+    char* end;  // src: GUESS (medium)
+    __forceinline ScopedVec() : first(nullptr), last(nullptr), end(nullptr) {}
+    __forceinline ~ScopedVec() {
+        char* block = first;  // src: GUESS (medium)
+        if (block) {
+            size_t bytes = (size_t)(end - block) & ~(size_t)7;  // src: GUESS (medium)
+            if (bytes >= 0x1000) {
+                // large block: the real allocation pointer is stored just before the aligned one
+                char* raw = *((char**)block - 1);  // src: GUESS (medium)
+                if ((size_t)(block - raw - 8) > 0x1F)
+                    _invalid_parameter_noinfo_noreturn();
+                block = raw;
+            }
+            operator_delete_sized((__int64)block);
+        }
+    }
+};
+}
+namespace {
+// Struct_141616410_icon1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_141616410_icon1 {
+    unsigned char _pad_0[0x8];
+    float unk08;                        // 08
+    float unk0C;                        // 0C
+};
+static_assert(sizeof(Struct_141616410_icon1) == 0x10, "Struct_141616410_icon1 layout");
+}
+namespace {
+// Struct_141616410_innerCtrl2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_141616410_innerCtrl2 {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x4];
+    unsigned int unk0C;                 // 0C
+    unsigned int unk10;                 // 10
+    unsigned char unk14[0x4];           // 14
+};
+static_assert(sizeof(Struct_141616410_innerCtrl2) == 0x18, "Struct_141616410_innerCtrl2 layout");
+}
+namespace {
+// Struct_141616410_headerLabel: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_141616410_headerLabel {
+    void* unk00;                        // 00
+    char unk08;                         // 08
+    char unk09;                         // 09
+    unsigned char _pad_A[0x8E];
+    unsigned int unk98;  // 98
+    unsigned char _pad_9C[0xC];
+    float unkA8;  // A8
+    unsigned char _pad_AC[0x2C];
+    void* unkD8;  // D8
+};
+static_assert(sizeof(Struct_141616410_headerLabel) == 0xE0, "Struct_141616410_headerLabel layout");
+}
+namespace {
+// Struct_141616410_innerCtrl1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_141616410_innerCtrl1 {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x4];
+    unsigned char unk0C[0x8];           // 0C
+    unsigned int unk14;                 // 14
+    unsigned int unk18;                 // 18
+    unsigned char _pad_1C[0x4];
+};
+static_assert(sizeof(Struct_141616410_innerCtrl1) == 0x20, "Struct_141616410_innerCtrl1 layout");
+}
+extern "C" {
+extern MemoryManager DAT_14369a810;
+extern volatile int DAT_14369ac98;
+extern void* DAT_14369aea8;
+extern float DAT_1420db8b0[4];
+extern __m128 DAT_141b5c180;
+extern __m128 DAT_141b5c290;
+extern __m128 DAT_141b5c0f0;
+
+extern void* vtbl_141b5b218[];
+extern void* vtbl_141b599b8[];
+extern void* vtbl_141b59880[];
+extern void* vtbl_141b5b130[];
+extern void* vtbl_141b59cc8[];
+
+struct MemoryManager;
+long long* std_string_assign_0d1b0(long long* self, const void* src, unsigned long long n);
+void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);
+void GRefCountNTSImpl_Release(void* p);
+uint64_t* StringInternMap_GetOrInsert(const char* s);
+void sub_1415e6c50(void* self, void* arg);
+void* UI_bottomBar_ctor(char* self, void* parent);
+void* UI_element_ctor_e7a50(void* self, void* parent, unsigned arg3, const float* rect);
+void* UI_Text3_ctor(void* self, void* a2, void* s, void* a4, const void* r);
+void UIContainer_SetContent(long long* self, long long content);
+void UI_Button3_AddCallback(char* self, void* src);
+char* UI_Button3_ctor(char* self, void* a2, void* a3, const void* r);
+char* UI_image_ctor(char* self, void* a2);
+void** sub_141613980(char* a1);
+void** sub_141613ab0(char* a1, long long a2);
+}
+namespace {
+
+struct MMBase {
+    static void* operator new(size_t sz) {
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
+        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+    }
+    static void operator delete(void*) noexcept {}
+};
+
+struct Obj90A : MMBase {
+    char pad[0x90];
+    __forceinline Obj90A(void* parent) {
+        UI_bottomBar_ctor((char*)this, parent);
+    }
+};
+
+struct Obj90B : MMBase {
+    void* vt;
+    uint32_t f08;
+    uint32_t f0c;
+    uint32_t f10;
+    uint32_t f14;
+    float f18;
+    char pad1c[0x50 - 0x1c];
+    uint32_t f50;
+    uint32_t f54;
+    uint64_t f58;
+    uint64_t f60;
+    uint64_t f68;
+    uint64_t f70;
+    uint32_t f78;
+    uint32_t f7c;
+    uint32_t f80;
+    char pad84[0x90 - 0x84];
+
+    __forceinline Obj90B(void* parent) {
+        alignas(16) __m128 r = kVec4_0_0_1_1;
+        UI_element_ctor_e7a50(this, parent, 0, (const float*)&r);
+        vt = vtbl_141b5b218;
+        f58 = 0;
+        f60 = 0;
+        f68 = 0;
+        f70 = 0;
+        f50 = 9;
+        f78 = 0;
+        f7c = 0x44200000;
+        f80 = 0x443B8000;
+        float h = (g_MenuManager_UpdateViewportLayout_vector_6[2] + 1.0f) * 2000.0f;
+        f0c = 0x42C80000;
+        f10 = 0x42C80000;
+        f14 = 0x45674000;
+        f18 = h;
+    }
+};
+
+struct StdStr {
+    char buf[16];
+    uint64_t size;
+    uint64_t cap;
+};
+
+struct ObjF8 : MMBase {
+    char pad[0xF8];
+    __forceinline ObjF8(void* parent, const char* key) {
+        const char* s = (const char*)StringInternMap_GetOrInsert(key);
+        StdStr str;
+        str.size = 0;
+        str.cap = 0xF;
+        str.buf[0] = 0;
+        size_t len = -1;
+        do {
+            ++len;
+        } while (s[len] != 0);
+        std_string_assign_0d1b0((long long*)&str, s, len);
+        alignas(16) __m128 r = kVec4_0_0_1_1;
+        UI_Text3_ctor(this, parent, &str, nullptr, &r);
+    }
+};
+
+struct ObjA8 : MMBase {
+    char pad[0xA8];
+    __forceinline ObjA8(void* parent) {
+        alignas(16) __m128 r = _mm_setzero_ps();
+        UI_Button3_ctor((char*)this, parent, nullptr, &r);
+    }
+};
+
+struct ObjB8 : MMBase {
+    void* vt;
+    char pad[0xB8 - 8];
+    __forceinline ObjB8() {
+        UI_image_ctor((char*)this, nullptr);
+        vt = vtbl_141b59880;
+    }
+};
+
+struct FuncStorage {
+    void* vtbl;
+    void* fn;
+    void* obj;
+    void* pad[4];
+    void* self;
+};
+
+__forceinline void* FindIcon(int id) {
+    char* cur = (char*)g_pListNode_2;  // src: GUESS (medium)
+    if (cur) {
+        while (*(int*)cur != id) {
+            cur = *(char**)(cur + 0x30);
+            if (!cur)
+                return nullptr;
+        }
+        return *(void**)(cur + 0x28);
+    }
+    return nullptr;
+}
+
+}
+
+// sub_141614e30  name: SearchResultsPage::UpdateSortLabel  // src: GUESS (confidence: medium) (maps sort key/direction to label text, then sets it on the widget at unkB0)
+void SearchResultsPage::UpdateSortLabel(int sortKey /* src: GUESS (medium) */, int sortDir /* src: GUESS (medium) */) {
+    SKD_FN(141614e30);
+    const char* label;  // src: GUESS (high)
+    // sortKey: 0 = alphabetical, 2 = date, other = best results; sortDir: 0 = ascending, 1 = descending
+    if (sortKey) {
+        if (sortKey == 2) {
+            if (sortDir) {
+                label = "Date (Descending)";
+                if (sortDir != 1)
+                    label = "Unsorted";
+            } else {
+                label = "Date (Ascending)";
+            }
+        } else {
+            label = "Best Results";
+        }
+    } else if (sortDir) {
+        label = "Alphabetical (Descending)";
+        if (sortDir != 1)
+            label = "Unsorted";
+    } else {
+        label = "Alphabetical (Ascending)";
+    }
+    u64* internedLabel = StringInternMap_GetOrInsert(label);  // src: GUESS (medium)
+    return UIComponent_SetLabelText(this->unkB0, (const char*)internedLabel);
+}
+
+// sub_1416157d0  name: SearchResultsPage::RefreshListItems  // src: GUESS (confidence: medium) (takes SearchResultsPage self; calls grid update and focus-index setter on its list member)
+// Refresh UI list view items and restore selection index
+void SearchResultsPage::RefreshListItems() {
+    SKD_FN(1416157d0);
+    InfiniteList* listData = this->unk68;  // src: GUESS (low)
+    int idx = listData ? listData->unk70 : 0;  // src: GUESS (medium)
+
+    Opaque_1416157d0_altData* altData = (Opaque_1416157d0_altData*)(*(char**)&this->unk78);  // src: GUESS (low)
+    if (altData && !this->unk70 && this->unk71) {
+        sub_1415d0ee0((char*)altData, 0xFFFFFFFFu);
+        sub_1415e4c80(this->unkC8, this->unkCC, ((char*)this->unk78) + 0x20);
+        Struct_1416157d0_str* str = (Struct_1416157d0_str*)&this->unkA8->unk58;  // src: GUESS (medium)
+        if (str->unk18 >= 0x10)
+            str = (Struct_1416157d0_str*)*(char**)str;
+        sub_141615970(this, (char*)str, ((char*)this->unk78) + 0x20);
+        sub_141612f70(this->unk68, idx);
+    } else if (*(uint16_t*)&this->unkC0 != 0) {
+        ScopedVec vec;  // src: GUESS (medium)
+        sub_1415c2260(this->unkC8, this->unkCC, &vec);
+        const char* str = (const char*)this->unkB8;  // src: GUESS (medium)
+        if (!str)
+            str = str_Empty_19;
+        sub_141615970(this, str, &vec);
+        sub_141612f70(this->unk68, idx);
+    }
+}
+
+// sub_141616410  name: SearchResultsPage::InitLayout  // src: GUESS (confidence: medium) (self is SearchResultsPage; creates header and results panels and the "Search results for:" and "Best Results" )
+// sub_141616410: SearchResultsPage UI initialization
+void SearchResultsPage::InitLayout(MenuPageHost* parent /* src: GUESS (medium) */) {
+    SKD_FN(141616410);
+    this->unk60 = parent;
+
+    Obj90A* headerPanel = new Obj90A(this);  // src: GUESS (low)
+    this->unk58 = headerPanel;
+    sub_1415e6c50(headerPanel, parent);
+
+    this->vf11();
+
+    float h0 = (g_MenuManager_UpdateViewportLayout_vector_6[2] + 1.0f) * 2160.0f;  // src: GUESS (low)
+    *(uint64_t*)&this->left = 0;
+    this->right = 3840.0f;
+    this->bottom = h0;
+    this->unk50 = 10;
+    float savedUnk80 = this->unk80;  // src: GUESS (medium)
+    *(uint32_t*)&this->unk80 = 0;
+    this->unk84 = savedUnk80;
+    *(uint32_t*)&this->unk88 = 0;
+    *(uint64_t*)&this->unk8C = 3;
+    *(uint64_t*)&this->unk94 = 0;
+    this->unk9C = 0x43EB0000;
+    this->unkA0 = 50.0f;
+    this->unk71 = 1;
+
+    Obj90B* resultsPanel = new Obj90B(this);  // src: GUESS (low)
+    this->unk68 = (InfiniteList*)resultsPanel;
+    this->unk70 = 0;
+
+    Struct_141616410_headerLabel* headerLabel = (Struct_141616410_headerLabel*)new ObjF8(this, "Search results for: ");  // src: GUESS (medium)
+    this->unkA8 = (UI_Text3*)headerLabel;
+    if (headerLabel->unkA8 != 56.0f) {
+        void* d8 = headerLabel->unkD8;  // src: GUESS (low)
+        if (d8)
+            GRefCountNTSImpl_Release(d8);
+        headerLabel->unkD8 = nullptr;
+        headerLabel->unkA8 = 56.0f;
+    }
+    headerLabel = (Struct_141616410_headerLabel*)this->unkA8;
+    if (headerLabel->unk98 != 0xFFFFFFFF) {
+        void* d8 = headerLabel->unkD8;  // src: GUESS (low)
+        if (d8)
+            GRefCountNTSImpl_Release(d8);
+        headerLabel->unkD8 = nullptr;
+        headerLabel->unk98 = 0xFFFFFFFF;
+    }
+    headerLabel = (Struct_141616410_headerLabel*)this->unkA8;
+    if ((void**)headerLabel->unk00 == vtbl_141b599b8)
+        headerLabel->unk08 = 1;
+    else
+        (*(void (**)(char*, bool))((void**)headerLabel->unk00 + 5))((char*)headerLabel, true);
+    headerLabel = (Struct_141616410_headerLabel*)this->unkA8;
+    if ((void**)headerLabel->unk00 == vtbl_141b599b8)
+        headerLabel->unk09 = 1;
+    else
+        (*(void (**)(char*, bool))((void**)headerLabel->unk00 + 6))((char*)headerLabel, true);
+
+    UI_Text3* bestLabel = (UI_Text3*)new ObjF8(this, "Best Results");  // src: GUESS (medium)
+    this->unkB0 = bestLabel;
+    if (bestLabel->fontSize != 52.0f) {
+        DebugText* d8 = bestLabel->debugText;  // src: GUESS (low)
+        if (d8)
+            GRefCountNTSImpl_Release(d8);
+        bestLabel->debugText = nullptr;
+        bestLabel->fontSize = 52.0f;
+    }
+    bestLabel = this->unkB0;
+    if (bestLabel->unk98 != 0xFFD3D3D3) {
+        void* d8 = bestLabel->debugText;  // src: GUESS (low)
+        if (d8)
+            GRefCountNTSImpl_Release(d8);
+        bestLabel->debugText = nullptr;
+        bestLabel->unk98 = 0xFFD3D3D3;
+    }
+    bestLabel = this->unkB0;
+    if (*(void***)bestLabel == vtbl_141b599b8)
+        bestLabel->visible = 1;
+    else
+        (*(void (**)(char*, bool))(*(void***)bestLabel + 5))((char*)bestLabel, true);
+    bestLabel = this->unkB0;
+    if (*(void***)bestLabel == vtbl_141b599b8)
+        bestLabel->enabled = 1;
+    else
+        bestLabel->vf6(true);
+
+    UI_Button3* searchBox = (UI_Button3*)(new ObjA8(this));  // src: GUESS (low)
+    this->unkD0 = searchBox;
+    searchBox->SetText("");
+
+    ObjB8* img1 = new ObjB8();  // src: GUESS (low)
+    Struct_141616410_icon1* icon1 = (Struct_141616410_icon1*)FindIcon(0x1C);  // src: GUESS (low)
+    ((Struct_141616410_img1*)img1)->unkB0 = icon1;
+    float w1 = 50.0f;  // src: GUESS (low)
+    float h1 = 50.0f;  // src: GUESS (low)
+    if (icon1) {
+        h1 = icon1->unk0C;
+        w1 = icon1->unk08;
+    }
+    struct RectF {
+        uint64_t xy;
+        float w;
+        float h;
+    } rect1;  // src: GUESS (low)
+    rect1.xy = 0;
+    rect1.w = w1;
+    rect1.h = h1;
+    (*(void (**)(ObjB8*, RectF*))(*(void***)img1 + 8))(img1, &rect1);
+    UIContainer_SetContent((long long*)this->unkD0, (long long)img1);
+    this->unkD0->vf6(true);
+
+    Struct_141616410_innerCtrl1* innerCtrl1 = (Struct_141616410_innerCtrl1*)this->unkD0->image3;  // src: GUESS (low)
+    alignas(16) __m128 r_c290 = kVec4_0_0_160_70;  // src: GUESS (low)
+    if ((void**)innerCtrl1->unk00 == vtbl_141b59880) {
+        (*(uint64_t*)&innerCtrl1->unk0C) = 0;
+        innerCtrl1->unk14 = 0x43200000;
+        innerCtrl1->unk18 = 0x428C0000;
+    } else {
+        (*(void (**)(char*, __m128*))((void**)innerCtrl1->unk00 + 8))((char*)innerCtrl1, &r_c290);
+    }
+
+    FuncStorage fn1;  // src: GUESS (low)
+    fn1.vtbl = vtbl_141b5b130;
+    fn1.fn = (void*)&sub_141613980;
+    fn1.obj = this;
+    fn1.self = &fn1;
+    UI_Button3_AddCallback((char*)this->unkD0, &fn1);
+
+    UI_Button3* sortBox = (UI_Button3*)(new ObjA8(this));  // src: GUESS (low)
+    this->unkE0 = sortBox;
+    sortBox->SetText("");
+
+    ObjB8* img2 = new ObjB8();  // src: GUESS (low)
+    Struct_141616410_icon1* icon2 = (Struct_141616410_icon1*)FindIcon(0x1C);  // src: GUESS (low)
+    ((Struct_141616410_img1*)img2)->unkB0 = icon2;
+    float w2 = 50.0f;  // src: GUESS (low)
+    float h2 = 50.0f;  // src: GUESS (low)
+    if (icon2) {
+        h2 = icon2->unk0C;
+        w2 = icon2->unk08;
+    }
+    RectF rect2;  // src: GUESS (low)
+    rect2.xy = 0;
+    rect2.w = w2;
+    rect2.h = h2;
+    (*(void (**)(ObjB8*, RectF*))(*(void***)img2 + 8))(img2, &rect2);
+    UIContainer_SetContent((long long*)this->unkE0, (long long)img2);
+    this->unkE0->vf6(true);
+
+    alignas(16) __m128 r_c0f0 = kVec4_0_70_160_0;  // src: GUESS (low)
+    Struct_141616410_innerCtrl2* innerCtrl2 = (Struct_141616410_innerCtrl2*)this->unkE0->image3;  // src: GUESS (low)
+    if ((void**)innerCtrl2->unk00 == vtbl_141b59880) {
+        innerCtrl2->unk0C = 0;
+        innerCtrl2->unk10 = 0x428C0000;
+        *(uint64_t*)&innerCtrl2->unk14 = 0x43200000;
+    } else {
+        (*(void (**)(char*, __m128*))((void**)innerCtrl2->unk00 + 8))((char*)innerCtrl2, &r_c0f0);
+    }
+
+    FuncStorage fn2;  // src: GUESS (low)
+    fn2.vtbl = vtbl_141b5b130;
+    fn2.fn = (void*)&sub_141613ab0;
+    fn2.obj = this;
+    fn2.self = &fn2;
+    UI_Button3_AddCallback((char*)this->unkE0, &fn2);
+
+    UI_Button3* btn2 = this->unkE0;  // src: GUESS (medium)
+    if (*(void***)btn2 == vtbl_141b59cc8)
+        btn2->visible = 0;
+    else
+        (*(void (**)(char*, bool))(*(void***)btn2 + 5))((char*)btn2, false);
+
+    this->unkE9 = 1;
+    *(uint64_t*)&this->unkEC = 0x3F4CCCCD;
+}

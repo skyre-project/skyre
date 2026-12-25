@@ -1,0 +1,46 @@
+// name: GArrayPagedBase<GRefCountBaseGC<323>*>::Resize  // src: GUESS (confidence: medium) (allocates or frees the 0x2000-byte pages until the paged array has the wanted size)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_140cf71c0: grow chunked array capacity to a2 (allocates chunk table and 0x2000-byte chunks via allocator vtable)
+#include "types/GMemoryHeap.h"
+#include <stdint.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140cf71c0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140cf71c0_a1 {
+    unsigned long long unk00;           // 00
+    unsigned long long unk08;           // 08
+    unsigned long long unk10;           // 10
+    unsigned long long unk18;           // 18
+};
+static_assert(sizeof(Struct_140cf71c0_a1) == 0x20, "Struct_140cf71c0_a1 layout");
+}
+
+extern "C" GMemoryHeap* DAT_143275ae0;
+
+extern "C" void sub_140cf71c0(Struct_140cf71c0_a1* self, uint64_t newSize /* src: GUESS (medium) */) {
+    if (newSize <= self->unk00) {
+        if (newSize >= self->unk00) return;
+    } else {
+        uint64_t unk08 = self->unk08;
+        for (uint64_t i = (newSize + 0x3FF) >> 10; unk08 < i; ++self->unk08) {
+            uint64_t unk10 = self->unk10;
+            if (unk08 >= unk10) {
+                uint64_t unk18 = self->unk18;
+                void* v8;
+                if (unk18) {
+                    v8 = GMemory_pGlobalHeap->vtbl->Realloc(GMemory_pGlobalHeap, (void*)unk18, 8 * unk10 + 0x28);
+                } else {
+                    int allocInfo = 2;
+                    v8 = GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, (uint64_t*)self, 0x28, &allocInfo);
+                }
+                self->unk18 = (uint64_t)v8;
+                self->unk10 += 5;
+            }
+            int v9 = 2;
+            void* r = GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, (uint64_t*)self, 0x2000, &v9);
+            ((uint64_t*)self->unk18)[unk08++] = (uint64_t)r;
+        }
+    }
+    self->unk00 = newSize;
+}

@@ -1,0 +1,6 @@
+// name: ConcreteObjectFormFactory<TESEffectShader,85,31,6>::GetObjectName  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x4 of IFormFactory; the name our header has for it from CommonLib)
+#include "types/ConcreteFormFactory.h"
+
+extern "C" char* sub_14026aa70(ConcreteFormFactory* self) {
+    return self->_name;
+}

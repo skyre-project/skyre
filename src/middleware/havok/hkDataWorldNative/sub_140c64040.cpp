@@ -1,0 +1,41 @@
+// name: hkDataWorldNative::~hkDataWorldNative  // src: HAVOK_SDK (between matched neighbours of the same object 0.602, 2 matched callees agree; the same declaration in the 2010.2.0-r1 x86 libraries; declared hkDataWorldNative::~hkDataWorldNative(void))
+// locals: src: GUESS (confidence: medium) (named from their use)
+// hkDataWorldNative destructor: reset vtable, walk member table releasing entries, release two refs, set hkBaseObject vtable.
+#include "types/hkDataWorldNative.h"
+#include <windows.h>
+#include "global_names.h"  // global names
+
+struct RefObj;
+extern "C" char DAT_141a18928[];
+extern "C" char DAT_141820b98[];
+extern "C" char* hkCachedHashMap_getIterator_b59a0(char* a);  // 140ab59a0
+extern "C" char* hkCachedHashMap_hkStringMapOperations_getNext(char* a, char* b);  // 140ab59e0
+extern "C" char* hkCachedHashMap_isValid(char* a, char* b, char* c);  // 140ab5ce0
+extern "C" char* hkCachedHashMap_getValue(char* a, char* b);  // 140ab5aa0
+extern "C" void hkCachedHashMap_dtor_b55b0(char* a);  // 140ab55b0
+extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
+
+extern "C" void* sub_140c64040(hkDataWorldNative* self) {
+    bool v7;
+    (*(void**)self) = DAT_141a18928;
+    char* v2 = hkCachedHashMap_getIterator_b59a0((char*)&self->unk20);
+    hkCachedHashMap_isValid((char*)&self->unk20, (char*)&v7, v2);
+    while (v7) {
+        char* object = hkCachedHashMap_getValue((char*)&self->unk20, v2);
+        if (object)
+            (*(void (**)(void*, int))(*(char**)object))(object, 1);
+        v2 = hkCachedHashMap_hkStringMapOperations_getNext((char*)&self->unk20, v2);
+        hkCachedHashMap_isValid((char*)&self->unk20, (char*)&v7, v2);
+    }
+    hkCachedHashMap_dtor_b55b0((char*)&self->unk20);
+    char* unk18 = (char*)self->unk18;
+    if (unk18)
+        hkReferencedObject_RemoveReference((RefObj*)unk18);
+    self->unk18 = 0;
+    char* unk10 = (char*)self->unk10;
+    if (unk10)
+        hkReferencedObject_RemoveReference((RefObj*)unk10);
+    self->unk10 = 0;
+    (*(void**)self) = hkBaseObject_vftable;
+    return hkBaseObject_vftable;
+}

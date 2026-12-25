@@ -1,0 +1,107 @@
+#include "types/Struct_140d403b0.h"
+#include "types/GMemoryHeap.h"
+#include "skd_ints.h"
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140e3baa0_ret: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140e3baa0_ret {
+    unsigned char _pad_0[0x8];
+    long long unk08;  // 08
+};
+static_assert(sizeof(Struct_140e3baa0_ret) == 0x10, "Struct_140e3baa0_ret layout");
+}
+
+namespace {
+// Struct_140e3baa0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140e3baa0_entry {
+    unsigned char _pad_0[0x20];
+    unsigned char unk20[0x18];          // 20  src: SHAPE (embedded object: address only)
+    long long unk38;                    // 38
+};
+static_assert(sizeof(Struct_140e3baa0_entry) == 0x40, "Struct_140e3baa0_entry layout");
+}
+
+namespace {
+// Struct_140e3baa0_list: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140e3baa0_list {
+    unsigned char _pad_0[0x8];
+    long long unk08;  // 08
+};
+static_assert(sizeof(Struct_140e3baa0_list) == 0x10, "Struct_140e3baa0_list layout");
+}
+// name: AdvanceToNextEntry  // src: GUESS (confidence: medium) (increments index at self+8 over list at self, releases old ref-counted holder at +0x10, rebinds to n)
+// Advances an indexed entry at a1+0x10 slot: releases old ref-counted holder, rebinds to next item.
+
+namespace {
+// Struct_140e3baa0_holder: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140e3baa0_holder {
+    void* unk00;                        // 00
+    long long unk08;                    // 08
+    unsigned short unk10;               // 10
+    unsigned char _pad_12[0x6];
+    long long unk18;                    // 18
+    long long unk20;                    // 20
+    long long unk28;                    // 28
+    void* unk30;                        // 30
+    long long unk38;                    // 38
+};
+static_assert(sizeof(Struct_140e3baa0_holder) == 0x40, "Struct_140e3baa0_holder layout");
+}
+
+namespace {
+// Struct_140e3baa0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140e3baa0_self {
+    void* unk00;                        // 00
+    long long unk08;                    // 08
+    unsigned char unk10[0x30];          // 10  src: SHAPE (embedded object: address only)
+    long long unk40;                    // 40
+    unsigned long long unk48;           // 48
+    unsigned char _pad_50[0x8];
+    long long unk58;  // 58
+};
+static_assert(sizeof(Struct_140e3baa0_self) == 0x60, "Struct_140e3baa0_self layout");
+}
+extern "C" void AdvanceSpanCursor(void* self);  // 140e3bba0
+extern "C" void GFxTextFormat_dtor(void* self);  // 140d403b0
+extern "C" GMemoryHeap* DAT_143275ae0;
+
+extern "C" long long sub_140e3baa0(Struct_140e3baa0_self* self /* src: GUESS (medium) */) {
+    Struct_140e3baa0_holder* holder = (Struct_140e3baa0_holder*)&self->unk10;  // src: GUESS (medium) slot at +0x10 holding a ref-counted entry
+    AdvanceSpanCursor(holder);
+    long long ret = self->unk40;  // src: GUESS (medium)
+    if (!ret || (ret = ((Struct_140e3baa0_ret*)ret)->unk08, self->unk48 >= (unsigned long long)ret)) {
+        Struct_140e3baa0_list* list = (Struct_140e3baa0_list*)self->unk00;  // src: GUESS (medium) indexed container
+        if (list) {
+            long long index = self->unk08;  // src: GUESS (medium) current index
+            if (index < list->unk08)
+                self->unk08 = ++index;
+            if (index >= 0) {
+                ret = *(int*)&list->unk08;
+                if (index < ret) {
+                    Struct_140e3baa0_entry* entry = (Struct_140e3baa0_entry*)*(char**)(*(char**)list + 8 * index);  // src: GUESS (medium) next item
+                    long long rangeLo = (long long)&entry->unk20;  // src: GUESS (low)
+                    s64 rangeHi = 0;  // src: GUESS (low)
+                    ret = entry->unk38;
+                    self->unk58 = ret;
+                    Struct_140d403b0* oldHolder = (Struct_140d403b0*)(holder->unk00);  // src: GUESS (medium) previous ref-counted item
+                    if (oldHolder) {
+                        if (--oldHolder->unk00 == 0) {
+                            GFxTextFormat_dtor(oldHolder);
+                            ret = ((long long (*)(void*, void*))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, oldHolder);
+                        }
+                    }
+                    holder->unk00 = 0;
+                    holder->unk08 = 0;
+                    holder->unk10 = 0;
+                    holder->unk18 = rangeLo;
+                    holder->unk30 = entry;
+                    holder->unk38 = 0;
+                    holder->unk20 = rangeLo;
+                    holder->unk28 = rangeHi;
+                }
+            }
+        }
+    }
+    return ret;  // src: GUESS (low)
+}

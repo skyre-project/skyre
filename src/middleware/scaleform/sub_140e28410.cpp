@@ -1,0 +1,35 @@
+// name: GFxSwfPathData::PathsIterator::EdgesIterator::GetMoveXY  // src: GUESS (confidence: medium) (the start point of the path, scaled when wanted)
+// sub_140e28410: read two integer fields at +0x40/+0x44 as floats, optionally scaled by +0x80.
+#include <stdint.h>
+
+namespace {
+// Struct_140e28410_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140e28410_self {
+    void* unk00;  // 00
+};
+static_assert(sizeof(Struct_140e28410_self) == 0x8, "Struct_140e28410_self layout");
+}
+
+namespace {
+// Struct_140e28410_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140e28410_p {
+    unsigned char _pad_0[0x40];
+    int unk40;                          // 40
+    int unk44;                          // 44
+    unsigned char _pad_48[0x38];
+    float unk80;                        // 80
+    unsigned char unk84;                // 84
+    unsigned char _pad_85[0x3];
+};
+static_assert(sizeof(Struct_140e28410_p) == 0x88, "Struct_140e28410_p layout");
+}
+
+extern "C" void sub_140e28410(Struct_140e28410_self* self, float* outX, float* outY) {
+    Struct_140e28410_p* p = (Struct_140e28410_p*)self->unk00;
+    *outX = p->unk40;
+    *outY = p->unk44;
+    if ((int8_t)p->unk84 < 0) {
+        *outX *= p->unk80;
+        *outY *= p->unk80;
+    }
+}

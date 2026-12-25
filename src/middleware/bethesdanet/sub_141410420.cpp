@@ -1,0 +1,27 @@
+// name: std::vector<bnet::Messages::Message>::emplace_back  // src: GUESS (confidence: high) (constructs an empty message at the end, or makes the block larger first)
+#include <string.h>
+
+namespace {
+// Struct_141410420_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141410420_self {
+    unsigned char _pad_0[0x8];
+    char* unk08;                        // 08
+    char* unk10;                        // 10
+};
+static_assert(sizeof(Struct_141410420_self) == 0x18, "Struct_141410420_self layout");
+}
+extern "C" long long bnet_Messages_Message_InitMembers(void* p);  // 14137cbe0
+extern "C" long long fk11_VectorEmplaceReallocate(void* self, void* p);  // 14140f700
+extern "C" void* memset(void*, int, size_t);
+extern "C" long long sub_141410420(void* a1);
+// Reserve 0x18C0 bytes from the buffer at a1+8 (retire-after-use), tail-calling sub_14140f700 when exhausted.
+extern "C" long long sub_141410420(void* a1) {
+    Struct_141410420_self* self = (Struct_141410420_self*)a1;
+    char* unk08 = self->unk08;
+    if (self->unk10 == unk08)
+        return fk11_VectorEmplaceReallocate(a1, unk08);
+    memset(unk08, 0, 0x18C0);
+    long long result = bnet_Messages_Message_InitMembers(unk08);
+    *(long long*)&self->unk08 += 0x18C0;
+    return result;
+}

@@ -1,0 +1,126 @@
+// name: DispatchWideLogMessage  // src: GUESS (confidence: low) (formats a wide message, builds a "%s_%s" category, wraps it as JSON "message" and sends it to sub_14)
+// sub_14128c940: formats a wide log message and dispatches it as a JSON "message" payload
+#include <stdint.h>
+#include <stddef.h>
+#include <intrin.h>
+#include "global_names.h"  // global names
+
+// Opaque_14128c940_a4: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_14128c940_a4;
+
+namespace {
+// Struct_14128c940_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14128c940_base {
+    unsigned char _pad_0[0x1A70];
+    unsigned long long unk1A70;  // 1A70
+};
+static_assert(sizeof(Struct_14128c940_base) == 0x1A78, "Struct_14128c940_base layout");
+}
+
+namespace {
+// Struct_14128c940_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14128c940_v8 {
+    unsigned char _pad_0[0xB571];
+    unsigned char unkB571;  // B571
+    unsigned char _pad_B572[0x6];
+};
+static_assert(sizeof(Struct_14128c940_v8) == 0xB578, "Struct_14128c940_v8 layout");
+}
+
+extern "C" char DAT_143351350;
+extern "C" void* DAT_143356368;
+extern "C" void (*DAT_143356370)(void*);
+
+extern "C" void JsonWriter_WriteTextMember(void* self, const void* a, const void* b);  // 14128ab20
+extern "C" void bnet_TextBuffers_Clear(void* self);  // 14128b600
+extern "C" void bnet_SendLogEvent(int a1, const char* a2, const char* a3);  // 14128cb80
+extern "C" const char* GetLogLevelName(int a1);  // 14128d700
+extern "C" __int64 FixedString_FixedString_Format_8d8b0(__int64 a1, const char* a2, ...);  // 14128d8b0
+extern "C" long long FixedString_FixedString_Format_8d9c0(long long a1, const char* a2, ...);  // 14128d9c0
+extern "C" int vswprintf_Thunk(void* aw1, unsigned long long aw2, const void* aw3, void* aw4);  // 14128f180
+extern "C" unsigned long long bnet_GetGlobalContext();  // 1412fc5f0
+extern "C" void* JsonWriter_ctor_ffec0(void* self);  // 1412ffec0
+
+namespace {
+
+struct StrBuf {
+    char* p0;
+    char* p1;
+    char* p2;
+    char* p3;
+    char inlineBuf[0x800];
+
+    __forceinline StrBuf() {
+        p0 = 0;
+        p2 = 0;
+        p3 = 0;
+        inlineBuf[0] = 0;
+        p1 = 0;
+    }
+
+    __forceinline ~StrBuf() {
+        if (p0) {
+            if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr) {
+                g_bnet_ModDetails_dtor_ptr(p0);
+            }
+            p0 = 0;
+            p1 = 0;
+            p2 = 0;
+        }
+    }
+
+    __forceinline const char* c_str() const {
+        const char* res = inlineBuf;
+        if (p2 != p0)
+            res = p0;
+        return res;
+    }
+};
+
+struct JsonBuf {
+    void* p0;
+    void* p1;
+    void* p2;
+    void* p3;
+    char inlineBuf[0x1050];
+
+    __forceinline JsonBuf() {
+        JsonWriter_ctor_ffec0(this);
+    }
+
+    __forceinline ~JsonBuf() {
+        bnet_TextBuffers_Clear(&p0);
+    }
+
+    __forceinline const char* c_str() const {
+        const char* res = inlineBuf;
+        if (p2 != p0)
+            res = (const char*)p0;
+        return res;
+    }
+};
+
+}  // namespace
+
+extern "C" void sub_14128c940(unsigned int a1, const char* a2, const wchar_t* a3, Opaque_14128c940_a4* a4) {
+    if (g_bnet_Logger_Start_flag) {
+        Struct_14128c940_base* base = (Struct_14128c940_base*)bnet_GetGlobalContext();
+        Struct_14128c940_v8* v8 = (Struct_14128c940_v8*)base->unk1A70;
+        if (v8 && !v8->unkB571) {
+            wchar_t buffer[0x800];
+            vswprintf_Thunk(buffer, 0x800, a3, a4);
+
+            StrBuf s1;
+            const char* v9 = GetLogLevelName(a1);
+            FixedString_FixedString_Format_8d8b0((__int64)&s1, "%s_%s", a2, v9);
+
+            JsonBuf jbuf;
+
+            StrBuf s2;
+            FixedString_FixedString_Format_8d9c0((long long)&s2, "%ls", buffer);
+
+            JsonWriter_WriteTextMember(&jbuf, "message", s2.c_str());
+            bnet_SendLogEvent(a1, s1.c_str(), jbuf.c_str());
+        }
+    }
+}

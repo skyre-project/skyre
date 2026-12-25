@@ -1,0 +1,32 @@
+// name: ReleaseStaticRefCountedObject  // src: GUESS (confidence: medium) (decrements global object's refcount at +8, on zero calls vtbl[0] then weak-count release at +0xC and)
+// 2026-11-16 fix: the virtual calls written `(*(R (**)(A))obj->vtbl[N])(..)` / `(*(R (**)(A))(*(void***)obj)[N])(..)` cast the
+// slot VALUE to a pointer-to-function-pointer and dereferenced it once more (call [[vtbl+8N]]); now &slot.
+// retail +0x28: mov rax,[rbx]; call [rax]   +0x3a: mov rax,[rbx]; call [rax+8].
+#include "public_slots.h"
+#include <intrin.h>
+
+namespace {
+// Struct_1417b8f80_v0: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1417b8f80_v0 {
+    long unk00;                         // 00
+    unsigned char _pad_4[0x4];
+    int unk08;                          // 08
+    int unk0C;                          // 0C
+};
+static_assert(sizeof(Struct_1417b8f80_v0) == 0x10, "Struct_1417b8f80_v0 layout");
+}
+extern "C" void* DAT_143358fb0;
+
+extern "C" __int64 sub_1417b8f80() {
+    volatile Struct_1417b8f80_v0* v0 = (Struct_1417b8f80_v0*)DAT_143358fb0;
+    __int64 result = 0;
+    if (v0) {
+        result = (unsigned int)_InterlockedExchangeAdd((volatile long*)&v0->unk08, -1);
+        if ((int)result == 1) {
+            result = ((long long (*)(void *))(*(StdRefCountBase_vtbl**)v0)->Destroy)((void*)v0);  // class: GUESS (confidence: low) (read, not recorded)
+            if (_InterlockedExchangeAdd((volatile long*)&v0->unk0C, -1) == 1)
+                return ((long long (*)(void *))(*(StdRefCountBase_vtbl**)v0)->DeleteThis)((void*)v0);  // class: GUESS (confidence: low) (read, not recorded)
+        }
+    }
+    return result;
+}

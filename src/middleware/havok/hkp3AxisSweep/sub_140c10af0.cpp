@@ -1,0 +1,75 @@
+// name: hkp3AxisSweep::hkpBpAxis::mergeInsert  // src: GUESS (confidence: medium) (puts a batch of sorted end points in and corrects the nodes' indices; AddObjectBatch calls it)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_140c10af0: grow-and-insert of 4-byte entries into an array, re-indexing shifted entries into a 0x18-stride table.
+#include <windows.h>
+#include <intrin.h>
+#include <stdint.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140c10af0_newEndPoints_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140c10af0_newEndPoints_el {
+    unsigned short unk00;               // 00
+    unsigned char _pad_2[0x2];          // 02
+};
+}
+
+namespace {
+// Struct_140c10af0_p22: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140c10af0_p22 {
+    unsigned char _pad_0[0x202];
+    unsigned short unk202;  // 202
+};
+static_assert(sizeof(Struct_140c10af0_p22) == 0x204, "Struct_140c10af0_p22 layout");
+}
+
+struct ArrData {
+    char* data;
+    int size;
+    unsigned cap;
+};
+
+extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
+extern "C" char DAT_1420bce08[];
+extern "C" int DAT_1420c6f28[];
+
+extern "C" __int64 sub_140c10af0(ArrData* self /* src: GUESS (medium) */, char* a2, int axis /* src: GUESS (medium) */, char* newEndPoints /* src: GUESS (medium) */, int numNewEndPoints /* src: GUESS (medium) */) {
+    __int64 size = self->size;
+    int capacity = self->cap & 0x3FFFFFFF;
+    int newSize = (int)size + numNewEndPoints;
+    if (capacity < newSize) {
+        int doubledCapacity = 2 * capacity;
+        int v13 = newSize;
+        if (newSize < doubledCapacity)
+            v13 = doubledCapacity;
+        hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, self, v13, 4);
+    }
+    self->size = newSize;
+    char* oldEnd = (char*)&((unsigned int*)self->data)[size];
+    unsigned short lastNewValue = ((Struct_140c10af0_newEndPoints_el*)newEndPoints)[(numNewEndPoints - 1)].unk00;
+    char* writeEnd = (char*)&((unsigned int*)self->data)[newSize];
+    _mm_prefetch(writeEnd - 4, 0);
+    _mm_prefetch(writeEnd - 0x204, 0);
+    _mm_prefetch(oldEnd - 4, 0);
+    _mm_prefetch(writeEnd - 0x204, 0);
+    *(int*)(writeEnd - 4) = *(int*)(oldEnd - 4);
+    __int64 endPointIndex = (unsigned)((unsigned)(uintptr_t)(writeEnd - 4) - *(unsigned*)self) >> 2;
+    char* p18 = writeEnd - 8;
+    __int64 nodeFieldOffset = DAT_1420c6f28[2 * axis + (*(unsigned short*)(oldEnd - 4) & 1)];
+    unsigned short nodeIndex = *(unsigned short*)(oldEnd - 2);
+    char* p21 = oldEnd - 8;
+    *(unsigned short*)(a2 + nodeFieldOffset + 0x18 * (__int64)nodeIndex) = endPointIndex;
+    if (*(unsigned short*)p21 > lastNewValue) {
+        Struct_140c10af0_p22* p22 = (Struct_140c10af0_p22*)(p21 - 0x200);
+        do {
+            *(int*)p18 = *(int*)p21;
+            _mm_prefetch((char*)p22, 0);
+            *(unsigned short*)(a2 + DAT_1420c6f28[2 * axis + (*(unsigned short*)p21 & 1)] + 0x18LL * p22->unk202) = (unsigned)((unsigned)(uintptr_t)p18 - *(unsigned*)self) >> 2;
+            _mm_prefetch((char*)p22, 0);
+            p21 -= 4;
+            p18 -= 4;
+            p22 = (Struct_140c10af0_p22*)((char*)p22 - 4);
+        } while (*(unsigned short*)p21 > lastNewValue);
+    }
+    return (((char*)p18 - (char*)self->data) >> 2) + 1;
+}

@@ -1,0 +1,41 @@
+// name: ContentMenu_InitLogin  // src: GUESS (confidence: medium) (gives the login menu its movie view and four movie values and takes over the platform state)
+// sub_14056fe00: init object fields (+0x48 ptr swap, +0x50/+0x68/+0x80 slot copies, flags), returns vcall result.
+#include "types/Struct_14056ffd0.h"
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_14056fe00_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_14056fe00_a1 {
+    unsigned char _pad_0[0x50];
+    unsigned char unk50[0x30];          // 50  src: SHAPE (embedded object: address only)
+    unsigned char unk80[0x7E];          // 80  src: SHAPE (embedded object: address only)
+    char unkFE;                         // FE
+};
+static_assert(sizeof(Struct_14056fe00_a1) == 0xFF, "Struct_14056fe00_a1 layout");
+}
+
+extern "C" long long* GFxValue_assign(long long* a, long long* b);  // 1405759c0
+extern "C" void sub_1405f3ce0();
+extern "C" void RefCountImpl_AddRef(void* p);  // 140cf31e0
+extern "C" long long ContentMenu_ShowSpinner(Struct_14056ffd0* self, const char* s);  // 140570330
+extern "C" void* DAT_1432049c0;
+
+extern "C" long long sub_14056fe00(Struct_14056ffd0* object /* src: GUESS (low) */, long long* moviePtr /* src: GUESS (medium) */, long long* a3, long long* a4, long long* a5) {
+    reinterpret_cast<void (*)(void*)>(sub_1405f3ce0)(g_pRequester);
+    if (*moviePtr)
+        RefCountImpl_AddRef((void*)*moviePtr);
+    void* unk48 = object->unk48;
+    if (unk48)
+        (*(void (**)(void*))(*(char**)unk48 + 0x228))(unk48);
+    object->unk48 = (void*)*moviePtr;
+    GFxValue_assign((long long*)((Struct_14056fe00_a1*)object)->unk50, a3);
+    GFxValue_assign((long long*)&object->unk68, a4);
+    GFxValue_assign((long long*)((Struct_14056fe00_a1*)object)->unk80, a5);
+    (((Struct_14056fe00_a1*)object)->unkFE) = 0;
+    object->unk158 = 0;
+    long long result = ContentMenu_ShowSpinner(object, "$Initializing...");
+    *(unsigned int*)&object->unk15C |= 1u;
+    if (*moviePtr)
+        return (*(long long (**)(void*))(*(char**)*moviePtr + 0x228))((void*)*moviePtr);
+    return result;
+}

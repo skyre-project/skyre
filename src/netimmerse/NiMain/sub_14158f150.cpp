@@ -1,0 +1,54 @@
+// name: NiAVObject_SubmitTriangleBuffers  // src: GUESS (confidence: low) (builds and submits the triangle buffers of an object, optionally with a renderer refresh; NiAVObject::SetAppCulled calls it)
+#include "types/NiRefObject.h"
+#include "types/Struct_14158ed40.h"
+#include <intrin.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_14158f150_service: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14158f150_service {
+    unsigned char _pad_0[0x8];
+    int unk08;  // 08
+};
+static_assert(sizeof(Struct_14158f150_service) == 0xC, "Struct_14158f150_service layout");
+}
+
+namespace {
+// Struct_14158f150_oldCache: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14158f150_oldCache {
+    long unk00;  // 00
+    unsigned char _pad_4[0x4];
+    int unk08;  // 08
+};
+static_assert(sizeof(Struct_14158f150_oldCache) == 0xC, "Struct_14158f150_oldCache layout");
+}
+
+// Opaque_141573600_self: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_141573600_self;
+// sub_14158f150: resolve a[0x100] service object, call its 0x138 vfunc, and swap the refcounted cache at +0x128.
+extern "C" unsigned long long sub_14158f1e0(void* obj);
+extern "C" void* DAT_14331d7c0;
+
+extern "C" void* sub_14158f150(Opaque_141573600_self* owner /* src: GUESS (medium) */, char refresh /* src: GUESS (low) */) {
+    Struct_14158ed40* ret = (Struct_14158ed40*)sub_14158f1e0(owner);  // src: GUESS (medium)
+    Struct_14158ed40* resolved = ret;  // src: GUESS (medium)
+    if (ret && refresh) {
+        Struct_14158f150_service* service = (Struct_14158f150_service*)(*(void* (**)(void*, bool))(*(char**)IRendererResourceManager_pInstance + 0x100))(IRendererResourceManager_pInstance, true);  // src: GUESS (medium)
+        ret = (Struct_14158ed40*)service;
+        if (service)
+            ret = (Struct_14158ed40*)(*(void* (**)(void*, void*))(*(char**)service + 0x138))(service, resolved);
+        volatile Struct_14158f150_oldCache* oldCache = (Struct_14158f150_oldCache*)(*(char**)&resolved->unk128);  // src: GUESS (medium)
+        if ((char*)oldCache != (char*)service) {
+            if (service)
+                _InterlockedIncrement((volatile long*)&service->unk08);
+            resolved->unk128 = service;
+            if (oldCache) {
+                // Drop the reference held on the previous cache entry; free it when the count hits zero.
+                ret = (Struct_14158ed40*)(unsigned long long)(unsigned)_InterlockedExchangeAdd((volatile long*)&oldCache->unk08, -1);
+                if ((unsigned)(unsigned long long)ret == 1)
+                    return ((void* (*)(void*))(*(const NiRefObject_vtbl**)oldCache)->DeleteThis)((void*)oldCache);
+            }
+        }
+    }
+    return ret;  // src: GUESS (low)
+}

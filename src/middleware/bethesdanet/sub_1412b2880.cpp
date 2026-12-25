@@ -1,0 +1,68 @@
+// name: BSPlatform::BSDownloadRequest::operator=  // src: GUESS (confidence: medium) (copy-assign of a two-record object (dst a1, src a2), returns dst)
+// sub_1412b2880: copy-assign of a two-record object (dst a1, src a2), returns dst.
+#include <windows.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_1412b2880_a2: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1412b2880_a2 {
+    unsigned char _pad_0[0x48];
+    unsigned char unk48[0x40];          // 48  src: SHAPE (embedded object: address only)
+    unsigned char unk88[0x8];           // 88  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1412b2880_a2) == 0x90, "Struct_1412b2880_a2 layout");
+}
+
+namespace {
+// Struct_1412b2880_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1412b2880_a1 {
+    unsigned char _pad_0[0x48];
+    unsigned char unk48[0x40];          // 48  src: SHAPE (embedded object: address only)
+    unsigned char unk88[0x20];          // 88  src: SHAPE (embedded object: address only)
+    unsigned char unkA8[0x10];          // A8  src: SHAPE (embedded object: address only)
+    unsigned char unkB8[0x8];           // B8  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1412b2880_a1) == 0xC0, "Struct_1412b2880_a1 layout");
+}
+struct BSStr;
+extern "C" void sub_1412b3770(void* self, void* other);
+extern "C" void std_function_Reset_move_b4070(void* dst, void* src);  // 1412b4070
+extern "C" void OwnedBuffer_assign(void* dst, void* src);  // 1412b3700
+extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
+extern "C" char DAT_141b58020[];
+
+extern "C" void* sub_1412b2880(Struct_1412b2880_a1* a1, void* a2) {
+    void** d = (void**)a1;
+    void** s = (void**)a2;
+    if (a1 != a2) {
+        sub_1412b3770(a1, a2);
+        if ((char*)&a1->unk48 != (char*)((Struct_1412b2880_a2*)a2)->unk48) {
+            void* v5 = d[0x10];
+            if (v5) {
+                bool f = v5 != (void*)&a1->unk48;
+                (*(void (**)(void*, bool))(*(char**)v5 + 0x20))(v5, f);
+                d[0x10] = 0;
+            }
+            std_function_Reset_move_b4070(&a1->unk48, ((Struct_1412b2880_a2*)a2)->unk48);
+        }
+        OwnedBuffer_assign(&a1->unk88, ((Struct_1412b2880_a2*)a2)->unk88);
+        d[0x12] = s[0x12];
+        void* t13 = s[0x13];
+        s[0x12] = 0;
+        d[0x13] = t13;
+        s[0x13] = 0;
+        if (d + 0x14 != s + 0x14) {
+            void* t = s[0x14];
+            s[0x14] = 0;
+            void* old = d[0x14];
+            d[0x14] = t;
+            if (old)
+                (*(void (**)(void*, int))(*(char**)old))(old, 1);
+        }
+        const char* p1 = s[0x15] ? (const char*)s[0x15] : (const char*)str_Empty_19;
+        BSString_Set_0d710((BSStr*)&a1->unkA8, p1, 0);
+        const char* p2 = s[0x17] ? (const char*)s[0x17] : (const char*)str_Empty_19;
+        BSString_Set_0d710((BSStr*)&a1->unkB8, p2, 0);
+    }
+    return a1;
+}

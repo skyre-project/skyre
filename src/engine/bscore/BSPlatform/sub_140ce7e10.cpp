@@ -1,0 +1,26 @@
+// name: BSTFormattedValue::Init  // src: GUESS (confidence: low) (sets int slot to -1, formats "%d" into an embedded string, assigns src string, stores value)
+// sub_140ce7e10: init int slot to -1, format "%d" into embedded string, assign src string, store value.
+#include <windows.h>
+#include <stdint.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140ce7e10_self: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140ce7e10_self {
+    unsigned char _pad_0[0x8];
+    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140ce7e10_self) == 0x10, "Struct_140ce7e10_self layout");
+}
+struct BSStr;
+extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
+extern "C" void FormatString_27190(void* a, void* b, void* c, void* d);  // 140127190
+extern "C" char DAT_141b58508[];
+extern "C" bool sub_140ce7e10(Struct_140ce7e10_self* self /* src: GUESS (medium) */, int value /* src: GUESS (medium) */, const char* src /* src: GUESS (medium) */) {
+    *(unsigned int*)self = 0xFFFFFFFFu;
+    // DAT_141b58508 is the "%d" format string for the embedded string
+    FormatString_27190(self->unk08, str_D_2, nullptr, nullptr);
+    bool result = BSString_Set_0d710(self->unk08, src, 0u);  // assigns src into the embedded string
+    *(unsigned int*)self = value;
+    return result;
+}

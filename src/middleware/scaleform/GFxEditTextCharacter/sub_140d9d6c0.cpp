@@ -1,0 +1,355 @@
+// name: GFxEditTextCharacter::SetTextValue  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.648, 19 matched callees agree; declared void GFxEditTextCharacter::SetTextValue(char const *,bool,bool))
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_140d9d6c0 -- GFx text field SetText(text, flag, flag2): store the text at +0x168, convert/parse it (plain
+// or HTML) through the text parser, apply it to the field's text-document at +0x118, and refresh the field.
+#include "types/GString__DataDesc.h"
+#include "types/GFxCharacterHandle.h"
+#include "types/Struct_140d93fc0.h"
+#include "types/Struct_140d8f7e0.h"
+#include "types/Struct_140d8f0a0.h"
+#include "types/GFxEditTextCharacter.h"
+#include "types/Struct_140d9d6c0.h"
+#include <intrin.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140d9d6c0_x118_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140d9d6c0_x118_b {
+    unsigned char _pad_0[0x10];
+    char* unk10;  // 10
+};
+}
+
+namespace {
+// Struct_140d9d6c0_self: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140d9d6c0_self {
+    unsigned char _pad_0[0xF0];
+    char* unkF0;  // F0
+};
+}
+
+namespace {
+// Struct_140d9d6c0_x118: the fields this code uses; src: SHAPE (7 accesses, class not known)
+struct Struct_140d9d6c0_x118 {
+    unsigned char _pad_0[0x10];
+    char* unk10;  // 10
+    unsigned char _pad_18[0x168];
+    char* unk180;  // 180
+};
+}
+
+namespace {
+// Struct_140d9d6c0_x10: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140d9d6c0_x10 {
+    unsigned char _pad_0[0x40];
+    unsigned char unk40;  // 40
+};
+}
+
+namespace {
+// Struct_140d9d6c0_v14: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140d9d6c0_v14 {
+    unsigned char _pad_0[0x10];
+    void* unk10;  // 10
+};
+static_assert(sizeof(Struct_140d9d6c0_v14) == 0x18, "Struct_140d9d6c0_v14 layout");
+}
+
+namespace {
+// Struct_140d9d6c0_v16: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140d9d6c0_v16 {
+    unsigned char _pad_0[0x10];
+    void* unk10;  // 10
+};
+static_assert(sizeof(Struct_140d9d6c0_v16) == 0x18, "Struct_140d9d6c0_v16 layout");
+}
+
+extern "C" void BSFixedString_Set(unsigned long long* self, const char* str);  // 140cfd440
+extern "C" GFxCharacterHandle* GFxASCharacter_CreateCharacterHandle(char* p);  // 140d31c90
+extern "C" long long Utf8Length(const unsigned char* s, long long maxBytes);  // 140d05b60
+extern "C" char GFxWStringBuffer_Resize(void* a1, unsigned long long a2);  // 140e2e6d0
+extern "C" long long GUTF8Util_DecodeString(unsigned short* a1, const char* a2, long long a3);  // 140d04c20
+extern "C" long long GFxEditTextCharacter_GetInitialFormats(GFxEditTextCharacter* a1, char* a2, void* a3);  // 140d92310
+extern "C" long long GFxTextDocView_ParseHtml_4f680(char* a1, char* a2, long long a3, unsigned char a4, void* a5, void* a6, void* a7, void* a8);  // 140e4f680
+extern "C" long long GFxStyledText_GetText_41460(char* a1, void* a2);  // 140e41460
+extern "C" void GFxTextParagraphFormat_FreeTabStops(char* self);  // 140dfeaf0
+extern "C" void GFxTextFormat_dtor(char* self);  // 140d403b0
+extern "C" long long GFxTextDocView_ParseHtml_4f730(char* a1, void* a2, long long a3, unsigned char a4, void* a5, void* a6, void* a7, void* a8);  // 140e4f730
+extern "C" long long sub_140d8de50(void* a1);
+extern "C" bool GFxStyledText_GetTextAndParagraphFormat(unsigned long long* a1, unsigned long long* a2, unsigned long long* a3, unsigned long long a4);  // 140e41ca0
+extern "C" long long GFxStyledText_SetDefaultTextFormat_45370(char* a1, long long a2);  // 140e45370
+extern "C" long long GFxStyledText_SetDefaultParagraphFormat_45110(char* a1, long long a2);  // 140e45110
+extern "C" long long GFxTextDocView_SetText_50000(void* a1, void* a2, long long a3);  // 140e50000
+extern "C" void GWStringBuffer_dtor(void* a);  // 140e2e500
+extern "C" void RefCountImpl_Release(void* p);  // 140cf3250
+extern "C" void sub_140d4fb80(void* self);
+extern "C" long long GFxTextDocView_SetText_4ffd0(char* self, void* a, long long b);  // 140e4ffd0
+extern "C" unsigned long long GFxTextEditorKit_GetCursorPos(char* a);  // 140e51d30
+extern "C" char GFxTextEditorKit_SetCursorPos(char* a1, unsigned long long a2, bool a3);  // 140e536d0
+extern "C" void GFxEditTextCharacter_CollectUrlZones(GFxEditTextCharacter* a1);  // 140d8fef0
+extern "C" char GFxEditTextCharacter_UpdateVariable(GFxEditTextCharacter* a1);  // 140d9e690
+extern "C" char* GFxEditTextCharacter_NotifyChanged(GFxEditTextCharacter* a1);  // 140d95550
+extern "C" void GFxValue_ctor_fcc30(void* self, long long heap);  // 140cfcc30
+extern "C" void Scaleform_WStringBuffer_StripTrailingNewLines(void* a);  // 140e2e860
+extern "C" void GFxEditTextCharacter_ProcessImageTags(GFxEditTextCharacter* a, void* b);  // 140d97610
+extern "C" unsigned long long StyledText_GetTextLength(char* a);  // 140e40800
+extern "C" void GRefCountNTSImpl_Release(void* o);  // 140cf3270
+extern "C" char DAT_141b58020[];
+extern "C" char DAT_141a273a8[];
+extern "C" void* DAT_143275ae0;
+#define VT(obj, off) ((*(void***)(obj))[(off) / 8])
+
+namespace {
+#define PTR(p, o) (*(char**)((char*)(p) + (o)))
+#define U32(p, o) (*(unsigned*)((char*)(p) + (o)))
+#define U16(p, o) (*(unsigned short*)((char*)(p) + (o)))
+#define U8(p, o) (*(unsigned char*)((char*)(p) + (o)))
+#define Q64(p, o) (*(unsigned long long*)((char*)(p) + (o)))
+
+// text-request record (size 0x48)
+struct Rq {
+    int kind;
+    unsigned long long s1;
+    unsigned long long gap;
+    unsigned long long s2;
+    unsigned long long u1;
+    unsigned long long z1;
+    unsigned long long z2;
+    unsigned c;
+    unsigned d;
+    unsigned char e;
+    unsigned short f;
+};
+// small request record (size 0x20)
+struct Rq2 {
+    int kind;
+    unsigned long long a;
+    unsigned long long b;
+    int c;
+};
+// array with owning heap: {data, size, cap, heap}
+struct Arr4 {
+    unsigned long long data;
+    unsigned long long size;
+    unsigned long long cap;
+    unsigned long long heap;
+};
+// stack text buffer (inline storage 0x200 wide chars)
+struct InlineBuf {
+    void* ptr;
+    unsigned long long n;
+    unsigned char buf[1024];
+};
+struct StrBuf {
+    unsigned short* data;
+    unsigned long long size;
+    void* inl;
+    unsigned long long cap;
+};
+// parse-request header handed to the text style object's vfunc +0x10
+struct TextArg {
+    unsigned short* text;
+    StrBuf* buf;
+    const char* name;
+    unsigned char flags;
+};
+
+inline void freeNode(unsigned long long node) {
+    ((void (*)(void*, void*))VT(GMemory_pGlobalHeap, 0x60))(GMemory_pGlobalHeap, (void*)node);
+}
+inline void releaseStr(unsigned long long s) {
+    unsigned long long node = s & ~3ULL;
+    if (_InterlockedExchangeAdd(&((GString__DataDesc*)node)->RefCount, -1) == 1) freeNode(node);
+}
+inline long long allocHeap(char* a1) {
+    return ((long long (*)(void*, void*))VT(GMemory_pGlobalHeap, 0x78))(GMemory_pGlobalHeap, a1);
+}
+inline void initRq(Rq* r, long long heap) {
+    r->kind = 1;
+    GFxValue_ctor_fcc30(&r->s1, heap);
+    GFxValue_ctor_fcc30(&r->s2, heap);
+    r->z1 = 0;
+    r->z2 = 0;
+    r->c = 0xFF000000;
+    r->d = 0;
+    r->e = 0;
+    r->f = 0;
+}
+inline void initRq2(Rq2* r) {
+    r->kind = 1;
+    r->a = 0;
+    r->b = 0;
+    r->c = 0;
+}
+}  // namespace
+
+extern "C" long long sub_140d9d6c0(GFxEditTextCharacter* self, char* text /* src: GUESS (medium) */, char flagA /* src: GUESS (low) */, char flagB /* src: GUESS (low) */) {
+    Struct_140d93fc0* unk170 = (Struct_140d93fc0*)self->unk170;
+    bool isSet = unk170 && unk170->unk00;
+    unsigned curFlagA = 1;
+    if (!isSet) curFlagA = (unsigned char)flagA;
+    unsigned isHtml = curFlagA;
+    BSFixedString_Set(&self->unk168, text);
+    unsigned short unk160 = self->unk160;
+    unsigned long long unk168 = self->unk168;
+    unsigned short clearedHtmlFlag = unk160 & 0xEFFF;
+    unsigned short newFlags = unk160 | 0x1000;
+    unsigned char wasParsed = 0;
+    if (!(unsigned char)curFlagA) newFlags = clearedHtmlFlag;
+    char* pstyleMgr = 0;
+    self->unk160 = newFlags;
+    char* putf8str = ((GString__DataDesc*)(unk168 & ~3ULL))->Data;
+    bool skipTo45 = (newFlags & 8) != 0;
+    bool isHandled = false;
+
+    if (!skipTo45) {
+        Struct_140d9d6c0_v14* movieRoot = (Struct_140d9d6c0_v14*)((char* (*)(void*))VT(self, 0xA8))(self);
+        void* translator = ((void* (*)(void*, int))(((void**)movieRoot->unk10)[0x18 / 8]))(&movieRoot->unk10, 3);
+        if (!translator) {
+            skipTo45 = true;
+        } else {
+            const char* name;
+            if ((*(unsigned int*)&self->unkE8 & 0x4000) != 0) {
+                name = str_Empty_19;
+            } else {
+                Struct_140d9d6c0_v16* characterHandle = (Struct_140d9d6c0_v16*)self->unkD0;
+                if (!characterHandle) {
+                    characterHandle = (Struct_140d9d6c0_v16*)GFxASCharacter_CreateCharacterHandle((char*)self);
+                    if (!characterHandle) characterHandle = (Struct_140d9d6c0_v16*)(((Struct_140d9d6c0_self*)(((char* (*)(void*))VT(self, 0xD8))(self)))->unkF0);
+                }
+                name = *(const char**)characterHandle->unk10;
+            }
+            InlineBuf b90;
+            InlineBuf b93;
+            TextArg textArg;
+            StrBuf strBuf, v95;
+            textArg.text = 0;
+            b90.ptr = b90.buf;
+            b93.ptr = b93.buf;
+            strBuf.data = (unsigned short*)b90.buf;
+            strBuf.inl = b90.buf;
+            v95.data = (unsigned short*)b93.buf;
+            v95.inl = b93.buf;
+            textArg.buf = &strBuf;
+            textArg.flags = 0;
+            b90.n = 0x200;
+            b93.n = 0x200;
+            strBuf.size = 0;
+            strBuf.cap = 0x200;
+            v95.size = 0;
+            v95.cap = 0x200;
+            textArg.name = name;
+            if (!(unsigned char)curFlagA || (((unsigned (*)(void*))VT(translator, 8))(translator) & 1) != 0) {
+                long long textLength = Utf8Length((const unsigned char*)putf8str, -1);
+                GFxWStringBuffer_Resize(&v95, (long long)(int)(textLength + 1));
+                GUTF8Util_DecodeString(v95.data, putf8str, -1);
+                textArg.text = v95.data;
+                if ((unsigned char)curFlagA) textArg.flags |= 4;
+                ((void (*)(void*, void*))VT(translator, 0x10))(translator, &textArg);
+            } else {
+                long long v19 = allocHeap((char*)self);
+                Rq defTxtFmt;
+                initRq(&defTxtFmt, v19);
+                Rq2 defParaFmt;
+                initRq2(&defParaFmt);
+                GFxEditTextCharacter_GetInitialFormats(self, (char*)&defTxtFmt, &defParaFmt);
+                Struct_140d9d6c0* firstStyleSheet = (Struct_140d9d6c0*)self->unk170;
+                long long firstStyles = (firstStyleSheet && firstStyleSheet->unk00) ? (long long)(firstStyleSheet->unk00 + 0x68) : 0;
+                GFxTextDocView_ParseHtml_4f680((char*)self->unk118, putf8str, -1, (*(unsigned char*)&self->unk160 & 0x10) != 0, 0, (void*)firstStyles, &defTxtFmt, &defParaFmt);
+                GFxStyledText_GetText_41460(((Struct_140d9d6c0_x118*)(*(char**)&self->unk118))->unk10, &v95);
+                if (((((unsigned (*)(void*))VT(translator, 8))(translator)) >> 1) & 1) Scaleform_WStringBuffer_StripTrailingNewLines(&v95);
+                textArg.text = v95.data;
+                ((void (*)(void*, void*))VT(translator, 0x10))(translator, &textArg);
+                GFxTextParagraphFormat_FreeTabStops((char*)&defParaFmt);
+                GFxTextFormat_dtor((char*)&defTxtFmt);
+            }
+            unsigned char flags = textArg.flags;
+            isHandled = (flags & 1) != 0;
+            if (isHandled) {
+                if ((flags & 2) != 0) {
+                    long long v26 = allocHeap((char*)self);
+                    Rq defTxtFmt;
+                    initRq(&defTxtFmt, v26);
+                    Rq2 defParaFmt;
+                    initRq2(&defParaFmt);
+                    GFxEditTextCharacter_GetInitialFormats(self, (char*)&defTxtFmt, &defParaFmt);
+                    Arr4 pimgInfoArr;
+                    pimgInfoArr.heap = allocHeap((char*)self);
+                    pimgInfoArr.data = 0;
+                    pimgInfoArr.size = 0;
+                    pimgInfoArr.cap = 0;
+                    Struct_140d9d6c0* secondStyleSheet = (Struct_140d9d6c0*)self->unk170;
+                    long long secondStyles = 0;
+                    if (secondStyleSheet && secondStyleSheet->unk00) secondStyles = secondStyleSheet->unk00 + 0x68;
+                    void* data = str_Empty_15;
+                    if (strBuf.data) data = strBuf.data;
+                    GFxTextDocView_ParseHtml_4f730((char*)self->unk118, data, -1, (*(unsigned char*)&self->unk160 & 0x10) != 0, &pimgInfoArr, (void*)secondStyles, &defTxtFmt, &defParaFmt);
+                    if (pimgInfoArr.size) GFxEditTextCharacter_ProcessImageTags(self, &pimgInfoArr);
+                    sub_140d8de50(&pimgInfoArr);
+                    GFxTextParagraphFormat_FreeTabStops((char*)&defParaFmt);
+                    GFxTextFormat_dtor((char*)&defTxtFmt);
+                } else {
+                    unsigned long long v53, v54;
+                    GFxStyledText_GetTextAndParagraphFormat((unsigned long long*)((Struct_140d9d6c0_x118*)(*(char**)&self->unk118))->unk10, &v53, &v54, 0);
+                    GFxStyledText_SetDefaultTextFormat_45370(((Struct_140d9d6c0_x118*)(*(char**)&self->unk118))->unk10, v53);
+                    GFxStyledText_SetDefaultParagraphFormat_45110(((Struct_140d9d6c0_x118*)(*(char**)&self->unk118))->unk10, v54);
+                    void* data = str_Empty_15;
+                    if (strBuf.data) data = strBuf.data;
+                    GFxTextDocView_SetText_50000(self->unk118, data, -1);
+                }
+                wasParsed = 1;
+            }
+            GWStringBuffer_dtor(&v95);
+            GWStringBuffer_dtor(&strBuf);
+            RefCountImpl_Release(translator);
+            if (!isHandled) {
+                curFlagA = isHtml;
+                skipTo45 = true;
+            }
+        }
+    }
+    if (skipTo45) {
+        // LABEL_45
+        if ((unsigned char)curFlagA) {
+            long long v34 = allocHeap((char*)self);
+            Rq defTxtFmt;
+            initRq(&defTxtFmt, v34);
+            Rq2 defParaFmt;
+            initRq2(&defParaFmt);
+            GFxEditTextCharacter_GetInitialFormats(self, (char*)&defTxtFmt, &defParaFmt);
+            Arr4 pimgInfoArr;
+            pimgInfoArr.heap = allocHeap((char*)self);
+            pimgInfoArr.data = 0;
+            pimgInfoArr.size = 0;
+            pimgInfoArr.cap = 0;
+            Struct_140d93fc0* currentStyleSheet = (Struct_140d93fc0*)self->unk170;
+            if (currentStyleSheet) {
+                unsigned long long unk00 = currentStyleSheet->unk00;
+                if (unk00) pstyleMgr = (char*)(unk00 + 0x68);
+            }
+            GFxTextDocView_ParseHtml_4f680((char*)self->unk118, putf8str, -1, (*(unsigned char*)&self->unk160 & 0x10) != 0, &pimgInfoArr, pstyleMgr, &defTxtFmt, &defParaFmt);
+            if (pimgInfoArr.size) GFxEditTextCharacter_ProcessImageTags(self, &pimgInfoArr);
+            sub_140d8de50(&pimgInfoArr);
+            GFxTextParagraphFormat_FreeTabStops((char*)&defParaFmt);
+            if (defTxtFmt.z2) sub_140d4fb80((void*)defTxtFmt.z2);
+            if (defTxtFmt.z1) GRefCountNTSImpl_Release((void*)defTxtFmt.z1);
+            releaseStr(defTxtFmt.s2);
+            releaseStr(defTxtFmt.s1);
+        } else {
+            GFxTextDocView_SetText_4ffd0((char*)self->unk118, putf8str, -1);
+        }
+    }
+    Struct_140d8f0a0* unk118 = (Struct_140d8f0a0*)self->unk118;
+    Struct_140d8f7e0* unk180 = unk118->unk180;
+    if (unk180) {
+        if ((unk180->unk88 & 1) == 0) {
+            unsigned long long textLength = StyledText_GetTextLength((char*)unk118->unk10);
+            if (GFxTextEditorKit_GetCursorPos(((Struct_140d9d6c0_x118*)(*(char**)&self->unk118))->unk180) > textLength) GFxTextEditorKit_SetCursorPos(((Struct_140d9d6c0_x118*)(*(char**)&self->unk118))->unk180, textLength, 0);
+        }
+    }
+    Struct_140d93fc0* styleSheetHolder = (Struct_140d93fc0*)self->unk170;
+    if (styleSheetHolder && styleSheetHolder->unk00 && (((Struct_140d9d6c0_x10*)(((Struct_140d9d6c0_x118_b*)(*(char**)&self->unk118))->unk10))->unk40 & 1) != 0) GFxEditTextCharacter_CollectUrlZones(self);
+    if (flagB) GFxEditTextCharacter_UpdateVariable(self);
+    if (wasParsed) GFxEditTextCharacter_NotifyChanged(self);
+    return ((long long (*)(void*))VT(self, 0x2C0))(self);
+}

@@ -1,0 +1,117 @@
+// name: GASGlowFilterObject::SetMember  // src: SCALEFORM_SDK (the callees / constants / strings it shares with a function of a neighbour's object 0.950, 2 matched callees agree; declared bool GASGlowFilterObject::SetMember(GASEnvironment *,GASString const &,GASValue const &,GASPropFlags const &))
+// sub_140de1740: GFx glow filter SetMember property setter
+#include "types/GASValue.h"
+#include "types/GASString.h"
+#include "types/GASPropFlags.h"
+#include "types/GASEnvironment.h"
+#include <string.h>
+#include <stdint.h>
+
+namespace {
+// Struct_140de1740_a1_3: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140de1740_a1_3 {
+    unsigned char _pad_0[0x48];
+    unsigned char unk48;  // 48
+    unsigned char _pad_49[0x7];
+    unsigned int unk50;                 // 50
+    float unk54;                        // 54
+    float unk58;                        // 58
+    int unk5C;                          // 5C
+    unsigned char _pad_60[0x8];
+    unsigned int unk68;  // 68
+    unsigned char _pad_6C[0x4];
+    float unk70;  // 70
+};
+static_assert(sizeof(Struct_140de1740_a1_3) == 0x74, "Struct_140de1740_a1_3 layout");
+}
+
+namespace {
+// Struct_140de1740_a1_2: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140de1740_a1_2 {
+    unsigned char _pad_0[0x6B];
+    unsigned char unk6B;  // 6B
+};
+static_assert(sizeof(Struct_140de1740_a1_2) == 0x6C, "Struct_140de1740_a1_2 layout");
+}
+
+namespace {
+// Struct_140de1740_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140de1740_a1 {
+    unsigned char _pad_0[0x48];
+    unsigned char unk48;  // 48
+    unsigned char _pad_49[0x7];
+    unsigned int unk50;                 // 50
+    float unk54;                        // 54
+    float unk58;                        // 58
+    int unk5C;                          // 5C
+    unsigned char _pad_60[0x8];
+    unsigned int unk68;  // 68
+    unsigned char _pad_6C[0x4];
+    float unk70;  // 70
+    unsigned char _pad_74[0x4];
+};
+static_assert(sizeof(Struct_140de1740_a1) == 0x78, "Struct_140de1740_a1 layout");
+}
+
+namespace {
+struct Val;
+}
+
+extern "C" bool GASValue_ToBool(char* p1, long long p2);  // 140d0dde0
+extern "C" double GASValue_ToNumber(Val* v, char* env);  // 140d0e090
+extern "C" unsigned long long GASValue_ToUInt32(char* v, char* env);  // 140d0eff0
+extern "C" char GASObject_SetMember(char* a1, char* a2, long long* a3, char* a4, char* a5);  // 140d13d30
+
+extern "C" char sub_140de1740(Struct_140de1740_a1_2* a1, GASEnvironment* a2, GASString* a3, GASValue* a4, GASPropFlags* a5) {
+    const char* name = *(const char**)a3->pNode;
+    if (strcmp(name, "alpha") == 0) {
+        float v = GASValue_ToNumber((Val*)a4, (char*)a2);
+        a1->unk6B = (uint8_t)(int)(v * 255.0f);
+        return 1;
+    }
+    if (strcmp(name, "blurX") == 0) {
+        float v = GASValue_ToNumber((Val*)a4, (char*)a2);
+        (((Struct_140de1740_a1_3*)a1)->unk54) = v;
+        return 1;
+    }
+    if (strcmp(name, "blurY") == 0) {
+        float v = GASValue_ToNumber((Val*)a4, (char*)a2);
+        (((Struct_140de1740_a1_3*)a1)->unk58) = v;
+        return 1;
+    }
+    if (strcmp(name, "color") == 0) {
+        uint32_t c = GASValue_ToUInt32((char*)a4, (char*)a2);
+        uint8_t oldAlpha = a1->unk6B;
+        (((Struct_140de1740_a1_3*)a1)->unk68) = c;
+        a1->unk6B = oldAlpha;
+        return 1;
+    }
+    if (strcmp(name, "inner") == 0) {
+        if (GASValue_ToBool((char*)a4, (long long)a2))
+            (((Struct_140de1740_a1_3*)a1)->unk50) |= 0x200u;
+        else
+            (((Struct_140de1740_a1_3*)a1)->unk50) &= ~0x200u;
+        return 1;
+    }
+    if (strcmp(name, "knockout") == 0) {
+        bool b = GASValue_ToBool((char*)a4, (long long)a2);
+        if (b) {
+            (((Struct_140de1740_a1_3*)a1)->unk50) |= 0x100u;
+            (((Struct_140de1740_a1_3*)a1)->unk48) |= 0x20u;
+        } else {
+            (((Struct_140de1740_a1_3*)a1)->unk50) &= ~0x100u;
+            (((Struct_140de1740_a1_3*)a1)->unk48) &= ~0x20u;
+        }
+        return 1;
+    }
+    if (strcmp(name, "quality") == 0) {
+        (((Struct_140de1740_a1_3*)a1)->unk5C) = (int32_t)(int64_t)GASValue_ToNumber((Val*)a4, (char*)a2);
+        return 1;
+    }
+    if (strcmp(name, "strength") == 0) {
+        float v = GASValue_ToNumber((Val*)a4, (char*)a2);
+        (((Struct_140de1740_a1_3*)a1)->unk70) = v;
+        return 1;
+    }
+    return GASObject_SetMember((char*)a1, (char*)a2, (long long*)a3, (char*)a4, (char*)a5);
+}

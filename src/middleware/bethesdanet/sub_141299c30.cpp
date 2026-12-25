@@ -1,0 +1,27 @@
+// name: bnet::Callback::~Callback_FunctionOnly_141299c30  // src: GUESS (confidence: high) (releases the function at +8 by its deleter)
+// sub_141299c30: if fn at +0x10 is set, call it with +8 and clear +8; else clear +8. Returns result.
+
+namespace {
+// Struct_141299c30_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141299c30_a1 {
+    unsigned char _pad_0[0x8];
+    void* unk08;                        // 08
+    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_141299c30_a1) == 0x18, "Struct_141299c30_a1 layout");
+}
+typedef void* (*sub_141299c30_fn)(void*);
+extern "C" void* sub_141299c30(Struct_141299c30_a1* a1) {
+    try {
+        sub_141299c30_fn f = *(sub_141299c30_fn*)&a1->unk10;
+        if (f) {
+            void* r = f(a1->unk08);
+            a1->unk08 = 0;
+            return r;
+        }
+        a1->unk08 = 0;
+        return 0;
+    } catch (...) {
+        throw;
+    }
+}

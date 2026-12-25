@@ -1,0 +1,19 @@
+// name: GetMarketplaceContentCollection  // src: GUESS (confidence: low) (calls sub_1405869a0 then RTTI-casts result to MarketplaceContentCollection; folder class unknown)
+// sub_140586b50: call sub_1405869a0; if non-null, dynamic_cast it to MarketplaceContentCollection via sub_1415a97da.
+#include "types/MarketplaceContent.h"
+#include <windows.h>
+#include "types/Struct_1405869a0.h"
+#include "global_names.h"  // global names
+
+extern "C" MarketplaceContent* sub_1405869a0(Struct_1405869a0* obj);
+extern "C" void* RTDynamicCast_a97da(void* obj, long from_off, void* from_td, void* to_td, int flags);  // 1415a97da
+extern "C" char DAT_142102970[];
+extern "C" char DAT_1421029a0[];
+
+extern "C" void* sub_140586b50(Struct_1405869a0* self /* src: GUESS (high) */) {
+    MarketplaceContent* collection = sub_1405869a0(self);  // src: GUESS (medium) // known as FindNamedEntry
+    if (collection)
+        // RTTI cast to MarketplaceContentCollection; null-safe via the check above
+        return RTDynamicCast_a97da(collection, 0, MarketplaceContent_TypeDescriptor, TypeDescriptor_MarketplaceContentCollection, 0);  // src: GUESS (low)
+    return collection;  // src: GUESS (low)
+}

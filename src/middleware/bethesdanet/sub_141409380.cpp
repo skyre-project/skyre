@@ -1,0 +1,37 @@
+// name: bnet_std::Functional::Callable::Clone_141409380  // src: GUESS (confidence: medium) (allocates 0x18 bytes and copies the two stored values)
+// sub_141409380: allocate 0x18-byte object, set vtable, copy dword@+8 and qword@+0x10 from source.
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_141409380_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141409380_a1 {
+    unsigned char _pad_0[0x8];
+    unsigned int unk08;  // 08
+    unsigned char _pad_C[0x4];
+    void* unk10;  // 10
+};
+static_assert(sizeof(Struct_141409380_a1) == 0x18, "Struct_141409380_a1 layout");
+}
+
+namespace {
+// Struct_141409380_r: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141409380_r {
+    void* unk00;                        // 00
+    unsigned int unk08;                 // 08
+    unsigned char _pad_C[0x4];
+    void* unk10;  // 10
+};
+static_assert(sizeof(Struct_141409380_r) == 0x18, "Struct_141409380_r layout");
+}
+extern "C" char DAT_141b10480[];
+extern "C" char DAT_141b10678[];
+extern "C" void* (*DAT_143356368)(int);
+
+extern "C" void* sub_141409380(Struct_141409380_a1* a1) {
+    Struct_141409380_r* r = (Struct_141409380_r*)g_bnet_ModDetails_dtor_pItem(0x18);
+    *(void* volatile*)&r->unk00 = (void*)DAT_141b10480;
+    r->unk00 = DAT_141b10678;
+    r->unk08 = a1->unk08;
+    r->unk10 = a1->unk10;
+    return r;
+}

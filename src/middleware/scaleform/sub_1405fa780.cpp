@@ -1,0 +1,44 @@
+// name: BNETRequester::OnRequestDone_1405fa780  // src: GUESS (confidence: medium) (finds and removes the request's record and, when it was there, adds the platform's answer to the responses)
+// sub_1405fa780: conditional lookup via 7950/95e0 with two guarded temporaries released on exit
+#include <windows.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_1405fa780_DAT_1432049c0: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1405fa780_DAT_1432049c0 {
+    void* unk00;                        // 00
+    unsigned char unk08[0x8];           // 08
+};
+static_assert(sizeof(Struct_1405fa780_DAT_1432049c0) == 0x10, "Struct_1405fa780_DAT_1432049c0 layout");
+}
+
+extern "C" char DAT_1432049c0[];
+extern "C" void BSStringRecord_InitEmpty(void* out);  // 1405fbe40
+extern "C" unsigned char sub_1405f7950(void* self, void* key, void* out);
+extern "C" void sub_1405f95e0(void* self, int id, void* out, void* ctx);
+extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
+
+namespace {
+struct Guard3 {
+    void* p[3];
+    ~Guard3() { FreeBlockAndNull(p); }
+};
+struct Guard4 {
+    void* p[4];
+    ~Guard4() { FreeBlockAndNull(p); }
+};
+}
+
+extern "C" void sub_1405fa780(int a1, void* a2, void* a3) {
+    // retail: ONE record at rsp+0x28 {tag +0, holder +8 (3 slots), holder +0x20 (4 slots)}; sub_1405fbe40 constructs all of it through &v7
+    struct {
+        int v7;
+        Guard3 v8;
+        Guard4 v9;
+    } rec7;
+    int& v7 = rec7.v7;
+    BSStringRecord_InitEmpty(&v7);
+    if (sub_1405f7950(((Struct_1405fa780_DAT_1432049c0*)g_pRequester)->unk00 == 0 ? (void*)&((Struct_1405fa780_DAT_1432049c0*)g_pRequester)->unk08[0] : (void*)&((Struct_1405fa780_DAT_1432049c0*)g_pRequester)->unk08[0], a2, &v7)) {
+        sub_1405f95e0(*(void**)g_pRequester, a1, &v7, a3);
+    }
+}

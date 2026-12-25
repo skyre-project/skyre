@@ -1,0 +1,455 @@
+// name: hkConvexListAgent3::process  // src: HAVOK_SDK (the callees / constants / strings it shares with a function of a neighbour's object 0.233, 1 matched callees agree; declared void * hkConvexListAgent3::process(hkpAgent3ProcessInput const &,hkpAgentEntry *,void *,hkVector4 *,hkpProcessCollisionOutput &))
+// sub_140c31270: hkpConvexListAgent3 stream collision processing
+#include "types/hkMemoryRouter.h"
+#include "types/hkpAgent3ProcessInput.h"
+#include "types/Struct_140c2f410.h"
+#include <windows.h>
+#include <intrin.h>
+#include <stdint.h>
+#include <stddef.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140c31270_nextEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140c31270_nextEntry {
+    unsigned char _pad_0[0xF];
+    unsigned char unk0F[0x1];  // 0F  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140c31270_nextEntry) == 0x10, "Struct_140c31270_nextEntry layout");
+}
+
+namespace {
+// Struct_140c31270_i: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140c31270_i {
+    unsigned char _pad_0[0x18];
+    unsigned long long unk18;  // 18
+};
+static_assert(sizeof(Struct_140c31270_i) == 0x20, "Struct_140c31270_i layout");
+}
+
+namespace {
+// Struct_140c31270_a4: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140c31270_a4 {
+    unsigned char _pad_0[0xC];
+    float unk0C;  // 0C
+};
+static_assert(sizeof(Struct_140c31270_a4) == 0x10, "Struct_140c31270_a4 layout");
+}
+
+namespace {
+// Struct_140c31270_v24_2: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140c31270_v24_2 {
+    unsigned char _pad_0[0x14];
+    unsigned int unk14;  // 14
+};
+static_assert(sizeof(Struct_140c31270_v24_2) == 0x18, "Struct_140c31270_v24_2 layout");
+}
+
+namespace {
+// Struct_140c31270_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140c31270_unk00 {
+    unsigned char _pad_0[0x10];
+    void* unk10;  // 10
+};
+static_assert(sizeof(Struct_140c31270_unk00) == 0x18, "Struct_140c31270_unk00 layout");
+}
+
+namespace {
+// Struct_140c31270_unk18: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140c31270_unk18 {
+    unsigned char _pad_0[0x10];
+    float unk10;  // 10
+};
+static_assert(sizeof(Struct_140c31270_unk18) == 0x14, "Struct_140c31270_unk18 layout");
+}
+
+namespace {
+// Struct_140c31270_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140c31270_a3 {
+    unsigned char _pad_0[0xC];
+    short unk0C;  // 0C
+    unsigned char _pad_E[0x6];
+    unsigned char unk14[0x10];          // 14  src: SHAPE (embedded object: address only)
+    unsigned char unk24[0x4];           // 24  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140c31270_a3) == 0x28, "Struct_140c31270_a3 layout");
+}
+
+namespace {
+// Struct_140c31270_curEnd: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140c31270_curEnd {
+    char* unk00;                        // 00
+    unsigned int unk08;                 // 08
+    unsigned char _pad_C[0x4];
+    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140c31270_curEnd) == 0x18, "Struct_140c31270_curEnd layout");
+}
+
+namespace {
+// Struct_140c31270_curStream: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140c31270_curStream {
+    char* unk00;                        // 00
+    unsigned int unk08;                 // 08
+    unsigned char _pad_C[0x4];
+    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140c31270_curStream) == 0x18, "Struct_140c31270_curStream layout");
+}
+
+namespace {
+// Struct_140c31270_curTimer: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140c31270_curTimer {
+    char* unk00;                        // 00
+    unsigned int unk08;                 // 08
+    unsigned char _pad_C[0x4];
+    char* unk10;                        // 10
+    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140c31270_curTimer) == 0x20, "Struct_140c31270_curTimer layout");
+}
+
+namespace {
+// Struct_140c31270_rootA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140c31270_rootA {
+    unsigned char _pad_0[0x18];
+    Struct_140c31270_i* unk18;  // 18
+    unsigned char _pad_20[0x48];
+    float unk68;  // 68
+    unsigned char _pad_6C[0x4];
+};
+static_assert(sizeof(Struct_140c31270_rootA) == 0x70, "Struct_140c31270_rootA layout");
+}
+
+namespace {
+// Struct_140c31270_rootB: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140c31270_rootB {
+    unsigned char _pad_0[0x18];
+    Struct_140c31270_i* unk18;  // 18
+    unsigned char _pad_20[0x48];
+    float unk68;  // 68
+    unsigned char _pad_6C[0x4];
+};
+static_assert(sizeof(Struct_140c31270_rootB) == 0x70, "Struct_140c31270_rootB layout");
+}
+
+namespace {
+// Struct_140c31270_shapeB: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140c31270_shapeB {
+    unsigned char _pad_0[0x28];
+    unsigned char unk28[0x48];          // 28  src: SHAPE (embedded object: address only)
+    int unk70;                          // 70
+};
+static_assert(sizeof(Struct_140c31270_shapeB) == 0x74, "Struct_140c31270_shapeB layout");
+}
+
+namespace {
+// Struct_140c31270_v24: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140c31270_v24 {
+    unsigned long long unk00;           // 00
+    unsigned long long unk08;           // 08
+    unsigned long long unk10;           // 10
+};
+static_assert(sizeof(Struct_140c31270_v24) == 0x18, "Struct_140c31270_v24 layout");
+}
+
+namespace {
+// Struct_140c31270_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140c31270_a1 {
+    unsigned long long unk00;           // 00
+    unsigned long long unk08;           // 08
+    unsigned long long unk10;           // 10
+    unsigned long long unk18;           // 18
+    unsigned long long unk20;           // 20
+    unsigned char _pad_28[0x48];
+    float unk70;  // 70
+    unsigned char _pad_74[0x4];
+};
+static_assert(sizeof(Struct_140c31270_a1) == 0x78, "Struct_140c31270_a1 layout");
+}
+
+namespace {
+// Struct_140c31270_bodyA: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140c31270_bodyA {
+    unsigned long long unk00;  // 00
+    unsigned char _pad_8[0x8];
+    unsigned long long unk10;  // 10
+};
+static_assert(sizeof(Struct_140c31270_bodyA) == 0x18, "Struct_140c31270_bodyA layout");
+}
+
+namespace {
+// Struct_140c31270_endTls: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140c31270_endTls {
+    unsigned char _pad_0[0x8];
+    unsigned long long unk08;  // 08
+    unsigned char _pad_10[0x8];
+    unsigned long long unk18;  // 18
+};
+static_assert(sizeof(Struct_140c31270_endTls) == 0x20, "Struct_140c31270_endTls layout");
+}
+
+namespace {
+// Struct_140c31270_streamTls: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140c31270_streamTls {
+    unsigned char _pad_0[0x8];
+    unsigned long long unk08;  // 08
+    unsigned char _pad_10[0x8];
+    unsigned long long unk18;  // 18
+};
+static_assert(sizeof(Struct_140c31270_streamTls) == 0x20, "Struct_140c31270_streamTls layout");
+}
+
+namespace {
+// Struct_140c31270_timerTls: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140c31270_timerTls {
+    unsigned char _pad_0[0x8];
+    unsigned long long unk08;  // 08
+    unsigned char _pad_10[0x8];
+    unsigned long long unk18;  // 18
+};
+static_assert(sizeof(Struct_140c31270_timerTls) == 0x20, "Struct_140c31270_timerTls layout");
+}
+
+struct Lifo {
+    void* m_cur;
+    uint64_t m_08;
+    int32_t m_slabSize;
+    int32_t m_14;
+    uint8_t* m_firstNonLifoEnd;
+    uint8_t* m_end;
+    uint8_t* m_firstSlab;
+};
+
+namespace {
+
+struct MapPointsContactMgr {
+    void** vftable;
+    int32_t memSizeAndFlags;
+    int32_t pad0C;
+    int32_t type;
+    int32_t pad14;
+    void* childMgr;
+    uint8_t invalid;
+};
+
+struct RaycastInputBlock {
+    void* transform;
+    uint64_t motionA;
+    uint64_t shapeA;
+    uint64_t shapeB;
+    float tolerance;
+};
+
+struct alignas(16) Agent3BodyInput {
+    uint64_t bodyA;
+    uint64_t bodyB;
+    uint64_t overrideBodyA;
+    uint64_t input;
+    void* contactMgr;
+    uint64_t pad28;
+    __m128 aabb0;
+    __m128 aabb1;
+    __m128 aabb2;
+    __m128 bTransform;
+    float linearTimInfo;
+    uint32_t pad74[3];
+    __m128 extra80;
+};
+
+}  // namespace
+
+extern "C" unsigned int DAT_14325a8e0;
+extern "C" unsigned int DAT_14325a844;
+extern "C" void* vtbl_141a11c10[];
+extern "C" void* vtbl_141820b98[];
+extern "C" const float DAT_141b5be44;
+extern "C" const __m128 DAT_141b5c730;
+extern "C" const __m128i DAT_141820e50;
+
+extern "C" void hkpProcessCollisionOutputBackup_ctor(void* a1, void* a2);  // 140c31ac0
+extern "C" unsigned char* hkPredGskAgent3_process(Agent3BodyInput* a1, char* a2, unsigned char* a3, __m128* a4, Struct_140c2f410* a5);
+extern "C" void hkpProcessCollisionOutputBackup_rollbackOutput(void* a1, uint64_t a2, uint64_t a3, void* a4, void* a5);  // 140c31fb0
+extern "C" unsigned char* hkPredGskAgent3_cleanup(char* a1, unsigned char* a2, void* a3, void* a4);  // 140c2f990
+extern "C" long long hkAgent1nMachine_Create(long long* a1);  // 140c9caf0
+extern "C" void hkTransform_setMulInverseMul_a4460(__m128* out, const __m128* A, const __m128* B);  // 140aa4460
+extern "C" __int64 hkpGsk_getClosestPoint(__int64 a1, unsigned char* a2, __m128* a3, __m128* a4);  // 140c977d0
+extern "C" long long hkAgent1nMachine_Destroy(unsigned long long* a1, char* a2, long long a3, long long a4);  // 140c9cbf0
+extern "C" void* hkLifoAllocator_allocateFromNewSlab(Lifo* self, int n0);  // 140aa31a0
+extern "C" void hkLifoAllocator_slowBlockFree(Lifo* self, void* p, int n0);  // 140aa3430
+extern "C" void hkAgent1nMachine_Process(void* a1, void* a2, uint64_t a3, void* a4, void* a5);  // 140c9df80
+
+extern "C" uint64_t sub_140c31270(Struct_140c31270_a1* a1, hkpAgent3ProcessInput* a2, Struct_140c31270_a3* a3, __m128* a4, Struct_140c2f410* a5) {
+    Struct_140c31270_timerTls* timerTls = (Struct_140c31270_timerTls*)TlsGetValue(hkMonitorStream_m_instance);
+    Struct_140c31270_curTimer* curTimer = (Struct_140c31270_curTimer*)timerTls->unk08;
+    if ((uint64_t)curTimer < timerTls->unk18) {
+        curTimer->unk00 = "LtCvxLst";
+        curTimer->unk10 = "StTim";
+        curTimer->unk08 = __rdtsc();
+        timerTls->unk08 = (uint64_t)&curTimer->unk18;
+    }
+
+    Struct_140c31270_shapeB* shapeB = (Struct_140c31270_shapeB*)*(uint64_t*)a1->unk08;
+    alignas(16) unsigned char streamWorkspace[0x20F0];
+    hkpProcessCollisionOutputBackup_ctor(streamWorkspace, a5);
+
+    int v12 = 0;
+    MapPointsContactMgr mgrLocal;
+    Agent3BodyInput localInput;
+    RaycastInputBlock rayInput;
+    __m128 hitOut;
+    __m128 transformBuf[4];
+    Struct_140c31270_nextEntry* nextEntry;
+
+    if ((((unsigned char*)a3)[0xB] & 0x20) == 0)
+        goto LABEL_15;
+
+    for (;;) {
+        __m128 v13 = ((const __m128*)a1)[6];
+        __m128 v14 = ((const __m128*)a1)[3];
+        __m128 v15 = ((const __m128*)a1)[4];
+        __m128 v16 = ((const __m128*)a1)[5];
+        mgrLocal.childMgr = (void*)a1->unk20;
+        localInput.bodyA = a1->unk00;
+        localInput.bodyB = a1->unk08;
+        localInput.overrideBodyA = a1->unk10;
+        uint64_t v17 = a1->unk18;
+        localInput.bTransform = v13;
+        float v70 = *(const float*)&a1->unk70;
+        localInput.input = v17;
+        localInput.linearTimInfo = v70;
+        __m128 v18 = ((const __m128*)a1)[8];
+        mgrLocal.vftable = vtbl_141a11c10;
+        localInput.contactMgr = &mgrLocal;
+        mgrLocal.memSizeAndFlags = 0x1FFFF;
+        mgrLocal.type = 2;
+        mgrLocal.invalid = 0;
+        localInput.aabb0 = v14;
+        localInput.aabb1 = v15;
+        localInput.aabb2 = v16;
+        localInput.extra80 = v18;
+
+        nextEntry = (Struct_140c31270_nextEntry*)hkPredGskAgent3_process(&localInput, (char*)a2, (unsigned char*)a3, a4, a5);
+        localInput.contactMgr = mgrLocal.childMgr;
+
+        if (!mgrLocal.invalid) {
+            if (!((unsigned char*)a3)[0xE] || (((unsigned char*)a3)[0xB] & 0x40) != 0)
+                break;
+
+            Struct_140c31270_rootB* rootB = (Struct_140c31270_rootB*)a1->unk08;
+            for (Struct_140c31270_i* i = rootB->unk18; i; i = (Struct_140c31270_i*)i->unk18)
+                rootB = (Struct_140c31270_rootB*)i;
+
+            Struct_140c31270_rootA* rootA = (Struct_140c31270_rootA*)a1->unk00;
+            for (Struct_140c31270_i* j = rootA->unk18; j; j = (Struct_140c31270_i*)j->unk18)
+                rootA = (Struct_140c31270_rootA*)j;
+
+            __m128 minR = _mm_min_ss(_mm_set_ss(rootA->unk68), _mm_set_ss(rootB->unk68));
+            minR = _mm_mul_ss(minR, _mm_set_ss(kFloat_2_copy2));
+            minR = _mm_xor_ps(minR, kMask_AllS_copy3);
+            if (_mm_comile_ss(minR, _mm_set_ss(((Struct_140c31270_a4*)a4)->unk0C)))
+                break;
+        }
+
+        hkpProcessCollisionOutputBackup_rollbackOutput(streamWorkspace, a1->unk00, a1->unk08, a5, (void*)a1->unk20);
+        hkPredGskAgent3_cleanup((char*)a2, (unsigned char*)a3, (void*)a1->unk20, a5->unk08);
+        ((unsigned char*)a3)[0xB] &= ~0x20u;
+
+        Struct_140c31270_v24* v24 = (Struct_140c31270_v24*)&a3->unk0C;
+        if (v24 != nullptr) {
+            v24->unk00 = 0;
+            v24->unk10 = 0;
+            v24->unk08 = 0;
+            *(uint32_t*)&v24->unk10 = 0;
+            ((Struct_140c31270_v24_2*)v24)->unk14 = 0x80000000u;
+        }
+        hkAgent1nMachine_Create((long long*)&a3->unk14);
+        *(uint16_t*)v24 = 0x19;
+        mgrLocal.vftable = vtbl_141820b98;
+
+    LABEL_15:
+        Struct_140c31270_streamTls* streamTls = (Struct_140c31270_streamTls*)TlsGetValue(hkMonitorStream_m_instance);
+        Struct_140c31270_curStream* curStream = (Struct_140c31270_curStream*)streamTls->unk08;
+        if ((uint64_t)curStream < streamTls->unk18) {
+            curStream->unk00 = "StStream";
+            curStream->unk08 = __rdtsc();
+            streamTls->unk08 = (uint64_t)&curStream->unk10;
+        }
+
+        int16_t count = a3->unk0C;
+        a3->unk0C = count - 1;
+        if (count >= 0)
+            goto LABEL_20;
+
+        a3->unk0C = 0x19;
+        hkTransform_setMulInverseMul_a4460(transformBuf, (const __m128*)((Struct_140c31270_unk00*)a1->unk00)->unk10, (const __m128*)((Struct_140c31270_unk00*)a1->unk08)->unk10);
+
+        Struct_140c31270_bodyA* bodyA = (Struct_140c31270_bodyA*)a1->unk00;
+        rayInput.shapeA = bodyA->unk00;
+        uint64_t curShapeB = *(uint64_t*)a1->unk08;
+        rayInput.transform = transformBuf;
+        rayInput.shapeB = curShapeB;
+        rayInput.motionA = bodyA->unk10;
+        rayInput.tolerance = ((Struct_140c31270_unk18*)a1->unk18)->unk10;
+
+        if (!(uint32_t)hkpGsk_getClosestPoint((__int64)&rayInput, (unsigned char*)a3, a4, &hitOut)) {
+        LABEL_20:
+            *(uint32_t*)&((Struct_140c31270_a4*)a4)->unk0C = 0xFEFFFFEEu;
+            int64_t numShapes = shapeB->unk70;
+            hkMemoryRouter* lifo = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+            int32_t allocSize = (4 * numShapes + 0x83) & ~0x7F;
+            uint8_t* buf = (uint8_t*)lifo->stack.cur;
+            uint8_t* nextEnd = buf + allocSize;
+            if (allocSize > lifo->stack.slabSize || nextEnd > (uint8_t*)lifo->stack.end)
+                buf = (uint8_t*)hkLifoAllocator_allocateFromNewSlab((Lifo*)lifo, allocSize);
+            else
+                lifo->stack.cur = nextEnd;
+
+            int32_t* idxBuf = (int32_t*)buf;
+            if ((int32_t)numShapes > 0 && (uint32_t)numShapes >= 8u) {
+                __m128i stepVec = _mm_load_si128(&DAT_141820e50);
+                int32_t vecLimit = (int32_t)numShapes - ((int32_t)numShapes % 8);
+                do {
+                    __m128i v0 = _mm_add_epi32(_mm_shuffle_epi32(_mm_cvtsi32_si128(v12), 0), stepVec);
+                    _mm_storeu_si128((__m128i*)(idxBuf + v12), v0);
+                    int32_t v37 = v12 + 4;
+                    v12 += 8;
+                    __m128i v1 = _mm_add_epi32(_mm_shuffle_epi32(_mm_cvtsi32_si128(v37), 0), stepVec);
+                    _mm_storeu_si128((__m128i*)(idxBuf + v37), v1);
+                } while (v12 < vecLimit);
+            }
+            for (int64_t k = v12; k < numShapes; ++k) {
+                idxBuf[k] = v12++;
+            }
+            idxBuf[numShapes] = -1;
+
+            hkAgent1nMachine_Process(&a3->unk14, a1, (uint64_t)&shapeB->unk28, idxBuf, a5);
+
+            hkMemoryRouter* lifoFree = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+            int32_t alignedSize = (allocSize + 0xF) & ~0xF;
+            if (allocSize > lifoFree->stack.slabSize || buf + alignedSize != (uint8_t*)lifoFree->stack.cur || (uint8_t*)lifoFree->stack.firstNonLifoEnd == buf)
+                hkLifoAllocator_slowBlockFree((Lifo*)lifoFree, buf, alignedSize);
+            else
+                lifoFree->stack.cur = buf;
+
+            nextEntry = (Struct_140c31270_nextEntry*)&a3->unk24;
+            break;
+        }
+
+        hkAgent1nMachine_Destroy((unsigned long long*)&a3->unk14, *(char**)a1->unk18, a1->unk20, (long long)a5->unk08);
+        ((unsigned char*)a3)[0xB] |= 0x20u;
+        *(uint32_t*)&a3->unk0C = 0;
+        hkpProcessCollisionOutputBackup_rollbackOutput(streamWorkspace, a1->unk00, a1->unk08, a5, (void*)a1->unk20);
+    }
+
+    ((unsigned char*)a3)[0xB] |= 0x40u;
+    Struct_140c31270_endTls* endTls = (Struct_140c31270_endTls*)TlsGetValue(hkMonitorStream_m_instance);
+    Struct_140c31270_curEnd* curEnd = (Struct_140c31270_curEnd*)endTls->unk08;
+    if ((uint64_t)curEnd < endTls->unk18) {
+        curEnd->unk00 = "lt";
+        curEnd->unk08 = __rdtsc();
+        endTls->unk08 = (uint64_t)&curEnd->unk10;
+    }
+
+    return (uint64_t)&nextEntry->unk0F & ~0xFULL;
+}

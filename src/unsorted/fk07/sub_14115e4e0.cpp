@@ -1,0 +1,167 @@
+// name: BuildKDTreeNode  // src: GUESS (confidence: medium) (recursive binary split on axis and index range, leaf cases at count 1 and <=4, writes packed node en)
+// sub_14115e4e0: recursive tree node builder (BVH / KD-tree subdivision)
+#include <stdint.h>
+#include <intrin.h>
+#include "skd_ints.h"
+#include "global_names.h"  // global names
+
+// Opaque_14115e4e0_a3: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_14115e4e0_a3;
+
+// Opaque_14115e4e0_field40: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_14115e4e0_field40;
+
+namespace {
+// Struct_14115e4e0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14115e4e0_a2 {
+    void* unk00;  // 00
+};
+static_assert(sizeof(Struct_14115e4e0_a2) == 0x8, "Struct_14115e4e0_a2 layout");
+}
+
+extern "C" long long sub_141160410(void* a1, int a2, void* a3);
+extern "C" void sub_1411604a0(void* a1, const void* a2, void* a3, int a4, int a5, void* a6);
+extern "C" unsigned int hkKdTreeBuildingUtils_WriteLeaf(void* a1, void* a2, void* a3, int a4, int a5, int a6, void* a7);  // 141160430
+extern "C" int hkKdTreeBuilder_splitNode(void* a1, int a2, int a3, void* a4, void* a5, void* a6, const void* a7, const void* a8);  // 14115e7c0
+
+extern "C" __m128 DAT_14325b810[];
+extern "C" __m128 DAT_14325b880;
+
+namespace {
+
+struct alignas(16) BuildContext {
+    char** pData;                       // 0x00
+    int nodeIdx;                        // 0x08
+    int field_0C;                       // 0x0C
+    int startIdx;                       // 0x10
+    int endIdx;                         // 0x14
+    int pad_18[2];                      // 0x18
+    __m128 bboxMin;                     // 0x20
+    __m128 bboxMax;                     // 0x30
+    void* field_40;                     // 0x40
+    void* pad_48;                       // 0x48
+    __m128 mask;                        // 0x50
+};
+
+union SplitInfo {
+    struct {
+        int axis;
+        int splitIdx;
+        uint16_t boundLow;
+        uint16_t boundHigh;
+    } s;
+    int arr[3];
+};
+
+union NodeEntry {
+    struct {
+        uint32_t low;
+        uint16_t b0;
+        uint16_t b1;
+    } s;
+    uint64_t raw;
+};
+
+}  // namespace
+
+extern "C" int sub_14115e4e0(BuildContext* a1, Struct_14115e4e0_a2* a2, Opaque_14115e4e0_a3* a3, int* a4, int* a5) {
+    int endIdx = a1->endIdx;
+    int startIdx = a1->startIdx;
+    int count = endIdx - startIdx;
+
+    if (endIdx == startIdx) {
+        sub_141160410(a2->unk00, a1->nodeIdx, a1->field_40);
+        return 1;
+    }
+    if (count == 1) {
+        sub_1411604a0(a2->unk00, *a1->pData, a3, a1->nodeIdx, startIdx, a1->field_40);
+        return 1;
+    }
+    if (count <= 4) {
+        *a5 += hkKdTreeBuildingUtils_WriteLeaf(a2->unk00, *a1->pData, a3, a1->nodeIdx, startIdx, count, a1->field_40);
+        return 1;
+    }
+
+    SplitInfo split;
+    __m128i v32;
+    if (hkKdTreeBuilder_splitNode(a1->pData, startIdx, endIdx, &split, a5, &v32, &a1->bboxMin, &a1->mask) == 1) {
+        *a5 += hkKdTreeBuildingUtils_WriteLeaf(a2->unk00, *a1->pData, a3, a1->nodeIdx, a1->startIdx, count, a1->field_40);
+        return 1;
+    }
+
+    intptr_t axis = split.s.axis;
+    uint16_t boundHigh = split.s.boundHigh;
+    __m128i v14 = v32;
+    uint16_t boundLow = split.s.boundLow;
+
+    NodeEntry entry;
+    entry.s.b0 = 0;
+    entry.s.b1 = 0;
+    int curNode = *a4;
+    entry.s.b1 = boundHigh;
+    entry.s.b0 = boundLow;
+    int leftNode = curNode + 1;
+    *a4 = curNode + 2;
+
+    intptr_t nodeIdx = a1->nodeIdx;
+    entry.s.low = ((leftNode - (int)nodeIdx) << 3) | ((int)axis & 3) | 0x80000000u;
+    ((uint64_t*)(a2->unk00))[nodeIdx] = entry.raw;
+
+    __m128 defaultMask = g_InitMovemaskLaneMaskTable_vector;
+    __m128 bboxMax = a1->bboxMax;
+    Opaque_14115e4e0_field40* field40 = (Opaque_14115e4e0_field40*)a1->field_40;
+    int field0C = a1->field_0C;
+
+    __m128i v33;
+    __m128i v34;
+    BuildContext leftCtx;
+    BuildContext rightCtx;
+
+    leftCtx.pData = (char**)&v33;
+    leftCtx.startIdx = a1->startIdx;
+    leftCtx.endIdx = split.s.splitIdx;
+
+    rightCtx.pData = (char**)&v34;
+    rightCtx.nodeIdx = leftNode + 1;
+    int parentEnd = a1->endIdx;
+
+    v33 = v14;
+    v34 = v14;
+
+    __m128 bboxMin = a1->bboxMin;
+    leftCtx.mask = defaultMask;
+    leftCtx.nodeIdx = leftNode;
+    leftCtx.bboxMin = bboxMin;
+    leftCtx.bboxMax = bboxMax;
+    *((uint16_t*)&leftCtx.bboxMin + axis + 6) = boundHigh;
+
+    int splitIdx = split.s.splitIdx;
+    rightCtx.endIdx = parentEnd;
+    rightCtx.mask = defaultMask;
+    rightCtx.startIdx = splitIdx;
+    rightCtx.bboxMin = bboxMin;
+    rightCtx.bboxMax = bboxMax;
+    *((uint16_t*)&rightCtx.bboxMin + axis) = boundLow;
+
+    rightCtx.field_40 = field40;
+    rightCtx.field_0C = field0C;
+    leftCtx.field_40 = field40;
+    leftCtx.field_0C = field0C;
+
+    if (splitIdx == parentEnd || splitIdx == a1->startIdx) {
+        __m128 m = a1->mask;
+        split.arr[0] = 6;
+        split.arr[1] = 5;
+        split.arr[2] = 3;
+        s64 idx = split.arr[axis];
+        __m128 masked = _mm_and_ps(m, hkVector4Comparison_s_maskFromBits[idx * 2]);
+        leftCtx.mask = masked;
+        rightCtx.mask = masked;
+    }
+
+    int depthLeft = sub_14115e4e0(&leftCtx, a2, a3, a4, a5);
+    int depthRight = sub_14115e4e0(&rightCtx, a2, a3, a4, a5);
+    if (depthLeft > depthRight)
+        depthRight = depthLeft;
+    return depthRight + 1;
+}

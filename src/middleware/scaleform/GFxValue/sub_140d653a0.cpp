@@ -1,0 +1,46 @@
+// name: GArrayDataBase<GFxFilterDesc, GAllocatorGH<GFxFilterDesc, 2>, GArrayDefaultPolicy>::Reserve  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.922; declared void GArrayDataBase<GFxFilterDesc,GAllocatorGH<GFxFilterDesc,2>,GArrayDefaultPolicy>::Reserve(void const *,unsigned __int64))
+// sub_140d653a0 -- byte-array capacity setter on the Scaleform GMemory heap.
+// a1 = {T* data; u64 size; u64 cap}; cap = (n + 3) & ~3 bytes.
+//   n == 0: free data (heap vfunc +0x60, old pointer in rdx), data = cap = 0
+//   data != 0: realloc (+0x58)(heap, data, cap)
+//   data == 0: alloc (+0x50)(heap, cap, &tag) with tag = 2
+// (a2 is unused.)
+#include "types/GMemoryHeap.h"
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140d653a0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140d653a0_a1 {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x8];
+    void* unk10;  // 10
+};
+static_assert(sizeof(Struct_140d653a0_a1) == 0x18, "Struct_140d653a0_a1 layout");
+}
+extern "C" GMemoryHeap* DAT_143275ae0;
+
+extern "C" void sub_140d653a0(Struct_140d653a0_a1* a1, void* a2, unsigned long long a3) {
+    void* old = a1->unk00;
+    unsigned long long cap;
+    if (a3 == 0) {
+        cap = 0;
+        if (old) {
+            void* heap = GMemory_pGlobalHeap;
+            ((GMemoryHeap*)heap)->vtbl->Free((GMemoryHeap*)heap, old);
+            a1->unk00 = 0;
+            a1->unk10 = 0;
+            return;
+        }
+    } else {
+        void* heap = GMemory_pGlobalHeap;
+        cap = (a3 + 3) & 0xFFFFFFFFFFFFFFFCULL;
+        if (old) {
+            a1->unk00 = ((GMemoryHeap*)heap)->vtbl->Realloc((GMemoryHeap*)heap, old, cap);
+            a1->unk10 = (void*)cap;
+            return;
+        }
+        unsigned int tag = 2;
+        a1->unk00 = ((GMemoryHeap*)heap)->vtbl->Alloc_A((GMemoryHeap*)heap, cap, &tag);
+    }
+    a1->unk10 = (void*)cap;
+}

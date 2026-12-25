@@ -1,0 +1,35 @@
+// bgs__saveload__LoadRequest: the methods of the class, one per function of the original (docs/code-layout.md).
+// Layout: types/bgs__saveload__LoadRequest.h
+#include "types/bgs__saveload__Request.h"
+#include "types/bgs__saveload__LoadRequest.h"
+#include "global_names.h"  // global names
+
+// Opaque_14062b950_movedPtr: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_14062b950_movedPtr;
+extern "C" bgs__saveload__Request* BGSSaveLoadRequest_ctor(bgs__saveload__Request*, int, int);  // 140632b30
+extern "C" char DAT_14190ac08[];
+extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
+
+// sub_14062b950  name: BGSObjectTaker::BGSObjectTaker  // src: GUESS (confidence: low) (writes vtable, moves a pointer out of srcPtr, sets two bools and an int; constructor shape)
+bgs__saveload__LoadRequest* bgs__saveload__LoadRequest::BGSObjectTaker(void** srcPtr /* src: GUESS (medium) */, int value /* src: GUESS (low) */, bool flag24 /* src: GUESS (low) */, bool flag25 /* src: GUESS (low) */) {
+    SKD_FN(14062b950);
+    BGSSaveLoadRequest_ctor(this, 0xD0000010u, 1);
+    *(void**)this = bgs_saveload_LoadRequest_vftable;
+    Opaque_14062b950_movedPtr* movedPtr = (Opaque_14062b950_movedPtr*)*srcPtr;  // src: GUESS (medium) pointer taken from *srcPtr
+    *srcPtr = 0;  // ownership transferred out of the caller's slot
+    *(void**)&this->unk18 = movedPtr;
+    this->unk25 = flag25;
+    this->unk20 = value;
+    this->unk24 = flag24;
+    return this;
+}
+
+// sub_14062e200  name: bgs::saveload::LoadRequest::~LoadRequest  // src: GUESS (confidence: medium) (calls a teardown helper, then frees 0x28-byte object when bit 0 set; scalar deleting destructor patt)
+// sub_14062e200: call sub_140632b80; if (a2 & 1) sub_1415a743c(a1, 0x28); return a1
+bgs__saveload__LoadRequest* bgs__saveload__LoadRequest::Destruct_14062e200(char freeMemory /* src: GUESS (medium) */) {
+    SKD_FN(14062e200);
+    this->SaveOperationRequest();
+    if ((freeMemory & 1) != 0)
+        operator_delete_sized(this, 0x28);
+    return this;
+}

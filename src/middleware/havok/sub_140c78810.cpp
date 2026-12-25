@@ -1,0 +1,22 @@
+// name: hkMapBase::remove_ByKey_140c78810  // src: GUESS (confidence: high) (finds the key and removes its slot; returns 0 (HK_SUCCESS) or 1)
+// locals: src: GUESS (confidence: medium) (named from their use)
+
+namespace {
+// Struct_140c78810_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140c78810_a1 {
+    unsigned char _pad_0[0xC];
+    int unk0C;  // 0C
+};
+static_assert(sizeof(Struct_140c78810_a1) == 0x10, "Struct_140c78810_a1 layout");
+}
+extern "C" long long hkMapBase_findKey_77f50(void* p, int a2);  // 140c77f50
+extern "C" void hkMapBase_remove_78850(void* p, long long v);  // 140c78850
+
+// Range check on a2 via sub_140c77f50; if within bound, dispatch to sub_140c78850; returns 1 when out of range.
+extern "C" long long sub_140c78810(Struct_140c78810_a1* self /* src: GUESS (medium) */, int a2) {
+    long long iterator = hkMapBase_findKey_77f50(self, a2);
+    if ((int)iterator > self->unk0C)
+        return 1;
+    hkMapBase_remove_78850(self, iterator);
+    return 0;
+}

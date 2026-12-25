@@ -1,0 +1,67 @@
+// SkyrimVM__LOSEventSaveFunctor: the methods of the class, one per function of the original (docs/code-layout.md).
+// Layout: types/SkyrimVM__LOSEventSaveFunctor.h
+#include "types/SkyrimVM__LOSEventSaveFunctor.h"
+#include "types/SaveStorageWrapper.h"
+struct BSStorage;
+// Opaque_1409e71b0_target2: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_1409e71b0_target2;
+namespace {
+// Struct_1409e71b0_entry_unk00: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_1409e71b0_entry::unk00; class not known)
+struct Struct_1409e71b0_entry_unk00 {
+    unsigned char _pad_0[0x8];
+    void* unk08;                        // 08
+    unsigned int unk10;                 // 10
+    unsigned int unk14;                 // 14
+    unsigned char unk18;                // 18
+    unsigned char _pad_19[0x3];
+    unsigned char unk1C;  // 1C
+    unsigned char _pad_1D[0x3];
+};
+static_assert(sizeof(Struct_1409e71b0_entry_unk00) == 0x20, "Struct_1409e71b0_entry_unk00 layout");
+}
+namespace {
+// Struct_1409e71b0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1409e71b0_entry {
+    Struct_1409e71b0_entry_unk00* unk00;  // 00
+};
+static_assert(sizeof(Struct_1409e71b0_entry) == 0x8, "Struct_1409e71b0_entry layout");
+}
+namespace {
+}
+extern "C" bool sub_1409cf9b0(BSStorage* a, unsigned int b);
+extern "C" int BSStorage_Write_unsigned_char(void* a, unsigned char b);  // 1409ebe00
+
+// sub_1409e71b0  name: SkyrimVM::LOSEventSaveFunctor::operator()  // src: LE_MAP (??RLOSEventSaveFunctor@SkyrimVM@@QAE?AW4ForEachResult@BSContainer@@ABV?$BSTSmartPointer@VLOSEventData@SkyrimVM@@UBSTSmartPointerIntrusiveRefCount@@@@@Z, matched within its source file (tools: small pool), confidence: medium: score 10.0, gap 4.0)
+// sub_1409e71b0: state-byte guarded validation chain (vcall + 2x cf9b0 + 2x ebe00); returns bool.
+bool SkyrimVM__LOSEventSaveFunctor::sub_1409e71b0(void* entry__p) {
+    SKD_FN(1409e71b0);
+    SkyrimVM__LOSEventSaveFunctor* state /* src: GUESS (medium) */ = this;
+    Struct_1409e71b0_entry* entry /* src: GUESS (medium) */ = (Struct_1409e71b0_entry*)entry__p;
+    if (state->unk00 && entry->unk00) {
+        state->unk00 = true;
+        char* owner = (char*)state->unk10;  // src: GUESS (medium) (vcall receiver)
+        bool valid = (*(bool (**)(void*, void*, void*))(*(char**)owner + 0x10))(  // src: GUESS (low)
+            owner, state->unk08, entry->unk00->unk08);
+        state->unk00 = valid;
+        if (valid && sub_1409cf9b0((SaveStorageWrapper*)(state->unk08), entry->unk00->unk10)) {
+            SaveStorageWrapper* target = (SaveStorageWrapper*)state->unk08;  // src: GUESS (medium)
+            state->unk00 = true;
+            if (sub_1409cf9b0(target, entry->unk00->unk14)) {
+                Opaque_1409e71b0_target2* target2 = (Opaque_1409e71b0_target2*)state->unk08;  // src: GUESS (medium)
+                state->unk00 = true;
+                if (!BSStorage_Write_unsigned_char(target2, entry->unk00->unk18)) {
+                    Opaque_1409e71b0_target2* target3 = (Opaque_1409e71b0_target2*)state->unk08;  // src: GUESS (medium)
+                    state->unk00 = true;
+                    if (!BSStorage_Write_unsigned_char(target3, entry->unk00->unk1C)) {
+                        state->unk00 = true;
+                        return true;
+                    }
+                }
+            }
+        }
+        state->unk00 = false;
+        return false;
+    }
+    state->unk00 = false;
+    return false;
+}

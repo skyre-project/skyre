@@ -1,0 +1,43 @@
+// NiTPrimitiveArray<...> -- minimal class header: no layout source has this class yet;
+// it declares only what is certain (the vtable pointer at 00) so the class's functions can
+// live in a class file. The class TEMPLATE: each instance is its own class, this struct is the prefix they share. Name: // src: EXE (RTTI: 22 instances of the class template own functions here, e.g. NiTPrimitiveArray<BSAnimNoteListener::BSAnimReceiverType *>)
+// CLASS MODE: virtual slots and the methods of src/netimmerse/NiSystem/NiTPrimitiveArray/NiTPrimitiveArray.cpp, src/netimmerse/NiSystem/NiTPrimitiveArray/NiTPrimitiveArray_p2.cpp;
+// keep it in step with the class file.
+#pragma once
+#include <stddef.h>
+#include <stdint.h>
+#include "types/_nested.h"
+#include "skd.h"
+
+
+struct Actor;  // classhdr: method type
+struct NiTPrimitiveArray {
+    // virtual functions in retail slot order (implicit vtable pointer at 00)
+    virtual ~NiTPrimitiveArray();                // slot 000 (no vtable struct)
+
+    // ---- class methods (classhdr.py) ----
+    SKD_METHOD NiTPrimitiveArray* DeletingDtor_BGSAddonNode(char flags /* src: GUESS (medium) */); // sub_1401c7090
+    SKD_METHOD NiTPrimitiveArray* DeletingDtor_TESObjectCELL(char freeFlag /* src: GUESS (medium) */); // sub_1401c70e0
+    SKD_METHOD void* DeletingDtor_BSAnimNoteReceiverType(char flags /* src: GUESS (medium) */); // sub_1402f8de0
+    SKD_METHOD void* DeletingDtor_BGSCameraPath(char freeFlag /* src: GUESS (medium) */); // sub_1403184f0
+    SKD_METHOD NiTPrimitiveArray* DeletingDtor_NiAVObject(char freeMemory /* src: GUESS (high) */); // sub_1404b02e0
+    SKD_METHOD NiTPrimitiveArray* DeletingDtor_CombatGroup(char flags /* src: GUESS (medium) */); // sub_140854a10
+    SKD_METHOD NiTPrimitiveArray* DeletingDtor_UShort(char flags /* src: GUESS (medium) (bit 0 selects delete-this) */); // sub_140eebb50
+    SKD_METHOD NiTPrimitiveArray* DeletingDtor_UInt(unsigned char flags /* src: GUESS (medium) */);  // sub_140eee2c0
+    SKD_METHOD NiTPrimitiveArray* DeletingDtor_Char(char flag /* src: GUESS (medium) (bit0 selects whether to free the object) */);  // sub_140f1af80
+    SKD_METHOD void* DeletingDtor_NiBoundingVolume(char flags /* src: GUESS (medium) */); // sub_140f3e2a0
+    SKD_METHOD NiTPrimitiveArray* DeletingDtor_BSAnimReceiverType(char freeFlag /* src: GUESS (medium) */); // sub_140f6a740
+    SKD_METHOD NiTPrimitiveArray* DeletingDtor_NiTObjectArray(char flags /* src: GUESS (high) */); // sub_140fa3cd0
+    SKD_METHOD NiTPrimitiveArray* DeletingDtor_NiPointer(char deleteFlags /* src: GUESS (medium) */); // sub_140fe1b90
+    SKD_METHOD NiTPrimitiveArray* Destruct_140fed070(char freeSelf /* src: GUESS (medium) */); // sub_140fed070
+    SKD_METHOD NiTPrimitiveArray* DeletingDtor_ImageSpaceEffect(char freeMemory /* src: GUESS (medium) */); // sub_141507c70
+    SKD_METHOD NiTPrimitiveArray* DeletingDtor_TextureFilterMode(char freeFlags /* src: GUESS (medium) */); // sub_14152b510
+    SKD_METHOD NiTPrimitiveArray* DeletingDtor_bool(char freeFlag /* src: GUESS (medium) */);  // sub_141551ec0
+    SKD_METHOD NiTPrimitiveArray* DeletingDtor_Int(char freeSelf /* src: GUESS (medium) */);   // sub_141554be0
+    SKD_METHOD NiTPrimitiveArray* DeletingDtor_EffectInput(unsigned int flags /* src: GUESS (medium) */); // sub_141554c30
+    SKD_METHOD NiTPrimitiveArray* DeletingDtor_ImageSpaceEffectParam(char freeSelf /* src: GUESS (medium) */); // sub_141554c80
+    SKD_METHOD NiTPrimitiveArray* DeletingDtor_ImageSpaceTexture(char deleteFlag /* src: GUESS (high) */); // sub_141554cd0
+    SKD_METHOD NiTPrimitiveArray* DeletingDtor_void__cdeclNiStream(int flags); // sub_140ee93c0
+};
+
+static_assert(sizeof(NiTPrimitiveArray) == 0x8, "NiTPrimitiveArray layout");

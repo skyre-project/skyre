@@ -1,0 +1,30 @@
+// name: GArrayDataBase<GFxAmpFuncStats>::Resize  // src: GUESS (confidence: low) (sets the size and makes the block larger or smaller)
+
+namespace {
+// Struct_140e5f840_a: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140e5f840_a {
+    unsigned char _pad_0[0x8];
+    unsigned long long unk08;           // 08
+    unsigned long long unk10;           // 10
+};
+static_assert(sizeof(Struct_140e5f840_a) == 0x18, "Struct_140e5f840_a layout");
+}
+extern "C" void sub_140deb080(void* a, void* b, unsigned long long n);
+
+// sub_140e5f840: container resize-to-n with capacity growth/shrink hint, stores size at +8
+extern "C" void sub_140e5f840(Struct_140e5f840_a* self, unsigned long long n) {
+    Struct_140e5f840_a* a = self;
+    unsigned long long cap = a->unk10;
+    if (n >= a->unk08) {
+        if (n >= cap) {
+            sub_140deb080(self, self, n + (n >> 2));
+        }
+        a->unk08 = n;
+        return;
+    } else if (n < (cap >> 1)) {
+        sub_140deb080(self, self, n);
+        a->unk08 = n;
+        return;
+    }
+    a->unk08 = n;
+}

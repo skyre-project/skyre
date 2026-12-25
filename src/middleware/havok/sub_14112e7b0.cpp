@@ -1,0 +1,94 @@
+// name: hkpMoppNodeState_DeriveChild  // src: GUESS (confidence: low) (copies the parent's state, works the offsets out again and calls sub_14112f150 and sub_14112ee00)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_14112e7b0: copy 0x44-byte header, rebuild delta table, init via sub_14112f150/sub_14112ee00.
+#include <intrin.h>
+#include <stdint.h>
+
+namespace {
+// Struct_14112e7b0_unk34: the fields this code uses; src: SHAPE (2 accesses, class not known)
+struct Struct_14112e7b0_unk34 {
+    unsigned char _pad_0[0xC];
+    int unk0C;                          // 0C
+    int unk10;                          // 10
+};
+}
+
+namespace {
+// Struct_14112e7b0_s: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14112e7b0_s {
+    unsigned char _pad_0[0x10];
+    float unk10;  // 10
+    unsigned char _pad_14[0xC];
+    float unk20;  // 20
+    unsigned char _pad_24[0xC];
+    float unk30;  // 30
+    unsigned char _pad_34[0xC];
+    double unk40;  // 40
+};
+static_assert(sizeof(Struct_14112e7b0_s) == 0x48, "Struct_14112e7b0_s layout");
+}
+
+namespace {
+// Struct_14112e7b0_d_2: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_14112e7b0_d_2 {
+    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_14112e7b0_d_2) == 0x8, "Struct_14112e7b0_d_2 layout");
+}
+
+namespace {
+// Struct_14112e7b0_a3: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_14112e7b0_a3 {
+    unsigned char _pad_0[0x34];
+    unsigned char unk34[0x4];  // 34  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_14112e7b0_a3) == 0x38, "Struct_14112e7b0_a3 layout");
+}
+
+namespace {
+// Struct_14112e7b0_d: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14112e7b0_d {
+    unsigned char _pad_0[0x4];
+    char unk04;  // 04
+    unsigned char _pad_5[0xB];
+    unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
+    unsigned char unk20[0x10];          // 20  src: SHAPE (embedded object: address only)
+    unsigned char unk30[0x8];           // 30  src: SHAPE (embedded object: address only)
+    int unk38;                          // 38
+    int unk3C;                          // 3C
+    unsigned char unk40[0x8];           // 40  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_14112e7b0_d) == 0x48, "Struct_14112e7b0_d layout");
+}
+
+extern "C" void sub_14112f150(void* a, void* b, void* c);
+extern "C" void sub_14112ee00(void* a);
+
+extern "C" __int64 sub_14112e7b0(__int64 a1, __int64 a2, int* a3, __int64 a4) {
+    Struct_14112e7b0_d* d = (Struct_14112e7b0_d*)a1;
+    const Struct_14112e7b0_s* s = (Struct_14112e7b0_s*)a2;
+    _mm_storeu_ps((float*)((Struct_14112e7b0_d_2*)d)->unk00, _mm_loadu_ps((const float*)((const char*)s + 0x00)));
+    _mm_storeu_ps((float*)&d->unk10, _mm_loadu_ps(&s->unk10));
+    _mm_storeu_ps((float*)&d->unk20, _mm_loadu_ps(&s->unk20));
+    _mm_storeu_ps((float*)&d->unk30, _mm_loadu_ps(&s->unk30));
+    _mm_store_sd((double*)&d->unk40, _mm_load_sd(&s->unk40));
+    d->unk38 = a3[0xB] - a3[0xA];
+    int unk3C = a3[0xC];
+    int index = 0;
+    d->unk3C = unk3C;
+    if (a3[0xC] > 0) {
+        long long childOffset = (char*)a1 - (char*)a3;
+        char* unk34 = (char*)((Struct_14112e7b0_a3*)a3)->unk34;
+        do {
+            ++index;
+            ((Struct_14112e7b0_unk34*)((char*)unk34 + childOffset))->unk0C = *(int*)unk34;
+            ((Struct_14112e7b0_unk34*)((char*)unk34 + childOffset))->unk10 = ((int*)unk34)[1] - *(int*)unk34;
+            unk34 += 4;
+        } while (index < a3[0xC]);
+    }
+    sub_14112f150((void*)a1, a3, (void*)a4);
+    *(int*)a1 = *(const int*)a2 + 1;
+    d->unk04 = 0;
+    sub_14112ee00((void*)a1);
+    return a1;
+}

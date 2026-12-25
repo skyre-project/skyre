@@ -1,0 +1,78 @@
+// name: ReleaseStringAndVectorBuffers  // src: GUESS (confidence: low) (frees two heap vectors at slots 4 and 7, then the string buffer at slot 0, resetting capacity to the)
+// sub_1415d10f0: release two vector-like buffers and reset the string-like member at block[0..3]
+#include <stdint.h>
+
+namespace {
+// Struct_1415d10f0_block: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1415d10f0_block {
+    long long unk00;  // 00
+    unsigned char _pad_8[0x8];
+    long long unk10;                    // 10
+    long long unk18;                    // 18
+    long long unk20;                    // 20
+    long long unk28;                    // 28
+    long long unk30;                    // 30
+    long long unk38;                    // 38
+    long long unk40;                    // 40
+    long long unk48;                    // 48
+};
+static_assert(sizeof(Struct_1415d10f0_block) == 0x50, "Struct_1415d10f0_block layout");
+}
+extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
+extern "C" __declspec(noreturn) void _invalid_parameter_noinfo_noreturn();
+
+typedef long long (*FreeFn_1415d10f0)(long long);
+
+extern "C" long long sub_1415d10f0(Struct_1415d10f0_block* block /* src: GUESS (low) (string-like block, slots 0..3) */) {
+    long long freeResult = 0;  // src: GUESS (medium) (last free call's return value)
+    long long bufA = block->unk38;  // src: GUESS (medium) (first heap buffer, slot 7)
+    long long bufB;  // src: GUESS (medium) (second heap buffer, slot 4)
+    long long bufMain;  // src: GUESS (medium) (main buffer, slot 0)
+    long long header;  // src: GUESS (medium) (allocation header read from ptr-8)
+    unsigned long long allocSize;  // src: GUESS (medium) (block size, 8-byte aligned)
+    unsigned long long capacity;  // src: GUESS (medium) (capacity in slot 3)
+    if (bufA) {
+        allocSize = ((unsigned long long)block->unk48 - (unsigned long long)bufA) & 0xFFFFFFFFFFFFFFF8ULL;
+        if (allocSize >= 0x1000) {
+            header = *(long long*)(bufA - 8);
+            if ((unsigned long long)(bufA - header - 8) > 0x1F)
+                goto LABEL_17;
+            bufA = header;
+        }
+        freeResult = ((FreeFn_1415d10f0)operator_delete_sized)(bufA);
+        block->unk38 = 0;
+        block->unk40 = 0;
+        block->unk48 = 0;
+    }
+    bufB = block->unk20;
+    if (bufB) {
+        allocSize = ((unsigned long long)block->unk30 - (unsigned long long)bufB) & 0xFFFFFFFFFFFFFFF8ULL;
+        if (allocSize >= 0x1000) {
+            header = *(long long*)(bufB - 8);
+            if ((unsigned long long)(bufB - header - 8) > 0x1F)
+                goto LABEL_17;
+            bufB = header;
+        }
+        freeResult = ((FreeFn_1415d10f0)operator_delete_sized)(bufB);
+        block->unk20 = 0;
+        block->unk28 = 0;
+        block->unk30 = 0;
+    }
+    capacity = block->unk18;
+    if (capacity >= 0x10) {
+        bufMain = block->unk00;
+        if (capacity + 1 >= 0x1000) {
+            header = *(long long*)(bufMain - 8);
+            if ((unsigned long long)(bufMain - header - 8) > 0x1F)
+                goto LABEL_17;
+            bufMain = header;
+        }
+        freeResult = ((FreeFn_1415d10f0)operator_delete_sized)(bufMain);
+    }
+    block->unk10 = 0;
+    block->unk18 = 0xF;
+    *(char*)block = 0;
+    return freeResult;  // src: GUESS (low)
+LABEL_17:
+    _invalid_parameter_noinfo_noreturn();
+}

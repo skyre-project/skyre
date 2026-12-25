@@ -1,0 +1,114 @@
+// name: CraftingSubMenus::EnchantConstructMenu::CalculateCharge  // src: EXE (FxDelegate callback "CalculateCharge" registered by sub_14091e050, vtable slot of that class)
+// sub_14091ec10: slider value update (record float write, owner refresh, SetSliderValue dispatch)
+#include "types/FxDelegateArgs.h"
+#include <windows.h>
+#include "types/GFxValue.h"
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_14091ec10_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14091ec10_v3 {
+    unsigned char _pad_0[0xC];
+    int unk0C;  // 0C
+    unsigned char _pad_10[0x10];
+    float unk20;  // 20
+    unsigned char _pad_24[0x4];
+};
+static_assert(sizeof(Struct_14091ec10_v3) == 0x28, "Struct_14091ec10_v3 layout");
+}
+
+namespace {
+// Struct_14091ec10_v2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_14091ec10_v2 {
+    unsigned char _pad_0[0x38];
+    void* unk38;                        // 38
+    unsigned int unk40;                 // 40
+    unsigned char _pad_44[0x4];
+    void* unk48;  // 48
+    unsigned char _pad_50[0xC8];
+    void* unk118;  // 118
+    unsigned char _pad_120[0x8];
+    unsigned int unk128;  // 128
+    unsigned char _pad_12C[0x74];
+    void* unk1A0;  // 1A0
+    unsigned char _pad_1A8[0x38];
+    long long unk1E0;  // 1E0
+    unsigned char _pad_1E8[0x18];
+    unsigned int unk200;  // 200
+    unsigned char _pad_204[0xC];
+    unsigned int unk210;                // 210
+    float unk214;                       // 214
+    float unk218;                       // 218
+    unsigned char _pad_21C[0x4];
+};
+static_assert(sizeof(Struct_14091ec10_v2) == 0x220, "Struct_14091ec10_v2 layout");
+}
+extern "C" void* TESAudio_GetNoActivationSound(void);  // 1405e9ae0
+extern "C" void SendHUDMessage_ShowHUDMessage(const char* text, void* ctx, bool dedupe);  // 140991a30
+extern "C" void UIUtils_PlayMenuSound_92170(char* p1);  // 140992170
+extern "C" unsigned char GFxValue_ObjectInterface_Invoke(void** self, char* slot2, long long extra, const char* name, char* recs, unsigned count, char resolve);  // 140cf6160
+extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
+extern "C" void CraftingSubMenus_EnchantConstructMenu_UpdateEnchantment(void* self);  // 1409272d0
+extern "C" void CraftingSubMenus_EnchantConstructMenu_SetFilter(void* self, unsigned v, int zero);  // 140927750
+extern "C" void CraftingSubMenus_EnchantConstructMenu_UpdateEntryList(void* self, void* slot, int zero);  // 140918960
+extern "C" void CraftingSubMenu_SetItemInfo_Entry(void* self, void* p);  // 1409174d0
+extern "C" void CraftingSubMenu_SetItemInfo_Form(void* self, void* p);  // 140917610
+extern "C" const char* DAT_1420b0070;
+extern "C" char DAT_141973f98[];
+
+namespace {
+struct Rec {
+    void* a;
+    unsigned b;
+    double c;
+    ~Rec() {
+        if (b & 0x40)
+            GFxValue_ObjectInterface_ObjectRelease(a, (char*)&a, (int*)&c);
+    }
+};
+}
+
+extern "C" long long sub_14091ec10(FxDelegateArgs* self) {
+    char* result = nullptr;
+    Struct_14091ec10_v2* v2 = (Struct_14091ec10_v2*)self->_handler;
+    if (self->_numArgs) {
+        unsigned idx = v2->unk200;
+        if (idx < v2->unk128) {
+            Struct_14091ec10_v3* v3 = (Struct_14091ec10_v3*)((char**)v2->unk118)[(long long)idx];
+            if (v3->unk0C == 0x10) {
+                float v4 = v3->unk20;
+                v3->unk20 = *(double*)&self->_args->Value;
+                CraftingSubMenus_EnchantConstructMenu_UpdateEnchantment(v2);
+                if (v2->unk218 < v2->unk214) {
+                    SendHUDMessage_ShowHUDMessage(sEnchantInsufficientCharge, 0, true);
+                    void* c = TESAudio_GetNoActivationSound();
+                    UIUtils_PlayMenuSound_92170((char*)c);
+                    v3->unk20 = v4;
+                    CraftingSubMenus_EnchantConstructMenu_UpdateEnchantment(v2);
+                    Rec r;
+                    r.a = 0;
+                    r.b = 3;
+                    r.c = v4;
+                    GFxValue_ObjectInterface_Invoke((void**)v2->unk38, (char*)v2->unk48, 0,
+                                                    str_SetSliderValue, (char*)&r.a, 1,
+                                                    (v2->unk40 & 0x8F) == 8);
+                }
+                CraftingSubMenus_EnchantConstructMenu_SetFilter(v2, v2->unk210, 0);
+                CraftingSubMenus_EnchantConstructMenu_UpdateEntryList(v2, &v2->unk118, 0);
+                result = (char*)(v2->unk1E0);
+                if (result) {
+                    Rec q;
+                    q.a = 0;
+                    q.b = 0;
+                    void* v7 = v2->unk1A0;
+                    if (v7)
+                        CraftingSubMenu_SetItemInfo_Entry(v2, v7);
+                    else
+                        CraftingSubMenu_SetItemInfo_Form(v2, result);
+                    result = (char*)(q.b >> 6);
+                }
+            }
+        }
+    }
+    return (long long)result;
+}

@@ -1,0 +1,200 @@
+// name: BSPlatform::BSBNETFile::ExecuteMarketplaceDownload  // src: GUESS (confidence: medium) (builds a MarketplaceDownload from URL strings, runs it, copies status code, message and result strin)
+// sub_1412925d0: BSPlatform::BSBNETFile::marketplaceDownload execution wrapper
+#include <stdint.h>
+#include <string.h>
+#include <intrin.h>
+#include "skd_ints.h"
+struct BSPlatform__BSBNETFile__download;
+struct BSPlatform__BSBNETFile__marketplaceDownload;
+
+// Opaque_1412925d0_a2: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_1412925d0_a2;
+
+namespace {
+// Struct_1412925d0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1412925d0_a1 {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x8];
+    void* unk10;  // 10
+    unsigned char _pad_18[0x8];
+    unsigned char unk20[0x640];         // 20
+    void* unk660;                       // 660
+    unsigned char _pad_668[0x8];
+    void* unk670;  // 670
+    unsigned char _pad_678[0x8];
+    unsigned char unk680[0x1];  // 680 only its address is used: extent unknown
+};
+static_assert(sizeof(Struct_1412925d0_a1) == 0x688, "Struct_1412925d0_a1 layout");
+}
+
+namespace {
+struct BSStr {
+    char* data;
+    uint16_t len;
+    uint16_t cap;
+    uint32_t pad;
+};
+
+struct Rec {
+    uint32_t code;
+    uint32_t pad;
+    BSStr msg;
+};
+}  // namespace
+
+extern "C" void FreeBlockAndNull(void* pp);  // 14010d6a0
+extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
+extern "C" int* BSPlatform_ContentId_assign(void* dst, void* src);  // 14058ef50
+extern "C" void* Rec_ctor_e7ac0(void* self, const void* o);  // 140ce7ac0
+extern "C" void FreeBlockAndNull_Member08(void* a);  // 140ce7b10
+extern "C" void BSPlatform_ContentId_dtor(void* self);  // 14125ad10
+extern "C" void* BSPlatform_ContentId_ctor_5b430(void* a1, const char* a2);  // 14125b430
+extern "C" void sub_141292e50(BSPlatform__BSBNETFile__download* a1, bool a2, void* a3, unsigned long long a4);
+extern "C" void* BSPlatform_BSBNETFile_marketplaceDownload_ctor(void* a1);  // 141293b10
+extern "C" void bnet_DownloadInfo_dtor(void* a1);  // 141293d90
+extern "C" void* sub_141296550(BSPlatform__BSBNETFile__marketplaceDownload* a1, void* a2, int aw3, void* aw4);
+
+extern "C" char vtbl_141ad3d28[];
+extern "C" char vtbl_141ad3dd0[];
+extern "C" char str_141b58020[];
+
+namespace {
+struct BaseDownload {
+    void* vftable;
+    void* s_08[2];
+    int url[10];
+    Rec status_40;
+    void* s_58[2];
+    uint64_t val_68;
+    void* s_70[2];
+
+    __forceinline BaseDownload() {}
+    __forceinline ~BaseDownload() {
+        vftable = vtbl_141ad3d28;
+        sub_141292e50((BSPlatform__BSBNETFile__download*)this, false, nullptr, 0);
+        FreeBlockAndNull(&s_70[0]);
+        FreeBlockAndNull(&s_58[0]);
+        FreeBlockAndNull_Member08(&status_40);
+        BSPlatform_ContentId_dtor(url);
+        FreeBlockAndNull(&s_08[0]);
+    }
+};
+
+struct MarketplaceDownload : BaseDownload {
+    void* s_80[2];
+    void* s_90[2];
+    void* s_a0[2];
+    uint64_t f_b0;
+    uint64_t f_b8;
+    __m128i f_c0;
+    char f_d0;
+    char pad_d1[0x3f];
+    uint64_t f_110;
+    uint64_t f_118;
+    __m128i f_120;
+    char f_130;
+    char pad_131[0x27];
+    uint64_t f_158;
+    uint64_t f_160;
+    uint64_t f_168;
+    uint64_t f_170;
+    char f_178;
+    char pad_179[0x7ff];
+    uint64_t f_978;
+    uint64_t f_980;
+
+    __forceinline MarketplaceDownload() {
+        BSPlatform_BSBNETFile_marketplaceDownload_ctor(this);
+        f_b0 = 0;
+        f_c0 = _mm_setzero_si128();
+        f_d0 = 0;
+        f_b8 = 0;
+        f_110 = 0;
+        f_120 = _mm_setzero_si128();
+        f_130 = 0;
+        f_118 = 0;
+        f_158 = 0;
+        f_168 = 0;
+        f_170 = 0;
+        f_178 = 0;
+        f_160 = 0;
+        f_978 = 0;
+        f_980 = 0;
+    }
+
+    __forceinline ~MarketplaceDownload() {
+        vftable = vtbl_141ad3dd0;
+        FreeBlockAndNull(&s_a0[0]);
+        FreeBlockAndNull(&s_90[0]);
+        FreeBlockAndNull(&s_80[0]);
+    }
+};
+
+union TempSlot {
+    unsigned int url_buf[10];
+    Rec rec;
+    __forceinline TempSlot() {}
+    __forceinline ~TempSlot() {}
+};
+
+struct UrlTempGuard {
+    TempSlot* slot;
+    __forceinline UrlTempGuard(TempSlot* s, const char* src) : slot(s) {
+        BSPlatform_ContentId_ctor_5b430(slot->url_buf, src);
+    }
+    __forceinline ~UrlTempGuard() {
+        BSPlatform_ContentId_dtor(slot->url_buf);
+    }
+};
+
+struct RecTempGuard {
+    TempSlot* slot;
+    __forceinline RecTempGuard(TempSlot* s, const Rec* src) : slot(s) {
+        Rec_ctor_e7ac0(&slot->rec, src);
+    }
+    __forceinline ~RecTempGuard() {
+        FreeBlockAndNull_Member08(&slot->rec);
+    }
+};
+}  // namespace
+
+extern "C" void sub_1412925d0(Struct_1412925d0_a1* a1, Opaque_1412925d0_a2* a2, Rec* a3, BSStr* a4, u64* a5) {
+    TempSlot tmp;
+    MarketplaceDownload dl;
+
+    const char* s1 = (const char*)a1->unk00;
+    if ((const char*)a1->unk10 == s1) {
+        s1 = (char*)&a1->unk20;
+    }
+
+    {
+        UrlTempGuard ug(&tmp, s1);
+        BSPlatform_ContentId_assign(dl.url, ug.slot->url_buf);
+    }
+
+    const char* s2 = (const char*)a1->unk660;
+    if ((const char*)a1->unk670 == s2) {
+        s2 = (char*)&a1->unk680;
+    }
+
+    BSString_Set_0d710(&dl.s_70[0], s2, 0);
+    bnet_DownloadInfo_dtor(&dl.f_b0);
+    sub_141296550((BSPlatform__BSBNETFile__marketplaceDownload*)&dl, a2, 0, a4);
+
+    const char* def = str_141b58020;
+    {
+        RecTempGuard rg(&tmp, &dl.status_40);
+        a3->code = rg.slot->rec.code;
+        const char* msg = def;
+        if (rg.slot->rec.msg.data) {
+            msg = rg.slot->rec.msg.data;
+        }
+        BSString_Set_0d710(&a3->msg, msg, 0);
+    }
+
+    if (dl.s_58[0]) {
+        def = (const char*)dl.s_58[0];
+    }
+    BSString_Set_0d710(a4, def, 0);
+    *a5 = dl.val_68;
+}

@@ -1,0 +1,162 @@
+// name: BSScaleform::StringTable::Insert  // src: GUESS (confidence: medium) (open-addressing insert that grows via StringTable::Rebuild, copies key and refcounted value into an )
+// sub_14117ae60 -- Scaleform hash-table insert. Entries are 0x28 bytes: next@+0x10 (-2 = empty), home index@+0x18, key@+0x20, refcounted value {obj@+0x28, +0x30}.
+// Open-addressing hash-table insert: grow check, probe, displace chain head, copy key + refcounted value pair.
+#include "types/Struct_14117ae60.h"
+#include "types/Struct_14117acc0.h"
+#include "skd_ints.h"
+
+namespace {
+// Struct_14117ae60_entries_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
+struct Struct_14117ae60_entries_el {
+    unsigned char unk00[0x28];  // 00
+};
+}
+
+namespace {
+// Struct_14117ae60_entries: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
+struct Struct_14117ae60_entries {
+    unsigned char _pad_0[0x8];
+    unsigned long long unk08;  // 08
+};
+}
+
+namespace {
+// Struct_14117ae60_unk00: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_14117ae60_unk00 {
+    unsigned char _pad_0[0x8];
+    unsigned long long unk08;  // 08
+};
+static_assert(sizeof(Struct_14117ae60_unk00) == 0x10, "Struct_14117ae60_unk00 layout");
+}
+
+struct GString;
+
+namespace {
+// Struct_14117ae60_probeEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14117ae60_probeEntry {
+    unsigned char _pad_0[0x10];
+    unsigned long long unk10;  // 10
+};
+static_assert(sizeof(Struct_14117ae60_probeEntry) == 0x18, "Struct_14117ae60_probeEntry layout");
+}
+
+namespace {
+// Struct_14117ae60_keyValuePair: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_14117ae60_keyValuePair {
+    unsigned long long unk00;           // 00
+    unsigned long long unk08;           // 08
+};
+static_assert(sizeof(Struct_14117ae60_keyValuePair) == 0x10, "Struct_14117ae60_keyValuePair layout");
+}
+
+namespace {
+// Struct_14117ae60_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_14117ae60_entry {
+    unsigned char _pad_0[0x10];
+    unsigned long long unk10;           // 10
+    unsigned long long unk18;           // 18
+    unsigned char _pad_20[0x8];
+    unsigned long long unk28;           // 28
+    unsigned long long unk30;           // 30
+};
+static_assert(sizeof(Struct_14117ae60_entry) == 0x38, "Struct_14117ae60_entry layout");
+}
+extern "C" long long BSScaleformImageLoader_LoadProtocolImage(void*, void*, unsigned long long);  // 14117b660
+extern "C" unsigned long long* CallbackEntry_ctor(void*, void*);  // 14117b030
+extern "C" unsigned long long* GString_ctor_fc640(GString* self, void* src);  // 140cfc640
+extern "C" void GString_assign_fd1f0(void* self, void* src);  // 140cfd1f0
+extern "C" long RefCountImpl_AddRef(void*);  // 140cf31e0
+extern "C" void RefCountImpl_Release(void*);  // 140cf3250
+
+extern "C" unsigned long long sub_14117ae60(Struct_14117acc0* table /* src: GUESS (high) */, Struct_14117acc0* growHint /* src: GUESS (medium) */, Struct_14117ae60_keyValuePair* keyValuePair /* src: GUESS (medium) */, u64 hash /* src: GUESS (high) */) {
+    Struct_14117ae60* tableHdr;  // src: GUESS (medium)
+    unsigned long long newCapacity;  // src: GUESS (medium)
+    unsigned long long capacity;  // src: GUESS (medium)
+    unsigned long long slot;  // src: GUESS (medium)
+    unsigned long long* entries;  // src: GUESS (medium)
+    Struct_14117ae60_entry* entry;  // src: GUESS (medium)
+    Struct_14117ae60_keyValuePair* valPair;  // src: GUESS (medium)
+    unsigned long long valObj;  // src: GUESS (medium)
+    unsigned long long result;  // src: GUESS (low) (second word of the stored value pair, also returned)
+    unsigned long long probe;  // src: GUESS (medium)
+    Struct_14117ae60_probeEntry* probeEntry;  // src: GUESS (medium)
+    unsigned long long headHome;  // src: GUESS (medium)
+    u64* prevLink;  // src: GUESS (medium)
+    unsigned long long next;  // src: GUESS (medium)
+    Struct_14117ae60_keyValuePair* val;  // src: GUESS (medium)
+    unsigned long long oldVal;  // src: GUESS (medium)
+
+    // Grow when the load factor is too high (or the table is empty).
+    tableHdr = (Struct_14117ae60*)table->unk00;
+    if (tableHdr) {
+        capacity = tableHdr->unk08;
+        if (5ULL * tableHdr->unk00 <= 4 * capacity + 4)
+            goto LABEL_6;
+        newCapacity = 2 * capacity + 2;
+    } else {
+        newCapacity = 8;
+    }
+    BSScaleformImageLoader_LoadProtocolImage(table, growHint, newCapacity);
+LABEL_6:
+    slot = hash & ((Struct_14117ae60_unk00*)table->unk00)->unk08;
+    ++((unsigned long long*)table->unk00)[0];
+    entries = (unsigned long long*)table->unk00;
+    entry = (Struct_14117ae60_entry*)&((Struct_14117ae60_entries_el*)entries)[slot];
+    if (entry->unk10 == 0xFFFFFFFFFFFFFFFEULL) {
+        // Home slot is empty: write directly.
+        entry->unk10 = 0xFFFFFFFFFFFFFFFFULL;
+        GString_ctor_fc640((GString*)((unsigned long long*)entry + 4), (unsigned long long*)keyValuePair->unk00);
+        valPair = (Struct_14117ae60_keyValuePair*)keyValuePair->unk08;
+        valObj = valPair->unk00;
+        if (valObj) {
+            RefCountImpl_AddRef((void*)valObj);
+            valObj = valPair->unk00;
+        }
+        entry->unk28 = valObj;
+        result = valPair->unk08;
+        entry->unk30 = result;
+    } else {
+        // Collision: find a free slot by linear probing.
+        probe = slot;
+        do {
+            probe = ((Struct_14117ae60_entries*)entries)->unk08 & (probe + 1);
+            probeEntry = (Struct_14117ae60_probeEntry*)&((Struct_14117ae60_entries_el*)entries)[probe];
+        } while (probeEntry->unk10 != 0xFFFFFFFFFFFFFFFEULL);
+        headHome = entry->unk18;
+        if (headHome == slot) {
+            // Occupant belongs to its home slot: move it to the free slot and take over this one.
+            CallbackEntry_ctor(&probeEntry->unk10, &entry->unk10);
+            GString_assign_fd1f0((unsigned long long*)entry + 4, (unsigned long long*)keyValuePair->unk00);
+            val = (Struct_14117ae60_keyValuePair*)keyValuePair->unk08;
+            if (val->unk00)
+                RefCountImpl_AddRef((void*)val->unk00);
+            oldVal = entry->unk28;
+            if (oldVal)
+                RefCountImpl_Release((void*)oldVal);
+            entry->unk28 = val->unk00;
+            result = val->unk08;
+            entry->unk30 = result;
+            entry->unk10 = probe;
+        } else {
+            // Occupant is out of its home chain: unlink it, relocate it, and take this slot.
+            prevLink = entries + 5 * headHome + 2;
+            for (next = *prevLink; *prevLink != slot; next = *prevLink)
+                prevLink = entries + 5 * next + 2;
+            CallbackEntry_ctor(&probeEntry->unk10, &entry->unk10);
+            *prevLink = probe;
+            GString_assign_fd1f0((unsigned long long*)entry + 4, (unsigned long long*)keyValuePair->unk00);
+            val = (Struct_14117ae60_keyValuePair*)keyValuePair->unk08;
+            if (val->unk00)
+                RefCountImpl_AddRef((void*)val->unk00);
+            oldVal = entry->unk28;
+            if (oldVal)
+                RefCountImpl_Release((void*)oldVal);
+            entry->unk28 = val->unk00;
+            result = val->unk08;
+            entry->unk30 = result;
+            entry->unk10 = 0xFFFFFFFFFFFFFFFFULL;
+        }
+    }
+    entry->unk18 = slot;
+    return result;
+}

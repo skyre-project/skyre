@@ -1,0 +1,31 @@
+// name: GArrayDataBase<GASValue, GAllocatorLH<GASValue, 323>, GArrayDefaultPolicy>::Reserve  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.967; declared void GArrayDataBase<GASValue,GAllocatorLH<GASValue,323>,GArrayDefaultPolicy>::Reserve(void const *,unsigned __int64))
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_140d36de0: resize array {ptr,_,_,count} via MemoryManager vtable (free/realloc/alloc)
+#include "types/Struct_140d36de0.h"
+#include "types/GMemoryHeap.h"
+#include "global_names.h"  // global names
+extern "C" GMemoryHeap* DAT_143275ae0;
+extern "C" void sub_140d36de0(Struct_140d36de0* self, void* pheapAddr, unsigned long long newCapacity) {
+    void* unk00 = self->unk00;
+    unsigned long long unk10;
+    if (newCapacity == 0) {
+        unk10 = 0;
+        if (unk00) {
+            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, unk00);
+            self->unk00 = 0;
+            self->unk10 = 0;
+            return;
+        }
+    } else {
+        unk10 = (newCapacity + 3) & 0xFFFFFFFFFFFFFFFCULL;
+        unsigned long long v7 = unk10 << 5;
+        if (unk00) {
+            self->unk00 = GMemory_pGlobalHeap->vtbl->Realloc(GMemory_pGlobalHeap, unk00, v7);
+            self->unk10 = (void*)unk10;
+            return;
+        }
+        int v8 = 0x143;
+        self->unk00 = GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, pheapAddr, v7, &v8);
+    }
+    self->unk10 = (void*)unk10;
+}

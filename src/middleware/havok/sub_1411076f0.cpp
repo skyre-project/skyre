@@ -1,0 +1,10 @@
+// name: hkpDefaultToiResourceMgr::calcContentStatistics  // src: HAVOK_SDK (vtable slot 0x2 of hkpDefaultToiResourceMgr, declared by hkReferencedObject: void calcContentStatistics(hkStatisticsCollector* collector, hkClass* cls))
+// Calls vtable[+0x30](a2, "hkpDefaultToiResourceMgr") then tail-returns vtable[+0x38](a2).
+#include "types/hkpDefaultToiResourceMgr.h"
+#include "types/hkStatisticsCollector.h"
+extern "C" char DAT_141a97fc0[];
+
+extern "C" void* sub_1411076f0(hkpDefaultToiResourceMgr* a1, hkStatisticsCollector* a2) {
+    a2->pushDir(DAT_141a97fc0);
+    return (void*)((long long (*)(hkStatisticsCollector*))(*(const hkStatisticsCollector_vtbl**)a2)->popDir)(a2);
+}

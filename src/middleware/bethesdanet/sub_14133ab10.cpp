@@ -1,0 +1,20 @@
+// name: bnet_std::Functional::CopyableCallable::Call_14133ab10  // src: EXE (RTTI: vtable slot 1 of bnet_std::detail::FunctionImpl<>::CopyableCallable<> and 1 more)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_14133ab10: local 1112-byte scratch, sub_141281040(buf,a2) -> sub_141330930(a1+8, result)
+
+namespace {
+// Struct_14133ab10_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14133ab10_a1 {
+    unsigned char _pad_0[0x8];
+    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_14133ab10_a1) == 0x10, "Struct_14133ab10_a1 layout");
+}
+extern "C" void* bnet_CallbackParams_ctor_81040(void* buf, void* a2);  // 141281040
+extern "C" long long sub_141330930(void* self, void* v);
+
+extern "C" long long sub_14133ab10(Struct_14133ab10_a1* self /* src: GUESS (medium) */, void* a2) {
+    char buf[1112];
+    void* callbackParams = bnet_CallbackParams_ctor_81040(buf, a2);
+    return sub_141330930(&self->unk08, callbackParams);
+}

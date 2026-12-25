@@ -1,0 +1,76 @@
+// name: BSPlatform::BNet::UserContentManager::QuerySubscribedAndWait  // src: GUESS (confidence: low) (Tears down a2's element array, dispatches via BSPlatform::BNet::UserContentManager::QuerySubscribed and releases the result's shared control block)
+#include "types/Struct_1412bdab0.h"
+#include <intrin.h>
+// Tears down a2's element array, dispatches via sub_1412c0760 and releases the result's shared control block.
+#include <windows.h>
+
+namespace {
+// Struct_1412be3a0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1412be3a0_a2 {
+    char* unk00;  // 00
+    unsigned char _pad_8[0x8];
+    unsigned int unk10;  // 10
+    unsigned char _pad_14[0x4];
+};
+static_assert(sizeof(Struct_1412be3a0_a2) == 0x18, "Struct_1412be3a0_a2 layout");
+}
+
+extern "C" char DAT_141adea58[];
+extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
+extern "C" unsigned BSPlatform_BSAsyncRequestMap_Wait(unsigned long long key);  // 1412b2be0
+extern "C" void BSPlatform_BNet_UserContentManager_QuerySubscribed(void* self, void* out, void* func);  // 1412c0760
+
+namespace {
+struct CtlRes {
+    void* obj;
+    volatile long* ctl;
+};
+struct CtlGuard {
+    CtlRes* r;
+    ~CtlGuard() {
+        char* c = (char*)r->ctl;
+        if (c && _InterlockedExchangeAdd((volatile long*)(c + 8), -1) == 1) {
+            (*(void (**)(void*))(*(char**)c))(c);
+            if (_InterlockedExchangeAdd((volatile long*)(c + 0xc), -1) == 1)
+                (*(void (**)(void*))(*(char**)c + 8))(c);
+        }
+    }
+};
+}
+
+extern "C" unsigned sub_1412be3a0(void* a1, Struct_1412be3a0_a2* a2) {
+    char* elems = a2->unk00;
+    if (elems) {
+        unsigned cnt = a2->unk10;
+        if (cnt) {
+            unsigned k = cnt;
+            char* e = elems;
+            do {
+                (*(void (**)(void*, int))(*(char**)e))(e, 0);
+                e += 0x2a8;
+            } while (--k);
+        }
+        BSTArrayHeapAllocator_Deallocate((void**)a2);
+        a2->unk10 = 0;
+    }
+    char* a1p = *(char**)a1;
+    if (!a1p || !a1p[0xa])
+        return 2;
+    void* f[9];
+    f[0] = DAT_141adea58;
+    f[1] = a2;
+    f[7] = f;
+    CtlRes res;
+    BSPlatform_BNet_UserContentManager_QuerySubscribed(a1, &res, f);
+    CtlGuard g = {&res};
+    Struct_1412bdab0* o = (Struct_1412bdab0*)res.obj;
+    if (o->unk70) {
+        unsigned i = 0;
+        do {
+            BSPlatform_BSAsyncRequestMap_Wait(((unsigned long long*)o->unk60)[i]);
+            i++;
+        } while (i < o->unk70);
+    }
+    unsigned v9 = o->unk50;
+    return v9;
+}

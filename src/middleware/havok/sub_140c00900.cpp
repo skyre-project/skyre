@@ -1,0 +1,34 @@
+// name: hkaQuantizedAnimationBuilder::appendElements  // src: LE_MAP (matched by hand, confidence: medium: object order, body, callers; hkaQuantizedAnimationBuilder::appendElements: aligns the output to 2 bytes and appends the elements of an array as 16 bit numbers; initialize appends the track lists with it)
+
+namespace {
+// Struct_140c00900_base_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140c00900_base_el {
+    unsigned char _pad_0[0xA];
+    unsigned char unk0A[0x2];  // 0A
+};
+}
+
+namespace {
+// Struct_140c00900_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140c00900_a2 {
+    void* unk00;                        // 00
+    int unk08;                          // 08
+    unsigned char _pad_C[0x4];
+};
+static_assert(sizeof(Struct_140c00900_a2) == 0x10, "Struct_140c00900_a2 layout");
+}
+extern "C" unsigned long long hkaQuantizedAnimationBuilder_align_005d0(void* a, int n);  // 140c005d0
+extern "C" void hkaQuantizedAnimationBuilder_appendData_00700(void* a, char* b);  // 140c00700
+
+// Iterates a 12-byte-record array (data at a2+0, count at a2+8) calling sub_140c00700 per record.
+struct Opaque_140c00900_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
+extern "C" unsigned long long sub_140c00900(Opaque_140c00900_a1* a1, Struct_140c00900_a2* a2) {
+    unsigned long long result = hkaQuantizedAnimationBuilder_align_005d0(a1, 2);
+    int i;
+    for (i = 0; i < a2->unk08; ++i) {
+        char* base = (char*)a2->unk00;
+        long long idx = i;
+        hkaQuantizedAnimationBuilder_appendData_00700(a1, (char*)&((Struct_140c00900_base_el*)base)[idx].unk0A[0]);
+    }
+    return result;
+}

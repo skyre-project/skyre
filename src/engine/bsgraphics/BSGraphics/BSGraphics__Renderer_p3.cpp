@@ -1,0 +1,472 @@
+// BSGraphics__Renderer: the methods of the class, one per function of the original (docs/code-layout.md).
+// Layout: types/BSGraphics__Renderer.h
+// Part 3: methods whose helper headers / declarations cannot share a translation unit with BSGraphics__Renderer.cpp.
+#include "types/BSGraphics__Renderer.h"
+#include "public_slots.h"
+#include "d3d11_slots.h"
+#include "types/RendererContext.h"
+#include <windows.h>
+#include "global_names.h"  // global names
+#include "skd_ints.h"
+#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
+#include "types/MemoryManager.h"
+#include <intrin.h>
+#include <stddef.h>
+#include <stdint.h>
+#include "types/NiBinaryStream.h"
+#include "types/BSResourceNiBinaryStream.h"
+#include "types/hkMemoryAllocator.h"
+#include "placeholder_slots.h"
+
+namespace {
+// Struct_141009d30_renderer_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_141009d30_renderer_el {
+    unsigned char unk00[0x50];  // 00
+};
+}
+struct RendererContext;
+namespace {
+// Struct_141009d30_DAT_143330198: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_141009d30_DAT_143330198 {
+    unsigned char _pad_0[0x38];
+    long long unk38;  // 38
+};
+static_assert(sizeof(Struct_141009d30_DAT_143330198) == 0x40, "Struct_141009d30_DAT_143330198 layout");
+}
+namespace {
+// Struct_141009d30_cfgBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141009d30_cfgBase {
+    unsigned char _pad_0[0x58];
+    unsigned char unk58[0x18];          // 58  src: SHAPE (embedded object: address only)
+    long long unk70;                    // 70
+    unsigned char _pad_78[0x10];
+    long long unk88;  // 88
+};
+static_assert(sizeof(Struct_141009d30_cfgBase) == 0x90, "Struct_141009d30_cfgBase layout");
+}
+namespace {
+// Struct_141009d30_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_141009d30_self {
+    unsigned char _pad_0[0x8];
+    void* unk08;  // 08
+    unsigned char _pad_10[0x20];
+    char unk30;                         // 30
+    char unk31;                         // 31
+    unsigned char _pad_32[0x2];
+    char unk34;  // 34
+    unsigned char _pad_35[0x3];
+    int unk38;                          // 38
+    int unk3C;                          // 3C
+    unsigned char _pad_40[0x18];
+    unsigned long long unk58;  // 58
+    unsigned char _pad_60[0x8];
+    int unk68;                          // 68
+    int unk6C;                          // 6C
+    void* unk70;                        // 70
+    unsigned char _pad_78[0x9F0];
+    long long unkA68;                   // A68
+    long long unkA70;                   // A70
+};
+static_assert(sizeof(Struct_141009d30_self) == 0xA78, "Struct_141009d30_self layout");
+}
+extern "C" void BSGraphics_Renderer_ResetWindow(RendererContext* self, unsigned int flag);
+extern "C" void BSGraphics_Renderer_WindowSizeChanged(void* self, unsigned int flag);
+extern "C" void BSGraphics_State_ResetCachedState(void* lock);
+extern "C" long long sub_141015400(void* cfg, void* args);
+extern "C" void BSShaderManager_SetFlatAmbientColor(void* lock);
+extern "C" char DAT_1420cfbf0;
+extern "C" char DAT_143336400;
+extern "C" char DAT_1433363a0[];
+extern "C" char DAT_1420cfc00[];
+extern "C" char DAT_143331f08[];
+extern "C" char DAT_143335600[];
+extern "C" void* DAT_143331f30;
+extern "C" void* DAT_143330198;
+extern "C" int DAT_1433363c4;
+extern "C" int DAT_1433363c8;
+namespace {
+// Struct_14100ad40_self_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_14100ad40_self_el {
+    unsigned char unk00[0x40];  // 00
+};
+}
+namespace {
+// Struct_14100ad40_slot_2: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_14100ad40_slot_2 {
+    unsigned char _pad_0[0x2770];
+    unsigned char unk2770[0x8];  // 2770  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_14100ad40_slot_2) == 0x2778, "Struct_14100ad40_slot_2 layout");
+}
+namespace {
+// Struct_14100ad40_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14100ad40_self {
+    unsigned char _pad_0[0x48];
+    char* unk48;  // 48
+};
+static_assert(sizeof(Struct_14100ad40_self) == 0x50, "Struct_14100ad40_self layout");
+}
+// sub_14100ad40: creates a 0x2738+idx*0x40 render object via manager vtable slots (+0x28 on this->+0x48, +0x48 x6, +0x38 on DAT_143330190).
+namespace {
+// Struct_14100ad40_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14100ad40_slot {
+    unsigned char _pad_0[0x2738];
+    long long unk2738;  // 2738
+};
+static_assert(sizeof(Struct_14100ad40_slot) == 0x2740, "Struct_14100ad40_slot layout");
+}
+extern "C" void* DAT_143330190;
+#pragma pack(push, 1)
+namespace {
+struct RecA {
+    int x0, x1, x2, x3, x4;
+    long long x5;
+    int x6;
+    long long x7;
+    int x8;
+};
+struct RecB {
+    int a;
+    long long b;
+    int c;
+    int d;
+};
+struct RecC {
+    int a;
+    long long b;
+    int c;
+    long long d;
+};
+}
+#pragma pack(pop)
+namespace {
+// Struct_14100d990_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14100d990_result {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x8];
+    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    short unk18;                        // 18
+    short unk1A;                        // 1A
+    char unk1C;                         // 1C
+    char unk1D;                         // 1D
+    short unk1E;                        // 1E
+    int unk20;                          // 20
+    unsigned char _pad_24[0x4];
+};
+static_assert(sizeof(Struct_14100d990_result) == 0x28, "Struct_14100d990_result layout");
+}
+namespace {
+// Struct_14100d990_alloc: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_14100d990_alloc {
+    long long unk00;                    // 00
+    long long unk08;                    // 08
+    long long unk10;                    // 10
+    long long unk18;                    // 18
+    int unk20;                          // 20
+    unsigned char _pad_24[0x4];
+};
+static_assert(sizeof(Struct_14100d990_alloc) == 0x28, "Struct_14100d990_alloc layout");
+}
+extern "C" volatile int DAT_14369ac98;
+extern "C" MemoryManager DAT_14369a810;
+struct MemoryManager;
+extern "C" unsigned int DAT_14369a278;
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
+// 140cde250
+namespace {
+#pragma pack(push, 1)
+struct Req {
+    int a;
+    int b;
+    int c;
+    int d;
+    int e;
+    long long f;
+    int g;
+    long long h;
+    int i;
+};
+struct Rec {
+    int a;
+    long long b;
+    int c;
+    long long d;
+};
+#pragma pack(pop)
+
+struct TagScope {
+    int* p;
+    int old;
+    explicit TagScope(int* q) : p(q), old(*q) { *q = 0x28; }
+    ~TagScope() { *p = old; }
+};
+}
+struct NiBinaryStream;
+namespace {
+// Struct_14100dcc0_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14100dcc0_result {
+    unsigned char _pad_0[0x20];
+    int unk20;  // 20
+};
+static_assert(sizeof(Struct_14100dcc0_result) == 0x24, "Struct_14100dcc0_result layout");
+}
+#pragma check_stack(off)
+namespace {
+struct TagScope_14100dcc0 {
+    unsigned* slot;
+    unsigned old;
+    TagScope_14100dcc0(unsigned* s) : slot(s), old(*s) { *s = 0x28; }
+    ~TagScope_14100dcc0() { *slot = old; }
+};
+}
+extern "C" unsigned int LoadDDSFromStream(void* obj, NiBinaryStream* a2, void* out, void* buf, unsigned int x, int y);
+namespace {
+// Struct_14100f7e0_self_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_14100f7e0_self_h {
+    unsigned char _pad_0[0xA70];
+    unsigned char unkA70[0x8];  // A70
+};
+}
+namespace {
+// Struct_14100f7e0_self_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_14100f7e0_self_el {
+    unsigned long long unk00;           // 00
+    unsigned char _pad_8[0x28];         // 08
+};
+}
+extern "C" unsigned DAT_1420cfc0c;
+extern "C" unsigned DAT_1420cfc10;
+// Opaque_14100f850_self: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_14100f850_self;
+extern "C" char DAT_143331f20[];
+extern "C" char DAT_143331f24[];
+extern "C" char DAT_143331f28[];
+extern "C" char DAT_143331f2c[];
+
+// sub_141009d30  name: BSGraphics::Renderer::Begin  // src: COMMONLIB (CommonLibSSE-po3)
+// Window/viewport refresh: client-rect check, deferred callbacks, cached rect update, and final layout call.
+long long BSGraphics__Renderer::Begin(unsigned int slot /* src: GUESS (medium) */) {
+    SKD_FN(141009d30);
+    long long renderer /* src: GUESS (medium) */ = (long long)this;
+    long long slotIndex = slot;  // src: GUESS (medium)
+    RendererContext* self = (RendererContext*)renderer;
+    void* presenter = self->unk70;  // src: GUESS (low)
+    int focusBlocked = 0;  // src: GUESS (low)
+    if (presenter)
+        ((void (*)(void*, int*, int))(*(IDXGISwapChain_vtbl**)presenter)->GetFullscreenState)(presenter, &focusBlocked, 0);
+    RECT Rect;
+    GetClientRect((HWND)self->unk58, &Rect);
+    int width = Rect.right - Rect.left;  // src: GUESS (medium)
+    int height = Rect.bottom - Rect.top;  // src: GUESS (medium)
+    int displayInfo[26];  // src: GUESS (low)
+    ((void (*)(void*, int*))(*(const IDXGISwapChain_vtbl**)self->unk70)->GetDesc)(self->unk70, displayInfo);  // class: GUESS (confidence: medium) (read, not recorded)
+    HWND foregroundWnd = GetForegroundWindow();  // src: GUESS (high)
+    if (self->unk34) {
+        // Full reset path: run the resize callback, then rebuild window state while keeping saved flags.
+        void (*onResize)(HWND) = (void (*)(HWND))self->unk08;  // src: GUESS (low)
+        if (onResize)
+            onResize(foregroundWnd);
+        char prevFlag31 = self->unk31;  // src: GUESS (low)
+        char prevFlag30 = self->unk30;  // src: GUESS (low)
+        int prevVal3C = self->unk3C;  // src: GUESS (low)
+        int prevVal38 = self->unk38;  // src: GUESS (low)
+        self->unk34 = 0;
+        BSGraphics_Renderer_WindowSizeChanged(self, 0);
+        self->unk6C = prevVal3C;
+        self->unk68 = prevVal38;
+        self->unk30 = prevFlag30;
+        self->unk31 = prevFlag31;
+        BSGraphics_Renderer_ResetWindow(self, 0);
+    } else if (!g_BSGraphics_Renderer_flag && ((self->unk30 && !focusBlocked && foregroundWnd == (HWND)self->unk58) || width != displayInfo[0] || height != displayInfo[1]) || (self->unk30 && !focusBlocked && foregroundWnd == (HWND)self->unk58)) {
+        // Window is active or its size changed since the last refresh: reset the window.
+        BSGraphics_Renderer_ResetWindow(self, 0);
+    }
+    g_BSGraphics_Renderer_Begin_flag = 1;
+    BSShaderManager_SetFlatAmbientColor(g_BSGraphics_ShadowSampleSet);
+    ((void (*)(void*))(*(ID3D11DeviceContext_vtbl**)BSGraphics_pContext)->ClearState)(BSGraphics_pContext);
+    BSGraphics_State_ResetCachedState(g_BSGraphics_RenderLocalMap_pStateCache);
+    ((void (*)(void*, int, int, void*))(*(ID3D11DeviceContext_vtbl**)BSGraphics_pContext)->VSSetConstantBuffers)(BSGraphics_pContext, 0xC, 1, g_BSGraphics_Renderer_Shutdown_data_9);
+    ((void (*)(void*, int, int, void*))(*(ID3D11DeviceContext_vtbl**)BSGraphics_pContext)->PSSetConstantBuffers)(BSGraphics_pContext, 0xC, 1, g_BSGraphics_Renderer_Shutdown_data_9);
+    Struct_141009d30_cfgBase* cfgBase = (Struct_141009d30_cfgBase*)&((Struct_141009d30_renderer_el*)renderer)[slotIndex];  // src: GUESS (low)
+    if (!cfgBase->unk70)
+        cfgBase = (Struct_141009d30_cfgBase*)renderer;
+    BSGraphics_pCurrentRenderWindow = &cfgBase->unk58;
+    *(long long*)&self->unkA68 = cfgBase->unk88;
+    *(long long*)&self->unkA70 = ((Struct_141009d30_DAT_143330198*)BSGraphics_pCurrentRenderWindow)->unk38;
+    RECT hostRect;  // src: GUESS (medium)
+    GetClientRect(*(HWND*)BSGraphics_pCurrentRenderWindow, &hostRect);
+    int bottom = hostRect.bottom;  // src: GUESS (medium)
+    // splitlocal_fix: retail stack record rsp+0x40..0x4d {v19 +0x0, v20 +0xc} as ONE object (were separate locals)
+    alignas(16) unsigned char slf_v19[0x0 + 0x10];
+    using slf_v19_t0 = int[3];
+    slf_v19_t0& layoutArgs = *reinterpret_cast<slf_v19_t0*>(slf_v19 + 0x0 + 0x0);  // src: GUESS (low)
+    static_assert(sizeof(slf_v19_t0) <= 0xc, "splitlocal_fix: v19 overruns its retail slot");
+    using slf_v19_t1 = char;
+    slf_v19_t1& layoutFlag = *reinterpret_cast<slf_v19_t1*>(slf_v19 + 0x0 + 0xc);  // src: GUESS (low)
+    static_assert(sizeof(slf_v19_t1) <= 0x1, "splitlocal_fix: v20 overruns its retail slot");
+    layoutFlag = 0;
+    layoutArgs[2] = 0x1C;
+    // Fall back to default size when the host rect reports zero.
+    if (!hostRect.bottom)
+        bottom = g_BSGraphics_Renderer_Init_07b70_int_34;
+    layoutArgs[1] = bottom;
+    int right = hostRect.right;  // src: GUESS (medium)
+    if (!hostRect.right)
+        right = g_BSGraphics_Renderer_Init_07b70_int_33;
+    layoutArgs[0] = right;
+    return sub_141015400(BSGraphics_gRenderTargetManager, layoutArgs);
+}
+
+// sub_14100ad40  name: BSGraphics::Renderer::CreateCubeMapRenderTargetSlot  // src: GUESS (confidence: medium) (called by CreateCubeMapRenderTarget; builds a texture descriptor, then six per-face views and a cube)
+long long BSGraphics__Renderer::CreateCubeMapRenderTargetSlot(unsigned int index /* src: GUESS (medium) */, long long a3, unsigned int* params /* src: GUESS (medium) */) {
+    SKD_FN(14100ad40);
+    Struct_14100ad40_self* self /* src: GUESS (high) */ = (Struct_14100ad40_self*)this;
+    char* manager = self->unk48;  // src: GUESS (medium)
+    RecA r0;
+    r0.x0 = params[0];
+    r0.x1 = params[1];
+    Struct_14100ad40_slot* slot = (Struct_14100ad40_slot*)&((Struct_14100ad40_self_el*)self)[(unsigned long long)index];  // src: GUESS (medium)
+    r0.x4 = params[2];
+    r0.x2 = 1;
+    r0.x3 = 6;
+    r0.x5 = 1;
+    r0.x6 = 0;
+    r0.x7 = 0x28;
+    r0.x8 = 4;
+    u64 idx = index;  // src: GUESS (low)
+    ((void (*)(void*, void*, long long, void*))(*(ID3D11Device_vtbl**)manager)->CreateTexture2D)(manager, &r0, 0, &slot->unk2738);
+    long long tableOff = 8 * (long long)idx + 0x4e8;  // src: GUESS (low)
+    RecB r1;
+    r1.a = r0.x4;
+    int i = 0;  // src: GUESS (medium)
+    r1.b = 5;
+    r1.d = 1;
+    do {
+        long long handle = slot->unk2738;  // src: GUESS (medium)
+        r1.c = i;
+        ((void (*)(void*, long long, RecB*, char*))(*(ID3D11Device_vtbl**)BSGraphics_pDevice)->CreateRenderTargetView)(BSGraphics_pDevice, handle, &r1, (char*)&((unsigned long long*)self)[tableOff + i]);
+        i++;
+    } while (i < 6);
+    RecC r2;
+    r2.a = r0.x4;
+    long long handle2 = slot->unk2738;  // src: GUESS (medium)
+    r2.d = 0;
+    r2.b = 9;
+    r2.c = 1;
+    return ((long long (*)(void*, long long, RecC*, char*))(*(ID3D11Device_vtbl**)BSGraphics_pDevice)->CreateShaderResourceView)(BSGraphics_pDevice, handle2, &r2, (char*)((Struct_14100ad40_slot_2*)slot)->unk2770);
+}
+
+// sub_14100d990  name: BSGraphics::Renderer::CreateRenderTexture  // src: COMMONLIB (CommonLibSSE-po3)
+// Tagged TLS scope + vtable query, lazy-init, 0x28-byte alloc and init, vtable notify (sub_14100d990).
+void* BSGraphics__Renderer::CreateRenderTexture(int width /* src: GUESS (low) */, int height /* src: GUESS (low) */) {
+    SKD_FN(14100d990);
+    ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);
+    TagScope tag /* src: GUESS (medium) */ ((int*)&tls[g_tls_index]->allocTag);  // restores the tag word on return
+    Req req /* src: GUESS (medium) */;
+    req.a = width;
+    req.b = height;
+    req.c = 1;
+    req.d = 1;
+    req.f = 1;
+    req.g = 0;
+    req.e = 0x1c;
+    req.h = 8;
+    req.i = 0;
+    void* texture /* src: GUESS (medium) */;
+    Struct_14100d990_result* result /* src: GUESS (medium) */ = nullptr;
+    int hr /* src: GUESS (medium) */ = ((int (*)(void*, void*, void*, void**))(*(ID3D11Device_vtbl**)BSGraphics_pDevice)->CreateTexture2D)(BSGraphics_pDevice, &req, nullptr, &texture);
+    if (hr >= 0 && texture) {
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
+        Struct_14100d990_alloc* alloc /* src: GUESS (medium) */ = (Struct_14100d990_alloc*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, false);
+        result = (Struct_14100d990_result*)alloc;
+        if (alloc) {
+            alloc->unk00 = 0;
+            alloc->unk08 = 0;
+            alloc->unk10 = 0;
+            alloc->unk18 = 0;
+            alloc->unk20 = 0;
+        } else {
+            result = nullptr;
+        }
+        result->unk1A = req.a;
+        result->unk18 = req.b;
+        result->unk1D = req.e;
+        result->unk1C = 1;
+        result->unk1E = 0;
+        result->unk20 = 1;
+        result->unk00 = texture;
+        Rec rec /* src: GUESS (medium) */;
+        rec.b = 4;
+        rec.d = 0;
+        rec.a = req.e;
+        rec.c = req.c;
+        // vtable notify with the record; the result's +0x10 block is the out-param
+        ((void (*)(void*, void*, void*, void*))(*(ID3D11Device_vtbl**)BSGraphics_pDevice)->CreateShaderResourceView)(BSGraphics_pDevice, texture, &rec, &result->unk10);
+    }
+    return result;
+}
+
+// sub_14100dcc0  name: BSGraphics::Renderer::CleanupDynamicTriShapeData  // src: FO4_PDB (?CleanupDynamicTriShapeData@Renderer@BSGraphics@@QEAAXAEAVDynamicTriShapeData@2@@Z, best candidate within its source file (tools: small pool), confidence: low: score 6.9, 2.2 above the next one)
+// outBuf stays pointer-sized: the caller's stack buffer is passed through to sub_14101ee90 unchanged
+long long BSGraphics__Renderer::CleanupDynamicTriShapeData(BSResourceNiBinaryStream* outBuf /* src: GUESS (medium) */) {
+    SKD_FN(14100dcc0);
+    TagScope_14100dcc0 g((unsigned*)((char*)*((void**)__readgsqword(0x58) + g_tls_index) + 0x768));
+    Struct_14100dcc0_result* result = 0;  // src: GUESS (medium)
+    char buf[0x80];  // src: GUESS (medium)
+    LoadDDSFromStream(BSGraphics_pDevice, outBuf, &result, buf, 0, 0);
+    if (result) {
+        result->unk20 = 1;
+    }
+    return (long long)result;
+}
+
+// sub_14100f7e0  name: BSGraphics::Renderer::SetCSTextureRenderTarget  // src: FO4_PDB (matched by hand, confidence: medium: body, callers; BSGraphics::Renderer::SetCSTextureRenderTarget: sets the shader resource view of a render target (0x30 bytes each) for a slot of the compute shader and marks it as changed)
+void BSGraphics__Renderer::SetCSTextureRenderTarget(unsigned idx /* src: GUESS (medium) */, int slot /* src: GUESS (medium) */) {
+    SKD_FN(14100f7e0);
+    char* self /* src: GUESS (medium) */ = (char*)this;
+    unsigned long long value = ((Struct_14100f7e0_self_el*)((Struct_14100f7e0_self_h*)self)->unkA70)[(long long)slot].unk00;  // src: GUESS (medium)
+    u64* renderState = (unsigned long long*)(g_BSGraphics_RenderLocalMap_pStateCache + 0x240) + idx;  // src: GUESS (medium)
+    if (*renderState != value) {
+        *renderState = value;
+        g_BSGraphics_State_SetShaderResourceSlot_int |= 1u << (idx & 31);
+        unsigned* dirtyWord = (unsigned*)(g_BSGraphics_RenderLocalMap_pStateCache + 0x2c0) + idx;  // src: GUESS (low)
+        if (*dirtyWord) {
+            *dirtyWord = 0;
+            g_BSGraphics_Renderer_SetCSTextureRenderTarget_int |= 1u << (idx & 31);
+        }
+    }
+}
+
+// sub_14100f850  name: BSGraphics::Renderer::SetCSTextureMode  // src: FO4_PDB (matched by hand, confidence: medium: body, callers; BSGraphics::Renderer::SetCSTextureMode: sets the address and the filter mode of a slot of the compute shader and marks it as changed; all callers dispatch compute shaders)
+// sub_14100f850: set two dword render-state tables (DAT_1420cfc00+0x1c0 / +0x200) at idx to a and b, marking dirty bit idx in DAT_1420cfc10 on each change.
+void BSGraphics__Renderer::SetCSTextureMode(unsigned idx /* src: GUESS (medium) */, int valueA /* src: GUESS (medium) */, int valueB /* src: GUESS (medium) */) {
+    SKD_FN(14100f850);
+    Opaque_14100f850_self* self = (Opaque_14100f850_self*)this;
+    int* stateA = (int*)(g_BSGraphics_RenderLocalMap_pStateCache + 0x1c0) + idx;  // src: GUESS (medium)
+    if (*stateA != valueA) {
+        *stateA = valueA;
+        // mark this index dirty so the changed state is flushed
+        g_BSGraphics_Renderer_SetCSTextureRenderTarget_int |= 1u << (idx & 31);
+    }
+    int* stateB = (int*)(g_BSGraphics_RenderLocalMap_pStateCache + 0x200) + idx;  // src: GUESS (medium)
+    if (*stateB != valueB) {
+        *stateB = valueB;
+        g_BSGraphics_Renderer_SetCSTextureRenderTarget_int |= 1u << (idx & 31);
+    }
+}
+
+// sub_14100a460  name: BSGraphics::Renderer::RestorePreviousClearColor  // src: FO4_PDB (BSGraphics::Renderer::RestorePreviousClearColor; confidence: medium; stands at the same place in 1 paired function; size 0.5)
+float BSGraphics__Renderer::RestorePreviousClearColor() {
+    SKD_FN(14100a460);
+    char* a = (char*)this;
+    float t1 = *(float*)(DAT_143331f20);
+    *(float*)(a + 0x27d8) = t1;
+    float t2 = *(float*)(DAT_143331f24);
+    *(float*)(a + 0x27dc) = t2;
+    float t3 = *(float*)(DAT_143331f28);
+    *(float*)(a + 0x27e0) = t3;
+    float t4 = *(float*)(DAT_143331f2c);
+    *(float*)(a + 0x27e4) = t4;
+    return t3;
+}

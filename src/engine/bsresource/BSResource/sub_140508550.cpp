@@ -1,0 +1,197 @@
+// name: BSResource::IOManager::FinishTaskTransition  // src: GUESS (confidence: medium) (CAS loops on task state word at +0xC, then recycles the entry into a pool at mgr+0x168)
+// sub_140508550: processes a queued IOManager task state transition and recycles its task entry
+#include "types/BSResourceCacheSlot.h"
+#include <windows.h>
+#include <intrin.h>
+#include <stdint.h>
+#include "skd_ints.h"
+struct BSResourceCacheSlot;
+struct NiRefObject;
+
+namespace {
+// Struct_140508550_taskEntry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140508550_taskEntry {
+    unsigned char _pad_0[0xC];
+    int unk0C;                          // 0C
+    void* unk10;                        // 10
+    unsigned char _pad_18[0x8];
+    void* unk20;  // 20
+};
+static_assert(sizeof(Struct_140508550_taskEntry) == 0x28, "Struct_140508550_taskEntry layout");
+}
+
+extern "C" bool BSTSmartPointer_CompareExchange_51e20(void* slot, void* newv, void* expected);  // 140151e20
+extern "C" void ReleasePooledNodeRef(NiRefObject* node);  // 14024dc20
+extern "C" void BSFixedString_Release(void*);  // 140eb1100
+extern "C" unsigned int BSResource_ResolveEntryRef(void* a1, void* a2, const void* a3, void* a4, void* a5);  // 140508cc0
+extern "C" void BSResource_LoadDistantObjectBlock(void* a1, void* a2, const char* a3, BSResourceCacheSlot* a4, void* a5, unsigned char a6);  // 140507880
+
+namespace {
+
+struct RefObj {
+    void (**vtbl)(RefObj*, int64_t);
+    int64_t pad08;
+    volatile long refCount;
+};
+
+struct SmartPtr {
+    RefObj* p;
+    __forceinline SmartPtr() : p(nullptr) {}
+    __forceinline ~SmartPtr() {
+        RefObj* c = p;
+        if (c) {
+            long v = c->refCount;
+            long prev;
+            long next;
+            do {
+                prev = v;
+                next = v - 0x1000;
+                v = _InterlockedCompareExchange(&c->refCount, next, v);
+            } while (v != prev);
+            if ((next & 0xFFFFF000) == 0) {
+                (*c->vtbl)(c, 1);
+            }
+        }
+    }
+};
+
+struct FixedStr {
+    int64_t s;
+    __forceinline FixedStr() : s(0) {}
+    __forceinline ~FixedStr() {
+        BSFixedString_Release(&s);
+    }
+};
+
+}  // namespace
+
+extern "C" void sub_140508550(int64_t ioManager /* src: GUESS (medium) */, Struct_140508550_taskEntry* taskEntry /* src: GUESS (medium) */) {
+    int64_t mgr = ioManager;  // src: GUESS (medium)
+    long stateWord = taskEntry->unk0C;  // src: GUESS (medium)
+    bool casWon = false;  // src: GUESS (low)
+    long oldState;  // src: GUESS (medium)
+    int stateBits;  // src: GUESS (medium)
+    unsigned int newWord;  // src: GUESS (low)
+
+    for (;;) {
+        for (;;) {
+            oldState = stateWord;
+            stateBits = stateWord & 0x70000000;
+            if ((stateWord & 0x08000000) == 0)
+                break;
+            long prev = _InterlockedCompareExchange(reinterpret_cast<volatile long*>((int64_t)&taskEntry->unk0C), stateWord & 0xF7FFFFFF, stateWord);
+            stateWord = prev;
+            casWon = (prev == oldState);
+            if (casWon)
+                return;
+        }
+        if (((stateBits - 0x10000000) & 0xEFFFFFFF) == 0) {
+            newWord = static_cast<unsigned int>(stateWord) | 0x80000000u;
+            long expected = stateWord & 0x7FFFFFFF;
+            long prev = _InterlockedCompareExchange(reinterpret_cast<volatile long*>((int64_t)&taskEntry->unk0C), newWord, expected);
+            stateWord = prev;
+            if (prev == expected)
+                break;
+        } else {
+            if (((stateBits - 0x30000000) & 0xCFFFFFFF) == 0 && stateBits != 0x60000000)
+                return;
+        }
+    }
+
+    BSResourceCacheSlot* entry = (BSResourceCacheSlot*)taskEntry->unk10;  // src: GUESS (medium)
+    unsigned int spinCount = 0;  // src: GUESS (low)
+    taskEntry->unk10 = 0;
+    int64_t handle = (int64_t)entry->unk20;  // src: GUESS (low)
+    int releaseState = 1;  // src: GUESS (low)
+
+    {
+        SmartPtr held;  // src: GUESS (low)
+        if (stateBits == 0x10000000) {
+            releaseState = BSResource_ResolveEntryRef((void*)mgr, taskEntry, (const void*)handle, (void*)*reinterpret_cast<int64_t*>(mgr + 0x160), &held.p);  // src: GUESS (low)
+        } else {
+            RefObj* ref = (RefObj*)taskEntry->unk20;  // src: GUESS (low)
+            RefObj* refCopy = ref;  // src: GUESS (low)
+            if (ref) {
+                long v17 = ref->refCount;
+                long v18;
+                do {
+                    v18 = v17;
+                    v17 = _InterlockedCompareExchange(&ref->refCount, v17 + 0x1000, v17);
+                } while (v17 != v18);
+                ref = refCopy;
+            }
+            BSTSmartPointer_CompareExchange_51e20(
+                &taskEntry->unk20,
+                &refCopy,
+                &held.p);
+            if (ref) {
+                long v19 = ref->refCount;
+                long v20;
+                long v21;
+                do {
+                    v20 = v19;
+                    v21 = v19 - 0x1000;
+                    v19 = _InterlockedCompareExchange(&ref->refCount, v21, v19);
+                } while (v19 != v20);
+                if ((v21 & 0xFFFFF000) == 0) {
+                    (*refCopy->vtbl)(refCopy, 1);
+                }
+            }
+            mgr = ioManager;
+        }
+
+        if (held.p) {
+            FixedStr out;  // src: GUESS (low)
+            if (!handle) {
+                auto fn = *reinterpret_cast<bool (**)(RefObj*, int64_t*)>(*reinterpret_cast<uintptr_t*>(held.p) + 0x50);  // src: GUESS (low)
+                if (fn(held.p, &out.s)) {
+                    handle = out.s;
+                }
+            }
+            unsigned char tag = *reinterpret_cast<unsigned char*>(&held.p);  // src: GUESS (low)
+            BSResource_LoadDistantObjectBlock((void*)mgr, &held.p, (const char*)handle, entry, taskEntry, tag);  // src: GUESS (low)
+            releaseState = 0;
+        }
+    }
+
+    u64 poolBase = static_cast<uintptr_t>(mgr) + 0x168;  // src: GUESS (medium)
+    if (reinterpret_cast<uintptr_t>(entry) >= poolBase && reinterpret_cast<uintptr_t>(entry) < poolBase + 0x5000) {
+        BSFixedString_Release(&entry->unk20);
+        ReleasePooledNodeRef((NiRefObject*)entry->node);
+        ReleasePooledNodeRef((NiRefObject*)entry->payload);
+        uint32_t slotIdx = _InterlockedExchangeAdd(reinterpret_cast<volatile long*>(poolBase + 0x6000), 1);  // src: GUESS (medium)
+        u64 slot = poolBase + 8ull * slotIdx;  // src: GUESS (medium)
+        while (_InterlockedCompareExchange64(reinterpret_cast<volatile long long*>(slot + 0x5000), reinterpret_cast<long long>(entry), 0) != 0) {
+            DWORD ms;
+            if (spinCount >= 0x2710) {
+                ms = 1;
+            } else {
+                ++spinCount;
+                ms = 0;
+            }
+            Sleep(ms);
+        }
+        _mm_mfence();
+    }
+
+    if (releaseState) {
+        long cur = taskEntry->unk0C;
+        long prev;
+        do {
+            prev = cur;
+            cur = _InterlockedCompareExchange(
+                reinterpret_cast<volatile long*>((int64_t)&taskEntry->unk0C),
+                (cur & 0x07FFFFFF) | 0x50000000,
+                cur);
+        } while (cur != prev);
+    } else {
+        unsigned int prev;
+        do {
+            prev = newWord;
+            newWord = _InterlockedCompareExchange(
+                reinterpret_cast<volatile long*>((int64_t)&taskEntry->unk0C),
+                (newWord & 0x07FFFFFFu) | 0x38000000u,
+                newWord);
+        } while (newWord != prev && !casWon);
+    }
+}

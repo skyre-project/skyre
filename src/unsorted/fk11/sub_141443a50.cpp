@@ -1,0 +1,195 @@
+// name: GetItemRequest::ProcessResponse  // src: GUESS (confidence: medium) (parses "platform.response" from JSON, fills result handle, logs GetItemRequest errors)
+// Reconstruct sub_141443a50: processes GetItemRequest JSON response and populates result handle
+#include "types/Struct_141443fe0.h"
+#include <stdint.h>
+#include <stddef.h>
+#include <string.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_141443a50_target_2: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_141443a50_target_2 {
+    unsigned char _pad_0[0x80];
+    unsigned char unk80[0x8];  // 80  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_141443a50_target_2) == 0x88, "Struct_141443a50_target_2 layout");
+}
+
+namespace {
+// Struct_141443a50_unk23028: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_141443a50_unk23028 {
+    unsigned char _pad_0[0x90];
+    long long unk90;  // 90
+};
+static_assert(sizeof(Struct_141443a50_unk23028) == 0x98, "Struct_141443a50_unk23028 layout");
+}
+
+namespace {
+// Struct_141443a50_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141443a50_a1 {
+    unsigned char _pad_0[0x23028];
+    char* unk23028;  // 23028
+    unsigned char _pad_23030[0x10];
+    unsigned int unk23040;  // 23040
+    unsigned char _pad_23044[0x4];
+};
+static_assert(sizeof(Struct_141443a50_a1) == 0x23048, "Struct_141443a50_a1 layout");
+}
+
+namespace {
+// Struct_141443a50_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141443a50_target {
+    unsigned char _pad_0[0x4C8];
+    unsigned char unk4C8;  // 4C8
+};
+static_assert(sizeof(Struct_141443a50_target) == 0x4C9, "Struct_141443a50_target layout");
+}
+
+namespace {
+struct Struct_141443a50_resultObj;
+}
+
+// Opaque_141443a50_mem: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_141443a50_mem;
+
+// Opaque_141443a50_root: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_141443a50_root;
+
+namespace {
+// Struct_141443a50_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141443a50_a2 {
+    Struct_141443a50_resultObj* unk00;  // 00
+    void* unk08;                        // 08
+};
+static_assert(sizeof(Struct_141443a50_a2) == 0x10, "Struct_141443a50_a2 layout");
+}
+
+namespace {
+// Struct_141443a50_resultObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141443a50_resultObj {
+    unsigned char _pad_0[0x4C8];
+    unsigned char unk4C8;  // 4C8
+    unsigned char _pad_4C9[0x7];
+};
+static_assert(sizeof(Struct_141443a50_resultObj) == 0x4D0, "Struct_141443a50_resultObj layout");
+}
+
+extern "C" bool bnet_Logger_GoesToReport(int a1, int a2);  // 14128c1a0
+extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
+extern "C" bool bnet_Logger_IsMuted(int a1, int a2);  // 14128c360
+extern "C" bool bnet_Logger_IsStarted();  // 14128c380
+extern "C" void bnet_Log_BDK_Internal(void* a, const char* fmt, ...);  // 1412d7c70
+extern "C" void bnet_ReportLog_bdk_internal(void* a, const char* fmt, ...);  // 1412d7cb0
+extern "C" void* bnet_DeleteObject_09e30(void* p);  // 141309e30
+extern "C" long long bnet_CommerceResultFromHttpStatus(unsigned int a1, unsigned int a2, long long a3);  // 1413406c0
+extern "C" char* bnet_HttpResponse_GetJson(char* self);  // 1413e05f0
+extern "C" unsigned char bnet_HttpResponse_HasError(char* a);  // 1413e0e90
+extern "C" void FindJsonMemberDefault(char* a, char* b, char* c);  // 1413e6bd0
+extern "C" void* bnet_Catalog_DeleteItemDetails_42e60(void* a1);  // 141442e60
+extern "C" void* sub_141443200(void* a1);
+extern "C" void JSONParser_EmitStringToken(void* a1, Struct_141443fe0* a2);
+extern "C" void CatalogItem_ParseFromJson(void* a1, void* a2, uint64_t* a3, void* a4, uint32_t a5);  // 141454ec0
+extern "C" void* crt_memset(void* a1, int Val, size_t Size);  // 1415a97f8
+
+extern "C" int DAT_1420d5040;
+extern "C" void* (*DAT_143356368)(size_t);
+
+namespace {
+
+struct ScopedPtr {
+    void* ptr;
+    void* (*deleter)(void*);
+
+    __forceinline ScopedPtr(void* p, void* (*d)(void*)) : ptr(p), deleter(d) {}
+
+    __forceinline void swap_and_reset(ScopedPtr& other) {
+        void* (*old_del)(void*) = other.deleter;
+        other.deleter = deleter;
+        deleter = old_del;
+        void* old_ptr = other.ptr;
+        other.ptr = ptr;
+        ptr = old_ptr;
+        if (old_del) {
+            old_del(old_ptr);
+        }
+        ptr = nullptr;
+    }
+
+    __forceinline ~ScopedPtr() {
+        if (deleter) {
+            deleter(ptr);
+        }
+    }
+};
+
+struct ErrorBuffer {
+    uint64_t unk0;
+    uint64_t unk8;
+    char msg[512];
+};
+
+}  // namespace
+
+extern "C" void** sub_141443a50(Struct_141443a50_a1* a1, Struct_141443a50_a2* a2, Struct_141443fe0* a3) {
+    Struct_141443a50_a2* respNode = a2;
+    JSONParser_EmitStringToken(a1, a3);
+    long long status = bnet_CommerceResultFromHttpStatus(
+        a3->unk0C,
+        a3->unk10,
+        a3->unk1E30);
+
+    if (bnet_HttpResponse_HasError((char*)a3)) {
+        (*(void (**)(char*, void**, long long))(*(char**)a1 + 0x20))((char*)a1, (void**)a2, status);
+    } else {
+        Opaque_141443a50_root* root = (Opaque_141443a50_root*)bnet_HttpResponse_GetJson((char*)a3);
+        int err = ((int (*)(char*, char*, char*))FindJsonMemberDefault)(
+            (char*)root,
+            "platform.response",
+            reinterpret_cast<char*>(&respNode));
+        if (err) {
+            (*(void (**)(char*, const char*))(*(char**)a1 + 0x30))(
+                (char*)a1,
+                "\"platform.response\" not found in Json");
+            if (!bnet_Logger_IsMuted(g_bnet_ResultFromCoreError_int, 1)) {
+                if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)(uint32_t)g_bnet_ResultFromCoreError_int) <= 1) {
+                    bnet_Log_BDK_Internal(
+                        (void*)1,
+                        "JSON response error in GetItemRequest: \"platform.response\" not found");
+                }
+                if (bnet_Logger_GoesToReport(1, g_bnet_ResultFromCoreError_int)) {
+                    bnet_ReportLog_bdk_internal(
+                        (void*)1,
+                        "JSON response error in GetItemRequest: \"platform.response\" not found");
+                }
+            }
+            (*(void (**)(char*, void**, long long))(*(char**)a1 + 0x20))((char*)a1, (void**)a2, 0x1000000010001LL);
+        } else {
+            Opaque_141443a50_mem* mem = (Opaque_141443a50_mem*)g_bnet_ModDetails_dtor_pItem(0x1598);
+            crt_memset(mem, 0, 0x1598);
+            void* item = sub_141443200(mem);
+            ScopedPtr guard(item, &bnet_Catalog_DeleteItemDetails_42e60);
+
+            ErrorBuffer errBuf;
+            errBuf.unk8 = 0;
+            errBuf.msg[0] = 0;
+
+            uint64_t parseErr = 0;
+            CatalogItem_ParseFromJson(respNode, item, &parseErr, &errBuf, a1->unk23040);
+            if (parseErr) {
+                (*(void (**)(char*, char*))(*(char**)a1 + 0x30))((char*)a1, errBuf.msg);
+                (*(void (**)(char*, void**, uint64_t))(*(char**)a1 + 0x20))((char*)a1, (void**)a2, parseErr);
+            } else {
+                Struct_141443a50_target* target = (Struct_141443a50_target*)a1->unk23028;
+                ScopedPtr* targetPtr = reinterpret_cast<ScopedPtr*>((char*)((Struct_141443a50_target_2*)target)->unk80);
+                guard.swap_and_reset(*targetPtr);
+                target->unk4C8 = 1;
+                ((Struct_141443a50_unk23028*)a1->unk23028)->unk90 = status;
+                Struct_141443a50_resultObj* resultObj = (Struct_141443a50_resultObj*)a1->unk23028;
+                a1->unk23028 = nullptr;
+                a2->unk00 = resultObj;
+                a2->unk08 = reinterpret_cast<void*>(&bnet_DeleteObject_09e30);
+            }
+        }
+    }
+    return (void**)a2;
+}

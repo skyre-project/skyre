@@ -1,0 +1,158 @@
+// name: GFxGradientData::CreateGradientImage  // src: SCALEFORM_SDK (the callees / constants / strings it shares with a function of a neighbour's object 0.455, 1 matched callees agree; declared GImage * GFxGradientData::CreateGradientImage(GFxGradientParams *,GMemoryHeap *)const)
+// sub_140e04710: GFx gradient image rasteriser. Builds the 256-entry colour ramp (sub_140e05530), then by gradient type
+// (a1+0x11: 0x10 linear, 0x12 radial, 0x13 focal radial) allocates the image (sub_140e6a2d0) and writes pixels (sub_140e6bbe0).
+// Colours are swapped R<->B on the way out; radial types paint a 1-pixel border in ramp[255].
+#include "types/GMemoryHeap.h"
+#include "types/GFxGradientParams.h"
+#include "types/GFxGradientData.h"
+#include "types/GImage.h"
+#include <math.h>
+
+namespace {
+// Struct_140e04710_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140e04710_v7 {
+    unsigned char _pad_0[0x10];
+    unsigned char unk10[0x4];           // 10  src: SHAPE (embedded object: address only)
+    unsigned int unk14;                 // 14
+    unsigned int unk18;                 // 18
+};
+static_assert(sizeof(Struct_140e04710_v7) == 0x1C, "Struct_140e04710_v7 layout");
+}
+
+namespace {
+// Struct_140e04710_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140e04710_a1 {
+    unsigned char _pad_0[0x10];
+    unsigned char unk10;                // 10
+    unsigned char unk11;                // 11
+    unsigned short unk12;               // 12
+    unsigned char _pad_14[0x4];
+    long long unk18;                    // 18
+    float unk20;                        // 20
+    unsigned char _pad_24[0x4];
+};
+static_assert(sizeof(Struct_140e04710_a1) == 0x28, "Struct_140e04710_a1 layout");
+}
+extern "C" void GFx_MakeGradientRamp(unsigned* ramp, long long stops, unsigned int count, float gamma);  // 140e05530
+extern "C" unsigned sub_140e041b0(char* a1, long long a2);
+extern "C" char* GImage_CreateImage(int fmt, unsigned w, unsigned h, long long a3);  // 140e6a2d0
+extern "C" void GImage_SetPixelRGBA(char* img, unsigned x, unsigned y, unsigned color);  // 140e6bbe0
+extern "C" float crt_floorf(float x);  // 1415a9a50: floorf
+extern "C" float crt_sqrtf(float x);  // 1415a9a7a: sqrtf
+extern "C" double crt_sqrt(double x);  // 1415a9a9e: sqrt
+
+static __forceinline unsigned SwapRB(unsigned c) {
+    return (c & 0xFF000000u) | ((c >> 16) & 0xFFu) | ((((c & 0xFFu) << 8) | ((c >> 8) & 0xFFu)) << 8);
+}
+
+extern "C" GImage* sub_140e04710(GFxGradientData* a1, GFxGradientParams* a2, GMemoryHeap* a3) {
+    unsigned ramp[256];
+    unsigned v3 = 0;
+    Struct_140e04710_v7* v7 = 0;
+    float gamma = 1.0f;
+    if (a1->LinearRGB)
+        gamma = 2.17f;
+    GFx_MakeGradientRamp(ramp, (long long)a1->pRecords, a1->RecordCount, gamma);
+    switch (a1->Type) {
+    case 0x10: {
+        v7 = (Struct_140e04710_v7*)GImage_CreateImage(1, 0x100, 1, (long long)a3);
+        if (v7 && v7->unk14) {
+            do {
+                unsigned idx = 0xFF;
+                if (v3 < 0x100)
+                    idx = v3;
+                GImage_SetPixelRGBA((char*)&v7->unk10, v3++, 0, SwapRB(ramp[idx]));
+            } while (v3 < v7->unk14);
+        }
+        break;
+    }
+    case 0x12: {
+        unsigned n = sub_140e041b0((char*)a1, (long long)a2);
+        unsigned v32 = 1;
+        v7 = (Struct_140e04710_v7*)GImage_CreateImage(1, n, n, (long long)a3);
+        if (v7) {
+            unsigned lim = n - 1;
+            int y = 1;
+            float c = (float)v7->unk18 * 0.5f;
+            for (; (unsigned)y < lim; ++y) {
+                int x = 1;
+                do {
+                    float dx = ((float)(unsigned int)x - c) + 0.5f;
+                    float dy = ((float)(unsigned int)y - c) + 0.5f;
+                    float d = crt_sqrt(dx * dx + dy * dy);
+                    int k = crt_floorf((d * 256.0f) / (c - 1.0f) + 0.5f);
+                    unsigned idx = 0xFF;
+                    if (k > 0xFF)
+                        k = 0xFF;
+                    if ((unsigned)k < 0x100)
+                        idx = k;
+                    GImage_SetPixelRGBA((char*)&v7->unk10, x++, y, SwapRB(ramp[idx]));
+                } while ((unsigned)x < lim);
+            }
+            if (n > 1) {
+                unsigned border = SwapRB(ramp[255]);
+                do {
+                    GImage_SetPixelRGBA((char*)&v7->unk10, v32, 0, border);
+                    GImage_SetPixelRGBA((char*)&v7->unk10, v7->unk14 - 1, v32, border);
+                    GImage_SetPixelRGBA((char*)&v7->unk10, v7->unk14 - v32 - 1, v7->unk18 - 1, border);
+                    GImage_SetPixelRGBA((char*)&v7->unk10, 0, v7->unk18 - v32++ - 1, border);
+                } while (v32 < n);
+            }
+        }
+        break;
+    }
+    case 0x13: {
+        unsigned n = sub_140e041b0((char*)a1, (long long)a2);
+        unsigned v10 = 1;
+        v7 = (Struct_140e04710_v7*)GImage_CreateImage(1, n, n, (long long)a3);
+        if (v7) {
+            unsigned lim = n - 1;
+            float c = (float)v7->unk18 * 0.5f;
+            float r = c - 1.0f;
+            float fx = r * a1->FocalRatio;
+            float r2 = r * r;
+            float k0 = r2 - ((fx * fx) + 0.0f);
+            if (k0 == 0.0f) {
+                if (fx != 0.0f) {
+                    if (fx >= 0.0f)
+                        fx = fx - 1.0f;
+                    else
+                        fx = fx + 1.0f;
+                }
+                k0 = r2 - ((fx * fx) + 0.0f);
+            }
+            for (unsigned j = 1; j < lim; ++j) {
+                unsigned i = 1;
+                float dy = (((float)(unsigned int)j - c) + 0.5f) - 0.0f;
+                float fy = fx * dy;
+                float dy2 = dy * dy;
+                float dy0 = dy * 0.0f;
+                do {
+                    float dx = (((float)(unsigned int)i - c) + 0.5f) - fx;
+                    float t = (dx * 0.0f) - fy;
+                    float inner = ((dx * dx) + dy2) * r2 - (t * t);
+                    float root = crt_sqrtf(fabs(inner));
+                    int k = crt_floorf((((root + ((fx * dx) + dy0)) * (r / k0)) * 256.0f) / r + 0.5f);
+                    unsigned idx = 0xFF;
+                    if (k > 0xFF)
+                        k = 0xFF;
+                    if ((unsigned)k < 0x100)
+                        idx = k;
+                    GImage_SetPixelRGBA((char*)&v7->unk10, i++, j, SwapRB(ramp[idx]));
+                } while (i < lim);
+            }
+            if (n > 1) {
+                unsigned border = SwapRB(ramp[255]);
+                do {
+                    GImage_SetPixelRGBA((char*)&v7->unk10, v10, 0, border);
+                    GImage_SetPixelRGBA((char*)&v7->unk10, v7->unk14 - 1, v10, border);
+                    GImage_SetPixelRGBA((char*)&v7->unk10, v7->unk14 - v10 - 1, v7->unk18 - 1, border);
+                    GImage_SetPixelRGBA((char*)&v7->unk10, 0, v7->unk18 - v10++ - 1, border);
+                } while (v10 < n);
+            }
+        }
+        break;
+    }
+    }
+    return (GImage*)v7;
+}

@@ -1,0 +1,50 @@
+// name: Json::BuiltStyledStreamWriter::write  // src: FO4_PDB (Json::BuiltStyledStreamWriter::write, vtable sim 0.63)
+// sub_140a91490: flag-driven string reset/assign on object (+0x28, +0xb8, +0xd8); returns 0.
+#include "types/Json__BuiltStyledStreamWriter.h"
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140a91490_rdi: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140a91490_rdi {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x8];
+    unsigned long long unk10;           // 10
+    unsigned long long unk18;           // 18
+};
+static_assert(sizeof(Struct_140a91490_rdi) == 0x20, "Struct_140a91490_rdi layout");
+}
+extern "C" long long* std_string_assign_0d1b0(long long* self, const void* src, unsigned long long n);  // 14010d1b0
+extern "C" char DAT_141b58020[];
+extern "C" void Json_BuiltStyledStreamWriter_writeCommentBeforeValue(void* self, long long a2);  // 140a92fa0
+extern "C" void* std_write_78a60(void* p, unsigned char c);  // 140a78a60
+extern "C" void std_Insert_string(void* dst, const void* src, unsigned long long n);  // 140a7a870
+extern "C" void Json_BuiltStyledStreamWriter_writeValue_93840(Json__BuiltStyledStreamWriter* self, long long a2);  // 140a93840
+extern "C" void Json_BuiltStyledStreamWriter_writeValue_92680(Json__BuiltStyledStreamWriter* self, long long a2);  // 140a92680
+
+extern "C" long long sub_140a91490(Json__BuiltStyledStreamWriter* self, long long root /* name src: FO4_PDB */, long long sout /* name src: FO4_PDB */) {
+    *(char*)&self->unkD8 &= 0xfe;
+    Struct_140a91490_rdi* rdi = (Struct_140a91490_rdi*)&self->unk28;
+    *(char*)&self->unkD8 |= 2;
+    *(long long*)&self->unk08 = sout;
+    std_string_assign_0d1b0((long long*)rdi, str_Empty_19, 0);
+    Json_BuiltStyledStreamWriter_writeCommentBeforeValue(self, root);
+    unsigned char v6 = (unsigned char)(char)self->unkD8;
+    if ((v6 & 2) == 0 && self->unk60) {
+        void* v7 = std_write_78a60(self->unk08, 0xa);
+        unsigned long long r8 = rdi->unk10;
+        char* p = (char*)rdi;
+        if (rdi->unk18 >= 0x10)
+            p = (char*)rdi->unk00;
+        std_Insert_string(v7, p, r8);
+        v6 = (unsigned char)(char)self->unkD8;
+    }
+    self->unkD8 = (char)(v6 | 2);
+    Json_BuiltStyledStreamWriter_writeValue_93840(self, root);
+    Json_BuiltStyledStreamWriter_writeValue_92680(self, root);
+    char* q = (char*)&self->unkB8;
+    if (self->unkD0 >= 0x10)
+        q = *(char**)q;
+    std_Insert_string(self->unk08, q, self->unkC8);
+    self->unk08 = nullptr;
+    return 0;
+}

@@ -1,0 +1,65 @@
+// name: hkbGeneratorOutput_ComputeBoneModelSpace  // src: GUESS (confidence: medium) (the model transform of one bone: directly when the mask has it, else from a filled copy of the pose on the stack allocator)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_140ad8530: TLS-scoped bump allocation with bitmap-gated fast path, then release-and-return.
+#include "types/hkMemoryRouter.h"
+#include "types/hkaSkeleton.h"
+#include <windows.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140ad8530_Value: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140ad8530_Value {
+    unsigned char _pad_0[0x10];
+    int unk10;  // 10
+    unsigned char _pad_14[0x4];
+    void* unk18;                        // 18
+    unsigned long long unk20;           // 20
+};
+static_assert(sizeof(Struct_140ad8530_Value) == 0x28, "Struct_140ad8530_Value layout");
+}
+
+namespace {
+// Struct_140ad8530_result: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140ad8530_result {
+    unsigned char _pad_0[0x10];
+    int unk10;  // 10
+    unsigned char _pad_14[0x4];
+    void* unk18;  // 18
+    unsigned char _pad_20[0x8];
+    void* unk28;  // 28
+};
+static_assert(sizeof(Struct_140ad8530_result) == 0x30, "Struct_140ad8530_result layout");
+}
+
+extern "C" void* hkLifoAllocator_allocateFromNewSlab(void* self, int n0);  // 140aa31a0
+extern "C" void* hkLifoAllocator_slowBlockFree(void* self, void* p, int n);  // 140aa3430
+extern "C" void* hkaSkeletonUtils_transformLocalPoseToModelPose(unsigned int v5, void* p, void* a1, void* a5);  // 140bf1250
+extern "C" void hkbGeneratorOutput_CopyPoseFillMissing(void* a1, int a2, hkaSkeleton* a3, void** a4, void* a5);  // 140ad8720
+extern "C" unsigned int DAT_14325a844;
+
+struct Opaque_140ad8530_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
+struct Opaque_140ad8530_a5;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
+extern "C" void* sub_140ad8530(Opaque_140ad8530_a1* a1, int a2, hkaSkeleton* skeleton, void** a4, Opaque_140ad8530_a5* a5) {
+    unsigned int v5 = skeleton->bones.size;
+    if ((int)v5 == a2 && (!a4 || ((((unsigned int*)*a4)[(long long)a2 >> 5] >> (a2 & 0x1f)) & 1) != 0))
+        return hkaSkeletonUtils_transformLocalPoseToModelPose(v5, skeleton->parentIndices.data, a1, a5);
+
+    hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    char* current = (char*)Value->stack.cur;
+    int v13 = (0x30 * (int)v5 + 0x7f) & 0xffffff80;
+    char* newCurrent = current + v13;
+    if (v13 > Value->stack.slabSize || (unsigned long long)newCurrent > (unsigned long long)Value->stack.end)
+        current = (char*)hkLifoAllocator_allocateFromNewSlab(Value, v13);
+    else
+        Value->stack.cur = newCurrent;
+
+    hkbGeneratorOutput_CopyPoseFillMissing(a1, a2, skeleton, a4, current);
+    hkaSkeletonUtils_transformLocalPoseToModelPose(v5, skeleton->parentIndices.data, current, a5);
+
+    hkMemoryRouter* result = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    int v15 = (v13 + 0xf) & 0xfffffff0;
+    if (v13 > result->stack.slabSize || current + v15 != (char*)result->stack.cur || (char*)result->stack.firstNonLifoEnd == current)
+        return hkLifoAllocator_slowBlockFree(result, current, v15);
+    result->stack.cur = current;
+    return result;
+}

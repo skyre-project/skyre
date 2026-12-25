@@ -1,0 +1,298 @@
+// name: hkgpMesh::copyFrom  // src: GUESS (confidence: medium) (clones the vertices and triangles of another mesh and sets their pointers to the clones)
+// sub_1411437e0: clone mesh vertex/triangle pools and remap vertex & adjacency pointers
+#include "types/Struct_1411437e0.h"
+#include "types/Struct_141140bb0.h"
+#include <stdint.h>
+#include <intrin.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_1411437e0_tri_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_1411437e0_tri_h {
+    unsigned char _pad_0[0x28];
+    unsigned char unk28[0x8];  // 28
+};
+}
+
+namespace {
+// Struct_1411437e0_otherTri_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_1411437e0_otherTri_h {
+    unsigned char _pad_0[0x28];
+    unsigned char unk28[0x8];  // 28
+};
+}
+
+namespace {
+// Struct_1411437e0_node_3: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1411437e0_node_3 {
+    unsigned char _pad_0[0x10];
+    float unk10;  // 10
+    unsigned char _pad_14[0xC];
+    float unk20;  // 20
+    unsigned char _pad_24[0xC];
+    float unk30;  // 30
+    unsigned char _pad_34[0xC];
+    float unk40;  // 40
+};
+static_assert(sizeof(Struct_1411437e0_node_3) == 0x44, "Struct_1411437e0_node_3 layout");
+}
+
+namespace {
+// Struct_1411437e0_page_2: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1411437e0_page_2 {
+    unsigned char _pad_0[0xF80];
+    unsigned char unkF80[0x8];  // F80  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1411437e0_page_2) == 0xF88, "Struct_1411437e0_page_2 layout");
+}
+
+namespace {
+// Struct_1411437e0_page: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1411437e0_page {
+    unsigned char _pad_0[0xE00];
+    unsigned long long unkE00;  // E00
+    unsigned char _pad_E08[0x10];
+    unsigned int unkE18;  // E18
+    unsigned char _pad_E1C[0x1E4];
+    unsigned long long unk1000;         // 1000
+    unsigned long long unk1008;         // 1008
+    char* unk1010;                      // 1010
+    unsigned int unk1018;               // 1018
+    unsigned char _pad_101C[0x4];
+};
+static_assert(sizeof(Struct_1411437e0_page) == 0x1020, "Struct_1411437e0_page layout");
+}
+
+namespace {
+// Struct_1411437e0_node_2: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1411437e0_node_2 {
+    unsigned char _pad_0[0x8];
+    unsigned long long unk08;  // 08
+    unsigned char _pad_10[0x40];
+    unsigned int unk50;                 // 50
+    unsigned int unk54;                 // 54
+    unsigned char _pad_58[0x8];
+    char* unk60;  // 60
+};
+static_assert(sizeof(Struct_1411437e0_node_2) == 0x68, "Struct_1411437e0_node_2 layout");
+}
+
+namespace {
+// Struct_1411437e0_vtxPtr: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1411437e0_vtxPtr {
+    unsigned char _pad_0[0x10];
+    double unk10;  // 10
+};
+static_assert(sizeof(Struct_1411437e0_vtxPtr) == 0x18, "Struct_1411437e0_vtxPtr layout");
+}
+
+namespace {
+// Struct_1411437e0_j: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1411437e0_j {
+    unsigned char _pad_0[0x28];
+    unsigned char unk28[0x18];          // 28  src: SHAPE (embedded object: address only)
+    unsigned char unk40[0x8];           // 40  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1411437e0_j) == 0x48, "Struct_1411437e0_j layout");
+}
+
+namespace {
+// Struct_1411437e0_nextPage: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1411437e0_nextPage {
+    unsigned char _pad_0[0x1008];
+    char* unk1008;  // 1008
+};
+static_assert(sizeof(Struct_1411437e0_nextPage) == 0x1010, "Struct_1411437e0_nextPage layout");
+}
+
+namespace {
+// Struct_1411437e0_v2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1411437e0_v2 {
+    unsigned long long unk00;  // 00
+    unsigned char _pad_8[0x8];
+    unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
+    unsigned char unk20[0x10];          // 20  src: SHAPE (embedded object: address only)
+    unsigned char unk30[0x10];          // 30  src: SHAPE (embedded object: address only)
+    unsigned char unk40[0x10];          // 40  src: SHAPE (embedded object: address only)
+    unsigned int unk50;                 // 50
+    unsigned int unk54;                 // 54
+};
+static_assert(sizeof(Struct_1411437e0_v2) == 0x58, "Struct_1411437e0_v2 layout");
+}
+
+namespace {
+// Struct_1411437e0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1411437e0_node {
+    unsigned long long unk00;           // 00
+    void* unk08;                        // 08
+    unsigned char _pad_10[0x40];
+    unsigned int unk50;                 // 50
+    unsigned int unk54;                 // 54
+    unsigned char _pad_58[0x8];
+    void* unk60;  // 60
+};
+static_assert(sizeof(Struct_1411437e0_node) == 0x68, "Struct_1411437e0_node layout");
+}
+
+namespace {
+// Struct_1411437e0_tri: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1411437e0_tri {
+    unsigned long long unk00;           // 00
+    void* unk08;                        // 08
+    unsigned long long unk10;           // 10
+    unsigned char _pad_18[0x10];
+    float unk28;  // 28
+    unsigned char _pad_2C[0xC];
+    double unk38;                       // 38
+    float unk40;                        // 40
+    unsigned char _pad_44[0xC];
+    unsigned int unk50;                 // 50
+    unsigned int unk54;                 // 54
+    unsigned int unk58;                 // 58
+    unsigned char _pad_5C[0x4];
+    unsigned long long unk60;           // 60
+    unsigned int unk68;                 // 68
+    unsigned char _pad_6C[0x4];
+    void* unk70;  // 70
+};
+static_assert(sizeof(Struct_1411437e0_tri) == 0x78, "Struct_1411437e0_tri layout");
+}
+
+namespace {
+struct Map {
+    uint64_t m_elem;
+    int32_t m_numElems;
+    uint32_t m_hashMod;
+};
+
+struct Alloc140aa66b0 {
+    void** vtbl;
+};
+}  // namespace
+
+extern "C" Alloc140aa66b0 DAT_1420bce08;
+
+extern "C" void hkMapBase_dtor(void* self);  // 140aa6510
+extern "C" void hkMapBase_clearAndDeallocate_a66b0(unsigned long long* arr, Alloc140aa66b0* alloc);
+extern "C" uint64_t hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(Map* m, uint64_t key, uint64_t defVal);  // 140aa6960
+extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* p2, unsigned long long key, unsigned long long val);  // 140aa6a60
+extern "C" int hkMapBase_unsigned_long_long_unsigned_long_long_remove_ByKey(char* self, void* key);  // 140aa6bb0
+extern "C" void hkgpMesh_invalidateConvexHull(void* self);  // 141143b40
+extern "C" void* hkGeometryProcessing_PoolAllocator_allocateNewPool_52520(void** a1);  // 141152520
+
+extern "C" void sub_1411437e0(Struct_141140bb0* a1, Struct_141140bb0* a2) {
+    Struct_1411437e0_v2* v2 = (Struct_1411437e0_v2*)a2->unk18;
+    Map v25;
+    v25.m_elem = 0;
+    v25.m_numElems = 0;
+    v25.m_hashMod = 0xFFFFFFFF;
+    Map v22;
+    v22.m_elem = 0;
+    v22.m_numElems = 0;
+    v22.m_hashMod = 0xFFFFFFFF;
+
+    for (; v2 != 0; v2 = (Struct_1411437e0_v2*)v2->unk00) {
+        Struct_1411437e0_page* page = (Struct_1411437e0_page*)a1->unk10;
+        if (!page || !page->unkE00) {
+            page = (Struct_1411437e0_page*)hkGeometryProcessing_PoolAllocator_allocateNewPool_52520(&a1->unk10);
+        }
+        Struct_1411437e0_node_2* node = (Struct_1411437e0_node_2*)*(char**)&page->unkE00;
+        page->unkE00 = *(uint64_t*)node;
+        node->unk60 = (char*)page;
+        ++page->unkE18;
+
+        _mm_storeu_ps(&((Struct_1411437e0_node_3*)node)->unk10, _mm_load_ps((const float*)&v2->unk10));
+        _mm_storeu_ps(&((Struct_1411437e0_node_3*)node)->unk20, _mm_load_ps((const float*)&v2->unk20));
+        _mm_storeu_ps(&((Struct_1411437e0_node_3*)node)->unk30, _mm_load_ps((const float*)&v2->unk30));
+        _mm_storeu_ps(&((Struct_1411437e0_node_3*)node)->unk40, _mm_load_ps((const float*)&v2->unk40));
+        node->unk50 = v2->unk50;
+        node->unk54 = v2->unk54;
+        node->unk08 = 0;
+        *(uint64_t*)node = (uint64_t)a1->unk18;
+        Struct_1411437e0_node* prev = (Struct_1411437e0_node*)a1->unk18;
+        if (prev) {
+            prev->unk08 = node;
+        }
+        ++a1->unk20;
+        a1->unk18 = node;
+        hkMapBase_insert_a6a60(&v25, &hkContainerHeapAllocator_s_alloc, (uint64_t)v2, (uint64_t)node);
+    }
+
+    for (Struct_1411437e0* j = (Struct_1411437e0*)a2->unk30; j != nullptr; j = (Struct_1411437e0*)j->unk00) {
+        Struct_1411437e0_page* page = (Struct_1411437e0_page*)a1->unk28;
+        if (!page || !page->unk1000) {
+            void* freeList = nullptr;
+            page = (Struct_1411437e0_page*)((char*(__fastcall*)(Alloc140aa66b0*, int))hkContainerHeapAllocator_s_alloc.vtbl[1])(&hkContainerHeapAllocator_s_alloc, 0x1020);
+            int64_t count = 0x1F;
+            char* cur = (char*)((Struct_1411437e0_page_2*)page)->unkF80;
+            do {
+                *(void**)cur = freeList;
+                freeList = cur;
+                cur -= 0x80;
+                --count;
+            } while (count >= 0);
+            page->unk1018 = 0;
+            *(void**)&page->unk1000 = freeList;
+            page->unk1008 = 0;
+            page->unk1010 = (char*)a1->unk28;
+            a1->unk28 = page;
+            Struct_1411437e0_nextPage* nextPage = (Struct_1411437e0_nextPage*)page->unk1010;
+            if (nextPage) {
+                nextPage->unk1008 = (char*)page;
+            }
+        }
+        Struct_1411437e0_tri* tri = (Struct_1411437e0_tri*)*(char**)&page->unk1000;
+        uint64_t* vtxPtr = &tri->unk10;
+        page->unk1000 = tri->unk00;
+        tri->unk70 = page;
+        ++page->unk1018;
+
+        _mm_storeu_ps((float*)vtxPtr, _mm_loadu_ps((const float*)&j->unk10));
+        ((Struct_1411437e0_vtxPtr*)vtxPtr)->unk10 = *(double*)&j->unk20;
+        _mm_storeu_ps(&tri->unk28, _mm_loadu_ps((const float*)((Struct_1411437e0_j*)j)->unk28));
+        tri->unk38 = j->unk38;
+        _mm_storeu_ps(&tri->unk40, _mm_load_ps((const float*)((Struct_1411437e0_j*)j)->unk40));
+        tri->unk50 = j->unk50;
+        tri->unk54 = j->unk54;
+        tri->unk58 = j->unk58;
+        tri->unk60 = j->unk60;
+        tri->unk68 = j->unk68;
+        tri->unk08 = 0;
+        tri->unk00 = (uint64_t)a1->unk30;
+        Struct_1411437e0_tri* prevTri = (Struct_1411437e0_tri*)a1->unk30;
+        if (prevTri) {
+            prevTri->unk08 = tri;
+        }
+        ++a1->unk38;
+        int64_t rem = 3;
+        a1->unk30 = tri;
+        do {
+            *vtxPtr = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(&v25, *vtxPtr, 0);
+            ++vtxPtr;
+            --rem;
+        } while (rem != 0);
+
+        for (int k = 0; k < 3; ++k) {
+            uint64_t adj = ((uint64_t*)((Struct_1411437e0_tri_h*)tri)->unk28)[(int64_t)k];
+            if ((adj & ~3ULL) != 0) {
+                uint64_t key = (adj & ~3ULL) + (adj & 3ULL);
+                uint64_t mapped = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(&v22, key, 0);
+                uint32_t edgeIdx = (uint32_t)mapped & 3;
+                uint64_t otherTri = mapped & ~3ULL;
+                if (otherTri != 0) {
+                    hkMapBase_unsigned_long_long_unsigned_long_long_remove_ByKey((char*)&v22, (char*)j + (uint32_t)k);
+                    ((uint64_t*)((Struct_1411437e0_tri_h*)tri)->unk28)[(int64_t)k] = otherTri + edgeIdx;
+                    ((uint64_t*)((Struct_1411437e0_otherTri_h*)otherTri)->unk28)[(int64_t)(int)edgeIdx] = (uint64_t)tri + (uint32_t)k;
+                } else {
+                    hkMapBase_insert_a6a60(&v22, &hkContainerHeapAllocator_s_alloc, (uint64_t)j + (uint32_t)k, (uint64_t)tri + (uint32_t)k);
+                }
+            }
+        }
+    }
+
+    hkgpMesh_invalidateConvexHull(a1);
+    hkMapBase_clearAndDeallocate_a66b0((unsigned long long*)&v22, &hkContainerHeapAllocator_s_alloc);
+    hkMapBase_dtor(&v22);
+    hkMapBase_clearAndDeallocate_a66b0((unsigned long long*)&v25, &hkContainerHeapAllocator_s_alloc);
+    hkMapBase_dtor(&v25);
+}

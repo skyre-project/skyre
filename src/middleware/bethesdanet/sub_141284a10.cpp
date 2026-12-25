@@ -1,0 +1,67 @@
+// name: bnet::Callback::MoveToHeap_141284a10  // src: EXE (RTTI: vtable slot 4 of bnet::Callback<std::shared_ptr<>,bnet::HttpResponseInfo>)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// Allocates and move-constructs a bnet Callback<shared_ptr<FileChunk>,HttpResponseInfo> into a2 (ptr + invoker).
+#include "types/Struct_14127e770.h"
+#include "types/Struct_1412847d0.h"
+#include <windows.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_141284a10_v4: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_141284a10_v4 {
+    unsigned char _pad_0[0x18];
+    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_141284a10_v4) == 0x20, "Struct_141284a10_v4 layout");
+}
+extern "C" void* (*DAT_143356368)(unsigned long long);
+extern "C" char DAT_141ad1548[];
+extern "C" char DAT_141ad1568[];
+extern "C" void bnet_std_Functional_assign_82700(void* dst, void* src);  // 141282700
+extern "C" void bnet_CallbackParams_ctor_81140(void* dst, void* src);  // 141281140
+extern "C" void* bnet_DeleteObject_7f200(void* a1);  // 14127f200
+
+namespace {
+struct Holder {
+    void* p;
+    void (*f)(void*);
+    ~Holder() {
+        if (f) f(p);
+        p = 0;
+    }
+};
+}
+
+extern "C" void** sub_141284a10(Struct_14127e770* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */) {
+    Struct_1412847d0* newCallback = (Struct_1412847d0*)g_bnet_ModDetails_dtor_pItem(0x4D0);
+    newCallback->unk00 = DAT_141ad1548;
+    newCallback->unk08 = 0;
+    newCallback->unk10 = 0;
+    void** unk08 = (void**)&self->unk08;
+    if ((char*)&newCallback->unk08 != (char*)&self->unk08) {
+        void* sourceCallable = *unk08;
+        if (sourceCallable && sourceCallable == (void*)&self->unk18) {
+            {
+                Holder h;
+                void* v7 = (*(void* (**)(void*, void*, void*, unsigned))(*(char**)sourceCallable + 0x18))(sourceCallable, &h.p, ((Struct_141284a10_v4*)newCallback)->unk18, 0x60);
+                bnet_std_Functional_assign_82700(&newCallback->unk08, v7);
+            }
+            void (*unk10)(void*) = (void (*)(void*))self->unk10;
+            self->unk10 = 0;
+            void* count = *unk08;
+            *unk08 = 0;
+            if (unk10) {
+                unk10(count);
+                unk10(0);
+            }
+        } else {
+            bnet_std_Functional_assign_82700(&newCallback->unk08, &self->unk08);
+        }
+    }
+    bnet_CallbackParams_ctor_81140(&newCallback->unk78, &self->unk78);
+    newCallback->unk4C8 = self->unk4C8;
+    newCallback->unk00 = DAT_141ad1568;
+    *out = newCallback;
+    out[1] = (void*)bnet_DeleteObject_7f200;
+    return out;
+}

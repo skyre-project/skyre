@@ -1,0 +1,9 @@
+// name: AutoRegisterCombatPathingRequestGeneric<CombatPathingGoalPolicyFindHideCover,CombatPathingSearchPolicyStandard,CombatPathDestinationNone>::~AutoRegisterCombatPathingRequestGeneric`adjustor{16}'  // src: GUESS (confidence: high) (slot 0 of AutoRegisterCombatPathingRequestGeneric<CombatPathingGoalPol's vtable for its +0x10 subobject (RTTI); adjustor thunk: this-0x10 then jmp sub_1408a25f0 = VCombatPathDestinationNone::~VCombatPathDestinationNone)
+// Adjustor thunk (offset 0x10) forwarding to sub_1408a25f0.
+#include "types/AutoRegisterCombatPathingRequestGeneric.h"
+struct AutoRegisterCombatPathingRequestGeneric;
+extern "C" AutoRegisterCombatPathingRequestGeneric* AutoRegisterCombatPathingRequestGeneric_delete_a25f0(void* a1, char a2);  // 1408a25f0
+
+extern "C" AutoRegisterCombatPathingRequestGeneric* sub_14089e944(void** a1, char a2) {
+    return AutoRegisterCombatPathingRequestGeneric_delete_a25f0(a1 - 2, a2);
+}

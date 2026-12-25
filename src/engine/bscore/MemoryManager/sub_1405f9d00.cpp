@@ -1,0 +1,127 @@
+// name: QueueAsyncLoadRequest  // src: GUESS (confidence: low) (allocates refcounted 0x180-byte request via pool, fills name/kind/payload, pushes obj,rc pair into o)
+// Builds a refcounted 0x180-byte request object, pushes (obj,rc) pair into a1+0x48 via sub_1405f7ea0, then releases its local ref.
+#include "types/MemoryManager.h"
+#include <windows.h>
+#include <intrin.h>
+#include <stdint.h>
+#include "global_names.h"  // global names
+struct MemoryManager;
+
+namespace {
+// Struct_1405f9d00_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1405f9d00_owner {
+    unsigned char _pad_0[0x48];
+    unsigned char unk48[0x8];  // 48  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1405f9d00_owner) == 0x50, "Struct_1405f9d00_owner layout");
+}
+
+// Opaque_1405f9d00_payload: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_1405f9d00_payload;
+
+namespace {
+// Struct_1405f9d00_desc: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1405f9d00_desc {
+    int unk00;  // 00
+    unsigned char _pad_4[0x4];
+    void* unk08;  // 08
+    unsigned char _pad_10[0x8];
+    int unk18;                          // 18
+    int unk1C;                          // 1C
+    void* unk20;                        // 20
+};
+static_assert(sizeof(Struct_1405f9d00_desc) == 0x28, "Struct_1405f9d00_desc layout");
+}
+
+namespace {
+// Struct_1405f9d00_req: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1405f9d00_req {
+    void* unk00;                        // 00
+    int unk08;                          // 08
+    int unk0C;                          // 0C
+    int unk10;                          // 10
+    unsigned char _pad_14[0x4];
+    void* unk18;                        // 18
+    int unk20;                          // 20
+    unsigned char _pad_24[0x4];
+    int unk28;  // 28
+    unsigned char _pad_2C[0x4];
+    int unk30;                          // 30
+    int unk34;                          // 34
+    void* unk38;                        // 38
+    int unk40;                          // 40
+    unsigned char _pad_44[0x4];
+    unsigned char unk48[0x1];  // 48 only its address is used: extent unknown
+};
+static_assert(sizeof(Struct_1405f9d00_req) == 0x50, "Struct_1405f9d00_req layout");
+}
+
+struct BSStr;
+struct PairRef {
+    void* a;
+    void* b;
+};
+
+namespace {
+struct ReqRelease {
+    char* p;
+    ~ReqRelease() {
+        if (p && _InterlockedExchangeAdd((volatile long*)(p + 0x8), -1) == 1) {
+            (*(void (**)(void*))(*(char**)p))(p);
+            if (_InterlockedExchangeAdd((volatile long*)(p + 0xC), -1) == 1)
+                (*(void (**)(void*))(*(char**)p + 8))(p);
+        }
+    }
+};
+}
+
+extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
+extern "C" void* sub_141286690(void* self, const void* src);
+extern "C" void sub_1405f7ea0(void* self, void* pair);
+
+extern "C" char DAT_141b58020[];
+extern "C" char DAT_1418fff60[];
+extern "C" MemoryManager DAT_14369a810;
+extern "C" volatile int DAT_14369ac98;
+
+extern "C" void sub_1405f9d00(Struct_1405f9d00_owner* owner /* src: GUESS (low) */, int kind /* src: GUESS (low) */, Struct_1405f9d00_desc* desc /* src: GUESS (low) */, Opaque_1405f9d00_payload* payload /* src: GUESS (low) */) {
+    ReqRelease releaser;  // src: GUESS (medium) -- drops the local ref on exit
+    releaser.p = 0;
+    const char* defaultName = str_Empty_19;  // src: GUESS (low)
+    const char* name = defaultName;  // src: GUESS (low)
+    if (desc->unk08) name = (char*)desc->unk08;
+    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
+    Struct_1405f9d00_req* req = (Struct_1405f9d00_req*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x180, 0, 0);  // src: GUESS (medium)
+    Struct_1405f9d00_req* obj;  // src: GUESS (medium)
+    if (req) {
+        req->unk08 = 1;
+        req->unk0C = 1;
+        req->unk00 = std_Ref_count_obj_BNETRequester_BundlePreviewRequestResponse_vftable;
+        req->unk10 = desc->unk00;
+        req->unk18 = 0;
+        req->unk20 = 0;
+        BSString_Set_0d710(&req->unk18, name, 0);
+        req->unk28 = kind;
+        req->unk38 = 0;
+        req->unk40 = 0;
+        sub_141286690(&req->unk48, payload);
+        obj = req;
+    } else {
+        obj = 0;
+    }
+    releaser.p = (char*)obj;
+    char* objData = (char*)&obj->unk10;  // src: GUESS (low)
+    obj->unk30 = desc->unk18;
+    obj->unk34 = desc->unk1C;
+    if (desc->unk20) defaultName = (char*)desc->unk20;
+    BSString_Set_0d710(&obj->unk38, defaultName, 0);
+    PairRef pairOut = {0, 0};  // src: GUESS (medium)
+    if (obj) {
+        _InterlockedIncrement((volatile long*)&obj->unk08);
+        objData = (char*)&obj->unk10;
+    }
+    pairOut.a = objData;
+    pairOut.b = obj;
+    sub_1405f7ea0(&owner->unk48, &pairOut);
+}

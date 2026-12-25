@@ -1,0 +1,9 @@
+// name: hkpDisableEntityCollisionFilter::~hkpDisableEntityCollisionFilter`adjustor{32}'  // src: HAVOK_SDK (slot 0x1 of hkpRayShapeCollectionFilter: ~hkpRayShapeCollectionFilter(); class hkpDisableEntityCollisionFilter by the exe's RTTI, vtbl_1419fa610+0x8)
+// sub_140b9bca8: adjustor thunk (-0x20) to sub_140b9c0c0
+#include "types/hkpDisableEntityCollisionFilter.h"
+#include "skd_derived.h"
+extern "C" __int64 hkpDisableEntityCollisionFilter_dtor_9c0c0(hkpDisableEntityCollisionFilter* a1, char a2);  // 140b9c0c0
+
+extern "C" __int64 sub_140b9bca8(hkpRayShapeCollectionFilter* self, char flags) {
+    return hkpDisableEntityCollisionFilter_dtor_9c0c0(SKD_DERIVED(hkpDisableEntityCollisionFilter, self), flags);
+}

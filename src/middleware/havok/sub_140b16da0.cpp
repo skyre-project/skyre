@@ -1,0 +1,35 @@
+// name: hkbPoweredRagdollControlsModifier::cloneNode  // src: LE_MAP (?cloneNode@hkbPoweredRagdollControlsModifier@@UBEPAVhkbNode@@AAVhkbBehaviorGraph@@@Z, matched by vtable slot 0xc of hkbPoweredRagdollControlsModifier)
+// sub_140b16da0: if a1 or a1->{+0x80,+0x70} has a live +0x10 link, allocate a 0x90 node via TLS allocator and tail-call sub_140b169f0; else set state=3, call sub_140aa26b0, return a1.
+#include "types/hkMemoryAllocator.h"
+#include "types/hkMemoryRouter.h"
+#include "types/hkReferencedObject.h"
+#include "types/hkbPoweredRagdollControlsModifier.h"
+#include <windows.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140b16da0_v: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140b16da0_v {
+    unsigned char _pad_0[0x10];
+    void* unk10;  // 10
+};
+static_assert(sizeof(Struct_140b16da0_v) == 0x18, "Struct_140b16da0_v layout");
+}
+
+extern "C" DWORD DAT_14325a844;
+extern "C" hkbPoweredRagdollControlsModifier* hkbPoweredRagdollControlsModifier_ctor_169f0(hkbPoweredRagdollControlsModifier* p, char* a1);  // 140b169f0
+
+extern "C" hkbPoweredRagdollControlsModifier* sub_140b16da0(hkbPoweredRagdollControlsModifier* a1) {
+    Struct_140b16da0_v* v;
+    if (a1->variableBindingSet ||
+        ((v = (Struct_140b16da0_v*)a1->boneWeights) != 0 && v->unk10) ||
+        ((v = (Struct_140b16da0_v*)a1->bones) != 0 && v->unk10)) {
+        hkMemoryRouter* value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        hkbPoweredRagdollControlsModifier* p = (hkbPoweredRagdollControlsModifier*)(char*)value->heap->blockAlloc(0x90);
+        p->memSizeAndFlags = 0x90;
+        return hkbPoweredRagdollControlsModifier_ctor_169f0(p, (char*)a1);
+    }
+    a1->cloneState = 3;
+    a1->AddReference();
+    return a1;
+}

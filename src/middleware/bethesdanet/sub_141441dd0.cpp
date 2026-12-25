@@ -1,0 +1,229 @@
+// name: bnet::Catalog::ItemDetails::~ItemDetails  // src: GUESS (confidence: medium) (destructor body of a large bnet client/session object. Clears two flag bytes)
+// sub_141441dd0: destructor body of a large bnet client/session object. Clears two flag bytes, then tears down its member
+// containers in reverse order: small-vectors with inline storage (0x1f8-byte elements @+0xf60 / 0x298-byte @+0xc90 /
+// 0x60-byte @+0xb28 / 0x380-byte @+0x00), each either destroying heap-range elements via its helper or, when the vector is
+// in inline mode (begin == end), releasing the per-element buffers, then freeing the storage through the global
+// deallocator DAT_143356370 (guarded by DAT_143356368); plus assorted member sub-object dtors.
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_141441dd0_v: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_141441dd0_v {
+    unsigned char _pad_0[0x28];
+    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    unsigned char unk30[0x8];           // 30  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_141441dd0_v) == 0x38, "Struct_141441dd0_v layout");
+}
+
+namespace {
+// Struct_141441dd0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141441dd0_a1 {
+    char* unk00;                        // 00
+    char* unk08;                        // 08
+    unsigned long long unk10;           // 10
+    unsigned long long unk18;           // 18
+    unsigned char unk20[0x710];         // 20  src: SHAPE (embedded object: address only)
+    unsigned char unk730[0x70];         // 730  src: SHAPE (embedded object: address only)
+    unsigned char unk7A0[0x60];         // 7A0  src: SHAPE (embedded object: address only)
+    unsigned char unk800[0x60];         // 800  src: SHAPE (embedded object: address only)
+    unsigned char unk860[0x68];         // 860  src: SHAPE (embedded object: address only)
+    unsigned char unk8C8[0x68];         // 8C8  src: SHAPE (embedded object: address only)
+    unsigned char unk930[0x1B0];        // 930  src: SHAPE (embedded object: address only)
+    unsigned char unkAE0[0x48];         // AE0  src: SHAPE (embedded object: address only)
+    unsigned char unkB28[0x80];         // B28  src: SHAPE (embedded object: address only)
+    unsigned char unkBA8[0xE8];         // BA8  src: SHAPE (embedded object: address only)
+    unsigned char unkC90[0x2B8];        // C90  src: SHAPE (embedded object: address only)
+    unsigned char unkF48[0x18];         // F48  src: SHAPE (embedded object: address only)
+    char* unkF60;                       // F60
+    char* unkF68;                       // F68
+    unsigned long long unkF70;          // F70
+    unsigned long long unkF78;          // F78
+    unsigned char _pad_F80[0x48];
+    unsigned char unkFC8[0x5B8];        // FC8  src: SHAPE (embedded object: address only)
+    unsigned char unk1580[0xC];         // 1580  src: SHAPE (embedded object: address only)
+    unsigned char unk158C[0x4];         // 158C  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_141441dd0_a1) == 0x1590, "Struct_141441dd0_a1 layout");
+}
+extern "C" void std_vector_dtor_6e430(void* p);  // 14126e430
+extern "C" void std_vector_dtor_6e660(void* p);  // 14126e660
+extern "C" void sub_1414422c0(void* p, int flag);
+extern "C" void std_vector_dtor_6dbf0(void* p);  // 14126dbf0
+extern "C" void std_vector_dtor_41ae0(void* p);  // 141441ae0
+extern "C" void std_vector_dtor_6dc90(void* p);  // 14126dc90
+extern "C" void std_vector_dtor_d8900(void* p);  // 1413d8900
+extern "C" void std_Destroy_range_0x60_42c00(void* p, char* first, char* last);  // 141442c00
+extern "C" void bnet_FixedVector_bnet_Catalog_PriceInfo_Destroy_Inline_42c80(void* p, char* first, char* last);  // 141442c80
+extern "C" void sub_14126ef60(void* p);
+extern "C" void std_vector_dtor_73040(void* p);  // 141473040
+extern "C" unsigned long long DAT_143356368;
+extern "C" void (*DAT_143356370)(void*);
+
+namespace {
+static __forceinline void Free(void* p) {
+    if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
+        g_bnet_ModDetails_dtor_ptr(p);
+}
+// Releases a {begin,end,cap} triple's buffer and zeroes it.
+static __forceinline void FreeTriple(unsigned long long* t) {
+    Free((void*)t[0]);
+    t[0] = 0;
+    t[1] = 0;
+    t[2] = 0;
+}
+}
+
+extern "C" void sub_141441dd0(Struct_141441dd0_a1* a1) {
+    if (*(char*)&a1->unk158C) *(char*)&a1->unk158C = 0;
+    if (*(char*)&a1->unk1580) *(char*)&a1->unk1580 = 0;
+
+    // vector of 0x1f8-byte elements at +0xf60 (count at +0xf78, inline elements from +0xf80)
+    {
+        char* b = a1->unkF60;
+        char* e = a1->unkF68;
+        if (b == e) {
+            unsigned long long i = 0;
+            if (a1->unkF78) {
+                unsigned long long* p = (unsigned long long*)&a1->unkFC8;
+                do {
+                    if (p[0]) FreeTriple(p);
+                    if (p[-9]) FreeTriple(p - 9);
+                    ++i;
+                    p += 0x3f;
+                } while (i < a1->unkF78);
+            }
+        } else {
+            do {
+                if (b) sub_1414422c0(b, 0);
+                b += 0x1f8;
+            } while (b != e);
+            a1->unkF68 = a1->unkF60;
+        }
+        a1->unkF78 = 0;
+        char* d = a1->unkF60;
+        if (d) {
+            char* de = a1->unkF68;
+            if (d != de) {
+                do {
+                    if (d) sub_1414422c0(d, 0);
+                    d += 0x1f8;
+                } while (d != de);
+                d = a1->unkF60;
+            }
+            Free(d);
+            a1->unkF60 = 0;
+            a1->unkF68 = 0;
+            a1->unkF70 = 0;
+        }
+    }
+    std_vector_dtor_6e660(&a1->unkF48);
+
+    // vector of 0x298-byte elements at +0xc90 (count at +0xca8, inline elements from +0xcc0-ish)
+    {
+        unsigned long long* v = (unsigned long long*)&a1->unkC90;
+        if (v[0] == v[1]) {
+            unsigned long long i = 0;
+            if (v[3]) {
+                char* p = (char*)((Struct_141441dd0_v*)v)->unk30;
+                do {
+                    if (*(p + 0x280)) *(p + 0x280) = 0;
+                    std_vector_dtor_73040(p + 0x28);
+                    unsigned long long* t = (unsigned long long*)(p - 8);
+                    if (t[0]) FreeTriple(t);
+                    ++i;
+                    p += 0x298;
+                } while (i < v[3]);
+            }
+        } else {
+            bnet_FixedVector_bnet_Catalog_PriceInfo_Destroy_Inline_42c80(v, (char*)v[0], (char*)v[1]);
+            v[1] = v[0];
+        }
+        v[3] = 0;
+        if (v[0]) {
+            bnet_FixedVector_bnet_Catalog_PriceInfo_Destroy_Inline_42c80(v, (char*)v[0], (char*)v[1]);
+            Free((void*)v[0]);
+            v[0] = 0;
+            v[1] = 0;
+            v[2] = 0;
+        }
+    }
+    {
+        unsigned long long* t = (unsigned long long*)&a1->unkBA8;
+        if (t[0]) FreeTriple(t);
+    }
+
+    // vector of 0x60-byte elements at +0xb28 (count at +0xb40, inline elements from +0xb50-ish)
+    {
+        unsigned long long* v = (unsigned long long*)&a1->unkB28;
+        if (v[0] == v[1]) {
+            unsigned long long i = 0;
+            if (v[3]) {
+                unsigned long long* p = (unsigned long long*)((Struct_141441dd0_v*)v)->unk28;
+                do {
+                    if (p[0]) FreeTriple(p);
+                    ++i;
+                    p += 0xc;
+                } while (i < v[3]);
+            }
+        } else {
+            std_Destroy_range_0x60_42c00(v, (char*)v[0], (char*)v[1]);
+            v[1] = v[0];
+        }
+        v[3] = 0;
+        if (v[0]) {
+            std_Destroy_range_0x60_42c00(v, (char*)v[0], (char*)v[1]);
+            Free((void*)v[0]);
+            v[0] = 0;
+            v[1] = 0;
+            v[2] = 0;
+        }
+    }
+
+    std_vector_dtor_6dbf0(&a1->unkAE0);
+    std_vector_dtor_41ae0(&a1->unk930);
+    std_vector_dtor_6e430(&a1->unk8C8);
+    std_vector_dtor_6dc90(&a1->unk860);
+    std_vector_dtor_6dc90(&a1->unk800);
+    std_vector_dtor_6dc90(&a1->unk7A0);
+    std_vector_dtor_d8900(&a1->unk730);
+
+    // vector of 0x380-byte elements at +0 (count at +0x18, inline elements from +0x20)
+    {
+        char* b = a1->unk00;
+        char* e = a1->unk08;
+        if (b == e) {
+            unsigned long long i = 0;
+            if (a1->unk18) {
+                char* p = (char*)&a1->unk20;
+                do {
+                    sub_14126ef60(p);
+                    ++i;
+                    p += 0x380;
+                } while (i < a1->unk18);
+            }
+        } else {
+            do {
+                if (b) sub_14126ef60(b);
+                b += 0x380;
+            } while (b != e);
+            a1->unk08 = a1->unk00;
+        }
+        a1->unk18 = 0;
+        char* d = a1->unk00;
+        if (d) {
+            char* de = a1->unk08;
+            if (d != de) {
+                do {
+                    if (d) sub_14126ef60(d);
+                    d += 0x380;
+                } while (d != de);
+                d = a1->unk00;
+            }
+            Free(d);
+            a1->unk00 = 0;
+            a1->unk08 = 0;
+            a1->unk10 = 0;
+        }
+    }
+}

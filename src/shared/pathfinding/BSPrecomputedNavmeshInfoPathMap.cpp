@@ -1,0 +1,419 @@
+// BSPrecomputedNavmeshInfoPathMap: the methods of the class, one per function of the original (docs/code-layout.md).
+// Layout: types/BSPrecomputedNavmeshInfoPathMap.h
+#include "types/BSPrecomputedNavmeshInfoPathMap.h"
+#include "polymorphic_object.h"
+#include "types/MemoryManager.h"
+#include "types/Struct_14036d610.h"
+#include <intrin.h>
+#include <stddef.h>
+#include <stdint.h>
+#include <string.h>
+#include <new>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_1411f0b00_unk10_el: the fields this code uses; src: SHAPE (4 accesses, class not known)
+struct Struct_1411f0b00_unk10_el {
+    unsigned char unk00[0x10];          // 00
+    long long unk10;                    // 10
+};
+}
+namespace {
+// Struct_1411f06c0_entries_2: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1411f06c0_entries_2 {
+    unsigned char _pad_0[0x8];
+    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1411f06c0_entries_2) == 0x10, "Struct_1411f06c0_entries_2 layout");
+}
+namespace {
+// Struct_1411f06c0_itemI: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1411f06c0_itemI {
+    unsigned char _pad_0[0x4];
+    unsigned int unk04;  // 04
+};
+static_assert(sizeof(Struct_1411f06c0_itemI) == 0x8, "Struct_1411f06c0_itemI layout");
+}
+namespace {
+// Struct_1411f06c0_itemJ: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1411f06c0_itemJ {
+    unsigned char _pad_0[0x4];
+    unsigned int unk04;  // 04
+};
+static_assert(sizeof(Struct_1411f06c0_itemJ) == 0x8, "Struct_1411f06c0_itemJ layout");
+}
+namespace {
+// Struct_1411f06c0_entries: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1411f06c0_entries {
+    unsigned char _pad_0[0x10];
+    void* unk10;  // 10
+};
+static_assert(sizeof(Struct_1411f06c0_entries) == 0x18, "Struct_1411f06c0_entries layout");
+}
+namespace {
+// Struct_1411f06c0_cell: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1411f06c0_cell {
+    unsigned char _pad_0[0x8];
+    unsigned int unk08;  // 08
+    unsigned char _pad_C[0x4];
+    unsigned int unk10;  // 10
+};
+static_assert(sizeof(Struct_1411f06c0_cell) == 0x14, "Struct_1411f06c0_cell layout");
+}
+namespace {
+// Struct_1411f06c0_sectors: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1411f06c0_sectors {
+    unsigned char _pad_0[0x8];
+    void* unk08;  // 08
+    unsigned char _pad_10[0x8];
+    unsigned int unk18;  // 18
+    unsigned char _pad_1C[0x4];
+};
+static_assert(sizeof(Struct_1411f06c0_sectors) == 0x20, "Struct_1411f06c0_sectors layout");
+}
+namespace {
+}
+namespace {
+struct IAllocatorFunctor;
+struct ScrapArray;
+}
+extern "C" char vtbl_1417e1408[];
+extern "C" char vtbl_1417e16e8[];
+extern "C" MemoryManager DAT_14369a810;
+extern "C" volatile int DAT_14369ac98;
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);
+extern "C" char* BSTArrayBase_ctor(char* a);
+extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);
+extern "C" unsigned char BSTArrayBase_SetAllocSize(unsigned* minp, void*** alloc, unsigned cur, unsigned req, int extra);
+extern "C" void BSTArrayBase_dtor_e0ca0(void* a);
+extern "C" char* BSTArrayHeapAllocator_ctor(char* a);
+extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);
+extern "C" Struct_14036d610* BSScrapNavmeshInfoPath_ctor(char* self);
+extern "C" void BSNavmeshInfoSearch_ctor(void* self);
+extern "C" void BSNavmeshInfoSearch_dtor(void** a);
+extern "C" bool BSNavmeshInfoSearch_Pathfind(char* self, long long p2, unsigned* p3, long long p4, unsigned* p5, long long p6, char* p7, unsigned p8, char p9);
+extern "C" void BSTArray_unsigned_long_long_Assign(void* a, void* b);
+extern "C" void BSTHashMap_Insert_f1c00(void* a, void* b, unsigned* c, void* d);
+extern "C" void EmptyFunction_f1fd0(void* a, void* b);
+// 1411f1fd0
+namespace {
+
+struct IAllocatorFunctor {
+    void* vtbl;
+    void* alloc;
+};
+
+struct RefObj {
+    void (**vtbl)(RefObj*, unsigned);
+    volatile long refCount;
+};
+
+struct ScrapArray {
+    void* unk0;
+    RefObj** data;
+    void* unk10;
+    unsigned size;
+    unsigned pad1C;
+};
+
+struct CellArray {
+    char data[0x18];
+
+    static void* operator new(size_t sz) noexcept {
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
+        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+    }
+    static void operator delete(void*, size_t) noexcept {}
+
+    __forceinline CellArray() {
+        BSTArrayHeapAllocator_ctor(data);
+        BSTArrayBase_ctor(data + 0x10);
+    }
+};
+
+struct PathResult {
+    ScrapArray a0;
+    ScrapArray a1;
+
+    __forceinline PathResult() {
+        BSScrapNavmeshInfoPath_ctor((char*)this);
+    }
+    __forceinline ~PathResult() {
+        RefObj** p = a1.data;
+        if (p) {
+            unsigned n = a1.size;
+            if (n) {
+                uint64_t cnt = n;
+                do {
+                    RefObj* obj = *p;
+                    if (obj && _InterlockedExchangeAdd(&obj->refCount, -1) == 1)
+                        ((PolymorphicObject*)obj)->DeletingDtor(1);
+                    ++p;
+                    --cnt;
+                } while (cnt);
+            }
+            BSScrapArrayAllocator_Deallocate(&a1);
+            a1.size = 0;
+        }
+        BSTArrayBase_dtor_e0ca0(&a1.size);
+        if (a0.data) {
+            BSScrapArrayAllocator_Deallocate(&a0);
+            a0.size = 0;
+        }
+        BSTArrayBase_dtor_e0ca0(&a0.size);
+    }
+};
+
+struct PathContext {
+    void* buf[80];
+
+    __forceinline PathContext() {
+        BSNavmeshInfoSearch_ctor(buf);
+    }
+    __forceinline ~PathContext() {
+        BSNavmeshInfoSearch_dtor(buf);
+    }
+};
+
+}
+// sub_1411f0a70: calls sub_1411f1980, releases 0x18-byte entries at a1->0x40 (fn at +0x10), resets counters at a1+0x24/0x28/0x2c.
+namespace {
+// Struct_1411f0a70_entry_2: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1411f0a70_entry_2 {
+    unsigned char _pad_0[0x8];
+    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1411f0a70_entry_2) == 0x10, "Struct_1411f0a70_entry_2 layout");
+}
+namespace {
+// Struct_1411f0a70_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1411f0a70_entry {
+    unsigned char _pad_0[0x10];
+    void* unk10;  // 10
+};
+static_assert(sizeof(Struct_1411f0a70_entry) == 0x18, "Struct_1411f0a70_entry layout");
+}
+namespace {
+}
+extern "C" __int64 ClearPointerArray_DeleteElements(void*, bool);
+// sub_1411f0b00 -- two-level hash-map lookup: find k1 in the primary table (hash sub_140ce25f0, buckets of 0x18
+// bytes {key,value,next}, chain end = m[6], size mask at +0x24), take its value as a stride, then find k2 and
+// use (mask-skip)*stride + k2's value as an index into the element array; returns the element or 0.
+namespace {
+// Struct_1411f0b00_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1411f0b00_node {
+    long long unk00;                    // 00
+    long long unk08;                    // 08
+    long long unk10;                    // 10
+};
+static_assert(sizeof(Struct_1411f0b00_node) == 0x18, "Struct_1411f0b00_node layout");
+}
+namespace {
+// Struct_1411f0b00_map: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1411f0b00_map {
+    long long unk00;  // 00
+    unsigned char _pad_8[0x8];
+    unsigned int unk10;  // 10
+    unsigned char _pad_14[0x10];
+    int unk24;                          // 24
+    long long unk28;                    // 28
+    long long unk30;                    // 30
+    unsigned char _pad_38[0x8];
+    long long unk40;  // 40
+};
+static_assert(sizeof(Struct_1411f0b00_map) == 0x48, "Struct_1411f0b00_map layout");
+}
+extern "C" unsigned long long BSCRC32_CRC_8Bytes(void*, unsigned long long);
+
+// sub_1411f06c0  name: BSPrecomputedNavmeshInfoPathMap::PrecomputePaths  // src: LE_MAP (?PrecomputePaths@BSPrecomputedNavmeshInfoPathMap@@QAEXABV?$BSScrapArray@PBVBSNavmeshInfo@@@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// sub_1411f06c0: builds a pairwise navmesh/sector connectivity matrix
+void BSPrecomputedNavmeshInfoPathMap::PrecomputePaths(void* sectors__p) {
+    SKD_FN(1411f06c0);
+    BSPrecomputedNavmeshInfoPathMap* matrix /* src: GUESS (low) */ = this;
+    Struct_1411f06c0_sectors* sectors /* src: GUESS (low) */ = (Struct_1411f06c0_sectors*)sectors__p;
+    unsigned* sizePtr = &matrix->unk10;  // src: GUESS (medium)
+    unsigned curSize;  // src: GUESS (medium)
+    if (matrix->unk00) {
+        *sizePtr = 0;
+        curSize = 0;
+    } else {
+        curSize = *sizePtr;
+    }
+
+    unsigned count = sectors->unk18;  // src: GUESS (medium)
+    unsigned total = count * count;  // src: GUESS (medium)
+
+    void* allocFunctor[2];  // src: GUESS (medium)
+    allocFunctor[0] = vtbl_1417e16e8;
+    allocFunctor[1] = matrix;
+    if (BSTArrayBase_SetAllocSize(sizePtr, (void***)allocFunctor, matrix->unk08, curSize + total, 8)) {
+        uint64_t old = *sizePtr;  // src: GUESS (low)
+        if (total) {
+            __stosq(&((unsigned long long*)matrix->unk00)[old], 0, total);
+            old = *sizePtr;
+        }
+        *sizePtr = (unsigned)old + total;
+    }
+
+    Struct_1411f06c0_entries* entries = (Struct_1411f06c0_entries*)matrix->unk40;  // src: GUESS (medium)
+    unsigned cap;  // src: GUESS (medium)
+    if (entries) {
+        cap = matrix->unk24;
+        if (cap) {
+            do {
+                --cap;
+                if (entries->unk10) {
+                    EmptyFunction_f1fd0(entries, ((Struct_1411f06c0_entries_2*)entries)->unk08);
+                    entries->unk10 = nullptr;
+                }
+                ++entries;
+            } while (cap);
+            cap = matrix->unk24;
+        }
+    } else {
+        matrix->unk24 = 0;
+        cap = 0;
+    }
+    matrix->unk28 = cap;
+    matrix->unk2C = cap;
+
+    unsigned idx = 0;  // src: GUESS (medium)
+    unsigned outCount = 0;  // src: GUESS (low)
+    char scratch;  // src: GUESS (low)
+    unsigned nodeCount = sectors->unk18;  // src: GUESS (medium)
+    if (nodeCount) {
+        do {
+            BSTHashMap_Insert_f1c00(&matrix->unk20, &((unsigned long long*)sectors->unk08)[(uint64_t)(idx++)], &outCount, &scratch);
+            outCount = idx;
+            nodeCount = sectors->unk18;
+        } while (idx < nodeCount);
+    }
+
+    unsigned i = 0;  // src: GUESS (medium)
+    if (nodeCount) {
+        unsigned curN;  // src: GUESS (medium)
+        do {
+            Struct_1411f06c0_itemI* itemI = (Struct_1411f06c0_itemI*)((char**)sectors->unk08)[i];  // src: GUESS (medium)
+            curN = nodeCount;
+            if (itemI) {
+                unsigned j = 0;  // src: GUESS (medium)
+                if (nodeCount) {
+                    do {
+                        Struct_1411f06c0_itemJ* itemJ = (Struct_1411f06c0_itemJ*)((char**)sectors->unk08)[j];  // src: GUESS (medium)
+                        if (itemJ) {
+                            if (i == j) {
+                                CellArray* cell = new CellArray();  // src: GUESS (medium)
+                                IAllocatorFunctor functor2;  // src: GUESS (medium)
+                                functor2.vtbl = vtbl_1417e16e8;
+                                functor2.alloc = cell;
+                                unsigned elemIdx = BSTArrayBase_AddUninitialized(  // src: GUESS (medium)
+                                    &((Struct_1411f06c0_cell*)cell)->unk10,
+                                    &functor2,
+                                    ((Struct_1411f06c0_cell*)cell)->unk08,
+                                    8);
+                                functor2.vtbl = vtbl_1417e1408;
+                                if (elemIdx != 0xFFFFFFFFu) {
+                                    ((char**)*(void**)cell)[elemIdx] = (char*)itemI;
+                                }
+                                unsigned stride = matrix->unk24 - matrix->unk28;  // src: GUESS (medium)
+                                ((CellArray**)matrix->unk00)[i * stride + j] = cell;
+                            } else {
+                                PathContext ctx;  // src: GUESS (medium)
+                                PathResult res;  // src: GUESS (medium)
+                                if (BSNavmeshInfoSearch_Pathfind(
+                                        (char*)ctx.buf,
+                                        0,
+                                        &itemI->unk04,
+                                        (long long)itemI,
+                                        &itemJ->unk04,
+                                        (long long)itemJ,
+                                        (char*)&res,
+                                        0,
+                                        0)) {
+                                    CellArray* cell = new CellArray();  // src: GUESS (medium)
+                                    BSTArray_unsigned_long_long_Assign(&res, cell);
+                                    unsigned stride = matrix->unk24 - matrix->unk28;  // src: GUESS (medium)
+                                    ((CellArray**)matrix->unk00)[i * stride + j] = cell;
+                                }
+                            }
+                        }
+                        ++j;
+                        curN = sectors->unk18;
+                    } while (j < curN);
+                }
+            }
+            ++i;
+            nodeCount = curN;
+        } while (i < curN);
+    }
+}
+
+// sub_1411f0a70  name: BSPrecomputedNavmeshInfoPathMap::ClearPrecomputedPaths  // src: FO4_PDB (?ClearPrecomputedPaths@BSPrecomputedNavmeshInfoPathMap@@QEAAXXZ, matched within its source file (tools: small pool), confidence: medium: score 10.8, gap 5.2)
+// sub_1411f0a70: calls sub_1411f1980, releases 0x18-byte entries at a1->0x40 (fn at +0x10), resets counters at a1+0x24/0x28/0x2c.
+__int64 BSPrecomputedNavmeshInfoPathMap::ClearPrecomputedPaths() {
+    SKD_FN(1411f0a70);
+    BSPrecomputedNavmeshInfoPathMap* self /* src: GUESS (high) */ = this;
+    typedef __int64 (*fn_t)(void*, void*);
+    __int64 status = ClearPointerArray_DeleteElements(self, true);  // src: GUESS (low) // ClearPointerArray_DeleteElements(self, true)
+    Struct_1411f0a70_entry* entry = (Struct_1411f0a70_entry*)self->unk40;  // src: GUESS (medium)
+    if (entry) {
+        int remaining = self->unk24;  // src: GUESS (medium)
+        if (remaining) {
+            do {
+                --remaining;
+                // Release the callback slot at +0x10 if it is set, then clear it.
+                if (entry->unk10) {
+                    status = ((fn_t)EmptyFunction_f1fd0)(entry, ((Struct_1411f0a70_entry_2*)entry)->unk08);
+                    entry->unk10 = 0;
+                }
+                ++entry;
+            } while (remaining);
+        }
+        remaining = self->unk24;
+        self->unk28 = remaining;
+        self->unk2C = remaining;
+    } else {
+        *(long long*)&self->unk24 = 0;
+        self->unk2C = 0;
+    }
+    return status;  // src: GUESS (low)
+}
+
+// sub_1411f0b00  name: BSPrecomputedNavmeshInfoPathMap::GetPrecomputedPath  // src: LE_MAP (?GetPrecomputedPath@BSPrecomputedNavmeshInfoPathMap@@QBEPBV?$BSTArray@PBVBSNavmeshInfo@@VBSTArrayHeapAllocator@@@@PBVBSNavmeshInfo@@0@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// sub_1411f0b00 -- two-level hash-map lookup: find k1 in the primary table (hash sub_140ce25f0, buckets of 0x18
+// bytes {key,value,next}, chain end = m[6], size mask at +0x24), take its value as a stride, then find k2 and
+// use (mask-skip)*stride + k2's value as an index into the element array; returns the element or 0.
+long long BSPrecomputedNavmeshInfoPathMap::GetPrecomputedPath(long long key1 /* src: GUESS (medium) */, long long key2 /* src: GUESS (medium) */) {
+    SKD_FN(1411f0b00);
+    Struct_1411f0b00_map* map /* src: GUESS (medium) */ = (Struct_1411f0b00_map*)this;
+    unsigned hash[2];  // src: GUESS (medium)
+    BSCRC32_CRC_8Bytes(hash, key1);
+    long long buckets = map->unk40;  // src: GUESS (medium)
+    if (buckets != 0) {
+        unsigned long long bucket = map->unk24 - 1U & hash[0];  // src: GUESS (medium)
+        Struct_1411f0b00_node* node = (Struct_1411f0b00_node*)&((Struct_1411f0b00_unk10_el*)buckets)[bucket];  // src: GUESS (medium)
+        if (((Struct_1411f0b00_unk10_el*)buckets)[bucket].unk10 != 0) {
+            do {
+                if (node->unk00 == key1) {
+                    int stride = node->unk08;  // src: GUESS (medium)
+                    BSCRC32_CRC_8Bytes(hash, key2);
+                    buckets = map->unk40;
+                    if (buckets == 0) return 0;
+                    bucket = map->unk24 - 1U & hash[0];
+                    node = (Struct_1411f0b00_node*)&((Struct_1411f0b00_unk10_el*)buckets)[bucket];
+                    if (((Struct_1411f0b00_unk10_el*)buckets)[bucket].unk10 == 0) return 0;
+                    while (node->unk00 != key2) {
+                        node = (Struct_1411f0b00_node*)node->unk10;
+                        if ((long long*)node == (long long*)map->unk30) return 0;
+                    }
+                    unsigned elemIndex = (map->unk24 - (int)map->unk28) * stride + (int)node->unk08;  // src: GUESS (medium)
+                    if (elemIndex >= map->unk10) return 0;
+                    return ((long long*)map->unk00)[(unsigned long long)elemIndex];
+                }
+                node = (Struct_1411f0b00_node*)node->unk10;
+            } while ((long long*)node != (long long*)map->unk30);
+        }
+    }
+    return 0;
+}

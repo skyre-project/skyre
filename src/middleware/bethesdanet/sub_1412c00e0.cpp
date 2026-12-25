@@ -1,0 +1,125 @@
+// name: BSPlatform::BNet::FillCategorySearch  // src: GUESS (confidence: medium) (Copies a category-search param block into the output record, collects matching category names, and returns success)
+// Copies a category-search param block into the output record, collects matching category names, and returns success.
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_1412c00e0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1412c00e0_a1 {
+    unsigned char _pad_0[0x20];
+    void* unk20;  // 20
+};
+static_assert(sizeof(Struct_1412c00e0_a1) == 0x28, "Struct_1412c00e0_a1 layout");
+}
+
+namespace {
+// Struct_1412c00e0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1412c00e0_a2 {
+    void* unk00;                        // 00
+    void* unk08;                        // 08
+    unsigned int unk10;                 // 10
+    unsigned int unk14;                 // 14
+    unsigned int unk18;                 // 18
+    unsigned char _pad_1C[0xC];
+    void* unk28;  // 28
+    unsigned char _pad_30[0x8];
+    void* unk38;  // 38
+};
+static_assert(sizeof(Struct_1412c00e0_a2) == 0x40, "Struct_1412c00e0_a2 layout");
+}
+
+namespace {
+// Struct_1412c00e0_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1412c00e0_a3 {
+    void* unk00;                        // 00
+    void* unk08;                        // 08
+    unsigned int unk10;                 // 10
+    unsigned int unk14;                 // 14
+    unsigned int unk18;                 // 18
+    unsigned char _pad_1C[0xC];
+    unsigned char unk28[0x10];          // 28  src: SHAPE (embedded object: address only)
+    unsigned char unk38[0x8];           // 38  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1412c00e0_a3) == 0x40, "Struct_1412c00e0_a3 layout");
+}
+struct BSStr;
+extern "C" char DAT_141b58020[];
+extern "C" char DAT_141ade750[];
+extern "C" void BSPlatform_ContentQueryParams_Reset(char* a);  // 141261150
+extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
+extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
+extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
+extern "C" void BSTArrayBase_dtor_e0ca0(char* a);  // 140ce0ca0
+extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
+extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
+extern "C" void BSTArrayHeapAllocator_dtor(char* a);  // 140ce0f30
+extern "C" void BSTArray_CopyTo_AtOffset_0x48(char* a, char* out);  // 1412610e0
+extern "C" bool sub_1412cc340(void* obj, const char* name);
+extern "C" void sub_141261050(char* self, const char* name);
+extern "C" void sub_1412b1d10(const char* msg);
+
+extern "C" unsigned char sub_1412c00e0(Struct_1412c00e0_a1* a1, Struct_1412c00e0_a2* a2, Struct_1412c00e0_a3* a3) {
+    void* v18[2];
+    unsigned v19[4];
+    BSPlatform_ContentQueryParams_Reset((char*)a3);
+    void* v6 = a2->unk00;
+    if (!v6) v6 = (void*)1;
+    a3->unk00 = v6;
+    a3->unk08 = a2->unk08;
+    a3->unk10 = a2->unk10;
+    a3->unk14 = a2->unk14;
+    a3->unk18 = a2->unk18;
+    const char* v7 = str_Empty_19;
+    if (a2->unk28) v7 = (const char*)a2->unk28;
+    BSString_Set_0d710((BSStr*)&a3->unk28, v7, 0);
+    const char* v8 = str_Empty_19;
+    if (a2->unk38) v8 = (const char*)a2->unk38;
+    BSString_Set_0d710((BSStr*)&a3->unk38, v8, 0);
+    BSTArrayHeapAllocator_ctor((char*)v18);
+    BSTArrayBase_ctor((char*)v19);
+    BSTArray_CopyTo_AtOffset_0x48((char*)a2, (char*)v18);
+    unsigned n = v19[0];
+    unsigned char ok;
+    if (n) {
+        int cnt = 0;
+        unsigned i = 0;
+        do {
+            char* base = (char*)v18[0];
+            const char* s = str_Empty_19;
+            if (*(void**)(base + 0x10 * i)) s = *(const char**)(base + 0x10 * i);
+            if (sub_1412cc340(a1->unk20, s)) {
+                base = (char*)v18[0];
+                char* t = str_Empty_19;
+                if (*(void**)(base + 0x10 * i)) t = *(char**)(base + 0x10 * i);
+                sub_141261050((char*)a3, t);
+                ++cnt;
+            }
+            ++i;
+            n = v19[0];
+        } while (i < v19[0]);
+        if (cnt) {
+            ok = 1;
+        } else {
+            sub_1412b1d10("ERROR: CategorySearch: None of the categories passed as search parameters were found to be valid");
+            ok = 0;
+            n = v19[0];
+        }
+    } else {
+        ok = 1;
+    }
+    void** p = (void**)v18[0];
+    if (p) {
+        if (n) {
+            unsigned k = n;
+            do {
+                FreeBlockAndNull(p);
+                p += 2;
+                --k;
+            } while (k);
+        }
+        BSTArrayHeapAllocator_Deallocate(v18);
+        v19[0] = 0;
+        BSTArrayBase_dtor_e0ca0((char*)v19);
+    }
+    BSTArrayHeapAllocator_dtor((char*)v18);
+    return ok;
+}

@@ -1,0 +1,40 @@
+// name: fk03_DispatchByNodeType  // src: GUESS (confidence: low) (checks type fields 0x50 and 0x14 of a2, then forwards to one of two helpers)
+// sub_1415fad00: conditionally dispatches to sub_1415f1da0 or sub_1415fb8b0 based on node type fields
+#include <stdint.h>
+#include "types/SideBar.h"
+struct UIButtonControl;
+
+namespace {
+// Struct_1415fad00_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1415fad00_a2 {
+    void* unk00;  // 00
+    unsigned char _pad_8[0xC];
+    int unk14;  // 14
+};
+static_assert(sizeof(Struct_1415fad00_a2) == 0x18, "Struct_1415fad00_a2 layout");
+}
+
+namespace {
+// Struct_1415fad00_v3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1415fad00_v3 {
+    unsigned char _pad_0[0x50];
+    int unk50;  // 50
+    unsigned char _pad_54[0xC];
+    void* unk60;  // 60
+};
+static_assert(sizeof(Struct_1415fad00_v3) == 0x68, "Struct_1415fad00_v3 layout");
+}
+
+extern "C" unsigned long long UI_Button3_Activate(UIButtonControl* a1);  // 1415f1da0
+extern "C" void sub_1415fb8b0(SideBar* self);
+
+extern "C" void sub_1415fad00(SideBar* sideBar, Struct_1415fad00_a2* hit /* src: GUESS (medium) */) {
+    Struct_1415fad00_v3* unk00 = (Struct_1415fad00_v3*)hit->unk00;
+    if (unk00 && unk00->unk50 == 0xE) {
+        UI_Button3_Activate((UIButtonControl*)unk00->unk60);
+        return;
+    }
+    if (hit->unk14 == 0xB) {
+        sub_1415fb8b0(sideBar);
+    }
+}

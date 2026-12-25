@@ -1,0 +1,117 @@
+// name: GFxMovieRoot::SetVariableArraySize  // src: SCALEFORM_SDK (slot of a matched vtable 0.578, 2 matched callees agree; declared bool GFxMovieRoot::SetVariableArraySize(char const *,unsigned int,GFxMovie::SetVarType))
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_140d52f60: fetch-or-create a 0x98-byte node via the vtable factory, run the lookup/update chain, release refs, return success flag.
+#include "types/GMemoryHeap.h"
+#include "types/GFxSprite.h"
+#include "types/GFxMovieRoot.h"
+#include "types/GVClass_141a2c670.h"
+
+namespace {
+// Struct_140d52f60_unkF0: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140d52f60_unkF0 {
+    unsigned char _pad_0[0x4F8];
+    char* unk4F8;  // 4F8
+};
+static_assert(sizeof(Struct_140d52f60_unkF0) == 0x500, "Struct_140d52f60_unkF0 layout");
+}
+
+namespace {
+// Struct_140d52f60_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140d52f60_unk20 {
+    unsigned char _pad_0[0x10];
+    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140d52f60_unk20) == 0x18, "Struct_140d52f60_unk20 layout");
+}
+
+namespace {
+// Struct_140d52f60_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140d52f60_v10 {
+    unsigned char _pad_0[0xF0];
+    Struct_140d52f60_unkF0* unkF0;  // F0
+};
+static_assert(sizeof(Struct_140d52f60_v10) == 0xF8, "Struct_140d52f60_v10 layout");
+}
+
+namespace {
+// Struct_140d52f60_v22: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140d52f60_v22 {
+    unsigned char _pad_0[0x10];
+    int unk10;  // 10
+};
+static_assert(sizeof(Struct_140d52f60_v22) == 0x14, "Struct_140d52f60_v22 layout");
+}
+
+namespace {
+// Struct_140d52f60_v12: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140d52f60_v12 {
+    unsigned char _pad_0[0x10];
+    int unk10;  // 10
+    unsigned char _pad_14[0xC];
+    Struct_140d52f60_unk20* unk20;  // 20
+    unsigned char _pad_28[0x50];
+    unsigned int unk78;  // 78
+    unsigned char _pad_7C[0x4];
+};
+static_assert(sizeof(Struct_140d52f60_v12) == 0x80, "Struct_140d52f60_v12 layout");
+}
+struct Obj;
+extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
+extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
+extern "C" void GASValue_dtor(char* a);  // 140d0be30
+extern "C" void GASValue_SetAsObject(char* var, char* obj);  // 140d0d6d0
+extern "C" long long GASValue_ToObject(char* node, long long* ctx);  // 140d0e3b0
+extern "C" GVClass_141a2c670* GASArrayObject_ctor_6aaf0(char* mem, char* x);  // 140d6aaf0
+extern "C" char GASEnvironment_GetVariable(char* self, char** a, char* b, void* c, void* d, void* e, int f);  // 140d27e80
+extern "C" char GASEnvironment_SetVariable(char* self, char** a, char* b, void* c, char d);  // 140d2e740
+extern "C" void GFxMovieRoot_AddStickyVariable(GFxMovieRoot* self, char** a, char* b, int mode);  // 140d42a40
+extern "C" void GASArrayObject_Resize(char* node, unsigned v);  // 140d6d6a0
+extern "C" char* GASStringManager_CreateStringNode_09c80(char* node, void* a2);  // 140d09c80
+
+extern "C" char sub_140d52f60(GFxMovieRoot* self, void* ppathToVar, unsigned count, int setType) {
+    char buffer[32];
+    char presult[32];
+    Struct_140d52f60_v22* varname;
+    Struct_140d52f60_v12* arrayObject;
+    char result;
+    GFxSprite* level0Movie = self->pLevel0Movie;
+    if (!level0Movie)
+        return 0;
+    Struct_140d52f60_v10* environment = (Struct_140d52f60_v10*)((char* (*)(void*))level0Movie->vtbl->vf1C)(level0Movie);
+    varname = (Struct_140d52f60_v22*)GASStringManager_CreateStringNode_09c80(environment->unkF0->unk4F8, ppathToVar);
+    ++varname->unk10;
+    presult[0] = 0;
+    if (GASEnvironment_GetVariable((char*)environment, (char**)&varname, presult, 0, 0, 0, 0) && presult[0] == 6 && (arrayObject = (Struct_140d52f60_v12*)GASValue_ToObject(presult, (long long*)environment)) != 0 && (*(unsigned (**)(char*))(arrayObject->unk20)->unk10)((char*)&arrayObject->unk20) == 7) {
+        arrayObject->unk10 = (arrayObject->unk10 + 1) & 0x8FFFFFFF;
+        if (count != arrayObject->unk78)
+            GASArrayObject_Resize((char*)arrayObject, count);
+        result = 1;
+    } else {
+        char* v14 = (char*)self->pHeap->vtbl->Alloc_A(self->pHeap, 0x98, 0);
+        if (v14) {
+            char* v15 = ((char* (*)(GFxSprite*))self->pLevel0Movie->vtbl->vf1C)(self->pLevel0Movie);
+            arrayObject = (Struct_140d52f60_v12*)GASArrayObject_ctor_6aaf0(v14, v15);
+        } else {
+            arrayObject = 0;
+        }
+        GASArrayObject_Resize((char*)arrayObject, count);
+        buffer[0] = 0;
+        GASValue_SetAsObject(buffer, (char*)arrayObject);
+        char* v16 = ((char* (*)(GFxSprite*))self->pLevel0Movie->vtbl->vf1C)(self->pLevel0Movie);
+        result = GASEnvironment_SetVariable(v16, (char**)&varname, buffer, 0, setType == 0);
+        if ((!result && setType) || setType == 2)
+            GFxMovieRoot_AddStickyVariable(self, (char**)&varname, buffer, setType);
+        GASValue_dtor(buffer);
+    }
+    GASValue_dtor(presult);
+    if (arrayObject) {
+        int unk10 = arrayObject->unk10;
+        if ((unk10 & 0x3FFFFFF) != 0) {
+            arrayObject->unk10 = unk10 - 1;
+            GRefCountBaseGC_323_ReleaseInternal((char*)arrayObject);
+        }
+    }
+    if (--varname->unk10 == 0)
+        GASStringNode_ReleaseNode((Obj*)varname);
+    return result;
+}

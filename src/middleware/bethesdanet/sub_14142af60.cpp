@@ -1,0 +1,16 @@
+// name: std::vector<void*>::_Change_array  // src: GUESS (confidence: high) (frees the old block and stores the new one with size and capacity)
+// locals: src: GUESS (confidence: medium) (named from their use)
+#include "global_names.h"  // global names
+extern "C" long long DAT_143356368;
+extern "C" void (*DAT_143356370)(long long);
+
+extern "C" __int64 sub_14142af60(__int64* a1, __int64 newBuffer /* src: GUESS (medium) */, __int64 a3, __int64 a4) {
+    __int64 oldBuffer = *a1;
+    if (oldBuffer && g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
+        g_bnet_ModDetails_dtor_ptr(oldBuffer);
+    *a1 = newBuffer;
+    a1[1] = newBuffer + 8 * a3;
+    __int64 result = newBuffer + 8 * a4;
+    a1[2] = result;
+    return result;
+}

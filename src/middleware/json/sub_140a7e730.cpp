@@ -1,0 +1,24 @@
+// name: std::_Tree<Json::Value::CZString,Json::Value>::_Freenode  // src: GUESS (confidence: high) (destroys value and key of the node and frees its 0x58 bytes)
+
+namespace {
+// Struct_140a7e730_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140a7e730_a2 {
+    unsigned char _pad_0[0x20];
+    void* unk20;                        // 20
+    unsigned int unk28;                 // 28
+    unsigned char _pad_2C[0x4];
+    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140a7e730_a2) == 0x38, "Struct_140a7e730_a2 layout");
+}
+extern "C" void Json_Value_dtor(char* v) noexcept;  // 140a7cbd0
+extern "C" void operator_delete_sized();  // 1415a743c
+extern "C" __declspec(dllimport) void free(void* p);
+
+extern "C" __int64 sub_140a7e730(__int64 a1, Struct_140a7e730_a2* a2) {
+    Json_Value_dtor((char*)&a2->unk30);
+    void* p = a2->unk20;
+    if (p && (a2->unk28 & 3) == 1)
+        free(p);
+    return ((__int64 (*)(char*, unsigned))operator_delete_sized)((char*)a2, 0x58);
+}

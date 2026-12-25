@@ -1,0 +1,166 @@
+// name: CheckAttackLineOfSight  // src: GUESS (confidence: low) (resolves two TLS-cached handles, tests the second for IsAttacking, then runs a position-based LOS ch)
+// sub_14087f8f0: checks line-of-sight / interaction state between the two TLS- cached script refs (+0x6A0)
+#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
+#include "types/NiRefObject.h"
+#include <intrin.h>
+#include <stdint.h>
+#include "global_names.h"  // global names
+#include "types/TESObjectREFR.h"
+struct Actor;
+
+namespace {
+// Struct_14087f8f0_r: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14087f8f0_r {
+    unsigned char _pad_0[0x20];
+    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_14087f8f0_r) == 0x28, "Struct_14087f8f0_r layout");
+}
+
+namespace {
+struct Struct_14087f8f0_state1;
+}
+namespace {
+// Struct_14087f8f0_unk158: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_14087f8f0_unk158 {
+    unsigned char _pad_0[0x20];
+    Struct_14087f8f0_state1* unk20;  // 20
+};
+static_assert(sizeof(Struct_14087f8f0_unk158) == 0x28, "Struct_14087f8f0_unk158 layout");
+}
+
+namespace {
+// Struct_14087f8f0_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14087f8f0_ctx {
+    unsigned char _pad_0[0x158];
+    Struct_14087f8f0_unk158* unk158;  // 158
+};
+static_assert(sizeof(Struct_14087f8f0_ctx) == 0x160, "Struct_14087f8f0_ctx layout");
+}
+
+namespace {
+// Struct_14087f8f0_state1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_14087f8f0_state1 {
+    unsigned char _pad_0[0x28];
+    unsigned int unk28;                 // 28
+    unsigned int unk2C;                 // 2C
+    unsigned char _pad_30[0x98];
+    unsigned int unkC8;  // C8
+    unsigned char _pad_CC[0x4];
+    void* unkD0;                        // D0
+    void* unkD8;                        // D8
+};
+static_assert(sizeof(Struct_14087f8f0_state1) == 0xE0, "Struct_14087f8f0_state1 layout");
+}
+
+extern "C" unsigned _tls_index;
+extern "C" float DAT_1420a19d8;
+
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(void* handle, void* out);  // 1402676c0
+extern "C" char* Actor_GetCurrentAttackData(Actor* a);  // 1406ca270
+extern "C" bool Actor_IsAttacking_cb920(Actor* a);  // 1406cb920
+extern "C" bool Actor_IsAttackState6(void* a);  // 1406cba10
+extern "C" bool CombatUtilities_IsTargetWithinStrikeAngle(char* a1, char* a2, float* a3, float* a4, char* a5, float a6, float* a7, char a8);  // 140867ca0
+
+namespace {
+
+struct HandleEntry {
+    unsigned handle;
+    char* ptr;
+};
+
+struct ResolvedRef {
+    char* ref;
+    char* ptr;
+
+    __forceinline ResolvedRef(const HandleEntry& h) : ref(nullptr) {
+        if (h.handle) {
+            unsigned tmp = h.handle;
+            BSPointerHandleManagerInterface_GetSmartPointer_676c0(&tmp, &ref);
+            ptr = ref;
+        } else {
+            ptr = h.ptr;
+        }
+    }
+
+    __forceinline ~ResolvedRef() {
+        if (ref) {
+            char* rc = ref + 0x20;
+            if (((_InterlockedExchangeAdd((volatile long*)(rc + 8), -1) - 1) & 0x3FF) == 0) {
+                ((NiRefObject*)rc)->DeleteThis();
+            }
+        }
+    }
+};
+
+}  // namespace
+
+extern "C" bool sub_14087f8f0() {
+    ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[_tls_index];
+    Struct_14087f8f0_ctx* ctx = (Struct_14087f8f0_ctx*)*(char**)&tlsBase->unk6A0;
+    Struct_14087f8f0_state1* state1 = (ctx->unk158)->unk20;
+
+    HandleEntry h1;
+    if (state1->unkC8 != 0) {
+        h1.ptr = (char*)state1->unkD0;
+        h1.handle = 0;
+    } else {
+        h1.handle = state1->unk28;
+        h1.ptr = nullptr;
+    }
+
+    char* ref1 = nullptr;
+    char* ptr1;
+    if (h1.handle != 0) {
+        BSPointerHandleManagerInterface_GetSmartPointer_676c0(&h1.handle, &ref1);
+        ptr1 = ref1;
+        ctx = (Struct_14087f8f0_ctx*)*(char**)&tlsBase->unk6A0;
+    } else {
+        ptr1 = h1.ptr;
+    }
+    struct Guard {
+        char*& ref;
+        char* ptr;
+        __forceinline ~Guard() {
+            Struct_14087f8f0_r* r = (Struct_14087f8f0_r*)ref;
+            if (r) {
+                NiRefObject* rc = (NiRefObject*)&r->unk20;  // src: GUESS (confidence: low) (read off the code: rc -> NiRefObject)
+                if (((_InterlockedExchangeAdd((volatile long*)&rc->_refCount, -1) - 1) & 0x3FF) == 0) {
+                    rc->DeleteThis();
+                }
+            }
+        }
+    } g1{ref1, ptr1};
+
+    Struct_14087f8f0_state1* state2 = (ctx->unk158)->unk20;
+    HandleEntry h2;
+    if (state2->unkC8 != 0) {
+        h2.ptr = (char*)state2->unkD8;
+        h2.handle = 0;
+    } else {
+        h2.handle = state2->unk2C;
+        h2.ptr = nullptr;
+    }
+
+    char* ref2 = nullptr;
+    char* ptr2;
+    if (h2.handle != 0) {
+        BSPointerHandleManagerInterface_GetSmartPointer_676c0(&h2.handle, &ref2);
+        ptr2 = ref2;
+    } else {
+        ptr2 = h2.ptr;
+    }
+    Guard g2{ref2, ptr2};
+
+    bool result = true;
+    if (Actor_IsAttackState6(ptr1)) {
+        result = false;
+    } else if (Actor_IsAttacking_cb920((Actor*)ptr2)) {
+        char* arg5 = *(char**)Actor_GetCurrentAttackData((Actor*)ptr2);
+        if (CombatUtilities_IsTargetWithinStrikeAngle(ptr2, ptr1, (float*)&((TESObjectREFR*)ptr2)->data.location.x, (float*)&((TESObjectREFR*)ptr1)->data.location.x, arg5, fCombatBlockAttackStrikeAngleMult, nullptr, 0)) {
+            result = false;
+        }
+    }
+
+    return result;
+}

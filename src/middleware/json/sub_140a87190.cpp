@@ -1,0 +1,20 @@
+// name: Json::Value::isMember  // src: FO4_PDB (order: between 140a87160 and 140a871c0; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 60, here 45)
+
+namespace {
+// Struct_140a87190_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140a87190_a2 {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x8];
+    unsigned long long unk10;           // 10
+    unsigned long long unk18;           // 18
+};
+static_assert(sizeof(Struct_140a87190_a2) == 0x20, "Struct_140a87190_a2 layout");
+}
+extern "C" void* Json_Value_find(void* a1, const char* begin, const char* end);  // 140a844e0
+extern "C" bool sub_140a87190(void* object /* src: GUESS (low) */, Struct_140a87190_a2* key /* src: GUESS (medium) */) {
+    const char* p = (key->unk18 >= 0x10)
+                        ? (const char*)key->unk00
+                        : (const char*)key;
+    unsigned long long len = key->unk10;
+    return Json_Value_find(object, p, p + len) != 0;
+}

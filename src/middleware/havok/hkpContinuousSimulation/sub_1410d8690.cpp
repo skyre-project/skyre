@@ -1,0 +1,241 @@
+// name: hkLs_toiCheckValidityOfConstraints  // src: HAVOK_SDK (the callees / constants / strings it shares with a function of a neighbour's object 0.333, 2 matched callees agree; declared void hkLs_toiCheckValidityOfConstraints(hkpConstraintSolverResources &,hkpProcessCollisionInput &,hkArray<hkpConstraintSchemaInfo,hkContainerHeapAllocator> &,int &,hkpConstraintInstance::ConstraintPriority,hkFixedArray<unsigned char> &,hkArray<hkpEntity *,hkContainerHeapAllocator> const &,hkArray<hkpEntity *,hkContainerHeapAllocator> &))
+// sub_1410d8690: hkpContinuousSimulation - for the entries of a3 from *a4 on (24-byte records), find the
+// ones whose body pair is not yet processed, test them (sub_1410d8a10), mark and collect them in a8,
+// and partition them to the front of a3. Scratch (lifo) saves/restores 2 x 16 bytes per body of a7.
+#include "types/hkMemoryRouter.h"
+#include "types/Struct_140b89660.h"
+#include <xmmintrin.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_1410d8690_p_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_1410d8690_p_h {
+    unsigned char _pad_0[0x8];
+    unsigned char unk08[0x8];  // 08
+};
+}
+
+namespace {
+// Struct_1410d8690_x_2: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1410d8690_x_2 {
+    unsigned char _pad_0[0x1CC];
+    float unk1CC;  // 1CC
+};
+static_assert(sizeof(Struct_1410d8690_x_2) == 0x1D0, "Struct_1410d8690_x_2 layout");
+}
+
+namespace {
+// Struct_1410d8690_x: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1410d8690_x {
+    unsigned char _pad_0[0xF8];
+    unsigned int unkF8;  // F8
+    unsigned char _pad_FC[0xB4];
+    unsigned char unk1B0[0x10];         // 1B0  src: SHAPE (embedded object: address only)
+    unsigned char unk1C0[0x40];         // 1C0  src: SHAPE (embedded object: address only)
+    unsigned char unk200[0x8];          // 200  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1410d8690_x) == 0x208, "Struct_1410d8690_x layout");
+}
+
+namespace {
+// Struct_1410d8690_r: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1410d8690_r {
+    unsigned char _pad_0[0x10];
+    unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
+    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1410d8690_r) == 0x28, "Struct_1410d8690_r layout");
+}
+
+namespace {
+struct Struct_1410d8690_p;
+}
+namespace {
+// Struct_1410d8690_a: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1410d8690_a {
+    unsigned char _pad_0[0x38];
+    unsigned char unk38;  // 38
+    unsigned char _pad_39[0x27];
+    Struct_1410d8690_p* unk60;  // 60
+};
+static_assert(sizeof(Struct_1410d8690_a) == 0x68, "Struct_1410d8690_a layout");
+}
+
+namespace {
+// Struct_1410d8690_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1410d8690_unk00 {
+    unsigned char _pad_0[0x8];
+    float unk08;  // 08
+};
+static_assert(sizeof(Struct_1410d8690_unk00) == 0xC, "Struct_1410d8690_unk00 layout");
+}
+
+namespace {
+struct Struct_1410d8690_first;
+}
+namespace {
+// Struct_1410d8690_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1410d8690_p {
+    unsigned char _pad_0[0x8];
+    Struct_1410d8690_first* unk08;  // 08
+};
+static_assert(sizeof(Struct_1410d8690_p) == 0x10, "Struct_1410d8690_p layout");
+}
+
+namespace {
+// Struct_1410d8690_first: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1410d8690_first {
+    unsigned char _pad_0[0xFC];
+    unsigned short unkFC;  // FC
+};
+static_assert(sizeof(Struct_1410d8690_first) == 0xFE, "Struct_1410d8690_first layout");
+}
+
+namespace {
+// Struct_1410d8690_v41: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1410d8690_v41 {
+    unsigned char _pad_0[0xFC];
+    unsigned short unkFC;  // FC
+};
+static_assert(sizeof(Struct_1410d8690_v41) == 0xFE, "Struct_1410d8690_v41 layout");
+}
+
+namespace {
+// Struct_1410d8690_l2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1410d8690_l2 {
+    unsigned char _pad_0[0x10];
+    int unk10;  // 10
+    unsigned char _pad_14[0x4];
+    void* unk18;  // 18
+    unsigned char _pad_20[0x8];
+    void* unk28;  // 28
+};
+static_assert(sizeof(Struct_1410d8690_l2) == 0x30, "Struct_1410d8690_l2 layout");
+}
+
+namespace {
+// Struct_1410d8690_lifo: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1410d8690_lifo {
+    unsigned char _pad_0[0x10];
+    int unk10;  // 10
+    unsigned char _pad_14[0x4];
+    void* unk18;                        // 18
+    unsigned long long unk20;           // 20
+};
+static_assert(sizeof(Struct_1410d8690_lifo) == 0x28, "Struct_1410d8690_lifo layout");
+}
+
+extern "C" unsigned int DAT_14325a844;
+extern "C" char DAT_1420bce08[];
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
+extern "C" void* hkLifoAllocator_allocateFromNewSlab(void* self, int n0);  // 140aa31a0
+extern "C" void hkArrayUtil_reserveMore(void* alloc, void* arr, int elemSize);  // 140aa3780
+extern "C" void hkLifoAllocator_slowBlockFree(void* self, char* ptr, int size);  // 140aa3430
+extern "C" int hkSolveGetToiViolatingConstraintVelocity(void* a, void* b, void* c, int d, void* e);  // 141106e90
+extern "C" int sub_1410d8a10(float scale, void* a2, void* a3, int count, void* a5);
+
+namespace {
+struct Arr {
+    char** data;
+    int size;
+    unsigned capFlags;
+};
+struct Ent {
+    Struct_1410d8690_a* a;
+    void* b;
+    void* c;
+};
+}
+
+struct Opaque_1410d8690_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
+extern "C" void sub_1410d8690(Struct_140b89660* a1, Opaque_1410d8690_a2* a2, Arr* a3v, int* a4, int a5, char** a6, Arr* a7, Arr* a8) {
+    Ent*& a3data = *(Ent**)a3v;
+    hkMemoryRouter* lifo = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    int sz = (a7->size * 32 + 0x7f) & 0xffffff80;
+    char* base = (char*)lifo->stack.cur;
+    char* nxt = base + sz;
+    if (sz > lifo->stack.slabSize || (unsigned long long)nxt > (unsigned long long)lifo->stack.end)
+        base = (char*)hkLifoAllocator_allocateFromNewSlab(lifo, sz);
+    else
+        lifo->stack.cur = nxt;
+
+    {
+        __m128* out = (__m128*)base;
+        for (int i = 0; i < a7->size; ++i) {
+            Struct_1410d8690_x* x = (Struct_1410d8690_x*)a7->data[i];
+            Struct_1410d8690_r* r = (Struct_1410d8690_r*)((char*)a1->unk18 + x->unkF8);
+            out[0] = *(__m128*)r->unk10;
+            out[1] = *(__m128*)r->unk20;
+            out += 2;
+            __m128 v = _mm_sub_ps(*(__m128*)x->unk1C0, *(__m128*)x->unk1B0);
+            *(__m128*)r->unk10 = v;
+            __m128 s = _mm_shuffle_ps(_mm_load_ss(&((Struct_1410d8690_x_2*)x)->unk1CC), _mm_load_ss(&((Struct_1410d8690_x_2*)x)->unk1CC), 0);
+            v = _mm_mul_ps(v, s);
+            *(__m128*)r->unk10 = v;
+            *(__m128*)r->unk20 = _mm_mul_ps(*(__m128*)x->unk200, s);
+        }
+    }
+
+    int j = *a4;
+    if (j < a3v->size) {
+        long long off = 24LL * j;
+        for (;;) {
+            Ent* e = (Ent*)((char*)a3data + off);
+            if (a5 <= e->a->unk38) {
+                Struct_1410d8690_p* p = (e->a)->unk60;
+                Struct_1410d8690_first* first = p->unk08;
+                int idx = (*(unsigned char*)(first->unkFC + *(char**)a6) == 0x10);
+                Struct_1410d8690_v41* v41 = (Struct_1410d8690_v41*)((char**)((Struct_1410d8690_p_h*)p)->unk08)[idx];
+                bool doSwap = true;
+                if ((*(unsigned char*)(v41->unkFC + *(char**)a6) & 4) == 0) {
+                    __declspec(align(16)) char v42[0x100 * 4];
+                    int cnt = hkSolveGetToiViolatingConstraintVelocity(a1->unk08, e->b, a1->unk18, 0x100, v42);
+                    if (sub_1410d8a10(((Struct_1410d8690_unk00*)a1->unk00)->unk08, e, v42, cnt, a2) == -1) {
+                        doSwap = false;
+                    } else {
+                        *(unsigned char*)(v41->unkFC + *(char**)a6) |= 4;
+                        if (a8->size == (int)(a8->capFlags & 0x3fffffff))
+                            hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, a8, 8);
+                        a8->data[a8->size] = (char*)v41;
+                        ++a8->size;
+                    }
+                }
+                if (doSwap) {
+                    long long k = *a4;
+                    *a4 = (int)k + 1;
+                    Ent* d = (Ent*)a3data + k;
+                    Ent* s = (Ent*)((char*)a3data + off);
+                    __m128 t0 = *(__m128*)d;
+                    unsigned long long t1 = *((unsigned long long*)d + 2);
+                    *(__m128*)d = *(__m128*)s;
+                    *((unsigned long long*)d + 2) = *((unsigned long long*)s + 2);
+                    *(__m128*)s = t0;
+                    *((unsigned long long*)s + 2) = t1;
+                }
+            }
+            ++j;
+            off += 24;
+            if (j >= a3v->size) break;
+        }
+    }
+
+    {
+        __m128* in = (__m128*)base;
+        for (int i = 0; i < a7->size; ++i) {
+            Struct_1410d8690_x* x = (Struct_1410d8690_x*)a7->data[i];
+            Struct_1410d8690_r* r = (Struct_1410d8690_r*)((char*)a1->unk18 + x->unkF8);
+            *(__m128*)r->unk10 = in[0];
+            *(__m128*)r->unk20 = in[1];
+            in += 2;
+        }
+    }
+
+    int sz2 = (a7->size * 32 + 0x7f) & 0xffffff80;
+    hkMemoryRouter* l2 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    int fsz = (sz2 + 0xf) & 0xfffffff0;
+    if (sz2 > l2->stack.slabSize || base + fsz != (char*)l2->stack.cur || (char*)l2->stack.firstNonLifoEnd == base) {
+        hkLifoAllocator_slowBlockFree(l2, base, fsz);
+        return;
+    }
+    l2->stack.cur = base;
+}

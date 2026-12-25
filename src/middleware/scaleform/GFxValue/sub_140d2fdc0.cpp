@@ -1,0 +1,226 @@
+// name: GHashSetBase<GHashNode<GASString,unsigned char>>::add  // src: GUESS (confidence: low) (makes the table larger when needed and puts an entry into its chained place; InitStandardMembers calls it)
+// Hash-table insert/replace of a refcounted value keyed by 64-bit key (sub_140d2fdc0).
+
+namespace {
+// Struct_140d2fdc0_a1: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140d2fdc0_a1 {
+    unsigned char _pad_0[0x8];
+    unsigned long long unk08;  // 08
+};
+}
+
+namespace {
+// Struct_140d2fdc0_base_el_2: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140d2fdc0_base_el_2 {
+    unsigned char unk00[0x10];          // 00  src: SHAPE (embedded object: address only)
+    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140d2fdc0_base_el_2) == 0x18, "Struct_140d2fdc0_base_el_2 layout");
+}
+
+namespace {
+// Struct_140d2fdc0_base_el: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140d2fdc0_base_el {
+    unsigned char unk00[0x10];          // 00  src: SHAPE (embedded object: address only)
+    long long unk10;                    // 10
+};
+static_assert(sizeof(Struct_140d2fdc0_base_el) == 0x18, "Struct_140d2fdc0_base_el layout");
+}
+
+namespace {
+// Struct_140d2fdc0_ov: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140d2fdc0_ov {
+    unsigned char _pad_0[0x10];
+    unsigned int unk10;  // 10
+};
+static_assert(sizeof(Struct_140d2fdc0_ov) == 0x14, "Struct_140d2fdc0_ov layout");
+}
+
+namespace {
+// Struct_140d2fdc0_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140d2fdc0_base {
+    unsigned char _pad_0[0x8];
+    unsigned long long unk08;  // 08
+};
+static_assert(sizeof(Struct_140d2fdc0_base) == 0x10, "Struct_140d2fdc0_base layout");
+}
+
+namespace {
+// Struct_140d2fdc0_nv: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140d2fdc0_nv {
+    unsigned char _pad_0[0x10];
+    unsigned int unk10;  // 10
+};
+static_assert(sizeof(Struct_140d2fdc0_nv) == 0x14, "Struct_140d2fdc0_nv layout");
+}
+
+namespace {
+// Struct_140d2fdc0_v21: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140d2fdc0_v21 {
+    unsigned char _pad_0[0x10];
+    unsigned int unk10;  // 10
+};
+static_assert(sizeof(Struct_140d2fdc0_v21) == 0x14, "Struct_140d2fdc0_v21 layout");
+}
+
+namespace {
+// Struct_140d2fdc0_ob: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140d2fdc0_ob {
+    unsigned char _pad_0[0x10];
+    unsigned int unk10;  // 10
+};
+static_assert(sizeof(Struct_140d2fdc0_ob) == 0x14, "Struct_140d2fdc0_ob layout");
+}
+
+namespace {
+// Struct_140d2fdc0_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140d2fdc0_a3 {
+    void* unk00;                        // 00
+    void* unk08;                        // 08
+};
+static_assert(sizeof(Struct_140d2fdc0_a3) == 0x10, "Struct_140d2fdc0_a3 layout");
+}
+
+namespace {
+// Struct_140d2fdc0_pb: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140d2fdc0_pb {
+    unsigned char _pad_0[0x10];
+    long long unk10;                    // 10
+    long long unk18;                    // 18
+    unsigned char unk20;                // 20
+    unsigned char _pad_21[0x7];
+};
+static_assert(sizeof(Struct_140d2fdc0_pb) == 0x28, "Struct_140d2fdc0_pb layout");
+}
+
+namespace {
+// Struct_140d2fdc0_result: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140d2fdc0_result {
+    unsigned char unk00;  // 00
+    unsigned char _pad_1[0x7];
+};
+static_assert(sizeof(Struct_140d2fdc0_result) == 0x8, "Struct_140d2fdc0_result layout");
+}
+
+namespace {
+// Struct_140d2fdc0_slot_unk18: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_140d2fdc0_slot::unk18; class not known)
+struct Struct_140d2fdc0_slot_unk18 {
+    unsigned char _pad_0[0x14];
+    unsigned int unk14;  // 14
+};
+static_assert(sizeof(Struct_140d2fdc0_slot_unk18) == 0x18, "Struct_140d2fdc0_slot_unk18 layout");
+}
+
+namespace {
+// Struct_140d2fdc0_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140d2fdc0_slot {
+    unsigned char _pad_0[0x10];
+    long long unk10;                     // 10
+    Struct_140d2fdc0_slot_unk18* unk18;  // 18
+    unsigned char unk20;                 // 20
+    unsigned char _pad_21[0x7];
+};
+static_assert(sizeof(Struct_140d2fdc0_slot) == 0x28, "Struct_140d2fdc0_slot layout");
+}
+
+namespace {
+// Struct_140d2fdc0_t: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140d2fdc0_t {
+    unsigned long long unk00;           // 00
+    unsigned long long unk08;           // 08
+};
+static_assert(sizeof(Struct_140d2fdc0_t) == 0x10, "Struct_140d2fdc0_t layout");
+}
+struct Obj;
+extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
+extern "C" void* sub_140d3a120(void** a1, long long a2, unsigned long long a3);
+
+extern "C" long long* sub_140d2fdc0(void** a1, long long a2, Struct_140d2fdc0_a3* a3, unsigned long long a4) {
+    Struct_140d2fdc0_t* t;
+    unsigned long long n;
+    Struct_140d2fdc0_base* base;
+    long long cur;
+    Struct_140d2fdc0_slot* slot;
+    unsigned long long idx;
+    unsigned long long* link;
+    unsigned long long mask;
+    unsigned long long j;
+    char* sb;
+    Struct_140d2fdc0_result* result;
+    Struct_140d2fdc0_pb* pb;
+    Struct_140d2fdc0_nv* nv;
+    Struct_140d2fdc0_ob* ob;
+    Struct_140d2fdc0_v21* v21;
+
+    t = (Struct_140d2fdc0_t*)*a1;
+    if (t) {
+        mask = t->unk08;
+        if (5ULL * t->unk00 <= 4ULL * mask + 4ULL)
+            goto L6;
+        n = 2ULL * mask + 2ULL;
+    } else {
+        n = 8;
+    }
+    sub_140d3a120(a1, a2, n);
+L6:
+    idx = ((Struct_140d2fdc0_a1*)(*a1))->unk08 & a4;
+    ++*(unsigned long long*)*a1;
+    base = (Struct_140d2fdc0_base*)*a1;
+    cur = ((Struct_140d2fdc0_base_el*)base)[idx].unk10;
+    slot = (Struct_140d2fdc0_slot*)((Struct_140d2fdc0_base_el*)base)[idx].unk00;
+    if (cur == -2) {
+        slot->unk10 = -1;
+        v21 = (Struct_140d2fdc0_v21*)*(long long*)a3->unk00;
+        *(long long*)&slot->unk18 = (long long)v21;
+        ++v21->unk10;
+        result = (Struct_140d2fdc0_result*)a3->unk08;
+        slot->unk20 = result->unk00;
+    } else {
+        unsigned long long hv = base->unk08;
+        j = idx;
+        do {
+            j = hv & (j + 1);
+        } while (((Struct_140d2fdc0_base_el*)base)[j].unk10 != -2);
+        pb = (Struct_140d2fdc0_pb*)((Struct_140d2fdc0_base_el*)base)[j].unk00;
+        unsigned long long home = (unsigned long long)slot->unk18->unk14 & hv;
+        if (home == idx) {
+            pb->unk10 = cur;
+            Struct_140d2fdc0_ov* ov = (Struct_140d2fdc0_ov*)slot->unk18;
+            pb->unk18 = (long long)ov;
+            ++ov->unk10;
+            pb->unk20 = slot->unk20;
+            nv = (Struct_140d2fdc0_nv*)*(long long*)a3->unk00;
+            ++nv->unk10;
+            ob = (Struct_140d2fdc0_ob*)slot->unk18;
+            if (--ob->unk10 == 0)
+                GASStringNode_ReleaseNode((Obj*)ob);
+            *(long long*)&slot->unk18 = (long long)nv;
+            result = (Struct_140d2fdc0_result*)a3->unk08;
+            slot->unk20 = result->unk00;
+            slot->unk10 = j;
+        } else {
+            link = (unsigned long long*)(&((Struct_140d2fdc0_base_el*)base)[home].unk10);
+            for (;;) {
+                sb = (char*)((Struct_140d2fdc0_base_el_2*)base)[*link].unk00;
+                if (*link == idx) break;
+                link = (unsigned long long*)((Struct_140d2fdc0_base_el_2*)base)[*link].unk10;
+            }
+            pb->unk10 = cur;
+            Struct_140d2fdc0_ov* ov = (Struct_140d2fdc0_ov*)slot->unk18;
+            pb->unk18 = (long long)ov;
+            ++ov->unk10;
+            pb->unk20 = slot->unk20;
+            *link = j;
+            nv = (Struct_140d2fdc0_nv*)*(long long*)a3->unk00;
+            ++nv->unk10;
+            ob = (Struct_140d2fdc0_ob*)slot->unk18;
+            if (--ob->unk10 == 0)
+                GASStringNode_ReleaseNode((Obj*)ob);
+            *(long long*)&slot->unk18 = (long long)nv;
+            result = (Struct_140d2fdc0_result*)a3->unk08;
+            slot->unk20 = result->unk00;
+            slot->unk10 = -1;
+        }
+    }
+    return (long long*)result;
+}

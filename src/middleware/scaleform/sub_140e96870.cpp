@@ -1,0 +1,236 @@
+// name: GFxEdgeAAGenerator::GenerateSolidMesh  // src: SCALEFORM_SDK (the callees / constants / strings it shares with a function of a neighbour's object 0.500, 1 matched callees agree; declared bool GFxEdgeAAGenerator::GenerateSolidMesh(GFxVertexArray *,GFxMesh *,GMatrix2D const &))
+// sub_140e96870: populates Scaleform mesh vertex and triangle index buffers
+#include "types/GFxVertexArray.h"
+#include "types/Struct_140e67a50.h"
+#include <stdint.h>
+#include <math.h>
+
+namespace {
+// Struct_SwapRB_tmp: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_SwapRB_tmp {
+    unsigned char _pad_0[0x2];
+    unsigned char unk02;  // 02
+};
+}
+
+namespace {
+// Struct_140e96870_page_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
+struct Struct_140e96870_page_el {
+    unsigned char unk00[0xC];  // 00
+};
+}
+
+namespace {
+// Struct_140e96870_styleBase_el: the fields this code uses; src: SHAPE (4 accesses, class not known)
+struct Struct_140e96870_styleBase_el {
+    unsigned char unk00;  // 00
+    unsigned char _pad_1[0x7];
+    unsigned int unk08;                 // 08
+    unsigned char _pad_C[0x2C];         // 0C
+};
+}
+
+namespace {
+// Struct_140e96870_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140e96870_elem {
+    float unk00;                        // 00
+    float unk04;                        // 04
+    unsigned int unk08;                 // 08
+};
+static_assert(sizeof(Struct_140e96870_elem) == 0xC, "Struct_140e96870_elem layout");
+}
+
+namespace {
+// Struct_140e96870_tri: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140e96870_tri {
+    unsigned short unk00;  // 00
+    unsigned char _pad_2[0x2];
+    unsigned short unk04;  // 04
+    unsigned char _pad_6[0x2];
+    unsigned short unk08;  // 08
+};
+static_assert(sizeof(Struct_140e96870_tri) == 0xA, "Struct_140e96870_tri layout");
+}
+
+namespace {
+// Struct_140e96870_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140e96870_a1 {
+    unsigned int unk00;  // 00
+    unsigned char _pad_4[0x14];
+    unsigned long long unk18;  // 18
+    unsigned char _pad_20[0x98];
+    unsigned int unkB8;  // B8
+    unsigned char _pad_BC[0x14];
+    unsigned long long unkD0;  // D0
+    unsigned char _pad_D8[0x20];
+    unsigned long long unkF8;           // F8
+    int unk100;                         // 100
+    unsigned char _pad_104[0x8];
+    unsigned int unk10C;  // 10C
+};
+static_assert(sizeof(Struct_140e96870_a1) == 0x110, "Struct_140e96870_a1 layout");
+}
+
+namespace {
+// Struct_140e96870_vtxDesc: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140e96870_vtxDesc {
+    unsigned char _pad_0[0x4];
+    unsigned int unk04;                 // 04
+    void* unk08;                        // 08
+};
+static_assert(sizeof(Struct_140e96870_vtxDesc) == 0x10, "Struct_140e96870_vtxDesc layout");
+}
+
+extern "C" void GArrayDataBase_unsigned_short_Reserve(void** a1, void* a2, unsigned long long a3);  // 140e67a50
+extern "C" long long GFxVertexArray_Resize(unsigned int* a1, unsigned int a2);  // 140e87340
+extern "C" void GMatrix2D_Transform(float* a1, float* a2, float* a3);  // 140d03e90
+
+namespace {
+
+struct Vec2f {
+    float x;
+    float y;
+};
+
+struct U16Array {
+    uint16_t* data;
+    uint64_t size;
+    uint64_t capacity;
+};
+
+__forceinline void PushBackU16(U16Array* arr, uint16_t val) {
+    uint64_t oldSize = arr->size;
+    uint64_t cap = arr->capacity;
+    uint64_t newSize = oldSize + 1;
+    if (newSize < oldSize) {
+        if (newSize < (cap >> 1)) {
+            GArrayDataBase_unsigned_short_Reserve((void**)arr, arr, newSize);
+        }
+    } else {
+        if (newSize >= cap) {
+            GArrayDataBase_unsigned_short_Reserve((void**)arr, arr, newSize + (newSize >> 2));
+        }
+    }
+    arr->size = newSize;
+    arr->data[newSize - 1] = val;
+}
+
+__forceinline uint32_t SwapRB(uint32_t c) {
+    volatile uint32_t tmp = c;
+    uint8_t r = c >> 16;
+    uint8_t b = c;
+    ((Struct_SwapRB_tmp*)(&tmp))->unk02 = b;
+    *(volatile uint8_t*)&tmp = r;
+    return tmp;
+}
+
+}  // namespace
+
+extern "C" char sub_140e96870(Struct_140e96870_a1* a1, GFxVertexArray* a2, uintptr_t a3, float* a4) {
+    GFxVertexArray_Resize((unsigned int*)a2, a1->unk00);
+    uint32_t i = 0;
+    int fmt = *(int*)(void*)a2->pVertexDesc;
+    int maxStyle = a1->unkF8 ? a1->unk100 : 0;
+
+    uint32_t vtxCount = a1->unk00;
+    for (uint32_t v = 0; v < vtxCount; ++v) {
+        uintptr_t page = ((uintptr_t*)a1->unk18)[((uint64_t)v >> 8)];
+        Struct_140e96870_vtxDesc* vtxDesc = (Struct_140e96870_vtxDesc*)*(uintptr_t*)(void**)&a2->pVertexDesc;
+        Struct_140e96870_elem* elem = (Struct_140e96870_elem*)&((Struct_140e96870_page_el*)page)[(uint8_t)v];
+
+        Vec2f inPt;
+        float y = elem->unk04;
+        uint32_t offset = v * vtxDesc->unk04;
+        inPt.x = elem->unk00;
+        inPt.y = y;
+
+        uintptr_t dstVtx = *(uintptr_t*)&a2->pData + offset;
+        Struct_140e67a50* handler = (Struct_140e67a50*)vtxDesc->unk08;
+
+        Vec2f outPt;
+        GMatrix2D_Transform(a4, &outPt.x, &inPt.x);
+
+        if ((float)fabs(outPt.x) > 32767.0f) {
+            if (outPt.x > 32767.0f)
+                outPt.x = 32767.0f;
+            else
+                outPt.x = -32768.0f;
+        }
+        if ((float)fabs(outPt.y) > 32767.0f) {
+            if (outPt.y > 32767.0f)
+                outPt.y = 32767.0f;
+            else
+                outPt.y = -32768.0f;
+        }
+
+        (*(void(__fastcall**)(void*, uintptr_t, float, float, int))((uintptr_t)handler->unk00 + 0x8))(
+            handler, dstVtx, outPt.x, outPt.y, 0);
+
+        uint32_t rawStyle = elem->unk08;
+        int styleIdx = rawStyle & 0xFFFFFF;
+        uintptr_t styleBase = a1->unkF8;
+        bool flag = (styleIdx >= maxStyle) || (*(uint8_t*)&((Struct_140e96870_styleBase_el*)styleBase)[styleIdx].unk00 == 0);
+
+        if ((int32_t)rawStyle < 0) {
+            if (fmt == 3) {
+                if (styleIdx >= maxStyle) {
+                    (*(void(__fastcall**)(void*, uintptr_t, uint32_t))((uintptr_t)handler->unk00 + 0x20))(
+                        handler, dstVtx, 0xFFFFFF);
+                } else if (flag) {
+                    uint32_t c = *(uint32_t*)&((Struct_140e96870_styleBase_el*)styleBase)[styleIdx].unk08;
+                    uint32_t swapped = SwapRB(c) & 0xFFFFFF;
+                    (*(void(__fastcall**)(void*, uintptr_t, uint32_t))((uintptr_t)handler->unk00 + 0x20))(
+                        handler, dstVtx, swapped);
+                }
+            } else {
+                uint32_t c2;
+                if (styleIdx >= maxStyle) {
+                    (*(void(__fastcall**)(void*, uintptr_t, uint32_t))((uintptr_t)handler->unk00 + 0x20))(
+                        handler, dstVtx, 0xFFFFFFFF);
+                    c2 = a1->unk10C;
+                } else if (flag) {
+                    uint32_t c = *(uint32_t*)&((Struct_140e96870_styleBase_el*)styleBase)[styleIdx].unk08;
+                    uint32_t swapped = SwapRB(c);
+                    (*(void(__fastcall**)(void*, uintptr_t, uint32_t))((uintptr_t)handler->unk00 + 0x20))(
+                        handler, dstVtx, swapped);
+                    c2 = a1->unk10C;
+                } else {
+                    c2 = 0xFFFFFF;
+                }
+                (*(void(__fastcall**)(void*, uintptr_t, uint32_t))((uintptr_t)handler->unk00 + 0x28))(
+                    handler, dstVtx, c2);
+            }
+        } else {
+            if (styleIdx >= maxStyle) {
+                (*(void(__fastcall**)(void*, uintptr_t, uint32_t))((uintptr_t)handler->unk00 + 0x20))(
+                    handler, dstVtx, 0xFFFFFFFF);
+            } else if (flag) {
+                uint32_t c = *(uint32_t*)&((Struct_140e96870_styleBase_el*)styleBase)[styleIdx].unk08;
+                uint32_t swapped = SwapRB(c);
+                (*(void(__fastcall**)(void*, uintptr_t, uint32_t))((uintptr_t)handler->unk00 + 0x20))(
+                    handler, dstVtx, swapped);
+            }
+            uint32_t c2 = a1->unk10C | 0xFF000000;
+            (*(void(__fastcall**)(void*, uintptr_t, uint32_t))((uintptr_t)handler->unk00 + 0x28))(
+                handler, dstVtx, c2);
+        }
+    }
+
+    if (a1->unkB8) {
+        U16Array* idxArr = (U16Array*)(a3 + 0x18);
+        do {
+            uintptr_t page = ((uintptr_t*)a1->unkD0)[((uint64_t)i >> 8)];
+            Struct_140e96870_tri* tri = (Struct_140e96870_tri*)&((Struct_140e96870_page_el*)page)[(uint8_t)i];
+            uint16_t i2 = tri->unk08;
+            uint16_t i1 = tri->unk04;
+            uint16_t i0 = tri->unk00;
+
+            PushBackU16(idxArr, i0);
+            PushBackU16(idxArr, i1);
+            PushBackU16(idxArr, i2);
+            ++i;
+        } while (i < a1->unkB8);
+    }
+
+    return 1;
+}

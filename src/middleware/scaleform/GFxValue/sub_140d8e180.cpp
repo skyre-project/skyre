@@ -1,0 +1,112 @@
+// name: GFxEditTextCharacter::~GFxEditTextCharacter  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.903, 5 matched callees agree; declared GFxEditTextCharacter::~GFxEditTextCharacter(void))
+// locals: src: GUESS (confidence: medium) (named from their use)
+#include "types/GASStringNode.h"
+#include "types/GVClass_141a29f00.h"
+#include "types/Struct_140d8e180.h"
+#include "types/GMemoryHeap.h"
+#include "types/GFxEditTextCharacter.h"
+#include <intrin.h>
+#include <stdint.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140d8e180_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140d8e180_p {
+    unsigned char _pad_0[0x8];
+    int unk08;  // 08
+};
+static_assert(sizeof(Struct_140d8e180_p) == 0xC, "Struct_140d8e180_p layout");
+}
+
+namespace {
+// Struct_140d8e180_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140d8e180_v5 {
+    unsigned char _pad_0[0x10];
+    int unk10;  // 10
+    unsigned char _pad_14[0x4];
+};
+static_assert(sizeof(Struct_140d8e180_v5) == 0x18, "Struct_140d8e180_v5 layout");
+}
+
+namespace {
+// Struct_140d8e180_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140d8e180_v8 {
+    unsigned char _pad_0[0x10];
+    int unk10;  // 10
+    unsigned char _pad_14[0x4];
+};
+static_assert(sizeof(Struct_140d8e180_v8) == 0x18, "Struct_140d8e180_v8 layout");
+}
+
+struct Obj;
+
+extern "C" char DAT_141a2fd20[];
+extern "C" char DAT_141a300d0[];
+extern "C" char DAT_141a300e0[];
+extern "C" GMemoryHeap* DAT_143275ae0;
+
+extern "C" void sub_140d8e070(void* a);
+extern "C" void GFxTextDocView_Close(void* a);  // 140e48b30
+extern "C" void GAutoPtr_GFxEditTextCharacter_CSSHolder_dtor(void* a);  // 140d8df70
+extern "C" void GRefCountNTSImpl_Release(void* a);  // 140cf3270
+extern "C" long long GFxASCharacter_dtor(GVClass_141a29f00* a);  // 140d30720
+extern "C" void GRefCountImplCore_dtor_f3100(void** a);  // 140cf3100
+extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
+extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
+extern "C" void GASValue_dtor(char* a);  // 140d0be30
+
+namespace {
+__forceinline void mmfree(void* p) {
+    GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, p);
+}
+}
+
+// teardown of object at a1: reset vtables, release owned members, tail-call base dtor
+extern "C" long long sub_140d8e180(GFxEditTextCharacter* self) {
+    void* unk1B8 = self->unk1B8;
+    *(void**)self = DAT_141a2fd20;
+    self->__vftable_GFxLogBase = DAT_141a300d0;
+    self->unk98 = DAT_141a300e0;
+    if (unk1B8) {
+        sub_140d8e070(unk1B8);
+        mmfree(unk1B8);
+    }
+    void* unk118 = self->unk118;
+    self->unk1B8 = 0;
+    GFxTextDocView_Close(unk118);
+    Struct_140d8e180* unk198 = (Struct_140d8e180*)self->unk198;
+    if (unk198) {
+        mmfree(unk198->unk28);
+        mmfree(unk198->unk10);
+        Struct_140d8e180_v5* unk08 = (Struct_140d8e180_v5*)unk198->unk08;
+        if (--unk08->unk10 == 0)
+            GASStringNode_ReleaseNode((Obj*)unk08);
+        mmfree(unk198);
+    }
+    char* unk1A0 = (char*)self->unk1A0;
+    if (unk1A0) {
+        mmfree(*(void**)unk1A0);
+        mmfree(unk1A0);
+    }
+    Struct_140d8e180_v8* unk1A8 = (Struct_140d8e180_v8*)self->unk1A8;
+    if (unk1A8) {
+        int unk10 = unk1A8->unk10;
+        if (unk10 & 0x3ffffff) {
+            unk1A8->unk10 = unk10 - 1;
+            GRefCountBaseGC_323_ReleaseInternal((char*)unk1A8);
+        }
+    }
+    GRefCountImplCore_dtor_f3100(&self->unk180);
+    GAutoPtr_GFxEditTextCharacter_CSSHolder_dtor(&self->unk170);
+    Struct_140d8e180_p* p = (Struct_140d8e180_p*)((uintptr_t)self->unk168 & ~(uintptr_t)3);
+    if (_InterlockedExchangeAdd((volatile long*)&p->unk08, -1) == 1)
+        mmfree(p);
+    GASValue_dtor(&self->unk140);
+    GASStringNode* unk138 = (GASStringNode*)self->unk138;
+    if (--unk138->RefCount == 0)
+        GASStringNode_ReleaseNode((Obj*)unk138);
+    void* documentView = self->unk118;
+    if (documentView)
+        GRefCountNTSImpl_Release(documentView);
+    return GFxASCharacter_dtor(self);
+}

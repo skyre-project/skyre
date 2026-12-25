@@ -1,0 +1,224 @@
+// name: GRendererD3D1xImpl::ReleaseResources  // src: GUESS (confidence: medium) (clears the device's state and releases shaders, buffers, states, textures and targets)
+// sub_141189430: D3D11 device context state clear and resource list teardown
+#include <windows.h>
+#include <intrin.h>
+#include <stdint.h>
+
+namespace {
+// Struct_141189430_unk10: the fields this code uses; src: SHAPE (4 accesses, class not known)
+struct Struct_141189430_unk10 {
+    unsigned char _pad_0[0x8];
+    void* unk08;  // 08
+};
+}
+
+namespace {
+// Struct_141189430_node: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_141189430_node {
+    unsigned char _pad_0[0x8];
+    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    void* unk10;                        // 10
+    void* unk18;                        // 18
+    unsigned char _pad_20[0x18];
+    void* unk38;  // 38
+    unsigned char _pad_40[0x8];
+    char* unk48;                        // 48
+    void* unk50;                        // 50
+    void* unk58;                        // 58
+    unsigned char _pad_60[0x8];
+    void* unk68;  // 68
+};
+static_assert(sizeof(Struct_141189430_node) == 0x70, "Struct_141189430_node layout");
+}
+
+namespace {
+// Struct_141189430_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_141189430_unk00 {
+    unsigned char _pad_0[0x1B0];
+    unsigned char unk1B0[0x8];  // 1B0  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_141189430_unk00) == 0x1B8, "Struct_141189430_unk00 layout");
+}
+
+namespace {
+// Struct_141189430_a1_unk00: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_141189430_a1::unk00; class not known)
+struct Struct_141189430_a1_unk00 {
+    unsigned char _pad_0[0x1B0];
+    unsigned char unk1B0[0x8];  // 1B0  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_141189430_a1_unk00) == 0x1B8, "Struct_141189430_a1_unk00 layout");
+}
+
+namespace {
+// Struct_141189430_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_141189430_a1 {
+    Struct_141189430_a1_unk00* unk00;  // 00
+    unsigned char _pad_8[0xB8];
+    unsigned char unkC0;  // C0
+    unsigned char _pad_C1[0x3CF];
+    void* unk490;                       // 490
+    void* unk498;                       // 498
+    unsigned char _pad_4A0[0x180];
+    unsigned char unk620[0x8];          // 620  src: SHAPE (embedded object: address only)
+    void* unk628;                       // 628
+    unsigned char unk630[0x8];          // 630  src: SHAPE (embedded object: address only)
+    void* unk638;                       // 638
+    unsigned char unk640[0x120];        // 640  src: SHAPE (embedded object: address only)
+    unsigned char unk760[0x18];         // 760  src: SHAPE (embedded object: address only)
+    unsigned char unk778[0x8];          // 778  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_141189430_a1) == 0x780, "Struct_141189430_a1 layout");
+}
+
+extern "C" void sub_141187fa0(char* a1, long long a2);
+extern "C" void GRendererD3D1xImpl_ReleaseQueuedResources(char* a1);  // 14118eaf0
+extern "C" void GArrayData_GPtr_Resize_8f9e0(void* p, long long a2, unsigned long long a3);  // 14118f9e0
+extern "C" void GArrayDataBase_GPtr_GRenderTarget_Resize(void* a1, void* a2, unsigned long long a3);  // 14118faa0
+extern "C" __int64 GTexture_CallHandlers(char* a1, unsigned int a2);  // 1411a4490
+extern "C" long long sub_1411a45a0(void* a1, unsigned int a2);
+
+extern "C" void sub_141189430(Struct_141189430_a1* a1) {
+    if (a1->unk490 != nullptr) {
+        void* ctx = a1->unk498;
+        unsigned int zero_int = 0;
+        void* zero_ptr = nullptr;
+        __m128i zero_128_1 = _mm_setzero_si128();
+        __m128i zero_128_2 = _mm_setzero_si128();
+
+        (*(void(__fastcall**)(void*, unsigned int, unsigned int, void*))(*(char**)ctx + 0x58))(ctx, 0, 0, nullptr);
+
+        ctx = a1->unk498;
+        (*(void(__fastcall**)(void*, unsigned int, unsigned int, void**))(*(char**)ctx + 0x38))(ctx, 0, 1, &zero_ptr);
+
+        ctx = a1->unk498;
+        (*(void(__fastcall**)(void*, unsigned int, unsigned int, void**))(*(char**)ctx + 0x80))(ctx, 0, 1, &zero_ptr);
+
+        ctx = a1->unk498;
+        (*(void(__fastcall**)(void*, unsigned int, unsigned int, __m128i*))(*(char**)ctx + 0x50))(ctx, 0, 2, &zero_128_1);
+
+        ctx = a1->unk498;
+        (*(void(__fastcall**)(void*, unsigned int, unsigned int, __m128i*))(*(char**)ctx + 0x40))(ctx, 0, 2, &zero_128_2);
+
+        ctx = a1->unk498;
+        (*(void(__fastcall**)(void*, void*))(*(char**)ctx + 0x158))(ctx, nullptr);
+
+        ctx = a1->unk498;
+        (*(void(__fastcall**)(void*, void*, void*, unsigned int))(*(char**)ctx + 0x118))(ctx, nullptr, nullptr, 0xFFFFFFFF);
+
+        ctx = a1->unk498;
+        (*(void(__fastcall**)(void*, void*, unsigned int))(*(char**)ctx + 0x120))(ctx, nullptr, 0);
+
+        ctx = a1->unk498;
+        (*(void(__fastcall**)(void*, void*, unsigned int, unsigned int))(*(char**)ctx + 0x98))(ctx, nullptr, 0, 0);
+
+        ctx = a1->unk498;
+        (*(void(__fastcall**)(void*, void*))(*(char**)ctx + 0x88))(ctx, nullptr);
+
+        ctx = a1->unk498;
+        (*(void(__fastcall**)(void*, unsigned int, unsigned int, void**, unsigned int*, unsigned int*))(*(char**)ctx + 0x90))(ctx, 0, 1, &zero_ptr, &zero_int, &zero_int);
+
+        ctx = a1->unk498;
+        (*(void(__fastcall**)(void*, unsigned int, unsigned int, void*))(*(char**)ctx + 0x48))(ctx, 0, 0, nullptr);
+
+        ctx = a1->unk498;
+        (*(void(__fastcall**)(void*, unsigned int, unsigned int, void*))(*(char**)ctx + 0x58))(ctx, 0, 0, nullptr);
+    }
+
+    EnterCriticalSection((LPCRITICAL_SECTION)&a1->unk640);
+
+    char* head1 = (char*)&a1->unk620;
+    for (char* i = (char*)a1->unk628; i != head1; i = (char*)a1->unk628) {
+        Struct_141189430_node* node = (Struct_141189430_node*)(i ? (i - 0x10) : nullptr);
+        long rc = *(volatile long*)node->unk08;
+        node->unk68 = nullptr;
+        if (rc != 0) {
+            while (rc != _InterlockedCompareExchange((volatile long*)&node->unk08, rc + 1, rc)) {
+                rc = *(volatile long*)node->unk08;
+                if (rc == 0)
+                    goto unlink_1;
+            }
+            (*(void(__fastcall**)(char*))(*(char**)node + 0x70))((char*)node);
+            sub_1411a45a0(node, 2);
+            if (node->unk18 != nullptr) {
+                ((Struct_141189430_unk10*)node->unk10)->unk08 = node->unk18;
+                *(void**)node->unk18 = node->unk10;
+                node->unk10 = nullptr;
+                node->unk18 = nullptr;
+            }
+            if (_InterlockedExchangeAdd((volatile long*)&node->unk08, -1) == 1 && node != nullptr) {
+                (*(void(__fastcall**)(char*, unsigned int))(*(char**)node + 0x0))((char*)node, 1);
+            }
+        } else {
+        unlink_1:
+            if (node->unk18 != nullptr) {
+                ((Struct_141189430_unk10*)node->unk10)->unk08 = node->unk18;
+                *(void**)node->unk18 = node->unk10;
+                node->unk10 = nullptr;
+                node->unk18 = nullptr;
+            }
+        }
+    }
+
+    char* head2 = (char*)&a1->unk630;
+    for (char* j = (char*)a1->unk638; j != head2; j = (char*)a1->unk638) {
+        Struct_141189430_node* node = (Struct_141189430_node*)(j ? (j - 0x10) : nullptr);
+        long rc = *(volatile long*)node->unk08;
+        if (rc != 0) {
+            while (rc != _InterlockedCompareExchange((volatile long*)&node->unk08, rc + 1, rc)) {
+                rc = *(volatile long*)node->unk08;
+                if (rc == 0)
+                    goto unlink_2;
+            }
+            if (node->unk38 != nullptr) {
+                char* mgr = node->unk48;
+                if (mgr != nullptr) {
+                    sub_141187fa0(mgr, (long long)node->unk50);
+                    sub_141187fa0(node->unk48, (long long)node->unk58);
+                } else {
+                    void* p1 = node->unk50;
+                    if (p1 != nullptr)
+                        (*(void(__fastcall**)(void*))(*(char**)p1 + 0x10))(p1);
+                    void* p2 = node->unk58;
+                    if (p2 != nullptr)
+                        (*(void(__fastcall**)(void*))(*(char**)p2 + 0x10))(p2);
+                }
+            }
+            node->unk50 = nullptr;
+            node->unk58 = nullptr;
+            node->unk48 = nullptr;
+            GTexture_CallHandlers((char*)node, 2);
+            if (node->unk18 != nullptr) {
+                ((Struct_141189430_unk10*)node->unk10)->unk08 = node->unk18;
+                *(void**)node->unk18 = node->unk10;
+                node->unk10 = nullptr;
+                node->unk18 = nullptr;
+            }
+            if (_InterlockedExchangeAdd((volatile long*)&node->unk08, -1) == 1 && node != nullptr) {
+                (*(void(__fastcall**)(char*, unsigned int))(*(char**)node + 0x0))((char*)node, 1);
+            }
+        } else {
+        unlink_2:
+            if (node->unk18 != nullptr) {
+                ((Struct_141189430_unk10*)node->unk10)->unk08 = node->unk18;
+                *(void**)node->unk18 = node->unk10;
+                node->unk10 = nullptr;
+                node->unk18 = nullptr;
+            }
+            node->unk48 = nullptr;
+        }
+    }
+
+    LeaveCriticalSection((LPCRITICAL_SECTION)&a1->unk640);
+
+    GArrayData_GPtr_Resize_8f9e0(&a1->unk760, (long long)&a1->unk760, 0);
+    GArrayDataBase_GPtr_GRenderTarget_Resize(&a1->unk778, &a1->unk778, 0);
+
+    bool flag = (a1->unkC0 == 0);
+    a1->unk490 = nullptr;
+    a1->unk498 = nullptr;
+    if (!flag) {
+        (*(void(__fastcall**)(char*))((Struct_141189430_unk00*)a1->unk00)->unk1B0)((char*)a1);
+    }
+
+    GRendererD3D1xImpl_ReleaseQueuedResources((char*)a1);
+}

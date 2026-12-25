@@ -1,0 +1,137 @@
+// name: GHashSetBase<GHashNode<GASString,GASMember>>::add  // src: GUESS (confidence: medium) (makes the table larger when needed and puts a member into its chained place by the hash)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_140d105d0 -- Scaleform hash-table insert/replace (chained scatter table, 0x30-byte entries: next/-2 empty at +0x10,
+// refcounted object at +0x18, value at +0x20, flag byte at +0x21). a1 = &table ptr, a2 = passed through to the grow check,
+// a3 = new entry {obj*, value@+8, flag@+9}, a4 = hash.
+#include "types/Struct_140d105d0.h"
+#include "types/Struct_140d11a80.h"
+
+namespace {
+// Struct_140d105d0_v8_el: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140d105d0_v8_el {
+    unsigned char unk00[0x10];          // 00  src: SHAPE (embedded object: address only)
+    long long unk10;                    // 10
+    unsigned char _pad_18[0x18];
+};
+static_assert(sizeof(Struct_140d105d0_v8_el) == 0x30, "Struct_140d105d0_v8_el layout");
+}
+
+namespace {
+// Struct_140d105d0_v9_2: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140d105d0_v9_2 {
+    unsigned char _pad_0[0x20];
+    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140d105d0_v9_2) == 0x28, "Struct_140d105d0_v9_2 layout");
+}
+
+namespace {
+// Struct_140d105d0_unk18: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140d105d0_unk18 {
+    unsigned char _pad_0[0x14];
+    unsigned int unk14;  // 14
+};
+static_assert(sizeof(Struct_140d105d0_unk18) == 0x18, "Struct_140d105d0_unk18 layout");
+}
+
+namespace {
+// Struct_140d105d0_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140d105d0_v8 {
+    unsigned char _pad_0[0x8];
+    unsigned long long unk08;  // 08
+};
+static_assert(sizeof(Struct_140d105d0_v8) == 0x10, "Struct_140d105d0_v8 layout");
+}
+
+namespace {
+// Struct_140d105d0_v15: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140d105d0_v15 {
+    unsigned char _pad_0[0x10];
+    long long unk10;                    // 10
+    void* unk18;                        // 18
+    unsigned char _pad_20[0x1];
+    unsigned char unk21;  // 21
+    unsigned char _pad_22[0x6];
+};
+static_assert(sizeof(Struct_140d105d0_v15) == 0x28, "Struct_140d105d0_v15 layout");
+}
+
+namespace {
+// Struct_140d105d0_v9: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140d105d0_v9 {
+    unsigned char _pad_0[0x10];
+    long long unk10;                    // 10
+    void* unk18;                        // 18
+    unsigned char _pad_20[0x1];
+    unsigned char unk21;  // 21
+    unsigned char _pad_22[0x6];
+};
+static_assert(sizeof(Struct_140d105d0_v9) == 0x28, "Struct_140d105d0_v9 layout");
+}
+extern "C" void GHashSetBase_GHashNode_GASString_GASMember_CheckExpand(long long** table, long long a2);  // 140d12070
+extern "C" void GASStringNode_ReleaseNode(void* o);  // 140d0a7e0
+extern "C" void GASValue_ctor_0b700(char* dst, char* src);  // 140d0b700
+extern "C" void GASValue_assign(char* dst, char* src);  // 140d0be80
+extern "C" long long GHashNode_GASString_GASMember_assign(char* a1, Struct_140d11a80* a2);
+
+extern "C" long long sub_140d105d0(void** self, long long pmemAddr /* src: GUESS (medium) */, Struct_140d11a80* key /* src: GUESS (medium) */, unsigned long long hashValue /* src: GUESS (medium) */) {
+    long long result;
+    GHashSetBase_GHashNode_GASString_GASMember_CheckExpand((long long**)self, pmemAddr);
+    unsigned long long slotIndex = *(unsigned long long*)((long long*)*self + 1) & hashValue;
+    ++*(long long*)*self;
+    Struct_140d105d0_v8* tableData = (Struct_140d105d0_v8*)*self;
+    Struct_140d105d0_v9* unk00 = (Struct_140d105d0_v9*)((Struct_140d105d0_v8_el*)tableData)[slotIndex].unk00;
+    long long unk10 = unk00->unk10;
+    if (unk10 == -2) {
+        unk00->unk10 = -1;
+        Struct_140d105d0* v11 = key->unk00;
+        unk00->unk18 = v11;
+        ++v11->unk10;
+        GASValue_ctor_0b700((char*)((Struct_140d105d0_v9_2*)unk00)->unk20, (char*)&key->unk08);
+        result = key->unk09;
+        unk00->unk21 = result;
+    } else {
+        unsigned long long unk08 = tableData->unk08;
+        unsigned long long freeIndex = slotIndex;
+        do {
+            freeIndex = unk08 & (freeIndex + 1);
+        } while (((Struct_140d105d0_v8_el*)tableData)[freeIndex].unk10 != -2);
+        Struct_140d105d0_v15* freeEntry = (Struct_140d105d0_v15*)((Struct_140d105d0_v8_el*)tableData)[freeIndex].unk00;
+        unsigned long long naturalIndex = (unsigned long long)((Struct_140d105d0_unk18*)unk00->unk18)->unk14 & unk08;
+        if (naturalIndex == slotIndex) {
+            freeEntry->unk10 = unk10;
+            Struct_140d105d0* unk18 = (Struct_140d105d0*)unk00->unk18;
+            freeEntry->unk18 = unk18;
+            ++unk18->unk10;
+            GASValue_ctor_0b700((char*)((Struct_140d105d0_v9_2*)freeEntry)->unk20, (char*)((Struct_140d105d0_v9_2*)unk00)->unk20);
+            freeEntry->unk21 = unk00->unk21;
+            result = GHashNode_GASString_GASMember_assign((char*)&unk00->unk18, key);
+            unk00->unk10 = freeIndex;
+        } else {
+            long long* chainLink = &((Struct_140d105d0_v8_el*)tableData)[naturalIndex].unk10;
+            long long i = *chainLink;
+            while ((unsigned long long)*chainLink != slotIndex) {
+                chainLink = &((Struct_140d105d0_v8_el*)tableData)[i].unk10;
+                i = *chainLink;
+            }
+            freeEntry->unk10 = unk10;
+            Struct_140d105d0* unk18 = (Struct_140d105d0*)unk00->unk18;
+            freeEntry->unk18 = unk18;
+            ++unk18->unk10;
+            GASValue_ctor_0b700((char*)((Struct_140d105d0_v9_2*)freeEntry)->unk20, (char*)((Struct_140d105d0_v9_2*)unk00)->unk20);
+            freeEntry->unk21 = unk00->unk21;
+            *chainLink = freeIndex;
+            Struct_140d105d0* keyNode = key->unk00;
+            ++keyNode->unk10;
+            Struct_140d105d0* v22 = (Struct_140d105d0*)unk00->unk18;
+            if ((v22->unk10)-- == 1)
+                GASStringNode_ReleaseNode(v22);
+            unk00->unk18 = keyNode;
+            GASValue_assign((char*)((Struct_140d105d0_v9_2*)unk00)->unk20, (char*)&key->unk08);
+            result = key->unk09;
+            unk00->unk21 = result;
+            unk00->unk10 = -1;
+        }
+    }
+    return result;
+}

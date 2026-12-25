@@ -1,0 +1,37 @@
+// name: bnet::ModDetails::~ModDetails  // src: GUESS (confidence: low) (Member teardown sequence on a large object, ending in a tail-jump to bnet::ModDetails::~ModDetails_Base)
+// Member teardown sequence on a large object, ending in a tail-jump to sub_14126eab0.
+#include <windows.h>
+
+namespace {
+// Struct_14126ea10_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14126ea10_a1 {
+    unsigned char _pad_0[0x5750];
+    unsigned char unk5750[0x5A8];       // 5750  src: SHAPE (embedded object: address only)
+    unsigned char unk5CF8[0x4400];      // 5CF8  src: SHAPE (embedded object: address only)
+    unsigned char unkA0F8[0x920];       // A0F8  src: SHAPE (embedded object: address only)
+    unsigned char unkAA18[0x120];       // AA18  src: SHAPE (embedded object: address only)
+    unsigned char unkAB38[0x8];         // AB38  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_14126ea10_a1) == 0xAB40, "Struct_14126ea10_a1 layout");
+}
+
+extern "C" void std_vector_dtor_73d50(char* self);  // 141273d50
+extern "C" void std_vector_dtor_73fb0(char* self);  // 141273fb0
+extern "C" void std_vector_dtor_73e60(char* self);  // 141273e60
+extern "C" void bnet_FixedVector_clear_74700(char* self);  // 141274700
+extern "C" void bnet_FixedVector_clear_74840(char* self);  // 141274840
+extern "C" void std_vector_dtor_6e7a0(void* self);  // 14126e7a0
+extern "C" void bnet_AccountRecord_dtor(char* self) noexcept;  // 14126ee30
+extern "C" long long sub_14126eab0(char* self);
+extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
+
+extern "C" long long sub_14126ea10(Struct_14126ea10_a1* a1) {
+    std_vector_dtor_73d50((char*)&a1->unkAB38);
+    CRT_EHVectorDestructorIterator(&a1->unkAA18, 0x18, 0xC, (void (*)(void*))std_vector_dtor_6e7a0);
+    bnet_FixedVector_clear_74840((char*)&a1->unkA0F8);
+    std_vector_dtor_73fb0((char*)&a1->unkA0F8);
+    bnet_FixedVector_clear_74700((char*)&a1->unk5CF8);
+    std_vector_dtor_73e60((char*)&a1->unk5CF8);
+    bnet_AccountRecord_dtor((char*)&a1->unk5750);
+    return sub_14126eab0((char*)a1);
+}

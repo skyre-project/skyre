@@ -1,0 +1,28 @@
+// name: OfflineLoadOrder::ProcessRemoveCommand  // src: GUESS (confidence: low) (kind==7 gates a FindAndRemoveByName on the first argument, then an update and a notification code 0x)
+// sub_1415e0370: if a4==0 { if a2==7 and vector at a3 non-empty and sub_1416030a0(a1->[0x68], *front) then sub_1415e00f0(a1); sub_1415c1c10(0x3d); }
+#include "types/LoadOrderBox.h"
+#include "types/OfflineLoadOrder.h"
+struct OfflineLoadOrder;
+
+namespace {
+// Struct_1415e0370_argList: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1415e0370_argList {
+    void* unk00;                        // 00
+    long long unk08;                    // 08
+};
+static_assert(sizeof(Struct_1415e0370_argList) == 0x10, "Struct_1415e0370_argList layout");
+}
+
+extern "C" long long sub_1415e00f0(OfflineLoadOrder* self);
+extern "C" void sub_1415c1c10(unsigned int code);
+
+extern "C" void sub_1415e0370(OfflineLoadOrder* self /* src: GUESS (high) */, int kind /* src: GUESS (low) */, Struct_1415e0370_argList* argList /* src: GUESS (low) */, int flags /* src: GUESS (low) */) {
+    if (!flags) {
+        // argList is a begin/end pair; only proceed when it holds at least one element
+        if (kind == 7 && ((argList->unk08 - (long long)argList->unk00) >> 3) != 0) {
+            if (self->loadOrderBox->FindAndRemoveByName((void*)*(long long*)argList->unk00))
+                sub_1415e00f0(self);
+        }
+        sub_1415c1c10(0x3Du);
+    }
+}

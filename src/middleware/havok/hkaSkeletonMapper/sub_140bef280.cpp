@@ -1,0 +1,23 @@
+// name: hkaSkeletonMapper_IsTransformOk  // src: GUESS (confidence: medium) (whether rotation, translation and scale of an hkQsTransform are finite and valid; checkMappingLocalSpace uses it)
+// sub_140bef280: short-circuit check of three byte flags via sub_140aa50d0 / sub_140aa74e0
+
+namespace {
+// Struct_140bef280_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140bef280_a2 {
+    unsigned char _pad_0[0x10];
+    unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
+    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140bef280_a2) == 0x28, "Struct_140bef280_a2 layout");
+}
+extern "C" char* hkQuaternion_isOk(void* a, void* b);  // 140aa50d0
+extern "C" char* hkVector4_isOk3(void* a, void* b);  // 140aa74e0
+
+extern "C" bool sub_140bef280(long long a1, Struct_140bef280_a2* a2) {
+    char v4;
+    if (!*hkQuaternion_isOk(&a2->unk10, &v4))
+        return false;
+    if (!*hkVector4_isOk3(a2, &v4))
+        return false;
+    return *hkVector4_isOk3(&a2->unk20, &v4) != 0;
+}

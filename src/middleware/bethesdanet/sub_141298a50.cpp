@@ -1,0 +1,85 @@
+// name: bnet::MakeBoolCallback_141298a50  // src: GUESS (confidence: medium) (Builds a bnet Callback<bool,HttpResponseInfo> from a source callback object; returns a1)
+// sub_141298a50: cloned from sub_1412a8920 (same instruction shape; address references re-pointed by shapeclone.py)
+// Builds a bnet Callback<bool,HttpResponseInfo> from a source callback object; returns a1.
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_141298a50_rbx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141298a50_rbx {
+    char* unk00;                        // 00
+    long long unk08;                    // 08
+    long long unk10;                    // 10
+    unsigned char unk18[0x60];          // 18  src: SHAPE (embedded object: address only)
+    long long unk78;                    // 78
+    unsigned char _pad_80[0x8];
+    long long unk88;                    // 88
+    long long unk90;                    // 90
+    unsigned char _pad_98[0x8];
+    long long unkA0;                    // A0
+    unsigned char unkA8;                // A8
+    unsigned char _pad_A9[0x207];
+    long long unk2B0;                   // 2B0
+    unsigned char unk2B8;               // 2B8
+    unsigned char _pad_2B9[0x1FF];
+    long long unk4B8;                   // 4B8
+    unsigned char unk4C0;               // 4C0
+    unsigned char _pad_4C1[0x7];
+};
+static_assert(sizeof(Struct_141298a50_rbx) == 0x4C8, "Struct_141298a50_rbx layout");
+}
+extern "C" void* (*DAT_143356368)(unsigned long long);
+extern "C" char DAT_141ad4908[];
+extern "C" char DAT_141ad4928[];
+extern "C" void bnet_DeleteObject_99090(void* p);  // 141299090
+
+extern "C" long long* sub_141298a50(long long* a1, long long* a2) {
+    struct Slot {
+        long long a;
+        void (*fn)(long long);
+    };
+    Slot t10;
+    Slot t12;
+    int v7;
+    long long* v6;
+    long long v8;
+    Struct_141298a50_rbx* rbx = (Struct_141298a50_rbx*)g_bnet_ModDetails_dtor_pItem(0x4C8);
+    rbx->unk00 = DAT_141ad4908;
+    if (a2[1]) {
+        void* r = (*(void* (**)(void*, void*, void*, unsigned, int))(*(char**)a2[1] + 0x10))(
+            (void*)a2[1], &t12, &rbx->unk18, 0x60, 0);
+        v6 = (long long*)r;
+        v7 = 2;
+        v8 = *v6;
+    } else {
+        t10.fn = 0;
+        v6 = &t10.a;
+        v7 = 4;
+        v8 = 0;
+    }
+    rbx->unk08 = v8;
+    rbx->unk10 = v6[1];
+    v6[0] = 0;
+    v6[1] = 0;
+    if (v7 & 4) {
+        v7 &= ~4;
+        if (t10.fn)
+            t10.fn(t10.a);
+    }
+    if ((v7 & 2) && t12.fn)
+        t12.fn(t12.a);
+    rbx->unk78 = -1;
+    rbx->unk88 = 0;
+    rbx->unk90 = -1;
+    rbx->unkA0 = 0;
+    rbx->unkA8 = 0;
+    rbx->unk2B0 = 0;
+    rbx->unk2B8 = 0;
+    rbx->unk4B8 = 0;
+    rbx->unk4C0 = 0;
+    rbx->unk78 = a2[0xF];
+    rbx->unk4B8 = a2[0x97];
+    rbx->unk00 = DAT_141ad4928;
+    a1[0] = (long long)rbx;
+    a1[1] = (long long)bnet_DeleteObject_99090;
+    return a1;
+}

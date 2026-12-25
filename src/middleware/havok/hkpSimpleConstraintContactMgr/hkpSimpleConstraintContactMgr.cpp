@@ -1,0 +1,187 @@
+// hkpSimpleConstraintContactMgr: the methods of the class, one per function of the original (docs/code-layout.md).
+// Layout: types/hkpSimpleConstraintContactMgr.h
+#include "types/hkMemoryAllocator.h"
+#include "types/hkpSimpleConstraintContactMgr__Factory.h"
+#include <windows.h>
+#include "types/hkpSimpleContactConstraintAtom.h"
+#include "types/hkpSimpleConstraintContactMgr.h"
+#include "types/hkpEntity.h"
+#include <intrin.h>
+#include "types/hkMemoryRouter.h"
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140b7e370_copy_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140b7e370_copy_h {
+    unsigned char _pad_0[0x10];
+    unsigned char unk10[0x10];  // +10
+    unsigned char unk20[0x8];  // 20
+};
+}
+
+namespace {
+// Struct_140b7de60_a2: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140b7de60_a2 {
+    unsigned char _pad_0[0x20];
+    signed char unk20;  // 20
+};
+static_assert(sizeof(Struct_140b7de60_a2) == 0x21, "Struct_140b7de60_a2 layout");
+}
+
+namespace {
+// Struct_140b7e370_a2: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140b7e370_a2 {
+    unsigned char _pad_0[0x18];
+    char* unk18;  // 18
+};
+static_assert(sizeof(Struct_140b7e370_a2) == 0x20, "Struct_140b7e370_a2 layout");
+}
+
+namespace {
+// Struct_140b7e370_a3_2: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140b7e370_a3_2 {
+    unsigned char _pad_0[0x8];
+    int unk08;  // 08
+    unsigned char _pad_C[0xC];
+    char* unk18;  // 18
+};
+static_assert(sizeof(Struct_140b7e370_a3_2) == 0x20, "Struct_140b7e370_a3_2 layout");
+}
+
+namespace {
+// Struct_140b7e370_i: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140b7e370_i {
+    unsigned char _pad_0[0x18];
+    char* unk18;  // 18
+};
+static_assert(sizeof(Struct_140b7e370_i) == 0x20, "Struct_140b7e370_i layout");
+}
+
+namespace {
+// Struct_140b7de60_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140b7de60_v7 {
+    unsigned char _pad_0[0x8];
+    unsigned short unk08;  // 08
+};
+static_assert(sizeof(Struct_140b7de60_v7) == 0xA, "Struct_140b7de60_v7 layout");
+}
+
+namespace {
+// Struct_140b7e370_v13: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140b7e370_v13 {
+    unsigned char _pad_0[0x20];
+    signed char unk20;  // 20
+};
+static_assert(sizeof(Struct_140b7e370_v13) == 0x21, "Struct_140b7e370_v13 layout");
+}
+
+namespace {
+// Struct_140b7e370_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140b7e370_a3 {
+    unsigned char _pad_0[0x8];
+    int unk08;  // 08
+    unsigned char _pad_C[0xC];
+    void* unk18;  // 18
+};
+static_assert(sizeof(Struct_140b7e370_a3) == 0x20, "Struct_140b7e370_a3 layout");
+}
+extern "C" unsigned int DAT_14325a844;
+extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long);
+extern "C" __int64 hkpSimpleConstraintContactMgr_ctor(void*, void*, void*, void*);  // 140b7d190
+extern "C" char DAT_141820b98[];
+extern "C" void crt_global_delete();  // 141177a80
+extern "C" void QuantizeFloatToByte(void* p, int* out);  // 140aa4190
+
+// sub_140b7de60  name: hkpSimpleConstraintContactMgr::Factory::createContactMgr  // src: HAVOK_SDK (vtable slot 0x3 of hkpSimpleConstraintContactMgr::Factory, declared by hkpContactMgrFactory: hkpContactMgr* createContactMgr(hkpCollidable* a, hkpCollidable* b, hkpCollisionInput* input))
+// sub_140b7de60: TLS-fetch allocator wrapper (alloc 0xF0 bytes, init header word), tail-calls sub_140b7d190
+// locals: src: GUESS (confidence: medium) (named from their use)
+__int64 hkpSimpleConstraintContactMgr::createContactMgr(__int64 collidableA /* src: GUESS (medium) */, __int64 collidableB /* src: GUESS (medium) */) {
+    SKD_FN(140b7de60);
+    hkpSimpleConstraintContactMgr__Factory* contactMgrFactory = (hkpSimpleConstraintContactMgr__Factory*)this;
+    char* bodyA = (char*)collidableA + ((Struct_140b7de60_a2*)collidableA)->unk20;
+    char* bodyB = (char*)collidableB + ((Struct_140b7de60_a2*)collidableB)->unk20;
+    hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    hkMemoryAllocator* mm = tls->heap;
+    Struct_140b7de60_v7* v7 = (Struct_140b7de60_v7*)mm->blockAlloc(0xF0);
+    v7->unk08 = 0xF0;
+    return hkpSimpleConstraintContactMgr_ctor(v7, contactMgrFactory->world, bodyA, bodyB);
+}
+
+// sub_140b7df70  name: hkpSimpleConstraintContactMgr::Factory::~Factory  // src: EXE (RTTI: slot 0 of hkpSimpleConstraintContactMgr::Factory's vtable, the deleting destructor)
+// Sets hkBaseObject vtable; if flag&1, dispatches to TLS-held allocator (flag&4 -> sub_141177a80 path).
+void* hkpSimpleConstraintContactMgr::Destruct_140b7df70(char flags) {
+    SKD_FN(140b7df70);
+    hkpSimpleConstraintContactMgr__Factory* self = (hkpSimpleConstraintContactMgr__Factory*)this;
+    *(void**)self = hkBaseObject_vftable;
+    if (!(flags & 1))
+        return self;
+    if (flags & 4) {
+        ((void (*)(void*, unsigned int))crt_global_delete)(self, 0x18);
+        return self;
+    }
+    unsigned short w = self->memSizeAndFlags;
+    unsigned int v4 = (w == 0xFFFF) ? 0x18u : (unsigned int)w;
+    hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    tls->heap->blockFree(self, v4);
+    return self;
+}
+
+// sub_140b7e370  name: hkpSimpleConstraintContactMgr::setContactPointProperties  // src: GUESS (confidence: medium) (the closest library function by code (stage gap, score 0.726))
+// sub_140b7e370: sqrt-scaled float setup into output record, then fills int array from two linked-list walks.
+// locals: src: GUESS (confidence: medium) (named from their use)
+long long hkpSimpleConstraintContactMgr::sub_140b7e370(char* collidableA /* src: GUESS (medium) */, char* object /* src: GUESS (low) */, int a4, char* a5) {
+    SKD_FN(140b7e370);
+    hkpEntity* entity = this->constraint.entities[1];
+    hkpEntity* otherEntity = this->constraint.entities[0];
+    char* copy = a5;
+    float combinedFriction = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(entity->material.friction * otherEntity->material.friction)));
+    QuantizeFloatToByte((char*)&((Struct_140b7e370_copy_h*)copy)->unk10[0], (int*)&combinedFriction);
+    float restitutionProduct = entity->material.restitution * otherEntity->material.restitution;
+    Struct_140b7e370_v13* topCollidable = (Struct_140b7e370_v13*)collidableA;
+    copy[0x12] = 0;
+    copy[0x11] = (char)(int)(_mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(restitutionProduct))) * 128.0f);
+    for (Struct_140b7e370_i* i = (Struct_140b7e370_i*)((Struct_140b7e370_a2*)collidableA)->unk18; i; i = (Struct_140b7e370_i*)i->unk18)
+        topCollidable = (Struct_140b7e370_v13*)i;
+    hkpSimpleContactConstraintAtom* atom = this->contactConstraintData.atom;
+    long long result = (long long)topCollidable + topCollidable->unk20;
+    int numUserDatasForBodyA = atom->numUserDatasForBodyA;
+    int numUserDatasForBodyB = atom->numUserDatasForBodyB;
+    if (numUserDatasForBodyB + numUserDatasForBodyA) {
+        Struct_140b7e370_a3* hierarchyCollidable;
+        if (result == (long long)otherEntity) {
+            hierarchyCollidable = (Struct_140b7e370_a3*)collidableA;
+        } else {
+            hierarchyCollidable = (Struct_140b7e370_a3*)object;
+            result = (long long)entity;
+            object = collidableA;
+        }
+        int v20 = a4;
+        if (numUserDatasForBodyA < a4)
+            v20 = numUserDatasForBodyA;
+        int curNumUserDatasForBodyB = a4 - v20;
+        if (numUserDatasForBodyB < curNumUserDatasForBodyB)
+            curNumUserDatasForBodyB = numUserDatasForBodyB;
+        if (hierarchyCollidable->unk08 == -1 && hierarchyCollidable->unk18)
+            hierarchyCollidable = (Struct_140b7e370_a3*)hierarchyCollidable->unk18;
+        int index = 0;
+        if (hierarchyCollidable) {
+            int k = 0;
+            do {
+                if (k >= v20)
+                    break;
+                ((int*)((Struct_140b7e370_copy_h*)copy)->unk20)[k] = hierarchyCollidable->unk08;
+                k++;
+                hierarchyCollidable = (Struct_140b7e370_a3*)hierarchyCollidable->unk18;
+            } while (hierarchyCollidable);
+        }
+        if (((Struct_140b7e370_a3_2*)object)->unk08 == -1 && ((Struct_140b7e370_a3_2*)object)->unk18)
+            object = ((Struct_140b7e370_a3_2*)object)->unk18;
+        for (; object; object = ((Struct_140b7e370_a3_2*)object)->unk18) {
+            if (index >= curNumUserDatasForBodyB)
+                break;
+            *(int*)(copy + 0x20 + 4 * v20 + 4 * index) = ((Struct_140b7e370_a3_2*)object)->unk08;
+            index++;
+        }
+    }
+    return result;
+}

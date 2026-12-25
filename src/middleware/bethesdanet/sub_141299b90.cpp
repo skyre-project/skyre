@@ -1,0 +1,35 @@
+// name: bnet::Callback::~Callback_FunctionOnly_141299b90  // src: GUESS (confidence: high) (releases the function at +8 by its deleter)
+// sub_141299b90: if (a1->fn) r = a1->fn(a1->arg); a1->arg = 0; return r (r = 0 if no fn)
+
+namespace {
+// Struct_141299b90_a1_2: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_141299b90_a1_2 {
+    unsigned char _pad_0[0x10];
+    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_141299b90_a1_2) == 0x18, "Struct_141299b90_a1_2 layout");
+}
+
+namespace {
+// Struct_141299b90_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141299b90_a1 {
+    unsigned char _pad_0[0x8];
+    void* unk08;  // 08
+};
+static_assert(sizeof(Struct_141299b90_a1) == 0x10, "Struct_141299b90_a1 layout");
+}
+extern "C" void* sub_141299b90(Struct_141299b90_a1* a1) {
+    void* (*fn)(void*) = *(void* (**)(void*))((Struct_141299b90_a1_2*)a1)->unk10;
+    void* r = 0;
+    try {
+        if (fn) {
+            r = fn(a1->unk08);
+            a1->unk08 = 0;
+        } else {
+            a1->unk08 = 0;
+        }
+    } catch (...) {
+        throw;
+    }
+    return r;
+}

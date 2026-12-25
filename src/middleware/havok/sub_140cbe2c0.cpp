@@ -1,0 +1,73 @@
+// name: hkDataWorldCloner::cloneMember  // src: GUESS (confidence: medium) (copies one member into the target object: arrays, tuples and single values by the type flags)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_140cbe2c0: flag-dispatched pair/value combine (0x20 / 0x10 / default paths).
+#include <windows.h>
+#include <intrin.h>
+
+namespace {
+// Struct_140cbe2c0_a4: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140cbe2c0_a4 {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x8];
+    unsigned int unk10;  // 10
+    unsigned char _pad_14[0xC];
+    int unk20;  // 20
+    unsigned char _pad_24[0x4];
+};
+static_assert(sizeof(Struct_140cbe2c0_a4) == 0x28, "Struct_140cbe2c0_a4 layout");
+}
+
+extern "C" char* hkDataObject_Value_asArray(char* a1, char* a2);  // 140c5ac30
+// arity: both forward rdx and r8 into a virtual call; retail sets rdx = &v21 and r8 = *(void**)a4 once at the entry
+// (+0x1c mov r8,[r9]; +0x22 lea rdx,[rbp-0x20]) and they stay live to each of these calls.
+extern "C" long long hkDataObject_at_5ad50(void** a1, long long a2, void* a3);  // 140c5ad50
+extern "C" long long hkDataObject_at_5ad80(void** a1, long long a2, void* a3);  // 140c5ad80
+extern "C" char* hkDataObject_getClass(char** a1, char* a2);  // 140c5ae00
+extern "C" char* sub_140c5b450(char* a);
+extern "C" char* hkDataObject_ctor_5b100(char* a, char* b);  // 140c5b100
+extern "C" void hkDataArray_getSize(char* a);  // 140c5b160
+extern "C" void sub_140c5b180(char* a);
+extern "C" void hkDataClass_dtor();  // 140c5b3e0
+extern "C" char* sub_140c5b120(char* a);
+extern "C" void hkDataWorldCloner_copyArray(void* a, char* b, char* c, int d);  // 140cbdcf0
+extern "C" long long CopyValue_bed30(void* a1, char* a2, char* a3);  // 140cbed30
+
+struct Opaque_140cbe2c0_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
+extern "C" long long sub_140cbe2c0(Opaque_140cbe2c0_a1* a1, char* object /* src: GUESS (low) */, char* sourceObject /* src: GUESS (medium) */, Struct_140cbe2c0_a4* memberInfo /* src: GUESS (medium) */) {
+    __m128i v20, v21;
+    char buffer[16];
+    long long arrayHandle;
+    unsigned flags = memberInfo->unk10;
+    if (flags & 0x20) {
+        char* r9 = (char*)hkDataObject_at_5ad80((void**)sourceObject, (long long)&v21, memberInfo->unk00);
+        hkDataObject_Value_asArray(r9, (char*)&v20);
+        char* r10 = hkDataObject_getClass((char**)object, (char*)&v21);
+        char* o = sub_140c5b450(r10);
+        char* res = (*(char* (**)(char*, char*, char*))(*(char**)o + 0x28))(o, object, (char*)memberInfo);
+        hkDataObject_ctor_5b100((char*)&arrayHandle, res);
+        ((void (*)(char*))hkDataClass_dtor)((char*)&v21);
+        ((void (*)(char*, int))sub_140c5b180)((char*)&arrayHandle, memberInfo->unk20);
+        hkDataWorldCloner_copyArray(a1, (char*)&arrayHandle, (char*)&v20, memberInfo->unk20);
+        sub_140c5b120((char*)&arrayHandle);
+        return (long long)sub_140c5b120((char*)&v20);
+    } else if (flags & 0x10) {
+        char* r9 = (char*)hkDataObject_at_5ad80((void**)sourceObject, (long long)&v21, memberInfo->unk00);
+        hkDataObject_Value_asArray(r9, (char*)&arrayHandle);
+        char* r15 = hkDataObject_getClass((char**)object, (char*)&v21);
+        char* o = sub_140c5b450(r15);
+        char* res = (*(char* (**)(char*, char*, char*))(*(char**)o + 0x28))(o, object, (char*)memberInfo);
+        hkDataObject_ctor_5b100((char*)&v20, res);
+        ((void (*)(char*))hkDataClass_dtor)((char*)&v21);
+        int t1 = ((int (*)(char*))hkDataArray_getSize)((char*)&arrayHandle);
+        ((void (*)(char*, int))sub_140c5b180)((char*)&v20, t1);
+        int t2 = ((int (*)(char*))hkDataArray_getSize)((char*)&arrayHandle);
+        hkDataWorldCloner_copyArray(a1, (char*)&v20, (char*)&arrayHandle, t2);
+        sub_140c5b120((char*)&v20);
+        return (long long)sub_140c5b120((char*)&arrayHandle);
+    } else {
+        hkDataObject_at_5ad50((void**)object, (long long)&v21, memberInfo->unk00);
+        v20 = v21;
+        char* v19 = (char*)hkDataObject_at_5ad80((void**)sourceObject, (long long)buffer, memberInfo->unk00);
+        return CopyValue_bed30(a1, (char*)&v20, v19);
+    }
+}

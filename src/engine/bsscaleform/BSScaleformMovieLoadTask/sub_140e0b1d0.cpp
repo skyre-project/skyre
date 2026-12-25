@@ -1,0 +1,136 @@
+// name: GFx_DefineBitsJpeg3Loader::Load  // src: GUESS (confidence: medium) (log string names the loader)
+// Reconstruct sub_140e0b1d0: GFx_DefineBitsJpeg3Loader.
+#include "types/GFxStream.h"
+#include "types/GFxRasterImage.h"
+#include "types/Struct_140e0ec50.h"
+#include <stdint.h>
+#include <stddef.h>
+#include "types/GMemoryHeap.h"
+#include "skd_ints.h"
+#include "global_names.h"  // global names
+struct GFxStream;
+struct GMemoryHeap;
+
+namespace {
+// Struct_140e0b1d0_posStream: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140e0b1d0_posStream {
+    unsigned char _pad_0[0x4C];
+    int unk4C;                          // 4C
+    int unk50;                          // 50
+    int unk54;                          // 54
+};
+static_assert(sizeof(Struct_140e0b1d0_posStream) == 0x58, "Struct_140e0b1d0_posStream layout");
+}
+
+namespace {
+// Struct_140e0b1d0_primaryStream: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140e0b1d0_primaryStream {
+    unsigned char _pad_0[0x4C];
+    int unk4C;                          // 4C
+    int unk50;                          // 50
+    int unk54;                          // 54
+};
+static_assert(sizeof(Struct_140e0b1d0_primaryStream) == 0x58, "Struct_140e0b1d0_primaryStream layout");
+}
+
+namespace {
+// Struct_140e0b1d0_stateHolder: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140e0b1d0_stateHolder {
+    unsigned char _pad_0[0x48];
+    void* unk48;                        // 48
+    void* unk50;                        // 50
+};
+static_assert(sizeof(Struct_140e0b1d0_stateHolder) == 0x58, "Struct_140e0b1d0_stateHolder layout");
+}
+
+extern "C" unsigned short GFxLoadProcess_ReadU16(void* self);  // 140d4faa0
+extern "C" void GFxLogBase_LogParse_2b8b0(void*, void*, ...);  // 140d2b8b0
+extern "C" unsigned int GFxLoadProcess_ReadU32(void* a1);  // 140e0ec50
+extern "C" long long GFxLogBase_GFxLoadProcess_LogError(long long a1, const char* a2, ...);  // 140e0ebb0
+extern "C" unsigned long long sub_140df9620(void* a, const void* b);
+extern "C" GMemoryHeap* GFxMovieDataDef_LoadTaskData_GetImageHeap(void* self);  // 140d80510
+extern "C" int GFxStream_SyncFileStream(GFxStream* self);  // 140d79d80
+extern "C" long long GFxStream_SetPosition(GFxStream* a1, int a2);  // 140d79cc0
+extern "C" void GFx_ApplyAlphaBleed(GFxRasterImage* a1);  // 140e0eed0
+extern "C" void GFxLoadProcess_AddImageResource(void* a1, void* a2, void* a3);  // 140df8400
+extern "C" void GRefCountNTSImpl_Release(void* a1);  // 140cf3270
+
+extern "C" GMemoryHeap* DAT_143275ae0;
+
+extern "C" void sub_140e0b1d0(Struct_140e0ec50* self /* src: GUESS (medium) */) {
+    unsigned int charId = GFxLoadProcess_ReadU16(self);  // src: GUESS (medium)
+    Struct_140e0b1d0_primaryStream* primaryStream = (Struct_140e0b1d0_primaryStream*)self->unk3E8;  // src: GUESS (medium)
+    char* defStream = (char*)&self->unk48;  // src: GUESS (medium) (fallback stream when 0x3E8 is unset)
+    if (!primaryStream) {
+        primaryStream = (Struct_140e0b1d0_primaryStream*)defStream;
+    }
+    int curPos = primaryStream->unk54 - primaryStream->unk50 + primaryStream->unk4C;  // src: GUESS (medium)
+    GFxLogBase_LogParse_2b8b0(&self->unk20[0], "  GFx_DefineBitsJpeg3Loader: charid = %d pos = %d\n", charId, curPos);
+
+    unsigned int alphaOff = GFxLoadProcess_ReadU32(self);  // src: GUESS (medium)
+    Struct_140e0b1d0_posStream* posStream = (Struct_140e0b1d0_posStream*)self->unk3E8;  // src: GUESS (medium)
+    Struct_140e0b1d0_stateHolder* stateHolder = (Struct_140e0b1d0_stateHolder*)self->unk18;  // src: GUESS (medium)
+    if (!posStream) {
+        posStream = (Struct_140e0b1d0_posStream*)defStream;
+    }
+    int targetPos = posStream->unk54 - posStream->unk50 + posStream->unk4C + (int)alphaOff;  // src: GUESS (medium)
+
+    GFxRasterImage* img = nullptr;  // src: GUESS (medium)
+    void* zlib = stateHolder->unk50;  // src: GUESS (medium)
+    if (!zlib) {
+        GFxLogBase_GFxLoadProcess_LogError((long long)&self->unk20[0], "Error: GFxZlibState is not set - can't load zipped image data\n");
+    } else {
+        void* jpegSys = stateHolder->unk48;  // src: GUESS (medium)
+        if (!jpegSys) {
+            GFxLogBase_GFxLoadProcess_LogError((long long)&self->unk20[0], "Error: Jpeg System is not installed - can't load jpeg image data\n");
+        } else {
+            GMemoryHeap* heap;  // src: GUESS (medium)
+            if (sub_140df9620(stateHolder, (char*)(uintptr_t)self->unk340)) {
+                heap = GMemory_pGlobalHeap;
+            } else {
+                heap = GFxMovieDataDef_LoadTaskData_GetImageHeap(self->unk38);
+            }
+            GFxStream* seekStream = (GFxStream*)self->unk3E8;  // src: GUESS (medium)
+            if (!seekStream) {
+                seekStream = (GFxStream*)defStream;
+            }
+            GFxStream_SyncFileStream(seekStream);
+            void* file = seekStream->pInput;  // src: GUESS (medium)
+            seekStream->ResyncFile = 1;
+            img = (GFxRasterImage*)(*(char* (**)(void*, void*, void*))(*(char**)jpegSys + 0x30))(jpegSys, file, heap);
+
+            GFxStream* targetStream = (GFxStream*)self->unk3E8;  // src: GUESS (medium)
+            if (!targetStream) {
+                targetStream = (GFxStream*)defStream;
+            }
+            GFxStream_SetPosition(targetStream, targetPos);
+
+            int numPixels = (int)img->height * (int)img->width;  // src: GUESS (medium)
+            int64_t allocSize = numPixels;  // src: GUESS (medium)
+            uint8_t* alphaBuf = ((uint8_t* (*)(void*, int64_t, uint64_t))GMemory_pGlobalHeap->vtbl->Alloc_A)(
+                GMemory_pGlobalHeap, allocSize, 0);  // src: GUESS (medium)
+
+            char* alphaStream = (char*)self->unk3E8;  // src: GUESS (medium)
+            if (!alphaStream) {
+                alphaStream = defStream;
+            }
+            (*(void (**)(void*, char*, uint8_t*, int))(*(char**)zlib + 0x10))(zlib, alphaStream, alphaBuf, numPixels);
+
+            if (numPixels > 0) {
+                for (s64 i = 0; i < allocSize; ++i) {  // src: GUESS (medium)
+                    uint8_t a = alphaBuf[i];  // src: GUESS (medium)
+                    uint8_t* dst = (uint8_t*)img->pixels;  // src: GUESS (medium)
+                    dst[i * 4 + 3] = a;  // writes alpha into the RGBA image
+                }
+            }
+            GFx_ApplyAlphaBleed(img);
+            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, alphaBuf);
+        }
+    }
+
+    unsigned int idOut = charId;  // src: GUESS (medium)
+    GFxLoadProcess_AddImageResource(self, &idOut, img);
+    if (img) {
+        GRefCountNTSImpl_Release(img);
+    }
+}

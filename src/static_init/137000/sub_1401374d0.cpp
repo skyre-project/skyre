@@ -1,0 +1,15 @@
+// name: ShiftArrayElements8  // src: GUESS (confidence: low) (thin wrapper; passes a1+0x10 and *a1 as array state with elemSize 8 to a dst/src/count move helper)
+
+namespace {
+// Struct_1401374d0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1401374d0_a1 {
+    unsigned char _pad_0[0x10];
+    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1401374d0_a1) == 0x18, "Struct_1401374d0_a1 layout");
+}
+extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
+
+extern "C" void sub_1401374d0(Struct_1401374d0_a1* a1, int a2, int a3, int a4) {
+    BSTArrayBase_MoveItems((char*)&a1->unk10, (char*)*(long long*)a1, a2, a3, a4, 8);
+}

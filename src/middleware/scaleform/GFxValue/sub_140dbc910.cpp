@@ -1,0 +1,77 @@
+// name: GMsgFormat::FormatD1<int>  // src: SCALEFORM_SDK (called from a matched function 1.000; declared void GMsgFormat::FormatD1<int>(int const &))
+// Scaleform ABC/ActionScript parser node allocation loop
+#include "types/GMemoryHeap.h"
+#include <stdint.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140dbc910_heap: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140dbc910_heap {
+    unsigned char _pad_0[0x48];
+    unsigned char unk48[0x8];  // 48
+};
+}
+
+namespace {
+// Struct_140dbc910_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140dbc910_a1 {
+    unsigned char _pad_0[0x9];
+    unsigned char unk09;  // 09
+    unsigned char _pad_A[0x1D6];
+    unsigned char unk1E0[0x8];  // 1E0  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140dbc910_a1) == 0x1E8, "Struct_140dbc910_a1 layout");
+}
+
+namespace {
+// Struct_140dbc910_allocBase: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140dbc910_allocBase {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x200];
+    unsigned long long unk208;          // 208
+    unsigned long long unk210;          // 210
+};
+static_assert(sizeof(Struct_140dbc910_allocBase) == 0x218, "Struct_140dbc910_allocBase layout");
+}
+
+extern "C" char sub_140d72dd0(char* self);
+extern "C" char* GLongFormatter_GLongFormatter_Int(void* mem, char* self, int val);  // 140d6fd70
+extern "C" void GMsgFormat_AddFormatter(char* self, char* obj, unsigned char flag);  // 140d70d40
+
+extern "C" GMemoryHeap* DAT_143275ae0;
+
+extern "C" int sub_140dbc910(Struct_140dbc910_a1* a1, int* a2) {
+    char res = sub_140d72dd0((char*)a1);
+    if (res) {
+        Struct_140dbc910_allocBase* allocBase = (Struct_140dbc910_allocBase*)&a1->unk1E0;
+        do {
+            void* mem;
+            if (allocBase->unk210 >= 0x60) {
+                uint64_t ptr = allocBase->unk208;
+                uint64_t alignedEnd = (ptr + 0x5F) & ~7ULL;
+                allocBase->unk208 = alignedEnd + 8;
+                uint64_t used = alignedEnd - (uint64_t)allocBase;
+                if (used < 0x200) {
+                    allocBase->unk210 = 0x200 - used;
+                } else {
+                    allocBase->unk210 = 0;
+                }
+                mem = (void*)ptr;
+            } else {
+                void* heap = allocBase->unk00;
+                if (!heap) {
+                    heap = GMemory_pGlobalHeap;
+                }
+                typedef void* (*AllocFn)(void*, uint64_t, uint64_t, uint64_t);
+                AllocFn fn = *(AllocFn*)&((Struct_140dbc910_heap*)(*(char**)heap))->unk48[0];
+                mem = fn(heap, 0x60, 8, 0);
+            }
+
+            char* obj = mem ? GLongFormatter_GLongFormatter_Int(mem, (char*)a1, *a2) : nullptr;
+            GMsgFormat_AddFormatter((char*)a1, obj, 1);
+            res = sub_140d72dd0((char*)a1);
+        } while (res);
+    }
+    ++a1->unk09;
+    return res;
+}

@@ -1,0 +1,9 @@
+// name: bnet::Mods::NewGetReleaseNotesRequest_1412d8c90  // src: GUESS (confidence: medium) (allocates 0x0 bytes and constructs the request with two arguments)
+// sub_1412d8c90: allocate 0x23040 bytes via IAT, then tail-call sub_14135b2b0(block, a1, a2).
+#include <stddef.h>
+extern "C" __declspec(dllimport) void* malloc(size_t);
+extern "C" long long bnet_Mods_GetReleaseNotesRequest_ctor_5b2b0(void* blk, long long a1, long long a2);  // 14135b2b0
+extern "C" long long sub_1412d8c90(long long a1, long long a2) {
+    void* v = malloc((size_t)0x23040);
+    return bnet_Mods_GetReleaseNotesRequest_ctor_5b2b0(v, a1, a2);
+}

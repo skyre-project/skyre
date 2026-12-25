@@ -1,0 +1,8 @@
+// name: bnet::JsonValue::GetElements  // src: GUESS (confidence: medium) (calls bnet::JsonNode::ReadElements(*a1) and returns a2 unchanged)
+// sub_141429e60: calls sub_141429e80(*a1) and returns a2 unchanged.
+extern "C" char* bnet_JsonNode_ReadElements(void* p, long long a2, long long a3);  // 141429e80
+
+extern "C" long long sub_141429e60(void** a1, long long out /* src: GUESS (low) */, long long a3) {
+    bnet_JsonNode_ReadElements(*a1, out, a3);  // retail forwards rdx/r8
+    return out;
+}

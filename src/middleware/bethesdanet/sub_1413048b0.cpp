@@ -1,0 +1,85 @@
+// name: bnet::User::GetSession_Locked_1413048b0  // src: GUESS (confidence: medium) (under SRWLock a1+8, copy-out shared_ptr a1[2]/a1[3] into *a2 (returns a2))
+// sub_1413048b0: under SRWLock a1+8, copy-out shared_ptr a1[2]/a1[3] into *a2 (returns a2)
+#include <windows.h>
+#include <intrin.h>
+
+namespace {
+// Struct_1413048b0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1413048b0_a1 {
+    unsigned char _pad_0[0x8];
+    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    void* unk10;                        // 10
+    void* unk18;                        // 18
+};
+static_assert(sizeof(Struct_1413048b0_a1) == 0x20, "Struct_1413048b0_a1 layout");
+}
+
+namespace {
+// Struct_1413048b0_ctl: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1413048b0_ctl {
+    unsigned char _pad_0[0x8];
+    int unk08;  // 08
+};
+static_assert(sizeof(Struct_1413048b0_ctl) == 0xC, "Struct_1413048b0_ctl layout");
+}
+
+extern "C" void bnet_SharedMutex_lock();  // 1413821f0
+extern "C" void bnet_SharedMutex_unlock();  // 141382250
+extern "C" unsigned char bnet_Session_IsLoggedIn_Locked(void*);  // 141308e90
+extern "C" void* sub_141308520(void*);
+extern "C" void std_shared_ptr_assign_040a0(void*, void*);  // 1413040a0
+
+namespace {
+struct Ctrl {
+    void** vt;
+    volatile long uses;
+    volatile long weak;
+};
+
+struct TmpSP {
+    void* p;
+    Ctrl* c;
+    __forceinline ~TmpSP() {
+        if (c) {
+            if (_InterlockedExchangeAdd(&c->uses, -1) == 1) {
+                ((void (*)(void*))c->vt[0])(c);
+                if (_InterlockedExchangeAdd(&c->weak, -1) == 1)
+                    ((void (*)(void*))c->vt[1])(c);
+            }
+        }
+    }
+};
+
+__forceinline void acq(void* p) { ((void (*)(void*))bnet_SharedMutex_lock)(p); }
+__forceinline void rel(void* p) { ((void (*)(void*))bnet_SharedMutex_unlock)(p); }
+}
+
+extern "C" void** sub_1413048b0(Struct_1413048b0_a1* a1, void** a2) {
+    void* lk = &a1->unk08;
+    if (lk)
+        acq(lk);
+    void* p = a1->unk10;
+    if (p && bnet_Session_IsLoggedIn_Locked(p)) {
+        a2[0] = 0;
+        a2[1] = 0;
+        if (lk)
+            rel(lk);
+    } else {
+        {
+            TmpSP t;
+            void* v6 = sub_141308520(&t);
+            std_shared_ptr_assign_040a0(&a1->unk10, v6);
+        }
+        a2[0] = 0;
+        a2[1] = 0;
+        Struct_1413048b0_ctl* ctl = (Struct_1413048b0_ctl*)a1->unk18;
+        if (ctl)
+            _InterlockedIncrement((volatile long*)&ctl->unk08);
+        ctl = (Struct_1413048b0_ctl*)a1->unk18;
+        a2[0] = a1->unk10;
+        a2[1] = ctl;
+        if (lk)
+            rel(lk);
+    }
+    return a2;
+}

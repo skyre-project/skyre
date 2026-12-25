@@ -1,0 +1,33 @@
+// name: bnet_std::Functional::CopyableCallable::Move_1412bd4e0  // src: EXE (RTTI: vtable slot 3 of bnet_std::detail::FunctionImpl<>::CopyableCallable<>)
+#include <windows.h>
+
+namespace {
+// Struct_1412bd4e0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1412bd4e0_self {
+    unsigned char _pad_0[0x8];
+    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1412bd4e0_self) == 0x10, "Struct_1412bd4e0_self layout");
+}
+
+namespace {
+struct Guard {
+    __int64 a;
+    void (*fn)(__int64);
+    ~Guard() {
+        if (fn) fn(a);
+    }
+};
+}
+
+extern "C" void* bnet_std_Functional_ctor_bb570(void* sret, void* p, void* a3, unsigned long long a4);  // 1412bb570
+
+extern "C" unsigned long long* sub_1412bd4e0(Struct_1412bd4e0_self* self, unsigned long long* out, void* a3, unsigned long long a4) {
+    Guard g;
+    unsigned long long* v = (unsigned long long*)bnet_std_Functional_ctor_bb570(&g, &self->unk08, a3, a4);
+    out[0] = v[0];
+    out[1] = v[1];
+    v[0] = 0;
+    v[1] = 0;
+    return out;
+}

@@ -1,0 +1,42 @@
+// name: bhkWorld_SetBodyFlag_Visitor  // src: GUESS (confidence: low) (sets or clears a bit of the word at +0x20 of the body by the flag at +0x10)
+
+namespace {
+// Struct_14104ddf0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14104ddf0_a1 {
+    unsigned char _pad_0[0x20];
+    char* unk20;  // 20
+};
+static_assert(sizeof(Struct_14104ddf0_a1) == 0x28, "Struct_14104ddf0_a1 layout");
+}
+
+namespace {
+// Struct_14104ddf0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14104ddf0_a2 {
+    unsigned char _pad_0[0x10];
+    int unk10;  // 10
+};
+static_assert(sizeof(Struct_14104ddf0_a2) == 0x14, "Struct_14104ddf0_a2 layout");
+}
+
+namespace {
+// Struct_14104ddf0_r: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_14104ddf0_r {
+    unsigned char _pad_0[0x20];
+    unsigned short unk20;  // 20
+    unsigned char _pad_22[0x6];
+};
+static_assert(sizeof(Struct_14104ddf0_r) == 0x28, "Struct_14104ddf0_r layout");
+}
+extern "C" void sub_14104ddf0(Struct_14104ddf0_a1* a1, Struct_14104ddf0_a2* a2) {
+    char* obj = a1->unk20;
+    if (obj) {
+        Struct_14104ddf0_r* r = (Struct_14104ddf0_r*)(*(void* (**)(void*))(*(char**)obj + 0xa8))(obj);
+        if (r) {
+            unsigned short v = r->unk20;
+            if (a2->unk10)
+                r->unk20 = v | 0x40;
+            else
+                r->unk20 = v & 0xFFBF;
+        }
+    }
+}

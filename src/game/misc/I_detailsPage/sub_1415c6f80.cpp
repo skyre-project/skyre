@@ -1,0 +1,62 @@
+// Reconstructs sub_1415c6f80: moves focus to previous item or transitions to header focus state.
+// name: I_detailsPage::MoveFocusPrev  // src: GUESS (confidence: medium) (moves focus to previous item)
+#include <stdint.h>
+struct DescriptionBox;
+struct DetailsPageEntry;
+struct UI_Button3;
+
+namespace {
+// Struct_1415c6f80_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1415c6f80_self {
+    unsigned char _pad_0[0x70];
+    void* unk70;  // 70
+    unsigned char _pad_78[0x10];
+    unsigned int unk88;  // 88
+    unsigned char _pad_8C[0x44];
+    int unkD0;                          // D0
+    int unkD4;                          // D4
+    unsigned char _pad_D8[0x8];
+    void* unkE0;  // E0
+    unsigned char _pad_E8[0x18];
+    void* unk100;  // 100
+    unsigned char _pad_108[0x88];
+    void* unk190;  // 190
+};
+static_assert(sizeof(Struct_1415c6f80_self) == 0x198, "Struct_1415c6f80_self layout");
+}
+
+extern "C" long long I_detailsPage_SetFocused(DetailsPageEntry* detailsPage /* src: GUESS (medium) (SetFocused target) */, bool focused /* src: GUESS (medium) (SetFocused flag) */);  // 1415c5000
+extern "C" void I_detailsPage_StepToPrevIndex(DescriptionBox* obj /* src: GUESS (low) (state 1 handler argument) */);  // 1415ea900
+extern "C" void sub_1415f2070(UI_Button3* self /* src: GUESS (medium) (SetComponentMode target) */, char flag /* src: GUESS (medium) (component mode flag) */);
+
+extern "C" void sub_1415c6f80(Struct_1415c6f80_self* self /* src: GUESS (high) */) {
+    uint32_t state = self->unk88;  // src: GUESS (medium) (state machine selector)
+    if (state == 0) {
+        int cur = self->unkD0;  // src: GUESS (medium) (current focused index)
+        int prev = cur - 1;  // src: GUESS (medium) (previous index)
+        if (prev < 0) {
+            // Focus is at the top: leave the list and enter header focus state (3).
+            char** items = (char**)self->unk70;  // src: GUESS (medium) (item array)
+            sub_1415f2070((UI_Button3*)items[(uint32_t)cur], 0);
+            sub_1415f2070((UI_Button3*)self->unkE0, 1);
+            self->unk88 = 3;
+        } else if (prev != cur) {
+            int count = self->unkD4;  // src: GUESS (medium) (item count)
+            char** items = (char**)self->unk70;  // src: GUESS (medium) (item array)
+            if (cur < count) {
+                sub_1415f2070((UI_Button3*)items[(uint32_t)cur], 0);
+                char** items2 = (char**)self->unk70;  // src: GUESS (low) (reloaded item array)
+                self->unkD0 = prev;
+                sub_1415f2070((UI_Button3*)items2[(uint32_t)prev], 1);
+            } else {
+                // Index is out of range: clamp to the last item and notify the owner.
+                int lastIndex = count - 1;  // src: GUESS (medium) (clamped index)
+                self->unkD0 = lastIndex;
+                sub_1415f2070((UI_Button3*)items[(uint32_t)lastIndex], 1);
+                I_detailsPage_SetFocused((DetailsPageEntry*)self->unk190, false);
+            }
+        }
+    } else if (state == 1) {
+        I_detailsPage_StepToPrevIndex((DescriptionBox*)self->unk100);
+    }
+}

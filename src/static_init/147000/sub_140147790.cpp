@@ -1,0 +1,68 @@
+// name: SettingCollectionMap<Setting>::RemoveSetting  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x2 of SettingCollection<Setting>; the name our header has for it from CommonLib; LE: Remove)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_140147790 (SkyrimSE.exe 1.7.104.0): hash-bucket erase of node keyed by param_2->+0x10 via vtable-dispatched hasher/compare/free
+
+namespace {
+// Struct_140147790_vtable: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 2 accesses, class not known)
+struct Struct_140147790_vtable {
+    unsigned char _pad_0[0x8];
+    void* unk08;                        // 08
+};
+}
+
+namespace {
+// Struct_140147790_param_2: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140147790_param_2 {
+    unsigned char _pad_0[0x10];
+    long long unk10;                    // 10
+};
+static_assert(sizeof(Struct_140147790_param_2) == 0x18, "Struct_140147790_param_2 layout");
+}
+
+namespace {
+// Struct_140147790_param_1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140147790_param_1 {
+    unsigned char _pad_0[0x118];
+    unsigned char unk118[0x8];          // 118  src: SHAPE (embedded object: address only)
+    unsigned char _pad_120[0x8];
+    char* unk128;  // 128
+    int unk130;  // 130
+};
+static_assert(sizeof(Struct_140147790_param_1) == 0x138, "Struct_140147790_param_1 layout");
+}
+namespace {
+template <unsigned Off, typename R, typename... A> inline R vcall(void* o, A... a) {
+    return reinterpret_cast<R (*)(void*, A...)>((*static_cast<void***>(o))[Off / 8])(o, a...);
+}
+}
+
+extern "C" void sub_140147790(Struct_140147790_param_1* param_1, Struct_140147790_param_2* param_2) {
+    if (param_2 == 0) return;
+    long long settingName = param_2->unk10;
+    if (settingName == 0) return;
+    char* hashTable = (char*)&param_1->unk118;
+    unsigned int bucket = vcall<8, unsigned int>(hashTable, settingName);
+    void** vtable = ((void***)param_1->unk128)[(unsigned long long)bucket];
+    if (vtable == 0) return;
+    char isEqual = vcall<0x10, char>(hashTable, settingName, ((Struct_140147790_vtable*)vtable)->unk08);
+    void** copy;
+    if (isEqual == 0) {
+        void** curVtable = vtable;
+        void** nextEntry = (void**)*vtable;
+        do {
+            vtable = nextEntry;
+            copy = curVtable;
+            if (vtable == 0) return;
+            isEqual = vcall<0x10, char>(hashTable, settingName, ((Struct_140147790_vtable*)vtable)->unk08);
+            curVtable = vtable;
+            nextEntry = (void**)*vtable;
+        } while (isEqual == 0);
+        *copy = *vtable;
+        vcall<0x20, void>(hashTable, vtable);
+    } else {
+        ((void**)param_1->unk128)[(unsigned long long)bucket] = *vtable;
+        vcall<0x20, void>(hashTable, vtable);
+    }
+    vcall<0x30, void>(hashTable, vtable);
+    param_1->unk130 = param_1->unk130 + -1;
+}

@@ -1,0 +1,38 @@
+// name: bnet::Wallet::NewPurchasePreviewRequest  // src: GUESS (confidence: medium) (allocates 0x23040 bytes and constructs the request; class as in its named functions)
+#include <intrin.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_141310020_q: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141310020_q {
+    unsigned char _pad_0[0x8];
+    int unk08;  // 08
+};
+static_assert(sizeof(Struct_141310020_q) == 0xC, "Struct_141310020_q layout");
+}
+
+extern "C" void* (*DAT_143356368)(unsigned int);
+extern "C" void* PurchasePreviewRequest_ctor(void*, void*, void*, void*);  // 1413a1620
+
+namespace {
+struct PairRef {
+    void* p;
+    void* q;
+};
+}
+
+extern "C" void* sub_141310020(void** a1, void* a2, void* a3) {
+    void* alloc = g_bnet_ModDetails_dtor_pItem(0x23040);
+    PairRef v;
+    v.p = 0;
+    v.q = 0;
+    Struct_141310020_q* q = (Struct_141310020_q*)a1[1];
+    if (q) {
+        _InterlockedIncrement((volatile long*)&q->unk08);
+        q = (Struct_141310020_q*)a1[1];
+    }
+    void* p = a1[0];
+    v.q = q;
+    v.p = p;
+    return PurchasePreviewRequest_ctor(alloc, &v, a2, a3);
+}

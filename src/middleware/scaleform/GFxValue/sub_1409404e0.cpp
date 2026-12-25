@@ -1,0 +1,95 @@
+// name: ItemList_AddCategories  // src: GUESS (confidence: medium) (adds text, filter flag and state for each of ten item categories to an array)
+// sub_1409404e0: pushes 10 triples of (string, number, bool) GFxValues to an array
+#include <stdint.h>
+#include "global_names.h"  // global names
+
+extern "C" unsigned long long sub_140942700(char* a1, char* a2);
+extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
+
+extern "C" char* DAT_1420ad688;
+extern "C" char* DAT_1420ad6a0;
+extern "C" char* DAT_1420ad6b8;
+extern "C" char* DAT_1420ad6d0;
+extern "C" char* DAT_1420ad6e8;
+extern "C" char* DAT_1420ad700;
+extern "C" char* DAT_1420ad718;
+extern "C" char* DAT_1420ad730;
+extern "C" char* DAT_1420ad748;
+extern "C" char* DAT_1420aec90;
+
+namespace {
+struct GFxValue {
+    void* pObjectInterface;
+    unsigned int Type;
+    union {
+        double NValue;
+        bool BValue;
+        const char* pString;
+        int* pData;
+    };
+
+    __forceinline GFxValue(const char* s) : pObjectInterface(nullptr), Type(4) {
+        pString = s;
+    }
+    __forceinline GFxValue(double d) : pObjectInterface(nullptr), Type(3) {
+        NValue = d;
+    }
+    __forceinline GFxValue(bool b) : pObjectInterface(nullptr), Type(2) {
+        BValue = b;
+    }
+    __forceinline ~GFxValue() {
+        if ((unsigned char)(Type >> 6) & 1) {
+            GFxValue_ObjectInterface_ObjectRelease(pObjectInterface, (char*)this, pData);
+        }
+    }
+};
+
+__forceinline void PushBack(char* arr, const GFxValue& v) {
+    sub_140942700(arr, (char*)&v);
+}
+}
+
+extern "C" void sub_1409404e0(char* a1, const char* a2, bool a3) {
+    if (!a2 || !*a2)
+        a2 = sAllItems;
+
+    PushBack(a1, GFxValue(a2));
+    PushBack(a1, GFxValue((double)(a3 ? 0xFFC00 : 0x3FF)));
+    PushBack(a1, GFxValue(true));
+
+    PushBack(a1, GFxValue((const char*)sWeapons));
+    PushBack(a1, GFxValue((double)(a3 ? 0x800 : 2)));
+    PushBack(a1, GFxValue(false));
+
+    PushBack(a1, GFxValue((const char*)sApparel));
+    PushBack(a1, GFxValue((double)(a3 ? 0x1000 : 4)));
+    PushBack(a1, GFxValue(false));
+
+    PushBack(a1, GFxValue((const char*)sPotions));
+    PushBack(a1, GFxValue((double)(a3 ? 0x2000 : 8)));
+    PushBack(a1, GFxValue(false));
+
+    PushBack(a1, GFxValue((const char*)sScrolls));
+    PushBack(a1, GFxValue((double)(a3 ? 0x4000 : 0x10)));
+    PushBack(a1, GFxValue(false));
+
+    PushBack(a1, GFxValue((const char*)sFood));
+    PushBack(a1, GFxValue((double)(a3 ? 0x8000 : 0x20)));
+    PushBack(a1, GFxValue(false));
+
+    PushBack(a1, GFxValue((const char*)sIngredients));
+    PushBack(a1, GFxValue((double)(a3 ? 0x10000 : 0x40)));
+    PushBack(a1, GFxValue(false));
+
+    PushBack(a1, GFxValue((const char*)sBooks));
+    PushBack(a1, GFxValue((double)(a3 ? 0x20000 : 0x80)));
+    PushBack(a1, GFxValue(false));
+
+    PushBack(a1, GFxValue((const char*)sKeys));
+    PushBack(a1, GFxValue((double)(a3 ? 0x40000 : 0x100)));
+    PushBack(a1, GFxValue(false));
+
+    PushBack(a1, GFxValue((const char*)sMisc));
+    PushBack(a1, GFxValue((double)(a3 ? 0x80000 : 0x200)));
+    PushBack(a1, GFxValue(false));
+}

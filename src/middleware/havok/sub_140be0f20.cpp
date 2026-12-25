@@ -1,0 +1,364 @@
+// name: BShkbUtils::LoadProjectAnimationNames  // src: GUESS (confidence: medium) (loads a Havok file, finds the project or character data in its root container and copies the file names into an array)
+// sub_140be0f20: loads a serialized Havok resource, resolves its root level container, and populates the output string array.
+#include "types/hkbCharacterStringData.h"
+#include "types/hkbProjectStringData.h"
+#include "types/hkbProjectData.h"
+#include "types/MemoryManager.h"
+#include <intrin.h>
+#include <stdint.h>
+#include "types/hkbCharacter.h"
+#include "types/_A0x3d37f7d5__BSResourceAssetLoader.h"
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140be0f20_unk40: the fields this code uses; src: SHAPE (2 accesses, class not known)
+struct Struct_140be0f20_unk40 {
+    unsigned char _pad_0[0x98];
+    char* unk98;  // 98
+};
+}
+
+namespace {
+// Struct_140be0f20_f58_2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140be0f20_f58_2 {
+    unsigned char _pad_0[0x8];
+    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140be0f20_f58_2) == 0x10, "Struct_140be0f20_f58_2 layout");
+}
+
+namespace {
+// Struct_140be0f20_g: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140be0f20_g {
+    unsigned char _pad_0[0x1F8];
+    unsigned char unk1F8[0x8];  // 1F8  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140be0f20_g) == 0x200, "Struct_140be0f20_g layout");
+}
+
+namespace {
+// Struct_140be0f20_hdl: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140be0f20_hdl {
+    unsigned char _pad_0[0xC];
+    int unk0C;  // 0C
+};
+static_assert(sizeof(Struct_140be0f20_hdl) == 0x10, "Struct_140be0f20_hdl layout");
+}
+
+namespace {
+// Struct_140be0f20_field50: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140be0f20_field50 {
+    unsigned char _pad_0[0x20];
+    void* unk20;  // 20
+    unsigned char _pad_28[0x18];
+    char* unk40;  // 40
+};
+static_assert(sizeof(Struct_140be0f20_field50) == 0x48, "Struct_140be0f20_field50 layout");
+}
+
+namespace {
+// Struct_140be0f20_v17: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140be0f20_v17 {
+    unsigned char _pad_0[0xA8];
+    unsigned char unkA8[0x8];  // A8  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140be0f20_v17) == 0xB0, "Struct_140be0f20_v17 layout");
+}
+
+namespace {
+// Struct_140be0f20_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140be0f20_base {
+    unsigned char _pad_0[0x30];
+    unsigned int unk30;  // 30
+};
+static_assert(sizeof(Struct_140be0f20_base) == 0x34, "Struct_140be0f20_base layout");
+}
+
+namespace {
+// Struct_140be0f20_f40: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140be0f20_f40 {
+    unsigned char _pad_0[0x98];
+    void* unk98;  // 98
+};
+static_assert(sizeof(Struct_140be0f20_f40) == 0xA0, "Struct_140be0f20_f40 layout");
+}
+
+namespace {
+// Struct_140be0f20_f50: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140be0f20_f50 {
+    unsigned char _pad_0[0x40];
+    Struct_140be0f20_f40* unk40;  // 40
+};
+static_assert(sizeof(Struct_140be0f20_f50) == 0x48, "Struct_140be0f20_f50 layout");
+}
+
+namespace {
+// Struct_140be0f20_v19: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140be0f20_v19 {
+    unsigned char _pad_0[0x20];
+    void* unk20;  // 20
+};
+static_assert(sizeof(Struct_140be0f20_v19) == 0x28, "Struct_140be0f20_v19 layout");
+}
+
+namespace {
+// Struct_140be0f20_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140be0f20_a2 {
+    void* unk00;                        // 00
+    void* unk08;                        // 08
+};
+static_assert(sizeof(Struct_140be0f20_a2) == 0x10, "Struct_140be0f20_a2 layout");
+}
+
+namespace {
+struct BSStr {
+    char* data;
+    unsigned int len_cap;
+};
+
+struct Loader {
+    void** vtbl;
+    char pad0[0x50];
+    char* field58;
+    char pad1[0x11];
+    char field71;
+    char pad2[0x1E];
+};
+
+struct Dst {
+    Struct_140be0f20_hdl* p;
+};
+
+struct RefObj;
+
+struct IAllocatorFunctor {
+    void* vtbl;
+    void* alloc;
+};
+}  // namespace
+
+extern "C" char str_141b58020[];
+extern "C" void* vtbl_1417e16e8;
+extern "C" void* vtbl_1417e1408;
+extern "C" char* DAT_1432045f0;
+extern "C" char DAT_14325f8f0[];
+extern "C" char DAT_14369a810[];
+extern "C" volatile int DAT_14369ac98;
+
+extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
+extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
+extern "C" void hkReferencedObject_AddReference(char* obj);  // 140aa26b0
+extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
+extern "C" hkbCharacter* hkbCharacter_ctor_d72f0(char* self);  // 140ad72f0
+extern "C" void hkbCharacter_dtor_d7500(char* self);  // 140ad7500
+extern "C" void sub_140bc8620(char* base, long long p2, unsigned int p3);
+extern "C" void BSResource_DecRefAndRelease(void* p);  // 140bc8780
+extern "C" void BSResourceAssetLoader_dtor(Loader* self);  // 140be14e0
+extern "C" void hkbHandlePointer_assign(Dst* dst, char** src);  // 140be24f0
+extern "C" _A0x3d37f7d5__BSResourceAssetLoader* BSResourceAssetLoader_ctor_e2d50(char* self);  // 140be2d50
+extern "C" void BShkbUtils_LoadCharacterOfProject(void* ctx, hkbProjectData* desc, char* dst, void** ser);  // 140be5c80
+extern "C" long long sub_140be6520(long long a1, long long a2, long long* a3, long long* a4);
+extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
+extern "C" bool BShkbUtils_BuildResourcePath(const char* p1, const void* p2, char* p3);  // 140ec0e50
+extern "C" unsigned short SplitPathAtLastSeparator(long long src, char* p2, char* p3);  // 140ec0f70
+
+namespace {
+struct FixedBuf {
+    char buf[0x108];
+    const char* ptr;
+    int len_cap;
+    __forceinline FixedBuf() : ptr(nullptr), len_cap(0) {}
+    __forceinline ~FixedBuf() {
+        FreeBlockAndNull((void**)&ptr);
+    }
+    __forceinline const char* c_str() const {
+        return ptr ? ptr : str_141b58020;
+    }
+};
+
+struct LoaderGuard {
+    Loader ldr;
+    __forceinline LoaderGuard() {
+        BSResourceAssetLoader_ctor_e2d50((char*)&ldr);
+    }
+    __forceinline ~LoaderGuard() {
+        BSResourceAssetLoader_dtor(&ldr);
+    }
+};
+
+struct SerializerGuard {
+    char data[0x50];
+    char* field50;
+    char pad[0x48];
+    __forceinline SerializerGuard() {
+        hkbCharacter_ctor_d72f0(data);
+    }
+    __forceinline ~SerializerGuard() {
+        hkbCharacter_dtor_d7500(data);
+    }
+};
+
+struct TempStr {
+    BSStr s;
+    __forceinline TempStr(const char* src) {
+        s.data = nullptr;
+        s.len_cap = 0;
+        BSString_Set_0d710(&s, src, 0);
+    }
+    __forceinline ~TempStr() {
+        char* p = s.data;
+        if (p) {
+            if (MemoryManager_Instance_uiinitFence != 2)
+                ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
+            ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(p, false);
+            s.data = nullptr;
+        }
+    }
+};
+
+struct ArrayObj {
+    BSStr* data;
+    unsigned int cap;
+    unsigned int pad;
+    unsigned int size;
+};
+}  // namespace
+
+extern "C" bool sub_140be0f20(long long a1, Struct_140be0f20_a2* a2, ArrayObj* a3) {
+    bool res = false;
+    FixedBuf buf1;
+    FixedBuf buf2;
+
+    SplitPathAtLastSeparator(a1, buf1.buf, buf2.buf);
+
+    BSStr* arr_data = a3->data;
+    if (arr_data) {
+        unsigned int count = a3->size;
+        if (count) {
+            uint64_t rem = count;
+            do {
+                FreeBlockAndNull((void**)arr_data);
+                arr_data++;
+                --rem;
+            } while (rem);
+        }
+        a3->size = 0;
+    }
+
+    LoaderGuard ldr1;
+    Struct_140be0f20_hdl* hdl = nullptr;
+    Dst hdl_dst;
+    hdl_dst.p = nullptr;
+
+    typedef char*(__fastcall * VFunc18)(Loader*, const char*, const char*, void*);
+    hkbProjectData* v12 = (hkbProjectData*)((VFunc18)ldr1.ldr.vtbl[3])(&ldr1.ldr, buf1.c_str(), buf2.c_str(), hkbProjectDataClass);
+
+    if (ldr1.ldr.field58) {
+        hkbHandlePointer_assign(&hdl_dst, (char**)(ldr1.ldr.field58 + 8));
+        hdl = hdl_dst.p;
+    }
+
+    if (ldr1.ldr.field71 && v12) {
+        SerializerGuard ser;
+        BShkbUtils_LoadCharacterOfProject((void*)buf1.c_str(), v12, ser.data, (void**)&ldr1.ldr);
+
+        Struct_140be0f20_f50* f50 = (Struct_140be0f20_f50*)ser.field50;
+        if (f50) {
+            Struct_140be0f20_f40* f40 = f50->unk40;
+            if (f40 && f40->unk98) {
+                LoaderGuard ldr2;
+                const char* s1 = buf1.c_str();
+                hkbProjectStringData* v16 = v12->stringData;
+                Struct_140be0f20_v17* v17 = (Struct_140be0f20_v17*)((Struct_140be0f20_unk40*)(((Struct_140be0f20_field50*)ser.field50)->unk40))->unk98;
+                if (v17) {
+                    FixedBuf buf3;
+                    BShkbUtils_BuildResourcePath(s1, (const void*)((uintptr_t)v16->characterPath._data & ~1ULL), buf3.buf);
+                    Struct_140be0f20_v19* v19 = (Struct_140be0f20_v19*)ser.field50;
+                    char* v20 = (char*)sub_140be6520(
+                        (long long)buf3.c_str(),
+                        *(uintptr_t*)&v17->unkA8 & ~1ULL,
+                        (long long*)&ldr2.ldr,
+                        (long long*)ser.data);
+                    if (v20)
+                        hkReferencedObject_AddReference(v20);
+                    RefObj* old_ref = (RefObj*)v19->unk20;
+                    if (old_ref)
+                        hkReferencedObject_RemoveReference(old_ref);
+                    v19->unk20 = v20;
+                }
+
+                Struct_140be0f20_f58_2* f58_2 = (Struct_140be0f20_f58_2*)ldr2.ldr.field58;
+                bool has_f58 = (f58_2 != nullptr);
+                if (f58_2) {
+                    hkbHandlePointer_assign(&hdl_dst, (char**)&f58_2->unk08);
+                    hdl = hdl_dst.p;
+                } else if (hdl) {
+                    char* old_hdl = (char*)hdl;
+                    hdl = nullptr;
+                    hdl_dst.p = nullptr;
+                    BSResource_DecRefAndRelease(old_hdl);
+                }
+
+                if (has_f58) {
+                    a2->unk00 = ((Struct_140be0f20_field50*)ser.field50)->unk20;
+                    void* old_a2_1 = a2->unk08;
+                    if (hdl != old_a2_1) {
+                        char* new_a2_1 = (char*)hdl;
+                        hdl = nullptr;
+                        hdl_dst.p = nullptr;
+                        a2->unk08 = new_a2_1;
+                        BSResource_DecRefAndRelease(old_a2_1);
+                    }
+                    res = true;
+                }
+
+                hkbCharacterStringData* v27 = (hkbCharacterStringData*)((Struct_140be0f20_unk40*)(((Struct_140be0f20_field50*)ser.field50)->unk40))->unk98;
+                int idx = 0;
+                if (v27->animationNames.size > 0) {
+                    uintptr_t offset = 0;
+                    do {
+                        const char* elem_str = (const char*)(*(uintptr_t*)(offset + (uintptr_t)v27->animationNames.data) & ~1ULL);
+                        TempStr tmp(elem_str);
+
+                        IAllocatorFunctor func;
+                        func.vtbl = &vtbl_1417e16e8;
+                        func.alloc = a3;
+                        unsigned int new_idx = BSTArrayBase_AddUninitialized(&a3->size, &func, a3->cap, 0x10);
+                        func.vtbl = &vtbl_1417e1408;
+
+                        BSStr* slot = &a3->data[new_idx];
+                        slot->data = nullptr;
+                        slot->len_cap = 0;
+                        BSString_Set_0d710(slot, tmp.s.data ? tmp.s.data : str_141b58020, 0);
+
+                        ++idx;
+                        offset += 8;
+                    } while (idx < v27->animationNames.size);
+                }
+            }
+        }
+    }
+
+    if (hdl) {
+        Struct_140be0f20_g* g = (Struct_140be0f20_g*)BSResource_EntryDB_BShkbHkxDB_pInstance;
+        volatile long* rc = (volatile long*)&hdl->unk0C;
+        long v36 = *rc;
+        for (;;) {
+            long v37 = v36;
+            if (v36 == 0x30000001) {
+                v36 = _InterlockedCompareExchange(rc, 0x40000000, 0x30000001);
+                if (v36 == 0x30000001) {
+                    Struct_140be0f20_base* base = (Struct_140be0f20_base*)&g->unk1F8;
+                    sub_140bc8620((char*)base, (long long)hdl_dst.p, base->unk30 + 1);
+                    break;
+                }
+            } else {
+                v36 = _InterlockedCompareExchange(rc, v36 - 1, v36);
+                if (v36 == v37)
+                    break;
+            }
+        }
+    }
+
+    return res;
+}

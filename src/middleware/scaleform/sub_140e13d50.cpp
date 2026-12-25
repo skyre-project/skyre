@@ -1,0 +1,108 @@
+// name: GThreadList::AddRunningThread  // src: GUESS (confidence: medium) (makes the thread list at the first call and puts a running thread into it under its mutex)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_140e13d50: lazy-init singleton (alloc'd object + critical section + mutex/semaphore + thread id), then wait-lock and dispatch.
+#include "types/GMemoryHeap.h"
+#include <windows.h>
+#include "global_names.h"  // global names
+// Opaque_140e13d50_a1: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_140e13d50_a1;
+// Opaque_140e13d50_v11: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_140e13d50_v11;
+
+namespace {
+// Struct_140e13d50_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140e13d50_p {
+    void* unk00;                        // 00
+    void* unk08;                        // 08
+    unsigned char _pad_10[0x10];
+    void* unk20;                        // 20
+    void* unk28;                        // 28
+    void* unk30;                        // 30
+    unsigned int unk38;                 // 38
+    unsigned char _pad_3C[0x4];
+};
+static_assert(sizeof(Struct_140e13d50_p) == 0x40, "Struct_140e13d50_p layout");
+}
+
+namespace {
+// Struct_140e13d50_v5: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140e13d50_v5 {
+    void* unk00;                        // 00
+    unsigned char unk08;                // 08
+    unsigned char _pad_9[0x3];
+    unsigned int unk0C;                 // 0C
+    void* unk10;                        // 10
+    void* unk18;                        // 18
+};
+static_assert(sizeof(Struct_140e13d50_v5) == 0x20, "Struct_140e13d50_v5 layout");
+}
+
+namespace {
+// Struct_140e13d50_v7: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140e13d50_v7 {
+    unsigned char _pad_0[0x28];
+    void* unk28;                        // 28
+    void* unk30;                        // 30
+    void* unk38;                        // 38
+};
+static_assert(sizeof(Struct_140e13d50_v7) == 0x40, "Struct_140e13d50_v7 layout");
+}
+
+extern "C" void* GLock_ctor(void* cs, unsigned spin);  // 140d6eb10
+extern "C" void** GWaitable_ctor(void** self, char flag);  // 140d74900
+extern "C" void GHashSetBase_GThread_Set(void* a, void* b, void* c);  // 140e13400
+extern "C" long long GMutexImpl_Unlock(void* a, void* b);  // 140e14e50
+extern "C" void* DAT_143276810;
+extern "C" GMemoryHeap* DAT_143275ae0;
+extern "C" char DAT_141a3dc40[];
+extern "C" char DAT_141a3dc58[];
+extern "C" char DAT_141a3dce0[];
+
+extern "C" long long sub_140e13d50(Opaque_140e13d50_a1* a1) {
+    Struct_140e13d50_p* newList;
+    if (!DAT_143276810) {
+        Struct_140e13d50_p* p = (Struct_140e13d50_p*)GMemory_pGlobalHeap->vtbl->Alloc_A(GMemory_pGlobalHeap, 0x40, 0);
+        newList = p;
+        if (p) {
+            p->unk00 = 0;
+            GWaitable_ctor((void**)&p->unk08, 0);
+            p->unk08 = DAT_141a3dc40;
+            p->unk20 = DAT_141a3dc58;
+            Struct_140e13d50_v5* mutexMemory = (Struct_140e13d50_v5*)GMemory_pGlobalHeap->vtbl->Alloc_A(GMemory_pGlobalHeap, 0x20, 0);
+            if (mutexMemory) {
+                mutexMemory->unk10 = DAT_141a3dce0;
+                mutexMemory->unk08 = 1;
+                mutexMemory->unk18 = (char*)&p->unk08;
+                mutexMemory->unk0C = 0;
+                if (mutexMemory->unk08)
+                    mutexMemory->unk00 = CreateMutexW(nullptr, 0, nullptr);
+                else
+                    mutexMemory->unk00 = CreateSemaphoreW(nullptr, 1, 1, nullptr);
+            } else {
+                mutexMemory = 0;
+            }
+            p->unk28 = mutexMemory;
+            Struct_140e13d50_v7* unk30 = (Struct_140e13d50_v7*)GMemory_pGlobalHeap->vtbl->Alloc_A(GMemory_pGlobalHeap, 0x40, 0);
+            if (unk30) {
+                GLock_ctor(unk30, 0);
+                unk30->unk28 = 0;
+                unk30->unk38 = 0;
+                unk30->unk30 = 0;
+                p->unk30 = unk30;
+            } else {
+                p->unk30 = 0;
+            }
+            p->unk38 = (unsigned)GetCurrentThreadId();
+        } else {
+            newList = 0;
+        }
+        DAT_143276810 = newList;
+    }
+    Struct_140e13d50_p* object = (Struct_140e13d50_p*)DAT_143276810;
+    Opaque_140e13d50_v11* v11 = (Opaque_140e13d50_v11*)((void*)a1);
+    Struct_140e13d50_v5* unk28 = (Struct_140e13d50_v5*)(char*)object->unk28;
+    if (!WaitForSingleObject((HANDLE)unk28->unk00, 0xFFFFFFFF))
+        ++unk28->unk0C;
+    GHashSetBase_GThread_Set(object, object, &v11);
+    return GMutexImpl_Unlock(object->unk28, (char*)&object->unk08);
+}

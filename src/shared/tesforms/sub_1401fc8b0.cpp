@@ -1,0 +1,177 @@
+// name: BSTHashMap::Clear  // src: GUESS (confidence: low) (walks a backing array of owned nodes, deletes each, then frees the array when freeMem is set)
+// clears a container of owned nodes (each with sub-tables), optionally freeing the backing array
+#include "types/_nested.h"
+#include "types/MemoryManager.h"
+#include <stddef.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_1401fc8b0_nodeArr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1401fc8b0_nodeArr {
+    unsigned char _pad_0[0x10];
+    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1401fc8b0_nodeArr) == 0x18, "Struct_1401fc8b0_nodeArr layout");
+}
+
+namespace {
+// Struct_1401fc8b0_subArr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1401fc8b0_subArr {
+    unsigned char _pad_0[0x10];
+    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1401fc8b0_subArr) == 0x18, "Struct_1401fc8b0_subArr layout");
+}
+
+namespace {
+// Struct_1401fc8b0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1401fc8b0_self {
+    unsigned char _pad_0[0x4];
+    unsigned char unk04[0x4];  // 04  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1401fc8b0_self) == 0x8, "Struct_1401fc8b0_self layout");
+}
+
+namespace {
+// Struct_1401fc8b0_nodeV: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1401fc8b0_nodeV {
+    unsigned char _pad_0[0x30];
+    void* unk30;                        // 30
+    void* unk38;                        // 38
+};
+static_assert(sizeof(Struct_1401fc8b0_nodeV) == 0x40, "Struct_1401fc8b0_nodeV layout");
+}
+
+namespace {
+// Struct_1401fc8b0_subA: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1401fc8b0_subA {
+    unsigned char _pad_0[0x8];
+    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1401fc8b0_subA) == 0x10, "Struct_1401fc8b0_subA layout");
+}
+
+namespace {
+// Struct_1401fc8b0_subB: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1401fc8b0_subB {
+    unsigned char _pad_0[0xC];
+    unsigned int unk0C;                 // 0C
+    long long unk10;                    // 10
+    unsigned char _pad_18[0x10];
+    char* unk28;  // 28
+};
+static_assert(sizeof(Struct_1401fc8b0_subB) == 0x30, "Struct_1401fc8b0_subB layout");
+}
+
+// Opaque_1401fc8b0_backing: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_1401fc8b0_backing;
+
+// Opaque_1401fc8b0_extra: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_1401fc8b0_extra;
+
+// Opaque_1401fc8b0_unused: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_1401fc8b0_unused;
+
+extern "C" void sub_1401fc700(void* p, void* out, bool f);
+extern "C" void TESFormPtrArray_Clear(void* p);  // 1401fd5b0
+extern "C" void TESFormArray_Free(void* p);  // 1401fd4f0
+extern "C" void sub_1401fd730(void* p);
+extern "C" void sub_1401fc460(void* p, bool f);
+extern "C" void operator_delete_sized(void* p, unsigned sz);  // 1415a743c
+extern "C" MemoryManager DAT_14369a810;
+extern "C" volatile int DAT_14369ac98;
+
+namespace {
+
+struct NodeA {
+    char d[0x40];
+    ~NodeA() { TESFormPtrArray_Clear(d + 8); }
+    static void operator delete(void* p, size_t s) noexcept { operator_delete_sized(p, s); }
+};
+struct NodeB {
+    char d[0x30];
+    ~NodeB() { TESFormArray_Free(d + 8); }
+    static void operator delete(void* p, size_t s) noexcept { operator_delete_sized(p, s); }
+};
+struct NodeV {
+    char d[0x48];
+    ~NodeV() { sub_1401fd730(d + 8); }
+    static void operator delete(void* p, size_t s) noexcept { operator_delete_sized(p, s); }
+};
+
+// frees a block through the global memory manager, initialising it on first use
+__forceinline void MMFree(void* p) {
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
+    MemoryManager_Instance_cbuffer.Deallocate(p, false);
+}
+
+}
+
+extern "C" void sub_1401fc8b0(clib::BSTScatterTableBody* self, Opaque_1401fc8b0_unused* unused /* src: GUESS (low) */, bool freeMem /* src: GUESS (high) */, Opaque_1401fc8b0_extra* extra /* src: GUESS (low) */) {
+    Struct_1401fc8b0_nodeArr* nodeArr = (Struct_1401fc8b0_nodeArr*)*(char**)&self->entries;  // src: GUESS (medium) (backing array of NodeV entries)
+    if (!nodeArr) {
+        *(long long*)((Struct_1401fc8b0_self*)self)->unk04 = 0;
+        *(int*)&self->good = 0;
+        return;
+    }
+    unsigned count = self->capacity;  // src: GUESS (medium) (entry count)
+    if (count) {
+        char** entry = (char**)&nodeArr->unk10;  // src: GUESS (medium) (stride-3 slot walker)
+        do {
+            --count;
+            if (*entry) {
+                NodeV* nodeV = (NodeV*)entry[-1];  // src: GUESS (medium)
+                if (nodeV) {
+                    sub_1401fc460(nodeV, true);  // src: GUESS (low)
+                    NodeA* subA = (NodeA*)((Struct_1401fc8b0_nodeV*)nodeV)->unk30;  // src: GUESS (medium)
+                    if (subA) {
+                        sub_1401fc700(((Struct_1401fc8b0_subA*)subA)->unk08, &extra, true);  // src: GUESS (low)
+                        delete subA;  // src: GUESS (low)
+                    }
+                    NodeB* subB = (NodeB*)((Struct_1401fc8b0_nodeV*)nodeV)->unk38;  // src: GUESS (medium)
+                    if (subB) {
+                        Struct_1401fc8b0_subArr* subArr = (Struct_1401fc8b0_subArr*)((Struct_1401fc8b0_subB*)subB)->unk28;  // src: GUESS (medium)
+                        if (subArr) {
+                            unsigned subCount = ((Struct_1401fc8b0_subB*)subB)->unk0C;  // src: GUESS (medium)
+                            if (subCount) {
+                                char** subEntry = (char**)&subArr->unk10;  // src: GUESS (medium)
+                                do {
+                                    --subCount;
+                                    if (*subEntry) {
+                                        NodeA* subNodeA = (NodeA*)subEntry[-1];  // src: GUESS (medium)
+                                        if (subNodeA) {
+                                            sub_1401fc700(((Struct_1401fc8b0_subA*)subNodeA)->unk08, &extra, true);  // src: GUESS (low)
+                                            delete subNodeA;  // src: GUESS (low)
+                                        }
+                                        *subEntry = 0;
+                                    }
+                                    subEntry += 3;
+                                } while (subCount);
+                                subArr = (Struct_1401fc8b0_subArr*)((Struct_1401fc8b0_subB*)subB)->unk28;
+                            }
+                            MMFree(subArr);
+                            ((Struct_1401fc8b0_subB*)subB)->unk28 = nullptr;
+                        }
+                        ((Struct_1401fc8b0_subB*)subB)->unk0C = 0;
+                        ((Struct_1401fc8b0_subB*)subB)->unk10 = 0;
+                        delete subB;  // src: GUESS (low)
+                    }
+                    delete nodeV;  // src: GUESS (low)
+                }
+                *entry = 0;
+            }
+            entry += 3;
+        } while (count);
+    }
+    unsigned newCount = self->capacity;  // src: GUESS (medium) (count after clearing)
+    if (freeMem) {
+        Opaque_1401fc8b0_backing* backing = (Opaque_1401fc8b0_backing*)*(char**)&self->entries;  // src: GUESS (medium) (backing array to free)
+        MMFree(backing);
+        self->capacity = 0;
+        self->entries = nullptr;
+        newCount = 0;
+    }
+    self->free = newCount;
+    self->good = newCount;
+}

@@ -1,0 +1,128 @@
+// name: bnet::Mods::StartSetReleaseNotesOrderRequest  // src: GUESS (confidence: medium) (makes the request and gives it to the network's queue, or fails at once when the library is not started; class from its maker, sub_1412e4010)
+// sub_1412e4010: validates media info and dispatches media request or error completion
+#include <intrin.h>
+#include <stdint.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_1412e4010_ptr: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1412e4010_ptr {
+    unsigned char _pad_0[0x4B8];
+    unsigned long long unk4B8;  // 4B8
+};
+static_assert(sizeof(Struct_1412e4010_ptr) == 0x4C0, "Struct_1412e4010_ptr layout");
+}
+
+namespace {
+// Struct_1412e4010_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1412e4010_ctx {
+    unsigned char _pad_0[0x1A70];
+    char* unk1A70;  // 1A70
+};
+static_assert(sizeof(Struct_1412e4010_ctx) == 0x1A78, "Struct_1412e4010_ctx layout");
+}
+
+namespace {
+
+struct RefBlock {
+    void (**vtbl)(RefBlock*);
+    volatile long uses;
+    volatile long weaks;
+};
+
+struct SP {
+    void* ptr;
+    RefBlock* ctrl;
+
+    __forceinline SP() : ptr(nullptr), ctrl(nullptr) {}
+    __forceinline SP(const SP& o) : ptr(nullptr), ctrl(nullptr) {
+        if (o.ctrl)
+            _InterlockedIncrement(&o.ctrl->uses);
+        ptr = o.ptr;
+        ctrl = o.ctrl;
+    }
+    __forceinline ~SP() {
+        RefBlock* c = ctrl;
+        if (c) {
+            if (_InterlockedExchangeAdd(&c->uses, -1) == 1) {
+                c->vtbl[0](c);
+                if (_InterlockedExchangeAdd(&c->weaks, -1) == 1)
+                    c->vtbl[1](c);
+            }
+        }
+    }
+};
+
+using Out = SP;
+
+struct Holder {
+    char* ptr;
+    void* (*deleter)(void*);
+
+    __forceinline Holder() {}
+    __forceinline Holder(char* p, void* (*d)(void*)) : ptr(p), deleter(d) {}
+    __forceinline ~Holder() {
+        if (deleter)
+            deleter(ptr);
+    }
+};
+
+}  // namespace
+
+extern "C" bool bnet_Logger_GoesToReport(unsigned int a, unsigned int b);  // 14128c1a0
+extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
+extern "C" bool bnet_Logger_IsMuted(unsigned int a, unsigned int b);  // 14128c360
+extern "C" bool bnet_Logger_IsStarted();  // 14128c380
+extern "C" void* bnet_DeleteObject_d7500(void* a1);  // 1412d7500
+extern "C" void bnet_Log_BDK_Internal(void* a, const char* fmt, ...);  // 1412d7c70
+extern "C" void bnet_ReportLog_bdk_internal(void* a, const char* fmt, ...);  // 1412d7cb0
+extern "C" char* bnet_MakeErrorResult_AndQueueCallback_da290(char* self, void* arg, Holder* h);  // 1412da290
+extern "C" unsigned long long bnet_GetGlobalContext();  // 1412fc5f0
+extern "C" bool bnet_Library_IsRunning();  // 1412fce70
+extern "C" Out* bnet_UserRegistry_Find(Out* out, unsigned long long key);  // 1413050d0
+extern "C" bool std_shared_ptr_ReleaseAndTest(SP* p);  // 141305bc0
+extern "C" void* bnet_Network_StartRequest(char* self, void* out, void* arg);  // 1413485b0
+extern "C" char* bnet_Mods_UpdateMediaRequest_ctor(void* mem, SP* sp, const char** mediaId, Holder* h);  // 141362ed0
+
+extern "C" unsigned int DAT_1420d5040;
+extern "C" void* (*DAT_143356368)(size_t);
+
+extern "C" char* sub_1412e4010(char* a1, unsigned long long a2, const char** a3, void* a4) {
+    if (!bnet_Library_IsRunning()) {
+        Holder h;
+        Holder* res = (*(Holder * (**)(void*, Holder*))(*(char**)a4 + 0x18))(a4, &h);
+        bnet_MakeErrorResult_AndQueueCallback_da290(a1, (void*)0x1000000000006ULL, res);
+    } else {
+        Holder h;
+        (*(Holder * (**)(void*, Holder*))(*(char**)a4 + 0x18))(a4, &h);
+        ((Struct_1412e4010_ptr*)h.ptr)->unk4B8 = a2;
+
+        Out sp;
+        bnet_UserRegistry_Find(&sp, a2);
+
+        if (std_shared_ptr_ReleaseAndTest(&SP(sp))) {
+            if (*a3 && **a3 != '\0') {
+                void* mem = g_bnet_ModDetails_dtor_pItem(0x23040);
+                char* obj = bnet_Mods_UpdateMediaRequest_ctor(mem, &SP(sp), a3, &h);
+                Holder h2(obj, &bnet_DeleteObject_d7500);
+                Struct_1412e4010_ctx* ctx = (Struct_1412e4010_ctx*)bnet_GetGlobalContext();
+                bnet_Network_StartRequest(ctx->unk1A70, a1, &h2);
+                if (h2.deleter)
+                    h2.deleter(h2.ptr);
+                h2.ptr = nullptr;
+                h2.deleter = nullptr;
+            } else {
+                if (!bnet_Logger_IsMuted(g_bnet_ResultFromCoreError_int, 4)) {
+                    if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_ResultFromCoreError_int) <= 4)
+                        bnet_Log_BDK_Internal((void*)4, "info.mediaId cannot be null or empty.");
+                    if (bnet_Logger_GoesToReport(4, g_bnet_ResultFromCoreError_int))
+                        bnet_ReportLog_bdk_internal((void*)4, "info.mediaId cannot be null or empty.");
+                }
+                bnet_MakeErrorResult_AndQueueCallback_da290(a1, (void*)0x1000000000001ULL, &h);
+            }
+        } else {
+            bnet_MakeErrorResult_AndQueueCallback_da290(a1, (void*)0x3000000000000ULL, &h);
+        }
+    }
+    return a1;
+}

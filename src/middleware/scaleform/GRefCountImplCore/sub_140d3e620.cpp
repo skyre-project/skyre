@@ -1,0 +1,127 @@
+// name: GFxMoviePreloadTask::GFxMoviePreloadTask  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.802, 5 matched callees agree; declared GFxMoviePreloadTask::GFxMoviePreloadTask(GFxMovieRoot *,GString const &,bool,bool))
+// locals: src: GUESS (confidence: medium) (named from their use)
+#include "types/GFxMovieDefImpl__BindTaskData.h"
+#include "types/GString__DataDesc.h"
+#include "types/GFxMovieDefImpl.h"
+#include "types/GFxMovieRoot.h"
+#include "types/GFxMoviePreloadTask.h"
+#include "types/GMemoryHeap.h"
+#include <intrin.h>
+#include "types/GFxLoadStates.h"
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140d3e620_ULL: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140d3e620_ULL {
+    unsigned char _pad_0[0x8];
+    unsigned char unk08[0x8];  // 08
+};
+}
+
+namespace {
+// Struct_140d3e620_p60: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140d3e620_p60 {
+    unsigned char _pad_0[0x28];
+    void* unk28;  // 28
+};
+static_assert(sizeof(Struct_140d3e620_p60) == 0x30, "Struct_140d3e620_p60 layout");
+}
+
+namespace {
+// Struct_140d3e620_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140d3e620_self {
+    void* unk00;                        // 00
+    unsigned int unk08;                 // 08
+    unsigned char _pad_C[0x4];
+    unsigned int unk10;                 // 10
+    unsigned int unk14;                 // 14
+    void* unk18;                        // 18
+    unsigned int unk20;                 // 20
+    unsigned char _pad_24[0x4];
+    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    unsigned long long unk30;           // 30
+    unsigned long long unk38;           // 38
+    unsigned long long unk40;           // 40
+    unsigned int unk48;                 // 48
+    unsigned char _pad_4C[0x4];
+};
+static_assert(sizeof(Struct_140d3e620_self) == 0x50, "Struct_140d3e620_self layout");
+}
+// sub_140d3e620: constructs a ref-counted resource object from a source record, allocates a 0x98 sub-object, optionally rewrites a .swf name to .gfx.
+extern "C" char DAT_1418ef390[];
+extern "C" char DAT_141a2aa40[];
+extern "C" char DAT_141a2ad28[];
+extern "C" char DAT_1417f7048[];
+extern "C" char DAT_1417f7050[];
+extern "C" GMemoryHeap* DAT_143275ae0;
+
+extern "C" unsigned long long* GString_ctor_fc640(unsigned long long* self, unsigned long long* src);  // 140cfc640
+extern "C" void GString_assign_fd1f0(unsigned long long* self, unsigned long long* src);  // 140cfd1f0
+extern "C" void BSFixedString_Set(unsigned long long* self, const char* str);  // 140cfd440
+extern "C" void GString_AppendString_fdd30(unsigned long long* self, const char* s, long long n);  // 140cfdd30
+extern "C" void GString_Clear(unsigned long long* s);  // 140cfe280
+extern "C" void GString_CompareNoCase();  // 140cfe2f0
+extern "C" void GString_ctor_fc9d0(unsigned long long* self);  // 140cfc9d0
+extern "C" GFxLoadStates* GFxLoadStates_ctor_f71d0(void* a, void* b, void* c, long long);  // 140df71d0
+extern "C" unsigned char StripFilenameFromPath(void* self);  // 140df2d50
+extern "C" void RefCountImpl_Release(void* p);  // 140cf3250
+
+extern "C" void* sub_140d3e620(GFxMoviePreloadTask* moviePreloadTask, GFxMovieRoot* src, void* url, bool stripped, bool quietOpen) {
+    Struct_140d3e620_self* self = (Struct_140d3e620_self*)moviePreloadTask;
+    GFxLoadStates* loadStates = 0;
+    self->unk10 = 0x20001;
+    self->unk00 = GRefCountImplCore_vftable;
+    self->unk08 = 1;
+    self->unk00 = DAT_141a2aa40;
+    self->unk14 = 0;
+    self->unk00 = DAT_141a2ad28;
+    self->unk18 = 0;
+    GString_ctor_fc9d0((unsigned long long*)&self->unk28);
+    GString_ctor_fc640(&self->unk30, (unsigned long long*)url);
+    GString_ctor_fc9d0(&self->unk38);
+    self->unk40 = 0;
+    self->unk48 = 0;
+    void* stateMemory = GMemory_pGlobalHeap->vtbl->Alloc_A(GMemory_pGlobalHeap, 0x98, 0);
+    if (stateMemory) {
+        Struct_140d3e620_p60* p60 = (Struct_140d3e620_p60*)(void*)src->pLevel0Def;
+        void* ploader = p60->unk28;
+        void* pstates = (*(void* (**)(void*))(src->unk10))(&src->unk10);
+        loadStates = GFxLoadStates_ctor_f71d0(stateMemory, ploader, pstates, 0);
+    }
+    void* unk18 = self->unk18;
+    if (unk18)
+        RefCountImpl_Release(unk18);
+    self->unk18 = loadStates;
+    unsigned v13 = (*(unsigned*)(unsigned int*)&((GFxMovieDefImpl__BindTaskData*)((char*)((GFxMovieDefImpl*)((void*)src->pLevel0Def))->pBindData))->LoadFlags & 0xfffffffcu) | 0x10000u;
+    self->unk20 = v13;
+    if (quietOpen) {
+        v13 |= 0x200000u;
+        self->unk20 = v13;
+    }
+    if ((void*)src->pLevel0Movie == 0) {
+        GString_Clear((unsigned long long*)&self->unk28);
+    } else {
+        GFxMovieDefImpl* p60 = (GFxMovieDefImpl*)((void*)src->pLevel0Def);
+        const char* v15 = (const char*)((void* (*)(GFxMovieDefImpl*))(*(const GFxMovieDefImpl_vtbl**)p60)->vfC)(p60);
+        BSFixedString_Set((unsigned long long*)&self->unk28, v15);
+        if (!StripFilenameFromPath(&self->unk28))
+            GString_Clear((unsigned long long*)&self->unk28);
+    }
+    if (stripped) {
+        unsigned long long v19;
+        GString_ctor_fc9d0(&v19);
+        const char* urlText = (const char*)(self->unk30 & ~3ULL);
+        unsigned long long urlLength = *(unsigned long long*)urlText & 0x7fffffffffffffffULL;
+        if (urlLength > 4 && ((int (*)(const char*, const char*))GString_CompareNoCase)(&urlText[urlLength + 8], DAT_1417f7048) == 0) {
+            GString_Clear(&v19);
+            GString_AppendString_fdd30(&v19,
+                                       ((GString__DataDesc*)(self->unk30 & ~3ULL))->Data,
+                                       (long long)(*(unsigned long long*)(self->unk30 & ~3ULL) & 0x7fffffffffffffffULL) - 4);
+            GString_AppendString_fdd30(&v19, DAT_1417f7050, -1LL);
+        }
+        GString_assign_fd1f0(&self->unk38, &v19);
+        if (_InterlockedExchangeAdd(&((GString__DataDesc*)(v19 & ~3ULL))->RefCount, -1) == 1)
+            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)(v19 & ~3ULL));
+    }
+    return moviePreloadTask;
+}

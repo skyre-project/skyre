@@ -1,0 +1,65 @@
+// name: Menu::InitializeChildMenu  // src: GUESS (confidence: low) (initializes the +0x48 sub-object, zeroes its +0x70 field, runs setup calls, then tail-calls a virtua)
+#include "types/LoadOrderBox.h"
+struct OfflineLoadOrder;
+
+namespace {
+// Struct_1415edcf0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1415edcf0_unk00 {
+    unsigned char _pad_0[0x88];
+    unsigned char unk88[0x8];  // 88  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1415edcf0_unk00) == 0x90, "Struct_1415edcf0_unk00 layout");
+}
+
+namespace {
+struct Struct_1415edcf0_subObj;
+}
+namespace {
+// Struct_1415edcf0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1415edcf0_self {
+    unsigned char _pad_0[0x48];
+    Struct_1415edcf0_subObj* unk48;  // 48
+};
+static_assert(sizeof(Struct_1415edcf0_self) == 0x50, "Struct_1415edcf0_self layout");
+}
+
+namespace {
+// Struct_1415edcf0_subObj_unk58: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_1415edcf0_subObj::unk58; class not known)
+struct Struct_1415edcf0_subObj_unk58 {
+    unsigned char _pad_0[0x70];
+    char* unk70;  // 70
+};
+static_assert(sizeof(Struct_1415edcf0_subObj_unk58) == 0x78, "Struct_1415edcf0_subObj_unk58 layout");
+}
+
+namespace {
+// Struct_1415edcf0_subObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1415edcf0_subObj {
+    Struct_1415edcf0_unk00* unk00;  // 00
+    unsigned char _pad_8[0x50];
+    Struct_1415edcf0_subObj_unk58* unk58;  // 58
+    unsigned char _pad_60[0x8];
+    void* unk68;                        // 68
+    int unk70;                          // 70
+    unsigned char _pad_74[0x4];
+};
+static_assert(sizeof(Struct_1415edcf0_subObj) == 0x78, "Struct_1415edcf0_subObj layout");
+}
+extern "C" void MenuList_ShowNoContentPlaceholder(OfflineLoadOrder* self);  // 1415e0c60
+extern "C" bool sub_1415e5bb0(void* self, void* arg);
+extern "C" void sub_141603c60(LoadOrderBox* s);
+
+// sub_1415edcf0: init chain on a1->+0x48 sub-object, then tail-jump via vtable +0xB0 on a1->+0x58->+0x70.
+extern "C" long long sub_1415edcf0(Struct_1415edcf0_self* self /* src: GUESS (medium) */) {
+    MenuList_ShowNoContentPlaceholder((OfflineLoadOrder*)self->unk48);  // MenuList::ShowNoContentPlaceholder
+    Struct_1415edcf0_subObj* subObj = self->unk48;  // src: GUESS (medium) sub-object at +0x48
+    LoadOrderBox* payload = (LoadOrderBox*)subObj->unk68;  // src: GUESS (low) value passed to sub_141603c60
+    subObj->unk70 = 0;
+    sub_141603c60(payload);
+    (*(void (**)(void*))(subObj->unk00)->unk88)(subObj);
+    sub_1415e5bb0(subObj->unk58, (void*)2);
+    sub_1415e5bb0(subObj->unk58, nullptr);
+    sub_1415e5bb0(subObj->unk58, (void*)3);
+    char* tailObj = subObj->unk58->unk70;  // src: GUESS (medium) object for the tail call
+    return (*(long long (**)(void*))(*(char**)tailObj + 0xB0))(tailObj);
+}

@@ -1,0 +1,79 @@
+// name: CursorMenu::SetCursorPosition  // src: GUESS (confidence: medium) (clamps X/Y into self+0x04/0x08, posts a mouse event, hides hardware cursor via ShowCursor)
+// sub_14117a640: sets clamped cursor coordinates, posts mouse event, and hides hardware cursor
+#include <windows.h>
+#include <intrin.h>
+#include <stdint.h>
+#include "types/InterfaceStrings.h"
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_14117a640_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14117a640_self {
+    unsigned char _pad_0[0x4];
+    float unk04;                        // 04
+    float unk08;                        // 08
+    float unk0C;                        // 0C
+    float unk10;                        // 10
+    float unk14;                        // 14
+    float unk18;                        // 18
+    unsigned char _pad_1C[0x10];
+    int unk2C;  // 2C
+};
+static_assert(sizeof(Struct_14117a640_self) == 0x30, "Struct_14117a640_self layout");
+}
+
+extern "C" void UIMessageQueue_AddScaleformEvent(void* sink /* src: GUESS (medium) */, void* event /* src: GUESS (medium) */);  // 14116eca0
+extern "C" char* sub_141172c40(char* self, int a, int b, float c, float d, float e, int f);
+
+extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" InterfaceStrings* DAT_1421a05c8;  // class: InterfaceStrings (src: COMMONLIB InterfaceStrings::Singleton; layout checked against the original constructor)
+extern "C" char* DAT_143210e30;
+
+namespace {
+
+struct TagScope {
+    unsigned old;
+    __forceinline TagScope(unsigned tag /* src: GUESS (medium) */) : old(core1_tlsAllocTag) {
+        core1_tlsAllocTag = tag;
+    }
+    __forceinline ~TagScope() {
+        core1_tlsAllocTag = old;
+    }
+};
+
+__forceinline float maxss(float a /* src: GUESS (low) */, float b /* src: GUESS (low) */) {
+    return _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(a), _mm_set_ss(b)));
+}
+
+}  // namespace
+
+extern "C" void sub_14117a640(Struct_14117a640_self* self /* src: GUESS (medium) */, float cursorX /* src: GUESS (medium) */, float cursorY /* src: GUESS (medium) */) {
+    TagScope scope(0x46);  // src: GUESS (low)
+
+    // clamp X against the stored bound, then store the result
+    float maxX = self->unk14;  // src: GUESS (low)
+    if (cursorX <= maxX) {
+        maxX = maxss(self->unk0C, cursorX);
+    }
+    self->unk04 = maxX;
+
+    // clamp Y against the stored bound, then store the result
+    float maxY = self->unk18;  // src: GUESS (low)
+    if (cursorY <= maxY) {
+        maxY = maxss(self->unk10, cursorY);
+    }
+    self->unk08 = maxY;
+
+    InterfaceStrings* eventSink = g_pInterfaceStrings;  // src: GUESS (medium)
+    char* event = sub_141172c40(g_BSInputDeviceManager_ctor_ptr, 1, 0, maxX, maxY, 0.0f, 0);  // src: GUESS (medium)
+    UIMessageQueue_AddScaleformEvent(&eventSink->cursorMenu, event);
+
+    // keep hiding the hardware cursor until ShowCursor reports it hidden
+    if (self->unk2C >= 0) {
+        int cursorCount;  // src: GUESS (medium)
+        do {
+            cursorCount = ShowCursor(0);
+            self->unk2C = cursorCount;
+        } while (cursorCount >= 0);
+    }
+}

@@ -1,0 +1,38 @@
+// name: bnet::ServerAddress::operator=_141383fd0  // src: GUESS (confidence: medium) (copy-assign two 0x220-stride sub-objects plus trailing fields; returns dest)
+// sub_141383fd0: copy-assign two 0x220-stride sub-objects plus trailing fields; returns dest.
+
+namespace {
+// Struct_141383fd0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141383fd0_a1 {
+    unsigned char _pad_0[0x220];
+    unsigned char unk220[0x220];        // 220  src: SHAPE (embedded object: address only)
+    unsigned short unk440;              // 440
+    unsigned char unk442;               // 442
+    unsigned char _pad_443[0x1];
+    unsigned int unk444;  // 444
+};
+static_assert(sizeof(Struct_141383fd0_a1) == 0x448, "Struct_141383fd0_a1 layout");
+}
+
+namespace {
+// Struct_141383fd0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141383fd0_a2 {
+    unsigned char _pad_0[0x220];
+    unsigned char unk220[0x220];        // 220  src: SHAPE (embedded object: address only)
+    unsigned short unk440;              // 440
+    unsigned char unk442;               // 442
+    unsigned char _pad_443[0x1];
+    unsigned int unk444;  // 444
+};
+static_assert(sizeof(Struct_141383fd0_a2) == 0x448, "Struct_141383fd0_a2 layout");
+}
+extern "C" void FixedStringW_FixedStringW_Copy_83ca0(void* dst, void* src);  // 141383ca0
+
+extern "C" void* sub_141383fd0(Struct_141383fd0_a1* a1, Struct_141383fd0_a2* a2) {
+    FixedStringW_FixedStringW_Copy_83ca0(a1, a2);
+    FixedStringW_FixedStringW_Copy_83ca0(&a1->unk220, &a2->unk220);
+    a1->unk440 = a2->unk440;
+    a1->unk442 = a2->unk442;
+    a1->unk444 = a2->unk444;
+    return a1;
+}

@@ -1,0 +1,58 @@
+// name: GString::AssignString  // src: SCALEFORM_SDK (called from a matched function 0.722; declared void GString::AssignString(GString::InitStruct const &,unsigned __int64))
+#include "types/GString__DataDesc.h"
+#include "types/GMemoryHeap.h"
+#include "types/GString__InitStruct.h"
+#include "types/Struct_140cfe3d0.h"
+#include <intrin.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140cfe010_buffer: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140cfe010_buffer {
+    long long unk00;                    // 00
+    int unk08;                          // 08
+    unsigned char unk0C[0x4];           // 0C  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140cfe010_buffer) == 0x10, "Struct_140cfe010_buffer layout");
+}
+extern "C" char* DAT_143275ae0;
+extern "C" long dword_1420CCE08;
+extern "C" char unk_1420CCE00[];
+
+extern "C" __int64 sub_140cfe010(Struct_140cfe3d0* handle /* src: GUESS (medium) */, GString__InitStruct* writer /* src: GUESS (low) */, __int64 size /* src: GUESS (medium) */) {
+    __int64 raw_value = handle->unk00;  // src: GUESS (high)
+    // low 2 bits of the handle are tag bits, the rest is the buffer pointer
+    unsigned __int64 base_ptr = (unsigned __int64)raw_value & ~3ULL;  // src: GUESS (high)
+    char* mem_mgr = 0;  // src: GUESS (medium)
+    int tag_bits = raw_value & 3;  // src: GUESS (high)
+    if (tag_bits) {
+        int tag_kind = tag_bits - 1;  // src: GUESS (medium)
+        if (tag_kind) {
+            if (tag_kind == 1)
+                mem_mgr = (char*)handle->unk08;
+        } else {
+            mem_mgr = (char*)(__int64)((GMemoryHeap*)GMemory_pGlobalHeap)->vtbl->GetAllocHeap((GMemoryHeap*)GMemory_pGlobalHeap, (__int64*)handle);
+        }
+    } else {
+        mem_mgr = GMemory_pGlobalHeap;
+    }
+    Struct_140cfe010_buffer* buffer;  // src: GUESS (medium)
+    if (size) {
+        // allocate a new string block: 0x10 header bytes plus the payload
+        buffer = (Struct_140cfe010_buffer*)(*(char* (**)(char*, __int64, int))(*(char**)mem_mgr + 0x50))(mem_mgr, size + 0x10, 0);
+        ((char*)buffer)[size + 0xC] = 0;
+        buffer->unk08 = 1;
+        buffer->unk00 = size;
+    } else {
+        // empty string uses the shared static buffer, bump its refcount
+        _InterlockedExchangeAdd(&dword_1420CCE08, 1);
+        buffer = (Struct_140cfe010_buffer*)unk_1420CCE00;
+    }
+    (*(void (**)(char*, char*, __int64))(*(char**)writer + 8))((char*)writer, (char*)&buffer->unk0C, size);
+    handle->unk00 = (__int64)buffer | (*(int*)handle & 3);
+    // drop the reference on the old block; free it if this was the last one
+    __int64 prev_refs = (unsigned int)_InterlockedExchangeAdd(&((GString__DataDesc*)base_ptr)->RefCount, -1);  // src: GUESS (medium)
+    if ((int)prev_refs == 1)
+        return ((__int64 (*)(GMemoryHeap*, unsigned __int64))((GMemoryHeap*)GMemory_pGlobalHeap)->vtbl->Free)((GMemoryHeap*)GMemory_pGlobalHeap, base_ptr);
+    return prev_refs;  // src: GUESS (low)
+}

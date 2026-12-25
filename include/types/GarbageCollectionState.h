@@ -1,0 +1,80 @@
+// name: GarbageCollectionState  // src: GUESS (confidence: medium) (Haiku naming from its users' functions and variables); placeholder was Struct_14064e070
+// GarbageCollectionState -- a plain struct, found by its use: the same objects reach
+// variables of 9 functions; fields as the code accesses
+// them (unk<offset>), sizeof is the known prefix.
+// src: SHAPE (access shapes of 9 functions, 13 unified variables; no class identity)
+// First generated from CommonLib-based layout data; hand-maintained since
+#pragma once
+#include <stddef.h>
+#include <stdint.h>
+#include "types/_nested.h"
+
+
+struct GarbageCollectionState {
+    uint32_t lockWord;                        // 00  std::uint32_t  // src: GUESS (confidence: medium) +0x0 (old: unk00)
+    int32_t unk04;                            // 04  std::int32_t
+    void* unk08;                              // 08
+    uint32_t unk10;                           // 10  std::uint32_t
+    unsigned char _pad_14[0x4];
+    uint32_t unk18;                           // 18  std::uint32_t
+    unsigned char _pad_1C[0x4];
+    void* unk20;                              // 20
+    uint32_t unk28;                           // 28  std::uint32_t
+    unsigned char _pad_2C[0x4];
+    uint32_t unk30;                           // 30  std::uint32_t
+    unsigned char _pad_34[0x4];
+    void* unk38;                              // 38
+    unsigned char _pad_40[0x8];
+    uint32_t unk48;                           // 48  std::uint32_t
+    unsigned char _pad_4C[0x4];
+    void* unk50;                              // 50
+    uint32_t unk58;                           // 58  std::uint32_t
+    unsigned char _pad_5C[0x4];
+    uint32_t unk60;                           // 60  std::uint32_t
+    unsigned char _pad_64[0x4];
+    void* unk68;                              // 68
+    unsigned char _pad_70[0x8];
+    uint32_t unk78;                           // 78  std::uint32_t
+    unsigned char _pad_7C[0x4];
+    void* unk80;                              // 80
+    unsigned char _pad_88[0x8];
+    uint32_t unk90;                           // 90  std::uint32_t
+    unsigned char _pad_94[0x4];
+    void* unk98;                              // 98
+    unsigned char _pad_A0[0x8];
+    uint32_t unkA8;                           // A8  std::uint32_t
+    unsigned char _pad_AC[0x4];
+    void* unkB0;                              // B0
+    unsigned char _pad_B8[0x8];
+    uint32_t unkC0;                           // C0  std::uint32_t
+    unsigned char _pad_C4[0x4];
+    void* unkC8;                              // C8
+    unsigned char _pad_D0[0x8];
+    uint32_t unkD8;                           // D8  std::uint32_t
+    unsigned char _pad_DC[0x4];
+};
+
+static_assert(sizeof(GarbageCollectionState) == 0xE0, "GarbageCollectionState layout");
+static_assert(offsetof(GarbageCollectionState, lockWord) == 0x00, "GarbageCollectionState layout");
+static_assert(offsetof(GarbageCollectionState, unk04) == 0x04, "GarbageCollectionState layout");
+static_assert(offsetof(GarbageCollectionState, unk08) == 0x08, "GarbageCollectionState layout");
+static_assert(offsetof(GarbageCollectionState, unk10) == 0x10, "GarbageCollectionState layout");
+static_assert(offsetof(GarbageCollectionState, unk18) == 0x18, "GarbageCollectionState layout");
+static_assert(offsetof(GarbageCollectionState, unk20) == 0x20, "GarbageCollectionState layout");
+static_assert(offsetof(GarbageCollectionState, unk28) == 0x28, "GarbageCollectionState layout");
+static_assert(offsetof(GarbageCollectionState, unk30) == 0x30, "GarbageCollectionState layout");
+static_assert(offsetof(GarbageCollectionState, unk38) == 0x38, "GarbageCollectionState layout");
+static_assert(offsetof(GarbageCollectionState, unk48) == 0x48, "GarbageCollectionState layout");
+static_assert(offsetof(GarbageCollectionState, unk50) == 0x50, "GarbageCollectionState layout");
+static_assert(offsetof(GarbageCollectionState, unk58) == 0x58, "GarbageCollectionState layout");
+static_assert(offsetof(GarbageCollectionState, unk60) == 0x60, "GarbageCollectionState layout");
+static_assert(offsetof(GarbageCollectionState, unk68) == 0x68, "GarbageCollectionState layout");
+static_assert(offsetof(GarbageCollectionState, unk78) == 0x78, "GarbageCollectionState layout");
+static_assert(offsetof(GarbageCollectionState, unk80) == 0x80, "GarbageCollectionState layout");
+static_assert(offsetof(GarbageCollectionState, unk90) == 0x90, "GarbageCollectionState layout");
+static_assert(offsetof(GarbageCollectionState, unk98) == 0x98, "GarbageCollectionState layout");
+static_assert(offsetof(GarbageCollectionState, unkA8) == 0xA8, "GarbageCollectionState layout");
+static_assert(offsetof(GarbageCollectionState, unkB0) == 0xB0, "GarbageCollectionState layout");
+static_assert(offsetof(GarbageCollectionState, unkC0) == 0xC0, "GarbageCollectionState layout");
+static_assert(offsetof(GarbageCollectionState, unkC8) == 0xC8, "GarbageCollectionState layout");
+static_assert(offsetof(GarbageCollectionState, unkD8) == 0xD8, "GarbageCollectionState layout");

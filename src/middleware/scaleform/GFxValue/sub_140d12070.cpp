@@ -1,0 +1,25 @@
+// name: GHashSetBase<GHashNode<GASString,GASMember>>::CheckExpand  // src: GUESS (confidence: medium) (makes the table when there is none and larger when it is more than 4/5 full)
+// sub_140d12070: Scaleform hash table load-factor check and resize
+#include <stdint.h>
+
+namespace {
+// Struct_140d12070_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140d12070_table {
+    unsigned long long unk00;           // 00
+    unsigned long long unk08;           // 08
+};
+static_assert(sizeof(Struct_140d12070_table) == 0x10, "Struct_140d12070_table layout");
+}
+
+extern "C" void* sub_140d14ee0(long long* a1, long long a2, unsigned long long a3);
+
+extern "C" unsigned long long sub_140d12070(long long* a1, long long a2) {
+    Struct_140d12070_table* table = (Struct_140d12070_table*)*a1;
+    if (!table)
+        return (unsigned long long)sub_140d14ee0(a1, a2, 8);
+    unsigned long long mask = table->unk08;
+    unsigned long long count = table->unk00;
+    if (5 * count > 4 * mask + 4)
+        return (unsigned long long)sub_140d14ee0(a1, a2, 2 * mask + 2);
+    return count;
+}

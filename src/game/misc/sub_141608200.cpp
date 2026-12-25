@@ -1,0 +1,56 @@
+// name: ResolveNamedObjectAtPosition  // src: GUESS (confidence: low) (sums position up the +0x30 parent chain, looks up a name via global manager, swaps result into +0xD8)
+// Walks the +0x30 offset chain, calls sub_1411815b0 with the accumulated position, swaps the result into +0xD8 and calls its vtable slot 0xD0.
+#include "types/UIDisplayNode.h"
+#include "types/UI_Text2.h"
+#include "types/DebugText.h"
+#include "global_names.h"  // global names
+struct DebugText;
+
+namespace {
+// Struct_141608200_nameObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141608200_nameObj {
+    char* unk00;  // 00
+    unsigned char _pad_8[0x10];
+    unsigned long long unk18;  // 18
+};
+static_assert(sizeof(Struct_141608200_nameObj) == 0x20, "Struct_141608200_nameObj layout");
+}
+extern "C" DebugText* CreateTextField_815b0(void* mgr, void* name, void* pos, void* ext);  // 1411815b0
+extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
+extern "C" char DAT_14369ade0[];
+
+extern "C" void sub_141608200(UI_Text2* self) {
+    if (self->unk68) {
+        UIDisplayNode* node = self->button3;  // src: GUESS (medium) walks parent/child chain
+        float posX = self->left;  // src: GUESS (low) accumulated x
+        float posY = self->top;  // src: GUESS (low) accumulated y
+        float posZ = self->right;  // src: GUESS (low) accumulated z
+        float posW = self->bottom;  // src: GUESS (low) accumulated w
+        float pos[4];  // src: GUESS (medium) position vector passed to the lookup
+        pos[0] = posX;
+        pos[1] = posY;
+        pos[2] = posZ;
+        pos[3] = posW;
+        for (; node; node = node->parent) {
+            posX = posX + node->unk0C;
+            posZ = posZ + node->unk0C;
+            posY = posY + node->unk10;
+            posW = posW + node->unk10;
+        }
+        pos[0] = posX;
+        pos[1] = posY;
+        pos[2] = posZ;
+        pos[3] = posW;
+        Struct_141608200_nameObj* nameObj = (Struct_141608200_nameObj*)((((char*)self)[0xE0] != 0) ? ((char*)&self->unk78) : ((char*)&self->unk58));  // src: GUESS (low) picks one of two name holders
+        if (nameObj->unk18 >= 0x10u)  // long strings are stored behind a pointer
+            nameObj = (Struct_141608200_nameObj*)nameObj->unk00;
+        DebugText* result = CreateTextField_815b0((*(char**)g_pGFxDrawTextManager), nameObj, pos, &self->unk98);  // src: GUESS (low) lookup result
+        DebugText* oldObj = self->debugText;  // src: GUESS (medium) previously held object
+        DebugText* newObj = result;  // src: GUESS (medium) new object to store
+        if (oldObj)
+            GRefCountNTSImpl_Release(oldObj);
+        self->debugText = newObj;
+        if (newObj)
+            (*(void (**)(void*, void*))(*(char**)newObj + 0xD0))(newObj, &self->unkD0);
+    }
+}

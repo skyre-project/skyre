@@ -1,0 +1,113 @@
+// name: GFxIMEManager::BroadcastSetCurrentInputLanguage  // src: SCALEFORM_SDK (slot 10 of vtable 141a389d0 = GFxIMEManager (sf_vdecls.csv: slot count, pure / implemented pattern and inline bodies agree with the GFx 3.3.94 headers), declared by GFxIMEManager)
+// locals: src: GUESS (confidence: medium) (named from their use)
+#include "types/Struct_140dd3dc0.h"
+#include "types/Struct_140d4aca0.h"
+#include "types/GFxIMEManager.h"
+#include <windows.h>
+
+namespace {
+// Struct_140dd41b0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140dd41b0_unk00 {
+    unsigned char _pad_0[0x58];
+    char* unk58;  // 58
+    unsigned char _pad_60[0x24B0];
+    unsigned char unk2510[0x8];  // 2510  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140dd41b0_unk00) == 0x2518, "Struct_140dd41b0_unk00 layout");
+}
+
+namespace {
+// Struct_140dd41b0_unkF0: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140dd41b0_unkF0 {
+    unsigned char _pad_0[0x4F8];
+    void* unk4F8;  // 4F8
+};
+static_assert(sizeof(Struct_140dd41b0_unkF0) == 0x500, "Struct_140dd41b0_unkF0 layout");
+}
+
+namespace {
+// Struct_140dd41b0_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140dd41b0_v4 {
+    unsigned char _pad_0[0xF0];
+    Struct_140dd41b0_unkF0* unkF0;  // F0
+};
+static_assert(sizeof(Struct_140dd41b0_v4) == 0xF8, "Struct_140dd41b0_v4 layout");
+}
+
+namespace {
+// Struct_140dd41b0_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140dd41b0_v6 {
+    unsigned char _pad_0[0x10];
+    int unk10;  // 10
+};
+static_assert(sizeof(Struct_140dd41b0_v6) == 0x14, "Struct_140dd41b0_v6 layout");
+}
+
+namespace {
+// Struct_140dd41b0_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140dd41b0_v9 {
+    unsigned char _pad_0[0x8];
+    int unk08;  // 08
+};
+static_assert(sizeof(Struct_140dd41b0_v9) == 0xC, "Struct_140dd41b0_v9 layout");
+}
+struct Obj;
+struct Vec {
+    char* data;
+    long long n;
+    long long cap;
+};
+extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
+extern "C" void* GASValue_ctor_0b700(char* p1, char* p2);  // 140d0b700
+extern "C" void GASValue_dtor(char* a);  // 140d0be30
+extern "C" void* GASStringManager_CreateStringNode_09c80(void* a, void* b);  // 140d09c80
+extern "C" void GArrayDataBase_GASValue_ResizeNoConstruct(void* a, void* b, unsigned long long);  // 140d65850
+extern "C" long long GArray_GASValue_2_GArrayDefaultPolicy_dtor(void* p);  // 140d3f180
+extern "C" void* GFxMovieRoot_ActionQueueType_InsertEntry(void* a, unsigned int n);  // 140d4aca0
+extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
+extern "C" void GArray_GASValue_assign(void* a, void* b);  // 140d5afc0
+extern "C" void sub_140dd5880(char* a1);
+// sub_140dd41b0: build a 0x48-byte refcounted record from a1+0x18 chain and release temp
+extern "C" long long sub_140dd41b0(GFxIMEManager* self, void* string) {
+    Struct_140dd3dc0* impl = (Struct_140dd3dc0*)self->pImpl;
+    Vec vec;
+    vec.cap = 0;
+    vec.data = 0;
+    vec.n = 0;
+    alignas(8) unsigned char v16_ff[0x20];  // frame_fix: retail frame object v16 (v16,v17), class 20
+    typedef char v16_ff_t[8];
+    v16_ff_t& v16 = *reinterpret_cast<v16_ff_t*>(v16_ff + 0x0);
+    typedef long long v17_ff_t;
+    v17_ff_t& copy = *reinterpret_cast<v17_ff_t*>(v16_ff + 0x8);
+    if (impl->unk00) {
+        char* o = ((Struct_140dd41b0_unk00*)impl->unk00)->unk58;
+        Struct_140dd41b0_v4* environment = (Struct_140dd41b0_v4*)(*(void* (**)(void*))(*(char**)o + 0xe0))(o);
+        void* stringNode = GASStringManager_CreateStringNode_09c80(environment->unkF0->unk4F8, string);
+        v16[0] = 5;
+        copy = (long long)stringNode;
+        Struct_140dd41b0_v6* object = (Struct_140dd41b0_v6*)stringNode;
+        object->unk10 += 2;
+        GArrayDataBase_GASValue_ResizeNoConstruct(&vec, &vec, 1);
+        GASValue_ctor_0b700((char*)vec.data - 0x20 + (vec.n << 5), v16);
+        GASValue_dtor(v16);
+        Struct_140d4aca0* actionEntry = (Struct_140d4aca0*)GFxMovieRoot_ActionQueueType_InsertEntry(((Struct_140dd41b0_unk00*)impl->unk00)->unk2510, 4);
+        Struct_140d4aca0* actionData = actionEntry;
+        Struct_140dd41b0_v9* unk58 = (Struct_140dd41b0_v9*)((Struct_140dd41b0_unk00*)impl->unk00)->unk58;
+        actionEntry->unk08 = 4;
+        if (unk58)
+            ++unk58->unk08;
+        void* unk10 = actionEntry->unk10;
+        if (unk10)
+            GRefCountNTSImpl_Release(unk10);
+        actionData->unk10 = unk58;
+        void* unk18 = actionData->unk18;
+        if (unk18)
+            GRefCountNTSImpl_Release(unk18);
+        actionData->unk18 = 0;
+        actionData->unk48 = (void*)sub_140dd5880;
+        GArray_GASValue_assign(&actionData->unk50, &vec);
+        if ((object->unk10)-- == 1)
+            GASStringNode_ReleaseNode((Obj*)object);
+    }
+    return GArray_GASValue_2_GArrayDefaultPolicy_dtor(&vec);
+}

@@ -1,0 +1,297 @@
+// name: CombatBehaviorThread::UpdateCombatState  // src: GUESS (confidence: medium) (switches on combat state nibble, uses timers array, calls CombatAnimation::ConstructAndExecute and A)
+// sub_14055e200: updates actor combat/package timer state and resolves target/actor handles from TLS +0x6A0
+#include "types/Actor.h"
+#include "types/CombatAimController.h"
+#include "types/Struct_14055e200.h"
+#include "types/Struct_14055d960.h"
+#include "types/NiRefObject.h"
+#include <intrin.h>
+#include <stdint.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_14055e200_get_ctx_base: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_14055e200_get_ctx_base {
+    unsigned char _pad_0[0x158];
+    char* unk158;  // 158
+};
+static_assert(sizeof(Struct_14055e200_get_ctx_base) == 0x160, "Struct_14055e200_get_ctx_base layout");
+}
+
+namespace {
+// Struct_14055e200_get_ctx_p1: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_14055e200_get_ctx_p1 {
+    unsigned char _pad_0[0x20];
+    char* unk20;  // 20
+};
+static_assert(sizeof(Struct_14055e200_get_ctx_p1) == 0x28, "Struct_14055e200_get_ctx_p1 layout");
+}
+
+namespace {
+// Struct_14055e200_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_14055e200_unk00 {
+    unsigned char _pad_0[0x38];
+    unsigned char unk38[0x8];  // 38  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_14055e200_unk00) == 0x40, "Struct_14055e200_unk00 layout");
+}
+
+namespace {
+// Struct_14055e200_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14055e200_target {
+    unsigned char _pad_0[0xC8];
+    unsigned int unkC8;  // C8
+};
+static_assert(sizeof(Struct_14055e200_target) == 0xCC, "Struct_14055e200_target layout");
+}
+
+namespace {
+struct Struct_14055e200_d1;
+}
+
+namespace {
+// Struct_14055e200_ctx1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14055e200_ctx1 {
+    unsigned char _pad_0[0x8];
+    Struct_14055e200_d1* unk08;  // 08
+};
+static_assert(sizeof(Struct_14055e200_ctx1) == 0x10, "Struct_14055e200_ctx1 layout");
+}
+
+namespace {
+// Struct_14055e200_d1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14055e200_d1 {
+    unsigned char _pad_0[0x7];
+    unsigned char unk07;  // 07
+};
+static_assert(sizeof(Struct_14055e200_d1) == 0x8, "Struct_14055e200_d1 layout");
+}
+
+namespace {
+// Struct_14055e200_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_14055e200_ctx {
+    unsigned char _pad_0[0x28];
+    unsigned int unk28;  // 28
+    unsigned char _pad_2C[0x9C];
+    unsigned int unkC8;  // C8
+    unsigned char _pad_CC[0x4];
+    Struct_14055e200_target* unkD0;  // D0
+};
+static_assert(sizeof(Struct_14055e200_ctx) == 0xD8, "Struct_14055e200_ctx layout");
+}
+
+namespace {
+// Struct_14055e200_ctx2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_14055e200_ctx2 {
+    unsigned char _pad_0[0x2C];
+    unsigned int unk2C;  // 2C
+    unsigned char _pad_30[0x98];
+    unsigned int unkC8;  // C8
+    unsigned char _pad_CC[0xC];
+    void* unkD8;  // D8
+};
+static_assert(sizeof(Struct_14055e200_ctx2) == 0xE0, "Struct_14055e200_ctx2 layout");
+}
+
+extern "C" __declspec(thread) char* tls_6a0;
+
+extern "C" float DAT_1420a1bd0;
+extern "C" float DAT_1420a1be8;
+extern "C" float DAT_14324430c;
+extern "C" void* DAT_1432543f0;
+
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
+extern "C" void sub_14055d960(void* a);
+extern "C" void CombatBehaviorRangedAttack_Exit(void* a);  // 14055dc90
+extern "C" Struct_14055d960* sub_14055f610();
+extern "C" bool sub_14080ba70(char* a);
+extern "C" void CombatProjectileAimController_UpdateAimPoint(char* a);  // 14080c230
+extern "C" unsigned char CombatAnimation_ConstructAndExecute_0e4c0(char* a1, int a2);  // 14080e4c0
+extern "C" unsigned char CombatDialogueManager_StartDialogue_16f90(void* param_1, long long param_2, unsigned param_3, unsigned param_4, unsigned char param_5);  // 140816f90
+extern "C" void CombatBehaviorThread_Ascend(char* a);  // 140872fa0
+extern "C" float sub_1408f3410(char* a1, char* a2);
+
+namespace {
+
+struct HandlePair {
+    unsigned h;
+    char* p;
+};
+
+struct RefGuard {
+    char* ref;
+    char* ptr;
+
+    __forceinline RefGuard() : ref(nullptr), ptr(nullptr) {}
+
+    __forceinline ~RefGuard() {
+        if (ref) {
+            char* rcObj = ref + 0x20;
+            if (((_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)rcObj)->_refCount, -1) - 1) & 0x3FF) == 0) {
+                ((NiRefObject*)rcObj)->DeleteThis();
+            }
+        }
+    }
+};
+
+__forceinline char* get_ctx() {
+    Struct_14055e200_get_ctx_base* base = (Struct_14055e200_get_ctx_base*)tls_6a0;
+    Struct_14055e200_get_ctx_p1* p1 = (Struct_14055e200_get_ctx_p1*)base->unk158;
+    return p1->unk20;
+}
+
+}  // namespace
+
+extern "C" void sub_14055e200(float* timers /* src: GUESS (low) */) {
+    Struct_14055e200_ctx* ctx = (Struct_14055e200_ctx*)get_ctx();  // src: GUESS (medium)
+    Struct_14055e200_target* target;  // src: GUESS (medium)
+    unsigned targetHandle;  // src: GUESS (medium)
+    if (ctx->unkC8) {
+        target = ctx->unkD0;
+        targetHandle = 0;
+    } else {
+        targetHandle = ctx->unk28;
+        target = nullptr;
+    }
+
+    HandlePair targetPair;  // src: GUESS (medium)
+    targetPair.h = targetHandle;
+    targetPair.p = (char*)target;
+
+    RefGuard targetGuard;  // src: GUESS (medium)
+    if (targetHandle) {
+        BSPointerHandleManagerInterface_GetSmartPointer_676c0(&targetPair.h, &targetGuard.ref);
+        target = (Struct_14055e200_target*)targetGuard.ref;
+    }
+    targetGuard.ptr = (char*)target;
+
+    uint32_t combatState = target->unkC8 >> 28;  // src: GUESS (medium)
+    if (combatState == 0 || combatState == 0xD) {
+        CombatBehaviorThread_Ascend(tls_6a0);
+        return;
+    }
+
+    float timeout = timers[1];  // src: GUESS (medium)
+    if (timeout != 0.0f) {
+        float now = AITimer_fTimer;  // src: GUESS (medium)
+        if (now - timers[2] > fCombatRangedAttackMaximumHoldTime) {
+            Struct_14055d960* p = sub_14055f610();
+            CombatBehaviorRangedAttack_Exit(p);
+            timers[1] = 0.0f;
+            return;
+        }
+        if (now - timers[0] > timeout) {
+            Struct_14055d960* targetSlot = sub_14055f610();  // src: GUESS (medium)
+            Struct_14055e200_ctx1* ctx1 = (Struct_14055e200_ctx1*)get_ctx();  // src: GUESS (low)
+            Struct_14055e200_d1* d1 = ctx1->unk08;  // src: GUESS (low)
+            if (d1->unk07 == 0) {
+                timers[0] = now;
+                timers[1] = 0.25f;
+                return;
+            }
+            if (targetSlot->unk00) {
+                if (!sub_14080ba70((char*)targetSlot->unk00)) {
+                    timers[0] = AITimer_fTimer;
+                    timers[1] = 0.25f;
+                    return;
+                }
+                Struct_14055e200* v13 = targetSlot->unk00;  // src: GUESS (low)
+                if (v13) {
+                    Struct_14055e200_ctx2* ctx2 = (Struct_14055e200_ctx2*)get_ctx();  // src: GUESS (low)
+                    char* p15;  // src: GUESS (low)
+                    unsigned h16;  // src: GUESS (low)
+                    if (ctx2->unkC8) {
+                        p15 = (char*)ctx2->unkD8;
+                        h16 = 0;
+                    } else {
+                        h16 = ctx2->unk2C;
+                        p15 = nullptr;
+                    }
+                    HandlePair hp1;
+                    hp1.h = h16;
+                    hp1.p = p15;
+                    bool ok;
+                    {
+                        RefGuard g1;
+                        if (h16) {
+                            BSPointerHandleManagerInterface_GetSmartPointer_676c0(&hp1.h, &g1.ref);
+                            g1.ptr = g1.ref;
+                            v13 = targetSlot->unk00;
+                        } else {
+                            g1.ptr = p15;
+                        }
+                        typedef bool (*VFunc38)(char*, float);
+                        ok = ((VFunc38)(*(const CombatAimController_vtbl**)((char*)v13))->CheckAim_7)((char*)v13, fCombatRangedProjectileFiringArc);
+                    }
+                    if (!ok) {
+                        timers[0] = AITimer_fTimer;
+                        timers[1] = 0.25f;
+                        return;
+                    }
+                }
+            }
+
+            Struct_14055e200_ctx* ctx3 = (Struct_14055e200_ctx*)get_ctx();  // src: GUESS (low)
+            char* p20;  // src: GUESS (low)
+            unsigned h21;  // src: GUESS (low)
+            if (ctx3->unkC8) {
+                p20 = (char*)ctx3->unkD0;
+                h21 = 0;
+            } else {
+                h21 = ctx3->unk28;
+                p20 = nullptr;
+            }
+            HandlePair hp2;
+            hp2.h = h21;
+            hp2.p = p20;
+            unsigned char actionOk;  // src: GUESS (low)
+            {
+                RefGuard g2;
+                if (h21) {
+                    BSPointerHandleManagerInterface_GetSmartPointer_676c0(&hp2.h, &g2.ref);
+                    p20 = g2.ref;
+                }
+                g2.ptr = p20;
+                actionOk = CombatAnimation_ConstructAndExecute_0e4c0(p20, 6);
+                if (actionOk && targetSlot->unk00) {
+                    CombatProjectileAimController_UpdateAimPoint((char*)targetSlot->unk00);
+                }
+            }
+            if (actionOk) {
+                CombatDialogueManager_StartDialogue_16f90(pCombatDialogueManager, (long long)get_ctx(), 3, 0x1A, 0);
+                timers[1] = 0.0f;
+            } else {
+                timers[0] = AITimer_fTimer;
+                timers[1] = 0.25f;
+            }
+        }
+    } else if (combatState == 0xA) {
+        Struct_14055d960* p = sub_14055f610();
+        sub_14055d960(p);
+        Struct_14055e200_ctx2* ctx4 = (Struct_14055e200_ctx2*)get_ctx();  // src: GUESS (low)
+        Actor* p26;  // src: GUESS (low) [retyped p26 -> Actor: GUESS (confidence: medium), read off the code]
+        unsigned h27;  // src: GUESS (low)
+        if (ctx4->unkC8) {
+            p26 = (Actor*)ctx4->unkD8;
+            h27 = 0;
+        } else {
+            h27 = ctx4->unk2C;
+            p26 = nullptr;
+        }
+        HandlePair hp3;
+        hp3.h = h27;
+        hp3.p = (char*)p26;
+        RefGuard g3;
+        if (h27) {
+            BSPointerHandleManagerInterface_GetSmartPointer_676c0(&hp3.h, &g3.ref);
+            p26 = (Actor*)g3.ref;
+            g3.ptr = g3.ref;
+        } else {
+            g3.ptr = (char*)p26;
+        }
+        float v28 = sub_1408f3410((char*)target, (char*)p26);  // src: GUESS (low)
+        timers[0] = AITimer_fTimer;
+        timers[1] = v28;
+        timers[2] = AITimer_fTimer;
+    }
+}

@@ -1,0 +1,19 @@
+// name: bnet_std::Functional::CopyableCallable::Call_14133a900  // src: EXE (RTTI: vtable slot 1 of bnet_std::detail::FunctionImpl<>::CopyableCallable<> and 1 more)
+
+namespace {
+// Struct_14133a900_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14133a900_self {
+    unsigned char _pad_0[0x8];
+    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_14133a900_self) == 0x10, "Struct_14133a900_self layout");
+}
+extern "C" void* bnet_CallbackParams_ctor_81040(void* buf, void* a2);  // 141281040
+extern "C" void* BSPlatform_BSUserContent_ProcessResponseBatch(void* self, void* v);  // 14132fdb0
+
+// Forwards a2 through a 1112-byte scratch buffer into sub_14132fdb0 on this+8.
+extern "C" void* sub_14133a900(Struct_14133a900_self* self, void* a2) {
+    char buf[1112];
+    void* v = bnet_CallbackParams_ctor_81040(buf, a2);
+    return BSPlatform_BSUserContent_ProcessResponseBatch(&self->unk08, v);
+}

@@ -1,0 +1,55 @@
+// name: hkpWorldCallbackUtil::fireActionRemoved  // src: HAVOK_SDK (called from a matched function 0.715; the same declaration in the 2010.2.0-r1 x86 libraries; declared static void hkpWorldCallbackUtil::fireActionRemoved(hkpWorld *,hkpAction *))
+// sub_140b69ea0 -- remove-all-callbacks: same shape as sub_140b69d40 but calls
+// vtbl[2](entry, arg) inside the "TtactRemCb" profiler markers, then compacts nulls.
+#include "types/hkpAction.h"
+#include "types/ahkpWorld.h"
+#include <intrin.h>
+#include "types/hkpActionListener.h"
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_tt_mark_tls_4: the fields this code uses; src: SHAPE (3 accesses, class not known)
+struct Struct_tt_mark_tls_4 {
+    unsigned char _pad_0[0x8];
+    void** unk08;  // 08
+    unsigned char _pad_10[0x8];
+    void** unk18;  // 18
+};
+}
+
+extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long index);
+extern "C" unsigned int DAT_14325a8e0;
+extern "C" char DAT_1419c09c0[];
+
+namespace {
+__forceinline void tt_mark(const char* name) {
+    char* tls = (char*)TlsGetValue(hkMonitorStream_m_instance);
+    void** cur = ((Struct_tt_mark_tls_4*)tls)->unk08;
+    if (cur < ((Struct_tt_mark_tls_4*)tls)->unk18) {
+        cur[0] = (void*)name;
+        *(int*)(cur + 1) = __rdtsc();
+        ((Struct_tt_mark_tls_4*)tls)->unk08 = cur + 2;
+    }
+}
+}
+
+extern "C" void sub_140b69ea0(ahkpWorld* self, hkpAction* arg) {
+    int n = self->actionListeners.size;
+    for (int i = n - 1; i >= 0; --i) {
+        hkpActionListener* entry = ((hkpActionListener**)self->actionListeners.data)[i];
+        if (entry != nullptr) {
+            tt_mark("TtactRemCb");
+            ((void (*)(hkpActionListener*, hkpAction*))((void**)entry->__vftable)[2])(entry, arg);
+            tt_mark(str_Et);
+        }
+    }
+    int idx = self->actionListeners.size - 1;
+    for (; idx >= 0; --idx) {
+        hkpActionListener** p = (hkpActionListener**)self->actionListeners.data + idx;
+        if (*p == nullptr) {
+            self->actionListeners.size -= 1;
+            int cnt = self->actionListeners.size - idx;
+            for (int k = 0; k < cnt; ++k) p[k] = p[k + 1];
+        }
+    }
+}

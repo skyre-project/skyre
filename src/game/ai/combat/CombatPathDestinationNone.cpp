@@ -1,0 +1,25 @@
+// CombatPathDestinationNone: the methods of the class, one per function of the original (docs/code-layout.md).
+// Layout: types/CombatPathDestinationNone.h
+#include "types/CombatPathDestinationNone.h"
+#include "types/CombatPathT.h"
+namespace {
+// Struct_1408db820_r: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1408db820_r {
+    unsigned char _pad_0[0x82];
+    char unk82;  // 82
+    unsigned char _pad_83[0x81];
+    char unk104;  // 104
+    unsigned char _pad_105[0x3];
+};
+static_assert(sizeof(Struct_1408db820_r) == 0x108, "Struct_1408db820_r layout");
+}
+
+// sub_1408db820  name: CombatPathDestinationNone::SetupRequest  // src: FO4_PDB (order: between 1408db7e0 and 1408db940; bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 41, here 34)
+// Virtual call slot 0x28 on a2; if result+0x104 bit0 is clear, set bit1 of result+0x82.
+void* CombatPathDestinationNone::SetupRequest(CombatPathT* a2 /* src: GUESS (medium) */) {
+    SKD_FN(1408db820);
+    Struct_1408db820_r* r /* src: GUESS (low) */ = (Struct_1408db820_r*)a2->GetRequest();
+    if (!(r->unk104 & 1))
+        r->unk82 |= 2;
+    return r;
+}

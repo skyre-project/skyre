@@ -1,0 +1,44 @@
+// name: GRectPacker::~GRectPacker_140e2c480  // src: GUESS (confidence: low) (frees the three paged lists and the list of packed rectangles)
+// Releases owned sub-objects through the global vtable (+0x60), zeroes the list fields, then tail-releases a1[1].
+#include "types/GMemoryHeap.h"
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140e2c480_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140e2c480_a1 {
+    unsigned char _pad_0[0x8];
+    void* unk08;  // 08
+    unsigned char _pad_10[0x10];
+    long long unk20;                    // 20
+    long long unk28;                    // 28
+    long long unk30;                    // 30
+    void* unk38;                        // 38
+    void* unk40;                        // 40
+    unsigned char _pad_48[0x10];
+    void* unk58;  // 58
+};
+static_assert(sizeof(Struct_140e2c480_a1) == 0x60, "Struct_140e2c480_a1 layout");
+}
+extern "C" GMemoryHeap* DAT_143275ae0;
+
+extern "C" long long sub_140e2c480(Struct_140e2c480_a1* self) {
+    GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, self->unk58);
+    GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, self->unk40);
+    long long n = self->unk28;
+    if (n) {
+        void** p = (void**)self->unk38 + (n - 1);
+        do {
+            --self->unk28;
+            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, *p);
+            p = p - 1;
+        } while (self->unk28);
+        void* unk38 = self->unk38;
+        self->unk28 = -1;
+        GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, unk38);
+    }
+    self->unk30 = 0;
+    self->unk28 = 0;
+    self->unk20 = 0;
+    self->unk38 = 0;
+    return ((long long (*)(void*, void*))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, self->unk08);
+}

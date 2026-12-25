@@ -1,0 +1,84 @@
+// name: bnet_std::Functional::Functional  // src: GUESS (confidence: high) (same inline-or-heap shape as the bnet_std::Functional constructors whose log string names the class)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// bnet_std::Functional copy-constructor: inline-or-heap functor construction from a source functor (sub_141332ca0)
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_141332ca0_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141332ca0_a3 {
+    char* unk00;                        // 00
+    long long unk08;                    // 08
+    long long unk10;                    // 10
+    int unk18;                          // 18
+    unsigned char _pad_1C[0x4];
+};
+static_assert(sizeof(Struct_141332ca0_a3) == 0x20, "Struct_141332ca0_a3 layout");
+}
+
+namespace {
+// Struct_141332ca0_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141332ca0_v4 {
+    char* unk00;                        // 00
+    long long unk08;                    // 08
+    long long unk10;                    // 10
+    int unk18;                          // 18
+    unsigned char _pad_1C[0x4];
+};
+static_assert(sizeof(Struct_141332ca0_v4) == 0x20, "Struct_141332ca0_v4 layout");
+}
+struct BSStr;
+extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
+extern "C" void bnet_Logger_Log_bnet_BdkMemoryLogT(void* a, const char* fmt, ...);  // 1412586a0
+extern "C" void bnet_ReportLog_bdk_memory(void* a, const char* fmt, ...);  // 1412586e0
+extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
+extern "C" bool bnet_Logger_IsStarted();  // 14128c380
+extern "C" void DestroyObject_3b7d0(void*** a);  // 14133b7d0
+extern "C" bool bnet_Logger_IsMuted(unsigned int a, int b);  // 14128c360
+extern "C" bool bnet_Logger_GoesToReport(int a, unsigned int b);  // 14128c1a0
+extern "C" void* bnet_DeleteObject_32070(void* p);  // 141332070
+extern "C" unsigned int DAT_1420d5024;
+extern "C" char DAT_141acd8d0[];
+extern "C" char DAT_141b58020[];
+extern "C" char DAT_141aefe98[];
+extern "C" char DAT_141aefec0[];
+extern "C" void* (*DAT_143356368)(unsigned int);
+
+extern "C" long long* sub_141332ca0(long long* self, long long* a2, Struct_141332ca0_a3* object /* src: GUESS (low) */, unsigned long long a4) {
+    Struct_141332ca0_v4* curObject = (Struct_141332ca0_v4*)object;
+    void* deleter;
+    if (a4 < 0x20) {
+        if (!bnet_Logger_IsMuted(g_BSPlatform_BNet_FillContentInfo_index, 0)) {
+            if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(unsigned long long)g_BSPlatform_BNet_FillContentInfo_index) <= 0)
+                bnet_Logger_Log_bnet_BdkMemoryLogT(nullptr, DAT_141acd8d0, 0x20u);
+            if (bnet_Logger_GoesToReport(0, g_BSPlatform_BNet_FillContentInfo_index))
+                bnet_ReportLog_bdk_memory(nullptr, DAT_141acd8d0, 0x20u);
+        }
+        curObject = (Struct_141332ca0_v4*)g_bnet_ModDetails_dtor_pItem(0x20);
+        curObject->unk00 = DAT_141aefe98;
+        curObject->unk08 = *a2;
+        curObject->unk10 = 0;
+        curObject->unk18 = 0;
+        char* boundCallable = (char*)a2[1];
+        char* v8 = str_Empty_19;
+        if (boundCallable)
+            v8 = boundCallable;
+        BSString_Set_0d710((BSStr*)&curObject->unk10, v8, 0);
+        curObject->unk00 = DAT_141aefec0;
+        deleter = (void*)bnet_DeleteObject_32070;
+    } else {
+        object->unk00 = DAT_141aefe98;
+        object->unk08 = *a2;
+        object->unk10 = 0;
+        object->unk18 = 0;
+        char* boundCallable = (char*)a2[1];
+        char* v8 = str_Empty_19;
+        if (boundCallable)
+            v8 = boundCallable;
+        BSString_Set_0d710((BSStr*)&object->unk10, v8, 0);
+        curObject->unk00 = DAT_141aefec0;
+        deleter = (void*)DestroyObject_3b7d0;
+    }
+    self[1] = (long long)deleter;
+    *self = (long long)curObject;
+    return self;
+}

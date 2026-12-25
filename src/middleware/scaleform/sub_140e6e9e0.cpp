@@ -1,0 +1,166 @@
+// name: GFxFontCacheManagerImpl::Clear  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.656, 1 matched callees agree; declared void GFxFontCacheManagerImpl::Clear(void))
+// sub_140e6e9e0: Scaleform render-state reset under its critical section; releases pooled blocks, per-key hash tables and the node list.
+#include "types/GFxFontCacheManagerImpl.h"
+#include "types/GMemoryHeap.h"
+#include <windows.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140e6e9e0_t_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140e6e9e0_t_h {
+    unsigned char _pad_0[0x20];
+    unsigned char unk20[0x8];  // 20
+};
+}
+
+namespace {
+// Struct_140e6dd20_unk58: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140e6dd20_unk58 {
+    unsigned char _pad_0[0x8];
+    unsigned long long unk08;  // 08
+};
+}
+
+namespace {
+// Struct_ClearAndFree_t: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_ClearAndFree_t {
+    unsigned char _pad_0[0x10];
+    unsigned long long unk10;  // 10
+};
+}
+
+namespace {
+// Struct_140e6e9e0_tabSlot: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140e6e9e0_tabSlot {
+    unsigned char _pad_0[0x8];
+    unsigned long long unk08;  // 08
+};
+}
+
+namespace {
+// Struct_140e6e9e0_t_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140e6e9e0_t_el {
+    void* unk00;                        // 00
+    unsigned char _pad_8[0x10];         // 08
+};
+}
+
+namespace {
+// Struct_140e6e9e0_it: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140e6e9e0_it {
+    unsigned char _pad_0[0x8];
+    unsigned long long unk08;  // 08
+};
+}
+
+namespace {
+// Struct_140e6e9e0_it_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140e6e9e0_it_el {
+    unsigned char _pad_0[0x10];
+    unsigned char unk10[0x8];  // 10
+};
+}
+
+namespace {
+// Struct_140e6e9e0_t: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140e6e9e0_t {
+    unsigned char _pad_0[0x8];
+    long long unk08;                    // 08
+    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140e6e9e0_t) == 0x18, "Struct_140e6e9e0_t layout");
+}
+
+extern "C" void GFxFontCacheManagerImpl_InvalidateAll(char* self);  // 140e6ff00
+extern "C" void GFxFontResource_RemoveDisposeHandler(void* value, void* arg);  // 140e1eb70
+extern "C" void GFxResource_Release_2b2b0(void* p);  // 140e2b2b0
+extern "C" GMemoryHeap* DAT_143275ae0;
+
+namespace {
+inline void FreeMem(void* p) {
+    GMemoryHeap* mm = GMemory_pGlobalHeap;
+    mm->vtbl->Free(mm, p);
+}
+inline void FreeChain(char* node, unsigned nextOff) {
+    while (node) {
+        char* next = *(char**)(node + nextOff);
+        FreeMem(node);
+        node = next;
+    }
+}
+inline void ClearAndFree(char** slot, unsigned stride) {
+    char* tbl = *slot;
+    unsigned long long n = ((Struct_140e6dd20_unk58*)tbl)->unk08 + 1;
+    unsigned long long off = 0;
+    do {
+        char* t = *slot;
+        if (((Struct_ClearAndFree_t*)((char*)t + off))->unk10 != 0xFFFFFFFFFFFFFFFEULL)
+            *(unsigned long long*)(off + t + 0x10) = 0xFFFFFFFFFFFFFFFEULL;
+        off += stride;
+        --n;
+    } while (n);
+    FreeMem(*slot);
+    *slot = 0;
+}
+}
+
+extern "C" void sub_140e6e9e0(GFxFontCacheManagerImpl* a1) {
+    EnterCriticalSection((LPCRITICAL_SECTION)&a1->unkEB0);
+    GFxFontCacheManagerImpl_InvalidateAll((char*)a1);
+    a1->BatchPackageQueue = &a1->BatchPackageQueue;
+    a1->unk88 = &a1->BatchPackageQueue;
+    FreeChain((char*)a1->BatchPackageStorage, 0xFE0);
+    a1->unk68 = 0x7F;
+    void** tabSlot = &a1->KnownFonts;
+    a1->BatchPackageStorage = 0;
+    a1->unk60 = 0;
+    unsigned long long idx = 0;
+    a1->unk70 = 0;
+    void** it = 0;
+    if ((*tabSlot)) {
+        unsigned long long cnt = ((Struct_140e6e9e0_tabSlot*)(*tabSlot))->unk08;
+        unsigned long long* m = (unsigned long long*)((char*)*tabSlot + 0x10);
+        do {
+            if (*m != 0xFFFFFFFFFFFFFFFEULL) break;
+            ++idx;
+            m += 3;
+        } while (idx <= cnt);
+        it = tabSlot;
+    }
+    while (it) {
+        Struct_140e6e9e0_t* t = (Struct_140e6e9e0_t*)*it;
+        if (!t || (long long)idx > t->unk08) break;
+        GFxFontResource_RemoveDisposeHandler(((Struct_140e6e9e0_t_el*)((Struct_140e6e9e0_t_h*)t)->unk20)[idx].unk00, &a1->FontDisposer);
+        unsigned long long cnt = ((Struct_140e6e9e0_it*)(*it))->unk08;
+        if ((long long)idx <= (long long)cnt && ++idx <= cnt) {
+            unsigned long long* m = (unsigned long long*)&((Struct_140e6e9e0_it_el*)(*it))[idx].unk10[0];
+            do {
+                if (*m != 0xFFFFFFFFFFFFFFFEULL) break;
+                ++idx;
+                m += 3;
+            } while (idx <= cnt);
+        }
+    }
+    if ((*tabSlot)) ClearAndFree((char**)tabSlot, 0x18);
+    char** head = (char**)&a1->VectorGlyphShapeList;
+    char** node = (char**)a1->unkD58;
+    if (node != head) {
+        do {
+            void* payload = node[4];
+            char** next = (char**)node[1];
+            if (payload) GFxResource_Release_2b2b0(payload);
+            node[0] = (char*)a1->unkD40;
+            a1->unkD40 = node;
+            node = next;
+        } while (node != head);
+    }
+    *head = (char*)head;
+    a1->unkD58 = head;
+    FreeChain((char*)a1->VectorGlyphShapeStorage, 0x13D8);
+    a1->VectorGlyphShapeStorage = 0;
+    a1->unkD30 = 0;
+    a1->unkD38 = 0x7F;
+    a1->unkD40 = 0;
+    if (a1->VectorGlyphCache) ClearAndFree((char**)&a1->VectorGlyphCache, 0x28);
+    LeaveCriticalSection((LPCRITICAL_SECTION)&a1->unkEB0);
+}

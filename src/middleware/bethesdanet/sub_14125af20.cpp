@@ -1,0 +1,30 @@
+// name: BSPlatform::ContentId::SetNumber  // src: GUESS (confidence: medium) (Stores type id, formats a1+8 via "%lld" from a3, clears a1+4, tail-calls BSPlatform::MakeContentFolder with the name or default)
+// Stores type id, formats a1+8 via "%lld" from a3, clears a1+4, tail-calls sub_14125b990 with the name or default.
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_14125af20_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14125af20_a1 {
+    int unk00;                          // 00
+    int unk04;                          // 04
+    long long unk08;                    // 08
+    unsigned char _pad_10[0x8];
+    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_14125af20_a1) == 0x20, "Struct_14125af20_a1 layout");
+}
+extern "C" void FormatString_27190(void* a, void* b, void* c, void* d);  // 140127190
+extern "C" long long BSPlatform_MakeContentFolder(void* a, int b, const char* c, void* d);  // 14125b990
+extern "C" char DAT_141b5b7cc[];
+extern "C" char DAT_141b58020[];
+
+extern "C" long long sub_14125af20(Struct_14125af20_a1* self /* src: GUESS (medium) */, int a2, long long a3) {
+    self->unk00 = a2;
+    ((void (*)(void*, const char*, long long))FormatString_27190)(&self->unk08, str_D, a3);
+    self->unk04 = 0;
+    const char* v4 = str_Empty_19;
+    long long p = self->unk08;
+    if (p)
+        v4 = (const char*)p;
+    return BSPlatform_MakeContentFolder(self, 0, v4, &self->unk18);
+}

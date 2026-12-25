@@ -1,0 +1,121 @@
+// name: GFxFontDataCompactedGfx::Read  // src: SCALEFORM_SDK (the callees / constants / strings it shares with a function of a neighbour's object 0.667, 1 matched callees agree; declared void GFxFontDataCompactedGfx::Read(GFxLoadProcess *,GFxTagInfo const &))
+// locals: src: GUESS (confidence: medium) (named from their use)
+// Reads a DefineCompactedFont tag body into a buffer, then sets font size/metrics.
+#include "types/GFxLoadProcess.h"
+#include "types/GFxTagInfo.h"
+#include "types/GMemoryHeap.h"
+#include <windows.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140e1c390_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140e1c390_unk00 {
+    unsigned char _pad_0[0x78];
+    unsigned char unk78[0x8];  // 78  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140e1c390_unk00) == 0x80, "Struct_140e1c390_unk00 layout");
+}
+
+namespace {
+// Struct_140e1c390_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140e1c390_a1 {
+    Struct_140e1c390_unk00* unk00;  // 00
+    unsigned char _pad_8[0x8];
+    float unk10;                        // 10
+    float unk14;                        // 14
+    float unk18;                        // 18
+    unsigned int unk1C;                 // 1C
+    unsigned char _pad_20[0x8];
+    void* unk28;                        // 28
+    long long unk30;                    // 30
+    unsigned long long unk38;           // 38
+    unsigned char unk40[0x40];          // 40  src: SHAPE (embedded object: address only)
+    unsigned int unk80;                 // 80
+    unsigned int unk84;                 // 84
+    float unk88;                        // 88
+    float unk8C;                        // 8C
+    float unk90;                        // 90
+    unsigned char _pad_94[0x4];
+};
+static_assert(sizeof(Struct_140e1c390_a1) == 0x98, "Struct_140e1c390_a1 layout");
+}
+
+extern "C" GMemoryHeap* DAT_143275ae0;
+extern "C" char DAT_141a3e460[];
+extern "C" char DAT_141a3e480[];
+extern "C" char DAT_141a3e4c0[];
+extern "C" char DAT_141a3e510[];
+extern "C" void GFxLogBase_LogParse_634c0(void*, const char*, ...);  // 140d634c0
+extern "C" void GFxLogBase_GFxStream_LogError(void*, const char*, ...);  // 140d63480
+extern "C" int GFxStream_ReadToBuffer(void*, void*, int);  // 140d798a0
+extern "C" void GFxCompactedFont_AcquireFont_18ff0(void*, int);  // 140e18ff0
+
+extern "C" long long sub_140e1c390(Struct_140e1c390_a1* self, GFxLoadProcess* process /* src: GUESS (medium) */, GFxTagInfo* tagInfo) {
+    void* unk3E8 = process->pAltStream;
+    if (!unk3E8)
+        unk3E8 = &process->ProcessInfo_Stream___vftable;
+    GFxLogBase_LogParse_634c0(unk3E8, DAT_141a3e460);
+    int v6 = (int)tagInfo->TagLength - 2;
+    GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, 0);
+    int allocInfo = 2;
+    char* pdestBuf = (char*)GMemory_pGlobalHeap->vtbl->Alloc_A(GMemory_pGlobalHeap, 0x1000, &allocInfo);
+    if ((unsigned long long)(long long)v6 > self->unk38) {
+        GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, self->unk28);
+        self->unk38 = (long long)v6;
+        void* v8;
+        if (v6) {
+            int v26 = 0x105;
+            v8 = GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, &self->unk28, v6, &v26);
+        } else {
+            v8 = 0;
+        }
+        self->unk28 = v8;
+    }
+    self->unk30 = 0;
+    int sum = 0;
+    for (;;) {
+        int chunkSize = v6 - sum;
+        if (chunkSize > 0x1000)
+            chunkSize = 0x1000;
+        int toBuffer = GFxStream_ReadToBuffer(unk3E8, pdestBuf, chunkSize);
+        long long savedToBuffer = toBuffer;
+        sum += toBuffer;
+        if (toBuffer > 0) {
+            long long index = 0;
+            do {
+                long long unk30 = self->unk30;
+                char* unk28 = (char*)self->unk28;
+                self->unk30 = unk30 + 1;
+                char ch = pdestBuf[index++];
+                unk28[unk30] = ch;
+            } while (index < savedToBuffer);
+        }
+        if ((int)savedToBuffer != chunkSize)
+            break;
+        if (sum >= v6)
+            goto LABEL_18;
+    }
+    GFxLogBase_GFxStream_LogError(unk3E8, DAT_141a3e480);
+LABEL_18:
+    GFxCompactedFont_AcquireFont_18ff0(&self->unk40, 0);
+    unsigned int unk84 = self->unk84;
+    void* (*function)(void*) = *(void* (**)(void*))(self->unk00)->unk78;
+    if (unk84) {
+        float emScale = 1024.0f / (float)(long long)unk84;
+        float v21 = emScale * self->unk90;
+        float v22 = emScale * self->unk88;
+        float v23 = emScale * self->unk8C;
+        self->unk18 = v21;
+        self->unk10 = v22;
+        self->unk14 = v23;
+        void* s = function(self);
+        GFxLogBase_LogParse_634c0(unk3E8, DAT_141a3e510, s);
+        self->unk1C = self->unk80;
+    } else {
+        void* s = function(self);
+        GFxLogBase_GFxStream_LogError(unk3E8, DAT_141a3e4c0, s);
+        *(long long*)&self->unk14 = 0x42800000LL;
+        *(unsigned int*)&self->unk10 = 0x44700000;
+    }
+    return ((long long (*)(void*, void*))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, pdestBuf);
+}

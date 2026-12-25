@@ -1,0 +1,132 @@
+// name: GHashSet<GFxStateBagImpl::StatePtr>::Set  // src: GUESS (confidence: medium) (puts a state into the chained table by its type or replaces the one there, counted)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// Hash-table insert/lookup-or-create: grows table, chains entries, refcounts value at +0x20.
+#include <windows.h>
+#include <stdint.h>
+
+namespace {
+// Struct_140d3d630_self: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140d3d630_self {
+    unsigned char _pad_0[0x8];
+    long long unk08;  // 08
+};
+}
+
+namespace {
+// Struct_140d3d630_140d3d630_el: the fields this code uses; src: SHAPE (4 accesses, class not known)
+struct Struct_140d3d630_140d3d630_el {
+    unsigned char unk00[0x10];          // 00
+    long long unk10;                    // 10
+};
+}
+
+namespace {
+// Struct_140d3d630_e: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140d3d630_e {
+    unsigned char _pad_0[0x10];
+    long long unk10;                    // 10
+    long long unk18;                    // 18
+    long long unk20;                    // 20
+};
+static_assert(sizeof(Struct_140d3d630_e) == 0x28, "Struct_140d3d630_e layout");
+}
+
+namespace {
+// Struct_140d3d630_h: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140d3d630_h {
+    long long unk00;                    // 00
+    long long unk08;                    // 08
+};
+static_assert(sizeof(Struct_140d3d630_h) == 0x10, "Struct_140d3d630_h layout");
+}
+
+namespace {
+// Struct_140d3d630_v17: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140d3d630_v17 {
+    unsigned char _pad_0[0x10];
+    long long unk10;                    // 10
+    long long unk18;                    // 18
+    long long unk20;                    // 20
+};
+static_assert(sizeof(Struct_140d3d630_v17) == 0x28, "Struct_140d3d630_v17 layout");
+}
+
+extern "C" void GHashSet_GPtr_GRefCountImpl_SetRawCapacity(void* a1, __int64 a2, unsigned long long, __int64 a4);  // 140d559e0
+extern "C" void sub_140d3d7f0(void* dst, void* src, __int64 key, __int64 a4);
+extern "C" void RefCountImpl_AddRef(void* p);  // 140cf31e0
+extern "C" void RefCountImpl_Release(void* p);  // 140cf3250
+
+extern "C" __int64 sub_140d3d630(long long* self, __int64 a2, long long* a3, __int64 a4) {
+    Struct_140d3d630_h* h = (Struct_140d3d630_h*)*self;
+    __int64 v9;
+    if (h) {
+        unsigned __int64 unk08 = h->unk08;
+        if ((unsigned __int64)(5 * h->unk00) <= (unsigned __int64)(4 * unk08 + 4))
+            goto L6;
+        v9 = 2 * unk08 + 2;
+    } else {
+        v9 = 8;
+    }
+    GHashSet_GPtr_GRefCountImpl_SetRawCapacity(self, a2, v9, a2);
+L6: {
+    unsigned __int64 homeSlot = *(__int64*)&((Struct_140d3d630_self*)(*self))->unk08 & a4;
+    ++*(__int64*)*self;
+    char* d = (char*)*self;
+    __int64 v13 = *(__int64*)&((Struct_140d3d630_140d3d630_el*)d)[homeSlot].unk10;
+    Struct_140d3d630_e* e = (Struct_140d3d630_e*)&((Struct_140d3d630_140d3d630_el*)d)[homeSlot];
+    __int64 result;
+    if (v13 == -2) {
+        e->unk10 = -1;
+        result = *a3;
+        if (result) {
+            RefCountImpl_AddRef((void*)result);
+            result = *a3;
+        }
+        e->unk20 = result;
+    } else {
+        unsigned __int64 unk10 = homeSlot;
+        do {
+            unk10 = ((__int64*)d)[1] & (__int64)(unk10 + 1);
+        } while (*(__int64*)&((Struct_140d3d630_140d3d630_el*)d)[unk10].unk10 != -2);
+        Struct_140d3d630_v17* entry = (Struct_140d3d630_v17*)&((Struct_140d3d630_140d3d630_el*)d)[unk10];
+        __int64 unk18 = e->unk18;
+        if (unk18 == (__int64)homeSlot) {
+            sub_140d3d7f0(&entry->unk10, &e->unk10, v13, a2);
+            if (*a3)
+                RefCountImpl_AddRef((void*)*a3);
+            __int64 unk20 = e->unk20;
+            if (unk20)
+                RefCountImpl_Release((void*)unk20);
+            result = *a3;
+            e->unk20 = *a3;
+            e->unk10 = unk10;
+        } else {
+            long long* previousLink = &((long long*)d)[(3 * unk18 + 2)];
+            __int64 i = *previousLink;
+            while (*previousLink != (__int64)homeSlot) {
+                previousLink = &((long long*)d)[(3 * i + 2)];
+                i = *previousLink;
+            }
+            entry->unk10 = v13;
+            entry->unk18 = e->unk18;
+            __int64 unk20 = e->unk20;
+            if (unk20) {
+                RefCountImpl_AddRef((void*)e->unk20);
+                unk20 = e->unk20;
+            }
+            entry->unk20 = unk20;
+            *previousLink = unk10;
+            if (*a3)
+                RefCountImpl_AddRef((void*)*a3);
+            __int64 v23 = e->unk20;
+            if (v23)
+                RefCountImpl_Release((void*)v23);
+            result = *a3;
+            e->unk20 = *a3;
+            e->unk10 = -1;
+        }
+    }
+    e->unk18 = homeSlot;
+    return result;
+}
+}

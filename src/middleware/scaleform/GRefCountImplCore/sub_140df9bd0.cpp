@@ -1,0 +1,146 @@
+// name: GHashSetBase<GFxFontHandle*>::GetAlt  // src: GUESS (confidence: medium) (looks a font up by name and style in the chained table and returns its place or null)
+// locals: src: GUESS (confidence: medium) (named from their use)
+#include <windows.h>
+
+namespace {
+// Struct_140df9bd0_self_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140df9bd0_self_h {
+    unsigned char _pad_0[0x20];
+    unsigned char unk20[0x8];  // 20
+};
+}
+
+namespace {
+// Struct_140df9bd0_self: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140df9bd0_self {
+    unsigned char _pad_0[0x8];
+    unsigned long long unk08;  // 08
+};
+}
+
+namespace {
+// Struct_140df9bd0_self_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
+struct Struct_140df9bd0_self_el {
+    unsigned char _pad_0[0x10];
+    unsigned char unk10[0x8];  // 10
+};
+}
+
+namespace {
+// Struct_140df9bd0_self_el_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140df9bd0_self_el_b {
+    unsigned char unk00[0x18];  // 00
+};
+}
+
+namespace {
+// Struct_140df9bd0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140df9bd0_unk00 {
+    unsigned char _pad_0[0x78];
+    unsigned char unk78[0x8];  // 78  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140df9bd0_unk00) == 0x80, "Struct_140df9bd0_unk00 layout");
+}
+
+namespace {
+// Struct_140df9bd0_v14: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140df9bd0_v14 {
+    unsigned char _pad_0[0xC];
+    unsigned char unk0C[0x4];  // 0C  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140df9bd0_v14) == 0x10, "Struct_140df9bd0_v14 layout");
+}
+
+namespace {
+// Struct_140df9bd0_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140df9bd0_a2 {
+    void* unk00;                        // 00
+    unsigned int unk08;                 // 08
+    unsigned char _pad_C[0x4];
+};
+static_assert(sizeof(Struct_140df9bd0_a2) == 0x10, "Struct_140df9bd0_a2 layout");
+}
+
+namespace {
+struct Struct_140df9bd0_v13;
+}
+namespace {
+// Struct_140df9bd0_rec_unk30: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_140df9bd0_rec::unk30; class not known)
+struct Struct_140df9bd0_rec_unk30 {
+    unsigned char _pad_0[0x18];
+    Struct_140df9bd0_v13* unk18;  // 18
+};
+static_assert(sizeof(Struct_140df9bd0_rec_unk30) == 0x20, "Struct_140df9bd0_rec_unk30 layout");
+}
+
+namespace {
+// Struct_140df9bd0_rec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140df9bd0_rec {
+    unsigned char _pad_0[0x10];
+    unsigned int unk10;  // 10
+    unsigned char _pad_14[0x4];
+    unsigned long long unk18;  // 18
+    unsigned char _pad_20[0x10];
+    Struct_140df9bd0_rec_unk30* unk30;  // 30
+};
+static_assert(sizeof(Struct_140df9bd0_rec) == 0x38, "Struct_140df9bd0_rec layout");
+}
+
+namespace {
+// Struct_140df9bd0_v10: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140df9bd0_v10 {
+    long long unk00;                    // 00
+    long long unk08;                    // 08
+    Struct_140df9bd0_rec* unk10;        // 10
+};
+static_assert(sizeof(Struct_140df9bd0_v10) == 0x18, "Struct_140df9bd0_v10 layout");
+}
+
+namespace {
+// Struct_140df9bd0_v13: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140df9bd0_v13 {
+    Struct_140df9bd0_unk00* unk00;  // 00
+    unsigned char _pad_8[0x14];
+    unsigned int unk1C;  // 1C
+};
+static_assert(sizeof(Struct_140df9bd0_v13) == 0x20, "Struct_140df9bd0_v13 layout");
+}
+
+extern "C" unsigned long long GString_BernsteinHashFunctionCIS(const char* s, unsigned long long len, unsigned int seed);  // 140cfe240
+extern "C" void GString_CompareNoCase();  // 140cfe2f0
+
+extern "C" void* sub_140df9bd0(void* self, Struct_140df9bd0_a2* key /* src: GUESS (medium) */) {
+    if (!*(void**)self) return 0;
+    const char* name = (const char*)key->unk00;
+    unsigned long long len = 0xFFFFFFFFFFFFFFFFull;
+    do { ++len; } while (name[len]);
+    unsigned int flags = key->unk08;
+    unsigned long long idx = ((Struct_140df9bd0_self*)(*(char**)self))->unk08 &
+                             (GString_BernsteinHashFunctionCIS(name, len, 0x1505) ^ (flags & 3));
+    long long unk00 = idx;
+    Struct_140df9bd0_v10* slot = (Struct_140df9bd0_v10*)&((Struct_140df9bd0_self_el*)(*(char**)self))[idx].unk10[0];
+    if (slot->unk00 == (long long)0xFFFFFFFFFFFFFFFEull || (unsigned long long)slot->unk08 != idx)
+        return 0;
+    for (;;) {
+        if ((unsigned long long)slot->unk08 == idx) {
+            int styleMask = 3;
+            Struct_140df9bd0_rec* rec = slot->unk10;
+            if ((flags & 0x300) != 0) styleMask = 0x303;
+            Struct_140df9bd0_v13* unk18 = rec->unk30->unk18;
+            if (((rec->unk10 | unk18->unk1C) & ((flags & 0x10) | styleMask)) == (flags & 0x313)) {
+                Struct_140df9bd0_v14* nameNode = (Struct_140df9bd0_v14*)(rec->unk18 & 0xFFFFFFFFFFFFFFFCull);
+                const char* v15 = (*(unsigned long long*)nameNode & 0x7FFFFFFFFFFFFFFFull) != 0
+                                      ? (const char*)&nameNode->unk0C
+                                      : (const char*)(*(void* (**)(void*))(unk18->unk00)->unk78)(unk18);
+                if (((int (*)(const char*, const char*))GString_CompareNoCase)(v15, name) == 0)
+                    break;
+            }
+        }
+        unk00 = slot->unk00;
+        if ((unsigned long long)unk00 == 0xFFFFFFFFFFFFFFFFull) return 0;
+        slot = (Struct_140df9bd0_v10*)&((Struct_140df9bd0_self_el*)(*(char**)self))[(unsigned long long)unk00].unk10[0];
+    }
+    if (unk00 >= 0)
+        return (char*)&((Struct_140df9bd0_self_el_b*)((Struct_140df9bd0_self_h*)(*(void**)self))->unk20)[(unsigned long long)unk00];
+    return 0;
+}

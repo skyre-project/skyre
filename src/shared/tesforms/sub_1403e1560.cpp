@@ -1,0 +1,49 @@
+// name: ClearNodeList  // src: GUESS (confidence: low) (drains a singly-linked list at self+8, frees nodes, then tail-calls a finalizer; only TESQuest::Clea)
+// Walks a singly-linked list at (a1+8), freeing nodes via sub_1404a6810/sub_1415a743c, then tail-calls sub_140383770.
+
+namespace {
+// Struct_1403e1560_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1403e1560_self {
+    unsigned char _pad_0[0x8];
+    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1403e1560_self) == 0x10, "Struct_1403e1560_self layout");
+}
+
+namespace {
+// Struct_1403e1560_head: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1403e1560_head {
+    long long unk00;                    // 00
+    long long unk08;                    // 08
+};
+static_assert(sizeof(Struct_1403e1560_head) == 0x10, "Struct_1403e1560_head layout");
+}
+struct Node;
+extern "C" unsigned char sub_1403e24c0(void* a);
+extern "C" void TESCondition_dtor(void* list);  // 1404a6810
+extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
+extern "C" void* sub_140383770(void* p);
+
+extern "C" void* sub_1403e1560(Struct_1403e1560_self* self /* src: GUESS (medium) */) {
+    Struct_1403e1560_head* head = (Struct_1403e1560_head*)&self->unk08;  // src: GUESS (medium) list head stored at +8
+    if (head) {
+        while (!sub_1403e24c0(head)) {
+            long long child = head->unk00;  // src: GUESS (medium) first node of the list
+            if (child) {
+                TESCondition_dtor((Node**)child);
+                operator_delete_sized((void*)child, 0x28);
+            }
+            Struct_1403e1560_head* next = (Struct_1403e1560_head*)head->unk08;  // src: GUESS (medium) node after the head
+            if (next) {
+                head->unk08 = next->unk08;
+                head->unk00 = next->unk00;
+                next->unk08 = 0;  // unlink before freeing
+                sub_140383770(next);
+                operator_delete_sized(next, 0x10);
+            } else {
+                head->unk00 = 0;
+            }
+        }
+    }
+    return sub_140383770(head);
+}

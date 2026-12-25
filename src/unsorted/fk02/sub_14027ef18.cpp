@@ -1,0 +1,8 @@
+// name: TESObjectARMO::~TESObjectARMO`adjustor{48}'  // src: COMMONLIB (vtable slot 0x0: virtual ~BaseFormComponent())
+// sub_14027ef18: adjustor thunk (-0x30) forwarding to sub_14027ef80
+#include "types/TESObjectARMO.h"
+#include "skd_derived.h"
+
+extern "C" TESObjectARMO* sub_14027ef18(TESFullName* a1, char a2) {
+    return (TESObjectARMO*)SKD_DERIVED(TESObjectARMO, a1)->DeletingDtor(a2);
+}

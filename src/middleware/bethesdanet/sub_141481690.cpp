@@ -1,0 +1,16 @@
+// name: destructor  // src: GUESS (confidence: medium) (frees a vector and resets the pointer that owns a functional)
+// Destroys an object that holds a functional and a vector of plain items.
+#include "bnet_containers.h"
+
+struct Owner {
+    void* unk00;                        // 00
+    bnet::OwnedPointer callable;        // 08
+    char unk18[0xC0];                   // 18
+    bnet::Vector<char> items;           // D8
+};
+static_assert(offsetof(Owner, items) == 0xD8, "Owner layout");
+
+extern "C" void sub_141481690(Owner* self) {
+    self->items.FreeBlock();
+    self->callable.Reset();
+}

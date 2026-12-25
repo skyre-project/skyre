@@ -1,0 +1,59 @@
+// name: GHashSetBase<GHashNode<unsigned long long,GString,GFixedSizeHash<unsigned long long> >,GHashNode<unsigned long long,GString,GFixedSizeHash<unsigned long long> >::NodeHashF,GHashNode<unsigned long long,GString,GFixedSizeHash<unsigned long long> >::NodeAltHashF,GAllocatorLH<unsigned long long,2>,GHashsetCachedNodeEntry<GHashNode<unsigned long long,GString,GFixedSizeHash<unsigned long long> >,GHashNode<unsigned long long,GString,GFixedSizeHash<unsigned long long> >::NodeHashF> >::~GHashSetBase<GHashNode<unsigned long long,GString,GFixedSizeHash<unsigned long long> >,GHashNode<unsigned long long,GString,GFixedSizeHash<unsigned long long> >::NodeHashF,GHashNode<unsigned long long,GString,GFixedSizeHash<unsigned long long> >::NodeAltHashF,GAllocatorLH<unsigned long long,2>,GHashsetCachedNodeEntry<GHashNode<unsigned long long,GString,GFixedSizeHash<unsigned long long> >,GHashNode<unsigned long long,GString,GFixedSizeHash<unsigned long long> >::NodeHashF> >  // src: GUESS (confidence: medium) (the closest library function by code (stage callgraph, score 0.782))
+// locals: src: GUESS (confidence: medium) (named from their use)
+// Releases refcounted entries of the array at *a1, then frees the array via the manager vfunc +0x60 and nulls *a1.
+#include "types/GMemoryHeap.h"
+#include <windows.h>
+#include <intrin.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140de7450_entries: the fields this code uses; src: SHAPE (3 accesses, class not known)
+struct Struct_140de7450_entries {
+    unsigned char _pad_0[0x10];
+    long long unk10;  // 10
+    unsigned char _pad_18[0x10];
+    long long unk28;  // 28
+};
+}
+
+namespace {
+// Struct_140de7450_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140de7450_p {
+    unsigned char _pad_0[0x8];
+    int unk08;  // 08
+};
+static_assert(sizeof(Struct_140de7450_p) == 0xC, "Struct_140de7450_p layout");
+}
+
+namespace {
+// Struct_140de7450_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140de7450_result {
+    unsigned char _pad_0[0x8];
+    long long unk08;  // 08
+};
+static_assert(sizeof(Struct_140de7450_result) == 0x10, "Struct_140de7450_result layout");
+}
+
+extern "C" GMemoryHeap* DAT_143275ae0;
+
+extern "C" __int64 sub_140de7450(long long* a1) {
+    Struct_140de7450_result* result = (Struct_140de7450_result*)(*a1);
+    if (result) {
+        __int64 offset = 0;
+        __int64 remaining = result->unk08 + 1;
+        do {
+            char* entries = (char*)(*a1);
+            if (*(__int64*)&((Struct_140de7450_entries*)((char*)entries + offset))->unk10 != (__int64)0xFFFFFFFFFFFFFFFEull) {
+                Struct_140de7450_p* p = (Struct_140de7450_p*)(*(__int64*)&((Struct_140de7450_entries*)((char*)entries + offset))->unk28 & (__int64)0xFFFFFFFFFFFFFFFCull);
+                if (_InterlockedExchangeAdd((volatile long*)&p->unk08, -1) == 1)
+                    GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, p);
+                *(__int64*)&((Struct_140de7450_entries*)((char*)entries + offset))->unk10 = 0xFFFFFFFFFFFFFFFEull;
+            }
+            offset += 0x20;
+            --remaining;
+        } while (remaining);
+        result = (Struct_140de7450_result*)(((__int64 (*)(void*, void*))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, (void*)*a1));
+        *a1 = 0;
+    }
+    return (__int64)result;
+}

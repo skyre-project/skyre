@@ -1,0 +1,117 @@
+// name: ProcessLockedTaskCompletion  // src: GUESS (confidence: low) (locks object at +0x150, updates timer at +0x148, then invokes the completion callback at a2+0x10 and)
+// sub_1413a5df0: processes a callback/task under an exclusive lock, updating shared state and invoking the completion callback.
+#include <intrin.h>
+#include <stdint.h>
+
+namespace {
+struct Struct_1413a5df0_v3;
+}
+
+namespace {
+// Struct_1413a5df0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1413a5df0_a1 {
+    Struct_1413a5df0_v3* unk00;  // 00
+};
+static_assert(sizeof(Struct_1413a5df0_a1) == 0x8, "Struct_1413a5df0_a1 layout");
+}
+
+namespace {
+// Struct_1413a5df0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1413a5df0_a2 {
+    unsigned char _pad_0[0x8];
+    void* unk08;                        // 08
+    void* unk10;                        // 10
+    unsigned long long unk18;           // 18
+    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1413a5df0_a2) == 0x28, "Struct_1413a5df0_a2 layout");
+}
+
+namespace {
+// Struct_1413a5df0_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1413a5df0_v3 {
+    unsigned char _pad_0[0x148];
+    float unk148;                       // 148
+    float unk14C;                       // 14C
+    unsigned char unk150[0x8];          // 150  src: SHAPE (embedded object: address only)
+    unsigned char unk158[0x30];         // 158  src: SHAPE (embedded object: address only)
+    void* unk188;                       // 188
+};
+static_assert(sizeof(Struct_1413a5df0_v3) == 0x190, "Struct_1413a5df0_v3 layout");
+}
+
+extern "C" void* std_shared_ptr_shared_ptr_FromAt18(void* self, void* out);  // 141305a30
+extern "C" void sub_141309140(void* a1, void* a2);
+extern "C" void bnet_SharedMutex_lock(void* lock);  // 1413821f0
+extern "C" void bnet_SharedMutex_unlock(void* lock);  // 141382250
+extern "C" void sub_1414250e0(void* a1, int a2, unsigned long long a3, const void* a4);
+
+namespace {
+
+struct RefControlBlock {
+    virtual void Destroy() = 0;
+    virtual void DeleteThis() = 0;
+    volatile long uses;
+    volatile long weaks;
+};
+
+struct SharedPtr {
+    void* ptr;
+    RefControlBlock* rep;
+
+    __forceinline ~SharedPtr() {
+        if (rep) {
+            if (_InterlockedExchangeAdd(&rep->uses, -1) == 1) {
+                rep->Destroy();
+                if (_InterlockedExchangeAdd(&rep->weaks, -1) == 1) {
+                    rep->DeleteThis();
+                }
+            }
+        }
+    }
+};
+
+struct LockGuard {
+    char* mtx;
+
+    __forceinline LockGuard(char* m) : mtx(m) {
+        if (mtx) {
+            bnet_SharedMutex_lock(mtx);
+        }
+    }
+
+    __forceinline ~LockGuard() {
+        if (mtx) {
+            bnet_SharedMutex_unlock(mtx);
+        }
+    }
+};
+
+__forceinline SharedPtr GetShared(char* self) {
+    SharedPtr sp;
+    std_shared_ptr_shared_ptr_FromAt18(self, &sp.ptr);
+    return sp;
+}
+
+}  // namespace
+
+extern "C" void sub_1413a5df0(Struct_1413a5df0_a1* a1, Struct_1413a5df0_a2* object /* src: GUESS (low) */) {
+    Struct_1413a5df0_v3* unk00 = a1->unk00;
+    {
+        LockGuard lock((char*)&unk00->unk150);
+        {
+            SharedPtr sp1 = GetShared((char*)&unk00->unk158);
+        }
+        sub_1414250e0(unk00->unk188, 3, object->unk18, &object->unk20);
+        if (object->unk18 == 0) {
+            SharedPtr sp2 = GetShared((char*)&unk00->unk158);
+            sub_141309140(sp2.ptr, &object->unk08);
+        }
+        unk00->unk148 = unk00->unk14C + unk00->unk148;
+    }
+    void (*fn)(void*) = (void (*)(void*))object->unk10;
+    if (fn) {
+        fn(object->unk08);
+    }
+    object->unk08 = nullptr;
+}

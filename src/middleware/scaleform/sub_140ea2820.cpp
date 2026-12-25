@@ -1,0 +1,68 @@
+// name: GFxGlyphSlotQueue::splitGlyph  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.675; declared void GFxGlyphSlotQueue::splitGlyph(GFxGlyphDynaSlot *,bool,unsigned int))
+// Splits a span node and inserts the new node into the manager's intrusive lists.
+#include "types/GFxGlyphSlotQueue.h"
+#include "types/Struct_140ea2820.h"
+#include "types/Struct_140ea0ae0.h"
+#include <stdint.h>
+
+namespace {
+// Struct_140ea2820_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140ea2820_node {
+    char* unk00;                        // 00
+    char* unk08;                        // 08
+    unsigned char _pad_10[0x8];
+    char* unk18;                        // 18
+    char* unk20;                        // 20
+    char* unk28;                        // 28
+    char* unk30;                        // 30
+};
+static_assert(sizeof(Struct_140ea2820_node) == 0x38, "Struct_140ea2820_node layout");
+}
+
+extern "C" void* GFxGlyphSlotQueue_initNewSlot(char* a1, unsigned short* a2, short a3, short a4);  // 140ea0510
+
+extern "C" void sub_140ea2820(GFxGlyphSlotQueue* a1, Struct_140ea0ae0* a2, char a3, int16_t a4) {
+    Struct_140ea2820* info = a2->unk10;
+    uint16_t* tbl = (uint16_t*)a2->unk38;
+    uint16_t oldLen = info->unk2C;
+    uint16_t start = info->unk28;
+    int16_t diff = oldLen - a4;
+    Struct_140ea2820_node* node;
+
+    if (a3) {
+        node = (Struct_140ea2820_node*)GFxGlyphSlotQueue_initNewSlot((char*)a1, tbl, start, diff);
+        Struct_140ea0ae0* prev = a2->unk18;
+        node->unk20 = (char*)a2;
+        node->unk18 = (char*)prev;
+        *(char**)&prev->unk20 = (char*)node;
+        a2->unk42 += (uint16_t)diff;
+        uint16_t newStart = a2->unk42;
+        *(char**)&a2->unk18 = (char*)node;
+        info->unk28 = newStart;
+    } else {
+        node = (Struct_140ea2820_node*)GFxGlyphSlotQueue_initNewSlot((char*)a1, tbl, start + a4, diff);
+        Struct_140ea0ae0* next = a2->unk20;
+        node->unk18 = (char*)a2;
+        node->unk20 = (char*)next;
+        *(char**)&next->unk18 = (char*)node;
+        *(char**)&a2->unk20 = (char*)node;
+    }
+
+    info->unk2C = a4;
+    a2->unk44 -= (uint16_t)diff;
+
+    Struct_140ea0ae0* list1 = (Struct_140ea0ae0*)&a1->SlotQueue;
+    char* list1Next = (char*)list1->unk08;
+    node->unk00 = (char*)list1;
+    node->unk08 = list1Next;
+    *(char**)list1->unk08 = (char*)node;
+    *(char**)&list1->unk08 = (char*)node;
+
+    Struct_140ea0ae0* list2 = (Struct_140ea0ae0*)&a1->ActiveSlots;
+    ++a1->SlotQueueSize;
+    char* list2Next = (char*)list2->unk30;
+    node->unk30 = list2Next;
+    node->unk28 = (char*)list2;
+    *(char**)&list2->unk30->unk28 = (char*)node;
+    *(char**)&list2->unk30 = (char*)node;
+}

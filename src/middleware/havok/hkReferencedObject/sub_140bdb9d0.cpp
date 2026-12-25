@@ -1,0 +1,499 @@
+// name: `anonymous namespace'::ReplaceRagdoll  // src: LE_MAP (?ReplaceRagdoll@?A0x1983568c@@YA_NAAVhkbCharacter@@AAVNiAVObject@@@Z, matched by call graph: the one unmatched caller of a matched callee)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_140bdb9d0: Rebind animation/mesh bone nodes and collision controllers from cloned graph
+#include "types/hkMemoryAllocator.h"
+#include "types/hkMemoryRouter.h"
+#include "types/hkbCharacterSetup.h"
+#include "types/hkaSkeletonMapper.h"
+#include "types/hkaSkeleton.h"
+#include "types/hkaRagdollInstance.h"
+#include "types/BSFadeNode.h"
+#include "types/hkbCharacter.h"
+#include <windows.h>
+#include <string.h>
+#include <stdint.h>
+#include <stddef.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140bdb9d0_unk20: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140bdb9d0_unk20 {
+    unsigned char _pad_0[0x2];
+    unsigned short unk02;  // 02
+};
+}
+
+namespace {
+// Struct_140bdb9d0_data: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140bdb9d0_data {
+    unsigned char _pad_0[0x2];
+    unsigned short unk02;  // 02
+};
+}
+
+namespace {
+// Struct_140bdb9d0_unk20_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140bdb9d0_unk20_b {
+    unsigned char _pad_0[0x2];
+    short unk02;  // 02
+};
+}
+
+namespace {
+// Struct_140bdb9d0_tbl_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140bdb9d0_tbl_el {
+    unsigned long long unk00;           // 00
+    unsigned char _pad_8[0x8];          // 08
+};
+}
+
+namespace {
+// Struct_140bdb9d0_property: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140bdb9d0_property {
+    unsigned char _pad_0[0x10];
+    unsigned long long unk10;  // 10
+};
+}
+
+namespace {
+// Struct_140bdb9d0_v5: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140bdb9d0_v5 {
+    unsigned char _pad_0[0x10];
+    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    int unk18;                          // 18
+    unsigned char _pad_1C[0x4];
+    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+    int unk28;                          // 28
+    unsigned char _pad_2C[0x4];
+    unsigned char unk30[0x10];          // 30  src: SHAPE (embedded object: address only)
+    unsigned long long unk40;           // 40
+};
+static_assert(sizeof(Struct_140bdb9d0_v5) == 0x48, "Struct_140bdb9d0_v5 layout");
+}
+
+namespace {
+// Struct_140bdb9d0_v58: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140bdb9d0_v58 {
+    unsigned char _pad_0[0x18];
+    unsigned short unk18;  // 18
+};
+static_assert(sizeof(Struct_140bdb9d0_v58) == 0x1A, "Struct_140bdb9d0_v58 layout");
+}
+
+namespace {
+// Struct_140bdb9d0_vtbl58: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140bdb9d0_vtbl58 {
+    unsigned char _pad_0[0x8];
+    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140bdb9d0_vtbl58) == 0x10, "Struct_140bdb9d0_vtbl58 layout");
+}
+
+namespace {
+// Struct_140bdb9d0_v31: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140bdb9d0_v31 {
+    unsigned char _pad_0[0xB0];
+    unsigned char unkB0[0x8];  // B0  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140bdb9d0_v31) == 0xB8, "Struct_140bdb9d0_v31 layout");
+}
+
+namespace {
+// Struct_140bdb9d0_mem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140bdb9d0_mem {
+    unsigned char _pad_0[0x8];
+    unsigned short unk08;  // 08
+};
+static_assert(sizeof(Struct_140bdb9d0_mem) == 0xA, "Struct_140bdb9d0_mem layout");
+}
+
+namespace {
+// Struct_140bdb9d0_v43: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140bdb9d0_v43 {
+    unsigned char _pad_0[0x10];
+    char* unk10;  // 10
+};
+static_assert(sizeof(Struct_140bdb9d0_v43) == 0x18, "Struct_140bdb9d0_v43 layout");
+}
+
+namespace {
+// Struct_140bdb9d0_v50: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140bdb9d0_v50 {
+    unsigned char _pad_0[0x58];
+    void* unk58;  // 58
+};
+static_assert(sizeof(Struct_140bdb9d0_v50) == 0x60, "Struct_140bdb9d0_v50 layout");
+}
+
+namespace {
+// Struct_140bdb9d0_v15: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140bdb9d0_v15 {
+    unsigned char _pad_0[0x20];
+    unsigned long long unk20;           // 20
+    int unk28;                          // 28
+    unsigned char _pad_2C[0x4];
+};
+static_assert(sizeof(Struct_140bdb9d0_v15) == 0x30, "Struct_140bdb9d0_v15 layout");
+}
+
+namespace {
+// Struct_140bdb9d0_v77: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140bdb9d0_v77 {
+    unsigned char _pad_0[0x1C];
+    unsigned int unk1C;                 // 1C
+    unsigned int unk20;                 // 20
+    unsigned char _pad_24[0x4];
+    unsigned int unk28;                 // 28
+    unsigned int unk2C;                 // 2C
+};
+static_assert(sizeof(Struct_140bdb9d0_v77) == 0x30, "Struct_140bdb9d0_v77 layout");
+}
+
+namespace {
+struct RefObj {
+    void* vtbl;
+};
+
+struct Lifo {
+    char pad0[0x10];
+    int maxAlloc;
+    int pad14;
+    uintptr_t cur;
+    uintptr_t end;
+    uintptr_t base;
+    char pad30[0x28];
+    void* unk58;
+};
+
+struct IAllocatorFunctor {
+    void* vtbl;
+    void* alloc;
+};
+
+struct ScrapArray {
+    void* unk0;
+    int* data;
+    unsigned int cap;
+    unsigned int pad0C;
+    unsigned int size;
+    unsigned int pad14;
+};
+
+struct TempPtrArray {
+    char** data;
+    int size;
+    int capAndFlags;
+    char** localBuf;
+    int localCap;
+    int pad1C;
+
+    __forceinline TempPtrArray() {
+        data = nullptr;
+        size = 0;
+        capAndFlags = (int)0x80000000u;
+        localCap = 0x1E;
+        Lifo* lifo = (Lifo*)TlsGetValue(dwTlsIndex_ex());
+        uintptr_t p = lifo->cur;
+        uintptr_t next = p + 0x100;
+        if (lifo->maxAlloc < 0x100 || next > lifo->end) {
+            p = (uintptr_t)alloc_lifo(lifo, 0x100);
+        } else {
+            lifo->cur = next;
+        }
+        data = (char**)p;
+        capAndFlags = (int)0x8000001Eu;
+        localBuf = (char**)p;
+    }
+
+    __forceinline ~TempPtrArray() {
+        int s = size;
+        char** lb = localBuf;
+        if (lb == data)
+            s = 0;
+        size = s;
+        int lc = localCap;
+        Lifo* lifo = (Lifo*)TlsGetValue(dwTlsIndex_ex());
+        int v63 = (8 * lc + 0x7F) & ~0x7F;
+        int v64 = (v63 + 0xF) & ~0xF;
+        if (v63 > lifo->maxAlloc || (uintptr_t)lb + (intptr_t)v64 != lifo->cur || lifo->base == (uintptr_t)lb) {
+            free_lifo(lifo, lb, (unsigned int)v64);
+        } else {
+            lifo->cur = (uintptr_t)lb;
+        }
+        size = 0;
+        int cf = capAndFlags;
+        if (cf >= 0) {
+            unsigned int byteSize = (unsigned int)((cf & 0x3FFFFFFF) * 8);
+            void* allocObj = get_alloc_obj();
+            void* vtbl = *(void**)allocObj;
+            (*(void(__fastcall**)(void*, char**, unsigned int))((char*)vtbl + 0x20))(allocObj, data, byteSize);
+        }
+        data = nullptr;
+        capAndFlags = (int)0x80000000u;
+    }
+
+    static __forceinline DWORD dwTlsIndex_ex();
+    static __forceinline void* alloc_lifo(Lifo* l, int n);
+    static __forceinline void free_lifo(Lifo* l, void* p, unsigned int n);
+    static __forceinline void* get_alloc_obj();
+};
+}  // namespace
+
+extern "C" unsigned long long sub_1403fca90(char* a1);
+extern "C" void hkReferencedObject_AddReference(char* obj);  // 140aa26b0
+extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
+extern "C" void* hkLifoAllocator_allocateFromNewSlab(Lifo* self, int n0);  // 140aa31a0
+extern "C" void hkLifoAllocator_slowBlockFree(Lifo* self, void* ptr, unsigned int size);  // 140aa3430
+extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);  // 140aa3c80
+extern "C" void hkbRagdollDriver_setRagdoll(char* self, char* nw);  // 140ac6b80
+extern "C" unsigned long long hkbRagdollDriver_getRagdoll(char* a);  // 140ac6cb0
+extern "C" int hkaRagdollInstance_FindBoneIndexForRigidBody(unsigned long long a1, char* a2);  // 140acad50
+extern "C" char* hkpPositionConstraintMotor_ctor(char* a1, float a2);  // 140b79eb0
+extern "C" char* hkpConstraintUtils_convertToPowered(char* a1, char* a2, void* a3);  // 140bac890
+extern "C" char* BSScrapArray_unsigned_int_ctor(char* a1, unsigned int a2);  // 140bd6ed0
+extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
+extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
+extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);  // 140ce11f0
+extern "C" unsigned long long* hkpWorldObject_GetProperty_47d80(unsigned long long* out, char* self, int key);  // 141047d80
+extern "C" void bhkRagdollController_FindBones(BSFadeNode* a1, TempPtrArray* a2, TempPtrArray* a3);  // 14106d6f0
+
+extern "C" char vtbl_1417e1408[];
+extern "C" char vtbl_1417efb40[];
+extern "C" void* DAT_1420bce08;
+extern "C" unsigned char DAT_1420c5b18;
+extern "C" unsigned int DAT_14325a844;
+extern "C" unsigned long long DAT_14326fb58;
+
+namespace {
+__forceinline DWORD TempPtrArray::dwTlsIndex_ex() { return hkMemoryRouter_s_memoryRouter; }
+__forceinline void* TempPtrArray::alloc_lifo(Lifo* l, int n) { return hkLifoAllocator_allocateFromNewSlab(l, n); }
+__forceinline void TempPtrArray::free_lifo(Lifo* l, void* p, unsigned int n) { hkLifoAllocator_slowBlockFree(l, p, n); }
+__forceinline void* TempPtrArray::get_alloc_obj() { return &hkContainerHeapAllocator_s_alloc; }
+
+struct ScrapArrayGuard {
+    ScrapArray arr;
+
+    __forceinline ScrapArrayGuard(unsigned int count) {
+        BSScrapArray_unsigned_int_ctor((char*)&arr, count);
+    }
+
+    __forceinline ~ScrapArrayGuard() {
+        if (arr.data) {
+            BSScrapArrayAllocator_Deallocate(&arr);
+            arr.size = 0;
+        }
+        BSTArrayBase_dtor_e0ca0(&arr.size);
+    }
+};
+}  // namespace
+
+extern "C" bool sub_140bdb9d0(hkbCharacter* self /* src: GUESS (medium) */, BSFadeNode* fadeNode) {
+    char* ragdollDriver = *(char**)&self->ragdollDriver;
+    unsigned long long v5;
+    if (!ragdollDriver) {
+        v5 = 0;
+        hkbRagdollDriver_setRagdoll(*(char**)&self->ragdollDriver, nullptr);
+        return v5 == 0;
+    }
+
+    v5 = hkbRagdollDriver_getRagdoll(ragdollDriver);
+    hkaRagdollInstance* ragdollInstance = (hkaRagdollInstance*)v5;
+    bool result = false;
+    if (!v5 || !bDriveRagdollWithGraph_Animation || !*(void**)&self->setup) {
+        hkbRagdollDriver_setRagdoll(*(char**)&self->ragdollDriver, nullptr);
+        return v5 == 0;
+    }
+
+    TempPtrArray arr1;
+    TempPtrArray arr2;
+    bhkRagdollController_FindBones(fadeNode, &arr1, &arr2);
+
+    hkbCharacterSetup* setup = self->setup;
+    Struct_140bdb9d0_v15* ragdollToAnimationSkeletonMapper = (Struct_140bdb9d0_v15*)setup->ragdollToAnimationSkeletonMapper;
+    Struct_140bdb9d0_v15* savedRagdollToAnimationSkeletonMapper = ragdollToAnimationSkeletonMapper;
+    hkaSkeletonMapper* animationToRagdollSkeletonMapper = setup->animationToRagdollSkeletonMapper;
+    hkaSkeleton* animationSkeleton = setup->animationSkeleton;
+
+    if (animationSkeleton && *(uint64_t*)&((Struct_140bdb9d0_v5*)v5)->unk40 && ragdollToAnimationSkeletonMapper && animationToRagdollSkeletonMapper) {
+        bool isEmpty = false;
+        {
+            ScrapArrayGuard scrap(((unsigned int)ragdollToAnimationSkeletonMapper->unk28));
+            int index = 0;
+            if (ragdollToAnimationSkeletonMapper->unk28 > 0) {
+                intptr_t offset = 0;
+                do {
+                    bool found = false;
+                    int mappingIndex = 0;
+                    int size = animationToRagdollSkeletonMapper->mapping.simpleMappings.size;
+                    if (size > 0) {
+                        intptr_t mappingOffset = 0;
+                        while (!found) {
+                            uintptr_t data = (uintptr_t)animationToRagdollSkeletonMapper->mapping.simpleMappings.data;
+                            uintptr_t unk20 = (uintptr_t)ragdollToAnimationSkeletonMapper->unk20;
+                            if (*(uint16_t*)(data + mappingOffset) == *(uint16_t*)&((Struct_140bdb9d0_unk20*)((char*)unk20 + offset))->unk02) {
+                                if (*(uint16_t*)&((Struct_140bdb9d0_data*)((char*)data + mappingOffset))->unk02 == *(uint16_t*)(unk20 + offset))
+                                    found = true;
+                            }
+                            ++mappingIndex;
+                            mappingOffset += 0x40;
+                            if (mappingIndex >= size)
+                                break;
+                        }
+                    }
+                    if (!found) {
+                        IAllocatorFunctor func;
+                        func.vtbl = (void*)vtbl_1417efb40;
+                        func.alloc = &scrap.arr;
+                        unsigned int idx = BSTArrayBase_AddUninitialized(&scrap.arr.size, &func, scrap.arr.cap, 4);
+                        func.vtbl = (void*)vtbl_1417e1408;
+                        if (idx != 0xFFFFFFFFu) {
+                            scrap.arr.data[idx] = index;
+                        }
+                    }
+                    ++index;
+                    offset += 0x40;
+                } while (index < ragdollToAnimationSkeletonMapper->unk28);
+                v5 = (unsigned long long)ragdollInstance;
+            }
+            isEmpty = (scrap.arr.size == 0);
+        }
+
+        if (isEmpty) {
+            int unk18 = ((Struct_140bdb9d0_v5*)v5)->unk18;
+            int size = arr1.size;
+            if (size >= unk18 && arr2.size >= ((Struct_140bdb9d0_v5*)v5)->unk28) {
+                char allMatched = 1;
+                Struct_140bdb9d0_v77* v29 = nullptr;
+                Struct_140bdb9d0_v77* constraintMotor = nullptr;
+                int index = 0;
+                if (unk18 <= 0) {
+                    result = true;
+                    for (int i = 0; i < size; ++i) {
+                        Struct_140bdb9d0_v58* objectBody = (Struct_140bdb9d0_v58*)sub_1403fca90(arr1.data[i]);
+                        if (objectBody)
+                            *(uint16_t*)&objectBody->unk18 |= 0x400u;
+                    }
+                    return result;
+                }
+
+                intptr_t v85 = 0;
+                intptr_t bodyOffset = 0;
+                char anyReplaced = 0;
+                do {
+                    char hasProperty = 0;
+                    Struct_140bdb9d0_v31* v31 = (Struct_140bdb9d0_v31*)*(char**)(*(uintptr_t*)((Struct_140bdb9d0_v5*)v5)->unk10 + bodyOffset);
+                    int boneIndex = hkaRagdollInstance_FindBoneIndexForRigidBody(v5, (char*)v31);
+                    int animationBone = -1;
+                    if (boneIndex != -1) {
+                        int boneMappingIndex = 0;
+                        if (ragdollToAnimationSkeletonMapper->unk28 > 0) {
+                            intptr_t boneMappingOffset = 0;
+                            do {
+                                if (animationBone != -1)
+                                    break;
+                                uintptr_t unk20 = (uintptr_t)ragdollToAnimationSkeletonMapper->unk20;
+                                if (*(int16_t*)(unk20 + boneMappingOffset) == boneIndex)
+                                    animationBone = *(int16_t*)&((Struct_140bdb9d0_unk20_b*)((char*)unk20 + boneMappingOffset))->unk02;
+                                ++boneMappingIndex;
+                                boneMappingOffset += 0x40;
+                            } while (boneMappingIndex < ragdollToAnimationSkeletonMapper->unk28);
+                        }
+                    }
+
+                    const char* v37 = nullptr;
+                    if (animationBone != -1) {
+                        uintptr_t tbl = (uintptr_t)animationSkeleton->bones.data;
+                        v37 = (const char*)(*(uintptr_t*)&((Struct_140bdb9d0_tbl_el*)tbl)[animationBone].unk00 & ~1ULL);
+                    }
+                    if (!v37) {
+                        uintptr_t text = *(uintptr_t*)&v31->unkB0 & ~1ULL;
+                        size_t len = strlen((const char*)text);
+                        if (len > DAT_14326fb58)
+                            v37 = (const char*)(text + DAT_14326fb58);
+                    }
+
+                    int candidateIndex = 0;
+                    if (size > 0) {
+                        intptr_t candidateOffset = 0;
+                        do {
+                            if (hasProperty)
+                                break;
+                            unsigned long long tmpOut[2];
+                            void** property = (void**)hkpWorldObject_GetProperty_47d80(tmpOut, *(char**)((char*)arr1.data + candidateOffset), 2);
+                            const char* unk10 = nullptr;
+                            if ((unsigned long long)*property) {
+                                Struct_140bdb9d0_v43* propertyObject = (Struct_140bdb9d0_v43*)*(uintptr_t*)&((Struct_140bdb9d0_property*)(*property))->unk10;
+                                if (propertyObject)
+                                    unk10 = (const char*)propertyObject->unk10;
+                            }
+                            if (v37 && unk10 && !_stricmp(v37, unk10)) {
+                                hasProperty = 1;
+                                hkReferencedObject_RemoveReference(*(RefObj**)(*(uintptr_t*)((Struct_140bdb9d0_v5*)v5)->unk10 + bodyOffset));
+                                *(char**)(*(uintptr_t*)((Struct_140bdb9d0_v5*)v5)->unk10 + bodyOffset) = *(char**)((char*)arr1.data + candidateOffset);
+                                hkReferencedObject_AddReference(*(char**)(*(uintptr_t*)((Struct_140bdb9d0_v5*)v5)->unk10 + bodyOffset));
+
+                                intptr_t numConstraints = *(int*)(*(uintptr_t*)((Struct_140bdb9d0_v5*)v5)->unk30 + v85);
+                                if ((int)numConstraints <= 0) {
+                                    v5 = (unsigned long long)ragdollInstance;
+                                } else {
+                                    if (!v29) {
+                                        hkMemoryRouter* lifo = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+                                        hkMemoryAllocator* alloc58 = lifo->heap;
+                                        Struct_140bdb9d0_vtbl58* vtbl58 = (Struct_140bdb9d0_vtbl58*)*(void**)alloc58;
+                                        Struct_140bdb9d0_mem* mem = (Struct_140bdb9d0_mem*)(*(char*(__fastcall**)(void*, int))((char*)vtbl58->unk08))(alloc58, 0x30);
+                                        mem->unk08 = 0x30;
+                                        constraintMotor = (Struct_140bdb9d0_v77*)mem;
+                                        constraintMotor = (Struct_140bdb9d0_v77*)hkpPositionConstraintMotor_ctor((char*)mem, 0.0f);
+                                        constraintMotor->unk20 = 0x3F4CCCCDu;
+                                        constraintMotor->unk1C = 0x42C80000u;
+                                        constraintMotor->unk28 = 0x40A00000u;
+                                        constraintMotor->unk2C = 0x3E4CCCCDu;
+                                    }
+                                    Struct_140bdb9d0_v50* originalConstraint = (Struct_140bdb9d0_v50*)*(char**)((char*)arr2.data + candidateOffset - 8);
+                                    void* constraintOwner = originalConstraint ? originalConstraint->unk58 : nullptr;
+                                    char* poweredConstraint = hkpConstraintUtils_convertToPowered((char*)originalConstraint, (char*)constraintMotor, nullptr);
+                                    (*(void(__fastcall**)(void*, char*))(*(uintptr_t*)constraintOwner + 0x128))(constraintOwner, poweredConstraint);
+                                    hkReferencedObject_RemoveReference((RefObj*)poweredConstraint);
+                                    v5 = (unsigned long long)ragdollInstance;
+                                    hkReferencedObject_RemoveReference(*(RefObj**)((uintptr_t)ragdollInstance->constraints.data + 8 * numConstraints - 8));
+                                    *(char**)(*(uintptr_t*)((Struct_140bdb9d0_v5*)v5)->unk20 + 8 * numConstraints - 8) = poweredConstraint;
+                                    hkReferencedObject_AddReference(*(char**)(*(uintptr_t*)((Struct_140bdb9d0_v5*)v5)->unk20 + 8 * numConstraints - 8));
+                                    v29 = constraintMotor;
+                                }
+                            }
+                            ++candidateIndex;
+                            candidateOffset += 8;
+                            size = arr1.size;
+                        } while (candidateIndex < size);
+                    }
+
+                    char isReplaced = hasProperty ? allMatched : 0;
+                    anyReplaced = isReplaced;
+                    allMatched = isReplaced;
+                    ++index;
+                    bodyOffset += 8;
+                    v85 += 4;
+                    ragdollToAnimationSkeletonMapper = savedRagdollToAnimationSkeletonMapper;
+                } while (index < ((Struct_140bdb9d0_v5*)v5)->unk18);
+
+                if (v29) {
+                    hkReferencedObject_RemoveReference((RefObj*)v29);
+                    size = arr1.size;
+                }
+                if (anyReplaced) {
+                    result = true;
+                    for (int i = 0; i < size; ++i) {
+                        Struct_140bdb9d0_v58* objectBody = (Struct_140bdb9d0_v58*)sub_1403fca90(arr1.data[i]);
+                        if (objectBody)
+                            *(uint16_t*)&objectBody->unk18 |= 0x400u;
+                    }
+                    return result;
+                }
+            }
+        }
+        result = false;
+    }
+
+    hkbRagdollDriver_setRagdoll(*(char**)&self->ragdollDriver, nullptr);
+    return result;
+}

@@ -1,0 +1,45 @@
+// bhkBlendCollisionObject: the methods of the class, one per function of the original (docs/code-layout.md).
+// Layout: types/bhkBlendCollisionObject.h
+#include "types/bhkRigidBody.h"
+#include "types/bhkWorldObject.h"
+#include "types/bhkBlendCollisionObject.h"
+#include "types/hkpEntity.h"
+
+namespace {
+// Struct_14104dac0_dst: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_14104dac0_dst {
+    unsigned char _pad_0[0x8];
+    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    int unk10;                          // 10
+};
+static_assert(sizeof(Struct_14104dac0_dst) == 0x14, "Struct_14104dac0_dst layout");
+}
+
+namespace {
+// Struct_14104dac0_info: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14104dac0_info {
+    unsigned char _pad_0[0x10];
+    void* unk10;  // 10
+};
+static_assert(sizeof(Struct_14104dac0_info) == 0x18, "Struct_14104dac0_info layout");
+}
+extern "C" unsigned char* sub_140b4b240(hkpEntity* a, void* b);
+
+// sub_14104dac0  name: Havok_AccumulateActiveIslandCount  // src: GUESS (confidence: low) (vcall to child info, calls GetSimulationIslandActiveBits, increments dst+0x10 counter when active, c)
+// sub_14104dac0: vcall chain on a1+0x20; conditional dword++ at a2+0x10; clear byte a2+8
+void bhkBlendCollisionObject::sub_14104dac0(void* dst /* src: GUESS (low) */) {
+    SKD_FN(14104dac0);
+    char outByte;  // src: GUESS (low)
+    bhkWorldObject* child = this->body;  // src: GUESS (medium)
+    if (child) {
+        bhkRigidBody* info = child->AsBhkRigidBody();  // src: GUESS (medium)
+        if (info) {
+            hkpEntity* target = (hkpEntity*)info->referencedObject;  // src: GUESS (medium)
+            if (target) {
+                if (*(char*)sub_140b4b240(target, &outByte))
+                    ++((Struct_14104dac0_dst*)dst)->unk10;
+            }
+            *((char*)((Struct_14104dac0_dst*)dst)->unk08) = 0;
+        }
+    }
+}

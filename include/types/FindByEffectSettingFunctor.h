@@ -1,0 +1,41 @@
+// FindByEffectSettingFunctor -- layout inferred: bases from the exe's RTTI, fields from how
+// this codebase's functions of the class access `this` (unk<offset>; types as accessed); sizeof is the
+// known prefix. First generated from CommonLib-based layout data; hand-maintained since
+// CLASS MODE: virtual slots and the methods of src/game/misc/FindByEffectSettingFunctor.cpp;
+// keep it in step with the class file.
+// REAL BASES: MagicItemFindFunctor at 00 as the exe's RTTI records them; their members and
+// virtual slots are inherited, not repeated here.
+// inherit.py: bases at MagicItemFindFunctor=0
+#pragma once
+#include <stddef.h>
+#include <stdint.h>
+#include "types/_nested.h"
+#include "skd.h"
+#include "types/MagicItemFindFunctor.h"
+
+struct Effect;
+struct FindByEffectSettingFunctor;
+
+struct FindByEffectSettingFunctor_vtbl {
+    /* 000 */ void* (*__vecDelDtor)(FindByEffectSettingFunctor* self, unsigned int flags);
+    /* 001 */ void* operator_;
+    /* 002 */ bool (*MatchCondition)(FindByEffectSettingFunctor* self, Effect* effect);
+};
+static_assert(sizeof(FindByEffectSettingFunctor_vtbl) == 0x18, "FindByEffectSettingFunctor vtable");
+
+struct FindByEffectSettingFunctor : public MagicItemFindFunctor {
+    // virtual functions in retail slot order (implicit vtable pointer at 00)
+    virtual ~FindByEffectSettingFunctor();       // slot 000
+    virtual bool MatchCondition(Effect* effect) override; // slot 002  retail: sub_140241170
+
+    // flat union member was: const FindByEffectSettingFunctor_vtbl* vtbl;  // classhdr: vtable access
+
+    // ---- class methods (classhdr.py) ----
+    SKD_METHOD FindByEffectSettingFunctor* DeletingDtor(char flags /* src: GUESS (low) */);  // sub_1402405f0
+};
+
+static_assert(sizeof(FindByEffectSettingFunctor) == 0x18, "FindByEffectSettingFunctor layout");
+static_assert(offsetof(FindByEffectSettingFunctor, index) == 0x08, "FindByEffectSettingFunctor layout");
+static_assert(offsetof(FindByEffectSettingFunctor, pad0C) == 0x0C, "FindByEffectSettingFunctor layout");
+static_assert(offsetof(FindByEffectSettingFunctor, indexCount) == 0x10, "FindByEffectSettingFunctor layout");
+static_assert(offsetof(FindByEffectSettingFunctor, pad14) == 0x14, "FindByEffectSettingFunctor layout");

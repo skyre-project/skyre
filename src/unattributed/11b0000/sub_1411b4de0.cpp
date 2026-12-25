@@ -1,0 +1,164 @@
+#include "array_element.h"
+// name: BSMinHeap_RemoveItem  // src: GUESS (confidence: low) (scans heap array for matching pointer, removes it, sifts down by byte key at +0xC)
+// Heap removal of a matching element (sift-down by byte key at +0xC); returns true if removed.
+#include <windows.h>
+#include <stddef.h>
+
+namespace {
+// Struct_1411b4de0_childSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1411b4de0_childSlot {
+    void* unk00;  // 00
+};
+static_assert(sizeof(Struct_1411b4de0_childSlot) == 0x8, "Struct_1411b4de0_childSlot layout");
+}
+
+namespace {
+struct Struct_1411b4de0_childItem;
+}
+
+// Opaque_1411b4de0_target: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_1411b4de0_target;
+
+namespace {
+// Struct_1411b4de0_childItem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1411b4de0_childItem {
+    unsigned char _pad_0[0xC];
+    unsigned char unk0C;  // 0C
+    unsigned char _pad_D[0x3];
+};
+static_assert(sizeof(Struct_1411b4de0_childItem) == 0x10, "Struct_1411b4de0_childItem layout");
+}
+
+namespace {
+// Struct_1411b4de0_finalSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1411b4de0_finalSlot {
+    Struct_1411b4de0_childItem* unk00;  // 00
+};
+static_assert(sizeof(Struct_1411b4de0_finalSlot) == 0x8, "Struct_1411b4de0_finalSlot layout");
+}
+
+namespace {
+// Struct_1411b4de0_heap: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1411b4de0_heap {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x8];
+    unsigned int unk10;  // 10
+    unsigned char _pad_14[0x4];
+};
+static_assert(sizeof(Struct_1411b4de0_heap) == 0x18, "Struct_1411b4de0_heap layout");
+}
+
+extern "C" __declspec(dllimport) int* _errno(void);
+extern "C" __declspec(dllimport) void _invalid_parameter_noinfo(void);
+
+extern "C" bool sub_1411b4de0(Struct_1411b4de0_heap* heap /* src: GUESS (medium) */, void*** keyRef /* src: GUESS (medium) */) {
+    unsigned count;  // src: GUESS (high) heap element count at +0x10
+    unsigned prevCount;  // src: GUESS (medium) count before removal
+    unsigned lastIndex;  // src: GUESS (medium) index of last element
+    unsigned hole;  // src: GUESS (medium) sift-down hole position
+    unsigned newCount;  // src: GUESS (medium) count after removal
+    unsigned child;  // src: GUESS (medium) chosen child index
+    bool removed;  // src: GUESS (high) return value
+    size_t index;  // src: GUESS (high) scan index
+    size_t byteOffset;  // src: GUESS (high) index * 8
+    char* elements;  // src: GUESS (high) element array at +0x0
+    Opaque_1411b4de0_target* target;  // src: GUESS (medium) element matching the key
+    Struct_1411b4de0_childSlot* lastSlot;  // src: GUESS (medium) slot of last element
+    Struct_1411b4de0_childItem* movedItem;  // src: GUESS (medium) item moved into the hole
+    Struct_1411b4de0_childItem* movedKey;  // src: GUESS (medium) byte key at +0xC of movedItem
+    Struct_1411b4de0_childItem* leftChild;  // src: GUESS (low) left child item
+    Struct_1411b4de0_childItem* rightChild;  // src: GUESS (low) right child item
+    Struct_1411b4de0_childItem* childItem;  // src: GUESS (low) selected child item
+    Struct_1411b4de0_childSlot* childSlot;  // src: GUESS (low) slot of selected child
+    Struct_1411b4de0_childSlot* holeSlot;  // src: GUESS (low) slot at hole
+    Struct_1411b4de0_finalSlot* finalSlot;  // src: GUESS (low) slot receiving moved item
+    Struct_1411b4de0_finalSlot* slot;  // src: GUESS (low) slot at index
+
+    count = heap->unk10;
+    removed = false;
+    index = 0;
+    if (count) {
+        do {
+            elements = (char*)heap->unk00;
+            byteOffset = 8 * index;
+            prevCount = count;
+            target = (Opaque_1411b4de0_target*)*(void**)(elements + byteOffset);
+            if (target == **keyRef) {
+                lastIndex = count - 1;
+                if ((unsigned)index == lastIndex) {
+                    heap->unk10 = lastIndex;
+                    goto LABEL_28;
+                }
+                lastSlot = ARRAY_ELEMENT(Struct_1411b4de0_childSlot, elements, lastIndex);
+                hole = index;
+                *(void**)(elements + byteOffset) = lastSlot->unk00;
+                lastSlot->unk00 = target;
+                newCount = heap->unk10 - 1;
+                heap->unk10 = newCount;
+                if ((unsigned)index < (newCount >> 1)) {
+                    slot = (Struct_1411b4de0_finalSlot*)((char*)heap->unk00 + byteOffset);
+                    if (slot) {
+                        movedItem = slot->unk00;
+                        movedKey = slot->unk00;
+                    } else {
+                        movedKey = 0;
+                        *_errno() = 0x16;
+                        _invalid_parameter_noinfo();
+                        newCount = heap->unk10;
+                        movedItem = 0;
+                    }
+                    if ((unsigned)index < (newCount >> 1)) {
+                        while (1) {
+                            child = 2 * hole + 1;
+                            if (child < newCount - 1) {
+                                leftChild = (Struct_1411b4de0_childItem*)((char**)heap->unk00)[(size_t)child];
+                                rightChild = (Struct_1411b4de0_childItem*)((char**)heap->unk00)[(size_t)(2 * hole + 2)];
+                                if (!leftChild || (rightChild && leftChild->unk0C > rightChild->unk0C))
+                                    child = 2 * hole + 2;
+                            }
+                            childItem = (Struct_1411b4de0_childItem*)((char**)heap->unk00)[(size_t)child];
+                            childSlot = &((Struct_1411b4de0_childSlot*)heap->unk00)[(size_t)child];
+                            if (!childItem || (movedKey && childItem->unk0C > movedKey->unk0C))
+                                goto LABEL_24;
+                            holeSlot = &((Struct_1411b4de0_childSlot*)heap->unk00)[(size_t)hole];
+                            if (!holeSlot)
+                                goto LABEL_22;
+                            if (!childSlot) {
+                                holeSlot->unk00 = 0;
+                                goto LABEL_22;
+                            }
+                            holeSlot->unk00 = childSlot->unk00;
+                            goto LABEL_23;
+                        LABEL_22:
+                            *_errno() = 0x16;
+                            _invalid_parameter_noinfo();
+                        LABEL_23:
+                            newCount = heap->unk10;
+                            hole = child;
+                            if (child >= (newCount >> 1))
+                                goto LABEL_24;
+                        }
+                    LABEL_24:
+                        if (hole != (unsigned)index) {
+                            finalSlot = &((Struct_1411b4de0_finalSlot*)heap->unk00)[(size_t)hole];
+                            if (finalSlot) {
+                                finalSlot->unk00 = movedItem;
+                            } else {
+                                *_errno() = 0x16;
+                                _invalid_parameter_noinfo();
+                            }
+                        }
+                        goto LABEL_28;
+                    }
+                }
+            LABEL_28:
+                index = heap->unk10;
+                removed = true;
+                prevCount = index;
+            }
+            index = (unsigned)(index + 1);
+            count = prevCount;
+        } while ((unsigned)index < prevCount);
+    }
+    return removed;  // src: GUESS (low)
+}

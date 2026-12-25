@@ -1,0 +1,84 @@
+// name: bnet::Mods::StartGetCuratedListRequest  // src: GUESS (confidence: medium) (makes the request and gives it to the network's queue, or fails at once when the library is not started; class from the error texts of its answer handler)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// Reconstructs sub_1412e2510: checks state and input buffer, then dispatches an async task or completes with an error.
+#include <stdint.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_1412e2510_v13: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1412e2510_v13 {
+    unsigned char _pad_0[0x1A70];
+    char* unk1A70;  // 1A70
+};
+static_assert(sizeof(Struct_1412e2510_v13) == 0x1A78, "Struct_1412e2510_v13 layout");
+}
+
+extern "C" bool bnet_Library_IsRunning();  // 1412fce70
+extern "C" long long bnet_MakeOperation_AndQueueCallback_da8c0(long long a1, long long a2, long long* a3);  // 1412da8c0
+extern "C" void* bnet_FixedVector_FixedVector_Copy_6be60(void* a1, void* a2);  // 14126be60
+extern "C" long long sub_1412e9ed0(unsigned long long* a1);
+extern "C" void* bnet_ListCuratedRequest_ctor(void* a1, unsigned int a2, __int64 a3, const wchar_t* a4);  // 141359b30
+extern "C" void* bnet_DeleteObject_d7280(void* p);  // 1412d7280
+extern "C" unsigned long long bnet_GetGlobalContext();  // 1412fc5f0
+extern "C" void* bnet_Network_StartRequest(char* self, void* out, void* arg);  // 1413485b0
+
+extern "C" void* (*DAT_143356368)(size_t);
+
+namespace {
+struct Pending {
+    void* ptr;
+    void (*deleter)(void*);
+    __forceinline ~Pending() {
+        if (deleter) {
+            deleter(ptr);
+        }
+    }
+};
+
+struct ScopedTask {
+    void* ptr;
+    void* (*deleter)(void*);
+    __forceinline ScopedTask(void* p, void* (*d)(void*)) : ptr(p), deleter(d) {}
+    __forceinline ~ScopedTask() {
+        if (deleter) {
+            deleter(ptr);
+        }
+        ptr = nullptr;
+    }
+};
+
+struct VTableObj {
+    struct VT {
+        void* f0;
+        void* f1;
+        void* f2;
+        long long* (*get_pending)(VTableObj*, Pending*);
+    }* vtbl;
+};
+}
+
+extern "C" long long sub_1412e2510(long long a1, __int64 a2, VTableObj* object /* src: GUESS (low) */) {
+    if (!bnet_Library_IsRunning()) {
+        Pending pending;
+        long long* copy = object->vtbl->get_pending(object, &pending);
+        bnet_MakeOperation_AndQueueCallback_da8c0(a1, 0x1000000000006LL, copy);
+    } else {
+        char storage[104];
+        unsigned long long* copy = (unsigned long long*)bnet_FixedVector_FixedVector_Copy_6be60(storage, (void*)(a2 + 8));
+        long long v8 = sub_1412e9ed0(copy);
+        if (v8) {
+            Pending pending;
+            long long* v9 = object->vtbl->get_pending(object, &pending);
+            bnet_MakeOperation_AndQueueCallback_da8c0(a1, v8, v9);
+        } else {
+            Pending pending;
+            const wchar_t* v10 = (const wchar_t*)object->vtbl->get_pending(object, &pending);
+            void* v11 = g_bnet_ModDetails_dtor_pItem(0x23040);
+            void* task = bnet_ListCuratedRequest_ctor(v11, 0x11, a2, v10);
+            ScopedTask scopedTask(task, bnet_DeleteObject_d7280);
+            Struct_1412e2510_v13* v13 = (Struct_1412e2510_v13*)bnet_GetGlobalContext();
+            bnet_Network_StartRequest(v13->unk1A70, (void*)a1, &scopedTask);
+        }
+    }
+    return a1;
+}

@@ -1,0 +1,28 @@
+// name: hkpGroupFilter::isCollisionEnabled  // src: HAVOK_SDK (slot of the vtable at +40 of hkpGroupFilter; the class has there hkpGroupFilter::isCollisionEnabled there (same slot count); `this` is the subobject at that offset)
+// sub_140b3c460: forwards (a1-0x28, a2, [a3+0x24], [a4+0x2c]) to sub_140b3c490 and returns a2.
+
+namespace {
+// Struct_140b3c460_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140b3c460_a3 {
+    unsigned char _pad_0[0x24];
+    unsigned int unk24;  // 24
+};
+static_assert(sizeof(Struct_140b3c460_a3) == 0x28, "Struct_140b3c460_a3 layout");
+}
+
+namespace {
+// Struct_140b3c460_a4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140b3c460_a4 {
+    unsigned char _pad_0[0x2C];
+    unsigned int unk2C;  // 2C
+};
+static_assert(sizeof(Struct_140b3c460_a4) == 0x30, "Struct_140b3c460_a4 layout");
+}
+extern "C" void hkpGroupFilter_isCollisionEnabled_3c490(char* a1, long long a2, unsigned int a3, unsigned int a4);  // 140b3c490
+
+extern "C" long long sub_140b3c460(char* self, long long a2, Struct_140b3c460_a3* a3, Struct_140b3c460_a4* a4) {
+    unsigned int unk2C = a4->unk2C;
+    unsigned int unk24 = a3->unk24;
+    hkpGroupFilter_isCollisionEnabled_3c490(self - 0x28, a2, unk24, unk2C);
+    return a2;
+}

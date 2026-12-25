@@ -1,0 +1,273 @@
+// name: BuildImageUrl  // src: GUESS (confidence: medium) (zeroed input yields "bucket/key" path; otherwise appends "/image/" plus base64-encoded JSON of edits)
+// sub_141372000: builds an image URL (plain bucket/key or base64-encoded JSON edits under /image/) into a1
+#include <stdint.h>
+#include <stddef.h>
+#include <string.h>
+#include "global_names.h"  // global names
+
+// Opaque_141372000_a1: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_141372000_a1;
+
+// Opaque_141372000_ctx: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_141372000_ctx;
+
+namespace {
+// Struct_141372000_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_141372000_a2 {
+    void* unk00;                        // 00
+    void* unk08;                        // 08
+    unsigned char _pad_10[0x10];
+    int unk20;                          // 20
+    int unk24;                          // 24
+    long long unk28;                    // 28
+    long long unk30;                    // 30
+    int unk38;                          // 38
+    unsigned char _pad_3C[0x4];
+};
+static_assert(sizeof(Struct_141372000_a2) == 0x40, "Struct_141372000_a2 layout");
+}
+
+namespace {
+struct Buf;
+struct Q;
+}
+
+extern "C" void FixedString_resize_68070(unsigned long long* p, unsigned long long n);  // 141268070
+extern "C" long long std_vector_dtor_6e430(long long* a1);  // 14126e430
+extern "C" void FixedString_2047_Append(unsigned long long* a1, const char* a2, size_t a3);  // 1412716a0
+extern "C" void JsonWriter_WriteTextMember(void* self, void* a, void* b);  // 14128ab20
+extern "C" Buf* FixedString_Append_8b8d0(Buf* self, const char* s);  // 14128b8d0
+extern "C" uint64_t bnet_StringLength(const char* str);  // 14128eb90
+extern "C" void* bnet_GetLibrarySettings(void);  // 1412fc810
+extern "C" unsigned int sub_1412fc930(char* a);
+extern "C" void* JsonWriter_ctor_ffec0(char* self);  // 1412ffec0
+extern "C" void* FixedString_FixedString_Format_fff60(void* a1, int a2, __int64 aw3, __int64 aw4);  // 1412fff60
+extern "C" unsigned long long JsonText_FromString(void* a1, const char* a2);  // 141300150
+extern "C" void JsonWriter_WriteKey(void* out, const void* mid);  // 1413005b0
+extern "C" void JsonWriter_BeginMember(char* self);  // 1413006c0
+extern "C" char JsonWriter_BeginObject_Named(char* self, const char* a2);  // 141300ff0
+extern "C" void JsonWriter_BeginObject(char* self);  // 141301070
+extern "C" void JsonWriter_EndObject(Q* self);  // 1413010b0
+extern "C" const char* GetImageFormatName(long long a1);  // 14133dcf0
+extern "C" const char* GetFitModeString(long long a1);  // 14133dd30
+extern "C" void* bnet_FixedString_ctor_71ea0(void* a1p, void* a2p);  // 141371ea0
+extern "C" void FixedString_Append_71f50(long long* a1, long long a2);  // 141371f50
+extern "C" int crt_memcpy_s_727b0(void* a1, size_t a2, const void* a3, size_t a4);  // 1413727b0
+extern "C" __int64 base64_encode_bhvr(const unsigned char* a1, char* a2, unsigned long long a3, int a4);  // 1413da400
+extern "C" unsigned long long bnet_Base64EncodedLength(unsigned long long a1);  // 1413da690
+
+extern "C" const char* DAT_1420d5fc0[];
+extern "C" long long DAT_143356368;
+extern "C" void (*DAT_143356370)(long long);
+
+namespace {
+
+struct StrBuf200 {
+    unsigned long long p0;
+    unsigned long long p1;
+    unsigned long long p2;
+    unsigned long long len;
+    unsigned char inline_buf[512];
+};
+
+struct StrBuf800 {
+    long long p0;
+    long long p1;
+    long long p2;
+    long long len;
+    char inline_buf[0x800];
+};
+
+struct JsonBuilder {
+    long long p0;
+    long long p1;
+    long long p2;
+    long long len;
+    char inline_buf[0x1000];
+    long long v49;
+    long long v50;
+    long long v51;
+    long long v52;
+};
+
+struct TempStr {
+    long long p0;
+    char pad[0x728 - 8];
+};
+
+struct Zero64 {
+    unsigned long long q[8];
+};
+
+struct EhGuard {
+    StrBuf800* p;
+    ~EhGuard() {
+        if (p)
+            std_vector_dtor_6e430(&p->p0);
+    }
+};
+
+__forceinline void FreeIfHeap(long long ptr) {
+    if (ptr && g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
+        g_bnet_ModDetails_dtor_ptr(ptr);
+}
+
+__forceinline void AppendQuotedStr(JsonBuilder& jb, TempStr& tmp, const char* key, const char* val) {
+    JsonWriter_BeginMember((char*)&jb);
+    JsonWriter_WriteKey(&jb, key);
+    long long* r = (long long*)JsonText_FromString(&tmp, val);
+    const char* s = (const char*)r[0];
+    if (r[2] == r[0])
+        s = (const char*)(r + 4);
+    FixedString_Append_8b8d0((Buf*)&jb, s);
+    FreeIfHeap(tmp.p0);
+}
+
+__forceinline void AppendKeyInt(JsonBuilder& jb, TempStr& tmp, const char* key, int val) {
+    JsonWriter_BeginMember((char*)&jb);
+    JsonWriter_WriteKey(&jb, key);
+    long long* r = (long long*)FixedString_FixedString_Format_fff60(&tmp, val, 0, 0);
+    const char* s = (const char*)r[0];
+    if (r[2] == r[0])
+        s = (const char*)(r + 4);
+    FixedString_Append_8b8d0((Buf*)&jb, s);
+    FreeIfHeap(tmp.p0);
+}
+
+}  // namespace
+
+extern "C" void* sub_141372000(Opaque_141372000_a1* a1, Struct_141372000_a2* a2) {
+    StrBuf800 v53;
+    v53.p0 = 0;
+    v53.p2 = 0;
+    v53.len = 0;
+    v53.inline_buf[0] = 0;
+    v53.p1 = 0;
+
+    EhGuard guard{&v53};
+
+    Zero64 z;
+    z.q[0] = 0;
+    z.q[1] = 0;
+    z.q[2] = 0;
+    z.q[3] = 0;
+    z.q[4] = 0;
+    z.q[5] = 0;
+    z.q[6] = 0;
+    *(unsigned int*)&z.q[7] = 0;
+
+    if (!memcmp(a2, &z, 0x40)) {
+        guard.p = nullptr;
+        FixedString_Append_71f50(&v53.p0, (long long)a2->unk00);
+        uint64_t slen = bnet_StringLength("/");
+        FixedString_2047_Append((unsigned long long*)&v53.p0, "/", slen);
+        FixedString_Append_71f50(&v53.p0, (long long)a2->unk08);
+        bnet_FixedString_ctor_71ea0(a1, &v53.p0);
+        FreeIfHeap(v53.p0);
+    } else {
+        Opaque_141372000_ctx* ctx = (Opaque_141372000_ctx*)bnet_GetLibrarySettings();
+        int idx = sub_1412fc930((char*)ctx);
+        FixedString_Append_71f50(&v53.p0, (long long)g_pszNull[idx]);
+        uint64_t ilen = bnet_StringLength("/image/");
+        FixedString_2047_Append((unsigned long long*)&v53.p0, "/image/", ilen);
+
+        JsonBuilder v46;
+        TempStr v55;
+        JsonWriter_ctor_ffec0((char*)&v46);
+        JsonWriter_BeginObject((char*)&v46);
+
+        const char* bucket = (const char*)a2->unk00;
+        AppendQuotedStr(v46, v55, "bucket", bucket);
+
+        const char* key = (const char*)a2->unk08;
+        AppendQuotedStr(v46, v55, "key", key);
+
+        JsonWriter_BeginObject_Named((char*)&v46, "edits");
+        if (a2->unk20 || a2->unk24 || a2->unk28) {
+            JsonWriter_BeginObject_Named((char*)&v46, "resize");
+            int w = a2->unk20;
+            if (w)
+                AppendKeyInt(v46, v55, "width", w);
+            int h = a2->unk24;
+            if (h)
+                AppendKeyInt(v46, v55, "height", h);
+            long long fitCode = a2->unk28;
+            if (fitCode) {
+                const char* fitStr = GetFitModeString(fitCode);
+                AppendQuotedStr(v46, v55, "fit", fitStr);
+            }
+            JsonWriter_EndObject((Q*)&v46);
+        }
+
+        long long fmtCode = a2->unk30;
+        if (fmtCode) {
+            const char* fmtStr = GetImageFormatName(fmtCode);
+            JsonWriter_BeginObject_Named((char*)&v46, fmtStr);
+            int qual = a2->unk38;
+            if (qual)
+                AppendKeyInt(v46, v55, "quality", qual);
+            JsonWriter_EndObject((Q*)&v46);
+        }
+
+        JsonWriter_EndObject((Q*)&v46);
+        long long fmtCode2 = a2->unk30;
+        if (fmtCode2) {
+            const char* fmtStr2 = GetImageFormatName(fmtCode2);
+            JsonWriter_WriteTextMember(&v46, "outputFormat", (void*)fmtStr2);
+        }
+        JsonWriter_EndObject((Q*)&v46);
+
+        StrBuf200 v42;
+        v42.p0 = 0;
+        v42.p2 = 0;
+        v42.len = 0;
+        v42.inline_buf[0] = 0;
+        v42.p1 = 0;
+
+        unsigned long long srcLen = v46.len;
+        const unsigned char* srcPtr = (const unsigned char*)v46.inline_buf;
+        if (v46.p2 != v46.p0)
+            srcPtr = (const unsigned char*)v46.p0;
+
+        unsigned long long encLen = bnet_Base64EncodedLength(srcLen);
+        if (v42.p2 != v42.p0) {
+            FixedString_resize_68070(&v42.p0, encLen + 1);
+        } else if (encLen > 0x1F3) {
+            FixedString_resize_68070(&v42.p0, encLen + 1);
+            crt_memcpy_s_727b0((void*)v42.p0, v42.p2 - v42.p0, v42.inline_buf, v42.len + 1);
+        } else if (encLen > v42.len) {
+            memset(&v42.inline_buf[v42.len], 0, encLen - v42.len + 1);
+        } else {
+            v42.inline_buf[encLen] = 0;
+        }
+        v42.len = encLen;
+
+        char* dstPtr = (char*)v42.inline_buf;
+        if (v42.p2 != v42.p0)
+            dstPtr = (char*)v42.p0;
+        base64_encode_bhvr(srcPtr, dstPtr, srcLen, 0);
+
+        const char* finalPtr = (const char*)v42.inline_buf;
+        if (v42.p2 != v42.p0)
+            finalPtr = (const char*)v42.p0;
+        FixedString_Append_71f50(&v53.p0, (long long)finalPtr);
+        bnet_FixedString_ctor_71ea0(a1, &v53.p0);
+
+        std_vector_dtor_6e430((long long*)&v42.p0);
+
+        long long t = v46.v50;
+        if (v46.v49 != v46.v50)
+            t = v46.v49;
+        v46.v50 = t;
+        v46.v52 = 0;
+        if (v46.v49) {
+            if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
+                g_bnet_ModDetails_dtor_ptr(v46.v49);
+            v46.v49 = 0;
+            v46.v50 = 0;
+            v46.v51 = 0;
+        }
+        std_vector_dtor_6e430(&v46.p0);
+    }
+    return a1;
+}

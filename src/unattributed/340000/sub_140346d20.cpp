@@ -1,0 +1,59 @@
+// name: LinkedList_ClearWithCallback  // src: GUESS (confidence: low) (unlinks head nodes at +8, calls optional callback or recursively frees nodes, called from Script::Re)
+// Clears/unlinks a singly linked list at *a1 (node->next at +8); applies a2(node,a3) or recursively frees nodes.
+#include <windows.h>
+
+namespace {
+struct Struct_140346d20_head;
+}
+
+// Opaque_140346d20_arg: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_140346d20_arg;
+
+// Opaque_140346d20_lastResult: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_140346d20_lastResult;
+
+namespace {
+// Struct_140346d20_head: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140346d20_head {
+    void* unk00;                        // 00
+    Struct_140346d20_head* unk08;       // 08
+};
+static_assert(sizeof(Struct_140346d20_head) == 0x10, "Struct_140346d20_head layout");
+}
+
+namespace {
+// Struct_140346d20_listHead: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140346d20_listHead {
+    void* unk00;                        // 00
+    void* unk08;                        // 08
+};
+static_assert(sizeof(Struct_140346d20_listHead) == 0x10, "Struct_140346d20_listHead layout");
+}
+
+extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
+
+extern "C" void* sub_140346d20(Struct_140346d20_listHead* listHead /* src: GUESS (medium) */, void* (*callback)(void*, void*)/* src: GUESS (low) */, Opaque_140346d20_arg* arg /* src: GUESS (low) */) {
+    Opaque_140346d20_lastResult* lastResult = nullptr;  // src: GUESS (medium)
+    Struct_140346d20_listHead* node = (Struct_140346d20_listHead*)listHead->unk08;  // src: GUESS (medium)
+    if (node) {
+        do {
+            void** link = &node->unk08;  // src: GUESS (high)
+            node = (Struct_140346d20_listHead*)*link;
+            *link = nullptr;
+            if (callback) {
+                lastResult = (Opaque_140346d20_lastResult*)callback(listHead->unk08, arg);
+            } else {
+                Struct_140346d20_head* head = (Struct_140346d20_head*)listHead->unk08;  // src: GUESS (medium)
+                if (head) {
+                    sub_140346d20((Struct_140346d20_listHead*)head, nullptr, nullptr);
+                    operator_delete_sized(head, 0x10);
+                }
+            }
+            listHead->unk08 = node;
+        } while (node);
+        listHead->unk00 = nullptr;
+    } else {
+        listHead->unk00 = nullptr;
+    }
+    return lastResult;  // src: GUESS (low)
+}

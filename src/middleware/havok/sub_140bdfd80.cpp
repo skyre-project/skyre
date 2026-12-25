@@ -1,0 +1,101 @@
+// name: BShkbUtils_ResolveNodeInGraph  // src: GUESS (confidence: low) (finds the graph and node index that a node belongs to, through the graph's node table, and returns whether it was found)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// Resolves a form/index pair through a two-level table; writes result to a4[0..1] and *a5, returns a4[0] != 0.
+
+namespace {
+// Struct_140bdfd80_rdi_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140bdfd80_rdi_h {
+    unsigned char _pad_0[0x8];
+    unsigned char unk08[0x8];  // 08
+};
+}
+
+namespace {
+// Struct_140bdfd80_rdi_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
+struct Struct_140bdfd80_rdi_el {
+    unsigned long long unk00;  // 00
+    unsigned char _pad_8[0x18];
+    char* unk20;                        // 20
+    unsigned char _pad_28[0x8];         // 28
+};
+}
+
+namespace {
+// Struct_140bdfd80_rax: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140bdfd80_rax {
+    unsigned char _pad_0[0x42];
+    unsigned char unk42;  // 42
+};
+static_assert(sizeof(Struct_140bdfd80_rax) == 0x43, "Struct_140bdfd80_rax layout");
+}
+
+namespace {
+// Struct_140bdfd80_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140bdfd80_v10 {
+    unsigned char _pad_0[0x10];
+    char* unk10;  // 10
+    unsigned char _pad_18[0x18];
+    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140bdfd80_v10) == 0x38, "Struct_140bdfd80_v10 layout");
+}
+
+namespace {
+// Struct_140bdfd80_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140bdfd80_a3 {
+    unsigned char _pad_0[0x34];
+    int unk34;  // 34
+    unsigned char _pad_38[0x4];
+    int unk3C;  // 3C
+    unsigned char _pad_40[0x2];
+    unsigned short unk42;  // 42
+    unsigned char _pad_44[0x4];
+};
+static_assert(sizeof(Struct_140bdfd80_a3) == 0x48, "Struct_140bdfd80_a3 layout");
+}
+
+namespace {
+// Struct_140bdfd80_a4: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140bdfd80_a4 {
+    void* unk00;                        // 00
+    unsigned long long unk08;           // 08
+};
+static_assert(sizeof(Struct_140bdfd80_a4) == 0x10, "Struct_140bdfd80_a4 layout");
+}
+extern "C" int hkbStateMachine_getStateIndex(char* a, int b, char*);  // 140af4a30
+extern "C" unsigned long long hkbBehaviorGraph_getGlobalTransitionData(void* a);  // 140ace8d0
+extern "C" char* hkbBehaviorGraph_getNodeClone_ce660(void* a, char* b);  // 140ace660
+extern "C" int hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(char* a, char* b, unsigned long long c);  // 140aa6960
+
+struct Opaque_140bdfd80_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
+extern "C" bool sub_140bdfd80(char* object /* src: GUESS (low) */, Opaque_140bdfd80_a2* a2, Struct_140bdfd80_a3* stateId, Struct_140bdfd80_a4* nodeResult /* src: GUESS (medium) */, int* out /* src: GUESS (medium) */) {
+    nodeResult->unk00 = object;
+    nodeResult->unk08 = 0;
+    int unk34 = stateId->unk34;
+    *out = unk34;
+    if (stateId->unk42 & 0x2000) {
+        long long v9 = hkbStateMachine_getStateIndex(object, unk34, (char*)stateId);
+        if (hkbBehaviorGraph_getGlobalTransitionData(a2)) {
+            Struct_140bdfd80_v10* graphData = (Struct_140bdfd80_v10*)hkbBehaviorGraph_getGlobalTransitionData(a2);
+            Struct_140bdfd80_rax* rax = (Struct_140bdfd80_rax*)nodeResult->unk00;
+            if (rax->unk42 == 2)
+                rax = (Struct_140bdfd80_rax*)hkbBehaviorGraph_getNodeClone_ce660(a2, (char*)rax);
+            char* rdi = graphData->unk10;
+            int idx = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault((char*)&graphData->unk30, (char*)rax, 0xFFFFFFFFFFFFFFFFull);
+            char* stateIndices = ((Struct_140bdfd80_rdi_el*)rdi)[(long long)idx].unk20;
+            if (stateIndices) {
+                int stateIndex = ((int*)(*(char**)stateIndices))[v9];
+                if (stateIndex != -1) {
+                    long long nodeOffset = 6 * (long long)stateIndex;
+                    unsigned long long nodeId = ((Struct_140bdfd80_rdi_el*)rdi)[(long long)stateIndex].unk00;
+                    nodeResult->unk08 = ((unsigned long long*)((Struct_140bdfd80_rdi_h*)rdi)->unk08)[nodeOffset];
+                    if (nodeId) {
+                        *(unsigned long long*)&nodeResult->unk00 = nodeId;
+                        *out = stateId->unk3C;
+                    }
+                }
+            }
+        }
+    }
+    return nodeResult->unk00 != nullptr;
+}

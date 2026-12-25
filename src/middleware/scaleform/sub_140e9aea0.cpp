@@ -1,0 +1,102 @@
+// name: GEdgeAA::addVertex  // src: GUESS (confidence: medium) (looks for a vertex of the same place and flags and adds a new one when there is none; returns its number)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_140e9aea0: chunked 12-byte entry lookup/insert (float pair key + flags), returns index
+
+namespace {
+// Struct_140e9aea0_a3_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140e9aea0_a3_el {
+    unsigned char _pad_0[0x8];
+    unsigned int unk08;  // 08
+};
+}
+
+namespace {
+// Struct_140e9aea0_a4_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140e9aea0_a4_el {
+    unsigned char _pad_0[0x8];
+    unsigned int unk08;  // 08
+};
+}
+
+namespace {
+// Struct_140e9aea0_newVertexPage: the fields this code uses; src: SHAPE (2 accesses, class not known)
+struct Struct_140e9aea0_newVertexPage {
+    unsigned long long unk00;           // 00
+    unsigned int unk08;                 // 08
+};
+}
+
+namespace {
+// Struct_140e9aea0_e: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140e9aea0_e {
+    float unk00;                        // 00
+    float unk04;                        // 04
+    unsigned int unk08;                 // 08
+};
+static_assert(sizeof(Struct_140e9aea0_e) == 0xC, "Struct_140e9aea0_e layout");
+}
+
+namespace {
+// Struct_140e9aea0_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140e9aea0_p {
+    unsigned char _pad_0[0x8];
+    unsigned long long unk08;  // 08
+    unsigned char _pad_10[0x8];
+    void* unk18;  // 18
+};
+static_assert(sizeof(Struct_140e9aea0_p) == 0x20, "Struct_140e9aea0_p layout");
+}
+extern "C" void GArrayPagedBase_allocatePage_9ae00(void* a, unsigned long long b);  // 140e9ae00
+
+extern "C" unsigned int sub_140e9aea0(unsigned int* object /* src: GUESS (low) */, unsigned int a2, unsigned int a3, unsigned int a4) {
+    Struct_140e9aea0_p* p = (Struct_140e9aea0_p*)object;
+    char** chunks = (char**)p->unk18;
+    char* vertexPage = chunks[a2 >> 8];
+    unsigned int vertexFlags = *(unsigned int*)(vertexPage + 12 * (unsigned long long)(unsigned char)a2 + 8);
+    if ((int)vertexFlags >= 0)
+        return a2;
+    unsigned int styleFlags = ((Struct_140e9aea0_a3_el*)(chunks[a3 >> 8]))[(unsigned long long)(unsigned char)a3].unk08;
+    if ((int)styleFlags < 0)
+        styleFlags = ((Struct_140e9aea0_a4_el*)(chunks[a4 >> 8]))[(unsigned long long)(unsigned char)a4].unk08;
+    unsigned int styleId = styleFlags & 0xFFFFFF;
+    if ((vertexFlags & 0xFFFFFF) == styleId)
+        return a2;
+    if ((vertexFlags & 0x8000000) == 0) {
+        *(unsigned int*)(vertexPage + 12 * (unsigned long long)(unsigned char)a2 + 8) = styleId | (vertexFlags & 0xFF000000) | 0x18000000;
+        return a2;
+    }
+    unsigned long long vertexPosition = *(unsigned long long*)(vertexPage + 12 * (unsigned long long)(unsigned char)a2);
+    unsigned int result = *object;
+    unsigned int remaining = result;
+    unsigned int stripStart = object[0x3C];
+    if (remaining > stripStart) {
+        for (;;) {
+            unsigned int previousIndex = remaining - 1;
+            char* previousPage = chunks[previousIndex >> 8];
+            Struct_140e9aea0_e* e = &((Struct_140e9aea0_e*)previousPage)[(unsigned long long)(unsigned char)previousIndex];
+            float f0 = *(float*)&vertexPosition;
+            float f1 = *((float*)&vertexPosition + 1);
+            if ((e->unk08 & 0xFFFFFF) == styleId && e->unk00 == f0 && e->unk04 == f1) {
+                if ((int)(remaining - 1) >= 0)
+                    return remaining - 1;
+                break;
+            }
+            --remaining;
+            if (previousIndex <= stripStart)
+                break;
+        }
+    }
+    unsigned long long vertexCount = *(unsigned long long*)object;
+    unsigned int newFlags = styleId | (vertexFlags & 0xFF000000) | 0x10000000;
+    unsigned long long pageIndex = vertexCount >> 8;
+    if (pageIndex >= p->unk08) {
+        GArrayPagedBase_allocatePage_9ae00(object, pageIndex);
+        vertexCount = *(unsigned long long*)object;
+    }
+    unsigned long long wordOffset = 3 * (unsigned long long)(unsigned char)vertexCount;
+    char* newVertexPage = ((char**)p->unk18)[pageIndex];
+    ((Struct_140e9aea0_newVertexPage*)(&((unsigned int*)newVertexPage)[wordOffset]))->unk00 = vertexPosition;
+    ((Struct_140e9aea0_newVertexPage*)(&((unsigned int*)newVertexPage)[wordOffset]))->unk08 = newFlags;
+    ++*(unsigned long long*)object;
+    return result;
+}

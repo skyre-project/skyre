@@ -1,0 +1,225 @@
+// name: BSResource_ProcessEntryState  // src: GUESS (confidence: low) (state-bit CAS loop on a2+0xC, then load and completion callbacks, with pool-slot release)
+// Reconstruct sub_14042d600: BSResource stream/entry state transition and completion handler.
+#include "types/Struct_14042ded0.h"
+#include "polymorphic_object.h"
+#include <windows.h>
+#include <intrin.h>
+#include <stdint.h>
+
+namespace {
+// Struct_14042d600_rbp_val_2: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_14042d600_rbp_val_2 {
+    unsigned char _pad_0[0x168];
+    unsigned char unk168[0x8];  // 168  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_14042d600_rbp_val_2) == 0x170, "Struct_14042d600_rbp_val_2 layout");
+}
+
+namespace {
+// Struct_14042d600_pool_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14042d600_pool_base {
+    unsigned char _pad_0[0x2000];
+    unsigned char unk2000[0x1000];      // 2000  src: SHAPE (embedded object: address only)
+    int unk3000;                        // 3000
+};
+static_assert(sizeof(Struct_14042d600_pool_base) == 0x3004, "Struct_14042d600_pool_base layout");
+}
+
+namespace {
+// Struct_14042d600_slot_ptr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14042d600_slot_ptr {
+    unsigned char _pad_0[0x2000];
+    long long unk2000;  // 2000
+};
+static_assert(sizeof(Struct_14042d600_slot_ptr) == 0x2008, "Struct_14042d600_slot_ptr layout");
+}
+
+namespace {
+// Struct_14042d600_rbp_val: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_14042d600_rbp_val {
+    unsigned char _pad_0[0x160];
+    void* unk160;  // 160
+};
+static_assert(sizeof(Struct_14042d600_rbp_val) == 0x168, "Struct_14042d600_rbp_val layout");
+}
+
+namespace {
+// Struct_14042d600_r14: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14042d600_r14 {
+    unsigned char _pad_0[0x8];
+    void* unk08;  // 08
+};
+static_assert(sizeof(Struct_14042d600_r14) == 0x10, "Struct_14042d600_r14 layout");
+}
+
+namespace {
+struct Loader;
+struct RefObj {
+    void (**vtbl)(RefObj*, unsigned int);
+    void* pad08;
+    volatile long refCount;
+};
+}
+
+extern "C" bool BSTSmartPointer_CompareExchange_51e20(volatile long long* slot, long long* newv, long long* expected);  // 140151e20
+extern "C" void BSResource_AssignResourceRef(void* a1, void* a2, const char* a3, void* a4, char* a5, ...);  // 14042c0e0
+extern "C" unsigned int BSResource_Entry_GetOrLoadResource(void* a1, char* a2, void* a3, Loader* a4, RefObj** a5);  // 14042ded0
+extern "C" void BSFixedString_Release(char** str);  // 140eb1100
+
+namespace {
+struct RefGuard {
+    RefObj* p;
+    __forceinline RefGuard() : p(nullptr) {}
+    __forceinline ~RefGuard() {
+        RefObj* c = p;
+        if (c) {
+            long eax = c->refCount;
+            long edx, r8d;
+            do {
+                edx = eax;
+                r8d = eax - 0x1000;
+                eax = _InterlockedCompareExchange(&c->refCount, r8d, eax);
+            } while (eax != edx);
+            if ((r8d & 0xFFFFF000) == 0) {
+                c->vtbl[0](c, 1);
+            }
+        }
+    }
+};
+
+struct StrGuard {
+    char* s;
+    __forceinline StrGuard() : s(nullptr) {}
+    __forceinline ~StrGuard() {
+        BSFixedString_Release(&s);
+    }
+};
+}
+
+extern "C" void sub_14042d600(char* a1, Struct_14042ded0* a2) {
+    Struct_14042d600_rbp_val* rbp_val = (Struct_14042d600_rbp_val*)a1;
+    long edx = a2->unk0C;
+    bool r12b = false;
+    long ecx_state;
+    long edi;
+
+    for (;;) {
+        long r8d = edx;
+        ecx_state = edx & 0x70000000;
+        if (_bittest(&edx, 27)) {
+            long ecx_new = edx;
+            _bittestandreset(&ecx_new, 27);
+            long eax = _InterlockedCompareExchange((volatile long*)&a2->unk0C, ecx_new, edx);
+            edx = eax;
+            r12b = (eax == r8d);
+            if (r12b)
+                return;
+            continue;
+        }
+        if (((ecx_state - 0x10000000) & 0xEFFFFFFF) != 0) {
+            if (((ecx_state - 0x30000000) & 0xCFFFFFFF) != 0)
+                continue;
+            if (ecx_state != 0x60000000)
+                return;
+            continue;
+        }
+        edi = edx;
+        _bittestandset(&edi, 31);
+        _bittestandreset(&edx, 31);
+        long eax = _InterlockedCompareExchange((volatile long*)&a2->unk0C, edi, edx);
+        if (eax == edx)
+            break;
+        edx = eax;
+    }
+
+    Struct_14042d600_r14* r14 = (Struct_14042d600_r14*)a2->unk10;
+    unsigned int esi = 0;
+    a2->unk10 = nullptr;
+    char* r15 = (char*)r14->unk08;
+    unsigned int r13d = 1;
+
+    {
+        RefGuard v32;
+        if (ecx_state == 0x10000000) {
+            r13d = BSResource_Entry_GetOrLoadResource(rbp_val, (char*)a2, r15, (Loader*)rbp_val->unk160, &v32.p);
+        } else {
+            RefObj* v33;
+            RefObj* rbp_ptr = (RefObj*)a2->unk20;
+            v33 = rbp_ptr;
+            if (rbp_ptr) {
+                long eax = rbp_ptr->refCount;
+                long r8d;
+                do {
+                    r8d = eax;
+                    eax = _InterlockedCompareExchange(&rbp_ptr->refCount, eax + 0x1000, eax);
+                } while (eax != r8d);
+                rbp_ptr = v33;
+            }
+            BSTSmartPointer_CompareExchange_51e20((volatile long long*)&a2->unk20, (long long*)&v33, (long long*)&v32.p);
+            if (rbp_ptr) {
+                long eax = rbp_ptr->refCount;
+                long ecx_old, edx_new;
+                do {
+                    ecx_old = eax;
+                    edx_new = eax - 0x1000;
+                    eax = _InterlockedCompareExchange(&rbp_ptr->refCount, edx_new, eax);
+                } while (eax != ecx_old);
+                if ((edx_new & 0xFFFFF000) == 0) {
+                    ((PolymorphicObject*)v33)->DeletingDtor(1);
+                }
+            }
+            rbp_val = (Struct_14042d600_rbp_val*)a1;
+        }
+
+        RefObj* rcx_obj = v32.p;
+        if (rcx_obj) {
+            StrGuard v34;
+            if (!r15) {
+                bool ok = (*(bool (**)(RefObj*, char**))(*(char**)rcx_obj + 0x50))(rcx_obj, &v34.s);
+                if (ok)
+                    r15 = v34.s;
+            }
+            unsigned char b = *(unsigned char*)&v32.p;
+            BSResource_AssignResourceRef(rbp_val, &v32.p, r15, r14, (char*)a2, b);
+            r13d = 0;
+        }
+    }
+
+    Struct_14042d600_pool_base* pool_base = (Struct_14042d600_pool_base*)((Struct_14042d600_rbp_val_2*)rbp_val)->unk168;
+    if ((uintptr_t)r14 >= (uintptr_t)pool_base && (uintptr_t)r14 < (uintptr_t)&pool_base->unk2000) {
+        BSFixedString_Release((char**)&r14->unk08);
+        unsigned int idx = _InterlockedExchangeAdd((volatile long*)&pool_base->unk3000, 1);
+        Struct_14042d600_slot_ptr* slot_ptr = (Struct_14042d600_slot_ptr*)(&((unsigned long long*)pool_base)[(uintptr_t)idx]);
+        while (_InterlockedCompareExchange64(&slot_ptr->unk2000, (long long)r14, 0) != 0) {
+            DWORD sleep_ms;
+            if (esi < 0x2710) {
+                ++esi;
+                sleep_ms = 0;
+            } else {
+                sleep_ms = 1;
+            }
+            Sleep(sleep_ms);
+        }
+        _mm_mfence();
+    }
+
+    if (r13d) {
+        long eax = a2->unk0C;
+        long edx_old;
+        do {
+            edx_old = eax;
+            long ecx_new = (eax & 0x07FFFFFF) | 0x50000000;
+            eax = _InterlockedCompareExchange((volatile long*)&a2->unk0C, ecx_new, eax);
+        } while (eax != edx_old);
+    } else {
+        long edx_old;
+        do {
+            edx_old = edi;
+            long ecx_new = (edi & 0x07FFFFFF) | 0x38000000;
+            long eax = _InterlockedCompareExchange((volatile long*)&a2->unk0C, ecx_new, edi);
+            edi = eax;
+            if (eax == edx_old)
+                break;
+        } while (!r12b);
+    }
+}

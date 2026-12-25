@@ -1,0 +1,132 @@
+// name: GFxTextLineBuffer::GlyphIterator::UpdateDesc  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.615; declared void GFxTextLineBuffer::GlyphIterator::UpdateDesc(void))
+// sub_140e33f40 -- record-stream "advance": drop the held ref at +0x88 (sub_140cf3270), then if the current record (*this, < end +8) exists:
+// by its flag word (rec->+6) pull optional fields from the cursor (+0x10): bit13 -> ref-counted pointer into +0x80 (old released by
+// sub_140d4fb80), bit12 -> a u32 into +0x70/+0x74, bit11 -> ref-counted pointer (+8 count) into +0x88; bit10 mirrors +0x70 into +0x78 and sets
+// state +0x90; then sub_140e77690(this+0x18): if it fails derive +0x70/+0x78/+0x90 from the flag byte at +0x68 (bits 4, 0-2, 5) and
+// +0x60/+0x64; if it succeeds with bit10 set, +0x78 = +0x70 and state = 1.
+#include "types/Struct_140e087c0_1.h"
+#include "mem_tag_field_vcall.h"
+
+namespace {
+// Struct_140e33f40_rec: the fields this code uses; src: SHAPE (4 accesses, class not known)
+struct Struct_140e33f40_rec {
+    unsigned char _pad_0[0x4];
+    unsigned short unk04;               // 04
+    unsigned short unk06;               // 06
+};
+}
+
+namespace {
+// Struct_140e33f40_rec2: the fields this code uses; src: SHAPE (2 accesses, class not known)
+struct Struct_140e33f40_rec2 {
+    unsigned char _pad_0[0x6];
+    unsigned short unk06;  // 06
+};
+}
+
+namespace {
+// Struct_140e33f40_self: the fields this code uses; src: SHAPE (2 accesses, class not known)
+struct Struct_140e33f40_self {
+    unsigned char _pad_0[0x74];
+    unsigned int unk74;  // 74
+};
+}
+
+namespace {
+// Struct_140e33f40_newRef: the fields this code uses; src: SHAPE (2 accesses, class not known)
+struct Struct_140e33f40_newRef {
+    unsigned char _pad_0[0x8];
+    int unk08;  // 08
+};
+}
+
+namespace {
+// Struct_140e33f40_unk00: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140e33f40_unk00 {
+    unsigned char _pad_0[0x6];
+    unsigned short unk06;  // 06
+};
+}
+extern "C" void GRefCountNTSImpl_Release(void*);  // 140cf3270
+extern "C" void sub_140d4fb80(void*);
+extern "C" char GHighlighterPosIterator_IsFinished(void*);  // 140e77690
+namespace {
+#pragma pack(push, 1)
+struct C4 {
+    unsigned char a;
+    unsigned short b;
+    unsigned char c;
+};
+#pragma pack(pop)
+}
+extern "C" void sub_140e33f40(Struct_140e087c0_1* self /* src: GUESS (high) */) {
+    if (((void*)self->unk88) != 0) GRefCountNTSImpl_Release(((void*)self->unk88));
+    (*(void**)&self->unk88) = 0;
+    char* rec = ((char*)self->unk00);  // src: GUESS (medium)
+    if (rec != 0 && rec < ((char*)self->unk08)) {
+        unsigned short recFlags = ((Struct_140e33f40_rec*)rec)->unk06;  // src: GUESS (medium)
+        if (((unsigned char)(recFlags >> 14)) & 1) {
+            if (((unsigned char)(recFlags >> 13)) & 1) {
+                int* ref = *((int**)self->unk10);  // src: GUESS (medium)
+                if (ref != 0) *ref = *ref + 1;
+                if (((void*)self->unk80) != 0) sub_140d4fb80(((void*)self->unk80));
+                (*(void**)&self->unk80) = ref;
+                self->unk10 = ((char*)self->unk10) + 8;
+            }
+            char* rec2 = ((char*)self->unk00);  // src: GUESS (medium)
+            recFlags = ((Struct_140e33f40_rec2*)rec2)->unk06;
+            if (((unsigned char)(recFlags >> 12)) & 1) {
+                unsigned val = *((unsigned int*)self->unk10);  // src: GUESS (medium)
+                *(unsigned int*)&self->unk70 = val;
+                *(unsigned*)&((Struct_140e33f40_self*)self)->unk74 = val;
+                self->unk10 = (char*)(*(unsigned**)&self->unk10) + 8;
+                recFlags = ((Struct_140e33f40_rec2*)rec2)->unk06;
+            }
+            if (((unsigned char)(recFlags >> 11)) & 1) {
+                char* newRef = *((char**)self->unk10);  // src: GUESS (medium)
+                if (newRef != 0) ((Struct_140e33f40_newRef*)newRef)->unk08 = ((Struct_140e33f40_newRef*)newRef)->unk08 + 1;
+                if (((void*)self->unk88) != 0) GRefCountNTSImpl_Release(((void*)self->unk88));
+                (*(void**)&self->unk88) = newRef;
+                self->unk10 = ((char*)self->unk10) + 8;
+            }
+        }
+        bool bit10Set = (((unsigned char)(((Struct_140e33f40_unk00*)(*(char**)&self->unk00))->unk06 >> 10)) & 1) != 0;  // src: GUESS (medium)
+        if (bit10Set) self->unk78 = *(unsigned int*)&self->unk70;
+        *(unsigned int*)&self->unk90 = bit10Set;
+        char ok = GHighlighterPosIterator_IsFinished(&self->unk18);  // src: GUESS (medium)
+        rec = ((char*)self->unk00);
+        if (ok == 0) {
+            unsigned val = *(unsigned*)&((Struct_140e33f40_self*)self)->unk74;  // src: GUESS (medium)
+            *(unsigned int*)&self->unk70 = val;
+            if ((((Struct_140e33f40_rec*)rec)->unk04 & 0xf000) != 0 || ((*(unsigned char*)&((Struct_140e33f40_rec*)rec)->unk06 >> 3) & 1) != 0) {
+                unsigned char flagByte = self->unk68;  // src: GUESS (medium)
+                if (flagByte & 0x10) {
+                    val = self->unk60;
+                    *(unsigned int*)&self->unk70 = val;
+                    flagByte = self->unk68;
+                }
+                if (flagByte & 7) {
+                    *(unsigned int*)&self->unk90 = flagByte & 7;
+                    flagByte = self->unk68;
+                }
+                if ((flagByte & 0x20) == 0) {
+                    self->unk78 = val;
+                    return;
+                }
+                if ((self->unk68 & 0x20) == 0) {
+                    C4 zero;  // src: GUESS (low)
+                    zero.b = 0;
+                    zero.a = 0;
+                    zero.c = 0;
+                    self->unk78 = *(unsigned*)&zero;
+                    return;
+                }
+                self->unk78 = self->unk64;
+                return;
+            }
+        } else if ((((Struct_140e33f40_rec*)rec)->unk06 >> 10) & 1) {
+            self->unk78 = *(unsigned int*)&self->unk70;
+            *(unsigned int*)&self->unk90 = 1;
+        }
+    }
+}

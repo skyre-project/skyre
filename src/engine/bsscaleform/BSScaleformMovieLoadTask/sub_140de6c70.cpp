@@ -1,0 +1,87 @@
+// name: HashTable_InsertEntry  // src: GUESS (confidence: low) (Scaleform-style open-addressing insert with 32-byte nodes, free-slot marker 0xFFFFFFFFFFFFFFFE, grow)
+// Scaleform hash table insert entry (32-byte nodes, pointer key + value copy/assign)
+#include "types/Struct_140deb840.h"
+#include "types/ScaleformHashSetTable.h"
+#include <stdint.h>
+#include "skd_ints.h"
+struct GString;
+
+namespace {
+// Struct_140de6c70_base: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140de6c70_base {
+    unsigned char _pad_0[0x8];
+    unsigned long long unk08;  // 08
+};
+static_assert(sizeof(Struct_140de6c70_base) == 0x10, "Struct_140de6c70_base layout");
+}
+
+namespace {
+// Struct_140de6c70_pair: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140de6c70_pair {
+    void* unk00;                        // 00
+    void* unk08;                        // 08
+};
+static_assert(sizeof(Struct_140de6c70_pair) == 0x10, "Struct_140de6c70_pair layout");
+}
+
+extern "C" unsigned long long* GString_ctor_fc640(GString* self, void* src);  // 140cfc640
+extern "C" void GString_assign_fd1f0(void* self, void* src);  // 140cfd1f0
+extern "C" long long GHashSet_SetCapacity_ec690(void* a1, void* a2, unsigned long long a3);  // 140dec690
+
+extern "C" void sub_140de6c70(Struct_140deb840* map /* src: GUESS (medium) */, Struct_140deb840* ctx /* src: GUESS (low) */, Struct_140de6c70_pair* pair /* src: GUESS (medium) */, unsigned long long hash /* src: GUESS (high) */) {
+    ScaleformHashSetTable* table = map->unk00;  // src: GUESS (medium)
+    unsigned long long newCap;  // src: GUESS (medium)
+    if (table) {
+        unsigned long long mask = table->entryCount;  // src: GUESS (medium)
+        if ((unsigned long long)(5 * (long long)table->sizeMask) <= 4 * mask + 4)
+            goto insert;
+        newCap = 2 * mask + 2;
+    } else {
+        newCap = 8;
+    }
+    GHashSet_SetCapacity_ec690(map, ctx, newCap);
+
+insert:
+    unsigned long long idx = (unsigned long long)((long long*)map->unk00)[1] & hash;  // src: GUESS (medium)
+    ++((long long*)map->unk00)[0];
+    long long base = (long long)map->unk00;  // src: GUESS (medium)
+    unsigned long long* entry = (unsigned long long*)(base + (idx << 5));  // src: GUESS (medium)
+    u64 next = entry[2];  // src: GUESS (medium)
+    if (next == 0xFFFFFFFFFFFFFFFEULL) {
+        entry[2] = 0xFFFFFFFFFFFFFFFFULL;
+        entry[4] = *(unsigned long long*)pair->unk00;
+        GString_ctor_fc640((GString*)(entry + 5), pair->unk08);
+        entry[3] = idx;
+    } else {
+        unsigned long long freeIdx = idx;  // src: GUESS (medium)
+        do {
+            freeIdx = (freeIdx + 1) & ((Struct_140de6c70_base*)base)->unk08;
+        } while (*(unsigned long long*)(base + (freeIdx << 5) + 0x10) != 0xFFFFFFFFFFFFFFFEULL);
+
+        unsigned long long naturalHash = entry[3];  // src: GUESS (medium)
+        unsigned long long* freeEntry = (unsigned long long*)(base + (freeIdx << 5));  // src: GUESS (medium)
+        if (naturalHash == idx) {
+            freeEntry[2] = next;
+            freeEntry[3] = entry[3];
+            freeEntry[4] = entry[4];
+            GString_ctor_fc640((GString*)(freeEntry + 5), entry + 5);
+            entry[4] = *(unsigned long long*)pair->unk00;
+            GString_assign_fd1f0(entry + 5, pair->unk08);
+            entry[2] = freeIdx;
+        } else {
+            u64* prevNext = (u64*)(base + 0x10 + (naturalHash << 5));  // src: GUESS (medium)
+            for (unsigned long long cur = *prevNext; cur != idx; cur = *prevNext) {  // src: GUESS (medium)
+                prevNext = (u64*)(base + 0x10 + (cur << 5));
+            }
+            freeEntry[2] = next;
+            freeEntry[3] = entry[3];
+            freeEntry[4] = entry[4];
+            GString_ctor_fc640((GString*)(freeEntry + 5), entry + 5);
+            *prevNext = freeIdx;
+            entry[4] = *(unsigned long long*)pair->unk00;
+            GString_assign_fd1f0(entry + 5, pair->unk08);
+            entry[2] = 0xFFFFFFFFFFFFFFFFULL;
+        }
+        entry[3] = idx;
+    }
+}

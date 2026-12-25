@@ -1,0 +1,15 @@
+// name: bnet::OwnedPointer::OwnedPointer_DefaultDelete_14136ffc0  // src: GUESS (confidence: high) (takes the object of another pointer over and stores bnet::DeleteObject as its deleter)
+// sub_14136ffc0: move-construct a pointer-holder from *a2 and set vtable-like slot at +8.
+#include <windows.h>
+extern "C" void bnet_DeleteObject_09e30();  // a code address (was DAT_141309e30, a zero data stub)
+extern "C" void** sub_14136ffc0(void** self, void** a2) {
+    try {
+        void* v = *a2;
+        *a2 = 0;
+        *self = v;
+        self[1] = (void*)(&bnet_DeleteObject_09e30);
+        return self;
+    } catch (...) {
+        throw;
+    }
+}

@@ -1,0 +1,15 @@
+// name: bnet::Request::AddLanguageHeader  // src: GUESS (confidence: medium) (if sub_14128f330(a2) holds, pass sub_14128f360(a2) by address with DAT_1420d61e0 to bnet::Request::AddHeader_FixedString)
+// sub_1413d4160: if sub_14128f330(a2) holds, pass sub_14128f360(a2) by address with DAT_1420d61e0 to sub_1413d32b0.
+extern "C" bool sub_14128f330(char* a);
+extern "C" void bnet_GetLanguageTag_Thunk();  // 14128f360
+extern "C" unsigned char bnet_Request_AddHeader_FixedString(char* a, char* b, void* c);  // 1413d32b0
+extern "C" unsigned char DAT_1420d61e0[];
+
+extern "C" unsigned char sub_1413d4160(char* object /* src: GUESS (low) */, unsigned int a2) {
+    unsigned char result = sub_14128f330((char*)(unsigned long long)a2);
+    if (result) {
+        void* v5 = ((void* (*)(unsigned int))bnet_GetLanguageTag_Thunk)(a2);
+        return bnet_Request_AddHeader_FixedString(object, (char*)DAT_1420d61e0, &v5);
+    }
+    return result;
+}

@@ -1,0 +1,186 @@
+// name: BSScaleformImageLoader::ProcessImageRequest  // src: GUESS (confidence: low) (reads "imageTextureName"/"imageIndex" from GFx object, loads texture, sets "imageLoadState")
+// sub_1405710a0: loads or retrieves a Scaleform image texture by name/index and updates imageLoadState
+#include <intrin.h>
+#include <stdint.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_1405710a0_a1_3: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1405710a0_a1_3 {
+    unsigned char _pad_0[0xE0];
+    void* unkE0;  // E0
+};
+static_assert(sizeof(Struct_1405710a0_a1_3) == 0xE8, "Struct_1405710a0_a1_3 layout");
+}
+
+namespace {
+// Struct_1405710a0_a1_2: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1405710a0_a1_2 {
+    unsigned char _pad_0[0x160];
+    unsigned char unk160[0x8];  // 160  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1405710a0_a1_2) == 0x168, "Struct_1405710a0_a1_2 layout");
+}
+
+namespace {
+// Struct_1405710a0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1405710a0_a1 {
+    unsigned char _pad_0[0xE0];
+    void* unkE0;  // E0
+};
+static_assert(sizeof(Struct_1405710a0_a1) == 0xE8, "Struct_1405710a0_a1 layout");
+}
+
+// Opaque_1405710a0_a3: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_1405710a0_a3;
+
+// Opaque_1405710a0_found: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_1405710a0_found;
+
+namespace {
+// Struct_1405710a0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1405710a0_a2 {
+    void* unk00;                        // 00
+    unsigned int unk08;                 // 08
+    unsigned char _pad_C[0x4];
+    void* unk10;  // 10
+};
+static_assert(sizeof(Struct_1405710a0_a2) == 0x18, "Struct_1405710a0_a2 layout");
+}
+
+namespace {
+// Struct_1405710a0_ptr1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1405710a0_ptr1 {
+    unsigned char _pad_0[0x8];
+    unsigned long long unk08;  // 08
+};
+static_assert(sizeof(Struct_1405710a0_ptr1) == 0x10, "Struct_1405710a0_ptr1 layout");
+}
+
+struct VObj;
+
+extern "C" void ContentMenu_SetDetailImageLoadState_Thunk(__int64 aw1, __int64 aw2, __int64 aw3, __int64 aw4);  // 140574450
+extern "C" void sub_140576420(void* a);
+extern "C" char* ImageLoader_FindSlotByName(void* a1, const char* a2);  // 140576d30
+extern "C" void* sub_140576f50(void* a1, void* a2, const char* a3, const char* a4, unsigned int a5, void* a6, void* a7);
+extern "C" unsigned long long BNETRequester_StartRequest_f6070(void* a1, unsigned int a2, void* a3, void* a4, void* a5, void* a6, unsigned int a7);  // 1405f6070
+extern "C" bool GFxValue_ObjectInterface_GetMember(void* ctx, void* obj, const void* x, void* var, bool flag);  // 140cf5a40
+extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, void* t, void* p);  // 140cf6890
+extern "C" bool GFxValue_ObjectInterface_SetMember(void* self, void* slot2, const void* key, void* arg, char resolve);  // 140cf8350
+
+extern "C" char vtbl_1418eef70[];
+extern "C" long long DAT_1432049c0;
+
+namespace {
+
+struct RefBlock {
+    void (**vtbl)(RefBlock*);
+    volatile long uses;
+    volatile long weaks;
+};
+
+struct SharedPair {
+    void* ptr;
+    RefBlock* ref;
+};
+
+struct GFxVal {
+    void* pObj;
+    unsigned int type;
+    unsigned int pad;
+    union {
+        double num;
+        const char* str;
+        const char** pstr;
+        int* ptr;
+    };
+
+    __forceinline GFxVal() : pObj(nullptr), type(0) {}
+    __forceinline explicit GFxVal(double d) : pObj(nullptr), type(3), num(d) {}
+
+    __forceinline ~GFxVal() {
+        if ((type & 0x40) != 0) {
+            GFxValue_ObjectInterface_ObjectRelease(pObj, this, ptr);
+        }
+    }
+
+    __forceinline const char* GetString() const {
+        return ((type & 0x40) != 0) ? *pstr : str;
+    }
+};
+
+struct FuncStorage {
+    void* slots[8];
+};
+
+__forceinline void ReleaseRef(RefBlock* r) {
+    if (r) {
+        if (_InterlockedExchangeAdd(&r->uses, -1) == 1) {
+            r->vtbl[0](r);
+            if (_InterlockedExchangeAdd(&r->weaks, -1) == 1) {
+                r->vtbl[1](r);
+            }
+        }
+    }
+}
+
+struct SharedGuard {
+    SharedPair p;
+    __forceinline ~SharedGuard() {
+        ReleaseRef(p.ref);
+    }
+};
+
+}  // namespace
+
+extern "C" void sub_1405710a0(Struct_1405710a0_a1_2* a1, Struct_1405710a0_a2* a2, Opaque_1405710a0_a3* a3) {
+    GFxVal texName;
+    if (GFxValue_ObjectInterface_GetMember(a2->unk00, a2->unk10, "imageTextureName", &texName, (a2->unk08 & 0x8F) == 8)) {
+        const char* name = texName.GetString();
+        Opaque_1405710a0_found* found = (Opaque_1405710a0_found*)ImageLoader_FindSlotByName(a1->unk160, name);
+        if (found) {
+            sub_140576420(found);
+            GFxVal stateVal(2.0);
+            GFxValue_ObjectInterface_SetMember(a2->unk00, a2->unk10, "imageLoadState", &stateVal, (a2->unk08 & 0x8F) == 8);
+            return;
+        }
+    }
+
+    GFxVal idxVal;
+    if (GFxValue_ObjectInterface_GetMember(a2->unk00, a2->unk10, "imageIndex", &idxVal, (a2->unk08 & 0x8F) == 8)) {
+        SharedPair* arr = (SharedPair*)(((Struct_1405710a0_a1_3*)a1)->unkE0);
+        unsigned int idx = idxVal.num;
+        RefBlock* ref1 = arr[idx].ref;
+        if (ref1) {
+            _InterlockedIncrement(&ref1->uses);
+            ref1 = arr[idx].ref;
+        }
+        Struct_1405710a0_ptr1* ptr1 = (Struct_1405710a0_ptr1*)arr[idx].ptr;
+        SharedGuard g1;
+        g1.p.ptr = ptr1;
+        g1.p.ref = ref1;
+
+        unsigned int arg5 = ptr1->unk08;
+
+        FuncStorage fn;
+        fn.slots[0] = vtbl_1418eef70;
+        fn.slots[1] = (void*)&ContentMenu_SetDetailImageLoadState_Thunk;
+        fn.slots[7] = &fn;
+
+        SharedGuard g2;
+        const char* s1 = texName.GetString();
+        sub_140576f50(a1->unk160, &g2.p, (const char*)a3, s1, arg5, &fn, a1);
+
+        SharedPair copyPair = {nullptr, nullptr};
+        if (g2.p.ref) {
+            _InterlockedIncrement(&g2.p.ref->uses);
+        }
+        copyPair = g2.p;
+
+        const char* s2 = texName.GetString();
+        BNETRequester_StartRequest_f6070((void*)g_pRequester, 0x6C, a3, (void*)s2, ptr1, &copyPair, arg5);
+
+        GFxVal stateVal(1.0);
+        GFxValue_ObjectInterface_SetMember(a2->unk00, a2->unk10, "imageLoadState", &stateVal, (a2->unk08 & 0x8F) == 8);
+    }
+}

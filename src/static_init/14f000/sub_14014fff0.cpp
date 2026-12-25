@@ -1,0 +1,50 @@
+// name: MagicItem::MagicItem  // src: FO4_PDB (MagicItem::MagicItem, vtref sim 0.78)
+// sub_14014fff0: MagicItem-derived object constructor (base ctor, member ctors, vptr stores, zero-init tail).
+#include "types/TESBoundObject.h"
+#include "types/MagicItem.h"
+#include <windows.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_14014fff0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14014fff0_a1 {
+    char* unk00;                        // 00
+    unsigned char _pad_8[0x28];
+    char* unk30;                        // 30
+    unsigned char unk38[0x8];           // 38  src: SHAPE (embedded object: address only)
+    char* unk40;                        // 40
+    unsigned char _pad_48[0x10];
+    unsigned char unk58[0x10];          // 58  src: SHAPE (embedded object: address only)
+    unsigned char unk68[0x8];           // 68  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_14014fff0_a1) == 0x70, "Struct_14014fff0_a1 layout");
+}
+
+extern "C" char DAT_1417e1430[];
+extern "C" char DAT_1417e2ea0[];
+extern "C" char DAT_1417e3230[];
+extern "C" char DAT_1417e3268[];
+
+extern "C" void* sub_14020d030(void* self);
+extern "C" char* BGSKeywordForm_ctor(char* a);  // 1401d85e0
+extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
+extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
+
+extern "C" char* sub_14014fff0(Struct_14014fff0_a1* a1)
+{
+    MagicItem* const self_ = (MagicItem*)a1;
+    self_->TESBoundObject::Construct();
+    a1->unk30 = TESFullName_vftable;
+    sub_14020d030((char*)&a1->unk38);
+    BGSKeywordForm_ctor((char*)&a1->unk40);
+    a1->unk00 = MagicItem_vftable;
+    a1->unk30 = MagicItem_vftable_TESFullName;
+    a1->unk40 = MagicItem_vftable_BGSKeywordForm;
+    BSTArrayHeapAllocator_ctor((char*)&a1->unk58);
+    BSTArrayBase_ctor((char*)&a1->unk68);
+    self_->hostileCount = 0;
+    *(long long*)&self_->avEffectSetting = 0;
+    *(int*)&self_->preloadCount = 0;
+    *(long long*)&self_->preloadedItem = 0;
+    return (char*)a1;
+}

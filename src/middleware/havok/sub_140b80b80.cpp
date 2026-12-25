@@ -1,0 +1,82 @@
+// name: hkpDefaultWorldMaintenanceMgr::performMaintenanceNoSplit  // src: LE_MAP (?performMaintenanceNoSplit@hkpDefaultWorldMaintenanceMgr@@UAEXPAVhkpWorld@@AAVhkStepInfo@@@Z, matched by vtable slot 0x5 of hkpDefaultWorldMaintenanceMgr; was: hkpDefaultWorldMaintenanceMgr::performMaintenanceNoSplit (src: FNV_XBOX_PDB))
+// locals: src: GUESS (confidence: medium) (named from their use)
+#include "types/hkpDefaultWorldMaintenanceMgr.h"
+#include <windows.h>
+#include <intrin.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140b80b80_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140b80b80_v11 {
+    void* unk00;                        // 00
+    unsigned int unk08;                 // 08
+    unsigned char _pad_C[0x4];
+    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140b80b80_v11) == 0x18, "Struct_140b80b80_v11 layout");
+}
+
+namespace {
+// Struct_140b80b80_result: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140b80b80_result {
+    unsigned char _pad_0[0x8];
+    void* unk08;  // 08
+    unsigned char _pad_10[0x8];
+    void* unk18;  // 18
+};
+static_assert(sizeof(Struct_140b80b80_result) == 0x20, "Struct_140b80b80_result layout");
+}
+
+namespace {
+// Struct_140b80b80_v7: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140b80b80_v7 {
+    void* unk00;                        // 00
+    unsigned int unk08;                 // 08
+    unsigned char _pad_C[0x4];
+    void* unk10;                        // 10
+    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140b80b80_v7) == 0x20, "Struct_140b80b80_v7 layout");
+}
+
+namespace {
+// Struct_140b80b80_value: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140b80b80_value {
+    unsigned char _pad_0[0x8];
+    void* unk08;  // 08
+    unsigned char _pad_10[0x8];
+    void* unk18;  // 18
+};
+static_assert(sizeof(Struct_140b80b80_value) == 0x20, "Struct_140b80b80_value layout");
+}
+
+extern "C" void hkpDefaultWorldMaintenanceMgr_resetWorldTime(char* a1, void* a2, float* a3);  // 140b80d60
+extern "C" DWORD DAT_14325a8e0;
+extern "C" char DAT_1419f6380[];
+extern "C" char DAT_1419f6398[];
+extern "C" char DAT_1419ba240[];
+
+struct Opaque_140b80b80_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
+extern "C" void* sub_140b80b80(hkpDefaultWorldMaintenanceMgr* self, Opaque_140b80b80_a2* world, float* stepInfo) {
+    Struct_140b80b80_value* value = (Struct_140b80b80_value*)TlsGetValue(hkMonitorStream_m_instance);
+    Struct_140b80b80_v7* unk08 = (Struct_140b80b80_v7*)value->unk08;
+    if ((char*)unk08 < (char*)value->unk18) {
+        unk08->unk00 = DAT_1419f6380;
+        unk08->unk10 = DAT_1419f6398;
+        unsigned long long t = __rdtsc();
+        unk08->unk08 = t;
+        value->unk08 = &unk08->unk18;
+    }
+    if (self->unk14 <= *stepInfo)
+        hkpDefaultWorldMaintenanceMgr_resetWorldTime((char*)self, world, stepInfo);
+    Struct_140b80b80_result* result = (Struct_140b80b80_result*)TlsGetValue(hkMonitorStream_m_instance);
+    Struct_140b80b80_result* monitorStream = result;
+    Struct_140b80b80_v11* monitorEntry = (Struct_140b80b80_v11*)result->unk08;
+    if ((char*)monitorEntry < (char*)result->unk18) {
+        monitorEntry->unk00 = DAT_1419ba240;
+        result = (Struct_140b80b80_result*)__rdtsc();
+        monitorEntry->unk08 = (unsigned)(unsigned long long)result;
+        monitorStream->unk08 = &monitorEntry->unk10;
+    }
+    return result;
+}

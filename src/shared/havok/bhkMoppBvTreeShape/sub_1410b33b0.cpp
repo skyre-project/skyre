@@ -1,0 +1,31 @@
+// name: ReadDwordFromStream  // src: GUESS (confidence: low) (calls a read callback at backend+0x10 for 4 bytes, adds the count to backend+8, stores the value out)
+#include "skd_ints.h"
+// Calls the function pointer stored in *(a1+0x298)+0x10, accumulates its return into obj+8, and stores the out-value as a qword.
+
+namespace {
+// Struct_1410b33b0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1410b33b0_self {
+    unsigned char _pad_0[0x298];
+    void* unk298;  // 298
+};
+static_assert(sizeof(Struct_1410b33b0_self) == 0x2A0, "Struct_1410b33b0_self layout");
+}
+
+namespace {
+// Struct_1410b33b0_backend: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1410b33b0_backend {
+    unsigned char _pad_0[0x8];
+    int unk08;  // 08
+    unsigned char _pad_C[0x4];
+    void* unk10;  // 10
+};
+static_assert(sizeof(Struct_1410b33b0_backend) == 0x18, "Struct_1410b33b0_backend layout");
+}
+extern "C" unsigned long long sub_1410b33b0(Struct_1410b33b0_self* self /* src: GUESS (low) */, u64* outQword /* src: GUESS (medium) */) {
+    Struct_1410b33b0_backend* backend = (Struct_1410b33b0_backend*)self->unk298;  // src: GUESS (low) object at self+0x298, type unknown
+    int size = 4;  // src: GUESS (medium) in/out byte count passed to callee
+    unsigned int value;  // src: GUESS (medium) value read back by callee
+    backend->unk08 += (((int (*)(void*, unsigned int*, unsigned int, int*, int))backend->unk10))(backend, &value, 4, &size, 1);
+    *outQword = value;
+    return value;  // src: GUESS (low)
+}

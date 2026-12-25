@@ -1,0 +1,38 @@
+// name: bnet::WinHttpDownloadRequest::QueryData  // src: GUESS (confidence: medium) (WinHTTP data-available poll; records a non-zero error at +0x74 and calls bnet::WinHttpDownloadRequest::CloseRequestHandle)
+// sub_141446ed0: WinHTTP data-available poll; records a non-zero error at +0x74 and calls sub_141446a90.
+
+namespace {
+// Struct_141446ed0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141446ed0_p {
+    unsigned char _pad_0[0x68];
+    void* unk68;  // 68
+    unsigned char _pad_70[0x4];
+    int unk74;                          // 74
+    unsigned char unk78[0x8];           // 78  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_141446ed0_p) == 0x80, "Struct_141446ed0_p layout");
+}
+extern "C" int bnet_WinHttp_ReadHeaders(void*, void*);  // 1413de660
+extern "C" void bnet_WinHttpDownloadRequest_CloseRequestHandle(char*);  // 141446a90
+extern "C" __declspec(dllimport) int WinHttpQueryDataAvailable(void*, unsigned long*);
+extern "C" __declspec(dllimport) unsigned long GetLastError(void);
+
+extern "C" void sub_141446ed0(Struct_141446ed0_p* p) {
+    int err = bnet_WinHttp_ReadHeaders(p->unk68, &p->unk78);
+    if (err) {
+        if (p->unk74)
+            return;
+        p->unk74 = err;
+        bnet_WinHttpDownloadRequest_CloseRequestHandle((char*)p);
+        return;
+    }
+    if (!WinHttpQueryDataAvailable(p->unk68, nullptr)) {
+        err = GetLastError();
+        if (!p->unk74) {
+            if (err) {
+                p->unk74 = err;
+                bnet_WinHttpDownloadRequest_CloseRequestHandle((char*)p);
+            }
+        }
+    }
+}

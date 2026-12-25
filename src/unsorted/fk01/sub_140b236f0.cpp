@@ -1,0 +1,52 @@
+// name: BlendController::GetClampedWeight  // src: GUESS (confidence: low) (Crossfades two indexed slots when flag 0x10 is set, otherwise clamps a per-index float to [0,1] with)
+// Weight/blend getter with crossfade and optional smoothstep curve
+#include "types/hkbBlenderGenerator.h"
+#include <stdint.h>
+#include <intrin.h>
+
+namespace {
+// Struct_140b236f0_a2: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140b236f0_a2 {
+    unsigned char _pad_0[0x40];
+    float unk40;  // 40
+};
+}
+
+namespace {
+// Struct_140b236f0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140b236f0_a1 {
+    unsigned char _pad_0[0x5A];
+    unsigned short unk5A;  // 5A
+    unsigned char _pad_5C[0x4];
+    void* unk60;  // 60
+    unsigned char _pad_68[0x28];
+    float unk90;  // 90
+    unsigned char _pad_94[0x4];
+    unsigned short unk98;               // 98
+    unsigned short unk9A;               // 9A
+    unsigned char _pad_9C[0x4];
+};
+static_assert(sizeof(Struct_140b236f0_a1) == 0xA0, "Struct_140b236f0_a1 layout");
+}
+
+extern "C" float sub_140b236f0(hkbBlenderGenerator* a1, int a2) {
+    uint16_t flags = a1->flags;
+    if ((flags & 0x10) != 0) {
+        if (a2 == (int16_t)(unsigned short)a1->endIntervalIndex)
+            return a1->endIntervalWeight;
+        if (a2 == (int16_t)(unsigned short)a1->beginIntervalIndex)
+            return 1.0f - a1->endIntervalWeight;
+        return 0.0f;
+    }
+
+    char** arr = (char**)a1->children.data;
+    float val = ((Struct_140b236f0_a2*)arr[a2])->unk40;
+    float clamped = 0.0f;
+    if (val >= 0.0f)
+        clamped = val < 1.0f ? val : 1.0f;
+
+    if ((flags & 0x4) != 0)
+        return (3.0f - clamped * 2.0f) * (clamped * clamped);
+
+    return clamped;
+}

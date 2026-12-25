@@ -1,0 +1,84 @@
+// name: hkpLinkedCollidable::getCollisionEntriesSorted  // src: HAVOK_SDK (matching code by its callees, constants and strings (score 1.000))
+// hkArray<hkVector4> copy-assign from the member array at self+0x70/+0x78 into *dst,
+// followed by a sort of the result when the owner's mode byte is 5.
+#include <emmintrin.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140c03870_data_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140c03870_data_el {
+    unsigned char unk00[0x10];  // 00
+};
+}
+
+namespace {
+// Struct_140c03870_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140c03870_self_2 {
+    unsigned char _pad_0[0x160];
+    unsigned char unk160[0x8];  // 160  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140c03870_self_2) == 0x168, "Struct_140c03870_self_2 layout");
+}
+
+namespace {
+// Struct_140c03870_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140c03870_self {
+    unsigned char _pad_0[0x20];
+    signed char unk20;  // 20
+    unsigned char _pad_21[0x4F];
+    void* unk70;                        // 70
+    int unk78;                          // 78
+    unsigned char _pad_7C[0x4];
+};
+static_assert(sizeof(Struct_140c03870_self) == 0x80, "Struct_140c03870_self layout");
+}
+
+struct Arr16 {
+    char* data;
+    int size;
+    unsigned cap;
+};
+
+extern "C" char DAT_1420bce08[];
+extern "C" void hkArrayUtil_reserve(void* alloc, Arr16* d, int count, int elemSize);  // 140aa36f0
+extern "C" void hkAlgorithm_quickSortRecursive_03a10(char* base, int lo, int hi, void* cmp);  // 140c03a10
+extern "C" void sub_140c039f0();
+
+extern "C" long long sub_140c03870(Struct_140c03870_self* self, Arr16* a2) {
+    int n = self->unk78;
+    int common = n;
+    if (n > a2->size)
+        common = a2->size;
+    int cap = a2->cap & 0x3FFFFFFF;
+    if (cap < n) {
+        int dbl = 2 * cap;
+        hkArrayUtil_reserve(hkContainerHeapAllocator_s_alloc, a2, n < dbl ? dbl : n, 0x10);
+    }
+    char* p = a2->data;
+    if (common > 0) {
+        long long off = (char*)self->unk70 - p;
+        long long i = common;
+        do {
+            __m128i v = _mm_loadu_si128((__m128i*)(p + off));
+            p += 0x10;
+            _mm_storeu_si128((__m128i*)(p - 0x10), v);
+            --i;
+        } while (i);
+    }
+    long long rest = n - common;
+    char* q = (char*)&((Struct_140c03870_data_el*)a2->data)[common];
+    if (rest > 0) {
+        long long off = (char*)self->unk70 - a2->data;
+        do {
+            if (q)
+                _mm_storeu_si128((__m128i*)q, _mm_loadu_si128((__m128i*)(q + off)));
+            q += 0x10;
+            --rest;
+        } while (rest);
+    }
+    a2->size = n;
+    long long result = self->unk20;
+    if (*(unsigned char*)(result + (char*)((Struct_140c03870_self_2*)self)->unk160) == 5 && n > 1)
+        hkAlgorithm_quickSortRecursive_03a10(a2->data, 0, n - 1, (void*)sub_140c039f0);
+    return result;
+}

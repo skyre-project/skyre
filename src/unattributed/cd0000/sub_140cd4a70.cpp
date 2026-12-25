@@ -1,0 +1,28 @@
+// name: ReleaseAudioObjectAndQueueMessage  // src: GUESS (confidence: low) (calls a vtable slot on the held object, then queues a message with it to BSAudioManager)
+// sub_140cd4a70: if (*a1) { (*a1)->vfunc[7](*a1); sub_140ccbd30(sub_140cca610(), *a1, a3, 0); }
+#include "types/BSISoundCategory.h"
+#include "types/BSAudioManager.h"
+
+namespace {
+// Struct_140cd4a70_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140cd4a70_holder {
+    void* unk00;  // 00
+};
+static_assert(sizeof(Struct_140cd4a70_holder) == 0x8, "Struct_140cd4a70_holder layout");
+}
+
+// Opaque_140cd4a70_a2: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_140cd4a70_a2;
+
+extern "C" unsigned long long BSAudioManager_GetSingleton_ca610();  // 140cca610
+extern "C" void BSAudioManager_CategoryFade(BSAudioManager*, void*, unsigned short, int);  // 140ccbd30
+
+extern "C" void sub_140cd4a70(Struct_140cd4a70_holder* holder /* src: GUESS (medium) */, Opaque_140cd4a70_a2* a2 /* src: GUESS (low) */, unsigned short msgId /* src: GUESS (low) */) {
+    BSISoundCategory* obj = (BSISoundCategory*)holder->unk00;  // src: GUESS (medium) [retyped obj -> BSISoundCategory: GUESS (confidence: medium), read off the code]
+    if (obj) {
+        // vtable slot 7 (offset 0x38) is called before the message is queued
+        ((void (*)(void*, void*))(*(BSISoundCategory_vtbl**)obj)->SetCategoryAttenuation)(obj, a2);
+        BSAudioManager* audioManager = (BSAudioManager*)BSAudioManager_GetSingleton_ca610();  // src: GUESS (medium)
+        BSAudioManager_CategoryFade(audioManager, holder->unk00, msgId, 0);
+    }
+}

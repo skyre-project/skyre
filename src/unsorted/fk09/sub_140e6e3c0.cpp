@@ -1,0 +1,37 @@
+// name: BSTHashMap::GrowIfNeeded  // src: GUESS (confidence: medium) (null-table init to size 8; grows to 2*cap+2 when count exceeds ~0.8 load factor)
+// sub_140e6e3c0: checks hash table load factor and reserves/rehashes via sub_140e733b0 if needed
+#include <stdint.h>
+
+namespace {
+struct Struct_140e6e3c0_v2;
+}
+
+namespace {
+// Struct_140e6e3c0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140e6e3c0_a1 {
+    Struct_140e6e3c0_v2* unk00;  // 00
+};
+static_assert(sizeof(Struct_140e6e3c0_a1) == 0x8, "Struct_140e6e3c0_a1 layout");
+}
+
+namespace {
+// Struct_140e6e3c0_v2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140e6e3c0_v2 {
+    long long unk00;                    // 00
+    long long unk08;                    // 08
+};
+static_assert(sizeof(Struct_140e6e3c0_v2) == 0x10, "Struct_140e6e3c0_v2 layout");
+}
+
+extern "C" long long* GHashSetBase_GFxGlyphParam_setRawCapacity(void* a1, long long a2, unsigned long long a3);  // 140e733b0
+
+extern "C" long long* sub_140e6e3c0(Struct_140e6e3c0_a1* object /* src: GUESS (low) */, long long a2) {
+    Struct_140e6e3c0_v2* unk00 = object->unk00;
+    if (!unk00)
+        return GHashSetBase_GFxGlyphParam_setRawCapacity(object, a2, 8);
+    unsigned long long unk08 = unk00->unk08;
+    unsigned long long count = unk00->unk00;
+    if (5 * count > 4 * unk08 + 4)
+        return GHashSetBase_GFxGlyphParam_setRawCapacity(object, a2, 2 * unk08 + 2);
+    return (long long*)count;
+}

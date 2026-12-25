@@ -1,0 +1,55 @@
+// name: Json::StyledWriter::unindent  // src: FO4_PDB (order: between 140a8f120 and 140a91490; bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 107, here 108)
+// Json::StyledWriter::unindent (sub_140a8f880)
+#include <stdint.h>
+#include <stddef.h>
+
+namespace {
+// Struct_140a8f880_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140a8f880_a1 {
+    unsigned char _pad_0[0x40];
+    unsigned char unk40[0x10];          // 40  src: SHAPE (embedded object: address only)
+    int unk50;                          // 50
+    unsigned char _pad_54[0x10];
+    int unk64;  // 64
+};
+static_assert(sizeof(Struct_140a8f880_a1) == 0x68, "Struct_140a8f880_a1 layout");
+}
+
+namespace {
+// Struct_140a8f880_str: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140a8f880_str {
+    unsigned long long unk00;  // 00
+    unsigned char _pad_8[0x8];
+    unsigned long long unk10;           // 10
+    unsigned long long unk18;           // 18
+};
+static_assert(sizeof(Struct_140a8f880_str) == 0x20, "Struct_140a8f880_str layout");
+}
+
+struct Str14013a310;
+extern "C" Str14013a310* std_string_append_3a310(Str14013a310* s, unsigned long long count, char ch);
+extern "C" __declspec(dllimport) void _wassert(const wchar_t* message, const wchar_t* filename, unsigned int line);
+
+extern "C" wchar_t DAT_1419b5b30[];
+extern "C" wchar_t DAT_1419b6830[];
+
+extern "C" Str14013a310* sub_140a8f880(Struct_140a8f880_a1* a1) {
+    int indentSize = a1->unk64;
+    if (a1->unk50 < indentSize) {
+        _wassert(DAT_1419b6830, DAT_1419b5b30, 0x1175u);
+    }
+    int step = a1->unk64;
+    uint64_t newSize = *(uint64_t*)&a1->unk50 - (int64_t)step;
+    Struct_140a8f880_str* str = (Struct_140a8f880_str*)&a1->unk40;
+    uint64_t curSize = str->unk10;
+    if (newSize > curSize) {
+        return std_string_append_3a310((Str14013a310*)str, newSize - curSize, 0);
+    }
+    str->unk10 = newSize;
+    char* buf = (char*)str;
+    if (str->unk18 >= 0x10u) {
+        buf = (char*)str->unk00;
+    }
+    buf[newSize] = 0;
+    return (Str14013a310*)curSize;
+}

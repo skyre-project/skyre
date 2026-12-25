@@ -1,0 +1,21 @@
+// name: Obj::ReleaseMembers  // src: GUESS (confidence: low) (called from Obj::~Obj; tears down member fields at self+0x18 and self+0x8)
+// sub_1403e2a50: calls sub_1404e6b80(self+0x18), then tail-calls sub_1404a6810(self+8).
+
+namespace {
+// Struct_1403e2a50_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1403e2a50_self {
+    unsigned char _pad_0[0x8];
+    unsigned char unk08[0x10];          // 08  src: SHAPE (embedded object: address only)
+    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1403e2a50_self) == 0x20, "Struct_1403e2a50_self layout");
+}
+struct Node;
+
+extern "C" void TESCondition_dtor(void* list);  // 1404a6810
+extern "C" void sub_1404e6b80(void* self);
+
+extern "C" void sub_1403e2a50(Struct_1403e2a50_self* self) {
+    sub_1404e6b80(&self->unk18);
+    TESCondition_dtor(&self->unk08);
+}

@@ -1,0 +1,163 @@
+// name: JPEGDecoder::DecodeImage  // src: GUESS (confidence: low) (libjpeg-style marker loop with "junk before marker" error, SOS scan handling, final dequant/IDCT pas)
+// sub_1405a2d40: decodes a JPEG image stream and runs the progressive dequantize/IDCT pass
+#include "types/JpegInputStream.h"
+#include "types/JPEGDecoder.h"
+#include <stdint.h>
+#include "global_names.h"  // global names
+struct JPEGDecoder;
+
+namespace {
+// Struct_1405a2d40_vtable: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
+struct Struct_1405a2d40_vtable {
+    unsigned char _pad_0[0x8];
+    int unk08;  // 08
+    unsigned char _pad_C[0x54];
+};
+static_assert(sizeof(Struct_1405a2d40_vtable) == 0x60, "Struct_1405a2d40_vtable layout");
+}
+
+// Opaque_1405a2d40_data: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_1405a2d40_data;
+
+// Opaque_1405a2d40_dequant: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_1405a2d40_dequant;
+
+extern "C" char JPEGDecoder_stbi_get_marker(JPEGDecoder* a1);  // 1405a3110
+extern "C" void JPEGDecoder_DequantizeBlock(void* a1, void* a2);  // 1405a40d0
+extern "C" int DecodeJpegScan(void* a1);  // 1405a46b0
+extern "C" int ProcessJpegMarker(JPEGDecoder* a1, int a2);  // 1405a69a0
+extern "C" int ParseJpegSOSMarker(JPEGDecoder* a1);  // 1405a6ed0
+extern "C" long long sub_1405a7260(void* a1);
+
+extern "C" const char* DAT_143211020;
+
+extern "C" int sub_1405a2d40(JPEGDecoder* self /* src: GUESS (low) */) {
+    // reset the per-image pointers and the marker state before parsing
+    self->scanBuffer = 0;
+    self->scanBufferEnd = 0;
+    self->inputStream = 0;
+    self->inputStreamEnd = 0;
+    self->huffmanTable = 0;
+    self->huffmanTableEnd = 0;
+    self->outputBuffer = 0;
+    self->outputBufferEnd = 0;
+    self->unk475C = 0;
+
+    if (!self->ReadHeader(0))
+        return 0;
+
+    unsigned int marker = (unsigned char)JPEGDecoder_stbi_get_marker(self);  // src: GUESS (medium)
+    while ((unsigned char)marker != 0xD9) {
+        if (marker == 0xDA) {
+            // start of scan: set up the scan and read the entropy-coded data
+            if (!ParseJpegSOSMarker(self) || !DecodeJpegScan(self))
+                return 0;
+
+            if (self->hasFrameHeader == 0xFF) {
+                while (true) {
+                    JpegInputStream* stream = (JpegInputStream*)self->vtable;  // src: GUESS (medium)
+                    if (stream->unk10 != nullptr) {
+                        if ((((int (*)(void*))stream->unk20))(stream->unk28) != 0) {
+                            if (stream->bufferPos == 0)
+                                goto next_marker;
+                            if ((uintptr_t)stream->buffer >= (uintptr_t)stream->source)
+                                goto next_marker;
+                        }
+                    } else if ((uintptr_t)stream->buffer >= (uintptr_t)stream->source) {
+                        goto next_marker;
+                    }
+
+                    JpegInputStream* stream2 = (JpegInputStream*)self->vtable;  // src: GUESS (medium)
+                    unsigned char* cur = (unsigned char*)stream2->buffer;  // src: GUESS (medium)
+                    unsigned char c;  // src: GUESS (medium)
+                    if ((uintptr_t)cur < (uintptr_t)stream2->source) {
+                        c = *cur;
+                        stream2->buffer = cur + 1;
+                    } else if (stream2->bufferPos != 0) {
+                        // refill the input buffer from the source
+                        unsigned char* buf = (unsigned char*)&stream2->unk38;  // src: GUESS (medium)
+                        int n = (((int (*)(void*, void*, unsigned int))stream2->unk10))(  // src: GUESS (medium)
+                            stream2->unk28, buf, stream2->unk34);
+                        stream2->buffer = buf;
+                        if (n != 0) {
+                            stream2->source = buf + n;
+                        } else {
+                            stream2->bufferPos = 0;
+                            stream2->source = buf + 1;
+                            *buf = 0;
+                        }
+                        unsigned char* p = (unsigned char*)stream2->buffer;  // src: GUESS (medium)
+                        c = *p;
+                        stream2->buffer = p + 1;
+                    } else {
+                        c = 0;
+                    }
+
+                    if (c == 0xFF) {
+                        // 0xFF followed by a marker byte: store the marker and leave the scan
+                        JpegInputStream* stream3 = (JpegInputStream*)self->vtable;  // src: GUESS (medium)
+                        unsigned char* p = (unsigned char*)stream3->buffer;  // src: GUESS (medium)
+                        if ((uintptr_t)p < (uintptr_t)stream3->source) {
+                            unsigned char v = *p;  // src: GUESS (medium)
+                            stream3->buffer = p + 1;
+                            self->hasFrameHeader = v;
+                        } else if (stream3->bufferPos != 0) {
+                            sub_1405a7260(stream3);
+                            unsigned char* p2 = (unsigned char*)stream3->buffer;  // src: GUESS (medium)
+                            unsigned char v = *p2;  // src: GUESS (medium)
+                            stream3->buffer = p2 + 1;
+                            self->hasFrameHeader = v;
+                        } else {
+                            self->hasFrameHeader = 0;
+                        }
+                        break;
+                    }
+
+                    if (c != 0) {
+                        g_LoadJpegImage_a01a0_ptr = "junk before marker";
+                        return 0;
+                    }
+                }
+            }
+        } else {
+            if (!ProcessJpegMarker(self, marker))
+                return 0;
+        }
+
+    next_marker:
+        marker = (unsigned char)JPEGDecoder_stbi_get_marker(self);
+    }
+
+    if (self->componentCount != 0) {
+        // dequantize and IDCT every block of every component
+        int n = 0;
+        if (((Struct_1405a2d40_vtable*)self->vtable)->unk08 > 0) {
+            Struct_1405a2d40_vtable* comp = (Struct_1405a2d40_vtable*)&self->unk45F0;  // src: GUESS (medium)
+            do {
+                int w = (*(int32_t*)((char*)comp - 0x34) + 7) >> 3;  // src: GUESS (medium)
+                int h = (*(int32_t*)((char*)comp - 0x30) + 7) >> 3;  // src: GUESS (medium)
+                if (h > 0) {
+                    for (int j = 0; j < h; ++j) {  // src: GUESS (medium)
+                        if (w > 0) {
+                            intptr_t x_off = 0;  // src: GUESS (medium)
+                            for (int i = 0; i < w; ++i, x_off += 8) {  // src: GUESS (medium)
+                                int blk_idx = (j * comp->unk08 + i) << 6;  // src: GUESS (medium)
+                                Opaque_1405a2d40_data* data = (Opaque_1405a2d40_data*)(*(char**)comp + (intptr_t)blk_idx * 2);  // src: GUESS (medium)
+                                Opaque_1405a2d40_dequant* dequant = (Opaque_1405a2d40_dequant*)((char*)&self->unk3488 + ((intptr_t)*(int32_t*)((char*)comp - 0x44) << 6));  // src: GUESS (medium)
+                                JPEGDecoder_DequantizeBlock(data, dequant);
+
+                                int w2 = *(int32_t*)((char*)comp - 0x2c);  // src: GUESS (medium)
+                                char* dst = *(char**)((char*)comp - 0x20) + x_off + (intptr_t)((w2 * j) << 3);  // src: GUESS (medium)
+                                (((void (*)(char*, int, char*))self->userData))(dst, w2, (char*)data);
+                            }
+                        }
+                    }
+                }
+                ++n;
+                ++comp;
+            } while (n < ((Struct_1405a2d40_vtable*)self->vtable)->unk08);
+        }
+    }
+
+    return 1;
+}

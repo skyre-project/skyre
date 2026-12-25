@@ -1,0 +1,26 @@
+// BSScript::UnlinkedTypes::?A0xe61fef15::riteInstructionsFunctor -- layout inferred: bases from the exe's RTTI, fields from how
+// this codebase's functions of the class access `this` (unk<offset>; types as accessed); sizeof is the
+// known prefix. First generated from CommonLib-based layout data; hand-maintained since
+#pragma once
+#include <stddef.h>
+#include <stdint.h>
+#include "types/_nested.h"
+
+
+struct BSScript__UnlinkedTypes___A0xe61fef15__riteInstructionsFunctor {
+    void* __vftable;                          // 00
+    void* unk08;                              // 08
+    void* unk10;                              // 10
+    int32_t unk18;                            // 18  std::int32_t
+    int32_t unk1C;                            // 1C  std::int32_t
+    int32_t unk20;                            // 20  std::int32_t
+    unsigned char _pad_24[0x4];
+};
+
+static_assert(sizeof(BSScript__UnlinkedTypes___A0xe61fef15__riteInstructionsFunctor) == 0x28, "BSScript__UnlinkedTypes___A0xe61fef15__riteInstructionsFunctor layout");
+static_assert(offsetof(BSScript__UnlinkedTypes___A0xe61fef15__riteInstructionsFunctor, __vftable) == 0x00, "BSScript__UnlinkedTypes___A0xe61fef15__riteInstructionsFunctor layout");
+static_assert(offsetof(BSScript__UnlinkedTypes___A0xe61fef15__riteInstructionsFunctor, unk08) == 0x08, "BSScript__UnlinkedTypes___A0xe61fef15__riteInstructionsFunctor layout");
+static_assert(offsetof(BSScript__UnlinkedTypes___A0xe61fef15__riteInstructionsFunctor, unk10) == 0x10, "BSScript__UnlinkedTypes___A0xe61fef15__riteInstructionsFunctor layout");
+static_assert(offsetof(BSScript__UnlinkedTypes___A0xe61fef15__riteInstructionsFunctor, unk18) == 0x18, "BSScript__UnlinkedTypes___A0xe61fef15__riteInstructionsFunctor layout");
+static_assert(offsetof(BSScript__UnlinkedTypes___A0xe61fef15__riteInstructionsFunctor, unk1C) == 0x1C, "BSScript__UnlinkedTypes___A0xe61fef15__riteInstructionsFunctor layout");
+static_assert(offsetof(BSScript__UnlinkedTypes___A0xe61fef15__riteInstructionsFunctor, unk20) == 0x20, "BSScript__UnlinkedTypes___A0xe61fef15__riteInstructionsFunctor layout");

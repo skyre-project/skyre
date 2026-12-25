@@ -1,0 +1,145 @@
+// name: bnet::Session::GameAccountExternalLinkRequest::GameAccountExternalLinkRequest  // src: GUESS (confidence: medium) (constructor: sets the vtable 141b16dd0 and stores the arguments; class from url /game-account/external-link)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// Builds the /game-account/external-link URL with scheme/token/language params.
+#include <intrin.h>
+#include <stddef.h>
+
+namespace {
+// Struct_141437c80_o: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141437c80_o {
+    char* unk00;                        // 00
+    unsigned char unk08[0x4];           // 08  src: SHAPE (embedded object: address only)
+    int unk0C;                          // 0C
+};
+static_assert(sizeof(Struct_141437c80_o) == 0x10, "Struct_141437c80_o layout");
+}
+
+namespace {
+// Struct_141437c80_o2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141437c80_o2 {
+    char* unk00;                        // 00
+    unsigned char unk08[0x4];           // 08  src: SHAPE (embedded object: address only)
+    int unk0C;                          // 0C
+};
+static_assert(sizeof(Struct_141437c80_o2) == 0x10, "Struct_141437c80_o2 layout");
+}
+
+namespace {
+// Struct_141437c80_a5: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_141437c80_a5 {
+    unsigned char _pad_0[0x4];
+    unsigned char unk04[0x4];  // 04  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_141437c80_a5) == 0x8, "Struct_141437c80_a5 layout");
+}
+
+namespace {
+// Struct_141437c80_a4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141437c80_a4 {
+    unsigned char _pad_0[0x8];
+    unsigned int unk08;  // 08
+    unsigned char _pad_C[0x4];
+    void* unk10;  // 10
+    unsigned char _pad_18[0x8];
+    void* unk20;  // 20
+    unsigned char _pad_28[0x8];
+    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_141437c80_a4) == 0x38, "Struct_141437c80_a4 layout");
+}
+
+namespace {
+// Struct_141437c80_rc: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141437c80_rc {
+    unsigned char _pad_0[0x8];
+    int unk08;  // 08
+};
+static_assert(sizeof(Struct_141437c80_rc) == 0xC, "Struct_141437c80_rc layout");
+}
+
+namespace {
+// Struct_141437c80_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141437c80_self {
+    char* unk00;  // 00
+    unsigned char _pad_8[0x21FB0];
+    unsigned char unk21FB8[0x1088];     // 21FB8  src: SHAPE (embedded object: address only)
+    char unk23040;                      // 23040
+    unsigned char _pad_23041[0x7];
+};
+static_assert(sizeof(Struct_141437c80_self) == 0x23048, "Struct_141437c80_self layout");
+}
+
+struct Client;
+struct Q;
+struct SP {
+    void* p;
+    void* rc;
+};
+
+extern "C" unsigned long long sub_141305380(long long v);
+extern "C" void sub_1413d70e0(char* a, unsigned long long b);
+extern "C" void sub_1413d70c0(char* a, unsigned long long b);
+extern "C" void bnet_Request_AddSessionToken(Client* self, SP sp, bool flag);  // 1413d48b0
+extern "C" void JsonWriter_BeginObject(char* self);  // 141301070
+extern "C" void JsonWriter_EndObject(Q* self);  // 1413010b0
+extern "C" void* GetPlatformName_18980(unsigned int v);  // 141318980
+extern "C" void JsonWriter_WriteTextMember(void* self, void* a, void* b);  // 14128ab20
+extern "C" unsigned long long bnet_GetLanguageTag_Thunk(unsigned int v);  // 14128f360
+extern "C" void SessionTokenRequest_ctor(void* self, void* s, bool b, void* p, unsigned int n);  // 14145a330
+
+extern "C" char DAT_141b16d88[];
+extern "C" char DAT_141b16dd0[];
+extern "C" char DAT_141b16250[];
+extern "C" char DAT_141afaa60[];
+extern "C" char DAT_141a398c0[];
+
+extern "C" void* sub_141437c80(void* object /* src: GUESS (low) */, long long* a2, long long* a3, Struct_141437c80_a4* a4, Struct_141437c80_a5* provider /* src: GUESS (medium) */, void* a6) {
+    Struct_141437c80_self* self = (Struct_141437c80_self*)object;
+    SessionTokenRequest_ctor(object, DAT_141b16d88, true, a6, 0x10);
+    self->unk00 = DAT_141b16dd0;
+    unsigned long long t = sub_141305380(a2[0]);
+    sub_1413d70e0((char*)self, t);
+    t = sub_141305380(a3[0]);
+    sub_1413d70c0((char*)self, t);
+    self->unk23040 = 1;
+    SP v19 = {nullptr, nullptr};
+    Struct_141437c80_rc* rc = (Struct_141437c80_rc*)a2[1];
+    if (rc) {
+        _InterlockedIncrement((volatile long*)&rc->unk08);
+        rc = (Struct_141437c80_rc*)a2[1];
+    }
+    v19.p = (void*)a2[0];
+    v19.rc = rc;
+    bnet_Request_AddSessionToken((Client*)object, v19, false);
+    JsonWriter_BeginObject((char*)&self->unk21FB8);
+    void* platformName = GetPlatformName_18980(a4->unk08);
+    JsonWriter_WriteTextMember(&self->unk21FB8, DAT_141b16250, platformName);
+    void* unk10 = a4->unk10;
+    if (a4->unk20 == unk10)
+        unk10 = &a4->unk30;
+    JsonWriter_WriteTextMember(&self->unk21FB8, DAT_141afaa60, unk10);
+    if (*((char*)provider->unk04)) {
+        unsigned long long languageName = bnet_GetLanguageTag_Thunk(*(unsigned int*)provider);
+        JsonWriter_WriteTextMember(&self->unk21FB8, DAT_141a398c0, (void*)languageName);
+    }
+    JsonWriter_EndObject((Q*)&self->unk21FB8);
+    Struct_141437c80_o* o = (Struct_141437c80_o*)a2[1];
+    if (o) {
+        if (_InterlockedExchangeAdd((volatile long*)&o->unk08, -1) == 1) {
+            (*(void (**)(void*))(o->unk00))(o);
+            if (_InterlockedExchangeAdd((volatile long*)&o->unk0C, -1) == 1)
+                (*(void (**)(void*))(o->unk00 + 8))(o);
+        }
+    }
+    Struct_141437c80_o2* o2 = (Struct_141437c80_o2*)a3[1];
+    if (o2) {
+        if (_InterlockedExchangeAdd((volatile long*)&o2->unk08, -1) == 1) {
+            (*(void (**)(void*))(o2->unk00))(o2);
+            if (_InterlockedExchangeAdd((volatile long*)&o2->unk0C, -1) == 1)
+                (*(void (**)(void*))(o2->unk00 + 8))(o2);
+        }
+    }
+    if (*((char*)provider->unk04))
+        *((char*)provider->unk04) = 0;
+    return object;
+}

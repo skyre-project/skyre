@@ -1,0 +1,10 @@
+// name: NamedEntry_CallSlot8  // src: GUESS (confidence: low) (looks a content entry up and calls its slot 8 with a flag)
+// sub_140588fb0: call sub_1405869a0(obj); if non-null, tail-dispatch vtable slot +0x40 with the byte arg.
+extern "C" void* sub_1405869a0(char* obj);
+
+extern "C" void* sub_140588fb0(char* a1, unsigned char enable /* src: GUESS (medium) */) {
+    void* r = sub_1405869a0(a1);
+    if (r)
+        return (*(void* (**)(void*, unsigned char))(*(char**)r + 0x40))(r, enable);
+    return r;
+}

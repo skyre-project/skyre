@@ -1,0 +1,34 @@
+// name: GFxTextEditorKit::ClearWideCursor  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.826; declared void GFxTextEditorKit::ClearWideCursor(void))
+#include "types/GFxTextEditorKit.h"
+#include "types/BSScaleformMovieLoadRecord.h"
+
+namespace {
+// Struct_140e513a0_found: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140e513a0_found {
+    unsigned char _pad_0[0x8];
+    void* unk08;  // 08
+    unsigned char _pad_10[0x18];
+    void* unk28;  // 28
+};
+static_assert(sizeof(Struct_140e513a0_found) == 0x30, "Struct_140e513a0_found layout");
+}
+
+extern "C" BSScaleformMovieLoadRecord* sub_140e76f30(void* p, unsigned int v);
+extern "C" void* sub_140e503d0(void* a, void* b);
+
+extern "C" void* sub_140e513a0(GFxTextEditorKit* self /* src: GUESS (medium) */) {
+    // clear flag bit 0x100 at +0x88 (not in header yet)
+    *(uint16_t*)&self->Flags &= 0xfeff;
+    Struct_140e513a0_found* found /* src: GUESS (low) */ = (Struct_140e513a0_found*)*(void**)&self->pDocView;
+    void* child /* src: GUESS (low) */ = found->unk28;
+    if (child) {
+        found = (Struct_140e513a0_found*)sub_140e76f30(child, 0x7ffffffe);  // src: GUESS (low)
+        if (found) {
+            if (found->unk08) {
+                found->unk08 = 0;
+                return sub_140e503d0(*(void**)&self->pDocView, found);  // src: GUESS (low)
+            }
+        }
+    }
+    return found;  // src: GUESS (low)
+}

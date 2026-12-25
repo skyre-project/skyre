@@ -1,0 +1,33 @@
+// name: SettingCollectionMap<Setting>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of SettingCollection<Setting>; 6 of 6 other sourced functions in this slot have the name)
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140147ef0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140147ef0_a1 {
+    unsigned char _pad_0[0x118];
+    unsigned char unk118[0x8];          // 118  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140147ef0_a1) == 0x120, "Struct_140147ef0_a1 layout");
+}
+extern "C" char DAT_1417e06b8[];
+extern "C" char DAT_1417e0638[];
+extern "C" char DAT_1417e0308[];
+extern "C" void BSTHashMap_Clear_49b10(char* param_1);  // 140149b10
+extern "C" void NiTStringTemplateMap_dtor_49460(char* param_1);  // 140149460
+extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
+
+// SettingCollectionMap<Setting> ctor with optional sized free (flag bit 0)
+extern "C" void** sub_140147ef0(Struct_140147ef0_a1* a1, char a2) {
+  try {
+    ((void**)a1)[0] = (void*)DAT_1417e06b8;
+    BSTHashMap_Clear_49b10((char*)&a1->unk118);
+    *(void**)&a1->unk118 = (void*)DAT_1417e0638;
+    NiTStringTemplateMap_dtor_49460((char*)&a1->unk118);
+    ((void**)a1)[0] = (void*)SettingCollection_Setting_vftable;
+    if ((a2 & 1) != 0)
+      operator_delete_sized(a1, 0x140);
+    return (void**)a1;
+  } catch (...) {
+    throw;
+  }
+}

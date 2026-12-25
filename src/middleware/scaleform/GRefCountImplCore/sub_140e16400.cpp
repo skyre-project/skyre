@@ -1,0 +1,63 @@
+// name: GMsgFormat::FormatD1<unsigned short>  // src: SCALEFORM_SDK (identical code 1.000; declared void GMsgFormat::FormatD1<unsigned short>(unsigned short const &))
+// sub_140e16400: allocate and register 0x60-byte nodes while sub_140d72dd0 holds
+#include "types/GMemoryHeap.h"
+#include <stdint.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140e16400_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140e16400_self {
+    unsigned char _pad_0[0x9];
+    unsigned char unk09;  // 09
+    unsigned char _pad_A[0x1D6];
+    unsigned char unk1E0[0x8];  // 1E0  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140e16400_self) == 0x1E8, "Struct_140e16400_self layout");
+}
+
+namespace {
+// Struct_140e16400_arena: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140e16400_arena {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x200];
+    unsigned long long unk208;          // 208
+    unsigned long long unk210;          // 210
+};
+static_assert(sizeof(Struct_140e16400_arena) == 0x218, "Struct_140e16400_arena layout");
+}
+
+extern "C" unsigned char sub_140d72dd0(char* self);
+extern "C" char* GLongFormatter_GLongFormatter_Int(void* mem, char* self, unsigned int tag);  // 140d6fd70
+extern "C" void GMsgFormat_AddFormatter(char* self, char* obj, unsigned char flag);  // 140d70d40
+extern "C" GMemoryHeap* DAT_143275ae0;
+
+extern "C" unsigned int sub_140e16400(Struct_140e16400_self* self, uint16_t* v /* name src: FO4_PDB */) {
+    unsigned char res = sub_140d72dd0((char*)self);
+    if (res) {
+        Struct_140e16400_arena* arena = (Struct_140e16400_arena*)&self->unk1E0;
+        do {
+            void* mem;
+            if (arena->unk210 >= 0x60) {
+                uintptr_t p = arena->unk208;
+                uintptr_t next = ((p + 0x5F) & ~(uintptr_t)7) + 8;
+                arena->unk208 = next;
+                uintptr_t used = next - (uintptr_t)arena - 8;
+                if (used < 0x200)
+                    arena->unk210 = 0x200 - used;
+                else
+                    arena->unk210 = 0;
+                mem = (void*)p;
+            } else {
+                void* heap = arena->unk00;
+                if (!heap)
+                    heap = GMemory_pGlobalHeap;
+                mem = (*(void* (**)(void*, uint64_t, uint64_t, uint64_t))(*(char**)heap + 0x48))(heap, 0x60, 8, 0);
+            }
+            char* obj = mem ? GLongFormatter_GLongFormatter_Int(mem, (char*)self, *v) : 0;
+            GMsgFormat_AddFormatter((char*)self, obj, 1);
+            res = sub_140d72dd0((char*)self);
+        } while (res);
+    }
+    ++self->unk09;
+    return res;
+}

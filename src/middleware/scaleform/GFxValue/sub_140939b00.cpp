@@ -1,0 +1,217 @@
+// name: FloatingQuestMarker::Init  // src: LE_MAP (?Init@FloatingQuestMarker@@QAEXXZ, matched by unique string "FloatingQuestMarkerInstance")
+// Reconstructs sub_140939b00: initializes HUD floating quest marker bounds and 48 target instances via Scaleform GFxValue.
+#include "types/FloatingQuestMarker.h"
+#include <stdint.h>
+#include <stddef.h>
+
+namespace {
+// Struct_140939b00_rectBuf: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140939b00_rectBuf {
+    float unk00;                        // 00
+    float unk04;                        // 04
+    float unk08;                        // 08
+    float unk0C;                        // 0C
+};
+static_assert(sizeof(Struct_140939b00_rectBuf) == 0x10, "Struct_140939b00_rectBuf layout");
+}
+
+namespace {
+struct VObj;
+}
+
+extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
+extern "C" void ClearArrayEntries(void* a1, unsigned int a2, unsigned int a3);  // 14093c860
+extern "C" __int64 BSTArray_GFxValue_ConstructElements(__int64* a1, unsigned int a2, unsigned int a3);  // 14093c910
+extern "C" bool BSTArrayHeapAllocator_Allocate(void** arr, unsigned want, int elemSize);  // 140ce0cd0
+extern "C" bool BSTArrayHeapAllocator_Reallocate(void** arr, unsigned want, unsigned front, unsigned gap, unsigned tail, unsigned elemSz);  // 140ce0d50
+extern "C" bool GFxValue_ObjectInterface_AttachMovie(void* pObj, void* pThis, void* pVal, const char* sym, const char* name, unsigned int depth, const void* initArgs);  // 140cf3ba0
+extern "C" char GFxValue_ObjectInterface_GetDisplayInfo(unsigned long long* a1, void* a2, char* a3);  // 140cf5500
+extern "C" bool GFxValue_ObjectInterface_GetMember(void** ctx, VObj* obj, void* x, char* var, bool flag);  // 140cf5a40
+extern "C" void GFxValue_ObjectInterface_ObjectAddRef(void* /*unused*/, char* tag, int* obj);  // 140cf6830
+extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
+extern "C" bool GFxValue_ObjectInterface_SetDisplayInfo(unsigned long long* a1, void* a2, const char* a3);  // 140cf7330
+extern "C" long long NiMatrix4_SetIdentity(char* a1);  // 140d02350
+
+namespace {
+
+struct GFxValue {
+    void* pObjectInterface;
+    unsigned int Type;
+    unsigned int pad;
+    union {
+        double NValue;
+        void* pData;
+        unsigned long long u64;
+    };
+
+    __forceinline GFxValue() : pObjectInterface(nullptr), Type(0) {}
+
+    __forceinline ~GFxValue() {
+        if ((Type >> 6) & 1) {
+            GFxValue_ObjectInterface_ObjectRelease(pObjectInterface, (char*)this, (int*)pData);
+            pObjectInterface = nullptr;
+        }
+    }
+
+    __forceinline GFxValue& operator=(const GFxValue& other) {
+        if (this != &other) {
+            if ((Type >> 6) & 1) {
+                GFxValue_ObjectInterface_ObjectRelease(pObjectInterface, (char*)this, (int*)pData);
+                pObjectInterface = nullptr;
+            }
+            Type = other.Type;
+            u64 = other.u64;
+            if ((other.Type >> 6) & 1) {
+                pObjectInterface = other.pObjectInterface;
+                GFxValue_ObjectInterface_ObjectAddRef(other.pObjectInterface, (char*)this, (int*)pData);
+            }
+        }
+        return *this;
+    }
+};
+
+struct DisplayInfo {
+    double Vars[12];
+    char Mat3D[64];
+    char Mat4D[64];
+    unsigned short Flags;
+
+    __forceinline DisplayInfo() {
+        NiMatrix4_SetIdentity(Mat3D);
+        NiMatrix4_SetIdentity(Mat4D);
+        Flags = 0;
+    }
+};
+
+struct ArrayHeader {
+    GFxValue* data;
+    unsigned int cap;
+    unsigned int pad;
+    unsigned int size;
+};
+
+}  // namespace
+
+extern "C" void sub_140939b00(FloatingQuestMarker* a1) {
+    if ((a1->root.type & 0x8F) != 8)
+        return;
+
+    ArrayHeader* arr = (ArrayHeader*)&a1->unkA0;
+    unsigned int curSize = arr->size;
+    if (curSize != 0x30) {
+        unsigned int curCap = arr->cap;
+        if (curCap >= 0x30) {
+            if (curSize > 0x30) {
+                BSTArray_GFxValue_ConstructElements((__int64*)arr, 0x30, curSize - 0x30);
+                arr->size = 0x30;
+                goto after_resize;
+            }
+        } else {
+            bool ok;
+            if (curCap)
+                ok = BSTArrayHeapAllocator_Reallocate((void**)arr, 0x30, curSize, 0, 0, 0x18);
+            else
+                ok = BSTArrayHeapAllocator_Allocate((void**)arr, 0x30, 0x18);
+            if (!ok)
+                goto after_resize;
+            curSize = arr->size;
+        }
+        ClearArrayEntries(arr, curSize, 0x30 - curSize);
+        arr->size = 0x30;
+    } else {
+        arr->size = 0x30;
+    }
+
+after_resize:
+    GFxValue tlX;
+    GFxValue tlY;
+    GFxValue brX;
+    GFxValue brY;
+
+    if (GFxValue_ObjectInterface_GetMember((void**)a1->root.objectInterface, (VObj*)a1->root.value, "TopLeftRefX", (char*)&tlX, (a1->root.type & 0x8F) == 8) &&
+        GFxValue_ObjectInterface_GetMember((void**)a1->root.objectInterface, (VObj*)a1->root.value, "TopLeftRefY", (char*)&tlY, (a1->root.type & 0x8F) == 8) &&
+        GFxValue_ObjectInterface_GetMember((void**)a1->root.objectInterface, (VObj*)a1->root.value, "BottomRightRefX", (char*)&brX, (a1->root.type & 0x8F) == 8) &&
+        GFxValue_ObjectInterface_GetMember((void**)a1->root.objectInterface, (VObj*)a1->root.value, "BottomRightRefY", (char*)&brY, (a1->root.type & 0x8F) == 8)) {
+        double dTlX = tlX.NValue;
+        float fTlX = dTlX;
+        a1->unk28 = fTlX;
+
+        float fTlY = tlY.NValue;
+        *(float*)&a1->unk2C = fTlY;
+
+        double dBrX = brX.NValue;
+        float fBrX = dBrX;
+        a1->unk30 = fBrX;
+        *(float*)&a1->unk34 = fTlY;
+        *(float*)&a1->unk38 = fTlX;
+
+        double dBrY = brY.NValue;
+        float fBrY = dBrY;
+        *(float*)&a1->unk3C = fBrY;
+        *(float*)&a1->unk40 = fBrX;
+        *(float*)&a1->unk44 = fBrY;
+        *(float*)&a1->unk48 = fTlX;
+        a1->unk4C = fTlY;
+        *(float*)&a1->unk50 = fTlX;
+        a1->unk54 = fBrY;
+        *(float*)&a1->unk58 = fBrX;
+        *(float*)&a1->unk5C = fTlY;
+        *(float*)&a1->unk60 = fBrX;
+        *(float*)&a1->unk64 = fBrY;
+
+        *(float*)&a1->unk68 = (dBrX - dTlX) * 0.5 + dTlX;
+        *(float*)&a1->unk6C = (dBrY - tlY.NValue) * 0.5 + tlY.NValue;
+
+        char rectBuf[16];
+        void* view = a1->view;
+        (*(void(__fastcall**)(void*, char*))(*(char**)view + 0xF8))(view, rectBuf);
+        a1->unk70 = ((Struct_140939b00_rectBuf*)rectBuf)->unk00;
+        a1->unk74 = ((Struct_140939b00_rectBuf*)rectBuf)->unk04;
+        a1->unk78 = ((Struct_140939b00_rectBuf*)rectBuf)->unk08;
+        a1->unk7C = ((Struct_140939b00_rectBuf*)rectBuf)->unk0C;
+    } else {
+        *(unsigned int*)&a1->unk28 = 0x42C80000;
+        *(unsigned int*)&*(float*)&a1->unk2C = 0x42C80000;
+        *(unsigned int*)&a1->unk30 = 0x44938000;
+        *(unsigned int*)&*(float*)&a1->unk34 = 0x42C80000;
+        *(unsigned int*)&*(float*)&a1->unk38 = 0x42C80000;
+        *(unsigned int*)&*(float*)&a1->unk3C = 0x441B0000;
+        *(unsigned int*)&*(float*)&a1->unk40 = 0x44938000;
+        *(unsigned int*)&*(float*)&a1->unk44 = 0x441B0000;
+        *(unsigned int*)&*(float*)&a1->unk48 = 0x42C80000;
+        *(unsigned int*)&a1->unk4C = 0x42C80000;
+        *(unsigned int*)&*(float*)&a1->unk50 = 0x42C80000;
+        *(unsigned int*)&a1->unk54 = 0x441B0000;
+        *(unsigned int*)&*(float*)&a1->unk58 = 0x44938000;
+        *(unsigned int*)&*(float*)&a1->unk5C = 0x42C80000;
+        *(unsigned int*)&*(float*)&a1->unk60 = 0x44938000;
+        *(unsigned int*)&*(float*)&a1->unk64 = 0x441B0000;
+        *(unsigned int*)&*(float*)&a1->unk68 = 0x44200000;
+        *(unsigned int*)&*(float*)&a1->unk6C = 0x43B40000;
+        *(unsigned int*)&a1->unk70 = 0;
+        *(unsigned int*)&a1->unk74 = 0;
+        *(unsigned int*)&a1->unk78 = 0x44A00000;
+        *(unsigned int*)&a1->unk7C = 0x44340000;
+    }
+
+    DisplayInfo dinfo;
+    for (unsigned int i = 0; i < 0x30; ++i) {
+        char buf[16];
+        crt_sprintf_s_18990(buf, 0x10, "target%i", i);
+        GFxValue targetVal;
+        GFxValue instVal;
+        GFxValue_ObjectInterface_GetMember((void**)a1->root.objectInterface, (VObj*)a1->root.value, "FloatingQuestMarkerInstance", (char*)&instVal, (a1->root.type & 0x8F) == 8);
+        if ((instVal.Type & 0x8F) == 8) {
+            GFxValue_ObjectInterface_AttachMovie(instVal.pObjectInterface, instVal.pData, &targetVal, "quest target_HUD", buf, 0xFFFFFFFF, nullptr);
+            GFxValue_ObjectInterface_GetDisplayInfo((unsigned long long*)targetVal.pObjectInterface, targetVal.pData, (char*)&dinfo);
+            dinfo.Flags |= 0x20;
+            dinfo.Vars[5] = 0.0;
+            GFxValue_ObjectInterface_SetDisplayInfo((unsigned long long*)targetVal.pObjectInterface, targetVal.pData, (const char*)&dinfo);
+            arr->data[i] = targetVal;
+        }
+    }
+
+    GFxValue_ObjectInterface_GetDisplayInfo((unsigned long long*)a1->root.objectInterface, (void*)a1->root.value, (char*)&dinfo);
+    a1->unk80 = dinfo.Vars[0];
+    a1->unk84 = dinfo.Vars[1];
+}

@@ -1,0 +1,67 @@
+// name: bhkContactListenerArray::~bhkContactListenerArray  // src: GUESS (confidence: low) (puts the vtable back and releases both counted pointers of each array element)
+// locals: src: GUESS (confidence: medium) (named from their use)
+#include "types/NiRefObject.h"
+#include <intrin.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_1403fbc00_v2: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1403fbc00_v2 {
+    unsigned char _pad_0[0x10];
+    char* unk10;  // 10
+};
+static_assert(sizeof(Struct_1403fbc00_v2) == 0x18, "Struct_1403fbc00_v2 layout");
+}
+
+namespace {
+// Struct_1403fbc00_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1403fbc00_v6 {
+    unsigned char _pad_0[0x8];
+    int unk08;  // 08
+};
+static_assert(sizeof(Struct_1403fbc00_v6) == 0xC, "Struct_1403fbc00_v6 layout");
+}
+
+namespace {
+// Struct_1403fbc00_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1403fbc00_a1 {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x8];
+    void* unk10;  // 10
+    unsigned char _pad_18[0x8];
+    unsigned int unk20;  // 20
+    unsigned char _pad_24[0x4];
+};
+static_assert(sizeof(Struct_1403fbc00_a1) == 0x28, "Struct_1403fbc00_a1 layout");
+}
+extern "C" void ActorCause_DecRefCount(char* self);  // 140441f30
+extern "C" void ReleaseRecordArray_fc660(char* self);  // 1403fc660
+extern "C" char DAT_141866570[];
+extern "C" char DAT_1418664b0[];
+extern "C" void* DAT_1421a05b8;
+// hkpContactListener-style teardown: release element array, reset vptr, return final vtable.
+extern "C" void** sub_1403fbc00(Struct_1403fbc00_a1* self) {
+    self->unk00 = FOCollisionListener_vftable;
+    Struct_1403fbc00_v2* unk10 = (Struct_1403fbc00_v2*)self->unk10;
+    if (unk10) {
+        unsigned int unk20 = self->unk20;
+        if (unk20) {
+            unsigned long long remaining = unk20;
+            do {
+                char* v5 = unk10->unk10;
+                if (v5)
+                    ActorCause_DecRefCount(v5);
+                volatile Struct_1403fbc00_v6* object = (Struct_1403fbc00_v6*)*(volatile long**)unk10;
+                if (object && _InterlockedExchangeAdd((volatile long*)&object->unk08, -1) == 1)
+                    ((NiRefObject*)object)->DeleteThis();
+                ++unk10;
+                --remaining;
+            } while (remaining);
+        }
+        self->unk20 = 0;
+    }
+    ReleaseRecordArray_fc660((char*)&self->unk10);
+    g_pFOCollisionListener = 0;
+    self->unk00 = hkpContactListener_vftable;
+    return (void**)hkpContactListener_vftable;
+}

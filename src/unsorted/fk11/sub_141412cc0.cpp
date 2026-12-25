@@ -1,0 +1,26 @@
+// name: std::vector::reserve  // src: GUESS (confidence: medium) (what the code does; see the comment below)
+// std::vector<0x968-byte>::reserve — checks capacity and reallocates or throws length_error
+#include <stdint.h>
+#include "skd_ints.h"
+
+namespace {
+// Struct_141412cc0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141412cc0_a1 {
+    long long unk00;  // 00
+    unsigned char _pad_8[0x8];
+    long long unk10;  // 10
+};
+static_assert(sizeof(Struct_141412cc0_a1) == 0x18, "Struct_141412cc0_a1 layout");
+}
+
+extern "C" void std_vector_Reallocate_11f30(void* a1, unsigned long long a2);  // 141411f30
+extern "C" __declspec(noreturn) void std_vector_Xlen_121e0();
+
+extern "C" void sub_141412cc0(Struct_141412cc0_a1* object /* src: GUESS (low) */, u64 a2) {
+    unsigned __int64 cap = (object->unk10 - object->unk00) / 0x968;
+    if (a2 > cap) {
+        if (a2 > 0x1B37484AD806CDULL)
+            std_vector_Xlen_121e0();
+        std_vector_Reallocate_11f30(object, a2);
+    }
+}

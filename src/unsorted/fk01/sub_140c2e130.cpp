@@ -1,0 +1,21 @@
+// name: IsPointBehindPlane  // src: GUESS (confidence: low) (dots point - origin with a normal from a2[0] and compares to a threshold, returning bool)
+// sub_140c2e130: tests whether dot3(*a3 - a2[1], a2[0]) < DAT_1417eab78 and writes result to *a1
+#include <intrin.h>
+#include "global_names.h"  // global names
+
+extern "C" float DAT_1417eab78;
+
+extern "C" bool* sub_140c2e130(bool* a1, const __m128* a2, const __m128* a3) {
+    __m128 v = _mm_mul_ps(_mm_sub_ps(*a3, a2[1]), a2[0]);
+    __m128 y = _mm_shuffle_ps(v, v, 0x55);
+    __m128 xy = _mm_add_ss(y, v);
+    __m128 z = _mm_shuffle_ps(v, v, 0xAA);
+    __m128 xyz = _mm_add_ss(z, xy);
+    volatile float dot = _mm_cvtss_f32(xyz);
+    if (dot < kFloat_Neg0p001) {
+        *a1 = true;
+        return a1;
+    }
+    *a1 = false;
+    return a1;
+}

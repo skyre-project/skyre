@@ -1,0 +1,34 @@
+// name: GArray<GFxFilterDesc>::GArray(const GArray&)  // src: GUESS (confidence: medium) (an empty array, room for the other's elements of 0x9C bytes, then a copy of them)
+// sub_140d301c0: init container from (src ptr, count) pair; zero header, reserve n*1.25, set size, copy 0x9c-byte elements.
+#include "types/Struct_140d7c720.h"
+#include "types/Struct_140d30970.h"
+
+namespace {
+// Struct_140d301c0_unk00_el: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140d301c0_unk00_el {
+    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char _pad_8[0x94];
+};
+static_assert(sizeof(Struct_140d301c0_unk00_el) == 0x9C, "Struct_140d301c0_unk00_el layout");
+}
+extern "C" void GArrayDataBase_Reserve_36d40(Struct_140d7c720* a, void* b, unsigned long long c);  // 140d36d40
+extern "C" void GArray_CopyFilterDescs(void* a, unsigned long long b, void* c);  // 140d31650
+
+extern "C" unsigned long long* sub_140d301c0(Struct_140d7c720* a1, Struct_140d30970* a2) {
+    a1->unk00 = 0;
+    a1->unk08 = 0;
+    a1->unk10 = 0;
+    unsigned long long n = a2->unk08;
+    void* src = (void*)a2->unk00;
+    if (n) {
+        volatile unsigned idx = 0;
+        unsigned long long total = (unsigned long long)idx + n;
+        if (total < (unsigned long long)idx) {
+            return (unsigned long long*)a1;
+        }
+        GArrayDataBase_Reserve_36d40(a1, a1, total + (total >> 2));
+        a1->unk08 = total;
+        GArray_CopyFilterDescs(((Struct_140d301c0_unk00_el*)a1->unk00)[(unsigned long long)idx].unk00, n, src);
+    }
+    return (unsigned long long*)a1;
+}

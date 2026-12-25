@@ -1,0 +1,52 @@
+// name: hkgpPooledList::allocPool_1410fa000  // src: GUESS (confidence: medium) (allocates a block of 32 nodes, links them into a free list and puts the block at the head of the pool list)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// Allocates 0xA20-byte node, builds 32-entry free list, pushes node onto *head.
+#include "types/hkMemoryAllocator.h"
+#include <stdint.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_1410fa000_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1410fa000_v6 {
+    unsigned char _pad_0[0xA08];
+    char* unkA08;  // A08
+};
+static_assert(sizeof(Struct_1410fa000_v6) == 0xA10, "Struct_1410fa000_v6 layout");
+}
+
+namespace {
+// Struct_1410fa000_r8: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1410fa000_r8 {
+    unsigned char _pad_0[0x9B0];
+    unsigned char unk9B0;  // 9B0
+    unsigned char _pad_9B1[0x4F];
+    void* unkA00;                       // A00
+    void* unkA08;                       // A08
+    void* unkA10;                       // A10
+    int unkA18;                         // A18
+    unsigned char _pad_A1C[0x4];
+};
+static_assert(sizeof(Struct_1410fa000_r8) == 0xA20, "Struct_1410fa000_r8 layout");
+}
+extern "C" char DAT_1420bce08[];
+extern "C" __int64 sub_1410fa000(__int64* a1) {
+    void* unkA00 = 0;
+    Struct_1410fa000_r8* r8 = (Struct_1410fa000_r8*)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->blockAlloc(0xa20);
+    void** unk9B0 = (void**)&r8->unk9B0;
+    int remaining = 0x1f;
+    do {
+        *unk9B0 = unkA00;
+        unkA00 = unk9B0;
+        unk9B0 = (void**)((char*)unk9B0 - 0x50);
+        --remaining;
+    } while (remaining >= 0);
+    r8->unkA18 = 0;
+    r8->unkA00 = unkA00;
+    r8->unkA08 = 0;
+    *(long long*)&r8->unkA10 = *a1;
+    *a1 = (__int64)r8;
+    Struct_1410fa000_v6* unkA10 = (Struct_1410fa000_v6*)r8->unkA10;
+    if (unkA10)
+        unkA10->unkA08 = (char*)r8;
+    return (__int64)r8;
+}

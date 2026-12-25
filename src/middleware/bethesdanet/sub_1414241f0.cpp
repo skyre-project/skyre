@@ -1,0 +1,37 @@
+// name: bnet::Legal::ListDocumentsRequest::Base::Base  // src: GUESS (confidence: medium) (constructor: sets up the base request, sets the vtable 141b13948 and stores the arguments; class named after the one behind it, ListDocumentsRequest)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// Constructs the HTTP request object and sets the "Accept: application/json" header; returns self.
+
+namespace {
+// Struct_1414241f0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1414241f0_self {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x21FB0];
+    unsigned char unk21FB8[0x1070];     // 21FB8  src: SHAPE (embedded object: address only)
+    unsigned long long unk23028;        // 23028
+    unsigned long long unk23030;        // 23030
+    unsigned long long unk23038;        // 23038
+};
+static_assert(sizeof(Struct_1414241f0_self) == 0x23040, "Struct_1414241f0_self layout");
+}
+extern "C" char DAT_141b13948[];
+extern "C" void* bnet_Request_ctor_d39a0(void* self, int id, void* arg, int q, unsigned char a, unsigned char b);  // 1413d39a0
+extern "C" void JsonWriter_ctor_ffec0(void* self);  // 1412ffec0
+extern "C" void bnet_Request_AddAgentHeader_24810(void* self);  // 141424810
+extern "C" void bnet_Request_AddHeader_49740(char* self, void* /*unused*/, void** src);  // 141349740
+
+extern "C" void* sub_1414241f0(Struct_1414241f0_self* self, unsigned int a2, void* a3, int a4, const wchar_t* a5, unsigned char a6, unsigned char a7) {
+    bnet_Request_ctor_d39a0(self, a2, a3, a4, a6, a7);
+    self->unk00 = DAT_141b13948;
+    JsonWriter_ctor_ffec0(&self->unk21FB8);
+    const wchar_t* copy = a5;
+    self->unk23028 = *(unsigned long long*)copy;
+    self->unk23030 = *((unsigned long long*)copy + 1);
+    *(unsigned long long*)copy = 0;
+    *((unsigned long long*)copy + 1) = 0;
+    self->unk23038 = 0;
+    bnet_Request_AddAgentHeader_24810(self);
+    a5 = L"application/json";
+    bnet_Request_AddHeader_49740((char*)self, L"Accept", (void**)&a5);
+    return self;
+}

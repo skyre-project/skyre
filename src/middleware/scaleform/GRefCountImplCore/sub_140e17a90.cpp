@@ -1,0 +1,183 @@
+// name: GHashSetBase<GHashNode<GFxResourceId,GPtr<GFxImageResource>>>::Add  // src: GUESS (confidence: medium) (makes the table larger when needed and puts an image into its chained place)
+// locals: src: GUESS (confidence: medium) (named from their use)
+#include "types/Struct_140e18470.h"
+#include "types/Struct_140e17a90.h"
+
+namespace {
+// Struct_140e17a90_tab_el: the fields this code uses; src: SHAPE (4 accesses, class not known)
+struct Struct_140e17a90_tab_el {
+    unsigned char unk00[0x10];          // 00
+    long long unk10;                    // 10
+    unsigned char _pad_18[0x10];        // 18
+};
+}
+
+namespace {
+// Struct_140e17a90_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140e17a90_result {
+    int unk00;  // 00
+    unsigned char _pad_4[0x4];
+    long long unk08;  // 08
+};
+static_assert(sizeof(Struct_140e17a90_result) == 0x10, "Struct_140e17a90_result layout");
+}
+
+namespace {
+// Struct_140e17a90_v12: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140e17a90_v12 {
+    unsigned char _pad_0[0x8];
+    long long unk08;  // 08
+};
+static_assert(sizeof(Struct_140e17a90_v12) == 0x10, "Struct_140e17a90_v12 layout");
+}
+
+namespace {
+// Struct_140e17a90_e14: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140e17a90_e14 {
+    unsigned char _pad_0[0x10];
+    long long unk10;                    // 10
+    long long unk18;                    // 18
+    int unk20;                          // 20
+    unsigned char _pad_24[0x4];
+    int unk28;  // 28
+    unsigned char _pad_2C[0x4];
+    long long unk30;  // 30
+};
+static_assert(sizeof(Struct_140e17a90_e14) == 0x38, "Struct_140e17a90_e14 layout");
+}
+
+namespace {
+// Struct_140e17a90_e19: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140e17a90_e19 {
+    unsigned char _pad_0[0x10];
+    long long unk10;                    // 10
+    long long unk18;                    // 18
+    int unk20;                          // 20
+    unsigned char _pad_24[0x4];
+    int unk28;  // 28
+    unsigned char _pad_2C[0x4];
+    long long unk30;  // 30
+};
+static_assert(sizeof(Struct_140e17a90_e19) == 0x38, "Struct_140e17a90_e19 layout");
+}
+
+namespace {
+// Struct_140e17a90_t: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140e17a90_t {
+    long long unk00;                    // 00
+    long long unk08;                    // 08
+};
+static_assert(sizeof(Struct_140e17a90_t) == 0x10, "Struct_140e17a90_t layout");
+}
+
+extern "C" void sub_140e20010(long long* self, long long key, long long n);
+extern "C" long long GFxResource_AddRef_077d0(void* p);  // 140d077d0
+extern "C" void GFxResource_Release_07fb0(void** self);  // 140d07fb0
+extern "C" long long GHashNode_assign_18470(void* dst, Struct_140e17a90* src, long long v, long long key);  // 140e18470
+
+extern "C" long long sub_140e17a90(void** object /* src: GUESS (low) */, long long a2, Struct_140e17a90* a3, long long a4) {
+    Struct_140e18470* t;
+    char* tab;
+    Struct_140e17a90_e14* e14;
+    Struct_140e17a90_e19* e19;
+    long long v7;
+    long long v9;
+    long long slotIndex;
+    Struct_140e17a90_v12* curTab;
+    long long unk10;
+    long long freeIndex;
+    long long unk18;
+    long long* chainLink;
+    long long i;
+    Struct_140e17a90_result* result;
+    long long unk00;
+    long long unk08;
+    long long unk28;
+    long long unk30;
+    long long bindingType;
+    long long bindingResource;
+    Struct_140e18470* sourceValue;
+    long long v28;
+    long long heldResource;
+
+    t = (Struct_140e18470*)(*object);
+    v7 = a2;
+    if (t) {
+        if (5LL * (*(long long*)t) <= (unsigned long long)(4 * (long long)t->unk08 + 4))
+            goto LABEL_6;
+        v9 = 2 * (long long)t->unk08 + 2;
+    } else {
+        v9 = 8;
+    }
+    sub_140e20010((long long*)object, a2, v9);
+LABEL_6:
+    slotIndex = *(long long*)&((Struct_140e18470*)(*object))->unk08 & a4;
+    ++*(long long*)(*object);
+    tab = (char*)*object;
+    curTab = (Struct_140e17a90_v12*)tab;
+    unk10 = ((Struct_140e17a90_tab_el*)tab)[slotIndex].unk10;
+    e14 = (Struct_140e17a90_e14*)&((Struct_140e17a90_tab_el*)tab)[slotIndex];
+    if (unk10 == -2) {
+        e14->unk10 = -1;
+        e14->unk20 = *(int*)a3->unk00;
+        result = (Struct_140e17a90_result*)a3->unk08;
+        unk00 = result->unk00;
+        e14->unk28 = unk00;
+        unk08 = result->unk08;
+        e14->unk30 = unk08;
+        if (!unk00 && unk08)
+            result = (Struct_140e17a90_result*)GFxResource_AddRef_077d0((void*)unk08);
+    } else {
+        freeIndex = slotIndex;
+        do {
+            freeIndex = curTab->unk08 & (freeIndex + 1);
+        } while (((Struct_140e17a90_tab_el*)curTab)[freeIndex].unk10 != -2);
+        e19 = (Struct_140e17a90_e19*)&((Struct_140e17a90_tab_el*)curTab)[freeIndex];
+        unk18 = e14->unk18;
+        if (unk18 == slotIndex) {
+            e19->unk10 = unk10;
+            e19->unk18 = e14->unk18;
+            e19->unk20 = e14->unk20;
+            unk28 = e14->unk28;
+            e19->unk28 = unk28;
+            unk30 = e14->unk30;
+            e19->unk30 = unk30;
+            if (!unk28 && unk30)
+                GFxResource_AddRef_077d0((void*)unk30);
+            result = (Struct_140e17a90_result*)GHashNode_assign_18470(&e14->unk20, a3, unk10, v7);
+            e14->unk10 = freeIndex;
+        } else {
+            chainLink = &((long long*)curTab)[(5 * unk18 + 2)];
+            for (i = *chainLink; *chainLink != slotIndex; i = *chainLink)
+                chainLink = &((long long*)curTab)[(5 * i + 2)];
+            e19->unk10 = unk10;
+            e19->unk18 = e14->unk18;
+            e19->unk20 = e14->unk20;
+            bindingType = e14->unk28;
+            e19->unk28 = bindingType;
+            bindingResource = e14->unk30;
+            e19->unk30 = bindingResource;
+            if (!bindingType && bindingResource)
+                GFxResource_AddRef_077d0((void*)bindingResource);
+            *chainLink = freeIndex;
+            e14->unk20 = *(int*)a3->unk00;
+            sourceValue = a3->unk08;
+            if (!sourceValue->unk00) {
+                v28 = (long long)sourceValue->unk08;
+                if (v28)
+                    GFxResource_AddRef_077d0((void*)v28);
+            }
+            if (!e14->unk28) {
+                heldResource = e14->unk30;
+                if (heldResource)
+                    GFxResource_Release_07fb0((void**)heldResource);
+            }
+            e14->unk28 = sourceValue->unk00;
+            result = (Struct_140e17a90_result*)sourceValue->unk08;
+            e14->unk30 = (long long)result;
+            e14->unk10 = -1;
+        }
+    }
+    e14->unk18 = slotIndex;
+    return (long long)result;
+}

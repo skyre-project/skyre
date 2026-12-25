@@ -1,0 +1,127 @@
+// name: Journal_HelpTopics_FillList  // src: GUESS (confidence: medium) (adds an object with text and index for each help topic)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// Loop over a1's entry array: vtable-driven fetch, text/index field writes, conditional releases (RAII ref guard).
+
+namespace {
+// Struct_1409a7b90_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1409a7b90_unk00 {
+    unsigned char _pad_0[0x20];
+    char* unk20;  // 20
+};
+static_assert(sizeof(Struct_1409a7b90_unk00) == 0x28, "Struct_1409a7b90_unk00 layout");
+}
+
+namespace {
+// Struct_1409a7b90_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1409a7b90_v7 {
+    unsigned char _pad_0[0x20];
+    char* unk20;  // 20
+};
+static_assert(sizeof(Struct_1409a7b90_v7) == 0x28, "Struct_1409a7b90_v7 layout");
+}
+
+namespace {
+// Struct_1409a7b90_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1409a7b90_a1 {
+    unsigned char _pad_0[0x20];
+    void* unk20;  // 20
+    unsigned char _pad_28[0x8];
+    unsigned int unk30;  // 30
+    unsigned char _pad_34[0x4];
+};
+static_assert(sizeof(Struct_1409a7b90_a1) == 0x38, "Struct_1409a7b90_a1 layout");
+}
+
+namespace {
+// Struct_1409a7b90_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1409a7b90_a2 {
+    Struct_1409a7b90_unk00* unk00;      // 00
+    void* unk08;                        // 08
+    int unk10;                          // 10
+    unsigned char _pad_14[0x4];
+};
+static_assert(sizeof(Struct_1409a7b90_a2) == 0x18, "Struct_1409a7b90_a2 layout");
+}
+
+namespace {
+// Struct_1409a7b90_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1409a7b90_p {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x8];
+    void* unk10;  // 10
+};
+static_assert(sizeof(Struct_1409a7b90_p) == 0x18, "Struct_1409a7b90_p layout");
+}
+extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
+extern "C" bool GFxValue_ObjectInterface_PushBack(void** a, char* obj, void* c);  // 140cf6ab0
+extern "C" bool GFxValue_ObjectInterface_SetMember(void** self, char* slot2, void* key, void* arg, char resolve);  // 140cf8350
+extern "C" char DAT_1418eecd4[];
+extern "C" char DAT_141975258[];
+
+namespace {
+struct Tmp {
+    __int64 v11;
+    int v12;
+    double v13;
+};
+struct Ref {
+    __int64 v14;
+    int v15;
+    __int64 v16;
+    ~Ref() {
+        if ((v15 & 0x40) != 0)
+            GFxValue_ObjectInterface_ObjectRelease((void*)v14, (char*)&v14, (int*)v16);
+    }
+};
+}
+
+extern "C" __int64 sub_1409a7b90(Struct_1409a7b90_a1* topicList /* src: GUESS (medium) */, Struct_1409a7b90_a2* a2) {
+    __int64 result = 0;
+    unsigned int unk30 = topicList->unk30;
+    char** i = 0;
+    if (unk30)
+        i = (char**)topicList->unk20;
+    for (;; ++i) {
+        if (unk30)
+            result = (long long)topicList->unk20 + 8 * (__int64)unk30;
+        else
+            result = 0;
+        if ((__int64)i == result)
+            break;
+        Struct_1409a7b90_v7* topicForm = (Struct_1409a7b90_v7*)*i;
+        Ref r;
+        Tmp t;
+        t.v11 = 0;
+        t.v12 = 0;
+        r.v14 = 0;
+        r.v15 = 0;
+        char* obj = a2->unk00->unk20;
+        (*(void (**)(char*, __int64*, void*, void*, int))(*(char**)obj + 0x68))(obj, &r.v14, 0, 0, 0);
+        __int64 topicName = (*(__int64 (**)(char*))(topicForm->unk20 + 0x28))((char*)&topicForm->unk20);
+        if ((t.v12 & 0x40) != 0) {
+            GFxValue_ObjectInterface_ObjectRelease((void*)t.v11, (char*)&t.v11, (int*)(*(__int64*)&t.v13));
+            t.v11 = 0;
+        }
+        t.v12 = 4;
+        t.v13 = *(double*)&topicName;
+        GFxValue_ObjectInterface_SetMember((void**)r.v14, (char*)r.v16, DAT_1418eecd4, &t.v11, (r.v15 & 0x8f) == 8);
+        int unk10 = a2->unk10;
+        double topicIndex = (double)(unsigned int)unk10;
+        a2->unk10 = unk10 + 1;
+        if ((t.v12 & 0x40) != 0) {
+            GFxValue_ObjectInterface_ObjectRelease((void*)t.v11, (char*)&t.v11, (int*)(*(__int64*)&t.v13));
+            t.v11 = 0;
+        }
+        t.v12 = 3;
+        t.v13 = topicIndex;
+        GFxValue_ObjectInterface_SetMember((void**)r.v14, (char*)r.v16, DAT_141975258, &t.v11, (r.v15 & 0x8f) == 8);
+        Struct_1409a7b90_p* p = (Struct_1409a7b90_p*)a2->unk08;
+        GFxValue_ObjectInterface_PushBack((void**)p->unk00, (char*)p->unk10, &r.v14);
+        if ((t.v12 & 0x40) != 0) {
+            GFxValue_ObjectInterface_ObjectRelease((void*)t.v11, (char*)&t.v11, (int*)(*(__int64*)&t.v13));
+            t.v11 = 0;
+        }
+        unk30 = topicList->unk30;
+    }
+    return result;
+}

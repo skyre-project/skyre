@@ -1,0 +1,137 @@
+// name: GFx_GenerateFontBitmaps  // src: GUESS (confidence: medium) (makes a glyph packer, lets it draw the fonts' glyphs into textures and frees it; BindNextFrame calls it)
+// sub_140e2c900: allocate and initialise a 0x228-byte object, then hand it to sub_140e2cae0 and release it.
+#include "types/GMemoryHeap.h"
+#include <windows.h>
+#include <intrin.h>
+#include <stdint.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140e2c900_v13_2: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140e2c900_v13_2 {
+    unsigned char _pad_0[0x204];
+    unsigned char unk204[0x4];  // 204  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140e2c900_v13_2) == 0x208, "Struct_140e2c900_v13_2 layout");
+}
+
+namespace {
+// Struct_140e2c900_v14: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140e2c900_v14 {
+    unsigned char _pad_0[0x18];
+    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140e2c900_v14) == 0x20, "Struct_140e2c900_v14 layout");
+}
+
+namespace {
+// Struct_140e2c900_v13: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140e2c900_v13 {
+    void* unk00;                        // 00
+    int unk08;                          // 08
+    unsigned char _pad_C[0x4];
+    void* unk10;                        // 10
+    int unk18;                          // 18
+    int unk1C;                          // 1C
+    int unk20;                          // 20
+    int unk24;                          // 24
+    void* unk28;                        // 28
+    void* unk30;                        // 30
+    void* unk38;                        // 38
+    void* unk40;                        // 40
+    void* unk48;                        // 48
+    int unk50;                          // 50
+    int unk54;                          // 54
+    unsigned char _pad_58[0xB0];
+    unsigned char unk108[0xA0];         // 108  src: SHAPE (embedded object: address only)
+    int unk1A8;                         // 1A8
+    int unk1AC;                         // 1AC
+    long long unk1B0;                   // 1B0
+    long long unk1B8;                   // 1B8
+    long long unk1C0;                   // 1C0
+    long long unk1C8;                   // 1C8
+    long long unk1D0;                   // 1D0
+    long long unk1D8;                   // 1D8
+    long long unk1E0;                   // 1E0
+    long long unk1E8;                   // 1E8
+    long long unk1F0;                   // 1F0
+    int unk1F8;                         // 1F8
+    int unk1FC;                         // 1FC
+    int unk200;                         // 200
+    unsigned char _pad_204[0x8];
+    int unk20C;                         // 20C
+    char unk210;                        // 210
+    unsigned char _pad_211[0x7];
+    long long unk218;                   // 218
+    char unk220;                        // 220
+    unsigned char _pad_221[0x7];
+};
+static_assert(sizeof(Struct_140e2c900_v13) == 0x228, "Struct_140e2c900_v13 layout");
+}
+
+extern "C" GMemoryHeap* DAT_143275ae0;
+extern "C" char DAT_1418ef390[];
+extern "C" char DAT_141a3ebc8[];
+
+extern "C" void RefCountImpl_AddRef(void* a);  // 140cf31e0
+extern "C" void GRefCountNTSImpl_Release(void* a);  // 140cf3270
+extern "C" void sub_140e84800(void* a);
+extern "C" char* sub_140e853c0(char* a);
+extern "C" void sub_140e2cae0(void* a, void* b);
+
+extern "C" void sub_140e2c900(void* a1, void* a2, void* object /* src: GUESS (low) */, void* a4, void* a5, void* a6, void* a7, char a8) {
+    if (a1 && object) {
+        Struct_140e2c900_v13* v13 = (Struct_140e2c900_v13*)GMemory_pGlobalHeap->vtbl->Alloc_A(GMemory_pGlobalHeap, 0x228, 0);
+        if (v13) {
+            v13->unk10 = a1;
+            v13->unk00 = GRefCountImplCore_vftable;
+            v13->unk08 = 1;
+            v13->unk00 = DAT_141a3ebc8;
+            v13->unk18 = 0x30;
+            v13->unk1C = 3;
+            v13->unk20 = 0x400;
+            v13->unk24 = 0x400;
+            v13->unk28 = a6;
+            RefCountImpl_AddRef(object);
+            v13->unk30 = object;
+            if (a4)
+                RefCountImpl_AddRef(a4);
+            v13->unk38 = a4;
+            if (a5)
+                RefCountImpl_AddRef(a5);
+            v13->unk40 = a5;
+            v13->unk48 = a7;
+            sub_140e84800(&v13->unk50);
+            sub_140e853c0((char*)&v13->unk108);
+            v13->unk1A8 = 0x3f800000;
+            v13->unk1AC = 0x3d800000;
+            v13->unk1B0 = 0;
+            v13->unk1B8 = 0;
+            v13->unk1C0 = 0;
+            v13->unk1C8 = 0;
+            v13->unk1D0 = 0;
+            v13->unk1D8 = 0;
+            v13->unk1E0 = 0;
+            v13->unk1E8 = 0;
+            v13->unk1F0 = 0;
+            v13->unk20C = 0;
+            v13->unk210 = 0;
+            v13->unk1F8 = 0x7fffffff;
+            v13->unk1FC = 0x80000001;
+            v13->unk200 = 0x3f800000;
+            *(long long*)((Struct_140e2c900_v13_2*)v13)->unk204 = 0x3f800000LL;
+            v13->unk218 = 0;
+            v13->unk220 = a8;
+            Struct_140e2c900_v14* unk10 = (Struct_140e2c900_v14*)v13->unk10;
+            if (unk10)
+                *(__m128i*)&v13->unk18 = *(__m128i*)&unk10->unk18;
+            v13->unk50 = v13->unk20;
+            v13->unk54 = v13->unk24;
+        } else {
+            v13 = 0;
+        }
+        sub_140e2cae0(v13, a2);
+        if (v13)
+            GRefCountNTSImpl_Release(v13);
+    }
+}

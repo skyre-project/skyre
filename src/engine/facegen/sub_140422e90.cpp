@@ -1,0 +1,79 @@
+// name: BSFaceGenKeyframeMultiple::Update  // src: GUESS (confidence: low) (operates on self's timer via SetTimer, walks two keyframe containers accumulating entry times, dispa)
+// sub_140422e90: two-pass accumulate over container a3 and a2 with vfunc dispatch; returns 1 on completion.
+#include "types/BSFaceGenKeyframeMultiple.h"
+#include <windows.h>
+struct BSFaceGenKeyframeMultiple;
+
+namespace {
+// Struct_140422e90_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140422e90_entry {
+    unsigned char _pad_0[0xC];
+    float unk0C;  // 0C
+};
+static_assert(sizeof(Struct_140422e90_entry) == 0x10, "Struct_140422e90_entry layout");
+}
+
+namespace {
+// Struct_140422e90_containerA2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140422e90_containerA2 {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x8];
+    unsigned int unk10;  // 10
+    unsigned char _pad_14[0x4];
+};
+static_assert(sizeof(Struct_140422e90_containerA2) == 0x18, "Struct_140422e90_containerA2 layout");
+}
+
+extern "C" char BSFaceGenKeyframeMultiple_SetTimer(BSFaceGenKeyframeMultiple* self /* src: GUESS (medium) */, float time /* src: GUESS (low) */);  // 140430870
+extern "C" void sub_140426ca0(float time /* src: GUESS (low) */, const void* self /* src: GUESS (medium) */, const void* containerA2 /* src: GUESS (low) */, void* entry /* src: GUESS (medium) */);
+extern "C" void BSFaceGenKeyframeList_Insert(float time /* src: GUESS (low) */, const void* self /* src: GUESS (medium) */, void* containerA3 /* src: GUESS (low) */, void* keyframe /* src: GUESS (medium) */);  // 140426df0
+
+extern "C" char sub_140422e90(BSFaceGenKeyframeMultiple* self, Struct_140422e90_containerA2* containerA2 /* src: GUESS (low) */, Struct_140422e90_containerA2* containerA3 /* src: GUESS (low) */) {
+    if (!self || !containerA2->unk10)
+        return 0;
+    float savedTimer = self->timer;  // src: GUESS (medium)
+    float blendTime = -savedTimer;  // src: GUESS (low)
+    BSFaceGenKeyframeMultiple_SetTimer(self, 0.0f);
+    char** it;  // src: GUESS (low)
+    if (containerA3->unk10)
+        it = (char**)containerA3->unk00;
+    else
+        it = 0;
+    // pass 1: accumulate entry times over containerA3 and notify each entry
+    for (;;) {
+        unsigned count = containerA3->unk10;  // src: GUESS (low)
+        char** end = count ? (char**)containerA3->unk00 + count : 0;  // src: GUESS (low)
+        if (it == end)
+            break;
+        if (*it) {
+            blendTime = blendTime + *(float*)(*it + 0xC);
+            sub_140426ca0(blendTime, self, containerA2, *it);  // retail r9 = the entry
+        }
+        it++;
+    }
+    BSFaceGenKeyframeMultiple_SetTimer(self, savedTimer);
+    char** it2;  // src: GUESS (low)
+    if (containerA2->unk10)
+        it2 = (char**)containerA2->unk00;
+    else
+        it2 = 0;
+    float accumTime = self->timer;  // src: GUESS (low)
+    // pass 2: accumulate over containerA2 and dispatch through each entry's keyframe vfuncs
+    for (;;) {
+        unsigned count = containerA2->unk10;  // src: GUESS (low)
+        char** end2 = count ? (char**)containerA2->unk00 + count : 0;  // src: GUESS (low)
+        if (it2 == end2)
+            break;
+        Struct_140422e90_entry* entry = (Struct_140422e90_entry*)*it2;  // src: GUESS (medium)
+        if (entry) {
+            char* keyframe = (char*)(*(void* (**)(char*))(*(char**)entry + 0x28))((char*)entry);  // src: GUESS (low)
+            if (keyframe) {
+                accumTime = accumTime + entry->unk0C;
+                BSFaceGenKeyframeList_Insert(accumTime, self, containerA3, keyframe);
+                (*(void (**)(char*, char*, float, bool, bool))(*(char**)keyframe + 0x18))(keyframe, (char*)entry, 1.0f, true, false);
+            }
+        }
+        it2++;
+    }
+    return 1;
+}

@@ -1,0 +1,61 @@
+// name: Json::Path::resolve  // src: FO4_PDB (Json::Path::resolve, grow rv6 G3)
+// Walks a 0x28-byte record list resolving a3 through type-1 index / type-2 name lookups; finalizes via sub_140a7bad0 and returns a2.
+#include "types/Struct_140a87520.h"
+#include "types/JsonValueNode.h"
+
+namespace {
+// Struct_140a8e1c0_i: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140a8e1c0_i {
+    unsigned char _pad_0[0x10];
+    unsigned long long unk10;           // 10
+    unsigned long long unk18;           // 18
+    unsigned int unk20;                 // 20
+    unsigned int unk24;                 // 24
+};
+static_assert(sizeof(Struct_140a8e1c0_i) == 0x28, "Struct_140a8e1c0_i layout");
+}
+
+namespace {
+// Struct_140a8e1c0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140a8e1c0_a1 {
+    unsigned long long unk00;           // 00
+    unsigned long long unk08;           // 08
+};
+static_assert(sizeof(Struct_140a8e1c0_a1) == 0x10, "Struct_140a8e1c0_a1 layout");
+}
+extern "C" JsonValueNode* Json_Value_ctor_7bad0(unsigned long long* param_1, unsigned long long* param_2);  // 140a7bad0
+extern "C" unsigned int Json_Value_size(char* p);  // 140a8ef90
+extern "C" void* Json_Value_at_7da10(char* p, unsigned int idx);  // 140a7da10
+extern "C" void* Json_Value_find(char* p, const char* begin, const char* end);  // 140a844e0
+extern "C" void* DAT_14325a7f0;
+
+extern "C" unsigned long long* sub_140a8e1c0(Struct_140a8e1c0_a1* a1, unsigned long long* a2, Struct_140a87520* a3, unsigned long long* a4) {
+    Struct_140a8e1c0_i* i = (Struct_140a8e1c0_i*)a1->unk00;
+    while ((char*)i != (char*)a1->unk08) {
+        unsigned int t = i->unk24;
+        if (t == 1) {
+            if ((unsigned char)(char)a3->unk08 != 6)
+                goto fail;
+            if (i->unk20 >= Json_Value_size((char*)a3))
+                goto fail;
+            a3 = (Struct_140a87520*)Json_Value_at_7da10((char*)a3, i->unk20);
+        } else if (t == 2) {
+            if ((unsigned char)(char)a3->unk08 != 7)
+                goto fail;
+            char* b = (char*)i;
+            if (i->unk18 >= 0x10)
+                b = *(char**)i;
+            unsigned long long len = i->unk10;
+            void* r = Json_Value_find((char*)a3, b, b + len);
+            a3 = (Struct_140a87520*)r;
+            if (!r || r == DAT_14325a7f0)
+                goto fail;
+        }
+        ++i;
+    }
+    Json_Value_ctor_7bad0(a2, (unsigned long long*)a3);
+    return a2;
+fail:
+    Json_Value_ctor_7bad0(a2, a4);
+    return a2;
+}

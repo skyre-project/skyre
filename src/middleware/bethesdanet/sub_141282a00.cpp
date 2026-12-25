@@ -1,0 +1,25 @@
+// name: bnet_std::Functional::CopyableCallable::`scalar deleting destructor'_141282a00  // src: EXE (RTTI: vtable slot 0 of bnet_std::detail::FunctionImpl<>::CallableBase<>)
+
+namespace {
+// Struct_141282a00_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141282a00_self {
+    unsigned char _pad_0[0x18];
+    unsigned char unk18[0x38];          // 18  src: SHAPE (embedded object: address only)
+    void* unk50;                        // 50
+};
+static_assert(sizeof(Struct_141282a00_self) == 0x58, "Struct_141282a00_self layout");
+}
+extern "C" void operator_delete_sized(void*);  // 1415a743c
+
+extern "C" void* sub_141282a00(void* a1, unsigned int flags) {
+    Struct_141282a00_self* self = (Struct_141282a00_self*)a1;
+    char* unk18 = (char*)&self->unk18;
+    void* unk50 = self->unk50;
+    if (unk50) {
+        (*(void (**)(void*, bool))(*(char**)unk50 + 0x20))(unk50, unk50 != (void*)unk18);
+        self->unk50 = 0;
+    }
+    if (flags & 1)
+        operator_delete_sized(a1);
+    return a1;
+}

@@ -1,0 +1,110 @@
+// name: hkpConvexVerticesConnectivityUtil_CreateFromArrays  // src: GUESS (confidence: low) (allocates an object on the thread's heap and fills it from the two arguments)
+// locals: src: GUESS (confidence: medium) (named from their use)
+#include "types/hkMemoryAllocator.h"
+#include "types/hkMemoryRouter.h"
+#include <windows.h>
+#include <intrin.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_hkpCdBody_motion_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
+struct Struct_hkpCdBody_motion_el {
+    unsigned char unk00[0x10];  // 00
+};
+}
+
+namespace {
+// Struct_1410efef0_unk10_el: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1410efef0_unk10_el {
+    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char _pad_8[0x8];
+};
+static_assert(sizeof(Struct_1410efef0_unk10_el) == 0x10, "Struct_1410efef0_unk10_el layout");
+}
+
+namespace {
+// Struct_1410efef0_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1410efef0_a2 {
+    unsigned char _pad_0[0x10];
+    void* unk10;  // 10
+    unsigned char _pad_18[0x8];
+    void* unk20;                        // 20
+    int unk28;                          // 28
+    unsigned char _pad_2C[0x4];
+};
+static_assert(sizeof(Struct_1410efef0_a2) == 0x30, "Struct_1410efef0_a2 layout");
+}
+
+namespace {
+// Struct_1410efef0_v9: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1410efef0_v9 {
+    void* unk00;                        // 00
+    unsigned int unk08;                 // 08
+    unsigned int unk0C;                 // 0C
+    Struct_1410efef0_unk10_el* unk10;   // 10
+    int unk18;                          // 18
+    unsigned int unk1C;                 // 1C
+};
+static_assert(sizeof(Struct_1410efef0_v9) == 0x20, "Struct_1410efef0_v9 layout");
+}
+
+struct ArrData;
+
+extern "C" unsigned int DAT_14325a844;
+extern "C" char DAT_1420bce08[];
+extern "C" void sub_140c3abd0(void* a, void* b);
+extern "C" void hkVector4_setTransformedPos_a71c0(void* a, void* b, void* c);  // 140aa71c0
+extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
+
+struct Opaque_1410efef0_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
+struct Opaque_1410efef0_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
+extern "C" void* sub_1410efef0(Opaque_1410efef0_a1* object /* src: GUESS (low) */, Struct_1410efef0_a2* connectivity /* src: GUESS (medium) */, Opaque_1410efef0_a3* a3) {
+    hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    hkMemoryAllocator* heap = tls->heap;
+    Struct_1410efef0_v9* vertices = (Struct_1410efef0_v9*)heap->blockAlloc(0x20);
+    int sum = 0;
+    if (vertices) {
+        vertices->unk00 = 0;
+        vertices->unk08 = 0;
+        vertices->unk0C = 0x80000000u;
+        vertices->unk10 = 0;
+        vertices->unk18 = 0;
+        vertices->unk1C = 0x80000000u;
+    } else {
+        vertices = 0;
+    }
+    sub_140c3abd0(object, vertices);
+    for (int i = 0; i < (int)vertices->unk08; ++i)
+        hkVector4_setTransformedPos_a71c0((char*)&((Struct_hkpCdBody_motion_el*)vertices->unk00)[(long long)i], a3,
+                                          (char*)&((Struct_hkpCdBody_motion_el*)vertices->unk00)[(long long)i]);
+    long long index = 0;
+    long long unk28 = connectivity->unk28;
+    if (unk28 > 0) {
+        do {
+            int faceVertexCount = *(unsigned char*)(index + (char*)connectivity->unk20);
+            long long remaining = faceVertexCount - 2;
+            if (remaining > 0) {
+                unsigned int triangle[4];
+                triangle[0] = ((unsigned short*)connectivity->unk10)[sum];
+                long long position = 2LL * sum + 4;
+                triangle[3] = 0xFFFFFFFFu;
+                do {
+                    char* unk10 = (char*)connectivity->unk10;
+                    triangle[1] = *(unsigned short*)(unk10 + position - 2);
+                    triangle[2] = *(unsigned short*)(unk10 + position);
+                    if (vertices->unk18 == (int)(vertices->unk1C & 0x3FFFFFFFu))
+                        hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&vertices->unk10, 0x10);
+                    position += 2;
+                    __m128i val = _mm_loadu_si128((__m128i*)triangle);
+                    int idx = vertices->unk18;
+                    _mm_storeu_si128((__m128i*)(vertices->unk10)[idx].unk00, val);
+                    (vertices->unk18)++;
+                    --remaining;
+                } while (remaining);
+            }
+            sum += faceVertexCount;
+            ++index;
+        } while (index < unk28);
+    }
+    return vertices;
+}

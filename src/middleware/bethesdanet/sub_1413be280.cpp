@@ -1,0 +1,114 @@
+// name: bnet::Account::CheckAccountRequest::OnResponse  // src: GUESS (confidence: high) (parse "valid" from username-validation JSON response; returns a2 (result pair))
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_1413be280: parse "valid" from username-validation JSON response; returns a2 (result pair).
+#include "types/Struct_14137dbe0.h"
+#include <windows.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_1413be280_unk23028: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1413be280_unk23028 {
+    unsigned char _pad_0[0x88];
+    long long unk88;  // 88
+};
+static_assert(sizeof(Struct_1413be280_unk23028) == 0x90, "Struct_1413be280_unk23028 layout");
+}
+
+namespace {
+// Struct_1413be280_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1413be280_v11 {
+    unsigned char _pad_0[0x88];
+    long long unk88;  // 88
+};
+static_assert(sizeof(Struct_1413be280_v11) == 0x90, "Struct_1413be280_v11 layout");
+}
+
+namespace {
+// Struct_1413be280_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1413be280_a1 {
+    unsigned char _pad_0[0x23028];
+    char* unk23028;  // 23028
+};
+static_assert(sizeof(Struct_1413be280_a1) == 0x23030, "Struct_1413be280_a1 layout");
+}
+
+namespace {
+// Struct_1413be280_v12: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1413be280_v12 {
+    unsigned char _pad_0[0x2A8];
+    unsigned char unk2A8[0x8];          // 2A8  src: SHAPE (embedded object: address only)
+    long long unk2B0;                   // 2B0
+};
+static_assert(sizeof(Struct_1413be280_v12) == 0x2B8, "Struct_1413be280_v12 layout");
+}
+
+extern "C" void bnet_Account_DeviceAuthRequest_StoreErrorMessage(char* a, char* b);  // 1413b8d30
+extern "C" int bnet_JsonNode_ReadBool(char* a, const char* s, char* out);  // 1413e6660
+extern "C" unsigned long long bnet_StringLength(const char* s);  // 14128eb90
+extern "C" void FixedString_Append_8baf0(char* self, const void* src, unsigned long long n);  // 14128baf0
+extern "C" bool bnet_Logger_IsMuted(int a, int b);  // 14128c360
+extern "C" bool bnet_Logger_IsStarted();  // 14128c380
+extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
+extern "C" void bnet_Log_BDK_Internal(void* a, const char* fmt, ...);  // 1412d7c70
+extern "C" void bnet_ReportLog_bdk_internal(void* a, const char* fmt, ...);  // 1412d7cb0
+extern "C" bool bnet_Logger_GoesToReport(int a, int b);  // 14128c1a0
+extern "C" long long bnet_ResultFromCoreError(int param_1, int param_2, unsigned long long param_3);  // 1413401a0
+extern "C" char* bnet_HttpResponse_GetJson(char* self);  // 1413e05f0
+extern "C" unsigned char bnet_HttpResponse_HasError(char* a);  // 1413e0e90
+extern "C" void* bnet_DeleteObject_09e30(void* p);  // 141309e30
+extern "C" int DAT_1420d5040;
+extern "C" char DAT_141b05dd0[];
+extern "C" char DAT_141b074f8[];
+extern "C" char DAT_141b07520[];
+
+extern "C" void** sub_1413be280(Struct_1413be280_a1* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, Struct_14137dbe0* object /* src: GUESS (low) */) {
+    bnet_Account_DeviceAuthRequest_StoreErrorMessage((char*)self, (char*)object);
+    long long unk1E30 = bnet_ResultFromCoreError(object->unk0C, object->unk10, object->unk1E30);
+    char v18 = 0;
+    if (bnet_HttpResponse_HasError((char*)object)) {
+        char* unk23028 = self->unk23028;
+        unk23028[0x80] = 0;
+        unk23028[0x4C0] = 1;
+        ((Struct_1413be280_unk23028*)self->unk23028)->unk88 = unk1E30;
+        char* earlyOperation = self->unk23028;
+        self->unk23028 = 0;
+        out[0] = earlyOperation;
+        out[1] = (void*)bnet_DeleteObject_09e30;
+    } else {
+        char* json = bnet_HttpResponse_GetJson((char*)object);
+        int r = bnet_JsonNode_ReadBool(json, "valid", &v18);
+        Struct_1413be280_v11* unk23028 = (Struct_1413be280_v11*)self->unk23028;
+        if (r == 0) {
+            unk23028->unk88 = unk1E30;
+            char* resultOperation = self->unk23028;
+            resultOperation[0x80] = v18;
+            resultOperation[0x4C0] = 1;
+            char* answerOperation = self->unk23028;
+            self->unk23028 = 0;
+            out[0] = answerOperation;
+            out[1] = (void*)bnet_DeleteObject_09e30;
+        } else {
+            ((char*)unk23028)[0x80] = 0;
+            ((char*)unk23028)[0x4C0] = 1;
+            Struct_1413be280_v12* errorOperation = (Struct_1413be280_v12*)self->unk23028;
+            if (!errorOperation->unk2B0) {
+                errorOperation->unk2B0 = 0;
+                ((char*)errorOperation)[0x2B8] = 0;
+                unsigned long long stringLength = bnet_StringLength(DAT_141b074f8);
+                FixedString_Append_8baf0((char*)&errorOperation->unk2A8, DAT_141b074f8, stringLength);
+            }
+            if (!bnet_Logger_IsMuted(g_bnet_ResultFromCoreError_int, 1)) {
+                if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(unsigned long long)(unsigned)g_bnet_ResultFromCoreError_int) <= 1)
+                    bnet_Log_BDK_Internal((void*)1, DAT_141b07520);
+                if (bnet_Logger_GoesToReport(1, g_bnet_ResultFromCoreError_int))
+                    bnet_ReportLog_bdk_internal((void*)1, DAT_141b07520);
+            }
+            ((Struct_1413be280_unk23028*)self->unk23028)->unk88 = 0x1000000010001LL;
+            char* finalOperation = self->unk23028;
+            self->unk23028 = 0;
+            out[0] = finalOperation;
+            out[1] = (void*)bnet_DeleteObject_09e30;
+        }
+    }
+    return out;
+}

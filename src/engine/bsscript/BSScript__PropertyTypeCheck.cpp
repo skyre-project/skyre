@@ -1,0 +1,223 @@
+// BSScript__PropertyTypeCheck: the methods of the class, one per function of the original (docs/code-layout.md).
+// Layout: types/BSScript__PropertyTypeCheck.h
+#include "types/BSScript__PropertyTypeCheck.h"
+#include "types/Struct_140383dd0.h"
+#include <intrin.h>
+#include <stdint.h>
+#include "polymorphic_object.h"
+#include "global_names.h"  // global names
+struct BSScript__ErrorLogger;
+struct BSScript__LinkerProcessor;
+namespace {
+// Struct_1414e3890_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1414e3890_unk00 {
+    unsigned char _pad_0[0x10];
+    char* unk10;  // 10
+};
+static_assert(sizeof(Struct_1414e3890_unk00) == 0x18, "Struct_1414e3890_unk00 layout");
+}
+namespace {
+// Struct_1414e3890_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1414e3890_ctx {
+    Struct_1414e3890_unk00* unk00;      // 00
+    void* unk08;                        // 08
+    unsigned char unk10;                // 10
+    unsigned char _pad_11[0x7];
+};
+static_assert(sizeof(Struct_1414e3890_ctx) == 0x18, "Struct_1414e3890_ctx layout");
+}
+extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);
+extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);
+extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);
+extern "C" void BSFixedString_Release(void* self);
+extern "C" void* BSFixedString_assign_b11e0(void* self, void* other);
+extern "C" void BSScript_ErrorLogger_PostError_99d90(BSScript__ErrorLogger* self, void* a, unsigned int kind);
+extern "C" long long BSScript_PropertyTypeInfo_GetGetFunction(void* a1, void* a2);
+extern "C" char* BSScript_ParameterArray_Init(void* a);
+extern "C" void* BSScript_Internal_VDescTable_ctor(void* a1, unsigned short a2, unsigned short a3);
+extern "C" void BSScript_Internal_VDescTable_RemoveTable(void* a1);
+extern "C" long long sub_1414dd140(void* a1, void* a2);
+extern "C" bool BSScript_LinkerProcessor_FunctionSignaturesMatch(BSScript__LinkerProcessor* a1, void* a2, void* a3);
+extern "C" void* sub_1414e2c80(void* a1);
+extern "C" int crt_atexit(void (*func)(void));
+extern "C" void crt_Init_thread_footer(void* guard);
+extern "C" void crt_Init_thread_header(void* guard);
+extern "C" void BSFixedString_Release_On_c0ab0();
+extern "C" void* vtbl_141b26c08[];
+extern "C" void* vtbl_141b2d150[];
+extern "C" char* DAT_1433d3b68;
+extern "C" int DAT_1433d3b70;
+extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) int boot_tls2a08;
+namespace {
+
+struct TagScope {
+    unsigned old;
+    __forceinline TagScope(unsigned tag) : old(core1_tlsAllocTag) {
+        core1_tlsAllocTag = tag;
+    }
+    __forceinline ~TagScope() {
+        core1_tlsAllocTag = old;
+    }
+};
+
+struct FuncDesc {
+    void* name;
+    void* objName;
+    void* stateName;
+    uint64_t retType;
+    long long params[2];
+    uint8_t isStatic;
+    uint8_t pad21[3];
+    uint32_t unk24;
+    void* docString;
+};
+
+struct NativeFunctionStub {
+    void** vftable;
+    uint32_t refCount;
+    uint32_t pad0C;
+    void* name;
+    void* objName;
+    void* stateName;
+    uint64_t retType;
+    long long params[2];
+    uint8_t isStatic;
+    uint8_t unk41;
+    uint16_t pad42;
+    uint32_t unk44;
+    void* docString;
+};
+
+}
+
+// sub_1414e3890  name: BSScript::PropertyTypeCheck::operator()  // src: LE_MAP (??RPropertyTypeCheck@BSScript@@QAE?AW4ForEachResult@BSContainer@@ABVBSFixedStringCI@@ABVPropertyTypeInfo@1@@Z, matched within its source file (tools: small pool), confidence: medium: score 15.3, gap 13.9)
+// sub_1414e3890: validates BSScript property get/set function forms against NativeFunctionStub
+__int64 BSScript__PropertyTypeCheck::sub_1414e3890(const char** propName /* src: GUESS (medium) */, Struct_140383dd0* prop /* src: GUESS (medium) */) {
+    SKD_FN(1414e3890);
+    Struct_1414e3890_ctx* ctx /* src: GUESS (medium) */ = (Struct_1414e3890_ctx*)this;
+    TagScope tagGuard(0x17);  // src: GUESS (low) scope tag while validating property forms
+
+    if (prop->unk30 == 0xFFFFFFFF) {
+        int propFlags = prop->unk18;  // src: GUESS (high) flags 1/3 = get, 2/4 = set
+        if (propFlags == 1 || propFlags == 3) {
+            FuncDesc desc;  // src: GUESS (medium) native function description
+            sub_1414e2c80(&desc);
+            desc.retType = prop->unk10;
+
+            NativeFunctionStub stub;  // src: GUESS (medium) stub for form check
+            stub.refCount = 0;
+            stub.vftable = vtbl_141b2d150;
+            BSFixedString_ctor_b1040(&stub.name, &desc.name);
+            BSFixedString_ctor_b1040(&stub.objName, &desc.objName);
+            BSFixedString_ctor_b1040(&stub.stateName, &desc.stateName);
+            stub.retType = desc.retType;
+            BSScript_ParameterArray_Init(stub.params);
+            stub.isStatic = desc.isStatic;
+            stub.unk41 = 0;
+            stub.unk44 = desc.unk24;
+            BSFixedString_ctor_b1040(&stub.docString, &desc.docString);
+            sub_1414dd140(stub.params, desc.params);
+
+            long long funcPtr = 0;  // src: GUESS (medium) refcounted function object
+            BSScript_PropertyTypeInfo_GetGetFunction(prop, &funcPtr);
+            if (!BSScript_LinkerProcessor_FunctionSignaturesMatch((BSScript__LinkerProcessor*)ctx->unk00, &stub, (void*)funcPtr)) {
+                char buf[1024];  // src: GUESS (medium) error message buffer
+                crt_sprintf_s_18990(
+                    buf,
+                    0x400u,
+                    "Error: Property get function for property \"%s\" in object \"%s\" does not have the correct form.",
+                    *propName,
+                    (const char*)ctx->unk08);
+                BSScript_ErrorLogger_PostError_99d90((BSScript__ErrorLogger*)ctx->unk00->unk10, buf, 2u);
+                ctx->unk10 = 1;
+            }
+            if (funcPtr && _InterlockedExchangeAdd((volatile long*)(funcPtr + 8), -1) == 1) {
+                ((PolymorphicObject*)funcPtr)->DeletingDtor(1);
+            }
+
+            BSFixedString_Release(&stub.docString);
+            BSScript_Internal_VDescTable_RemoveTable(stub.params);
+            BSFixedString_Release(&stub.stateName);
+            BSFixedString_Release(&stub.objName);
+            BSFixedString_Release(&stub.name);
+            stub.vftable = vtbl_141b26c08;
+
+            BSFixedString_Release(&desc.docString);
+            BSScript_Internal_VDescTable_RemoveTable(desc.params);
+            BSFixedString_Release(&desc.stateName);
+            BSFixedString_Release(&desc.objName);
+            BSFixedString_Release(&desc.name);
+
+            propFlags = prop->unk18;
+        }
+
+        if ((uint32_t)(propFlags - 2) <= 1) {
+            if (BSScript_PropertyTypeCheck_call_guard > boot_tls2a08) {
+                crt_Init_thread_header(&BSScript_PropertyTypeCheck_call_guard);
+                if (BSScript_PropertyTypeCheck_call_guard == -1) {
+                    BSFixedString_ctor_b0f90(&g_strarg1, "arg1");
+                    crt_atexit(BSFixedString_Release_On_c0ab0);
+                    crt_Init_thread_footer(&BSScript_PropertyTypeCheck_call_guard);
+                }
+            }
+
+            FuncDesc desc;  // src: GUESS (medium) native function description
+            sub_1414e2c80(&desc);
+
+            long long tmpParams[2];  // src: GUESS (medium) temporary parameter list
+            BSScript_Internal_VDescTable_ctor(tmpParams, 1, 0);
+            BSFixedString_assign_b11e0((char**)tmpParams[0], &g_strarg1);
+            ((uint64_t*)tmpParams[0])[1] = prop->unk10;
+            sub_1414dd140(desc.params, tmpParams);
+
+            NativeFunctionStub stub;  // src: GUESS (medium) stub for form check
+            stub.refCount = 0;
+            stub.vftable = vtbl_141b2d150;
+            BSFixedString_ctor_b1040(&stub.name, &desc.name);
+            BSFixedString_ctor_b1040(&stub.objName, &desc.objName);
+            BSFixedString_ctor_b1040(&stub.stateName, &desc.stateName);
+            stub.retType = desc.retType;
+            BSScript_ParameterArray_Init(stub.params);
+            stub.isStatic = desc.isStatic;
+            stub.unk41 = 0;
+            stub.unk44 = desc.unk24;
+            BSFixedString_ctor_b1040(&stub.docString, &desc.docString);
+            sub_1414dd140(stub.params, desc.params);
+
+            long long funcPtr = 0;  // src: GUESS (medium) refcounted function object
+            BSScript_PropertyTypeInfo_GetGetFunction(prop, &funcPtr);
+            if (!BSScript_LinkerProcessor_FunctionSignaturesMatch((BSScript__LinkerProcessor*)ctx->unk00, &stub, (void*)funcPtr)) {
+                char buf[1024];  // src: GUESS (medium) error message buffer
+                crt_sprintf_s_18990(
+                    buf,
+                    0x400u,
+                    "Error: Property set function for property \"%s\" in object \"%s\" does not have the correct form.",
+                    *propName,
+                    (const char*)ctx->unk08);
+                BSScript_ErrorLogger_PostError_99d90((BSScript__ErrorLogger*)ctx->unk00->unk10, buf, 2u);
+                ctx->unk10 = 1;
+            }
+            if (funcPtr && _InterlockedExchangeAdd((volatile long*)(funcPtr + 8), -1) == 1) {
+                ((PolymorphicObject*)funcPtr)->DeletingDtor(1);
+            }
+
+            BSFixedString_Release(&stub.docString);
+            BSScript_Internal_VDescTable_RemoveTable(stub.params);
+            BSFixedString_Release(&stub.stateName);
+            BSFixedString_Release(&stub.objName);
+            BSFixedString_Release(&stub.name);
+            stub.vftable = vtbl_141b26c08;
+
+            BSScript_Internal_VDescTable_RemoveTable(tmpParams);
+
+            BSFixedString_Release(&desc.docString);
+            BSScript_Internal_VDescTable_RemoveTable(desc.params);
+            BSFixedString_Release(&desc.stateName);
+            BSFixedString_Release(&desc.objName);
+            BSFixedString_Release(&desc.name);
+        }
+    }
+
+    return 1;
+}

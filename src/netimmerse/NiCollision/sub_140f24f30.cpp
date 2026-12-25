@@ -1,0 +1,155 @@
+// name: NiCollision::CollideObjects  // src: GUESS (confidence: low) (iterates sub-elements of two objects, calls a per-pair test, then a contact handler vtable slot)
+// Iterates over collision sub-elements of one object against another and invokes the contact handler.
+#include "types/CollisionPairContext.h"
+#include "types/NiCollisionContactRecord.h"
+#include <stdint.h>
+#include <intrin.h>
+struct NiBoundingVolume;
+struct NiCollisionContactRecord;
+struct NiCollisionData;
+struct NiPoint3;
+
+namespace {
+// Struct_140f24f30_rootB: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140f24f30_rootB {
+    unsigned char _pad_0[0x24];
+    unsigned char unk24[0x4];  // 24  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140f24f30_rootB) == 0x28, "Struct_140f24f30_rootB layout");
+}
+
+namespace {
+// Struct_140f24f30_objA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140f24f30_objA {
+    unsigned char _pad_0[0x40];
+    char* unk40;  // 40
+    unsigned char _pad_48[0x34];
+    unsigned char unk7C[0x10];          // 7C  src: SHAPE (embedded object: address only)
+    unsigned char unk8C[0x10];          // 8C  src: SHAPE (embedded object: address only)
+    int unk9C;                          // 9C
+    unsigned char unkA0[0x8];           // A0  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140f24f30_objA) == 0xA8, "Struct_140f24f30_objA layout");
+}
+
+namespace {
+// Struct_140f24f30_objB: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140f24f30_objB {
+    unsigned char _pad_0[0x40];
+    char* unk40;  // 40
+    unsigned char _pad_48[0x34];
+    unsigned char unk7C[0x10];          // 7C  src: SHAPE (embedded object: address only)
+    unsigned char unk8C[0x10];          // 8C  src: SHAPE (embedded object: address only)
+    int unk9C;                          // 9C
+    unsigned char unkA0[0x8];           // A0  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140f24f30_objB) == 0xA8, "Struct_140f24f30_objB layout");
+}
+
+namespace {
+// Struct_140f24f30_hitFlag: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140f24f30_hitFlag {
+    unsigned char unk00;  // 00
+    unsigned char _pad_1[0x7];
+};
+static_assert(sizeof(Struct_140f24f30_hitFlag) == 0x8, "Struct_140f24f30_hitFlag layout");
+}
+
+extern "C" void NiCollisionData_CreateWorldVertices(void* rcx);  // 140f23900
+extern "C" void NiCollisionData_UpdateWorldVertices(void* rcx);  // 140f23910
+extern "C" long long NiCollisionData_FindCollisionProcessing(NiCollisionData* a1, NiCollisionContactRecord* a2, unsigned int a3, unsigned int a4);  // 140f23b90: NiCollisionData::FindCollisionProcessing
+extern "C" bool NiCollisionData_GetWorldTriangle(void* rcx, unsigned short edx, void* r8, void* r9, void* stack0);  // 140f241c0
+extern "C" char NiBoundingVolume_FindTriIntersect(float f, const NiBoundingVolume* a2, const NiPoint3* a3, const NiPoint3* a4, const NiPoint3* a5, const NiPoint3* a6, const NiPoint3* a7, void* a8, NiPoint3* a9, char a10, NiPoint3* a11, NiPoint3* a12);
+
+namespace {
+struct TransformData {
+    __m128 v21;
+    __m128 v22;
+    int v23;
+    unsigned char v24[16];
+};
+}
+
+extern "C" __int64 sub_140f24f30(
+    float distance /* src: GUESS (low) */,
+    Struct_140f24f30_objA* objA /* src: GUESS (medium) */,
+    Struct_140f24f30_objB* objB /* src: GUESS (medium) */,
+    char flags /* src: GUESS (low) */,
+    NiCollisionContactRecord* contact /* src: GUESS (medium) */,
+    Struct_140f24f30_hitFlag* hitFlag /* src: GUESS (medium) */) {
+    CollisionPairContext* rootA = (CollisionPairContext*)objA->unk40;  // src: GUESS (medium)
+    CollisionPairContext* rootB = (CollisionPairContext*)objB->unk40;  // src: GUESS (medium)
+    CollisionPairContext* owner;  // src: GUESS (medium)
+    int tagA;  // src: GUESS (low)
+    __m128 extra;  // src: GUESS (low)
+    TransformData td;  // src: GUESS (low)
+
+    if ((uint32_t)rootA->unk34 > 1u) {
+        __m128 t0 = _mm_loadu_ps((const float*)&objA->unk8C);  // src: GUESS (low)
+        tagA = objA->unk9C;
+        owner = rootB;
+        __m128 t1 = _mm_loadu_ps((const float*)&objA->unk7C);  // src: GUESS (low)
+        rootB = rootA;
+        td.v22 = t0;
+        extra = _mm_loadu_ps((const float*)&objA->unkA0);
+        td.v21 = t1;
+    } else {
+        __m128 t0 = _mm_loadu_ps((const float*)&objB->unk7C);  // src: GUESS (low)
+        tagA = objB->unk9C;
+        owner = rootA;
+        __m128 t1 = _mm_loadu_ps((const float*)&objB->unk8C);  // src: GUESS (low)
+        td.v21 = t0;
+        extra = _mm_loadu_ps((const float*)&objB->unkA0);
+        td.v22 = t1;
+    }
+    _mm_storeu_ps((float*)td.v24, extra);
+    td.v23 = tagA;
+
+    if (!rootB->unk38)
+        return 0;
+
+    if (!owner->unk60)
+        NiCollisionData_CreateWorldVertices(owner);
+    NiCollisionData_UpdateWorldVertices(owner);
+
+    __int64 handler = rootB->unk40;  // src: GUESS (medium)
+    (*(void (**)(__int64, __int64, TransformData*))(*(__int64*)handler + 0x28LL))(
+        handler, rootB->unk38, &td);
+
+    uint16_t count = owner->unk74;  // src: GUESS (medium)
+    uint16_t index = 0;  // src: GUESS (medium)
+    if (!count)
+        return 0;
+
+    __int64 elem[3];  // src: GUESS (low) per-pair sub-element records
+    for (;;) {
+        if (NiCollisionData_GetWorldTriangle(owner, index, &elem[0], &elem[1], &elem[2]) &&
+            NiBoundingVolume_FindTriIntersect(
+                distance,
+                (const NiBoundingVolume*)handler,
+                (const NiPoint3*)((Struct_140f24f30_rootB*)rootB)->unk24,
+                (const NiPoint3*)elem[0],
+                (const NiPoint3*)elem[1],
+                (const NiPoint3*)elem[2],
+                (const NiPoint3*)((Struct_140f24f30_rootB*)owner)->unk24,
+                &contact->unk20,
+                (NiPoint3*)(&contact->unk24),
+                flags,
+                (NiPoint3*)&contact->unk30,
+                (NiPoint3*)&contact->unk3C)) {
+            if (owner == rootA)
+                contact->unk48 = (__int64)&elem[0];
+            else
+                contact->unk50 = (__int64)&elem[0];
+            hitFlag->unk00 = 1;
+            int result = NiCollisionData_FindCollisionProcessing(  // src: GUESS (medium)
+                (NiCollisionData*)owner, contact, owner->unk30, rootB->unk30);
+            if (result == 1)
+                return 1;
+            if (result == 2)
+                return 0;
+        }
+        if (++index >= count)
+            return 0;
+    }
+}

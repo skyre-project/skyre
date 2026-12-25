@@ -1,0 +1,49 @@
+// name: ByteBuffer::ReserveAdvance  // src: GUESS (confidence: medium) (growable buffer reserve + advance)
+// sub_14055f110 -- growable byte-buffer "reserve + advance":
+//   self: +0 data, +8 u32 capacity, +0xc u32 used.
+//   new_used = used + align4(n); if it exceeds capacity: grow to max(2*new_used, 16) bytes
+//   (MM alloc), copy `used` bytes of the old data, free the old block.
+//   Writes {self, old_used} to *out, sets used = new_used, returns out.
+#include "types/Struct_14055f110.h"
+#include "mem_alloc_free_inline.h"
+#include "skd_ints.h"
+struct Opaque_14055f110_old;
+struct Opaque_14055f110_nb;
+
+namespace {
+// Struct_14055f110_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_14055f110_self {
+    void* unk00;                        // 00
+    unsigned int unk08;                 // 08
+    unsigned int unk0C;                 // 0C
+};
+static_assert(sizeof(Struct_14055f110_self) == 0x10, "Struct_14055f110_self layout");
+}
+
+extern "C" int crt_memmove_s_0c1d0(void* dst, unsigned long long dstSz, const void* src, unsigned long long srcSz);  // 14010c1d0
+extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstSz, const void* src, unsigned long long srcSz);  // 14010c240: memcpy_s-style
+
+extern "C" Struct_14055f110* sub_14055f110(Struct_14055f110_self* self /* src: GUESS (high) */, Struct_14055f110* out /* src: GUESS (high) */, unsigned n /* src: GUESS (medium) */) {
+    // align4(n) + used
+    unsigned newUsed = ((n + 3) & ~3u) + self->unk0C;  // src: GUESS (high)
+    if (newUsed > self->unk08) {
+        Opaque_14055f110_old* old = (Opaque_14055f110_old*)(self->unk00);  // src: GUESS (high)
+        unsigned c2 = newUsed * 2;  // src: GUESS (medium)
+        u64 cap = (0x10 < c2) ? c2 : 0x10;  // src: GUESS (medium)
+        self->unk08 = cap;
+        Opaque_14055f110_nb* nb = (Opaque_14055f110_nb*)(MMAlloc(cap));  // src: GUESS (medium)
+        self->unk00 = nb;
+        if (old) {
+            try {
+                crt_memcpy_s_0c240(nb, self->unk08, old, self->unk0C);
+            } catch (...) { throw; }
+            try {
+                MMFree(old);
+            } catch (...) { throw; }
+        }
+    }
+    out->unk00 = self;
+    out->unk08 = self->unk0C;
+    self->unk0C = newUsed;
+    return out;
+}

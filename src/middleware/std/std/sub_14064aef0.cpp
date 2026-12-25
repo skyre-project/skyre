@@ -1,0 +1,46 @@
+// name: std::_Func_impl_no_alloc::_Do_call_14064aef0  // src: EXE (RTTI: vtable slot 2 of std::_Func_impl_no_alloc<>)
+// sub_14064aef0: conditional counter decrement / scratch-buffer dispatch, then optional flush via sub_1406496c0.
+#include "types/Struct_140648d70.h"
+#include <windows.h>
+
+namespace {
+// Struct_14064aef0_unk08: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_14064aef0_unk08 {
+    unsigned char _pad_0[0xD4];
+    int unkD4;  // D4
+};
+static_assert(sizeof(Struct_14064aef0_unk08) == 0xD8, "Struct_14064aef0_unk08 layout");
+}
+
+namespace {
+// Struct_14064aef0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14064aef0_a1 {
+    unsigned char _pad_0[0x8];
+    char* unk08;  // 08
+};
+static_assert(sizeof(Struct_14064aef0_a1) == 0x10, "Struct_14064aef0_a1 layout");
+}
+
+extern "C" void* BSPlatform_BSUserContent_ctor_84ba0(void* buf, void* a);  // 140584ba0
+extern "C" void BSPlatform_AddUserContentEntry(void* a, void* b);  // 14064a830
+extern "C" void BSPlatform_InvokeCompletionCallback(Struct_140648d70* a, int b);  // 1406496c0
+
+namespace {
+struct Scratch {
+    unsigned long long v[86];
+    ~Scratch() {}
+};
+}
+
+extern "C" void __fastcall sub_14064aef0(Struct_14064aef0_a1* self /* src: GUESS (medium) */, int* a2, void* unusedArg /* src: GUESS (low) */, void* a4) {
+    Scratch s;
+    if (*a2 == 0) {
+        void* v5 = BSPlatform_BSUserContent_ctor_84ba0(s.v, a4);
+        BSPlatform_AddUserContentEntry(self->unk08 + 0xD8, v5);
+    } else {
+        --((Struct_14064aef0_unk08*)self->unk08)->unkD4;
+    }
+    Struct_140648d70* unk08 = (Struct_140648d70*)self->unk08;
+    if ((int)unk08->unkE8 == (int)unk08->unkD4)
+        BSPlatform_InvokeCompletionCallback(unk08, 0);
+}

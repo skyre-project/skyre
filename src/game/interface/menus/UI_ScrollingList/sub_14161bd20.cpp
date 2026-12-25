@@ -1,0 +1,119 @@
+// name: UI_ScrollingList::UpdateScrollLayout  // src: GUESS (confidence: low) (reads selected index at +0x80, item array at +0xa0, sizer at +0xd0; computes rect and pushes it to s)
+// Sizing update: recompute child layout rect, push to sizer, notify sizer, tail-call vslot 0x10.
+#include <windows.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_14161bd20_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_14161bd20_unk00 {
+    unsigned char _pad_0[0x40];
+    unsigned char unk40[0x70];          // 40  src: SHAPE (embedded object: address only)
+    unsigned char unkB0[0x8];           // B0  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_14161bd20_unk00) == 0xB8, "Struct_14161bd20_unk00 layout");
+}
+
+namespace {
+// Struct_14161bd20_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_14161bd20_self {
+    unsigned char _pad_0[0x80];
+    int unk80;  // 80
+    unsigned char _pad_84[0x14];
+    unsigned char unk98;                // 98
+    char unk99;                         // 99
+    unsigned char _pad_9A[0x6];
+    void* unkA0;                        // A0
+    long long unkA8;                    // A8
+    unsigned char _pad_B0[0x20];
+    void* unkD0;                        // D0
+    float unkD8;                        // D8
+    float unkDC;                        // DC
+};
+static_assert(sizeof(Struct_14161bd20_self) == 0xE0, "Struct_14161bd20_self layout");
+}
+
+namespace {
+// Struct_14161bd20_sizer: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_14161bd20_sizer {
+    Struct_14161bd20_unk00* unk00;  // 00
+    unsigned char _pad_8[0x4];
+    float unk0C;                        // 0C
+    float unk10;                        // 10
+    float unk14;                        // 14
+    float unk18;                        // 18
+    unsigned char _pad_1C[0x3C];
+    long long unk58;                    // 58
+    long long unk60;                    // 60
+};
+static_assert(sizeof(Struct_14161bd20_sizer) == 0x68, "Struct_14161bd20_sizer layout");
+}
+
+extern "C" char DAT_141b5a398[];
+extern "C" float DAT_141b5bf04;
+extern "C" float DAT_141b5beec;
+extern "C" float DAT_141b5bdd0;
+
+extern "C" unsigned long long sub_14161bd20(Struct_14161bd20_self* self /* src: GUESS (high) */) {
+    unsigned long long result;  // src: GUESS (low) (return value, reused as temp)
+    unsigned long long index;  // src: GUESS (medium)
+    char* items;  // src: GUESS (medium) (begin pointer of array at +0xa0)
+    float* itemRect;  // src: GUESS (medium)
+    Struct_14161bd20_sizer* sizer;  // src: GUESS (medium) (object at +0xd0, vtable-dispatched)
+    float spacing;  // src: GUESS (medium) (float at +0xd8)
+    float avail;  // src: GUESS (low)
+    float count;  // src: GUESS (medium)
+    float totalGap;  // src: GUESS (low)
+    float itemSize;  // src: GUESS (low)
+    float left;  // src: GUESS (low)
+    float top;  // src: GUESS (low)
+    float bottom;  // src: GUESS (low)
+    float right;  // src: GUESS (low)
+    float rect[4];  // src: GUESS (medium)
+    result = (unsigned long long)(long long)self->unk80;
+    if ((int)result != -1) {
+        items = (char*)self->unkA0;
+        index = result;
+        result = (self->unkA8 - (long long)self->unkA0) >> 3;
+        if (index < result) {
+            result = self->unk98;
+            if (!(unsigned char)result)
+                goto LABEL_7;
+            if (self->unk99) {
+                char* entry = *(char**)(items + 8 * index);  // src: GUESS (medium)
+                (*(void (**)(void*))(*(char**)entry + 0x10))(entry);
+                result = self->unk98;
+            }
+            if (!(unsigned char)result) {
+            LABEL_7:
+                spacing = self->unkD8;
+                itemRect = ((float**)self->unkA0)[(long long)self->unk80];
+                sizer = (Struct_14161bd20_sizer*)self->unkD0;
+                avail = (itemRect[5] - itemRect[3]) - spacing;
+                count = (float)(unsigned int)((sizer->unk60 - sizer->unk58) >> 3);
+                rect[2] = avail;
+                totalGap = count * spacing;
+                itemSize = itemRect[6] - itemRect[4];
+                left = avail - totalGap;
+                top = itemSize - self->unkDC;
+                bottom = itemSize + kFloat_93;
+                rect[0] = left;
+                right = top + kFloat_83;
+                rect[3] = bottom;
+                rect[1] = right;
+                // Sizer with a known vtable entry gets the rect fields written directly, then notified.
+                if ((char*)sizer->unk00 == Sizing_mpBoxSizer_vftable) {
+                    sizer->unk0C = left;
+                    sizer->unk10 = right;
+                    sizer->unk14 = avail;
+                    sizer->unk18 = bottom;
+                    (*(void (**)(void*, void*))(sizer->unk00)->unkB0)(sizer, Sizing_mpBoxSizer_vftable);
+                } else {
+                    (*(void (**)(void*, void*))(sizer->unk00)->unk40)(sizer, rect);
+                }
+                (*(void (**)(void*, float))(*(char**)(self->unkD0) + 0x18))(self->unkD0, 0.01f);
+                return (*(unsigned long long (**)(void*))(*(char**)(self->unkD0) + 0x10))(self->unkD0);
+            }
+        }
+    }
+    return result;
+}

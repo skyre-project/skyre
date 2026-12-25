@@ -1,0 +1,41 @@
+// name: hkpBallGun::reset  // src: HAVOK_SDK (vtable slot 0x8 of hkpBallGun, declared by hkpFirstPersonGun: void reset(hkpWorld* world))
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_140ba7490: drain ring queue at this+0x60, dispatch each item to listeners, then release it
+#include "types/Struct_140ba70a0.h"
+#include "types/hkpBallGun.h"
+
+namespace {
+// Struct_140ba7490_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140ba7490_v6 {
+    unsigned char _pad_0[0x10];
+    char* unk10;  // 10
+};
+static_assert(sizeof(Struct_140ba7490_v6) == 0x18, "Struct_140ba7490_v6 layout");
+}
+struct RefObj;
+extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
+extern "C" unsigned char* hkpWorld_RemoveEntity(char* s, unsigned char* out, char* o);  // 140b54d10
+
+extern "C" void sub_140ba7490(hkpBallGun* self, char* world) {
+    Struct_140ba70a0* i = (Struct_140ba70a0*)self->addedBodies;
+    while (i->unk14 != 0) {
+        long long unk0C = i->unk0C;
+        Struct_140ba7490_v6* v6 = (Struct_140ba7490_v6*)((char**)i->unk00)[unk0C];
+        int nextIndex = (int)unk0C + 1;
+        if (nextIndex == i->unk08)
+            nextIndex = 0;
+        --i->unk14;
+        i->unk0C = nextIndex;
+        int lastListener = self->listeners.size - 1;
+        for (long long j = lastListener; j >= 0; --j) {
+            char* listener = ((char**)self->listeners.data)[j];
+            (*(void (**)(void*, void*))(*(char**)listener + 0x20))(listener, v6);
+        }
+        if (v6->unk10 == world) {
+            unsigned char removeResult;
+            hkpWorld_RemoveEntity(world, &removeResult, (char*)v6);
+        }
+        hkReferencedObject_RemoveReference((RefObj*)v6);
+        i = (Struct_140ba70a0*)self->addedBodies;
+    }
+}

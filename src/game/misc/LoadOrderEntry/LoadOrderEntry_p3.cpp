@@ -1,0 +1,690 @@
+// LoadOrderEntry: the methods of the class, one per function of the original (docs/code-layout.md).
+// Layout: types/LoadOrderEntry.h
+// Part 3: methods whose helper headers / declarations cannot share a translation unit with LoadOrderEntry.cpp.
+#include "polymorphic_object.h"
+#include "types/Struct_1415bdb80.h"
+#include "types/UI_Text3.h"
+#include "types/UIImageTextureSlot.h"
+#include "types/Struct_1415fff20.h"
+#include "types/UIMenuItemNode.h"
+#include "types/UIMenuListNode.h"
+#include "types/UI_image3.h"
+#include "types/UI_image.h"
+#include "types/LoadOrderEntry.h"
+#include <stdint.h>
+#include <intrin.h>
+#include "global_names.h"  // global names
+#include "types/MemoryManager.h"
+#include <new>
+
+namespace {
+// Struct_141600d50_refCounted: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141600d50_refCounted {
+    char* unk00;                        // 00
+    int unk08;                          // 08
+    unsigned char _pad_C[0x4];
+};
+static_assert(sizeof(Struct_141600d50_refCounted) == 0x10, "Struct_141600d50_refCounted layout");
+}
+
+namespace {
+// Struct_1415fff20_childAt58: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1415fff20_childAt58 {
+    unsigned char _pad_0[0x9B];
+    unsigned char unk9B;  // 9B
+};
+static_assert(sizeof(Struct_1415fff20_childAt58) == 0x9C, "Struct_1415fff20_childAt58 layout");
+}
+
+namespace {
+// Struct_1415fff20_tex: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1415fff20_tex {
+    unsigned char _pad_0[0x8];
+    float unk08;                        // 08
+    float unk0C;                        // 0C
+};
+static_assert(sizeof(Struct_1415fff20_tex) == 0x10, "Struct_1415fff20_tex layout");
+}
+
+namespace {
+// Struct_1415fff20_unkA0: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1415fff20_unkA0 {
+    unsigned char _pad_0[0x100];
+    unsigned long long unk100;  // 100
+};
+static_assert(sizeof(Struct_1415fff20_unkA0) == 0x108, "Struct_1415fff20_unkA0 layout");
+}
+
+namespace {
+// Struct_1415fff20_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1415fff20_unk00 {
+    unsigned char _pad_0[0x40];
+    unsigned char unk40[0x8];  // 40  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1415fff20_unk00) == 0x48, "Struct_1415fff20_unk00 layout");
+}
+
+namespace {
+// Struct_1415fff20_unk00_2: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1415fff20_unk00_2 {
+    unsigned char _pad_0[0x28];
+    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1415fff20_unk00_2) == 0x30, "Struct_1415fff20_unk00_2 layout");
+}
+
+namespace {
+// Struct_1415fff20_unk00_3: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1415fff20_unk00_3 {
+    unsigned char _pad_0[0x18];
+    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1415fff20_unk00_3) == 0x20, "Struct_1415fff20_unk00_3 layout");
+}
+
+namespace {
+// Struct_1415fff20_elem60c: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1415fff20_elem60c {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x4];
+    float unk0C;  // 0C
+    unsigned char _pad_10[0x4];
+    float unk14;  // 14
+    unsigned char _pad_18[0x40];
+    unsigned char unk58[0x18];          // 58
+    unsigned long long unk70;           // 70
+    unsigned char unk78[0x18];          // 78
+    unsigned long long unk90;           // 90
+    unsigned int unk98;                 // 98
+    unsigned char _pad_9C[0x3C];
+    void* unkD8;                        // D8
+    unsigned char unkE0;                // E0
+    unsigned char _pad_E1[0x7];
+};
+static_assert(sizeof(Struct_1415fff20_elem60c) == 0xE8, "Struct_1415fff20_elem60c layout");
+}
+
+namespace {
+// Struct_1415fff20_childAt68: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1415fff20_childAt68 {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x90];
+    unsigned int unk98;  // 98
+    unsigned char _pad_9C[0x3C];
+    void* unkD8;  // D8
+};
+static_assert(sizeof(Struct_1415fff20_childAt68) == 0xE0, "Struct_1415fff20_childAt68 layout");
+}
+
+namespace {
+// Struct_1415fff20_elem80: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1415fff20_elem80 {
+    Struct_1415fff20_unk00_3* unk00;  // 00
+    unsigned char _pad_8[0x4];
+    unsigned int unk0C;                 // 0C
+    unsigned int unk10;                 // 10
+    unsigned int unk14;                 // 14
+    unsigned int unk18;                 // 18
+    unsigned char _pad_1C[0x4];
+};
+static_assert(sizeof(Struct_1415fff20_elem80) == 0x20, "Struct_1415fff20_elem80 layout");
+}
+
+namespace {
+// Struct_1415fff20_elem80b: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1415fff20_elem80b {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x4];
+    float unk0C;                        // 0C
+    float unk10;                        // 10
+    float unk14;                        // 14
+    float unk18;                        // 18
+    unsigned char _pad_1C[0x94];
+    void* unkB0;  // B0
+};
+static_assert(sizeof(Struct_1415fff20_elem80b) == 0xB8, "Struct_1415fff20_elem80b layout");
+}
+
+namespace {
+// Struct_1415fff20_elem80c: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1415fff20_elem80c {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x4];
+    float unk0C;                        // 0C
+    float unk10;                        // 10
+    float unk14;                        // 14
+    float unk18;                        // 18
+    unsigned char _pad_1C[0x4];
+};
+static_assert(sizeof(Struct_1415fff20_elem80c) == 0x20, "Struct_1415fff20_elem80c layout");
+}
+
+namespace {
+// Struct_1415fff20_elem88: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1415fff20_elem88 {
+    void* unk00;                        // 00
+    unsigned char unk08;                // 08
+    unsigned char _pad_9[0x3];
+    unsigned int unk0C;                 // 0C
+    unsigned int unk10;                 // 10
+    unsigned int unk14;                 // 14
+    unsigned int unk18;                 // 18
+    unsigned char _pad_1C[0x4];
+};
+static_assert(sizeof(Struct_1415fff20_elem88) == 0x20, "Struct_1415fff20_elem88 layout");
+}
+namespace {
+struct TC;
+struct Rect {
+    float x0;
+    float y0;
+    float x1;
+    float y1;
+};
+}
+extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
+extern "C" float* MeasureTextExtent(char* self, float* out, void* p3, float p4, const TC* p5);  // 141182970
+extern "C" UIImageTextureSlot* sub_1415e3c30(unsigned long long key);
+extern "C" char vtbl_141b59880[];
+extern "C" __m128 DAT_141b5c3b0;
+extern "C" __m128 DAT_141b5c3e0;
+extern "C" __m128 DAT_141b5c460;
+extern "C" __m128 DAT_141b5c490;
+extern "C" __m128 DAT_141b5c4b0;
+extern "C" char* DAT_14369ade0;
+extern "C" void* DAT_14369aea8;
+extern "C" void* DAT_14369aff8;
+extern "C" char DAT_141b5a690[];
+extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
+extern "C" void MarketplaceContent_dtor_bdb80(char* self) noexcept;  // 1415bdb80
+namespace {
+// Struct_1416007d0_vtbl: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1416007d0_vtbl {
+    unsigned char _pad_0[0x40];
+    unsigned char unk40[0x8];  // 40  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1416007d0_vtbl) == 0x48, "Struct_1416007d0_vtbl layout");
+}
+namespace {
+// Struct_1416007d0_tex1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1416007d0_tex1 {
+    unsigned char _pad_0[0x8];
+    float unk08;                        // 08
+    float unk0C;                        // 0C
+};
+static_assert(sizeof(Struct_1416007d0_tex1) == 0x10, "Struct_1416007d0_tex1 layout");
+}
+namespace {
+
+struct Str {
+    char buf[16];
+    long long len;
+    long long cap;
+};
+
+struct Rect_1416007d0 {
+    __m128 v;
+};
+
+}
+extern "C" MemoryManager DAT_14369a810;
+extern "C" volatile int DAT_14369ac98;
+extern "C" const char DAT_141b58020;
+extern "C" const float DAT_141b5beb4;
+extern "C" const __m128 DAT_141b5c180;
+extern "C" const __m128 DAT_141b5c470;
+extern "C" long long* std_string_assign_0d1b0(long long* self, const void* src, unsigned long long n);
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);
+extern "C" void sub_1415e7b50(void* p, unsigned long long size);
+extern "C" UI_Text3* UI_Text3_ctor(void* self, void* a2, Str s, void* a4, const Rect_1416007d0* r);
+extern "C" char* UI_image_ctor(char* self, void* a2);
+extern "C" void sub_141600640(void* a, char* o, void* b, int v);
+namespace {
+
+struct MapNode {
+    int key;
+    int pad;
+    char pad8[0x20];
+    Struct_1416007d0_tex1* val;
+    MapNode* next;
+};
+
+struct RefObj {
+    void (**vtbl)(RefObj*, int);
+    volatile long refCount;
+};
+
+struct BtnCtrl {
+    char data[0xf8];
+
+    static void* operator new(size_t sz) {
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
+        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+    }
+    static void operator delete(void* p, size_t sz) noexcept {
+        sub_1415e7b50(p, sz);
+    }
+
+    __forceinline BtnCtrl(void* parent, const Rect_1416007d0& r) {
+        Str s;
+        s.len = 0;
+        s.cap = 0xf;
+        s.buf[0] = 0;
+        std_string_assign_0d1b0((long long*)&s, &str_Empty_19, 0);
+        UI_Text3_ctor(this, parent, s, nullptr, &r);
+    }
+};
+
+struct ImgCtrl {
+    void** vtbl;
+    int unk8;
+    unsigned int rect[4];
+    char pad1c[0x94];
+    void* tex;
+
+    static void* operator new(size_t sz) {
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
+        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
+    }
+    static void operator delete(void* p, size_t sz) noexcept {
+        sub_1415e7b50(p, sz);
+    }
+
+    __forceinline ImgCtrl(void* parent) {
+        UI_image_ctor((char*)this, parent);
+        vtbl = ((void**)vtbl_141b59880);
+    }
+};
+
+}
+
+// sub_1415fff20  name: LoadOrderEntry::Update  // src: GUESS (confidence: medium) (takes dt and forwards it to child vfunc 0x18; resets visibility, alpha, and layout rects each frame)
+// Reconstructs sub_1415fff20 (UI element layout and state update)
+void LoadOrderEntry::Update(float dt /* src: GUESS (medium) */) {
+    SKD_FN(1415fff20);
+    Struct_1415fff20* state = this->unkA0;  // src: GUESS (low) sub-object at unkA0
+    if (state) {
+        uint8_t visible = state->unkE1;  // src: GUESS (medium) flag copied to this+9
+        ((char*)this)[0x9] = visible;
+
+        UI_Text3* childAt58 = this->unk58;  // src: GUESS (medium) child element at 58
+        uint8_t alpha = visible ? 0xFF : 0x7F;  // src: GUESS (medium) alpha byte
+        if (((Struct_1415fff20_childAt58*)childAt58)->unk9B != alpha) {
+            void* oldHandle = childAt58->debugText;  // src: GUESS (low)
+            if (oldHandle)
+                GRefCountNTSImpl_Release(oldHandle);  // src: GUESS (low)
+            childAt58->debugText = nullptr;
+            uint32_t word = childAt58->unk98;  // src: GUESS (low)
+            *((uint8_t*)&word + 3) = alpha;
+            childAt58->unk98 = word;
+        }
+
+        UI_Text3* childAt60 = this->unk60;  // src: GUESS (medium) child element at 60
+        uint8_t alphaB = ((char*)this)[0x9] ? 0xFF : 0x7F;  // src: GUESS (medium) alpha byte
+        if (((Struct_1415fff20_childAt58*)childAt60)->unk9B != alphaB) {
+            void* oldHandleB = childAt60->debugText;  // src: GUESS (low)
+            if (oldHandleB)
+                GRefCountNTSImpl_Release(oldHandleB);  // src: GUESS (low)
+            childAt60->debugText = nullptr;
+            uint32_t word = childAt60->unk98;  // src: GUESS (low)
+            *((uint8_t*)&word + 3) = alphaB;
+            childAt60->unk98 = word;
+        }
+
+        UI_Text3* childAt68 = this->unk68;  // src: GUESS (medium) child element at 68
+        uint8_t alphaC = ((char*)this)[0x9] ? 0xFF : 0x7F;  // src: GUESS (medium) alpha byte
+        if (((Struct_1415fff20_childAt58*)childAt68)->unk9B != alphaC) {
+            void* oldHandleC = childAt68->debugText;  // src: GUESS (low)
+            if (oldHandleC)
+                GRefCountNTSImpl_Release(oldHandleC);  // src: GUESS (low)
+            childAt68->debugText = nullptr;
+            uint32_t word = childAt68->unk98;  // src: GUESS (low)
+            *((uint8_t*)&word + 3) = alphaC;
+            childAt68->unk98 = word;
+        }
+    }
+
+    UI_image3* child90 = (UI_image3*)this->unk90;  // src: GUESS (medium) child element at 90
+    uint8_t flag98 = this->unk98;  // src: GUESS (medium) flag at 98
+    if (*(void**)child90 == (void*)vtbl_141b59880)
+        child90->visible = flag98;
+    else
+        (*(void (**)(void*, uint8_t))(*(char**)child90 + 0x28))(child90, flag98);
+
+    UI_image* elem78;  // src: GUESS (low)
+    float texW = 50.0f;  // src: GUESS (medium) texture width fallback
+    float texH = 50.0f;  // src: GUESS (medium) texture height fallback
+    if (((char*)this)[0xA8]) {
+        UIMenuListNode* node = (UIMenuListNode*)g_pListNode_2;
+        Struct_1415fff20_tex* tex = nullptr;
+        while (node) {
+            if ((uint32_t)node->id == 0x18) {
+                tex = (Struct_1415fff20_tex*)node->data;
+                break;
+            }
+            node = node->next;
+        }
+        elem78 = this->unk78;
+        *(void**)&elem78->unkB0 = tex;
+        if (tex) {
+            texH = tex->unk0C;
+            texW = tex->unk08;
+        }
+    } else {
+        UIImageTextureSlot* tex = sub_1415e3c30(((Struct_1415fff20_unkA0*)this->unkA0)->unk100);
+        elem78 = this->unk78;
+        elem78->unkB0 = tex;
+        if (tex) {
+            texH = tex->height;
+            texW = tex->width;
+        }
+    }
+
+    Rect rect;  // src: GUESS (medium) scratch rect passed to vfunc 0x40
+    rect.x0 = 0.0f;
+    rect.y0 = 0.0f;
+    rect.x1 = texW;
+    rect.y1 = texH;
+    elem78->vf8(&rect);
+
+    UI_image* elem78b = this->unk78;  // src: GUESS (medium) same element as elem78
+    _mm_storeu_ps(&rect.x0, kVec4_10_0_472_260);
+    if (*(void**)elem78b == (void*)vtbl_141b59880) {
+        *(uint64_t*)&elem78b->left = 0x41200000ULL;
+        elem78b->right = 472.0f;
+        elem78b->bottom = 260.0f;
+    } else {
+        elem78b->vf8(&rect);
+    }
+
+    Struct_1415fff20_elem88* elem88 = (Struct_1415fff20_elem88*)this->unk88;  // src: GUESS (medium) element at 88
+    _mm_storeu_ps(&rect.x0, kVec4_675_153_745_223);
+    if (elem88->unk00 == (void*)vtbl_141b59880) {
+        elem88->unk0C = 0x4428C000;
+        elem88->unk10 = 0x43190000;
+        elem88->unk14 = 0x443A4000;
+        elem88->unk18 = 0x435F0000;
+    } else {
+        (*(void (**)(void*, Rect*))((Struct_1415fff20_unk00*)elem88->unk00)->unk40)(elem88, &rect);
+    }
+
+    UI_image* elem80 = this->unk80;  // src: GUESS (medium) element at 80
+    _mm_storeu_ps(&rect.x0, kVec4_1715_85_1805_175);
+    if ((*(void**)elem80) == (void*)vtbl_141b59880) {
+        *(unsigned int*)&elem80->left = 0x44D66000;
+        *(unsigned int*)&elem80->top = 0x42AA0000;
+        *(unsigned int*)&elem80->right = 0x44E1A000;
+        *(unsigned int*)&elem80->bottom = 0x432F0000;
+    } else {
+        elem80->vf8(&rect);
+    }
+
+    Struct_1415fff20_elem88* elem88b = (Struct_1415fff20_elem88*)this->unk88;  // src: GUESS (medium) element at 88
+    uint8_t flagD8 = this->unkA0->unkD8;  // src: GUESS (low) flag from state+0xD8
+    if (elem88b->unk00 == (void*)vtbl_141b59880)
+        elem88b->unk08 = flagD8;
+    else
+        (*(void (**)(void*, uint8_t))((Struct_1415fff20_unk00_2*)elem88b->unk00)->unk28)(elem88b, flagD8);
+
+    UI_image* elem80b = this->unk80;  // src: GUESS (medium) element at 80
+    UIMenuItemNode* node2 = (UIMenuItemNode*)g_pPictureRecord;  // src: GUESS (medium) list head
+    float saved0 = elem80b->left;  // src: GUESS (medium) saved rect x0
+    float saved1 = elem80b->top;  // src: GUESS (medium) saved rect y0
+    float saved2 = elem80b->right;  // src: GUESS (medium) saved rect x1
+    float saved3 = elem80b->bottom;  // src: GUESS (medium) saved rect y1
+    UIImageTextureSlot* tex2 = nullptr;  // src: GUESS (medium) matched texture
+    uint32_t key = ((char*)this)[0x9] ? 8u : 9u;  // src: GUESS (medium) lookup key
+    while (node2) {
+        if ((uint32_t)node2->unk00 == key) {
+            tex2 = node2->data;
+            break;
+        }
+        node2 = node2->next;
+    }
+
+    elem80b->unkB0 = tex2;
+    float texW2 = 50.0f;  // src: GUESS (medium) texture width fallback
+    float texH2 = 50.0f;  // src: GUESS (medium) texture height fallback
+    if (tex2) {
+        texH2 = tex2->height;
+        texW2 = tex2->width;
+    }
+    rect.x0 = 0.0f;
+    rect.y0 = 0.0f;
+    rect.x1 = texW2;
+    rect.y1 = texH2;
+    elem80b->vf8(&rect);
+
+    UI_image* elem80c = this->unk80;  // src: GUESS (medium) element at 80
+    rect.x0 = saved0;
+    rect.y0 = saved1;
+    rect.x1 = saved2;
+    rect.y1 = saved3;
+    if ((*(void**)elem80c) == (void*)vtbl_141b59880) {
+        elem80c->left = saved0;
+        elem80c->top = saved1;
+        elem80c->right = saved2;
+        elem80c->bottom = saved3;
+    } else {
+        elem80c->vf8(&rect);
+    }
+
+    UI_Text3* elem58b = this->unk58;  // src: GUESS (medium) element at 58
+    _mm_storeu_ps(&rect.x0, kVec4_670_30_1720_140);
+    elem58b->vf8(&rect);
+
+    Struct_1415fff20_elem60c* elem60b = (Struct_1415fff20_elem60c*)this->unk60;  // src: GUESS (medium) element at 60
+    _mm_storeu_ps(&rect.x0, kVec4_760_146_1810_256);
+    (*(void (**)(void*, Rect*))((Struct_1415fff20_unk00*)elem60b->unk00)->unk40)(elem60b, &rect);
+
+    UI_Text3* elem60c = this->unk60;  // src: GUESS (medium) element at 60
+    float span = elem60c->right - elem60c->left;  // src: GUESS (medium) width of elem60
+    float textWidth;  // src: GUESS (medium) measured text width
+    if (elem60c->unkE0) {
+        void* strPtr = &(*(unsigned char(*)[24])(&elem60c->unk78));  // src: GUESS (low) inline/heap string pointer
+        if (elem60c->unk90 >= 0x10)
+            strPtr = *(void**)strPtr;
+        float v50_s[2];  // sub_141182970 writes two floats
+        float& v50 = v50_s[0];
+        MeasureTextExtent(g_pGFxDrawTextManager, v50_s, strPtr, span, (const TC*)&elem60c->unk98);
+        textWidth = v50;
+    } else {
+        void* strPtr2 = &(*(unsigned char(*)[24])(&elem60c->unk58));  // src: GUESS (low) inline/heap string pointer
+        if (elem60c->unk70 >= 0x10)
+            strPtr2 = *(void**)strPtr2;
+        float v52_s[2];  // sub_141182970 writes two floats
+        float& v52 = v52_s[0];
+        MeasureTextExtent(g_pGFxDrawTextManager, v52_s, strPtr2, span, (const TC*)&elem60c->unk98);
+        textWidth = v52;
+    }
+
+    Struct_1415fff20_childAt68* elem68 = (Struct_1415fff20_childAt68*)this->unk68;  // src: GUESS (medium) element at 68
+    rect.x0 = textWidth + 775.0f;
+    rect.y0 = 146.0f;
+    rect.x1 = textWidth + 1825.0f;
+    rect.y1 = 256.0f;
+    (*(void (**)(void*, Rect*))((Struct_1415fff20_unk00*)elem68->unk00)->unk40)(elem68, &rect);
+
+    UI_image* p78 = this->unk78;
+    ((void (*)(void*, float))(*(UI_image_vtbl**)p78)->vf3)(p78, dt);
+    UI_image3* p90 = (UI_image3*)this->unk90;
+    (*(void (**)(void*, float))(*(char**)p90 + 0x18))(p90, dt);
+    UI_Text3* p58 = this->unk58;
+    ((void (*)(void*, float))(*(UI_Text3_vtbl**)p58)->vf3)(p58, dt);
+    Struct_1415fff20_childAt68* p68 = (Struct_1415fff20_childAt68*)this->unk68;
+    (*(void (**)(void*, float))((Struct_1415fff20_unk00_3*)p68->unk00)->unk18)(p68, dt);
+    Struct_1415fff20_elem60c* p60 = (Struct_1415fff20_elem60c*)this->unk60;
+    (*(void (**)(void*, float))((Struct_1415fff20_unk00_3*)p60->unk00)->unk18)(p60, dt);
+    Struct_1415fff20_elem80* p80 = (Struct_1415fff20_elem80*)this->unk80;
+    (*(void (**)(void*, float))(p80->unk00)->unk18)(p80, dt);
+    Struct_1415fff20_elem88* p88 = (Struct_1415fff20_elem88*)this->unk88;
+    (*(void (**)(void*, float))((Struct_1415fff20_unk00_3*)p88->unk00)->unk18)(p88, dt);
+}
+
+// sub_141600d50  name: LoadOrderEntry::~LoadOrderEntry  // src: GUESS (confidence: high) (resets vptr, frees owned object at +0xA0 and refcounted at +0xB0, calls base teardown)
+// LoadOrderEntry teardown: reset vptr, release owned object at +0xA0 and refcounted object at +0xB0, then base teardown.
+void LoadOrderEntry::Destruct_141600d50() {
+    SKD_FN(141600d50);
+    (*(void**)(this)) = LoadOrderEntry_vftable;
+    if (((char*)this)[0xA8]) {
+        Struct_1415fff20* owned = this->unkA0;  // src: GUESS (medium) owned object at +0xA0
+        if (owned) {
+            MarketplaceContent_dtor_bdb80((char*)owned);
+            operator_delete_sized(owned, 0x170);
+        }
+    }
+    Struct_141600d50_refCounted* refCounted = (Struct_141600d50_refCounted*)this->unkB0;  // src: GUESS (low) refcounted object at +0xB0
+    if (refCounted && _InterlockedExchangeAdd((volatile long*)&refCounted->unk08, -1) == 1)
+        ((PolymorphicObject*)refCounted)->DeletingDtor(1);
+    this->Destruct();
+}
+
+// sub_1416007d0  name: LoadOrderEntry::InitControls  // src: GUESS (confidence: low) (creates 4 BtnCtrl and 2 ImgCtrl widgets into self fields, looks up textures by key, sets sizes and r)
+// sub_1416007d0: initializes UI controls (4 buttons + 2 images) and font/texture refs on a UI screen
+void LoadOrderEntry::InitControls() {
+    SKD_FN(1416007d0);
+    MapNode* n = (MapNode*)g_pListNode_2;
+    if (n) {
+        while (n->key != 0xc) {
+            n = n->next;
+            if (!n)
+                goto not_found_1;
+        }
+    }
+not_found_1:
+    RefObj** pSlot = n ? (RefObj**)n->val : nullptr;
+    RefObj* obj = *pSlot;
+    if (obj) {
+        _InterlockedExchangeAdd(&obj->refCount, 1);
+        obj = *pSlot;
+        if (obj)
+            _InterlockedExchangeAdd(&obj->refCount, 1);
+    }
+
+    RefObj* old = (RefObj*)this->unkB0;
+    if (old && _InterlockedExchangeAdd(&old->refCount, -1) == 1) {
+        if (old)
+            ((PolymorphicObject*)old)->DeletingDtor(1);
+    }
+    this->unkB0 = obj;
+    if (obj && _InterlockedExchangeAdd(&obj->refCount, -1) == 1) {
+        ((PolymorphicObject*)obj)->DeletingDtor(1);
+    }
+
+    {
+        Rect_1416007d0 r1;
+        r1.v = kVec4_0_0_1_1;
+        this->unk58 = (UI_Text3*)new BtnCtrl(((char*)this), r1);
+    }
+    {
+        Rect_1416007d0 r2;
+        r2.v = kVec4_0_0_1_1;
+        this->unk60 = (UI_Text3*)new BtnCtrl(((char*)this), r2);
+    }
+    {
+        Rect_1416007d0 r3;
+        r3.v = kVec4_0_0_1_1;
+        this->unk68 = (UI_Text3*)new BtnCtrl(((char*)this), r3);
+    }
+    {
+        Rect_1416007d0 r4;
+        r4.v = kVec4_0_0_1_1;
+        this->unk70 = (UI_Text3*)new BtnCtrl(((char*)this), r4);
+    }
+
+    sub_141600640(nullptr, (char*)this->unk58, nullptr, 0x52);
+    sub_141600640(nullptr, (char*)this->unk60, nullptr, 0x42);
+    sub_141600640(nullptr, (char*)this->unk68, nullptr, 0x42);
+    sub_141600640(nullptr, (char*)this->unk70, nullptr, 0x35);
+
+    ImgCtrl* img1 = new ImgCtrl(((char*)this));
+    this->unk88 = img1;
+
+    MapNode* tn1 = (MapNode*)g_pPictureRecord;
+    Struct_1416007d0_tex1* tex1 = nullptr;
+    if (tn1) {
+        while (tn1->key != 0x12) {
+            tn1 = tn1->next;
+            if (!tn1)
+                goto tex1_done;
+        }
+        tex1 = tn1->val;
+    }
+tex1_done:
+    img1->tex = tex1;
+    float defSz = kFloat_50;
+    float w1 = defSz;
+    float h1 = defSz;
+    if (tex1) {
+        h1 = tex1->unk0C;
+        w1 = tex1->unk08;
+    }
+    struct {
+        long long xy;
+        float w;
+        float h;
+    } b1;
+    b1.xy = 0;
+    b1.w = w1;
+    b1.h = h1;
+    (*(void (**)(ImgCtrl*, void*))((Struct_1416007d0_vtbl*)img1->vtbl)->unk40)(img1, &b1);
+
+    Rect_1416007d0 rc1;
+    rc1.v = kVec4_775_153_845_223;
+    ImgCtrl* p1 = (ImgCtrl*)this->unk88;
+    if (p1->vtbl == ((void**)vtbl_141b59880)) {
+        p1->rect[0] = 0x4441c000;
+        p1->rect[1] = 0x43190000;
+        p1->rect[2] = 0x44534000;
+        p1->rect[3] = 0x435f0000;
+    } else {
+        (*(void (**)(ImgCtrl*, Rect_1416007d0*))((Struct_1416007d0_vtbl*)p1->vtbl)->unk40)(p1, &rc1);
+    }
+
+    ImgCtrl* img2 = new ImgCtrl(((char*)this));
+    this->unk80 = (UI_image*)img2;
+
+    MapNode* tn2 = (MapNode*)g_pPictureRecord;
+    Struct_1416007d0_tex1* tex2 = nullptr;
+    if (tn2) {
+        while (tn2->key != 0x8) {
+            tn2 = tn2->next;
+            if (!tn2)
+                goto tex2_done;
+        }
+        tex2 = tn2->val;
+    }
+tex2_done:
+    img2->tex = tex2;
+    float w2 = defSz;
+    float h2 = defSz;
+    if (tex2) {
+        h2 = tex2->unk0C;
+        w2 = tex2->unk08;
+    }
+    struct {
+        long long xy;
+        float w;
+        float h;
+    } b2;
+    b2.xy = 0;
+    b2.w = w2;
+    b2.h = h2;
+    (*(void (**)(ImgCtrl*, void*))((Struct_1416007d0_vtbl*)img2->vtbl)->unk40)(img2, &b2);
+
+    Rect_1416007d0 rc2;
+    rc2.v = kVec4_1715_85_1805_175;
+    ImgCtrl* p2 = (ImgCtrl*)this->unk80;
+    if (p2->vtbl == ((void**)vtbl_141b59880)) {
+        p2->rect[0] = 0x44d66000;
+        p2->rect[1] = 0x42aa0000;
+        p2->rect[2] = 0x44e1a000;
+        p2->rect[3] = 0x432f0000;
+    } else {
+        ((UI_image*)p2)->vf8(&rc2);
+    }
+
+    this->unk50 = 3;
+}

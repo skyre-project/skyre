@@ -1,0 +1,44 @@
+// name: Json::BuiltStyledStreamWriter::pushValue  // src: GUESS (confidence: high) (flag-gated front-pop / tail-dispatch on a container at this+0x10 (size 105))
+// sub_140a896f0: flag-gated front-pop / tail-dispatch on a container at this+0x10 (size 105).
+#include "types/Json__BuiltStyledStreamWriter.h"
+
+namespace {
+// Struct_140a896f0_b: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140a896f0_b {
+    unsigned char _pad_0[0x8];
+    unsigned long long unk08;  // 08
+};
+static_assert(sizeof(Struct_140a896f0_b) == 0x10, "Struct_140a896f0_b layout");
+}
+
+namespace {
+// Struct_140a896f0_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140a896f0_a2 {
+    unsigned long long unk00;  // 00
+    unsigned char _pad_8[0x8];
+    unsigned long long unk10;           // 10
+    unsigned long long unk18;           // 18
+};
+static_assert(sizeof(Struct_140a896f0_a2) == 0x20, "Struct_140a896f0_a2 layout");
+}
+struct Vec;
+extern "C" unsigned long long* std_string_ctor_0cbc0(unsigned long long* self, unsigned long long* other);  // 14010cbc0
+extern "C" char* std_vector_std_string_Emplace_reallocate_0e7e0(Vec* v, char* where, const void* val);  // 14010e7e0
+extern "C" void* std_Insert_string(void* a, const void* b, unsigned long long n);  // 140a7a870
+
+extern "C" void* sub_140a896f0(Json__BuiltStyledStreamWriter* self /* src: GUESS (medium) */, Struct_140a896f0_a2* object /* src: GUESS (low) */) {
+    if (self->unkD8 & 1) {
+        char* unk18 = (char*)self->unk18;
+        Struct_140a896f0_b* b = (Struct_140a896f0_b*)&self->unk10;
+        if ((char*)self->unk20 == unk18)
+            return std_vector_std_string_Emplace_reallocate_0e7e0((Vec*)b, unk18, object);
+        void* result = std_string_ctor_0cbc0((unsigned long long*)unk18, (unsigned long long*)object);
+        b->unk08 += 0x20;
+        return result;
+    } else {
+        unsigned long long n = object->unk10;
+        if (object->unk18 >= 0x10u)
+            object = (Struct_140a896f0_a2*)object->unk00;
+        return std_Insert_string(self->unk08, object, n);
+    }
+}

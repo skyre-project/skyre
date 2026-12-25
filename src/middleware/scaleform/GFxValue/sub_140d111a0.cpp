@@ -1,0 +1,20 @@
+// name: GASObjectCtorFunction::GASObjectCtorFunction  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.833, 1 matched callees agree; declared GASObjectCtorFunction::GASObjectCtorFunction(GASStringContext *))
+// sub_140d111a0: init object (base init, set vptr, set member vptr, register with flag 7), returns self.
+#include "types/GASObjectCtorFunction.h"
+#include <windows.h>
+#include "types/GASCFunctionObject.h"
+
+extern "C" GASCFunctionObject* GASCFunctionObject_ctor_16080(void** self, void** str, void* owner);  // 140d16080
+extern "C" void GASNameFunction_AddConstMembers(void** reg, long long* ctx, long long* list, unsigned char flag);  // 140d1d920
+extern "C" void GASObjectProto_GlobalCtor(char* a1);  // 140d12ea0
+extern "C" char DAT_141a28010[];
+extern "C" char DAT_141a28098[];
+extern "C" char DAT_141a27d30[];
+
+extern "C" GASObjectCtorFunction* sub_140d111a0(GASObjectCtorFunction* a1, char* a2) {
+    GASCFunctionObject_ctor_16080((void**)a1, (void**)a2, (void*)GASObjectProto_GlobalCtor);
+    ((void**)a1)[0] = DAT_141a28010;
+    a1->unk20 = DAT_141a28098;
+    GASNameFunction_AddConstMembers(&a1->unk20, (long long*)a2, (long long*)DAT_141a27d30, 7);
+    return a1;
+}

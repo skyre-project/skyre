@@ -1,0 +1,152 @@
+// name: BSTScatterTable::Resize  // src: GUESS (confidence: medium) (doubles bucket count min 0x40, reallocates, rehashes entries via hash, free-list and chain relinking)
+// Rehash/grow open-addressed chained hash table at a1 (entries 0x18 bytes, next at +0x10).
+#include "types/Struct_1404e1da0.h"
+#include <intrin.h>
+
+namespace {
+// Struct_1404e20a0_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1404e20a0_base {
+    unsigned char _pad_0[0x10];
+    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1404e20a0_base) == 0x18, "Struct_1404e20a0_base layout");
+}
+
+namespace {
+// Struct_1404e20a0_prevSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1404e20a0_prevSlot {
+    unsigned char _pad_0[0x10];
+    unsigned long long unk10;  // 10
+};
+static_assert(sizeof(Struct_1404e20a0_prevSlot) == 0x18, "Struct_1404e20a0_prevSlot layout");
+}
+
+namespace {
+// Struct_1404e20a0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1404e20a0_self {
+    unsigned char _pad_0[0x18];
+    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1404e20a0_self) == 0x20, "Struct_1404e20a0_self layout");
+}
+
+namespace {
+// Struct_1404e20a0_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1404e20a0_slot {
+    unsigned int unk00;  // 00
+    unsigned char _pad_4[0xC];
+    unsigned long long unk10;  // 10
+};
+static_assert(sizeof(Struct_1404e20a0_slot) == 0x18, "Struct_1404e20a0_slot layout");
+}
+
+namespace {
+// Struct_1404e20a0_chainNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1404e20a0_chainNode {
+    unsigned char _pad_0[0x10];
+    unsigned long long unk10;  // 10
+};
+static_assert(sizeof(Struct_1404e20a0_chainNode) == 0x18, "Struct_1404e20a0_chainNode layout");
+}
+
+extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned long long key);  // 140ce2570
+extern "C" int* _errno(void);
+extern "C" void _invalid_parameter_noinfo(void);
+
+extern "C" long long sub_1404e20a0(Struct_1404e1da0* table /* src: GUESS (medium) */) {
+    Struct_1404e1da0* const self_ = table;
+    Struct_1404e20a0_self* self = (Struct_1404e20a0_self*)table;
+    unsigned oldCount = self_->unk04;  // src: GUESS (medium)
+    unsigned* oldEntry = (unsigned int*)self_->unk618;  // src: GUESS (medium)
+    unsigned long long value = (unsigned)(2 * oldCount);  // src: GUESS (low)
+    if (!oldCount)
+        value = 0x40;
+    self_->unk04 = value;
+    Struct_1404e20a0_base* base = (Struct_1404e20a0_base*)&self->unk18;  // src: GUESS (medium)
+    self_->unk08 = value;
+    *(char**)&self_->unk618 = (char*)base;
+    self_->unk0C = value;
+    if (base && (unsigned)value) {
+        unsigned cnt = value;
+        char* p = (char*)&base->unk10;
+        do {
+            *(unsigned long long*)p = 0;
+            p += 0x18;
+        } while (--cnt);
+    }
+    if (oldEntry && oldCount) {
+        do {
+            --oldCount;
+            if (*((unsigned long long*)oldEntry + 2)) {
+                unsigned keyHash;  // src: GUESS (medium)
+                BSCRC32_CRC_4Bytes(&keyHash, *oldEntry);
+                char* newEntries = (char*)self_->unk618;  // src: GUESS (medium)
+                if (newEntries) {
+                    int mask = self_->unk04 - 1;  // src: GUESS (medium)
+                    Struct_1404e20a0_slot* slot = (Struct_1404e20a0_slot*)(newEntries + 0x18ULL * (keyHash & (unsigned)mask));  // src: GUESS (medium)
+                    if (slot->unk10) {
+                        int freeCount = self_->unk08;  // src: GUESS (low)
+                        Struct_1404e20a0_chainNode* freeSlot = 0;  // src: GUESS (low)
+                        if (freeCount) {
+                            unsigned freeIdx = self_->unk0C;  // src: GUESS (low)
+                            char* candidate;  // src: GUESS (low)
+                            do {
+                                freeIdx = (unsigned)mask & (freeIdx - 1);
+                                self_->unk0C = freeIdx;
+                                candidate = newEntries + 0x18ULL * freeIdx;
+                                if (*((unsigned long long*)candidate + 2))
+                                    candidate = (char*)freeSlot;
+                                freeSlot = (Struct_1404e20a0_chainNode*)candidate;
+                            } while (!candidate);
+                            self_->unk08 = freeCount - 1;
+                        }
+                        unsigned keyHash2;  // src: GUESS (low)
+                        BSCRC32_CRC_4Bytes(&keyHash2, slot->unk00);
+                        Struct_1404e20a0_prevSlot* prevSlot = (Struct_1404e20a0_prevSlot*)(newEntries + 0x18ULL * (keyHash2 & (unsigned)(self_->unk04 - 1)));  // src: GUESS (low)
+                        if ((char*)slot == (char*)prevSlot) {
+                            if (freeSlot) {
+                                _mm_storeu_si128((__m128i*)freeSlot, _mm_loadu_si128((__m128i*)oldEntry));
+                                freeSlot->unk10 = *((unsigned long long*)oldEntry + 2);
+                                value = slot->unk10;
+                                freeSlot->unk10 = value;
+                                slot->unk10 = (unsigned long long)freeSlot;
+                            } else {
+                                *_errno() = 0x16;
+                                _invalid_parameter_noinfo();
+                                value = slot->unk10;
+                                slot->unk10 = value;
+                                slot->unk10 = 0;
+                            }
+                        } else {
+                            char* chainNode = (char*)prevSlot->unk10;  // src: GUESS (low)
+                            while ((unsigned*)chainNode != &slot->unk00) {
+                                prevSlot = (Struct_1404e20a0_prevSlot*)chainNode;
+                                chainNode = (char*)*((unsigned long long*)(chainNode + 0x10));
+                            }
+                            if (freeSlot) {
+                                _mm_storeu_si128((__m128i*)freeSlot, _mm_loadu_si128((__m128i*)slot));
+                                freeSlot->unk10 = slot->unk10;
+                            } else {
+                                *_errno() = 0x16;
+                                _invalid_parameter_noinfo();
+                            }
+                            prevSlot->unk10 = (unsigned long long)freeSlot;
+                            _mm_storeu_si128((__m128i*)slot, _mm_loadu_si128((__m128i*)oldEntry));
+                            slot->unk10 = *((unsigned long long*)oldEntry + 2);
+                            value = self_->unk10;
+                            slot->unk10 = value;
+                        }
+                    } else {
+                        _mm_storeu_si128((__m128i*)slot, _mm_loadu_si128((__m128i*)oldEntry));
+                        slot->unk10 = *((unsigned long long*)oldEntry + 2);
+                        value = self_->unk10;
+                        slot->unk10 = value;
+                        --*(int*)&self_->unk08;
+                    }
+                }
+            }
+            oldEntry += 6;
+        } while (oldCount);
+    }
+    return value;
+}

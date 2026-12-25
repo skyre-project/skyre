@@ -1,0 +1,44 @@
+// name: hkLs_FindWorstViolatedContact  // src: GUESS (confidence: low) (goes over a constraint's contact points and compares their distance and speed with the allowed ones)
+#include <math.h>
+
+namespace {
+// Struct_1410d8a10_tbl_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_1410d8a10_tbl_h {
+    unsigned char _pad_0[0x2784];
+    unsigned char unk2784[0x8];  // 2784
+};
+}
+
+namespace {
+// Struct_1410d8a10_tbl_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_1410d8a10_tbl_el {
+    float unk00;                        // 00
+    unsigned char _pad_4[0x3C];         // 04
+};
+}
+
+namespace {
+// Struct_1410d8a10_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1410d8a10_a2 {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x8];
+    float unk10;  // 10
+    unsigned char _pad_14[0x4];
+};
+static_assert(sizeof(Struct_1410d8a10_a2) == 0x18, "Struct_1410d8a10_a2 layout");
+}
+// sub_1410d8a10: index of the largest |a[i]|*scale above a threshold (-1 if none)
+extern "C" int sub_1410d8a10(float scale, Struct_1410d8a10_a2* a2, const float* a3, int count, char*** a5) {
+    char* body = (char*)a2->unk00;
+    char* tbl = **a5;
+    float best = ((Struct_1410d8a10_tbl_el*)((Struct_1410d8a10_tbl_h*)tbl)->unk2784)[(long long)(signed char)body[0x38]].unk00 * a2->unk10;
+    int idx = -1;
+    for (int i = 0; i < count; ++i) {
+        float v = fabsf(a3[i]) * scale;
+        if (v > best) {
+            best = v;
+            idx = i;
+        }
+    }
+    return idx;
+}

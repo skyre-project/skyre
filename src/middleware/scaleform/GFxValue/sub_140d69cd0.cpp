@@ -1,0 +1,32 @@
+// name: G_QuickSortSafe<GArrayAdaptor<GASValue *>, GASArraySortFunctor>  // src: SCALEFORM_SDK (similar code, object vote 0.913; declared bool G_QuickSortSafe<GArrayAdaptor<GASValue *>,GASArraySortFunctor>(GArrayAdaptor<GASValue *> &,GASArraySortFunctor))
+// sub_140d69cd0: calls sub_140d6adf0 into a 72-byte stack buffer, then sub_140d6a6a0 (result returned as byte), then sub_140d6b060(a2+0x20).
+
+namespace {
+// Struct_140d69cd0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140d69cd0_a2 {
+    unsigned char _pad_0[0x20];
+    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140d69cd0_a2) == 0x28, "Struct_140d69cd0_a2 layout");
+}
+
+namespace {
+// Struct_140d69cd0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140d69cd0_a1 {
+    unsigned char _pad_0[0x8];
+    void* unk08;  // 08
+};
+static_assert(sizeof(Struct_140d69cd0_a1) == 0x10, "Struct_140d69cd0_a1 layout");
+}
+extern "C" unsigned char G_QuickSortSlicedSafe(void* a, int z, void* b, void* c);  // 140d6a6a0
+extern "C" void* sub_140d6adf0(void* out, void* a2);
+extern "C" void GArray_GASArraySortFunctor_dtor(void* p);  // 140d6b060
+
+extern "C" __int64 sub_140d69cd0(Struct_140d69cd0_a1* a1, Struct_140d69cd0_a2* a2) {
+    void* rbx = a1->unk08;
+    unsigned char buf[72];
+    void* r = sub_140d6adf0(buf, a2);
+    unsigned char b = G_QuickSortSlicedSafe(a1, 0, rbx, r);
+    GArray_GASArraySortFunctor_dtor(&a2->unk20);
+    return b;
+}

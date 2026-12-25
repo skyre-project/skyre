@@ -1,0 +1,36 @@
+// name: FixedString::ResetAndAppend  // src: GUESS (confidence: medium) (the callee is FixedString::Append; this resets the text's buffer pointer and length fields, then appends)
+// sub_14140b920: clears the state of a string object that sits at offset 0x10 of its argument, makes its second buffer pointer
+// match its first, and then appends the given text to it through sub_141271510.
+
+namespace {
+// Struct_14140b920_text: the string object at +0x10 of the owner; src: SHAPE (fields as this function uses them, unk<offset>)
+struct Struct_14140b920_text {
+    char* unk00;                        // 00  buffer pointer, copied to unk08
+    char* unk08;                        // 08
+    unsigned char _pad_10[0x8];
+    unsigned long long unk18;           // 18  cleared
+    unsigned char unk20;                // 20  cleared
+    unsigned char _pad_21[0x7];
+};
+static_assert(sizeof(Struct_14140b920_text) == 0x28, "Struct_14140b920_text layout");
+
+// Struct_14140b920_owner: the object whose text member is reset; src: SHAPE (only the text member at +0x10 is used)
+struct Struct_14140b920_owner {
+    unsigned char _pad_0[0x10];
+    Struct_14140b920_text text;  // 10
+};
+static_assert(sizeof(Struct_14140b920_owner) == 0x38, "Struct_14140b920_owner layout");
+}
+
+// sub_141271510: appends a text of a given length to a FixedString; src: GUESS (confidence: high) (the messages name the class FixedString)
+extern "C" void FixedString_Append_71510(void* self /* src: GUESS (high) */, const void* text /* src: GUESS (high) */,
+                                         unsigned long long length /* src: GUESS (high) */);
+
+extern "C" void sub_14140b920(Struct_14140b920_owner* owner /* src: GUESS (high) */, const void* text /* src: GUESS (high) */,
+                              unsigned long long length /* src: GUESS (high) */) {
+    Struct_14140b920_text* str = &owner->text;
+    str->unk18 = 0;
+    str->unk20 = 0;
+    str->unk08 = str->unk00;
+    FixedString_Append_71510(str, text, length);
+}

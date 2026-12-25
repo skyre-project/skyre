@@ -1,0 +1,62 @@
+// name: hkUnionFind::reindex  // src: HAVOK_SDK (declared in hkUnionFind.h (reindex, numNewGroups, elementsPerGroup))
+// sub_140c12900 -- index-permuted accumulate: builds a remapped copy of the int list at param_1
+// (via param_2 index table), resizes/zero-fills the work array at param_4+0 (count param_4+8,
+// capacity via sub_140aa36f0), adds the per-index deltas, and copies the result back. Ghidra
+// names the helpers; their bodies are external (sub_140aa3b00/36f0/3b30).
+#include "types/Struct_140c126f0.h"
+
+namespace {
+// Struct_140c12900_p4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140c12900_p4 {
+    unsigned char _pad_0[0x8];
+    int unk08;                          // 08
+    unsigned int unk0C;                 // 0C
+};
+static_assert(sizeof(Struct_140c12900_p4) == 0x10, "Struct_140c12900_p4 layout");
+}
+extern "C" void hkArrayUtil_reserve(void* vt, void* vec, int cap, int elemSize);  // 140aa36f0
+extern "C" void* hkContainerTempAllocator_Allocator_bufAlloc(void* vt, void* sz);  // 140aa3b00
+extern "C" void hkContainerTempAllocator_Allocator_bufFree(void* vt, void* p, unsigned int bytes);  // 140aa3b30
+extern "C" char PTR_vftable_1420bce00[];
+extern "C" char PTR_vftable_1420bce08[];
+
+extern "C" void sub_140c12900(Struct_140c126f0* p1, long long* p2, int n, Struct_140c12900_p4* p4) {
+    int* src = (int*)p1->unk00;
+    int cnt1 = p1->unk08;
+    for (int i = 0; i < cnt1; ++i) {
+        src[i] = ((int*)(*p2))[(long long)src[i]];
+    }
+    unsigned int* w = nullptr;
+    int cap = 0;
+    if (n != 0) {
+        int sz = n * 4;
+        w = (unsigned int*)hkContainerTempAllocator_Allocator_bufAlloc(PTR_vftable_1420bce00, &sz);
+        cap = (sz + ((sz >> 31) & 3)) >> 2;
+    }
+    int capv = (cap != 0) ? cap : (int)0x80000000;
+    if (n > 0) {
+        for (int k = 0; k < n; ++k) w[k] = 0;
+    }
+    int cnt4 = ((long long*)p4)[1];
+    for (int k = 0; k < cnt4; ++k) {
+        int* idx = (int*)*p2;
+        int key = *(int*)(*p2 + 0);
+        (void)idx;
+        (void)key;
+        w[((int*)*p2)[k]] = w[((int*)*p2)[k]] + ((int*)*(long long*)p4)[k];
+    }
+    unsigned int uVar9 = p4->unk0C & 0x3FFFFFFFu;
+    if ((int)uVar9 < n) {
+        int iVar1 = uVar9 * 2;
+        int iVar2 = n;
+        if (n < iVar1) iVar2 = iVar1;
+        hkArrayUtil_reserve(PTR_vftable_1420bce08, p4, iVar2, 4);
+    }
+    p4->unk08 = n;
+    for (int k = 0; k < n; ++k) {
+        ((int*)*(long long*)p4)[k] = w[k];
+    }
+    if (capv >= 0) {
+        hkContainerTempAllocator_Allocator_bufFree(PTR_vftable_1420bce00, w, (unsigned int)capv << 2);
+    }
+}

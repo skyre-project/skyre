@@ -1,0 +1,25 @@
+// CombatPathingSearchPolicyFlank -- the class owns functions of the original (names from its link map / debug information); its members are not known yet.
+// Declares the methods of src/game/ai/combat/CombatPathingSearchPolicyFlank.cpp;
+// keep it in step with the class file.
+#pragma once
+#include <stddef.h>
+#include <stdint.h>
+#include "skd.h"
+
+struct Struct_1408963e0;  // classhdr: method type
+struct Struct_14085efd0;  // classhdr: method type
+struct Struct_1404e9880;  // classhdr: method type
+struct CombatNavmeshSearchT;  // classhdr: method type
+struct BGSLoadGameBuffer;  // classhdr: method type
+struct BGSSaveGameBuffer;  // classhdr: method type
+struct CombatPathingSearchPolicyFlank {
+    SKD_METHOD char GetNodeConnections(Struct_1408963e0* a2, Struct_14085efd0* a3); // sub_140899e80
+    SKD_METHOD float CalculateCost(void* query__p, Struct_1404e9880* point /* src: GUESS (medium) */); // sub_14089af30
+    SKD_METHOD void* Setup(CombatNavmeshSearchT* a2);   // sub_14089b040
+    SKD_METHOD void SaveGame(void* stream__p);          // sub_14089b3c0
+    SKD_METHOD void* LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */); // sub_14089b400
+    SKD_METHOD long long sub_14089b4b0(void* srcp__p);  // sub_14089b4b0
+    static SKD_METHOD int GetClassType();               // sub_14089d9c0
+    SKD_METHOD void SaveGame_1408e44b0(BGSSaveGameBuffer* buf /* src: GUESS (medium) */); // sub_1408e44b0
+    SKD_METHOD void LoadGame_1408e45b0(BGSLoadGameBuffer* buffer /* src: GUESS (medium) */); // sub_1408e45b0
+};

@@ -1,0 +1,94 @@
+// name: NiSkinPartition::MergePartition  // src: GUESS (confidence: medium) (grows past 0xFFFF limit, then appends vertex/index records and swaps a refcounted partition pointer)
+// sub_14158f800: grow-and-append copy of 12-byte, 16-byte and 1-byte records with a refcounted pointer swap.
+#include "types/Struct_14158f5b0.h"
+#include "types/NiRefObject.h"
+#include "types/BSShaderResourceManager.h"
+#include <intrin.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_14158f800_unk08_el: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_14158f800_unk08_el {
+    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char _pad_8[0x8];
+};
+static_assert(sizeof(Struct_14158f800_unk08_el) == 0x10, "Struct_14158f800_unk08_el layout");
+}
+
+namespace {
+// Struct_14158f800_dst: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_14158f800_dst {
+    unsigned char _pad_0[0x8];
+    char* unk08;                        // 08
+    char* unk10;                        // 10
+    char* unk18;                        // 18
+};
+static_assert(sizeof(Struct_14158f800_dst) == 0x20, "Struct_14158f800_dst layout");
+}
+
+namespace {
+// Struct_14158f800_srcBytes: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14158f800_srcBytes {
+    unsigned char _pad_0[0x8];
+    Struct_14158f800_unk08_el* unk08;  // 08
+};
+static_assert(sizeof(Struct_14158f800_srcBytes) == 0x10, "Struct_14158f800_srcBytes layout");
+}
+
+namespace {
+// Struct_14158f800_srcHeader: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_14158f800_srcHeader {
+    unsigned char _pad_0[0x8];
+    void* unk08;  // 08
+    unsigned char _pad_10[0x8];
+    unsigned int unk18;  // 18
+    unsigned char _pad_1C[0x4];
+};
+static_assert(sizeof(Struct_14158f800_srcHeader) == 0x20, "Struct_14158f800_srcHeader layout");
+}
+
+extern "C" unsigned long long sub_14158f9d0(void*);
+extern "C" void* DAT_14331d7c0;
+
+extern "C" long long sub_14158f800(Struct_14158f800_dst* dst /* src: GUESS (medium) */,
+                                   Struct_14158f800_srcHeader* srcHeader /* src: GUESS (medium) */,
+                                   Struct_14158f800_srcBytes* srcVec16 /* src: GUESS (low) */,
+                                   Struct_14158f800_srcBytes* srcBytes /* src: GUESS (low) */) {
+    long long byteValue;  // src: GUESS (low)
+    unsigned int sum = *(unsigned int*)dst + srcHeader->unk18;  // src: GUESS (medium)
+    if (sum > 0xFFFF) {
+        Struct_14158f5b0* grown = (Struct_14158f5b0*)sub_14158f9d0(dst);  // src: GUESS (medium)
+        if (grown) {
+            BSShaderResourceManager* factory = (BSShaderResourceManager*)IRendererResourceManager_pInstance;  // src: GUESS (low)
+            NiRefObject* newRef = (NiRefObject*)((void* (*)(void*, bool))(*(BSShaderResourceManager_vtbl**)(factory))->vf20)(factory, true);  // src: GUESS (low)
+            if (newRef)
+                (*(void (**)(void*, void*))(*(char**)newRef + 0x138))(newRef, grown);
+            NiRefObject* oldRef = (NiRefObject*)grown->unk128;  // src: GUESS (medium)
+            if (oldRef != newRef) {
+                if (newRef)
+                    _InterlockedIncrement((volatile long*)&newRef->_refCount);
+                grown->unk128 = newRef;
+                if (oldRef) {
+                    long refDelta = _InterlockedExchangeAdd((volatile long*)&oldRef->_refCount, -1);  // src: GUESS (medium)
+                    if (refDelta == 1)
+                        oldRef->DeleteThis();
+                }
+            }
+        }
+    }
+    long long index = 0;  // src: GUESS (medium)
+    for (index = 0; (unsigned int)index < srcHeader->unk18; ++*(unsigned int*)dst) {
+        char* srcData = (char*)srcHeader->unk08;  // src: GUESS (medium)
+        char* dstData = dst->unk08;  // src: GUESS (medium)
+        long long dstOffset = 3LL * *(unsigned int*)dst;  // src: GUESS (low)
+        *(unsigned int*)(dstData + 4 * dstOffset) = *(unsigned int*)(srcData + 0xC * index);
+        *(unsigned int*)(dstData + 4 * dstOffset + 4) = *(unsigned int*)(srcData + 0xC * index + 4);
+        *(unsigned int*)(dstData + 4 * dstOffset + 8) = *(unsigned int*)(srcData + 0xC * index + 8);
+        *(__m128i*)(dst->unk10 + 0x10LL * *(unsigned int*)dst) =
+            *(__m128i*)(srcVec16->unk08)[(unsigned int)index].unk00;
+        byteValue = *(unsigned char*)(index + (char*)srcBytes->unk08);
+        index = (unsigned int)(index + 1);
+        *(unsigned char*)(*(unsigned int*)dst + dst->unk18) = byteValue;
+    }
+    return byteValue;  // src: GUESS (low)
+}

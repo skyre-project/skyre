@@ -1,0 +1,14 @@
+// name: std::_Uninitialized_copy<0x40>  // src: GUESS (confidence: high) (Loop over [a2,a3) in 8-byte steps, calling BSPlatform::ModDetails::Record40::Record40(dest, elem) and advancing dest by 0x40)
+// Loop over [a2,a3) in 8-byte steps, calling sub_141288ef0(dest, elem) and advancing dest by 0x40.
+extern "C" __int64 sub_141288ef0(void* self, void* elem);
+
+extern "C" __int64 sub_14128a660(__int64 unusedArg /* src: GUESS (low) */, char** a2, char** a3, char* a4) {
+    __int64 result;
+    char** i = a2;
+    char* d = a4;
+    for (i = a2; i != a3; i += 1) {
+        result = sub_141288ef0(d, i);
+        d += 0x40;
+    }
+    return result;
+}

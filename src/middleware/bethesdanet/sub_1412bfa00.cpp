@@ -1,0 +1,183 @@
+// name: BSPlatform::BNet::UserContentManager::RequestDetailsFromAll  // src: GUESS (confidence: medium) (BSPlatform user-content request fan-out. For every provider in the list at a1+8 (count a1+0x18), builds a completion lambda (std::function no-alloc impl))
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_1412bfa00: BSPlatform user-content request fan-out. For every provider in the list at a1+8 (count a1+0x18),
+// builds a completion lambda (std::function no-alloc impl, vtable DAT_141adeba8, sharing a refcounted context),
+// clones the request a2 (two ids + two strings), issues it through the provider (vtable slot 9) and records the
+// returned handle both in the context's handle array (+0x50 BSTArray<void*>) and in its "last" slot (+0x48).
+// Returns the last handle, or -1 when no provider is active; finally runs sub_14125ad10(a2) and destroys the
+// callable wrapper a3.
+#include <intrin.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_1412bfa00_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1412bfa00_unk00 {
+    unsigned char _pad_0[0xA];
+    unsigned char unk0A;  // 0A
+};
+static_assert(sizeof(Struct_1412bfa00_unk00) == 0xB, "Struct_1412bfa00_unk00 layout");
+}
+
+namespace {
+// Struct_1412bfa00_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1412bfa00_v10 {
+    unsigned char _pad_0[0x48];
+    unsigned long long unk48;  // 48
+};
+static_assert(sizeof(Struct_1412bfa00_v10) == 0x50, "Struct_1412bfa00_v10 layout");
+}
+
+namespace {
+// Struct_1412bfa00_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1412bfa00_a1 {
+    Struct_1412bfa00_unk00* unk00;      // 00
+    char* unk08;                        // 08
+    unsigned char _pad_10[0x8];
+    unsigned int unk18;  // 18
+    unsigned char _pad_1C[0x4];
+};
+static_assert(sizeof(Struct_1412bfa00_a1) == 0x20, "Struct_1412bfa00_a1 layout");
+}
+
+namespace {
+// Struct_1412bfa00_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1412bfa00_a2 {
+    unsigned int unk00;                 // 00
+    unsigned int unk04;                 // 04
+    char* unk08;                        // 08
+    unsigned char _pad_10[0x8];
+    char* unk18;  // 18
+};
+static_assert(sizeof(Struct_1412bfa00_a2) == 0x20, "Struct_1412bfa00_a2 layout");
+}
+
+namespace {
+// Struct_1412bfa00_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1412bfa00_a3 {
+    unsigned char _pad_0[0x38];
+    char* unk38;  // 38
+};
+static_assert(sizeof(Struct_1412bfa00_a3) == 0x40, "Struct_1412bfa00_a3 layout");
+}
+
+namespace {
+// Struct_1412bfa00_v12: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1412bfa00_v12 {
+    unsigned char _pad_0[0x8];
+    unsigned int unk08;  // 08
+    unsigned char _pad_C[0x4];
+    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_1412bfa00_v12) == 0x18, "Struct_1412bfa00_v12 layout");
+}
+
+extern "C" void sub_1412c2230(long long* out, void* in);
+extern "C" void BSString_Set_0d710(void* str, const char* s, int n);  // 14010d710
+extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* alloc, unsigned cap, unsigned arg);  // 140ce0a20
+extern "C" void BSPlatform_ContentId_dtor(void* req);  // 14125ad10
+extern "C" char DAT_141adeba8[];
+extern "C" char DAT_141b58020[];
+extern "C" char DAT_1417e16e8[];
+extern "C" char DAT_1417e1408[];
+
+namespace {
+struct AllocFunctor {
+    void* vt;
+    char* data;
+    AllocFunctor(char* d) : vt(BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable), data(d) {}
+    ~AllocFunctor() { vt = BSTArrayBase_IAllocatorFunctor_vftable; }
+};
+struct Lambda {  // std::_Func_impl_no_alloc<lambda, void, BNetResult, u64, BSUserContent const&>
+    void* vt;
+    long long ctx;
+    long long block;  // refcounted control block (count +8)
+    long long pad[4];
+    void* self;
+};
+struct Request {
+    unsigned a, b;
+    char s1[16];
+    char s2[16];
+};
+}
+
+extern "C" unsigned long long sub_1412bfa00(Struct_1412bfa00_a1* self /* src: GUESS (medium) */, Struct_1412bfa00_a2* object /* src: GUESS (low) */, Struct_1412bfa00_a3* a3, unsigned char a4) {
+    unsigned long long unk48 = 0xFFFFFFFFFFFFFFFFull;
+    if (self->unk00 && self->unk00->unk0A) {
+        alignas(8) unsigned char v32_ff[0x40];  // frame_fix: retail frame object v32 (v32,v33), class 25
+        typedef char v32_ff_t[56];
+        v32_ff_t& v32 = *reinterpret_cast<v32_ff_t*>(v32_ff + 0x0);
+        typedef long long v33_ff_t;
+        v33_ff_t& copy = *reinterpret_cast<v33_ff_t*>(v32_ff + 0x38);
+        copy = 0;
+        char* fn = a3->unk38;
+        if (fn)
+            copy = (**(long long (***)(char*, char*))fn)(fn, v32);
+        long long ctx[2];
+        sub_1412c2230(ctx, v32);
+        unsigned index = 0;
+        Struct_1412bfa00_v10* contextState = (Struct_1412bfa00_v10*)ctx[0];
+        long long block = ctx[1];
+        if (self->unk18) {
+            Struct_1412bfa00_v12* v12 = (Struct_1412bfa00_v12*)(ctx[0] + 0x50);
+            long long* contextLock = (long long*)(ctx[0] + 0x48);
+            do {
+                char* provider = *(char**)(self->unk08 + 8ull * index);
+                if (block) {
+                    _InterlockedIncrement((volatile long*)(block + 8));
+                    block = ctx[1];
+                    contextState = (Struct_1412bfa00_v10*)ctx[0];
+                }
+                Lambda l;
+                l.vt = DAT_141adeba8;
+                l.ctx = (long long)contextState;
+                l.block = block;
+                l.self = &l;
+                unsigned contentPair[2];
+                contentPair[0] = object->unk00;
+                contentPair[1] = object->unk04;
+                struct {
+                    long long a;
+                    int b;
+                } v25_s = {};  // BSString {data, len|cap}: one object (callee reads +8..+0xb)
+                long long& nameText = v25_s.a;
+                int& nameSize = v25_s.b;
+                const char* p1 = str_Empty_19;
+                if (object->unk08) p1 = object->unk08;
+                BSString_Set_0d710(&nameText, p1, 0);
+                struct {
+                    long long a;
+                    int b;
+                } v27_s = {};  // BSString {data, len|cap}: one object (callee reads +8..+0xb)
+                long long& valueText = v27_s.a;
+                int& valueSize = v27_s.b;
+                const char* p2 = str_Empty_19;
+                if (object->unk18) p2 = object->unk18;
+                BSString_Set_0d710(&valueText, p2, 0);
+                long long requestId = (*(long long (**)(char*, void*, void*, unsigned int))(*(char**)provider + 0x48))(provider, contentPair, &l, a4);
+                AllocFunctor f(((char*)v12));
+                unsigned slotIndex = BSTArrayBase_AddUninitialized((unsigned*)&v12->unk10, &f, v12->unk08, 8u);
+                if (slotIndex != 0xFFFFFFFFu)
+                    *(long long*)(*(char**)v12 + 8ull * slotIndex) = requestId;
+                *contextLock = requestId;
+                ++index;
+            } while (index < self->unk18);
+        }
+        unk48 = contextState->unk48;
+        if (block) {
+            if (_InterlockedExchangeAdd((volatile long*)(block + 8), -1) == 1) {
+                long long contextBlock = ctx[1];
+                (**(void (***)(long long))contextBlock)(contextBlock);
+                if (_InterlockedExchangeAdd((volatile long*)(contextBlock + 0xC), -1) == 1)
+                    (*(void (**)(long long))(*(char**)ctx[1] + 8))(ctx[1]);
+            }
+        }
+    }
+    BSPlatform_ContentId_dtor(object);
+    char* unk38 = a3->unk38;
+    if (unk38) {
+        (*(void (**)(char*, bool))(*(char**)unk38 + 0x20))(unk38, unk38 != (char*)a3);
+        a3->unk38 = 0;
+    }
+    return unk48;
+}

@@ -1,0 +1,44 @@
+// Struct_141192f60 -- a plain struct without a known name, found by its use: the same objects reach
+// variables of 3 functions; fields as the code accesses
+// them (unk<offset>), sizeof is the known prefix. Placeholder name: lowest function address.
+// src: SHAPE (access shapes of 3 functions, 3 unified variables; no class identity)
+// First generated from CommonLib-based layout data; hand-maintained since
+#pragma once
+#include <stddef.h>
+#include <stdint.h>
+#include "types/_nested.h"
+
+
+struct Struct_141192f60 {
+    void* unk00;                              // 00
+    int64_t unk08;                            // 08  std::int64_t
+    int64_t unk10;                            // 10  std::int64_t
+    int64_t unk18;                            // 18  std::int64_t
+    int64_t unk20;                            // 20  std::int64_t
+    int64_t unk28;                            // 28  std::int64_t
+    uint8_t unk30;                            // 30  std::uint8_t
+    unsigned char _pad_31[0x7];
+    int64_t unk38;                            // 38  std::int64_t
+    int64_t unk40;                            // 40  std::int64_t
+    unsigned char _pad_48[0x8];
+    int64_t unk50;                            // 50  std::int64_t
+    int64_t unk58;                            // 58  std::int64_t
+    unsigned char _pad_60[0x28];
+    int64_t unk88;                            // 88  std::int64_t
+    int64_t unk90;                            // 90  std::int64_t
+};
+
+static_assert(sizeof(Struct_141192f60) == 0x98, "Struct_141192f60 layout");
+static_assert(offsetof(Struct_141192f60, unk00) == 0x00, "Struct_141192f60 layout");
+static_assert(offsetof(Struct_141192f60, unk08) == 0x08, "Struct_141192f60 layout");
+static_assert(offsetof(Struct_141192f60, unk10) == 0x10, "Struct_141192f60 layout");
+static_assert(offsetof(Struct_141192f60, unk18) == 0x18, "Struct_141192f60 layout");
+static_assert(offsetof(Struct_141192f60, unk20) == 0x20, "Struct_141192f60 layout");
+static_assert(offsetof(Struct_141192f60, unk28) == 0x28, "Struct_141192f60 layout");
+static_assert(offsetof(Struct_141192f60, unk30) == 0x30, "Struct_141192f60 layout");
+static_assert(offsetof(Struct_141192f60, unk38) == 0x38, "Struct_141192f60 layout");
+static_assert(offsetof(Struct_141192f60, unk40) == 0x40, "Struct_141192f60 layout");
+static_assert(offsetof(Struct_141192f60, unk50) == 0x50, "Struct_141192f60 layout");
+static_assert(offsetof(Struct_141192f60, unk58) == 0x58, "Struct_141192f60 layout");
+static_assert(offsetof(Struct_141192f60, unk88) == 0x88, "Struct_141192f60 layout");
+static_assert(offsetof(Struct_141192f60, unk90) == 0x90, "Struct_141192f60 layout");

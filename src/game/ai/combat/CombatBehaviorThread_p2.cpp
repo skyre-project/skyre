@@ -1,0 +1,716 @@
+// CombatBehaviorThread: the methods of the class, one per function of the original (docs/code-layout.md).
+// Layout: types/CombatBehaviorThread.h
+#include "types/CombatBehaviorThread.h"
+#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
+#include "types/Struct_1408b7d60.h"
+#include "types/NiRefObject.h"
+#include <stdint.h>
+#include <intrin.h>
+#include "types/CombatController.h"
+#include "types/Struct_1408732f0.h"
+#include "types/BGSSaveGameBuffer.h"
+#include <windows.h>
+#include "field_vcall_fixed_strings_ref.h"
+#include <string.h>
+#include "skd_ints.h"
+#include "types/Struct_140872ae0.h"
+#include "types/CombatTreeNodeObject.h"
+#include "types/MemoryManager.h"
+#include "field_vcall_dyn_cast.h"
+#include "types/Struct_14086d870.h"
+#include "types/CombatBehaviorTreeNodeData.h"
+#include "types/Actor.h"
+#include "global_names.h"  // global names
+namespace {
+// Struct_CombatBehaviorThread_p2_158: the fields this code uses; src: SHAPE (class not known)
+struct Struct_CombatBehaviorThread_p2_158 {
+    unsigned char _pad_0[0x20];
+    char* unk20;  // 20
+};
+}
+
+namespace {
+// Struct_14055dfa0_x20: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_14055dfa0_x20 {
+    unsigned char _pad_0[0x8];
+    void* unk08;  // 08
+};
+}
+
+namespace {
+// Struct_14055dfa0_unk158_b: the fields this code uses; src: SHAPE (2 accesses, class not known)
+struct Struct_14055dfa0_unk158_b {
+    unsigned char _pad_0[0x20];
+    char* unk20;  // 20
+};
+}
+namespace {
+struct Struct_1408806e0_curState;
+}
+namespace {
+// Struct_1408806e0_unk158: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1408806e0_unk158 {
+    unsigned char _pad_0[0x20];
+    Struct_1408806e0_curState* unk20;  // 20
+};
+static_assert(sizeof(Struct_1408806e0_unk158) == 0x28, "Struct_1408806e0_unk158 layout");
+}
+namespace {
+// Struct_1408806e0_curCtx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1408806e0_curCtx {
+    unsigned char _pad_0[0x128];
+    unsigned char unk128[0x30];         // 128  src: SHAPE (embedded object: address only)
+    Struct_1408806e0_unk158* unk158;    // 158
+};
+static_assert(sizeof(Struct_1408806e0_curCtx) == 0x160, "Struct_1408806e0_curCtx layout");
+}
+namespace {
+struct Struct_1408806e0_flagObj;
+}
+namespace {
+struct Struct_1408806e0_actorState;
+}
+namespace {
+// Struct_1408806e0_ctx_unk158: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_1408806e0_ctx::unk158; class not known)
+struct Struct_1408806e0_ctx_unk158 {
+    unsigned char _pad_0[0x20];
+    Struct_1408806e0_actorState* unk20;  // 20
+};
+static_assert(sizeof(Struct_1408806e0_ctx_unk158) == 0x28, "Struct_1408806e0_ctx_unk158 layout");
+}
+namespace {
+// Struct_1408806e0_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1408806e0_ctx {
+    unsigned char _pad_0[0x158];
+    Struct_1408806e0_ctx_unk158* unk158;  // 158
+};
+static_assert(sizeof(Struct_1408806e0_ctx) == 0x160, "Struct_1408806e0_ctx layout");
+}
+namespace {
+// Struct_1408806e0_curState: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1408806e0_curState {
+    unsigned char _pad_0[0x8];
+    Struct_1408806e0_flagObj* unk08;  // 08
+    unsigned char _pad_10[0x18];
+    unsigned int unk28;                 // 28
+    unsigned int unk2C;                 // 2C
+    unsigned char _pad_30[0x98];
+    unsigned int unkC8;  // C8
+    unsigned char _pad_CC[0x4];
+    void* unkD0;                        // D0
+    void* unkD8;                        // D8
+};
+static_assert(sizeof(Struct_1408806e0_curState) == 0xE0, "Struct_1408806e0_curState layout");
+}
+namespace {
+// Struct_1408806e0_flagObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1408806e0_flagObj {
+    unsigned char _pad_0[0x5];
+    unsigned char unk05;  // 05
+    unsigned char _pad_6[0x2];
+};
+static_assert(sizeof(Struct_1408806e0_flagObj) == 0x8, "Struct_1408806e0_flagObj layout");
+}
+namespace {
+// Struct_1408806e0_actorState: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1408806e0_actorState {
+    unsigned char _pad_0[0x8];
+    void* unk08;  // 08
+    unsigned char _pad_10[0x18];
+    unsigned int unk28;                 // 28
+    unsigned int unk2C;                 // 2C
+    unsigned char _pad_30[0x98];
+    unsigned int unkC8;  // C8
+    unsigned char _pad_CC[0x4];
+    void* unkD0;                        // D0
+    void* unkD8;                        // D8
+};
+static_assert(sizeof(Struct_1408806e0_actorState) == 0xE0, "Struct_1408806e0_actorState layout");
+}
+extern "C" unsigned int _tls_index;
+extern "C" void* DAT_1432543f0;
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
+extern "C" bool Actor_CanBash(char* self);  // 1406cbb70
+extern "C" unsigned char CombatDialogueManager_StartDialogue_16f90(void* param_1, CombatController* param_2, unsigned param_3, unsigned param_4, unsigned char param_5);  // 140816f90
+extern "C" void CombatBehaviorThread_Ascend(char* a);  // 140872fa0
+extern "C" void CombatBehaviorThread_SetStatus(char* a, char* b);  // 1408732d0
+extern "C" char sub_1408b7d60(char* a1);
+namespace {
+struct HandleOrPtr {
+    unsigned int handle;
+    char* ptr;
+};
+
+struct RefPair {
+    char* ref;
+    char* ptr;
+    __forceinline RefPair() : ref(nullptr), ptr(nullptr) {}
+    __forceinline ~RefPair() {
+        if (ref) {
+            char* rcObj = ref + 0x20;
+            if (((_InterlockedExchangeAdd((volatile long*)(rcObj + 8), -1) - 1) & 0x3FF) == 0) {
+                ((NiRefObject*)rcObj)->DeleteThis();
+            }
+        }
+    }
+};
+
+struct RelPtr128 {
+    char** base;
+    unsigned int offset;
+    unsigned int pad;
+};
+}
+namespace {
+// Struct_1408732f0_job: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1408732f0_job {
+    unsigned char _pad_0[0x18];
+    unsigned char unk18[0x138];         // 18  src: SHAPE (embedded object: address only)
+    unsigned char unk150[0x4];          // 150  src: SHAPE (embedded object: address only)
+    unsigned char unk154[0x4];          // 154  src: SHAPE (embedded object: address only)
+};
+}
+namespace {
+// Struct_1408732f0_unk138: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1408732f0_unk138 {
+    unsigned char _pad_0[0x8];
+    char* unk08;  // 08
+};
+}
+namespace {
+// Struct_1408732f0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1408732f0_entry {
+    unsigned char _pad_0[0x8];
+    char* unk08;  // 08
+};
+}
+extern "C" void BGSSaveGameBuffer_SaveVariableSizedValue(BGSSaveGameBuffer* buf, unsigned v);  // 140639cd0
+extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer* buf, const void* src, unsigned n);  // 140639f00
+extern "C" void BGSSaveGameBuffer_SaveString(BGSSaveGameBuffer* buf, const char* s, unsigned flags);  // 140639b90
+extern "C" unsigned int DAT_14369a278;
+// Opaque_140872c20_object: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_140872c20_object;
+extern "C" void BSTArrayBase_MoveItems(void*, void*, int, int, int, int);  // 140ce0980
+extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(void*);  // 140ce2900
+extern "C" void BSTArrayBase_dtor_e0ca0(void*);  // 140ce0ca0
+// Checks if either node is in the +0x160 parent chain of the other.
+namespace {
+// Struct_1408730d0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1408730d0_p {
+    unsigned char _pad_0[0x160];
+    unsigned long long unk160;  // 160
+};
+static_assert(sizeof(Struct_1408730d0_p) == 0x168, "Struct_1408730d0_p layout");
+}
+struct CombatBehaviorThread;
+extern "C" void CombatBehaviorThread_SetAborted(CombatBehaviorThread*);  // 140873530
+extern "C" void CombatBehaviorController_QueueThread(void*, void*);  // 14086e1c0
+extern "C" void sub_140873220(CombatBehaviorTreeNodeData* self);
+// sub_140873530: set the state word at +0x148 to 2, then recurse over the
+// child array at +0x170 (inline when the count at +0x168 is negative, else via
+// the pointer at +0x170) for the count at +0x190.
+namespace {
+// Struct_140873530_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140873530_self {
+    unsigned char _pad_0[0x148];
+    unsigned int status;  // 148  // src: FO4_PDB (confidence: medium) (CombatBehaviorThread::eStatus)
+    unsigned char _pad_14C[0x1C];
+    unsigned int unk168;  // 168
+    unsigned char _pad_16C[0x4];
+    long long unk170;  // 170
+    unsigned char _pad_178[0x18];
+    unsigned int unk190;  // 190
+    unsigned char _pad_194[0x4];
+};
+static_assert(sizeof(Struct_140873530_self) == 0x198, "Struct_140873530_self layout");
+}
+extern "C" void sub_140873530(Struct_140873530_self* self /* src: GUESS (medium) */);
+namespace {
+// Struct_1408735a0_unk138: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1408735a0_unk138 {
+    unsigned char _pad_0[0x8];
+    char* unk08;  // 08
+};
+static_assert(sizeof(Struct_1408735a0_unk138) == 0x10, "Struct_1408735a0_unk138 layout");
+}
+namespace {
+// Struct_1408735a0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1408735a0_entry {
+    unsigned char _pad_0[0x8];
+    char* unk08;  // 08
+};
+static_assert(sizeof(Struct_1408735a0_entry) == 0x10, "Struct_1408735a0_entry layout");
+}
+namespace {
+// Struct_1408735a0_savedSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1408735a0_savedSlot {
+    unsigned char _pad_0[0x10];
+    int unk10;  // 10
+    unsigned char _pad_14[0x104];
+    unsigned int unk118;  // 118
+    unsigned char _pad_11C[0x4];
+    unsigned int unk120;  // 120
+    unsigned char _pad_124[0x14];
+    void* unk138;  // 138
+    unsigned char _pad_140[0x8];
+    unsigned int unk148;                // 148
+    unsigned int unk14C;                // 14C
+    unsigned int unk150;                // 150
+    unsigned char unk154;               // 154
+    unsigned char _pad_155[0x3];
+};
+static_assert(sizeof(Struct_1408735a0_savedSlot) == 0x158, "Struct_1408735a0_savedSlot layout");
+}
+namespace {
+// Struct_1408735a0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_1408735a0_self {
+    unsigned char _pad_0[0x10];
+    int unk10;  // 10
+    unsigned char _pad_14[0x4];
+    unsigned char unk18[0x100];         // 18
+    unsigned int unk118;                // 118
+    unsigned char _pad_11C[0x4];
+    unsigned int unk120;  // 120
+    unsigned char _pad_124[0x14];
+    void* unk138;  // 138
+    unsigned char _pad_140[0x8];
+    unsigned char unk148[0x4];          // 148
+    unsigned int unk14C;                // 14C
+    unsigned char unk150[0x4];          // 150
+    unsigned char unk154[0x1];          // 154 only its address is used: extent unknown
+};
+static_assert(sizeof(Struct_1408735a0_self) == 0x158, "Struct_1408735a0_self layout");
+}
+namespace {
+struct Struct_14055dfa0_actorState;
+}
+namespace {
+// Struct_14055dfa0_unk158: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_14055dfa0_unk158 {
+    unsigned char _pad_0[0x20];
+    Struct_14055dfa0_actorState* unk20;  // 20
+};
+static_assert(sizeof(Struct_14055dfa0_unk158) == 0x28, "Struct_14055dfa0_unk158 layout");
+}
+namespace {
+// Struct_14055dfa0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_14055dfa0_unk00 {
+    unsigned char _pad_0[0x128];
+    unsigned char unk128[0x30];         // 128  src: SHAPE (embedded object: address only)
+    char* unk158;                       // 158
+};
+static_assert(sizeof(Struct_14055dfa0_unk00) == 0x160, "Struct_14055dfa0_unk00 layout");
+}
+namespace {
+// Struct_14055dfa0_slotPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14055dfa0_slotPtr {
+    void* unk00;  // 00
+};
+static_assert(sizeof(Struct_14055dfa0_slotPtr) == 0x8, "Struct_14055dfa0_slotPtr layout");
+}
+namespace {
+struct Struct_14055dfa0_actor;
+}
+namespace {
+// Struct_14055dfa0_actor: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14055dfa0_actor {
+    unsigned char _pad_0[0x158];
+    Struct_14055dfa0_unk158* unk158;  // 158
+};
+static_assert(sizeof(Struct_14055dfa0_actor) == 0x160, "Struct_14055dfa0_actor layout");
+}
+namespace {
+// Struct_14055dfa0_tlsActorSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14055dfa0_tlsActorSlot {
+    Struct_14055dfa0_actor* unk00;  // 00
+};
+static_assert(sizeof(Struct_14055dfa0_tlsActorSlot) == 0x8, "Struct_14055dfa0_tlsActorSlot layout");
+}
+namespace {
+// Struct_14055dfa0_actorState: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_14055dfa0_actorState {
+    unsigned char _pad_0[0x28];
+    unsigned int unk28;                 // 28
+    unsigned int unk2C;                 // 2C
+    unsigned char _pad_30[0x98];
+    unsigned int unkC8;  // C8
+    unsigned char _pad_CC[0x4];
+    void* unkD0;                        // D0
+    void* unkD8;                        // D8
+};
+static_assert(sizeof(Struct_14055dfa0_actorState) == 0xE0, "Struct_14055dfa0_actorState layout");
+}
+extern "C" bool sub_1406cbab0(void* self);
+extern "C" bool sub_140856750(void* a1);
+extern "C" bool sub_14080ba70(char* a);
+extern "C" unsigned char CombatAnimation_ConstructAndExecute_0e4c0(char* a1, int a2);  // 14080e4c0
+extern "C" __declspec(thread) char* tls_6a0;
+namespace {
+struct HandleSlot {
+    unsigned int handle;
+    unsigned int pad;
+    char* ptr;
+};
+
+struct RefGuard {
+    char* p;
+    char* copy;
+    __forceinline RefGuard() : p(nullptr), copy(nullptr) {}
+    __forceinline ~RefGuard() {
+        if (p) {
+            char* rcObj = p + 0x20;
+            if (((_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)rcObj)->_refCount, -1) - 1) & 0x3FF) == 0) {
+                ((NiRefObject*)rcObj)->DeleteThis();
+            }
+        }
+    }
+};
+}
+
+// sub_1408732f0  name: CombatBehaviorThread::Save  // src: LE_MAP (matched by hand, confidence: medium: object order, body, callers; CombatBehaviorThread::Save: in the exe between Unsuspend and Load as in the .obj; saves the thread's fields and its stack of nodes)
+// static
+void CombatBehaviorThread::Save(BGSSaveGameBuffer* self, Struct_1408732f0* job /* src: GUESS (low) */) {
+    SKD_FN(1408732f0);
+    unsigned savedFlags = self->StartVariableSizedValue();  // src: GUESS (low)
+    int startPos = self->bufferPosition;  // src: GUESS (medium) buffer position at entry
+    unsigned idx = 0;  // src: GUESS (medium) loop index over entries
+    unsigned savedMarker = savedFlags;  // src: GUESS (low)
+    ((void (*)(BGSSaveGameBuffer* buf, const void* src, unsigned n, unsigned m, unsigned flags))BGSSaveGameBuffer_SaveDataEndian)(self, ((Struct_1408732f0_job*)job)->unk154, 4, 4, 0);
+    ((void (*)(BGSSaveGameBuffer* buf, const void* src, unsigned n, unsigned m, unsigned flags))BGSSaveGameBuffer_SaveDataEndian)(self, &job->unk148, 4, 4, 0);
+    ((void (*)(BGSSaveGameBuffer* buf, const void* src, unsigned n, unsigned m, unsigned flags))BGSSaveGameBuffer_SaveDataEndian)(self, &job->unk14C, 4, 4, 0);
+    ((void (*)(BGSSaveGameBuffer* buf, const void* src, unsigned n, unsigned m, unsigned flags))BGSSaveGameBuffer_SaveDataEndian)(self, ((Struct_1408732f0_job*)job)->unk150, 4, 4, 0);
+    // TLS slot holds the current job; swap it in and restore after the loop
+    s64* tlsCurrent = (s64*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x6A0);
+    long long prevTls = *tlsCurrent;  // src: GUESS (medium)
+    *tlsCurrent = (long long)job;
+    s64 savedQword = prevTls;  // src: GUESS (low)
+    int savedDword = job->unk120;  // src: GUESS (low)
+    long long savedEntry = (long long)job->unk138;  // src: GUESS (medium)
+    BGSSaveGameBuffer_SaveVariableSizedValue(self, job->unk118);
+    if (job->unk118) {
+        do {
+            char* entryTable = (char*)((Struct_1408732f0_job*)job)->unk18;  // src: GUESS (medium)
+            if (job->unk10 >= 0)
+                entryTable = *(char**)entryTable;
+            Struct_1408732f0_entry* entry = (Struct_1408732f0_entry*)((long long*)entryTable)[2 * idx];  // src: GUESS (medium)
+            job->unk138 = entry;
+            BGSSaveGameBuffer_SaveString(self, entry->unk08, 0);
+            char* entryTable2 = (char*)((Struct_1408732f0_job*)job)->unk18;  // src: GUESS (medium)
+            if (job->unk10 >= 0)
+                entryTable2 = *(char**)entryTable2;
+            char* curEntry = (char*)job->unk138;  // src: GUESS (medium)
+            job->unk120 = *(int*)&((long long*)entryTable2)[2 * idx + 1];
+            (*(void (**)(char*, char*, char*))(*(char**)curEntry + 0x30))(curEntry, (char*)job, (char*)self);
+            ++idx;
+        } while (idx < job->unk118);
+    }
+    *(long long*)&job->unk138 = savedEntry;
+    job->unk120 = savedDword;
+    *tlsCurrent = savedQword;
+    if (job->unk14C == 2)
+        BGSSaveGameBuffer_SaveString(self, ((Struct_1408732f0_unk138*)job->unk138)->unk08, 0);
+    self->WriteVariableSizedInt(self->bufferPosition - (unsigned)startPos, savedMarker);
+}
+
+// sub_140872c20  name: CombatBehaviorThread::~CombatBehaviorThread  // src: FO4_PDB (??1CombatBehaviorThread@@QEAA@XZ, best candidate within its source file (tools: small pool), confidence: medium: score 9.1, 5.4 above the next one)
+// sub_140872c20 -- teardown for the object at self: unlink it from its parent's child array
+// (parent @+0x160 field [0x2c]; array ptr @+0x170, count @+400, heap-flag @+0x168) by locating its
+// slot and erasing it (sub_140ce0980) or clearing the count when it was the only child. Then free the
+// two owned BSTArrays at +0x170(member [0x2e]) and +0x18(member [3]) via sub_140ce2900/sub_140ce0ca0,
+// and finally return the object itself to the MemoryManager (sub_140cde6a0).
+void CombatBehaviorThread::Destruct_140872c20() {
+    SKD_FN(140872c20);
+    CombatTreeNodeObject* self /* src: GUESS (medium) */ = (CombatTreeNodeObject*)this;
+    Struct_140872ae0* parent = self->unk160;  // src: GUESS (medium) parent node at +0x160
+    if (parent != 0) {
+        unsigned childCount = parent->unk190;  // src: GUESS (medium) child count
+        if (childCount != 0) {
+            void** childSlots = &parent->unk170;  // src: GUESS (medium) child array (inline or heap)
+            unsigned slotIndex = 0xffffffff;  // src: GUESS (low) index of self in the child array
+            u64 scanIndex = 0;  // src: GUESS (low) scan cursor
+            u64 found;  // src: GUESS (low) index result of the scan
+            for (;;) {
+                found = scanIndex;
+                if ((int)slotIndex != -1) break;
+                void** slots = childSlots;  // src: GUESS (low)
+                if (parent->unk168 >= 0) slots = (void**)*childSlots;
+                int curIndex = found;  // src: GUESS (low)
+                if ((void*)slots[found] != (void*)self) found = 0xffffffff;
+                unsigned nextIndex = curIndex + 1;  // src: GUESS (low) scan step
+                slotIndex = found;
+                scanIndex = nextIndex;
+                if (!(nextIndex < childCount)) break;
+            }
+            if ((int)found != -1) {
+                if (childCount == 1) {
+                    // self was the only child: clear the count
+                    if (parent->unk168 >= 0) childSlots = (void**)parent->unk170;
+                    if (childSlots != 0) parent->unk190 = 0;
+                } else {
+                    int* countField = (int*)&parent->unk190;  // src: GUESS (low) count field address
+                    if (parent->unk168 >= 0) childSlots = (void**)parent->unk170;
+                    BSTArrayBase_MoveItems(countField, childSlots, slotIndex, (int)slotIndex + 1, (childCount - (int)slotIndex) - 1, 8);
+                    *countField = *countField + -1;
+                }
+            }
+        }
+    }
+
+    void** ownedA = &self->unk170;  // src: GUESS (medium) owned BSTArray at +0x170
+    if (self->unk168 >= 0) ownedA = (void**)self->unk170;
+    if (ownedA != 0) {
+        BSTSmallArrayHeapAllocatorCore_Deallocate(&self->unk168);
+        self->unk190 = 0;
+    }
+    BSTArrayBase_dtor_e0ca0(&self->unk190);
+
+    void** ownedB = &self->unk18;  // src: GUESS (medium) owned BSTArray at +0x18
+    if (self->unk10 >= 0) ownedB = (void**)self->unk18;
+    if (ownedB != 0) {
+        BSTSmallArrayHeapAllocatorCore_Deallocate(&self->unk10);
+        self->unk118 = 0;
+    }
+    BSTArrayBase_dtor_e0ca0(&self->unk118);
+
+    Opaque_140872c20_object* object = (Opaque_140872c20_object*)self->unk00;  // src: GUESS (low) block pointer passed back to MemoryManager
+    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
+    MemoryManager_Instance_cbuffer.Deallocate(object, 0);
+}
+
+// sub_1408730d0  name: CombatBehaviorThread::CheckRelated  // src: FO4_PDB (CombatBehaviorThread::CheckRelated, exact hash of the masked bytes, unique on both sides)
+// Checks if either node is in the +0x160 parent chain of the other.
+bool CombatBehaviorThread::CheckRelated(const void* a2) {
+    SKD_FN(1408730d0);
+    const void* a1 = (const void*)this;
+    if (a2 == a1)
+        return true;
+
+    const Struct_1408730d0_p* p = (Struct_1408730d0_p*)*(const void* const*)((const char*)a1 + 0x160);
+    while (p && p != a2)
+        p = (Struct_1408730d0_p*)p->unk160;
+
+    if (p == a2)
+        return true;
+
+    const Struct_1408730d0_p* q = (Struct_1408730d0_p*)*(const void* const*)((const char*)a2 + 0x160);
+    while (q && q != a1)
+        q = (Struct_1408730d0_p*)q->unk160;
+
+    if (q == a1)
+        return true;
+
+    return false;
+}
+
+// sub_140873160  name: CombatBehaviorThread::Abort  // src: FO4_PDB (order: between 1408730d0 and 1408731b0; bytes alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 107, here 70)
+// sub_140873160 -- if (this->+0x148 != 2) sub_140873530(this); clears bit0 of flags (+0x150); if bit1 was clear, sub_14086e1c0(this->+0x158, this).
+void CombatBehaviorThread::Abort() {
+    SKD_FN(140873160);
+    Struct_14086d870* self = (Struct_14086d870*)this;
+    // sub_140873530 is SetNodeStateRecursive.
+    if ((self->status) != 2) CombatBehaviorThread_SetAborted((CombatBehaviorThread*)self);
+    // Clear bit0 of the flags word; bit1 gates the follow-up call below.
+    unsigned flags = self->unk150 & 0xfffffffe;  // src: GUESS (medium)
+    self->unk150 = flags;
+    // sub_14086e1c0 is CombatController::MoveItemToEnd.
+    if (!((flags >> 1) & 1)) CombatBehaviorController_QueueThread(((void*)self->controller), self);
+}
+
+// sub_140873220  name: CombatBehaviorThread::Unsuspend  // src: FO4_PDB (CombatBehaviorThread::Unsuspend, Diaphora partial match (Local affinity, ratio 0.788), agrees with candidate rank 1)
+void CombatBehaviorThread::Unsuspend() {
+    SKD_FN(140873220);
+    CombatBehaviorTreeNodeData* self /* src: GUESS (high) */ = (CombatBehaviorTreeNodeData*)this;
+    CombatBehaviorTreeNodeData* parent = self->nextNode;  // src: GUESS (medium)
+    if (!parent || ((parent->flags >> 1) & 1) == 0) {
+        self->flags &= ~2u;  // clear the dirty bit before walking children
+        unsigned i = 0;  // src: GUESS (medium)
+        if (self->unk190) {
+            do {
+                char* childArray = (char*)&self->owner;  // src: GUESS (low)
+                if (self->unk168 >= 0)
+                    childArray = (char*)self->owner;  // inline storage vs. heap-allocated array
+                sub_140873220((CombatBehaviorTreeNodeData*)(*(char**)(childArray + 8 * i)));
+                i = i + 1;
+            } while (i < self->unk190);
+        }
+        if ((*(unsigned char*)&self->flags & 1) == 0) {
+            CombatBehaviorController_QueueThread(self->behavior, self);  // notify the owner that this node was processed
+            return;
+        }
+    }
+}
+
+// sub_140873530  name: CombatBehaviorThread::SetAborted  // src: FO4_PDB (CombatBehaviorThread::SetAborted, Diaphora partial match (Same nodes, edges, loops and strongly connected components, ratio 0.873), agrees with candidate rank 1)
+// sub_140873530: set the state word at +0x148 to 2, then recurse over the
+// child array at +0x170 (inline when the count at +0x168 is negative, else via
+// the pointer at +0x170) for the count at +0x190.
+void CombatBehaviorThread::SetAborted() {
+    SKD_FN(140873530);
+    Struct_140873530_self* self /* src: GUESS (medium) */ = (Struct_140873530_self*)this;
+    unsigned int i = 0;  // src: GUESS (high) loop index over children
+    self->status = 2;
+    if (self->unk190 == 0)
+        return;
+    do {
+        Struct_140873530_self** children = (Struct_140873530_self**)&self->unk170;  // src: GUESS (medium) inline child array
+        if ((int)self->unk168 >= 0)
+            children = (Struct_140873530_self**)self->unk170;  // child array is behind a pointer
+        sub_140873530(children[i]);
+        ++i;
+    } while (i < self->unk190);
+}
+
+// sub_1408735a0  name: CombatBehaviorThread::SaveGame  // src: LE_MAP (?SaveGame@CombatBehaviorThread@@IAEXPAVBGSSaveFormBuffer@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// sub_1408735a0: TLS-scoped emit of four u32 fields, then vtable-driven slot loop with restore.
+unsigned short* CombatBehaviorThread::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */) {
+    SKD_FN(1408735a0);
+    Struct_1408735a0_self* self /* src: GUESS (medium) */ = (Struct_1408735a0_self*)this;
+    unsigned index = 0;  // src: GUESS (medium)
+    buf->SaveDataEndian(&self->unk154, 4);
+    buf->SaveDataEndian(&self->unk148, 4);
+    buf->SaveDataEndian(&self->unk14C, 4);
+    buf->SaveDataEndian(&self->unk150, 4);
+    // Publish 'self' in the thread-local slot at +0x6a0 for the duration of the emit, restored below.
+    ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[(unsigned long long)g_tls_index];
+    void** tlsSlot = &tls->unk6A0;  // src: GUESS (medium)
+    Struct_1408735a0_savedSlot* savedSlot = (Struct_1408735a0_savedSlot*)*tlsSlot;  // src: GUESS (medium)
+    *tlsSlot = self;
+    unsigned savedFlags = self->unk120;  // src: GUESS (low)
+    unsigned short* savedList = (unsigned short*)self->unk138;  // src: GUESS (low)
+    BGSSaveGameBuffer_SaveVariableSizedValue(buf, self->unk118);
+    if (self->unk118) {
+        do {
+            // Entry table is inline at +0x18, or indirected through a pointer when the high bit of +0x10 is clear.
+            char* entries = (char*)&self->unk18;  // src: GUESS (medium)
+            if (self->unk10 >= 0)
+                entries = *(char**)entries;
+            Struct_1408735a0_entry* entry = (Struct_1408735a0_entry*)*(char**)(entries + 16 * index);  // src: GUESS (medium)
+            self->unk138 = entry;
+            buf->SaveString(entry->unk08);
+            char* entriesAgain = (char*)&self->unk18;  // src: GUESS (medium)
+            if (self->unk10 >= 0)
+                entriesAgain = *(char**)entriesAgain;
+            char* child = (char*)self->unk138;  // src: GUESS (medium)
+            self->unk120 = *(unsigned*)(entriesAgain + 16 * index + 8);
+            (*(void (**)(char*, char*, char*))(*(char**)child + 0x30))(child, (char*)self, (char*)buf);
+            ++index;
+        } while (index < self->unk118);
+    }
+    // Restore the state saved before the loop.
+    self->unk120 = savedFlags;
+    self->unk138 = savedList;
+    *tlsSlot = savedSlot;
+    if (self->unk14C == 2) {
+        buf->SaveString(((Struct_1408735a0_unk138*)self->unk138)->unk08);
+    }
+    return savedList;  // src: GUESS (low)
+}
+
+// sub_14055dfa0  name: CombatBehaviorThread::TryExecuteCombatAnimation  // src: GUESS (confidence: medium) (TLS actor target checks, then CombatAnimation::ConstructAndExecute on success, else Ascend fallback)
+// sub_14055dfa0: validates TLS actor/target state and triggers fallback cleanup if checks fail
+// static
+void CombatBehaviorThread::TryExecuteCombatAnimation() {
+    SKD_FN(14055dfa0);
+    Struct_14055dfa0_tlsActorSlot* tlsActorSlot = (Struct_14055dfa0_tlsActorSlot*)&tls_6a0;  // src: GUESS (medium)
+    Struct_14055dfa0_actor* actor = tlsActorSlot->unk00;  // src: GUESS (medium)
+    Struct_14055dfa0_actorState* actorState = (actor->unk158)->unk20;  // src: GUESS (low)
+
+    Actor* targetRef;  // src: GUESS (medium) [retyped targetRef -> Actor: GUESS (confidence: medium), read off the code]
+    unsigned int handle1;  // src: GUESS (medium)
+    if (actorState->unkC8) {
+        targetRef = (Actor*)actorState->unkD0;
+        handle1 = 0;
+    } else {
+        handle1 = actorState->unk28;
+        targetRef = nullptr;
+    }
+
+    HandleSlot slot1;  // src: GUESS (medium)
+    slot1.handle = handle1;
+    slot1.ptr = (char*)targetRef;
+
+    RefGuard guard1;  // src: GUESS (medium)
+    if (handle1) {
+        // BSPointerHandle::get resolves the handle into a ref
+        BSPointerHandleManagerInterface_GetSmartPointer_676c0(&slot1.handle, &guard1.p);
+        targetRef = (Actor*)guard1.p;
+        actor = tlsActorSlot->unk00;
+    }
+    guard1.copy = (char*)targetRef;
+
+    Struct_14055dfa0_actorState* state2 = (actor->unk158)->unk20;  // src: GUESS (low)
+    char* ptr2;  // src: GUESS (low)
+    unsigned int handle2;  // src: GUESS (low)
+    if (state2->unkC8) {
+        ptr2 = (char*)state2->unkD8;
+        handle2 = 0;
+    } else {
+        handle2 = state2->unk2C;
+        ptr2 = nullptr;
+    }
+
+    HandleSlot slot2;  // src: GUESS (low)
+    slot2.handle = handle2;
+    slot2.ptr = ptr2;
+
+    RefGuard guard2;  // src: GUESS (low)
+    if (handle2) {
+        BSPointerHandleManagerInterface_GetSmartPointer_676c0(&slot2.handle, &guard2.p);
+        guard2.copy = guard2.p;
+    } else {
+        guard2.copy = ptr2;
+    }
+
+    if (sub_1406cbab0(targetRef) &&
+        sub_140856750(((Struct_14055dfa0_x20*)(((Struct_CombatBehaviorThread_p2_158*)((Struct_14055dfa0_unk00*)tlsActorSlot->unk00)->unk158)->unk20))->unk08)) {
+        __m128i packedHandle = _mm_loadu_si128((const __m128i*)((Struct_14055dfa0_unk00*)tlsActorSlot->unk00)->unk128);  // src: GUESS (low)
+        union {
+            __m128i vec;
+            struct {
+                char* base;
+                unsigned int off;
+                unsigned int pad;
+            } f;
+            HandleSlot hs;
+        } u;  // src: GUESS (low)
+        u.vec = packedHandle;
+        Struct_14055dfa0_slotPtr* slotPtr = (Struct_14055dfa0_slotPtr*)(u.f.base ? (char**)(*(char**)u.f.base + u.f.off) : nullptr);  // src: GUESS (low)
+        if (!slotPtr->unk00 || sub_14080ba70((char*)slotPtr->unk00)) {
+            Struct_14055dfa0_actorState* state3 = (Struct_14055dfa0_actorState*)((Struct_14055dfa0_unk158_b*)(((Struct_14055dfa0_unk00*)tlsActorSlot->unk00)->unk158))->unk20;  // src: GUESS (low)
+            char* ptr3;  // src: GUESS (low)
+            unsigned int handle3;  // src: GUESS (low)
+            if (state3->unkC8) {
+                ptr3 = (char*)state3->unkD0;
+                handle3 = 0;
+            } else {
+                handle3 = state3->unk28;
+                ptr3 = nullptr;
+            }
+            u.hs.handle = handle3;
+            u.hs.ptr = ptr3;
+
+            unsigned char animResult;  // src: GUESS (medium)
+            {
+                RefGuard guard3;  // src: GUESS (low)
+                if (handle3) {
+                    BSPointerHandleManagerInterface_GetSmartPointer_676c0(&u.hs.handle, &guard3.p);
+                    ptr3 = guard3.p;
+                    guard3.copy = guard3.p;
+                } else {
+                    guard3.copy = ptr3;
+                }
+                // CombatAnimation::ConstructAndExecute
+                animResult = CombatAnimation_ConstructAndExecute_0e4c0(ptr3, 5);
+            }
+            // Animation executed successfully: nothing more to clean up.
+            if (animResult) {
+                return;
+            }
+        }
+    }
+
+    // Checks failed: fall back to ascend cleanup on the actor.
+    Struct_14055dfa0_actor* actorBase = tlsActorSlot->unk00;  // src: GUESS (medium)
+    CombatBehaviorThread_SetStatus((char*)actorBase, (char*)1);
+    CombatBehaviorThread_Ascend((char*)actorBase);  // CombatBehaviorThread::Ascend
+}

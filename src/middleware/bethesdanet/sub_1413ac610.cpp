@@ -1,0 +1,169 @@
+// name: bnet::Jwt::GetExternalUsername  // src: GUESS (confidence: high) (decodes JWT payload and extracts external_account.external_username)
+// sub_1413ac610: decodes JWT payload and extracts external_account.external_username
+#include <stdint.h>
+#include <stddef.h>
+#include <string.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_1413ac610_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1413ac610_a2 {
+    long long unk00;                    // 00
+    long long unk08;                    // 08
+    unsigned char _pad_10[0x8];
+    long long unk18;                    // 18
+    char unk20;                         // 20
+    unsigned char _pad_21[0x7];
+};
+static_assert(sizeof(Struct_1413ac610_a2) == 0x28, "Struct_1413ac610_a2 layout");
+}
+
+typedef unsigned char u8;
+typedef unsigned long long u64;
+
+extern "C" void FixedString_Append_70a00(long long* p1, long long p2, unsigned long long p3);  // 141270a00
+extern "C" char* FixedVector_resize_ac8e0(unsigned long long* a1, unsigned long long a2, long long a3, long long a4);  // 1413ac8e0
+extern "C" long long bnet_Base64_Decode(const u8* a1, u8* a2, u64 a3, unsigned* a4);  // 1413d9f30
+extern "C" long long bnet_Base64_GetDecodedSize(void* a1, unsigned long long a2);  // 1413da670
+extern "C" char* sub_141428020(char* a);
+extern "C" void** bnet_JsonValue_MakeDocument_FromText(void** a1, void* a2, void* a3);  // 1414280f0
+extern "C" char* sub_141428260(char* a);
+extern "C" unsigned int JsonValue_ReadText_29aa0(__int64** a1, char* a2, __int64* a3);  // 141429aa0
+extern "C" int sub_14142a370(void** a1, char* a2, void** a3);
+extern "C" char* sub_14142a470(char* a);
+extern "C" unsigned int sub_14142a4b0(void* a1);
+extern "C" long long sub_14142b890(void* a1);
+extern "C" unsigned long long sub_14142c2c0(void* a1);
+
+extern "C" void* DAT_143356368;
+extern "C" void (*DAT_143356370)(void*);
+
+namespace {
+
+struct SboBuf {
+    u8* begin;
+    u8* end;
+    u64 cap;
+    u64 size;
+    u8 sbo[1008];
+
+    __forceinline SboBuf() : begin(nullptr), end(nullptr), cap(0), size(0) {}
+
+    __forceinline ~SboBuf() {
+        u8* p = end;
+        if (begin != end)
+            p = begin;
+        end = p;
+        size = 0;
+        if (begin && g_bnet_ModDetails_dtor_pItem) {
+            if (g_bnet_ModDetails_dtor_ptr)
+                g_bnet_ModDetails_dtor_ptr(begin);
+        }
+    }
+
+    __forceinline u8* data() {
+        u8* p = sbo;
+        if (begin != end)
+            p = begin;
+        return p;
+    }
+};
+
+struct JsonDoc {
+    void* p;
+    void (*deleter)(void*);
+
+    __forceinline JsonDoc(void* buf, void* len) {
+        bnet_JsonValue_MakeDocument_FromText(&p, buf, len);
+    }
+
+    __forceinline ~JsonDoc() {
+        if (deleter)
+            deleter(p);
+        p = nullptr;
+    }
+};
+
+struct JsonVal {
+    __int64 p;
+    void (*deleter)(__int64);
+
+    __forceinline JsonVal() {
+        sub_141428020((char*)&p);
+    }
+
+    __forceinline ~JsonVal() {
+        if (deleter)
+            deleter(p);
+        p = 0;
+    }
+};
+
+struct JsonStr {
+    __int64 p;
+    void (*deleter)(__int64);
+
+    __forceinline JsonStr() {
+        sub_141428260((char*)&p);
+    }
+
+    __forceinline ~JsonStr() {
+        if (deleter)
+            deleter(p);
+        p = 0;
+    }
+};
+
+}  // namespace
+
+extern "C" __int64 sub_1413ac610(const char* Buf, Struct_1413ac610_a2* a2) {
+    size_t len = Buf ? strnlen(Buf, -1) : 0;
+    const char* end = Buf + len;
+    const char* dot1 = (const char*)memchr(Buf, '.', len);
+    const char* p1 = dot1 ? dot1 : end;
+    if (p1 == end)
+        return 0x1000000000001LL;
+
+    const char* seg = p1 + 1;
+    if (seg == end)
+        return 0x1000000000001LL;
+
+    const char* dot2 = (const char*)memchr(seg, '.', end - seg);
+    const char* p2 = dot2 ? dot2 : end;
+    if (p2 == end)
+        return 0x1000000000001LL;
+
+    SboBuf buf;
+    u64 segLen = p2 - seg;
+    u64 decLen = bnet_Base64_GetDecodedSize((void*)seg, segLen);
+    FixedVector_resize_ac8e0((unsigned long long*)&buf, decLen, 0, 0);
+
+    unsigned ok = 0;
+    bnet_Base64_Decode((const u8*)seg, buf.data(), segLen, &ok);
+    if (!ok)
+        return 0x1000000000001LL;
+
+    JsonDoc doc(buf.data(), (void*)buf.size);
+    void** root = (void**)sub_14142a470((char*)&doc);
+    JsonVal acct;
+    if (sub_14142a370(root, "external_account", (void**)&acct))
+        return 0x1000000000001LL;
+
+    if (sub_14142a4b0(&acct) == 7)
+        return 0;
+
+    if (sub_14142a4b0(&acct) != 1)
+        return 0x1000000000001LL;
+
+    JsonStr user;
+    if (!acct.p || JsonValue_ReadText_29aa0((__int64**)&acct, "external_username", &user.p))
+        return 0x1000000000001LL;
+
+    a2->unk18 = 0;
+    a2->unk20 = 0;
+    a2->unk08 = a2->unk00;
+    unsigned long long ulen = sub_14142c2c0(&user);
+    long long uptr = sub_14142b890(&user);
+    FixedString_Append_70a00((long long*)a2, uptr, ulen);
+    return 0;
+}

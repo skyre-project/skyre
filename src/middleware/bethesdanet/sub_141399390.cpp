@@ -1,0 +1,45 @@
+// name: bnet::NotificationUser::Subscribe_Shared  // src: GUESS (confidence: low) (copies a refcounted pair (a3) into a local, calls sub_141398d90, then releases the pair; returns a2)
+// locals: src: GUESS (confidence: medium) (named from their use)
+#include <intrin.h>
+// sub_141399390: copies a refcounted pair (a3) into a local, calls sub_141398d90, then releases the pair; returns a2.
+#include <windows.h>
+
+namespace {
+// Struct_141399390_ctl: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141399390_ctl {
+    unsigned char _pad_0[0x8];
+    int unk08;  // 08
+};
+static_assert(sizeof(Struct_141399390_ctl) == 0xC, "Struct_141399390_ctl layout");
+}
+
+namespace {
+// Struct_141399390_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141399390_p {
+    char* unk00;                        // 00
+    unsigned char unk08[0x4];           // 08  src: SHAPE (embedded object: address only)
+    int unk0C;                          // 0C
+};
+static_assert(sizeof(Struct_141399390_p) == 0x10, "Struct_141399390_p layout");
+}
+
+extern "C" void bnet_NotificationUser_Subscribe_ByName(void* a1, long long a2, void* a3, long long a4, short a5, short a6, long long a7, void* a8, long long a9);  // 141398d90
+
+extern "C" long long sub_141399390(long long* a1, long long proxyOut /* src: GUESS (medium) */, long long* a3, long long a4, short a5, long long a6, void* a7, long long a8) {
+    long long copy[2] = {0, 0};
+    Struct_141399390_ctl* ctl = (Struct_141399390_ctl*)a3[1];
+    if (ctl)
+        _InterlockedIncrement((volatile long*)&ctl->unk08);
+    copy[0] = a3[0];
+    copy[1] = a3[1];
+    bnet_NotificationUser_Subscribe_ByName(a1, proxyOut, copy, a4, 1, a5, a6, a7, a8);
+    Struct_141399390_p* p = (Struct_141399390_p*)a3[1];
+    if (p) {
+        if (_InterlockedExchangeAdd((volatile long*)&p->unk08, -1) == 1) {
+            (*(void (**)(void*))(p->unk00))(p);
+            if (_InterlockedExchangeAdd((volatile long*)&p->unk0C, -1) == 1)
+                (*(void (**)(void*))(p->unk00 + 8))(p);
+        }
+    }
+    return proxyOut;
+}

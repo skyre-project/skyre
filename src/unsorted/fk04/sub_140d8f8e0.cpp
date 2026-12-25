@@ -1,0 +1,33 @@
+// name: HashSetBase::CheckCapacity  // src: GUESS (confidence: medium) (null-table allocates 8 slots; grows to 2*mask+1 when 5*count exceeds 4*mask+1)
+// sub_140d8f8e0: Scaleform hash table check/grow capacity
+#include <stdint.h>
+
+namespace {
+// Struct_140d8f8e0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140d8f8e0_a1 {
+    void* unk00;  // 00
+};
+static_assert(sizeof(Struct_140d8f8e0_a1) == 0x8, "Struct_140d8f8e0_a1 layout");
+}
+
+namespace {
+// Struct_140d8f8e0_t: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140d8f8e0_t {
+    unsigned long long unk00;           // 00
+    unsigned long long unk08;           // 08
+};
+static_assert(sizeof(Struct_140d8f8e0_t) == 0x10, "Struct_140d8f8e0_t layout");
+}
+
+extern "C" void* sub_140d9eb10(void* a1, unsigned long long a2, unsigned long long a3);
+
+extern "C" void* sub_140d8f8e0(Struct_140d8f8e0_a1* a1, unsigned long long a2) {
+    Struct_140d8f8e0_t* t = (Struct_140d8f8e0_t*)a1->unk00;
+    if (!t)
+        return sub_140d9eb10(a1, a2, 8);
+    uint64_t mask = t->unk08;
+    uint64_t count = t->unk00;
+    if (5 * count > 4 * mask + 4)
+        return sub_140d9eb10(a1, a2, 2 * mask + 2);
+    return (void*)count;
+}

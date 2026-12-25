@@ -1,0 +1,103 @@
+// name: hkBvTreeAgent3::process_postMidphase  // src: HAVOK_SDK (the callees / constants / strings it shares with a function of a neighbour's object 0.250; declared void * hkBvTreeAgent3::process_postMidphase(hkpAgent3ProcessInput const &,void *,hkpShapeKeyTrackConsumer &,hkpProcessCollisionOutput &))
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_140c34b80: TLS-buffered profiler scope ("TtBvTree3PostMid") wrapping a child-dispatch and slot update.
+#include "types/hkMemoryRouter.h"
+#include "types/hkpShape.h"
+#include "types/hkpAgent3ProcessInput.h"
+#include <windows.h>
+#include <intrin.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140c34b80_a2: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140c34b80_a2 {
+    unsigned char _pad_0[0x8];
+    unsigned char unk08[0x18];          // 08  src: SHAPE (embedded object: address only)
+    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140c34b80_a2) == 0x28, "Struct_140c34b80_a2 layout");
+}
+
+namespace {
+// Struct_140c34b80_c2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140c34b80_c2 {
+    char* unk00;                        // 00
+    unsigned int unk08;                 // 08
+    unsigned char _pad_C[0x4];
+    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140c34b80_c2) == 0x18, "Struct_140c34b80_c2 layout");
+}
+
+namespace {
+// Struct_140c34b80_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140c34b80_cur {
+    char* unk00;                        // 00
+    unsigned int unk08;                 // 08
+    unsigned char _pad_C[0x4];
+    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140c34b80_cur) == 0x18, "Struct_140c34b80_cur layout");
+}
+
+struct hkpShapeKeyTrackConsumer;  // src: HAVOK_SDK (no layout known, the code only passes it on)
+
+namespace {
+// Struct_140c34b80_V2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140c34b80_V2 {
+    unsigned char _pad_0[0x8];
+    void* unk08;  // 08
+    unsigned char _pad_10[0x8];
+    void* unk18;  // 18
+};
+static_assert(sizeof(Struct_140c34b80_V2) == 0x20, "Struct_140c34b80_V2 layout");
+}
+
+namespace {
+// Struct_140c34b80_Value: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140c34b80_Value {
+    unsigned char _pad_0[0x8];
+    void* unk08;  // 08
+    unsigned char _pad_10[0x8];
+    void* unk18;  // 18
+};
+static_assert(sizeof(Struct_140c34b80_Value) == 0x20, "Struct_140c34b80_Value layout");
+}
+
+extern "C" unsigned long DAT_14325a8e0;
+extern "C" unsigned long DAT_14325a844;
+extern "C" char DAT_1419c09c0[];
+extern "C" void* hkpShapeKeyTrackConsumer_getShapeKeysInBuffer(void*, unsigned int);  // 140ca0b40
+extern "C" void hkAgent1nMachine_Process(void*, void*, long long, void*, void*);  // 140c9df80
+extern "C" void hkLifoAllocator_slowBlockFree(void*, void*, int);  // 140aa3430
+
+struct Opaque_140c34b80_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
+extern "C" unsigned int* sub_140c34b80(hkpAgent3ProcessInput* self /* src: LE_MAP */, Struct_140c34b80_a2* agentEntry /* src: GUESS (medium) */, Opaque_140c34b80_a3* a3, hkpShapeKeyTrackConsumer* a4) {
+    Struct_140c34b80_Value* Value = (Struct_140c34b80_Value*)TlsGetValue(hkMonitorStream_m_instance);
+    Struct_140c34b80_cur* cur = (Struct_140c34b80_cur*)Value->unk08;
+    if ((char*)cur < (char*)Value->unk18) {
+        cur->unk00 = "TtBvTree3PostMid";
+        cur->unk08 = __rdtsc();
+        Value->unk08 = &cur->unk10;
+    }
+    unsigned int numShapeKeys = *(unsigned int*)agentEntry;
+    hkpShape* inner = (hkpShape*)*(void**)self->bodyB;
+    long long v12 = (long long)inner->getContainer();
+    void* v14 = hkpShapeKeyTrackConsumer_getShapeKeysInBuffer(a3, numShapeKeys);
+    hkAgent1nMachine_Process(agentEntry->unk08, self, v12, v14, a4);
+    int alignedSize = (4u * numShapeKeys + 0x87u) & 0xFFFFFF80u;
+    hkMemoryRouter* v16 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    int v17 = (alignedSize + 0xF) & 0xFFFFFFF0;
+    if (alignedSize > v16->stack.slabSize || (char*)v14 + v17 != (char*)v16->stack.cur || v16->stack.firstNonLifoEnd == v14)
+        hkLifoAllocator_slowBlockFree(v16, v14, v17);
+    else
+        v16->stack.cur = v14;
+    Struct_140c34b80_V2* V2 = (Struct_140c34b80_V2*)TlsGetValue(hkMonitorStream_m_instance);
+    Struct_140c34b80_c2* c2 = (Struct_140c34b80_c2*)V2->unk08;
+    if ((char*)c2 < (char*)V2->unk18) {
+        c2->unk00 = str_Et;
+        c2->unk08 = __rdtsc();
+        V2->unk08 = &c2->unk10;
+    }
+    return (unsigned int*)agentEntry->unk20;
+}

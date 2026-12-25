@@ -1,0 +1,60 @@
+// name: BSScript::UnlinkedTypes::Function::AddToStringTable  // src: FO4_PDB (order: between 1414d9f40 and 1414da7d0; position, no other candidate close, 2 direct neighbours paired; FO4 size 373, here 436)
+// BSScript::UnlinkedTypes string-collect walk over a1's name tables (sub_1414da610)
+#include "types/Struct_1414aafe0.h"
+#include "skd_ints.h"
+#include "types/Struct_1414a1170.h"
+#include "global_names.h"  // global names
+extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
+extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
+extern "C" void BSFixedString_Release(void* str);  // 140eb1100
+extern "C" void* BSFixedString_assign_b11e0(void* self, void* other);  // 140eb11e0
+extern "C" void sub_1414ab2b0(void* a, void* b);
+extern "C" unsigned long long BSScriptHashTable_FindOrInsert(void* a, void* b);
+extern "C" void BSScript_UnlinkedTypes_InstructionStream_ForEachInstruction(void* a, void* b);  // 1414d85d0
+extern "C" char DAT_141b2d2a0[];
+
+namespace {
+// RAII holder for a BSFixedString: copies the global string on construction, releases it on scope exit.
+struct Ref {
+    void* p;
+    __forceinline Ref() { BSFixedString_ctor_b1040(&p, InputEvent_QUserEvent_7eed0()); }
+    __forceinline ~Ref() { BSFixedString_Release(&p); }
+};
+}
+
+extern "C" void sub_1414da610(Struct_1414a1170* unlinked /* src: GUESS (medium) */, Struct_1414aafe0* strings /* src: GUESS (medium) */) {  // src: GUESS (confidence: low) (read off the code: unlinked -> Struct_1414a1170)
+    Struct_1414a1170* const self_ = unlinked;
+    unsigned i;  // src: GUESS (high)
+    u64 index = 0;  // src: GUESS (medium)
+
+    sub_1414ab2b0(strings, unlinked);
+    BSScriptHashTable_FindOrInsert(strings, &unlinked->docString);
+    // first table: 0x38 entries of name / alt-name string pairs
+    for (i = 0; i < self_->unk38; ++i) {
+        Ref nameRef;  // src: GUESS (low)
+        Ref altNameRef;  // src: GUESS (low)
+        u64 byteOffset = 8ull * i;  // src: GUESS (medium)
+        BSFixedString_assign_b11e0(&nameRef, (char*)self_->unk28 + byteOffset);
+        BSFixedString_assign_b11e0(&altNameRef, (char*)self_->unk48 + byteOffset);
+        sub_1414ab2b0(strings, &nameRef);
+        sub_1414ab2b0(strings, &altNameRef);
+    }
+    // second table is only walked when the flag byte at 0x10 is clear
+    if (!self_->unk10) {
+        if (self_->unk78) {
+            do {
+                Ref nameRef;  // src: GUESS (low)
+                Ref altNameRef;  // src: GUESS (low)
+                BSFixedString_assign_b11e0(&nameRef, (char*)self_->unk68 + 8 * index);
+                BSFixedString_assign_b11e0(&altNameRef, (char*)self_->unk88 + 8 * index);
+                sub_1414ab2b0(strings, &nameRef);
+                sub_1414ab2b0(strings, &altNameRef);
+                index = (unsigned)(index + 1);
+            } while ((unsigned)index < self_->unk78);
+        }
+        void* args[2];  // src: GUESS (medium)
+        args[0] = BSScript_UnlinkedTypes_CollectStringsFunctor_vftable;
+        args[1] = strings;
+        BSScript_UnlinkedTypes_InstructionStream_ForEachInstruction(&unlinked->scrapHeap, args);
+    }
+}

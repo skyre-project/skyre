@@ -1,0 +1,119 @@
+// name: hkScanReportUtil::appendDepthFirstParentMap  // src: HAVOK_SDK (the callees / constants / strings it shares with a function of a neighbour's object 0.500, 2 matched callees agree; declared static void hkScanReportUtil::appendDepthFirstParentMap(hkTrackerScanSnapshot const *,hkTrackerScanSnapshot::Block const *,hkPointerMap<hkTrackerScanSnapshot::Block const *,int,hkContainerHeapAllocator> *,hkScanReportUtil::FollowFilter *,hkPointerMap<hkTrackerScanSnapshot::Block const *,hkTrackerScanSnapshot::Block const *,hkContainerHeapAllocator> &))
+// locals: src: GUESS (confidence: medium) (named from their use)
+// Reconstruct sub_140abff50: graph/tree traversal populating a visited/parent map
+#include "types/hkTrackerTypeLayout.h"
+#include "types/Struct_140abff50.h"
+#include <stdint.h>
+#include "global_names.h"  // global names
+
+namespace {
+// Struct_140abff50_v12: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140abff50_v12 {
+    unsigned long long unk00;  // 00
+    unsigned char _pad_8[0x14];
+    int unk1C;                          // 1C
+    int unk20;                          // 20
+    unsigned char _pad_24[0x4];
+};
+static_assert(sizeof(Struct_140abff50_v12) == 0x28, "Struct_140abff50_v12 layout");
+}
+
+struct hkScanReportUtil__FollowFilter;  // src: HAVOK_SDK (no layout known, the code only passes it on)
+
+namespace {
+// Struct_140abff50_v8: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140abff50_v8 {
+    unsigned char _pad_0[0x40];
+    long long unk40;  // 40
+    unsigned char _pad_48[0x98];
+    long long unkE0;  // E0
+};
+static_assert(sizeof(Struct_140abff50_v8) == 0xE8, "Struct_140abff50_v8 layout");
+}
+
+namespace {
+struct ArrData {
+    unsigned long long* data;
+    int size;
+    int capAndFlags;
+};
+
+struct Map {
+    char pad[0xC];
+    int limit;
+};
+}
+
+extern "C" void** DAT_1420bce08;
+
+extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
+extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);  // 140aa3c80
+extern "C" int hkMapBase_findKey(Map* m, unsigned long long key);  // 140aa6700
+extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* p2, unsigned long long key, unsigned long long val);  // 140aa6a60
+extern "C" hkTrackerTypeLayout* hkTrackerLayoutCalculator_getLayout(long long a1, unsigned long long a2);  // 140ac2720
+
+extern "C" void sub_140abff50(Struct_140abff50_v8* scanSnapshot, unsigned long long rootBlock, Map* dontFollowMap, hkScanReportUtil__FollowFilter* filter, Map* parentMap) {
+    Map* map = parentMap;
+    Struct_140abff50_v8* curScanSnapshot = scanSnapshot;
+    hkMapBase_insert_a6a60(parentMap, &hkContainerHeapAllocator_s_alloc, rootBlock, 0);
+
+    ArrData stack;
+    stack.data = 0;
+    stack.size = 0;
+    stack.capAndFlags = 0x80000000;
+
+    hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, &stack, 8);
+    stack.data[stack.size] = rootBlock;
+    long long unkE0 = curScanSnapshot->unkE0;
+    stack.size = stack.size + 1;
+
+    for (long long i = unkE0; stack.size > 0; unkE0 = i) {
+        int nextIdx = stack.size - 1;
+        Struct_140abff50_v12* block = (Struct_140abff50_v12*)stack.data[nextIdx];
+        stack.size = nextIdx;
+        if (block) {
+            hkTrackerTypeLayout* v13 = 0;
+            unsigned long long deref12 = block->unk00;
+            if (deref12) {
+                v13 = hkTrackerLayoutCalculator_getLayout(unkE0, deref12);
+            }
+            __int64 v14 = curScanSnapshot->unk40;
+            int v15 = block->unk20 - 1;
+            unsigned long long* base = &((unsigned long long*)v14)[block->unk1C];
+            if (v15 >= 0) {
+                unsigned long long* slot = base + v15;
+                do {
+                    unsigned long long v17 = *slot;
+                    if (v17) {
+                        if (hkMapBase_findKey(map, v17) > map->limit) {
+                            if (!dontFollowMap || hkMapBase_findKey(dontFollowMap, v17) > dontFollowMap->limit) {
+                                int memberIndex = -1;
+                                if (v13 && !v13->fullScan) {
+                                    memberIndex = v15 % v13->members.size;
+                                }
+                                typedef unsigned char*(__fastcall * PredFn)(void*, void*, unsigned long long, unsigned long long, long long, long long, int);
+                                if (!filter || *(*(PredFn**)filter)[1](filter, &parentMap, (unsigned long long)block, v17, i, (long long)v13, memberIndex)) {
+                                    hkMapBase_insert_a6a60(map, &hkContainerHeapAllocator_s_alloc, v17, (unsigned long long)block);
+                                    if (stack.size == (stack.capAndFlags & 0x3FFFFFFF)) {
+                                        hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, &stack, 8);
+                                    }
+                                    stack.data[stack.size] = v17;
+                                    ++stack.size;
+                                }
+                            }
+                        }
+                    }
+                    --slot;
+                    --v15;
+                } while (v15 >= 0);
+            }
+            curScanSnapshot = scanSnapshot;
+        }
+    }
+
+    stack.size = 0;
+    if (stack.capAndFlags >= 0) {
+        typedef void(__fastcall * FreeFn)(void***, void*, unsigned int);
+        ((FreeFn)hkContainerHeapAllocator_s_alloc[4])(&hkContainerHeapAllocator_s_alloc, stack.data, (stack.capAndFlags & 0x3FFFFFFF) << 3);
+    }
+}

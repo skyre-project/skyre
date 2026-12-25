@@ -1,0 +1,15 @@
+// name: UninitializedCopyRecords  // src: GUESS (confidence: medium) (loops over 0x170-byte records, calls a per-element copy helper into the destination, returns the adv)
+// sub_140120240: for each 0x170-byte record in [a1,a2), call sub_14011e4b0(dst, rec) and advance dst; returns dst.
+extern "C" char* sub_14011e4b0(char* self, const char* src);
+
+extern "C" char* sub_140120240(char* a1, char* a2, char* object /* src: GUESS (low) */, void* allocator /* src: GUESS (medium) */) {
+    try {
+        for (char* i = a1; i != a2; i += 0x170) {
+            sub_14011e4b0(object, i);
+            object += 0x170;
+        }
+    } catch (...) {
+        throw;
+    }
+    return object;
+}

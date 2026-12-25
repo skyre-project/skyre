@@ -1,0 +1,15 @@
+// name: hkConstraintCinfo::`scalar deleting destructor'  // src: LE_MAP (??_GhkConstraintCinfo@@UAEPAXI@Z, matched by vtable slot 0x0 of hkConstraintCinfo)
+// hkConstraintCinfo scalar deleting destructor: set vtable, base dtor, optional sized delete (0x28).
+#include <windows.h>
+
+extern "C" char DAT_141864f48[];
+extern "C" void hkConstraintCinfo_SetData(char* a, char* b);  // 141091250
+extern "C" void operator_delete_sized();  // 1415a743c
+
+extern "C" void* sub_1403f9490(char* a1, char a2) {
+    *(char**)a1 = DAT_141864f48;
+    hkConstraintCinfo_SetData(a1, nullptr);
+    if (a2 & 1)
+        ((void (*)(char*, unsigned))operator_delete_sized)(a1, 0x28);
+    return a1;
+}

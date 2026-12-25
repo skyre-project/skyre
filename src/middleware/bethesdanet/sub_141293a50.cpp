@@ -1,0 +1,14 @@
+// name: bnet_std::Functional::NewCallable_141293a50  // src: GUESS (confidence: medium) (allocates a 0x10-byte callable, stores the value and sets its vtable)
+// sub_141293a50: allocate 0x10-byte FunctionImpl copyable callable, set vtable, copy captured *a1, set final vtable.
+#include "global_names.h"  // global names
+extern "C" void* (*DAT_143356368)(unsigned int);
+extern "C" char DAT_141ad3f90[];
+extern "C" char DAT_141ad3fb8[];
+
+extern "C" void** sub_141293a50(void** a1) {
+    void** result = (void**)g_bnet_ModDetails_dtor_pItem(0x10);
+    result[0] = DAT_141ad3f90;
+    result[1] = *a1;
+    result[0] = DAT_141ad3fb8;
+    return result;
+}

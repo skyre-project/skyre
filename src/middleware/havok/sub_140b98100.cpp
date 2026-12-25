@@ -1,0 +1,48 @@
+// name: hkpHavokSnapshot::save  // src: LE_MAP (?save@hkpHavokSnapshot@@SA?AVhkBool@@PBXABVhkClass@@PAVhkStreamWriter@@UOptions@1@PBULayoutRules@hkStructureLayout@@PAVAddObjectListener@hkPackfileWriter@@@Z, matched by the vtables it references: hkpHavokSnapshot::ConvertListener)
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" bool* sub_140b98100(bool* a1, long long a2, long long a3, long long a4, char a5, int a6, void*** a7);
+extern "C" char DAT_1419f6948[];
+extern "C" char* sub_140b2f430(char* a);
+extern "C" int hkSerializeUtil_savePackfile(void* a, void* b, void* c, void* d, void*** e, int f);  // 140c2b360
+extern "C" int hkSerializeUtil_saveTagfile_2b500(void* a, void* b, void* c, void*** d, int e);  // 140c2b500
+extern "C" void hkpHavokSnapshot_ConvertListener_dtor_97b50(void* a);  // 140b97b50
+
+// Builds a listener/config object, dispatches to one of two solvers by a5 bit 1, stores (result==0) into *a1.
+extern "C" bool* sub_140b98100(bool* a1, long long a2, long long a3, long long a4, char a5, int unusedArg /* src: GUESS (low) */, void*** a7) {
+    struct Obj {
+        void** vt;
+        int v19;
+        long long v20;
+        int v21;
+        unsigned v22;
+    };
+    struct Out {
+        int v14;
+        int v15;
+        short v16;
+        long long v17;
+    };
+    Obj o;
+    o.v19 = 0x1ffff;
+    o.v20 = 0;
+    o.vt = (void**)DAT_1419f6948;
+    o.v21 = 0;
+    o.v22 = 0x80000000;
+    void*** listenerPtr = &o.vt;
+    if (a7)
+        listenerPtr = a7;
+    int saveResult;
+    if ((a5 & 2) != 0) {
+        Out s;
+        s.v14 = 0;
+        sub_140b2f430((char*)&s.v15);
+        s.v16 = 0;
+        s.v17 = 0;
+        saveResult = hkSerializeUtil_savePackfile((void*)a2, (void*)a3, (void*)a4, &s, listenerPtr, a5 & 1);
+    } else {
+        saveResult = hkSerializeUtil_saveTagfile_2b500((void*)a2, (void*)a3, (void*)a4, listenerPtr, a5 & 1);
+    }
+    *a1 = (saveResult == 0);
+    hkpHavokSnapshot_ConvertListener_dtor_97b50(&o);
+    return a1;
+}

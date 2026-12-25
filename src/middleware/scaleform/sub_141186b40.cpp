@@ -1,0 +1,31 @@
+// name: GFxGeometryStyle::GFxGeometryStyle  // src: GUESS (confidence: low) (an identity colour transform and two identity matrices, no textures)
+// sub_141186b40: init object at a1 (member calls at +0xC, +0x38, +0x60; zero qword at +0, +0x30, +0x58 and byte at +0x2C); returns a1.
+
+namespace {
+// Struct_141186b40_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141186b40_a1 {
+    unsigned long long unk00;  // 00
+    unsigned char _pad_8[0x4];
+    unsigned char unk0C[0x20];          // 0C  src: SHAPE (embedded object: address only)
+    unsigned char unk2C;                // 2C
+    unsigned char _pad_2D[0x3];
+    unsigned long long unk30;           // 30
+    unsigned char unk38[0x20];          // 38  src: SHAPE (embedded object: address only)
+    unsigned long long unk58;           // 58
+    unsigned char unk60[0x8];           // 60  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_141186b40_a1) == 0x68, "Struct_141186b40_a1 layout");
+}
+extern "C" char* GRenderer_Cxform_ctor(char* a);  // 140d6dcf0
+extern "C" void GFxMatrix2D_SetIdentity(void* a);  // 140d03aa0
+
+extern "C" char* sub_141186b40(Struct_141186b40_a1* a1) {
+    GRenderer_Cxform_ctor((char*)&a1->unk0C);
+    GFxMatrix2D_SetIdentity(&a1->unk38);
+    GFxMatrix2D_SetIdentity(&a1->unk60);
+    a1->unk00 = 0;
+    a1->unk30 = 0;
+    a1->unk58 = 0;
+    a1->unk2C = 0;
+    return (char*)a1;
+}

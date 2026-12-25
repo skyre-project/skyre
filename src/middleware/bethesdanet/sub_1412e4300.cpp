@@ -1,0 +1,27 @@
+// name: bnet::Mods::StartMediaImageDownload  // src: GUESS (confidence: medium) (if bnet::Library::IsRunning(a1) then build into a4 via bnet::(unknown)::StartImageRequest)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_1412e4300: if sub_1412fce70(a1) then build into a4 via sub_1413726b0, else query a3 vfunc+0x18 and pass result to sub_1412db1b0; returns a1.
+extern "C" bool bnet_Library_IsRunning(__int64 a1);  // 1412fce70
+extern "C" void sub_1413726b0(__int64 out, __int64 a1, __int64 a2, __int64 a3);
+extern "C" void bnet_MakeOperation_AndQueueCallback_db1b0(__int64 a1, __int64 a2, __int64 a3);  // 1412db1b0
+
+namespace {
+struct Pend {
+    __int64 a;
+    void (*f)(__int64);
+    ~Pend() {
+        if (f) f(a);
+    }
+};
+}
+
+extern "C" __int64 sub_1412e4300(__int64 a1, __int64 a2, __int64 a3, __int64 a4) {
+    if (bnet_Library_IsRunning(a1)) {
+        sub_1413726b0((__int64)&a4, a1, a2, a3);
+        return a1;
+    }
+    Pend g;
+    __int64 copy = (*(__int64 (**)(__int64, Pend*))(*(char**)a3 + 0x18))(a3, &g);
+    bnet_MakeOperation_AndQueueCallback_db1b0(a1, 0x1000000000006LL, copy);
+    return a1;
+}

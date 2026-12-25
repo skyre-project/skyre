@@ -1,0 +1,76 @@
+// name: hkgpAbstractMeshDefinitions::List::allocCopy_141151fd0  // src: GUESS (confidence: medium) (takes a node from the pool's free list, copies the value into it and links it at the head)
+// locals: src: GUESS (confidence: medium) (named from their use)
+#include "types/Struct_141152370.h"
+#include "types/Struct_141151fd0.h"
+
+namespace {
+// Struct_141151fd0_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141151fd0_v8 {
+    unsigned char _pad_0[0x8];
+    char* unk08;  // 08
+};
+static_assert(sizeof(Struct_141151fd0_v8) == 0x10, "Struct_141151fd0_v8 layout");
+}
+
+namespace {
+// Struct_141151fd0_p1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_141151fd0_p1 {
+    void* unk00;                        // 00
+    void* unk08;                        // 08
+    int unk10;                          // 10
+    unsigned char _pad_14[0x4];
+};
+static_assert(sizeof(Struct_141151fd0_p1) == 0x18, "Struct_141151fd0_p1 layout");
+}
+
+namespace {
+// Struct_141151fd0_p2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_141151fd0_p2 {
+    unsigned char _pad_0[0x10];
+    unsigned long long unk10;           // 10
+    unsigned long long unk18;           // 18
+    unsigned long long unk20;           // 20
+    unsigned long long unk28;           // 28
+    unsigned long long unk30;           // 30
+    unsigned long long unk38;           // 38
+    unsigned char _pad_40[0x2];
+    unsigned short unk42;               // 42
+    unsigned short unk44;               // 44
+    unsigned char _pad_46[0x2];
+};
+static_assert(sizeof(Struct_141151fd0_p2) == 0x48, "Struct_141151fd0_p2 layout");
+}
+extern "C" Struct_141151fd0* hkGeometryProcessing_PoolAllocator_allocateNewPool_52370(void*);  // 141152370
+
+extern "C" void* sub_141151fd0(Struct_141151fd0_p1* object /* src: GUESS (low) */, Struct_141151fd0_p2* a2) {
+    Struct_141151fd0_p1* p1 = object;
+    Struct_141151fd0_p2* p2 = a2;
+    Struct_141151fd0* unk00 = (Struct_141151fd0*)p1->unk00;
+    if (!unk00 || !unk00->unkC00)
+        unk00 = hkGeometryProcessing_PoolAllocator_allocateNewPool_52370(object);
+    Struct_141152370* unkC00 = (Struct_141152370*)unk00->unkC00;
+    unk00->unkC00 = unkC00->unk00;
+    unkC00->unk50 = unk00;
+    ++unk00->unkC18;
+    unkC00->unk10 = p2->unk10;
+    unkC00->unk18 = p2->unk18;
+    unkC00->unk20 = p2->unk20;
+    unkC00->unk28 = p2->unk28;
+    unkC00->unk30 = p2->unk30;
+    unkC00->unk38 = p2->unk38;
+    unkC00->unk42 ^= (unkC00->unk42 ^ p2->unk42) & 7;
+    unsigned short unk42 = unkC00->unk42 ^ ((unkC00->unk42 ^ p2->unk42) & 8);
+    unkC00->unk42 = unk42;
+    unsigned short mergedFlags = unk42 ^ (((unsigned char)unk42 ^ (unsigned char)p2->unk42) & 0x10);
+    unkC00->unk42 = mergedFlags;
+    unkC00->unk42 = p2->unk42 ^ (((unsigned char)mergedFlags ^ (unsigned char)p2->unk42) & 0x1F);
+    unkC00->unk44 = p2->unk44;
+    unkC00->unk08 = 0;
+    *(char**)&unkC00->unk00 = (char*)p1->unk08;
+    Struct_141151fd0_v8* unk08 = (Struct_141151fd0_v8*)p1->unk08;
+    if (unk08)
+        unk08->unk08 = (char*)unkC00;
+    ++p1->unk10;
+    p1->unk08 = unkC00;
+    return unkC00;
+}

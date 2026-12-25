@@ -1,0 +1,25 @@
+// name: bnet::CustomData::Container::`scalar deleting destructor'  // src: GUESS (confidence: medium) (deleting destructor; member dtors at +0x10, vptr store, sized delete if flags&1)
+// sub_141458d10: deleting destructor; member dtors at +0x10, vptr store, sized delete if flags&1.
+
+namespace {
+// Struct_141458d10_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141458d10_a1 {
+    void* unk00;  // 00
+    unsigned char _pad_8[0x8];
+    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_141458d10_a1) == 0x18, "Struct_141458d10_a1 layout");
+}
+extern "C" void bnet_FixedVector_clear_59c40(void*);  // 141459c40
+extern "C" void std_vector_dtor_59ba0(void*);  // 141459ba0
+extern "C" void operator_delete_sized();  // 1415a743c
+extern "C" char DAT_141b10480[];
+
+extern "C" void* sub_141458d10(Struct_141458d10_a1* a1, int a2) {
+    bnet_FixedVector_clear_59c40(&a1->unk10);
+    std_vector_dtor_59ba0(&a1->unk10);
+    a1->unk00 = DAT_141b10480;
+    if ((a2 & 1) != 0)
+        ((void (*)(void*, unsigned int))operator_delete_sized)(a1, 0x2830);
+    return a1;
+}

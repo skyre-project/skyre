@@ -1,0 +1,161 @@
+// name: hkbDetectCloseToGroundModifier::modify  // src: LE_MAP (?modify@hkbDetectCloseToGroundModifier@@UAEXABVhkbContext@@AAVhkbGeneratorOutput@@@Z, matched by vtable slot 0x17 of hkbDetectCloseToGroundModifier)
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_140b07b40: bone / world transform raycast query and distance threshold check
+#include "types/hkbDetectCloseToGroundModifier.h"
+#include <stdint.h>
+#include <intrin.h>
+
+namespace {
+// Struct_140b07b40_physicsInterface: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140b07b40_physicsInterface {
+    unsigned char _pad_0[0x8];
+    unsigned char unk08[0x8];  // 08
+};
+}
+
+namespace {
+// Struct_140b07b40_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140b07b40_v7 {
+    unsigned char _pad_0[0x1A0];
+    unsigned char unk1A0[0x8];  // 1A0  src: SHAPE (embedded object: address only)
+};
+static_assert(sizeof(Struct_140b07b40_v7) == 0x1A8, "Struct_140b07b40_v7 layout");
+}
+
+namespace {
+// Struct_140b07b40_rax_ptr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140b07b40_rax_ptr {
+    unsigned char _pad_0[0x14];
+    short unk14;  // 14
+};
+static_assert(sizeof(Struct_140b07b40_rax_ptr) == 0x16, "Struct_140b07b40_rax_ptr layout");
+}
+
+namespace {
+// Struct_140b07b40_a3_val: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140b07b40_a3_val {
+    unsigned char _pad_0[0x4];
+    int unk04;  // 04
+    unsigned char _pad_8[0xC];
+    unsigned short unk14;  // 14
+    unsigned char _pad_16[0x1C];
+    unsigned short unk32;  // 32
+    unsigned char _pad_34[0x4];
+};
+static_assert(sizeof(Struct_140b07b40_a3_val) == 0x38, "Struct_140b07b40_a3_val layout");
+}
+
+namespace {
+// Struct_140b07b40_v12_unk50: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_140b07b40_v12::unk50; class not known)
+struct Struct_140b07b40_v12_unk50 {
+    unsigned char _pad_0[0x20];
+    void* unk20;  // 20
+};
+static_assert(sizeof(Struct_140b07b40_v12_unk50) == 0x28, "Struct_140b07b40_v12_unk50 layout");
+}
+
+namespace {
+// Struct_140b07b40_v12: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140b07b40_v12 {
+    unsigned char _pad_0[0x30];
+    void* unk30;  // 30
+    unsigned char _pad_38[0x18];
+    Struct_140b07b40_v12_unk50* unk50;  // 50
+};
+static_assert(sizeof(Struct_140b07b40_v12) == 0x58, "Struct_140b07b40_v12 layout");
+}
+
+namespace {
+// Struct_140b07b40_v14_unk30: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_140b07b40_v14::unk30; class not known)
+struct Struct_140b07b40_v14_unk30 {
+    unsigned char _pad_0[0x4];
+    int unk04;  // 04
+};
+static_assert(sizeof(Struct_140b07b40_v14_unk30) == 0x8, "Struct_140b07b40_v14_unk30 layout");
+}
+
+namespace {
+// Struct_140b07b40_v14: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140b07b40_v14 {
+    unsigned char _pad_0[0x10];
+    void* unk10;  // 10
+    unsigned char _pad_18[0x18];
+    Struct_140b07b40_v14_unk30* unk30;  // 30
+};
+static_assert(sizeof(Struct_140b07b40_v14) == 0x38, "Struct_140b07b40_v14 layout");
+}
+
+extern "C" void* sub_140ad7f70(void* a1);
+extern "C" unsigned long long hkbRagdollDriver_getRagdoll(char* a);  // 140ac6cb0
+extern "C" void hkbGeneratorOutputUtils_calcBoneModelSpace(int a1, void* a2, void* a3, __m128* a4);  // 140ad8a40
+extern "C" void hkVector4_setTransformedPos_a7390(__m128* a1, __m128* a2, __m128* a3);  // 140aa7390
+extern "C" __m128* sub_140acaea0(void* a1);
+extern "C" char* sub_140acae70(void* a1);
+extern "C" __int64 hkpWorld_lock(__int64 a1);  // 140b58b50
+extern "C" void hkpWorld_unlock(char* a);  // 140b58b80
+
+extern "C" float dword_141867468;
+extern "C" __m128 xmmword_141B5C730;
+
+extern "C" void sub_140b07b40(hkbDetectCloseToGroundModifier* self, void** context, char** output) {
+    void* physicsInterface = sub_140ad7f70(*context);
+    Struct_140b07b40_v7* attachedBody = nullptr;
+    Struct_140b07b40_a3_val* a3_val = (Struct_140b07b40_a3_val*)*output;
+    int unk32;
+    if (a3_val->unk04 <= 2)
+        unk32 = 0;
+    else
+        unk32 = (int16_t)a3_val->unk32;
+
+    int animBoneIndex = self->animBoneIndex;
+    if (animBoneIndex < unk32) {
+        bool is_neg1 = (self->boneIndex == -1);
+        float dist = dword_141867468;
+        Struct_140b07b40_v12* character = (Struct_140b07b40_v12*)*context;
+
+        __m128 v23;
+        __m128 castStart;
+        __m128 hitNormal;
+        __m128 v26[6];
+        char castResult;
+
+        __m128 bonePosition;
+        if (!is_neg1) {
+            char* unk30 = (char*)character->unk30;
+            Struct_140b07b40_v14* ragdollInstance = (Struct_140b07b40_v14*)(unk30 ? (char*)hkbRagdollDriver_getRagdoll(unk30) : (char*)attachedBody);
+            int64_t bodyIndex = ((int32_t*)ragdollInstance->unk30)[self->boneIndex];
+            if (bodyIndex >= 0)
+                attachedBody = (Struct_140b07b40_v7*)((char**)ragdollInstance->unk10)[bodyIndex];
+            bonePosition = *(__m128*)&attachedBody->unk1A0;
+            castStart = bonePosition;
+        } else {
+            void* r8_ptr = character->unk50->unk20;
+            hkbGeneratorOutputUtils_calcBoneModelSpace(animBoneIndex, output, r8_ptr, v26);
+            Struct_140b07b40_rax_ptr* rax_ptr = (Struct_140b07b40_rax_ptr*)*output;
+            hkVector4_setTransformedPos_a7390(&castStart, (__m128*)((char*)rax_ptr + (int16_t)rax_ptr->unk14), v26);
+            bonePosition = castStart;
+        }
+
+        __m128 negatedDistance = _mm_xor_ps(_mm_set_ss(self->raycastDistanceDown), xmmword_141B5C730);
+        v23 = bonePosition;
+        __m128* dir = sub_140acaea0(context);
+        __m128 shuf = _mm_shuffle_ps(negatedDistance, negatedDistance, 0);
+        v23 = _mm_add_ps(v23, _mm_mul_ps(shuf, *dir));
+
+        char* lock1 = sub_140acae70(context);
+        hkpWorld_lock((__int64)lock1);
+
+        typedef char*(__fastcall * VFunc8)(void*, char*, __m128*, __m128*, uint32_t, float*, __m128*);
+        VFunc8 fn = *(VFunc8*)&((Struct_140b07b40_physicsInterface*)(*(char**)physicsInterface))->unk08[0];
+        char* hit_res = fn(physicsInterface, &castResult, &castStart, &v23, self->collisionFilterInfo, &dist, &hitNormal);
+        bool hit = (*hit_res != 0);
+
+        char* lock2 = sub_140acae70(context);
+        hkpWorld_unlock(lock2);
+
+        self->isCloseToGround = 0;
+        if (hit && (dist * self->raycastDistanceDown) < self->closeToGroundHeight) {
+            self->isCloseToGround = 1;
+        }
+    }
+}

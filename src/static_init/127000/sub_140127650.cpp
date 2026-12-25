@@ -1,0 +1,69 @@
+// name: DestroyGlobalObjectMap  // src: GUESS (confidence: medium) (walks map nodes, releases 0x28 payloads via UnregisterGlobalObject, then frees the header)
+// sub_140127650 (SkyrimSE.exe 1.7.104.0): std::map destroy: per-node payload release, then header free (structure from Ghidra)
+#include <stddef.h>
+
+namespace {
+// Struct_140127650_n: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140127650_n {
+    unsigned char _pad_0[0x10];
+    char* unk10;                        // 10
+    unsigned char _pad_18[0x10];
+    char* unk28;                        // 28
+};
+static_assert(sizeof(Struct_140127650_n) == 0x30, "Struct_140127650_n layout");
+}
+
+namespace {
+// Struct_140127650_pl: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_140127650_pl {
+    unsigned char _pad_0[0x10];
+    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    int unk18;                          // 18
+    unsigned char _pad_1C[0x4];
+    void* unk20;                        // 20
+};
+static_assert(sizeof(Struct_140127650_pl) == 0x28, "Struct_140127650_pl layout");
+}
+extern "C" {
+void* memcpy(void* d, const void* s, size_t n);
+void* memmove(void* d, const void* s, size_t n);
+void* memset(void* d, int c, size_t n);
+int memcmp(const void* a, const void* b, size_t n);
+void operator_delete_sized(void* p, size_t n);          // deallocate(p, bytes) (MSVC allocator free)
+void* MemoryManager_AllocAligned_0ec50(size_t n);                  // allocate(bytes)
+__declspec(dllimport) __declspec(noreturn) void _Xlength_error(const char* what);
+__declspec(dllimport) __declspec(noreturn) void _Xbad_function_call();
+}
+typedef void (*VDelFn)(void*, bool);
+// virtual slot helpers (slot index = byte offset / 8)
+static inline void vdel(void* o, bool f) { ((VDelFn)((*(void***)o)[4]))(o, f); }
+static inline void vdel0(void* o, int f) { ((void (*)(void*, int))((*(void***)o)[0]))(o, f); }
+// MSVC _Deallocate shape: blocks >0xfff keep their base pointer in the word before the block
+static inline void msvc_free_block(char* p, size_t n) {
+    char* q = p;
+    if (n > 0xfff) {
+        q = *(char**)(p - 8);
+        n += 0x27;
+        if ((size_t)(p - q - 8) > 0x1f) _invalid_parameter_noinfo_noreturn();
+    }
+    operator_delete_sized(q, n);
+}
+
+extern "C" void sub_1415d4d00(void* p);
+extern "C" void std_Tree_clear_283a0(void* p);  // 1401283a0
+extern "C" void sub_140127650(void** hdr) {
+    Struct_140127650_n* n = (Struct_140127650_n*)*(char**)*hdr;
+    if ((char*)n != (char*)*hdr) {
+        do {
+            Struct_140127650_pl* pl = (Struct_140127650_pl*)n->unk28;
+            if (pl) {
+                if (((char*)pl)[0xc] == 0) { pl->unk18 = 0; sub_1415d4d00((char*)&pl->unk10); pl->unk20 = 0; }
+                operator_delete_sized(pl, 0x28);
+            }
+            n = (Struct_140127650_n*)n->unk10;
+        } while ((char*)n != (char*)*hdr);
+    }
+    std_Tree_clear_283a0(hdr);
+    std_Tree_clear_283a0(hdr);
+    operator_delete_sized(*hdr, 0x30);
+}

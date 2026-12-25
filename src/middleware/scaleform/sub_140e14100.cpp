@@ -1,0 +1,45 @@
+// name: GThread::FinishAndRelease  // src: FO4_PDB (order: Scaleform::Thread::FinishAndRelease; same size, bytes alike, no other candidate close; FO4 size 140, here 140)
+// locals: src: GUESS (confidence: medium) (named from their use)
+#include <windows.h>
+#include <intrin.h>
+
+namespace {
+// Struct_140e14100_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+struct Struct_140e14100_a1 {
+    unsigned char _pad_0[0x10];
+    void* unk10;  // 10
+    unsigned char _pad_18[0x18];
+    int unk30;  // 30
+    unsigned char _pad_34[0x4];
+};
+static_assert(sizeof(Struct_140e14100_a1) == 0x38, "Struct_140e14100_a1 layout");
+}
+
+extern "C" void GWaitable_HandlerArray_CallWaitHandlers(char* self);  // 140d759b0
+extern "C" __int64 GWaitable_HandlerArray_Release(char* a1);  // 140d762c0
+extern "C" __int64 RefCountImpl_Release(char* self);  // 140cf3250
+
+extern "C" __int64 sub_140e14100(Struct_140e14100_a1* self) {
+    volatile __int64 v6 = 0;
+    volatile long* unk10 = (volatile long*)self->unk10;
+    if (unk10) {
+        _InterlockedExchangeAdd(unk10, 1);
+        v6 = (__int64)unk10;
+    }
+    _m_prefetchw(&self->unk30);
+    long unk30;
+    do {
+        unk30 = self->unk30;
+    } while (unk30 != _InterlockedCompareExchange((volatile long*)&self->unk30, unk30 & (long)0xFFFFFFFE, unk30));
+    _m_prefetchw(&self->unk30);
+    long oldFlags;
+    do {
+        oldFlags = self->unk30;
+    } while (oldFlags != _InterlockedCompareExchange((volatile long*)&self->unk30, oldFlags | 2, oldFlags));
+    __int64 result = RefCountImpl_Release((char*)self);
+    if (v6) {
+        GWaitable_HandlerArray_CallWaitHandlers((char*)v6);
+        return GWaitable_HandlerArray_Release((char*)v6);
+    }
+    return result;
+}
