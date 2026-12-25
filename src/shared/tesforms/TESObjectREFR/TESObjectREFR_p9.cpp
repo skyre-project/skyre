@@ -1951,11 +1951,11 @@ long long TESObjectREFR::DetachWaterfallHavok() {
         // Object list lives on the parent cell (list +0x108, count in spinLock slot +0x118).
         TESObjectCELL* cell = this->parentCell;  // src: GUESS (low)
         if (cell) {
-            unsigned int cnt = ((*(clib::BSSpinLock*)&cell->unk108.size)).owningThread;  // src: GUESS (low)
+            unsigned int cnt = ((*(clib::BSSpinLock*)&cell->waterfallObjects.size)).owningThread;  // src: GUESS (low)
             int found = -1;  // src: GUESS (medium)
             if (cnt != 0) {
                 for (unsigned int k = 0; k < cnt; k++) {  // src: GUESS (medium)
-                    if (*(char**)((char*)cell->unk108.data + (size_t)k * 8) == (char*)obj) {
+                    if (*(char**)((char*)cell->waterfallObjects.data + (size_t)k * 8) == (char*)obj) {
                         found = k;
                         break;
                     }
@@ -1963,12 +1963,12 @@ long long TESObjectREFR::DetachWaterfallHavok() {
             }
             if (found != -1) {
                 if (cnt == 1) {
-                    if (cell->unk108.data)
-                        ((*(clib::BSSpinLock*)&cell->unk108.size)).owningThread = 0;
+                    if (cell->waterfallObjects.data)
+                        ((*(clib::BSSpinLock*)&cell->waterfallObjects.size)).owningThread = 0;
                 } else {
-                    BSTArrayBase_MoveItems(&cell->unk108.size, cell->unk108.data, found, found + 1,  // src: GUESS (low)
+                    BSTArrayBase_MoveItems(&cell->waterfallObjects.size, cell->waterfallObjects.data, found, found + 1,  // src: GUESS (low)
                                            (int)cnt - found - 1, 8);
-                    ((*(clib::BSSpinLock*)&cell->unk108.size)).owningThread = ((*(clib::BSSpinLock*)&cell->unk108.size)).owningThread - 1;
+                    ((*(clib::BSSpinLock*)&cell->waterfallObjects.size)).owningThread = ((*(clib::BSSpinLock*)&cell->waterfallObjects.size)).owningThread - 1;
                 }
             }
         }

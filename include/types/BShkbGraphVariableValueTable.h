@@ -15,10 +15,10 @@ struct BShkbGraphVariableValueTable {
     void* data;                               // 10  // src: GUESS (confidence: medium) +0x10 (old: unk10)
     int32_t count;                            // 18  std::int32_t  // src: GUESS (confidence: medium) +0x18 (old: unk18)
     unsigned char _pad_1C[0x4];
-    void* unk20;                              // 20
+    void* quadValues;                         // 20  // src: GUESS (confidence: medium) (16-byte values copied in and out, at the slot the index table data gives)
 };
 
 static_assert(sizeof(BShkbGraphVariableValueTable) == 0x28, "BShkbGraphVariableValueTable layout");
 static_assert(offsetof(BShkbGraphVariableValueTable, data) == 0x10, "BShkbGraphVariableValueTable layout");
 static_assert(offsetof(BShkbGraphVariableValueTable, count) == 0x18, "BShkbGraphVariableValueTable layout");
-static_assert(offsetof(BShkbGraphVariableValueTable, unk20) == 0x20, "BShkbGraphVariableValueTable layout");
+static_assert(offsetof(BShkbGraphVariableValueTable, quadValues) == 0x20, "BShkbGraphVariableValueTable layout");

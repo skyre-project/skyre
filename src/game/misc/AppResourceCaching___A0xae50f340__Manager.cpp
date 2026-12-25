@@ -61,7 +61,7 @@ AppResourceCaching___A0xae50f340__Manager* AppResourceCaching___A0xae50f340__Man
         BSResource_UnregisterNameFoundEventSink((char*)&this->__vftable_BSTEventSink);  // src: GUESS (low)
         sub_14063e1e0(TESDataHandlerPostBuildFileListS_pInstance, (char*)&this->__vftable_BSTEventSink_10);  // src: GUESS (low)
     }
-    Struct_14063cd20_owner* owner = (Struct_14063cd20_owner*)this->unk110;  // src: GUESS (low) (refcounted member at 0x110)
+    Struct_14063cd20_owner* owner = (Struct_14063cd20_owner*)this->cacheDriveTask;  // src: GUESS (low) (refcounted member at 0x110)
     // drop one reference; destroy the object when this was the last one
     if (owner && _InterlockedExchangeAdd((volatile long*)&owner->unk08, -1) == 1)
         ((PolymorphicObject*)owner)->DeletingDtor(1);

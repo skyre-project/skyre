@@ -34,11 +34,11 @@ struct _A0x77e528f2__SceneActionResultsCallBack : public REFREventCallbacks__IEv
 
     // flat union member was: const _A0x77e528f2__SceneActionResultsCallBack_vtbl* vtbl; // classhdr: vtable access
 
-    uint32_t unk10;                           // 10  std::uint32_t
-    uint32_t unk14;                           // 14  std::uint32_t
+    uint32_t sceneFormID;                     // 10  std::uint32_t  // src: GUESS (confidence: high) (EndAction stores the scene's formID; Load maps it through the numeric ID index)
+    uint32_t actionIndex;                     // 14  std::uint32_t  // src: GUESS (confidence: high) (EndAction stores the scene action's index; saved and loaded as is)
 };
 
 static_assert(sizeof(_A0x77e528f2__SceneActionResultsCallBack) == 0x18, "_A0x77e528f2__SceneActionResultsCallBack layout");
 static_assert(offsetof(_A0x77e528f2__SceneActionResultsCallBack, _refCount) == 0x08, "_A0x77e528f2__SceneActionResultsCallBack layout");
-static_assert(offsetof(_A0x77e528f2__SceneActionResultsCallBack, unk10) == 0x10, "_A0x77e528f2__SceneActionResultsCallBack layout");
-static_assert(offsetof(_A0x77e528f2__SceneActionResultsCallBack, unk14) == 0x14, "_A0x77e528f2__SceneActionResultsCallBack layout");
+static_assert(offsetof(_A0x77e528f2__SceneActionResultsCallBack, sceneFormID) == 0x10, "_A0x77e528f2__SceneActionResultsCallBack layout");
+static_assert(offsetof(_A0x77e528f2__SceneActionResultsCallBack, actionIndex) == 0x14, "_A0x77e528f2__SceneActionResultsCallBack layout");

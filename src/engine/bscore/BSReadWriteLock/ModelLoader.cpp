@@ -911,8 +911,8 @@ void ModelLoader::QueueReference(TESObjectREFR* ref /* src: GUESS (medium) */, u
             if (node != 0) {
                 unsigned lodInit = hPlayer;  // src: GUESS (low)
                 QueuedReference_ctor(node, &lodInit, lodLevel);
-                ((QueuedCharacter*)node)->unk2E0 = nullptr;
-                ((QueuedCharacter*)node)->unk2E8 = nullptr;
+                ((QueuedCharacter*)node)->queuedHead = nullptr;
+                ((QueuedCharacter*)node)->queuedHelmet = nullptr;
                 node[0] = (long long)vtbl_1417ef960;
                 ((Struct_140195c90_a0_2*)node)->unk38 = (long long)vtbl_1417efa38;
                 created = node;

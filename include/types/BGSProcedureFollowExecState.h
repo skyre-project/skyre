@@ -54,12 +54,12 @@ struct BGSProcedureFollowExecState : public BGSTypedItem {
     IAIWorldLocation* endWhenLeaderAtLocation;  // 18  // src: FO4_PDB +0x18 (old: unk18)
     IAIWorldLocation* endWhenLeaderLeavesLocation;  // 20  // src: FO4_PDB +0x20 (old: unk20)
     PathingRequest* pathingRequest;           // 28  (run time: PathingRequest)  // src: GUESS (confidence: medium) +0x28 (old: unk28)
-    uint8_t unk30[4];                         // 30  std::uint8_t [0x4]
+    uint8_t noLineOfSightTime[4];             // 30  std::uint8_t [0x4]  // src: GUESS (confidence: high) (sums time without line of sight to the target, reset when seen, fails at 30)
     float followRadiusMin;                    // 34  // src: FO4_PDB +0x34 (old: unk34)
     float followRadiusMax;                    // 38  // src: FO4_PDB +0x38 (old: unk38)
-    uint8_t unk3C[1];                         // 3C  std::uint8_t [0x1]
+    uint8_t requiresLineOfSight[1];           // 3C  std::uint8_t [0x1]  // src: GUESS (confidence: medium) (when set, a distant actor without line of sight to the target for 30 fails the node)
     uint8_t unk3D[1];                         // 3D  std::uint8_t [0x1]
-    uint8_t unk3E[1];                         // 3E  std::uint8_t [0x1]
+    uint8_t headtrackTarget[1];               // 3E  std::uint8_t [0x1]  // src: GUESS (confidence: medium) (when set the follow target is made the actor's headtrack target)
     uint8_t warnToLeave;                      // 3F  std::uint8_t  // src: FO4_PDB +0x3F (old: unk3F)
 
     // ---- class methods (classhdr.py) ----
@@ -82,10 +82,10 @@ static_assert(offsetof(BGSProcedureFollowExecState, endWhenFollowerAtLocation) =
 static_assert(offsetof(BGSProcedureFollowExecState, endWhenLeaderAtLocation) == 0x18, "BGSProcedureFollowExecState layout");
 static_assert(offsetof(BGSProcedureFollowExecState, endWhenLeaderLeavesLocation) == 0x20, "BGSProcedureFollowExecState layout");
 static_assert(offsetof(BGSProcedureFollowExecState, pathingRequest) == 0x28, "BGSProcedureFollowExecState layout");
-static_assert(offsetof(BGSProcedureFollowExecState, unk30) == 0x30, "BGSProcedureFollowExecState layout");
+static_assert(offsetof(BGSProcedureFollowExecState, noLineOfSightTime) == 0x30, "BGSProcedureFollowExecState layout");
 static_assert(offsetof(BGSProcedureFollowExecState, followRadiusMin) == 0x34, "BGSProcedureFollowExecState layout");
 static_assert(offsetof(BGSProcedureFollowExecState, followRadiusMax) == 0x38, "BGSProcedureFollowExecState layout");
-static_assert(offsetof(BGSProcedureFollowExecState, unk3C) == 0x3C, "BGSProcedureFollowExecState layout");
+static_assert(offsetof(BGSProcedureFollowExecState, requiresLineOfSight) == 0x3C, "BGSProcedureFollowExecState layout");
 static_assert(offsetof(BGSProcedureFollowExecState, unk3D) == 0x3D, "BGSProcedureFollowExecState layout");
-static_assert(offsetof(BGSProcedureFollowExecState, unk3E) == 0x3E, "BGSProcedureFollowExecState layout");
+static_assert(offsetof(BGSProcedureFollowExecState, headtrackTarget) == 0x3E, "BGSProcedureFollowExecState layout");
 static_assert(offsetof(BGSProcedureFollowExecState, warnToLeave) == 0x3F, "BGSProcedureFollowExecState layout");

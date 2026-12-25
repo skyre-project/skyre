@@ -447,11 +447,11 @@ void CombatBehaviorSearchInvestigateDoor::Update() {
             if (!Actor_GetCurrentProcessType(target)) {
                 Actor_FadeOut(target);
                 self->unk0C = AITimer_fTimer;
-                self->unk10 = 3.0f;
+                self->waitDuration = 3.0f;
             }
             self->searchDoorHandle = 0;
         } else {
-            if (AITimer_fTimer - self->unk0C > self->unk10) {
+            if (AITimer_fTimer - self->unk0C > self->waitDuration) {
                 CombatBehaviorThread_Ascend(tls_6a0_tls6a0);
             }
         }
@@ -463,7 +463,7 @@ void CombatBehaviorSearchInvestigateDoor::Update() {
 void CombatBehaviorSearchInvestigateDoor::Exit() {
     SKD_FN(1408c8860);
     CombatBehaviorSearchInvestigateDoor* self /* src: GUESS (high) */ = this;
-    if (self->unk10 != 0.0f) {
+    if (self->waitDuration != 0.0f) {
         char** tlsArr = *(char***)((char*)NtCurrentTeb() + 0x58);  // src: GUESS (high) TLS slot array
         Struct_1408c8860_tlsBlock* tlsBlock = (Struct_1408c8860_tlsBlock*)tlsArr[g_tls_index];  // src: GUESS (medium) per-thread block
         Struct_1408c8860_aiState* aiState = (Struct_1408c8860_aiState*)((Struct_1408c8860_unk158*)tlsBlock->unk6A0->unk158)->unk20;  // src: GUESS (medium) nested state object

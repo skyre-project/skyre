@@ -30,9 +30,9 @@ struct BackgroundProcessThread : public BSTaskThread {
 
     // flat union member was: const BackgroundProcessThread_vtbl* vtbl;     // classhdr: vtable access
 
-    uint32_t unk68;                           // 68  std::uint32_t
+    uint32_t activeCount;                     // 68  std::uint32_t  // src: GUESS (confidence: medium) (Raised while ThreadProc works, lowered after; added to the queued work count)
     unsigned char _pad_6C[0x4];
-    SynchronizedPriorityQueue* unk70;         // 70  (retail code: SynchronizedPriorityQueue)
+    SynchronizedPriorityQueue* taskQueue;     // 70  (retail code: SynchronizedPriorityQueue)  // src: GUESS (confidence: high) (SynchronizedPriorityQueue that ThreadProc takes IO tasks from and objects are pushed to)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void Destruct();                         // sub_140194d80
@@ -53,6 +53,6 @@ static_assert(offsetof(BackgroundProcessThread, pad4A) == 0x4A, "BackgroundProce
 static_assert(offsetof(BackgroundProcessThread, pad4C) == 0x4C, "BackgroundProcessThread layout");
 static_assert(offsetof(BackgroundProcessThread, eventHandle) == 0x50, "BackgroundProcessThread layout");
 static_assert(offsetof(BackgroundProcessThread, semaphoreHandle) == 0x58, "BackgroundProcessThread layout");
-static_assert(offsetof(BackgroundProcessThread, unk60) == 0x60, "BackgroundProcessThread layout");
-static_assert(offsetof(BackgroundProcessThread, unk68) == 0x68, "BackgroundProcessThread layout");
-static_assert(offsetof(BackgroundProcessThread, unk70) == 0x70, "BackgroundProcessThread layout");
+static_assert(offsetof(BackgroundProcessThread, isStopRequested) == 0x60, "BackgroundProcessThread layout");
+static_assert(offsetof(BackgroundProcessThread, activeCount) == 0x68, "BackgroundProcessThread layout");
+static_assert(offsetof(BackgroundProcessThread, taskQueue) == 0x70, "BackgroundProcessThread layout");

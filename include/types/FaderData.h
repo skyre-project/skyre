@@ -26,15 +26,15 @@ struct FaderData : public IUIMessageData {
 
     // flat union member was: const FaderData_vtbl* vtbl;                   // classhdr: vtable access
 
-    void* unk10;                              // 10
-    uint8_t unk18;                            // 18  std::uint8_t
+    void* fadeDoneCallback;                   // 10  // src: GUESS (confidence: high) (InitFade hands it to FaderMenu, which uses it as IFadeDoneCallback)
+    uint8_t depthPriority;                    // 18  std::uint8_t  // src: GUESS (confidence: high) (InitFade copies it into the menu's depthPriority)
     uint8_t pad19;                            // 19  std::uint8_t
     uint16_t pad1A;                           // 1A  std::uint16_t
     float minDuration;                        // 1C
     float fadeDuration;                       // 20
     bool isFadingOut;                         // 24
     bool isBlack;                             // 25
-    bool unk26;                               // 26
+    bool keepsMenuOpen;                       // 26  // src: GUESS (confidence: medium) (unless fading out, it makes FadeDone leave the fader menu up)
     bool pausesGame;                          // 27
 
     // ---- class methods (classhdr.py) ----
@@ -45,13 +45,13 @@ static_assert(sizeof(FaderData) == 0x28, "FaderData layout");
 static_assert(offsetof(FaderData, unk08) == 0x08, "FaderData layout");
 static_assert(offsetof(FaderData, pad0A) == 0x0A, "FaderData layout");
 static_assert(offsetof(FaderData, pad0C) == 0x0C, "FaderData layout");
-static_assert(offsetof(FaderData, unk10) == 0x10, "FaderData layout");
-static_assert(offsetof(FaderData, unk18) == 0x18, "FaderData layout");
+static_assert(offsetof(FaderData, fadeDoneCallback) == 0x10, "FaderData layout");
+static_assert(offsetof(FaderData, depthPriority) == 0x18, "FaderData layout");
 static_assert(offsetof(FaderData, pad19) == 0x19, "FaderData layout");
 static_assert(offsetof(FaderData, pad1A) == 0x1A, "FaderData layout");
 static_assert(offsetof(FaderData, minDuration) == 0x1C, "FaderData layout");
 static_assert(offsetof(FaderData, fadeDuration) == 0x20, "FaderData layout");
 static_assert(offsetof(FaderData, isFadingOut) == 0x24, "FaderData layout");
 static_assert(offsetof(FaderData, isBlack) == 0x25, "FaderData layout");
-static_assert(offsetof(FaderData, unk26) == 0x26, "FaderData layout");
+static_assert(offsetof(FaderData, keepsMenuOpen) == 0x26, "FaderData layout");
 static_assert(offsetof(FaderData, pausesGame) == 0x27, "FaderData layout");

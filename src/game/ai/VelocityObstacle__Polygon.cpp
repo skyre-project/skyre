@@ -250,9 +250,9 @@ long long VelocityObstacle__Polygon::Write(void* sink__p) {
     ret = vf20(sink, self->unk98);
     for (idx = 0; idx < self->unk98; ++idx) {
         // Inline buffer when the flag at +0x18 is negative, otherwise a heap pointer at +0x20.
-        float* triples = (self->unk18 < 0)  // src: GUESS (medium)
-                             ? (float*)&self->unk20
-                             : (float*)self->unk20;
+        float* triples = (self->vertices < 0)  // src: GUESS (medium)
+                             ? (float*)&self->vertexData
+                             : (float*)self->vertexData;
         vf8(sink, triples[idx * 3]);
         vf8(sink, triples[idx * 3 + 1]);
         ret = vf8(sink, triples[idx * 3 + 2]);
@@ -281,13 +281,13 @@ long long VelocityObstacle__Polygon::Read(char* archive /* src: GUESS (medium) *
     index = 0;
     count = 0;
     (*(void (**)(void*, void*))(*(char**)archive + 0x20))(archive, &count);
-    status = BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_120_SetSize(&obj->unk18, count);  // src: GUESS (low)
+    status = BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_120_SetSize(&obj->vertices, count);  // src: GUESS (low)
     if (count) {
         do {
             // Array is inline when the flag at +0x18 is non-negative, otherwise it is heap-pointed.
-            base = (char*)&obj->unk20;
-            if (obj->unk18 >= 0)
-                base = obj->unk20;
+            base = (char*)&obj->vertexData;
+            if (obj->vertices >= 0)
+                base = obj->vertexData;
             elem = (Struct_1412477d0_elem*)(base + 12 * index);
             (*(void (**)(void*, void*))(*(char**)archive + 8))(archive, elem);
             (*(void (**)(void*, void*))(*(char**)archive + 8))(archive, &elem->unk04);

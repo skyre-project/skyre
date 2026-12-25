@@ -141,9 +141,9 @@ extern "C" void sub_140957720(MagicMenuAddActiveEffectVisitor* a1) {
     MagicMenuAddActiveEffectVisitor* self = a1;
     TableEntry32* it = nullptr;
     TableEntry32* end = nullptr;
-    TableEntry32* table = (TableEntry32*)a1->unk50.entries;
+    TableEntry32* table = (TableEntry32*)a1->effectsByCard.entries;
     if (table) {
-        end = table + a1->unk50.capacity;
+        end = table + a1->effectsByCard.capacity;
         bool found = false;
         it = table;
         while (it < end) {
@@ -161,8 +161,8 @@ extern "C" void sub_140957720(MagicMenuAddActiveEffectVisitor* a1) {
     uint64_t curKey = 0;
 
     while (true) {
-        TableEntry32* curTable = (TableEntry32*)self->unk50.entries;
-        TableEntry32* curEnd = curTable ? (curTable + self->unk50.capacity) : nullptr;
+        TableEntry32* curTable = (TableEntry32*)self->effectsByCard.entries;
+        TableEntry32* curEnd = curTable ? (curTable + self->effectsByCard.capacity) : nullptr;
         if (it == curEnd)
             break;
 
@@ -174,7 +174,7 @@ extern "C" void sub_140957720(MagicMenuAddActiveEffectVisitor* a1) {
 
         unsigned int hash = 0;
         BSCRC32_CRC_8Bytes(&hash, curKey);
-        TableEntry32* mapEntries = (TableEntry32*)self->unk48;
+        TableEntry32* mapEntries = (TableEntry32*)self->cardsBySpellEntries;
         bool hasMatch = false;
         if (mapEntries) {
             TableEntry32* slot = &mapEntries[hash & (self->unk2C - 1)];
@@ -186,7 +186,7 @@ extern "C" void sub_140957720(MagicMenuAddActiveEffectVisitor* a1) {
                         break;
                     }
                     slot = slot->next;
-                    if (slot == (TableEntry32*)self->unk38)
+                    if (slot == (TableEntry32*)self->cardsBySpellSentinel)
                         break;
                 }
             }
@@ -297,9 +297,9 @@ extern "C" void sub_140957720(MagicMenuAddActiveEffectVisitor* a1) {
 
     TableEntry32* it2 = nullptr;
     TableEntry32* end2 = nullptr;
-    TableEntry32* table2 = (TableEntry32*)self->unk50.entries;
+    TableEntry32* table2 = (TableEntry32*)self->effectsByCard.entries;
     if (table2) {
-        end2 = table2 + self->unk50.capacity;
+        end2 = table2 + self->effectsByCard.capacity;
         bool found = false;
         it2 = table2;
         while (it2 < end2) {
@@ -317,8 +317,8 @@ extern "C" void sub_140957720(MagicMenuAddActiveEffectVisitor* a1) {
     MagicMenuAddActiveEffectVisitor* formData = self;
 
     while (true) {
-        TableEntry32* curTable = (TableEntry32*)self->unk50.entries;
-        TableEntry32* curEnd = curTable ? (curTable + self->unk50.capacity) : nullptr;
+        TableEntry32* curTable = (TableEntry32*)self->effectsByCard.entries;
+        TableEntry32* curEnd = curTable ? (curTable + self->effectsByCard.capacity) : nullptr;
         if (it2 == curEnd)
             break;
 
@@ -330,7 +330,7 @@ extern "C" void sub_140957720(MagicMenuAddActiveEffectVisitor* a1) {
         }
 
         if (itemData->unk58 != 0) {
-            unsigned int formId = formData->unk08.pad0C;
+            unsigned int formId = formData->effectDescription.pad0C;
             unsigned int hash = 0;
             BSCRC32_CRC_4Bytes(&hash, formId);
             bool foundInVisitor = false;

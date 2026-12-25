@@ -418,7 +418,7 @@ void AIProcess::LoadGame(Actor* a2, BGSLoadGameBuffer* a3) {
 
     int id2 = 0;
     a3->ReadTag3(&id2);
-    *(void**)&this->unk120 = RTDynamicCast_a97da(TESForm_GetFormByNumericID(id2), 0, desc_1420db9f8, desc_1420dc358, 0);
+    *(void**)&this->targetFormList = RTDynamicCast_a97da(TESForm_GetFormByNumericID(id2), 0, desc_1420db9f8, desc_1420dc358, 0);
 
     unsigned count1 = a3->ReadVarCount();
     if (count1) {

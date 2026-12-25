@@ -263,9 +263,9 @@ void BGSCameraShot::Destruct() {
     (((Struct_1403189e0_a0*)this)->unk48) = BGSCameraShot_vftable_TESImageSpaceModifiableForm;
     release_zero((char*)&this->locationNode);
     release_zero((char*)&this->targetNode);
-    this->unk98 = BSUntypedPointerHandle_16_10_hNull;
+    this->targetRefHandle = BSUntypedPointerHandle_16_10_hNull;
     release_zero((char*)&this->avObject);
-    this->unkB1 = false;
+    this->isCameraTooClose = false;
     release_zero((char*)&this->cameraNode);
     // cameraHandle holds a pointer that is released once, then cleared before the tail calls
     Struct_140152b50* cameraHandlePtr = (Struct_140152b50*)*(char**)&this->cameraHandle;  // src: GUESS (low)
@@ -404,7 +404,7 @@ long long BGSCameraShot::InitCamera(TESObjectREFR* targetRef /* src: GUESS (medi
             v15 = (char*)self_->cameraNode;
         }
         NiAVObject_Update((void**)v15, &v41);
-        if (self_->unkB0 == 0xFF) {
+        if (self_->hasAnimatedRotation == 0xFF) {
             v17 = self_->cameraNode->GetController(NiSingleInterpController_ms_RTTI);
             if (v17) {
                 v18 = (char*)v17->GetInterpolator(0);
@@ -429,9 +429,9 @@ long long BGSCameraShot::InitCamera(TESObjectREFR* targetRef /* src: GUESS (medi
                 L39:
                     v24 = (NiDynamicCast(NiPathInterpolator_ms_RTTI, v19) == 0);
                 }
-                if (!v24) self_->unkB0 = 1;
+                if (!v24) self_->hasAnimatedRotation = 1;
             L42:
-                if (self_->unkB0 == 0xFF) self_->unkB0 = 0;
+                if (self_->hasAnimatedRotation == 0xFF) self_->hasAnimatedRotation = 0;
             }
         }
     }
@@ -442,7 +442,7 @@ long long BGSCameraShot::InitCamera(TESObjectREFR* targetRef /* src: GUESS (medi
     } else {
         v25 = BSUntypedPointerHandle_16_10_hNull;
     }
-    self_->unk98 = v25;
+    self_->targetRefHandle = v25;
 
     if (!mode) {
         g_BGSCameraShot_flag = 1;
@@ -693,11 +693,11 @@ void BGSCameraShot::Update(float time) {
     NiAVObject_Update((void**)this->cameraNode, &update);
     LastPlace() = this->cameraNode->local.translate;
     clib::NiPoint3 place = LastPlace();
-    const bool isTooNear = this->unkB1;
+    const bool isTooNear = this->isCameraTooClose;
     if (isTooNear && !g_pPlayer->IsDead(false)) {
         PlayerCamera_Set1stPerson(PlayerCamera_pInstance);
     } else {
-        const ReferencePointer subject(this->unk98);
+        const ReferencePointer subject(this->targetRefHandle);
         TurnWithSubject(this, subject.p, place);
         if (const NiAVObject* const node = (const NiAVObject*)this->locationNode) {
             const bool isFirstStep = IsOrigin(DollyStart());
@@ -714,7 +714,7 @@ void BGSCameraShot::Update(float time) {
 
     const clib::NiPoint3 target = TargetOf(this);
     float x = 0.0f, y = 0.0f, z = 0.0f;
-    if (this->unkB0 == 1 && this->cameraNode) NiMatrix3_ToEulerAnglesXYZ((float*)&this->cameraNode->local, &x, &y, &z);
+    if (this->hasAnimatedRotation == 1 && this->cameraNode) NiMatrix3_ToEulerAnglesXYZ((float*)&this->cameraNode->local, &x, &y, &z);
     SetCameraAngles(PlayerCamera_pInstance, x, y, z);
-    if (Distance(target, place) <= fVATSCameraCutAwayDistance) this->unkB1 = true;
+    if (Distance(target, place) <= fVATSCameraCutAwayDistance) this->isCameraTooClose = true;
 }

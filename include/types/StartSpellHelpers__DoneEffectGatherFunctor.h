@@ -34,4 +34,4 @@ struct StartSpellHelpers__DoneEffectGatherFunctor : public StartSpellHelpers__Ef
 };
 
 static_assert(sizeof(StartSpellHelpers__DoneEffectGatherFunctor) == 0x20, "StartSpellHelpers__DoneEffectGatherFunctor layout");
-static_assert(offsetof(StartSpellHelpers__DoneEffectGatherFunctor, unk08) == 0x08, "StartSpellHelpers__DoneEffectGatherFunctor layout");
+static_assert(offsetof(StartSpellHelpers__DoneEffectGatherFunctor, gatheredEffects) == 0x08, "StartSpellHelpers__DoneEffectGatherFunctor layout");

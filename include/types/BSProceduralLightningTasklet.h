@@ -32,7 +32,7 @@ struct BSProceduralLightningTasklet : public BSWin32TaskletData {
 
     // flat union member was: const BSProceduralLightningTasklet_vtbl* vtbl; // classhdr: vtable access
 
-    uint64_t unk28;                           // 28  std::uint64_t
+    uint64_t boltInstance;                    // 28  std::uint64_t  // src: GUESS (confidence: high) (passed to Lightning::CreateInstance and Process as the instance being built)
     uint64_t unk30;                           // 30  std::uint64_t
     uint64_t unk38;                           // 38  std::uint64_t
     uint64_t unk40;                           // 40  std::uint64_t
@@ -41,9 +41,9 @@ struct BSProceduralLightningTasklet : public BSWin32TaskletData {
     uint64_t unk58;                           // 58  std::uint64_t
     uint64_t unk60;                           // 60  std::uint64_t
     clib::BSTArray<void> unk68;               // 68  BSTArray<void>
-    void* unk80;                              // 80
-    uint64_t unk88;                           // 88  std::uint64_t
-    uint64_t unk90;                           // 90  std::uint64_t
+    void* boltShape;                          // 80  // src: GUESS (confidence: high) (refcounted dynamic tri shape that Process creates from the finished bolt)
+    uint64_t generationParams;                // 88  std::uint64_t  // src: GUESS (confidence: high) (first argument of Lightning::CreateInstance, copied from the controller)
+    uint64_t processParams;                   // 90  std::uint64_t  // src: GUESS (confidence: high) (first argument of Lightning::Process, copied from the controller)
     uint64_t unk98;                           // 98  std::uint64_t
     uint64_t unkA0;                           // A0  std::uint64_t
     uint64_t unkA8;                           // A8  std::uint64_t
@@ -60,7 +60,7 @@ static_assert(offsetof(BSProceduralLightningTasklet, groupData) == 0x10, "BSProc
 static_assert(offsetof(BSProceduralLightningTasklet, runOnStartup) == 0x18, "BSProceduralLightningTasklet layout");
 static_assert(offsetof(BSProceduralLightningTasklet, taskLock) == 0x1C, "BSProceduralLightningTasklet layout");
 static_assert(offsetof(BSProceduralLightningTasklet, link) == 0x20, "BSProceduralLightningTasklet layout");
-static_assert(offsetof(BSProceduralLightningTasklet, unk28) == 0x28, "BSProceduralLightningTasklet layout");
+static_assert(offsetof(BSProceduralLightningTasklet, boltInstance) == 0x28, "BSProceduralLightningTasklet layout");
 static_assert(offsetof(BSProceduralLightningTasklet, unk30) == 0x30, "BSProceduralLightningTasklet layout");
 static_assert(offsetof(BSProceduralLightningTasklet, unk38) == 0x38, "BSProceduralLightningTasklet layout");
 static_assert(offsetof(BSProceduralLightningTasklet, unk40) == 0x40, "BSProceduralLightningTasklet layout");
@@ -69,9 +69,9 @@ static_assert(offsetof(BSProceduralLightningTasklet, unk50) == 0x50, "BSProcedur
 static_assert(offsetof(BSProceduralLightningTasklet, unk58) == 0x58, "BSProceduralLightningTasklet layout");
 static_assert(offsetof(BSProceduralLightningTasklet, unk60) == 0x60, "BSProceduralLightningTasklet layout");
 static_assert(offsetof(BSProceduralLightningTasklet, unk68) == 0x68, "BSProceduralLightningTasklet layout");
-static_assert(offsetof(BSProceduralLightningTasklet, unk80) == 0x80, "BSProceduralLightningTasklet layout");
-static_assert(offsetof(BSProceduralLightningTasklet, unk88) == 0x88, "BSProceduralLightningTasklet layout");
-static_assert(offsetof(BSProceduralLightningTasklet, unk90) == 0x90, "BSProceduralLightningTasklet layout");
+static_assert(offsetof(BSProceduralLightningTasklet, boltShape) == 0x80, "BSProceduralLightningTasklet layout");
+static_assert(offsetof(BSProceduralLightningTasklet, generationParams) == 0x88, "BSProceduralLightningTasklet layout");
+static_assert(offsetof(BSProceduralLightningTasklet, processParams) == 0x90, "BSProceduralLightningTasklet layout");
 static_assert(offsetof(BSProceduralLightningTasklet, unk98) == 0x98, "BSProceduralLightningTasklet layout");
 static_assert(offsetof(BSProceduralLightningTasklet, unkA0) == 0xA0, "BSProceduralLightningTasklet layout");
 static_assert(offsetof(BSProceduralLightningTasklet, unkA8) == 0xA8, "BSProceduralLightningTasklet layout");

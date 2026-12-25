@@ -81,7 +81,7 @@ BSEventNotifyControl ConsoleHotkeyManager::ProcessEvent(void* listHead__p) {
         return BSEventNotifyControl::kContinue;
     if (((Struct_14090df60_DAT_14219e5c0*)UI_pInstance)->unk160 > 0)
         return BSEventNotifyControl::kContinue;
-    if (ControlMap_pInstance->unk128 > 0)
+    if (ControlMap_pInstance->textInputCount > 0)
         return BSEventNotifyControl::kContinue;
     Struct_14090df60_flaggedNode* nodeHead = (Struct_14090df60_flaggedNode*)listHead->unk00;  // src: GUESS (medium)
     Struct_14090df60_flaggedNode* scanNode = nodeHead;  // src: GUESS (medium)

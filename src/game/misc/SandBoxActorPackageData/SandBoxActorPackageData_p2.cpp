@@ -1213,7 +1213,7 @@ char SandBoxActorPackageData::EvaluateReferenceforUse(TESObjectREFR* visitor /* 
                                 NiAVObject* node3D = ref->Get3D2();  // src: GUESS (medium) 3D node of the reference
                                 if (node3D) {
                                     BSFurnitureMarkerNode* furnMarker = BSFurnitureMarkerNode_FindBSFurnitureMarkerNode((char*)node3D);  // src: GUESS (medium) furniture marker on the 3D node
-                                    if (furnMarker && furnMarker->unk28 != 0) {
+                                    if (furnMarker && furnMarker->markerCount != 0) {
                                         TESFurniture* baseForm = (TESFurniture*)(*(char**)&ref->data.objectReference);  // src: GUESS (low) base form of the reference
                                         if (test_bit8(ownerData->unk2A, 1) &&
                                             TESFurniture_CanSleepOn(baseForm) &&

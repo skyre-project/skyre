@@ -57,10 +57,10 @@ unsigned long long BGSPackageFlagOverrides::Load(TESFile* self) {
     }
     self->NextChunk();
     // Output layout: d0, d1, w0, w1, b (13 bytes)
-    out->unk00 = blk.d0;
-    out->unk04 = blk.d1;
-    out->unk08 = blk.w0;
-    out->unk0A = blk.w1;
+    out->flagsToSet = blk.d0;
+    out->flagsToClear = blk.d1;
+    out->secondaryFlagsToSet = blk.w0;
+    out->secondaryFlagsToClear = blk.w1;
     out->preferredSpeed = blk.b;
     return blk.b;
 }
@@ -84,10 +84,10 @@ __int64 BGSPackageFlagOverrides::Load_DEPRECATED(TESFile* file /* src: GUESS (hi
     }
     // SeekNextSubrecord
     file->NextChunk();
-    outRecord->unk00 = buf.a;
-    outRecord->unk04 = buf.b;
-    outRecord->unk08 = buf.c;
-    outRecord->unk0A = buf.d;
+    outRecord->flagsToSet = buf.a;
+    outRecord->flagsToClear = buf.b;
+    outRecord->secondaryFlagsToSet = buf.c;
+    outRecord->secondaryFlagsToClear = buf.d;
     outRecord->preferredSpeed = 2;
     return buf.d;
 }

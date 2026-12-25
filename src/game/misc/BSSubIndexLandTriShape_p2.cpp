@@ -24,7 +24,7 @@ void BSSubIndexLandTriShape::CopyTo(BSSubIndexLandTriShape* other /* src: GUESS 
     }
     if (this->segmentData) {
         other->numSegments = this->numSegments;
-        other->unk170 = this->unk170;
+        other->needsSegmentUpdate = this->needsSegmentUpdate;
         unsigned long long cnt = this->numSegments;  // src: GUESS (medium)
         u64 allocSize = 0x14ULL * cnt;  // src: GUESS (medium)
         if (cnt > 0x0CCCCCCCULL) allocSize = 0xFFFFFFFFFFFFFFFFULL;

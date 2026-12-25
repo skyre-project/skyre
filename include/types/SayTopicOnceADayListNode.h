@@ -12,10 +12,10 @@
 struct SayTopicOnceADayNode;
 
 struct SayTopicOnceADayListNode {
-    void* unk00;                              // 00
-    SayTopicOnceADayNode* unk08;              // 08
+    void* item;                               // 00  // src: GUESS (confidence: high) (list payload; the destructor walks the list until it is null)
+    SayTopicOnceADayNode* next;               // 08  // src: GUESS (confidence: high) (next node, whose two fields are moved into the head when removing)
 };
 
 static_assert(sizeof(SayTopicOnceADayListNode) == 0x10, "SayTopicOnceADayListNode layout");
-static_assert(offsetof(SayTopicOnceADayListNode, unk00) == 0x00, "SayTopicOnceADayListNode layout");
-static_assert(offsetof(SayTopicOnceADayListNode, unk08) == 0x08, "SayTopicOnceADayListNode layout");
+static_assert(offsetof(SayTopicOnceADayListNode, item) == 0x00, "SayTopicOnceADayListNode layout");
+static_assert(offsetof(SayTopicOnceADayListNode, next) == 0x08, "SayTopicOnceADayListNode layout");

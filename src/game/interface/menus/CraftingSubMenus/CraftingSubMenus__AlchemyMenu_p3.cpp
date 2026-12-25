@@ -217,10 +217,10 @@ void CraftingSubMenus__AlchemyMenu::UpdatePotion() {
     SKD_FN(1409278f0);
     TESForm* v2 = nullptr;  // src: GUESS (medium) created potion
     PotionPtr v44;  // src: GUESS (medium)
-    if (this->unk130 >= 2u) {
+    if (this->selectedIndexCount >= 2u) {
         ScrapArr arr1;
         unsigned int i = 0;
-        if (this->unk130 != 0) {
+        if (this->selectedIndexCount != 0) {
             do {
                 char* idxBase = (char*)&((Struct_1409278f0_this*)this)->unk120;
                 if ((*(int*)&this->selectedIndexes) >= 0)
@@ -287,7 +287,7 @@ void CraftingSubMenus__AlchemyMenu::UpdatePotion() {
                     } while (j < entry->unk68);
                 }
                 ++i;
-            } while (i < this->unk130);
+            } while (i < this->selectedIndexCount);
         }
         sub_140923da0(&this->potionCreationData, &arr1.alloc);
         HeapArr arr2;

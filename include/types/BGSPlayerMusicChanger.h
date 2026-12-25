@@ -29,7 +29,7 @@ struct BGSPlayerMusicChanger {
     // flat union member was: const BGSPlayerMusicChanger_vtbl* vtbl;       // classhdr: vtable access
 
     void* __vftable_BSTEventSink;             // 08
-    clib::BSTArray<void> unk10;               // 10  BSTArray<void>
+    clib::BSTArray<void> musicEventSource;    // 10  BSTArray<void>  // src: GUESS (confidence: medium) (event source that sends music type add and remove notifications)
     unsigned char _pad_28[0x40];
     TESObjectREFR* player;                    // 68  (retail code: TESObjectREFR)  // src: FO4_PDB +0x68 (old: unk68)
     BGSMusicType* lastCellMusic;              // 70  (retail code: BGSMusicType)  // src: FO4_PDB +0x70 (old: unk70)
@@ -46,6 +46,6 @@ struct BGSPlayerMusicChanger {
 
 static_assert(sizeof(BGSPlayerMusicChanger) == 0x78, "BGSPlayerMusicChanger layout");
 static_assert(offsetof(BGSPlayerMusicChanger, __vftable_BSTEventSink) == 0x08, "BGSPlayerMusicChanger layout");
-static_assert(offsetof(BGSPlayerMusicChanger, unk10) == 0x10, "BGSPlayerMusicChanger layout");
+static_assert(offsetof(BGSPlayerMusicChanger, musicEventSource) == 0x10, "BGSPlayerMusicChanger layout");
 static_assert(offsetof(BGSPlayerMusicChanger, player) == 0x68, "BGSPlayerMusicChanger layout");
 static_assert(offsetof(BGSPlayerMusicChanger, lastCellMusic) == 0x70, "BGSPlayerMusicChanger layout");

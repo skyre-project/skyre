@@ -97,7 +97,7 @@ BGSProcedureAcquireExecState* BGSProcedureAcquireExecState::Construct() {
     this->unk38 = 0;
     packageDataRef->unk00 = BGSPackageDataPointerTemplate_IAITarget_PackageTarget_RefkPackageDataRef2TypeName_vftable;
     *(void**)&this->unk30 = BGSPackageDataPointerTemplate_IAITarget_PackageTarget_RefkPackageDataRef2TypeName_vftable_IPackageData;
-    this->unk40 = nullptr;
+    this->packageTarget = nullptr;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     Opaque_14045e110_allocated* allocated = (Opaque_14045e110_allocated*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium)
@@ -192,7 +192,7 @@ void BGSProcedureAcquireExecState::LoadGame(BGSLoadGameBuffer* stream /* src: GU
 // sub_14045e970  name: BGSProcedureAcquireExecState::InitLoadGame  // src: LE_MAP (?InitLoadGame@BGSProcedureAcquireExecState@@UAEXPAVBGSLoadFormBuffer@@@Z, matched by vtable slot 0x8 of BGSProcedureAcquireExecState)
 void BGSProcedureAcquireExecState::InitLoadGame() {
     SKD_FN(14045e970);
-    char* handle = (char*)this->unk40;  // src: GUESS (medium)
+    char* handle = (char*)this->packageTarget;  // src: GUESS (medium)
     PackageTarget_SetTargType(handle, 0);
     int value = this->acquireRefHandle;  // src: GUESS (medium)
     PackageTarget_SetTargReferenceHandle(handle, (char*)&value);

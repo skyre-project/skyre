@@ -21,12 +21,12 @@ extern "C" BSScriptPoolEntry* sub_141490310(Struct_141490200* pool /* src: GUESS
     if (node) {
         pool->unk18 = node->next;
         node->next = 0;
-        node->unk68 = 0;
+        node->keyCount = 0;
         return node;  // src: GUESS (low)
     }
     BSScriptPoolEntry* entry = (BSScriptPoolEntry*)((char* (*)(char*, char*))AllocateFromScrapHeap)((char*)pool, (char*)0x80);  // src: GUESS (medium) refilled block
     *(unsigned int*)&pool->unk0C += 6;
     entry->next = 0;
-    entry->unk68 = 0;
+    entry->keyCount = 0;
     return entry;  // src: GUESS (low)
 }

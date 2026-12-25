@@ -84,7 +84,7 @@ struct BGSProcedureFollowTo : public BGSProcedureTyped {
 
 static_assert(sizeof(BGSProcedureFollowTo) == 0x40, "BGSProcedureFollowTo layout");
 static_assert(offsetof(BGSProcedureFollowTo, parameters) == 0x08, "BGSProcedureFollowTo layout");
-static_assert(offsetof(BGSProcedureFollowTo, unk20) == 0x20, "BGSProcedureFollowTo layout");
+static_assert(offsetof(BGSProcedureFollowTo, parametersArePointers) == 0x20, "BGSProcedureFollowTo layout");
 static_assert(offsetof(BGSProcedureFollowTo, flags) == 0x28, "BGSProcedureFollowTo layout");
 static_assert(offsetof(BGSProcedureFollowTo, flagOverrides) == 0x30, "BGSProcedureFollowTo layout");
 static_assert(offsetof(BGSProcedureFollowTo, protectLeader) == 0x38, "BGSProcedureFollowTo layout");

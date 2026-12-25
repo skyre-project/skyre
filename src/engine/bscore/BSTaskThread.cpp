@@ -10,7 +10,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 // sub_14019e7c0  name: BSTaskThread::Signal  // src: GUESS (confidence: medium) (sets unk60 flag, then releases semaphore at +0x58)
 int BSTaskThread::Signal() {
     SKD_FN(14019e7c0);
-    this->unk60 = 1;
+    this->isStopRequested = 1;
     SignalWorkerThread_At50(this);
     // handle at +0x58 is not covered by the header layout, so it is read by raw offset
     return ReleaseSemaphore(this->semaphoreHandle, 1, nullptr);

@@ -207,8 +207,8 @@ char BGSScenePhase::StartPhase(BGSScene* scene /* src: GUESS (medium) */, int mo
             int formIdCb = scene->formID;  // src: GUESS (low)
             callback->_refCount = 0;
             *(void**)callback = ScenePhaseResultsCallBack_vftable;
-            callback->unk10 = formIdCb;
-            callback->unk14 = mode;
+            callback->sceneFormID = formIdCb;
+            callback->phaseIndex = mode;
         } else {
             callback = 0;
         }
@@ -278,8 +278,8 @@ char BGSScenePhase::EndPhase(BGSScene* scene /* src: GUESS (medium) */, int phas
             formId = scene->formID;
             callback->_refCount = 0;
             *(void**)callback = ScenePhaseResultsCallBack_vftable;
-            callback->unk10 = formId;
-            callback->unk14 = phaseIndex;
+            callback->sceneFormID = formId;
+            callback->phaseIndex = phaseIndex;
         } else {
             callback = 0;
         }

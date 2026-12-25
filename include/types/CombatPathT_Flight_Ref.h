@@ -42,7 +42,7 @@ struct CombatPathT_Flight_Ref : public CombatPathT {
 
     // flat union member was: const CombatPathT_Flight_Ref_vtbl* vtbl;      // classhdr: vtable access
 
-    uint32_t unk48;                           // 48  std::uint32_t
+    uint32_t destination;                     // 48  std::uint32_t  // src: GUESS (confidence: high) (passed to CombatPathDestinationRef LoadGame and Update)
     unsigned char _pad_4C[0x20];
     float unk6C;                              // 6C
     float unk70;                              // 70
@@ -68,6 +68,6 @@ static_assert(offsetof(CombatPathT_Flight_Ref, pathController) == 0x30, "CombatP
 static_assert(offsetof(CombatPathT_Flight_Ref, request) == 0x38, "CombatPathT_Flight_Ref layout");
 static_assert(offsetof(CombatPathT_Flight_Ref, unk40) == 0x40, "CombatPathT_Flight_Ref layout");
 static_assert(offsetof(CombatPathT_Flight_Ref, unk44) == 0x44, "CombatPathT_Flight_Ref layout");
-static_assert(offsetof(CombatPathT_Flight_Ref, unk48) == 0x48, "CombatPathT_Flight_Ref layout");
+static_assert(offsetof(CombatPathT_Flight_Ref, destination) == 0x48, "CombatPathT_Flight_Ref layout");
 static_assert(offsetof(CombatPathT_Flight_Ref, unk6C) == 0x6C, "CombatPathT_Flight_Ref layout");
 static_assert(offsetof(CombatPathT_Flight_Ref, unk70) == 0x70, "CombatPathT_Flight_Ref layout");

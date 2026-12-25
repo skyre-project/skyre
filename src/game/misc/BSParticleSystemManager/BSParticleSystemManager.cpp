@@ -616,8 +616,8 @@ void* BSParticleSystemManager::CreateClone(NiCloningProcess* ctx /* src: GUESS (
     if (inst) {
         NiNode_Ctor((Node*)raw, 0);  // base ctor
         *(void**)inst = BSParticleSystemManager_vftable;  // install vtable
-        BSTArrayHeapAllocator_ctor((char*)&inst->unk128);  // src: GUESS (low)
-        BSTArrayBase_ctor((char*)&inst->unk128.size);  // src: GUESS (low)
+        BSTArrayHeapAllocator_ctor((char*)&inst->addQueue);  // src: GUESS (low)
+        BSTArrayBase_ctor((char*)&inst->addQueue.size);  // src: GUESS (low)
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         Struct_140fef310_slot* slot = (Struct_140fef310_slot*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 8, 0, false);  // src: GUESS (medium) 8-byte side allocation
@@ -626,7 +626,7 @@ void* BSParticleSystemManager::CreateClone(NiCloningProcess* ctx /* src: GUESS (
             slot->unk00 = 0;
         else
             slotOut = nullptr;
-        *(void**)&inst->unk140 = slotOut;
+        *(void**)&inst->taskGroup = slotOut;
         BSWin32TaskletManager* helper = (BSWin32TaskletManager*)BSTaskletManager_QInstance();  // src: GUESS (low) singleton lookup
         BSTaskletManager_CreateTaskGroup(helper, (void**)slotOut);
     } else {
@@ -642,7 +642,7 @@ BSParticleSystemManager* BSParticleSystemManager::Construct() {
     SKD_FN(140fef480);
     NiNode_Ctor((Node*)this, 0);
     *(void**)this = BSParticleSystemManager_vftable;
-    Struct_140fef480_subobj* subobj = (Struct_140fef480_subobj*)&this->unk128;  // src: GUESS (medium) inline sub-object at +0x128, no header member
+    Struct_140fef480_subobj* subobj = (Struct_140fef480_subobj*)&this->addQueue;  // src: GUESS (medium) inline sub-object at +0x128, no header member
     BSTArrayHeapAllocator_ctor((char*)subobj);
     BSTArrayBase_ctor((char*)&subobj->unk10);
     if (MemoryManager_Instance_uiinitFence != 2)
@@ -652,7 +652,7 @@ BSParticleSystemManager* BSParticleSystemManager::Construct() {
         *alloc = 0;
     else
         alloc = 0;
-    *(void***)&this->unk140 = alloc;
+    *(void***)&this->taskGroup = alloc;
     BSWin32TaskletManager* randomSingleton = (BSWin32TaskletManager*)BSTaskletManager_QInstance();  // src: GUESS (high) GetRandomGeneratorSingleton
     BSTaskletManager_CreateTaskGroup(randomSingleton, alloc);
     return this;
@@ -663,12 +663,12 @@ BSParticleSystemManager* BSParticleSystemManager::Construct() {
 void BSParticleSystemManager::Destruct() {
     SKD_FN(140fef550);
     BaseGuard bg{(Node*)this};  // src: GUESS (medium)
-    ArrGuard ag{(void**)&this->unk128};  // src: GUESS (medium)
+    ArrGuard ag{(void**)&this->addQueue};  // src: GUESS (medium)
 
     // Vtable is reset first so the owned-array cleanup below runs against the base class state.
     *(void**)this = vtbl_141a6f430;
-    void** arr = (void**)&this->unk128;  // src: GUESS (medium)
-    uint32_t count = this->unk128.size;  // src: GUESS (medium)
+    void** arr = (void**)&this->addQueue;  // src: GUESS (medium)
+    uint32_t count = this->addQueue.size;  // src: GUESS (medium)
     char** begin = count ? (char**)*arr : nullptr;  // src: GUESS (medium)
     char** data = (char**)*arr;  // src: GUESS (medium)
     char** end = count ? (data + count) : nullptr;  // src: GUESS (medium)
@@ -682,11 +682,11 @@ void BSParticleSystemManager::Destruct() {
     }
     if (data) {
         BSTArrayHeapAllocator_Deallocate(arr);
-        this->unk128.size = 0;
+        this->addQueue.size = 0;
     }
     BSWin32TaskletManager* manager = (BSWin32TaskletManager*)BSTaskletManager_QInstance();  // src: GUESS (low)
-    BSTaskletManager_DestroyTaskGroup(manager, (Struct_140ec3aa0*)this->unk140, 0);
-    Struct_140fef310* holder140 = this->unk140;  // src: GUESS (low)
+    BSTaskletManager_DestroyTaskGroup(manager, (Struct_140ec3aa0*)this->taskGroup, 0);
+    Struct_140fef310* holder140 = this->taskGroup;  // src: GUESS (low)
     if (holder140)
         SizedDelete(holder140, 8);
 }
@@ -821,11 +821,11 @@ void BSParticleSystemManager::FlushAddQueue() {
     SKD_FN(140fefda0);
     SpinLockGuard lockGuard(&AddQueueLock);
 
-    int idx = (int)this->unk128.size - 1;
+    int idx = (int)this->addQueue.size - 1;
     if (idx >= 0) {
         intptr_t offset = (intptr_t)idx * 8;
         do {
-            Entry* entry = *(Entry**)((char*)this->unk128.data + offset);
+            Entry* entry = *(Entry**)((char*)this->addQueue.data + offset);
             Struct_140fefda0_h* h = (Struct_140fefda0_h*)entry->handle;
             if (h && (((h->unk0C & 0x70000000u) + 0xD0000000u) & 0xEFFFFFFFu) == 0) {
                 BSMasterParticleSystem* target = (BSMasterParticleSystem*)((Struct_140fefda0_handle*)entry->handle)->unk28;
@@ -877,14 +877,14 @@ void BSParticleSystemManager::FlushAddQueue() {
 
                 delete entry;
 
-                uint32_t total = this->unk128.size;
+                uint32_t total = this->addQueue.size;
                 uint32_t rem = total - idx - 1;
                 uint32_t moveCount = 1;
                 if (rem < 1) {
                     moveCount = rem;
                 }
-                BSTArrayBase_MoveItems(&this->unk128.size, (char*)this->unk128.data, idx, total - moveCount, moveCount, 8);
-                --this->unk128.size;
+                BSTArrayBase_MoveItems(&this->addQueue.size, (char*)this->addQueue.data, idx, total - moveCount, moveCount, 8);
+                --this->addQueue.size;
             }
             offset -= 8;
             --idx;
@@ -929,12 +929,12 @@ __int64 BSParticleSystemManager::QueueMPS(Struct_140ff0110* ownedPtr /* src: GUE
         Sleep(0);
     _mm_mfence();
     allocArgs[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-    allocArgs[1] = &this->unk128;
-    unsigned index = BSTArrayBase_AddUninitialized(&this->unk128.size, (IAllocatorFunctor*)allocArgs,  // src: GUESS (low)
-                                                   this->unk128.capacity, 8);
+    allocArgs[1] = &this->addQueue;
+    unsigned index = BSTArrayBase_AddUninitialized(&this->addQueue.size, (IAllocatorFunctor*)allocArgs,  // src: GUESS (low)
+                                                   this->addQueue.capacity, 8);
     s64 returnIndex = index;  // src: GUESS (low)
     if (index != 0xFFFFFFFFu) {
-        ((void**)this->unk128.data)[index] = record;
+        ((void**)this->addQueue.data)[index] = record;
     }
     // Release the global lock.
     AddQueueLock = 0;
@@ -983,10 +983,10 @@ void BSParticleSystemManager::AddEmitter(unsigned int id /* src: GUESS (medium) 
     if (target) {
         ((void (*)(BSMasterParticleSystem* self, NiAVObject* obj))BSMasterParticleSystem_AddEmitterObj)(target, obj);
     } else {
-        unsigned int count = this->unk128.size;  // src: GUESS (medium) queue entry count
+        unsigned int count = this->addQueue.size;  // src: GUESS (medium) queue entry count
         if (count > 0) {
             unsigned int i = 0;  // src: GUESS (high) loop index
-            char** list = (char**)this->unk128.data;  // src: GUESS (medium) queue entry array
+            char** list = (char**)this->addQueue.data;  // src: GUESS (medium) queue entry array
             Struct_140fef9d0_entry* entry;  // src: GUESS (medium) queue entry matching id
             while (true) {
                 entry = (Struct_140fef9d0_entry*)list[i];

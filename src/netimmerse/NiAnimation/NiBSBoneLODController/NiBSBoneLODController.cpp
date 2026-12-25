@@ -243,26 +243,26 @@ void NiBSBoneLODController::LoadBinary(NiStream* stream /* src: GUESS (medium) *
     for (unsigned int i = 0; i < outerCount; ++i) {
         InnerArray* arr = new InnerArray();  // src: GUESS (medium)
 
-        if (i >= this->unk50.capacity) {
-            NiBSBoneLODController_ResizeBoneArray((char*)&this->unk50, i + this->unk50.growthSize);
+        if (i >= this->lodBoneArrays.capacity) {
+            NiBSBoneLODController_ResizeBoneArray((char*)&this->lodBoneArrays, i + this->lodBoneArrays.growthSize);
         }
 
         InnerArray** slots;  // src: GUESS (medium)
-        if (i >= this->unk50.freeIdx) {
-            this->unk50.freeIdx = i + 1;
+        if (i >= this->lodBoneArrays.freeIdx) {
+            this->lodBoneArrays.freeIdx = i + 1;
             if (arr) {
-                ++this->unk50.size;
+                ++this->lodBoneArrays.size;
             }
-            slots = (InnerArray**)this->unk50.data;
+            slots = (InnerArray**)this->lodBoneArrays.data;
         } else {
-            slots = (InnerArray**)this->unk50.data;
+            slots = (InnerArray**)this->lodBoneArrays.data;
             if (arr) {
                 if (!slots[i]) {
-                    ++this->unk50.size;
+                    ++this->lodBoneArrays.size;
                 }
             } else {
                 if (slots[i]) {
-                    this->unk50.size += 0xFFFF;
+                    this->lodBoneArrays.size += 0xFFFF;
                 }
             }
         }
@@ -286,9 +286,9 @@ __int64 NiBSBoneLODController::LinkObject_140feb730(NiStream* stream /* src: GUE
     SKD_FN(140feb730);
     s64 returnValue = (__int64)NiTimeController_LinkObject(this, stream);  // src: GUESS (medium)
     unsigned int lodIndex = 0;  // src: GUESS (medium)
-    if (this->unk50.freeIdx) {
+    if (this->lodBoneArrays.freeIdx) {
         do {
-            Arr* lodTable = *(Arr**)(((char*)this->unk50.data) + 8 * (__int64)lodIndex);  // src: GUESS (medium)
+            Arr* lodTable = *(Arr**)(((char*)this->lodBoneArrays.data) + 8 * (__int64)lodIndex);  // src: GUESS (medium)
             if (lodTable) {
                 unsigned int slotIndex = 0;  // src: GUESS (medium)
                 unsigned int count;  // src: GUESS (medium)
@@ -304,7 +304,7 @@ __int64 NiBSBoneLODController::LinkObject_140feb730(NiStream* stream /* src: GUE
                     } while (slotIndex < count);
                 }
             }
-            returnValue = this->unk50.freeIdx;
+            returnValue = this->lodBoneArrays.freeIdx;
             ++lodIndex;
         } while (lodIndex < (unsigned int)returnValue);
     }
@@ -343,15 +343,15 @@ void NiBSBoneLODController::SaveBinary(NiStream* stream__p /* src: GUESS (medium
     *(int*)&writer->_absoluteCurrentPos += (int)numWritten;
 
     writer = stream->oStr;
-    value = this->unk50.freeIdx;
+    value = this->lodBoneArrays.freeIdx;
     ret = (((unsigned int (*)(void*, void*, unsigned int, int*, int))writer->_writeFn))(writer, &value, 4, &size, 1);
     *(int*)&writer->_absoluteCurrentPos += (int)ret;
 
     // Per-entry child lists; the count is the 16-bit field at 0x62.
     idx = 0;
-    if (this->unk50.freeIdx) {
+    if (this->lodBoneArrays.freeIdx) {
         do {
-            Struct_140feb7f0_entry** entries = ((Struct_140feb7f0_entry**)this->unk50.data);  // src: GUESS (low)
+            Struct_140feb7f0_entry** entries = ((Struct_140feb7f0_entry**)this->lodBoneArrays.data);  // src: GUESS (low)
             Struct_140feb7f0_entry* entry = entries[idx];  // src: GUESS (low)
             NiBinaryStream* entryWriter = stream->oStr;  // src: GUESS (low)
             size = 4;
@@ -367,7 +367,7 @@ void NiBSBoneLODController::SaveBinary(NiStream* stream__p /* src: GUESS (medium
                 unsigned nullWritten = (((unsigned int (*)(void*, void*, unsigned int, int*, int))entryWriter->_writeFn))(entryWriter, &value, 4, &size, 1);  // src: GUESS (medium) nullWritten
                 *(int*)&entryWriter->_absoluteCurrentPos += (int)nullWritten;
             }
-            ret = this->unk50.freeIdx;
+            ret = this->lodBoneArrays.freeIdx;
             ++idx;
         } while (idx < (unsigned)ret);
     }
@@ -389,14 +389,14 @@ bool NiBSBoneLODController::IsEqual(NiObject* other__p /* src: GUESS (medium) */
         return 0;
     if ((int)this->numLODs != (int)other->numLODs)
         return 0;
-    if (this->unk50.freeIdx != t->unk50.freeIdx)
+    if (this->lodBoneArrays.freeIdx != t->lodBoneArrays.freeIdx)
         return 0;
     i = 0;
-    if (this->unk50.freeIdx == 0)
+    if (this->lodBoneArrays.freeIdx == 0)
         return 1;
     for (;;) {
-        selfEntry = (Struct_140feb7f0_entry*)((char**)(*(char**)&this->unk50.data))[i];
-        otherEntry = (Struct_140feb7f0_entry*)((char**)(*(char**)&t->unk50.data))[i];
+        selfEntry = (Struct_140feb7f0_entry*)((char**)(*(char**)&this->lodBoneArrays.data))[i];
+        otherEntry = (Struct_140feb7f0_entry*)((char**)(*(char**)&t->lodBoneArrays.data))[i];
         if (!selfEntry) {
             if (otherEntry)
                 return 0;
@@ -418,7 +418,7 @@ bool NiBSBoneLODController::IsEqual(NiObject* other__p /* src: GUESS (medium) */
             }
         }
     next:
-        if (++i >= this->unk50.freeIdx)
+        if (++i >= this->lodBoneArrays.freeIdx)
             return 1;
     }
 }
@@ -490,7 +490,7 @@ NiBSBoneLODController* NiBSBoneLODController::Construct() {
     (*(void**)this) = NiBSBoneLODController_vftable;
     this->LOD = -1;
     this->numLODs = 0;
-    Struct_140fecc60_arr* arr = (Struct_140fecc60_arr*)&this->unk50;  // src: GUESS (medium) embedded NiTPrimitiveArray
+    Struct_140fecc60_arr* arr = (Struct_140fecc60_arr*)&this->lodBoneArrays;  // src: GUESS (medium) embedded NiTPrimitiveArray
     arr->unk10 = 0;
     arr->unk14 = 0x10000;
     arr->unk08 = 0;

@@ -20,7 +20,7 @@ struct HashMapEntry {
 
     uint64_t unk00;                           // 00  std::uint64_t
     Struct_1401c7b40* unk08;                  // 08
-    HashMapEntry* unk10;                      // 10
+    HashMapEntry* next;                       // 10  // src: GUESS (confidence: high) (chain walk follows it; a null value marks the bucket as empty)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD __int64 HashEntry_CopyKeyAndAddRef(HashMapEntry* pendingOwner /* src: GUESS (low) */, void* const* src /* src: GUESS (medium) */, Struct_1401c5de0* srcRef /* src: GUESS (medium) */); // sub_1401c7b40
@@ -29,4 +29,4 @@ struct HashMapEntry {
 static_assert(sizeof(HashMapEntry) == 0x18, "HashMapEntry layout");
 static_assert(offsetof(HashMapEntry, unk00) == 0x00, "HashMapEntry layout");
 static_assert(offsetof(HashMapEntry, unk08) == 0x08, "HashMapEntry layout");
-static_assert(offsetof(HashMapEntry, unk10) == 0x10, "HashMapEntry layout");
+static_assert(offsetof(HashMapEntry, next) == 0x10, "HashMapEntry layout");

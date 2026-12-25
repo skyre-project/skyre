@@ -48,7 +48,7 @@ extern "C" int sub_1415613c0(BSSimpleListNode* node /* src: GUESS (medium) */, S
             Struct_1415613c0_lockRec* lockRec = 0;  // src: GUESS (medium) lock owner record: +0 thread id, +4 recursion count
             BSAutoLock_BSSpinLock_ctor(&lockRec, (void**)listHead + 1);
             // push node onto the list head while holding the lock
-            *(void**)&node->unk08 = listHead->unk00;
+            *(void**)&node->next = listHead->unk00;
             listHead->unk00 = node;
             if (lockRec) {
                 _mm_lfence();

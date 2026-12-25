@@ -12,13 +12,13 @@
 struct UIImageTextureSlot;
 
 struct UIMenuItemNode {
-    int32_t unk00;                            // 00  std::int32_t
+    int32_t imageId;                          // 00  std::int32_t  // src: GUESS (confidence: high) (list search compares it with the wanted image id)
     unsigned char _pad_4[0x24];
     UIImageTextureSlot* data;                 // 28  (retail code: UIImageTextureSlot)  // src: GUESS (confidence: medium) +0x28 (old: unk28)
     UIMenuItemNode* next;                     // 30  // src: GUESS (confidence: medium) +0x30 (old: unk30)
 };
 
 static_assert(sizeof(UIMenuItemNode) == 0x38, "UIMenuItemNode layout");
-static_assert(offsetof(UIMenuItemNode, unk00) == 0x00, "UIMenuItemNode layout");
+static_assert(offsetof(UIMenuItemNode, imageId) == 0x00, "UIMenuItemNode layout");
 static_assert(offsetof(UIMenuItemNode, data) == 0x28, "UIMenuItemNode layout");
 static_assert(offsetof(UIMenuItemNode, next) == 0x30, "UIMenuItemNode layout");

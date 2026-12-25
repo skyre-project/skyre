@@ -110,7 +110,7 @@ extern "C" long long sub_1409143f0(Struct_1409143f0_a1* itemArray /* src: GUESS 
                             if (go) {
                                 unsigned filterFlag = ItemList_Item_GetFilterFlag(*unk00);
                                 if (sub_140940f40((char*)(uintptr_t)filterFlag)) {
-                                    InventoryEntryData* X = (InventoryEntryData*)*(char**)&((ContainerMenuItemEntry*)(*unk00))->unk08;
+                                    InventoryEntryData* X = (InventoryEntryData*)*(char**)&((ContainerMenuItemEntry*)(*unk00))->inventoryEntry;
                                     unsigned value = X->GetValue();
                                     Struct_140228200* extraLists = (Struct_140228200*)X->extraLists;
                                     void* owner = 0;

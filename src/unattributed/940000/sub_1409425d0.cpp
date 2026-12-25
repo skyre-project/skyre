@@ -49,7 +49,7 @@ extern "C" void sub_1409425d0(Struct_1409425d0_self* self /* src: GUESS (medium)
 
     for (; entry != entryEnd; ++entry) {
         ContainerMenuItemEntry* entryItem = (ContainerMenuItemEntry*)*entry;  // src: GUESS (low)
-        ContainerItemEntry* node = entryItem->unk08;  // src: GUESS (low)
+        ContainerItemEntry* node = entryItem->inventoryEntry;  // src: GUESS (low)
         if ((unsigned long long)node->boundObject == query->unk00) {
             ExtraDataListNode* valuePtr = node->extraList;  // src: GUESS (low)
             uint64_t value = valuePtr ? (uint64_t)valuePtr->next : 0;  // src: GUESS (low)

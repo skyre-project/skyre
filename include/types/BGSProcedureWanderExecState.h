@@ -45,8 +45,8 @@ struct BGSProcedureWanderExecState : public BGSTypedItem {
     // flat union member was: const BGSProcedureWanderExecState_vtbl* vtbl; // classhdr: vtable access
 
     IAIWorldLocation* location;               // 08  // src: FO4_PDB +0x8 (old: aiWorldLocationRefRadius)
-    float unk10;                              // 10
-    float unk14;                              // 14
+    float timeUntilNextWander;                // 10  // src: GUESS (confidence: high) (set by ComputeTimeTillNextWander; a new path starts when it is 0 or less)
+    float minDistance;                        // 14  // src: GUESS (confidence: high) (copied into the close point request's minimum distance)
     PathingRequest* pathingRequest;           // 18  (run time: PathingRequest)  // src: GUESS (confidence: medium) +0x18 (old: unk18)
 
     // ---- class methods (classhdr.py) ----
@@ -63,6 +63,6 @@ struct BGSProcedureWanderExecState : public BGSTypedItem {
 
 static_assert(sizeof(BGSProcedureWanderExecState) == 0x20, "BGSProcedureWanderExecState layout");
 static_assert(offsetof(BGSProcedureWanderExecState, location) == 0x08, "BGSProcedureWanderExecState layout");
-static_assert(offsetof(BGSProcedureWanderExecState, unk10) == 0x10, "BGSProcedureWanderExecState layout");
-static_assert(offsetof(BGSProcedureWanderExecState, unk14) == 0x14, "BGSProcedureWanderExecState layout");
+static_assert(offsetof(BGSProcedureWanderExecState, timeUntilNextWander) == 0x10, "BGSProcedureWanderExecState layout");
+static_assert(offsetof(BGSProcedureWanderExecState, minDistance) == 0x14, "BGSProcedureWanderExecState layout");
 static_assert(offsetof(BGSProcedureWanderExecState, pathingRequest) == 0x18, "BGSProcedureWanderExecState layout");

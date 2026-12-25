@@ -133,9 +133,9 @@ struct NiLookAtInterpolator : public NiInterpolator {
     unsigned char _pad_1A[0x6];
     NiAVObject* pkLookAt;                     // 20  // src: FNV_XBOX_PDB
     clib::BSFixedString lookAtName;           // 28  BSFixedString  // src: GAMEBRYO_SRC +0x28 (old: unk28)
-    clib::NiPoint3 unk30;                     // 30  NiPoint3
-    clib::NiQuaternion unk3C;                 // 3C  NiQuaternion
-    float unk4C;                              // 4C
+    clib::NiPoint3 translate;                 // 30  NiPoint3  // src: GUESS (confidence: high) (start of the quat transform loaded and saved by NiQuatTransform functions)
+    clib::NiQuaternion rotate;                // 3C  NiQuaternion  // src: GUESS (confidence: high) (quaternion part of that transform, initialised from the identity quaternion)
+    float scale;                              // 4C  // src: GUESS (confidence: high) (scale member of that quat transform, cloned and reset to the most negative float)
     NiInterpolator* interpolators[3];         // 50  // src: GAMEBRYO_SRC +0x50 (old: unk50)
 
     // ---- class methods (classhdr.py) ----
@@ -159,7 +159,7 @@ static_assert(offsetof(NiLookAtInterpolator, pad14) == 0x14, "NiLookAtInterpolat
 static_assert(offsetof(NiLookAtInterpolator, flags) == 0x18, "NiLookAtInterpolator layout");
 static_assert(offsetof(NiLookAtInterpolator, pkLookAt) == 0x20, "NiLookAtInterpolator layout");
 static_assert(offsetof(NiLookAtInterpolator, lookAtName) == 0x28, "NiLookAtInterpolator layout");
-static_assert(offsetof(NiLookAtInterpolator, unk30) == 0x30, "NiLookAtInterpolator layout");
-static_assert(offsetof(NiLookAtInterpolator, unk3C) == 0x3C, "NiLookAtInterpolator layout");
-static_assert(offsetof(NiLookAtInterpolator, unk4C) == 0x4C, "NiLookAtInterpolator layout");
+static_assert(offsetof(NiLookAtInterpolator, translate) == 0x30, "NiLookAtInterpolator layout");
+static_assert(offsetof(NiLookAtInterpolator, rotate) == 0x3C, "NiLookAtInterpolator layout");
+static_assert(offsetof(NiLookAtInterpolator, scale) == 0x4C, "NiLookAtInterpolator layout");
 static_assert(offsetof(NiLookAtInterpolator, interpolators) == 0x50, "NiLookAtInterpolator layout");

@@ -142,15 +142,15 @@ struct MapObj {
 // sub_140633270: NiTMapBase-style map ctor (vtable, 0x25 bucket count, 0x128-byte table alloc+memset, clear list fields)
 BGSSaveLoadStatsMap* BGSSaveLoadStatsMap::Construct(int statsFlags /* src: GUESS (low) */) {
     SKD_FN(140633270);
-    this->unk08 = 0x25;  // initial bucket count
+    this->bucketCount = 0x25;  // initial bucket count
     (*(void**)this) = NiTMapBase_SavedFormData_Ptr_vftable;
-    this->unk18 = 0;
+    this->itemCount = 0;
     Opaque_140633270_bucketTable* bucketTable = (Opaque_140633270_bucketTable*)crt_NiMalloc(0x128);  // src: GUESS (medium)
-    u64 tableSize = 8ULL * this->unk08;  // src: GUESS (medium)
-    this->unk10 = bucketTable;
+    u64 tableSize = 8ULL * this->bucketCount;  // src: GUESS (medium)
+    this->buckets = bucketTable;
     crt_memset(bucketTable, 0, tableSize);  // zero the bucket table
     (*(void**)this) = BGSSaveLoadStatsMap_vftable;
-    this->unk20 = 0;
+    this->miscStats = 0;
     this->unk28 = 0;
     this->file = 0;
     this->outputStats = statsFlags;
@@ -166,11 +166,11 @@ void BGSSaveLoadStatsMap::Destruct() {
     if (child)
         ((PolymorphicObject*)child)->DeletingDtor(1);
     unsigned bucketIndex = 0;  // src: GUESS (high)
-    unsigned bucketCount = this->unk08;  // src: GUESS (high)
+    unsigned bucketCount = this->bucketCount;  // src: GUESS (high)
     if (bucketCount) {
         Struct_1406332f0_node* node;  // src: GUESS (medium)
         for (;;) {
-            node = (Struct_1406332f0_node*)((void***)this->unk10)[bucketIndex];
+            node = (Struct_1406332f0_node*)((void***)this->buckets)[bucketIndex];
             if (node)
                 break;
             bucketIndex = bucketIndex + 1;
@@ -184,12 +184,12 @@ void BGSSaveLoadStatsMap::Destruct() {
             } else {
                 // advance to the next non-empty bucket using the map's hash function
                 unsigned nextBucket = ((unsigned (*)(char*, unsigned))(*(const BGSSaveLoadStatsMap_vtbl**)this)->hash_function)((char*)this, node->unk08) + 1;  // src: GUESS (medium)
-                unsigned bucketCount2 = this->unk08;  // src: GUESS (medium)
+                unsigned bucketCount2 = this->bucketCount;  // src: GUESS (medium)
                 if (nextBucket >= bucketCount2) {
                     node = 0;
                 } else {
                     for (;;) {
-                        node = (Struct_1406332f0_node*)((void***)this->unk10)[nextBucket];
+                        node = (Struct_1406332f0_node*)((void***)this->buckets)[nextBucket];
                         if (node)
                             break;
                         nextBucket = nextBucket + 1;
@@ -205,7 +205,7 @@ void BGSSaveLoadStatsMap::Destruct() {
         } while (node);
     }
 L16: {
-    Struct_1406332f0_entryList* sentinel = (Struct_1406332f0_entryList*)&this->unk20;  // src: GUESS (medium)
+    Struct_1406332f0_entryList* sentinel = (Struct_1406332f0_entryList*)&this->miscStats;  // src: GUESS (medium)
     if (sentinel) {
         do {
             ((void (*)(void*, unsigned))operator_delete_sized)(sentinel->unk00, 0x10cu);
@@ -213,12 +213,12 @@ L16: {
         } while (sentinel);
     }
 }
-    BSSimpleList_MiscSaveStat_ptr64_dtor((char*)&this->unk20);
+    BSSimpleList_MiscSaveStat_ptr64_dtor((char*)&this->miscStats);
     *(char**)this = NiTMap_ENUM_FORM_ID_BSSimpleList_SavedFormData_Ptr_Ptr_vftable;
     NiTMapBase_RemoveAll_372b0(this);
     *(char**)this = NiTMapBase_SavedFormData_Ptr_vftable;
     NiTMapBase_RemoveAll_372b0(this);
-    crt_NiFree((char*)this->unk10);
+    crt_NiFree((char*)this->buckets);
 }
 
 // sub_140636b80  name: BGSSaveLoadStatsMap::`scalar deleting destructor'  // src: LE_MAP (??_GBGSSaveLoadStatsMap@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSSaveLoadStatsMap)

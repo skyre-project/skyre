@@ -169,7 +169,7 @@ L1:
 void BSIStream::Destruct() {
     SKD_FN(140fe48a0);
     (*(void**)this) = vtbl_141a6d7f0;
-    BSResource__ArchiveStream* owned = (BSResource__ArchiveStream*)this->unk08;  // src: GUESS (medium) (object at +8, released below) [retyped owned -> BSResource__ArchiveStream: GUESS (confidence: medium), read off the code]
+    BSResource__ArchiveStream* owned = (BSResource__ArchiveStream*)this->resourceStream;  // src: GUESS (medium) (object at +8, released below) [retyped owned -> BSResource__ArchiveStream: GUESS (confidence: medium), read off the code]
     if (owned) {
         long old;
         do {
@@ -189,7 +189,7 @@ BSIStream* BSIStream::DeletingDtor(char deleteFlag /* src: GUESS (medium) */) {
     SKD_FN(140fe4e10);
     (*(void**)this) = BSIStream_vftable;
     // Member at +8 is a refcounted object; drop our reference before the base dtor runs.
-    Struct_140fe4e10_owned* owned = (Struct_140fe4e10_owned*)this->unk08;  // src: GUESS (medium) refcounted member at +8
+    Struct_140fe4e10_owned* owned = (Struct_140fe4e10_owned*)this->resourceStream;  // src: GUESS (medium) refcounted member at +8
     if (owned) {
         _mm_prefetch((const char*)&owned->unk10, _MM_HINT_T0);
         long expected;  // src: GUESS (medium) current refcount value for CAS loop

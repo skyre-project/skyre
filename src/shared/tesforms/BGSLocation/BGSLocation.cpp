@@ -1501,11 +1501,11 @@ unsigned char BGSLocation::CheckLocationCleared(unsigned int a2, bool a3) {
 void BGSLocation::SaveGame(BGSSaveFormBuffer* a2) {
     SKD_FN(14029b860);
     this->TESForm::SaveGame(a2);
-    int32_t flags = *(int32_t*)&a2->unk1B;
+    int32_t flags = *(int32_t*)&a2->changeFlags;
     if (flags < 0) {
         a2->SaveDataEndian(&this->cleared, 1);
         a2->SaveDataEndian(&this->everCleared, 1);
-        flags = *(int32_t*)&a2->unk1B;
+        flags = *(int32_t*)&a2->changeFlags;
     }
     if (((uint32_t)flags >> 30) & 1) {
         char* arr = (char*)&this->keywordData;

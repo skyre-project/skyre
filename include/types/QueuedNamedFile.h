@@ -40,7 +40,7 @@ struct QueuedNamedFile : public QueuedFile {
 
     // flat union member was: const QueuedNamedFile_vtbl* vtbl;             // classhdr: vtable access
 
-    clib::BSFixedString unk38;                // 38  BSFixedString
+    clib::BSFixedString fileName;             // 38  BSFixedString  // src: GUESS (confidence: high) (string returned by GetDescription, with an unnamed fallback)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void ** Destruct();                      // sub_140fc7f80
@@ -56,4 +56,4 @@ static_assert(offsetof(QueuedNamedFile, context) == 0x18, "QueuedNamedFile layou
 static_assert(offsetof(QueuedNamedFile, parent) == 0x20, "QueuedNamedFile layout");
 static_assert(offsetof(QueuedNamedFile, children) == 0x28, "QueuedNamedFile layout");
 static_assert(offsetof(QueuedNamedFile, additionalParents) == 0x30, "QueuedNamedFile layout");
-static_assert(offsetof(QueuedNamedFile, unk38) == 0x38, "QueuedNamedFile layout");
+static_assert(offsetof(QueuedNamedFile, fileName) == 0x38, "QueuedNamedFile layout");

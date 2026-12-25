@@ -148,7 +148,7 @@ static_assert(offsetof(NiTriStripsData, vertex) == 0x28, "NiTriStripsData layout
 static_assert(offsetof(NiTriStripsData, normal) == 0x30, "NiTriStripsData layout");
 static_assert(offsetof(NiTriStripsData, color) == 0x38, "NiTriStripsData layout");
 static_assert(offsetof(NiTriStripsData, texture) == 0x40, "NiTriStripsData layout");
-static_assert(offsetof(NiTriStripsData, unk48) == 0x48, "NiTriStripsData layout");
+static_assert(offsetof(NiTriStripsData, lock) == 0x48, "NiTriStripsData layout");
 static_assert(offsetof(NiTriStripsData, unk4C) == 0x4C, "NiTriStripsData layout");
 static_assert(offsetof(NiTriStripsData, unk50) == 0x50, "NiTriStripsData layout");
 static_assert(offsetof(NiTriStripsData, unk54) == 0x54, "NiTriStripsData layout");

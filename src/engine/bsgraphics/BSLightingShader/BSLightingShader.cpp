@@ -1761,7 +1761,7 @@ long long BSLightingShader::SetupGeometry(char* pass__p /* src: COMMONLIB (a_cur
     BSUtilities_GetInverseWorldMatrix(world, 0, worldMat);
 
     // material: specular colour * strength, light direction
-    Struct_141549550* mat = (Struct_141549550*)((Struct_141549550_unk38*)(*(char**)(pass->flags ? (char*)pass->unk38 : (char*)0)))->unk48;  // src: GUESS (medium)
+    Struct_141549550* mat = (Struct_141549550*)((Struct_141549550_unk38*)(*(char**)(pass->flags ? (char*)pass->lights : (char*)0)))->unk48;  // src: GUESS (medium)
     {
         BSPixelShaderState* pc = (BSPixelShaderState*)g_BSGraphics_SetPixelShader_pBSPixelShaderState;  // src: GUESS (low)
         float* o = (float*)&((Struct_141549550_data_el*)pcb->data)[(unsigned char)(char)pc->unk44];  // src: GUESS (low)

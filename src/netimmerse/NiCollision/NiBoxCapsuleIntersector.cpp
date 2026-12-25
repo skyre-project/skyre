@@ -69,7 +69,7 @@ NiBoxCapsuleIntersector* NiBoxCapsuleIntersector::Construct(NiBoxBV* box /* src:
     this->capsule = capsule;
     // invRadiusSqr = 1 / (capsule->+0x3C)^2
     this->invRadiusSqr = kFloat_1_copy10 / (capsule->capsuleRadius * capsule->capsuleRadius);
-    *(unsigned int*)&this->unk54 = 0x7F7FFFFF;
+    *(unsigned int*)&this->closestBoxParameter = 0x7F7FFFFF;
     ((Struct_140f45520_this*)this)->unk58 = 0x7F7FFFFF;
     ((Struct_140f45520_this*)this)->unk5C = 0x7F7FFFFF;
     return this;
@@ -118,7 +118,7 @@ float NiBoxCapsuleIntersector::Pseudodistance(const float* boxVel /* src: GUESS 
         &seg,
         &box,
         &outParam,
-        &this->unk54,
+        &this->closestBoxParameter,
         ((Struct_140f455b0_this*)this)->unk58,
         ((Struct_140f455b0_this*)this)->unk5C);
 

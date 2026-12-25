@@ -31,10 +31,10 @@ struct SkyrimScript__Internal__AnimationCallbacks : public BSIntrusiveRefCounted
     // flat union member was: const SkyrimScript__Internal__AnimationCallbacks_vtbl* vtbl; // classhdr: vtable access
 
     unsigned char _pad_C[0x4];
-    void* unk10;                              // 10
-    uint32_t unk18;                           // 18  std::uint32_t
+    void* handlePolicy;                       // 10  // src: GUESS (confidence: high) (passed on as the handle policy of each new CallbackList)
+    uint32_t targetFormID;                    // 18  std::uint32_t  // src: GUESS (confidence: medium) (saved as a form ID and used to find the event source to unregister from)
     unsigned char _pad_1C[0x4];
-    clib::BSTScatterTable unk20;              // 20  BSTScatterTable
+    clib::BSTScatterTable eventCallbacks;     // 20  BSTScatterTable  // src: GUESS (confidence: medium) (hash map searched by animation event name for the callback list)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD long long AnimationCallbacks(long long owner /* src: GUESS (low) */, int flags /* src: GUESS (low) */, long long* registry /* src: GUESS (low) */); // sub_1409ae5e0
@@ -49,6 +49,6 @@ struct SkyrimScript__Internal__AnimationCallbacks : public BSIntrusiveRefCounted
 
 static_assert(sizeof(SkyrimScript__Internal__AnimationCallbacks) == 0x50, "SkyrimScript__Internal__AnimationCallbacks layout");
 static_assert(offsetof(SkyrimScript__Internal__AnimationCallbacks, _refCount) == 0x08, "SkyrimScript__Internal__AnimationCallbacks layout");
-static_assert(offsetof(SkyrimScript__Internal__AnimationCallbacks, unk10) == 0x10, "SkyrimScript__Internal__AnimationCallbacks layout");
-static_assert(offsetof(SkyrimScript__Internal__AnimationCallbacks, unk18) == 0x18, "SkyrimScript__Internal__AnimationCallbacks layout");
-static_assert(offsetof(SkyrimScript__Internal__AnimationCallbacks, unk20) == 0x20, "SkyrimScript__Internal__AnimationCallbacks layout");
+static_assert(offsetof(SkyrimScript__Internal__AnimationCallbacks, handlePolicy) == 0x10, "SkyrimScript__Internal__AnimationCallbacks layout");
+static_assert(offsetof(SkyrimScript__Internal__AnimationCallbacks, targetFormID) == 0x18, "SkyrimScript__Internal__AnimationCallbacks layout");
+static_assert(offsetof(SkyrimScript__Internal__AnimationCallbacks, eventCallbacks) == 0x20, "SkyrimScript__Internal__AnimationCallbacks layout");

@@ -156,7 +156,7 @@ PathingLockData* PathingLockData::Construct_1404e2430() {
     this->BSPathingLockData::_refCount = 0;
     (*(void**)this) = PathingLockData_vftable;
     this->actorHandle = 0;
-    MemberGuard g((char*)&this->unk18);  // src: GUESS (low)
+    MemberGuard g((char*)&this->actorLockData);  // src: GUESS (low)
     this->respectMinUse = 1;
     return this;
 }
@@ -169,14 +169,14 @@ PathingLockData* PathingLockData::Construct_1404e2480(unsigned* idp /* src: GUES
     this->BSPathingLockData::_refCount = 0;
     (*(const PathingLockData_vtbl**)this) = (const PathingLockData_vtbl*)vtbl_1418dd818;
     this->actorHandle = *idp;
-    ((void (*)(void* p))ActorLockData_ctor_68110)(&this->unk18);
+    ((void (*)(void* p))ActorLockData_ctor_68110)(&this->actorLockData);
     this->respectMinUse = flag;
     // resolve the handle; the out-pointer receives the referenced object
     RefGuard g;
     sub_14018ff80(idp, &g.p);
     if (g.p) {
         Tmp t;
-        (void)ActorLockData_assign((long long*)&this->unk18, (long long*)PathingLockData_ctor_68210(t.buf, (Actor*)g.p));
+        (void)ActorLockData_assign((long long*)&this->actorLockData, (long long*)PathingLockData_ctor_68210(t.buf, (Actor*)g.p));
     }
     return this;
 }
@@ -202,14 +202,14 @@ PathingLockData* PathingLockData::Clone() {
             obj->_refCount = 0;
             (*(const PathingLockData_vtbl**)(obj)) = (const PathingLockData_vtbl*)PathingLockData_vftable;  // vtable install
             obj->actorHandle = 0;
-            ActorLockData_ctor_68110((char*)&obj->unk18);
+            ActorLockData_ctor_68110((char*)&obj->actorLockData);
             obj->respectMinUse = 1;
         } else {
             obj = 0;
         }
         // copy unk10 and the PathRecord at +0x18 from the source object
         obj->actorHandle = (int)this->actorHandle;
-        ActorLockData_assign((long long*)&obj->unk18, (long long*)&this->unk18);
+        ActorLockData_assign((long long*)&obj->actorLockData, (long long*)&this->actorLockData);
         return obj;
     } catch (...) {
         throw;
@@ -251,7 +251,7 @@ unsigned int PathingLockData::EvaluateTargetWeight(void* refIn__p, float* outWei
             sub_140267820((char*)resolveBuf);
             DoorLock_SetFromDoorRef((char*)resolveBuf, ref);
 
-            long long* lockSlot = (long long*)&this->unk18;  // src: GUESS (low)
+            long long* lockSlot = (long long*)&this->actorLockData;  // src: GUESS (low)
             if (*lockSlot == 0) {
                 Temp40 tmp(((char*)target));  // src: GUESS (low)
                 ActorLockData_assign(lockSlot, (long long*)tmp.buf);
@@ -320,7 +320,7 @@ long long PathingLockData::Read(PathingStreamLoadGame* reader /* src: GUESS (low
                 this->actorHandle = *(unsigned*)Actor_GetActorHandle((char*)target, &outId);
                 Guard g;
                 Opaque_1404e29a0_lockPath* lockPath /* src: GUESS (low) */ = ((Opaque_1404e29a0_lockPath * (*)(char* a)) ActorLockData_ctor_68110)(g.d);
-                ActorLockData_assign((long long*)&this->unk18, (long long*)lockPath);
+                ActorLockData_assign((long long*)&this->actorLockData, (long long*)lockPath);
             }
         }
         result = ((long long (*)(void*))(*(PathingStreamLoadGame_vtbl**)(reader))->GetDynamicDataVersionNumber)(reader);
@@ -337,7 +337,7 @@ void* PathingLockData::DeletingDtor(char flags /* src: GUESS (medium) */) {
     PathingLockData* base = this;  // src: GUESS (low)
     // vtable is set to the base class before and after the child release
     (*(void**)this) = PathingLockData_vftable;
-    ((ActorLockData*)((PathingLockData*)&base->unk18))->Destruct();  // src: GUESS (low)
+    ((ActorLockData*)((PathingLockData*)&base->actorLockData))->Destruct();  // src: GUESS (low)
     (*(void**)this) = BSPathingLockData_vftable;
     // bit 0 set: release the object, 0x48 = sizeof(PathingLockData)
     if ((flags & 1) != 0)

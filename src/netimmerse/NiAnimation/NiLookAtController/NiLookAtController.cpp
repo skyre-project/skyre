@@ -177,7 +177,7 @@ void NiLookAtController::LoadBinary(NiStream* stream /* src: GUESS (high) */) {
     // passed by pointer to the callee, likely an in/out count
     int ioCount = 2;  // src: GUESS (low)
     *(int*)&binStream->_absoluteCurrentPos += ((int (*)(char*, char*, unsigned, int*, int))binStream->_readFn)(
-        (char*)binStream, (char*)&this->unk48, 2, &ioCount, 1);
+        (char*)binStream, (char*)&this->lookAtFlags, 2, &ioCount, 1);
     return NiStream_ReadLinkID((char*)stream);
 }
 
@@ -214,7 +214,7 @@ void NiLookAtController::SaveBinary(NiStream* stream /* src: GUESS (medium) */) 
     // oStr is the output stream object held at NiStream +0x2A0; its vtable is used for the link write
     NiBinaryStream* oStr = stream->oStr;  // src: GUESS (medium)
     int linkCount = 2;  // src: GUESS (low) -- passed by pointer to the oStr vcall
-    *(int*)&oStr->_absoluteCurrentPos += ((int (*)(void*, void*, int, int*, int))oStr->_writeFn)(oStr, &this->unk48, 2, &linkCount, 1);
+    *(int*)&oStr->_absoluteCurrentPos += ((int (*)(void*, void*, int, int*, int))oStr->_writeFn)(oStr, &this->lookAtFlags, 2, &linkCount, 1);
     return (void)((__int64)stream->SaveLinkID(this->lookAt));
 }
 
@@ -314,7 +314,7 @@ void NiLookAtController::Update(void* updateData /* src: GUESS (high) */) {
     dirVec[2] = uz - dot * dz;
     NiPoint3_Unitize(dirVec);
 
-    if (!(*(unsigned char*)&this->unk48 & 1)) {
+    if (!(*(unsigned char*)&this->lookAtFlags & 1)) {
         dx = -dx;
         dy = -dy;
         dz = -dz;
@@ -322,7 +322,7 @@ void NiLookAtController::Update(void* updateData /* src: GUESS (high) */) {
     float upY = dirVec[1];  // src: GUESS (medium) orthonormal up vector
     float upZ = dirVec[2];  // src: GUESS (medium) orthonormal up vector
     float upX = dirVec[0];  // src: GUESS (medium) orthonormal up vector
-    unsigned axis = ((unsigned)this->unk48 >> 1) & 3;  // src: GUESS (medium) axis selector
+    unsigned axis = ((unsigned)this->lookAtFlags >> 1) & 3;  // src: GUESS (medium) axis selector
     float crossX = upY * dz - upZ * dy;  // src: GUESS (medium) cross of up and direction
     float crossY = upZ * dx - upX * dz;  // src: GUESS (medium) cross of up and direction
     float crossZ = upX * dy - upY * dx;  // src: GUESS (medium) cross of up and direction
@@ -484,8 +484,8 @@ NiLookAtController* NiLookAtController::CreateObject() {
         lookAt->Construct();
         (*(void**)lookAt) = NiLookAtController_vftable;
         lookAt->lookAt = NULL;
-        // unk48 is not written by the ctor; zeroed here
-        lookAt->unk48 = 0;
+        // lookAtFlags is not written by the ctor; zeroed here
+        lookAt->lookAtFlags = 0;
         lookAt->flags &= (unsigned short)0xffbf;
         result = lookAt;
     } else {
@@ -507,7 +507,7 @@ NiLookAtController* NiLookAtController::Create() {
         obj->Construct();  // NiTimeController base ctor (src: GUESS (low))
         (*(void**)obj) = NiLookAtController_vftable;
         obj->lookAt = nullptr;
-        obj->unk48 = 0;
+        obj->lookAtFlags = 0;
         obj->flags &= 0xffbf;
     } else {
         obj = nullptr;

@@ -34,14 +34,14 @@ struct _A0xa5eef477__StageItemFinishedCallback : public REFREventCallbacks__IEve
 
     // flat union member was: const _A0xa5eef477__StageItemFinishedCallback_vtbl* vtbl; // classhdr: vtable access
 
-    int32_t unk10;                            // 10  std::int32_t
-    uint16_t unk14;                           // 14  std::uint16_t
-    uint8_t unk16;                            // 16  std::uint8_t
+    int32_t questFormID;                      // 10  std::int32_t  // src: GUESS (confidence: high) (set from the quest's form ID; saved as a form ID and loaded back)
+    uint16_t stage;                           // 14  std::uint16_t  // src: GUESS (confidence: medium) (taken from the finished stage item's stage record and sent in the event)
+    uint8_t itemIndex;                        // 16  std::uint8_t  // src: GUESS (confidence: medium) (set from the stage item's item byte and sent in the event)
     unsigned char _pad_17[0x1];
 };
 
 static_assert(sizeof(_A0xa5eef477__StageItemFinishedCallback) == 0x18, "_A0xa5eef477__StageItemFinishedCallback layout");
 static_assert(offsetof(_A0xa5eef477__StageItemFinishedCallback, _refCount) == 0x08, "_A0xa5eef477__StageItemFinishedCallback layout");
-static_assert(offsetof(_A0xa5eef477__StageItemFinishedCallback, unk10) == 0x10, "_A0xa5eef477__StageItemFinishedCallback layout");
-static_assert(offsetof(_A0xa5eef477__StageItemFinishedCallback, unk14) == 0x14, "_A0xa5eef477__StageItemFinishedCallback layout");
-static_assert(offsetof(_A0xa5eef477__StageItemFinishedCallback, unk16) == 0x16, "_A0xa5eef477__StageItemFinishedCallback layout");
+static_assert(offsetof(_A0xa5eef477__StageItemFinishedCallback, questFormID) == 0x10, "_A0xa5eef477__StageItemFinishedCallback layout");
+static_assert(offsetof(_A0xa5eef477__StageItemFinishedCallback, stage) == 0x14, "_A0xa5eef477__StageItemFinishedCallback layout");
+static_assert(offsetof(_A0xa5eef477__StageItemFinishedCallback, itemIndex) == 0x16, "_A0xa5eef477__StageItemFinishedCallback layout");

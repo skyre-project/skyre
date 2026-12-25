@@ -16,8 +16,8 @@ extern "C" void sub_140f22500(float f, NiCollisionTarget* collA /* src: GUESS (l
     CollisionPairContext* shapeA = collA->listNode;  // src: GUESS (medium) sub-object at +0x40
     CollisionPairContext* shapeB = collB->listNode;  // src: GUESS (medium) sub-object at +0x40
     // Lazily initialise each shape if its +0x60 slot is still empty.
-    if (!shapeA->unk60) NiCollisionData_CreateWorldVertices(shapeA);
-    if (!shapeB->unk60) NiCollisionData_CreateWorldVertices(shapeB);
+    if (!shapeA->worldVertices) NiCollisionData_CreateWorldVertices(shapeA);
+    if (!shapeB->worldVertices) NiCollisionData_CreateWorldVertices(shapeB);
     NiCollisionData_UpdateWorldVertices(shapeA);
     NiCollisionData_UpdateWorldVertices(shapeB);
     sub_140f24be0(f, collA, collB, true, a5, a6);

@@ -288,8 +288,8 @@ extern "C" bool sub_1404e7920(Struct_1404e7920_self* self /* src: GUESS (medium)
         self->unk180 = query->unk18;
 
         PathingQueryObject* pA2 = *navRef;
-        float v10 = pA2->unk134;
-        float v11 = pA2->unk130;
+        float v10 = pA2->maxDistance;
+        float v11 = pA2->minDistance;
         unsigned* rng = (unsigned*)GetSharedRandomGenerator();
         uint64_t rnd = BSRandom_UnsignedInt(rng, 0xFFFFFFFFu);
         self->unk188 = ((v10 - v11) * (float)(int64_t)rnd) * kFloat_2p328306em10 + v11;
@@ -473,5 +473,5 @@ extern "C" bool sub_1404e7920(Struct_1404e7920_self* self /* src: GUESS (medium)
         }
         self->unk1B8 = 0;
     }
-    return outResult->unk18 != 0;
+    return outResult->nodeCount != 0;
 }

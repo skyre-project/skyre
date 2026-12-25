@@ -19,14 +19,14 @@ int BSResource___A0xac99f91c__GlobalPaths::Lookup(const char* name, long long ar
     char fullName[0x104];  // src: GUESS (medium) prefix+name scratch buffer
     unsigned prefixIdx = 0;  // src: GUESS (high) index into the prefix array
     int result = 1;  // src: GUESS (high) loop continues while the inner call returns 0
-    if (this->unk18.size != 0) {
+    if (this->prefixes.size != 0) {
         while (result) {
-            strcpy_s(fullName, 0x104u, *(const char**)((char*)(*(void**)&this->unk18) + 8ull * prefixIdx));
+            strcpy_s(fullName, 0x104u, *(const char**)((char*)(*(void**)&this->prefixes) + 8ull * prefixIdx));
             strcat_s(fullName, 0x104u, name);
-            void* innerLoc = this->unk30;  // src: GUESS (medium) inner location object
+            void* innerLoc = this->innerLocation;  // src: GUESS (medium) inner location object
             result = (*(Fn*)(*(char**)innerLoc + 0x20))(innerLoc, fullName, arg3, arg4, arg5);
             prefixIdx++;
-            if (prefixIdx >= this->unk18.size) {
+            if (prefixIdx >= this->prefixes.size) {
                 if (!result) return result;
                 goto bare;
             }
@@ -35,7 +35,7 @@ int BSResource___A0xac99f91c__GlobalPaths::Lookup(const char* name, long long ar
     bare:
         // Every prefixed attempt failed (or there were none): try the bare name.
         if (name) {
-            void* innerLoc = this->unk30;  // src: GUESS (medium) inner location object
+            void* innerLoc = this->innerLocation;  // src: GUESS (medium) inner location object
             return (*(Fn*)(*(char**)innerLoc + 0x20))(innerLoc, name, arg3, arg4, arg5);
         }
         return 2;
@@ -53,14 +53,14 @@ int BSResource___A0xac99f91c__GlobalPaths::OpenStream(const char* name /* src: G
     char buf[0x104];  // src: GUESS (medium) prefixed-name buffer
     unsigned prefixIndex = 0;  // src: GUESS (medium)
     int result = 1;  // src: GUESS (medium)
-    if (this->unk18.size != 0) {
+    if (this->prefixes.size != 0) {
         while (result) {
-            strcpy_s(buf, 0x104u, ((const char**)(*(void**)&this->unk18))[prefixIndex]);
+            strcpy_s(buf, 0x104u, ((const char**)(*(void**)&this->prefixes))[prefixIndex]);
             strcat_s(buf, 0x104u, name);
-            void* inner = this->unk30;  // src: GUESS (medium) inner location object
+            void* inner = this->innerLocation;  // src: GUESS (medium) inner location object
             result = ((int (*)(void*, const char*, long long, long long, unsigned char))(*(const BSResource__Location_vtbl**)inner)->DoCreateStream)(inner, buf, ctx, extra, flag);  // class: RECORDED (receiver seen in the original game)
             prefixIndex++;
-            if (prefixIndex >= this->unk18.size) {
+            if (prefixIndex >= this->prefixes.size) {
                 if (!result) return result;
                 goto bare;
             }
@@ -69,7 +69,7 @@ int BSResource___A0xac99f91c__GlobalPaths::OpenStream(const char* name /* src: G
     bare:
         // Fallback: try the bare name, but only if one was given.
         if (name) {
-            void* inner = this->unk30;  // src: GUESS (medium) inner location object
+            void* inner = this->innerLocation;  // src: GUESS (medium) inner location object
             return ((int (*)(void*, const char*, long long, long long, unsigned char))(*(const BSResource__Location_vtbl**)inner)->DoCreateStream)(inner, name, ctx, extra, flag);  // class: RECORDED (receiver seen in the original game)
         }
         return 2;
@@ -86,21 +86,21 @@ int BSResource___A0xac99f91c__GlobalPaths::FindFile(const char* name /* src: GUE
     char buf[0x104];  // src: GUESS (medium) -- assembled path (prefix + name)
     unsigned index = 0;  // src: GUESS (medium) -- prefix loop index
     int result = 1;  // src: GUESS (medium) -- last call's return value
-    if (this->unk18.size != 0) {
+    if (this->prefixes.size != 0) {
         while (result) {
-            strcpy_s(buf, 0x104u, *(const char**)((char*)(*(void**)&this->unk18) + 8ull * index));
+            strcpy_s(buf, 0x104u, *(const char**)((char*)(*(void**)&this->prefixes) + 8ull * index));
             strcat_s(buf, 0x104u, name);
-            void* inner = this->unk30;  // src: GUESS (medium) -- inner location object
+            void* inner = this->innerLocation;  // src: GUESS (medium) -- inner location object
             result = (*(Fn*)(*(char**)inner + 0x40))(inner, buf);
             index++;
-            if (index >= this->unk18.size) {
+            if (index >= this->prefixes.size) {
                 if (!result) return result;
                 goto bare;
             }
         }
     } else {
     bare:
-        void* inner = this->unk30;  // src: GUESS (medium) -- inner location object
+        void* inner = this->innerLocation;  // src: GUESS (medium) -- inner location object
         return (*(Fn*)(*(char**)inner + 0x40))(inner, name);
     }
     return result;
@@ -115,22 +115,22 @@ int BSResource___A0xac99f91c__GlobalPaths::TryPrefixedOpen(const char* name /* s
     SKD_FN(140ed1a50);
     unsigned index = 0;  // src: GUESS (high) loop index over prefixes
     int result = 1;  // src: GUESS (medium) result of the last target call
-    if (this->unk18.size) {
+    if (this->prefixes.size) {
         char path[260];  // src: GUESS (medium) prefix + name buffer
         while (result) {
-            strcpy_s(path, 0x104u, ((const char**)(*(void**)&this->unk18))[index]);
+            strcpy_s(path, 0x104u, ((const char**)(*(void**)&this->prefixes))[index]);
             strcat_s(path, 0x104u, name);
-            Tgt* t = (Tgt*)this->unk30;  // src: GUESS (medium) target object
+            Tgt* t = (Tgt*)this->innerLocation;  // src: GUESS (medium) target object
             result = ((int (*)(Tgt*, const char*, long long))(*(const BSResource__Location_vtbl**)t)->DoGetInfo2)(t, path, extra);  // class: GUESS (confidence: medium) (read, not recorded)
             index++;
-            if (index >= this->unk18.size) {
+            if (index >= this->prefixes.size) {
                 if (!result) return result;
                 break;
             }
         }
         if (!result) return result;
     }
-    Tgt* t = (Tgt*)this->unk30;  // src: GUESS (medium) target object
+    Tgt* t = (Tgt*)this->innerLocation;  // src: GUESS (medium) target object
     return ((int (*)(Tgt*, const char*, long long))(*(const BSResource__Location_vtbl**)t)->DoGetInfo2)(t, name, extra);  // class: GUESS (confidence: medium) (read, not recorded)
 }
 
@@ -141,22 +141,22 @@ int BSResource___A0xac99f91c__GlobalPaths::OpenResource(const char* name /* src:
     SKD_FN(140ed1b00);
     unsigned i = 0;  // src: GUESS (low) prefix index
     int result = 1;  // src: GUESS (medium) last call status
-    if (this->unk18.size) {
+    if (this->prefixes.size) {
         char buf[260];  // src: GUESS (medium) prefix+name buffer
         while (result) {
-            strcpy_s(buf, 0x104u, ((const char**)(*(void**)&this->unk18))[i]);
+            strcpy_s(buf, 0x104u, ((const char**)(*(void**)&this->prefixes))[i]);
             strcat_s(buf, 0x104u, name);
-            Tgt* t = (Tgt*)this->unk30;  // src: GUESS (medium) call target
+            Tgt* t = (Tgt*)this->innerLocation;  // src: GUESS (medium) call target
             result = ((int (*)(Tgt*, const char*, long long, long long))(*(const BSResource__Location_vtbl**)t)->DoGetInfo1)(t, buf, arg3, arg4);  // class: RECORDED (receiver seen in the original game)
             i++;
-            if (i >= this->unk18.size) {
+            if (i >= this->prefixes.size) {
                 if (!result) return result;
                 break;
             }
         }
         if (!result) return result;
     }
-    Tgt* t = (Tgt*)this->unk30;
+    Tgt* t = (Tgt*)this->innerLocation;
     return ((int (*)(Tgt*, const char*, long long, long long))(*(const BSResource__Location_vtbl**)t)->DoGetInfo1)(t, name, arg3, arg4);  // class: RECORDED (receiver seen in the original game)
 }
 
@@ -169,21 +169,21 @@ int BSResource___A0xac99f91c__GlobalPaths::OpenFile(const char* name, long long 
     SKD_FN(140ed1e70);
     unsigned prefixIndex = 0;  // src: GUESS (high) (loop index over prefix array)
     int callResult = 1;  // src: GUESS (high) (holds last vslot 5 return value)
-    if (this->unk18.size) {
+    if (this->prefixes.size) {
         char fullName[260];  // src: GUESS (medium) (prefix + name buffer)
         while (callResult) {
-            strcpy_s(fullName, 0x104u, ((const char**)(*(void**)&this->unk18))[prefixIndex]);
+            strcpy_s(fullName, 0x104u, ((const char**)(*(void**)&this->prefixes))[prefixIndex]);
             strcat_s(fullName, 0x104u, name);
-            Tgt* t = (Tgt*)this->unk30;
+            Tgt* t = (Tgt*)this->innerLocation;
             callResult = ((int (*)(Tgt*, const char*, long long))(*(const BSResource__Location_vtbl**)t)->DoTraversePrefix)(t, fullName, extra);  // class: GUESS (confidence: medium) (read, not recorded)
             prefixIndex++;
-            if (prefixIndex >= this->unk18.size) {
+            if (prefixIndex >= this->prefixes.size) {
                 if (!callResult) return callResult;
                 break;
             }
         }
         if (!callResult) return callResult;
     }
-    Tgt* t = (Tgt*)this->unk30;
+    Tgt* t = (Tgt*)this->innerLocation;
     return ((int (*)(Tgt*, const char*, long long))(*(const BSResource__Location_vtbl**)t)->DoTraversePrefix)(t, name, extra);  // class: GUESS (confidence: medium) (read, not recorded)
 }

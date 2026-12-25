@@ -53,8 +53,8 @@ extern "C" unsigned sub_140bc90b0(Struct_140bc7980* owner /* src: GUESS (low) */
         for (;;) {
             stateMask = state & 0x70000000;
             if (state != 1) break;
-            payload = (RC*)slot->unk20;
-            cur = (RC*)_InterlockedCompareExchange64((volatile long long*)&slot->unk20, (long long)payload, (long long)payload);
+            payload = (RC*)slot->stream;
+            cur = (RC*)_InterlockedCompareExchange64((volatile long long*)&slot->stream, (long long)payload, (long long)payload);
             if (cur != held) {
                 old = held;
                 if (cur) addref(cur);
@@ -62,7 +62,7 @@ extern "C" unsigned sub_140bc90b0(Struct_140bc7980* owner /* src: GUESS (low) */
                 if (old) release(old);
             }
             if (held == payload) {
-                latest = (RC*)slot->unk20;
+                latest = (RC*)slot->stream;
                 if (payload != latest) {
                     if (latest) addref(latest);
                     if (payload) release(payload);
@@ -97,8 +97,8 @@ extern "C" unsigned sub_140bc90b0(Struct_140bc7980* owner /* src: GUESS (low) */
         state = slot->refCount;
     }
     if (stateMask == 0x50000000) {
-        payload2 = (RC*)slot->unk20;
-        cur = (RC*)_InterlockedCompareExchange64((volatile long long*)&slot->unk20, (long long)payload2, (long long)payload2);
+        payload2 = (RC*)slot->stream;
+        cur = (RC*)_InterlockedCompareExchange64((volatile long long*)&slot->stream, (long long)payload2, (long long)payload2);
         if (cur != held) {
             old = held;
             if (cur) addref(cur);
@@ -106,7 +106,7 @@ extern "C" unsigned sub_140bc90b0(Struct_140bc7980* owner /* src: GUESS (low) */
             if (old) release(old);
         }
         if (held == payload2) {
-            latest = (RC*)slot->unk20;
+            latest = (RC*)slot->stream;
             if (payload2 != latest) {
                 if (latest) addref(latest);
                 if (payload2) release(payload2);

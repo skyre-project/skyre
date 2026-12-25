@@ -21,9 +21,9 @@ struct Opaque_140494de0_result;
 void* BGSProcedureWanderExecState::Init(BGSAIWorldLocationPointRadius* source /* src: GUESS (low) */, bool flag /* src: GUESS (low) */, float value /* src: GUESS (low) */) {
     SKD_FN(140494de0);
     Opaque_140494de0_result* result = (Opaque_140494de0_result*)((void* (*)(void*))(*(const BGSAIWorldLocationPointRadius_vtbl**)(source))->vf1)(source);  // src: GUESS (medium) virtual call on source
-    this->unk14 = value;
+    this->minDistance = value;
     *(void**)&this->location = result;
-    *(unsigned int*)&this->unk10 = 0;
+    *(unsigned int*)&this->timeUntilNextWander = 0;
     (((Struct_140494de0_this*)this)->unk20) = flag;
     return result;
 }

@@ -101,16 +101,16 @@ extern "C" void sub_1404e8990(NavMeshSearchClosePoint* self, NavMeshSearchNode* 
     // were separate locals, so functor+8 was never the array); rsp+0x48 is also the 0x20-byte swap buffer below
     void *hitFunctor[2] /* src: GUESS (medium) */, *contactFunctor[4] /* src: GUESS (medium) */;
 
-    if ((long long)hitArray->unk08 != 0)
-        hitArray->unk18 = 0;
+    if ((long long)hitArray->nodes != 0)
+        hitArray->nodeCount = 0;
     if ((long long)contactArray->unk08 != 0)
         contactArray->unk18 = 0;
 
-    unsigned newCount /* src: GUESS (medium) */ = (int)hitArray->unk18 + 0x20;
+    unsigned newCount /* src: GUESS (medium) */ = (int)hitArray->nodeCount + 0x20;
     if (hitArray->unk10 < newCount) {
         contactFunctor[0] = vtbl_1417efb40;
         contactFunctor[1] = hitArray;
-        BSTArrayBase_SetAllocSize(&hitArray->unk18, &contactFunctor, hitArray->unk10, newCount, 0x20);
+        BSTArrayBase_SetAllocSize(&hitArray->nodeCount, &contactFunctor, hitArray->unk10, newCount, 0x20);
     }
     newCount = (int)contactArray->unk18 + 0x20;
     if (contactArray->unk10 < newCount) {
@@ -124,10 +124,10 @@ extern "C" void sub_1404e8990(NavMeshSearchClosePoint* self, NavMeshSearchNode* 
     while (next != 0) {
         hitFunctor[0] = vtbl_1417efb40;
         hitFunctor[1] = hitArray;
-        unsigned slot /* src: GUESS (medium) */ = BSTArrayBase_AddUninitialized(&hitArray->unk18, &hitFunctor, hitArray->unk10, 0x20);
+        unsigned slot /* src: GUESS (medium) */ = BSTArrayBase_AddUninitialized(&hitArray->nodeCount, &hitFunctor, hitArray->unk10, 0x20);
         hitFunctor[0] = vtbl_1417e1408;
         if (slot != 0xffffffff) {
-            Struct_1404e8990_p* p = (Struct_1404e8990_p*)&((Struct_NavmeshPathResult_unk08_el*)hitArray->unk08)[(unsigned long long)slot];
+            Struct_1404e8990_p* p = (Struct_1404e8990_p*)&((Struct_NavmeshPathResult_unk08_el*)hitArray->nodes)[(unsigned long long)slot];
             p->unk00 = hitList->unk08;
             p->unk08 = hitList->unk10;
             p->unk10 = hitList->unk18;
@@ -152,13 +152,13 @@ extern "C" void sub_1404e8990(NavMeshSearchClosePoint* self, NavMeshSearchNode* 
 
     unsigned long long contactIdx /* src: GUESS (medium) */ = 0;
     BSTScrapArray_Push_e9760(hitArray, &hitList->unk08);
-    if (1 < hitArray->unk18 &&
-        (newCount = hitArray->unk18 - 1, contactIdx = 0, newCount != 0)) {
+    if (1 < hitArray->nodeCount &&
+        (newCount = hitArray->nodeCount - 1, contactIdx = 0, newCount != 0)) {
         unsigned long long lo /* src: GUESS (medium) */ = 0;
         unsigned hi /* src: GUESS (medium) */;
         do {
-            MemSwapViaTemp((void*)&((Struct_NavmeshPathResult_unk08_el*)hitArray->unk08)[lo],
-                           (void*)&((Struct_NavmeshPathResult_unk08_el*)hitArray->unk08)[(unsigned long long)newCount], &contactFunctor, 0x20);
+            MemSwapViaTemp((void*)&((Struct_NavmeshPathResult_unk08_el*)hitArray->nodes)[lo],
+                           (void*)&((Struct_NavmeshPathResult_unk08_el*)hitArray->nodes)[(unsigned long long)newCount], &contactFunctor, 0x20);
             hi = (int)lo + 1;
             newCount = newCount - 1;
             lo = hi;

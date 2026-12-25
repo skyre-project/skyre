@@ -112,13 +112,13 @@ __int64 BGSProcedureActivate::InitExecState(void* arContext /* name src: FO4_PDB
                 callResult = BGSProcedureActivateExecState_SetLocationFromTarget(cacheEntry, arContext);  // src: GUESS (low)
         }
     }
-    if (cacheEntry->unk28 < 0) {
+    if (cacheEntry->remainingActivateCount < 0) {
         __int64* keyBase2 = *(__int64**)arContext;  // src: GUESS (medium)
         int flagValue = 1;  // src: GUESS (medium)
         callResult = BGSProcedureBase_ParameterArray_GetParam(&this->parameters, 1u, (void*)((Struct_14045ef20_keyBase2*)keyBase2)->unk10);  // src: GUESS (low)
         if (callResult)
             flagValue = ((Struct_14045ef20_callResult*)callResult)->unk10;
-        cacheEntry->unk28 = flagValue;
+        cacheEntry->remainingActivateCount = flagValue;
     }
     return callResult;  // src: GUESS (low)
 }

@@ -480,12 +480,12 @@ void CombatBehaviorGroundAttack::Enter() {
         CombatPath_Start((long long*)this->path);
 
         Struct_1408aa950_newHandler* newHandler = (Struct_1408aa950_newHandler*)(new HandlerObj((char*)actor));  // src: GUESS (medium)
-        NiRefObject* oldHandler = (NiRefObject*)this->unk08;  // src: GUESS (medium)
+        NiRefObject* oldHandler = (NiRefObject*)this->disableActionController;  // src: GUESS (medium)
         if (((char*)oldHandler) != (char*)newHandler) {
             if (newHandler) {
                 _InterlockedIncrement((volatile long*)&newHandler->unk08);
             }
-            this->unk08 = newHandler;
+            this->disableActionController = newHandler;
             if (oldHandler) {
                 if (_InterlockedExchangeAdd((volatile long*)&oldHandler->_refCount, -1) == 1) {
                     oldHandler->DeleteThis();
@@ -545,9 +545,9 @@ void CombatBehaviorGroundAttack::Update() {
             Actor* actor = (Actor*)guard1.ptr;  // src: GUESS (medium)
             unsigned int flags = (*(unsigned int*)&actor->actorState1 >> 18) & 7;  // src: COMMONLIB (ActorState1 bits 18..20 = flyState)
             if (flags == 0 && !Actor_HasRequestedFlight((char*)actor)) {
-                Opaque_1408aae50_subObj* subObj = (Opaque_1408aae50_subObj*)slot->unk08;  // src: GUESS (medium)
+                Opaque_1408aae50_subObj* subObj = (Opaque_1408aae50_subObj*)slot->disableActionController;  // src: GUESS (medium)
                 if (subObj != nullptr) {
-                    slot->unk08 = nullptr;
+                    slot->disableActionController = nullptr;
                     ReleaseObj((char*)subObj);
                 }
                 float res = CombatAIFormulas_CalcGroundAttackTime(guard1.ptr);  // src: GUESS (medium)

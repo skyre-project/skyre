@@ -215,7 +215,7 @@ extern "C" int sub_1404d3320(Struct_1404d3320_scrapTables* scrapTables /* src: G
 
         Opaque_1404d3320_table2* table2 = (Opaque_1404d3320_table2*)sp2.p;  // src: GUESS (medium)
         if (table2) {
-            unsigned count2 = taskData->unk58.size;
+            unsigned count2 = taskData->portalSwaps.size;
             Struct_1404d3320_arr2* arr2 = (Struct_1404d3320_arr2*)scrapTables->unk08;
             unsigned* sizePtr2 = &arr2->unk18;
             unsigned cap2 = arr2->unk10;
@@ -229,7 +229,7 @@ extern "C" int sub_1404d3320(Struct_1404d3320_scrapTables* scrapTables /* src: G
                 uintptr_t off = 0;
                 u64 rem = count2;
                 do {
-                    char* entries2 = *(char**)&taskData->unk58;  // src: GUESS (medium)
+                    char* entries2 = *(char**)&taskData->portalSwaps;  // src: GUESS (medium)
                     unsigned short idx = ((Struct_1404d3320_entries2*)((char*)entries2 + off))->unk08;
                     if (IsEntryValid((Struct_1404d3320_IsEntryValid_tableObj*)table2, idx)) {
                         Struct_1404d3320_src* src = (Struct_1404d3320_src*)(entries2 + off);  // src: GUESS (medium)

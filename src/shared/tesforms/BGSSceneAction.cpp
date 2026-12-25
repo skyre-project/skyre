@@ -135,9 +135,9 @@ unsigned int BGSSceneAction::LoadBuffer(BGSScene* arg1 /* src: COMMONLIB (vtable
 void BGSSceneAction::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (high) */) {
     SKD_FN(1403ab010);
     // each flag bit is written as its own 1-byte value
-    char bit = this->unk14 & 1;  // src: GUESS (medium)
+    char bit = this->runStateFlags & 1;  // src: GUESS (medium)
     buf->SaveDataEndian(&bit, 1);
-    bit = (this->unk14 >> 1) & 1;
+    bit = (this->runStateFlags >> 1) & 1;
     buf->SaveDataEndian(&bit, 1);
 }
 
@@ -153,12 +153,12 @@ __int64 BGSSceneAction::EndAction() {
     SKD_FN(1403ab130);
     const BGSSceneAction_vtbl* vtable = (*(const BGSSceneAction_vtbl**)this);  // src: GUESS (high) vtable pointer of this
     // clear flag bit 0 before the virtual call
-    this->unk14 &= 0xfe;
+    this->runStateFlags &= 0xfe;
     // vtable slot 5 is BGSSceneAction_vtbl::Loops
     __int64 result = ((long long (*)(BGSSceneAction*))(*(const BGSSceneAction_vtbl**)this)->Loops)(this);  // src: GUESS (medium) virtual call result; class: GUESS (confidence: medium) (read, not recorded)
     // no result: set flag bit 1
     if (!(unsigned char)result)
-        this->unk14 |= 2;
+        this->runStateFlags |= 2;
     return result;
 }
 
@@ -190,7 +190,7 @@ BGSSceneAction* BGSSceneAction::CreateAction(int actionType /* src: GUESS (high)
         if (action) {
             action->actorID = 0xFFFFFFFFu;
             *(unsigned long long*)&action->startPhase = 0;
-            action->unk14 &= 0xFC;
+            action->runStateFlags &= 0xFC;
             action->index &= 0xC0000000u;
             (*(void**)action) = vtbl_141859628;
             ((Struct_1403aabb0_action*)action)->unk20 = 0;
@@ -205,7 +205,7 @@ BGSSceneAction* BGSSceneAction::CreateAction(int actionType /* src: GUESS (high)
         if (action) {
             action->actorID = 0xFFFFFFFFu;
             *(unsigned long long*)&action->startPhase = 0;
-            action->unk14 &= 0xFC;
+            action->runStateFlags &= 0xFC;
             action->index &= 0xC0000000u;
             (*(void**)action) = vtbl_1418596d0;
             *(unsigned*)&((Struct_1403aabb0_action*)action)->unk20 = 0;

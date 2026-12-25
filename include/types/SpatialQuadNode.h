@@ -17,7 +17,7 @@ struct Struct_1405175a0;  // classhdr: method type
 struct SpatialQuadNode {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
 
-    void* unk00;                              // 00
+    void* terrainManager;                     // 00  // src: GUESS (confidence: medium) (constructor owner, used to allot child nodes from the terrain manager)
     uint64_t unk08;                           // 08  std::uint64_t
     uint64_t unk10;                           // 10  std::uint64_t
     uint64_t unk18;                           // 18  std::uint64_t
@@ -36,7 +36,7 @@ struct SpatialQuadNode {
 };
 
 static_assert(sizeof(SpatialQuadNode) == 0x50, "SpatialQuadNode layout");
-static_assert(offsetof(SpatialQuadNode, unk00) == 0x00, "SpatialQuadNode layout");
+static_assert(offsetof(SpatialQuadNode, terrainManager) == 0x00, "SpatialQuadNode layout");
 static_assert(offsetof(SpatialQuadNode, unk08) == 0x08, "SpatialQuadNode layout");
 static_assert(offsetof(SpatialQuadNode, unk10) == 0x10, "SpatialQuadNode layout");
 static_assert(offsetof(SpatialQuadNode, unk18) == 0x18, "SpatialQuadNode layout");

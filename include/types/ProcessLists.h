@@ -52,7 +52,7 @@ struct ProcessLists {
     uint8_t pad00F;                           // 0F  std::uint8_t
     int32_t numberHighActors;                 // 10  std::int32_t
     float crimeUpdateTimer;                   // 14  // src: FO4_PDB +0x14 (old: unk014)
-    uint32_t unk018;                          // 18  std::uint32_t
+    uint32_t nextCrimeNumber;                 // 18  std::uint32_t  // src: GUESS (confidence: high) (each new Crime takes this value as its number and increments it)
     float removeExcessDeadTimer;              // 1C
     unsigned char movementSyncSema[0x8];              // 20  BSSemaphore
     uint32_t unk028;                          // 28  std::uint32_t
@@ -69,8 +69,8 @@ struct ProcessLists {
     clib::BSSpinLock magicEffectsLock;        // 120  mutable BSSpinLock
     clib::BSTArray<BSTempEffect*> interfaceEffects; // 128  BSTArray<NiPointer<BSTempEffect>>
     clib::BSSpinLock interfaceEffectsLock;    // 140  mutable BSSpinLock
-    uint64_t unk148;                          // 148  std::uint64_t
-    void* unk150;                             // 150
+    uint64_t muzzleFlashList;                 // 148  std::uint64_t  // src: GUESS (confidence: high) (head of the list that the reference muzzle flash functions walk)
+    void* muzzleFlashListNext;                // 150  // src: GUESS (confidence: medium) (next node pointer of that list head, unlinked on removal)
     clib::BSTArray<uint32_t> tempShouldMoves; // 158  BSTArray<ObjectRefHandle>
     clib::BSSimpleList<uint32_t> aliveActorList; // 170  BSSimpleList<ActorHandle>
     clib::BSTArray<uint32_t> initPackageLocationsQueue; // 180  BSTArray<ActorHandle>
@@ -238,7 +238,7 @@ static_assert(offsetof(ProcessLists, updatingLowList) == 0x0E, "ProcessLists lay
 static_assert(offsetof(ProcessLists, pad00F) == 0x0F, "ProcessLists layout");
 static_assert(offsetof(ProcessLists, numberHighActors) == 0x10, "ProcessLists layout");
 static_assert(offsetof(ProcessLists, crimeUpdateTimer) == 0x14, "ProcessLists layout");
-static_assert(offsetof(ProcessLists, unk018) == 0x18, "ProcessLists layout");
+static_assert(offsetof(ProcessLists, nextCrimeNumber) == 0x18, "ProcessLists layout");
 static_assert(offsetof(ProcessLists, removeExcessDeadTimer) == 0x1C, "ProcessLists layout");
 static_assert(offsetof(ProcessLists, movementSyncSema) == 0x20, "ProcessLists layout");
 static_assert(offsetof(ProcessLists, unk028) == 0x28, "ProcessLists layout");
@@ -255,8 +255,8 @@ static_assert(offsetof(ProcessLists, magicEffects) == 0x108, "ProcessLists layou
 static_assert(offsetof(ProcessLists, magicEffectsLock) == 0x120, "ProcessLists layout");
 static_assert(offsetof(ProcessLists, interfaceEffects) == 0x128, "ProcessLists layout");
 static_assert(offsetof(ProcessLists, interfaceEffectsLock) == 0x140, "ProcessLists layout");
-static_assert(offsetof(ProcessLists, unk148) == 0x148, "ProcessLists layout");
-static_assert(offsetof(ProcessLists, unk150) == 0x150, "ProcessLists layout");
+static_assert(offsetof(ProcessLists, muzzleFlashList) == 0x148, "ProcessLists layout");
+static_assert(offsetof(ProcessLists, muzzleFlashListNext) == 0x150, "ProcessLists layout");
 static_assert(offsetof(ProcessLists, tempShouldMoves) == 0x158, "ProcessLists layout");
 static_assert(offsetof(ProcessLists, aliveActorList) == 0x170, "ProcessLists layout");
 static_assert(offsetof(ProcessLists, initPackageLocationsQueue) == 0x180, "ProcessLists layout");

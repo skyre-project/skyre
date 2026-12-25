@@ -78,6 +78,6 @@ struct BGSProcedureSandbox : public BGSProcedureTyped {
 
 static_assert(sizeof(BGSProcedureSandbox) == 0x38, "BGSProcedureSandbox layout");
 static_assert(offsetof(BGSProcedureSandbox, parameters) == 0x08, "BGSProcedureSandbox layout");
-static_assert(offsetof(BGSProcedureSandbox, unk20) == 0x20, "BGSProcedureSandbox layout");
+static_assert(offsetof(BGSProcedureSandbox, parametersArePointers) == 0x20, "BGSProcedureSandbox layout");
 static_assert(offsetof(BGSProcedureSandbox, flags) == 0x28, "BGSProcedureSandbox layout");
 static_assert(offsetof(BGSProcedureSandbox, flagOverrides) == 0x30, "BGSProcedureSandbox layout");

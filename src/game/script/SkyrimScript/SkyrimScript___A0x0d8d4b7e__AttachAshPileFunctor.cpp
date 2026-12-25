@@ -61,7 +61,7 @@ unsigned int SkyrimScript___A0x0d8d4b7e__AttachAshPileFunctor::sub_1409ff330(Sav
     unsigned firstValue = 0;  // src: GUESS (low)
     if (handleObj) firstValue = handleObj->unk14;
     bool firstPassed = passedFirst && sub_1409cf9b0(other, firstValue);  // src: GUESS (low)
-    TESForm* secondObj = (TESForm*)this->unk18;  // src: GUESS (low)
+    TESForm* secondObj = (TESForm*)this->ashPileForm;  // src: GUESS (low)
     if (secondObj) secondValue = secondObj->formID;
     bool result = firstPassed && sub_1409cf9b0(other, secondValue);  // src: GUESS (low)
     return (unsigned int)(bool)(result);
@@ -98,7 +98,7 @@ unsigned int SkyrimScript___A0x0d8d4b7e__AttachAshPileFunctor::ResolveFromHandle
         candidate = TESForm_GetFormByNumericID(formId);
         if (candidate) {
             if (candidate->IsBoundObject()) {
-                this->unk18 = candidate;
+                this->ashPileForm = candidate;
                 goto L13;
             }
         }

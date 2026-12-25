@@ -11,9 +11,9 @@ struct Opaque_140ed18f0_a2;
 typedef unsigned (*Slot7)(void*, void*, void*);
 
 extern "C" unsigned sub_140ed18f0(BSResource___A0xac99f91c__GlobalLocations* self, Opaque_140ed18f0_a2* a2, Opaque_140ed18f0_a3* a3) {
-    LockGuard g(&*(char*)&self->unk14[0]);
+    LockGuard g(&*(char*)&self->listLock[0]);
     unsigned r = 1;
-    for (LNode* n = *(LNode**)&self->unk20; n; n = n->next) {
+    for (LNode* n = *(LNode**)&self->sortedLocations; n; n = n->next) {
         if (!r) break;
         r = ((Slot7)(*(void***)n->obj)[7])(n->obj, a2, a3);
     }

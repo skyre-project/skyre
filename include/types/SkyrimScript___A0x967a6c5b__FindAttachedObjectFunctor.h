@@ -14,8 +14,8 @@ struct SkyrimScript___A0x967a6c5b__FindAttachedObjectFunctor {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~SkyrimScript___A0x967a6c5b__FindAttachedObjectFunctor(); // slot 000 (no vtable struct)
 
-    clib::BSFixedString unk08;                // 08  BSFixedString
-    void* unk10;                              // 10
+    clib::BSFixedString scriptTypeName;       // 08  BSFixedString  // src: GUESS (confidence: medium) (string compared with each script type name up the parent chain)
+    void* foundObject;                        // 10  // src: GUESS (confidence: high) (receives a counted reference to the object whose type chain matches)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD unsigned sub_1409c0a40(char* chain /* src: GUESS (medium) */); // sub_1409c0a40
@@ -23,5 +23,5 @@ struct SkyrimScript___A0x967a6c5b__FindAttachedObjectFunctor {
 };
 
 static_assert(sizeof(SkyrimScript___A0x967a6c5b__FindAttachedObjectFunctor) == 0x18, "SkyrimScript___A0x967a6c5b__FindAttachedObjectFunctor layout");
-static_assert(offsetof(SkyrimScript___A0x967a6c5b__FindAttachedObjectFunctor, unk08) == 0x08, "SkyrimScript___A0x967a6c5b__FindAttachedObjectFunctor layout");
-static_assert(offsetof(SkyrimScript___A0x967a6c5b__FindAttachedObjectFunctor, unk10) == 0x10, "SkyrimScript___A0x967a6c5b__FindAttachedObjectFunctor layout");
+static_assert(offsetof(SkyrimScript___A0x967a6c5b__FindAttachedObjectFunctor, scriptTypeName) == 0x08, "SkyrimScript___A0x967a6c5b__FindAttachedObjectFunctor layout");
+static_assert(offsetof(SkyrimScript___A0x967a6c5b__FindAttachedObjectFunctor, foundObject) == 0x10, "SkyrimScript___A0x967a6c5b__FindAttachedObjectFunctor layout");

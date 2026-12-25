@@ -13,15 +13,15 @@ struct Struct_1402549f0;
 
 struct EntryListNode {
     unsigned char _pad_0[0x8];
-    void* unk08;                              // 08  // src: SHAPE (gap member: 5 accesses in 3 functions, width from our code; no class evidence)
+    void* item;                               // 08  // src: SHAPE (gap member: 5 accesses in 3 functions, width from our code; no class evidence)  // src: GUESS (confidence: high) (head item of the grass object list; next node follows, as in TESRegionGrassObjectList)
     Struct_1402549f0* next;                   // 10  // src: GUESS (confidence: medium) +0x10 (old: unk10)
-    char unk18;                               // 18
+    char ownsItems;                           // 18  // src: GUESS (confidence: high) (when set, a removed entry is also deleted)
     unsigned char _pad_19[0x3];
-    uint32_t unk1C;                           // 1C  std::uint32_t
+    uint32_t itemCount;                       // 1C  std::uint32_t  // src: GUESS (confidence: high) (decremented when an entry is removed from the list)
 };
 
 static_assert(sizeof(EntryListNode) == 0x20, "EntryListNode layout");
-static_assert(offsetof(EntryListNode, unk08) == 0x08, "EntryListNode layout");
+static_assert(offsetof(EntryListNode, item) == 0x08, "EntryListNode layout");
 static_assert(offsetof(EntryListNode, next) == 0x10, "EntryListNode layout");
-static_assert(offsetof(EntryListNode, unk18) == 0x18, "EntryListNode layout");
-static_assert(offsetof(EntryListNode, unk1C) == 0x1C, "EntryListNode layout");
+static_assert(offsetof(EntryListNode, ownsItems) == 0x18, "EntryListNode layout");
+static_assert(offsetof(EntryListNode, itemCount) == 0x1C, "EntryListNode layout");

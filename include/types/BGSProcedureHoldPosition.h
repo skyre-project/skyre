@@ -72,6 +72,6 @@ struct BGSProcedureHoldPosition : public BGSProcedureTyped {
 
 static_assert(sizeof(BGSProcedureHoldPosition) == 0x38, "BGSProcedureHoldPosition layout");
 static_assert(offsetof(BGSProcedureHoldPosition, parameters) == 0x08, "BGSProcedureHoldPosition layout");
-static_assert(offsetof(BGSProcedureHoldPosition, unk20) == 0x20, "BGSProcedureHoldPosition layout");
+static_assert(offsetof(BGSProcedureHoldPosition, parametersArePointers) == 0x20, "BGSProcedureHoldPosition layout");
 static_assert(offsetof(BGSProcedureHoldPosition, flags) == 0x28, "BGSProcedureHoldPosition layout");
 static_assert(offsetof(BGSProcedureHoldPosition, flagOverrides) == 0x30, "BGSProcedureHoldPosition layout");

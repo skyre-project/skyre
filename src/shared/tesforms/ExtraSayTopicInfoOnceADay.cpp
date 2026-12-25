@@ -56,8 +56,8 @@ ExtraSayTopicInfoOnceADay* ExtraSayTopicInfoOnceADay::Construct_140186b80() {
         MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
     SayTopicOnceADayListNode* allocated = (SayTopicOnceADayListNode*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (medium)
     if (allocated) {
-        allocated->unk00 = 0;
-        allocated->unk08 = 0;
+        allocated->item = 0;
+        allocated->next = 0;
     }
     this->saidOnceTopicInfos = (clib::BSSimpleList<SayOnceTopicInfos*>*)allocated;
     return this;
@@ -82,11 +82,11 @@ ExtraSayTopicInfoOnceADay* ExtraSayTopicInfoOnceADay::Construct_140186c10(long l
         if (first->unk00 != 0) {
             SayTopicOnceADayNode* nn = (SayTopicOnceADayNode*)MMAlloc(0x10);  // src: GUESS (low) -- new list node
             if (nn != 0) {
-                *(long long*)&nn->unk00 = first->unk00;
-                nn->unk08 = 0;
+                *(long long*)&nn->topicInfos = first->unk00;
+                nn->next = 0;
                 newNode = nn;
             }
-            *(long long*)&newNode->unk08 = first->unk08;
+            *(long long*)&newNode->next = first->unk08;
             first->unk08 = (long long)newNode;
         }
         first->unk00 = entry;
@@ -103,32 +103,32 @@ void** ExtraSayTopicInfoOnceADay::Destruct() {
     SayTopicOnceADayListNode* pairs = (SayTopicOnceADayListNode*)extra[2];  // src: GUESS (medium) (list at +0x10)
     if (pairs) {
         for (;;) {
-            void* key = pairs->unk00;  // src: GUESS (low) (first pair slot)
+            void* key = pairs->item;  // src: GUESS (low) (first pair slot)
             if (!key)
                 break;
-            SayTopicOnceADayNode* value = pairs->unk08;  // src: GUESS (low) (second pair slot)
+            SayTopicOnceADayNode* value = pairs->next;  // src: GUESS (low) (second pair slot)
             if (value) {
-                pairs->unk08 = value->unk08;
-                pairs->unk00 = value->unk00;
-                value->unk08 = 0;
-                value->unk00 = 0;
+                pairs->next = value->next;
+                pairs->item = value->topicInfos;
+                value->next = 0;
+                value->topicInfos = 0;
                 FreeObj16(value);
             } else {
-                pairs->unk00 = 0;
+                pairs->item = 0;
             }
             FreeObj16(key);
         }
         SayTopicOnceADayListNode* pairHead = (SayTopicOnceADayListNode*)extra[2];  // src: GUESS (medium) (list head reloaded for second pass)
         if (pairHead) {
-            for (Struct_140186d10_node* node = (Struct_140186d10_node*)pairHead->unk08; node; *(void**)& pairHead->unk08 = node) {  // src: GUESS (low) (chain walk)
+            for (Struct_140186d10_node* node = (Struct_140186d10_node*)pairHead->next; node; *(void**)& pairHead->next = node) {  // src: GUESS (low) (chain walk)
                 void** nextSlot = (void**)&node->unk08;  // src: GUESS (low) (link field)
                 node = (Struct_140186d10_node*)*nextSlot;
                 *nextSlot = 0;
-                SayTopicOnceADayNode* head = pairHead->unk08;  // src: GUESS (low) (detached node)
+                SayTopicOnceADayNode* head = pairHead->next;  // src: GUESS (low) (detached node)
                 if (head)
                     sub_14018ec50(head, 1);
             }
-            pairHead->unk00 = 0;
+            pairHead->item = 0;
             FreeObj16(pairHead);
         }
     }
@@ -153,32 +153,32 @@ ExtraSayTopicInfoOnceADay* ExtraSayTopicInfoOnceADay::DeletingDtor(char freeSelf
     listHead = (SayTopicOnceADayListNode*)((void**)this)[2];
     if (listHead) {
         for (;;) {
-            entry = (void**)listHead->unk00;
+            entry = (void**)listHead->item;
             if (!entry)
                 break;
-            child = listHead->unk08;
+            child = listHead->next;
             if (child) {
-                listHead->unk08 = child->unk08;
-                listHead->unk00 = child->unk00;
-                child->unk08 = 0;
-                child->unk00 = 0;
+                listHead->next = child->next;
+                listHead->item = child->topicInfos;
+                child->next = 0;
+                child->topicInfos = 0;
                 ((FreeFn)operator_delete_sized)(child, 0x10);
             } else {
-                listHead->unk00 = 0;
+                listHead->item = 0;
             }
             ((FreeFn)operator_delete_sized)(entry, 0x10);
         }
         list = (SayTopicOnceADayListNode*)((void**)this)[2];
         if (list) {
-            for (iter = (Struct_14018fac0_iter*)list->unk08; iter; *(void**)& list->unk08 = iter) {
+            for (iter = (Struct_14018fac0_iter*)list->next; iter; *(void**)& list->next = iter) {
                 nextPtr = (void**)&iter->unk08;
                 iter = (Struct_14018fac0_iter*)*nextPtr;
                 *nextPtr = 0;
-                node = list->unk08;
+                node = list->next;
                 if (node)
                     sub_14018ec50(node, 1);
             }
-            list->unk00 = 0;
+            list->item = 0;
             ((FreeFn)operator_delete_sized)(list, 0x10);
         }
     }

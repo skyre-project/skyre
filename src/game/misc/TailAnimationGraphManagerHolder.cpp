@@ -106,7 +106,7 @@ void TailAnimationGraphManagerHolder::SetManagerAsDependent(void* queryObj /* sr
         void* animGraphMgr = 0;  // src: GUESS (medium)
         if (((IAnimationGraphManagerHolder*)queryObj)->GetAnimationGraphManagerImpl(&queriedObj)) {
             if (this->GetAnimationGraphManagerImpl(&animGraphMgr)) {
-                sub_140bc0e70(queriedObj, &animGraphMgr, &this->unk18);
+                sub_140bc0e70(queriedObj, &animGraphMgr, &this->dependentManagers);
             }
         }
         if (animGraphMgr) {
@@ -132,7 +132,7 @@ void TailAnimationGraphManagerHolder::DetachWeaponManagerImpl(void* queryRef /* 
         void* mgrImpl = 0;  // src: GUESS (medium)
         if (((IAnimationGraphManagerHolder*)queryRef)->GetAnimationGraphManagerImpl(&iface)) {
             if (this->GetAnimationGraphManagerImpl(&mgrImpl)) {
-                BSAnimationGraphManager_RemoveDependentManager(iface, &mgrImpl, &this->unk18);
+                BSAnimationGraphManager_RemoveDependentManager(iface, &mgrImpl, &this->dependentManagers);
             }
         }
         if (mgrImpl) {
@@ -155,7 +155,7 @@ TailAnimationGraphManagerHolder* TailAnimationGraphManagerHolder::DeletingDtor(c
     SKD_FN(140557240);
     void** vptrSlot = (void**)this;  // src: GUESS (medium) (points at the vptr; written twice below)
     *vptrSlot = TailAnimationGraphManagerHolder_vftable;
-    BSTSmartPointerArray_dtor_57160((long long*)(&this->unk18));
+    BSTSmartPointerArray_dtor_57160((long long*)(&this->dependentManagers));
     BSAnimationGraphManager* refHolder = this->WeaponAnimationGraphManagerHolder::animationGraphManager;  // src: GUESS (medium) (object whose refcount at +0x8 is released) [retyped refHolder -> BSAnimationGraphManager: GUESS (confidence: medium), read off the code]
     *vptrSlot = WeaponAnimationGraphManagerHolder_vftable;
     if (refHolder && _InterlockedExchangeAdd((volatile long*)&refHolder->_refCount, -1) == 1)

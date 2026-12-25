@@ -82,9 +82,9 @@ void MoviePlaybackEntry::Destruct_1411b3950() {
 void MoviePlaybackEntry::Shutdown() {
     SKD_FN(1411b22e0);
     Fin fin{(long long*)this};  // src: GUESS (low) scope guard that zeroes the struct on exit
-    if (this->unk00)
-        BinkClose(this->unk00);
-    Struct_1411b22e0_state* state = (Struct_1411b22e0_state*)this->unk08;  // src: GUESS (medium) sub-object at +0x08 of player
+    if (this->binkHandle)
+        BinkClose(this->binkHandle);
+    Struct_1411b22e0_state* state = (Struct_1411b22e0_state*)this->videoTextures;  // src: GUESS (medium) sub-object at +0x08 of player
     if (state && state->unk38) {
         // Release each entry of the 0x38 array (count at +0x18).
         for (unsigned idx = 0; idx < state->unk18; ++idx) {  // src: GUESS (high) loop index

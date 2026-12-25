@@ -248,7 +248,7 @@ __forceinline void SearchObjects(AIProcess* process, TESObjectREFR* actor, TESPa
         const TESForm* object = PackageTarget_GetTargObject(wanted);
         if (object->formType == kFormList) {
             // Each search looks for the next form of the list.
-            auto& list = reinterpret_cast<const TESForm*&>(process->unk120);
+            auto& list = reinterpret_cast<const TESForm*&>(process->targetFormList);
             auto& index = reinterpret_cast<short&>(process->formListNumb);
             if (list) {
                 ++index;

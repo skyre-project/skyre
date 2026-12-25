@@ -15,7 +15,7 @@ struct BSPlatformNamedEntry {
     void* unk10;                              // 10
     unsigned char _pad_18[0x8];
     uint8_t unk20[40];                        // 20  std::uint8_t [0x28]  // src: SHAPE (embedded object: its address taken at 2 sites in 2 functions, never read at +0; extent up to the next offset our code touches; no type evidence)
-    uint8_t unk48[40];                        // 48  std::uint8_t [0x28]  // src: SHAPE (embedded object: its address taken at 2 sites in 2 functions, never read at +0; extent up to the next offset our code touches; no type evidence)
+    uint8_t contentID[40];                    // 48  std::uint8_t [0x28]  // src: SHAPE (embedded object: its address taken at 2 sites in 2 functions, never read at +0; extent up to the next offset our code touches; no type evidence)  // src: GUESS (confidence: high) (assigned from a copied BSPlatform ContentId)
     void* unk70;                              // 70
     int32_t unk78;                            // 78  std::int32_t
     unsigned char _pad_7C[0x4];
@@ -28,7 +28,7 @@ struct BSPlatformNamedEntry {
 static_assert(sizeof(BSPlatformNamedEntry) == 0xB0, "BSPlatformNamedEntry layout");
 static_assert(offsetof(BSPlatformNamedEntry, unk10) == 0x10, "BSPlatformNamedEntry layout");
 static_assert(offsetof(BSPlatformNamedEntry, unk20) == 0x20, "BSPlatformNamedEntry layout");
-static_assert(offsetof(BSPlatformNamedEntry, unk48) == 0x48, "BSPlatformNamedEntry layout");
+static_assert(offsetof(BSPlatformNamedEntry, contentID) == 0x48, "BSPlatformNamedEntry layout");
 static_assert(offsetof(BSPlatformNamedEntry, unk70) == 0x70, "BSPlatformNamedEntry layout");
 static_assert(offsetof(BSPlatformNamedEntry, unk78) == 0x78, "BSPlatformNamedEntry layout");
 static_assert(offsetof(BSPlatformNamedEntry, unk80) == 0x80, "BSPlatformNamedEntry layout");

@@ -185,11 +185,11 @@ extern "C" void sub_1406827e0(Actor* self /* src: GUESS (medium) */, TESForm* of
     }
 
     RefGuard refA;  // src: GUESS (low)
-    unsigned handleA = crimeRecord->unk08;  // src: GUESS (low)
+    unsigned handleA = crimeRecord->victimHandle;  // src: GUESS (low)
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&handleA, &refA.p);  // src: GUESS (low)
 
     RefGuard refB;  // src: GUESS (low)
-    unsigned handleB = crimeRecord->unk0C;  // src: GUESS (low)
+    unsigned handleB = crimeRecord->criminalHandle;  // src: GUESS (low)
     BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handleB, &refB.p);  // src: GUESS (low)
 
     victimActor->ForceDetectEvent(criminal);
@@ -230,7 +230,7 @@ extern "C" void sub_1406827e0(Actor* self /* src: GUESS (medium) */, TESForm* of
     bool needsWitness;  // src: GUESS (medium)
     {
         RefGuard refC;  // src: GUESS (low)
-        unsigned handleC = crimeRecord->unk0C;  // src: GUESS (low)
+        unsigned handleC = crimeRecord->criminalHandle;  // src: GUESS (low)
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handleC, &refC.p);  // src: GUESS (low)
         TESObjectREFR* refPtr = (TESObjectREFR*)refC.p;  // src: GUESS (low)
         if (refPtr && ((refPtr->formFlags & 0x820) != 0 ||
@@ -243,12 +243,12 @@ extern "C" void sub_1406827e0(Actor* self /* src: GUESS (medium) */, TESForm* of
 
     if (needsWitness) {
         ScrapArray witnesses;  // src: GUESS (medium)
-        Ctx witnessCtx(&witnesses, crimeRecord->unk0C, crimeRecord->unk08);  // src: GUESS (medium)
+        Ctx witnessCtx(&witnesses, crimeRecord->criminalHandle, crimeRecord->victimHandle);  // src: GUESS (medium)
         ProcessLists_AlertWitnesses(ProcessLists_pInstance, &witnessCtx);
 
         char factionSet = 0;  // src: GUESS (low)
         RefGuard refD;  // src: GUESS (low)
-        unsigned handleD = crimeRecord->unk08;  // src: GUESS (low)
+        unsigned handleD = crimeRecord->victimHandle;  // src: GUESS (low)
         BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&handleD, &refD.p);  // src: GUESS (low)
 
         unsigned i = 0;  // src: GUESS (medium)

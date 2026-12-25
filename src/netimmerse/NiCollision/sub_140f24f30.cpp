@@ -84,7 +84,7 @@ extern "C" __int64 sub_140f24f30(
     __m128 extra;  // src: GUESS (low)
     TransformData td;  // src: GUESS (low)
 
-    if ((uint32_t)rootA->unk34 > 1u) {
+    if ((uint32_t)rootA->collisionMode > 1u) {
         __m128 t0 = _mm_loadu_ps((const float*)&objA->unk8C);  // src: GUESS (low)
         tagA = objA->unk9C;
         owner = rootB;
@@ -105,18 +105,18 @@ extern "C" __int64 sub_140f24f30(
     _mm_storeu_ps((float*)td.v24, extra);
     td.v23 = tagA;
 
-    if (!rootB->unk38)
+    if (!rootB->modelBoundingVolume)
         return 0;
 
-    if (!owner->unk60)
+    if (!owner->worldVertices)
         NiCollisionData_CreateWorldVertices(owner);
     NiCollisionData_UpdateWorldVertices(owner);
 
-    __int64 handler = rootB->unk40;  // src: GUESS (medium)
+    __int64 handler = rootB->worldBoundingVolume;  // src: GUESS (medium)
     (*(void (**)(__int64, __int64, TransformData*))(*(__int64*)handler + 0x28LL))(
-        handler, rootB->unk38, &td);
+        handler, rootB->modelBoundingVolume, &td);
 
-    uint16_t count = owner->unk74;  // src: GUESS (medium)
+    uint16_t count = owner->triangleCount;  // src: GUESS (medium)
     uint16_t index = 0;  // src: GUESS (medium)
     if (!count)
         return 0;
@@ -143,7 +143,7 @@ extern "C" __int64 sub_140f24f30(
                 contact->triangleB = (__int64)&elem[0];
             hitFlag->unk00 = 1;
             int result = NiCollisionData_FindCollisionProcessing(  // src: GUESS (medium)
-                (NiCollisionData*)owner, contact, owner->unk30, rootB->unk30);
+                (NiCollisionData*)owner, contact, owner->propagationMode, rootB->propagationMode);
             if (result == 1)
                 return 1;
             if (result == 2)

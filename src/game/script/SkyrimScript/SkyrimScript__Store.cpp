@@ -91,7 +91,7 @@ unsigned int SkyrimScript__Store::Open_1409ceac0(const char* name) {
                     BSFixedString_assign_b11e0(&this->relPath, &t.p);
                 }
                 *(unsigned short*)&this->hasOpenFile = 0x101;  // src: GUESS (confidence: medium) (read off the code: member unsigned short*)
-                this->unk20 = 0;
+                this->filePosition = 0;
             }
         }
         if (!*(char*)&this->hasOpenFile) {
@@ -149,7 +149,7 @@ bool SkyrimScript__Store::IsAtEnd() {
     typedef bool (*Fn)(void*);
     if (!this->GetIsOpen()) return true;
     if (!this->GetIsGood()) return true;
-    return this->unk20 == this->stream->totalSize;
+    return this->filePosition == this->stream->totalSize;
 }
 
 // sub_1409cee30  name: SkyrimScript::Store::GetSize  // src: LE_MAP (?GetSize@Store@SkyrimScript@@UBEIXZ, matched by vtable slot 0x1 of SkyrimScript::Store)
@@ -190,7 +190,7 @@ uint32_t SkyrimScript__Store::Seek(int off /* src: GUESS (medium) */, int whence
         }
         BSResource__ArchiveStream* stream = this->stream;
         typedef unsigned (*SeekFn)(void*, long long, long long, void*);
-        unsigned seekResult = ((SeekFn)(*(void***)stream)[8])(stream, off, seekMode, &this->unk20);  // src: GUESS (medium)
+        unsigned seekResult = ((SeekFn)(*(void***)stream)[8])(stream, off, seekMode, &this->filePosition);  // src: GUESS (medium)
         ok = seekResult ? ok : 0;
     }
     return ok;  // src: GUESS (low)
@@ -220,7 +220,7 @@ uint32_t SkyrimScript__Store::Read(unsigned n /* src: GUESS (high) */, void* dst
             bool failed = ((RdFn)(*(const BSResource__Stream_vtbl**)stream)->DoRead)(stream, ((char*)dst) + done, left, &got) != 0;  // src: GUESS (medium); class: RECORDED (receiver seen in the original game)
             if (failed) this->fileIsGood = false;
         }
-        this->unk20 += got;
+        this->filePosition += got;
         done += got;
         left -= got;
     } while (left && !((Fn)(*(const SkyrimScript__Store_vtbl**)this)->GetIsEOS)(this));

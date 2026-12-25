@@ -354,12 +354,12 @@ unsigned* ExtraDataList::GetEnableStateParent(unsigned* out /* src: GUESS (mediu
             bool hasFlag = false;  // src: GUESS (low)
             ExtraPresenceBits* presenceBits = self->presence;  // src: GUESS (medium)
             if (presenceBits)
-                hasFlag = (presenceBits->unk16 & 8) != 0;
+                hasFlag = (presenceBits->presenceBits176To183 & 8) != 0;
             if (lock)
                 BSReadWriteLock_UnlockForRead(lock);
             if (hasFlag) {
                 ExtraMissingRefIDs* subRecord = (ExtraMissingRefIDs*)self->GetExtraByType(0xB3);  // src: GUESS (low)
-                TESForm* form = TESForm_GetFormByNumericID(*(unsigned int*)&subRecord->unk20);  // src: GUESS (medium)
+                TESForm* form = TESForm_GetFormByNumericID(*(unsigned int*)&subRecord->enableParentFormID);  // src: GUESS (medium)
                 if (form) {
                     TESObjectREFR* refr = form->AsReference2();  // src: GUESS (medium)
                     if (refr) {

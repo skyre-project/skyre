@@ -51,10 +51,10 @@ struct MainMenu : public IMenu, public BSTEventSinkT<BSSystemEvent>, public BSTE
     void* __vftable_GFxFunctionHandler_;      // 40
     unsigned char _pad_48[0x8];
     clib::BSScaleformExternalTexture gamerIconTexture; // 50  BSScaleformExternalTexture
-    uint32_t unk68;                           // 68  std::uint32_t
+    uint32_t dlcLoadState;                    // 68  std::uint32_t  // src: GUESS (confidence: medium) (Set to 2 after DoneLoadingDLC is sent; 1 makes the menu ignore a message)
     uint8_t unk6C;                            // 6C  std::uint8_t
     uint8_t unk6D;                            // 6D  std::uint8_t
-    uint8_t unk6E;                            // 6E  std::uint8_t
+    uint8_t isPressStartStateShown;           // 6E  std::uint8_t  // src: GUESS (confidence: medium) (Set when ShowPressStartState is invoked, and from the menu show message)
     uint8_t pad6F;                            // 6F  std::uint8_t
 
     // ---- class methods (classhdr.py) ----
@@ -96,8 +96,8 @@ static_assert(offsetof(MainMenu, fxDelegate) == 0x28, "MainMenu layout");
 // inherit.py: base BSTEventSink<BSSaveDataEvent> at 0x38 (was offsetof(MainMenu, __vftable_BSTEventSink__38); `inherit.py verify` checks it)
 static_assert(offsetof(MainMenu, __vftable_GFxFunctionHandler_) == 0x40, "MainMenu layout");
 static_assert(offsetof(MainMenu, gamerIconTexture) == 0x50, "MainMenu layout");
-static_assert(offsetof(MainMenu, unk68) == 0x68, "MainMenu layout");
+static_assert(offsetof(MainMenu, dlcLoadState) == 0x68, "MainMenu layout");
 static_assert(offsetof(MainMenu, unk6C) == 0x6C, "MainMenu layout");
 static_assert(offsetof(MainMenu, unk6D) == 0x6D, "MainMenu layout");
-static_assert(offsetof(MainMenu, unk6E) == 0x6E, "MainMenu layout");
+static_assert(offsetof(MainMenu, isPressStartStateShown) == 0x6E, "MainMenu layout");
 static_assert(offsetof(MainMenu, pad6F) == 0x6F, "MainMenu layout");

@@ -13,12 +13,12 @@ struct Struct_1403c36c0;
 
 struct FaceGenHeadMeshRecord {
     unsigned char _pad_0[0x10];
-    void* unk10;                              // 10
-    Struct_1403c36c0* unk18;                  // 18  (retail code: Struct_1403c36c0)
-    void* unk20;                              // 20
+    void* baseMesh;                           // 10  // src: GUESS (confidence: high) (Triangle shape set by PrepareHeadGeometry and cloned by CreateNewMesh)
+    Struct_1403c36c0* triHandle;              // 18  (retail code: Struct_1403c36c0)  // src: GUESS (confidence: high) (Filled by BSFaceGenDB_TRI_Demand with the morph file's entry)
+    void* dynamicMorphData;                   // 20  // src: GUESS (confidence: medium) (Holds the loaded object that ApplyDynamicMorph is then run with)
 };
 
 static_assert(sizeof(FaceGenHeadMeshRecord) == 0x28, "FaceGenHeadMeshRecord layout");
-static_assert(offsetof(FaceGenHeadMeshRecord, unk10) == 0x10, "FaceGenHeadMeshRecord layout");
-static_assert(offsetof(FaceGenHeadMeshRecord, unk18) == 0x18, "FaceGenHeadMeshRecord layout");
-static_assert(offsetof(FaceGenHeadMeshRecord, unk20) == 0x20, "FaceGenHeadMeshRecord layout");
+static_assert(offsetof(FaceGenHeadMeshRecord, baseMesh) == 0x10, "FaceGenHeadMeshRecord layout");
+static_assert(offsetof(FaceGenHeadMeshRecord, triHandle) == 0x18, "FaceGenHeadMeshRecord layout");
+static_assert(offsetof(FaceGenHeadMeshRecord, dynamicMorphData) == 0x20, "FaceGenHeadMeshRecord layout");

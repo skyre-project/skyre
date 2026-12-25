@@ -123,7 +123,7 @@ long long BGSCameraPathManager::AddLoadedPath(BGSCameraPath* item /* src: GUESS 
     s64 ret;  // src: GUESS (medium) (never assigned, returned as-is)
     if (item) {
         // self+0x20 is the array base, self+0x32 is its u16 count; offsets are not header members.
-        BSTSparsePtrArray_SetAt((char*)((Struct_140318020_self_2*)self)->unk20, self->unk32, &((void*)item));
+        BSTSparsePtrArray_SetAt((char*)((Struct_140318020_self_2*)self)->unk20, self->loadedPathCount, &((void*)item));
     }
     return ret;  // src: GUESS (low)
 }
@@ -134,7 +134,7 @@ long long BGSCameraPathManager::InitLoadedPaths() {
     SKD_FN(140318050);
     BGSCameraPathManager* self /* src: GUESS (medium) owner whose array at +0x28 is compacted */ = this;
     unsigned short si = 0;  // src: GUESS (medium) running copy index, starts at 0
-    unsigned int entryCount = self->unk32;  // src: GUESS (medium) count at +0x32
+    unsigned int entryCount = self->loadedPathCount;  // src: GUESS (medium) count at +0x32
     unsigned int i = 0;  // src: GUESS (medium) entry index
     if (entryCount) {
         s64 byteOffset = 0;  // src: GUESS (medium) byte offset into entry array
@@ -144,19 +144,19 @@ long long BGSCameraPathManager::InitLoadedPaths() {
                 entry->InitItemImpl();
                 if (!BGSCameraPath_InitParents((BGSCameraPath*)entry))
                     goto inc;
-                if (i < self->unk32) {
+                if (i < self->loadedPathCount) {
                     if (*(long long*)((long long)self->unk28 + byteOffset))
                         --self->unk34;
                 } else {
-                    self->unk32 = i + 1;
+                    self->loadedPathCount = i + 1;
                 }
                 goto store;
             }
-            if (i < self->unk32) {
+            if (i < self->loadedPathCount) {
                 if (entry)
                     --self->unk34;
             } else {
-                self->unk32 = i + 1;
+                self->loadedPathCount = i + 1;
             }
         store:
             *(long long*)((long long)self->unk28 + byteOffset) = 0;
@@ -168,7 +168,7 @@ long long BGSCameraPathManager::InitLoadedPaths() {
         }
     }
     unsigned short liveCount = self->unk34;  // src: GUESS (medium) live entry count at +0x34
-    unsigned short oldCount = self->unk32;  // src: GUESS (medium) count before compaction
+    unsigned short oldCount = self->loadedPathCount;  // src: GUESS (medium) count before compaction
     if (liveCount == oldCount)
         return liveCount;  // src: GUESS (low)
     if (liveCount) {
@@ -183,19 +183,19 @@ long long BGSCameraPathManager::InitLoadedPaths() {
                     ++writeIdx;
                 }
                 ++readIdx;
-            } while (readIdx < self->unk32);
+            } while (readIdx < self->loadedPathCount);
         }
     }
     Opaque_140318050_entries* oldEntries = (Opaque_140318050_entries*)self->unk28;  // src: GUESS (medium) buffer to free after copy
-    self->unk32 = liveCount;
+    self->loadedPathCount = liveCount;
     self->unk30 = liveCount;
     if (liveCount) {
         self->unk28 = (char*)crt_NiMalloc((long long)liveCount << 3);
-        if (si < self->unk32) {
+        if (si < self->loadedPathCount) {
             do {
                 unsigned short slot = si++;  // src: GUESS (medium) copy index
                 ((long long*)self->unk28)[slot] = ((long long*)oldEntries)[slot];
-            } while (si < self->unk32);
+            } while (si < self->loadedPathCount);
         }
     } else {
         self->unk28 = 0;

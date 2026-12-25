@@ -1235,7 +1235,7 @@ void CombatBehaviorContextMelee::LoadGame(BGSLoadGameBuffer* stream /* src: GUES
     // header fields are read in stream order: two u32s, a float, then the ref object
     stream->LoadDataEndian(self, 4u);
     stream->LoadDataEndian(((Struct_1408b8d10_self*)self)->unk34, 4u);
-    stream->LoadDataEndian(&self->unk04, 4u);
+    stream->LoadDataEndian(&self->attackFilterMode, 4u);
     AITimeStamp_LoadGame(&self->unk08, stream);
     newRef = sub_140855090(stream);
     oldRef = (NiRefObject*)self->unk38;
@@ -1254,11 +1254,11 @@ void CombatBehaviorContextMelee::LoadGame(BGSLoadGameBuffer* stream /* src: GUES
     if (count) {
         do {
             // out-of-range index falls back to a zeroed record
-            if (self->unk28 <= (unsigned int)index) {
+            if (self->attackRecordCount <= (unsigned int)index) {
                 zeroRecord = 0;
                 record = (float*)&zeroRecord;
             } else {
-                record = (float*)((char*)((Struct_1408b8d10_unk18*)self->unk18)->unk28 + 0x30 * index);
+                record = (float*)((char*)((Struct_1408b8d10_unk18*)self->attackRecords)->unk28 + 0x30 * index);
             }
             AITimer_LoadGame(record, stream);
             index = (unsigned int)(index + 1);
@@ -1296,7 +1296,7 @@ void CombatBehaviorContextMelee::GatherAttackData() {
         curList = (Struct_1408b8e30_curList*)ptrPair[0];
     }
     ptrPair[1] = (char*)curList;
-    int filter = a1->unk04;  // src: GUESS (high) (mode compared against 1 / 2)
+    int filter = a1->attackFilterMode;  // src: GUESS (high) (mode compared against 1 / 2)
 
     // inplace array of entry pointers: cap/flags, storage (inline or heap ptr), then count and the filter value
     // ONE BSTSmallArray (retail rsp0-0x488, functor vtbl 0x1417f8c68): cap|local flag +0, inline buffer +8, size
@@ -1353,8 +1353,8 @@ void CombatBehaviorContextMelee::GatherAttackData() {
         heldRef = (Struct_1408b8e30_heldRef*)ptrPair[0];
     }
     {
-        Functor f(BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, (char*)&a1->unk18);
-        STEP(BSTArrayBase_SetAllocSize(&a1->unk28, &f, a1->unk20, sizeField, 0x30));
+        Functor f(BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, (char*)&a1->attackRecords);
+        STEP(BSTArrayBase_SetAllocSize(&a1->attackRecordCount, &f, a1->unk20, sizeField, 0x30));
     }
     for (unsigned j = 0; j < sizeField; ++j) {
         unsigned long long* arr = (capField & 0x80000000) ? buf : (unsigned long long*)buf[0];  // src: GUESS (medium) (active storage)
@@ -1364,10 +1364,10 @@ void CombatBehaviorContextMelee::GatherAttackData() {
         float f6 = g_HighProcessData_ctor_float_2;  // src: GUESS (low) (default triple)
         unsigned idx;  // src: GUESS (medium) (record index)
         {
-            Functor f(BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, (char*)&a1->unk18);
-            idx = BSTArrayBase_AddUninitialized(&a1->unk28, &f, a1->unk20, 0x30);
+            Functor f(BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, (char*)&a1->attackRecords);
+            idx = BSTArrayBase_AddUninitialized(&a1->attackRecordCount, &f, a1->unk20, 0x30);
         }
-        Struct_1408b8e30_base* base = &((Struct_1408b8e30_base*)a1->unk18)[idx];  // src: GUESS (medium) (new 0x30-byte record)
+        Struct_1408b8e30_base* base = &((Struct_1408b8e30_base*)a1->attackRecords)[idx];  // src: GUESS (medium) (new 0x30-byte record)
         base->unk00 = elem;
         base->unk08 = f8;
         base->unk0C = f7;
@@ -1435,10 +1435,10 @@ void CombatBehaviorContextMelee::CalculateAnimationData() {
             float scale = ref->GetScale();  // src: GUESS (medium)
 
             uint32_t i = 0;
-            if (self->unk28 > 0) {
+            if (self->attackRecordCount > 0) {
                 float neg_one = kFloat_Neg1;
                 do {
-                    Struct_1408b9200_slot* slot = (Struct_1408b9200_slot*)((Struct_1408b9200_unk18_el*)self->unk18)[i].unk00;  // src: GUESS (medium)
+                    Struct_1408b9200_slot* slot = (Struct_1408b9200_slot*)((Struct_1408b9200_unk18_el*)self->attackRecords)[i].unk00;  // src: GUESS (medium)
                     float dist = 0.0f;  // src: GUESS (low)
                     float radius_out = 0.0f;  // src: GUESS (medium)
                     float radius = 0.0f;  // src: GUESS (medium)
@@ -1507,7 +1507,7 @@ void CombatBehaviorContextMelee::CalculateAnimationData() {
                     slot->unk18 = bmax.y;
                     slot->unk1C = bmax.z;
                     i++;
-                } while (i < self->unk28);
+                } while (i < self->attackRecordCount);
             }
         }
     }

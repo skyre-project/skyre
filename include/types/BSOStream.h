@@ -23,7 +23,7 @@ struct BSOStream {
 
     // flat union member was: const BSOStream_vtbl* vtbl;                   // classhdr: vtable access
 
-    void* unk08;                              // 08
+    void* stream;                             // 08  // src: GUESS (confidence: medium) (owned ref-counted stream object released on destruction)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSOStream* OpenOStream(const char* name /* src: GUESS (medium) */, Opaque_140eceac0_p4* arg3 /* src: GUESS (low) */);         // sub_140fe4900
@@ -33,4 +33,4 @@ struct BSOStream {
 };
 
 static_assert(sizeof(BSOStream) == 0x10, "BSOStream layout");
-static_assert(offsetof(BSOStream, unk08) == 0x08, "BSOStream layout");
+static_assert(offsetof(BSOStream, stream) == 0x08, "BSOStream layout");

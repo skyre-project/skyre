@@ -15,7 +15,7 @@ bgs__saveload__Request* bgs__saveload__Request::BGSSaveLoadRequest(int flags /* 
     SKD_FN(140632b30);
     this->_refCount = 0;
     *(void**)this = bgs_saveload_Request_vftable;
-    this->unk0C = flags;
+    this->requestFlags = flags;
     this->unk10 = id;
     if ((flags & 0x40000000) != 0) {
         BSWin32SystemUtility* singleton = ((BSWin32SystemUtility * (*)(void*)) BSWin32SystemUtility_func)(this);  // src: GUESS (low)
@@ -32,7 +32,7 @@ void** bgs__saveload__Request::SaveOperationRequest() {
     try {
         *(void***)this = vtableRef;
         // flag bit 0x40000000 at +0xC requests the extra notification path
-        if (this->unk0C & 0x40000000) {
+        if (this->requestFlags & 0x40000000) {
             BSWin32SystemUtility* util = BSWin32SystemUtility_func();  // src: GUESS (low)
             sub_141599530(util);
         }
@@ -49,7 +49,7 @@ bgs__saveload__Request* bgs__saveload__Request::Destruct_140632bc0(char deleteFl
     try {
         *(void**)this = bgs_saveload_Request_vftable;
         // bit 30 at +0xC marks a member that must be released via the global helper
-        if ((this->unk0C & 0x40000000u) != 0) {
+        if ((this->requestFlags & 0x40000000u) != 0) {
             BSWin32SystemUtility* utility = BSWin32SystemUtility_func();  // src: GUESS (medium)
             sub_141599530(utility);
         }

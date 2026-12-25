@@ -15,8 +15,8 @@ struct CombatBehaviorAcquireItem {
     SKD_METHOD void SaveGame(BGSSaveGameBuffer* stream /* src: GUESS (medium) */); // sub_140877930
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    void* unk00;                             // 00
-    uint32_t unk08;                          // 08
+    void* path;                              // 00  // src: GUESS (confidence: high) (CombatPath created to the item, started, updated and released)
+    uint32_t itemHandle;                     // 08  // src: GUESS (confidence: medium) (reference handle walked to, then activated to pick the weapon up)
     unsigned char _pad_C[0x4];
     void* unk10;                             // 10
     float unk18;                             // 18

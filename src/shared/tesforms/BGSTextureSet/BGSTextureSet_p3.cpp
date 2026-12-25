@@ -96,7 +96,7 @@ struct TexSet : Base {
     static void operator delete(void* p, size_t n) { ((void (*)(void*, size_t))operator_delete_sized)(p, n); }
     TexSet() {
         *(void**)this = vtbl_141836258;
-        EHVectorConstructorIterator(((BSShaderTextureSet*)this)->unk10, 8, 9, (void*)BSFixedString_ctor_9a7d0, (void*)BSFixedString_Release);
+        EHVectorConstructorIterator(((BSShaderTextureSet*)this)->texturePaths, 8, 9, (void*)BSFixedString_ctor_9a7d0, (void*)BSFixedString_Release);
     }
 };
 }

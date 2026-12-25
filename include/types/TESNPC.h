@@ -228,7 +228,7 @@ struct TESNPC : public TESActorBase, public TESRaceForm, public BGSOverridePackC
     TESFaction* crimeFaction;                 // 230
     BGSHeadPart** headParts;                  // 238
     int8_t numHeadParts;                      // 240  std::int8_t
-    uint8_t unk241;                           // 241  std::uint8_t
+    uint8_t gearedUpWeaponCount;              // 241  std::uint8_t  // src: GUESS (confidence: high) (saved as gearedUpWeapons; limits how many weapons InitDefaultWorn equips)
     uint8_t bodyTintColorR;                   // 242  std::uint8_t  // src: FO4_PDB +0x242 (old: unk242)
     uint8_t bodyTintColorG;                   // 243  std::uint8_t  // src: FO4_PDB +0x243 (old: unk243)
     uint8_t bodyTintColorB;                   // 244  std::uint8_t  // src: FO4_PDB +0x244 (old: unk244)
@@ -425,7 +425,7 @@ static_assert(offsetof(TESNPC, defaultPackList) == 0x228, "TESNPC layout");
 static_assert(offsetof(TESNPC, crimeFaction) == 0x230, "TESNPC layout");
 static_assert(offsetof(TESNPC, headParts) == 0x238, "TESNPC layout");
 static_assert(offsetof(TESNPC, numHeadParts) == 0x240, "TESNPC layout");
-static_assert(offsetof(TESNPC, unk241) == 0x241, "TESNPC layout");
+static_assert(offsetof(TESNPC, gearedUpWeaponCount) == 0x241, "TESNPC layout");
 static_assert(offsetof(TESNPC, bodyTintColorR) == 0x242, "TESNPC layout");
 static_assert(offsetof(TESNPC, bodyTintColorG) == 0x243, "TESNPC layout");
 static_assert(offsetof(TESNPC, bodyTintColorB) == 0x244, "TESNPC layout");

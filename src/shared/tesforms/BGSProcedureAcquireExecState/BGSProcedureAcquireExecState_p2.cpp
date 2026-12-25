@@ -220,7 +220,7 @@ unsigned char BGSProcedureAcquireExecState::SetTargetIfValid(BGSPackageDataObjec
             this->acquireRefHandle = formId;
             this->acquireObject = (TESBoundObject*)((void* (*)(char*, char**))(*(BGSPackageDataObjectList_vtbl**)(a2))->vf5)((char*)a2, (char**)a3);
             this->acquireType = mode;
-            char* v35 = (char*)this->unk40;
+            char* v35 = (char*)this->packageTarget;
             PackageTarget_SetTargType(v35, 0);
             unsigned tmp = formId;
             PackageTarget_SetTargReferenceHandle(v35, &tmp);

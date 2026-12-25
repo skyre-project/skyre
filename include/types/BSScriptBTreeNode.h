@@ -13,7 +13,7 @@
 struct BSScriptBTreeNode {
     void* unk00;                              // 00
     unsigned char _pad_8[0x28];
-    BSScriptBTreeNode* unk30;                 // 30
+    BSScriptBTreeNode* next;                  // 30  // src: GUESS (confidence: medium) (links nodes in the free list and in the pending node stack)
     void* unk38;                              // 38
     unsigned char _pad_40[0x28];
     uint32_t entryCount;                      // 68  std::uint32_t  // src: GUESS (confidence: medium) +0x68 (old: unk68)
@@ -22,6 +22,6 @@ struct BSScriptBTreeNode {
 
 static_assert(sizeof(BSScriptBTreeNode) == 0x70, "BSScriptBTreeNode layout");
 static_assert(offsetof(BSScriptBTreeNode, unk00) == 0x00, "BSScriptBTreeNode layout");
-static_assert(offsetof(BSScriptBTreeNode, unk30) == 0x30, "BSScriptBTreeNode layout");
+static_assert(offsetof(BSScriptBTreeNode, next) == 0x30, "BSScriptBTreeNode layout");
 static_assert(offsetof(BSScriptBTreeNode, unk38) == 0x38, "BSScriptBTreeNode layout");
 static_assert(offsetof(BSScriptBTreeNode, entryCount) == 0x68, "BSScriptBTreeNode layout");

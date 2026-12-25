@@ -53,7 +53,7 @@ BSResource___A0xac99f91c__LocationTree* BSResource___A0xac99f91c__LocationTree::
 int BSResource___A0xac99f91c__LocationTree::Lookup(void* path /* src: GUESS (medium) */, void* arg3 /* src: GUESS (low) */, void* arg4 /* src: GUESS (low) */, bool arg5 /* src: GUESS (low) */) {
     SKD_FN(140ed13b0);
     int status = 0;  // src: GUESS (medium)
-    BSResourceLocationTreeNode* child1 = (BSResourceLocationTreeNode*)this->unk10;  // src: GUESS (medium)
+    BSResourceLocationTreeNode* child1 = (BSResourceLocationTreeNode*)this->primaryLocation;  // src: GUESS (medium)
     if (child1) {
         if (path) {
             status = (*(Fn*)((Struct_140ed13b0_firstChild*)child1->firstChild)->unk20)(child1, path, arg3, arg4, arg5);
@@ -62,9 +62,9 @@ int BSResource___A0xac99f91c__LocationTree::Lookup(void* path /* src: GUESS (med
             status = 2;
         }
     }
-    LocationTreeChildNode* child2 = (LocationTreeChildNode*)this->unk18;  // src: GUESS (medium)
+    LocationTreeChildNode* child2 = (LocationTreeChildNode*)this->fallbackLocation;  // src: GUESS (medium)
     if (child2) {
-        if (path) return (*(Fn*)((Struct_140ed13b0_firstChild*)child2->unk00)->unk20)(child2, path, arg3, arg4, arg5);
+        if (path) return (*(Fn*)((Struct_140ed13b0_firstChild*)child2->vtbl)->unk20)(child2, path, arg3, arg4, arg5);
         return 2;
     }
     return status;  // src: GUESS (low)
@@ -76,7 +76,7 @@ int BSResource___A0xac99f91c__LocationTree::Lookup(void* path /* src: GUESS (med
 int BSResource___A0xac99f91c__LocationTree::LookupFile(void* path /* src: GUESS (medium) */, void* ctx /* src: GUESS (low) */, void* extra /* src: GUESS (low) */, bool flag /* src: GUESS (low) */) {
     SKD_FN(140ed16b0);
     int result = 0;
-    BSResourceLocationTreeNode* firstChild = (BSResourceLocationTreeNode*)this->unk10;  // src: GUESS (medium)
+    BSResourceLocationTreeNode* firstChild = (BSResourceLocationTreeNode*)this->primaryLocation;  // src: GUESS (medium)
     if (firstChild) {
         if (path) {
             result = ((int (*)(void*, void*, void*, void*, bool))(*(const BSResource__Location_vtbl**)firstChild)->DoCreateStream)(firstChild, path, ctx, extra, flag);
@@ -86,7 +86,7 @@ int BSResource___A0xac99f91c__LocationTree::LookupFile(void* path /* src: GUESS 
             result = 2;
         }
     }
-    LocationTreeChildNode* secondChild = (LocationTreeChildNode*)this->unk18;  // src: GUESS (medium)
+    LocationTreeChildNode* secondChild = (LocationTreeChildNode*)this->fallbackLocation;  // src: GUESS (medium)
     if (secondChild) {
         if (path) return ((int (*)(void*, void*, void*, void*, bool))(*(const BSResource__Location_vtbl**)secondChild)->DoCreateStream)(secondChild, path, ctx, extra, flag);
         return 2;

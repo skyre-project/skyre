@@ -119,7 +119,7 @@ BSImagespaceShaderLensFlare* BSImagespaceShaderLensFlare::Construct() {
         *(void**)&static_cast<NiBoneMatrixSetterI&>(*this) = vtbl_141b41640;
         this->__vftable_BSReloadShaderI_ = vtbl_141b41658;
         *(void**)&static_cast<ImageSpaceEffect&>(*this) = vtbl_141b41668;
-        ImageSpaceShaderParam_ctor((ImageSpaceShaderParam*)&this->unk1A8[0]);
+        ImageSpaceShaderParam_ctor((ImageSpaceShaderParam*)&this->shaderParam[0]);
         // Zero-initialise the per-slot member blocks (tables, counters, flags) at 0x228..0x290.
         this->unk228 = 0;
         this->unk230 = -1;
@@ -139,7 +139,7 @@ BSImagespaceShaderLensFlare* BSImagespaceShaderLensFlare::Construct() {
         this->unk288 = 0;
         this->unk290 = 1;
         this->name = "BSLensFlare";
-        ImageSpaceShaderParam_AllocateConstantGroups((ImageSpaceShaderParam*)&this->unk1A8[0], 2, 4);
+        ImageSpaceShaderParam_AllocateConstantGroups((ImageSpaceShaderParam*)&this->shaderParam[0], 2, 4);
         NiTArray_SetSize(&this->effectTextures, 3);
         // Constant-group and sampler name lists; reserve then push each name.
         RESERVE((char*)&this->vsConstantNames, 2);
@@ -171,7 +171,7 @@ BSImagespaceShaderLensFlare* BSImagespaceShaderLensFlare::DeletingDtor(char free
     ReleaseRefCountedSlot_54ed0(&this->unk248);
     ReleaseRefCountedSlot_54ed0(&this->unk228);
     // Member at +0x1A8 is torn down by ImageSpaceEffectParam's destructor.
-    ImageSpaceShaderParam_dtor_2aeb0((ImageSpaceShaderParam*)&this->unk1A8[0]);
+    ImageSpaceShaderParam_dtor_2aeb0((ImageSpaceShaderParam*)&this->shaderParam[0]);
     // Base-class teardown (BSImagespaceShader).
     this->Destruct_1415647f0();
     if ((freeAfter & 1) != 0)

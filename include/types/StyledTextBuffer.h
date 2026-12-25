@@ -16,7 +16,7 @@ struct StyledTextBuffer {
     unsigned char _pad_10[0x8];
     void* textData;                           // 18  // src: GUESS (confidence: medium) +0x18 (old: unk18)
     uint8_t unk20[24];                        // 20  std::uint8_t [0x18]  // src: SHAPE (embedded object: its address taken at 2 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)
-    void* unk38;                              // 38
+    void* startIndex;                         // 38  // src: GUESS (confidence: high) (set to the previous paragraph's end, binary searched by position)
     unsigned char _pad_40[0x4];
     uint16_t unk44;                           // 44  std::uint16_t
     unsigned char _pad_46[0x2];
@@ -27,5 +27,5 @@ static_assert(offsetof(StyledTextBuffer, unk00) == 0x00, "StyledTextBuffer layou
 static_assert(offsetof(StyledTextBuffer, unk08) == 0x08, "StyledTextBuffer layout");
 static_assert(offsetof(StyledTextBuffer, textData) == 0x18, "StyledTextBuffer layout");
 static_assert(offsetof(StyledTextBuffer, unk20) == 0x20, "StyledTextBuffer layout");
-static_assert(offsetof(StyledTextBuffer, unk38) == 0x38, "StyledTextBuffer layout");
+static_assert(offsetof(StyledTextBuffer, startIndex) == 0x38, "StyledTextBuffer layout");
 static_assert(offsetof(StyledTextBuffer, unk44) == 0x44, "StyledTextBuffer layout");

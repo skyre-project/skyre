@@ -553,9 +553,9 @@ MainMenu* MainMenu::Create() {
         *(char**)&static_cast<BSTEventSinkT<BSSaveDataEvent>&>(*menu) = MainMenu_vftable_BSTEventSink_2;
         ((Struct_14095e790_menu*)menu)->unk40 = MainMenu_vftable_GFxFunctionHandler;
         sub_14116f410(&menu->gamerIconTexture);  // src: GUESS (low)
-        menu->unk68 = 0;
+        menu->dlcLoadState = 0;
         *(unsigned short*)&menu->unk6C = 0;
-        menu->unk6E = 0;
+        menu->isPressStartStateShown = 0;
         MessageOfTheDay_Register(0);
         BSString_Assign_9ebc0(g_nsMainMenu_TriggerMainMenuMusic_data, sMainMenuMusic_General, 0);
         nsMainMenu_MainMusicAttenuation = uMainMenuMusicAttnmB_General;

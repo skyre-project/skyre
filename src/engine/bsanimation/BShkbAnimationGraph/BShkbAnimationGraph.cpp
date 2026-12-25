@@ -1746,28 +1746,28 @@ long long BShkbAnimationGraph::sub_140bca490(int tag /* src: GUESS (medium) */, 
     Struct_140bca490_arrHdr* arrHdr;  // src: GUESS (medium)
     Struct_140bca490_slot* slot;  // src: GUESS (medium)
 
-    if (this->unk1E0) {
-        slot = (Struct_140bca490_slot*)&this->unk1C0.data;
-        if ((*(int*)&this->unk1C0.capacity) >= 0)
-            slot = (Struct_140bca490_slot*)(*(char**)&this->unk1C0.data);
+    if (this->stateTagCount) {
+        slot = (Struct_140bca490_slot*)&this->stateTags.data;
+        if ((*(int*)&this->stateTags.capacity) >= 0)
+            slot = (Struct_140bca490_slot*)(*(char**)&this->stateTags.data);
         prevFirstTag = slot->unk10;
     } else {
         prevFirstTag = 0;
     }
     rec.d = tag;
     rec.q = value;
-    arrHdr = (Struct_140bca490_arrHdr*)&this->unk1C0;
+    arrHdr = (Struct_140bca490_arrHdr*)&this->stateTags;
     index = 0xFFFFFFFF;
-    count = this->unk1E0;
+    count = this->stateTagCount;
     if (count) {
         hi = (unsigned)(count - 1);
         if ((int)hi < 0)
             goto LABEL_19;
         while (index == 0xFFFFFFFF) {
             mid = (unsigned)(lo + (((int)hi - lo) >> 1));
-            data = (char*)&this->unk1C0.data;
+            data = (char*)&this->stateTags.data;
             if (arrHdr->unk00 >= 0)
-                data = ((char*)this->unk1C0.data);
+                data = ((char*)this->stateTags.data);
             if (key < ((Struct_BShkbAnimationGraph_unk1C0_data_el*)data)[mid].unk00) {
                 lo = (int)mid + 1;
             } else if (key <= ((Struct_BShkbAnimationGraph_unk1C0_data_el*)data)[mid].unk00) {
@@ -1791,12 +1791,12 @@ long long BShkbAnimationGraph::sub_140bca490(int tag /* src: GUESS (medium) */, 
     }
 INSERT:
     allocArgs[0] = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_24_vftable;
-    allocArgs[1] = &this->unk1C0;
-    dataBase = (char*)&this->unk1C0.data;
-    dataPtr = (char*)&this->unk1C0.data;
+    allocArgs[1] = &this->stateTags;
+    dataBase = (char*)&this->stateTags.data;
+    dataPtr = (char*)&this->stateTags.data;
     if (arrHdr->unk00 >= 0)
         dataPtr = *(char**)dataBase;
-    if (BSTArrayBase_InsertUninitialized(&this->unk1E0, allocArgs, dataPtr,
+    if (BSTArrayBase_InsertUninitialized(&this->stateTagCount, allocArgs, dataPtr,
                                          (unsigned int)arrHdr->unk00 & 0x7FFFFFFFu, index, 0x18)) {
         if (arrHdr->unk00 >= 0)
             dataBase = *(char**)dataBase;
@@ -1806,9 +1806,9 @@ INSERT:
                          _mm_loadu_si128((__m128i*)&rec));
     }
 LABEL_26:
-    if (this->unk1E0 == 1)
+    if (this->stateTagCount == 1)
         goto LABEL_30;
-    curData = (Struct_140bca490_curData*)&this->unk1C0.data;
+    curData = (Struct_140bca490_curData*)&this->stateTags.data;
     if (arrHdr->unk00 >= 0)
         curData = arrHdr->unk08;
     if (prevFirstTag != curData->unk10) {
@@ -1846,20 +1846,20 @@ void BShkbAnimationGraph::RemoveVariableBinding(int tag /* src: GUESS (high) */,
     Struct_140bca620_entry* entry;  // src: GUESS (low)
     int slotIdx;  // src: GUESS (low)
 
-    if ((int)this->unk1E0 == 0)
+    if ((int)this->stateTagCount == 0)
         return;
-    dataTag = (this->unk1C0.capacity);
-    dataBase = (Struct_140bca490_slot*)((dataTag >= 0) ? ((char*)this->unk1C0.data) : ((char*)&this->unk1C0.data));
+    dataTag = (this->stateTags.capacity);
+    dataBase = (Struct_140bca490_slot*)((dataTag >= 0) ? ((char*)this->stateTags.data) : ((char*)&this->stateTags.data));
     firstTag = dataBase->unk10;
     scanIdx = 0;
-    recCount = this->unk1E0;
+    recCount = this->stateTagCount;
     foundIdx = -1;
     if (recCount) {
         for (;;) {
             curIdx = scanIdx;
             if (foundIdx != -1)
                 break;
-            elems = (dataTag >= 0) ? ((char*)this->unk1C0.data) : ((char*)&this->unk1C0.data);
+            elems = (dataTag >= 0) ? ((char*)this->stateTags.data) : ((char*)&this->stateTags.data);
             matched = *(unsigned*)&((Struct_140bca620_elems_el*)elems)[scanIdx].unk00 == key && ((Struct_140bca620_elems_el*)elems)[scanIdx].unk10 == tag && ((Struct_140bca620_elems_el*)elems)[scanIdx].unk08 == value;
             scanIdx++;
             foundIdx = matched ? (int)curIdx : -1;
@@ -1870,22 +1870,22 @@ void BShkbAnimationGraph::RemoveVariableBinding(int tag /* src: GUESS (high) */,
             }
         }
         if (recCount == 1) {
-            elems = (dataTag >= 0) ? ((char*)this->unk1C0.data) : ((char*)&this->unk1C0.data);
+            elems = (dataTag >= 0) ? ((char*)this->stateTags.data) : ((char*)&this->stateTags.data);
             if (elems)
-                this->unk1E0 = 0;
+                this->stateTagCount = 0;
         } else {
             tailCount = (int)recCount - foundIdx - 1;
-            elems = (dataTag >= 0) ? ((char*)this->unk1C0.data) : ((char*)&this->unk1C0.data);
-            BSTArrayBase_MoveItems(&this->unk1E0, elems, foundIdx, foundIdx + 1, tailCount, 0x18);
-            --*(int*)&this->unk1E0;
+            elems = (dataTag >= 0) ? ((char*)this->stateTags.data) : ((char*)&this->stateTags.data);
+            BSTArrayBase_MoveItems(&this->stateTagCount, elems, foundIdx, foundIdx + 1, tailCount, 0x18);
+            --*(int*)&this->stateTagCount;
         }
     }
 LABEL26:
-    if ((int)this->unk1E0 != 0) {
-        curTag = (this->unk1C0.capacity);
-        firstRec = (Struct_140bca490_slot*)((curTag >= 0) ? ((char*)this->unk1C0.data) : ((char*)&this->unk1C0.data));
+    if ((int)this->stateTagCount != 0) {
+        curTag = (this->stateTags.capacity);
+        firstRec = (Struct_140bca490_slot*)((curTag >= 0) ? ((char*)this->stateTags.data) : ((char*)&this->stateTags.data));
         if (firstTag != firstRec->unk10) {
-            firstElem = (Struct_140bca620_firstElem*)((curTag >= 0) ? ((char*)this->unk1C0.data) : ((char*)&this->unk1C0.data));
+            firstElem = (Struct_140bca620_firstElem*)((curTag >= 0) ? ((char*)this->stateTags.data) : ((char*)&this->stateTags.data));
             this->SetVariableInt((unsigned long long*)g_striState, &firstElem->unk10, (void*)scanIdx);
         }
         return;
@@ -2678,7 +2678,7 @@ char BShkbAnimationGraph::GetVariableValue(unsigned long long* keyPtr /* src: GU
     int valueIndex = bucketEntry->unk08;  // src: GUESS (low)
     char* indexTable = (char*)graphData->data;  // src: GUESS (low)
     int valueSlot = ((int*)indexTable)[(long long)valueIndex];  // src: GUESS (low)
-    char* valueTable = (char*)graphData->unk20;  // src: GUESS (low)
+    char* valueTable = (char*)graphData->quadValues;  // src: GUESS (low)
     __m128i value = _mm_loadu_si128(&((__m128i*)valueTable)[(long long)valueSlot]);  // src: GUESS (low)
     _mm_storeu_si128(outValue, value);
     return 1;
@@ -2705,7 +2705,7 @@ char BShkbAnimationGraph::FindVariableValue(unsigned long long* key /* src: GUES
         if ((char*)entry == (char*)dbData->entries)
             return 0;
     }
-    _mm_storeu_ps((float*)outRecord, _mm_loadu_ps((const float*)&((Struct_140bd55e0_unk20_el*)graphCache->unk20)[((int*)graphCache->data)[entry->unk08]]));
+    _mm_storeu_ps((float*)outRecord, _mm_loadu_ps((const float*)&((Struct_140bd55e0_unk20_el*)graphCache->quadValues)[((int*)graphCache->data)[entry->unk08]]));
     return 1;
 }
 
@@ -2731,7 +2731,7 @@ char BShkbAnimationGraph::LookupAndStoreValue(unsigned long long* key /* src: GU
     }
     __m128i val = _mm_loadu_si128((__m128i*)value);  // src: GUESS (medium)
     int slotIndex = ((int*)behaviorData->data)[entry->unk08];  // src: GUESS (medium)
-    _mm_storeu_si128((__m128i*)((Struct_140bd6920_unk20_el*)behaviorData->unk20)[slotIndex].unk00, val);
+    _mm_storeu_si128((__m128i*)((Struct_140bd6920_unk20_el*)behaviorData->quadValues)[slotIndex].unk00, val);
     return 1;
 }
 

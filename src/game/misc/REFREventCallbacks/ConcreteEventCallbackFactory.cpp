@@ -94,7 +94,7 @@ void ConcreteEventCallbackFactory::Create_SceneResultsCallBack(void** slot /* sr
     if (alloc) {
         alloc->_refCount = 0;
         *(void**)alloc = SceneResultsCallBack_vftable;
-        alloc->unk10 = 0;
+        alloc->sceneFormID = 0;
         _InterlockedIncrement((volatile long*)&alloc->_refCount);
     } else {
         newObj = 0;
@@ -160,7 +160,7 @@ long long ConcreteEventCallbackFactory::Create_SceneActionResultsCallBack(void**
         // refcount = 0 before the vtable and payload are set up
         obj->_refCount = 0;
         *(void**)obj = SceneActionResultsCallBack_vftable;
-        *(long long*)&obj->unk10 = 0;
+        *(long long*)&obj->sceneFormID = 0;
         _InterlockedIncrement((volatile long*)&obj->_refCount);
     } else {
         obj = 0;
@@ -231,7 +231,7 @@ long long ConcreteEventCallbackFactory::Create(long long* out /* src: GUESS (med
         result = 0;
         refObj->_refCount = 0;
         *(void**)refObj = ScenePhaseResultsCallBack_vftable;
-        *(long long*)&refObj->unk10 = 0;
+        *(long long*)&refObj->sceneFormID = 0;
         _InterlockedIncrement((volatile long*)&refObj->_refCount);
     } else {
         refObj = 0;

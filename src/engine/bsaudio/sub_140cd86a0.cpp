@@ -4,5 +4,5 @@
 #include <intrin.h>
 
 extern "C" unsigned sub_140cd86a0(MonitorAPO* self) {
-    return _InterlockedIncrement((volatile long*)&self->unk2C);
+    return _InterlockedIncrement((volatile long*)&self->refCount);
 }

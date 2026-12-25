@@ -52,10 +52,10 @@ struct MovementHandlerAgentTranslationController : public MovementHandlerAgent, 
 
     // flat union member was: const MovementHandlerAgentTranslationController_vtbl* vtbl; // classhdr: vtable access
 
-    uint8_t unk28;                            // 28  std::uint8_t
+    uint8_t isDirectionFrozen;                // 28  std::uint8_t  // src: GUESS (confidence: medium) (set when a freeze-direction message is sent, cleared with the release messages; saved)
     unsigned char _pad_29[0x7];
     MovementControllerNPC* movementControllerNPC; // 30  (run time: MovementControllerNPC)  // src: GUESS (confidence: medium) +0x30 (old: unk30)
-    uint32_t unk38;                           // 38  std::uint32_t
+    uint32_t translationControllerType;       // 38  std::uint32_t  // src: GUESS (confidence: medium) (mode 0/1/2 that picks the update path; saved; class implements SetTranslationControllerType)
     unsigned char _pad_3C[0x4];
 
     // ---- class methods (classhdr.py) ----
@@ -76,6 +76,6 @@ static_assert(offsetof(MovementHandlerAgentTranslationController, _refCount) == 
 static_assert(offsetof(MovementHandlerAgentTranslationController, movementState) == 0x10, "MovementHandlerAgentTranslationController layout");
 static_assert(offsetof(MovementHandlerAgentTranslationController, __vftable_IMovementHandlerAgent_) == 0x18, "MovementHandlerAgentTranslationController layout");
 // inherit.py: base IMovementSetTranslationControllerType at 0x20 (was offsetof(MovementHandlerAgentTranslationController, __vftable_IMovementSetTranslationControllerType_); `inherit.py verify` checks it)
-static_assert(offsetof(MovementHandlerAgentTranslationController, unk28) == 0x28, "MovementHandlerAgentTranslationController layout");
+static_assert(offsetof(MovementHandlerAgentTranslationController, isDirectionFrozen) == 0x28, "MovementHandlerAgentTranslationController layout");
 static_assert(offsetof(MovementHandlerAgentTranslationController, movementControllerNPC) == 0x30, "MovementHandlerAgentTranslationController layout");
-static_assert(offsetof(MovementHandlerAgentTranslationController, unk38) == 0x38, "MovementHandlerAgentTranslationController layout");
+static_assert(offsetof(MovementHandlerAgentTranslationController, translationControllerType) == 0x38, "MovementHandlerAgentTranslationController layout");

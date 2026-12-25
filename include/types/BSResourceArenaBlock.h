@@ -13,18 +13,18 @@ struct BSAllocationHeader;
 
 struct BSResourceArenaBlock {
     unsigned char _pad_0[0x8];
-    void* unk08;                              // 08
+    void* arenaStart;                         // 08  // src: GUESS (confidence: high) (InitReadAheadArena stores the 64 MB block here; allocation requires it)
     void* data;                               // 10  // src: GUESS (confidence: medium) +0x10 (old: unk10)
-    uint64_t unk18;                           // 18  std::uint64_t
-    BSAllocationHeader* unk20;                // 20  (retail code: BSAllocationHeader)
+    uint64_t arenaEnd;                        // 18  std::uint64_t  // src: GUESS (confidence: high) (Set to start plus 64 MB; an allocation must end below it)
+    BSAllocationHeader* lastBlockHeader;      // 20  (retail code: BSAllocationHeader)  // src: GUESS (confidence: high) (Each allocation links its header here; Deallocate walks the chain from it)
     uint32_t size;                            // 28  std::uint32_t  // src: GUESS (confidence: medium) +0x28 (old: unk28)
     int32_t refCount;                         // 2C  std::int32_t  // src: GUESS (confidence: medium) +0x2C (old: unk2C)
 };
 
 static_assert(sizeof(BSResourceArenaBlock) == 0x30, "BSResourceArenaBlock layout");
-static_assert(offsetof(BSResourceArenaBlock, unk08) == 0x08, "BSResourceArenaBlock layout");
+static_assert(offsetof(BSResourceArenaBlock, arenaStart) == 0x08, "BSResourceArenaBlock layout");
 static_assert(offsetof(BSResourceArenaBlock, data) == 0x10, "BSResourceArenaBlock layout");
-static_assert(offsetof(BSResourceArenaBlock, unk18) == 0x18, "BSResourceArenaBlock layout");
-static_assert(offsetof(BSResourceArenaBlock, unk20) == 0x20, "BSResourceArenaBlock layout");
+static_assert(offsetof(BSResourceArenaBlock, arenaEnd) == 0x18, "BSResourceArenaBlock layout");
+static_assert(offsetof(BSResourceArenaBlock, lastBlockHeader) == 0x20, "BSResourceArenaBlock layout");
 static_assert(offsetof(BSResourceArenaBlock, size) == 0x28, "BSResourceArenaBlock layout");
 static_assert(offsetof(BSResourceArenaBlock, refCount) == 0x2C, "BSResourceArenaBlock layout");

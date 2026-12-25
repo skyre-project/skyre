@@ -305,12 +305,12 @@ void CombatBehaviorLand::Enter() {
             if (mem) {
                 newSub = (Struct_1408ab2d0_newSub*)mem->Construct(actor);
             }
-            NiRefObject* oldSub = (NiRefObject*)a1->unk08;
+            NiRefObject* oldSub = (NiRefObject*)a1->disableActionController;
             if (((char*)oldSub) != (char*)newSub) {
                 if (newSub) {
                     _InterlockedIncrement((volatile long*)&newSub->unk08);
                 }
-                a1->unk08 = newSub;
+                a1->disableActionController = newSub;
                 if (oldSub) {
                     if (_InterlockedExchangeAdd((volatile long*)&oldSub->_refCount, -1) == 1) {
                         oldSub->DeleteThis();
@@ -418,7 +418,7 @@ void* CombatBehaviorLand::SaveGame(BGSSaveGameBuffer* stream /* src: GUESS (medi
     SKD_FN(1408ab7b0);
     CombatBehaviorLand* entries /* src: GUESS (low) */ = this;
     CombatObject_Save(stream, (VObj*)entries->path);
-    CombatObject_Save(stream, (VObj*)entries->unk08);
+    CombatObject_Save(stream, (VObj*)entries->disableActionController);
     // Writes the 4 bytes that follow the two object slots (entries + 2) to the stream.
     return ((void* (*)(char*, const void*, unsigned))BGSSaveGameBuffer_SaveDataEndian)((char*)stream, (__int64*)entries + 2, 4u);
 }

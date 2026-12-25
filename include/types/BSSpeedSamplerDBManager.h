@@ -38,5 +38,5 @@ struct BSSpeedSamplerDBManager : public BSISpeedSamplerDB {
 
 static_assert(sizeof(BSSpeedSamplerDBManager) == 0x48, "BSSpeedSamplerDBManager layout");
 static_assert(offsetof(BSSpeedSamplerDBManager, unk08) == 0x08, "BSSpeedSamplerDBManager layout");
-static_assert(offsetof(BSSpeedSamplerDBManager, unk10) == 0x10, "BSSpeedSamplerDBManager layout");
-static_assert(offsetof(BSSpeedSamplerDBManager, unk40) == 0x40, "BSSpeedSamplerDBManager layout");
+static_assert(offsetof(BSSpeedSamplerDBManager, speedSampleMap) == 0x10, "BSSpeedSamplerDBManager layout");
+static_assert(offsetof(BSSpeedSamplerDBManager, speedSampleMapLock) == 0x40, "BSSpeedSamplerDBManager layout");

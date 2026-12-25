@@ -342,13 +342,13 @@ char* EditorNavMeshBounds::Construct_1411ed1d0() {
     EditorNavMeshBounds* self /* src: GUESS (high) */ = this;
     try {
         self->unk00 = 0;
-        self->unk08 = 0;
+        self->vertices = 0;
         self->unk10 = 0;
-        ((char* (*)(void* a))BSTArrayBase_ctor)(&self->unk18);  // src: GUESS (low)
+        ((char* (*)(void* a))BSTArrayBase_ctor)(&self->vertexCount);  // src: GUESS (low)
         self->unk20 = 0;
-        self->unk28 = 0;
+        self->triangles = 0;
         self->unk30 = 0;
-        ((char* (*)(void* a))BSTArrayBase_ctor)(&self->unk38);  // src: GUESS (low)
+        ((char* (*)(void* a))BSTArrayBase_ctor)(&self->triangleCount);  // src: GUESS (low)
     } catch (...) {
         throw;
     }
@@ -370,7 +370,7 @@ unsigned int EditorNavMeshBounds::MakeConvex(void* ctx__p) {
         Pair* pr;
         unsigned int n;
     };
-    unsigned int count = self->unk18;  // src: GUESS (medium)
+    unsigned int count = self->vertexCount;  // src: GUESS (medium)
     bool changed;  // src: GUESS (medium)
     unsigned int index;  // src: GUESS (medium)
     do {
@@ -379,7 +379,7 @@ unsigned int EditorNavMeshBounds::MakeConvex(void* ctx__p) {
         if (!count)
             break;
         do {
-            Opaque_1411ed4c0_entry* entry = (Opaque_1411ed4c0_entry*)*(void**)((char*)self->unk08 + 8 * index);  // src: GUESS (medium)
+            Opaque_1411ed4c0_entry* entry = (Opaque_1411ed4c0_entry*)*(void**)((char*)self->vertices + 8 * index);  // src: GUESS (medium)
             // ONE 0x28 BSScrapArray (retail rsp0-0x40): head o + size block counts at +0x18 (rsp0-0x28)
             struct {
                 Out o;
@@ -402,7 +402,7 @@ unsigned int EditorNavMeshBounds::MakeConvex(void* ctx__p) {
                 BSTArrayBase_dtor_e0ca0(counts);
             }
             ++index;
-            count = self->unk18;
+            count = self->vertexCount;
         } while (index < count);
     } while (changed);
     return count;  // src: GUESS (low)
@@ -655,30 +655,30 @@ void EditorNavMeshBounds::RemoveTriangle(char** entries /* src: GUESS (medium) *
         --remaining;
     } while (remaining);
 
-    unsigned int count2 = container->unk38;  // src: GUESS (medium)
+    unsigned int count2 = container->triangleCount;  // src: GUESS (medium)
     int slot2 = -1;  // src: GUESS (medium)
     if (count2) {
         do {
             if (slot2 != -1)
                 break;
             slot2 = idx;
-            char** slots = (char**)container->unk28;  // src: GUESS (medium)
+            char** slots = (char**)container->triangles;  // src: GUESS (medium)
             if (slots[idx] != (char*)entries)
                 slot2 = -1;
             idx++;
         } while (idx < count2);
     }
     int cnt2 = (count2 - slot2 != 1) ? 1 : 0;  // src: GUESS (medium)
-    ((void (*)(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize))BSTArrayBase_MoveItems)(&container->unk38, container->unk28, slot2, count2 - cnt2, cnt2, 8);
-    --*(int*)&container->unk38;
+    ((void (*)(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize))BSTArrayBase_MoveItems)(&container->triangleCount, container->triangles, slot2, count2 - cnt2, cnt2, 8);
+    --*(int*)&container->triangleCount;
 }
 
 // sub_1411ef210  name: EditorNavMeshBounds::RemoveVertex  // src: FO4_PDB (?RemoveVertex@EditorNavMeshBounds@@AEAAXPEAUEditorNavMeshBoundsVertex@@@Z, best candidate within its source file (tools: small pool), confidence: medium: score 8.7, 8.7 above the next one)
 void EditorNavMeshBounds::RemoveVertex(unsigned long long value /* src: GUESS (medium) */) {
     SKD_FN(1411ef210);
     EditorNavMeshBounds* arr /* src: GUESS (medium) */ = this;
-    unsigned int count = arr->unk18;  // src: GUESS (medium)
-    unsigned int* countPtr = &arr->unk18;  // src: GUESS (medium)
+    unsigned int count = arr->vertexCount;  // src: GUESS (medium)
+    unsigned int* countPtr = &arr->vertexCount;  // src: GUESS (medium)
     unsigned int scanIdx = 0;  // src: GUESS (medium)
     int foundIdx = -1;  // src: GUESS (medium)
     while (scanIdx < count) {
@@ -686,7 +686,7 @@ void EditorNavMeshBounds::RemoveVertex(unsigned long long value /* src: GUESS (m
             break;
         foundIdx = scanIdx;
         u64 matchIdx = scanIdx++;  // src: GUESS (medium)
-        if (((unsigned long long*)arr->unk08)[matchIdx] != value)
+        if (((unsigned long long*)arr->vertices)[matchIdx] != value)
             foundIdx = -1;
     }
     // Remove one element, or the whole tail if the match is the last one.
@@ -694,7 +694,7 @@ void EditorNavMeshBounds::RemoveVertex(unsigned long long value /* src: GUESS (m
     unsigned int tailCount = count - (unsigned int)foundIdx - 1;  // src: GUESS (medium)
     if (tailCount < 1)
         removeCount = tailCount;
-    ((void (*)(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize))BSTArrayBase_MoveItems)(countPtr, arr->unk08, foundIdx, count - removeCount, removeCount, 8);
+    ((void (*)(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize))BSTArrayBase_MoveItems)(countPtr, arr->vertices, foundIdx, count - removeCount, removeCount, 8);
     --*countPtr;
 }
 

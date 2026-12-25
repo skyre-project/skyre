@@ -262,15 +262,15 @@ __int64 CombatBehaviorStalk::Enter() {
     CombatTrackTargetAimController* obj = (CombatTrackTargetAimController*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);  // src: GUESS (medium)
     if (obj)
         found = obj->Construct(targetInfo, 2, fCombatCloseRangeTrackTargetDistance, 0);
-    NiRefObject* oldRef = (NiRefObject*)self->unk10;  // src: GUESS (medium)
+    NiRefObject* oldRef = (NiRefObject*)self->aimController;  // src: GUESS (medium)
     if ((volatile long*)oldRef != (volatile long*)found) {
         if (found)
             _InterlockedIncrement((volatile long*)&found->_refCount);
-        self->unk10 = found;
+        self->aimController = found;
         if (oldRef && _InterlockedExchangeAdd((volatile long*)&oldRef->_refCount, -1) == 1)
             oldRef->DeleteThis();
     }
-    __int64 vcallResult = (*(__int64 (**)(char*))(*(char**)self->unk10 + 0x40))((char*)self->unk10);  // src: GUESS (low)
+    __int64 vcallResult = (*(__int64 (**)(char*))(*(char**)self->aimController + 0x40))((char*)self->aimController);  // src: GUESS (low)
     if (handleOut[0]) {
         char* header = handleOut[0] + 0x20;  // src: GUESS (low)
         if ((_InterlockedDecrement((volatile long*)(handleOut[0] + 0x28)) & 0x3ff) == 0)
@@ -289,10 +289,10 @@ void CombatBehaviorStalk::Update() {
 
     HandlePair pairA;  // src: GUESS (medium)
     if (rootCtx->state) {
-        pairA.ptr = (char*)rootCtx->unkD0;
+        pairA.ptr = (char*)rootCtx->cachedAttacker;
         pairA.handle = 0;
     } else {
-        pairA.handle = rootCtx->unk28;
+        pairA.handle = rootCtx->attackerHandle;
         pairA.ptr = nullptr;
     }
 
@@ -337,10 +337,10 @@ void CombatBehaviorStalk::Update() {
     } else {
         HandlePair pairB;  // src: GUESS (medium)
         if (ctx->state) {
-            pairB.ptr = (char*)ctx->unkD8;
+            pairB.ptr = (char*)ctx->cachedTarget;
             pairB.handle = 0;
         } else {
-            pairB.handle = ctx->unk2C;
+            pairB.handle = ctx->targetHandle;
             pairB.ptr = nullptr;
         }
 
@@ -367,8 +367,8 @@ void CombatBehaviorStalk::SaveGame(BGSSaveGameBuffer* stream /* src: GUESS (medi
     SKD_FN(1408989e0);
     CombatBehaviorStalk* self = this;
     AITimer_SaveGame(&self->stalkTimer, stream);
-    CombatObject_Save(stream, self->unk00);
-    CombatObject_Save(stream, self->unk10);
+    CombatObject_Save(stream, self->path);
+    CombatObject_Save(stream, self->aimController);
 }
 
 // sub_140898a20  name: CombatBehaviorStalk::LoadGame  // src: FO4_PDB (?LoadGame@CombatBehaviorStalk@@QEAAXPEAVBGSLoadFormBuffer@@@Z, matched within its source file (tools: small pool), confidence: medium: score 11.4, gap 8.2)
@@ -382,21 +382,21 @@ void* CombatBehaviorStalk::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (med
 
     AITimer_LoadGame(&slots->stalkTimer, stream);
     newFirst = sub_140855090(stream);
-    oldFirst = (NiRefObject*)slots->unk00;
-    if (slots->unk00 != newFirst) {
+    oldFirst = (NiRefObject*)slots->path;
+    if (slots->path != newFirst) {
         // take a reference on the new object before releasing the old one
         if (newFirst)
             _InterlockedIncrement((volatile long*)&newFirst->_refCount);
-        slots->unk00 = newFirst;
+        slots->path = newFirst;
         if (oldFirst && _InterlockedExchangeAdd((volatile long*)&oldFirst->_refCount, -1) == 1)
             oldFirst->DeleteThis();
     }
     newSecond = sub_140855090(stream);  // src: GUESS (low)
-    oldSecond = (volatile long*)slots->unk10;
+    oldSecond = (volatile long*)slots->aimController;
     if ((void*)oldSecond != newSecond) {
         if (newSecond)
             _InterlockedIncrement((volatile long*)&newSecond->_refCount);
-        slots->unk10 = newSecond;
+        slots->aimController = newSecond;
         if (oldSecond) {
             if (_InterlockedExchangeAdd(oldSecond + 2, -1) == 1)
                 return ((void* (*)(volatile long*))(*(const NiRefObject_vtbl**)oldSecond)->DeleteThis)(oldSecond);

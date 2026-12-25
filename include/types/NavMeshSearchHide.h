@@ -41,7 +41,7 @@ struct NavMeshSearchHide : public BSNavmeshSearch {
     uint64_t unk1E8;                          // 1E8  std::uint64_t
     uint32_t unk1F0;                          // 1F0  std::uint32_t
     unsigned char _pad_1F4[0x4];
-    float unk1F8;                             // 1F8
+    float searchOrigin;                       // 1F8  // src: GUESS (confidence: medium) (copied from the request; goal nodes must be a minimum distance from this point)
     float unk1FC;                             // 1FC
     uint32_t unk200;                          // 200  std::uint32_t
     unsigned char _pad_204[0x4];
@@ -98,6 +98,6 @@ static_assert(offsetof(NavMeshSearchHide, badNodes) == 0x1D8, "NavMeshSearchHide
 static_assert(offsetof(NavMeshSearchHide, highLevelSolution) == 0x1E0, "NavMeshSearchHide layout");
 static_assert(offsetof(NavMeshSearchHide, unk1E8) == 0x1E8, "NavMeshSearchHide layout");
 static_assert(offsetof(NavMeshSearchHide, unk1F0) == 0x1F0, "NavMeshSearchHide layout");
-static_assert(offsetof(NavMeshSearchHide, unk1F8) == 0x1F8, "NavMeshSearchHide layout");
+static_assert(offsetof(NavMeshSearchHide, searchOrigin) == 0x1F8, "NavMeshSearchHide layout");
 static_assert(offsetof(NavMeshSearchHide, unk1FC) == 0x1FC, "NavMeshSearchHide layout");
 static_assert(offsetof(NavMeshSearchHide, unk200) == 0x200, "NavMeshSearchHide layout");

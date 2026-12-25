@@ -33,7 +33,7 @@ struct BGSLoadGameBuffer {
 
     void* buffer;                             // 08
     void* scrapHeap;                          // 10  // src: GUESS (confidence: medium) +0x10 (old: unk10)
-    uint32_t unk18;                           // 18  std::uint32_t
+    uint32_t bufferCapacity;                  // 18  std::uint32_t  // src: GUESS (confidence: high) (buffer is reallocated only when the requested size exceeds this)
     uint32_t unk1C;                           // 1C  std::uint32_t
     uint32_t bufferSize;                      // 20  std::uint32_t  // src: FO4_PDB +0x20 (old: unk20)
     uint32_t bufferPosition;                  // 24  std::uint32_t
@@ -71,7 +71,7 @@ struct BGSLoadGameBuffer {
 static_assert(sizeof(BGSLoadGameBuffer) == 0x28, "BGSLoadGameBuffer layout");
 static_assert(offsetof(BGSLoadGameBuffer, buffer) == 0x08, "BGSLoadGameBuffer layout");
 static_assert(offsetof(BGSLoadGameBuffer, scrapHeap) == 0x10, "BGSLoadGameBuffer layout");
-static_assert(offsetof(BGSLoadGameBuffer, unk18) == 0x18, "BGSLoadGameBuffer layout");
+static_assert(offsetof(BGSLoadGameBuffer, bufferCapacity) == 0x18, "BGSLoadGameBuffer layout");
 static_assert(offsetof(BGSLoadGameBuffer, unk1C) == 0x1C, "BGSLoadGameBuffer layout");
 static_assert(offsetof(BGSLoadGameBuffer, bufferSize) == 0x20, "BGSLoadGameBuffer layout");
 static_assert(offsetof(BGSLoadGameBuffer, bufferPosition) == 0x24, "BGSLoadGameBuffer layout");

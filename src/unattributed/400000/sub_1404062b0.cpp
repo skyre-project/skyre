@@ -72,18 +72,18 @@ extern "C" void sub_1404062b0(TargetEntry* a1, TrapEntry* a2, __m128* arkVelocit
     _mm_storeu_ps((float*)arkVelocity, _mm_setzero_ps());
     _mm_storeu_ps((float*)arkPosition, _mm_setzero_ps());
 
-    unsigned h = a1->unk20;
+    unsigned h = a1->targetHandle;
     RefGuard guard(&h);
     Struct_1404062b0_v9* v9 = (Struct_1404062b0_v9*)guard.p;
     if (!v9)
         return;
 
-    Struct_1404060e0* v10 = ((Struct_1404060e0*)a2->unk18);
+    Struct_1404060e0* v10 = ((Struct_1404060e0*)a2->collidable);
     Struct_1404062b0_v11* v11 = nullptr;
     if (v10->unk28 == 1 && (v11 = (Struct_1404062b0_v11*)((char*)v10 + (intptr_t)(signed char)(char)v10->unk20)) != nullptr) {
-        if (((char)a1->unk08 & 1) == 0) {
-            _mm_storeu_ps((float*)arkVelocity, _mm_loadu_ps((const float*)&a1->unk40));
-            _mm_storeu_ps((float*)arkPosition, _mm_loadu_ps((const float*)&a1->unk30));
+        if (((char)a1->isHitProcessed & 1) == 0) {
+            _mm_storeu_ps((float*)arkVelocity, _mm_loadu_ps((const float*)&a1->hitVelocity));
+            _mm_storeu_ps((float*)arkPosition, _mm_loadu_ps((const float*)&a1->hitPosition));
             return;
         }
         _mm_storeu_ps((float*)arkVelocity, _mm_loadu_ps(&v11->unk230));
@@ -137,8 +137,8 @@ extern "C" void sub_1404062b0(TargetEntry* a1, TrapEntry* a2, __m128* arkVelocit
         }
     } else {
         __m128 v23;
-        if (((char)a1->unk08 & 1) == 0) {
-            v23 = _mm_loadu_ps((const float*)&a1->unk30);
+        if (((char)a1->isHitProcessed & 1) == 0) {
+            v23 = _mm_loadu_ps((const float*)&a1->hitPosition);
         } else {
             v23 = _mm_loadu_ps(&((Struct_1404062b0_unk10*)v10->unk10)->unk30);
         }

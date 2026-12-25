@@ -217,7 +217,7 @@ char* BGSQueuedObjectUpgrade::Apply() {
     do {
         Struct_14051b040_entry* entry = (Struct_14051b040_entry*)*slot;  // src: GUESS (medium)
         if (entry && (((entry->unk0C & 0x70000000u) - 0x30000000u) & 0xEFFFFFFFu) == 0) {
-            Struct_14051b040_obj* owner = (Struct_14051b040_obj*)this->unk08;  // src: GUESS (medium)
+            Struct_14051b040_obj* owner = (Struct_14051b040_obj*)this->terrainNode;  // src: GUESS (medium)
             char* base = (char*)owner->unk30;  // src: GUESS (medium)
             Struct_14051b040_quad* quad = (Struct_14051b040_quad*)(base ? ((char*)&((Struct_14051b040_base_el*)base)[index]) : nullptr);  // src: GUESS (medium)
             BGSDistantObjectBlock_Attach(((Struct_14051b040_slot*)(*slot))->unk28);
@@ -251,8 +251,8 @@ char* BGSQueuedObjectUpgrade::Apply() {
         ++index;
         ++slot;
     } while (index < 4);
-    BGSTerrainNode_UnloadData((char*)this->unk08, 2);
-    Struct_14051b040_obj* obj = (Struct_14051b040_obj*)this->unk08;  // src: GUESS (medium)
+    BGSTerrainNode_UnloadData((char*)this->terrainNode, 2);
+    Struct_14051b040_obj* obj = (Struct_14051b040_obj*)this->terrainNode;  // src: GUESS (medium)
     obj->unk40 &= 0xFFFFFE5Fu;  // clear state bits, then set 0x40
     obj->unk40 |= 0x40u;
     return (char*)obj;  // src: GUESS (low)
@@ -286,7 +286,7 @@ void BGSQueuedObjectUpgrade::ReleaseReferences() {
         ++slot;
         --remaining;
     } while (remaining);
-    this->unk14 = 1;
+    this->isCancelled = 1;
 }
 
 // sub_14051c2e0  name: BGSQueuedObjectUpgrade::`scalar deleting destructor'  // src: LE_MAP (??_GBGSQueuedObjectUpgrade@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSQueuedObjectUpgrade)
@@ -339,7 +339,7 @@ bool BGSQueuedObjectUpgrade::QReady_14051afa0() {
 // sub_14051c600: check flag bit 7, four 0x50-stride sub-entries for 0x120 flags, and byte at +0x14
 unsigned int BGSQueuedObjectUpgrade::CheckValid_14051c600() {
     SKD_FN(14051c600);
-    const Inner* inner = (const Inner* const)this->unk08;
+    const Inner* inner = (const Inner* const)this->terrainNode;
     if (HasBit7(inner)) {
         uint32_t i = 0;
         do {
@@ -349,7 +349,7 @@ unsigned int BGSQueuedObjectUpgrade::CheckValid_14051c600() {
             }
             ++i;
         } while (i < 4);
-        if ((const char)this->unk14 == 0) {
+        if ((const char)this->isCancelled == 0) {
             return (unsigned int)(bool)(true);
         }
     }

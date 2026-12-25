@@ -44,7 +44,7 @@ MovementPlannerAgentHorseControls* MovementPlannerAgentHorseControls::Construct_
     SKD_FN(1407a7ef0);
     // base ctor first, then clear the +0x20 member and set the vtable pointers
     this->Construct();  // src: GUESS (low)
-    this->unk20 = 0;
+    this->movementController = 0;
     (*(void**)(this)) = MovementPlannerAgentHorseControls_vftable;
     this->__vftable_IMovementPlannerAgent_ = MovementPlannerAgentHorseControls_vftable_IMovementPlannerAgent;
     return this;  // src: GUESS (low)
@@ -54,11 +54,11 @@ MovementPlannerAgentHorseControls* MovementPlannerAgentHorseControls::Construct_
 // MovementPlannerAgentHorseControls ctor: vptrs at +0 and +0x18, clear +0x20, base init, optional delete(size 0x28).
 MovementPlannerAgentHorseControls* MovementPlannerAgentHorseControls::DeletingDtor(unsigned char deleteFlags /* src: GUESS (low) */) {
     SKD_FN(1407a8220);
-    bool slot4Empty = this->unk20 == 0;  // src: GUESS (medium)
+    bool slot4Empty = this->movementController == 0;  // src: GUESS (medium)
     *((void**)this) = MovementPlannerAgentHorseControls_vftable;
     this->__vftable_IMovementPlannerAgent_ = MovementPlannerAgentHorseControls_vftable_IMovementPlannerAgent;
     if (!slot4Empty)
-        this->unk20 = nullptr;
+        this->movementController = nullptr;
     this->Destruct();
     if ((deleteFlags & 1) != 0)
         operator_delete_sized(this, 0x28);
@@ -68,7 +68,7 @@ MovementPlannerAgentHorseControls* MovementPlannerAgentHorseControls::DeletingDt
 // sub_1407a7f60  name: MovementPlannerAgentHorseControls::RegisterWithController  // src: LE_MAP (by vtable slot, confidence: high: slot 0x4 of MovementAgent; the LE vtable of the class has the same number of slots and this function there; 16 of 16 other sourced functions in this slot have the name)
 void MovementPlannerAgentHorseControls::RegisterWithController_1407a7f60(unsigned long long b) {
     SKD_FN(1407a7f60);
-    *(unsigned long long*)&this->unk20 = b;
+    *(unsigned long long*)&this->movementController = b;
 }
 
 // sub_1407a7fa0  name: MovementPlannerAgentHorseControls::GetAgentType  // src: LE_MAP (?GetAgentType@MovementPlannerAgentHorseControls@@UBEABVBSFixedString@@XZ, matched by vtable slot 0x1 of MovementPlannerAgentHorseControls)

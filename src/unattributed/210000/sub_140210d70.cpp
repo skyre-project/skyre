@@ -34,7 +34,7 @@ extern "C" long long sub_140210d70(DirTreeNode* tree /* src: GUESS (medium) */,
                                    s64 child /* src: GUESS (medium) */) {
     s64 aux = 0;  // src: GUESS (medium) -- second child, filled by the allocator
     Opaque_140210d70_dst* node = 0;  // src: GUESS (medium) -- newly allocated node
-    s64 returnValue = BTree_AllocateNodeBlock(tree->unk00, (void**)&node, &aux);  // src: GUESS (medium) -- allocator status, then the separator key [retyped returnValue -> s64: GUESS (confidence: low), read off the code]
+    s64 returnValue = BTree_AllocateNodeBlock(tree->nodePool, (void**)&node, &aux);  // src: GUESS (medium) -- allocator status, then the separator key [retyped returnValue -> s64: GUESS (confidence: low), read off the code]
     if ((char)returnValue) {
         Opaque_140210d70_dst* dst = node;  // src: GUESS (medium) -- new node receiving the copy
         Struct_140210d70* src = (Struct_140210d70*)tree->data;  // src: GUESS (medium) -- old root node being copied

@@ -189,13 +189,13 @@ void** TrianglePathWaterAndLedgeSplitter::Destruct() {
     }
     // free each array's storage if it was allocated, otherwise just reset its embedded container
     if (this->unk50) {
-        BSScrapArrayAllocator_Deallocate((ScrapArray*)&this->unk48);
+        BSScrapArrayAllocator_Deallocate((ScrapArray*)&this->nodeGenerators);
         this->unk60 = 0;
     } else {
         BSTArrayBase_dtor_e0ca0(&this->unk60);
     }
     if (this->unk30) {
-        BSScrapArrayAllocator_Deallocate((ScrapArray*)&this->unk28);
+        BSScrapArrayAllocator_Deallocate((ScrapArray*)&this->rayValidators);
         this->unk40 = 0;
     } else {
         BSTArrayBase_dtor_e0ca0(&this->unk40);
@@ -237,7 +237,7 @@ bool TrianglePathWaterAndLedgeSplitter::GetRayValidatorAndNodeGeneratorForSegmen
     }
     *outB = objB;
 
-    Struct_1411c0ef0_arr1* arr1 = (Struct_1411c0ef0_arr1*)&this->unk28;  // src: GUESS (medium)
+    Struct_1411c0ef0_arr1* arr1 = (Struct_1411c0ef0_arr1*)&this->rayValidators;  // src: GUESS (medium)
     {
         Functor f1(((char*)arr1));  // src: GUESS (low)
         unsigned i1 = BSTArrayBase_AddUninitialized((unsigned*)&arr1->unk18, (IAllocatorFunctor*)&f1, arr1->unk10, 8);  // src: GUESS (low)
@@ -245,7 +245,7 @@ bool TrianglePathWaterAndLedgeSplitter::GetRayValidatorAndNodeGeneratorForSegmen
             ((void**)(arr1->unk08))[i1] = *outA;
     }
 
-    Struct_1411c0ef0_arr2* arr2 = (Struct_1411c0ef0_arr2*)&this->unk48;  // src: GUESS (medium)
+    Struct_1411c0ef0_arr2* arr2 = (Struct_1411c0ef0_arr2*)&this->nodeGenerators;  // src: GUESS (medium)
     {
         Functor f2(((char*)arr2));  // src: GUESS (low)
         unsigned i2 = BSTArrayBase_AddUninitialized((unsigned*)&arr2->unk18, (IAllocatorFunctor*)&f2, arr2->unk10, 8);  // src: GUESS (low)

@@ -28,7 +28,7 @@ struct FxResponseArgsList : public FxResponseArgsBase {
 
     // flat union member was: const FxResponseArgsList_vtbl* vtbl;          // classhdr: vtable access
 
-    void* unk08;                              // 08
+    void* values;                             // 08  // src: GUESS (confidence: medium) (array of GFx values released and freed by the destructor)
     void* unk10;                              // 10
     uint64_t unk18;                           // 18  std::uint64_t
 
@@ -38,6 +38,6 @@ struct FxResponseArgsList : public FxResponseArgsBase {
 };
 
 static_assert(sizeof(FxResponseArgsList) == 0x20, "FxResponseArgsList layout");
-static_assert(offsetof(FxResponseArgsList, unk08) == 0x08, "FxResponseArgsList layout");
+static_assert(offsetof(FxResponseArgsList, values) == 0x08, "FxResponseArgsList layout");
 static_assert(offsetof(FxResponseArgsList, unk10) == 0x10, "FxResponseArgsList layout");
 static_assert(offsetof(FxResponseArgsList, unk18) == 0x18, "FxResponseArgsList layout");

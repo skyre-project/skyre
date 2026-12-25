@@ -62,7 +62,7 @@ struct BGSProcedureTreeProcedure : public BGSTypedItem {
 
     // flat union member was: const BGSProcedureTreeProcedure_vtbl* vtbl;   // classhdr: vtable access
 
-    uint8_t unk08[8];                         // 08  std::uint8_t [0x8]
+    uint8_t conditions[8];                    // 08  std::uint8_t [0x8]  // src: GUESS (confidence: high) (TESCondition: constructed, loaded, copied and tested with IsTrue before the step runs)
     BGSProcedureBase* procedure;              // 10
 
     // ---- class methods (classhdr.py) ----
@@ -86,5 +86,5 @@ struct BGSProcedureTreeProcedure : public BGSTypedItem {
 };
 
 static_assert(sizeof(BGSProcedureTreeProcedure) == 0x18, "BGSProcedureTreeProcedure layout");
-static_assert(offsetof(BGSProcedureTreeProcedure, unk08) == 0x08, "BGSProcedureTreeProcedure layout");
+static_assert(offsetof(BGSProcedureTreeProcedure, conditions) == 0x08, "BGSProcedureTreeProcedure layout");
 static_assert(offsetof(BGSProcedureTreeProcedure, procedure) == 0x10, "BGSProcedureTreeProcedure layout");

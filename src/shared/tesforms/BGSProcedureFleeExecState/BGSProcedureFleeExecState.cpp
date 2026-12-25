@@ -618,13 +618,13 @@ BGSProcedureFleeExecState* BGSProcedureFleeExecState::Construct() {
     this->location = nullptr;
     this->travelExecState = nullptr;
     this->request = 0;
-    this->unk20 = NiPoint3_ZERO;
+    this->fleePoint = NiPoint3_ZERO;
     this->unk24 = g_HighProcessData_ctor_float;
     this->unk28 = g_HighProcessData_ctor_float_2;
     this->fleeDist = 0x44000000u;
-    this->unk30 = 0x43800000u;
-    this->unk34 = 0xBF800000u;
-    this->unk38 = 0x43800000ULL;
+    this->goalRadius = 0x43800000u;
+    this->idleElapsedTime = 0xBF800000u;
+    this->avoidRadius = 0x43800000ULL;
     this->maxDistRemaining = 0;
     Struct_140469ee0_subObj* subObj = (Struct_140469ee0_subObj*)&this->avoidRefsA;  // src: GUESS (medium) (embedded sub-object at 0x48)
     BSTArrayHeapAllocator_ctor((char*)subObj);
@@ -734,11 +734,11 @@ void BGSProcedureFleeExecState::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS
         (*(void(__fastcall**)(void*, char*, void*))(*(u64*)created2 + 0x38))(created2, (char*)stream, ctx);
     }
 
-    BGSLoadGameBuffer_LoadDataEndian(stream, &this->unk20, 0xC, 4);
+    BGSLoadGameBuffer_LoadDataEndian(stream, &this->fleePoint, 0xC, 4);
     BGSLoadGameBuffer_LoadDataEndian(stream, &this->fleeDist, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(stream, &this->unk30, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(stream, &this->unk34, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(stream, &this->unk38, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(stream, &this->goalRadius, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(stream, &this->idleElapsedTime, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(stream, &this->avoidRadius, 4, 4);
     BGSLoadGameBuffer_LoadDataEndian(stream, ((Struct_14046acf0_this*)this)->unk3C, 4, 4);
     BGSLoadGameBuffer_LoadDataEndian(stream, &this->maxDistRemaining, 4, 4);
 

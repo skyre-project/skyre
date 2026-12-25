@@ -30,8 +30,8 @@ struct PathSmootherRayCastUseTrianglePath : public IPathSmootherRayCast {
 
     // flat union member was: const PathSmootherRayCastUseTrianglePath_vtbl* vtbl; // classhdr: vtable access
 
-    void* unk08;                              // 08
-    clib::BSTScatterTable unk10;              // 10  BSTScatterTable
+    void* trianglePath;                       // 08  // src: GUESS (confidence: high) (Constructor stores the BSFastNavmeshTriLocation array and hashes its entries)
+    clib::BSTScatterTable triangleIndexMap;   // 10  BSTScatterTable  // src: GUESS (confidence: medium) (Hash map from each path triangle key to its index, filled by the constructor)
     float unk40;                              // 40
     uint8_t unk44;                            // 44  std::uint8_t
     uint8_t unk45;                            // 45  std::uint8_t
@@ -46,8 +46,8 @@ struct PathSmootherRayCastUseTrianglePath : public IPathSmootherRayCast {
 };
 
 static_assert(sizeof(PathSmootherRayCastUseTrianglePath) == 0x48, "PathSmootherRayCastUseTrianglePath layout");
-static_assert(offsetof(PathSmootherRayCastUseTrianglePath, unk08) == 0x08, "PathSmootherRayCastUseTrianglePath layout");
-static_assert(offsetof(PathSmootherRayCastUseTrianglePath, unk10) == 0x10, "PathSmootherRayCastUseTrianglePath layout");
+static_assert(offsetof(PathSmootherRayCastUseTrianglePath, trianglePath) == 0x08, "PathSmootherRayCastUseTrianglePath layout");
+static_assert(offsetof(PathSmootherRayCastUseTrianglePath, triangleIndexMap) == 0x10, "PathSmootherRayCastUseTrianglePath layout");
 static_assert(offsetof(PathSmootherRayCastUseTrianglePath, unk40) == 0x40, "PathSmootherRayCastUseTrianglePath layout");
 static_assert(offsetof(PathSmootherRayCastUseTrianglePath, unk44) == 0x44, "PathSmootherRayCastUseTrianglePath layout");
 static_assert(offsetof(PathSmootherRayCastUseTrianglePath, unk45) == 0x45, "PathSmootherRayCastUseTrianglePath layout");

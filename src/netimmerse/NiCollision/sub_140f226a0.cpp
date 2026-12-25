@@ -32,7 +32,7 @@ extern "C" __int64 sub_140f226a0(float scale /* src: GUESS (low) */, Struct_140f
     CollisionBvhNode* leftChild = (CollisionBvhNode*)left->unk40;  // src: GUESS (medium)
     Struct_140f22760* rightChild = (Struct_140f22760*)right->unk40;  // src: GUESS (medium)
     // Lazily initialise each child when its slot at 0x60 is still empty.
-    if (!leftChild->unk60) NiCollisionData_CreateWorldVertices(leftChild);
+    if (!leftChild->worldVertices) NiCollisionData_CreateWorldVertices(leftChild);
     if (!rightChild->unk60) NiCollisionData_CreateWorldVertices(rightChild);
     NiCollisionData_UpdateWorldVertices(leftChild);
     NiCollisionData_UpdateWorldVertices(rightChild);

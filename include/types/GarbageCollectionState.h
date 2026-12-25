@@ -12,11 +12,11 @@
 
 struct GarbageCollectionState {
     uint32_t lockWord;                        // 00  std::uint32_t  // src: GUESS (confidence: medium) +0x0 (old: unk00)
-    int32_t unk04;                            // 04  std::int32_t
+    int32_t lockCount;                        // 04  std::int32_t  // src: GUESS (confidence: high) (recursion count of the owner-thread lock: the last unlock at 1 clears the owner)
     void* unk08;                              // 08
     uint32_t unk10;                           // 10  std::uint32_t
     unsigned char _pad_14[0x4];
-    uint32_t unk18;                           // 18  std::uint32_t
+    uint32_t deferredReleaseCount;            // 18  std::uint32_t  // src: GUESS (confidence: medium) (size of the array to which QueueRelease appends objects)
     unsigned char _pad_1C[0x4];
     void* unk20;                              // 20
     uint32_t unk28;                           // 28  std::uint32_t
@@ -25,7 +25,7 @@ struct GarbageCollectionState {
     unsigned char _pad_34[0x4];
     void* unk38;                              // 38
     unsigned char _pad_40[0x8];
-    uint32_t unk48;                           // 48  std::uint32_t
+    uint32_t handleCount;                     // 48  std::uint32_t  // src: GUESS (confidence: medium) (loop bound over the handle array at 0x38; RemoveEntry searches and shrinks it)
     unsigned char _pad_4C[0x4];
     void* unk50;                              // 50
     uint32_t unk58;                           // 58  std::uint32_t
@@ -56,15 +56,15 @@ struct GarbageCollectionState {
 
 static_assert(sizeof(GarbageCollectionState) == 0xE0, "GarbageCollectionState layout");
 static_assert(offsetof(GarbageCollectionState, lockWord) == 0x00, "GarbageCollectionState layout");
-static_assert(offsetof(GarbageCollectionState, unk04) == 0x04, "GarbageCollectionState layout");
+static_assert(offsetof(GarbageCollectionState, lockCount) == 0x04, "GarbageCollectionState layout");
 static_assert(offsetof(GarbageCollectionState, unk08) == 0x08, "GarbageCollectionState layout");
 static_assert(offsetof(GarbageCollectionState, unk10) == 0x10, "GarbageCollectionState layout");
-static_assert(offsetof(GarbageCollectionState, unk18) == 0x18, "GarbageCollectionState layout");
+static_assert(offsetof(GarbageCollectionState, deferredReleaseCount) == 0x18, "GarbageCollectionState layout");
 static_assert(offsetof(GarbageCollectionState, unk20) == 0x20, "GarbageCollectionState layout");
 static_assert(offsetof(GarbageCollectionState, unk28) == 0x28, "GarbageCollectionState layout");
 static_assert(offsetof(GarbageCollectionState, unk30) == 0x30, "GarbageCollectionState layout");
 static_assert(offsetof(GarbageCollectionState, unk38) == 0x38, "GarbageCollectionState layout");
-static_assert(offsetof(GarbageCollectionState, unk48) == 0x48, "GarbageCollectionState layout");
+static_assert(offsetof(GarbageCollectionState, handleCount) == 0x48, "GarbageCollectionState layout");
 static_assert(offsetof(GarbageCollectionState, unk50) == 0x50, "GarbageCollectionState layout");
 static_assert(offsetof(GarbageCollectionState, unk58) == 0x58, "GarbageCollectionState layout");
 static_assert(offsetof(GarbageCollectionState, unk60) == 0x60, "GarbageCollectionState layout");

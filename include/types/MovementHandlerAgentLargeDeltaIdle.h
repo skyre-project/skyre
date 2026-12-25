@@ -49,7 +49,7 @@ struct MovementHandlerAgentLargeDeltaIdle : public MovementHandlerAgent {
     // flat union member was: const MovementHandlerAgentLargeDeltaIdle_vtbl* vtbl; // classhdr: vtable access
 
     MovementControllerNPC* movementControllerNPC; // 20  (run time: MovementControllerNPC)  // src: GUESS (confidence: medium) +0x20 (old: unk20)
-    uint32_t unk28;                           // 28  std::uint32_t
+    uint32_t hasTriggeredIdle;                // 28  std::uint32_t  // src: GUESS (confidence: medium) (while 1, Exit flushes the controller's idle; saved and loaded with the agent)
     unsigned char _pad_2C[0x4];
 
     // ---- class methods (classhdr.py) ----
@@ -67,4 +67,4 @@ static_assert(offsetof(MovementHandlerAgentLargeDeltaIdle, _refCount) == 0x08, "
 static_assert(offsetof(MovementHandlerAgentLargeDeltaIdle, movementState) == 0x10, "MovementHandlerAgentLargeDeltaIdle layout");
 static_assert(offsetof(MovementHandlerAgentLargeDeltaIdle, __vftable_IMovementHandlerAgent_) == 0x18, "MovementHandlerAgentLargeDeltaIdle layout");
 static_assert(offsetof(MovementHandlerAgentLargeDeltaIdle, movementControllerNPC) == 0x20, "MovementHandlerAgentLargeDeltaIdle layout");
-static_assert(offsetof(MovementHandlerAgentLargeDeltaIdle, unk28) == 0x28, "MovementHandlerAgentLargeDeltaIdle layout");
+static_assert(offsetof(MovementHandlerAgentLargeDeltaIdle, hasTriggeredIdle) == 0x28, "MovementHandlerAgentLargeDeltaIdle layout");

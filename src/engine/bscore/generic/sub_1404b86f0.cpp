@@ -10,7 +10,7 @@ extern "C" char DAT_1418d89f0[];
 
 extern "C" _A0xfb1f2ecb__PhysicsWorldHandler* sub_1404b86f0(_A0xfb1f2ecb__PhysicsWorldHandler* self /* src: GUESS (high) */, char flags /* src: GUESS (medium) */) {
     // held ref at +8; drop it and free the target when the count hits zero
-    NiRefObject* held = (NiRefObject*)self->unk08;  // src: GUESS (medium)
+    NiRefObject* held = (NiRefObject*)self->physicsWorld;  // src: GUESS (medium)
     if (held && _InterlockedExchangeAdd((volatile long*)&held->_refCount, -1) == 1)
         held->DeleteThis();
     *(void**)self = BSPSysHavokUpdateModifier_ICollisionObjectHandler_vftable;

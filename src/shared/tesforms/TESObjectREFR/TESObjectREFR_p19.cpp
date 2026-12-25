@@ -131,7 +131,7 @@ void TESObjectREFR::RemoveParentsFromPersistentChildren() {
         Struct_1402e4d50_ref2* ref2 = (Struct_1402e4d50_ref2*)refObj2;  // src: GUESS (medium)
         hold.p = (char*)ref2;
         if (ref2 && ((unsigned char)(ref2->unk10 >> 10) & 1))
-            *(unsigned*)&((ExtraMissingRefIDs*)(ExtraDataList_GetOrCreateMissingIDExtra((char*)&ref2->unk70)))->unk20 = self->formID;
+            *(unsigned*)&((ExtraMissingRefIDs*)(ExtraDataList_GetOrCreateMissingIDExtra((char*)&ref2->unk70)))->enableParentFormID = self->formID;
         node2 = (Struct_1402e4d50_node2*)node2->unk08;
     }
 

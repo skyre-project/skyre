@@ -246,7 +246,7 @@ void MenuControls::Save(BGSSaveGameBuffer* buf /* src: GUESS (medium) */) {
     char flag = 1;  // src: GUESS (high)
     MenuOpenHandler* openHandlerBytes = this->menuOpenHandler;  // src: GUESS (medium)
     if (openHandlerBytes)
-        flag = openHandlerBytes->unk10;
+        flag = openHandlerBytes->canOpenMenus;
     buf->SaveDataEndian(&flag, 1);
     buf->SaveDataEndian(&this->beastForm, 1);
 }
@@ -261,7 +261,7 @@ void* MenuControls::LoadGame(BGSLoadGameBuffer* reader /* src: GUESS (medium) */
         *(char*)&favHandler->registered = value;
     MenuOpenHandler* menuOpen = this->menuOpenHandler;  // src: GUESS (medium)
     if (menuOpen)
-        *(char*)&menuOpen->unk10 = value;
+        *(char*)&menuOpen->canOpenMenus = value;
     unsigned char version = reader->GetVersion();  // src: GUESS (medium)
     // version >= 0x2A selects a second read into the beastForm flag
     if (version >= 0x2A) {

@@ -36,9 +36,9 @@ struct _A0x75def1f1__LogWriteThread : public BSThread, public BSTSingletonImplic
     uint32_t unk54;                           // 54  std::uint32_t
     uint32_t unk58;                           // 58  std::uint32_t
     unsigned char _pad_5C[0x4];
-    void* unk60;                              // 60
+    void* logBuffers;                         // 60  // src: GUESS (confidence: high) (array of ScriptLogRingBuffer pointers ThreadProc flushes to file)
     unsigned char _pad_68[0x8];
-    uint32_t unk70;                           // 70  std::uint32_t
+    uint32_t logBufferCount;                  // 70  std::uint32_t  // src: GUESS (confidence: high) (loop bound of the flush over the log buffer array)
     unsigned char _pad_74[0x4];
 };
 
@@ -56,5 +56,5 @@ static_assert(offsetof(_A0x75def1f1__LogWriteThread, unk50) == 0x50, "_A0x75def1
 static_assert(offsetof(_A0x75def1f1__LogWriteThread, unk51) == 0x51, "_A0x75def1f1__LogWriteThread layout");
 static_assert(offsetof(_A0x75def1f1__LogWriteThread, unk54) == 0x54, "_A0x75def1f1__LogWriteThread layout");
 static_assert(offsetof(_A0x75def1f1__LogWriteThread, unk58) == 0x58, "_A0x75def1f1__LogWriteThread layout");
-static_assert(offsetof(_A0x75def1f1__LogWriteThread, unk60) == 0x60, "_A0x75def1f1__LogWriteThread layout");
-static_assert(offsetof(_A0x75def1f1__LogWriteThread, unk70) == 0x70, "_A0x75def1f1__LogWriteThread layout");
+static_assert(offsetof(_A0x75def1f1__LogWriteThread, logBuffers) == 0x60, "_A0x75def1f1__LogWriteThread layout");
+static_assert(offsetof(_A0x75def1f1__LogWriteThread, logBufferCount) == 0x70, "_A0x75def1f1__LogWriteThread layout");

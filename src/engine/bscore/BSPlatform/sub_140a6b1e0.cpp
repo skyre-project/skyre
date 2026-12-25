@@ -88,7 +88,7 @@ extern "C" bool sub_140a6b1e0(
                 // copy the record into a temp so the guard can release it
                 Rec* recCopy = (Rec*)BSPlatform_ContentId_ContentId_Copy(recBuf, rec);  // src: GUESS (medium)
                 TempGuard guard((char*)recCopy);  // src: GUESS (medium)
-                BSPlatform_ContentId_assign(&entry->unk48, recCopy);
+                BSPlatform_ContentId_assign(&entry->contentID, recCopy);
             }
             BSString_Set_0d710(&entry->unk20, str, 0);
             entry->unk78 = cfg->unk00;

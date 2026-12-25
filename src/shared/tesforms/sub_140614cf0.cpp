@@ -50,10 +50,10 @@ extern "C" int sub_140614cf0(FormIdNumericIndex* self, int key /* src: GUESS (hi
     unsigned int hash[2] = {0, 0};  // src: GUESS (medium) hash output from sub_140ce2570
     if (!TESDataHandler_IsFormIDCreated(g_pTESDataHandler, key)) {
         BSCRC32_CRC_4Bytes(hash, key);
-        char* buckets = (char*)self->unk28;  // src: GUESS (medium) bucket array base
+        char* buckets = (char*)self->formIDToIndexEntries;  // src: GUESS (medium) bucket array base
         if (buckets != 0) {
             // probe start: (bucket count - 1) & hash, buckets are 16 bytes each
-            Struct_140614cf0_node* node = &((Struct_140614cf0_node*)buckets)[(unsigned long long)(((unsigned int)self->unk0C - 1u) & hash[0])];  // src: GUESS (medium) probe start in bucket
+            Struct_140614cf0_node* node = &((Struct_140614cf0_node*)buckets)[(unsigned long long)(((unsigned int)self->formIDToIndexCapacity - 1u) & hash[0])];  // src: GUESS (medium) probe start in bucket
             if (node->unk08 != 0) {
                 do {
                     if (*(int*)node == key) return ((int*)node)[1];
@@ -62,8 +62,8 @@ extern "C" int sub_140614cf0(FormIdNumericIndex* self, int key /* src: GUESS (hi
             }
         }
         // not found: allocate the next id and insert both directions
-        id_l = self->unk60;
-        self->unk60 = id_l + 1;
+        id_l = self->nextIndex;
+        self->nextIndex = id_l + 1;
         BSTScatterTable_int_int_InsertOrAssign(((Struct_140614cf0_self_2*)self)->unk08, &key_l, &id_l, hash);
         BSTScatterTable_int_int_InsertOrAssign(((Struct_140614cf0_self_2*)self)->unk38, &id_l, &key_l, hash);
         return id_l;

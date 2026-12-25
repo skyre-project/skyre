@@ -25,6 +25,6 @@ __int64 HashMapEntry::HashEntry_CopyKeyAndAddRef(HashMapEntry* pendingOwner /* s
         } while (count != prevCount);
         retval = count;
     }
-    this->unk10 = pendingOwner;
+    this->next = pendingOwner;
     return retval;  // src: GUESS (low)
 }

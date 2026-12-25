@@ -44,7 +44,7 @@ struct ImageSpaceEffectRefraction : public ImageSpaceEffect {
 
     // flat union member was: const ImageSpaceEffectRefraction_vtbl* vtbl;  // classhdr: vtable access
 
-    uint64_t unk90;                           // 90  std::uint64_t
+    uint64_t refractionNormalsTexture;        // 90  std::uint64_t  // src: GUESS (confidence: medium) (borrows a render target and is bound as the third effect input)
     uint32_t unk98;                           // 98  std::uint32_t
     int32_t unk9C;                            // 9C  std::int32_t
     unsigned char _pad_A0[0x4];
@@ -74,7 +74,7 @@ static_assert(offsetof(ImageSpaceEffectRefraction, unk88) == 0x88, "ImageSpaceEf
 static_assert(offsetof(ImageSpaceEffectRefraction, pad89) == 0x89, "ImageSpaceEffectRefraction layout");
 static_assert(offsetof(ImageSpaceEffectRefraction, pad8A) == 0x8A, "ImageSpaceEffectRefraction layout");
 static_assert(offsetof(ImageSpaceEffectRefraction, pad8C) == 0x8C, "ImageSpaceEffectRefraction layout");
-static_assert(offsetof(ImageSpaceEffectRefraction, unk90) == 0x90, "ImageSpaceEffectRefraction layout");
+static_assert(offsetof(ImageSpaceEffectRefraction, refractionNormalsTexture) == 0x90, "ImageSpaceEffectRefraction layout");
 static_assert(offsetof(ImageSpaceEffectRefraction, unk98) == 0x98, "ImageSpaceEffectRefraction layout");
 static_assert(offsetof(ImageSpaceEffectRefraction, unk9C) == 0x9C, "ImageSpaceEffectRefraction layout");
 static_assert(offsetof(ImageSpaceEffectRefraction, unkA4) == 0xA4, "ImageSpaceEffectRefraction layout");

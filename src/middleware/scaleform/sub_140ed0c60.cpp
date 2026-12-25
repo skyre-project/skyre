@@ -12,7 +12,7 @@ extern "C" void operator_delete_sized(void* p, unsigned long long bytes);  // 14
 extern "C" BSResource___A0xac99f91c__GlobalPaths* sub_140ed0c60(BSResource___A0xac99f91c__GlobalPaths* self, char flags) {
     try {
         *(void**)self = vtbl_141a44cd8;
-        BSTArray_BSFixedString_dtor(&self->unk18);
+        BSTArray_BSFixedString_dtor(&self->prefixes);
         g_pBSResource_Location_6 = 0;
         *(void**)self = vtbl_1417ff5b8;
         if (self->mounted) ((void (*)(void*))vtbl_1417ff5b8[2])(self);

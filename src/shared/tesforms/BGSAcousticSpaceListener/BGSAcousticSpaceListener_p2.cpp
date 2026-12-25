@@ -291,22 +291,22 @@ bool BGSAcousticSpaceListener::ContactPointAddedCallback(Struct_1403f5e10* point
         return false;
 
     bool notTracked = true;  // src: GUESS (medium) no handle was removed from the set
-    if (this->unk18 != 0) {
+    if (this->shouldQueueRemovals != 0) {
         refTmp = ref;
         _InterlockedIncrement((volatile long*)&ref->_refCount);
         flags = 1;
         unsigned* handle = ref->GetHandle(&handleTmp);  // src: GUESS (medium) handle for ref
         BSCRC32_CRC_4Bytes(&hash, *handle);
-        SetEntry* table = (SetEntry*)this->unk20.entries;  // src: GUESS (medium) set entry array
+        SetEntry* table = (SetEntry*)this->pendingRemovals.entries;  // src: GUESS (medium) set entry array
         if (table) {
-            SetEntry* e = &((SetEntry*)table)[((unsigned long long)(this->unk20.capacity - 1) & hash)];
+            SetEntry* e = &((SetEntry*)table)[((unsigned long long)(this->pendingRemovals.capacity - 1) & hash)];
             if (e->next != 0) {
                 SetEntry* prev = 0;  // src: GUESS (medium) entry preceding e in the chain
                 unsigned key = *handle;  // src: GUESS (medium) handle being searched for
                 for (;;) {
                     if (e->key == key) {
                         SetEntry* next = e->next;  // src: GUESS (medium) chain successor of the match
-                        SetEntry* sentinel = (SetEntry*)this->unk20.sentinel;  // src: GUESS (medium) end-of-chain sentinel
+                        SetEntry* sentinel = (SetEntry*)this->pendingRemovals.sentinel;  // src: GUESS (medium) end-of-chain sentinel
                         if (next == sentinel) {
                             if (prev)
                                 prev->next = sentinel;
@@ -325,13 +325,13 @@ bool BGSAcousticSpaceListener::ContactPointAddedCallback(Struct_1403f5e10* point
                                 next->next = 0;
                             }
                         }
-                        ++this->unk20.free;  // free count
+                        ++this->pendingRemovals.free;  // free count
                         notTracked = false;
                         break;
                     }
                     prev = e;
                     e = e->next;
-                    if (e == (SetEntry*)this->unk20.sentinel)
+                    if (e == (SetEntry*)this->pendingRemovals.sentinel)
                         break;
                 }
             }
@@ -366,7 +366,7 @@ char BGSAcousticSpaceListener::ContactPointRemovedCallback(Struct_1403f5fe0* poi
     TESObjectREFR* targetRef = TESHavokUtilities_FindCollidableRef((char*)point->unk20);  // src: GUESS (medium)
     if (!targetRef)
         return 0;
-    if (!this->unk18) {
+    if (!this->shouldQueueRemovals) {
         TESAudio_ClearAcousticSpace(targetRef->data.objectReference);
         return 0;
     }
@@ -377,7 +377,7 @@ char BGSAcousticSpaceListener::ContactPointRemovedCallback(Struct_1403f5fe0* poi
     unsigned resultId;  // src: GUESS (low)
     char flag;  // src: GUESS (low)
     unsigned* resultPtr = targetRef->GetHandle(&resultId);  // src: GUESS (low)
-    BSScatterTable_Insert_f6640((char*)SCATTER_BODY(&this->unk20), resultPtr, &maxCount, &flag);  // src: GUESS (low)
+    BSScatterTable_Insert_f6640((char*)SCATTER_BODY(&this->pendingRemovals), resultPtr, &maxCount, &flag);  // src: GUESS (low)
     return 0;
 }
 
@@ -400,10 +400,10 @@ long long BGSAcousticSpaceListener::Update() {
     unsigned refs = 0;  // src: GUESS (high) entry refcount field
     unsigned newRefs = 0;  // src: GUESS (high) decremented refcount
     long long ret = 0;  // src: GUESS (low) return value, mirrors loop end pointer
-    Struct_1403f6530* table = (Struct_1403f6530*)this->unk20.entries;  // src: GUESS (high) hash table base at this+0x48
+    Struct_1403f6530* table = (Struct_1403f6530*)this->pendingRemovals.entries;  // src: GUESS (high) hash table base at this+0x48
     if (table) {
-        tableEnd = (unsigned long long)&((Struct_1403f5e10_next_el*)table)[this->unk20.capacity];
-        entry = (Struct_1403f60f0_entry*)this->unk20.entries;
+        tableEnd = (unsigned long long)&((Struct_1403f5e10_next_el*)table)[this->pendingRemovals.capacity];
+        entry = (Struct_1403f60f0_entry*)this->pendingRemovals.entries;
         do {
             if ((unsigned long long)entry >= tableEnd)
                 break;
@@ -414,8 +414,8 @@ long long BGSAcousticSpaceListener::Update() {
         } while (!found);
     }
     for (;;) {
-        char* tableBase = (char*)this->unk20.entries;  // src: GUESS (medium) table base reloaded each pass
-        ret = tableBase ? (long long)((char*)&((Struct_1403f5e10_next_el*)tableBase)[this->unk20.capacity]) : 0;
+        char* tableBase = (char*)this->pendingRemovals.entries;  // src: GUESS (medium) table base reloaded each pass
+        ret = tableBase ? (long long)((char*)&((Struct_1403f5e10_next_el*)tableBase)[this->pendingRemovals.capacity]) : 0;
         if ((unsigned long long)entry == (unsigned long long)ret)
             return ret;  // src: GUESS (low)
         key = 0;
@@ -437,13 +437,13 @@ long long BGSAcousticSpaceListener::Update() {
             if (entry) {
                 chainNode = (Struct_1403f60f0_chainNode*)*(unsigned**)&entry->unk08;
                 if (chainNode) {
-                    if ((unsigned*)chainNode == (unsigned*)this->unk20.sentinel) {
+                    if ((unsigned*)chainNode == (unsigned*)this->pendingRemovals.sentinel) {
                         BSCRC32_CRC_4Bytes(&bucketIndex, *(unsigned*)entry);
-                        bucketHead = &((Struct_1403f60f0_bucketHead*)this->unk20.entries)[(bucketIndex & (unsigned)(this->unk20.capacity - 1))];
+                        bucketHead = &((Struct_1403f60f0_bucketHead*)this->pendingRemovals.entries)[(bucketIndex & (unsigned)(this->pendingRemovals.capacity - 1))];
                         if ((unsigned*)bucketHead != (unsigned*)entry) {
                             for (prev = bucketHead->unk08; (unsigned*)prev != (unsigned*)entry; prev = prev->unk08)
                                 bucketHead = (Struct_1403f60f0_bucketHead*)prev;
-                            *(void**)&bucketHead->unk08 = this->unk20.sentinel;
+                            *(void**)&bucketHead->unk08 = this->pendingRemovals.sentinel;
                         }
                         chainNode = (Struct_1403f60f0_chainNode*)entry;
                         ++entry;
@@ -455,7 +455,7 @@ long long BGSAcousticSpaceListener::Update() {
                             ++entry;
                     }
                     chainNode->unk08 = 0;
-                    ++this->unk20.free;
+                    ++this->pendingRemovals.free;
                 }
                 found = 0;
                 do {
@@ -484,12 +484,12 @@ long long BGSAcousticSpaceListener::Update() {
 // sub_1403f6530 -- for each live 16-byte entry (id@0, ptr@8) resolve id -> object, notify it, clear the entry; reset the counters
 void BGSAcousticSpaceListener::ClearAcousticSpaceHandles() {
     SKD_FN(1403f6530);
-    Struct_1403f6530_entry* entry = (Struct_1403f6530_entry*)this->unk20.entries;  // src: GUESS (medium) (first 16-byte entry of the table at +0x48)
+    Struct_1403f6530_entry* entry = (Struct_1403f6530_entry*)this->pendingRemovals.entries;  // src: GUESS (medium) (first 16-byte entry of the table at +0x48)
     if (entry == 0) {
-        *(long long*)&this->unk20.capacity = 0;
-        this->unk20.good = 0;
+        *(long long*)&this->pendingRemovals.capacity = 0;
+        this->pendingRemovals.good = 0;
     } else {
-        int remaining = this->unk20.capacity;  // src: GUESS (medium) (entry count loop counter)
+        int remaining = this->pendingRemovals.capacity;  // src: GUESS (medium) (entry count loop counter)
         unsigned newCount = 0;  // src: GUESS (medium) (live entries kept after the pass)
         if (remaining != 0) {
             do {
@@ -507,10 +507,10 @@ void BGSAcousticSpaceListener::ClearAcousticSpaceHandles() {
                 }
                 ++entry;
             } while (remaining != 0);
-            newCount = this->unk20.capacity;
+            newCount = this->pendingRemovals.capacity;
         }
-        this->unk20.free = newCount;
-        this->unk20.good = newCount;
+        this->pendingRemovals.free = newCount;
+        this->pendingRemovals.good = newCount;
     }
 }
 
@@ -519,7 +519,7 @@ void BGSAcousticSpaceListener::ClearAcousticSpaceHandles() {
 BGSAcousticSpaceListener* BGSAcousticSpaceListener::DeletingDtor(char deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1403f6970);
     (*(void**)this) = BGSAcousticSpaceListener_vftable;
-    sub_1403f68b0((uint64_t*)((char*)SCATTER_BODY(&this->unk20)));
+    sub_1403f68b0((uint64_t*)((char*)SCATTER_BODY(&this->pendingRemovals)));
     sub_1403f67b0(&this->trackedObjects);
     (*(void**)this) = hkpEntityListener_vftable;
     // bit 0 of the flag argument selects "free the object" (size 0x50)

@@ -299,9 +299,9 @@ BookMenu* BookMenu::Construct() {
     *(int*)&this->unk90 = 0;  // src: GUESS (confidence: medium) (read off the code: member BookMenu)
     *(unsigned short*)&this->closeMenu = 0;
     *(unsigned char*)&this->bookInitialized = 0;
-    *(int*)&this->unk98.unk00 = 0;
-    *(long long*)&this->unk98.unk04 = 0x3F800000;
-    this->unk98.unk0C = 1.0f;
+    *(int*)&this->viewportRect.unk00 = 0;
+    *(long long*)&this->viewportRect.unk04 = 0x3F800000;
+    this->viewportRect.unk0C = 1.0f;
     BSScaleformManager_pInstance->LoadMovie(this, &this->uiMovie, str_BookMenu, 3, 0.0f);
     BSScaleformManager_pInstance->LoadMovie(this, &this->book, str_Book, 1, 0.0f);
     UI3DSceneManager_pInstance->PushLightScheme(3);
@@ -415,9 +415,9 @@ void* BookMenu::InitBook() {
                     MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
                 }
                 Struct_140907d90_vertBuf* vertBuf = (Struct_140907d90_vertBuf*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (medium)
-                uint64_t vbBase = (uint64_t)triBuf->unk20;  // src: GUESS (low)
+                uint64_t vbBase = (uint64_t)triBuf->rawVertexData;  // src: GUESS (low)
                 vertBuf->unk00 = vbBase;
-                vertBuf->unk08 = (uint64_t)triBuf->unk28;
+                vertBuf->unk08 = (uint64_t)triBuf->rawIndexData;
 
                 uint64_t vertDesc = this->pageTextGeo->vertexDesc.desc;  // src: GUESS (low)
                 uint16_t* uvPtr = (uint16_t*)(vbBase + ((vertDesc >> 6) & 0x3c));  // src: GUESS (low)
@@ -478,7 +478,7 @@ void* BookMenu::InitBook() {
             }
         }
 
-        _mm_storeu_ps((float*)&this->unk98, boundsVec);
+        _mm_storeu_ps((float*)&this->viewportRect, boundsVec);
         if (this->pageTexture != nullptr) {
             int w = g_BookMenu_int_3;
             int h = g_BookMenu_int_4;
@@ -783,9 +783,9 @@ BookMenu* BookMenu::Create() {
         *(unsigned int*)&menu->unk90 = 0;
         *(unsigned short*)&menu->closeMenu = 0;
         menu->bookInitialized = 0;
-        *(unsigned int*)&menu->unk98.unk00 = 0;
-        *(unsigned long long*)&menu->unk98.unk04 = 0x3F800000ULL;
-        menu->unk98.unk0C = 1.0f;
+        *(unsigned int*)&menu->viewportRect.unk00 = 0;
+        *(unsigned long long*)&menu->viewportRect.unk04 = 0x3F800000ULL;
+        menu->viewportRect.unk0C = 1.0f;
         float zeroAlpha = 0.0f;  // src: GUESS (high) passed as defaultAlpha
         // BSScaleformManager::LoadMovie
         BSScaleformManager_pInstance->LoadMovie(menu, &menu->uiMovie, str_14196fe98, 3, zeroAlpha);  // src: GUESS (low)

@@ -42,7 +42,7 @@ struct Val {
 }
 
 extern "C" long long sub_140956c10(MagicItemList* a1) {
-    if (a1->unk50)
+    if (a1->isUpdatePending)
         return 0;
     Val v;
     GFxValue_ObjectInterface_GetMember((void**)a1->root.objectInterface, (VObj*)a1->root.value, DAT_14196f650,

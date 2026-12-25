@@ -171,7 +171,7 @@ char* LipSynchAnim::LoadFromStream(BSIStream* self) {
     SKD_FN(1402431c0);
     TagScope tag(0x68);
     Struct_1402431c0_lipOut* lipOut = nullptr;  // src: GUESS (medium)
-    Stream* stream = (Stream*)&self->unk08;  // src: GUESS (high)
+    Stream* stream = (Stream*)&self->resourceStream;  // src: GUESS (high)
     FuzHeader fuzHdr;  // src: GUESS (high)
     BSIOStreamTraits_Read(stream, &fuzHdr, 0xc);
     unsigned payloadSize = streamSize(stream);  // src: GUESS (medium)

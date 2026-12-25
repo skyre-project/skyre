@@ -440,10 +440,10 @@ NavMeshSearchLOS* NavMeshSearchLOS::Construct() {
     *(void**)&this->unk1A8 = 0;
     this->unk1B0 = 0;
     this->unk1B8 = 0xFD;
-    this->unk1C0 = 0;
+    this->firstNodeNearPoint = 0;
     this->unk1C8 = 0;
-    this->unk1D0 = 0;
-    *(unsigned int*)&self->unk1D8 = 0x7F7FFFFFu;  // float FLT_MAX
+    this->closestNode = 0;
+    *(unsigned int*)&self->closestNodeDistanceSq = 0x7F7FFFFFu;  // float FLT_MAX
     return self;  // src: GUESS (low)
 }
 
@@ -509,7 +509,7 @@ unsigned int NavMeshSearchLOS::IsGoalNode(char* apNode /* name src: FO4_PDB */) 
             i = i + 1;
             if (i >= pointCount) return 1;
         }
-        if (!this->unk1C0) this->unk1C0 = cand;
+        if (!this->firstNodeNearPoint) this->firstNodeNearPoint = cand;
         return 0;
     }
 L5:
@@ -526,9 +526,9 @@ L17:
         float dx = center[0] - cand->posX;  // src: GUESS (low)
         float dz = center[2] - cand->posZ;  // src: GUESS (low)
         float distSq = (dy * dy + dx * dx) + dz * dz;  // src: GUESS (medium)
-        if (distSq < this->unk1D8) {
-            this->unk1D8 = distSq;
-            this->unk1D0 = cand;
+        if (distSq < this->closestNodeDistanceSq) {
+            this->closestNodeDistanceSq = distSq;
+            this->closestNode = cand;
         }
     }
     return 0;

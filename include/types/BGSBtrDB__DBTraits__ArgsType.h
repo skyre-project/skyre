@@ -15,7 +15,7 @@ struct BGSBtrDB__DBTraits__ArgsType {
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     void* node;                              // 00  // src: FO4_PDB (confidence: medium) (BGSBtrDB::DBTraits::ArgsType::pNode)
     uint32_t cellX;                          // 08  // src: FO4_PDB (confidence: medium) (BGSBtrDB::DBTraits::ArgsType::iCellX)
-    uint32_t unk0C;                          // 0C
+    uint32_t cellY;                          // 0C  // src: GUESS (confidence: high) (receives the Y position, beside cellX)
     int64_t diffuse;                         // 10  // src: FO4_PDB (confidence: medium) (BGSBtrDB::DBTraits::ArgsType::Diffuse)
     int64_t normal;                          // 18  // src: FO4_PDB (confidence: medium) (BGSBtrDB::DBTraits::ArgsType::Normal)
 };

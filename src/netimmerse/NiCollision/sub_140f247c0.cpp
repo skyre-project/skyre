@@ -57,20 +57,20 @@ extern "C" char sub_140f247c0(float weight /* src: GUESS (low) */, char* objA /*
     CollisionPairContext* ownerB = (CollisionPairContext*)((Struct_140f247c0_objA*)objB)->unk40;  // src: GUESS (medium)
     if (!ownerA || !ownerB)
         return 0;
-    Opaque_140f247c0_linkB* linkB = (Opaque_140f247c0_linkB*)ownerB->unk38;  // src: GUESS (medium)
+    Opaque_140f247c0_linkB* linkB = (Opaque_140f247c0_linkB*)ownerB->modelBoundingVolume;  // src: GUESS (medium)
     char* dataA = (char*)&ownerA->unk24;  // src: GUESS (low)
     char* dataB = (char*)((Struct_140f247c0_ownerB*)ownerB)->unk24;  // src: GUESS (low)
     if (ownerA->unk38 != nullptr) {
         if (linkB != 0)
             return NiBoundingVolume_TestIntersect(weight, (const NiBoundingVolume*)ownerA->unk40, (const NiPoint3*)dataA,
-                                                  (const NiBoundingVolume*)ownerB->unk40, (const NiPoint3*)dataB);
+                                                  (const NiBoundingVolume*)ownerB->worldBoundingVolume, (const NiPoint3*)dataB);
         Opaque_140f247c0_innerA* innerA = (Opaque_140f247c0_innerA*)ownerA->unk40;  // src: GUESS (low)
         Opaque_140f247c0_solverB* solverB = (Opaque_140f247c0_solverB*)(CALL_25EA0(objB + 0xe4));  // src: GUESS (low)
         return NiBoundingVolume_TestIntersect(weight, (const NiBoundingVolume*)innerA, (const NiPoint3*)dataA, (const NiBoundingVolume*)solverB, (const NiPoint3*)dataB);
     }
     if (linkB == 0)
         return NiBound_TestIntersect(weight, objA + 0xe4, (const NiPoint3*)dataA, (const NiBound*)(objB + 0xe4), (const NiPoint3*)dataB);
-    char* innerB = (char*)ownerB->unk40;  // src: GUESS (low)
+    char* innerB = (char*)ownerB->worldBoundingVolume;  // src: GUESS (low)
     Opaque_140f247c0_solverA* solverA = (Opaque_140f247c0_solverA*)(CALL_25EA0(objA + 0xe4));  // src: GUESS (low)
     return NiBoundingVolume_TestIntersect(weight, (const NiBoundingVolume*)solverA, (const NiPoint3*)dataA, (const NiBoundingVolume*)innerB, (const NiPoint3*)dataB);
 }

@@ -20,6 +20,6 @@ extern "C" char DAT_141b58020[];
 extern "C" char sub_14125d340(BSPlatform__BSUserContent* a1) {
     if ((char)a1->unk258 == 1)
         return 1;
-    char* s = a1->unk88.data;
+    char* s = a1->downloadFilePath.data;
     return sub_141292b40(s ? s : str_Empty_19);
 }

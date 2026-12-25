@@ -76,6 +76,6 @@ struct BGSProcedureActivate : public BGSProcedureTyped {
 
 static_assert(sizeof(BGSProcedureActivate) == 0x38, "BGSProcedureActivate layout");
 static_assert(offsetof(BGSProcedureActivate, parameters) == 0x08, "BGSProcedureActivate layout");
-static_assert(offsetof(BGSProcedureActivate, unk20) == 0x20, "BGSProcedureActivate layout");
+static_assert(offsetof(BGSProcedureActivate, parametersArePointers) == 0x20, "BGSProcedureActivate layout");
 static_assert(offsetof(BGSProcedureActivate, flags) == 0x28, "BGSProcedureActivate layout");
 static_assert(offsetof(BGSProcedureActivate, flagOverrides) == 0x30, "BGSProcedureActivate layout");

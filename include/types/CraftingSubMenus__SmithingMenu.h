@@ -43,7 +43,7 @@ struct CraftingSubMenus__SmithingMenu : public CraftingSubMenus__CraftingSubMenu
     // flat union member was: const CraftingSubMenus__SmithingMenu_vtbl* vtbl; // classhdr: vtable access
 
     clib::BSTArray<void> recipes;             // 100  BSTArray<SmithingItemEntry>
-    clib::BSTScatterTable unk118;             // 118  BSTHashMap<UnkKey, UnkValue>
+    clib::BSTScatterTable recipesByItemFormID; // 118  BSTHashMap<UnkKey, UnkValue>  // src: GUESS (confidence: high) (list build inserts each recipe under the form ID of its created item)
     TESObjectREFR* furnitureRef;              // 148  NiPointer<TESObjectREFR>
     uint32_t currentIndex;                    // 150  std::uint32_t
     int32_t selectedIndex;                    // 154  std::int32_t
@@ -80,12 +80,12 @@ static_assert(offsetof(CraftingSubMenus__SmithingMenu, bottomBarInfo) == 0x98, "
 static_assert(offsetof(CraftingSubMenus__SmithingMenu, additionalDescription) == 0xB0, "CraftingSubMenus__SmithingMenu layout");
 static_assert(offsetof(CraftingSubMenus__SmithingMenu, menuName) == 0xC8, "CraftingSubMenus__SmithingMenu layout");
 static_assert(offsetof(CraftingSubMenus__SmithingMenu, buttonText) == 0xE0, "CraftingSubMenus__SmithingMenu layout");
-static_assert(offsetof(CraftingSubMenus__SmithingMenu, unk0F8) == 0xF8, "CraftingSubMenus__SmithingMenu layout");
+static_assert(offsetof(CraftingSubMenus__SmithingMenu, showsItemCardName) == 0xF8, "CraftingSubMenus__SmithingMenu layout");
 static_assert(offsetof(CraftingSubMenus__SmithingMenu, pad0F9) == 0xF9, "CraftingSubMenus__SmithingMenu layout");
 static_assert(offsetof(CraftingSubMenus__SmithingMenu, pad0FA) == 0xFA, "CraftingSubMenus__SmithingMenu layout");
 static_assert(offsetof(CraftingSubMenus__SmithingMenu, pad0FC) == 0xFC, "CraftingSubMenus__SmithingMenu layout");
 static_assert(offsetof(CraftingSubMenus__SmithingMenu, recipes) == 0x100, "CraftingSubMenus__SmithingMenu layout");
-static_assert(offsetof(CraftingSubMenus__SmithingMenu, unk118) == 0x118, "CraftingSubMenus__SmithingMenu layout");
+static_assert(offsetof(CraftingSubMenus__SmithingMenu, recipesByItemFormID) == 0x118, "CraftingSubMenus__SmithingMenu layout");
 static_assert(offsetof(CraftingSubMenus__SmithingMenu, furnitureRef) == 0x148, "CraftingSubMenus__SmithingMenu layout");
 static_assert(offsetof(CraftingSubMenus__SmithingMenu, currentIndex) == 0x150, "CraftingSubMenus__SmithingMenu layout");
 static_assert(offsetof(CraftingSubMenus__SmithingMenu, selectedIndex) == 0x154, "CraftingSubMenus__SmithingMenu layout");

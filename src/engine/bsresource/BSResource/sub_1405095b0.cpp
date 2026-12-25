@@ -138,7 +138,7 @@ extern "C" long long sub_1405095b0(Struct_1405095b0_owner* owner /* src: GUESS (
 
     BSResourceCacheSlot* payload = (BSResourceCacheSlot*)entry->unk10;  // src: GUESS (medium) (payload node)
     entry->unk10 = nullptr;
-    int done = sub_140509420(owner, entry, payload->unk20, payload, busyBits);
+    int done = sub_140509420(owner, entry, payload->name, payload, busyBits);
     BSResource_ClaimCacheSlot(&owner->unk168, payload);
     if (done) {
         long cur = entry->unk0C;  // src: GUESS (medium)

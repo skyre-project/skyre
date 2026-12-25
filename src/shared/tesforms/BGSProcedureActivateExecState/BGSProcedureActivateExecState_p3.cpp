@@ -37,7 +37,7 @@ long long BGSProcedureActivateExecState::AdvanceToNextTargetOrSetProcedureComple
     TagScope tg(tagSlot, 0x73);
     Actor* form = (Actor*)(*(long long*)args->params);  // src: GUESS (medium)
     AIProcess* handle = (AIProcess*)(*(long long*)&form->currentProcess);  // src: GUESS (low)
-    int count = this->unk28;  // src: GUESS (medium)
+    int count = this->remainingActivateCount;  // src: GUESS (medium)
     long long pair[3];  // src: GUESS (low)
     int flag;  // src: GUESS (low)
     long long ret;  // src: GUESS (medium)

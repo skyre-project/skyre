@@ -35,9 +35,9 @@ struct TagScope {
 unsigned int NiBSplineCompFloatInterpolator::CopyMembers(NiBSplineCompFloatInterpolator* pkDest /* name src: FO4_PDB */, void* kCloning /* name src: FO4_PDB */) {
     SKD_FN(140f78cc0);
     NiBSplineFloatInterpolator_CopyMembers(this, pkDest, (NiCloningProcess*)kCloning);
-    pkDest->unk38 = this->unk38;
-    unsigned int r = *(unsigned int*)&this->unk3C;  // this: GUESS (medium)
-    *(unsigned int*)&pkDest->unk3C = r;
+    pkDest->compactOffset = this->compactOffset;
+    unsigned int r = *(unsigned int*)&this->compactRange;  // this: GUESS (medium)
+    *(unsigned int*)&pkDest->compactRange = r;
     return r;
 }
 
@@ -54,8 +54,8 @@ unsigned int* NiBSplineCompFloatInterpolator::Create() {
         obj->Construct_140f7a6c0(0, 0xFFFF, 0);
         (*(void**)obj) = NiBSplineCompFloatInterpolator_vftable;
         // Bit pattern 0x7F7FFFFF (FLT_MAX) is stored as raw integer, so write through a uint32 pointer.
-        *(uint32_t*)&obj->unk38 = 0x7F7FFFFF;
-        *(uint32_t*)&obj->unk3C = 0x7F7FFFFF;
+        *(uint32_t*)&obj->compactOffset = 0x7F7FFFFF;
+        *(uint32_t*)&obj->compactRange = 0x7F7FFFFF;
     } else {
         obj = nullptr;
     }

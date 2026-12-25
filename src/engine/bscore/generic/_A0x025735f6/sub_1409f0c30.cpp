@@ -14,7 +14,7 @@ static_assert(sizeof(Struct_1409f0c30_owner) == 0x28, "Struct_1409f0c30_owner la
 extern "C" void BSScript_IFunctionArguments_dtor(void* a);  // 141496cd0
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" _A0x025735f6__SingleActorArgument* sub_1409f0c30(_A0x025735f6__SingleActorArgument* self /* src: GUESS (high) */, char deleteSelf /* src: GUESS (medium) */) {
-    Struct_1409f0c30_owner* owner = (Struct_1409f0c30_owner*)self->unk08;  // src: GUESS (low)
+    Struct_1409f0c30_owner* owner = (Struct_1409f0c30_owner*)self->actor;  // src: GUESS (low)
     if (owner) {
         NiRefObject* inner = (NiRefObject*)&owner->unk20;  // src: GUESS (low)
         // Last reference released: drop the inner object.

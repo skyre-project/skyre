@@ -74,6 +74,6 @@ struct BGSProcedureFlee : public BGSProcedureTyped {
 
 static_assert(sizeof(BGSProcedureFlee) == 0x38, "BGSProcedureFlee layout");
 static_assert(offsetof(BGSProcedureFlee, parameters) == 0x08, "BGSProcedureFlee layout");
-static_assert(offsetof(BGSProcedureFlee, unk20) == 0x20, "BGSProcedureFlee layout");
+static_assert(offsetof(BGSProcedureFlee, parametersArePointers) == 0x20, "BGSProcedureFlee layout");
 static_assert(offsetof(BGSProcedureFlee, flags) == 0x28, "BGSProcedureFlee layout");
 static_assert(offsetof(BGSProcedureFlee, flagOverrides) == 0x30, "BGSProcedureFlee layout");

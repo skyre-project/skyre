@@ -32,7 +32,7 @@ struct UnitTest_BSStreamParserData : public BSStreamParserData {
 
     // flat union member was: const UnitTest_BSStreamParserData_vtbl* vtbl; // classhdr: vtable access
 
-    void* unk08;                              // 08
+    void* stream;                             // 08  // src: GUESS (confidence: high) (object allocated by the constructor and returned by GetStream)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD UnitTest_BSStreamParserData* Construct();           // sub_141572090
@@ -42,4 +42,4 @@ struct UnitTest_BSStreamParserData : public BSStreamParserData {
 };
 
 static_assert(sizeof(UnitTest_BSStreamParserData) == 0x10, "UnitTest_BSStreamParserData layout");
-static_assert(offsetof(UnitTest_BSStreamParserData, unk08) == 0x08, "UnitTest_BSStreamParserData layout");
+static_assert(offsetof(UnitTest_BSStreamParserData, stream) == 0x08, "UnitTest_BSStreamParserData layout");

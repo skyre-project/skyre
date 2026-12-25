@@ -40,8 +40,8 @@ BGSProcedureTreeRandomExecState* BGSProcedureTreeRandomExecState::Destruct_14045
     }
     BSTArrayHeapAllocator_dtor(&this->permutationA);
     (*(void**)this) = BGSProcedureTreeOneChildExecState_vftable;
-    BGSProcedureTreeExecStateFactory_DestroySafe(this->unk08);  // DispatchKeyedHandler; src: GUESS (low)
-    this->unk08 = 0;
+    BGSProcedureTreeExecStateFactory_DestroySafe(this->childState);  // DispatchKeyedHandler; src: GUESS (low)
+    this->childState = 0;
     (*(void**)this) = IProcedureTreeExecState_vftable;
     // scalar deleting destructor: bit 0 frees the object (size 0x30)
     if (deleteFlags & 1)

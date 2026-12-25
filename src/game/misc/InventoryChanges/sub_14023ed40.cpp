@@ -33,12 +33,12 @@ extern "C" long long sub_14023ed40(InventoryChangesList* entryList /* src: GUESS
     long long result = 0;  // src: GUESS (high)
     obj->form = 0;
     *(u64*)&obj->changeFlags = 0x400;  // src: GUESS (confidence: medium) (read off the code: member u64)
-    for (InventoryChangesEntryNode* entry = entryList->unk00; entry; entry = entry->unk08) {  // src: GUESS (medium)
-        InventoryChangesEntryGroup* group = entry->unk00;  // src: GUESS (medium)
+    for (InventoryChangesEntryNode* entry = entryList->entryList; entry; entry = entry->next) {  // src: GUESS (medium)
+        InventoryChangesEntryGroup* group = entry->item;  // src: GUESS (medium)
         if (group) {
-            for (InventoryChangesEntryNode* node = (InventoryChangesEntryNode*)group->unk08; node; node = node->unk08) {  // src: GUESS (medium)
-                if (node->unk00)
-                    result = ((Fn3)ExtraDataList_InitLoadGame)(node->unk00, obj, group->unk00);
+            for (InventoryChangesEntryNode* node = (InventoryChangesEntryNode*)group->unk08; node; node = node->next) {  // src: GUESS (medium)
+                if (node->item)
+                    result = ((Fn3)ExtraDataList_InitLoadGame)(node->item, obj, group->unk00);
             }
         }
     }

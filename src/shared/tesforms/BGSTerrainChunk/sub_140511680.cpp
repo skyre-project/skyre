@@ -80,7 +80,7 @@ extern "C" unsigned int sub_140511680(Opaque_140511680_a1* a1 /* src: GUESS (low
                 }
                 rc = _InterlockedCompareExchange((volatile long*)&claimed->unk0C, 0x40000000, 0x30000001);
             } while (rc != 0x30000001);
-            sub_140514ca0(mgrReload->unk1F8, claimed, mgrReload->unk228 + 1);
+            sub_140514ca0(mgrReload->releasedEntryQueue, claimed, mgrReload->unk228 + 1);
         }
     LABEL_15:;
     }

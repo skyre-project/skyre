@@ -186,7 +186,7 @@ unsigned int NiBSplineFloatInterpolator::Update(float x /* src: GUESS (medium) *
     }
     unsigned cpHandle = this->floatCPHandle;  // src: GUESS (medium)
     if (cpHandle != 0xFFFF)
-        NiBSplineData_GetValueDegree3(this->unk20, (x - this->startTime) / (this->endTime - this->startTime), &this->floatValue, 1u, (void*)this->unk28, cpHandle);
+        NiBSplineData_GetValueDegree3(this->splineData, (x - this->startTime) / (this->endTime - this->startTime), &this->floatValue, 1u, (void*)this->unk28, cpHandle);
     *a4 = *(unsigned*)&this->floatValue;
     this->lastTime = x;
     return 1;

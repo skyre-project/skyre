@@ -55,7 +55,7 @@ struct Main : public BSTEventSinkT<PositionPlayerEvent>, public BSTEventSinkT<BS
     clib::BSPackedTaskQueue taskQueue;        // C8  BSPackedTaskQueue
     clib::ScrapHeap secondaryPackedTaskHeap;  // 108  ScrapHeap
     clib::BSPackedTaskQueue secondaryTaskQueue; // 198  BSPackedTaskQueue
-    uint8_t unk1D8;                           // 1D8  std::uint8_t
+    uint8_t isDrawingFrozenWorld;             // 1D8  std::uint8_t  // src: GUESS (confidence: medium) (set around the frozen picture draw, makes DrawWorld_Init use the full viewport)
     uint8_t unk1D9;                           // 1D9  std::uint8_t
     uint16_t unk1DA;                          // 1DA  std::uint16_t
     uint32_t unk1DC;                          // 1DC  std::uint32_t
@@ -135,7 +135,7 @@ static_assert(offsetof(Main, packedTaskHeap) == 0x38, "Main layout");
 static_assert(offsetof(Main, taskQueue) == 0xC8, "Main layout");
 static_assert(offsetof(Main, secondaryPackedTaskHeap) == 0x108, "Main layout");
 static_assert(offsetof(Main, secondaryTaskQueue) == 0x198, "Main layout");
-static_assert(offsetof(Main, unk1D8) == 0x1D8, "Main layout");
+static_assert(offsetof(Main, isDrawingFrozenWorld) == 0x1D8, "Main layout");
 static_assert(offsetof(Main, unk1D9) == 0x1D9, "Main layout");
 static_assert(offsetof(Main, unk1DA) == 0x1DA, "Main layout");
 static_assert(offsetof(Main, unk1DC) == 0x1DC, "Main layout");

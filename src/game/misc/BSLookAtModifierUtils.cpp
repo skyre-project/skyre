@@ -385,7 +385,7 @@ void BSLookAtModifierUtils::modifyInternal(BSLookAtModifier* a1, Struct_140aa0a1
 
             if (totalAngle <= limitAngle) {
                 a1->targetOutsideLimits = 0;
-            } else if (totalAngle > ((*(float*)&a1->unk7C) * degToRad + limitAngle)) {
+            } else if (totalAngle > ((*(float*)&a1->limitAngleThresholdDegrees) * degToRad + limitAngle)) {
                 if (!a1->targetOutsideLimits && (int)a1->targetOutOfLimitEventId != -1) {
                     if (a4) {
                         Struct_140bbeab0_rb* rb = (Struct_140bbeab0_rb*)a4->unk18;

@@ -80,8 +80,8 @@ struct QueuedReference : public QueuedModel {
     // flat union member was: const QueuedReference_vtbl* vtbl;             // classhdr: vtable access
 
     uint8_t projectToLoadA[264];              // 90  std::uint8_t [0x108]  // src: FO4_PDB (confidence: high) QueuedReference::ProjectToLoadA (old: unk90)
-    int64_t unk198;                           // 198  std::int64_t
-    uint16_t unk1A0;                          // 1A0  std::uint16_t
+    int64_t animationProjectPath;             // 198  std::int64_t  // src: GUESS (confidence: medium) (string that must be non-empty before animation data is queued)
+    uint16_t animationProjectPathLength;      // 1A0  std::uint16_t  // src: GUESS (confidence: medium) (cached length of the path string; the string is rescanned when it is 0xFFFF)
     unsigned char _pad_1A2[0x11E];
     uint32_t refHandle;                       // 2C0  std::uint32_t  // src: FO4_PDB +0x2C0 (old: unk2C0)
     unsigned char _pad_2C4[0x4];
@@ -128,8 +128,8 @@ static_assert(offsetof(QueuedReference, artObject) == 0x78, "QueuedReference lay
 static_assert(offsetof(QueuedReference, unk80) == 0x80, "QueuedReference layout");
 static_assert(offsetof(QueuedReference, baseModelIndex) == 0x88, "QueuedReference layout");
 static_assert(offsetof(QueuedReference, projectToLoadA) == 0x90, "QueuedReference layout");
-static_assert(offsetof(QueuedReference, unk198) == 0x198, "QueuedReference layout");
-static_assert(offsetof(QueuedReference, unk1A0) == 0x1A0, "QueuedReference layout");
+static_assert(offsetof(QueuedReference, animationProjectPath) == 0x198, "QueuedReference layout");
+static_assert(offsetof(QueuedReference, animationProjectPathLength) == 0x1A0, "QueuedReference layout");
 static_assert(offsetof(QueuedReference, refHandle) == 0x2C0, "QueuedReference layout");
 static_assert(offsetof(QueuedReference, cloned3D) == 0x2C8, "QueuedReference layout");
 static_assert(offsetof(QueuedReference, attachDistant3DTask) == 0x2D0, "QueuedReference layout");

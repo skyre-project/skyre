@@ -145,7 +145,7 @@ void MarketplaceDataProducer::Shutdown() {
     ImageCreationThread* obj = (ImageCreationThread*)g_TextureCreator_StartImageCreationThread_pImageCreationThread;  // src: GUESS (low) global object being torn down
     g_TextureCreator_StartImageCreationThread_ptr = 0;
     if (obj) {
-        obj->unk60 = 1;
+        obj->isStopRequested = 1;
         SignalWorkerThread_At50(obj);
         BSThread_Close(g_TextureCreator_StartImageCreationThread_pImageCreationThread);
         if (g_TextureCreator_StartImageCreationThread_pImageCreationThread)

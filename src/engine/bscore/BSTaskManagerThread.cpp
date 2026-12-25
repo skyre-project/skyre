@@ -84,7 +84,7 @@ uint32_t BSTaskManagerThread::ThreadProc() {
     }
     MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, "ScrapHeap TaskThread");
 
-    while (!*(bool*)&this->unk60) {
+    while (!*(bool*)&this->isStopRequested) {
         SyncMapIter iter;  // src: GUESS (medium) sync-map iterator passed to the task-fetch call
         WaitForSingleObject(this->eventHandle, 0xFFFFFFFF);
         bool didWork = false;  // src: GUESS (medium) set once a task was executed this pass
@@ -92,7 +92,7 @@ uint32_t BSTaskManagerThread::ThreadProc() {
         long long t0 = BSPrecisionTimer_GetTimer();  // src: GUESS (medium) timestamp at start of budget window
         long long limit = BSPrecisionTimer_fFrequencyMS * f1;  // src: GUESS (medium) time budget in ticks
 
-        while ((iter.flags & 2) == 0 && !*(bool*)&this->unk60) {
+        while ((iter.flags & 2) == 0 && !*(bool*)&this->isStopRequested) {
             if (WaitForSingleObject(this->semaphoreHandle, 0) == 0x102) {
                 void* mgr = this->askManager;  // src: GUESS (medium) manager owning the worker callbacks
                 ((BSTaskManager*)mgr)->DoOnPaused(this);

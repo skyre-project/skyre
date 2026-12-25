@@ -632,7 +632,7 @@ void CraftingSubMenus__AlchemyMenu::CreateItemList() {
         strPtr = ((Struct_140920fd0_self*)this)->unk120;
     }
     if (strPtr) {
-        this->unk130 = 0;
+        this->selectedIndexCount = 0;
     }
 
     CraftingSubMenus_AlchemyMenu_UpdateIngredientList(this);

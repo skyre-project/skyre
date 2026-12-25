@@ -752,8 +752,8 @@ void BGSSaveLoadStatsMap::OutputStats() {
     WriteStreamStr(this->file, Buffer, &outFlag1);
 
     unsigned int bucketIdx = 0;
-    unsigned int bucketCap = this->unk08;
-    char** buckets = (char**)this->unk10;
+    unsigned int bucketCap = this->bucketCount;
+    char** buckets = (char**)this->buckets;
     Struct_140634210_curGroup* curGroup = nullptr;
 
     if (bucketCap) {
@@ -783,9 +783,9 @@ void BGSSaveLoadStatsMap::OutputStats() {
             if (!nextGroup) {
                 typedef unsigned int(__fastcall * HashFn)(char*, unsigned int);
                 unsigned int h = (*(HashFn*)((char*)(*(void**)this) + 8))((char*)this, grpType) + 1;
-                unsigned int cap = this->unk08;
+                unsigned int cap = this->bucketCount;
                 if (h < cap) {
-                    char** b = (char**)this->unk10;
+                    char** b = (char**)this->buckets;
                     while (h < cap) {
                         nextGroup = b[h];
                         if (nextGroup)
@@ -1254,7 +1254,7 @@ void BGSSaveLoadStatsMap::OutputStats() {
     if (this->file)
         WriteStream(this->file, "\r\nMisc Stats:\r\n\r\n", 0x11, &outFlag1);
 
-    Struct_140634210_curItemNode* miscNode = (Struct_140634210_curItemNode*)&this->unk20;
+    Struct_140634210_curItemNode* miscNode = (Struct_140634210_curItemNode*)&this->miscStats;
     while (miscNode) {
         Struct_140634210_miscItem* miscItem = (Struct_140634210_miscItem*)miscNode->unk00;
         if (miscItem) {
@@ -1302,7 +1302,7 @@ void BGSSaveLoadStatsMap::OutputStats() {
             WriteStream(this->file, "\r\n\r\nSave Game History:\r\n\r\n", 0x1A, &outFlag1);
 
         for (unsigned int i = 0; i < histCount; ++i) {
-            const char* entryStr = ((const char**)(histObj->unk300))[i];
+            const char* entryStr = ((const char**)(histObj->saveLoadHistory))[i];
             int kind = 0;
             if (!_strnicmp(entryStr, "***", 3u)) {
                 kind = 1;

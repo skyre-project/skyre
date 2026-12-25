@@ -159,7 +159,7 @@ extern "C" void sub_1404aaa60(BSTempEffectDebris* self, Actor* a2 /* src: GUESS 
             ProcessLists_AddTempEffect(ProcessLists_pInstance, self);
             if ((*(char*)&self->useDebrisCounter)) {
                 BSTempEffectDebrisNode* node = (BSTempEffectDebrisNode*)((void* (**)(void*))g_BSList_BSTempEffectDebris_Ptr[0])[1](g_BSList_BSTempEffectDebris_Ptr);  // src: GUESS (medium)
-                node->unk10 = self;
+                node->debrisObject = self;
                 node->prev = 0;
                 *(unsigned long long*)&node->next = g_BSTempEffectDebris_vector;
                 BSTempEffectDebrisNode* walk;  // src: GUESS (medium)
@@ -176,7 +176,7 @@ extern "C" void sub_1404aaa60(BSTempEffectDebris* self, Actor* a2 /* src: GUESS 
                 if (!wasMax && count > iDebrisMaxCount) {
                     for (count = count - iDebrisMaxCount; walk; walk = walk->prev) {
                         if ((int)count <= 0) break;
-                        char* oldObj = (char*)walk->unk10;  // src: GUESS (medium)
+                        char* oldObj = (char*)walk->debrisObject;  // src: GUESS (medium)
                         if (oldObj) {
                             F_(unsigned char, oldObj, 0x41) = 1;
                             count = count - 1;

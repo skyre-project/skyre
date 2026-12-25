@@ -23,7 +23,7 @@ struct BSIStream {
 
     // flat union member was: const BSIStream_vtbl* vtbl;                   // classhdr: vtable access
 
-    void* unk08;                              // 08
+    void* resourceStream;                     // 08  // src: GUESS (confidence: high) (Refcounted BSResource stream: reads go through it, destructor calls DoClose on it)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSIStream* OpenFile(const char* name /* src: GUESS (medium) */, Opaque_140eceac0_p4* ctx /* src: GUESS (low) */);            // sub_140fe46b0
@@ -33,4 +33,4 @@ struct BSIStream {
 };
 
 static_assert(sizeof(BSIStream) == 0x10, "BSIStream layout");
-static_assert(offsetof(BSIStream, unk08) == 0x08, "BSIStream layout");
+static_assert(offsetof(BSIStream, resourceStream) == 0x08, "BSIStream layout");

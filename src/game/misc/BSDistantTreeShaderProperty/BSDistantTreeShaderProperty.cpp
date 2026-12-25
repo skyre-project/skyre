@@ -46,7 +46,7 @@ NiObject* BSDistantTreeShaderProperty::CreateClone(NiCloningProcess* arCloneData
         clone->Construct();
         *(void**)clone = BSDistantTreeShaderProperty_vftable;
         EHVectorConstructorIterator(&clone->instancesA, 8, 1, NiPointer_InitNull, (void(__cdecl*)(void*))NiPointer_Release_b29d0);
-        clone->unkA0 = 0;
+        clone->depthRenderPassList = 0;
         clone->unkA8 = 0;
         clone->instanceCount = 0x4b;
         volatile long* oldRef = (volatile long*)clone->instancesA;  // src: GUESS (medium) placeholder ref held by new clone
@@ -55,7 +55,7 @@ NiObject* BSDistantTreeShaderProperty::CreateClone(NiCloningProcess* arCloneData
             if (_InterlockedExchangeAdd(oldRef + 2, 0xFFFFFFFF) == 1)
                 ((NiRefObject*)oldRef)->DeleteThis();
         }
-        clone->unk98 = 0;
+        clone->depthPass = 0;
     } else {
         clone = 0;
     }
@@ -91,7 +91,7 @@ void* BSDistantTreeShaderProperty::GetRenderPasses(BSGeometry* geometry /* src: 
     slot = (long long*)((long long)this + slotOffset);
     if (this->lastRenderPassState != 1 || !*slot) {
         BSShaderProperty_RenderPassArray_Clear(slot);  // src: GUESS (low)
-        if (slot == (long long*)&this->unkA0)
+        if (slot == (long long*)&this->depthRenderPassList)
             renderPassResult = (BSRenderPass*)BSShaderProperty_RenderPassArray_Add(slot, BSDistantTreeShader_pInstance, this, geometry, 0x5c00002f, 0, 0, 0, 0, 0);  // src: GUESS (low)
         else
             renderPassResult = (BSRenderPass*)BSShaderProperty_RenderPassArray_Add(slot, BSDistantTreeShader_pInstance, this, geometry, 0x5c00002e, 0, 0, 0, 0, 0);  // src: GUESS (low)
@@ -106,10 +106,10 @@ void* BSDistantTreeShaderProperty::GetRenderPasses(BSGeometry* geometry /* src: 
 void* BSDistantTreeShaderProperty::GetRenderDepthPass(BSGeometry* geometry /* src: GUESS (high) */) {
     SKD_FN(141558dd0);
     // cached render pass at +0x98, created on first use
-    Struct_141555820* renderPass = (Struct_141555820*)*(void**)&this->unk98;  // src: GUESS (medium)
+    Struct_141555820* renderPass = (Struct_141555820*)*(void**)&this->depthPass;  // src: GUESS (medium)
     if (!renderPass) {
         renderPass = (Struct_141555820*)BSShader_MakeRenderPass(BSDistantTreeShader_pInstance, this, geometry, 0x5C00002F, 0, 0);  // src: GUESS (low)
-        *(void**)&this->unk98 = renderPass;
+        *(void**)&this->depthPass = renderPass;
     }
     return renderPass;  // src: GUESS (low)
 }

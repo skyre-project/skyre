@@ -57,7 +57,7 @@ static_assert(sizeof(SynchronizedQueue) == 0x38, "SynchronizedQueue layout");
 static_assert(offsetof(SynchronizedQueue, unk08) == 0x08, "SynchronizedQueue layout");
 static_assert(offsetof(SynchronizedQueue, unk10) == 0x10, "SynchronizedQueue layout");
 static_assert(offsetof(SynchronizedQueue, unk18) == 0x18, "SynchronizedQueue layout");
-static_assert(offsetof(SynchronizedQueue, unk20) == 0x20, "SynchronizedQueue layout");
+static_assert(offsetof(SynchronizedQueue, interfaceSlots) == 0x20, "SynchronizedQueue layout");
 static_assert(offsetof(SynchronizedQueue, threadLocalSlots) == 0x28, "SynchronizedQueue layout");
 static_assert(offsetof(SynchronizedQueue, unk30) == 0x30, "SynchronizedQueue layout");
 static_assert(offsetof(SynchronizedQueue, queueLock) == 0x34, "SynchronizedQueue layout");

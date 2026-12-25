@@ -64,8 +64,8 @@ struct PlayerControls : public BSTEventSinkT<InputEvent*>, public BSTEventSinkT<
     uint32_t pad054;                          // 54  std::uint32_t
     clib::BSTArray<PlayerInputHandler*> handlers; // 58  BSTArray<PlayerInputHandler*>
     clib::BSTArray<HeldStateHandler*> heldStateHandlers; // 70  BSTArray<HeldStateHandler*>
-    clib::BSTArray<void*> unk088;             // 88  BSTArray<void*>
-    uint8_t unk0A0[8];                        // A0  std::uint8_t [8]
+    clib::BSTArray<void*> pendingHandlerChanges; // 88  BSTArray<void*>  // src: GUESS (confidence: high) (queued add and remove requests for handlers, applied later)
+    uint8_t isHandlerListLocked[8];           // A0  std::uint8_t [8]  // src: GUESS (confidence: medium) (first byte set while notifying handlers; registrations are then queued)
     uint64_t unk0A8;                          // A8  std::uint64_t
     float unk0B0[8];                          // B0
     uint32_t unk0D0[10];                      // D0  std::uint32_t [10]
@@ -89,7 +89,7 @@ struct PlayerControls : public BSTEventSinkT<InputEvent*>, public BSTEventSinkT<
     bool notifyingHandlers;                   // 1D8
     bool blockPlayerInput;                    // 1D9
     uint16_t unk1DA;                          // 1DA  std::uint16_t
-    uint32_t unk1DC;                          // 1DC  std::uint32_t
+    uint32_t gamepadLookMaxedTime;            // 1DC  std::uint32_t  // src: GUESS (confidence: high) (float summing frame time while the look stick stays at full deflection, else reset)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD PlayerControls* Ctor();                  // sub_1407ad450
@@ -145,8 +145,8 @@ static_assert(offsetof(PlayerControls, data) == 0x24, "PlayerControls layout");
 static_assert(offsetof(PlayerControls, pad054) == 0x54, "PlayerControls layout");
 static_assert(offsetof(PlayerControls, handlers) == 0x58, "PlayerControls layout");
 static_assert(offsetof(PlayerControls, heldStateHandlers) == 0x70, "PlayerControls layout");
-static_assert(offsetof(PlayerControls, unk088) == 0x88, "PlayerControls layout");
-static_assert(offsetof(PlayerControls, unk0A0) == 0xA0, "PlayerControls layout");
+static_assert(offsetof(PlayerControls, pendingHandlerChanges) == 0x88, "PlayerControls layout");
+static_assert(offsetof(PlayerControls, isHandlerListLocked) == 0xA0, "PlayerControls layout");
 static_assert(offsetof(PlayerControls, unk0A8) == 0xA8, "PlayerControls layout");
 static_assert(offsetof(PlayerControls, unk0B0) == 0xB0, "PlayerControls layout");
 static_assert(offsetof(PlayerControls, unk0D0) == 0xD0, "PlayerControls layout");
@@ -170,4 +170,4 @@ static_assert(offsetof(PlayerControls, togglePOVHandler) == 0x1D0, "PlayerContro
 static_assert(offsetof(PlayerControls, notifyingHandlers) == 0x1D8, "PlayerControls layout");
 static_assert(offsetof(PlayerControls, blockPlayerInput) == 0x1D9, "PlayerControls layout");
 static_assert(offsetof(PlayerControls, unk1DA) == 0x1DA, "PlayerControls layout");
-static_assert(offsetof(PlayerControls, unk1DC) == 0x1DC, "PlayerControls layout");
+static_assert(offsetof(PlayerControls, gamepadLookMaxedTime) == 0x1DC, "PlayerControls layout");

@@ -63,8 +63,8 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 bool SkyrimScript___A0xa72c052e__TetherFunctor::Load(void* stream /* src: GUESS (medium) */) {
     SKD_FN(140a44850);
     bool r = ((SkyrimScript__DelayFunctor*)this)->Save(stream) != 0;  // src: GUESS (low)
-    r &= sub_1409d1ad0(stream, (unsigned*)&this->unk10[0]);
-    r &= sub_1409d1ad0(stream, (unsigned*)&this->unk14[0]);
+    r &= sub_1409d1ad0(stream, (unsigned*)&this->cartHandle[0]);
+    r &= sub_1409d1ad0(stream, (unsigned*)&this->horseHandle[0]);
     return r;
 }
 
@@ -73,15 +73,15 @@ bool SkyrimScript___A0xa72c052e__TetherFunctor::Load(void* stream /* src: GUESS 
 unsigned int SkyrimScript___A0xa72c052e__TetherFunctor::Load_140a448a0(long long* stream /* src: GUESS (low) */) {
     SKD_FN(140a448a0);
     bool r /* src: GUESS (medium) */ = ((SkyrimScript__DelayFunctor*)this)->ReadFormID((BSStorage*)stream) != 0;
-    r &= SkyrimScript_LoadObjectReferenceHandle(stream, (unsigned*)&this->unk10[0]);
-    r &= SkyrimScript_LoadObjectReferenceHandle(stream, (unsigned*)&this->unk14[0]);
+    r &= SkyrimScript_LoadObjectReferenceHandle(stream, (unsigned*)&this->cartHandle[0]);
+    r &= SkyrimScript_LoadObjectReferenceHandle(stream, (unsigned*)&this->horseHandle[0]);
     RefObj* newPtr /* src: GUESS (medium) */ = (RefObj*)GameVM_pInstance->impl;
-    RefObj* oldPtr /* src: GUESS (medium) */ = (RefObj*)this->unk18;
+    RefObj* oldPtr /* src: GUESS (medium) */ = (RefObj*)this->virtualMachine;
     if (newPtr != oldPtr) {
         if (newPtr) {
             _InterlockedIncrement(&newPtr->refCount);
         }
-        this->unk18 = newPtr;
+        this->virtualMachine = newPtr;
         if (oldPtr && _InterlockedExchangeAdd(&oldPtr->refCount, -1) == 1) {
             ((PolymorphicObject*)oldPtr)->DeletingDtor(1);
         }
@@ -94,15 +94,15 @@ unsigned long long* SkyrimScript___A0xa72c052e__TetherFunctor::BindCartAndHorse(
     SKD_FN(140a51500);
     RefHold guard;  // src: GUESS (medium) releases refs on every exit path
     Opaque_140a51500_cartLive* cartRef = 0;  // src: GUESS (medium) first handle from this+0x10
-    BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)&this->unk10[0], (char**)&cartRef);
+    BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)&this->cartHandle[0], (char**)&cartRef);
     Opaque_140a51500_horseHeld* horseRef = 0;  // src: GUESS (medium) second handle from this+0x14
-    BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)&this->unk14[0], (char**)&horseRef);
+    BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)&this->horseHandle[0], (char**)&horseRef);
     Opaque_140a51500_horseHeld* horseHeld = horseRef;  // src: GUESS (medium) kept for release after bind
     Opaque_140a51500_cartLive* cartLive = cartRef;  // src: GUESS (low) working copy of cart ref
     if (cartRef && horseRef) {
         bhkCartTether_Create(cartRef, horseRef);
     } else {
-        char* logObj = (char*)this->unk18;  // src: GUESS (low) logger object
+        char* logObj = (char*)this->virtualMachine;  // src: GUESS (low) logger object
         (*(void (**)(void*, const char*, unsigned, int))(*(char**)logObj + 0x10))(
             logObj, str_EitherCartOrHorseAreNullptrDuringTether, this->stackID, 2);
     }
@@ -125,7 +125,7 @@ unsigned long long* SkyrimScript___A0xa72c052e__TetherFunctor::BindCartAndHorse(
 // sub_140a51630  name: SkyrimScript::`anonymous namespace'::TetherFunctor::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of SkyrimScript::DelayFunctor; the LE vtable of the class has the same number of slots and this function there; 8 of 8 other sourced functions in this slot have the name)
 SkyrimScript___A0xa72c052e__TetherFunctor* SkyrimScript___A0xa72c052e__TetherFunctor::Destruct_140a51630(char flags /* src: GUESS (low) */) {
     SKD_FN(140a51630);
-    Struct_140a51630_heldObj* heldObj = (Struct_140a51630_heldObj*)this->unk18;  // src: GUESS (medium) held object at +0x18
+    Struct_140a51630_heldObj* heldObj = (Struct_140a51630_heldObj*)this->virtualMachine;  // src: GUESS (medium) held object at +0x18
     if (heldObj && _InterlockedExchangeAdd((volatile long*)&heldObj->unk08, -1) == 1)  // src: GUESS (medium) refcount at +8, last reference releases it
         ((PolymorphicObject*)heldObj)->DeletingDtor(1);
     SkyrimScript_DelayFunctor_dtor_b2650((void**)this);  // src: GUESS (low) base class destructor

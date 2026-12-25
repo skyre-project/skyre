@@ -112,8 +112,8 @@ HUDChargeMeter* HUDChargeMeter::Construct(void** refHandle /* src: GUESS (low) *
         (*(void (**)(void*))(*(char**)prevRef + 0x228))(prevRef);
     this->view = *refHandle;
     // 0x42C80000 is 100.0f
-    this->unk28 = 100.0f;
-    this->unk2C = 100.0f;
+    this->leftChargePercent = 100.0f;
+    this->rightChargePercent = 100.0f;
     return this;  // src: GUESS (low)
 }
 
@@ -122,7 +122,7 @@ HUDChargeMeter* HUDChargeMeter::Construct(void** refHandle /* src: GUESS (low) *
 void HUDChargeMeter::Update() {
     SKD_FN(140938200);
     unsigned int i = 0;  // src: GUESS (high) loop index over the two meter slots
-    float* meterVal = &this->unk28;  // src: GUESS (high) current meter value, slot 0 at 0x28
+    float* meterVal = &this->leftChargePercent;  // src: GUESS (high) current meter value, slot 0 at 0x28
     float maxFloat = kFloat_Max;  // src: GUESS (medium) max meter value
 
     do {

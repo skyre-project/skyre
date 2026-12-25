@@ -68,17 +68,17 @@ unsigned long long* SkyrimScript___A0xa72c052e__MoveToFunctor::DelayedMoveTo(uns
     SKD_FN(140a41d60);
     RefRelease src;  // src: GUESS (medium)
     src.p = 0;
-    BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)&this->unk10[0], &src.p);
+    BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)&this->sourceHandle[0], &src.p);
     RefRelease dst;  // src: GUESS (medium)
     dst.p = 0;
     BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)&this->unk14[0], &dst.p);
     TESObjectREFR* source = (TESObjectREFR*)(src.p);  // src: GUESS (medium)
     TESObjectREFR* target = (TESObjectREFR*)(dst.p);  // src: GUESS (medium)
     if (!source) {
-        BSScript__IVirtualMachine* vm = (BSScript__IVirtualMachine*)this->unk38;  // src: GUESS (low)
+        BSScript__IVirtualMachine* vm = (BSScript__IVirtualMachine*)this->virtualMachine;  // src: GUESS (low)
         vm->PostErrorToLogger_2("Cannot move a None object", this->stackID, 2);
     } else if (!target) {
-        SkyrimScript_LogFormError((char*)source, "cannot be moved to a None object's location", this->unk38,
+        SkyrimScript_LogFormError((char*)source, "cannot be moved to a None object's location", this->virtualMachine,
                                   this->stackID, 2);
     } else {
         float pos[3];  // src: GUESS (medium)
@@ -87,13 +87,13 @@ unsigned long long* SkyrimScript___A0xa72c052e__MoveToFunctor::DelayedMoveTo(uns
         pos[2] = 0;
         rot[0] = rot[1] = 0;
         rot[2] = 0;
-        if (this->unk31) {
+        if (this->isAbsolutePosition) {
             pos[0] = this->xOffset;
             pos[1] = this->yOffset;
             pos[2] = this->zOffset;
-            rot[0] = this->unk24;
-            rot[1] = this->unk28;
-            rot[2] = this->unk2C;
+            rot[0] = this->angleOffsetX;
+            rot[1] = this->angleOffsetY;
+            rot[2] = this->angleOffsetZ;
         } else {
             float px = target->data.location.x;  // src: GUESS (low)
             float py = target->data.location.y;  // src: GUESS (low)
@@ -109,9 +109,9 @@ unsigned long long* SkyrimScript___A0xa72c052e__MoveToFunctor::DelayedMoveTo(uns
             pos[0] = px + this->xOffset;
             pos[1] = py + this->yOffset;
             pos[2] = pz + this->zOffset;
-            rot[0] = rx + this->unk24;
-            rot[1] = ry + this->unk28;
-            rot[2] = rz + this->unk2C;
+            rot[0] = rx + this->angleOffsetX;
+            rot[1] = ry + this->angleOffsetY;
+            rot[2] = rz + this->angleOffsetZ;
         }
         TESObjectREFR* isActor = (TESObjectREFR*)((source->formType == 0x3e) ? ((char*)source) : 0);  // src: GUESS (medium)
         if (isActor) {
@@ -138,7 +138,7 @@ char SkyrimScript___A0xa72c052e__MoveToFunctor::sub_140a41fe0(void* stream /* sr
     SkyrimScript___A0xa72c052e__MoveToFunctor* settingsData = this;  // src: GUESS (medium)
     SaveStorageWrapper* streamBase = (SaveStorageWrapper*)stream;  // src: GUESS (medium)
     bool flag;  // src: GUESS (low)
-    if (!((SkyrimScript__DelayFunctor*)this)->Save(stream) || !sub_1409d1ad0(stream, &settingsData->unk10[0]) || !sub_1409d1ad0(stream, &settingsData->unk14[0]) || BinaryWriter_WriteFloat(stream, this->xOffset) || BinaryWriter_WriteFloat(stream, this->yOffset) || BinaryWriter_WriteFloat(stream, this->zOffset) || BinaryWriter_WriteFloat(stream, this->unk24) || BinaryWriter_WriteFloat(stream, this->unk28) || BinaryWriter_WriteFloat(stream, this->unk2C))
+    if (!((SkyrimScript__DelayFunctor*)this)->Save(stream) || !sub_1409d1ad0(stream, &settingsData->sourceHandle[0]) || !sub_1409d1ad0(stream, &settingsData->unk14[0]) || BinaryWriter_WriteFloat(stream, this->xOffset) || BinaryWriter_WriteFloat(stream, this->yOffset) || BinaryWriter_WriteFloat(stream, this->zOffset) || BinaryWriter_WriteFloat(stream, this->angleOffsetX) || BinaryWriter_WriteFloat(stream, this->angleOffsetY) || BinaryWriter_WriteFloat(stream, this->angleOffsetZ))
         return 0;
     flag = this->matchRotation != 0;
     if (streamBase->useStreamBuffer && streamBase->streamBuffer) {
@@ -151,7 +151,7 @@ char SkyrimScript___A0xa72c052e__MoveToFunctor::sub_140a41fe0(void* stream /* sr
         if (((BSStorage*)stream)->Write(1, (const void*)&flag))
             return 0;
     }
-    flag = this->unk31 != 0;
+    flag = this->isAbsolutePosition != 0;
     if (streamBase->useStreamBuffer && streamBase->streamBuffer) {
         if (BSStorage_PrepareStreamBuffer((Stream*)streamBase, 1))
             return 0;
@@ -175,7 +175,7 @@ __int64 SkyrimScript___A0xa72c052e__MoveToFunctor::Load(char* stream /* src: GUE
     BSScript__IVirtualMachine* cur;  // src: GUESS (medium) previously held refcounted pointer
     BSScript__IVirtualMachine* nw;  // src: GUESS (medium) new pointer from DAT_1421a36e0
 
-    if (!((SkyrimScript__DelayFunctor*)this)->ReadFormID((BSStorage*)stream) || !SkyrimScript_LoadObjectReferenceHandle(stream, &this->unk10[0]) || !SkyrimScript_LoadObjectReferenceHandle(stream, &this->unk14[0]) || ((BSStorage*)stream)->Read(4, (void*)&f18))
+    if (!((SkyrimScript__DelayFunctor*)this)->ReadFormID((BSStorage*)stream) || !SkyrimScript_LoadObjectReferenceHandle(stream, &this->sourceHandle[0]) || !SkyrimScript_LoadObjectReferenceHandle(stream, &this->unk14[0]) || ((BSStorage*)stream)->Read(4, (void*)&f18))
         goto fail;
     this->xOffset = f18;
     // stream flag at +0xC means big-endian data: swap the raw bits
@@ -193,19 +193,19 @@ __int64 SkyrimScript___A0xa72c052e__MoveToFunctor::Load(char* stream /* src: GUE
         *(unsigned int*)&this->zOffset = _byteswap_ulong((*(unsigned*)&this->zOffset));
     if (((BSStorage*)stream)->Read(4, (void*)&f24))
         goto fail;
-    this->unk24 = f24;
+    this->angleOffsetX = f24;
     if (stream[0xC])
-        *(unsigned int*)&this->unk24 = _byteswap_ulong((*(unsigned*)&this->unk24));
+        *(unsigned int*)&this->angleOffsetX = _byteswap_ulong((*(unsigned*)&this->angleOffsetX));
     if (((BSStorage*)stream)->Read(4, (void*)&f28))
         goto fail;
-    this->unk28 = f28;
+    this->angleOffsetY = f28;
     if (stream[0xC])
-        *(unsigned int*)&this->unk28 = _byteswap_ulong((*(unsigned*)&this->unk28));
+        *(unsigned int*)&this->angleOffsetY = _byteswap_ulong((*(unsigned*)&this->angleOffsetY));
     if (((BSStorage*)stream)->Read(4, (void*)&f2c))
         goto fail;
-    this->unk2C = f2c;
+    this->angleOffsetZ = f2c;
     if (stream[0xC])
-        *(unsigned int*)&this->unk2C = _byteswap_ulong((*(unsigned*)&this->unk2C));
+        *(unsigned int*)&this->angleOffsetZ = _byteswap_ulong((*(unsigned*)&this->angleOffsetZ));
     if (((BSStorage*)stream)->Read(1, (void*)&first))
         goto fail;
     value = first;
@@ -225,15 +225,15 @@ store30:
             value = second;
             ok = 1;
         }
-        this->unk31 = value != 0;
+        this->isAbsolutePosition = value != 0;
     }
     // swap in the VM's debug interface, holding a refcount on each side
-    cur = (BSScript__IVirtualMachine*)this->unk38;
+    cur = (BSScript__IVirtualMachine*)this->virtualMachine;
     nw = GameVM_pInstance->impl;
     if (nw != cur) {
         if (nw)
             _InterlockedIncrement((volatile long*)&nw->_refCount);
-        this->unk38 = nw;
+        this->virtualMachine = nw;
         if (cur && _InterlockedExchangeAdd((volatile long*)&cur->_refCount, -1) == 1)
             ((PolymorphicObject*)cur)->DeletingDtor(1);
     }
@@ -244,7 +244,7 @@ store30:
 // sub_140a4fdd0: release refcounted member at +0x38, run base cleanup, optional delete; returns this
 SkyrimScript___A0xa72c052e__MoveToFunctor* SkyrimScript___A0xa72c052e__MoveToFunctor::Destruct_140a4fdd0(char freeSelf /* src: GUESS (medium) */) {
     SKD_FN(140a4fdd0);
-    BSScript__IVirtualMachine* refObj = (BSScript__IVirtualMachine*)this->unk38;  // src: GUESS (medium)
+    BSScript__IVirtualMachine* refObj = (BSScript__IVirtualMachine*)this->virtualMachine;  // src: GUESS (medium)
     // Refcount lives at +8 of the object; the last release triggers its deleting dtor.
     if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) == 1)
         ((PolymorphicObject*)refObj)->DeletingDtor(1);  // vtable slot 0 (deleting dtor)

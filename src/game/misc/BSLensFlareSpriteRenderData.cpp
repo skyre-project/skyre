@@ -45,7 +45,7 @@ struct RcGuard {
 BSLensFlareSpriteRenderData* BSLensFlareSpriteRenderData::DeletingDtor(char freeSelf /* src: GUESS (medium) */) {
     SKD_FN(140263640);
     BSLensFlareSpriteRenderData* self /* src: GUESS (high) */ = this;
-    NiRefObject* refObj = (NiRefObject*)self->unk40;  // src: GUESS (medium) ref-counted member at +0x38
+    NiRefObject* refObj = (NiRefObject*)self->texture;  // src: GUESS (medium) ref-counted member at +0x38
     if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) == 1)
         refObj->DeleteThis();
     (*(Sub38*)&self->textureName.data).~Sub38();
@@ -63,11 +63,11 @@ void BSLensFlareSpriteRenderData::UpdateSpriteTexture() {
     Obj_14152e5b0* newRef = nullptr;  // src: GUESS (medium) holds the ref fetched from unk38
     RcGuard guard(&newRef);  // src: GUESS (low) drops the local ref on scope exit
     BSShaderManager_GetTexture(*(void**)&this->textureName, true, &newRef, 0);
-    Obj_14152e5b0* oldRef = (Obj_14152e5b0*)this->unk40;  // src: GUESS (medium) ref currently held in unk40
+    Obj_14152e5b0* oldRef = (Obj_14152e5b0*)this->texture;  // src: GUESS (medium) ref currently held in texture
     if (oldRef != newRef) {
         if (newRef)
             _InterlockedIncrement(&newRef->rc);
-        this->unk40 = newRef;
+        this->texture = newRef;
         if (oldRef) {
             if (_InterlockedExchangeAdd(&oldRef->rc, -1) == 1)
                 ((NiRefObject*)oldRef)->DeleteThis();

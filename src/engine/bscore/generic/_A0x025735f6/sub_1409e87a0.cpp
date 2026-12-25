@@ -46,7 +46,7 @@ extern "C" char sub_1409e87a0(_A0x025735f6__TrackedStatsEventFunctor* self /* sr
     Variant pair;  // src: GUESS (low)
 
     BSTArray_T_SetSize(other, 2u);
-    BSFixedString_ctor_b1040(&str, &self->unk08);
+    BSFixedString_ctor_b1040(&str, &self->statName);
     pair.a = 2;
     pair.b = 0;
     BSScript_Variable_FromString(&pair, &str);

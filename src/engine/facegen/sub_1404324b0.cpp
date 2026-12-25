@@ -2,5 +2,5 @@
 #include "types/BSFaceGenKeyframeExclusive.h"
 
 extern "C" float sub_1404324b0(BSFaceGenKeyframeExclusive* self) {
-    return self->unk14;
+    return self->exclusiveValue;
 }

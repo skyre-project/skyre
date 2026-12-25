@@ -328,7 +328,7 @@ BGSProcedureDialogueActivateExecState* BGSProcedureDialogueActivateExecState::Co
         this->pathRequest = 0;
         this->actorToSpeakToHandle = 0;
         *(uint32_t*)&this->aiSocialTimerToWaitForEvent = 0xBF800000u;  // float -1.0f bit pattern
-        BGSTopicSubtypeUnion_ctor((char*)&this->unk28[0]);
+        BGSTopicSubtypeUnion_ctor((char*)&this->topicOrSubtype[0]);
         this->dialogueExecState = 0;
         *(uint16_t*)&this->headTrackTarget = 0;
         this->scenePlaying = 0;
@@ -477,7 +477,7 @@ void BGSProcedureDialogueActivateExecState::SaveGame(BGSSaveGameBuffer* buf /* s
         buf->WriteTag3((unsigned long long)handlePtr);
     }
 
-    BGSTopicSubtypeUnion_SaveGame((unsigned int*)&this->unk28[0], buf);
+    BGSTopicSubtypeUnion_SaveGame((unsigned int*)&this->topicOrSubtype[0], buf);
     buf->SaveDataEndian(&hasThird, 1);
     if (hasThird) {
         void* obj = this->dialogueExecState;
@@ -569,7 +569,7 @@ void BGSProcedureDialogueActivateExecState::LoadGame(BGSLoadGameBuffer* stream /
     }
     this->actorToSpeakToHandle = handle;
 
-    BGSTopicSubtypeUnion_LoadGame((char*)&this->unk28[0], stream);
+    BGSTopicSubtypeUnion_LoadGame((char*)&this->topicOrSubtype[0], stream);
     this->dialogueExecState = 0;
     stream->LoadDataEndian(&hasThird, 1);
     if (hasThird) {
@@ -605,7 +605,7 @@ BGSProcedureDialogueActivateExecState* BGSProcedureDialogueActivateExecState::De
     SKD_FN(140464410);
     (*(void**)this) = BGSProcedureDialogueActivateExecState_vftable;
     this->RecycleChildren();
-    BGSTopicSubtypeUnion_dtor((char*)&this->unk28[0]);
+    BGSTopicSubtypeUnion_dtor((char*)&this->topicOrSubtype[0]);
     Struct_140464410_held* held = (Struct_140464410_held*)this->pathRequest;  // src: GUESS (low) (refcounted object at +0x18)
     // drop one reference; the last owner runs the object's release slot
     if (held && _InterlockedExchangeAdd((volatile long*)&held->unk08, -1) == 1)
@@ -731,7 +731,7 @@ void BGSProcedureDialogueActivateExecState::ProcessHigh(char** ctx /* src: GUESS
                             ((Struct_140463800_dialogueExecState*)this->dialogueExecState)->initiatingActorHandle = *hRes;
                             ((Struct_140463800_dialogueExecState*)this->dialogueExecState)->unk10 = *targetHandle;
                             Struct_140463800_c38* c38 = (Struct_140463800_c38*)this->dialogueExecState;
-                            _mm_storeu_ps(&c38->unk18, _mm_loadu_ps((const float*)&this->unk28[0]));
+                            _mm_storeu_ps(&c38->unk18, _mm_loadu_ps((const float*)&this->topicOrSubtype[0]));
                         }
                     }
                 }

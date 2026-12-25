@@ -529,10 +529,10 @@ void NiTMapBase::RemoveAll_1406372b0() {
     SKD_FN(1406372b0);
     BGSSaveLoadStatsMap* self /* src: GUESS (medium) */ = (BGSSaveLoadStatsMap*)this;
     unsigned int bucketIndex = 0;  // src: GUESS (medium)
-    if (self->unk08) {
+    if (self->bucketCount) {
         do {
-            while (*(void**)((char*)self->unk10 + bucketIndex * 8)) {
-                char* buckets = (char*)self->unk10;  // src: GUESS (medium)
+            while (*(void**)((char*)self->buckets + bucketIndex * 8)) {
+                char* buckets = (char*)self->buckets;  // src: GUESS (medium)
                 Struct_1406372b0_node* slot = (Struct_1406372b0_node*)(buckets + bucketIndex * 8);  // src: GUESS (medium)
                 Struct_1406372b0_node* node = slot->unk00;  // src: GUESS (medium)
                 // unlink the head node from this bucket before the callbacks run
@@ -542,10 +542,10 @@ void NiTMapBase::RemoveAll_1406372b0() {
                 (*(void (**)(void*, void*))(*(char**)self + 0x30))(self, node);
             }
             bucketIndex = bucketIndex + 1;
-        } while (bucketIndex < self->unk08);
-        self->unk18 = 0;
+        } while (bucketIndex < self->bucketCount);
+        self->itemCount = 0;
     } else {
-        self->unk18 = 0;
+        self->itemCount = 0;
     }
 }
 

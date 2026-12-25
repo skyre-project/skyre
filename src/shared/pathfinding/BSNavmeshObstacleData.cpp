@@ -116,17 +116,17 @@ BSNavmeshObstacleData* BSNavmeshObstacleData::Construct() {
         this->_refCount = 0;
         _InterlockedIncrement(&NiRefObject_ms_uiObjects);
         self->unk00 = BSNavmeshObstacleData_vftable;
-        this->unk10 = 0;
+        this->obstacleArray = 0;
         this->rigidBody = nullptr;
-        this->unk20 = 0;
-        this->unk28 = 0;
+        this->positionX = 0;
+        this->positionZ = 0;
         *(unsigned long long*)((Struct_1411f2630_self_2*)self)->unk64 = 0;
         *(unsigned long long*)((Struct_1411f2630_self_2*)self)->unk6C = 0;
         *(unsigned long long*)((Struct_1411f2630_self_2*)self)->unk74 = 0;
         *(unsigned long long*)((Struct_1411f2630_self_2*)self)->unk7C = 0;
         *(unsigned long long*)((Struct_1411f2630_self_2*)self)->unk84 = 0;
         *(unsigned long long*)((Struct_1411f2630_self_2*)self)->unk8C = 0;
-        this->unk94 = 0;
+        this->lastUpdateTime = 0;
         this->unk98 = 0x101;
         // sub-object at +0xA0; its second member block lives at +0xB0
         Struct_1411f2630_obstacleSub* obstacleSub = (Struct_1411f2630_obstacleSub*)&self->unkA0;  // src: GUESS (medium)

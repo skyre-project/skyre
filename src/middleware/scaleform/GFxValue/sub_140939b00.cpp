@@ -96,7 +96,7 @@ extern "C" void sub_140939b00(FloatingQuestMarker* a1) {
     if ((a1->root.type & 0x8F) != 8)
         return;
 
-    ArrayHeader* arr = (ArrayHeader*)&a1->unkA0;
+    ArrayHeader* arr = (ArrayHeader*)&a1->markerClips;
     unsigned int curSize = arr->size;
     if (curSize != 0x30) {
         unsigned int curCap = arr->cap;

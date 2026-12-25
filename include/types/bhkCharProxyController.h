@@ -117,8 +117,8 @@ struct bhkCharProxyController {
     int32_t supportLayer;                     // 318  std::int32_t  // src: FO4_PDB +0x318 (old: unk308)
     float unk30C;                             // 31C
     float unk310;                             // 320
-    int32_t unk314;                           // 324  std::int32_t
-    uint32_t unk318;                          // 328  std::uint32_t
+    int32_t charContactCount;                 // 324  std::int32_t  // src: GUESS (confidence: medium) (Raised and lowered by contact added and removed callbacks for layer 30 contacts)
+    uint32_t contactFilterGroup;              // 328  std::uint32_t  // src: GUESS (confidence: medium) (Callbacks count a contact only if this is zero or equals its collision group)
     uint8_t unk32C;                           // 32C  std::uint8_t  // src: SHAPE (gap member: 1 accesses in 1 functions, width from our code; no class evidence)
     uint8_t unk31D;                           // 32D  std::uint8_t
     uint8_t unk31E;                           // 32E  std::uint8_t  // src: SHAPE (gap member: 4 accesses in 2 functions, width from our code; no class evidence)
@@ -231,8 +231,8 @@ static_assert(offsetof(bhkCharProxyController, surfaceMaterial) == 0x314, "bhkCh
 static_assert(offsetof(bhkCharProxyController, supportLayer) == 0x318, "bhkCharProxyController layout");
 static_assert(offsetof(bhkCharProxyController, unk30C) == 0x31C, "bhkCharProxyController layout");
 static_assert(offsetof(bhkCharProxyController, unk310) == 0x320, "bhkCharProxyController layout");
-static_assert(offsetof(bhkCharProxyController, unk314) == 0x324, "bhkCharProxyController layout");
-static_assert(offsetof(bhkCharProxyController, unk318) == 0x328, "bhkCharProxyController layout");
+static_assert(offsetof(bhkCharProxyController, charContactCount) == 0x324, "bhkCharProxyController layout");
+static_assert(offsetof(bhkCharProxyController, contactFilterGroup) == 0x328, "bhkCharProxyController layout");
 static_assert(offsetof(bhkCharProxyController, unk32C) == 0x32C, "bhkCharProxyController layout");
 static_assert(offsetof(bhkCharProxyController, unk31D) == 0x32D, "bhkCharProxyController layout");
 static_assert(offsetof(bhkCharProxyController, unk31E) == 0x32E, "bhkCharProxyController layout");

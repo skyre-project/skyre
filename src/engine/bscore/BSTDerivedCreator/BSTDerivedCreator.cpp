@@ -2229,7 +2229,7 @@ BSIMusicTrack* BSTDerivedCreator::CreateImpl_BGSMusicSingleTrack() {
         track->trackHandle.soundID = -1;
         track->trackHandle.assumeSuccess = 0;
         track->trackHandle.state = 0;
-        track->unk74 = -1;
+        track->finaleSoundHandle = -1;
         track->finaleHandle.unk00 = 0;
         track->finaleHandle.unk04 = 0;
         return track;  // src: GUESS (low)
@@ -2280,7 +2280,7 @@ BShkNonTransformController* BSTDerivedCreator::Create_BGShkPhonemeController() {
     controller->target = 0;
     *(void**)controller = BGShkPhonemeController_vftable;  // vtable pointer
     controller->targetName.data = 0;
-    controller->unk21 = 6;
+    controller->findTargetAttemptsLeft = 6;
     return controller;  // src: GUESS (low)
 }
 
@@ -2455,7 +2455,7 @@ IPackageData* BSTDerivedCreator::Create_BGSPackageDataBool() {
         MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
     BGSPackageDataBool* pkg = (BGSPackageDataBool*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (medium) allocated BGSPackageDataBool instance
     if (pkg) {
-        pkg->unk08.data = 0;
+        pkg->nameAndValue.data = 0;
         *(void**)pkg = BGSPackageDataBool_vftable;
     }
     return (IPackageData*)(pkg);  // src: GUESS (low)
@@ -2581,10 +2581,10 @@ IPackageData* BSTDerivedCreator::Create_BGSPackageDataTopic() {
     BGSPackageDataTopic* result = object;  // src: GUESS (medium)
     if (!object)
         return 0;
-    *(volatile unsigned long long*)&object->unk08.data = 1;
-    *(volatile unsigned long long*)&object->unk08.data = 0;
+    *(volatile unsigned long long*)&object->dataName.data = 1;
+    *(volatile unsigned long long*)&object->dataName.data = 0;
     *(void**)object = BGSPackageDataTopic_vftable;
-    BGSTopicSubtypeUnion_ctor((char*)&object->unk10[0]);
+    BGSTopicSubtypeUnion_ctor((char*)&object->topicOrSubtype[0]);
     return (IPackageData*)(result);
 }
 
@@ -3229,7 +3229,7 @@ IProcedureTreeExecState* BSTDerivedCreator::Create_BGSProcedureHoldPositionExecS
     BGSProcedureHoldPositionExecState* holdPositionState = (BGSProcedureHoldPositionExecState*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium)
     if (holdPositionState) {
         // Clear the second qword, then install the vtable pointer in the first.
-        holdPositionState->unk08 = 0;
+        holdPositionState->holdPositionLocation = 0;
         *(char**)holdPositionState = BGSProcedureHoldPositionExecState_vftable;
     }
     return (IProcedureTreeExecState*)(holdPositionState);  // src: GUESS (low)
@@ -3343,7 +3343,7 @@ IProcedureTreeExecState* BSTDerivedCreator::Create_BGSProcedureSayExecState() {
     BGSProcedureSayExecState* sayExecState = (BGSProcedureSayExecState*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium)
     if (sayExecState) {
         // Clear the flag byte at +8, then store the vtable pointer at +0.
-        sayExecState->unk08[0] = 0;
+        sayExecState->hasSpoken[0] = 0;
         *(void**)sayExecState = BGSProcedureSayExecState_vftable;
     }
     return (IProcedureTreeExecState*)(sayExecState);  // src: GUESS (low)
@@ -3446,7 +3446,7 @@ IProcedureTreeExecState* BSTDerivedCreator::CreateImpl_BGSProcedureTreeRandomExe
         BGSProcedureTreeRandomExecState* state = (BGSProcedureTreeRandomExecState*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, false);  // src: GUESS (medium) (object allocated from MemoryManager, 0x30 bytes)
         if (!state)
             return 0;
-        state->unk08 = 0;
+        state->childState = 0;
         *(void**)state = BGSProcedureTreeRandomExecState_vftable;  // vtable of the exec-state class
         state->permutationArrayIndex = 0;
         BSTArrayHeapAllocator_ctor((char*)&state->permutationA);  // src: GUESS (low)
@@ -3483,7 +3483,7 @@ IProcedureTreeExecState* BSTDerivedCreator::Create_BGSProcedureTreeSequenceExecS
     BGSProcedureTreeSequenceExecState* execState = (BGSProcedureTreeSequenceExecState*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, false);  // src: GUESS (medium) allocated 0x18-byte exec state
     if (execState) {
         // zero the 8-byte field at +0x8, store vtable-like pointer at +0x0, clear the dword at +0x10
-        *(unsigned long long*)&execState->unk08 = 0;
+        *(unsigned long long*)&execState->childState = 0;
         *(void**)execState = BGSProcedureTreeSequenceExecState_vftable;
         *(unsigned*)&execState->nodeIndex[0] = 0;
     }
@@ -3557,7 +3557,7 @@ IProcedureTreeExecState* BSTDerivedCreator::Create_BGSProcedureTreeStackedExecSt
         MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
     BGSProcedureTreeStackedExecState* execState = (BGSProcedureTreeStackedExecState*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, false);  // src: GUESS (medium)
     if (execState) {
-        execState->unk08 = 0;
+        execState->childState = 0;
         *(void**)execState = BGSProcedureTreeStackedExecState_vftable;
         *(int*)&execState->nodeIndex = 0;
     }
@@ -4639,7 +4639,7 @@ BSPathingLockData* BSTDerivedCreator::Create_PathingLockData() {
         // Store the vtable pointer for PathingLockData.
         *(void**)lockData = PathingLockData_vftable;
         lockData->actorHandle = 0;
-        ActorLockData_ctor_68110((char*)&lockData->unk18);  // src: GUESS (low)
+        ActorLockData_ctor_68110((char*)&lockData->actorLockData);  // src: GUESS (low)
         lockData->respectMinUse = 1;
         return lockData;  // src: GUESS (low)
     } catch (...) {
@@ -4704,7 +4704,7 @@ BSPathingRequest* BSTDerivedCreator::CreateImpl_PathingRequestClosePoint() {
         *(unsigned int*)&obj->maxDistance = 0x45000000u;
         *(unsigned short*)&obj->unk138 = 0;
         obj->unk13A = 0;
-        obj->unk12A |= 2;
+        obj->minDistLocFlags |= 2;
         obj->goal.location.flags |= 2;
         return obj;  // src: GUESS (low)
     } catch (...) {
@@ -5286,11 +5286,11 @@ IMovementParameters* BSTDerivedCreator::Create_MovementParametersFixed() {
         movementParams->_refCount = 0;
         *(char**)movementParams = MovementParametersFixed_vftable;
         *(unsigned int*)&movementParams->maxSpeed = 0xBF800000u;
-        *(unsigned int*)&movementParams->unk14 = 0xBF800000u;
-        *(unsigned int*)&movementParams->unk18 = 0xBF800000u;
-        *(unsigned int*)&movementParams->unk1C = 0xBF800000u;
+        *(unsigned int*)&movementParams->acceleration = 0xBF800000u;
+        *(unsigned int*)&movementParams->deceleration = 0xBF800000u;
+        *(unsigned int*)&movementParams->maxRotationSpeed = 0xBF800000u;
         *(unsigned int*)&movementParams->angleAcceleration = 0xBF800000u;
-        *(unsigned*)&movementParams->unk24 = 0;
+        *(unsigned*)&movementParams->actorHandle = 0;
     }
     return movementParams;  // src: GUESS (low)
 }
@@ -5577,7 +5577,7 @@ MovementAgent* BSTDerivedCreator::CreateImpl_MovementPlannerAgentHorseControls()
         // Fill the vtable-like pointer at +0x00 and +0x18, zero the field at +0x20.
         *(void**)object = MovementPlannerAgentHorseControls_vftable;
         ((Struct_1407a39d0_agent*)object)->unk18 = MovementPlannerAgentHorseControls_vftable_IMovementPlannerAgent;
-        object->unk20 = 0;
+        object->movementController = 0;
         return (MovementAgent*)(object);  // src: GUESS (low)
     } catch (...) {
         throw;
@@ -8325,7 +8325,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatAreaReference() {
     *(void**)&combatArea->locationSpace = 0;
     *(void**)combatArea = CombatAreaReference_vftable;
     *(void**)&combatArea->refHandle = 0;
-    *(int*)&combatArea->unk58 = 0;
+    *(int*)&combatArea->refreshInterval = 0;
     return combatArea;  // src: GUESS (low)
 }
 
@@ -8395,7 +8395,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatAreaHoldPosition() {
     holdPos->locationZ = g_HighProcessData_ctor_float_2;
     *(void**)&holdPos->locationSpace = 0;
     *(void**)&holdPos->refHandle = 0;
-    *(unsigned int*)&holdPos->unk58 = 0;
+    *(unsigned int*)&holdPos->refreshInterval = 0;
     *(void**)holdPos = CombatAreaHoldPosition_vftable;
     return holdPos;  // src: GUESS (low)
 }
@@ -9140,7 +9140,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatTargetSelectorStandard() {
     _InterlockedIncrement(&NiRefObject_ms_uiObjects);
     selector->target = 0;
     *(void**)selector = CombatTargetSelectorStandard_vftable;
-    *(void**)&selector->unk28 = 0;
+    *(void**)&selector->selectTimerStart = 0;
     return selector;  // src: GUESS (low)
 }
 
@@ -9344,7 +9344,7 @@ BSPathingRequest* BSTDerivedCreator::Create_CombatPathingRequestStandard() {
             request->Construct_1404e3260();  // PathingRequest ctor; src: GUESS (low)
             // Default field values: +0x100 = 0, +0x108 = FLT_MAX bit pattern, +0x110 = 0.
             *(unsigned long long*)&request->actorHandle = 0;
-            request->unk108 = 0x7F7FFFFFu;
+            request->searchRadius = 0x7F7FFFFFu;
             request->updatingPath = 0;
             *(void**)request = CombatPathingRequestStandard_vftable;  // vtable install
             return request;  // src: GUESS (low)
@@ -9565,8 +9565,8 @@ IUIMessageData* BSTDerivedCreator::CreateImpl_FaderData() {
         // field initialisation of the new FaderData object
         faderData->unk08 = 0;
         *(void**)faderData = FaderData_vftable;  // vtable pointer (offset 0)
-        faderData->unk10 = 0;
-        faderData->unk18 = 3;
+        faderData->fadeDoneCallback = 0;
+        faderData->depthPriority = 3;
         *(unsigned int*)&faderData->minDuration = 0;
         faderData->fadeDuration = 1.0f;  // float 1.0f
         *(unsigned int*)&faderData->isFadingOut = 0x101;
@@ -9898,9 +9898,9 @@ MovementAgent* BSTDerivedCreator::CreateImpl_MovementAgentActorState() {
     *(void**)&static_cast<IMovementSetState&>(*state) = MovementAgentActorState_vftable_IMovementSetState;
     *(void**)&static_cast<IMovementQueryState&>(*state) = MovementAgentActorState_vftable_IMovementQueryState;
     state->unk30 = 0;
-    state->unk34 = NiPoint3_INFINITY_POINT3;
-    state->unk38 = g_ConstructElem34Range_float;
-    state->unk3C = g_ConstructElem34Range_float_2;
+    state->faceTargetX = NiPoint3_INFINITY_POINT3;
+    state->faceTargetY = g_ConstructElem34Range_float;
+    state->faceTargetZ = g_ConstructElem34Range_float_2;
     state->unk40 = 0;
     // 0x7F7FFFFF = FLT_MAX bit pattern, stored as a pair of floats
     *(unsigned long long*)&state->unk44 = 0x7F7FFFFFull;

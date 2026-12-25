@@ -66,7 +66,7 @@ extern "C" __int64 sub_1409269e0(CraftingSubMenus__AlchemyMenu* self /* src: GUE
         if (t.f & 0x40)
             GFxValue_ObjectInterface_ObjectRelease((void*)t.v, (char*)&t, (int*)t.p);
         void* buttonText = str_Empty_19;
-        if (self->unk130)
+        if (self->selectedIndexCount)
             buttonText = sClearSelections;
         t.v = 0;
         t.f = 4;

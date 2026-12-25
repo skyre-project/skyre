@@ -32,11 +32,11 @@ struct NavMeshSearchMultipleGoals : public BSNavmeshSearch {
 
     // flat union member was: const NavMeshSearchMultipleGoals_vtbl* vtbl;  // classhdr: vtable access
 
-    uint64_t unk1B0;                          // 1B0  std::uint64_t
-    void* unk1B8;                             // 1B8
+    uint64_t goalKeys;                        // 1B0  std::uint64_t  // src: GUESS (confidence: high) (scrap array holding one navmesh and triangle key for each goal)
+    void* goalKeyData;                        // 1B8  // src: GUESS (confidence: high) (element buffer of that array, searched by IsGoalNode)
     uint32_t unk1C0;                          // 1C0  std::uint32_t
     unsigned char _pad_1C4[0x4];
-    int32_t unk1C8;                           // 1C8  std::int32_t
+    int32_t goalKeyCount;                     // 1C8  std::int32_t  // src: GUESS (confidence: high) (count of packed goal triangle keys that IsGoalNode loops over)
     unsigned char _pad_1CC[0x4];
     uint32_t firstGoalNodeFound;              // 1D0  std::uint32_t  // src: FNV_XBOX_PDB +0x1D0 (old: unk1D0)
     unsigned char _pad_1D4[0x4];
@@ -87,8 +87,8 @@ static_assert(offsetof(NavMeshSearchMultipleGoals, unk194) == 0x194, "NavMeshSea
 static_assert(offsetof(NavMeshSearchMultipleGoals, unk198) == 0x198, "NavMeshSearchMultipleGoals layout");
 static_assert(offsetof(NavMeshSearchMultipleGoals, navmeshSearchFilters) == 0x1A0, "NavMeshSearchMultipleGoals layout");
 static_assert(offsetof(NavMeshSearchMultipleGoals, preferredTriangleMultiplier) == 0x1A8, "NavMeshSearchMultipleGoals layout");
-static_assert(offsetof(NavMeshSearchMultipleGoals, unk1B0) == 0x1B0, "NavMeshSearchMultipleGoals layout");
-static_assert(offsetof(NavMeshSearchMultipleGoals, unk1B8) == 0x1B8, "NavMeshSearchMultipleGoals layout");
+static_assert(offsetof(NavMeshSearchMultipleGoals, goalKeys) == 0x1B0, "NavMeshSearchMultipleGoals layout");
+static_assert(offsetof(NavMeshSearchMultipleGoals, goalKeyData) == 0x1B8, "NavMeshSearchMultipleGoals layout");
 static_assert(offsetof(NavMeshSearchMultipleGoals, unk1C0) == 0x1C0, "NavMeshSearchMultipleGoals layout");
-static_assert(offsetof(NavMeshSearchMultipleGoals, unk1C8) == 0x1C8, "NavMeshSearchMultipleGoals layout");
+static_assert(offsetof(NavMeshSearchMultipleGoals, goalKeyCount) == 0x1C8, "NavMeshSearchMultipleGoals layout");
 static_assert(offsetof(NavMeshSearchMultipleGoals, firstGoalNodeFound) == 0x1D0, "NavMeshSearchMultipleGoals layout");

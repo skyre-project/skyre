@@ -22,7 +22,7 @@ struct CollisionBvhNode {
     unsigned char _pad_38[0x10];
     void* unk48;                              // 48
     unsigned char _pad_50[0x10];
-    void* unk60;                              // 60
+    void* worldVertices;                      // 60  // src: GUESS (confidence: high) (callers run NiCollisionData_CreateWorldVertices when it is null)
 };
 
 static_assert(sizeof(CollisionBvhNode) == 0x68, "CollisionBvhNode layout");
@@ -32,4 +32,4 @@ static_assert(offsetof(CollisionBvhNode, unk28) == 0x28, "CollisionBvhNode layou
 static_assert(offsetof(CollisionBvhNode, unk2C) == 0x2C, "CollisionBvhNode layout");
 static_assert(offsetof(CollisionBvhNode, unk34) == 0x34, "CollisionBvhNode layout");
 static_assert(offsetof(CollisionBvhNode, unk48) == 0x48, "CollisionBvhNode layout");
-static_assert(offsetof(CollisionBvhNode, unk60) == 0x60, "CollisionBvhNode layout");
+static_assert(offsetof(CollisionBvhNode, worldVertices) == 0x60, "CollisionBvhNode layout");

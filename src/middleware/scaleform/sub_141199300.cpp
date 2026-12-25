@@ -9,7 +9,7 @@ extern "C" void sub_141199300(PngReadContext* a1, int a2) {
     if (a1) {
         if (a2 != 8)
             png_warning_a16f0(a1, DAT_141ab8b28);
-        a1->unk150 |= 0x10u;
+        a1->flags |= 0x10u;
         a1->unk1C4 = a2;
     }
 }

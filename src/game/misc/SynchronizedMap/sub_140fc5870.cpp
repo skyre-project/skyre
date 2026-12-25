@@ -51,17 +51,17 @@ extern "C" char sub_140fc5870(SynchronizedMapEntry* state /* src: GUESS (low) */
             ok = 0;
             goto LABEL_12;
         }
-        newTagged = state->unk30 & 0xFFFFFFFFFFFFFFFEULL;
+        newTagged = state->nextNode & 0xFFFFFFFFFFFFFFFEULL;
         casResult1 = _InterlockedCompareExchange64(
-            (volatile long long*)((state->unk28 & 0xFFFFFFFFFFFFFFFEULL) + 0x10),
+            (volatile long long*)((state->currentNode & 0xFFFFFFFFFFFFFFFEULL) + 0x10),
             newTagged | 1, newTagged);
         _mm_mfence();
     } while (newTagged != (unsigned long long)casResult1);
-    oldTagged = state->unk28 & 0xFFFFFFFFFFFFFFFEULL;
-    casResult2 = _InterlockedCompareExchange64((volatile long long*)state->unk20, newTagged, oldTagged);
+    oldTagged = state->currentNode & 0xFFFFFFFFFFFFFFFEULL;
+    casResult2 = _InterlockedCompareExchange64((volatile long long*)state->previousLink, newTagged, oldTagged);
     _mm_mfence();
     if (oldTagged == (unsigned long long)casResult2) {
-        node = (Struct_140fc5870_node*)(state->unk28 & 0xFFFFFFFFFFFFFFFEULL);
+        node = (Struct_140fc5870_node*)(state->currentNode & 0xFFFFFFFFFFFFFFFEULL);
         oldRef = node->unk08;
         if (oldRef) {
             node->unk08 = 0;
@@ -69,11 +69,11 @@ extern "C" char sub_140fc5870(SynchronizedMapEntry* state /* src: GUESS (low) */
             if (_InterlockedExchangeAdd((volatile long*)(oldRef + 8), -1) == 1)
                 ((PolymorphicObject*)oldRef)->DeletingDtor(1);
         }
-        node->unk08 = state->unk38;
+        node->unk08 = state->retiredList;
         ++state->state;
         owner = state->next;
         count = state->state;
-        state->unk38 = (unsigned long long)node;
+        state->retiredList = (unsigned long long)node;
         if (count == (int)owner->pruneThreshold) {
             BSSynchronizedMap_PruneStaleNodes(state);
             state->next->vfF();
@@ -87,8 +87,8 @@ extern "C" char sub_140fc5870(SynchronizedMapEntry* state /* src: GUESS (low) */
     ok = 1;
 LABEL_12:
     // Clear the three out-slots before returning.
-    *(unsigned long long*)state->unk08 = 0;
-    *(unsigned long long*)state->unk10 = 0;
-    *(unsigned long long*)state->unk18 = 0;
+    *(unsigned long long*)state->nextHazard = 0;
+    *(unsigned long long*)state->currentHazard = 0;
+    *(unsigned long long*)state->previousHazard = 0;
     return ok;  // src: GUESS (low)
 }

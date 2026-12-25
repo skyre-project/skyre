@@ -84,15 +84,15 @@ unsigned long long* SkyrimScript___A0xa72c052e__SetPositionFunctor::MoveTo_Delay
     void* ticket = out;  // src: GUESS (low) -- copy of the output slot, low dword reused as handle
     RefRelease ref;  // src: GUESS (medium) -- holds the referenced object for the call's duration
     ref.p = 0;
-    BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)&this->unk10[0], &ref.p);
+    BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)&this->targetHandle[0], &ref.p);
     TESObjectREFR* target = (TESObjectREFR*)(ref.p);  // src: GUESS (medium) -- object the handle resolves to
     if (target) {
         *(unsigned*)&ticket = BSUntypedPointerHandle_16_10_hNull;
         TESObjectCELL* parentCell = target->parentCell;
         TESWorldSpace* worldSpace = target->GetWorldSpace();  // src: GUESS (low)
-        target->MoveTo_Impl((unsigned int*)&ticket, parentCell, worldSpace, &this->unk14, (float*)&target->data.angle);
+        target->MoveTo_Impl((unsigned int*)&ticket, parentCell, worldSpace, &this->positionX, (float*)&target->data.angle);
     } else {
-        BSScript__IVirtualMachine* logger = (BSScript__IVirtualMachine*)this->unk20;  // src: GUESS (low) -- logs the failure message
+        BSScript__IVirtualMachine* logger = (BSScript__IVirtualMachine*)this->virtualMachine;  // src: GUESS (low) -- logs the failure message
         logger->PostErrorToLogger_2("Cannot move a None object", this->stackID, 2);
     }
     Opaque_140a42f60_value* value = (Opaque_140a42f60_value*)BSScript_GetNoneVariable();  // src: GUESS (low) -- source copied into out below
@@ -112,14 +112,14 @@ bool SkyrimScript___A0xa72c052e__SetPositionFunctor::sub_140a43060(void* target 
     if (!((SkyrimScript__DelayFunctor*)this)->Save(target))
         return false;
     // sub_1409d1ad0 = SkyrimScript_IsHandleNumericIDAbsent (comment only)
-    if (!sub_1409d1ad0(target, &this->unk10[0]))
+    if (!sub_1409d1ad0(target, &this->targetHandle[0]))
         return false;
     // sub_140a29800 = BinaryWriter::WriteFloat (comment only)
-    if (BinaryWriter_WriteFloat(target, this->unk14))
+    if (BinaryWriter_WriteFloat(target, this->positionX))
         return false;
-    if (BinaryWriter_WriteFloat(target, this->unk18))
+    if (BinaryWriter_WriteFloat(target, this->positionY))
         return false;
-    if (BinaryWriter_WriteFloat(target, this->unk1C))
+    if (BinaryWriter_WriteFloat(target, this->positionZ))
         return false;
     return true;
 }
@@ -132,36 +132,36 @@ unsigned int SkyrimScript___A0xa72c052e__SetPositionFunctor::Load(char* stream /
     float x;  // src: GUESS (low)
     float y;  // src: GUESS (low)
     float z;  // src: GUESS (low)
-    if (!((SkyrimScript__DelayFunctor*)this)->ReadFormID((BSStorage*)stream) || !SkyrimScript_LoadObjectReferenceHandle(stream, &this->unk10[0]) || ((BSStorage*)stream)->Read(4, (void*)&x)) {
+    if (!((SkyrimScript__DelayFunctor*)this)->ReadFormID((BSStorage*)stream) || !SkyrimScript_LoadObjectReferenceHandle(stream, &this->targetHandle[0]) || ((BSStorage*)stream)->Read(4, (void*)&x)) {
         goto fail;
     }
-    this->unk14 = x;
+    this->positionX = x;
     // stream flag at +0xc selects big-endian input; swap each float's bits when set
     if (*(stream + 0xc) != 0)
-        *(unsigned int*)&this->unk14 = _byteswap_ulong((*(unsigned*)&this->unk14));
+        *(unsigned int*)&this->positionX = _byteswap_ulong((*(unsigned*)&this->positionX));
     if (((BSStorage*)stream)->Read(4, (void*)&y))
         goto fail;
-    this->unk18 = y;
+    this->positionY = y;
     if (*(stream + 0xc) != 0)
-        *(unsigned int*)&this->unk18 = _byteswap_ulong((*(unsigned*)&this->unk18));
+        *(unsigned int*)&this->positionY = _byteswap_ulong((*(unsigned*)&this->positionY));
     if (((BSStorage*)stream)->Read(4, (void*)&z))
         goto fail;
-    this->unk1C = z;
+    this->positionZ = z;
     if (*(stream + 0xc) != 0)
-        *(unsigned int*)&this->unk1C = _byteswap_ulong((*(unsigned*)&this->unk1C));
+        *(unsigned int*)&this->positionZ = _byteswap_ulong((*(unsigned*)&this->positionZ));
     succeeded = 1;
     goto done;
 fail:
     succeeded = 0;
 done: {
     // swap the refcounted pointer at this+0x20 for the VM's debug interface, adjusting refcounts
-    Struct_140a430e0_oldPtr* oldPtr = (Struct_140a430e0_oldPtr*)this->unk20;  // src: GUESS (medium) current refcounted ptr at this+0x20
+    Struct_140a430e0_oldPtr* oldPtr = (Struct_140a430e0_oldPtr*)this->virtualMachine;  // src: GUESS (medium) current refcounted ptr at this+0x20
     SkyrimVM* vm = GameVM_pInstance;  // src: GUESS (medium) global VM
     Struct_140a430e0_newPtr* newPtr = (Struct_140a430e0_newPtr*)*(char**)&vm->impl;  // src: GUESS (medium) pointer read from VM slot 0x210
     if ((char*)newPtr != (char*)oldPtr) {
         if (newPtr)
             _InterlockedIncrement((volatile long*)&newPtr->unk08);
-        this->unk20 = newPtr;
+        this->virtualMachine = newPtr;
         if (oldPtr && _InterlockedExchangeAdd((volatile long*)&oldPtr->unk08, -1) == 1)
             ((PolymorphicObject*)oldPtr)->DeletingDtor(1);
     }
@@ -172,7 +172,7 @@ done: {
 // sub_140a50a60  name: SkyrimScript::`anonymous namespace'::SetPositionFunctor::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of SkyrimScript::DelayFunctor; the LE vtable of the class has the same number of slots and this function there; 8 of 8 other sourced functions in this slot have the name)
 SkyrimScript___A0xa72c052e__SetPositionFunctor* SkyrimScript___A0xa72c052e__SetPositionFunctor::sub_140a50a60(char flags /* src: GUESS (low) */) {
     SKD_FN(140a50a60);
-    BSScript__IVirtualMachine* owned = (BSScript__IVirtualMachine*)this->unk20;  // src: GUESS (medium) owned refcounted sub-object at +0x20
+    BSScript__IVirtualMachine* owned = (BSScript__IVirtualMachine*)this->virtualMachine;  // src: GUESS (medium) owned refcounted sub-object at +0x20
     // Drop one reference; the last owner runs the vtable release.
     if (owned && _InterlockedExchangeAdd((volatile long*)&owned->_refCount, -1) == 1)
         ((void (*)(void*, int))(*(const BSScript__IVirtualMachine_vtbl**)owned)->__vecDelDtor)(owned, 1);

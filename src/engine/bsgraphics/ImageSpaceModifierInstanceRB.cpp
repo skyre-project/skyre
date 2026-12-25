@@ -105,13 +105,13 @@ ImageSpaceModifierInstanceRB* ImageSpaceModifierInstanceRB::Construct_1402a4ca0(
     SKD_FN(1402a4ca0);
     this->Construct(value1, value0, modifier, value2);
     *(void**)this = ImageSpaceModifierInstanceRB_vftable;
-    this->unk30 = 0;
+    this->modData = 0;
     this->unk38 = 0;
     this->unk40 = 0;
     *(long long*)&this->unk48 = 0;
     *(long long*)&this->start = 0;
     *(long long*)&this->downStart = 0;
-    *(long long*)&this->unk60 = 0;
+    *(long long*)&this->blurCenterY = 0;
     this->unk68 = 0;
     this->unk70 = 0;
     if (modifier) {
@@ -123,8 +123,8 @@ ImageSpaceModifierInstanceRB* ImageSpaceModifierInstanceRB::Construct_1402a4ca0(
     this->start = value4;
     this->rampDown = value5;
     this->downStart = value6;
-    *(uint32_t*)&this->unk5C = blurCenter[0];
-    *(uint32_t*)&this->unk60 = blurCenter[1];
+    *(uint32_t*)&this->blurCenterX = blurCenter[0];
+    *(uint32_t*)&this->blurCenterY = blurCenter[1];
     return this;
 }
 
@@ -139,12 +139,12 @@ __int64 ImageSpaceModifierInstanceRB::Update() {
         if (target) {
             float refreshed[2];  // src: GUESS (low) (two floats returned by sub_1414eed20)
             ((__int64 (*)(__int64 a1, __int64 a2))ImageSpaceManager_GetRadialBlurCenterFromWorldBound)((__int64)(&target->worldBound), (__int64)refreshed);
-            this->unk5C = refreshed[0];
-            this->unk60 = refreshed[1];
+            this->blurCenterX = refreshed[0];
+            this->blurCenterY = refreshed[1];
         }
-        // Shared helper takes the global context and this object's unk30 block.
+        // Shared helper takes the global context and this object's modData block.
         typedef __int64 (*Fn2)(char*, char*);
-        return ((Fn2)ImageSpaceManager_ApplyModData)(ImageSpaceManager_pInstance, (char*)&this->unk30);
+        return ((Fn2)ImageSpaceManager_ApplyModData)(ImageSpaceManager_pInstance, (char*)&this->modData);
     }
     return 0;
 }

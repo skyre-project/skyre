@@ -17,15 +17,15 @@ struct TESObjectREFR;  // classhdr: method type
 struct CombatPathState {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
 
-    void* unk00;                              // 00
-    float unk08;                              // 08
-    float unk0C;                              // 0C
-    int32_t unk10;                            // 10  std::int32_t
+    void* path;                               // 00  // src: GUESS (confidence: high) (assigned a created combat path, then passed to CombatPath_Start and CombatPath_Update)
+    float timerStartTime;                     // 08  // src: GUESS (confidence: high) (set to AITimer_fTimer; Update subtracts it from the timer and compares the delay)
+    float timerDuration;                      // 0C  // src: GUESS (confidence: high) (set to the check delay; Update waits until the elapsed time exceeds it)
+    int32_t searchLocation;                   // 10  std::int32_t  // src: GUESS (confidence: high) (taken from FindSearchLocation; distance checked and reported as investigated)
     int32_t unk14;                            // 14  std::int32_t
     int32_t unk18;                            // 18  std::int32_t
     unsigned char _pad_1C[0x4];
     int64_t unk20;                            // 20  std::int64_t
-    float unk28;                              // 28
+    float searchPathingLocation;              // 28  // src: GUESS (confidence: medium) (pathing location made from the search location and resolved to the navmesh)
     float unk2C;                              // 2C
     float unk30;                              // 30
     unsigned char _pad_34[0x4];
@@ -34,13 +34,13 @@ struct CombatPathState {
 };
 
 static_assert(sizeof(CombatPathState) == 0x38, "CombatPathState layout");
-static_assert(offsetof(CombatPathState, unk00) == 0x00, "CombatPathState layout");
-static_assert(offsetof(CombatPathState, unk08) == 0x08, "CombatPathState layout");
-static_assert(offsetof(CombatPathState, unk0C) == 0x0C, "CombatPathState layout");
-static_assert(offsetof(CombatPathState, unk10) == 0x10, "CombatPathState layout");
+static_assert(offsetof(CombatPathState, path) == 0x00, "CombatPathState layout");
+static_assert(offsetof(CombatPathState, timerStartTime) == 0x08, "CombatPathState layout");
+static_assert(offsetof(CombatPathState, timerDuration) == 0x0C, "CombatPathState layout");
+static_assert(offsetof(CombatPathState, searchLocation) == 0x10, "CombatPathState layout");
 static_assert(offsetof(CombatPathState, unk14) == 0x14, "CombatPathState layout");
 static_assert(offsetof(CombatPathState, unk18) == 0x18, "CombatPathState layout");
 static_assert(offsetof(CombatPathState, unk20) == 0x20, "CombatPathState layout");
-static_assert(offsetof(CombatPathState, unk28) == 0x28, "CombatPathState layout");
+static_assert(offsetof(CombatPathState, searchPathingLocation) == 0x28, "CombatPathState layout");
 static_assert(offsetof(CombatPathState, unk2C) == 0x2C, "CombatPathState layout");
 static_assert(offsetof(CombatPathState, unk30) == 0x30, "CombatPathState layout");

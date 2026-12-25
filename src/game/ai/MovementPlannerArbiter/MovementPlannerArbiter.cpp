@@ -442,7 +442,7 @@ long long MovementPlannerArbiter::LoadGame(PathingStreamLoadGame* arStream /* na
     SKD_FN(141225080);
     // Slot 0x50 of the target's vtable is called with a pointer into this at +0x24.
     s64 callResult = ((long long (*)(void*, void*))(*(PathingStreamLoadGame_vtbl**)(arStream))->DoRead_A)(arStream, &this->unk24);  // src: GUESS (medium)
-    this->unk20 = 0;
+    this->translationModifiedTime = 0;
     return callResult;  // src: GUESS (low)
 }
 
@@ -537,7 +537,7 @@ void MovementPlannerArbiter::ModifyTranslationForObstacles(char* a2, float* a3) 
         float v29 = kFltMax;
         unsigned cnt = ((Struct_141225d60_a2*)a2)->unk18;
         if (cnt == 0) {
-            this->unk20 = 0;
+            this->translationModifiedTime = 0;
             return;
         }
         for (unsigned k = 0; k < ((Struct_141225d60_a2*)a2)->unk18; ++k) {
@@ -567,7 +567,7 @@ void MovementPlannerArbiter::ModifyTranslationForObstacles(char* a2, float* a3) 
             }
         }
         if (v28 || v29 >= *(float*)fMaxCollisionTime_Pathfinding) {
-            this->unk20 = 0;
+            this->translationModifiedTime = 0;
             return;
         }
         bl = false;
@@ -659,14 +659,14 @@ void MovementPlannerArbiter::ModifyTranslationForObstacles(char* a2, float* a3) 
         ((void (*)(void* a))BSTArrayBase_dtor_e0ca0)(&arr.size);
     }
     if (bl) {
-        this->unk20 = 0;
+        this->translationModifiedTime = 0;
         return;
     }
     ((Struct_141225d60_a2*)a2)->unk40 = x13;
     ((Struct_141225d60_a2*)a2)->unk44 = x14;
     ((Struct_141225d60_a2*)a2)->unk48 = x12;
     *(unsigned*)&((Struct_141225d60_a2*)a2)->unk4C = 0;
-    this->unk20 = *(float*)appTimer_2 + this->unk20;
+    this->translationModifiedTime = *(float*)appTimer_2 + this->translationModifiedTime;
 }
 
 // sub_141226d10  name: MovementPlannerArbiter::~MovementPlannerArbiter  // src: GUESS (confidence: high) (resets vtables, releases held refcounted members, and conditionally frees the 0x70-byte object scala)

@@ -246,7 +246,7 @@ BGSBaseAlias* BGSSceneActionPackage::InitItem(BGSScene* scene /* src: GUESS (med
 // sub_1403abfc0: evaluates and updates an actor's active package from a package list
 void BGSSceneActionPackage::StartAction(BGSScene* scene /* src: GUESS (high) */) {
     SKD_FN(1403abfc0);
-    this->unk14 |= 1u;
+    this->runStateFlags |= 1u;
 
     unsigned handleOut;  // src: GUESS (low)
     unsigned* h = scene->parentQuest->GetAliasedRef(&handleOut, this->actorID);
@@ -352,7 +352,7 @@ long long BGSSceneActionPackage::EndAction() {
     // vfunc+0x28 is vtbl slot 5 (Loops); it is cast to a wider return type, so the raw call is kept
     long long loops = ((long long (*)(void*))(*(const BGSSceneActionPackage_vtbl**)this)->Loops)(this);  // src: GUESS (medium)
     if (!(char)loops)
-        this->unk14 |= 2;
+        this->runStateFlags |= 2;
     return loops;  // src: GUESS (low)
 }
 
@@ -381,9 +381,9 @@ void BGSSceneActionPackage::UpdateAction_1403ac2e0(BGSScene* scene /* src: GUESS
                         ((void (*)(char*, char*))(*(const BGSSceneActionPackage_vtbl**)this)->EndAction)((char*)this, (char*)scene);
                     }
                 } else if ((char*)((TESObjectREFR*)actorRef)->GetCurrentScene() == (char*)scene && packageForm != (char*)process->currentPackage.package) {
-                    unsigned char savedFlags = this->unk14;  // src: GUESS (low)
+                    unsigned char savedFlags = this->runStateFlags;  // src: GUESS (low)
                     if (savedFlags & 2)
-                        this->unk14 = savedFlags & 0xFD;
+                        this->runStateFlags = savedFlags & 0xFD;
                     this->StartAction(scene);
                 }
             }
@@ -406,7 +406,7 @@ char BGSSceneActionPackage::CleanUpActionActor(BGSScene* scene /* src: GUESS (me
     Actor* actorRef = 0;  // candidate ref when refObj is a matching type // src: GUESS (low)
     char result;  // src: GUESS (medium)
 
-    this->unk14 &= 0xfe;
+    this->runStateFlags &= 0xfe;
     unsigned* handle = scene->parentQuest->GetAliasedRef(&handleStorage, this->actorID);
     refObj = 0;
     result = BSPointerHandleManagerInterface_GetSmartPointer_7ed00(handle, &refObj);

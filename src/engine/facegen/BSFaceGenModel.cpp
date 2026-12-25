@@ -234,10 +234,10 @@ bool BSFaceGenModel::TryResolveTintedRef(long long** out /* src: GUESS (medium) 
         FaceGenHeadMeshRecord* meshData = (FaceGenHeadMeshRecord*)this->modelMeshData;  // src: GUESS (medium) mesh data from this->+0x10
         if (meshData) {
             long long* resolved;  // src: GUESS (low) re-resolved reference
-            Struct_1403c36c0* node = meshData->unk18;  // src: GUESS (low) type-checked node
+            Struct_1403c36c0* node = meshData->triHandle;  // src: GUESS (low) type-checked node
             Struct_1404351a0_chain* chain;  // src: GUESS (low) next link in chain
             if (node == 0 || (((node->unk0C & 0x70000000) + 0xd0000000) & 0xefffffff) != 0 ||
-                (_ReadWriteBarrier(), chain = ((Struct_1404351a0_unk18*)meshData->unk18)->unk28) == 0)
+                (_ReadWriteBarrier(), chain = ((Struct_1404351a0_unk18*)meshData->triHandle)->unk28) == 0)
                 resolved = 0;
             else
                 resolved = (long long*)chain->unk58;
@@ -265,7 +265,7 @@ char BSFaceGenModel::CreateNewMesh(char** smartRef /* src: GUESS (medium) */) {
     }
     FaceGenHeadMeshRecord* meshData = (FaceGenHeadMeshRecord*)this->modelMeshData;  // src: GUESS (low)
     if (!meshData) return 0;
-    NiObject* srcObj = (NiObject*)meshData->unk10;  // src: GUESS (medium)
+    NiObject* srcObj = (NiObject*)meshData->baseMesh;  // src: GUESS (medium)
     if (!srcObj) return 0;
     NiObject* clone = srcObj->Clone();  // src: GUESS (medium)
     char* oldRef = *smartRef;  // src: GUESS (medium)
@@ -303,11 +303,11 @@ unsigned char BSFaceGenModel::ApplyMorphToExistingMesh(void* ctx /* src: GUESS (
     if (lookupResult == 0) {
         char* entryObj = ((Struct_140435600_p*)h.p)->unk58;  // src: GUESS (medium)
         FaceGenHeadMeshRecord* meshData = (FaceGenHeadMeshRecord*)this->modelMeshData;  // src: GUESS (medium)
-        char* oldRef = (char*)meshData->unk20;  // src: GUESS (medium)
+        char* oldRef = (char*)meshData->dynamicMorphData;  // src: GUESS (medium)
         if (oldRef != entryObj) {
             // Swap the owner's ref to the entry's object, keeping counts balanced.
             if (entryObj) AddRef8(entryObj);
-            meshData->unk20 = entryObj;
+            meshData->dynamicMorphData = entryObj;
             if (oldRef) Rel8(oldRef);
         }
         r = BSFaceGenMorphDataHead_ApplyDynamicMorph(((Struct_140435600_p*)h.p)->unk58, ctx, *pp, scale, flag);

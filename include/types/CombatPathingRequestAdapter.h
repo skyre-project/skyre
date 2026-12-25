@@ -70,6 +70,6 @@ static_assert(offsetof(CombatPathingRequestAdapter, movementActorAvoidanceParame
 static_assert(offsetof(CombatPathingRequestAdapter, defaultParameters) == 0xF8, "CombatPathingRequestAdapter layout");
 static_assert(offsetof(CombatPathingRequestAdapter, actorHandle) == 0x100, "CombatPathingRequestAdapter layout");
 static_assert(offsetof(CombatPathingRequestAdapter, flags) == 0x104, "CombatPathingRequestAdapter layout");
-static_assert(offsetof(CombatPathingRequestAdapter, unk108) == 0x108, "CombatPathingRequestAdapter layout");
+static_assert(offsetof(CombatPathingRequestAdapter, searchRadius) == 0x108, "CombatPathingRequestAdapter layout");
 static_assert(offsetof(CombatPathingRequestAdapter, updatingPath) == 0x110, "CombatPathingRequestAdapter layout");
 static_assert(offsetof(CombatPathingRequestAdapter, request) == 0x118, "CombatPathingRequestAdapter layout");

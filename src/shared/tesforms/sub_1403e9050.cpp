@@ -57,14 +57,14 @@ extern "C" void sub_1403e9050(Struct_1403e9050_self* self /* src: GUESS (high) (
         RefGuard guard;  // releases heldRef when the pass ends
         unsigned hash = 0;
         BSCRC32_CRC_8Bytes(&hash, *keys);
-        char* entries = (char*)hashTable->unk10.entries;
+        char* entries = (char*)hashTable->projects.entries;
         if (entries) {
-            unsigned mask = hashTable->unk10.capacity - 1;
+            unsigned mask = hashTable->projects.capacity - 1;
             Struct_1403e9050_slot* slot = (Struct_1403e9050_slot*)(entries + 0x18ULL * (hash & mask));
             if (slot->unk10) {
                 while (slot->unk00 != *keys) {
                     slot = (Struct_1403e9050_slot*)slot->unk10;
-                    if ((unsigned long long*)slot == (unsigned long long*)hashTable->unk10.sentinel)
+                    if ((unsigned long long*)slot == (unsigned long long*)hashTable->projects.sentinel)
                         goto next_iter;
                 }
                 char* entryValue = (char*)slot->unk08;  // src: GUESS (low) (value stored in the matched slot)

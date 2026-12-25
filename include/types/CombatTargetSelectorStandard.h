@@ -41,7 +41,7 @@ struct CombatTargetSelectorStandard : public CombatTargetSelector {
 
     // flat union member was: const CombatTargetSelectorStandard_vtbl* vtbl; // classhdr: vtable access
 
-    float unk28;                              // 28
+    float selectTimerStart;                   // 28  // src: GUESS (confidence: high) (target is searched again when time since this exceeds the interval)
     float unk2C;                              // 2C
 
     // ---- class methods (classhdr.py) ----
@@ -59,5 +59,5 @@ static_assert(offsetof(CombatTargetSelectorStandard, combatController) == 0x10, 
 static_assert(offsetof(CombatTargetSelectorStandard, target) == 0x18, "CombatTargetSelectorStandard layout");
 static_assert(offsetof(CombatTargetSelectorStandard, priority) == 0x1C, "CombatTargetSelectorStandard layout");
 static_assert(offsetof(CombatTargetSelectorStandard, flags) == 0x20, "CombatTargetSelectorStandard layout");
-static_assert(offsetof(CombatTargetSelectorStandard, unk28) == 0x28, "CombatTargetSelectorStandard layout");
+static_assert(offsetof(CombatTargetSelectorStandard, selectTimerStart) == 0x28, "CombatTargetSelectorStandard layout");
 static_assert(offsetof(CombatTargetSelectorStandard, unk2C) == 0x2C, "CombatTargetSelectorStandard layout");

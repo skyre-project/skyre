@@ -37,7 +37,7 @@ struct InventoryChanges {
     float totalWeight;                        // 10
     float armorWeight;                        // 14
     bool changed;                             // 18
-    uint8_t unk19;                            // 19  std::uint8_t
+    uint8_t isInitializingLeveledItems;       // 19  std::uint8_t  // src: GUESS (confidence: medium) (set during InitLeveledItems, suppresses container changed events)
     uint8_t unk1A;                            // 1A  std::uint8_t
     uint8_t unk1B;                            // 1B  std::uint8_t
     uint32_t unk1C;                           // 1C  std::uint32_t
@@ -128,7 +128,7 @@ static_assert(offsetof(InventoryChanges, owner) == 0x08, "InventoryChanges layou
 static_assert(offsetof(InventoryChanges, totalWeight) == 0x10, "InventoryChanges layout");
 static_assert(offsetof(InventoryChanges, armorWeight) == 0x14, "InventoryChanges layout");
 static_assert(offsetof(InventoryChanges, changed) == 0x18, "InventoryChanges layout");
-static_assert(offsetof(InventoryChanges, unk19) == 0x19, "InventoryChanges layout");
+static_assert(offsetof(InventoryChanges, isInitializingLeveledItems) == 0x19, "InventoryChanges layout");
 static_assert(offsetof(InventoryChanges, unk1A) == 0x1A, "InventoryChanges layout");
 static_assert(offsetof(InventoryChanges, unk1B) == 0x1B, "InventoryChanges layout");
 static_assert(offsetof(InventoryChanges, unk1C) == 0x1C, "InventoryChanges layout");

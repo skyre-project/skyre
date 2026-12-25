@@ -22,7 +22,7 @@ extern "C" BGSProcedureDialogueExecState* sub_1404597c0() {
     *(int*)state->eventWaitTimer = 0;
     state->initiatingActorHandle = BSUntypedPointerHandle_16_10_hNull;
     state->targetActorHandle = BSUntypedPointerHandle_16_10_hNull;
-    BGSTopicSubtypeUnion_ctor(&state->unk18[0]);  // src: GUESS (low)
+    BGSTopicSubtypeUnion_ctor(&state->topicOrSubtype[0]);  // src: GUESS (low)
     state->completed[0] = 0;
     return state;  // src: GUESS (low)
 }

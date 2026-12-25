@@ -44,11 +44,11 @@ struct MovementParametersFixed : public IMovementParameters {
     // flat union member was: const MovementParametersFixed_vtbl* vtbl;     // classhdr: vtable access
 
     float maxSpeed;                           // 10  // src: FO4_PDB +0x10 (old: unk10)
-    float unk14;                              // 14
-    float unk18;                              // 18
-    float unk1C;                              // 1C
+    float acceleration;                       // 14  // src: GUESS (confidence: high) (GetAcceleration passes it to the acceleration normalizer)
+    float deceleration;                       // 18  // src: GUESS (confidence: high) (GetDeceleration passes it to the acceleration normalizer)
+    float maxRotationSpeed;                   // 1C  // src: GUESS (confidence: high) (GetMaxRotationSpeed normalizes it as a rotation speed)
     float angleAcceleration;                  // 20  // src: FO4_PDB +0x20 (old: unk20)
-    uint8_t unk24[4];                         // 24  std::uint8_t [0x4]
+    uint8_t actorHandle[4];                   // 24  std::uint8_t [0x4]  // src: GUESS (confidence: high) (resolved to an Actor whose movement state scales each returned value)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD float GetScaledSpeedForTarget();         // sub_14078f560
@@ -65,8 +65,8 @@ struct MovementParametersFixed : public IMovementParameters {
 static_assert(sizeof(MovementParametersFixed) == 0x28, "MovementParametersFixed layout");
 static_assert(offsetof(MovementParametersFixed, _refCount) == 0x08, "MovementParametersFixed layout");
 static_assert(offsetof(MovementParametersFixed, maxSpeed) == 0x10, "MovementParametersFixed layout");
-static_assert(offsetof(MovementParametersFixed, unk14) == 0x14, "MovementParametersFixed layout");
-static_assert(offsetof(MovementParametersFixed, unk18) == 0x18, "MovementParametersFixed layout");
-static_assert(offsetof(MovementParametersFixed, unk1C) == 0x1C, "MovementParametersFixed layout");
+static_assert(offsetof(MovementParametersFixed, acceleration) == 0x14, "MovementParametersFixed layout");
+static_assert(offsetof(MovementParametersFixed, deceleration) == 0x18, "MovementParametersFixed layout");
+static_assert(offsetof(MovementParametersFixed, maxRotationSpeed) == 0x1C, "MovementParametersFixed layout");
 static_assert(offsetof(MovementParametersFixed, angleAcceleration) == 0x20, "MovementParametersFixed layout");
-static_assert(offsetof(MovementParametersFixed, unk24) == 0x24, "MovementParametersFixed layout");
+static_assert(offsetof(MovementParametersFixed, actorHandle) == 0x24, "MovementParametersFixed layout");

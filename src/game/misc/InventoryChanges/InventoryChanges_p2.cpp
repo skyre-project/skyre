@@ -2217,7 +2217,7 @@ bool InventoryChanges::ContainerHasObjects(long long* targetItem /* src: GUESS (
 
     for (unsigned int i = 0; i < (unsigned int)filterId; ++i, ++itemIter) {
         InventoryChangesEntry* entryPtr = (InventoryChangesEntry*)*itemIter;  // src: GUESS (medium)
-        long long* item = (long long*)entryPtr->unk08;  // src: GUESS (medium)
+        long long* item = (long long*)entryPtr->object;  // src: GUESS (medium)
         if (!item)
             continue;
 
@@ -2252,7 +2252,7 @@ bool InventoryChanges::ContainerHasObjects(long long* targetItem /* src: GUESS (
         }
 
         ItemEntry* entry = node->data;  // src: GUESS (medium)
-        int baseCount = entryPtr->unk00;  // src: GUESS (medium)
+        int baseCount = entryPtr->count;  // src: GUESS (medium)
         if (baseCount < 0)
             return true;
 
@@ -2373,12 +2373,12 @@ long long* InventoryChanges::GetWornItem(int selector /* src: GUESS (medium) */,
     unsigned savedTlsTag = *tlsTag;  // src: GUESS (medium)
     *tlsTag = 0x62;
 
-    InventoryChangesEntryNode* outer = nodeList->unk00;  // src: GUESS (low)
+    InventoryChangesEntryNode* outer = nodeList->entryList;  // src: GUESS (low)
     long long* result;
     for (;;) {
         Struct_140236bb0_entry* entry = 0;  // src: GUESS (low)
         Struct_140236bb0_head* head;  // src: GUESS (low)
-        if (outer == 0 || (head = (Struct_140236bb0_head*)outer->unk00) == 0) {
+        if (outer == 0 || (head = (Struct_140236bb0_head*)outer->item) == 0) {
             result = 0;
             goto done;
         }
@@ -2485,7 +2485,7 @@ long long* InventoryChanges::GetWornItem(int selector /* src: GUESS (medium) */,
                 goto done;
             }
         }
-        outer = outer->unk08;
+        outer = outer->next;
     }
 done:
     *tlsTag = savedTlsTag;

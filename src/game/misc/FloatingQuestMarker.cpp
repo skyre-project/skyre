@@ -232,7 +232,7 @@ void FloatingQuestMarker::Update() {
             screenY >= this->unk4C &&
             screenY <= this->unk54 &&
             outZ >= 0.0f) {
-            GFxValue* arr = (GFxValue*)(*(void**)&this->unkA0);  // src: GUESS (medium) GFxValue array of markers
+            GFxValue* arr = (GFxValue*)(*(void**)&this->markerClips);  // src: GUESS (medium) GFxValue array of markers
             if ((arr[visibleIndex].type & 0x8F) == 8) {
                 GFxValue val(arr[visibleIndex]);  // src: GUESS (medium) copy of marker value
                 int frame = (int)(long long)((Struct_140939480_DAT_1432567b0_el_2*)g_FloatingQuestMarker_Update_pGFxValue)[(size_t)markerIndex].unk40;  // src: GUESS (medium) frame index from marker data
@@ -253,14 +253,14 @@ void FloatingQuestMarker::Update() {
                 dinfo.rotation = 0.0;
 
                 GFxValue_ObjectInterface_SetDisplayInfo(val.objManager, val.value, (char*)&dinfo);
-                ((GFxValue*)(*(void**)&this->unkA0))[visibleIndex].Assign(val);
+                ((GFxValue*)(*(void**)&this->markerClips))[visibleIndex].Assign(val);
             }
             ++visibleIndex;
         }
     }
 
-    for (; visibleIndex < this->unkA0.size; ++visibleIndex) {
-        GFxValue* arr = (GFxValue*)(*(void**)&this->unkA0);  // src: GUESS (medium) GFxValue array of markers
+    for (; visibleIndex < this->markerClips.size; ++visibleIndex) {
+        GFxValue* arr = (GFxValue*)(*(void**)&this->markerClips);  // src: GUESS (medium) GFxValue array of markers
         GFxValue val(arr[visibleIndex]);  // src: GUESS (medium) copy of marker value
         if ((val.type & 0x8F) == 8) {
             GFxDisplayInfo dinfo;  // src: GUESS (medium) display info for hide update
@@ -268,7 +268,7 @@ void FloatingQuestMarker::Update() {
             dinfo.flags |= 0x20u;
             dinfo.alpha = 0.0;
             GFxValue_ObjectInterface_SetDisplayInfo(val.objManager, val.value, (char*)&dinfo);
-            ((GFxValue*)(*(void**)&this->unkA0))[visibleIndex].Assign(val);
+            ((GFxValue*)(*(void**)&this->markerClips))[visibleIndex].Assign(val);
         }
     }
 }
@@ -286,7 +286,7 @@ long long* FloatingQuestMarker::RegisterHUDComponent(Struct_14093a090* ctx /* sr
 FloatingQuestMarker* FloatingQuestMarker::DeletingDtor(char freeSelf /* src: GUESS (medium) */) {
     SKD_FN(14093bda0);
     try {
-        sub_14093b930(&this->unkA0);
+        sub_14093b930(&this->markerClips);
         // flag 0x40 in unk90 marks the GFx value at +0x88 as owned
         if ((this->unk90 & 0x40) != 0) {
             GFxValue_ObjectInterface_ObjectRelease(this->unk88, (char*)&this->unk88, (int*)this->unk98);

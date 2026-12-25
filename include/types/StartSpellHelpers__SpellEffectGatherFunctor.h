@@ -36,5 +36,5 @@ struct StartSpellHelpers__SpellEffectGatherFunctor : public StartSpellHelpers__E
 };
 
 static_assert(sizeof(StartSpellHelpers__SpellEffectGatherFunctor) == 0x28, "StartSpellHelpers__SpellEffectGatherFunctor layout");
-static_assert(offsetof(StartSpellHelpers__SpellEffectGatherFunctor, unk08) == 0x08, "StartSpellHelpers__SpellEffectGatherFunctor layout");
+static_assert(offsetof(StartSpellHelpers__SpellEffectGatherFunctor, gatheredEffects) == 0x08, "StartSpellHelpers__SpellEffectGatherFunctor layout");
 static_assert(offsetof(StartSpellHelpers__SpellEffectGatherFunctor, unk20) == 0x20, "StartSpellHelpers__SpellEffectGatherFunctor layout");

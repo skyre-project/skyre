@@ -23,11 +23,11 @@ extern "C" char sub_1403ad8b0(_A0xa86607c4__ScenePhaseResultsCallBack* self /* s
     unsigned int value;  // src: GUESS (low)
     // vfunc slot 0x20 on src: first call reads a field into v7 (type 3), second reads a uint32 (type 4)
     bool readOk = enabled && !((unsigned int (*)(void*, int, void*))(*(BSStorage_vtbl**)src)->Read)(src, 3, &v7);  // src: GUESS (low)
-    self->unk10 = BGSNumericIDIndex_func(&v7);
+    self->sceneFormID = BGSNumericIDIndex_func(&v7);
     if (!readOk || ((unsigned int (*)(void*, int, void*))(*(BSStorage_vtbl**)src)->Read)(src, 4, &value))
         return 0;
-    self->unk14 = value;
+    self->phaseIndex = value;
     if (src->swapBytes)
-        self->unk14 = _byteswap_ulong(self->unk14);
+        self->phaseIndex = _byteswap_ulong(self->phaseIndex);
     return 1;
 }

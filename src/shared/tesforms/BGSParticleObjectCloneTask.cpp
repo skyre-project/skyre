@@ -112,10 +112,10 @@ char BGSParticleObjectCloneTask::UpdateClonedObject() {
         _InterlockedIncrement((volatile long*)&obj->_refCount);
     Hold holder((char*)obj);  // src: GUESS (high) (scope guard that releases the reference taken above)
     if (obj) {
-        if ((this->unk28 & 1) == 0 || !g_tes ||
+        if ((this->cloneFlags & 1) == 0 || !g_tes ||
             !TES_GetUnusedCachedParticleObject((char*)g_tes, obj, (long long**)&this->clone)) {
             if ((int)obj->_refCount > 2) {
-                if ((this->unk28 & 2) != 0) {
+                if ((this->cloneFlags & 2) != 0) {
                     char scratch[0x74];  // src: GUESS (low)
                     *(long long*)((Struct_1404b0500_scratch*)scratch)->unk0C = 0;
                     ((Struct_1404b0500_scratch*)scratch)->unk14 = 0;

@@ -32,11 +32,11 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 void CellMopp__HeightFieldWeldingTasklet::ReleaseRef() {
     SKD_FN(1403fb2f0);
     TagScope tag(0x30);  // src: GUESS (low) (RAII TLS tag for the release)
-    hkpMeshWeldingUtility_computeWeldingInfo(((Struct_1403fb2f0_unk28*)this->unk28)->unk30, this->unk28, 0, true, 0);
-    RefObj* ref = (RefObj*)this->unk28;  // src: GUESS (medium) (the object released at +0x28)
+    hkpMeshWeldingUtility_computeWeldingInfo(((Struct_1403fb2f0_unk28*)this->moppShape)->unk30, this->moppShape, 0, true, 0);
+    RefObj* ref = (RefObj*)this->moppShape;  // src: GUESS (medium) (the object released at +0x28)
     if (ref)
         hkReferencedObject_RemoveReference(ref);
-    this->unk28 = 0;
+    this->moppShape = 0;
 }
 
 // sub_1403fb420  name: CellMopp__HeightFieldWeldingTasklet::~CellMopp__HeightFieldWeldingTasklet  // src: GUESS (confidence: medium) (releases ref at +0x28, nulls slot, then tail-calls base cleanup on self; teardown shape)
@@ -44,13 +44,13 @@ void CellMopp__HeightFieldWeldingTasklet::ReleaseRef() {
 void CellMopp__HeightFieldWeldingTasklet::Destruct() {
     SKD_FN(1403fb420);
     try {
-        RefObj* heldRef = (RefObj*)this->unk28;  // src: GUESS (medium) referenced object in unk28
+        RefObj* heldRef = (RefObj*)this->moppShape;  // src: GUESS (medium) referenced object in moppShape
         if (heldRef)
             hkReferencedObject_RemoveReference(heldRef);  // hkReferencedObject::RemoveReference
     } catch (...) {
         throw;
     }
-    this->unk28 = nullptr;
+    this->moppShape = nullptr;
     this->BSWin32TaskletData::Destruct();
 }
 
@@ -59,10 +59,10 @@ void CellMopp__HeightFieldWeldingTasklet::Destruct() {
 CellMopp__HeightFieldWeldingTasklet* CellMopp__HeightFieldWeldingTasklet::Destruct_1403fb730(char deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1403fb730);
     try {
-        RefObj* held = (RefObj*)this->unk28;  // src: GUESS (medium)
+        RefObj* held = (RefObj*)this->moppShape;  // src: GUESS (medium)
         if (held)
             hkReferencedObject_RemoveReference(held);
-        this->unk28 = 0;
+        this->moppShape = 0;
         this->BSWin32TaskletData::Destruct();
         // bit 0 set: also free the object storage (size 0x30)
         if ((deleteFlags & 1) != 0)

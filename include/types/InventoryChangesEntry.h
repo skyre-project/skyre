@@ -11,13 +11,13 @@
 
 
 struct InventoryChangesEntry {
-    int32_t unk00;                            // 00  std::int32_t
+    int32_t count;                            // 00  std::int32_t  // src: GUESS (confidence: high) (starts at 1, negative for some entries, multiplied by the item value in the totals)
     unsigned char _pad_4[0x4];
-    void* unk08;                              // 08
-    void* unk10;                              // 10
+    void* object;                             // 08  // src: GUESS (confidence: high) (form of the entry, passed to TESContainer_GetObjectCount and cast to ammo or weapon)
+    void* itemExtra;                          // 10  // src: GUESS (confidence: medium) (optional record whose float at +0x10 scales leveled list results, null in new entries)
 };
 
 static_assert(sizeof(InventoryChangesEntry) == 0x18, "InventoryChangesEntry layout");
-static_assert(offsetof(InventoryChangesEntry, unk00) == 0x00, "InventoryChangesEntry layout");
-static_assert(offsetof(InventoryChangesEntry, unk08) == 0x08, "InventoryChangesEntry layout");
-static_assert(offsetof(InventoryChangesEntry, unk10) == 0x10, "InventoryChangesEntry layout");
+static_assert(offsetof(InventoryChangesEntry, count) == 0x00, "InventoryChangesEntry layout");
+static_assert(offsetof(InventoryChangesEntry, object) == 0x08, "InventoryChangesEntry layout");
+static_assert(offsetof(InventoryChangesEntry, itemExtra) == 0x10, "InventoryChangesEntry layout");

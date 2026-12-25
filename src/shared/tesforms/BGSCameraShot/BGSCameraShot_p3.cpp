@@ -40,9 +40,9 @@ void BGSCameraShot::FreeCamera() {
     SKD_FN(140319370);
     Reset(this, 0x88);
     Reset(this, 0x90);
-    this->unk98 = BSUntypedPointerHandle_16_10_hNull;
+    this->targetRefHandle = BSUntypedPointerHandle_16_10_hNull;
     Reset(this, 0xa8);
-    (*(u8*)&this->unkB1) = 0;
+    (*(u8*)&this->isCameraTooClose) = 0;
     Reset(this, 0xa0);
     if (void* r = this->cameraHandle.entry) {
         this->cameraHandle.entry = 0;

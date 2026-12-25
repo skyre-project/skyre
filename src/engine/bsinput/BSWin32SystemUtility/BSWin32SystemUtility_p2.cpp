@@ -71,7 +71,7 @@ void BSWin32SystemUtility::UpdateSteamRegionAndDlc(int* requestFlag /* src: GUES
     } else {
         notAsia = true;
     }
-    this->unk121 = notAsia;
+    this->isNonAsianRegion = notAsia;
 
     if (!suppressDlc && requestFlag && *requestFlag == 1) {
         void* steamUser = *SteamInternal_ContextInit(g_BSWin32SystemUtility_data);  // src: GUESS (medium)

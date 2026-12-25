@@ -63,7 +63,7 @@ struct BookMenu : public IMenu, public SimpleAnimationGraphManagerHolder, public
     bool isNote;                              // 95
     bool bookInitialized;                     // 96
     uint8_t pad97;                            // 97  std::uint8_t
-    clib::BV_BookMenu_unk98 unk98;            // 98  NiRect<float> (view: our accesses)
+    clib::BV_BookMenu_unk98 viewportRect;     // 98  NiRect<float> (view: our accesses)  // src: GUESS (confidence: high) (left, right, top, bottom as parts of the buffer, used by FitViewport)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BookMenu* Construct();                   // sub_140905fb0
@@ -110,4 +110,4 @@ static_assert(offsetof(BookMenu, closeMenu) == 0x94, "BookMenu layout");
 static_assert(offsetof(BookMenu, isNote) == 0x95, "BookMenu layout");
 static_assert(offsetof(BookMenu, bookInitialized) == 0x96, "BookMenu layout");
 static_assert(offsetof(BookMenu, pad97) == 0x97, "BookMenu layout");
-static_assert(offsetof(BookMenu, unk98) == 0x98, "BookMenu layout");
+static_assert(offsetof(BookMenu, viewportRect) == 0x98, "BookMenu layout");

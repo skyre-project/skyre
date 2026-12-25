@@ -43,8 +43,8 @@ struct MemberArr {
 FxResponseArgsList* FxResponseArgsList::DeletingDtor(char freeSelf /* src: GUESS (medium) */) {
     SKD_FN(140904ce0);
     // Releases the two held values (ReleaseGFxValueArray) before the vtable reset.
-    ReleaseGFxValueArray(this->unk08, (long long)this->unk10);
-    GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, this->unk08);
+    ReleaseGFxValueArray(this->values, (long long)this->unk10);
+    GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, this->values);
     (*(void**)this) = FxResponseArgsBase_vftable;
     if ((freeSelf & 1) != 0)
         operator_delete_sized(this, 0x20);

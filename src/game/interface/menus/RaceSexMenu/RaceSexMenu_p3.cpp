@@ -1107,10 +1107,10 @@ long long RaceSexMenu::sub_14096c340(unsigned index /* src: GUESS (low) */, unsi
             if (count) {
                 if (presetList->unk48) {
                     unsigned idx1 = (count <= index) ? count - 1 : index;  // clamp to last valid entry (src: GUESS (low))
-                    tintMask->unk08 = ((Struct_14096c340_idx1*)(((char**)presetList->unk20)[idx1]))->unk30;
+                    tintMask->color = ((Struct_14096c340_idx1*)(((char**)presetList->unk20)[idx1]))->unk30;
                     unsigned count2 = presetList->unk48;  // src: GUESS (low)
                     unsigned idx2 = (count2 <= index) ? count2 - 1 : index;  // clamp to last valid entry (src: GUESS (low))
-                    tintMask->unk0C = ((unsigned*)presetList->unk38)[idx2];
+                    tintMask->alpha = ((unsigned*)presetList->unk38)[idx2];
                 }
             }
         }
@@ -1287,7 +1287,7 @@ void* RaceSexMenu::SetSliderValue_14096cbd0(float rangeValue /* src: GUESS (medi
     if (rangeValue >= 0.0f)
         loRec = (RaceSexTintMaskEntry*)g_pPlayer->GetTintMask(rangeMin, (int)(long long)rangeValue);
     if (hiRec)
-        hiRec->unk0C = 0;
+        hiRec->alpha = 0;
     if (table && loRec) {
         long long slotOffsetB = 0x138LL * rangeMax;  // src: GUESS (low)
         char* slotDataB = *(char**)(*(char**)((char*)this + (size_t)this->sex * 0x18 + 0x140)  // src: GUESS (low)
@@ -1300,8 +1300,8 @@ void* RaceSexMenu::SetSliderValue_14096cbd0(float rangeValue /* src: GUESS (medi
             clampVal = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(lim), _mm_set_ss(1.0f)));
         unsigned idx = clampVal;  // src: GUESS (low)
         if (idx < table->unk48 && idx < table->unk30) {
-            loRec->unk0C = ((unsigned*)table->unk38)[(size_t)idx];
-            loRec->unk08 = *(unsigned*)(((char**)table->unk20)[(size_t)idx] + 0x30);
+            loRec->alpha = ((unsigned*)table->unk38)[(size_t)idx];
+            loRec->color = *(unsigned*)(((char**)table->unk20)[(size_t)idx] + 0x30);
         }
     }
     char* slotBlock = *(char**)((char*)this + (size_t)this->sex * 0x18 + 0x140);  // src: GUESS (low)
@@ -1344,10 +1344,10 @@ char* RaceSexMenu::SetEntryValue(unsigned int index /* src: GUESS (medium) */, u
                 if (countA <= index) index0 = countA - 1;
                 int pairValue = ((Struct_14096cdc0_index0*)(((char**)lookup->unk20)[index0]))->unk30;  // src: GUESS (low)
                 unsigned long long index1 = index;  // src: GUESS (low)
-                pairSlot->unk08 = pairValue;
+                pairSlot->color = pairValue;
                 unsigned int countB = lookup->unk48;  // src: GUESS (low)
                 if (countB <= index) index1 = countB - 1;
-                pairSlot->unk0C = ((unsigned int*)lookup->unk38)[index1];
+                pairSlot->alpha = ((unsigned int*)lookup->unk38)[index1];
             }
         }
     }

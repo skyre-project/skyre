@@ -1365,13 +1365,13 @@ void TESRace::InitializeData() {
     *(uint64_t*)((char*)this + offsetof(TESRace, baseMoveTypes[5])) = 0;
     _ReadWriteBarrier();
 
-    ClearArray((char*)&this->unk280);
-    ClearArray((char*)&this->unk298);
+    ClearArray((char*)&this->maleDecapitateArmorModels);
+    ClearArray((char*)&this->femaleDecapitateArmorModels);
 
-    ReleaseRef(*(RefObj**)&this->unk2B0);
-    ReleaseRef(*(RefObj**)&this->unk2B8);
-    ReleaseRef(*(RefObj**)&this->unk2C0);
-    ReleaseRef(*(RefObj**)&this->unk2C8);
+    ReleaseRef(*(RefObj**)&this->maleDecapitateMorphNode0);
+    ReleaseRef(*(RefObj**)&this->maleDecapitateMorphNode1);
+    ReleaseRef(*(RefObj**)&this->femaleDecapitateMorphNode0);
+    ReleaseRef(*(RefObj**)&this->femaleDecapitateMorphNode1);
 
     this->faceRelatedData[0] = nullptr;
     this->faceRelatedData[1] = nullptr;
@@ -1396,9 +1396,9 @@ void TESRace::ClearData() {
         --count;
     } while (count);
 
-    if (this->unk448.unkHashes) {
-        BSTArrayHeapAllocator_Deallocate((void**)&this->unk448);
-        this->unk448.numUnkHashes2 = 0;
+    if (this->movementTypeOverrides.unkHashes) {
+        BSTArrayHeapAllocator_Deallocate((void**)&this->movementTypeOverrides);
+        this->movementTypeOverrides.numUnkHashes2 = 0;
     }
 
     char* arr460 = ((char*)this->phonemeTargets.data);
@@ -1430,9 +1430,9 @@ void TESRace::ClearData() {
     *(void**)((char*)this + offsetof(TESRace, faceRelatedData[1])) = nullptr;
     this->morphRace = nullptr;
 
-    char* arr280 = ((char*)this->unk280.unkHashes);
+    char* arr280 = ((char*)this->maleDecapitateArmorModels.unkHashes);
     if (arr280) {
-        uint32_t n = this->unk280.numUnkHashes2;
+        uint32_t n = this->maleDecapitateArmorModels.numUnkHashes2;
         if (n) {
             uint64_t i = n;
             do {
@@ -1441,13 +1441,13 @@ void TESRace::ClearData() {
                 --i;
             } while (i);
         }
-        BSTArrayHeapAllocator_Deallocate((void**)&this->unk280);
-        this->unk280.numUnkHashes2 = 0;
+        BSTArrayHeapAllocator_Deallocate((void**)&this->maleDecapitateArmorModels);
+        this->maleDecapitateArmorModels.numUnkHashes2 = 0;
     }
 
-    char* arr298 = ((char*)this->unk298.unkHashes);
+    char* arr298 = ((char*)this->femaleDecapitateArmorModels.unkHashes);
     if (arr298) {
-        uint32_t n = this->unk298.numUnkHashes2;
+        uint32_t n = this->femaleDecapitateArmorModels.numUnkHashes2;
         if (n) {
             uint64_t i = n;
             do {
@@ -1456,14 +1456,14 @@ void TESRace::ClearData() {
                 --i;
             } while (i);
         }
-        BSTArrayHeapAllocator_Deallocate((void**)&this->unk298);
-        this->unk298.numUnkHashes2 = 0;
+        BSTArrayHeapAllocator_Deallocate((void**)&this->femaleDecapitateArmorModels);
+        this->femaleDecapitateArmorModels.numUnkHashes2 = 0;
     }
 
-    ReleaseRef_1403e3b30(*(RefObj_1403e3b30**)&this->unk2B0);
-    ReleaseRef_1403e3b30(*(RefObj_1403e3b30**)&this->unk2B8);
-    ReleaseRef_1403e3b30(*(RefObj_1403e3b30**)&this->unk2C0);
-    ReleaseRef_1403e3b30(*(RefObj_1403e3b30**)&this->unk2C8);
+    ReleaseRef_1403e3b30(*(RefObj_1403e3b30**)&this->maleDecapitateMorphNode0);
+    ReleaseRef_1403e3b30(*(RefObj_1403e3b30**)&this->maleDecapitateMorphNode1);
+    ReleaseRef_1403e3b30(*(RefObj_1403e3b30**)&this->femaleDecapitateMorphNode0);
+    ReleaseRef_1403e3b30(*(RefObj_1403e3b30**)&this->femaleDecapitateMorphNode1);
 }
 
 // sub_1403e5930  name: TESRace::InitItemImpl  // src: COMMONLIB (vtable slot 0x13: void InitItemImpl() override)
@@ -1605,23 +1605,23 @@ void TESRace::InitItemImpl() {
         }
     }
 
-    unsigned int v34 = this->unk448.numUnkHashes2;
+    unsigned int v34 = this->movementTypeOverrides.numUnkHashes2;
     for (unsigned int i = 0; i < v34; ++i) {
         size_t off = (size_t)i * 0x38;
-        formId = *(unsigned int*)((char*)this->unk448.unkHashes + off);
+        formId = *(unsigned int*)((char*)this->movementTypeOverrides.unkHashes + off);
         void* ctx = TESForm_GetFile(this, -1);
         TESForm_AddCompileIndex(&formId, (long long)ctx);
         TESForm* f = TESForm_GetFormByNumericID(formId);
         if (f && f->formType == 0x7f) {
-            *(void**)((char*)this->unk448.unkHashes + off) = f;
+            *(void**)((char*)this->movementTypeOverrides.unkHashes + off) = f;
         } else {
-            unsigned int curSize = this->unk448.numUnkHashes2;
+            unsigned int curSize = this->movementTypeOverrides.numUnkHashes2;
             unsigned int rem = curSize - i - 1;
             unsigned int cnt = 1;
             if (rem < 1)
                 cnt = rem;
-            BSTArrayBase_MoveItems((char*)&this->unk448.numUnkHashes2, (char*)this->unk448.unkHashes, i, curSize - cnt, cnt, 0x38);
-            --this->unk448.numUnkHashes2;
+            BSTArrayBase_MoveItems((char*)&this->movementTypeOverrides.numUnkHashes2, (char*)this->movementTypeOverrides.unkHashes, i, curSize - cnt, cnt, 0x38);
+            --this->movementTypeOverrides.numUnkHashes2;
             --i;
             --v34;
         }
@@ -1728,10 +1728,10 @@ bool TESRace::GetMovementTypeDataForMovementType(BGSMovementType* rec /* src: GU
         ((Struct_1403e6280_out*)out)->unk3C = *(unsigned int*)&rec->movementTypeData.rotationSpeed;
         unsigned index = 0;  // src: GUESS (medium)
         unsigned char found = 0;  // src: GUESS (medium)
-        if (this->unk448.numUnkHashes2) {
+        if (this->movementTypeOverrides.numUnkHashes2) {
             while (!found) {
                 long long entryOffset = 0x38LL * index;  // src: GUESS (medium) 0x38-byte table entries
-                char* table = (char*)this->unk448.unkHashes;  // src: GUESS (medium)
+                char* table = (char*)this->movementTypeOverrides.unkHashes;  // src: GUESS (medium)
                 // find the override entry whose first pointer matches rec
                 if (*(char**)(table + entryOffset) == (char*)rec) {
                     Struct_1403e6280_entry* entry = (Struct_1403e6280_entry*)(table + entryOffset);  // src: GUESS (medium)
@@ -1748,7 +1748,7 @@ bool TESRace::GetMovementTypeDataForMovementType(BGSMovementType* rec /* src: GU
                     found = 1;
                 }
                 ++index;
-                if (index >= this->unk448.numUnkHashes2)
+                if (index >= this->movementTypeOverrides.numUnkHashes2)
                     break;
             }
         }
@@ -1777,11 +1777,11 @@ bool TESRace::AddDefaultHeadPart(BGSMovementType* key /* src: GUESS (medium) */,
     SKD_FN(1403e6390);
     bool hasKey = key != 0;  // src: GUESS (high) returned as the result
     if (!key) return hasKey;
-    unsigned count = this->unk448.numUnkHashes2;  // src: GUESS (medium) entry count
+    unsigned count = this->movementTypeOverrides.numUnkHashes2;  // src: GUESS (medium) entry count
     bool found = false;  // src: GUESS (medium) set once key is matched in the table
     for (unsigned idx = 0; idx < count;) {  // src: GUESS (medium) table index
         if (found) return hasKey;
-        Struct_1403e6390_entry* entry = &((Struct_1403e6390_entry*)this->unk448.unkHashes)[(unsigned long long)idx];  // src: GUESS (medium) table entry
+        Struct_1403e6390_entry* entry = &((Struct_1403e6390_entry*)this->movementTypeOverrides.unkHashes)[(unsigned long long)idx];  // src: GUESS (medium) table entry
         if ((char*)entry->unk00 == (char*)key) {
             copy40((char*)out, (char*)&entry->unk08);
             out->unk28 = entry->unk30;
@@ -1879,7 +1879,7 @@ void TESRace::LoadArmorAddonMorphNodes(int slotIndex /* src: GUESS (medium) */) 
         }
 
         if (node1.p) {
-            volatile signed __int32** morph1Slot = (volatile signed __int32**)((char*)&this->unk2B8 + idx * 0x10);  // src: GUESS (medium)
+            volatile signed __int32** morph1Slot = (volatile signed __int32**)((char*)&this->maleDecapitateMorphNode1 + idx * 0x10);  // src: GUESS (medium)
             if (!*morph1Slot) {
                 Node_1403e7930* nd = new Node_1403e7930();  // src: GUESS (medium)
                 NiPointer_BipedAnim_MorphNode_assign(morph1Slot, (volatile signed __int32*)nd);

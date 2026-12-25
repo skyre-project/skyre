@@ -64,7 +64,7 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 unsigned long long* SkyrimScript___A0xa72c052e__DamageObjectFunctor::DamageObject(unsigned long long* out /* src: GUESS (medium) */) {
     SKD_FN(140a42590);
     char* handleObj = 0;  // src: GUESS (medium)
-    BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)&this->unk10[0], &handleObj);
+    BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)&this->targetHandle[0], &handleObj);
     HandleRel ref;  // src: GUESS (low)
     ref.p = handleObj;
     if (ref.p) {
@@ -75,7 +75,7 @@ unsigned long long* SkyrimScript___A0xa72c052e__DamageObjectFunctor::DamageObjec
         }
     } else {
         // Handle resolved to None: log the error through the owner's message slot.
-        BSScript__IVirtualMachine* target = (BSScript__IVirtualMachine*)this->unk18;  // src: GUESS (medium)
+        BSScript__IVirtualMachine* target = (BSScript__IVirtualMachine*)this->virtualMachine;  // src: GUESS (medium)
         target->PostErrorToLogger_2("Cannot damage a None object", this->stackID, 2);
     }
     Opaque_140a42590_srcObj* srcObj = (Opaque_140a42590_srcObj*)BSScript_GetNoneVariable();  // src: GUESS (low)
@@ -93,7 +93,7 @@ bool SkyrimScript___A0xa72c052e__DamageObjectFunctor::Evaluate(void* other /* sr
     SKD_FN(140a42690);
     if (!((SkyrimScript__DelayFunctor*)this)->Save(other))
         return false;
-    if (!sub_1409d1ad0(other, &this->unk10[0]))
+    if (!sub_1409d1ad0(other, &this->targetHandle[0]))
         return false;
     if (BinaryWriter_WriteFloat(other, this->damage) != 0)
         return false;
@@ -107,7 +107,7 @@ unsigned int SkyrimScript___A0xa72c052e__DamageObjectFunctor::Load(void* reader_
     SKD_FN(140a426f0);
     bool ok;  // src: GUESS (medium)
     float value;  // src: GUESS (medium)
-    if (((SkyrimScript__DelayFunctor*)this)->ReadFormID(reader) && SkyrimScript_LoadObjectReferenceHandle(reader, &this->unk10[0]) && !((int (*)(void*, int, float*))(*(const BSStorage_vtbl**)reader)->Read)(reader, 4, &value)) {
+    if (((SkyrimScript__DelayFunctor*)this)->ReadFormID(reader) && SkyrimScript_LoadObjectReferenceHandle(reader, &this->targetHandle[0]) && !((int (*)(void*, int, float*))(*(const BSStorage_vtbl**)reader)->Read)(reader, 4, &value)) {
         this->damage = value;
         // swap to big-endian when the source flag is set
         if (reader->swapBytes)
@@ -116,12 +116,12 @@ unsigned int SkyrimScript___A0xa72c052e__DamageObjectFunctor::Load(void* reader_
     } else {
         ok = false;
     }
-    Struct_140a426f0_oldRef* oldRef = (Struct_140a426f0_oldRef*)this->unk18;  // src: GUESS (medium)
+    Struct_140a426f0_oldRef* oldRef = (Struct_140a426f0_oldRef*)this->virtualMachine;  // src: GUESS (medium)
     Struct_140a426f0_newRef* newRef = (Struct_140a426f0_newRef*)*(char**)(*(char**)GameVM_pInstance + 0x210);  // src: GUESS (medium)
     if ((char*)newRef != (char*)oldRef) {
         if (newRef)
             _InterlockedIncrement((volatile long*)&newRef->unk08);
-        this->unk18 = newRef;
+        this->virtualMachine = newRef;
         if (oldRef && _InterlockedExchangeAdd((volatile long*)&oldRef->unk08, -1) == 1)
             ((PolymorphicObject*)oldRef)->DeletingDtor(1);
     }
@@ -131,7 +131,7 @@ unsigned int SkyrimScript___A0xa72c052e__DamageObjectFunctor::Load(void* reader_
 // sub_140a50160  name: SkyrimScript::`anonymous namespace'::DamageObjectFunctor::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of SkyrimScript::DelayFunctor; the LE vtable of the class has the same number of slots and this function there; 8 of 8 other sourced functions in this slot have the name)
 SkyrimScript___A0xa72c052e__DamageObjectFunctor* SkyrimScript___A0xa72c052e__DamageObjectFunctor::Destruct_140a50160(char flags /* src: GUESS (low) */) {
     SKD_FN(140a50160);
-    BSScript__IVirtualMachine* held = (BSScript__IVirtualMachine*)this->unk18;  // src: GUESS (medium) held object at +0x18
+    BSScript__IVirtualMachine* held = (BSScript__IVirtualMachine*)this->virtualMachine;  // src: GUESS (medium) held object at +0x18
     // Drop the reference; release the object's vtable slot 0 when this was the last one.
     if (held && _InterlockedExchangeAdd((volatile long*)&held->_refCount, -1) == 1)
         ((void (*)(void*, int))(*(const BSScript__IVirtualMachine_vtbl**)held)->__vecDelDtor)(held, 1);

@@ -32,13 +32,13 @@ struct _A0x3b6c7024__MemoryManagerFileFactory : public IMemoryManagerFileFactory
 
     // flat union member was: const _A0x3b6c7024__MemoryManagerFileFactory_vtbl* vtbl; // classhdr: vtable access
 
-    void* unk08;                              // 08
+    void* singletonFile;                      // 08  // src: GUESS (confidence: medium) (embedded MemoryManagerFile constructed in place and handed to the opener)
     uint8_t unk10[16];                        // 10  std::uint8_t [0x10]
-    uint32_t unk20;                           // 20  std::uint32_t
+    uint32_t isFileInUse;                     // 20  std::uint32_t  // src: GUESS (confidence: medium) (atomically claimed when the embedded file is handed out and reset on release)
     unsigned char _pad_24[0x4];
 };
 
 static_assert(sizeof(_A0x3b6c7024__MemoryManagerFileFactory) == 0x28, "_A0x3b6c7024__MemoryManagerFileFactory layout");
-static_assert(offsetof(_A0x3b6c7024__MemoryManagerFileFactory, unk08) == 0x08, "_A0x3b6c7024__MemoryManagerFileFactory layout");
+static_assert(offsetof(_A0x3b6c7024__MemoryManagerFileFactory, singletonFile) == 0x08, "_A0x3b6c7024__MemoryManagerFileFactory layout");
 static_assert(offsetof(_A0x3b6c7024__MemoryManagerFileFactory, unk10) == 0x10, "_A0x3b6c7024__MemoryManagerFileFactory layout");
-static_assert(offsetof(_A0x3b6c7024__MemoryManagerFileFactory, unk20) == 0x20, "_A0x3b6c7024__MemoryManagerFileFactory layout");
+static_assert(offsetof(_A0x3b6c7024__MemoryManagerFileFactory, isFileInUse) == 0x20, "_A0x3b6c7024__MemoryManagerFileFactory layout");

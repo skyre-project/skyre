@@ -14,7 +14,7 @@ AttackAnimationArrayMap* AttackAnimationArrayMap::DeletingDtor(char flags /* src
     *(void**)this = NiRefObject_vftable;
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
     // sub_1403eb360 is AttackAnimationArrayMap::Clear, run on the member at +0x18 before freeing.
-    AttackAnimationArrayMap_Clear(&this->unk18[0]);  // src: GUESS (low)
+    AttackAnimationArrayMap_Clear(&this->animationArrays[0]);  // src: GUESS (low)
     if ((flags & 1) != 0)
         operator_delete_sized(this, 0x40);
     return this;  // src: GUESS (low)

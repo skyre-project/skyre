@@ -68,7 +68,7 @@ extern "C" unsigned long DAT_14325a844;
 // Recursive-lock guarded: acquire a1->0x20 lock, register a2 in a1's array if a2 is in list, release.
 void bhkWorld__bhkConstraintProjector::AddConstraint(hkpConstraintInstance* constraint /* src: GUESS (medium) */) {
     SKD_FN(141050610);
-    RecLock* lock = (RecLock*)this->unk20;  // src: GUESS (medium)
+    RecLock* lock = (RecLock*)this->constraintsLock;  // src: GUESS (medium)
     Rel rel = {lock};  // src: GUESS (medium) (RAII guard releasing lock on scope exit)
     if (lock) {
         unsigned threadId = GetCurrentThreadId();  // src: GUESS (high)
@@ -105,8 +105,8 @@ void bhkWorld__bhkConstraintProjector::AddConstraint(hkpConstraintInstance* cons
             while (cur && (char*)cur != bhkGroupConstraint_ms_RTTI)
                 cur = (Struct_141050610_cur*)cur->unk08;
             if ((char*)cur == bhkGroupConstraint_ms_RTTI) {
-                ArrData* arr = (ArrData*)&this->unk08;  // src: GUESS (medium)
-                int count = this->unk10;  // src: GUESS (medium)
+                ArrData* arr = (ArrData*)&this->constraints;  // src: GUESS (medium)
+                int count = this->constraintCount;  // src: GUESS (medium)
                 bool found = false;  // src: GUESS (medium)
                 if (count > 0) {
                     for (int idx = 0; idx < count; ++idx) {  // src: GUESS (medium)
@@ -117,12 +117,12 @@ void bhkWorld__bhkConstraintProjector::AddConstraint(hkpConstraintInstance* cons
                     }
                 }
                 if (!found) {
-                    if (count == (int)(this->unk14 & 0x3fffffff)) {
+                    if (count == (int)(this->constraintCapacityAndFlags & 0x3fffffff)) {
                         hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, arr, 8);
-                        count = this->unk10;
+                        count = this->constraintCount;
                     }
                     arr->data[count] = constraint;
-                    ++this->unk10;
+                    ++this->constraintCount;
                     constraint->AddReference();
                 }
             }

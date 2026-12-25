@@ -32,7 +32,7 @@ struct ExtraLinkedRef : public BSExtraData {
     // flat union member was: const ExtraLinkedRef_vtbl* vtbl;              // classhdr: vtable access
 
     clib::BV_ExtraLinkedRef_linkedRefs linkedRefs; // 10  BSTSmallArray<LinkedRef> (view: our accesses)
-    uint32_t unk28;                           // 28  std::uint32_t
+    uint32_t linkedRefCount;                  // 28  std::uint32_t  // src: GUESS (confidence: high) (size of the linkedRefs array, compared first in IsNotEqual)
     unsigned char _pad_2C[0x4];
 
     // ---- class methods (classhdr.py) ----
@@ -42,4 +42,4 @@ struct ExtraLinkedRef : public BSExtraData {
 static_assert(sizeof(ExtraLinkedRef) == 0x30, "ExtraLinkedRef layout");
 static_assert(offsetof(ExtraLinkedRef, next) == 0x08, "ExtraLinkedRef layout");
 static_assert(offsetof(ExtraLinkedRef, linkedRefs) == 0x10, "ExtraLinkedRef layout");
-static_assert(offsetof(ExtraLinkedRef, unk28) == 0x28, "ExtraLinkedRef layout");
+static_assert(offsetof(ExtraLinkedRef, linkedRefCount) == 0x28, "ExtraLinkedRef layout");

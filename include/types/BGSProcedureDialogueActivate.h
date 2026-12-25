@@ -75,6 +75,6 @@ struct BGSProcedureDialogueActivate : public BGSProcedureTyped {
 
 static_assert(sizeof(BGSProcedureDialogueActivate) == 0x38, "BGSProcedureDialogueActivate layout");
 static_assert(offsetof(BGSProcedureDialogueActivate, parameters) == 0x08, "BGSProcedureDialogueActivate layout");
-static_assert(offsetof(BGSProcedureDialogueActivate, unk20) == 0x20, "BGSProcedureDialogueActivate layout");
+static_assert(offsetof(BGSProcedureDialogueActivate, parametersArePointers) == 0x20, "BGSProcedureDialogueActivate layout");
 static_assert(offsetof(BGSProcedureDialogueActivate, flags) == 0x28, "BGSProcedureDialogueActivate layout");
 static_assert(offsetof(BGSProcedureDialogueActivate, flagOverrides) == 0x30, "BGSProcedureDialogueActivate layout");

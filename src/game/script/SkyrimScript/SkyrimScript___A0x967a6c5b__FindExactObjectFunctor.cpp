@@ -28,8 +28,8 @@ unsigned int SkyrimScript___A0x967a6c5b__FindExactObjectFunctor::sub_1409c0b50(c
         _InterlockedIncrement(handleBlock);
     }
     char* newTarget = oldBlock->name.data;  // src: GUESS (medium)
-    targetChanged = (newTarget != (char*)(*(void**)&this->unk08));
-    this->unk10 = (newTarget == (char*)(*(void**)&this->unk08));
+    targetChanged = (newTarget != (char*)(*(void**)&this->scriptName));
+    this->unk10 = (newTarget == (char*)(*(void**)&this->scriptName));
     // drop our reference on the old block; free it when this was the last one
     if (_InterlockedExchangeAdd((volatile long*)oldBlock, -1) == 1) {
         oldBlock->Destruct_141491e00();
@@ -43,7 +43,7 @@ unsigned int SkyrimScript___A0x967a6c5b__FindExactObjectFunctor::sub_1409c0b50(c
 SkyrimScript___A0x967a6c5b__FindExactObjectFunctor* SkyrimScript___A0x967a6c5b__FindExactObjectFunctor::Destruct_1409c0c00(char flags /* src: GUESS (medium) */) {
     SKD_FN(1409c0c00);
     // this+8 is a BSFixedString member; sub_140eb1100 is BSFixedString::Release
-    BSFixedString_Release(&this->unk08);
+    BSFixedString_Release(&this->scriptName);
     BSScript_IForEachScriptObjectFunctor_dtor(this);  // src: GUESS (low)
     if ((flags & 1) != 0)
         ((void (*)(void*, int))operator_delete_sized)(this, 0x18);

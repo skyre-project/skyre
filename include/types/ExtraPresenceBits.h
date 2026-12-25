@@ -12,7 +12,7 @@
 
 struct ExtraPresenceBits {
     unsigned char _pad_0[0x5];
-    uint8_t unk05;                            // 05  std::uint8_t
+    uint8_t presenceBits40To47;               // 05  std::uint8_t  // src: GUESS (confidence: medium) (bits 5 and 6 answer the leveled creature and leveled item queries)
     uint8_t unk06;                            // 06  std::uint8_t  // src: SHAPE (gap member: 1 accesses in 1 functions, width from our code; no class evidence)
     uint8_t unk07;                            // 07  std::uint8_t
     unsigned char _pad_8[0x7];
@@ -20,14 +20,14 @@ struct ExtraPresenceBits {
     unsigned char _pad_10[0x2];
     uint8_t unk12;                            // 12  std::uint8_t
     unsigned char _pad_13[0x3];
-    uint8_t unk16;                            // 16  std::uint8_t
+    uint8_t presenceBits176To183;             // 16  std::uint8_t  // src: GUESS (confidence: medium) (bit 3 guards the lookup of extra data type 0xb3)
     unsigned char _pad_17[0x1];
 };
 
 static_assert(sizeof(ExtraPresenceBits) == 0x18, "ExtraPresenceBits layout");
-static_assert(offsetof(ExtraPresenceBits, unk05) == 0x05, "ExtraPresenceBits layout");
+static_assert(offsetof(ExtraPresenceBits, presenceBits40To47) == 0x05, "ExtraPresenceBits layout");
 static_assert(offsetof(ExtraPresenceBits, unk06) == 0x06, "ExtraPresenceBits layout");
 static_assert(offsetof(ExtraPresenceBits, unk07) == 0x07, "ExtraPresenceBits layout");
 static_assert(offsetof(ExtraPresenceBits, unk0F) == 0x0F, "ExtraPresenceBits layout");
 static_assert(offsetof(ExtraPresenceBits, unk12) == 0x12, "ExtraPresenceBits layout");
-static_assert(offsetof(ExtraPresenceBits, unk16) == 0x16, "ExtraPresenceBits layout");
+static_assert(offsetof(ExtraPresenceBits, presenceBits176To183) == 0x16, "ExtraPresenceBits layout");

@@ -14,7 +14,7 @@ struct BSPlatform__BSUserContentSearcherAgent {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~BSPlatform__BSUserContentSearcherAgent(); // slot 000 (no vtable struct)
 
-    void* unk08;                              // 08
+    void* bethesdaPlatform;                   // 08  // src: GUESS (confidence: high) (checked with BSBethesdaPlatform::IsAvailable before every request)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD long long ListSubscribedContent(char* src /* src: GUESS (low) */); // sub_14132b310
@@ -33,4 +33,4 @@ struct BSPlatform__BSUserContentSearcherAgent {
 };
 
 static_assert(sizeof(BSPlatform__BSUserContentSearcherAgent) == 0x10, "BSPlatform__BSUserContentSearcherAgent layout");
-static_assert(offsetof(BSPlatform__BSUserContentSearcherAgent, unk08) == 0x08, "BSPlatform__BSUserContentSearcherAgent layout");
+static_assert(offsetof(BSPlatform__BSUserContentSearcherAgent, bethesdaPlatform) == 0x08, "BSPlatform__BSUserContentSearcherAgent layout");

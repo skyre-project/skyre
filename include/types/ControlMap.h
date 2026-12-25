@@ -32,7 +32,7 @@ struct ControlMap {
     bool ignoreActivateDisabledEvents;        // 122
     uint8_t pad123;                           // 123  std::uint8_t
     uint32_t gamePadMapType;                  // 124  REX::TEnumSet<PC_GAMEPAD_TYPE, std::uint32_t>
-    uint8_t unk128;                           // 128  std::uint8_t
+    uint8_t textInputCount;                   // 128  std::uint8_t  // src: GUESS (confidence: high) (counted up and down by SetTextEntryMode; typed characters are forwarded while it is above 0)
     unsigned char _pad_129[0x7];
 
     // ---- class methods (classhdr.py) ----
@@ -73,4 +73,4 @@ static_assert(offsetof(ControlMap, ignoreKeyboardMouse) == 0x121, "ControlMap la
 static_assert(offsetof(ControlMap, ignoreActivateDisabledEvents) == 0x122, "ControlMap layout");
 static_assert(offsetof(ControlMap, pad123) == 0x123, "ControlMap layout");
 static_assert(offsetof(ControlMap, gamePadMapType) == 0x124, "ControlMap layout");
-static_assert(offsetof(ControlMap, unk128) == 0x128, "ControlMap layout");
+static_assert(offsetof(ControlMap, textInputCount) == 0x128, "ControlMap layout");

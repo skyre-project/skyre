@@ -16,6 +16,6 @@ void BGSAcousticSpaceListener::QueueRemoval(s64* handleSlot /* src: GUESS (mediu
         unsigned outHandle;  // src: GUESS (low) (out-param of the lookup)
         unsigned* resolved = handle->GetHandle(&outHandle);  // src: GUESS (medium) (result of the handle lookup)
         char unused;  // src: GUESS (low) (out-param the callee writes, never read here)
-        BSScatterTable_Insert_f6640((char*)SCATTER_BODY(&this->unk20), resolved, &flags, &unused);
+        BSScatterTable_Insert_f6640((char*)SCATTER_BODY(&this->pendingRemovals), resolved, &flags, &unused);
     }
 }

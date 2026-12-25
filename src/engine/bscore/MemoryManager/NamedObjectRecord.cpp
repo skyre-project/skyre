@@ -159,9 +159,9 @@ NamedObjectRecord* NamedObjectRecord::operator=(NamedObjectRecord* rhs /* src: G
     }
     {
         const char* s = str_141b58020;
-        if (rhsBase->unk60)
-            s = (const char*)rhsBase->unk60;
-        BSString_Set_0d710(&this->unk60, s, 0);  // src: GUESS (low)
+        if (rhsBase->name)
+            s = (const char*)rhsBase->name;
+        BSString_Set_0d710(&this->name, s, 0);  // src: GUESS (low)
     }
     this->handle = rhsBase->handle;
     {

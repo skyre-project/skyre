@@ -21,7 +21,7 @@ struct BSShaderPassData {
     int8_t unk1E;                             // 1E  std::int8_t
     uint8_t flags;                            // 1F  std::uint8_t  // src: GUESS (confidence: medium) +0x1F (old: unk1F)
     unsigned char _pad_20[0x18];
-    void* unk38;                              // 38
+    void* lights;                             // 38  // src: GUESS (confidence: high) (returned by BSRenderPass::QLights when the pass has lights; [0] is read as the sun light)
 };
 
 static_assert(sizeof(BSShaderPassData) == 0x40, "BSShaderPassData layout");
@@ -31,4 +31,4 @@ static_assert(offsetof(BSShaderPassData, unk18) == 0x18, "BSShaderPassData layou
 static_assert(offsetof(BSShaderPassData, unk1C) == 0x1C, "BSShaderPassData layout");
 static_assert(offsetof(BSShaderPassData, unk1E) == 0x1E, "BSShaderPassData layout");
 static_assert(offsetof(BSShaderPassData, flags) == 0x1F, "BSShaderPassData layout");
-static_assert(offsetof(BSShaderPassData, unk38) == 0x38, "BSShaderPassData layout");
+static_assert(offsetof(BSShaderPassData, lights) == 0x38, "BSShaderPassData layout");

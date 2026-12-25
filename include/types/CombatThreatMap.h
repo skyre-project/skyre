@@ -29,7 +29,7 @@ struct CombatThreatMap {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x4];                // 08
+    unsigned char threats[0x4];              // 08  // src: GUESS (confidence: medium) (hash map keyed by form ID, popped in RemoveThreat and inserted into in AddThreat)
     uint32_t unk0C;                          // 0C
     unsigned char _pad_10[0x8];
     void* unk18;                             // 18

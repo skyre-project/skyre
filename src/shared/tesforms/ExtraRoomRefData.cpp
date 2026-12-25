@@ -101,10 +101,10 @@ bool ExtraRoomRefData::IsNotEqual(BSExtraData* rhs /* src: GUESS (high) */) {
         if (!rhsData)
             return differs;  // src: GUESS (low)
         differs = true;
-    } else if (!rhsData || rhsData->unk20 != lhsData->unk20) {
+    } else if (!rhsData || rhsData->unk20 != lhsData->isMasterRoom) {
         differs = true;
     }
-    Struct_1401864f0_lhsNode* lhsNode = (Struct_1401864f0_lhsNode*)&lhsData->unk10;  // src: GUESS (medium)
+    Struct_1401864f0_lhsNode* lhsNode = (Struct_1401864f0_lhsNode*)&lhsData->linkedRooms;  // src: GUESS (medium)
     Struct_1401864f0_rhsNode* rhsNode = (Struct_1401864f0_rhsNode*)&rhsData->unk10;  // src: GUESS (medium)
     if ((lhsNode == 0) != (rhsNode == 0))
         return true;
@@ -119,7 +119,7 @@ bool ExtraRoomRefData::IsNotEqual(BSExtraData* rhs /* src: GUESS (high) */) {
         if (differs)
             return differs;  // src: GUESS (low)
     }
-    if (lhsData->unk28 != rhsData->unk28)
+    if (lhsData->lightingTemplate != rhsData->unk28)
         return true;
-    return lhsData->unk30 != rhsData->unk30;
+    return lhsData->imageSpace != rhsData->unk30;
 }

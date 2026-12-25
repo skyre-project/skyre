@@ -18,15 +18,15 @@ struct CombatPathDestinationRef {
     SKD_METHOD void SetupRequest(int* owner /* src: GUESS (low) */); // sub_1408dbda0
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    uint32_t unk00;                          // 00
+    uint32_t targetHandle;                   // 00  // src: GUESS (confidence: high) (set from the target's handle and compared with the current combat target)
     unsigned char _pad_4[0x4];
-    float unk08;                             // 08
-    float unk0C;                             // 0C
-    float unk10;                             // 10
+    float locationX;                         // 08  // src: GUESS (confidence: high) (first float of the world location, loaded and distance-tested as a BGSWorldLocation)
+    float locationY;                         // 0C  // src: GUESS (confidence: high) (second coordinate of the stored world location)
+    float locationZ;                         // 10  // src: GUESS (confidence: high) (third coordinate of the stored world location)
     unsigned char _pad_14[0x4];
-    void* unk18;                             // 18
-    float unk20;                             // 20
-    float unk24;                             // 24
+    void* locationSpace;                     // 18  // src: GUESS (confidence: high) (cell or worldspace pointer of the stored world location)
+    float destinationRadius;                 // 20  // src: GUESS (confidence: high) (set from the constructor's radius argument)
+    float updateStartTime;                   // 24  // src: GUESS (confidence: medium) (start of an AITimer, set to the current timer value when the location is refreshed)
     float unk28;                             // 28
 };
 static_assert(offsetof(CombatPathDestinationRef, unk28) == 0x28, "CombatPathDestinationRef layout");

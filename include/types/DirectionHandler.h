@@ -47,7 +47,7 @@ struct DirectionHandler : public MenuEventHandler {
     uint32_t currentRepeatCount;              // 20  std::uint32_t
     uint32_t longRepeatThresholdCount;        // 24  std::uint32_t
     bool repeatEnabled;                       // 28
-    bool unk29;                               // 29
+    bool isBlockedUntilRelease;               // 29  // src: GUESS (confidence: medium) (blocks ProcessButton; cleared by a frame in which no direction event arrives)
     uint8_t pad2A;                            // 2A  std::uint8_t
     unsigned char pad2B[0x5];                         // 2B  std::uint16_t
 
@@ -71,6 +71,6 @@ static_assert(offsetof(DirectionHandler, repeatTimer) == 0x1C, "DirectionHandler
 static_assert(offsetof(DirectionHandler, currentRepeatCount) == 0x20, "DirectionHandler layout");
 static_assert(offsetof(DirectionHandler, longRepeatThresholdCount) == 0x24, "DirectionHandler layout");
 static_assert(offsetof(DirectionHandler, repeatEnabled) == 0x28, "DirectionHandler layout");
-static_assert(offsetof(DirectionHandler, unk29) == 0x29, "DirectionHandler layout");
+static_assert(offsetof(DirectionHandler, isBlockedUntilRelease) == 0x29, "DirectionHandler layout");
 static_assert(offsetof(DirectionHandler, pad2A) == 0x2A, "DirectionHandler layout");
 static_assert(offsetof(DirectionHandler, pad2B) == 0x2B, "DirectionHandler layout");

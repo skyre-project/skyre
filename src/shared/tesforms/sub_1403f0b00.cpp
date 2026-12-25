@@ -12,23 +12,23 @@ typedef void (*cb_1403f0b00_t)(void*, void*);
 
 extern "C" void sub_1403f0b00(LinkedNodeListEntry* list /* src: GUESS (medium) */, cb_1403f0b00_t cb /* src: GUESS (medium) */, Opaque_1403f0b00_cbArg* cbArg /* src: GUESS (low) */) {
     try {
-        LinkedNodeListEntry* node = list->unk08;  // src: GUESS (medium)
+        LinkedNodeListEntry* node = list->next;  // src: GUESS (medium)
         if (node) {
             do {
                 // unlink the head node before handling it
-                void** nextSlot = (void**)&node->unk08;  // src: GUESS (medium)
+                void** nextSlot = (void**)&node->next;  // src: GUESS (medium)
                 node = (LinkedNodeListEntry*)*nextSlot;
                 *nextSlot = 0;
                 if (cb) {
-                    cb(list->unk08, cbArg);
+                    cb(list->next, cbArg);
                 } else {
-                    LinkedNodeListEntry* child = list->unk08;  // src: GUESS (medium)
+                    LinkedNodeListEntry* child = list->next;  // src: GUESS (medium)
                     if (child) {
                         sub_1403f0b00(child, 0, 0);
                         operator_delete_sized(child, 0x10);
                     }
                 }
-                list->unk08 = node;
+                list->next = node;
             } while (node);
             list->unk00 = 0;
         } else {

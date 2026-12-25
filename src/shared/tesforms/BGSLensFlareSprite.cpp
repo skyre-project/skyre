@@ -76,7 +76,7 @@ BGSLensFlareSprite* BGSLensFlareSprite::Construct() {
     this->unk2C = 0x3F800000;
     this->unk30 = 1;
     *(void**)&this->textureName = 0;
-    this->unk40 = 0;
+    this->texture = 0;
     // Vtable is set to the final class vtable only after the sub-object at +0x48 is built.
     self->unk00 = BGSLensFlareSprite_vftable;
     try {
@@ -100,7 +100,7 @@ void BGSLensFlareSprite::RefreshRenderData() {
 BGSLensFlareSprite* BGSLensFlareSprite::DeletingDtor(char flags /* src: GUESS (high) */) {
     SKD_FN(1402635c0);
     TESTexture_dtor_f2a20((TESTexture*)(&this->spriteTexture[0]));
-    NiRefObject* refObj = (NiRefObject*)this->unk40;  // src: GUESS (low)
+    NiRefObject* refObj = (NiRefObject*)this->texture;  // src: GUESS (low)
     if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) == 1)
         refObj->DeleteThis();
     BSFixedString_Release(&this->textureName);

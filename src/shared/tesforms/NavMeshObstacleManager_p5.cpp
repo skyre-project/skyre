@@ -77,7 +77,7 @@ char NavMeshObstacleManager::FindFirstObstacleFor3D(NiAVObject* self_1404d08b0, 
                 BGSCollisionLayer* layer = BGSCollisionLayer_LookupByFormID(layerIndex & 0x7F);  // src: GUESS (medium) layer lookup
                 if (layer) {
                     if ((layer->flags & 4) != 0) {
-                        out->unk10 = 0;
+                        out->obstacleArray = 0;
                         BSTSmartPointer_bhkRigidBody_assign(&out->rigidBody, refNodeBase);
                         NavMeshObstacleManager_UpdateObstacleData(out);
                         return 1;

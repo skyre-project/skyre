@@ -190,7 +190,7 @@ void ShadowSceneNode::ProcessQueuedLights(BSCullingProcess* camera /* src: GUESS
         MemoryTag tag(0x1D);
         this->UpdateQueuedLight(FindOrAddLight(this, light));
     });
-    ForEach(this->unk190, [&](BSLight* light) { this->UpdateQueuedLight(light); });
+    ForEach(this->lightQueueUpdate, [&](BSLight* light) { this->UpdateQueuedLight(light); });
     ForEach(this->lightQueueRemove, [&](BSLight* light) {
         BSLight* removed = light;
         _InterlockedIncrement((volatile long*)&light->_refCount);
@@ -204,7 +204,7 @@ void ShadowSceneNode::ProcessQueuedLights(BSCullingProcess* camera /* src: GUESS
         if (NiAVObject* const object = this->litGeometry.items[i]) TakeOutOfLight(this, object);
     ReleaseAll(this->lightQueueAdd);
     ReleaseAll(this->lightQueueRemove);
-    ReleaseAll(this->unk190);
+    ReleaseAll(this->lightQueueUpdate);
     ReleaseAll(this->objectList1);
     ReleaseAll(this->objectList2);
     ReleaseAll(this->litGeometry);

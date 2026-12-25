@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_140425e70_self) == 0x216, "Struct_140425e70_self lay
 extern "C" int DAT_1420a03d0;
 
 extern "C" char sub_140425e70(BSFaceGenAnimationData* self, float stepScale /* src: GUESS (low) */, long long unused /* src: GUESS (low) */, int* outHeading /* src: GUESS (medium) */, int* outPitch /* src: GUESS (medium) */) {
-    if (!self->isDead && ((Struct_140425e70_self*)self)->unk215 && self->unk1D0) {
+    if (!self->isDead && ((Struct_140425e70_self*)self)->unk215 && self->headTrackingEnabled) {
         float headingCur = *(float*)&self->headBaseHeading;  // src: GUESS (medium)
         float maxStep = stepScale * (*(float*)&self->headBaseBlendSpeed) * 0.5f;  // src: GUESS (medium)
         float headingDelta = (*(float*)&self->unk1E8) - headingCur;  // src: GUESS (medium)

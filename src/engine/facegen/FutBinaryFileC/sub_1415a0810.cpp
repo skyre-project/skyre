@@ -25,7 +25,7 @@ extern "C" bool sub_1415a0810(FutBinaryFileC* self, const Opaque_1415a0810_buffe
     }
     if (fwrite(buffer, size, count, stream) != count) {
         u64 tmp[4];  // src: GUESS (medium) (scratch buffer for error string)
-        u64* s = std_string_ctor_0cbc0(tmp, &self->unk08);  // src: GUESS (low) (error message handle)
+        u64* s = std_string_ctor_0cbc0(tmp, &self->fileName);  // src: GUESS (low) (error message handle)
         futSetLastError(6, s, nullptr, nullptr);
         ((void (*)(FutBinaryFileC*))(*(const FutBinaryFileC_vtbl**)(self))->close)(self);  // close on error
         return false;

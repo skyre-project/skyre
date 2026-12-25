@@ -74,7 +74,7 @@ struct TagScope_14155efa0 {
 void BSBatchRenderer::ClearGroupEntries() {
     SKD_FN(14155ee00);
     TagScope tag;  // src: GUESS (low) (RAII tag scope around the clear loop)
-    Struct_14155ee00_entry* entry = (Struct_14155ee00_entry*)*(char**)&this->unk48;  // src: GUESS (medium) (array base at +0x48, 0x10-byte entries)
+    Struct_14155ee00_entry* entry = (Struct_14155ee00_entry*)*(char**)&this->renderPassMapEntries;  // src: GUESS (medium) (array base at +0x48, 0x10-byte entries)
     int finalCount;  // src: GUESS (low) (value written to both count fields)
     if (entry) {
         int count = this->renderPassMap.unk0C;  // src: GUESS (medium) (entry count at +0x2c)

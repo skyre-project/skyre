@@ -56,7 +56,7 @@ static_assert(offsetof(BSXAudio2AudioListener, unk18) == 0x18, "BSXAudio2AudioLi
 static_assert(offsetof(BSXAudio2AudioListener, unk20) == 0x20, "BSXAudio2AudioListener layout");
 static_assert(offsetof(BSXAudio2AudioListener, unk28) == 0x28, "BSXAudio2AudioListener layout");
 static_assert(offsetof(BSXAudio2AudioListener, unk30) == 0x30, "BSXAudio2AudioListener layout");
-static_assert(offsetof(BSXAudio2AudioListener, unk38) == 0x38, "BSXAudio2AudioListener layout");
+static_assert(offsetof(BSXAudio2AudioListener, lastPositionTick) == 0x38, "BSXAudio2AudioListener layout");
 static_assert(offsetof(BSXAudio2AudioListener, unk3C) == 0x3C, "BSXAudio2AudioListener layout");
 static_assert(offsetof(BSXAudio2AudioListener, unk40) == 0x40, "BSXAudio2AudioListener layout");
 static_assert(offsetof(BSXAudio2AudioListener, unk48) == 0x48, "BSXAudio2AudioListener layout");

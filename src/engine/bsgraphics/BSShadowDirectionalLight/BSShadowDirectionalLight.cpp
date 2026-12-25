@@ -282,7 +282,7 @@ struct CullBase : Heap {
 struct Cull : CullBase {
     __forceinline Cull() {
         *(void**)this = vtbl_141868af8;  // BSGeometryListCullingProcess
-        ((BSGeometryListCullingProcess*)this)->unk301F8 = 0;
+        ((BSGeometryListCullingProcess*)this)->appendLightState = 0;
         BSCullingProcess_Reset((BSCullingProcess*)this);
         BSCullingProcess_ReserveObjectArray(this);
     }
@@ -501,11 +501,11 @@ __int64 BSShadowDirectionalLight::Destruct() {
 long long BSShadowDirectionalLight::TransformClipSpacePlanes(void* matrix1 /* src: GUESS (low) */, void* matrix2 /* src: GUESS (low) */) {
     SKD_FN(14157ea50);
     long long lastResult;  // src: GUESS (medium)
-    // unk0D0 is a one-shot flag: planes are transformed once per light
-    if (!this->unk0D0) {
+    // cullingPlanesTransformed is a one-shot flag: planes are transformed once per light
+    if (!this->cullingPlanesTransformed) {
         for (uint32_t shadowMapIndex = 0; shadowMapIndex < this->shadowMapCount; ++shadowMapIndex)  // src: GUESS (high)
             lastResult = TransformCullingPlanes(matrix1, matrix2, (char*)((Struct_14157ea50_data*)this->shadowMapDataList.data)->unk5C + 0xF0ULL * shadowMapIndex);  // src: GUESS (low)
-        this->unk0D0 = 1;
+        this->cullingPlanesTransformed = 1;
     }
     return lastResult;  // src: GUESS (low)
 }
@@ -558,7 +558,7 @@ void BSShadowDirectionalLight::Render(int* index /* src: GUESS (medium) */) {
         ((Struct_14157ebb0_data*)((char*)this->shadowMapDataList.data + recordOffset))->unk58 = secondIndex;
         ((BSShadowLight*)this)->RenderShadowMap(recordOffset + (char*)this->shadowMapDataList.data, (unsigned*)index, 0);
     }
-    if (this->unk558) {
+    if (this->hasFocusShadows) {
         for (lightIndex = 0; lightIndex < (unsigned int)g_ProcessPendingHandleQueue_BSTArrayBase; ++lightIndex) {
             zeroValue = 0;
             Struct_14157ebb0_record* record = (Struct_14157ebb0_record*)&((Struct_14157ebb0_unk160_el*)(&this->unk160[0]))[lightIndex];  // src: GUESS (medium)

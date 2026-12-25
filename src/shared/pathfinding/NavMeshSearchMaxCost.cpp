@@ -287,8 +287,8 @@ uint8_t NavMeshSearchMaxCost::BuildNodePath_1404f01e0(void* startPoint__p, Struc
     *(uint32_t*)&self->unk174 = startPoint->unk14;
     *(uint32_t*)&self->unk178 = startPoint->unk18;
 
-    if ((uint64_t)a4->unk08 != 0) {
-        a4->unk18 = 0;
+    if ((uint64_t)a4->nodes != 0) {
+        a4->nodeCount = 0;
     }
     Struct_1404f01e0* resultB = triOut;  // src: GUESS (low) (same pointer as triOut)
     if ((uint64_t)resultB->unk08 != 0) {

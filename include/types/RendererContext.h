@@ -15,7 +15,7 @@ struct RendererContext {
     void* unk08;                              // 08
     unsigned char _pad_10[0x1C];
     uint32_t unk2C;                           // 2C  std::uint32_t
-    char unk30;                               // 30
+    char wantsFullScreen;                     // 30  // src: GUESS (confidence: high) (when set and the window is in front but windowed, ResetWindow switches to full screen)
     char unk31;                               // 31
     unsigned char _pad_32[0x2];
     char unk34;                               // 34
@@ -27,7 +27,7 @@ struct RendererContext {
     unsigned char _pad_60[0x8];
     int32_t unk68;                            // 68  std::int32_t
     int32_t unk6C;                            // 6C  std::int32_t
-    void* unk70;                              // 70
+    void* swapChain;                          // 70  // src: GUESS (confidence: high) (GetDesc, GetFullscreenState and SetFullscreenState are called on it)
     unsigned char _pad_78[0x10];
     void* unk88;                              // 88
     void* unk90;                              // 90
@@ -45,7 +45,7 @@ struct RendererContext {
 static_assert(sizeof(RendererContext) == 0x2020, "RendererContext layout");
 static_assert(offsetof(RendererContext, unk08) == 0x08, "RendererContext layout");
 static_assert(offsetof(RendererContext, unk2C) == 0x2C, "RendererContext layout");
-static_assert(offsetof(RendererContext, unk30) == 0x30, "RendererContext layout");
+static_assert(offsetof(RendererContext, wantsFullScreen) == 0x30, "RendererContext layout");
 static_assert(offsetof(RendererContext, unk31) == 0x31, "RendererContext layout");
 static_assert(offsetof(RendererContext, unk34) == 0x34, "RendererContext layout");
 static_assert(offsetof(RendererContext, unk38) == 0x38, "RendererContext layout");
@@ -53,7 +53,7 @@ static_assert(offsetof(RendererContext, unk3C) == 0x3C, "RendererContext layout"
 static_assert(offsetof(RendererContext, unk58) == 0x58, "RendererContext layout");
 static_assert(offsetof(RendererContext, unk68) == 0x68, "RendererContext layout");
 static_assert(offsetof(RendererContext, unk6C) == 0x6C, "RendererContext layout");
-static_assert(offsetof(RendererContext, unk70) == 0x70, "RendererContext layout");
+static_assert(offsetof(RendererContext, swapChain) == 0x70, "RendererContext layout");
 static_assert(offsetof(RendererContext, unk88) == 0x88, "RendererContext layout");
 static_assert(offsetof(RendererContext, unk90) == 0x90, "RendererContext layout");
 static_assert(offsetof(RendererContext, unkA0) == 0xA0, "RendererContext layout");

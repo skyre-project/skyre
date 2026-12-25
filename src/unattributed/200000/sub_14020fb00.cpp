@@ -119,7 +119,7 @@ extern "C" char sub_14020fb00(DirTreeNode* tree /* src: GUESS (high) */, char* p
             if (inserted) goto done;
             inserted = DirectoryTree_InsertLeafSplitCascade((long long*)tree, path, leaf, entry, slotCopy, parentLevel);  // src: GUESS (low)
         } else {
-            long long pool = tree->unk00;  // src: GUESS (medium)
+            long long pool = tree->nodePool;  // src: GUESS (medium)
             splitAux = 0;
             sibAux = 0;
             if (BTree_AllocateNodeBlock(pool, (void**)&sibAux, &splitAux)) {

@@ -14,7 +14,7 @@ struct TrapListenerNode {
     unsigned char _pad_0[0x10];
     TrapListenerNode* next;                   // 10  // src: GUESS (confidence: medium) +0x10 (old: unk10)
     unsigned char _pad_18[0x8];
-    int32_t unk20;                            // 20  std::int32_t
+    int32_t trapId;                           // 20  std::int32_t  // src: GUESS (confidence: medium) (key that UnregisterTrap and FindByKey match while walking the list)
     unsigned char _pad_24[0x4];
     void* unk28;                              // 28
     int32_t unk30;                            // 30  std::int32_t
@@ -28,7 +28,7 @@ struct TrapListenerNode {
 
 static_assert(sizeof(TrapListenerNode) == 0x58, "TrapListenerNode layout");
 static_assert(offsetof(TrapListenerNode, next) == 0x10, "TrapListenerNode layout");
-static_assert(offsetof(TrapListenerNode, unk20) == 0x20, "TrapListenerNode layout");
+static_assert(offsetof(TrapListenerNode, trapId) == 0x20, "TrapListenerNode layout");
 static_assert(offsetof(TrapListenerNode, unk28) == 0x28, "TrapListenerNode layout");
 static_assert(offsetof(TrapListenerNode, unk30) == 0x30, "TrapListenerNode layout");
 static_assert(offsetof(TrapListenerNode, unk38) == 0x38, "TrapListenerNode layout");

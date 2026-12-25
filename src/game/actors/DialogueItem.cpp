@@ -50,9 +50,9 @@ void DialogueItem::Destruct() {
             if (freeNode == 0) {
                 *listHead = 0;
             } else {
-                (*(void**)&this->responses.next) = freeNode->unk08;
+                (*(void**)&this->responses.next) = freeNode->next;
                 *listHead = freeNode->unk00;
-                freeNode->unk08 = 0;
+                freeNode->next = 0;
                 T_(BSSimpleList_Clear_ece80(freeNode));
                 T_(operator_delete_sized(freeNode, 0x10));
             }

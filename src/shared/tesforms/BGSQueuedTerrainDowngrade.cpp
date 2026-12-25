@@ -42,7 +42,7 @@ extern "C" char DAT_1418e3018[];
 // BGSQueuedTerrainDowngrade ctor: init fields, then call sub_1405108c0 on member at +0x18 with fields from a2.
 BGSQueuedTerrainDowngrade* BGSQueuedTerrainDowngrade::Construct(BGSTerrainNode* source /* src: FO4_PDB */ /* src: GUESS (medium) */) {
     SKD_FN(14051abc0);
-    this->unk14 = 0;
+    this->isCancelled = 0;
     (*(void**)this) = BGSQueuedTerrainDowngrade_vftable;
     Struct_1405108c0* slot = (Struct_1405108c0*)&this->newChunk;  // src: GUESS (medium) -- member at +0x18 passed to sub_1405108c0
     slot->unk00 = 0;
@@ -100,7 +100,7 @@ void BGSQueuedTerrainDowngrade::Reset() {
         this->newChunk = 0;
         BSResource_ReleaseEntryRef_14e00(pending);
     }
-    this->unk14 = 1;
+    this->isCancelled = 1;
 }
 
 // sub_14051c340  name: BGSQueuedTerrainDowngrade::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BGSQueuedTerrainUpdate; the LE vtable of the class has the same number of slots and this function there; 5 of 5 other sourced functions in this slot have the name)
@@ -123,7 +123,7 @@ BGSQueuedTerrainDowngrade* BGSQueuedTerrainDowngrade::DeletingDtor(char flags /*
             }
             refCount = _InterlockedCompareExchange((volatile long*)&refObj->state, 0x40000000, 0x30000001);
         } while (refCount != 0x30000001);
-        sub_140514ca0(mgr->unk1F8, refObj, (long)mgr->unk228 + 1);
+        sub_140514ca0(mgr->releasedEntryQueue, refObj, (long)mgr->unk228 + 1);
     }
 LABEL_6:
     *(void**)this = BGSQueuedTerrainUpdate_vftable;

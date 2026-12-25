@@ -31,7 +31,7 @@ Clouds* Clouds::DeletingDtor(char freeMemory /* src: GUESS (medium) */) {
     } while (n);
     this->ClearTransTextures();
     CRT_EHVectorDestructorIterator(this->transTexture, 8, 0x20, (void (*)(void*))NiPointer_Release_b29d0);
-    CRT_EHVectorDestructorIterator(this->unk110, 8, 0x20, (void (*)(void*))BSTSmartPointer_Release_4da80);
+    CRT_EHVectorDestructorIterator(this->transTextureHandles, 8, 0x20, (void (*)(void*))BSTSmartPointer_Release_4da80);
     CRT_EHVectorDestructorIterator(this->clouds, 8, 0x20, sub_14040d230);
     this->Destruct();
     // flag bit 0 requests a sized free of the whole object (0x520 bytes)

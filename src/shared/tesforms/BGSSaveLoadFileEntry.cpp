@@ -147,7 +147,7 @@ void BGSSaveLoadFileEntry::PopulateFileEntryData() {
             *((char*)&this->loaded) = 2;
         } else {
             // acquisition failed: flag +0x68 instead
-            *((char*)&this->unk68) = 1;
+            *((char*)&this->hasLoadFailed) = 1;
         }
     }
 }
@@ -276,14 +276,14 @@ long long BGSSaveLoadFileEntry::DeleteGame() {
 char BGSSaveLoadFileEntry::EnsureResolved() {
     SKD_FN(140614900);
     // +0x68 caches the resolved state; once set, nothing more to do
-    if (this->unk68)
+    if (this->hasLoadFailed)
         return 1;
     if (!*(char*)&this->loaded) {
         BSSaveDataSystemUtilityFile* temp = 0;  // src: GUESS (medium) lookup result, released at the end
         pSaveLoadManager->SaveGameOnMemory((void**)&temp, (const char*)*(void**)&this->fileName.data, 0, 0);
         if (!temp) {
-            this->unk68 = 1;
-            return this->unk68;
+            this->hasLoadFailed = 1;
+            return this->hasLoadFailed;
         }
         BGSSaveLoadHeader_LoadHeaderData(temp, this);
         if (BGSSaveLoadManager_IsSaveFileNameCustom(this->fileName.data))
@@ -292,5 +292,5 @@ char BGSSaveLoadFileEntry::EnsureResolved() {
         if (temp)
             ((void (*)(void*, int))(*(BSSaveDataSystemUtilityFile_vtbl**)temp)->__vecDelDtor)(temp, 1);
     }
-    return this->unk68;
+    return this->hasLoadFailed;
 }

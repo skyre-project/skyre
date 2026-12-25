@@ -89,16 +89,16 @@ unsigned long long* SkyrimScript___A0xa72c052e__SetAngleFunctor::RotateTo(unsign
     void* queuedHandle = out;  // src: GUESS (medium)
     RefRelease ref;
     ref.p = 0;
-    BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)&this->unk10[0], &ref.p);
+    BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)&this->targetHandle[0], &ref.p);
     TESObjectREFR* target = (TESObjectREFR*)(ref.p);  // src: GUESS (high)
     if (target) {
         *(unsigned*)&queuedHandle = BSUntypedPointerHandle_16_10_hNull;
         TESObjectCELL* parentCell = target->parentCell;
         TESWorldSpace* worldSpace = target->GetWorldSpace();  // src: GUESS (medium)
-        target->MoveTo_Impl((unsigned int*)&queuedHandle, parentCell, worldSpace, (float*)&target->data.location, &this->unk14);
+        target->MoveTo_Impl((unsigned int*)&queuedHandle, parentCell, worldSpace, (float*)&target->data.location, &this->angleX);
     } else {
         // Script error path: report the None target through the this's log object.
-        BSScript__IVirtualMachine* logObject = (BSScript__IVirtualMachine*)this->unk20;  // src: GUESS (low)
+        BSScript__IVirtualMachine* logObject = (BSScript__IVirtualMachine*)this->virtualMachine;  // src: GUESS (low)
         logObject->PostErrorToLogger_2("Cannot rotate a None object", this->stackID, 2);
     }
     Opaque_140a43200_srcBuf* srcBuf = (Opaque_140a43200_srcBuf*)BSScript_GetNoneVariable();  // src: GUESS (low)
@@ -115,13 +115,13 @@ bool SkyrimScript___A0xa72c052e__SetAngleFunctor::EvaluateRangeCheck(void* other
     SKD_FN(140a43300);
     if (!((SkyrimScript__DelayFunctor*)this)->Save(other))
         return false;
-    if (!sub_1409d1ad0(other, &this->unk10[0]))
+    if (!sub_1409d1ad0(other, &this->targetHandle[0]))
         return false;
-    if (BinaryWriter_WriteFloat(other, this->unk14) != 0)
+    if (BinaryWriter_WriteFloat(other, this->angleX) != 0)
         return false;
-    if (BinaryWriter_WriteFloat(other, this->unk18) != 0)
+    if (BinaryWriter_WriteFloat(other, this->angleY) != 0)
         return false;
-    if (BinaryWriter_WriteFloat(other, this->unk1C) != 0)
+    if (BinaryWriter_WriteFloat(other, this->angleZ) != 0)
         return false;
     return true;
 }
@@ -134,35 +134,35 @@ unsigned int SkyrimScript___A0xa72c052e__SetAngleFunctor::Load(char* stream /* s
     float locX;  // src: GUESS (medium)
     float locY;  // src: GUESS (medium)
     float locZ;  // src: GUESS (medium)
-    if (!((SkyrimScript__DelayFunctor*)this)->ReadFormID((BSStorage*)stream) || !SkyrimScript_LoadObjectReferenceHandle(stream, &this->unk10[0]))
+    if (!((SkyrimScript__DelayFunctor*)this)->ReadFormID((BSStorage*)stream) || !SkyrimScript_LoadObjectReferenceHandle(stream, &this->targetHandle[0]))
         goto fail;
     if ((*(ReadFn*)(*(char**)stream + 0x20))(stream, 4, &locX))
         goto fail;
-    this->unk14 = locX;
+    this->angleX = locX;
     if (((Struct_140a43380_stream*)stream)->unk0C)
-        *(unsigned int*)&this->unk14 = _byteswap_ulong((*(unsigned*)&this->unk14));
+        *(unsigned int*)&this->angleX = _byteswap_ulong((*(unsigned*)&this->angleX));
     if ((*(ReadFn*)(*(char**)stream + 0x20))(stream, 4, &locY))
         goto fail;
-    this->unk18 = locY;
+    this->angleY = locY;
     if (((Struct_140a43380_stream*)stream)->unk0C)
-        *(unsigned int*)&this->unk18 = _byteswap_ulong((*(unsigned*)&this->unk18));
+        *(unsigned int*)&this->angleY = _byteswap_ulong((*(unsigned*)&this->angleY));
     if ((*(ReadFn*)(*(char**)stream + 0x20))(stream, 4, &locZ))
         goto fail;
-    this->unk1C = locZ;
+    this->angleZ = locZ;
     if (((Struct_140a43380_stream*)stream)->unk0C)
-        *(unsigned int*)&this->unk1C = _byteswap_ulong((*(unsigned*)&this->unk1C));
+        *(unsigned int*)&this->angleZ = _byteswap_ulong((*(unsigned*)&this->angleZ));
     ok = true;
     goto done;
 fail:
     ok = false;
 done: {
     // Swap the cached handle at this+0x20 for the VM's current debug interface, keeping refcounts balanced.
-    Struct_140a43380_oldHandle* oldHandle = (Struct_140a43380_oldHandle*)this->unk20;  // src: GUESS (medium)
+    Struct_140a43380_oldHandle* oldHandle = (Struct_140a43380_oldHandle*)this->virtualMachine;  // src: GUESS (medium)
     BSScript__IVirtualMachine* newHandle = GameVM_pInstance->impl;  // src: GUESS (medium)
     if ((char*)newHandle != (char*)oldHandle) {
         if (newHandle)
             _InterlockedIncrement((volatile long*)&*(int*)&newHandle->_refCount);
-        this->unk20 = newHandle;
+        this->virtualMachine = newHandle;
         if (oldHandle && _InterlockedExchangeAdd((volatile long*)&oldHandle->unk08, -1) == 1)
             ((PolymorphicObject*)oldHandle)->DeletingDtor(1);
     }
@@ -174,7 +174,7 @@ done: {
 // sub_140a50c30: release refcounted member at +0x20, run base teardown, optionally free (size 0x28), return this.
 SkyrimScript___A0xa72c052e__SetAngleFunctor* SkyrimScript___A0xa72c052e__SetAngleFunctor::Destruct_140a50c30(char freeFlag /* src: GUESS (medium) */) {
     SKD_FN(140a50c30);
-    BSScript__IVirtualMachine* refObj = (BSScript__IVirtualMachine*)this->unk20;  // src: GUESS (medium) member at +0x20, refcounted
+    BSScript__IVirtualMachine* refObj = (BSScript__IVirtualMachine*)this->virtualMachine;  // src: GUESS (medium) member at +0x20, refcounted
     // Drop one reference; the last owner releases the object through its vtable.
     if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) == 1)
         ((void (*)(void*, int))(*(const BSScript__IVirtualMachine_vtbl**)refObj)->__vecDelDtor)(refObj, 1);

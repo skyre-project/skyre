@@ -149,7 +149,7 @@ extern "C" void sub_1415e6640(UI_bottomBar* self, const char* label, int imageId
     }
     UIImageTextureSlot* imageDef = 0;  // src: GUESS (high) (image definition found by imageId in the global list)
     for (UIMenuItemNode* node = (UIMenuItemNode*)g_pPictureRecord; node; node = node->next) {
-        if (node->unk00 == imageId) {
+        if (node->imageId == imageId) {
             imageDef = node->data;
             break;
         }

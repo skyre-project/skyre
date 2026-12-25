@@ -53,7 +53,7 @@ long long CellLoaderTask::Run_1402a12e0() {
     long long result;
     result = (unsigned int)_InterlockedCompareExchange((volatile long*)&this->state, 1, 0);
     if (!(unsigned int)result) {
-        if ((char)this->unk3C) {
+        if ((char)this->isQueuedByCell) {
             this->cell->LoadAllTempData();
         } else if (!this->cell) {
             this->cell = TESWorldSpace_LoadCell(this->world, this->x, this->y);
@@ -66,7 +66,7 @@ long long CellLoaderTask::Run_1402a12e0() {
         }
         if (cellObj) {
             result = (long long)cellObj->Load3D();
-            if (!(char)this->unk3C) {
+            if (!(char)this->isQueuedByCell) {
                 TESObjectLAND* landObj = this->cell->GetLand();  // src: GUESS (medium)
                 if (landObj) {
                     landObj->LoadVertices(1, 1);
@@ -135,7 +135,7 @@ unsigned long long CellLoaderTask::PostProcess_1402a1500() {
 
     unsigned long long result;  // src: GUESS (medium)
     TESObjectCELL* cell = this->cell;
-    if (this->unk3C == 0)
+    if (this->isQueuedByCell == 0)
         result = sub_1402a25e0(this->loader, *(unsigned short*)&this->x, *(unsigned short*)&this->y);
     else
         result = ExteriorCellLoader_RemoveCell(this->loader, cell->formID);
@@ -155,8 +155,8 @@ unsigned long long CellLoaderTask::PostProcess_1402a1500() {
 // else "CellLoaderTask for cell ( %i, %i )" (+0x30, +0x34). Always returns true.
 char CellLoaderTask::GetDescription(char* dest /* src: GUESS (high) */, unsigned int maxCount /* src: GUESS (high) */) {
     SKD_FN(1402a15f0);
-    // +0x3c is read as a byte flag (unk3C in the header is a dword, so keep the raw access)
-    if (this->unk3C != 0) {
+    // +0x3c is read as a byte flag (isQueuedByCell in the header is a dword, so keep the raw access)
+    if (this->isQueuedByCell != 0) {
         TESObjectCELL* cell = this->cell;
         unsigned int formid = cell->formID;  // src: GUESS (medium) form ID of the cell
         const char* name = cell->GetFormEditorID();  // src: GUESS (medium) cell editor name via vtbl slot 50

@@ -685,10 +685,10 @@ void BookMenu::UpdateBookViewport() {
     SKD_FN(140908720);
     ViewportParams vp;  // src: GUESS (medium)
     int sw = g_BookMenu_int_3;  // src: GUESS (medium)
-    float left = this->unk98.unk00;  // src: GUESS (medium)
+    float left = this->viewportRect.unk00;  // src: GUESS (medium)
     int sh = g_BookMenu_int_4;  // src: GUESS (medium)
-    float top = this->unk98.unk08;  // src: GUESS (medium)
-    float right = this->unk98.unk04;  // src: GUESS (medium)
+    float top = this->viewportRect.unk08;  // src: GUESS (medium)
+    float right = this->viewportRect.unk04;  // src: GUESS (medium)
     void* target = this->book;  // src: GUESS (medium)
 
     float fw = sw;  // src: GUESS (medium)
@@ -699,7 +699,7 @@ void BookMenu::UpdateBookViewport() {
     float fh = sh;  // src: GUESS (medium)
 
     vp.x = left * fw;
-    float bottom = this->unk98.unk0C;  // src: GUESS (medium)
+    float bottom = this->viewportRect.unk0C;  // src: GUESS (medium)
     vp.y = top * fh;
     vp.w = (right - left) * fw;
     vp.h = (bottom - top) * fh;

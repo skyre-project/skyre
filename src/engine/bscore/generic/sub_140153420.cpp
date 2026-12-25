@@ -21,7 +21,7 @@ extern "C" void sub_1401d1790(TESModelDB__TESQueuedHandles* self, TESModel* obj,
 extern "C" void sub_140153420(_A0x569cf5d7__PreloadModelsVisitor* owner /* src: GUESS (low) */, Struct_140153420_a2* a2 /* src: GUESS (low) */) {
     int record[6];  // src: GUESS (medium)
     record[0] = TES_GetLODMult(a2);
-    BSAutoQueuedResourceCollection* holder = (BSAutoQueuedResourceCollection*)(*(char**)&owner->unk08);  // src: GUESS (low)
+    BSAutoQueuedResourceCollection* holder = (BSAutoQueuedResourceCollection*)(*(char**)&owner->queuedResources);  // src: GUESS (low)
     record[1] = 3;
     record[2] = 0x1010001;
     void** inner = (void**)BSAutoQueuedResourceCollection_arrow_52160(holder);  // src: GUESS (low)

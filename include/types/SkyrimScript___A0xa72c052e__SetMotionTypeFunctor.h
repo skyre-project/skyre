@@ -16,7 +16,7 @@ struct SkyrimScript___A0xa72c052e__SetMotionTypeFunctor {
 
     uint32_t _refCount;                       // 08  mutable volatile std::uint32_t
     uint32_t stackID;                         // 0C  VMStackID
-    uint8_t unk10[4];                         // 10  std::uint8_t [0x4]
+    uint8_t refHandle[4];                     // 10  std::uint8_t [0x4]  // src: GUESS (confidence: high) (resolved to the reference whose 3D the functor acts on)
     uint32_t motionType;                      // 14  std::uint32_t  // src: COMMUNITY +0x14 (old: unk14)
     void* vm;                                 // 18  // src: EXE +0x18 (old: unk18)
     uint8_t allowActivate;                    // 20  std::uint8_t  // src: COMMUNITY +0x20 (old: unk20)
@@ -32,7 +32,7 @@ struct SkyrimScript___A0xa72c052e__SetMotionTypeFunctor {
 static_assert(sizeof(SkyrimScript___A0xa72c052e__SetMotionTypeFunctor) == 0x28, "SkyrimScript___A0xa72c052e__SetMotionTypeFunctor layout");
 static_assert(offsetof(SkyrimScript___A0xa72c052e__SetMotionTypeFunctor, _refCount) == 0x08, "SkyrimScript___A0xa72c052e__SetMotionTypeFunctor layout");
 static_assert(offsetof(SkyrimScript___A0xa72c052e__SetMotionTypeFunctor, stackID) == 0x0C, "SkyrimScript___A0xa72c052e__SetMotionTypeFunctor layout");
-static_assert(offsetof(SkyrimScript___A0xa72c052e__SetMotionTypeFunctor, unk10) == 0x10, "SkyrimScript___A0xa72c052e__SetMotionTypeFunctor layout");
+static_assert(offsetof(SkyrimScript___A0xa72c052e__SetMotionTypeFunctor, refHandle) == 0x10, "SkyrimScript___A0xa72c052e__SetMotionTypeFunctor layout");
 static_assert(offsetof(SkyrimScript___A0xa72c052e__SetMotionTypeFunctor, motionType) == 0x14, "SkyrimScript___A0xa72c052e__SetMotionTypeFunctor layout");
 static_assert(offsetof(SkyrimScript___A0xa72c052e__SetMotionTypeFunctor, vm) == 0x18, "SkyrimScript___A0xa72c052e__SetMotionTypeFunctor layout");
 static_assert(offsetof(SkyrimScript___A0xa72c052e__SetMotionTypeFunctor, allowActivate) == 0x20, "SkyrimScript___A0xa72c052e__SetMotionTypeFunctor layout");

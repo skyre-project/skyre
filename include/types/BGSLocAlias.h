@@ -39,13 +39,13 @@ struct BGSLocAlias : public BGSBaseAlias {
     // flat union member was: const BGSLocAlias_vtbl* vtbl;                 // classhdr: vtable access
 
     uint64_t forcedLoc;                       // 28  std::uint64_t  // src: FO4_PDB +0x28 (old: unk28)
-    int32_t unk30;                            // 30  std::int32_t
+    int32_t fromRefAliasID;                   // 30  std::int32_t  // src: GUESS (confidence: high) (read with fill type 2 and looked up as a reference alias ID of the quest)
     unsigned char _pad_34[0x4];
     uint64_t forcedFromAliasFilter;           // 38  std::uint64_t  // src: FO4_PDB +0x38 (old: unk38)
-    uint32_t unk40;                           // 40  std::uint32_t
-    uint32_t unk44;                           // 44  std::uint32_t
+    uint32_t fromEventIndex;                  // 40  std::uint32_t  // src: GUESS (confidence: high) (event type converted to an event index on load and matched against the event)
+    uint32_t fromEventDataIndex;              // 44  std::uint32_t  // src: GUESS (confidence: high) (entry index inside the story event, used to read the location from it)
     uint64_t externalQuest;                   // 48  std::uint64_t  // src: FO4_PDB +0x48 (old: unk48)
-    int32_t unk50;                            // 50  std::int32_t
+    int32_t externalAliasID;                  // 50  std::int32_t  // src: GUESS (confidence: high) (passed to the external quest GetAliasedLoc to fetch that alias location)
     unsigned char _pad_54[0x4];
     TESCondition* conditions;                 // 58
 
@@ -66,10 +66,10 @@ static_assert(offsetof(BGSLocAlias, fillType) == 0x20, "BGSLocAlias layout");
 static_assert(offsetof(BGSLocAlias, pad22) == 0x22, "BGSLocAlias layout");
 static_assert(offsetof(BGSLocAlias, pad24) == 0x24, "BGSLocAlias layout");
 static_assert(offsetof(BGSLocAlias, forcedLoc) == 0x28, "BGSLocAlias layout");
-static_assert(offsetof(BGSLocAlias, unk30) == 0x30, "BGSLocAlias layout");
+static_assert(offsetof(BGSLocAlias, fromRefAliasID) == 0x30, "BGSLocAlias layout");
 static_assert(offsetof(BGSLocAlias, forcedFromAliasFilter) == 0x38, "BGSLocAlias layout");
-static_assert(offsetof(BGSLocAlias, unk40) == 0x40, "BGSLocAlias layout");
-static_assert(offsetof(BGSLocAlias, unk44) == 0x44, "BGSLocAlias layout");
+static_assert(offsetof(BGSLocAlias, fromEventIndex) == 0x40, "BGSLocAlias layout");
+static_assert(offsetof(BGSLocAlias, fromEventDataIndex) == 0x44, "BGSLocAlias layout");
 static_assert(offsetof(BGSLocAlias, externalQuest) == 0x48, "BGSLocAlias layout");
-static_assert(offsetof(BGSLocAlias, unk50) == 0x50, "BGSLocAlias layout");
+static_assert(offsetof(BGSLocAlias, externalAliasID) == 0x50, "BGSLocAlias layout");
 static_assert(offsetof(BGSLocAlias, conditions) == 0x58, "BGSLocAlias layout");

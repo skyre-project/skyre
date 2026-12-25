@@ -170,7 +170,7 @@ void LocalizedStringTable::sub_140211cf0(int key /* src: GUESS (low) */, char** 
         if (!sub_1402103b0(this->dataSize, key, &idx)) {
             BSFixedString_assign_b11e0(outStr, (char**)ErrorStringC);
         } else {
-            char* base = (char*)this->unk08;  // src: GUESS (medium) table base
+            char* base = (char*)this->stringData;  // src: GUESS (medium) table base
             if (base) {
                 if (*(unsigned*)(base + idx) > 1)
                     ((Set3Fn)BSFixedStringCS_Set)((long long*)outStr, base + idx + 4, 0);
@@ -180,7 +180,7 @@ void LocalizedStringTable::sub_140211cf0(int key /* src: GUESS (low) */, char** 
                 unsigned cnt = 0;  // src: GUESS (medium) element count read from stream
                 unsigned long long nread = 0;  // src: GUESS (medium) bytes actually read
                 LockGuard guard;  // src: GUESS (medium) lock held over stream reads
-                BSAutoLock_BSSpinLock_ctor((void**)&guard.p, (volatile unsigned long*)&this->unk20);
+                BSAutoLock_BSSpinLock_ctor((void**)&guard.p, (volatile unsigned long*)&this->streamLock);
                 bool ok;  // src: GUESS (high) read succeeded
                 Struct_140211cf0_obj* obj = (Struct_140211cf0_obj*)this->entries;  // src: GUESS (medium) stream object
                 if (((int (*)(void*, unsigned int, int, unsigned long long*))(*(const BSResource__Stream_vtbl**)obj)->DoSeek)(obj, this->count + idx, 0, &nread) == 0  // class: GUESS (confidence: medium) (read, not recorded)
@@ -227,10 +227,10 @@ void LocalizedStringTable::sub_140211cf0(int key /* src: GUESS (low) */, char** 
 Struct_14020e730* LocalizedStringTable::Construct_14020e730(const char* name /* src: GUESS (high) */, const char* ext /* src: GUESS (high) */, unsigned char cache /* src: GUESS (high) */, int index /* src: GUESS (high) */) {
     SKD_FN(14020e730);
     *(unsigned*)this = 0;
-    this->unk08 = 0;
+    this->stringData = 0;
     *(void**)&this->unk10 = 0;
     this->entries = 0;
-    this->unk20 = 0;
+    this->streamLock = 0;
     BSFixedString_ctor_b1040(&this->unk28, ((void** (*)())InputEvent_QUserEvent_7eed0)());
     this->dataSize = index;
     unsigned savedTag = core1_tlsAllocTag;  // src: GUESS (medium)
@@ -280,7 +280,7 @@ Struct_14020e730* LocalizedStringTable::Construct_14020e730(const char* name /* 
                 Opaque_14020e730_blob* blob = (Opaque_14020e730_blob*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, dataSize, 0, 0);  // src: GUESS (medium)
                 if (dirOk && readable((Struct_14020e730_readable_s*)*streamSlot) &&
                     ((ReadFn)((const BSResource__Stream_vtbl*)(VT(*streamSlot)))->DoRead)(*streamSlot, blob, dataSize, &got) == 0 && got == dataSize)  // class: GUESS (confidence: medium) (read, not recorded)
-                    this->unk08 = blob;
+                    this->stringData = blob;
                 BSResource_ArchiveStream_Close(*streamSlot);
                 release(streamSlot);
             }

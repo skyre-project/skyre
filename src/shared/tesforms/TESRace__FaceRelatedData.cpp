@@ -235,7 +235,7 @@ void TESRace__FaceRelatedData::InitItem(TESRace* form, int isFemale) {
     SKD_FN(1403e9a90);
     TESRace__FaceRelatedData* self = this;
     // Head parts: resolve each ID, drop failures, and reject duplicate or gender-excluded parts.
-    Array* headParts = (Array*)self->unkC0;
+    Array* headParts = (Array*)self->headParts;
     unsigned int formId = 0;
 
     if (headParts && headParts->size > 0) {
@@ -251,7 +251,7 @@ void TESRace__FaceRelatedData::InitItem(TESRace* form, int isFemale) {
                 *slot = part;
                 ok = (part != nullptr);
             }
-            Array* curArr = (Array*)self->unkC0;
+            Array* curArr = (Array*)self->headParts;
             if (!ok) {
                 RemoveAt(curArr, i, nextIdx, 8);
                 --i;
@@ -262,7 +262,7 @@ void TESRace__FaceRelatedData::InitItem(TESRace* form, int isFemale) {
                 if (BGSHeadPart_GetMustHeadPartBeUnique(curPart->unk6C)) {
                     unsigned int j = 0;
                     while (j < i) {
-                        Array* a = (Array*)self->unkC0;
+                        Array* a = (Array*)self->headParts;
                         Struct_1403e9a90_curPart* otherPart = (Struct_1403e9a90_curPart*)((char**)a->data)[(size_t)j];
                         Struct_1403e9a90_curPart* thisPart = (Struct_1403e9a90_curPart*)*(char**)(a->data + offset);
                         bool diff = false;
@@ -277,7 +277,7 @@ void TESRace__FaceRelatedData::InitItem(TESRace* form, int isFemale) {
                     }
                 }
                 bool valid = false;
-                Array* a2 = (Array*)self->unkC0;
+                Array* a2 = (Array*)self->headParts;
                 if (uniqueType) {
                     Struct_1403e9a90_p* p = (Struct_1403e9a90_p*)*(char**)(a2->data + offset);
                     valid = (p != nullptr);
@@ -299,7 +299,7 @@ void TESRace__FaceRelatedData::InitItem(TESRace* form, int isFemale) {
                     --nextIdx;
                 }
             }
-            headParts = (Array*)self->unkC0;
+            headParts = (Array*)self->headParts;
             ++i;
             ++nextIdx;
         } while (i < headParts->size);
@@ -445,7 +445,7 @@ void TESRace__FaceRelatedData::InitItem(TESRace* form, int isFemale) {
 void TESRace__FaceRelatedData::ValidateData(void* /*unused*/, int mode /* src: GUESS (low) */) {
     SKD_FN(1403ea280);
     TESRace__FaceRelatedData* self = this;
-    PtrArray* entries = (PtrArray*)self->unkC0;  // src: GUESS (medium)
+    PtrArray* entries = (PtrArray*)self->headParts;  // src: GUESS (medium)
     bool keepElem = true;  // src: GUESS (medium)
     if (!entries)
         return;
@@ -462,7 +462,7 @@ void TESRace__FaceRelatedData::ValidateData(void* /*unused*/, int mode /* src: G
                 goto remove_elem;
             // Compare the key at +0x6C against all earlier entries; any duplicate clears keep.
             while (prevIdx < idx) {
-                PtrArray* list = (PtrArray*)self->unkC0;  // src: GUESS (medium)
+                PtrArray* list = (PtrArray*)self->headParts;  // src: GUESS (medium)
                 char** listData = list->data;  // src: GUESS (medium)
                 bool diff = false;  // src: GUESS (medium)
                 if (((Struct_1403ea280_prevIdx*)listData[prevIdx])->unk6C != ((Struct_1403ea280_idx*)listData[idx])->unk6C)
@@ -477,7 +477,7 @@ void TESRace__FaceRelatedData::ValidateData(void* /*unused*/, int mode /* src: G
             goto remove_elem;
 
         {
-            PtrArray* list = (PtrArray*)self->unkC0;  // src: GUESS (medium)
+            PtrArray* list = (PtrArray*)self->headParts;  // src: GUESS (medium)
             Struct_1403ea280_elem* elem = (Struct_1403ea280_elem*)list->data[idx];  // src: GUESS (medium)
             bool ok = (elem != nullptr);  // src: GUESS (medium)
             if (elem) {
@@ -499,7 +499,7 @@ void TESRace__FaceRelatedData::ValidateData(void* /*unused*/, int mode /* src: G
 
     remove_elem: {
         // Remove entry idx by shifting the tail down; a size-1 array is just cleared.
-        PtrArray* list = (PtrArray*)self->unkC0;  // src: GUESS (medium)
+        PtrArray* list = (PtrArray*)self->headParts;  // src: GUESS (medium)
         uint32_t count = list->size;  // src: GUESS (medium)
         uint32_t* sizePtr = &list->size;  // src: GUESS (medium)
         Opaque_1403ea280_base* base = (Opaque_1403ea280_base*)list->data;  // src: GUESS (medium)
@@ -515,7 +515,7 @@ void TESRace__FaceRelatedData::ValidateData(void* /*unused*/, int mode /* src: G
     }
 
     next_elem:
-        entries = (PtrArray*)self->unkC0;
+        entries = (PtrArray*)self->headParts;
         if (++idx >= entries->size)
             break;
     }

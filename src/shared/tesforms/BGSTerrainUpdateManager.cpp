@@ -453,7 +453,7 @@ char BGSTerrainUpdateManager::RequestTerrainExistence(BGSTerrainNode* terrainNod
             if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             Struct_14051b6d0_task* task = (Struct_14051b6d0_task*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, false);
             if (task) {
-                ((BGSQueuedTerrainUpgrade*)task)->unk14 = 0;
+                ((BGSQueuedTerrainUpgrade*)task)->isCancelled = 0;
                 *(void**)task = vtbl_1418e3050;
                 Struct_1405108c0* slot = (Struct_1405108c0*)&task->unk18;  // src: GUESS (medium) [retyped slot -> Struct_1405108c0: GUESS (confidence: low), read off the code]
                 EHVectorConstructorIterator(slot, 8, 4, sub_14051c180, BSResource_ReleaseEntryRef_12840);
@@ -479,7 +479,7 @@ char BGSTerrainUpdateManager::RequestTerrainExistence(BGSTerrainNode* terrainNod
             } else {
                 Struct_14051b6d0_task* task = (Struct_14051b6d0_task*)MemoryManager_Allocate_0b9f0(0x20);
                 if (task) {
-                    ((BGSQueuedTerrainUpgrade*)task)->unk14 = 0;
+                    ((BGSQueuedTerrainUpgrade*)task)->isCancelled = 0;
                     *(void**)task = vtbl_1418e30c0;
                     task->unk18 = nullptr;
                     task->unk10 = 1;
@@ -527,7 +527,7 @@ char BGSTerrainUpdateManager::RequestTerrainExistence(BGSTerrainNode* terrainNod
         if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         Struct_14051b6d0_task* task = (Struct_14051b6d0_task*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);
         if (task) {
-            ((BGSQueuedTerrainUpgrade*)task)->unk14 = 0;
+            ((BGSQueuedTerrainUpgrade*)task)->isCancelled = 0;
             *(void**)task = vtbl_1418e3088;
             task->unk18 = nullptr;
             task->unk10 = 1;

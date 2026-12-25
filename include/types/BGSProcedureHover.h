@@ -82,6 +82,6 @@ struct BGSProcedureHover : public BGSProcedureTyped {
 
 static_assert(sizeof(BGSProcedureHover) == 0x38, "BGSProcedureHover layout");
 static_assert(offsetof(BGSProcedureHover, parameters) == 0x08, "BGSProcedureHover layout");
-static_assert(offsetof(BGSProcedureHover, unk20) == 0x20, "BGSProcedureHover layout");
+static_assert(offsetof(BGSProcedureHover, parametersArePointers) == 0x20, "BGSProcedureHover layout");
 static_assert(offsetof(BGSProcedureHover, flags) == 0x28, "BGSProcedureHover layout");
 static_assert(offsetof(BGSProcedureHover, flagOverrides) == 0x30, "BGSProcedureHover layout");

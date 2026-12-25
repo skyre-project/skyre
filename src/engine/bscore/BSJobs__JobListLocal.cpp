@@ -203,29 +203,29 @@ void BSJobs__JobListLocal::InsertSyncPoint(int mode) {
         if (modeOff == 1) {
             if ((self->flags >> 2) & 1) {
                 Functor allocFunctor(vtbl_1417e16e8, (char*)self);  // src: GUESS (medium) allocator for the entry array
-                unsigned entryIdx = BSTArrayBase_AddUninitialized(&self->unk10, &allocFunctor, self->unk08, 0x10);  // src: GUESS (medium) new entry slot
+                unsigned entryIdx = BSTArrayBase_AddUninitialized(&self->jobCount, &allocFunctor, self->unk08, 0x10);  // src: GUESS (medium) new entry slot
                 void** entry = (void**)((Struct_140ebbc60_unk00_el*)self->unk00)[entryIdx].unk00;  // src: GUESS (medium) slot pointer
                 entry[0] = (void*)EmptyFunction_bdea0;
                 ((Struct_140ebbc60_entry*)entry)->unk08 = BSJobs_JobListLocal_JOB_SYNCHRONIZE;
                 self->flags &= ~4u;
                 allocFunctor.vt = vtbl_1417e16e8;
-                allocFunctor.arr = &self->unk48;
-                unsigned zeroIdx = BSTArrayBase_AddUninitialized(&self->unk58, &allocFunctor, self->unk50, 4);  // src: GUESS (medium) new u32 slot
-                if (zeroIdx != 0xFFFFFFFFu) self->unk48[zeroIdx] = 0;
-                ++self->unkB8;
+                allocFunctor.arr = &self->syncPointFlags;
+                unsigned zeroIdx = BSTArrayBase_AddUninitialized(&self->syncPointFlagCount, &allocFunctor, self->unk50, 4);  // src: GUESS (medium) new u32 slot
+                if (zeroIdx != 0xFFFFFFFFu) self->syncPointFlags[zeroIdx] = 0;
+                ++self->syncPointCount;
             }
         }
     } else {
-        unsigned count = self->unk10;  // src: GUESS (high) entry count
+        unsigned count = self->jobCount;  // src: GUESS (high) entry count
         if (count) {
             unsigned delta = count - self->lastSignalJob;  // src: GUESS (high) entries since last mark
-            Functor allocFunctor(vtbl_1417e16e8, (char*)&self->unk18);  // src: GUESS (medium) allocator for the u64 delta array
-            unsigned markIdx = BSTArrayBase_AddUninitialized(&self->unk28, &allocFunctor, self->unk20, 8);  // src: GUESS (medium) new delta slot
-            if (markIdx != 0xFFFFFFFFu) ((unsigned long long*)self->unk18)[markIdx] = delta;
-            self->lastSignalJob = self->unk10;
+            Functor allocFunctor(vtbl_1417e16e8, (char*)&self->signalGroupJobCounts);  // src: GUESS (medium) allocator for the u64 delta array
+            unsigned markIdx = BSTArrayBase_AddUninitialized(&self->signalGroupCount, &allocFunctor, self->unk20, 8);  // src: GUESS (medium) new delta slot
+            if (markIdx != 0xFFFFFFFFu) ((unsigned long long*)self->signalGroupJobCounts)[markIdx] = delta;
+            self->lastSignalJob = self->jobCount;
             allocFunctor.vt = vtbl_1417e16e8;
             allocFunctor.arr = self;
-            unsigned entryIdx = BSTArrayBase_AddUninitialized(&self->unk10, &allocFunctor, self->unk08, 0x10);  // src: GUESS (medium) new entry slot
+            unsigned entryIdx = BSTArrayBase_AddUninitialized(&self->jobCount, &allocFunctor, self->unk08, 0x10);  // src: GUESS (medium) new entry slot
             void** entry = (void**)((Struct_140ebbc60_unk00_el*)self->unk00)[entryIdx].unk00;  // src: GUESS (medium) slot pointer
             entry[0] = (void*)EmptyFunction_bdea0;
             ((Struct_140ebbc60_entry*)entry)->unk08 = BSJobs_JobListLocal_JOB_SIGNAL;
@@ -355,24 +355,24 @@ void* BSJobs__JobListLocal::JobListLocal(void* internName /* src: GUESS (medium)
     BSJobs__JobListLocal* self /* src: GUESS (high) */ = this;
     Opaque_140ebac00_arg9* owner /* src: GUESS (medium) */ = (Opaque_140ebac00_arg9*)owner__p;
     BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->unk10);
+    BSTArrayBase_ctor(&self->jobCount);
     {
         Functor_140ebcdc0 f(vtbl_1417e16e8, (char*)self);  // src: GUESS (low)
-        BSTArrayBase_InitialReserve(&self->unk10, &f, hintA + 2 * count + 1, 0x10);
+        BSTArrayBase_InitialReserve(&self->jobCount, &f, hintA + 2 * count + 1, 0x10);
     }
-    BSTArrayHeapAllocator_ctor(&self->unk18);
-    BSTArrayBase_ctor(&self->unk28);
+    BSTArrayHeapAllocator_ctor(&self->signalGroupJobCounts);
+    BSTArrayBase_ctor(&self->signalGroupCount);
     {
-        Functor_140ebcdc0 f(vtbl_1417e16e8, (char*)&self->unk18);  // src: GUESS (low)
-        BSTArrayBase_InitialReserve(&self->unk28, &f, count + 1, 8);
+        Functor_140ebcdc0 f(vtbl_1417e16e8, (char*)&self->signalGroupJobCounts);  // src: GUESS (low)
+        BSTArrayBase_InitialReserve(&self->signalGroupCount, &f, count + 1, 8);
     }
     BSTArrayHeapAllocator_ctor(&self->unk30);
     BSTArrayBase_ctor(&self->unk40);
-    BSTArrayHeapAllocator_ctor(&self->unk48);
-    BSTArrayBase_ctor(&self->unk58);
+    BSTArrayHeapAllocator_ctor(&self->syncPointFlags);
+    BSTArrayBase_ctor(&self->syncPointFlagCount);
     {
-        Functor_140ebcdc0 f(vtbl_1417e16e8, (char*)&self->unk48);  // src: GUESS (low)
-        BSTArrayBase_InitialReserve(&self->unk58, &f, count + 1, 4);
+        Functor_140ebcdc0 f(vtbl_1417e16e8, (char*)&self->syncPointFlags);  // src: GUESS (low)
+        BSTArrayBase_InitialReserve(&self->syncPointFlagCount, &f, count + 1, 4);
     }
     BSFixedString_ctor_b1040(&self->unk60, internName);
     *(HANDLE*)&self->threadSignOffEvent = CreateEventA(nullptr, 0, 0, nullptr);
@@ -385,7 +385,7 @@ void* BSJobs__JobListLocal::JobListLocal(void* internName /* src: GUESS (medium)
     self->unkA0 = 0;
     self->unkA8 = 0;
     self->unkB0 = owner;
-    self->unkB8 = 0;
+    self->syncPointCount = 0;
     self->unkBC = hintA;
     self->unkC0 = hintB;
     (*(unsigned long long*)&self->lastSignalJob) = 0;

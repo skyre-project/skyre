@@ -254,7 +254,7 @@ void NiStream::LoadCStringAsFixedString(void* fixedStrOut /* src: GUESS (medium)
 void NiStream::UpdateObjectGroups() {
     SKD_FN(140ee8110);
     char* groupTable = (char*)&this->groups;  // src: GUESS (medium) groups small array at +0xd0
-    unsigned* groupCount = &this->unkE8.size;  // src: GUESS (medium) count at +0xf8
+    unsigned* groupCount = &this->objectGroups.size;  // src: GUESS (medium) count at +0xf8
     if (Data((Struct_140ee48e0_Data_arr*)groupTable)) *groupCount = 0;
     Functor f;  // src: GUESS (medium) functor passed to the array helpers
     f.vtbl = vtbl_1417ff7a0;

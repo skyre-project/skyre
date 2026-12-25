@@ -391,7 +391,7 @@ unsigned TESTrapListener::FindByKey(unsigned* key /* src: GUESS (medium) */) {
     TrapListenerNode* n = this->unk30;  // src: GUESS (medium) chain node cursor
     unsigned k = *key;  // src: GUESS (high) key value read once before the walk
     while (n) {
-        if ((unsigned int)n->unk20 == k) return n->unk30;
+        if ((unsigned int)n->trapId == k) return n->unk30;
         n = n->next;
     }
     return 0;
@@ -631,7 +631,7 @@ char TESTrapListener::MatchesTriggerTypeForHandle(int* handleIn /* src: GUESS (m
     TrapListenerNode* node = this->unk30;  // src: GUESS (medium)
     if (!node)
         return 0;
-    while (node->unk20 != key) {
+    while (node->trapId != key) {
         node = node->next;
         if (!node)
             return 0;

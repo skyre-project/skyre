@@ -190,10 +190,10 @@ static_assert(offsetof(BSGrassShaderProperty, emissiveMult) == 0xF8, "BSGrassSha
 static_assert(offsetof(BSGrassShaderProperty, forcedDarkness) == 0xFC, "BSGrassShaderProperty layout");
 static_assert(offsetof(BSGrassShaderProperty, specularLODFade) == 0x100, "BSGrassShaderProperty layout");
 static_assert(offsetof(BSGrassShaderProperty, envmapLODFade) == 0x104, "BSGrassShaderProperty layout");
-static_assert(offsetof(BSGrassShaderProperty, unk108) == 0x108, "BSGrassShaderProperty layout");
+static_assert(offsetof(BSGrassShaderProperty, landBlendFade) == 0x108, "BSGrassShaderProperty layout");
 static_assert(offsetof(BSGrassShaderProperty, projectedUVParams) == 0x10C, "BSGrassShaderProperty layout");
 static_assert(offsetof(BSGrassShaderProperty, projectedUVColor) == 0x11C, "BSGrassShaderProperty layout");
-static_assert(offsetof(BSGrassShaderProperty, unk12C) == 0x12C, "BSGrassShaderProperty layout");
+static_assert(offsetof(BSGrassShaderProperty, pendingTechniqueID) == 0x12C, "BSGrassShaderProperty layout");
 static_assert(offsetof(BSGrassShaderProperty, pad130) == 0x130, "BSGrassShaderProperty layout");
 static_assert(offsetof(BSGrassShaderProperty, arrayQueueWriteIndex) == 0x132, "BSGrassShaderProperty layout");
 static_assert(offsetof(BSGrassShaderProperty, arrayQueueReadIndex) == 0x133, "BSGrassShaderProperty layout");

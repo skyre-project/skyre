@@ -13,7 +13,7 @@ extern "C" char DAT_1417f63d8[];
 extern "C" _A0xd351a927__ScriptArchiveRegistered* sub_140661ee0(_A0xd351a927__ScriptArchiveRegistered* self /* src: GUESS (high) */, char freeSelf /* src: GUESS (medium) */) {
     *(void**)self = ScriptArchiveRegistered_vftable;
     BSResource_UnregisterNameFoundEventSink(self);
-    volatile long* refCount = (volatile long*)self->unk08;  // src: GUESS (medium) refcount at +8
+    volatile long* refCount = (volatile long*)self->miscArchive;  // src: GUESS (medium) refcount at +8
     if (refCount && _InterlockedExchangeAdd(refCount, -1) == 1) {
         BSArchiveReader_dtor((char*)refCount);
         operator_delete_sized((char*)refCount, 0x50);

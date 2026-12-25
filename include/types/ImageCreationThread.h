@@ -31,7 +31,7 @@ struct ImageCreationThread : public BSTaskThread {
 
     uint8_t unk68[52];                        // 68  std::uint8_t [0x34]
     uint8_t unk9C[12];                        // 9C  std::uint8_t [0xC]
-    uint8_t unkA8[52];                        // A8  std::uint8_t [0x34]
+    uint8_t createTaskQueue[52];              // A8  std::uint8_t [0x34]  // src: GUESS (confidence: medium) (synchronized queue of create tasks, popped by ProcessNextCreateTask)
     uint8_t unkDC[12];                        // DC  std::uint8_t [0xC]
 
     // ---- class methods (classhdr.py) ----
@@ -51,8 +51,8 @@ static_assert(offsetof(ImageCreationThread, pad4A) == 0x4A, "ImageCreationThread
 static_assert(offsetof(ImageCreationThread, pad4C) == 0x4C, "ImageCreationThread layout");
 static_assert(offsetof(ImageCreationThread, eventHandle) == 0x50, "ImageCreationThread layout");
 static_assert(offsetof(ImageCreationThread, semaphoreHandle) == 0x58, "ImageCreationThread layout");
-static_assert(offsetof(ImageCreationThread, unk60) == 0x60, "ImageCreationThread layout");
+static_assert(offsetof(ImageCreationThread, isStopRequested) == 0x60, "ImageCreationThread layout");
 static_assert(offsetof(ImageCreationThread, unk68) == 0x68, "ImageCreationThread layout");
 static_assert(offsetof(ImageCreationThread, unk9C) == 0x9C, "ImageCreationThread layout");
-static_assert(offsetof(ImageCreationThread, unkA8) == 0xA8, "ImageCreationThread layout");
+static_assert(offsetof(ImageCreationThread, createTaskQueue) == 0xA8, "ImageCreationThread layout");
 static_assert(offsetof(ImageCreationThread, unkDC) == 0xDC, "ImageCreationThread layout");

@@ -37,7 +37,7 @@ struct BShkbUtils__ProspectiveEventClipAddingFunctor : public _A0x3d37f7d5__Clip
 
     void* unk10;                              // 10
     uint32_t unk18;                           // 18  std::uint32_t
-    uint8_t unk1C;                            // 1C  std::uint8_t
+    uint8_t hasReachedTargetDepth;            // 1C  std::uint8_t  // src: GUESS (confidence: medium) (set when the visit depth reaches the target count, stops descending)
     unsigned char _pad_1D[0x3];
 
     // ---- class methods (classhdr.py) ----
@@ -47,7 +47,7 @@ struct BShkbUtils__ProspectiveEventClipAddingFunctor : public _A0x3d37f7d5__Clip
 };
 
 static_assert(sizeof(BShkbUtils__ProspectiveEventClipAddingFunctor) == 0x20, "BShkbUtils__ProspectiveEventClipAddingFunctor layout");
-static_assert(offsetof(BShkbUtils__ProspectiveEventClipAddingFunctor, unk08) == 0x08, "BShkbUtils__ProspectiveEventClipAddingFunctor layout");
+static_assert(offsetof(BShkbUtils__ProspectiveEventClipAddingFunctor, clips) == 0x08, "BShkbUtils__ProspectiveEventClipAddingFunctor layout");
 static_assert(offsetof(BShkbUtils__ProspectiveEventClipAddingFunctor, unk10) == 0x10, "BShkbUtils__ProspectiveEventClipAddingFunctor layout");
 static_assert(offsetof(BShkbUtils__ProspectiveEventClipAddingFunctor, unk18) == 0x18, "BShkbUtils__ProspectiveEventClipAddingFunctor layout");
-static_assert(offsetof(BShkbUtils__ProspectiveEventClipAddingFunctor, unk1C) == 0x1C, "BShkbUtils__ProspectiveEventClipAddingFunctor layout");
+static_assert(offsetof(BShkbUtils__ProspectiveEventClipAddingFunctor, hasReachedTargetDepth) == 0x1C, "BShkbUtils__ProspectiveEventClipAddingFunctor layout");

@@ -11,7 +11,7 @@
 
 
 struct LooseFileBlockCache {
-    uint64_t unk00;                           // 00  std::uint64_t
+    uint64_t filePosition;                    // 00  std::uint64_t  // src: GUESS (confidence: high) (seek adds the offset to it and aligns it to 4096 byte blocks)
     void* buffer;                             // 08  // src: GUESS (confidence: medium) +0x8 (old: unk08)
     uint64_t blockOffset;                     // 10  std::uint64_t  // src: GUESS (confidence: medium) +0x10 (old: unk10)
     uint64_t blockSize;                       // 18  std::uint64_t  // src: GUESS (confidence: medium) +0x18 (old: unk18)
@@ -24,7 +24,7 @@ struct LooseFileBlockCache {
 };
 
 static_assert(sizeof(LooseFileBlockCache) == 0x40, "LooseFileBlockCache layout");
-static_assert(offsetof(LooseFileBlockCache, unk00) == 0x00, "LooseFileBlockCache layout");
+static_assert(offsetof(LooseFileBlockCache, filePosition) == 0x00, "LooseFileBlockCache layout");
 static_assert(offsetof(LooseFileBlockCache, buffer) == 0x08, "LooseFileBlockCache layout");
 static_assert(offsetof(LooseFileBlockCache, blockOffset) == 0x10, "LooseFileBlockCache layout");
 static_assert(offsetof(LooseFileBlockCache, blockSize) == 0x18, "LooseFileBlockCache layout");

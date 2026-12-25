@@ -25,7 +25,7 @@ void* UIMessageDataPtr::DeletingDtor(char flags /* src: GUESS (medium) */) {
     SKD_FN(1409925d0);
     try {
         UIMessageDataPtr* self = this;  // src: GUESS (medium) (alias of the message object)
-        Struct_1409925d0_payload* payload = (Struct_1409925d0_payload*)this->unk10;  // src: GUESS (medium) (refcounted payload at +0x10)
+        Struct_1409925d0_payload* payload = (Struct_1409925d0_payload*)this->actor;  // src: GUESS (medium) (refcounted payload at +0x10)
         if (payload) {
             volatile long* refCount = (volatile long*)&payload->unk28;  // src: GUESS (medium) (refcount field)
             long oldCount = _InterlockedExchangeAdd(refCount, -1);  // src: GUESS (low)

@@ -50,8 +50,8 @@ struct CombatPathT_Generic_FindTargetLocation_Standard_Ref : public CombatPathT 
     unsigned char _pad_5C[0x4];
     uint64_t unk60;                           // 60  std::uint64_t
     uint64_t unk68;                           // 68  std::uint64_t
-    uint8_t unk70[24];                        // 70  std::uint8_t [0x18]  // src: SHAPE (embedded object: its address taken at 3 sites in 3 functions, never read at +0; extent up to the next offset our code touches; no type evidence)
-    uint32_t unk88;                           // 88  std::uint32_t
+    uint8_t searchPolicy[24];                 // 70  std::uint8_t [0x18]  // src: SHAPE (embedded object: its address taken at 3 sites in 3 functions, never read at +0; extent up to the next offset our code touches; no type evidence)  // src: GUESS (confidence: high) (saved and loaded by CombatPathingSearchPolicyStandard functions)
+    uint32_t destination;                     // 88  std::uint32_t  // src: GUESS (confidence: high) (saved, loaded and updated by CombatPathDestinationRef functions)
     unsigned char _pad_8C[0x20];
     float unkAC;                              // AC
     float unkB0;                              // B0
@@ -87,7 +87,7 @@ static_assert(offsetof(CombatPathT_Generic_FindTargetLocation_Standard_Ref, unk5
 static_assert(offsetof(CombatPathT_Generic_FindTargetLocation_Standard_Ref, unk58) == 0x58, "CombatPathT_Generic_FindTargetLocation_Standard_Ref layout");
 static_assert(offsetof(CombatPathT_Generic_FindTargetLocation_Standard_Ref, unk60) == 0x60, "CombatPathT_Generic_FindTargetLocation_Standard_Ref layout");
 static_assert(offsetof(CombatPathT_Generic_FindTargetLocation_Standard_Ref, unk68) == 0x68, "CombatPathT_Generic_FindTargetLocation_Standard_Ref layout");
-static_assert(offsetof(CombatPathT_Generic_FindTargetLocation_Standard_Ref, unk70) == 0x70, "CombatPathT_Generic_FindTargetLocation_Standard_Ref layout");
-static_assert(offsetof(CombatPathT_Generic_FindTargetLocation_Standard_Ref, unk88) == 0x88, "CombatPathT_Generic_FindTargetLocation_Standard_Ref layout");
+static_assert(offsetof(CombatPathT_Generic_FindTargetLocation_Standard_Ref, searchPolicy) == 0x70, "CombatPathT_Generic_FindTargetLocation_Standard_Ref layout");
+static_assert(offsetof(CombatPathT_Generic_FindTargetLocation_Standard_Ref, destination) == 0x88, "CombatPathT_Generic_FindTargetLocation_Standard_Ref layout");
 static_assert(offsetof(CombatPathT_Generic_FindTargetLocation_Standard_Ref, unkAC) == 0xAC, "CombatPathT_Generic_FindTargetLocation_Standard_Ref layout");
 static_assert(offsetof(CombatPathT_Generic_FindTargetLocation_Standard_Ref, unkB0) == 0xB0, "CombatPathT_Generic_FindTargetLocation_Standard_Ref layout");

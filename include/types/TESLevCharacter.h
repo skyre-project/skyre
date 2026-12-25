@@ -156,9 +156,9 @@ static_assert(offsetof(TESLevCharacter, entries) == 0x38, "TESLevCharacter layou
 static_assert(offsetof(TESLevCharacter, chanceNone) == 0x40, "TESLevCharacter layout");
 static_assert(offsetof(TESLevCharacter, llFlags) == 0x41, "TESLevCharacter layout");
 static_assert(offsetof(TESLevCharacter, numEntries) == 0x42, "TESLevCharacter layout");
-static_assert(offsetof(TESLevCharacter, unk13) == 0x43, "TESLevCharacter layout");
+static_assert(offsetof(TESLevCharacter, scriptAddedCount) == 0x43, "TESLevCharacter layout");
 static_assert(offsetof(TESLevCharacter, pad14) == 0x44, "TESLevCharacter layout");
-static_assert(offsetof(TESLevCharacter, unk18) == 0x48, "TESLevCharacter layout");
+static_assert(offsetof(TESLevCharacter, scriptAddedEntries) == 0x48, "TESLevCharacter layout");
 static_assert(offsetof(TESLevCharacter, chanceGlobal) == 0x50, "TESLevCharacter layout");
 // inherit.py: base TESModelTextureSwap at 0x58 (was offsetof(TESLevCharacter, __vftable_TESModelTextureSwap_); `inherit.py verify` checks it)
 static_assert(offsetof(TESLevCharacter, model) == 0x60, "TESLevCharacter layout");

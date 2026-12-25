@@ -82,6 +82,6 @@ struct BGSProcedureForceGreet : public BGSProcedureTyped {
 
 static_assert(sizeof(BGSProcedureForceGreet) == 0x38, "BGSProcedureForceGreet layout");
 static_assert(offsetof(BGSProcedureForceGreet, parameters) == 0x08, "BGSProcedureForceGreet layout");
-static_assert(offsetof(BGSProcedureForceGreet, unk20) == 0x20, "BGSProcedureForceGreet layout");
+static_assert(offsetof(BGSProcedureForceGreet, parametersArePointers) == 0x20, "BGSProcedureForceGreet layout");
 static_assert(offsetof(BGSProcedureForceGreet, flags) == 0x28, "BGSProcedureForceGreet layout");
 static_assert(offsetof(BGSProcedureForceGreet, flagOverrides) == 0x30, "BGSProcedureForceGreet layout");

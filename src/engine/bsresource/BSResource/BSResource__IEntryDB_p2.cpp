@@ -62,8 +62,8 @@ int BSResource__IEntryDB::ProcessDeferredJobs(long long context /* src: GUESS (m
 
         unsigned bucket;  // src: GUESS (medium)
         do {
-            bucket = this->unkC8;
-        } while ((unsigned)_InterlockedCompareExchange((long*)&this->unkC8, (bucket + 1) & 7, bucket) != bucket);
+            bucket = this->readyRingIndex;
+        } while ((unsigned)_InterlockedCompareExchange((long*)&this->readyRingIndex, (bucket + 1) & 7, bucket) != bucket);
 
         if (((long long*)this)[(unsigned long long)bucket * 3 + 2] != 0) {
             Struct_140ecd910_job* job = 0;  // src: GUESS (medium)

@@ -52,7 +52,7 @@ struct _A0x3b91968a__BSScaleformAllocatorPaged {
 
     unsigned char _pad_8[0x8];
     void* unk10;                              // 10
-    void* unk18;                              // 18
+    void* sysAlloc;                           // 18  // src: GUESS (confidence: high) (Alloc, Free and GetInfo forward to it as a GSysAllocPaged)
 
     // ---- class methods ----
     SKD_METHOD void* Alloc_1411726d0(uint64_t size, uint64_t align); // sub_1411726d0
@@ -64,4 +64,4 @@ struct _A0x3b91968a__BSScaleformAllocatorPaged {
 
 static_assert(sizeof(_A0x3b91968a__BSScaleformAllocatorPaged) == 0x20, "_A0x3b91968a__BSScaleformAllocatorPaged layout");
 static_assert(offsetof(_A0x3b91968a__BSScaleformAllocatorPaged, unk10) == 0x10, "_A0x3b91968a__BSScaleformAllocatorPaged layout");
-static_assert(offsetof(_A0x3b91968a__BSScaleformAllocatorPaged, unk18) == 0x18, "_A0x3b91968a__BSScaleformAllocatorPaged layout");
+static_assert(offsetof(_A0x3b91968a__BSScaleformAllocatorPaged, sysAlloc) == 0x18, "_A0x3b91968a__BSScaleformAllocatorPaged layout");

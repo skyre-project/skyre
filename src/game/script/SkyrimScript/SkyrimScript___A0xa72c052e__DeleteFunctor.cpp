@@ -69,7 +69,7 @@ unsigned long long* SkyrimScript___A0xa72c052e__DeleteFunctor::sub_140a42da0(uns
     SKD_FN(140a42da0);
     RefGuard guard;  // src: GUESS (medium)
     Opaque_140a42da0_refPtr* resolved = 0;  // src: GUESS (medium)
-    BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)&this->unk10[0], (char**)&resolved);
+    BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)&this->refHandle[0], (char**)&resolved);
     Opaque_140a42da0_refPtr* refPtr = resolved;  // src: GUESS (medium)
     guard.p = (RefObj*)refPtr;
     if (refPtr) {
@@ -92,14 +92,14 @@ unsigned long long* SkyrimScript___A0xa72c052e__DeleteFunctor::sub_140a42da0(uns
 // sub_140a42e80: returns sub_1409b2680(a1,a2) && sub_1409d1ad0(a2, a1+0x10)
 bool SkyrimScript___A0xa72c052e__DeleteFunctor::sub_140a42e80(char* other /* src: GUESS (low) */) {
     SKD_FN(140a42e80);
-    return ((SkyrimScript__DelayFunctor*)this)->Save(other) && sub_1409d1ad0(other, (char*)&this->unk10[0]);
+    return ((SkyrimScript__DelayFunctor*)this)->Save(other) && sub_1409d1ad0(other, (char*)&this->refHandle[0]);
 }
 
 // sub_140a42ed0  name: SkyrimScript::`anonymous namespace'::DeleteFunctor::Load  // src: LE_MAP (by vtable slot, confidence: high: slot 0x6 of SkyrimScript::DelayFunctor; the LE vtables of the classes with this slot have it there)
 // sub_140a42ed0: two-predicate bool check, then swap a refcounted pointer at +0x18 with (char*)DAT_1421a36e0->+0x210.
 unsigned int SkyrimScript___A0xa72c052e__DeleteFunctor::TryBindAndSwapRef(void* other /* src: GUESS (medium) */) {
     SKD_FN(140a42ed0);
-    bool ok = ((SkyrimScript__DelayFunctor*)this)->ReadFormID((BSStorage*)other) && SkyrimScript_LoadObjectReferenceHandle(other, &this->unk10[0]);  // src: GUESS (medium)
+    bool ok = ((SkyrimScript__DelayFunctor*)this)->ReadFormID((BSStorage*)other) && SkyrimScript_LoadObjectReferenceHandle(other, &this->refHandle[0]);  // src: GUESS (medium)
     Struct_140a42ed0_oldPtr* oldPtr = (Struct_140a42ed0_oldPtr*)this->vm;  // src: GUESS (medium) refcounted slot being replaced
     Struct_140a42ed0_newPtr* newPtr = (Struct_140a42ed0_newPtr*)(*(char**)&GameVM_pInstance->impl);  // src: GUESS (medium) replacement from global
     if ((char*)newPtr != (char*)oldPtr) {

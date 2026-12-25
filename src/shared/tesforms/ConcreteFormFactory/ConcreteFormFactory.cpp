@@ -2276,8 +2276,8 @@ TESForm* ConcreteFormFactory::CreateImpl_TESEffectShader() {
     TESTexture_ctor((char*)&effect->holesTexture);  // src: GUESS (low)
     TESTexture_ctor((char*)&effect->membranePaletteTexture);  // src: GUESS (low)
     TESTexture_ctor((char*)&effect->particlePaletteTexture);  // src: GUESS (low)
-    effect->unk210 = 0;
-    effect->unk218 = 0;
+    effect->cachedParticleShaderProperty = 0;
+    effect->cachedParticleShaderGeometry = 0;
     effect->formType = 0x55;
     sub_14026ab40((char*)&effect->data);  // src: GUESS (low)
     return effect;  // src: GUESS (low)
@@ -3853,10 +3853,10 @@ TESForm* ConcreteFormFactory::CreateImpl_BGSCameraShot() {
     *(void**)&static_cast<TESImageSpaceModifiableForm&>(*shot) = BGSCameraShot_vftable_TESImageSpaceModifiableForm;
     shot->locationNode = 0;
     shot->targetNode = 0;
-    shot->unk98 = BSUntypedPointerHandle_16_10_hNull;
+    shot->targetRefHandle = BSUntypedPointerHandle_16_10_hNull;
     shot->cameraNode = 0;
     shot->avObject = 0;
-    *(unsigned short*)&shot->unkB0 = 0xFF;
+    *(unsigned short*)&shot->hasAnimatedRotation = 0xFF;
     shot->cameraHandle.entry = 0;
     shot->formType = 0x60;
     shot->data.cameraAction = 2;

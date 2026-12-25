@@ -38,7 +38,7 @@ extern "C" void* DAT_placeholder_unused;
 // sub_14024ebc0: validate 'DATA' tag at self+0x110, dispatch on setting type, optional byteswap of setting+8
 char GameSettingCollection::WriteSetting(SettingT* setting /* src: GUESS (medium) */) {
     SKD_FN(14024ebc0);
-    TESFile* file = (TESFile*)(*(char**)&this->unk110);  // src: GUESS (medium) data file handle
+    TESFile* file = (TESFile*)(*(char**)&this->settingFile);  // src: GUESS (medium) data file handle
     if (!file)
         return 0;
     file->NextChunk();
@@ -66,7 +66,7 @@ char GameSettingCollection::WriteSetting(SettingT* setting /* src: GUESS (medium
 // vtbl[4] ReadSetting(this, setting) read the record's DATA (hosts2 fix: the Setting* argument was dropped).
 unsigned int GameSettingCollection::ReadSetting(void* file /* src: GUESS (medium) */, void* name /* src: GUESS (high) */) {
     SKD_FN(14024ecf0);
-    this->unk110 = file;
+    this->settingFile = file;
     unsigned char read_ok = 0;  // src: GUESS (medium)
     this->unk08 = 0;
     unsigned int bucket = ((unsigned int (*)(void*, void*))(*(const NiTStringTemplateMap_vtbl**)&this->unk118)->KeyToHashIndex)(&this->unk118, name);  // src: GUESS (medium)
@@ -88,5 +88,5 @@ LABEL_7:
 // sub_14024ecb0  name: GameSettingCollection::OpenHandle  // src: COMMONLIB (vtable slot 0x5)
 bool GameSettingCollection::OpenHandle_14024ecb0() {
     SKD_FN(14024ecb0);
-    return this->unk110 != nullptr;
+    return this->settingFile != nullptr;
 }

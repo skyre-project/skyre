@@ -46,7 +46,7 @@ unsigned char BaseExtraList::IsPresenceBitSet() {
     {
         Lk_140164840 lk((char*)&((ExtraDataList*)this)->_lock);
         ExtraPresenceBits* presenceBits = this->presence;  // src: GUESS (medium)
-        if (presenceBits) isSet = (presenceBits->unk05 >> 6) & 1;
+        if (presenceBits) isSet = (presenceBits->presenceBits40To47 >> 6) & 1;
     }
     return isSet;  // src: GUESS (low)
 }

@@ -56,7 +56,7 @@ extern "C" unsigned int sub_140f21120(float distance /* src: GUESS (low) */, Str
     case 1u: {
         CollisionBvhNode* colObjA = (CollisionBvhNode*)nodeA->unk40;  // src: GUESS (medium) [retyped colObjA -> CollisionBvhNode: GUESS (confidence: medium), read off the code]
         Struct_140f21120_colObjB* colObjB = (Struct_140f21120_colObjB*)nodeB->listNode;  // src: GUESS (medium)
-        if (!colObjA->unk60)
+        if (!colObjA->worldVertices)
             NiCollisionData_CreateWorldVertices(colObjA);
         if (!colObjB->unk60)
             NiCollisionData_CreateWorldVertices(colObjB);
@@ -78,7 +78,7 @@ extern "C" unsigned int sub_140f21120(float distance /* src: GUESS (low) */, Str
     }
     case 2u: {
         CollisionBvhNode* colObjA = (CollisionBvhNode*)nodeA->unk40;  // src: GUESS (medium)
-        if (!colObjA->unk60)
+        if (!colObjA->worldVertices)
             return (unsigned char)sub_140f24da0(distance, (NiCollisionRecord*)nodeA, nodeB, hitFlag);
         Struct_140f21120_colObjB* colObjB = (Struct_140f21120_colObjB*)nodeB->listNode;  // src: GUESS (medium)
         if (!colObjB->unk60)
@@ -106,7 +106,7 @@ extern "C" unsigned int sub_140f21120(float distance /* src: GUESS (low) */, Str
             unsigned int res = NiCollisionData_TestCollisionProcessing(
                 (NiCollisionData*)c1,
                 (char*)(uintptr_t)(c1->unk30),
-                (char*)(uintptr_t)(c2->unk30));
+                (char*)(uintptr_t)(c2->propagationMode));
             if (res == 1)
                 return res;
         }
@@ -115,7 +115,7 @@ extern "C" unsigned int sub_140f21120(float distance /* src: GUESS (low) */, Str
     case 4u: {
         CollisionBvhNode* colObjA = (CollisionBvhNode*)nodeA->unk40;  // src: GUESS (medium)
         Struct_140f21120_colObjB* colObjB = (Struct_140f21120_colObjB*)nodeB->listNode;  // src: GUESS (medium)
-        if (!colObjA->unk60)
+        if (!colObjA->worldVertices)
             NiCollisionData_CreateWorldVertices(colObjA);
         if (!colObjB->unk60)
             NiCollisionData_CreateWorldVertices(colObjB);
@@ -135,7 +135,7 @@ extern "C" unsigned int sub_140f21120(float distance /* src: GUESS (low) */, Str
         if (NiCollisionData_TestCollisionProcessing(
                 (NiCollisionData*)c1,
                 (char*)(uintptr_t)(c1->unk30),
-                (char*)(uintptr_t)(c2->unk30)) != 1)
+                (char*)(uintptr_t)(c2->propagationMode)) != 1)
             return 0;
         return 1;
     }

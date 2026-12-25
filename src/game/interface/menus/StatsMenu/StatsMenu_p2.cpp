@@ -842,12 +842,12 @@ void StatsMenu::InterpolateCamera(float factor /* src: GUESS (medium) */) {
     SKD_FN(1409781d0);
     float clamped = factor;  // src: GUESS (low)
     if (factor > kFloat_1_copy10 ||
-        (this->cameraAnimDuration + (*(float*)&this->unk278)) < (float)appTimer)
+        (this->cameraAnimDuration + (*(float*)&this->cameraAnimStartTime)) < (float)appTimer)
         clamped = kFloat_1_copy10;
     *(char*)&this->flags = !(clamped >= kFloat_1_copy10);
 
     char blendOut[16];  // src: GUESS (medium)
-    NiQuaternion_Slerp(blendOut, clamped, &this->cameraStartRotation, &this->unk25C);  // src: GUESS (low)
+    NiQuaternion_Slerp(blendOut, clamped, &this->cameraStartRotation, &this->cameraEndRotation);  // src: GUESS (low)
     NiQuaternion_ToRotation((float*)blendOut, (float*)&this->camera->local);
 
     FloatInt s;  // src: GUESS (low)
@@ -858,7 +858,7 @@ void StatsMenu::InterpolateCamera(float factor /* src: GUESS (medium) */) {
     float startZ = this->cameraStartPosZ;  // src: GUESS (low)
     NiCamera* target = this->camera;  // src: GUESS (medium)
     float endZ = this->cameraEndPosZ;  // src: GUESS (low)
-    float blendY = ((this->cameraEndPosY - this->unk254) * clamped) + this->unk254;  // src: GUESS (low)
+    float blendY = ((this->cameraEndPosY - this->cameraStartPosY) * clamped) + this->cameraStartPosY;  // src: GUESS (low)
     target->local.translate.x = ((this->cameraEndPosX - this->cameraStartPosX) * clamped) + this->cameraStartPosX;
     target->local.translate.y = blendY;
     target->local.translate.z = ((endZ - startZ) * clamped) + startZ;

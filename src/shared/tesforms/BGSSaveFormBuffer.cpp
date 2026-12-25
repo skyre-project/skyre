@@ -101,7 +101,7 @@ BGSSaveFormBuffer* BGSSaveFormBuffer::Construct() {
     BGSSaveGameBuffer_ctor((BGSSaveGameBuffer*)self);
     self->unk00 = vtbl_14190c358;
     // zero the trailing fields that the base init does not touch
-    this->unk18 = 0;
+    this->numericFormID = 0;
     this->unk1A = 0;
     *(unsigned*)((Struct_140639590_self_2*)self)->unk1B = 0;
     *(unsigned short*)((Struct_140639590_self_2*)self)->unk1F = 0;
@@ -147,11 +147,11 @@ BGSSaveFormBuffer* BGSSaveFormBuffer::DeletingDtor(char flags /* src: GUESS (med
 void BGSSaveFormBuffer::SetHeader(void* unused__p, unsigned formId /* src: GUESS (low) */, unsigned value /* src: GUESS (low) */, unsigned char flag /* src: GUESS (low) */) {
     SKD_FN(1406397e0);
     Opaque_1406397e0_unused* unused = (Opaque_1406397e0_unused*)unused__p;
-    BGSNumericIDIndex_SetNumericID(&this->unk18, (unsigned int)unused);
+    BGSNumericIDIndex_SetNumericID(&this->numericFormID, (unsigned int)unused);
     // packed header: the dword at +0x1B is unaligned
-    *(unsigned*)&this->unk1B = formId;
-    BGSSaveLoadFormInfo_SetFormType(&this->unk1F, value);
-    *(unsigned char*)&this->unk20 = flag;
+    *(unsigned*)&this->changeFlags = formId;
+    BGSSaveLoadFormInfo_SetFormType(&this->formInfo, value);
+    *(unsigned char*)&this->formVersion = flag;
 }
 
 // sub_1406395d0  name: BGSSaveFormBuffer::Save  // src: FO4_PDB (order: between 140639590 and 1406397e0; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 455, here 509)
@@ -161,11 +161,11 @@ void BGSSaveFormBuffer::Save_1406395d0(void* stream__p) {
     Stream* stream /* src: GUESS (medium) */ = (Stream*)stream__p;
     unsigned int len = this->bufferPosition;  // src: GUESS (medium)
     unsigned int mode = sub_1406141a0((char*)(uintptr_t)len);  // src: GUESS (medium)
-    this->unk1F &= 0x3F;
-    this->unk1F |= (unsigned char)(mode << 6);
+    this->formInfo &= 0x3F;
+    this->formInfo |= (unsigned char)(mode << 6);
 
     int count = 1;  // src: GUESS (medium)
-    stream->totalWritten += stream->write(stream, &this->unk18, 9, &count, 1);
+    stream->totalWritten += stream->write(stream, &this->numericFormID, 9, &count, 1);
 
     if (pSaveLoadManager[0x120]) {
         unsigned int extra = sub_1406141c0((char*)(uintptr_t)mode);  // src: GUESS (low)

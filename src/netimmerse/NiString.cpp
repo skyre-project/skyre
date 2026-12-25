@@ -278,9 +278,9 @@ char** NiString::Construct_14156b540(const char* s /* src: GUESS (medium) */) {
     SKD_FN(14156b540);
     NiString* out /* src: GUESS (medium) */ = this;
     char* buf = (char*)NiString_Allocate((long long)s);  // src: GUESS (medium)
-    out->unk00 = buf;
+    out->charBuffer = buf;
     *buf = 0;
-    char* str = (char*)out->unk00;  // src: GUESS (medium)
+    char* str = (char*)out->charBuffer;  // src: GUESS (medium)
     if (str) {
         u64 len = 0xFFFFFFFFFFFFFFFFull;  // src: GUESS (medium)
         do
@@ -380,15 +380,15 @@ void NiString::Destruct_14156b700() {
     SKD_FN(14156b700);
     NiString* handle /* src: GUESS (high) */ = this;
     try {
-        char* payload = (char*)handle->unk00;  // src: GUESS (medium)
+        char* payload = (char*)handle->charBuffer;  // src: GUESS (medium)
         if (payload) {
             _InterlockedDecrement64((volatile long long*)(payload - 0x10));
             if (!*(volatile long long*)(payload - 0x10)) {
-                char* reloaded = (char*)handle->unk00;  // src: GUESS (medium)
+                char* reloaded = (char*)handle->charBuffer;  // src: GUESS (medium)
                 if (reloaded)
                     crt_NiFree(reloaded - 0x18);
             }
-            handle->unk00 = 0;
+            handle->charBuffer = 0;
         }
     } catch (...) {
         throw;
@@ -415,23 +415,23 @@ void NiString::Empty() {
 // sub_14156b810  name: NiString::SetAt  // src: FO4_PDB (order: between 14156b700 and 14156bdb0; bytes alike, no other candidate close, callees or strings agree; FO4 size 131, here 143)
 unsigned long long NiString::SetAt(unsigned index /* src: GUESS (medium) */, bool value /* src: GUESS (medium) */) {
     SKD_FN(14156b810);
-    char* data = (char*)this->unk00;  // src: GUESS (medium)
+    char* data = (char*)this->charBuffer;  // src: GUESS (medium)
     unsigned long long ret = data ? *(unsigned long long*)(data - 0x8) : 0;  // src: GUESS (medium) array length stored before data
     if (index < (unsigned)ret) {
         if (data) {
             // Shared buffer: clone before writing (copy-on-write).
             if (*(long long*)(data - 0x10) > 1) {
-                this->unk00 = NiString_AllocateAndCopyHandle(data);
+                this->charBuffer = NiString_AllocateAndCopyHandle(data);
                 _InterlockedDecrement64((volatile long long*)(data - 0x10));
                 if (!*(long long*)(data - 0x10))
                     ((void (*)(const char* block /* src: GUESS (medium) */))crt_NiFree)(data - 0x18);
             }
         }
-        ret = (unsigned long long)this->unk00;
-        ((char*)this->unk00)[index] = value;
+        ret = (unsigned long long)this->charBuffer;
+        ((char*)this->charBuffer)[index] = value;
         if (!value) {
             // Storing false also records the index in the length slot.
-            ret = (unsigned long long)this->unk00;
+            ret = (unsigned long long)this->charBuffer;
             if (ret)
                 ((unsigned long long*)ret)[-1] = index;
         }
@@ -544,7 +544,7 @@ char** NiString::Mid(void* outStr__p, uint32_t startIdx /* src: GUESS (medium) *
     NiString* outStr /* src: GUESS (medium) */ = (NiString*)outStr__p;
     u64 start = startIdx;  // src: GUESS (medium)
     uint32_t end = startIdx + countArg;  // src: GUESS (medium)
-    char* srcBuf = (char*)srcStr->unk00;  // src: GUESS (medium)
+    char* srcBuf = (char*)srcStr->charBuffer;  // src: GUESS (medium)
     uint32_t len0 = srcBuf ? (uint32_t)*(uint64_t*)(srcBuf - 8) : 0u;  // src: GUESS (medium)
     if (end > len0 || countArg == 0xFFFFFFFFu) {
         end = srcBuf ? (uint32_t)*(uint64_t*)(srcBuf - 8) : 0u;
@@ -554,17 +554,17 @@ char** NiString::Mid(void* outStr__p, uint32_t startIdx /* src: GUESS (medium) *
         size_t n = count;  // src: GUESS (medium)
         RefStr tmp(count + 2);  // src: GUESS (low)
         char* buf = tmp.p;  // src: GUESS (medium)
-        strncpy_s(buf, *(uint64_t*)(buf - 24) - 25ull, (char*)srcStr->unk00 + start, n);
+        strncpy_s(buf, *(uint64_t*)(buf - 24) - 25ull, (char*)srcStr->charBuffer + start, n);
         buf[n] = 0;
         size_t len = 0xFFFFFFFFFFFFFFFFull;  // src: GUESS (low)
         do {
             ++len;
         } while (buf[len] != 0);
         *(uint64_t*)(buf - 8) = len;
-        outStr->unk00 = buf;
+        outStr->charBuffer = buf;
         _InterlockedIncrement64((volatile long long*)(buf - 16));
     } else {
-        outStr->unk00 = nullptr;
+        outStr->charBuffer = nullptr;
     }
     return (char**)outStr;  // src: GUESS (low)
 }
@@ -659,24 +659,24 @@ void* NiString::Reverse() {
     unsigned char swapByte;  // src: GUESS (medium)
     unsigned int loIndex;  // src: GUESS (medium)
 
-    buffer = (char*)this->unk00;
+    buffer = (char*)this->charBuffer;
     index = 0;
     result = 0;
-    if (this->unk00)
-        result = *(unsigned long long*)((char*)this->unk00 - 8);
+    if (this->charBuffer)
+        result = *(unsigned long long*)((char*)this->charBuffer - 8);
     if ((unsigned int)result >= 2) {
         if (!buffer)
             goto LABEL_11;
         // Shared buffer: clone it before writing, then release our reference.
         if (*(unsigned long long*)(buffer - 0x10) > 1u) {
-            this->unk00 = ((void* (*)(void* a))NiString_AllocateAndCopyHandle)(this->unk00);
+            this->charBuffer = ((void* (*)(void* a))NiString_AllocateAndCopyHandle)(this->charBuffer);
             _InterlockedDecrement64((volatile long long*)(buffer - 0x10));
             if (!*(unsigned long long*)(buffer - 0x10))
                 crt_NiFree(buffer - 0x18);
         }
-        result = (unsigned long long)this->unk00;
-        if (this->unk00)
-            count = *(unsigned long long*)((char*)this->unk00 - 8);
+        result = (unsigned long long)this->charBuffer;
+        if (this->charBuffer)
+            count = *(unsigned long long*)((char*)this->charBuffer - 8);
         else {
         LABEL_11:
             count = 0;
@@ -685,10 +685,10 @@ void* NiString::Reverse() {
         if ((unsigned int)count != 1) {
             do {
                 loIndex = index++;
-                swapByte = *((unsigned char*)this->unk00 + loIndex);
-                *((unsigned char*)this->unk00 + loIndex) = *((unsigned char*)this->unk00 + hiIndex);
-                result = (unsigned long long)this->unk00;
-                *((unsigned char*)this->unk00 + hiIndex) = swapByte;
+                swapByte = *((unsigned char*)this->charBuffer + loIndex);
+                *((unsigned char*)this->charBuffer + loIndex) = *((unsigned char*)this->charBuffer + hiIndex);
+                result = (unsigned long long)this->charBuffer;
+                *((unsigned char*)this->charBuffer + hiIndex) = swapByte;
                 hiIndex = hiIndex - 1;
             } while (index < hiIndex);
         }
@@ -774,9 +774,9 @@ unsigned long long NiString::Concatenate_14156cb40(char ch /* src: GUESS (high) 
 char NiString::ToBool(char* out /* src: GUESS (medium) */) {
     SKD_FN(14156cbb0);
     NiString* str /* src: GUESS (medium) */ = this;
-    char* chars = (char*)str->unk00;  // src: GUESS (medium)
+    char* chars = (char*)str->charBuffer;  // src: GUESS (medium)
     unsigned long long strLength = 0;  // src: GUESS (medium)
-    if (str->unk00)
+    if (str->charBuffer)
         strLength = *(unsigned long long*)(chars - 8);  // length prefix sits 8 bytes before the chars
     char allWhitespace = 1;  // src: GUESS (high)
     unsigned skip = 0;  // src: GUESS (medium)
@@ -1170,7 +1170,7 @@ char NiString::Resize(int addLen /* src: GUESS (medium) */) {
     SKD_FN(14156e7d0);
     NiString* dst /* src: GUESS (medium) */ = this;
     unsigned int copiedLen = 0;  // src: GUESS (medium)
-    char* oldData = (char*)dst->unk00;  // src: GUESS (medium)
+    char* oldData = (char*)dst->charBuffer;  // src: GUESS (medium)
     unsigned long long oldLen = 0;  // src: GUESS (medium)
     if (oldData)
         oldLen = *(unsigned long long*)(oldData - 0x8);
@@ -1183,7 +1183,7 @@ char NiString::Resize(int addLen /* src: GUESS (medium) */) {
     if ((unsigned long long)newLen + 1 <= capacity)
         return 0;
     char* newData = (char*)NiString_Allocate(newLen);  // src: GUESS (medium)
-    char* curData = (char*)dst->unk00;  // src: GUESS (medium)
+    char* curData = (char*)dst->charBuffer;  // src: GUESS (medium)
     unsigned long long curLen;  // src: GUESS (medium)
     if (curData) {
         curLen = *(unsigned long long*)(curData - 0x8);
@@ -1193,16 +1193,16 @@ char NiString::Resize(int addLen /* src: GUESS (medium) */) {
     }
     crt_memcpy(newData, curData, (unsigned int)curLen);
     newData[copiedLen] = 0;
-    char* staleData = (char*)dst->unk00;  // src: GUESS (medium)
+    char* staleData = (char*)dst->charBuffer;  // src: GUESS (medium)
     if (staleData) {
         // Drop our reference to the old buffer; free it when the count hits zero.
         _InterlockedDecrement64((volatile __int64*)(staleData - 0x10));
         if (*(volatile __int64*)(staleData - 0x10) == 0) {
-            if (dst->unk00)
-                crt_NiFree((char*)dst->unk00 - 0x18);
+            if (dst->charBuffer)
+                crt_NiFree((char*)dst->charBuffer - 0x18);
         }
     }
-    dst->unk00 = newData;
+    dst->charBuffer = newData;
     if (newData) {
         // Recompute the length from the new buffer's terminator.
         unsigned long long strLen = 0xFFFFFFFFFFFFFFFFull;  // src: GUESS (medium)
@@ -1220,25 +1220,25 @@ long long NiString::SetBuffer(void* src__p) {
     SKD_FN(14156e8b0);
     NiString* dst /* src: GUESS (medium) */ = this;
     NiString* src /* src: GUESS (medium) */ = (NiString*)src__p;
-    char* srcPtr = (char*)src->unk00;  // src: GUESS (medium) pointer value being copied
-    char* oldPtr = (char*)dst->unk00;  // refcounted object currently held by *dst
-    if ((char*)src->unk00 != (char*)dst->unk00) {
+    char* srcPtr = (char*)src->charBuffer;  // src: GUESS (medium) pointer value being copied
+    char* oldPtr = (char*)dst->charBuffer;  // refcounted object currently held by *dst
+    if ((char*)src->charBuffer != (char*)dst->charBuffer) {
         if (oldPtr) {
             // Release the old object; its refcount lives 0x10 bytes before the pointer.
             _InterlockedDecrement64((volatile long long*)(oldPtr - 0x10));
             if (!*(long long*)(oldPtr - 0x10)) {
-                char* freed = (char*)dst->unk00;  // src: GUESS (low) re-read before destroying
+                char* freed = (char*)dst->charBuffer;  // src: GUESS (low) re-read before destroying
                 if (freed)
                     crt_NiFree(freed - 0x18);
             }
-            dst->unk00 = 0;
-            srcPtr = (char*)src->unk00;
+            dst->charBuffer = 0;
+            srcPtr = (char*)src->charBuffer;
         }
         if (srcPtr) {
             _InterlockedIncrement64((volatile long long*)(srcPtr - 0x10));
-            srcPtr = (char*)src->unk00;
+            srcPtr = (char*)src->charBuffer;
         }
-        dst->unk00 = srcPtr;
+        dst->charBuffer = srcPtr;
     }
     return (long long)srcPtr;  // src: GUESS (low)
 }
@@ -1249,7 +1249,7 @@ char* NiString::vformat(const char* format /* src: GUESS (medium) */, void* args
     SKD_FN(14156eb10);
     NiString* strRef /* src: GUESS (medium) */ = this;
     Opaque_14156eb10_args* args /* src: GUESS (medium) */ = (Opaque_14156eb10_args*)args__p;
-    char* buf = (char*)strRef->unk00;  // src: GUESS (medium)
+    char* buf = (char*)strRef->charBuffer;  // src: GUESS (medium)
     size_t capacity;  // src: GUESS (medium)
     if (buf) {
         // capacity is stored in the header 24 bytes before the character data

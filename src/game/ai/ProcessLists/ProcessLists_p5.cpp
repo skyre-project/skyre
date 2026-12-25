@@ -253,7 +253,7 @@ void ProcessLists::SpawnReferenceMuzzleFlash(Projectile* projectile /* src: GUES
     if (!owner || !projectile) return;
     owner->GetHandle(&hash);
     found = 0;
-    listHead = (Struct_1407845e0_listHead*)&this->unk148;
+    listHead = (Struct_1407845e0_listHead*)&this->muzzleFlashList;
     node = listHead;
     while (node && (node->unk08 || node->unk00)) {
         entry = (Struct_1407f61c0*)node->unk00;
@@ -298,7 +298,7 @@ void* ProcessLists::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */
     stream->LoadDataEndian(&base->playerActionCommentTimer, 4);
     stream->LoadDataEndian(&base->playerKnockObjectCommentTimer, 4);
     stream->LoadDataEndian(&base->crimeUpdateTimer, 4);
-    stream->LoadDataEndian(&base->unk018, 4);
+    stream->LoadDataEndian(&base->nextCrimeNumber, 4);
     void** slotHead = (void**)&base->globalCrimes[0];  // src: GUESS (medium) (7 slot list heads at +0xb0)
     Struct_140786a40_lastNode* lastNode = 0;  // src: GUESS (low) (last value returned by the last call)
     int slotsLeft = 7;  // src: GUESS (high) (loop runs 7 times)

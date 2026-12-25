@@ -12,9 +12,9 @@
 
 struct LinkedNodeListEntry {
     void* unk00;                              // 00
-    LinkedNodeListEntry* unk08;               // 08
+    LinkedNodeListEntry* next;                // 08  // src: GUESS (confidence: high) (both list cleanup functions follow it from node to node and unlink through it)
 };
 
 static_assert(sizeof(LinkedNodeListEntry) == 0x10, "LinkedNodeListEntry layout");
 static_assert(offsetof(LinkedNodeListEntry, unk00) == 0x00, "LinkedNodeListEntry layout");
-static_assert(offsetof(LinkedNodeListEntry, unk08) == 0x08, "LinkedNodeListEntry layout");
+static_assert(offsetof(LinkedNodeListEntry, next) == 0x08, "LinkedNodeListEntry layout");

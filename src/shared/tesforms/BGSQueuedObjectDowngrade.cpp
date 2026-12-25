@@ -48,11 +48,11 @@ extern "C" char DAT_1418e3018[];
 BGSQueuedObjectDowngrade* BGSQueuedObjectDowngrade::Construct(BGSTerrainNode* form /* src: FO4_PDB */ /* src: GUESS (medium) */) {
     SKD_FN(14051b280);
     try {
-        this->unk14 = 0;
+        this->isCancelled = 0;
         *(void**)this = BGSQueuedObjectDowngrade_vftable;
         this->newBlock = 0;
         this->unk10 = 2;
-        *(void**)&this->unk08 = form;
+        *(void**)&this->terrainNode = form;
         BGSBtoDB_Request(&this->newBlock, form, (form->nodeState >> 0x15) & 0x3fc,
                          form->baseCellX, form->baseCellY);
     } catch (...) {
@@ -66,21 +66,21 @@ BGSQueuedObjectDowngrade* BGSQueuedObjectDowngrade::Construct(BGSTerrainNode* fo
 __int64 BGSQueuedObjectDowngrade::Perform(__int64 arg2 /* src: GUESS (low) */, __int64 arg3 /* src: GUESS (low) */) {
     SKD_FN(14051b320);
     BGSDistantObjectBlock_Attach(((Struct_14051b320_newBlock*)this->newBlock)->data, arg2, arg3);
-    Struct_14051b280* state = this->unk08;  // src: GUESS (low) object at unk08 holding flags and record slots
+    Struct_14051b280* state = this->terrainNode;  // src: GUESS (low) object at terrainNode holding flags and record slots
     __int64 newRecord = (long long)this->newBlock;  // src: GUESS (medium) value swapped into state+0x10
     __int64 oldRecord = state->unk10;  // src: GUESS (medium) previous record, released below
     if (newRecord != oldRecord) {
         this->newBlock = nullptr;
         state->unk10 = newRecord;
         BSResource_ReleaseEntry_09980((void*)oldRecord);
-        state = this->unk08;
+        state = this->terrainNode;
     }
     state->unk40 &= 0xFFFFFE9Fu;
     state->unk40 |= 0x80u;
     unsigned int i = 0;  // src: GUESS (high) loop index over 4 records
     __int64 result;
     do {
-        char* records = ((char*)this->unk08->unk30);  // src: GUESS (medium) record array, stride 0x50
+        char* records = ((char*)this->terrainNode->unk30);  // src: GUESS (medium) record array, stride 0x50
         BGSTerrainNode* record = (BGSTerrainNode*)(records ? (char*)ARRAY_ELEMENT(Struct_14051b280_unk30_el, records, i) : 0);  // src: GUESS (medium) current record
         result = record->UnloadDataRecurse(2u);
         i = i + 1;
@@ -97,7 +97,7 @@ void BGSQueuedObjectDowngrade::Cancel_14051b3b0() {
         this->newBlock = 0;
         BSResource_ReleaseEntry_09980(queued);
     }
-    this->unk14 = 1;
+    this->isCancelled = 1;
 }
 
 // sub_14051c1a0  name: BGSQueuedObjectDowngrade::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BGSQueuedTerrainUpdate; 3 of 3 other functions with a known name in this slot have it; the LE vtable of the class too)

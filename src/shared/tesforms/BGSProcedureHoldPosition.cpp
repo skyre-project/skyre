@@ -73,16 +73,16 @@ extern "C" char DAT_1418cd098[];
 __int64 BGSProcedureHoldPosition::Process(void** arContext /* name src: FO4_PDB */) {
     SKD_FN(1404740b0);
     BGSProcedureHoldPositionExecState* data = (BGSProcedureHoldPositionExecState*)((Struct_1404740b0_a1*)arContext)->unk08;  // src: GUESS (low)
-    IAIWorldLocation* target = data->unk08;  // src: GUESS (medium) [retyped target -> BGSAIWorldLocationPointRadius: GUESS (confidence: medium), read off the code]
+    IAIWorldLocation* target = data->holdPositionLocation;  // src: GUESS (medium) [retyped target -> BGSAIWorldLocationPointRadius: GUESS (confidence: medium), read off the code]
     Actor* owner = (Actor*)*(char**)*arContext;  // src: GUESS (low)
     __int64 ret = 0;  // src: GUESS (medium) (return value of the Begin dispatch)
     if (!target || (ret = ((long long (*)(void*))(*(const IAIWorldLocation_vtbl**)target)->IsValid)(target), !(char)ret)) {
-        this->AllocateLocation((Struct_1404696e0*)arContext, 0, (s64*)&data->unk08);
-        IAIWorldLocation* current = data->unk08;  // src: GUESS (medium) [retyped current -> BGSAIWorldLocationPointRadius: GUESS (confidence: medium), read off the code]
+        this->AllocateLocation((Struct_1404696e0*)arContext, 0, (s64*)&data->holdPositionLocation);
+        IAIWorldLocation* current = data->holdPositionLocation;  // src: GUESS (medium) [retyped current -> BGSAIWorldLocationPointRadius: GUESS (confidence: medium), read off the code]
         if (current && (ret = ((long long (*)(void*))(*(const IAIWorldLocation_vtbl**)current)->IsValid)(current), (char)ret)) {
             CombatController* handler = owner->combatController;  // src: GUESS (low)
             if (handler)
-                return CombatController_StartHoldPosition((char*)handler, ((Struct_1404740b0_x18*)(((Struct_1404740b0_arContext*)(*arContext))->unk18))->unk08, data->unk08);
+                return CombatController_StartHoldPosition((char*)handler, ((Struct_1404740b0_x18*)(((Struct_1404740b0_arContext*)(*arContext))->unk18))->unk08, data->holdPositionLocation);
         } else {
             BGSProcessContext_SetNodeFailed((char*)arContext);
             return ret;  // src: GUESS (low)

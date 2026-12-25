@@ -12,7 +12,7 @@
 
 struct PathPolylineData {
     unsigned char _pad_0[0x8];
-    int32_t unk08;                            // 08  std::int32_t
+    int32_t pointCapacity;                    // 08  std::int32_t  // src: GUESS (confidence: medium) (its sign picks inline or heap storage for pointData)
     unsigned char _pad_C[0x4];
     void* pointData;                          // 10  // src: GUESS (confidence: medium) +0x10 (old: unk10)
     unsigned char _pad_18[0x68];
@@ -27,7 +27,7 @@ struct PathPolylineData {
 };
 
 static_assert(sizeof(PathPolylineData) == 0xA8, "PathPolylineData layout");
-static_assert(offsetof(PathPolylineData, unk08) == 0x08, "PathPolylineData layout");
+static_assert(offsetof(PathPolylineData, pointCapacity) == 0x08, "PathPolylineData layout");
 static_assert(offsetof(PathPolylineData, pointData) == 0x10, "PathPolylineData layout");
 static_assert(offsetof(PathPolylineData, pointCount) == 0x80, "PathPolylineData layout");
 static_assert(offsetof(PathPolylineData, unk88) == 0x88, "PathPolylineData layout");

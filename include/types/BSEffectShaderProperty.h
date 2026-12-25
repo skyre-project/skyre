@@ -140,7 +140,7 @@ struct BSEffectShaderProperty : public BSShaderProperty {
     // flat union member was: const BSEffectShaderProperty_vtbl* vtbl;      // classhdr: vtable access
 
     NiColor* unk88;                           // 88
-    uint64_t unk90;                           // 90  std::uint64_t
+    uint64_t shadowMapRenderPassList;         // 90  std::uint64_t  // src: GUESS (confidence: high) (shadow map pass builder clears it, adds a pass to it and returns it)
     uint64_t unk98;                           // 98  std::uint64_t
 
     // ---- class methods (classhdr.py) ----
@@ -179,5 +179,5 @@ static_assert(offsetof(BSEffectShaderProperty, lightData) == 0x70, "BSEffectShad
 static_assert(offsetof(BSEffectShaderProperty, material) == 0x78, "BSEffectShaderProperty layout");
 static_assert(offsetof(BSEffectShaderProperty, lastAccumulatedFrameCount) == 0x80, "BSEffectShaderProperty layout");
 static_assert(offsetof(BSEffectShaderProperty, unk88) == 0x88, "BSEffectShaderProperty layout");
-static_assert(offsetof(BSEffectShaderProperty, unk90) == 0x90, "BSEffectShaderProperty layout");
+static_assert(offsetof(BSEffectShaderProperty, shadowMapRenderPassList) == 0x90, "BSEffectShaderProperty layout");
 static_assert(offsetof(BSEffectShaderProperty, unk98) == 0x98, "BSEffectShaderProperty layout");

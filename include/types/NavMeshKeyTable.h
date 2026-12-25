@@ -17,11 +17,11 @@ struct NavMeshKeyTable {
     unsigned char _pad_14[0x4];
     void* data;                               // 18  // src: GUESS (confidence: medium) +0x18 (old: unk18)
     unsigned char _pad_20[0x8];
-    void* unk28;                              // 28
+    void* entries;                            // 28  // src: GUESS (confidence: high) (bucket array indexed by the key hash masked with count - 1)
 };
 
 static_assert(sizeof(NavMeshKeyTable) == 0x30, "NavMeshKeyTable layout");
 static_assert(offsetof(NavMeshKeyTable, count) == 0x0C, "NavMeshKeyTable layout");
 static_assert(offsetof(NavMeshKeyTable, unk10) == 0x10, "NavMeshKeyTable layout");
 static_assert(offsetof(NavMeshKeyTable, data) == 0x18, "NavMeshKeyTable layout");
-static_assert(offsetof(NavMeshKeyTable, unk28) == 0x28, "NavMeshKeyTable layout");
+static_assert(offsetof(NavMeshKeyTable, entries) == 0x28, "NavMeshKeyTable layout");

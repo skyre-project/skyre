@@ -29,8 +29,8 @@ __forceinline void free_block(void* p /* src: GUESS (low) */) {
 extern "C" __int64 sub_1415325f0(Struct_141530e60* self /* src: GUESS (high) */) {
     BSGraphicsHandleBlock* handleA = self->unk78;  // src: GUESS (medium)
     __int64 ret = 0;  // src: GUESS (medium)
-    if (handleA->unk00) {
-        Opaque_1415325f0_subA2* subA2 = (Opaque_1415325f0_subA2*)handleA->unk10;  // src: GUESS (medium)
+    if (handleA->texture) {
+        Opaque_1415325f0_subA2* subA2 = (Opaque_1415325f0_subA2*)handleA->shaderResourceView;  // src: GUESS (medium)
         if (subA2) {
             vrel(subA2);
             handleA = self->unk78;
@@ -40,24 +40,24 @@ extern "C" __int64 sub_1415325f0(Struct_141530e60* self /* src: GUESS (high) */)
             vrel(subA1);
             handleA = self->unk78;
         }
-        ret = vcall_ret(handleA->unk00);
+        ret = vcall_ret(handleA->texture);
         handleA = self->unk78;
     }
     if (handleA) {
-        if (handleA->unk00)
-            vrel(handleA->unk00);
+        if (handleA->texture)
+            vrel(handleA->texture);
         Opaque_1415325f0_subA1* subA1b = (Opaque_1415325f0_subA1*)handleA->unk08;  // src: GUESS (medium)
         if (subA1b)
             vrel(subA1b);
-        Opaque_1415325f0_subA2* subA2b = (Opaque_1415325f0_subA2*)handleA->unk10;  // src: GUESS (medium)
+        Opaque_1415325f0_subA2* subA2b = (Opaque_1415325f0_subA2*)handleA->shaderResourceView;  // src: GUESS (medium)
         if (subA2b)
             vrel(subA2b);
         free_block(handleA);
     }
     self->unk78 = 0;
     BSGraphicsHandleBlock* handleB = self->unk80;  // src: GUESS (medium)
-    if (handleB->unk00) {
-        Opaque_1415325f0_subA2* subB2 = (Opaque_1415325f0_subA2*)handleB->unk10;  // src: GUESS (medium)
+    if (handleB->texture) {
+        Opaque_1415325f0_subA2* subB2 = (Opaque_1415325f0_subA2*)handleB->shaderResourceView;  // src: GUESS (medium)
         if (subB2) {
             vrel(subB2);
             handleB = self->unk80;
@@ -67,16 +67,16 @@ extern "C" __int64 sub_1415325f0(Struct_141530e60* self /* src: GUESS (high) */)
             vrel(subB1);
             handleB = self->unk80;
         }
-        ret = vcall_ret(handleB->unk00);
+        ret = vcall_ret(handleB->texture);
         handleB = self->unk80;
     }
     if (handleB) {
-        if (handleB->unk00)
-            vrel(handleB->unk00);
+        if (handleB->texture)
+            vrel(handleB->texture);
         Opaque_1415325f0_subA1* subB1b = (Opaque_1415325f0_subA1*)handleB->unk08;  // src: GUESS (medium)
         if (subB1b)
             vrel(subB1b);
-        Opaque_1415325f0_subA2* subB2b = (Opaque_1415325f0_subA2*)handleB->unk10;  // src: GUESS (medium)
+        Opaque_1415325f0_subA2* subB2b = (Opaque_1415325f0_subA2*)handleB->shaderResourceView;  // src: GUESS (medium)
         if (subB2b)
             vrel(subB2b);
         free_block(handleB);

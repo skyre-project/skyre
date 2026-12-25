@@ -55,7 +55,7 @@ ExtraMissingRefIDs* ExtraDataList::GetOrCreateMissingIDExtra() {
             *(void**)missingRefIDs = vtbl_1417ea618;
             missingRefIDs->numIDs = 0;
             missingRefIDs->IDs = 0;
-            missingRefIDs->unk20 = 0;
+            missingRefIDs->enableParentFormID = 0;
         }
         GUARD(this->Add((BSExtraData*)missingRefIDs));  // src: GUESS (low)
     }

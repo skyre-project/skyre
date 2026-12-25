@@ -40,7 +40,7 @@ BSProceduralLightningTasklet* BSProceduralLightningTasklet::DeletingDtor(char fl
     SKD_FN(140ffe470);
     EhGuard g;
     // +0x80 holds a refcounted object; drop one reference and release it at zero
-    volatile LONG* refCounted = (volatile LONG*)this->unk80;  // src: GUESS (medium)
+    volatile LONG* refCounted = (volatile LONG*)this->boltShape;  // src: GUESS (medium)
     if (refCounted && _InterlockedExchangeAdd(refCounted + 2, -1) == 1) {
         void** vtbl = *(void***)refCounted;  // src: GUESS (medium)
         ((NiRefObject*)refCounted)->DeleteThis();
@@ -53,7 +53,7 @@ BSProceduralLightningTasklet* BSProceduralLightningTasklet::DeletingDtor(char fl
     BSTArrayBase_dtor_e0ca0(&this->unk68.size);
     BSTArrayHeapAllocator_dtor(&this->unk68);
     // +0x28 is the controller buffer block (BSProceduralLightningController::ResetBuffers)
-    sub_1410054a0((NiTimeController*)&this->unk28);
+    sub_1410054a0((NiTimeController*)&this->boltInstance);
     // base-class dtor: BSTaskletData::~BSTaskletData
     this->Destruct();
     if (flags & 1)
@@ -76,14 +76,14 @@ unsigned int BSProceduralLightningTasklet::Process_140ffe8f0() {
     unsigned* tagSlot = (unsigned*)(tlsBase + 0x768);  // src: GUESS (medium)
     Guard guard = {tagSlot, *tagSlot};  // src: GUESS (low)
     *tagSlot = 0x5F;
-    if (BSProceduralGeometry_Lightning_CreateInstance(&this->unk88, &this->unk28)) {
-        BSProceduralGeometry_Lightning_Process(&this->unk90, &this->unk28);
-        Opaque_140ffe8f0_newObj* newObj = (Opaque_140ffe8f0_newObj*)sub_141005640(&this->unk28);  // src: GUESS (medium)
-        NiRefObject* curObj = (NiRefObject*)this->unk80;  // src: GUESS (medium)
+    if (BSProceduralGeometry_Lightning_CreateInstance(&this->generationParams, &this->boltInstance)) {
+        BSProceduralGeometry_Lightning_Process(&this->processParams, &this->boltInstance);
+        Opaque_140ffe8f0_newObj* newObj = (Opaque_140ffe8f0_newObj*)sub_141005640(&this->boltInstance);  // src: GUESS (medium)
+        NiRefObject* curObj = (NiRefObject*)this->boltShape;  // src: GUESS (medium)
         if ((void*)curObj != newObj) {
             if (newObj)
                 _InterlockedIncrement((volatile long*)((Struct_140ffe8f0_newObj*)newObj)->unk08);
-            this->unk80 = newObj;
+            this->boltShape = newObj;
             // Release the previous object's reference; free it when the count hits zero.
             if (curObj && _InterlockedExchangeAdd((volatile long*)&curObj->_refCount, -1) == 1)
                 curObj->DeleteThis();

@@ -18,11 +18,11 @@ struct BSPrecomputedNavmeshInfoPathMap {
     uint32_t unk10;                          // 10
     unsigned char _pad_14[0xC];
     unsigned char unk20[0x4];                // 20
-    int32_t unk24;                           // 24
-    uint32_t unk28;                          // 28
-    uint32_t unk2C;                          // 2C
+    int32_t infoMapCapacity;                 // 24  // src: GUESS (confidence: high) (slot count of the info hash table: used as lookup mask and loop bound over entries)
+    uint32_t infoMapFreeCount;               // 28  // src: GUESS (confidence: high) (reset to capacity when emptied; capacity minus it is the row stride of the path matrix)
+    uint32_t infoMapLastFree;                // 2C  // src: GUESS (confidence: medium) (reset to capacity with the free count, as a hash table's free-slot search start)
     int64_t unk30;                           // 30
     unsigned char _pad_38[0x8];
-    void* unk40;                             // 40
+    void* infoMapEntries;                    // 40  // src: GUESS (confidence: high) (hash table entry array, indexed by key hash masked with capacity minus one)
 };
-static_assert(offsetof(BSPrecomputedNavmeshInfoPathMap, unk40) == 0x40, "BSPrecomputedNavmeshInfoPathMap layout");
+static_assert(offsetof(BSPrecomputedNavmeshInfoPathMap, infoMapEntries) == 0x40, "BSPrecomputedNavmeshInfoPathMap layout");

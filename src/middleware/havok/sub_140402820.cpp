@@ -230,9 +230,9 @@ extern "C" bool sub_140402820(void* a1, TESObjectCELL* a2, GridArray* a3, __m128
                     Struct_140402820_cell* cell = (Struct_140402820_cell*)*cellPtr;
                     if (cell) {
                         CellMopp* node = (CellMopp*)ExtraDataList_GetCellHfCollision(&cell->unk48);
-                        unsigned int numChildren = node->unkEA;
+                        unsigned int numChildren = node->rigidBodySlotCount;
                         for (unsigned int j = 0; j < numChildren; ++j) {
-                            Struct_140402820_child* child = (Struct_140402820_child*)((char**)node->unkE0)[j];
+                            Struct_140402820_child* child = (Struct_140402820_child*)((char**)node->rigidBodyEntries)[j];
                             Struct_140402820_data* data = (Struct_140402820_data*)child->unk10;
                             if (data->unk20) {
                                 if ((*(char*(__fastcall**)(char*))(*(char**)child + 0x138))((char*)child)) {
@@ -243,9 +243,9 @@ extern "C" bool sub_140402820(void* a1, TESObjectCELL* a2, GridArray* a3, __m128
                                         guard.Unlock();
                                     }
                                 } else {
-                                    char* child2 = ((char**)node->unkE0)[j];
+                                    char* child2 = ((char**)node->rigidBodyEntries)[j];
                                     (*(void(__fastcall**)(char*, char*))(*(char**)child2 + 0x1d0))(child2, buf);
-                                    Struct_140402820_d2* d2 = (Struct_140402820_d2*)((Struct_140402820_j*)(((char**)node->unkE0)[j]))->unk10;
+                                    Struct_140402820_d2* d2 = (Struct_140402820_d2*)((Struct_140402820_j*)(((char**)node->rigidBodyEntries)[j]))->unk10;
                                     char* p20 = d2 ? (char*)&d2->unk20 : nullptr;
                                     Struct_140402820_inner* inner = (Struct_140402820_inner*)((p20 && *(char**)p20) ? ((Struct_140402820_p20*)(*(char**)p20))->unk10 : nullptr);
                                     char* shape = inner->unk10;
@@ -256,7 +256,7 @@ extern "C" bool sub_140402820(void* a1, TESObjectCELL* a2, GridArray* a3, __m128
                                 minBound = _mm_min_ps(minBound, localBounds.minv);
                                 minCopy = minBound;
                             }
-                            numChildren = node->unkEA;
+                            numChildren = node->rigidBodySlotCount;
                         }
                     }
                 }

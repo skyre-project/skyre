@@ -565,14 +565,14 @@ void ShadowSceneNode::UpdateLight(NiPointLight* light /* src: GUESS (low) */) {
 void ShadowSceneNode::EnqueueLightLocked(BSLight* light /* src: GUESS (medium) */) {
     SKD_FN(14150e330);
     if (light) {
-        // lightQueueLock guards the unk190 light queue
+        // lightQueueLock guards the lightQueueUpdate light queue
         Guard g(&this->lightQueueLock);  // src: GUESS (medium)
         ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
         int* tlsFlag = (int*)&tls[g_tls_index]->allocTag;  // src: GUESS (medium)
         int savedFlag = *tlsFlag;  // src: GUESS (medium)
         // TLS tag 0x41 is held while the array push runs (BSTArray_PushRefPtr)
         *tlsFlag = 0x41;
-        BSTArray_PushRefPtr((long long*)&this->unk190, light);
+        BSTArray_PushRefPtr((long long*)&this->lightQueueUpdate, light);
         *tlsFlag = savedFlag;
     }
 }
@@ -647,7 +647,7 @@ void ShadowSceneNode::QueueLight(NiPointLight* key /* src: GUESS (low) */) {
     BSLight* item = this->FindLightRecord(key);  // src: GUESS (medium)
     if (item) {
         SpinLockGuard guard((volatile unsigned long*)&this->lightQueueLock);  // src: GUESS (medium)
-        BSTArray_PushRefPtr((long long*)&this->unk190, item);
+        BSTArray_PushRefPtr((long long*)&this->lightQueueUpdate, item);
     }
 }
 
@@ -659,7 +659,7 @@ void ShadowSceneNode::AddLightToQueue(BSLight* item /* src: GUESS (medium) */) {
         return;
     Struct_14150e680_guardSlot* guard = 0;  // src: GUESS (medium) BSAutoLock guard storage
     BSAutoLock_BSSpinLock_ctor(&guard, &this->lightQueueLock);
-    BSTArray_PushRefPtr((long long*)&this->unk190, item);
+    BSTArray_PushRefPtr((long long*)&this->lightQueueUpdate, item);
     Struct_14150e680_guardSlot* guardSlot = guard;  // src: GUESS (medium) per-thread lock record: owner thread id at +0, recursion count at +4
     if (guardSlot) {
         _mm_lfence();

@@ -34,11 +34,11 @@ struct bhkWorld__bhkConstraintProjector : public hkpConstraintListener {
 
     // flat union member was: const bhkWorld__bhkConstraintProjector_vtbl* vtbl; // classhdr: vtable access
 
-    uint64_t unk08;                           // 08  std::uint64_t
-    int32_t unk10;                            // 10  std::int32_t
-    uint32_t unk14;                           // 14  std::uint32_t
+    uint64_t constraints;                     // 08  std::uint64_t  // src: GUESS (confidence: high) (array of constraint pointers; each violated constraint is added once)
+    int32_t constraintCount;                  // 10  std::int32_t  // src: GUESS (confidence: high) (size of the array that violated constraints are searched in and appended to)
+    uint32_t constraintCapacityAndFlags;      // 14  std::uint32_t  // src: GUESS (confidence: high) (low 30 bits compared with the count before growing the array)
     uint64_t unk18;                           // 18  src: SHAPE (gap member)
-    void* unk20;                              // 20
+    void* constraintsLock;                    // 20  // src: GUESS (confidence: medium) (recursive lock taken by AddConstraint with the current thread ID)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void AddConstraint(hkpConstraintInstance* constraint /* src: GUESS (medium) */); // sub_141050610
@@ -46,8 +46,8 @@ struct bhkWorld__bhkConstraintProjector : public hkpConstraintListener {
 };
 
 static_assert(sizeof(bhkWorld__bhkConstraintProjector) == 0x28, "bhkWorld__bhkConstraintProjector layout");
-static_assert(offsetof(bhkWorld__bhkConstraintProjector, unk08) == 0x08, "bhkWorld__bhkConstraintProjector layout");
-static_assert(offsetof(bhkWorld__bhkConstraintProjector, unk10) == 0x10, "bhkWorld__bhkConstraintProjector layout");
-static_assert(offsetof(bhkWorld__bhkConstraintProjector, unk14) == 0x14, "bhkWorld__bhkConstraintProjector layout");
+static_assert(offsetof(bhkWorld__bhkConstraintProjector, constraints) == 0x08, "bhkWorld__bhkConstraintProjector layout");
+static_assert(offsetof(bhkWorld__bhkConstraintProjector, constraintCount) == 0x10, "bhkWorld__bhkConstraintProjector layout");
+static_assert(offsetof(bhkWorld__bhkConstraintProjector, constraintCapacityAndFlags) == 0x14, "bhkWorld__bhkConstraintProjector layout");
 static_assert(offsetof(bhkWorld__bhkConstraintProjector, unk18) == 0x18, "bhkWorld__bhkConstraintProjector layout");
-static_assert(offsetof(bhkWorld__bhkConstraintProjector, unk20) == 0x20, "bhkWorld__bhkConstraintProjector layout");
+static_assert(offsetof(bhkWorld__bhkConstraintProjector, constraintsLock) == 0x20, "bhkWorld__bhkConstraintProjector layout");

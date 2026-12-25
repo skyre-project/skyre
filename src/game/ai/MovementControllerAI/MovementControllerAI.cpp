@@ -1192,15 +1192,15 @@ void MovementControllerAI::DestroyAllAgents() {
         uint64_t* slots;  // src: GUESS (medium) inline/heap pointer array
         uint64_t elem;  // src: GUESS (medium) tagged element pointer
 
-        slots = (int)this->agentCapacity < 0 ? (uint64_t*)&this->unk038 : (uint64_t*)this->unk038;
+        slots = (int)this->agentCapacity < 0 ? (uint64_t*)&this->agents : (uint64_t*)this->agents;
         elem = slots[j] & ~1ULL;
         ((void (*)(unsigned long long))(*(const MovementAgent_vtbl**)elem)->Kill)(elem);  // class: RECORDED (receiver seen in the original game)
 
-        slots = (int)this->agentCapacity < 0 ? (uint64_t*)&this->unk038 : (uint64_t*)this->unk038;
+        slots = (int)this->agentCapacity < 0 ? (uint64_t*)&this->agents : (uint64_t*)this->agents;
         elem = slots[j] & ~1ULL;
         ((void (*)(unsigned long long))(*(const MovementAgent_vtbl**)elem)->Deactivate)(elem);  // class: RECORDED (receiver seen in the original game)
 
-        slots = (int)this->agentCapacity < 0 ? (uint64_t*)&this->unk038 : (uint64_t*)this->unk038;
+        slots = (int)this->agentCapacity < 0 ? (uint64_t*)&this->agents : (uint64_t*)this->agents;
         elem = slots[j] & ~1ULL;
         ((void (*)(unsigned long long))(*(const MovementArbiter_vtbl**)elem)->Kill)(elem);  // class: GUESS (confidence: medium) (read, not recorded)
     }

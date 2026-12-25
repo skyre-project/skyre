@@ -52,7 +52,7 @@ struct BGSLoadFormBuffer : public BGSLoadGameBuffer {
 static_assert(sizeof(BGSLoadFormBuffer) == 0x50, "BGSLoadFormBuffer layout");
 static_assert(offsetof(BGSLoadFormBuffer, buffer) == 0x08, "BGSLoadFormBuffer layout");
 static_assert(offsetof(BGSLoadFormBuffer, scrapHeap) == 0x10, "BGSLoadFormBuffer layout");
-static_assert(offsetof(BGSLoadFormBuffer, unk18) == 0x18, "BGSLoadFormBuffer layout");
+static_assert(offsetof(BGSLoadFormBuffer, bufferCapacity) == 0x18, "BGSLoadFormBuffer layout");
 static_assert(offsetof(BGSLoadFormBuffer, unk1C) == 0x1C, "BGSLoadFormBuffer layout");
 static_assert(offsetof(BGSLoadFormBuffer, bufferSize) == 0x20, "BGSLoadFormBuffer layout");
 static_assert(offsetof(BGSLoadFormBuffer, bufferPosition) == 0x24, "BGSLoadFormBuffer layout");

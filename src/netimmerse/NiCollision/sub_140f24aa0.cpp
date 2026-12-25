@@ -43,7 +43,7 @@ extern "C" __int64 sub_140f24aa0(float f, Struct_140f228e0* listA /* src: GUESS 
     if (!entriesB) goto done;
     {
         unsigned short countA = entriesA->unk74;  // src: GUESS (medium)
-        unsigned short countB = entriesB->unk74;  // src: GUESS (medium)
+        unsigned short countB = entriesB->triangleCount;  // src: GUESS (medium)
         unsigned short indexA = 0;  // src: GUESS (medium)
         if (indexA >= countA) goto done;
         for (;;) {

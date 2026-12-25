@@ -259,10 +259,10 @@ extern "C" unsigned long long* sub_1409feda0(SkyrimScript___A0x0d8d4b7e__AttachA
     sub_14018ff80(&call->refHandle, (char**)&actor.p);
     if (!actor.p)
         ((BSScript__IVirtualMachine*)call->vm)->PostErrorToLogger_2("Cannot turn a None actor into an ash pile", call->stackID, kError);  // class: GUESS (confidence: medium) (read, not recorded)
-    else if (!call->unk18)
+    else if (!call->ashPileForm)
         SkyrimScript_LogFormError((char*)actor.p, "Cannot replace the actor with a None ash pile", call->vm, call->stackID, kError);
     else
-        PlacePile(actor.p, call->unk18);
+        PlacePile(actor.p, call->ashPileForm);
     void* const none = BSScript_GetNoneVariable();
     result[0] = 0;
     ((Struct_Arr_data_2*)result)->unk08 = 0;

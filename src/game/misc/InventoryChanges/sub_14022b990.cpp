@@ -460,7 +460,7 @@ L170:
             if (actor) actor->unk200 = 0xbf800000;
         }
     }
-    if (!self->unk19) {
+    if (!self->isInitializingLeveledItems) {
         self->SendContainerChangedEvent((BaseExtraList*)extraList, 0, (TESForm*)*(void**)&ref->data.objectReference, count);
         if (changeSource && entry) {
             ChangeRec r;

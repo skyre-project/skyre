@@ -19,12 +19,12 @@ struct CombatPathingGoalPolicySearchWander {
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     int32_t unk00;                           // 00
     unsigned char _pad_4[0x4];
-    void* unk08;                             // 08
+    void* searchVolume;                      // 08  // src: GUESS (confidence: medium) (Setup assigns it through the CombatSearchVolume smart pointer setter)
     int32_t unk10;                           // 10
     int32_t unk14;                           // 14
     int32_t unk18;                           // 18
     unsigned char _pad_1C[0x4];
-    void* unk20;                             // 20
+    void* losMap;                            // 20  // src: GUESS (confidence: high) (holds the reference-counted BSPathingLOSMap built in Setup and freed by its destructor)
     void* unk28;                             // 28
 };
 static_assert(offsetof(CombatPathingGoalPolicySearchWander, unk28) == 0x28, "CombatPathingGoalPolicySearchWander layout");

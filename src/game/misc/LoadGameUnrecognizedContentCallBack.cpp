@@ -266,17 +266,17 @@ void LoadGameUnrecognizedContentCallBack::Run(bool confirmed /* src: GUESS (medi
                 BSTArrayHeapAllocator_Deallocate(&g_ProcessPendingStateTransition_BSTArrayHeapAllocator_3.data);
                 g_ProcessPendingStateTransition_BSTArrayHeapAllocator_3.size = 0;
             }
-            BSTArray_BSTTuple_BSFixedString_BSFixedString_Assign(&this->unk20, &g_ProcessPendingStateTransition_BSTArrayHeapAllocator);
-            BSTArray_BSTTuple_BSFixedString_BSFixedString_Assign(&this->unk38, &g_ProcessPendingStateTransition_BSTArrayHeapAllocator_2);
-            BSTArray_BSFixedString_assign((BSTArr*)&this->unk50, &g_ProcessPendingStateTransition_BSTArrayHeapAllocator_3);
+            BSTArray_BSTTuple_BSFixedString_BSFixedString_Assign(&this->missingContent, &g_ProcessPendingStateTransition_BSTArrayHeapAllocator);
+            BSTArray_BSTTuple_BSFixedString_BSFixedString_Assign(&this->inactiveContent, &g_ProcessPendingStateTransition_BSTArrayHeapAllocator_2);
+            BSTArray_BSFixedString_assign((BSTArr*)&this->unrecognizedContent, &g_ProcessPendingStateTransition_BSTArrayHeapAllocator_3);
             *(uint8_t*)&appMain->resetGame = 1;
         } else {
             ((Struct_14062d810_DAT_143223e60*)pSaveLoadManager)->unk2B1 = 1;
-            sub_14057ebe0(&this->unk50);
+            sub_14057ebe0(&this->unrecognizedContent);
         }
     } else {
         BSStringGuardNoZero contentText;  // src: GUESS (low)
-        FormatStringArrayToBSString(&this->unk50, &contentText.s, true);
+        FormatStringArrayToBSString(&this->unrecognizedContent, &contentText.s, true);
 
         BSStringGuard message;  // src: GUESS (medium)
         const char* defaultStr = str_Empty_19;  // src: GUESS (medium)
@@ -326,9 +326,9 @@ void LoadGameUnrecognizedContentCallBack::Run(bool confirmed /* src: GUESS (medi
 LoadGameUnrecognizedContentCallBack* LoadGameUnrecognizedContentCallBack::DeletingDtor(char flags /* src: GUESS (low) */) {
     SKD_FN(14062e180);
     *(void**)this = LoadGameUnrecognizedContentCallBack_vftable;
-    BSTArray_BSFixedString_dtor((char**)&this->unk50);
-    BSTArray_dtor_2bbc0(&this->unk38);
-    BSTArray_dtor_2bbc0(&this->unk20);
+    BSTArray_BSFixedString_dtor((char**)&this->unrecognizedContent);
+    BSTArray_dtor_2bbc0(&this->inactiveContent);
+    BSTArray_dtor_2bbc0(&this->missingContent);
     char** subObj = (char**)this->unk10;  // src: GUESS (low)
     if (subObj)
         ((PolymorphicObject*)subObj)->DeletingDtor(1);

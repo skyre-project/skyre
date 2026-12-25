@@ -896,10 +896,10 @@ void BSFaceGenUtils::LoadFaceGenMorphData(FaceGenHeadMeshRecord* self, const cha
     if (name && *name) {
         Rec r;  // src: GUESS (medium) stack record passed by address
         // owner pointer at self+0x10, u16 id at +0x15a
-        r.ownerId = ((BSTriShape*)self->unk10)->vertexCount;
+        r.ownerId = ((BSTriShape*)self->baseMesh)->vertexCount;
         r.pad = 0;
         r.flag = flag;
-        BSFaceGenDB_TRI_Demand(name, &self->unk18, &r);
+        BSFaceGenDB_TRI_Demand(name, &self->triHandle, &r);
     }
 }
 

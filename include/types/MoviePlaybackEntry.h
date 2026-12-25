@@ -16,13 +16,13 @@
 struct MoviePlaybackEntry {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
 
-    void* unk00;                              // 00
-    uint64_t unk08;                           // 08  std::uint64_t
-    uint32_t unk10;                           // 10  std::uint32_t
+    void* binkHandle;                         // 00  // src: GUESS (confidence: high) (handle passed to BinkWait, BinkDoFrame, BinkPause and BinkClose)
+    uint64_t videoTextures;                   // 08  std::uint64_t  // src: GUESS (confidence: medium) (texture tile block allocated in Play and filled with each decoded frame)
+    uint32_t decodedFrameCount;               // 10  std::uint32_t  // src: GUESS (confidence: high) (incremented at each BinkNextFrame and compared with the movie's frame total)
     uint32_t unk14;                           // 14  std::uint32_t
     unsigned char _pad_18[0xC];
     int32_t handle;                           // 24  std::int32_t  // src: GUESS (confidence: medium) +0x24 (old: unk24)
-    char unk28;                               // 28
+    char isLoading;                           // 28  // src: GUESS (confidence: medium) (set while the movie is opened or loaded and cleared right after)
     unsigned char _pad_29[0x7];
 
     // ---- class methods (classhdr.py) ----
@@ -31,9 +31,9 @@ struct MoviePlaybackEntry {
 };
 
 static_assert(sizeof(MoviePlaybackEntry) == 0x30, "MoviePlaybackEntry layout");
-static_assert(offsetof(MoviePlaybackEntry, unk00) == 0x00, "MoviePlaybackEntry layout");
-static_assert(offsetof(MoviePlaybackEntry, unk08) == 0x08, "MoviePlaybackEntry layout");
-static_assert(offsetof(MoviePlaybackEntry, unk10) == 0x10, "MoviePlaybackEntry layout");
+static_assert(offsetof(MoviePlaybackEntry, binkHandle) == 0x00, "MoviePlaybackEntry layout");
+static_assert(offsetof(MoviePlaybackEntry, videoTextures) == 0x08, "MoviePlaybackEntry layout");
+static_assert(offsetof(MoviePlaybackEntry, decodedFrameCount) == 0x10, "MoviePlaybackEntry layout");
 static_assert(offsetof(MoviePlaybackEntry, unk14) == 0x14, "MoviePlaybackEntry layout");
 static_assert(offsetof(MoviePlaybackEntry, handle) == 0x24, "MoviePlaybackEntry layout");
-static_assert(offsetof(MoviePlaybackEntry, unk28) == 0x28, "MoviePlaybackEntry layout");
+static_assert(offsetof(MoviePlaybackEntry, isLoading) == 0x28, "MoviePlaybackEntry layout");

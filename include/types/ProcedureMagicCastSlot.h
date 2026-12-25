@@ -16,9 +16,9 @@ struct ProcedureMagicCastSlot {
     int32_t unk14;                            // 14  std::int32_t
     int32_t unk18;                            // 18  std::int32_t
     unsigned char _pad_1C[0x4];
-    void* unk20;                              // 20
+    void* castLocation;                       // 20  // src: GUESS (confidence: medium) (allocated world location; the actor travels there when not in the same space)
     void* unk28;                              // 28
-    void* unk30;                              // 30
+    void* travelState;                        // 30  // src: GUESS (confidence: high) (holds the travel exec state created, initialised and processed by the procedure)
     void* unk38;                              // 38
     int32_t unk40;                            // 40  std::int32_t
     uint32_t unk44;                           // 44  std::uint32_t
@@ -33,9 +33,9 @@ static_assert(sizeof(ProcedureMagicCastSlot) == 0x58, "ProcedureMagicCastSlot la
 static_assert(offsetof(ProcedureMagicCastSlot, unk10) == 0x10, "ProcedureMagicCastSlot layout");
 static_assert(offsetof(ProcedureMagicCastSlot, unk14) == 0x14, "ProcedureMagicCastSlot layout");
 static_assert(offsetof(ProcedureMagicCastSlot, unk18) == 0x18, "ProcedureMagicCastSlot layout");
-static_assert(offsetof(ProcedureMagicCastSlot, unk20) == 0x20, "ProcedureMagicCastSlot layout");
+static_assert(offsetof(ProcedureMagicCastSlot, castLocation) == 0x20, "ProcedureMagicCastSlot layout");
 static_assert(offsetof(ProcedureMagicCastSlot, unk28) == 0x28, "ProcedureMagicCastSlot layout");
-static_assert(offsetof(ProcedureMagicCastSlot, unk30) == 0x30, "ProcedureMagicCastSlot layout");
+static_assert(offsetof(ProcedureMagicCastSlot, travelState) == 0x30, "ProcedureMagicCastSlot layout");
 static_assert(offsetof(ProcedureMagicCastSlot, unk38) == 0x38, "ProcedureMagicCastSlot layout");
 static_assert(offsetof(ProcedureMagicCastSlot, unk40) == 0x40, "ProcedureMagicCastSlot layout");
 static_assert(offsetof(ProcedureMagicCastSlot, unk44) == 0x44, "ProcedureMagicCastSlot layout");

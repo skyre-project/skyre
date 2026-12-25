@@ -31,9 +31,9 @@ struct BSPointerListBase : public BSListBase {
 
     // flat union member was: const BSPointerListBase_vtbl* vtbl;           // classhdr: vtable access
 
-    uint64_t unk08;                           // 08  std::uint64_t
-    uint64_t unk10;                           // 10  std::uint64_t
-    uint32_t unk18;                           // 18  std::uint32_t
+    uint64_t head;                            // 08  std::uint64_t  // src: GUESS (confidence: high) (first node of the chain walked and freed by the destructor)
+    uint64_t tail;                            // 10  std::uint64_t  // src: GUESS (confidence: high) (cleared when the node removed from the front has no next node)
+    uint32_t count;                           // 18  std::uint32_t  // src: GUESS (confidence: high) (decremented when a node is removed, zeroed with the list)
     unsigned char _pad_1C[0x4];
 
     // ---- class methods (classhdr.py) ----
@@ -46,6 +46,6 @@ struct BSPointerListBase : public BSListBase {
 };
 
 static_assert(sizeof(BSPointerListBase) == 0x20, "BSPointerListBase layout");
-static_assert(offsetof(BSPointerListBase, unk08) == 0x08, "BSPointerListBase layout");
-static_assert(offsetof(BSPointerListBase, unk10) == 0x10, "BSPointerListBase layout");
-static_assert(offsetof(BSPointerListBase, unk18) == 0x18, "BSPointerListBase layout");
+static_assert(offsetof(BSPointerListBase, head) == 0x08, "BSPointerListBase layout");
+static_assert(offsetof(BSPointerListBase, tail) == 0x10, "BSPointerListBase layout");
+static_assert(offsetof(BSPointerListBase, count) == 0x18, "BSPointerListBase layout");

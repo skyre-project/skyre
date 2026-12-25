@@ -44,9 +44,9 @@ struct BGSAcousticSpaceListener : public bhkEntityListener {
 
     // flat union member was: const BGSAcousticSpaceListener_vtbl* vtbl;    // classhdr: vtable access
 
-    uint8_t unk18;                            // 18  std::uint8_t
+    uint8_t shouldQueueRemovals;              // 18  std::uint8_t  // src: GUESS (confidence: medium) (when zero, a removed contact clears the acoustic space at once)
     unsigned char _pad_19[0x7];
-    clib::BSTScatterTable unk20;              // 20  BSTScatterTable
+    clib::BSTScatterTable pendingRemovals;    // 20  BSTScatterTable  // src: GUESS (confidence: high) (set of reference handles added when contact ends and erased by DequeueRemoval)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void entityRemovedCallback_1403f5d90(hkpEntity* entity); // sub_1403f5d90
@@ -65,5 +65,5 @@ static_assert(sizeof(BGSAcousticSpaceListener) == 0x50, "BGSAcousticSpaceListene
 static_assert(offsetof(BGSAcousticSpaceListener, unk08) == 0x08, "BGSAcousticSpaceListener layout");
 static_assert(offsetof(BGSAcousticSpaceListener, isEnabled) == 0x0C, "BGSAcousticSpaceListener layout");
 static_assert(offsetof(BGSAcousticSpaceListener, trackedObjects) == 0x10, "BGSAcousticSpaceListener layout");
-static_assert(offsetof(BGSAcousticSpaceListener, unk18) == 0x18, "BGSAcousticSpaceListener layout");
-static_assert(offsetof(BGSAcousticSpaceListener, unk20) == 0x20, "BGSAcousticSpaceListener layout");
+static_assert(offsetof(BGSAcousticSpaceListener, shouldQueueRemovals) == 0x18, "BGSAcousticSpaceListener layout");
+static_assert(offsetof(BGSAcousticSpaceListener, pendingRemovals) == 0x20, "BGSAcousticSpaceListener layout");

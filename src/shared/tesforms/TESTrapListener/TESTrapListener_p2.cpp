@@ -84,13 +84,13 @@ void TESTrapListener::UnregisterTrap(int* targetId /* src: GUESS (medium) */) {
     SKD_FN(140407bc0);
     TrapListenerNode* node = this->unk30;  // src: GUESS (medium)
     if (!node) return;
-    while (node->unk20 != *targetId) {
+    while (node->trapId != *targetId) {
         node = node->next;
         if (!node) return;
     }
     // global flag at +0x340 gates the owner notification
     if (!((pSaveLoadGame->globalFlags >> 1) & 1)) {
-        int id = node->unk20;  // src: GUESS (medium)
+        int id = node->trapId;  // src: GUESS (medium)
         sub_140407460(&node->unk28, &id);
     }
     node->unk30 = 0;

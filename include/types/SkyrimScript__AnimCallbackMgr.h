@@ -16,8 +16,8 @@ struct SkyrimScript__AnimCallbackMgr {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     unsigned char _pad_0[0x10];
-    uint32_t unk10;                          // 10
+    uint32_t callbacksLock;                  // 10  // src: GUESS (confidence: high) (spin lock taken around every access to the callback table)
     unsigned char _pad_14[0x4];
-    unsigned char unk18[0x8];                // 18
+    unsigned char callbackMap[0x8];          // 18  // src: GUESS (confidence: medium) (hash table of animation callbacks searched and erased per event)
 };
-static_assert(offsetof(SkyrimScript__AnimCallbackMgr, unk18) == 0x18, "SkyrimScript__AnimCallbackMgr layout");
+static_assert(offsetof(SkyrimScript__AnimCallbackMgr, callbackMap) == 0x18, "SkyrimScript__AnimCallbackMgr layout");

@@ -28,7 +28,7 @@ struct LegendarySkillResetConfirmCallback {
     uint32_t _refCount;                       // 08  mutable volatile std::uint32_t
     uint32_t pad0C;                           // 0C  std::uint32_t
     StatsMenu* menu;                          // 10
-    uint8_t unk18;                            // 18  std::uint8_t
+    uint8_t needsSecondConfirm;               // 18  std::uint8_t  // src: GUESS (confidence: high) (set on creation, Run then asks a second time and clears it)
     uint8_t pad19;                            // 19  std::uint8_t
     uint16_t pad1A;                           // 1A  std::uint16_t
     uint32_t skill;                           // 1C  ActorValue
@@ -38,7 +38,7 @@ static_assert(sizeof(LegendarySkillResetConfirmCallback) == 0x20, "LegendarySkil
 static_assert(offsetof(LegendarySkillResetConfirmCallback, _refCount) == 0x08, "LegendarySkillResetConfirmCallback layout");
 static_assert(offsetof(LegendarySkillResetConfirmCallback, pad0C) == 0x0C, "LegendarySkillResetConfirmCallback layout");
 static_assert(offsetof(LegendarySkillResetConfirmCallback, menu) == 0x10, "LegendarySkillResetConfirmCallback layout");
-static_assert(offsetof(LegendarySkillResetConfirmCallback, unk18) == 0x18, "LegendarySkillResetConfirmCallback layout");
+static_assert(offsetof(LegendarySkillResetConfirmCallback, needsSecondConfirm) == 0x18, "LegendarySkillResetConfirmCallback layout");
 static_assert(offsetof(LegendarySkillResetConfirmCallback, pad19) == 0x19, "LegendarySkillResetConfirmCallback layout");
 static_assert(offsetof(LegendarySkillResetConfirmCallback, pad1A) == 0x1A, "LegendarySkillResetConfirmCallback layout");
 static_assert(offsetof(LegendarySkillResetConfirmCallback, skill) == 0x1C, "LegendarySkillResetConfirmCallback layout");

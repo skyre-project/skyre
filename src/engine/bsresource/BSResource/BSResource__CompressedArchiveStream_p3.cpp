@@ -82,8 +82,8 @@ int BSResource__CompressedArchiveStream::AllocateDecompressBuffer(int baseOffset
     LZ4F_createDecompressionContext(ctxBuf, 0x64);
     int bufOffset = baseOffset + (int)this->currentOffset;  // src: GUESS (low) offset into stream state
     ctxBuf->buffer = ((Struct_140ec71d0_ctxBuf*)ctxBuf)->unk20;
-    ctxBuf->unk14 = size32;
-    ctxBuf->unk08 = bufOffset;
+    ctxBuf->bufferCapacity = size32;
+    ctxBuf->endOffset = bufOffset;
     *(long long*)&ctxBuf->remainingSize = 0;
     return 0;
 }

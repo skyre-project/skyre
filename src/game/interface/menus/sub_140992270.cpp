@@ -51,10 +51,10 @@ extern "C" void sub_140992270(Struct_140992270_holder* holder /* src: GUESS (med
         if (msg) {
             msg->unk08 = 0;
             *(void**)msg = UIMessageDataPtr_Actor_vftable;
-            msg->unk10 = holder;
+            msg->actor = holder;
             // extra ref on the held object, owned by the message
             _InterlockedIncrement((volatile long*)&holder->unk28);
-            msg->unk10 = holder;
+            msg->actor = holder;
         }
         // UIMessageQueue::AddMessage
         g_pUIMessageQueue->AddMessage(&g_pInterfaceStrings->trainingMenu, 1, msg);

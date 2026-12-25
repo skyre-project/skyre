@@ -2463,7 +2463,7 @@ void TESObjectCELL::UpdateLightingAndProximity(float a2) {
     }
 
     LOADED_CELL_DATA* cellData = this->loadedData;  // src: GUESS (confidence: medium)
-    unsigned handleCount = cellData->unk68;  // src: GUESS (medium) (count of handles at +0x68)
+    unsigned handleCount = cellData->flickeringLightRefCount;  // src: GUESS (medium) (count of handles at +0x68)
     if (handleCount) {
         float* playerPos = g_pPlayer;  // src: GUESS (medium) (reference position floats)
         float radiusSq = fFlickeringLightDistance_General * fFlickeringLightDistance_General;  // src: GUESS (medium) (squared radius)
@@ -2488,7 +2488,7 @@ void TESObjectCELL::UpdateLightingAndProximity(float a2) {
                     ++i;
                 } else {
                     LOADED_CELL_DATA* s2 = this->loadedData;
-                    unsigned* pCount = &s2->unk68;  // src: GUESS (medium) (handle count pointer)
+                    unsigned* pCount = &s2->flickeringLightRefCount;  // src: GUESS (medium) (handle count pointer)
                     unsigned curCount = *pCount;  // src: GUESS (medium) (current handle count)
                     unsigned rem = curCount - i - 1;  // src: GUESS (low) (remaining after index)
                     unsigned moveCnt = 1;  // src: GUESS (low) (elements to shift)
@@ -3863,20 +3863,20 @@ LABEL_8:
 // then call sub_140526760 on every object in the list (array at +0xd8, count at +0xe8).
 void TESObjectCELL::RemoveAutoWaterFromWaterCollisionManager() {
     SKD_FN(1402c03b0);
-    unsigned count = this->unk0D8.size;  // src: GUESS (medium)
+    unsigned count = this->autoWaterObjects.size;  // src: GUESS (medium)
     if (count > 1) {
         // Warn about duplicate autowater objects, logging the owner's name and formID.
         unsigned formId = this->formID;  // src: GUESS (medium)
         void* name = (void*)this->GetFormEditorID();  // src: GUESS (low)
         DebugPrint_Stripped_1fe70(str_CellSXHasMoreThanOneAutowaterObjectInItsList, name, formId);
-        count = this->unk0D8.size;
+        count = this->autoWaterObjects.size;
     }
     unsigned index = 0;  // src: GUESS (high)
     if (count != 0) {
         do {
-            UnlinkEmbeddedNodeFromGlobalList(((void**)this->unk0D8.data)[index]);
+            UnlinkEmbeddedNodeFromGlobalList(((void**)this->autoWaterObjects.data)[index]);
             ++index;
-        } while (index < this->unk0D8.size);
+        } while (index < this->autoWaterObjects.size);
     }
 }
 
@@ -3993,12 +3993,12 @@ void TESObjectCELL::UpdateSoundAttachments() {
 // objects handled by sub_1405266e0, the other two hold records whose +0x20 sub-object is handled by sub_140525010.
 void TESObjectCELL::SetWaterObjectsDisabled(unsigned char flag /* src: GUESS (medium) */) {
     SKD_FN(1402c1330);
-    for (unsigned i = 0; i < this->unk0D8.size; ++i)
-        sub_1405266e0(((void**)this->unk0D8.data)[i], flag);
+    for (unsigned i = 0; i < this->autoWaterObjects.size; ++i)
+        sub_1405266e0(((void**)this->autoWaterObjects.data)[i], flag);
     for (unsigned i = 0; i < this->waterObjects.size; ++i)
         BGSWaterCollisionManager_BGSWaterUpdateI_SetDisabled(((char**)this->waterObjects.data)[i] + 0x20, flag);
-    for (unsigned i = 0; i < ((*(clib::BSSpinLock*)&this->unk108.size)).owningThread; ++i)
-        BGSWaterCollisionManager_BGSWaterUpdateI_SetDisabled(((char**)this->unk108.data)[i] + 0x20, flag);
+    for (unsigned i = 0; i < ((*(clib::BSSpinLock*)&this->waterfallObjects.size)).owningThread; ++i)
+        BGSWaterCollisionManager_BGSWaterUpdateI_SetDisabled(((char**)this->waterfallObjects.data)[i] + 0x20, flag);
 }
 
 // sub_1402c18e0  name: TESObjectCELL::AttachLights  // src: LE_MAP (?AttachLights@TESObjectCELL@@QAEX_N@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)

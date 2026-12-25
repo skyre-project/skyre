@@ -33,7 +33,7 @@ struct BGSVisitProceduresInitActorLocation : public IVisitProcedures {
     IAIWorldLocation* initialLocation;        // 08  (retail code: IAIWorldLocation)  // src: FO4_PDB +0x8 (old: iaiWorldLocation)
     unsigned char _pad_10[0x8];
     uint32_t initialRefHandle;                // 18  std::uint32_t  // src: FO4_PDB +0x18 (old: unk18)
-    uint8_t unk1C;                            // 1C  src: SHAPE (gap member)
+    uint8_t shouldRandomizeLocation;          // 1C  src: SHAPE (gap member)  // src: GUESS (confidence: medium) (set when the location radius passes the minimum randomize radius)
     uint8_t unk1D;                            // 1D  src: SHAPE (gap member)
     unsigned char _pad_1E[0x1];
     uint8_t allowMovingToSafePos;             // 1F  src: SHAPE (gap member)  // src: FO4_PDB (confidence: medium) BGSVisitProceduresInitActorLocation::bAllowMovingToSafePos (old: unk1F)
@@ -51,7 +51,7 @@ struct BGSVisitProceduresInitActorLocation : public IVisitProcedures {
 static_assert(sizeof(BGSVisitProceduresInitActorLocation) == 0x28, "BGSVisitProceduresInitActorLocation layout");
 static_assert(offsetof(BGSVisitProceduresInitActorLocation, initialLocation) == 0x08, "BGSVisitProceduresInitActorLocation layout");
 static_assert(offsetof(BGSVisitProceduresInitActorLocation, initialRefHandle) == 0x18, "BGSVisitProceduresInitActorLocation layout");
-static_assert(offsetof(BGSVisitProceduresInitActorLocation, unk1C) == 0x1C, "BGSVisitProceduresInitActorLocation layout");
+static_assert(offsetof(BGSVisitProceduresInitActorLocation, shouldRandomizeLocation) == 0x1C, "BGSVisitProceduresInitActorLocation layout");
 static_assert(offsetof(BGSVisitProceduresInitActorLocation, unk1D) == 0x1D, "BGSVisitProceduresInitActorLocation layout");
 static_assert(offsetof(BGSVisitProceduresInitActorLocation, allowMovingToSafePos) == 0x1F, "BGSVisitProceduresInitActorLocation layout");
 static_assert(offsetof(BGSVisitProceduresInitActorLocation, locationFound) == 0x20, "BGSVisitProceduresInitActorLocation layout");

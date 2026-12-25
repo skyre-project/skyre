@@ -259,12 +259,12 @@ char* bhkExtraData::CreateClone(char* ctx /* src: GUESS (low) */) {
         node = (Struct_1410c1920_node*)mem->Construct();  // src: GUESS (low)
     *tagSlot = 0x3E;
     NiExtraData_CopyMembers(this, (char*)node, ctx);  // src: GUESS (low)
-    unsigned count = this->unk18.size;  // src: GUESS (medium)
+    unsigned count = this->objects.size;  // src: GUESS (medium)
     BSTArray_NiPointer_Resize((char*)&node->unk18, count);  // src: GUESS (low)
     u64 off = 0;
     if (count) {
         do {
-            char* item = *(char**)((char*)(*(void**)&this->unk18) + off);  // src: GUESS (medium)
+            char* item = *(char**)((char*)(*(void**)&this->objects) + off);  // src: GUESS (medium)
             if (item) {
                 Struct_1410c1920_obj* obj = (Struct_1410c1920_obj*)(*(void* (**)(void*, void*))(*(char**)item + 0xB8))(item, ctx);  // src: GUESS (low)
                 if (obj) {
@@ -309,12 +309,12 @@ __int64 bhkExtraData::LoadObjectsFromStream(NiStream* stream /* src: GUESS (high
         if (obj) {
             void* allocFunctor[2];  // src: GUESS (low)
             allocFunctor[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-            allocFunctor[1] = &this->unk18;
-            // BSTArrayBase::ReserveSlot on the object array (unk28 size, unk18 data, unk20 capacity)
-            unsigned index = BSTArrayBase_AddUninitialized(&this->unk18.size, allocFunctor, this->unk18.capacity, 8u);  // src: GUESS (low)
+            allocFunctor[1] = &this->objects;
+            // BSTArrayBase::ReserveSlot on the object array (unk28 size, objects data, unk20 capacity)
+            unsigned index = BSTArrayBase_AddUninitialized(&this->objects.size, allocFunctor, this->objects.capacity, 8u);  // src: GUESS (low)
             allocFunctor[0] = BSTArrayBase_IAllocatorFunctor_vftable;
             if (index != 0xFFFFFFFFu) {
-                ((void**)(*(void**)&this->unk18))[index] = obj;
+                ((void**)(*(void**)&this->objects))[index] = obj;
                 _InterlockedIncrement((volatile long*)((Struct_1410c1c10_obj*)obj)->unk08);
             }
         }
@@ -328,12 +328,12 @@ __int64 bhkExtraData::LoadObjectsFromStream(NiStream* stream /* src: GUESS (high
 unsigned int bhkExtraData::RegisterStreamables_1410c1d20(NiStream* context /* src: GUESS (low) */) {
     SKD_FN(1410c1d20);
     bool registered = this->NiExtraData::RegisterStreamables(context);  // src: GUESS (high)
-    unsigned int count = this->unk18.size;  // src: GUESS (medium)
+    unsigned int count = this->objects.size;  // src: GUESS (medium)
     if (count) {
         s64 offset = 0;  // src: GUESS (medium)
         s64 remaining = count;  // src: GUESS (medium)
         do {
-            char* entry = *(char**)((char*)(*(void**)&this->unk18) + offset);  // src: GUESS (medium)
+            char* entry = *(char**)((char*)(*(void**)&this->objects) + offset);  // src: GUESS (medium)
             if (entry)
                 (*(void (**)(void*, void*))(*(char**)entry + 0xD0))(entry, context);
             offset += 8;
@@ -349,7 +349,7 @@ long long bhkExtraData::SaveBinary_1410c1db0(NiStream* stream /* src: GUESS (hig
     SKD_FN(1410c1db0);
     this->NiExtraData::SaveBinary(stream);
     NiBinaryStream* outStream = stream->oStr;  // src: GUESS (high)
-    uint32_t count = this->unk18.size;  // src: GUESS (medium)
+    uint32_t count = this->objects.size;  // src: GUESS (medium)
     int elemSize = 4;  // src: GUESS (low)
     uint32_t delta = (*(uint32_t (**)(void*, uint32_t*, int, int*, int))(&outStream->_writeFn))(outStream, &count, 4, &elemSize, 1);  // src: GUESS (low)
     outStream->_absoluteCurrentPos += delta;
@@ -358,7 +358,7 @@ long long bhkExtraData::SaveBinary_1410c1db0(NiStream* stream /* src: GUESS (hig
     for (; idx < count; idx++) {
         //: retail +0x60 `mov rax,[rsi+0x18]; mov rdx,[rax+rbx*8]; test rdx,rdx; jz;
         // mov rax,[rdi]; mov rcx,rdi; call [rax+0x60]` -- rdx = the element is SaveLinkID's a_object; we dropped it.
-        NiObject* element = (NiObject*)((void**)(*(void**)&this->unk18))[idx];  // src: GUESS (medium)
+        NiObject* element = (NiObject*)((void**)(*(void**)&this->objects))[idx];  // src: GUESS (medium)
         if (element) {
             lastResult = stream->SaveLinkID(element);
         }
@@ -411,24 +411,24 @@ __int64 bhkExtraData::RemoveEntry(__int64 key /* src: GUESS (medium) */) {
     SKD_FN(1410c2080);
     bhkExtraData* const obj = this;  // src: GUESS (high)
     TagScope_1410c2080 tagScope;  // src: GUESS (medium)
-    unsigned count = obj->unk18.size;  // src: GUESS (medium)
+    unsigned count = obj->objects.size;  // src: GUESS (medium)
     unsigned index = 0;  // src: GUESS (medium)
     if (count) {
         s64 byteOff = 0;  // src: GUESS (medium)
         do {
-            char* entries = (char*)(*(void**)&obj->unk18);  // src: GUESS (medium)
+            char* entries = (char*)(*(void**)&obj->objects);  // src: GUESS (medium)
             if (*(__int64*)(entries + byteOff) == key) {
                 int moveCount = 1;  // src: GUESS (low)
-                unsigned tail = obj->unk18.size - index - 1;  // src: GUESS (low)
+                unsigned tail = obj->objects.size - index - 1;  // src: GUESS (low)
                 if (tail < 1) moveCount = tail;
                 // Release the matched entry if this array holds the last reference.
                 NiRefObject* entry = (NiRefObject*)*(volatile long**)(entries + 8 * (__int64)index);  // src: GUESS (medium)
                 if (entry && _InterlockedExchangeAdd((volatile long*)&entry->_refCount, 0xFFFFFFFF) == 1)
                     entry->DeleteThis();
                 // ArrayBase::MoveElements: close the gap left by the removed slot.
-                BSTArrayBase_MoveItems(&this->unk18.size, *(void**)&obj->unk18, index,
-                                       (int)(obj->unk18.size) - moveCount, moveCount, 8);
-                --obj->unk18.size;
+                BSTArrayBase_MoveItems(&this->objects.size, *(void**)&obj->objects, index,
+                                       (int)(obj->objects.size) - moveCount, moveCount, 8);
+                --obj->objects.size;
             }
             ++index;
             byteOff += 8;

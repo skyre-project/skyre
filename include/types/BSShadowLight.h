@@ -68,7 +68,7 @@ struct BSShadowLight : public BSLight {
     uint32_t shadowMapCount;                  // 140  std::uint32_t
     uint32_t unk144;                          // 144  std::uint32_t
     clib::BSTArray<void> shadowMapDataList;   // 148  BSTArray<ShadowMapData>
-    uint8_t unk160[1];                        // 160  std::uint8_t [0x1]
+    uint8_t focusShadowMaps[1];               // 160  std::uint8_t [0x1]  // src: GUESS (confidence: medium) (0xF0-byte slots rendered when focus shadows are on, four destroyed with the light)
     unsigned char shadowMapData[0x3BF];                 // 161  ShadowMapData [4]
     uint32_t maskIndex;                       // 520  std::uint32_t
     uint32_t accumulatedIndex;                // 524  std::uint32_t
@@ -76,7 +76,7 @@ struct BSShadowLight : public BSLight {
     float shadowBiasScale;                    // 540
     clib::BV_BSShadowLight_projectedBoundingBox projectedBoundingBox; // 544  NiRect<std::uint32_t> (view: our accesses)
     uint32_t sceneGraphIndex;                 // 554  std::uint32_t
-    uint8_t unk558;                           // 558  std::uint8_t
+    uint8_t hasFocusShadows;                  // 558  std::uint8_t  // src: GUESS (confidence: high) (set from the focus shadow check; Render then draws the extra shadow map slots)
     uint8_t pad559;                           // 559  std::uint8_t
     uint8_t pad55A;                           // 55A  std::uint8_t
     unsigned char pad55B[0x5];                        // 55B  std::uint32_t
@@ -131,7 +131,7 @@ static_assert(offsetof(BSShadowLight, lensFlareData) == 0x138, "BSShadowLight la
 static_assert(offsetof(BSShadowLight, shadowMapCount) == 0x140, "BSShadowLight layout");
 static_assert(offsetof(BSShadowLight, unk144) == 0x144, "BSShadowLight layout");
 static_assert(offsetof(BSShadowLight, shadowMapDataList) == 0x148, "BSShadowLight layout");
-static_assert(offsetof(BSShadowLight, unk160) == 0x160, "BSShadowLight layout");
+static_assert(offsetof(BSShadowLight, focusShadowMaps) == 0x160, "BSShadowLight layout");
 static_assert(offsetof(BSShadowLight, shadowMapData) == 0x161, "BSShadowLight layout");
 static_assert(offsetof(BSShadowLight, maskIndex) == 0x520, "BSShadowLight layout");
 static_assert(offsetof(BSShadowLight, accumulatedIndex) == 0x524, "BSShadowLight layout");
@@ -139,7 +139,7 @@ static_assert(offsetof(BSShadowLight, sceneAccumArray) == 0x528, "BSShadowLight 
 static_assert(offsetof(BSShadowLight, shadowBiasScale) == 0x540, "BSShadowLight layout");
 static_assert(offsetof(BSShadowLight, projectedBoundingBox) == 0x544, "BSShadowLight layout");
 static_assert(offsetof(BSShadowLight, sceneGraphIndex) == 0x554, "BSShadowLight layout");
-static_assert(offsetof(BSShadowLight, unk558) == 0x558, "BSShadowLight layout");
+static_assert(offsetof(BSShadowLight, hasFocusShadows) == 0x558, "BSShadowLight layout");
 static_assert(offsetof(BSShadowLight, pad559) == 0x559, "BSShadowLight layout");
 static_assert(offsetof(BSShadowLight, pad55A) == 0x55A, "BSShadowLight layout");
 static_assert(offsetof(BSShadowLight, pad55B) == 0x55B, "BSShadowLight layout");

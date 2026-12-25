@@ -48,12 +48,12 @@ struct CombatPathT_Generic_ReturnToCombatArea_Standard_Location : public CombatP
     uint32_t unk54;                           // 54  std::uint32_t
     uint32_t unk58;                           // 58  std::uint32_t
     unsigned char _pad_5C[0x4];
-    uint64_t unk60;                           // 60  std::uint64_t
+    uint64_t combatArea;                      // 60  std::uint64_t  // src: GUESS (confidence: medium) (ref-counted CombatObject in the return to combat area goal, saved with the path)
     uint32_t unk68;                           // 68  std::uint32_t
     uint32_t unk6C;                           // 6C  std::uint32_t
     uint32_t unk70;                           // 70  std::uint32_t
     unsigned char _pad_74[0x4];
-    uint8_t unk78[24];                        // 78  std::uint8_t [0x18]  // src: SHAPE (embedded object: its address taken at 2 sites in 2 functions, never read at +0; extent up to the next offset our code touches; no type evidence)
+    uint8_t searchPolicy[24];                 // 78  std::uint8_t [0x18]  // src: SHAPE (embedded object: its address taken at 2 sites in 2 functions, never read at +0; extent up to the next offset our code touches; no type evidence)  // src: GUESS (confidence: high) (saved by CombatPathingSearchPolicyStandard_SaveGame)
     uint8_t unk90[32];                        // 90  std::uint8_t [0x20]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)
 
     // ---- class methods (classhdr.py) ----
@@ -82,9 +82,9 @@ static_assert(offsetof(CombatPathT_Generic_ReturnToCombatArea_Standard_Location,
 static_assert(offsetof(CombatPathT_Generic_ReturnToCombatArea_Standard_Location, unk50) == 0x50, "CombatPathT_Generic_ReturnToCombatArea_Standard_Location layout");
 static_assert(offsetof(CombatPathT_Generic_ReturnToCombatArea_Standard_Location, unk54) == 0x54, "CombatPathT_Generic_ReturnToCombatArea_Standard_Location layout");
 static_assert(offsetof(CombatPathT_Generic_ReturnToCombatArea_Standard_Location, unk58) == 0x58, "CombatPathT_Generic_ReturnToCombatArea_Standard_Location layout");
-static_assert(offsetof(CombatPathT_Generic_ReturnToCombatArea_Standard_Location, unk60) == 0x60, "CombatPathT_Generic_ReturnToCombatArea_Standard_Location layout");
+static_assert(offsetof(CombatPathT_Generic_ReturnToCombatArea_Standard_Location, combatArea) == 0x60, "CombatPathT_Generic_ReturnToCombatArea_Standard_Location layout");
 static_assert(offsetof(CombatPathT_Generic_ReturnToCombatArea_Standard_Location, unk68) == 0x68, "CombatPathT_Generic_ReturnToCombatArea_Standard_Location layout");
 static_assert(offsetof(CombatPathT_Generic_ReturnToCombatArea_Standard_Location, unk6C) == 0x6C, "CombatPathT_Generic_ReturnToCombatArea_Standard_Location layout");
 static_assert(offsetof(CombatPathT_Generic_ReturnToCombatArea_Standard_Location, unk70) == 0x70, "CombatPathT_Generic_ReturnToCombatArea_Standard_Location layout");
-static_assert(offsetof(CombatPathT_Generic_ReturnToCombatArea_Standard_Location, unk78) == 0x78, "CombatPathT_Generic_ReturnToCombatArea_Standard_Location layout");
+static_assert(offsetof(CombatPathT_Generic_ReturnToCombatArea_Standard_Location, searchPolicy) == 0x78, "CombatPathT_Generic_ReturnToCombatArea_Standard_Location layout");
 static_assert(offsetof(CombatPathT_Generic_ReturnToCombatArea_Standard_Location, unk90) == 0x90, "CombatPathT_Generic_ReturnToCombatArea_Standard_Location layout");

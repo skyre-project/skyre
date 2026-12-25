@@ -1404,24 +1404,24 @@ void MagicCaster::FinishCast() {
             unsigned long long idx1 = 0;  // src: GUESS (medium) loop index
             do {
                 if (matchIdx != 0xffffffff) break;
-                if (sub_1407f71c0(matchOut, (long long)mgr->unk08 + idx1 * 4, queryDesc) != 0)
+                if (sub_1407f71c0(matchOut, (long long)mgr->unlimitedProjectiles + idx1 * 4, queryDesc) != 0)
                     matchIdx = idx1;
                 unsigned next1 = (unsigned)idx1 + 1;  // src: GUESS (low) loop step
                 idx1 = next1;
             } while ((unsigned)idx1 < count);
         }
         if (matchIdx < mgr->unk18) {
-            mgr = (ProjectileManagerState*)mgr->unk08;
+            mgr = (ProjectileManagerState*)mgr->unlimitedProjectiles;
             chosenId[0] = ((unsigned*)mgr)[(unsigned long long)matchIdx];
         } else {
             unsigned long long idx2 = 0;  // src: GUESS (medium) loop index
             matchIdx = 0xffffffff;
             u64 selIdx = 0xffffffff;  // src: GUESS (low) last matching index
-            count = mgr->unk30;
+            count = mgr->limitedProjectileCount;
             if (count != 0) {
                 do {
                     if (matchIdx != 0xffffffff) break;
-                    char ok1 = sub_1407f71c0(matchOut, (long long)mgr->unk20 + idx2 * 4, queryDesc);  // src: GUESS (low) match flag
+                    char ok1 = sub_1407f71c0(matchOut, (long long)mgr->limitedProjectiles + idx2 * 4, queryDesc);  // src: GUESS (low) match flag
                     matchIdx = selIdx;
                     if (ok1 != 0) {
                         selIdx = idx2;
@@ -1431,8 +1431,8 @@ void MagicCaster::FinishCast() {
                     idx2 = next2;
                 } while ((unsigned)idx2 < count);
             }
-            if (matchIdx < mgr->unk30) {
-                mgr = (ProjectileManagerState*)mgr->unk20;
+            if (matchIdx < mgr->limitedProjectileCount) {
+                mgr = (ProjectileManagerState*)mgr->limitedProjectiles;
                 chosenId[0] = ((unsigned*)mgr)[(unsigned long long)matchIdx];
             }
         }
@@ -1592,10 +1592,10 @@ long long MagicCaster::FindPickTarget(bool useCrosshair /* src: GUESS (medium) *
     {
         AllRayHitTempCollector collector;
         PickRayRequest* in = rayInput;
-        in->unk24 = filter;
-        in->unkB8 = &collector;
+        in->collisionFilterInfo = filter;
+        in->allHitsCollector = &collector;
         in->unkB0 = 0;
-        in->unkA8 = 0;
+        in->closestHitCollector = 0;
 
         Struct_1405cefc0_node* node = (Struct_1405cefc0_node*)((void* (*)(char*))VT(this)[0x70 / 8])((char*)this);
         float eye[3];  // rsp+0x30
@@ -1623,7 +1623,7 @@ long long MagicCaster::FindPickTarget(bool useCrosshair /* src: GUESS (medium) *
         float dx = ((c1 * s0) * range) * k;
         float dy = ((c1 * s1) * range) * k;
         float dz = (c0 * range) * k;
-        _mm_storeu_ps((float*)&in->unk90, Vec3(dx, dy, dz));
+        _mm_storeu_ps((float*)&in->rayVector, Vec3(dx, dy, dz));
 
         TESObjectCELL_Pick((char*)((PlayerCharacter*)g_pPlayer)->parentCell, in);
         TESObjectREFR* hit = (TESObjectREFR*)Projectile_ProcessTargetPick(in, 0, 0, false, kFloat_Max);

@@ -844,7 +844,7 @@ unsigned long long TESModel::QueueTextures(BSAutoQueuedResourceCollection* slot 
     if ((unsigned short)count) {
         unsigned index = 0;  // src: GUESS (medium)
         do {
-            if (!(slot->unk08)) {
+            if (!(slot->queuedHandles)) {
                 // lazily initialise the MM allocator once
                 if (MemoryManager_Instance_uiinitFence != 2)
                     MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
@@ -854,18 +854,18 @@ unsigned long long TESModel::QueueTextures(BSAutoQueuedResourceCollection* slot 
                     newObj = ((void* (*)(void*, unsigned, void*))BSTextureDB_QueuedHandles_ctor)(mem, (((Struct_1401eb7e0_slot*)slot)->priority), (void*)((((Struct_1401eb7e0_slot*)slot)->parent)));
                 else
                     newObj = 0;
-                char* oldObj = (char*)((slot->unk08));  // src: GUESS (medium)
+                char* oldObj = (char*)((slot->queuedHandles));  // src: GUESS (medium)
                 if (newObj != oldObj) {
                     if (newObj)
                         _InterlockedIncrement((volatile long*)((Struct_1401eb7e0_newObj*)newObj)->unk08);
-                    (slot->unk08) = newObj;
+                    (slot->queuedHandles) = newObj;
                     if (oldObj) {
                         if (_InterlockedExchangeAdd((volatile long*)&((Struct_1401eb7e0_oldObj*)oldObj)->unk08[0], -1) == 1)
                             ((PolymorphicObject*)oldObj)->DeletingDtor(1);
                     }
                 }
             }
-            BSTextureDB_QueuedHandles_AddRequest_d6a60((slot->unk08), (void**)this->textures + index++, 0, a3, false);  // swapfixA: qword array (retail RAX+RCX*8)
+            BSTextureDB_QueuedHandles_AddRequest_d6a60((slot->queuedHandles), (void**)this->textures + index++, 0, a3, false);  // swapfixA: qword array (retail RAX+RCX*8)
             count = this->numTextures;
         } while (index < (unsigned)count);
     }

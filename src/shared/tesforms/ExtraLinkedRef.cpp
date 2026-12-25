@@ -48,10 +48,10 @@ ExtraLinkedRef* ExtraLinkedRef::DeletingDtor(char flags /* src: GUESS (medium) *
         handle = &this->linkedRefs.unk08;
     if (handle) {
         BSTSmallArrayHeapAllocatorCore_Deallocate(&this->linkedRefs);  // src: GUESS (low)
-        field28 = (char*)&this->unk28;
-        this->unk28 = 0;
+        field28 = (char*)&this->linkedRefCount;
+        this->linkedRefCount = 0;
     } else {
-        field28 = (char*)&this->unk28;
+        field28 = (char*)&this->linkedRefCount;
     }
     BSTArrayBase_dtor_e0ca0(field28);
     (*(void**)(this)) = BSExtraData_vftable;
@@ -66,13 +66,13 @@ ExtraLinkedRef* ExtraLinkedRef::DeletingDtor(char flags /* src: GUESS (medium) *
 // Returns true when the arrays differ. Element = two qwords compared pairwise.
 bool ExtraLinkedRef::IsNotEqual(BSExtraData* rhs /* src: GUESS (high) */) {
     SKD_FN(140182bc0);
-    if (this->unk28 != ((Struct_140182bc0_rhs*)rhs)->unk28) {
+    if (this->linkedRefCount != ((Struct_140182bc0_rhs*)rhs)->unk28) {
         return true;
     }
     // 0x10 is the start of the BSTSmallArray header (this->linkedRefs) on both objects.
     QuickSortArray_8e190(&this->linkedRefs);
     QuickSortArray_8e190(((Struct_140182bc0_rhs*)rhs)->unk10);
-    unsigned int n = this->unk28;  // src: GUESS (medium)
+    unsigned int n = this->linkedRefCount;  // src: GUESS (medium)
     bool same = false;  // src: GUESS (medium)
     if (((Struct_140182bc0_rhs*)rhs)->unk28 == n) {
         same = true;

@@ -329,9 +329,9 @@ unsigned HUDMenu::ProcessMessage_140933180(UIMessage* msg) {
         // ---- update ----
         PlayerCharacter* player = g_pPlayer;
         bool swim = ActorState_DoGetMoveModeBits((char*)&static_cast<ActorState&>(*player), 0x400);
-        if ((unsigned char)swim != this->unk90)
+        if ((unsigned char)swim != this->wasSwimming)
             HUDData_GenerateHUDMessage("Swimming", swim ? 1 : 0);
-        this->unk90 = swim;
+        this->wasSwimming = swim;
         g_pPlayer->RefreshQuestTargets();
         char* pl = (char*)g_pPlayer;
         Struct_140933180_guard* guard;  // rbp+0x48

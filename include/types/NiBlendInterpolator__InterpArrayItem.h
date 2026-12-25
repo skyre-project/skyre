@@ -14,11 +14,11 @@ struct NiBlendInterpolator__InterpArrayItem {
     SKD_METHOD void** InterpArrayItem();                // sub_140f5d440
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    void* unk00;                             // 00
-    float unk08;                             // 08
-    float unk0C;                             // 0C
-    uint8_t unk10;                           // 10
+    void* interpolator;                      // 00  // src: GUESS (confidence: high) (refcounted object linked on load and compared by IsEqual)
+    float weight;                            // 08  // src: GUESS (confidence: high) (second stored field; blend interpolators' view of this item calls it weight)
+    float normalizedWeight;                  // 0C  // src: GUESS (confidence: high) (blend interpolators scale each value by it at this offset)
+    uint8_t priority;                        // 10  // src: GUESS (confidence: high) (AddInterpInfo stores its priority argument here)
     unsigned char _pad_11[0x3];
-    float unk14;                             // 14
+    float easeSpinner;                       // 14  // src: GUESS (confidence: medium) (named so by the other views of this item in the blend interpolators)
 };
-static_assert(offsetof(NiBlendInterpolator__InterpArrayItem, unk14) == 0x14, "NiBlendInterpolator__InterpArrayItem layout");
+static_assert(offsetof(NiBlendInterpolator__InterpArrayItem, easeSpinner) == 0x14, "NiBlendInterpolator__InterpArrayItem layout");

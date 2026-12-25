@@ -49,7 +49,7 @@ extern "C" void sub_141538860() {
         return;
     }
 
-    sun->unk558 = hasFocusShadows;
+    sun->hasFocusShadows = hasFocusShadows;
     sun->UpdateCamera(camera);
     if (hasFocusShadows) {
         BSShadowLight_UpdateShadowMapCameras(sun, camera);

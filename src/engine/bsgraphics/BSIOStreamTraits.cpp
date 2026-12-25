@@ -64,7 +64,7 @@ unsigned int BSIOStreamTraits::Read(void* name /* src: GUESS (low) */, unsigned 
     SKD_FN(140fe45a0);
     BSIOStreamTraits* self /* src: GUESS (medium) */ = this;
     void* handle = 0;  // src: GUESS (medium) (returned as the result)
-    Struct_140fe45a0_held* held = (Struct_140fe45a0_held*)self->unk00;  // src: GUESS (medium) (object whose vtable does the lookup)
+    Struct_140fe45a0_held* held = (Struct_140fe45a0_held*)self->stream;  // src: GUESS (medium) (object whose vtable does the lookup)
     if (held != 0 && (held->unk10 & 1) == 0) {
         int result = ((int (*)(void*, void*, unsigned long long, void**))(*(const BSResource__Stream_vtbl**)held)->DoRead)(held, name, id, &handle);  // src: GUESS (low) (vtable slot 6 returns 0 on success)
         if (result == 0 && handle != 0) {
@@ -82,7 +82,7 @@ long long BSIOStreamTraits::Write(Struct_1410114c0* request /* src: GUESS (low) 
     SKD_FN(140fe4600);
     BSIOStreamTraits* self = this;
     long long outResult = 0;  // src: GUESS (medium) (returned to caller)
-    char* held = (char*)self->unk00;  // src: GUESS (medium) (object held by self)
+    char* held = (char*)self->stream;  // src: GUESS (medium) (object held by self)
     if (held && (held[0x10] & 1)) {
         unsigned int status = (*(unsigned int (**)(char*, long long, unsigned int, long long*))(*(char**)held + 0x38))(held, (long long)request, flags, &outResult);  // src: GUESS (medium) (status code)
         if (status == 0 && outResult) {

@@ -38,7 +38,7 @@ struct BGSProcedureSayExecState : public BGSTypedItem {
 
     // flat union member was: const BGSProcedureSayExecState_vtbl* vtbl;    // classhdr: vtable access
 
-    uint8_t unk08[8];                         // 08  std::uint8_t [0x8]
+    uint8_t hasSpoken[8];                     // 08  std::uint8_t [0x8]  // src: GUESS (confidence: medium) (set before the line is spoken, the node then succeeds)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BGSProcedureSayExecState* DeletingDtor(char flag /* src: GUESS (low) */);       // sub_140458e70
@@ -46,4 +46,4 @@ struct BGSProcedureSayExecState : public BGSTypedItem {
 };
 
 static_assert(sizeof(BGSProcedureSayExecState) == 0x10, "BGSProcedureSayExecState layout");
-static_assert(offsetof(BGSProcedureSayExecState, unk08) == 0x08, "BGSProcedureSayExecState layout");
+static_assert(offsetof(BGSProcedureSayExecState, hasSpoken) == 0x08, "BGSProcedureSayExecState layout");

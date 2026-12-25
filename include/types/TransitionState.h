@@ -38,7 +38,7 @@ struct TransitionState : public TESCameraState {
 
     // flat union member was: const TransitionState_vtbl* vtbl;             // classhdr: vtable access
 
-    float unk20;                              // 20
+    float startRotation;                      // 20  // src: GUESS (confidence: high) (quaternion taken from the camera root in Begin, slerped from in Update)
     float unk24;                              // 24
     float unk28;                              // 28
     float unk2C;                              // 2C
@@ -46,19 +46,19 @@ struct TransitionState : public TESCameraState {
     float unk34;                              // 34
     float unk38;                              // 38
     float unk3C;                              // 3C
-    float unk40;                              // 40
-    float unk44;                              // 44
-    float unk48;                              // 48
+    float startPositionX;                     // 40  // src: GUESS (confidence: high) (camera position at Begin, interpolated towards the target position)
+    float startPositionY;                     // 44  // src: GUESS (confidence: high) (camera position at Begin, interpolated towards the target position)
+    float startPositionZ;                     // 48  // src: GUESS (confidence: high) (camera position at Begin, interpolated towards the target position)
     float unk4C;                              // 4C
     float unk50;                              // 50
     float unk54;                              // 54
-    uint32_t unk58;                           // 58  std::uint32_t
+    uint32_t startTime;                       // 58  std::uint32_t  // src: GUESS (confidence: high) (app timer at Begin; Update subtracts it to get the elapsed time)
     float unk5C;                              // 5C
     float unk60;                              // 60
     float unk64;                              // 64
     float unk68;                              // 68
     float unk6C;                              // 6C
-    void* unk70;                              // 70
+    void* targetState;                        // 70  // src: GUESS (confidence: medium) (refcounted state handed to the caller once the transition factor reaches 1)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD int UpdateTargetFromCameraRef();         // sub_140559570
@@ -74,7 +74,7 @@ static_assert(offsetof(TransitionState, pad0C) == 0x0C, "TransitionState layout"
 static_assert(offsetof(TransitionState, camera) == 0x10, "TransitionState layout");
 static_assert(offsetof(TransitionState, id) == 0x18, "TransitionState layout");
 static_assert(offsetof(TransitionState, pad1C) == 0x1C, "TransitionState layout");
-static_assert(offsetof(TransitionState, unk20) == 0x20, "TransitionState layout");
+static_assert(offsetof(TransitionState, startRotation) == 0x20, "TransitionState layout");
 static_assert(offsetof(TransitionState, unk24) == 0x24, "TransitionState layout");
 static_assert(offsetof(TransitionState, unk28) == 0x28, "TransitionState layout");
 static_assert(offsetof(TransitionState, unk2C) == 0x2C, "TransitionState layout");
@@ -82,16 +82,16 @@ static_assert(offsetof(TransitionState, unk30) == 0x30, "TransitionState layout"
 static_assert(offsetof(TransitionState, unk34) == 0x34, "TransitionState layout");
 static_assert(offsetof(TransitionState, unk38) == 0x38, "TransitionState layout");
 static_assert(offsetof(TransitionState, unk3C) == 0x3C, "TransitionState layout");
-static_assert(offsetof(TransitionState, unk40) == 0x40, "TransitionState layout");
-static_assert(offsetof(TransitionState, unk44) == 0x44, "TransitionState layout");
-static_assert(offsetof(TransitionState, unk48) == 0x48, "TransitionState layout");
+static_assert(offsetof(TransitionState, startPositionX) == 0x40, "TransitionState layout");
+static_assert(offsetof(TransitionState, startPositionY) == 0x44, "TransitionState layout");
+static_assert(offsetof(TransitionState, startPositionZ) == 0x48, "TransitionState layout");
 static_assert(offsetof(TransitionState, unk4C) == 0x4C, "TransitionState layout");
 static_assert(offsetof(TransitionState, unk50) == 0x50, "TransitionState layout");
 static_assert(offsetof(TransitionState, unk54) == 0x54, "TransitionState layout");
-static_assert(offsetof(TransitionState, unk58) == 0x58, "TransitionState layout");
+static_assert(offsetof(TransitionState, startTime) == 0x58, "TransitionState layout");
 static_assert(offsetof(TransitionState, unk5C) == 0x5C, "TransitionState layout");
 static_assert(offsetof(TransitionState, unk60) == 0x60, "TransitionState layout");
 static_assert(offsetof(TransitionState, unk64) == 0x64, "TransitionState layout");
 static_assert(offsetof(TransitionState, unk68) == 0x68, "TransitionState layout");
 static_assert(offsetof(TransitionState, unk6C) == 0x6C, "TransitionState layout");
-static_assert(offsetof(TransitionState, unk70) == 0x70, "TransitionState layout");
+static_assert(offsetof(TransitionState, targetState) == 0x70, "TransitionState layout");

@@ -213,9 +213,9 @@ MovementAgentActorState* MovementAgentActorState::Construct_1411ca500() {
     (*(void**)&static_cast<IMovementSetState&>(*this)) = MovementAgentActorState_vftable_IMovementSetState;
     (*(void**)&static_cast<IMovementQueryState&>(*this)) = MovementAgentActorState_vftable_IMovementQueryState;
     this->unk30 = 0;
-    this->unk34 = NiPoint3_INFINITY_POINT3;
-    this->unk38 = g_ConstructElem34Range_float;
-    this->unk3C = g_ConstructElem34Range_float_2;
+    this->faceTargetX = NiPoint3_INFINITY_POINT3;
+    this->faceTargetY = g_ConstructElem34Range_float;
+    this->faceTargetZ = g_ConstructElem34Range_float_2;
     this->unk40 = 0;
     *(unsigned long long*)&this->unk44 = 0x7F7FFFFFULL;
     this->registerInterface = 0;

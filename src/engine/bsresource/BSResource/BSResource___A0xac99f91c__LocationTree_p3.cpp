@@ -32,9 +32,9 @@ typedef int (*Fn)(void* self, void* a2, void* a3);
 int BSResource___A0xac99f91c__LocationTree::FindLocation(void* ctx /* src: GUESS (low) */, void* query /* src: GUESS (low) */) {
     SKD_FN(140ed1bc0);
     int result = 0;  // src: GUESS (medium)
-    BSResourceLocationTreeNode* firstChild = (BSResourceLocationTreeNode*)this->unk10;  // src: GUESS (medium)
+    BSResourceLocationTreeNode* firstChild = (BSResourceLocationTreeNode*)this->primaryLocation;  // src: GUESS (medium)
     if (!firstChild || (result = ((Fn)(*(const BSResource__Location_vtbl**)firstChild)->DoGetInfo2)(firstChild, ctx, query), result)) {
-        LocationTreeChildNode* secondChild = (LocationTreeChildNode*)this->unk18;  // src: GUESS (medium)
+        LocationTreeChildNode* secondChild = (LocationTreeChildNode*)this->fallbackLocation;  // src: GUESS (medium)
         if (secondChild) return ((Fn)(*(const BSResource__Location_vtbl**)secondChild)->DoGetInfo2)(secondChild, ctx, query);
     }
     return result;
@@ -47,9 +47,9 @@ int BSResource___A0xac99f91c__LocationTree::FindLocation(void* ctx /* src: GUESS
 int BSResource___A0xac99f91c__LocationTree::TryChildLocations(void* arg2 /* src: GUESS (low) */, void* arg3 /* src: GUESS (low) */) {
     SKD_FN(140ed1f20);
     int slotResult = 0;  // src: GUESS (medium)
-    BSResourceLocationTreeNode* firstChild = (BSResourceLocationTreeNode*)this->unk10;  // src: GUESS (medium)
+    BSResourceLocationTreeNode* firstChild = (BSResourceLocationTreeNode*)this->primaryLocation;  // src: GUESS (medium)
     if (!firstChild || (slotResult = ((Fn)(*(const BSResource__Location_vtbl**)firstChild)->DoTraversePrefix)(firstChild, arg2, arg3), slotResult)) {
-        LocationTreeChildNode* secondChild = (LocationTreeChildNode*)this->unk18;  // src: GUESS (medium)
+        LocationTreeChildNode* secondChild = (LocationTreeChildNode*)this->fallbackLocation;  // src: GUESS (medium)
         if (secondChild) return ((Fn)(*(const BSResource__Location_vtbl**)secondChild)->DoTraversePrefix)(secondChild, arg2, arg3);
     }
     return slotResult;  // src: GUESS (low)

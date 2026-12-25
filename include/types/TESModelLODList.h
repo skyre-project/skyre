@@ -33,7 +33,7 @@ struct TESModelLODList : public BaseFormComponent {
 
     // flat union member was: const TESModelLODList_vtbl* vtbl;             // classhdr: vtable access
 
-    clib::BSTArray<void> unk08;               // 08  BSTArray<void>
+    clib::BSTArray<void> lodModels;           // 08  BSTArray<void>  // src: GUESS (confidence: medium) (array of new model texture swap objects, copied one by one from the source)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD TESModelLODList* Construct();            // sub_1401ec530
@@ -44,4 +44,4 @@ struct TESModelLODList : public BaseFormComponent {
 };
 
 static_assert(sizeof(TESModelLODList) == 0x20, "TESModelLODList layout");
-static_assert(offsetof(TESModelLODList, unk08) == 0x08, "TESModelLODList layout");
+static_assert(offsetof(TESModelLODList, lodModels) == 0x08, "TESModelLODList layout");

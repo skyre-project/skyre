@@ -117,11 +117,11 @@ struct BSLODMultiIndexTriShape : public BSMultiIndexTriShape {
 
     // flat union member was: const BSLODMultiIndexTriShape_vtbl* vtbl;     // classhdr: vtable access
 
-    uint32_t unk1D8;                          // 1D8  std::uint32_t
+    uint32_t lod0PrimitiveCount;              // 1D8  std::uint32_t  // src: GUESS (confidence: medium) (first entry of the [LOD][index set] table read by GetNumPrimitivesAtLodMode)
     uint32_t unk1DC;                          // 1DC  std::uint32_t
-    uint32_t unk1E0;                          // 1E0  std::uint32_t
+    uint32_t lod1PrimitiveCount;              // 1E0  std::uint32_t  // src: GUESS (confidence: medium) (LOD 1 entry of the table read by GetNumPrimitivesAtLodMode)
     uint32_t unk1E4;                          // 1E4  std::uint32_t
-    uint32_t unk1E8;                          // 1E8  std::uint32_t
+    uint32_t lod2PrimitiveCount;              // 1E8  std::uint32_t  // src: GUESS (confidence: medium) (LOD 2 entry of the table read by GetNumPrimitivesAtLodMode)
     uint32_t unk1EC;                          // 1EC  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
@@ -163,7 +163,7 @@ static_assert(offsetof(BSLODMultiIndexTriShape, alphaProperty) == 0x120, "BSLODM
 static_assert(offsetof(BSLODMultiIndexTriShape, shaderProperty) == 0x128, "BSLODMultiIndexTriShape layout");
 static_assert(offsetof(BSLODMultiIndexTriShape, skinInstance) == 0x130, "BSLODMultiIndexTriShape layout");
 static_assert(offsetof(BSLODMultiIndexTriShape, rendererData) == 0x138, "BSLODMultiIndexTriShape layout");
-static_assert(offsetof(BSLODMultiIndexTriShape, unk140) == 0x140, "BSLODMultiIndexTriShape layout");
+static_assert(offsetof(BSLODMultiIndexTriShape, particleDataBlock) == 0x140, "BSLODMultiIndexTriShape layout");
 static_assert(offsetof(BSLODMultiIndexTriShape, vertexDesc) == 0x148, "BSLODMultiIndexTriShape layout");
 static_assert(offsetof(BSLODMultiIndexTriShape, type) == 0x150, "BSLODMultiIndexTriShape layout");
 static_assert(offsetof(BSLODMultiIndexTriShape, pad151) == 0x151, "BSLODMultiIndexTriShape layout");
@@ -184,9 +184,9 @@ static_assert(offsetof(BSLODMultiIndexTriShape, materialParams) == 0x1BC, "BSLOD
 static_assert(offsetof(BSLODMultiIndexTriShape, materialScale) == 0x1CC, "BSLODMultiIndexTriShape layout");
 static_assert(offsetof(BSLODMultiIndexTriShape, normalDampener) == 0x1D0, "BSLODMultiIndexTriShape layout");
 static_assert(offsetof(BSLODMultiIndexTriShape, unk1D4) == 0x1D4, "BSLODMultiIndexTriShape layout");
-static_assert(offsetof(BSLODMultiIndexTriShape, unk1D8) == 0x1D8, "BSLODMultiIndexTriShape layout");
+static_assert(offsetof(BSLODMultiIndexTriShape, lod0PrimitiveCount) == 0x1D8, "BSLODMultiIndexTriShape layout");
 static_assert(offsetof(BSLODMultiIndexTriShape, unk1DC) == 0x1DC, "BSLODMultiIndexTriShape layout");
-static_assert(offsetof(BSLODMultiIndexTriShape, unk1E0) == 0x1E0, "BSLODMultiIndexTriShape layout");
+static_assert(offsetof(BSLODMultiIndexTriShape, lod1PrimitiveCount) == 0x1E0, "BSLODMultiIndexTriShape layout");
 static_assert(offsetof(BSLODMultiIndexTriShape, unk1E4) == 0x1E4, "BSLODMultiIndexTriShape layout");
-static_assert(offsetof(BSLODMultiIndexTriShape, unk1E8) == 0x1E8, "BSLODMultiIndexTriShape layout");
+static_assert(offsetof(BSLODMultiIndexTriShape, lod2PrimitiveCount) == 0x1E8, "BSLODMultiIndexTriShape layout");
 static_assert(offsetof(BSLODMultiIndexTriShape, unk1EC) == 0x1EC, "BSLODMultiIndexTriShape layout");

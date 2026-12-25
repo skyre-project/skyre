@@ -587,7 +587,7 @@ bhkRagdollController* bhkRagdollController::Construct_14106c040(NiNode* source /
     this->shareDataName = 0;
     this->shareData = 0;
     this->feedbackStartTime = 0;
-    this->unk368 = 0;
+    this->feedbackDuration = 0;
     this->unk370 = 0;
     this->isRagdollEnabled = 0;
     *(uint64_t*)&this->unk37C = 0x10100;

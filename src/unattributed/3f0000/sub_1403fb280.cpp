@@ -8,6 +8,6 @@ extern "C" CellMopp__HeightFieldWeldingTasklet* sub_1403fb280(CellMopp__HeightFi
     self->runOnStartup = 1;  // flag byte set to 1 on construction
     self->taskLock.lock = 0;
     *(char**)self = vtbl_141866220;
-    self->unk28 = nullptr;
+    self->moppShape = nullptr;
     return self;  // src: GUESS (low)
 }

@@ -17,7 +17,7 @@ struct Group : Base {
     char pad[0x40];
     ~Group() {
         vtbl = vtbl_141a43180;
-        if (!((BSWin32TaskletGroupData*)this)->unk08) BSWin32TaskletGroupData_WaitForCompletion(this, false);
+        if (!((BSWin32TaskletGroupData*)this)->isFinished) BSWin32TaskletGroupData_WaitForCompletion(this, false);
         DeleteCriticalSection((LPCRITICAL_SECTION)(((BSWin32TaskletGroupData*)this)->groupDataLock));
         CloseHandle(*(HANDLE*)&((BSWin32TaskletGroupData*)this)->completionSemaphore);
     }
@@ -35,7 +35,7 @@ extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 // (+0x40 flags word, +0x42 cancel, +0x44, +0x4c completed count).
 BSWin32TaskletGroupData* BSWin32TaskletGroupData::Construct() {
     SKD_FN(140ec5a70);
-    this->unk08 = 1;
+    this->isFinished = 1;
     (*(void**)this) = vtbl_141a43180;
     *(HANDLE*)&this->completionSemaphore = CreateSemaphoreA(0, 0, 1, 0);
     InitializeCriticalSection((LPCRITICAL_SECTION)(&this->groupDataLock[0]));
@@ -64,16 +64,16 @@ void BSWin32TaskletGroupData::Destruct() {
 // idle (+8 = 1) and its busy flag (+0x40) cleared.
 void BSWin32TaskletGroupData::Wait(bool help /* src: GUESS (high) */) {
     SKD_FN(140ec5b30);
-    if ((this->completed) != (this->unk48)) {
+    if ((this->completed) != (this->queuedTaskCount)) {
         if (help) {
             do {
                 BSWin32TaskletManager_ProcessTasklet(BSWin32TaskletManager_QWin32Instance(), this, 0);
-            } while ((this->completed) != (this->unk48));
+            } while ((this->completed) != (this->queuedTaskCount));
         } else {
             WaitForSingleObject(*(HANDLE*)&this->completionSemaphore, INFINITE);
         }
     }
-    this->unk08 = 1;
+    this->isFinished = 1;
     this->attached = 0;
 }
 
@@ -84,10 +84,10 @@ void BSWin32TaskletGroupData::Wait(bool help /* src: GUESS (high) */) {
 void BSWin32TaskletGroupData::ForceProcess(float seconds /* src: GUESS (high) */) {
     SKD_FN(140ec5ba0);
     // queued/done counters live at +0x48/+0x4c; no header member exists at these offsets
-    if (((int)this->completed) != ((int)this->unk48)) {
+    if (((int)this->completed) != ((int)this->queuedTaskCount)) {
         long long start = BSPrecisionTimer_GetTimer();  // src: GUESS (medium) (tick count at entry)
         long long budget = BSPrecisionTimer_fFrequencyMS * seconds;  // src: GUESS (medium) (time budget in ticks)
-        while (((int)this->completed) != ((int)this->unk48)) {
+        while (((int)this->completed) != ((int)this->queuedTaskCount)) {
             if (BSPrecisionTimer_GetTimer() - start > budget) break;
             BSWin32TaskletManager_ProcessTasklet(BSWin32TaskletManager_QWin32Instance(), this, 0);
         }

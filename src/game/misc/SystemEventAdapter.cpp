@@ -23,13 +23,13 @@ BSEventNotifyControl SystemEventAdapter::ProcessPlatformEvent(BSSystemEvent* eve
         } else {
             // 7 = constrained (HandleAppConstrained(true)), 8 = unconstrained (false)
             if (eventType == 7) {
-                g_pMenuControls->unk83 = 1;
+                g_pMenuControls->isAppConstrained = 1;
                 BSPlatform_BSBethesdaPlatform_HandleAppConstrained(g_pBSPlatform_BSBethesdaPlatform, true);
                 this->unk08 = 1;
                 return BSEventNotifyControl::kContinue;
             }
             if (eventType == 8) {
-                g_pMenuControls->unk83 = 0;
+                g_pMenuControls->isAppConstrained = 0;
                 BSPlatform_BSBethesdaPlatform_HandleAppConstrained(g_pBSPlatform_BSBethesdaPlatform, false);
                 return BSEventNotifyControl::kContinue;
             }

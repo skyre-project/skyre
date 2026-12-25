@@ -126,7 +126,7 @@ RunActionAnimationLoadedCallback* RunActionAnimationLoadedCallback::TESActionDat
     SKD_FN(14071bdf0);
   this->_refCount = 0;
   *(void**)this = vtbl_141921640;
-  this->unk10 = owner;
+  this->process = owner;
   this->source = data->source;
   TESObjectREFR* sourceRef = data->source;  // src: GUESS (low)
   // take a reference on the source so the copy keeps it alive
@@ -141,8 +141,8 @@ RunActionAnimationLoadedCallback* RunActionAnimationLoadedCallback::TESActionDat
   EHCALL(BSFixedString_ctor_b1040((char*)&this->targetAnimEvent, &data->targetAnimEvent));  // src: GUESS (low)
   this->animObjIdle = data->animObjIdle;
   this->unk40 = sequence;
-  this->unk48 = *index;
-  this->unk50 = extra;
+  this->defaultObjectID = *index;
+  this->pickNewIdleFlag = extra;
   return this;  // src: GUESS (low)
 }
 
@@ -197,14 +197,14 @@ RunActionAnimationLoadedCallback* RunActionAnimationLoadedCallback::DeletingDtor
 // Reconstructed sub_14071dec0: executes TESActionData and handles player power attack state
 void RunActionAnimationLoadedCallback::DoAnimationSetLoadedCallback(unsigned int idx /* src: GUESS (medium) */, clib::BSTArray<void>* pending /* src: GUESS (low) */) {
     SKD_FN(14071dec0);
-    AIProcess_SwapMiddleHighEntry((char*)this->unk10, idx, (char*)pending);
+    AIProcess_SwapMiddleHighEntry((char*)this->process, idx, (char*)pending);
     if (pending->size > 0) {
         ReturnObjectArrayToPool((char*)pending, 1);
     }
     *(void**)this->unk40 = nullptr;
     TESObjectREFR* arg20 = this->target;           // src: GUESS (low)
     TESObjectREFR* arg18 = (TESObjectREFR*)this->source;           // src: GUESS (low)
-    TESForm* form = BGSDefaultObjectManager_GetDefaultObject(this->unk48); // src: GUESS (medium)
+    TESForm* form = BGSDefaultObjectManager_GetDefaultObject(this->defaultObjectID); // src: GUESS (medium)
 
     BGSActionDataLocal actionData(2, (void*)arg18, (void*)form, arg20);
     BSFixedString_assign_b11e0(&actionData.obj.str1, (char**)&this->animEvent);
@@ -237,6 +237,6 @@ void RunActionAnimationLoadedCallback::DoAnimationSetLoadedCallback(unsigned int
             AIProcess_SetRunOncePackage((char*)g_pPlayer->currentProcess, nullptr, g_pPlayer);
             g_pPlayer->SetAIDriven(0);
         }
-        *(unsigned char*)this->unk50 = 1;
+        *(unsigned char*)this->pickNewIdleFlag = 1;
     }
 }

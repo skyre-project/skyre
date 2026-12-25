@@ -14,9 +14,9 @@ struct BSResource___A0x5f811faa__LooseFileStreamBase {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~BSResource___A0x5f811faa__LooseFileStreamBase(); // slot 000 (no vtable struct)
 
-    clib::BSFixedString unk08;                // 08  BSFixedString
-    clib::BSFixedString unk10;                // 10  BSFixedString
-    clib::BSFixedString unk18;                // 18  BSFixedString
+    clib::BSFixedString pathPrefix;           // 08  BSFixedString  // src: GUESS (confidence: medium) (first of three strings concatenated into the file path)
+    clib::BSFixedString pathDirectory;        // 10  BSFixedString  // src: GUESS (confidence: medium) (middle of the three strings concatenated into the file path)
+    clib::BSFixedString fileName;             // 18  BSFixedString  // src: GUESS (confidence: medium) (last of the three strings concatenated into the file path)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void Destruct_140ed5610();               // sub_140ed5610
@@ -24,6 +24,6 @@ struct BSResource___A0x5f811faa__LooseFileStreamBase {
 };
 
 static_assert(sizeof(BSResource___A0x5f811faa__LooseFileStreamBase) == 0x20, "BSResource___A0x5f811faa__LooseFileStreamBase layout");
-static_assert(offsetof(BSResource___A0x5f811faa__LooseFileStreamBase, unk08) == 0x08, "BSResource___A0x5f811faa__LooseFileStreamBase layout");
-static_assert(offsetof(BSResource___A0x5f811faa__LooseFileStreamBase, unk10) == 0x10, "BSResource___A0x5f811faa__LooseFileStreamBase layout");
-static_assert(offsetof(BSResource___A0x5f811faa__LooseFileStreamBase, unk18) == 0x18, "BSResource___A0x5f811faa__LooseFileStreamBase layout");
+static_assert(offsetof(BSResource___A0x5f811faa__LooseFileStreamBase, pathPrefix) == 0x08, "BSResource___A0x5f811faa__LooseFileStreamBase layout");
+static_assert(offsetof(BSResource___A0x5f811faa__LooseFileStreamBase, pathDirectory) == 0x10, "BSResource___A0x5f811faa__LooseFileStreamBase layout");
+static_assert(offsetof(BSResource___A0x5f811faa__LooseFileStreamBase, fileName) == 0x18, "BSResource___A0x5f811faa__LooseFileStreamBase layout");

@@ -157,7 +157,7 @@ void BSScript__UnlinkedTypes__Object::Dtor() {
     BSFixedString_Release(&this->parentClassName);
     BSFixedString_Release(&this->className);
     BSScrapHashMap_Clear_dc520((char*)SCATTER_BODY(&this->userFlagMap));
-    unsigned count = this->unk48;  // src: GUESS (medium) (element count of debug-function array)
+    unsigned count = this->functionDebugInfoCount;  // src: GUESS (medium) (element count of debug-function array)
     if (count) {
         char** cur = (char**)((Struct_1414db610_this*)this)->unk38;  // src: GUESS (medium) (array base pointer)
         char** endPtr = cur + count;  // src: GUESS (medium) (one past last element)
@@ -178,14 +178,14 @@ void BSScript__UnlinkedTypes__Object::Dtor() {
     }
     if (((Struct_1414db610_this*)this)->unk38) {
         BSScrapArrayAllocator_Deallocate(&this->functionDebugInfoList);
-        this->unk48 = 0;
+        this->functionDebugInfoCount = 0;
     }
     _ReadWriteBarrier();
     if (((Struct_1414db610_this*)this)->unk38) {
         BSScrapArrayAllocator_Deallocate(&this->functionDebugInfoList);
-        this->unk48 = 0;
+        this->functionDebugInfoCount = 0;
     }
-    BSTArrayBase_dtor_e0ca0(&this->unk48);
+    BSTArrayBase_dtor_e0ca0(&this->functionDebugInfoCount);
     BSFixedString_Release(&this->computerName);
     BSFixedString_Release(&this->userName);
     BSFixedString_Release(this);

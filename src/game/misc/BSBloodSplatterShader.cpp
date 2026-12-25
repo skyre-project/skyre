@@ -125,7 +125,7 @@ unsigned int BSBloodSplatterShader::SetupTechnique(int eventId /* src: GUESS (me
                     g_BSGraphics_RenderLocalMap_pStateCache = c00Saved & 0xFFFFFFFB;
             }
         }
-        this->unk90 = isMatch;
+        this->isFlareTechnique = isMatch;
     }
     return (unsigned int)(bool)(ok);
 }

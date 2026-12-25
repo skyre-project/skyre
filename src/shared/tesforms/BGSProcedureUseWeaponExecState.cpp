@@ -279,7 +279,7 @@ void BGSProcedureUseWeaponExecState::SaveGame(BGSSaveGameBuffer* buf /* src: GUE
 
     {
         // Resolve the handle at 0x2C to its object and write that form.
-        unsigned handle = this->unk2C;  // src: GUESS (medium)
+        unsigned handle = this->targetHandle;  // src: GUESS (medium)
         RefGuard guard;  // src: GUESS (medium)
         BSPointerHandleManagerInterface_GetSmartPointer(&handle, &guard.p);
         WriteForm((char*)buf, (unsigned long long)guard.p);
@@ -380,7 +380,7 @@ void BGSProcedureUseWeaponExecState::LoadGame(BGSLoadGameBuffer* stream /* src: 
         CreateRefHandle(&tmpHandle, refr);
         handle = tmpHandle;
     }
-    this->unk2C = handle;
+    this->targetHandle = handle;
 
     BGSLoadGameBuffer_LoadDataEndian(stream, &this->unk34[0], 2, 2);
     BGSLoadGameBuffer_LoadDataEndian(stream, &this->unk36[0], 2, 2);

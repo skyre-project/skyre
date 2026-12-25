@@ -42,14 +42,14 @@ struct LoadingMenu : public IMenu {
 
     clib::GFxValue root;                      // 30  GFxValue
     BGSLocation* currentLocation;             // 48
-    bool unk50;                               // 50
+    bool isInterior;                          // 50  // src: GUESS (confidence: medium) (copied from the menu data's interior flag; shows no load screen when set)
     bool unk51;                               // 51
     uint16_t pad52;                           // 52  std::uint16_t
     uint32_t pad54;                           // 54  std::uint32_t
     clib::BSTArray<TESLoadScreen*> loadScreens; // 58  BSTArray<TESLoadScreen*>
-    uint32_t unk70;                           // 70  std::uint32_t
+    uint32_t nonDefaultScreenCount;           // 70  std::uint32_t  // src: GUESS (confidence: medium) (incremented for each displayable load screen that is not a default one)
     uint32_t pad74;                           // 74  std::uint32_t
-    uint64_t unk78;                           // 78  std::uint64_t
+    uint64_t currentLoadScreen;               // 78  std::uint64_t  // src: GUESS (confidence: high) (PopulateLoadScreens stores the randomly chosen TESLoadScreen here)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void* Construct();                       // sub_14094b4e0
@@ -73,11 +73,11 @@ static_assert(offsetof(LoadingMenu, pad24) == 0x24, "LoadingMenu layout");
 static_assert(offsetof(LoadingMenu, fxDelegate) == 0x28, "LoadingMenu layout");
 static_assert(offsetof(LoadingMenu, root) == 0x30, "LoadingMenu layout");
 static_assert(offsetof(LoadingMenu, currentLocation) == 0x48, "LoadingMenu layout");
-static_assert(offsetof(LoadingMenu, unk50) == 0x50, "LoadingMenu layout");
+static_assert(offsetof(LoadingMenu, isInterior) == 0x50, "LoadingMenu layout");
 static_assert(offsetof(LoadingMenu, unk51) == 0x51, "LoadingMenu layout");
 static_assert(offsetof(LoadingMenu, pad52) == 0x52, "LoadingMenu layout");
 static_assert(offsetof(LoadingMenu, pad54) == 0x54, "LoadingMenu layout");
 static_assert(offsetof(LoadingMenu, loadScreens) == 0x58, "LoadingMenu layout");
-static_assert(offsetof(LoadingMenu, unk70) == 0x70, "LoadingMenu layout");
+static_assert(offsetof(LoadingMenu, nonDefaultScreenCount) == 0x70, "LoadingMenu layout");
 static_assert(offsetof(LoadingMenu, pad74) == 0x74, "LoadingMenu layout");
-static_assert(offsetof(LoadingMenu, unk78) == 0x78, "LoadingMenu layout");
+static_assert(offsetof(LoadingMenu, currentLoadScreen) == 0x78, "LoadingMenu layout");

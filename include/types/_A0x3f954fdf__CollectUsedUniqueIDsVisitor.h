@@ -32,8 +32,8 @@ struct _A0x3f954fdf__CollectUsedUniqueIDsVisitor : public InventoryChanges__IIte
 
     // flat union member was: const _A0x3f954fdf__CollectUsedUniqueIDsVisitor_vtbl* vtbl; // classhdr: vtable access
 
-    clib::BSTScatterTable unk08;              // 08  BSTScatterTable
+    clib::BSTScatterTable usedUniqueIDs;      // 08  BSTScatterTable  // src: GUESS (confidence: high) (scatter table that Visit inserts each found unique ID into)
 };
 
 static_assert(sizeof(_A0x3f954fdf__CollectUsedUniqueIDsVisitor) == 0x38, "_A0x3f954fdf__CollectUsedUniqueIDsVisitor layout");
-static_assert(offsetof(_A0x3f954fdf__CollectUsedUniqueIDsVisitor, unk08) == 0x08, "_A0x3f954fdf__CollectUsedUniqueIDsVisitor layout");
+static_assert(offsetof(_A0x3f954fdf__CollectUsedUniqueIDsVisitor, usedUniqueIDs) == 0x08, "_A0x3f954fdf__CollectUsedUniqueIDsVisitor layout");

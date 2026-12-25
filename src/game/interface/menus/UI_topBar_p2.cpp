@@ -287,7 +287,7 @@ void UI_topBar::InitLayout(void* payload /* src: GUESS (low) */) {
     UIMenuItemNode* node1 = (UIMenuItemNode*)g_pPictureRecord;
     UIImageTextureSlot* tex1 = nullptr;
     if (node1) {
-        while (node1->unk00 != 0) {
+        while (node1->imageId != 0) {
             node1 = node1->next;
             if (!node1)
                 goto tex1_done;

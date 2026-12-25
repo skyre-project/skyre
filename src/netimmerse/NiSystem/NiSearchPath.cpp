@@ -50,7 +50,7 @@ extern "C" __declspec(dllimport) int strcpy_s(char*, unsigned long long, const c
 bool NiSearchPath::GetNextSearchPath(void* outList /* src: GUESS (low) */, unsigned mode /* src: GUESS (low) */) {
     SKD_FN(140eaf0d0);
     Locals L;  // src: GUESS (medium) scratch buffers for the path set
-    NiFilename_ctor(L.dir, (char*)&this->unk0C[0]);
+    NiFilename_ctor(L.dir, (char*)&this->referencePath[0]);
     switch (this->nextPath) {
     case 0:
         break;
@@ -61,7 +61,7 @@ bool NiSearchPath::GetNextSearchPath(void* outList /* src: GUESS (low) */, unsig
     case 2:
         strcpy_s(L.dest, 3, str_Empty_19);
         strcpy_s(L.dir, 0x100, (char*)((Struct_140eaf0d0_this*)this)->unk110);
-        NiFilename_ctor(L.tmp, (char*)&this->unk0C[0]);
+        NiFilename_ctor(L.tmp, (char*)&this->referencePath[0]);
         strcpy_s(L.second, 0x100, L.tmp);
         break;
     case 3:

@@ -19,7 +19,7 @@ struct LOADED_REF_DATA {
     uint32_t pad2C;                           // 2C  std::uint32_t
     unsigned char handleList[0x38];                    // 30  BSTHeapObjectArena<ModelDBHandle, 16>
     NiAVObject* data3D;                       // 68  NiPointer<NiAVObject>
-    void* unk70;                              // 70
+    void* triggerPhantom;                     // 70  // src: GUESS (confidence: medium) (gets the AABB phantom of primitive triggers; removed from the world on destroy)
 };
 
 static_assert(sizeof(LOADED_REF_DATA) == 0x78, "LOADED_REF_DATA layout");
@@ -32,4 +32,4 @@ static_assert(offsetof(LOADED_REF_DATA, underwaterCount) == 0x2A, "LOADED_REF_DA
 static_assert(offsetof(LOADED_REF_DATA, pad2C) == 0x2C, "LOADED_REF_DATA layout");
 static_assert(offsetof(LOADED_REF_DATA, handleList) == 0x30, "LOADED_REF_DATA layout");
 static_assert(offsetof(LOADED_REF_DATA, data3D) == 0x68, "LOADED_REF_DATA layout");
-static_assert(offsetof(LOADED_REF_DATA, unk70) == 0x70, "LOADED_REF_DATA layout");
+static_assert(offsetof(LOADED_REF_DATA, triggerPhantom) == 0x70, "LOADED_REF_DATA layout");

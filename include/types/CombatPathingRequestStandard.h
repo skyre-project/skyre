@@ -63,5 +63,5 @@ static_assert(offsetof(CombatPathingRequestStandard, movementActorAvoidanceParam
 static_assert(offsetof(CombatPathingRequestStandard, defaultParameters) == 0xF8, "CombatPathingRequestStandard layout");
 static_assert(offsetof(CombatPathingRequestStandard, actorHandle) == 0x100, "CombatPathingRequestStandard layout");
 static_assert(offsetof(CombatPathingRequestStandard, flags) == 0x104, "CombatPathingRequestStandard layout");
-static_assert(offsetof(CombatPathingRequestStandard, unk108) == 0x108, "CombatPathingRequestStandard layout");
+static_assert(offsetof(CombatPathingRequestStandard, searchRadius) == 0x108, "CombatPathingRequestStandard layout");
 static_assert(offsetof(CombatPathingRequestStandard, updatingPath) == 0x110, "CombatPathingRequestStandard layout");

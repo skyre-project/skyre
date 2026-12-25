@@ -28,8 +28,8 @@ extern "C" float DAT_1420d68d4;
 // DAT_1420d9550[(i + seed) & 0xFF], where seed derives from the float DAT_1420d68d4, then sets this+0x330 = 1.
 long long ImageSpaceEffectNoise::InitializeUtilityBuffers() {
     SKD_FN(141585a20);
-    long long tableA = (unsigned long long)&this->unk110;  // src: GUESS (medium) first 256-byte table at +0x110
-    long long tableB = (unsigned long long)&this->unk210;  // src: GUESS (medium) second 256-byte table at +0x210
+    long long tableA = (unsigned long long)&this->permutationTable;  // src: GUESS (medium) first 256-byte table at +0x110
+    long long tableB = (unsigned long long)&this->permutationTableRepeat;  // src: GUESS (medium) second 256-byte table at +0x210
     unsigned seedShift = (unsigned)(0x5391313D * (int)(long long)g_BSFadeNode_UpdateFadeAmount_float_2 + 0x22FC2945) >> 0x18;  // src: GUESS (medium) seed derived from float
     unsigned index = 0;  // src: GUESS (high) loop counter
     unsigned char permByte;  // src: GUESS (medium) permutation byte

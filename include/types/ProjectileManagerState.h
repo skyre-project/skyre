@@ -12,25 +12,25 @@
 
 struct ProjectileManagerState {
     unsigned char _pad_0[0x8];
-    int64_t unk08;                            // 08  std::int64_t
+    int64_t unlimitedProjectiles;             // 08  std::int64_t  // src: GUESS (confidence: high) (projectile handles without a limit; new projectiles with 3D loaded are moved here)
     unsigned char _pad_10[0x8];
     uint32_t unk18;                           // 18  std::uint32_t
     unsigned char _pad_1C[0x4];
-    int64_t unk20;                            // 20  std::int64_t
+    int64_t limitedProjectiles;               // 20  std::int64_t  // src: GUESS (confidence: high) (handles moved from the unlimited list and capped by iProjectileMaxRefCount)
     uint32_t unk28;                           // 28  std::uint32_t
     unsigned char _pad_2C[0x4];
-    uint32_t unk30;                           // 30  std::uint32_t
+    uint32_t limitedProjectileCount;          // 30  std::uint32_t  // src: GUESS (confidence: high) (loop bound and index limit of the limited handle array)
     unsigned char _pad_34[0x4];
     void* unk38;                              // 38  // src: SHAPE (gap member: 1 accesses in 1 functions, width from our code; no class evidence)
     unsigned char _pad_40[0x10];
-    void* unk50;                              // 50
+    void* projectileListLock;                 // 50  // src: GUESS (confidence: high) (lock taken before reading or changing the projectile handle arrays)
 };
 
 static_assert(sizeof(ProjectileManagerState) == 0x58, "ProjectileManagerState layout");
-static_assert(offsetof(ProjectileManagerState, unk08) == 0x08, "ProjectileManagerState layout");
+static_assert(offsetof(ProjectileManagerState, unlimitedProjectiles) == 0x08, "ProjectileManagerState layout");
 static_assert(offsetof(ProjectileManagerState, unk18) == 0x18, "ProjectileManagerState layout");
-static_assert(offsetof(ProjectileManagerState, unk20) == 0x20, "ProjectileManagerState layout");
+static_assert(offsetof(ProjectileManagerState, limitedProjectiles) == 0x20, "ProjectileManagerState layout");
 static_assert(offsetof(ProjectileManagerState, unk28) == 0x28, "ProjectileManagerState layout");
-static_assert(offsetof(ProjectileManagerState, unk30) == 0x30, "ProjectileManagerState layout");
+static_assert(offsetof(ProjectileManagerState, limitedProjectileCount) == 0x30, "ProjectileManagerState layout");
 static_assert(offsetof(ProjectileManagerState, unk38) == 0x38, "ProjectileManagerState layout");
-static_assert(offsetof(ProjectileManagerState, unk50) == 0x50, "ProjectileManagerState layout");
+static_assert(offsetof(ProjectileManagerState, projectileListLock) == 0x50, "ProjectileManagerState layout");

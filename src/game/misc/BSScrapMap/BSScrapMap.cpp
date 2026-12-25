@@ -107,12 +107,12 @@ void BSScrapMap::Destruct_1401edcb0() {
             ++bucketIndex;
         } while (bucketIndex < self->bucketCount);
     }
-    self->unk18 = 0;
+    self->entryCount = 0;
     try {
-        ((ScrapHeap*)self->unk20)->Deallocate((unsigned long long)self->buckets);
+        ((ScrapHeap*)self->scrapHeap)->Deallocate((unsigned long long)self->buckets);
     } catch (...) { throw; }
     self->buckets = 0;
-    self->unk18 = 0;
+    self->entryCount = 0;
     self->bucketCount = 0;
     *(long long*)self = (long long)vtbl_1417fb400;
 }
@@ -146,10 +146,10 @@ void BSScrapMap::Destruct_1402d0cf0() {
             ++bucketIndex;
         } while (bucketIndex < this->bucketCount);
     }
-    this->unk18 = 0;
-    ((ScrapHeap*)this->unk20)->Deallocate((unsigned long long)this->buckets);  // release bucket storage to ScrapHeap
+    this->entryCount = 0;
+    ((ScrapHeap*)this->scrapHeap)->Deallocate((unsigned long long)this->buckets);  // release bucket storage to ScrapHeap
     this->buckets = nullptr;
-    this->unk18 = 0;
+    this->entryCount = 0;
     this->bucketCount = 0;
     *((void**)this) = vtbl_141824550;  // reset to base vtable
 }
@@ -183,10 +183,10 @@ void** BSScrapMap::Destruct_140304050() {
             (*(void (**)(char*, char*))(*(char**)this + 0x30))((char*)this, (char*)next);
         }
     }
-    this->unk18 = 0;
-    ((ScrapHeap*)this->unk20)->Deallocate((u64)this->buckets);
+    this->entryCount = 0;
+    ((ScrapHeap*)this->scrapHeap)->Deallocate((u64)this->buckets);
     this->buckets = 0;
-    this->unk18 = 0;
+    this->entryCount = 0;
     this->bucketCount = 0;
     *(void***)this = (void**)BSMapBase_int_bool_vftable;
     return (void**)BSMapBase_int_bool_vftable;
@@ -208,10 +208,10 @@ void** BSScrapMap::Destruct_TESObjectREFR() {
             ((void (*)(char*, char*))(*(const BSMapBase_vtbl**)this)->DeleteItem)((char*)this, (char*)node);
         }
     }
-    this->unk18 = 0;
-    ((ScrapHeap*)this->unk20)->Deallocate((unsigned long long)this->buckets);
+    this->entryCount = 0;
+    ((ScrapHeap*)this->scrapHeap)->Deallocate((unsigned long long)this->buckets);
     this->buckets = 0;
-    this->unk18 = 0;
+    this->entryCount = 0;
     this->bucketCount = 0;
     *(void**)this = BSMapBase_TESObjectREFR_Ptr_bool_vftable;
     return (void**)BSMapBase_TESObjectREFR_Ptr_bool_vftable;
@@ -253,10 +253,10 @@ void** BSScrapMap::Destruct_BGSImpactData() {
             ((void (*)(void*, void*))(*(const BSMapBase_vtbl**)this)->DeleteItem)(this, entry);
         }
     }
-    this->unk18 = 0;
-    ((ScrapHeap*)this->unk20)->Deallocate((u64)this->buckets);
+    this->entryCount = 0;
+    ((ScrapHeap*)this->scrapHeap)->Deallocate((u64)this->buckets);
     this->buckets = 0;
-    this->unk18 = 0;
+    this->entryCount = 0;
     this->bucketCount = 0;
     *(void**)this = BSMapBase_BGSImpactData_Ptr_bool_vftable;
     return (void**)BSMapBase_BGSImpactData_Ptr_bool_vftable;
@@ -277,10 +277,10 @@ void** BSScrapMap::Destruct_BGSTextureSet() {
             ((void (*)(char*, char*))(*(const BSMapBase_vtbl**)this)->DeleteItem)((char*)this, (char*)current);
         }
     }
-    this->unk18 = 0;
-    ((ScrapHeap*)this->unk20)->Deallocate((u64)this->buckets);
+    this->entryCount = 0;
+    ((ScrapHeap*)this->scrapHeap)->Deallocate((u64)this->buckets);
     this->buckets = 0;
-    this->unk18 = 0;
+    this->entryCount = 0;
     this->bucketCount = 0;
     *(void**)this = BSMapBase_BGSTextureSet_Ptr_bool_vftable;
     return (void**)BSMapBase_BGSTextureSet_Ptr_bool_vftable;
@@ -322,11 +322,11 @@ void** BSScrapMap::Destruct_TESGlobal() {
             (*(void (**)(void*, void*))(*(char**)this + 0x30))(this, entry);
         }
     }
-    this->unk18 = 0;
+    this->entryCount = 0;
     // Frees the bucket array (ScrapHeap::Deallocate).
-    ((ScrapHeap*)this->unk20)->Deallocate((unsigned long long)this->buckets);
+    ((ScrapHeap*)this->scrapHeap)->Deallocate((unsigned long long)this->buckets);
     this->buckets = 0;
-    this->unk18 = 0;
+    this->entryCount = 0;
     this->bucketCount = 0;
     *(void**)this = BSMapBase_TESGlobal_Ptr_bool_vftable;
     return (void**)BSMapBase_TESGlobal_Ptr_bool_vftable;
@@ -357,11 +357,11 @@ void** BSScrapMap::Destruct_14086f060() {
             (*(void (**)(char*, void**))(*(char**)this + 0x30))((char*)this, (void**)current);
         }
     }
-    this->unk18 = 0;
+    this->entryCount = 0;
     // free the bucket array
-    ((ScrapHeap*)this->unk20)->Deallocate((uint64_t)this->buckets);
+    ((ScrapHeap*)this->scrapHeap)->Deallocate((uint64_t)this->buckets);
     this->buckets = 0;
-    this->unk18 = 0;
+    this->entryCount = 0;
     this->bucketCount = 0;
     *(char**)this = BSMapBase_int_CombatBehaviorThread_Ptr_vftable;
     return (void**)BSMapBase_int_CombatBehaviorThread_Ptr_vftable;

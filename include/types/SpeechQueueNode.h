@@ -12,9 +12,9 @@
 
 struct SpeechQueueNode {
     void* unk00;                              // 00
-    SpeechQueueNode* unk08;                   // 08
+    SpeechQueueNode* next;                    // 08  // src: GUESS (confidence: high) (link followed and cleared while the list nodes are freed)
 };
 
 static_assert(sizeof(SpeechQueueNode) == 0x10, "SpeechQueueNode layout");
 static_assert(offsetof(SpeechQueueNode, unk00) == 0x00, "SpeechQueueNode layout");
-static_assert(offsetof(SpeechQueueNode, unk08) == 0x08, "SpeechQueueNode layout");
+static_assert(offsetof(SpeechQueueNode, next) == 0x08, "SpeechQueueNode layout");

@@ -9,15 +9,15 @@
 __int64 NiLookAtController::CopyMembers(NiLookAtController* dst /* src: GUESS (medium) */, void* arg3 /* src: GUESS (low) */) {
     SKD_FN(140f7f300);
     this->NiTimeController::CopyMembers(dst, (clib::BSTScatterTable*)arg3);
-    // unk48 is the flags word at +0x48; the low byte is read separately below.
-    unsigned short srcFlags = this->unk48;  // src: GUESS (medium)
-    dst->unk48 = srcFlags;
+    // lookAtFlags is the flags word at +0x48; the low byte is read separately below.
+    unsigned short srcFlags = this->lookAtFlags;  // src: GUESS (medium)
+    dst->lookAtFlags = srcFlags;
     unsigned short clearedBit0 = srcFlags & 0xFFFE;  // src: GUESS (low)
     unsigned short setBit0 = srcFlags | 1;  // src: GUESS (low)
-    if ((*(unsigned char*)&this->unk48 & 1) == 0)
+    if ((*(unsigned char*)&this->lookAtFlags & 1) == 0)
         setBit0 = clearedBit0;
-    dst->unk48 = setBit0;
-    dst->unk48 = setBit0 ^ (((unsigned char)setBit0 ^ (unsigned char)this->unk48) & 6);
+    dst->lookAtFlags = setBit0;
+    dst->lookAtFlags = setBit0 ^ (((unsigned char)setBit0 ^ (unsigned char)this->lookAtFlags) & 6);
     __int64 copied = (long long)this->lookAt;  // src: GUESS (medium)
     *(__int64*)&dst->lookAt = copied;
     return copied;  // src: GUESS (low)

@@ -210,7 +210,7 @@ void BGSScene::ProcessActions_1403a9420() {
         for (; it != end; ++it) {
             BGSSceneAction* elem = *it;  // src: GUESS (medium) current action
             if (elem) {
-                uint8_t flags = elem->unk14;  // src: GUESS (medium) action state flags
+                uint8_t flags = elem->runStateFlags;  // src: GUESS (medium) action state flags
                 if ((flags & 1) != 0 && (flags & 2) == 0) {  // running and not finished
                     if (((int (*)(void*))(*(BGSSceneAction_vtbl**)(elem))->GetType)(elem)) {  // vfunc +0x38: should run?
                         elem->StartAction(this);  // vfunc +0x80: process with scene

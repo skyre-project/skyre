@@ -11,8 +11,8 @@
 
 
 struct LocationTreeChildNode {
-    void* unk00;                              // 00
+    void* vtbl;                               // 00  // src: GUESS (confidence: medium) (function table through which DoCreateAsyncStream and DoDelete call the child node)
 };
 
 static_assert(sizeof(LocationTreeChildNode) == 0x8, "LocationTreeChildNode layout");
-static_assert(offsetof(LocationTreeChildNode, unk00) == 0x00, "LocationTreeChildNode layout");
+static_assert(offsetof(LocationTreeChildNode, vtbl) == 0x00, "LocationTreeChildNode layout");

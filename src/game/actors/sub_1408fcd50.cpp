@@ -85,10 +85,10 @@ extern "C" void sub_1408fcd50(PlayerCameraTransitionState* self /* src: GUESS (h
     float nx = 0.0f;  // src: GUESS (low) normalized x delta
 
     if (duration) {
-        float elapsed = (float)(unsigned int)(appTimer - self->unk20) / (float)(unsigned int)duration;  // src: GUESS (medium) elapsed fraction
+        float elapsed = (float)(unsigned int)(appTimer - self->startTime) / (float)(unsigned int)duration;  // src: GUESS (medium) elapsed fraction
         elapsed = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(elapsed), _mm_setzero_ps()));
         blend = _mm_cvtss_f32(_mm_min_ss(_mm_set_ss(elapsed), _mm_set_ss(1.0f)));
-        if (self->unk38 == 1) {
+        if (self->blendCurveType == 1) {
             blend = (3.0f - (blend + blend)) * (blend * blend);
         }
     }
@@ -100,7 +100,7 @@ extern "C" void sub_1408fcd50(PlayerCameraTransitionState* self /* src: GUESS (h
             Vec3 pos2 = {0.0f, 0.0f, 0.0f};  // src: GUESS (medium) to-state position
             GuardVfunc0 stateGuard;  // src: GUESS (medium) holds a state ref during virtual calls
 
-            if (self->unk3C) {
+            if (self->updatesFromState) {
                 fromState->Update(&stateGuard.p);
             }
             if (self->unk3D) {

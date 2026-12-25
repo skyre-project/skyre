@@ -28,9 +28,9 @@ struct TaskPoolQueueState {
     void* pendingTail;                        // 1D8  // src: GUESS (confidence: medium) +0x1D8 (old: unk1D8)
     uint32_t unk1E0;                          // 1E0  std::uint32_t
     unsigned char _pad_1E4[0x4];
-    uint32_t unk1E8;                          // 1E8  std::uint32_t
+    uint32_t pendingTaskCount;                // 1E8  std::uint32_t  // src: GUESS (confidence: high) (size of the task array that PushTask and QueueTasks append to)
     unsigned char _pad_1EC[0x1C];
-    uint32_t unk208;                          // 208  std::uint32_t
+    uint32_t pendingLock;                     // 208  std::uint32_t  // src: GUESS (confidence: high) (recursive lock PushTask takes, owner thread ID first)
     int32_t unk20C;                           // 20C  std::int32_t
     void* unk210;                             // 210
 
@@ -46,7 +46,7 @@ static_assert(offsetof(TaskPoolQueueState, unk1C0) == 0x1C0, "TaskPoolQueueState
 static_assert(offsetof(TaskPoolQueueState, pendingHead) == 0x1D0, "TaskPoolQueueState layout");
 static_assert(offsetof(TaskPoolQueueState, pendingTail) == 0x1D8, "TaskPoolQueueState layout");
 static_assert(offsetof(TaskPoolQueueState, unk1E0) == 0x1E0, "TaskPoolQueueState layout");
-static_assert(offsetof(TaskPoolQueueState, unk1E8) == 0x1E8, "TaskPoolQueueState layout");
-static_assert(offsetof(TaskPoolQueueState, unk208) == 0x208, "TaskPoolQueueState layout");
+static_assert(offsetof(TaskPoolQueueState, pendingTaskCount) == 0x1E8, "TaskPoolQueueState layout");
+static_assert(offsetof(TaskPoolQueueState, pendingLock) == 0x208, "TaskPoolQueueState layout");
 static_assert(offsetof(TaskPoolQueueState, unk20C) == 0x20C, "TaskPoolQueueState layout");
 static_assert(offsetof(TaskPoolQueueState, unk210) == 0x210, "TaskPoolQueueState layout");

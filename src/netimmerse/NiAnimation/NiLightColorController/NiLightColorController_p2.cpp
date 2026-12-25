@@ -9,7 +9,7 @@ extern "C" long long NiPoint3InterpController_CopyMembers(NiPoint3InterpControll
 long long NiLightColorController::CopyMembers(NiLightColorController* pkDest /* name src: FO4_PDB */, long long kCloning /* name src: FO4_PDB */) {
     SKD_FN(140f7e5a0);
     NiPoint3InterpController_CopyMembers(this, pkDest, (void*)kCloning);
-    unsigned short value = *(unsigned short*)&this->unk50;  // src: GUESS (medium)
-    *(unsigned short*)&pkDest->unk50 = value;
+    unsigned short value = *(unsigned short*)&this->targetColorFlags;  // src: GUESS (medium)
+    *(unsigned short*)&pkDest->targetColorFlags = value;
     return value;  // src: GUESS (low)
 }

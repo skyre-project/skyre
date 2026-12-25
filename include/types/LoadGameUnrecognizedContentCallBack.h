@@ -31,9 +31,9 @@ struct LoadGameUnrecognizedContentCallBack : public IMessageBoxCallback {
     void* unk10;                              // 10
     int32_t unk18;                            // 18  std::int32_t
     unsigned char _pad_1C[0x4];
-    clib::BSTArray<void> unk20;               // 20  BSTArray<void>
-    clib::BSTArray<void> unk38;               // 38  BSTArray<void>
-    clib::BSTArray<void> unk50;               // 50  BSTArray<void>
+    clib::BSTArray<void> missingContent;      // 20  BSTArray<void>  // src: GUESS (confidence: medium) (first list from PartitionStringList, saved content found but not loaded)
+    clib::BSTArray<void> inactiveContent;     // 38  BSTArray<void>  // src: GUESS (confidence: medium) (second list from PartitionStringList, entries the save loader finds installed)
+    clib::BSTArray<void> unrecognizedContent; // 50  BSTArray<void>  // src: GUESS (confidence: medium) (third list from PartitionStringList, holding names that no lookup matched)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void** Destruct();                       // sub_14062c330
@@ -46,6 +46,6 @@ static_assert(offsetof(LoadGameUnrecognizedContentCallBack, _refCount) == 0x08, 
 static_assert(offsetof(LoadGameUnrecognizedContentCallBack, pad0C) == 0x0C, "LoadGameUnrecognizedContentCallBack layout");
 static_assert(offsetof(LoadGameUnrecognizedContentCallBack, unk10) == 0x10, "LoadGameUnrecognizedContentCallBack layout");
 static_assert(offsetof(LoadGameUnrecognizedContentCallBack, unk18) == 0x18, "LoadGameUnrecognizedContentCallBack layout");
-static_assert(offsetof(LoadGameUnrecognizedContentCallBack, unk20) == 0x20, "LoadGameUnrecognizedContentCallBack layout");
-static_assert(offsetof(LoadGameUnrecognizedContentCallBack, unk38) == 0x38, "LoadGameUnrecognizedContentCallBack layout");
-static_assert(offsetof(LoadGameUnrecognizedContentCallBack, unk50) == 0x50, "LoadGameUnrecognizedContentCallBack layout");
+static_assert(offsetof(LoadGameUnrecognizedContentCallBack, missingContent) == 0x20, "LoadGameUnrecognizedContentCallBack layout");
+static_assert(offsetof(LoadGameUnrecognizedContentCallBack, inactiveContent) == 0x38, "LoadGameUnrecognizedContentCallBack layout");
+static_assert(offsetof(LoadGameUnrecognizedContentCallBack, unrecognizedContent) == 0x50, "LoadGameUnrecognizedContentCallBack layout");

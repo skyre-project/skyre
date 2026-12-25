@@ -35,7 +35,7 @@ struct BGSPrimitiveSphere : public BGSPrimitive {
     // flat union member was: const BGSPrimitiveSphere_vtbl* vtbl;          // classhdr: vtable access
 
     unsigned char _pad_8[0x4];
-    float unk0C;                              // 0C
+    float sphereRadius;                       // 0C  // src: GUESS (confidence: high) (used as the sphere radius for the multibound and IsInside)
     unsigned char _pad_10[0x8];
 
     // ---- class methods (classhdr.py) ----
@@ -46,4 +46,4 @@ struct BGSPrimitiveSphere : public BGSPrimitive {
 };
 
 static_assert(sizeof(BGSPrimitiveSphere) == 0x18, "BGSPrimitiveSphere layout");
-static_assert(offsetof(BGSPrimitiveSphere, unk0C) == 0x0C, "BGSPrimitiveSphere layout");
+static_assert(offsetof(BGSPrimitiveSphere, sphereRadius) == 0x0C, "BGSPrimitiveSphere layout");

@@ -20,10 +20,10 @@ extern "C" void** sub_140995a50(BSScrapMap* self) {
             ((void (*)(BSScrapMap*, u64*))(*(const BSScrapMap_vtbl**)self)->DeleteItem)(self, freedNode);
         }
     }
-    self->unk18 = 0;
-    ScrapHeap_Deallocate((char*)self->unk20, (u64)self->buckets);
+    self->entryCount = 0;
+    ScrapHeap_Deallocate((char*)self->scrapHeap, (u64)self->buckets);
     self->buckets = 0;
-    self->unk18 = 0;
+    self->entryCount = 0;
     self->bucketCount = 0;
     *(void**)self = BSMapBase_int_int_vftable;
     return (void**)BSMapBase_int_int_vftable;

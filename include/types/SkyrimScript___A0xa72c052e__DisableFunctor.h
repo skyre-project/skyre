@@ -17,8 +17,8 @@ struct SkyrimScript___A0xa72c052e__DisableFunctor {
 
     uint32_t _refCount;                       // 08  mutable volatile std::uint32_t
     uint32_t stackID;                         // 0C  VMStackID
-    uint32_t unk10;                           // 10  std::uint32_t
-    uint32_t unk14;                           // 14  std::uint32_t
+    uint32_t startTime;                       // 10  std::uint32_t  // src: GUESS (confidence: high) (set from the app timer, subtracted from it to get the elapsed time)
+    uint32_t referenceFormID;                 // 14  std::uint32_t  // src: GUESS (confidence: high) (read as a form ID from the save and looked up as the reference)
     uint8_t flags;                            // 18  std::uint8_t  // src: GUESS (confidence: medium) +0x18 (old: unk18)
     unsigned char _pad_19[0x7];
     void* virtualMachine;                     // 20  // src: GUESS (confidence: medium) +0x20 (old: unk20)
@@ -33,7 +33,7 @@ struct SkyrimScript___A0xa72c052e__DisableFunctor {
 static_assert(sizeof(SkyrimScript___A0xa72c052e__DisableFunctor) == 0x28, "SkyrimScript___A0xa72c052e__DisableFunctor layout");
 static_assert(offsetof(SkyrimScript___A0xa72c052e__DisableFunctor, _refCount) == 0x08, "SkyrimScript___A0xa72c052e__DisableFunctor layout");
 static_assert(offsetof(SkyrimScript___A0xa72c052e__DisableFunctor, stackID) == 0x0C, "SkyrimScript___A0xa72c052e__DisableFunctor layout");
-static_assert(offsetof(SkyrimScript___A0xa72c052e__DisableFunctor, unk10) == 0x10, "SkyrimScript___A0xa72c052e__DisableFunctor layout");
-static_assert(offsetof(SkyrimScript___A0xa72c052e__DisableFunctor, unk14) == 0x14, "SkyrimScript___A0xa72c052e__DisableFunctor layout");
+static_assert(offsetof(SkyrimScript___A0xa72c052e__DisableFunctor, startTime) == 0x10, "SkyrimScript___A0xa72c052e__DisableFunctor layout");
+static_assert(offsetof(SkyrimScript___A0xa72c052e__DisableFunctor, referenceFormID) == 0x14, "SkyrimScript___A0xa72c052e__DisableFunctor layout");
 static_assert(offsetof(SkyrimScript___A0xa72c052e__DisableFunctor, flags) == 0x18, "SkyrimScript___A0xa72c052e__DisableFunctor layout");
 static_assert(offsetof(SkyrimScript___A0xa72c052e__DisableFunctor, virtualMachine) == 0x20, "SkyrimScript___A0xa72c052e__DisableFunctor layout");

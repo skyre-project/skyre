@@ -47,7 +47,7 @@ extern "C" bhkMemorySystem* sub_1410a14f0(bhkMemorySystem* a1) {
         InitC t((char*)&self->threadMemory);
     }
     {
-        InitD t((char*)&self->unk700);
+        InitD t((char*)&self->mainRouter);
     }
     {
         InitE t((char*)&self->frameInfoData);

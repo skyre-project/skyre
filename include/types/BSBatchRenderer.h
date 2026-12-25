@@ -33,7 +33,7 @@ struct BSBatchRenderer {
 
     clib::BSTArray<void*> renderPass;         // 08  BSTArray<PassGroup*>
     clib::BV_BSBatchRenderer_renderPassMap renderPassMap; // 20  BSTFixedHashMap<uint32_t, uint32_t> (view: our accesses)
-    void* unk48;                              // 48
+    void* renderPassMapEntries;               // 48  // src: GUESS (confidence: high) (Hash entry table indexed by technique and capacity - 1 of renderPassMap)
     uint32_t currentFirstPass;                // 50  std::uint32_t
     uint32_t currentLastPass;                 // 54  std::uint32_t
     void* instanceRenderer;                   // 58  BSInstanceRendering*  // src: FNV_XBOX_PDB
@@ -74,7 +74,7 @@ struct BSBatchRenderer {
 static_assert(sizeof(BSBatchRenderer) == 0x108, "BSBatchRenderer layout");
 static_assert(offsetof(BSBatchRenderer, renderPass) == 0x08, "BSBatchRenderer layout");
 static_assert(offsetof(BSBatchRenderer, renderPassMap) == 0x20, "BSBatchRenderer layout");
-static_assert(offsetof(BSBatchRenderer, unk48) == 0x48, "BSBatchRenderer layout");
+static_assert(offsetof(BSBatchRenderer, renderPassMapEntries) == 0x48, "BSBatchRenderer layout");
 static_assert(offsetof(BSBatchRenderer, currentFirstPass) == 0x50, "BSBatchRenderer layout");
 static_assert(offsetof(BSBatchRenderer, currentLastPass) == 0x54, "BSBatchRenderer layout");
 static_assert(offsetof(BSBatchRenderer, instanceRenderer) == 0x58, "BSBatchRenderer layout");

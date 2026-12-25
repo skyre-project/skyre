@@ -40,9 +40,9 @@ struct TrapTargetEntry : public TargetEntry {
 };
 
 static_assert(sizeof(TrapTargetEntry) == 0x70, "TrapTargetEntry layout");
-static_assert(offsetof(TrapTargetEntry, unk08) == 0x08, "TrapTargetEntry layout");
-static_assert(offsetof(TrapTargetEntry, unk20) == 0x20, "TrapTargetEntry layout");
-static_assert(offsetof(TrapTargetEntry, unk30) == 0x30, "TrapTargetEntry layout");
-static_assert(offsetof(TrapTargetEntry, unk40) == 0x40, "TrapTargetEntry layout");
+static_assert(offsetof(TrapTargetEntry, isHitProcessed) == 0x08, "TrapTargetEntry layout");
+static_assert(offsetof(TrapTargetEntry, targetHandle) == 0x20, "TrapTargetEntry layout");
+static_assert(offsetof(TrapTargetEntry, hitPosition) == 0x30, "TrapTargetEntry layout");
+static_assert(offsetof(TrapTargetEntry, hitVelocity) == 0x40, "TrapTargetEntry layout");
 static_assert(offsetof(TrapTargetEntry, materialAtHit) == 0x50, "TrapTargetEntry layout");
 static_assert(offsetof(TrapTargetEntry, unk60) == 0x60, "TrapTargetEntry layout");

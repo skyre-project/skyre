@@ -318,9 +318,9 @@ long long AStarSearch::Destruct_1411c9260() {
             arrData = (char*)(*(void**)&this->connectedNodesData);
         if (arrData) {
             BSTSmallArrayHeapAllocatorCore_Deallocate(&this->connectedNodesCapacity);
-            static_cast<BSNavmeshInfoSearch*>(this)->unk1E8 = 0;
+            static_cast<BSNavmeshInfoSearch*>(this)->connectionCount = 0;
         }
-        BSTArrayBase_dtor_e0ca0(&static_cast<BSNavmeshInfoSearch*>(this)->unk1E8);
+        BSTArrayBase_dtor_e0ca0(&static_cast<BSNavmeshInfoSearch*>(this)->connectionCount);
         ClearCountedArray_c9460(this->unk48);
     } catch (...) {
         throw;

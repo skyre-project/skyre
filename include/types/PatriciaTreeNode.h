@@ -17,9 +17,9 @@ struct PatriciaTreeNode {
     void* unk18;                              // 18
     void* unk20;                              // 20
     uint64_t key;                             // 28  std::uint64_t  // src: GUESS (confidence: medium) +0x28 (old: unk28)
-    uint64_t unk30;                           // 30  std::uint64_t
-    uint64_t unk38;                           // 38  std::uint64_t
-    uint64_t unk40;                           // 40  std::uint64_t
+    uint64_t addrLeftChild;                   // 30  std::uint64_t  // src: GUESS (confidence: high) (child followed for a 0 key bit when inserting into AddrTree)
+    uint64_t addrRightChild;                  // 38  std::uint64_t  // src: GUESS (confidence: medium) (second child slot of the AddrTree links, zeroed with the first on insert)
+    uint64_t segment;                         // 40  std::uint64_t  // src: GUESS (confidence: high) (InitSegment stores the GHeapTreeSeg of the block here)
     uint64_t blockSize;                       // 48  std::uint64_t  // src: GUESS (confidence: medium) +0x48 (old: unk48)
 };
 
@@ -30,7 +30,7 @@ static_assert(offsetof(PatriciaTreeNode, unk10) == 0x10, "PatriciaTreeNode layou
 static_assert(offsetof(PatriciaTreeNode, unk18) == 0x18, "PatriciaTreeNode layout");
 static_assert(offsetof(PatriciaTreeNode, unk20) == 0x20, "PatriciaTreeNode layout");
 static_assert(offsetof(PatriciaTreeNode, key) == 0x28, "PatriciaTreeNode layout");
-static_assert(offsetof(PatriciaTreeNode, unk30) == 0x30, "PatriciaTreeNode layout");
-static_assert(offsetof(PatriciaTreeNode, unk38) == 0x38, "PatriciaTreeNode layout");
-static_assert(offsetof(PatriciaTreeNode, unk40) == 0x40, "PatriciaTreeNode layout");
+static_assert(offsetof(PatriciaTreeNode, addrLeftChild) == 0x30, "PatriciaTreeNode layout");
+static_assert(offsetof(PatriciaTreeNode, addrRightChild) == 0x38, "PatriciaTreeNode layout");
+static_assert(offsetof(PatriciaTreeNode, segment) == 0x40, "PatriciaTreeNode layout");
 static_assert(offsetof(PatriciaTreeNode, blockSize) == 0x48, "PatriciaTreeNode layout");

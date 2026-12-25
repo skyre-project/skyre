@@ -33,8 +33,8 @@ struct RGB {
 
 extern "C" void sub_14103b990(void* ctx /* src: GUESS (low) */, const BC7BlockEncodeParams* params /* src: GUESS (low) */, const int* endpoints /* src: GUESS (medium) */, RGB* out /* src: GUESS (medium) */) {
     (void)ctx;
-    const Struct_14103b990_info* info = (Struct_14103b990_info*)&g_RefineEndpointPairComponent_data[20 * (size_t)(const uint8_t)params->unk05];  // src: GUESS (low)
-    uint8_t flag = params->unk04;  // src: GUESS (low)
+    const Struct_14103b990_info* info = (Struct_14103b990_info*)&g_RefineEndpointPairComponent_data[20 * (size_t)(const uint8_t)params->mode];  // src: GUESS (low)
+    uint8_t flag = params->isSigned;  // src: GUESS (low)
     uint64_t indexBits = (const uint8_t)info->unk03;  // src: GUESS (medium)
     size_t count = 1ULL << indexBits;  // src: GUESS (medium)
 
@@ -64,14 +64,14 @@ extern "C" void sub_14103b990(void* ctx /* src: GUESS (low) */, const BC7BlockEn
     for (uint64_t i = 0; i < count; ++i) {  // src: GUESS (low)
         int w_r = weights[i];  // src: GUESS (medium)
         int vr = (int)(((uint32_t)((64 - w_r) * r0 + w_r * r1 + 32)) >> 6) * 31;  // src: GUESS (medium)
-        out[i].r = ((const uint8_t)params->unk04 != 0) ? (vr >> 5) : (vr >> 6);
+        out[i].r = ((const uint8_t)params->isSigned != 0) ? (vr >> 5) : (vr >> 6);
 
         int w_g = weights[i];  // src: GUESS (medium)
         int vg = (int)(((uint32_t)((64 - w_g) * g0 + w_g * g1 + 32)) >> 6) * 31;  // src: GUESS (medium)
-        out[i].g = ((const uint8_t)params->unk04 != 0) ? (vg >> 5) : (vg >> 6);
+        out[i].g = ((const uint8_t)params->isSigned != 0) ? (vg >> 5) : (vg >> 6);
 
         int w_b = weights[i];  // src: GUESS (medium)
         int vb = (int)(((uint32_t)((64 - w_b) * b0 + w_b * b1 + 32)) >> 6) * 31;  // src: GUESS (medium)
-        out[i].b = ((const uint8_t)params->unk04 != 0) ? (vb >> 5) : (vb >> 6);
+        out[i].b = ((const uint8_t)params->isSigned != 0) ? (vb >> 5) : (vb >> 6);
     }
 }

@@ -92,18 +92,18 @@ unsigned SkyrimScript__HandlePolicy::DrainPendingTable() {
     unsigned savedTag = core1_tlsAllocTag;
     core1_tlsAllocTag = 0x14;
     Opaque_1409ba4a0_guardA* guardA = 0;
-    BSAutoLock_BSSpinLock_ctor((void**)&guardA, (volatile unsigned long*)&this->unk08);
+    BSAutoLock_BSSpinLock_ctor((void**)&guardA, (volatile unsigned long*)&this->handleLock);
     Local L;
-    L.cap = self_->unk40.capacity;
-    self_->unk40.capacity = 0;
-    L.freeCnt = self_->unk40.free;
-    self_->unk40.free = 0;
-    L.last = self_->unk40.good;
-    self_->unk40.good = 0;
-    L.sentinel = (char*)self_->unk40.sentinel;
-    self_->unk40.sentinel = g_SkyrimScript_HandlePolicy_UpdatePersistence_data;
-    L.entries = (char*)self_->unk40.entries;
-    self_->unk40.entries = nullptr;
+    L.cap = self_->pendingPersistChanges.capacity;
+    self_->pendingPersistChanges.capacity = 0;
+    L.freeCnt = self_->pendingPersistChanges.free;
+    self_->pendingPersistChanges.free = 0;
+    L.last = self_->pendingPersistChanges.good;
+    self_->pendingPersistChanges.good = 0;
+    L.sentinel = (char*)self_->pendingPersistChanges.sentinel;
+    self_->pendingPersistChanges.sentinel = g_SkyrimScript_HandlePolicy_UpdatePersistence_data;
+    L.entries = (char*)self_->pendingPersistChanges.entries;
+    self_->pendingPersistChanges.entries = nullptr;
     ReleaseGuard(guardA);
 
     char scratch[8];
@@ -113,25 +113,25 @@ unsigned SkyrimScript__HandlePolicy::DrainPendingTable() {
     unsigned freeCount = L.freeCnt;  // src: GUESS (medium) -- free count after processing
     if (count != freeCount) {
         Opaque_1409ba4a0_guardB* guardB = 0;
-        BSAutoLock_BSSpinLock_ctor((void**)&guardB, (volatile unsigned long*)&this->unk08);
-        unsigned liveCap = self_->unk40.capacity;  // src: GUESS (medium)
-        if (liveCap == self_->unk40.free) {
-            self_->unk40.capacity = count;
+        BSAutoLock_BSSpinLock_ctor((void**)&guardB, (volatile unsigned long*)&this->handleLock);
+        unsigned liveCap = self_->pendingPersistChanges.capacity;  // src: GUESS (medium)
+        if (liveCap == self_->pendingPersistChanges.free) {
+            self_->pendingPersistChanges.capacity = count;
             L.cap = liveCap;
-            unsigned oldFree = self_->unk40.free;  // src: GUESS (medium)
-            self_->unk40.free = freeCount;
+            unsigned oldFree = self_->pendingPersistChanges.free;  // src: GUESS (medium)
+            self_->pendingPersistChanges.free = freeCount;
             L.freeCnt = oldFree;
-            liveCap = self_->unk40.good;
-            self_->unk40.good = L.last;
+            liveCap = self_->pendingPersistChanges.good;
+            self_->pendingPersistChanges.good = L.last;
             L.last = liveCap;
-            char* sc = (char*)self_->unk40.sentinel;
-            self_->unk40.sentinel = L.sentinel;
+            char* sc = (char*)self_->pendingPersistChanges.sentinel;
+            self_->pendingPersistChanges.sentinel = L.sentinel;
             L.sentinel = sc;
-            char* en = (char*)self_->unk40.entries;
-            self_->unk40.entries = L.entries;
+            char* en = (char*)self_->pendingPersistChanges.entries;
+            self_->pendingPersistChanges.entries = L.entries;
             L.entries = en;
         } else {
-            Struct_1409ba4a0_liveTable* liveTable = (Struct_1409ba4a0_liveTable*)&this->unk40;  // src: GUESS (medium) -- live table view
+            Struct_1409ba4a0_liveTable* liveTable = (Struct_1409ba4a0_liveTable*)&this->pendingPersistChanges;  // src: GUESS (medium) -- live table view
             char* cursor = L.entries;  // src: GUESS (medium) -- walks leftover entries
             if (!cursor) {
                 count = 0;

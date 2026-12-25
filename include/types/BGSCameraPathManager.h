@@ -21,7 +21,7 @@ struct BGSCameraPathManager {
     unsigned char _pad_0[0x28];
     void* unk28;                             // 28
     uint16_t unk30;                          // 30
-    uint16_t unk32;                          // 32
+    uint16_t loadedPathCount;                // 32  // src: GUESS (confidence: medium) (AddLoadedPath appends at this index, InitLoadedPaths loops up to it)
     uint16_t unk34;                          // 34
 };
 static_assert(offsetof(BGSCameraPathManager, unk34) == 0x34, "BGSCameraPathManager layout");

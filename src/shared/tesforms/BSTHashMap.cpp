@@ -218,9 +218,9 @@ void BSTHashMap::Destruct_14029c8f0() {
     BSTHashMap* self = this;
     TableGuard guard(((char*)self));  // src: GUESS (low) RAII holder for self, dtor is empty
     s64 zero = 0;
-    Struct_14029c8f0_table* table = (Struct_14029c8f0_table*)self->unk20;  // src: GUESS (medium) entry table at +0x20
+    Struct_14029c8f0_table* table = (Struct_14029c8f0_table*)self->entries;  // src: GUESS (medium) entry table at +0x20
     if (table) {
-        int remaining = self->unk04;  // src: GUESS (medium) entry count
+        int remaining = self->capacity;  // src: GUESS (medium) entry count
         if (remaining) {
             do {
                 --remaining;
@@ -230,17 +230,17 @@ void BSTHashMap::Destruct_14029c8f0() {
                 }
                 ++table;
             } while (remaining);
-            table = (Struct_14029c8f0_table*)self->unk20;
+            table = (Struct_14029c8f0_table*)self->entries;
         }
         if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
         MemoryManager_Instance_cbuffer.Deallocate(table, false);
-        *(long long*)&self->unk04 = zero;
-        *(long long*)&self->unk20 = zero;
-        self->unk0C = 0;
+        *(long long*)&self->capacity = zero;
+        *(long long*)&self->entries = zero;
+        self->good = 0;
     } else {
-        *(long long*)&self->unk04 = zero;
-        self->unk0C = 0;
+        *(long long*)&self->capacity = zero;
+        self->good = 0;
     }
 }
 
@@ -286,9 +286,9 @@ void BSTHashMap::Destruct_140cfbf10() {
     SKD_FN(140cfbf10);
     BSTHashMap* self = this;
     try {
-        Struct_140cfbf10_entries* entries = (Struct_140cfbf10_entries*)self->unk20;  // src: GUESS (medium) (array base at +0x20)
+        Struct_140cfbf10_entries* entries = (Struct_140cfbf10_entries*)self->entries;  // src: GUESS (medium) (array base at +0x20)
         if (entries) {
-            unsigned count = self->unk04;  // src: GUESS (medium) (element count at +0x04)
+            unsigned count = self->capacity;  // src: GUESS (medium) (element count at +0x04)
             if (count) {
                 do {
                     --count;
@@ -299,18 +299,18 @@ void BSTHashMap::Destruct_140cfbf10() {
                     }
                     ++entries;
                 } while (count);
-                entries = (Struct_140cfbf10_entries*)self->unk20;
+                entries = (Struct_140cfbf10_entries*)self->entries;
             }
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             // MemoryManager::Deallocate(mm, array, false)
             MemoryManager_Instance_cbuffer.Deallocate(entries, false);
-            *(long long*)&self->unk04 = 0;
-            self->unk20 = 0;
-            self->unk0C = 0;
+            *(long long*)&self->capacity = 0;
+            self->entries = 0;
+            self->good = 0;
         } else {
-            *(long long*)&self->unk04 = 0;
-            self->unk0C = 0;
+            *(long long*)&self->capacity = 0;
+            self->good = 0;
         }
     } catch (...) {
         throw;

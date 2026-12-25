@@ -28,7 +28,7 @@ extern "C" void BSTArrayBase_Resize_05c70(void* self, void* self2, long long new
 extern "C" long long ReleaseGFxValueArray(void* p, long long n);  // 140905220
 
 extern "C" unsigned long long sub_140942700(FxResponseArgsList* container /* src: GUESS (medium) */, Struct_140942700_element* element /* src: GUESS (medium) */) {
-    Struct_140942700_self* self = (Struct_140942700_self*)&container->unk08;  // src: GUESS (medium)
+    Struct_140942700_self* self = (Struct_140942700_self*)&container->values;  // src: GUESS (medium)
     unsigned long long oldSize = self->unk08;  // src: GUESS (medium)
     unsigned long long newSize = oldSize + 1;  // src: GUESS (high)
     unsigned long long newCap;  // src: GUESS (medium)

@@ -197,7 +197,7 @@ Sun* Main::DrawWorld_Init() {
     setPort(g_Main_vector);
     sub_1414eca60();
     sub_141537a20(PlayerCamera_pInstance->worldFOV);
-    if (this->unk1D8) setPort(kVec4_0_1_1_0);  // the whole picture
+    if (this->isDrawingFrozenWorld) setPort(kVec4_0_1_1_0);  // the whole picture
     NiCamera* const camera = WorldCamera();
     const NiAVObject* const player = PlayersModel(false);
     g_Main_DrawWorld_Init_float = player->worldBound.center.x;

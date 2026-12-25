@@ -91,8 +91,8 @@ extern "C" unsigned sub_140ed6860(LooseFileBlockCache* self, Struct_140ed6860_bl
             if (status || !refilled) goto L30;
             ioState = (unsigned int*)self->buffer;
             if ((int)*ioState < 0) {
-                blockBase = (self->unk00 - refilled) & 0xFFFFFFFFFFFFF000ull;
-                self->unk00 = blockBase;
+                blockBase = (self->filePosition - refilled) & 0xFFFFFFFFFFFFF000ull;
+                self->filePosition = blockBase;
                 goto L31;
             }
             rawStatus = BSSystemFile_DoSeek((BSResourceStreamCursor*)ioState, -refilled, 1, &blockBase);

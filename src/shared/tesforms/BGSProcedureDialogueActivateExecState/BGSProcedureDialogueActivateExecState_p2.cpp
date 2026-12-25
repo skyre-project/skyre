@@ -86,7 +86,7 @@ void** BGSProcedureDialogueActivateExecState::Destruct() {
     SKD_FN(140462f70);
     (*(void**)this) = BGSProcedureDialogueActivateExecState_vftable;
     this->RecycleChildren();
-    BGSTopicSubtypeUnion_dtor(&this->unk28[0]);
+    BGSTopicSubtypeUnion_dtor(&this->topicOrSubtype[0]);
     Struct_140462f70_owner* owner = (Struct_140462f70_owner*)this->pathRequest;  // src: GUESS (low) refcounted object at +0x18
     if (owner && _InterlockedExchangeAdd((volatile long*)&owner->unk08, -1) == 1) {
         ((PolymorphicObject*)owner)->DeletingDtor(1);

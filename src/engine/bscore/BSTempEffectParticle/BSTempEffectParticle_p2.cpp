@@ -124,7 +124,7 @@ struct CloneTask {
         *(u64*)&((BGSParticleObjectCloneTask*)s)->unk10 = (*(u64*)&((BGSParticleObjectCloneTask*)s)->unk10 & 0xffffffffff00ffffull) + 0x10000;
         *(void**)s = vtbl_1418d7728;
         ((BGSParticleObjectCloneTask*)s)->modelHandle = 0;
-        *(u32*)&((BGSParticleObjectCloneTask*)s)->unk28 = 0;
+        *(u32*)&((BGSParticleObjectCloneTask*)s)->cloneFlags = 0;
         ((BGSParticleObjectCloneTask*)s)->clone = 0;
         ((BGSParticleObjectCloneTask*)s)->added = 0;
         u32 opts[3];  // src: GUESS (medium)
@@ -180,7 +180,7 @@ char* BSTempEffectParticle::Spawn(TESObjectCELL* self, float life /* src: GUESS 
     }
     CloneTask* task = new CloneTask(e->unk40);  // src: GUESS (medium)
     NiPointer_BGSParticleObjectCloneTask_assign(&e->unk38, task);
-    *(u32*)&((BGSParticleObjectCloneTask*)(((BSTempEffectParticle*)e)->cloneTask))->unk28 = flags;
+    *(u32*)&((BGSParticleObjectCloneTask*)(((BSTempEffectParticle*)e)->cloneTask))->cloneFlags = flags;
     e->unkE8 = 0;
     BSTempEffectParticle_CheckAttachParticleObject(e);
     ProcessLists_AddTempEffect(ProcessLists_pInstance, (BSTempEffect*)e);

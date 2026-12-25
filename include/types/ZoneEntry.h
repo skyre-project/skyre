@@ -35,8 +35,8 @@ struct ZoneEntry : public bhkTTNode {
     uint32_t unk08;                           // 08  std::uint32_t  // src: SHAPE (gap member: 1 accesses in 1 functions, width from our code; no class evidence)
     unsigned char _pad_C[0x4];
     void* unk10;                              // 10  // src: SHAPE (gap member: 1 accesses in 1 functions, width from our code; no class evidence)
-    void* unk18;                              // 18  // src: SHAPE (gap member: 1 accesses in 1 functions, width from our code; no class evidence)
-    uint32_t unk20;                           // 20  std::uint32_t  // src: SHAPE (gap member: 1 accesses in 1 functions, width from our code; no class evidence)
+    void* collidable;                         // 18  // src: SHAPE (gap member: 1 accesses in 1 functions, width from our code; no class evidence)  // src: GUESS (confidence: high) (trigger update and trap code read it as the Havok collidable)
+    uint32_t refHandle;                       // 20  std::uint32_t  // src: SHAPE (gap member: 1 accesses in 1 functions, width from our code; no class evidence)  // src: GUESS (confidence: high) (resolved as a reference handle to get the trigger or trap owner)
     unsigned char _pad_24[0x4];
     TargetEntry* targets;                     // 28  (retail code: TargetEntry)  // src: FNV_XBOX_PDB +0x28 (old: unk28)
 
@@ -51,6 +51,6 @@ struct ZoneEntry : public bhkTTNode {
 static_assert(sizeof(ZoneEntry) == 0x30, "ZoneEntry layout");
 static_assert(offsetof(ZoneEntry, unk08) == 0x08, "ZoneEntry layout");
 static_assert(offsetof(ZoneEntry, unk10) == 0x10, "ZoneEntry layout");
-static_assert(offsetof(ZoneEntry, unk18) == 0x18, "ZoneEntry layout");
-static_assert(offsetof(ZoneEntry, unk20) == 0x20, "ZoneEntry layout");
+static_assert(offsetof(ZoneEntry, collidable) == 0x18, "ZoneEntry layout");
+static_assert(offsetof(ZoneEntry, refHandle) == 0x20, "ZoneEntry layout");
 static_assert(offsetof(ZoneEntry, targets) == 0x28, "ZoneEntry layout");

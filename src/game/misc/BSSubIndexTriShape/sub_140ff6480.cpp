@@ -49,7 +49,7 @@ extern "C" BSTriShape* sub_140ff6480() {
         *(void**)bytes = BSSubIndexTriShape_vftable;
         *(unsigned long long*)&bytes->numSegments = 0;  // src: GUESS (confidence: medium) (read off the code: member none)
         bytes->segmentData = 0;
-        *(unsigned short*)&bytes->unk170 = 0;
+        *(unsigned short*)&bytes->needsSegmentUpdate = 0;
         bytes->type = 8;
         result = obj;
     }

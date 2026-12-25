@@ -80,6 +80,6 @@ struct BGSProcedureFlightGrab : public BGSProcedureTyped {
 
 static_assert(sizeof(BGSProcedureFlightGrab) == 0x38, "BGSProcedureFlightGrab layout");
 static_assert(offsetof(BGSProcedureFlightGrab, parameters) == 0x08, "BGSProcedureFlightGrab layout");
-static_assert(offsetof(BGSProcedureFlightGrab, unk20) == 0x20, "BGSProcedureFlightGrab layout");
+static_assert(offsetof(BGSProcedureFlightGrab, parametersArePointers) == 0x20, "BGSProcedureFlightGrab layout");
 static_assert(offsetof(BGSProcedureFlightGrab, flags) == 0x28, "BGSProcedureFlightGrab layout");
 static_assert(offsetof(BGSProcedureFlightGrab, flagOverrides) == 0x30, "BGSProcedureFlightGrab layout");

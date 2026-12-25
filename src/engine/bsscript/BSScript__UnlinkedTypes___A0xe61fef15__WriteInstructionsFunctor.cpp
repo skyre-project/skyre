@@ -40,9 +40,9 @@ unsigned int BSScript__UnlinkedTypes___A0xe61fef15__WriteInstructionsFunctor::Wr
     SKD_FN(1414dbb70);
     BSScript__UnlinkedTypes___A0xe61fef15__riteInstructionsFunctor* self = (BSScript__UnlinkedTypes___A0xe61fef15__riteInstructionsFunctor*)this;
     bool enabled = ((char*)self)[0x24] != 0;  // src: GUESS (high) (gate: write only while enabled)
-    self->unk18 = value;
-    self->unk1C = 0;
-    self->unk20 = mode;
+    self->opcode = value;
+    self->argumentIndex = 0;
+    self->argumentCount = mode;
     if (enabled) {
         SaveStorageWrapper* stream = (SaveStorageWrapper*)*(char**)&self->unk10;  // src: GUESS (medium)
         char byte = value;  // src: GUESS (medium)
@@ -80,24 +80,24 @@ bool BSScript__UnlinkedTypes___A0xe61fef15__WriteInstructionsFunctor::Step(void*
             int value[2];
         } record;  // src: GUESS (medium)
         int& recType = record.type;  // src: GUESS (medium)
-        int kind = self_->unk18;  // src: GUESS (low)
+        int kind = self_->opcode;  // src: GUESS (low)
         Struct_1414a2300* payload;  // src: GUESS (low)
         if (kind == 0x18) {
-            if (self_->unk1C != 1)
+            if (self_->argumentIndex != 1)
                 goto LABEL_14;
-            payload = (Struct_1414a2300*)BSScript_ByteCode_Argument_CreateIntLiteral(&record, self_->unk20 - 2);
+            payload = (Struct_1414a2300*)BSScript_ByteCode_Argument_CreateIntLiteral(&record, self_->argumentCount - 2);
             *(char*)&self->unk24 = BSScript_ByteCode_Argument_WriteToStorage(payload, self_->unk08, self_->unk10);
         } else {
-            if (((kind - 0x17) & 0xFFFFFFFD) != 0 || self_->unk1C != 2)
+            if (((kind - 0x17) & 0xFFFFFFFD) != 0 || self_->argumentIndex != 2)
                 goto LABEL_14;
-            payload = (Struct_1414a2300*)BSScript_ByteCode_Argument_CreateIntLiteral(&record, self_->unk20 - 3);
+            payload = (Struct_1414a2300*)BSScript_ByteCode_Argument_CreateIntLiteral(&record, self_->argumentCount - 3);
             *(char*)&self->unk24 = BSScript_ByteCode_Argument_WriteToStorage(payload, self_->unk08, self_->unk10);
         }
         if ((unsigned)(recType - 1) <= 1)
             BSFixedString_Release(record.value);  // retail rcx = rsp+0x2c (the string at +4)
     }
 LABEL_14:
-    ++self_->unk1C;
+    ++self_->argumentIndex;
     return *(char*)&self->unk24 != 0;
 }
 

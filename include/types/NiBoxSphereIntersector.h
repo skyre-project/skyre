@@ -53,11 +53,11 @@ struct NiBoxSphereIntersector : public NiIntersector {
 };
 
 static_assert(sizeof(NiBoxSphereIntersector) == 0x58, "NiBoxSphereIntersector layout");
-static_assert(offsetof(NiBoxSphereIntersector, unk08) == 0x08, "NiBoxSphereIntersector layout");
-static_assert(offsetof(NiBoxSphereIntersector, unk0C) == 0x0C, "NiBoxSphereIntersector layout");
+static_assert(offsetof(NiBoxSphereIntersector, maxTime) == 0x08, "NiBoxSphereIntersector layout");
+static_assert(offsetof(NiBoxSphereIntersector, derivativeStep) == 0x0C, "NiBoxSphereIntersector layout");
 static_assert(offsetof(NiBoxSphereIntersector, unk10) == 0x10, "NiBoxSphereIntersector layout");
-static_assert(offsetof(NiBoxSphereIntersector, unk14) == 0x14, "NiBoxSphereIntersector layout");
-static_assert(offsetof(NiBoxSphereIntersector, unk18) == 0x18, "NiBoxSphereIntersector layout");
+static_assert(offsetof(NiBoxSphereIntersector, tolerance) == 0x14, "NiBoxSphereIntersector layout");
+static_assert(offsetof(NiBoxSphereIntersector, maxIterations) == 0x18, "NiBoxSphereIntersector layout");
 static_assert(offsetof(NiBoxSphereIntersector, intersectionType) == 0x1C, "NiBoxSphereIntersector layout");
 static_assert(offsetof(NiBoxSphereIntersector, contactTime) == 0x20, "NiBoxSphereIntersector layout");
 static_assert(offsetof(NiBoxSphereIntersector, unk24) == 0x24, "NiBoxSphereIntersector layout");

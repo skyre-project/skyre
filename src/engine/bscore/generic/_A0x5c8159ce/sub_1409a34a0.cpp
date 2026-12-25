@@ -12,12 +12,12 @@ extern "C" char DAT_141988088[];
 
 extern "C" FavoriteItemHandler* sub_1409a34a0(FavoriteItemHandler* sink /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
     FavoriteItemHandler* self = sink;  // src: GUESS (medium) object the teardown works on
-    if (sink->unk08.data) {
-        BSTArrayHeapAllocator_Deallocate(&self->unk08);
-        sink->unk08.size = 0;
+    if (sink->recentItems.data) {
+        BSTArrayHeapAllocator_Deallocate(&self->recentItems);
+        sink->recentItems.size = 0;
     }
-    BSTArrayBase_dtor_e0ca0(&self->unk08.size);
-    BSTArrayHeapAllocator_dtor(&self->unk08);
+    BSTArrayBase_dtor_e0ca0(&self->recentItems.size);
+    BSTArrayHeapAllocator_dtor(&self->recentItems);
     sink->__vftable = BSTEventSink_WeaponAttack_Event_vftable;  // reset vtable to this class's
     if ((flags & 1) != 0)
         operator_delete_sized(self, 0x20);

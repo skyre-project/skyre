@@ -191,11 +191,11 @@ unsigned long long QueuedReference::PopulateProjectToLoadArray(long long* srcRef
     SKD_FN(1401942d0);
     if (IAnimationGraphManagerHolder_HasAnimationGraphManager((IAnimationGraphManagerHolder*)(srcRef + 7)) == 0) {
         unsigned long long len;  // src: GUESS (medium)
-        if (this->unk1A0 == 0xffff) {
+        if (this->animationProjectPathLength == 0xffff) {
             len = -1;
-            do { ++len; } while (*(char*)(this->unk198 + len) != 0);
+            do { ++len; } while (*(char*)(this->animationProjectPath + len) != 0);
         } else {
-            len = this->unk1A0;
+            len = this->animationProjectPathLength;
         }
         if ((int)len != 0)
             return 1;

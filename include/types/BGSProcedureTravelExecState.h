@@ -51,9 +51,9 @@ struct BGSProcedureTravelExecState : public BGSTypedItem {
     BGSPackageDataLocation* packLocData;      // 10  (run time: BGSPackageDataLocation)  // src: FO4_PDB +0x10 (old: packageDataLocation)
     PathingRequest* request;                  // 18  (run time: PathingRequest)  // src: FO4_PDB +0x18 (old: pathingRequest)
     uint8_t newPackage;                       // 20  std::uint8_t  // src: FO4_PDB (confidence: high) BGSProcedureTravelExecState::bNewPackage (old: unk20)
-    uint8_t unk21;                            // 21  std::uint8_t
+    uint8_t weaponsUnequipped;                // 21  std::uint8_t  // src: GUESS (confidence: high) (set once ProcessHigh has unequipped the actor's weapons at the destination)
     uint8_t unk22;                            // 22  std::uint8_t
-    uint8_t unk23;                            // 23  std::uint8_t
+    uint8_t isAtDestination;                  // 23  std::uint8_t  // src: GUESS (confidence: high) (set from the destination's IsRefAt test for the actor)
     unsigned char _pad_24[0x4];
 
     // ---- class methods (classhdr.py) ----
@@ -76,6 +76,6 @@ static_assert(offsetof(BGSProcedureTravelExecState, destination) == 0x08, "BGSPr
 static_assert(offsetof(BGSProcedureTravelExecState, packLocData) == 0x10, "BGSProcedureTravelExecState layout");
 static_assert(offsetof(BGSProcedureTravelExecState, request) == 0x18, "BGSProcedureTravelExecState layout");
 static_assert(offsetof(BGSProcedureTravelExecState, newPackage) == 0x20, "BGSProcedureTravelExecState layout");
-static_assert(offsetof(BGSProcedureTravelExecState, unk21) == 0x21, "BGSProcedureTravelExecState layout");
+static_assert(offsetof(BGSProcedureTravelExecState, weaponsUnequipped) == 0x21, "BGSProcedureTravelExecState layout");
 static_assert(offsetof(BGSProcedureTravelExecState, unk22) == 0x22, "BGSProcedureTravelExecState layout");
-static_assert(offsetof(BGSProcedureTravelExecState, unk23) == 0x23, "BGSProcedureTravelExecState layout");
+static_assert(offsetof(BGSProcedureTravelExecState, isAtDestination) == 0x23, "BGSProcedureTravelExecState layout");

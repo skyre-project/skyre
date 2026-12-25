@@ -40,7 +40,7 @@ struct PathFollowerStateFollowPathToParameter : public IPathFollowerState {
 
     float unk08;                              // 08
     float unk0C;                              // 0C
-    float unk10;                              // 10
+    float targetParameter;                    // 10  // src: GUESS (confidence: medium) (path parameter that Update measures the remaining distance to)
     unsigned char _pad_14[0x4];
     ICheckEndReachedFunctor* checkEndReachedFunctor; // 18  (run time: ICheckEndReachedFunctor)  // src: GUESS (confidence: medium) +0x18 (old: unk18)
 
@@ -58,5 +58,5 @@ struct PathFollowerStateFollowPathToParameter : public IPathFollowerState {
 static_assert(sizeof(PathFollowerStateFollowPathToParameter) == 0x20, "PathFollowerStateFollowPathToParameter layout");
 static_assert(offsetof(PathFollowerStateFollowPathToParameter, unk08) == 0x08, "PathFollowerStateFollowPathToParameter layout");
 static_assert(offsetof(PathFollowerStateFollowPathToParameter, unk0C) == 0x0C, "PathFollowerStateFollowPathToParameter layout");
-static_assert(offsetof(PathFollowerStateFollowPathToParameter, unk10) == 0x10, "PathFollowerStateFollowPathToParameter layout");
+static_assert(offsetof(PathFollowerStateFollowPathToParameter, targetParameter) == 0x10, "PathFollowerStateFollowPathToParameter layout");
 static_assert(offsetof(PathFollowerStateFollowPathToParameter, checkEndReachedFunctor) == 0x18, "PathFollowerStateFollowPathToParameter layout");

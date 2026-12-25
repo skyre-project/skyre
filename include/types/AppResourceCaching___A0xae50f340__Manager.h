@@ -28,7 +28,7 @@ struct AppResourceCaching___A0xae50f340__Manager {
     uint8_t unk58[48];                        // 58  std::uint8_t [0x30]
     uint8_t unk88[40];                        // 88  std::uint8_t [0x28]
     uint8_t unkB0[96];                        // B0  std::uint8_t [0x60]
-    void* unk110;                             // 110
+    void* cacheDriveTask;                     // 110  // src: GUESS (confidence: high) (lazily created CacheDrive task that receives each new op)
     unsigned char _pad_118[0x4];
     uint32_t unk11C;                          // 11C  std::uint32_t
     uint32_t unk120;                          // 120  std::uint32_t
@@ -52,7 +52,7 @@ static_assert(offsetof(AppResourceCaching___A0xae50f340__Manager, unk48) == 0x48
 static_assert(offsetof(AppResourceCaching___A0xae50f340__Manager, unk58) == 0x58, "AppResourceCaching___A0xae50f340__Manager layout");
 static_assert(offsetof(AppResourceCaching___A0xae50f340__Manager, unk88) == 0x88, "AppResourceCaching___A0xae50f340__Manager layout");
 static_assert(offsetof(AppResourceCaching___A0xae50f340__Manager, unkB0) == 0xB0, "AppResourceCaching___A0xae50f340__Manager layout");
-static_assert(offsetof(AppResourceCaching___A0xae50f340__Manager, unk110) == 0x110, "AppResourceCaching___A0xae50f340__Manager layout");
+static_assert(offsetof(AppResourceCaching___A0xae50f340__Manager, cacheDriveTask) == 0x110, "AppResourceCaching___A0xae50f340__Manager layout");
 static_assert(offsetof(AppResourceCaching___A0xae50f340__Manager, unk11C) == 0x11C, "AppResourceCaching___A0xae50f340__Manager layout");
 static_assert(offsetof(AppResourceCaching___A0xae50f340__Manager, unk120) == 0x120, "AppResourceCaching___A0xae50f340__Manager layout");
 static_assert(offsetof(AppResourceCaching___A0xae50f340__Manager, unk12C) == 0x12C, "AppResourceCaching___A0xae50f340__Manager layout");

@@ -83,7 +83,7 @@ void BGSNote::Destruct() {
     }
 
     this->quests.item = nullptr;
-    int8_t type = this->unkB0;  // src: GUESS (low) kind tag, values 1 and 2 checked
+    int8_t type = this->noteType;  // src: GUESS (low) kind tag, values 1 and 2 checked
     if (type == 1 || type == 2) {
         TESTopic* ownedObj = this->topic;  // src: GUESS (low) owned sub-object
         if (ownedObj) {
@@ -134,7 +134,7 @@ BGSNote* BGSNote::DeletingDtor(unsigned int flags /* src: GUESS (high) bit 0 = f
             } while (node);
         }
         this->quests.item = nullptr;
-        signed char kind /* src: GUESS (low) byte at 0xB0 */ = this->unkB0;
+        signed char kind /* src: GUESS (low) byte at 0xB0 */ = this->noteType;
         if (kind == 1 || kind == 2) {
             TESTopic* topic /* src: GUESS (medium) owned topic at 0x90 */ = this->topic;
             if (topic)

@@ -85,6 +85,6 @@ struct BGSProcedureSleep : public BGSProcedureTyped {
 
 static_assert(sizeof(BGSProcedureSleep) == 0x38, "BGSProcedureSleep layout");
 static_assert(offsetof(BGSProcedureSleep, parameters) == 0x08, "BGSProcedureSleep layout");
-static_assert(offsetof(BGSProcedureSleep, unk20) == 0x20, "BGSProcedureSleep layout");
+static_assert(offsetof(BGSProcedureSleep, parametersArePointers) == 0x20, "BGSProcedureSleep layout");
 static_assert(offsetof(BGSProcedureSleep, flags) == 0x28, "BGSProcedureSleep layout");
 static_assert(offsetof(BGSProcedureSleep, flagOverrides) == 0x30, "BGSProcedureSleep layout");

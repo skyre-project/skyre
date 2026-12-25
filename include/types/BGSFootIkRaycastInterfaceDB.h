@@ -37,7 +37,7 @@ struct BGSFootIkRaycastInterfaceDB : public BSIFootIkRaycastInterfaceDB {
 
     CachedRaycastData* cachedRaycastData;     // 40  (run time: CachedRaycastData)  // src: GUESS (confidence: medium) +0x40 (old: unk40)
     unsigned char _pad_48[0x8];
-    uint32_t unk50;                           // 50  std::uint32_t
+    uint32_t cachedRaycastDataCount;          // 50  std::uint32_t  // src: GUESS (confidence: high) (loop bound over the cachedRaycastData records)
     unsigned char _pad_54[0x4];
 
     // ---- class methods (classhdr.py) ----
@@ -61,4 +61,4 @@ static_assert(offsetof(BGSFootIkRaycastInterfaceDB, unk24) == 0x24, "BGSFootIkRa
 static_assert(offsetof(BGSFootIkRaycastInterfaceDB, unk28) == 0x28, "BGSFootIkRaycastInterfaceDB layout");
 static_assert(offsetof(BGSFootIkRaycastInterfaceDB, unk38) == 0x38, "BGSFootIkRaycastInterfaceDB layout");
 static_assert(offsetof(BGSFootIkRaycastInterfaceDB, cachedRaycastData) == 0x40, "BGSFootIkRaycastInterfaceDB layout");
-static_assert(offsetof(BGSFootIkRaycastInterfaceDB, unk50) == 0x50, "BGSFootIkRaycastInterfaceDB layout");
+static_assert(offsetof(BGSFootIkRaycastInterfaceDB, cachedRaycastDataCount) == 0x50, "BGSFootIkRaycastInterfaceDB layout");

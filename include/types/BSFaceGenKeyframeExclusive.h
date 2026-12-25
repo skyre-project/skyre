@@ -61,7 +61,7 @@ struct BSFaceGenKeyframeExclusive : public BSFaceGenKeyframe {
     // flat union member was: const BSFaceGenKeyframeExclusive_vtbl* vtbl;  // classhdr: vtable access
 
     unsigned char _pad_10[0x4];
-    float unk14;                              // 14  // src: SHAPE (gap member: 2 accesses in 1 functions, width from our code; no class evidence)
+    float exclusiveValue;                     // 14  // src: SHAPE (gap member: 2 accesses in 1 functions, width from our code; no class evidence)  // src: GUESS (confidence: medium) (returned by GetMaxValue, tested against zero by IsZero)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD char Interpolate_140430b50(void* keyframe1 /* src: GUESS (medium) */, void* keyframe2 /* src: GUESS (medium) */, float k /* src: GUESS (low) */); // sub_140430b50
@@ -73,4 +73,4 @@ struct BSFaceGenKeyframeExclusive : public BSFaceGenKeyframe {
 static_assert(sizeof(BSFaceGenKeyframeExclusive) == 0x18, "BSFaceGenKeyframeExclusive layout");
 static_assert(offsetof(BSFaceGenKeyframeExclusive, type) == 0x08, "BSFaceGenKeyframeExclusive layout");
 static_assert(offsetof(BSFaceGenKeyframeExclusive, timer) == 0x0C, "BSFaceGenKeyframeExclusive layout");
-static_assert(offsetof(BSFaceGenKeyframeExclusive, unk14) == 0x14, "BSFaceGenKeyframeExclusive layout");
+static_assert(offsetof(BSFaceGenKeyframeExclusive, exclusiveValue) == 0x14, "BSFaceGenKeyframeExclusive layout");

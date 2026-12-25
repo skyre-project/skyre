@@ -143,8 +143,8 @@ char TESRegionDataList::Validate() {
     SKD_FN(140251470);
     TESRegionDataList* iter /* src: GUESS (low) */ = this;
     if (iter) {
-        while (iter->unk00) {
-            char keepGoing = (*(char (**)(void*))(*(char**)iter->unk00 + 0x38))(iter->unk00);  // src: GUESS (medium)
+        while (iter->regionData) {
+            char keepGoing = (*(char (**)(void*))(*(char**)iter->regionData + 0x38))(iter->regionData);  // src: GUESS (medium)
             if (!keepGoing)
                 return keepGoing;  // src: GUESS (low)
         }

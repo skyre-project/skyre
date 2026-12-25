@@ -30,7 +30,7 @@ void** InterfacedClass::Destruct_14059dbc0() {
     Opaque_14019b100_allocBlock* node;  // src: GUESS (medium) +0x20 pointer freed through MemoryManager
     (*(void**)(this)) = SynchronizedQueue_TextureCreator_createTask_Ptr_vftable;  // base vptr first, so Reset runs as the base dtor
     SynchronizedQueue_Reset_9ec00(this, true);
-    node = (Opaque_14019b100_allocBlock*)self_->unk20;
+    node = (Opaque_14019b100_allocBlock*)self_->interfaceSlots;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     MemoryManager_Instance_cbuffer.Deallocate(node, false);

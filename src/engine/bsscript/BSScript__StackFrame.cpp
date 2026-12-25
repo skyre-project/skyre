@@ -599,7 +599,7 @@ void BSScript__StackFrame::PreSave(BSScript__IVMSaveLoadInterface* akSaveLoadInt
 
     BSScript_Variable_PreSave((int*)((uintptr_t)node + 0x28), akSaveLoadInterface);
 
-    Struct_14149cc60_tbl* table = (Struct_14149cc60_tbl*)node->unk00;  // src: GUESS (low)
+    Struct_14149cc60_tbl* table = (Struct_14149cc60_tbl*)node->parentStack;  // src: GUESS (low)
     uint32_t idx = 0;  // src: GUESS (low)
     bool found = false;  // src: GUESS (low)
     uint32_t count = table->unk50;  // src: GUESS (low)
@@ -621,7 +621,7 @@ void BSScript__StackFrame::PreSave(BSScript__IVMSaveLoadInterface* akSaveLoadInt
     }
 
     for (uint32_t i = 0; i < node->size; ++i) {
-        Struct_14149cc60_tbl* tbl = (Struct_14149cc60_tbl*)node->unk00;  // src: GUESS (low)
+        Struct_14149cc60_tbl* tbl = (Struct_14149cc60_tbl*)node->parentStack;  // src: GUESS (low)
         uint32_t chunkIdx = idx;  // src: GUESS (low)
         uint32_t chunkCount = tbl->unk50;  // src: GUESS (low)
         if (idx >= chunkCount)
@@ -710,7 +710,7 @@ bool BSScript__StackFrame::SaveFrame(BSMemStorage* stream /* src: GUESS (medium)
     unsigned char ownerFlag = (*(unsigned char(__fastcall**)(void*))(*(uintptr_t*)obj10 + 0x48))(obj10);  // src: GUESS (low)
     unsigned char base_flag = (ownerFlag != 0) ? 1 : 0;
     unsigned char flagsByte = base_flag | 2;  // src: GUESS (medium)
-    if (!frame->unk3C) {
+    if (!frame->isResumable) {
         flagsByte = base_flag;
     }
 
@@ -813,7 +813,7 @@ bool BSScript__StackFrame::SaveFrame(BSMemStorage* stream /* src: GUESS (medium)
 
     bool success = ok && !BSStream_WriteUInt32((char*)stream, frameSlot) && BSScript_Variable_WriteVariable((unsigned int*)((uintptr_t)frame + 0x28), stream, (char*)ctx);  // src: GUESS (medium)
 
-    Struct_14149cf60_v37* frameTable = (Struct_14149cf60_v37*)frame->unk00;  // src: GUESS (low)
+    Struct_14149cf60_v37* frameTable = (Struct_14149cf60_v37*)frame->parentStack;  // src: GUESS (low)
     unsigned int v30 = 0;
     bool v31 = false;
     unsigned int v32 = frameTable->unk50;
@@ -836,7 +836,7 @@ bool BSScript__StackFrame::SaveFrame(BSMemStorage* stream /* src: GUESS (medium)
     unsigned int v36 = 0;
     if (frame->size) {
         while (success) {
-            Struct_14149cf60_v37* v37 = (Struct_14149cf60_v37*)frame->unk00;
+            Struct_14149cf60_v37* v37 = (Struct_14149cf60_v37*)frame->parentStack;
             unsigned int v38 = v30;
             unsigned int v39 = v37->unk50;
             bool need_search = true;
@@ -918,7 +918,7 @@ unsigned char BSScript__StackFrame::LoadFrame(BSMemStorage* reader /* src: GUESS
     Struct_14149d500_resumeFlag* resumeFlag /* src: GUESS (low) */ = (Struct_14149d500_resumeFlag*)resumeFlag__p;
     TagScope tagScope(0x14);
 
-    frame->unk3C = 1;
+    frame->isResumable = 1;
 
     unsigned char rawFlag = 0;
     int r1 = ((int (*)(void*, unsigned long long, void*))(*(BSMemStorage_vtbl**)reader)->Read)(reader, 1, &rawFlag);
@@ -1126,7 +1126,7 @@ after_type:
                     frameIndex,
                     stackRef->unk00->unk80);
                 ((void (*)(void*, char*, long long))(*(BSScript__IVirtualMachine_vtbl**)logger)->PostErrorToLogger_3)(logger, buf, 2);
-                frame->unk3C = 0;
+                frame->isResumable = 0;
                 Opaque_14149d500_zero* zero = nullptr;
                 sub_141496410((void**)slotFn, (void**)&zero);
             } else {
@@ -1198,7 +1198,7 @@ after_type:
     }
 
     bool varsMatch = true;
-    Struct_14149d500* stack = (Struct_14149d500*)frame->unk00;
+    Struct_14149d500* stack = (Struct_14149d500*)frame->parentStack;
     unsigned int pageHint = 0;
     bool foundPage = false;
     unsigned int pageCount = stack->unk50;
@@ -1231,7 +1231,7 @@ after_type:
                 Variant v;
                 v.a = varType;
                 v.b = 0;
-                Struct_14149d500_st* st = (Struct_14149d500_st*)frame->unk00;
+                Struct_14149d500_st* st = (Struct_14149d500_st*)frame->parentStack;
                 unsigned int ph = pageHint;
                 unsigned int off = 0;
                 ((__int64 (*)(char* a1, unsigned __int64 a2, int a3, unsigned int* a4, unsigned int* a5))BSScript_Stack_CalculateVariablePosition)((char*)st, (unsigned long long)frame, i, &ph, &off);
@@ -1258,7 +1258,7 @@ after_type:
         while (frameOk) {
             frameOk = BSScript_Variable_ReadVariable(&readVar, reader, loader, logger, &typesValid) ? 1 : 0;
             if (frameOk && varsMatch) {
-                Struct_14149d500_st* st = (Struct_14149d500_st*)frame->unk00;
+                Struct_14149d500_st* st = (Struct_14149d500_st*)frame->parentStack;
                 unsigned int ph = pageHint;
                 unsigned int off = 0;
                 ((__int64 (*)(char* a1, unsigned __int64 a2, int a3, unsigned int* a4, unsigned int* a5))BSScript_Stack_CalculateVariablePosition)((char*)st, (unsigned long long)frame, idx, &ph, &off);
@@ -1301,7 +1301,7 @@ check_read_ok:
         ((void (*)(void*, char*, long long))(*(BSScript__IVirtualMachine_vtbl**)logger)->PostErrorToLogger_3)(logger, buf, 2);
     }
 
-    if (!frame->unk3C || !varsMatch) {
+    if (!frame->isResumable || !varsMatch) {
         char sprintableState[1024] /* name src: FO4_PDB */;
         strcpy_s(sprintableState, 0x400, "the empty state");
         if (sstateName != g_sEmptyStateNameC)
@@ -1317,7 +1317,7 @@ check_read_ok:
         ((void (*)(void*, char*, long long))(*(BSScript__IVirtualMachine_vtbl**)logger)->PostErrorToLogger_3)(logger, buf, 1);
     }
 
-    if (resumeFlag->unk00 && typesValid && varsMatch && frame->unk3C) {
+    if (resumeFlag->unk00 && typesValid && varsMatch && frame->isResumable) {
         resumeFlag->unk00 = 1;
         if (frameOk) {
             BSScript__ISavePatcherInterface* unk = (BSScript__ISavePatcherInterface*)logger->GetSavePatcherInterface();

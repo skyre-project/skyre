@@ -623,7 +623,7 @@ NiGeometryData* NiGeometryData::Construct_140efb7e0(unsigned short vertexCount /
     this->normal = normalData;
     this->color = colorData;
     this->texture = texData;
-    BSReadWriteLock_ctor(&this->unk48);
+    BSReadWriteLock_ctor(&this->lock);
     this->unk50 = 0;
     this->additionalGeomData = 0;
     *(unsigned int*)&this->keepFlags = 0x10000;
@@ -660,7 +660,7 @@ NiGeometryData* NiGeometryData::Construct_140efb920() {
         this->normal = 0;
         this->color = 0;
         this->texture = 0;
-        BSReadWriteLock_ctor(&this->unk48);
+        BSReadWriteLock_ctor(&this->lock);
         this->unk50 = 0;
         this->additionalGeomData = 0;
         // 32-bit store covers keepFlags..unk63, so keep the raw width.

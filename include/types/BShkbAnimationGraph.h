@@ -80,9 +80,9 @@ struct BShkbAnimationGraph : public BSIRagdollDriver, public BSIntrusiveRefCount
     clib::BSTArray<BShkFloatController*> fadeControllers; // 178  BSTArray<BShkFloatController*>
     clib::BSTArray<void*> unk190;             // 190  BSTArray<void*>
     clib::BSTSmallArray<8> unk1A8;            // 1A8  BSTSmallArray<void*>
-    clib::BSTSmallArray<8> unk1C0;            // 1C0  BSTSmallArray<std::uint8_t>
+    clib::BSTSmallArray<8> stateTags;         // 1C0  BSTSmallArray<std::uint8_t>  // src: GUESS (confidence: medium) (records sorted by priority; the first one's tag is written to the iState variable)
     uint64_t unk1D8;                          // 1D8  std::uint64_t
-    uint32_t unk1E0;                          // 1E0  std::uint32_t
+    uint32_t stateTagCount;                   // 1E0  std::uint32_t  // src: GUESS (confidence: high) (binary search bound and size passed to insert and remove on the record array)
     unsigned char _pad_1E4[0x4];
     float interpolationTimeOffsets[2];        // 1E8
     clib::BSFixedString projectName;          // 1F0  BSFixedString
@@ -160,9 +160,9 @@ static_assert(offsetof(BShkbAnimationGraph, boneNodes) == 0x160, "BShkbAnimation
 static_assert(offsetof(BShkbAnimationGraph, fadeControllers) == 0x178, "BShkbAnimationGraph layout");
 static_assert(offsetof(BShkbAnimationGraph, unk190) == 0x190, "BShkbAnimationGraph layout");
 static_assert(offsetof(BShkbAnimationGraph, unk1A8) == 0x1A8, "BShkbAnimationGraph layout");
-static_assert(offsetof(BShkbAnimationGraph, unk1C0) == 0x1C0, "BShkbAnimationGraph layout");
+static_assert(offsetof(BShkbAnimationGraph, stateTags) == 0x1C0, "BShkbAnimationGraph layout");
 static_assert(offsetof(BShkbAnimationGraph, unk1D8) == 0x1D8, "BShkbAnimationGraph layout");
-static_assert(offsetof(BShkbAnimationGraph, unk1E0) == 0x1E0, "BShkbAnimationGraph layout");
+static_assert(offsetof(BShkbAnimationGraph, stateTagCount) == 0x1E0, "BShkbAnimationGraph layout");
 static_assert(offsetof(BShkbAnimationGraph, interpolationTimeOffsets) == 0x1E8, "BShkbAnimationGraph layout");
 static_assert(offsetof(BShkbAnimationGraph, projectName) == 0x1F0, "BShkbAnimationGraph layout");
 static_assert(offsetof(BShkbAnimationGraph, projectHandle) == 0x1F8, "BShkbAnimationGraph layout");

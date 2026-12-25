@@ -48,7 +48,7 @@ struct CellLoaderTask : public IOTask {
     int32_t x;                                // 30  std::int32_t
     int32_t y;                                // 34  std::int32_t
     uint32_t state;                           // 38  std::uint32_t
-    uint8_t unk3C;                            // 3C  std::uint8_t
+    uint8_t isQueuedByCell;                   // 3C  std::uint8_t  // src: GUESS (confidence: medium) (set when queued with a cell; Run, Cancel and PostProcess then use the cell, not x and y)
     uint8_t unk3D;                            // 3D  std::uint8_t
     unsigned char _pad_3E[0x2];
 
@@ -69,5 +69,5 @@ static_assert(offsetof(CellLoaderTask, cell) == 0x28, "CellLoaderTask layout");
 static_assert(offsetof(CellLoaderTask, x) == 0x30, "CellLoaderTask layout");
 static_assert(offsetof(CellLoaderTask, y) == 0x34, "CellLoaderTask layout");
 static_assert(offsetof(CellLoaderTask, state) == 0x38, "CellLoaderTask layout");
-static_assert(offsetof(CellLoaderTask, unk3C) == 0x3C, "CellLoaderTask layout");
+static_assert(offsetof(CellLoaderTask, isQueuedByCell) == 0x3C, "CellLoaderTask layout");
 static_assert(offsetof(CellLoaderTask, unk3D) == 0x3D, "CellLoaderTask layout");

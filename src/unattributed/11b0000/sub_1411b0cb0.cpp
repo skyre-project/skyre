@@ -29,7 +29,7 @@ struct Struct_1411b0cb0_node_a {
 }
 
 extern "C" Struct_1411b1340* sub_1411b0cb0(BSFreeBlockTreeNode* rootPtr /* src: GUESS (medium) */, unsigned long long key /* src: GUESS (medium) */) {
-    unsigned long long node = rootPtr->unk00;  // src: GUESS (medium)
+    unsigned long long node = rootPtr->rootNode;  // src: GUESS (medium)
     unsigned long long best = 0;  // src: GUESS (medium)
     unsigned long long bestDiff = 0xFFFFFFFFFFFFFFFFULL;  // src: GUESS (medium)
     unsigned long long fallback = 0;  // src: GUESS (low)

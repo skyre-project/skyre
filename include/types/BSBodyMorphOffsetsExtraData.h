@@ -93,9 +93,9 @@ struct BSBodyMorphOffsetsExtraData : public NiExtraData {
 
     // flat union member was: const BSBodyMorphOffsetsExtraData_vtbl* vtbl; // classhdr: vtable access
 
-    uint32_t unk18;                           // 18  std::uint32_t
+    uint32_t morphOffsetCount;                // 18  std::uint32_t  // src: GUESS (confidence: high) (read first and multiplied by 6 to size the offset buffer)
     unsigned char _pad_1C[0x4];
-    void* unk20;                              // 20
+    void* morphOffsets;                       // 20  // src: GUESS (confidence: high) (buffer of 6 bytes per entry, read from and written to the stream)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD long long LoadBinary_140fea960(NiStream* stream /* src: GUESS (medium) */); // sub_140fea960
@@ -110,5 +110,5 @@ static_assert(sizeof(BSBodyMorphOffsetsExtraData) == 0x28, "BSBodyMorphOffsetsEx
 static_assert(offsetof(BSBodyMorphOffsetsExtraData, _refCount) == 0x08, "BSBodyMorphOffsetsExtraData layout");
 static_assert(offsetof(BSBodyMorphOffsetsExtraData, unk0C) == 0x0C, "BSBodyMorphOffsetsExtraData layout");
 static_assert(offsetof(BSBodyMorphOffsetsExtraData, name) == 0x10, "BSBodyMorphOffsetsExtraData layout");
-static_assert(offsetof(BSBodyMorphOffsetsExtraData, unk18) == 0x18, "BSBodyMorphOffsetsExtraData layout");
-static_assert(offsetof(BSBodyMorphOffsetsExtraData, unk20) == 0x20, "BSBodyMorphOffsetsExtraData layout");
+static_assert(offsetof(BSBodyMorphOffsetsExtraData, morphOffsetCount) == 0x18, "BSBodyMorphOffsetsExtraData layout");
+static_assert(offsetof(BSBodyMorphOffsetsExtraData, morphOffsets) == 0x20, "BSBodyMorphOffsetsExtraData layout");

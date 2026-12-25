@@ -379,11 +379,11 @@ void* TESWorldSpace::CreateOffsetData(TESFile* apFile /* name src: FO4_PDB */) {
 
     unsigned int hash[2];
     BSCRC32_CRC_8Bytes(hash, (unsigned long long)cur);
-    Entry_1403130e0* table = (Entry_1403130e0*)this->unk1D0.entries;
+    Entry_1403130e0* table = (Entry_1403130e0*)this->offsetDataMap.entries;
     if (table) {
-        unsigned int mask = this->unk1D0.capacity - 1;
+        unsigned int mask = this->offsetDataMap.capacity - 1;
         Entry_1403130e0* e = &table[hash[0] & mask];
-        for (bool done = (e->next == nullptr); !done; done = (e == (Entry_1403130e0*)this->unk1D0.sentinel)) {
+        for (bool done = (e->next == nullptr); !done; done = (e == (Entry_1403130e0*)this->offsetDataMap.sentinel)) {
             if (e->key == (unsigned long long)cur) {
                 void** existing = (void**)e->val;
                 if (existing)
@@ -399,6 +399,6 @@ void* TESWorldSpace::CreateOffsetData(TESFile* apFile /* name src: FO4_PDB */) {
     v.p = node;
     Opaque_1403130e0_dummy* dummy = (Opaque_1403130e0_dummy*)node;
     typedef bool (*InsertFn)(Map*, const unsigned long long*, const Val*, void**);
-    ((InsertFn)(void*)BSTScatterTable_Insert_14060)((Map*)((char*)SCATTER_BODY(&this->unk1D0)), &key, &v, (void**)&dummy);
+    ((InsertFn)(void*)BSTScatterTable_Insert_14060)((Map*)((char*)SCATTER_BODY(&this->offsetDataMap)), &key, &v, (void**)&dummy);
     return node;
 }

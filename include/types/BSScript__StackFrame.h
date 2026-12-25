@@ -22,13 +22,13 @@ struct BSScript__StackFrame {
     SKD_METHOD void Clear();                            // sub_1414a1bf0
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    void* unk00;                             // 00
+    void* parentStack;                       // 00  // src: GUESS (confidence: high) (used as the owning stack whose memory pages are searched for this frame)
     unsigned char _pad_8[0x8];
     void* owningFunction;                    // 10  // src: FO4_PDB (confidence: high) (BSScript::StackFrame::pOwningFunction)
     void* owningObjectType;                  // 18  // src: FO4_PDB (confidence: medium) (BSScript::StackFrame::pOwningObjectType)
     uint32_t IP;                             // 20  // src: FO4_PDB (confidence: medium) (BSScript::StackFrame::uiIP)
     unsigned char _pad_24[0x14];
     uint32_t size;                           // 38  // src: FO4_PDB (confidence: medium) (BSScript::StackFrame::uiSize)
-    uint8_t unk3C;                           // 3C
+    uint8_t isResumable;                     // 3C  // src: GUESS (confidence: medium) (cleared when a saved function cannot be restored; resume requires it)
 };
-static_assert(offsetof(BSScript__StackFrame, unk3C) == 0x3C, "BSScript__StackFrame layout");
+static_assert(offsetof(BSScript__StackFrame, isResumable) == 0x3C, "BSScript__StackFrame layout");

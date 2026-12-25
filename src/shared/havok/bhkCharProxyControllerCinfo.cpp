@@ -39,8 +39,8 @@ bhkCharProxyControllerCinfo* bhkCharProxyControllerCinfo::Construct() {
     this->unkE8 = 0x3dcccccd;
     this->unk100 = 0;
     this->unk108 = 0;
-    this->unk110 = 0x3d4ccccd;
-    this->unk114 = 0x41200000;
+    this->keepDistance = 0x3d4ccccd;
+    this->contactAngleSensitivity = 0x41200000;
     this->unk118 = 4;
     this->unk11C = 0x41200000;
     this->unk120 = 0x7f7fffeeLL;
@@ -81,17 +81,17 @@ bhkCharProxyControllerCinfo* bhkCharProxyControllerCinfo::DeletingDtor(int flags
 // sub_141097200  name: bhkCharProxyControllerCinfo::GetKeepDistanceImpl  // src: FO4_PDB (order: between 1410970a0 and 141097260; same size, bytes nearly identical, several like it, taken in order, 2 direct neighbours paired; FO4 size 9, here 9)
 float bhkCharProxyControllerCinfo::GetKeepDistanceImpl_141097200() {
     SKD_FN(141097200);
-    return *(float*)&this->unk110;
+    return *(float*)&this->keepDistance;
 }
 
 // sub_141097210  name: bhkCharProxyControllerCinfo::GetContactAngleSensitivityImpl  // src: FO4_PDB (order: between 1410970a0 and 141097260; same size, bytes nearly identical, several like it, taken in order, 2 direct neighbours paired; FO4 size 9, here 9)
 float bhkCharProxyControllerCinfo::GetContactAngleSensitivityImpl_141097210() {
     SKD_FN(141097210);
-    return *(float*)&this->unk114;
+    return *(float*)&this->contactAngleSensitivity;
 }
 
 // sub_141097220  name: bhkCharProxyControllerCinfo::SetContactAngleSensitivityImpl  // src: FO4_PDB (order: between 1410970a0 and 141097260; same size, bytes nearly identical, no other candidate close, 1 direct neighbour paired; FO4 size 9, here 9)
 void bhkCharProxyControllerCinfo::SetContactAngleSensitivityImpl_141097220(float b) {
     SKD_FN(141097220);
-    *(float*)&this->unk114 = b;
+    *(float*)&this->contactAngleSensitivity = b;
 }

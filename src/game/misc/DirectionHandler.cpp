@@ -65,7 +65,7 @@ DirectionHandler* DirectionHandler::DeletingDtor(char flags /* src: GUESS (mediu
 bool DirectionHandler::ProcessDirectionalButtonEvent(ButtonEvent* event__p /* src: GUESS (medium) */) {
     ButtonEvent* event = event__p;
     SKD_FN(140960e50);
-    if (!this->unk29) {
+    if (!this->isBlockedUntilRelease) {
         int state = 0;  // src: GUESS (medium) (action state passed to ::sub_140961f70)
         int key = 0;  // src: GUESS (medium) (directional key code)
         // The global table pointer is reloaded before each compare, matching the retail code.

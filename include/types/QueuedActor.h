@@ -58,8 +58,8 @@ struct QueuedActor : public QueuedReference {
 
     // flat union member was: const QueuedActor_vtbl* vtbl;                 // classhdr: vtable access
 
-    void* unk2E0;                             // 2E0
-    void* unk2E8;                             // 2E8
+    void* queuedHead;                         // 2E0  // src: GUESS (confidence: medium) (QueueModels queues a head task into it; AttachHeadParts attaches from it)
+    void* queuedHelmet;                       // 2E8  // src: GUESS (confidence: medium) (filled by QueueBipedParts and given to QueuedHelmet::PostProcess)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD QueuedActor* sub_140198630(unsigned* ahRef /* name src: FO4_PDB */, unsigned aePriority /* name src: FO4_PDB */); // sub_140198630
@@ -90,11 +90,11 @@ static_assert(offsetof(QueuedActor, artObject) == 0x78, "QueuedActor layout");
 static_assert(offsetof(QueuedActor, unk80) == 0x80, "QueuedActor layout");
 static_assert(offsetof(QueuedActor, baseModelIndex) == 0x88, "QueuedActor layout");
 static_assert(offsetof(QueuedActor, projectToLoadA) == 0x90, "QueuedActor layout");
-static_assert(offsetof(QueuedActor, unk198) == 0x198, "QueuedActor layout");
-static_assert(offsetof(QueuedActor, unk1A0) == 0x1A0, "QueuedActor layout");
+static_assert(offsetof(QueuedActor, animationProjectPath) == 0x198, "QueuedActor layout");
+static_assert(offsetof(QueuedActor, animationProjectPathLength) == 0x1A0, "QueuedActor layout");
 static_assert(offsetof(QueuedActor, refHandle) == 0x2C0, "QueuedActor layout");
 static_assert(offsetof(QueuedActor, cloned3D) == 0x2C8, "QueuedActor layout");
 static_assert(offsetof(QueuedActor, attachDistant3DTask) == 0x2D0, "QueuedActor layout");
 static_assert(offsetof(QueuedActor, queuedAnimations) == 0x2D8, "QueuedActor layout");
-static_assert(offsetof(QueuedActor, unk2E0) == 0x2E0, "QueuedActor layout");
-static_assert(offsetof(QueuedActor, unk2E8) == 0x2E8, "QueuedActor layout");
+static_assert(offsetof(QueuedActor, queuedHead) == 0x2E0, "QueuedActor layout");
+static_assert(offsetof(QueuedActor, queuedHelmet) == 0x2E8, "QueuedActor layout");

@@ -43,7 +43,7 @@ struct PathingLockData : public BSPathingLockData {
 
     uint32_t actorHandle;                     // 10  std::uint32_t  // src: FO4_PDB +0x10 (old: unk10)
     unsigned char _pad_14[0x4];
-    uint64_t unk18;                           // 18  std::uint64_t
+    uint64_t actorLockData;                   // 18  std::uint64_t  // src: GUESS (confidence: high) (built by the ActorLockData constructor and assigned with ActorLockData_assign)
     unsigned char _pad_20[0x20];
     uint8_t respectMinUse;                    // 40  std::uint8_t  // src: FO4_PDB +0x40 (old: unk40)
     unsigned char _pad_41[0x7];
@@ -66,5 +66,5 @@ struct PathingLockData : public BSPathingLockData {
 static_assert(sizeof(PathingLockData) == 0x48, "PathingLockData layout");
 static_assert(offsetof(PathingLockData, _refCount) == 0x08, "PathingLockData layout");
 static_assert(offsetof(PathingLockData, actorHandle) == 0x10, "PathingLockData layout");
-static_assert(offsetof(PathingLockData, unk18) == 0x18, "PathingLockData layout");
+static_assert(offsetof(PathingLockData, actorLockData) == 0x18, "PathingLockData layout");
 static_assert(offsetof(PathingLockData, respectMinUse) == 0x40, "PathingLockData layout");

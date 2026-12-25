@@ -84,7 +84,7 @@ float MovementParametersFixed::GetScaledSpeedForTarget() {
     float result = kFloat_1_copy10;  // src: GUESS (medium)
     Actor* target = 0;  // src: GUESS (medium)
     // +0x24 is padding in the inferred layout, so the handle is read as a raw offset.
-    BSPointerHandleManagerInterface_GetSmartPointer_676c0((unsigned*)&this->unk24[0], (char**)&target);
+    BSPointerHandleManagerInterface_GetSmartPointer_676c0((unsigned*)&this->actorHandle[0], (char**)&target);
     RefHold g;
     g.p = (char*)target;
     if (target)
@@ -99,11 +99,11 @@ float MovementParametersFixed::GetSpeedScaleForTarget() {
     RefRelease g;  // src: GUESS (medium) RAII guard releasing the looked-up ref
     g.refObj = nullptr;
     Actor* obj = nullptr;  // src: GUESS (medium) actor resolved from the handle at this+0x24
-    BSPointerHandleManagerInterface_GetSmartPointer_676c0((unsigned*)&this->unk24[0], (char**)&obj);
+    BSPointerHandleManagerInterface_GetSmartPointer_676c0((unsigned*)&this->actorHandle[0], (char**)&obj);
     g.refObj = (char*)obj;
     float r = 1.0f;  // src: GUESS (high) default result when lookup fails
     if (obj)
-        r = IMovementState_NormalizeAcceleration(&static_cast<ActorState&>(*obj), this->unk14);  // src: COMMONLIB (ActorState base at +0xC0)
+        r = IMovementState_NormalizeAcceleration(&static_cast<ActorState&>(*obj), this->acceleration);  // src: COMMONLIB (ActorState base at +0xC0)
     return r;
 }
 
@@ -113,10 +113,10 @@ float MovementParametersFixed::GetSpeedMultiplier() {
     SKD_FN(14078f680);
     float result = kFloat_1_copy10;  // src: GUESS (medium)
     char* resolved = 0;  // src: GUESS (medium)
-    BSPointerHandleManagerInterface_GetSmartPointer_676c0((unsigned*)&this->unk24[0], &resolved);
+    BSPointerHandleManagerInterface_GetSmartPointer_676c0((unsigned*)&this->actorHandle[0], &resolved);
     Struct_14078f680_ref* ref = (Struct_14078f680_ref*)resolved;  // src: GUESS (medium)
     if (ref)
-        result = IMovementState_NormalizeAcceleration(&ref->unkC0, this->unk18);
+        result = IMovementState_NormalizeAcceleration(&ref->unkC0, this->deceleration);
     if (ref) {
         // release the ref; free via vtable slot 1 when the count drops to zero
         long old = _InterlockedExchangeAdd((volatile long*)&ref->unk28, -1);  // src: GUESS (low)
@@ -127,17 +127,17 @@ float MovementParametersFixed::GetSpeedMultiplier() {
 }
 
 // sub_14078f710  name: MovementParametersFixed::GetMaxRotationSpeed  // src: LE_MAP (?GetMaxRotationSpeed@MovementParametersFixed@@UBEMXZ, matched by vtable slot 0x5 of MovementParametersFixed)
-// Float getter: resolves object via sub_1402676c0 (BSPointerHandle::get), returns sub_1411d6b30(obj+0xC0, self->unk1C) or 1.0f, releasing obj refcount.
+// Float getter: resolves object via sub_1402676c0 (BSPointerHandle::get), returns sub_1411d6b30(obj+0xC0, self->maxRotationSpeed) or 1.0f, releasing obj refcount.
 float MovementParametersFixed::GetMaxRotationSpeed_14078f710() {
     SKD_FN(14078f710);
     RefGuard g;  // src: GUESS (high)
     float result = kFloat_1_copy10;  // src: GUESS (high) - default 1.0f when the handle does not resolve
     Actor* resolved = 0;  // src: GUESS (medium)
-    BSPointerHandleManagerInterface_GetSmartPointer_676c0((unsigned*)&this->unk24[0], (char**)&resolved);
+    BSPointerHandleManagerInterface_GetSmartPointer_676c0((unsigned*)&this->actorHandle[0], (char**)&resolved);
     Actor* obj = resolved;  // src: GUESS (medium)
     g.p = (char*)obj;
     if (obj) {
-        float f = this->unk1C;  // src: GUESS (medium)
+        float f = this->maxRotationSpeed;  // src: GUESS (medium)
         result = IMovementState_NormalizeRotationSpeed(&static_cast<ActorState&>(*obj), f);  // src: COMMONLIB (ActorState base at +0xC0)
     }
     return result;
@@ -149,7 +149,7 @@ float MovementParametersFixed::GetAngleAcceleration_14078f7a0() {
     SKD_FN(14078f7a0);
     float speedMultiplier = 1.0f;  // src: GUESS (medium) -- default when no object is resolved
     Actor* obj = 0;  // src: GUESS (medium) -- ref-counted actor fetched via handle at +0x24
-    BSPointerHandleManagerInterface_GetSmartPointer_676c0((unsigned*)&this->unk24[0], (char**)&obj);
+    BSPointerHandleManagerInterface_GetSmartPointer_676c0((unsigned*)&this->actorHandle[0], (char**)&obj);
     RefRel g;  // src: GUESS (low) -- scope guard that releases the object ref
     g.p = (char*)obj;
     if (obj) {
@@ -174,9 +174,9 @@ long long MovementParametersFixed::Write(BSPathingStreamWrite* target /* src: FO
     SKD_FN(14078f860);
     void** obj = (void**)target;  // src: GUESS (medium)  // target's class is not in the headers, so its vtable is read by offset
     (*(void (**)(void*, float))((char*)*obj + 8))(obj, this->maxSpeed);
-    (*(void (**)(void*, float))((char*)*obj + 8))(obj, this->unk14);
-    (*(void (**)(void*, float))((char*)*obj + 8))(obj, this->unk18);
-    (*(void (**)(void*, float))((char*)*obj + 8))(obj, this->unk1C);
+    (*(void (**)(void*, float))((char*)*obj + 8))(obj, this->acceleration);
+    (*(void (**)(void*, float))((char*)*obj + 8))(obj, this->deceleration);
+    (*(void (**)(void*, float))((char*)*obj + 8))(obj, this->maxRotationSpeed);
     return (*(long long (**)(void*, float))((char*)*obj + 8))(obj, this->angleAcceleration);
 }
 
@@ -188,9 +188,9 @@ __int64 MovementParametersFixed::Read(void** archive /* src: GUESS (medium) */) 
     typedef __int64 (*VFnR)(void*, void*);
     // archive's vtable slot 1 is called with each field's address; the last call's result is returned.
     (*(VFnV*)((char*)*archive + 8))(archive, &this->maxSpeed);
-    (*(VFnV*)((char*)*archive + 8))(archive, &this->unk14);
-    (*(VFnV*)((char*)*archive + 8))(archive, &this->unk18);
-    (*(VFnV*)((char*)*archive + 8))(archive, &this->unk1C);
+    (*(VFnV*)((char*)*archive + 8))(archive, &this->acceleration);
+    (*(VFnV*)((char*)*archive + 8))(archive, &this->deceleration);
+    (*(VFnV*)((char*)*archive + 8))(archive, &this->maxRotationSpeed);
     return (*(VFnR*)((char*)*archive + 8))(archive, &this->angleAcceleration);
 }
 

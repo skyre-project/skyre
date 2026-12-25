@@ -859,8 +859,8 @@ void Pathing::FindClosePoint(PathingQueryObject** queryPoint /* src: GUESS (low)
 
     void* rng = GetSharedRandomGenerator();  // src: GUESS (high)
     unsigned int angleRand = BSRandom_UnsignedInt(rng, 0xffffffffu);  // src: GUESS (medium)
-    float rangeHi = ((PathingQueryObject*)(*queryPoint))->unk134;  // src: GUESS (medium)
-    float radius = ((PathingQueryObject*)(*queryPoint))->unk130;  // src: GUESS (low)
+    float rangeHi = ((PathingQueryObject*)(*queryPoint))->maxDistance;  // src: GUESS (medium)
+    float radius = ((PathingQueryObject*)(*queryPoint))->minDistance;  // src: GUESS (low)
     rng = GetSharedRandomGenerator();
     unsigned int radiusRand = BSRandom_UnsignedInt(rng, 0xffffffffu);  // src: GUESS (medium)
     radius = (float)radiusRand * 2.3283064e-10f * (rangeHi - radius) + radius;
@@ -911,7 +911,7 @@ unsigned char Pathing::FindClosePointViaNavMesh(PathingQueryObject** managerHand
             InitScrap(second, 0x18);
             if (NavMeshSearchClosePoint_BuildNodePath((long long)objBuf, (long long*)managerHandle, (long long)&start, (long long)&visited, (long long)&second)) {
                 PathingQueryObject* m = *managerHandle;  // src: GUESS (medium) (manager reloaded after search)
-                if (m->unk139) {
+                if (m->useGoalPoint) {
                     if ((m->unk82 & 2) == 0) {
                         queryPoint[0] = m->flags;
                         queryPoint[1] = m->unk5C;

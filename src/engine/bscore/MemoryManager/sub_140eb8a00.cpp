@@ -23,7 +23,7 @@ extern "C" char* sub_140eb8a00(BSArchiveFile* self, Opaque_140eb8a00_key* key /*
         unsigned long long folderSlot = folderIndex;  // src: GUESS (medium)
         if (Archive_FindFileInDirectory(self, folderIndex, hash, &fileIndex, path, 1)) {
             // 0x18-byte folder entries at self+0x1B8 table; 0x10-byte file records
-            return ((Struct_140eb8a00_unk1B8_el*)self->unk1B8)[folderSlot].unk10 + 0x10 * fileIndex;
+            return ((Struct_140eb8a00_unk1B8_el*)self->directoryEntries)[folderSlot].unk10 + 0x10 * fileIndex;
         }
     }
     return 0;

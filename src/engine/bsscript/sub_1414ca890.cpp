@@ -15,7 +15,7 @@ extern "C" BTreeNode* sub_1414ca890(Struct_1414ca890* pool /* src: GUESS (low) *
     }
     BSScriptBTreeNode* newNode = (BSScriptBTreeNode*)((char* (*)(char*, char*))AllocateFromScrapHeap)((char*)pool, (char*)0x80);  // src: GUESS (medium) allocated node
     *(unsigned int*)&pool->unk0C += 6;
-    newNode->unk30 = 0;
+    newNode->next = 0;
     newNode->entryCount = 0;
     return (BTreeNode*)newNode;  // src: GUESS (low)
 }

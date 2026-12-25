@@ -32,7 +32,7 @@ extern "C" long long sub_14098dd00(char flagInv /* src: GUESS (low) */, char fla
     FaderData* record = (FaderData*)BSTCreateFactoryManager_BSFixedString_IUIMessageData_16_Create(&g_pInterfaceStrings->faderData);  // src: GUESS (medium)
     *(char*)&record->isFadingOut = flagInv ^ 1;
     *(char*)&record->isBlack = flagB;
-    *(char*)&record->unk26 = flagD;
+    *(char*)&record->keepsMenuOpen = flagD;
     record->fadeDuration = value20;
     record->minDuration = value1c;
     // submit the filled record (SendConditionalMenuMessage)

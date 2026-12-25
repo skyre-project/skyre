@@ -466,10 +466,10 @@ void CombatBehaviorChase::Enter() {
 
         CombatTrackTargetAimController* mem4 = (CombatTrackTargetAimController*)MMAlloc(0x50);  // src: GUESS (medium)
         RefObject* obj4 = mem4 ? (RefObject*)mem4->Construct((CombatController*)state3, 2, fCombatCloseRangeTrackTargetDistance, 0) : nullptr;  // src: GUESS (medium)
-        AssignRef(&*(RefObject**)&this->unk18, obj4);
+        AssignRef(&*(RefObject**)&this->aimController, obj4);
 
         // Kick the controller at vtable slot 8.
-        ((void (*)(void*))(*(const CombatAimController_vtbl**)(*(RefObject**)&this->unk18))->Update)(*(RefObject**)&this->unk18);
+        ((void (*)(void*))(*(const CombatAimController_vtbl**)(*(RefObject**)&this->aimController))->Update)(*(RefObject**)&this->aimController);
     }
 }
 
@@ -566,7 +566,7 @@ void CombatBehaviorChase::SaveGame(BGSSaveGameBuffer* stream /* src: GUESS (medi
     SKD_FN(140898370);
     CombatBehaviorChase* subobjects /* src: GUESS (medium) */ = this;
     CombatObject_Save(stream, subobjects->unk00);
-    CombatObject_Save(stream, subobjects->unk18);
+    CombatObject_Save(stream, subobjects->aimController);
     CombatObject_Save(stream, subobjects->targetLocationSearch);
     CombatObject_Save(stream, subobjects->targetLocationSearchResult);
 }

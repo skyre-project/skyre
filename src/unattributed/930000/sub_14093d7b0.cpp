@@ -35,7 +35,7 @@ extern "C" Inventory3DManager* sub_14093d7b0(Inventory3DManager* self) {
     // Embedded BaseExtraList at +0x40.
     ExtraDataList_ctor(&self->originalExtra);
     self->loadedModels.unk00 = 0x80000000u;
-    BSTArrayBase_ctor(&self->unk148);
+    BSTArrayBase_ctor(&self->loadedModelCount);
     *(unsigned long long*)&self->zoomDistance = 0;
     self->loadTask = 0;
     *(unsigned short*)&self->enableUserInput = 0x101;

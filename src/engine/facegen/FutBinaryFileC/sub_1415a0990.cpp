@@ -7,6 +7,6 @@ extern "C" char desc_141b58020[];
 extern "C" void std_string_assign_0d1b0(void* s, void* d, unsigned long long);  // 14010d1b0
 extern "C" void sub_1415a0990(FutBinaryFileC* self) {
     if (self->fptr != 0) fclose(self->fptr);
-    std_string_assign_0d1b0(&self->unk08, desc_141b58020, 0);
+    std_string_assign_0d1b0(&self->fileName, desc_141b58020, 0);
     self->fptr = 0;
 }

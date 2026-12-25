@@ -492,7 +492,7 @@ BSEffectShaderProperty* BSEffectShaderProperty::Construct_141529a00() {
     } catch (...) { throw; }
     (*(void**)this) = vtbl_141b40608;
     this->unk88 = nullptr;
-    this->unk90 = 0;
+    this->shadowMapRenderPassList = 0;
     this->unk98 = 0;
     // SetMaterial(this, DAT_1434866e0, 0) -- sub_1414e8000 is BSShaderProperty::SetMaterial
     this->SetMaterial((BSShaderMaterial*)BSEffectShaderMaterial_pEffectDefault, 0);
@@ -509,7 +509,7 @@ BSEffectShaderProperty* BSEffectShaderProperty::Construct_141529a00() {
 void** BSEffectShaderProperty::Destruct() {
     SKD_FN(141529a80);
     (*(void**)this) = BSEffectShaderProperty_vftable;
-    BSShaderProperty_RenderPassArray_Clear((s64*)&this->unk90);
+    BSShaderProperty_RenderPassArray_Clear((s64*)&this->shadowMapRenderPassList);
     BSShaderLightData* holder = (BSShaderLightData*)this->lightData;  // src: GUESS (medium) holder at +0x70, first qword is its vtable
     if (holder) {
         if (holder->lightList) {
@@ -521,7 +521,7 @@ void** BSEffectShaderProperty::Destruct() {
         operator_delete_sized(holder, 0x28);
         this->lightData = nullptr;
     }
-    BSShaderProperty_RenderPassArray_Clear((s64*)&this->unk90);
+    BSShaderProperty_RenderPassArray_Clear((s64*)&this->shadowMapRenderPassList);
     return (void**)this->DestroyMembers();  // base class destructor tail call
 }
 
@@ -770,7 +770,7 @@ BSEffectShaderProperty* BSEffectShaderProperty::DeletingDtor(char deleteFlags /*
     SKD_FN(14152acd0);
     (*(void**)this) = BSEffectShaderProperty_vftable;
     // ClearRenderPassList on the 0x90 member (known name: BSShaderProperty::ClearRenderPassList)
-    BSShaderProperty_RenderPassArray_Clear((s64*)&this->unk90);  // src: GUESS (low)
+    BSShaderProperty_RenderPassArray_Clear((s64*)&this->shadowMapRenderPassList);  // src: GUESS (low)
     BSShaderLightData* lightData = (BSShaderLightData*)this->lightData;  // src: GUESS (low)
     if (lightData) {
         if (lightData->lightList) {
@@ -783,7 +783,7 @@ BSEffectShaderProperty* BSEffectShaderProperty::DeletingDtor(char deleteFlags /*
         this->lightData = 0;
     }
     // second clear after the light data is released (known name: BSShaderProperty::ClearRenderPassList)
-    BSShaderProperty_RenderPassArray_Clear((s64*)&this->unk90);  // src: GUESS (low)
+    BSShaderProperty_RenderPassArray_Clear((s64*)&this->shadowMapRenderPassList);  // src: GUESS (low)
     // BSShaderProperty::DestroyMembers (known name)
     this->DestroyMembers();  // src: GUESS (low)
     if (deleteFlags & 1)

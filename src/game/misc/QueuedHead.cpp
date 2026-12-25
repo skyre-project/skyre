@@ -186,7 +186,7 @@ QueuedHead* QueuedHead::Construct(unsigned int* srcValue /* src: GUESS (low) */,
     // 0x38 falls inside the untyped _pad_38 block, so it stays a raw offset
     this->refHandle = *srcValue;
     this->faceGenNiNode = nullptr;
-    this->unk48 = nullptr;
+    this->faceGenGeomEntry = nullptr;
     return this;
 }
 
@@ -202,7 +202,7 @@ unsigned QueuedHead::Run_140197ef0() {
     if (g.p)
         child = (TESNPC*)((Struct_140197ef0_p*)g.p)->unk40;
     if (child)
-        TESNPC_InitHead((char*)child, (void**)&this->faceGenNiNode, &this->unk48);
+        TESNPC_InitHead((char*)child, (void**)&this->faceGenNiNode, &this->faceGenGeomEntry);
     return tag.old;
 }
 
@@ -252,7 +252,7 @@ int QueuedHead::QueueMe() {
                 args[0] = 0;
                 args[1] = 3;
                 args[2] = 0x1000100;
-                result = BSModelDB_Request(source, &this->unk48, args, (unsigned char)((int)this->unk10 >> 16));
+                result = BSModelDB_Request(source, &this->faceGenGeomEntry, args, (unsigned char)((int)this->unk10 >> 16));
             }
         }
     }
@@ -272,7 +272,7 @@ QueuedHead* QueuedHead::DeletingDtor(unsigned int flags) {
     SKD_FN(14019c060);
     {
         BaseGuard bg((void**)this);  // src: GUESS (medium) RAII release of base sub-object on scope exit
-        Struct_14019c060_item* item = (Struct_14019c060_item*)this->unk48;  // src: GUESS (medium) task object still pending in unk48
+        Struct_14019c060_item* item = (Struct_14019c060_item*)this->faceGenGeomEntry;  // src: GUESS (medium) task object still pending in faceGenGeomEntry
         if (item) {
             Struct_14019c060_mgr* mgr = (Struct_14019c060_mgr*)BSResource_EntryDB_BSModelDB_D_pInstance;  // src: GUESS (medium) global manager singleton
             long cur = item->unk0C;  // src: GUESS (medium) task state word

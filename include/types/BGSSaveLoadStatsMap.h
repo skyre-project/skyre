@@ -41,12 +41,12 @@ struct BGSSaveLoadStatsMap : public NiTMap {
 
     // flat union member was: const BGSSaveLoadStatsMap_vtbl* vtbl;         // classhdr: vtable access
 
-    uint32_t unk08;                           // 08  std::uint32_t
+    uint32_t bucketCount;                     // 08  std::uint32_t  // src: GUESS (confidence: high) (number of hash buckets, 37 at start, used as the loop bound over the table)
     unsigned char _pad_C[0x4];
-    void* unk10;                              // 10
-    int32_t unk18;                            // 18  std::int32_t
+    void* buckets;                            // 10  // src: GUESS (confidence: high) (allocated and zeroed hash bucket table walked by the map)
+    int32_t itemCount;                        // 18  std::int32_t  // src: GUESS (confidence: high) (zeroed by the constructor and by RemoveAll after all items are deleted)
     unsigned char _pad_1C[0x4];
-    int64_t unk20;                            // 20  std::int64_t
+    int64_t miscStats;                        // 20  std::int64_t  // src: GUESS (confidence: high) (head of the list written by OutputStats under Misc Stats)
     int64_t unk28;                            // 28  std::int64_t
     void* file;                               // 30  // src: FO4_PDB +0x30 (old: unk30)
     int32_t outputStats;                      // 38  std::int32_t  // src: FO4_PDB (confidence: medium) BGSSaveLoadStatsMap::uiOutputStats (old: unk38)
@@ -69,10 +69,10 @@ struct BGSSaveLoadStatsMap : public NiTMap {
 };
 
 static_assert(sizeof(BGSSaveLoadStatsMap) == 0x40, "BGSSaveLoadStatsMap layout");
-static_assert(offsetof(BGSSaveLoadStatsMap, unk08) == 0x08, "BGSSaveLoadStatsMap layout");
-static_assert(offsetof(BGSSaveLoadStatsMap, unk10) == 0x10, "BGSSaveLoadStatsMap layout");
-static_assert(offsetof(BGSSaveLoadStatsMap, unk18) == 0x18, "BGSSaveLoadStatsMap layout");
-static_assert(offsetof(BGSSaveLoadStatsMap, unk20) == 0x20, "BGSSaveLoadStatsMap layout");
+static_assert(offsetof(BGSSaveLoadStatsMap, bucketCount) == 0x08, "BGSSaveLoadStatsMap layout");
+static_assert(offsetof(BGSSaveLoadStatsMap, buckets) == 0x10, "BGSSaveLoadStatsMap layout");
+static_assert(offsetof(BGSSaveLoadStatsMap, itemCount) == 0x18, "BGSSaveLoadStatsMap layout");
+static_assert(offsetof(BGSSaveLoadStatsMap, miscStats) == 0x20, "BGSSaveLoadStatsMap layout");
 static_assert(offsetof(BGSSaveLoadStatsMap, unk28) == 0x28, "BGSSaveLoadStatsMap layout");
 static_assert(offsetof(BGSSaveLoadStatsMap, file) == 0x30, "BGSSaveLoadStatsMap layout");
 static_assert(offsetof(BGSSaveLoadStatsMap, outputStats) == 0x38, "BGSSaveLoadStatsMap layout");

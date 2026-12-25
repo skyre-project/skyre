@@ -388,7 +388,7 @@ unsigned int* Projectile::Launch(char* data_) {
     Projectile* const projectile = made.p;
     if (projectile) {
         const bool isPlayers = data.shooter && data.shooter == (TESObjectREFR*)TESObjectREFR_pPlayerRefr;
-        projectile->spreadAngles = *(const uint64_t*)&data.unk60;  // two floats
+        projectile->spreadAngles = *(const uint64_t*)&data.spreadAngles;  // two floats
         SetFlag(projectile, kNoDamageOutsideCombat, data.noDamageOutsideCombat);
         SetFlag(projectile, kAddedVisualEffectOnGround, false);
         if (isPlayers) SetFlag(projectile, kAutoAim, data.autoAim);

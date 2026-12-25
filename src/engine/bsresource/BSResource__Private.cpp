@@ -40,7 +40,7 @@ void BSResource__Private::RegisterDefaultLocations() {
         gameRoots = BSResource_DefaultLocationData_ctor((BSResource___A0xaea03715__DefaultLocationData*)g_BSResource_DefaultLocationData);
         BSTSingletonSDMBase_QInstancePtr_pinstanceS_4 = gameRoots;
     }
-    BSResource_RegisterLocation_ce470(gameRoots->unk10, 0x100);
+    BSResource_RegisterLocation_ce470(gameRoots->exeDirectoryLocation, 0x100);
     BSResource_RegisterLocation_ce470(((Struct_140ed79f0_DAT_14331c370*)BSTSingletonSDMBase_QInstancePtr_pinstanceS_4)->unk18, 0x100);
 }
 

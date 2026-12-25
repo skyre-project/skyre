@@ -224,10 +224,10 @@ void CombatBehavior::ResolveChildThread() {
     char** threadSlot = (char**)&tlsBlock->unk6A0;  // src: GUESS (medium) slot holding the current thread object
     // index is the result of the lookup on the thread object's +0x138 field; -1 means not found
     int index = ConditionalChildSelector_SelectChild(((Struct_1408aff80_self*)self)->unk01, (const CombatBehaviorTreeNode*)*(char**)(*threadSlot + 0x138), -1);  // src: GUESS (medium)
-    self->unk10 = index;
+    self->selectedChildIndex = index;
     if (index != -1) {
         // known name: sub_14086d770 = CombatBehavior::CreateChildThread
-        self->unk08 = CombatBehavior_CreateChildThread(self, index, true);
+        self->childThread = CombatBehavior_CreateChildThread(self, index, true);
         return;
     }
     Opaque_1408aff80_thread* thread = (Opaque_1408aff80_thread*)*threadSlot;  // src: GUESS (medium) thread object used for cleanup

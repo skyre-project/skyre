@@ -54,7 +54,7 @@ struct BGSPackageDataBool : public BGSNamedPackageData {
 
     // flat union member was: const BGSPackageDataBool_vtbl* vtbl;          // classhdr: vtable access
 
-    clib::BSFixedString unk08;                // 08  BSFixedString
+    clib::BSFixedString nameAndValue;         // 08  BSFixedString  // src: GUESS (confidence: medium) (name string whose bit 1 holds the bool that Load, SaveGame and LoadGame handle)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD unsigned long long Copy(BGSPackageDataBool* apSource /* name src: FO4_PDB */);     // sub_14044d7e0
@@ -67,4 +67,4 @@ struct BGSPackageDataBool : public BGSNamedPackageData {
 };
 
 static_assert(sizeof(BGSPackageDataBool) == 0x10, "BGSPackageDataBool layout");
-static_assert(offsetof(BGSPackageDataBool, unk08) == 0x08, "BGSPackageDataBool layout");
+static_assert(offsetof(BGSPackageDataBool, nameAndValue) == 0x08, "BGSPackageDataBool layout");

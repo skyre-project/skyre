@@ -48,12 +48,12 @@ unsigned SkyrimScript___A0x967a6c5b__FindAttachedObjectFunctor::sub_1409c0a40(ch
         held = first;
         for (;;) {
             // Stop once a match has already been stored.
-            if (this->unk10 != nullptr)
+            if (this->foundObject != nullptr)
                 break;
-            if (cur->unk08 == (char*)(*(void**)&this->unk08)) {
+            if (cur->unk08 == (char*)(*(void**)&this->scriptTypeName)) {
                 if (chain) {
                     BSScript_Object_IncRef((BSScript__Object*)chain);
-                    this->unk10 = chain;
+                    this->foundObject = chain;
                 }
             } else {
                 char* next = cur->unk10;  // src: GUESS (medium)  successor node
@@ -77,7 +77,7 @@ unsigned SkyrimScript___A0x967a6c5b__FindAttachedObjectFunctor::sub_1409c0a40(ch
                 break;
         }
     }
-    unsigned result = (this->unk10 == nullptr);  // src: GUESS (medium)  true when no match stored
+    unsigned result = (this->foundObject == nullptr);  // src: GUESS (medium)  true when no match stored
     if (cur) {
         // Drop the reference still held on the final node.
         if (_InterlockedExchangeAdd((volatile long*)cur, -1) == 1) {
@@ -92,8 +92,8 @@ unsigned SkyrimScript___A0x967a6c5b__FindAttachedObjectFunctor::sub_1409c0a40(ch
 // sub_1409c0bb0: calls init helpers on a1 (+0x10, +0x8, a1), optional release if (a2&1), returns a1.
 SkyrimScript___A0x967a6c5b__FindAttachedObjectFunctor* SkyrimScript___A0x967a6c5b__FindAttachedObjectFunctor::Destruct_1409c0bb0(char flags /* src: GUESS (low) */) {
     SKD_FN(1409c0bb0);
-    BSScript_Object_ReleaseHeld(&this->unk10);  // releases the held reference at +0x10 (BSScript::Object::ReleaseHeld)
-    BSFixedString_Release(&this->unk08);  // BSFixedString::Release on +0x8
+    BSScript_Object_ReleaseHeld(&this->foundObject);  // releases the held reference at +0x10 (BSScript::Object::ReleaseHeld)
+    BSFixedString_Release(&this->scriptTypeName);  // BSFixedString::Release on +0x8
     BSScript_IForEachScriptObjectFunctor_dtor(this);  // src: GUESS (low)
     // bit 0 of flags requests the extra release call with 0x18
     if ((flags & 1) != 0)

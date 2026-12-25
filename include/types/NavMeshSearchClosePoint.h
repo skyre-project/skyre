@@ -44,12 +44,12 @@ struct NavMeshSearchClosePoint : public AStarSearch {
     unsigned char _pad_198[0x4];
     uint32_t unk19C;                          // 19C  std::uint32_t
     unsigned char _pad_1A0[0x4];
-    float unk1A4;                             // 1A4
+    float targetPoint;                        // 1A4  // src: GUESS (confidence: medium) (triangle worth falls off with distance from this point within the search radius)
     float unk1A8;                             // 1A8
     float unk1AC;                             // 1AC
     float unk1B0;                             // 1B0
     unsigned char _pad_1B4[0x4];
-    void* unk1B8;                             // 1B8
+    void* pathSearchContext;                  // 1B8  // src: GUESS (confidence: medium) (passed to PathSearchContext_ValidateEdgeAndApplyCost for every edge)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD NavMeshSearchClosePoint* Construct();           // sub_1404e77c0
@@ -92,8 +92,8 @@ static_assert(offsetof(NavMeshSearchClosePoint, unk188) == 0x188, "NavMeshSearch
 static_assert(offsetof(NavMeshSearchClosePoint, unk18C) == 0x18C, "NavMeshSearchClosePoint layout");
 static_assert(offsetof(NavMeshSearchClosePoint, unk194) == 0x194, "NavMeshSearchClosePoint layout");
 static_assert(offsetof(NavMeshSearchClosePoint, unk19C) == 0x19C, "NavMeshSearchClosePoint layout");
-static_assert(offsetof(NavMeshSearchClosePoint, unk1A4) == 0x1A4, "NavMeshSearchClosePoint layout");
+static_assert(offsetof(NavMeshSearchClosePoint, targetPoint) == 0x1A4, "NavMeshSearchClosePoint layout");
 static_assert(offsetof(NavMeshSearchClosePoint, unk1A8) == 0x1A8, "NavMeshSearchClosePoint layout");
 static_assert(offsetof(NavMeshSearchClosePoint, unk1AC) == 0x1AC, "NavMeshSearchClosePoint layout");
 static_assert(offsetof(NavMeshSearchClosePoint, unk1B0) == 0x1B0, "NavMeshSearchClosePoint layout");
-static_assert(offsetof(NavMeshSearchClosePoint, unk1B8) == 0x1B8, "NavMeshSearchClosePoint layout");
+static_assert(offsetof(NavMeshSearchClosePoint, pathSearchContext) == 0x1B8, "NavMeshSearchClosePoint layout");

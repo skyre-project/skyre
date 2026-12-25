@@ -16,17 +16,17 @@ extern "C" void* sub_14018ec50(SayTopicOnceADayNode* obj /* src: GUESS (medium) 
 extern "C" void* sub_14018ec50(SayTopicOnceADayNode* obj /* src: GUESS (medium) */, char freeSelf /* src: GUESS (high) */) {
     try {
         SayTopicOnceADayNode* self = obj;  // src: GUESS (medium)
-        Struct_14018ec50_self* child = (Struct_14018ec50_self*)self->unk08;  // src: GUESS (medium)
+        Struct_14018ec50_self* child = (Struct_14018ec50_self*)self->next;  // src: GUESS (medium)
         while (child) {
             void** nextPtr = &child->unk08;  // src: GUESS (medium)
             child = (Struct_14018ec50_self*)*nextPtr;
             *nextPtr = 0;
-            SayTopicOnceADayNode* firstChild = self->unk08;  // src: GUESS (medium)
+            SayTopicOnceADayNode* firstChild = self->next;  // src: GUESS (medium)
             if (firstChild)
                 sub_14018ec50(firstChild, 1);
-            *(void**)&self->unk08 = child;
+            *(void**)&self->next = child;
         }
-        self->unk00 = 0;
+        self->topicInfos = 0;
         if (freeSelf & 1)
             operator_delete_sized(obj, 0x10);
         return obj;  // src: GUESS (low)

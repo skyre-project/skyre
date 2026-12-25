@@ -90,7 +90,7 @@ struct AAS : AS {
 BSResource___A0x30629cf1__AsyncArchiveStream* BSResource___A0x30629cf1__AsyncArchiveStream::Destruct_140eca6c0(unsigned flags /* src: GUESS (high) */) {
     SKD_FN(140eca6c0);
     *((void**)this) = vtbl_141a43d78;
-    BSResource__AsyncStream* asyncBlock = (BSResource__AsyncStream*)this->unk20;  // src: GUESS (medium) block at +0x20 [retyped asyncBlock -> BSResource__AsyncStream: GUESS (confidence: medium), read off the code]
+    BSResource__AsyncStream* asyncBlock = (BSResource__AsyncStream*)this->sourceStream;  // src: GUESS (medium) block at +0x20 [retyped asyncBlock -> BSResource__AsyncStream: GUESS (confidence: medium), read off the code]
     if (asyncBlock != 0) {
         volatile long* refCount = (volatile long*)&asyncBlock->flags;  // src: GUESS (medium) count at +0x10
         unsigned observed = *refCount;  // src: GUESS (medium)
@@ -122,11 +122,11 @@ void* BSResource___A0x30629cf1__AsyncArchiveStream::Clone(void* out /* src: GUES
 // (result 0) remember the destination buffer at +0x30. Returns the result code.
 unsigned BSResource___A0x30629cf1__AsyncArchiveStream::ReadAsync(unsigned long long buf /* src: GUESS (medium) destination buffer */, size_t size /* src: GUESS (medium) bytes to read */, size_t offset /* src: GUESS (medium) read offset before rebasing */) {
     SKD_FN(140ecba30);
-    Struct_140ecb950* inner = (Struct_140ecb950*)this->unk20;  // src: GUESS (medium) wrapped stream object
+    Struct_140ecb950* inner = (Struct_140ecb950*)this->sourceStream;  // src: GUESS (medium) wrapped stream object
     if (inner->unk10 & 1) return 8;
-    unsigned result = ((unsigned int (*)(void*, unsigned long long, unsigned long long, unsigned long long))(*(const BSResource__AsyncStream_vtbl**)inner)->DoStartPacketAlignedBufferedRead)(inner, buf, size, offset + this->unk28);
+    unsigned result = ((unsigned int (*)(void*, unsigned long long, unsigned long long, unsigned long long))(*(const BSResource__AsyncStream_vtbl**)inner)->DoStartPacketAlignedBufferedRead)(inner, buf, size, offset + this->startOffset);
     // Remember the destination buffer only when the inner read succeeded.
-    if (result == 0) *(unsigned long long*)&this->unk30 = buf;
+    if (result == 0) *(unsigned long long*)&this->pendingReadResult = buf;
     return result;
 }
 
@@ -134,13 +134,13 @@ unsigned BSResource___A0x30629cf1__AsyncArchiveStream::ReadAsync(unsigned long l
 // sub_140ecbad0 -- release a held read window: call vfunc +0x50 on the underlying stream (+0x20); on success give back the bytes (+0x28) to the shared counter at +0x30; always clear the counter pointer.
 int BSResource___A0x30629cf1__AsyncArchiveStream::Release() {
     SKD_FN(140ecbad0);
-    Struct_140ecb950* stream = (Struct_140ecb950*)this->unk20;  // src: GUESS (medium)
+    Struct_140ecb950* stream = (Struct_140ecb950*)this->sourceStream;  // src: GUESS (medium)
     int result = ((int (*)(void*))(*(const BSResource__AsyncStream_vtbl**)stream)->DoWait)(stream);  // src: GUESS (medium) // slot 10 = +0x50
     if (result == 0) {
         // success: return the bytes this window reserved to the shared counter
-        s64* counter = (s64*)this->unk30;  // src: GUESS (medium)
-        if (counter) (*counter) -= this->unk28;
+        s64* counter = (s64*)this->pendingReadResult;  // src: GUESS (medium)
+        if (counter) (*counter) -= this->startOffset;
     }
-    this->unk30 = 0;
+    this->pendingReadResult = 0;
     return result;
 }

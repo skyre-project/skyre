@@ -800,5 +800,5 @@ HandleListNode* TESObjectCELL::GetWaterRefList() {
 // sub_1402db270  name: TESObjectCELL::GetField0B8  // src: GUESS (confidence: low) (reads the field at that offset; nothing else happens)
 TESForm* TESObjectCELL::GetField0B8() {
     SKD_FN(1402db270);
-    return this->unk0B8;
+    return this->firstReference;
 }

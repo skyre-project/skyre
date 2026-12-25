@@ -64,8 +64,8 @@ QueuedCharacter* QueuedCharacter::Construct(unsigned* ahRef /* name src: FO4_PDB
     this->QueuedReference::Construct(localKey, aePriority);  // base ctor (QueuedReference)
     *((long long*)this) = (long long)vtbl_1417ef848;
     *(long long*)&this->__vftable_BSResource__IEntryDB__PostFlushNotify_ = (long long)vtbl_1417ef920;
-    this->unk2E0 = nullptr;
-    this->unk2E8 = nullptr;
+    this->queuedHead = nullptr;
+    this->queuedHelmet = nullptr;
     return this;
 }
 

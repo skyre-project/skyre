@@ -42,7 +42,7 @@ struct CombatPathT_Standard_Ref : public CombatPathT {
 
     // flat union member was: const CombatPathT_Standard_Ref_vtbl* vtbl;    // classhdr: vtable access
 
-    uint32_t unk48;                           // 48  std::uint32_t
+    uint32_t destination;                     // 48  std::uint32_t  // src: GUESS (confidence: high) (passed to CombatPathDestinationRef LoadGame and Update)
     unsigned char _pad_4C[0x20];
     float unk6C;                              // 6C
     float unk70;                              // 70
@@ -69,6 +69,6 @@ static_assert(offsetof(CombatPathT_Standard_Ref, pathController) == 0x30, "Comba
 static_assert(offsetof(CombatPathT_Standard_Ref, request) == 0x38, "CombatPathT_Standard_Ref layout");
 static_assert(offsetof(CombatPathT_Standard_Ref, unk40) == 0x40, "CombatPathT_Standard_Ref layout");
 static_assert(offsetof(CombatPathT_Standard_Ref, unk44) == 0x44, "CombatPathT_Standard_Ref layout");
-static_assert(offsetof(CombatPathT_Standard_Ref, unk48) == 0x48, "CombatPathT_Standard_Ref layout");
+static_assert(offsetof(CombatPathT_Standard_Ref, destination) == 0x48, "CombatPathT_Standard_Ref layout");
 static_assert(offsetof(CombatPathT_Standard_Ref, unk6C) == 0x6C, "CombatPathT_Standard_Ref layout");
 static_assert(offsetof(CombatPathT_Standard_Ref, unk70) == 0x70, "CombatPathT_Standard_Ref layout");

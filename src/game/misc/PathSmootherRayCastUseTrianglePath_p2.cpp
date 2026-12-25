@@ -12,7 +12,7 @@ extern "C" char DAT_141abca10[];
 void* PathSmootherRayCastUseTrianglePath::Destruct() {
     SKD_FN(14120adc0);
     ((void**)this)[0] = PathSmootherRayCastUseTrianglePath_vftable;
-    sub_14120dd20(&this->unk10.pad08);
+    sub_14120dd20(&this->triangleIndexMap.pad08);
     ((void**)this)[0] = IPathSmootherRayCast_vftable;
     return IPathSmootherRayCast_vftable;
 }

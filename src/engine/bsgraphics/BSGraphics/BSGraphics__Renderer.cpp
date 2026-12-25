@@ -892,7 +892,7 @@ void BSGraphics__Renderer::ResizeWindow(unsigned int index /* src: GUESS (medium
     uint64_t idx = (uint64_t)index * 0x50;
     *(int*)((char*)self + idx + 0x6c) = height;
     *(int*)((char*)self + idx + 0x68) = width;
-    self->unk30 = flagA;
+    self->wantsFullScreen = flagA;
     self->unk31 = flagB;
     BSGraphics_Renderer_ResetWindow(self, index);
 }
@@ -1296,11 +1296,11 @@ void BSGraphics__Renderer::ResetWindow(unsigned int index /* src: GUESS (medium)
     if (mode.width != currentDesc[0] || mode.height != currentDesc[1])
         needResize = true;
 
-    void* selfSwapChain = self->unk70;  // src: GUESS (medium) same field of self
+    void* selfSwapChain = self->swapChain;  // src: GUESS (medium) same field of self
     int fullscreenState = 0;  // src: GUESS (medium) out value of the 0x58 query
     ((void (*)(void*, int*, void*))(*(IDXGISwapChain_vtbl**)selfSwapChain)->GetFullscreenState)(selfSwapChain, &fullscreenState, nullptr);
     HWND foregroundWnd = GetForegroundWindow();  // src: GUESS (medium) compared against window handle
-    if (self->unk30 && !fullscreenState && foregroundWnd == (HWND)self->unk58) {
+    if (self->wantsFullScreen && !fullscreenState && foregroundWnd == (HWND)self->unk58) {
         void* sc = entry->unk70;  // src: GUESS (medium) swap chain object
         ((void (*)(void*, int, void*))(*(IDXGISwapChain_vtbl**)sc)->SetFullscreenState)(sc, 1, nullptr);
         needResize = true;
@@ -1313,7 +1313,7 @@ void BSGraphics__Renderer::ResetWindow(unsigned int index /* src: GUESS (medium)
     if (!IsIconic((HWND)entry->unk58))
         ShowWindow((HWND)entry->unk58, SW_SHOWNORMAL);
     // Non-windowed case: re-place the window as not-topmost (HWND_NOTOPMOST == -2), no move/size.
-    if (!self->unk30)
+    if (!self->wantsFullScreen)
         SetWindowPos((HWND)entry->unk58, HWND_NOTOPMOST, 0, 0, 0, 0, 3u);
 }
 
@@ -1501,7 +1501,7 @@ unsigned long long* BSGraphics__Renderer::DrawInstancedTriShape(s64 handle /* sr
         desc1.c = 1;
         desc1.d = 0;
         long long argHandle = handle;  // src: GUESS (low)
-        char* vtblObj = (char*)owner->unk48;  // src: GUESS (medium)
+        char* vtblObj = (char*)owner->device;  // src: GUESS (medium)
         ((void (*)(void*, Desc_14100c2f0*, long long*, unsigned long long*, unsigned long long))(*(ID3D11Device_vtbl**)vtblObj)->CreateBuffer)(vtblObj, &desc1, &argHandle, (unsigned long long*)record, 0xFFFFFFFFFFFFFFFEULL);
     } else {
         record->unk00 = 0;
@@ -1512,7 +1512,7 @@ unsigned long long* BSGraphics__Renderer::DrawInstancedTriShape(s64 handle /* sr
     desc2.c = 2;
     desc2.d = 0;
     const Opaque_14100c2f0_srcData* srcPtr = srcData;  // src: GUESS (low)
-    char* vtblObj2 = (char*)owner->unk48;  // src: GUESS (medium)
+    char* vtblObj2 = (char*)owner->device;  // src: GUESS (medium)
     ((void (*)(void*, Desc_14100c2f0*, const void**, void*))(*(ID3D11Device_vtbl**)vtblObj2)->CreateBuffer)(vtblObj2, &desc2, (const void**)&srcPtr, &record->unk08);
     return (unsigned long long*)record;  // src: GUESS (low)
 }
@@ -1573,7 +1573,7 @@ void* BSGraphics__Renderer::CreateDynamicLineShape(s64 srcA /* src: GUESS (low) 
     node->unk1C = scale * (int)((count >> 2) & 0x3C);
     node->unk30 = 0;
     if (slot) {
-        char* handler = (char*)self->unk48;  // src: GUESS (medium)
+        char* handler = (char*)self->device;  // src: GUESS (medium)
         Blk desc1;  // src: GUESS (low)
         desc1.a = slot;
         desc1.b = 0;
@@ -1584,7 +1584,7 @@ void* BSGraphics__Renderer::CreateDynamicLineShape(s64 srcA /* src: GUESS (low) 
     } else {
         node->unk00 = 0;
     }
-    char* handler2 = (char*)self->unk48;  // src: GUESS (medium)
+    char* handler2 = (char*)self->device;  // src: GUESS (medium)
     Blk desc2;  // src: GUESS (low)
     desc2.b = 0;
     desc2.a = 2 * weight;
@@ -1860,7 +1860,7 @@ void BSGraphics__Renderer::CopyTexturesOffline(void* dstObj__p, unsigned int src
     (*dstViewSlot)->vtbl->GetResource(*dstViewSlot, &dstRes.p);
 
     TexHelper dstHelper;
-    DirectX_CaptureTexture(owner->unk48, owner->unk50, dstRes.p, &dstHelper);
+    DirectX_CaptureTexture(owner->device, owner->unk50, dstRes.p, &dstHelper);
     Opaque_14100f980_dstCtx* dstCtx = (Opaque_14100f980_dstCtx*)DirectX_ScratchImage_GetImage(&dstHelper, 0, 0, 0);  // src: GUESS (medium)
 
     if (srcCount) {
@@ -1875,7 +1875,7 @@ void BSGraphics__Renderer::CopyTexturesOffline(void* dstObj__p, unsigned int src
             srcView->vtbl->GetResource(srcView, &srcRes.p);
 
             TexHelper srcHelper;
-            DirectX_CaptureTexture(owner->unk48, owner->unk50, srcRes.p, &srcHelper);
+            DirectX_CaptureTexture(owner->device, owner->unk50, srcRes.p, &srcHelper);
             Opaque_14100f980_srcCtx* srcCtx = (Opaque_14100f980_srcCtx*)DirectX_ScratchImage_GetImage(&srcHelper, 0, 0, 0);  // src: GUESS (medium)
 
             ComObject* srcView2 = *(ComObject**)(*srcViews + 0x10);  // src: GUESS (medium)
@@ -1909,7 +1909,7 @@ void BSGraphics__Renderer::CopyTexturesOffline(void* dstObj__p, unsigned int src
     }
 
     ComObject* newTex = 0;  // src: GUESS (medium)
-    DirectX_CreateTexture(owner->unk48, dstCtx, 1, dstHelper.desc, &newTex);
+    DirectX_CreateTexture(owner->device, dstCtx, 1, dstHelper.desc, &newTex);
 
     SrvDesc srvDesc;  // src: GUESS (medium)
     *(unsigned long long*)&srvDesc.viewDimension = 4;
@@ -1999,7 +1999,7 @@ void* BSGraphics__Renderer::CreateComputeShaderFromStream(BSIStream* stream /* s
     int sizeC = 0;  // src: GUESS (low)
     if (!((Struct_1410102d0_stream*)stream)->unk10)
         return nullptr;
-    char* reader = (char*)&stream->unk08;  // src: GUESS (medium)
+    char* reader = (char*)&stream->resourceStream;  // src: GUESS (medium)
     int magic[4];  // src: GUESS (medium)
     BSIOStreamTraits_Read(reader, magic, 4);
     // Reject the record unless the stream starts with the expected tag.

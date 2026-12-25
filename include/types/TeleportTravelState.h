@@ -16,7 +16,7 @@ struct TeleportTravelState {
     int64_t unk10;                            // 10  std::int64_t
     void* unk18;                              // 18
     int32_t unk20;                            // 20  std::int32_t
-    uint8_t unk24;                            // 24  std::uint8_t
+    uint8_t isTeleporting;                    // 24  std::uint8_t  // src: GUESS (confidence: high) (set when the move starts; error text says already teleporting)
     unsigned char _pad_25[0x3];
 };
 
@@ -25,4 +25,4 @@ static_assert(offsetof(TeleportTravelState, unk08) == 0x08, "TeleportTravelState
 static_assert(offsetof(TeleportTravelState, unk10) == 0x10, "TeleportTravelState layout");
 static_assert(offsetof(TeleportTravelState, unk18) == 0x18, "TeleportTravelState layout");
 static_assert(offsetof(TeleportTravelState, unk20) == 0x20, "TeleportTravelState layout");
-static_assert(offsetof(TeleportTravelState, unk24) == 0x24, "TeleportTravelState layout");
+static_assert(offsetof(TeleportTravelState, isTeleporting) == 0x24, "TeleportTravelState layout");

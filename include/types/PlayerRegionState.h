@@ -36,10 +36,10 @@ struct PlayerRegionState : public BSTEventSinkT<BGSActorCellEvent> {
     unsigned char __vftable_BSTSingletonSDM_[0x1];    // 08  void*
     uint8_t pad09;                            // 09  std::uint8_t
     unsigned char _pad_A[0x6];
-    clib::BSTArray<void*> unk10;              // 10  BSTArray<void*>
-    clib::BSTArray<void*> unk28;              // 28  BSTArray<void*>
-    bool unk40;                               // 40
-    bool unk41;                               // 41
+    clib::BSTArray<void*> regionSounds;       // 10  BSTArray<void*>  // src: GUESS (confidence: high) (sounds gathered from the sound data of the player's regions, played by UpdateRegionSounds)
+    clib::BSTArray<void*> borderRegions;      // 28  BSTArray<void*>  // src: GUESS (confidence: high) (regions with the border flag, whose point lists are tested against a position)
+    bool isCellWithinBorder;                  // 40  // src: GUESS (confidence: medium) (set when all corners of the entered cell lie inside a border region area)
+    bool isInBorderRegion;                    // 41  // src: GUESS (confidence: high) (result of the point in border region test; false means beyond the border)
     uint16_t pad42;                           // 42  std::uint16_t
     uint32_t pad44;                           // 44  std::uint32_t
     TESRegion* lastKnownWeatherRegion;        // 48
@@ -57,10 +57,10 @@ struct PlayerRegionState : public BSTEventSinkT<BGSActorCellEvent> {
 static_assert(sizeof(PlayerRegionState) == 0x60, "PlayerRegionState layout");
 static_assert(offsetof(PlayerRegionState, __vftable_BSTSingletonSDM_) == 0x08, "PlayerRegionState layout");
 static_assert(offsetof(PlayerRegionState, pad09) == 0x09, "PlayerRegionState layout");
-static_assert(offsetof(PlayerRegionState, unk10) == 0x10, "PlayerRegionState layout");
-static_assert(offsetof(PlayerRegionState, unk28) == 0x28, "PlayerRegionState layout");
-static_assert(offsetof(PlayerRegionState, unk40) == 0x40, "PlayerRegionState layout");
-static_assert(offsetof(PlayerRegionState, unk41) == 0x41, "PlayerRegionState layout");
+static_assert(offsetof(PlayerRegionState, regionSounds) == 0x10, "PlayerRegionState layout");
+static_assert(offsetof(PlayerRegionState, borderRegions) == 0x28, "PlayerRegionState layout");
+static_assert(offsetof(PlayerRegionState, isCellWithinBorder) == 0x40, "PlayerRegionState layout");
+static_assert(offsetof(PlayerRegionState, isInBorderRegion) == 0x41, "PlayerRegionState layout");
 static_assert(offsetof(PlayerRegionState, pad42) == 0x42, "PlayerRegionState layout");
 static_assert(offsetof(PlayerRegionState, pad44) == 0x44, "PlayerRegionState layout");
 static_assert(offsetof(PlayerRegionState, lastKnownWeatherRegion) == 0x48, "PlayerRegionState layout");

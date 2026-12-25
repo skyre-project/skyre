@@ -30,10 +30,10 @@ extern "C" unsigned sub_1404e9760(NavmeshPathResult* self /* src: GUESS (medium)
     allocFunctor.arr = self;
     unsigned slotIdx;  // src: GUESS (medium)
     try {
-        slotIdx = BSTArrayBase_AddUninitialized(&self->unk18, &allocFunctor, self->unk10, 0x20);  // src: GUESS (low)
+        slotIdx = BSTArrayBase_AddUninitialized(&self->nodeCount, &allocFunctor, self->unk10, 0x20);  // src: GUESS (low)
         if (slotIdx != 0xffffffff) {
             // Copy the 32-byte element into the slot at data + idx * 0x20.
-            Struct_1404e9760_dst* dst = &((Struct_1404e9760_dst*)self->unk08)[(unsigned long long)slotIdx];  // src: GUESS (medium)
+            Struct_1404e9760_dst* dst = &((Struct_1404e9760_dst*)self->nodes)[(unsigned long long)slotIdx];  // src: GUESS (medium)
             dst->unk00 = elem->unk00;
             dst->unk08 = elem->unk08;
             dst->unk10 = elem->unk10;

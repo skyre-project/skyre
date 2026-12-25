@@ -19,8 +19,8 @@ struct BSResource___A0xac99f91c__GlobalPaths {
     uint16_t pad0A;                           // 0A  std::uint16_t
     uint32_t pad0C;                           // 0C  std::uint32_t
     unsigned char _pad_10[0x8];
-    clib::BSTArray<void> unk18;               // 18  BSTArray<void>
-    void* unk30;                              // 30
+    clib::BSTArray<void> prefixes;            // 18  BSTArray<void>  // src: GUESS (confidence: high) (array of strings each copied before the file name, tried until one succeeds)
+    void* innerLocation;                      // 30  // src: GUESS (confidence: high) (location that receives every request with the prefixed path)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD int Lookup(const char* name, long long arg3 /* src: GUESS (low) forwarded to inner lookup */, long long arg4 /* src: GUESS (low) forwarded to inner lookup */, unsigned char arg5 /* src: GUESS (low) forwarded to inner lookup */); // sub_140ed12d0
@@ -36,5 +36,5 @@ static_assert(offsetof(BSResource___A0xac99f91c__GlobalPaths, mounted) == 0x08, 
 static_assert(offsetof(BSResource___A0xac99f91c__GlobalPaths, pad09) == 0x09, "BSResource___A0xac99f91c__GlobalPaths layout");
 static_assert(offsetof(BSResource___A0xac99f91c__GlobalPaths, pad0A) == 0x0A, "BSResource___A0xac99f91c__GlobalPaths layout");
 static_assert(offsetof(BSResource___A0xac99f91c__GlobalPaths, pad0C) == 0x0C, "BSResource___A0xac99f91c__GlobalPaths layout");
-static_assert(offsetof(BSResource___A0xac99f91c__GlobalPaths, unk18) == 0x18, "BSResource___A0xac99f91c__GlobalPaths layout");
-static_assert(offsetof(BSResource___A0xac99f91c__GlobalPaths, unk30) == 0x30, "BSResource___A0xac99f91c__GlobalPaths layout");
+static_assert(offsetof(BSResource___A0xac99f91c__GlobalPaths, prefixes) == 0x18, "BSResource___A0xac99f91c__GlobalPaths layout");
+static_assert(offsetof(BSResource___A0xac99f91c__GlobalPaths, innerLocation) == 0x30, "BSResource___A0xac99f91c__GlobalPaths layout");

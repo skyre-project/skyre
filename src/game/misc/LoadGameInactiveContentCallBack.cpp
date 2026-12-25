@@ -290,14 +290,14 @@ void LoadGameInactiveContentCallBack::Run(uint8_t a2) {
                 BSTArrayHeapAllocator_Deallocate(&g_ProcessPendingStateTransition_BSTArrayHeapAllocator_3.data);
                 g_ProcessPendingStateTransition_BSTArrayHeapAllocator_3.size = 0;
             }
-            BSTArray_BSTTuple_BSFixedString_BSFixedString_Assign(&this->unk20, &g_ProcessPendingStateTransition_BSTArrayHeapAllocator);
-            BSTArray_BSTTuple_BSFixedString_BSFixedString_Assign(&this->unk38, &g_ProcessPendingStateTransition_BSTArrayHeapAllocator_2);
-            BSTArray_BSFixedString_assign(&this->unk50, &g_ProcessPendingStateTransition_BSTArrayHeapAllocator_3);
+            BSTArray_BSTTuple_BSFixedString_BSFixedString_Assign(&this->missingContent, &g_ProcessPendingStateTransition_BSTArrayHeapAllocator);
+            BSTArray_BSTTuple_BSFixedString_BSFixedString_Assign(&this->inactiveContent, &g_ProcessPendingStateTransition_BSTArrayHeapAllocator_2);
+            BSTArray_BSFixedString_assign(&this->unrecognizedContent, &g_ProcessPendingStateTransition_BSTArrayHeapAllocator_3);
             (*(uint8_t*)&appMain->resetGame) = 1;
         } else {
             FixedStringArray arr;
-            for (uint32_t i = 0; i < this->unk38.size; ++i) {
-                char* entries = (char*)(*(void**)&this->unk38);  // src: GUESS (medium)
+            for (uint32_t i = 0; i < this->inactiveContent.size; ++i) {
+                char* entries = (char*)(*(void**)&this->inactiveContent);  // src: GUESS (medium)
                 uint32_t idx;
                 {
                     AllocFunctorScope func(&arr.data);
@@ -314,7 +314,7 @@ void LoadGameInactiveContentCallBack::Run(uint8_t a2) {
         }
     } else {
         BSStringHolder s1;
-        sub_140630bb0(&this->unk38, &s1, true);
+        sub_140630bb0(&this->inactiveContent, &s1, true);
         BSStringHolder s2;
         const char* dflt = str_Empty_19;
         const char* p1 = dflt;
@@ -326,8 +326,8 @@ void LoadGameInactiveContentCallBack::Run(uint8_t a2) {
         if (s1.data)
             p2 = s1.data;
         BSString_Append_497e0(&s2, p2);
-        if (this->unk20.size > 0) {
-            sub_140630bb0(&this->unk20, &s1, true);
+        if (this->missingContent.size > 0) {
+            sub_140630bb0(&this->missingContent, &s1, true);
             const char* p3 = dflt;
             if (s1.data)
                 p3 = s1.data;
@@ -373,9 +373,9 @@ LoadGameInactiveContentCallBack* LoadGameInactiveContentCallBack::DeletingDtor(c
     SKD_FN(14062e020);
     // install this class's vtable before releasing members
     *(void**)this = LoadGameInactiveContentCallBack_vftable;
-    BSTArray_BSFixedString_dtor((char**)&this->unk50);
-    BSTArray_dtor_2bbc0(&this->unk38);
-    BSTArray_dtor_2bbc0(&this->unk20);
+    BSTArray_BSFixedString_dtor((char**)&this->unrecognizedContent);
+    BSTArray_dtor_2bbc0(&this->inactiveContent);
+    BSTArray_dtor_2bbc0(&this->missingContent);
     void** member = (void**)this->unk10;  // src: GUESS (low)
     if (member)
         ((PolymorphicObject*)member)->DeletingDtor(1);

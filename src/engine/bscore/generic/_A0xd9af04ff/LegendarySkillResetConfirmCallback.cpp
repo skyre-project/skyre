@@ -147,8 +147,8 @@ void LegendarySkillResetConfirmCallback::Run(char choice /* src: GUESS (low) */)
     if (!UI_GetMenuOpen_69530(UI_pInstance, &g_pInterfaceStrings->statsMenu) || choice != 1)
         return;
 
-    if (this->unk18 != 0) {
-        this->unk18 = 0;
+    if (this->needsSecondConfirm != 0) {
+        this->needsSecondConfirm = 0;
         BSStringGuard msg(sLegendaryResetSecondConfirm);
         ButtonArray btns;
         BSTArray_AppendStringSlot(btns.alloc, sNo);

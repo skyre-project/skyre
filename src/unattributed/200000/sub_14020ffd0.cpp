@@ -74,7 +74,7 @@ extern "C" char sub_14020ffd0(DirTreeNode* tree /* src: GUESS (medium) */, char*
     s64 auxOut = 0;  // src: GUESS (medium)
     DirTreeNode* curTree = tree;  // src: GUESS (medium)
     long long newLeaf = 0;  // src: GUESS (medium)
-    if (BTree_AllocateNodeBlock(tree->unk00, (void**)&newLeaf, &auxOut)) {
+    if (BTree_AllocateNodeBlock(tree->nodePool, (void**)&newLeaf, &auxOut)) {
         unsigned lvl = level;  // src: GUESS (medium)
         int needRoot = 1;  // src: GUESS (medium)
         long long sepAux = auxOut;  // src: GUESS (medium)
@@ -110,7 +110,7 @@ extern "C" char sub_14020ffd0(DirTreeNode* tree /* src: GUESS (medium) */, char*
                 curTree = tree;
             }
             newInner = 0;
-            if (!BTree_AllocateNodeBlock(curTree->unk00, (void**)&newInner, &auxOut)) goto l6;
+            if (!BTree_AllocateNodeBlock(curTree->nodePool, (void**)&newInner, &auxOut)) goto l6;
             BTree_SplitInnerNode((void*)newInner, (char*)node, &sepKey, sepAux, slot);
             sepAux = auxOut;
             cont = lvl;

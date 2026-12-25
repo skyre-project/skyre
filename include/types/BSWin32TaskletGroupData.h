@@ -33,7 +33,7 @@ struct BSWin32TaskletGroupData : public BSTaskletGroupData {
 
     // flat union member was: const BSWin32TaskletGroupData_vtbl* vtbl;     // classhdr: vtable access
 
-    uint8_t unk08;                            // 08  std::uint8_t
+    uint8_t isFinished;                       // 08  std::uint8_t  // src: GUESS (confidence: medium) (Cleared when the group is opened, set after the wait; destructor waits while clear)
     unsigned char _pad_9[0x7];
     void* completionSemaphore;                // 10  // src: FO4_PDB +0x10 (old: semaphoreHandle)
     uint8_t groupDataLock[40];                // 18  std::uint8_t [0x28]  // src: FO4_PDB +0x18 (old: unk18)
@@ -42,7 +42,7 @@ struct BSWin32TaskletGroupData : public BSTaskletGroupData {
     uint8_t cancelled;                        // 42  std::uint8_t  // src: FO4_PDB +0x42 (old: unk42)
     unsigned char _pad_43[0x1];
     uint32_t priority;                        // 44  std::uint32_t  // src: FO4_PDB +0x44 (old: unk44)
-    uint32_t unk48;                           // 48  std::uint32_t
+    uint32_t queuedTaskCount;                 // 48  std::uint32_t  // src: GUESS (confidence: high) (Raised by AttachTaskData after queueing; Wait loops until completed equals it)
     uint32_t completed;                       // 4C  std::uint32_t  // src: FO4_PDB +0x4C (old: unk4C)
 
     // ---- class methods (classhdr.py) ----
@@ -54,12 +54,12 @@ struct BSWin32TaskletGroupData : public BSTaskletGroupData {
 };
 
 static_assert(sizeof(BSWin32TaskletGroupData) == 0x50, "BSWin32TaskletGroupData layout");
-static_assert(offsetof(BSWin32TaskletGroupData, unk08) == 0x08, "BSWin32TaskletGroupData layout");
+static_assert(offsetof(BSWin32TaskletGroupData, isFinished) == 0x08, "BSWin32TaskletGroupData layout");
 static_assert(offsetof(BSWin32TaskletGroupData, completionSemaphore) == 0x10, "BSWin32TaskletGroupData layout");
 static_assert(offsetof(BSWin32TaskletGroupData, groupDataLock) == 0x18, "BSWin32TaskletGroupData layout");
 static_assert(offsetof(BSWin32TaskletGroupData, attached) == 0x40, "BSWin32TaskletGroupData layout");
 static_assert(offsetof(BSWin32TaskletGroupData, allowTaskAttach) == 0x41, "BSWin32TaskletGroupData layout");
 static_assert(offsetof(BSWin32TaskletGroupData, cancelled) == 0x42, "BSWin32TaskletGroupData layout");
 static_assert(offsetof(BSWin32TaskletGroupData, priority) == 0x44, "BSWin32TaskletGroupData layout");
-static_assert(offsetof(BSWin32TaskletGroupData, unk48) == 0x48, "BSWin32TaskletGroupData layout");
+static_assert(offsetof(BSWin32TaskletGroupData, queuedTaskCount) == 0x48, "BSWin32TaskletGroupData layout");
 static_assert(offsetof(BSWin32TaskletGroupData, completed) == 0x4C, "BSWin32TaskletGroupData layout");

@@ -36,7 +36,7 @@ extern "C" void sub_140416fc0(Sky* self, BGSLightingTemplate* a2, BGSLightingTem
             dst = a6;
         } else {
             dst = &a5[axis][dir];
-            def = (NiColor*)(&self->unk200) + axis * 2 + dir;
+            def = (NiColor*)(&self->directionalAmbientColors) + axis * 2 + dir;
         }
 
         BGSLightingTemplate* cell = self->extLightingOverride;

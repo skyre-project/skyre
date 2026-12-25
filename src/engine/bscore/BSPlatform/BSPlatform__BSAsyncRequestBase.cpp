@@ -40,12 +40,12 @@ BSPlatform__BSAsyncRequestBase* BSPlatform__BSAsyncRequestBase::BSAsyncRequestBa
     SKD_FN(1412b1fc0);
     ((void**)this)[0] = vtbl_141ad9258;
     bnet_AsyncOperationProxy_ctor_b3440(((void**)this) + 1, initArg);
-    this->unk30 = 0;
+    this->creationTimeMs = 0;
     this->unk38.data = nullptr;
     ((BSPlatform__BSAsyncRequestBase*)((void**)this))->unk40 = 0;
     long long ticks = _Xtime_get_ticks();  // src: GUESS (medium)
     // 100ns ticks -> milliseconds
-    *(void**)&this->unk30 = (void*)(ticks / 10000);
+    *(void**)&this->creationTimeMs = (void*)(ticks / 10000);
     return this;
 }
 
@@ -61,7 +61,7 @@ BSPlatform__BSAsyncRequestBase* BSPlatform__BSAsyncRequestBase::BSAsyncFileReque
         // base sub-object copy at +8
         BaseInit b((char*)&self->unk08[0], (char*)&src->unk08);
     }
-    self->unk30 = src->unk30;
+    self->creationTimeMs = src->unk30;
     BSFixedString_ctor_b1090((long long*)&self->unk38, (long long*)&src->unk38);
     self->unk40 = src->unk40;
     return dst;

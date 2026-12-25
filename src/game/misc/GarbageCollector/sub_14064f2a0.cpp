@@ -23,7 +23,7 @@ extern "C" unsigned sub_14064f2a0(GarbageCollector* self /* src: GUESS (high) */
     gcData = (GarbageCollectionState*)self->garbageCollection;
     scanIdx = 0;
     matchIdx = 0xFFFFFFFF;
-    entryCount = gcData->unk48;
+    entryCount = gcData->handleCount;
     if (entryCount) {
         while (matchIdx == 0xFFFFFFFF) {
             matchIdx = scanIdx;
@@ -36,12 +36,12 @@ extern "C" unsigned sub_14064f2a0(GarbageCollector* self /* src: GUESS (high) */
                 break;
             }
         }
-        countPtr = &gcData->unk48;
+        countPtr = &gcData->handleCount;
         {
             unsigned t = entryCount - matchIdx - 1;
             removeCount = (t < 1) ? t : 1;
         }
-        BSTArrayBase_MoveItems(&gcData->unk48, gcData->unk38, matchIdx, entryCount - removeCount, removeCount, 4);
+        BSTArrayBase_MoveItems(&gcData->handleCount, gcData->unk38, matchIdx, entryCount - removeCount, removeCount, 4);
         --*countPtr;
     }
 LABEL_10:

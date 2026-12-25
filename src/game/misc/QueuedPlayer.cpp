@@ -64,8 +64,8 @@ QueuedPlayer* QueuedPlayer::Construct(unsigned aePriority /* name src: FO4_PDB *
     SKD_FN(140199220);
     unsigned baseInit = hPlayer;  // copied by value, then passed by address to the base init (src: GUESS (low))
     this->QueuedReference::Construct(&baseInit, aePriority);  // src: GUESS (low)
-    this->unk2E0 = 0;
-    this->unk2E8 = 0;  // no header member at 0x2E8
+    this->queuedHead = 0;
+    this->queuedHelmet = 0;  // no header member at 0x2E8
     *(void**)this = QueuedPlayer_vftable;  // primary vtable
     this->__vftable_BSResource__IEntryDB__PostFlushNotify_ = QueuedPlayer_vftable_BSResource_IEntryDB_PostFlushNotify;  // secondary vtable at +0x38
     return this;

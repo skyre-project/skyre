@@ -100,9 +100,9 @@ BSLimbIKModifierUtilityCastInfo* BSLimbIKModifierUtilityCastInfo::Construct() {
     BSLimbIKModifierCastInfo_ctor(this);  // src: GUESS (low)  // base-class init runs first
     *(void**)this = BSLimbIKModifierUtilityCastInfo_vftable;  // install this class's vtable
     this->group = 0;  // zero the padding/unnamed fields after the base
-    this->unk10 = 0;
-    this->unk18 = 0;
-    this->unk20 = 0;
+    this->physicsWorld = 0;
+    this->aabbCache = 0;
+    this->aabbCacheSize = 0;
     return this;  // src: GUESS (low)
 }
 
@@ -113,10 +113,10 @@ void BSLimbIKModifierUtilityCastInfo::Destruct() {
     try {
         // Install this class's vtable at offset 0.
         (*(void**)this) = vtbl_1418eab48;
-        char* buffer = (char*)this->unk18;  // src: GUESS (medium)
+        char* buffer = (char*)this->aabbCache;  // src: GUESS (medium)
         if (buffer) {
             // Round the allocation size up to 0x80 granularity.
-            int32_t allocSize = ((int32_t)this->unk20 + 0x7F) & 0xFFFFFF80;  // src: GUESS (medium)
+            int32_t allocSize = ((int32_t)this->aabbCacheSize + 0x7F) & 0xFFFFFF80;  // src: GUESS (medium)
             hkMemoryRouter* scrapHeap = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (medium)
             int32_t roundedSize = (allocSize + 0x0F) & 0xFFFFFFF0;  // src: GUESS (medium)
             // Free to the scrap heap unless the block can be returned to its tail.
@@ -128,8 +128,8 @@ void BSLimbIKModifierUtilityCastInfo::Destruct() {
                 scrapHeap->stack.cur = buffer;
             }
         }
-        this->unk18 = nullptr;
-        this->unk20 = 0;
+        this->aabbCache = nullptr;
+        this->aabbCacheSize = 0;
     } catch (...) {
         throw;
     }
@@ -141,10 +141,10 @@ void BSLimbIKModifierUtilityCastInfo::Destruct() {
 BSLimbIKModifierUtilityCastInfo* BSLimbIKModifierUtilityCastInfo::DeletingDtor(char freeMemory /* src: GUESS (medium) */) {
     SKD_FN(140552df0);
     (*(void**)this) = BSLimbIKModifierUtilityCastInfo_vftable;
-    long long buffer = (int64_t)this->unk18;  // src: GUESS (medium)
+    long long buffer = (int64_t)this->aabbCache;  // src: GUESS (medium)
     if (buffer) {
         // Try to return the buffer to the thread-local pool; otherwise take the slow path.
-        unsigned int size = this->unk20;  // src: GUESS (medium)
+        unsigned int size = this->aabbCacheSize;  // src: GUESS (medium)
         hkMemoryRouter* tlsBlock = (hkMemoryRouter*)TlsGetValue((hkMemoryRouter_s_memoryRouter));  // src: GUESS (low)
         int alignedSize = (size + 0x7F) & 0xFFFFFF80;  // src: GUESS (low)
         unsigned int allocSize = ((unsigned int)(alignedSize + 0xF)) & 0xFFFFFFF0;  // src: GUESS (low)
@@ -153,8 +153,8 @@ BSLimbIKModifierUtilityCastInfo* BSLimbIKModifierUtilityCastInfo::DeletingDtor(c
         else
             *(long long*)&tlsBlock->stack.cur = buffer;
     }
-    this->unk18 = nullptr;
-    this->unk20 = 0;
+    this->aabbCache = nullptr;
+    this->aabbCacheSize = 0;
     BSLimbIKModifierCastInfo_dtor(this);
     if (freeMemory & 1) {
         // Scalar-deleting path: free the 0x28-byte object.

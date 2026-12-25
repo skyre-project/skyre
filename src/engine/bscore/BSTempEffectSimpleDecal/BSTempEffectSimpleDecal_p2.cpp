@@ -385,7 +385,7 @@ bool BSTempEffectSimpleDecal::ProcessGeometry(NiAVObject* target /* src: GUESS (
         *(long long*)&this->vertexNormals,
         (long long)buf1,
         (long long)buf2,
-        *(long long*)&this->unk138,
+        *(long long*)&this->vertexColors,
         0,
         nullptr,
         0,
@@ -428,11 +428,11 @@ bool BSTempEffectSimpleDecal::ProcessGeometry(NiAVObject* target /* src: GUESS (
     }
     *(u64*)&this->vertexUVs = 0;
 
-    u64 p138 = *(u64*)&this->unk138;
+    u64 p138 = *(u64*)&this->vertexColors;
     if (p138) {
         heap->Deallocate(p138);
     }
-    *(u64*)&this->unk138 = 0;
+    *(u64*)&this->vertexColors = 0;
 
     u64 p148 = *(u64*)&this->triangleIndices;
     if (p148) {

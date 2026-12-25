@@ -116,7 +116,7 @@ void MenuTopicManager::ProcessCurrentTopic(char skipOwner /* src: GUESS (low) */
         if (infoObj->unk1A == 0x3e)
             refObj = (Actor*)infoObj;
         {
-            Struct_1405efb90_subData* subData = (Struct_1405efb90_subData*)((Struct_DialogueResponseNode_unk50*)selNode->unk50)->unk38;
+            Struct_1405efb90_subData* subData = (Struct_1405efb90_subData*)((Struct_DialogueResponseNode_unk50*)selNode->topic)->unk38;
             if (subData && (subData->unk20 & 4) != 0) {
                 ((TESObjectREFR*)infoObj)->SetExclusiveBranch((BGSDialogueBranch*)subData);  // retail 0x1405efc22: rdx = v11 ([[rsi+0x50]+0x38]) still live; class: GUESS (confidence: medium) (read, not recorded)
                 self->isGreetingPlayer = 0;
@@ -145,7 +145,7 @@ void MenuTopicManager::ProcessCurrentTopic(char skipOwner /* src: GUESS (low) */
         else
             selNodeObj = 0;
         if (selNodeObj) {
-            long long ownerForm = (long long)selNodeObj->unk50;
+            long long ownerForm = (long long)selNodeObj->topic;
             allocArgs[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
             allocArgs[1] = &self->topics;
             {

@@ -86,6 +86,6 @@ struct BGSProcedureSit : public BGSProcedureTyped {
 
 static_assert(sizeof(BGSProcedureSit) == 0x38, "BGSProcedureSit layout");
 static_assert(offsetof(BGSProcedureSit, parameters) == 0x08, "BGSProcedureSit layout");
-static_assert(offsetof(BGSProcedureSit, unk20) == 0x20, "BGSProcedureSit layout");
+static_assert(offsetof(BGSProcedureSit, parametersArePointers) == 0x20, "BGSProcedureSit layout");
 static_assert(offsetof(BGSProcedureSit, flags) == 0x28, "BGSProcedureSit layout");
 static_assert(offsetof(BGSProcedureSit, flagOverrides) == 0x30, "BGSProcedureSit layout");

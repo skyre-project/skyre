@@ -123,12 +123,12 @@ extern "C" bool sub_1409afdc0(Struct_1409afdc0_self* self /* src: GUESS (medium)
                 char* target = self->unk08;  // src: GUESS (medium)
                 obj->_refCount = 0;
                 *(void**)obj = vtbl_14198a548;
-                obj->unk10 = target;
-                obj->unk18 = lookupKey;
-                *(unsigned long long*)&obj->unk20.capacity = 0;
-                obj->unk20.good = 0;
-                obj->unk20.sentinel = g_SkyrimScript_Internal_AnimationCallbacks_ctor_data;
-                obj->unk20.entries = 0;
+                obj->handlePolicy = target;
+                obj->targetFormID = lookupKey;
+                *(unsigned long long*)&obj->eventCallbacks.capacity = 0;
+                obj->eventCallbacks.good = 0;
+                obj->eventCallbacks.sentinel = g_SkyrimScript_Internal_AnimationCallbacks_ctor_data;
+                obj->eventCallbacks.entries = 0;
                 BSTEventSource_BSAnimationGraphEvent_AddEventSink(container, (long long)obj);
             } else {
                 newRef = 0;

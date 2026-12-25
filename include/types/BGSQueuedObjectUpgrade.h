@@ -36,9 +36,9 @@ struct BGSQueuedObjectUpgrade : public BGSQueuedTerrainUpdate {
 
     // flat union member was: const BGSQueuedObjectUpgrade_vtbl* vtbl;      // classhdr: vtable access
 
-    void* unk08;                              // 08
+    void* terrainNode;                        // 08  // src: GUESS (confidence: high) (Perform attaches the new blocks to this node and unloads its data)
     uint32_t unk10;                           // 10  std::uint32_t
-    int8_t unk14;                             // 14  std::int8_t
+    int8_t isCancelled;                       // 14  std::int8_t  // src: GUESS (confidence: high) (set to 1 by Cancel; CheckValid fails when set)
     unsigned char _pad_15[0x3];
     uint8_t newBlocks[32];                    // 18  std::uint8_t [0x20]  // src: FO4_PDB +0x18 (old: unk18)
     uint8_t unk38;                            // 38  std::uint8_t
@@ -57,9 +57,9 @@ struct BGSQueuedObjectUpgrade : public BGSQueuedTerrainUpdate {
 };
 
 static_assert(sizeof(BGSQueuedObjectUpgrade) == 0x40, "BGSQueuedObjectUpgrade layout");
-static_assert(offsetof(BGSQueuedObjectUpgrade, unk08) == 0x08, "BGSQueuedObjectUpgrade layout");
+static_assert(offsetof(BGSQueuedObjectUpgrade, terrainNode) == 0x08, "BGSQueuedObjectUpgrade layout");
 static_assert(offsetof(BGSQueuedObjectUpgrade, unk10) == 0x10, "BGSQueuedObjectUpgrade layout");
-static_assert(offsetof(BGSQueuedObjectUpgrade, unk14) == 0x14, "BGSQueuedObjectUpgrade layout");
+static_assert(offsetof(BGSQueuedObjectUpgrade, isCancelled) == 0x14, "BGSQueuedObjectUpgrade layout");
 static_assert(offsetof(BGSQueuedObjectUpgrade, newBlocks) == 0x18, "BGSQueuedObjectUpgrade layout");
 static_assert(offsetof(BGSQueuedObjectUpgrade, unk38) == 0x38, "BGSQueuedObjectUpgrade layout");
 static_assert(offsetof(BGSQueuedObjectUpgrade, unk39) == 0x39, "BGSQueuedObjectUpgrade layout");

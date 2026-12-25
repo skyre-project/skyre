@@ -245,7 +245,7 @@ __forceinline void AddProject(AnimationClipDataSingleton* all, const char* itsNa
     char* name;
     char isNew[2];
     BSFixedString_ctor_b0f90(&name, itsName);
-    BSScatterTable_Insert_40a50((char*)&all->unk10.pad08, &name, (char**)&project.p, isNew);
+    BSScatterTable_Insert_40a50((char*)&all->projects.pad08, &name, (char**)&project.p, isNew);
     BSFixedString_Release((clib::BSFixedString*)&name);
 }
 
@@ -364,12 +364,12 @@ AnimationClipDataSingleton* AnimationClipDataSingleton::Construct() {
     using namespace animation_text;
     *(AnimationClipDataSingleton**)g_pAnimationClipDataSingleton = this;
     *(void**)this = vtbl_1418e8db8;
-    this->unk10.capacity = 0;
-    this->unk10.free = 0;
-    this->unk10.good = 0;
-    this->unk10.sentinel = g_AnimationClipDataSingleton_ctor_data_2;
-    this->unk10.entries = nullptr;
-    animation_text::Construct(this->unk40);
+    this->projects.capacity = 0;
+    this->projects.free = 0;
+    this->projects.good = 0;
+    this->projects.sentinel = g_AnimationClipDataSingleton_ctor_data_2;
+    this->projects.entries = nullptr;
+    animation_text::Construct(this->emptyFilenames);
 
     FileNames names;
     const bool isRead = GetSetting_bLoadCollatedAnimTextData_Animation() && ReadBigFile(this, names);
@@ -389,7 +389,7 @@ void* AnimationClipDataSingleton::DeletingDtor(char flags /* src: GUESS (medium)
     SKD_FN(140541390);
     Struct_140541390_base* base = (Struct_140541390_base*)this;  // src: GUESS (medium) (byte-offset view of the same object, for the +8 / +0x18 subobjects)
     (*(void**)(this)) = AnimationClipDataSingleton_vftable;
-    BSTArray_BSFixedString_dtor(&this->unk40);  // src: GUESS (low) (retail: add rcx,0x40 -- the BSTArray at +0x40)
+    BSTArray_BSFixedString_dtor(&this->emptyFilenames);  // src: GUESS (low) (retail: add rcx,0x40 -- the BSTArray at +0x40)
     AnimationClipDataSingleton_dtor_410e0(&base->unk18);  // src: GUESS (low)
     (*(long long*)&g_pAnimationClipDataSingleton) = 0;
     if (flags & 1)
@@ -403,10 +403,10 @@ volatile signed __int32* AnimationClipDataSingleton::GetBehaviorProjectFilenames
     SKD_FN(14053fbb0);
     char* lookupResult = nullptr;  // src: GUESS (medium)
     Struct_14053fbb0_refEntry* refEntry = nullptr;  // src: GUESS (medium)
-    if (sub_1405414f0(&this->unk10, key, (int**)&refEntry))
+    if (sub_1405414f0(&this->projects, key, (int**)&refEntry))
         lookupResult = (char*)&refEntry->unk50;
     if (!lookupResult)
-        lookupResult = (char*)&this->unk40;
+        lookupResult = (char*)&this->emptyFilenames;
     // Drop the reference taken by the lookup; tear down the entry on the last release.
     if (refEntry && _InterlockedExchangeAdd((long volatile*)refEntry, -1) == 1) {
         Struct_14053fbb0_releasedEntry* releasedEntry = (Struct_14053fbb0_releasedEntry*)refEntry;  // src: GUESS (medium)
@@ -423,8 +423,8 @@ long long AnimationClipDataSingleton::Destruct() {
     SKD_FN(1405412c0);
     // Stores the vtable pointer at the start of the object.
     *(void**)this = AnimationClipDataSingleton_vftable;
-    ((void (*)(char** self))BSTArray_BSFixedString_dtor)((char**)&this->unk40);
-    long long baseResult = ((long long (*)(char* self))AnimationClipDataSingleton_dtor_410e0)((char*)SCATTER_BODY(&this->unk10));  // src: GUESS (medium)
+    ((void (*)(char** self))BSTArray_BSFixedString_dtor)((char**)&this->emptyFilenames);
+    long long baseResult = ((long long (*)(char* self))AnimationClipDataSingleton_dtor_410e0)((char*)SCATTER_BODY(&this->projects));  // src: GUESS (medium)
     (*(long long*)&g_pAnimationClipDataSingleton) = 0;
     return baseResult;  // src: GUESS (low)
 }

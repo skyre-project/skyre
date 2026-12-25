@@ -24,7 +24,7 @@ extern "C" int DAT_14369ac98;
 // sub_1409bbc30: SkyrimScript::Logger dtor (vptr reset, member release, sub-object dtors, tail to base dtor)
 void SkyrimScript__Logger::Destruct_1409bbc30() {
     SKD_FN(1409bbc30);
-    Struct_140ff9de0* unkObj = (Struct_140ff9de0*)this->unkA8;  // src: GUESS (low) (raw pointer at 0xA8, purpose unknown)
+    Struct_140ff9de0* unkObj = (Struct_140ff9de0*)this->log;  // src: GUESS (low) (raw pointer at 0xA8, purpose unknown)
     *(void**)this = SkyrimScript_Logger_vftable;  // reset vptr to this class's vtable
     if (unkObj) {
         SkyrimScript_Log_Close(unkObj);
@@ -41,7 +41,7 @@ void SkyrimScript__Logger::LogMessage(void* arg /* src: GUESS (low) */) {
     void* helper;  // src: GUESS (medium) (per-object 0x58-byte helper stored at +0xa8)
     // Global gate: nothing happens unless DAT_1420bca10 is set.
     if (bEnableLogging_Papyrus) {
-        helper = this->unkA8;
+        helper = this->log;
         if (helper)
             goto LABEL_8;
         // One-time heap setup for the allocator before the first allocation.
@@ -51,7 +51,7 @@ void SkyrimScript__Logger::LogMessage(void* arg /* src: GUESS (low) */) {
         if (helper) {
             helper = PathConcat(helper, this->logName.data, this->logPath.data, true, 4, 0x800);
         }
-        this->unkA8 = helper;
+        this->log = helper;
         if (helper) {
         LABEL_8:
             BSLog_WriteEntry(helper, (const char*)arg, 0);
@@ -63,7 +63,7 @@ void SkyrimScript__Logger::LogMessage(void* arg /* src: GUESS (low) */) {
 // sub_1409bbe20: SkyrimScript::Logger deleting destructor (vptr reset, member/base dtors, optional delete of this).
 SkyrimScript__Logger* SkyrimScript__Logger::Destruct_1409bbe20(char flags /* src: GUESS (medium) */) {
     SKD_FN(1409bbe20);
-    Struct_140ff9de0* ownedPtr = (Struct_140ff9de0*)this->unkA8;  // src: GUESS (low)
+    Struct_140ff9de0* ownedPtr = (Struct_140ff9de0*)this->log;  // src: GUESS (low)
     *(void**)this = SkyrimScript_Logger_vftable;
     if (ownedPtr) {
         SkyrimScript_Log_Close(ownedPtr);
@@ -81,12 +81,12 @@ SkyrimScript__Logger* SkyrimScript__Logger::Destruct_1409bbe20(char flags /* src
 // sub_1409bbd70: lazily creates and caches an object at this+0xa8 (guarded by DAT_1420bca10).
 void* SkyrimScript__Logger::GetLog() {
     SKD_FN(1409bbd70);
-    Struct_140ff9ac0* obj;  // src: GUESS (medium) cached object stored at unkA8
+    Struct_140ff9ac0* obj;  // src: GUESS (medium) cached object stored at log
     try {
         // Bail out until the global guard is set.
         if (!bEnableLogging_Papyrus)
             return 0;
-        obj = (Struct_140ff9ac0*)this->unkA8;
+        obj = (Struct_140ff9ac0*)this->log;
         if (!obj) {
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
@@ -94,7 +94,7 @@ void* SkyrimScript__Logger::GetLog() {
             if (obj) {
                 obj = (Struct_140ff9ac0*)((long long (*)(void* a, const char* b, const char* c, bool d, int e, unsigned int f))PathConcat)(obj, this->logName.data, this->logPath.data, true, 4, 0x800);  // src: GUESS (low)
             }
-            this->unkA8 = obj;
+            this->log = obj;
         }
         return obj;  // src: GUESS (low)
     } catch (...) {

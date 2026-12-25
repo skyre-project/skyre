@@ -11,10 +11,10 @@ long long BGSScene__RestartActionFunctor::sub_1403a9d30(BGSSceneAction* obj /* s
     SKD_FN(1403a9d30);
     BGSScene__RestartActionFunctor* ctx /* src: GUESS (low) */ = this;
     BGSScene__RestartActionFunctor* self = ctx;  // src: GUESS (low) context block, layout not in headers
-    if (obj && ((obj->flags & 0) == 0 && (obj->unk14 & 1) != 0 || obj->GetInPhaseRange(self->currentPhase)) && self->unk08 == obj->actorID) {
+    if (obj && ((obj->flags & 0) == 0 && (obj->runStateFlags & 1) != 0 || obj->GetInPhaseRange(self->currentPhase)) && self->unk08 == obj->actorID) {
         // Unk_10 slot is untyped in the header; cast to the call signature used here.
         obj->StartAction((BGSScene*)(self->unk00));
-        obj->unk14 &= 0xfd;
+        obj->runStateFlags &= 0xfd;
     }
     return 1;
 }

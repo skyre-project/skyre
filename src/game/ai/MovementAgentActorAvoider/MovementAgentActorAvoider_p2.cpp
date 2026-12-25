@@ -242,5 +242,5 @@ void MovementAgentActorAvoider::UpdateAvoidActors(float seconds /* src: GUESS (m
         void* const parameters = this->pathingRequest->defaultParameters;
         speed = IMovementState_DenormalizeSpeed((void**)state, ((float (*)(void*))(*(const IMovementParameters_vtbl**)parameters)->GetMaxSpeed)(parameters));
     }
-    avoidance->Update(this->myID, state->DoGetMovementRadius(), speed, &this->unk60);
+    avoidance->Update(this->myID, state->DoGetMovementRadius(), speed, &this->avoidancePriority);
 }

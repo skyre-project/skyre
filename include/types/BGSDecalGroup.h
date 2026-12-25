@@ -17,8 +17,8 @@ struct BGSDecalGroup {
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     uint8_t unk00;                           // 00
     unsigned char _pad_1[0x7];
-    void* unk08;                             // 08
+    void* decalIDs;                          // 08  // src: GUESS (confidence: medium) (each entry is passed to RemoveDecal and looked up when saving)
     unsigned char _pad_10[0x8];
-    uint32_t unk18;                          // 18
+    uint32_t decalIDCount;                   // 18  // src: GUESS (confidence: high) (loop bound over the ID array; cleared when the array is freed)
 };
-static_assert(offsetof(BGSDecalGroup, unk18) == 0x18, "BGSDecalGroup layout");
+static_assert(offsetof(BGSDecalGroup, decalIDCount) == 0x18, "BGSDecalGroup layout");

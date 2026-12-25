@@ -256,8 +256,8 @@ L6:
 void BoundItemEffect::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */) {
     SKD_FN(1405c3640);
     this->ActiveEffect::SaveGame(buf);
-    buf->SaveDataEndian(&this->unkB0, 1);
-    buf->SaveDataEndian(&this->unkB1, 1);
+    buf->SaveDataEndian(&this->hasBoundItem, 1);
+    buf->SaveDataEndian(&this->needsWeaponCheck, 1);
     return (void)(DisplacedItems_SaveGame(&this->spells, buf));
 }
 
@@ -267,8 +267,8 @@ void BoundItemEffect::LoadGame(BGSLoadGameBuffer* buf /* src: GUESS (medium) */)
     SKD_FN(1405c36c0);
     // Base ActiveEffect load runs first, then the two flags and the spell array.
     this->ActiveEffect::LoadGame(buf);
-    buf->LoadDataEndian(&this->unkB0, 1);
-    buf->LoadDataEndian(&this->unkB1, 1);
+    buf->LoadDataEndian(&this->hasBoundItem, 1);
+    buf->LoadDataEndian(&this->needsWeaponCheck, 1);
     return (void)(LoadBoundItemEntryArray(&this->spells, buf));
 }
 
@@ -280,7 +280,7 @@ unsigned long long BoundItemEffect::FinishLoadGame(BGSLoadGameBuffer* buf /* src
     parentResult = this->ActiveEffect::FinishLoadGame(buf);  // src: GUESS (low)
     // 0x7E is byte 2 of flags (bit 16); no header member covers it, so it stays a raw read
     if (*((char*)this + 0x7E) & 1)
-        this->unkB2 = true;
+        this->needsEventSinkRegistration = true;
     return parentResult;  // src: GUESS (low)
 }
 
@@ -300,8 +300,8 @@ void BoundItemEffect::Revert(BGSLoadGameBuffer* buf /* src: GUESS (medium) */) {
             ((void (*)(char*, char*))sub_140728540)((char*)process, (char*)&static_cast<BSTEventSinkT<ActorInventoryEvent>&>(*this));
     }
     ((void (*)(char*, void*))ActiveEffect_Revert)((char*)this, buf);
-    *(unsigned short*)&this->unkB0 = 0x100;
-    *(unsigned char*)&this->unkB2 = 0;
+    *(unsigned short*)&this->hasBoundItem = 0x100;
+    *(unsigned char*)&this->needsEventSinkRegistration = 0;
     return (void)(ClearEntryArray_dd9d0((char*)&this->spells));
 }
 
@@ -337,7 +337,7 @@ void BoundItemEffect::Finish() {
     Obj* targetObj = (Obj*)this->target;  // src: GUESS (low)
     Actor* targetActor = targetObj ? MagicTarget_GetTargetAsActor(targetObj) : nullptr;  // src: GUESS (medium)
 
-    if (*(uint8_t*)&this->unkB0) {
+    if (*(uint8_t*)&this->hasBoundItem) {
         EffectSetting* boundObj = (EffectSetting*)ActiveEffect_QEffectSetting((char*)this);  // src: GUESS (low)
         TESForm* itemBase = (boundObj->data).associatedForm;  // src: GUESS (low)
         unsigned long long itemKey = 0;  // src: GUESS (low)
@@ -370,7 +370,7 @@ void BoundItemEffect::Finish() {
                 ActorEquipManager_UnequipObject(ActorEquipManager_pInstance, targetActor, itemKey, 0, 1, 0, 0, 0, 1, 0, 0);
             }
         }
-        *(uint8_t*)&this->unkB0 = 0;
+        *(uint8_t*)&this->hasBoundItem = 0;
     }
 }
 
@@ -394,7 +394,7 @@ void BoundItemEffect::Update() {
     MagicTarget* p50 = this->target;
     Actor* targetActor = (Actor*)(p50 ? (char*)MagicTarget_GetTargetAsActor(p50) : nullptr);  // src: GUESS (medium) (result of target lookup)
 
-    if (!*(unsigned char*)&this->unkB0) {
+    if (!*(unsigned char*)&this->hasBoundItem) {
         EffectSetting* owner = (EffectSetting*)ActiveEffect_QEffectSetting((char*)this);  // src: GUESS (low) (helper returns owning record)
         Struct_1405c39e0_candidate* candidate = (Struct_1405c39e0_candidate*)*(char**)&(owner->data).associatedForm;  // src: GUESS (medium) (object stored at +0x70)
         TESForm* formItem = (TESForm*)((candidate->unk1A == 0x29) ? (char*)candidate : nullptr);  // src: GUESS (medium) (form type 0x29 check)
@@ -416,7 +416,7 @@ void BoundItemEffect::Update() {
             targetActor->DrawWeaponMagicHands(true);
             sub_140728520((char*)aiProcess, &static_cast<BSTEventSinkT<ActorInventoryEvent>&>(*this));
             sub_140726fa0((char*)aiProcess, (char*)formItem);
-            *(unsigned char*)&this->unkB0 = 1;
+            *(unsigned char*)&this->hasBoundItem = 1;
         } else {
             void** targetHandle = (void**)this->target;  // src: GUESS (low)
             if (targetHandle) {
@@ -425,8 +425,8 @@ void BoundItemEffect::Update() {
             }
         }
     } else {
-        if (*(unsigned char*)&this->unkB2) {
-            *(unsigned char*)&this->unkB2 = 0;
+        if (*(unsigned char*)&this->needsEventSinkRegistration) {
+            *(unsigned char*)&this->needsEventSinkRegistration = 0;
             AIProcess* procOther = (AIProcess*)(targetActor ? (char*)targetActor->currentProcess : nullptr);  // src: GUESS (low)
             if (procOther) {
                 sub_140728520((char*)procOther, &static_cast<BSTEventSinkT<ActorInventoryEvent>&>(*this));
@@ -525,7 +525,7 @@ long long BoundItemEffect::DoSummon(void** handler /* src: GUESS (low) */) {
             char* sortKey = this ? (char*)&(*(void**)((char*)(this) + 0x90)) : 0;  // src: GUESS (low)
             ((void (*)(void*, void*))sub_140728520)(owner, sortKey);
             ((void (*)(void* a, void* b))sub_140726fa0)(owner, target);
-            this->unkB0 = true;
+            this->hasBoundItem = true;
             return (long long)subObj;
         }
     }

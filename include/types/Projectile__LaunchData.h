@@ -42,7 +42,7 @@ struct Projectile__LaunchData {
     float angleX;                             // 4C
     void* unk50;                              // 50
     TESObjectREFR* desiredTarget;             // 58
-    float unk60;                              // 60
+    float spreadAngles;                       // 60  // src: GUESS (confidence: high) (two floats copied whole into the projectile spreadAngles)
     float unk64;                              // 64
     TESObjectCELL* parentCell;                // 68
     MagicItem* spell;                         // 70
@@ -79,7 +79,7 @@ static_assert(offsetof(Projectile__LaunchData, angleZ) == 0x48, "Projectile__Lau
 static_assert(offsetof(Projectile__LaunchData, angleX) == 0x4C, "Projectile__LaunchData layout");
 static_assert(offsetof(Projectile__LaunchData, unk50) == 0x50, "Projectile__LaunchData layout");
 static_assert(offsetof(Projectile__LaunchData, desiredTarget) == 0x58, "Projectile__LaunchData layout");
-static_assert(offsetof(Projectile__LaunchData, unk60) == 0x60, "Projectile__LaunchData layout");
+static_assert(offsetof(Projectile__LaunchData, spreadAngles) == 0x60, "Projectile__LaunchData layout");
 static_assert(offsetof(Projectile__LaunchData, unk64) == 0x64, "Projectile__LaunchData layout");
 static_assert(offsetof(Projectile__LaunchData, parentCell) == 0x68, "Projectile__LaunchData layout");
 static_assert(offsetof(Projectile__LaunchData, spell) == 0x70, "Projectile__LaunchData layout");

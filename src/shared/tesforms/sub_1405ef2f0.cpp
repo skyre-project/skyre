@@ -116,7 +116,7 @@ extern "C" int sub_1405ef2f0(Struct_1405ef2f0_owner* owner /* src: GUESS (low) *
                                 rec = MenuTopic_ctor(mem, topic->ownerQuest, topic, found, handle, 0);  // src: GUESS (low)
                             else
                                 rec = 0;
-                            rec->unk40 = &rec->unk18;
+                            rec->currentResponse = &rec->responses;
                             node->unk00 = rec;
                             if (sub_140163c40(((Struct_1405ef2f0_handle_3*)handle)->unk70, handle) == (long long)entry) {
                                 sub_140163b50(((Struct_1405ef2f0_handle_3*)handle)->unk70, rec);

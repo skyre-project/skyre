@@ -359,24 +359,24 @@ unsigned int SynchronizedMap::Find(Opaque_140fc4e70_key* key /* src: GUESS (medi
     bool found = SynchronizedMap_FindInBucket_c49c0((Ctx*)slot, bucket, key);  // src: GUESS (medium)
     if (found) {
         SynchronizedMapEntry* old = (SynchronizedMapEntry*)*out;  // src: GUESS (medium)
-        Struct_140fc4e70_ptr* ptr = (Struct_140fc4e70_ptr*)((uintptr_t)slot->unk28 & ~(uintptr_t)1);  // src: GUESS (medium)
+        Struct_140fc4e70_ptr* ptr = (Struct_140fc4e70_ptr*)((uintptr_t)slot->currentNode & ~(uintptr_t)1);  // src: GUESS (medium)
         void* cur = ptr->unk08;  // src: GUESS (medium)
         if (old != cur) {
             if (cur)
                 _InterlockedIncrement((volatile long*)((Struct_140fc4e70_cur*)cur)->unk08);
             *out = cur;
             // release the previous holder; the last reference destroys it
-            if (old && _InterlockedExchangeAdd((volatile long*)&old->unk08, -1) == 1)
+            if (old && _InterlockedExchangeAdd((volatile long*)&old->nextHazard, -1) == 1)
                 ((PolymorphicObject*)old)->DeletingDtor(1);
         }
         _mm_mfence();
-        if ((*(uintptr_t*)(((uintptr_t)slot->unk28 & ~(uintptr_t)1) + 0x10) & 1) != 0)
+        if ((*(uintptr_t*)(((uintptr_t)slot->currentNode & ~(uintptr_t)1) + 0x10) & 1) != 0)
             found = false;
     }
     // clear the three ctx slots
-    *(void**)slot->unk08 = 0;
-    *(void**)slot->unk10 = 0;
-    *(void**)slot->unk18 = 0;
+    *(void**)slot->nextHazard = 0;
+    *(void**)slot->currentHazard = 0;
+    *(void**)slot->previousHazard = 0;
     return (unsigned int)(bool)(found);
 }
 

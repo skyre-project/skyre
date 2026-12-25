@@ -86,11 +86,11 @@ static_assert(offsetof(QueuedCharacter, artObject) == 0x78, "QueuedCharacter lay
 static_assert(offsetof(QueuedCharacter, unk80) == 0x80, "QueuedCharacter layout");
 static_assert(offsetof(QueuedCharacter, baseModelIndex) == 0x88, "QueuedCharacter layout");
 static_assert(offsetof(QueuedCharacter, projectToLoadA) == 0x90, "QueuedCharacter layout");
-static_assert(offsetof(QueuedCharacter, unk198) == 0x198, "QueuedCharacter layout");
-static_assert(offsetof(QueuedCharacter, unk1A0) == 0x1A0, "QueuedCharacter layout");
+static_assert(offsetof(QueuedCharacter, animationProjectPath) == 0x198, "QueuedCharacter layout");
+static_assert(offsetof(QueuedCharacter, animationProjectPathLength) == 0x1A0, "QueuedCharacter layout");
 static_assert(offsetof(QueuedCharacter, refHandle) == 0x2C0, "QueuedCharacter layout");
 static_assert(offsetof(QueuedCharacter, cloned3D) == 0x2C8, "QueuedCharacter layout");
 static_assert(offsetof(QueuedCharacter, attachDistant3DTask) == 0x2D0, "QueuedCharacter layout");
 static_assert(offsetof(QueuedCharacter, queuedAnimations) == 0x2D8, "QueuedCharacter layout");
-static_assert(offsetof(QueuedCharacter, unk2E0) == 0x2E0, "QueuedCharacter layout");
-static_assert(offsetof(QueuedCharacter, unk2E8) == 0x2E8, "QueuedCharacter layout");
+static_assert(offsetof(QueuedCharacter, queuedHead) == 0x2E0, "QueuedCharacter layout");
+static_assert(offsetof(QueuedCharacter, queuedHelmet) == 0x2E8, "QueuedCharacter layout");

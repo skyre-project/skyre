@@ -36,7 +36,7 @@ struct TeleportDoorSearch : public AStarSearch {
 
     TESForm* unk158;                          // 158  (retail code: TESForm)
     uint64_t cell;                            // 160  std::uint64_t  // src: GUESS (confidence: medium) +0x160 (old: unk160)
-    float unk168;                             // 168
+    float startLocation;                      // 168  // src: GUESS (confidence: high) (BuildNodePath assigns the start location here; door distance is measured from it)
     float unk16C;                             // 16C
     float unk170;                             // 170
     unsigned char _pad_174[0x24];
@@ -44,10 +44,10 @@ struct TeleportDoorSearch : public AStarSearch {
     unsigned char _pad_199[0x7];
     int64_t unk1A0;                           // 1A0  std::int64_t
     int64_t unk1A8;                           // 1A8  std::int64_t
-    int32_t unk1B0;                           // 1B0  std::int32_t
+    int32_t pathRestriction;                  // 1B0  std::int32_t  // src: GUESS (confidence: high) (BuildNodePath stores its restriction argument; limits which doors and goals count)
     float unk1B4;                             // 1B4
     void* unk1B8;                             // 1B8
-    clib::BSTArray<void> unk1C0;              // 1C0  BSTArray<void>
+    clib::BSTArray<void> spaceDoors;          // 1C0  BSTArray<void>  // src: GUESS (confidence: medium) (refilled with the doors of the searched space, each tried as a connection)
     uint32_t unk1D8;                          // 1D8  std::uint32_t
     unsigned char _pad_1DC[0x4];
 
@@ -89,14 +89,14 @@ static_assert(offsetof(TeleportDoorSearch, isRunningInTasklet) == 0x148, "Telepo
 static_assert(offsetof(TeleportDoorSearch, connectedNodesCount) == 0x150, "TeleportDoorSearch layout");
 static_assert(offsetof(TeleportDoorSearch, unk158) == 0x158, "TeleportDoorSearch layout");
 static_assert(offsetof(TeleportDoorSearch, cell) == 0x160, "TeleportDoorSearch layout");
-static_assert(offsetof(TeleportDoorSearch, unk168) == 0x168, "TeleportDoorSearch layout");
+static_assert(offsetof(TeleportDoorSearch, startLocation) == 0x168, "TeleportDoorSearch layout");
 static_assert(offsetof(TeleportDoorSearch, unk16C) == 0x16C, "TeleportDoorSearch layout");
 static_assert(offsetof(TeleportDoorSearch, unk170) == 0x170, "TeleportDoorSearch layout");
 static_assert(offsetof(TeleportDoorSearch, unk198) == 0x198, "TeleportDoorSearch layout");
 static_assert(offsetof(TeleportDoorSearch, unk1A0) == 0x1A0, "TeleportDoorSearch layout");
 static_assert(offsetof(TeleportDoorSearch, unk1A8) == 0x1A8, "TeleportDoorSearch layout");
-static_assert(offsetof(TeleportDoorSearch, unk1B0) == 0x1B0, "TeleportDoorSearch layout");
+static_assert(offsetof(TeleportDoorSearch, pathRestriction) == 0x1B0, "TeleportDoorSearch layout");
 static_assert(offsetof(TeleportDoorSearch, unk1B4) == 0x1B4, "TeleportDoorSearch layout");
 static_assert(offsetof(TeleportDoorSearch, unk1B8) == 0x1B8, "TeleportDoorSearch layout");
-static_assert(offsetof(TeleportDoorSearch, unk1C0) == 0x1C0, "TeleportDoorSearch layout");
+static_assert(offsetof(TeleportDoorSearch, spaceDoors) == 0x1C0, "TeleportDoorSearch layout");
 static_assert(offsetof(TeleportDoorSearch, unk1D8) == 0x1D8, "TeleportDoorSearch layout");

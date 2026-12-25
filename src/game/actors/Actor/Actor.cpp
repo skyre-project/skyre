@@ -6102,7 +6102,7 @@ void Actor::AddWornOutfit(TESForm* form /* src: GUESS (high) */, char flag /* sr
 
     InventoryChangesList* nodeSet = (InventoryChangesList*)this->MakeInventoryChanges();  // src: GUESS (medium)
     int formIdKey = form->formID;  // src: GUESS (medium)
-    ActorOutfitItemNode* bucket = (ActorOutfitItemNode*)nodeSet->unk00;  // src: GUESS (low)
+    ActorOutfitItemNode* bucket = (ActorOutfitItemNode*)nodeSet->entryList;  // src: GUESS (low)
     Actor* target = 0;  // src: GUESS (medium)
     if ((char)this->formType == '>')
         target = this;
@@ -9029,15 +9029,15 @@ L64:
   if (v38) {
     v7 = Actor_InitiateStealWarning((char*)v27, a6);
   } else {
-    v63 = v21->unk0C;
+    v63 = v21->criminalHandle;
     v58 = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_676c0(&v63, (char**)&v58);
     Actor_AddFactionMinorCrime((char*)v27, 1);
-    Actor_SayCrimeDialogue((char*)v10, v21->unk04, (char*)v58, a2, 0x26);
+    Actor_SayCrimeDialogue((char*)v10, v21->crimeType, (char*)v58, a2, 0x26);
     if (v31 && v55) v27->InitiateAlarm((long long)v21, 0, 1, 0);
     v42 = false;
     if (v21->victimActor) {
-      v64 = v21->unk0C;
+      v64 = v21->criminalHandle;
       v70 = 0;
       BSPointerHandleManagerInterface_GetSmartPointer_676c0(&v64, (char**)&v70);
       ((unsigned*)&v57)[1] = 1;
@@ -9055,14 +9055,14 @@ L64:
       BSTArrayBase_ctor((char*)&v76.cnt);
       Opaque_140681de0_v73* v73p = (Opaque_140681de0_v73*)&v76;
       v73 = v73p;
-      v65 = v21->unk0C;
+      v65 = v21->criminalHandle;
       v74 = 0;
       BSPointerHandleManagerInterface_GetSmartPointer_676c0(&v65, (char**)&v74);
-      v66 = v21->unk08;
+      v66 = v21->victimHandle;
       v75 = 0;
       BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&v66, &v75);
       ProcessLists_AlertWitnesses((char*)ProcessLists_pInstance, (Ctx*)&v73);
-      v67 = v21->unk08;
+      v67 = v21->victimHandle;
       v61 = 0;
       BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&v67, &v61);
       v44 = v27->GetCrimeTrackingFaction();
@@ -9490,7 +9490,7 @@ DONE_VISIT:
 void Actor::DoTrap2(TrapEntry* trap, TargetEntry* target) {
     SKD_FN(14068a450);
     // Resolve the trap owner and the player reference by handle.
-    unsigned trapOwnerHandle = trap->unk20;  // src: GUESS (medium)
+    unsigned trapOwnerHandle = trap->refHandle;  // src: GUESS (medium)
     RefPtr trapOwnerRef;  // src: GUESS (low)
     BSPointerHandleManagerInterface_GetSmartPointer(&trapOwnerHandle, (Struct_14017be10*)&trapOwnerRef.p);  // src: GUESS (low)
     unsigned playerHandle = g_pPlayer->grabbedObject;  // src: GUESS (medium)
@@ -9500,7 +9500,7 @@ void Actor::DoTrap2(TrapEntry* trap, TargetEntry* target) {
     // Early out: same actor as the global and both references match.
     if (((char*)this) == ((char*)TESObjectREFR_pPlayerRefr) && trapOwnerRef.p && trapOwnerRef.p == playerRef.p)
         return;
-    if (target->unk08 & 1)
+    if (target->isHitProcessed & 1)
         return;
 
     bhkCharacterController* controller = 0;  // src: GUESS (medium) [retyped controller -> bhkCharacterController: GUESS (confidence: medium), read off the code]
@@ -9508,14 +9508,14 @@ void Actor::DoTrap2(TrapEntry* trap, TargetEntry* target) {
     if (process)
         controller = AIProcess_GetCharController(process);
 
-    Struct_14068a450_trapBody* trapBody = (Struct_14068a450_trapBody*)trap->unk18;  // src: GUESS (medium)
+    Struct_14068a450_trapBody* trapBody = (Struct_14068a450_trapBody*)trap->collidable;  // src: GUESS (medium)
     Struct_14068a450_trapOwner* trapOwner;  // src: GUESS (low)
     if (trapBody->unk28 == 1 && (trapOwner = (Struct_14068a450_trapOwner*)((char*)trapBody + trapBody->unk20)) != 0) {
         __m128 bodyPos;  // src: GUESS (low)
         __m128 hitPos;   // src: GUESS (low)
-        if (!(target->unk08 & 1)) {
-            bodyPos = _mm_loadu_ps((float*)&target->unk40);
-            hitPos = _mm_loadu_ps((float*)&target->unk30);
+        if (!(target->isHitProcessed & 1)) {
+            bodyPos = _mm_loadu_ps((float*)&target->hitVelocity);
+            hitPos = _mm_loadu_ps((float*)&target->hitPosition);
         } else {
             bodyPos = _mm_loadu_ps(&trapOwner->unk230);
             hitPos = _mm_loadu_ps(&trapOwner->unk1A0);
@@ -9534,22 +9534,22 @@ void Actor::DoTrap2(TrapEntry* trap, TargetEntry* target) {
         }
     } else {
         __m128 hitPos;  // src: GUESS (low)
-        if (target->unk08 & 1)
+        if (target->isHitProcessed & 1)
             hitPos = _mm_loadu_ps(&trapBody->unk10->unk30);
         else
-            hitPos = _mm_loadu_ps((float*)&target->unk30);
+            hitPos = _mm_loadu_ps((float*)&target->hitPosition);
         (void)hitPos;
         Actor_GetHeight(this);
     }
 
     // vtbl slot 0x099 (+0x4C8) is IsDead(Actor*, bool); the result is discarded here.
     this->IsDead(false);
-    if ((*(unsigned*)(((char *)trap->unk18) + 0x2C) & 0x7f) == 0x10) {
+    if ((*(unsigned*)(((char *)trap->collidable) + 0x2C) & 0x7f) == 0x10) {
         // Trap type 0x10: notify the ActorValueOwner sub-object at this+0xB8.
         char* avOwner = (char*)&static_cast<ActorValueOwner&>(*this);  // src: GUESS (medium)
         (*(void (**)(char*, int))(*(char**)avOwner + 8))(avOwner, 0x28);
     }
-    *(unsigned*)&target->unk08 |= 1;  // mark the target entry as processed
+    *(unsigned*)&target->isHitProcessed |= 1;  // mark the target entry as processed
 }
 
 // sub_14068a650  name: Actor::DoTrap  // src: LE_MAP (?DoTrap@Actor@@UAEXAAVTrapData@@@Z, matched within its source file (tools: small pool), confidence: high: second source: both programs; CommonLib: Actor::DoTrap1)
@@ -10655,7 +10655,7 @@ float* Actor::GetLookingAtLocation(float* out__p /* src: GUESS (medium) */) {
     *(unsigned int*)out = *(unsigned int*)&rec->world.translate.x;
     out->unk04 = rec->world.translate.y;
   } else {
-    // No override: compute the point from the actor's position and its unk0C value.
+    // No override: compute the point from the actor's position and its height.
     float unk0C = Actor_GetHeight(this);  // src: GUESS (low)
     float outY = this->data.location.y + out->unk04;  // src: GUESS (medium)
     outZ = (float)((float)(unk0C * 0.9f) + out->unk08) + this->data.location.z;
@@ -17972,8 +17972,8 @@ CombatPath* Actor::Create_1408ed2d0(CombatPathDesc* goal__p /* src: GUESS (mediu
         // single-goal path: resolve the goal's smart pointer and build directly
         RefGuard_1408ed2d0 g;
         char* out = nullptr;  // src: GUESS (medium)
-        BSPointerHandleManagerInterface_GetSmartPointer_7ed00((unsigned int*)goal->unk08, &out);
-        float f = ((Struct_1408ed2d0_unk08*)goal->unk08)->unk04;  // src: GUESS (medium)
+        BSPointerHandleManagerInterface_GetSmartPointer_7ed00((unsigned int*)goal->goals, &out);
+        float f = ((Struct_1408ed2d0_unk08*)goal->goals)->unk04;  // src: GUESS (medium)
         g.p = out;
         long long res = CombatPathUtilities_CreatePath_ecc80(this, (long long)out, f, arg);  // src: GUESS (medium)
         return (CombatPath*)((void*)res);

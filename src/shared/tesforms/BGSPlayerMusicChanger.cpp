@@ -154,7 +154,7 @@ BSEventNotifyControl BGSPlayerMusicChanger::ProcessEvent(BGSActorCellEvent* hand
                         static_assert(sizeof(slf_v10_t1) <= 0x4, "splitlocal_fix: v11 overruns its retail slot");
                         v10 = (char*)&oldCell->unk20;
                         v11 = 1;
-                        BSTEventSource_SendEvent_44ca0((char*)&this->unk10, &v10);
+                        BSTEventSource_SendEvent_44ca0((char*)&this->musicEventSource, &v10);
                     }
                     if (newCell) {
                         // splitlocal_fix: retail stack record rsp+0x38..0x44 {v12 +0x0, v13 +0x8} as ONE object (were separate locals)
@@ -167,7 +167,7 @@ BSEventNotifyControl BGSPlayerMusicChanger::ProcessEvent(BGSActorCellEvent* hand
                         static_assert(sizeof(slf_v12_t1) <= 0x4, "splitlocal_fix: v13 overruns its retail slot");
                         v12 = (char*)&newCell->unk20;
                         v13 = 0;
-                        BSTEventSource_SendEvent_44ca0((char*)&this->unk10, &v12);
+                        BSTEventSource_SendEvent_44ca0((char*)&this->musicEventSource, &v12);
                     }
                     *(char**)&this->lastCellMusic = (char*)newCell;
                 }

@@ -682,7 +682,7 @@ TESForm* TESObjectLAND::GetMainTexture(Opaque_1402aaa70_lookupCtx* lookupCtx /* 
         if (bestWeight <= 1.0f - weightSum) {
             if (this->loadedData != nullptr) form = (TESForm*)((void**)(&this->loadedData->unk4890))[(unsigned long long)blend.t];
         } else if (bestIdx < 6 && this->loadedData != nullptr) {
-            form = (TESForm*)((void**)(&this->loadedData->unk48B0))[((unsigned long long)bestIdx + (unsigned long long)blend.t * 6)];
+            form = (TESForm*)((void**)(&this->loadedData->quadLayerTextures))[((unsigned long long)bestIdx + (unsigned long long)blend.t * 6)];
         }
     }
     return form;
@@ -1605,7 +1605,7 @@ unsigned int TESObjectLAND::FindFreeLayerSlot(uint8_t a2) {
     if (!layerData)
         return 0xFFFFFFFFu;
     unsigned int result = 0;
-    for (uint64_t* i = (uint64_t*)((char*)&layerData->unk48B0[0] + 0x30ull * a2); *i; ++i) {
+    for (uint64_t* i = (uint64_t*)((char*)&layerData->quadLayerTextures[0] + 0x30ull * a2); *i; ++i) {
         ++result;
         if (result >= 5u)
             return 0xFFFFFFFFu;

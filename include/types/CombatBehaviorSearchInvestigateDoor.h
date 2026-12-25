@@ -17,6 +17,6 @@ struct CombatBehaviorSearchInvestigateDoor {
     void* path;                              // 00  // src: FO4_PDB (confidence: high) (CombatBehaviorSearchInvestigateDoor::spPath)
     uint32_t searchDoorHandle;               // 08  // src: FO4_PDB (confidence: medium) (CombatBehaviorSearchInvestigateDoor::hSearchDoor)
     float unk0C;                             // 0C
-    float unk10;                             // 10
+    float waitDuration;                      // 10  // src: GUESS (confidence: high) (set to 3 seconds and compared with the time since the fade out)
 };
-static_assert(offsetof(CombatBehaviorSearchInvestigateDoor, unk10) == 0x10, "CombatBehaviorSearchInvestigateDoor layout");
+static_assert(offsetof(CombatBehaviorSearchInvestigateDoor, waitDuration) == 0x10, "CombatBehaviorSearchInvestigateDoor layout");

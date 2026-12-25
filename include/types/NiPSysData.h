@@ -107,7 +107,7 @@ struct NiPSysData : public NiParticlesData {
     NiParticleInfo* particleInfo;             // 90
     void* rotationSpeeds;                     // 98  float*
     uint16_t addedParticleCount;              // A0  std::uint16_t
-    uint16_t unkA2;                           // A2  std::uint16_t
+    uint16_t addedParticleBaseIndex;          // A2  std::uint16_t  // src: GUESS (confidence: high) (ResolveAddedParticles walks addedParticleCount particles from this index)
     uint32_t padA4;                           // A4  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
@@ -147,11 +147,11 @@ static_assert(offsetof(NiPSysData, speedToAspectSpeed2) == 0x78, "NiPSysData lay
 static_assert(offsetof(NiPSysData, active) == 0x7C, "NiPSysData layout");
 static_assert(offsetof(NiPSysData, pad7E) == 0x7E, "NiPSysData layout");
 static_assert(offsetof(NiPSysData, textureIndices) == 0x80, "NiPSysData layout");
-static_assert(offsetof(NiPSysData, unk88) == 0x88, "NiPSysData layout");
+static_assert(offsetof(NiPSysData, velocityAlignStretchFlags) == 0x88, "NiPSysData layout");
 static_assert(offsetof(NiPSysData, pad8A) == 0x8A, "NiPSysData layout");
 static_assert(offsetof(NiPSysData, pad8C) == 0x8C, "NiPSysData layout");
 static_assert(offsetof(NiPSysData, particleInfo) == 0x90, "NiPSysData layout");
 static_assert(offsetof(NiPSysData, rotationSpeeds) == 0x98, "NiPSysData layout");
 static_assert(offsetof(NiPSysData, addedParticleCount) == 0xA0, "NiPSysData layout");
-static_assert(offsetof(NiPSysData, unkA2) == 0xA2, "NiPSysData layout");
+static_assert(offsetof(NiPSysData, addedParticleBaseIndex) == 0xA2, "NiPSysData layout");
 static_assert(offsetof(NiPSysData, padA4) == 0xA4, "NiPSysData layout");

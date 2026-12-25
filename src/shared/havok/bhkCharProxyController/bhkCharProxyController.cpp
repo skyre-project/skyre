@@ -559,9 +559,9 @@ long long bhkCharProxyController::contactPointAddedCallback(hkpCharacterProxy* p
     unsigned int eventCode = ((Struct_1410980a0_unk30*)(((Struct_1410980a0_eventData*)eventData)->unk30))->unk2C;  // src: GUESS (low): event type word from nested record
     u64 result = eventCode;  // src: GUESS (low): default return, raw event code
     if ((eventCode & 0x7f) == 0x1e) {
-        unsigned int tag = this->unk318;  // src: GUESS (low): stored tag, 0 = any
+        unsigned int tag = this->contactFilterGroup;  // src: GUESS (low): stored tag, 0 = any
         if (!tag || (result = (eventCode >> 16), (unsigned int)result == tag)) {
-            ++this->unk314;  // matched-event counter
+            ++this->charContactCount;  // matched-event counter
             if (this->unk31D) {
                 char* obj = (char*)((Struct_1410980a0_this*)this)->unk10;  // src: GUESS (medium): embedded listener interface
                 char* vt = *(char**)obj;  // src: GUESS (medium): vtable of embedded interface
@@ -1106,14 +1106,14 @@ void bhkCharProxyController::contactPointRemovedCallback_141098140(hkpCharacterP
     SKD_FN(141098140);
     Struct_141098140_a3* a3 = (Struct_141098140_a3*)a3__p;
     (void)((void*)proxy);
-    uint32_t count = (this->unk314);
+    uint32_t count = (this->charContactCount);
     if (count) {
         Struct_141098140_p* p = a3->unk30;
         uint32_t val = p->unk2C;
         if ((uint8_t)(val & 0x7F) == 0x1E) {
-            uint32_t filter = this->unk318;
+            uint32_t filter = this->contactFilterGroup;
             if (!filter || (val >> 16) == filter) {
-                this->unk314 = count - 1;
+                this->charContactCount = count - 1;
             }
         }
     }

@@ -551,10 +551,10 @@ void TESFaction::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer /* name src: FO4_P
     this->TESForm::SaveGame(apSaveGameBuffer);
     TESReactionForm_SaveGame((char*)&static_cast<TESReactionForm&>(*this), (char*)apSaveGameBuffer);
     // flags word of the save buffer selects which optional blocks are written
-    uint32_t flags = *(uint32_t*)&apSaveGameBuffer->unk1B;  // src: GUESS (low)
+    uint32_t flags = *(uint32_t*)&apSaveGameBuffer->changeFlags;  // src: GUESS (low)
     if (flags & 2) {
         apSaveGameBuffer->SaveDataEndian(&this->data, 4);
-        flags = *(uint32_t*)&apSaveGameBuffer->unk1B;
+        flags = *(uint32_t*)&apSaveGameBuffer->changeFlags;
     }
     // sign bit of the flags word gates the crime/vendor-timestamp block
     if ((int)flags < 0) {

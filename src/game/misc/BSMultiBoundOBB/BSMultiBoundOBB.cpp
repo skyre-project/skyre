@@ -149,7 +149,7 @@ NiObject* BSMultiBoundOBB::CreateClone(void* cloning /* src: GUESS (medium) */) 
     if (allocated) {
         allocated->Construct_140fcea20();
         clone->unk00 = BSMultiBoundOBB_vftable;
-        ((BSMultiBoundOBB*)clone)->unk64 = true;
+        ((BSMultiBoundOBB*)clone)->isAxisAligned = true;
     } else {
         clone = 0;
     }
@@ -157,7 +157,7 @@ NiObject* BSMultiBoundOBB::CreateClone(void* cloning /* src: GUESS (medium) */) 
     _mm_storeu_si128((__m128i*)&clone->unk40, _mm_loadu_si128((__m128i*)&this->rotation));
     _mm_storeu_si128((__m128i*)&clone->unk50, _mm_loadu_si128((__m128i*)&this->rotation.entry[1][1]));  // src: GUESS (confidence: medium) (read off the code: member BSMultiBoundOBB (member rotation.entry[1][1]))
     ((BSMultiBoundOBB*)clone)->rotation.entry[2][2] = this->rotation.entry[2][2];  // src: GUESS (confidence: medium) (read off the code: clone -> BSMultiBoundOBB)
-    ((BSMultiBoundOBB*)clone)->unk64 = this->unk64;
+    ((BSMultiBoundOBB*)clone)->isAxisAligned = this->isAxisAligned;
     return (NiObject*)(clone);  // src: GUESS (low)
 }
 
@@ -170,7 +170,7 @@ void BSMultiBoundOBB::LoadBinary(NiStream* stream) {
     this->BSMultiBoundAABB::LoadBinary(stream);
     NiMatrix3_LoadBinary(&this->rotation, stream);
     char axisAligned = BSMultiBoundOBB_IsRotationAxisAligned(this);  // src: GUESS (medium) (result of axis-aligned test, cached below)
-    *(char*)&this->unk64 = axisAligned;  // kept as raw byte store: unk64 is bool, a bool store would change codegen
+    *(char*)&this->isAxisAligned = axisAligned;  // kept as raw byte store: isAxisAligned is bool, a bool store would change codegen
     return;  // src: GUESS (low)
 }
 
@@ -206,7 +206,7 @@ bool BSMultiBoundOBB::IsEqual(NiObject* object) {
 BSMultiBoundOBB* BSMultiBoundOBB::Construct() {
     SKD_FN(140fcf800);
     this->Construct_140fcea20();
-    this->unk64 = true;  // flag at +0x64 (unk64)
+    this->isAxisAligned = true;  // flag at +0x64 (isAxisAligned)
     (*(void**)this) = vtbl_141800260;
     return this;
 }
@@ -296,7 +296,7 @@ void BSMultiBoundOBB::GetVertices(float* corners /* src: GUESS (medium) */) {
 // Returns 0 = outside, 1 = intersects, 2 = sphere fully inside.
 unsigned BSMultiBoundOBB::CheckBound(float* a2) {
     SKD_FN(140fcfb20);
-    if (*(unsigned char*)&this->unk64)
+    if (*(unsigned char*)&this->isAxisAligned)
         return this->BSMultiBoundAABB::CheckBound(a2);
 
     float sy = a2[1];
@@ -401,7 +401,7 @@ long long BSMultiBoundOBB::CheckBound_140fcfd90(BSMultiBound* other /* src: GUES
 // A box whose +0x34 (z half extent) is 0 has duplicated corner pairs, so every other corner (starting at 1) is tested.
 unsigned int BSMultiBoundOBB::WithinFrustum(char* planes /* src: GUESS (medium) */) {
     SKD_FN(140fd02b0);
-    if (this->unk64)
+    if (this->isAxisAligned)
         return (unsigned int)(unsigned char)(this->BSMultiBoundAABB::WithinFrustum((Struct_140fcef10*)planes));
     float corners[24];  // src: GUESS (medium) 8 OBB corners, 3 floats each
     memset(corners, 0, sizeof(corners));
@@ -445,7 +445,7 @@ char BSMultiBoundOBB::CompletelyWithinFrustum_140fd0410(void* frustum /* src: GU
     SKD_FN(140fd0410);
     Struct_140fd0410_planes* planes = (Struct_140fd0410_planes*)frustum;  // src: GUESS (medium) frustum plane block, mask at +0x60
     // Flag at 0x64 selects the alternate (AABB) path.
-    if (this->unk64)
+    if (this->isAxisAligned)
         return BSMultiBoundAABB_CompletelyWithinFrustum(this, frustum);
     float corners[24];  // src: GUESS (high) 8 corners x 3 floats
     memset(corners, 0, sizeof(corners));
@@ -475,7 +475,7 @@ char BSMultiBoundOBB::CompletelyWithinFrustum_140fd0410(void* frustum /* src: GU
 bool BSMultiBoundOBB::GetWithinPoint(void* a2__p) {
     SKD_FN(140fd0510);
     float* a2 = (float*)a2__p;
-    if (*(unsigned char*)&this->unk64)
+    if (*(unsigned char*)&this->isAxisAligned)
         return this->BSMultiBoundAABB::GetWithinPoint(a2);
 
     __declspec(align(16)) char buf[0x30];
@@ -507,7 +507,7 @@ BSMultiBoundOBB* BSMultiBoundOBB::CreateObject() {
             return nullptr;
         obb->Construct_140fcea20();  // src: GUESS (low)
         (*(void**)obb) = BSMultiBoundOBB_vftable;  // OBB vtable
-        obb->unk64 = true;  // flag byte at 0x64
+        obb->isAxisAligned = true;  // flag byte at 0x64
         return obb;  // src: GUESS (low)
     } catch (...) {
         throw;

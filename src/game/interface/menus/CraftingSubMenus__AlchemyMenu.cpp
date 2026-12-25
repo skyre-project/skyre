@@ -435,7 +435,7 @@ void CraftingSubMenus__AlchemyMenu::CraftItem() {
     }
 
     uint32_t* selBegin;
-    if (this->unk130) {
+    if (this->selectedIndexCount) {
         selBegin = (uint32_t*)&((Struct_14091fab0_this*)this)->unk120;
         if ((*(int32_t*)&this->selectedIndexes) >= 0)
             selBegin = (uint32_t*)((Struct_14091fab0_this*)this)->unk120;
@@ -444,7 +444,7 @@ void CraftingSubMenus__AlchemyMenu::CraftItem() {
     }
 
     while (true) {
-        uint32_t selCount = this->unk130;
+        uint32_t selCount = this->selectedIndexCount;
         uint32_t* selEnd;
         if (selCount) {
             uint32_t* base = (uint32_t*)&((Struct_14091fab0_this*)this)->unk120;
@@ -557,7 +557,7 @@ void CraftingSubMenus__AlchemyMenu::CraftItem() {
         }
     }
 
-    if (this->unk130 > 1) {
+    if (this->selectedIndexCount > 1) {
         SmallIdxArray usedIndices;
         {
             void* functor[2];
@@ -602,7 +602,7 @@ void CraftingSubMenus__AlchemyMenu::CraftItem() {
         }
 
         uint32_t selIdx = 0;
-        uint32_t totalSel = this->unk130;
+        uint32_t totalSel = this->selectedIndexCount;
         if (totalSel) {
             do {
                 uint32_t* selArr = (uint32_t*)&((Struct_14091fab0_this*)this)->unk120;
@@ -615,7 +615,7 @@ void CraftingSubMenus__AlchemyMenu::CraftItem() {
                         found = k;
                 }
                 if (found == 0xFFFFFFFF) {
-                    for (uint32_t otherIdx = 0; otherIdx < this->unk130; ++otherIdx) {
+                    for (uint32_t otherIdx = 0; otherIdx < this->selectedIndexCount; ++otherIdx) {
                         if (otherIdx != selIdx) {
                             int32_t capFlag = (*(int32_t*)&this->selectedIndexes);
                             uint32_t* arr1 = (capFlag >= 0) ? (uint32_t*)((Struct_14091fab0_this*)this)->unk120 : (uint32_t*)&((Struct_14091fab0_this*)this)->unk120;
@@ -629,7 +629,7 @@ void CraftingSubMenus__AlchemyMenu::CraftItem() {
                     }
                 }
                 ++selIdx;
-                totalSel = this->unk130;
+                totalSel = this->selectedIndexCount;
             } while (selIdx < totalSel);
         }
     }

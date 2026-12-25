@@ -473,7 +473,7 @@ struct MissileProjectile {
     bool preDestroyed;                        // 9B
     uint32_t pad9C;                           // 9C  std::uint32_t
     clib::BSSimpleList<void*> impacts;        // A0  BSSimpleList<ImpactData*>
-    clib::NiTransform unk0B0;                 // B0  NiTransform
+    clib::NiTransform stickTransform;         // B0  NiTransform  // src: GUESS (confidence: medium) (ProcessStick stores pose relative to the hit node; UpdateImpl reapplies it)
     float unk0E4;                             // E4
     void* unk0E8;                             // E8  bhkSimpleShapePhantom*
     clib::BSSpinLock unk0F0;                  // F0  mutable BSSpinLock
@@ -486,7 +486,7 @@ struct MissileProjectile {
     uint32_t desiredTarget;                   // 12C  ObjectRefHandle
     clib::BSSoundHandle sndHandle;            // 130  BSSoundHandle
     clib::BSSoundHandle sndCountdown;         // 13C  BSSoundHandle
-    void* unk148;                             // 148  std::uint32_t*
+    void* aimTarget;                          // 148  std::uint32_t*  // src: GUESS (confidence: medium) (UpdateImpl aims the projectile at its line-of-sight position)
     InventoryEntryData* inventoryEntryData;   // 150  // src: GUESS (confidence: medium) +0x150 (old: unk150)
     BGSExplosion* explosion;                  // 158
     MagicItem* spell;                         // 160
@@ -554,7 +554,7 @@ static_assert(offsetof(MissileProjectile, modelState) == 0x9A, "MissileProjectil
 static_assert(offsetof(MissileProjectile, preDestroyed) == 0x9B, "MissileProjectile layout");
 static_assert(offsetof(MissileProjectile, pad9C) == 0x9C, "MissileProjectile layout");
 static_assert(offsetof(MissileProjectile, impacts) == 0xA0, "MissileProjectile layout");
-static_assert(offsetof(MissileProjectile, unk0B0) == 0xB0, "MissileProjectile layout");
+static_assert(offsetof(MissileProjectile, stickTransform) == 0xB0, "MissileProjectile layout");
 static_assert(offsetof(MissileProjectile, unk0E4) == 0xE4, "MissileProjectile layout");
 static_assert(offsetof(MissileProjectile, unk0E8) == 0xE8, "MissileProjectile layout");
 static_assert(offsetof(MissileProjectile, unk0F0) == 0xF0, "MissileProjectile layout");
@@ -567,7 +567,7 @@ static_assert(offsetof(MissileProjectile, shooter) == 0x128, "MissileProjectile 
 static_assert(offsetof(MissileProjectile, desiredTarget) == 0x12C, "MissileProjectile layout");
 static_assert(offsetof(MissileProjectile, sndHandle) == 0x130, "MissileProjectile layout");
 static_assert(offsetof(MissileProjectile, sndCountdown) == 0x13C, "MissileProjectile layout");
-static_assert(offsetof(MissileProjectile, unk148) == 0x148, "MissileProjectile layout");
+static_assert(offsetof(MissileProjectile, aimTarget) == 0x148, "MissileProjectile layout");
 static_assert(offsetof(MissileProjectile, inventoryEntryData) == 0x150, "MissileProjectile layout");
 static_assert(offsetof(MissileProjectile, explosion) == 0x158, "MissileProjectile layout");
 static_assert(offsetof(MissileProjectile, spell) == 0x160, "MissileProjectile layout");

@@ -194,9 +194,9 @@ _A0x9a252de4__DispelBoundItemEffects* MagicTarget__ForEachActiveEffectVisitor::D
 MagicMenuAddActiveEffectVisitor* MagicTarget__ForEachActiveEffectVisitor::Destruct_1409566e0(char flags /* src: GUESS (medium) */) {
     SKD_FN(1409566e0);
     MagicMenuAddActiveEffectVisitor* self /* src: GUESS (high) */ = (MagicMenuAddActiveEffectVisitor*)this;
-    sub_1409558d0((void*)((char*)SCATTER_BODY(&self->unk50)));  // BSTArray_ClearAndFree on the array at 0x58 // src: GUESS (low)
-    sub_140955990(&self->unk28);  // ClearAndFreeEntryArray on the array at 0x28 // src: GUESS (low)
-    ((void (*)(void* pp))FreeBlockAndNull)(&self->unk08);  // FreeBlockAndNull on the pointer slot at 0x08 // src: GUESS (low)
+    sub_1409558d0((void*)((char*)SCATTER_BODY(&self->effectsByCard)));  // BSTArray_ClearAndFree on the array at 0x58 // src: GUESS (low)
+    sub_140955990(&self->cardsBySpell);  // ClearAndFreeEntryArray on the array at 0x28 // src: GUESS (low)
+    ((void (*)(void* pp))FreeBlockAndNull)(&self->effectDescription);  // FreeBlockAndNull on the pointer slot at 0x08 // src: GUESS (low)
     (*(void**)self) = MagicTarget_ForEachActiveEffectVisitor_vftable;
     // flags bit 0 = free the object after teardown (scalar deleting dtor)
     if (flags & 1)

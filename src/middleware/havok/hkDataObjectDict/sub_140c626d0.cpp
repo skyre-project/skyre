@@ -23,7 +23,7 @@ struct VecFloats {
     int floatsPerVector;                // 28
 };
 static_assert(offsetof(VecFloats, floatsPerVector) == 0x28, "VecFloats layout");
-static_assert(offsetof(VecArrayImplementation, unk28) == 0x28, "VecFloats layout");
+static_assert(offsetof(VecArrayImplementation, stride) == 0x28, "VecFloats layout");
 }  // namespace
 
 // hkArrayUtil::_reserve(allocator, array, capacity, element size)

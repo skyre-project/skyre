@@ -40,9 +40,9 @@ struct FaderMenu : public IMenu {
 
     // flat union member was: const FaderMenu_vtbl* vtbl;                   // classhdr: vtable access
 
-    void* unk30;                              // 30
+    void* fadeDoneCallback;                   // 30  // src: GUESS (confidence: high) (Refcounted IFadeDoneCallback: FadeDone calls OnFadeComplete and releases it)
     bool isActive;                            // 38
-    bool unk39;                               // 39
+    bool staysOpenAfterFade;                  // 39  // src: GUESS (confidence: medium) (Set by InitFade; when set, FadeDone posts no message to the Fader Menu)
     uint16_t pad3A;                           // 3A  std::uint16_t
     uint32_t pad3C;                           // 3C  std::uint32_t
 
@@ -69,8 +69,8 @@ static_assert(offsetof(FaderMenu, menuFlags) == 0x1C, "FaderMenu layout");
 static_assert(offsetof(FaderMenu, inputContext) == 0x20, "FaderMenu layout");
 static_assert(offsetof(FaderMenu, pad24) == 0x24, "FaderMenu layout");
 static_assert(offsetof(FaderMenu, fxDelegate) == 0x28, "FaderMenu layout");
-static_assert(offsetof(FaderMenu, unk30) == 0x30, "FaderMenu layout");
+static_assert(offsetof(FaderMenu, fadeDoneCallback) == 0x30, "FaderMenu layout");
 static_assert(offsetof(FaderMenu, isActive) == 0x38, "FaderMenu layout");
-static_assert(offsetof(FaderMenu, unk39) == 0x39, "FaderMenu layout");
+static_assert(offsetof(FaderMenu, staysOpenAfterFade) == 0x39, "FaderMenu layout");
 static_assert(offsetof(FaderMenu, pad3A) == 0x3A, "FaderMenu layout");
 static_assert(offsetof(FaderMenu, pad3C) == 0x3C, "FaderMenu layout");

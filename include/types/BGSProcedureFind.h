@@ -77,6 +77,6 @@ struct BGSProcedureFind : public BGSProcedureTyped {
 
 static_assert(sizeof(BGSProcedureFind) == 0x38, "BGSProcedureFind layout");
 static_assert(offsetof(BGSProcedureFind, parameters) == 0x08, "BGSProcedureFind layout");
-static_assert(offsetof(BGSProcedureFind, unk20) == 0x20, "BGSProcedureFind layout");
+static_assert(offsetof(BGSProcedureFind, parametersArePointers) == 0x20, "BGSProcedureFind layout");
 static_assert(offsetof(BGSProcedureFind, flags) == 0x28, "BGSProcedureFind layout");
 static_assert(offsetof(BGSProcedureFind, flagOverrides) == 0x30, "BGSProcedureFind layout");

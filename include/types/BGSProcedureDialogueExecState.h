@@ -46,7 +46,7 @@ struct BGSProcedureDialogueExecState : public BGSTypedItem {
     int32_t initiatingActorHandle;            // 0C  std::int32_t  // src: FO4_PDB (confidence: medium) BGSProcedureDialogueExecState::hInitiatingActor (old: unk0C)
     int32_t targetActorHandle;                // 10  std::int32_t  // src: FO4_PDB (confidence: medium) BGSProcedureDialogueExecState::hTargetActor (old: unk10)
     unsigned char _pad_14[0x4];
-    uint8_t unk18[16];                        // 18  std::uint8_t [0x10]
+    uint8_t topicOrSubtype[16];               // 18  std::uint8_t [0x10]  // src: GUESS (confidence: medium) (built, saved and loaded through the BGSTopicSubtypeUnion functions)
     uint8_t completed[8];                     // 28  std::uint8_t [0x8]  // src: FO4_PDB (confidence: high) BGSProcedureDialogueExecState::bCompleted (old: unk28)
 
     // ---- class methods (classhdr.py) ----
@@ -62,5 +62,5 @@ static_assert(sizeof(BGSProcedureDialogueExecState) == 0x30, "BGSProcedureDialog
 static_assert(offsetof(BGSProcedureDialogueExecState, eventWaitTimer) == 0x08, "BGSProcedureDialogueExecState layout");
 static_assert(offsetof(BGSProcedureDialogueExecState, initiatingActorHandle) == 0x0C, "BGSProcedureDialogueExecState layout");
 static_assert(offsetof(BGSProcedureDialogueExecState, targetActorHandle) == 0x10, "BGSProcedureDialogueExecState layout");
-static_assert(offsetof(BGSProcedureDialogueExecState, unk18) == 0x18, "BGSProcedureDialogueExecState layout");
+static_assert(offsetof(BGSProcedureDialogueExecState, topicOrSubtype) == 0x18, "BGSProcedureDialogueExecState layout");
 static_assert(offsetof(BGSProcedureDialogueExecState, completed) == 0x28, "BGSProcedureDialogueExecState layout");

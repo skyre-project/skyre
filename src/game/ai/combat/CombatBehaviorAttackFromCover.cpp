@@ -287,8 +287,8 @@ void CombatBehaviorAttackFromCover::Enter() {
     }
     float constY = fCombatCoverAttackMaxWaitTime;  // src: GUESS (low) (written to out+4)
     float constX = AITimer_fTimer;  // src: GUESS (low) (written to out+0)
-    out->unk00 = constX;
-    out->unk04 = constY;
+    out->waitStartTime = constX;
+    out->maxWaitTime = constY;
 }
 
 // sub_1408d3e80  name: CombatBehaviorAttackFromCover::Update  // src: LE_MAP (matched by hand, confidence: high: object order, vtable slot of the function that jumps to it; CombatBehaviorAttackFromCover::Update: slot 4, Update, of CombatBehaviorTreeNodeObjectBase<CombatBehaviorAttackFromCover> jumps to it)
@@ -321,10 +321,10 @@ void CombatBehaviorAttackFromCover::Update(CombatBehaviorThread* a2) {
     float now = AITimer_fTimer;
     float dur = a1->unk0C;
     if (dur != 0.0f) {
-        if (now - a1->unk08 <= dur) {
+        if (now - a1->attackCheckStartTime <= dur) {
             return;
         }
-        a1->unk08 = now;
+        a1->attackCheckStartTime = now;
         *(uint32_t*)&a1->unk0C = 0x3E800000u;
 
         Struct_1408d3e80_mgr* mgr = (Struct_1408d3e80_mgr*)tls_tls6a0;
@@ -382,8 +382,8 @@ void CombatBehaviorAttackFromCover::Update(CombatBehaviorThread* a2) {
             CombatBehaviorThread_Ascend(tls_tls6a0);
         }
     } else {
-        float elapsed = now - a1->unk00;
-        if (elapsed > a1->unk04) {
+        float elapsed = now - a1->waitStartTime;
+        if (elapsed > a1->maxWaitTime) {
             sub_1408728f0((char*)a1, (char*)a2);
             return;
         }
@@ -414,7 +414,7 @@ void CombatBehaviorAttackFromCover::Update(CombatBehaviorThread* a2) {
         }
 
         float res = _mm_cvtss_f32(sub_1408f2280(p3));
-        a1->unk08 = AITimer_fTimer;
+        a1->attackCheckStartTime = AITimer_fTimer;
         a1->unk0C = res;
     }
 }
@@ -424,7 +424,7 @@ void CombatBehaviorAttackFromCover::SaveGame(BGSSaveGameBuffer* stream /* src: G
     SKD_FN(1408d41f0);
     CombatBehaviorAttackFromCover* self = this;
     AITimer_SaveGame(self, stream);
-    AITimer_SaveGame(&self->unk08, stream);
+    AITimer_SaveGame(&self->attackCheckStartTime, stream);
     // tail call: the self+0x10 object is written to the same stream last
     return CombatObject_Save(stream, self->path);
 }
@@ -437,7 +437,7 @@ __int64 CombatBehaviorAttackFromCover::LoadGame(BGSLoadGameBuffer* apLoadGameBuf
     CombatProjectileAimController* newRef;  // src: GUESS (medium) [retyped newRef -> CombatProjectileAimController: GUESS (confidence: medium), read off the code]
     volatile long* oldRef;  // src: GUESS (medium)
     AITimer_LoadGame(self, apLoadGameBuffer);
-    AITimer_LoadGame(&self->unk08, apLoadGameBuffer);
+    AITimer_LoadGame(&self->attackCheckStartTime, apLoadGameBuffer);
     newRef = sub_140855090(apLoadGameBuffer);  // src: GUESS (low)
     oldRef = (volatile long*)self->path;
     if (oldRef != (volatile long*)newRef) {

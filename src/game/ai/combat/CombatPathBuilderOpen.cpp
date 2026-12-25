@@ -37,13 +37,13 @@ CombatPathBuilderOpen* CombatPathBuilderOpen::Construct(void** initArg /* src: G
     SKD_FN(1408e1620);
     this->CombatPathBuilder::Construct(initArg, ownerRef);
     (*(void**)this) = CombatPathBuilderOpen_vftable;
-    CombatRayCastPath_ctor(&this->unk50);
+    CombatRayCastPath_ctor(&this->rayCastPath);
     CombatPathingRequest* newObj = this->request;  // src: GUESS (medium) refcounted object at +0x08
-    CombatPathingRequest* oldObj = this->unk50;  // src: GUESS (medium) refcounted object previously held at +0x50
+    CombatPathingRequest* oldObj = this->rayCastPath;  // src: GUESS (medium) refcounted object previously held at +0x50
     if (newObj != oldObj) {
         if (newObj)
             _InterlockedIncrement((volatile long*)&newObj->_refCount);
-        this->unk50 = newObj;
+        this->rayCastPath = newObj;
         // release the old reference; free it when the count drops to zero
         if (oldObj && _InterlockedExchangeAdd((volatile long*)&oldObj->_refCount, -1) == 1)
             ((void (*)(void*, int))(*(const CombatPathingRequest_vtbl**)oldObj)->__vecDelDtor)(oldObj, 1);
@@ -62,7 +62,7 @@ void CombatPathBuilderOpen::Update() {
         return;
     }
     if (this->state == 1) {
-        if (!CombatRayCastPath_GetResult(&this->unk50, &this->startLocation[0]))
+        if (!CombatRayCastPath_GetResult(&this->rayCastPath, &this->startLocation[0]))
             this->state = 4;
         return;
     }
@@ -80,7 +80,7 @@ void CombatPathBuilderOpen::Update() {
     v3.n = 0;
     ScrapGuard& g = sa.g;  // src: GUESS (medium) size block guard
     if (CombatPathBuilder_FindCloseEdges(this, &this->startLocation[0], *(float*)fCombatPathingStartRayCastPathDistance, &sa)) {
-        unsigned char res = sub_1408de410(&this->unk50, &this->startLocation[0], &sa);  // src: GUESS (low) call result
+        unsigned char res = sub_1408de410(&this->rayCastPath, &this->startLocation[0], &sa);  // src: GUESS (low) call result
         this->state = 2 - (res != 0);
     } else {
         this->state = 4;
@@ -96,10 +96,10 @@ void CombatPathBuilderOpen::Update() {
 void* CombatPathBuilderOpen::DeletingDtor(char flag) {
     SKD_FN(1408e3890);
     CombatPathBuilderOpen* base = this;  // src: GUESS (low) byte view of the object for +offset subobjects
-    PathingRequestClosestGoal_dtor(&base->unkC0);  // src: GUESS (low)
+    PathingRequestClosestGoal_dtor(&base->knownPlaces);  // src: GUESS (low)
     BSPathingLocation_dtor_b6ab0(&base->unk88[0]);  // src: GUESS (low)
     BSPathingLocation_dtor_b6ab0(&base->unk58[0]);  // src: GUESS (low)
-    CombatPathingRequest* refObj = this->unk50;  // src: GUESS (medium) refcounted object at +0x50
+    CombatPathingRequest* refObj = this->rayCastPath;  // src: GUESS (medium) refcounted object at +0x50
     if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) == 1)
         ((void (*)(void*, int))(*(const CombatPathingRequest_vtbl**)refObj)->__vecDelDtor)(refObj, 1);
     base->Destruct();  // src: GUESS (low) base-class dtor runs before the optional free

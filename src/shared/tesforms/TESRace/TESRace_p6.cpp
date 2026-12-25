@@ -122,7 +122,7 @@ __forceinline const MapEntry* FindMap(uint64_t project) {
     return scatter::Find<MapEntry>(maps, hash, [project](const MapEntry& entry) { return entry.key == project; }).entry;
 }
 
-__forceinline clib::BSTScatterTableBody* TableOf(AttackAnimationArrayMap* map) { return (clib::BSTScatterTableBody*)&map->unk18; }
+__forceinline clib::BSTScatterTableBody* TableOf(AttackAnimationArrayMap* map) { return (clib::BSTScatterTableBody*)&map->animationArrays; }
 
 __forceinline AttackAnimationArrayMap* NewMap() {
     if (MemoryManager_Instance_uiinitFence != 2)

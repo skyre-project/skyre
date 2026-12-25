@@ -19,7 +19,7 @@ char BSSearchPath::GetNextSearchPath(char* dstBuf /* src: GUESS (medium) */) {
     SKD_FN(140ec3e60);
     if (this->nextPath)
         return 0;
-    strcpy_s(dstBuf, 0x104u, (char*)&this->unk0C[0]);
+    strcpy_s(dstBuf, 0x104u, (char*)&this->referencePath[0]);
     ++this->nextPath;
     return 1;
 }

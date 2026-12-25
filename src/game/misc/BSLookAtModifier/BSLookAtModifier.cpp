@@ -666,7 +666,7 @@ void* BSLookAtModifier::Construct_140bba2e0(BSLookAtModifier* mod /* name src: F
     self->unk70 = 0;
     self->unk74 = 0x80000000u;
     self->unk78 = *(unsigned int*)&mod->limitAngleDegrees;
-    self->unk7C = mod->unk7C;
+    self->unk7C = mod->limitAngleThresholdDegrees;
     self->unk80 = mod->continueLookOutsideOfLimit;
     self->unk84 = mod->onGain;
     self->unk88 = mod->offGain;

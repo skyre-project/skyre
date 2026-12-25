@@ -85,7 +85,7 @@ struct OwnedCameraEffectController : public OwnedController {
 };
 
 static_assert(sizeof(OwnedCameraEffectController) == 0x38, "OwnedCameraEffectController layout");
-static_assert(offsetof(OwnedCameraEffectController, unk08) == 0x08, "OwnedCameraEffectController layout");
+static_assert(offsetof(OwnedCameraEffectController, targetHandle) == 0x08, "OwnedCameraEffectController layout");
 static_assert(offsetof(OwnedCameraEffectController, shader) == 0x10, "OwnedCameraEffectController layout");
 static_assert(offsetof(OwnedCameraEffectController, art) == 0x18, "OwnedCameraEffectController layout");
 static_assert(offsetof(OwnedCameraEffectController, facingTargetHandle) == 0x20, "OwnedCameraEffectController layout");

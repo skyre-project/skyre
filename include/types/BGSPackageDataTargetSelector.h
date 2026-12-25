@@ -46,7 +46,7 @@ struct BGSPackageDataTargetSelector : public BGSPackageDataPointerTemplate {
     // flat union member was: const BGSPackageDataTargetSelector_vtbl* vtbl; // classhdr: vtable access
 
     void* unk08;                              // 08  // src: SHAPE (gap member: 1 accesses in 1 functions, width from our code; no class evidence)
-    void* unk10;                              // 10
+    void* target;                             // 10  // src: GUESS (confidence: high) (PackageTarget loaded by InternalLoad and compared by PackageTarget_Compare)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void InternalLoad(TESFile* apFile /* name src: FO4_PDB */); // sub_14044e470
@@ -55,4 +55,4 @@ struct BGSPackageDataTargetSelector : public BGSPackageDataPointerTemplate {
 
 static_assert(sizeof(BGSPackageDataTargetSelector) == 0x18, "BGSPackageDataTargetSelector layout");
 static_assert(offsetof(BGSPackageDataTargetSelector, unk08) == 0x08, "BGSPackageDataTargetSelector layout");
-static_assert(offsetof(BGSPackageDataTargetSelector, unk10) == 0x10, "BGSPackageDataTargetSelector layout");
+static_assert(offsetof(BGSPackageDataTargetSelector, target) == 0x10, "BGSPackageDataTargetSelector layout");

@@ -45,9 +45,9 @@ struct GiftMenu : public IMenu {
     clib::GFxValue root;                      // 30  GFxValue
     ItemList* itemList;                       // 48
     ItemCard* itemCard;                       // 50
-    clib::BSTArray<void*> unk58;              // 58  BSTArray<void*>
+    clib::BSTArray<void*> changedObjects;     // 58  BSTArray<void*>  // src: GUESS (confidence: high) (sorted array of changed objects; UpdateItemList refreshes just these, then frees it)
     int32_t totalValueTransferred;            // 70  std::int32_t
-    uint32_t unk74;                           // 74  std::uint32_t
+    uint32_t sortType;                        // 74  std::uint32_t  // src: GUESS (confidence: high) (set by the sort by name, weight and value events; UpdateItemList switches on it)
     bool pcControlsReady;                     // 78
     uint8_t pad79;                            // 79  std::uint8_t
     uint16_t pad7A;                           // 7A  std::uint16_t
@@ -84,9 +84,9 @@ static_assert(offsetof(GiftMenu, fxDelegate) == 0x28, "GiftMenu layout");
 static_assert(offsetof(GiftMenu, root) == 0x30, "GiftMenu layout");
 static_assert(offsetof(GiftMenu, itemList) == 0x48, "GiftMenu layout");
 static_assert(offsetof(GiftMenu, itemCard) == 0x50, "GiftMenu layout");
-static_assert(offsetof(GiftMenu, unk58) == 0x58, "GiftMenu layout");
+static_assert(offsetof(GiftMenu, changedObjects) == 0x58, "GiftMenu layout");
 static_assert(offsetof(GiftMenu, totalValueTransferred) == 0x70, "GiftMenu layout");
-static_assert(offsetof(GiftMenu, unk74) == 0x74, "GiftMenu layout");
+static_assert(offsetof(GiftMenu, sortType) == 0x74, "GiftMenu layout");
 static_assert(offsetof(GiftMenu, pcControlsReady) == 0x78, "GiftMenu layout");
 static_assert(offsetof(GiftMenu, pad79) == 0x79, "GiftMenu layout");
 static_assert(offsetof(GiftMenu, pad7A) == 0x7A, "GiftMenu layout");

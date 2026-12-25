@@ -14,7 +14,7 @@ unsigned long long ArmorRatingVisitor::VisitArmor(TESObjectARMO* item /* src: GU
     void* allocFunctor[2];  // src: GUESS (medium) allocator vtable + array address pair
     allocFunctor[0] = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     allocFunctor[1] = &this->armors;
-    unsigned index = BSTArrayBase_AddUninitialized(&this->unk38, allocFunctor, this->armors.unk10, 8);  // src: GUESS (medium)
+    unsigned index = BSTArrayBase_AddUninitialized(&this->armorCount, allocFunctor, this->armors.unk10, 8);  // src: GUESS (medium)
     if (index != 0xFFFFFFFFu) {
         void** items = (void**)this->armors.unk08;  // src: GUESS (medium) array data pointer
         items[index] = item;
@@ -29,7 +29,7 @@ unsigned long long ArmorRatingVisitor::VisitArmor(TESObjectARMO* item /* src: GU
 // virtual: its callers may test eax). The value in al is unchanged.
 unsigned int ArmorRatingVisitor::HaveNotVisitedArmor(TESObjectARMO* needle /* src: GUESS (medium) */) {
     SKD_FN(14073ad90);
-    unsigned entryCount = this->unk38;  // src: GUESS (medium)
+    unsigned entryCount = this->armorCount;  // src: GUESS (medium)
     unsigned matchIdx = 0xFFFFFFFFu;  // src: GUESS (medium)
     unsigned idx = 0;  // src: GUESS (high)
     if (entryCount == 0)

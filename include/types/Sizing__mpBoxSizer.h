@@ -60,9 +60,9 @@ struct Sizing__mpBoxSizer : public Sizing__mpSizer {
 
     // flat union member was: const Sizing__mpBoxSizer_vtbl* vtbl;          // classhdr: vtable access
 
-    uint8_t unk70;                            // 70  std::uint8_t
+    uint8_t fitsItemsInside;                  // 70  std::uint8_t  // src: GUESS (confidence: medium) (passed as fitInside when placing each item; the total size is then the sizer's own)
     unsigned char _pad_71[0x7];
-    int32_t unk78;                            // 78  std::int32_t
+    int32_t orientation;                      // 78  std::int32_t  // src: GUESS (confidence: high) (when 1, RecalcSizes splits the width among items, otherwise the height)
     unsigned char _pad_7C[0x4];
 
     // ---- class methods (classhdr.py) ----
@@ -93,5 +93,5 @@ static_assert(offsetof(Sizing__mpBoxSizer, unk50) == 0x50, "Sizing__mpBoxSizer l
 static_assert(offsetof(Sizing__mpBoxSizer, unk58) == 0x58, "Sizing__mpBoxSizer layout");
 static_assert(offsetof(Sizing__mpBoxSizer, unk60) == 0x60, "Sizing__mpBoxSizer layout");
 static_assert(offsetof(Sizing__mpBoxSizer, unk68) == 0x68, "Sizing__mpBoxSizer layout");
-static_assert(offsetof(Sizing__mpBoxSizer, unk70) == 0x70, "Sizing__mpBoxSizer layout");
-static_assert(offsetof(Sizing__mpBoxSizer, unk78) == 0x78, "Sizing__mpBoxSizer layout");
+static_assert(offsetof(Sizing__mpBoxSizer, fitsItemsInside) == 0x70, "Sizing__mpBoxSizer layout");
+static_assert(offsetof(Sizing__mpBoxSizer, orientation) == 0x78, "Sizing__mpBoxSizer layout");

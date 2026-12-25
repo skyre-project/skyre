@@ -15,7 +15,7 @@ struct ItemCard {
 
     clib::GFxValue obj;                       // 00  GFxValue
     clib::BSString infoText;                  // 18  BSString
-    clib::BSString unk28;                     // 28  BSString
+    clib::BSString shoutRecoveryText;         // 28  BSString  // src: GUESS (confidence: high) (SetShout appends each word's recovery time and sends the text as spellCost)
     void* view;                               // 38  GPtr<GFxMovieView>
 
     // ---- class methods (classhdr.py) ----
@@ -26,5 +26,5 @@ struct ItemCard {
 static_assert(sizeof(ItemCard) == 0x40, "ItemCard layout");
 static_assert(offsetof(ItemCard, obj) == 0x00, "ItemCard layout");
 static_assert(offsetof(ItemCard, infoText) == 0x18, "ItemCard layout");
-static_assert(offsetof(ItemCard, unk28) == 0x28, "ItemCard layout");
+static_assert(offsetof(ItemCard, shoutRecoveryText) == 0x28, "ItemCard layout");
 static_assert(offsetof(ItemCard, view) == 0x38, "ItemCard layout");

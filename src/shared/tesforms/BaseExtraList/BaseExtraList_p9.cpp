@@ -931,7 +931,7 @@ void BaseExtraList::SetRef(BGSWaterCollisionManager__bhkPlaceableWater* newRef /
                 // vtable, then zeroed fields of the new holder
                 created->next = 0;
                 (*(void**)created) = &ExtraWaterData_vftable;
-                created->unk10 = 0;
+                created->waterUpdate = 0;
                 created->water = 0;
                 created->currentArray = 0;
             }
@@ -956,21 +956,21 @@ void BaseExtraList::SetWaterData(BGSWaterCollisionManager__bhkAutoWater* waterDa
     ExtraWaterData* holder = (ExtraWaterData*)this->GetExtraByType(0xaa);  // src: GUESS (medium)
     if (waterData == nullptr) {
         if (holder != 0)
-            holder->unk10 = 0;
+            holder->waterUpdate = 0;
     } else {
         if (holder == 0) {
             ExtraWaterData* newHolder = (ExtraWaterData*)MMAlloc(0x28);  // src: GUESS (medium)
             if (newHolder != 0) {
                 newHolder->next = 0;
                 (*(void**)newHolder) = &ExtraWaterData_vftable;
-                newHolder->unk10 = 0;
+                newHolder->waterUpdate = 0;
                 newHolder->water = 0;
                 newHolder->currentArray = 0;
             }
             ExtraDataList_Add(this, newHolder);
             holder = newHolder;
         }
-        holder->unk10 = (long long)waterData;
+        holder->waterUpdate = (long long)waterData;
     }
 }
 
@@ -980,7 +980,7 @@ unsigned long long BaseExtraList::GetRecordField0x10() {
     SKD_FN(140174040);
     ExtraWaterData* record = (ExtraWaterData*)this->GetExtraByType(0xaa);  // src: GUESS (medium) (keyed lookup result)
     if (record != nullptr) {
-        return record->unk10;
+        return record->waterUpdate;
     }
     return 0;
 }

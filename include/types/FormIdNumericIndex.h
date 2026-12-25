@@ -12,28 +12,28 @@
 
 struct FormIdNumericIndex {
     unsigned char _pad_0[0xC];
-    int32_t unk0C;                            // 0C  std::int32_t
+    int32_t formIDToIndexCapacity;            // 0C  std::int32_t  // src: GUESS (confidence: high) (bucket count used as the hash mask for the form ID table)
     unsigned char _pad_10[0x4];
     int32_t unk14;                            // 14  std::int32_t
     void* unk18;                              // 18
     unsigned char _pad_20[0x8];
-    void* unk28;                              // 28
+    void* formIDToIndexEntries;               // 28  // src: GUESS (confidence: high) (bucket array AddFormID probes by hashed form ID to get the stored index)
     unsigned char _pad_30[0xC];
-    int32_t unk3C;                            // 3C  std::int32_t
+    int32_t indexToFormIDCapacity;            // 3C  std::int32_t  // src: GUESS (confidence: high) (bucket count looped over when the reverse table is cleared)
     unsigned char _pad_40[0x4];
     int32_t unk44;                            // 44  std::int32_t
     unsigned char _pad_48[0x10];
-    void* unk58;                              // 58
-    int32_t unk60;                            // 60  std::int32_t
+    void* indexToFormIDEntries;               // 58  // src: GUESS (confidence: high) (entry array of the reverse table that receives index to form ID pairs)
+    int32_t nextIndex;                        // 60  std::int32_t  // src: GUESS (confidence: high) (taken as the new index for an unknown form ID and then incremented)
     unsigned char _pad_64[0x4];
 };
 
 static_assert(sizeof(FormIdNumericIndex) == 0x68, "FormIdNumericIndex layout");
-static_assert(offsetof(FormIdNumericIndex, unk0C) == 0x0C, "FormIdNumericIndex layout");
+static_assert(offsetof(FormIdNumericIndex, formIDToIndexCapacity) == 0x0C, "FormIdNumericIndex layout");
 static_assert(offsetof(FormIdNumericIndex, unk14) == 0x14, "FormIdNumericIndex layout");
 static_assert(offsetof(FormIdNumericIndex, unk18) == 0x18, "FormIdNumericIndex layout");
-static_assert(offsetof(FormIdNumericIndex, unk28) == 0x28, "FormIdNumericIndex layout");
-static_assert(offsetof(FormIdNumericIndex, unk3C) == 0x3C, "FormIdNumericIndex layout");
+static_assert(offsetof(FormIdNumericIndex, formIDToIndexEntries) == 0x28, "FormIdNumericIndex layout");
+static_assert(offsetof(FormIdNumericIndex, indexToFormIDCapacity) == 0x3C, "FormIdNumericIndex layout");
 static_assert(offsetof(FormIdNumericIndex, unk44) == 0x44, "FormIdNumericIndex layout");
-static_assert(offsetof(FormIdNumericIndex, unk58) == 0x58, "FormIdNumericIndex layout");
-static_assert(offsetof(FormIdNumericIndex, unk60) == 0x60, "FormIdNumericIndex layout");
+static_assert(offsetof(FormIdNumericIndex, indexToFormIDEntries) == 0x58, "FormIdNumericIndex layout");
+static_assert(offsetof(FormIdNumericIndex, nextIndex) == 0x60, "FormIdNumericIndex layout");

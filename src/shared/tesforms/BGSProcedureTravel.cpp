@@ -211,7 +211,7 @@ void BGSProcedureTravel::InitActorLocation(Struct_140488150* arContext /* name s
             // Flag the output when the object is not in the state checked by slot 0x80, or its value at slot 0x50 exceeds the threshold.
             if (!obj->IsSpherical() ||
                 ((float (*)(void*))(*(const IAIWorldLocation_vtbl**)obj)->GetRadius)(obj) > *(float*)fAIRandomizeInitialLocationMinRadius)
-                *(&arVisitor->unk1C) = 1;
+                *(&arVisitor->shouldRandomizeLocation) = 1;
         }
     }
 }

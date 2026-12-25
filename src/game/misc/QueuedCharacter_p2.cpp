@@ -123,7 +123,7 @@ void QueuedCharacter::FinishLoad() {
                 cullFlag = 1;
 
             TESNPC_InitParts(npc, ref, &dbHandle, cullFlag);
-            BipedAnim_QueueBipedParts(dbHandle, (this->taskKey >> 0x10) & 0xff, (unsigned long long)&this->unk2E8, this);
+            BipedAnim_QueueBipedParts(dbHandle, (this->taskKey >> 0x10) & 0xff, (unsigned long long)&this->queuedHelmet, this);
 
             if (character->currentProcess != nullptr && AIProcess_Test3DUpdateFlags((long long)character->currentProcess, 0x20) == 0)
                 AIProcess_ClearAll3DUpdateFlags((long long)character->currentProcess);
@@ -149,11 +149,11 @@ void QueuedCharacter::FinishLoad() {
                 if (q6 != 0)
                     _InterlockedExchangeAdd((long*)&((QueuedFile*)q6)->refCount, 1);
                 QueuedFile_QueueMe(q6);
-                long long* oldq = (long long*)this->unk2E0;
+                long long* oldq = (long long*)this->queuedHead;
                 if (oldq != q6) {
                     if (q6 != 0)
                         _InterlockedExchangeAdd((long*)&((QueuedFile*)q6)->refCount, 1);
-                    this->unk2E0 = q6;
+                    this->queuedHead = q6;
                     if (oldq != 0) {
                         long prev = _InterlockedExchangeAdd((long*)(oldq + 1), -1);
                         if ((int)prev == 1)

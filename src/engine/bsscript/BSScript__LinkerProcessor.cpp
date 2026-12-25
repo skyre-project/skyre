@@ -227,15 +227,15 @@ BSScript__LinkerProcessor* BSScript__LinkerProcessor::LinkerProcessor(SkyrimScri
         *(long long*)&this->loadedParents = 0;
         ((Struct_1414de350_this*)this)->unk30 = 0;
         ((Struct_1414de350_this*)this)->unk38 = 0;
-        BSTArrayBase_ctor(&this->unk40);  // src: GUESS (low)
+        BSTArrayBase_ctor(&this->loadedParentsCount);  // src: GUESS (low)
         *(long long*)&this->objectsToTypecheck = 0;
         ((Struct_1414de350_this*)this)->unk50 = 0;
         ((Struct_1414de350_this*)this)->unk58 = 0;
-        BSTArrayBase_ctor(&this->unk60);  // src: GUESS (low)
+        BSTArrayBase_ctor(&this->objectsToTypecheckCount);  // src: GUESS (low)
         *(long long*)&this->processQueue = 0;
         ((Struct_1414de350_this*)this)->unk70 = 0;
         ((Struct_1414de350_this*)this)->unk78 = 0;
-        BSTArrayBase_ctor(&this->unk80);  // src: GUESS (low)
+        BSTArrayBase_ctor(&this->processQueueCount);  // src: GUESS (low)
         this->classMap = context;
         return this;  // src: GUESS (low)
     } catch (...) {
@@ -457,7 +457,7 @@ void BSScript__LinkerProcessor::LinkType(unsigned long long* asName /* name src:
                 IAllocatorFunctor allocatorFunctor;
                 allocatorFunctor.vtbl = vtbl_1417efb40;
                 allocatorFunctor.alloc = &this->objectsToTypecheck;
-                unsigned int v44 = BSTArrayBase_AddUninitialized(&this->unk60, &allocatorFunctor, ((Struct_1414dece0_this*)this)->unk58, 8);
+                unsigned int v44 = BSTArrayBase_AddUninitialized(&this->objectsToTypecheckCount, &allocatorFunctor, ((Struct_1414dece0_this*)this)->unk58, 8);
                 allocatorFunctor.vtbl = vtbl_1417e1408;
                 if (v44 != 0xFFFFFFFF) {
                     BSFixedString_ctor_b1040(&((void**)(((Struct_1414dece0_this*)this)->unk50))[v44], &ctx.v81);

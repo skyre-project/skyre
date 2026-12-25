@@ -70,7 +70,7 @@ struct BSLookAtModifier : public hkbModifier {
     int32_t eyeBonesSize;                     // 70  std::int32_t  // src: EXE +0x70 (old: unk70)
     uint32_t eyeBonesCapacityAndFlags;        // 74  std::uint32_t  // src: EXE +0x74 (old: unk74)
     float limitAngleDegrees;                  // 78  // src: EXE +0x78 (old: unk78)
-    uint32_t unk7C;                           // 7C  std::uint32_t
+    uint32_t limitAngleThresholdDegrees;      // 7C  std::uint32_t  // src: GUESS (confidence: medium) (added to the limit angle before the target counts as outside)
     uint8_t continueLookOutsideOfLimit;       // 80  std::uint8_t  // src: EXE +0x80 (old: unk80)
     unsigned char _pad_81[0x3];
     uint32_t onGain;                          // 84  std::uint32_t  // src: EXE +0x84 (old: unk84)
@@ -126,7 +126,7 @@ static_assert(offsetof(BSLookAtModifier, eyeBonesData) == 0x68, "BSLookAtModifie
 static_assert(offsetof(BSLookAtModifier, eyeBonesSize) == 0x70, "BSLookAtModifier layout");
 static_assert(offsetof(BSLookAtModifier, eyeBonesCapacityAndFlags) == 0x74, "BSLookAtModifier layout");
 static_assert(offsetof(BSLookAtModifier, limitAngleDegrees) == 0x78, "BSLookAtModifier layout");
-static_assert(offsetof(BSLookAtModifier, unk7C) == 0x7C, "BSLookAtModifier layout");
+static_assert(offsetof(BSLookAtModifier, limitAngleThresholdDegrees) == 0x7C, "BSLookAtModifier layout");
 static_assert(offsetof(BSLookAtModifier, continueLookOutsideOfLimit) == 0x80, "BSLookAtModifier layout");
 static_assert(offsetof(BSLookAtModifier, onGain) == 0x84, "BSLookAtModifier layout");
 static_assert(offsetof(BSLookAtModifier, offGain) == 0x88, "BSLookAtModifier layout");

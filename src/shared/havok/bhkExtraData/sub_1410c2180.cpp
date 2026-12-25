@@ -8,12 +8,12 @@ extern "C" long long sub_1410c2180(bhkExtraData* self, float value /* src: GUESS
         int g;
     };
     FloatSlot slot = {value, 0};  // src: GUESS (medium) passed by address to each entry's callback
-    long long ret = self->unk18.size;  // src: GUESS (medium) last callback result, returned at end
+    long long ret = self->objects.size;  // src: GUESS (medium) last callback result, returned at end
     s64 offset = 0;  // src: GUESS (high) byte offset into the pointer array
     if ((unsigned int)ret) {
         unsigned int remaining = ret;  // src: GUESS (high) loop counter
         do {
-            ret = *(long long*)&self->unk18;
+            ret = *(long long*)&self->objects;
             long long entry = *(long long*)((char*)ret + offset);  // src: GUESS (medium) array element
             if (entry)
                 ret = (*(long long (**)(long long, float*))(*(long long*)entry + 0x138))(entry, &slot.f);

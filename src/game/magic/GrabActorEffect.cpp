@@ -245,10 +245,10 @@ void GrabActorEffect::Update(float delta /* src: GUESS (high) */) {
                 }
             }
             g_pPlayer->grabDistance = restValue;
-            if (!*(uint8_t*)&this->unkA8) {
+            if (!*(uint8_t*)&this->skipSpringUpdate) {
                 g_pPlayer->UpdateMouseSprings();
             }
-            *(uint8_t*)&this->unkA8 = 0;
+            *(uint8_t*)&this->skipSpringUpdate = 0;
             ((DetectLifeEffect*)this)->Update_1405bd8f0(delta);
         }
     }

@@ -12,11 +12,11 @@ extern "C" void sub_1411c4c20(_A0x6854232c__PathSmootherRayCastBuildNodesForLarg
     _A0x6854232c__PathSmootherRayCastBuildNodesForLargeZDelta* base = self;  // src: GUESS (medium) byte view of self for fixed offsets
     try {
         *(void**)base = PathSmootherRayCastBuildNodesForLargeZDelta_vftable;
-        if (base->unk18) {
-            BSScrapArrayAllocator_Deallocate(&base->unk10);
-            base->unk28 = 0;
+        if (base->nodeData) {
+            BSScrapArrayAllocator_Deallocate(&base->nodes);
+            base->nodeCount = 0;
         } else {
-            BSTArrayBase_dtor_e0ca0(&base->unk28);
+            BSTArrayBase_dtor_e0ca0(&base->nodeCount);
         }
     } catch (...) {
         throw;

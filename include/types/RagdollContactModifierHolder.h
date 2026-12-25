@@ -11,11 +11,11 @@
 
 
 struct RagdollContactModifierHolder {
-    int64_t unk00;                            // 00  std::int64_t
+    int64_t character;                        // 00  std::int64_t  // src: GUESS (confidence: medium) (getWorld falls back from the cached root to the world of this object)
     unsigned char _pad_8[0x30];
     int64_t cachedRootNode;                   // 38  std::int64_t  // src: GUESS (confidence: medium) +0x38 (old: unk38)
 };
 
 static_assert(sizeof(RagdollContactModifierHolder) == 0x40, "RagdollContactModifierHolder layout");
-static_assert(offsetof(RagdollContactModifierHolder, unk00) == 0x00, "RagdollContactModifierHolder layout");
+static_assert(offsetof(RagdollContactModifierHolder, character) == 0x00, "RagdollContactModifierHolder layout");
 static_assert(offsetof(RagdollContactModifierHolder, cachedRootNode) == 0x38, "RagdollContactModifierHolder layout");

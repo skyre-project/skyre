@@ -84,16 +84,16 @@ struct LockpickingMenu : public IMenu, public MenuEventHandler, public BSTEventS
     bool isLockpickingCrime;                  // 10D
     uint8_t unk10E;                           // 10E  std::uint8_t
     uint8_t pad10F;                           // 10F  std::uint8_t
-    float unk110;                             // 110
-    float unk114;                             // 114
-    uint32_t unk118;                          // 118  std::uint32_t
-    bool unk11C;                              // 11C
-    bool unk11D;                              // 11D
-    bool unk11E;                              // 11E
+    float sweetSpotWidth;                     // 110  // src: GUESS (confidence: high) (set from GetSweetSpotAngle; half of it is the full-turn tolerance)
+    float partialPickWidth;                   // 114  // src: GUESS (confidence: high) (set from GetPartialPickAngle; width of the zone where the lock turns partway)
+    uint32_t picksBrokenOnLock;               // 118  std::uint32_t  // src: GUESS (confidence: medium) (incremented when a pick breaks and passed to the sweet spot formula)
+    bool is3DInitialized;                     // 11C  // src: GUESS (confidence: high) (set at the end of Init3DElements, which returns early when it is set)
+    bool isAnimationPlaying;                  // 11D  // src: GUESS (confidence: high) (true while a pick or lock controller sequence is current)
+    bool isTurningLock;                       // 11E  // src: GUESS (confidence: high) (set while turn input rotates the lock; cleared with the turning sound stopped)
     bool menuCleanedUp;                       // 11F  // src: FO4_PDB (confidence: high) LockpickingMenu::bMenuCleanedUp (old: unk11F)
     bool tutorialMenuOpening;                 // 120  // src: FO4_PDB (confidence: medium) LockpickingMenu::bTutorialMenuOpening (old: unk120)
     bool crimeDetected;                       // 121  // src: FO4_PDB (confidence: medium) LockpickingMenu::bCrimeDetected (old: unk121)
-    bool unk122;                              // 122
+    bool isTopMenu;                           // 122  // src: GUESS (confidence: high) (open/close event handler sets it when this menu is the top one)
     uint8_t pad123[5];                        // 123  std::uint8_t [5]
 
     // ---- class methods (classhdr.py) ----
@@ -181,14 +181,14 @@ static_assert(offsetof(LockpickingMenu, animationFinished) == 0x10C, "Lockpickin
 static_assert(offsetof(LockpickingMenu, isLockpickingCrime) == 0x10D, "LockpickingMenu layout");
 static_assert(offsetof(LockpickingMenu, unk10E) == 0x10E, "LockpickingMenu layout");
 static_assert(offsetof(LockpickingMenu, pad10F) == 0x10F, "LockpickingMenu layout");
-static_assert(offsetof(LockpickingMenu, unk110) == 0x110, "LockpickingMenu layout");
-static_assert(offsetof(LockpickingMenu, unk114) == 0x114, "LockpickingMenu layout");
-static_assert(offsetof(LockpickingMenu, unk118) == 0x118, "LockpickingMenu layout");
-static_assert(offsetof(LockpickingMenu, unk11C) == 0x11C, "LockpickingMenu layout");
-static_assert(offsetof(LockpickingMenu, unk11D) == 0x11D, "LockpickingMenu layout");
-static_assert(offsetof(LockpickingMenu, unk11E) == 0x11E, "LockpickingMenu layout");
+static_assert(offsetof(LockpickingMenu, sweetSpotWidth) == 0x110, "LockpickingMenu layout");
+static_assert(offsetof(LockpickingMenu, partialPickWidth) == 0x114, "LockpickingMenu layout");
+static_assert(offsetof(LockpickingMenu, picksBrokenOnLock) == 0x118, "LockpickingMenu layout");
+static_assert(offsetof(LockpickingMenu, is3DInitialized) == 0x11C, "LockpickingMenu layout");
+static_assert(offsetof(LockpickingMenu, isAnimationPlaying) == 0x11D, "LockpickingMenu layout");
+static_assert(offsetof(LockpickingMenu, isTurningLock) == 0x11E, "LockpickingMenu layout");
 static_assert(offsetof(LockpickingMenu, menuCleanedUp) == 0x11F, "LockpickingMenu layout");
 static_assert(offsetof(LockpickingMenu, tutorialMenuOpening) == 0x120, "LockpickingMenu layout");
 static_assert(offsetof(LockpickingMenu, crimeDetected) == 0x121, "LockpickingMenu layout");
-static_assert(offsetof(LockpickingMenu, unk122) == 0x122, "LockpickingMenu layout");
+static_assert(offsetof(LockpickingMenu, isTopMenu) == 0x122, "LockpickingMenu layout");
 static_assert(offsetof(LockpickingMenu, pad123) == 0x123, "LockpickingMenu layout");

@@ -12,16 +12,16 @@ extern "C" long long sub_14119aac0(PngReadContext* p) {
     if (!p)
         return 0;
     v3 = p;
-    p->unk108 = 0;
+    p->warningHandler = 0;
     crt_sprintf(Buffer, "Application was compiled with png.h from libpng-%.20s", "1.0.6 or earlier");
     png_warning_a16f0(p, Buffer);
     crt_sprintf(Buffer, "Application  is  running with png.c from libpng-%.20s", "1.2.18");
     png_warning_a16f0(p, Buffer);
-    p->unk100 = 0;
-    p->unk150 = 0;
+    p->errorHandler = 0;
+    p->flags = 0;
     png_error(p, "The png struct allocated by the application for writing is too small.");
-    p->unk100 = 0;
-    p->unk150 = 0;
+    p->errorHandler = 0;
+    p->flags = 0;
     png_error(p, "The info struct allocated by the application for writing is too small.");
     return png_write_init_3(&v3, "1.0.6 or earlier", 0);
 }

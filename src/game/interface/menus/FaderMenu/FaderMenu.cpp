@@ -102,7 +102,7 @@ FaderMenu* FaderMenu::Construct() {
     FaderMenu* self = this;
     self->IMenu::Construct();
     *(void**)self = FaderMenu_vftable;  // install FaderMenu vtable
-    self->unk30 = 0;
+    self->fadeDoneCallback = 0;
     *(unsigned short*)&self->isActive = 0;
     BSScaleformManager_pInstance->LoadMovie(self, &self->uiMovie, str_FaderMenu, 2, 0.0f);  // register/load movie
     self->menuFlags = 0x8802;  // menu flags
@@ -133,9 +133,9 @@ int FaderMenu::ProcessMessage(UIMessage* message /* src: GUESS (medium) */, long
         return 2;
     // state 3 (hide): clear the flag and drop the held reference
     this->isActive = false;
-    Struct_14092be70_refObj* refObj = (Struct_14092be70_refObj*)this->unk30;  // src: GUESS (low)
+    Struct_14092be70_refObj* refObj = (Struct_14092be70_refObj*)this->fadeDoneCallback;  // src: GUESS (low)
     if (refObj) {
-        this->unk30 = 0;
+        this->fadeDoneCallback = 0;
         if (_InterlockedExchangeAdd((volatile long*)&refObj->unk08, -1) == 1)
             ((PolymorphicObject*)refObj)->DeletingDtor(1);
     }
@@ -194,7 +194,7 @@ FaderMenu* FaderMenu::DeletingDtor(char flags /* src: GUESS (medium) */) {
     *self = FaderMenu_vftable;
     // retail: mov rcx,[rcx+0x30]; lock xadd [rcx+0x8] -- the count is the dword at +8 (was `long* rc; rc + 1` = +4,
     // cellfix4: atomic_audit --offsets)
-    Struct_14092c4f0_rc* rc = (Struct_14092c4f0_rc*)((FaderMenu*)self)->unk30;  // src: GUESS (medium) refcounted object at +0x30
+    Struct_14092c4f0_rc* rc = (Struct_14092c4f0_rc*)((FaderMenu*)self)->fadeDoneCallback;  // src: GUESS (medium) refcounted object at +0x30
     if (rc) {
         if (_InterlockedExchangeAdd((volatile long*)&rc->unk08, -1) == 1) {
             ((PolymorphicObject*)rc)->DeletingDtor(1);
@@ -223,7 +223,7 @@ FaderMenu* FaderMenu::Construct_14092c590() {
     if (faderMenu) {
         faderMenu->IMenu::Construct();  // src: GUESS (low) (base-class init of the menu object)
         *(void**)faderMenu = FaderMenu_vftable;
-        faderMenu->unk30 = 0;
+        faderMenu->fadeDoneCallback = 0;
         *(unsigned short*)&faderMenu->isActive = 0;
         BSScaleformManager_pInstance->LoadMovie(faderMenu, &faderMenu->uiMovie, str_FaderMenu, 2, 0.0f);  // BSScaleformManager::LoadMovie (src: GUESS (low))
         faderMenu->menuFlags = 0x8802;

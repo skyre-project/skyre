@@ -20,13 +20,13 @@ extern "C" void* DAT_14331c370;
 
 extern "C" void sub_140ed7d40(BSResource___A0xaea03715__DefaultLocationData* self) {
     ((*(void**)self)) = BSResource_DefaultLocationData_vftable;
-    void* owned = self->unk10;  // src: GUESS (low) sub-object released in turn
+    void* owned = self->exeDirectoryLocation;  // src: GUESS (low) sub-object released in turn
     if (owned)
         ((PolymorphicObject*)owned)->DeletingDtor(1);
-    owned = self->unk18;
+    owned = self->currentDirectoryLocation;
     if (owned)
         ((PolymorphicObject*)owned)->DeletingDtor(1);
-    owned = self->unk20;
+    owned = self->driveLocation;
     if (owned)
         ((PolymorphicObject*)owned)->DeletingDtor(1);
     BSTSingletonSDMBase_QInstancePtr_pinstanceS_4 = 0;

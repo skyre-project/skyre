@@ -10,7 +10,7 @@ extern "C" unsigned sub_14100c010(void* ctx /* src: GUESS (low) */, SkinPartitio
     (void)ctx;
     unsigned refCount = _InterlockedExchangeAdd((volatile long*)&obj->refCount, -1);  // src: GUESS (medium)
     if (refCount == 1 && obj) {
-        char* ownedA = (char*)obj->unk08;  // src: GUESS (medium)
+        char* ownedA = (char*)obj->indexBuffer;  // src: GUESS (medium)
         if (ownedA)
             ((void (*)(void*))(*(IUnknown_vtbl**)ownedA)->Release)(ownedA);
         char* ownedB = (char*)obj->vtable;  // src: GUESS (medium)
@@ -19,7 +19,7 @@ extern "C" unsigned sub_14100c010(void* ctx /* src: GUESS (low) */, SkinPartitio
         void* subA = obj->data;  // src: GUESS (medium)
         if (subA)
             MemoryManager_Free_0bac0(subA);
-        subA = obj->unk28;
+        subA = obj->indexData;
         if (subA)
             MemoryManager_Free_0bac0(subA);
         return ((unsigned (*)(char*, unsigned))operator_delete_sized)((char*)obj, 0x30);

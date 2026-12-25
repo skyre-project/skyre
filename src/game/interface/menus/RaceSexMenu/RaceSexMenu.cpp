@@ -813,7 +813,7 @@ __forceinline ConfirmDestructiveChangesCallback* CreateCallback(RaceSexMenu* men
         callback->_refCount = 0;
         *(void***)callback = vtbl_14197eec8;
         callback->menu = menu;
-        callback->unk14 = preset;
+        callback->preset = preset;
         callback->unk18 = slider;
     }
     return callback;
@@ -1581,7 +1581,7 @@ __int64 RaceSexMenu::ProcessMessage(UIMessage* msg /* src: GUESS (high) */) {
             return res;
         void* evStr = msgData->unk18;
         void* cancelStr = g_pUserEvents->xButton.data;
-        if (evStr == cancelStr && ControlMap_pInstance->unk128 <= 0) {
+        if (evStr == cancelStr && ControlMap_pInstance->textInputCount <= 0) {
             if (g_RaceSexMenu_flag_2) {
                 BSStringHolder str(sRSMFinishedWarning);
                 StrArray arr;

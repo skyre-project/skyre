@@ -12,9 +12,9 @@
 
 struct PathingStreamReadContext {
     unsigned char _pad_0[0x2E9];
-    char unk2E9;                              // 2E9
+    char isBigEndian;                         // 2E9  // src: GUESS (confidence: high) (When set, every DoRead overload byte-swaps the value it has read)
     unsigned char _pad_2EA[0x6];
 };
 
 static_assert(sizeof(PathingStreamReadContext) == 0x2F0, "PathingStreamReadContext layout");
-static_assert(offsetof(PathingStreamReadContext, unk2E9) == 0x2E9, "PathingStreamReadContext layout");
+static_assert(offsetof(PathingStreamReadContext, isBigEndian) == 0x2E9, "PathingStreamReadContext layout");

@@ -211,10 +211,10 @@ void CombatPathT_Generic_Flank_Flank_Ref::SaveGame_140894ac0(BGSSaveGameBuffer* 
     }
     CombatPathingGoalPolicyFindTargetLocation_SaveGame((char*)&this->unk40, (char*)stream);  // retail lea rcx,[rsi+0x40] (was a1 + 8: lost QWORD scale)
     CombatObject_Save(stream, (VObj*)*(char**)&this->unk70);
-    CombatPathingSearchPolicyStandard_SaveGame((Struct_14089b3c0*)&this->unk78, stream);
+    CombatPathingSearchPolicyStandard_SaveGame((Struct_14089b3c0*)&this->searchPolicy, stream);
     CombatObject_Save(stream, (VObj*)*(char**)&this->unk88);
     CombatObject_Save(stream, (VObj*)*(char**)&this->unk90);
-    CombatPathT_Save((float*)&this->unkD8, stream);
+    CombatPathT_Save((float*)&this->destination, stream);
 }
 // sub_140894bb0  name: CombatPathT<CombatPathRequestGeneric<CombatPathingGoalPolicyFlank,CombatPathingSearchPolicyFlank>,CombatPathDestinationRef>::LoadGame  // src: LE_MAP (?LoadGame@?$CombatPathT@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyFlank@@VCombatPathingSearchPolicyFlank@@@@VCombatPathDestinationRef@@@@UAEXPAVBGSLoadGameBuffer@@@Z, matched by vtable slot 0x4 of ?$CombatPathT@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyFlank@@VCombatPathingSearchPolicyFlank@@@@VCombatPathDestinationRef@@)
 // sub_140894bb0: init a1 subobjects with a2; if a1->+0x14 == 6, tail-call sub_1408d8fd0(a1)
@@ -222,7 +222,7 @@ long long CombatPathT_Generic_Flank_Flank_Ref::LoadGame_140894bb0(BGSLoadGameBuf
     SKD_FN(140894bb0);
     ((CombatPath*)this)->CombatPath::LoadGame(initData);
     CombatData_Load((char*)&this->request, initData);
-    s64 result = ((long long (*)(char* self, BGSLoadGameBuffer* r))CombatPathDestinationRef_LoadGame)((char*)&this->unkD8, initData);  // src: GUESS (medium)
+    s64 result = ((long long (*)(char* self, BGSLoadGameBuffer* r))CombatPathDestinationRef_LoadGame)((char*)&this->destination, initData);  // src: GUESS (medium)
     // State 6 takes a separate path that replaces the returned value.
     if ((int)this->state == 6)
         return ((long long (*)(void*))CombatPath_Queue)(this);
@@ -232,7 +232,7 @@ long long CombatPathT_Generic_Flank_Flank_Ref::LoadGame_140894bb0(BGSLoadGameBuf
 // Dispatches on sub_1408dbeb0's status: 0 -> set state 5; 1 -> cleanup then tail-call sub_1408d9000.
 void CombatPathT_Generic_Flank_Flank_Ref::UpdateState_140894c00() {
     SKD_FN(140894c00);
-    int status = CombatPathDestinationRef_Update(&this->unkD8, this) - 1;  // src: GUESS (medium)
+    int status = CombatPathDestinationRef_Update(&this->destination, this) - 1;  // src: GUESS (medium)
     if (status == 0) {
         this->state = 5;  // state field at 0x14 (written as a 32-bit int)
     } else if (status == 1) {
@@ -328,7 +328,7 @@ long long CombatPathT_Generic_Flank_Flank_Ref::CreateCombatPathingRequest_140894
         if (ref70)
             _InterlockedIncrement((volatile long*)&ref70->unk08);
         request->unk148 = ref70;
-        sub_14089c4b0(&request->unk150, &this->unk78);
+        sub_14089c4b0(&request->unk150, &this->searchPolicy);
     } else {
         request = 0;
     }

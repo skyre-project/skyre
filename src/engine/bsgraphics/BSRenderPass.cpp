@@ -56,7 +56,7 @@ uint64_t BSRenderPass::QLights() {
     SKD_FN(14154d070);
     const BSShaderPassData* obj /* src: GUESS (low) */ = (const BSShaderPassData*)this;
     if ((const uint8_t)obj->flags > 0)
-        return (const uint64_t)obj->unk38;
+        return (const uint64_t)obj->lights;
     return 0;
 }
 

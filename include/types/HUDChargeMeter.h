@@ -33,8 +33,8 @@ struct HUDChargeMeter : public HUDObject {
 
     // flat union member was: const HUDChargeMeter_vtbl* vtbl;              // classhdr: vtable access
 
-    float unk28;                              // 28
-    float unk2C;                              // 2C
+    float leftChargePercent;                  // 28  // src: GUESS (confidence: high) (first slot, compared with and set from the left weapon charge)
+    float rightChargePercent;                 // 2C  // src: GUESS (confidence: high) (second slot, compared with and set from the right weapon charge)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD HUDChargeMeter* Construct(void** refHandle /* src: GUESS (low) */);           // sub_140938140
@@ -44,5 +44,5 @@ struct HUDChargeMeter : public HUDObject {
 static_assert(sizeof(HUDChargeMeter) == 0x30, "HUDChargeMeter layout");
 static_assert(offsetof(HUDChargeMeter, view) == 0x08, "HUDChargeMeter layout");
 static_assert(offsetof(HUDChargeMeter, root) == 0x10, "HUDChargeMeter layout");
-static_assert(offsetof(HUDChargeMeter, unk28) == 0x28, "HUDChargeMeter layout");
-static_assert(offsetof(HUDChargeMeter, unk2C) == 0x2C, "HUDChargeMeter layout");
+static_assert(offsetof(HUDChargeMeter, leftChargePercent) == 0x28, "HUDChargeMeter layout");
+static_assert(offsetof(HUDChargeMeter, rightChargePercent) == 0x2C, "HUDChargeMeter layout");

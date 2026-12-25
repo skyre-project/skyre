@@ -58,7 +58,7 @@ struct CombatPathingRequestMultiGoal : public CombatPathingRequest {
 
     clib::BSTArray<void> goalArray;           // 118  BSTArray<void>  // src: FO4_PDB +0x118 (old: unk118)
     clib::BSTArray<void> goalLocationArray;   // 130  BSTArray<void>  // src: FO4_PDB (confidence: high) CombatPathingRequestMultiGoal::GoalLocationArray (old: unk130)
-    uint32_t unk148;                          // 148  std::uint32_t
+    uint32_t foundGoalIndex;                  // 148  std::uint32_t  // src: GUESS (confidence: medium) (set to the matching goal's index at search finish, minus one if none)
     unsigned char _pad_14C[0x4];
 
     // ---- class methods (classhdr.py) ----
@@ -86,8 +86,8 @@ static_assert(offsetof(CombatPathingRequestMultiGoal, movementActorAvoidancePara
 static_assert(offsetof(CombatPathingRequestMultiGoal, defaultParameters) == 0xF8, "CombatPathingRequestMultiGoal layout");
 static_assert(offsetof(CombatPathingRequestMultiGoal, actorHandle) == 0x100, "CombatPathingRequestMultiGoal layout");
 static_assert(offsetof(CombatPathingRequestMultiGoal, flags) == 0x104, "CombatPathingRequestMultiGoal layout");
-static_assert(offsetof(CombatPathingRequestMultiGoal, unk108) == 0x108, "CombatPathingRequestMultiGoal layout");
+static_assert(offsetof(CombatPathingRequestMultiGoal, searchRadius) == 0x108, "CombatPathingRequestMultiGoal layout");
 static_assert(offsetof(CombatPathingRequestMultiGoal, updatingPath) == 0x110, "CombatPathingRequestMultiGoal layout");
 static_assert(offsetof(CombatPathingRequestMultiGoal, goalArray) == 0x118, "CombatPathingRequestMultiGoal layout");
 static_assert(offsetof(CombatPathingRequestMultiGoal, goalLocationArray) == 0x130, "CombatPathingRequestMultiGoal layout");
-static_assert(offsetof(CombatPathingRequestMultiGoal, unk148) == 0x148, "CombatPathingRequestMultiGoal layout");
+static_assert(offsetof(CombatPathingRequestMultiGoal, foundGoalIndex) == 0x148, "CombatPathingRequestMultiGoal layout");

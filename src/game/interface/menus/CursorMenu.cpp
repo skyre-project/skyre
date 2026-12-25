@@ -271,17 +271,17 @@ void CursorMenu::InitCursorBounds() {
     float height = (float)g_BSGraphics_Renderer_Init_07b70_int_33 - cursorY;  // src: GUESS (medium) (screen height minus y)
 
     MenuCursorState* cursorState = (MenuCursorState*)(*(char**)&g_UIManager_ctor_pMenuCursorState);  // src: GUESS (medium) (cursor state block, fields at +0x04..+0x2c)
-    cursorState->unk0C = cursorY;
-    cursorState->unk10 = cursorX;
-    cursorState->unk14 = height;
-    cursorState->unk18 = width;
+    cursorState->minCursorX = cursorY;
+    cursorState->minCursorY = cursorX;
+    cursorState->maxCursorX = height;
+    cursorState->maxCursorY = width;
 
     {
         TagScope_14117a740 scope(0x46);
 
-        float centerX = (cursorState->unk14 + cursorState->unk0C) * kFloat_0p5_copy3;  // src: GUESS (medium) (midpoint x)
+        float centerX = (cursorState->maxCursorX + cursorState->minCursorX) * kFloat_0p5_copy3;  // src: GUESS (medium) (midpoint x)
         cursorState->cursorX = centerX;
-        float centerY = (cursorState->unk18 + cursorState->unk10) * kFloat_0p5_copy3;  // src: GUESS (medium) (midpoint y)
+        float centerY = (cursorState->maxCursorY + cursorState->minCursorY) * kFloat_0p5_copy3;  // src: GUESS (medium) (midpoint y)
         cursorState->cursorY = centerY;
 
         InterfaceStrings* menuMgr = g_pInterfaceStrings;  // src: GUESS (low) (menu manager global)
@@ -297,5 +297,5 @@ void CursorMenu::InitCursorBounds() {
         }
     }
 
-    cursorState->unk28 = (cursorState->unk14 - cursorState->unk0C) * kFloat_0p00078125;
+    cursorState->widthSpeedScale = (cursorState->maxCursorX - cursorState->minCursorX) * kFloat_0p00078125;
 }

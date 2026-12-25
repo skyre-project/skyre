@@ -1001,28 +1001,28 @@ void CombatManager::UpdateMainThread(char skipExtra /* src: GUESS (low) */) {
   unsigned inactiveBits = 0xFF7FFFFF;  // src: GUESS (medium)
   char wasActive = self->combatMusicStartedTimeStamp != *(float*)&inactiveBits;  // src: GUESS (medium)
   float now = AITimer_fTimer;  // src: GUESS (medium)
-  if ((now - self->combatMusicUpdateTimer) > self->unk58 && (pSaveLoadGame->globalFlags & 2) == 0) {
-    self->unk58 = fCombatMusicUpdateTime;
+  if ((now - self->combatMusicUpdateTimer) > self->combatMusicUpdateDelay && (pSaveLoadGame->globalFlags & 2) == 0) {
+    self->combatMusicUpdateDelay = fCombatMusicUpdateTime;
     self->combatMusicUpdateTimer = now;
     char isActive = CombatManager_ShouldPlayCombatMusic(self);  // src: GUESS (medium)
     if (wasActive != isActive) {
       struct Msg { char* p; int flag; } msg;  // src: GUESS (medium)
       if (isActive) {
-        *(unsigned int*)&self->unk50 = 0;
+        *(unsigned int*)&self->combatMusicStopDelay = 0;
         self->combatMusicStartedTimeStamp = AITimer_fTimer;
         char* reply = (char*)BGSDefaultObjectManager_GetDefaultObject(9);  // src: GUESS (low)
         msg.flag = 0;
         msg.p = reply ? reply + 0x20 : 0;
       } else {
         float t = AITimer_fTimer;  // src: GUESS (low)
-        if (self->unk50 == 0.0f) {
-          self->unk50 = fCombatMusicStopTime;
+        if (self->combatMusicStopDelay == 0.0f) {
+          self->combatMusicStopDelay = fCombatMusicStopTime;
           self->combatMusicStopTimer = t;
           return;
         }
-        if ((AITimer_fTimer - self->combatMusicStopTimer) <= self->unk50) return;
+        if ((AITimer_fTimer - self->combatMusicStopTimer) <= self->combatMusicStopDelay) return;
         *(unsigned int*)&self->combatMusicStartedTimeStamp = 0xFF7FFFFF;
-        *(unsigned int*)&self->unk50 = 0;
+        *(unsigned int*)&self->combatMusicStopDelay = 0;
         char* reply = (char*)BGSDefaultObjectManager_GetDefaultObject(9);  // src: GUESS (low)
         msg.p = reply ? reply + 0x20 : 0;
         msg.flag = 1;
@@ -1284,14 +1284,14 @@ void CombatManager::UpdateCombatMusic() {
   float negmax = *(float*)&negmaxBits;  // src: GUESS (high)
   char wasSet = self->combatMusicStartedTimeStamp != negmax;  // src: GUESS (medium)
   float now = DAT_14324430C;  // src: GUESS (medium)
-  if ((now - self->combatMusicUpdateTimer) > self->unk58
+  if ((now - self->combatMusicUpdateTimer) > self->combatMusicUpdateDelay
       && (((Struct_140852ca0_DAT_143223E18*)DAT_143223E18)->unk340 & 2) == 0) {
-    self->unk58 = DAT_1420A5048;
+    self->combatMusicUpdateDelay = DAT_1420A5048;
     self->combatMusicUpdateTimer = now;
     char isSet = CombatManager_ShouldPlayCombatMusic(obj);  // src: GUESS (medium)
     if (wasSet != isSet) {
       if (isSet) {
-        *(unsigned int*)&self->unk50 = 0;
+        *(unsigned int*)&self->combatMusicStopDelay = 0;
         self->combatMusicStartedTimeStamp = DAT_14324430C;
         TESForm* record = BGSDefaultObjectManager_GetDefaultObject(9);  // src: GUESS (medium)
         // splitlocal_fix: retail stack record rsp+0x20..0x2c {v9 +0x0, v10 +0x8} as ONE object (were separate locals)
@@ -1312,15 +1312,15 @@ void CombatManager::UpdateCombatMusic() {
         return;
       }
       float nowAgain = DAT_14324430C;  // src: GUESS (medium)
-      if (self->unk50 == 0.0f) {
-        self->unk50 = DAT_1420A5060;
+      if (self->combatMusicStopDelay == 0.0f) {
+        self->combatMusicStopDelay = DAT_1420A5060;
         self->combatMusicStopTimer = nowAgain;
         return;
       }
-      if ((nowAgain - self->combatMusicStopTimer) > self->unk50) {
+      if ((nowAgain - self->combatMusicStopTimer) > self->combatMusicStopDelay) {
         void* recordPtr = 0;  // src: GUESS (medium)
         *(unsigned int*)&self->combatMusicStartedTimeStamp = 0xFF7FFFFFu;
-        *(unsigned int*)&self->unk50 = 0;
+        *(unsigned int*)&self->combatMusicStopDelay = 0;
         TESForm* found = BGSDefaultObjectManager_GetDefaultObject(9);  // src: GUESS (medium)
         if (found)
           recordPtr = (char*)found + 0x20;

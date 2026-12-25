@@ -158,7 +158,7 @@ extern "C" void sub_1415e6210(UI_bottomBar* self /* src: GUESS (medium) */, cons
     }
     UIImageTextureSlot* def = 0;  // src: GUESS (medium)
     for (UIMenuItemNode* node = (UIMenuItemNode*)g_pPictureRecord; node; node = node->next) {  // src: GUESS (medium)
-        if (node->unk00 == imageId) {
+        if (node->imageId == imageId) {
             def = node->data;
             break;
         }

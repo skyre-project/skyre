@@ -158,10 +158,10 @@ struct BSLightingShaderProperty : public BSShaderProperty {
     float forcedDarkness;                     // FC
     float specularLODFade;                    // 100
     float envmapLODFade;                      // 104
-    float unk108;                             // 108
+    float landBlendFade;                      // 108  // src: GUESS (confidence: medium) (starts at 1; below 1 the shadow map pass selection does land blending)
     clib::NiColorA projectedUVParams;         // 10C  NiColorA
     clib::NiColorA projectedUVColor;          // 11C  NiColorA
-    int32_t unk12C;                           // 12C  std::int32_t
+    int32_t pendingTechniqueID;               // 12C  std::int32_t  // src: GUESS (confidence: medium) (FlushPendingFlags passes it to ResolveTechniqueID, then resets it to -1)
     uint8_t pad130[2];                        // 130  std::uint8_t [2]
     uint8_t arrayQueueWriteIndex;             // 132  std::uint8_t
     uint8_t arrayQueueReadIndex;              // 133  std::uint8_t
@@ -223,10 +223,10 @@ static_assert(offsetof(BSLightingShaderProperty, emissiveMult) == 0xF8, "BSLight
 static_assert(offsetof(BSLightingShaderProperty, forcedDarkness) == 0xFC, "BSLightingShaderProperty layout");
 static_assert(offsetof(BSLightingShaderProperty, specularLODFade) == 0x100, "BSLightingShaderProperty layout");
 static_assert(offsetof(BSLightingShaderProperty, envmapLODFade) == 0x104, "BSLightingShaderProperty layout");
-static_assert(offsetof(BSLightingShaderProperty, unk108) == 0x108, "BSLightingShaderProperty layout");
+static_assert(offsetof(BSLightingShaderProperty, landBlendFade) == 0x108, "BSLightingShaderProperty layout");
 static_assert(offsetof(BSLightingShaderProperty, projectedUVParams) == 0x10C, "BSLightingShaderProperty layout");
 static_assert(offsetof(BSLightingShaderProperty, projectedUVColor) == 0x11C, "BSLightingShaderProperty layout");
-static_assert(offsetof(BSLightingShaderProperty, unk12C) == 0x12C, "BSLightingShaderProperty layout");
+static_assert(offsetof(BSLightingShaderProperty, pendingTechniqueID) == 0x12C, "BSLightingShaderProperty layout");
 static_assert(offsetof(BSLightingShaderProperty, pad130) == 0x130, "BSLightingShaderProperty layout");
 static_assert(offsetof(BSLightingShaderProperty, arrayQueueWriteIndex) == 0x132, "BSLightingShaderProperty layout");
 static_assert(offsetof(BSLightingShaderProperty, arrayQueueReadIndex) == 0x133, "BSLightingShaderProperty layout");

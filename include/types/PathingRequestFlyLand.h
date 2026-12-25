@@ -73,7 +73,7 @@ static_assert(offsetof(PathingRequestFlyLand, defaultParameters) == 0xF8, "Pathi
 static_assert(offsetof(PathingRequestFlyLand, refHandle) == 0x100, "PathingRequestFlyLand layout");
 static_assert(offsetof(PathingRequestFlyLand, idle) == 0x108, "PathingRequestFlyLand layout");
 static_assert(offsetof(PathingRequestFlyLand, idleTargetSpeed) == 0x110, "PathingRequestFlyLand layout");
-static_assert(offsetof(PathingRequestFlyLand, unk114) == 0x114, "PathingRequestFlyLand layout");
+static_assert(offsetof(PathingRequestFlyLand, keepsGroundClearance) == 0x114, "PathingRequestFlyLand layout");
 static_assert(offsetof(PathingRequestFlyLand, heightOffsetMin) == 0x118, "PathingRequestFlyLand layout");
 static_assert(offsetof(PathingRequestFlyLand, heightOffsetMax) == 0x11C, "PathingRequestFlyLand layout");
 static_assert(offsetof(PathingRequestFlyLand, useHeightOffset) == 0x120, "PathingRequestFlyLand layout");

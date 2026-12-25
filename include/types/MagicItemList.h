@@ -18,7 +18,7 @@ struct MagicItemList {
     clib::GFxValue root;                      // 08  GFxValue
     clib::GFxValue entryList;                 // 20  GFxValue
     clib::BSTArray<void*> items;              // 38  BSTArray<Item*>
-    bool unk50;                               // 50
+    bool isUpdatePending;                     // 50  // src: GUESS (confidence: medium) (set when an inventory update message is sent, cleared after the list is rebuilt)
     uint8_t pad51;                            // 51  std::uint8_t
     uint16_t pad52;                           // 52  std::uint16_t
     uint32_t pad54;                           // 54  std::uint32_t
@@ -33,7 +33,7 @@ static_assert(offsetof(MagicItemList, view) == 0x00, "MagicItemList layout");
 static_assert(offsetof(MagicItemList, root) == 0x08, "MagicItemList layout");
 static_assert(offsetof(MagicItemList, entryList) == 0x20, "MagicItemList layout");
 static_assert(offsetof(MagicItemList, items) == 0x38, "MagicItemList layout");
-static_assert(offsetof(MagicItemList, unk50) == 0x50, "MagicItemList layout");
+static_assert(offsetof(MagicItemList, isUpdatePending) == 0x50, "MagicItemList layout");
 static_assert(offsetof(MagicItemList, pad51) == 0x51, "MagicItemList layout");
 static_assert(offsetof(MagicItemList, pad52) == 0x52, "MagicItemList layout");
 static_assert(offsetof(MagicItemList, pad54) == 0x54, "MagicItemList layout");

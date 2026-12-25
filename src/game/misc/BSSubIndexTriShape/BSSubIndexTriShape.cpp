@@ -306,7 +306,7 @@ void BSSubIndexTriShape::LoadBinary(NiStream* stream /* src: GUESS (high) */) {
             ++segIdx;
         } while (segIdx < *numSegments);
     }
-    *(char*)&this->unk170 = 0;
+    *(char*)&this->needsSegmentUpdate = 0;
     unsigned int numSegs = *numSegments;  // src: GUESS (medium)
     this->unkSegCount = numSegs;
     return;  // src: GUESS (low)
@@ -403,7 +403,7 @@ BSSubIndexTriShape* BSSubIndexTriShape::Construct_140ff69f0() {
     *(void**)self = BSSubIndexTriShape_vftable;
     *(unsigned long long*)&self->numSegments = 0;
     self->segmentData = 0;
-    *(unsigned short*)&self->unk170 = 0;
+    *(unsigned short*)&self->needsSegmentUpdate = 0;
     return self;
 }
 

@@ -72,9 +72,9 @@ void SkyrimScript__AnimCallbackMgr::RemoveEvent(char* key /* src: GUESS (medium)
     SKD_FN(1409af5e0);
     SkyrimScript__AnimCallbackMgr* owner /* src: GUESS (medium) */ = this;
     Opaque_1409af5e0_guard* guard;  // src: GUESS (high) recursive lock token
-    BSAutoLock_BSSpinLock_ctor(&guard, &owner->unk10);
+    BSAutoLock_BSSpinLock_ctor(&guard, &owner->callbacksLock);
     char* slot = 0;  // src: GUESS (medium) entry found in table
-    clib::BSTScatterTable* table = (clib::BSTScatterTable*)&owner->unk18;  // src: GUESS (medium) entry table [retyped table -> clib::BSTScatterTable: GUESS (confidence: medium), read off the code]
+    clib::BSTScatterTable* table = (clib::BSTScatterTable*)&owner->callbackMap;  // src: GUESS (medium) entry table [retyped table -> clib::BSTScatterTable: GUESS (confidence: medium), read off the code]
     char found = sub_1409b1600(table, key, &slot);  // src: GUESS (medium) lookup hit flag
     const int minusOne = -1;  // src: GUESS (medium) decrement operand for refcounts
     if (found && slot) {
@@ -92,7 +92,7 @@ void SkyrimScript__AnimCallbackMgr::RemoveEvent(char* key /* src: GUESS (medium)
             if (_InterlockedExchangeAdd((volatile long*)&subEntry->_refCount, minusOne) == 1)
                 ((PolymorphicObject*)subEntry)->DeletingDtor(1);
         }
-        if ((int)((SkyrimScript__Internal__AnimationCallbacks*)slot)->unk20.capacity == (int)((SkyrimScript__Internal__AnimationCallbacks*)slot)->unk20.free) {  // src: GUESS (confidence: medium) (read off the code: member SkyrimScript__Internal__AnimationCallbacks)
+        if ((int)((SkyrimScript__Internal__AnimationCallbacks*)slot)->eventCallbacks.capacity == (int)((SkyrimScript__Internal__AnimationCallbacks*)slot)->eventCallbacks.free) {  // src: GUESS (confidence: medium) (read off the code: member SkyrimScript__Internal__AnimationCallbacks)
             unsigned savedTag = core1_tlsAllocTag;  // src: GUESS (medium) previous alloc tag
             core1_tlsAllocTag = 0x14;
             BSTHashMap_Erase_b1ff0(table, key);
@@ -125,7 +125,7 @@ unsigned SkyrimScript__AnimCallbackMgr::ProcessAnimationEvent(void* obj__p, BSAn
     SkyrimScript__AnimCallbackMgr* self = this;
     Struct_1409afce0_obj* obj = (Struct_1409afce0_obj*)obj__p;
     Struct_1409afce0_guardPtr* guard = nullptr;
-    BSAutoLock_BSSpinLock_ctor(&guard, &self->unk10);
+    BSAutoLock_BSSpinLock_ctor(&guard, &self->callbacksLock);
     SkyrimScript_Internal_AnimationCallbacks_ReceivedEvent(obj->unk00, arg);
     unsigned result = obj->unk00->unk2C;  // src: GUESS (low)
     if (result == obj->unk00->unk30) {
@@ -133,7 +133,7 @@ unsigned SkyrimScript__AnimCallbackMgr::ProcessAnimationEvent(void* obj__p, BSAn
         unsigned* tagSlot = (unsigned*)((char*)*((void**)__readgsqword(0x58) + g_tls_index) + 0x768);  // src: GUESS (medium)
         TagScope ts(tagSlot, 0x14);
         int ownerKey = obj->unk00->unk18;  // src: GUESS (low)
-        result = ((unsigned (*)(void* a, int* b))BSTHashMap_Erase_b1ff0)(&self->unk18, &ownerKey);
+        result = ((unsigned (*)(void* a, int* b))BSTHashMap_Erase_b1ff0)(&self->callbackMap, &ownerKey);
     }
     Struct_1409afce0_guardPtr* guardPtr = guard;  // src: GUESS (medium)
     if (guardPtr) {

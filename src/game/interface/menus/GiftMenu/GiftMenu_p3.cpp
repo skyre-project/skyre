@@ -65,7 +65,7 @@ __forceinline T* End(const Array& array) { return array.size ? *(T* const*)&arra
 
 __forceinline void AddItems(GiftMenu* menu) {
     char filter;  // src: GUESS (low) (an empty object)
-    auto& changed = menu->unk58;  // src: GUESS (medium)
+    auto& changed = menu->changedObjects;  // src: GUESS (medium)
     refhandle::ReferencePointer giver;  // src: GUESS (high)
     if (changed.size == 0) {
         ItemList_ClearItems(menu->itemList);
@@ -119,7 +119,7 @@ __forceinline void MarkItems(ItemList* list) {
 void GiftMenu::UpdateItemList() {
     SKD_FN(140930390);
     AddItems(this);
-    const unsigned int sortType = this->unk74;  // src: GUESS (medium)
+    const unsigned int sortType = this->sortType;  // src: GUESS (medium)
     switch (sortType) {
     case 0:
     case 1:

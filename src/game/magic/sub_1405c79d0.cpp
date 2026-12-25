@@ -41,7 +41,7 @@ extern "C" GrabActorEffect* sub_1405c79d0(Actor* ctorArg0 /* src: GUESS (low) */
         *(char**)effect = GrabActorEffect_vftable;
         effect->unk98 = 0;
         *(unsigned long long*)&effect->grabbedActor = 0;
-        *(unsigned short*)&effect->unkA8 = 0;
+        *(unsigned short*)&effect->skipSpringUpdate = 0;
     } else {
         effect = 0;
     }

@@ -281,12 +281,12 @@ LABEL_47:
 LABEL_48:
     *(long long*)&outState->triangle = st.nav;
     outState->unk10 = curCost;
-    outState->unk08 = st.tri;
+    outState->triangleIndex = st.tri;
     outState->posX = st.pos[0];
     outState->posZ = st.pos[2];
     outState->posY = st.pos[1];
     if (ok) {
-        unsigned tri2 = outState->unk08;  // src: GUESS (medium)
+        unsigned tri2 = outState->triangleIndex;  // src: GUESS (medium)
         BSNavmesh* nav2 = (BSNavmesh*)outState->triangle;  // src: GUESS (medium)
         t = tgt[2];
         outState->unk10 = 0xFFFFFFFF;

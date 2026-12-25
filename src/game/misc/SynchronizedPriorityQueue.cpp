@@ -86,7 +86,7 @@ SynchronizedPriorityQueue* SynchronizedPriorityQueue::Construct(unsigned int cou
                 *(void**)&((SynchronizedQueue*)q)->unk08 = nd;
                 *(void**)&((SynchronizedQueue*)q)->unk10 = nd;
                 *(int*)&((SynchronizedQueue*)q)->unk18 = prio;
-                *(u64*)&((SynchronizedQueue*)q)->unk20 = (u64)MMAlloc(arrBytes8((u32)(n * 2)));
+                *(u64*)&((SynchronizedQueue*)q)->interfaceSlots = (u64)MMAlloc(arrBytes8((u32)(n * 2)));
                 SynchronizedPriorityQueue* p = 0;  // src: GUESS (low)
                 Big* b = new Big();  // src: GUESS (low)
                 if (b) p = SynchronizedPriorityQueue_Init(b, n);

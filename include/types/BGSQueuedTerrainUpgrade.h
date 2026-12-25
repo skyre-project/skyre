@@ -38,7 +38,7 @@ struct BGSQueuedTerrainUpgrade : public BGSQueuedTerrainUpdate {
 
     void* unk08;                              // 08
     uint32_t unk10;                           // 10  std::uint32_t
-    uint8_t unk14;                            // 14  std::uint8_t
+    uint8_t isCancelled;                      // 14  std::uint8_t  // src: GUESS (confidence: medium) (cleared at creation, set at the end of Cancel)
     unsigned char _pad_15[0x3];
     uint8_t newChunks[32];                    // 18  std::uint8_t [0x20]  // src: FO4_PDB +0x18 (old: unk18)
 
@@ -54,5 +54,5 @@ struct BGSQueuedTerrainUpgrade : public BGSQueuedTerrainUpdate {
 static_assert(sizeof(BGSQueuedTerrainUpgrade) == 0x38, "BGSQueuedTerrainUpgrade layout");
 static_assert(offsetof(BGSQueuedTerrainUpgrade, unk08) == 0x08, "BGSQueuedTerrainUpgrade layout");
 static_assert(offsetof(BGSQueuedTerrainUpgrade, unk10) == 0x10, "BGSQueuedTerrainUpgrade layout");
-static_assert(offsetof(BGSQueuedTerrainUpgrade, unk14) == 0x14, "BGSQueuedTerrainUpgrade layout");
+static_assert(offsetof(BGSQueuedTerrainUpgrade, isCancelled) == 0x14, "BGSQueuedTerrainUpgrade layout");
 static_assert(offsetof(BGSQueuedTerrainUpgrade, newChunks) == 0x18, "BGSQueuedTerrainUpgrade layout");

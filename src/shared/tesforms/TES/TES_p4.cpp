@@ -1492,9 +1492,9 @@ void TES::UnloadDefaultModels() {
 // Clears and releases the refcounted object pointer at +0x170.
 void TES::UnPreloadForms() {
     SKD_FN(1401a8ca0);
-    Struct_1401a8ca0_p* p = (Struct_1401a8ca0_p*)this->unk170;
+    Struct_1401a8ca0_p* p = (Struct_1401a8ca0_p*)this->preloadedForms;
     if (p) {
-        this->unk170 = 0;
+        this->preloadedForms = 0;
         if (_InterlockedExchangeAdd((volatile long*)&p->unk08, -1) == 1)
             ((PolymorphicObject*)p)->DeletingDtor(1);
     }

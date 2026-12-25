@@ -78,6 +78,6 @@ struct BGSProcedureShout : public BGSProcedureTyped {
 
 static_assert(sizeof(BGSProcedureShout) == 0x38, "BGSProcedureShout layout");
 static_assert(offsetof(BGSProcedureShout, parameters) == 0x08, "BGSProcedureShout layout");
-static_assert(offsetof(BGSProcedureShout, unk20) == 0x20, "BGSProcedureShout layout");
+static_assert(offsetof(BGSProcedureShout, parametersArePointers) == 0x20, "BGSProcedureShout layout");
 static_assert(offsetof(BGSProcedureShout, flags) == 0x28, "BGSProcedureShout layout");
 static_assert(offsetof(BGSProcedureShout, flagOverrides) == 0x30, "BGSProcedureShout layout");

@@ -26,13 +26,13 @@ struct BSScript__UnlinkedTypes__InstructionStream {
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     void* scrapHeap;                         // 00  // src: FO4_PDB (confidence: medium) (BSScript::UnlinkedTypes::InstructionStream::pScrapHeap)
     uint32_t numInstructions;                // 08  // src: FO4_PDB (confidence: medium) (BSScript::UnlinkedTypes::InstructionStream::uiNumInstructions)
-    uint32_t unk0C;                          // 0C
+    uint32_t argumentCount;                  // 0C  // src: GUESS (confidence: high) (incremented for each argument constructed by AddArgument)
     unsigned char _pad_10[0x4];
     uint32_t unk14;                          // 14
     void* scrapBuffer;                       // 18  // src: FO4_PDB (confidence: medium) (BSScript::UnlinkedTypes::InstructionStream::ScrapBuffer)
     void* unk20;                             // 20
     void* unk28;                             // 28
-    void* unk30;                             // 30
+    void* firstArgumentBlock;                // 30  // src: GUESS (confidence: high) (head of the block list, set by the first AddArgument and walked by the destructor)
     void* current;                           // 38  // src: FO4_PDB (confidence: high) (BSScript::UnlinkedTypes::InstructionStream::pCurrent)
     void* tail;                              // 40  // src: FO4_PDB (confidence: medium) (BSScript::UnlinkedTypes::InstructionStream::ppTail)
 };

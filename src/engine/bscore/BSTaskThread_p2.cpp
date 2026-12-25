@@ -16,7 +16,7 @@ BSTaskThread* BSTaskThread::Construct() {
     // vtable pointer is installed after the base ctor runs
     (*(void**)(this)) = BSTaskThread_vftable;
     this->semaphoreHandle = CreateSemaphoreA(nullptr, 1, 1, nullptr);
-    this->unk60 = 0;
+    this->isStopRequested = 0;
     this->eventHandle = CreateEventA(nullptr, 0, 0, nullptr);
     return this;  // src: GUESS (low)
 }

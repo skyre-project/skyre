@@ -206,7 +206,7 @@ void BSRagdollContactListenerModifierInterface::ModifyListenerAttachmentImpl_140
             if (p68)
                 hkReferencedObject_RemoveReference(p68);
             a3->bones = nullptr;
-            hkStringPtr_ctor_a77f0((unsigned long long*)&a3->unk38, 0, 0);  // src: GUESS (confidence: low) (read off the code: member none)
+            hkStringPtr_ctor_a77f0((unsigned long long*)&a3->name, 0, 0);  // src: GUESS (confidence: low) (read off the code: member none)
         }
     }
 }

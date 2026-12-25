@@ -36,7 +36,7 @@ struct bgs__saveload__SaveOperationRequest : public bgs__saveload__Request {
 
 static_assert(sizeof(bgs__saveload__SaveOperationRequest) == 0x150, "bgs__saveload__SaveOperationRequest layout");
 static_assert(offsetof(bgs__saveload__SaveOperationRequest, _refCount) == 0x08, "bgs__saveload__SaveOperationRequest layout");
-static_assert(offsetof(bgs__saveload__SaveOperationRequest, unk0C) == 0x0C, "bgs__saveload__SaveOperationRequest layout");
+static_assert(offsetof(bgs__saveload__SaveOperationRequest, requestFlags) == 0x0C, "bgs__saveload__SaveOperationRequest layout");
 static_assert(offsetof(bgs__saveload__SaveOperationRequest, unk10) == 0x10, "bgs__saveload__SaveOperationRequest layout");
 static_assert(offsetof(bgs__saveload__SaveOperationRequest, pad14) == 0x14, "bgs__saveload__SaveOperationRequest layout");
 static_assert(offsetof(bgs__saveload__SaveOperationRequest, unk120) == 0x120, "bgs__saveload__SaveOperationRequest layout");

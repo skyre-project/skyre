@@ -13,7 +13,7 @@ extern "C" void png_default_error(void* obj, const char* s);  // 1411a1190
 extern "C" void sub_1411a14b0(PngReadContext* obj, const char* s) {
     char buf[16];
     if (obj) {
-        unsigned flags = obj->unk150;
+        unsigned flags = obj->flags;
         if ((flags & 0xc0000) != 0) {
             if (*s == '#') {
                 int n = 1;
@@ -45,7 +45,7 @@ extern "C" void sub_1411a14b0(PngReadContext* obj, const char* s) {
                 s = buf;
             }
         }
-        void (*cb)(void*, const char*) = (void (*)(void*, const char*))obj->unk100;
+        void (*cb)(void*, const char*) = (void (*)(void*, const char*))obj->errorHandler;
         if (cb) cb(obj, s);
     }
     png_default_error(obj, s);

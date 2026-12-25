@@ -210,13 +210,13 @@ void ContainerMenu::UpdateDroppedItems() {
             if (refA.p) {
                 unsigned long long keyA;  // src: GUESS (low)
                 // when this's filter count is 0 every entry passes, otherwise the key must match
-                if (this->unk60.size == 0 || (keyA = ((Struct_1409132f0_p*)refA.p)->unk40, BSTArray_BinarySearch_U64((char*)&this->unk60, &keyA))) {
+                if (this->updatedObjects.size == 0 || (keyA = ((Struct_1409132f0_p*)refA.p)->unk40, BSTArray_BinarySearch_U64((char*)&this->updatedObjects, &keyA))) {
                     ContainerMenu_AddDroppedItem((char*)this, (void**)&refA.p);
                 }
             }
             if (refB.p) {
                 unsigned long long keyB;  // src: GUESS (low)
-                if (this->unk60.size == 0 || (keyB = ((Struct_1409132f0_p*)refB.p)->unk40, BSTArray_BinarySearch_U64((char*)&this->unk60, &keyB))) {
+                if (this->updatedObjects.size == 0 || (keyB = ((Struct_1409132f0_p*)refB.p)->unk40, BSTArray_BinarySearch_U64((char*)&this->updatedObjects, &keyB))) {
                     ContainerMenu_AddDroppedItem((char*)this, (void**)&refB.p);
                 }
             }

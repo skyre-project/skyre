@@ -29,8 +29,8 @@ struct Notice {
 // global manager (vtable slot 1) with a one-element record {a2 ? a2+0x20 : 0, 1}.
 long long TESAudio__ScriptedMusicState::sub_1405ea010(BGSMusicType* entry /* src: GUESS (medium) */) {
     SKD_FN(1405ea010);
-    unsigned count = this->unk28;  // src: GUESS (medium)
-    Struct_1405ea010_arr* arr = (Struct_1405ea010_arr*)&this->unk10;  // src: GUESS (medium)
+    unsigned count = this->musicTypeCount;  // src: GUESS (medium)
+    Struct_1405ea010_arr* arr = (Struct_1405ea010_arr*)&this->musicTypeCapacity;  // src: GUESS (medium)
     unsigned found = 0xFFFFFFFFu;  // src: GUESS (high)
     unsigned i = 0;  // src: GUESS (high)
     if (count) {

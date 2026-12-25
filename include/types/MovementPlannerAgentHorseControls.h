@@ -42,7 +42,7 @@ struct MovementPlannerAgentHorseControls : public MovementPlannerAgent {
 
     // flat union member was: const MovementPlannerAgentHorseControls_vtbl* vtbl; // classhdr: vtable access
 
-    void* unk20;                              // 20
+    void* movementController;                 // 20  // src: GUESS (confidence: medium) (stored from the argument of RegisterWithController; cleared on destruction)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD MovementPlannerAgentHorseControls* Construct_1407a7ef0();           // sub_1407a7ef0
@@ -56,4 +56,4 @@ static_assert(sizeof(MovementPlannerAgentHorseControls) == 0x28, "MovementPlanne
 static_assert(offsetof(MovementPlannerAgentHorseControls, _refCount) == 0x08, "MovementPlannerAgentHorseControls layout");
 static_assert(offsetof(MovementPlannerAgentHorseControls, movementState) == 0x10, "MovementPlannerAgentHorseControls layout");
 static_assert(offsetof(MovementPlannerAgentHorseControls, __vftable_IMovementPlannerAgent_) == 0x18, "MovementPlannerAgentHorseControls layout");
-static_assert(offsetof(MovementPlannerAgentHorseControls, unk20) == 0x20, "MovementPlannerAgentHorseControls layout");
+static_assert(offsetof(MovementPlannerAgentHorseControls, movementController) == 0x20, "MovementPlannerAgentHorseControls layout");

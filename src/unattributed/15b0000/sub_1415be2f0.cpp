@@ -14,7 +14,7 @@ extern "C" NamedObjectRecord* GetOrCreateNamedRecord(void* self);  // 1415be800
 extern "C" char DAT_141b58020[];
 
 extern "C" void* sub_1415be2f0(NamedObjectRecord* self /* src: GUESS (medium) */) {
-    const char* overrideName = (char*)self->unk60;  // src: GUESS (medium)
+    const char* overrideName = (char*)self->name;  // src: GUESS (medium)
     const char* text = str_Empty_19;  // src: GUESS (medium)
     if (overrideName)
         text = overrideName;
@@ -25,7 +25,7 @@ extern "C" void* sub_1415be2f0(NamedObjectRecord* self /* src: GUESS (medium) */
     Opaque_1415be2f0_found* found = (Opaque_1415be2f0_found*)(sub_1415becb0(&key));  // src: GUESS (medium)
     if (!found) {
         // Not found: rebuild the key from the same source and create the object.
-        const char* name = (char*)self->unk60;  // src: GUESS (medium)
+        const char* name = (char*)self->name;  // src: GUESS (medium)
         key.data = 0;
         key.len = 0;
         const char* fallback = str_Empty_19;  // src: GUESS (medium)

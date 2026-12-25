@@ -50,9 +50,9 @@ struct ContainerMenu : public IMenu {
     ItemList* itemList;                       // 48
     ItemCard* itemCard;                       // 50
     BottomBar* bottomBar;                     // 58
-    clib::BSTArray<void*> unk60;              // 60  BSTArray<void*>
-    clib::BSTArray<void*> unk78;              // 78  BSTArray<void*>
-    uint64_t unk90;                           // 90  std::uint64_t
+    clib::BSTArray<void*> updatedObjects;     // 60  BSTArray<void*>  // src: GUESS (confidence: medium) (sorted objects from inventory updates; pickpocket refresh removes and re-adds their entries)
+    clib::BSTArray<void*> plantedPoisons;     // 78  BSTArray<void*>  // src: GUESS (confidence: medium) (items given while pickpocketing; on close the poisons among them are used on the target)
+    uint64_t rememberedSelection;             // 90  std::uint64_t  // src: GUESS (confidence: medium) (filled from the selected list entry and later used to find that item in the list again)
     uint64_t unk98;                           // 98  std::uint64_t
     uint64_t unkA0;                           // A0  std::uint64_t
     uint8_t unkA8;                            // A8  std::uint8_t
@@ -109,9 +109,9 @@ static_assert(offsetof(ContainerMenu, root) == 0x30, "ContainerMenu layout");
 static_assert(offsetof(ContainerMenu, itemList) == 0x48, "ContainerMenu layout");
 static_assert(offsetof(ContainerMenu, itemCard) == 0x50, "ContainerMenu layout");
 static_assert(offsetof(ContainerMenu, bottomBar) == 0x58, "ContainerMenu layout");
-static_assert(offsetof(ContainerMenu, unk60) == 0x60, "ContainerMenu layout");
-static_assert(offsetof(ContainerMenu, unk78) == 0x78, "ContainerMenu layout");
-static_assert(offsetof(ContainerMenu, unk90) == 0x90, "ContainerMenu layout");
+static_assert(offsetof(ContainerMenu, updatedObjects) == 0x60, "ContainerMenu layout");
+static_assert(offsetof(ContainerMenu, plantedPoisons) == 0x78, "ContainerMenu layout");
+static_assert(offsetof(ContainerMenu, rememberedSelection) == 0x90, "ContainerMenu layout");
 static_assert(offsetof(ContainerMenu, unk98) == 0x98, "ContainerMenu layout");
 static_assert(offsetof(ContainerMenu, unkA0) == 0xA0, "ContainerMenu layout");
 static_assert(offsetof(ContainerMenu, unkA8) == 0xA8, "ContainerMenu layout");

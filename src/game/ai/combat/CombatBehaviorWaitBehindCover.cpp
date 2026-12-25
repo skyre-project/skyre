@@ -257,7 +257,7 @@ void CombatBehaviorWaitBehindCover::Enter() {
 
     float f = sub_1408f2220(ptr);  // src: GUESS (low)
     outRef->waitTimer = AITimer_fTimer;
-    outRef->unk14 = f;
+    outRef->waitDuration = f;
     if (*(char*)&slotPtr->unk00->unk94 & 1) {
         CombatController_ForceStance(*(char**)&((Struct_1408d42a0_unk158_b*)(((Struct_1408d42a0_unk_tls6a0*)unk_tls6a0)->unk158))->unk20, 1);
     }
@@ -284,14 +284,14 @@ void CombatBehaviorWaitBehindCover::Update() {
                 if (_InterlockedExchangeAdd((volatile long*)&held->_refCount, -1) == 1)
                     held->DeleteThis();
             }
-            int saved = *(int*)&self->unk14;  // src: GUESS (medium) timestamp-like field
+            int saved = *(int*)&self->waitDuration;  // src: GUESS (medium) timestamp-like field
             *(unsigned int*)&self->waitTimer = (*(unsigned int*)&AITimer_fTimer);
-            *(int*)&self->unk14 = saved;
+            *(int*)&self->waitDuration = saved;
         }
     } else {
         // elapsed time since stored stamp, compared against the threshold at +0x14
         float d = *(float*)&(*(unsigned int*)&AITimer_fTimer) - self->waitTimer;  // src: GUESS (medium)
-        if (d > self->unk14)
+        if (d > self->waitDuration)
             CombatBehaviorThread_Ascend(tls_blk());
     }
 }

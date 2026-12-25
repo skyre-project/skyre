@@ -32,7 +32,7 @@ struct PackageTarget {
     SKD_METHOD unsigned int GetIdIfTypeTag5();          // sub_1404a5b80
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    uint8_t unk00;                           // 00
+    uint8_t targetType;                      // 00  // src: GUESS (confidence: high) (type tag: 0 means the target at 08 is a reference handle or form ID)
     unsigned char _pad_1[0x7];
     int32_t interruptTarg;                   // 08  // src: FO4_PDB (confidence: high) (PackageTarget::eInterruptTarg)
     unsigned char _pad_C[0x4];

@@ -104,11 +104,11 @@ extern "C" void sub_141293420(Struct_141293420_a1* object /* src: GUESS (low) */
         Opaque_141293420_v11* asyncRequestMap = (Opaque_141293420_v11*)BSPlatform_BSAsyncRequestMap_Find(key);
         BSPlatform__BSBNETFile__marketplaceDownload__marketplaceModStream__marketplaceStreamRequest* marketplaceStreamRequest = (BSPlatform__BSBNETFile__marketplaceDownload__marketplaceModStream__marketplaceStreamRequest*)RTDynamicCast_a97da(asyncRequestMap, 0, desc_14217baf8, desc_14217e020, 0);
         if (marketplaceStreamRequest) {
-            char unk90 = marketplaceStreamRequest->unk90;
+            char unk90 = marketplaceStreamRequest->isCancelled;
             if (!unk90) {
                 Struct_141293420_p1* p1 = (Struct_141293420_p1*)a2.ptr1;
-                std_function_call_94300(&marketplaceStreamRequest->unk48[0], 0, (void*)key, 0, (void*)p1->unk30, (void*)p1->unk38);
-                unk90 = marketplaceStreamRequest->unk90;
+                std_function_call_94300(&marketplaceStreamRequest->completionCallback[0], 0, (void*)key, 0, (void*)p1->unk30, (void*)p1->unk38);
+                unk90 = marketplaceStreamRequest->isCancelled;
                 if (!unk90) {
                     Struct_141293420_v15* ptr1 = (Struct_141293420_v15*)a2.ptr1;
                     long long unk40 = ptr1->unk40;

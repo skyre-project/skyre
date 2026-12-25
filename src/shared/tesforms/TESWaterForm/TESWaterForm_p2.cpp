@@ -150,7 +150,7 @@ unsigned TESWaterForm::UpdateWaterMaterial(BSWaterShaderMaterial* out /* src: GU
     out->amplitudeA[2] = this->data.amplitudeA[2];
     out->displacementDampener = this->data.displacementDampener;
     out->underwaterFogDistFar = this->data.underwaterFogDistFar;
-    out->unk168 = f32((char*)&this->data.underwaterFogDistFar) - f32((char*)&this->data.underwaterFogDistNear);
+    out->underwaterFogRange = f32((char*)&this->data.underwaterFogDistFar) - f32((char*)&this->data.underwaterFogDistNear);
     out->underwaterFogAmount = this->data.underwaterFogAmount;
     out->aboveWaterFogDistFar = fmax_(f32((char*)&this->data.aboveWaterFogDistFar), 1.0f);
     float delta = f32((char*)&this->data.aboveWaterFogDistFar) - f32((char*)&this->data.aboveWaterFogDistNear);  // src: GUESS (low)

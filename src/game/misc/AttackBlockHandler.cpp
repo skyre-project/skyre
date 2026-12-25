@@ -268,11 +268,11 @@ char AttackBlockHandler::HandleDualAttackEvent(ButtonEvent* a2 /* src: GUESS (lo
 // sub_1407b28d0: processes a ButtonEvent for dual-wield / attack state and dispatches to sub-handlers
 void AttackBlockHandler::ProcessButton(float* buttonEvent /* src: GUESS (medium) */) {
     SKD_FN(1407b28d0);
-    if (this->unkB8 != 0) {
+    if (this->isAwaitingAttackRelease != 0) {
         if (buttonEvent[10] == 0.0f && buttonEvent[11] >= 0.0f) {
             const char** ev = (const char**)((ButtonEvent*)buttonEvent)->QUserEvent();  // src: GUESS (medium) [retyped vcall ButtonEvent: GUESS (confidence: medium), read off the code]
-            if (*ev == (const char*)this->unk60.data) {
-                this->unkB8 = 0;
+            if (*ev == (const char*)this->awaitedReleaseEvent.data) {
+                this->isAwaitingAttackRelease = 0;
             }
         }
         return;
@@ -286,8 +286,8 @@ void AttackBlockHandler::ProcessButton(float* buttonEvent /* src: GUESS (medium)
         this->HandleDualAttackEvent((ButtonEvent*)buttonEvent);
         this->ProcessButtonEvent_1407b3c80((ButtonEvent*)buttonEvent);
         this->ProcessButtonEvent((ButtonEvent*)buttonEvent);
-        *(uint16_t*)&this->unkBA = 0;
-        *(uint32_t*)&this->unkBC = 0;
+        *(uint16_t*)&this->isLeftAttackHeld = 0;
+        *(uint32_t*)&this->isLeftEngageButtonHeld = 0;
     } else {
         ButtonEventLocal tmp(buttonEvent);  // src: GUESS (low)
         Actor* player = (Actor*)(*(char**)&g_pPlayer);  // src: GUESS (medium) (global player ref)
@@ -301,10 +301,10 @@ void AttackBlockHandler::ProcessButton(float* buttonEvent /* src: GUESS (medium)
         if (tmp.userEvent.data == ((const char*)g_pUserEvents->dualAttack.data)) {
             bool active = (tmp.value != 0.0f || tmp.heldDownSecs < 0.0f);  // src: GUESS (low)
             this->unkBB = active;
-            this->unkBA = active;
+            this->isLeftAttackHeld = active;
             this->HandleDualAttackEvent((ButtonEvent*)&tmp);
             if (tmp.value == 0.0f && tmp.heldDownSecs >= 0.0f) {
-                this->unkB8 = 1;
+                this->isAwaitingAttackRelease = 1;
                 UserEvents* sh = g_pUserEvents;  // src: GUESS (low)
                 const char** ev2 = (const char**)((ButtonEvent*)buttonEvent)->QUserEvent();  // src: GUESS (medium)
                 char** srcStr;  // src: GUESS (low)
@@ -313,12 +313,12 @@ void AttackBlockHandler::ProcessButton(float* buttonEvent /* src: GUESS (medium)
                 } else {
                     srcStr = (char**)&g_pUserEvents->leftAttack;
                 }
-                BSFixedString_assign_b11e0((char**)&this->unk60, srcStr);
+                BSFixedString_assign_b11e0((char**)&this->awaitedReleaseEvent, srcStr);
             }
         }
         if (tmp.userEvent.data == ((const char*)g_pUserEvents->leftAttack.data)) {
             bool active = (tmp.value != 0.0f || tmp.heldDownSecs < 0.0f);  // src: GUESS (low)
-            this->unkBA = active;
+            this->isLeftAttackHeld = active;
             this->ProcessButtonEvent_1407b3c80((ButtonEvent*)&tmp);
         }
         if (tmp.userEvent.data == ((const char*)g_pUserEvents->rightAttack.data)) {
@@ -711,7 +711,7 @@ void AttackBlockHandler::SetHeldStateActive(bool enable) {
     SKD_FN(1407b4e20);
     this->heldStateActive = enable;
     if (!enable) {
-        *(uint16_t*)&this->unkBA = 0;
-        *(uint32_t*)&this->unkBC = 0;
+        *(uint16_t*)&this->isLeftAttackHeld = 0;
+        *(uint32_t*)&this->isLeftEngageButtonHeld = 0;
     }
 }

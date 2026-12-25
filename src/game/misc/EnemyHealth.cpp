@@ -181,9 +181,9 @@ struct NumberArgument {
 };
 
 // The three things of the movie that the object holds; src: GUESS (high)
-__forceinline const gfx::PlayerValue& BarOf(const EnemyHealth* health) { return *(const gfx::PlayerValue*)&health->unk38; }
-__forceinline const gfx::PlayerValue& FrameOf(const EnemyHealth* health) { return *(const gfx::PlayerValue*)&health->unk50; }
-__forceinline const gfx::PlayerValue& NameOf(const EnemyHealth* health) { return *(const gfx::PlayerValue*)&health->unk68; }
+__forceinline const gfx::PlayerValue& BarOf(const EnemyHealth* health) { return *(const gfx::PlayerValue*)&health->healthMeter; }
+__forceinline const gfx::PlayerValue& FrameOf(const EnemyHealth* health) { return *(const gfx::PlayerValue*)&health->nameFrame; }
+__forceinline const gfx::PlayerValue& NameOf(const EnemyHealth* health) { return *(const gfx::PlayerValue*)&health->nameText; }
 __forceinline bool IsDisplayObject(const gfx::PlayerValue& value) { return value.Kind() == gfx::PlayerValue::kDisplayObject; }
 
 __forceinline void CallBar(const EnemyHealth* health, const char* function, const NumberArgument& percent) {
@@ -344,18 +344,18 @@ char EnemyHealth::sub_1409390e0(char* source__p /* src: GUESS (medium) */) {
     }
     if (target) {
         if (target->IsInCombatWithActor((Actor*)(*(void**)&g_pPlayer))) {
-            this->unk34 = 1;
+            this->targetState = 1;
             goto L15;
         }
         result = Actor_IsActorValueDamaged(target, 0x18);
         if (result || rec1) {
-            this->unk34 = 2;
+            this->targetState = 2;
             goto L15;
         }
     } else {
-        if ((int)this->unk34 == 2)
+        if ((int)this->targetState == 2)
             EnemyHealth_SetPercent(state);
-        this->unk34 = 0;
+        this->targetState = 0;
     }
     goto L21;
 
@@ -402,9 +402,9 @@ long long* EnemyHealth::RegisterHUDComponent_1409392b0(FxDelegateArgs* owner__p 
     FxDelegateArgs* owner = owner__p;
     SKD_FN(1409392b0);
     GFxValue_assign((long long*)&this->root, (long long*)owner->_args);
-    GFxValue_assign((long long*)&this->unk38, &((Struct_1409392b0_args*)owner->_args)->unk48);
-    GFxValue_assign((long long*)&this->unk50, &((Struct_1409392b0_args*)owner->_args)->unk90);
-    return GFxValue_assign((long long*)&this->unk68, &((Struct_1409392b0_args*)owner->_args)->unkA8);
+    GFxValue_assign((long long*)&this->healthMeter, &((Struct_1409392b0_args*)owner->_args)->unk48);
+    GFxValue_assign((long long*)&this->nameFrame, &((Struct_1409392b0_args*)owner->_args)->unk90);
+    return GFxValue_assign((long long*)&this->nameText, &((Struct_1409392b0_args*)owner->_args)->unkA8);
 }
 
 // sub_14093bce0  name: EnemyHealth::`scalar deleting destructor'  // src: LE_MAP (??_GEnemyHealth@@UAEPAXI@Z, matched by vtable slot 0x0 of EnemyHealth)

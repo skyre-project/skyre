@@ -18,6 +18,6 @@ struct BGSUnloadedFormBuffer {
     SKD_METHOD void FillLoadFormBuffer(BGSLoadFormBuffer* a2); // sub_14063ad10
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    void* unk00;                             // 00
+    void* savedFormData;                     // 00  // src: GUESS (confidence: medium) (header byte and stored sizes of an unloaded form's saved bytes are read here)
 };
-static_assert(offsetof(BGSUnloadedFormBuffer, unk00) == 0x0, "BGSUnloadedFormBuffer layout");
+static_assert(offsetof(BGSUnloadedFormBuffer, savedFormData) == 0x0, "BGSUnloadedFormBuffer layout");

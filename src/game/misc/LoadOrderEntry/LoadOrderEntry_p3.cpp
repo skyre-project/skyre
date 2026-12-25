@@ -437,7 +437,7 @@ void LoadOrderEntry::Update(float dt /* src: GUESS (medium) */) {
     UIImageTextureSlot* tex2 = nullptr;  // src: GUESS (medium) matched texture
     uint32_t key = ((char*)this)[0x9] ? 8u : 9u;  // src: GUESS (medium) lookup key
     while (node2) {
-        if ((uint32_t)node2->unk00 == key) {
+        if ((uint32_t)node2->imageId == key) {
             tex2 = node2->data;
             break;
         }

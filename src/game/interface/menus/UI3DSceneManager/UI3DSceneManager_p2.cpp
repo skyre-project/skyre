@@ -606,7 +606,7 @@ unsigned UI3DSceneManager::CreateUICamera() {
     *(void**)&((UI3DSceneManager*)scene)->cullingProcess = block ? BSCullingProcess_ctor((BSCullingProcess*)block, 0) : 0;  // src: GUESS (low)
 
     block = allocMM(0x180);
-    assignRef(&*(void**)&((UI3DSceneManager*)scene)->unk10, block ? BSShaderAccumulator_ctor(block, 0x63) : 0);  // src: GUESS (low)
+    assignRef(&*(void**)&((UI3DSceneManager*)scene)->shaderAccumulator, block ? BSShaderAccumulator_ctor(block, 0x63) : 0);  // src: GUESS (low)
     block = allocMM(0x180);
     assignRef(&*(void**)&((UI3DSceneManager*)scene)->sp3dInterfaceAccum, block ? BSShaderAccumulator_ctor(block, 0x63) : 0);  // src: GUESS (low)
 
@@ -616,7 +616,7 @@ unsigned UI3DSceneManager::CreateUICamera() {
     *(void**)&((UI3DSceneManager*)scene)->shadowSceneNode = container;
     container->sceneGraphIndex = 1;
     BSShaderManager_SetShadowSceneNode((void*)1, container);
-    ((Struct_1409894d0_scene_c*)*(void**)&((UI3DSceneManager*)scene)->unk10)->unk148 = *(void**)&((UI3DSceneManager*)scene)->shadowSceneNode;
+    ((Struct_1409894d0_scene_c*)*(void**)&((UI3DSceneManager*)scene)->shaderAccumulator)->unk148 = *(void**)&((UI3DSceneManager*)scene)->shadowSceneNode;
     ((Struct_1409894d0_scene_d*)*(void**)&((UI3DSceneManager*)scene)->sp3dInterfaceAccum)->unk148 = *(void**)&((UI3DSceneManager*)scene)->shadowSceneNode;
     ((Struct_1409894d0_scene_d*)*(void**)&((UI3DSceneManager*)scene)->sp3dInterfaceAccum)->unk12C = 0;
     ((Struct_1409894d0_scene_d*)*(void**)&((UI3DSceneManager*)scene)->sp3dInterfaceAccum)->unk12D = 0;
@@ -630,8 +630,8 @@ unsigned UI3DSceneManager::CreateUICamera() {
         *slot++ = entry;
         --remaining;
     } while (remaining);
-    ((Struct_1409894d0_scene_c*)*(void**)&((UI3DSceneManager*)scene)->unk10)->unk178 = 0;
-    ((Struct_1409894d0_scene_c*)*(void**)&((UI3DSceneManager*)scene)->unk10)->unk160 = 0xFFFF;
+    ((Struct_1409894d0_scene_c*)*(void**)&((UI3DSceneManager*)scene)->shaderAccumulator)->unk178 = 0;
+    ((Struct_1409894d0_scene_c*)*(void**)&((UI3DSceneManager*)scene)->shaderAccumulator)->unk160 = 0xFFFF;
     return oldTag;
 }
 
@@ -678,7 +678,7 @@ void UI3DSceneManager::DrawUIElements(int a2, NiCamera* a3, bool a4) {
         }
     }
 
-    BSShaderAccumulator* ctxA = this->unk10;  // src: GUESS (low)
+    BSShaderAccumulator* ctxA = this->shaderAccumulator;  // src: GUESS (low)
     ctxA->eyePosition.x = a3->world.translate.x;
     ctxA->eyePosition.y = a3->world.translate.y;
     ctxA->eyePosition.z = a3->world.translate.z;
@@ -690,7 +690,7 @@ void UI3DSceneManager::DrawUIElements(int a2, NiCamera* a3, bool a4) {
 
     bool wantSecond = a4;  // src: GUESS (low)
     bool isMode4 = ((int)this->currentlightScheme == 4 && wantSecond);  // src: GUESS (medium)
-    this->unk10->useShadowMask[0] = isMode4;
+    this->shaderAccumulator->useShadowMask[0] = isMode4;
 
     float savedD34 = BSShaderManager_fLightLODStartFadeSquared;  // src: GUESS (medium)
     float savedD38 = BSShaderManager_fLightLODEndSquared;  // src: GUESS (medium)
@@ -759,7 +759,7 @@ void UI3DSceneManager::DrawUIElements(int a2, NiCamera* a3, bool a4) {
         }
         {
             RenderPassCtx ctx2;
-            SetRef(ctx2.unk00, (RefObj_1409899c0*)this->unk10);
+            SetRef(ctx2.unk00, (RefObj_1409899c0*)this->shaderAccumulator);
             SetRef(ctx2.unk10, (RefObj_1409899c0*)a3);
             SetRef(ctx2.unk40, *(RefObj_1409899c0**)&this->menuObjects[(int)this->currentlightScheme]);
             BSCullingProcess_Process_2b740(&ctx2, 0, 0);
@@ -789,7 +789,7 @@ void UI3DSceneManager::DrawUIElements(int a2, NiCamera* a3, bool a4) {
             BSGraphics_Renderer_SetClearColor(BSGraphics_gRenderer, 0.0f, 0.0f, 0.0f, 0.0f);
             BSGraphics_Renderer_SetRenderTarget(BSGraphics_gRenderTargetManager, 0, 1, 0, 1);
         }
-        BSGraphics_Renderer_SubmitAccumulator((long long)a3, (long long)this->unk10, passFlags);
+        BSGraphics_Renderer_SubmitAccumulator((long long)a3, (long long)this->shaderAccumulator, passFlags);
         if (a2 == 4) {
             BSGraphics_Renderer_RestorePreviousClearColor(BSGraphics_gRenderer);
         }
@@ -802,7 +802,7 @@ void UI3DSceneManager::DrawUIElements(int a2, NiCamera* a3, bool a4) {
     }
     g_ToggleEarlyZ_Execute_flag = restoredFlag;
 
-    sub_141520c90((char*)this->unk10, (char*)5);
+    sub_141520c90((char*)this->shaderAccumulator, (char*)5);
     g_TESWaterSystem_UpdateWaterSystem_flag = 0;
 
     unsigned int sel0 = 0xFFFFFFFF;  // src: GUESS (low)

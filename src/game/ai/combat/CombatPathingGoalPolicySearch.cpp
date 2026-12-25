@@ -239,7 +239,7 @@ L10:
 void* CombatPathingGoalPolicySearch::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (high) */) {
     SKD_FN(1408c9a50);
     CombatPathingGoalPolicySearch* src /* src: GUESS (medium) */ = this;
-    unsigned header /* src: GUESS (medium) */ = src->unk00;
+    unsigned header /* src: GUESS (medium) */ = src->searchVolumeOwnerHandle;
     buf->WriteObjectHandle(&header, 0);
     unsigned count /* src: GUESS (high) */;
     char* recordsField /* src: GUESS (low) */ = (char*)&src->unk10;
@@ -284,7 +284,7 @@ long long CombatPathingGoalPolicySearch::sub_1408c9bc0(void* arPolicy__p) {
     SKD_FN(1408c9bc0);
     CombatPathingGoalPolicySearch* dst /* src: GUESS (medium) */ = this;
     Struct_1408c9bc0_src* arPolicy /* name src: FO4_PDB */ = (Struct_1408c9bc0_src*)arPolicy__p;
-    dst->unk00 = arPolicy->unk00;
+    dst->searchVolumeOwnerHandle = arPolicy->unk00;
     Struct_1408c9bc0_newRef* newRef = (Struct_1408c9bc0_newRef*)arPolicy->unk08;  // src: GUESS (medium)
     Struct_1408c9bc0_oldRef* oldRef = (Struct_1408c9bc0_oldRef*)dst->unk08;  // src: GUESS (medium)
     if ((char*)newRef != (char*)oldRef) {

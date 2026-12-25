@@ -62,7 +62,7 @@ extern "C" long long sub_14090f870(Struct_14090f870_a1* object /* src: GUESS (lo
         unk00 = object->unk08;
         unk04 = object->unk0C;
     }
-    float r = TESWeightForm_GetFormWeight(*(char**)containerMenuItemEntry->unk08);
+    float r = TESWeightForm_GetFormWeight(*(char**)containerMenuItemEntry->inventoryEntry);
     float price = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(r), _mm_setzero_ps()));
     bool canAfford = price <= 0.0f || (float)(price + unk00) <= unk04;
     fr.v14 = 2;

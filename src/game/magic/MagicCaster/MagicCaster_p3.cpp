@@ -1025,7 +1025,7 @@ __forceinline bool AimAtVatsTarget(LaunchData* launch) {
 __forceinline void CountVatsShot(Projectile* projectile) {
     VatsCommand* const command = (VatsCommand*)VATS_GetFirstQueuedCommand(VATS_pInstance);
     if (!command || !command->shotsLeft || !ActionPoints_IsAttackAction((char*)(uintptr_t)(unsigned)command->action)) return;
-    if (((VATS*)VATS_pInstance)->unk48) return;
+    if (((VATS*)VATS_pInstance)->firstProjectile) return;
     VATS_SetFirstProjectile(VATS_pInstance, (char*)projectile);
     if (!command->shotsLeft || --command->shotsLeft == 0) VATS_SetLastProjectile(VATS_pInstance, projectile);
 }

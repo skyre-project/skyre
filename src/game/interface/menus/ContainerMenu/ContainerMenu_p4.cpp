@@ -248,7 +248,7 @@ void ContainerMenu::DoItemEquip(long long ctx /* src: GUESS (low) */, Struct_140
 
     if (!*(unsigned char*)&this->pcControlsReady) {
         ContainerMenuItemEntry* refHandle = (ContainerMenuItemEntry*)ItemList_GetSelectedItem(this->itemList);  // src: GUESS (low)
-        ItemList_FillItemReference(&this->unk90, refHandle);
+        ItemList_FillItemReference(&this->rememberedSelection, refHandle);
     }
     this->itemList->Update_Impl(g_pPlayer);
 }
@@ -295,7 +295,7 @@ void ContainerMenu::TransferAllItems(bool requireRatio /* src: GUESS (low) */) {
             char** entryEnd = entry + count;  // src: GUESS (medium)
             for (; entry != entryEnd; ++entry) {
                 ContainerMenuItemEntry* listEntry = (ContainerMenuItemEntry*)*entry;  // src: GUESS (medium)
-                InventoryEntryData* entryData = (InventoryEntryData*)listEntry->unk08;  // src: GUESS (medium)
+                InventoryEntryData* entryData = (InventoryEntryData*)listEntry->inventoryEntry;  // src: GUESS (medium)
                 if (entryData) {
                     float weight = TESWeightForm_GetFormWeight(*(char**)entryData);  // src: GUESS (medium)
                     weight = weight > 0.0f ? weight : 0.0f;

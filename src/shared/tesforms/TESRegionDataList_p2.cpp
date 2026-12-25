@@ -47,7 +47,7 @@ Struct_140250f40* TESRegionDataList::Copy(void* apCopyIntoList__p) {
         }
     }
     for (; srcList; srcList = (TESRegionDataList*)srcList->unk08) {
-        Struct_140250f40* item = (Struct_140250f40*)srcList->unk00;  // src: GUESS (medium)
+        Struct_140250f40* item = (Struct_140250f40*)srcList->regionData;  // src: GUESS (medium)
         // dest[0x10] flags that each item must be mapped through vtbl slot 0x20 before merging.
         if (dest->unk10) {
             Struct_140250f40* altItem = (Struct_140250f40*)(*(void* (**)(void*))((Struct_140251310_unk00*)item->unk00)->unk20)(item);  // src: GUESS (low)

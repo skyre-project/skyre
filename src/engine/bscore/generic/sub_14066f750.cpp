@@ -82,8 +82,8 @@ extern "C" void sub_14066f750(_A0xafcbe69d__NavmeshMovementPostPhysicsListener* 
     {
         // Lock guards the entry array at +0x100 / +0x108
         SpinLockGuard guard((volatile unsigned long*)((Struct_14066f750_self*)self)->unk108);
-        uint32_t count = self->unk100;
-        int* sbo_cap = (int*)&self->unk08[0];  // src: GUESS (medium)
+        uint32_t count = self->controllerCount;
+        int* sbo_cap = (int*)&self->controllers[0];  // src: GUESS (medium)
         if (count) {
             uintptr_t offset = 0;
             u64 rem = count;

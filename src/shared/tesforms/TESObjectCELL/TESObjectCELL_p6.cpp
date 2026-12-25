@@ -703,7 +703,7 @@ __forceinline void TakeOutOfWorld(TESObjectCELL* cell) {
             physics->toggleCollision = false;
             if (BGSAcousticSpaceListener* const spaces = physics->acousticSpaceListener) {
                 TESObjectCELL_ClearAcousticSpaceHandles(spaces, true);
-                spaces->unk18 = false;
+                spaces->shouldQueueRemovals = false;
             }
         }
     } else {
@@ -713,7 +713,7 @@ __forceinline void TakeOutOfWorld(TESObjectCELL* cell) {
         if (physics) {
             if (NiAVObject* const land = KindOf(cell, kLand))
                 sub_14104ca70(land, true, 0);
-            physics->acousticSpaceListener->unk18 = false;
+            physics->acousticSpaceListener->shouldQueueRemovals = false;
         }
     }
     TESObjectCELL_SetWaterObjectsDisabled(cell, true);

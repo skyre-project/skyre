@@ -431,7 +431,7 @@ MovementAgentActorAvoider* MovementAgentActorAvoider::Construct() {
         BSTArrayHeapAllocator_ctor((char*)subobject);
         BSTArrayBase_ctor((char*)&subobject->unk10);
         // 0x60 and 0x64 fall in an untyped gap of the layout; raw stores kept
-        this->unk60 = -1;
+        this->avoidancePriority = -1;
         *(unsigned long long*)&this->unk64 = 0;
     } catch (...) {
         throw;
@@ -869,7 +869,7 @@ long long MovementAgentActorAvoider::SaveGame(PathingStreamSaveGame* visitor /* 
             byteOffset += 0x40;
         } while (--remaining);
     }
-    MovementAvoidancePriority_Write(&this->unk60, visitor);  // src: GUESS (low)
+    MovementAvoidancePriority_Write(&this->avoidancePriority, visitor);  // src: GUESS (low)
     return ((long long (*)(void*, unsigned))(*(const PathingStreamSaveGame_vtbl**)(visitor))->DoWrite_4)(visitor, this->state);
 }
 
@@ -880,7 +880,7 @@ unsigned int MovementAgentActorAvoider::LoadGame(PathingStreamLoadGame* other /*
     unsigned int result;  // src: GUESS (medium) out-param filled by vtable slot 0x20
     ((void (*)(void*, void*))(*(const PathingStreamLoadGame_vtbl**)(other))->DoReadPathingRequest)(other, &this->pathingRequest);
     sub_14121fcb0(other, &this->avoidActorsA);
-    MovementAvoidancePriority_Read(&this->unk60, other);
+    MovementAvoidancePriority_Read(&this->avoidancePriority, other);
     ((void (*)(void*, unsigned int*))(*(const PathingStreamLoadGame_vtbl**)(other))->DoRead_4)(other, &result);
     this->state = result;
     return result;

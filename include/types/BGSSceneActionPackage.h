@@ -77,7 +77,7 @@ static_assert(offsetof(BGSSceneActionPackage, actorID) == 0x08, "BGSSceneActionP
 static_assert(offsetof(BGSSceneActionPackage, startPhase) == 0x0C, "BGSSceneActionPackage layout");
 static_assert(offsetof(BGSSceneActionPackage, endPhase) == 0x0E, "BGSSceneActionPackage layout");
 static_assert(offsetof(BGSSceneActionPackage, flags) == 0x10, "BGSSceneActionPackage layout");
-static_assert(offsetof(BGSSceneActionPackage, unk14) == 0x14, "BGSSceneActionPackage layout");
+static_assert(offsetof(BGSSceneActionPackage, runStateFlags) == 0x14, "BGSSceneActionPackage layout");
 static_assert(offsetof(BGSSceneActionPackage, unk15) == 0x15, "BGSSceneActionPackage layout");
 static_assert(offsetof(BGSSceneActionPackage, unk16) == 0x16, "BGSSceneActionPackage layout");
 static_assert(offsetof(BGSSceneActionPackage, index) == 0x18, "BGSSceneActionPackage layout");

@@ -908,7 +908,7 @@ long long CombatNavmeshSearchT::Destruct_140860940() {
     SKD_FN(140860940);
     CombatNavmeshSearch* self /* src: GUESS (high) */ = (CombatNavmeshSearch*)this;
     char* slot;  // src: GUESS (medium)
-    if (self->unk1B8) {
+    if (self->waypointArrayData) {
         ((void (*)(void* arr))BSScrapArrayAllocator_Deallocate)(&self->waypointArray);
         slot = (char*)&self->unk1C8[0];  // src: GUESS (confidence: medium) (read off the code: member none)
         *(int*)&self->unk1C8[0] = 0;

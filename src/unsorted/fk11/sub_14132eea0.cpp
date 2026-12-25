@@ -149,7 +149,7 @@ struct SharedPtr {
 
 extern "C" long long sub_14132eea0(BSPlatform__BSUserContentSearcherAgent* a1, Struct_14132eea0_a2* a2, FuncArg* a3) {
     long long result = -1;
-    if (BSPlatform_BSBethesdaPlatform_IsAvailable((char*)a1->unk08)) {
+    if (BSPlatform_BSBethesdaPlatform_IsAvailable((char*)a1->bethesdaPlatform)) {
         SearchCtx ctx;
         sub_14133d920((char*)&ctx);
         if (ctx.b1 != 0) {
@@ -232,7 +232,7 @@ extern "C" long long sub_14132eea0(BSPlatform__BSUserContentSearcherAgent* a1, S
             }
         }
 
-        Struct_14132eea0_inner* inner = (Struct_14132eea0_inner*)a1->unk08;
+        Struct_14132eea0_inner* inner = (Struct_14132eea0_inner*)a1->bethesdaPlatform;
         const char* defStr = (const char*)inner->unkE8;
         if (!defStr)
             defStr = str_141b58020;

@@ -58,13 +58,13 @@ struct Inventory3DManager : public BSTSingletonSDM, public MenuEventHandler {
     TESObjectREFR* tempRef;                   // 38
     clib::ExtraDataList originalExtra;        // 40  ExtraDataList
     clib::BV_Inventory3DManager_loadedModels loadedModels; // 60  BSTSmallArray<LoadedInventoryModel, 7> (view: our accesses)
-    uint32_t unk148;                          // 148  std::uint32_t
+    uint32_t loadedModelCount;                // 148  std::uint32_t  // src: GUESS (confidence: high) (number of entries in loadedModels, used as the bound when searching and releasing)
     unsigned char _pad_14C[0x4];
     float zoomDistance;                       // 150
     float zoomProgress;                       // 154
     NewInventoryMenuItemLoadTask* loadTask;   // 158  BSTSmartPointer<NewInventoryMenuItemLoadTask>
     bool enableUserInput;                     // 160
-    uint8_t unk161;                           // 161  std::uint8_t
+    uint8_t fitModelToBound;                  // 161  std::uint8_t  // src: GUESS (confidence: medium) (scales the model by its bound radius and centers it on the bound when set)
     bool startedZoom;                         // 162
     uint8_t pad163;                           // 163  std::uint8_t
     uint32_t pad164;                          // 164  std::uint32_t
@@ -111,12 +111,12 @@ static_assert(offsetof(Inventory3DManager, currentLightScheme) == 0x34, "Invento
 static_assert(offsetof(Inventory3DManager, tempRef) == 0x38, "Inventory3DManager layout");
 static_assert(offsetof(Inventory3DManager, originalExtra) == 0x40, "Inventory3DManager layout");
 static_assert(offsetof(Inventory3DManager, loadedModels) == 0x60, "Inventory3DManager layout");
-static_assert(offsetof(Inventory3DManager, unk148) == 0x148, "Inventory3DManager layout");
+static_assert(offsetof(Inventory3DManager, loadedModelCount) == 0x148, "Inventory3DManager layout");
 static_assert(offsetof(Inventory3DManager, zoomDistance) == 0x150, "Inventory3DManager layout");
 static_assert(offsetof(Inventory3DManager, zoomProgress) == 0x154, "Inventory3DManager layout");
 static_assert(offsetof(Inventory3DManager, loadTask) == 0x158, "Inventory3DManager layout");
 static_assert(offsetof(Inventory3DManager, enableUserInput) == 0x160, "Inventory3DManager layout");
-static_assert(offsetof(Inventory3DManager, unk161) == 0x161, "Inventory3DManager layout");
+static_assert(offsetof(Inventory3DManager, fitModelToBound) == 0x161, "Inventory3DManager layout");
 static_assert(offsetof(Inventory3DManager, startedZoom) == 0x162, "Inventory3DManager layout");
 static_assert(offsetof(Inventory3DManager, pad163) == 0x163, "Inventory3DManager layout");
 static_assert(offsetof(Inventory3DManager, pad164) == 0x164, "Inventory3DManager layout");

@@ -1665,7 +1665,7 @@ __int64 CombatController::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium)
 
     unsigned int typeId = ((Struct_140561c20_combatGroup*)this->combatGroup)->unk04;  // src: GUESS (low)
     WriteBuf(buf, &typeId, 4);
-    WriteBuf(buf, &this->unk34, 1);
+    WriteBuf(buf, &this->forcedStance, 1);
     WriteBuf(buf, &this->startedCombat, 1);
     WriteBuf(buf, &this->stoppedCombat, 1);
     WriteBuf(buf, &this->unk41, 1);
@@ -1732,7 +1732,7 @@ void CombatController::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium)
     formId = 0;
     stream->LoadDataEndian(&formId, 4);
     *(void**)&this->combatGroup = FindEntryByKey_541f0(pCombatManager, formId);
-    stream->LoadDataEndian(&this->unk34, 1);
+    stream->LoadDataEndian(&this->forcedStance, 1);
     stream->LoadDataEndian(&this->startedCombat, 1);
     stream->LoadDataEndian(&this->stoppedCombat, 1);
     stream->LoadDataEndian(&this->unk41, 1);
@@ -2219,7 +2219,7 @@ CombatController* CombatController::Construct_14055fee0(Actor* actor /* src: GUE
 
     this->attackerHandle = hVal;
     this->targetHandle = 0;
-    (*(unsigned short*)&this->unk34) = 0;
+    (*(unsigned short*)&this->forcedStance) = 0;
     *(unsigned int*)&this->lowMovementDelta = 0;
     this->cacheCount = 0;
     (*(unsigned int*)&this->stoppedCombat) = 0;

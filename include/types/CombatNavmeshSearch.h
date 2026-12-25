@@ -49,7 +49,7 @@ struct CombatNavmeshSearch : public AStarSearch {
     unsigned char _pad_18C[0x4];
     clib::BSScrapArray<void> linkArray;       // 190  BSScrapArray<void>  // src: FO4_PDB +0x190 (old: unk190)
     uint64_t waypointArray;                   // 1B0  std::uint64_t  // src: FO4_PDB +0x1B0 (old: unk1B0)
-    uint64_t unk1B8;                          // 1B8  std::uint64_t
+    uint64_t waypointArrayData;               // 1B8  std::uint64_t  // src: GUESS (confidence: medium) (destructor frees the waypoint scrap array only when this is nonzero)
     uint32_t unk1C0;                          // 1C0  std::uint32_t
     unsigned char _pad_1C4[0x4];
     uint8_t unk1C8[8];                        // 1C8  std::uint8_t [0x8]
@@ -97,7 +97,7 @@ static_assert(offsetof(CombatNavmeshSearch, nodeArrayData) == 0x178, "CombatNavm
 static_assert(offsetof(CombatNavmeshSearch, nodeArraySize) == 0x188, "CombatNavmeshSearch layout");
 static_assert(offsetof(CombatNavmeshSearch, linkArray) == 0x190, "CombatNavmeshSearch layout");
 static_assert(offsetof(CombatNavmeshSearch, waypointArray) == 0x1B0, "CombatNavmeshSearch layout");
-static_assert(offsetof(CombatNavmeshSearch, unk1B8) == 0x1B8, "CombatNavmeshSearch layout");
+static_assert(offsetof(CombatNavmeshSearch, waypointArrayData) == 0x1B8, "CombatNavmeshSearch layout");
 static_assert(offsetof(CombatNavmeshSearch, unk1C0) == 0x1C0, "CombatNavmeshSearch layout");
 static_assert(offsetof(CombatNavmeshSearch, unk1C8) == 0x1C8, "CombatNavmeshSearch layout");
 static_assert(offsetof(CombatNavmeshSearch, alternateGoalNode) == 0x1D0, "CombatNavmeshSearch layout");

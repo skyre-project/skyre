@@ -31,10 +31,10 @@ struct G {
 };
 static __forceinline void* Classify(BSFaceGenMorphDataHead* self /* src: GUESS (high) */, G& g /* src: GUESS (medium) */, unsigned b /* src: GUESS (medium) */) {
     if (b >= 0xb0) {
-        if (b < 0xff) return FffTriFileDataS_GetStatMorph(self->unk10, g.buf, b - 0xb0);
+        if (b < 0xff) return FffTriFileDataS_GetStatMorph(self->triFileData, g.buf, b - 0xb0);
         return nullptr;
     }
-    return FffTriFileDataS_GetDiffMorph(self->unk10, g.buf, b);  // retail 0x14043843e: r8d = b
+    return FffTriFileDataS_GetDiffMorph(self->triFileData, g.buf, b);  // retail 0x14043843e: r8d = b
 }
 }
 

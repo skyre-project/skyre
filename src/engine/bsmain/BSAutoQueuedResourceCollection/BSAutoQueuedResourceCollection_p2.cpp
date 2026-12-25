@@ -47,24 +47,24 @@ extern "C" void* BShkbHkxDB_QueuedHandles_ctor_c5560(void* obj, unsigned int a, 
 // Lazy-init ref slot at this+8: return cached object, else allocate/construct and swap with refcount release.
 void* BSAutoQueuedResourceCollection::sub_14019b980() {
     SKD_FN(14019b980);
-    if (this->unk08)
-        return &this->unk08;
+    if (this->queuedHandles)
+        return &this->queuedHandles;
     // one-time init guard for the memory manager (2 means already initialised)
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     BShkbHkxDB__QueuedHandles* obj = (BShkbHkxDB__QueuedHandles*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x98, 0, 0);  // src: GUESS (medium) [retyped obj -> BShkbHkxDB__QueuedHandles: GUESS (confidence: medium), read off the code]
     if (obj)
         obj = (BShkbHkxDB__QueuedHandles*)BShkbHkxDB_QueuedHandles_ctor_c5560(obj, (((Struct_14019b980_this*)this)->priority), (((Struct_14019b980_this*)this)->parent));
-    char* old = (char*)this->unk08;  // src: GUESS (medium)
+    char* old = (char*)this->queuedHandles;  // src: GUESS (medium)
     if ((char*)obj != old) {
         if (obj)
             _InterlockedIncrement((volatile long*)&obj->refCount);
-        this->unk08 = obj;
+        this->queuedHandles = obj;
         // release the previous object; destroy it when the last reference drops
         if (old) {
             if (_InterlockedExchangeAdd((volatile long*)&((Struct_14019b980_old*)old)->unk08[0], -1) == 1)
                 ((PolymorphicObject*)old)->DeletingDtor(1);
         }
     }
-    return &this->unk08;
+    return &this->queuedHandles;
 }

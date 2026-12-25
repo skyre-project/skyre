@@ -135,7 +135,7 @@ struct NiBSplineFloatInterpolator : public NiBSplineInterpolator {
 
     // flat union member was: const NiBSplineFloatInterpolator_vtbl* vtbl;  // classhdr: vtable access
 
-    void* unk20;                              // 20
+    void* splineData;                         // 20  // src: GUESS (confidence: high) (passed as the NiBSplineData to the value evaluation in Update)
     uint64_t unk28;                           // 28  std::uint64_t
     float floatValue;                         // 30  // src: FNV_XBOX_PDB
     uint32_t floatCPHandle;                   // 34  std::uint32_t  // src: FNV_XBOX_PDB
@@ -160,7 +160,7 @@ static_assert(offsetof(NiBSplineFloatInterpolator, lastTime) == 0x10, "NiBSpline
 static_assert(offsetof(NiBSplineFloatInterpolator, pad14) == 0x14, "NiBSplineFloatInterpolator layout");
 static_assert(offsetof(NiBSplineFloatInterpolator, startTime) == 0x18, "NiBSplineFloatInterpolator layout");
 static_assert(offsetof(NiBSplineFloatInterpolator, endTime) == 0x1C, "NiBSplineFloatInterpolator layout");
-static_assert(offsetof(NiBSplineFloatInterpolator, unk20) == 0x20, "NiBSplineFloatInterpolator layout");
+static_assert(offsetof(NiBSplineFloatInterpolator, splineData) == 0x20, "NiBSplineFloatInterpolator layout");
 static_assert(offsetof(NiBSplineFloatInterpolator, unk28) == 0x28, "NiBSplineFloatInterpolator layout");
 static_assert(offsetof(NiBSplineFloatInterpolator, floatValue) == 0x30, "NiBSplineFloatInterpolator layout");
 static_assert(offsetof(NiBSplineFloatInterpolator, floatCPHandle) == 0x34, "NiBSplineFloatInterpolator layout");

@@ -61,7 +61,7 @@ struct FloatingQuestMarker : public HUDObject {
     uint32_t unk90;                           // 90  std::uint32_t
     unsigned char _pad_94[0x4];
     void* unk98;                              // 98
-    clib::BSTArray<void> unkA0;               // A0  BSTArray<void>
+    clib::BSTArray<void> markerClips;         // A0  BSTArray<void>  // src: GUESS (confidence: medium) (Array of GFxValue clips that Update shows, positions and hides per marker)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD long long* RegisterHUDComponent(Struct_14093a090* ctx /* src: GUESS (low) */); // sub_14093a090
@@ -98,4 +98,4 @@ static_assert(offsetof(FloatingQuestMarker, unk84) == 0x84, "FloatingQuestMarker
 static_assert(offsetof(FloatingQuestMarker, unk88) == 0x88, "FloatingQuestMarker layout");
 static_assert(offsetof(FloatingQuestMarker, unk90) == 0x90, "FloatingQuestMarker layout");
 static_assert(offsetof(FloatingQuestMarker, unk98) == 0x98, "FloatingQuestMarker layout");
-static_assert(offsetof(FloatingQuestMarker, unkA0) == 0xA0, "FloatingQuestMarker layout");
+static_assert(offsetof(FloatingQuestMarker, markerClips) == 0xA0, "FloatingQuestMarker layout");

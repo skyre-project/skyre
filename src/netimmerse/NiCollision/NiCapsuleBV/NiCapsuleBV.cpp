@@ -84,7 +84,7 @@ struct Obj {
 long long NiCapsuleBV::LoadBinary(NiStream* niStream /* src: GUESS (medium) */) {
     SKD_FN(140f38640);
     NiBoundingVolume_LoadBinary();
-    ReadNiPoint3((char*)&this->unk08, niStream);
+    ReadNiPoint3((char*)&this->originXY, niStream);
     ReadNiPoint3((char*)&this->axisX, niStream);
     NiBinaryStream* stream = niStream->iStr;  // src: GUESS (medium) iStr is the binary ((char*)stream) the reads go through
     int size = 4;  // src: GUESS (high) byte count passed by pointer to the read call
@@ -101,7 +101,7 @@ long long NiCapsuleBV::LoadBinary(NiStream* niStream /* src: GUESS (medium) */) 
 int NiCapsuleBV::SaveBinary(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(140f386f0);
     this->NiBoundingVolume::SaveBinary(stream);
-    NiPoint3_SaveBinary((char*)&this->unk08, stream);
+    NiPoint3_SaveBinary((char*)&this->originXY, stream);
     NiPoint3_SaveBinary((char*)&this->axisX, stream);
     NiBinaryStream* oStr = stream->oStr;  // src: GUESS (low)
     int byteCount = 4;  // src: GUESS (low)
@@ -119,8 +119,8 @@ int NiCapsuleBV::SaveBinary(NiStream* stream /* src: GUESS (medium) */) {
 NiCapsuleBV* NiCapsuleBV::Construct(float halfHeight /* src: GUESS (low) */, float radius /* src: GUESS (medium) */, unsigned int* minPt /* src: GUESS (low) */, unsigned int* maxPt /* src: GUESS (low) */) {
     SKD_FN(140f387a0);
     (*(void**)this) = NiCapsuleBV_vftable;
-    this->unk08 = 0;
-    *(unsigned long long*)&this->unk10 = 0;
+    this->originXY = 0;
+    *(unsigned long long*)&this->originZ = 0;
     *(unsigned long long*)&this->axisY = 0;
     this->capsuleOriginX = NiPoint3_ZERO;
     this->capsuleOriginY = g_HighProcessData_ctor_float;
@@ -129,9 +129,9 @@ NiCapsuleBV* NiCapsuleBV::Construct(float halfHeight /* src: GUESS (low) */, flo
     this->capsuleDirectionY = g_HighProcessData_ctor_float;
     this->capsuleDirectionZ = g_HighProcessData_ctor_float_2;
     *(unsigned int*)&this->capsuleRadius = 0;  // overwritten below; kept for identical codegen
-    *(uint32_t*)&this->unk08 = minPt[0];
+    *(uint32_t*)&this->originXY = minPt[0];
     ((Struct_140f387a0_this*)this)->unk0C = minPt[1];
-    this->unk10 = minPt[2];
+    this->originZ = minPt[2];
     this->axisX = maxPt[0];
     this->axisY = maxPt[1];
     this->axisZ = maxPt[2];
@@ -153,8 +153,8 @@ NiCapsuleBV* NiCapsuleBV::CreateCopy() {
     ret = obj;
     if (obj) {
         (*(const NiCapsuleBV_vtbl**)(obj)) = (const NiCapsuleBV_vtbl*)NiCapsuleBV_vftable;
-        obj->unk08 = 0;
-        *(unsigned long long*)&obj->unk10 = 0;
+        obj->originXY = 0;
+        *(unsigned long long*)&obj->originZ = 0;
         *(unsigned long long*)&obj->axisY = 0;
         obj->capsuleOriginX = NiPoint3_ZERO;
         obj->capsuleOriginY = g_HighProcessData_ctor_float;
@@ -164,9 +164,9 @@ NiCapsuleBV* NiCapsuleBV::CreateCopy() {
         obj->capsuleDirectionZ = g_HighProcessData_ctor_float_2;
         *(int*)&obj->capsuleRadius = 0;
         _ReadWriteBarrier();
-        *(uint32_t*)&obj->unk08 = *(uint32_t*)&this->unk08;
+        *(uint32_t*)&obj->originXY = *(uint32_t*)&this->originXY;
         ((Struct_140f387a0_this*)obj)->unk0C = ((Struct_140f387a0_this*)this)->unk0C;
-        obj->unk10 = this->unk10;
+        obj->originZ = this->originZ;
         obj->axisX = this->axisX;
         obj->axisY = this->axisY;
         obj->axisZ = this->axisZ;

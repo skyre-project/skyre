@@ -14,23 +14,23 @@ struct MenuCursorState {
     unsigned char _pad_0[0x4];
     float cursorX;                            // 04  // src: GUESS (confidence: medium) +0x4 (old: unk04)
     float cursorY;                            // 08  // src: GUESS (confidence: medium) +0x8 (old: unk08)
-    float unk0C;                              // 0C
-    float unk10;                              // 10
-    float unk14;                              // 14
-    float unk18;                              // 18
+    float minCursorX;                         // 0C  // src: GUESS (confidence: high) (lower clamp of cursorX and left end of the centre average)
+    float minCursorY;                         // 10  // src: GUESS (confidence: high) (lower clamp of cursorY and top end of the centre average)
+    float maxCursorX;                         // 14  // src: GUESS (confidence: high) (upper clamp of cursorX, set to the cursor area's right edge)
+    float maxCursorY;                         // 18  // src: GUESS (confidence: high) (upper clamp of cursorY, set to the cursor area's bottom edge)
     float unk1C;                              // 1C
     unsigned char _pad_20[0x8];
-    float unk28;                              // 28
+    float widthSpeedScale;                    // 28  // src: GUESS (confidence: medium) (width of the cursor area divided by 1280, a factor of mouse delta speed)
     int32_t cursorVisible;                    // 2C  std::int32_t  // src: GUESS (confidence: medium) +0x2C (old: unk2C)
 };
 
 static_assert(sizeof(MenuCursorState) == 0x30, "MenuCursorState layout");
 static_assert(offsetof(MenuCursorState, cursorX) == 0x04, "MenuCursorState layout");
 static_assert(offsetof(MenuCursorState, cursorY) == 0x08, "MenuCursorState layout");
-static_assert(offsetof(MenuCursorState, unk0C) == 0x0C, "MenuCursorState layout");
-static_assert(offsetof(MenuCursorState, unk10) == 0x10, "MenuCursorState layout");
-static_assert(offsetof(MenuCursorState, unk14) == 0x14, "MenuCursorState layout");
-static_assert(offsetof(MenuCursorState, unk18) == 0x18, "MenuCursorState layout");
+static_assert(offsetof(MenuCursorState, minCursorX) == 0x0C, "MenuCursorState layout");
+static_assert(offsetof(MenuCursorState, minCursorY) == 0x10, "MenuCursorState layout");
+static_assert(offsetof(MenuCursorState, maxCursorX) == 0x14, "MenuCursorState layout");
+static_assert(offsetof(MenuCursorState, maxCursorY) == 0x18, "MenuCursorState layout");
 static_assert(offsetof(MenuCursorState, unk1C) == 0x1C, "MenuCursorState layout");
-static_assert(offsetof(MenuCursorState, unk28) == 0x28, "MenuCursorState layout");
+static_assert(offsetof(MenuCursorState, widthSpeedScale) == 0x28, "MenuCursorState layout");
 static_assert(offsetof(MenuCursorState, cursorVisible) == 0x2C, "MenuCursorState layout");

@@ -806,7 +806,7 @@ bool bhkRagdollPenetrationUtil::Initialize(BSFadeNode* apRoot /* name src: FO4_P
     SKD_FN(14105e8f0);
     unsigned saved = core1_tlsAllocTag;  // src: GUESS (high) -- restored on exit
     core1_tlsAllocTag = 0x36;
-    this->unk38 = aiGroup;
+    this->collisionGroup = aiGroup;
 
     ScrapArr sa_1c0 = {};
     long long &local_1c0 = sa_1c0.a, &lStack_1b8 = sa_1c0.data;
@@ -946,7 +946,7 @@ bool bhkRagdollPenetrationUtil::Initialize(BSFadeNode* apRoot /* name src: FO4_P
                         // ONE 0x50-byte phantom cinfo record (retail rbp+0x60): sub_1410838a0 builds the hkpAabbPhantom from
                         // the AABB at +0x30/+0x40 and the filter info at +0, then passes the whole record to vfunc +0x188.
                         PhantomCinfo cinfo;  // src: GUESS (medium) -- phantom construction info
-                        cinfo.filterInfo = (this->unk38 << 0x10) | 0x1e;
+                        cinfo.filterInfo = (this->collisionGroup << 0x10) | 0x1e;
                         cinfo.q08 = 0;
                         cinfo.b10 = 2;
                         cinfo.arr = 0;
@@ -991,8 +991,8 @@ bool bhkRagdollPenetrationUtil::Initialize(BSFadeNode* apRoot /* name src: FO4_P
                         hkaDetectRagdollPenetration_ResetBoneStates((void*)h);
                         float fVar23 = fDetectionUpdateTimeSec_RagdollAnim * 1000.0f;  // src: GUESS (low) -- timestamp scale
                         long long t = BSPrecisionTimer_GetTimer();  // src: GUESS (low)
-                        this->unk28 = t;
-                        this->unk30 = (long long)(fVar23 * BSPrecisionTimer_fFrequencyMS);
+                        this->lastUpdateTime = t;
+                        this->updateInterval = (long long)(fVar23 * BSPrecisionTimer_fFrequencyMS);
                     }
                     if (lVar6 != 0) hkReferencedObject_RemoveReference(lVar6);
                     if (puVar18 != 0) {
@@ -1096,8 +1096,8 @@ void bhkRagdollPenetrationUtil::Update() {
     if (this->activeSystems.size == 0)
         return;
 
-    long long elapsed = BSPrecisionTimer_GetTimer() - (long long)this->unk28;
-    if (elapsed > (long long)this->unk30) {
+    long long elapsed = BSPrecisionTimer_GetTimer() - (long long)this->lastUpdateTime;
+    if (elapsed > (long long)this->updateInterval) {
         for (uint32_t i = 0; i < this->activeSystems.size; ++i) {
             char** list = (char**)this->activeSystems.data;
             hkaDetectRagdollPenetration_ResetBoneStates(((Struct_14105f590_i*)list[i])->unk18);
@@ -1110,7 +1110,7 @@ void bhkRagdollPenetrationUtil::Update() {
             sub_141060370((bhkRagdollPenetrationUtil*)list[i]);
         }
         this->Clear();
-        (*(unsigned long long*)&this->unk38) = 0;
+        (*(unsigned long long*)&this->collisionGroup) = 0;
         this->attemptToInitializeNextUpdate = 0;
         return;
     }
@@ -1376,9 +1376,9 @@ long long bhkRagdollPenetrationUtil::ResetSystems() {
         childIndex++;
     }
     float scale = fDetectionUpdateTimeSec_RagdollAnim * kFloat_1000;  // src: GUESS (low)
-    this->unk28 = BSPrecisionTimer_GetTimer();
+    this->lastUpdateTime = BSPrecisionTimer_GetTimer();
     long long result = (BSPrecisionTimer_fFrequencyMS)*scale;  // src: GUESS (medium)
-    this->unk30 = result;
+    this->updateInterval = result;
     return result;
 }
 

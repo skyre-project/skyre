@@ -2129,7 +2129,7 @@ void AIProcess::ProcessAlarm_Low(Actor* actorArg /* src: GUESS (medium) */) {
     RefPtr_1406eddf0 last;  // src: GUESS (medium)
     if (!((actor->boolBits >> 0x1e) & 1)) {
         bool found = false;  // src: GUESS (high)
-        Node* node = (Node*)&package->unkE0;  // src: GUESS (high)
+        Node* node = (Node*)&package->firstCrime;  // src: GUESS (high)
         do {
             Struct_1406eddf0_item* item = node->item;  // src: GUESS (high)
             if (!item)

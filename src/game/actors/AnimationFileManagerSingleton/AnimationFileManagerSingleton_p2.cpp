@@ -566,16 +566,16 @@ void* AnimationFileManagerSingleton::CollectAndProcessScrapList(int mode /* src:
 // sub_140be8c20 -- clear the active object, or find obj in the set / list and deactivate it
 void AnimationFileManagerSingleton::ReleaseAnimationFile(char* obj /* src: GUESS (medium) */) {
     SKD_FN(140be8c20);
-    if ((char*)this->unk80 == obj) {
+    if ((char*)this->activeRequest == obj) {
         if (obj) {
-            this->unk80 = nullptr;
+            this->activeRequest = nullptr;
             sub_140bebc80(obj);
         }
     } else if (obj) {
         Opaque_140be8c20_tmp* tmp = (Opaque_140be8c20_tmp*)obj;  // src: GUESS (low) -- address of obj passed to the lookup
-        char found = sub_140beab90(&this->unk68, &tmp);  // src: GUESS (low) -- lookup result flag
-        for (unsigned idx = 0; found == 0 && idx < this->unk88.size; ++idx) {  // src: GUESS (high) -- loop index over unk88
-            Struct_140be8c20_x* x = (Struct_140be8c20_x*)this->unk88.items[idx];  // src: GUESS (medium) -- element of unk88
+        char found = sub_140beab90(&this->requestQueue, &tmp);  // src: GUESS (low) -- lookup result flag
+        for (unsigned idx = 0; found == 0 && idx < this->completedRequests.size; ++idx) {  // src: GUESS (high) -- loop index over completedRequests
+            Struct_140be8c20_x* x = (Struct_140be8c20_x*)this->completedRequests.items[idx];  // src: GUESS (medium) -- element of completedRequests
             if ((char*)x == obj) {
                 x->unk60 = 0;
                 found = 1;
@@ -838,8 +838,8 @@ long long AnimationFileManagerSingleton::ProcessCurrentAndQueue() {
 // unlock, release every entry ref, clear count; own lock released by a scope guard.
 void AnimationFileManagerSingleton::ClearListeners() {
     SKD_FN(140be9800);
-    Entry**& arr = *(Entry***)&this->unk88.data;  // src: GUESS (medium) entry pointer array
-    unsigned& cnt = this->unk88.size;  // src: GUESS (medium) entry count
+    Entry**& arr = *(Entry***)&this->completedRequests.data;  // src: GUESS (medium) entry pointer array
+    unsigned& cnt = this->completedRequests.size;  // src: GUESS (medium) entry count
     for (unsigned i = 0; i < cnt; ++i) {  // src: GUESS (high) loop index
         Entry* e = arr[i];  // src: GUESS (medium) current listener entry
         if (e && e->active && e->lock) BSRecursiveLock_Lock(e->lock, 0);
@@ -912,17 +912,17 @@ unsigned char AnimationFileManagerSingleton::WriteTargetReference(char* target /
         SpinLockGuard lockGuard((unsigned*)&this->lockA);
         Opaque_140be7dc0_entryPtr* pinned = nullptr;  // src: GUESS (medium)
         PtrGuard ptrGuard;
-        if ((char*)this->unk80 == target) {
+        if ((char*)this->activeRequest == target) {
             serialized = AnimationFileManagerSingleton_Serialize(target, ar);  // src: GUESS (low)
         } else {
             uint32_t foundIdx = 0xFFFFFFFF;  // src: GUESS (medium)
             uint32_t scanIdx = 0;  // src: GUESS (medium)
-            uint32_t count = this->unk68.size;  // src: GUESS (medium)
+            uint32_t count = this->requestQueue.size;  // src: GUESS (medium)
             if (count) {
                 do {
                     if (foundIdx != 0xFFFFFFFF)
                         break;
-                    Entry_140be7dc0* entries = (Entry_140be7dc0*)this->unk68.data;  // src: GUESS (medium)
+                    Entry_140be7dc0* entries = (Entry_140be7dc0*)this->requestQueue.data;  // src: GUESS (medium)
                     foundIdx = scanIdx;
                     if (entries[scanIdx].ptr != target)
                         foundIdx = 0xFFFFFFFF;
@@ -930,7 +930,7 @@ unsigned char AnimationFileManagerSingleton::WriteTargetReference(char* target /
                 } while (scanIdx < count);
 
                 if (foundIdx != 0xFFFFFFFF) {
-                    Entry_140be7dc0* entry = (Entry_140be7dc0*)this->unk68.data + foundIdx;  // src: GUESS (medium)
+                    Entry_140be7dc0* entry = (Entry_140be7dc0*)this->requestQueue.data + foundIdx;  // src: GUESS (medium)
                     uint32_t key = entry->key;  // src: GUESS (medium)
                     *(volatile uint32_t*)&key = key;
                     char* entryPtr = entry->ptr;  // src: GUESS (medium)

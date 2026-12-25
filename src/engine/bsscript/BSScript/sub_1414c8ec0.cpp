@@ -27,14 +27,14 @@ extern "C" bool sub_1414c8ec0(Struct_1414ca890* self /* src: GUESS (high) */, Op
     if (self->unk10 == nullptr) {
         node = self->unk18;
         if (node) {
-            self->unk18 = node->unk30;
+            self->unk18 = node->next;
         } else {
             node = (BSScriptBTreeNode*)((AllocFn)AllocateFromScrapHeap)((char*)self, 0x80u);
             self->unk0C += 6;
         }
         node->entryCount = 0;
         self->unk10 = node;
-        node->unk30 = 0;
+        node->next = 0;
     }
     Pair result;  // src: GUESS (medium) parse output pair
     result.lo = 0;
@@ -56,13 +56,13 @@ extern "C" bool sub_1414c8ec0(Struct_1414ca890* self /* src: GUESS (high) */, Op
     if (emitted) {
         BSScriptBTreeNode* rec = self->unk18;  // src: GUESS (medium) result node
         if (rec) {
-            self->unk18 = rec->unk30;
+            self->unk18 = rec->next;
         } else {
             rec = (BSScriptBTreeNode*)((AllocFn)AllocateFromScrapHeap)((char*)self, 0x80u);
             self->unk0C += 6;
         }
         rec->entryCount = 1;
-        rec->unk30 = cur;
+        rec->next = cur;
         rec->unk00 = result.lo;
         if (result.lo)
             BSScript_Object_IncRef((BSScript__Object*)result.lo);

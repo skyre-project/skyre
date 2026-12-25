@@ -826,7 +826,7 @@ long long AnimationSystemUtils::GetAnimationDataAtTime(MovementWeightedPoseTrack
     rot[2] = fVar9;
     rot[3] = fVar10;
     trans[2] = 0.0f;
-    if ((int)accum->unk18 != 0) {
+    if ((int)accum->clipCount != 0) {
         do {
             long long entries = (long long)accum->poseData;  // src: GUESS (medium)
             long long entryOff = (unsigned long long)i * 0x20;  // src: GUESS (medium)
@@ -889,7 +889,7 @@ long long AnimationSystemUtils::GetAnimationDataAtTime(MovementWeightedPoseTrack
                 }
             }
             i = i + 1;
-        } while (i < accum->unk18);
+        } while (i < accum->clipCount);
         if (hasTrans && hasRot) return 1;
     }
     return 0;
@@ -902,7 +902,7 @@ long long AnimationSystemUtils::GetAnimationDataAtTime(MovementWeightedPoseTrack
 // static
 float AnimationSystemUtils::GetAnimationEndTime(MovementWeightedPoseTrack* self /* src: GUESS (medium) */) {
     SKD_FN(140548290);
-    unsigned int count = self->unk18;  // src: GUESS (high)
+    unsigned int count = self->clipCount;  // src: GUESS (high)
     float best = 0.0f;  // src: GUESS (high)
     Struct_140548290_record* record = (Struct_140548290_record*)self->poseData;  // src: GUESS (medium)
     for (unsigned int i = 0; i < count; ++i, ++record) {  // src: GUESS (medium)
@@ -929,7 +929,7 @@ bool AnimationSystemUtils::GetEventTimeFromClipData(MovementWeightedPoseTrack* s
     float bestValue = *(const float*)&kMaxBits;  // src: GUESS (medium) running minimum, starts at FLT_MAX
     float entryValue = *(const float*)&kMaxBits;  // src: GUESS (medium) per-entry result written by sub_14053ff20
     unsigned index = 0;  // src: GUESS (high) loop index over entries
-    if (self->unk18 != 0) {
+    if (self->clipCount != 0) {
         do {
             Opaque_1405481b0_entry* entry = (Opaque_1405481b0_entry*)((Struct_MovementWeightedPoseTrack_poseData_el*)self->poseData)[(unsigned long long)index].unk00;  // src: GUESS (medium) 32-byte entry
             if (entry != 0 && BoundAnimationData_GetBoundAnimationEvent(entry, query, &entryValue) != 0) {
@@ -938,7 +938,7 @@ bool AnimationSystemUtils::GetEventTimeFromClipData(MovementWeightedPoseTrack* s
                 bestValue = (entryValue < bestValue) ? entryValue : bestValue;
             }
             index = index + 1;
-        } while (index < self->unk18);
+        } while (index < self->clipCount);
         if (bestValue != *(const float*)&kMaxBits) {
             *out = bestValue;
             return true;

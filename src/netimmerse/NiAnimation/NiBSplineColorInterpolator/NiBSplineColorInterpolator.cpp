@@ -190,7 +190,7 @@ char NiBSplineColorInterpolator::Update(float x /* src: GUESS (medium) */, void*
     }
     unsigned flags = this->colorACPHandle;  // src: GUESS (low)
     if (flags != 0xFFFF) {
-        NiBSplineData_GetValueDegree3(this->unk20, (x - this->startTime) / (this->endTime - this->startTime), &posed, 4u, this->unk28, flags);
+        NiBSplineData_GetValueDegree3(this->splineData, (x - this->startTime) / (this->endTime - this->startTime), &posed, 4u, this->unk28, flags);
         _mm_storeu_ps(&this->colorAValueR, posed);
     }
     _mm_storeu_ps((float*)outValue, _mm_loadu_ps(&this->colorAValueR));

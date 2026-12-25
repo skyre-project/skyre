@@ -109,7 +109,7 @@ struct TES : public ICellAttachDetachEventSource, public BSTEventSinkT<BSResourc
     clib::BSSimpleList<void*> deadCount;      // 150  BSSimpleList<void*>
     void* preloadedAddonNodes;                // 160  // src: FO4_PDB (confidence: medium) TES::spPreloadedAddonNodes (old: unk160)
     void* bloodDecalPreload1;                 // 168  // src: FO4_PDB +0x168 (old: unk168)
-    void* unk170;                             // 170
+    void* preloadedForms;                     // 170  // src: GUESS (confidence: medium) (Queued file built by PreloadForms for the preloaded forms, released by UnPreloadForms)
     void* preloadedDefaultModels;             // 178  // src: FO4_PDB +0x178 (old: unk178)
     uint64_t unk180;                          // 180  std::uint64_t
     uint64_t unk188;                          // 188  std::uint64_t
@@ -353,7 +353,7 @@ static_assert(offsetof(TES, worldSpace) == 0x148, "TES layout");
 static_assert(offsetof(TES, deadCount) == 0x150, "TES layout");
 static_assert(offsetof(TES, preloadedAddonNodes) == 0x160, "TES layout");
 static_assert(offsetof(TES, bloodDecalPreload1) == 0x168, "TES layout");
-static_assert(offsetof(TES, unk170) == 0x170, "TES layout");
+static_assert(offsetof(TES, preloadedForms) == 0x170, "TES layout");
 static_assert(offsetof(TES, preloadedDefaultModels) == 0x178, "TES layout");
 static_assert(offsetof(TES, unk180) == 0x180, "TES layout");
 static_assert(offsetof(TES, unk188) == 0x188, "TES layout");

@@ -9,7 +9,7 @@ extern "C" char DAT_14199d7b0[];
 
 // Reject when the destination check fails or the byte at +0x24 is set; log the message via logger vtbl slot 2.
 extern "C" char sub_140a22920(TeleportTravelState* self /* src: GUESS (medium) */, char* const* destination /* src: GUESS (medium) */, int flags /* src: GUESS (low) */, unsigned int code /* src: GUESS (low) */, BSScript__Internal__VirtualMachine* logger /* src: GUESS (medium) */) {
-    if (!(int)BSFixedString_length(destination) || (char)self->unk24) {
+    if (!(int)BSFixedString_length(destination) || (char)self->isTeleporting) {
         logger->PostErrorToLogger_2(str_DestinationStringIsEmptyOrAlreadyTeleporting, code, 2);
         return 0;
     }

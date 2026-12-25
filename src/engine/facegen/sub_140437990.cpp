@@ -81,7 +81,7 @@ extern "C" void sub_140437990(FaceGenMorphEntry* morphData /* src: GUESS (low) *
     Guard g2;  // src: GUESS (low)
     unsigned int idx = 0;  // src: GUESS (high)
     unsigned int indexCount = morphData->morphType;  // src: GUESS (medium)
-    int* indices = indexCount ? (int*)morphData->unk18 : nullptr;  // src: GUESS (medium)
+    int* indices = indexCount ? (int*)morphData->vertexIndices : nullptr;  // src: GUESS (medium)
     int offset = morphData->morphIndex;  // src: GUESS (medium)
     if (indexCount) {
         float* src = (float*)morphVerts;  // src: GUESS (medium)

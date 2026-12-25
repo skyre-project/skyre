@@ -433,7 +433,7 @@ unsigned long long MovementAgentPathFollowerStandard::StartMovingTowardsHalfwayP
     MovementPathRecord* container = this->path;  // src: GUESS (low)
     unsigned int entryIndex = this->nextNodeWithAction;  // src: GUESS (high)
     if (entryIndex < container->goalIndex) {
-        Opaque_1411d0080_entry* entry = (Opaque_1411d0080_entry*)ARRAY_ELEMENT(Struct_MovementPathRecord_unk90_el, container->unk90, entryIndex);  // src: GUESS (medium)
+        Opaque_1411d0080_entry* entry = (Opaque_1411d0080_entry*)ARRAY_ELEMENT(Struct_MovementPathRecord_unk90_el, container->pathNodes, entryIndex);  // src: GUESS (medium)
         entryRef = 0;
         if (BSPathingNode_GetActionAtNode(entry, (void**)&entryRef)) {
             // slot 0x28 yields the path object for this entry
@@ -605,12 +605,12 @@ float MovementAgentPathFollowerStandard::ComputeDistanceToCurrentGoal(float scal
     float result = ((BSPathingSolution*)followerState)->ComputeDistanceBetweenParameters(scale, lastIndex);  // src: GUESS (medium)
     MovementPathRecord* curState = this->path;  // src: GUESS (medium)
     // only measure when the state flags are clear and the cursor sits on the last entry
-    if (!curState->unkA8 && !curState->unkA9 && curState->unk8C == curState->unk80 - 1) {
+    if (!curState->unkA8 && !curState->unkA9 && curState->lastLoadedVirtualNodeIndex == curState->unk80 - 1) {
         int entryCount = curState->goalIndex;  // src: GUESS (medium)
         float* refPoint = (float*)this->request;  // src: GUESS (medium)
         float* lastEntry;  // src: GUESS (medium)
         if (entryCount)
-            lastEntry = (float*)((Struct_1411d18a0_unk90_el*)curState->unk90)[(size_t)(unsigned)(entryCount - 1)].unk00;
+            lastEntry = (float*)((Struct_1411d18a0_unk90_el*)curState->pathNodes)[(size_t)(unsigned)(entryCount - 1)].unk00;
         else
             lastEntry = nullptr;
         float dy = lastEntry[1] - refPoint[0x17];  // src: GUESS (medium)
@@ -682,7 +682,7 @@ float MovementAgentPathFollowerStandard::ComputePointOnGoalRadiusParameter() {
     MovementPathRecord* path3 = this->path;  // src: GUESS (medium) (path data block)
     Opaque_1411d19a0_nodes* nodes = nullptr;  // src: GUESS (medium) (path node array)
     if (path3->goalIndex != 0) {
-        nodes = (Opaque_1411d19a0_nodes*)path3->unk90;
+        nodes = (Opaque_1411d19a0_nodes*)path3->pathNodes;
     }
 
     float distSq = BSNavmeshMath_SqrLengthFromVerticalSegment(nodes, &posXY, extra);  // src: GUESS (medium) (squared distance)
@@ -702,10 +702,10 @@ double MovementAgentPathFollowerStandard::GetPathEndThreshold() {
         if (pathData) {
             int count = pathData->goalIndex;  // src: GUESS (low) element count
             if (count) {
-                Struct_141204080* node = (Struct_141204080*)ARRAY_ELEMENT(Struct_1411d1bb0_unk90_el, pathData->unk90, (unsigned)(count - 1));  // src: GUESS (low) 0x48-byte entries
+                Struct_141204080* node = (Struct_141204080*)ARRAY_ELEMENT(Struct_1411d1bb0_unk90_el, pathData->pathNodes, (unsigned)(count - 1));  // src: GUESS (low) 0x48-byte entries
                 if (node == 0 ||
                     (!pathData->unkA8 &&
-                     pathData->unk8C == pathData->unk80 - 1 &&
+                     pathData->lastLoadedVirtualNodeIndex == pathData->unk80 - 1 &&
                      !BSPathingNode_IsTeleportDoorNode(node))) {
                     return ((double (*)(void* a, float b))IMovementState_DenormalizeSpeed)((void*)this->movementState,
                                                                                            ((PathingRequest*)this->request)->goal.normalizeSpeedAtGoal);
@@ -730,7 +730,7 @@ void MovementAgentPathFollowerStandard::UpdateGoalValue(Opaque_1411d1c80_queryCt
     MovementPathRecord* recordTable = this->path;  // src: GUESS (medium)
     MovementMessage* ref = 0;  // src: GUESS (medium) (sub_1412041b0 hands out the record's +0x30 MovementMessage, ref counted)
     if (recordIndex < recordTable->goalIndex &&
-        BSPathingNode_GetActionAtNode(&((Struct_1411d1c80_rec*)recordTable->unk90)[recordIndex], (void**)&ref)) {
+        BSPathingNode_GetActionAtNode(&((Struct_1411d1c80_rec*)recordTable->pathNodes)[recordIndex], (void**)&ref)) {
         IPathFollowerAction* query = (IPathFollowerAction*)((void* (*)(void*))(*(MovementMessage_vtbl**)ref)->GetPathFollowerActionInterface)(ref);  // src: GUESS (medium)
         float outValue = 0.0f;  // src: GUESS (medium)
         if (query && ((IPathFollowerAction*)query)->Prepare((void*)queryCtx, (void*)&outValue)) {
@@ -751,10 +751,10 @@ void MovementAgentPathFollowerStandard::UpdateGoalValue(Opaque_1411d1c80_queryCt
             if (table) {
                 unsigned int count = table->goalIndex;  // src: GUESS (medium)
                 if (count) {
-                    Struct_141204080* lastEntry = (Struct_141204080*)&((Struct_1411d1c80_rec*)table->unk90)[count - 1];  // src: GUESS (medium)
+                    Struct_141204080* lastEntry = (Struct_141204080*)&((Struct_1411d1c80_rec*)table->pathNodes)[count - 1];  // src: GUESS (medium)
                     if (!lastEntry ||
                         (!table->unkA8 &&
-                         table->unk8C == table->unk80 - 1 &&
+                         table->lastLoadedVirtualNodeIndex == table->unk80 - 1 &&
                          !BSPathingNode_IsTeleportDoorNode(lastEntry))) {
                         PathingRequest* cfg = this->request;  // src: GUESS (medium)
                         fallback = ((float (*)(IMovementInterface* self, float v))IMovementState_DenormalizeSpeed)((IMovementInterface*)(this->movementState), cfg->goal.normalizeSpeedAtGoal);
@@ -777,7 +777,7 @@ long long MovementAgentPathFollowerStandard::PlayActionAtNode(char* queryArg /* 
     SKD_FN(1411d1e20);
     RefGuard g;  // src: GUESS (medium)
     g.p = 0;
-    char* recordBase = (char*)this->path->unk90;  // src: GUESS (medium)
+    char* recordBase = (char*)this->path->pathNodes;  // src: GUESS (medium)
     unsigned char found = BSPathingNode_GetActionAtNode((char*)&((Struct_MovementPathRecord_unk90_el*)recordBase)[(size_t)index], &g.p);  // src: GUESS (low)
     long long result = found;  // src: GUESS (medium)
     if (found) {
@@ -847,7 +847,7 @@ long long MovementAgentPathFollowerStandard::AdvanceToNextPathSlot() {
         if (found != 0xFFFFFFFFu) break;
         unsigned long long idx = slot;  // src: GUESS (low) (index into the 72-byte slot array)
         found = slot++;
-        result = ((Struct_1411d2230_unk90_el*)pathData->unk90)[idx].unk30;
+        result = ((Struct_1411d2230_unk90_el*)pathData->pathNodes)[idx].unk30;
         if (!result) found = 0xFFFFFFFFu;
     }
     this->nextNodeWithAction = found;

@@ -387,9 +387,9 @@ void BGSProcedureWanderExecState::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS 
         radius = this->location;
         ((void (*)(void*, void*))(*(IAIWorldLocation_vtbl**)radius)->SaveGame)(radius, buf);
     }
-    buf->SaveDataEndian(&this->unk10, 4);
+    buf->SaveDataEndian(&this->timeUntilNextWander, 4);
     buf->SaveDataEndian(((Struct_140495060_this*)this)->unk20, 1);
-    buf->SaveDataEndian(&this->unk14, 4);
+    buf->SaveDataEndian(&this->minDistance, 4);
     Guard g((char*)buf);
     PathingRequest* pathReq = this->pathingRequest;  // src: GUESS (medium)
     if (pathReq)
@@ -463,7 +463,7 @@ char BGSProcedureWanderExecState::ProcessHigh(char*** actorHandle /* src: GUESS 
     IAIWorldLocation* srcObj = (IAIWorldLocation*)*(char**)&this->location;
     r = ((char (*)(char*, char*))(*(IAIWorldLocation_vtbl**)srcObj)->IsInSameSpaceAs)((char*)srcObj, (char*)actor);
     if (r) {
-        float retryTimer = this->unk10;
+        float retryTimer = this->timeUntilNextWander;
         if (retryTimer <= 0.0f) {
             if (shouldTrack) {
                 PathingRequest* pathRequest = (PathingRequest*)*(char**)&this->pathingRequest;
@@ -543,7 +543,7 @@ char BGSProcedureWanderExecState::ProcessHigh(char*** actorHandle /* src: GUESS 
                         float tv = 1.0f;
                         if (!v35)
                             tv = AiFormulas_ComputeTimeTillNextWander(Actor_GetActorBaseEnergyLevel(actor));
-                        this->unk10 = tv;
+                        this->timeUntilNextWander = tv;
                     }
                     r = saved;
                     core1_tlsAllocTag = saved;
@@ -563,7 +563,7 @@ char BGSProcedureWanderExecState::ProcessHigh(char*** actorHandle /* src: GUESS 
                 BSPathingLocation_assign(&pathingRequestClosePoint->start, t0);
                 BSPathingLocation_dtor_b6ab0(buffer);
                 pathingRequestClosePoint->goal.location.flags |= 2;
-                *(unsigned int*)&pathingRequestClosePoint->minDistance = *(unsigned*)&this->unk14;
+                *(unsigned int*)&pathingRequestClosePoint->minDistance = *(unsigned*)&this->minDistance;
                 void* t1 = Pathing_MakePathingLocation_d71a0(Pathing_pInstance, evaluationContext, actor);
                 BSPathingLocation_assign(&pathingRequestClosePoint->minDistLoc[0], t1);
                 BSPathingLocation_dtor_b6ab0(evaluationContext);
@@ -588,7 +588,7 @@ char BGSProcedureWanderExecState::ProcessHigh(char*** actorHandle /* src: GUESS 
         } else {
             Struct_14045c650* p = (Struct_14045c650*)*actorHandle;
             r = (char)(long long)p;
-            this->unk10 = retryTimer - p->unk30;
+            this->timeUntilNextWander = retryTimer - p->unk30;
         }
     } else {
         r = BGSProcedureBase_MountOrDismountHorse((char**)actorHandle, flag);
@@ -615,7 +615,7 @@ char BGSProcedureWanderExecState::ProcessHigh(char*** actorHandle /* src: GUESS 
             bool v28 = Actor_SetPathfindingGoal_a56b0(actor, (char**)&v84);
             Release((char*)v84);
             if (v28)
-                *(float*)&this->unk10 = AiFormulas_ComputeTimeTillNextWander(Actor_GetActorBaseEnergyLevel(actor));
+                *(float*)&this->timeUntilNextWander = AiFormulas_ComputeTimeTillNextWander(Actor_GetActorBaseEnergyLevel(actor));
             r = saved;
             core1_tlsAllocTag = saved;
         }
@@ -694,7 +694,7 @@ void BGSProcedureWanderExecState::ProcessLow(char*** actorSlot /* src: GUESS (lo
 
     if (refreshed) {
         unsigned int avValue = Actor_GetActorBaseEnergyLevel(actor);  // src: GUESS (low) (actor value query)
-        this->unk10 = AiFormulas_ComputeTimeTillNextWander(avValue);
+        this->timeUntilNextWander = AiFormulas_ComputeTimeTillNextWander(avValue);
     }
 
     *tlsSlot = oldTag;
@@ -764,9 +764,9 @@ void BGSProcedureWanderExecState::LoadGame(BGSLoadGameBuffer* buf) {
         *(void**)&this->location = created;
     }
 
-    buf->LoadDataEndian(&this->unk10, 4);  // src: GUESS (confidence: low) (read off the code: member none)
+    buf->LoadDataEndian(&this->timeUntilNextWander, 4);  // src: GUESS (confidence: low) (read off the code: member none)
     buf->LoadDataEndian((char*)this + 0x20, 1);
-    buf->LoadDataEndian(&this->unk14, 4);
+    buf->LoadDataEndian(&this->minDistance, 4);
 
     StreamGuard stream(buf);
     SmartPtrGuard sp;

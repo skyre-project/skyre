@@ -131,8 +131,8 @@ struct BSDistantTreeShaderProperty : public BSShaderProperty {
     uint32_t instanceCount;                   // 88  std::uint32_t
     uint32_t unk8C;                           // 8C  std::uint32_t
     uint64_t instancesA;                      // 90  std::uint64_t  // src: FNV_XBOX_PDB
-    uint64_t unk98;                           // 98  std::uint64_t
-    uint64_t unkA0;                           // A0  std::uint64_t
+    uint64_t depthPass;                       // 98  std::uint64_t  // src: GUESS (confidence: high) (GetRenderDepthPass creates the depth pass once and caches it here)
+    uint64_t depthRenderPassList;             // A0  std::uint64_t  // src: GUESS (confidence: medium) (pass list for modes 0xC to 0xF, using the depth pass technique)
     uint64_t unkA8;                           // A8  std::uint64_t
 
     // ---- class methods (classhdr.py) ----
@@ -166,6 +166,6 @@ static_assert(offsetof(BSDistantTreeShaderProperty, lastAccumulatedFrameCount) =
 static_assert(offsetof(BSDistantTreeShaderProperty, instanceCount) == 0x88, "BSDistantTreeShaderProperty layout");
 static_assert(offsetof(BSDistantTreeShaderProperty, unk8C) == 0x8C, "BSDistantTreeShaderProperty layout");
 static_assert(offsetof(BSDistantTreeShaderProperty, instancesA) == 0x90, "BSDistantTreeShaderProperty layout");
-static_assert(offsetof(BSDistantTreeShaderProperty, unk98) == 0x98, "BSDistantTreeShaderProperty layout");
-static_assert(offsetof(BSDistantTreeShaderProperty, unkA0) == 0xA0, "BSDistantTreeShaderProperty layout");
+static_assert(offsetof(BSDistantTreeShaderProperty, depthPass) == 0x98, "BSDistantTreeShaderProperty layout");
+static_assert(offsetof(BSDistantTreeShaderProperty, depthRenderPassList) == 0xA0, "BSDistantTreeShaderProperty layout");
 static_assert(offsetof(BSDistantTreeShaderProperty, unkA8) == 0xA8, "BSDistantTreeShaderProperty layout");

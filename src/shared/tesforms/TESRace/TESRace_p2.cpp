@@ -595,7 +595,7 @@ bool TESRace::Load(TESFile* apFile /* name src: FO4_PDB */) {
                 e.type = t;
                 if (apFile->NextChunk() && apFile->GetCurrentSubRecordType() == 0x44455053) {  // 'SPED'
                     BGSMovementType::LoadMaxSpeeds(apFile, (unsigned*)&e.q[0]);
-                    sub_1403eb8f0(&this->unk448, &e);
+                    sub_1403eb8f0(&this->movementTypeOverrides, &e);
                 }
                 break;
             }

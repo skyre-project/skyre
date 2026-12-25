@@ -180,8 +180,8 @@ extern "C" void sub_140276de0(NiAVObject* node, Point3* low, Point3* high, bool*
         if (const BSGeometryRendererData* data = shape->rendererData) {
             BSGraphics_Renderer_Lock(BSGraphics_gRenderer);
             RawGeometry* geometry = (RawGeometry*)game::Allocate(sizeof(RawGeometry));
-            geometry->vertices = (const uint8_t*)data->unk20;
-            geometry->indices = data->unk28;
+            geometry->vertices = (const uint8_t*)data->rawVertexData;
+            geometry->indices = data->rawIndexData;
             const Aabb box = GetVertexBox(shape, geometry);
             float lanes[2][4];
             _mm_storeu_ps(lanes[0], box.low);

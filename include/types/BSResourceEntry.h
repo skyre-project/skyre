@@ -15,13 +15,13 @@ struct BSResourceEntry {
     int32_t refCount;                         // 0C  std::int32_t  // src: GUESS (confidence: medium) +0xC (old: unk0C)
     void* unk10;                              // 10
     void* unk18;                              // 18  src: SHAPE (gap member): the next entry of the release queue
-    void* unk20;                              // 20
-    void* unk28;                              // 28
+    void* resourceStream;                     // 20  // src: GUESS (confidence: medium) (Atomically swapped refcounted stream, opened and asked for its name)
+    void* loadedObject;                       // 28  // src: GUESS (confidence: medium) (Holds the loaded lip animation, or the model node that menus update)
 };
 
 static_assert(sizeof(BSResourceEntry) == 0x30, "BSResourceEntry layout");
 static_assert(offsetof(BSResourceEntry, refCount) == 0x0C, "BSResourceEntry layout");
 static_assert(offsetof(BSResourceEntry, unk10) == 0x10, "BSResourceEntry layout");
 static_assert(offsetof(BSResourceEntry, unk18) == 0x18, "BSResourceEntry layout");
-static_assert(offsetof(BSResourceEntry, unk20) == 0x20, "BSResourceEntry layout");
-static_assert(offsetof(BSResourceEntry, unk28) == 0x28, "BSResourceEntry layout");
+static_assert(offsetof(BSResourceEntry, resourceStream) == 0x20, "BSResourceEntry layout");
+static_assert(offsetof(BSResourceEntry, loadedObject) == 0x28, "BSResourceEntry layout");

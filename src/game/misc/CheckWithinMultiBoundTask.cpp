@@ -284,7 +284,7 @@ void CheckWithinMultiBoundTask::Run() {
         char* resolvedRef = nullptr;  // src: GUESS (medium) ref resolved from this+0x18
         RefGuard guard{&resolvedRef};  // releases resolvedRef on every exit path (src: GUESS (low))
         BSFadeNode* refObj = unk20Obj->AsFadeNode();  // src: GUESS (low) virtual lookup result
-        BSPointerHandleManagerInterface_GetSmartPointer(&this->unk18, &resolvedRef);
+        BSPointerHandleManagerInterface_GetSmartPointer(&this->refHandle, &resolvedRef);
         if (refObj) {
             if ((*(bool (**)(char*))(*(char**)resolvedRef + 0x380))(resolvedRef)) {
                 TESObjectREFR* notifyTarget = refObj->userData;  // src: GUESS (low) refcounted target at refObj+0xF8
@@ -360,12 +360,12 @@ void CheckWithinMultiBoundTask::PostProcess() {
         return;
     const unsigned int handle = HandleOf(reference);  // src: GUESS (high)
     refhandle::ReferencePointer multiBound;  // src: GUESS (medium)
-    ((bool (*)(void* handle, void* reference))BSPointerHandleManagerInterface_GetSmartPointer)(&this->unk18, &multiBound);
+    ((bool (*)(void* handle, void* reference))BSPointerHandleManagerInterface_GetSmartPointer)(&this->refHandle, &multiBound);
     if (!multiBound.object || !multiBound.object->parentCell)
         return;
     const unsigned int loadedHandle = handle;  // src: GUESS (low)
     if (sub_1402c9b00(&loadedHandle)) {
-        const unsigned int multiBoundHandle = this->unk18;  // src: GUESS (medium)
+        const unsigned int multiBoundHandle = this->refHandle;  // src: GUESS (medium)
         sub_1402fb710()->SetAt(handle, multiBoundHandle);
     }
 }

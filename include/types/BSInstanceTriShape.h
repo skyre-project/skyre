@@ -160,7 +160,7 @@ static_assert(offsetof(BSInstanceTriShape, alphaProperty) == 0x120, "BSInstanceT
 static_assert(offsetof(BSInstanceTriShape, shaderProperty) == 0x128, "BSInstanceTriShape layout");
 static_assert(offsetof(BSInstanceTriShape, skinInstance) == 0x130, "BSInstanceTriShape layout");
 static_assert(offsetof(BSInstanceTriShape, rendererData) == 0x138, "BSInstanceTriShape layout");
-static_assert(offsetof(BSInstanceTriShape, unk140) == 0x140, "BSInstanceTriShape layout");
+static_assert(offsetof(BSInstanceTriShape, particleDataBlock) == 0x140, "BSInstanceTriShape layout");
 static_assert(offsetof(BSInstanceTriShape, vertexDesc) == 0x148, "BSInstanceTriShape layout");
 static_assert(offsetof(BSInstanceTriShape, type) == 0x150, "BSInstanceTriShape layout");
 static_assert(offsetof(BSInstanceTriShape, pad151) == 0x151, "BSInstanceTriShape layout");

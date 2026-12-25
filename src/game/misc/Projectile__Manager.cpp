@@ -84,7 +84,7 @@ ProjectileManagerState* Projectile__Manager::Manager() {
     Opaque_1407f7600_createdObj* createdObj;  // src: GUESS (low) result of the first allocation, otherwise unused
     void** taskGroup = 0;  // src: GUESS (medium) result of CreateTaskGroup, swapped into the global
     char* nameStr = 0;  // src: GUESS (medium) BSFixedString built for the task group
-    Struct_1407f7600_sub8* sub8 = (Struct_1407f7600_sub8*)&self->unk08;  // src: GUESS (low) embedded subobject at +0x08
+    Struct_1407f7600_sub8* sub8 = (Struct_1407f7600_sub8*)&self->unlimitedProjectiles;  // src: GUESS (low) embedded subobject at +0x08
     Projectile_Manager_pInstance = self;
     try {
         ((char* (*)(void* a))BSTArrayHeapAllocator_ctor)(sub8);
@@ -92,12 +92,12 @@ ProjectileManagerState* Projectile__Manager::Manager() {
     try {
         ((char* (*)(void* a))BSTArrayBase_ctor)(&sub8->unk10);
     } catch (...) { throw; }
-    char* sub20 = (char*)&self->unk20;  // src: GUESS (low) embedded subobject at +0x20
+    char* sub20 = (char*)&self->limitedProjectiles;  // src: GUESS (low) embedded subobject at +0x20
     try {
         ((char* (*)(void* a))BSTArrayHeapAllocator_ctor)(sub20);
     } catch (...) { throw; }
     try {
-        ((char* (*)(void* a))BSTArrayBase_ctor)(&self->unk30);
+        ((char* (*)(void* a))BSTArrayBase_ctor)(&self->limitedProjectileCount);
     } catch (...) { throw; }
     try {
         ((char* (*)(void* a))BSTArrayHeapAllocator_ctor)(((Struct_1407f7600_self*)self)->unk38);
@@ -105,7 +105,7 @@ ProjectileManagerState* Projectile__Manager::Manager() {
     try {
         ((char* (*)(void* a))BSTArrayBase_ctor)(((Struct_1407f7600_self*)self)->unk48);
     } catch (...) { throw; }
-    self->unk50 = 0;
+    self->projectileListLock = 0;
     try {
         ((char* (*)(void* a))BSTArrayHeapAllocator_ctor)(((Struct_1407f7600_self*)self)->unk58);
     } catch (...) { throw; }
@@ -125,7 +125,7 @@ ProjectileManagerState* Projectile__Manager::Manager() {
         void* owner;
     } functor = {(void*)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, sub20};  // src: GUESS (medium) allocator functor for the array resize
     try {
-        BSTArrayBase_SetAllocSize(&self->unk30, &functor, self->unk28, iProjectileMaxRefCount, 4);
+        BSTArrayBase_SetAllocSize(&self->limitedProjectileCount, &functor, self->unk28, iProjectileMaxRefCount, 4);
     } catch (...) { throw; }
     if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
         try {

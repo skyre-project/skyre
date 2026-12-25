@@ -352,8 +352,8 @@ void AIProcess::ProcessCustom(Actor* actor /* src: GUESS (high) */, bool force /
     v.movementFlag = false;
     PackageProcedureNodeState* procState = (PackageProcedureNodeState*)sub_1407220d0(this);  // src: GUESS (medium) (current package state)
     bool done = false;  // src: GUESS (medium) (procedure finished this frame)
-    if (this->high && procState->unk08) {
-        TESCustomPackageData* tree = (TESCustomPackageData*)TESPackage_GetCustomPackageData(procState->unk08);  // src: GUESS (medium) (package procedure tree)
+    if (this->high && procState->package) {
+        TESCustomPackageData* tree = (TESCustomPackageData*)TESPackage_GetCustomPackageData(procState->package);  // src: GUESS (medium) (package procedure tree)
         if (tree && tree->alwaysRecheckConditions) run = true;
     }
     if (procState) done = AIProcess_VisitProcedureTree(this, actor, (char*)procState, &v, dt, run, noAdvance);

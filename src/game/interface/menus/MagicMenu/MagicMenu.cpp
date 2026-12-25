@@ -715,7 +715,7 @@ __int64 MagicMenu::ProcessMessage(UIMessage* message /* src: GUESS (high) */) {
             void* reloadedView = itemCard->view;
             if (reloadedView)
                 ((GFxMovieView*)reloadedView)->vtbl->Release((GFxMovieView*)reloadedView);  // class: GUESS (confidence: medium) (read, not recorded)
-            FreeBlockAndNull((void**)&itemCard->unk28);
+            FreeBlockAndNull((void**)&itemCard->shoutRecoveryText);
             FreeBlockAndNull((void**)&itemCard->infoText);
             if ((itemCard->obj.type >> 6) & 1) {
                 GFxValue_ObjectInterface_ObjectRelease(itemCard->obj.objectInterface, (char*)itemCard, (int*)itemCard->obj.value);
@@ -1127,7 +1127,7 @@ MagicMenu* MagicMenu::Create() {
         (*(UIBlurManager**)&g_pUIBlurManager)->IncrementBlurCount();
         ((void (*)(const void* a))SendHUDMessage_PushHUDMode)(str_InventoryMode);
         ((void (*)())HUDMenu_PrepHudForHide)();
-        g_pInventory3DManager->unk161 = 0;
+        g_pInventory3DManager->fitModelToBound = 0;
         if ((ctxVal.type >> 6) & 1)
             ((void (*)(void* unused, void* t, void* p))GFxValue_ObjectInterface_ObjectRelease)(ctxVal.a, &ctxVal, ctxVal.b);
     } else {

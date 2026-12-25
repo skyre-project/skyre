@@ -30,7 +30,7 @@ void* BSCurrent__ActionArray::ActionArray(int index /* src: GUESS (medium) */) {
     rec->buffer = 0;
     int id = index + BSCurrent_Action_Size;  // src: GUESS (medium) (base offset plus index)
     *(unsigned long long*)((Struct_140fcc280_rec_2*)rec)->unk0C = 0;
-    rec->unk08 = id;
+    rec->capacity = id;
     unsigned int allocSize = 0x10 * (unsigned int)id;  // src: GUESS (medium) (16 bytes per entry)
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);  // one-time manager init

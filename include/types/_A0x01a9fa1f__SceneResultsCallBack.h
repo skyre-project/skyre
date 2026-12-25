@@ -34,10 +34,10 @@ struct _A0x01a9fa1f__SceneResultsCallBack : public REFREventCallbacks__IEventCal
 
     // flat union member was: const _A0x01a9fa1f__SceneResultsCallBack_vtbl* vtbl; // classhdr: vtable access
 
-    uint32_t unk10;                           // 10  std::uint32_t
+    uint32_t sceneFormID;                     // 10  std::uint32_t  // src: GUESS (confidence: high) (BGSScene stores its formID; the callback looks the form up again)
     unsigned char _pad_14[0x4];
 };
 
 static_assert(sizeof(_A0x01a9fa1f__SceneResultsCallBack) == 0x18, "_A0x01a9fa1f__SceneResultsCallBack layout");
 static_assert(offsetof(_A0x01a9fa1f__SceneResultsCallBack, _refCount) == 0x08, "_A0x01a9fa1f__SceneResultsCallBack layout");
-static_assert(offsetof(_A0x01a9fa1f__SceneResultsCallBack, unk10) == 0x10, "_A0x01a9fa1f__SceneResultsCallBack layout");
+static_assert(offsetof(_A0x01a9fa1f__SceneResultsCallBack, sceneFormID) == 0x10, "_A0x01a9fa1f__SceneResultsCallBack layout");

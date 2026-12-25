@@ -42,7 +42,7 @@ struct ArmorRatingVisitor {
     float lightArmorRating;                   // 18
     float heavyArmorRating;                   // 1C
     clib::BV_ArmorRatingVisitor_armors armors; // 20  BSScrapArray<TESObjectARMO*> (view: our accesses)
-    uint32_t unk38;                           // 38  std::uint32_t
+    uint32_t armorCount;                      // 38  std::uint32_t  // src: GUESS (confidence: high) (size of the armors array, loop bound in HaveNotVisitedArmor)
     unsigned char _pad_3C[0x4];
 };
 
@@ -53,4 +53,4 @@ static_assert(offsetof(ArmorRatingVisitor, armorPerks) == 0x14, "ArmorRatingVisi
 static_assert(offsetof(ArmorRatingVisitor, lightArmorRating) == 0x18, "ArmorRatingVisitor layout");
 static_assert(offsetof(ArmorRatingVisitor, heavyArmorRating) == 0x1C, "ArmorRatingVisitor layout");
 static_assert(offsetof(ArmorRatingVisitor, armors) == 0x20, "ArmorRatingVisitor layout");
-static_assert(offsetof(ArmorRatingVisitor, unk38) == 0x38, "ArmorRatingVisitor layout");
+static_assert(offsetof(ArmorRatingVisitor, armorCount) == 0x38, "ArmorRatingVisitor layout");

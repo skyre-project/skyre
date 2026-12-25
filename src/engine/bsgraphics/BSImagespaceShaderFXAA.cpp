@@ -88,7 +88,7 @@ BSImagespaceShaderFXAA* BSImagespaceShaderFXAA::Construct() {
         (*(void**)&static_cast<NiBoneMatrixSetterI&>(*this)) = vtbl_141b35888;
         this->__vftable_BSReloadShaderI_ = vtbl_141b358a0;
         (*(void**)&static_cast<ImageSpaceEffect&>(*this)) = vtbl_141b358b0;
-        ImageSpaceShaderParam* cb = (ImageSpaceShaderParam*)(&this->unk1A8[0]);  // src: GUESS (medium) (constant buffer sub-object at +0x1a8)
+        ImageSpaceShaderParam* cb = (ImageSpaceShaderParam*)(&this->shaderParam[0]);  // src: GUESS (medium) (constant buffer sub-object at +0x1a8)
         cb->Construct();
         NiTArray_SetSize(&this->effectTextures, 4);
         this->name = "BSImagespaceShaderFXAA";
@@ -131,7 +131,7 @@ BSImagespaceShaderFXAA* BSImagespaceShaderFXAA::Construct() {
 // sub_141508380: tears down this+0x1A8 and this, conditionally frees (size 0x228) if flag bit0 set; returns this.
 BSImagespaceShaderFXAA* BSImagespaceShaderFXAA::DeletingDtor(char flags /* src: GUESS (medium) */) {
     SKD_FN(141508380);
-    ImageSpaceShaderParam_dtor_2aeb0((ImageSpaceShaderParam*)&this->unk1A8[0]);
+    ImageSpaceShaderParam_dtor_2aeb0((ImageSpaceShaderParam*)&this->shaderParam[0]);
     this->Destruct_1415647f0();
     // bit0 requests freeing the object itself (size 0x228)
     if ((flags & 1) != 0)

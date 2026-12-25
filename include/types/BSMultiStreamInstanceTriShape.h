@@ -194,7 +194,7 @@ static_assert(offsetof(BSMultiStreamInstanceTriShape, alphaProperty) == 0x120, "
 static_assert(offsetof(BSMultiStreamInstanceTriShape, shaderProperty) == 0x128, "BSMultiStreamInstanceTriShape layout");
 static_assert(offsetof(BSMultiStreamInstanceTriShape, skinInstance) == 0x130, "BSMultiStreamInstanceTriShape layout");
 static_assert(offsetof(BSMultiStreamInstanceTriShape, rendererData) == 0x138, "BSMultiStreamInstanceTriShape layout");
-static_assert(offsetof(BSMultiStreamInstanceTriShape, unk140) == 0x140, "BSMultiStreamInstanceTriShape layout");
+static_assert(offsetof(BSMultiStreamInstanceTriShape, particleDataBlock) == 0x140, "BSMultiStreamInstanceTriShape layout");
 static_assert(offsetof(BSMultiStreamInstanceTriShape, vertexDesc) == 0x148, "BSMultiStreamInstanceTriShape layout");
 static_assert(offsetof(BSMultiStreamInstanceTriShape, type) == 0x150, "BSMultiStreamInstanceTriShape layout");
 static_assert(offsetof(BSMultiStreamInstanceTriShape, pad151) == 0x151, "BSMultiStreamInstanceTriShape layout");

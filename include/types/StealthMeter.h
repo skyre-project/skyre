@@ -39,10 +39,10 @@ struct StealthMeter : public HUDObject {
     clib::GFxValue sneakAnim;                 // 40  GFxValue
     clib::GFxValue sneakTextHolder;           // 58  GFxValue
     clib::GFxValue sneakText;                 // 70  GFxValue
-    uint32_t unk88;                           // 88  std::uint32_t
-    uint32_t unk8C;                           // 8C  std::uint32_t
-    uint8_t unk90;                            // 90  std::uint8_t
-    uint8_t unk91;                            // 91  std::uint8_t
+    uint32_t currentPercent;                  // 88  std::uint32_t  // src: GUESS (confidence: medium) (steps toward the target each update and picks the animation frame; 100 is detected)
+    uint32_t targetPercent;                   // 8C  std::uint32_t  // src: GUESS (confidence: medium) (value the current one moves toward; 0 shows HIDDEN and 100 shows DETECTED)
+    uint8_t isStealthModeOn;                  // 90  std::uint8_t  // src: GUESS (confidence: high) (cached show flag; fade in or fade out is played only when it changes)
+    uint8_t forceUpdate;                      // 91  std::uint8_t  // src: GUESS (confidence: medium) (set with the show flag and makes Update refresh even when the value is at the target)
     uint16_t pad92;                           // 92  std::uint16_t
     uint32_t pad94;                           // 94  std::uint32_t
 
@@ -60,9 +60,9 @@ static_assert(offsetof(StealthMeter, stealthMeter) == 0x28, "StealthMeter layout
 static_assert(offsetof(StealthMeter, sneakAnim) == 0x40, "StealthMeter layout");
 static_assert(offsetof(StealthMeter, sneakTextHolder) == 0x58, "StealthMeter layout");
 static_assert(offsetof(StealthMeter, sneakText) == 0x70, "StealthMeter layout");
-static_assert(offsetof(StealthMeter, unk88) == 0x88, "StealthMeter layout");
-static_assert(offsetof(StealthMeter, unk8C) == 0x8C, "StealthMeter layout");
-static_assert(offsetof(StealthMeter, unk90) == 0x90, "StealthMeter layout");
-static_assert(offsetof(StealthMeter, unk91) == 0x91, "StealthMeter layout");
+static_assert(offsetof(StealthMeter, currentPercent) == 0x88, "StealthMeter layout");
+static_assert(offsetof(StealthMeter, targetPercent) == 0x8C, "StealthMeter layout");
+static_assert(offsetof(StealthMeter, isStealthModeOn) == 0x90, "StealthMeter layout");
+static_assert(offsetof(StealthMeter, forceUpdate) == 0x91, "StealthMeter layout");
 static_assert(offsetof(StealthMeter, pad92) == 0x92, "StealthMeter layout");
 static_assert(offsetof(StealthMeter, pad94) == 0x94, "StealthMeter layout");

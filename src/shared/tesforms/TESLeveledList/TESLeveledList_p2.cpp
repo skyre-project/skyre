@@ -441,15 +441,15 @@ char* TESLeveledList::AddLeveledObject(unsigned short key /* src: GUESS (medium)
         unsigned char cnt = this->numEntries;  // src: GUESS (medium)
         if (idx < cnt)
             crt_memcpy_s_0c240(slot + 1, 0x18 * ((unsigned)cnt + 1), records + idx, 0x18 * ((size_t)cnt - idx));
-        if (this->unk13) {
+        if (this->scriptAddedCount) {
             unsigned k = 0;  // src: GUESS (medium)
             do {
-                u64* ptr = &((unsigned long long*)this->unk18)[(size_t)k];  // src: GUESS (medium)
+                u64* ptr = &((unsigned long long*)this->scriptAddedEntries)[(size_t)k];  // src: GUESS (medium)
                 unsigned long long off = (*ptr - (unsigned long long)records) / 0x18;  // src: GUESS (medium)
                 unsigned long long newIdx = (off < idx) ? off : off + 1;  // src: GUESS (medium)
                 *ptr = (unsigned long long)(newArr + newIdx);
                 ++k;
-            } while (k < this->unk13);
+            } while (k < this->scriptAddedCount);
         }
         memset(records, 0, 0x18 * (size_t)this->numEntries);
         this->entries.unk00 = newArr;
@@ -892,18 +892,18 @@ void TESLeveledList::AppendPointerToScriptAddedList(void* value__p) {
     SKD_FN(1401e97f0);
     TESLeveledList* owner /* src: GUESS (low) */ = this;
     Opaque_1401e97f0_value* value /* src: GUESS (medium) */ = (Opaque_1401e97f0_value*)value__p;
-    MMGuard guard = {(char*)&MemoryManager_Instance_cbuffer, *(const void**)&owner->unk18};  // src: GUESS (medium)
+    MMGuard guard = {(char*)&MemoryManager_Instance_cbuffer, *(const void**)&owner->scriptAddedEntries};  // src: GUESS (medium)
     const Opaque_1401e97f0_oldArray* oldArray = (Opaque_1401e97f0_oldArray*)guard.p;  // src: GUESS (medium)
-    unsigned long long newCount = (unsigned long long)(owner->unk13) + 1ULL;  // src: GUESS (medium)
+    unsigned long long newCount = (unsigned long long)(owner->scriptAddedCount) + 1ULL;  // src: GUESS (medium)
     unsigned long long allocSize = (unsigned long long)(new Q8[newCount]);  // src: GUESS (medium)
     if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
     Opaque_1401e97f0_newArray* newArray = (Opaque_1401e97f0_newArray*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, allocSize, 0, 0);  // src: GUESS (medium)
-    ((void (*)(void* dst, unsigned long long dstSize, const void* src, unsigned long long count))crt_memcpy_s_0c240)(newArray, 8ULL * owner->unk13 + 8ULL, oldArray,
-                                                                                                                     8ULL * owner->unk13);
-    ((unsigned long long*)newArray)[owner->unk13] = (unsigned long long)value;
-    (owner->unk13)++;
-    owner->unk18 = newArray;
+    ((void (*)(void* dst, unsigned long long dstSize, const void* src, unsigned long long count))crt_memcpy_s_0c240)(newArray, 8ULL * owner->scriptAddedCount + 8ULL, oldArray,
+                                                                                                                     8ULL * owner->scriptAddedCount);
+    ((unsigned long long*)newArray)[owner->scriptAddedCount] = (unsigned long long)value;
+    (owner->scriptAddedCount)++;
+    owner->scriptAddedEntries = newArray;
     if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
 }

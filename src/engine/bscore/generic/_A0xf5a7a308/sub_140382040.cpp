@@ -126,7 +126,7 @@ extern "C" long long sub_140382040(_A0xf5a7a308__PrintPapyrusObjectsToConsole* v
             BSScript__Object* objPtr = scriptObj;  // src: GUESS (medium)
             scriptObj->IncRef();
             if (idx != 0xFFFFFFFFu) {
-                void* vm = visitor->unk08;  // src: GUESS (high)
+                void* vm = visitor->virtualMachine;  // src: GUESS (high)
                 if ((*(bool (**)(void*, void**, unsigned, Variable*))(*(char**)vm + 0x110))(vm, (void**)&objPtr, idx, &var)) {
                     uint64_t t = var.type;  // src: GUESS (medium)
                     char buf[0x100];  // src: GUESS (high)

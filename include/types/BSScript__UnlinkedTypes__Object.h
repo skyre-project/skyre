@@ -21,7 +21,7 @@ struct BSScript__UnlinkedTypes__Object {
     unsigned char _pad_21[0x7];
     uint64_t modificationTime;                // 28  std::uint64_t
     unsigned char functionDebugInfoList[0x18];         // 30  RE::BSScrapArray<FunctionDebugInfo*>
-    uint32_t unk48;                           // 48  std::uint32_t
+    uint32_t functionDebugInfoCount;          // 48  std::uint32_t  // src: GUESS (confidence: high) (loop bound over functionDebugInfoList)
     unsigned char _pad_4C[0x4];
     clib::BSTScatterTable userFlagMap;        // 50  BSTHashMap<BSFixedString, std::byte>
     clib::BSFixedString className;            // 80  BSFixedString
@@ -53,7 +53,7 @@ static_assert(offsetof(BSScript__UnlinkedTypes__Object, computerName) == 0x18, "
 static_assert(offsetof(BSScript__UnlinkedTypes__Object, loadDebugInformation) == 0x20, "BSScript__UnlinkedTypes__Object layout");
 static_assert(offsetof(BSScript__UnlinkedTypes__Object, modificationTime) == 0x28, "BSScript__UnlinkedTypes__Object layout");
 static_assert(offsetof(BSScript__UnlinkedTypes__Object, functionDebugInfoList) == 0x30, "BSScript__UnlinkedTypes__Object layout");
-static_assert(offsetof(BSScript__UnlinkedTypes__Object, unk48) == 0x48, "BSScript__UnlinkedTypes__Object layout");
+static_assert(offsetof(BSScript__UnlinkedTypes__Object, functionDebugInfoCount) == 0x48, "BSScript__UnlinkedTypes__Object layout");
 static_assert(offsetof(BSScript__UnlinkedTypes__Object, userFlagMap) == 0x50, "BSScript__UnlinkedTypes__Object layout");
 static_assert(offsetof(BSScript__UnlinkedTypes__Object, className) == 0x80, "BSScript__UnlinkedTypes__Object layout");
 static_assert(offsetof(BSScript__UnlinkedTypes__Object, parentClassName) == 0x88, "BSScript__UnlinkedTypes__Object layout");

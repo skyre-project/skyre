@@ -32,9 +32,9 @@ BSLines* BSLines::Construct_141570bc0(void* ctorArg1 /* src: GUESS (low) */, voi
     SKD_FN(141570bc0);
     this->Construct_140efcbe0((BSGraphicsBufferPairRecord*)ctorArg1, ctorArg2);  // src: GUESS (low)
     // 158/15A lie past the inferred layout prefix (sizeof 0x158), so they stay as raw offsets
-    this->unk15A = value15a;
+    this->vertexCount = value15a;
     (*(void**)this) = BSLines_vftable;
-    this->unk158 = value158;
+    this->lineCount = value158;
     this->type = 0xC;
     return this;  // src: GUESS (low)
 }
@@ -46,7 +46,7 @@ BSLines* BSLines::Construct_141570c10() {
     this->Construct_140efc4b0();
     this->type = 0xC;
     *(void**)this = BSLines_vftable;
-    *(unsigned int*)&this->unk158 = 0;  // +0x158 lies past the known BSLines layout, so it stays a raw offset
+    *(unsigned int*)&this->lineCount = 0;  // +0x158 lies past the known BSLines layout, so it stays a raw offset
     return this;
 }
 
@@ -98,8 +98,8 @@ __int64 BSLines::CopyMembers_141570b30(Struct_140efc040* dst /* src: GUESS (low)
         buffer = this->rendererData;
     }
     dst->unk138 = buffer;
-    dst->unk158 = this->unk158;
-    unsigned short word = this->unk15A;  // src: GUESS (medium)
+    dst->unk158 = this->lineCount;
+    unsigned short word = this->vertexCount;  // src: GUESS (medium)
     dst->unk15A = word;
     return word;  // src: GUESS (low)
 }

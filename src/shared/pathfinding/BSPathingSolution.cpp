@@ -743,10 +743,10 @@ float BSPathingSolution::ComputeVirtualPathLength(int startIndex /* src: GUESS (
     if (index <= endIndex) {
         do {
             // Records live inline at self+0x10 or behind a heap pointer, depending on the flag at self+8.
-            char* base = (self->unk08 >= 0) ? (char*)self->pointData : (char*)&self->pointData;  // src: GUESS (medium)
+            char* base = (self->pointCapacity >= 0) ? (char*)self->pointData : (char*)&self->pointData;  // src: GUESS (medium)
             Struct_1411d7c10_cur* prev = (Struct_1411d7c10_cur*)&((Struct_1408e0290_a1_el*)base)[(size_t)(index - 1)];  // src: GUESS (medium)
             if (!BSVirtualPathingNode_IsVirtualTeleportDoorNode(prev)) {
-                char* base2 = (self->unk08 >= 0) ? (char*)self->pointData : (char*)&self->pointData;  // src: GUESS (low)
+                char* base2 = (self->pointCapacity >= 0) ? (char*)self->pointData : (char*)&self->pointData;  // src: GUESS (low)
                 Struct_1411d7c10_cur* cur = (Struct_1411d7c10_cur*)&((Struct_1411d7c10_base2_el*)base2)[(size_t)index];  // src: GUESS (medium)
                 float dy = cur->unk04 - prev->unk04;  // src: GUESS (medium)
                 float dx = cur->unk00 - prev->unk00;  // src: GUESS (medium)
@@ -770,7 +770,7 @@ float BSPathingSolution::ComputeVirtualDistanceBetweenParameters(float startT /*
     PathPolylineData* self /* src: GUESS (medium) */ = (PathPolylineData*)this;
   if ((unsigned int)self->pointCount < 2) return 0.0f;
   if (endT - startT <= 0.0001f) return 0.0f;
-  int countWord = self->unk08;  // src: GUESS (medium) -- sign selects heap vs inline storage
+  int countWord = self->pointCapacity;  // src: GUESS (medium) -- sign selects heap vs inline storage
   const char* base = (countWord >= 0) ? (const char*)self->pointData : (const char*)&self->pointData;  // src: GUESS (medium)
   unsigned int segLo = (unsigned int)(unsigned long long)startT;  // src: GUESS (medium)
   unsigned int segHi = (unsigned int)(unsigned long long)(endT - 0.0001f);  // src: GUESS (medium)

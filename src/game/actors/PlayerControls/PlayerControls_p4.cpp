@@ -363,16 +363,16 @@ struct HAttackBlock : MMBase {
         BSFixedString_ctor_b0f90((char**)&((AttackBlockHandler*)raw)->gestureRaiseShield, "GestureRaiseShield");
         BSFixedString_ctor_b0f90((char**)&((AttackBlockHandler*)raw)->gestureDropShield, "GestureDropShield");
         ((AttackBlockHandler*)raw)->dualAttackStartTime = 0;
-        ((AttackBlockHandler*)raw)->unk60.data = nullptr;
+        ((AttackBlockHandler*)raw)->awaitedReleaseEvent.data = nullptr;
         ((AttackBlockHandler*)raw)->unk68 = 0;
-        ((AttackBlockHandler*)raw)->unk70 = 0;
-        *(long long*)&((AttackBlockHandler*)raw)->unk78[0] = 0;
+        ((AttackBlockHandler*)raw)->lastMountedAttackTime = 0;
+        *(long long*)&((AttackBlockHandler*)raw)->lastShieldGestureTime[0] = 0;
         *(int*)&((AttackBlockHandler*)raw)->unk7C[4] = 0;
         *(long long*)&((AttackBlockHandler*)raw)->unk7C[12] = 0;
         *(long long*)&((AttackBlockHandler*)raw)->unk7C[32] = 0;
         *(long long*)&((AttackBlockHandler*)raw)->unk7C[44] = 0;
         *(long long*)&((AttackBlockHandler*)raw)->unk7C[52] = 0;
-        *(long long*)&((AttackBlockHandler*)raw)->unkB8 = 0;
+        *(long long*)&((AttackBlockHandler*)raw)->isAwaitingAttackRelease = 0;
     }
 };
 
@@ -533,7 +533,7 @@ long long PlayerControls::LoadGame(BGSLoadGameBuffer* reader /* src: GUESS (high
         this->activateHandler->disabled = version;
     }
 
-    if (this->unk0A0[0]) {
+    if (this->isHandlerListLocked[0]) {
         *(unsigned char*)&this->data.setupHeldStatesForRelease = 1;
     } else {
         if (this->heldStateHandlers.size)

@@ -71,7 +71,7 @@ char SkyrimScript___A0xa72c052e__SetMotionTypeFunctor::sub_140a48fd0(void* strea
     SKD_FN(140a48fd0);
     char flag;  // src: GUESS (medium) (byte copied from rec+0x14, then rec+0x20 flag)
     // Both checks must pass before anything is written.
-    if (!((SkyrimScript__DelayFunctor*)this)->Save(stream) || !sub_1409d1ad0(stream, &this->unk10[0]))
+    if (!((SkyrimScript__DelayFunctor*)this)->Save(stream) || !sub_1409d1ad0(stream, &this->refHandle[0]))
         return 0;
     flag = *((char*)&this->motionType);
     // Stream at +0x18 with a buffer at +0x10 takes the direct buffer path; otherwise use the virtual write.
@@ -110,7 +110,7 @@ long long SkyrimScript___A0xa72c052e__SetMotionTypeFunctor::RefreshDebugInterfac
     unsigned char retFlag;  // src: GUESS (medium) return value
     BSScript__IVirtualMachine* oldIface;  // src: GUESS (medium) current refcounted ptr at owner+0x18
     BSScript__IVirtualMachine* newIface;  // src: GUESS (medium) VM debugInterface to swap in
-    if (((SkyrimScript__DelayFunctor*)this)->ReadFormID((BSStorage*)target) && SkyrimScript_LoadObjectReferenceHandle(target, &this->unk10[0]) && !((BSStorage*)target)->Read(1, (void*)&flag0)) {
+    if (((SkyrimScript__DelayFunctor*)this)->ReadFormID((BSStorage*)target) && SkyrimScript_LoadObjectReferenceHandle(target, &this->refHandle[0]) && !((BSStorage*)target)->Read(1, (void*)&flag0)) {
         flagValue = flag0;
         hasFirst = true;
     } else {
@@ -147,7 +147,7 @@ unsigned long long* SkyrimScript___A0xa72c052e__SetMotionTypeFunctor::SetMotionT
     NiNode* node3D;  // src: GUESS (medium) 3D object of the ref
     volatile long* node3DRefCount;  // src: GUESS (medium) refcount slot of node3D
     Opaque_140a517d0_noneVar* noneVar;  // src: GUESS (low) BSScript None variable, copied into outResult
-    BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)&this->unk10[0], (char**)&targetRef);
+    BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)&this->refHandle[0], (char**)&targetRef);
     refGuard.p = (char*)targetRef;
     if (targetRef) {
         node3D = (NiNode*)targetRef->Get3D2();

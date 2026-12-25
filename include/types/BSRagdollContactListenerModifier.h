@@ -83,7 +83,7 @@ struct BSRagdollContactListenerModifier {
     uint8_t areBindablesCached;               // 28  std::uint8_t  // src: EXE +0x28 (old: unk28)
     unsigned char _pad_29[0x7];
     uint64_t userData;                        // 30  std::uint64_t  // src: EXE +0x30 (old: unk30)
-    uint8_t unk38[8];                         // 38  std::uint8_t [0x8]
+    uint8_t name[8];                          // 38  std::uint8_t [0x8]  // src: GUESS (confidence: medium) (hkStringPtr constructed before the node id)
     uint16_t id;                              // 40  std::uint16_t  // src: EXE +0x40 (old: unk40)
     uint8_t cloneState;                       // 42  std::uint8_t  // src: EXE +0x42 (old: unk42)
     unsigned char _pad_43[0x5];
@@ -123,7 +123,7 @@ static_assert(offsetof(BSRagdollContactListenerModifier, cachedBindablesSize) ==
 static_assert(offsetof(BSRagdollContactListenerModifier, cachedBindablesCapacityAndFlags) == 0x24, "BSRagdollContactListenerModifier layout");
 static_assert(offsetof(BSRagdollContactListenerModifier, areBindablesCached) == 0x28, "BSRagdollContactListenerModifier layout");
 static_assert(offsetof(BSRagdollContactListenerModifier, userData) == 0x30, "BSRagdollContactListenerModifier layout");
-static_assert(offsetof(BSRagdollContactListenerModifier, unk38) == 0x38, "BSRagdollContactListenerModifier layout");
+static_assert(offsetof(BSRagdollContactListenerModifier, name) == 0x38, "BSRagdollContactListenerModifier layout");
 static_assert(offsetof(BSRagdollContactListenerModifier, id) == 0x40, "BSRagdollContactListenerModifier layout");
 static_assert(offsetof(BSRagdollContactListenerModifier, cloneState) == 0x42, "BSRagdollContactListenerModifier layout");
 static_assert(offsetof(BSRagdollContactListenerModifier, enable) == 0x48, "BSRagdollContactListenerModifier layout");

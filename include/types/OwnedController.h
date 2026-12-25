@@ -77,7 +77,7 @@ struct OwnedController : public ReferenceEffectController {
 
     // flat union member was: const OwnedController_vtbl* vtbl;             // classhdr: vtable access
 
-    int32_t unk08;                            // 08  std::int32_t
+    int32_t targetHandle;                     // 08  std::int32_t  // src: GUESS (confidence: high) (handle resolved by GetTargetReference and written by SetTargetReference)
     unsigned char _pad_C[0x4];
     TESEffectShader* shader;                  // 10  (retail code: TESEffectShader)  // src: FO4_PDB +0x10 (old: unk10)
     void* art;                                // 18  // src: FO4_PDB +0x18 (old: unk18)
@@ -97,7 +97,7 @@ struct OwnedController : public ReferenceEffectController {
 };
 
 static_assert(sizeof(OwnedController) == 0x30, "OwnedController layout");
-static_assert(offsetof(OwnedController, unk08) == 0x08, "OwnedController layout");
+static_assert(offsetof(OwnedController, targetHandle) == 0x08, "OwnedController layout");
 static_assert(offsetof(OwnedController, shader) == 0x10, "OwnedController layout");
 static_assert(offsetof(OwnedController, art) == 0x18, "OwnedController layout");
 static_assert(offsetof(OwnedController, facingTargetHandle) == 0x20, "OwnedController layout");

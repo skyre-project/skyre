@@ -132,7 +132,7 @@ LABEL_11: {
     if ((int)bucketIndex == g_BSXAudio2DataSrc_int_2 && size > ((Struct_140cdbb60_BSAudioManager_GetSingleton_ca610*)(BSAudioManager_GetSingleton_ca610()))->unk12C && (int)bucketIndex != g_BSXAudio2DataSrc_int && size / 0x9C4 + 0x20080 < size) {
         size = size / 0x9C4 + 0x20080;
     }
-    unsigned divisor = this->stream->unk18;  // src: GUESS (low) (alignment divisor)
+    unsigned divisor = this->stream->minPacketSize;  // src: GUESS (low) (alignment divisor)
     unsigned bucketSize = size + 2 * divisor - size % divisor;  // src: GUESS (medium) (rounded allocation size)
     this->audioBufferSize = bucketSize;  // src: GUESS (confidence: medium) (read off the code: member BSXAudio2DataSrc members audioBufferSize (uint32_t) and unk80 (uint64_t))
     if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);

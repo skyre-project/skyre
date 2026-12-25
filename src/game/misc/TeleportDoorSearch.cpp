@@ -562,9 +562,9 @@ bool TeleportDoorSearch::BuildNodePath(unsigned* start, unsigned* goal, Struct_1
 // sub_1404e4cf0: evaluates pathing doors and populates high-level pathing nodes
 char TeleportDoorSearch::GetNodeConnections(Struct_1404e4cf0* ctx /* src: GUESS (low) */, unsigned int* allocState /* src: GUESS (low) */) {
     SKD_FN(1404e4cf0);
-    void** arr = (void**)&this->unk1C0;
+    void** arr = (void**)&this->spaceDoors;
     if (*arr) {
-        this->unk1C0.size = 0;
+        this->spaceDoors.size = 0;
     }
 
     if (ctx->unk08 != 0) {
@@ -575,7 +575,7 @@ char TeleportDoorSearch::GetNodeConnections(Struct_1404e4cf0* ctx /* src: GUESS 
 
     if (((this->unk1D8 - 1) & 0xFFFFFFFD) == 0 || this->unk1B8 != nullptr) {
         unsigned int idx = 0;
-        if (this->unk1C0.size > 0) {
+        if (this->spaceDoors.size > 0) {
             do {
                 Struct_1404e4cf0_door* door = (Struct_1404e4cf0_door*)((char**)*arr)[idx];
                 if ((door->unk10 >> 11) & 1) {
@@ -589,7 +589,7 @@ char TeleportDoorSearch::GetNodeConnections(Struct_1404e4cf0* ctx /* src: GUESS 
                     id = (u64)DoorTeleportData_GetTeleportCell((int*)call_301090(door));
                 }
 
-                int mode = this->unk1B0;
+                int mode = this->pathRestriction;
                 if (mode == 1) {
                     if (DoorTeleportData_GetTeleportWorldSpace((unsigned*)call_301090(door))) {
                         if (DoorTeleportData_GetTeleportWorldSpace((unsigned*)call_301090(door)) != this->unk158) {
@@ -635,7 +635,7 @@ char TeleportDoorSearch::GetNodeConnections(Struct_1404e4cf0* ctx /* src: GUESS 
                     } else {
                         vz = this->unk170 - dz;
                         vy = this->unk16C - dy;
-                        vx = this->unk168 - dx;
+                        vx = this->startLocation - dx;
                     }
 
                     float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss((vx * vx + vy * vy) + vz * vz)));
@@ -736,7 +736,7 @@ char TeleportDoorSearch::GetNodeConnections(Struct_1404e4cf0* ctx /* src: GUESS 
                         dataPtr[allocIdx] = (char*)node;
                     }
                 }
-            } while (++idx < this->unk1C0.size);
+            } while (++idx < this->spaceDoors.size);
         }
     }
     return 1;
@@ -746,7 +746,7 @@ char TeleportDoorSearch::GetNodeConnections(Struct_1404e4cf0* ctx /* src: GUESS 
 // sub_1404e51f0: validates a2 against a1 (type-3 path checks a2 via sub_14030e0c0 result; otherwise compares fields).
 char TeleportDoorSearch::IsGoalNode(Struct_1404e51f0* query /* src: GUESS (low) */) {
     SKD_FN(1404e51f0);
-    if (this->unk1B0 == 3) {
+    if (this->pathRestriction == 3) {
         Opaque_1404e51f0_form* form = (Opaque_1404e51f0_form*)query->unk10;  // src: GUESS (low)
         unsigned* counts;  // src: GUESS (low)
         if (form)
@@ -766,13 +766,13 @@ char TeleportDoorSearch::IsGoalNode(Struct_1404e51f0* query /* src: GUESS (low) 
 TeleportDoorSearch* TeleportDoorSearch::DeletingDtor(char flags /* src: GUESS (medium) */) {
     SKD_FN(1404e5c60);
     (*(void**)this) = TeleportDoorSearch_vftable;
-    if (*(void**)&this->unk1C0) {
-        BSTArrayHeapAllocator_Deallocate(&this->unk1C0);  // src: GUESS (low)
-        this->unk1C0.size = 0;
+    if (*(void**)&this->spaceDoors) {
+        BSTArrayHeapAllocator_Deallocate(&this->spaceDoors);  // src: GUESS (low)
+        this->spaceDoors.size = 0;
     }
-    BSTArrayBase_dtor_e0ca0(&this->unk1C0.size);
-    BSTArrayHeapAllocator_dtor(&this->unk1C0);
-    BSPathingLocation_dtor_b6ab0(&this->unk168);  // src: GUESS (low)
+    BSTArrayBase_dtor_e0ca0(&this->spaceDoors.size);
+    BSTArrayHeapAllocator_dtor(&this->spaceDoors);
+    BSPathingLocation_dtor_b6ab0(&this->startLocation);  // src: GUESS (low)
     this->Destruct_1404e5920();  // src: GUESS (low)
     // bit 0 set: free the object (size 0x1e0)
     if (flags & 1)

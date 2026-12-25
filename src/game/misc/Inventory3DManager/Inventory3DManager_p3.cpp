@@ -36,7 +36,7 @@ void Inventory3DManager::UpdateModelTransform(float** objPtr /* src: GUESS (medi
     // FindExtraDataById lookup; its result is optional (null-checked below)
     NiExtraData* child = NiObjectNET_GetExtraData((char*)*objPtr, (long long*)g_strINV);  // src: GUESS (low)
     float scaleFactor;  // src: GUESS (medium)
-    if (scale > 0.0f && this->unk161) {
+    if (scale > 0.0f && this->fitModelToBound) {
         scaleFactor = fInventory3DBoundRadiusScale_Interface / scale;
     } else {
         scaleFactor = kFloat_1_copy10;
@@ -56,7 +56,7 @@ void Inventory3DManager::UpdateModelTransform(float** objPtr /* src: GUESS (medi
     float offY;  // src: GUESS (low)
     float offZ;  // src: GUESS (low)
     float offX;  // src: GUESS (low)
-    if (this->unk161) {
+    if (this->fitModelToBound) {
         offY = ((NiAVObject*)obj)->worldBound.center.y - ((NiAVObject*)obj)->local.translate.y;
         offZ = ((NiAVObject*)obj)->worldBound.center.z - ((NiAVObject*)obj)->local.translate.z;
         offX = ((NiAVObject*)obj)->worldBound.center.x - ((NiAVObject*)obj)->local.translate.x;

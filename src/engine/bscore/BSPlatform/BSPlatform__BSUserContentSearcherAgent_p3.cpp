@@ -183,7 +183,7 @@ int64_t BSPlatform__BSUserContentSearcherAgent::RequestListBookmarkedContent(cha
     SKD_FN(14132b910);
     IncomingCallable* in_cb = (IncomingCallable*)callback;  // src: GUESS (medium)
     int64_t result = -1;
-    if (BSPlatform_BSBethesdaPlatform_IsAvailable(this->unk08)) {
+    if (BSPlatform_BSBethesdaPlatform_IsAvailable(this->bethesdaPlatform)) {
         FullRequest req;
         RetPair ret;
         {

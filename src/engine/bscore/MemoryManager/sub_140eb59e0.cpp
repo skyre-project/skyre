@@ -46,7 +46,7 @@ extern "C" char* sub_140eb59e0(int archiveIndex /* src: GUESS (medium) */, Opaqu
         u64 fileIdx = 0;  // src: GUESS (high)
         if (Archive_FindDirectory(arch, folderKey, &folderIdx, path)) {
             if ((uint8_t)Archive_FindFileInDirectory(arch, folderIdx, fileKey, &fileIdx, path, 1)) {
-                char* folders = (char*)arch->unk1B8;  // src: GUESS (medium)
+                char* folders = (char*)arch->directoryEntries;  // src: GUESS (medium)
                 char* files = *(char**)(folders + folderIdx * 0x18 + 0x10);  // src: GUESS (medium)
                 result = files + (fileIdx << 4);
             }

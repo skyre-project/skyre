@@ -63,7 +63,7 @@ static_assert(offsetof(PathingRequestSafeStraightLine, actorAttributes) == 0xC0,
 static_assert(offsetof(PathingRequestSafeStraightLine, movementActorAvoidanceParameters) == 0xD8, "PathingRequestSafeStraightLine layout");
 static_assert(offsetof(PathingRequestSafeStraightLine, defaultParameters) == 0xF8, "PathingRequestSafeStraightLine layout");
 static_assert(offsetof(PathingRequestSafeStraightLine, minDistLoc) == 0x100, "PathingRequestSafeStraightLine layout");
-static_assert(offsetof(PathingRequestSafeStraightLine, unk12A) == 0x12A, "PathingRequestSafeStraightLine layout");
+static_assert(offsetof(PathingRequestSafeStraightLine, minDistLocFlags) == 0x12A, "PathingRequestSafeStraightLine layout");
 static_assert(offsetof(PathingRequestSafeStraightLine, minDistance) == 0x130, "PathingRequestSafeStraightLine layout");
 static_assert(offsetof(PathingRequestSafeStraightLine, maxDistance) == 0x134, "PathingRequestSafeStraightLine layout");
 static_assert(offsetof(PathingRequestSafeStraightLine, unk138) == 0x138, "PathingRequestSafeStraightLine layout");

@@ -37,7 +37,7 @@ struct BSScaleformMovieLoadTask : public IOTask {
 
     // flat union member was: const BSScaleformMovieLoadTask_vtbl* vtbl;    // classhdr: vtable access
 
-    void* unk18;                              // 18
+    void* menu;                               // 18  // src: GUESS (confidence: high) (passed to LoadMovie as the owning menu and released by the destructor)
     void* unk20;                              // 20
     void* unk28;                              // 28
     float unk30;                              // 30
@@ -61,7 +61,7 @@ static_assert(sizeof(BSScaleformMovieLoadTask) == 0x80, "BSScaleformMovieLoadTas
 static_assert(offsetof(BSScaleformMovieLoadTask, refCount) == 0x08, "BSScaleformMovieLoadTask layout");
 static_assert(offsetof(BSScaleformMovieLoadTask, taskState) == 0x0C, "BSScaleformMovieLoadTask layout");
 static_assert(offsetof(BSScaleformMovieLoadTask, unk10) == 0x10, "BSScaleformMovieLoadTask layout");
-static_assert(offsetof(BSScaleformMovieLoadTask, unk18) == 0x18, "BSScaleformMovieLoadTask layout");
+static_assert(offsetof(BSScaleformMovieLoadTask, menu) == 0x18, "BSScaleformMovieLoadTask layout");
 static_assert(offsetof(BSScaleformMovieLoadTask, unk20) == 0x20, "BSScaleformMovieLoadTask layout");
 static_assert(offsetof(BSScaleformMovieLoadTask, unk28) == 0x28, "BSScaleformMovieLoadTask layout");
 static_assert(offsetof(BSScaleformMovieLoadTask, unk30) == 0x30, "BSScaleformMovieLoadTask layout");

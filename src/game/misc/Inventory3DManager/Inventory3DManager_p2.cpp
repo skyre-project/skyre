@@ -262,13 +262,13 @@ void Inventory3DManager::AddLoadedModel(TESForm* src /* src: GUESS (low) */, TES
     this->UpdateModelTransform((float**)nodeSlot, f);
     UI3DSceneManager_pInstance->AttachChild((NiAVObject*)(*nodeSlot), this->currentLightScheme);
 
-    if (this->unk148 == 7) {
+    if (this->loadedModelCount == 7) {
         char* p = (char*)&this->loadedModels.unk08;
         if (this->loadedModels.unk00 >= 0)
             p = *(char**)p;
         Inventory3DManager_UnloadModel(this, (__int64)p);
 
-        unsigned int count = this->unk148;  // src: GUESS (medium)
+        unsigned int count = this->loadedModelCount;  // src: GUESS (medium)
         char* endPtr;  // src: GUESS (medium)
         if (count == 0) {
             endPtr = 0;
@@ -290,15 +290,15 @@ void Inventory3DManager::AddLoadedModel(TESForm* src /* src: GUESS (low) */, TES
                 bufField = *(char**)bufField;
             if (bufField) {
                 sub_14093f8d0((char*)&this->loadedModels, 0, 1);
-                this->unk148 = 0;
+                this->loadedModelCount = 0;
             }
         } else {
             sub_14093f8d0((char*)&this->loadedModels, idx, 1);
-            int moveCount = this->unk148 - (unsigned int)idx - 1;  // src: GUESS (medium)
+            int moveCount = this->loadedModelCount - (unsigned int)idx - 1;  // src: GUESS (medium)
             if (this->loadedModels.unk00 >= 0)
                 bufField = *(char**)bufField;
-            BSTArrayBase_MoveItems(&this->unk148, bufField, idx, (int)idx + 1, moveCount, 0x20);
-            --this->unk148;
+            BSTArrayBase_MoveItems(&this->loadedModelCount, bufField, idx, (int)idx + 1, moveCount, 0x20);
+            --this->loadedModelCount;
         }
     }
 
@@ -341,7 +341,7 @@ void Inventory3DManager::FinishItemLoadTask() {
             cloned = (*(RefObject * (__fastcall**)(char*, void*))(*(char**)target + 0x250))((char*)target, nullptr);
         } else if (kind == 0x1B) {
             NewInventoryMenuItemLoadTask* container = this->loadTask;  // src: GUESS (low)
-            if ((int)container->unk58 < 0) {
+            if ((int)container->resourceHandles < 0) {
                 Struct_14093ed30_elem* elem = (Struct_14093ed30_elem*)container->unk60.data;
                 cloned = (RefObject*)NiObject_Clone_dc850((void**)elem->unk28);
             } else {
@@ -391,11 +391,11 @@ void Inventory3DManager::FinishItemLoadTask() {
     after_clone:
         if (clone) {
             this->AddLoadedModel(baseForm, (TESForm*)target, (void**)&sp.p);
-            if (this->unk148 > 0) {
+            if (this->loadedModelCount > 0) {
                 char* arrayData = (char*)&this->loadedModels.unk08;  // src: GUESS (medium)
                 if (this->loadedModels.unk00 >= 0)
                     arrayData = (char*)this->loadedModels.unk08;
-                unsigned int idx = this->unk148 - 1;  // src: GUESS (medium)
+                unsigned int idx = this->loadedModelCount - 1;  // src: GUESS (medium)
                 BSFadeNode* entry = (BSFadeNode*)(*(void**)(arrayData + ((size_t)idx << 5) + 0x10));  // src: GUESS (low)
                 if (entry) {
                     TESObjectREFR* manager = this->tempRef;  // src: GUESS (low)
@@ -463,16 +463,16 @@ void Inventory3DManager::UpdateZoom() {
     this->itemPosCopy.z = newZ;
     this->itemScaleCopy = ((fInventory3DItemZoomScale_Interface - this->itemScale) * this->zoomProgress) + this->itemScale;
 
-    if (this->unk148 != 0) {
+    if (this->loadedModelCount != 0) {
         Entry* entries = (Entry*)&this->loadedModels.unk08;  // src: GUESS (medium) [retyped member Inventory3DManager::loadedModels.unk08 (void*, 8 bytes): GUESS (confidence: low), read off the code]
         if (this->loadedModels.unk00 >= 0) {
             entries = *(Entry**)entries;
         }
-        uint32_t index = this->unk148;  // src: GUESS (medium)
+        uint32_t index = this->loadedModelCount;  // src: GUESS (medium)
         RefObject_14093efe0* refObj = entries[index - 1].obj;  // src: GUESS (medium)
         RefGuard guard(refObj);  // src: GUESS (medium)
         if (refObj) {
-            index = this->unk148;
+            index = this->loadedModelCount;
         }
         float* argObj = (float*)refObj;  // src: GUESS (medium)
         Entry* entries2 = (Entry*)&this->loadedModels.unk08;  // src: GUESS (medium)
@@ -489,13 +489,13 @@ void Inventory3DManager::UpdateZoom() {
 // sub_14093f1c0: applies a pivoted rotation to the top entry's node transform and notifies the manager
 void Inventory3DManager::RotateModel(float* angles /* src: GUESS (medium) */) {
     SKD_FN(14093f1c0);
-    if (this->unk148 == 0)
+    if (this->loadedModelCount == 0)
         return;
 
     int32_t capacity = this->loadedModels.unk00;  // src: GUESS (medium) sign bit selects inline buffer
     char* inlineBuf = (char*)&this->loadedModels.unk08;  // src: GUESS (medium)
     char* entries = (capacity < 0) ? inlineBuf : *(char**)inlineBuf;  // src: GUESS (medium)
-    uint64_t entryOff = (uint64_t)(this->unk148 - 1) << 5;  // src: GUESS (medium) last entry index * 32
+    uint64_t entryOff = (uint64_t)(this->loadedModelCount - 1) << 5;  // src: GUESS (medium) last entry index * 32
 
     Struct_14093f1c0_topNode* topNode = (Struct_14093f1c0_topNode*)*(char**)(entries + entryOff + 0x10);  // src: GUESS (medium)
     if ((topNode->unkF4 & 1) != 0)

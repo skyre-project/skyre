@@ -167,7 +167,7 @@ struct LockGuard {
 }
 
 extern "C" void sub_141072d10(bhkRagdollController* ragdollController) {
-    if (BSPrecisionTimer_GetTimer() - (int64_t)ragdollController->feedbackStartTime > (int64_t)ragdollController->unk368) {
+    if (BSPrecisionTimer_GetTimer() - (int64_t)ragdollController->feedbackStartTime > (int64_t)ragdollController->feedbackDuration) {
         bhkRagdollController_SetRagdollEnabled((char*)ragdollController, false);
         return;
     }

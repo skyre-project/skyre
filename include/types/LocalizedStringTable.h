@@ -18,11 +18,11 @@ struct LocalizedStringTable {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
 
     unsigned char _pad_0[0x8];
-    void* unk08;                              // 08
+    void* stringData;                         // 08  // src: GUESS (confidence: high) (in-memory block of length-prefixed strings read by offset in ResolveID)
     uint32_t unk10;                           // 10  std::uint32_t  // src: SHAPE (gap member: 2 accesses in 1 functions, width from our code; no class evidence)
     uint32_t count;                           // 14  std::uint32_t  // src: GUESS (confidence: medium) +0x14 (old: unk14)
     void* entries;                            // 18  // src: GUESS (confidence: medium) +0x18 (old: unk18)
-    void* unk20;                              // 20
+    void* streamLock;                         // 20  // src: GUESS (confidence: high) (spin lock held while ResolveID seeks and reads the stream)
     uint8_t unk28[8];                         // 28  std::uint8_t [0x8]  // src: SHAPE (embedded object: its address taken at 2 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)
     uint32_t dataSize;                        // 30  std::uint32_t  // src: GUESS (confidence: medium) +0x30 (old: unk30)
     unsigned char _pad_34[0x4];
@@ -33,10 +33,10 @@ struct LocalizedStringTable {
 };
 
 static_assert(sizeof(LocalizedStringTable) == 0x38, "LocalizedStringTable layout");
-static_assert(offsetof(LocalizedStringTable, unk08) == 0x08, "LocalizedStringTable layout");
+static_assert(offsetof(LocalizedStringTable, stringData) == 0x08, "LocalizedStringTable layout");
 static_assert(offsetof(LocalizedStringTable, unk10) == 0x10, "LocalizedStringTable layout");
 static_assert(offsetof(LocalizedStringTable, count) == 0x14, "LocalizedStringTable layout");
 static_assert(offsetof(LocalizedStringTable, entries) == 0x18, "LocalizedStringTable layout");
-static_assert(offsetof(LocalizedStringTable, unk20) == 0x20, "LocalizedStringTable layout");
+static_assert(offsetof(LocalizedStringTable, streamLock) == 0x20, "LocalizedStringTable layout");
 static_assert(offsetof(LocalizedStringTable, unk28) == 0x28, "LocalizedStringTable layout");
 static_assert(offsetof(LocalizedStringTable, dataSize) == 0x30, "LocalizedStringTable layout");

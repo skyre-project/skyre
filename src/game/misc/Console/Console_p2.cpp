@@ -242,7 +242,7 @@ void Console::CalculateConsolePickRefs() {
         BSTArrayHeapAllocator_Deallocate((void**)outArr);
         outArr->unk10 = 0;
     }
-    this->unk48 = 0;
+    this->selectedPickIndex = 0;
 
     TempArray sortedArr;
 

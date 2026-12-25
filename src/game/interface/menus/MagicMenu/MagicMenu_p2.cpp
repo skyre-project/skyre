@@ -452,7 +452,7 @@ void MagicMenu::RebuildAddSpellList() {
         GFxValue_ObjectInterface_PushBack((void**)*(char**)&reloadedItemList->entryList.objectInterface, (char*)reloadedItemList->entryList.value, (char*)*cursor++ + 0x20);
     }
 
-    *(unsigned char*)&reloadedItemList->unk50 = 0;
+    *(unsigned char*)&reloadedItemList->isUpdatePending = 0;
 
     MagicItemList* magicItemList = this->itemList;
     handlerTable = (void**)FxResponseArgs_0_vftable;

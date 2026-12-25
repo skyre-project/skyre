@@ -38,8 +38,8 @@ MovementMessageMovementTypeChange* MovementMessageMovementTypeChange::Construct(
     try {
         this->_refCount = 0;
         *(void**)this = MovementMessageMovementTypeChange_vftable;
-        MovementTypeData_ctor(&this->unk10, firstArg);
-        MovementTypeData_ctor(&this->unk50, secondArg);
+        MovementTypeData_ctor(&this->oldTypeName, firstArg);
+        MovementTypeData_ctor(&this->newTypeName, secondArg);
     } catch (...) {
         throw;
     }
@@ -51,8 +51,8 @@ MovementMessageMovementTypeChange* MovementMessageMovementTypeChange::Construct(
 void MovementMessageMovementTypeChange::Destruct() {
     SKD_FN(1407a73a0);
     *((void**)this) = MovementMessageMovementTypeChange_vftable;
-    BSFixedString_Release(&this->unk50);
-    BSFixedString_Release(&this->unk10);
+    BSFixedString_Release(&this->newTypeName);
+    BSFixedString_Release(&this->oldTypeName);
     MovementMessage_dtor(this);
 }
 
@@ -61,16 +61,16 @@ void MovementMessageMovementTypeChange::Destruct() {
 __int64 MovementMessageMovementTypeChange::Write(__int64 flags /* src: GUESS (low) */) {
     SKD_FN(1407a7480);
     // Helper is WriteFloatBlock; offsets +0x10 and +0x50 have no header members yet.
-    sub_141237aa0(&this->unk10, (void*)flags);
-    return sub_141237aa0(&this->unk50, (void*)flags);
+    sub_141237aa0(&this->oldTypeName, (void*)flags);
+    return sub_141237aa0(&this->newTypeName, (void*)flags);
 }
 
 // sub_1407a74c0  name: MovementMessageMovementTypeChange::Read  // src: LE_MAP (?Read@MovementMessageMovementTypeChange@@UAEXAAVBSPathingStreamRead@@@Z, matched by vtable slot 0x3 of MovementMessageMovementTypeChange)
 // sub_1407a74c0: calls sub_141237b70 on this+0x10, then tail-calls it on this+0x50 with the same second arg.
 long long MovementMessageMovementTypeChange::Read(long long a2) {
     SKD_FN(1407a74c0);
-    sub_141237b70(&this->unk10, (void*)a2);
-    return sub_141237b70(&this->unk50, (void*)a2);
+    sub_141237b70(&this->oldTypeName, (void*)a2);
+    return sub_141237b70(&this->newTypeName, (void*)a2);
 }
 
 // sub_1407a7570  name: MovementMessageMovementTypeChange::`scalar deleting destructor'  // src: LE_MAP (??_GMovementMessageMovementTypeChange@@UAEPAXI@Z, matched by vtable slot 0x0 of MovementMessageMovementTypeChange)
@@ -78,8 +78,8 @@ long long MovementMessageMovementTypeChange::Read(long long a2) {
 MovementMessageMovementTypeChange* MovementMessageMovementTypeChange::DeletingDtor(char flags /* src: GUESS (medium) */) {
     SKD_FN(1407a7570);
     (*(void**)this) = MovementMessageMovementTypeChange_vftable;
-    BSFixedString_Release(&this->unk50);
-    BSFixedString_Release(&this->unk10);
+    BSFixedString_Release(&this->newTypeName);
+    BSFixedString_Release(&this->oldTypeName);
     MovementMessage_dtor(this);  // src: GUESS (low)
     // bit 0 of the flags requests freeing the object itself (size 0x90)
     if ((flags & 1) != 0) {

@@ -153,7 +153,7 @@ CombatAreaReference* CombatAreaReference::Construct_14080ed10(Opaque_14080ed10_o
     this->combatAreaStandardRadius = scale;
     *(void**)self = CombatAreaReference_vftable;
     *(unsigned long long*)&self->refHandle = 0;
-    *(uint32_t*)&this->unk58 = 0;
+    *(uint32_t*)&this->refreshInterval = 0;
     // sub_1402f60c0 is TESObjectREFR::GetHandle; the handle is stored at +0x50.
     this->refHandle = *src->GetHandle(&outVal);
     *(float*)&self->updateTimer = AITimer_fTimer;
@@ -165,7 +165,7 @@ CombatAreaReference* CombatAreaReference::Construct_14080ed10(Opaque_14080ed10_o
 // sub_14080ee90: refresh cached handle fields when the timer threshold elapses, release the ref, reset timer.
 void CombatAreaReference::RefreshCachedReference() {
     SKD_FN(14080ee90);
-    if ((AITimer_fTimer - this->unk54) > this->unk58) {
+    if ((AITimer_fTimer - this->refreshStartTime) > this->refreshInterval) {
         if (this->refHandle) {
             char* h = 0;  // src: GUESS (medium) acquired handle, released by RefGuard
             BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)&this->refHandle, (Struct_14017be10*)&h);
@@ -185,8 +185,8 @@ void CombatAreaReference::RefreshCachedReference() {
                 }
             }
         }
-        this->unk54 = AITimer_fTimer;
-        *(uint32_t*)&this->unk58 = 0x3e800000u;
+        this->refreshStartTime = AITimer_fTimer;
+        *(uint32_t*)&this->refreshInterval = 0x3e800000u;
     }
 }
 
@@ -213,7 +213,7 @@ void CombatAreaReference::SaveGame(BGSSaveGameBuffer* stream /* src: GUESS (medi
         if (((unsigned)(prevCount - 1) & 0x3ffu) == 0)
             ((NiRefObject*)&subObj->unk20)->DeleteThis();
     }
-    AITimer_SaveGame(&this->unk54, stream);
+    AITimer_SaveGame(&this->refreshStartTime, stream);
 }
 
 // sub_14080f0b0  name: CombatAreaReference::LoadGame  // src: LE_MAP (?LoadGame@CombatAreaReference@@UAEXPAVBGSLoadGameBuffer@@@Z, matched by vtable slot 0x4 of CombatAreaReference +1 more)
@@ -248,7 +248,7 @@ void CombatAreaReference::Load(BGSLoadGameBuffer* stream /* src: GUESS (medium) 
         value = BSUntypedPointerHandle_16_10_hNull;
     }
     this->refHandle = value;
-    AITimer_LoadGame(&this->unk54, stream);
+    AITimer_LoadGame(&this->refreshStartTime, stream);
 }
 
 // sub_14080f8f0  name: CombatAreaReference::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of NiRefObject; the LE vtable of the class has the same number of slots and this function there; 480 of 480 other sourced functions in this slot have the name)
@@ -288,7 +288,7 @@ CombatAreaHoldPosition* CombatAreaReference::Construct_14080f690(CombatControlle
     (*(void**)self) = vtbl_141944860;
     self->combatAreaStandardRadius = a4;
     *(uint64_t*)&self->refHandle = 0;
-    *(uint32_t*)&self->unk58 = 0;
+    *(uint32_t*)&self->refreshInterval = 0;
     _ReadWriteBarrier();
 
     (*(void**)self) = vtbl_141944930;

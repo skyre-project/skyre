@@ -24,7 +24,7 @@ static_assert(sizeof(Struct_140940480_v4) == 0x8, "Struct_140940480_v4 layout");
 extern "C" int ItemList_Item_GetFilterFlag(ContainerMenuItemEntry* p);  // 140915090
 
 extern "C" long long sub_140940480(Struct_140940480_a1* visitor /* src: GUESS (medium) */, ContainerMenuItemEntry* containerMenuItemEntry) {
-    ContainerItemEntry* unk08 = containerMenuItemEntry->unk08;
+    ContainerItemEntry* unk08 = containerMenuItemEntry->inventoryEntry;
     Struct_140940480_v4* extraList;
     if (unk08->boundObject != visitor->unk00)
         goto L7;

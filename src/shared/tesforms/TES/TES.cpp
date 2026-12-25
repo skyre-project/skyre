@@ -356,7 +356,7 @@ TES* TES::Construct(void* apPathname /* name src: FO4_PDB */, NiNode* apRoot /* 
     self->deadCount.next = 0;
     self->preloadedAddonNodes = 0;
     self->bloodDecalPreload1 = 0;
-    self->unk170 = 0;
+    self->preloadedForms = 0;
     self->preloadedDefaultModels = 0;
     *(u64*)&self->unk284 = 0;
     ((u16*)&self->particleCacheHead)[2] = 0x100;

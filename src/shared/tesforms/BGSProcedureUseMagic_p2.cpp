@@ -268,10 +268,10 @@ void BGSProcedureUseMagic::ProcessHigh(Struct_1404696e0* ctx /* src: GUESS (high
             goto early_exit;
         }
         Struct_14044bcd0* key = (Struct_14044bcd0*)((char**)ctx->params)[2];
-        BGSAIWorldLocationRefRadius* cond = (BGSAIWorldLocationRefRadius*)data->unk20;
+        BGSAIWorldLocationRefRadius* cond = (BGSAIWorldLocationRefRadius*)data->castLocation;
         if (!cond || !((VBool)vt((char*)cond)[0x90 / 8])((char*)cond)) {
             ((void (*)(char*, char**))vt((char*)this)[0x48 / 8])((char*)this, (char**)ctx);
-            cond = (BGSAIWorldLocationRefRadius*)data->unk20;
+            cond = (BGSAIWorldLocationRefRadius*)data->castLocation;
         }
         if (!cond || !((VBool)vt((char*)cond)[0x90 / 8])((char*)cond)) {
             BGSProcessContext_SetNodeFailed((char*)ctx);
@@ -371,15 +371,15 @@ void BGSProcedureUseMagic::ProcessHigh(Struct_1404696e0* ctx /* src: GUESS (high
         if (((VBoolP)vt((char*)cond)[0x28 / 8])((char*)cond, (char*)actor)) {
             data->unk10 = 3;
         } else {
-            BGSProcedureTravelExecState* aimer = (BGSProcedureTravelExecState*)data->unk30;
+            BGSProcedureTravelExecState* aimer = (BGSProcedureTravelExecState*)data->travelState;
             if (!aimer) {
                 BGSProcedureTravelExecState* obj = nullptr;
                 Opaque_14048f1d0_fac* fac = (Opaque_14048f1d0_fac*)BSTScatterTable_Lookup_5d070(sub_14045adc0(), BGSTypedItem_BGSProcedureTravelExecState_IProcedureTreeExecState_TypeName);
                 if (fac)
                     obj = (BGSProcedureTravelExecState*)((char* (*)(char*))vt((char*)fac)[8 / 8])((char*)fac);
-                data->unk30 = obj;
+                data->travelState = obj;
                 obj->Init(cond);
-                aimer = (BGSProcedureTravelExecState*)data->unk30;
+                aimer = (BGSProcedureTravelExecState*)data->travelState;
             }
             if (aimer)
                 BGSProcedureTravelExecState_Process((char*)aimer, (char*)ctx, 0);

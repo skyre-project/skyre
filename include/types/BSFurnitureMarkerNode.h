@@ -95,7 +95,7 @@ struct BSFurnitureMarkerNode : public NiExtraData {
     // flat union member was: const BSFurnitureMarkerNode_vtbl* vtbl;       // classhdr: vtable access
 
     clib::BV_BSFurnitureMarkerNode_markers markers; // 18  BSTArray<BSFurnitureMarker> (view: our accesses)
-    uint32_t unk28;                           // 28  std::uint32_t
+    uint32_t markerCount;                     // 28  std::uint32_t  // src: GUESS (confidence: high) (Size of the markers array: saved first as the count, checked before using furniture)
     unsigned char _pad_2C[0x4];
 
     // ---- class methods (classhdr.py) ----
@@ -112,4 +112,4 @@ static_assert(offsetof(BSFurnitureMarkerNode, _refCount) == 0x08, "BSFurnitureMa
 static_assert(offsetof(BSFurnitureMarkerNode, unk0C) == 0x0C, "BSFurnitureMarkerNode layout");
 static_assert(offsetof(BSFurnitureMarkerNode, name) == 0x10, "BSFurnitureMarkerNode layout");
 static_assert(offsetof(BSFurnitureMarkerNode, markers) == 0x18, "BSFurnitureMarkerNode layout");
-static_assert(offsetof(BSFurnitureMarkerNode, unk28) == 0x28, "BSFurnitureMarkerNode layout");
+static_assert(offsetof(BSFurnitureMarkerNode, markerCount) == 0x28, "BSFurnitureMarkerNode layout");

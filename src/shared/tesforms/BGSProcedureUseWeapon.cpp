@@ -98,7 +98,7 @@ void BGSProcedureUseWeapon::InitExecState(long long** contextData /* src: GUESS 
 
     char* const targetParameter = BGSProcedureBase_ParameterArray_GetParam((char*)&this->parameters, kTargetParameter, packageData);
     IAITarget* const targets = targetParameter ? (IAITarget*)(targetParameter - 8) : nullptr;  // the parameter is the second base of the list
-    unsigned* const targetHandle = &state->unk2C;
+    unsigned* const targetHandle = &state->targetHandle;
     *targetHandle = CurrentTarget(targets, &user);
     refhandle::ReferencePointer target;
     BSPointerHandleManagerInterface_GetSmartPointer(targetHandle, (char**)&target.object);

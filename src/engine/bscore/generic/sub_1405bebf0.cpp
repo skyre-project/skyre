@@ -10,11 +10,11 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 
 extern "C" _A0xfba8dc38__CollectUsedUniqueIDsFunctor* sub_1405bebf0(_A0xfba8dc38__CollectUsedUniqueIDsFunctor* self /* src: GUESS (high) */, char freeFlags /* src: GUESS (medium) */) {
     // Clear the scrap array only when its head pointer at +0x10 is set.
-    if (*(long long*)&self->unk10) {
-        BSScrapArrayAllocator_Deallocate(&self->unk08[0]);  // src: GUESS (low)
-        self->unk10.size = 0;
+    if (*(long long*)&self->usedUniqueIDs) {
+        BSScrapArrayAllocator_Deallocate(&self->usedUniqueIDsAllocator[0]);  // src: GUESS (low)
+        self->usedUniqueIDs.size = 0;
     }
-    BSTArrayBase_dtor_e0ca0(&self->unk10.size);
+    BSTArrayBase_dtor_e0ca0(&self->usedUniqueIDs.size);
     *(void**)self = MagicTarget_ForEachActiveEffectVisitor_vftable;
     // Bit 0 requests freeing the 0x28-byte object.
     if (freeFlags & 1)

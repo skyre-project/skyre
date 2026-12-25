@@ -68,8 +68,8 @@ char* BSFaceGenDB__TRI__TriData::TriData(FutBinaryFileC* src /* src: GUESS (medi
     BSFaceGenDB__TRI__TriData* self /* src: GUESS (medium) */ = this;
     Struct_140428120_sharedRef* sharedRef = 0;  // src: GUESS (low)
     self->unk00 = 0;
-    char* strData = (char*)&src->unk08;  // src: GUESS (medium)
-    if (*(unsigned long long*)&src->unk20 >= 0x10)
+    char* strData = (char*)&src->fileName;  // src: GUESS (medium)
+    if (*(unsigned long long*)&src->fileNameCapacity >= 0x10)
         strData = *(char**)strData;
     BSFixedString_ctor_b0f90(&self->unk08, strData);  // src: GUESS (low)
     BSTArrayHeapAllocator_ctor(&self->data);  // src: GUESS (low)

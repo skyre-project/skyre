@@ -189,11 +189,11 @@ __forceinline void RenderFrozenWorld(Main* self) {
         const TagScope tag(0x46);
         if (((TESObjectREFR*)g_pPlayer)->parentCell && PlayersModel()) {
             const unsigned kFrozenPicture = 14;  // a render target
-            self->unk1D8 = 1;
+            self->isDrawingFrozenWorld = 1;
             Main_DrawWorld(self, kFrozenPicture, 0, 0);
             isDrawn = true;
             hasPicture = 1;
-            self->unk1D8 = 0;
+            self->isDrawingFrozenWorld = 0;
         }
     }
     if (hasPicture) {

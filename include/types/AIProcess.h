@@ -88,7 +88,7 @@ struct AIProcess {
     uint32_t target;                          // 114  RefHandle
     uint32_t arrestTarget;                    // 118  RefHandle
     unsigned char _pad_11C[0x4];
-    uint64_t unk120;                          // 120  std::uint64_t
+    uint64_t targetFormList;                  // 120  std::uint64_t  // src: GUESS (confidence: high) (form list kept for a package target and stepped through by index)
     uint64_t topicToSay;                      // 128  std::uint64_t  // src: COMMUNITY +0x128 (old: unk128)
     uint32_t unk130;                          // 130  std::uint32_t
     uint16_t formListNumb;                    // 134  std::uint16_t  // src: FO4_PDB +0x134 (old: unk134)
@@ -622,7 +622,7 @@ static_assert(offsetof(AIProcess, combatDelayTimer) == 0x108, "AIProcess layout"
 static_assert(offsetof(AIProcess, followTarget) == 0x110, "AIProcess layout");
 static_assert(offsetof(AIProcess, target) == 0x114, "AIProcess layout");
 static_assert(offsetof(AIProcess, arrestTarget) == 0x118, "AIProcess layout");
-static_assert(offsetof(AIProcess, unk120) == 0x120, "AIProcess layout");
+static_assert(offsetof(AIProcess, targetFormList) == 0x120, "AIProcess layout");
 static_assert(offsetof(AIProcess, topicToSay) == 0x128, "AIProcess layout");
 static_assert(offsetof(AIProcess, unk130) == 0x130, "AIProcess layout");
 static_assert(offsetof(AIProcess, formListNumb) == 0x134, "AIProcess layout");

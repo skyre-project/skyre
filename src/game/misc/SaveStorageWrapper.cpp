@@ -64,7 +64,7 @@ SaveStorageWrapper* SaveStorageWrapper::Construct(char* src /* src: GUESS (mediu
     this->_refCount = 0;
     this->swapBytes = false;
     SaveBufferedWriter* ownedSlot = (SaveBufferedWriter*)&this->streamBuffer;  // src: GUESS (medium) field at +0x10 holds the owned block
-    *(void**)&ownedSlot->unk00 = 0;
+    *(void**)&ownedSlot->bufferSize = 0;
     this->useStreamBuffer = 0;
     *(void**)this = SaveStorageWrapper_vftable;
     *(void**)&this->file = src;
@@ -87,15 +87,15 @@ SaveStorageWrapper* SaveStorageWrapper::Construct(char* src /* src: GUESS (mediu
     resultBlock = newBlock;
     if ((char**)&selfSlot != (char**)ownedSlot) {
         resultBlock = 0;
-        Struct_14063a310_oldBlock* oldBlock = (Struct_14063a310_oldBlock*)ownedSlot->unk00;  // src: GUESS (medium) previous owned block, released below
-        *(void**)&ownedSlot->unk00 = newBlock;
+        Struct_14063a310_oldBlock* oldBlock = (Struct_14063a310_oldBlock*)ownedSlot->bufferSize;  // src: GUESS (medium) previous owned block, released below
+        *(void**)&ownedSlot->bufferSize = newBlock;
         newBlock = 0;
         if (oldBlock) {
             MemoryManager_AutoScrapBuffer_dtor(&oldBlock->unk08);
             ((void (*)(void*, unsigned long long))operator_delete_sized)(oldBlock, 0x18);  // retail frees (p, size); this was sub_1415a743c() with no arguments
         }
     }
-    this->useStreamBuffer = ((char*)ownedSlot->unk00 != 0);
+    this->useStreamBuffer = ((char*)ownedSlot->bufferSize != 0);
     if (newBlock) {
         MemoryManager_AutoScrapBuffer_dtor(&newBlock->unk08);
         ((void (*)(void*, unsigned long long))operator_delete_sized)(newBlock, 0x18);  // retail frees (p, size); this was sub_1415a743c() with no arguments
@@ -134,7 +134,7 @@ uint32_t SaveStorageWrapper::Write(unsigned int numBytes /* src: GUESS (high) */
         if (errorCode == 0) {
             SaveBufferedWriter* sinkBuf = (SaveBufferedWriter*)(this->streamBuffer);  // src: GUESS (medium)
             crt_memcpy_s_0c240(sinkBuf->cursor,
-                               (unsigned long long)sinkBuf->buffer - (unsigned long long)sinkBuf->cursor + sinkBuf->unk00,
+                               (unsigned long long)sinkBuf->buffer - (unsigned long long)sinkBuf->cursor + sinkBuf->bufferSize,
                                bytes,
                                count);
             *(unsigned long long*)&sinkBuf->cursor += count;

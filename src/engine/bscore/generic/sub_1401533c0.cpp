@@ -10,7 +10,7 @@ extern "C" void sub_1401d1790(TESModelDB__TESQueuedHandles* self /* src: GUESS (
 
 extern "C" void sub_1401533c0(_A0x569cf5d7__PreloadModelsVisitor* self /* src: GUESS (medium) */, TESModel* obj /* src: GUESS (medium) */) {
     if (obj) {
-        BSAutoQueuedResourceCollection* child = (BSAutoQueuedResourceCollection*)self->unk08;  // src: GUESS (medium) field at +8 is passed to sub_140152160
+        BSAutoQueuedResourceCollection* child = (BSAutoQueuedResourceCollection*)self->queuedResources;  // src: GUESS (medium) field at +8 is passed to sub_140152160
         int record[3];  // src: GUESS (medium) {0, 3, 0x1010001} passed by pointer to sub_1401d1790
         record[0] = 0;
         record[1] = 3;

@@ -49,10 +49,10 @@ MotionGestureEvent* MotionGestureEvent::Construct(char* src /* src: GUESS (mediu
         this->device = ((Struct_140cfb230_src*)src)->unk08;
         this->idCode = ((Struct_140cfb230_src*)src)->unk20;
         this->unk28 = ((Struct_140cfb230_src*)src)->unk28;
-        this->unk2C = ((Struct_140cfb230_src*)src)->unk2C;
-        *(unsigned char*)&this->unk30 = ((Struct_140cfb230_src*)src)->unk30;
+        this->hand = ((Struct_140cfb230_src*)src)->unk2C;
+        *(unsigned char*)&this->isPressed = ((Struct_140cfb230_src*)src)->unk30;
         BSFixedString_assign_b11e0(&this->userEvent, src + 0x18);  // BSFixedString::operator= on userEvent
-        this->unk34 = ((Struct_140cfb230_src*)src)->unk34;
+        this->acceleration = ((Struct_140cfb230_src*)src)->unk34;
     } catch (...) {
         throw;
     }

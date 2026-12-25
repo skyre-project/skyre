@@ -300,10 +300,10 @@ unsigned AnimationFileManagerSingleton::Shutdown() {
     if (bShouldProcessRequests_Animation) {
         char* lockB = (char*)&this->lockA;  // src: GUESS (medium) second spin lock at +0x0C
         BSRecursiveLock_Lock((unsigned*)lockB, 0);
-        long long* slot = (long long*)&this->unk80;  // src: GUESS (medium) shared slot at +0x80
+        long long* slot = (long long*)&this->activeRequest;  // src: GUESS (medium) shared slot at +0x80
         if (*slot) {
             if (sub_140be9b10((char*)*slot)) {
-                BSTArray_AppendRefcounted((long long*)&this->unk88, slot);
+                BSTArray_AppendRefcounted((long long*)&this->completedRequests, slot);
                 long long loaded = *slot;  // src: GUESS (medium) value taken out of the slot
                 if (loaded) {
                     *slot = 0;
@@ -311,13 +311,13 @@ unsigned AnimationFileManagerSingleton::Shutdown() {
                 }
             }
         }
-        long long srcSlot = (long long)(&this->unk88);  // src: GUESS (medium) address passed as source
-        AnimationFileManagerSingleton_RemoveReleasedEntries((char*)&this->unk68, &srcSlot);
+        long long srcSlot = (long long)(&this->completedRequests);  // src: GUESS (medium) address passed as source
+        AnimationFileManagerSingleton_RemoveReleasedEntries((char*)&this->requestQueue, &srcSlot);
         OutPair out;  // src: GUESS (medium) result of sub_140beba00
         out.p = nullptr;
         volatile long* outRef = nullptr;  // src: GUESS (medium) reference to release at the end
         if (!*slot) {
-            bool ok = sub_140beba00((char*)&this->unk68, &out);  // src: GUESS (medium) success flag from lookup
+            bool ok = sub_140beba00((char*)&this->requestQueue, &out);  // src: GUESS (medium) success flag from lookup
             outRef = out.p;
             if (ok) {
                 volatile long* oldRef = (volatile long*)*slot;  // src: GUESS (medium) previous slot value
@@ -476,9 +476,9 @@ void AnimationFileManagerSingleton::CleanUpBindingForIndexImpl(char** context /*
 AnimationFileManagerSingleton* AnimationFileManagerSingleton::DeletingDtor(char deleteFlag /* src: GUESS (medium) */) {
     SKD_FN(140beb220);
     (*(void**)this) = AnimationFileManagerSingleton_vftable;
-    sub_140beafd0((char*)&this->unk88);
-    sub_140bebc80((char*)this->unk80);
-    sub_140beae10((char*)&this->unk68);
+    sub_140beafd0((char*)&this->completedRequests);
+    sub_140bebc80((char*)this->activeRequest);
+    sub_140beae10((char*)&this->requestQueue);
     AnimationFileManagerSingleton_ReleaseAllEntries((char*)&this->loadedAnimations);
     if (this->queuedAnimations.data) {
         BSTArrayHeapAllocator_Deallocate((void**)&this->queuedAnimations);

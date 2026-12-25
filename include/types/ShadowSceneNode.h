@@ -136,7 +136,7 @@ struct ShadowSceneNode : public NiNode {
     clib::BSTArray<BSLight*> activeShadowLights; // 148  BSTArray<NiPointer<BSLight>>
     clib::BSTArray<BSLight*> lightQueueAdd;   // 160  BSTArray<NiPointer<BSLight>>
     clib::BSTArray<BSLight*> lightQueueRemove; // 178  BSTArray<NiPointer<BSLight>>
-    clib::BSTArray<BSLight*> unk190;          // 190  BSTArray<NiPointer<BSLight>>
+    clib::BSTArray<BSLight*> lightQueueUpdate; // 190  BSTArray<NiPointer<BSLight>>  // src: GUESS (confidence: medium) (QueueLight pushes known lights here; ProcessQueuedLights updates each of them)
     clib::BSSpinLock lightQueueLock;          // 1A8  mutable BSSpinLock
     clib::BSTArray<NiAVObject*> litGeometry;  // 1B0  BSTArray<NiPointer<NiAVObject>>
     clib::BSTArray<NiAVObject*> objectList1;  // 1C8  BSTArray<NiPointer<NiAVObject>>
@@ -272,7 +272,7 @@ static_assert(offsetof(ShadowSceneNode, activeLights) == 0x130, "ShadowSceneNode
 static_assert(offsetof(ShadowSceneNode, activeShadowLights) == 0x148, "ShadowSceneNode layout");
 static_assert(offsetof(ShadowSceneNode, lightQueueAdd) == 0x160, "ShadowSceneNode layout");
 static_assert(offsetof(ShadowSceneNode, lightQueueRemove) == 0x178, "ShadowSceneNode layout");
-static_assert(offsetof(ShadowSceneNode, unk190) == 0x190, "ShadowSceneNode layout");
+static_assert(offsetof(ShadowSceneNode, lightQueueUpdate) == 0x190, "ShadowSceneNode layout");
 static_assert(offsetof(ShadowSceneNode, lightQueueLock) == 0x1A8, "ShadowSceneNode layout");
 static_assert(offsetof(ShadowSceneNode, litGeometry) == 0x1B0, "ShadowSceneNode layout");
 static_assert(offsetof(ShadowSceneNode, objectList1) == 0x1C8, "ShadowSceneNode layout");

@@ -101,7 +101,7 @@ void TESObjectREFR::CreateLoadedData() {
             *slot = 0;
             RelRef8((char*)held);
         }
-        slot = &this->loadedData->unk70;
+        slot = &this->loadedData->triggerPhantom;
         held = (Opaque_1402f6480_held*)*slot;
         if (held) {
             *slot = 0;

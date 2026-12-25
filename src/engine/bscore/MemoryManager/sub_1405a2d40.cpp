@@ -41,7 +41,7 @@ extern "C" int sub_1405a2d40(JPEGDecoder* self /* src: GUESS (low) */) {
     self->huffmanTableEnd = 0;
     self->outputBuffer = 0;
     self->outputBufferEnd = 0;
-    self->unk475C = 0;
+    self->mcusPerRestart = 0;
 
     if (!self->ReadHeader(0))
         return 0;
@@ -56,8 +56,8 @@ extern "C" int sub_1405a2d40(JPEGDecoder* self /* src: GUESS (low) */) {
             if (self->hasFrameHeader == 0xFF) {
                 while (true) {
                     JpegInputStream* stream = (JpegInputStream*)self->vtable;  // src: GUESS (medium)
-                    if (stream->unk10 != nullptr) {
-                        if ((((int (*)(void*))stream->unk20))(stream->unk28) != 0) {
+                    if (stream->readCallback != nullptr) {
+                        if ((((int (*)(void*))stream->eofCallback))(stream->unk28) != 0) {
                             if (stream->bufferPos == 0)
                                 goto next_marker;
                             if ((uintptr_t)stream->buffer >= (uintptr_t)stream->source)
@@ -76,7 +76,7 @@ extern "C" int sub_1405a2d40(JPEGDecoder* self /* src: GUESS (low) */) {
                     } else if (stream2->bufferPos != 0) {
                         // refill the input buffer from the source
                         unsigned char* buf = (unsigned char*)&stream2->unk38;  // src: GUESS (medium)
-                        int n = (((int (*)(void*, void*, unsigned int))stream2->unk10))(  // src: GUESS (medium)
+                        int n = (((int (*)(void*, void*, unsigned int))stream2->readCallback))(  // src: GUESS (medium)
                             stream2->unk28, buf, stream2->unk34);
                         stream2->buffer = buf;
                         if (n != 0) {

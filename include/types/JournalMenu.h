@@ -58,8 +58,8 @@ struct JournalMenu : public IMenu, public MenuEventHandler, public BSTEventSinkT
     clib::BV_JournalMenu_statsTab statsTab;   // 80  Journal_StatsTab (view: our accesses)
     clib::BV_JournalMenu_systemTab systemTab; // 98  Journal_SystemTab (view: our accesses)
     uint64_t unkD0;                           // D0  std::uint64_t
-    uint64_t unkD8;                           // D8  std::uint64_t
-    uint8_t unkE0;                            // E0  std::uint8_t
+    uint64_t previousShortRepeatRate;         // D8  std::uint64_t  // src: GUESS (confidence: high) (filled from menu controls before journal repeat rates are set; restored on close)
+    uint8_t isClosing;                        // E0  std::uint8_t  // src: GUESS (confidence: medium) (set once CloseMenu has posted the close; then neither close path runs again)
     unsigned char _pad_E1[0x7];
 
     // ---- class methods (classhdr.py) ----
@@ -100,5 +100,5 @@ static_assert(offsetof(JournalMenu, questsTab) == 0x48, "JournalMenu layout");
 static_assert(offsetof(JournalMenu, statsTab) == 0x80, "JournalMenu layout");
 static_assert(offsetof(JournalMenu, systemTab) == 0x98, "JournalMenu layout");
 static_assert(offsetof(JournalMenu, unkD0) == 0xD0, "JournalMenu layout");
-static_assert(offsetof(JournalMenu, unkD8) == 0xD8, "JournalMenu layout");
-static_assert(offsetof(JournalMenu, unkE0) == 0xE0, "JournalMenu layout");
+static_assert(offsetof(JournalMenu, previousShortRepeatRate) == 0xD8, "JournalMenu layout");
+static_assert(offsetof(JournalMenu, isClosing) == 0xE0, "JournalMenu layout");

@@ -478,8 +478,8 @@ extern "C" unsigned char sub_1414a5420(BSScript__CompiledScriptLoader* self, Com
                             Log((char*)self, bufDupEmpty, 2);
                         } else {
                             sawEmpty = 1;
-                            out->unk190 += inst.t.cap - inst.t.freeCnt;
-                            SwapTab(&inst.t, (clib::BSTScatterTableBody*)&out->unk138);
+                            out->functionCount += inst.t.cap - inst.t.freeCnt;
+                            SwapTab(&inst.t, (clib::BSTScatterTableBody*)&out->statelessFunctions);
                             SwapTab(&glob.t, (clib::BSTScatterTableBody*)&out->unk108);
                         }
                     } else {
@@ -518,7 +518,7 @@ extern "C" unsigned char sub_1414a5420(BSScript__CompiledScriptLoader* self, Com
                                 st = 0;
                             }
                             stSlot = st;
-                            out->unk190 += inst.t.cap - inst.t.freeCnt;
+                            out->functionCount += inst.t.cap - inst.t.freeCnt;
                             SwapTab(&inst.t, (clib::BSTScatterTableBody*)&st->unk08);
                             BSTScatterTable_Insert_a7900(&states, &sname, &stSlot, &d5);
                         }
@@ -530,7 +530,7 @@ extern "C" unsigned char sub_1414a5420(BSScript__CompiledScriptLoader* self, Com
             } while (ok);
         }
     }
-    SwapTab(&states.t, (clib::BSTScatterTableBody*)&out->unk168);
+    SwapTab(&states.t, (clib::BSTScatterTableBody*)&out->namedStates);
     if (ok) {
         if (!sawEmpty) {
             crt_sprintf_s_18990(bufNoEmpty, 0x400, str_ObjectSMustHaveAtLeastTheEmptyState, (const char*)out->states);

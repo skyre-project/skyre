@@ -73,8 +73,8 @@ unsigned AnimationFileManagerSingleton::FlushPendingRequests() {
     *slot = 0x3a;
     {
         Guard lk((Lock*)&this->lockA);  // src: GUESS (medium) RAII lock guard on lockA
-        void*& pend = this->unk80;  // src: GUESS (medium) pending task pointer
-        if (pend && sub_140bea050(pend)) BSTArray_AppendRefcounted(&this->unk88, &this->unk80);
+        void*& pend = this->activeRequest;  // src: GUESS (medium) pending task pointer
+        if (pend && sub_140bea050(pend)) BSTArray_AppendRefcounted(&this->completedRequests, &this->activeRequest);
         Opaque_140be7b60_pendingObj* pendingObj = (Opaque_140be7b60_pendingObj*)pend;  // src: GUESS (medium) copy of pending task
         if (pendingObj) {
             pend = 0;
@@ -82,9 +82,9 @@ unsigned AnimationFileManagerSingleton::FlushPendingRequests() {
         }
         {
             Holder h;  // src: GUESS (medium) holds ref on the last popped object
-            unsigned& cnt = this->unk68.size;  // src: GUESS (high) heap entry count
+            unsigned& cnt = this->requestQueue.size;  // src: GUESS (high) heap entry count
             while (cnt) {
-                Item* heap = (Item*)this->unk68.data;  // src: GUESS (medium) heap base
+                Item* heap = (Item*)this->requestQueue.data;  // src: GUESS (medium) heap base
                 unsigned key = heap->key;  // src: GUESS (medium) entry key
                 (void)key;
                 volatile long* objPtr = heap->obj;  // src: GUESS (medium) entry object
@@ -96,26 +96,26 @@ unsigned AnimationFileManagerSingleton::FlushPendingRequests() {
                 }
                 unsigned n = cnt;  // src: GUESS (medium) entry count snapshot
                 if (!n) break;
-                Item* arr = (Item*)this->unk68.data;  // src: GUESS (medium) heap base
+                Item* arr = (Item*)this->requestQueue.data;  // src: GUESS (medium) heap base
                 if (n == 1) {
                     sub_140bebc80((void*)arr->obj);
-                    BSTArrayBase_MoveItems(&cnt, this->unk68.data, 0, cnt, 0, 0x10);
+                    BSTArrayBase_MoveItems(&cnt, this->requestQueue.data, 0, cnt, 0, 0x10);
                     --cnt;
                 } else {
                     char src[0x50];  // src: GUESS (low) scratch buffer for heap sift
                     MemSwapViaTemp(arr, arr + (n - 1), src, 0x10);
-                    sub_140bebc80((void*)((Item*)this->unk68.data)[cnt - 1].obj);
+                    sub_140bebc80((void*)((Item*)this->requestQueue.data)[cnt - 1].obj);
                     --cnt;
-                    SiftDownHeapElement(&this->unk68, 0);
+                    SiftDownHeapElement(&this->requestQueue, 0);
                 }
                 if (h.p && sub_140bea050((void*)h.p)) {
                     unsigned idx;  // src: GUESS (medium) retry-array slot index
                     {
-                        HeapAllocFunctor f(&this->unk88);  // src: GUESS (medium) allocator for retry array
-                        idx = BSTArrayBase_AddUninitialized(&this->unk88.size, &f, this->unk88.capacity, 8);
+                        HeapAllocFunctor f(&this->completedRequests);  // src: GUESS (medium) allocator for retry array
+                        idx = BSTArrayBase_AddUninitialized(&this->completedRequests.size, &f, this->completedRequests.capacity, 8);
                     }
                     if (idx != 0xFFFFFFFFu) {
-                        ((volatile long**)this->unk88.data)[idx] = h.p;
+                        ((volatile long**)this->completedRequests.data)[idx] = h.p;
                         _InterlockedIncrement(h.p);
                     }
                 }

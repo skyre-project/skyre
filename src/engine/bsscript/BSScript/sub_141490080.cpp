@@ -39,7 +39,7 @@ extern "C" unsigned char sub_141490080(Struct_141490200* pool /* src: GUESS (med
             node = (BSScriptPoolEntry*)alloc_140ce3f70((char*)pool, (char*)0x80);
             pool->unk0C += 6;
         }
-        node->unk68 = 0;
+        node->keyCount = 0;
         pool->unk10 = node;
         node->next = 0;
     }
@@ -58,7 +58,7 @@ extern "C" unsigned char sub_141490080(Struct_141490200* pool /* src: GUESS (med
             node2 = (BSScriptPoolEntry*)alloc_140ce3f70((char*)pool, (char*)0x80);
             pool->unk0C += 6;
         }
-        node2->unk68 = 1;
+        node2->keyCount = 1;
         *(void**)&node2->next = head;
         node2->unk00 = outFirst;
         node2->unk38 = outSecond;

@@ -13,9 +13,9 @@ extern "C" char DAT_141805898[];
 extern "C" ArmorRatingVisitor* sub_14073ab10(ArmorRatingVisitor* self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
     if (self->armors.unk08) {
         BSScrapArrayAllocator_Deallocate(&self->armors);
-        self->unk38 = 0;
+        self->armorCount = 0;
     }
-    BSTArrayBase_dtor_e0ca0(&self->unk38);
+    BSTArrayBase_dtor_e0ca0(&self->armorCount);
     *(void**)self = InventoryChanges_IItemChangeVisitor_vftable;
     if ((flags & 1) != 0)
         operator_delete_sized(self, 0x40);

@@ -54,7 +54,7 @@ LABEL_9:
     bool done;  // src: GUESS (medium) (callee's completion flag)
     do {
         done = sub_1411c9c90(self);
-        if (self->unk1F0) {
+        if (self->isOnTaskletThread) {
             if (++pollCount == 0x32) {
                 pollCount = 0;
                 Sleep(1u);

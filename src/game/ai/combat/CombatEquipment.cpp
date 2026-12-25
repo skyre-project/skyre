@@ -150,17 +150,17 @@ void CombatEquipment::SaveGame(BGSSaveGameBuffer* stream /* src: GUESS (medium) 
         elemOffset = 0;
         // Each element is an 8-byte pointer; save every one in order.
         do {
-            CombatObject_Save(stream, *(VObj**)(elemOffset + record->unk00));
+            CombatObject_Save(stream, *(VObj**)(elemOffset + record->items));
             elemOffset += 8;
             --count;
         } while (count);
     }
     // Five fixed 4-byte fields follow the pointer array.
-    ((Fn5)BGSSaveGameBuffer_SaveDataEndian)((char*)stream, &record->unk18, 4u, 4u, 0u);
-    ((Fn5)BGSSaveGameBuffer_SaveDataEndian)((char*)stream, &record->unk1C, 4u, 4u, 0u);
-    ((Fn5)BGSSaveGameBuffer_SaveDataEndian)((char*)stream, &record->unk20, 4u, 4u, 0u);
-    ((Fn5)BGSSaveGameBuffer_SaveDataEndian)((char*)stream, &record->unk24, 4u, 4u, 0u);
-    ((Fn5)BGSSaveGameBuffer_SaveDataEndian)((char*)stream, &record->unk28, 4u, 4u, 0u);
+    ((Fn5)BGSSaveGameBuffer_SaveDataEndian)((char*)stream, &record->slotMask, 4u, 4u, 0u);
+    ((Fn5)BGSSaveGameBuffer_SaveDataEndian)((char*)stream, &record->totalItemScore, 4u, 4u, 0u);
+    ((Fn5)BGSSaveGameBuffer_SaveDataEndian)((char*)stream, &record->maxRange, 4u, 4u, 0u);
+    ((Fn5)BGSSaveGameBuffer_SaveDataEndian)((char*)stream, &record->optimalRange, 4u, 4u, 0u);
+    ((Fn5)BGSSaveGameBuffer_SaveDataEndian)((char*)stream, &record->requiredRange, 4u, 4u, 0u);
 }
 
 // sub_140823820  name: CombatEquipment::LoadGame  // src: FO4_PDB (CombatEquipment::LoadGame, loose hash (mnemonics + operand kinds), unique on both sides)
@@ -172,7 +172,7 @@ void CombatEquipment::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer /* name src: 
     BSTArray_SetSize_2c870(self, count);
     unsigned i = 0;  // src: GUESS (medium) loop index over entries
     while (i < count) {
-        Struct_140823820_slot* slot = (Struct_140823820_slot*)(((void**)self->unk00) + i);  // src: GUESS (medium) entry slot in the array
+        Struct_140823820_slot* slot = (Struct_140823820_slot*)(((void**)self->items) + i);  // src: GUESS (medium) entry slot in the array
         CombatProjectileAimController* newRef = sub_140855090(apLoadGameBuffer);  // src: GUESS (medium) freshly read object pointer
         NiRefObject* oldRef = (NiRefObject*)slot->unk00;  // src: GUESS (medium) previously held object
         if (slot->unk00 != (void*)newRef) {
@@ -193,11 +193,11 @@ void CombatEquipment::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer /* name src: 
         i++;
     }
     // BGSLoadGameBuffer::LoadDataEndian for the five trailing fields
-    apLoadGameBuffer->LoadDataEndian(&self->unk18, 4);
-    apLoadGameBuffer->LoadDataEndian(&self->unk1C, 4);
-    apLoadGameBuffer->LoadDataEndian(&self->unk20, 4);
-    apLoadGameBuffer->LoadDataEndian(&self->unk24, 4);
-    apLoadGameBuffer->LoadDataEndian(&self->unk28, 4);
+    apLoadGameBuffer->LoadDataEndian(&self->slotMask, 4);
+    apLoadGameBuffer->LoadDataEndian(&self->totalItemScore, 4);
+    apLoadGameBuffer->LoadDataEndian(&self->maxRange, 4);
+    apLoadGameBuffer->LoadDataEndian(&self->optimalRange, 4);
+    apLoadGameBuffer->LoadDataEndian(&self->requiredRange, 4);
 }
 
 // sub_140823470  name: CombatEquipment::RemoveItems  // src: FO4_PDB (?RemoveItems@CombatEquipment@@QEAAXG@Z, best candidate within its source file (tools: small pool), confidence: low: score 7.6, 5.3 above the next one)

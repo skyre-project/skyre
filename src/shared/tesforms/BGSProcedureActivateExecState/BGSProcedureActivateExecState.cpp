@@ -549,7 +549,7 @@ void BGSProcedureActivateExecState::SaveGame(BGSSaveGameBuffer* buf /* src: GUES
         refr = this->location;
         ((IAIWorldLocation*)refr)->SaveGame(buf);
     }
-    buf->SaveDataEndian(&this->unk28, 4);
+    buf->SaveDataEndian(&this->remainingActivateCount, 4);
     buf->SaveDataEndian(&this->activateAnimTimer, 4);
     buf->SaveDataEndian(&this->activateAnim, 1);
     buf->SaveDataEndian(&this->locationIsExactForFurniture, 1);
@@ -613,7 +613,7 @@ void BGSProcedureActivateExecState::LoadGame(BGSLoadGameBuffer* stream /* src: G
         *(void**)&this->location = factoryObj;
     }
 
-    stream->LoadDataEndian(&this->unk28, 4);
+    stream->LoadDataEndian(&this->remainingActivateCount, 4);
     stream->LoadDataEndian(&this->activateAnimTimer, 4);
     stream->LoadDataEndian(&this->activateAnim, 1);
     stream->LoadDataEndian(&this->locationIsExactForFurniture, 1);
@@ -656,7 +656,7 @@ void BGSProcedureActivateExecState::ProcessHigh(char** ctx) {
         fl74 = (pa->packData.packFlags >> 2) & 1;
         fl70 = (pb->stateId >> 0xd) & 1;
     }
-    if (this->unk28 <= 0) {
+    if (this->remainingActivateCount <= 0) {
         BGSProcessContext_SetNodeSucceeded((char*)ctx);
         return;
     }
@@ -1120,7 +1120,7 @@ L_10df: {
         } else {
             have = (short)ExtraDataList_GetCount_648f0((BaseExtraList*)&((TESObjectREFR*)f.target)->extraList);
         }
-        cnt = this->unk28;
+        cnt = this->remainingActivateCount;
         if (have < cnt) cnt = have;
         if (!f.target) goto L_126e;
         TESObjectREFR_ActivateRef(f.target, (char*)actor, 1, *(char**)&this->activateObject, cnt, false);
@@ -1138,7 +1138,7 @@ L_1291:
         if (((kind - 3) & 0xfffffffbu) != 0) goto L_1585;
         AIProcess_SetTargetActivated((Actor*)proc, 1);
         BGSProcessContext_SetNodeSucceeded((char*)ctx);
-        --this->unk28;
+        --this->remainingActivateCount;
         goto L_13e3;
     }
     {
@@ -1146,7 +1146,7 @@ L_1291:
         Struct_14045f920_tA* tA = (Struct_14045f920_tA*)((((TESObjectREFR*)t)->formType == 0x3e) ? t : 0);
         if ((char*)actor == (char*)tA) {
             if (!((int (*)(char*))((const IAITarget_vtbl*)(vtab(*(char**)&this->activateItem)))->IsValidTarget)(*(char**)&this->activateItem)) {  // class: GUESS (confidence: medium) (read, not recorded)
-                --this->unk28;
+                --this->remainingActivateCount;
                 AIProcess_SetTargetActivated((Actor*)proc, 1);
                 BGSProcedureActivateExecState_AdvanceToNextTargetOrSetProcedureComplete(((char*)this), ctx);
                 goto L_13e3;
@@ -1159,7 +1159,7 @@ L_1291:
             }
         }
         TESFurniture* owner = (TESFurniture*)*(char**)&this->activateObject;
-        if (owner) cnt = this->unk28;
+        if (owner) cnt = this->remainingActivateCount;
         if (TESObjectREFR_ActivateRef(f.target, (char*)actor, 1, (char*)owner, cnt, false)) BGSProcessContext_SetNodeSucceeded((char*)ctx);
         goto L_13e3;
     }
@@ -1187,7 +1187,7 @@ L_1388:
         } else {
             have = (short)ExtraDataList_GetCount_648f0((BaseExtraList*)&((TESObjectREFR*)f.target)->extraList);
         }
-        cnt = this->unk28;
+        cnt = this->remainingActivateCount;
         if (have < cnt) cnt = have;
         if (!f.target) goto L_126e;
         if ((char*)actor == f.target) {
@@ -1221,7 +1221,7 @@ L_1388:
     }
 
 L_1260:
-    this->unk28 -= cnt;
+    this->remainingActivateCount -= cnt;
     AIProcess_SetTargetActivated((Actor*)proc, 1);
 L_126e:
     BGSProcedureActivateExecState_AdvanceToNextTargetOrSetProcedureComplete(((char*)this), ctx);
@@ -1264,10 +1264,10 @@ Outcome ActivateActor(BGSProcedureActivateExecState* state, Actor* actor, AIProc
                       bool isDead, int count) {
     BGSPackageDataRef* const packageTarget = state->activateItem;
     if (target == actor && ((int (*)(void*))(*(const BGSPackageDataRef_vtbl**)packageTarget)->vf6)(packageTarget) == 0) {  // class: GUESS (confidence: medium) (read, not recorded)
-        const int left = state->unk28 - count;
-        state->unk28 = left < 0 ? 0 : left;
+        const int left = state->remainingActivateCount - count;
+        state->remainingActivateCount = left < 0 ? 0 : left;
         AIProcess_SetTargetActivated((Actor*)process, true);
-        return AfterActivation(state->unk28);
+        return AfterActivation(state->remainingActivateCount);
     }
     PlayerCharacter* const& player = *(PlayerCharacter**)&g_pPlayer;
     const unsigned char kBeingWoken = 1 << 1;  // src: GUESS (low)
@@ -1276,7 +1276,7 @@ Outcome ActivateActor(BGSProcedureActivateExecState* state, Actor* actor, AIProc
     } else if (base != state->activateObject) {
         if (isDead) {
             target->ActivateRef((char*)actor, true, (long long)state->activateObject, count, false);
-            state->unk28 -= count;
+            state->remainingActivateCount -= count;
         }
     } else if (target != player) {
         return Outcome::kNextTarget;
@@ -1297,18 +1297,18 @@ Outcome ActivateThing(BGSProcedureActivateExecState* state, Actor* actor, TESObj
         SitDown(actor, target);
     else
         target->ActivateRef((char*)actor, true, (long long)state->activateObject, count, false);
-    state->unk28 -= count;
-    int left = state->unk28;
+    state->remainingActivateCount -= count;
+    int left = state->remainingActivateCount;
     if (actor->currentProcess) {
         AIProcess_SetTargetActivated((Actor*)actor->currentProcess, true);
-        left = state->unk28;
+        left = state->remainingActivateCount;
     }
     return AfterActivation(left);
 }
 
 Outcome Activate(BGSProcedureActivateExecState* state, Actor* actor, AIProcess* process, TESObjectREFR* target) {
     const int available = CountAt(target, state->activateObject);
-    const int wanted = state->unk28;
+    const int wanted = state->remainingActivateCount;
     const int count = available < wanted ? available : wanted;
     const TESBoundObject* const base = target->data.objectReference;
     const bool isDead = target->IsDead(false);
@@ -1347,7 +1347,7 @@ void BGSProcedureActivateExecState::ProcessLow(long long** contextPointer /* src
     SKD_FN(140460f40);
     const TargetContext* const context = *(const TargetContext**)contextPointer;
     AIProcess* const process = context->actor->currentProcess;
-    if (this->unk28 <= 0) return BGSProcessContext_SetNodeSucceeded((char*)contextPointer);
+    if (this->remainingActivateCount <= 0) return BGSProcessContext_SetNodeSucceeded((char*)contextPointer);
     if (!process) return BGSProcessContext_SetNodeFailed((char**)contextPointer);
 
     const Outcome outcome = DealWithTarget(this, context, process);

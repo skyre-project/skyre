@@ -32,9 +32,9 @@ extern "C" MovementMessageMovementTypeChange* sub_1407a70f0(Opaque_1407a70f0_unu
         return p;
     p->_refCount = 0;
     *(void***)p = vtbl_1419310a0;
-    p->unk10.data = 0;
-    InitBlock((char*)&p->unk18);  // +0x18..+0x3f qwords, +0x40 dword, +0x44..+0x4c FLT_MAX
-    p->unk50.data = 0;
-    InitBlock((char*)&p->unk58);  // +0x58..+0x7f qwords, +0x80 dword, +0x84..+0x8c FLT_MAX
+    p->oldTypeName.data = 0;
+    InitBlock((char*)&p->oldTypeData);  // +0x18..+0x3f qwords, +0x40 dword, +0x44..+0x4c FLT_MAX
+    p->newTypeName.data = 0;
+    InitBlock((char*)&p->newTypeData);  // +0x58..+0x7f qwords, +0x80 dword, +0x84..+0x8c FLT_MAX
     return p;
 }

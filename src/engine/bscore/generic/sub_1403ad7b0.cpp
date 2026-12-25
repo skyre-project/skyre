@@ -13,7 +13,7 @@ extern "C" char sub_1403ad7b0(_A0xa86607c4__ScenePhaseResultsCallBack* self /* s
     _A0xa86607c4__ScenePhaseResultsCallBack* selfBytes = self;  // src: GUESS (medium)
     SaveStorageWrapper* stream = outStream;  // src: GUESS (medium)
     char matched = self->IsMatchingTarget(outStream);  // src: GUESS (medium)
-    unsigned numericId = self->unk10;  // src: GUESS (high)
+    unsigned numericId = self->sceneFormID;  // src: GUESS (high)
     bool okFlag = matched != 0;  // src: GUESS (medium)
     // splitlocal_fix: retail stack record rsp+0x30..0x33 {v10 +0x0, v11 +0x2} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v10[0x0 + 0x10];
@@ -28,7 +28,7 @@ extern "C" char sub_1403ad7b0(_A0xa86607c4__ScenePhaseResultsCallBack* self /* s
     // BGSNumericIDIndex::SetNumericID
     BGSNumericIDIndex_SetNumericID(&packedId, numericId);
     if (okFlag && !stream->Write(3, &packedId)) {
-        unsigned value = self->unk14;  // src: GUESS (medium)
+        unsigned value = self->phaseIndex;  // src: GUESS (medium)
         if ((char)stream->swapBytes != 0)
             value = _byteswap_ulong(value);  // conditional endian swap
         if (stream->useStreamBuffer && stream->streamBuffer) {

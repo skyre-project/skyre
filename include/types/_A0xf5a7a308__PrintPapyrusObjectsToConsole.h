@@ -28,11 +28,11 @@ struct _A0xf5a7a308__PrintPapyrusObjectsToConsole : public BSScript__IForEachScr
 
     // flat union member was: const _A0xf5a7a308__PrintPapyrusObjectsToConsole_vtbl* vtbl; // classhdr: vtable access
 
-    void* unk08;                              // 08
+    void* virtualMachine;                     // 08  // src: GUESS (confidence: high) (script VM, called to read each variable of an object; reference released on destruction)
     bool unk10;                               // 10
     unsigned char _pad_11[0x7];
 };
 
 static_assert(sizeof(_A0xf5a7a308__PrintPapyrusObjectsToConsole) == 0x18, "_A0xf5a7a308__PrintPapyrusObjectsToConsole layout");
-static_assert(offsetof(_A0xf5a7a308__PrintPapyrusObjectsToConsole, unk08) == 0x08, "_A0xf5a7a308__PrintPapyrusObjectsToConsole layout");
+static_assert(offsetof(_A0xf5a7a308__PrintPapyrusObjectsToConsole, virtualMachine) == 0x08, "_A0xf5a7a308__PrintPapyrusObjectsToConsole layout");
 static_assert(offsetof(_A0xf5a7a308__PrintPapyrusObjectsToConsole, unk10) == 0x10, "_A0xf5a7a308__PrintPapyrusObjectsToConsole layout");

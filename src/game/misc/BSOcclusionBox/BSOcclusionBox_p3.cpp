@@ -77,7 +77,7 @@ struct OBB {
         *(u32*)&o->size.z = s->unk50;
         *(void**)o = vtbl_141800260;
         *(Mat3*)&o->rotation = *(Mat3*)s->unk1C;
-        o->unk64 = BSMultiBoundOBB_IsRotationAxisAligned(o);
+        o->isAxisAligned = BSMultiBoundOBB_IsRotationAxisAligned(o);
     }
 };
 }

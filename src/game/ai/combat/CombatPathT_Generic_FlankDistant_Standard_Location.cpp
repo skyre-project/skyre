@@ -151,7 +151,7 @@ long long CombatPathT_Generic_FlankDistant_Standard_Location::SaveGame_140893e90
             ((PolymorphicObject*)handleVtbl)->DeletingDtor(1);
     }
     sub_14089b620((char*)&this->unk40, buf);
-    CombatPathingSearchPolicyStandard_SaveGame((char*)&this->unk60[0], buf);
+    CombatPathingSearchPolicyStandard_SaveGame((char*)&this->searchPolicy[0], buf);
     return CombatPathDestinationLocation_SaveGame((char*)((Struct_140893e90_this*)this)->unk78, buf);
 }
 // sub_140893f40  name: CombatPathT<CombatPathRequestGeneric<CombatPathingGoalPolicyFlankDistant,CombatPathingSearchPolicyStandard>,CombatPathDestinationLocation>::LoadGame  // src: LE_MAP (?LoadGame@?$CombatPathT@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyFlankDistant@@VCombatPathingSearchPolicyStandard@@@@VCombatPathDestinationLocation@@@@UAEXPAVBGSLoadGameBuffer@@@Z, matched by vtable slot 0x4 of ?$CombatPathT@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyFlankDistant@@VCombatPathingSearchPolicyStandard@@@@VCombatPathDestinationLocation@@)
@@ -183,7 +183,7 @@ long long CombatPathT_Generic_FlankDistant_Standard_Location::LoadGame_140893f40
     stream->LoadDataEndian(&this->unk40, 0xCu);
     stream->LoadDataEndian(&this->unk4C, 0xCu);
     stream->LoadDataEndian(&this->unk58, 4u);
-    CombatPathingSearchPolicyStandard_LoadGame((char*)&this->unk60[0], stream);
+    CombatPathingSearchPolicyStandard_LoadGame((char*)&this->searchPolicy[0], stream);
     CombatPathDestinationLocation_LoadGame((char*)((Struct_140893e90_this*)this)->unk78, stream);
     if ((int)this->state == 6) {
         CombatPath_Queue((CombatPath*)this);
@@ -263,7 +263,7 @@ void* CombatPathT_Generic_FlankDistant_Standard_Location::SetPathingRequest() {
         request->unk12C = this->unk54;
         request->unk130 = this->unk58;
         _mm_storeu_si128((__m128i*)&request->unk138,
-                         _mm_loadu_si128((__m128i*)&this->unk60[0]));
+                         _mm_loadu_si128((__m128i*)&this->searchPolicy[0]));
     } else {
         request = 0;
     }

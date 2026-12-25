@@ -30,15 +30,15 @@ struct TESRegionPointList {
     SKD_METHOD char SelfIntersects(char allowWrap /* src: GUESS (low) */); // sub_14025acb0
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    void* unk00;                             // 00
-    void* unk08;                             // 08
+    void* regionPoint;                       // 00  // src: GUESS (confidence: high) (the region point of this list node, copied and distance-tested by the list methods)
+    void* next;                              // 08  // src: GUESS (confidence: high) (link to the next node of the point list, followed when walking it)
     unsigned char _pad_10[0x8];
     char unk18;                              // 18
     unsigned char _pad_19[0x3];
-    float unk1C;                             // 1C
-    float unk20;                             // 20
-    float unk24;                             // 24
-    float unk28;                             // 28
+    float minX;                              // 1C  // src: GUESS (confidence: high) (lowered to a new point's X in Add and used by IsInsideRegion)
+    float minY;                              // 20  // src: GUESS (confidence: high) (lowered to a new point's Y in Add and used by IsInsideRegion)
+    float maxX;                              // 24  // src: GUESS (confidence: high) (raised to a new point's X in Add and used by IsInsideRegion)
+    float maxY;                              // 28  // src: GUESS (confidence: high) (raised to a new point's Y in Add and used by IsInsideRegion)
     unsigned char _pad_2C[0x4];
     uint32_t count;                          // 30  // src: FO4_PDB (confidence: medium) (TESRegionPointList::iCount)
 };

@@ -123,11 +123,11 @@ extern "C" unsigned sub_140bc7980(Struct_140bc7980_mgr* mgr /* src: GUESS (mediu
             _ReadWriteBarrier();
         }
         {
-            RC* v12 = (RC*)slot->unk20;
+            RC* v12 = (RC*)slot->stream;
             RC* v13 = g.p;
             if (v13 != v12) {
                 if (v13) addref(v13);
-                slot->unk20 = v13;
+                slot->stream = v13;
                 if (v12) release(v12);
             }
         }
@@ -173,7 +173,7 @@ extern "C" unsigned sub_140bc7980(Struct_140bc7980_mgr* mgr /* src: GUESS (mediu
         void* v27 = target;
         if (!target && ((bool (*)(void*, void*))(*(const BSResource__Stream_vtbl**)g.p)->DoGetName)(g.p, &v36.v))  // class: RECORDED (receiver seen in the original game)
             v27 = v36.v;
-        BShkbHkxDB_DBTraits_Create(&g.p, v27, ctx, &slot->unk28, &slot->unk10);
+        BShkbHkxDB_DBTraits_Create(&g.p, v27, ctx, &slot->havokObject, &slot->unk10);
         unsigned v28 = 0x38000000;
         if (((stateBits - 0x10000000) & 0xEFFFFFFF) != 0)
             v28 = 0x30000000;

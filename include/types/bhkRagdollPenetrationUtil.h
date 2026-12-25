@@ -33,9 +33,9 @@ struct bhkRagdollPenetrationUtil : public hkaRagdollRaycastInterface, public BSI
 
     unsigned char _pad_C[0x4];
     clib::BSTArray<void> activeSystems;       // 10  BSTArray<void>  // src: FO4_PDB +0x10 (old: unk10)
-    uint64_t unk28;                           // 28  std::uint64_t
-    uint64_t unk30;                           // 30  std::uint64_t
-    int32_t unk38;                            // 38  std::int32_t
+    uint64_t lastUpdateTime;                  // 28  std::uint64_t  // src: GUESS (confidence: medium) (set to the precision timer; Update subtracts it from the current time)
+    uint64_t updateInterval;                  // 30  std::uint64_t  // src: GUESS (confidence: high) (timer ticks from fDetectionUpdateTimeSec; Update waits until that much elapsed)
+    int32_t collisionGroup;                   // 38  std::int32_t  // src: GUESS (confidence: medium) (set from Initialize's group argument, put in the high half of ray filter info)
     uint32_t initAttempts;                    // 3C  std::uint32_t  // src: FO4_PDB +0x3C (old: unk3C)
     uint8_t attemptToInitializeNextUpdate;    // 40  std::uint8_t  // src: FO4_PDB +0x40 (old: unk40)
     unsigned char _pad_41[0x7];
@@ -57,8 +57,8 @@ struct bhkRagdollPenetrationUtil : public hkaRagdollRaycastInterface, public BSI
 static_assert(sizeof(bhkRagdollPenetrationUtil) == 0x48, "bhkRagdollPenetrationUtil layout");
 static_assert(offsetof(bhkRagdollPenetrationUtil, _refCount) == 0x08, "bhkRagdollPenetrationUtil layout");
 static_assert(offsetof(bhkRagdollPenetrationUtil, activeSystems) == 0x10, "bhkRagdollPenetrationUtil layout");
-static_assert(offsetof(bhkRagdollPenetrationUtil, unk28) == 0x28, "bhkRagdollPenetrationUtil layout");
-static_assert(offsetof(bhkRagdollPenetrationUtil, unk30) == 0x30, "bhkRagdollPenetrationUtil layout");
-static_assert(offsetof(bhkRagdollPenetrationUtil, unk38) == 0x38, "bhkRagdollPenetrationUtil layout");
+static_assert(offsetof(bhkRagdollPenetrationUtil, lastUpdateTime) == 0x28, "bhkRagdollPenetrationUtil layout");
+static_assert(offsetof(bhkRagdollPenetrationUtil, updateInterval) == 0x30, "bhkRagdollPenetrationUtil layout");
+static_assert(offsetof(bhkRagdollPenetrationUtil, collisionGroup) == 0x38, "bhkRagdollPenetrationUtil layout");
 static_assert(offsetof(bhkRagdollPenetrationUtil, initAttempts) == 0x3C, "bhkRagdollPenetrationUtil layout");
 static_assert(offsetof(bhkRagdollPenetrationUtil, attemptToInitializeNextUpdate) == 0x40, "bhkRagdollPenetrationUtil layout");

@@ -13,11 +13,11 @@ extern "C" int png_warning_a16f0(PngReadContext* ctx, const char* msg);  // 1411
 extern "C" char DAT_141ab82b0[];  // was misnamed DAT_1411ab82b0 (a zero stub) until 2026-11-12
 
 extern "C" void* sub_141197450(PngReadContext* ctx /* src: GUESS (medium) */, unsigned count /* src: GUESS (medium) */, unsigned elemSize /* src: GUESS (medium) */) {
-    int savedFlags = ctx->unk150;  // src: GUESS (medium)
+    int savedFlags = ctx->flags;  // src: GUESS (medium)
     if (count <= 0xFFFFFFFFu / elemSize) {
-        ctx->unk150 = savedFlags | 0x100000;
+        ctx->flags = savedFlags | 0x100000;
         Opaque_141197450_block* block = (Opaque_141197450_block*)png_malloc(ctx, elemSize * count);  // src: GUESS (medium)
-        ctx->unk150 = savedFlags;
+        ctx->flags = savedFlags;
         return block;  // src: GUESS (low)
     }
     png_warning_a16f0(ctx, str_PotentialOverflowInPngZalloc);

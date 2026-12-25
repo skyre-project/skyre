@@ -13,9 +13,9 @@
 struct BSSimpleListNode {
     int32_t unk00;                            // 00  std::int32_t
     unsigned char _pad_4[0x4];
-    BSSimpleListNode* unk08;                  // 08
+    BSSimpleListNode* next;                   // 08  // src: GUESS (confidence: high) (link followed and cleared while the list is drained)
 };
 
 static_assert(sizeof(BSSimpleListNode) == 0x10, "BSSimpleListNode layout");
 static_assert(offsetof(BSSimpleListNode, unk00) == 0x00, "BSSimpleListNode layout");
-static_assert(offsetof(BSSimpleListNode, unk08) == 0x08, "BSSimpleListNode layout");
+static_assert(offsetof(BSSimpleListNode, next) == 0x08, "BSSimpleListNode layout");

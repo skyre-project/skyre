@@ -51,7 +51,7 @@ struct MonitorAPO {
     // flat union member was: const MonitorAPO_vtbl* vtbl;                  // classhdr: vtable access
 
     unsigned char _pad_8[0x24];
-    uint8_t unk2C[4];                         // 2C  std::uint8_t [0x4]  // src: SHAPE (embedded object: its address taken at 2 sites in 2 functions, never read at +0; extent up to the next offset our code touches; no type evidence)
+    uint8_t refCount[4];                      // 2C  std::uint8_t [0x4]  // src: SHAPE (embedded object: its address taken at 2 sites in 2 functions, never read at +0; extent up to the next offset our code touches; no type evidence)  // src: GUESS (confidence: high) (interlocked count in AddRef and Release, object deleted at zero)
     uint32_t numChannels;                     // 30  std::uint32_t
     float amplitude;                          // 34
 
@@ -60,6 +60,6 @@ struct MonitorAPO {
 };
 
 static_assert(sizeof(MonitorAPO) == 0x38, "MonitorAPO layout");
-static_assert(offsetof(MonitorAPO, unk2C) == 0x2C, "MonitorAPO layout");
+static_assert(offsetof(MonitorAPO, refCount) == 0x2C, "MonitorAPO layout");
 static_assert(offsetof(MonitorAPO, numChannels) == 0x30, "MonitorAPO layout");
 static_assert(offsetof(MonitorAPO, amplitude) == 0x34, "MonitorAPO layout");

@@ -100,7 +100,7 @@ struct PointerArrayImplementation : public BasicArrayImplementation {
 
     // flat union member was: const PointerArrayImplementation_vtbl* vtbl;  // classhdr: vtable access
 
-    void* unk28;                              // 28
+    void* dataClass;                          // 28  // src: GUESS (confidence: medium) (ref-counted object returned by getClass)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void** Destruct();                       // sub_140c5d900
@@ -116,4 +116,4 @@ static_assert(offsetof(PointerArrayImplementation, elements) == 0x10, "PointerAr
 static_assert(offsetof(PointerArrayImplementation, elementCount) == 0x18, "PointerArrayImplementation layout");
 static_assert(offsetof(PointerArrayImplementation, capacityAndFlags) == 0x1C, "PointerArrayImplementation layout");
 static_assert(offsetof(PointerArrayImplementation, allocator) == 0x20, "PointerArrayImplementation layout");
-static_assert(offsetof(PointerArrayImplementation, unk28) == 0x28, "PointerArrayImplementation layout");
+static_assert(offsetof(PointerArrayImplementation, dataClass) == 0x28, "PointerArrayImplementation layout");

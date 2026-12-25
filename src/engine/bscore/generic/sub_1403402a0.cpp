@@ -59,7 +59,7 @@ extern "C" unsigned int sub_1403402a0(_A0x865af130__GetVMConditionalVariableValu
             }
         }
         if (sub_141491e50((char*)refObj, g_strconditional, true)) {
-            int index = FindNameIndexCaseInsensitive((char*)refObj, &self->unk18);  // src: GUESS (low)
+            int index = FindNameIndexCaseInsensitive((char*)refObj, &self->variableName);  // src: GUESS (low)
             if (index != -1) {
                 self->unk24 = 1;
                 Variant tv;  // src: GUESS (medium) variant result of the virtual lookup

@@ -250,14 +250,14 @@ __int64 CombatBehaviorMaintainOptimalRange::LoadGame(BGSLoadGameBuffer* stream /
     CombatBehaviorMaintainOptimalRange* holder /* src: GUESS (medium) */ = this;
     __int64 newRef;  // src: GUESS (medium)
     volatile long* oldRef;  // src: GUESS (medium)
-    AITimer_LoadGame(&holder->unk08, stream);
+    AITimer_LoadGame(&holder->lastUpdateTime, stream);
     newRef = (__int64)sub_140855090(stream);  // src: GUESS (low)
-    oldRef = (volatile long*)holder->unk00;
-    if ((long long)holder->unk00 != newRef) {
+    oldRef = (volatile long*)holder->combatPath;
+    if ((long long)holder->combatPath != newRef) {
         // take a reference on the new object before swapping it in
         if (newRef)
             _InterlockedIncrement((volatile long*)(newRef + 8));
-        *(long long*)&holder->unk00 = newRef;
+        *(long long*)&holder->combatPath = newRef;
         // drop the reference on the old object; free it when the count reaches zero
         if (oldRef) {
             newRef = (unsigned int)_InterlockedExchangeAdd(oldRef + 2, -1);

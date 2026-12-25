@@ -861,8 +861,8 @@ void CombatPathBuilderStandard::BuildPathStep() {
 void CombatPathBuilderStandard::BuildHighLevelPath() {
     SKD_FN(1408e0290);
     CombatPathBuilderT* self /* src: GUESS (medium) */ = (CombatPathBuilderT*)this;
-    Struct_1411b6f20* startPos = (Struct_1411b6f20*)&self->unk18[0];  // src: GUESS (low) (point at self+0x18, passed as start to route solver)
-    unsigned long long startKey = BSPathingLocation_GetBestNavMeshInfo((char*)&self->unk18[0]);  // src: GUESS (low) (handle from start point)
+    Struct_1411b6f20* startPos = (Struct_1411b6f20*)&self->startLocation[0];  // src: GUESS (low) (point at self+0x18, passed as start to route solver)
+    unsigned long long startKey = BSPathingLocation_GetBestNavMeshInfo((char*)&self->startLocation[0]);  // src: GUESS (low) (handle from start point)
     char* goalPos = (char*)((Struct_1408e0290_self*)self)->unk50;  // src: GUESS (low) (point at self+0x50, passed as goal)
     unsigned long long goalKey = BSPathingLocation_GetBestNavMeshInfo((char*)((Struct_1408e0290_self*)self)->unk50);  // src: GUESS (low) (handle from goal point)
     if (!startKey || !goalKey) {
@@ -901,7 +901,7 @@ void CombatPathBuilderStandard::BuildHighLevelPath() {
                                 ctx.Reset();
                                 PathingLockData* c8 = (PathingLockData*)(*(int64_t*)&self->request->unkC8);
                                 CandidateElem* elem2 = &candidates.data[i];
-                                if (BSNavmeshInfoSearch_Pathfind((char*)&ctx, c8, (unsigned*)&self->unk18[0], startKey, (unsigned*)elem2->pos, elem2->f0, (char*)&sol, 0, 0)) {
+                                if (BSNavmeshInfoSearch_Pathfind((char*)&ctx, c8, (unsigned*)&self->startLocation[0], startKey, (unsigned*)elem2->pos, elem2->f0, (char*)&sol, 0, 0)) {
                                     if (CombatPathBuilder_ConstructVirtualPath((CombatPathBuilder*)self, &sol, goalPos)) {
                                         CandidateElem* win = &candidates.data[i];
                                         {
@@ -918,7 +918,7 @@ void CombatPathBuilderStandard::BuildHighLevelPath() {
                             }
                         }
                     }
-                    startPos = (Struct_1411b6f20*)&self->unk18[0];
+                    startPos = (Struct_1411b6f20*)&self->startLocation[0];
                 }
             }
         }
@@ -1128,7 +1128,7 @@ void CombatPathBuilderStandard::BuildStraightPath() {
     CombatPathBuilderT* a1 = (CombatPathBuilderT*)this;
     Struct_1408df400* pathRequest = a1->request;  // src: GUESS (confidence: medium)
     if ((pathRequest->unk104 & 6) == 0) {
-        if (CombatPathBuilder_CheckNavmeshPath(a1, &a1->unk18[0], ((Struct_1408e0c90_a1_2*)a1)->unk50)) {
+        if (CombatPathBuilder_CheckNavmeshPath(a1, &a1->startLocation[0], ((Struct_1408e0c90_a1_2*)a1)->unk50)) {
             int i = 0;
             if ((((Struct_1408e0c90_a1_2*)a1)->unk110) - 1 > 0) {
                 do {
@@ -1138,7 +1138,7 @@ void CombatPathBuilderStandard::BuildStraightPath() {
                     ++i;
                 } while (i < (((Struct_1408e0c90_a1_2*)a1)->unk110) - 1);
             }
-            BSTArray_Add_f9830(a1->solution, &a1->unk18[0], &NiPoint3_ZERO);
+            BSTArray_Add_f9830(a1->solution, &a1->startLocation[0], &NiPoint3_ZERO);
             BSTArray_Add_f9830(a1->solution, ((Struct_1408e0c90_a1_2*)a1)->unk50, &NiPoint3_ZERO);
             for (int j = (((Struct_1408e0c90_a1_2*)a1)->unk198) - 2; j >= 0; --j) {
                 char* mgr = (char*)a1->solution;

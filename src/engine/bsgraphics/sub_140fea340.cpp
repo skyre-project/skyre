@@ -65,9 +65,9 @@ extern "C" bool sub_140fea340(NiObject* streamA /* src: GUESS (low) */, BSTriSha
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         }
         Struct_140fea340_tmpB* tmpB = (Struct_140fea340_tmpB*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (low)
-        uint64_t v11 = (uint64_t)vertsB->unk20;
+        uint64_t v11 = (uint64_t)vertsB->rawVertexData;
         tmpB->unk00 = v11;
-        tmpB->unk08 = (uint64_t)vertsB->unk28;
+        tmpB->unk08 = (uint64_t)vertsB->rawIndexData;
 
         uint64_t srcPtrA = tmpA[0];  // src: GUESS (low)
         uint64_t vertexDesc = *(uint64_t*)&geomA->vertexDesc;  // src: GUESS (low)

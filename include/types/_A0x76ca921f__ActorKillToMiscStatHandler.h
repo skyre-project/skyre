@@ -30,9 +30,9 @@ struct _A0x76ca921f__ActorKillToMiscStatHandler : public BSTEventSinkT<ActorKill
 
     // flat union member was: const _A0x76ca921f__ActorKillToMiscStatHandler_vtbl* vtbl; // classhdr: vtable access
 
-    uint8_t unk08;                            // 08  std::uint8_t
+    uint8_t hasCountedKill;                   // 08  std::uint8_t  // src: GUESS (confidence: medium) (cleared per kill event, set once a kill statistic is raised)
     unsigned char _pad_9[0x7];
 };
 
 static_assert(sizeof(_A0x76ca921f__ActorKillToMiscStatHandler) == 0x10, "_A0x76ca921f__ActorKillToMiscStatHandler layout");
-static_assert(offsetof(_A0x76ca921f__ActorKillToMiscStatHandler, unk08) == 0x08, "_A0x76ca921f__ActorKillToMiscStatHandler layout");
+static_assert(offsetof(_A0x76ca921f__ActorKillToMiscStatHandler, hasCountedKill) == 0x08, "_A0x76ca921f__ActorKillToMiscStatHandler layout");

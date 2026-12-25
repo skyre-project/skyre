@@ -839,7 +839,7 @@ BSTempEffectSimpleDecal* BSTempEffectSimpleDecal::Construct_1404b0900(BGSDecalNo
     this->planes.basePlaneStates = 0;
     this->planes.unk68 = 0;
     this->planes.unk6C = 0;
-    this->vertexPositions = this->vertexNormals = this->vertexUVs = this->unk138 = this->triangleIndices = nullptr;
+    this->vertexPositions = this->vertexNormals = this->vertexUVs = this->vertexColors = this->triangleIndices = nullptr;
     this->buildNormals = this->buildUVs = this->buildColors = this->buildTriangleIndices = this->vertexRemap = 0;
     new ((char*)&this->weldVertices) Pair158_1404b0900();
 
@@ -1051,9 +1051,9 @@ void BSTempEffectSimpleDecal::ProcessShapeTriangles(BSTriShape* shape /* src: GU
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     Struct_1404b3210_bufPair* bufPair = (Struct_1404b3210_bufPair*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (low)
 
-    char* vertexData = (char*)rendererData->unk20;  // src: GUESS (medium)
+    char* vertexData = (char*)rendererData->rawVertexData;  // src: GUESS (medium)
     bufPair->unk00 = (uint64_t)vertexData;
-    bufPair->unk08 = (uint64_t)rendererData->unk28;
+    bufPair->unk08 = (uint64_t)rendererData->rawIndexData;
 
     uint64_t vertexDesc = shape->vertexDesc.desc;  // src: GUESS (medium)
     unsigned int triIndex = 0;  // src: GUESS (medium)

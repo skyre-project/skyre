@@ -66,7 +66,7 @@ extern "C" __int64 sub_14099f5b0(FastTravelConfirmCallback* callback /* src: GUE
             ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium) per-thread block
             TagScope tag((char*)tlsBlock);  // src: GUESS (medium) RAII restore of TLS tag
             UIUtils_PlayMenuSound_920a0(g_pInterfaceStrings->uiMenuOK.data);
-            *(unsigned char*)&self->mapMenu->unk3058E = 1;
+            *(unsigned char*)&self->mapMenu->fastTravelConfirmed = 1;
             int mapValue = self->mapMenu->mapMarker;  // src: GUESS (low)
             if (!g_pPlayer->GetCanTravelToDestByFlyingMount((unsigned*)&mapValue)) {
                 HUDMenu_ShowAutoLoadDoorText(0, str_Empty_19);

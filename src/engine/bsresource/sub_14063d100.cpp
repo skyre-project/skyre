@@ -58,17 +58,17 @@ extern "C" __int64 sub_14063d100(AppResourceCaching___A0xae50f340__Manager* self
     __int64 result;  // src: GUESS (low)
 
     // Lazily create and cache the manager entry at self+0x110.
-    if (self->unk110 == 0) {
+    if (self->cacheDriveTask == 0) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         BSResource__CacheDrive__Task* node = (BSResource__CacheDrive__Task*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x40, 0, false);  // src: GUESS (low)
         slots[0] = node;
         Struct_14063d100_cacheEntry* cacheEntry = (Struct_14063d100_cacheEntry*)(node ? BSResource_CacheDrive_Task_ctor(node, 0) : 0);  // src: GUESS (low)
-        void* oldEntry = self->unk110;  // src: GUESS (low)
+        void* oldEntry = self->cacheDriveTask;  // src: GUESS (low)
         if (cacheEntry != oldEntry) {
             if (cacheEntry)
                 _InterlockedIncrement((volatile long*)&cacheEntry->unk08);
-            self->unk110 = cacheEntry;
+            self->cacheDriveTask = cacheEntry;
             if (oldEntry && _InterlockedExchangeAdd((volatile long*)((Struct_14063d100_oldEntry*)oldEntry)->unk08, -1) == 1)
                 ((PolymorphicObject*)oldEntry)->DeletingDtor(1);
         }
@@ -105,7 +105,7 @@ extern "C" __int64 sub_14063d100(AppResourceCaching___A0xae50f340__Manager* self
     handleRef = handle;
     if (handle)
         _InterlockedIncrement((volatile long*)&handle->_refCount);
-    result = BSResource_CacheDrive_Task_AddOp(self->unk110, (void**)&handleRef, flags);
+    result = BSResource_CacheDrive_Task_AddOp(self->cacheDriveTask, (void**)&handleRef, flags);
     if (handleRef && _InterlockedExchangeAdd((volatile long*)&handleRef->_refCount, -1) == 1)
         ((PolymorphicObject*)handleRef)->DeletingDtor(1);
     if (needKeyDtor)

@@ -92,8 +92,8 @@ MovementTweenerAgentAnimationDriven* MovementTweenerAgentAnimationDriven::Constr
     this->Construct();
     (*(void**)this) = MovementTweenerAgentAnimationDriven_vftable;
     this->__vftable_IMovementTweenerAgent_ = MovementTweenerAgentAnimationDriven_vftable_IMovementTweenerAgent;
-    // unk20 and unk24 are zeroed together as one 8-byte store
-    *(unsigned long long*)&this->unk20 = 0;
+    // isTweening and unk24 are zeroed together as one 8-byte store
+    *(unsigned long long*)&this->isTweening = 0;
     this->movementControllerNPC = nullptr;
     this->refHandle = 0;
     return this;
@@ -106,7 +106,7 @@ __int64 MovementTweenerAgentAnimationDriven::ResolveTargetForm() {
         IMovementState* obj = (IMovementState*)this->movementState;  // src: GUESS (medium)
         unsigned formId = obj->DoGetNumericID();  // src: GUESS (medium)
         this->unk24 = formId;
-        this->unk20 = 0;
+        this->isTweening = 0;
         __int64 result = (__int64)TESForm_GetFormByNumericID(formId);  // src: GUESS (medium)
         Actor* target = (Actor*)result;  // src: GUESS (medium)
         // 0x3E is the expected form type for this lookup
@@ -116,7 +116,7 @@ __int64 MovementTweenerAgentAnimationDriven::ResolveTargetForm() {
             _InterlockedIncrement((volatile long*)&((Struct_VATS_target*)result)->unk28[0]);
             this->refHandle = *Actor_GetActorHandle((char*)result, (unsigned*)&outVal);
             Actor_FreezeGraphLocomotionChannel(target, true);
-            this->unk20 = 1;
+            this->isTweening = 1;
             long prevRefs = _InterlockedExchangeAdd((volatile long*)&target->_refCount, -1);  // src: GUESS (medium)
             unsigned newRefCount = prevRefs - 1;  // src: GUESS (medium)
             result = newRefCount;
@@ -133,15 +133,15 @@ __int64 MovementTweenerAgentAnimationDriven::ResolveTargetForm() {
 // sub_1407aac20  name: MovementTweenerAgentAnimationDriven::Deactivate  // src: LE_MAP (?Deactivate@MovementTweenerAgentAnimationDriven@@UAEXXZ, matched by vtable slot 0x9 of MovementTweenerAgentAnimationDriven)
 void MovementTweenerAgentAnimationDriven::ResetTweenTarget() {
     SKD_FN(1407aac20);
-    if (this->unk20 == 1) {
+    if (this->isTweening == 1) {
         Actor* refObj = 0;  // src: GUESS (medium) refcounted actor fetched from unk30 handle
         sub_14018ff80(&this->refHandle, (char**)&refObj);
         RefRelease g = {(char*)refObj};  // scope guard drops the fetched reference on exit
         if (refObj)
             Actor_FreezeGraphLocomotionChannel(refObj, 0);
-        this->unk20 = 0;
+        this->isTweening = 0;
     } else {
-        this->unk20 = 0;
+        this->isTweening = 0;
     }
 }
 
@@ -167,7 +167,7 @@ void MovementTweenerAgentAnimationDriven::LoadGame(PathingStreamLoadGame* query 
     SKD_FN(1407ab160);
     int state;  // src: GUESS (medium)
     ((void (*)(void*, int*))(*(PathingStreamLoadGame_vtbl**)(query))->DoRead_4)(query, &state);
-    this->unk20 = state;
+    this->isTweening = state;
     if (state != 1) {
         // unk30 holds a smart-pointer handle; the RefHold releases the object it resolves to
         RefHold holder;  // src: GUESS (medium)
@@ -228,5 +228,5 @@ void* MovementTweenerAgentAnimationDriven::GetAgentType_1407aad00() {
 uint64_t MovementTweenerAgentAnimationDriven::SaveGame_1407ab140(PathingStreamSaveGame* a2) {
     SKD_FN(1407ab140);
     return ((uint64_t (*)(void*, uint32_t))(*(PathingStreamSaveGame_vtbl**)(a2))->DoWrite_4)(
-        a2, this->unk20);
+        a2, this->isTweening);
 }

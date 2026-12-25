@@ -327,10 +327,10 @@ void CombatBehaviorFlyingAttack::Enter() {
 
     HandlePair hp1;
     if (sub->state) {
-        hp1.ptr = (char*)sub->unkD0;
+        hp1.ptr = (char*)sub->cachedAttacker;
         hp1.h = 0;
     } else {
-        hp1.h = sub->unk28;
+        hp1.h = sub->attackerHandle;
         hp1.ptr = nullptr;
     }
 
@@ -346,10 +346,10 @@ void CombatBehaviorFlyingAttack::Enter() {
     CombatBehaviorContext* sub2 = (CombatBehaviorContext*)((Struct_1408ac6e0_unk158*)ctx->unk158)->unk20;  // src: GUESS (low) combat subsystem
     HandlePair hp2;
     if (sub2->state) {
-        hp2.ptr = (char*)sub2->unkD8;
+        hp2.ptr = (char*)sub2->cachedTarget;
         hp2.h = 0;
     } else {
-        hp2.h = sub2->unk2C;
+        hp2.h = sub2->targetHandle;
         hp2.ptr = nullptr;
     }
 

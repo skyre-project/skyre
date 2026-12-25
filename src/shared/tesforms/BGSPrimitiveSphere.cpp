@@ -40,7 +40,7 @@ void* BGSPrimitiveSphere::CreateMultiBoundSphere() {
     BSMultiBoundSphere* alloc = (BSMultiBoundSphere*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);  // src: GUESS (medium) raw allocation
     BSMultiBoundSphere* obj = alloc;  // src: GUESS (medium) allocated object
     if (obj) {
-        float radius = this->unk0C;  // src: GUESS (medium) sphere radius
+        float radius = this->sphereRadius;  // src: GUESS (medium) sphere radius
         obj->BSMultiBoundShape::Construct();  // src: GUESS (low)
         *(char**)obj = BSMultiBoundSphere_vftable;
         *(void**)&obj->centerX = 0;  // src: GUESS (confidence: medium) (read off the code: member none)
@@ -66,7 +66,7 @@ BGSPrimitiveSphere* BGSPrimitiveSphere::DeletingDtor(char flags /* src: GUESS (h
 // sub_1402137f0: returns true if squared radius at a1+0xC exceeds squared length of 3D vector a2
 bool BGSPrimitiveSphere::IsInside_1402137f0(const float* a2) {
     SKD_FN(1402137f0);
-    float r = this->unk0C;
+    float r = this->sphereRadius;
     float x = a2[0];
     float y = a2[1];
     float z = a2[2];

@@ -201,8 +201,8 @@ void* BShkbAnimationGraph::GetProjectDBEntry(int16_t a2) {
     SKD_FN(140bd0660);
     if (a2 >= 0) {
         ShkbGraphVariableStore* arr = (ShkbGraphVariableStore*)this->projectDBData;
-        if ((uint32_t)(int32_t)a2 < arr->unk50) {
-            return (char*)&((Struct_140bd0660_a1_el*)arr->unk40)[(uint64_t)(uint32_t)(int32_t)a2];
+        if ((uint32_t)(int32_t)a2 < arr->animationSlotCount) {
+            return (char*)&((Struct_140bd0660_a1_el*)arr->animationSlots)[(uint64_t)(uint32_t)(int32_t)a2];
         }
     }
     return GetGlobal_c5160();

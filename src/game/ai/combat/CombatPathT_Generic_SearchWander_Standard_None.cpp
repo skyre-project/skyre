@@ -178,8 +178,8 @@ void CombatPathT_Generic_SearchWander_Standard_None::SaveGame_1408cc590(BGSSaveG
     }
     int value = (this->unk40);  // src: GUESS (low) int field passed by pointer
     writer->WriteObjectHandle((unsigned*)&value, 0);
-    writer->SaveDataEndian(&this->unk50, 0xC);
-    CombatPathingSearchPolicyStandard_SaveGame((Struct_14089b3c0*)&this->unk70, writer);
+    writer->SaveDataEndian(&this->goalPosition, 0xC);
+    CombatPathingSearchPolicyStandard_SaveGame((Struct_14089b3c0*)&this->searchPolicy, writer);
 }
 // sub_1408cc660  name: CombatPathT<CombatPathRequestGeneric<CombatPathingGoalPolicySearchWander,CombatPathingSearchPolicyStandard>,CombatPathDestinationNone>::LoadGame  // src: LE_MAP (?LoadGame@?$CombatPathT@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicySearchWander@@VCombatPathingSearchPolicyStandard@@@@VCombatPathDestinationNone@@@@UAEXPAVBGSLoadGameBuffer@@@Z, matched by vtable slot 0x4 of ?$CombatPathT@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicySearchWander@@VCombatPathingSearchPolicyStandard@@@@VCombatPathDestinationNone@@)
 // sub_1408cc660: refcounted swap of a1+0x38 from a virtual getter, then callee dispatch and conditional sub_1408d8fd0.
@@ -211,8 +211,8 @@ long long CombatPathT_Generic_SearchWander_Standard_None::LoadGame_1408cc660(BGS
         ((PolymorphicObject*)newRef)->DeletingDtor(1);
     PathingStreamLoadGame_dtor(handle);
     loadBuffer->LoadFormID_140442b40(&this->unk40);
-    loadBuffer->LoadDataEndian(&this->unk50, 0xC);
-    long long result = ((long long (*)(char* a, BGSLoadGameBuffer* b))CombatPathingSearchPolicyStandard_LoadGame)((char*)&this->unk70, loadBuffer);
+    loadBuffer->LoadDataEndian(&this->goalPosition, 0xC);
+    long long result = ((long long (*)(char* a, BGSLoadGameBuffer* b))CombatPathingSearchPolicyStandard_LoadGame)((char*)&this->searchPolicy, loadBuffer);
     if ((int)this->state == 6) {
         CombatPath_Queue((CombatPath*)this);
     }
@@ -297,14 +297,14 @@ long long CombatPathT_Generic_SearchWander_Standard_None::CreatePathingRequest_1
         newRequest->unk120 = (void*)this->unk48;
         if (this->unk48)
             _InterlockedIncrement((volatile long*)((char*)this->unk48 + 0x80));
-        newRequest->unk128 = this->unk50;
+        newRequest->unk128 = this->goalPosition;
         newRequest->unk12C = this->unk54;
         newRequest->unk130 = this->unk58;
         newRequest->unk138 = (void*)this->unk60;
         if (this->unk60)
             _InterlockedIncrement((volatile long*)((char*)this->unk60 + 0x70));
         newRequest->unk140 = (void*)this->unk68;
-        _mm_storeu_si128((__m128i*)&newRequest->unk148, _mm_loadu_si128((__m128i*)&this->unk70[0]));
+        _mm_storeu_si128((__m128i*)&newRequest->unk148, _mm_loadu_si128((__m128i*)&this->searchPolicy[0]));
     } else {
         newRequest = 0;
     }

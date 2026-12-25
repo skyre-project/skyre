@@ -99,7 +99,7 @@ PathFollowerStateFollowPathToParameter* PathFollowerStateFollowPathToParameter::
     // store the vtable pointer (__vftable at offset 0)
     (*(void**)this) = PathFollowerStateFollowPathToParameter_vftable;
     *(uint64_t*)&this->unk08 = 0;
-    *(unsigned*)&this->unk10 = 0;
+    *(unsigned*)&this->targetParameter = 0;
     this->checkEndReachedFunctor = nullptr;
     return this;
 }
@@ -113,7 +113,7 @@ int PathFollowerStateFollowPathToParameter::Update(PathFollowSteeringState* a2__
     ICheckEndReachedFunctor* doneHelper = this->checkEndReachedFunctor;  // src: GUESS (medium)
     if (doneHelper && ((unsigned char (*)(char*))(*(ICheckEndReachedFunctor_vtbl**)(doneHelper))->IsEndReached)((char*)doneHelper))
         return 1;
-    if (!((Struct_141245e80_unk20*)a2->unk20)->unkA0)
+    if (!((Struct_141245e80_unk20*)a2->pathingSolution)->unkA0)
         return 0;
     float X[3];  // 12-byte out vector written by sub_141246500  // src: GUESS (medium)
     X[0] = 0.0f;
@@ -156,14 +156,14 @@ int PathFollowerStateFollowPathToParameter::Update(PathFollowSteeringState* a2__
     float limit;  // src: GUESS (low)
     bool clampToEnd;  // src: GUESS (low)
     if ((((BSPathingRequest*)a2->unk18)->goal.location.clientData & 3) == 1) {
-        limit = (float)(long long)(unsigned)(((Struct_141245e80_unk20*)a2->unk20)->unkA0 - 1);
+        limit = (float)(long long)(unsigned)(((Struct_141245e80_unk20*)a2->pathingSolution)->unkA0 - 1);
         clampToEnd = true;
     } else {
-        limit = this->unk10;
+        limit = this->targetParameter;
         clampToEnd = curPos < limit;
     }
     if (clampToEnd)
-        targetScore = BSPathingSolution_ComputeDistanceBetweenParameters((char*)a2->unk20, curPos, limit);
+        targetScore = BSPathingSolution_ComputeDistanceBetweenParameters((char*)a2->pathingSolution, curPos, limit);
     a3->unk48 = targetScore;
     a3->validGoalData = 1;
     a3->unk4C = *(uint32_t*)&this->unk0C;
@@ -180,7 +180,7 @@ long long PathFollowerStateFollowPathToParameter::SaveGame(PathingStreamSaveGame
     typedef long long (*Tail)(void*, unsigned);
     arStream->DoWrite_1(this->unk08);
     arStream->DoWrite_1(this->unk0C);  // unk0C is read as a float here, so no member
-    arStream->DoWrite_1(this->unk10);
+    arStream->DoWrite_1(this->targetParameter);
     unsigned pathParam = (*(GetP*)((char*)*arFunctorMapper + 8))(arFunctorMapper, this->checkEndReachedFunctor);  // src: GUESS (low)
     return (long long)arStream->DoWrite_4(pathParam);
 }
@@ -192,7 +192,7 @@ long long PathFollowerStateFollowPathToParameter::LoadGame(PathingStreamLoadGame
     unsigned index;  // src: GUESS (medium)
     ((void (*)(void*, void*))(*(PathingStreamLoadGame_vtbl**)(stream))->DoRead_1)(stream, &this->unk08);
     ((void (*)(void*, void*))(*(PathingStreamLoadGame_vtbl**)(stream))->DoRead_1)(stream, &this->unk0C);
-    ((void (*)(void*, void*))(*(PathingStreamLoadGame_vtbl**)(stream))->DoRead_1)(stream, &this->unk10);
+    ((void (*)(void*, void*))(*(PathingStreamLoadGame_vtbl**)(stream))->DoRead_1)(stream, &this->targetParameter);
     index = 0xFFFFFFFF;
     stream->DoRead_4(&index);
     // lookup returns the resolved object handle for the index
@@ -310,14 +310,14 @@ char PathFollowerStateFollowPathToParameter::ComputeCurrentMovementDirection(Pat
     probe[1] = targetPos[1];
     probe[2] = targetPos[2];
     float dist2 = (float)(dxTarget * dxTarget) + (float)(dyTarget * dyTarget);  // src: GUESS (medium) squared 2D distance
-    ((int (*)(MovementAgentPathFollowerStandard* a1, float a2, float a3, bool a4, void* a5, void* a6, float a7))BSPathingSolution_FindPointOnPath)((MovementAgentPathFollowerStandard*)self->unk20, tolerance, sqrtf(dist2), true, &pathState, &probe[0], 1.0f);
+    ((int (*)(MovementAgentPathFollowerStandard* a1, float a2, float a3, bool a4, void* a5, void* a6, float a7))BSPathingSolution_FindPointOnPath)((MovementAgentPathFollowerStandard*)self->pathingSolution, tolerance, sqrtf(dist2), true, &pathState, &probe[0], 1.0f);
     probe[4] = *(float*)NiPoint3_ZERO;
     probe[5] = *(float*)g_HighProcessData_ctor_float;
     probe[6] = *(float*)g_HighProcessData_ctor_float_2;
     probe[8] = probe[0] - self->unk00;
     probe[9] = probe[1] - self->unk04;
     probe[10] = probe[2] - self->unk08;
-    char found = PathFollowerStateFollowPathToParameter_ComputeCurrentPathDirection_46250(self->unk20, &probe[8], pathState, &probe[0], &probe[4]);  // src: GUESS (medium) direction found flag
+    char found = PathFollowerStateFollowPathToParameter_ComputeCurrentPathDirection_46250(self->pathingSolution, &probe[8], pathState, &probe[0], &probe[4]);  // src: GUESS (medium) direction found flag
     if (!found) {
         if (dist2 > 0.010000001f) {
             ((float*)dir)[0] = dxTarget;

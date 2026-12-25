@@ -33,7 +33,7 @@ extern "C" char sub_140eb8b10(BSArchiveFile* self /* src: GUESS (high) */, Opaqu
     if (!Archive_FindFileInDirectory(self, folderIndex, hash, &outIndex, nullptr, 0))
         return 0;
     // entry = table at self+0x1b8 (0x18-byte stride) base, plus 16-byte record index
-    Struct_140eb8b10_entry* entry = (Struct_140eb8b10_entry*)(((Struct_140eb8b10_unk1B8_el*)self->unk1B8)[folderIndex].unk10 + (outIndex << 4));  // src: GUESS (medium)
+    Struct_140eb8b10_entry* entry = (Struct_140eb8b10_entry*)(((Struct_140eb8b10_unk1B8_el*)self->directoryEntries)[folderIndex].unk10 + (outIndex << 4));  // src: GUESS (medium)
     entry->unk0C &= 0x80000000;
     return 1;
 }

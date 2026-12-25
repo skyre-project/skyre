@@ -76,7 +76,7 @@ unsigned long long* SkyrimScript___A0xa72c052e__MoveToOwnEditorLocFunctor::Skyri
     HandleRel g;
     g.p = 0;
     char* obj = 0;  // src: GUESS (low)
-    BSPointerHandleManagerInterface_GetSmartPointer(&this->unk10[0], &obj);
+    BSPointerHandleManagerInterface_GetSmartPointer(&this->refHandle[0], &obj);
     g.p = obj;
     if (obj) {
         TESObjectREFR_MoveToEditorLocation((TESObjectREFR*)obj, 0, 0);
@@ -96,13 +96,13 @@ unsigned long long* SkyrimScript___A0xa72c052e__MoveToOwnEditorLocFunctor::Skyri
 // sub_140a424b0: returns sub_1409b2680(a1,a2) && sub_1409d1ad0(a2, a1+0x10)
 bool SkyrimScript___A0xa72c052e__MoveToOwnEditorLocFunctor::sub_140a424b0(void* other /* src: GUESS (low) */) {
     SKD_FN(140a424b0);
-    return ((SkyrimScript__DelayFunctor*)this)->Save(other) && sub_1409d1ad0((BSStorage*)other, &this->unk10[0]);
+    return ((SkyrimScript__DelayFunctor*)this)->Save(other) && sub_1409d1ad0((BSStorage*)other, &this->refHandle[0]);
 }
 
 // sub_140a42500  name: SkyrimScript::`anonymous namespace'::MoveToOwnEditorLocFunctor::Load  // src: LE_MAP (by vtable slot, confidence: high: slot 0x6 of SkyrimScript::DelayFunctor; the LE vtable of the class has the same number of slots and this function there; 6 of 14 other sourced functions in this slot have the name)
 unsigned int SkyrimScript___A0xa72c052e__MoveToOwnEditorLocFunctor::ValidateAndRebind(void* other /* src: GUESS (low) */) {
     SKD_FN(140a42500);
-    bool passed = ((SkyrimScript__DelayFunctor*)this)->ReadFormID((BSStorage*)other) && SkyrimScript_LoadObjectReferenceHandle(other, &this->unk10[0]);  // src: GUESS (medium)
+    bool passed = ((SkyrimScript__DelayFunctor*)this)->ReadFormID((BSStorage*)other) && SkyrimScript_LoadObjectReferenceHandle(other, &this->refHandle[0]);  // src: GUESS (medium)
     Struct_140a42500_oldRef* oldRef = (Struct_140a42500_oldRef*)this->vm;  // src: GUESS (medium)
     BSScript__IVirtualMachine* newRef = GameVM_pInstance->impl;  // src: GUESS (medium)
     if ((char*)newRef != (char*)oldRef) {

@@ -294,7 +294,7 @@ CraftingSubMenus__CraftingSubMenu* CraftingSubMenus__CraftingSubMenu::CraftingSu
         long long* listValObj = (long long*)(self + 0xe0);  // src: GUESS (medium) (GFx value slot at +0xE0 used as obj handle)
         *listValObj = 0;
         this->buttonText.type = 0;
-        *(unsigned char*)&this->unk0F8 = 1;
+        *(unsigned char*)&this->showsItemCardName = 1;
         GETVAR(0x38, str_Menu);
         GFxValue_ObjectInterface_Invoke((long long)this->craftingMenu.objectInterface, this->craftingMenu.value, 0, str_gotoAndStop, nameArg, 1,  // src: GUESS (low)
                                         (this->craftingMenu.type & 0x8f) == 8);
@@ -361,7 +361,7 @@ void CraftingSubMenus__CraftingSubMenu::Destruct_14091c1f0() {
         char* movie = (char*)infoBlock->view;  // src: GUESS (medium)
         if (movie)
             ((GFxMovieView*)movie)->vtbl->Release((GFxMovieView*)movie);
-        FreeBlockAndNull(&infoBlock->unk28);
+        FreeBlockAndNull(&infoBlock->shoutRecoveryText);
         FreeBlockAndNull(&infoBlock->infoText);
         ReleaseValue((char*)infoBlock);
         operator_delete_sized(infoBlock, 0x40);
@@ -490,7 +490,7 @@ void CraftingSubMenus__CraftingSubMenu::UpdateItemInfo() {
 
         if (((a1->itemInfo.type & 0x8Fu) - 6u) <= 2u) {
             ((ItemCard*)((ItemCardUpdater*)a1->itemCard))->SetItem((void**)tempEntry.buf, false);
-            if (!a1->unk0F8) {
+            if (!a1->showsItemCardName) {
                 GFxVal* pItem = (GFxVal*)a1->itemCard;
                 if (GFxValue_ObjectInterface_HasMember((char**)pItem->p0, (char*)pItem->ptr, "name", pItem->isDisplayObj())) {
                     GFxVal* pItem2 = (GFxVal*)a1->itemCard;

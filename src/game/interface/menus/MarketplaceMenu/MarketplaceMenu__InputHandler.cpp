@@ -142,7 +142,7 @@ __forceinline bool NameKey(msvc::String* control, unsigned int key) {
 // While text entry is on, a keyboard key that typed a character (or that is held with the last one) sends that
 // character; true when it did.
 __forceinline bool SendCharacter(Struct_140580bf0_handler* self, ButtonEvent* event, unsigned int state) {
-    if (ControlMap_pInstance->unk128 <= 0 || event->device != kKeyboard)
+    if (ControlMap_pInstance->textInputCount <= 0 || event->device != kKeyboard)
         return false;
     InputEvent* next = event->next;  // src: GUESS (high)
     if (next && next->eventType == kCharEvent) {

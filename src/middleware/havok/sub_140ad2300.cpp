@@ -599,7 +599,7 @@ __forceinline QsT* LocalBone(Pose* p, long long i) {
 }  // namespace
 
 extern "C" void sub_140ad2300(Struct_140ad42b0* self, RagdollContactModifierHolder* a2, char** a3) {
-    Struct_140ad2300_setup* setup = (Struct_140ad2300_setup*)((Struct_140ad2300_unk00_b*)a2->unk00)->unk50;
+    Struct_140ad2300_setup* setup = (Struct_140ad2300_setup*)((Struct_140ad2300_unk00_b*)a2->character)->unk50;
     Struct_140ad2300* legs = (Struct_140ad2300*)(setup->unk40)->unk88;  // v7
     if (self->unk4A)
         return;
@@ -614,14 +614,14 @@ extern "C" void sub_140ad2300(Struct_140ad42b0* self, RagdollContactModifierHold
 
     void* holder;  // v343
     hkStringPtr_ctor_a76c0(&holder);
-    if (hkbFootIkDriverInfo_isValid(legs, ((Struct_140ad2300_x50*)(((Struct_140ad2300_unk00_b*)a2->unk00)->unk50))->unk20, &holder)) {
+    if (hkbFootIkDriverInfo_isValid(legs, ((Struct_140ad2300_x50*)(((Struct_140ad2300_unk00_b*)a2->character)->unk50))->unk20, &holder)) {
         if (((Struct_140ad2300_a3*)(*a3))->unk04 > 0xb && !(0.0f >= ((Struct_140ad2300_a3*)(*a3))->unkC8)) {
             void* ray = 0;
             char* rc = *(char**)BSIFootIkRaycastInterfaceDB_pInstanceS;
             if (rc)
-                ray = (*(void* (**)(char*, char*))(*(char**)rc + 8))(rc, (char*)a2->unk00);
+                ray = (*(void* (**)(char*, char*))(*(char**)rc + 8))(rc, (char*)a2->character);
             if (!ray) {
-                ray = sub_140ad7f70((char*)a2->unk00);
+                ray = sub_140ad7f70((char*)a2->character);
                 if (!ray) {
                     hkStringPtr_dtor(&holder, 0, 0);
                     return;
@@ -672,7 +672,7 @@ extern "C" void sub_140ad2300(Struct_140ad42b0* self, RagdollContactModifierHold
             }
 
             unsigned char keepLocal = self->unk48;  // v24 (bl)
-            Struct_140bb8930* skel = (Struct_140bb8930*)((Struct_140ad2300_x50*)(((Struct_140ad2300_unk00_b*)a2->unk00)->unk50))->unk20;  // v335
+            Struct_140bb8930* skel = (Struct_140bb8930*)((Struct_140ad2300_x50*)(((Struct_140ad2300_unk00_b*)a2->character)->unk50))->unk20;  // v335
             if (!keepLocal) {
                 int cap = self->unk1C & 0x3fffffff;
                 if (cap < (int)nLegs) {
@@ -725,7 +725,7 @@ extern "C" void sub_140ad2300(Struct_140ad42b0* self, RagdollContactModifierHold
             __m128 upMem;  // v334 (address taken)
             __m128 hScale;
             if (legs->unk41) {
-                __m128 axis = *(__m128*)&((Struct_140ad2300_x40*)(((Struct_140ad2300_x50_b*)(((Struct_140ad2300_unk00_c*)a2->unk00)->unk50))->unk40))->unk30[0];
+                __m128 axis = *(__m128*)&((Struct_140ad2300_x40*)(((Struct_140ad2300_x50_b*)(((Struct_140ad2300_unk00_c*)a2->character)->unk50))->unk40))->unk30[0];
                 __m128 rq = *(__m128*)&((Struct_140ad2300_a3_b*)((char*)(*a3) + ((Struct_140ad2300_a3_c*)(*a3))->unk14))->unk10[0];
                 up = Rot(rq, axis);
             } else {
@@ -748,7 +748,7 @@ extern "C" void sub_140ad2300(Struct_140ad42b0* self, RagdollContactModifierHold
             }
 
             if (g[6] > 0.0f &&
-                (!((Struct_140ad2300_unk00*)a2->unk00)->unk38 || ((Struct_140ad2300_a3*)(*a3))->unk04 < 0xd || 0.0f >= ((Struct_140ad2300_a3*)(*a3))->unkD8)) {
+                (!((Struct_140ad2300_unk00*)a2->character)->unk38 || ((Struct_140ad2300_a3*)(*a3))->unk04 < 0xd || 0.0f >= ((Struct_140ad2300_a3*)(*a3))->unkD8)) {
                 __m128 off = _mm_mul_ps(_mm_shuffle_ps(_mm_set_ss(self->unk40),
                                                        _mm_set_ss(self->unk40), 0),
                                         up);
@@ -759,7 +759,7 @@ extern "C" void sub_140ad2300(Struct_140ad42b0* self, RagdollContactModifierHold
             if ((int)nLegs > 1 && self->unk49)
                 hkbFootIkDriver_alignWorldFromModelUpWithGroundNormal((char*)self, (char**)a2, &upMem, a3, g);
             if (legs->unk41) {
-                __m128 axis = *(__m128*)&((Struct_140ad2300_x40*)(((Struct_140ad2300_x50_b*)(((Struct_140ad2300_unk00_c*)a2->unk00)->unk50))->unk40))->unk30[0];
+                __m128 axis = *(__m128*)&((Struct_140ad2300_x40*)(((Struct_140ad2300_x50_b*)(((Struct_140ad2300_unk00_c*)a2->character)->unk50))->unk40))->unk30[0];
                 __m128 rq = *(__m128*)&((Struct_140ad2300_a3_b*)((char*)(*a3) + ((Struct_140ad2300_a3_c*)(*a3))->unk14))->unk10[0];
                 up = Rot(rq, axis);
                 upMem = up;

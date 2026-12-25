@@ -194,12 +194,12 @@ void TESLeveledList::ClearEntries() {
         }
         *(unsigned long long*)&this->entries = 0;
         this->numEntries = 0;
-        Opaque_1401e8970_unk18Data* unk18Data = (Opaque_1401e8970_unk18Data*)this->unk18;  // src: GUESS (low)
+        Opaque_1401e8970_unk18Data* unk18Data = (Opaque_1401e8970_unk18Data*)this->scriptAddedEntries;  // src: GUESS (low)
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         MemoryManager_Instance_cbuffer.Deallocate(unk18Data, false);
-        this->unk18 = nullptr;
-        this->unk13 = 0;
+        this->scriptAddedEntries = nullptr;
+        this->scriptAddedCount = 0;
     } catch (...) { throw; }
 }
 
@@ -326,14 +326,14 @@ void TESLeveledList::AddScriptAddedLeveledObject(TESForm* form /* src: GUESS (hi
     TagScope_1401ea230 scope(0x65);  // src: GUESS (medium) -- tag for item allocations
     char* item = ::sub_1401e8a60(this, arg3, arg4, (long long)arg5, 0);  // src: GUESS (medium)
     if (item) {
-        PtrSlot* oldArr = (PtrSlot*)this->unk18;  // src: GUESS (medium)
-        size_t newCount = (size_t)this->unk13 + 1;  // src: GUESS (medium)
+        PtrSlot* oldArr = (PtrSlot*)this->scriptAddedEntries;  // src: GUESS (medium)
+        size_t newCount = (size_t)this->scriptAddedCount + 1;  // src: GUESS (medium)
         PtrSlot* newArr = new PtrSlot[newCount];  // src: GUESS (medium)
-        size_t oldBytes = (size_t)this->unk13 * 8;  // src: GUESS (medium)
+        size_t oldBytes = (size_t)this->scriptAddedCount * 8;  // src: GUESS (medium)
         crt_memcpy_s_0c240(newArr, oldBytes + 8, oldArr, oldBytes);
-        newArr[this->unk13].p = item;
-        ++this->unk13;
-        this->unk18 = newArr;
+        newArr[this->scriptAddedCount].p = item;
+        ++this->scriptAddedCount;
+        this->scriptAddedEntries = newArr;
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         MemoryManager_Instance_cbuffer.Deallocate(oldArr, false);
@@ -348,16 +348,16 @@ void TESLeveledList::SaveGame(char* stream /* src: GUESS (medium) */) {
     SKD_FN(1401ea3a0);
     // Only save entries when the stream's flag at +0x1b has its sign bit set.
     if (*(int*)((Struct_1401ea3a0_stream*)stream)->unk1B < 0) {
-        BGSSaveGameBuffer_SaveDataEndian(stream, &this->unk13, 1, 1, 0);
+        BGSSaveGameBuffer_SaveDataEndian(stream, &this->scriptAddedCount, 1, 1, 0);
         unsigned int i = 0;  // src: GUESS (high)
-        if ((char)this->unk13 != 0) {
+        if ((char)this->scriptAddedCount != 0) {
             do {
-                Struct_1401ea3a0_rec* rec = (Struct_1401ea3a0_rec*)((char**)this->unk18)[i];  // src: GUESS (medium)
+                Struct_1401ea3a0_rec* rec = (Struct_1401ea3a0_rec*)((char**)this->scriptAddedEntries)[i];  // src: GUESS (medium)
                 BGSSaveGameBuffer_SaveFormID_39b00(stream, rec->unk00, 0);
                 BGSSaveGameBuffer_SaveDataEndian(stream, &rec->unk0A, 2, 2, 0);
                 BGSSaveGameBuffer_SaveDataEndian(stream, &rec->unk08, 2, 2, 0);
                 i = i + 1;
-            } while (i < (unsigned int)this->unk13);
+            } while (i < (unsigned int)this->scriptAddedCount);
         }
     }
 }
@@ -368,7 +368,7 @@ void TESLeveledList::LoadGame(char* stream__p /* src: GUESS (medium) */) {
     BGSLoadFormBuffer* stream = (BGSLoadFormBuffer*)stream__p;
     SKD_FN(1401ea490);
     if ((int)stream->changeFlags < 0) {
-        if (this->unk13)
+        if (this->scriptAddedCount)
             TESLeveledList_RemoveAllScriptAddedLeveledObjects((char*)this);
         uint8_t count = 0;  // src: GUESS (medium) texture count read from stream
         stream->LoadDataEndian(&count, 1);
@@ -390,13 +390,13 @@ void TESLeveledList::LoadGame(char* stream__p /* src: GUESS (medium) */) {
                     TagScope_1401ea490 tag(0x65);
                     char* entry = ::sub_1401e8a60(this, unk, idx, (long long)texSet, 0);
                     if (entry) {
-                        Opaque_1401e8970_unk18Data* oldArr = (Opaque_1401e8970_unk18Data*)this->unk18;  // src: GUESS (medium) previous entry array
-                        size_t newCount = (size_t)this->unk13 + 1;  // src: GUESS (medium) grown count
+                        Opaque_1401e8970_unk18Data* oldArr = (Opaque_1401e8970_unk18Data*)this->scriptAddedEntries;  // src: GUESS (medium) previous entry array
+                        size_t newCount = (size_t)this->scriptAddedCount + 1;  // src: GUESS (medium) grown count
                         Elem* newArr = new Elem[newCount];
-                        size_t oldBytes = (size_t)this->unk13 * 8;  // src: GUESS (medium) bytes to copy
+                        size_t oldBytes = (size_t)this->scriptAddedCount * 8;  // src: GUESS (medium) bytes to copy
                         crt_memcpy_s_0c240(newArr, oldBytes + 8, oldArr, oldBytes);
-                        ((char**)newArr)[(this->unk13)++] = entry;
-                        this->unk18 = newArr;
+                        ((char**)newArr)[(this->scriptAddedCount)++] = entry;
+                        this->scriptAddedEntries = newArr;
                         if (MemoryManager_Instance_uiinitFence != 2)
                             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
                         MemoryManager_Instance_cbuffer.Deallocate(oldArr, false);

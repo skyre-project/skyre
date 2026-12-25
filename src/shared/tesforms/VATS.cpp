@@ -313,8 +313,8 @@ __forceinline bool IsUnconsciousOrRestrained(const Actor* actor) {
 }
 
 __forceinline BGSCameraShot*& Shot(VATS* vats) { return vats->cameraShot; }
-__forceinline ShotList*& Shots(VATS* vats) { return (ShotList*&)vats->unk28; }
-__forceinline Projectile* ShotProjectile(const VATS* vats) { return (Projectile*)(vats->unk48 ? vats->unk48 : vats->unk50); }
+__forceinline ShotList*& Shots(VATS* vats) { return (ShotList*&)vats->cameraShotList; }
+__forceinline Projectile* ShotProjectile(const VATS* vats) { return (Projectile*)(vats->firstProjectile ? vats->firstProjectile : vats->lastProjectile); }
 
 __forceinline void ClearTimes(VATS* vats) {
     vats->safetyTime = 0.0f;
@@ -635,7 +635,7 @@ __forceinline void PlayShot(VATS* vats, Command* command) {
         SetGameSpeed(1.0f);
         return;
     }
-    if (!(Shot(vats)->data.flags & kFirstPersonCamera) && !Shot(vats)->unkB1)
+    if (!(Shot(vats)->data.flags & kFirstPersonCamera) && !Shot(vats)->isCameraTooClose)
         PlayerCamera_ForceVATSMode(PlayerCamera_pInstance, Shot(vats));
     BGSCameraShot* shot = Shot(vats);
     const bool followsProjectile =
@@ -715,7 +715,7 @@ __forceinline void UpdateCommand(VATS* vats, AIProcess* process, Command* comman
             VATS_UpdateCurrentCameraAction(vats, command);
             if (!IsAttacking(vats->attacker))
                 VATS_FreeHeadAction(vats);
-        } else if (!vats->unk50) {
+        } else if (!vats->lastProjectile) {
             VATS_FreeHeadAction(vats);
         }
     } else if (!bVATSFlushCommandWhenAnimActionIsDone) {
@@ -1098,7 +1098,7 @@ void VATS::SetFirstProjectile(char* target /* src: GUESS (medium) */) {
             BGSCameraShot_SetCameraTarget(controller, resolved);
         }
     }
-    *(char**)&this->unk48 = target;
+    *(char**)&this->firstProjectile = target;
 }
 
 // sub_140808140  name: VATS::SetLastProjectile  // src: LE_MAP (?SetLastProjectile@VATS@@QAEXPAVProjectile@@@Z, matched within its source file (tools: small pool), confidence: medium: score 13.6, gap 6.0)
@@ -1107,7 +1107,7 @@ void VATS::SetFirstProjectile(char* target /* src: GUESS (medium) */) {
 void VATS::SetLastProjectile(void* newValue__p) {
     SKD_FN(140808140);
     Opaque_140808140_newValue* newValue /* src: GUESS (medium) */ = (Opaque_140808140_newValue*)newValue__p;
-    *(void**)&this->unk50 = newValue;
+    *(void**)&this->lastProjectile = newValue;
     if (this->cameraShot != nullptr) {
         // Count at +0x18 decides whether there is a list head to pass along.
         Opaque_140808140_first* first;  // src: GUESS (medium)
@@ -1134,9 +1134,9 @@ void VATS::UpdateFollowCameraLocation(Projectile* target /* src: GUESS (medium) 
     SKD_FN(1408081b0);
     BGSCameraShot* flagged = (BGSCameraShot*)(*(char**)&this->cameraShot);  // src: GUESS (medium)
     if (flagged && flagged->data.location == 1 && (*(unsigned char*)&flagged->data.flags & 1)) {
-        void* match = (void*)this->unk48;  // src: GUESS (medium)
+        void* match = (void*)this->firstProjectile;  // src: GUESS (medium)
         if (!match)
-            match = (void*)this->unk50;  // fallback slot when 0x48 is empty
+            match = (void*)this->lastProjectile;  // fallback slot when 0x48 is empty
         if (match && match == target) {
             BGSCameraShot_Update(flagged, fVATSPlaybackTimer);
             PlayerCamera_pInstance->PlayerCamera::Update();
@@ -1192,23 +1192,23 @@ L14:
     goto done;
 
 high: {
-    float* trackA = (float*)this->unk48;  // src: GUESS (medium) first tracked object
+    float* trackA = (float*)this->firstProjectile;  // src: GUESS (medium) first tracked object
     int prevState = eVATSCameraAction;  // src: GUESS (medium) state before this update
     if (!trackA) goto L42;
     if (!eVATSCameraAction) {
         prevState = 1;
         eVATSCameraAction = 1;
-        trackA = (float*)this->unk48;
+        trackA = (float*)this->firstProjectile;
     }
     if (!trackA) {
     L42:
-        if (!this->unk50) {
+        if (!this->lastProjectile) {
             if (prevState == 1) eVATSCameraAction = 2;
             goto done;
         }
         goto L32;
     }
-    if (this->unk50) {
+    if (this->lastProjectile) {
         BGSCameraShot* owner = this->cameraShot;  // src: GUESS (low) owning list node
         if (!owner) {
         L32:
@@ -1225,7 +1225,7 @@ high: {
     float distA = dist(target, trackA);  // src: GUESS (medium) distance to first tracked object
     char radBufA[12];  // src: GUESS (low)
     if (distA >= (float)radiusBase + ((Struct_140808920_radBufA*)(((Actor*)target)->GetBoundMax((void*)radBufA)))->unk04) {  // class: GUESS (confidence: medium) (read, not recorded)
-        float* trackB = (float*)this->unk50;  // src: GUESS (medium) second tracked object
+        float* trackB = (float*)this->lastProjectile;  // src: GUESS (medium) second tracked object
         if (trackB) {
             int radiusBaseB = iVATSCameraHitDist;  // src: GUESS (low)
             float distB = dist(target, trackB);  // src: GUESS (medium) distance to second tracked object
@@ -1319,8 +1319,8 @@ void VATS::UpdateVATSLight(Actor* ref) {
 // sub_1408091c0  name: VATS::UseNextCamera  // src: LE_MAP (?UseNextCamera@VATS@@AAE_NXZ, matched within its source file (tools: small pool), confidence: medium: score 15.1, gap 8.5)
 char VATS::UseNextCamera() {
     SKD_FN(1408091c0);
-    if ((char**)this->unk28 != 0) {
-        char** node = (char**)this->unk28;  // src: GUESS (medium) (list walk node)
+    if ((char**)this->cameraShotList != 0) {
+        char** node = (char**)this->cameraShotList;  // src: GUESS (medium) (list walk node)
         BGSCameraShot* cursor = (BGSCameraShot*)*(char**)&this->cameraShot;  // src: GUESS (medium) (current cursor entry)
         do {
             char** next = (char**)node[1];  // src: GUESS (medium) (next list node)

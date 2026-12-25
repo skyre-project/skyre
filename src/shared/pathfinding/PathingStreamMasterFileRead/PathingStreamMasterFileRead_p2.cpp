@@ -37,18 +37,18 @@ extern "C" unsigned int DAT_14369a278;
 // Always true.
 bool PathingStreamMasterFileRead::Read(unsigned char* out /* src: GUESS (high) */) {
     SKD_FN(1404e3b40);
-    Struct_1404e3af0* src = this->unk10;  // src: GUESS (medium) (buffered NVNM cursor)
+    Struct_1404e3af0* src = this->readCursor;  // src: GUESS (medium) (buffered NVNM cursor)
     if (out) {
         if (src) {
             *out = src->unk00;
-            ++*(char**)&this->unk10;
+            ++*(char**)&this->readCursor;
             return true;
         }
         *out = 0;
     }
     *_errno() = EINVAL;
     _invalid_parameter_noinfo();
-    ++*(char**)&this->unk10;
+    ++*(char**)&this->readCursor;
     return true;
 }
 
@@ -58,11 +58,11 @@ bool PathingStreamMasterFileRead::Read(unsigned char* out /* src: GUESS (high) *
 // Always true.
 bool PathingStreamMasterFileRead::DoRead_1404e3b90(unsigned char* out /* src: GUESS (high) */) {
     SKD_FN(1404e3b90);
-    Struct_1404e3af0* cursor = this->unk10;  // src: GUESS (medium) (buffered NVNM read cursor)
+    Struct_1404e3af0* cursor = this->readCursor;  // src: GUESS (medium) (buffered NVNM read cursor)
     if (out) {
         if (cursor) {
             *out = cursor->unk00;
-            ++*(char**)&this->unk10;
+            ++*(char**)&this->readCursor;
             return true;
         }
         *out = 0;
@@ -70,7 +70,7 @@ bool PathingStreamMasterFileRead::DoRead_1404e3b90(unsigned char* out /* src: GU
     *_errno() = EINVAL;
     // CRT invalid-parameter path; execution continues and the cursor still advances.
     _invalid_parameter_noinfo();
-    ++*(char**)&this->unk10;
+    ++*(char**)&this->readCursor;
     return true;
 }
 
@@ -80,7 +80,7 @@ bool PathingStreamMasterFileRead::DoRead_1404e3b90(unsigned char* out /* src: GU
 // Always true.
 unsigned int PathingStreamMasterFileRead::ReadUInt16(unsigned short* out /* src: GUESS (high) */) {
     SKD_FN(1404e3be0);
-    unsigned short* src = (unsigned short*)this->unk10;  // src: GUESS (high) (read cursor, 2-byte buffer)
+    unsigned short* src = (unsigned short*)this->readCursor;  // src: GUESS (high) (read cursor, 2-byte buffer)
     if (out) {
         if (src) {
             *out = *src;
@@ -92,8 +92,8 @@ unsigned int PathingStreamMasterFileRead::ReadUInt16(unsigned short* out /* src:
     _invalid_parameter_noinfo();
 done:
     PathingStreamReadContext* file = this->file;  // src: GUESS (medium) (source TESFile, endian flag at +0x2e9)
-    *(char**)&this->unk10 += 2;
-    if (file->unk2E9) *out = _rotr16(*out, 8);
+    *(char**)&this->readCursor += 2;
+    if (file->isBigEndian) *out = _rotr16(*out, 8);
     return (unsigned int)(bool)(true);
 }
 
@@ -103,7 +103,7 @@ done:
 // Always true.
 unsigned int PathingStreamMasterFileRead::DoRead_1404e3c50(unsigned short* out) {
     SKD_FN(1404e3c50);
-    unsigned short* cursor = (unsigned short*)this->unk10;  // src: GUESS (medium) (buffered NVNM read position)
+    unsigned short* cursor = (unsigned short*)this->readCursor;  // src: GUESS (medium) (buffered NVNM read position)
     if (out) {
         if (cursor) {
             *out = *cursor;
@@ -115,8 +115,8 @@ unsigned int PathingStreamMasterFileRead::DoRead_1404e3c50(unsigned short* out) 
     _invalid_parameter_noinfo();
 done:
     PathingStreamReadContext* sourceFile = this->file;  // src: GUESS (medium) (TESFile whose endianness is checked)
-    *(char**)&this->unk10 += 2;
-    if (sourceFile->unk2E9) *out = _rotr16(*out, 8);
+    *(char**)&this->readCursor += 2;
+    if (sourceFile->isBigEndian) *out = _rotr16(*out, 8);
     return (unsigned int)(bool)(true);
 }
 
@@ -126,7 +126,7 @@ done:
 // Always true.
 unsigned int PathingStreamMasterFileRead::DoRead_1404e3cc0(unsigned* out /* src: GUESS (medium) */) {
     SKD_FN(1404e3cc0);
-    unsigned* src = (unsigned*)this->unk10;  // src: GUESS (medium)
+    unsigned* src = (unsigned*)this->readCursor;  // src: GUESS (medium)
     if (out) {
         if (src) {
             *out = *src;
@@ -138,8 +138,8 @@ unsigned int PathingStreamMasterFileRead::DoRead_1404e3cc0(unsigned* out /* src:
     _invalid_parameter_noinfo();
 done:
     PathingStreamReadContext* file = this->file;  // src: GUESS (medium)
-    *(char**)&this->unk10 += 4;
-    if (file->unk2E9) *out = _byteswap_ulong(*out);
+    *(char**)&this->readCursor += 4;
+    if (file->isBigEndian) *out = _byteswap_ulong(*out);
     return (unsigned int)(bool)(true);
 }
 
@@ -149,7 +149,7 @@ done:
 // Always true.
 unsigned int PathingStreamMasterFileRead::DoRead_1404e3d30(unsigned* out /* src: GUESS (high) */) {
     SKD_FN(1404e3d30);
-    unsigned* cursor = (unsigned*)this->unk10;  // src: GUESS (high)
+    unsigned* cursor = (unsigned*)this->readCursor;  // src: GUESS (high)
     if (out) {
         if (cursor) {
             *out = *cursor;
@@ -161,8 +161,8 @@ unsigned int PathingStreamMasterFileRead::DoRead_1404e3d30(unsigned* out /* src:
     _invalid_parameter_noinfo();
 done:
     PathingStreamReadContext* sourceFile = this->file;  // src: GUESS (medium)
-    *(char**)&this->unk10 += 4;
-    if (sourceFile->unk2E9) *out = _byteswap_ulong(*out);
+    *(char**)&this->readCursor += 4;
+    if (sourceFile->isBigEndian) *out = _byteswap_ulong(*out);
     return (unsigned int)(bool)(true);
 }
 
@@ -172,7 +172,7 @@ done:
 // Always true.
 unsigned int PathingStreamMasterFileRead::DoRead_1404e3da0(unsigned long long* out /* src: GUESS (medium) */) {
     SKD_FN(1404e3da0);
-    unsigned long long* src = (unsigned long long*)this->unk10;  // src: GUESS (medium)
+    unsigned long long* src = (unsigned long long*)this->readCursor;  // src: GUESS (medium)
     if (out) {
         if (src) {
             *out = *src;
@@ -184,8 +184,8 @@ unsigned int PathingStreamMasterFileRead::DoRead_1404e3da0(unsigned long long* o
     _invalid_parameter_noinfo();
 done:
     PathingStreamReadContext* file = this->file;  // src: GUESS (medium) (TESFile source, no header shown)
-    *(char**)&this->unk10 += 8;
-    if (file->unk2E9) *out = _byteswap_uint64(*out);
+    *(char**)&this->readCursor += 8;
+    if (file->isBigEndian) *out = _byteswap_uint64(*out);
     return (unsigned int)(bool)(true);
 }
 
@@ -195,7 +195,7 @@ done:
 // Always true.
 unsigned int PathingStreamMasterFileRead::DoRead_1404e3e10(unsigned long long* out /* src: GUESS (medium) */) {
     SKD_FN(1404e3e10);
-    unsigned long long* src = (unsigned long long*)this->unk10;  // src: GUESS (medium)
+    unsigned long long* src = (unsigned long long*)this->readCursor;  // src: GUESS (medium)
     if (out) {
         if (src) {
             *out = *src;
@@ -207,8 +207,8 @@ unsigned int PathingStreamMasterFileRead::DoRead_1404e3e10(unsigned long long* o
     _invalid_parameter_noinfo();
 done:
     PathingStreamReadContext* file = this->file;  // src: GUESS (medium) -- source TESFile, big-endian flag at +0x2e9
-    *(char**)&this->unk10 += 8;  // advance the NVNM read cursor by one 8-byte value
-    if (file->unk2E9) *out = _byteswap_uint64(*out);
+    *(char**)&this->readCursor += 8;  // advance the NVNM read cursor by one 8-byte value
+    if (file->isBigEndian) *out = _byteswap_uint64(*out);
     return (unsigned int)(bool)(true);
 }
 
@@ -218,7 +218,7 @@ done:
 // Always true.
 unsigned int PathingStreamMasterFileRead::ReadUInt32(unsigned* out /* src: GUESS (high) */) {
     SKD_FN(1404e3e80);
-    unsigned* src = (unsigned*)this->unk10;  // src: GUESS (medium)
+    unsigned* src = (unsigned*)this->readCursor;  // src: GUESS (medium)
     if (out) {
         if (src) {
             *out = *src;
@@ -230,8 +230,8 @@ unsigned int PathingStreamMasterFileRead::ReadUInt32(unsigned* out /* src: GUESS
     _invalid_parameter_noinfo();
 done:
     PathingStreamReadContext* file = this->file;  // src: GUESS (medium)  // TESFile; +0x2e9 is the big-endian flag
-    *(char**)&this->unk10 += 4;
-    if (file->unk2E9) *out = _byteswap_ulong(*out);
+    *(char**)&this->readCursor += 4;
+    if (file->isBigEndian) *out = _byteswap_ulong(*out);
     return (unsigned int)(bool)(true);
 }
 
@@ -239,7 +239,7 @@ done:
 // Checked 32-bit read from a cursor at a1+0x10 into *a2 (optional byteswap per ctx flag), then sub_1401e6d00; returns 1.
 char PathingStreamMasterFileRead::DoReadNumericID(unsigned int* arRetID /* name src: FO4_PDB */) {
     SKD_FN(1404e3ef0);
-    unsigned int* cursor = (unsigned int*)this->unk10;  // src: GUESS (high) read position
+    unsigned int* cursor = (unsigned int*)this->readCursor;  // src: GUESS (high) read position
     PathingStreamReadContext* ctx;  // src: GUESS (medium) context record, holds the byteswap flag at +0x2e9
     if (arRetID) {
         if (cursor) {
@@ -254,9 +254,9 @@ char PathingStreamMasterFileRead::DoReadNumericID(unsigned int* arRetID /* name 
 L6:
     ctx = this->file;
     // Advance the read cursor past the 4-byte value just read.
-    *(long long*)&this->unk10 += 4;
+    *(long long*)&this->readCursor += 4;
     // Context flag at +0x2e9 requests endian swap of the value.
-    if (ctx->unk2E9) {
+    if (ctx->isBigEndian) {
         *arRetID = _byteswap_ulong(*arRetID);
         ctx = this->file;
     }
@@ -282,12 +282,12 @@ char PathingStreamMasterFileRead::DoRead(__int64 dst /* src: GUESS (medium) */) 
         chunkSize = Size;
         if (chunkSize) {
             copyLen = 0x103;
-            if (self_->unk10 && chunkSize <= 0x103) {
-                crt_memcpy(buf, self_->unk10, chunkSize);
+            if (self_->readCursor && chunkSize <= 0x103) {
+                crt_memcpy(buf, self_->readCursor, chunkSize);
                 goto LABEL_10;
             }
             crt_memset(buf, 0, 0x103);
-            if (self_->unk10) {
+            if (self_->readCursor) {
                 if (chunkSize <= 0x103)
                     goto LABEL_10;
                 *_errno() = 0x22;
@@ -301,7 +301,7 @@ char PathingStreamMasterFileRead::DoRead(__int64 dst /* src: GUESS (medium) */) 
             if (chunkSize < 0x103)
                 copyLen = chunkSize;
             buf[copyLen] = 0;
-            *(char**)&self_->unk10 = (char*)self_->unk10 + chunkSize;
+            *(char**)&self_->readCursor = (char*)self_->readCursor + chunkSize;
             ret = (Opaque_1404e3f70_ret*)BSFixedString_ctor_b0f90(&tmp, buf);
             BSFixedString_MoveAssign((char*)dst, (char*)ret);
             BSFixedString_Release((clib::BSFixedString*)&tmp);

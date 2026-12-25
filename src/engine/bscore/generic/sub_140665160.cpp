@@ -21,12 +21,12 @@ extern "C" char DAT_141914a50[];
 // virtual: its callers may test eax). The value in al is unchanged.
 extern "C" unsigned int sub_140665160(_A0x3b6c7024__MemoryManagerFileFactory* self /* src: GUESS (medium) */, Struct_14060a920* ctx /* src: GUESS (low) */, Struct_140665160_outSlot* outSlot /* src: GUESS (medium) */) {
     // Claim the init flag at self+0x20 (0 -> 1); only the winner runs the init below.
-    long prevState = _InterlockedCompareExchange((volatile long*)&self->unk20, 1, 0);  // src: GUESS (high)
+    long prevState = _InterlockedCompareExchange((volatile long*)&self->isFileInUse, 1, 0);  // src: GUESS (high)
     bool won = prevState == 0;  // src: GUESS (high)
     if (!prevState) {
         _mm_mfence();
-        void** slot = &self->unk08;  // src: GUESS (medium)
-        self->unk08 = MemoryManagerFile_vftable;
+        void** slot = &self->singletonFile;  // src: GUESS (medium)
+        self->singletonFile = MemoryManagerFile_vftable;
         BSSystemFile_ctor_bfd70(&self->unk10[0], ctx, (void*)1, (void*)2, false, 0);
         outSlot->unk00 = slot;
     }

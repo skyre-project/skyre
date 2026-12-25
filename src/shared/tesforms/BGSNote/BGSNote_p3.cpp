@@ -34,7 +34,7 @@ TESDescription* BGSNote::SetNoteType(int newState /* src: GUESS (medium) */) {
     void* retVal = (void*)__readgsqword(0x58);  // src: GUESS (medium)
     int* tagSlot = (int*)(((char**)retVal)[g_tls_index] + 0x768);  // src: GUESS (medium)
     TagScope tagGuard(tagSlot);  // src: GUESS (medium)
-    int curState = this->unkB0;  // src: GUESS (medium)
+    int curState = this->noteType;  // src: GUESS (medium)
     if (newState != curState) {
         TESTopic* newHelper = 0;  // src: GUESS (medium)
         if ((unsigned)(curState - 1) <= 1) {
@@ -43,7 +43,7 @@ TESDescription* BGSNote::SetNoteType(int newState /* src: GUESS (medium) */) {
                 oldHelper->__vecDelDtor(1);
             this->topic = nullptr;
         }
-        this->unkB0 = newState;
+        this->noteType = newState;
         int kindIdx = newState - 1;  // src: GUESS (low)
         if (!kindIdx) {
             if (MemoryManager_Instance_uiinitFence != 2)

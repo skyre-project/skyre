@@ -126,8 +126,8 @@ bhkRagdollPenetrationUtil* bhkRagdollPenetrationUtil::Construct() {
     Struct_14105e7b0_holder10* holder10 = (Struct_14105e7b0_holder10*)&this->activeSystems;  // src: GUESS (medium) first holder, at +0x10
     BSTArrayHeapAllocator_ctor((char*)holder10);
     BSTArrayBase_ctor((char*)&holder10->unk10);
-    this->unk28 = 0;
-    this->unk30 = 0;
+    this->lastUpdateTime = 0;
+    this->updateInterval = 0;
     this->initAttempts = 0;
     this->attemptToInitializeNextUpdate = 0;
     unsigned savedTag = core1_tlsAllocTag;  // src: GUESS (medium) alloc tag saved across the free
@@ -136,7 +136,7 @@ bhkRagdollPenetrationUtil* bhkRagdollPenetrationUtil::Construct() {
         BSTArrayHeapAllocator_Deallocate((void**)holder10);
         holder10->unk10 = 0;
     }
-    this->unk30 = 0;
+    this->updateInterval = 0;
     core1_tlsAllocTag = savedTag;
     return this;  // src: GUESS (low)
 }
@@ -146,7 +146,7 @@ bhkRagdollPenetrationUtil* bhkRagdollPenetrationUtil::Construct() {
 char* bhkRagdollPenetrationUtil::castRay(char* out /* src: GUESS (medium) */, char* target /* src: GUESS (low) */, const float* posA /* src: GUESS (low) */, const float* posB /* src: GUESS (low) */, void* a6 /* src: GUESS (low) */, void* a7 /* src: GUESS (low) */) {
     SKD_FN(1410600b0);
     if (target) {
-        int id = this->unk38;  // stored in the high half of the flags dword (src: GUESS (low))
+        int id = this->collisionGroup;  // stored in the high half of the flags dword (src: GUESS (low))
         __m128 firstPair = _mm_loadu_ps(posA);  // src: GUESS (low)
         Blk argBlk;  // src: GUESS (low)
         argBlk.flag = 0;
@@ -195,7 +195,7 @@ void bhkRagdollPenetrationUtil::Clear() {
         BSTArrayHeapAllocator_Deallocate((void**)&this->activeSystems);
         this->activeSystems.size = 0;
     }
-    *(void**)&this->unk30 = 0;
+    *(void**)&this->updateInterval = 0;
 }
 
 // sub_141061a80  name: bhkRagdollPenetrationUtil::`scalar deleting destructor'  // src: FO4_PDB (bhkRagdollPenetrationUtil::`scalar deleting destructor', vtable sim 0.67)

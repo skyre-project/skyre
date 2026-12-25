@@ -54,14 +54,14 @@ struct HavokError {
 
     // flat union member was: const HavokError_vtbl* vtbl;                  // classhdr: vtable access
 
-    int64_t unk08;                            // 08  std::int64_t
-    void* unk10;                              // 10
-    int32_t unk18;                            // 18  std::int32_t
-    uint32_t unk1C;                           // 1C  std::uint32_t
-    uint64_t unk20;                           // 20  std::uint64_t
+    int64_t memSizeAndRefCount;               // 08  std::int64_t  // src: GUESS (confidence: medium) (set to 0x1FFFF; low 16 bits give the size to free, 0xFFFF meaning default)
+    void* disabledReports;                    // 10  // src: GUESS (confidence: high) (records of file name and line that disableReport adds and message checks to suppress)
+    int32_t disabledReportCount;              // 18  std::int32_t  // src: GUESS (confidence: high) (disableReport appends a file and line record; message and enableReport scan this many)
+    uint32_t disabledReportCapacity;          // 1C  std::uint32_t  // src: GUESS (confidence: high) (starts as 0x80000000; low 30 bits are compared with the count before growing)
+    uint64_t disabledIds;                     // 20  std::uint64_t  // src: GUESS (confidence: high) (map of message ids that setEnabled fills and isEnabled looks up)
     uint32_t unk28;                           // 28  std::uint32_t
     uint32_t unk2C;                           // 2C  std::uint32_t
-    int8_t unk30;                             // 30  std::int8_t
+    int8_t tes4RootPath;                      // 30  std::int8_t  // src: GUESS (confidence: medium) (char buffer; when non-empty, assertMessage prefixes it to TES4 and .. source paths)
     unsigned char _pad_31[0x7];
 
     // ---- class methods (classhdr.py) ----
@@ -72,11 +72,11 @@ struct HavokError {
 };
 
 static_assert(sizeof(HavokError) == 0x38, "HavokError layout");
-static_assert(offsetof(HavokError, unk08) == 0x08, "HavokError layout");
-static_assert(offsetof(HavokError, unk10) == 0x10, "HavokError layout");
-static_assert(offsetof(HavokError, unk18) == 0x18, "HavokError layout");
-static_assert(offsetof(HavokError, unk1C) == 0x1C, "HavokError layout");
-static_assert(offsetof(HavokError, unk20) == 0x20, "HavokError layout");
+static_assert(offsetof(HavokError, memSizeAndRefCount) == 0x08, "HavokError layout");
+static_assert(offsetof(HavokError, disabledReports) == 0x10, "HavokError layout");
+static_assert(offsetof(HavokError, disabledReportCount) == 0x18, "HavokError layout");
+static_assert(offsetof(HavokError, disabledReportCapacity) == 0x1C, "HavokError layout");
+static_assert(offsetof(HavokError, disabledIds) == 0x20, "HavokError layout");
 static_assert(offsetof(HavokError, unk28) == 0x28, "HavokError layout");
 static_assert(offsetof(HavokError, unk2C) == 0x2C, "HavokError layout");
-static_assert(offsetof(HavokError, unk30) == 0x30, "HavokError layout");
+static_assert(offsetof(HavokError, tes4RootPath) == 0x30, "HavokError layout");

@@ -476,7 +476,7 @@ void NiMeshPSysData::LoadBinary(NiStream* stream /* src: GUESS (high) */) {
         unsigned int poolCount;  // src: GUESS (medium)
         int c3;
         ReadStream((char*)stream, &poolCount, 4, &c3);
-        sub_140fa4080((char*)&this->unkB8, poolCount);
+        sub_140fa4080((char*)&this->meshPools, poolCount);
 
         for (unsigned int i = 0; i < poolCount; ++i) {
             unsigned int subCount;  // src: GUESS (medium)
@@ -485,14 +485,14 @@ void NiMeshPSysData::LoadBinary(NiStream* stream /* src: GUESS (high) */) {
             if (subCount != 0) {
                 NiObjArray* arr = new NiObjArray();  // src: GUESS (low)
                 arr->SetSize(subCount);
-                if (i >= this->unkB8.freeIdx) {
-                    this->unkB8.freeIdx = i + 1;
-                    ++this->unkB8.size;
-                    (((NiObjArray**)this->unkB8.data))[i] = arr;
+                if (i >= this->meshPools.freeIdx) {
+                    this->meshPools.freeIdx = i + 1;
+                    ++this->meshPools.size;
+                    (((NiObjArray**)this->meshPools.data))[i] = arr;
                 } else {
-                    NiObjArray** base = ((NiObjArray**)this->unkB8.data);
+                    NiObjArray** base = ((NiObjArray**)this->meshPools.data);
                     if (base[i] == nullptr) {
-                        ++this->unkB8.size;
+                        ++this->meshPools.size;
                     }
                     base[i] = arr;
                 }
@@ -554,12 +554,12 @@ void NiMeshPSysData::SaveBinary(NiStream* stream /* src: GUESS (medium) */) {
     *(unsigned char*)&sizeOrByte = *(unsigned char*)&this->fillPoolsOnLoad;
     *(int*)&streamForBool->_absoluteCurrentPos += (((StreamWriteFn)streamForBool->_writeFn))(streamForBool, &sizeOrByte, 1, &valueOrCount, 1);
     NiBinaryStream* streamForWord = streamBase->oStr;  // src: GUESS (medium)
-    valueOrCount = selfBytes->unkB8.freeIdx;
+    valueOrCount = selfBytes->meshPools.freeIdx;
     sizeOrByte = 4;
     *(int*)&streamForWord->_absoluteCurrentPos += (((StreamWriteFn)streamForWord->_writeFn))(streamForWord, &valueOrCount, 4, &sizeOrByte, 1);
     unsigned i = 0;  // src: GUESS (high)
-    for (; i < selfBytes->unkB8.freeIdx; ++i) {
-        __int64 recordArray = (long long)selfBytes->unkB8.data;  // src: GUESS (medium)
+    for (; i < selfBytes->meshPools.freeIdx; ++i) {
+        __int64 recordArray = (long long)selfBytes->meshPools.data;  // src: GUESS (medium)
         NiBinaryStream* recordStream = streamBase->oStr;  // src: GUESS (medium)
         sizeOrByte = 4;
         Struct_140fa31b0_record* record = (Struct_140fa31b0_record*)((char**)recordArray)[i];  // src: GUESS (medium)
@@ -594,21 +594,21 @@ bool NiMeshPSysData::IsEqual(NiObject* other__p /* src: GUESS (medium) */) {
 void** NiMeshPSysData::Destruct() {
     SKD_FN(140fa3410);
     *(void**)this = NiMeshPSysData_vftable;
-    unsigned short remaining = this->unkB8.freeIdx;  // src: GUESS (medium) count of live entries
+    unsigned short remaining = this->meshPools.freeIdx;  // src: GUESS (medium) count of live entries
     while (remaining) {
         unsigned long long idx = (unsigned short)(remaining - 1);  // src: GUESS (medium) index of the last live entry
-        this->unkB8.freeIdx = idx;
-        char* entries = ((char*)this->unkB8.data);  // src: GUESS (medium) pointer array
+        this->meshPools.freeIdx = idx;
+        char* entries = ((char*)this->meshPools.data);  // src: GUESS (medium) pointer array
         char* entry = *(char**)(entries + 8 * idx);  // src: GUESS (medium) element being released
         *(char**)(entries + 8 * idx) = 0;
         if (entry) {
-            this->unkB8.size += 0xffff;
+            this->meshPools.size += 0xffff;
             ((PolymorphicObject*)entry)->DeletingDtor(1);
         }
-        remaining = this->unkB8.freeIdx;
+        remaining = this->meshPools.freeIdx;
     }
-    this->unkB8.__vftable = NiTArray_NiPointer_NiAVObject_Ptr_vftable;
-    crt_NiFree(((char*)this->unkB8.data));
+    this->meshPools.__vftable = NiTArray_NiPointer_NiAVObject_Ptr_vftable;
+    crt_NiFree(((char*)this->meshPools.data));
     // +0xA8 is the particleMeshes refptr (FNV_XBOX_PDB); release it if we hold the last reference
     NiNode* meshes = this->particleMeshes;  // src: GUESS (medium) refcounted mesh holder
     if (meshes && _InterlockedExchangeAdd((volatile long*)&meshes->_refCount, -1) == 1)
@@ -728,7 +728,7 @@ NiMeshPSysData* NiMeshPSysData::Construct() {
     this->particleMeshes = nullptr;
     this->fillPoolsOnLoad = false;
     this->defaultPoolSize = 0;
-    Struct_140fa3b50_embedded* embedded = (Struct_140fa3b50_embedded*)&this->unkB8;  // src: GUESS (low) embedded array at +0xB8, no header type
+    Struct_140fa3b50_embedded* embedded = (Struct_140fa3b50_embedded*)&this->meshPools;  // src: GUESS (low) embedded array at +0xB8, no header type
     embedded->unk10 = 0;
     embedded->unk14 = 0x10000;
     embedded->unk08 = 0;
@@ -740,21 +740,21 @@ NiMeshPSysData* NiMeshPSysData::Construct() {
 NiMeshPSysData* NiMeshPSysData::DeletingDtor(char deleteFlags /* src: GUESS (high) */) {
     SKD_FN(140fa3d20);
     (*(void**)this) = NiMeshPSysData_vftable;
-    unsigned short remaining = this->unkB8.freeIdx;  // src: GUESS (medium) count of queued entries
+    unsigned short remaining = this->meshPools.freeIdx;  // src: GUESS (medium) count of queued entries
     while (remaining) {
         unsigned long long index = (unsigned short)(remaining - 1);  // src: GUESS (medium) last entry index
-        this->unkB8.freeIdx = index;
-        char** entries = ((char**)this->unkB8.data);  // src: GUESS (medium) pointer array
+        this->meshPools.freeIdx = index;
+        char** entries = ((char**)this->meshPools.data);  // src: GUESS (medium) pointer array
         char** entry = (char**)entries[index];  // src: GUESS (medium) object being released
         entries[index] = 0;
         if (entry) {
-            this->unkB8.size += 0xffff;
+            this->meshPools.size += 0xffff;
             ((PolymorphicObject*)entry)->DeletingDtor(1);
         }
-        remaining = this->unkB8.freeIdx;
+        remaining = this->meshPools.freeIdx;
     }
-    this->unkB8.__vftable = NiTArray_NiPointer_NiAVObject_Ptr_vftable;
-    crt_NiFree(((char*)this->unkB8.data));
+    this->meshPools.__vftable = NiTArray_NiPointer_NiAVObject_Ptr_vftable;
+    crt_NiFree(((char*)this->meshPools.data));
     NiNode* meshes = this->particleMeshes;  // src: GUESS (medium) refcounted particle mesh object
     if (meshes && _InterlockedExchangeAdd((volatile long*)&meshes->_refCount, -1) == 1)
         ((NiRefObject*)meshes)->DeleteThis();
@@ -835,7 +835,7 @@ int NiMeshPSysData::ResolveAddedParticles() {
     SKD_FN(140fa3690);
     void* a1 = (void*)this;
     NiMeshPSysData* p = (NiMeshPSysData*)a1;
-    uint16_t i = p->unkA2;
+    uint16_t i = p->addedParticleBaseIndex;
     if (static_cast<uint32_t>(i) < static_cast<uint32_t>(i) + p->addedParticleCount) {
         do {
             NiNode* owner = p->particleMeshes;
@@ -846,7 +846,7 @@ int NiMeshPSysData::ResolveAddedParticles() {
             }
             ++i;
         } while (static_cast<uint32_t>(i) <
-                 static_cast<uint32_t>(p->unkA2) +
+                 static_cast<uint32_t>(p->addedParticleBaseIndex) +
                      static_cast<uint32_t>(p->addedParticleCount));
     }
     return NiPSysData_ResolveAddedParticles(a1);
@@ -857,39 +857,39 @@ int NiMeshPSysData::ResolveAddedParticles() {
 void NiMeshPSysData::SetNumGenerations(unsigned int newCount /* src: GUESS (medium) */) {
     SKD_FN(140fa3800);
     // count mirrors the 16-bit size at +0xCA; shrink or grow towards newCount
-    uint32_t count = this->unkB8.freeIdx;  // src: GUESS (medium)
+    uint32_t count = this->meshPools.freeIdx;  // src: GUESS (medium)
     if (newCount < count) {
         do {
             if ((uint16_t)count) {
                 uint16_t last = count - 1;  // src: GUESS (medium)
-                this->unkB8.freeIdx = last;
-                void*** arrays = (void***)this->unkB8.data;  // src: GUESS (low)
+                this->meshPools.freeIdx = last;
+                void*** arrays = (void***)this->meshPools.data;  // src: GUESS (low)
                 void** item = arrays[last];  // src: GUESS (low)
                 arrays[last] = nullptr;
                 if (item) {
-                    --this->unkB8.size;
+                    --this->meshPools.size;
                     if (item) {
                         ((PolymorphicObject*)item)->DeletingDtor(1);
                     }
                 }
             }
-            count = this->unkB8.freeIdx;
+            count = this->meshPools.freeIdx;
         } while ((uint16_t)count > newCount);
     } else if (newCount > count) {
-        ((long long (*)(void* a1, unsigned int a2))sub_140fa4080)(&this->unkB8, newCount);
+        ((long long (*)(void* a1, unsigned int a2))sub_140fa4080)(&this->meshPools, newCount);
         size_t byteOff = 8ULL * count;  // src: GUESS (medium)
         do {
             ObjArray* newArr = new ObjArray();  // src: GUESS (medium)
             newArr->SetSize_140fa3800(this->defaultPoolSize);
-            if (count >= this->unkB8.freeIdx) {
-                this->unkB8.freeIdx = count + 1;
-                ObjArray** arrays = (ObjArray**)this->unkB8.data;  // src: GUESS (low)
-                ++this->unkB8.size;
+            if (count >= this->meshPools.freeIdx) {
+                this->meshPools.freeIdx = count + 1;
+                ObjArray** arrays = (ObjArray**)this->meshPools.data;  // src: GUESS (low)
+                ++this->meshPools.size;
                 *(ObjArray**)((char*)arrays + byteOff) = newArr;
             } else {
-                ObjArray** arrays = (ObjArray**)this->unkB8.data;  // src: GUESS (low)
+                ObjArray** arrays = (ObjArray**)this->meshPools.data;  // src: GUESS (low)
                 if (!*(ObjArray**)((char*)arrays + byteOff)) {
-                    ++this->unkB8.size;
+                    ++this->meshPools.size;
                 }
                 *(ObjArray**)((char*)arrays + byteOff) = newArr;
             }

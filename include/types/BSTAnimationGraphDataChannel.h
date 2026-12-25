@@ -33,7 +33,7 @@ struct BSTAnimationGraphDataChannel {
     clib::BSFixedString channelName;          // 10  const BSFixedString
     uint32_t value;                           // 18  std::uint32_t
     uint32_t pad1C;                           // 1C  std::uint32_t
-    void* unk20;                              // 20
+    void* sourceActor;                        // 20  // src: GUESS (confidence: medium) (actor the channel polls: its graph holder at +0x38 is called to get the channel value)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSTAnimationGraphDataChannel* DeletingDtor_Actor_Float_ActorCopyGraphVariableChannel(char deleteFlags /* src: GUESS (medium) */); // sub_14021f070
@@ -74,4 +74,4 @@ static_assert(offsetof(BSTAnimationGraphDataChannel, pad0C) == 0x0C, "BSTAnimati
 static_assert(offsetof(BSTAnimationGraphDataChannel, channelName) == 0x10, "BSTAnimationGraphDataChannel layout");
 static_assert(offsetof(BSTAnimationGraphDataChannel, value) == 0x18, "BSTAnimationGraphDataChannel layout");
 static_assert(offsetof(BSTAnimationGraphDataChannel, pad1C) == 0x1C, "BSTAnimationGraphDataChannel layout");
-static_assert(offsetof(BSTAnimationGraphDataChannel, unk20) == 0x20, "BSTAnimationGraphDataChannel layout");
+static_assert(offsetof(BSTAnimationGraphDataChannel, sourceActor) == 0x20, "BSTAnimationGraphDataChannel layout");

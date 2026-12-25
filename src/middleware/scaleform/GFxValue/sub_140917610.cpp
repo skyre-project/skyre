@@ -36,7 +36,7 @@ extern "C" long long sub_140917610(CraftingSubMenus__EnchantConstructMenu* encha
             if (valueType & 0x40)
                 GFxValue_ObjectInterface_ObjectRelease((void*)v8, (char*)&v8, (int*)pobj);
         }
-        if (!enchantConstructMenu->unk0F8) {
+        if (!enchantConstructMenu->showsItemCardName) {
             ItemCard* itemCard = enchantConstructMenu->itemCard;
             if (GFxValue_ObjectInterface_HasMember(itemCard->obj.objectInterface, (char*)itemCard->obj.value, "name",
                                                    (itemCard->obj.type & 0x8F) == 8)) {

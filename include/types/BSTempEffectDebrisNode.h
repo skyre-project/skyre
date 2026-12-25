@@ -13,10 +13,10 @@
 struct BSTempEffectDebrisNode {
     BSTempEffectDebrisNode* next;             // 00  // src: GUESS (confidence: high) +0x0 (old: unk00)
     BSTempEffectDebrisNode* prev;             // 08  // src: GUESS (confidence: high) +0x8 (old: unk08)
-    void* unk10;                              // 10
+    void* debrisObject;                       // 10  // src: GUESS (confidence: high) (list node payload, set to the debris effect and matched in Cleanup)
 };
 
 static_assert(sizeof(BSTempEffectDebrisNode) == 0x18, "BSTempEffectDebrisNode layout");
 static_assert(offsetof(BSTempEffectDebrisNode, next) == 0x00, "BSTempEffectDebrisNode layout");
 static_assert(offsetof(BSTempEffectDebrisNode, prev) == 0x08, "BSTempEffectDebrisNode layout");
-static_assert(offsetof(BSTempEffectDebrisNode, unk10) == 0x10, "BSTempEffectDebrisNode layout");
+static_assert(offsetof(BSTempEffectDebrisNode, debrisObject) == 0x10, "BSTempEffectDebrisNode layout");

@@ -11,10 +11,10 @@
 
 
 struct SayTopicOnceADayNode {
-    void* unk00;                              // 00
-    SayTopicOnceADayNode* unk08;              // 08
+    void* topicInfos;                         // 00  // src: GUESS (confidence: medium) (Head slot takes the SayOnceTopicInfos argument of the ExtraSayTopicInfoOnceADay constructor)
+    SayTopicOnceADayNode* next;               // 08  // src: GUESS (confidence: high) (Chained to build and tear down the list: sub_14018ec50 walks it and frees each node)
 };
 
 static_assert(sizeof(SayTopicOnceADayNode) == 0x10, "SayTopicOnceADayNode layout");
-static_assert(offsetof(SayTopicOnceADayNode, unk00) == 0x00, "SayTopicOnceADayNode layout");
-static_assert(offsetof(SayTopicOnceADayNode, unk08) == 0x08, "SayTopicOnceADayNode layout");
+static_assert(offsetof(SayTopicOnceADayNode, topicInfos) == 0x00, "SayTopicOnceADayNode layout");
+static_assert(offsetof(SayTopicOnceADayNode, next) == 0x08, "SayTopicOnceADayNode layout");

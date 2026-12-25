@@ -8,9 +8,9 @@ using MeshPool = ni::ObjectArray<NiRefObject>;
 
 extern "C" void sub_140fa3e90(NiMeshPSysData* self /* src: GUESS (high) */, unsigned poolIndex /* src: GUESS (high) */,
                               ni::Pointer<NiRefObject> mesh /* src: GUESS (high) */) {
-    if (poolIndex >= self->unkB8.freeIdx)
+    if (poolIndex >= self->meshPools.freeIdx)
         return;
-    MeshPool* const pool = ((MeshPool**)self->unkB8.data)[poolIndex];
+    MeshPool* const pool = ((MeshPool**)self->meshPools.data)[poolIndex];
     if (!pool)
         return;
     if (pool->size < pool->capacity)

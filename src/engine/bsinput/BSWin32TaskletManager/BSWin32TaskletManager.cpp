@@ -155,8 +155,8 @@ BSWin32TaskletManager* BSWin32TaskletManager::Construct(unsigned workerCount /* 
     qwords[0xb] = 0;
     // start the suspended workers, counting only those that were created
     for (; idx < self->numThreads; ++idx) {
-        HANDLE threadHandle = CreateThread(0, 0, BSWin32TaskletManager_ThreadProc, self, CREATE_SUSPENDED, (LPDWORD)((char*)&self->unk60 + 4 * (unsigned long long)idx));  // src: GUESS (medium)
-        *(HANDLE*)((char*)&self->unk30 + 8 * (unsigned long long)idx) = threadHandle;
+        HANDLE threadHandle = CreateThread(0, 0, BSWin32TaskletManager_ThreadProc, self, CREATE_SUSPENDED, (LPDWORD)((char*)&self->threadIDs + 4 * (unsigned long long)idx));  // src: GUESS (medium)
+        *(HANDLE*)((char*)&self->threadHandles + 8 * (unsigned long long)idx) = threadHandle;
         if (!threadHandle) break;
         ++this->numThreadsCreated;
     }
@@ -189,7 +189,7 @@ int BSWin32TaskletManager::Shutdown() {
             ReleaseSemaphore(this->startSemaphore, 1, nullptr);
             n = this->numThreadsCreated;
         }
-        WaitForMultipleObjects(n, (const HANDLE*)&this->unk30, TRUE, INFINITE);
+        WaitForMultipleObjects(n, (const HANDLE*)&this->threadHandles, TRUE, INFINITE);
     }
     if (this->numThreadsCreated) {
         do {
@@ -222,9 +222,9 @@ long long BSWin32TaskletManager::OpenTaskGroupData(BSTaskletGroupData* task__p /
     } else {
         WaitForSingleObject(task->completionSemaphore, 0);
         *(unsigned short*)&task->attached = 0x101;
-        *(long long*)&task->unk48 = 0;
+        *(long long*)&task->queuedTaskCount = 0;
         r = 1;
-        task->unk08 = 0;
+        task->isFinished = 0;
         task->cancelled = 0;
     }
     LeaveCriticalSection((LPCRITICAL_SECTION)&task->groupDataLock[0]);
@@ -254,7 +254,7 @@ long long BSWin32TaskletManager::AttachTaskData(char* task__p /* src: GUESS (med
             task->allowTaskAttach = 0;
         // Result of the enqueue helper becomes the return value.
         unsigned char enqueueResult = this->QueueTaskData(slot);  // src: GUESS (medium)
-        ++*(int*)&task->unk48;
+        ++*(int*)&task->queuedTaskCount;
         result = enqueueResult;
     }
     LeaveCriticalSection((LPCRITICAL_SECTION)(&task->groupDataLock[0]));
@@ -312,7 +312,7 @@ void BSWin32TaskletManager::ProcessTasklet(char* ownerFilter /* src: GUESS (medi
 
     EnterCriticalSection((LPCRITICAL_SECTION)(&this->queueLock[0]));
     unsigned int i = 0;  // src: GUESS (high)
-    char** head = (char**)&this->unkA8;  // src: GUESS (medium)
+    char** head = (char**)&this->taskQueueHeads;  // src: GUESS (medium)
     while (true) {
         task = (BSWin32TaskletData*)*head;
         if (task)
@@ -331,7 +331,7 @@ unlock:
         Struct_1404d6960* vt = (Struct_1404d6960*)(*(void**)task);  // src: GUESS (low)
         BSTaskletGroupTask* owner = group;  // src: GUESS (medium)
         if (!ownerFilter || ownerFilter == (char*)owner) {
-            if (!owner->unk42 && (!task->runOnStartup || ((PredFn)((const BSWin32TaskletData_vtbl*)vt)->OnStartup)(task)))  // class: GUESS (confidence: medium) (read, not recorded)
+            if (!owner->isCancelled && (!task->runOnStartup || ((PredFn)((const BSWin32TaskletData_vtbl*)vt)->OnStartup)(task)))  // class: GUESS (confidence: medium) (read, not recorded)
             {
                 BSWin32TaskletData* taskVt = (BSWin32TaskletData*)(*(void**)task);  // src: GUESS (low)
                 task->runOnStartup = 0;
@@ -341,17 +341,17 @@ unlock:
             task->yielding = 1;  // re-flag: task belongs to another owner, requeued below
         }
 
-        if (!task->yielding || owner->unk42) {
+        if (!task->yielding || owner->isCancelled) {
             ((VoidFn)(*(const BSWin32TaskletData_vtbl**)task)->OnComplete)(task);  // class: GUESS (confidence: medium) (read, not recorded)
             task->groupData = 0;
             task->taskLock.lock = 0;
             _mm_mfence();
-            EnterCriticalSection((LPCRITICAL_SECTION)(&owner->unk18));
+            EnterCriticalSection((LPCRITICAL_SECTION)(&owner->groupLock));
             int done = owner->refCount + 1;  // src: GUESS (medium)
-            bool noPending = owner->unk41 == 0;  // src: GUESS (medium)
+            bool noPending = owner->isDoneSignalSuppressed == 0;  // src: GUESS (medium)
             owner->refCount = done;
             bool signal = noPending && done == owner->pendingCount;  // src: GUESS (medium)
-            LeaveCriticalSection((LPCRITICAL_SECTION)(&owner->unk18));
+            LeaveCriticalSection((LPCRITICAL_SECTION)(&owner->groupLock));
             if (signal)
                 ReleaseSemaphore((HANDLE)owner->owner, 1, nullptr);
         } else {
@@ -367,7 +367,7 @@ unlock:
 unsigned int BSWin32TaskletManager::IsTaskletThread_140ec54c0(int value /* src: GUESS (high) */) {
     SKD_FN(140ec54c0);
     unsigned int n = 0;  // src: GUESS (medium)
-    int* p = (int*)&this->unk60;  // src: GUESS (medium)
+    int* p = (int*)&this->threadIDs;  // src: GUESS (medium)
     do {
         if (*p == value)
             return 1;

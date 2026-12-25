@@ -1091,8 +1091,8 @@ void BSTreeManager::AddTree(BSLeafAnimNode* target /* src: GUESS (medium) */) {
         if (skeleton) {
             TESObjectTREE* bone = (TESObjectTREE*)skeleton->data.objectReference;  // src: GUESS (low)
             ((void (*)(void* a, void* b))BSFadeNode_SetLODMultType)(target, (char*)4);
-            *(float*)&target->unk15C = bone->data.leafAmplitude;
-            *(float*)&target->unk160 = bone->data.leafFrequency;
+            *(float*)&target->leafAmplitude = bone->data.leafAmplitude;
+            *(float*)&target->leafFrequency = bone->data.leafFrequency;
             Struct_14043eb50_lockOwner* guard;  // src: GUESS (medium)
             ((void* (*)(void* guard, void* lock))BSAutoLock_BSSpinLock_ctor)(&guard, &owner->unk18);
             Struct_14043eb50_list* list = (Struct_14043eb50_list*)&owner->unk50;  // src: GUESS (low)

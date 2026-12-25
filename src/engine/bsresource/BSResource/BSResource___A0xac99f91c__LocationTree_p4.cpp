@@ -23,9 +23,9 @@ typedef int (*Fn)(void* self, void* a2, void* a3, void* a4);
 int BSResource___A0xac99f91c__LocationTree::FindInChildren_140ed1c20(void* a2, void* a3, void* a4) {
     SKD_FN(140ed1c20);
     int result = 0;  // src: GUESS (medium) (holds the first child's return value)
-    BSResourceLocationTreeNode* firstChild = (BSResourceLocationTreeNode*)this->unk10;  // src: GUESS (medium) (child at +0x10)
+    BSResourceLocationTreeNode* firstChild = (BSResourceLocationTreeNode*)this->primaryLocation;  // src: GUESS (medium) (child at +0x10)
     if (!firstChild || (result = ((int (*)(void*, void*, void*, void*))(*(const BSResource__Location_vtbl**)firstChild)->DoGetInfo1)(firstChild, a2, a3, a4), result)) {
-        LocationTreeChildNode* secondChild = (LocationTreeChildNode*)this->unk18;  // src: GUESS (medium) (child at +0x18)
+        LocationTreeChildNode* secondChild = (LocationTreeChildNode*)this->fallbackLocation;  // src: GUESS (medium) (child at +0x18)
         if (secondChild) return ((int (*)(void*, void*, void*, void*))(*(const BSResource__Location_vtbl**)secondChild)->DoGetInfo1)(secondChild, a2, a3, a4);
     }
     return result;

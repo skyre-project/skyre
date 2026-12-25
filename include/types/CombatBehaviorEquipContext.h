@@ -19,7 +19,7 @@ struct CombatBehaviorEquipContext {
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     int32_t slot;                            // 00  // src: FO4_PDB (confidence: medium) (CombatBehaviorEquipContext::uiSlot)
     unsigned char _pad_4[0x4];
-    void* unk08;                             // 08
+    void* inventoryItem;                     // 08  // src: GUESS (confidence: medium) (combat inventory item for the slot, compared with the current pick)
     char equipped;                           // 10  // src: FO4_PDB (confidence: medium) (CombatBehaviorEquipContext::bEquipped)
 };
 static_assert(offsetof(CombatBehaviorEquipContext, equipped) == 0x10, "CombatBehaviorEquipContext layout");

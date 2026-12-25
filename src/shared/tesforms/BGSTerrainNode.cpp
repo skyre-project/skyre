@@ -968,10 +968,10 @@ bool BGSTerrainNode::UpdateTerrain(float* aViewPosition /* name src: FO4_PDB */,
     bool forceVisible = (nodeFlags & 1) != 0;  // src: GUESS (low)
     TerrainLodQuadState* owner = (TerrainLodQuadState*)self->manager;  // src: GUESS (low)
     bool needsUpdate;  // src: GUESS (medium)
-    if (lodLevel == owner->unk20) {
+    if (lodLevel == owner->minLODLevel) {
         needsUpdate = false;
     } else if (owner->flags != 0) {
-        needsUpdate = (lodLevel != owner->unkA4);
+        needsUpdate = (lodLevel != owner->forcedLODLevel);
     } else if ((unsigned char)(nodeFlags >> 14) & 1) {
         needsUpdate = true;
     } else {
@@ -1803,7 +1803,7 @@ float BGSTerrainNode::GetRangeSq(float* point /* src: GUESS (medium) */) {
 SpatialQuadNode* BGSTerrainNode::Construct(Struct_1405175a0* owner, SpatialQuadNode* parent, uint16_t x, uint16_t y, unsigned int size) {
     SKD_FN(1405175a0);
     SpatialQuadNode* self = (SpatialQuadNode*)this;
-    self->unk00 = owner;
+    self->terrainManager = owner;
     self->unk08 = 0;
     self->unk10 = 0;
     self->unk18 = 0;
@@ -1815,7 +1815,7 @@ SpatialQuadNode* BGSTerrainNode::Construct(Struct_1405175a0* owner, SpatialQuadN
     TagScope_1405175a0 tag(0x55);
 
     // owner's id counter at +0xC8 hands out self node's id
-    Struct_1405175a0_own* own = (Struct_1405175a0_own*)self->unk00;  // src: GUESS (medium) owning tree object
+    Struct_1405175a0_own* own = (Struct_1405175a0_own*)self->terrainManager;  // src: GUESS (medium) owning tree object
     uint32_t id = own->nodeCount;
     own->nodeCount = id + 1;
     self->unk44 = id;
@@ -1824,7 +1824,7 @@ SpatialQuadNode* BGSTerrainNode::Construct(Struct_1405175a0* owner, SpatialQuadN
     self->flags = y;
     self->children = 0;
 
-    BGSTerrainManager* own2 = (BGSTerrainManager*)self->unk00;  // src: GUESS (medium) owning tree object
+    BGSTerrainManager* own2 = (BGSTerrainManager*)self->terrainManager;  // src: GUESS (medium) owning tree object
     uint32_t node_flags;  // src: GUESS (medium) node flag word
     if (size <= own2->maxLevel) {
         self->childCount &= 0xFFFFF223u;
@@ -1876,17 +1876,17 @@ SpatialQuadNode* BGSTerrainNode::Construct(Struct_1405175a0* owner, SpatialQuadN
         uint16_t ny = y + half;  // src: GUESS (medium) child y origin
         SpatialQuadNode* children = BGSTerrainManager_AllotChildNodes(own2);  // src: GUESS (medium) block of four children
         if (children) {
-            self->children = ((BGSTerrainNode*)children)->Construct((Struct_1405175a0*)self->unk00, self, self->depth, self->flags, half);  // src: GUESS (low)
-            ((BGSTerrainNode*)((SpatialQuadNode*)((Struct_1405175a0_children*)children)->unk50))->Construct((Struct_1405175a0*)self->unk00, self, self->depth, ny, half);  // src: GUESS (low)
-            ((BGSTerrainNode*)((SpatialQuadNode*)((Struct_1405175a0_children*)children)->unkA0))->Construct((Struct_1405175a0*)self->unk00, self, nx, self->flags, half);  // src: GUESS (low)
-            ((BGSTerrainNode*)((SpatialQuadNode*)((Struct_1405175a0_children*)children)->unkF0))->Construct((Struct_1405175a0*)self->unk00, self, nx, ny, half);  // src: GUESS (low)
+            self->children = ((BGSTerrainNode*)children)->Construct((Struct_1405175a0*)self->terrainManager, self, self->depth, self->flags, half);  // src: GUESS (low)
+            ((BGSTerrainNode*)((SpatialQuadNode*)((Struct_1405175a0_children*)children)->unk50))->Construct((Struct_1405175a0*)self->terrainManager, self, self->depth, ny, half);  // src: GUESS (low)
+            ((BGSTerrainNode*)((SpatialQuadNode*)((Struct_1405175a0_children*)children)->unkA0))->Construct((Struct_1405175a0*)self->terrainManager, self, nx, self->flags, half);  // src: GUESS (low)
+            ((BGSTerrainNode*)((SpatialQuadNode*)((Struct_1405175a0_children*)children)->unkF0))->Construct((Struct_1405175a0*)self->terrainManager, self, nx, ny, half);  // src: GUESS (low)
         }
     } else {
         self->children = 0;
     }
 
     // leaf-size nodes register themselves in the owner's table
-    BGSTerrainManager* own3 = (BGSTerrainManager*)self->unk00;  // src: GUESS (medium) owning tree object
+    BGSTerrainManager* own3 = (BGSTerrainManager*)self->terrainManager;  // src: GUESS (medium) owning tree object
     if (size == own3->maxLevel) {
         Struct_1405175a0_leaf_array* leaf_array = (Struct_1405175a0_leaf_array*)&own3->updateNodes;  // src: GUESS (medium) leaf registration array
         HeapAllocFunctor alloc_functor(((char*)leaf_array));  // src: GUESS (medium) heap allocator for the array
@@ -2101,10 +2101,10 @@ char BGSTerrainNode::ShouldSplitObjects(void* probe__p) {
         subObj = (TESWorldSpace*)info->unk08;
     }
     float scale = subObj->distantLODMult;  // src: GUESS (low)
-    if (thresholdKey == info->unk20)
+    if (thresholdKey == info->minLODLevel)
         return 0;
     if (info->flags)
-        return thresholdKey != info->unkA4;
+        return thresholdKey != info->forcedLODLevel;
     if (((self->nodeState) >> 0xf) & 1)
         return 1;
     float dist = ((float (*)(void* a, void* b))BGSTerrainNode_GetRangeSq)(self, probe);  // src: GUESS (low)

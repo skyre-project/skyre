@@ -73,7 +73,7 @@ unsigned BSSubIndexTriShape::ResetSegmentTable() {
     }
     unsigned n = this->numSegments;  // src: GUESS (medium) (segment count)
     this->unkSegCount = n;
-    this->unk170 = 0;
+    this->needsSegmentUpdate = 0;
     return n;
 }
 
@@ -85,7 +85,7 @@ bool BSSubIndexTriShape::UpdateSegmentActiveFlag(unsigned idx /* src: GUESS (med
     Struct_140ff6800_segment* segment = (Struct_140ff6800_segment*)((Struct_140ff6800_segmentData_el*)this->segmentData)[idx].unk00;  // src: GUESS (medium)
     bool active = segment->unk04 != 0;  // src: GUESS (medium)
     segment->unk08 = active;
-    this->unk170 = 1;
+    this->needsSegmentUpdate = 1;
     return active;  // src: GUESS (low)
 }
 
@@ -95,7 +95,7 @@ bool BSSubIndexTriShape::UpdateSegmentActiveFlag(unsigned idx /* src: GUESS (med
 void BSSubIndexTriShape::UpdateSegmentFlags() {
     SKD_FN(140ff6850);
     // dirty flag clear: nothing to do unless marked
-    if (!this->unk170) return;
+    if (!this->needsSegmentUpdate) return;
 
     Rec* records = (Rec*)(this->segmentData);  // src: GUESS (medium) array base at +0x160
     unsigned lastIdx = (this->numSegments) - 1;  // src: GUESS (medium) count - 1
@@ -136,5 +136,5 @@ void BSSubIndexTriShape::UpdateSegmentFlags() {
             rec->b10 = 0;
         }
     }
-    (this->unk170) = 0;
+    (this->needsSegmentUpdate) = 0;
 }

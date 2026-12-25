@@ -10,15 +10,15 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 
 extern "C" FavoriteItemHandler* sub_1409a3870(FavoriteItemHandler* self, char flags /* src: GUESS (high) bit 0 selects free after teardown */) {
     char* field18;  // src: GUESS (low) subobject at +0x18
-    if (self->unk08.data) {
-        BSTArrayHeapAllocator_Deallocate(&self->unk08);
-        field18 = (char*)&self->unk08.size;
-        self->unk08.size = 0;
+    if (self->recentItems.data) {
+        BSTArrayHeapAllocator_Deallocate(&self->recentItems);
+        field18 = (char*)&self->recentItems.size;
+        self->recentItems.size = 0;
     } else {
-        field18 = (char*)&self->unk08.size;
+        field18 = (char*)&self->recentItems.size;
     }
     BSTArrayBase_dtor_e0ca0(field18);
-    BSTArrayHeapAllocator_dtor(&self->unk08);
+    BSTArrayHeapAllocator_dtor(&self->recentItems);
     self->__vftable = BSTEventSink_ShoutAttack_Event_vftable;  // reset vptr to this class's vtable
     if ((flags & 1) != 0)
         operator_delete_sized(self, 0x20);  // deleting dtor: free sizeof(self)

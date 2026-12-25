@@ -47,15 +47,15 @@ extern "C" long long operator_delete_sized(void* p, unsigned int size);  // 1415
 void AlarmPackage::AddCrime(long long apcrime /* name src: FO4_PDB */) {
     SKD_FN(1407b8100);
     if (apcrime != 0) {
-        if (this->unkE0 != 0) {
-            Node* n = new Node(this->unkE0);  // src: GUESS (medium)
-            // unkE8 is the list head, accessed as a raw 64-bit value
-            n->next = (long long)this->unkE8;
-            *(Node**)&this->unkE8 = n;
-            this->unkE0 = apcrime;
+        if (this->firstCrime != 0) {
+            Node* n = new Node(this->firstCrime);  // src: GUESS (medium)
+            // nextCrimeNode is the list head, accessed as a raw 64-bit value
+            n->next = (long long)this->nextCrimeNode;
+            *(Node**)&this->nextCrimeNode = n;
+            this->firstCrime = apcrime;
             return;
         }
-        this->unkE0 = apcrime;
+        this->firstCrime = apcrime;
     }
 }
 
@@ -63,14 +63,14 @@ void AlarmPackage::AddCrime(long long apcrime /* name src: FO4_PDB */) {
 // sub_1407b81c0: find node keyed by a2 in list at a1+0xE0, unlink and free it; if list empty, call sub_140687080(a3,0).
 long long AlarmPackage::RemoveAlarmEntry(Opaque_1407b81c0_key* key /* src: GUESS (medium) */, Actor* actor /* src: GUESS (medium) */) {
     SKD_FN(1407b81c0);
-    Struct_1407b81c0_listHead* listHead = (Struct_1407b81c0_listHead*)&this->unkE0;  // list head lives at +0xE0 (src: GUESS (low))
+    Struct_1407b81c0_listHead* listHead = (Struct_1407b81c0_listHead*)&this->firstCrime;  // list head lives at +0xE0 (src: GUESS (low))
     AlarmEntryNode* firstNode;  // src: GUESS (medium)
     Struct_14017f600* cur;  // src: GUESS (medium)
     Struct_1407b81c0_listHead* prev;  // src: GUESS (medium)
     s64 result;  // src: GUESS (low)
     if (!key)
         goto L14;
-    firstNode = this->unkE8;
+    firstNode = this->nextCrimeNode;
     if (!firstNode && !listHead->unk00)
         goto L14;
     cur = (Struct_14017f600*)listHead;
@@ -88,9 +88,9 @@ long long AlarmPackage::RemoveAlarmEntry(Opaque_1407b81c0_key* key /* src: GUESS
             listHead->unk00 = 0;
             goto L14;
         }
-        this->unkE8 = firstNode->unk08;
-        listHead->unk00 = firstNode->unk00;
-        firstNode->unk08 = 0;
+        this->nextCrimeNode = firstNode->next;
+        listHead->unk00 = firstNode->crime;
+        firstNode->next = 0;
         BSSimpleList_RemoveAll_7f600((Struct_14017f600*)firstNode, 0, 0);
         result = operator_delete_sized(firstNode, 0x10);
     } else {

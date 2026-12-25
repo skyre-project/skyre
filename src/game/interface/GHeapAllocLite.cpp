@@ -202,12 +202,12 @@ unsigned long long* GHeapAllocLite::InitSegment(GHeapTreeSeg* node /* src: GUESS
     PatriciaTreeNode* newNode = (PatriciaTreeNode*)node->Buffer;  // src: GUESS (medium)
     unsigned long long keyBits = node->Size >> this->MinShift;  // src: GUESS (medium)
     PatriciaTreeNode* slot = 0;  // src: GUESS (low)
-    newNode->unk40 = (unsigned long long)node;
+    newNode->segment = (unsigned long long)node;
     newNode->blockSize = keyBits;
     InsertFreeBlockIntoRadixTree(&this->SizeTree, newNode);
     unsigned long long* headSlot = &this->AddrTree;  // src: GUESS (medium)
-    newNode->unk38 = 0;
-    newNode->unk30 = 0;
+    newNode->addrRightChild = 0;
+    newNode->addrLeftChild = 0;
     newNode->key = 0;
     unsigned long long* current = (unsigned long long*)this->AddrTree;  // src: GUESS (medium)
     if (current) {
@@ -218,14 +218,14 @@ unsigned long long* GHeapAllocLite::InitSegment(GHeapTreeSeg* node /* src: GUESS
                 unsigned long long prevProbe = probe;  // src: GUESS (low)
                 probe *= 2;
                 slot = (PatriciaTreeNode*)&current[prevProbe >> 0x3F];
-                unsigned long long* child = (unsigned long long*)slot->unk30;  // src: GUESS (medium)
+                unsigned long long* child = (unsigned long long*)slot->addrLeftChild;  // src: GUESS (medium)
                 if (!child)
                     break;
                 current = child;
                 if (child == (unsigned long long*)newNode)
                     goto done;
             }
-            slot->unk30 = (unsigned long long)newNode;
+            slot->addrLeftChild = (unsigned long long)newNode;
             newNode->key = (unsigned long long)current;
         }
     } else {
@@ -271,8 +271,8 @@ char GHeapAllocLite::TrimAt(Struct_1411b0af0* ownerId /* src: GUESS (medium) */,
         long long newSize = (long long)((unsigned long long)addr - (unsigned long long)node) >> (char)this->MinShift;  // src: GUESS (low)
         node->blockEnd = newSize;
         ((void (*)(void* a, void* b))InsertFreeBlockIntoRadixTree)(&this->SizeTree, node);
-        node->unk38 = 0;
-        node->unk30 = 0;
+        node->rightChild = 0;
+        node->leftChild = 0;
         node->blockKey = 0;
         unsigned long long* cur = (unsigned long long*)rootSlot->unk00;  // src: GUESS (medium) this walk cursor
         if (cur) {
@@ -284,14 +284,14 @@ char GHeapAllocLite::TrimAt(Struct_1411b0af0* ownerId /* src: GUESS (medium) */,
                     unsigned long long prevKey = key;  // src: GUESS (low)
                     key *= 2;
                     parentSlot = (PatriciaTreeNode*)(cur + (prevKey >> 0x3F));
-                    next = (unsigned long long*)parentSlot->unk30;
+                    next = (unsigned long long*)parentSlot->addrLeftChild;
                     if (!next)
                         break;
                     cur = next;
                     if (next == (unsigned long long*)node)
                         goto LABEL_13;
                 }
-                parentSlot->unk30 = (unsigned long long)node;
+                parentSlot->addrLeftChild = (unsigned long long)node;
                 node->blockKey = (unsigned long long)cur;
             }
         } else {
@@ -346,10 +346,10 @@ BSFreeBlockTreeNode* GHeapAllocLite::Extend(Struct_1411b0af0* block /* src: GUES
         found->blockData = block;
         ((void (*)(void* a, void* node))InsertFreeBlockIntoRadixTree)((unsigned long long*)tree + 3, found);
         result = nullptr;
-        found->unk38 = 0;
-        found->unk30 = 0;
+        found->rightChild = 0;
+        found->leftChild = 0;
         found->blockKey = 0;
-        unsigned long long* cur = (unsigned long long*)root->unk00;  // src: GUESS (medium)
+        unsigned long long* cur = (unsigned long long*)root->rootNode;  // src: GUESS (medium)
         if (cur) {
             unsigned long long key = (unsigned long long)found;  // src: GUESS (low)
             if (cur != (unsigned long long*)found) {
@@ -372,7 +372,7 @@ BSFreeBlockTreeNode* GHeapAllocLite::Extend(Struct_1411b0af0* block /* src: GUES
             }
             tree->unk28 += newSize;
         } else {
-            root->unk00 = (unsigned long long)found;
+            root->rootNode = (unsigned long long)found;
             found->blockKey = (unsigned long long)root;
             tree->unk28 += newSize;
         }
@@ -383,10 +383,10 @@ BSFreeBlockTreeNode* GHeapAllocLite::Extend(Struct_1411b0af0* block /* src: GUES
         blockEnd->blockData = block;
         ((void (*)(void* a, void* node))InsertFreeBlockIntoRadixTree)((unsigned long long*)tree + 3, blockEnd);
         result = nullptr;
-        blockEnd->unk38 = 0;
-        blockEnd->unk30 = 0;
+        blockEnd->rightChild = 0;
+        blockEnd->leftChild = 0;
         blockEnd->blockKey = 0;
-        unsigned long long* cur2 = (unsigned long long*)root->unk00;  // src: GUESS (medium)
+        unsigned long long* cur2 = (unsigned long long*)root->rootNode;  // src: GUESS (medium)
         if (cur2) {
             unsigned long long key2 = (unsigned long long)blockEnd;  // src: GUESS (low)
             if (cur2 != (unsigned long long*)blockEnd) {
@@ -406,7 +406,7 @@ BSFreeBlockTreeNode* GHeapAllocLite::Extend(Struct_1411b0af0* block /* src: GUES
                 blockEnd->blockKey = (unsigned long long)cur2;
             }
         } else {
-            root->unk00 = (unsigned long long)blockEnd;
+            root->rootNode = (unsigned long long)blockEnd;
             blockEnd->blockKey = (unsigned long long)root;
         }
     LABEL_19:
@@ -467,10 +467,10 @@ uint64_t* GHeapAllocLite::Free(uint64_t key /* src: GUESS (low) */, BSFreeBlockT
     *(uint64_t*)&freeBlock->blockData = key;
     ((uint64_t (*)(uint64_t* a1, uint64_t* a2))InsertFreeBlockIntoRadixTree)((uint64_t*)pool + 3, (uint64_t*)freeBlock);
     result = 0;
-    freeBlock->unk38 = 0;
-    freeBlock->unk30 = 0;
+    freeBlock->rightChild = 0;
+    freeBlock->leftChild = 0;
     freeBlock->blockKey = 0;
-    root = poolTree->unk00;
+    root = poolTree->rootNode;
     if (root) {
         bit = (uint64_t)freeBlock;
         if (root != (uint64_t)freeBlock) {
@@ -490,7 +490,7 @@ uint64_t* GHeapAllocLite::Free(uint64_t key /* src: GUESS (low) */, BSFreeBlockT
             freeBlock->blockKey = root;
         }
     } else {
-        poolTree->unk00 = (uint64_t)freeBlock;
+        poolTree->rootNode = (uint64_t)freeBlock;
         freeBlock->blockKey = (uint64_t)poolTree;
     }
 done:
@@ -618,11 +618,11 @@ void GHeapAllocLite::splitNode(Struct_1411b1340* node /* src: GUESS (medium) */,
         Struct_1411b18a0_link* link2;  // src: GUESS (low)
         char* next2;  // src: GUESS (low)
         tail->blockSize = tailUnits;
-        tail->unk40 = nodeExtra;
+        tail->segment = nodeExtra;
         InsertFreeBlockIntoRadixTree(&self->unk18[0], tail);
-        tail->unk38 = 0;
+        tail->addrRightChild = 0;
         rootSlot2 = (char**)&self->unk20;
-        tail->unk30 = 0;
+        tail->addrLeftChild = 0;
         *(void**)&tail->key = 0;
         cur2 = (char*)self->unk20;
         if (cur2) {

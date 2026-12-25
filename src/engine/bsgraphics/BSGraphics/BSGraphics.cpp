@@ -813,7 +813,7 @@ unsigned long long BSGraphics::VolumetricLightingUpdateConstants(Struct_1415312d
     FogSettings& fog = *(FogSettings*)settings;
     Constants& constants = *(Constants*)g_BSGraphics_pConstants;
     const BSShadowDirectionalLight* const sun = (const BSShadowDirectionalLight*)g_pMainShadowSceneNode->sunShadowDirLight;
-    const float* const mapEnds = (const float*)&sun->unk598[12];
+    const float* const mapEnds = (const float*)&sun->shadowMapSplitDistances[12];
     for (unsigned i = 0; i < kUsedShadowMaps; ++i) constants.shadowMapEnds[i] = DepthOf(mapEnds[i], camera->viewFrustum);
     constants.lastShadowMapEnd = constants.shadowMapEnds[sun->shadowMapCount - 1];
     constants.shadowMapCount = (float)sun->shadowMapCount;

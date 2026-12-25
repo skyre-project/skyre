@@ -35,7 +35,7 @@ struct BGSSaveLoadFileEntry {
     bool unk65;                               // 65
     bool unk66;                               // 66
     uint8_t unk67;                            // 67  std::uint8_t
-    uint8_t unk68;                            // 68  std::uint8_t
+    uint8_t hasLoadFailed;                    // 68  std::uint8_t  // src: GUESS (confidence: medium) (set when the save file cannot be opened to read its header)
     bool modded;                              // 69
     uint16_t pad6A;                           // 6A  std::uint16_t
     uint32_t characterID;                     // 6C  std::uint32_t
@@ -75,7 +75,7 @@ static_assert(offsetof(BGSSaveLoadFileEntry, loaded) == 0x64, "BGSSaveLoadFileEn
 static_assert(offsetof(BGSSaveLoadFileEntry, unk65) == 0x65, "BGSSaveLoadFileEntry layout");
 static_assert(offsetof(BGSSaveLoadFileEntry, unk66) == 0x66, "BGSSaveLoadFileEntry layout");
 static_assert(offsetof(BGSSaveLoadFileEntry, unk67) == 0x67, "BGSSaveLoadFileEntry layout");
-static_assert(offsetof(BGSSaveLoadFileEntry, unk68) == 0x68, "BGSSaveLoadFileEntry layout");
+static_assert(offsetof(BGSSaveLoadFileEntry, hasLoadFailed) == 0x68, "BGSSaveLoadFileEntry layout");
 static_assert(offsetof(BGSSaveLoadFileEntry, modded) == 0x69, "BGSSaveLoadFileEntry layout");
 static_assert(offsetof(BGSSaveLoadFileEntry, pad6A) == 0x6A, "BGSSaveLoadFileEntry layout");
 static_assert(offsetof(BGSSaveLoadFileEntry, characterID) == 0x6C, "BGSSaveLoadFileEntry layout");

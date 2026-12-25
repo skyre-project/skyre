@@ -172,12 +172,12 @@ DialogueResponseEntry* MenuTopic::Construct_1405ed830(TESQuest* sourceStream /* 
     int childCount = 0;  // src: GUESS (low)
     record->unk00 = 0;
     record->formId = 0;
-    record->unk18 = 0;
+    record->responses = 0;
     record->unk20 = 0;
     record->unk4A = 0;
-    record->unk40 = 0;
+    record->currentResponse = 0;
     record->unk28 = 0;
-    record->unk50 = 0;
+    record->topic = 0;
     record->unk30 = 0;
     record->unk38 = topic;
     record->flags = 0;
@@ -243,7 +243,7 @@ DialogueResponseEntry* MenuTopic::Construct_1405ed830(TESQuest* sourceStream /* 
                     if (mem)
                         child = (long long)DialogueResponse_ctor(mem, topic, listOwner, (char*)parentRec, (long long)node);
                     if (child) {
-                        Struct_1405ed830_link* link = (Struct_1405ed830_link*)&record->unk18;  // src: GUESS (low)
+                        Struct_1405ed830_link* link = (Struct_1405ed830_link*)&record->responses;  // src: GUESS (low)
                         for (Struct_1405ed830_it* it = (Struct_1405ed830_it*)record->unk20; it; it = it->unk08)  // src: GUESS (low)
                             link = (Struct_1405ed830_link*)it;
                         if (link->unk00) {
@@ -267,7 +267,7 @@ DialogueResponseEntry* MenuTopic::Construct_1405ed830(TESQuest* sourceStream /* 
             } while (node);
         }
     }
-    record->unk50 = topic;
+    record->topic = topic;
     record->unk28 = sourceStream;
     return record;  // src: GUESS (low)
 }

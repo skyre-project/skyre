@@ -220,9 +220,9 @@ int LoadingMenu::ProcessMessage_14094b680(UIMessage* request /* src: GUESS (medi
             }
             g_LoadingMenu_ProcessMessage_flag = 1;
             this->currentLocation = 0;
-            *(short*)&this->unk50 = 0;
-            this->unk70 = 0;
-            this->unk78 = 0;
+            *(short*)&this->isInterior = 0;
+            this->nonDefaultScreenCount = 0;
+            this->currentLoadScreen = 0;
             UI3DSceneManager_PushLightScheme(UI3DSceneManager_pInstance, 4);
             MistMenu_Show(0);
             IMenu_RefreshPlatform((char*)this);
@@ -235,7 +235,7 @@ int LoadingMenu::ProcessMessage_14094b680(UIMessage* request /* src: GUESS (medi
         if (payload && *(long long*)request == ((long long)g_pInterfaceStrings->loadingMenu.data) && !this->unk51 && (this->root.type & 0x8fu) - 6 <= 2u) {
             if (UI_GetMenuOpen_69530(UI_pInstance, &g_pInterfaceStrings->mistMenu)) {
                 *(long long*)&this->currentLocation = payload->unk10;
-                *((char*)&this->unk50) = payload->unk18;
+                *((char*)&this->isInterior) = payload->unk18;
                 this->PopulateLoadScreens();
                 GFxValue_ObjectInterface_Invoke((void**)this->root.objectInterface, (char*)this->root.value, 0, str_FadeInMenu, 0, 0,
                                                 (this->root.type & 0x8f) == 8);
@@ -276,11 +276,11 @@ LoadingMenu* LoadingMenu::Construct_14094cc20() {
         menu->root.objectInterface = 0;
         menu->root.type = 0;
         menu->currentLocation = 0;
-        *(unsigned short*)&menu->unk50 = 0;
+        *(unsigned short*)&menu->isInterior = 0;
         ((char* (*)(void* slot /* src: GUESS (low) */))BSTArrayHeapAllocator_ctor)(&menu->loadScreens);  // src: GUESS (low)
         ((char* (*)(void* slot /* src: GUESS (low) */))BSTArrayBase_ctor)(&menu->loadScreens.size);  // src: GUESS (low)
-        menu->unk70 = 0;
-        menu->unk78 = 0;
+        menu->nonDefaultScreenCount = 0;
+        menu->currentLoadScreen = 0;
         // Load the movie into menu+0x10; on success, bind it via vtable slot 0x88.
         if (BSScaleformManager_pInstance->LoadMovie(menu, &menu->uiMovie, str_LoadingMenu, 2, 0.0f)) {
             char* movie = (char*)menu->uiMovie;  // src: GUESS (medium)

@@ -24,7 +24,7 @@ bool CombatTargetLocation::CheckAngle(float* from /* src: GUESS (medium) */, flo
     dir[1] = to[1] - from[1];
     dir[2] = to[2] - from[2];
     vecAngle = NiPoint3_GetZAngleFromVector(dir);
-    float delta = this->unk18 - vecAngle;  // src: GUESS (medium)
+    float delta = this->angle - vecAngle;  // src: GUESS (medium)
     if (delta != 0.0f) {
         // wrap the difference into [-pi, pi]
         if (delta >= 0.0f) {
@@ -34,5 +34,5 @@ bool CombatTargetLocation::CheckAngle(float* from /* src: GUESS (medium) */, flo
             delta = delta + 6.2831855f;
         }
     }
-    return (this->unk1C * 0.5f * scale) > fabsf(delta);
+    return (this->arcWidth * 0.5f * scale) > fabsf(delta);
 }

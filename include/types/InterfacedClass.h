@@ -29,7 +29,7 @@ struct InterfacedClass {
     uint32_t unk10;                           // 10  std::uint32_t
     unsigned char _pad_14[0x4];
     void* unk18;                              // 18
-    void* unk20;                              // 20
+    void* interfaceSlots;                     // 20  // src: GUESS (confidence: medium) (Array of two pointers per thread; AllocateInterface hands out a thread's pair)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD InterfacedClass* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14019bf60
@@ -40,4 +40,4 @@ static_assert(sizeof(InterfacedClass) == 0x28, "InterfacedClass layout");
 static_assert(offsetof(InterfacedClass, unk08) == 0x08, "InterfacedClass layout");
 static_assert(offsetof(InterfacedClass, unk10) == 0x10, "InterfacedClass layout");
 static_assert(offsetof(InterfacedClass, unk18) == 0x18, "InterfacedClass layout");
-static_assert(offsetof(InterfacedClass, unk20) == 0x20, "InterfacedClass layout");
+static_assert(offsetof(InterfacedClass, interfaceSlots) == 0x20, "InterfacedClass layout");

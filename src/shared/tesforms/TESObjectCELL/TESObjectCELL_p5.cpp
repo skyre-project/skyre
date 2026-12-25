@@ -1344,7 +1344,7 @@ void TESObjectCELL::UpdateManagedNodeTransforms() {
     }
     if (lighting) {
         walk((char*)this, (char*)tmpl, &p, offsetof(LOADED_CELL_DATA, animatedRefs), offsetof(LOADED_CELL_DATA, animatedRefCount));
-        walk((char*)this, (char*)tmpl, &p, offsetof(LOADED_CELL_DATA, flickeringLightRefs), offsetof(LOADED_CELL_DATA, unk68));
+        walk((char*)this, (char*)tmpl, &p, offsetof(LOADED_CELL_DATA, flickeringLightRefs), offsetof(LOADED_CELL_DATA, flickeringLightRefCount));
     }
 }
 
@@ -1748,9 +1748,9 @@ int TESObjectCELL::GetPendingWorkCount() {
     try {
         Struct_140195980* mgr = (Struct_140195980*)ModelLoader_pInstance;  // src: GUESS (low) global object read at entry
         BackgroundProcessThread* owner = (BackgroundProcessThread*)mgr->unkB0;  // src: GUESS (low) object stored at +0xb0
-        SynchronizedPriorityQueue* obj = owner->unk70;  // src: GUESS (low) sub-object whose vfunc is called [retyped obj -> SynchronizedPriorityQueue: GUESS (confidence: medium), read off the code]
+        SynchronizedPriorityQueue* obj = owner->taskQueue;  // src: GUESS (low) sub-object whose vfunc is called [retyped obj -> SynchronizedPriorityQueue: GUESS (confidence: medium), read off the code]
         int objValue = ((int (*)(void*))(*(const SynchronizedPriorityQueue_vtbl**)obj)->GetInterfaceCount)(obj);  // src: GUESS (low) vfunc result
-        int baseValue = objValue + (int)owner->unk68;  // src: GUESS (low) sum with owner field
+        int baseValue = objValue + (int)owner->activeCount;  // src: GUESS (low) sum with owner field
         Struct_140195980* state = (Struct_140195980*)ModelLoader_pInstance;  // src: GUESS (low) global re-read under the lock
         unsigned* lock = (unsigned*)&state->lockReferences[0];  // src: GUESS (medium) lock guarding the range read
         BSReadWriteLock_LockForRead(lock);
@@ -2074,7 +2074,7 @@ void TESObjectCELL::DetachHavok() {
                     }
                 }
             }
-            targetObj->acousticSpaceListener->unk18 = 0;
+            targetObj->acousticSpaceListener->shouldQueueRemovals = 0;
         }
     }
     TESObjectCELL_SetWaterObjectsDisabled(this, 1);

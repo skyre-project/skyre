@@ -256,7 +256,7 @@ __forceinline void KeepHeightWithRider(Actor* actor, const float* center, float 
     const float z = center[2] - actor->data.location.z;
     const float maxSquared = maxRadius * maxRadius;
     if (!(x * x + y * y + z * z > maxSquared + maxSquared)) return;
-    request->unk114 = 1;
+    request->keepsGroundClearance = 1;
     request->useHeightOffset = 1;  // src: FO4_PDB (bUseHeightOffset)
     request->heightOffsetMin = fPlayerFlyingMountTravelMinHeight_GENERAL;
     request->heightOffsetMax = fPlayerFlyingMountTravelMaxHeight_GENERAL;

@@ -51,9 +51,9 @@ struct CombatManager {
     unsigned char _pad_30[0x18];
     float combatMusicStartedTimeStamp;       // 48  // src: FO4_PDB (confidence: medium) (CombatManager::fCombatMusicStartedTimeStamp)
     float combatMusicStopTimer;              // 4C  // src: FO4_PDB (confidence: medium) (CombatManager::CombatMusicStopTimer)
-    float unk50;                             // 50
+    float combatMusicStopDelay;              // 50  // src: GUESS (confidence: high) (set to fCombatMusicStopTime; music stops once that long has passed)
     float combatMusicUpdateTimer;            // 54  // src: FO4_PDB (confidence: medium) (CombatManager::CombatMusicUpdateTimer)
-    float unk58;                             // 58
+    float combatMusicUpdateDelay;            // 58  // src: GUESS (confidence: high) (set to fCombatMusicUpdateTime; compared with time since the last update)
     int32_t combatantCount;                  // 5C  // src: FO4_PDB (confidence: medium) (CombatManager::uiCombatantCount)
     int32_t nextGroupID;                     // 60  // src: FO4_PDB (confidence: medium) (CombatManager::uiNextGroupID)
 };

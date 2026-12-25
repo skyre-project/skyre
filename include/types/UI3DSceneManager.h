@@ -29,7 +29,7 @@ struct UI3DSceneManager {
     uint16_t pad02;                           // 02  std::uint16_t
     uint32_t pad04;                           // 04  std::uint32_t
     BSCullingProcess* cullingProcess;         // 08
-    BSShaderAccumulator* unk10;               // 10  NiPointer<BSShaderAccumulator>
+    BSShaderAccumulator* shaderAccumulator;   // 10  NiPointer<BSShaderAccumulator>  // src: GUESS (confidence: medium) (a BSShaderAccumulator that gets the camera position before UI drawing)
     BSShaderAccumulator* sp3dInterfaceAccum;  // 18  NiPointer<BSShaderAccumulator>  // src: FO4_PDB +0x18 (old: unk18)
     NiCamera* camera;                         // 20  NiPointer<NiCamera>
     clib::BSSpinLock lock;                    // 28  mutable BSSpinLock
@@ -74,7 +74,7 @@ static_assert(offsetof(UI3DSceneManager, pad01) == 0x01, "UI3DSceneManager layou
 static_assert(offsetof(UI3DSceneManager, pad02) == 0x02, "UI3DSceneManager layout");
 static_assert(offsetof(UI3DSceneManager, pad04) == 0x04, "UI3DSceneManager layout");
 static_assert(offsetof(UI3DSceneManager, cullingProcess) == 0x08, "UI3DSceneManager layout");
-static_assert(offsetof(UI3DSceneManager, unk10) == 0x10, "UI3DSceneManager layout");
+static_assert(offsetof(UI3DSceneManager, shaderAccumulator) == 0x10, "UI3DSceneManager layout");
 static_assert(offsetof(UI3DSceneManager, sp3dInterfaceAccum) == 0x18, "UI3DSceneManager layout");
 static_assert(offsetof(UI3DSceneManager, camera) == 0x20, "UI3DSceneManager layout");
 static_assert(offsetof(UI3DSceneManager, lock) == 0x28, "UI3DSceneManager layout");

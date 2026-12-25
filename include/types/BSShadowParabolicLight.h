@@ -102,7 +102,7 @@ static_assert(offsetof(BSShadowParabolicLight, lensFlareData) == 0x138, "BSShado
 static_assert(offsetof(BSShadowParabolicLight, shadowMapCount) == 0x140, "BSShadowParabolicLight layout");
 static_assert(offsetof(BSShadowParabolicLight, unk144) == 0x144, "BSShadowParabolicLight layout");
 static_assert(offsetof(BSShadowParabolicLight, shadowMapDataList) == 0x148, "BSShadowParabolicLight layout");
-static_assert(offsetof(BSShadowParabolicLight, unk160) == 0x160, "BSShadowParabolicLight layout");
+static_assert(offsetof(BSShadowParabolicLight, focusShadowMaps) == 0x160, "BSShadowParabolicLight layout");
 static_assert(offsetof(BSShadowParabolicLight, shadowMapData) == 0x161, "BSShadowParabolicLight layout");
 static_assert(offsetof(BSShadowParabolicLight, maskIndex) == 0x520, "BSShadowParabolicLight layout");
 static_assert(offsetof(BSShadowParabolicLight, accumulatedIndex) == 0x524, "BSShadowParabolicLight layout");
@@ -110,7 +110,7 @@ static_assert(offsetof(BSShadowParabolicLight, sceneAccumArray) == 0x528, "BSSha
 static_assert(offsetof(BSShadowParabolicLight, shadowBiasScale) == 0x540, "BSShadowParabolicLight layout");
 static_assert(offsetof(BSShadowParabolicLight, projectedBoundingBox) == 0x544, "BSShadowParabolicLight layout");
 static_assert(offsetof(BSShadowParabolicLight, sceneGraphIndex) == 0x554, "BSShadowParabolicLight layout");
-static_assert(offsetof(BSShadowParabolicLight, unk558) == 0x558, "BSShadowParabolicLight layout");
+static_assert(offsetof(BSShadowParabolicLight, hasFocusShadows) == 0x558, "BSShadowParabolicLight layout");
 static_assert(offsetof(BSShadowParabolicLight, pad559) == 0x559, "BSShadowParabolicLight layout");
 static_assert(offsetof(BSShadowParabolicLight, pad55A) == 0x55A, "BSShadowParabolicLight layout");
 static_assert(offsetof(BSShadowParabolicLight, pad55B) == 0x55B, "BSShadowParabolicLight layout");

@@ -494,7 +494,7 @@ stat:
         }
         if (running != hdr[9] + hdr[0]) {
             StdString msg;  // src: GUESS (low)
-            futSetLastError(1, std_string_ctor_0cbc0(&msg, &stream->unk08));
+            futSetLastError(1, std_string_ctor_0cbc0(&msg, &stream->fileName));
             goto fail8;
         }
         CompactingStore_Accessor_dtor(&g);

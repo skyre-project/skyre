@@ -32,7 +32,7 @@ struct InstantInteractionCallback : public IAnimationSetCallbackFunctor, public 
 
     unsigned char _pad_C[0x4];
     Actor* actor;                             // 10  (retail code: Actor)  // src: GUESS (confidence: medium) +0x10 (old: unk10)
-    clib::BSFixedString unk18;                // 18  BSFixedString
+    clib::BSFixedString animationEvent;       // 18  BSFixedString  // src: GUESS (confidence: medium) (string put into the action data when the queued interaction animation is played)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD InstantInteractionCallback* Construct(Actor* payload /* src: GUESS (medium) */, void* const* src /* src: GUESS (medium) */);           // sub_14071a730
@@ -43,4 +43,4 @@ struct InstantInteractionCallback : public IAnimationSetCallbackFunctor, public 
 static_assert(sizeof(InstantInteractionCallback) == 0x20, "InstantInteractionCallback layout");
 static_assert(offsetof(InstantInteractionCallback, _refCount) == 0x08, "InstantInteractionCallback layout");
 static_assert(offsetof(InstantInteractionCallback, actor) == 0x10, "InstantInteractionCallback layout");
-static_assert(offsetof(InstantInteractionCallback, unk18) == 0x18, "InstantInteractionCallback layout");
+static_assert(offsetof(InstantInteractionCallback, animationEvent) == 0x18, "InstantInteractionCallback layout");

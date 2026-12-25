@@ -38,9 +38,9 @@ struct CombatInventory {
     void* unk110;                             // 110
     unsigned char desiredEquipment[0x30];     // 118  // src: FO4_PDB (confidence: medium) (CombatInventory::DesiredEquipment)
     unsigned char currentEquipment[0x30];     // 148  // src: FO4_PDB (confidence: medium) (CombatInventory::CurrentEquipment)
-    void* unk178;                             // 178
+    void* equippedItems;                      // 178  // src: GUESS (confidence: high) (equip appends the item with a time here, unequip erases it)
     unsigned char _pad_180[0x8];
-    uint32_t unk188;                          // 188
+    uint32_t equippedItemCount;               // 188  // src: GUESS (confidence: high) (bounds the loops over the equipped item array and is zeroed with it)
     unsigned char _pad_18C[0x4];
     unsigned char unk190[0x4];                // 190
     unsigned char updateTimer[0x4];           // 194  // src: FO4_PDB (confidence: medium) (CombatInventory::UpdateTimer)

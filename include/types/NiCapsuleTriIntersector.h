@@ -50,11 +50,11 @@ struct NiCapsuleTriIntersector : public NiIntersector {
 };
 
 static_assert(sizeof(NiCapsuleTriIntersector) == 0x70, "NiCapsuleTriIntersector layout");
-static_assert(offsetof(NiCapsuleTriIntersector, unk08) == 0x08, "NiCapsuleTriIntersector layout");
-static_assert(offsetof(NiCapsuleTriIntersector, unk0C) == 0x0C, "NiCapsuleTriIntersector layout");
+static_assert(offsetof(NiCapsuleTriIntersector, maxTime) == 0x08, "NiCapsuleTriIntersector layout");
+static_assert(offsetof(NiCapsuleTriIntersector, derivativeStep) == 0x0C, "NiCapsuleTriIntersector layout");
 static_assert(offsetof(NiCapsuleTriIntersector, unk10) == 0x10, "NiCapsuleTriIntersector layout");
-static_assert(offsetof(NiCapsuleTriIntersector, unk14) == 0x14, "NiCapsuleTriIntersector layout");
-static_assert(offsetof(NiCapsuleTriIntersector, unk18) == 0x18, "NiCapsuleTriIntersector layout");
+static_assert(offsetof(NiCapsuleTriIntersector, tolerance) == 0x14, "NiCapsuleTriIntersector layout");
+static_assert(offsetof(NiCapsuleTriIntersector, maxIterations) == 0x18, "NiCapsuleTriIntersector layout");
 static_assert(offsetof(NiCapsuleTriIntersector, intersectionType) == 0x1C, "NiCapsuleTriIntersector layout");
 static_assert(offsetof(NiCapsuleTriIntersector, contactTime) == 0x20, "NiCapsuleTriIntersector layout");
 static_assert(offsetof(NiCapsuleTriIntersector, unk24) == 0x24, "NiCapsuleTriIntersector layout");

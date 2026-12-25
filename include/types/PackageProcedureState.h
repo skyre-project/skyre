@@ -12,7 +12,7 @@
 
 struct PackageProcedureState {
     unsigned char _pad_0[0x8];
-    uint32_t unk08;                           // 08  std::uint32_t
+    uint32_t targetHandle;                    // 08  std::uint32_t  // src: GUESS (confidence: high) (resolved by GetSmartPointer to the ref whose location the actor is moved to)
     unsigned char _pad_C[0x4];
     void* owner;                              // 10  // src: GUESS (confidence: medium) +0x10 (old: unk10)
     uint8_t flags;                            // 18  std::uint8_t  // src: GUESS (confidence: medium) +0x18 (old: unk18)
@@ -21,7 +21,7 @@ struct PackageProcedureState {
 };
 
 static_assert(sizeof(PackageProcedureState) == 0x20, "PackageProcedureState layout");
-static_assert(offsetof(PackageProcedureState, unk08) == 0x08, "PackageProcedureState layout");
+static_assert(offsetof(PackageProcedureState, targetHandle) == 0x08, "PackageProcedureState layout");
 static_assert(offsetof(PackageProcedureState, owner) == 0x10, "PackageProcedureState layout");
 static_assert(offsetof(PackageProcedureState, flags) == 0x18, "PackageProcedureState layout");
 static_assert(offsetof(PackageProcedureState, unk19) == 0x19, "PackageProcedureState layout");

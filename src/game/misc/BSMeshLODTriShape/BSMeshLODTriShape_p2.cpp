@@ -11,9 +11,9 @@ long long BSMeshLODTriShape::CopyMembers(BSMeshLODTriShape* dst /* src: GUESS (m
     SKD_FN(14156fa80);
     // Base copy runs first; the field copies below follow it.
     BSTriShape_CopyMembers(this, dst, context);
-    dst->unk160 = this->unk160;
-    dst->unk164 = this->unk164;
-    dst->unk168 = this->unk168;
+    dst->lod0TriangleCount = this->lod0TriangleCount;
+    dst->lod1TriangleCount = this->lod1TriangleCount;
+    dst->lod2TriangleCount = this->lod2TriangleCount;
     unsigned char result = this->lodMode;  // this: GUESS (medium)
     dst->lodMode = result;
     return result;

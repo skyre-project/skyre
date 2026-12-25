@@ -91,6 +91,6 @@ struct BGSProcedurePatrol : public BGSProcedureTyped {
 
 static_assert(sizeof(BGSProcedurePatrol) == 0x38, "BGSProcedurePatrol layout");
 static_assert(offsetof(BGSProcedurePatrol, parameters) == 0x08, "BGSProcedurePatrol layout");
-static_assert(offsetof(BGSProcedurePatrol, unk20) == 0x20, "BGSProcedurePatrol layout");
+static_assert(offsetof(BGSProcedurePatrol, parametersArePointers) == 0x20, "BGSProcedurePatrol layout");
 static_assert(offsetof(BGSProcedurePatrol, flags) == 0x28, "BGSProcedurePatrol layout");
 static_assert(offsetof(BGSProcedurePatrol, flagOverrides) == 0x30, "BGSProcedurePatrol layout");

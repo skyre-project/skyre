@@ -269,7 +269,7 @@ ShadowSceneNode* ShadowSceneNode::Construct(unsigned addedLights /* src: GUESS (
     makeEmpty(this->activeShadowLights);
     sub_141513fc0(&this->lightQueueAdd, addedLights);  // with room for so many
     sub_141513fc0(&this->lightQueueRemove, removedLights);
-    sub_141513fc0(&this->unk190, lights3);
+    sub_141513fc0(&this->lightQueueUpdate, lights3);
     *(long long*)&this->lightQueueLock = 0;
     sub_140222890(&this->litGeometry, litObjects);
     sub_140222890(&this->objectList1, objects1);
@@ -352,7 +352,7 @@ void ShadowSceneNode::ProcessQueuedRemovals(void* light__p) {
     SKD_FN(14150dbf0);
     RefObj* light = (RefObj*)light__p;
     Arr& queued = *(Arr*)&this->lightQueueRemove;  // src: GUESS (confidence: medium) (read off the code: member none)
-    Arr& shadow = *(Arr*)&this->unk190;
+    Arr& shadow = *(Arr*)&this->lightQueueUpdate;
     Arr& lights = *(Arr*)&this->litGeometry;
     Arr& active = *(Arr*)&this->objectList1;
     if (!light) {

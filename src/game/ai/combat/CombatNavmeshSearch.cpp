@@ -113,7 +113,7 @@ CombatNavmeshSearch* CombatNavmeshSearch::Construct(void* actor /* src: GUESS (m
     BSScrapArray_ctor_e3260((void**)self + 0x2e, 0x20);  // src: GUESS (low)
     BSScrapArray_Initialize((void**)self + 0x32, 0x20);  // src: GUESS (low)
     ((CombatNavmeshSearch*)self)->waypointArray = 0;
-    ((CombatNavmeshSearch*)self)->unk1B8 = 0;
+    ((CombatNavmeshSearch*)self)->waypointArrayData = 0;
     self->unk1C0 = 0;
     BSTArrayBase_ctor((void**)self + 0x39);  // src: GUESS (low)
     ((CombatNavmeshSearch*)self)->alternateGoalNode = 0;

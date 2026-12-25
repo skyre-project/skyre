@@ -21,7 +21,7 @@ static_assert(sizeof(Struct_140acae70_result) == 0x140, "Struct_140acae70_result
 extern "C" long long sub_140acae70(RagdollContactModifierHolder* self /* src: GUESS (medium) */) {
     Struct_140acae70_result* result = (Struct_140acae70_result*)self->cachedRootNode;  // src: GUESS (medium)
     if (!result) {
-        result = (Struct_140acae70_result*)((Struct_RagdollContactModifierHolder_unk00*)self->unk00)->unk78;
+        result = (Struct_140acae70_result*)((Struct_RagdollContactModifierHolder_unk00*)self->character)->unk78;
         if (result)
             return result->unk138;
     }

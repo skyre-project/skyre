@@ -18,8 +18,8 @@ struct BSResource___A0xac99f91c__LocationTree {
     uint8_t pad09;                            // 09  std::uint8_t
     uint16_t pad0A;                           // 0A  std::uint16_t
     uint32_t pad0C;                           // 0C  std::uint32_t
-    void* unk10;                              // 10
-    void* unk18;                              // 18
+    void* primaryLocation;                    // 10  // src: GUESS (confidence: medium) (child location every request tries first)
+    void* fallbackLocation;                   // 18  // src: GUESS (confidence: medium) (child tried only if the first is absent or fails)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSResource___A0xac99f91c__LocationTree* Destruct_140ed0ce0(char flags /* src: GUESS (high) */); // sub_140ed0ce0
@@ -36,5 +36,5 @@ static_assert(offsetof(BSResource___A0xac99f91c__LocationTree, mounted) == 0x08,
 static_assert(offsetof(BSResource___A0xac99f91c__LocationTree, pad09) == 0x09, "BSResource___A0xac99f91c__LocationTree layout");
 static_assert(offsetof(BSResource___A0xac99f91c__LocationTree, pad0A) == 0x0A, "BSResource___A0xac99f91c__LocationTree layout");
 static_assert(offsetof(BSResource___A0xac99f91c__LocationTree, pad0C) == 0x0C, "BSResource___A0xac99f91c__LocationTree layout");
-static_assert(offsetof(BSResource___A0xac99f91c__LocationTree, unk10) == 0x10, "BSResource___A0xac99f91c__LocationTree layout");
-static_assert(offsetof(BSResource___A0xac99f91c__LocationTree, unk18) == 0x18, "BSResource___A0xac99f91c__LocationTree layout");
+static_assert(offsetof(BSResource___A0xac99f91c__LocationTree, primaryLocation) == 0x10, "BSResource___A0xac99f91c__LocationTree layout");
+static_assert(offsetof(BSResource___A0xac99f91c__LocationTree, fallbackLocation) == 0x18, "BSResource___A0xac99f91c__LocationTree layout");

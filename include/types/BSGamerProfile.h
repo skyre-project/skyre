@@ -42,7 +42,7 @@ struct BSGamerProfile : public BSTEventSinkT<BSSaveDataEvent> {
 
     // flat union member was: const BSGamerProfile_vtbl* vtbl;              // classhdr: vtable access
 
-    clib::BSTArray<void> unk08;               // 08  BSTArray<void>
+    clib::BSTArray<void> profileEventSource;  // 08  BSTArray<void>  // src: GUESS (confidence: high) (sinks of the profile event register here and ProcessEvent sends through it)
     uint8_t unk20[16];                        // 20  std::uint8_t [0x10]
     uint8_t unk30[8];                         // 30  std::uint8_t [0x8]
     uint8_t unk38[16];                        // 38  std::uint8_t [0x10]
@@ -75,7 +75,7 @@ struct BSGamerProfile : public BSTEventSinkT<BSSaveDataEvent> {
 };
 
 static_assert(sizeof(BSGamerProfile) == 0xC0, "BSGamerProfile layout");
-static_assert(offsetof(BSGamerProfile, unk08) == 0x08, "BSGamerProfile layout");
+static_assert(offsetof(BSGamerProfile, profileEventSource) == 0x08, "BSGamerProfile layout");
 static_assert(offsetof(BSGamerProfile, unk20) == 0x20, "BSGamerProfile layout");
 static_assert(offsetof(BSGamerProfile, unk30) == 0x30, "BSGamerProfile layout");
 static_assert(offsetof(BSGamerProfile, unk38) == 0x38, "BSGamerProfile layout");

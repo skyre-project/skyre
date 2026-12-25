@@ -107,7 +107,7 @@ static_assert(offsetof(BSShadowFrustumLight, lensFlareData) == 0x138, "BSShadowF
 static_assert(offsetof(BSShadowFrustumLight, shadowMapCount) == 0x140, "BSShadowFrustumLight layout");
 static_assert(offsetof(BSShadowFrustumLight, unk144) == 0x144, "BSShadowFrustumLight layout");
 static_assert(offsetof(BSShadowFrustumLight, shadowMapDataList) == 0x148, "BSShadowFrustumLight layout");
-static_assert(offsetof(BSShadowFrustumLight, unk160) == 0x160, "BSShadowFrustumLight layout");
+static_assert(offsetof(BSShadowFrustumLight, focusShadowMaps) == 0x160, "BSShadowFrustumLight layout");
 static_assert(offsetof(BSShadowFrustumLight, shadowMapData) == 0x161, "BSShadowFrustumLight layout");
 static_assert(offsetof(BSShadowFrustumLight, maskIndex) == 0x520, "BSShadowFrustumLight layout");
 static_assert(offsetof(BSShadowFrustumLight, accumulatedIndex) == 0x524, "BSShadowFrustumLight layout");
@@ -115,7 +115,7 @@ static_assert(offsetof(BSShadowFrustumLight, sceneAccumArray) == 0x528, "BSShado
 static_assert(offsetof(BSShadowFrustumLight, shadowBiasScale) == 0x540, "BSShadowFrustumLight layout");
 static_assert(offsetof(BSShadowFrustumLight, projectedBoundingBox) == 0x544, "BSShadowFrustumLight layout");
 static_assert(offsetof(BSShadowFrustumLight, sceneGraphIndex) == 0x554, "BSShadowFrustumLight layout");
-static_assert(offsetof(BSShadowFrustumLight, unk558) == 0x558, "BSShadowFrustumLight layout");
+static_assert(offsetof(BSShadowFrustumLight, hasFocusShadows) == 0x558, "BSShadowFrustumLight layout");
 static_assert(offsetof(BSShadowFrustumLight, pad559) == 0x559, "BSShadowFrustumLight layout");
 static_assert(offsetof(BSShadowFrustumLight, pad55A) == 0x55A, "BSShadowFrustumLight layout");
 static_assert(offsetof(BSShadowFrustumLight, pad55B) == 0x55B, "BSShadowFrustumLight layout");

@@ -11,12 +11,12 @@
 
 
 struct SaveBufferedWriter {
-    uint64_t unk00;                           // 00  std::uint64_t
+    uint64_t bufferSize;                      // 00  std::uint64_t  // src: GUESS (confidence: high) (space left is computed as buffer plus this minus cursor)
     void* buffer;                             // 08  // src: GUESS (confidence: medium) +0x8 (old: unk08)
     void* cursor;                             // 10  // src: GUESS (confidence: medium) +0x10 (old: unk10)
 };
 
 static_assert(sizeof(SaveBufferedWriter) == 0x18, "SaveBufferedWriter layout");
-static_assert(offsetof(SaveBufferedWriter, unk00) == 0x00, "SaveBufferedWriter layout");
+static_assert(offsetof(SaveBufferedWriter, bufferSize) == 0x00, "SaveBufferedWriter layout");
 static_assert(offsetof(SaveBufferedWriter, buffer) == 0x08, "SaveBufferedWriter layout");
 static_assert(offsetof(SaveBufferedWriter, cursor) == 0x10, "SaveBufferedWriter layout");

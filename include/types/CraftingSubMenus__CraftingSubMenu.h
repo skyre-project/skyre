@@ -57,7 +57,7 @@ struct CraftingSubMenus__CraftingSubMenu : public FxDelegateHandler, public BSTE
     clib::GFxValue additionalDescription;     // B0  GFxValue
     clib::GFxValue menuName;                  // C8  GFxValue
     clib::GFxValue buttonText;                // E0  GFxValue
-    bool unk0F8;                              // F8
+    bool showsItemCardName;                   // F8  // src: GUESS (confidence: medium) (when false, UpdateItemInfo deletes the "name" member of the item card)
     uint8_t pad0F9;                           // F9  std::uint8_t
     uint16_t pad0FA;                          // FA  std::uint16_t
     uint32_t pad0FC;                          // FC  std::uint32_t
@@ -88,7 +88,7 @@ static_assert(offsetof(CraftingSubMenus__CraftingSubMenu, bottomBarInfo) == 0x98
 static_assert(offsetof(CraftingSubMenus__CraftingSubMenu, additionalDescription) == 0xB0, "CraftingSubMenus__CraftingSubMenu layout");
 static_assert(offsetof(CraftingSubMenus__CraftingSubMenu, menuName) == 0xC8, "CraftingSubMenus__CraftingSubMenu layout");
 static_assert(offsetof(CraftingSubMenus__CraftingSubMenu, buttonText) == 0xE0, "CraftingSubMenus__CraftingSubMenu layout");
-static_assert(offsetof(CraftingSubMenus__CraftingSubMenu, unk0F8) == 0xF8, "CraftingSubMenus__CraftingSubMenu layout");
+static_assert(offsetof(CraftingSubMenus__CraftingSubMenu, showsItemCardName) == 0xF8, "CraftingSubMenus__CraftingSubMenu layout");
 static_assert(offsetof(CraftingSubMenus__CraftingSubMenu, pad0F9) == 0xF9, "CraftingSubMenus__CraftingSubMenu layout");
 static_assert(offsetof(CraftingSubMenus__CraftingSubMenu, pad0FA) == 0xFA, "CraftingSubMenus__CraftingSubMenu layout");
 static_assert(offsetof(CraftingSubMenus__CraftingSubMenu, pad0FC) == 0xFC, "CraftingSubMenus__CraftingSubMenu layout");

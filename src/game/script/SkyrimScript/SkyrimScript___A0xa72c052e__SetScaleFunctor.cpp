@@ -65,7 +65,7 @@ bool SkyrimScript___A0xa72c052e__SetScaleFunctor::IsTargetValidInRange(void* oth
     SKD_FN(140a49ad0);
     if (!((SkyrimScript__DelayFunctor*)this)->Save(other))
         return false;
-    if (!sub_1409d1ad0(other, &this->unk10[0]))  // src: GUESS (low)
+    if (!sub_1409d1ad0(other, &this->targetHandle[0]))  // src: GUESS (low)
         return false;
     return BinaryWriter_WriteFloat(other, this->scale) == 0;  // src: GUESS (low)
 }
@@ -78,7 +78,7 @@ unsigned int SkyrimScript___A0xa72c052e__SetScaleFunctor::LoadFloatValue(void** 
     BSScript__IVirtualMachine* oldPtr;  // src: GUESS (medium)
     BSScript__IVirtualMachine* newPtr;  // src: GUESS (medium)
     unsigned int rawBits;  // src: GUESS (high)
-    if (((SkyrimScript__DelayFunctor*)this)->ReadFormID((BSStorage*)reader) && SkyrimScript_LoadObjectReferenceHandle(reader, &this->unk10[0]) && !((BSStorage*)reader)->Read(4, (void*)&rawBits)) {
+    if (((SkyrimScript__DelayFunctor*)this)->ReadFormID((BSStorage*)reader) && SkyrimScript_LoadObjectReferenceHandle(reader, &this->targetHandle[0]) && !((BSStorage*)reader)->Read(4, (void*)&rawBits)) {
         this->scale = *(float*)&rawBits;
         // reader flag at +0xC requests a byte-swapped (big-endian) value
         if (*((char*)((Struct_140a49b30_reader*)reader)->unk0C))
@@ -87,12 +87,12 @@ unsigned int SkyrimScript___A0xa72c052e__SetScaleFunctor::LoadFloatValue(void** 
     } else {
         succeeded = 0;
     }
-    oldPtr = (BSScript__IVirtualMachine*)this->unk18;
+    oldPtr = (BSScript__IVirtualMachine*)this->virtualMachine;
     newPtr = GameVM_pInstance->impl;
     if (newPtr != oldPtr) {
         if (newPtr)
             _InterlockedIncrement((volatile long*)&newPtr->_refCount);
-        this->unk18 = newPtr;
+        this->virtualMachine = newPtr;
         // release the previous referenced object when its count drops to zero
         if (oldPtr && _InterlockedExchangeAdd((volatile long*)&oldPtr->_refCount, -1) == 1)
             ((void (*)(void*, int))(*(const BSScript__IVirtualMachine_vtbl**)oldPtr)->__vecDelDtor)(oldPtr, 1);
@@ -105,13 +105,13 @@ unsigned int SkyrimScript___A0xa72c052e__SetScaleFunctor::LoadFloatValue(void** 
 unsigned long long* SkyrimScript___A0xa72c052e__SetScaleFunctor::sub_140a51b00(unsigned long long* result /* src: GUESS (medium) */) {
     SKD_FN(140a51b00);
     TESObjectREFR* scaleRef = 0;  // src: GUESS (medium) [retyped scaleRef -> TESObjectREFR: GUESS (confidence: medium), read off the code]
-    BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)&this->unk10[0], (char**)&scaleRef);
+    BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)&this->targetHandle[0], (char**)&scaleRef);
     RefRelease refGuard = {(char*)scaleRef};  // releases the ref on scope exit (src: GUESS (low))
     if (scaleRef) {
         scaleRef->SetScale(this->scale);
     } else {
         // no ref: report the None-form error through the stored target
-        BSScript__IVirtualMachine* reportTarget = (BSScript__IVirtualMachine*)this->unk18;  // src: GUESS (low)
+        BSScript__IVirtualMachine* reportTarget = (BSScript__IVirtualMachine*)this->virtualMachine;  // src: GUESS (low)
         reportTarget->PostErrorToLogger_2(str_CannotSetScaleOnANoneForm, this->stackID, 2);
     }
     Opaque_140a51b00_src* src = (Opaque_140a51b00_src*)BSScript_GetNoneVariable();  // src: GUESS (low)
@@ -125,7 +125,7 @@ unsigned long long* SkyrimScript___A0xa72c052e__SetScaleFunctor::sub_140a51b00(u
 // sub_140a51bf0  name: SkyrimScript::`anonymous namespace'::SetScaleFunctor::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of SkyrimScript::DelayFunctor; 1 of 1 other functions with a known name in this slot have it; the LE vtable of the class too)
 SkyrimScript___A0xa72c052e__SetScaleFunctor* SkyrimScript___A0xa72c052e__SetScaleFunctor::Destruct_140a51bf0(char flags /* src: GUESS (low) */) {
     SKD_FN(140a51bf0);
-    BSScript__IVirtualMachine* refCounted = (BSScript__IVirtualMachine*)this->unk18;  // src: GUESS (medium)
+    BSScript__IVirtualMachine* refCounted = (BSScript__IVirtualMachine*)this->virtualMachine;  // src: GUESS (medium)
     // refcount at +0x8; the object is destroyed when this decrement returns the old value 1
     if (refCounted && _InterlockedExchangeAdd((volatile long*)&refCounted->_refCount, -1) == 1)
         ((void (*)(void*, int))(*(const BSScript__IVirtualMachine_vtbl**)refCounted)->__vecDelDtor)(refCounted, 1);

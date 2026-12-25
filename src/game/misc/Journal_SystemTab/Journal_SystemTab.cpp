@@ -238,7 +238,7 @@ Journal_SystemTab* Journal_SystemTab::Construct() {
     BSWin32SaveDataSystemUtility* saveUtility = BSWin32SaveDataSystemUtility::GetSingleton();  // src: GUESS (high) from GetSingleton name
     sub_14062f900(&saveUtility->sinks, &static_cast<BSTEventSinkT<BSSaveDataEvent>&>(*this));
     BSGamerProfile* service = (BSGamerProfile*)BSWin32GamerProfile_GetSingleton();  // src: GUESS (low) subsystem singleton, role unknown
-    sub_1405b9800(&service->unk08, &static_cast<BSTEventSinkT<BSGamerProfileEvent>&>(*this));
+    sub_1405b9800(&service->profileEventSource, &static_cast<BSTEventSinkT<BSGamerProfileEvent>&>(*this));
     sub_1405b9680(&pSaveLoadManager->sinks, &static_cast<BSTEventSinkT<BGSSaveLoadManagerEvent>&>(*this));
     sub_14093c990(((Struct_1409a5d20_DAT_143204b30*)g_Main_ctor_ptr)->unk98, &static_cast<BSTEventSinkT<BSRemoteGamepadEvent>&>(*this));
     return this;  // src: GUESS (low)
@@ -256,7 +256,7 @@ void Journal_SystemTab::Destruct() {
     ::sub_14093d020(((char*)g_Main_ctor_ptr) + 0x98, &(*(void**)&static_cast<BSTEventSinkT<BSRemoteGamepadEvent>&>(*this)));
     ::sub_1405b9a40((char*)&pSaveLoadManager->sinks.data, &(*(void**)&static_cast<BSTEventSinkT<BGSSaveLoadManagerEvent>&>(*this)));
     BSGamerProfile* sinkOwner = (BSGamerProfile*)BSWin32GamerProfile_GetSingleton();  // src: GUESS (low)
-    ::sub_1405b9bd0(&sinkOwner->unk08, &(*(void**)&static_cast<BSTEventSinkT<BSGamerProfileEvent>&>(*this)));
+    ::sub_1405b9bd0(&sinkOwner->profileEventSource, &(*(void**)&static_cast<BSTEventSinkT<BSGamerProfileEvent>&>(*this)));
     BSWin32SaveDataSystemUtility* utility = BSWin32SaveDataSystemUtility::GetSingleton();  // src: GUESS (medium)
     ::sub_1406309a0(&utility->sinks, &(*(void**)&static_cast<BSTEventSinkT<BSSaveDataEvent>&>(*this)));  // +8 is the sinks array
     sub_14098f390(UISaveLoadManager_pInstance);
@@ -330,7 +330,7 @@ Journal_SystemTab* Journal_SystemTab::DeletingDtor(char flags /* src: GUESS (med
     ::sub_14093d020(((Struct_1409a5d20_DAT_143204b30*)g_Main_ctor_ptr)->unk98, &(*(void**)&static_cast<BSTEventSinkT<BSRemoteGamepadEvent>&>(*this)));  // src: GUESS (low)
     ::sub_1405b9a40(&pSaveLoadManager->sinks, &(*(void**)&static_cast<BSTEventSinkT<BGSSaveLoadManagerEvent>&>(*this)));  // src: GUESS (low)
     BSGamerProfile* sinkHost = (BSGamerProfile*)BSWin32GamerProfile_GetSingleton();  // src: GUESS (low)
-    ::sub_1405b9bd0(&sinkHost->unk08, &(*(void**)&static_cast<BSTEventSinkT<BSGamerProfileEvent>&>(*this)));  // src: GUESS (low)
+    ::sub_1405b9bd0(&sinkHost->profileEventSource, &(*(void**)&static_cast<BSTEventSinkT<BSGamerProfileEvent>&>(*this)));  // src: GUESS (low)
     BSWin32SaveDataSystemUtility* saveUtil = BSWin32SaveDataSystemUtility::GetSingleton();  // src: GUESS (medium)
     ::sub_1406309a0(&saveUtil->sinks, &(*(void**)&static_cast<BSTEventSinkT<BSSaveDataEvent>&>(*this)));  // src: GUESS (low)
     sub_14098f390(UISaveLoadManager_pInstance);

@@ -53,7 +53,7 @@ struct BGSPackageDataRefOLD : public BGSPackageDataBasicTemplate {
     // flat union member was: const BGSPackageDataRefOLD_vtbl* vtbl;        // classhdr: vtable access
 
     clib::BSFixedString unk10;                // 10  BSFixedString
-    uint32_t unk18;                           // 18  std::uint32_t
+    uint32_t refHandle;                       // 18  std::uint32_t  // src: GUESS (confidence: medium) (loaded from CNAM; every reader resolves it with GetSmartPointer)
     unsigned char _pad_1C[0x4];
 
     // ---- class methods (classhdr.py) ----
@@ -69,4 +69,4 @@ struct BGSPackageDataRefOLD : public BGSPackageDataBasicTemplate {
 static_assert(sizeof(BGSPackageDataRefOLD) == 0x20, "BGSPackageDataRefOLD layout");
 static_assert(offsetof(BGSPackageDataRefOLD, unk08) == 0x08, "BGSPackageDataRefOLD layout");
 static_assert(offsetof(BGSPackageDataRefOLD, unk10) == 0x10, "BGSPackageDataRefOLD layout");
-static_assert(offsetof(BGSPackageDataRefOLD, unk18) == 0x18, "BGSPackageDataRefOLD layout");
+static_assert(offsetof(BGSPackageDataRefOLD, refHandle) == 0x18, "BGSPackageDataRefOLD layout");

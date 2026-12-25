@@ -32,14 +32,14 @@ struct VATS {
     clib::BSTArray<VATSCommand*> commandList; // 08  BSTArray<BSTSmartPointer<VATSCommand>>
     uint32_t mode;                            // 20  VATS_MODE
     uint32_t pad24;                           // 24  std::uint32_t
-    uint64_t unk28;                           // 28  std::uint64_t
+    uint64_t cameraShotList;                  // 28  std::uint64_t  // src: GUESS (confidence: high) (set to the camera path's shot list and walked to pick the next camera shot)
     BGSCameraShot* cameraShot;                // 30
     float safetyTime;                         // 38
     float cameraTime;                         // 3C
     float castingAfterKillDelay;              // 40
     uint32_t pad44;                           // 44  std::uint32_t
-    uint64_t unk48;                           // 48  std::uint64_t
-    uint64_t unk50;                           // 50  std::uint64_t
+    uint64_t firstProjectile;                 // 48  std::uint64_t  // src: GUESS (confidence: high) (stored by VATS::SetFirstProjectile)
+    uint64_t lastProjectile;                  // 50  std::uint64_t  // src: GUESS (confidence: high) (stored by VATS::SetLastProjectile)
     uint64_t unk58;                           // 58  std::uint64_t
     ImageSpaceModifierInstanceRB* unk60;      // 60
     ImageSpaceModifierInstanceRB* unk68;      // 68
@@ -94,14 +94,14 @@ static_assert(offsetof(VATS, pad00) == 0x00, "VATS layout");
 static_assert(offsetof(VATS, commandList) == 0x08, "VATS layout");
 static_assert(offsetof(VATS, mode) == 0x20, "VATS layout");
 static_assert(offsetof(VATS, pad24) == 0x24, "VATS layout");
-static_assert(offsetof(VATS, unk28) == 0x28, "VATS layout");
+static_assert(offsetof(VATS, cameraShotList) == 0x28, "VATS layout");
 static_assert(offsetof(VATS, cameraShot) == 0x30, "VATS layout");
 static_assert(offsetof(VATS, safetyTime) == 0x38, "VATS layout");
 static_assert(offsetof(VATS, cameraTime) == 0x3C, "VATS layout");
 static_assert(offsetof(VATS, castingAfterKillDelay) == 0x40, "VATS layout");
 static_assert(offsetof(VATS, pad44) == 0x44, "VATS layout");
-static_assert(offsetof(VATS, unk48) == 0x48, "VATS layout");
-static_assert(offsetof(VATS, unk50) == 0x50, "VATS layout");
+static_assert(offsetof(VATS, firstProjectile) == 0x48, "VATS layout");
+static_assert(offsetof(VATS, lastProjectile) == 0x50, "VATS layout");
 static_assert(offsetof(VATS, unk58) == 0x58, "VATS layout");
 static_assert(offsetof(VATS, unk60) == 0x60, "VATS layout");
 static_assert(offsetof(VATS, unk68) == 0x68, "VATS layout");

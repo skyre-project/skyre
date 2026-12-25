@@ -162,8 +162,8 @@ ZoneEntry* ZoneEntry::Construct_1403f6cd0(const uint32_t* a2, void* a3) {
     *(void**)this = vtbl_141863ee8;
     this->unk08 = 0;
     this->unk10 = nullptr;
-    this->unk18 = a3;
-    this->unk20 = val;
+    this->collidable = a3;
+    this->refHandle = val;
     this->targets = nullptr;
     return this;
 }

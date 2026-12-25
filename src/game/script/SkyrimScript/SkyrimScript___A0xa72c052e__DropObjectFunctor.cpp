@@ -67,11 +67,11 @@ long long SkyrimScript___A0xa72c052e__DropObjectFunctor::Drop(long long returnVa
     long long dropArg = returnValue;  // copy of a2 whose address is passed to the drop call; src: GUESS (medium)
     TESObjectREFR* droppedRef = 0;  // src: GUESS (medium)
     char* resolvedHandle = 0;  // src: GUESS (medium)
-    BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)&this->unk10[0], &resolvedHandle);
+    BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)&this->containerHandle[0], &resolvedHandle);
     char* dropOwner = resolvedHandle;  // object that receives the drop vcall; src: GUESS (medium)
     guard.p = dropOwner;
     if (resolvedHandle) {
-        TESForm* item = TESForm_GetFormByNumericID(this->unk14);  // src: GUESS (medium)
+        TESForm* item = TESForm_GetFormByNumericID(this->itemFormID);  // src: GUESS (medium)
         if (item) {
             if (item->IsBoundObject()) {
                 char* dropHandle = (char*)((TESObjectREFR*)dropOwner)->RemoveItem((unsigned int*)&dropArg, item, this->count, 3, 0, 0, 0, 0);  // src: GUESS (low)
@@ -103,8 +103,8 @@ long long SkyrimScript___A0xa72c052e__DropObjectFunctor::Drop(long long returnVa
 bool SkyrimScript___A0xa72c052e__DropObjectFunctor::Compile(SaveStorageWrapper* ctx /* src: GUESS (low) */) {
     SKD_FN(140a43640);
     // Each stage validates one field of this against ctx; any failure short-circuits to false.
-    if (((SkyrimScript__DelayFunctor*)this)->Save(ctx) && sub_1409d1ad0(ctx, (char*)&this->unk10[0]) &&
-        sub_1409cf9b0(ctx, this->unk14)) {
+    if (((SkyrimScript__DelayFunctor*)this)->Save(ctx) && sub_1409d1ad0(ctx, (char*)&this->containerHandle[0]) &&
+        sub_1409cf9b0(ctx, this->itemFormID)) {
         unsigned status = BSStream_WriteUInt32(ctx, this->count);  // src: GUESS (low)
         return status == 0;  // src: GUESS (low)
     }
@@ -116,7 +116,7 @@ unsigned int SkyrimScript___A0xa72c052e__DropObjectFunctor::Load(BSMemStorage* s
     SKD_FN(140a436b0);
     unsigned char ok;  // src: GUESS (medium)
     unsigned int value;  // src: GUESS (medium)
-    if (((SkyrimScript__DelayFunctor*)this)->ReadFormID(stream) && SkyrimScript_LoadObjectReferenceHandle(stream, &this->unk10[0]) && SkyrimScript_ReadFormIDFromSave(stream, &this->unk14) && !stream->Read(4, &value)) {
+    if (((SkyrimScript__DelayFunctor*)this)->ReadFormID(stream) && SkyrimScript_LoadObjectReferenceHandle(stream, &this->containerHandle[0]) && SkyrimScript_ReadFormIDFromSave(stream, &this->itemFormID) && !stream->Read(4, &value)) {
         this->count = value;
         if (*((char*)&stream->swapBytes))
             this->count = _byteswap_ulong(this->count);

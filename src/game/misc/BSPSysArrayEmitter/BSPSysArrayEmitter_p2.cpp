@@ -62,14 +62,14 @@ void BSPSysArrayEmitter::CopyMembers(Struct_140fe0b60* dst__p, __int64 ctx /* sr
     SKD_FN(140fe0b60);
     Struct_140fe0b60* dst /* src: GUESS (medium) */ = dst__p;
     NiPSysVolumeEmitter_CopyMembers((__int64)this, (__int64)dst, ctx);
-    unsigned int count = this->unk92;  // src: GUESS (medium) (entries to copy, uint16 at +0x92)
+    unsigned int count = this->avObjectCount;  // src: GUESS (medium) (entries to copy, uint16 at +0x92)
     if (count != 0) {
         // NiTPointerArray::Resize on the destination array at +0x80
         NiTPointerArray_Resize((clib::NiTArray<void>*)((__int64)dst + 0x80), count);
         __int64 byteOff = 8LL * count;  // src: GUESS (medium) (byte offset of the last 8-byte slot)
         do {
             byteOff -= 8;
-            __int64 srcBase = (long long)this->unk88;  // src: GUESS (medium) (source array base)
+            __int64 srcBase = (long long)this->avObjectData;  // src: GUESS (medium) (source array base)
             --count;
             if (NiTObjectArray_SetAtGrow_guard > boot_tls2a08) {
                 crt_Init_thread_header(&NiTObjectArray_SetAtGrow_guard);
@@ -139,7 +139,7 @@ __int64 BSPSysArrayEmitter::Add(volatile long* apObject /* name src: FO4_PDB */)
         if (accept) {
             NiObjectNET* objRef = obj;  // src: GUESS (medium)
             _InterlockedIncrement(apObject + 2);
-            unsigned int index = this->unk92;  // src: GUESS (medium)
+            unsigned int index = this->avObjectCount;  // src: GUESS (medium)
             if (index >= this->unk90)
                 NiTPointerArray_Resize((clib::NiTArray<void>*)(&this->avObjects), index + this->unk96);
             NiTObjectArray_SetAtGrow((char*)&this->avObjects, index, &objRef);

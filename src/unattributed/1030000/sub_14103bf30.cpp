@@ -32,13 +32,13 @@ extern "C" float sub_14103bf30(
     uint8_t bitWidth;  // src: GUESS (medium)
     switch (component) {
     case 0:
-        bitWidth = g_RefineEndpointPairComponent_data[20 * (const uint8_t)key->unk05 + 4];
+        bitWidth = g_RefineEndpointPairComponent_data[20 * (const uint8_t)key->mode + 4];
         break;
     case 1:
-        bitWidth = g_RefineEndpointPairComponent_data[20 * (const uint8_t)key->unk05 + 5];
+        bitWidth = g_RefineEndpointPairComponent_data[20 * (const uint8_t)key->mode + 5];
         break;
     case 2:
-        bitWidth = g_RefineEndpointPairComponent_data[20 * (const uint8_t)key->unk05 + 6];
+        bitWidth = g_RefineEndpointPairComponent_data[20 * (const uint8_t)key->mode + 6];
         break;
     default: {
         *outPair = *inPair;

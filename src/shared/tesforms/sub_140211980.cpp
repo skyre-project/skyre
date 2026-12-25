@@ -104,7 +104,7 @@ extern "C" void sub_140211980(LocalizedStringTable* table /* src: GUESS (high) *
         strcpy_s((char*)*buf, size, ErrorStringC);
         return;
     }
-    char* blob = (char*)table->unk08;
+    char* blob = (char*)table->stringData;
     if (blob) {
         unsigned* entry = (unsigned*)(blob + offset);  // src: GUESS (medium) length-prefixed entry
         const char* text = (const char*)(entry + 1);  // src: GUESS (medium) entry text
@@ -125,7 +125,7 @@ extern "C" void sub_140211980(LocalizedStringTable* table /* src: GUESS (high) *
     }
     unsigned len = 0;
     u64 got = 0;
-    LockGuard g((char*)&table->unk20);
+    LockGuard g((char*)&table->streamLock);
     bool ok = false;  // src: GUESS (medium) stream read succeeded
     if (!Seek(Stream((char*)table), table->count + offset, &got) && !StreamFailed((Struct_140211980_StreamFailed_s*)Stream((char*)table)) &&
         !Read(Stream((char*)table), &len, 4, &got) && got == 4)

@@ -77,6 +77,6 @@ struct BGSProcedurePursue : public BGSProcedureTyped {
 
 static_assert(sizeof(BGSProcedurePursue) == 0x38, "BGSProcedurePursue layout");
 static_assert(offsetof(BGSProcedurePursue, parameters) == 0x08, "BGSProcedurePursue layout");
-static_assert(offsetof(BGSProcedurePursue, unk20) == 0x20, "BGSProcedurePursue layout");
+static_assert(offsetof(BGSProcedurePursue, parametersArePointers) == 0x20, "BGSProcedurePursue layout");
 static_assert(offsetof(BGSProcedurePursue, flags) == 0x28, "BGSProcedurePursue layout");
 static_assert(offsetof(BGSProcedurePursue, flagOverrides) == 0x30, "BGSProcedurePursue layout");

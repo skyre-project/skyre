@@ -15,9 +15,9 @@ struct BSResource___A0xaea03715__DefaultLocationData {
     virtual ~BSResource___A0xaea03715__DefaultLocationData(); // slot 000 (no vtable struct)
 
     unsigned char _pad_8[0x8];
-    void* unk10;                              // 10
-    void* unk18;                              // 18
-    void* unk20;                              // 20
+    void* exeDirectoryLocation;               // 10  // src: GUESS (confidence: high) (location built from the module file's directory in the constructor)
+    void* currentDirectoryLocation;           // 18  // src: GUESS (confidence: high) (location built from GetCurrentDirectory in the constructor)
+    void* driveLocation;                      // 20  // src: GUESS (confidence: medium) (holds the new drive object that the constructor creates without a path)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSResource___A0xaea03715__DefaultLocationData* GameRoots(); // sub_140ed7a90
@@ -25,6 +25,6 @@ struct BSResource___A0xaea03715__DefaultLocationData {
 };
 
 static_assert(sizeof(BSResource___A0xaea03715__DefaultLocationData) == 0x28, "BSResource___A0xaea03715__DefaultLocationData layout");
-static_assert(offsetof(BSResource___A0xaea03715__DefaultLocationData, unk10) == 0x10, "BSResource___A0xaea03715__DefaultLocationData layout");
-static_assert(offsetof(BSResource___A0xaea03715__DefaultLocationData, unk18) == 0x18, "BSResource___A0xaea03715__DefaultLocationData layout");
-static_assert(offsetof(BSResource___A0xaea03715__DefaultLocationData, unk20) == 0x20, "BSResource___A0xaea03715__DefaultLocationData layout");
+static_assert(offsetof(BSResource___A0xaea03715__DefaultLocationData, exeDirectoryLocation) == 0x10, "BSResource___A0xaea03715__DefaultLocationData layout");
+static_assert(offsetof(BSResource___A0xaea03715__DefaultLocationData, currentDirectoryLocation) == 0x18, "BSResource___A0xaea03715__DefaultLocationData layout");
+static_assert(offsetof(BSResource___A0xaea03715__DefaultLocationData, driveLocation) == 0x20, "BSResource___A0xaea03715__DefaultLocationData layout");

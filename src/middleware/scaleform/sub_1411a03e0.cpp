@@ -23,7 +23,7 @@ extern "C" void png_warning_a16f0(PngReadContext* png, const char* message);  //
 extern "C" void sub_1411a03e0(PngReadContext* png, int criticalAction, int ancillaryAction) {
     if (!png)
         return;
-    unsigned& flags = png->unk150;
+    unsigned& flags = png->flags;
     switch (criticalAction) {
     case kNoChange:
         break;

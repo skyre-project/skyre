@@ -15,7 +15,7 @@ extern "C" char DAT_141805898[];
 
 extern "C" _A0x3f954fdf__CollectUsedUniqueIDsVisitor* sub_140240570(_A0x3f954fdf__CollectUsedUniqueIDsVisitor* self, unsigned char flags /* src: GUESS (medium) (bit 0 = free storage, deleting-dtor convention) */) {
     // Destroy the embedded member at +0x10 (ArrayRecords::Destroy) before resetting the vptr.
-    ArrayRecords_Destroy((char*)SCATTER_BODY(&self->unk08));
+    ArrayRecords_Destroy((char*)SCATTER_BODY(&self->usedUniqueIDs));
     *(void**)self = InventoryChanges_IItemChangeVisitor_vftable;
     if (flags & 1)
         operator_delete_sized(self, 0x38);

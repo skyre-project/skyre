@@ -2081,7 +2081,7 @@ bool BSPathBuilder::RunNavMeshSearch(float* aStartLocation /* name src: FO4_PDB 
     AStarSolver solver;
 
     bool ok = BSNavmeshSearch_BuildNodePath((char*)&solver, (char*)&startPt, (char*)&goalPt, (long long)aNodes, aLinks, (long long)&ctx);
-    int numTris = aNodes->unk18;
+    int numTris = aNodes->nodeCount;
     if (ok) {
         long long* log3 = this->GetNullPathTracker();
         IPathBuilderTracker_Message(log3, (long long)"A* search succeeded and returned %d triangles", numTris);

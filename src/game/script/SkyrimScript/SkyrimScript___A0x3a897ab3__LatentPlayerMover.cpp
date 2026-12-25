@@ -45,7 +45,7 @@ extern "C" void BSScript_Variable_Cleanup(void* v);  // 141491a00
 SkyrimScript___A0x3a897ab3__LatentPlayerMover* SkyrimScript___A0x3a897ab3__LatentPlayerMover::Destruct_140a21830(char flags /* src: GUESS (high) */) {
     SKD_FN(140a21830);
     *(char**)this = SkyrimScript_LatentPlayerMover_vftable;
-    Struct_140a21830_ref* ref = (Struct_140a21830_ref*)this->unk18;  // src: GUESS (medium) held object at +0x18
+    Struct_140a21830_ref* ref = (Struct_140a21830_ref*)this->virtualMachine;  // src: GUESS (medium) held object at +0x18
     // Drop our reference; the last release runs the object's virtual destructor.
     if (ref && _InterlockedExchangeAdd((volatile long*)&ref->unk08, -1) == 1)
         ((PolymorphicObject*)ref)->DeletingDtor(1);
@@ -66,7 +66,7 @@ BSEventNotifyControl SkyrimScript___A0x3a897ab3__LatentPlayerMover::Stop(BGSActo
         if ((state->type) == 0) {
             if (ref)
                 BSTEventSource_RemoveEventSink_eba40(ref, this);
-            void* heldRef = self_->unk18;  // src: GUESS (low)
+            void* heldRef = self_->virtualMachine;  // src: GUESS (low)
             if (heldRef) {
                 Variant msg;  // src: GUESS (low)
                 long long elapsed = BSPrecisionTimer_GetTimer() - self_->unk08;  // src: GUESS (low)
@@ -80,10 +80,10 @@ BSEventNotifyControl SkyrimScript___A0x3a897ab3__LatentPlayerMover::Stop(BGSActo
                     heldRef, self_->unk20, &msg);
                 BSScript_Variable_Cleanup(&msg);
             }
-            Struct_140a227b0_heldRefToRelease* heldRefToRelease = (Struct_140a227b0_heldRefToRelease*)self_->unk18;  // src: GUESS (low)
+            Struct_140a227b0_heldRefToRelease* heldRefToRelease = (Struct_140a227b0_heldRefToRelease*)self_->virtualMachine;  // src: GUESS (low)
             if (heldRefToRelease) {
                 // drop our reference; free the held object when the count hits zero
-                self_->unk18 = 0;
+                self_->virtualMachine = 0;
                 if (_InterlockedExchangeAdd((volatile long*)&heldRefToRelease->unk08, -1) == 1)
                     ((PolymorphicObject*)heldRefToRelease)->DeletingDtor(1);
             }

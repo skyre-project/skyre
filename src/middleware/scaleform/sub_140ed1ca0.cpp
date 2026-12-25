@@ -17,8 +17,8 @@ struct Struct_140ed1ca0_140ed1ca0 {
 typedef int (*Slot1)(void*);
 
 extern "C" unsigned sub_140ed1ca0(BSResource___A0xac99f91c__GlobalLocations* self) {
-    LockGuard g(&*(char*)&self->unk14[0]);
-    LNode** prev = &*(LNode**)&self->unk20;
+    LockGuard g(&*(char*)&self->listLock[0]);
+    LNode** prev = &*(LNode**)&self->sortedLocations;
     LNode* n = *prev;
     if (n) {
         for (;;) {
@@ -26,8 +26,8 @@ extern "C" unsigned sub_140ed1ca0(BSResource___A0xac99f91c__GlobalLocations* sel
             if (!*(char*)&((Struct_140ed1ca0_140ed1ca0*)o)->unk08) {
                 if (((Slot1)(*(void***)o)[1])(o)) {
                     *prev = n->next;
-                    n->next = *(LNode**)&self->unk30;
-                    *(LNode**)&self->unk30 = n;
+                    n->next = *(LNode**)&self->freeNodes;
+                    *(LNode**)&self->freeNodes = n;
                     goto next;
                 }
                 *(char*)&((Struct_140ed1ca0_140ed1ca0*)o)->unk08 = 1;
@@ -36,7 +36,7 @@ extern "C" unsigned sub_140ed1ca0(BSResource___A0xac99f91c__GlobalLocations* sel
         next:
             n = *prev;
             if (!n) {
-                n = *(LNode**)&self->unk20;
+                n = *(LNode**)&self->sortedLocations;
                 break;
             }
         }

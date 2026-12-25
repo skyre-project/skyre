@@ -13,9 +13,9 @@ struct Explosion__Manager {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     unsigned char _pad_0[0x8];
-    void* unk08;                             // 08
+    void* explosionHandles;                  // 08  // src: GUESS (confidence: high) (Add appends ref handles; Update resolves each to an Explosion and updates it)
     uint32_t unk10;                          // 10
     unsigned char _pad_14[0x4];
-    uint32_t unk18;                          // 18
+    uint32_t explosionCount;                 // 18  // src: GUESS (confidence: high) (loop bound over the handle array in Update; grown by Add)
 };
-static_assert(offsetof(Explosion__Manager, unk18) == 0x18, "Explosion__Manager layout");
+static_assert(offsetof(Explosion__Manager, explosionCount) == 0x18, "Explosion__Manager layout");

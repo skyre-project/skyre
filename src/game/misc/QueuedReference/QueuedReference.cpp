@@ -857,11 +857,11 @@ void QueuedReference::DoOnCollectionFinished(Opaque_140194180_arg2* arg2 /* src:
                 (char)this->QueuedReference::PopulateProjectToLoadArray((long long*)spref, (BSFadeNode*)((Struct_140194180_data*)(((Struct_140194180_data_el_b*)data)[(unsigned long long)idx].unk00))->unk28) != 0 &&
                 this->queuedAnimations == 0) {
                 unsigned long long len;  // src: GUESS (medium) -- length of the name at +0x198
-                if (this->unk1A0 == 0xffff) {
+                if (this->animationProjectPathLength == 0xffff) {
                     len = -1;
-                    do { ++len; } while (*(char*)(this->unk198 + len) != 0);
+                    do { ++len; } while (*(char*)(this->animationProjectPath + len) != 0);
                 } else {
-                    len = this->unk1A0;
+                    len = this->animationProjectPathLength;
                 }
                 if ((int)len != 0) {
                     QueuedReference_QueueAnimationData((long long)this, &spref, 1);
@@ -1041,12 +1041,12 @@ void QueuedReference::CreateAnimationGraph(long long* param_2 /* src: GUESS (low
 
     if (*param_2 != 0 && IAnimationGraphManagerHolder_HasAnimationGraphManager(*param_2 + 0x38) == 0) {
         unsigned long long len;  // src: GUESS (medium) length of the base name string
-        if (this->unk1A0 == 0xffff) {
+        if (this->animationProjectPathLength == 0xffff) {
             // length not cached: scan for the NUL terminator
             len = -1;
-            do { ++len; } while (*(char*)(this->unk198 + len) != 0);
+            do { ++len; } while (*(char*)(this->animationProjectPath + len) != 0);
         } else {
-            len = this->unk1A0;
+            len = this->animationProjectPathLength;
         }
         if ((int)len != 0) {
             char buf[0x2d8];  // src: GUESS (medium) gather/finalise pass state

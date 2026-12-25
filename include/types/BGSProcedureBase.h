@@ -88,7 +88,7 @@ struct BGSProcedureBase : public IProcedure {
     // flat union member was: const BGSProcedureBase_vtbl* vtbl;            // classhdr: vtable access
 
     clib::BSTArray<void> parameters;          // 08  BSTArray<void>  // src: FO4_PDB +0x8 (old: unk08)
-    uint8_t unk20;                            // 20  std::uint8_t
+    uint8_t parametersArePointers;            // 20  std::uint8_t  // src: GUESS (confidence: high) (set by SetParameterListToPointerMode; readers then take entries as pointers, not ids)
     unsigned char _pad_21[0x7];
     uint32_t flags;                           // 28  std::uint32_t  // src: FO4_PDB +0x28 (old: unk28)
     unsigned char _pad_2C[0x4];
@@ -112,6 +112,6 @@ struct BGSProcedureBase : public IProcedure {
 
 static_assert(sizeof(BGSProcedureBase) == 0x38, "BGSProcedureBase layout");
 static_assert(offsetof(BGSProcedureBase, parameters) == 0x08, "BGSProcedureBase layout");
-static_assert(offsetof(BGSProcedureBase, unk20) == 0x20, "BGSProcedureBase layout");
+static_assert(offsetof(BGSProcedureBase, parametersArePointers) == 0x20, "BGSProcedureBase layout");
 static_assert(offsetof(BGSProcedureBase, flags) == 0x28, "BGSProcedureBase layout");
 static_assert(offsetof(BGSProcedureBase, flagOverrides) == 0x30, "BGSProcedureBase layout");

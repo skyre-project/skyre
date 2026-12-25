@@ -69,11 +69,11 @@ struct MapMenu : public IMenu, public BSTEventSinkT<MenuOpenCloseEvent>, public 
     clib::NiPoint3 cameraPickOrigin;          // 3055C  NiPoint3
     clib::NiPoint3 cameraPickDirection;       // 30568  NiPoint3
     clib::BSSoundHandle unk30574;             // 30574  BSSoundHandle
-    uint64_t unk30580;                        // 30580  std::uint64_t
+    uint64_t markerPickCountdown;             // 30580  std::uint64_t  // src: GUESS (confidence: medium) (set to 5 on a marker click, counted down by ExecutePick before placing)
     uint32_t unk30588;                        // 30588  std::uint32_t
     bool controlsReady;                       // 3058C
-    uint8_t unk3058D;                         // 3058D  std::uint8_t
-    uint16_t unk3058E;                        // 3058E  std::uint16_t
+    uint8_t hasPlayerMapPosition;             // 3058D  std::uint8_t  // src: GUESS (confidence: high) (result of MapCamera_GetPlayerMapPosition; gates centring on the player marker)
+    uint16_t fastTravelConfirmed;             // 3058E  std::uint16_t  // src: GUESS (confidence: medium) (set by the fast travel confirm callback; menu user events are ignored after)
     uint64_t unk30590;                        // 30590  std::uint64_t
 
     // ---- class methods (classhdr.py) ----
@@ -129,9 +129,9 @@ static_assert(offsetof(MapMenu, selectedMarker) == 0x30558, "MapMenu layout");
 static_assert(offsetof(MapMenu, cameraPickOrigin) == 0x3055C, "MapMenu layout");
 static_assert(offsetof(MapMenu, cameraPickDirection) == 0x30568, "MapMenu layout");
 static_assert(offsetof(MapMenu, unk30574) == 0x30574, "MapMenu layout");
-static_assert(offsetof(MapMenu, unk30580) == 0x30580, "MapMenu layout");
+static_assert(offsetof(MapMenu, markerPickCountdown) == 0x30580, "MapMenu layout");
 static_assert(offsetof(MapMenu, unk30588) == 0x30588, "MapMenu layout");
 static_assert(offsetof(MapMenu, controlsReady) == 0x3058C, "MapMenu layout");
-static_assert(offsetof(MapMenu, unk3058D) == 0x3058D, "MapMenu layout");
-static_assert(offsetof(MapMenu, unk3058E) == 0x3058E, "MapMenu layout");
+static_assert(offsetof(MapMenu, hasPlayerMapPosition) == 0x3058D, "MapMenu layout");
+static_assert(offsetof(MapMenu, fastTravelConfirmed) == 0x3058E, "MapMenu layout");
 static_assert(offsetof(MapMenu, unk30590) == 0x30590, "MapMenu layout");

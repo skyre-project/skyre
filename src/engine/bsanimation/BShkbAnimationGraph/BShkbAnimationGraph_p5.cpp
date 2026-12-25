@@ -170,11 +170,11 @@ char BShkbAnimationGraph::SetAnimationForSlot(short slotIndex /* src: GUESS (med
     SKD_FN(140bca110);
     if (slotIndex < 0) return 0;
     ShkbGraphVariableStore* projectDB = (ShkbGraphVariableStore*)this->projectDBData;  // src: GUESS (medium)
-    if ((unsigned)(unsigned short)slotIndex >= projectDB->unk50) return 0;
+    if ((unsigned)(unsigned short)slotIndex >= projectDB->animationSlotCount) return 0;
     unsigned spinCount = 0;  // src: GUESS (medium)
     long long ownerId = 0;  // src: GUESS (medium)
     unsigned slotU = (unsigned)(int)slotIndex;  // src: GUESS (high)
-    Struct_140bca110_slot* slot = &((Struct_140bca110_slot*)projectDB->unk40)[slotU];  // src: GUESS (medium)
+    Struct_140bca110_slot* slot = &((Struct_140bca110_slot*)projectDB->animationSlots)[slotU];  // src: GUESS (medium)
     long slotWord = slot->unk18;  // src: GUESS (medium)
     Struct_140bca110_newOwner* releasedRef = 0;  // src: GUESS (medium)
     Struct_140bca110_newOwner* newOwnerBits = (Struct_140bca110_newOwner*)*ownerRef;  // src: GUESS (medium)
@@ -265,7 +265,7 @@ char BShkbAnimationGraph::SetAnimationForSlot(short slotIndex /* src: GUESS (med
         short eventIndex = clipGen->animationBindingIndex;  // src: GUESS (medium)
         if (eventIndex >= 0) {
             ShkbGraphVariableStore* projectDB4 = (ShkbGraphVariableStore*)this->projectDBData;  // src: GUESS (medium)
-            unsigned refIdx = eventIndex - (int)projectDB4->unk50;  // src: GUESS (medium)
+            unsigned refIdx = eventIndex - (int)projectDB4->animationSlotCount;  // src: GUESS (medium)
             if (refIdx < projectDB4->unk140) {
                 char* refTable = (char*)projectDB4->unk130;  // src: GUESS (medium)
                 if (newOwnerBits) {

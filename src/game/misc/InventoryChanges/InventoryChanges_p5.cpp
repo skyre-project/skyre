@@ -1479,7 +1479,7 @@ L92:
         freeExtra(extra);
         extra = 0;
     }
-    if (!this->unk19) {
+    if (!this->isInitializingLeveledItems) {
         this->SendContainerChangedEvent((BaseExtraList*)extra, a5, baseForm, addCount);
         if (actorOwner && entry) {
             ChangeRec r;
@@ -1979,13 +1979,13 @@ void InventoryChanges::RemoveItem_140231280(TESBoundObject* baseForm /* src: GUE
         char searching = 1;  // src: GUESS (medium)
         if (node) {
             while (searching) {
-                if (node->unk00 && *(void**)node->unk00 == baseForm)
+                if (node->item && *(void**)node->item == baseForm)
                     searching = 0;
                 else
-                    node = node->unk08;  // src: GUESS (low)
+                    node = node->next;  // src: GUESS (low)
                 if (!node) break;
             }
-            if (node) entry = (InventoryEntryData*)node->unk00;
+            if (node) entry = (InventoryEntryData*)node->item;
         }
     }
 
@@ -2959,14 +2959,14 @@ unsigned int InventoryChanges::GetCount(unsigned char includeAll /* src: GUESS (
         if ((unsigned)remaining) {
             do {
                 InventoryChangesEntry* ent = (InventoryChangesEntry*)*ents;
-                Opaque_1402383b0_lev* lev = (Opaque_1402383b0_lev*)RTDynamicCast_a97da(ent->unk08, 0, desc_1420dba80, desc_1420e0118, 0);
+                Opaque_1402383b0_lev* lev = (Opaque_1402383b0_lev*)RTDynamicCast_a97da(ent->object, 0, desc_1420dba80, desc_1420e0118, 0);
                 char* c2 = this->owner ? (char*)((TESObjectREFR*)*(char**)&this->owner)->GetCalcLevel() : nullptr;
-                int cnt = ((unsigned int (*)(const void* self, const void* key))TESContainer_GetObjectCount)(c2, ent->unk08);
+                int cnt = ((unsigned int (*)(const void* self, const void* key))TESContainer_GetObjectCount)(c2, ent->object);
                 bool proceed = false;
                 if (includeAll) {
                     proceed = true;
-                } else if (sub_1401e8420(ent->unk08)) {
-                    Struct_1402383b0_form* form = (Struct_1402383b0_form*)ent->unk08;
+                } else if (sub_1401e8420(ent->object)) {
+                    Struct_1402383b0_form* form = (Struct_1402383b0_form*)ent->object;
                     unsigned char type = form->unk1A;
                     if (type == 0x1f) {
                         if ((form->unkEC >> 1) & 1) proceed = true;
@@ -2988,7 +2988,7 @@ unsigned int InventoryChanges::GetCount(unsigned char includeAll /* src: GUESS (
                     if (n) {
                         for (;;) {
                             if (!searching) break;
-                            if (n->data && *(char**)n->data == (char*)ent->unk08)
+                            if (n->data && *(char**)n->data == (char*)ent->object)
                                 searching = 0;
                             else
                                 n = n->next;
@@ -4038,7 +4038,7 @@ unsigned int InventoryChanges::CalculateTotalWeight(char flag2 /* src: GUESS (lo
         remaining = entryCount;
         do {
             entry = (InventoryChangesEntry*)*entryArray;
-            baseForm = (TESObjectWEAP*)entry->unk08;
+            baseForm = (TESObjectWEAP*)entry->object;
             cursor = *(Node_14023ba70**)this;
             searching = 1;
             if (!*(void**)this)
@@ -4079,7 +4079,7 @@ unsigned int InventoryChanges::CalculateTotalWeight(char flag2 /* src: GUESS (lo
                 if (flag3 || baseForm->formID != 0xF) {
                     weight = TESValueForm::GetFormValue(baseForm);
                     if ((unsigned int)(weight + 1) > 1) {
-                        total += weight * (unsigned int)entry->unk00;
+                        total += weight * (unsigned int)entry->count;
                         if (pairFound)
                             total += weight * pairFound->cnt;
                     }
@@ -4650,21 +4650,21 @@ int* InventoryChanges::LoadGame(void* invChanges__p) {
             }
             InventoryChangesEntryNode* head = (InventoryChangesEntryNode*)this->entryList;  // src: GUESS (medium)
             if (entry) {
-                if (head->unk00) {
+                if (head->item) {
                     if (MemoryManager_Instance_uiinitFence != 2)
                         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
                     InventoryChangesEntryNode* newNode = (InventoryChangesEntryNode*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (medium)
                     InventoryChangesEntryNode* link = newNode;  // src: GUESS (medium)
                     if (newNode) {
-                        newNode->unk00 = head->unk00;
-                        newNode->unk08 = 0;
+                        newNode->item = head->item;
+                        newNode->next = 0;
                     } else {
                         link = 0;
                     }
-                    link->unk08 = head->unk08;
-                    head->unk08 = link;
+                    link->next = head->next;
+                    head->next = link;
                 }
-                head->unk00 = entry;
+                head->item = entry;
             }
             --remaining;
         } while (remaining);

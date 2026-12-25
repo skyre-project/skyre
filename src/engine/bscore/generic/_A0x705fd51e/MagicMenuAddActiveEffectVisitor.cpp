@@ -175,13 +175,13 @@ uint64_t MagicMenuAddActiveEffectVisitor::Visit(ActiveEffect* effectRef /* src: 
     p1.first = effectRef->spell;
     p1.second = effectRef;
     MagicItemData* dummyOut;
-    BSTScatterTable_InsertOrAssign_54e70((char*)SCATTER_BODY(&this->unk50), &entryKey, &p1, &dummyOut);
+    BSTScatterTable_InsertOrAssign_54e70((char*)SCATTER_BODY(&this->effectsByCard), &entryKey, &p1, &dummyOut);
 
     uint64_t key = (uint64_t)effectRef->spell;
     unsigned int hash;
     BSCRC32_CRC_8Bytes(&hash, key);
 
-    MapNode* table = (MapNode*)this->unk48;
+    MapNode* table = (MapNode*)this->cardsBySpellEntries;
     bool found = false;
     *(uint8_t*)&dummyOut = 0;
 
@@ -194,7 +194,7 @@ uint64_t MagicMenuAddActiveEffectVisitor::Visit(ActiveEffect* effectRef /* src: 
         if (node->next) {
             while (node->key != key) {
                 node = node->next;
-                if (node == (MapNode*)this->unk38) {
+                if (node == (MapNode*)this->cardsBySpellSentinel) {
                     goto not_found;
                 }
             }
@@ -217,7 +217,7 @@ after_lookup:
     }
 
     const char* emptyStr = str_141b58020;
-    BSString_Set_0d710((BSStr*)&this->unk08, emptyStr, 0);
+    BSString_Set_0d710((BSStr*)&this->effectDescription, emptyStr, 0);
 
     const char* secondStr;
     const char* secondKey;
@@ -246,11 +246,11 @@ after_lookup:
 
     uint16_t strLen;
     if (magicItem->formType == 0x16) {
-        TESDescription_GetDescriptionFormatted(((Struct_140955c50_magicItem*)magicItem)->unkB0, &this->unk08, g_strFontFaceEverywhereMediumFontSize20Color_2, g_strFont_2, nullptr, 0x43534544);
-        strLen = this->unk08.size;
+        TESDescription_GetDescriptionFormatted(((Struct_140955c50_magicItem*)magicItem)->unkB0, &this->effectDescription, g_strFontFaceEverywhereMediumFontSize20Color_2, g_strFont_2, nullptr, 0x43534544);
+        strLen = this->effectDescription.size;
         *(uint8_t*)&entryKey = (strLen != 0);
     } else {
-        strLen = this->unk08.size;
+        strLen = this->effectDescription.size;
     }
 
     if (!strLen) {
@@ -260,18 +260,18 @@ after_lookup:
         if (tmp.s.data) {
             src = tmp.s.data;
         }
-        BSString_Set_0d710((BSStr*)&this->unk08, src, 0);
+        BSString_Set_0d710((BSStr*)&this->effectDescription, src, 0);
     }
 
-    if (this->unk08.size == 0) {
-        ItemCardUpdater_BuildEffectsString(this->itemCard, magicItem, &this->unk08);
+    if (this->effectDescription.size == 0) {
+        ItemCardUpdater_BuildEffectsString(this->itemCard, magicItem, &this->effectDescription);
     }
-    ItemCard_ExpandSurvivalTags(&this->unk08);
+    ItemCard_ExpandSurvivalTags(&this->effectDescription);
 
     if (!*(uint8_t*)&dummyOut) {
-        const char* s = *(const char**)&this->unk08;
+        const char* s = *(const char**)&this->effectDescription;
         BSString_Set_0d710((BSStr*)&foundVal1->effectDesc.data, s ? s : emptyStr, 0);
-        const char* effStr = *(const char**)&this->unk08;
+        const char* effStr = *(const char**)&this->effectDescription;
         GFxVal tmpVal(effStr ? effStr : emptyStr);
         SetMember((char*)foundVal1, "strEffects", &tmpVal);
     } else if (!*(uint8_t*)&entryKey &&
@@ -281,23 +281,23 @@ after_lookup:
         const char* srcPtr;
         if (BSString_GetLength_49ae0(&foundVal1->effectDesc.data)) {
             unsigned int l1 = BSString_GetLength_49ae0(&foundVal1->effectDesc.data);
-            unsigned int l2 = BSString_GetLength_49ae0(&this->unk08);
-            if (l1 + l2 + 1 < this->unk08.capacity) {
+            unsigned int l2 = BSString_GetLength_49ae0(&this->effectDescription);
+            if (l1 + l2 + 1 < this->effectDescription.capacity) {
                 BSString_Append_497e0(&foundVal1->effectDesc.data, " ");
-                const char* s = *(const char**)&this->unk08;
+                const char* s = *(const char**)&this->effectDescription;
                 emptyStr = str_141b58020;
                 BSString_Append_497e0(&foundVal1->effectDesc.data, s ? s : emptyStr);
                 srcPtr = foundVal1->effectDesc.data;
-                dstStr = (BSStr*)&this->unk08;
+                dstStr = (BSStr*)&this->effectDescription;
                 goto do_set_effects;
             }
             emptyStr = str_141b58020;
         }
-        srcPtr = *(const char**)&this->unk08;
+        srcPtr = *(const char**)&this->effectDescription;
         dstStr = (BSStr*)&foundVal1->effectDesc.data;
     do_set_effects:
         BSString_Set_0d710(dstStr, srcPtr ? srcPtr : emptyStr, 0);
-        const char* effStr = *(const char**)&this->unk08;
+        const char* effStr = *(const char**)&this->effectDescription;
         GFxVal tmpVal(effStr ? effStr : emptyStr);
         SetMember((char*)foundVal1, "strEffects", &tmpVal);
     }
@@ -323,7 +323,7 @@ after_lookup:
         Pair p2;
         p2.first = foundVal1;
         p2.second = effectRef;
-        BSTScatterTable_Insert_55010(&this->unk28, &entryKey, &p2, &dummyOut);
+        BSTScatterTable_Insert_55010(&this->cardsBySpell, &entryKey, &p2, &dummyOut);
     }
 
     return 1;

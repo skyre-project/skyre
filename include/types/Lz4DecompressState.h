@@ -11,18 +11,18 @@
 
 
 struct Lz4DecompressState {
-    void* unk00;                              // 00
-    int32_t unk08;                            // 08  std::int32_t
+    void* decompressionContext;               // 00  // src: GUESS (confidence: high) (filled by LZ4F_createDecompressionContext and passed back to decode and free)
+    int32_t endOffset;                        // 08  std::int32_t  // src: GUESS (confidence: high) (Read stops at this stream position; minus startOffset gives the total size)
     uint32_t remainingSize;                   // 0C  std::uint32_t  // src: GUESS (confidence: medium) +0xC (old: unk0C)
     uint32_t unk10;                           // 10  std::uint32_t
-    uint32_t unk14;                           // 14  std::uint32_t
+    uint32_t bufferCapacity;                  // 14  std::uint32_t  // src: GUESS (confidence: medium) (set at open from the given size; output capacity for each decoded block)
     void* buffer;                             // 18  // src: GUESS (confidence: medium) +0x18 (old: unk18)
 };
 
 static_assert(sizeof(Lz4DecompressState) == 0x20, "Lz4DecompressState layout");
-static_assert(offsetof(Lz4DecompressState, unk00) == 0x00, "Lz4DecompressState layout");
-static_assert(offsetof(Lz4DecompressState, unk08) == 0x08, "Lz4DecompressState layout");
+static_assert(offsetof(Lz4DecompressState, decompressionContext) == 0x00, "Lz4DecompressState layout");
+static_assert(offsetof(Lz4DecompressState, endOffset) == 0x08, "Lz4DecompressState layout");
 static_assert(offsetof(Lz4DecompressState, remainingSize) == 0x0C, "Lz4DecompressState layout");
 static_assert(offsetof(Lz4DecompressState, unk10) == 0x10, "Lz4DecompressState layout");
-static_assert(offsetof(Lz4DecompressState, unk14) == 0x14, "Lz4DecompressState layout");
+static_assert(offsetof(Lz4DecompressState, bufferCapacity) == 0x14, "Lz4DecompressState layout");
 static_assert(offsetof(Lz4DecompressState, buffer) == 0x18, "Lz4DecompressState layout");

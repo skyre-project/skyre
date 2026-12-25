@@ -118,9 +118,9 @@ NiNode* CombatUtilities::CalculateProjectileLOS(TESObjectREFR* self, BGSProjecti
             *(unsigned*)&((hkpClosestRayHitCollector*)rayCast)->rayHit.shapeKeyIndex = 0;
             *(unsigned*)&((hkpClosestRayHitCollector*)rayCast)->rayHit.shapeKeys[0] = 0xffffffff;
             *(unsigned*)&((hkpClosestRayHitCollector*)rayCast)->earlyOutHitFraction = 0x3f800000;
-            a3->unkA8 = rayCast;
+            a3->closestHitCollector = rayCast;
             a3->unkB0 = 0;
-            a3->unkB8 = 0;
+            a3->allHitsCollector = 0;
             return (NiNode*)TESObjectCELL_Pick(self->parentCell, a3);
         }
         char shape[0x40];  // src: GUESS (low)
@@ -143,7 +143,7 @@ NiNode* CombatUtilities::CalculateProjectileLOS(TESObjectREFR* self, BGSProjecti
         collidable->broadPhaseHandle.ownerOffset = 0xdc;
         collidable->forceCollideOntoPpu = 8;
         collidable->shapeSizeOnSpu = 0;
-        collidable->broadPhaseHandle.collisionFilterInfo = a3->unk24;
+        collidable->broadPhaseHandle.collisionFilterInfo = a3->collisionFilterInfo;
         struct {
             __m128 pos;
             float t0, t1;
@@ -155,7 +155,7 @@ NiNode* CombatUtilities::CalculateProjectileLOS(TESObjectREFR* self, BGSProjecti
         *(unsigned*)&((hkpClosestCdPointCollector*)closestCollector)->earlyOutDistance = 0x7f7fffee;
         *(unsigned*)&castInput.t0 = 0x34000000;
         *(unsigned*)&castInput.t1 = 0x34000000;
-        __m128 endPos = _mm_loadu_ps((float*)&a3->unk90);  // src: GUESS (low)
+        __m128 endPos = _mm_loadu_ps((float*)&a3->rayVector);  // src: GUESS (low)
         __m128 inRangeMask = _mm_cmple_ps(_mm_and_ps(_mm_sub_ps(endPos, kVec4_Zero_copy2), kMask_AllA_copy2), kVec4_0p001);  // src: GUESS (low)
         if ((_mm_movemask_ps(inRangeMask) & 7) == 7) {
             endPos = _mm_loadu_ps((float*)&a3->unk10);

@@ -821,7 +821,7 @@ __int64 BarterMenu::ProcessMessage(UIMessage* a2) {
             if (v38) {
                 ((void (*)(void*))(*(const GFxMovieView_vtbl**)v38)->Release)(v38);  // class: GUESS (confidence: medium) (read, not recorded)
             }
-            FreeBlockAndNull((void**)&p38->unk28);
+            FreeBlockAndNull((void**)&p38->shoutRecoveryText);
             FreeBlockAndNull((void**)&p38->infoText);
             ((GFxVal*)p38)->ClearForOverwrite();
             operator_delete_sized(p38, 0x40);

@@ -17,10 +17,10 @@ struct BSTHashMap {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     unsigned char _pad_0[0x4];
-    uint32_t unk04;                          // 04
+    uint32_t capacity;                       // 04  // src: GUESS (confidence: high) (number of table entries walked before the entry block is freed)
     unsigned char unk08[0x4];                // 08
-    int32_t unk0C;                           // 0C
+    int32_t good;                            // 0C  // src: GUESS (confidence: medium) (zeroed with the table; same slot the scatter table calls good)
     unsigned char _pad_10[0x10];
-    void* unk20;                             // 20
+    void* entries;                           // 20  // src: GUESS (confidence: high) (entry block whose slots are released and then deallocated)
 };
-static_assert(offsetof(BSTHashMap, unk20) == 0x20, "BSTHashMap layout");
+static_assert(offsetof(BSTHashMap, entries) == 0x20, "BSTHashMap layout");

@@ -55,17 +55,17 @@ void Explosion__Manager::Add(TESObjectREFR* obj /* src: GUESS (high) */) {
         unsigned id;  // src: GUESS (medium) handle id resolved from obj
         TESObjectREFR_GetOrCreateRefHandle(&id, obj);
         if (id != BSUntypedPointerHandle_16_10_hNull) {
-            unsigned* arr = (unsigned*)&self->unk08;  // src: GUESS (medium) dword array base [retyped arr -> unsigned*: GUESS (confidence: low), read off the code]
+            unsigned* arr = (unsigned*)&self->explosionHandles;  // src: GUESS (medium) dword array base [retyped arr -> unsigned*: GUESS (confidence: low), read off the code]
             int found = -1;  // src: GUESS (low) index of id in arr, -1 when absent
             unsigned i = 0;  // src: GUESS (low) scan index
-            unsigned n = self->unk18;  // src: GUESS (medium) array size
+            unsigned n = self->explosionCount;  // src: GUESS (medium) array size
             if (n != 0) {
                 do {
                     if (found != -1) return;
                     found = i;
                     if ((((Struct_1407e3610_arr*)arr)->unk00)[i] != id) found = -1;
                     i++;
-                } while (i < self->unk18);
+                } while (i < self->explosionCount);
                 if (found != -1) return;
             }
             struct Functor {
@@ -74,7 +74,7 @@ void Explosion__Manager::Add(TESObjectREFR* obj /* src: GUESS (high) */) {
             } f;  // src: GUESS (low) allocator functor
             f.vtbl = vtbl_1417e16e8;
             f.owner = arr;
-            unsigned idx = BSTArrayBase_AddUninitialized(&self->unk18, &f, self->unk10, 4);  // src: GUESS (low) insertion slot
+            unsigned idx = BSTArrayBase_AddUninitialized(&self->explosionCount, &f, self->unk10, 4);  // src: GUESS (low) insertion slot
             if (idx != 0xffffffffu)
                 (((Struct_1407e3610_arr*)arr)->unk00)[idx] = id;
         }
@@ -88,7 +88,7 @@ int Explosion__Manager::Update(float f /* src: GUESS (low) */) {
     Explosion__Manager* self /* src: GUESS (high) */ = this;
     char result = 0;  // src: GUESS (medium) (returned flag, updated by callees)
     unsigned idx;  // src: GUESS (high) (loop index over element array)
-    for (idx = 0; idx < self->unk18; ++idx) {
+    for (idx = 0; idx < self->explosionCount; ++idx) {
         TESObjectREFR* elem;  // src: GUESS (medium) (out-param filled by sub_1405ddca0) [retyped elem -> TESObjectREFR: GUESS (confidence: low), read off the code]
         unsigned flags;  // src: GUESS (medium) (object flags at +0x10)
         unsigned count;  // src: GUESS (high) (element count at +0x18)
@@ -96,7 +96,7 @@ int Explosion__Manager::Update(float f /* src: GUESS (low) */) {
         int moveCount;  // src: GUESS (high) (elements to shift, capped at 1)
         Explosion* obj;  // src: GUESS (medium) (object fetched from the array)
         elem = 0;
-        BSPointerHandleManager_GetSmartPointer(ARRAY_ELEMENT(int, self->unk08, idx), (long long*)&elem);
+        BSPointerHandleManager_GetSmartPointer(ARRAY_ELEMENT(int, self->explosionHandles, idx), (long long*)&elem);
         obj = (Explosion*)elem;
         if (obj) {
             flags = obj->formFlags;
@@ -112,11 +112,11 @@ int Explosion__Manager::Update(float f /* src: GUESS (low) */) {
                 goto LABEL_11;
             g_pGarbageCollector->Add(obj, 1);
         }
-        count = self->unk18;
+        count = self->explosionCount;
         remaining = count - idx - 1;
         moveCount = remaining < 1 ? (int)remaining : 1;
-        BSTArrayBase_MoveItems(&self->unk18, (char*)self->unk08, idx, count - moveCount, moveCount, 4);
-        --self->unk18;
+        BSTArrayBase_MoveItems(&self->explosionCount, (char*)self->explosionHandles, idx, count - moveCount, moveCount, 4);
+        --self->explosionCount;
         --idx;
     LABEL_11:
         if (obj) {

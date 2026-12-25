@@ -59,7 +59,7 @@ extern "C" char sub_1415d0110(Struct_1415d0110_container* container /* src: GUES
     BSStr& keyStorage = keyStorage_s.a;  // src: GUESS (medium)
     keyStorage.p = nullptr;
     keyStorage.n = 0;
-    const char* keyName = (const char*)query->unk60;  // src: GUESS (medium)
+    const char* keyName = (const char*)query->name;  // src: GUESS (medium)
     if (!keyName)
         keyName = str_Empty_19;
     BSString_Set_0d710(&keyStorage, keyName, 0);

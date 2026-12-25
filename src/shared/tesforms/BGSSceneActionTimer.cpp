@@ -137,9 +137,9 @@ void BGSSceneActionTimer::EndAction(BGSScene* scene /* src: GUESS (medium) */) {
     int formIdB;  // src: GUESS (medium)
 
     if (this->runEnd) {
-        *(char*)&this->unk14 &= ~1;
+        *(char*)&this->runStateFlags &= ~1;
         if (!this->Loops())
-            *(char*)&this->unk14 |= 2;
+            *(char*)&this->runStateFlags |= 2;
         *(unsigned short*)&this->scriptEndRun = 0;
         return;
     }
@@ -154,8 +154,8 @@ void BGSSceneActionTimer::EndAction(BGSScene* scene /* src: GUESS (medium) */) {
         formIdA = scene->formID;
         resultRec->_refCount = 0;
         *(void**)resultRec = SceneActionResultsCallBack_vftable;
-        resultRec->unk10 = formIdA;
-        resultRec->unk14 = idxMasked;
+        resultRec->sceneFormID = formIdA;
+        resultRec->actionIndex = idxMasked;
     } else {
         resultRec = 0;
     }
@@ -241,7 +241,7 @@ BGSSceneActionTimer* BGSSceneActionTimer::Construct_1403ace30() {
     SKD_FN(1403ace30);
     BGSSceneActionTimer* bytes = this;  // src: GUESS (medium)
     // Clear the low two flag bits of byte 0x14 and the top two bits of dword 0x18; keep the rest.
-    bytes->unk14 &= 0xFCu;
+    bytes->runStateFlags &= 0xFCu;
     bytes->index &= 0xC0000000u;
     *reinterpret_cast<void***>(bytes) = vtbl_141859ac0;
     *(uint64_t*)&bytes->startPhase = 0;  // src: GUESS (confidence: medium) (read off the code: member none)

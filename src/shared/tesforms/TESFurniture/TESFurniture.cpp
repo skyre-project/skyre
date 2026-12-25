@@ -598,7 +598,7 @@ char TESFurniture::Activate(TESObjectREFR* targetRef, TESObjectREFR* activatorRe
     if (((unsigned char*)&this->workBenchData)[0]) {
         NiAVObject* node3D = targetRef->Get3D2();  // src: GUESS (medium)
         BSFurnitureMarkerNode* furnMarker = BSFurnitureMarkerNode_FindBSFurnitureMarkerNode(node3D);  // src: GUESS (medium)
-        if (!furnMarker || !furnMarker->unk28) {
+        if (!furnMarker || !furnMarker->markerCount) {
             if (((Actor*)activatorRef)->IsInCombat()) {
             handled:
                 SendHUDMessage_ShowHUDMessage(sCombatCannotActivate, 0, true);
@@ -863,24 +863,24 @@ char TESFurniture::UpdateMarkerFlags(void* markerRoot__p) {
         unsigned int markerCount = 0;  // src: GUESS (medium) child count from marker node
         BSFurnitureMarkerNode* markerNode = BSFurnitureMarkerNode_FindBSFurnitureMarkerNode(markerRoot);  // src: GUESS (medium) marker node of markerRoot
         if (markerNode)
-            markerCount = markerNode->unk28;
+            markerCount = markerNode->markerCount;
         if (markerCount) {
             unsigned int bitMask = 1;  // src: GUESS (medium) rotating bit mask matched against furnFlags
             do {
                 if (markerIndex < 0x19 && (bitMask & furniture->furnFlags) != 0) {
                     BSFurnitureMarkerNode* entryA = (BSFurnitureMarkerNode*)((NiExtraData * (*)(char* self, long long* keyPtr)) NiObjectNET_GetExtraData)((char*)markerRoot, (long long*)g_strFRN);  // src: GUESS (low) marker entry list
                     char* markerA;  // src: GUESS (low) marker record
-                    if (entryA && markerIndex < entryA->unk28 && (markerA = BSFurnitureMarkerNode_GetMarker((char*)entryA, (char*)(size_t)markerIndex)) != 0 && (markerA[0x10] & 1) != 0) {
+                    if (entryA && markerIndex < entryA->markerCount && (markerA = BSFurnitureMarkerNode_GetMarker((char*)entryA, (char*)(size_t)markerIndex)) != 0 && (markerA[0x10] & 1) != 0) {
                         hasCurrentsBit = 1;
                     } else {
                         BSFurnitureMarkerNode* entryB = (BSFurnitureMarkerNode*)((NiExtraData * (*)(char* self, long long* keyPtr)) NiObjectNET_GetExtraData)((char*)markerRoot, (long long*)g_strFRN);  // src: GUESS (low) marker entry list
                         Struct_14026e790_markerB* markerB;  // src: GUESS (low) marker record
-                        if (entryB && markerIndex < entryB->unk28 && (markerB = (Struct_14026e790_markerB*)BSFurnitureMarkerNode_GetMarker((char*)entryB, (char*)(size_t)markerIndex)) != 0 && (markerB->unk10 & 2) != 0) {
+                        if (entryB && markerIndex < entryB->markerCount && (markerB = (Struct_14026e790_markerB*)BSFurnitureMarkerNode_GetMarker((char*)entryB, (char*)(size_t)markerIndex)) != 0 && (markerB->unk10 & 2) != 0) {
                             hasSpecialBit = 1;
                         } else {
                             BSFurnitureMarkerNode* entryC = (BSFurnitureMarkerNode*)((NiExtraData * (*)(char* self, long long* keyPtr)) NiObjectNET_GetExtraData)((char*)markerRoot, (long long*)g_strFRN);  // src: GUESS (low) marker entry list
                             if (entryC) {
-                                if (markerIndex < entryC->unk28) {
+                                if (markerIndex < entryC->markerCount) {
                                     Struct_14026e790_markerB* markerC = (Struct_14026e790_markerB*)BSFurnitureMarkerNode_GetMarker((char*)entryC, (char*)(size_t)markerIndex);  // src: GUESS (low) marker record
                                     if (markerC) {
                                         if ((markerC->unk10 & 4) != 0)

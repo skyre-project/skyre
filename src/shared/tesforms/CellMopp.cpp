@@ -25,18 +25,18 @@ static_assert(sizeof(Struct_1403faed0_node) == 0x438, "Struct_1403faed0_node lay
 // element of the array.
 void CellMopp::Remove() {
     SKD_FN(1403faed0);
-    if (this->unkEC == 0) return;
-    Struct_1403faed0* entries = (Struct_1403faed0*)*(void***)&this->unkE0;  // src: GUESS (medium) array of pointers at +0xe0
+    if (this->rigidBodyCount == 0) return;
+    Struct_1403faed0* entries = (Struct_1403faed0*)*(void***)&this->rigidBodyEntries;  // src: GUESS (medium) array of pointers at +0xe0
     bhkSerializable* firstEntry = (bhkSerializable*)entries->unk00;  // src: GUESS (medium) first element of the array
     if (!firstEntry) return;
     Struct_1403faed0_node* node = (Struct_1403faed0_node*)firstEntry->GetWorld1();  // src: GUESS (low) node returned by vt[39]
     unsigned long long nodeFlag = node ? node->unk430 : 0;  // src: GUESS (low) value at +0x430 of node
     if (nodeFlag == 0) return;
     unsigned int index = 0;  // src: GUESS (high) loop index over entries
-    if ((unsigned short)index >= this->unkEC) return;
+    if ((unsigned short)index >= this->rigidBodyCount) return;
     do {
-        Struct_1403faed0_entry* entry = (Struct_1403faed0_entry*)((void**)this->unkE0)[index];  // src: GUESS (high) current array element
+        Struct_1403faed0_entry* entry = (Struct_1403faed0_entry*)((void**)this->rigidBodyEntries)[index];  // src: GUESS (high) current array element
         if (entry) ((bhkSerializable*)entry)->RemoveFromCurrentWorld();  // vt[42] called on each non-null entry
         ++index;
-    } while ((unsigned short)index < this->unkEC);
+    } while ((unsigned short)index < this->rigidBodyCount);
 }

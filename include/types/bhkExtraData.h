@@ -94,7 +94,7 @@ struct bhkExtraData : public NiExtraData {
 
     // flat union member was: const bhkExtraData_vtbl* vtbl;                // classhdr: vtable access
 
-    clib::BSTArray<void> unk18;               // 18  BSTArray<void>
+    clib::BSTArray<void> objects;             // 18  BSTArray<void>  // src: GUESS (confidence: medium) (Refcounted NiObjects added by AddObject, linked and saved as stream link IDs)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD char* CreateClone(char* ctx /* src: GUESS (low) */);          // sub_1410c1920
@@ -116,4 +116,4 @@ static_assert(sizeof(bhkExtraData) == 0x30, "bhkExtraData layout");
 static_assert(offsetof(bhkExtraData, _refCount) == 0x08, "bhkExtraData layout");
 static_assert(offsetof(bhkExtraData, unk0C) == 0x0C, "bhkExtraData layout");
 static_assert(offsetof(bhkExtraData, name) == 0x10, "bhkExtraData layout");
-static_assert(offsetof(bhkExtraData, unk18) == 0x18, "bhkExtraData layout");
+static_assert(offsetof(bhkExtraData, objects) == 0x18, "bhkExtraData layout");

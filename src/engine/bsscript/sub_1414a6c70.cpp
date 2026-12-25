@@ -100,9 +100,9 @@ __forceinline void Complain(BSScript__CompiledScriptLoader* self, const char* fu
 }  // namespace
 
 extern "C" void sub_1414a6c70(BSScript__CompiledScriptLoader* self /* src: GUESS (medium) */, CompiledScriptObjectTemplate* script /* src: GUESS (medium) */) {
-    const Functions& stateless = *(const Functions*)script->unk138;
-    const States& states = *(const States*)script->unk168;
-    FirstPlaces firstPlaces(script->unk190);  // the number of functions
+    const Functions& stateless = *(const Functions*)script->statelessFunctions;
+    const States& states = *(const States*)script->namedStates;
+    FirstPlaces firstPlaces(script->functionCount);  // the number of functions
     for (const auto& entry : stateless) {
         if (!entry.next) continue;
         Text function;

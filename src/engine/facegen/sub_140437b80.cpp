@@ -49,7 +49,7 @@ extern "C" void sub_140437b80(FaceGenMorphEntry* morph /* src: GUESS (low) */, N
         Vec3* verts = (Vec3*)BSFaceGenBaseMorphExtraData_AccessBaseVerts((char*)obj);  // src: GUESS (medium) vertex array of target
         Guard g2;  // src: GUESS (medium) scope guard around the blend loop
 
-        const int* indices = (morph->morphType != 0) ? (const int*)morph->unk18 : nullptr;  // src: GUESS (medium) destination vertex index table
+        const int* indices = (morph->morphType != 0) ? (const int*)morph->vertexIndices : nullptr;  // src: GUESS (medium) destination vertex index table
         unsigned int base = morph->morphIndex;  // src: GUESS (medium) offset of source vertices
 
         for (unsigned int i = 0; i < count; ++i) {  // src: GUESS (high) loop index

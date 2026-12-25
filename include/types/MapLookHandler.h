@@ -43,7 +43,7 @@ struct MapLookHandler : public MapInputHandler {
 
     // flat union member was: const MapLookHandler_vtbl* vtbl;              // classhdr: vtable access
 
-    uint8_t unk18;                            // 18  std::uint8_t
+    uint8_t isLookModeHeld;                   // 18  std::uint8_t  // src: GUESS (confidence: high) (set on the map look button press, cleared on release, enables cursor event)
     unsigned char _pad_19[0x7];
 
     // ---- class methods (classhdr.py) ----
@@ -59,4 +59,4 @@ static_assert(offsetof(MapLookHandler, registered) == 0x0C, "MapLookHandler layo
 static_assert(offsetof(MapLookHandler, unk0D) == 0x0D, "MapLookHandler layout");
 static_assert(offsetof(MapLookHandler, pad0E) == 0x0E, "MapLookHandler layout");
 static_assert(offsetof(MapLookHandler, mapMenu) == 0x10, "MapLookHandler layout");
-static_assert(offsetof(MapLookHandler, unk18) == 0x18, "MapLookHandler layout");
+static_assert(offsetof(MapLookHandler, isLookModeHeld) == 0x18, "MapLookHandler layout");

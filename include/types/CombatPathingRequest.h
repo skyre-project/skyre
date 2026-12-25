@@ -57,7 +57,7 @@ struct CombatPathingRequest : public PathingRequest {
 
     uint32_t actorHandle;                     // 100  std::uint32_t  // src: FO4_PDB +0x100 (old: unk100)
     uint32_t flags;                           // 104  std::uint32_t  // src: GUESS (confidence: medium) +0x104 (old: unk104)
-    uint32_t unk108;                          // 108  std::uint32_t
+    uint32_t searchRadius;                    // 108  std::uint32_t  // src: GUESS (confidence: medium) (written by CombatPath::SetSearchRadius, FLT_MAX by default)
     unsigned char _pad_10C[0x4];
     void* updatingPath;                       // 110  // src: FO4_PDB (confidence: high) CombatPathingRequest::spUpdatingPath (old: unk110)
 
@@ -86,5 +86,5 @@ static_assert(offsetof(CombatPathingRequest, movementActorAvoidanceParameters) =
 static_assert(offsetof(CombatPathingRequest, defaultParameters) == 0xF8, "CombatPathingRequest layout");
 static_assert(offsetof(CombatPathingRequest, actorHandle) == 0x100, "CombatPathingRequest layout");
 static_assert(offsetof(CombatPathingRequest, flags) == 0x104, "CombatPathingRequest layout");
-static_assert(offsetof(CombatPathingRequest, unk108) == 0x108, "CombatPathingRequest layout");
+static_assert(offsetof(CombatPathingRequest, searchRadius) == 0x108, "CombatPathingRequest layout");
 static_assert(offsetof(CombatPathingRequest, updatingPath) == 0x110, "CombatPathingRequest layout");

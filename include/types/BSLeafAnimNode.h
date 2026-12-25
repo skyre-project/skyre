@@ -130,9 +130,9 @@ struct BSLeafAnimNode : public BSFadeNode {
     // flat union member was: const BSLeafAnimNode_vtbl* vtbl;              // classhdr: vtable access
 
     unsigned char _pad_158[0x4];
-    uint32_t unk15C;                          // 15C  std::uint32_t
-    uint32_t unk160;                          // 160  std::uint32_t
-    float unk164;                             // 164
+    uint32_t leafAmplitude;                   // 15C  std::uint32_t  // src: GUESS (confidence: high) (AddTree copies the tree form's data.leafAmplitude here)
+    uint32_t leafFrequency;                   // 160  std::uint32_t  // src: GUESS (confidence: high) (AddTree copies the tree form's data.leafFrequency here)
+    float windPhaseOffset;                    // 164  // src: GUESS (confidence: medium) (random at construction; added to a table value and scaled by time for wind noise)
     float unk168;                             // 168
     unsigned char _pad_16C[0x4];
 
@@ -187,7 +187,7 @@ static_assert(offsetof(BSLeafAnimNode, fadeStateFlags) == 0x153, "BSLeafAnimNode
 static_assert(offsetof(BSLeafAnimNode, canStippleFade) == 0x154, "BSLeafAnimNode layout");
 static_assert(offsetof(BSLeafAnimNode, unk155) == 0x155, "BSLeafAnimNode layout");
 static_assert(offsetof(BSLeafAnimNode, unk156) == 0x156, "BSLeafAnimNode layout");
-static_assert(offsetof(BSLeafAnimNode, unk15C) == 0x15C, "BSLeafAnimNode layout");
-static_assert(offsetof(BSLeafAnimNode, unk160) == 0x160, "BSLeafAnimNode layout");
-static_assert(offsetof(BSLeafAnimNode, unk164) == 0x164, "BSLeafAnimNode layout");
+static_assert(offsetof(BSLeafAnimNode, leafAmplitude) == 0x15C, "BSLeafAnimNode layout");
+static_assert(offsetof(BSLeafAnimNode, leafFrequency) == 0x160, "BSLeafAnimNode layout");
+static_assert(offsetof(BSLeafAnimNode, windPhaseOffset) == 0x164, "BSLeafAnimNode layout");
 static_assert(offsetof(BSLeafAnimNode, unk168) == 0x168, "BSLeafAnimNode layout");

@@ -1832,7 +1832,7 @@ bool BSNavmesh::sub_1411e6810(unsigned short key /* src: GUESS (medium) */, void
     NavMeshKeyTable* table = this->triangleToObstacleMap;  // src: GUESS (medium)
     unsigned hash;  // src: GUESS (low)
     BSCRC32_CRC_4Bytes(&hash, key);  // src: GUESS (low)
-    char* buckets = (char*)table->unk28;  // src: GUESS (medium)
+    char* buckets = (char*)table->entries;  // src: GUESS (medium)
     bool found = false;  // src: GUESS (low)
     if (buckets) {
         // bucket index: hash masked by (bucketCount - 1)

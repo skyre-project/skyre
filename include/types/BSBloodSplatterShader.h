@@ -41,7 +41,7 @@ struct BSBloodSplatterShader : public BSShader {
 
     // flat union member was: const BSBloodSplatterShader_vtbl* vtbl;       // classhdr: vtable access
 
-    int32_t unk90;                            // 90  std::int32_t
+    int32_t isFlareTechnique;                 // 90  std::int32_t  // src: GUESS (confidence: high) (set from the technique ID, SetupGeometry reads it as isFlare)
     unsigned char _pad_94[0x4];
 
     // ---- class methods (classhdr.py) ----
@@ -61,4 +61,4 @@ static_assert(offsetof(BSBloodSplatterShader, shaderType) == 0x20, "BSBloodSplat
 static_assert(offsetof(BSBloodSplatterShader, vertexShaders) == 0x28, "BSBloodSplatterShader layout");
 static_assert(offsetof(BSBloodSplatterShader, pixelShaders) == 0x58, "BSBloodSplatterShader layout");
 static_assert(offsetof(BSBloodSplatterShader, fxpFilename) == 0x88, "BSBloodSplatterShader layout");
-static_assert(offsetof(BSBloodSplatterShader, unk90) == 0x90, "BSBloodSplatterShader layout");
+static_assert(offsetof(BSBloodSplatterShader, isFlareTechnique) == 0x90, "BSBloodSplatterShader layout");

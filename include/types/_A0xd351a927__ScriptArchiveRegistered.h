@@ -30,8 +30,8 @@ struct _A0xd351a927__ScriptArchiveRegistered : public BSTEventSinkT<BSResource__
 
     // flat union member was: const _A0xd351a927__ScriptArchiveRegistered_vtbl* vtbl; // classhdr: vtable access
 
-    void* unk08;                              // 08
+    void* miscArchive;                        // 08  // src: GUESS (confidence: medium) (archive object kept when Skyrim - Misc.bsa is registered)
 };
 
 static_assert(sizeof(_A0xd351a927__ScriptArchiveRegistered) == 0x10, "_A0xd351a927__ScriptArchiveRegistered layout");
-static_assert(offsetof(_A0xd351a927__ScriptArchiveRegistered, unk08) == 0x08, "_A0xd351a927__ScriptArchiveRegistered layout");
+static_assert(offsetof(_A0xd351a927__ScriptArchiveRegistered, miscArchive) == 0x08, "_A0xd351a927__ScriptArchiveRegistered layout");

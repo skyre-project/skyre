@@ -49,7 +49,7 @@ extern "C" char sub_1409eefb0(_A0x025735f6__SingleActorArgument* self /* src: GU
     int prevState = *state;  // src: GUESS (medium)
     *state = 0x14;
     BSTArray_T_SetSize(out, 1);
-    TESForm* obj = (TESForm*)self->unk08;  // src: GUESS (medium)
+    TESForm* obj = (TESForm*)self->actor;  // src: GUESS (medium)
     if (obj) {
         // type byte 0x3e selects the Variant-copy path
         TESForm* validObj = (TESForm*)((obj->formType == 0x3e) ? ((char*)obj) : 0);  // src: GUESS (medium)

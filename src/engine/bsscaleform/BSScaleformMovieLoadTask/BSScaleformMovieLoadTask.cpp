@@ -78,7 +78,7 @@ void** BSScaleformMovieLoadTask::Destruct() {
     SKD_FN(14117f570);
     try {
         (*(void**)this) = BSScaleformMovieLoadTask_vftable;
-        Opaque_14117f570_handle* handle = (Opaque_14117f570_handle*)(this->unk18);  // src: GUESS (low)
+        Opaque_14117f570_handle* handle = (Opaque_14117f570_handle*)(this->menu);  // src: GUESS (low)
         if (handle)
             RefCountImpl_Release(handle);
     } catch (...) {
@@ -90,8 +90,8 @@ void** BSScaleformMovieLoadTask::Destruct() {
 // sub_14117f5b0  name: BSScaleformMovieLoadTask::Run  // src: LE_MAP (?Run@BSScaleformMovieLoadTask@@UAEXXZ, matched by vtable slot 0x1 of BSScaleformMovieLoadTask)
 unsigned int BSScaleformMovieLoadTask::Run_14117f5b0() {
     SKD_FN(14117f5b0);
-    // Forwards the task's stored load arguments (unk18..unk34) to BSScaleformManager::LoadMovie.
-    return (unsigned int)(bool)(BSScaleformManager_pInstance->LoadMovie((IMenu*)this->unk18, (void**)this->unk20, (const char*)this->unk28, *(int32_t*)&this->unk30, this->unk34));
+    // Forwards the task's stored load arguments (menu..unk34) to BSScaleformManager::LoadMovie.
+    return (unsigned int)(bool)(BSScaleformManager_pInstance->LoadMovie((IMenu*)this->menu, (void**)this->unk20, (const char*)this->unk28, *(int32_t*)&this->unk30, this->unk34));
 }
 
 // sub_14117f600  name: BSScaleformMovieLoadTask::`scalar deleting destructor'  // src: LE_MAP (??_GBSScaleformMovieLoadTask@@UAEPAXI@Z, matched by vtable slot 0x0 of BSScaleformMovieLoadTask)
@@ -99,7 +99,7 @@ unsigned int BSScaleformMovieLoadTask::Run_14117f5b0() {
 BSScaleformMovieLoadTask* BSScaleformMovieLoadTask::DeletingDtor(char deleteFlags /* src: GUESS (high) */) {
     SKD_FN(14117f600);
     (*(void**)this) = BSScaleformMovieLoadTask_vftable;
-    Opaque_14117f600_held* held = (Opaque_14117f600_held*)(this->unk18);  // src: GUESS (low) member released before base dtor
+    Opaque_14117f600_held* held = (Opaque_14117f600_held*)(this->menu);  // src: GUESS (low) member released before base dtor
     if (held)
         RefCountImpl_Release(held);
     BSTask_dtor_c26b0(this);  // src: GUESS (low)
@@ -111,6 +111,6 @@ BSScaleformMovieLoadTask* BSScaleformMovieLoadTask::DeletingDtor(char deleteFlag
 // sub_14117f5f0  name: BSScaleformMovieLoadTask::Finish  // src: COMMONLIB (vtable slot 0x2)
 void BSScaleformMovieLoadTask::Finish() {
     SKD_FN(14117f5f0);
-    void*** o = (void***)this->unk18;
+    void*** o = (void***)this->menu;
     ((void (*)(void*))(*o)[3])(o);
 }

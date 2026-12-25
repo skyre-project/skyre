@@ -272,9 +272,9 @@ NavMeshSearchClosePoint* NavMeshSearchClosePoint::Construct() {
     *(u64*)&self->unk18C = 0;
     *(u64*)&self->unk194 = 0;
     *(u64*)&self->unk19C = 0;
-    *(u64*)&self->unk1A4 = 0;
+    *(u64*)&self->targetPoint = 0;
     *(unsigned int*)&self->unk1AC = 0;
-    self->unk1B8 = 0;
+    self->pathSearchContext = 0;
     return self;  // src: GUESS (low)
 }
 
@@ -362,7 +362,7 @@ __forceinline float Worth(const NavMeshSearchClosePoint* search, const ni_math::
     const bool likesRoads = ((Struct_1404e77c0_Worth_currentRequest*)search->currentRequest)->unk138 != 0;
     const float factor = likesRoads && (triangle->flags & kPreferred) ? *(const float*)fPreferredTriangleMultiplier_Pathfinding : 1.0f;
     const float radius = search->unk1B0;
-    const float worth = (radius - ni_math::Length(place - *(const ni_math::Point3*)&search->unk1A4)) * factor;
+    const float worth = (radius - ni_math::Length(place - *(const ni_math::Point3*)&search->targetPoint)) * factor;
     return worth > radius ? radius : worth > 0.0f ? worth
                                                   : 0.0f;
 }
@@ -396,10 +396,10 @@ unsigned int NavMeshSearchClosePoint::GetNodeConnections(float* searchNode /* sr
         crossing.toTriangle = triangle;
         const Point3 place = CenterOf(mesh, triangle);
         crossing.to = place;
-        if (!this->unk1B8 || !triangle || !crossing.fromTriangle) continue;
+        if (!this->pathSearchContext || !triangle || !crossing.fromTriangle) continue;
         const float dx = place.x - crossing.from.x, dy = place.y - crossing.from.y;
         float cost = Sqrt(dx * dx + dy * dy);
-        if (!PathSearchContext_ValidateEdgeAndApplyCost((char*)this->unk1B8, (char*)&crossing, &cost)) continue;
+        if (!PathSearchContext_ValidateEdgeAndApplyCost((char*)this->pathSearchContext, (char*)&crossing, &cost)) continue;
         cost += node->cost;
 
         const unsigned key = mesh->QNavmeshID() << 16 | crossing.next.triangle;

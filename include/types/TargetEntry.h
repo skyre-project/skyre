@@ -30,15 +30,15 @@ struct TargetEntry : public bhkTTNode {
 
     // flat union member was: const TargetEntry_vtbl* vtbl;                 // classhdr: vtable access
 
-    uint8_t unk08;                            // 08  std::uint8_t
+    uint8_t isHitProcessed;                   // 08  std::uint8_t  // src: GUESS (confidence: medium) (DoTrap2 returns early if bit 0 is set and sets it once the target is handled)
     unsigned char _pad_9[0x7];
     void* unk10;                              // 10  src: SHAPE (gap member): the next entry (TrapEntry.cpp 140405e60)
     unsigned char _pad_18[0x8];
-    uint32_t unk20;                           // 20  std::uint32_t
+    uint32_t targetHandle;                    // 20  std::uint32_t  // src: GUESS (confidence: high) (resolved as a handle to the reference whose DoTrap2 is called for the trap)
     unsigned char _pad_24[0xC];
-    uint32_t unk30;                           // 30  std::uint32_t  // src: SHAPE (gap member: 4 accesses in 2 functions, width from our code; no class evidence)
+    uint32_t hitPosition;                     // 30  std::uint32_t  // src: SHAPE (gap member: 4 accesses in 2 functions, width from our code; no class evidence)  // src: GUESS (confidence: medium) (16-byte vector copied to arkPosition in CalculateTrapPositionAndVelocity)
     unsigned char _pad_34[0xC];
-    uint32_t unk40;                           // 40  std::uint32_t  // src: SHAPE (gap member: 2 accesses in 2 functions, width from our code; no class evidence)
+    uint32_t hitVelocity;                     // 40  std::uint32_t  // src: SHAPE (gap member: 2 accesses in 2 functions, width from our code; no class evidence)  // src: GUESS (confidence: medium) (16-byte vector copied to arkVelocity in CalculateTrapPositionAndVelocity)
     unsigned char _pad_44[0xC];
     uint32_t materialAtHit;                   // 50  std::uint32_t  // src: FO4_PDB +0x50 (old: unk50)
     unsigned char _pad_54[0xC];
@@ -48,9 +48,9 @@ struct TargetEntry : public bhkTTNode {
 };
 
 static_assert(sizeof(TargetEntry) == 0x60, "TargetEntry layout");
-static_assert(offsetof(TargetEntry, unk08) == 0x08, "TargetEntry layout");
+static_assert(offsetof(TargetEntry, isHitProcessed) == 0x08, "TargetEntry layout");
 static_assert(offsetof(TargetEntry, unk10) == 0x10, "TargetEntry layout");
-static_assert(offsetof(TargetEntry, unk20) == 0x20, "TargetEntry layout");
-static_assert(offsetof(TargetEntry, unk30) == 0x30, "TargetEntry layout");
-static_assert(offsetof(TargetEntry, unk40) == 0x40, "TargetEntry layout");
+static_assert(offsetof(TargetEntry, targetHandle) == 0x20, "TargetEntry layout");
+static_assert(offsetof(TargetEntry, hitPosition) == 0x30, "TargetEntry layout");
+static_assert(offsetof(TargetEntry, hitVelocity) == 0x40, "TargetEntry layout");
 static_assert(offsetof(TargetEntry, materialAtHit) == 0x50, "TargetEntry layout");

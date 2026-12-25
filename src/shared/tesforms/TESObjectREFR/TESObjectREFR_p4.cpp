@@ -364,16 +364,16 @@ long long TESObjectREFR::CreateAnimNoteReceiver() {
     // retail reuses this slot as the handle out-param
     unsigned long long handleOut = (unsigned long long)receiver;  // src: GUESS (medium)
     if (receiver) {
-        *(unsigned long long*)&receiver->unk08 = 0;
+        *(unsigned long long*)&receiver->ownerHandle = 0;
         receiver->animNoteReceiverTypes = 0;
-        receiver->unk18 = 0;
+        receiver->receiverTypeEntries = 0;
         *(unsigned long long*)&receiver->unk20 = 0;
         *(void**)receiver = BSAnimNoteReceiver_vftable;
-        receiver->unk08 = 0;
+        receiver->ownerHandle = 0;
         handleOut = (unsigned long long)&receiver->animNoteReceiverTypes;
         *(unsigned*)&receiver->unk20 = 0;
-        *(unsigned*)&receiver->unk24 = 0x10000;
-        receiver->unk18 = 0;
+        *(unsigned*)&receiver->receiverTypeUsedCount = 0x10000;
+        receiver->receiverTypeEntries = 0;
         *(void**)&receiver->animNoteReceiverTypes = NiTPrimitiveArray_BSAnimNoteReceiver_BSAnimNoteReceiverType_Ptr_vftable;
     }
     unsigned receiverId;  // src: GUESS (medium)
@@ -383,7 +383,7 @@ long long TESObjectREFR::CreateAnimNoteReceiver() {
     } else {
         receiverId = BSUntypedPointerHandle_16_10_hNull;
     }
-    receiver->unk08 = receiverId;  // retail does not null-check the allocation here
+    receiver->ownerHandle = receiverId;  // retail does not null-check the allocation here
 
     ExtraAnimNoteReceiver* extraEntry = (ExtraAnimNoteReceiver*)MMAlloc(0x18);  // src: GUESS (high)
     if (extraEntry) {

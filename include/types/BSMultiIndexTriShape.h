@@ -170,7 +170,7 @@ static_assert(offsetof(BSMultiIndexTriShape, alphaProperty) == 0x120, "BSMultiIn
 static_assert(offsetof(BSMultiIndexTriShape, shaderProperty) == 0x128, "BSMultiIndexTriShape layout");
 static_assert(offsetof(BSMultiIndexTriShape, skinInstance) == 0x130, "BSMultiIndexTriShape layout");
 static_assert(offsetof(BSMultiIndexTriShape, rendererData) == 0x138, "BSMultiIndexTriShape layout");
-static_assert(offsetof(BSMultiIndexTriShape, unk140) == 0x140, "BSMultiIndexTriShape layout");
+static_assert(offsetof(BSMultiIndexTriShape, particleDataBlock) == 0x140, "BSMultiIndexTriShape layout");
 static_assert(offsetof(BSMultiIndexTriShape, vertexDesc) == 0x148, "BSMultiIndexTriShape layout");
 static_assert(offsetof(BSMultiIndexTriShape, type) == 0x150, "BSMultiIndexTriShape layout");
 static_assert(offsetof(BSMultiIndexTriShape, pad151) == 0x151, "BSMultiIndexTriShape layout");

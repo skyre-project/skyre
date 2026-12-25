@@ -108,7 +108,7 @@ long long BSPlatform__BSUserContentSearcherAgent::SearchPlayerContent_14132b5d0(
     IncomingFuncGuard in_guard{context};  // src: GUESS (medium) (guard clears slot +0x38 of context on exit)
     long long result = -1;  // src: GUESS (medium) (task handle, -1 means failure)
 
-    if (BSPlatform_BSBethesdaPlatform_IsAvailable(this->unk08)) {
+    if (BSPlatform_BSBethesdaPlatform_IsAvailable(this->bethesdaPlatform)) {
         RequestObj req;  // src: GUESS (medium) (request payload for the search)
         sub_14133d920(&req);
 

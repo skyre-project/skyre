@@ -46,11 +46,11 @@ extern "C" int sub_1405d6400(_A0x69accfbb__CastWornEnchantmentsVisitor* list /* 
         if (handler && !((EnchantmentItem*)handler)->GetCastingType() && !((EnchantmentItem*)handler)->GetDelivery()) {
             Opaque_1405d6400_item* item = (Opaque_1405d6400_item*)args->unk00;  // src: GUESS (medium)
             unsigned foundIndex = 0xFFFFFFFF;  // src: GUESS (medium)
-            unsigned count = list->unk20.size;  // src: GUESS (medium)
+            unsigned count = list->castItems.size;  // src: GUESS (medium)
             if (count) {
                 while (foundIndex == 0xFFFFFFFF) {
                     foundIndex = i;
-                    if (((void**)*(void***)&list->unk20)[i] != item)
+                    if (((void**)*(void***)&list->castItems)[i] != item)
                         foundIndex = 0xFFFFFFFF;
                     if (++i >= count) {
                         if (foundIndex != 0xFFFFFFFF)
@@ -66,10 +66,10 @@ extern "C" int sub_1405d6400(_A0x69accfbb__CastWornEnchantmentsVisitor* list /* 
                     Opaque_1405d6400_item* itemCopy = (Opaque_1405d6400_item*)args->unk00;  // src: GUESS (medium)
                     ScrapFunctor scrapAlloc;  // src: GUESS (medium)
                     scrapAlloc.vt = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-                    scrapAlloc.data = &list->unk18[0];
-                    unsigned newIndex = BSTArrayBase_AddUninitialized(&list->unk20.size, &scrapAlloc,  // src: GUESS (low)
-                                                                      list->unk20.capacity, 8);  // src: GUESS (medium)
-                    ((void**)*(void***)&list->unk20)[newIndex] = itemCopy;
+                    scrapAlloc.data = &list->castItemsAllocator[0];
+                    unsigned newIndex = BSTArrayBase_AddUninitialized(&list->castItems.size, &scrapAlloc,  // src: GUESS (low)
+                                                                      list->castItems.capacity, 8);  // src: GUESS (medium)
+                    ((void**)*(void***)&list->castItems)[newIndex] = itemCopy;
                 }
             }
         }

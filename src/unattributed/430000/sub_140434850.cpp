@@ -37,25 +37,25 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memory
 extern "C" void* BSTextureDB_QueuedHandles_ctor(void* self /* src: GUESS (low) */, unsigned v /* src: GUESS (low) */, void* p /* src: GUESS (low) */);  // 140fd6790
 
 extern "C" char* sub_140434850(BSAutoQueuedResourceCollection* self /* src: GUESS (high) */) {
-    if ((self->unk08))
-        return (char*)&(self->unk08);
+    if ((self->queuedHandles))
+        return (char*)&(self->queuedHandles);
     // one-time init guard for the memory manager (state 2 = ready)
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     BSTextureDB__QueuedHandles* newObj = (BSTextureDB__QueuedHandles*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x88, 0, 0);  // src: GUESS (medium)
     if (newObj)
         newObj = (BSTextureDB__QueuedHandles*)BSTextureDB_QueuedHandles_ctor(newObj, (((Struct_140434850_self*)self)->unk18), (void*)((((Struct_140434850_self*)self)->unk10)));
-    void* oldObj = (self->unk08);  // src: GUESS (medium)
+    void* oldObj = (self->queuedHandles);  // src: GUESS (medium)
     if (newObj != oldObj) {
         // take a reference on the new object before swapping it in
         if (newObj)
             _InterlockedIncrement((volatile long*)&newObj->refCount);
-        (self->unk08) = newObj;
+        (self->queuedHandles) = newObj;
         // release the previous object; free it when the count drops to zero
         if (oldObj) {
             if (_InterlockedExchangeAdd((volatile long*)((Struct_140434850_oldObj*)oldObj)->unk08, -1) == 1)
                 ((PolymorphicObject*)oldObj)->DeletingDtor(1);
         }
     }
-    return (char*)&(self->unk08);
+    return (char*)&(self->queuedHandles);
 }

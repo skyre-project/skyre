@@ -43,7 +43,7 @@ struct DialogueMenu : public IMenu, public BSTEventSinkT<MenuOpenCloseEvent> {
 
     // flat union member was: const DialogueMenu_vtbl* vtbl;                // classhdr: vtable access
 
-    clib::BSTArray<void> unk38;               // 38  BSTArray<Data>
+    clib::BSTArray<void> lastTopicTexts;      // 38  BSTArray<Data>  // src: GUESS (confidence: medium) (compared with the new topic strings, then swapped with them when shown)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD DialogueMenu* Construct();               // sub_14092a450
@@ -74,4 +74,4 @@ static_assert(offsetof(DialogueMenu, inputContext) == 0x20, "DialogueMenu layout
 static_assert(offsetof(DialogueMenu, pad24) == 0x24, "DialogueMenu layout");
 static_assert(offsetof(DialogueMenu, fxDelegate) == 0x28, "DialogueMenu layout");
 // inherit.py: base BSTEventSink<MenuOpenCloseEvent> at 0x30 (was offsetof(DialogueMenu, __vftable_BSTEventSink_); `inherit.py verify` checks it)
-static_assert(offsetof(DialogueMenu, unk38) == 0x38, "DialogueMenu layout");
+static_assert(offsetof(DialogueMenu, lastTopicTexts) == 0x38, "DialogueMenu layout");

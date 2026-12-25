@@ -12,7 +12,7 @@ extern "C" bool sub_1403a5d10(_A0x01a9fa1f__SceneResultsCallBack* self /* src: G
         char c;
     } t;
     bool matched = self->IsMatchingTarget(rhs);  // src: GUESS (medium)
-    unsigned numericId = self->unk10;  // src: GUESS (medium)
+    unsigned numericId = self->sceneFormID;  // src: GUESS (medium)
     t.w = 0;
     t.c = 0;
     // pack the numeric ID into the 3-byte tag before the lookup call

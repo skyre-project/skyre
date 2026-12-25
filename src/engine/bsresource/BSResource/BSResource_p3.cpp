@@ -460,7 +460,7 @@ long long BSResource::ReleaseQueueEntryRef(void* queue__p, Struct_140514060* ent
 
     BSResourceCacheSlot* payload = (BSResourceCacheSlot*)entry->unk10;  // src: GUESS (medium) completion payload node
     entry->unk10 = 0;
-    int done = BSResource_AcquireAndProcessHeldObject(queue, entry, payload->unk20, payload, stateBits);  // src: GUESS (low) completion result
+    int done = BSResource_AcquireAndProcessHeldObject(queue, entry, payload->name, payload, stateBits);  // src: GUESS (low) completion result
     BSResource_ClaimTableSlot(((Struct_140514a30_queue_2*)queue)->unk168, payload);
     if (done) {
         long cur = entry->unk0C;

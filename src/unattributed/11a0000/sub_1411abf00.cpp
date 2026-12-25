@@ -55,8 +55,8 @@ extern "C" uint64_t sub_1411abf00(PngReadContext* ctx, const Struct_1411abf00_in
         png_warning_a16f0(ctx, buf);
     }
 
-    ctx->unk170 = ctx->unk1B8;
-    ctx->unk168 = ctx->unk1B0;
+    ctx->zstreamAvailOut = ctx->zbufSize;
+    ctx->zstreamNextOut = ctx->zbuf;
     ctx->unk160 = input_len;
     *(const void**)&ctx->unk158 = input;
 
@@ -68,7 +68,7 @@ extern "C" uint64_t sub_1411abf00(PngReadContext* ctx, const Struct_1411abf00_in
                 msg = "zlib error";
             png_error(ctx, msg);
         }
-        if (ctx->unk170 == 0) {
+        if (ctx->zstreamAvailOut == 0) {
             if (out->count >= out->capacity) {
                 void** old_chunks = out->chunks;
                 int32_t old_cap = out->capacity;
@@ -79,11 +79,11 @@ extern "C" uint64_t sub_1411abf00(PngReadContext* ctx, const Struct_1411abf00_in
                     png_free(ctx, old_chunks);
                 }
             }
-            out->chunks[out->count] = png_malloc(ctx, ctx->unk1B8);
-            memcpy(out->chunks[out->count], ctx->unk1B0, *(uint64_t*)&ctx->unk1B8);
+            out->chunks[out->count] = png_malloc(ctx, ctx->zbufSize);
+            memcpy(out->chunks[out->count], ctx->zbuf, *(uint64_t*)&ctx->zbufSize);
             out->count++;
-            ctx->unk170 = ctx->unk1B8;
-            ctx->unk168 = ctx->unk1B0;
+            ctx->zstreamAvailOut = ctx->zbufSize;
+            ctx->zstreamNextOut = ctx->zbuf;
         }
     } while (ctx->unk160 != 0);
 
@@ -91,7 +91,7 @@ extern "C" uint64_t sub_1411abf00(PngReadContext* ctx, const Struct_1411abf00_in
     for (;;) {
         int err = deflate(&ctx->unk158, 4);
         if (!err) {
-            if (ctx->unk170 == 0) {
+            if (ctx->zstreamAvailOut == 0) {
                 if (out->count >= out->capacity) {
                     void** old_chunks = out->chunks;
                     int32_t old_cap = out->capacity;
@@ -102,11 +102,11 @@ extern "C" uint64_t sub_1411abf00(PngReadContext* ctx, const Struct_1411abf00_in
                         png_free(ctx, old_chunks);
                     }
                 }
-                out->chunks[out->count] = png_malloc(ctx, ctx->unk1B8);
-                memcpy(out->chunks[out->count], ctx->unk1B0, *(uint64_t*)&ctx->unk1B8);
+                out->chunks[out->count] = png_malloc(ctx, ctx->zbufSize);
+                memcpy(out->chunks[out->count], ctx->zbuf, *(uint64_t*)&ctx->zbufSize);
                 out->count++;
-                ctx->unk170 = ctx->unk1B8;
-                ctx->unk168 = ctx->unk1B0;
+                ctx->zstreamAvailOut = ctx->zbufSize;
+                ctx->zstreamNextOut = ctx->zbuf;
             }
         } else {
             if (err == 1)
@@ -120,9 +120,9 @@ extern "C" uint64_t sub_1411abf00(PngReadContext* ctx, const Struct_1411abf00_in
     }
 
     // total output size: full chunks plus the unused part of the current chunk
-    uint64_t chunk_sz = *(uint64_t*)&ctx->unk1B8;
+    uint64_t chunk_sz = *(uint64_t*)&ctx->zbufSize;
     uint64_t total = (uint64_t)(int64_t)out->count * chunk_sz;
-    uint64_t avail = ctx->unk170;
+    uint64_t avail = ctx->zstreamAvailOut;
     if (avail < chunk_sz)
         total += chunk_sz - avail;
     return total;

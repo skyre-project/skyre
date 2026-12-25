@@ -38,8 +38,8 @@ __forceinline void release(BSResource__StreamBase* obj /* src: GUESS (medium) */
 }
 }
 extern "C" bool sub_140247c10(BSResourceEntry* self /* src: GUESS (medium) */, s64* desired /* src: GUESS (medium) */, s64* expected /* src: GUESS (medium) */) {
-    char* oldOcc = (char*)self->unk20;  // src: GUESS (medium)
-    Opaque_140247c10_prevExpected* seen = (Opaque_140247c10_prevExpected*)_InterlockedCompareExchange64((volatile long long*)&self->unk20, *desired, (long long)oldOcc);  // src: GUESS (medium)
+    char* oldOcc = (char*)self->resourceStream;  // src: GUESS (medium)
+    Opaque_140247c10_prevExpected* seen = (Opaque_140247c10_prevExpected*)_InterlockedCompareExchange64((volatile long long*)&self->resourceStream, *desired, (long long)oldOcc);  // src: GUESS (medium)
     Opaque_140247c10_prevExpected* prevExpected = (Opaque_140247c10_prevExpected*)(*expected);  // src: GUESS (medium)
     if (seen != prevExpected) {
         if (seen) addref((BSResource__StreamBase*)seen);

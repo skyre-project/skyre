@@ -104,7 +104,7 @@ extern "C" char DAT_141b5a398[];
 // sub_1415fa5c0: sums sub_1415fa350() over flagged-free entries of the [+0x58,+0x60) pointer vector, or returns max-min when flag/state set.
 float Sizing__mpBoxSizer::GetTotalSize() {
     SKD_FN(1415fa5c0);
-    if (this->unk70 || this->unk78 == 1)
+    if (this->fitsItemsInside || this->orientation == 1)
         return this->bottom - this->top;
     char* entries = (char*)this->unk58;  // src: GUESS (medium) element storage of the [+0x58,+0x60) vector
     u64 index = 0;  // src: GUESS (medium) loop index over vector elements
@@ -123,7 +123,7 @@ float Sizing__mpBoxSizer::GetTotalSize() {
 // Sums sub_1415fa3e0 over array elements whose flag bit 0x400 is clear; else returns f[+0x14]-f[+0x0C].
 float Sizing__mpBoxSizer::ComputeTotalSize() {
     SKD_FN(1415fa660);
-    if (this->unk70 != 0 || this->unk78 != 1)
+    if (this->fitsItemsInside != 0 || this->orientation != 1)
         return this->right - this->left;
     char* elems = (char*)this->unk58;  // src: GUESS (medium)
     size_t idx = 0;  // src: GUESS (high)
@@ -168,7 +168,7 @@ void Sizing__mpBoxSizer::RecalcSizes() {
     float totalWeight = 0.0f;  // src: GUESS (medium)
     float pos = 0.0f;  // src: GUESS (medium)
 
-    if (this->unk78 == 1) {
+    if (this->orientation == 1) {
         float availWidth = this->right - this->left;  // src: GUESS (medium)
         SizerItem** begin = (SizerItem**)this->unk58;  // src: GUESS (medium)
         SizerItem** end = (SizerItem**)this->unk60;  // src: GUESS (medium)
@@ -208,7 +208,7 @@ void Sizing__mpBoxSizer::RecalcSizes() {
                         begin = (SizerItem**)this->unk58;
                     }
                     RectF rect;  // src: GUESS (medium)
-                    bool flag = *(bool*)&this->unk70;  // src: GUESS (medium)
+                    bool flag = *(bool*)&this->fitsItemsInside;  // src: GUESS (medium)
                     SizerItem* target = begin[i];  // src: GUESS (medium)
                     rect.x1 = pos;
                     rect.y1 = 0.0f;
@@ -264,7 +264,7 @@ void Sizing__mpBoxSizer::RecalcSizes() {
                         begin = (SizerItem**)this->unk58;
                     }
                     RectF rect;  // src: GUESS (medium)
-                    bool flag = *(bool*)&this->unk70;  // src: GUESS (medium)
+                    bool flag = *(bool*)&this->fitsItemsInside;  // src: GUESS (medium)
                     SizerItem* target = begin[i];  // src: GUESS (medium)
                     rect.x1 = 0.0f;
                     rect.y1 = pos;
@@ -284,9 +284,9 @@ void Sizing__mpBoxSizer::RecalcSizes() {
 // Vtable slot 0x80 thunk: forwards (self, a2, float v in xmm2 or xmm3, zeros) to the virtual.
 long long Sizing__mpBoxSizer::sub_1415fac00(void* arg /* src: GUESS (low) */, int value /* src: GUESS (medium) */) {
     SKD_FN(1415fac00);
-    float x = value;  // src: GUESS (low) -- converted once; passed in xmm2 or xmm3 depending on unk78
+    float x = value;  // src: GUESS (low) -- converted once; passed in xmm2 or xmm3 depending on orientation
     sub_1415fac00_fn virtualFn = (sub_1415fac00_fn)(*(const Sizing__mpBoxSizer_vtbl**)this)->vf10;  // src: GUESS (low) -- slot 0x80 / 8 = 0x10
-    if (this->unk78 == 1)
+    if (this->orientation == 1)
         return virtualFn(this, arg, x, 0.0f, 0, 0, 0);  // src: GUESS (low)
     return virtualFn(this, arg, 0.0f, x, 0, 0, 0);  // src: GUESS (low)
 }
@@ -298,7 +298,7 @@ long long Sizing__mpBoxSizer::SetAxisExtent(int v) {
     typedef long long (*F)(char*, float, float, int, int, int);
     float scaled = v;  // src: GUESS (medium) converted int argument, passed in one float slot
     F vcall = (F)(*(const Sizing__mpBoxSizer_vtbl**)this)->vfE;  // src: GUESS (medium) virtual slot 0x0E (offset 0x70)
-    if (this->unk78 == 1)
+    if (this->orientation == 1)
         return vcall((char*)this, 0.0f, scaled, 0, 0, 0);  // src: GUESS (low)
     return vcall((char*)this, scaled, 0.0f, 0, 0, 0);  // src: GUESS (low)
 }
@@ -314,6 +314,6 @@ Sizing__mpBoxSizer* Sizing__mpBoxSizer::Sizing(void* parent /* src: GUESS (mediu
     this->unk68 = nullptr;
     *(char**)this = Sizing_mpBoxSizer_vftable;
     this->unk50 = 0xF;
-    this->unk78 = initState;
+    this->orientation = initState;
     return this;
 }

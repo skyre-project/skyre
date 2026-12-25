@@ -38,8 +38,8 @@ __forceinline void Release(BSResource__StreamBase* obj /* src: GUESS (high) */) 
 }
 }
 extern "C" bool sub_1405569c0(BSResourceCacheEntry* self /* src: GUESS (high) */, Struct_1405569c0_expected* newp /* src: GUESS (medium) */, Struct_1405569c0_expected* expected /* src: GUESS (medium) */) {
-    char* old = (char*)self->unk20;  // src: GUESS (medium)
-    Opaque_1405569c0_cur* cur = (Opaque_1405569c0_cur*)_InterlockedCompareExchange64((volatile long long*)&self->unk20, (long long)newp->unk00, (long long)old);  // src: GUESS (medium)
+    char* old = (char*)self->stream;  // src: GUESS (medium)
+    Opaque_1405569c0_cur* cur = (Opaque_1405569c0_cur*)_InterlockedCompareExchange64((volatile long long*)&self->stream, (long long)newp->unk00, (long long)old);  // src: GUESS (medium)
     Opaque_1405569c0_cur* exp = (Opaque_1405569c0_cur*)expected->unk00;  // src: GUESS (medium)
     if (cur != exp) {
         if (cur) AddRef((BSResource__StreamBase*)cur);

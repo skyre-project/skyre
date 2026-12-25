@@ -61,7 +61,7 @@ extern "C" long long sub_140bc87e0(Struct_140bc87e0_cache* cache /* src: GUESS (
     }
 
     int retireState = 2;  // src: GUESS (medium) 2 = slow path, 3 = refcount check, 0 = done
-    if (BShkbHkxDB_DBTraits_IsReleasable(entry, entry->unk28) && _InterlockedCompareExchange((volatile long*)&entry->refCount, 0x70000000, 0x40000000) == 0x40000000) {
+    if (BShkbHkxDB_DBTraits_IsReleasable(entry, entry->havokObject) && _InterlockedCompareExchange((volatile long*)&entry->refCount, 0x70000000, 0x40000000) == 0x40000000) {
         int probesLeft = cache->unk48;  // src: GUESS (medium) table capacity
         retireState = 3;
         Opaque_140bc87e0_slots* slots = (Opaque_140bc87e0_slots*)cache->unk40;  // src: GUESS (medium) open-addressed slot array
@@ -87,12 +87,12 @@ extern "C" long long sub_140bc87e0(Struct_140bc87e0_cache* cache /* src: GUESS (
             return 0;
         }
     }
-    Opaque_140bc87e0_ownedObj* ownedObj = (Opaque_140bc87e0_ownedObj*)entry->unk28;  // src: GUESS (medium) object owned by entry
+    Opaque_140bc87e0_ownedObj* ownedObj = (Opaque_140bc87e0_ownedObj*)entry->havokObject;  // src: GUESS (medium) object owned by entry
     if (ownedObj) {
         hkReferencedObject_RemoveReference(ownedObj);
-        entry->unk28 = 0;
+        entry->havokObject = 0;
     }
-    Struct_140bc87e0_refObj* refObj = (Struct_140bc87e0_refObj*)entry->unk20;  // src: GUESS (medium) refcounted object
+    Struct_140bc87e0_refObj* refObj = (Struct_140bc87e0_refObj*)entry->stream;  // src: GUESS (medium) refcounted object
     if (refObj) {
         long refCount = refObj->unk10;  // src: GUESS (medium) current refcount
         long oldRef, newRef;  // src: GUESS (medium) CAS loop temporaries

@@ -52,7 +52,7 @@ static void* body(char* selfArg, void* owner /* src: GUESS (medium) stored at se
     Struct_1402f8fc0_body_target* target = (Struct_1402f8fc0_body_target*)Main_spWeatherRoot;  // src: GUESS (medium) ref-counted target from global
     char* form = g_pPlayer;  // src: GUESS (low) form global, only its +0x28 flags are read
     *(void**)self = vtbl_141828b08;
-    self->unk08 = 0;
+    self->targetHandle = 0;
     self->shader = nullptr;
     self->art = owner;
     self->facingTargetHandle = BSUntypedPointerHandle_16_10_hNull;
@@ -69,7 +69,7 @@ static void* body(char* selfArg, void* owner /* src: GUESS (medium) stored at se
         CreateRefHandle(&formHandle, form);
         formId = formHandle;
     }
-    self->unk08 = formId;
+    self->targetHandle = formId;
     *(void**)self = vtbl_141828c28;
     self->inheritRotation = flag;
     return self;
@@ -102,12 +102,12 @@ void* OwnedCameraEffectController::Construct(BGSArtObject* owner /* src: GUESS (
 }
 
 // sub_1405dc4a0  name: OwnedCameraEffectController::SaveGame  // src: LE_MAP (?SaveGame@OwnedCameraEffectController@@MAEXPAVBGSSaveGameBuffer@@@Z, matched by vtable slot 0x21 of OwnedCameraEffectController)
-// sub_1405dc4a0: writes the controller's +0x30 block, unk08, unk10, unk18 and unk20 into a save buffer via helper calls; returns the last call's result.
+// sub_1405dc4a0: writes the controller's +0x30 block, targetHandle, shader, art and facingTargetHandle into a save buffer via helper calls; returns the last call's result.
 long long OwnedCameraEffectController::Save(BGSSaveGameBuffer* apSaveGameBuffer /* name src: FO4_PDB */) {
     SKD_FN(1405dc4a0);
     int value;  // src: GUESS (medium) (scratch slot for the int32 fields)
     apSaveGameBuffer->SaveDataEndian(&this->inheritRotation, 1);
-    value = this->unk08;
+    value = this->targetHandle;
     BGSSaveGameBuffer_WriteRefHandle(apSaveGameBuffer, &value, 0);
     // unk10 and unk18 are written as raw 64-bit values, not pointers
     apSaveGameBuffer->WriteTag3((unsigned long long)this->shader);
@@ -121,7 +121,7 @@ long long OwnedCameraEffectController::Save(BGSSaveGameBuffer* apSaveGameBuffer 
 long long OwnedCameraEffectController::Load(BGSLoadGameBuffer* apLoadGameBuffer /* name src: FO4_PDB */) {
     SKD_FN(1405dc530);
     apLoadGameBuffer->LoadDataEndian(&this->inheritRotation, 1);
-    apLoadGameBuffer->LoadFormID_14017a940((unsigned*)&this->unk08);
+    apLoadGameBuffer->LoadFormID_14017a940((unsigned*)&this->targetHandle);
     unsigned formId = 0;  // src: GUESS (medium) -- key passed to form lookup
     apLoadGameBuffer->ReadTag3((int*)&formId);
     TESForm* form = TESForm_GetFormByNumericID(formId);  // src: GUESS (low)

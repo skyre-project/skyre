@@ -76,6 +76,6 @@ struct BGSProcedureKeepAnEyeOn : public BGSProcedureTyped {
 
 static_assert(sizeof(BGSProcedureKeepAnEyeOn) == 0x38, "BGSProcedureKeepAnEyeOn layout");
 static_assert(offsetof(BGSProcedureKeepAnEyeOn, parameters) == 0x08, "BGSProcedureKeepAnEyeOn layout");
-static_assert(offsetof(BGSProcedureKeepAnEyeOn, unk20) == 0x20, "BGSProcedureKeepAnEyeOn layout");
+static_assert(offsetof(BGSProcedureKeepAnEyeOn, parametersArePointers) == 0x20, "BGSProcedureKeepAnEyeOn layout");
 static_assert(offsetof(BGSProcedureKeepAnEyeOn, flags) == 0x28, "BGSProcedureKeepAnEyeOn layout");
 static_assert(offsetof(BGSProcedureKeepAnEyeOn, flagOverrides) == 0x30, "BGSProcedureKeepAnEyeOn layout");

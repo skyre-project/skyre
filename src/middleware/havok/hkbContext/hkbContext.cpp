@@ -37,7 +37,7 @@ static_assert(sizeof(Struct_140acaea0_obj) == 0x80, "Struct_140acaea0_obj layout
 char* hkbContext::getWorldUpWS() {
     SKD_FN(140acaea0);
     RagdollContactModifierHolder* objRef /* src: GUESS (medium) */ = (RagdollContactModifierHolder*)this;
-    Struct_140acaea0_obj* obj = (Struct_140acaea0_obj*)objRef->unk00;  // src: GUESS (medium)
+    Struct_140acaea0_obj* obj = (Struct_140acaea0_obj*)objRef->character;  // src: GUESS (medium)
     Struct_140acaea0_child* child = (Struct_140acaea0_child*)obj->unk78;  // src: GUESS (medium)
     if (child) return (char*)&child->unk120;
     return (char*)&obj->unk60->unk10;

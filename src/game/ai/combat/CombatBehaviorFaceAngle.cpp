@@ -125,7 +125,7 @@ char* CombatBehaviorFaceAngle::Construct_1408bb330(float value /* src: GUESS (me
         if (oldRef && _InterlockedExchangeAdd((volatile long*)&oldRef->_refCount, -1) == 1)
             oldRef->DeleteThis();
     }
-    handle->unk08 = value;
+    handle->targetAngle = value;
     if (withGetter) {
         RefGuard g;  // src: GUESS (medium)
         Struct_1408bb330_obj* obj = (Struct_1408bb330_obj*)curObj();  // src: GUESS (medium)
@@ -146,7 +146,7 @@ char* CombatBehaviorFaceAngle::Construct_1408bb330(float value /* src: GUESS (me
         }
         g.q = getterObj;
         float extra = ((Actor*)getterObj)->GetHeading(0);  // src: GUESS (medium)
-        handle->unk08 = extra + handle->unk08;
+        handle->targetAngle = extra + handle->targetAngle;
     }
     return (char*)handle;
 }
@@ -159,7 +159,7 @@ char* CombatBehaviorFaceAngle::Construct_1408bb330(float value /* src: GUESS (me
 void CombatBehaviorFaceAngle::Update() {
     SKD_FN(1408bb510);
     CombatBehaviorFaceAngle* aim /* src: GUESS (medium) */ = this;
-    __m128 sincos = sincosf_a8050(aim->unk08);  // src: GUESS (high) -- sin/cos of heading
+    __m128 sincos = sincosf_a8050(aim->targetAngle);  // src: GUESS (high) -- sin/cos of heading
     float offsetY = _mm_cvtss_f32(_mm_shuffle_ps(sincos, sincos, 1));  // src: GUESS (high) -- cos part, goes to y
     float offsetX = _mm_cvtss_f32(sincos);  // src: GUESS (high) -- sin part, goes to x
     CombatThreadContext* combatCtl = (CombatThreadContext*)((Struct_1408bb510_unk158*)(((Struct_1408bb510_ptr_tls6a0*)ptr_tls6a0)->unk158))->unk20;  // src: GUESS (medium) -- combat controller

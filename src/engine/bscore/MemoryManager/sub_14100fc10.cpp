@@ -56,7 +56,7 @@ extern "C" unsigned int* sub_14100fc10(Opaque_14100fc10_ctx* ctx /* src: GUESS (
     Opaque_14100fc10_slot7* slot7 = 0;  // src: GUESS (medium)
     if (!((Struct_14100fc10_stream*)stream)->unk10)
         return 0;
-    char* payload = (char*)&stream->unk08;  // src: GUESS (medium)
+    char* payload = (char*)&stream->resourceStream;  // src: GUESS (medium)
     int header[4];  // src: GUESS (high)
     BSIOStreamTraits_Read(payload, header, 4);
     if (header[0] != 0x11223344)

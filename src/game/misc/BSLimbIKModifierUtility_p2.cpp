@@ -141,7 +141,7 @@ bool* BSLimbIKModifierUtility::CastRayImpl(bool* hitResult /* src: GUESS (medium
     __m128* toPoint /* src: GUESS (medium) */ = (__m128*)toPoint__p;
     __m128* normalOut /* src: GUESS (medium) */ = (__m128*)normalOut__p;
     (void)((__int64)this);
-    if (query->unk10) {
+    if (query->physicsWorld) {
         uint32_t filter /* src: GUESS (medium) */ = (query->group << 16) | 0x2B;
         bhkCollisionFilter_SetLayerCollisionMask(bhkCollisionFilter_pInstance, 0x2B, 0x10002200EULL);
 
@@ -157,7 +157,7 @@ bool* BSLimbIKModifierUtility::CastRayImpl(bool* hitResult /* src: GUESS (medium
         _mm_store_ss(&ray.from[3], _mm_shuffle_ps(vFrom, vFrom, 0xFF));
         ray.to = vTo;
 
-        uint64_t fptr /* src: GUESS (medium) */ = *(uint64_t*)&query->unk18;
+        uint64_t fptr /* src: GUESS (medium) */ = *(uint64_t*)&query->aabbCache;
         ray.filterPtr = fptr ? fptr : 0;
 
         TempCollector collector /* src: GUESS (medium) */;
@@ -165,7 +165,7 @@ bool* BSLimbIKModifierUtility::CastRayImpl(bool* hitResult /* src: GUESS (medium
         ray.unkE0 = 0;
         ray.unkD8 = 0;
 
-        void* world /* src: GUESS (medium) */ = *(void**)&query->unk10;
+        void* world /* src: GUESS (medium) */ = *(void**)&query->physicsWorld;
         ((void(__fastcall*)(void*, RayCastData*))(*(const bhkWorld_vtbl**)world)->PickObject)(world, &ray);  // class: GUESS (confidence: medium) (read, not recorded)
 
         bool hit /* src: GUESS (medium) */ = ray.rootCollidable != 0;

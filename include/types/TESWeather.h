@@ -109,10 +109,10 @@ struct TESWeather : public TESForm {
     uint32_t unk69C;                          // 69C  std::uint32_t
     uint32_t unk6A0;                          // 6A0  std::uint32_t
     uint32_t unk6A4;                          // 6A4  std::uint32_t
-    uint32_t unk6A8;                          // 6A8  std::uint32_t
-    uint32_t unk6AC;                          // 6AC  std::uint32_t
-    uint32_t unk6B0;                          // 6B0  std::uint32_t
-    uint32_t unk6B4;                          // 6B4  std::uint32_t
+    uint32_t fogNearSunriseColor;             // 6A8  std::uint32_t  // src: GUESS (confidence: medium) (color 1, time 0: Load copies it to fogFarSunriseColor for short NAM0 chunks)
+    uint32_t fogNearDayColor;                 // 6AC  std::uint32_t  // src: GUESS (confidence: medium) (color 1, time 1: Load copies it to fogFarDayColor for short NAM0 chunks)
+    uint32_t fogNearSunsetColor;              // 6B0  std::uint32_t  // src: GUESS (confidence: medium) (color 1, time 2: Load copies it to fogFarSunsetColor for short NAM0 chunks)
+    uint32_t fogNearNightColor;               // 6B4  std::uint32_t  // src: GUESS (confidence: medium) (color 1, time 3: Load copies it to fogFarNightColor for short NAM0 chunks)
     unsigned char _pad_6B8[0x10];
     uint32_t unk6C8;                          // 6C8  std::uint32_t
     uint32_t unk6CC;                          // 6CC  std::uint32_t
@@ -195,10 +195,10 @@ static_assert(offsetof(TESWeather, unk698) == 0x698, "TESWeather layout");
 static_assert(offsetof(TESWeather, unk69C) == 0x69C, "TESWeather layout");
 static_assert(offsetof(TESWeather, unk6A0) == 0x6A0, "TESWeather layout");
 static_assert(offsetof(TESWeather, unk6A4) == 0x6A4, "TESWeather layout");
-static_assert(offsetof(TESWeather, unk6A8) == 0x6A8, "TESWeather layout");
-static_assert(offsetof(TESWeather, unk6AC) == 0x6AC, "TESWeather layout");
-static_assert(offsetof(TESWeather, unk6B0) == 0x6B0, "TESWeather layout");
-static_assert(offsetof(TESWeather, unk6B4) == 0x6B4, "TESWeather layout");
+static_assert(offsetof(TESWeather, fogNearSunriseColor) == 0x6A8, "TESWeather layout");
+static_assert(offsetof(TESWeather, fogNearDayColor) == 0x6AC, "TESWeather layout");
+static_assert(offsetof(TESWeather, fogNearSunsetColor) == 0x6B0, "TESWeather layout");
+static_assert(offsetof(TESWeather, fogNearNightColor) == 0x6B4, "TESWeather layout");
 static_assert(offsetof(TESWeather, unk6C8) == 0x6C8, "TESWeather layout");
 static_assert(offsetof(TESWeather, unk6CC) == 0x6CC, "TESWeather layout");
 static_assert(offsetof(TESWeather, unk6D0) == 0x6D0, "TESWeather layout");

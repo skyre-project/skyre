@@ -1060,14 +1060,14 @@ void TESObjectREFR::Predestroy() {
         *tag = 0x34;
         TESObjectCELL* owner = this->parentCell;
         if (owner && owner->GetbhkWorld()) {
-            char* h = ((char*)this->loadedData->unk70);  // src: GUESS (medium) (loaded-3D holder)
+            char* h = ((char*)this->loadedData->triggerPhantom);  // src: GUESS (medium) (loaded-3D holder)
             if (h)
                 ((void (*)(char*))(*(const bhkWorldObject_vtbl**)h)->RemoveFromCurrentWorld)(h);  // class: GUESS (confidence: medium) (read, not recorded)
         }
         LOADED_REF_DATA* p68 = this->loadedData;  // src: GUESS (low) (loaded data base pointer)
-        char* h = (char*)p68->unk70;  // src: GUESS (medium) (loaded-3D holder)
+        char* h = (char*)p68->triggerPhantom;  // src: GUESS (medium) (loaded-3D holder)
         if (h) {
-            p68->unk70 = 0;
+            p68->triggerPhantom = 0;
             if (_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)h)->_refCount, -1) == 1)
                 ((NiRefObject*)h)->DeleteThis();  // class: GUESS (confidence: medium) (read, not recorded)
         }
@@ -1809,8 +1809,8 @@ void TESObjectREFR::ReleaseLoadedData() {
     }
     {
         TagScopeP tag(0x34);
-        if (char* p = (char*)j->unk70) {
-            j->unk70 = 0;
+        if (char* p = (char*)j->triggerPhantom) {
+            j->triggerPhantom = 0;
             Dec(p);
         }
     }

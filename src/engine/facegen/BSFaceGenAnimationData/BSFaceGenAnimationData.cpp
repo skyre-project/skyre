@@ -405,7 +405,7 @@ back:
     (*(unsigned int*)&self->eyesOffsetTimer) = 0;
     (*(unsigned long long*)(*(unsigned char(*)[24])(&self->eyesHeading))) = 0;
     (self->unk1C8) = 0;
-    (self->unk1D0) = 1;
+    (self->headTrackingEnabled) = 1;
     (*(unsigned long long*)(*(unsigned char(*)[8])(&self->nk1B4))) = 0;
     (*(unsigned long long*)(*(unsigned char(*)[8])(&self->headBaseHeading))) = 0;
     (*(unsigned long long*)(*(unsigned char(*)[8])(&self->eyesHeadingBase))) = 0;

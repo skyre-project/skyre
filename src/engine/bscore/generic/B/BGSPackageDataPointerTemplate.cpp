@@ -143,7 +143,7 @@ long long BGSPackageDataPointerTemplate::Assign(BGSPackageDataTargetSelector* ob
     if (casted) {
         Opaque_14044f630_srcData* srcData = (Opaque_14044f630_srcData*)casted->unk10;  // src: GUESS (medium)
         if (srcData) {
-            Struct_14044e470* oldRecord = (Struct_14044e470*)self->unk10;  // src: GUESS (medium)
+            Struct_14044e470* oldRecord = (Struct_14044e470*)self->target;  // src: GUESS (medium)
             if (oldRecord) {
                 PackageTarget_dtor(oldRecord);
                 operator_delete_sized(oldRecord, 0x18);
@@ -154,7 +154,7 @@ long long BGSPackageDataPointerTemplate::Assign(BGSPackageDataTargetSelector* ob
             Opaque_14044f630_allocated* allocated = (Opaque_14044f630_allocated*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium)
             if (allocated)
                 newRecord = (Struct_14044e470*)PackageTarget_ctor((char*)allocated);
-            self->unk10 = newRecord;
+            self->target = newRecord;
             return ((long long (*)(unsigned char*, unsigned char*))PackageTarget_Copy)((unsigned char*)newRecord, (unsigned char*)srcData);
         }
     }
@@ -175,7 +175,7 @@ char BGSPackageDataPointerTemplate::IsNotEqual(BGSPackageDataTargetSelector* tar
     Struct_14044f710_rhsCast* rhsCast = (Struct_14044f710_rhsCast*)RTDynamicCast_a97da(target, 0, IPackageData_TypeDescriptor, TypeDescriptor_BGSPackageDataPointerTemplate_IPackageData_PackageTarget_RefkPackageDataTargetSelectorTypeName, 0);  // src: GUESS (medium)
     if (!rhsCast)
         return 1;
-    char nameMatch = PackageTarget_Compare(self->unk10, rhsCast->unk10);  // src: GUESS (medium)
+    char nameMatch = PackageTarget_Compare(self->target, rhsCast->unk10);  // src: GUESS (medium)
     if (nameMatch)
         return 1;
     return nameMatch;  // src: GUESS (low)

@@ -127,11 +127,11 @@ void MuzzleFlash::Update(float dt /* src: GUESS (high) */, TESObjectREFR* obj /*
                 self->unk01 = 0;
             }
         }
-        if (self->unk02 && self->unk20) {
+        if (self->unk02 && self->pointLight) {
             if (!self->flags)
                 goto LABEL_17;
-            if (!g_pMainShadowSceneNode->FindLightRecord((NiPointLight*)self->unk20)) {  // retail rdx = self->+0x20
-                g_pMainShadowSceneNode->AddLight((NiPointLight*)self->unk20, 1);
+            if (!g_pMainShadowSceneNode->FindLightRecord((NiPointLight*)self->pointLight)) {  // retail rdx = self->+0x20
+                g_pMainShadowSceneNode->AddLight((NiPointLight*)self->pointLight, 1);
             }
             {
                 float lightIntensity;  // src: GUESS (low)
@@ -139,11 +139,11 @@ void MuzzleFlash::Update(float dt /* src: GUESS (high) */, TESObjectREFR* obj /*
                     lightIntensity = kFloat_1_copy10;
                 else
                     lightIntensity = 0.0f;
-                ((Struct_1407f5c70_unk20*)self->unk20)->unk134 = lightIntensity;
+                ((Struct_1407f5c70_unk20*)self->pointLight)->unk134 = lightIntensity;
             }
             goto AFTER;
         LABEL_17:
-            ((Struct_1407f5c70_unk20*)self->unk20)->unk134 = 0.0f;
+            ((Struct_1407f5c70_unk20*)self->pointLight)->unk134 = 0.0f;
         }
     AFTER:
         if (((Struct_1407f5c70_DAT_1431a5720*)VATS_pInstance)->unk20 == 4 && g_BSTimer_SetGlobalTimeMultiplier_float > 0.0f)

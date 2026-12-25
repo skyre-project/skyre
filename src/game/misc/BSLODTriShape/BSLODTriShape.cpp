@@ -101,9 +101,9 @@ NiObject* BSLODTriShape::CreateClone(void* cloning__p /* src: GUESS (high) */) {
     TagScope scope(0x3D);
     Struct_140f1b1c0_clone* clone = (Struct_140f1b1c0_clone*)new BSLODTriShape_140f1b1c0();  // src: GUESS (medium)
     sub_140f17b80(this, clone, cloning);  // src: GUESS (low)
-    clone->unk138 = this->unk138;
-    clone->unk13C = this->unk13C;
-    clone->unk140 = this->unk140;
+    clone->unk138 = this->lod0TriangleCount;
+    clone->unk13C = this->lod1TriangleCount;
+    clone->unk140 = this->lod2TriangleCount;
     clone->unk108 = this->lodMode;
     return (NiObject*)(clone);  // src: GUESS (low)
 }
@@ -115,7 +115,7 @@ int BSLODTriShape::SaveBinary_140f1b330(NiStream* kStream /* name src: FO4_PDB *
     NiTriShape_LoadBinary(this, kStream);
     NiBinaryStream* binStream = kStream->iStr;  // src: GUESS (medium) iStr is the NiBinaryStream the write goes to
     int flag = 4;  // src: GUESS (medium) passed by pointer as an in/out option value
-    int bytesWritten = ((int (*)(void*, void*, unsigned, int*, int))binStream->_readFn)(binStream, &this->unk138, 0xC, &flag, 1);  // src: GUESS (low)
+    int bytesWritten = ((int (*)(void*, void*, unsigned, int*, int))binStream->_readFn)(binStream, &this->lod0TriangleCount, 0xC, &flag, 1);  // src: GUESS (low)
     *(int*)&binStream->_absoluteCurrentPos += bytesWritten;  // accumulate the byte count into the stream's running total
     return bytesWritten;  // src: GUESS (low)
 }
@@ -127,7 +127,7 @@ int BSLODTriShape::RenderGeometry(NiStream* kStream /* name src: FO4_PDB */) {
     NiTriShape_SaveBinary(this, kStream);
     NiBinaryStream* subobject = kStream->oStr;  // src: GUESS (low)
     int elemCount = 4;  // src: GUESS (low)
-    int result = ((int (*)(char*, char*, unsigned int, int*, int))subobject->_writeFn)((char*)subobject, (char*)&this->unk138, 0xc, &elemCount, 1);  // src: GUESS (low)
+    int result = ((int (*)(char*, char*, unsigned int, int*, int))subobject->_writeFn)((char*)subobject, (char*)&this->lod0TriangleCount, 0xc, &elemCount, 1);  // src: GUESS (low)
     *(int*)&subobject->_absoluteCurrentPos += result;
     return result;
 }
@@ -140,9 +140,9 @@ BSLODTriShape* BSLODTriShape::Construct_140f1b4e0(NiSkinInstance* baseArg /* src
     this->Construct_140f18390(baseArg);
     this->lodMode = 3;
     (*(void**)this) = BSLODTriShape_vftable;
-    this->unk138 = initData[0];
-    this->unk13C = initData[1];
-    this->unk140 = initData[2];
+    this->lod0TriangleCount = initData[0];
+    this->lod1TriangleCount = initData[1];
+    this->lod2TriangleCount = initData[2];
     return this;
 }
 

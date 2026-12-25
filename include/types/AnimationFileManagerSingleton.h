@@ -57,9 +57,9 @@ struct AnimationFileManagerSingleton : public IAnimationClipLoaderSingleton, pub
     clib::AnimationFileManagerSingleton__LoadedAnimation currentAnimation; // 20  LoadedAnimation
     clib::BSTArray<void> queuedAnimations;    // 38  BSTArray<QueuedAnimation>
     clib::BSTArray<void> loadedAnimations;    // 50  BSTArray<LoadedAnimation>
-    clib::BSTArray<void*> unk68;              // 68  BSTArray<void*>
-    void* unk80;                              // 80
-    clib::BSTArray<void*> unk88;              // 88  BSTArray<void*>
+    clib::BSTArray<void*> requestQueue;       // 68  BSTArray<void*>  // src: GUESS (confidence: high) (RequestAnimationSet pushes new set requests with a priority key, flush pops them)
+    void* activeRequest;                      // 80  // src: GUESS (confidence: medium) (popped from the request queue, loaded, then moved to the finished list)
+    clib::BSTArray<void*> completedRequests;  // 88  BSTArray<void*>  // src: GUESS (confidence: medium) (gets requests whose loading finished; their callbacks then run and they are released)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD unsigned Shutdown();                     // sub_140be8460
@@ -94,6 +94,6 @@ static_assert(offsetof(AnimationFileManagerSingleton, lockB) == 0x14, "Animation
 static_assert(offsetof(AnimationFileManagerSingleton, currentAnimation) == 0x20, "AnimationFileManagerSingleton layout");
 static_assert(offsetof(AnimationFileManagerSingleton, queuedAnimations) == 0x38, "AnimationFileManagerSingleton layout");
 static_assert(offsetof(AnimationFileManagerSingleton, loadedAnimations) == 0x50, "AnimationFileManagerSingleton layout");
-static_assert(offsetof(AnimationFileManagerSingleton, unk68) == 0x68, "AnimationFileManagerSingleton layout");
-static_assert(offsetof(AnimationFileManagerSingleton, unk80) == 0x80, "AnimationFileManagerSingleton layout");
-static_assert(offsetof(AnimationFileManagerSingleton, unk88) == 0x88, "AnimationFileManagerSingleton layout");
+static_assert(offsetof(AnimationFileManagerSingleton, requestQueue) == 0x68, "AnimationFileManagerSingleton layout");
+static_assert(offsetof(AnimationFileManagerSingleton, activeRequest) == 0x80, "AnimationFileManagerSingleton layout");
+static_assert(offsetof(AnimationFileManagerSingleton, completedRequests) == 0x88, "AnimationFileManagerSingleton layout");

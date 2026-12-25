@@ -40,7 +40,7 @@ struct BGSParticleObjectCloneTask : public IOTask {
 
     void* modelHandle;                        // 18  // src: FO4_PDB +0x18 (old: unk18)
     unsigned char _pad_20[0x8];
-    uint8_t unk28;                            // 28  std::uint8_t
+    uint8_t cloneFlags;                       // 28  std::uint8_t  // src: GUESS (confidence: medium) (bits tested in Process: use a cached object, or force a real clone)
     unsigned char _pad_29[0x7];
     BSFadeNode* clone;                        // 30  (retail code: BSFadeNode)  // src: FO4_PDB +0x30 (old: unk30)
     uint32_t added;                           // 38  std::uint32_t  // src: FO4_PDB +0x38 (old: unk38)
@@ -57,6 +57,6 @@ static_assert(offsetof(BGSParticleObjectCloneTask, refCount) == 0x08, "BGSPartic
 static_assert(offsetof(BGSParticleObjectCloneTask, taskState) == 0x0C, "BGSParticleObjectCloneTask layout");
 static_assert(offsetof(BGSParticleObjectCloneTask, unk10) == 0x10, "BGSParticleObjectCloneTask layout");
 static_assert(offsetof(BGSParticleObjectCloneTask, modelHandle) == 0x18, "BGSParticleObjectCloneTask layout");
-static_assert(offsetof(BGSParticleObjectCloneTask, unk28) == 0x28, "BGSParticleObjectCloneTask layout");
+static_assert(offsetof(BGSParticleObjectCloneTask, cloneFlags) == 0x28, "BGSParticleObjectCloneTask layout");
 static_assert(offsetof(BGSParticleObjectCloneTask, clone) == 0x30, "BGSParticleObjectCloneTask layout");
 static_assert(offsetof(BGSParticleObjectCloneTask, added) == 0x38, "BGSParticleObjectCloneTask layout");

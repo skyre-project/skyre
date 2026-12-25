@@ -376,7 +376,7 @@ void TESObjectREFR::InitHavokForWaterfall() {
                     phantom->unk20 = BGSWaterCollisionManager_bhkWaterfall_vftable_BGSWaterCollisionManager_BGSWaterUpdateI;
                     ExtraDataList_SetWaterData(&this->extraList, phantom);
 
-                    Struct_1402edbb0_cellPh* cellPh = (Struct_1402edbb0_cellPh*)&this->parentCell->unk108;
+                    Struct_1402edbb0_cellPh* cellPh = (Struct_1402edbb0_cellPh*)&this->parentCell->waterfallObjects;
                     unsigned long long fn[2];
                     fn[0] = (unsigned long long)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
                     fn[1] = (unsigned long long)cellPh;

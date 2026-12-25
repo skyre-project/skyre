@@ -53,16 +53,16 @@ extern "C" void** sub_140407030(Struct_140407030_self* self) {
     if (self->unk28) {
         // drain every node from the list, freeing each node's payload
         do {
-            BSPointerListNode* node = (BSPointerListNode*)*(char**)&list->unk08;  // src: GUESS (medium) first node
+            BSPointerListNode* node = (BSPointerListNode*)*(char**)&list->head;  // src: GUESS (medium) first node
             BSPointerListNode* next = node->next;  // src: GUESS (high) link read from node
-            *(char**)&list->unk08 = (char*)next;
+            *(char**)&list->head = (char*)next;
             if (next)
                 next->unk08 = 0;
             else
-                list->unk10 = 0;
+                list->tail = 0;
             Opaque_140407030_nodeData* nodeData = (Opaque_140407030_nodeData*)node->item;  // src: GUESS (medium) payload to free
             list->DeleteItem();
-            --*(int*)&list->unk18;
+            --*(int*)&list->count;
             operator_delete_sized(nodeData, 8);
         } while (self->unk28);
     }

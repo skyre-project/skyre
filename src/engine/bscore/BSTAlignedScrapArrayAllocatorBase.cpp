@@ -35,7 +35,7 @@ void* BSTAlignedScrapArrayAllocatorBase::Construct_140ce14f0() {
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     out->scrapHeap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (low)
     out->buffer = 0;
-    out->unk10 = 0;
+    out->capacity = 0;
     return out;  // src: GUESS (low)
 }
 
@@ -51,7 +51,7 @@ bool BSTAlignedScrapArrayAllocatorBase::Allocate(unsigned char aucAlignment /* n
     Opaque_140ce1540_data* data = (Opaque_140ce1540_data*)heap->Allocate((uint64_t)(unsigned int)(allocCount * aiElemSize), aucAlignment);  // src: GUESS (medium)
     self->buffer = data;
     if (data)
-        self->unk10 = allocCount;
+        self->capacity = allocCount;
     return data != 0;
 }
 
@@ -59,7 +59,7 @@ bool BSTAlignedScrapArrayAllocatorBase::Allocate(unsigned char aucAlignment /* n
 bool BSTAlignedScrapArrayAllocatorBase::Reallocate(unsigned char align /* src: GUESS (medium) */, unsigned minCount /* src: GUESS (medium) */, unsigned frontCount /* src: GUESS (medium) */, unsigned gapCount /* src: GUESS (low) */, unsigned backCount /* src: GUESS (medium) */, unsigned elemSize /* src: GUESS (medium) */) {
     SKD_FN(140ce1590);
     BSTAlignedScrapArrayAllocatorBase* self /* src: GUESS (medium) */ = this;
-    unsigned doubledCapacity = 2 * self->unk10;  // src: GUESS (medium)
+    unsigned doubledCapacity = 2 * self->capacity;  // src: GUESS (medium)
     ScrapHeap* heap = (ScrapHeap*)self->scrapHeap;  // src: GUESS (high) (passed to ScrapHeap::Allocate)
     unsigned newCapacity = minCount;  // src: GUESS (medium)
     if (doubledCapacity > minCount)
@@ -75,7 +75,7 @@ bool BSTAlignedScrapArrayAllocatorBase::Reallocate(unsigned char align /* src: G
                 crt_memmove_s_0c1d0(&newBuffer[elemSize * (frontCount + gapCount)], elemSize * backCount, (const char*)self->buffer + frontBytes, elemSize * backCount);
             ScrapHeap_Deallocate((ScrapHeap*)self->scrapHeap, self->buffer);
             self->buffer = newBuffer;
-            self->unk10 = newCapacity;
+            self->capacity = newCapacity;
         }
         return success;  // src: GUESS (low)
     } else {
@@ -85,7 +85,7 @@ bool BSTAlignedScrapArrayAllocatorBase::Reallocate(unsigned char align /* src: G
         char* newBuffer = (char*)heap->Allocate(elemSize * minCapacity, align);  // src: GUESS (medium)
         self->buffer = newBuffer;
         if (newBuffer)
-            self->unk10 = minCapacity;
+            self->capacity = minCapacity;
         return newBuffer != 0;
     }
 }
@@ -98,6 +98,6 @@ long long BSTAlignedScrapArrayAllocatorBase::Deallocate() {
     // Frees the buffer at self+8 back to the heap at *self, then clears the stored pointer and size.
     ((void (*)(ScrapHeap_140ce16a0* heap, void* p))ScrapHeap_Deallocate)((ScrapHeap_140ce16a0*)self->scrapHeap, (void*)self->buffer);
     self->buffer = 0;
-    self->unk10 = 0;
+    self->capacity = 0;
     return 0;
 }

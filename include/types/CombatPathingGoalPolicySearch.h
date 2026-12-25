@@ -18,7 +18,7 @@ struct CombatPathingGoalPolicySearch {
     static SKD_METHOD int GetClassType();               // sub_1408cfa70
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    uint32_t unk00;                          // 00
+    uint32_t searchVolumeOwnerHandle;        // 00  // src: GUESS (confidence: medium) (handle resolved in Setup to the object whose search volume is taken)
     unsigned char _pad_4[0x4];
     void* unk08;                             // 08
     void* unk10;                             // 10

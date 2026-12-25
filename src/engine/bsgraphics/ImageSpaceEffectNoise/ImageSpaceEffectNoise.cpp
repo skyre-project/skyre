@@ -122,8 +122,8 @@ ImageSpaceEffectNoise* ImageSpaceEffectNoise::Construct() {
     this->unk108 = 0;
     g_ImageSpaceEffectNoise_ctor_data = this;
     this->isLoaded = 0;
-    char* lo = (char*)&this->unk110;  // src: GUESS (medium)
-    char* hi = (char*)&this->unk210;  // src: GUESS (medium)
+    char* lo = (char*)&this->permutationTable;  // src: GUESS (medium)
+    char* hi = (char*)&this->permutationTableRepeat;  // src: GUESS (medium)
     const unsigned char* src = ImageSpaceEffectNoise_Gain_permutation;  // src: GUESS (medium)
     for (unsigned n = 0x80; n; --n) {  // src: GUESS (low)
         unsigned char b0 = src[0];  // src: GUESS (low)

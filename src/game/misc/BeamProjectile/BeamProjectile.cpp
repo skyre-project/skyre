@@ -479,7 +479,7 @@ unsigned int BeamProjectile::ShouldUseDesiredTarget_1407e0630() {
     if ((this->flags & 0x20000000) == 0) {
         // Special-cased owner check against the global's list; otherwise fall back to the 0x240 byte.
         if ((int)((VATS*)VATS_pInstance)->mode == 4 &&
-            ((char*)this == (char*)((VATS*)VATS_pInstance)->unk48 || (char*)this == (char*)((VATS*)VATS_pInstance)->unk50)) {
+            ((char*)this == (char*)((VATS*)VATS_pInstance)->firstProjectile || (char*)this == (char*)((VATS*)VATS_pInstance)->lastProjectile)) {
             result = isPlayerShooter;
         } else if (isPlayerShooter) {
             result = *(unsigned char*)&this->beamProperty;

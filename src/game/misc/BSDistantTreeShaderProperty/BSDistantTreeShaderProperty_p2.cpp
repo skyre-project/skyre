@@ -24,7 +24,7 @@ BSDistantTreeShaderProperty* BSDistantTreeShaderProperty::Construct_141558a80() 
     this->Construct();
     (*(void**)(this)) = BSDistantTreeShaderProperty_vftable;
     EHVectorConstructorIterator(&this->instancesA, 8, 1, NiPointer_InitNull, NiPointer_Release_b29d0);
-    this->unkA0 = 0;
+    this->depthRenderPassList = 0;
     this->unkA8 = 0;
     // +0x88 is a 32-bit store of the constant 0x4B
     this->instanceCount = 0x4B;
@@ -35,7 +35,7 @@ BSDistantTreeShaderProperty* BSDistantTreeShaderProperty::Construct_141558a80() 
         if (_InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) == 1)
             refObj->DeleteThis();
     }
-    this->unk98 = 0;
+    this->depthPass = 0;
     return this;
 }
 
@@ -76,7 +76,7 @@ void** BSDistantTreeShaderProperty::Destruct() {
         lockState->owningThread = threadId;
         _mm_sfence();
     }
-    BSShaderProperty_RenderPassArray_Clear(&this->unkA0);
+    BSShaderProperty_RenderPassArray_Clear(&this->depthRenderPassList);
     _mm_lfence();
     if ((DWORD)lockState->owningThread == GetCurrentThreadId()) {
         if ((DWORD)lockState->lockCount == 1) {
@@ -87,7 +87,7 @@ void** BSDistantTreeShaderProperty::Destruct() {
             _InterlockedDecrement((volatile long*)&lockState->lockCount);
         }
     }
-    BSShaderProperty_RenderPassArray_Clear(&this->unkA0);
+    BSShaderProperty_RenderPassArray_Clear(&this->depthRenderPassList);
     CRT_EHVectorDestructorIterator(&this->instancesA, 8, 1, NiPointer_Release_b29d0);
     return (void**)this->DestroyMembers();
 }

@@ -29,7 +29,7 @@ struct BSMusicManager {
     void* __vftable_BSTEventSink_;            // 08
     clib::BSTArray<BSIMusicType*> musicQueue; // 10  BSTArray<BSIMusicType*>
     BSIMusicType* current;                    // 28
-    uint32_t unk30;                           // 30  std::uint32_t
+    uint32_t pauseCount;                      // 30  std::uint32_t  // src: GUESS (confidence: high) (raised by pause events, lowered by resume, music plays again at zero)
     uint32_t pad34;                           // 34  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
@@ -44,5 +44,5 @@ static_assert(sizeof(BSMusicManager) == 0x38, "BSMusicManager layout");
 static_assert(offsetof(BSMusicManager, __vftable_BSTEventSink_) == 0x08, "BSMusicManager layout");
 static_assert(offsetof(BSMusicManager, musicQueue) == 0x10, "BSMusicManager layout");
 static_assert(offsetof(BSMusicManager, current) == 0x28, "BSMusicManager layout");
-static_assert(offsetof(BSMusicManager, unk30) == 0x30, "BSMusicManager layout");
+static_assert(offsetof(BSMusicManager, pauseCount) == 0x30, "BSMusicManager layout");
 static_assert(offsetof(BSMusicManager, pad34) == 0x34, "BSMusicManager layout");

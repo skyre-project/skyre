@@ -107,7 +107,7 @@ __forceinline void AddToTable(TESObjectCELL* cell, TESObjectREFR* reference) {
     }
     const bool isOnlyOne = cell->references.capacity - cell->references.free == 1;
     if (isOnlyOne)
-        BSTSmartPointer_TESObjectREFR_assign(&cell->unk0B8, reference);
+        BSTSmartPointer_TESObjectREFR_assign(&cell->firstReference, reference);
     const void* base = reference->data.objectReference;
     if (base == pBoundMarker || base == pRoomMarker)
         sub_1402db7c0(&cell->objectList, reference);

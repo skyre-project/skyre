@@ -465,8 +465,8 @@ TESEffectShader* TESEffectShader::Construct() {
     TESTexture_ctor((char*)&this->holesTexture);
     TESTexture_ctor((char*)&this->membranePaletteTexture);
     TESTexture_ctor((char*)&this->particlePaletteTexture);
-    this->unk210 = nullptr;
-    this->unk218 = nullptr;
+    this->cachedParticleShaderProperty = nullptr;
+    this->cachedParticleShaderGeometry = nullptr;
     this->formType = 0x55;
     sub_14026ab40((char*)&this->data);
     return this;
@@ -478,13 +478,13 @@ void TESEffectShader::Destruct() {
     SKD_FN(14026b310);
     (*(void**)this) = TESEffectShader_vftable;
 
-    // Release refcounted member at slot 0x43 (unk218); free via vtable slot 1 when count drops to zero.
-    BSParticleShaderGeometry* refCountedA = this->unk218;  // src: GUESS (medium)
+    // Release refcounted member at slot 0x43 (cachedParticleShaderGeometry); free via vtable slot 1 when count drops to zero.
+    BSParticleShaderGeometry* refCountedA = this->cachedParticleShaderGeometry;  // src: GUESS (medium)
     if (refCountedA && _InterlockedExchangeAdd((volatile long*)&refCountedA->_refCount, -1) == 1)
         ((NiRefObject*)refCountedA)->DeleteThis();
 
-    // Same release pattern for the member at slot 0x42 (unk210).
-    BSParticleShaderProperty* refCountedB = this->unk210;  // src: GUESS (medium)
+    // Same release pattern for the member at slot 0x42 (cachedParticleShaderProperty).
+    BSParticleShaderProperty* refCountedB = this->cachedParticleShaderProperty;  // src: GUESS (medium)
     if (refCountedB && _InterlockedExchangeAdd((volatile long*)&refCountedB->_refCount, -1) == 1)
         ((NiRefObject*)refCountedB)->DeleteThis();
 
@@ -619,7 +619,7 @@ void* TESEffectShader::PrepareParticleShader(NiSourceTexture* a2 /* src: GUESS (
     TagScope_14026b820 tag(0x5F);  // src: GUESS (low)
 
     RefObj* outObj;  // src: GUESS (medium)
-    if (!reuseCached || (outObj = (RefObj*)this->unk210, this->unk218 == nullptr)) {
+    if (!reuseCached || (outObj = (RefObj*)this->cachedParticleShaderProperty, this->cachedParticleShaderGeometry == nullptr)) {
         outObj = new Obj198();
         ParticleGeom* geom = new ParticleGeom();  // src: GUESS (medium)
 
@@ -660,18 +660,18 @@ void* TESEffectShader::PrepareParticleShader(NiSourceTexture* a2 /* src: GUESS (
         sub_14026bb70((char*)this, outObj, alphaProp, a2, a3);  // src: GUESS (low)
 
         if (reuseCached) {
-            BSParticleShaderProperty* prevUnk210 = this->unk210;  // src: GUESS (low)
+            BSParticleShaderProperty* prevUnk210 = this->cachedParticleShaderProperty;  // src: GUESS (low)
             if ((RefObj*)prevUnk210 != outObj) {
                 if (outObj)
                     _InterlockedIncrement(&outObj->refCount);
-                *(RefObj**)&this->unk210 = outObj;
+                *(RefObj**)&this->cachedParticleShaderProperty = outObj;
                 if (prevUnk210 && _InterlockedExchangeAdd(&*(volatile long*)&prevUnk210->_refCount, -1) == 1)
                     prevUnk210->DeleteThis();
             }
-            BSParticleShaderGeometry* prevUnk218 = this->unk218;  // src: GUESS (low)
+            BSParticleShaderGeometry* prevUnk218 = this->cachedParticleShaderGeometry;  // src: GUESS (low)
             if ((RefObj*)prevUnk218 != geom) {
                 _InterlockedIncrement(&geom->refCount);
-                *(RefObj**)&this->unk218 = geom;
+                *(RefObj**)&this->cachedParticleShaderGeometry = geom;
                 if (prevUnk218 && _InterlockedExchangeAdd(&*(volatile long*)&prevUnk218->_refCount, -1) == 1)
                     prevUnk218->DeleteThis();
             }
@@ -955,11 +955,11 @@ TESEffectShader* TESEffectShader::DeletingDtor(char flags /* src: GUESS (medium)
     SKD_FN(14026d350);
     *((void**)this) = vtbl_141810b78;
     // Drop the refcounted handle at +0x218; free it when the last reference goes.
-    BSParticleShaderGeometry* handle218 = this->unk218;  // src: GUESS (medium)
+    BSParticleShaderGeometry* handle218 = this->cachedParticleShaderGeometry;  // src: GUESS (medium)
     if (handle218 && _InterlockedExchangeAdd((volatile long*)&handle218->_refCount, -1) == 1)
         ((NiRefObject*)handle218)->DeleteThis();
     // Same release for the handle at +0x210.
-    BSParticleShaderProperty* handle210 = this->unk210;  // src: GUESS (medium)
+    BSParticleShaderProperty* handle210 = this->cachedParticleShaderProperty;  // src: GUESS (medium)
     if (handle210 && _InterlockedExchangeAdd((volatile long*)&handle210->_refCount, -1) == 1)
         ((NiRefObject*)handle210)->DeleteThis();
     TESTexture_dtor_f2a20((void**)&this->particlePaletteTexture);
@@ -990,18 +990,18 @@ void TESEffectShader::StopParticleEmitter(BSParticleShaderCollisionEmitter* emit
     if ((int)propObj->particleEmitters.size != 0) {
         return;
     }
-    BSParticleShaderProperty* cachedA = this->unk210;  // src: GUESS (low)
+    BSParticleShaderProperty* cachedA = this->cachedParticleShaderProperty;  // src: GUESS (low)
     void** linkB = (void**)propObj->particleShaderGeometry;  // src: GUESS (low)
     if ((void**)cachedA == (void**)propObj && cachedA != nullptr) {
-        this->unk210 = nullptr;
+        this->cachedParticleShaderProperty = nullptr;
         long prevRefs = _InterlockedExchangeAdd((volatile long*)&*(int*)&cachedA->_refCount, -1);  // src: GUESS (high)
         if ((int)prevRefs == 1) {
             ((NiRefObject*)cachedA)->DeleteThis();  // class: GUESS (confidence: high) (read, not recorded)
         }
     }
-    BSParticleShaderGeometry* cachedB = this->unk218;  // src: GUESS (low)
+    BSParticleShaderGeometry* cachedB = this->cachedParticleShaderGeometry;  // src: GUESS (low)
     if ((void**)cachedB == linkB && cachedB != nullptr) {
-        this->unk218 = nullptr;
+        this->cachedParticleShaderGeometry = nullptr;
         long prevRefs = _InterlockedExchangeAdd((volatile long*)&*(int*)&cachedB->_refCount, -1);  // src: GUESS (high)
         if ((int)prevRefs == 1) {
             ((NiRefObject*)cachedB)->DeleteThis();  // class: GUESS (confidence: high) (read, not recorded)

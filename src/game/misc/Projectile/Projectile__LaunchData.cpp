@@ -47,7 +47,7 @@ Projectile__LaunchData* Projectile__LaunchData::LaunchData() {
     _ReadWriteBarrier();
     this->unk50 = 0;
     this->desiredTarget = 0;
-    *(uint64_t*)&this->unk60 = 0;
+    *(uint64_t*)&this->spreadAngles = 0;
     _ReadWriteBarrier();
     this->parentCell = 0;
     this->spell = 0;

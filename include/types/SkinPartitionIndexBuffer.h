@@ -12,18 +12,18 @@
 
 struct SkinPartitionIndexBuffer {
     void* vtable;                             // 00  // src: GUESS (confidence: medium) +0x0 (old: unk00)
-    void* unk08;                              // 08
-    int64_t unk10;                            // 10  std::int64_t
+    void* indexBuffer;                        // 08  // src: GUESS (confidence: high) (CreateBuffer writes the D3D11 index buffer here)
+    int64_t vertexDesc;                       // 10  std::int64_t  // src: GUESS (confidence: high) (set at creation; DrawTriShape takes the vertex stride from its low bits)
     int32_t refCount;                         // 18  std::int32_t  // src: GUESS (confidence: medium) +0x18 (old: unk18)
     unsigned char _pad_1C[0x4];
     void* data;                               // 20  // src: GUESS (confidence: medium) +0x20 (old: unk20)
-    void* unk28;                              // 28
+    void* indexData;                          // 28  // src: GUESS (confidence: high) (memory copy of the index data made by Create, freed by DecRef)
 };
 
 static_assert(sizeof(SkinPartitionIndexBuffer) == 0x30, "SkinPartitionIndexBuffer layout");
 static_assert(offsetof(SkinPartitionIndexBuffer, vtable) == 0x00, "SkinPartitionIndexBuffer layout");
-static_assert(offsetof(SkinPartitionIndexBuffer, unk08) == 0x08, "SkinPartitionIndexBuffer layout");
-static_assert(offsetof(SkinPartitionIndexBuffer, unk10) == 0x10, "SkinPartitionIndexBuffer layout");
+static_assert(offsetof(SkinPartitionIndexBuffer, indexBuffer) == 0x08, "SkinPartitionIndexBuffer layout");
+static_assert(offsetof(SkinPartitionIndexBuffer, vertexDesc) == 0x10, "SkinPartitionIndexBuffer layout");
 static_assert(offsetof(SkinPartitionIndexBuffer, refCount) == 0x18, "SkinPartitionIndexBuffer layout");
 static_assert(offsetof(SkinPartitionIndexBuffer, data) == 0x20, "SkinPartitionIndexBuffer layout");
-static_assert(offsetof(SkinPartitionIndexBuffer, unk28) == 0x28, "SkinPartitionIndexBuffer layout");
+static_assert(offsetof(SkinPartitionIndexBuffer, indexData) == 0x28, "SkinPartitionIndexBuffer layout");

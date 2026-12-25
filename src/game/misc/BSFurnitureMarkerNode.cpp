@@ -179,7 +179,7 @@ long long BSFurnitureMarkerNode::LoadBinary_140ff0fd0(NiStream* stream /* src: G
     ret = count;
     if (!count)
         return ret;  // src: GUESS (low)
-    unsigned oldCount = this->unk28;  // src: GUESS (medium)
+    unsigned oldCount = this->markerCount;  // src: GUESS (medium)
     Struct_140ff1660* markersBase = (Struct_140ff1660*)&this->markers;  // src: GUESS (medium)
     unsigned newCount = count;  // src: GUESS (medium)
     unsigned i = 0;  // src: GUESS (medium)
@@ -236,7 +236,7 @@ void BSFurnitureMarkerNode::SaveBinary(NiStream* stream) {
     SKD_FN(140ff11c0);
     this->NiExtraData::SaveBinary(stream);
     NiBinaryStream* ioStream = stream->oStr;  // src: GUESS (medium) binary stream from oStr
-    unsigned int count = this->unk28;  // src: GUESS (high) marker count, written first
+    unsigned int count = this->markerCount;  // src: GUESS (high) marker count, written first
     int size = 4;  // src: GUESS (medium) in/out byte count for the write call
     int result = ((int (*)(char*, unsigned int*, unsigned int, int*, int))(*(char**)&ioStream->_writeFn))((char*)ioStream, &count, 4, &size, 1);
     *(int*)&ioStream->_absoluteCurrentPos += result;
@@ -291,9 +291,9 @@ BSFurnitureMarkerNode* BSFurnitureMarkerNode::DeletingDtor(unsigned flags /* src
     *(void**)this = BSFurnitureMarkerNode_vftable;
     if (this->markers.unk00) {
         BSTArrayHeapAllocator_Deallocate(&this->markers);
-        this->unk28 = 0;
+        this->markerCount = 0;
     }
-    BSTArrayBase_dtor_e0ca0(&this->unk28);
+    BSTArrayBase_dtor_e0ca0(&this->markerCount);
     BSTArrayHeapAllocator_dtor(&this->markers);
     this->Destruct_140ef9b00();
     if (flags & 1)

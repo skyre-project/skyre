@@ -55,18 +55,18 @@ extern "C" Struct_140352f10* sub_14117a340(MenuCursorState* state /* src: GUESS 
         }
     } else {
         // Delta mode: advance by the scaled mouse delta, clamped to the state bounds.
-        float scale = (state->unk28 * state->unk1C) * fMouseCursorSpeed_Interface;  // src: GUESS (low)
-        float newX = state->unk14;  // src: GUESS (low)
+        float scale = (state->widthSpeedScale * state->unk1C) * fMouseCursorSpeed_Interface;  // src: GUESS (low)
+        float newX = state->maxCursorX;  // src: GUESS (low)
         float candX = (float)delta->unk28 * scale + state->cursorX;  // src: GUESS (low)
         if (candX <= newX) {
-            float lowerBound = state->unk0C;  // src: GUESS (low)
+            float lowerBound = state->minCursorX;  // src: GUESS (low)
             newX = candX > lowerBound ? candX : lowerBound;
         }
         state->cursorX = newX;
-        float newY = state->unk18;  // src: GUESS (low)
+        float newY = state->maxCursorY;  // src: GUESS (low)
         float candY = (float)delta->unk2C * scale + state->cursorY;  // src: GUESS (low)
         if (candY <= newY) {
-            float lowerBound = state->unk10;  // src: GUESS (low)
+            float lowerBound = state->minCursorY;  // src: GUESS (low)
             newY = candY > lowerBound ? candY : lowerBound;
         }
         state->cursorY = newY;

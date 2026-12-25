@@ -273,7 +273,7 @@ long long BGSStoryManager::AddEventNode(long long registeredEvent /* src: GUESS 
     BGSStoryManagerEventNode* nodeHandle = eventNode;  // src: GUESS (medium)
     char flag;  // src: GUESS (low)
     eventNode->event = (BGSRegisteredStoryEvent*)registeredEvent;  // store event at node+0x60
-    BSTScatterTable_Insert_34db0((char*)&this->unk20[0], &eventArg, (long long*)&nodeHandle, &flag);  // src: GUESS (low)
+    BSTScatterTable_Insert_34db0((char*)&this->eventNodeMap[0], &eventArg, (long long*)&nodeHandle, &flag);  // src: GUESS (low)
     unsigned int formFlags = eventNode->formFlags;
     return BGSStoryManagerBranchNode_AddChild((void*)this->root, eventNode, -1, (formFlags >> 3) & 1);
 }
@@ -332,7 +332,7 @@ __forceinline void* NodeForEvent(BGSStoryManager* manager, const unsigned int* e
     char* const data = EventData(event);
     unsigned int hash = 0;
     BSCRC32_CRC_8Bytes(&hash, (unsigned long long)data);
-    const auto place = scatter::Find<Entry>((const clib::BSTScatterTableBody*)manager->unk20, hash,
+    const auto place = scatter::Find<Entry>((const clib::BSTScatterTableBody*)manager->eventNodeMap, hash,
                                             [data](const Entry& entry) { return entry.key == data; });
     return place.entry ? place.entry->value : nullptr;
 }

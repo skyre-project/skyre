@@ -82,7 +82,7 @@ MapLookHandler* MapMenu::RegisterHandlers(char enable /* src: GUESS (medium) */,
         } while (remaining);
     }
     MapLookHandler* lookHandler = this->lookHandler;
-    lookHandler->unk18 = 0;
+    lookHandler->isLookModeHeld = 0;
     if (enable) {
         unsigned* tagSlot = (unsigned*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768);  // src: GUESS (low) thread-local tag slot
         TagRestore tagGuard;  // src: GUESS (medium) restores the tag slot on scope exit
@@ -101,11 +101,11 @@ MapLookHandler* MapMenu::RegisterHandlers(char enable /* src: GUESS (medium) */,
 __int64 MapMenu::PlacePlayerSetMarker(float mouseX /* src: GUESS (low) */, float mouseY /* src: GUESS (low) */) {
     SKD_FN(14099d780);
     s64 result;
-    if (*(int*)&this->unk30580 == 0) {
+    if (*(int*)&this->markerPickCountdown == 0) {
         NiCamera* camera = Main_spWorldRoot->camera;  // src: GUESS (medium)
         if (camera)
             camera->WindowPointToRay(mouseX, mouseY, (float*)&this->cameraPickOrigin, (float*)&this->cameraPickDirection, (float)(unsigned int)g_BSGraphics_Renderer_Init_07b70_int_33, (float)(unsigned int)g_BSGraphics_Renderer_Init_07b70_int_34);
-        *(int*)&this->unk30580 = 5;
+        *(int*)&this->markerPickCountdown = 5;
         return MapMenu_ExecutePick(this);
     }
     return result;
@@ -139,7 +139,7 @@ MapLookHandler* MapMenu::SetRenderLocalMap(char enabled /* src: GUESS (medium) *
     }
     int locState = this->mapMovie.type & 0x8F;  // src: GUESS (medium)
     if ((unsigned int)(locState - 6) <= 2) {
-        bool enableFlag = enabled || this->unk3058D;  // src: GUESS (medium)
+        bool enableFlag = enabled || this->hasPlayerMapPosition;  // src: GUESS (medium)
         // splitlocal_fix: retail stack record rsp+0x48..0x54 {v11 +0x0, v12 +0x8} as ONE object (were separate locals)
         alignas(16) unsigned char slf_record[0x8 + 0x18];  // src: GUESS (low)
         using slf_record_t0 = long long;  // src: GUESS (low)

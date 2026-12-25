@@ -50,30 +50,30 @@ int NiBlendInterpolator__InterpArrayItem::LoadBinary(NiStream* stream /* src: GU
     SKD_FN(140f5d110);
     NiBlendInterpolator__InterpArrayItem* self /* src: GUESS (high) */ = this;
     NiObject* newObj = NiStream_ResolveLinkID(stream);  // src: GUESS (medium)
-    NiRefObject* oldObj = (NiRefObject*)self->unk00;  // src: GUESS (medium)
+    NiRefObject* oldObj = (NiRefObject*)self->interpolator;  // src: GUESS (medium)
     if ((volatile long*)oldObj != (volatile long*)newObj) {
         if (newObj)
             _InterlockedIncrement((volatile long*)&newObj->_refCount);  // refcount at +8
-        self->unk00 = newObj;
+        self->interpolator = newObj;
         if (oldObj && _InterlockedExchangeAdd((volatile long*)&oldObj->_refCount, -1) == 1)  // last reference: release old object
             oldObj->DeleteThis();
     }
     // Stream the four fields; each write's byte count is added to the stream's running total at +8.
     NiBinaryStream* binStream = stream->iStr;  // src: GUESS (medium)
     int size1 = 4;  // src: GUESS (low)
-    int res1 = (((int (*)(void*, void*, int, int*, int))binStream->_readFn))(binStream, &self->unk08, 4, &size1, 1);  // src: GUESS (low)
+    int res1 = (((int (*)(void*, void*, int, int*, int))binStream->_readFn))(binStream, &self->weight, 4, &size1, 1);  // src: GUESS (low)
     *(int*)&binStream->_absoluteCurrentPos += res1;
     binStream = stream->iStr;
     int size2 = 4;  // src: GUESS (low)
-    int res2 = (((int (*)(void*, void*, int, int*, int))binStream->_readFn))(binStream, &self->unk0C, 4, &size2, 1);  // src: GUESS (low)
+    int res2 = (((int (*)(void*, void*, int, int*, int))binStream->_readFn))(binStream, &self->normalizedWeight, 4, &size2, 1);  // src: GUESS (low)
     *(int*)&binStream->_absoluteCurrentPos += res2;
     binStream = stream->iStr;
     int size3 = 1;  // src: GUESS (low)
-    int res3 = (((int (*)(void*, void*, int, int*, int))binStream->_readFn))(binStream, &self->unk10, 1, &size3, 1);  // src: GUESS (low)
+    int res3 = (((int (*)(void*, void*, int, int*, int))binStream->_readFn))(binStream, &self->priority, 1, &size3, 1);  // src: GUESS (low)
     *(int*)&binStream->_absoluteCurrentPos += res3;
     binStream = stream->iStr;
     int size4 = 4;  // src: GUESS (low)
-    int res4 = (((int (*)(void*, void*, int, int*, int))binStream->_readFn))(binStream, &self->unk14, 4, &size4, 1);  // src: GUESS (low)
+    int res4 = (((int (*)(void*, void*, int, int*, int))binStream->_readFn))(binStream, &self->easeSpinner, 4, &size4, 1);  // src: GUESS (low)
     *(int*)&binStream->_absoluteCurrentPos += res4;
     return res4;  // src: GUESS (low)
 }
@@ -85,21 +85,21 @@ int NiBlendInterpolator__InterpArrayItem::SaveBinary(void* ctx__p) {
     NiBlendInterpolator__InterpArrayItem* record /* src: GUESS (low) */ = this;
     Struct_140f5d220_ctx* ctx /* src: GUESS (low) */ = (Struct_140f5d220_ctx*)ctx__p;
     int itemSize = 4;  // element size passed to the stream write; reused per field (src: GUESS (low))
-    (*(void (**)(void*, void*))(ctx->unk00)->unk60)(ctx, record->unk00);
+    (*(void (**)(void*, void*))(ctx->unk00)->unk60)(ctx, record->interpolator);
     Struct_140f5d220_stream* stream = (Struct_140f5d220_stream*)ctx->unk2A0;  // src: GUESS (medium) stream object at ctx+0x2a0
-    int bytesWritten = (((int (*)(void*, void*, int, int*, int))stream->unk18))(stream, &record->unk08, 4, &itemSize, 1);  // src: GUESS (low)
+    int bytesWritten = (((int (*)(void*, void*, int, int*, int))stream->unk18))(stream, &record->weight, 4, &itemSize, 1);  // src: GUESS (low)
     itemSize = 4;
     stream->unk08 += bytesWritten;
     stream = (Struct_140f5d220_stream*)ctx->unk2A0;
-    bytesWritten = (((int (*)(void*, void*, int, int*, int))stream->unk18))(stream, &record->unk0C, 4, &itemSize, 1);
+    bytesWritten = (((int (*)(void*, void*, int, int*, int))stream->unk18))(stream, &record->normalizedWeight, 4, &itemSize, 1);
     itemSize = 1;
     stream->unk08 += bytesWritten;
     stream = (Struct_140f5d220_stream*)ctx->unk2A0;
-    bytesWritten = (((int (*)(void*, void*, int, int*, int))stream->unk18))(stream, &record->unk10, 1, &itemSize, 1);
+    bytesWritten = (((int (*)(void*, void*, int, int*, int))stream->unk18))(stream, &record->priority, 1, &itemSize, 1);
     itemSize = 4;
     stream->unk08 += bytesWritten;
     stream = (Struct_140f5d220_stream*)ctx->unk2A0;
-    bytesWritten = (((int (*)(void*, void*, int, int*, int))stream->unk18))(stream, &record->unk14, 4, &itemSize, 1);
+    bytesWritten = (((int (*)(void*, void*, int, int*, int))stream->unk18))(stream, &record->easeSpinner, 4, &itemSize, 1);
     stream->unk08 += bytesWritten;
     return bytesWritten;  // src: GUESS (low)
 }
@@ -110,8 +110,8 @@ bool NiBlendInterpolator__InterpArrayItem::IsEqual(void* rhs__p) {
     SKD_FN(140f5d340);
     NiBlendInterpolator__InterpArrayItem* lhs /* src: GUESS (medium) */ = this;
     NiBlendInterpolator__InterpArrayItem* rhs /* src: GUESS (medium) */ = (NiBlendInterpolator__InterpArrayItem*)rhs__p;
-    char* lhsHeld = (char*)lhs->unk00;  // src: GUESS (medium) pointer at +0 of lhs
-    Opaque_140f5d340_rhsHeld* rhsHeld = (Opaque_140f5d340_rhsHeld*)rhs->unk00;  // src: GUESS (medium) pointer at +0 of rhs
+    char* lhsHeld = (char*)lhs->interpolator;  // src: GUESS (medium) pointer at +0 of lhs
+    Opaque_140f5d340_rhsHeld* rhsHeld = (Opaque_140f5d340_rhsHeld*)rhs->interpolator;  // src: GUESS (medium) pointer at +0 of rhs
     if (lhsHeld) {
         if (!rhsHeld)
             return false;
@@ -121,7 +121,7 @@ bool NiBlendInterpolator__InterpArrayItem::IsEqual(void* rhs__p) {
     } else if (rhsHeld) {
         return false;
     }
-    return rhs->unk08 == lhs->unk08 && rhs->unk0C == lhs->unk0C && lhs->unk10 == rhs->unk10 && rhs->unk14 == lhs->unk14;
+    return rhs->weight == lhs->weight && rhs->normalizedWeight == lhs->normalizedWeight && lhs->priority == rhs->priority && rhs->easeSpinner == lhs->easeSpinner;
 }
 
 // sub_140f5d440  name: NiBlendInterpolator::InterpArrayItem::InterpArrayItem  // src: FO4_PDB (??0InterpArrayItem@NiBlendInterpolator@@QEAA@XZ, best candidate within its source file (tools: small pool), confidence: low: score 7.1, 3.9 above the next one)

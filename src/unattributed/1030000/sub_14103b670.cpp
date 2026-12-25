@@ -57,8 +57,8 @@ __forceinline int BitLength(int val, bool isSigned) {
 // fmt: format header bytes; fmt[4] = signed flag, fmt[5] = descriptor index
 // descriptor: [1] = extra-set enable, [2] = alt signed flag, [4..6]/[8..10] = first/second bit limits, [12..18] = extra-set limits
 extern "C" bool sub_14103b670(const BC7BlockEncodeParams* fmt /* src: GUESS (medium) */, const int* comps /* src: GUESS (medium) */) {
-    uint8_t signedFlag = fmt->unk04;  // src: GUESS (medium)
-    const Struct_14103b670_descriptor* descriptor = (Struct_14103b670_descriptor*)&g_RefineEndpointPairComponent_data[20ULL * (const uint8_t)fmt->unk05];  // src: GUESS (medium)
+    uint8_t signedFlag = fmt->isSigned;  // src: GUESS (medium)
+    const Struct_14103b670_descriptor* descriptor = (Struct_14103b670_descriptor*)&g_RefineEndpointPairComponent_data[20ULL * (const uint8_t)fmt->mode];  // src: GUESS (medium)
     uint8_t altFlag = descriptor->unk02;  // src: GUESS (low)
 
     int r0 = BitLength(comps[0], signedFlag != 0);  // src: GUESS (medium)

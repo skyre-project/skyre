@@ -9,9 +9,9 @@ struct Opaque_140ed1750_a2;
 typedef unsigned (*Slot8)(void*, void*);
 
 extern "C" unsigned sub_140ed1750(BSResource___A0xac99f91c__GlobalLocations* self, Opaque_140ed1750_a2* a2) {
-    LockGuard g(&*(char*)&self->unk14[0]);
+    LockGuard g(&*(char*)&self->listLock[0]);
     unsigned r = 1;
-    for (LNode* n = *(LNode**)&self->unk20; n; n = n->next) {
+    for (LNode* n = *(LNode**)&self->sortedLocations; n; n = n->next) {
         if (!r) break;
         r = ((Slot8)(*(void***)n->obj)[8])(n->obj, a2);
     }

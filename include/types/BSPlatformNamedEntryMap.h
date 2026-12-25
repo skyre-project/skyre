@@ -13,8 +13,8 @@ struct Struct_1405841b0;
 
 struct BSPlatformNamedEntryMap {
     unsigned char _pad_0[0x10];
-    Struct_1405841b0* unk10;                  // 10  (retail code: Struct_1405841b0)
-    void* unk18;                              // 18
+    Struct_1405841b0* entriesBegin;           // 10  (retail code: Struct_1405841b0)  // src: GUESS (confidence: high) (first of the 16-byte name entries; the map is empty when it equals the end)
+    void* entriesEnd;                         // 18  // src: GUESS (confidence: high) (end of the 16-byte name entries scanned by HasNamedEntry; moved back on erase)
     unsigned char _pad_20[0x8];
     uint8_t unk28[16];                        // 28  std::uint8_t [0x10]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)
     int32_t entryCount;                       // 38  std::int32_t  // src: GUESS (confidence: medium) +0x38 (old: unk38)
@@ -22,7 +22,7 @@ struct BSPlatformNamedEntryMap {
 };
 
 static_assert(sizeof(BSPlatformNamedEntryMap) == 0x40, "BSPlatformNamedEntryMap layout");
-static_assert(offsetof(BSPlatformNamedEntryMap, unk10) == 0x10, "BSPlatformNamedEntryMap layout");
-static_assert(offsetof(BSPlatformNamedEntryMap, unk18) == 0x18, "BSPlatformNamedEntryMap layout");
+static_assert(offsetof(BSPlatformNamedEntryMap, entriesBegin) == 0x10, "BSPlatformNamedEntryMap layout");
+static_assert(offsetof(BSPlatformNamedEntryMap, entriesEnd) == 0x18, "BSPlatformNamedEntryMap layout");
 static_assert(offsetof(BSPlatformNamedEntryMap, unk28) == 0x28, "BSPlatformNamedEntryMap layout");
 static_assert(offsetof(BSPlatformNamedEntryMap, entryCount) == 0x38, "BSPlatformNamedEntryMap layout");

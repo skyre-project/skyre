@@ -321,7 +321,7 @@ unsigned char BSScript__LinkerProcessor::LinkParent(void* link__p, void** classN
     if ((char*)*className != *(char**)GetEmptyUserEvent()) {
         BSScript_LinkerProcessor_AllocateScrapEntry((clib::BSScrapArray<void>*)(&this->loadedParents), &link->unk08);
         found = 0xFFFFFFFF;
-        count = this->unk40;
+        count = this->loadedParentsCount;
         i = 0;
         if (count) {
             while (found == 0xFFFFFFFF) {
@@ -347,8 +347,8 @@ unsigned char BSScript__LinkerProcessor::LinkParent(void* link__p, void** classN
                                                                                                                                                                                                                            (((unsigned*)parentFound)[8] & 3) == 3)) {
             LABEL_15:
                 // pop the class-name stack: release the BSFixedString slot itself (retail passes its address, lea rcx)
-                BSFixedString_Release((clib::BSFixedString*)ARRAY_ELEMENT(Struct_1414df3e0_unk30_el, (((Struct_1414df3e0_this*)this)->unk30), (unsigned)(this->unk40 - 1)));
-                --this->unk40;
+                BSFixedString_Release((clib::BSFixedString*)ARRAY_ELEMENT(Struct_1414df3e0_unk30_el, (((Struct_1414df3e0_this*)this)->unk30), (unsigned)(this->loadedParentsCount - 1)));
+                --this->loadedParentsCount;
                 if (!result)
                     goto LABEL_23;
                 goto LABEL_16;
@@ -401,7 +401,7 @@ struct Struct_1414e1430_recBeg_a {
 // sub_1414e1430  name: BSScript::LinkerProcessor::TypeCheckObjects  // src: LE_MAP (?TypeCheckObjects@LinkerProcessor@BSScript@@IAEXXZ, matched within its source file (tools: small pool), confidence: medium: score 13.5, gap 9.8)
 void BSScript__LinkerProcessor::TypeCheckObjects() {
     SKD_FN(1414e1430);
-    for (unsigned i = 0; i < this->unk60; ++i) {
+    for (unsigned i = 0; i < this->objectsToTypecheckCount; ++i) {
         Ref entryRef;  // src: GUESS (medium)
         entryRef.p = 0;
         u64* keyPtr = &((u64*)(((Struct_1414e1430_self*)this)->unk50))[i];  // src: GUESS (medium)

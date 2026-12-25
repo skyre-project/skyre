@@ -301,7 +301,7 @@ extern "C" void sub_141016b90(unsigned count, NiParticles* node, char* out) {
                 if (!(len > hi)) x = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(len), _mm_set_ss(lo)));
                 size = ((x - lo) / (hi - lo)) * (F((char*)&d->speedToAspectAspect2) - F((char*)&d->aspectRatio)) + F((char*)&d->aspectRatio);
             }
-            char align = *(char*)&d->unk88;
+            char align = *(char*)&d->velocityAlignStretchFlags;
             if (align) {
                 __m128 V = _mm_movelh_ps(_mm_castpd_ps(_mm_load_sd((const double*)v)), _mm_set_ss(v[2]));
                 float s1 = dot3a(_mm_mul_ps(V, R));

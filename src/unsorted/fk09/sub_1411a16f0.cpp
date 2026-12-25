@@ -7,7 +7,7 @@ extern "C" int png_default_warning(PngReadContext* a1, const char* a2);  // 1411
 extern "C" int sub_1411a16f0(PngReadContext* a1, const char* a2) {
     int offset = 0;
     if (a1) {
-        if (((const unsigned int)a1->unk150 & 0xC0000) != 0 && *a2 == '#') {
+        if (((const unsigned int)a1->flags & 0xC0000) != 0 && *a2 == '#') {
             offset = 1;
             for (s64 i = 1; i < 15; ++i) {
                 if (a2[i] == ' ')
@@ -15,7 +15,7 @@ extern "C" int sub_1411a16f0(PngReadContext* a1, const char* a2) {
                 ++offset;
             }
         }
-        int (*fn)(__int64, const char*) = (int (*)(long long, const char*))a1->unk108;
+        int (*fn)(__int64, const char*) = (int (*)(long long, const char*))a1->warningHandler;
         if (fn)
             return fn((__int64)a1, a2 + offset);
         return 0;

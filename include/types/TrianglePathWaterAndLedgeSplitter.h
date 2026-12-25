@@ -40,13 +40,13 @@ struct TrianglePathWaterAndLedgeSplitter : public ITrianglePathSplitter {
     PathingRequest* pathingRequest;           // 08  (run time: PathingRequest)  // src: GUESS (confidence: medium) +0x8 (old: unk08)
     float actorRadius;                        // 10  // src: FO4_PDB +0x10 (old: unk10)
     uint8_t unk14[20];                        // 14  std::uint8_t [0x14]
-    uint64_t unk28;                           // 28  std::uint64_t
+    uint64_t rayValidators;                   // 28  std::uint64_t  // src: GUESS (confidence: medium) (array receiving the ray validator made for each path segment)
     uint64_t unk30;                           // 30  std::uint64_t
     uint32_t unk38;                           // 38  std::uint32_t
     unsigned char _pad_3C[0x4];
     uint32_t unk40;                           // 40  std::uint32_t
     unsigned char _pad_44[0x4];
-    uint64_t unk48;                           // 48  std::uint64_t
+    uint64_t nodeGenerators;                  // 48  std::uint64_t  // src: GUESS (confidence: medium) (array receiving the node generator made for each path segment)
     uint64_t unk50;                           // 50  std::uint64_t
     uint32_t unk58;                           // 58  std::uint32_t
     unsigned char _pad_5C[0x4];
@@ -64,11 +64,11 @@ static_assert(sizeof(TrianglePathWaterAndLedgeSplitter) == 0x68, "TrianglePathWa
 static_assert(offsetof(TrianglePathWaterAndLedgeSplitter, pathingRequest) == 0x08, "TrianglePathWaterAndLedgeSplitter layout");
 static_assert(offsetof(TrianglePathWaterAndLedgeSplitter, actorRadius) == 0x10, "TrianglePathWaterAndLedgeSplitter layout");
 static_assert(offsetof(TrianglePathWaterAndLedgeSplitter, unk14) == 0x14, "TrianglePathWaterAndLedgeSplitter layout");
-static_assert(offsetof(TrianglePathWaterAndLedgeSplitter, unk28) == 0x28, "TrianglePathWaterAndLedgeSplitter layout");
+static_assert(offsetof(TrianglePathWaterAndLedgeSplitter, rayValidators) == 0x28, "TrianglePathWaterAndLedgeSplitter layout");
 static_assert(offsetof(TrianglePathWaterAndLedgeSplitter, unk30) == 0x30, "TrianglePathWaterAndLedgeSplitter layout");
 static_assert(offsetof(TrianglePathWaterAndLedgeSplitter, unk38) == 0x38, "TrianglePathWaterAndLedgeSplitter layout");
 static_assert(offsetof(TrianglePathWaterAndLedgeSplitter, unk40) == 0x40, "TrianglePathWaterAndLedgeSplitter layout");
-static_assert(offsetof(TrianglePathWaterAndLedgeSplitter, unk48) == 0x48, "TrianglePathWaterAndLedgeSplitter layout");
+static_assert(offsetof(TrianglePathWaterAndLedgeSplitter, nodeGenerators) == 0x48, "TrianglePathWaterAndLedgeSplitter layout");
 static_assert(offsetof(TrianglePathWaterAndLedgeSplitter, unk50) == 0x50, "TrianglePathWaterAndLedgeSplitter layout");
 static_assert(offsetof(TrianglePathWaterAndLedgeSplitter, unk58) == 0x58, "TrianglePathWaterAndLedgeSplitter layout");
 static_assert(offsetof(TrianglePathWaterAndLedgeSplitter, unk60) == 0x60, "TrianglePathWaterAndLedgeSplitter layout");

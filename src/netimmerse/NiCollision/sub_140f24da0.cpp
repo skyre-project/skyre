@@ -97,8 +97,8 @@ extern "C" char sub_140f24da0(float radius /* src: GUESS (low) */, NiCollisionRe
     Opaque_140f24da0_entryB* entryB;  // src: GUESS (low)
     Opaque_140f24da0_entryC* entryC;  // src: GUESS (low)
     // Copy the setup block from whichever record has the smaller count at +0x34.
-    if (recordA->unk40->unk34 <= 1u) {
-        selected = (Struct_140f24da0_selected*)recordA->unk40;
+    if (recordA->bvhRoot->unk34 <= 1u) {
+        selected = (Struct_140f24da0_selected*)recordA->bvhRoot;
         other = (Struct_140f24da0_other*)recordB->unk40;
         _mm_storeu_si128((__m128i*)(setupBlock + 0x00), _mm_loadu_si128((const __m128i*)((Struct_140f24da0_recordB_2*)recordB)->unk7C));
         _mm_storeu_si128((__m128i*)(setupBlock + 0x10), _mm_loadu_si128((const __m128i*)((Struct_140f24da0_recordB_2*)recordB)->unk8C));
@@ -106,7 +106,7 @@ extern "C" char sub_140f24da0(float radius /* src: GUESS (low) */, NiCollisionRe
         _mm_storeu_si128((__m128i*)(setupBlock + 0x24), _mm_loadu_si128((const __m128i*)((Struct_140f24da0_recordB_2*)recordB)->unkA0));
     } else {
         selected = (Struct_140f24da0_selected*)recordB->unk40;
-        other = (Struct_140f24da0_other*)recordA->unk40;
+        other = (Struct_140f24da0_other*)recordA->bvhRoot;
         _mm_storeu_si128((__m128i*)(setupBlock + 0x00), _mm_loadu_si128((const __m128i*)&recordA->unk7C));
         _mm_storeu_si128((__m128i*)(setupBlock + 0x10), _mm_loadu_si128((const __m128i*)&recordA->unk8C));
         ((Struct_140f24da0_setupBlock*)setupBlock)->unk20 = recordA->unk9C;

@@ -59,7 +59,7 @@ struct _A0x71ce6e17__DeepCopyStream : public NiStream {
 static_assert(sizeof(_A0x71ce6e17__DeepCopyStream) == 0x620, "_A0x71ce6e17__DeepCopyStream layout");
 static_assert(offsetof(_A0x71ce6e17__DeepCopyStream, header) == 0x08, "_A0x71ce6e17__DeepCopyStream layout");
 static_assert(offsetof(_A0x71ce6e17__DeepCopyStream, groups) == 0xD0, "_A0x71ce6e17__DeepCopyStream layout");
-static_assert(offsetof(_A0x71ce6e17__DeepCopyStream, unkE8) == 0xE8, "_A0x71ce6e17__DeepCopyStream layout");
+static_assert(offsetof(_A0x71ce6e17__DeepCopyStream, objectGroups) == 0xE8, "_A0x71ce6e17__DeepCopyStream layout");
 static_assert(offsetof(_A0x71ce6e17__DeepCopyStream, nifMaxVersion) == 0x100, "_A0x71ce6e17__DeepCopyStream layout");
 static_assert(offsetof(_A0x71ce6e17__DeepCopyStream, nifMaxUserDefinedVersion) == 0x104, "_A0x71ce6e17__DeepCopyStream layout");
 static_assert(offsetof(_A0x71ce6e17__DeepCopyStream, inputFilePath) == 0x108, "_A0x71ce6e17__DeepCopyStream layout");
@@ -85,7 +85,7 @@ static_assert(offsetof(_A0x71ce6e17__DeepCopyStream, load) == 0x2E0, "_A0x71ce6e
 static_assert(offsetof(_A0x71ce6e17__DeepCopyStream, link) == 0x2E4, "_A0x71ce6e17__DeepCopyStream layout");
 static_assert(offsetof(_A0x71ce6e17__DeepCopyStream, postLink) == 0x2E8, "_A0x71ce6e17__DeepCopyStream layout");
 static_assert(offsetof(_A0x71ce6e17__DeepCopyStream, unk2F0) == 0x2F0, "_A0x71ce6e17__DeepCopyStream layout");
-static_assert(offsetof(_A0x71ce6e17__DeepCopyStream, unk2F8) == 0x2F8, "_A0x71ce6e17__DeepCopyStream layout");
+static_assert(offsetof(_A0x71ce6e17__DeepCopyStream, backgroundLoadProcedure) == 0x2F8, "_A0x71ce6e17__DeepCopyStream layout");
 static_assert(offsetof(_A0x71ce6e17__DeepCopyStream, unk300) == 0x300, "_A0x71ce6e17__DeepCopyStream layout");
 static_assert(offsetof(_A0x71ce6e17__DeepCopyStream, unk304) == 0x304, "_A0x71ce6e17__DeepCopyStream layout");
 static_assert(offsetof(_A0x71ce6e17__DeepCopyStream, unk308) == 0x308, "_A0x71ce6e17__DeepCopyStream layout");

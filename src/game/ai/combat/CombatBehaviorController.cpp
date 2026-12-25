@@ -574,7 +574,7 @@ void CombatBehaviorController::Start(CombatBehaviorTreeRootNode* arg) {
     CombatBehaviorThread_SetCurrentNode(child, arg);
     // (fix 2026-10-27 functor sweep: retail {vtbl_1417e16e8, array} pair instead of an invented C++ functor)
     AllocFunctor_14086dac0 fn = {vtbl_1417e16e8, (void**)&self->ownerObject};  // src: GUESS (low)
-    unsigned int slot = BSTArrayBase_AddUninitialized(&self->unk18, &fn, self->unk10, 8);  // src: GUESS (medium)
+    unsigned int slot = BSTArrayBase_AddUninitialized(&self->threadCount, &fn, self->unk10, 8);  // src: GUESS (medium)
     if (slot != 0xffffffffu) ((void**)self->ownerObject)[(unsigned long long)slot] = self->parentBehavior;
 }
 
@@ -640,17 +640,17 @@ void CombatBehaviorController::Abort() {
     SKD_FN(14086de50);
     CombatBehaviorNode* self /* src: GUESS (high) */ = (CombatBehaviorNode*)this;
     if (self->parentBehavior != nullptr) {
-        if (self->parentBehavior->unk138 != 0) {
-            BSTArray_CombatBehaviorThread_ptr64_BSTArrayHeapAllocator_Add(&self->unk58, self);
+        if (self->parentBehavior->currentNode != 0) {
+            BSTArray_CombatBehaviorThread_ptr64_BSTArrayHeapAllocator_Add(&self->pendingThreads, self);
             CombatBehaviorThread_Abort(self->parentBehavior);
             // drain the entry list, one element per iteration, counting down
-            int entryCount = self->unk68;  // src: GUESS (medium)
+            int entryCount = self->pendingThreadCount;  // src: GUESS (medium)
             while (entryCount != 0) {
-                unsigned int index = (unsigned int)self->unk68 - 1;  // src: GUESS (medium)
-                Struct_140872dd0* entry = (Struct_140872dd0*)(((void**)self->unk58)[index]);  // src: GUESS (medium)
-                self->unk68 = index;
+                unsigned int index = (unsigned int)self->pendingThreadCount - 1;  // src: GUESS (medium)
+                Struct_140872dd0* entry = (Struct_140872dd0*)(((void**)self->pendingThreads)[index]);  // src: GUESS (medium)
+                self->pendingThreadCount = index;
                 ((void (*)(void*, void*))sub_14086dd40)(self, entry);
-                entryCount = self->unk68;
+                entryCount = self->pendingThreadCount;
             }
         }
         CombatTreeNodeObject* behaviorObj = self->parentBehavior;  // src: GUESS (medium)
@@ -880,7 +880,7 @@ void CombatBehaviorController::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS 
     SKD_FN(14086e7a0);
     CombatBehaviorNode* controller /* src: GUESS (medium) */ = (CombatBehaviorNode*)this;
     BGSLoadGameBuffer* src = stream;  // src: GUESS (medium) read cursor over the stream
-    BGSLoadGameBuffer_LoadDataEndian(stream, &controller->unk70, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(stream, &controller->nextThreadID, 4, 4);
 
     char hasRoot = 1;  // src: GUESS (medium) flag read from the stream
     BGSLoadGameBuffer_LoadDataEndian(src, &hasRoot, 1, 1);
@@ -897,12 +897,12 @@ void CombatBehaviorController::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS 
     unsigned int count = src->ReadVarCount();
     unsigned int n = count;
     if (!count ||
-        count == controller->unk18 ||
+        count == controller->threadCount ||
         n <= controller->unk10 ||
         (controller->unk10
-             ? sub_140ce0d50(&controller->ownerObject, n, controller->unk18, 0, 0, 8)
+             ? sub_140ce0d50(&controller->ownerObject, n, controller->threadCount, 0, 0, 8)
              : BSTArrayHeapAllocator_Allocate(&controller->ownerObject, n, 8))) {
-        controller->unk18 = n;
+        controller->threadCount = n;
     }
 
     for (unsigned int i = 0; i < n; ++i, src = stream) {
@@ -924,13 +924,13 @@ void CombatBehaviorController::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS 
                 continue;
         }
     remove_elem:
-        unsigned int curSize = controller->unk18;
+        unsigned int curSize = controller->threadCount;
         if (curSize == 1) {
             if (controller->ownerObject != 0)
-                controller->unk18 = 0;
+                controller->threadCount = 0;
         } else {
-            ((void (*)(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize))BSTArrayBase_MoveItems)(&controller->unk18, (char*)controller->ownerObject, i, i + 1, curSize - i - 1, 8);
-            --controller->unk18;
+            ((void (*)(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize))BSTArrayBase_MoveItems)(&controller->threadCount, (char*)controller->ownerObject, i, i + 1, curSize - i - 1, 8);
+            --controller->threadCount;
         }
         --n;
         --i;
@@ -969,9 +969,9 @@ void CombatBehaviorController::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS 
         } while (--rem);
     }
 
-    if (controller->unk58 != 0) {
-        ((void (*)(void** holder))BSTArrayHeapAllocator_Deallocate)(&controller->unk58);
-        controller->unk68 = 0;
+    if (controller->pendingThreads != 0) {
+        ((void (*)(void** holder))BSTArrayHeapAllocator_Deallocate)(&controller->pendingThreads);
+        controller->pendingThreadCount = 0;
     }
 }
 

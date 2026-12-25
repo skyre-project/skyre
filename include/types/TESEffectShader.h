@@ -107,8 +107,8 @@ struct TESEffectShader : public TESForm {
     clib::TESTexture holesTexture;            // 1E0  TESTexture
     clib::TESTexture membranePaletteTexture;  // 1F0  TESTexture
     clib::TESTexture particlePaletteTexture;  // 200  TESTexture
-    BSParticleShaderProperty* unk210;         // 210  (retail code: BSParticleShaderProperty)
-    BSParticleShaderGeometry* unk218;         // 218  (retail code: BSParticleShaderGeometry)
+    BSParticleShaderProperty* cachedParticleShaderProperty; // 210  (retail code: BSParticleShaderProperty)  // src: GUESS (confidence: high) (reused by PrepareParticleShader; StopParticleEmitter drops it when it matches)
+    BSParticleShaderGeometry* cachedParticleShaderGeometry; // 218  (retail code: BSParticleShaderGeometry)  // src: GUESS (confidence: high) (refcounted geometry kept by PrepareParticleShader, cleared when stopped)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD TESEffectShader* Construct();            // sub_14026b240
@@ -146,5 +146,5 @@ static_assert(offsetof(TESEffectShader, particleShaderTexture) == 0x1D0, "TESEff
 static_assert(offsetof(TESEffectShader, holesTexture) == 0x1E0, "TESEffectShader layout");
 static_assert(offsetof(TESEffectShader, membranePaletteTexture) == 0x1F0, "TESEffectShader layout");
 static_assert(offsetof(TESEffectShader, particlePaletteTexture) == 0x200, "TESEffectShader layout");
-static_assert(offsetof(TESEffectShader, unk210) == 0x210, "TESEffectShader layout");
-static_assert(offsetof(TESEffectShader, unk218) == 0x218, "TESEffectShader layout");
+static_assert(offsetof(TESEffectShader, cachedParticleShaderProperty) == 0x210, "TESEffectShader layout");
+static_assert(offsetof(TESEffectShader, cachedParticleShaderGeometry) == 0x218, "TESEffectShader layout");

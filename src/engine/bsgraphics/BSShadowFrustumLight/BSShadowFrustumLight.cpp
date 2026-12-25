@@ -292,9 +292,9 @@ void BSShadowFrustumLight::Render(void* index /* src: COMMONLIB (vtable slot 0xa
     SKD_FN(141587a30);
     // Per-slot table stride (0xF0) does not match any header struct, so it is accessed as raw bytes.
     this->RenderShadowMap(this->shadowMapDataList.data, (unsigned*)index, 0);
-    if (this->unk558) {
+    if (this->hasFocusShadows) {
         for (unsigned i = 0; i < (unsigned)g_ProcessPendingHandleQueue_BSTArrayBase; ++i) {
-            Struct_141587a30_entry* entry = (Struct_141587a30_entry*)((char*)&this->unk160[0] + 0xF0 * i);  // src: GUESS (medium) one slot of the per-slot table
+            Struct_141587a30_entry* entry = (Struct_141587a30_entry*)((char*)&this->focusShadowMaps[0] + 0xF0 * i);  // src: GUESS (medium) one slot of the per-slot table
             entry->unk54 = 4;
             if (entry->unk48) {
                 entry->unkE8 = 0x101;

@@ -16,7 +16,7 @@ unsigned char BSMultiBoundOBB::CopyMembers(BSMultiBoundOBB* dst /* src: GUESS (m
     _mm_storeu_ps((float*)&dst->rotation, _mm_loadu_ps((float*)&this->rotation));
     _mm_storeu_ps(&dst->rotation.entry[1][1], _mm_loadu_ps(&this->rotation.entry[1][1]));
     dst->rotation.entry[2][2] = this->rotation.entry[2][2];
-    unsigned char flag = *(unsigned char*)&this->unk64;  // src: GUESS (medium)
-    *(unsigned char*)&dst->unk64 = flag;
+    unsigned char flag = *(unsigned char*)&this->isAxisAligned;  // src: GUESS (medium)
+    *(unsigned char*)&dst->isAxisAligned = flag;
     return flag;  // src: GUESS (low)
 }

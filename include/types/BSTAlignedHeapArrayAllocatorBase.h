@@ -13,6 +13,6 @@ struct BSTAlignedHeapArrayAllocatorBase {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     void* buffer;                            // 00  // src: FO4_PDB (confidence: medium) (BSTAlignedHeapArrayAllocatorBase::pBuffer)
-    uint32_t unk08;                          // 08
+    uint32_t capacity;                       // 08  // src: GUESS (confidence: high) (set to the allocated element count, doubled by Reallocate)
 };
-static_assert(offsetof(BSTAlignedHeapArrayAllocatorBase, unk08) == 0x8, "BSTAlignedHeapArrayAllocatorBase layout");
+static_assert(offsetof(BSTAlignedHeapArrayAllocatorBase, capacity) == 0x8, "BSTAlignedHeapArrayAllocatorBase layout");

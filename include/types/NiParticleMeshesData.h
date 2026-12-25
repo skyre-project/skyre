@@ -136,7 +136,7 @@ static_assert(offsetof(NiParticleMeshesData, speedToAspectSpeed2) == 0x78, "NiPa
 static_assert(offsetof(NiParticleMeshesData, active) == 0x7C, "NiParticleMeshesData layout");
 static_assert(offsetof(NiParticleMeshesData, pad7E) == 0x7E, "NiParticleMeshesData layout");
 static_assert(offsetof(NiParticleMeshesData, textureIndices) == 0x80, "NiParticleMeshesData layout");
-static_assert(offsetof(NiParticleMeshesData, unk88) == 0x88, "NiParticleMeshesData layout");
+static_assert(offsetof(NiParticleMeshesData, velocityAlignStretchFlags) == 0x88, "NiParticleMeshesData layout");
 static_assert(offsetof(NiParticleMeshesData, pad8A) == 0x8A, "NiParticleMeshesData layout");
 static_assert(offsetof(NiParticleMeshesData, pad8C) == 0x8C, "NiParticleMeshesData layout");
 static_assert(offsetof(NiParticleMeshesData, particleMeshes) == 0x90, "NiParticleMeshesData layout");

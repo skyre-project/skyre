@@ -23,9 +23,9 @@ struct CombatPathManager {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     unsigned char _pad_0[0x4];
-    uint32_t unk04;                          // 04
+    uint32_t queuedPathDataLock;             // 04  // src: GUESS (confidence: high) (BSReadWriteLock taken around every lookup in the queued path data at 18)
     unsigned char _pad_8[0x10];
-    unsigned char unk18[0xC];                // 18
+    unsigned char queuedPathData[0xC];       // 18  // src: GUESS (confidence: high) (Table searched by GetPath and destroyed with the QueuedPathData destructor)
     uint32_t unk24;                          // 24
     void* unk28;                             // 28
     unsigned char _pad_30[0x8];

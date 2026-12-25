@@ -25,7 +25,7 @@ extern "C" Struct_14059e030_access* sub_14059e030(SynchronizedQueue* self, unsig
     if (!access)
         return nullptr;
     const unsigned int slot = thread * 2;  // src: GUESS (high)
-    void** const table = (void**)self->unk20;  // src: GUESS (high)
+    void** const table = (void**)self->interfaceSlots;  // src: GUESS (high)
     access->queue = self;
     access->firstSlot = &table[slot];
     access->secondSlot = &table[slot + 1];

@@ -33,9 +33,9 @@ struct IntSeenData : public SeenData {
 
     // flat union member was: const IntSeenData_vtbl* vtbl;                 // classhdr: vtable access
 
-    unsigned char unk08[0x20];                // 08
-    unsigned char unk28[0x1];                 // 28
-    unsigned char unk29[0x7];                 // 29
+    unsigned char seenBits[0x20];             // 08  // src: GUESS (confidence: medium) (32-byte block saved and loaded as the data of one seen section)
+    unsigned char sectionX[0x1];              // 28  // src: GUESS (confidence: high) (constructor stores its first section argument here; saved per node)
+    unsigned char sectionY[0x7];              // 29  // src: GUESS (confidence: high) (constructor stores its second section argument here; saved per node)
     void* nextSection;                        // 30  // src: FNV_XBOX_PDB +0x30 (old: unk30)
 
     // ---- class methods (classhdr.py) ----

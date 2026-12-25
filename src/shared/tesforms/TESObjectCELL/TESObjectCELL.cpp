@@ -772,14 +772,14 @@ TESObjectCELL* TESObjectCELL::Construct() {
             chainCount = chainCount - 1;
         } while (chainCount != 0);
     }
-    self->unk0B8 = nullptr;
+    self->firstReference = nullptr;
     BSTArrayHeapAllocator_ctor(&self->objectList);  // src: GUESS (low)
     BSTArrayBase_ctor((void**)self + 0x1a);  // src: GUESS (low)
-    BSTArrayHeapAllocator_ctor(&self->unk0D8);  // src: GUESS (low)
+    BSTArrayHeapAllocator_ctor(&self->autoWaterObjects);  // src: GUESS (low)
     BSTArrayBase_ctor((void**)self + 0x1d);  // src: GUESS (low)
     BSTArrayHeapAllocator_ctor(&self->waterObjects);  // src: GUESS (low)
     BSTArrayBase_ctor((void**)self + 0x20);  // src: GUESS (low)
-    BSTArrayHeapAllocator_ctor(&self->unk108);  // src: GUESS (low)
+    BSTArrayHeapAllocator_ctor(&self->waterfallObjects);  // src: GUESS (low)
     BSTArrayBase_ctor((void**)self + 0x23);  // src: GUESS (low)
     *(void**)&self->spinLock.owningThread = 0;
     self->visibilityDataHandle = nullptr;
@@ -869,12 +869,12 @@ void* TESObjectCELL::ReleaseMembers() {
     this->lightingTemplate = nullptr;
     *tlsSlot = oldTag;
 
-    releaseArray((char*)&this->unk108.data, (char*)&this->unk108.size);
+    releaseArray((char*)&this->waterfallObjects.data, (char*)&this->waterfallObjects.size);
     ReleaseRefArrayContents(&this->waterObjects);
-    releaseArray((char*)&this->unk0D8.data, (char*)&this->unk0D8.size);
+    releaseArray((char*)&this->autoWaterObjects.data, (char*)&this->autoWaterObjects.size);
     sub_1402d0fb0(&this->objectList);
 
-    Struct_1402b7f10_refBlock* refBlock = (Struct_1402b7f10_refBlock*)(*(clib::BSTArray<TESObjectREFR*>*)&this->unk0B8).data;  // src: GUESS (medium)
+    Struct_1402b7f10_refBlock* refBlock = (Struct_1402b7f10_refBlock*)(*(clib::BSTArray<TESObjectREFR*>*)&this->firstReference).data;  // src: GUESS (medium)
     if (refBlock) {
         NiRefObject* refObj = (NiRefObject*)&refBlock->unk20;  // src: GUESS (medium)
         long newCount = _InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) - 1;  // src: GUESS (medium)
@@ -1124,7 +1124,7 @@ void TESObjectCELL::AddReferenceSimple(TESObjectREFR* ref /* src: GUESS (medium)
             BSTScatterTable_Insert_dc2d0((Set*)((char*)SCATTER_BODY(&container->references)), &key);
         }
         if ((int)(*(clib::BSTScatterTable*)&this->navMeshes).good - (int)this->references.free == 1) {
-            BSTSmartPointer_TESObjectREFR_assign((long long*)&container->unk0B8, ref);
+            BSTSmartPointer_TESObjectREFR_assign((long long*)&container->firstReference, ref);
         }
         long long form = (long long)ref->data.objectReference;  // src: GUESS (low) -- base form value
         if (form == ((long long)pBoundMarker) || form == ((long long)pRoomMarker)) {
@@ -1154,7 +1154,7 @@ void TESObjectCELL::AddReferenceSimple(TESObjectREFR* ref /* src: GUESS (medium)
             BSTScatterTable_Insert_dc2d0((Set*)((char*)SCATTER_BODY(&container->references)), &key);
         }
         if ((int)(*(clib::BSTScatterTable*)&this->navMeshes).good - (int)this->references.free == 1) {
-            BSTSmartPointer_TESObjectREFR_assign((long long*)&container->unk0B8, ref);
+            BSTSmartPointer_TESObjectREFR_assign((long long*)&container->firstReference, ref);
         }
         long long form = (long long)ref->data.objectReference;  // src: GUESS (low) -- base form value
         if (form == ((long long)pBoundMarker) || form == ((long long)pRoomMarker)) {

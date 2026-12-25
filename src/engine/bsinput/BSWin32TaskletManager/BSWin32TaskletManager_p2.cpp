@@ -63,8 +63,8 @@ char BSWin32TaskletManager::QueueTaskData(BSWin32TaskletData* slot /* src: GUESS
     if ((unsigned int)priority >= 0x40)
         priority = 0x3f;
     // empty list: tail pointer starts at the list head itself
-    if (!((Struct_140ec5700_unkA8_el*)(&this->unkA8))[priority].unk00)
-        *(char**)&((Struct_140ec5700_this_a*)this)->unk2A8[priority] = (char*)&((Struct_140ec5700_unkA8_el*)(&this->unkA8))[priority];
+    if (!((Struct_140ec5700_unkA8_el*)(&this->taskQueueHeads))[priority].unk00)
+        *(char**)&((Struct_140ec5700_this_a*)this)->unk2A8[priority] = (char*)&((Struct_140ec5700_unkA8_el*)(&this->taskQueueHeads))[priority];
     **(char***)&((Struct_140ec5700_this_a*)this)->unk2A8[priority] = (char*)slot;
     *(char**)&((Struct_140ec5700_this_a*)this)->unk2A8[priority] = (char*)&slot->link;
     slot->link = 0;
@@ -91,7 +91,7 @@ void BSWin32TaskletManager::ProcessQueue() {
         WaitForSingleObject(this->startSemaphore, INFINITE);
         if (!this->terminated) {
             EnterCriticalSection((LPCRITICAL_SECTION)(&this->queueLock[0]));
-            char** slot = (char**)&this->unkA8;  // src: GUESS (medium) (cursor over the priority bucket array)
+            char** slot = (char**)&this->taskQueueHeads;  // src: GUESS (medium) (cursor over the priority bucket array)
             for (unsigned i = 0; i < 0x40; ++i, ++slot) {  // src: GUESS (high) (loop over 0x40 buckets)
                 task = (BSWin32TaskletData*)*slot;
                 if (task) {
@@ -102,21 +102,21 @@ void BSWin32TaskletManager::ProcessQueue() {
             }
             LeaveCriticalSection((LPCRITICAL_SECTION)(&this->queueLock[0]));
             if (task && group) {
-                if (!group->unk42 &&
+                if (!group->isCancelled &&
                     (!task->runOnStartup || task->OnStartup())) {  // src: GUESS (confidence: medium) (read off the code: vcall BSWin32TaskletData)
                     task->runOnStartup = 0;
                     task->Process();
                 }
-                if (!task->yielding || group->unk42) {
+                if (!task->yielding || group->isCancelled) {
                     task->OnComplete();
                     *(void**)&task->groupData = 0;
                     task->taskLock.lock = 0;
                     _mm_mfence();
-                    EnterCriticalSection((LPCRITICAL_SECTION)(&group->unk18));
+                    EnterCriticalSection((LPCRITICAL_SECTION)(&group->groupLock));
                     int n = group->refCount + 1;  // src: GUESS (medium) (completed-task count after increment)
                     group->refCount = n;
-                    bool done = !group->unk41 && n == group->pendingCount;  // src: GUESS (medium) (group closed and all tasks complete)
-                    LeaveCriticalSection((LPCRITICAL_SECTION)(&group->unk18));
+                    bool done = !group->isDoneSignalSuppressed && n == group->pendingCount;  // src: GUESS (medium) (group closed and all tasks complete)
+                    LeaveCriticalSection((LPCRITICAL_SECTION)(&group->groupLock));
                     if (done) ReleaseSemaphore((HANDLE)group->owner, 1, 0);
                 } else {
                     this->QueueTaskData(task);
@@ -132,7 +132,7 @@ void BSWin32TaskletManager::ProcessQueue() {
 void BSWin32TaskletManager::ResumeTaskletThreads() {
     SKD_FN(140ec5940);
     for (unsigned i = 0; i < this->numThreadsCreated; ++i)
-        ResumeThread(((HANDLE*)&this->unk30)[i]);
+        ResumeThread(((HANDLE*)&this->threadHandles)[i]);
 }
 
 // sub_140ec5980  name: BSWin32TaskletManager::StartupThreadProc  // src: GUESS (confidence: medium) (thread entry; waits on start gate at +0x10, resumes pool threads, then ExitThread0)

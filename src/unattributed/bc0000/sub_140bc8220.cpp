@@ -53,7 +53,7 @@ extern "C" unsigned sub_140bc8220(Struct_140bc7980* handle /* src: GUESS (low) *
         result = BSQueuedResourceCollection_FindOrLoadResource(handle, target, hint, handle->unk160, &ref);
     } else {
         // take a counted reference on the target's object while the callee runs
-        Cnt* v21 = (Cnt*)target->unk20;  // src: GUESS (low)
+        Cnt* v21 = (Cnt*)target->stream;  // src: GUESS (low)
         Cnt* held = v21;  // src: GUESS (low)
         if (held) Inc(held);
         BSTAtomicSmartPointer_CompareExchange_569c0(target, &v21, &ref);
@@ -64,7 +64,7 @@ extern "C" unsigned sub_140bc8220(Struct_140bc7980* handle /* src: GUESS (low) *
         Tmp tmp;
         tmp.p = 0;  // src: GUESS (low)
         if (!v6 && ((unsigned char (*)(void*, void*))(*(const BSResource__Stream_vtbl**)ref)->DoGetName)(ref, &tmp.p)) v6 = (Opaque_140bc8220_v6*)(tmp.p);  // class: RECORDED (receiver seen in the original game)
-        BShkbHkxDB_DBTraits_Create(&ref, v6, ctx, &target->unk28, &target->unk10);
+        BShkbHkxDB_DBTraits_Create(&ref, v6, ctx, &target->havokObject, &target->unk10);
         result = 0;
         live = ref;
     }

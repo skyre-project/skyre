@@ -54,7 +54,7 @@ void BSBloodSplatterShader::SetupGeometry(void* renderPass /* src: GUESS (high) 
     ConstantGroup* const vertexConstants = &vertexShader.constants[kPerGeometry];
     ConstantGroup* const pixelConstants = &pixelShader.constants[kPerGeometry];
     const int kFlare = 1;
-    const bool isFlare = this->unk90 == kFlare;
+    const bool isFlare = this->isFlareTechnique == kFlare;
 
     Map(vertexConstants);
     Map(pixelConstants);

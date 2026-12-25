@@ -129,9 +129,9 @@ MovementHandlerAgentTranslationController* MovementHandlerAgentTranslationContro
     (*(void**)this) = MovementHandlerAgentTranslationController_vftable;
     this->__vftable_IMovementHandlerAgent_ = MovementHandlerAgentTranslationController_vftable_IMovementHandlerAgent;
     (*(void**)&static_cast<IMovementSetTranslationControllerType&>(*this)) = MovementHandlerAgentTranslationController_vftable_IMovementSetTranslationControllerType;
-    this->unk28 = 0;
+    this->isDirectionFrozen = 0;
     this->movementControllerNPC = 0;
-    this->unk38 = 0;
+    this->translationControllerType = 0;
     return this;
 }
 
@@ -375,17 +375,17 @@ char* MovementHandlerAgentTranslationController::UpdateSmallDelta(Struct_1412213
 // sub_141221a00: calls a2->vtbl[0x50](byte a1+0x28), then tail-returns a2->vtbl[0x20](dword a1+0x38).
 long long MovementHandlerAgentTranslationController::SaveGame(PathingStreamSaveGame* obj /* src: GUESS (medium) */) {
     SKD_FN(141221a00);
-    ((void (*)(void*, unsigned char))(*(PathingStreamSaveGame_vtbl**)(obj))->DoWrite_A)(obj, this->unk28);
-    return ((long long (*)(void*, unsigned int))(*(PathingStreamSaveGame_vtbl**)(obj))->DoWrite_4)(obj, this->unk38);
+    ((void (*)(void*, unsigned char))(*(PathingStreamSaveGame_vtbl**)(obj))->DoWrite_A)(obj, this->isDirectionFrozen);
+    return ((long long (*)(void*, unsigned int))(*(PathingStreamSaveGame_vtbl**)(obj))->DoWrite_4)(obj, this->translationControllerType);
 }
 
 // sub_141221a40  name: MovementHandlerAgentTranslationController::LoadGame  // src: LE_MAP (by vtable slot, confidence: high: slot 0xc of MovementAgent; the LE vtable of the class has the same number of slots and this function there; 13 of 13 other sourced functions in this slot have the name)
 unsigned int MovementHandlerAgentTranslationController::LoadGame(PathingStreamLoadGame* obj) {
     SKD_FN(141221a40);
     unsigned int value;  // src: GUESS (low)
-    ((void (*)(void*, void*))(*(PathingStreamLoadGame_vtbl**)(obj))->DoRead_A)(obj, &this->unk28);
+    ((void (*)(void*, void*))(*(PathingStreamLoadGame_vtbl**)(obj))->DoRead_A)(obj, &this->isDirectionFrozen);
     ((void (*)(void*, unsigned int*))(*(PathingStreamLoadGame_vtbl**)(obj))->DoRead_4)(obj, &value);
-    this->unk38 = value;
+    this->translationControllerType = value;
     return value;  // src: GUESS (low)
 }
 

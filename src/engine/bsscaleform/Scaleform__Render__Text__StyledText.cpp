@@ -150,7 +150,7 @@ ScaleformStyledTextRecord* Scaleform__Render__Text__StyledText::AppendNewParagra
     StyledTextBuffer* newRec = (StyledTextBuffer*)((char**)self->Paragraphs)[(long long)self->Paragraphs_Size - 1];  // src: GUESS (high)
     if (initData == nullptr) initData = (Struct_140dfd750*)self->pDefaultParagraphFormat;
     GFxTextParagraph_SetFormat_45450(newRec, self->pTextAllocator, initData);  // src: GUESS (low)
-    newRec->unk38 = prevEnd;
+    newRec->startIndex = prevEnd;
     return (ScaleformStyledTextRecord*)newRec;  // src: GUESS (low)
 }
 

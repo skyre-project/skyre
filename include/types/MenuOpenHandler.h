@@ -41,7 +41,7 @@ struct MenuOpenHandler : public MenuEventHandler {
 
     // flat union member was: const MenuOpenHandler_vtbl* vtbl;             // classhdr: vtable access
 
-    bool unk10;                               // 10
+    bool canOpenMenus;                        // 10  // src: GUESS (confidence: high) (starts true, saved; false or beast form refuses the tween menu with a message)
     uint8_t unk11;                            // 11  std::uint8_t
     uint16_t unk12;                           // 12  std::uint16_t
     uint32_t unk14;                           // 14  std::uint32_t
@@ -58,7 +58,7 @@ static_assert(offsetof(MenuOpenHandler, _refCount) == 0x08, "MenuOpenHandler lay
 static_assert(offsetof(MenuOpenHandler, registered) == 0x0C, "MenuOpenHandler layout");
 static_assert(offsetof(MenuOpenHandler, unk0D) == 0x0D, "MenuOpenHandler layout");
 static_assert(offsetof(MenuOpenHandler, pad0E) == 0x0E, "MenuOpenHandler layout");
-static_assert(offsetof(MenuOpenHandler, unk10) == 0x10, "MenuOpenHandler layout");
+static_assert(offsetof(MenuOpenHandler, canOpenMenus) == 0x10, "MenuOpenHandler layout");
 static_assert(offsetof(MenuOpenHandler, unk11) == 0x11, "MenuOpenHandler layout");
 static_assert(offsetof(MenuOpenHandler, unk12) == 0x12, "MenuOpenHandler layout");
 static_assert(offsetof(MenuOpenHandler, unk14) == 0x14, "MenuOpenHandler layout");

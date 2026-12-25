@@ -12,12 +12,12 @@
 
 struct CombatChildThreadSlot {
     void* unk00;                              // 00
-    void* unk08;                              // 08
-    int32_t unk10;                            // 10  std::int32_t
+    void* childThread;                        // 08  // src: GUESS (confidence: medium) (stores the thread returned by CreateChildThread)
+    int32_t selectedChildIndex;               // 10  std::int32_t  // src: GUESS (confidence: medium) (holds the SelectChild result; -1 means none and the thread ascends)
     unsigned char _pad_14[0x4];
 };
 
 static_assert(sizeof(CombatChildThreadSlot) == 0x18, "CombatChildThreadSlot layout");
 static_assert(offsetof(CombatChildThreadSlot, unk00) == 0x00, "CombatChildThreadSlot layout");
-static_assert(offsetof(CombatChildThreadSlot, unk08) == 0x08, "CombatChildThreadSlot layout");
-static_assert(offsetof(CombatChildThreadSlot, unk10) == 0x10, "CombatChildThreadSlot layout");
+static_assert(offsetof(CombatChildThreadSlot, childThread) == 0x08, "CombatChildThreadSlot layout");
+static_assert(offsetof(CombatChildThreadSlot, selectedChildIndex) == 0x10, "CombatChildThreadSlot layout");
