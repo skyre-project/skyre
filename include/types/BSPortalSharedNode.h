@@ -151,7 +151,7 @@ static_assert(offsetof(BSPortalSharedNode, flags) == 0xF4, "BSPortalSharedNode l
 static_assert(offsetof(BSPortalSharedNode, userData) == 0xF8, "BSPortalSharedNode layout");
 static_assert(offsetof(BSPortalSharedNode, fadeAmount) == 0x100, "BSPortalSharedNode layout");
 static_assert(offsetof(BSPortalSharedNode, lastUpdatedFrameCounter) == 0x104, "BSPortalSharedNode layout");
-static_assert(offsetof(BSPortalSharedNode, unk108) == 0x108, "BSPortalSharedNode layout");
+static_assert(offsetof(BSPortalSharedNode, lodMode) == 0x108, "BSPortalSharedNode layout");
 static_assert(offsetof(BSPortalSharedNode, flags02) == 0x109, "BSPortalSharedNode layout");
 static_assert(offsetof(BSPortalSharedNode, unk10A) == 0x10A, "BSPortalSharedNode layout");
 static_assert(offsetof(BSPortalSharedNode, pad10C) == 0x10C, "BSPortalSharedNode layout");

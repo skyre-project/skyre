@@ -16,35 +16,35 @@ extern "C" long DAT_14331c620;
 BSNavmeshObstacleUndoData* BSNavmeshObstacleUndoData::DeletingDtor(char flags /* src: GUESS (medium) */) {
     SKD_FN(141250330);
     try {
-        if (this->unkA8.data) {
-            BSTArrayHeapAllocator_Deallocate(&this->unkA8);  // src: GUESS (low)
-            this->unkA8.size = 0;
+        if (this->addedDisabledLinks.data) {
+            BSTArrayHeapAllocator_Deallocate(&this->addedDisabledLinks);  // src: GUESS (low)
+            this->addedDisabledLinks.size = 0;
         }
-        BSTArrayBase_dtor_e0ca0(&this->unkA8.size);
-        BSTArrayHeapAllocator_dtor(&this->unkA8);
+        BSTArrayBase_dtor_e0ca0(&this->addedDisabledLinks.size);
+        BSTArrayHeapAllocator_dtor(&this->addedDisabledLinks);
 
-        if (this->unk90.data) {
-            BSTArrayHeapAllocator_Deallocate(&this->unk90);  // src: GUESS (low)
-            this->unk90.size = 0;
+        if (this->replacedBorderEdges.data) {
+            BSTArrayHeapAllocator_Deallocate(&this->replacedBorderEdges);  // src: GUESS (low)
+            this->replacedBorderEdges.size = 0;
         }
-        BSTArrayBase_dtor_e0ca0(&this->unk90.size);
-        BSTArrayHeapAllocator_dtor(&this->unk90);
+        BSTArrayBase_dtor_e0ca0(&this->replacedBorderEdges.size);
+        BSTArrayHeapAllocator_dtor(&this->replacedBorderEdges);
 
-        sub_1411e9760(&this->unk68[0]);  // src: GUESS (low)
+        sub_1411e9760(&this->savedObstacleMap[0]);  // src: GUESS (low)
 
-        if (this->unk48.data) {
-            BSTArrayHeapAllocator_Deallocate(&this->unk48);  // src: GUESS (low)
-            this->unk48.size = 0;
+        if (this->savedTriangleLinks.data) {
+            BSTArrayHeapAllocator_Deallocate(&this->savedTriangleLinks);  // src: GUESS (low)
+            this->savedTriangleLinks.size = 0;
         }
-        BSTArrayBase_dtor_e0ca0(&this->unk48.size);
-        BSTArrayHeapAllocator_dtor(&this->unk48);
+        BSTArrayBase_dtor_e0ca0(&this->savedTriangleLinks.size);
+        BSTArrayHeapAllocator_dtor(&this->savedTriangleLinks);
 
-        if (this->unk30.data) {
-            BSTArrayHeapAllocator_Deallocate(&this->unk30);  // src: GUESS (low)
-            this->unk30.size = 0;
+        if (this->touchedTriangles.data) {
+            BSTArrayHeapAllocator_Deallocate(&this->touchedTriangles);  // src: GUESS (low)
+            this->touchedTriangles.size = 0;
         }
-        BSTArrayBase_dtor_e0ca0(&this->unk30.size);
-        BSTArrayHeapAllocator_dtor(&this->unk30);
+        BSTArrayBase_dtor_e0ca0(&this->touchedTriangles.size);
+        BSTArrayHeapAllocator_dtor(&this->touchedTriangles);
 
         BSNavmeshObstacleData* refHolder = this->navmeshObstacleData;  // src: GUESS (medium) (refcounted object released at +0x18)
         if (refHolder && _InterlockedExchangeAdd((volatile long*)refHolder + 2, -1) == 1)

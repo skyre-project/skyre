@@ -332,7 +332,7 @@ bool CombatPathingRequestMultiGoal::StartSearch(AStarSearch* apSearch /* name sr
             count = 0;
         }
         state->nodeMapFree = count;
-        state->unk54 = count;
+        state->nodeMapGood = count;
         memset(reinterpret_cast<char*>(state) + 0x78, 0, 0xA0);
         state->bestNodeSoFar = 0;
         state->lastSearchedNode = 0;

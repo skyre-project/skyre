@@ -156,9 +156,9 @@ extern "C" MistMenu* sub_140965710(char resetMenu /* src: GUESS (medium) */) {
 
     MistMenu* retval = MistMenu_pMenu;  // src: GUESS (medium)
     if (MistMenu_pMenu) {
-        MistMenu_pMenu->unkA0 = 1.1754944e-38f;
+        MistMenu_pMenu->fadeOutTimer = 1.1754944e-38f;
         retval = MistMenu_pMenu;
-        MistMenu_pMenu->unkA4 = 1.1754944e-38f;
+        MistMenu_pMenu->logoFadeTimer = 1.1754944e-38f;
     }
     return retval;
 }

@@ -1179,16 +1179,16 @@ float* TESObjectREFR::GetMultiBoundHalfExtent() {
     BGSPrimitiveBox* primitive = ExtraDataList_GetPrimitive(&this->extraList);  // src: GUESS (medium) (result of GetPrimitive)
     if (primitive) {
         if (placement) {
-            float y = primitive->unk10;  // src: GUESS (high)
-            float z = primitive->unk14;  // src: GUESS (high)
-            if (primitive->unk0C != placement->unk10 || y != placement->unk14 ||
+            float y = primitive->halfExtentY;  // src: GUESS (high)
+            float z = primitive->halfExtentZ;  // src: GUESS (high)
+            if (primitive->halfExtentX != placement->unk10 || y != placement->unk14 ||
                 z != placement->unk18) {
-                placement->unk10 = primitive->unk0C;
+                placement->unk10 = primitive->halfExtentX;
                 placement->unk14 = y;
                 placement->unk18 = z;
             }
         }
-        return &primitive->unk0C;
+        return &primitive->halfExtentX;
     }
     float* fallbackPos = &placement->unk10;  // src: GUESS (high)
     if (placement == 0) fallbackPos = (float*)MultiBoundMarkerData_DefHalfExtents;

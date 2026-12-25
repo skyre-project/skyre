@@ -54,8 +54,8 @@ inner:
     if (NiCollisionData_GetWorldTriangle()) {
         if (NiCollisionData_GetWorldTriangle()) {
             TriTriContext_ctor(scratch, pairLocalA, ((Struct_140f24be0_listA*)listA)->unk24, pairLocalB, ((Struct_140f24be0_listA*)listB)->unk24);
-            if (sub_140f274e0(scratch, tolerance, &outSlots->unk20, &outSlots->unk24, flag,
-                              &outSlots->unk30, &outSlots->unk3C))
+            if (sub_140f274e0(scratch, tolerance, &outSlots->collisionTime, &outSlots->contactPoint, flag,
+                              &outSlots->normalA, &outSlots->normalB))
                 goto found;
         }
     }
@@ -74,8 +74,8 @@ next_outer:
 
 found:
     // Publish the matched pair's locals into the out-slots before the both-orders test.
-    outSlots->unk48 = (__int64)pairLocalA;
-    outSlots->unk50 = (__int64)pairLocalB;
+    outSlots->triangleA = (__int64)pairLocalA;
+    outSlots->triangleB = (__int64)pairLocalB;
     *outFound = 1;
     r = NiCollisionData_FindCollisionProcessing(listA, outSlots, listA->unk30, listB->unk30);
     if (r != 1) {

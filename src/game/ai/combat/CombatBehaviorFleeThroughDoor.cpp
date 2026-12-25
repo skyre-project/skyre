@@ -178,11 +178,11 @@ void CombatBehaviorFleeThroughDoor::Enter() {
     CombatThreadContext* ctl = (CombatThreadContext*)((Struct_14089fa20_unk158*)(((Struct_14089fa20_ptr_tls6a0*)ptr_tls6a0)->unk158))->unk20;  // src: GUESS (medium) combat controller
     Actor* attacker;  // src: GUESS (high) attacker reference
     unsigned h;
-    if (ctl->unkC8) {
-        attacker = (Actor*)ctl->unkD0;
+    if (ctl->useActorPointers) {
+        attacker = (Actor*)ctl->actor;
         h = 0;
     } else {
-        h = ctl->unk28;
+        h = ctl->actorHandle;
         attacker = 0;
     }
     Actor* attackerRef = 0;  // src: GUESS (medium) resolved from handle
@@ -193,11 +193,11 @@ void CombatBehaviorFleeThroughDoor::Enter() {
     ctl = (CombatThreadContext*)((Struct_14089fa20_unk158*)(((Struct_14089fa20_ptr_tls6a0*)ptr_tls6a0)->unk158))->unk20;
     TESObjectREFR* target;  // src: GUESS (high) target reference
     unsigned h2;
-    if (ctl->unkC8) {
-        target = (TESObjectREFR*)ctl->unkD8;
+    if (ctl->useActorPointers) {
+        target = (TESObjectREFR*)ctl->target;
         h2 = 0;
     } else {
-        h2 = ctl->unk2C;
+        h2 = ctl->targetHandle;
         target = 0;
     }
     TESObjectREFR* targetRef = 0;  // src: GUESS (medium) resolved from handle

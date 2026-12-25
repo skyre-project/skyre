@@ -1093,7 +1093,7 @@ long long Actor::SetCart(int* id /* src: GUESS (medium) */) {
     TESObjectREFR* self /* src: GUESS (high) */ = this;
     Actor* const actor = (Actor*)self;  // src: GUESS (medium)
     int idValue = *id;  // src: GUESS (medium)
-    actor->unk1F0 = idValue;
+    actor->cartHandle = idValue;
     // Matching the current default id: clear the AI state and refresh the 3D.
     if (idValue == BSUntypedPointerHandle_16_10_hNull) {
         ActorStateManger_SetSitSleepState(actor, 0);

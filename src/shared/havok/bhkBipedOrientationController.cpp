@@ -37,7 +37,7 @@ void bhkBipedOrientationController::SetClampedBlendValue(bhkCharacterController*
         clamped = base->radius;  // fall back to the default at 0x290
     if (clamped != base->destRadius) {
         if ((int)base->sizedShapeType == 2) {
-            base->sizedShapeType = base->unk278;
+            base->sizedShapeType = base->currentShapeIndex;
             bhkCharacterController_SetShapeType(self, 0);  // reset state when leaving mode 2
         }
         base->destRadius = clamped;

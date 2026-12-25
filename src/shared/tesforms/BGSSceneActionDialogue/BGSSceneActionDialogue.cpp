@@ -395,7 +395,7 @@ char BGSSceneActionDialogue::UpdateAction(BGSScene* apParentScene /* name src: F
         }
         targetRef = 0;
         BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&targetHandle, (char**)&targetRef);
-        if (targetRef && (*(unsigned char*)&actor->unk27C & 7) == 7 && actor->CanHeadTrack(targetRef, 0) &&
+        if (targetRef && (*(unsigned char*)&actor->visibilityFlags & 7) == 7 && actor->CanHeadTrack(targetRef, 0) &&
             this->FacesTarget())
             advance = Actor_CalculateIsFacingActor(actor, (char*)targetRef);
         unsigned char stateFlag = this->FacesTarget();  // src: GUESS (low)

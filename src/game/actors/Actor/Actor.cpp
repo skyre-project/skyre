@@ -6652,7 +6652,7 @@ char Actor::InitCharacterPhysics() {
         v44 = v61;
     }
 
-    if (v70 && v70->unkC6E0 > 0)
+    if (v70 && v70->addBatchDepth > 0)
         v8->flags |= 0x400000u;
 
     char v45 = this->ShouldBeRagdolled();
@@ -7096,7 +7096,7 @@ void Actor::Set3D(NiAVObject* object /* src: GUESS (high) */, bool queue3DTasks 
         }
     }
 
-    unsigned int handle = this->unk1F0;  // src: GUESS (medium)
+    unsigned int handle = this->cartHandle;  // src: GUESS (medium)
     unsigned int low = handle & 0xFFFFF;  // src: GUESS (low)
     Struct_1406715d0_entry* entry = (Struct_1406715d0_entry*)&BSPointerHandleManager_5_HandleEntries[4 * low];  // src: GUESS (low)
     unsigned int bits = entry->unk00;  // src: GUESS (low)
@@ -7104,7 +7104,7 @@ void Actor::Set3D(NiAVObject* object /* src: GUESS (high) */, bool queue3DTasks 
         unsigned int* obj = (unsigned int*)entry->unk08;  // src: GUESS (low)
         if ((obj[2] >> 11) == low) {
             if (this->Get3D2()) {
-                int h = this->unk1F0;  // src: GUESS (low)
+                int h = this->cartHandle;  // src: GUESS (low)
                 sub_140304cf0(this, &h, 0);
                 if (((char*)this) != (char*)g_pPlayer) {
                     NiAVObject* node = this->Get3D2();  // src: GUESS (medium)
@@ -7546,7 +7546,7 @@ __forceinline void LeaveConversation(Actor* actor, TESTopicInfo* greeting, bool 
     actor->boolBits &= ~kForceGreetingPlayer;
     if (HasStoppedSpeaking(actor)) {
         BGSScene* scene = actor->GetCurrentScene();
-        if (scene && scene->unkB2)
+        if (scene && scene->isPaused)
             BGSScene_EvaluateOutsideActorAction((Actor*)scene, actor, 2, true);
     }
 }
@@ -7761,7 +7761,7 @@ long long Actor::SetCurrentScene_140674b90(BGSScene* scene /* src: GUESS (high) 
         }
         if ((this->boolBits >> 3) & 1) {
             currentScene = this->GetCurrentScene();
-            if (currentScene->unkB5)
+            if (currentScene->isRandomScene)
                 this->EndDialogue();
         }
         this->boolBits &= ~8u;
@@ -10073,7 +10073,7 @@ void Actor::MoveHavok() {
   if (!world) return;
 
   if (needsRebind || (rootChanged && currentWorld != (char*)world)) {
-    int guardCount = world->unkC6E0;  // src: GUESS (low) (refcount guard at +0xc6e0)
+    int guardCount = world->addBatchDepth;  // src: GUESS (low) (refcount guard at +0xc6e0)
     if (!guardCount) bhkWorld_IncRefCount((char*)world);
     ((void (*)(char*, char*, long long, long long, unsigned, char))(*(const bhkWorld_vtbl**)(world))->AddObjects)((char*)world, (char*)objectRef, 1, 0, proxyTag, 0);
     if (!guardCount) world->DecRefCount(0);
@@ -10309,11 +10309,11 @@ void Actor::InitiateFlee(TESObjectREFR* fleeRef /* src: GUESS (high) */, bool ru
         this->currentProcess->SavePackageToExtraData(this);
     }
 
-    ((*(bool*)&pkg->unk113[0])) = knows;
+    ((*(bool*)&pkg->knowsFleeTarget[0])) = knows;
     pkg->procedureType = 0x11;
     pkg->unk112[0] = 0;
     (*(unsigned int*)&pkg->unk104) = 0;  // src: GUESS (confidence: medium) (read off the code: member unk104 (a 4-byte uint8_t array member of FleePackage, written as unsigned)
-    ((*(bool*)&pkg->unk111)) = combatMode;
+    ((*(bool*)&pkg->isCombatMode)) = combatMode;
     if (combatMode) {
         pkg->packData.packFlags &= 0xF9FFFFFF;
     }
@@ -11608,7 +11608,7 @@ void* Actor::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (high) */) {
     out.Value(this->checkMyDeadBodyTimer);
     out.Value(this->actionValue);
     out.Value(this->timerOnAction);
-    out.Value(this->unk124);
+    out.Value(this->headTrackNewTargetTimer);
     out.Value(this->emotionType);
     out.Value(this->emotionValue);
     out.Value(this->criticalStage);
@@ -11618,7 +11618,7 @@ void* Actor::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (high) */) {
     out.Value(weight);
     out.Killer(this->myKiller);
     ActorState_SaveGame((char*)&static_cast<ActorState&>(*this), (char*)buf);
-    out.Reference(this->unk1F0);
+    out.Reference(this->cartHandle);
 
     CasterVisitor casters(this, buf);
     casters.VisitAll();  // finds out which are in use
@@ -11703,7 +11703,7 @@ void Actor::LoadGame(BGSLoadFormBuffer* a2__p) {
   a2->LoadDataEndian(&this->checkMyDeadBodyTimer, 4);
   a2->LoadDataEndian(&this->actionValue, 4);
   a2->LoadDataEndian(&this->timerOnAction, 4);
-  a2->LoadDataEndian(&this->unk124, 4);
+  a2->LoadDataEndian(&this->headTrackNewTargetTimer, 4);
   a2->LoadDataEndian(&this->emotionType, 4);
   a2->LoadDataEndian(&this->emotionValue, 4);
   a2->LoadDataEndian(&this->criticalStage, 4);
@@ -11747,7 +11747,7 @@ void Actor::LoadGame(BGSLoadFormBuffer* a2__p) {
     } else {
       v16 = BSUntypedPointerHandle_16_10_hNull;
     }
-    this->unk1F0 = v16;
+    this->cartHandle = v16;
   }
   char v74 = 0;
   a2->LoadDataEndian(&v74, 1);
@@ -12055,7 +12055,7 @@ void Actor::Revert(BGSLoadFormBuffer* buf__p /* src: GUESS (medium) */) {
     *(unsigned int*)&this->lastUpdate = 0;
     *(unsigned int*)&this->checkMyDeadBodyTimer = 0;
     *(unsigned long long*)&this->actionValue = 0;
-    this->unk124 = 0;
+    this->headTrackNewTargetTimer = 0;
     *(unsigned long long*)&this->emotionType = 0;
     this->myKiller = (BSUntypedPointerHandle_16_10_hNull);
     this->dialogueItemTarget = 0;
@@ -12063,7 +12063,7 @@ void Actor::Revert(BGSLoadFormBuffer* buf__p /* src: GUESS (medium) */) {
     this->selectedPower = nullptr;
     this->exclusiveBranch = nullptr;
     this->unk27B &= 0xFAu;
-    this->unk1F0 = (BSUntypedPointerHandle_16_10_hNull);
+    this->cartHandle = (BSUntypedPointerHandle_16_10_hNull);
 
     if (((buf->oldChangeFlags >> 10) & 1) != 0 && (this->actorState1.lifeState & 0x1E00000u) != 0) {
         this->ClearDeathState();
@@ -12583,12 +12583,12 @@ __forceinline void FinishResponse(DialogueItem* item) {
 
 __forceinline void EndTalkWithPlayer(Actor* actor) {
     MenuTopicManager* const& topics = *(MenuTopicManager* const*)&MenuTopicManager_pInstance;
-    if (!topics->unkB9) {
+    if (!topics->skipNextVoiceAdvance) {
         topics->waitingToAdvance = true;
         sub_1405efdf0(MenuTopicManager_pInstance, 0);
     }
     SubtitleManager_HideSubtitle((long long)SubtitleManager_pInstance, actor);
-    topics->unkB9 = false;
+    topics->skipNextVoiceAdvance = false;
     const CurrentItem current(actor);
     if (current.item) {
         FinishResponse(current.item);
@@ -13701,7 +13701,7 @@ void Actor::ModifyMovementData(void* arg3 /* src: GUESS (low) */, float* out /* 
     if (process) {
         bhkCharacterController* procData = AIProcess_GetCharController(process);  // src: GUESS (medium) (result of helper call on process)
         if (procData) {
-            if (procData->unk31D) {
+            if (procData->stopsOnTargetContact) {
                 if (procData->numCollisions) {
                     // Constant direction/offset written only when both flags are set.
                     out[0] = NiPoint3_ZERO;
@@ -14345,9 +14345,9 @@ char Actor::DoMakeDefaultMovementParameters(void** slot /* src: GUESS (medium) *
         __m128i initVec = _mm_loadu_si128((const __m128i*)g_Actor_DoMakeDefaultMovementParameters_vector);  // src: GUESS (medium) default vector
         float initScalar = *(float*)g_Actor_DoMakeDefaultMovementParameters_float;  // src: GUESS (medium) default scalar
         params->_refCount = 0;
-        _mm_storeu_si128((__m128i*)&params->unk10, initVec);
+        _mm_storeu_si128((__m128i*)&params->maxSpeed, initVec);
         *(void**)params = MovementParameters_vftable;
-        params->unk20 = initScalar;
+        params->angleAcceleration = initScalar;
     }
     void* oldParams = *slot;  // src: GUESS (medium) previously held pointer
     if (params != oldParams) {
@@ -14713,7 +14713,7 @@ done:
     havokPos[2] = this->data.location.z * 0.0142875f;
     havokPos[3] = 0.0f;
     outData->SetPositionImpl(havokPos);
-    *(float*)&outData->unk28 = this->GetAcrobatics();
+    *(float*)&outData->acrobatics = this->GetAcrobatics();
     BGSKeyword* keyword = 0;  // src: GUESS (medium)
     ((Struct_1406bdb10_outData*)outData)->unk5C = ((char*)this) != ((char*)TESObjectREFR_pPlayerRefr);
     Struct_1406acb90_defaultObjMgr* objManager = (Struct_1406acb90_defaultObjMgr*)BGSDefaultObjectManager_func();  // src: GUESS (high)
@@ -14725,7 +14725,7 @@ done:
         scale = this->GetScale();
     else
         scale = 1.0f;
-    *(float*)&outData->unk54 = scale;
+    *(float*)&outData->scale = scale;
     bool keywordAndChild = hasKeyword && this->IsChild();  // src: GUESS (low)
     outData->unkA4 = keywordAndChild;
     if (race) {
@@ -14759,7 +14759,7 @@ done:
 // Lookup-table validated cached float at a1+0x200; recomputes via callbacks when negative.
 float Actor::GetEquippedWeight() {
     SKD_FN(1406bdda0);
-    unsigned cacheKey = this->unk1F0;  // src: GUESS (low)
+    unsigned cacheKey = this->cartHandle;  // src: GUESS (low)
     unsigned cacheIndex = cacheKey & 0xfffff;  // src: GUESS (medium)
     Struct_1406bdda0_handleEntry* cacheEntry = ARRAY_ELEMENT(Struct_1406bdda0_handleEntry, BSPointerHandleManager_5_HandleEntries, cacheIndex);  // src: GUESS (medium) handle-table entry (0x10 bytes; byte-offset form keeps retail's address order)
     if ((cacheEntry->unk00 & 0x4000000) && !((cacheKey ^ cacheEntry->unk00) & 0x3f00000) &&
@@ -17594,7 +17594,7 @@ __forceinline void FindVictimOfBow(Actor* archer, TESObjectWEAP* weapon, const C
         return;
     const float kDrawnFar = 0.8f;
     PlayerCharacter* player = g_pPlayer;
-    const float drawTime = sub_140762090(&static_cast<PlayerCharacter*>(archer)->unkBB0);
+    const float drawTime = sub_140762090(&static_cast<PlayerCharacter*>(archer)->bowDrawTimers);
     const float speed = CombatFormulas_CalcWeaponAnimationSpeed(player, weapon, false);
     if (!(CombatFormulas_CalcArrowPower(drawTime, speed) >= kDrawnFar) && weapon->weaponData.animationType == kBow)
         return;

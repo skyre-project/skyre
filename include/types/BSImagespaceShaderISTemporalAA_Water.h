@@ -86,5 +86,5 @@ static_assert(offsetof(BSImagespaceShaderISTemporalAA_Water, psConstantNames) ==
 static_assert(offsetof(BSImagespaceShaderISTemporalAA_Water, samplerNames) == 0x168, "BSImagespaceShaderISTemporalAA_Water layout");
 static_assert(offsetof(BSImagespaceShaderISTemporalAA_Water, uavNames) == 0x180, "BSImagespaceShaderISTemporalAA_Water layout");
 static_assert(offsetof(BSImagespaceShaderISTemporalAA_Water, computeShader) == 0x198, "BSImagespaceShaderISTemporalAA_Water layout");
-static_assert(offsetof(BSImagespaceShaderISTemporalAA_Water, unk1A0) == 0x1A0, "BSImagespaceShaderISTemporalAA_Water layout");
+static_assert(offsetof(BSImagespaceShaderISTemporalAA_Water, skipsGeometrySetup) == 0x1A0, "BSImagespaceShaderISTemporalAA_Water layout");
 static_assert(offsetof(BSImagespaceShaderISTemporalAA_Water, isComputeShader) == 0x1A1, "BSImagespaceShaderISTemporalAA_Water layout");

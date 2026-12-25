@@ -448,7 +448,7 @@ unsigned int bhkConstraint::ProcessEntityB(bhkWorld* world /* src: GUESS (medium
             }
             char* bodyWorld = (char*)owner->GetWorld1();  // src: GUESS (medium)
             bool sameWorld = bodyWorld == (char*)world->GetWorld1();  // src: GUESS (medium)
-            if (!world->unkC6E0 && !sameWorld) {
+            if (!world->addBatchDepth && !sameWorld) {
                 owner->MoveToWorld(world);
                 if (!owner->GetWorld1() &&
                     ((*(unsigned char*)&owner->world) & 0x30) == 0) {

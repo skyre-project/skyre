@@ -64,20 +64,20 @@ struct TeleportDoorSearch : public AStarSearch {
 
 static_assert(sizeof(TeleportDoorSearch) == 0x1E0, "TeleportDoorSearch layout");
 static_assert(offsetof(TeleportDoorSearch, nodeHeap) == 0x08, "TeleportDoorSearch layout");
-static_assert(offsetof(TeleportDoorSearch, unk10) == 0x10, "TeleportDoorSearch layout");
-static_assert(offsetof(TeleportDoorSearch, unk18) == 0x18, "TeleportDoorSearch layout");
-static_assert(offsetof(TeleportDoorSearch, unk20) == 0x20, "TeleportDoorSearch layout");
-static_assert(offsetof(TeleportDoorSearch, unk28) == 0x28, "TeleportDoorSearch layout");
-static_assert(offsetof(TeleportDoorSearch, unk30) == 0x30, "TeleportDoorSearch layout");
-static_assert(offsetof(TeleportDoorSearch, unk38) == 0x38, "TeleportDoorSearch layout");
+static_assert(offsetof(TeleportDoorSearch, nodePageTailLink) == 0x10, "TeleportDoorSearch layout");
+static_assert(offsetof(TeleportDoorSearch, currentNodePage) == 0x18, "TeleportDoorSearch layout");
+static_assert(offsetof(TeleportDoorSearch, freeNodePages) == 0x20, "TeleportDoorSearch layout");
+static_assert(offsetof(TeleportDoorSearch, nextNodeSlot) == 0x28, "TeleportDoorSearch layout");
+static_assert(offsetof(TeleportDoorSearch, oldestNodeSlot) == 0x30, "TeleportDoorSearch layout");
+static_assert(offsetof(TeleportDoorSearch, allocatedNodeCount) == 0x38, "TeleportDoorSearch layout");
 static_assert(offsetof(TeleportDoorSearch, unk40) == 0x40, "TeleportDoorSearch layout");
 static_assert(offsetof(TeleportDoorSearch, nodeMapCapacity) == 0x4C, "TeleportDoorSearch layout");
 static_assert(offsetof(TeleportDoorSearch, nodeMapFree) == 0x50, "TeleportDoorSearch layout");
-static_assert(offsetof(TeleportDoorSearch, unk54) == 0x54, "TeleportDoorSearch layout");
+static_assert(offsetof(TeleportDoorSearch, nodeMapGood) == 0x54, "TeleportDoorSearch layout");
 static_assert(offsetof(TeleportDoorSearch, nodeMapSentinel) == 0x58, "TeleportDoorSearch layout");
 static_assert(offsetof(TeleportDoorSearch, nodeMapEntries) == 0x68, "TeleportDoorSearch layout");
 static_assert(offsetof(TeleportDoorSearch, searchQueueMaxFitness) == 0x70, "TeleportDoorSearch layout");
-static_assert(offsetof(TeleportDoorSearch, unk78) == 0x78, "TeleportDoorSearch layout");
+static_assert(offsetof(TeleportDoorSearch, openNodeBuckets) == 0x78, "TeleportDoorSearch layout");
 static_assert(offsetof(TeleportDoorSearch, unk110) == 0x110, "TeleportDoorSearch layout");
 static_assert(offsetof(TeleportDoorSearch, bestNodeSoFar) == 0x118, "TeleportDoorSearch layout");
 static_assert(offsetof(TeleportDoorSearch, lastSearchedNode) == 0x120, "TeleportDoorSearch layout");
@@ -86,7 +86,7 @@ static_assert(offsetof(TeleportDoorSearch, connectedNodesCapacity) == 0x130, "Te
 static_assert(offsetof(TeleportDoorSearch, connectedNodesData) == 0x138, "TeleportDoorSearch layout");
 static_assert(offsetof(TeleportDoorSearch, connectedNodesSize) == 0x140, "TeleportDoorSearch layout");
 static_assert(offsetof(TeleportDoorSearch, isRunningInTasklet) == 0x148, "TeleportDoorSearch layout");
-static_assert(offsetof(TeleportDoorSearch, unk150) == 0x150, "TeleportDoorSearch layout");
+static_assert(offsetof(TeleportDoorSearch, connectedNodesCount) == 0x150, "TeleportDoorSearch layout");
 static_assert(offsetof(TeleportDoorSearch, unk158) == 0x158, "TeleportDoorSearch layout");
 static_assert(offsetof(TeleportDoorSearch, cell) == 0x160, "TeleportDoorSearch layout");
 static_assert(offsetof(TeleportDoorSearch, unk168) == 0x168, "TeleportDoorSearch layout");

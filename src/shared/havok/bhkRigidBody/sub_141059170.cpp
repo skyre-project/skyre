@@ -6,9 +6,9 @@
 extern "C" void BSTArray_RemoveRange_5cac0(void*, unsigned int, unsigned int);  // 14105cac0: BSTArray_RemoveRange
 extern "C" void sub_141059170(bhkRigidBody* self /* src: GUESS (high) */, s64 value /* src: GUESS (medium) */) {
     TagScope t(0x33);
-    char* arr = (char*)&self->unk28;  // src: GUESS (high) array header lives at self+0x28
+    char* arr = (char*)&self->constraints;  // src: GUESS (high) array header lives at self+0x28
     unsigned idx = 0xFFFFFFFFu;  // src: GUESS (medium)
-    unsigned n = self->unk28.size;  // element count, no header member
+    unsigned n = self->constraints.size;  // element count, no header member
     if (n != 0) {
         for (unsigned i = 0; i < n; i++) {  // src: GUESS (high)
             if (idx != 0xFFFFFFFFu) break;

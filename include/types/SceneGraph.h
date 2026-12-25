@@ -158,7 +158,7 @@ static_assert(offsetof(SceneGraph, flags) == 0xF4, "SceneGraph layout");
 static_assert(offsetof(SceneGraph, userData) == 0xF8, "SceneGraph layout");
 static_assert(offsetof(SceneGraph, fadeAmount) == 0x100, "SceneGraph layout");
 static_assert(offsetof(SceneGraph, lastUpdatedFrameCounter) == 0x104, "SceneGraph layout");
-static_assert(offsetof(SceneGraph, unk108) == 0x108, "SceneGraph layout");
+static_assert(offsetof(SceneGraph, lodMode) == 0x108, "SceneGraph layout");
 static_assert(offsetof(SceneGraph, flags02) == 0x109, "SceneGraph layout");
 static_assert(offsetof(SceneGraph, unk10A) == 0x10A, "SceneGraph layout");
 static_assert(offsetof(SceneGraph, pad10C) == 0x10C, "SceneGraph layout");

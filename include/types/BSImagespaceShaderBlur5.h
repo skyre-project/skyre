@@ -86,5 +86,5 @@ static_assert(offsetof(BSImagespaceShaderBlur5, psConstantNames) == 0x150, "BSIm
 static_assert(offsetof(BSImagespaceShaderBlur5, samplerNames) == 0x168, "BSImagespaceShaderBlur5 layout");
 static_assert(offsetof(BSImagespaceShaderBlur5, uavNames) == 0x180, "BSImagespaceShaderBlur5 layout");
 static_assert(offsetof(BSImagespaceShaderBlur5, computeShader) == 0x198, "BSImagespaceShaderBlur5 layout");
-static_assert(offsetof(BSImagespaceShaderBlur5, unk1A0) == 0x1A0, "BSImagespaceShaderBlur5 layout");
+static_assert(offsetof(BSImagespaceShaderBlur5, skipsGeometrySetup) == 0x1A0, "BSImagespaceShaderBlur5 layout");
 static_assert(offsetof(BSImagespaceShaderBlur5, isComputeShader) == 0x1A1, "BSImagespaceShaderBlur5 layout");

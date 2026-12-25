@@ -199,7 +199,7 @@ static_assert(offsetof(BSGeometry, flags) == 0xF4, "BSGeometry layout");
 static_assert(offsetof(BSGeometry, userData) == 0xF8, "BSGeometry layout");
 static_assert(offsetof(BSGeometry, fadeAmount) == 0x100, "BSGeometry layout");
 static_assert(offsetof(BSGeometry, lastUpdatedFrameCounter) == 0x104, "BSGeometry layout");
-static_assert(offsetof(BSGeometry, unk108) == 0x108, "BSGeometry layout");
+static_assert(offsetof(BSGeometry, lodMode) == 0x108, "BSGeometry layout");
 static_assert(offsetof(BSGeometry, flags02) == 0x109, "BSGeometry layout");
 static_assert(offsetof(BSGeometry, unk10A) == 0x10A, "BSGeometry layout");
 static_assert(offsetof(BSGeometry, pad10C) == 0x10C, "BSGeometry layout");

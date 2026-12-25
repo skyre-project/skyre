@@ -130,7 +130,7 @@ static_assert(offsetof(BSXAudio2GameSound, soundMessageList) == 0x30, "BSXAudio2
 static_assert(offsetof(BSXAudio2GameSound, resourceID) == 0x40, "BSXAudio2GameSound layout");
 static_assert(offsetof(BSXAudio2GameSound, soundID) == 0x4C, "BSXAudio2GameSound layout");
 static_assert(offsetof(BSXAudio2GameSound, soundType) == 0x50, "BSXAudio2GameSound layout");
-static_assert(offsetof(BSXAudio2GameSound, unk54) == 0x54, "BSXAudio2GameSound layout");
+static_assert(offsetof(BSXAudio2GameSound, sourceID) == 0x54, "BSXAudio2GameSound layout");
 static_assert(offsetof(BSXAudio2GameSound, unk58) == 0x58, "BSXAudio2GameSound layout");
 static_assert(offsetof(BSXAudio2GameSound, flags) == 0x5C, "BSXAudio2GameSound layout");
 static_assert(offsetof(BSXAudio2GameSound, durationMilliseconds) == 0x60, "BSXAudio2GameSound layout");
@@ -141,12 +141,12 @@ static_assert(offsetof(BSXAudio2GameSound, distanceAttenuation) == 0x6A, "BSXAud
 static_assert(offsetof(BSXAudio2GameSound, faderAttenuation) == 0x6C, "BSXAudio2GameSound layout");
 static_assert(offsetof(BSXAudio2GameSound, pad6E) == 0x6E, "BSXAudio2GameSound layout");
 static_assert(offsetof(BSXAudio2GameSound, volume) == 0x70, "BSXAudio2GameSound layout");
-static_assert(offsetof(BSXAudio2GameSound, unk74) == 0x74, "BSXAudio2GameSound layout");
+static_assert(offsetof(BSXAudio2GameSound, maxDistance) == 0x74, "BSXAudio2GameSound layout");
 static_assert(offsetof(BSXAudio2GameSound, unk78) == 0x78, "BSXAudio2GameSound layout");
 static_assert(offsetof(BSXAudio2GameSound, audioBytes) == 0x7C, "BSXAudio2GameSound layout");
 static_assert(offsetof(BSXAudio2GameSound, listenerDistance) == 0x80, "BSXAudio2GameSound layout");
 static_assert(offsetof(BSXAudio2GameSound, unk84) == 0x84, "BSXAudio2GameSound layout");
-static_assert(offsetof(BSXAudio2GameSound, unk88) == 0x88, "BSXAudio2GameSound layout");
+static_assert(offsetof(BSXAudio2GameSound, destroyCallback) == 0x88, "BSXAudio2GameSound layout");
 static_assert(offsetof(BSXAudio2GameSound, unk90) == 0x90, "BSXAudio2GameSound layout");
 static_assert(offsetof(BSXAudio2GameSound, unk98) == 0x98, "BSXAudio2GameSound layout");
 static_assert(offsetof(BSXAudio2GameSound, unkA0) == 0xA0, "BSXAudio2GameSound layout");

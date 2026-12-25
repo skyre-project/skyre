@@ -35,7 +35,7 @@ void EntryDB::DoMergeLoadsFromTo(unsigned targetCount /* src: GUESS (low) */, un
     if (targetCount <= currentCount)
         return;
     Queue* queues = (Queue*)&self->unk130;  // src: GUESS (medium)
-    unsigned idx = this->unk1F0;  // src: GUESS (medium)
+    unsigned idx = this->loadQueueCursor;  // src: GUESS (medium)
     Queue* dst = &queues[idx];  // src: GUESS (medium)
 
     for (unsigned n = targetCount - currentCount; n != 0;) {  // src: GUESS (medium)

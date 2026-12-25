@@ -77,7 +77,7 @@ struct MovementControllerNPC {
 
     uint32_t _refCount;                       // 08  mutable volatile std::uint32_t
     uint32_t unk00C;                          // 0C  std::uint32_t
-    int32_t unk10;                            // 10  std::int32_t
+    int32_t arbiterCapacity;                  // 10  std::int32_t  // src: GUESS (confidence: medium) (capacity word of the small array GetMovementArbiter scans; negative means inline)
     unsigned char _pad_14[0x4];
     uint64_t unk018;                          // 18  std::uint64_t
     uint64_t unk020;                          // 20  std::uint64_t
@@ -128,8 +128,8 @@ struct MovementControllerNPC {
     uint32_t unk180;                          // 180  std::uint32_t
     unsigned char _pad_184[0x4];
     clib::BSTArray<void> unk188;              // 188  BSTArray<void>
-    uint64_t unk1A0;                          // 1A0  std::uint64_t
-    void* unk1A8;                             // 1A8
+    uint64_t animationSetLock;                // 1A0  std::uint64_t  // src: GUESS (confidence: high) (spin lock taken around loading, saving and clearing the animation set)
+    void* animationSet;                       // 1A8  // src: GUESS (confidence: medium) (filled by LoadAnimationSet and passed to SaveAnimationSet)
     MovementMessagePlayIdle* idleMessage;     // 1B0  (retail code: MovementMessagePlayIdle)  // src: FO4_PDB +0x1B0 (old: unk1B0)
     Character* actorPtr;                      // 1B8  // src: FO4_PDB +0x1B8 (old: unk1B8)
     uint32_t movementType;                    // 1C0  std::uint32_t  // src: FO4_PDB +0x1C0 (old: unk1C0)
@@ -197,7 +197,7 @@ struct MovementControllerNPC {
 static_assert(sizeof(MovementControllerNPC) == 0x1D0, "MovementControllerNPC layout");
 static_assert(offsetof(MovementControllerNPC, _refCount) == 0x08, "MovementControllerNPC layout");
 static_assert(offsetof(MovementControllerNPC, unk00C) == 0x0C, "MovementControllerNPC layout");
-static_assert(offsetof(MovementControllerNPC, unk10) == 0x10, "MovementControllerNPC layout");
+static_assert(offsetof(MovementControllerNPC, arbiterCapacity) == 0x10, "MovementControllerNPC layout");
 static_assert(offsetof(MovementControllerNPC, unk018) == 0x18, "MovementControllerNPC layout");
 static_assert(offsetof(MovementControllerNPC, unk020) == 0x20, "MovementControllerNPC layout");
 static_assert(offsetof(MovementControllerNPC, unk28) == 0x28, "MovementControllerNPC layout");
@@ -241,8 +241,8 @@ static_assert(offsetof(MovementControllerNPC, unk170) == 0x170, "MovementControl
 static_assert(offsetof(MovementControllerNPC, unk178) == 0x178, "MovementControllerNPC layout");
 static_assert(offsetof(MovementControllerNPC, unk180) == 0x180, "MovementControllerNPC layout");
 static_assert(offsetof(MovementControllerNPC, unk188) == 0x188, "MovementControllerNPC layout");
-static_assert(offsetof(MovementControllerNPC, unk1A0) == 0x1A0, "MovementControllerNPC layout");
-static_assert(offsetof(MovementControllerNPC, unk1A8) == 0x1A8, "MovementControllerNPC layout");
+static_assert(offsetof(MovementControllerNPC, animationSetLock) == 0x1A0, "MovementControllerNPC layout");
+static_assert(offsetof(MovementControllerNPC, animationSet) == 0x1A8, "MovementControllerNPC layout");
 static_assert(offsetof(MovementControllerNPC, idleMessage) == 0x1B0, "MovementControllerNPC layout");
 static_assert(offsetof(MovementControllerNPC, actorPtr) == 0x1B8, "MovementControllerNPC layout");
 static_assert(offsetof(MovementControllerNPC, movementType) == 0x1C0, "MovementControllerNPC layout");

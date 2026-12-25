@@ -1251,8 +1251,8 @@ void TESObjectWEAP::QueueModelsImpl(Opaque_14028d7f0_payload__p* payload__p /* s
                 ((void* (*)(char*, unsigned, char*))BSQueuedResourceCollectionBase_ctor_c8380)((char*)mem, payload->size, ((Struct_14028d7f0_payload*)payload)->unk10);
                 *(void**)resource = BSQueuedResourceCollection_BSResource_EntryDB_BSModelDB_DBTraits_2_vftable;
                 ((Struct_14028d7f0_resource*)resource)->unk38 = BSQueuedResourceCollection_BSResource_EntryDB_BSModelDB_DBTraits_2_vftable_BSResource_IEntryDB_PostFlushNotify;
-                char* statePtr = (char*)&resource->unk58;  // src: GUESS (low)
-                resource->unk58 = 0x80000000u;
+                char* statePtr = (char*)&resource->entryCapacity;  // src: GUESS (low)
+                resource->entryCapacity = 0x80000000u;
                 BSTArrayBase_ctor((char*)&resource->unk80);
                 *(void**)resource = TESModelDB_TESQueuedHandles_vftable;
                 ((Struct_14028d7f0_resource*)resource)->unk38 = TESModelDB_TESQueuedHandles_vftable_BSResource_IEntryDB_PostFlushNotify;

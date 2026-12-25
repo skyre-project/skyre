@@ -42,7 +42,7 @@ BSImagespaceShaderReflectionBlurHCS* BSImagespaceShaderReflectionBlurHCS::Constr
     imagespace::Add(imagespace::SamplerNames(this), "Image");
     imagespace::Add(imagespace::SamplerNames(this), "Depth");
     imagespace::Add(imagespace::WritableTextureNames(this), "g_OutputBuffer");
-    this->unk1A0 = true;
+    this->skipsGeometrySetup = true;
     this->isComputeShader = true;
     this->BSImagespaceShader::LoadShaders();
     return this;

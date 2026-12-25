@@ -23,11 +23,11 @@ extern "C" long long sub_140ff3b40(BSBoneMap* self /* src: GUESS (medium) */, u6
     unsigned char removed;  // src: GUESS (high) return value, 1 when a node was unlinked
 
     BSCRC32_CRC_8Bytes(&hash, *key);
-    buckets = (Q*)self->unk40;
+    buckets = (Q*)self->entries;
     removed = 0;
     if (!buckets)
         return 0;
-    Q idx = (Q)(self->unk24 - 1u) & (Q)hash;  // src: GUESS (medium) bucket index
+    Q idx = (Q)(self->capacity - 1u) & (Q)hash;  // src: GUESS (medium) bucket index
     node = buckets + 3 * idx;
     if (node[2]) {
         prev = nullptr;
@@ -37,12 +37,12 @@ extern "C" long long sub_140ff3b40(BSBoneMap* self /* src: GUESS (medium) */, u6
                 break;
             prev = node;
             node = *link;
-            if (*link == (Q*)self->unk30)
+            if (*link == (Q*)self->sentinel)
                 return removed;
         }
         next = *link;
         removed = 1;
-        end = (Q*)self->unk30;
+        end = (Q*)self->sentinel;
         if (*link == end) {
             if (prev)
                 prev[2] = (Q)end;
@@ -64,7 +64,7 @@ extern "C" long long sub_140ff3b40(BSBoneMap* self /* src: GUESS (medium) */, u6
             }
             next[2] = 0;
         }
-        ++self->unk28;
+        ++self->freeCount;
     }
     return removed;
 }

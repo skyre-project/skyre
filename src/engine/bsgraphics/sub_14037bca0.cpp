@@ -31,7 +31,7 @@ extern "C" char sub_14037bca0(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, 
         state->unk70 = 0;
         *(uint32_t*)&state->unk74 = 0x3f800000u;
         if (tagBuf[0] == kInt8_109 && tagBuf[1] == kInt8_118 && tagBuf[2] == kInt8_0) {
-            ImageSpaceManager_pInstance->unk64 = 7;
+            ImageSpaceManager_pInstance->debugDisplayTarget = 7;
             return 1;
         }
         s64 i = 0;  // src: GUESS (low) (loop index over tag bytes)
@@ -40,7 +40,7 @@ extern "C" char sub_14037bca0(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, 
             if (c != DAT_1418426c0[i - 1])
                 break;
             if (i == 7) {
-                ImageSpaceManager_pInstance->unk64 = ImageSpaceEffectTemporalAA_GetHistoryTarget();
+                ImageSpaceManager_pInstance->debugDisplayTarget = ImageSpaceEffectTemporalAA_GetHistoryTarget();
                 return 1;
             }
         }
@@ -50,7 +50,7 @@ extern "C" char sub_14037bca0(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, 
             if (c != str_smask[j - 1])
                 break;
             if (j == 6) {
-                ImageSpaceManager_pInstance->unk64 = 0x12;
+                ImageSpaceManager_pInstance->debugDisplayTarget = 0x12;
                 return 1;
             }
         }
@@ -59,7 +59,7 @@ extern "C" char sub_14037bca0(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, 
             if (p->unk08) {
                 p->unk08 = 0;
             }
-            ImageSpaceManager_pInstance->unk64 = -1;
+            ImageSpaceManager_pInstance->debugDisplayTarget = -1;
         }
     }
     return 1;

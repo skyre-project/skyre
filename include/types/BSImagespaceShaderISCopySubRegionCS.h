@@ -86,5 +86,5 @@ static_assert(offsetof(BSImagespaceShaderISCopySubRegionCS, psConstantNames) == 
 static_assert(offsetof(BSImagespaceShaderISCopySubRegionCS, samplerNames) == 0x168, "BSImagespaceShaderISCopySubRegionCS layout");
 static_assert(offsetof(BSImagespaceShaderISCopySubRegionCS, uavNames) == 0x180, "BSImagespaceShaderISCopySubRegionCS layout");
 static_assert(offsetof(BSImagespaceShaderISCopySubRegionCS, computeShader) == 0x198, "BSImagespaceShaderISCopySubRegionCS layout");
-static_assert(offsetof(BSImagespaceShaderISCopySubRegionCS, unk1A0) == 0x1A0, "BSImagespaceShaderISCopySubRegionCS layout");
+static_assert(offsetof(BSImagespaceShaderISCopySubRegionCS, skipsGeometrySetup) == 0x1A0, "BSImagespaceShaderISCopySubRegionCS layout");
 static_assert(offsetof(BSImagespaceShaderISCopySubRegionCS, isComputeShader) == 0x1A1, "BSImagespaceShaderISCopySubRegionCS layout");

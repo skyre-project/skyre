@@ -164,7 +164,7 @@ extern "C" void sub_1402065d0(BSQueuedResourceCollectionBase* owner /* src: GUES
 
         ElemPair temp(node, emptyStr);  // src: GUESS (medium)
 
-        Struct_1402065d0_arrBase* arrBase = (Struct_1402065d0_arrBase*)&((BSQueuedResourceCollection*)owner)->unk58;  // src: GUESS (medium)
+        Struct_1402065d0_arrBase* arrBase = (Struct_1402065d0_arrBase*)&((BSQueuedResourceCollection*)owner)->entryCapacity;  // src: GUESS (medium)
         unsigned int idx;  // src: GUESS (medium)
         {
             SmallArrayAllocFunctor alloc(((char*)arrBase));  // src: GUESS (medium)

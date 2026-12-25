@@ -93,7 +93,7 @@ void Explosion::LoadGame(BGSLoadFormBuffer* buf /* src: GUESS (high) */) {
     BGSLoadGameBuffer_LoadDataEndian((BGSLoadGameBuffer*)buf, &this->frameCount, 4, 4);
     BGSLoadGameBuffer_LoadDataEndian((BGSLoadGameBuffer*)buf, &this->hitTime, 4, 4);
     BGSLoadGameBuffer_LoadDataEndian((BGSLoadGameBuffer*)buf, &this->damageMult, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian((BGSLoadGameBuffer*)buf, &this->unk124, 0xC, 4);
+    BGSLoadGameBuffer_LoadDataEndian((BGSLoadGameBuffer*)buf, &this->impactPosition, 0xC, 4);
     BGSLoadGameBuffer_LoadDataEndian((BGSLoadGameBuffer*)buf, &this->negativeVelocity, 0xC, 4);
     BGSLoadGameBuffer_LoadDataEndian((BGSLoadGameBuffer*)buf, &this->damage, 4, 4);
 

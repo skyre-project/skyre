@@ -29,10 +29,10 @@ extern "C" void sub_14019c3a0(Struct_140195980* owner /* src: GUESS (low) */, Qu
     if (ref)
         _InterlockedIncrement((volatile long*)&ref->refCount);
     SynchronizedPriorityQueue* mgr = ctx->unk70;  // src: GUESS (low)
-    unsigned int flags = ref->unk10;  // src: GUESS (low)
-    SynchronizedQueue* slot = (SynchronizedQueue*)((char**)mgr->unk08)[(unsigned char)(flags >> 16)];  // src: GUESS (low)
+    unsigned int flags = ref->taskKey;  // src: GUESS (low)
+    SynchronizedQueue* slot = (SynchronizedQueue*)((char**)mgr->queues)[(unsigned char)(flags >> 16)];  // src: GUESS (low)
     Struct_14019c3a0_lockRec* lockState;  // src: GUESS (low)
-    BSAutoLock_BSSpinLock_ctor(&lockState, &slot->unk34);  // src: GUESS (low)
+    BSAutoLock_BSSpinLock_ctor(&lockState, &slot->queueLock);  // src: GUESS (low)
     void* helper = sub_14019cdb0(slot);  // src: GUESS (low)
     sub_14019d530(helper, (void**)&refPtr);  // src: GUESS (low)
     Struct_14019c3a0_lockRec* lockRec = lockState;  // src: GUESS (low)

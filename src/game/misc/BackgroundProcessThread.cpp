@@ -79,7 +79,7 @@ static __forceinline char scanQueues(long long* q, long long** pres) {
     unsigned long long i = 0;
     if ((int)((Struct_140194e00_a0_2*)q)->unk10 != 0) {
         do {
-            long long lv = ((long long*)*(long long*)&((SynchronizedPriorityQueue*)q)->unk08)[i];
+            long long lv = ((long long*)*(long long*)&((SynchronizedPriorityQueue*)q)->queues)[i];
             unsigned long* lk = 0;
             BSAutoLock_BSSpinLock_ctor(&lk, lv + 0x34);
             long long h = sub_14019cdb0(lv);
@@ -156,8 +156,8 @@ unsigned long long BackgroundProcessThread::ThreadProc_140194e00() {
                             char c = ((IOTask*)res)->Process();
                             if (c != 0) {
                                 _InterlockedExchangeAdd((long*)((long long*)r + 1), 1);
-                                long long* g = *(long long**)&pIOManager->unkE0;
-                                long long lv = ((long long*)((SynchronizedPriorityQueue*)g)->unk08)[((unsigned long long)res->unk10 >> 0x10) & 0xff];
+                                long long* g = *(long long**)&pIOManager->postProcessQueue;
+                                long long lv = ((long long*)((SynchronizedPriorityQueue*)g)->queues)[((unsigned long long)res->unk10 >> 0x10) & 0xff];
                                 unsigned long* lk = 0;
                                 BSAutoLock_BSSpinLock_ctor(&lk, lv + 0x34);
                                 long long h = sub_14019cdb0(lv);

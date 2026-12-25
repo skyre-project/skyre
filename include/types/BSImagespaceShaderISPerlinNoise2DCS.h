@@ -85,5 +85,5 @@ static_assert(offsetof(BSImagespaceShaderISPerlinNoise2DCS, psConstantNames) == 
 static_assert(offsetof(BSImagespaceShaderISPerlinNoise2DCS, samplerNames) == 0x168, "BSImagespaceShaderISPerlinNoise2DCS layout");
 static_assert(offsetof(BSImagespaceShaderISPerlinNoise2DCS, uavNames) == 0x180, "BSImagespaceShaderISPerlinNoise2DCS layout");
 static_assert(offsetof(BSImagespaceShaderISPerlinNoise2DCS, computeShader) == 0x198, "BSImagespaceShaderISPerlinNoise2DCS layout");
-static_assert(offsetof(BSImagespaceShaderISPerlinNoise2DCS, unk1A0) == 0x1A0, "BSImagespaceShaderISPerlinNoise2DCS layout");
+static_assert(offsetof(BSImagespaceShaderISPerlinNoise2DCS, skipsGeometrySetup) == 0x1A0, "BSImagespaceShaderISPerlinNoise2DCS layout");
 static_assert(offsetof(BSImagespaceShaderISPerlinNoise2DCS, isComputeShader) == 0x1A1, "BSImagespaceShaderISPerlinNoise2DCS layout");

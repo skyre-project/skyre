@@ -99,14 +99,14 @@ char basic_filebuf::_Endwrite() {
     char Buffer[32];  // src: GUESS (medium) (converted output bytes)
     char scratch[8];  // src: GUESS (low) (unused output buffer for codecvt)
     char* writeEnd;  // src: GUESS (medium) (end of converted output)
-    if (this->unk68 == 0 || (char)this->unk71 == 0)
+    if (this->codecvtFacet == 0 || (char)this->needsUnshift == 0)
         return 1;
     if (((int (*)(void*, unsigned int))(*(StdStreambuf_vtbl**)this)->overflow)(this, 0xFFFFFFFFu) == -1)  // class: GUESS (confidence: medium) (read, not recorded)
         return 0;
     int status = ((int (*)(void*, void*, char*, char*, char**))import_unshift_codecvt_DDU_Mbstatet_std_QEBAHAEAU_Mbstatet_PEAD1AEAPEAD_Z)(  // src: GUESS (low) (codecvt unshift result code)
-        this->unk68, &this->unk74, Buffer, scratch, &writeEnd);
+        this->codecvtFacet, &this->conversionState, Buffer, scratch, &writeEnd);
     if (status == 0)
-        this->unk71 = 0;
+        this->needsUnshift = 0;
     else if (status != 1)  // src: GUESS (low)
         return status == 3;  // src: GUESS (low)
     if (writeEnd != Buffer) {
@@ -115,14 +115,14 @@ char basic_filebuf::_Endwrite() {
                                  Buffer, 1, count, this->unk80))
             return 0;
     }
-    return (char)this->unk71 == 0;  // src: GUESS (low)
+    return (char)this->needsUnshift == 0;  // src: GUESS (low)
 }
 
 // sub_140a74d40  name: basic_filebuf::basic_filebuf  // src: GUESS (confidence: medium) (Calls streambuf _Init and CRT buffer-pointer query, stores FILE*, called from basic_ifstream ctor)
 // sub_140a74d40: std streambuf-over-FILE ctor (clears flags, _Init, optional _get_stream_buffer_pointers, stores stream).
 long long basic_filebuf::Construct(void* file /* src: GUESS (medium) */, int mode /* src: GUESS (medium) */) {
     SKD_FN(140a74d40);
-    this->unk71 = 0;
+    this->needsUnshift = 0;
     this->unk7C = (mode == 1);  // src: GUESS (low) flag set when mode is 1
     sub_10000000000000159(this);
     if (file) {
@@ -132,15 +132,15 @@ long long basic_filebuf::Construct(void* file /* src: GUESS (medium) */, int mod
         sub_100000000000001cf(file, &Base, &Pointer, &Count);
         this->unk18 = Base;
         this->unk20 = Base;
-        this->unk38 = Pointer;
+        this->getNextPointer = Pointer;
         this->unk40 = Pointer;
-        this->unk50 = Count;
+        this->getCountPointer = Count;
         this->unk58 = Count;
     }
     this->unk80 = file;
     long long r = g_std_basic_ifstream_char_ctor_qword;  // src: GUESS (low) value returned to the caller
-    *(long long*)&this->unk74 = r;
-    this->unk68 = 0;
+    *(long long*)&this->conversionState = r;
+    this->codecvtFacet = 0;
     return r;
 }
 
@@ -153,10 +153,10 @@ char basic_filebuf::imbue(Opaque_140a74f70_loc* loc /* src: GUESS (medium) */) {
     if (always_noconv) {
         // no converter needed: clear the slot and report noconv
         // +0x68 is not a member of the shared basic_filebuf prefix, so it stays a raw offset
-        this->unk68 = 0;
+        this->codecvtFacet = 0;
         return always_noconv;  // src: GUESS (low)
     }
-    this->unk68 = facet;
+    this->codecvtFacet = facet;
     return streambuf_Init(this);
 }
 
@@ -174,9 +174,9 @@ unsigned long long* basic_filebuf::seekpos(Struct_140a75350* out__p, void* seek_
         out->unk00 = 0xFFFFFFFFFFFFFFFFULL;
         result_value = 0;
     } else {
-        *(unsigned long long*)&this->unk74 = seek_args->unk10;
+        *(unsigned long long*)&this->conversionState = seek_args->unk10;
         std_basic_filebuf_char_std_char_traits_char_Reset_back(this);
-        result_value = *(unsigned long long*)&this->unk74;
+        result_value = *(unsigned long long*)&this->conversionState;
         out->unk00 = position;
     }
     out->unk08 = 0;
@@ -205,7 +205,7 @@ long long basic_filebuf::xsputn(char* data /* src: GUESS (medium) */, ptrdiff_t 
     SKD_FN(140a75970);
     long long remaining = count;  // src: GUESS (medium)
     // non-zero field at +0x68 means a custom write path handles everything
-    if (this->unk68)
+    if (this->codecvtFacet)
         return sub_1417c86b8(this, data, count);
     long long avail = sub_1417c8768(this);  // src: GUESS (medium)
     long long chunk = avail;  // src: GUESS (medium)
@@ -236,7 +236,7 @@ long long basic_filebuf::xsgetn(char* dst /* src: GUESS (medium) */, ptrdiff_t c
     SKD_FN(140a75890);
     long long remaining = count;  // src: GUESS (medium)
     // Non-null field at +0x68 means a derived stream handles the read itself
-    if (this->unk68)
+    if (this->codecvtFacet)
         return sub_1417c86b0_xsgetn(this, dst, count);
     long long avail = sub_10000000000000156(this);  // src: GUESS (medium)
     long long chunk = avail;  // src: GUESS (medium)

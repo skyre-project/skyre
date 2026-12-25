@@ -59,7 +59,7 @@ struct BSScaleformMovieLoadTask : public IOTask {
 
 static_assert(sizeof(BSScaleformMovieLoadTask) == 0x80, "BSScaleformMovieLoadTask layout");
 static_assert(offsetof(BSScaleformMovieLoadTask, refCount) == 0x08, "BSScaleformMovieLoadTask layout");
-static_assert(offsetof(BSScaleformMovieLoadTask, unk0C) == 0x0C, "BSScaleformMovieLoadTask layout");
+static_assert(offsetof(BSScaleformMovieLoadTask, taskState) == 0x0C, "BSScaleformMovieLoadTask layout");
 static_assert(offsetof(BSScaleformMovieLoadTask, unk10) == 0x10, "BSScaleformMovieLoadTask layout");
 static_assert(offsetof(BSScaleformMovieLoadTask, unk18) == 0x18, "BSScaleformMovieLoadTask layout");
 static_assert(offsetof(BSScaleformMovieLoadTask, unk20) == 0x20, "BSScaleformMovieLoadTask layout");

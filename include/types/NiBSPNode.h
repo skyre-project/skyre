@@ -165,7 +165,7 @@ static_assert(offsetof(NiBSPNode, flags) == 0xF4, "NiBSPNode layout");
 static_assert(offsetof(NiBSPNode, userData) == 0xF8, "NiBSPNode layout");
 static_assert(offsetof(NiBSPNode, fadeAmount) == 0x100, "NiBSPNode layout");
 static_assert(offsetof(NiBSPNode, lastUpdatedFrameCounter) == 0x104, "NiBSPNode layout");
-static_assert(offsetof(NiBSPNode, unk108) == 0x108, "NiBSPNode layout");
+static_assert(offsetof(NiBSPNode, lodMode) == 0x108, "NiBSPNode layout");
 static_assert(offsetof(NiBSPNode, flags02) == 0x109, "NiBSPNode layout");
 static_assert(offsetof(NiBSPNode, unk10A) == 0x10A, "NiBSPNode layout");
 static_assert(offsetof(NiBSPNode, pad10C) == 0x10C, "NiBSPNode layout");

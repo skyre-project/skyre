@@ -86,5 +86,5 @@ static_assert(offsetof(BSImagespaceShaderRefraction, psConstantNames) == 0x150, 
 static_assert(offsetof(BSImagespaceShaderRefraction, samplerNames) == 0x168, "BSImagespaceShaderRefraction layout");
 static_assert(offsetof(BSImagespaceShaderRefraction, uavNames) == 0x180, "BSImagespaceShaderRefraction layout");
 static_assert(offsetof(BSImagespaceShaderRefraction, computeShader) == 0x198, "BSImagespaceShaderRefraction layout");
-static_assert(offsetof(BSImagespaceShaderRefraction, unk1A0) == 0x1A0, "BSImagespaceShaderRefraction layout");
+static_assert(offsetof(BSImagespaceShaderRefraction, skipsGeometrySetup) == 0x1A0, "BSImagespaceShaderRefraction layout");
 static_assert(offsetof(BSImagespaceShaderRefraction, isComputeShader) == 0x1A1, "BSImagespaceShaderRefraction layout");

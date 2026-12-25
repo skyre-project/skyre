@@ -59,7 +59,7 @@ struct CombatAimController : public CombatAimControllerBase {
     int32_t priority;                         // 34  std::int32_t  // src: FO4_PDB +0x34 (old: unk34)
     int32_t currentPriority;                  // 38  std::int32_t  // src: FO4_PDB +0x38 (old: unk38)
     int32_t ownerID;                          // 3C  std::int32_t  // src: FO4_PDB (confidence: medium) CombatAimController::uiOwnerID (old: flags)
-    float unk40;                              // 40
+    float lastUpdateTime;                     // 40  // src: GUESS (confidence: high) (set to the AI timer, CheckAim updates again only when it is older)
     float combatAimTrackTargetUpdateTime;     // 44  // src: EXE +0x44 (old: unk44)
 
     // ---- class methods (classhdr.py) ----
@@ -89,5 +89,5 @@ static_assert(offsetof(CombatAimController, targetHandle) == 0x30, "CombatAimCon
 static_assert(offsetof(CombatAimController, priority) == 0x34, "CombatAimController layout");
 static_assert(offsetof(CombatAimController, currentPriority) == 0x38, "CombatAimController layout");
 static_assert(offsetof(CombatAimController, ownerID) == 0x3C, "CombatAimController layout");
-static_assert(offsetof(CombatAimController, unk40) == 0x40, "CombatAimController layout");
+static_assert(offsetof(CombatAimController, lastUpdateTime) == 0x40, "CombatAimController layout");
 static_assert(offsetof(CombatAimController, combatAimTrackTargetUpdateTime) == 0x44, "CombatAimController layout");

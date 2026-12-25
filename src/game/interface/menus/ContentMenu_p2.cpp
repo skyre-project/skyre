@@ -42,8 +42,8 @@ void ContentMenu::OnLoginFailed(unsigned int error /* src: GUESS (high) */, int 
         BSString_Set_0d710(&errorName, BSPlatform_BSBethesdaPlatform_GetBNetResultString(error), 0);
     }
 
-    const auto& loginHandler = *(const gfx::PlayerValue*)&this->unk50;  // src: GUESS (medium)
-    const auto& loginScreen = *(const gfx::PlayerValue*)&this->unk68;  // src: GUESS (medium)
+    const auto& loginHandler = *(const gfx::PlayerValue*)&this->eventHandler;  // src: GUESS (medium)
+    const auto& loginScreen = *(const gfx::PlayerValue*)&this->loginScreen;  // src: GUESS (medium)
     movie::Invoke(loginHandler, "BackToLogin");
     movie::Value shownError(BSStringRaw::OrEmpty(errorName.data));  // src: GUESS (high)
     movie::Invoke(loginScreen, "ShowLoginScreen_AfterFailure", &shownError, 1);

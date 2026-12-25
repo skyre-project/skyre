@@ -18,7 +18,7 @@ extern "C" unsigned int sub_140152ad0(BSQueuedResourceCollection* self /* src: G
     size_t offset = 0;  // src: GUESS (low)
     for (unsigned int remaining = count; remaining; --remaining) {  // src: GUESS (medium)
         // inline array at +0x60 when the flag at +0x58 is negative, otherwise a pointer to it
-        char* entries = self->unk58 < 0 ? (char*)&self->unk60 : (char*)self->unk60;  // src: GUESS (medium)
+        char* entries = self->entryCapacity < 0 ? (char*)&self->entryData : (char*)self->entryData;  // src: GUESS (medium)
         Struct_140152ad0_entry* entry = (Struct_140152ad0_entry*)*(char**)(entries + offset);  // src: GUESS (medium)
         unsigned int is_match = 0;  // src: GUESS (medium)
         if (entry)

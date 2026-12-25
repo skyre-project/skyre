@@ -57,20 +57,20 @@ int SkyrimScript__Profiler::MoveEntryAndErase(unsigned long long key /* src: GUE
     int result = 0;  // src: GUESS (medium)
     BSAutoLock_BSSpinLock_ctor(&guard.p, &this->lock);
     BSCRC32_CRC_8Bytes(&bucket, key);
-    char* entries = (char*)this->unk70.entries;  // src: GUESS (medium)
+    char* entries = (char*)this->objectLogs.entries;  // src: GUESS (medium)
     if (entries) {
-        Struct_1409c3f30_entry* entry = &((Struct_1409c3f30_entry*)entries)[(bucket & (unsigned)(this->unk70.capacity - 1))];  // src: GUESS (medium)
+        Struct_1409c3f30_entry* entry = &((Struct_1409c3f30_entry*)entries)[(bucket & (unsigned)(this->objectLogs.capacity - 1))];  // src: GUESS (medium)
         if (entry->unk10 != nullptr) {
             for (;;) {
                 if (entry->unk00 == key) {
                     Opaque_1409c3f30_oldValue* oldValue = (Opaque_1409c3f30_oldValue*)entry->unk08;  // src: GUESS (medium)
                     if (oldValue)
-                        BSTScatterTable_u64_u64_InsertOrAssign_c5050((char*)SCATTER_BODY(&this->unk70), &valueCopy, &oldValue, &discard);
-                    result = BSTHashMap_Remove_c6150(&this->unk70, &keyCopy);
+                        BSTScatterTable_u64_u64_InsertOrAssign_c5050((char*)SCATTER_BODY(&this->objectLogs), &valueCopy, &oldValue, &discard);
+                    result = BSTHashMap_Remove_c6150(&this->objectLogs, &keyCopy);
                     break;
                 }
                 entry = (Struct_1409c3f30_entry*)entry->unk10;
-                if ((char*)entry == (char*)this->unk70.sentinel) break;
+                if ((char*)entry == (char*)this->objectLogs.sentinel) break;
             }
         }
     }

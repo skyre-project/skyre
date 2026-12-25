@@ -463,7 +463,7 @@ void BGSProcedureFollowExecState::ProcessHigh(Struct_1404797c0* ctx, char forceF
                     char* r = (char*)actor->RequestDetectionState((Actor*)(*typeP == 0x3e ? (char*)tgt : 0), 3);
                     if (!r)
                         goto L17ed;
-                    if (((DetectionState*)r)->unk14) {
+                    if (((DetectionState*)r)->hasLOS) {
                         if (!actor->IsMoving())
                             goto L17ed;
                         if (actor->IsStopping())
@@ -845,11 +845,11 @@ void BGSProcedureFollowExecState::ProcessHigh(Struct_1404797c0* ctx, char forceF
                                 float c = Actor_GetNormalizedAcceleration((char*)who);
                                 n->_refCount = 0;
                                 *(char**)n = vtbl_1418cc528;
-                                n->unk10 = spd;
-                                n->unk14 = c;
-                                n->unk18 = b;
-                                n->unk1C = spd;
-                                n->unk20 = a;
+                                n->maxSpeed = spd;
+                                n->acceleration = c;
+                                n->deceleration = b;
+                                n->maxRotationSpeed = spd;
+                                n->angleAcceleration = a;
                             }
                             if (n) {
                                 niAddRef((char*)n);

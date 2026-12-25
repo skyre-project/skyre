@@ -104,7 +104,7 @@ NiObject* BSLODTriShape::CreateClone(void* cloning__p /* src: GUESS (high) */) {
     clone->unk138 = this->unk138;
     clone->unk13C = this->unk13C;
     clone->unk140 = this->unk140;
-    clone->unk108 = this->unk108;
+    clone->unk108 = this->lodMode;
     return (NiObject*)(clone);  // src: GUESS (low)
 }
 
@@ -138,7 +138,7 @@ BSLODTriShape* BSLODTriShape::Construct_140f1b4e0(NiSkinInstance* baseArg /* src
     SKD_FN(140f1b4e0);
     // base ctor is NiTriShape::NiTriShape; it runs before our vtable is installed
     this->Construct_140f18390(baseArg);
-    this->unk108 = 3;
+    this->lodMode = 3;
     (*(void**)this) = BSLODTriShape_vftable;
     this->unk138 = initData[0];
     this->unk13C = initData[1];
@@ -150,7 +150,7 @@ BSLODTriShape* BSLODTriShape::Construct_140f1b4e0(NiSkinInstance* baseArg /* src
 BSLODTriShape* BSLODTriShape::Construct_140f1b540() {
     SKD_FN(140f1b540);
     this->Construct_140f183f0();  // src: GUESS (low)
-    this->unk108 = 3;  // flag byte set after base init
+    this->lodMode = 3;  // flag byte set after base init
     (*(void**)this) = BSLODTriShape_vftable;
     return this;  // src: GUESS (low)
 }

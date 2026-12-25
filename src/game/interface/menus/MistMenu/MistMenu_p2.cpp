@@ -274,7 +274,7 @@ void MistMenu::RotateModel(float angleDelta /* src: GUESS (medium) */) {
         deltaNotPositive = angleDelta <= 0.0f;
         angleDeg = (curAngle + angleDelta) * 57.295776f;
         if (angleDelta < 0.0f) {
-            limit = this->unk108;
+            limit = this->minRotateAngle;
             if (limit > -180.0f) {
                 if (angleDeg >= limit) goto L12;
                 goto L11;
@@ -282,7 +282,7 @@ void MistMenu::RotateModel(float angleDelta /* src: GUESS (medium) */) {
             deltaNotPositive = delta <= 0.0f;
         }
         if (deltaNotPositive) goto L12;
-        limit = this->unk10C;
+        limit = this->maxRotateAngle;
         if (limit >= 180.0f || angleDeg <= limit) goto L12;
     L11:
         delta = limit * 0.017453292f - curAngle;

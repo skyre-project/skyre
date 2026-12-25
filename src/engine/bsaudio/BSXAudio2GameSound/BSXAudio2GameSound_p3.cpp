@@ -74,7 +74,7 @@ struct DtorGuard {
 void BSXAudio2GameSound::SetDescriptor(clib::BSTScatterTable* desc /* src: GUESS (low) */) {
     SKD_FN(140cd2ee0);
     if (this) {
-        this->unk54 = desc->capacity;
+        this->sourceID = desc->capacity;
         this->unk58 = desc->free;
         this->category = (BSISoundCategory*)desc->entries;
         if (desc->sentinel) {
@@ -109,7 +109,7 @@ void BSXAudio2GameSound::SetDescriptor(clib::BSTScatterTable* desc /* src: GUESS
 void BSXAudio2GameSound::UnregisterFromTable(unsigned char notifyListeners /* src: GUESS (medium) */) {
     SKD_FN(140cd32d0);
     unsigned int flagBits = 0;  // src: GUESS (low)
-    unsigned int typeKey = this->unk54;  // src: GUESS (low)
+    unsigned int typeKey = this->sourceID;  // src: GUESS (low)
     unsigned int resIdHi = *(unsigned int*)&this->resourceID.unk08;  // src: GUESS (low)
     unsigned int resIdLo = this->resourceID.dir;  // src: GUESS (low)
     bool found = false;  // src: GUESS (high)

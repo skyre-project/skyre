@@ -2225,7 +2225,7 @@ char Actor::GetLinearVelocity(void* velocity__p /* src: GUESS (high) */) {
     unsigned int* record;  // src: GUESS (medium)
     if (process) {
         bhkCharacterController* resolved = AIProcess_GetCharController(process);  // src: GUESS (medium)
-        record = (unsigned int*)&resolved->unk180;
+        record = (unsigned int*)&resolved->linearVelocity;
         if (resolved)
             goto copy;
     }
@@ -2341,9 +2341,9 @@ void Actor::Update_14067a7e0(float dt) {
                 grp = 0;
             }
         }
-        r15->unk31D = 1;
-        if (grp != r15->unk318) r15->numCollisions = 0;
-        r15->unk318 = grp;
+        r15->stopsOnTargetContact = 1;
+        if (grp != r15->stickyCollisionGroup) r15->numCollisions = 0;
+        r15->stickyCollisionGroup = grp;
         if (rbx) {
             char* o = (char*)&rbx->unk20;
             int old = _InterlockedExchangeAdd((volatile long*)&((Struct_14067a7e0_o_b*)o)->unk08[0], -1);
@@ -2352,7 +2352,7 @@ void Actor::Update_14067a7e0(float dt) {
     }
     goto L2e2;
 L2d1:
-    r15->unk31D = 0;
+    r15->stopsOnTargetContact = 0;
     *(unsigned long long*)&r15->numCollisions = 0;
 L2e2:
     rec = this->currentProcess;
@@ -2365,12 +2365,12 @@ L2e2:
     }
     if (!ref) goto L358;
     if (((unsigned char (*)(char*, int))vf(this, SlotOf(Actor, IsDead)))((char*)this, 0)) goto L358;
-    if (ref->unk21A == 0) goto L358;
+    if (ref->isDead == 0) goto L358;
     ref->ToggleCompositeEffect(0, 0);
     goto L358;
 L33b:
     if (!ref) goto L358;
-    if (ref->unk21A != 0) goto L358;
+    if (ref->isDead != 0) goto L358;
     ref->ToggleCompositeEffect(1, 0);
 L358:
     if (((unsigned char (*)(char*, int))vf(this, SlotOf(Actor, IsDead)))((char*)this, 0)) goto L4af;
@@ -2794,7 +2794,7 @@ L10da:
             if (((void* (*)(char*))vf(o, SlotOf(NiObject, AsNode)))(o)) Actor_ClearPath(this);  // class: GUESS (confidence: medium) (read, not recorded)
         }
         if (ref) {
-            if (ref->unk21A == 0) {
+            if (ref->isDead == 0) {
                 AIProcess* r1 = this->currentProcess;
                 bool skip = false;
                 if (r1) {
@@ -2804,7 +2804,7 @@ L10da:
                 if (!skip) ref->ToggleCompositeEffect(1, 0);
             }
         }
-        if (!flag || !ref || !ref->unk217) TESForm_SetHavokDeath(this, 1);
+        if (!flag || !ref || !ref->hasChanged) TESForm_SetHavokDeath(this, 1);
     }
     goto L121d;
 L11c0:
@@ -3585,7 +3585,7 @@ float Actor::SpeakSoundFunction(char* soundPath /* src: GUESS (low) */, int* sou
     this->boolBits |= 0x10000000u;
     self->SetEmotionType(animFlags);
     this->SetEmotionValue(stateValue);
-    this->unk17C = stateValue;
+    this->speakingEmotionValue = stateValue;
 
     bool flag102 = false;
     bool flag25 = false;
@@ -4024,14 +4024,14 @@ void Actor::UpdateSoundCallBack() {
                 sub_140757da0(0, 1);
             }
             AIProcess_ClearLipAnim(this->currentProcess, this);
-            if (!*(unsigned char*)&(MenuTopicManager_pInstance)->unkB9) {
+            if (!*(unsigned char*)&(MenuTopicManager_pInstance)->skipNextVoiceAdvance) {
                 *(unsigned char*)&(MenuTopicManager_pInstance)->waitingToAdvance = 1;
                 sub_1405efdf0(MenuTopicManager_pInstance, 0);
                 const char* name = this->GetFormEditorID();
                 DebugLog_Printf(str_SAdvancingTheScriptOnCallBackFromVoice, name);
             }
             SubtitleManager_HideSubtitle((__int64)SubtitleManager_pInstance, this);
-            *(unsigned char*)&(MenuTopicManager_pInstance)->unkB9 = 0;
+            *(unsigned char*)&(MenuTopicManager_pInstance)->skipNextVoiceAdvance = 0;
             this->voiceTimer = -1.0f;
             *(unsigned char*)&this->soundCallBackSet = 0xFF;
         }
@@ -4192,7 +4192,7 @@ unsigned int Actor::InitiateDialogue(Actor* target, PackageLocation* loc1, Packa
             DetectionState* v21;
             unsigned v22;
             unsigned v23;
-            if ((v19 && !v19->processLevel && (v20 = (ActorKnowledge*)v19->CreateActorKnowledge(this, target)) != nullptr && (v21 = v20->GetValidDetectionTarget(3)) != nullptr && v21->unk15 != 0) || (!sub_140285a30(this) && (v22 = this->actorState1.lifeState, (v22 & 0x3C000) != 0) && ((v22 & 0x3C000) == 0xC000 || (v22 & 0x3C000) == 0x1C000) && !sub_140285a30(target) && (v23 = target->actorState1.lifeState, (v23 & 0x3C000) != 0) && ((v23 & 0x3C000) == 0xC000 || (v23 & 0x3C000) == 0x1C000))) {
+            if ((v19 && !v19->processLevel && (v20 = (ActorKnowledge*)v19->CreateActorKnowledge(this, target)) != nullptr && (v21 = v20->GetValidDetectionTarget(3)) != nullptr && v21->has360LOS != 0) || (!sub_140285a30(this) && (v22 = this->actorState1.lifeState, (v22 & 0x3C000) != 0) && ((v22 & 0x3C000) == 0xC000 || (v22 & 0x3C000) == 0x1C000) && !sub_140285a30(target) && (v23 = target->actorState1.lifeState, (v23 & 0x3C000) != 0) && ((v23 & 0x3C000) == 0xC000 || (v23 & 0x3C000) == 0x1C000))) {
                 procFlags = iAIMaxSocialDistanceToTriggerEvent;
             }
         }
@@ -5188,7 +5188,7 @@ void Actor::FinishLoadGame(BGSLoadFormBuffer* a2__p) {
                 bhkWorld_SetMotion(root3D, v60, 1, 0, 1);
 
                 if (doAdd) {
-                    uint32_t v68 = world->unkC6E0;
+                    uint32_t v68 = world->addBatchDepth;
                     if (!v68) bhkWorld_IncRefCount((char*)world);
                     ((void (*)(char*, char*, uint32_t, uint8_t, uint32_t, uint8_t))(*(const bhkWorld_vtbl**)(world))->AddObjects)((char*)world, root3D, 1, 1, 0, 0);
                     world->DecRefCount(0);
@@ -5274,7 +5274,7 @@ void Actor::FinishLoadGame(BGSLoadFormBuffer* a2__p) {
         }
     }
 
-    uint32_t h = self_->unk1F0;
+    uint32_t h = self_->cartHandle;
     uint32_t idx = h & 0xFFFFF;
     Struct_14069a5a0_slot* slot = (Struct_14069a5a0_slot*)&BSPointerHandleManager_5_HandleEntries[idx * 4];
     if ((slot->unk00 & 0x4000000) != 0 && (slot->unk00 & 0x3F00000) == (h & 0x3F00000) && (slot->unk08->unk08 >> 11) == idx) {
@@ -5773,7 +5773,7 @@ void Actor::ProcessTracking(float dt) {
         _bittestandset(&e8, 21);
         this->boolBits = e8;
     }
-    if ((this->unk27C & 7) != 7) {
+    if ((this->visibilityFlags & 7) != 7) {
         _bittestandreset(&e8, 21);
         this->boolBits = e8;
     }
@@ -5813,13 +5813,13 @@ void Actor::ProcessTracking(float dt) {
         }
     }
 
-    ((*(float*)&this->unk124)) -= dt;
+    ((*(float*)&this->headTrackNewTargetTimer)) -= dt;
     if (0.0f >= this->updateTargetTimer) {
         ++iHeadTrackingActorUpdateCount;
         this->updateTargetTimer = BSRandom_Float(fUpdateDelaySecondsMin_HeadTracking, fUpdateDelaySecondsMax_HeadTracking);
         if (sub_1406fefa0(this->currentProcess)) {
-            if (0.0f > ((*(float*)&this->unk124))) {
-                this->unk124 = 0;
+            if (0.0f > ((*(float*)&this->headTrackNewTargetTimer))) {
+                this->headTrackNewTargetTimer = 0;
             }
             RefPtr ref45;
             this->GetBestDefaultHeadTrackTarget(&ref45.p);
@@ -5861,7 +5861,7 @@ void Actor::ProcessTracking(float dt) {
                 AIProcess_SetHigh_HeadTrackTargetTimer((char*)this->currentProcess, fAIHoldDefaultHeadTrackTimer);
             }
         LABEL_84:
-            (*(float*)&this->unk124) = BSRandom_Float(fUpdateDelayNewTargetSecondsMin_HeadTracking, fUpdateDelayNewTargetSecondsMax_HeadTracking);
+            (*(float*)&this->headTrackNewTargetTimer) = BSRandom_Float(fUpdateDelayNewTargetSecondsMin_HeadTracking, fUpdateDelayNewTargetSecondsMax_HeadTracking);
             if (v23) {
                 ReleaseRef_1406b3f20((char*)v23);
                 v19 = (Struct_1406b3f20_v19*)ref40.p;

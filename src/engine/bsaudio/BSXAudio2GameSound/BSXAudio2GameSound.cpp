@@ -937,12 +937,12 @@ void BSXAudio2GameSound::UpdateEmitterPosition() {
 
     if (this->Is3DSound() && this->dspSettings.pMatrixCoefficients) {
         const unsigned short kSilence = 10000;
-        const bool isInReach = distance < this->unk74;
+        const bool isInReach = distance < this->maxDistance;
         this->distanceAttenuation = isInReach ? 0 : kSilence;
         BSGameSound_SetVolume((float*)this, this->volume);
         if (isInReach) SetOutput(this);
     } else if (this->Is2DRadiusSound()) {
-        const float farthest = this->unk74, closest = this->unk78;
+        const float farthest = this->maxDistance, closest = this->unk78;
         if (fabsf(farthest - closest) > 1.0f) {
             const float volume = VolumeAt(this, distance, closest, farthest);
             const float decibels = volume == 0.0f ? kFloat_NegMax : log10f(volume) * 20.0f;
@@ -980,7 +980,7 @@ unsigned int BSXAudio2GameSound::Update_140cda120() {
     BSXAudio2DataSrc* d = this->src;  // src: GUESS (high) (source data object)
     if (d && ((d->flags >> 25) & 1)) {
         if ((this->flags >> 1) & 1) {
-            if (*(unsigned short*)*(char**)&d->unk58 == 0x161 && this->tickCount == 0) {
+            if (*(unsigned short*)*(char**)&d->waveFormat == 0x161 && this->tickCount == 0) {
                 unsigned int offsetNow = this->dataOffset;  // src: GUESS (medium) (current data offset)
                 if (offsetNow < d->sourceBytes) {
                     unsigned short idx = this->packetIndex;  // src: GUESS (high) (packet index)

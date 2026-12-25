@@ -513,7 +513,7 @@ void BSFaceGenNiNode::UpdateAllChildrenMorphData(bool a2) {
                             }
 
                             BSFaceGenAnimationData* data = this->animationData;
-                            if (data->unk21A != 0) {
+                            if (data->isDead != 0) {
                                 if (!updated2 && data->modifier3.count > 0) {
                                     float* vals = ((float*)data->modifier3.values);
                                     if (vals[0] > 0.0f) {

@@ -53,7 +53,7 @@ void** BSModelDB__QueuedHandles::Destruct_140fc9870() {
     SKD_FN(140fc9870);
     (*(void**)this) = BSModelDB_QueuedHandles_vftable;
     this->BSQueuedResourceCollection::__vftable_BSResource__IEntryDB__PostFlushNotify_ = BSModelDB_QueuedHandles_vftable_BSResource_IEntryDB_PostFlushNotify;
-    sub_1401afd00(&this->unk58);
+    sub_1401afd00(&this->entryCapacity);
     BSResource_IEntryDB_PostFlushNotify_dtor(&this->__vftable_BSResource__IEntryDB__PostFlushNotify_);
     return (void**)QueuedFile_dtor_c79a0((QueuedFile*)this);
 }
@@ -98,7 +98,7 @@ void BSModelDB__QueuedHandles::GenerateKey() {
     SKD_FN(140fc9d60);
     BSModelDB__QueuedHandles* self = this;
     unsigned long long serialLo = (unsigned short)(_InterlockedExchangeAdd(&IOTask_iStaticCounter, 1) + 1);  // src: GUESS (medium) (low 16 bits from counter 1)
-    unsigned long long oldByte2 = (unsigned char)((long long)(unsigned int)self->unk10 >> 16);  // src: GUESS (medium) (byte 2 of previous id dword)
+    unsigned long long oldByte2 = (unsigned char)((long long)(unsigned int)self->taskKey >> 16);  // src: GUESS (medium) (byte 2 of previous id dword)
     unsigned int serialHi = _InterlockedExchangeAdd(&IOTask_iStaticOffset, 1) + 1;  // src: GUESS (medium) (high 32 bits from counter 2)
-    *(unsigned long long*)&self->unk10 = ((((unsigned long long)serialHi + 0x100000000ULL << 8) + oldByte2) << 16) + serialLo;
+    *(unsigned long long*)&self->taskKey = ((((unsigned long long)serialHi + 0x100000000ULL << 8) + oldByte2) << 16) + serialLo;
 }

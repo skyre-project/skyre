@@ -249,13 +249,13 @@ SkyrimScript__PathingCallbackMgr* SkyrimScript__PathingCallbackMgr::ScriptEventS
     else
         GameScript_PathingCallbackMgr_pInstance = self;
     *(void**)self = SkyrimScript_PathingCallbackMgr_vftable;
-    *(unsigned long long*)&self->unk0C = 0;
-    *(unsigned long long*)&self->unk24 = 0;
+    *(unsigned long long*)&self->callbacksLock = 0;
+    *(unsigned long long*)&self->callbackCapacity = 0;
     this->unk2C = 0;
-    this->unk30 = g_ScriptEventSink_ctor_data;
-    this->unk40 = nullptr;
+    this->callbackSentinel = g_ScriptEventSink_ctor_data;
+    this->callbackEntries = nullptr;
     if (BSPathEventManager_pInstance)
-        sub_1409c2c00((BSTEventSource*)&BSPathEventManager_pInstance->unk10, self);  // src: GUESS (low)
+        sub_1409c2c00((BSTEventSource*)&BSPathEventManager_pInstance->eventSource, self);  // src: GUESS (low)
     return self;  // src: GUESS (low)
 }
 
@@ -265,8 +265,8 @@ SkyrimScript__PathingCallbackMgr* SkyrimScript__PathingCallbackMgr::Destruct_140
     SKD_FN(1409c2ab0);
     (*(void**)this) = SkyrimScript_PathingCallbackMgr_vftable;
     if (BSPathEventManager_pInstance)
-        sub_1409c3070((char*)&BSPathEventManager_pInstance->unk10.data, this);  // src: GUESS (low)
-    sub_1409c2720(&this->unk20[0], EmptyFunction_c2bf0, true);  // src: GUESS (low)
+        sub_1409c3070((char*)&BSPathEventManager_pInstance->eventSource.data, this);  // src: GUESS (low)
+    sub_1409c2720(&this->callbacks[0], EmptyFunction_c2bf0, true);  // src: GUESS (low)
     (*(void**)this) = BSTEventSink_BSPathEvent_vftable;
     GameScript_PathingCallbackMgr_pInstance = nullptr;
     if (flags & 1)
@@ -281,7 +281,7 @@ unsigned char SkyrimScript__PathingCallbackMgr::AddLatent(int recordId /* src: G
     LockGuard guard;  // src: GUESS (medium) BSAutoLock wrapper, see sub_140199fa0
     int recordIdCopy = recordId;  // src: GUESS (low) passed by pointer to sub_1409c2810
     guard.st = -2;
-    BSAutoLock_BSSpinLock_ctor(&guard, &this->unk0C);
+    BSAutoLock_BSSpinLock_ctor(&guard, &this->callbacksLock);
     unsigned char result = 0;  // src: GUESS (medium)
     if (owner) {
         ModuleTlsBlock** tlsBlock = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) TLS block
@@ -300,7 +300,7 @@ unsigned char SkyrimScript__PathingCallbackMgr::AddLatent(int recordId /* src: G
         argObj = owner;
         _InterlockedIncrement((volatile long*)&owner->_refCount);
         char resultFlag;  // src: GUESS (low)
-        result = BSTScatterTable_SetAt_c2810(&this->unk20[0], &recordIdCopy, &argValue, &resultFlag);
+        result = BSTScatterTable_SetAt_c2810(&this->callbacks[0], &recordIdCopy, &argValue, &resultFlag);
         if (argObj && _InterlockedExchangeAdd((volatile long*)((Struct_1409c1d40_argObj*)argObj)->unk08, -1) == 1)
             ((PolymorphicObject*)argObj)->DeletingDtor(1);
         *tlsScope = savedTag;
@@ -312,7 +312,7 @@ unsigned char SkyrimScript__PathingCallbackMgr::AddLatent(int recordId /* src: G
 // Walks a big/little-endian record stream from a2, dispatching each record to sub_1409c2810 under a recursive lock.
 bool SkyrimScript__PathingCallbackMgr::LoadGame(BSMemStorage* stream /* src: GUESS (medium) */) {
     SKD_FN(1409c1f70);
-    LockGuard_1409c1f70 g((char*)&this->unk0C);
+    LockGuard_1409c1f70 g((char*)&this->callbacksLock);
     unsigned int recordCount = 0;  // src: GUESS (medium) number of records in the stream
     unsigned int countRaw;  // src: GUESS (medium) raw count read from the stream
     int readResult = stream->Read(4, &countRaw);  // src: GUESS (low)
@@ -370,7 +370,7 @@ bool SkyrimScript__PathingCallbackMgr::LoadGame(BSMemStorage* stream /* src: GUE
             ok = keyOk;
             if (!keyResult) {
                 char recordPayload;  // src: GUESS (low) unused output slot for the callee
-                ((void (*)(void* self, unsigned int* a, unsigned int* b, void* c))BSTScatterTable_SetAt_c2810)(&this->unk20[0], &recordKind, &dispatchKey, &recordPayload);  // src: GUESS (low)
+                ((void (*)(void* self, unsigned int* a, unsigned int* b, void* c))BSTScatterTable_SetAt_c2810)(&this->callbacks[0], &recordKind, &dispatchKey, &recordPayload);  // src: GUESS (low)
                 refHeld = dispatchRef;
             }
             if (refHeld && !_InterlockedDecrement(refHeld + 2))
@@ -385,17 +385,17 @@ bool SkyrimScript__PathingCallbackMgr::LoadGame(BSMemStorage* stream /* src: GUE
 BSEventNotifyControl SkyrimScript__PathingCallbackMgr::ProcessEvent_1409c2260(void* arg__p) {
     SKD_FN(1409c2260);
     const EventArg* arg = (const EventArg*)arg__p;
-    LockGuard_1409c2260 lockGuard((volatile unsigned long*)&this->unk0C);
+    LockGuard_1409c2260 lockGuard((volatile unsigned long*)&this->callbacksLock);
     uint32_t savedVal = 0;
     PtrGuard heldObj;
 
     unsigned hash1;
     BSCRC32_CRC_4Bytes(&hash1, arg->key);
-    Entry* entries = (Entry*)this->unk40;
+    Entry* entries = (Entry*)this->callbackEntries;
     if (entries) {
-        Entry* e = entries + (hash1 & (this->unk24 - 1));
+        Entry* e = entries + (hash1 & (this->callbackCapacity - 1));
         if (e->next) {
-            Entry* sentinel = (Entry*)this->unk30;
+            Entry* sentinel = (Entry*)this->callbackSentinel;
             while (e->key != arg->key) {
                 e = e->next;
                 if (e == sentinel)
@@ -420,12 +420,12 @@ BSEventNotifyControl SkyrimScript__PathingCallbackMgr::ProcessEvent_1409c2260(vo
 
             unsigned hash2;
             BSCRC32_CRC_4Bytes(&hash2, arg->key);
-            Entry* table = (Entry*)this->unk40;
+            Entry* table = (Entry*)this->callbackEntries;
             if (table) {
-                Entry* cur = table + (hash2 & (this->unk24 - 1));
+                Entry* cur = table + (hash2 & (this->callbackCapacity - 1));
                 if (cur->next) {
                     Entry* prev = nullptr;
-                    Entry* end = (Entry*)this->unk30;
+                    Entry* end = (Entry*)this->callbackSentinel;
                     while (cur->key != arg->key) {
                         prev = cur;
                         cur = cur->next;
@@ -433,7 +433,7 @@ BSEventNotifyControl SkyrimScript__PathingCallbackMgr::ProcessEvent_1409c2260(vo
                             goto done_erase;
                     }
                     Entry* next = cur->next;
-                    Entry* sent = (Entry*)this->unk30;
+                    Entry* sent = (Entry*)this->callbackSentinel;
                     if (next == sent) {
                         if (prev)
                             prev->next = sent;
@@ -447,7 +447,7 @@ BSEventNotifyControl SkyrimScript__PathingCallbackMgr::ProcessEvent_1409c2260(vo
                         memcpy_s(cur, sizeof(Entry), next, sizeof(Entry));
                         next->next = nullptr;
                     }
-                    ++this->unk28;
+                    ++this->freeCallbackCount;
                 }
             }
         done_erase:
@@ -462,9 +462,9 @@ BSEventNotifyControl SkyrimScript__PathingCallbackMgr::ProcessEvent_1409c2260(vo
 bool SkyrimScript__PathingCallbackMgr::Save(void* stream__p) {
     SKD_FN(1409c1e60);
     Stream* stream = (Stream*)stream__p;
-    BSSpinLockGuard guard((volatile unsigned long*)&this->unk0C);
+    BSSpinLockGuard guard((volatile unsigned long*)&this->callbacksLock);
 
-    volatile uint32_t count = this->unk24 - this->unk28;
+    volatile uint32_t count = this->callbackCapacity - this->freeCallbackCount;
     if (stream->swapEndian) {
         count = _byteswap_ulong(count);
     }
@@ -487,7 +487,7 @@ bool SkyrimScript__PathingCallbackMgr::Save(void* stream__p) {
         SaveVisitor vis;
         vis.ok = true;
         vis.stream = stream;
-        sub_1409c2500(&this->unk20[0], &vis);
+        sub_1409c2500(&this->callbacks[0], &vis);
         res = vis.ok;
     }
 

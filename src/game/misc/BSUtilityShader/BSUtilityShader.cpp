@@ -579,8 +579,8 @@ bool BSUtilityShader::SetupTechnique(uint32_t globalTechnique /* src: GUESS (med
 
     Struct_141566710_v11* pixelConstants;
     if (hasPixelShader) {
-        Opaque_141547d20_bufB* unk10 = (Opaque_141547d20_bufB*)pixelShaderState->unk10;
-        pixelConstants = (Struct_141566710_v11*)&pixelShaderState->unk10;
+        Opaque_141547d20_bufB* unk10 = (Opaque_141547d20_bufB*)pixelShaderState->perTechniqueBuffer;
+        pixelConstants = (Struct_141566710_v11*)&pixelShaderState->perTechniqueBuffer;
         if (unk10) {
             void* ctx = BSGraphics_pContext;
             ((void (*)(void*, void*, unsigned int, unsigned int, unsigned int, void*))(*(ID3D11DeviceContext_vtbl**)ctx)->Map)(ctx, unk10, 0, 4, 0, &mapped);  // class: GUESS (confidence: medium) (read, not recorded)
@@ -935,7 +935,7 @@ void BSUtilityShader::SetupGeometry(BSRenderPass* a2) {
 
     Struct_141568300* v9;
     if (v5) {
-        v9 = (Struct_141568300*)&v5->unk30;
+        v9 = (Struct_141568300*)&v5->perGeometryBuffer;
         if (v9->unk00) {
             void* ctx = BSGraphics_pContext;  // src: GUESS (medium)
             ((void (*)(void*, void*, unsigned int, unsigned int, unsigned int, void**))(*(ID3D11DeviceContext_vtbl**)ctx)->Map)(ctx, v9->unk00, 0, 4, 0, mapOut);  // class: GUESS (confidence: medium) (read, not recorded)

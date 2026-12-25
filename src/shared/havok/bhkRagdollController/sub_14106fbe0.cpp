@@ -29,7 +29,7 @@ extern "C" void hkVector4_setTransformedPos_a7390(void* out, const void* a, cons
 extern "C" char sub_14106fbe0(bhkRagdollController* self /* src: GUESS (medium) */, float* outPos /* src: GUESS (medium) */) {
     if (*((char*)&self->unk393)) {
         __m128* rootXf = (__m128*)hkaPose_accessBoneLocalSpace(((Struct_14106fbe0_self*)self)->unkF0, 1);  // src: GUESS (low)
-        Struct_140aa0a10* hkData = (Struct_140aa0a10*)*(void***)&self->unk78;  // src: GUESS (low)
+        Struct_140aa0a10* hkData = (Struct_140aa0a10*)*(void***)&self->animationPose;  // src: GUESS (low)
         long long boneIdx = *(short*)&self->unk188;  // src: GUESS (low)
         __m128 pos = *rootXf;  // src: GUESS (low)
         void* boneXf;  // src: GUESS (low)

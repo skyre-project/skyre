@@ -357,27 +357,27 @@ bool BSXAudio2DataSrc::DoQueuedSyncOpen(uint32_t* reqIn) {
                                 dataPtr = (Struct_140cdb780_dataPtr*)((char*)dataPtr + skip);
                                 readSize -= skip;
                             }
-                            BSWaveFile_ParseHeader((unsigned*)dataPtr, readSize, (char*)&this->unk58);
-                            if ((this->unk78 & 1) != 0) {
+                            BSWaveFile_ParseHeader((unsigned*)dataPtr, readSize, (char*)&this->waveFormat);
+                            if ((this->headerFlags & 1) != 0) {
                                 if (this->format.unk00 == 0x161) {
-                                    uint32_t seekCount = this->unk6C;  // src: GUESS (medium)
+                                    uint32_t seekCount = this->seekTableEntryCount;  // src: GUESS (medium)
                                     uint16_t blockAlign;  // src: GUESS (medium)
                                     if (seekCount != 0 &&
                                         (blockAlign = this->format.unk0C) != 0 &&
                                         this->sourceBytes / (uint32_t)blockAlign == seekCount) {
                                         void* seekBuf = new WordBox[seekCount];  // src: GUESS (medium)
                                         this->decodedPacketCumulativeBytes = seekBuf;
-                                        size_t seekBytes = (size_t)this->unk6C << 2;  // src: GUESS (medium)
-                                        crt_memcpy_s_0c240(seekBuf, seekBytes, (char*)dataPtr + this->unk68, seekBytes);
+                                        size_t seekBytes = (size_t)this->seekTableEntryCount << 2;  // src: GUESS (medium)
+                                        crt_memcpy_s_0c240(seekBuf, seekBytes, (char*)dataPtr + this->seekTableOffset, seekBytes);
                                         goto copy_audio;
                                     }
                                     valid = false;
                                 } else {
                                 copy_audio:
-                                    uint32_t payloadSize = readSize - this->unk60;  // src: GUESS (medium)
+                                    uint32_t payloadSize = readSize - this->dataOffset;  // src: GUESS (medium)
                                     if (this->sourceBytes < payloadSize)
                                         payloadSize = this->sourceBytes;
-                                    if (*(uint16_t*)this->unk58 == 0x161 &&
+                                    if (*(uint16_t*)this->waveFormat == 0x161 &&
                                         ((this->flags >> 25) & 1) != 0) {
                                         uint32_t align2 = 2u * (uint32_t)this->format.unk0C;  // src: GUESS (low)
                                         payloadSize -= payloadSize % align2;
@@ -385,7 +385,7 @@ bool BSXAudio2DataSrc::DoQueuedSyncOpen(uint32_t* reqIn) {
                                     this->audioBytes = payloadSize;
                                     Opaque_140cda740_base* audioBuf = (Opaque_140cda740_base*)MemoryManager_Allocate_0ba30(payloadSize);  // src: GUESS (medium)
                                     this->audioData = audioBuf;
-                                    crt_memcpy_s_0c240(audioBuf, payloadSize, (char*)dataPtr + this->unk60, payloadSize);
+                                    crt_memcpy_s_0c240(audioBuf, payloadSize, (char*)dataPtr + this->dataOffset, payloadSize);
                                 }
                             }
                         }
@@ -396,7 +396,7 @@ bool BSXAudio2DataSrc::DoQueuedSyncOpen(uint32_t* reqIn) {
     }
 
 done:
-    bool res = ((this->unk78 & 1) != 0) && valid;  // src: GUESS (medium)
+    bool res = ((this->headerFlags & 1) != 0) && valid;  // src: GUESS (medium)
     *tlsTagSlot = savedTag;
     return res;
 }
@@ -404,20 +404,20 @@ done:
 // sub_140cdbff0  name: BSXAudio2DataSrc::InitWithExternalData  // src: LE_MAP (?InitWithExternalData@BSXAudio2DataSrc@@QAE_NPAUExternalLoad@BSExternalAudioIO@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 char BSXAudio2DataSrc::InitWithExternalData(char* src) {
     SKD_FN(140cdbff0);
-    *(char**)&this->unk18 = src;
+    *(char**)&this->externalLoad = src;
     if (!src)
         return 0;
     Opaque_140cdbff0_dataBase* srcData = (Opaque_140cdbff0_dataBase*)((Struct_140cdbff0_src*)src)->unk10;  // src: GUESS (low) (pointer loaded from src+0x10)
     if (!srcData)
         return 0;
-    BSWaveFile_ParseHeader((unsigned*)srcData, ((Struct_140cdbff0_src*)src)->unk04, (char*)&this->unk58);
-    if (!(this->unk78 & 1))
+    BSWaveFile_ParseHeader((unsigned*)srcData, ((Struct_140cdbff0_src*)src)->unk04, (char*)&this->waveFormat);
+    if (!(this->headerFlags & 1))
         return 0;
     char* dataBase = ((Struct_140cdbff0_src*)src)->unk10;  // src: GUESS (medium) (same pointer as srcData, reused as table base)
     if (this->format.unk00 != 0x161)
         goto LABEL_9;
     {
-        unsigned int count = this->unk6C;  // src: GUESS (medium) (element count)
+        unsigned int count = this->seekTableEntryCount;  // src: GUESS (medium) (element count)
         if (!count)
             return 0;
         unsigned short stride = this->format.unk0C;  // src: GUESS (medium) (element stride)
@@ -426,8 +426,8 @@ char BSXAudio2DataSrc::InitWithExternalData(char* src) {
         if (this->sourceBytes / (unsigned int)stride != count)
             return 0;
         void* table = MemoryManager_Allocate_0ba30(SatMul4(count));  // src: GUESS (medium) (allocated copy of the table)
-        size_t tableBytes = 4ULL * this->unk6C;  // src: GUESS (medium) (byte size of table)
-        const Opaque_140cdbff0_tableSrc* tableSrc = (Opaque_140cdbff0_tableSrc*)(dataBase + this->unk68);  // src: GUESS (medium) (table source inside block)
+        size_t tableBytes = 4ULL * this->seekTableEntryCount;  // src: GUESS (medium) (byte size of table)
+        const Opaque_140cdbff0_tableSrc* tableSrc = (Opaque_140cdbff0_tableSrc*)(dataBase + this->seekTableOffset);  // src: GUESS (medium) (table source inside block)
         this->decodedPacketCumulativeBytes = table;
         crt_memcpy_s_0c240(table, tableBytes, tableSrc, tableBytes);
     }
@@ -435,7 +435,7 @@ LABEL_9: {
     unsigned int attenuation = this->sourceBytes;  // src: GUESS (low) (value copied to self+0xB0)
     this->flags &= ~0x2000000u;
     this->audioBytes = attenuation;
-    char* dataPtr = dataBase + this->unk60;  // src: GUESS (medium) (data pointer inside block)
+    char* dataPtr = dataBase + this->dataOffset;  // src: GUESS (medium) (data pointer inside block)
     this->flags |= 0x1000000u;
     this->audioData = dataPtr;
 }

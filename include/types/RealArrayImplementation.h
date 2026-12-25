@@ -104,8 +104,8 @@ struct RealArrayImplementation : public BasicArrayImplementation {
 };
 
 static_assert(sizeof(RealArrayImplementation) == 0x28, "RealArrayImplementation layout");
-static_assert(offsetof(RealArrayImplementation, unk08) == 0x08, "RealArrayImplementation layout");
-static_assert(offsetof(RealArrayImplementation, unk10) == 0x10, "RealArrayImplementation layout");
-static_assert(offsetof(RealArrayImplementation, unk18) == 0x18, "RealArrayImplementation layout");
-static_assert(offsetof(RealArrayImplementation, unk1C) == 0x1C, "RealArrayImplementation layout");
-static_assert(offsetof(RealArrayImplementation, unk20) == 0x20, "RealArrayImplementation layout");
+static_assert(offsetof(RealArrayImplementation, memSizeAndFlags) == 0x08, "RealArrayImplementation layout");
+static_assert(offsetof(RealArrayImplementation, elements) == 0x10, "RealArrayImplementation layout");
+static_assert(offsetof(RealArrayImplementation, elementCount) == 0x18, "RealArrayImplementation layout");
+static_assert(offsetof(RealArrayImplementation, capacityAndFlags) == 0x1C, "RealArrayImplementation layout");
+static_assert(offsetof(RealArrayImplementation, allocator) == 0x20, "RealArrayImplementation layout");

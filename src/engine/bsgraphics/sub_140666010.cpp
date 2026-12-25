@@ -24,7 +24,7 @@ extern "C" bool sub_140666010() {
         if (!ok) {
             ImageSpaceManager* obj = ImageSpaceManager_pInstance;  // src: GUESS (medium)
             g_BSGraphics_UpdateDeviceStateFlags_int = 0;
-            obj->unk211 = 1;
+            obj->isFrameCapturePending = 1;
             obj->underwaterSplitterGeom = 0;
         }
     }
@@ -32,7 +32,7 @@ extern "C" bool sub_140666010() {
         ok = ImageSpaceManager_HasUnderwaterSplitterGeom(cachedObj);  // src: GUESS (low)
         if (ok) {
             g_BSGraphics_UpdateDeviceStateFlags_int_2 = 1;
-            cachedObj->unk211 = 0;
+            cachedObj->isFrameCapturePending = 0;
             cachedObj->underwaterSplitterGeom = 0;
         }
     }

@@ -778,7 +778,7 @@ void HighProcessData::RemoveFromLastSpokenTo(void* item__p) {
     Opaque_14071f010_item* item /* src: GUESS (medium) */ = (Opaque_14071f010_item*)item__p;
     if (!item) return;
     Opaque_14071f010_item* itemCopy /* src: GUESS (medium) */ = item;
-    LockG lk((char*)&this->unk048);  // src: GUESS (low)
+    LockG lk((char*)&this->lastSpokenToLock);  // src: GUESS (low)
     Arr* activeArr /* src: GUESS (medium) */ = *(char*)&this->animSequencer.numSequences ? (Arr*)&this->voiceRecoveryTime : (Arr*)this;
     if (Find(activeArr, item) == 0xFFFFFFFF) clib_BSTArray_void_Push(activeArr, &itemCopy);
     Arr* eraseArr /* src: GUESS (medium) */ = (Arr*)&this->lastSpokenToArray;
@@ -1021,7 +1021,7 @@ void HighProcessData::Destruct() {
     this->muzzleFlash = nullptr;
     {
         const TagScope_14071c490 tag(0x34);
-        ReleaseAndClear(this->unk1E8);
+        ReleaseAndClear(this->phantom);
     }
     if (this->actorsGeneratedDetectionEvent) ((void (*)(void* p, unsigned long long size))operator_delete_sized)(this->actorsGeneratedDetectionEvent, 0x18);
     Clear(this->lastSpokenToArray);
@@ -1031,11 +1031,11 @@ void HighProcessData::Destruct() {
         headModel = nullptr;
         sub_14020c650(model);
     }
-    *(uint64_t*)&this->unk028 = 0;
+    *(uint64_t*)&this->sandboxLocation = 0;
 
     // The members, the last one first
     ReleaseShared(this->animationSetCallbackFunctor);
-    ClearSmall(this->unk400);
+    ClearSmall(this->queuedAnimationActions);
     ReleaseShared(this->request);
     Release((NiRefObject*)this->detectionListener);
     ((void (*)(void* p))BSResource_EntryRelease)(this->lipSynchAnimHandle);
@@ -1047,8 +1047,8 @@ void HighProcessData::Destruct() {
     Destroy(this->queueofGreetings);
     sub_14071bf50(&this->knowledgeArray);
     BSFixedString_Release(&this->voiceSubtitle);
-    Release(this->unk1E8);
-    BSPathingLocation_dtor_b6ab0(&this->unk1A0);
+    Release(this->phantom);
+    BSPathingLocation_dtor_b6ab0(&this->cachedPathingLocation);
     ReleaseCountedArray(this->unk198);
     ReleaseCountedArray(this->unk190);
     ReleaseShared(this->unk188);

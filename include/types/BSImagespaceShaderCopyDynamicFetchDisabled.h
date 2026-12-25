@@ -85,5 +85,5 @@ static_assert(offsetof(BSImagespaceShaderCopyDynamicFetchDisabled, psConstantNam
 static_assert(offsetof(BSImagespaceShaderCopyDynamicFetchDisabled, samplerNames) == 0x168, "BSImagespaceShaderCopyDynamicFetchDisabled layout");
 static_assert(offsetof(BSImagespaceShaderCopyDynamicFetchDisabled, uavNames) == 0x180, "BSImagespaceShaderCopyDynamicFetchDisabled layout");
 static_assert(offsetof(BSImagespaceShaderCopyDynamicFetchDisabled, computeShader) == 0x198, "BSImagespaceShaderCopyDynamicFetchDisabled layout");
-static_assert(offsetof(BSImagespaceShaderCopyDynamicFetchDisabled, unk1A0) == 0x1A0, "BSImagespaceShaderCopyDynamicFetchDisabled layout");
+static_assert(offsetof(BSImagespaceShaderCopyDynamicFetchDisabled, skipsGeometrySetup) == 0x1A0, "BSImagespaceShaderCopyDynamicFetchDisabled layout");
 static_assert(offsetof(BSImagespaceShaderCopyDynamicFetchDisabled, isComputeShader) == 0x1A1, "BSImagespaceShaderCopyDynamicFetchDisabled layout");

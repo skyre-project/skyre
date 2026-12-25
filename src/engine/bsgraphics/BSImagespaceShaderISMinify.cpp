@@ -31,7 +31,7 @@ BSImagespaceShaderISMinify* BSImagespaceShaderISMinify::Construct() {
     imagespace::ReserveMore(imagespace::PixelConstantNames(this), 6);
     imagespace::Add(imagespace::PixelConstantNames(this), kPixelConstants);
     imagespace::Add(imagespace::SamplerNames(this), "source");
-    this->unk1A0 = true;
+    this->skipsGeometrySetup = true;
     this->isComputeShader = false;
     this->BSImagespaceShader::LoadShaders();
     return this;

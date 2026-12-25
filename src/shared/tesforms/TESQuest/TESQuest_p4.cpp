@@ -243,7 +243,7 @@ __forceinline QueuedPromoteQuestTask* NewTask(TESQuest* quest) {
     unsigned long long& unk10 = (unsigned long long&)task->unk10;
     *(void**)task = vtbl_1417eeea8;  // BSTask
     task->refCount = 0;
-    task->unk0C = 0;
+    task->taskState = 0;
     unk10 = 0;
     _InterlockedIncrement(&g_QueuedReference_AttachDistant3D_data);
     unk10 = (unk10 & ~0xFF0000ull) | 2 << 16;

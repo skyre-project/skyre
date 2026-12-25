@@ -86,7 +86,7 @@ extern "C" unsigned sub_1403deaf0(ConditionEvalContext* self /* src: GUESS (high
             self->unk64 = 1;
         }
     } else if (form && ((char*)form) != (char*)g_pPlayer && (form->formFlags & 0x20) == 0 && (*(char*)&form->inGameFormFlags & 1) == 0) {
-        self->unk00 = form;
+        self->subject = form;
         char* ctrl = (char*)self->unk48;  // src: GUESS (low)
         if (!ctrl || TESCondition_IsTrue_a6e70((TESCondition*)ctrl, self)) {
             unsigned char flagHigh = self->unk63;  // src: GUESS (low)

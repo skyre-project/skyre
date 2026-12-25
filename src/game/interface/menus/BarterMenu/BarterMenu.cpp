@@ -648,10 +648,10 @@ BarterMenu* BarterMenu::Construct() {
     this->unk68 = 0;
     this->unk70 = 0;
     this->unk78 = 0;
-    BSTArrayHeapAllocator_ctor((char*)&this->unk80);
+    BSTArrayHeapAllocator_ctor((char*)&this->pendingRefreshItems);
     BSTArrayBase_ctor((char*)&this->playerGold);
-    *(long long*)&this->unk98 = 0;
-    this->unkA0 = 0;
+    *(long long*)&this->playerLevel = 0;
+    this->sortMode = 0;
     this->pcControlsReady = false;
     this->menuFlags = 0xA489;
     BSScaleformManager_pInstance->LoadMovie(this, &this->uiMovie, str_BarterMenu, 2, 0.0f);
@@ -681,12 +681,12 @@ void BarterMenu::Destruct() {
     (*(void**)this) = BarterMenu_vftable;
     sub_1401c2b70((BarterMenu*)g_pTESDataHandler);
     UIBlurManager_DecrementBlurCount((char*)g_pUIBlurManager);
-    if (this->unk80.unk00) {
-        BSTArrayHeapAllocator_Deallocate((void**)&this->unk80);
+    if (this->pendingRefreshItems.unk00) {
+        BSTArrayHeapAllocator_Deallocate((void**)&this->pendingRefreshItems);
         this->playerGold = 0;
     }
     BSTArrayBase_dtor_e0ca0(&this->playerGold);
-    BSTArrayHeapAllocator_dtor(&this->unk80);
+    BSTArrayHeapAllocator_dtor(&this->pendingRefreshItems);
     if (this->root.type & 0x40) {
         ((void (*)(void* unused, char* value /* src: GUESS (low) */, int* ctx /* src: GUESS (low) */))GFxValue_ObjectInterface_ObjectRelease)(this->root.objectInterface, (char*)&this->root, (int*)this->root.value);
         this->root.objectInterface = 0;
@@ -861,7 +861,7 @@ __int64 BarterMenu::ProcessMessage(UIMessage* a2) {
                     this->UpdatePlayerInfo();
                     break;
                 }
-                Struct_140900580_arr* arr = (Struct_140900580_arr*)&this->unk80;
+                Struct_140900580_arr* arr = (Struct_140900580_arr*)&this->pendingRefreshItems;
                 bool found = false;
                 unsigned int idx = 0xFFFFFFFF;
                 unsigned int count = arr->unk10;
@@ -945,16 +945,16 @@ __int64 BarterMenu::ProcessMessage(UIMessage* a2) {
         }
         unsigned int newMode;
         if (str == g_strSortABC) {
-            newMode = (this->unkA0 == 1) + 1;
+            newMode = (this->sortMode == 1) + 1;
         } else if (str == g_strSortWeight) {
-            newMode = (this->unkA0 != 4) + 3;
+            newMode = (this->sortMode != 4) + 3;
         } else if (str == g_strSortValue) {
-            newMode = (this->unkA0 != 6) + 5;
+            newMode = (this->sortMode != 6) + 5;
         } else {
             Menu_SendUserEvent(&msgData->unk18, handled);
             break;
         }
-        this->unkA0 = newMode;
+        this->sortMode = newMode;
         BarterMenu_UpdateList((char*)this);
         Menu_SendUserEvent(&msgData->unk18, handled);
         break;
@@ -1025,7 +1025,7 @@ void BarterMenu::UpdatePlayerInfo() {
     Provider_140901f10 resp;  // src: GUESS (high) (FxResponseArgs<4> payload)
 
     int playerLevel = sub_14068be50(g_pPlayer);  // src: GUESS (medium) (level getter result)
-    this->unk98 = playerLevel;
+    this->playerLevel = playerLevel;
     {
         GFxValue tmp((double)playerLevel);  // src: GUESS (high) (temporary GFxValue for Add_140901f10)
         resp.Add_140901f10(tmp);
@@ -1157,10 +1157,10 @@ BarterMenu* BarterMenu::Create() {
         *(void**)&self->unk68 = 0;
         *(void**)&self->unk70 = 0;
         self->unk78 = 0;
-        ((char* (*)(void* sub /* src: GUESS (low) */))BSTArrayHeapAllocator_ctor)(&self->unk80);
+        ((char* (*)(void* sub /* src: GUESS (low) */))BSTArrayHeapAllocator_ctor)(&self->pendingRefreshItems);
         ((char* (*)(void* sub /* src: GUESS (low) */))BSTArrayBase_ctor)(&self->playerGold);
-        *(void**)&self->unk98 = 0;  // src: GUESS (confidence: medium) (read off the code: member BarterMenu (member `unk98`, written through a `void*` view))
-        self->unkA0 = 0;
+        *(void**)&self->playerLevel = 0;  // src: GUESS (confidence: medium) (read off the code: member BarterMenu (member `playerLevel`, written through a `void*` view))
+        self->sortMode = 0;
         self->pcControlsReady = 0;
         self->menuFlags = 0xA489;
         BSScaleformManager_pInstance->LoadMovie(self, &self->uiMovie, str_BarterMenu, 2, 0.0f);

@@ -123,7 +123,7 @@ extern "C" unsigned int sub_140765720(clib::BSTScatterTableBody* self /* src: GU
                 RefPtr ref;
                 BSPointerHandleManagerInterface_GetSmartPointer_7ed00(handle, &ref.p);
                 TESForm* targetForm = (TESForm*)(ref.p);  // src: GUESS (medium) resolved target form
-                targetRefSlot->unk00 = targetForm;
+                targetRefSlot->subject = targetForm;
                 char* questRef = (char*)questTarget->unk00;  // src: GUESS (medium) quest's current ref
                 bool matches = (((char*)targetForm) == questRef);  // src: GUESS (medium)
                 if (!matches && targetForm != nullptr) {

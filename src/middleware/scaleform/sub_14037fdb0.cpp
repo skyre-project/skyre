@@ -61,7 +61,7 @@ extern "C" bool sub_14037fdb0(SCRIPT_PARAMETER* a1, SCRIPT_FUNCTION__ScriptData*
     FormattedPath manifestPath;
     char* dir = g_pszMods;
     BSWin32GameDataSystemUtility* base = (BSWin32GameDataSystemUtility*)sub_1415999d0();
-    BSString_Format_c9390((char*)&manifestPath, DAT_141843298, (char*)&base->unk454, dir, nameBuf);
+    BSString_Format_c9390((char*)&manifestPath, DAT_141843298, (char*)&base->gamePath, dir, nameBuf);
 
     char* defStr = &str_Empty_19;
     char* openPath = manifestPath.ptr ? manifestPath.ptr : defStr;

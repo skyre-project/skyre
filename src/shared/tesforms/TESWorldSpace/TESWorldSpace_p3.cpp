@@ -475,7 +475,7 @@ TESObjectCELL* TESWorldSpace::LoadCell(short gridX /* src: GUESS (medium) */, sh
     if (!area || !TESObjectCELL_GetHasTempData(area)) {
         IOManager* lock = pIOManager;  // src: GUESS (low) world lock; owner thread id at +0xD8
         char locked;  // src: GUESS (high) set when this thread took the lock
-        if (GetCurrentThreadId() == (u32)lock->unkD8) {
+        if (GetCurrentThreadId() == (u32)lock->taskThreadID) {
             locked = 0;
         } else {
             IOManager_Pause(lock);

@@ -61,7 +61,7 @@ struct QueuedHead : public QueuedFile {
 
 static_assert(sizeof(QueuedHead) == 0x50, "QueuedHead layout");
 static_assert(offsetof(QueuedHead, refCount) == 0x08, "QueuedHead layout");
-static_assert(offsetof(QueuedHead, unk0C) == 0x0C, "QueuedHead layout");
+static_assert(offsetof(QueuedHead, taskState) == 0x0C, "QueuedHead layout");
 static_assert(offsetof(QueuedHead, unk10) == 0x10, "QueuedHead layout");
 static_assert(offsetof(QueuedHead, context) == 0x18, "QueuedHead layout");
 static_assert(offsetof(QueuedHead, parent) == 0x20, "QueuedHead layout");

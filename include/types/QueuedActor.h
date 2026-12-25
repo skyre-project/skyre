@@ -72,8 +72,8 @@ struct QueuedActor : public QueuedReference {
 
 static_assert(sizeof(QueuedActor) == 0x2F0, "QueuedActor layout");
 static_assert(offsetof(QueuedActor, refCount) == 0x08, "QueuedActor layout");
-static_assert(offsetof(QueuedActor, unk0C) == 0x0C, "QueuedActor layout");
-static_assert(offsetof(QueuedActor, unk10) == 0x10, "QueuedActor layout");
+static_assert(offsetof(QueuedActor, taskState) == 0x0C, "QueuedActor layout");
+static_assert(offsetof(QueuedActor, taskKey) == 0x10, "QueuedActor layout");
 static_assert(offsetof(QueuedActor, context) == 0x18, "QueuedActor layout");
 static_assert(offsetof(QueuedActor, parent) == 0x20, "QueuedActor layout");
 static_assert(offsetof(QueuedActor, children) == 0x28, "QueuedActor layout");
@@ -83,8 +83,8 @@ static_assert(offsetof(QueuedActor, state) == 0x40, "QueuedActor layout");
 static_assert(offsetof(QueuedActor, next) == 0x48, "QueuedActor layout");
 static_assert(offsetof(QueuedActor, busyCount) == 0x50, "QueuedActor layout");
 static_assert(offsetof(QueuedActor, unk54) == 0x54, "QueuedActor layout");
-static_assert(offsetof(QueuedActor, unk58) == 0x58, "QueuedActor layout");
-static_assert(offsetof(QueuedActor, unk60) == 0x60, "QueuedActor layout");
+static_assert(offsetof(QueuedActor, entryCapacity) == 0x58, "QueuedActor layout");
+static_assert(offsetof(QueuedActor, entryData) == 0x60, "QueuedActor layout");
 static_assert(offsetof(QueuedActor, unk70) == 0x70, "QueuedActor layout");
 static_assert(offsetof(QueuedActor, artObject) == 0x78, "QueuedActor layout");
 static_assert(offsetof(QueuedActor, unk80) == 0x80, "QueuedActor layout");

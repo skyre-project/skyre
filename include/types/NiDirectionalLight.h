@@ -148,7 +148,7 @@ static_assert(offsetof(NiDirectionalLight, flags) == 0xF4, "NiDirectionalLight l
 static_assert(offsetof(NiDirectionalLight, userData) == 0xF8, "NiDirectionalLight layout");
 static_assert(offsetof(NiDirectionalLight, fadeAmount) == 0x100, "NiDirectionalLight layout");
 static_assert(offsetof(NiDirectionalLight, lastUpdatedFrameCounter) == 0x104, "NiDirectionalLight layout");
-static_assert(offsetof(NiDirectionalLight, unk108) == 0x108, "NiDirectionalLight layout");
+static_assert(offsetof(NiDirectionalLight, lodMode) == 0x108, "NiDirectionalLight layout");
 static_assert(offsetof(NiDirectionalLight, flags02) == 0x109, "NiDirectionalLight layout");
 static_assert(offsetof(NiDirectionalLight, unk10A) == 0x10A, "NiDirectionalLight layout");
 static_assert(offsetof(NiDirectionalLight, pad10C) == 0x10C, "NiDirectionalLight layout");

@@ -82,8 +82,8 @@ bool BGSSynchronizedAnimationInstance::ContainsCharacterRefr(int* key /* src: GU
     if (count == 0) {
         it = 0;
     } else {
-        char* base = (char*)&this->unk28;  // src: GUESS (medium) inline storage starts at the unk28 slot
-        if (this->unk20 >= 0) base = (char*)this->unk28;  // heap storage when unk20 >= 0
+        char* base = (char*)&this->charactersData;  // src: GUESS (medium) inline storage starts at the charactersData slot
+        if (this->charactersCapacity >= 0) base = (char*)this->charactersData;  // heap storage when charactersCapacity >= 0
         it = (int*)base;
     }
     for (;;) {
@@ -91,8 +91,8 @@ bool BGSSynchronizedAnimationInstance::ContainsCharacterRefr(int* key /* src: GU
         if (count == 0) {
             end = 0;
         } else {
-            char* elemBase = (char*)&this->unk28;  // src: GUESS (low) element storage base
-            if (this->unk20 >= 0) elemBase = (char*)this->unk28;
+            char* elemBase = (char*)&this->charactersData;  // src: GUESS (low) element storage base
+            if (this->charactersCapacity >= 0) elemBase = (char*)this->charactersData;
             end = (int*)&((Struct_BGSSynchronizedAnimationInstance_unk28_el*)elemBase)[(unsigned long long)count];
         }
         if (it == end || found) break;

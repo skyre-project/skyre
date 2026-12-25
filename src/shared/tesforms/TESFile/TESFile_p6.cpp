@@ -16,14 +16,14 @@ extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 void TESFile::CloseGroup() {
     SKD_FN(1401ccc80);
     TagScope tag(0x64);
-    Struct_1401cac40* record = this->unk2D8;  // src: GUESS (medium) -- 0x1c-byte block at unk2D8
+    Struct_1401cac40* record = this->currentGroup;  // src: GUESS (medium) -- 0x1c-byte block at currentGroup
     if (record != 0) {
-        Struct_1401cc930* listHead = (Struct_1401cc930*)*(long long**)&this->unk2E0;  // src: GUESS (medium) -- list head node
+        Struct_1401cc930* listHead = (Struct_1401cc930*)*(long long**)&this->parentGroups;  // src: GUESS (medium) -- list head node
         if (listHead == 0) {
-            this->unk2D8 = nullptr;
+            this->currentGroup = nullptr;
         } else {
-            this->unk2E0 = (long long)listHead->unk08;
-            *(long long*)&this->unk2D8 = (long long)listHead->unk00;
+            this->parentGroups = (long long)listHead->unk08;
+            *(long long*)&this->currentGroup = (long long)listHead->unk00;
             listHead->unk08 = 0;
             ClearLinkedNodeChain_d13a0(listHead, 0, 0);
             operator_delete_sized(listHead, 0x10);

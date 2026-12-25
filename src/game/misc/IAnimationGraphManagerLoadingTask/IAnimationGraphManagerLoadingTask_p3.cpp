@@ -14,7 +14,7 @@ extern "C" void BSTaskManager_CancelTask(void* mgr, IOTask* task, unsigned long 
 // (DAT_14331f570); state 1 -> 4 just flips the state.
 void IAnimationGraphManagerLoadingTask::CancelLoadingTask() {
     SKD_FN(140554b40);
-    volatile long* state = (volatile long*)&this->unk2C8;  // src: GUESS (high)
+    volatile long* state = (volatile long*)&this->loadState;  // src: GUESS (high)
     if (*state == 0) {
         if (_InterlockedCompareExchange(state, 4, 0) == 0) {
             BSTaskManager_CancelTask(pIOManager, (IOTask*)this, 0);

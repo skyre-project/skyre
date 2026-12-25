@@ -68,7 +68,7 @@ BSImagespaceShaderISSAOCameraZ* BSImagespaceShaderISSAOCameraZ::Construct() {
         if (idx2 != 0xFFFFFFFFu)
             ((void**)*(char**)&this->samplerNames)[idx2] = str_Depth;
 
-        *(unsigned short*)&this->unk1A0 = 1;
+        *(unsigned short*)&this->skipsGeometrySetup = 1;
         this->BSImagespaceShader::LoadShaders();
         return this;
     } catch (...) {

@@ -2187,7 +2187,7 @@ char* PlayerCharacter::Construct() {
     this->firstPersonLight = nullptr;
     this->thirdPersonLight = nullptr;
     this->autoAimActor = BSUntypedPointerHandle_16_10_hNull;
-    this->unk9CC = BSUntypedPointerHandle_16_10_hNull;
+    this->lockedTargetHandle = BSUntypedPointerHandle_16_10_hNull;
     this->unk9D0 = 0;
     this->targeted3D = nullptr;
 
@@ -2209,7 +2209,7 @@ char* PlayerCharacter::Construct() {
     new ((char*)&a1->unkB20) B20Struct();
     new ((char*)&a1->unkB60) B20Struct();
 
-    this->unkBA0 = 0;
+    this->currentAlchemyEffect = 0;
     this->temperingItem = nullptr;
 
     new ((char*)&a1->unkBB0) LockStruct();
@@ -2277,7 +2277,7 @@ char* PlayerCharacter::Construct() {
     this->difficulty = iDifficulty_GamePlay;
     *(uint8_t*)&this->playerFlags.aiControlledFromPos &= 0x1F;
     *(uint8_t*)&this->playerFlags.escaping = (*(uint8_t*)&this->playerFlags.escaping | 0x08) & 0xBF;
-    this->unk9A0 = 0;
+    this->cachedSoundID = 0;
 
     this->unusedSound.soundID = BSSoundHandle_NullHandle;
     *(uint8_t*)&this->unusedSound.assumeSuccess = g_PlayerCharacter_flag_3;
@@ -2349,7 +2349,7 @@ char* PlayerCharacter::Construct() {
     this->combatGroup = nullptr;
     a1->unkA18 = 0;
     *(uint8_t*)&this->playerFlags.attemptedYieldInCurrentCombat &= ~0x20u;
-    this->unkAD0 = 0;
+    this->attackingCombatantCount = 0;
     a1->unkA20 = 0;
 
     TESObjectREFR_SetEncounterZone((char*)a1, BGSEncounterZone_pNoZone);
@@ -3591,7 +3591,7 @@ void PlayerCharacter::StartGrabObject() {
                         if (controller) threshold = bhkRigidBody_GetInverseMass((char*)&controller->unk150);
                         if (*(float*)fGrabMaxWeightWalking >= threshold) {
                             ::sub_140752630((char*)this, (char*)ref, 1, *(float*)kFloat_1000, false);
-                            if (this->unk8D0 != 0)
+                            if (this->grabSpringCount != 0)
                                 ref->AddChange(4);
                             ExtraDataList_NotifyGuardsAboutActivation((char*)&ref->extraList, ref, this);
                             clib::BSReadWriteLock* rwLock = &ref->extraList._lock;  // src: GUESS (medium)
@@ -3616,7 +3616,7 @@ unsigned PlayerCharacter::DestroyMouseSprings() {
     TagScope_140754110 allocScope(&core1_tlsAllocTag, 0x31);  // src: GUESS (medium)
     Struct_140754110_lastOwner* lastOwner = 0;  // src: GUESS (low)
     unsigned i = 0;  // src: GUESS (medium)
-    if (this->unk8D0) {
+    if (this->grabSpringCount) {
         long long* v6 = &((Struct_140754110_this*)this)->unk8B0;
         do {
             long long* v8 = Elems(this, v6);
@@ -3659,7 +3659,7 @@ unsigned PlayerCharacter::DestroyMouseSprings() {
                 }
             }
             ++i;
-        } while (i < (unsigned)this->unk8D0);
+        } while (i < (unsigned)this->grabSpringCount);
     }
     sub_14076a620(&this->grabSpring, true);
     this->RemovePlayerAction(4, 0);
@@ -4969,7 +4969,7 @@ void PlayerCharacter::PositionPlayer(float* place /* src: GUESS (high) */, float
         this->unusedSound.soundID = BSSoundHandle_NullHandle;  // no sound
         *(unsigned char*)&this->unusedSound.assumeSuccess = g_PlayerCharacter_flag_3;
         this->unusedSound.state = g_PlayerCharacter_int;
-        this->unk9A0 = 0;
+        this->cachedSoundID = 0;
     }
     TES_SetupTemporaryParticleCache(g_tes);
 }

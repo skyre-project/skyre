@@ -1012,9 +1012,9 @@ bool BGSSaveLoadManager::IsAutosaveTimerUp() {
 long long BGSSaveLoadManager::SaveGame(int* saveParams /* src: GUESS (low) */, void* context /* src: GUESS (low) */) {
     SKD_FN(140623590);
     TagScope tag((unsigned*)((*((char**)__readgsqword(0x58) + g_tls_index)) + 0x768), 0x5B);
-    if (this->unk118)
+    if (this->isSaveListBuilt)
         this->ClearSaveEntries((clib::BSTArray<void>*)context);
-    sub_140632c80((char*)&this->unk0E0, (char*)saveParams);
+    sub_140632c80((char*)&this->saveListCharacterID, (char*)saveParams);
     void* pathArgs[3];  // src: GUESS (low)
     pathArgs[0] = saveParams;
     pathArgs[1] = this;
@@ -1031,7 +1031,7 @@ long long BGSSaveLoadManager::SaveGame(int* saveParams /* src: GUESS (low) */, v
     loadFlags[0] = saveParams[0];
     loadFlags[1] = ((unsigned)saveParams[1] >> 2) & 1;
     long long saveResult = BGSSaveLoadManager_RefreshSaveFileStates(this, context, loadFlags);  // src: GUESS (low)
-    this->unk118 = 1;
+    this->isSaveListBuilt = 1;
     return saveResult;  // src: GUESS (low)
 }
 
@@ -1057,9 +1057,9 @@ __int64 BGSSaveLoadManager::WriteSaveFile(int* params /* src: GUESS (low) */) {
     unsigned* tagSlot = &tls->allocTag;  // src: GUESS (medium) (TLS tag slot)
     {
         TagScope_1406236e0 tg(tagSlot);
-        if (this->unk118)
+        if (this->isSaveListBuilt)
             this->ClearSaveEntries((clib::BSTArray<void>*)&this->saveGameList);
-        sub_140632c80((char*)&this->unk0E0, (char*)params);
+        sub_140632c80((char*)&this->saveListCharacterID, (char*)params);
         pathArgs[0] = params;
         pathArgs[1] = this;
         pathArgs[2] = &this->saveGameList;
@@ -1073,14 +1073,14 @@ __int64 BGSSaveLoadManager::WriteSaveFile(int* params /* src: GUESS (low) */) {
         saveHeader0 = params[0];
         saveHeaderFlag = (((unsigned)params[1]) >> 2) & 1;
         this->RefreshSaveFileStates((Opaque_140623590_context*)&this->saveGameList, &saveHeader0);
-        this->unk118 = 1;
+        this->isSaveListBuilt = 1;
     }
     *(unsigned short*)&flushFlags = 0x100;
     return BSTEventSource_BGSSaveLoadManagerEvent_Notify((char*)&this->sinks, &flushFlags);
 }
 
 // sub_140623930  name: BGSSaveLoadManager::ClearSaveEntries  // src: GUESS (confidence: medium) (frees each held entry via sized free 0x78, clears the array, resets saveCount and unk118)
-// sub_140623930: release loop over holder array at entries, then reset self->unk118/saveCount.
+// sub_140623930: release loop over holder array at entries, then reset self->isSaveListBuilt/saveCount.
 long long BGSSaveLoadManager::ClearSaveEntries(clib::BSTArray<void>* entries /* src: GUESS (medium) */) {
     SKD_FN(140623930);
     unsigned count = entries->size;  // src: GUESS (high) from entries->size
@@ -1106,7 +1106,7 @@ long long BGSSaveLoadManager::ClearSaveEntries(clib::BSTArray<void>* entries /* 
     } else {
         result = 0;
     }
-    this->unk118 = 0;
+    this->isSaveListBuilt = 0;
     this->saveCount = 0;
     return result;
 }
@@ -1116,7 +1116,7 @@ long long BGSSaveLoadManager::ClearSaveEntries(clib::BSTArray<void>* entries /* 
 void BGSSaveLoadManager::RemoveSaveGameEntry(void** entry /* src: GUESS (medium) */) {
     SKD_FN(140623a00);
     BGSSaveLoadManager* const mgr = this;  // src: GUESS (medium) manager view of this
-    if (!this->unk118)
+    if (!this->isSaveListBuilt)
         return;
 
     TempObj1A0 keyObj;  // src: GUESS (medium) temp record for the removed entry
@@ -1331,7 +1331,7 @@ bool BGSSaveLoadManager::LoadSaveFile(char* src /* src: GUESS (medium) */, int v
     TagScope_140624d70 tag(0x5B);  // src: GUESS (low)
     // lastFileFullName is the char[260] at 0x138; decays to the same address
     bool ret = BSString_Assign_9ebc0(this->lastFileFullName, src, 0);  // src: GUESS (low)
-    this->unk250 = value;
+    this->lastFileDeviceID = value;
     return ret;  // src: GUESS (low)
 }
 
@@ -1613,7 +1613,7 @@ __int64 BGSSaveLoadManager::QueueSaveLoadTask(unsigned int cacheKey /* src: GUES
     if (((Struct_140625850_ref*)ref)->unk0C >= 0)
         result = sub_14062a160((char*)&this->saveLoadThread, &ref);
     else
-        result = ((long long (*)(void*, void*))(*(const BSTMessageQueue_vtbl**)((void*)&this->unk3B8))->Push)((void*)&this->unk3B8, &ref);
+        result = ((long long (*)(void*, void*))(*(const BSTMessageQueue_vtbl**)((void*)&this->mainThreadRequestQueue))->Push)((void*)&this->mainThreadRequestQueue, &ref);
     if (ref) {
         result = (unsigned)_InterlockedExchangeAdd((volatile long*)((Struct_140625850_ref*)ref)->unk08, -1);
         if ((int)result == 1)
@@ -1628,7 +1628,7 @@ void BGSSaveLoadManager::PostLoadEntryRequest(BGSSaveLoadFileEntry* entry /* src
     SKD_FN(140625a10);
     RefHold held;  // src: GUESS (medium) -- holds the request reference for the call
     if (!((char*)this)[0x2b2]) {
-        char* oldCache = (char*)this->unk2B8;  // src: GUESS (medium)
+        char* oldCache = (char*)this->pendingLoadEntry;  // src: GUESS (medium)
         if (oldCache) {
             BGSSaveLoadManager_DestroyMembers(oldCache);
             operator_delete_sized(oldCache, 0x78);
@@ -1638,7 +1638,7 @@ void BGSSaveLoadManager::PostLoadEntryRequest(BGSSaveLoadFileEntry* entry /* src
         char* newCache = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x78, 0, false);  // src: GUESS (medium)
         if (newCache)
             newCache = (char*)sub_140614490(newCache, entry->fileName.data, (unsigned int)entry->deviceID);
-        this->unk2B8 = newCache;
+        this->pendingLoadEntry = newCache;
     }
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
@@ -1658,7 +1658,7 @@ void BGSSaveLoadManager::PostLoadEntryRequest(BGSSaveLoadFileEntry* entry /* src
     if (request->unk0C >= 0)
         ((void (*)(void* slot, void* ref))sub_14062a160)(&this->saveLoadThread, &held.p);
     else
-        (*(void (**)(void*, void*))((char*)this->unk3B8 + 8))(&this->unk3B8, &held.p);
+        (*(void (**)(void*, void*))((char*)this->mainThreadRequestQueue + 8))(&this->mainThreadRequestQueue, &held.p);
 }
 
 // sub_140625b90  name: BGSSaveLoadManager::ProcessPendingRequests  // src: GUESS (confidence: medium) (drains the request queue at self+0x3b8, dispatches by request type, re-queues waiting requests)
@@ -1689,7 +1689,7 @@ long long BGSSaveLoadManager::ProcessPendingRequests() {
     retryQueue.f50 = 0;
     retryQueue.f58 = 0;
     Request* request = 0;  // src: GUESS (high)
-    char* mainQueue = (char*)&this->unk3B8;  // src: GUESS (high)
+    char* mainQueue = (char*)&this->mainThreadRequestQueue;  // src: GUESS (high)
     char buf0[0x110];
     char buf1[0x110];
     char buf2[0x110];
@@ -1865,11 +1865,11 @@ long long BGSSaveLoadManager::ProcessPendingRequests() {
 }
 
 // sub_1406273f0  name: BGSSaveLoadManager::LoadSaveFiles  // src: GUESS (confidence: medium) (loops the name list, constructs TESFile per save, then clears the list)
-// Iterates self->unk2D8 (count at unk2D8.size): resolves each name, else builds "<dir>data/" path and opens it; then releases the list.
+// Iterates self->pendingPluginNames (count at pendingPluginNames.size): resolves each name, else builds "<dir>data/" path and opens it; then releases the list.
 void* BGSSaveLoadManager::LoadSaveFiles() {
     SKD_FN(1406273f0);
     TESFile* lastResult = 0;  // src: GUESS (medium) (returned value of last open/ref call)
-    unsigned int index;  // src: GUESS (high) (loop index over unk2D8)
+    unsigned int index;  // src: GUESS (high) (loop index over pendingPluginNames)
     // splitlocal_fix: retail stack record rsp+0x40..0x154 {pathRec +0x0, pathLen +0x110} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v13[0x0 + 0x120];
     using slf_v13_t0 = char[264];
@@ -1883,14 +1883,14 @@ void* BGSSaveLoadManager::LoadSaveFiles() {
     using slf_v13_t2 = const char* volatile;
     slf_v13_t2& pathStr = *reinterpret_cast<slf_v13_t2*>(slf_v13 + 0x0 + 0x108);  // src: GUESS (medium) (path string pointer in record)
     try {
-        for (index = 0; index < this->unk2D8.size; ++index) {
-            const char* saveName = ((const char**)this->unk2D8.data)[index];  // src: GUESS (medium) (name from list entry)
+        for (index = 0; index < this->pendingPluginNames.size; ++index) {
+            const char* saveName = ((const char**)this->pendingPluginNames.data)[index];  // src: GUESS (medium) (name from list entry)
             TESFile* existing = TESDataHandler_GetListFile((*(char**)&g_pTESDataHandler), saveName);  // src: GUESS (medium) (lookup by name)
             if (!existing) {
                 pathStr = 0;
                 pathLen = 0;
                 BSGameDataSystemUtility* dataBuf = sub_1415999d0();  // src: GUESS (low) (buffer owner)
-                BSString_Format_c9390(pathRec, str_SData, (char*)&dataBuf->unk454);
+                BSString_Format_c9390(pathRec, str_SData, (char*)&dataBuf->gamePath);
                 if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
                     MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
                 lastResult = (TESFile*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x4C8, 0, 0);  // src: GUESS (low)
@@ -1912,9 +1912,9 @@ void* BGSSaveLoadManager::LoadSaveFiles() {
                 lastResult = (TESFile*)TESFile_SetChecked((char*)existing, (char*)1);  // src: GUESS (low)
             }
         }
-        char* listCursor = (char*)this->unk2D8.data;  // src: GUESS (medium) (walks the list entries)
+        char* listCursor = (char*)this->pendingPluginNames.data;  // src: GUESS (medium) (walks the list entries)
         if (listCursor) {
-            unsigned int count = this->unk2D8.size;  // src: GUESS (high) (number of entries)
+            unsigned int count = this->pendingPluginNames.size;  // src: GUESS (high) (number of entries)
             if (count) {
                 s64 remaining = count;  // src: GUESS (medium) (entries left to release)
                 do {
@@ -1923,8 +1923,8 @@ void* BGSSaveLoadManager::LoadSaveFiles() {
                     --remaining;
                 } while (remaining);
             }
-            BSTArrayHeapAllocator_Deallocate((void**)&this->unk2D8);
-            this->unk2D8.size = 0;
+            BSTArrayHeapAllocator_Deallocate((void**)&this->pendingPluginNames);
+            this->pendingPluginNames.size = 0;
         }
     } catch (...) {
         throw;
@@ -2143,7 +2143,7 @@ char BGSSaveLoadManager::LoadGame(void** a2, unsigned int a3, bool a4, unsigned 
             Struct_140627de0_mgr* mgr = (Struct_140627de0_mgr*)BSWin32SaveDataSystemUtility::GetSingleton();
             *(uint64_t*)mgr->unk64 = val;
             this->thread = 0;
-            this->unk2F0 = 0;
+            this->mustResetBeforeContentChange = 0;
         } else {
             bool b1 = UI_GetMenuOpen_69530(UI_pInstance, &g_pInterfaceStrings->journalMenu);
             bool b2 = UI_GetMenuOpen_69530(UI_pInstance, &g_pInterfaceStrings->mainMenu);

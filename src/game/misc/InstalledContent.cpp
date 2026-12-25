@@ -219,10 +219,10 @@ InstalledContent* InstalledContent::ScriptEventSource() {
     // the -8 check is an invalid-pointer guard; it records the global only for a real object
     g_pInstalledContent = ((char*)self == (char*)-8) ? 0 : (void*)self;
     *(void**)self = InstalledContent_vftable;
-    Struct_140607ce0_subObj* subObj = (Struct_140607ce0_subObj*)&self->unk28;  // src: GUESS (medium)
+    Struct_140607ce0_subObj* subObj = (Struct_140607ce0_subObj*)&self->pluginEntries;  // src: GUESS (medium)
     BSTArrayHeapAllocator_ctor(subObj);
     BSTArrayBase_ctor(&subObj->unk10);
-    subObj = (Struct_140607ce0_subObj*)&self->unk40;
+    subObj = (Struct_140607ce0_subObj*)&self->registeredPluginEntries;
     BSTArrayHeapAllocator_ctor(subObj);
     BSTArrayBase_ctor(&subObj->unk10);
     this->unk10 = 0;
@@ -232,7 +232,7 @@ InstalledContent* InstalledContent::ScriptEventSource() {
     Opaque_140607ce0_alloc* alloc = (Opaque_140607ce0_alloc*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x60, 0, false);  // src: GUESS (medium)
     if (alloc)
         result = (Struct_140607ce0*)sub_14060b5e0(alloc, self);
-    *(void**)&this->unk20 = result;
+    *(void**)&this->dataFolderContent = result;
     InstalledContent_Reset(self);
     // holder is the global ScriptEventSourceHolder; +0x688 is a sub-object registered with self
     Struct_140607ce0_holder* holder = (Struct_140607ce0_holder*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (high)
@@ -245,7 +245,7 @@ InstalledContent* InstalledContent::ScriptEventSource() {
 // sub_140609560: if (*(u8*)(a1+0x18)) sub_1406096d0(a1); return 0;
 BSEventNotifyControl InstalledContent::ProcessEvent() {
     SKD_FN(140609560);
-    if (this->unk18)
+    if (this->isInitialized)
         sub_1406096d0(this);
     return BSEventNotifyControl::kContinue;
 }
@@ -258,25 +258,25 @@ InstalledContent* InstalledContent::DeletingDtor(char flags /* src: GUESS (mediu
     (*(void**)this) = InstalledContent_vftable;
     InstalledContent_Reset(this);  // InstalledContent::Reset
     FileStreamRequests_Shutdown();
-    Struct_14060b5e0* ownedObj = this->unk20;  // src: GUESS (medium) (owned object freed with size 0x60)
+    Struct_14060b5e0* ownedObj = this->dataFolderContent;  // src: GUESS (medium) (owned object freed with size 0x60)
     if (ownedObj) {
         sub_14060b680(ownedObj);  // DestroyThreeBSTArrayContainer
         operator_delete_sized(ownedObj, 0x60);
     }
     ScriptEventSourceHolder* singletonBase = (ScriptEventSourceHolder*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (medium) (ScriptEventSourceHolder singleton)
     BSTEventSource_RemoveSink_0b2e0(&singletonBase->__vftable_BSTEventSource__688, this);  // BSTEventSource::RemoveSink
-    if (*(void**)&this->unk40) {
-        BSTArrayHeapAllocator_Deallocate(&this->unk40);  // BSTArrayBase::FreeBuffer
-        this->unk40.size = 0;
+    if (*(void**)&this->registeredPluginEntries) {
+        BSTArrayHeapAllocator_Deallocate(&this->registeredPluginEntries);  // BSTArrayBase::FreeBuffer
+        this->registeredPluginEntries.size = 0;
     }
-    BSTArrayBase_dtor_e0ca0(&this->unk40.size);
-    BSTArrayHeapAllocator_dtor(&this->unk40);
-    if (*(void**)&this->unk28) {
-        BSTArrayHeapAllocator_Deallocate(&this->unk28);  // BSTArrayBase::FreeBuffer
-        this->unk28.size = 0;
+    BSTArrayBase_dtor_e0ca0(&this->registeredPluginEntries.size);
+    BSTArrayHeapAllocator_dtor(&this->registeredPluginEntries);
+    if (*(void**)&this->pluginEntries) {
+        BSTArrayHeapAllocator_Deallocate(&this->pluginEntries);  // BSTArrayBase::FreeBuffer
+        this->pluginEntries.size = 0;
     }
-    BSTArrayBase_dtor_e0ca0(&this->unk28.size);
-    BSTArrayHeapAllocator_dtor(&this->unk28);
+    BSTArrayBase_dtor_e0ca0(&this->pluginEntries.size);
+    BSTArrayHeapAllocator_dtor(&this->pluginEntries);
     (*(void**)this) = BSTEventSink_TESLoadGameEvent_vftable;
     g_pInstalledContent = nullptr;
     if (flags & 1)
@@ -296,9 +296,9 @@ void InstalledContent::CollectAndDispatchRecords() {
     StrArray strList;  // src: GUESS (medium)
     TempSlot slot;  // src: GUESS (medium)
 
-    uint32_t primaryCount = this->unk28.size;  // src: GUESS (medium)
+    uint32_t primaryCount = this->pluginEntries.size;  // src: GUESS (medium)
     for (uint32_t i = 0; i < primaryCount; ++i) {
-        Struct_1406096d0_entry* entry = (Struct_1406096d0_entry*)((char**)this->unk28.data)[i];  // src: GUESS (medium)
+        Struct_1406096d0_entry* entry = (Struct_1406096d0_entry*)((char**)this->pluginEntries.data)[i];  // src: GUESS (medium)
         bool matched;  // src: GUESS (medium)
         if (entry) {
             Rec localRec;
@@ -327,9 +327,9 @@ void InstalledContent::CollectAndDispatchRecords() {
         }
     }
 
-    uint32_t secondaryCount = this->unk40.size;  // src: GUESS (medium)
+    uint32_t secondaryCount = this->registeredPluginEntries.size;  // src: GUESS (medium)
     for (uint32_t j = 0; j < secondaryCount; ++j) {
-        Struct_1406096d0_entry* entry = (Struct_1406096d0_entry*)((char**)this->unk40.data)[j];  // src: GUESS (medium)
+        Struct_1406096d0_entry* entry = (Struct_1406096d0_entry*)((char**)this->registeredPluginEntries.data)[j];  // src: GUESS (medium)
         Rec localRec;
         new (&localRec) RecWrap(entry->unk10, entry->unk14,
                                 (const char*)entry->unk18, (const char*)entry->unk28);

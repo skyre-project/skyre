@@ -169,7 +169,7 @@ unsigned int BGSScene::ProcessActions() {
     }
     if (c.ctxFlag) {
     L6:
-        this->unkB1 = 1;
+        this->arePhaseActionsComplete = 1;
     }
     return result;
 }

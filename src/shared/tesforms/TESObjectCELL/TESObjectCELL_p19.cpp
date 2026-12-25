@@ -256,7 +256,7 @@ void TESObjectCELL::TestObjectAgainstMultibounds(TESObjectREFR* param_2, char pa
             if ((*(unsigned char*)&this->cellFlags & 1) == 0)
                 plVar23 = (Struct_1402ca230_plVar23*)*(long long**)&this->worldSpace->multiboundRefMap;
             else
-                plVar23 = (Struct_1402ca230_plVar23*)&this->loadedData->unkB0[0];
+                plVar23 = (Struct_1402ca230_plVar23*)&this->loadedData->multiboundRefMap[0];
             long long* local_108 = (long long*)plVar23;
             long long* plVar13 = (long long*)NiTObjectArray_FindFirstNonNull((long long*)plVar23);
 
@@ -346,7 +346,7 @@ void TESObjectCELL::TestObjectAgainstMultibounds(TESObjectREFR* param_2, char pa
                                         if (task != 0) {
                                             ((long long*)task)[0] = (long long)vtbl_1417eeea8;
                                             task->refCount = 0;
-                                            task->unk0C = 0;
+                                            task->taskState = 0;
                                             *(long long*)&task->unk10 = 0;
                                             _InterlockedExchangeAdd((long*)&_DAT_14331f568, 1);
                                             *(long long*)&task->unk10 = (*(long long*)&task->unk10 & 0xffffffffff00ffffULL) + 0x40000;

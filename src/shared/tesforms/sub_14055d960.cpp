@@ -164,11 +164,11 @@ extern "C" void sub_14055d960(Struct_14055d960* objPtr /* src: GUESS (medium) */
     CombatThreadContext* mgr = (CombatThreadContext*)((Struct_14055d960_unk158*)(((Struct_14055d960_ptr_tls6a0*)ptr_tls6a0)->unk158))->unk20;  // src: GUESS (low)
     char* refPtr;  // src: GUESS (medium)
     unsigned handle;  // src: GUESS (medium)
-    if (mgr->unkC8 != 0) {
-        refPtr = (char*)mgr->unkD0;
+    if (mgr->useActorPointers != 0) {
+        refPtr = (char*)mgr->actor;
         handle = 0;
     } else {
-        handle = mgr->unk28;
+        handle = mgr->actorHandle;
         refPtr = nullptr;
     }
 

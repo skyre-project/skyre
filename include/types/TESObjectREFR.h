@@ -430,7 +430,7 @@ struct TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEvent
     TESObjectCELL* parentCell;                // 60
     LOADED_REF_DATA* loadedData;              // 68
     clib::ExtraDataList extraList;            // 70  ExtraDataList
-    clib::BSSpinLock unk90;                   // 90  BSSpinLock
+    clib::BSSpinLock referenceLock;           // 90  BSSpinLock  // src: GUESS (confidence: medium) (recursive spin lock held while updating or tearing down the reference)
     uint16_t refScale;                        // 98  std::uint16_t
     int8_t modelState;                        // 9A  std::int8_t
     bool preDestroyed;                        // 9B
@@ -881,7 +881,7 @@ static_assert(offsetof(TESObjectREFR, data) == 0x40, "TESObjectREFR layout");
 static_assert(offsetof(TESObjectREFR, parentCell) == 0x60, "TESObjectREFR layout");
 static_assert(offsetof(TESObjectREFR, loadedData) == 0x68, "TESObjectREFR layout");
 static_assert(offsetof(TESObjectREFR, extraList) == 0x70, "TESObjectREFR layout");
-static_assert(offsetof(TESObjectREFR, unk90) == 0x90, "TESObjectREFR layout");
+static_assert(offsetof(TESObjectREFR, referenceLock) == 0x90, "TESObjectREFR layout");
 static_assert(offsetof(TESObjectREFR, refScale) == 0x98, "TESObjectREFR layout");
 static_assert(offsetof(TESObjectREFR, modelState) == 0x9A, "TESObjectREFR layout");
 static_assert(offsetof(TESObjectREFR, preDestroyed) == 0x9B, "TESObjectREFR layout");

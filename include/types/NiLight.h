@@ -145,7 +145,7 @@ static_assert(offsetof(NiLight, flags) == 0xF4, "NiLight layout");
 static_assert(offsetof(NiLight, userData) == 0xF8, "NiLight layout");
 static_assert(offsetof(NiLight, fadeAmount) == 0x100, "NiLight layout");
 static_assert(offsetof(NiLight, lastUpdatedFrameCounter) == 0x104, "NiLight layout");
-static_assert(offsetof(NiLight, unk108) == 0x108, "NiLight layout");
+static_assert(offsetof(NiLight, lodMode) == 0x108, "NiLight layout");
 static_assert(offsetof(NiLight, flags02) == 0x109, "NiLight layout");
 static_assert(offsetof(NiLight, unk10A) == 0x10A, "NiLight layout");
 static_assert(offsetof(NiLight, pad10C) == 0x10C, "NiLight layout");

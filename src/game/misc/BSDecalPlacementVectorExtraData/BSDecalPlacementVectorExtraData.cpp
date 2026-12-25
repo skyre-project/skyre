@@ -137,7 +137,7 @@ void* BSDecalPlacementVectorExtraData::CreateClone(NiCloningProcess* ctx /* src:
             obj->unk78 = 0;
             obj->unk68 = nullptr;
             obj->unk70 = nullptr;
-            obj->unk28 = nullptr;
+            obj->groups = nullptr;
             obj->unk30 = nullptr;
             obj->unk38 = nullptr;
             obj->unk40 = nullptr;
@@ -169,11 +169,11 @@ void BSDecalPlacementVectorExtraData::LoadBinary(NiStream* stream /* src: GUESS 
     for (uint16_t i = 0; i < this->groupCount; ++i) {  // src: GUESS (high)
         Entry* e = new Entry();  // src: GUESS (medium)
         elemSize = 2;
-        ((Entry**)(&this->unk28))[(size_t)i] = e;
+        ((Entry**)(&this->groups))[(size_t)i] = e;
         rdr = stream->iStr;
         rdr->_absoluteCurrentPos += ((uint32_t (*)(StreamReader*, void*, uint32_t, uint32_t*, uint32_t))rdr->_readFn)((StreamReader*)rdr, e, 2, &elemSize, 1);
 
-        Entry* cur = ((Entry**)(&this->unk28))[(size_t)i];  // src: GUESS (low)
+        Entry* cur = ((Entry**)(&this->groups))[(size_t)i];  // src: GUESS (low)
         if (cur->count) {
             rdr = stream->iStr;
             elemSize = 4;
@@ -181,7 +181,7 @@ void BSDecalPlacementVectorExtraData::LoadBinary(NiStream* stream /* src: GUESS 
             elemSize = 4;
             rdr->_absoluteCurrentPos += n;
 
-            cur = ((Entry**)(&this->unk28))[(size_t)i];
+            cur = ((Entry**)(&this->groups))[(size_t)i];
             rdr = stream->iStr;
             rdr->_absoluteCurrentPos += ((uint32_t (*)(StreamReader*, void*, uint32_t, uint32_t*, uint32_t))rdr->_readFn)((StreamReader*)rdr, cur->b, (uint32_t)cur->count * 12, &elemSize, 1);
         }
@@ -236,7 +236,7 @@ BSDecalPlacementVectorExtraData* BSDecalPlacementVectorExtraData::Construct(int 
     this->unk78 = 0;
     this->unk68 = 0;
     this->unk70 = 0;
-    this->unk28 = 0;
+    this->groups = 0;
     this->unk30 = 0;
     this->unk38 = 0;
     this->unk40 = 0;
@@ -253,7 +253,7 @@ void* BSDecalPlacementVectorExtraData::DeletingDtor(char flags /* src: GUESS (me
     SKD_FN(1410016e0);
     BSDecalPlacementVectorExtraData* bytes = this;  // byte-offset view for the slot array at 0x28 (src: GUESS (low))
     (*(void**)this) = BSDecalPlacementVectorExtraData_vftable;
-    void** slots = &bytes->unk28;  // src: GUESS (medium)
+    void** slots = &bytes->groups;  // src: GUESS (medium)
     int n = 8;
     do {
         if (*slots)
@@ -296,7 +296,7 @@ BSDecalPlacementVectorExtraData* BSDecalPlacementVectorExtraData::CreateClone_14
             obj->unk78 = 0;
             obj->unk68 = nullptr;
             obj->unk70 = nullptr;
-            obj->unk28 = nullptr;
+            obj->groups = nullptr;
             obj->unk30 = nullptr;
             obj->unk38 = nullptr;
             obj->unk40 = nullptr;
@@ -331,7 +331,7 @@ BSDecalPlacementVectorExtraData* BSDecalPlacementVectorExtraData::CreateClone_14
         obj->unk78 = 0;
         obj->unk68 = 0;
         obj->unk70 = 0;
-        obj->unk28 = 0;
+        obj->groups = 0;
         obj->unk30 = 0;
         obj->unk38 = 0;
         obj->unk40 = 0;

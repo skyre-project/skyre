@@ -278,7 +278,7 @@ long long BSTaskManager::Destruct() {
     SKD_FN(140fc2aa0);
     *(char**)this = BSTaskManager_vftable;
     unsigned idx = 0;  // src: GUESS (medium) (loop index over task slots)
-    if (idx < this->unkA8) {
+    if (idx < this->workerThreadCount) {
         do {
             BSThread_Close(ARRAY_ELEMENT(Struct_BSTaskManager_unk98_el, this->unk98, idx)->unk00);
             Struct_140fc2aa0_slotPtr* slotPtr = (Struct_140fc2aa0_slotPtr*)ARRAY_ELEMENT(Struct_BSTaskManager_unk98_el, this->unk98, idx);  // src: GUESS (medium) (address of current slot)
@@ -287,7 +287,7 @@ long long BSTaskManager::Destruct() {
                 ((PolymorphicObject*)task)->DeletingDtor(1);
             }
             idx = idx + 1;
-        } while (idx < this->unkA8);
+        } while (idx < this->workerThreadCount);
     }
     Opaque_140fc2aa0_slotArray* slotArray = (Opaque_140fc2aa0_slotArray*)this->unk98;  // src: GUESS (medium) (first task array, freed below)
     if (MemoryManager_Instance_uiinitFence != 2)
@@ -297,7 +297,7 @@ long long BSTaskManager::Destruct() {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     MemoryManager_Instance_cbuffer.Deallocate(auxArray, false);
-    sub_140fc4040((char*)&this->unk40[0]);
+    sub_140fc4040((char*)&this->waitActionSource[0]);
     return SynchronizedMap_dtor((char*)this);
 }
 
@@ -307,7 +307,7 @@ char BSTaskManager::AddTask(char* req /* src: GUESS (medium) */) {
     SKD_FN(140fc2c50);
     int state = ((Struct_140fc2c50_req*)req)->unk0C;  // src: GUESS (medium) current claim state, 6 = done
     if (state != 6) {
-        int prevState = _InterlockedCompareExchange((volatile long*)&((BSTask*)req)->unk0C, 2, state);  // src: GUESS (medium) state read back by CAS
+        int prevState = _InterlockedCompareExchange((volatile long*)&((BSTask*)req)->taskState, 2, state);  // src: GUESS (medium) state read back by CAS
         _mm_mfence();
         if (state == prevState) {
             unsigned slot = ((unsigned (*)(void*, void*))(*(const BSTaskManager_vtbl**)this)->vf8)(this, ((Struct_140fc2c50_req*)req)->unk10);  // src: GUESS (low) per-target slot index
@@ -320,7 +320,7 @@ char BSTaskManager::AddTask(char* req /* src: GUESS (medium) */) {
             }
             if (claimed) {
                 _InterlockedIncrement(ARRAY_ELEMENT(volatile long, this->unkB0, slot));
-                _InterlockedIncrement((volatile long*)&this->unkB8);
+                _InterlockedIncrement((volatile long*)&this->pendingTaskCount);
                 ((Struct_140fc2c50_req*)req)->unk0C = 1;
                 SetEvent(*(HANDLE*)&((Struct_140fc2c50_unk98*)(*(char**)this->unk98))->unk50[0]);
                 return 1;
@@ -334,9 +334,9 @@ char BSTaskManager::AddTask(char* req /* src: GUESS (medium) */) {
 // sub_140fc2dc0  name: BSTaskManager::FinishTask  // src: LE_MAP (?FinishTask@BSTaskManager@@UAEXPAVBSTask@@@Z, matched by vtable slot 0x13 of BSTaskManager +1 more)
 bool BSTaskManager::FinishTask(AudioLoadToCacheTask* stateObj /* src: GUESS (low) */) {
     SKD_FN(140fc2dc0);
-    stateObj->unk0C = 4;  // state field at +0xc; no header layout for this object yet
+    stateObj->taskState = 4;  // state field at +0xc; no header layout for this object yet
     stateObj->Finish();
-    stateObj->unk0C = 5;
+    stateObj->taskState = 5;
     _mm_mfence();  // publish state change before the tail call
     return BSTaskManager_RemoveTask((IOManager*)this, stateObj);
 }
@@ -381,14 +381,14 @@ void BSTaskManager::ProcessTasks() {
                         unsigned idx = ((unsigned (*)(void*, void*))vf(this, SlotOf(BSTaskManager, vf8)))(this, e->unk10);  // src: GUESS (low) slot index
                         if (((unsigned char (*)(void*, void*))vf(this, SlotOf(BSTaskManager, vf5)))(this, e->unk10)) {
                             _InterlockedDecrement((volatile long*)(&((unsigned int*)this->unkB0)[(long long)idx]));
-                            _InterlockedDecrement((volatile long*)&this->unkB8);
+                            _InterlockedDecrement((volatile long*)&this->pendingTaskCount);
                         }
                         e = (Struct_140fc2c50_req*)ref;
                         ((void (*)(void*, int, int))(*(const BSTask_vtbl**)e)->Cancel)(e, 1, 0);  // class: GUESS (confidence: medium) (read, not recorded)
                         break;
                     } else if (st <= 4) {
                         int ev = 0;  // src: GUESS (low) wait event
-                        BSTEventSource_enum_BSTaskManagerWaitAction_Notify(&this->unk40[0], &ev);
+                        BSTEventSource_enum_BSTaskManagerWaitAction_Notify(&this->waitActionSource[0], &ev);
                         _mm_pause();
                         continue;
                     } else if (st == 5) {
@@ -429,21 +429,21 @@ void BSTaskManager::ProcessTasks() {
 char BSTaskManager::RequeueTask(BSTask* task /* src: GUESS (medium) */, void* payload /* src: GUESS (medium) */) {
     SKD_FN(140fc3390);
     IOManager* self /* src: GUESS (low) */ = (IOManager*)this;
-    // unk0C holds the task state: 0 = idle, 1 = queued, 2 = running (CAS-guarded)
-    int prevState = task->unk0C;  // src: GUESS (medium)
+    // taskState holds the task state: 0 = idle, 1 = queued, 2 = running (CAS-guarded)
+    int prevState = task->taskState;  // src: GUESS (medium)
     if (!prevState) {
         *(void**)&task->unk10 = payload;
         return 1;
     }
     if (prevState >= 3)
         return 0;
-    int casResult = _InterlockedCompareExchange((volatile long*)&task->unk0C, 2, prevState);  // src: GUESS (medium)
+    int casResult = _InterlockedCompareExchange((volatile long*)&task->taskState, 2, prevState);  // src: GUESS (medium)
     _mm_mfence();
     if (casResult == prevState) {
         // releases the task from the owning resource collection (BSQueuedResourceCollectionBase::ReleaseTask)
         BSTaskManager_RemoveTask(self, task);
         *(void**)&task->unk10 = payload;
-        int casResult2 = _InterlockedCompareExchange((volatile long*)&task->unk0C, 0, 2);  // src: GUESS (medium)
+        int casResult2 = _InterlockedCompareExchange((volatile long*)&task->taskState, 0, 2);  // src: GUESS (medium)
         _mm_mfence();
         // owner vtable slot 0x88: completion callback, only when the task is still marked running
         if (casResult2 == 2)
@@ -459,14 +459,14 @@ bool BSTaskManager::ShutdownWorkers() {
     SKD_FN(140fc3840);
     if (this->unkA4 != 0) {
         if (_InterlockedExchangeAdd((long*)&this->unkA4, -1) - 1 == 0) {
-            unsigned totalCount = this->unkA8;  // src: GUESS (medium) compared against loop bound
+            unsigned totalCount = this->workerThreadCount;  // src: GUESS (medium) compared against loop bound
             unsigned pendingCount = this->unkA0;  // src: GUESS (medium) decremented as workers are signalled
             if (pendingCount != totalCount) {
                 do {
                     int v = 3;  // src: GUESS (low) message code posted to the queue
-                    BSTEventSource_enum_BSTaskManagerWaitAction_Notify(&this->unk40[0], &v);  // BSTEventSource<Event>::SendEvent
+                    BSTEventSource_enum_BSTaskManagerWaitAction_Notify(&this->waitActionSource[0], &v);  // BSTEventSource<Event>::SendEvent
                     Sleep(1);
-                    totalCount = this->unkA8;
+                    totalCount = this->workerThreadCount;
                     pendingCount = this->unkA0;
                 } while (pendingCount != totalCount);
             }
@@ -479,7 +479,7 @@ bool BSTaskManager::ShutdownWorkers() {
                     _InterlockedDecrement((long*)&this->unkA0);
                     unsigned k = (unsigned)i + 1;  // src: GUESS (high) next index
                     i = k;
-                } while (i < this->unkA8);
+                } while (i < this->workerThreadCount);
             }
             return true;
         }
@@ -492,7 +492,7 @@ long long BSTaskManager::DeletingDtor(char flags /* src: GUESS (medium) */) {
     SKD_FN(140fc4620);
     (*(void**)this) = BSTaskManager_vftable;
     // loop over task array; count lives at +0xA8 (inside the unnamed pad)
-    for (unsigned int i = 0; i < *(volatile unsigned int*)&this->unkA8; i = i + 1) {  // src: GUESS (low)
+    for (unsigned int i = 0; i < *(volatile unsigned int*)&this->workerThreadCount; i = i + 1) {  // src: GUESS (low)
         char* arr = (char*)this->unk98;  // src: GUESS (medium)
         BSThread_Close(*(void**)(arr + 8 * (long long)i));
         void** task = ((void***)this->unk98)[(long long)i];  // src: GUESS (medium)
@@ -507,7 +507,7 @@ long long BSTaskManager::DeletingDtor(char flags /* src: GUESS (medium) */) {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     MemoryManager_Instance_cbuffer.Deallocate(poolB0, 0);
-    sub_140fc4040((char*)&this->unk40[0]);
+    sub_140fc4040((char*)&this->waitActionSource[0]);
     SynchronizedMap_dtor((char*)this);
     if (flags & 1)
         operator_delete_sized(this, 0xC0);
@@ -542,7 +542,7 @@ void BSTaskManager::CancelTask(IOTask* task /* src: GUESS (medium) */, QueuedFil
     BSTaskThread_sDoPauseSleep = 0;
 
     long long code;  // src: GUESS (medium) -- transition kind passed to the vcall
-    char* statePtr = (char*)&task->unk0C;  // src: GUESS (high) -- state field at +0xc
+    char* statePtr = (char*)&task->taskState;  // src: GUESS (high) -- state field at +0xc
     for (;;) {
         _mm_mfence();
         switch (*(int*)statePtr) {
@@ -569,7 +569,7 @@ void BSTaskManager::CancelTask(IOTask* task /* src: GUESS (medium) */, QueuedFil
         case 3:
         case 4: {
             int loc = 0;  // src: GUESS (low) -- out-param for the helper
-            ((void (*)(void*, void*))BSTEventSource_enum_BSTaskManagerWaitAction_Notify)((void*)&self->unk40[0], &loc);
+            ((void (*)(void*, void*))BSTEventSource_enum_BSTaskManagerWaitAction_Notify)((void*)&self->waitActionSource[0], &loc);
             break;
         }
         case 5:

@@ -174,7 +174,7 @@ static_assert(offsetof(BSFaceGenNiNode, flags) == 0xF4, "BSFaceGenNiNode layout"
 static_assert(offsetof(BSFaceGenNiNode, userData) == 0xF8, "BSFaceGenNiNode layout");
 static_assert(offsetof(BSFaceGenNiNode, fadeAmount) == 0x100, "BSFaceGenNiNode layout");
 static_assert(offsetof(BSFaceGenNiNode, lastUpdatedFrameCounter) == 0x104, "BSFaceGenNiNode layout");
-static_assert(offsetof(BSFaceGenNiNode, unk108) == 0x108, "BSFaceGenNiNode layout");
+static_assert(offsetof(BSFaceGenNiNode, lodMode) == 0x108, "BSFaceGenNiNode layout");
 static_assert(offsetof(BSFaceGenNiNode, flags02) == 0x109, "BSFaceGenNiNode layout");
 static_assert(offsetof(BSFaceGenNiNode, unk10A) == 0x10A, "BSFaceGenNiNode layout");
 static_assert(offsetof(BSFaceGenNiNode, pad10C) == 0x10C, "BSFaceGenNiNode layout");

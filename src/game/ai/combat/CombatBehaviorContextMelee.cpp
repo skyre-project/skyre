@@ -1149,11 +1149,11 @@ bool CombatBehaviorContextMelee::CheckAttackRange() {
     Actor* p1;  // src: GUESS (low) [retyped p1 -> Actor: GUESS (confidence: medium), read off the code]
     unsigned id1;  // src: GUESS (medium)
     // Flag at +0xC8 selects between a direct pointer and a handle that must be resolved.
-    if (ctx1->unkC8) {
-        p1 = (Actor*)ctx1->unkD0;
+    if (ctx1->useActorPointers) {
+        p1 = (Actor*)ctx1->actor;
         id1 = 0;
     } else {
-        id1 = ctx1->unk28;
+        id1 = ctx1->actorHandle;
         p1 = nullptr;
     }
     h1.handle = id1;
@@ -1173,11 +1173,11 @@ bool CombatBehaviorContextMelee::CheckAttackRange() {
     char* p2;  // src: GUESS (low)
     unsigned id2;  // src: GUESS (medium)
     // Same resolve pattern as the first ref, using the second context offsets.
-    if (ctx2->unkC8) {
-        p2 = (char*)ctx2->unkD8;
+    if (ctx2->useActorPointers) {
+        p2 = (char*)ctx2->target;
         id2 = 0;
     } else {
-        id2 = ctx2->unk2C;
+        id2 = ctx2->targetHandle;
         p2 = nullptr;
     }
     h2.handle = id2;

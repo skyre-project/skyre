@@ -111,9 +111,9 @@ struct PointerArrayImplementation : public BasicArrayImplementation {
 };
 
 static_assert(sizeof(PointerArrayImplementation) == 0x30, "PointerArrayImplementation layout");
-static_assert(offsetof(PointerArrayImplementation, unk08) == 0x08, "PointerArrayImplementation layout");
-static_assert(offsetof(PointerArrayImplementation, unk10) == 0x10, "PointerArrayImplementation layout");
-static_assert(offsetof(PointerArrayImplementation, unk18) == 0x18, "PointerArrayImplementation layout");
-static_assert(offsetof(PointerArrayImplementation, unk1C) == 0x1C, "PointerArrayImplementation layout");
-static_assert(offsetof(PointerArrayImplementation, unk20) == 0x20, "PointerArrayImplementation layout");
+static_assert(offsetof(PointerArrayImplementation, memSizeAndFlags) == 0x08, "PointerArrayImplementation layout");
+static_assert(offsetof(PointerArrayImplementation, elements) == 0x10, "PointerArrayImplementation layout");
+static_assert(offsetof(PointerArrayImplementation, elementCount) == 0x18, "PointerArrayImplementation layout");
+static_assert(offsetof(PointerArrayImplementation, capacityAndFlags) == 0x1C, "PointerArrayImplementation layout");
+static_assert(offsetof(PointerArrayImplementation, allocator) == 0x20, "PointerArrayImplementation layout");
 static_assert(offsetof(PointerArrayImplementation, unk28) == 0x28, "PointerArrayImplementation layout");

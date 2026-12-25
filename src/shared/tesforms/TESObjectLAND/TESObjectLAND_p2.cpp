@@ -234,7 +234,7 @@ void TESObjectLAND::PreloadGrassData(QueuedReference* ref /* src: GUESS (medium)
         JobObj* job;
         if (raw) {
             if (ref) {
-                unsigned char b = (ref->unk10) >> 16;
+                unsigned char b = (ref->taskKey) >> 16;
                 job = (JobObj*)BGSQueuedGrassModelHandles_ctor((char*)raw, b, ref);
             } else {
                 job = (JobObj*)BGSQueuedGrassModelHandles_ctor((char*)raw, 0, ref);

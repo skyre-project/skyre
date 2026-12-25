@@ -81,13 +81,13 @@ struct VariableIntArrayImplementation : public hkDataArrayImpl {
 
     int32_t arrayType;                        // 10  std::int32_t  // src: FO4_PDB +0x10 (old: unk10)
     unsigned char _pad_14[0x4];
-    uint64_t unk18;                           // 18  std::uint64_t
-    uint32_t unk20;                           // 20  std::uint32_t
-    int32_t unk24;                            // 24  std::int32_t
-    void* unk28;                              // 28
-    uint32_t unk30;                           // 30  std::uint32_t
-    int32_t unk34;                            // 34  std::int32_t
-    void* unk38;                              // 38
+    uint64_t intValues;                       // 18  std::uint64_t  // src: GUESS (confidence: high) (4-byte element array written by setInt and grown by setSize)
+    uint32_t intCount;                        // 20  std::uint32_t  // src: GUESS (confidence: high) (element count of the 4-byte array, updated by setSize and cleared)
+    int32_t intCapacityAndFlags;              // 24  std::int32_t  // src: GUESS (confidence: high) (low 30 bits capacity, high bit means the 4-byte array is not freed)
+    void* int64Values;                        // 28  // src: GUESS (confidence: high) (8-byte element array written by setInt64 and grown by setSize)
+    uint32_t int64Count;                      // 30  std::uint32_t  // src: GUESS (confidence: high) (element count of the 8-byte array, updated by setSize and cleared)
+    int32_t int64CapacityAndFlags;            // 34  std::int32_t  // src: GUESS (confidence: high) (low 30 bits capacity, high bit means the 8-byte array is not freed)
+    void* allocator;                          // 38  // src: GUESS (confidence: high) (Havok memory allocator used to grow and free both arrays)
     uint8_t assigned;                         // 40  std::uint8_t  // src: FO4_PDB +0x40 (old: unk40)
     unsigned char _pad_41[0x7];
 
@@ -107,11 +107,11 @@ struct VariableIntArrayImplementation : public hkDataArrayImpl {
 static_assert(sizeof(VariableIntArrayImplementation) == 0x48, "VariableIntArrayImplementation layout");
 static_assert(offsetof(VariableIntArrayImplementation, hkDataRefCounted::memSize) == 0x08, "VariableIntArrayImplementation layout");
 static_assert(offsetof(VariableIntArrayImplementation, arrayType) == 0x10, "VariableIntArrayImplementation layout");
-static_assert(offsetof(VariableIntArrayImplementation, unk18) == 0x18, "VariableIntArrayImplementation layout");
-static_assert(offsetof(VariableIntArrayImplementation, unk20) == 0x20, "VariableIntArrayImplementation layout");
-static_assert(offsetof(VariableIntArrayImplementation, unk24) == 0x24, "VariableIntArrayImplementation layout");
-static_assert(offsetof(VariableIntArrayImplementation, unk28) == 0x28, "VariableIntArrayImplementation layout");
-static_assert(offsetof(VariableIntArrayImplementation, unk30) == 0x30, "VariableIntArrayImplementation layout");
-static_assert(offsetof(VariableIntArrayImplementation, unk34) == 0x34, "VariableIntArrayImplementation layout");
-static_assert(offsetof(VariableIntArrayImplementation, unk38) == 0x38, "VariableIntArrayImplementation layout");
+static_assert(offsetof(VariableIntArrayImplementation, intValues) == 0x18, "VariableIntArrayImplementation layout");
+static_assert(offsetof(VariableIntArrayImplementation, intCount) == 0x20, "VariableIntArrayImplementation layout");
+static_assert(offsetof(VariableIntArrayImplementation, intCapacityAndFlags) == 0x24, "VariableIntArrayImplementation layout");
+static_assert(offsetof(VariableIntArrayImplementation, int64Values) == 0x28, "VariableIntArrayImplementation layout");
+static_assert(offsetof(VariableIntArrayImplementation, int64Count) == 0x30, "VariableIntArrayImplementation layout");
+static_assert(offsetof(VariableIntArrayImplementation, int64CapacityAndFlags) == 0x34, "VariableIntArrayImplementation layout");
+static_assert(offsetof(VariableIntArrayImplementation, allocator) == 0x38, "VariableIntArrayImplementation layout");
 static_assert(offsetof(VariableIntArrayImplementation, assigned) == 0x40, "VariableIntArrayImplementation layout");

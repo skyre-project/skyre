@@ -115,7 +115,7 @@ extern "C" void sub_14060b770(Struct_14060b770_a1* a1) {
     a1->unk38 = ~0ULL;
 
     BSWin32GameDataSystemUtility* base1 = (BSWin32GameDataSystemUtility*)sub_1415999d0();
-    BSString_Format_c9390(p3.buf, "%s%s", (char*)&base1->unk454, "data");
+    BSString_Format_c9390(p3.buf, "%s%s", (char*)&base1->gamePath, "data");
 
     const char* defStr = str_Empty_19;
     const char* s1 = defStr;
@@ -128,7 +128,7 @@ extern "C" void sub_14060b770(Struct_14060b770_a1* a1) {
     p1.len = 0;
     const char* g1 = g_pszMods;
     BSWin32GameDataSystemUtility* base2 = (BSWin32GameDataSystemUtility*)sub_1415999d0();
-    BSString_Format_c9390(p1.buf, "%s%s", (char*)&base2->unk454, g1);
+    BSString_Format_c9390(p1.buf, "%s%s", (char*)&base2->gamePath, g1);
 
     const char* s2 = defStr;
     if (p1.ptr)
@@ -140,7 +140,7 @@ extern "C" void sub_14060b770(Struct_14060b770_a1* a1) {
     p2.len = 0;
     const char* g2 = g_pszCreations;
     BSWin32GameDataSystemUtility* base3 = (BSWin32GameDataSystemUtility*)sub_1415999d0();
-    BSString_Format_c9390(p2.buf, "%s%s", (char*)&base3->unk454, g2);
+    BSString_Format_c9390(p2.buf, "%s%s", (char*)&base3->gamePath, g2);
 
     const char* s3 = defStr;
     if (p2.ptr)
@@ -167,7 +167,7 @@ extern "C" void sub_14060b770(Struct_14060b770_a1* a1) {
     p4.ptr = nullptr;
     p4.len = 0;
     BSWin32GameDataSystemUtility* base4 = (BSWin32GameDataSystemUtility*)sub_1415999d0();
-    BSString_Format_c9390(p4.buf, "%sdata", (char*)&base4->unk454);
+    BSString_Format_c9390(p4.buf, "%sdata", (char*)&base4->gamePath);
 
     char* selfHolder = (char*)a1;
     if (p4.ptr)

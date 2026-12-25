@@ -177,7 +177,7 @@ static_assert(offsetof(BSMultiBoundNode, flags) == 0xF4, "BSMultiBoundNode layou
 static_assert(offsetof(BSMultiBoundNode, userData) == 0xF8, "BSMultiBoundNode layout");
 static_assert(offsetof(BSMultiBoundNode, fadeAmount) == 0x100, "BSMultiBoundNode layout");
 static_assert(offsetof(BSMultiBoundNode, lastUpdatedFrameCounter) == 0x104, "BSMultiBoundNode layout");
-static_assert(offsetof(BSMultiBoundNode, unk108) == 0x108, "BSMultiBoundNode layout");
+static_assert(offsetof(BSMultiBoundNode, lodMode) == 0x108, "BSMultiBoundNode layout");
 static_assert(offsetof(BSMultiBoundNode, flags02) == 0x109, "BSMultiBoundNode layout");
 static_assert(offsetof(BSMultiBoundNode, unk10A) == 0x10A, "BSMultiBoundNode layout");
 static_assert(offsetof(BSMultiBoundNode, pad10C) == 0x10C, "BSMultiBoundNode layout");

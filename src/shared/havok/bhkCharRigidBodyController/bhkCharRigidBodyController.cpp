@@ -1042,7 +1042,7 @@ char bhkCharRigidBodyController::Initialize(char* a2) {
     SKD_FN(14109a720);
     ::sub_141067390((char*)this, a2);
 
-    int idx = this->unk278;
+    int idx = this->currentShapeIndex;
     RefObj* raw = (idx < 2 ? NiPtr(((RefObj**)this->shapes)[idx]) : NiPtr(nullptr)).p;
 
     ((Struct_14109a720_a2*)a2)->unkC0 = ((Struct_14109a720_a2*)a2)->unk18;
@@ -1424,10 +1424,10 @@ void bhkCharRigidBodyController::CheckStickyCollisions() {
             Struct_14109bec0_entry* entry = (Struct_14109bec0_entry*)((void**)h.a[1])[idx];  // src: GUESS (medium) (scrap entry object)
             unsigned int flags = entry->unk2C;  // src: GUESS (medium) (entry flag word, low 7 bits = type, high 16 = owner)
             if ((flags & 0x7F) == 0x1E) {
-                unsigned int filter = self->unk318;  // src: GUESS (medium) (optional owner filter, 0 = any)
+                unsigned int filter = self->stickyCollisionGroup;  // src: GUESS (medium) (optional owner filter, 0 = any)
                 if (!filter || (flags >> 16) == filter) {
                     ++*(unsigned int*)&self->numCollisions;
-                    if (self->unk31D) {
+                    if (self->stopsOnTargetContact) {
                         scaled[0] = NiPoint3_ZERO * scale;
                         scaled[1] = g_HighProcessData_ctor_float * scale;
                         scaled[2] = g_HighProcessData_ctor_float_2 * scale;

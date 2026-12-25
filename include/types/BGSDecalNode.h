@@ -162,7 +162,7 @@ static_assert(offsetof(BGSDecalNode, flags) == 0xF4, "BGSDecalNode layout");
 static_assert(offsetof(BGSDecalNode, userData) == 0xF8, "BGSDecalNode layout");
 static_assert(offsetof(BGSDecalNode, fadeAmount) == 0x100, "BGSDecalNode layout");
 static_assert(offsetof(BGSDecalNode, lastUpdatedFrameCounter) == 0x104, "BGSDecalNode layout");
-static_assert(offsetof(BGSDecalNode, unk108) == 0x108, "BGSDecalNode layout");
+static_assert(offsetof(BGSDecalNode, lodMode) == 0x108, "BGSDecalNode layout");
 static_assert(offsetof(BGSDecalNode, flags02) == 0x109, "BGSDecalNode layout");
 static_assert(offsetof(BGSDecalNode, unk10A) == 0x10A, "BGSDecalNode layout");
 static_assert(offsetof(BGSDecalNode, pad10C) == 0x10C, "BGSDecalNode layout");

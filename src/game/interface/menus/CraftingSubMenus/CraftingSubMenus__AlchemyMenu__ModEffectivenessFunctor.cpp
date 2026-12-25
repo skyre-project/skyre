@@ -56,7 +56,7 @@ long long CraftingSubMenus__AlchemyMenu__ModEffectivenessFunctor::ApplyEffectSca
         int rounded2 = truncated2 + ((product2 - (float)truncated2) >= 0.5f);  // src: GUESS (medium)
         duration = (int)(float)rounded2;
     }
-    g_pPlayer->unkBA0 = 0;
+    g_pPlayer->currentAlchemyEffect = 0;
     Effect_SetMagnitude(effect, magnitude);  // Effect::SetMagnitude
     Effect_SetDuration(effect, duration);  // Effect::SetDuration
     return 1;

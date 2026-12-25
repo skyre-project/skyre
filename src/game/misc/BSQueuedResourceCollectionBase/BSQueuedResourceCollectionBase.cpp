@@ -145,7 +145,7 @@ __int64 BSQueuedResourceCollectionBase::SubmitForProcessing() {
         // global manager's vtbl slot 0x88 is not in any shown header, so the call stays raw
         return ((long long (*)(void*, void*))(*(const BSTaskManager_vtbl**)pIOManager)->AddTask)(pIOManager, this);
     }
-    this->unk0C = 5;
+    this->taskState = 5;
     _mm_sfence();
     return vfEResult;  // src: GUESS (low)
 }
@@ -214,10 +214,10 @@ void BSQueuedResourceCollectionBase::DoOnChildrenFinished() {
     SKD_FN(140fc8500);
     // +0x50 is unk50 (int32_t); read raw so the compare stays unsigned as in the original.
     if (this->busyCount == 0) {
-        uint32_t state = this->unk0C;  // src: GUESS (medium)
+        uint32_t state = this->taskState;  // src: GUESS (medium)
         if (state <= 1) {
             // CAS 0x0C from state to 4; fence before and after.
-            bool ok = (_InterlockedCompareExchange((volatile long*)&this->unk0C, 4, state) == (long)state);  // src: GUESS (medium)
+            bool ok = (_InterlockedCompareExchange((volatile long*)&this->taskState, 4, state) == (long)state);  // src: GUESS (medium)
             _mm_mfence();
             if (ok) {
                 _mm_mfence();

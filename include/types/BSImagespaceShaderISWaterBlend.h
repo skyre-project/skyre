@@ -87,5 +87,5 @@ static_assert(offsetof(BSImagespaceShaderISWaterBlend, psConstantNames) == 0x150
 static_assert(offsetof(BSImagespaceShaderISWaterBlend, samplerNames) == 0x168, "BSImagespaceShaderISWaterBlend layout");
 static_assert(offsetof(BSImagespaceShaderISWaterBlend, uavNames) == 0x180, "BSImagespaceShaderISWaterBlend layout");
 static_assert(offsetof(BSImagespaceShaderISWaterBlend, computeShader) == 0x198, "BSImagespaceShaderISWaterBlend layout");
-static_assert(offsetof(BSImagespaceShaderISWaterBlend, unk1A0) == 0x1A0, "BSImagespaceShaderISWaterBlend layout");
+static_assert(offsetof(BSImagespaceShaderISWaterBlend, skipsGeometrySetup) == 0x1A0, "BSImagespaceShaderISWaterBlend layout");
 static_assert(offsetof(BSImagespaceShaderISWaterBlend, isComputeShader) == 0x1A1, "BSImagespaceShaderISWaterBlend layout");

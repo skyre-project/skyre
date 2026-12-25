@@ -86,5 +86,5 @@ static_assert(offsetof(BSImagespaceShaderWaterWadingHeightmap, psConstantNames) 
 static_assert(offsetof(BSImagespaceShaderWaterWadingHeightmap, samplerNames) == 0x168, "BSImagespaceShaderWaterWadingHeightmap layout");
 static_assert(offsetof(BSImagespaceShaderWaterWadingHeightmap, uavNames) == 0x180, "BSImagespaceShaderWaterWadingHeightmap layout");
 static_assert(offsetof(BSImagespaceShaderWaterWadingHeightmap, computeShader) == 0x198, "BSImagespaceShaderWaterWadingHeightmap layout");
-static_assert(offsetof(BSImagespaceShaderWaterWadingHeightmap, unk1A0) == 0x1A0, "BSImagespaceShaderWaterWadingHeightmap layout");
+static_assert(offsetof(BSImagespaceShaderWaterWadingHeightmap, skipsGeometrySetup) == 0x1A0, "BSImagespaceShaderWaterWadingHeightmap layout");
 static_assert(offsetof(BSImagespaceShaderWaterWadingHeightmap, isComputeShader) == 0x1A1, "BSImagespaceShaderWaterWadingHeightmap layout");

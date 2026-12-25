@@ -320,25 +320,25 @@ long Character::Predestroy_140739380() {
     threadId = GetCurrentThreadId();
     _mm_lfence();
     // Re-entrant lock: owner thread bumps the count, otherwise try to take ownership.
-    if (*(volatile unsigned*)&this->unk90.owningThread == threadId) {
-      _InterlockedIncrement((volatile long*)&this->unk90.lockCount);
+    if (*(volatile unsigned*)&this->referenceLock.owningThread == threadId) {
+      _InterlockedIncrement((volatile long*)&this->referenceLock.lockCount);
     } else {
-      status = _InterlockedCompareExchange((volatile long*)&this->unk90.lockCount, oneVal, 0);
+      status = _InterlockedCompareExchange((volatile long*)&this->referenceLock.lockCount, oneVal, 0);
       if (status)
         goto LABEL_10;
-      this->unk90.owningThread = threadId;
+      this->referenceLock.owningThread = threadId;
       _mm_sfence();
     }
     (*(void (**)(void*, int, int))(*(char**)this + 0x360))(this, 0, 0);
     _mm_lfence();
     status = GetCurrentThreadId();
-    if (*(volatile unsigned*)&this->unk90.owningThread == (unsigned)status) {
-      if (*(volatile long*)&this->unk90.lockCount == (long)oneVal) {
-        this->unk90.owningThread = zeroVal;
+    if (*(volatile unsigned*)&this->referenceLock.owningThread == (unsigned)status) {
+      if (*(volatile long*)&this->referenceLock.lockCount == (long)oneVal) {
+        this->referenceLock.owningThread = zeroVal;
         _mm_mfence();
-        status = _InterlockedCompareExchange((volatile long*)&this->unk90.lockCount, zeroVal, oneVal);
+        status = _InterlockedCompareExchange((volatile long*)&this->referenceLock.lockCount, zeroVal, oneVal);
       } else {
-        _InterlockedDecrement((volatile long*)&this->unk90.lockCount);
+        _InterlockedDecrement((volatile long*)&this->referenceLock.lockCount);
       }
     }
   }
@@ -824,12 +824,12 @@ unsigned int Character::IsChild_14073a9d0() {
 unsigned int Character::HasRagDoll_14073acf0() {
     SKD_FN(14073acf0);
     Actor* self = (Actor*)this;
-    return self->unk27A;
+    return self->hasRagDoll;
 }
 
 // sub_14073ad70  name: Character::SetRagDoll  // src: LE_MAP (by vtable slot, confidence: medium: slot 0xc4 of Actor; the LE vtable of the class has another number of slots; between two known ones equally many are open, and this is the function there)
 void Character::SetRagDoll_14073ad70(unsigned char b) {
     SKD_FN(14073ad70);
     Actor* self = (Actor*)this;
-    self->unk27A = b;
+    self->hasRagDoll = b;
 }

@@ -1312,7 +1312,7 @@ bool BSImagespaceShader::SetupTechnique() {
 // sub_141564a80: maps/updates VS and PS constant buffers and binds shader resources
 void BSImagespaceShader::SetupGeometry() {
     SKD_FN(141564a80);
-    if (this->unk1A0) {
+    if (this->skipsGeometrySetup) {
         return;
     }
 

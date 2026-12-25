@@ -88,5 +88,5 @@ static_assert(offsetof(BSImagespaceShaderNoiseNormalmap, psConstantNames) == 0x1
 static_assert(offsetof(BSImagespaceShaderNoiseNormalmap, samplerNames) == 0x168, "BSImagespaceShaderNoiseNormalmap layout");
 static_assert(offsetof(BSImagespaceShaderNoiseNormalmap, uavNames) == 0x180, "BSImagespaceShaderNoiseNormalmap layout");
 static_assert(offsetof(BSImagespaceShaderNoiseNormalmap, computeShader) == 0x198, "BSImagespaceShaderNoiseNormalmap layout");
-static_assert(offsetof(BSImagespaceShaderNoiseNormalmap, unk1A0) == 0x1A0, "BSImagespaceShaderNoiseNormalmap layout");
+static_assert(offsetof(BSImagespaceShaderNoiseNormalmap, skipsGeometrySetup) == 0x1A0, "BSImagespaceShaderNoiseNormalmap layout");
 static_assert(offsetof(BSImagespaceShaderNoiseNormalmap, isComputeShader) == 0x1A1, "BSImagespaceShaderNoiseNormalmap layout");

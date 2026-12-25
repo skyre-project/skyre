@@ -1283,7 +1283,7 @@ unsigned long long AIProcess::SetupSpecialIdle(Actor* actor /* src: GUESS (mediu
                 holder = this->high;
             }
             holder->currentProcessIdle = 0;
-            this->high->unk350 = BSUntypedPointerHandle_16_10_hNull;
+            this->high->currentIdleRefHandle = BSUntypedPointerHandle_16_10_hNull;
         }
     } else {
         BSFixedString_assign_b11e0(objNameBuf, (long long)target + 0x50);
@@ -1412,7 +1412,7 @@ void AIProcess::StopCurrentIdle(Actor* actor, char instantly) {
     }
     if (middleHigh) {
         middleHigh->idleChangeClearTime = fIdleChangeClearTime_Animation;
-        middleHigh->unk32F = isOver;
+        middleHigh->isIdleClearTimerRunning = isOver;
     }
     AIProcess_SetEating((long long)this, 0);
 }
@@ -1423,7 +1423,7 @@ void AIProcess::RandomlyPlaySpecialIdles(Actor* target /* src: GUESS (high) */) 
     SKD_FN(1406f22f0);
     unsigned handle;  // sub_140725300 stores a dword handle // src: GUESS (medium)
     if (this->high && fSpecialIdleTime > 0.0f && target && (!target->IsPathing() || target->IsMoving()) &&
-        target->Get3D2() && (target->unk27C & 7) == 7 &&
+        target->Get3D2() && (target->visibilityFlags & 7) == 7 &&
         ((target->actorState1.lifeState & 0x3c000) != 0 || *AIProcess_GetOccupiedFurniture(this, &handle) == (BSUntypedPointerHandle_16_10_hNull)) &&
         (target->actorState1.lifeState & 0x3c000) != 0x1c000 &&
         ((void*)target != g_pPlayer || (long long)PlayerCamera_pInstance->currentState == (long long)PlayerCamera_pInstance->cameraStates[1])) {
@@ -1755,12 +1755,12 @@ __forceinline bool IsVampireFeeding(const TESPackage* package) {
 
 __forceinline void WaitBeforeSitting(AIProcess* process) {
     const float kNotWaiting = -1.0f;
-    float& timeLeft = process->middleHigh->unk298;
+    float& timeLeft = process->middleHigh->sitWaitTimer;
     if (timeLeft == kNotWaiting)
         timeLeft = 2.5f;                        // seconds
     timeLeft -= appTimer_2;                  // since the last frame
     if (timeLeft < 0.0f) {
-        process->middleHigh->unk32E = true;
+        process->middleHigh->hasWaitedBeforeSitting = true;
         timeLeft = kNotWaiting;
     }
 }
@@ -1815,13 +1815,13 @@ struct Furniture {
         return true;
     }
 
-    struct Idles {                              // of MiddleHighProcessData::unk1B8
+    struct Idles {                              // of MiddleHighProcessData::animationSets
         unsigned char unk00[0x80];
         unsigned long long next;                // the idle to be played
         unsigned char unk88[0x10];
         unsigned int unk98;                     // it plays
     };
-    __forceinline const Idles* CurrentIdles() const { return (const Idles*)process->middleHigh->unk1B8.data; }
+    __forceinline const Idles* CurrentIdles() const { return (const Idles*)process->middleHigh->animationSets.data; }
     __forceinline bool PlayAnimation() const {
         const TESFurniture* const base = TESObjectREFR_IsFurniture_ffa40((char*)reference) ? *(TESFurniture* const*)&reference->data.objectReference : nullptr;
         const bool hasKeyword = base && ((TESFurniture*)base)->HasRequiredKeyword();
@@ -1829,7 +1829,7 @@ struct Furniture {
         return PlayFurnitureAnimation((char*)process, (char*)actor, hasKeyword, (char*)&data->furniturePathPoint,
             *(const float*)&data->currentFurnitureSubgraphID,
                                         // PlayFurnitureAnimation
-                                        *(const long long*)&data->furnitureIdle, (long long)data->unk1B8.data + offsetof(Idles, next));
+                                        *(const long long*)&data->furnitureIdle, (long long)data->animationSets.data + offsetof(Idles, next));
     }
     __forceinline bool TryStart() const {
         SpinLockScope lock((unsigned*)&process->middleHigh->lock);
@@ -1921,13 +1921,13 @@ bool AIProcess::SitOrSleep(char* actor_) {
     if (!isThere && !IsVampireFeeding(package)) return false;
     if (!this->middleHigh) return true;
 
-    if (!this->middleHigh->unk32E) {
+    if (!this->middleHigh->hasWaitedBeforeSitting) {
         WaitBeforeSitting(this);
         return true;
     }
     if (HasWeaponOut(actor) && !AIProcess_TestByte136Flag8((char*)this) && !actor->IsInActiveCombat()) {
         actor->DrawWeaponMagicHands(false);
-        if (this->middleHigh) this->middleHigh->unk32E = false;  // waits again
+        if (this->middleHigh) this->middleHigh->hasWaitedBeforeSitting = false;  // waits again
         return true;
     }
     Actor_HideShield(actor_, 1);  // HideShield
@@ -2383,7 +2383,7 @@ void AIProcess::SetupPhantom(Actor* actor) {
   unsigned savedTag = core1_tlsAllocTag;
   core1_tlsAllocTag = 0x34;
   if (this->high && AIProcess_SetRefreshFlareFlags((char*)actor->currentProcess) &&
-      !this->high->unk1E8) {
+      !this->high->phantom) {
     float* extents = (float*)AIProcess_SetRefreshFlareFlags((char*)actor->currentProcess);  // src: GUESS (medium)
     float extentX = extents[9];   // src: GUESS (low)
     float extentY = extents[10];  // src: GUESS (low)
@@ -2460,10 +2460,10 @@ void AIProcess::SetupPhantom(Actor* actor) {
       phantom->unk28 = 0;
     }
     HighProcessData* highData = this->high;  // src: GUESS (high) (process high data)
-    NiRefObject* oldPhantom = highData->unk1E8;  // src: GUESS (medium)
+    NiRefObject* oldPhantom = highData->phantom;  // src: GUESS (medium)
     if ((volatile long*)oldPhantom != (volatile long*)phantom) {
       if (phantom) _InterlockedIncrement((volatile long*)&phantom->_refCount);
-      highData->unk1E8 = phantom;
+      highData->phantom = phantom;
       if (oldPhantom && _InterlockedExchangeAdd((volatile long*)&oldPhantom->_refCount, -1) == 1)
         oldPhantom->DeleteThis();
     }

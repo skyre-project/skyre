@@ -58,7 +58,7 @@ extern "C" char sub_141216450(MovementControllerAI* self, unsigned int (*resolve
     MovementTweenerArbiter* held = 0;  // src: GUESS (medium) ref acquired from the slot, released at loop end [retyped held -> MovementTweenerArbiter: GUESS (confidence: medium), read off the code]
     for (unsigned int listPos = 0; listPos < list->unk18; listPos++) {  // src: GUESS (medium)
         unsigned int slotIndex = resolveIndex(((unsigned int*)list->unk08)[(uintptr_t)listPos]);  // src: GUESS (medium)
-        char* slotTable = (*(int*)&self->unk30 >= 0) ? (char*)self->unk038 : (char*)&self->unk038;  // src: GUESS (medium)
+        char* slotTable = (*(int*)&self->agentCapacity >= 0) ? (char*)self->unk038 : (char*)&self->unk038;  // src: GUESS (medium)
         Struct_141216450_slotRef* slotRef = &((Struct_141216450_slotRef*)slotTable)[(uintptr_t)slotIndex];  // src: GUESS (medium)
         held = (MovementTweenerArbiter*)((uintptr_t)slotRef->unk00 & ~(uintptr_t)1);
         if (held)

@@ -63,20 +63,20 @@ struct BGSSaveLoadManager : public BSTEventSinkT<BSSaveDataEvent>, public BSTEve
     uint32_t currentCharacterModded;          // D4  std::uint32_t
     uint32_t displayCharacterID;              // D8  std::uint32_t
     uint32_t displayCharacterModded;          // DC  std::uint32_t
-    uint32_t unk0E0;                          // E0  std::uint32_t
+    uint32_t saveListCharacterID;             // E0  std::uint32_t  // src: GUESS (confidence: medium) (copied from the list scan's arguments; nonzero makes PopulateSaveList rescan with -1)
     uint32_t unk0E4;                          // E4  std::uint32_t
     clib::BSTArray<void> loadedEntries;       // E8  BSTArray<SaveEntry>
     clib::BSTArray<BGSSaveLoadFileEntry*> saveGameList; // 100  BSTArray<BGSSaveLoadFileEntry*>
-    uint8_t unk118;                           // 118  std::uint8_t
+    uint8_t isSaveListBuilt;                  // 118  std::uint8_t  // src: GUESS (confidence: high) (set after save files are scanned into entries, cleared by ClearSaveEntries)
     uint8_t pad119;                           // 119  std::uint8_t
     uint16_t pad11A;                          // 11A  std::uint16_t
     uint32_t saveCount;                       // 11C  std::uint32_t
-    uint8_t unk120;                           // 120  std::uint8_t
+    uint8_t isMeasuringSaveSize;              // 120  std::uint8_t  // src: GUESS (confidence: medium) (when set, save buffer writes only advance the position and no data is copied)
     uint8_t pad121;                           // 121  std::uint8_t
     uint16_t pad122;                          // 122  std::uint16_t
     uint32_t pad124;                          // 124  std::uint32_t
     uint64_t tickCount;                       // 128  std::uint64_t
-    uint8_t unk130;                           // 130  std::uint8_t
+    uint8_t isSavingAllowed;                  // 130  std::uint8_t  // src: GUESS (confidence: medium) (required by CanSaveGame; cleared on one system event, set again after the reset one)
     uint8_t pad131;                           // 131  std::uint8_t
     uint16_t pad132;                          // 132  std::uint16_t
     uint32_t pad134;                          // 134  std::uint32_t
@@ -86,7 +86,7 @@ struct BGSSaveLoadManager : public BSTEventSinkT<BSSaveDataEvent>, public BSTEve
     uint16_t lastFileNameLength;              // 248  std::uint16_t
     uint16_t maxFileNameLength;               // 24A  std::uint16_t
     uint32_t unk24C;                          // 24C  std::uint32_t
-    int32_t unk250;                           // 250  std::int32_t
+    int32_t lastFileDeviceID;                 // 250  std::int32_t  // src: GUESS (confidence: medium) (set together with the last file name, always -1 here; entries pair a name and device)
     uint8_t unk254;                           // 254  std::uint8_t
     unsigned char _pad_255[0x3];
     uint64_t saveLoadFile;                    // 258  std::uint64_t  // src: FO4_PDB (confidence: medium) BGSSaveLoadManager::pSaveLoadFile (old: unk258)
@@ -106,27 +106,27 @@ struct BGSSaveLoadManager : public BSTEventSinkT<BSSaveDataEvent>, public BSTEve
     uint32_t unk2A4;                          // 2A4  std::uint32_t
     uint64_t unk2A8;                          // 2A8  std::uint64_t
     uint16_t thread;                          // 2B0  Thread
-    uint8_t unk2B2;                           // 2B2  std::uint8_t
+    uint8_t isReplayingPendingLoad;           // 2B2  std::uint8_t  // src: GUESS (confidence: medium) (set before reissuing the stored load so PostLoadEntryRequest keeps the stored entry)
     unsigned char _pad_2B3[0x5];
-    void* unk2B8;                             // 2B8
-    clib::BSTArray<void*> unk2C0;             // 2C0  BSTArray<void*>
-    clib::BSTArray<void*> unk2D8;             // 2D8  BSTArray<void*>
-    uint8_t unk2F0;                           // 2F0  std::uint8_t
+    void* pendingLoadEntry;                   // 2B8  // src: GUESS (confidence: medium) (built from the requested file entry, loaded again after the deferred reset)
+    clib::BSTArray<void*> contentNamesToApply; // 2C0  BSTArray<void*>  // src: GUESS (confidence: medium) (names looked up as installed content and applied before the game resets for a load)
+    clib::BSTArray<void*> pendingPluginNames; // 2D8  BSTArray<void*>  // src: GUESS (confidence: high) (LoadSaveFiles opens and checks each named plugin, then empties the array)
+    uint8_t mustResetBeforeContentChange;     // 2F0  std::uint8_t  // src: GUESS (confidence: medium) (content callbacks then store the choice and reset the game instead of acting at once)
     unsigned char _pad_2F1[0x7];
     uint64_t saveLoadThread;                  // 2F8  std::uint64_t  // src: EXE +0x2F8 (old: unk2F8)
     unsigned char _pad_300[0x48];
-    uint8_t unk348;                           // 348  std::uint8_t
+    uint8_t isThreadRunning;                  // 348  std::uint8_t  // src: GUESS (confidence: high) (embedded thread's run flag: set at construction, cleared before signalling and closing)
     unsigned char _pad_349[0x3];
     uint32_t unk34C;                          // 34C  std::uint32_t
     void* eventHandle;                        // 350  // src: GUESS (confidence: high) +0x350 (old: unk350)
-    uint64_t unk358;                          // 358  std::uint64_t
+    uint64_t workerRequestQueue;              // 358  std::uint64_t  // src: GUESS (confidence: medium) (message queue inside the embedded save thread that the thread loop pops requests from)
     uint32_t unk360;                          // 360  std::uint32_t
     unsigned char _pad_364[0xC];
     unsigned char unk370[0x38];                        // 370  BSTCommonStaticMessageQueue<BSTSmartPointer<bgs::saveload::Request>, 8>
     uint64_t unk3A8;                          // 3A8  std::uint64_t
     uint32_t unk3B0;                          // 3B0  std::uint32_t
     unsigned char _pad_3B4[0x4];
-    uint64_t unk3B8;                          // 3B8  std::uint64_t
+    uint64_t mainThreadRequestQueue;          // 3B8  std::uint64_t  // src: GUESS (confidence: medium) (requests with a negative flag word go here, drained by ProcessPendingRequests)
     uint32_t unk3C0;                          // 3C0  std::uint32_t
     unsigned char _pad_3C4[0x44];
     uint64_t unk408;                          // 408  std::uint64_t
@@ -229,20 +229,20 @@ static_assert(offsetof(BGSSaveLoadManager, currentCharacterID) == 0xD0, "BGSSave
 static_assert(offsetof(BGSSaveLoadManager, currentCharacterModded) == 0xD4, "BGSSaveLoadManager layout");
 static_assert(offsetof(BGSSaveLoadManager, displayCharacterID) == 0xD8, "BGSSaveLoadManager layout");
 static_assert(offsetof(BGSSaveLoadManager, displayCharacterModded) == 0xDC, "BGSSaveLoadManager layout");
-static_assert(offsetof(BGSSaveLoadManager, unk0E0) == 0xE0, "BGSSaveLoadManager layout");
+static_assert(offsetof(BGSSaveLoadManager, saveListCharacterID) == 0xE0, "BGSSaveLoadManager layout");
 static_assert(offsetof(BGSSaveLoadManager, unk0E4) == 0xE4, "BGSSaveLoadManager layout");
 static_assert(offsetof(BGSSaveLoadManager, loadedEntries) == 0xE8, "BGSSaveLoadManager layout");
 static_assert(offsetof(BGSSaveLoadManager, saveGameList) == 0x100, "BGSSaveLoadManager layout");
-static_assert(offsetof(BGSSaveLoadManager, unk118) == 0x118, "BGSSaveLoadManager layout");
+static_assert(offsetof(BGSSaveLoadManager, isSaveListBuilt) == 0x118, "BGSSaveLoadManager layout");
 static_assert(offsetof(BGSSaveLoadManager, pad119) == 0x119, "BGSSaveLoadManager layout");
 static_assert(offsetof(BGSSaveLoadManager, pad11A) == 0x11A, "BGSSaveLoadManager layout");
 static_assert(offsetof(BGSSaveLoadManager, saveCount) == 0x11C, "BGSSaveLoadManager layout");
-static_assert(offsetof(BGSSaveLoadManager, unk120) == 0x120, "BGSSaveLoadManager layout");
+static_assert(offsetof(BGSSaveLoadManager, isMeasuringSaveSize) == 0x120, "BGSSaveLoadManager layout");
 static_assert(offsetof(BGSSaveLoadManager, pad121) == 0x121, "BGSSaveLoadManager layout");
 static_assert(offsetof(BGSSaveLoadManager, pad122) == 0x122, "BGSSaveLoadManager layout");
 static_assert(offsetof(BGSSaveLoadManager, pad124) == 0x124, "BGSSaveLoadManager layout");
 static_assert(offsetof(BGSSaveLoadManager, tickCount) == 0x128, "BGSSaveLoadManager layout");
-static_assert(offsetof(BGSSaveLoadManager, unk130) == 0x130, "BGSSaveLoadManager layout");
+static_assert(offsetof(BGSSaveLoadManager, isSavingAllowed) == 0x130, "BGSSaveLoadManager layout");
 static_assert(offsetof(BGSSaveLoadManager, pad131) == 0x131, "BGSSaveLoadManager layout");
 static_assert(offsetof(BGSSaveLoadManager, pad132) == 0x132, "BGSSaveLoadManager layout");
 static_assert(offsetof(BGSSaveLoadManager, pad134) == 0x134, "BGSSaveLoadManager layout");
@@ -252,7 +252,7 @@ static_assert(offsetof(BGSSaveLoadManager, lastFileName) == 0x240, "BGSSaveLoadM
 static_assert(offsetof(BGSSaveLoadManager, lastFileNameLength) == 0x248, "BGSSaveLoadManager layout");
 static_assert(offsetof(BGSSaveLoadManager, maxFileNameLength) == 0x24A, "BGSSaveLoadManager layout");
 static_assert(offsetof(BGSSaveLoadManager, unk24C) == 0x24C, "BGSSaveLoadManager layout");
-static_assert(offsetof(BGSSaveLoadManager, unk250) == 0x250, "BGSSaveLoadManager layout");
+static_assert(offsetof(BGSSaveLoadManager, lastFileDeviceID) == 0x250, "BGSSaveLoadManager layout");
 static_assert(offsetof(BGSSaveLoadManager, unk254) == 0x254, "BGSSaveLoadManager layout");
 static_assert(offsetof(BGSSaveLoadManager, saveLoadFile) == 0x258, "BGSSaveLoadManager layout");
 static_assert(offsetof(BGSSaveLoadManager, unk260) == 0x260, "BGSSaveLoadManager layout");
@@ -271,21 +271,21 @@ static_assert(offsetof(BGSSaveLoadManager, unk2A0) == 0x2A0, "BGSSaveLoadManager
 static_assert(offsetof(BGSSaveLoadManager, unk2A4) == 0x2A4, "BGSSaveLoadManager layout");
 static_assert(offsetof(BGSSaveLoadManager, unk2A8) == 0x2A8, "BGSSaveLoadManager layout");
 static_assert(offsetof(BGSSaveLoadManager, thread) == 0x2B0, "BGSSaveLoadManager layout");
-static_assert(offsetof(BGSSaveLoadManager, unk2B2) == 0x2B2, "BGSSaveLoadManager layout");
-static_assert(offsetof(BGSSaveLoadManager, unk2B8) == 0x2B8, "BGSSaveLoadManager layout");
-static_assert(offsetof(BGSSaveLoadManager, unk2C0) == 0x2C0, "BGSSaveLoadManager layout");
-static_assert(offsetof(BGSSaveLoadManager, unk2D8) == 0x2D8, "BGSSaveLoadManager layout");
-static_assert(offsetof(BGSSaveLoadManager, unk2F0) == 0x2F0, "BGSSaveLoadManager layout");
+static_assert(offsetof(BGSSaveLoadManager, isReplayingPendingLoad) == 0x2B2, "BGSSaveLoadManager layout");
+static_assert(offsetof(BGSSaveLoadManager, pendingLoadEntry) == 0x2B8, "BGSSaveLoadManager layout");
+static_assert(offsetof(BGSSaveLoadManager, contentNamesToApply) == 0x2C0, "BGSSaveLoadManager layout");
+static_assert(offsetof(BGSSaveLoadManager, pendingPluginNames) == 0x2D8, "BGSSaveLoadManager layout");
+static_assert(offsetof(BGSSaveLoadManager, mustResetBeforeContentChange) == 0x2F0, "BGSSaveLoadManager layout");
 static_assert(offsetof(BGSSaveLoadManager, saveLoadThread) == 0x2F8, "BGSSaveLoadManager layout");
-static_assert(offsetof(BGSSaveLoadManager, unk348) == 0x348, "BGSSaveLoadManager layout");
+static_assert(offsetof(BGSSaveLoadManager, isThreadRunning) == 0x348, "BGSSaveLoadManager layout");
 static_assert(offsetof(BGSSaveLoadManager, unk34C) == 0x34C, "BGSSaveLoadManager layout");
 static_assert(offsetof(BGSSaveLoadManager, eventHandle) == 0x350, "BGSSaveLoadManager layout");
-static_assert(offsetof(BGSSaveLoadManager, unk358) == 0x358, "BGSSaveLoadManager layout");
+static_assert(offsetof(BGSSaveLoadManager, workerRequestQueue) == 0x358, "BGSSaveLoadManager layout");
 static_assert(offsetof(BGSSaveLoadManager, unk360) == 0x360, "BGSSaveLoadManager layout");
 static_assert(offsetof(BGSSaveLoadManager, unk370) == 0x370, "BGSSaveLoadManager layout");
 static_assert(offsetof(BGSSaveLoadManager, unk3A8) == 0x3A8, "BGSSaveLoadManager layout");
 static_assert(offsetof(BGSSaveLoadManager, unk3B0) == 0x3B0, "BGSSaveLoadManager layout");
-static_assert(offsetof(BGSSaveLoadManager, unk3B8) == 0x3B8, "BGSSaveLoadManager layout");
+static_assert(offsetof(BGSSaveLoadManager, mainThreadRequestQueue) == 0x3B8, "BGSSaveLoadManager layout");
 static_assert(offsetof(BGSSaveLoadManager, unk3C0) == 0x3C0, "BGSSaveLoadManager layout");
 static_assert(offsetof(BGSSaveLoadManager, unk408) == 0x408, "BGSSaveLoadManager layout");
 static_assert(offsetof(BGSSaveLoadManager, unk410) == 0x410, "BGSSaveLoadManager layout");

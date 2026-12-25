@@ -337,10 +337,10 @@ unsigned long long PlayerCamera::GetCameraPosition(float* focusPos /* src: GUESS
         if (this->cameraStates[0] != nullptr && (long long)foundObj == TESObjectREFR_pPlayerRefr &&
             PlayerCamera_pInstance->currentState == PlayerCamera_pInstance->cameraStates[0]) {
             // Active state matches the camera's own target; try the cached-state fast path.
-            unsigned int categoryId = foundObj->unk1F0 & 0xfffff;  // src: GUESS (medium)
+            unsigned int categoryId = foundObj->cartHandle & 0xfffff;  // src: GUESS (medium)
             if ((((BSPointerHandleManager_5_HandleEntries[(unsigned long long)categoryId * 4] >> 0x1a) & 1) != 0 &&
                  (BSPointerHandleManager_5_HandleEntries[(unsigned long long)categoryId * 4] & 0x3f00000) ==
-                     (foundObj->unk1F0 & 0x3f00000) &&
+                     (foundObj->cartHandle & 0x3f00000) &&
                  (*(unsigned int*)(g_pBSHandleRefObject[(unsigned long long)categoryId * 2] + 8) >> 0xb) == categoryId) ||
                 (foundObj->actorState1.lifeState & 0x3c000) != 0) {
                 goto generic;
@@ -624,7 +624,7 @@ __forceinline bhkRigidBody* NewRigidBody(BodyInfo& info) {
     *(void**)body = vtbl_141827120;
     ++g_TESObjectREFR_BuildAcousticSpaceRigidBody_count;
     *(void**)body = vtbl_141828198;
-    char* const constraints = (char*)&body->unk28;  // a BSTArray
+    char* const constraints = (char*)&body->constraints;  // a BSTArray
     BSTArrayHeapAllocator_ctor(constraints);
     BSTArrayBase_ctor(constraints + 0x10);
     body->bhkRigidBody::Init((char*)&info);
@@ -779,7 +779,7 @@ void PlayerCamera::UpdateTargetLooking() {
         } else {
             this->zeroOutPitch = 0;
         }
-        actorPtr->SetLooking((one - blend) * *(float*)&this->unk15C, 0, 0);
+        actorPtr->SetLooking((one - blend) * *(float*)&this->originalPitch, 0, 0);
         return;
     }
 
@@ -839,7 +839,7 @@ void PlayerCamera::SetZeroOutPitch(char flag /* src: GUESS (medium) */) {
         bool ok = sub_14018ff80(&this->cameraTarget, (char**)&out);  // src: GUESS (medium)
         obj = out;
         if (ok) {
-            *(float*)&this->unk15C = ((float (*)(char* object /* src: GUESS (low) */))Actor_GetAngleX)((char*)out);
+            *(float*)&this->originalPitch = ((float (*)(char* object /* src: GUESS (low) */))Actor_GetAngleX)((char*)out);
             this->originalPitchToZero = 0;
         }
     }
@@ -926,11 +926,11 @@ void PlayerCamera::LoadGame(BGSLoadGameBuffer* stream) {
     // Version 0x13+ adds these fields
     if (stream->GetVersion() >= 0x13u) {
         stream->LoadDataEndian(&this->originalPitchToZero, 4);
-        stream->LoadDataEndian(&this->unk15C, 4);
+        stream->LoadDataEndian(&this->originalPitch, 4);
         stream->LoadDataEndian(&this->zeroOutPitch, 1);
     }
 
-    if (stateIdx == 1 && this->unkB0 == 0) {
+    if (stateIdx == 1 && this->tempReturnStateCount == 0) {
         BSTArray_Add_fc200((unsigned*)&this->tempReturnStates, (char*)this->cameraStates[0]);
     }
 }
@@ -939,7 +939,7 @@ void PlayerCamera::LoadGame(BGSLoadGameBuffer* stream) {
 void PlayerCamera::Revert(BGSLoadGameBuffer* loadBuffer /* src: GUESS (medium) */) {
     SKD_FN(1408fbf00);
     *(unsigned short*)&this->bowZoomedIn = 0x100;
-    this->unk165 = 0;
+    this->isStatePopPending = 0;
     this->allowAutoVanityMode = (bDisableAutoVanityMode_Camera == 0);
     this->worldFOV = fDefaultWorldFOV_Display;
     this->firstPersonFOV = fDefault1stPersonFOV_Display;
@@ -981,8 +981,8 @@ void PlayerCamera::Revert(BGSLoadGameBuffer* loadBuffer /* src: GUESS (medium) *
     if (arrayData) {
         if (arrayCapacity >= 0)
             elemPtr = (char**)*elemPtr;
-        if (this->unkB0) {
-            u64 remaining = this->unkB0;  // src: GUESS (low)
+        if (this->tempReturnStateCount) {
+            u64 remaining = this->tempReturnStateCount;  // src: GUESS (low)
             do {
                 DragonCameraState* elem = (DragonCameraState*)*elemPtr;  // src: GUESS (low) [retyped elem -> DragonCameraState: GUESS (confidence: medium), read off the code]
                 if (*elemPtr && _InterlockedExchangeAdd((volatile long*)&elem->_refCount, -1) == 1)
@@ -992,7 +992,7 @@ void PlayerCamera::Revert(BGSLoadGameBuffer* loadBuffer /* src: GUESS (medium) *
             } while (remaining);
         }
         BSTSmallArrayHeapAllocatorCore_Deallocate((int*)&this->tempReturnStates);
-        this->unkB0 = 0;
+        this->tempReturnStateCount = 0;
     }
     this->SetState(this->cameraStates[0]);
     *(unsigned int*)&this->idleTimer = 0;
@@ -1033,11 +1033,11 @@ TESCameraState* PlayerCamera::GetAutoVanityState() {
 TESCameraState* PlayerCamera::PopState() {
     SKD_FN(1408fc8a0);
     // Array count sits at +0xb0, inside the tempReturnStates block, so offsets stay as raw casts.
-    if (this->unkB0 != 0) {
+    if (this->tempReturnStateCount != 0) {
         // Sign of the int at +0x40 selects the storage: non-negative means a heap pointer is stored at +0x48 (guess).
         void** base = &this->tempReturnStates.unk08;  // src: GUESS (medium)
         if (this->tempReturnStates.unk00 >= 0) base = *(void***)base;
-        unsigned int idx = this->unkB0 - 1;  // src: GUESS (medium)
+        unsigned int idx = this->tempReturnStateCount - 1;  // src: GUESS (medium)
         TESCameraState* poppedValue = (TESCameraState*)base[idx];  // src: GUESS (medium)
         base = &this->tempReturnStates.unk08;
         if (this->tempReturnStates.unk00 >= 0) base = *(void***)base;
@@ -1050,7 +1050,7 @@ TESCameraState* PlayerCamera::PopState() {
                 ((PolymorphicObject*)element)->DeletingDtor(1);
             }
         }
-        this->unkB0 = this->unkB0 - 1;
+        this->tempReturnStateCount = this->tempReturnStateCount - 1;
         return poppedValue;  // src: GUESS (low)
     }
     return (TESCameraState*)(*(unsigned long long*)&this->cameraStates[0]);

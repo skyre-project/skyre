@@ -133,9 +133,9 @@ void TES::Destruct_14019f8d0() {
     _mm_lfence();
     bool run = false;
     if (FLD<unsigned long>(lk, 0x90) == tid) {
-        _InterlockedIncrement((volatile long*)&lk->unk90.lockCount);
+        _InterlockedIncrement((volatile long*)&lk->referenceLock.lockCount);
         run = true;
-    } else if (_InterlockedCompareExchange((volatile long*)&lk->unk90.lockCount, 1, 0) == 0) {
+    } else if (_InterlockedCompareExchange((volatile long*)&lk->referenceLock.lockCount, 1, 0) == 0) {
         FLD<unsigned long>(lk, 0x90) = tid;
         _mm_sfence();
         run = true;
@@ -147,9 +147,9 @@ void TES::Destruct_14019f8d0() {
             if (FLD<int>(lk, 0x94) == 1) {
                 FLD<unsigned long>(lk, 0x90) = 0;
                 _mm_mfence();
-                _InterlockedCompareExchange((volatile long*)&lk->unk90.lockCount, 0, 1);
+                _InterlockedCompareExchange((volatile long*)&lk->referenceLock.lockCount, 0, 1);
             } else {
-                _InterlockedDecrement((volatile long*)&lk->unk90.lockCount);
+                _InterlockedDecrement((volatile long*)&lk->referenceLock.lockCount);
             }
         }
     }

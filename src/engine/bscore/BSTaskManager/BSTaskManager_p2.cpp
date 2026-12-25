@@ -34,7 +34,7 @@ extern "C" void BSTEventSource_enum_BSTaskManagerWaitAction_Notify(void* src, vo
 // Loop over array at +0x98 (count at +0xA8): set flag, SetEvent, ReleaseSemaphore, sub_140ce4190 per entry.
 void BSTaskManager::Shutdown() {
     SKD_FN(140fc2bb0);
-    for (unsigned i = 0; i < this->unkA8; ++i) {  // src: GUESS (high)
+    for (unsigned i = 0; i < this->workerThreadCount; ++i) {  // src: GUESS (high)
         Struct_140fc2bb0_entry* entry = (Struct_140fc2bb0_entry*)((char**)this->unk98)[i];  // src: GUESS (medium)
         entry->unk60 = 1;
         Struct_140fc2bb0_entryAgain* entryAgain = (Struct_140fc2bb0_entryAgain*)((char**)this->unk98)[i];  // src: GUESS (low)
@@ -52,11 +52,11 @@ unsigned int BSTaskManager::WaitForTaskCompletion(BSTask* task /* src: GUESS (me
     unsigned int state;  // src: GUESS (medium) task state read from +0xC
     for (;;) {
         // state is offset by 3; values 3..4 mean the task is done
-        state = task->unk0C - 3;
+        state = task->taskState - 3;
         if (state > 1)
             break;
         int eventValue = 1;  // src: GUESS (medium) event payload passed by pointer
-        BSTEventSource_enum_BSTaskManagerWaitAction_Notify(&this->unk40[0], &eventValue);
+        BSTEventSource_enum_BSTaskManagerWaitAction_Notify(&this->waitActionSource[0], &eventValue);
         if (spinCount >= 0x2710) {
             Sleep(1);
         } else {

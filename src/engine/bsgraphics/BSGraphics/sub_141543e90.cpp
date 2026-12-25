@@ -358,7 +358,7 @@ extern "C" unsigned int sub_141543e90(Struct_141543d00* self /* src: GUESS (medi
 
     ImageSpaceEffectBlur_fBlurRadius = kFloat_7;
 
-    ((void (*)(void*, void*, unsigned int))(*(const ImageSpaceEffect_vtbl**)(renderer))->Render)(renderer, ImageSpaceManager_pInstance->unk48, 0);
+    ((void (*)(void*, void*, unsigned int))(*(const ImageSpaceEffect_vtbl**)(renderer))->Render)(renderer, ImageSpaceManager_pInstance->fullScreenShape, 0);
 
     BSGraphics_Renderer_SetRenderTarget(BSGraphics_gRenderTargetManager, 0, outValue, 3, 1);  // src: GUESS (low)
 

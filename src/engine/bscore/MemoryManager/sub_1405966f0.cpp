@@ -18,7 +18,7 @@ extern "C" long long sub_1405966f0(MarketplaceMenu* rootPath /* src: GUESS (low)
     g_MemoryManager_InitWithRootPath_ptr = rootPath;
     // Result is a manager base; 0x454 falls in MemoryManager padding, so stay as char*.
     BSGameDataSystemUtility* base = sub_1415999d0();  // src: GUESS (low) singleton base pointer
-    FormatString_27190(g_FreeGlobalMMAllocation_data, str_SS_copy6, &base->unk454, (void*)pathSuffix);
+    FormatString_27190(g_FreeGlobalMMAllocation_data, str_SS_copy6, &base->gamePath, (void*)pathSuffix);
     ReleaseGlobalRecordTable();
     sub_1405983c0(nullptr, (long long)(nullptr));
     return sub_140597d50();

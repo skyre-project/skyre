@@ -1345,7 +1345,7 @@ MovementAgentPathFollowerStandard* MovementAgentPathFollowerStandard::Construct_
     PathFollowerStateKeepLastDirection_ctor(&this->unkA0);
     ICheckEndReachedFunctor_ctor(&this->checkParameterReachedFunctor);
     this->checkParameterReachedFunctor = CheckParameterReachedFunctor_vftable;
-    this->unkC8 = 0;
+    this->checkedParameter = 0;
     ICheckEndReachedFunctor_ctor(&this->checkGoalReachedFunctor);
     this->checkGoalReachedFunctor = CheckGoalReachedFunctor_vftable;
     this->unkD8 = 0;
@@ -2452,7 +2452,7 @@ unsigned long long MovementAgentPathFollowerStandard::Initialize(void* payload__
     Opaque_1411d01c0_payload* payload /* src: GUESS (low) */ = (Opaque_1411d01c0_payload*)payload__p;
     float cachedSpeed = this->nextActionParameter;  // src: GUESS (medium)
     IPathFollowerState* subAt80 = (IPathFollowerState*)&this->followPathToParameterState;  // src: GUESS (medium)
-    *(float*)&this->unkC8 = cachedSpeed;
+    *(float*)&this->checkedParameter = cachedSpeed;
     u64 result = sub_141245e50((char*)subAt80, (char*)payload, cachedSpeed, this->nextActionSpeed, cachedSpeed, (unsigned long long)(&this->checkParameterReachedFunctor));  // src: GUESS (medium)
     this->pathFollowerState = subAt80;
     this->state = 0xD;

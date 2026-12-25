@@ -13,12 +13,12 @@
 struct BSPixelShaderState {
     unsigned char _pad_0[0x8];
     void* unk08;                              // 08
-    void* unk10;                              // 10
+    void* perTechniqueBuffer;                 // 10  // src: GUESS (confidence: medium) (buffer mapped in SetupTechnique, mapped pointer stored beside it)
     void* unk18;                              // 18
     void* unk20;                              // 20
     void* pixelShaderObject;                  // 28  // src: GUESS (confidence: medium) +0x28 (old: unk28)
-    void* unk30;                              // 30
-    void* unk38;                              // 38
+    void* perGeometryBuffer;                  // 30  // src: GUESS (confidence: medium) (buffer mapped with discard in SetupGeometry)
+    void* perGeometryData;                    // 38  // src: GUESS (confidence: medium) (mapped pointer of the buffer at 30; SetupGeometry writes constants into it)
     uint8_t unk40;                            // 40  std::uint8_t
     uint8_t unk41;                            // 41  std::uint8_t
     uint8_t unk42;                            // 42  std::uint8_t
@@ -55,12 +55,12 @@ struct BSPixelShaderState {
 
 static_assert(sizeof(BSPixelShaderState) == 0x68, "BSPixelShaderState layout");
 static_assert(offsetof(BSPixelShaderState, unk08) == 0x08, "BSPixelShaderState layout");
-static_assert(offsetof(BSPixelShaderState, unk10) == 0x10, "BSPixelShaderState layout");
+static_assert(offsetof(BSPixelShaderState, perTechniqueBuffer) == 0x10, "BSPixelShaderState layout");
 static_assert(offsetof(BSPixelShaderState, unk18) == 0x18, "BSPixelShaderState layout");
 static_assert(offsetof(BSPixelShaderState, unk20) == 0x20, "BSPixelShaderState layout");
 static_assert(offsetof(BSPixelShaderState, pixelShaderObject) == 0x28, "BSPixelShaderState layout");
-static_assert(offsetof(BSPixelShaderState, unk30) == 0x30, "BSPixelShaderState layout");
-static_assert(offsetof(BSPixelShaderState, unk38) == 0x38, "BSPixelShaderState layout");
+static_assert(offsetof(BSPixelShaderState, perGeometryBuffer) == 0x30, "BSPixelShaderState layout");
+static_assert(offsetof(BSPixelShaderState, perGeometryData) == 0x38, "BSPixelShaderState layout");
 static_assert(offsetof(BSPixelShaderState, unk40) == 0x40, "BSPixelShaderState layout");
 static_assert(offsetof(BSPixelShaderState, unk41) == 0x41, "BSPixelShaderState layout");
 static_assert(offsetof(BSPixelShaderState, unk42) == 0x42, "BSPixelShaderState layout");

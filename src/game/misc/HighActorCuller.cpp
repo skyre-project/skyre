@@ -169,8 +169,8 @@ long long HighActorCuller::Operate(Actor* apMob /* name src: FO4_PDB */) {
             node->flags |= 0x100000u;
         }
     }
-    apMob->unk27C &= 0xFFFFFFF0u;
-    apMob->unk27C |= updateFlags;
+    apMob->visibilityFlags &= 0xFFFFFFF0u;
+    apMob->visibilityFlags |= updateFlags;
     return ret;  // src: GUESS (low)
 }
 

@@ -220,7 +220,7 @@ void** LoadGameUnrecognizedContentCallBack::Destruct() {
 void LoadGameUnrecognizedContentCallBack::Run(bool confirmed /* src: GUESS (medium) */) {
     SKD_FN(14062d810);
     if (confirmed == 1) {
-        if (pSaveLoadManager->unk2F0) {
+        if (pSaveLoadManager->mustResetBeforeContentChange) {
             g_LoadGameDifferentLoadOrderCallBack_Run_int = 2;
             char* entry = (char*)g_ProcessPendingStateTransition_BSTArrayHeapAllocator_2.data;  // src: GUESS (medium)
             if (entry) {

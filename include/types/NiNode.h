@@ -197,7 +197,7 @@ static_assert(offsetof(NiNode, flags) == 0xF4, "NiNode layout");
 static_assert(offsetof(NiNode, userData) == 0xF8, "NiNode layout");
 static_assert(offsetof(NiNode, fadeAmount) == 0x100, "NiNode layout");
 static_assert(offsetof(NiNode, lastUpdatedFrameCounter) == 0x104, "NiNode layout");
-static_assert(offsetof(NiNode, unk108) == 0x108, "NiNode layout");
+static_assert(offsetof(NiNode, lodMode) == 0x108, "NiNode layout");
 static_assert(offsetof(NiNode, flags02) == 0x109, "NiNode layout");
 static_assert(offsetof(NiNode, unk10A) == 0x10A, "NiNode layout");
 static_assert(offsetof(NiNode, pad10C) == 0x10C, "NiNode layout");

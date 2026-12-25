@@ -50,13 +50,13 @@ extern "C" void hkString_memCpy(void* a, const char* b, void* c);  // 140aa5f70
 ByteArrayImplementation* ByteArrayImplementation::DeletingDtor(char flags /* src: GUESS (medium) */) {
     SKD_FN(140c5dfa0);
     (*(void**)(this)) = BasicArrayImplementation_char_1_vftable;
-    hkMemoryAllocator* allocator = (hkMemoryAllocator*)this->unk20;  // src: GUESS (low) (vtable-dispatched free target)
-    int capacityFlags = this->unk1C;  // src: GUESS (low) (sign bit marks externally owned buffer)
-    this->unk18 = 0;
+    hkMemoryAllocator* allocator = (hkMemoryAllocator*)this->allocator;  // src: GUESS (low) (vtable-dispatched free target)
+    int capacityFlags = this->capacityAndFlags;  // src: GUESS (low) (sign bit marks externally owned buffer)
+    this->elementCount = 0;
     if (capacityFlags >= 0)
-        allocator->bufFree(this->unk10, (unsigned int)(capacityFlags & 0x3FFFFFFF));
-    this->unk10 = 0;
-    this->unk1C = 0x80000000;
+        allocator->bufFree(this->elements, (unsigned int)(capacityFlags & 0x3FFFFFFF));
+    this->elements = 0;
+    this->capacityAndFlags = 0x80000000;
     (*(void**)(this)) = hkDataRefCounted_vftable;
     if ((flags & 1) == 0)
         return this;
@@ -64,7 +64,7 @@ ByteArrayImplementation* ByteArrayImplementation::DeletingDtor(char flags /* src
         crt_global_delete(this, 0x28);
         return this;
     }
-    unsigned short sizeHint = this->unk08;  // src: GUESS (low) (0xFFFF means default size)
+    unsigned short sizeHint = this->memSizeAndFlags;  // src: GUESS (low) (0xFFFF means default size)
     unsigned int allocSize;  // src: GUESS (low) (byte size passed to the allocator)
     if (sizeHint == 0xFFFF)
         allocSize = 0x28;
@@ -82,11 +82,11 @@ ByteArrayImplementation* ByteArrayImplementation::DeletingDtor(char flags /* src
 // locals: src: GUESS (confidence: medium) (named from their use)
 void* ByteArrayImplementation::setAll(const Opaque_140c62d40_a2* a2, int a3) {
     SKD_FN(140c62d40);
-    Struct_140c62d40_arr* unk10 = (Struct_140c62d40_arr*)&this->unk10;  // src: GUESS (medium)
-    int capacity = this->unk1C & 0x3FFFFFFF;
+    Struct_140c62d40_arr* unk10 = (Struct_140c62d40_arr*)&this->elements;  // src: GUESS (medium)
+    int capacity = this->capacityAndFlags & 0x3FFFFFFF;
     int elementCount = a3;  // src: GUESS (confidence: high)
     if (capacity < a3) {
-        Opaque_140c62d40_alloc* unk20 = (Opaque_140c62d40_alloc*)this->unk20;  // src: GUESS (low)
+        Opaque_140c62d40_alloc* unk20 = (Opaque_140c62d40_alloc*)this->allocator;  // src: GUESS (low)
         int doubledCapacity = 2 * capacity;
         if (a3 < doubledCapacity)
             a3 = doubledCapacity;

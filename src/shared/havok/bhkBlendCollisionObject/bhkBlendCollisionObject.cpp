@@ -607,7 +607,7 @@ void bhkBlendCollisionObject::Update() {
     if (changed) {
         bhkWorldM* owner = this->storedWorld;
         if (owner) {
-            if (owner->unkC6E0 == 0)
+            if (owner->addBatchDepth == 0)
                 sub_14108d610(this);
         }
     }

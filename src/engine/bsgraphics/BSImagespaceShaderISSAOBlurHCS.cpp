@@ -39,7 +39,7 @@ BSImagespaceShaderISSAOBlurHCS* BSImagespaceShaderISSAOBlurHCS::ISSAOBlurHCS() {
     imagespace::Add(imagespace::PixelConstantNames(this), "g_ScreenInfos");
     imagespace::Add(imagespace::SamplerNames(this), "source");
     imagespace::Add(imagespace::WritableTextureNames(this), "g_OutputBuffer");
-    this->unk1A0 = true;
+    this->skipsGeometrySetup = true;
     this->isComputeShader = true;
     this->BSImagespaceShader::LoadShaders();
     return this;

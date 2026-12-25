@@ -61,8 +61,8 @@ struct AnimationSystemUtils__QueuedReferenceAnimationTask : public IAnimationGra
 
 static_assert(sizeof(AnimationSystemUtils__QueuedReferenceAnimationTask) == 0x2D8, "AnimationSystemUtils__QueuedReferenceAnimationTask layout");
 static_assert(offsetof(AnimationSystemUtils__QueuedReferenceAnimationTask, refCount) == 0x08, "AnimationSystemUtils__QueuedReferenceAnimationTask layout");
-static_assert(offsetof(AnimationSystemUtils__QueuedReferenceAnimationTask, unk0C) == 0x0C, "AnimationSystemUtils__QueuedReferenceAnimationTask layout");
-static_assert(offsetof(AnimationSystemUtils__QueuedReferenceAnimationTask, unk10) == 0x10, "AnimationSystemUtils__QueuedReferenceAnimationTask layout");
+static_assert(offsetof(AnimationSystemUtils__QueuedReferenceAnimationTask, taskState) == 0x0C, "AnimationSystemUtils__QueuedReferenceAnimationTask layout");
+static_assert(offsetof(AnimationSystemUtils__QueuedReferenceAnimationTask, taskKey) == 0x10, "AnimationSystemUtils__QueuedReferenceAnimationTask layout");
 static_assert(offsetof(AnimationSystemUtils__QueuedReferenceAnimationTask, context) == 0x18, "AnimationSystemUtils__QueuedReferenceAnimationTask layout");
 static_assert(offsetof(AnimationSystemUtils__QueuedReferenceAnimationTask, parent) == 0x20, "AnimationSystemUtils__QueuedReferenceAnimationTask layout");
 static_assert(offsetof(AnimationSystemUtils__QueuedReferenceAnimationTask, children) == 0x28, "AnimationSystemUtils__QueuedReferenceAnimationTask layout");
@@ -72,13 +72,13 @@ static_assert(offsetof(AnimationSystemUtils__QueuedReferenceAnimationTask, state
 static_assert(offsetof(AnimationSystemUtils__QueuedReferenceAnimationTask, next) == 0x48, "AnimationSystemUtils__QueuedReferenceAnimationTask layout");
 static_assert(offsetof(AnimationSystemUtils__QueuedReferenceAnimationTask, busyCount) == 0x50, "AnimationSystemUtils__QueuedReferenceAnimationTask layout");
 static_assert(offsetof(AnimationSystemUtils__QueuedReferenceAnimationTask, unk54) == 0x54, "AnimationSystemUtils__QueuedReferenceAnimationTask layout");
-static_assert(offsetof(AnimationSystemUtils__QueuedReferenceAnimationTask, unk58) == 0x58, "AnimationSystemUtils__QueuedReferenceAnimationTask layout");
-static_assert(offsetof(AnimationSystemUtils__QueuedReferenceAnimationTask, unk60) == 0x60, "AnimationSystemUtils__QueuedReferenceAnimationTask layout");
+static_assert(offsetof(AnimationSystemUtils__QueuedReferenceAnimationTask, entryCapacity) == 0x58, "AnimationSystemUtils__QueuedReferenceAnimationTask layout");
+static_assert(offsetof(AnimationSystemUtils__QueuedReferenceAnimationTask, entryData) == 0x60, "AnimationSystemUtils__QueuedReferenceAnimationTask layout");
 static_assert(offsetof(AnimationSystemUtils__QueuedReferenceAnimationTask, unk70) == 0x70, "AnimationSystemUtils__QueuedReferenceAnimationTask layout");
 static_assert(offsetof(AnimationSystemUtils__QueuedReferenceAnimationTask, artObject) == 0x78, "AnimationSystemUtils__QueuedReferenceAnimationTask layout");
 static_assert(offsetof(AnimationSystemUtils__QueuedReferenceAnimationTask, unk80) == 0x80, "AnimationSystemUtils__QueuedReferenceAnimationTask layout");
 static_assert(offsetof(AnimationSystemUtils__QueuedReferenceAnimationTask, unk88) == 0x88, "AnimationSystemUtils__QueuedReferenceAnimationTask layout");
 static_assert(offsetof(AnimationSystemUtils__QueuedReferenceAnimationTask, unk90) == 0x90, "AnimationSystemUtils__QueuedReferenceAnimationTask layout");
-static_assert(offsetof(AnimationSystemUtils__QueuedReferenceAnimationTask, unk98) == 0x98, "AnimationSystemUtils__QueuedReferenceAnimationTask layout");
-static_assert(offsetof(AnimationSystemUtils__QueuedReferenceAnimationTask, unk2C8) == 0x2C8, "AnimationSystemUtils__QueuedReferenceAnimationTask layout");
+static_assert(offsetof(AnimationSystemUtils__QueuedReferenceAnimationTask, projectEntries) == 0x98, "AnimationSystemUtils__QueuedReferenceAnimationTask layout");
+static_assert(offsetof(AnimationSystemUtils__QueuedReferenceAnimationTask, loadState) == 0x2C8, "AnimationSystemUtils__QueuedReferenceAnimationTask layout");
 static_assert(offsetof(AnimationSystemUtils__QueuedReferenceAnimationTask, refrAnimToLoad) == 0x2D0, "AnimationSystemUtils__QueuedReferenceAnimationTask layout");

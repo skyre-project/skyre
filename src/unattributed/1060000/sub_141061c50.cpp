@@ -150,16 +150,16 @@ extern "C" void sub_141061c50(void* unused /* src: GUESS (high) */,
     *(bool*)&outTmp = flag;
 
     bool failed = false;
-    int count = self->unk28.size;
+    int count = self->constraints.size;
     HkLocalArray localArr(count);
 
     unsigned int i = 0;
-    if (self->unk28.size) {
+    if (self->constraints.size) {
         do {
             if (failed) {
                 break;
             }
-            char** children = (char**)self->unk28.data;
+            char** children = (char**)self->constraints.data;
             char* child = children[i];
             if (child) {
                 Struct_141061c50_rtti* rtti = (Struct_141061c50_rtti*)(*(char*(__fastcall**)(char*))(*(char**)child + 0x10))(child);
@@ -193,7 +193,7 @@ extern "C" void sub_141061c50(void* unused /* src: GUESS (high) */,
                 }
             }
             ++i;
-        } while (i < self->unk28.size);
+        } while (i < self->constraints.size);
         flag = *(bool*)&outTmp;
     }
 

@@ -21,7 +21,7 @@ BSImagespaceShaderISApplyVolumetricLighting* BSSkyShaderSamplers::GetString() {
     imagespace::ReserveMore(imagespace::PixelConstantNames(self), 1);
     imagespace::Add(imagespace::PixelConstantNames(self), "g_IntensityX_TemporalY");
     imagespace::Add(imagespace::SamplerNames(self), kSamplers);
-    self->unk1A0 = true;
+    self->skipsGeometrySetup = true;
     self->isComputeShader = false;
     self->BSImagespaceShader::LoadShaders();
     return self;

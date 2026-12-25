@@ -1528,15 +1528,15 @@ void ProcessLists::Update3DAfterResting() {
                             index = 0;
                             goto LABEL_31;
                         }
-                        volatile long* lock = (volatile long*)&obj->unk90.owningThread;  // src: GUESS (medium)
+                        volatile long* lock = (volatile long*)&obj->referenceLock.owningThread;  // src: GUESS (medium)
                         unsigned threadId = GetCurrentThreadId();  // src: GUESS (high)
                         _mm_lfence();
-                        if (obj->unk90.owningThread == threadId) {
-                            _InterlockedIncrement((volatile long*)&obj->unk90.lockCount);
+                        if (obj->referenceLock.owningThread == threadId) {
+                            _InterlockedIncrement((volatile long*)&obj->referenceLock.lockCount);
                         } else {
-                            if (_InterlockedCompareExchange((volatile long*)&obj->unk90.lockCount, 1, 0))
+                            if (_InterlockedCompareExchange((volatile long*)&obj->referenceLock.lockCount, 1, 0))
                                 goto LABEL_22;
-                            obj->unk90.owningThread = threadId;
+                            obj->referenceLock.owningThread = threadId;
                             _mm_sfence();
                         }
                         obj = resolved;

@@ -702,7 +702,7 @@ uint32_t TESObjectCELL::fk03_GetSubobjectU32Field() {
 LOADED_CELL_DATA* TESObjectCELL::AcquireRuntimeDataRef() {
     SKD_FN(1402c9740);
     LOADED_CELL_DATA* b = this->loadedData;
-    _InterlockedIncrement((volatile long*)&b->unk170);
+    _InterlockedIncrement((volatile long*)&b->queuedRefCount);
     return b;
 }
 

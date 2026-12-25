@@ -310,7 +310,7 @@ QueuedHead* QueuedHead::DeletingDtor(unsigned int flags) {
 void QueuedHead::DoOnChildrenFinished() {
     SKD_FN(140198250);
     QueuedHead* a = (QueuedHead*)this;
-    unsigned int t1 = a->unk0C;
+    unsigned int t1 = a->taskState;
     if (t1 != 0) {
         return;
     }

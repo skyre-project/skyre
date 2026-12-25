@@ -71,7 +71,7 @@ struct Coll {
     void** vt;
     void* h;
     char* a1;  // src: GUESS (medium) (owner handles pointer)
-    int flags;  // src: GUESS (medium) (high byte of unk10)
+    int flags;  // src: GUESS (medium) (high byte of taskKey)
     Coll(char* p /* src: GUESS (medium) */, int f /* src: GUESS (medium) */) : vt((void**)BSAutoQueuedResourceCollection_BShkbHkxDB_QueuedHandles_vftable), h(0), a1(p), flags(f) {}
     ~Coll() {
         vt = (void**)BSAutoQueuedResourceCollection_BShkbHkxDB_QueuedHandles_vftable;
@@ -97,7 +97,7 @@ AnimationSystemUtils__TESModelAndAnimationHandles* AnimationSystemUtils__TESMode
     GUARD(BSQueuedResourceCollectionBase_ctor_c8380((void**)this, baseArg, baseParam));
     ((void**)this)[0] = vtbl_1417e2c48;
     this->__vftable_BSResource__IEntryDB__PostFlushNotify_ = vtbl_1417e2ce8;
-    Struct_140151f40_arrayHeader* arrayHeader = (Struct_140151f40_arrayHeader*)&this->unk58;  // src: GUESS (medium) array header at +0x58
+    Struct_140151f40_arrayHeader* arrayHeader = (Struct_140151f40_arrayHeader*)&this->entryCapacity;  // src: GUESS (medium) array header at +0x58
     arrayHeader->unk00 = 0x80000000u;
     GUARD(BSTArrayBase_ctor(arrayHeader->unk28));  // allocator state at +0x80
     ((void**)this)[0] = vtbl_1417e32f8;
@@ -124,7 +124,7 @@ AnimationSystemUtils__TESModelAndAnimationHandles* AnimationSystemUtils__TESMode
 // sub_140546b00: scan handle table, dispatch resource callback (BShkbHkxDB queued handles).
 long long AnimationSystemUtils__TESModelAndAnimationHandles::ProcessQueuedHandles() {
     SKD_FN(140546b00);
-    Coll coll((char*)this, (int)(unsigned char)((int32_t)this->unk10 >> 16));  // src: GUESS (medium) (handle collector for this pass)
+    Coll coll((char*)this, (int)(unsigned char)((int32_t)this->taskKey >> 16));  // src: GUESS (medium) (handle collector for this pass)
     long long resultA = 0;  // src: GUESS (low) (out-param of first lookup)
     long long resultB = 0;  // src: GUESS (low) (out-param of second lookup)
     long long lastEntry = coll.flags;  // src: GUESS (low) (value passed to callback)
@@ -133,21 +133,21 @@ long long AnimationSystemUtils__TESModelAndAnimationHandles::ProcessQueuedHandle
 
     if (this->unk80 != 0) {
         do {
-            char* tableBase = (char*)&this->unk60;  // src: GUESS (medium) (inline entry table)
-            if ((int)((uint32_t)this->unk58) >= 0)
-                tableBase = (char*)this->unk60;
+            char* tableBase = (char*)&this->entryData;  // src: GUESS (medium) (inline entry table)
+            if ((int)((uint32_t)this->entryCapacity) >= 0)
+                tableBase = (char*)this->entryData;
             Struct_140546b00_entry* entry = (Struct_140546b00_entry*)((Struct_AnimationSystemUtils__TESModelAndAnimationHandles_unk60_el*)tableBase)[(size_t)index].unk00;  // src: GUESS (medium) (table entry)
             lastEntry = (long long)entry;
             if (entry && (((entry->unk0C & 0x70000000u) + 0xd0000000u) & 0xefffffffu) == 0) {
-                lastEntry = (uint32_t)this->unk58;
-                tableBase = (char*)&this->unk60;
+                lastEntry = (uint32_t)this->entryCapacity;
+                tableBase = (char*)&this->entryData;
                 if ((int)lastEntry >= 0)
-                    tableBase = (char*)this->unk60;
+                    tableBase = (char*)this->entryData;
                 Struct_140546b00_entry2* entry2 = (Struct_140546b00_entry2*)((Struct_AnimationSystemUtils__TESModelAndAnimationHandles_unk60_el*)tableBase)[(size_t)index].unk00;  // src: GUESS (low) (second entry fetch)
                 if (entry2->unk28) {
-                    tableBase = (char*)&this->unk60;
+                    tableBase = (char*)&this->entryData;
                     if ((int)lastEntry >= 0)
-                        tableBase = (char*)this->unk60;
+                        tableBase = (char*)this->entryData;
                     Struct_140546b00_entry2* entry3 = (Struct_140546b00_entry2*)((Struct_AnimationSystemUtils__TESModelAndAnimationHandles_unk60_el*)tableBase)[(size_t)index].unk00;  // src: GUESS (low) (third entry fetch)
                     if (sub_140549600(entry3->unk28, 0, &resultA) && (AnimationSystemUtils_QueueAnimationsForProject_466d0((void*)resultA, &coll, &resultB) || dispatch))
                         dispatch = 1;

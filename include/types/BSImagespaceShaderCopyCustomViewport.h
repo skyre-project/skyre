@@ -93,7 +93,7 @@ static_assert(offsetof(BSImagespaceShaderCopyCustomViewport, psConstantNames) ==
 static_assert(offsetof(BSImagespaceShaderCopyCustomViewport, samplerNames) == 0x168, "BSImagespaceShaderCopyCustomViewport layout");
 static_assert(offsetof(BSImagespaceShaderCopyCustomViewport, uavNames) == 0x180, "BSImagespaceShaderCopyCustomViewport layout");
 static_assert(offsetof(BSImagespaceShaderCopyCustomViewport, computeShader) == 0x198, "BSImagespaceShaderCopyCustomViewport layout");
-static_assert(offsetof(BSImagespaceShaderCopyCustomViewport, unk1A0) == 0x1A0, "BSImagespaceShaderCopyCustomViewport layout");
+static_assert(offsetof(BSImagespaceShaderCopyCustomViewport, skipsGeometrySetup) == 0x1A0, "BSImagespaceShaderCopyCustomViewport layout");
 static_assert(offsetof(BSImagespaceShaderCopyCustomViewport, isComputeShader) == 0x1A1, "BSImagespaceShaderCopyCustomViewport layout");
 static_assert(offsetof(BSImagespaceShaderCopyCustomViewport, unk1A8) == 0x1A8, "BSImagespaceShaderCopyCustomViewport layout");
 static_assert(offsetof(BSImagespaceShaderCopyCustomViewport, unk1AC) == 0x1AC, "BSImagespaceShaderCopyCustomViewport layout");

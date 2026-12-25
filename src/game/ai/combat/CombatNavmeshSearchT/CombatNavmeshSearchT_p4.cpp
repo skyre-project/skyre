@@ -100,7 +100,7 @@ void* CombatNavmeshSearchT::ResetState() {
     }
     this->nodeMapFree = count;
     this->unk54 = count;
-    Opaque_1404f0a60_memsetResult* memsetResult = (Opaque_1404f0a60_memsetResult*)crt_memset(&this->unk78, 0, 0xA0);  // src: GUESS (low)
+    Opaque_1404f0a60_memsetResult* memsetResult = (Opaque_1404f0a60_memsetResult*)crt_memset(&this->searchQueueBuckets, 0, 0xA0);  // src: GUESS (low)
     *(void**)&this->bestNodeSoFar = 0;
     *(void**)&this->lastSearchedNode = 0;
     *(void**)&this->startAStarNode = 0;

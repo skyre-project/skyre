@@ -73,7 +73,7 @@ __int64 ImageSpaceManager::RenderEffect_1414ee060(unsigned index /* src: GUESS (
         count = hookArg->unk08;
     slot->SetEffectTexture(1, (char*)&v14, count);
     u64 offset = 0x50;  // src: GUESS (medium)
-    if (!this->unk58)
+    if (!this->useAlternateShape)
         offset = 0x48;
     slot->Render((BSTriShape*)(*(unsigned long long*)((char*)this + offset)), hookArg);
     slot->SetEffectTexture(0, 0, 0);

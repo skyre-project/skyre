@@ -86,5 +86,5 @@ static_assert(offsetof(BSImagespaceShaderDepthOfFieldMaskedFogged, psConstantNam
 static_assert(offsetof(BSImagespaceShaderDepthOfFieldMaskedFogged, samplerNames) == 0x168, "BSImagespaceShaderDepthOfFieldMaskedFogged layout");
 static_assert(offsetof(BSImagespaceShaderDepthOfFieldMaskedFogged, uavNames) == 0x180, "BSImagespaceShaderDepthOfFieldMaskedFogged layout");
 static_assert(offsetof(BSImagespaceShaderDepthOfFieldMaskedFogged, computeShader) == 0x198, "BSImagespaceShaderDepthOfFieldMaskedFogged layout");
-static_assert(offsetof(BSImagespaceShaderDepthOfFieldMaskedFogged, unk1A0) == 0x1A0, "BSImagespaceShaderDepthOfFieldMaskedFogged layout");
+static_assert(offsetof(BSImagespaceShaderDepthOfFieldMaskedFogged, skipsGeometrySetup) == 0x1A0, "BSImagespaceShaderDepthOfFieldMaskedFogged layout");
 static_assert(offsetof(BSImagespaceShaderDepthOfFieldMaskedFogged, isComputeShader) == 0x1A1, "BSImagespaceShaderDepthOfFieldMaskedFogged layout");

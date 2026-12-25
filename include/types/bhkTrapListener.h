@@ -44,6 +44,6 @@ struct bhkTrapListener : public bhkEntityListener {
 
 static_assert(sizeof(bhkTrapListener) == 0x20, "bhkTrapListener layout");
 static_assert(offsetof(bhkTrapListener, unk08) == 0x08, "bhkTrapListener layout");
-static_assert(offsetof(bhkTrapListener, unk0C) == 0x0C, "bhkTrapListener layout");
-static_assert(offsetof(bhkTrapListener, unk10) == 0x10, "bhkTrapListener layout");
+static_assert(offsetof(bhkTrapListener, isEnabled) == 0x0C, "bhkTrapListener layout");
+static_assert(offsetof(bhkTrapListener, trackedObjects) == 0x10, "bhkTrapListener layout");
 static_assert(offsetof(bhkTrapListener, __vftable_hkpPhantomListener_) == 0x18, "bhkTrapListener layout");

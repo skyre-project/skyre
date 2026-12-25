@@ -165,7 +165,7 @@ __forceinline bool Search(CombatPathBuilderOpen* builder, MeshLocation& start, B
     CombatNavmeshSearchT* const search = (CombatNavmeshSearchT*)builder->CreateSearch();
     const CombatNavmeshSearchT_vtbl* const functions = *(CombatNavmeshSearchT_vtbl**)search;
     ((void (*)(CombatNavmeshSearchT*, long long*, float))functions->AddStartNode)(search, start.triangle, 0.0f);
-    *(BadLinks**)&search->unk1D8 = &badLinks;
+    *(BadLinks**)&search->blockedEdges = &badLinks;
     bool isFound = ((bool (*)(CombatNavmeshSearchT*))(*(CombatNavmeshSearchT_vtbl**)search)->Search)(search);
     const unsigned int numNodes = search->nodeArraySize;
     if (!isFound && numNodes && AllowsIncompletePath(builder)) {

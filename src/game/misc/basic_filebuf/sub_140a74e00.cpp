@@ -10,9 +10,9 @@ extern "C" void* DAT_1417c85f8;
 
 extern "C" char* sub_140a74e00(basic_filebuf* self /* src: GUESS (medium) */) {
     char* getterResult = ((char* (*)(char*))import_eback_basic_streambuf_DU_char_traits_D_std_std_IEBAPEADXZ)((char*)self);  // src: GUESS (low)
-    if (getterResult == (char*)&self->unk70) {
-        Opaque_140a74e00_getAreaBegin* getAreaBegin = (Opaque_140a74e00_getAreaBegin*)*(char**)&self->unk88;  // src: GUESS (low)
-        return ((char* (*)(char*, char*, char*, char*))import_setg_basic_streambuf_DU_char_traits_D_std_std_IEAAXPEAD00_Z)((char*)self, (char*)getAreaBegin, (char*)getAreaBegin, (char*)self->myfile);
+    if (getterResult == (char*)&self->pushbackChar) {
+        Opaque_140a74e00_getAreaBegin* getAreaBegin = (Opaque_140a74e00_getAreaBegin*)*(char**)&self->savedGetBegin;  // src: GUESS (low)
+        return ((char* (*)(char*, char*, char*, char*))import_setg_basic_streambuf_DU_char_traits_D_std_std_IEAAXPEAD00_Z)((char*)self, (char*)getAreaBegin, (char*)getAreaBegin, (char*)self->savedGetEnd);
     }
     return getterResult;  // src: GUESS (low)
 }

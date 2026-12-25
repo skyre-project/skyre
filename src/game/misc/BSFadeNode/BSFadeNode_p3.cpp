@@ -54,7 +54,7 @@ bool BSFadeNode::UpdateFadeAmount(float targetFade /* src: GUESS (medium) */, Op
         this->DetermineMeshLODLevel(outFade);  // src: GUESS (low)
     }
 
-    uint8_t state = this->unk153 & 0xF;
+    uint8_t state = this->fadeStateFlags & 0xF;
     if (state != 8 && *(int32_t*)&this->frameCounter < BSFadeNode_iFadeCounter - 20 && 600.0f > (*(float*)&this->boundRadius)) {
         uint32_t flags;
         if (dist > BSFadeNode_fFadeInAlphaThreshold || (((flags = this->flags) >> 14) & 1) && dist > BSFadeNode_fFadeOutAlphaThreshold) {
@@ -73,13 +73,13 @@ bool BSFadeNode::UpdateFadeAmount(float targetFade /* src: GUESS (medium) */, Op
     if (!flag109) {
         uint32_t flags = this->flags;
         bool bit14 = ((flags >> 14) & 1) != 0;
-        if (bit14 && (targetFade != 1.0f || this->unk140 != 1.0f)) {
+        if (bit14 && (targetFade != 1.0f || this->blendedTargetFade != 1.0f)) {
             result = true;
             float step = sse_min(g_BSFadeNode_UpdateFadeAmount_float_2 / g_Main_Init_float, g_BSFadeNode_UpdateFadeAmount_float);
             if (targetFade > 1.5f) {
                 targetFade -= 2.0f;
             } else {
-                float cur = this->unk140;
+                float cur = this->blendedTargetFade;
                 if (targetFade < cur) {
                     targetFade = sse_max(cur - step, targetFade);
                 } else {
@@ -87,7 +87,7 @@ bool BSFadeNode::UpdateFadeAmount(float targetFade /* src: GUESS (medium) */, Op
                 }
             }
             this->currentFade = targetFade;
-            this->unk140 = targetFade;
+            this->blendedTargetFade = targetFade;
             return result;
         }
 
@@ -136,11 +136,11 @@ void BSFadeNode::DetermineMeshLODLevel(float lodDistance /* src: GUESS (low) */)
     SKD_FN(1414e6440);
     BSFadeNode* p = this;
 
-    uint8_t origByte = this->unk152;  // src: GUESS (medium)
+    uint8_t origByte = this->meshLODLevels;  // src: GUESS (medium)
     uint8_t swapped152 = (origByte << 4) | (origByte & 0x0F);  // src: GUESS (medium) nibble swap
-    uint8_t newFlags153 = this->unk153 & 0x7F;  // src: GUESS (medium)
-    this->unk152 = swapped152;
-    this->unk153 = newFlags153;
+    uint8_t newFlags153 = this->fadeStateFlags & 0x7F;  // src: GUESS (medium)
+    this->meshLODLevels = swapped152;
+    this->fadeStateFlags = newFlags153;
 
     uint8_t fadeState = swapped152 & 0x0F;  // src: GUESS (low)
     if (((newFlags153 & 0xF0) == 0x20 && this->currentFade == 1.0f) || !BSFadeNode_bFadeEnabled) {
@@ -181,46 +181,46 @@ void BSFadeNode::DetermineMeshLODLevel(float lodDistance /* src: GUESS (low) */)
     }
 
     if ((int32_t)p->frameCounter >= BSFadeNode_iFadeCounter - 0x14 && BSFadeNode_bFadeEnabled) {
-        uint8_t flags153 = this->unk153;  // src: GUESS (medium)
+        uint8_t flags153 = this->fadeStateFlags;  // src: GUESS (medium)
         uint8_t state = flags153 & 0x70;  // src: GUESS (medium)
         if (state > 0x20) {
             // fading in: advance progress toward 1.0
             uint8_t newFlags = (flags153 & 0xBF) | 0x30;  // src: GUESS (medium)
-            this->unk153 = newFlags;
-            float progress = (g_BSFadeNode_UpdateFadeAmount_float_2 / BSFadeNode_fMeshLODFadeTime) + this->unk14C;  // src: GUESS (medium)
+            this->fadeStateFlags = newFlags;
+            float progress = (g_BSFadeNode_UpdateFadeAmount_float_2 / BSFadeNode_fMeshLODFadeTime) + this->meshLODFadeAmount;  // src: GUESS (medium)
             progress = progress < 1.0f ? progress : 1.0f;
-            this->unk14C = progress;
+            this->meshLODFadeAmount = progress;
             if (progress == 1.0f) {
-                uint8_t cur = this->unk152;  // src: GUESS (low)
-                this->unk152 = cur ^ ((cur ^ (cur + 1)) & 0x0F);
-                this->unk153 = (newFlags & 0x2F) | 0x80;
+                uint8_t cur = this->meshLODLevels;  // src: GUESS (low)
+                this->meshLODLevels = cur ^ ((cur ^ (cur + 1)) & 0x0F);
+                this->fadeStateFlags = (newFlags & 0x2F) | 0x80;
             }
         } else if (state < 0x20) {
             // fading out: decrease progress toward 0.0
-            float curFade = this->unk14C;  // src: GUESS (medium)
+            float curFade = this->meshLODFadeAmount;  // src: GUESS (medium)
             uint8_t newFlags = (flags153 & 0x9F) | 0x10;  // src: GUESS (medium)
-            this->unk153 = newFlags;
+            this->fadeStateFlags = newFlags;
             float nextFade = curFade - (g_BSFadeNode_UpdateFadeAmount_float_2 / BSFadeNode_fMeshLODFadeTime);  // src: GUESS (medium)
             nextFade = nextFade > 0.0f ? nextFade : 0.0f;
-            this->unk14C = nextFade;
+            this->meshLODFadeAmount = nextFade;
             if (nextFade == 0.0f) {
-                this->unk153 = (newFlags & 0x0F) | 0xA0;
+                this->fadeStateFlags = (newFlags & 0x0F) | 0xA0;
             }
         } else {
-            uint8_t cur = this->unk152;  // src: GUESS (medium)
+            uint8_t cur = this->meshLODLevels;  // src: GUESS (medium)
             uint8_t hi = cur >> 4;  // src: GUESS (medium)
             if (hi < fadeState) {
-                *reinterpret_cast<uint32_t*>(&this->unk14C) = 0;
-                this->unk153 = (flags153 & 0x0F) | 0xC0;
+                *reinterpret_cast<uint32_t*>(&this->meshLODFadeAmount) = 0;
+                this->fadeStateFlags = (flags153 & 0x0F) | 0xC0;
             } else if (hi > fadeState) {
-                *reinterpret_cast<uint32_t*>(&this->unk14C) = 0x3F800000u;
-                this->unk153 = (flags153 & 0x0F) | 0x80;
-                this->unk152 = (cur & 0xF0) | fadeState;
+                *reinterpret_cast<uint32_t*>(&this->meshLODFadeAmount) = 0x3F800000u;
+                this->fadeStateFlags = (flags153 & 0x0F) | 0x80;
+                this->meshLODLevels = (cur & 0xF0) | fadeState;
             }
         }
     } else {
-        this->unk152 = (this->unk152 & 0xF0) | fadeState;
-        this->unk153 = (this->unk153 & 0xAF) | 0x20;
+        this->meshLODLevels = (this->meshLODLevels & 0xF0) | fadeState;
+        this->fadeStateFlags = (this->fadeStateFlags & 0xAF) | 0x20;
     }
 }
 
@@ -236,7 +236,7 @@ char BSFadeNode::CheckFadeRadius(float* camera /* src: GUESS (low) (shape only: 
             float dx = this->world.translate.x - camera[0x28];  // src: GUESS (low)
             float dy = this->world.translate.y - camera[0x29];  // src: GUESS (low)
             float dz = this->world.translate.z - camera[0x2A];  // src: GUESS (low)
-            uint8_t fadeType = this->unk153;  // src: GUESS (medium)
+            uint8_t fadeType = this->fadeStateFlags;  // src: GUESS (medium)
             uint8_t fadeCategory = fadeType & 0xF;  // src: GUESS (medium)
             float fadeMult = 1.0f;  // src: GUESS (low)
             if ((unsigned char)((fadeType & 0xF) - 1) <= 9u)

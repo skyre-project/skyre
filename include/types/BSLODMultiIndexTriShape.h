@@ -154,7 +154,7 @@ static_assert(offsetof(BSLODMultiIndexTriShape, flags) == 0xF4, "BSLODMultiIndex
 static_assert(offsetof(BSLODMultiIndexTriShape, userData) == 0xF8, "BSLODMultiIndexTriShape layout");
 static_assert(offsetof(BSLODMultiIndexTriShape, fadeAmount) == 0x100, "BSLODMultiIndexTriShape layout");
 static_assert(offsetof(BSLODMultiIndexTriShape, lastUpdatedFrameCounter) == 0x104, "BSLODMultiIndexTriShape layout");
-static_assert(offsetof(BSLODMultiIndexTriShape, unk108) == 0x108, "BSLODMultiIndexTriShape layout");
+static_assert(offsetof(BSLODMultiIndexTriShape, lodMode) == 0x108, "BSLODMultiIndexTriShape layout");
 static_assert(offsetof(BSLODMultiIndexTriShape, flags02) == 0x109, "BSLODMultiIndexTriShape layout");
 static_assert(offsetof(BSLODMultiIndexTriShape, unk10A) == 0x10A, "BSLODMultiIndexTriShape layout");
 static_assert(offsetof(BSLODMultiIndexTriShape, pad10C) == 0x10C, "BSLODMultiIndexTriShape layout");

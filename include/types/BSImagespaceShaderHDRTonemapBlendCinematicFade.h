@@ -86,5 +86,5 @@ static_assert(offsetof(BSImagespaceShaderHDRTonemapBlendCinematicFade, psConstan
 static_assert(offsetof(BSImagespaceShaderHDRTonemapBlendCinematicFade, samplerNames) == 0x168, "BSImagespaceShaderHDRTonemapBlendCinematicFade layout");
 static_assert(offsetof(BSImagespaceShaderHDRTonemapBlendCinematicFade, uavNames) == 0x180, "BSImagespaceShaderHDRTonemapBlendCinematicFade layout");
 static_assert(offsetof(BSImagespaceShaderHDRTonemapBlendCinematicFade, computeShader) == 0x198, "BSImagespaceShaderHDRTonemapBlendCinematicFade layout");
-static_assert(offsetof(BSImagespaceShaderHDRTonemapBlendCinematicFade, unk1A0) == 0x1A0, "BSImagespaceShaderHDRTonemapBlendCinematicFade layout");
+static_assert(offsetof(BSImagespaceShaderHDRTonemapBlendCinematicFade, skipsGeometrySetup) == 0x1A0, "BSImagespaceShaderHDRTonemapBlendCinematicFade layout");
 static_assert(offsetof(BSImagespaceShaderHDRTonemapBlendCinematicFade, isComputeShader) == 0x1A1, "BSImagespaceShaderHDRTonemapBlendCinematicFade layout");

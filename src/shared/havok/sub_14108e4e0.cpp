@@ -61,8 +61,8 @@ __forceinline bhkRigidBody* NewRigidBody(const Struct_14108e4e0_bodyInfo& info) 
     havok::SetVtbl(body, vtbl_141827120);
     ++g_TESObjectREFR_BuildAcousticSpaceRigidBody_count;
     havok::SetVtbl(body, vtbl_141828198);
-    BSTArrayHeapAllocator_ctor(&body->unk28);
-    BSTArrayBase_ctor(&body->unk28.size);
+    BSTArrayHeapAllocator_ctor(&body->constraints);
+    BSTArrayBase_ctor(&body->constraints.size);
     body->bhkRigidBody::Init((char*)&info);
     ++bhkRigidBody_iCount;
     return body;

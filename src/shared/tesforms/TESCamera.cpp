@@ -166,9 +166,9 @@ TESCamera* TESCamera::ActorMover_1408f79f0() {
     *(void**)self = PlayerCamera_vftable;  // vtable pointer
     self->cameraTarget = BSUntypedPointerHandle_16_10_hNull;
     self->tempReturnStates.unk00 = 0x80000000u;  // flags default
-    BSTArrayBase_ctor((char*)&self->unkB0);  // src: GUESS (low)
+    BSTArrayBase_ctor((char*)&self->tempReturnStateCount);  // src: GUESS (low)
     EHVectorConstructorIterator(&self->cameraStates[0], 8, 0xD, sub_1408fc2c0, ReleaseRefCountedPointer_59030);  // src: GUESS (low)
-    self->unk120 = 0;
+    self->cameraCaster = 0;
     self->rigidBody = 0;
     *(unsigned long long*)&self->objectFadeHandle = 0;
     self->lock.lockCount = 0;
@@ -177,10 +177,10 @@ TESCamera* TESCamera::ActorMover_1408f79f0() {
     *(unsigned long long*)&self->pos.x = 0;
     *(unsigned long long*)&self->pos.z = 0;
     *(unsigned long long*)&self->yaw = 0;
-    self->unk15C = 0;
+    self->originalPitch = 0;
     self->allowAutoVanityMode = bDisableAutoVanityMode_Camera == 0;
     *(unsigned int*)&self->bowZoomedIn = 0x100;
-    self->unk165 = 0;
+    self->isStatePopPending = 0;
     ShakeData_ctor();  // InitMeshesDirectoryCache
     return self;  // src: GUESS (low)
 }

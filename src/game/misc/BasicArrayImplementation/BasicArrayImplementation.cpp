@@ -73,14 +73,14 @@ struct ArrData_140c63750 {
 BasicArrayImplementation* BasicArrayImplementation::DeletingDtor_UChar(char flags /* src: GUESS (medium) */) {
     SKD_FN(140c5dbb0);
     *(void**)this = BasicArrayImplementation_char_1_vftable;
-    void* allocator = this->unk20;  // src: GUESS (medium) (vtable call target for buffer free)
-    int capacityAndFlags = this->unk1C;  // src: GUESS (medium) (bit 31 = not owned, low 30 bits = capacity)
-    this->unk18 = 0;
+    void* allocator = this->allocator;  // src: GUESS (medium) (vtable call target for buffer free)
+    int capacityAndFlags = this->capacityAndFlags;  // src: GUESS (medium) (bit 31 = not owned, low 30 bits = capacity)
+    this->elementCount = 0;
     // free the buffer only when it is owned (bit 31 clear)
     if (capacityAndFlags >= 0)
-        (*(void (**)(void*, void*, unsigned int))(*(char**)allocator + 0x20))(allocator, this->unk10, capacityAndFlags & 0x3fffffff);
-    this->unk10 = 0;
-    this->unk1C = 0x80000000;
+        (*(void (**)(void*, void*, unsigned int))(*(char**)allocator + 0x20))(allocator, this->elements, capacityAndFlags & 0x3fffffff);
+    this->elements = 0;
+    this->capacityAndFlags = 0x80000000;
     *(void**)this = hkDataRefCounted_vftable;
     if ((flags & 1) == 0)
         return this;  // src: GUESS (low)
@@ -88,7 +88,7 @@ BasicArrayImplementation* BasicArrayImplementation::DeletingDtor_UChar(char flag
         crt_global_delete(this, 0x28);
         return this;  // src: GUESS (low)
     }
-    unsigned short sizeField = this->unk08;  // src: GUESS (low) (0xFFFF means default 0x28 block size)
+    unsigned short sizeField = this->memSizeAndFlags;  // src: GUESS (low) (0xFFFF means default 0x28 block size)
     unsigned int allocSize;  // src: GUESS (medium) (block size to return to the pool)
     if (sizeField == 0xFFFF)
         allocSize = 0x28;
@@ -104,13 +104,13 @@ BasicArrayImplementation* BasicArrayImplementation::DeletingDtor_UChar(char flag
 BasicArrayImplementation* BasicArrayImplementation::DeletingDtor_float(unsigned char flags /* src: GUESS (medium) */) {
     SKD_FN(140c5dc70);
     (*(void**)(this)) = BasicArrayImplementation_float_3_vftable;
-    void* data = this->unk20;  // src: GUESS (medium)
-    int capacity = this->unk1C;  // src: GUESS (medium)
-    this->unk18 = 0;
+    void* data = this->allocator;  // src: GUESS (medium)
+    int capacity = this->capacityAndFlags;  // src: GUESS (medium)
+    this->elementCount = 0;
     if (capacity >= 0)
-        (*(void (**)(void*, void*, unsigned int))(*(char**)data + 0x20))(data, this->unk10, 4 * capacity);
-    this->unk10 = 0;
-    this->unk1C = 0x80000000;
+        (*(void (**)(void*, void*, unsigned int))(*(char**)data + 0x20))(data, this->elements, 4 * capacity);
+    this->elements = 0;
+    this->capacityAndFlags = 0x80000000;
     (*(void**)(this)) = hkDataRefCounted_vftable;
     if ((flags & 1) == 0)
         return this;  // src: GUESS (low)
@@ -118,7 +118,7 @@ BasicArrayImplementation* BasicArrayImplementation::DeletingDtor_float(unsigned 
         crt_global_delete(this, 0x28);
         return this;  // src: GUESS (low)
     }
-    unsigned short sizeField = this->unk08;  // src: GUESS (low)
+    unsigned short sizeField = this->memSizeAndFlags;  // src: GUESS (low)
     unsigned int allocSize = (sizeField == 0xFFFF) ? 0x28u : (unsigned int)sizeField;  // src: GUESS (low)
     Struct_140c5dbb0_tlsData* manager = (Struct_140c5dbb0_tlsData*)TlsGetValue((hkMemoryRouter_s_memoryRouter));  // src: GUESS (low)
     (*(void (**)(void*, void*, unsigned int))(*(char**)manager->unk58 + 0x10))(manager->unk58, this, allocSize);
@@ -130,16 +130,16 @@ BasicArrayImplementation* BasicArrayImplementation::DeletingDtor_float(unsigned 
 BasicArrayImplementation* BasicArrayImplementation::DeletingDtor_char(char flags /* src: GUESS (medium) */) {
     SKD_FN(140c5dd40);
     (*(void**)this) = BasicArrayImplementation_char_Ptr_10_vftable;
-    void* allocator = this->unk20;  // src: GUESS (medium) allocator interface at +0x20
-    int capacityFlags = this->unk1C;  // src: GUESS (medium) high bit set = not heap-owned
-    this->unk18 = 0;
+    void* allocator = this->allocator;  // src: GUESS (medium) allocator interface at +0x20
+    int capacityFlags = this->capacityAndFlags;  // src: GUESS (medium) high bit set = not heap-owned
+    this->elementCount = 0;
     if (capacityFlags >= 0) {
         // free the heap buffer when owned (high bit clear)
         (*(void (**)(void*, void*, unsigned int))(*(char**)allocator + 0x20))(
-            allocator, this->unk10, ((unsigned int)capacityFlags & 0x3fffffffu) << 3);
+            allocator, this->elements, ((unsigned int)capacityFlags & 0x3fffffffu) << 3);
     }
-    this->unk10 = 0;
-    this->unk1C = 0x80000000u;
+    this->elements = 0;
+    this->capacityAndFlags = 0x80000000u;
     (*(void**)this) = hkDataRefCounted_vftable;
     if ((flags & 1) == 0)
         return this;  // src: GUESS (low)
@@ -148,7 +148,7 @@ BasicArrayImplementation* BasicArrayImplementation::DeletingDtor_char(char flags
         crt_global_delete(this, 0x28);
         return this;  // src: GUESS (low)
     }
-    unsigned short sizeField = this->unk08;  // src: GUESS (low) raw size word at +0x08
+    unsigned short sizeField = this->memSizeAndFlags;  // src: GUESS (low) raw size word at +0x08
     unsigned int size = (sizeField == 0xFFFF) ? 0x28u : (unsigned int)sizeField;  // src: GUESS (medium) 0xFFFF means default 0x28
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (medium) thread-local context block
     hkMemoryAllocator* alloc = tls->heap;  // src: GUESS (medium) allocator from thread context +0x58
@@ -161,15 +161,15 @@ BasicArrayImplementation* BasicArrayImplementation::DeletingDtor_char(char flags
 BasicArrayImplementation* BasicArrayImplementation::DeletingDtor_hkDataObjectImpl(char flags /* src: GUESS (medium) */) {
     SKD_FN(140c5de10);
     (*(void**)this) = BasicArrayImplementation_hkDataObjectImpl_Ptr_8_vftable;
-    void* allocator = this->unk20;  // src: GUESS (medium) allocator stored at +0x20
-    int capacityBits = this->unk1C;  // src: GUESS (medium) capacity with high-bit flag
-    this->unk18 = 0;
+    void* allocator = this->allocator;  // src: GUESS (medium) allocator stored at +0x20
+    int capacityBits = this->capacityAndFlags;  // src: GUESS (medium) capacity with high-bit flag
+    this->elementCount = 0;
     if (capacityBits >= 0) {
         unsigned byteSize = ((unsigned)capacityBits & 0x3fffffffu) << 3;  // src: GUESS (medium) size in bytes
-        (*(void (**)(void*, void*, unsigned))(*(char**)allocator + 0x20))(allocator, this->unk10, byteSize);
+        (*(void (**)(void*, void*, unsigned))(*(char**)allocator + 0x20))(allocator, this->elements, byteSize);
     }
-    this->unk10 = 0;
-    this->unk1C = 0x80000000;
+    this->elements = 0;
+    this->capacityAndFlags = 0x80000000;
     (*(void**)this) = hkDataRefCounted_vftable;
     if ((flags & 1) == 0)
         return this;  // src: GUESS (low)
@@ -177,7 +177,7 @@ BasicArrayImplementation* BasicArrayImplementation::DeletingDtor_hkDataObjectImp
         crt_global_delete(this, 0x28);
         return this;  // src: GUESS (low)
     }
-    unsigned short sizeField = this->unk08;  // src: GUESS (low) 0xFFFF means default size
+    unsigned short sizeField = this->memSizeAndFlags;  // src: GUESS (low) 0xFFFF means default size
     unsigned int freeSize;  // src: GUESS (medium) size passed to the allocator
     if (sizeField == 0xFFFF)
         freeSize = 0x28;
@@ -193,10 +193,10 @@ BasicArrayImplementation* BasicArrayImplementation::DeletingDtor_hkDataObjectImp
 int64_t BasicArrayImplementation::setSize_UChar(int newCount /* src: GUESS (medium) (requested element count) */) {
     SKD_FN(140c63600);
     ByteArrayImplementation* self = (ByteArrayImplementation*)this;
-    Struct_140c63600_arr* arr = (Struct_140c63600_arr*)&self->unk10;  // src: GUESS (medium) (array header at +0x10: data ptr, count at +8)
-    int capacity = self->unk1C & 0x3fffffff;  // src: GUESS (high) (low 30 bits of unk1C are capacity)
+    Struct_140c63600_arr* arr = (Struct_140c63600_arr*)&self->elements;  // src: GUESS (medium) (array header at +0x10: data ptr, count at +8)
+    int capacity = self->capacityAndFlags & 0x3fffffff;  // src: GUESS (high) (low 30 bits of capacityAndFlags are capacity)
     if (capacity < newCount) {
-        void*** allocator = (void***)self->unk20;  // src: GUESS (medium) (allocator object used for growth)
+        void*** allocator = (void***)self->allocator;  // src: GUESS (medium) (allocator object used for growth)
         int doubled = 2 * capacity;  // src: GUESS (medium) (doubling growth policy)
         int newCap = newCount;  // src: GUESS (medium) (requested size, raised to doubled capacity if larger)
         if (newCount < doubled) newCap = doubled;
@@ -217,10 +217,10 @@ int64_t BasicArrayImplementation::setSize_UChar(int newCount /* src: GUESS (medi
 __int64 BasicArrayImplementation::setSize_float(int newSize /* src: GUESS (medium) */) {
     SKD_FN(140c63670);
     RealArrayImplementation* self = (RealArrayImplementation*)this;
-    ArrData* arr = (ArrData*)&self->unk10;  // src: GUESS (high)  // data/size pair at 0x10
-    int capacity = (int)self->unk1C & 0x3FFFFFFF;  // src: GUESS (high)
+    ArrData* arr = (ArrData*)&self->elements;  // src: GUESS (high)  // data/size pair at 0x10
+    int capacity = (int)self->capacityAndFlags & 0x3FFFFFFF;  // src: GUESS (high)
     if (capacity < newSize) {
-        void*** alloc = (void***)self->unk20;  // src: GUESS (medium)
+        void*** alloc = (void***)self->allocator;  // src: GUESS (medium)
         int doubled = 2 * capacity;  // src: GUESS (medium)
         int grownSize = newSize;  // src: GUESS (medium)
         if (newSize < doubled)
@@ -245,10 +245,10 @@ __int64 BasicArrayImplementation::setSize_float(int newSize /* src: GUESS (mediu
 // sub_140c636e0  name: BasicArrayImplementation<char *,10>::setSize  // src: LE_MAP (by vtable slot, confidence: high: slot 0x4 of hkDataArrayImpl; 6 of 6 other sourced functions in this slot have the name)
 long long BasicArrayImplementation::setSize_char(int newCount /* src: GUESS (medium) */) {
     SKD_FN(140c636e0);
-    Struct_140c636e0_data* data = (Struct_140c636e0_data*)&this->unk10;  // src: GUESS (medium)
-    int capacity = this->unk1C & 0x3FFFFFFF;  // src: GUESS (medium) low 30 bits hold capacity, top bits are flags
+    Struct_140c636e0_data* data = (Struct_140c636e0_data*)&this->elements;  // src: GUESS (medium)
+    int capacity = this->capacityAndFlags & 0x3FFFFFFF;  // src: GUESS (medium) low 30 bits hold capacity, top bits are flags
     if (capacity < newCount) {
-        long long* buffer = *(long long**)&this->unk20;  // src: GUESS (medium)
+        long long* buffer = *(long long**)&this->allocator;  // src: GUESS (medium)
         int doubled = 2 * capacity;  // src: GUESS (medium)
         int newCapacity = newCount;  // src: GUESS (medium)
         if (newCount < doubled) newCapacity = doubled;
@@ -268,10 +268,10 @@ long long BasicArrayImplementation::setSize_char(int newCount /* src: GUESS (med
 // Ensure array at a1+0x10 has count >= a2: grow via sub_140aa36f0 if capacity short, zero new tail, set count.
 long long BasicArrayImplementation::setSize_hkDataObjectImpl(int newCount /* src: GUESS (medium) */) {
     SKD_FN(140c63750);
-    ArrData_140c63750* arr = (ArrData_140c63750*)&this->unk10;  // src: GUESS (medium) array header at +0x10
-    int capacity = this->unk1C & 0x3fffffff;  // src: GUESS (medium) low 30 bits hold capacity
+    ArrData_140c63750* arr = (ArrData_140c63750*)&this->elements;  // src: GUESS (medium) array header at +0x10
+    int capacity = this->capacityAndFlags & 0x3fffffff;  // src: GUESS (medium) low 30 bits hold capacity
     if (capacity < newCount) {
-        void*** allocator = (void***)this->unk20;  // src: GUESS (low) allocator pointer
+        void*** allocator = (void***)this->allocator;  // src: GUESS (low) allocator pointer
         int doubled = 2 * capacity;  // src: GUESS (medium) growth doubles capacity
         int grownCount = newCount;  // src: GUESS (medium) grow to at least doubled size
         if (newCount < doubled) grownCount = doubled;

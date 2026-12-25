@@ -95,7 +95,7 @@ struct bhkCharacterController : public NiRefObject {
     clib::BV_bhkCharacterController_supportNorm supportNorm; // 110  hkVector4 (view: our accesses)
     clib::BSBound collisionBound;             // 120  BSBound
     clib::BSBound bumperCollisionBound;       // 150  BSBound
-    uint64_t unk180;                          // 180  std::uint64_t
+    uint64_t linearVelocity;                  // 180  std::uint64_t  // src: GUESS (confidence: high) (velocity in game units, returned by Actor GetLinearVelocity and saved)
     uint64_t unk188;                          // 188  std::uint64_t
     bhkICharOrientationController* orientationCtrl; // 190
     uint64_t pad198;                          // 198  std::uint64_t
@@ -124,7 +124,7 @@ struct bhkCharacterController : public NiRefObject {
     uint32_t pushCount;                       // 268  std::uint32_t
     uint32_t shapeType;                       // 26C  std::uint32_t  // src: FO4_PDB +0x27C (old: unk26C)
     void* unk270;                             // 270
-    int32_t unk278;                           // 278  std::int32_t
+    int32_t currentShapeIndex;                // 278  std::int32_t  // src: GUESS (confidence: high) (SetShapeType stores the index of the shapes entry in use)
     uint32_t sizedShapeType;                  // 27C  std::uint32_t  // src: FO4_PDB (confidence: high) bhkCharacterController::eSizedShapeType (old: unk27C)
     bhkShape* shapes[2];                      // 280  NiPointer<bhkShape> [2]
     float radius;                             // 290  // src: FO4_PDB +0x2A0 (old: unk290)
@@ -144,12 +144,12 @@ struct bhkCharacterController : public NiRefObject {
     uint32_t maxSlope;                        // 300  std::uint32_t
     uint32_t surfaceMaterial;                 // 304  MATERIAL_ID
     int32_t supportLayer;                     // 308  std::int32_t  // src: FO4_PDB +0x318 (old: unk308)
-    float unk30C;                             // 30C
+    float supportHeightOffset;                // 30C  // src: GUESS (confidence: medium) (added to Z of support and contact points by the step and orientation checks)
     float unk310;                             // 310
     int32_t numCollisions;                    // 314  std::int32_t  // src: FO4_PDB (confidence: medium) bhkCharacterController::iNumCollisions (old: unk314)
-    uint32_t unk318;                          // 318  std::uint32_t
+    uint32_t stickyCollisionGroup;            // 318  std::uint32_t  // src: GUESS (confidence: medium) (combat target's collision group matched by CheckStickyCollisions)
     unsigned char _pad_31C[0x1];
-    uint8_t unk31D;                           // 31D  std::uint8_t
+    uint8_t stopsOnTargetContact;             // 31D  std::uint8_t  // src: GUESS (confidence: medium) (set while attacking; contact with the target's group then zeroes velocity)
     uint8_t fakeSupport;                      // 31E  std::uint8_t  // src: FO4_PDB (confidence: medium) bhkCharacterController::bFakeSupport (old: unk31E)
     uint8_t unk31F;                           // 31F  std::uint8_t  // src: SHAPE (gap member: 1 accesses in 1 functions, width from our code; no class evidence)
     uint8_t useBumper;                        // 320  std::uint8_t  // src: FO4_PDB (confidence: medium) bhkCharacterController::bUseBumper (old: unk320)
@@ -223,7 +223,7 @@ static_assert(offsetof(bhkCharacterController, up) == 0x100, "bhkCharacterContro
 static_assert(offsetof(bhkCharacterController, supportNorm) == 0x110, "bhkCharacterController layout");
 static_assert(offsetof(bhkCharacterController, collisionBound) == 0x120, "bhkCharacterController layout");
 static_assert(offsetof(bhkCharacterController, bumperCollisionBound) == 0x150, "bhkCharacterController layout");
-static_assert(offsetof(bhkCharacterController, unk180) == 0x180, "bhkCharacterController layout");
+static_assert(offsetof(bhkCharacterController, linearVelocity) == 0x180, "bhkCharacterController layout");
 static_assert(offsetof(bhkCharacterController, unk188) == 0x188, "bhkCharacterController layout");
 static_assert(offsetof(bhkCharacterController, orientationCtrl) == 0x190, "bhkCharacterController layout");
 static_assert(offsetof(bhkCharacterController, pad198) == 0x198, "bhkCharacterController layout");
@@ -252,7 +252,7 @@ static_assert(offsetof(bhkCharacterController, speedPct) == 0x264, "bhkCharacter
 static_assert(offsetof(bhkCharacterController, pushCount) == 0x268, "bhkCharacterController layout");
 static_assert(offsetof(bhkCharacterController, shapeType) == 0x26C, "bhkCharacterController layout");
 static_assert(offsetof(bhkCharacterController, unk270) == 0x270, "bhkCharacterController layout");
-static_assert(offsetof(bhkCharacterController, unk278) == 0x278, "bhkCharacterController layout");
+static_assert(offsetof(bhkCharacterController, currentShapeIndex) == 0x278, "bhkCharacterController layout");
 static_assert(offsetof(bhkCharacterController, sizedShapeType) == 0x27C, "bhkCharacterController layout");
 static_assert(offsetof(bhkCharacterController, shapes) == 0x280, "bhkCharacterController layout");
 static_assert(offsetof(bhkCharacterController, radius) == 0x290, "bhkCharacterController layout");
@@ -271,11 +271,11 @@ static_assert(offsetof(bhkCharacterController, damageImpacts) == 0x2D0, "bhkChar
 static_assert(offsetof(bhkCharacterController, maxSlope) == 0x300, "bhkCharacterController layout");
 static_assert(offsetof(bhkCharacterController, surfaceMaterial) == 0x304, "bhkCharacterController layout");
 static_assert(offsetof(bhkCharacterController, supportLayer) == 0x308, "bhkCharacterController layout");
-static_assert(offsetof(bhkCharacterController, unk30C) == 0x30C, "bhkCharacterController layout");
+static_assert(offsetof(bhkCharacterController, supportHeightOffset) == 0x30C, "bhkCharacterController layout");
 static_assert(offsetof(bhkCharacterController, unk310) == 0x310, "bhkCharacterController layout");
 static_assert(offsetof(bhkCharacterController, numCollisions) == 0x314, "bhkCharacterController layout");
-static_assert(offsetof(bhkCharacterController, unk318) == 0x318, "bhkCharacterController layout");
-static_assert(offsetof(bhkCharacterController, unk31D) == 0x31D, "bhkCharacterController layout");
+static_assert(offsetof(bhkCharacterController, stickyCollisionGroup) == 0x318, "bhkCharacterController layout");
+static_assert(offsetof(bhkCharacterController, stopsOnTargetContact) == 0x31D, "bhkCharacterController layout");
 static_assert(offsetof(bhkCharacterController, fakeSupport) == 0x31E, "bhkCharacterController layout");
 static_assert(offsetof(bhkCharacterController, unk31F) == 0x31F, "bhkCharacterController layout");
 static_assert(offsetof(bhkCharacterController, useBumper) == 0x320, "bhkCharacterController layout");

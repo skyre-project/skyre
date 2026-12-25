@@ -91,7 +91,7 @@ struct MovementAgentPathFollowerStandard {
     int32_t unkA0;                            // A0  std::int32_t
     unsigned char _pad_A4[0x1C];
     void* checkParameterReachedFunctor;       // C0  // src: GUESS (confidence: high) +0xC0 (old: unkC0)
-    uint32_t unkC8;                           // C8  std::uint32_t
+    uint32_t checkedParameter;                // C8  std::uint32_t  // src: GUESS (confidence: high) (path parameter of checkParameterReachedFunctor, set when a state starts)
     unsigned char _pad_CC[0x4];
     void* checkGoalReachedFunctor;            // D0  // src: GUESS (confidence: high) +0xD0 (old: unkD0)
     uint32_t unkD8;                           // D8  std::uint32_t
@@ -216,7 +216,7 @@ static_assert(offsetof(MovementAgentPathFollowerStandard, unk88) == 0x88, "Movem
 static_assert(offsetof(MovementAgentPathFollowerStandard, unk90) == 0x90, "MovementAgentPathFollowerStandard layout");
 static_assert(offsetof(MovementAgentPathFollowerStandard, unkA0) == 0xA0, "MovementAgentPathFollowerStandard layout");
 static_assert(offsetof(MovementAgentPathFollowerStandard, checkParameterReachedFunctor) == 0xC0, "MovementAgentPathFollowerStandard layout");
-static_assert(offsetof(MovementAgentPathFollowerStandard, unkC8) == 0xC8, "MovementAgentPathFollowerStandard layout");
+static_assert(offsetof(MovementAgentPathFollowerStandard, checkedParameter) == 0xC8, "MovementAgentPathFollowerStandard layout");
 static_assert(offsetof(MovementAgentPathFollowerStandard, checkGoalReachedFunctor) == 0xD0, "MovementAgentPathFollowerStandard layout");
 static_assert(offsetof(MovementAgentPathFollowerStandard, unkD8) == 0xD8, "MovementAgentPathFollowerStandard layout");
 static_assert(offsetof(MovementAgentPathFollowerStandard, checkStoppedMovingFunctor) == 0xE0, "MovementAgentPathFollowerStandard layout");

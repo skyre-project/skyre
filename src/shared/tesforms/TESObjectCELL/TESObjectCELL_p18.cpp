@@ -221,7 +221,7 @@ void TESObjectCELL::RemoveEmittanceRef(int* key /* src: GUESS (medium) (key sear
     if (this->loadedData != nullptr) {
         tArray_RemoveFirstInt((char*)&((BGSLightingTemplate*)(*(BGSLightingTemplate**)&this->loadedData))->data.clipDist, key);
         LOADED_CELL_DATA* tmpl = this->loadedData;  // src: GUESS (low) (base pointer for the +0x30 list head and +0x58 array)
-        Node* head = (Node*)&tmpl->unk30;  // src: GUESS (medium) (sentinel head of the keyed list)
+        Node* head = (Node*)&tmpl->largeAnimatedRefs;  // src: GUESS (medium) (sentinel head of the keyed list)
         Node* headNext = head->next;  // src: GUESS (medium) (node after the list head)
         if (*key != 0 && (headNext != 0 || head->key != 0)) {
             Node* cur = head;  // src: GUESS (medium) (list walk cursor)
@@ -439,9 +439,9 @@ void TESObjectCELL::RemoveActivatingRef(int* entryId /* src: GUESS (medium) */) 
     TagScope_1402d9dd0 tag(0x6a);
     LOADED_CELL_DATA* owner = this->loadedData;  // src: GUESS (medium)
     if (owner) {
-        LNode* listHead = (LNode*)&owner->unkF0;  // src: GUESS (medium)
+        LNode* listHead = (LNode*)&owner->activatingRefs;  // src: GUESS (medium)
         if (*entryId) {
-            LNode* headNext = (LNode*)owner->unkF8;  // src: GUESS (medium)
+            LNode* headNext = (LNode*)owner->activatingRefsNext;  // src: GUESS (medium)
             if (headNext || listHead->key) {
                 LNode* cur = listHead;
                 LNode* prev = listHead;
@@ -456,7 +456,7 @@ void TESObjectCELL::RemoveActivatingRef(int* entryId /* src: GUESS (medium) */) 
                             listHead->key = 0;
                             goto done;
                         }
-                        owner->unkF8 = headNext->next;
+                        owner->activatingRefsNext = headNext->next;
                         listHead->key = headNext->key;
                         headNext->next = 0;
                         cur = headNext;

@@ -3019,8 +3019,8 @@ extern "C" char DAT_1418f91e0[];
 // then release (inlined leave: owner check, count==1 -> clear owner + CAS 1->0, else decrement).
 void TESObjectREFR::CallVirtualUnderRecursiveLock(void* a, bool b) {
     SKD_FN(14017fcd0);
-  volatile unsigned* owner = (volatile unsigned*)&this->unk90;
-  volatile long* cnt = (volatile long*)&this->unk90.lockCount;
+  volatile unsigned* owner = (volatile unsigned*)&this->referenceLock;
+  volatile long* cnt = (volatile long*)&this->referenceLock.lockCount;
   unsigned tid = GetCurrentThreadId();
   _mm_lfence();
   if (*owner == tid) {
@@ -5475,7 +5475,7 @@ LABEL_143:
       if (this->formType == 0x3e)
         v4 = this;
       if (v4)
-        v65->unk154 = 0;
+        v65->canStippleFade = 0;
     }
     TESBoundObject* v67 = this->data.objectReference;
     if ((void*)v67 == BGSDefaultObjectManager_GetDefaultObject(0xd8))

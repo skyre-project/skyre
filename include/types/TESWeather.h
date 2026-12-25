@@ -139,23 +139,23 @@ struct TESWeather : public TESForm {
     uint32_t unk730;                          // 730  std::uint32_t
     uint32_t unk734;                          // 734  std::uint32_t
     unsigned char _pad_738[0x20];
-    uint32_t unk758;                          // 758  std::uint32_t
-    uint32_t unk75C;                          // 75C  std::uint32_t
-    uint32_t unk760;                          // 760  std::uint32_t
-    uint32_t unk764;                          // 764  std::uint32_t
+    uint32_t fogFarSunriseColor;              // 758  std::uint32_t  // src: GUESS (confidence: medium) (color 12, time 0; Sky color 12 is copied to the fog far color)
+    uint32_t fogFarDayColor;                  // 75C  std::uint32_t  // src: GUESS (confidence: medium) (color 12, time 1 full day; Sky color 12 is copied to the fog far color)
+    uint32_t fogFarSunsetColor;               // 760  std::uint32_t  // src: GUESS (confidence: medium) (color 12, time 2 sunset window; Sky color 12 is the fog far color)
+    uint32_t fogFarNightColor;                // 764  std::uint32_t  // src: GUESS (confidence: medium) (color 12, time 3 night; Sky color 12 is the fog far color)
     unsigned char _pad_768[0x10];
-    uint32_t unk778;                          // 778  std::uint32_t
-    uint32_t unk77C;                          // 77C  std::uint32_t
-    uint32_t unk780;                          // 780  std::uint32_t
-    uint32_t unk784;                          // 784  std::uint32_t
-    uint32_t unk788;                          // 788  std::uint32_t
-    uint32_t unk78C;                          // 78C  std::uint32_t
-    uint32_t unk790;                          // 790  std::uint32_t
-    uint32_t unk794;                          // 794  std::uint32_t
-    uint32_t unk798;                          // 798  std::uint32_t
-    uint32_t unk79C;                          // 79C  std::uint32_t
-    uint32_t unk7A0;                          // 7A0  std::uint32_t
-    uint32_t unk7A4;                          // 7A4  std::uint32_t
+    uint32_t waterSunriseColor;               // 778  std::uint32_t  // src: GUESS (confidence: medium) (color 14, time 0; Sky color 14 is handed to the water system)
+    uint32_t waterDayColor;                   // 77C  std::uint32_t  // src: GUESS (confidence: medium) (color 14, time 1; Sky color 14 is handed to the water system)
+    uint32_t waterSunsetColor;                // 780  std::uint32_t  // src: GUESS (confidence: medium) (color 14, time 2; Sky color 14 is handed to the water system)
+    uint32_t waterNightColor;                 // 784  std::uint32_t  // src: GUESS (confidence: medium) (color 14, time 3; Sky color 14 is handed to the water system)
+    uint32_t sunGlareSunriseColor;            // 788  std::uint32_t  // src: GUESS (confidence: medium) (color 15, time 0, read by NAM3; Sun tints sunGlare with Sky color 15)
+    uint32_t sunGlareDayColor;                // 78C  std::uint32_t  // src: GUESS (confidence: medium) (color 15, time 1; Sun tints sunGlare with Sky color 15)
+    uint32_t sunGlareSunsetColor;             // 790  std::uint32_t  // src: GUESS (confidence: medium) (color 15, time 2; Sun tints sunGlare with Sky color 15)
+    uint32_t sunGlareNightColor;              // 794  std::uint32_t  // src: GUESS (confidence: medium) (color 15, time 3; Sun tints sunGlare with Sky color 15)
+    uint32_t moonSunriseColor;                // 798  std::uint32_t  // src: GUESS (confidence: medium) (color 16, time 0, read by NAM2; Moon tints its mesh with Sky color 16)
+    uint32_t moonDayColor;                    // 79C  std::uint32_t  // src: GUESS (confidence: medium) (color 16, time 1; Moon tints its mesh with Sky color 16)
+    uint32_t moonSunsetColor;                 // 7A0  std::uint32_t  // src: GUESS (confidence: medium) (color 16, time 2; Moon tints its mesh with Sky color 16)
+    uint32_t moonNightColor;                  // 7A4  std::uint32_t  // src: GUESS (confidence: medium) (color 16, time 3; Moon tints its mesh with Sky color 16)
     clib::BV_TESWeather_sounds sounds;        // 7A8  WeatherSoundList (view: our accesses)
     clib::BSTArray<TESObjectSTAT*> skyStatics; // 7B8  BSTArray<TESObjectSTAT*>
     uint32_t numCloudLayers;                  // 7D0  std::uint32_t
@@ -222,22 +222,22 @@ static_assert(offsetof(TESWeather, unk728) == 0x728, "TESWeather layout");
 static_assert(offsetof(TESWeather, unk72C) == 0x72C, "TESWeather layout");
 static_assert(offsetof(TESWeather, unk730) == 0x730, "TESWeather layout");
 static_assert(offsetof(TESWeather, unk734) == 0x734, "TESWeather layout");
-static_assert(offsetof(TESWeather, unk758) == 0x758, "TESWeather layout");
-static_assert(offsetof(TESWeather, unk75C) == 0x75C, "TESWeather layout");
-static_assert(offsetof(TESWeather, unk760) == 0x760, "TESWeather layout");
-static_assert(offsetof(TESWeather, unk764) == 0x764, "TESWeather layout");
-static_assert(offsetof(TESWeather, unk778) == 0x778, "TESWeather layout");
-static_assert(offsetof(TESWeather, unk77C) == 0x77C, "TESWeather layout");
-static_assert(offsetof(TESWeather, unk780) == 0x780, "TESWeather layout");
-static_assert(offsetof(TESWeather, unk784) == 0x784, "TESWeather layout");
-static_assert(offsetof(TESWeather, unk788) == 0x788, "TESWeather layout");
-static_assert(offsetof(TESWeather, unk78C) == 0x78C, "TESWeather layout");
-static_assert(offsetof(TESWeather, unk790) == 0x790, "TESWeather layout");
-static_assert(offsetof(TESWeather, unk794) == 0x794, "TESWeather layout");
-static_assert(offsetof(TESWeather, unk798) == 0x798, "TESWeather layout");
-static_assert(offsetof(TESWeather, unk79C) == 0x79C, "TESWeather layout");
-static_assert(offsetof(TESWeather, unk7A0) == 0x7A0, "TESWeather layout");
-static_assert(offsetof(TESWeather, unk7A4) == 0x7A4, "TESWeather layout");
+static_assert(offsetof(TESWeather, fogFarSunriseColor) == 0x758, "TESWeather layout");
+static_assert(offsetof(TESWeather, fogFarDayColor) == 0x75C, "TESWeather layout");
+static_assert(offsetof(TESWeather, fogFarSunsetColor) == 0x760, "TESWeather layout");
+static_assert(offsetof(TESWeather, fogFarNightColor) == 0x764, "TESWeather layout");
+static_assert(offsetof(TESWeather, waterSunriseColor) == 0x778, "TESWeather layout");
+static_assert(offsetof(TESWeather, waterDayColor) == 0x77C, "TESWeather layout");
+static_assert(offsetof(TESWeather, waterSunsetColor) == 0x780, "TESWeather layout");
+static_assert(offsetof(TESWeather, waterNightColor) == 0x784, "TESWeather layout");
+static_assert(offsetof(TESWeather, sunGlareSunriseColor) == 0x788, "TESWeather layout");
+static_assert(offsetof(TESWeather, sunGlareDayColor) == 0x78C, "TESWeather layout");
+static_assert(offsetof(TESWeather, sunGlareSunsetColor) == 0x790, "TESWeather layout");
+static_assert(offsetof(TESWeather, sunGlareNightColor) == 0x794, "TESWeather layout");
+static_assert(offsetof(TESWeather, moonSunriseColor) == 0x798, "TESWeather layout");
+static_assert(offsetof(TESWeather, moonDayColor) == 0x79C, "TESWeather layout");
+static_assert(offsetof(TESWeather, moonSunsetColor) == 0x7A0, "TESWeather layout");
+static_assert(offsetof(TESWeather, moonNightColor) == 0x7A4, "TESWeather layout");
 static_assert(offsetof(TESWeather, sounds) == 0x7A8, "TESWeather layout");
 static_assert(offsetof(TESWeather, skyStatics) == 0x7B8, "TESWeather layout");
 static_assert(offsetof(TESWeather, numCloudLayers) == 0x7D0, "TESWeather layout");

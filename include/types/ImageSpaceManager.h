@@ -29,13 +29,13 @@ struct ImageSpaceManager {
     uint32_t unk3C;                           // 3C  std::uint32_t
     int32_t unk40;                            // 40  std::int32_t
     unsigned char _pad_44[0x4];
-    BSTriShape* unk48;                        // 48  NiPointer<BSTriShape>
+    BSTriShape* fullScreenShape;              // 48  NiPointer<BSTriShape>  // src: GUESS (confidence: high) (four vertex quad built at start and drawn for image space passes)
     BSTriShape* unk50;                        // 50  NiPointer<BSTriShape>
-    uint8_t unk58;                            // 58  std::uint8_t
+    uint8_t useAlternateShape;                // 58  std::uint8_t  // src: GUESS (confidence: medium) (selects the second shape slot over the first when drawing effects)
     unsigned char _pad_59[0x3];
     uint32_t unk5C;                           // 5C  std::uint32_t
-    uint32_t unk60;                           // 60  std::uint32_t
-    uint32_t unk64;                           // 64  RENDER_TARGET
+    uint32_t pingPongTarget;                  // 60  std::uint32_t  // src: GUESS (confidence: medium) (starting second render target swapped between effect passes)
+    uint32_t debugDisplayTarget;              // 64  RENDER_TARGET  // src: GUESS (confidence: high) (render target chosen by the FunctionDisplayRenderTarget command, -1 off)
     uint32_t unk68;                           // 68  std::uint32_t
     uint32_t unk6C;                           // 6C  std::uint32_t
     uint32_t unk70;                           // 70  std::uint32_t
@@ -69,7 +69,7 @@ struct ImageSpaceManager {
     BSImagespaceShader* BSImagespaceShaderISWaterBlend; // 200  NiPointer<BSImagespaceShader>
     BSImagespaceShader* BSImagespaceShaderISUnderwaterMask; // 208  NiPointer<BSImagespaceShader>
     bool usesLDR;                             // 210
-    bool unk211;                              // 211
+    bool isFrameCapturePending;               // 211  // src: GUESS (confidence: medium) (one shot flag, the next render draws into a separate target)
     unsigned char _pad_212[0x6];
     NiAVObject* underwaterSplitterGeom;       // 218  NiPointer<NiAVObject>
 
@@ -112,12 +112,12 @@ static_assert(offsetof(ImageSpaceManager, effects) == 0x20, "ImageSpaceManager l
 static_assert(offsetof(ImageSpaceManager, initEffects) == 0x38, "ImageSpaceManager layout");
 static_assert(offsetof(ImageSpaceManager, unk3C) == 0x3C, "ImageSpaceManager layout");
 static_assert(offsetof(ImageSpaceManager, unk40) == 0x40, "ImageSpaceManager layout");
-static_assert(offsetof(ImageSpaceManager, unk48) == 0x48, "ImageSpaceManager layout");
+static_assert(offsetof(ImageSpaceManager, fullScreenShape) == 0x48, "ImageSpaceManager layout");
 static_assert(offsetof(ImageSpaceManager, unk50) == 0x50, "ImageSpaceManager layout");
-static_assert(offsetof(ImageSpaceManager, unk58) == 0x58, "ImageSpaceManager layout");
+static_assert(offsetof(ImageSpaceManager, useAlternateShape) == 0x58, "ImageSpaceManager layout");
 static_assert(offsetof(ImageSpaceManager, unk5C) == 0x5C, "ImageSpaceManager layout");
-static_assert(offsetof(ImageSpaceManager, unk60) == 0x60, "ImageSpaceManager layout");
-static_assert(offsetof(ImageSpaceManager, unk64) == 0x64, "ImageSpaceManager layout");
+static_assert(offsetof(ImageSpaceManager, pingPongTarget) == 0x60, "ImageSpaceManager layout");
+static_assert(offsetof(ImageSpaceManager, debugDisplayTarget) == 0x64, "ImageSpaceManager layout");
 static_assert(offsetof(ImageSpaceManager, unk68) == 0x68, "ImageSpaceManager layout");
 static_assert(offsetof(ImageSpaceManager, unk6C) == 0x6C, "ImageSpaceManager layout");
 static_assert(offsetof(ImageSpaceManager, unk70) == 0x70, "ImageSpaceManager layout");
@@ -151,5 +151,5 @@ static_assert(offsetof(ImageSpaceManager, BSImagespaceShaderISUpsampleDynamicRes
 static_assert(offsetof(ImageSpaceManager, BSImagespaceShaderISWaterBlend) == 0x200, "ImageSpaceManager layout");
 static_assert(offsetof(ImageSpaceManager, BSImagespaceShaderISUnderwaterMask) == 0x208, "ImageSpaceManager layout");
 static_assert(offsetof(ImageSpaceManager, usesLDR) == 0x210, "ImageSpaceManager layout");
-static_assert(offsetof(ImageSpaceManager, unk211) == 0x211, "ImageSpaceManager layout");
+static_assert(offsetof(ImageSpaceManager, isFrameCapturePending) == 0x211, "ImageSpaceManager layout");
 static_assert(offsetof(ImageSpaceManager, underwaterSplitterGeom) == 0x218, "ImageSpaceManager layout");

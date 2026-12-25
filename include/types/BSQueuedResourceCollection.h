@@ -65,8 +65,8 @@ struct BSQueuedResourceCollection {
     // flat union member was: const BSQueuedResourceCollection_vtbl* vtbl;  // classhdr: vtable access
 
     int32_t refCount;                         // 08  volatile std::int32_t
-    uint32_t unk0C;                           // 0C  std::uint32_t
-    uint32_t unk10;                           // 10  std::uint32_t
+    uint32_t taskState;                       // 0C  std::uint32_t  // src: GUESS (confidence: medium) (compared with 6 and below 4 to decide whether to queue or cancel a loading task)
+    uint32_t taskKey;                         // 10  std::uint32_t  // src: GUESS (confidence: medium) (low dword of the 64-bit key GenerateKey builds; byte 2 passed as job priority)
     unsigned char _pad_14[0x4];
     uint32_t context;                         // 18  std::uint32_t  // src: FO4_PDB +0x18 (old: unk18)
     unsigned char _pad_1C[0x4];
@@ -80,9 +80,9 @@ struct BSQueuedResourceCollection {
     int32_t busyCount;                        // 50  std::int32_t  // src: FO4_PDB +0x50 (old: unk50)
     uint16_t unk54;                           // 54  std::uint16_t
     unsigned char _pad_56[0x2];
-    int32_t unk58;                            // 58  std::int32_t
+    int32_t entryCapacity;                    // 58  std::int32_t  // src: GUESS (confidence: medium) (entry array capacity word; top bit set means the entries are stored inline)
     unsigned char _pad_5C[0x4];
-    uint64_t unk60;                           // 60  std::uint64_t
+    uint64_t entryData;                       // 60  std::uint64_t  // src: GUESS (confidence: medium) (16-byte entries inline here, or a pointer to them when capacity top bit is clear)
     unsigned char _pad_68[0x8];
     uint32_t unk70;                           // 70  std::uint32_t
     unsigned char _pad_74[0x4];
@@ -115,8 +115,8 @@ struct BSQueuedResourceCollection {
 
 static_assert(sizeof(BSQueuedResourceCollection) == 0x88, "BSQueuedResourceCollection layout");
 static_assert(offsetof(BSQueuedResourceCollection, refCount) == 0x08, "BSQueuedResourceCollection layout");
-static_assert(offsetof(BSQueuedResourceCollection, unk0C) == 0x0C, "BSQueuedResourceCollection layout");
-static_assert(offsetof(BSQueuedResourceCollection, unk10) == 0x10, "BSQueuedResourceCollection layout");
+static_assert(offsetof(BSQueuedResourceCollection, taskState) == 0x0C, "BSQueuedResourceCollection layout");
+static_assert(offsetof(BSQueuedResourceCollection, taskKey) == 0x10, "BSQueuedResourceCollection layout");
 static_assert(offsetof(BSQueuedResourceCollection, context) == 0x18, "BSQueuedResourceCollection layout");
 static_assert(offsetof(BSQueuedResourceCollection, parent) == 0x20, "BSQueuedResourceCollection layout");
 static_assert(offsetof(BSQueuedResourceCollection, children) == 0x28, "BSQueuedResourceCollection layout");
@@ -126,8 +126,8 @@ static_assert(offsetof(BSQueuedResourceCollection, state) == 0x40, "BSQueuedReso
 static_assert(offsetof(BSQueuedResourceCollection, next) == 0x48, "BSQueuedResourceCollection layout");
 static_assert(offsetof(BSQueuedResourceCollection, busyCount) == 0x50, "BSQueuedResourceCollection layout");
 static_assert(offsetof(BSQueuedResourceCollection, unk54) == 0x54, "BSQueuedResourceCollection layout");
-static_assert(offsetof(BSQueuedResourceCollection, unk58) == 0x58, "BSQueuedResourceCollection layout");
-static_assert(offsetof(BSQueuedResourceCollection, unk60) == 0x60, "BSQueuedResourceCollection layout");
+static_assert(offsetof(BSQueuedResourceCollection, entryCapacity) == 0x58, "BSQueuedResourceCollection layout");
+static_assert(offsetof(BSQueuedResourceCollection, entryData) == 0x60, "BSQueuedResourceCollection layout");
 static_assert(offsetof(BSQueuedResourceCollection, unk70) == 0x70, "BSQueuedResourceCollection layout");
 static_assert(offsetof(BSQueuedResourceCollection, artObject) == 0x78, "BSQueuedResourceCollection layout");
 static_assert(offsetof(BSQueuedResourceCollection, unk80) == 0x80, "BSQueuedResourceCollection layout");

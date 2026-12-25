@@ -910,7 +910,7 @@ unsigned int BSLightingShader::SetupTechnique(int rawTechnique /* src: GUESS (me
         ((long (*)(void*, void*, unsigned int, unsigned int, unsigned int, Mapped*))(*(ID3D11DeviceContext_vtbl**)BSGraphics_pContext)->Map)(BSGraphics_pContext, bufA, 0, 4, 0, &mapped);  // class: GUESS (confidence: medium) (read, not recorded)
         cbSetA->pixelShader = mapped.pData;
     }
-    Opaque_141547d20_bufB* bufB = (Opaque_141547d20_bufB*)cbSetB->unk10;  // src: GUESS (low)
+    Opaque_141547d20_bufB* bufB = (Opaque_141547d20_bufB*)cbSetB->perTechniqueBuffer;  // src: GUESS (low)
     if (bufB) {
         ((long (*)(void*, void*, unsigned int, unsigned int, unsigned int, Mapped*))(*(ID3D11DeviceContext_vtbl**)BSGraphics_pContext)->Map)(BSGraphics_pContext, bufB, 0, 4, 0, &mapped);  // class: GUESS (confidence: medium) (read, not recorded)
         cbSetB->unk18 = mapped.pData;
@@ -1053,7 +1053,7 @@ unsigned int BSLightingShader::SetupTechnique(int rawTechnique /* src: GUESS (me
         break;
     }
 
-    BSLightingShader_FindLoadedTechniqueID((char*)&cbSetA->vertexShader, (char*)&cbSetB->unk10);
+    BSLightingShader_FindLoadedTechniqueID((char*)&cbSetA->vertexShader, (char*)&cbSetB->perTechniqueBuffer);
     unsigned slotIdx = ((Struct_141547d20_DAT_1420cff50*)g_BSGraphics_SetPixelShader_pBSPixelShaderState)->unk54;  // src: GUESS (low)
     char* constData = (char*)cbSetB->unk18;  // src: GUESS (low)
     *(unsigned long long*)&((Struct_141547d20_constData*)(&((unsigned int*)constData)[slotIdx]))->unk00 = 0;
@@ -1064,11 +1064,11 @@ unsigned int BSLightingShader::SetupTechnique(int rawTechnique /* src: GUESS (me
     void* bufAToUnmap = cbSetA->vertexShader;  // src: GUESS (low)
     if (bufAToUnmap)
         ((void (*)(void*, void*, unsigned int))(*(ID3D11DeviceContext_vtbl**)BSGraphics_pContext)->Unmap)(BSGraphics_pContext, bufAToUnmap, 0);  // class: GUESS (confidence: medium) (read, not recorded)
-    Opaque_141547d20_bufB* bufBToUnmap = (Opaque_141547d20_bufB*)cbSetB->unk10;  // src: GUESS (low)
+    Opaque_141547d20_bufB* bufBToUnmap = (Opaque_141547d20_bufB*)cbSetB->perTechniqueBuffer;  // src: GUESS (low)
     if (bufBToUnmap)
         ((void (*)(void*, void*, unsigned int))(*(ID3D11DeviceContext_vtbl**)BSGraphics_pContext)->Unmap)(BSGraphics_pContext, bufBToUnmap, 0);  // class: GUESS (confidence: medium) (read, not recorded)
     ((void (*)(void*, unsigned int, unsigned int, void*))(*(ID3D11DeviceContext_vtbl**)BSGraphics_pContext)->VSSetConstantBuffers)(BSGraphics_pContext, 0, 1, &cbSetA->vertexShader);  // class: GUESS (confidence: medium) (read, not recorded)
-    ((void (*)(void*, unsigned int, unsigned int, void*))(*(ID3D11DeviceContext_vtbl**)BSGraphics_pContext)->PSSetConstantBuffers)(BSGraphics_pContext, 0, 1, &cbSetB->unk10);  // class: GUESS (confidence: medium) (read, not recorded)
+    ((void (*)(void*, unsigned int, unsigned int, void*))(*(ID3D11DeviceContext_vtbl**)BSGraphics_pContext)->PSSetConstantBuffers)(BSGraphics_pContext, 0, 1, &cbSetB->perTechniqueBuffer);  // class: GUESS (confidence: medium) (read, not recorded)
 
     if (((techId & 0x2000) != 0 || (techId & 0x1C0) != 0) && (techId & 0x4000) != 0) {
         if ((g_BSGraphics_Renderer_Init_07b70_ptr_15) != g_BSGrassShader_SetupTechnique_ptr) {
@@ -1643,7 +1643,7 @@ long long BSLightingShader::SetupGeometry(char* pass__p /* src: COMMONLIB (a_cur
     BSPixelShaderState* pcbIdx = pcbGroup;  // src: GUESS (low)
 
     if (vcb->unk00) MapBuffer((unsigned long long*)vcb);
-    LightingConstantBuffer* pcb = (LightingConstantBuffer*)&pcbGroup->unk30;  // src: GUESS (medium)
+    LightingConstantBuffer* pcb = (LightingConstantBuffer*)&pcbGroup->perGeometryBuffer;  // src: GUESS (medium)
     if (pcb->unk00) MapBuffer((unsigned long long*)pcb);
 
     unsigned char technique = pass->unk1C;  // src: GUESS (medium)

@@ -62,7 +62,7 @@ struct Impl : Base {
         PUSH_STR(paramNames, "padding");
         PUSH_STR(((char*)&bytes->samplerNames), "InputTexture");
         PUSH_STR(((char*)&bytes->uavNames), "OutputTexture");
-        *(unsigned short*)&bytes->unk1A0 = 0x101;
+        *(unsigned short*)&bytes->skipsGeometrySetup = 0x101;
         BSImagespaceShader_LoadShaders(this);
     }
 };

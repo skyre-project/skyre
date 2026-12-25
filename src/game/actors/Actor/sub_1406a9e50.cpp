@@ -642,7 +642,7 @@ extern "C" void sub_1406a9e50(Actor* self, char* killer, float damage, bool send
     }
 
     // Target of the death action: the package target / killer.
-    unsigned targetHandle = self->unk1F0;
+    unsigned targetHandle = self->cartHandle;
     if (!targetHandle) {
         char* pkg = nullptr;
         if (sub_1406bdf20((char*)self) && TESObjectREFR_GetInteraction((char*)self, &pkg)) {
@@ -848,7 +848,7 @@ extern "C" void sub_1406a9e50(Actor* self, char* killer, float damage, bool send
     deathActionRan = 0;
     deathTime = 0.0f;
     if (!inDeathAnim) {
-        unsigned th = self->unk1F0;
+        unsigned th = self->cartHandle;
         if (!th) {
             char* pkg = nullptr;
             if (sub_1406bdf20((char*)self) && TESObjectREFR_GetInteraction((char*)self, &pkg)) {

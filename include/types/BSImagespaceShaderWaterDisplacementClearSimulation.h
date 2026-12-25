@@ -85,5 +85,5 @@ static_assert(offsetof(BSImagespaceShaderWaterDisplacementClearSimulation, psCon
 static_assert(offsetof(BSImagespaceShaderWaterDisplacementClearSimulation, samplerNames) == 0x168, "BSImagespaceShaderWaterDisplacementClearSimulation layout");
 static_assert(offsetof(BSImagespaceShaderWaterDisplacementClearSimulation, uavNames) == 0x180, "BSImagespaceShaderWaterDisplacementClearSimulation layout");
 static_assert(offsetof(BSImagespaceShaderWaterDisplacementClearSimulation, computeShader) == 0x198, "BSImagespaceShaderWaterDisplacementClearSimulation layout");
-static_assert(offsetof(BSImagespaceShaderWaterDisplacementClearSimulation, unk1A0) == 0x1A0, "BSImagespaceShaderWaterDisplacementClearSimulation layout");
+static_assert(offsetof(BSImagespaceShaderWaterDisplacementClearSimulation, skipsGeometrySetup) == 0x1A0, "BSImagespaceShaderWaterDisplacementClearSimulation layout");
 static_assert(offsetof(BSImagespaceShaderWaterDisplacementClearSimulation, isComputeShader) == 0x1A1, "BSImagespaceShaderWaterDisplacementClearSimulation layout");

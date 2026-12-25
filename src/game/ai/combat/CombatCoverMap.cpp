@@ -343,7 +343,7 @@ void CombatCoverMap::UnreserveCover(CombatCoverLocation* record /* src: GUESS (m
     LockGuard_140812630 guard((char*)((Struct_140812630_scatter*)scatter)->unk30);  // lock at +0x30 guards the table
 
     unsigned hashValue = 0;  // src: GUESS (medium)
-    unsigned key = *(unsigned*)record->unk90;  // src: GUESS (medium)
+    unsigned key = *(unsigned*)record->coverMapKey;  // src: GUESS (medium)
     ((void (*)(void* out, unsigned long long key))BSCRC32_CRC_4Bytes)(&hashValue, key);
 
     Entry0x18* table = (Entry0x18*)scatter->entries;  // src: GUESS (medium)
@@ -375,7 +375,7 @@ void CombatCoverMap::UnreserveCover(CombatCoverLocation* record /* src: GUESS (m
         operator_delete_sized(val, 0x70);
     }
 
-    unsigned key2 = *(unsigned*)record->unk90;  // src: GUESS (medium)
+    unsigned key2 = *(unsigned*)record->coverMapKey;  // src: GUESS (medium)
     ((void (*)(void* out, unsigned long long key))BSCRC32_CRC_4Bytes)(&hashValue, key2);
 
     Entry0x18* table2 = (Entry0x18*)scatter->entries;  // src: GUESS (medium)

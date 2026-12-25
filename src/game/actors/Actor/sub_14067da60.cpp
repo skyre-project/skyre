@@ -123,8 +123,8 @@ extern "C" unsigned char sub_14067da60(Actor* self) {
         __m128& scaleRef = qs.scale;  // src: GUESS (medium)
         char anyWritten = 0;  // src: GUESS (medium)
         scaleRef = _mm_set1_ps(self->GetScale());
-        unsigned long long formIndex = self->unk1F0 & 0xFFFFF;  // src: GUESS (medium)
-        unsigned long long flagsMask = self->unk1F0 & 0x3F00000;  // src: GUESS (medium)
+        unsigned long long formIndex = self->cartHandle & 0xFFFFF;  // src: GUESS (medium)
+        unsigned long long flagsMask = self->cartHandle & 0x3F00000;  // src: GUESS (medium)
         Struct_14067da60_entry* entry = (Struct_14067da60_entry*)&BSPointerHandleManager_5_HandleEntries[4 * formIndex];  // src: GUESS (medium)
         int* matrix;  // src: GUESS (medium)
         int packedRot[12];  // src: GUESS (medium)

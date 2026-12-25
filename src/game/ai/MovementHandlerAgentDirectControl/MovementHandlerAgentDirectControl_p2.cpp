@@ -13,13 +13,13 @@ void MovementHandlerAgentDirectControl::SetMovementDirection(unsigned int* point
         clib::BSReadWriteLock* lock = (clib::BSReadWriteLock*)&this->lock[0];  // src: GUESS (high)
         BSReadWriteLock_LockForWrite(lock);
         // Point values are copied as raw dwords into float fields.
-        *(uint32_t*)&this->unk20 = point[0];
-        *(uint32_t*)&this->unk24 = point[1];
+        *(uint32_t*)&this->movementDirectionEulerX = point[0];
+        *(uint32_t*)&this->movementDirectionEulerY = point[1];
         *(uint32_t*)&this->unk28 = point[2];
         *(uint32_t*)&this->targetMovementDirectionEulerX = point[0];
         *(uint32_t*)&this->targetMovementDirectionEulerY = point[1];
         *(uint32_t*)&this->targetMovementDirectionEulerZ = point[2];
-        this->unk3C = 0;
+        this->directionRampTime = 0;
         if (lock)
             BSReadWriteLock_UnlockForWrite(lock);
     } catch (...) {
@@ -35,13 +35,13 @@ void MovementHandlerAgentDirectControl::SetRotationSpeed(uint32_t* vec /* src: G
         clib::BSReadWriteLock* lock = (clib::BSReadWriteLock*)&this->lock[0];  // src: GUESS (high) lock at +0x50 (no typed member)
         BSReadWriteLock_LockForWrite(lock);
         MovementHandlerAgentDirectControl* words = this;  // src: GUESS (medium) raw dword view for vec3 copies
-        *(uint32_t*)&words->unk30 = vec[0];
-        *(uint32_t*)&words->unk34 = vec[1];
-        *(uint32_t*)&words->unk38 = vec[2];
+        *(uint32_t*)&words->movementRotationSpeedMultX = vec[0];
+        *(uint32_t*)&words->movementRotationSpeedMultY = vec[1];
+        *(uint32_t*)&words->movementRotationSpeedMultZ = vec[2];
         *(uint32_t*)&words->targetMovementRotationSpeedMultX = vec[0];
         *(uint32_t*)&words->targetMovementRotationSpeedMultY = vec[1];
         *(uint32_t*)&words->targetMovementRotationSpeedMultZ = vec[2];
-        this->unk44 = 0;
+        this->rotationSpeedRampTime = 0;
         if (lock)
             BSReadWriteLock_UnlockForWrite(lock);
     } catch (...) {

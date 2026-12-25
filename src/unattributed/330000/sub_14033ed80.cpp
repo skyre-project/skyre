@@ -22,7 +22,7 @@ extern "C" PlayerCharacter* DAT_143230778;  // class: PlayerCharacter (te: EVID1
 extern "C" char sub_14033ed80(TESObjectREFR* self /* src: GUESS (low) */, BGSKeyword* target /* src: GUESS (low) */, Opaque_14033ed80_unused3* unused3 /* src: GUESS (low) */, double* outValue /* src: GUESS (medium) */) {
     *(unsigned long long*)outValue = 0;
     if (target) {
-        Struct_14033ed80* obj = (Struct_14033ed80*)(*(char**)&g_pPlayer->unkBA0);  // src: GUESS (medium)
+        Struct_14033ed80* obj = (Struct_14033ed80*)(*(char**)&g_pPlayer->currentAlchemyEffect);  // src: GUESS (medium)
         if (obj && (*(unsigned char (**)(void*))((Struct_14033ed80_unk40*)obj->unk40)->unk20)(&obj->unk40)) {
             *outValue = 1.0;
             return 1;

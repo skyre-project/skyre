@@ -57,7 +57,7 @@ void BSQueuedResourceCollection::Run_14019e7f0() {
         do {
             BSResource__IEntryDB* resourceCtx = (BSResource__IEntryDB*)BSResource_EntryDB_BSModelDB_D_pInstance;  // src: GUESS (low)
             // flag at +0x58 selects inline buffer (this+0x60) or heap pointer at this+0x60
-            char* entryArray = (this->unk58 < 0) ? ((char*)&this->unk60) : (char*)this->unk60;  // src: GUESS (medium)
+            char* entryArray = (this->entryCapacity < 0) ? ((char*)&this->entryData) : (char*)this->entryData;  // src: GUESS (medium)
             Struct_14019e7f0_entrySlot* entrySlot = (Struct_14019e7f0_entrySlot*)(entryArray + byteOffset);  // src: GUESS (medium)
             if (entrySlot->unk00 != nullptr) {
                 int spinRetries = 8;  // src: GUESS (medium)

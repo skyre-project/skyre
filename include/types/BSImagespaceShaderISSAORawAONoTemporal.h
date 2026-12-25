@@ -87,5 +87,5 @@ static_assert(offsetof(BSImagespaceShaderISSAORawAONoTemporal, psConstantNames) 
 static_assert(offsetof(BSImagespaceShaderISSAORawAONoTemporal, samplerNames) == 0x168, "BSImagespaceShaderISSAORawAONoTemporal layout");
 static_assert(offsetof(BSImagespaceShaderISSAORawAONoTemporal, uavNames) == 0x180, "BSImagespaceShaderISSAORawAONoTemporal layout");
 static_assert(offsetof(BSImagespaceShaderISSAORawAONoTemporal, computeShader) == 0x198, "BSImagespaceShaderISSAORawAONoTemporal layout");
-static_assert(offsetof(BSImagespaceShaderISSAORawAONoTemporal, unk1A0) == 0x1A0, "BSImagespaceShaderISSAORawAONoTemporal layout");
+static_assert(offsetof(BSImagespaceShaderISSAORawAONoTemporal, skipsGeometrySetup) == 0x1A0, "BSImagespaceShaderISSAORawAONoTemporal layout");
 static_assert(offsetof(BSImagespaceShaderISSAORawAONoTemporal, isComputeShader) == 0x1A1, "BSImagespaceShaderISSAORawAONoTemporal layout");

@@ -10,7 +10,7 @@ extern "C" uint32_t DAT_14219e55c;
 extern "C" uint32_t* sub_1406ff420(AIProcess* self, uint32_t* out) {
     HighProcessData* p = self->high;
     if (p) {
-        *out = p->unk350;
+        *out = p->currentIdleRefHandle;
         return out;
     }
     *out = *(&BSUntypedPointerHandle_16_10_hNull);

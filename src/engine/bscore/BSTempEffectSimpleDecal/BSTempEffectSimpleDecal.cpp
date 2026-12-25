@@ -743,11 +743,11 @@ BSTempEffectSimpleDecal* BSTempEffectSimpleDecal::Construct_1404b06a0() {
     __assume(this != nullptr);
     BaseSub* base = new ((char*)this) BaseSub();  // src: GUESS (medium) (base-class ctor runs first)
     *(void**)this = vtbl_1418d79f0;
-    *(uint16_t*)&this->unk30 = 0;
+    *(uint16_t*)&this->usesOcclusionQuery = 0;
     *(uint8_t*)&this->manualSaveLoad = 0;
     _ReadWriteBarrier();
     this->occlusionQuery = nullptr;
-    this->unk40 = 0;
+    this->occlusionQueryResult = 0;
     this->effect3D = nullptr;
     this->state = 0;
     *(uint16_t*)&this->permanent = 0;
@@ -773,17 +773,17 @@ BSTempEffectSimpleDecal* BSTempEffectSimpleDecal::Construct_1404b06a0() {
 
     *(uint64_t*)&this->planes.activePlanes = 0;
     *(uint64_t*)&this->planes.unk68 = 0;
-    this->unk108 = 0;
-    this->unk110 = 0;
-    this->unk118 = 0;
-    this->unk120 = 0;
-    this->unk128 = 0;
+    this->vertexPositions = 0;
+    this->buildNormals = 0;
+    this->vertexNormals = 0;
+    this->buildUVs = 0;
+    this->vertexUVs = 0;
     _ReadWriteBarrier();
-    this->unk140 = 0;
-    this->unk148 = 0;
-    this->unk150 = 0;
+    this->buildTriangleIndices = 0;
+    this->triangleIndices = 0;
+    this->vertexRemap = 0;
 
-    Pair158* pair = new ((char*)&this->unk158) Pair158();  // src: GUESS (medium) (placement-constructed member pair)
+    Pair158* pair = new ((char*)&this->weldVertices) Pair158();  // src: GUESS (medium) (placement-constructed member pair)
 
     this->decalNode = nullptr;
     this->avShape = nullptr;
@@ -817,11 +817,11 @@ BSTempEffectSimpleDecal* BSTempEffectSimpleDecal::Construct_1404b0900(BGSDecalNo
     __assume(this != nullptr);
     new ((char*)this) BaseSub_1404b0900(data->parentCell, decalLifetime);
     *(void**)this = vtbl_1418d79f0;
-    this->unk30 = 0;
+    this->usesOcclusionQuery = 0;
     this->finalize = 0;
     this->manualSaveLoad = data->manualSaveLoad;
     this->occlusionQuery = nullptr;
-    this->unk40 = 0;
+    this->occlusionQueryResult = 0;
     this->effect3D = nullptr;
     this->state = 0;
     this->permanent = data->permanent;
@@ -839,9 +839,9 @@ BSTempEffectSimpleDecal* BSTempEffectSimpleDecal::Construct_1404b0900(BGSDecalNo
     this->planes.basePlaneStates = 0;
     this->planes.unk68 = 0;
     this->planes.unk6C = 0;
-    this->unk108 = this->unk118 = this->unk128 = this->unk138 = this->unk148 = nullptr;
-    this->unk110 = this->unk120 = this->unk130 = this->unk140 = this->unk150 = 0;
-    new ((char*)&this->unk158) Pair158_1404b0900();
+    this->vertexPositions = this->vertexNormals = this->vertexUVs = this->unk138 = this->triangleIndices = nullptr;
+    this->buildNormals = this->buildUVs = this->buildColors = this->buildTriangleIndices = this->vertexRemap = 0;
+    new ((char*)&this->weldVertices) Pair158_1404b0900();
 
     this->decalNode = node;
     this->avShape = nullptr;
@@ -908,12 +908,12 @@ void** BSTempEffectSimpleDecal::Destruct() {
     BSTriShape* avShapeRef = this->avShape;  // src: GUESS (low)
     if (avShapeRef)
         release_ref(avShapeRef);
-    if (*(void**)&this->unk158) {
-        BSTArrayHeapAllocator_Deallocate((void**)&this->unk158);
-        this->unk158.size = 0;
+    if (*(void**)&this->weldVertices) {
+        BSTArrayHeapAllocator_Deallocate((void**)&this->weldVertices);
+        this->weldVertices.size = 0;
     }
-    BSTArrayBase_dtor_e0ca0(&this->unk158.size);
-    BSTArrayHeapAllocator_dtor(&this->unk158);
+    BSTArrayBase_dtor_e0ca0(&this->weldVertices.size);
+    BSTArrayHeapAllocator_dtor(&this->weldVertices);
     BSGeometry* geom2 = this->effect3D;  // src: GUESS (low)
     if (geom2)
         release_ref(geom2);
@@ -1079,9 +1079,9 @@ void BSTempEffectSimpleDecal::ProcessShapeTriangles(BSTriShape* shape /* src: GU
         return;
 
     unsigned int indexCount = 3u * shape->triangleCount;  // src: GUESS (medium)
-    if (this->unk158.capacity < indexCount) {
-        AllocFunctor func((char*)&this->unk158);
-        BSTArrayBase_SetAllocSize(&this->unk158.size, (void***)&func, this->unk158.capacity, indexCount, 8);
+    if (this->weldVertices.capacity < indexCount) {
+        AllocFunctor func((char*)&this->weldVertices);
+        BSTArrayBase_SetAllocSize(&this->weldVertices.size, (void***)&func, this->weldVertices.capacity, indexCount, 8);
     }
 
     if (!indexCount)
@@ -1494,10 +1494,10 @@ bool BSTempEffectSimpleDecal::AddPolygon(unsigned int vertCount /* src: GUESS (m
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         ScrapHeap* sh = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);
         *(u64**)&this->planes.unk68 = sh->Allocate(0x1800, 8);
-        *(u64**)&this->unk110 = sh->Allocate(0x1800, 8);
-        *(u64**)&this->unk120 = sh->Allocate(0x1000, 8);
-        *(u64**)&this->unk130 = sh->Allocate(0x2000, 8);
-        *(u64**)&this->unk140 = sh->Allocate(0x1800, 8);
+        *(u64**)&this->buildNormals = sh->Allocate(0x1800, 8);
+        *(u64**)&this->buildUVs = sh->Allocate(0x1000, 8);
+        *(u64**)&this->buildColors = sh->Allocate(0x2000, 8);
+        *(u64**)&this->buildTriangleIndices = sh->Allocate(0x1800, 8);
 
         BSTriShape* obj = this->avShape;
         Struct_1404b2b90_res* res = (Struct_1404b2b90_res*)obj->AsTriShape();
@@ -1506,7 +1506,7 @@ bool BSTempEffectSimpleDecal::AddPolygon(unsigned int vertCount /* src: GUESS (m
             count = res->unk158;
         size_t sz = count * 6;
         Opaque_1404b0dc0_holder150* buf = (Opaque_1404b0dc0_holder150*)crt_NiMalloc(sz);
-        *(void**)&this->unk150 = buf;
+        *(void**)&this->vertexRemap = buf;
         crt_memset(buf, -1, sz);
         curVtx = (uint16_t)storedVtx;
     }
@@ -1515,8 +1515,8 @@ bool BSTempEffectSimpleDecal::AddPolygon(unsigned int vertCount /* src: GUESS (m
     float scale = one / (one - BSTempEffectSimpleDecal_fDecalEpsilon);  // src: GUESS (low)
 
     if (vertCount) {
-        u64* arrBase = (u64*)&this->unk158;
-        unsigned* arrSize = &this->unk158.size;
+        u64* arrBase = (u64*)&this->weldVertices;
+        unsigned* arrSize = &this->weldVertices.size;
         ptrdiff_t normOff = normals - (char*)pos;  // src: GUESS (medium)
         u64 rem = vertCount;
         __m128 zero = _mm_setzero_ps();
@@ -1524,7 +1524,7 @@ bool BSTempEffectSimpleDecal::AddPolygon(unsigned int vertCount /* src: GUESS (m
         do {
             int idx = *idxPtr;
             if (idx != -1) {
-                int16_t mapped = ((int16_t*)this->unk150)[(int64_t)idx];
+                int16_t mapped = ((int16_t*)this->vertexRemap)[(int64_t)idx];
                 if (mapped != -1) {
                     *idxPtr = mapped;
                 } else {
@@ -1535,13 +1535,13 @@ bool BSTempEffectSimpleDecal::AddPolygon(unsigned int vertCount /* src: GUESS (m
                     posBuf[voff] = _mm_cvtss_f32(p);
                     posBuf[voff + 1] = _mm_cvtss_f32(_mm_shuffle_ps(p, p, 0x55));
                     posBuf[voff + 2] = _mm_cvtss_f32(_mm_shuffle_ps(p, p, 0xAA));
-                    ((int16_t*)this->unk150)[(int64_t)idx] = curVtx;
+                    ((int16_t*)this->vertexRemap)[(int64_t)idx] = curVtx;
 
                     __m128 norm = *(__m128*)((char*)pos + normOff);
                     float nx = _mm_cvtss_f32(norm);
                     float ny = _mm_cvtss_f32(_mm_shuffle_ps(norm, norm, 0x55));
                     float nz = _mm_cvtss_f32(_mm_shuffle_ps(norm, norm, 0xAA));
-                    float* normBuf = (float*)this->unk110;
+                    float* normBuf = (float*)this->buildNormals;
                     normBuf[voff] = nx;
                     normBuf[voff + 1] = ny;
                     normBuf[voff + 2] = nz;
@@ -1562,7 +1562,7 @@ bool BSTempEffectSimpleDecal::AddPolygon(unsigned int vertCount /* src: GUESS (m
                     c0 = _mm_shuffle_ps(c0, c0, 0x27);
                     c0 = _mm_move_ss(c0, ca);
                     c0 = _mm_shuffle_ps(c0, c0, 0x39);
-                    _mm_storeu_ps((float*)&((Struct_BSTempEffectSimpleDecal_unk130_el*)this->unk130)[vidx], c0);
+                    _mm_storeu_ps((float*)&((Struct_BSTempEffectSimpleDecal_unk130_el*)this->buildColors)[vidx], c0);
 
                     *idxPtr = (int16_t)curVtx;
                     curVtx = (uint16_t)(curVtx + 1);
@@ -1612,17 +1612,17 @@ bool BSTempEffectSimpleDecal::AddPolygon(unsigned int vertCount /* src: GUESS (m
 
                     unsigned int slot;
                     {
-                        Functor func(((char*)&this->unk158));
-                        slot = ((unsigned int (*)(void* size, void* alloc, unsigned int cap, unsigned int arg))BSTArrayBase_AddUninitialized)(arrSize, &func, this->unk158.capacity, 8);
+                        Functor func(((char*)&this->weldVertices));
+                        slot = ((unsigned int (*)(void* size, void* alloc, unsigned int cap, unsigned int arg))BSTArrayBase_AddUninitialized)(arrSize, &func, this->weldVertices.capacity, 8);
                     }
                     if (slot != 0xFFFFFFFF)
-                        ((VertNode**)this->unk158.data)[slot] = node;
+                        ((VertNode**)this->weldVertices.data)[slot] = node;
 
                     __m128 norm = *(__m128*)((char*)pos + normOff);
                     float nx = _mm_cvtss_f32(norm);
                     float ny = _mm_cvtss_f32(_mm_shuffle_ps(norm, norm, 0x55));
                     float nz = _mm_cvtss_f32(_mm_shuffle_ps(norm, norm, 0xAA));
-                    float* normBuf = (float*)this->unk110;
+                    float* normBuf = (float*)this->buildNormals;
                     normBuf[voff] = nx;
                     normBuf[voff + 1] = ny;
                     normBuf[voff + 2] = nz;
@@ -1643,14 +1643,14 @@ bool BSTempEffectSimpleDecal::AddPolygon(unsigned int vertCount /* src: GUESS (m
                     c0 = _mm_shuffle_ps(c0, c0, 0x27);
                     c0 = _mm_move_ss(c0, ca);
                     c0 = _mm_shuffle_ps(c0, c0, 0x39);
-                    _mm_storeu_ps((float*)&((Struct_BSTempEffectSimpleDecal_unk130_el*)this->unk130)[vidx], c0);
+                    _mm_storeu_ps((float*)&((Struct_BSTempEffectSimpleDecal_unk130_el*)this->buildColors)[vidx], c0);
 
                     curVtx = storedVtx;
                     *idxPtr = curVtx;
                     curVtx = (uint16_t)(curVtx + 1);
                     storedVtx = curVtx;
                 }
-                arrBase = (u64*)&this->unk158;
+                arrBase = (u64*)&this->weldVertices;
             }
             ++pos;
             ++idxPtr;
@@ -1660,7 +1660,7 @@ bool BSTempEffectSimpleDecal::AddPolygon(unsigned int vertCount /* src: GUESS (m
     }
 
     int curTris = this->planes.basePlaneStates;
-    uint16_t* idxOut = &((uint16_t*)this->unk140)[(int64_t)(curTris * 3)];
+    uint16_t* idxOut = &((uint16_t*)this->buildTriangleIndices)[(int64_t)(curTris * 3)];
     this->planes.basePlaneStates = curTris - 2 + vertLeft;
     if (vertLeft > 2) {
         uint16_t* p2 = (uint16_t*)(idxPtr + 2);

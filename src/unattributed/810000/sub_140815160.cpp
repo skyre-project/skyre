@@ -144,7 +144,7 @@ extern "C" bool sub_140815160(Struct_140815160_query* query /* src: GUESS (low) 
         info.b[0] = 0;
         if (!r || r != 2) {
             status = 1;
-            *(int32_t*)&state->unk70[0] = status;
+            *(int32_t*)&state->checkStatus[0] = status;
             return status == 0x10;
         }
     }
@@ -153,19 +153,19 @@ extern "C" bool sub_140815160(Struct_140815160_query* query /* src: GUESS (low) 
     if (mode != 0) {
         if (mode != 1 || c < state->unk21[0]) {
             status = 1;
-            *(int32_t*)&state->unk70[0] = status;
+            *(int32_t*)&state->checkStatus[0] = status;
             return status == 0x10;
         }
     } else if (r != 2) {
         if (c <= state->unk21[0]) {
             if (state->unk20[0] <= c) {
                 status = 1;
-                *(int32_t*)&state->unk70[0] = status;
+                *(int32_t*)&state->checkStatus[0] = status;
                 return status == 0x10;
             }
         } else if (!info.b[1] && !info.b[2]) {
             status = 1;
-            *(int32_t*)&state->unk70[0] = status;
+            *(int32_t*)&state->checkStatus[0] = status;
             return status == 0x10;
         }
     }
@@ -180,7 +180,7 @@ extern "C" bool sub_140815160(Struct_140815160_query* query /* src: GUESS (low) 
 
     sub_140813630((char*)&obj, (unsigned short*)query);
 
-    float rad = *(float*)&state->unk18[0];
+    float rad = *(float*)&state->agentRadius[0];
     if (obj.f54 < rad + rad) {
         status = 2;
     } else {
@@ -196,13 +196,13 @@ extern "C" bool sub_140815160(Struct_140815160_query* query /* src: GUESS (low) 
         pt.y = nY + midY;
         pt.z = nZ + midZ;
 
-        float maxDist = fCombatCoverMidPointMaxRangeBuffer + *(float*)&state->unk28[0];
+        float maxDist = fCombatCoverMidPointMaxRangeBuffer + *(float*)&state->maxDistance[0];
         float* target = (float*)&state->unk38[0];
         float dz = pt.z - target[2];
         float dy = pt.y - target[1];
         float dx = pt.x - target[0];
         float distSq = dx * dx + dy * dy + dz * dz;
-        float minDist = *(float*)&state->unk24[0];
+        float minDist = *(float*)&state->minDistance[0];
 
         if (distSq <= minDist * minDist || distSq >= maxDist * maxDist) {
             status = 3;
@@ -263,6 +263,6 @@ extern "C" bool sub_140815160(Struct_140815160_query* query /* src: GUESS (low) 
         }
     }
 
-    *(int32_t*)&state->unk70[0] = status;
+    *(int32_t*)&state->checkStatus[0] = status;
     return status == 0x10;
 }

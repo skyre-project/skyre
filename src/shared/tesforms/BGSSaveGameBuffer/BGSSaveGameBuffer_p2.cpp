@@ -115,7 +115,7 @@ long long BGSSaveGameBuffer::WriteNumericID(ptrdiff_t numericId /* src: GUESS (l
     void* p4;  // src: GUESS (low)
     this->ExpandBuffer(pos + 3, p3, p4);
     long long ret = (long long)(*(BGSSaveLoadManager**)&pSaveLoadManager);  // src: GUESS (low)
-    if (!((BGSSaveLoadManager*)pSaveLoadManager)->unk120) {
+    if (!((BGSSaveLoadManager*)pSaveLoadManager)->isMeasuringSaveSize) {
         Struct_140639a80_dst* dst = (Struct_140639a80_dst*)((char*)this->buffer + pos);  // src: GUESS (medium)
         dst->unk00 = record16;
         ret = recTag;
@@ -142,7 +142,7 @@ void BGSSaveGameBuffer::SaveString(const char* text /* src: GUESS (medium) */) {
     unsigned end = pos + 2;  // src: GUESS (medium)
     ((void (*)(BGSSaveGameBuffer*, unsigned))BGSSaveGameBuffer_ExpandBuffer)(this, end);
     // Global flag gates the actual memory write; the buffer is always grown first.
-    if (((BGSSaveLoadManager*)pSaveLoadManager)->unk120 == 0) {
+    if (((BGSSaveLoadManager*)pSaveLoadManager)->isMeasuringSaveSize == 0) {
         Struct_140639b90_addr* addr = (Struct_140639b90_addr*)((unsigned long long)pos + (unsigned long long)this->buffer);  // src: GUESS (medium)
         addr->unk00 = len;
     }
@@ -154,7 +154,7 @@ void BGSSaveGameBuffer::SaveString(const char* text /* src: GUESS (medium) */) {
     if (len != 0) {
         unsigned end2 = pos + len;  // src: GUESS (medium)
         ((void (*)(BGSSaveGameBuffer*, unsigned))BGSSaveGameBuffer_ExpandBuffer)(this, end2);
-        if (((BGSSaveLoadManager*)pSaveLoadManager)->unk120 == 0)
+        if (((BGSSaveLoadManager*)pSaveLoadManager)->isMeasuringSaveSize == 0)
             memcpy((void*)((unsigned long long)pos + (unsigned long long)this->buffer), text, len);
         if (end2 > this->bufferPosition) this->bufferPosition = end2;
     }
@@ -167,8 +167,8 @@ unsigned BGSSaveGameBuffer::StartVariableSizedValue() {
     unsigned pos = this->bufferPosition;  // src: GUESS (medium) write offset, returned to caller
     unsigned end = pos + 1;  // src: GUESS (medium) new buffer position after the byte
     ((void (*)(BGSSaveGameBuffer*, unsigned))BGSSaveGameBuffer_ExpandBuffer)(this, end);
-    // Byte is written only when the manager's unk120 flag is clear.
-    if (((BGSSaveLoadManager*)pSaveLoadManager)->unk120 == 0)
+    // Byte is written only when the manager's isMeasuringSaveSize flag is clear.
+    if (((BGSSaveLoadManager*)pSaveLoadManager)->isMeasuringSaveSize == 0)
         *(char*)((unsigned long long)pos + (unsigned long long)this->buffer) = 0x23;
     if (end > this->bufferPosition) this->bufferPosition = end;
     return pos;
@@ -185,7 +185,7 @@ void BGSSaveGameBuffer::SaveVariableSizedValue(unsigned value /* src: GUESS (hig
         unsigned char val = value << 2;  // src: GUESS (medium) encoded 1-byte form
         unsigned end = pos + 1;  // src: GUESS (medium) end offset after write
         ((void (*)(BGSSaveGameBuffer*, unsigned))BGSSaveGameBuffer_ExpandBuffer)(this, end);
-        if (((BGSSaveLoadManager*)pSaveLoadManager)->unk120 == 0)
+        if (((BGSSaveLoadManager*)pSaveLoadManager)->isMeasuringSaveSize == 0)
             *(unsigned char*)((unsigned long long)pos + (long long)this->buffer) = val;
         if (end > this->bufferPosition)
             this->bufferPosition = end;
@@ -194,7 +194,7 @@ void BGSSaveGameBuffer::SaveVariableSizedValue(unsigned value /* src: GUESS (hig
         unsigned short val = (unsigned short)(value << 2) | 1;  // src: GUESS (medium) encoded 2-byte form
         unsigned end = pos + 2;  // src: GUESS (medium) end offset after write
         ((void (*)(BGSSaveGameBuffer*, unsigned))BGSSaveGameBuffer_ExpandBuffer)(this, end);
-        if (((BGSSaveLoadManager*)pSaveLoadManager)->unk120 == 0)
+        if (((BGSSaveLoadManager*)pSaveLoadManager)->isMeasuringSaveSize == 0)
             *(unsigned short*)((unsigned long long)pos + (long long)this->buffer) = val;
         if (end > this->bufferPosition)
             this->bufferPosition = end;
@@ -203,7 +203,7 @@ void BGSSaveGameBuffer::SaveVariableSizedValue(unsigned value /* src: GUESS (hig
         unsigned val = (value << 2) | 2;  // src: GUESS (medium) encoded 4-byte form
         unsigned end = pos + 4;  // src: GUESS (medium) end offset after write
         ((void (*)(BGSSaveGameBuffer*, unsigned))BGSSaveGameBuffer_ExpandBuffer)(this, end);
-        if (((BGSSaveLoadManager*)pSaveLoadManager)->unk120 == 0)
+        if (((BGSSaveLoadManager*)pSaveLoadManager)->isMeasuringSaveSize == 0)
             *(unsigned*)((unsigned long long)pos + (long long)this->buffer) = val;
         if (end > this->bufferPosition)
             this->bufferPosition = end;
@@ -222,20 +222,20 @@ void BGSSaveGameBuffer::WriteVariableSizedInt(unsigned value /* src: GUESS (medi
     if (value < 0x40) {
         newEnd = offset + 1;
         ((void (*)(BGSSaveGameBuffer*, unsigned))BGSSaveGameBuffer_ExpandBuffer)(this, newEnd);
-        if (((BGSSaveLoadManager*)pSaveLoadManager)->unk120 == 0) *(char*)(pos + (unsigned long long)this->buffer) = (char)value << 2;
+        if (((BGSSaveLoadManager*)pSaveLoadManager)->isMeasuringSaveSize == 0) *(char*)(pos + (unsigned long long)this->buffer) = (char)value << 2;
         if (this->bufferPosition < newEnd) this->bufferPosition = newEnd;
     } else if (value < 0x4000) {
         this->ShiftBuffer(offset, 1);
         newEnd = offset + 2;
         ((void (*)(BGSSaveGameBuffer*, unsigned))BGSSaveGameBuffer_ExpandBuffer)(this, newEnd);
-        if (((BGSSaveLoadManager*)pSaveLoadManager)->unk120 == 0)
+        if (((BGSSaveLoadManager*)pSaveLoadManager)->isMeasuringSaveSize == 0)
             *(unsigned short*)(pos + (unsigned long long)this->buffer) = (short)value << 2 | 1;
         if (this->bufferPosition < newEnd) this->bufferPosition = newEnd;
     } else if (value < 0x40000000) {
         this->ShiftBuffer(offset, 3);
         newEnd = offset + 4;
         ((void (*)(BGSSaveGameBuffer*, unsigned))BGSSaveGameBuffer_ExpandBuffer)(this, newEnd);
-        if (((BGSSaveLoadManager*)pSaveLoadManager)->unk120 == 0)
+        if (((BGSSaveLoadManager*)pSaveLoadManager)->isMeasuringSaveSize == 0)
             *(unsigned*)(pos + (unsigned long long)this->buffer) = value * 4 | 2;
         if (this->bufferPosition < newEnd) this->bufferPosition = newEnd;
     } else {
@@ -256,7 +256,7 @@ void* BGSSaveGameBuffer::SaveData(const float* src /* src: GUESS (medium) */) {
     newPosition = position + 0x10;
     ((void (*)(long long, unsigned))&BGSSaveGameBuffer_ExpandBuffer)((long long)this, newPosition);
     ret = (BGSSaveLoadManager*)pSaveLoadManager;
-    if (!ret->unk120) {
+    if (!ret->isMeasuringSaveSize) {
         ret = (BGSSaveLoadManager*)((char*)this->buffer + position);
         _mm_storeu_ps((float*)ret, temp);
     }
@@ -273,7 +273,7 @@ void BGSSaveGameBuffer::SaveDataToBuffer(void* src /* src: GUESS (medium) */, ui
     uint32_t end = n + off;  // src: GUESS (medium)
     ((void (*)(BGSSaveGameBuffer*, unsigned))BGSSaveGameBuffer_ExpandBuffer)(this, end);
     // dry-run global suppresses the actual copy
-    if ((((BGSSaveLoadManager*)pSaveLoadManager)->unk120) == 0)
+    if ((((BGSSaveLoadManager*)pSaveLoadManager)->isMeasuringSaveSize) == 0)
         crt_memcpy((unsigned long long)off + (char*)this->buffer, src, n);
     if (this->bufferPosition < end) this->bufferPosition = end;
 }
@@ -305,7 +305,7 @@ void BGSSaveGameBuffer::ExpandBuffer(unsigned minCapacity /* src: GUESS (high) *
             } while (capacity < minCapacity);
             this->size = capacity;
         }
-        if (((BGSSaveLoadManager*)pSaveLoadManager)->unk120 == 0) {
+        if (((BGSSaveLoadManager*)pSaveLoadManager)->isMeasuringSaveSize == 0) {
             unsigned savedTag = core1_tlsAllocTag;  // src: GUESS (medium)
             core1_tlsAllocTag = 0x5b;
             if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
@@ -327,7 +327,7 @@ void BGSSaveGameBuffer::ShiftBuffer(unsigned offset /* src: GUESS (medium) */, i
     if (newPosition > 0) {
         ((void (*)(BGSSaveGameBuffer*, int))BGSSaveGameBuffer_ExpandBuffer)(this, newPosition);
         // Tail is only shifted when the manager's flag at +0x120 is clear.
-        if (((BGSSaveLoadManager*)pSaveLoadManager)->unk120 == 0)
+        if (((BGSSaveLoadManager*)pSaveLoadManager)->isMeasuringSaveSize == 0)
             crt_memmove_s_0c1d0((long long)delta + (unsigned long long)offset + (char*)this->buffer,
                                 ((int)this->size - offset) - delta,
                                 (char*)this->buffer + offset,

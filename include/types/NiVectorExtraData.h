@@ -93,10 +93,10 @@ struct NiVectorExtraData : public NiExtraData {
 
     // flat union member was: const NiVectorExtraData_vtbl* vtbl;           // classhdr: vtable access
 
-    uint32_t unk18;                           // 18  std::uint32_t
-    float unk1C;                              // 1C
-    uint32_t unk20;                           // 20  std::uint32_t
-    uint32_t unk24;                           // 24  std::uint32_t
+    uint32_t vectorX;                         // 18  std::uint32_t  // src: GUESS (confidence: high) (first of the four vector components, saved and loaded in order)
+    float vectorY;                            // 1C  // src: GUESS (confidence: high) (second vector component, set from the y of the source point)
+    uint32_t vectorZ;                         // 20  std::uint32_t  // src: GUESS (confidence: high) (third vector component, set from the z of the source point)
+    uint32_t vectorW;                         // 24  std::uint32_t  // src: GUESS (confidence: high) (fourth vector component, zero when built from a three part point)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD NiVectorExtraData* Construct_140f1a2d0(unsigned int* pfVector4 /* name src: FO4_PDB */); // sub_140f1a2d0
@@ -112,7 +112,7 @@ static_assert(sizeof(NiVectorExtraData) == 0x28, "NiVectorExtraData layout");
 static_assert(offsetof(NiVectorExtraData, _refCount) == 0x08, "NiVectorExtraData layout");
 static_assert(offsetof(NiVectorExtraData, unk0C) == 0x0C, "NiVectorExtraData layout");
 static_assert(offsetof(NiVectorExtraData, name) == 0x10, "NiVectorExtraData layout");
-static_assert(offsetof(NiVectorExtraData, unk18) == 0x18, "NiVectorExtraData layout");
-static_assert(offsetof(NiVectorExtraData, unk1C) == 0x1C, "NiVectorExtraData layout");
-static_assert(offsetof(NiVectorExtraData, unk20) == 0x20, "NiVectorExtraData layout");
-static_assert(offsetof(NiVectorExtraData, unk24) == 0x24, "NiVectorExtraData layout");
+static_assert(offsetof(NiVectorExtraData, vectorX) == 0x18, "NiVectorExtraData layout");
+static_assert(offsetof(NiVectorExtraData, vectorY) == 0x1C, "NiVectorExtraData layout");
+static_assert(offsetof(NiVectorExtraData, vectorZ) == 0x20, "NiVectorExtraData layout");
+static_assert(offsetof(NiVectorExtraData, vectorW) == 0x24, "NiVectorExtraData layout");

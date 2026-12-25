@@ -2,5 +2,5 @@
 #include "types/SynchronizedMap.h"
 
 extern "C" unsigned int sub_140fc4fa0(SynchronizedMap* self) {
-    return self->unk30;
+    return self->entryCount;
 }

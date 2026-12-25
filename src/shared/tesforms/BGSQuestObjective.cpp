@@ -579,10 +579,10 @@ void BGSQuestObjective::UpdateTargetList(void* a2__p) {
                 }
                 if (a2->unk18) {
                     ConditionEvalContext* pTarget = (ConditionEvalContext*)a2->unk10;
-                    if (pTarget->unk00) {
+                    if (pTarget->subject) {
                         TESObjectREFR* g = (TESObjectREFR*)g_pPlayer;
                         bool f = TestBit0(elem);
-                        PlayerCharacter_BuildPathToTarget(g, (Actor*)pTarget->unk00, &elem->teleportPath, f);
+                        PlayerCharacter_BuildPathToTarget(g, (Actor*)pTarget->subject, &elem->teleportPath, f);
                     } else {
                         unsigned handleTmp = 0;
                         unsigned* h = elem->GetTargetRef(&handleTmp, 1, (TESQuest*)a2->unk08);

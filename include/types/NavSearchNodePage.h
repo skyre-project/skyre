@@ -11,7 +11,7 @@
 
 
 struct NavSearchNodePage {
-    int64_t unk00;                            // 00  std::int64_t
+    int64_t costs;                            // 00  std::int64_t  // src: GUESS (confidence: medium) (two floats, total cost in the first half and a second cost in the next)
     uint64_t unk08;                           // 08  std::uint64_t
     uint16_t unk10;                           // 10  std::uint16_t
     unsigned char _pad_12[0x6];
@@ -21,14 +21,14 @@ struct NavSearchNodePage {
     unsigned char _pad_24[0x1C];
     uint64_t unk40;                           // 40  std::uint64_t
     int64_t unk48;                            // 48  std::int64_t
-    int64_t unk50;                            // 50  std::int64_t
-    int64_t unk58;                            // 58  std::int64_t
+    int64_t prevLink;                         // 50  std::int64_t  // src: GUESS (confidence: high) (address of the pointer to this node, patched when the node is unlinked)
+    int64_t nextNode;                         // 58  std::int64_t  // src: GUESS (confidence: high) (following node in the linked list, relinked when a node is moved)
     unsigned char _pad_60[0xBFA0];
     void* nextPage;                           // C000  // src: GUESS (confidence: medium) +0xC000 (old: unkC000)
 };
 
 static_assert(sizeof(NavSearchNodePage) == 0xC008, "NavSearchNodePage layout");
-static_assert(offsetof(NavSearchNodePage, unk00) == 0x00, "NavSearchNodePage layout");
+static_assert(offsetof(NavSearchNodePage, costs) == 0x00, "NavSearchNodePage layout");
 static_assert(offsetof(NavSearchNodePage, unk08) == 0x08, "NavSearchNodePage layout");
 static_assert(offsetof(NavSearchNodePage, unk10) == 0x10, "NavSearchNodePage layout");
 static_assert(offsetof(NavSearchNodePage, posX) == 0x18, "NavSearchNodePage layout");
@@ -36,6 +36,6 @@ static_assert(offsetof(NavSearchNodePage, posY) == 0x1C, "NavSearchNodePage layo
 static_assert(offsetof(NavSearchNodePage, posZ) == 0x20, "NavSearchNodePage layout");
 static_assert(offsetof(NavSearchNodePage, unk40) == 0x40, "NavSearchNodePage layout");
 static_assert(offsetof(NavSearchNodePage, unk48) == 0x48, "NavSearchNodePage layout");
-static_assert(offsetof(NavSearchNodePage, unk50) == 0x50, "NavSearchNodePage layout");
-static_assert(offsetof(NavSearchNodePage, unk58) == 0x58, "NavSearchNodePage layout");
+static_assert(offsetof(NavSearchNodePage, prevLink) == 0x50, "NavSearchNodePage layout");
+static_assert(offsetof(NavSearchNodePage, nextNode) == 0x58, "NavSearchNodePage layout");
 static_assert(offsetof(NavSearchNodePage, nextPage) == 0xC000, "NavSearchNodePage layout");

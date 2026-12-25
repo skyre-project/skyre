@@ -788,10 +788,10 @@ struct AllocationTagScope {
     __forceinline ~AllocationTagScope() { core1_tlsAllocTag = old; }
 };
 
-// BSFadeNode::unk152 and unk153
-__forceinline uint8_t LODMode(const BSFadeNode* node) { return node->unk152 & 0xF; }
+// BSFadeNode::meshLODLevels and fadeStateFlags
+__forceinline uint8_t LODMode(const BSFadeNode* node) { return node->meshLODLevels & 0xF; }
 __forceinline uint8_t OtherLODMode(const BSFadeNode* node) { return LODMode(node) | 0x80; }
-__forceinline bool IsBlendingLOD(const BSFadeNode* node) { return (node->unk153 & 0x70) != 0x20; }
+__forceinline bool IsBlendingLOD(const BSFadeNode* node) { return (node->fadeStateFlags & 0x70) != 0x20; }
 
 __forceinline bool IsBlended(const NiAlphaProperty* alpha) { return alpha && (alpha->alphaFlags & kAlphaBlend); }
 __forceinline bool IsAlphaTested(const NiAlphaProperty* alpha) { return alpha && (alpha->alphaFlags & kAlphaTest); }
@@ -1194,12 +1194,12 @@ void* BSLightingShaderProperty::GetRenderPasses(BSGeometry* geometry, uint32_t r
     const bool isBlended = IsBlended(lighting.alpha);
     lighting.isTransparent = isFaded || isBlended;
     lighting.isAlphaTested = IsAlphaTested(lighting.alpha) && (g_ToggleEarlyZ_Execute_flag || lighting.isTransparent);
-    lighting.isStippled = bEnableStippleFade_Display && this->fadeNode && this->fadeNode->unk154 && lighting.fade < 1.0f && !(flags & kScreendoorAlphaFade);
+    lighting.isStippled = bEnableStippleFade_Display && this->fadeNode && this->fadeNode->canStippleFade && lighting.fade < 1.0f && !(flags & kScreendoorAlphaFade);
     const bool isOnlyStippled = lighting.isStippled && !isBlended;
     const bool takesShadows = (flags & (kAnyDecal | kAssumeShadowmask)) != 0;
     lighting.withShadows = !lighting.isTransparent || isOnlyStippled || takesShadows;
     lighting.sunShadows = lighting.withShadows && !g_BSShaderManager_SetInterior_flag;
-    const bool usesShadowMask = accumulator->unk178[0] && (isOnlyStippled || (!lighting.isTransparent && !(flags & kLODLandscape)) || takesShadows);
+    const bool usesShadowMask = accumulator->useShadowMask[0] && (isOnlyStippled || (!lighting.isTransparent && !(flags & kLODLandscape)) || takesShadows);
 
     PassWriter writer(passes, this);
     if (flags & kAnyRefraction) {
@@ -1290,7 +1290,7 @@ __forceinline PassList* GetShadowMapPasses(BSLightingShaderProperty* property, B
     const bool isBlended = IsBlended(alpha);
     const bool isDecal = (flags & kAnyDecal) != 0;
     const bool isHairDecal = isDecal && (flags & kHairTint);
-    const bool isStippled = bEnableStippleFade_Display && isDepth && fadeNode->unk154 && fadeNode->currentFade < 1.0f && !isBlended && !(flags & kScreendoorAlphaFade);
+    const bool isStippled = bEnableStippleFade_Display && isDepth && fadeNode->canStippleFade && fadeNode->currentFade < 1.0f && !isBlended && !(flags & kScreendoorAlphaFade);
     const bool isLandBlending = (flags & (kMultiTextureLandscape | kNoLODLandBlend)) && property->unk108 < 1.0f && isDepth;
     if (isHairDecal && (!(flags & kZBufferWrite) || !isBlended))
         return nullptr;
@@ -1301,7 +1301,7 @@ __forceinline PassList* GetShadowMapPasses(BSLightingShaderProperty* property, B
     if (!(flags & kCastShadows) && !isDepth) {
         if (iEnableShadowCastingFlag_Display == 1)
             return nullptr;
-        if (iEnableShadowCastingFlag_Display == 2 && renderMode == kModeShadowmapClamped && accumulator->unk12E) {
+        if (iEnableShadowCastingFlag_Display == 2 && renderMode == kModeShadowmapClamped && accumulator->isDirectionalShadowMap) {
             auto* passes = reinterpret_cast<PassList*>(&property->volumetricShadowUtilityPasses);
             FreePasses(passes);
             const unsigned int technique = UtilityTechnique(property, alpha) | LODObjectBit(property);
@@ -1419,7 +1419,7 @@ void* BSLightingShaderProperty::GetRenderPasses_ShadowMapOrMask(BSGeometry* geom
     bool changedLOD = false;
     if (geometry->flags & kChangesLOD) {
         lodMode = LODMode(this->fadeNode);
-        changedLOD = this->fadeNode->unk153 >> 7 != 0;
+        changedLOD = this->fadeNode->fadeStateFlags >> 7 != 0;
     }
     StartShadowMapFrame(this);
     if (renderMode >= kModeDepth && renderMode <= kModeShadowmapPb)

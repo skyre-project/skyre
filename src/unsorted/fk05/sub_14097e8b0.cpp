@@ -105,7 +105,7 @@ extern "C" void sub_14097e8b0(StatsMenu* a1, const Struct_14097e8b0_a2* a2, unsi
                 *(unsigned int*)((char*)a1 + newOff * 8 + 0xA4) = appTimer;
                 *(unsigned int*)((char*)a1 + newOff * 8 + 0xA0) = 1;
                 UIUtils_PlayMenuSound_920a0("UISkillsGlow");
-                a1->unk320 = 0;
+                a1->hasReachedTree = 0;
                 StatsMenu_UpdateDescriptionCard(a1);
                 res = 1;
             }

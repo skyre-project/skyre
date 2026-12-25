@@ -82,10 +82,10 @@ void UI_image3::Draw() {
         float left = this->left;  // src: GUESS (low)
 
         for (UIDisplayNode* i = this->button3; i != nullptr; i = i->parent) {  // src: GUESS (low)
-            left += i->unk0C;
-            right += i->unk0C;
-            top += i->unk10;
-            bottom += i->unk10;
+            left += i->offsetX;
+            right += i->offsetX;
+            top += i->offsetY;
+            bottom += i->offsetY;
         }
 
         UIImageTextureSlot* subObj = this->unkB0;  // src: GUESS (medium)

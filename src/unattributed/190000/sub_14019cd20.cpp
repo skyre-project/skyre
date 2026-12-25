@@ -26,7 +26,7 @@ extern "C" __declspec(dllimport) int TlsSetValue(unsigned long idx, void* v);
 extern "C" __declspec(dllimport) unsigned long GetCurrentThreadId(void);
 
 extern "C" void* sub_14019cd20(SynchronizedQueue* self) {
-    Struct_14019cd20_slotTable* slotTable = (Struct_14019cd20_slotTable*)self->unk28;  // src: GUESS (medium) table of TLS slot state
+    Struct_14019cd20_slotTable* slotTable = (Struct_14019cd20_slotTable*)self->threadLocalSlots;  // src: GUESS (medium) table of TLS slot state
     void* value = TlsGetValue(((unsigned int*)slotTable)[1]);  // src: GUESS (medium) slot 1 holds the TLS index
     if (value == nullptr) {
         value = nullptr;

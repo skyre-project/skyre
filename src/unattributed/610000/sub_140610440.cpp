@@ -56,10 +56,10 @@ extern "C" long long sub_140610440(Struct_140610230* self /* src: GUESS (low) */
     }
     BSWin32SystemUtility_func();
     BSGameDataSystemUtility* globals = sub_1415999d0();  // src: GUESS (low) global table owner
-    unsigned tableCount = globals->unk6B8.size;  // src: GUESS (medium) table size
+    unsigned tableCount = globals->installedDlcIds.size;  // src: GUESS (medium) table size
     ret = 0;
     if (tableCount) {
-        void** it = (void**)globals->unk6B8.data;  // src: GUESS (medium) table begin
+        void** it = (void**)globals->installedDlcIds.data;  // src: GUESS (medium) table begin
         void** endIt = it + tableCount;  // src: GUESS (medium) table end
         if (it != endIt) {
             for (; it != endIt; it += 1) {

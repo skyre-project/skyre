@@ -43,7 +43,7 @@ BSImagespaceShaderISSAOCompositeFog* BSImagespaceShaderISSAOCompositeFog::Constr
     imagespace::ReserveMore(imagespace::PixelConstantNames(this), 11);
     imagespace::Add(imagespace::PixelConstantNames(this), kPixelConstants);
     imagespace::Add(imagespace::SamplerNames(this), kSamplers);
-    this->unk1A0 = true;
+    this->skipsGeometrySetup = true;
     this->isComputeShader = false;
     this->BSImagespaceShader::LoadShaders();
     return this;

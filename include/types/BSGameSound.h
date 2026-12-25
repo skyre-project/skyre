@@ -81,7 +81,7 @@ struct BSGameSound {
     clib::BSResource__ID resourceID;          // 40  BSResource::ID
     uint32_t soundID;                         // 4C  std::uint32_t  // src: FO4_PDB +0x4C (old: unk4C)
     uint32_t soundType;                       // 50  REX::TEnumSet<SoundType, std::uint32_t>
-    uint32_t unk54;                           // 54  std::uint32_t
+    uint32_t sourceID;                        // 54  std::uint32_t  // src: GUESS (confidence: medium) (GetFromCache matches it against sourceID; sounds are re-resolved by this id)
     uint32_t unk58;                           // 58  std::uint32_t
     uint32_t flags;                           // 5C  REX::TEnumSet<Flags, std::uint32_t>
     uint32_t durationMilliseconds;            // 60  std::uint32_t
@@ -92,12 +92,12 @@ struct BSGameSound {
     uint16_t faderAttenuation;                // 6C  std::uint16_t  // src: FNV_XBOX_PDB
     unsigned char pad6E[2];                   // 6E  std::byte [2]
     float volume;                             // 70
-    float unk74;                              // 74
+    float maxDistance;                        // 74  // src: GUESS (confidence: high) (audible only while the distance is below it; stops the sound beyond it)
     float unk78;                              // 78
     uint32_t audioBytes;                      // 7C  std::uint32_t  // src: GUESS (confidence: high) +0x7C (old: unk7C)
     float listenerDistance;                   // 80
     uint32_t unk84;                           // 84  std::uint32_t
-    uint64_t unk88;                           // 88  std::uint64_t
+    uint64_t destroyCallback;                 // 88  std::uint64_t  // src: GUESS (confidence: medium) (function pointer called by DeleteSound when the sound is removed)
     void* unk90;                              // 90  UnkCallbackFunc*
     uint64_t unk98;                           // 98  std::uint64_t
     void* unkA0;                              // A0
@@ -135,7 +135,7 @@ static_assert(offsetof(BSGameSound, soundMessageList) == 0x30, "BSGameSound layo
 static_assert(offsetof(BSGameSound, resourceID) == 0x40, "BSGameSound layout");
 static_assert(offsetof(BSGameSound, soundID) == 0x4C, "BSGameSound layout");
 static_assert(offsetof(BSGameSound, soundType) == 0x50, "BSGameSound layout");
-static_assert(offsetof(BSGameSound, unk54) == 0x54, "BSGameSound layout");
+static_assert(offsetof(BSGameSound, sourceID) == 0x54, "BSGameSound layout");
 static_assert(offsetof(BSGameSound, unk58) == 0x58, "BSGameSound layout");
 static_assert(offsetof(BSGameSound, flags) == 0x5C, "BSGameSound layout");
 static_assert(offsetof(BSGameSound, durationMilliseconds) == 0x60, "BSGameSound layout");
@@ -146,12 +146,12 @@ static_assert(offsetof(BSGameSound, distanceAttenuation) == 0x6A, "BSGameSound l
 static_assert(offsetof(BSGameSound, faderAttenuation) == 0x6C, "BSGameSound layout");
 static_assert(offsetof(BSGameSound, pad6E) == 0x6E, "BSGameSound layout");
 static_assert(offsetof(BSGameSound, volume) == 0x70, "BSGameSound layout");
-static_assert(offsetof(BSGameSound, unk74) == 0x74, "BSGameSound layout");
+static_assert(offsetof(BSGameSound, maxDistance) == 0x74, "BSGameSound layout");
 static_assert(offsetof(BSGameSound, unk78) == 0x78, "BSGameSound layout");
 static_assert(offsetof(BSGameSound, audioBytes) == 0x7C, "BSGameSound layout");
 static_assert(offsetof(BSGameSound, listenerDistance) == 0x80, "BSGameSound layout");
 static_assert(offsetof(BSGameSound, unk84) == 0x84, "BSGameSound layout");
-static_assert(offsetof(BSGameSound, unk88) == 0x88, "BSGameSound layout");
+static_assert(offsetof(BSGameSound, destroyCallback) == 0x88, "BSGameSound layout");
 static_assert(offsetof(BSGameSound, unk90) == 0x90, "BSGameSound layout");
 static_assert(offsetof(BSGameSound, unk98) == 0x98, "BSGameSound layout");
 static_assert(offsetof(BSGameSound, unkA0) == 0xA0, "BSGameSound layout");

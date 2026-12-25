@@ -93,13 +93,13 @@ static_assert(offsetof(BleedoutCameraState, pitchZoomOffset) == 0x88, "BleedoutC
 static_assert(offsetof(BleedoutCameraState, unk8C) == 0x8C, "BleedoutCameraState layout");
 static_assert(offsetof(BleedoutCameraState, collisionPos) == 0x90, "BleedoutCameraState layout");
 static_assert(offsetof(BleedoutCameraState, collisionPosValid) == 0x9C, "BleedoutCameraState layout");
-static_assert(offsetof(BleedoutCameraState, unkA0) == 0xA0, "BleedoutCameraState layout");
+static_assert(offsetof(BleedoutCameraState, animatedBoneNode) == 0xA0, "BleedoutCameraState layout");
 static_assert(offsetof(BleedoutCameraState, animatedBoneName) == 0xA8, "BleedoutCameraState layout");
 static_assert(offsetof(BleedoutCameraState, animationRotation) == 0xB0, "BleedoutCameraState layout");
 static_assert(offsetof(BleedoutCameraState, unkC0) == 0xC0, "BleedoutCameraState layout");
-static_assert(offsetof(BleedoutCameraState, unkC8) == 0xC8, "BleedoutCameraState layout");
+static_assert(offsetof(BleedoutCameraState, animationTranslationZ) == 0xC8, "BleedoutCameraState layout");
 static_assert(offsetof(BleedoutCameraState, animationBlend) == 0xCC, "BleedoutCameraState layout");
-static_assert(offsetof(BleedoutCameraState, unkD0) == 0xD0, "BleedoutCameraState layout");
+static_assert(offsetof(BleedoutCameraState, animationBlendRate) == 0xD0, "BleedoutCameraState layout");
 static_assert(offsetof(BleedoutCameraState, freeRotation) == 0xD4, "BleedoutCameraState layout");
 static_assert(offsetof(BleedoutCameraState, freeRotationEnabled) == 0xDC, "BleedoutCameraState layout");
 static_assert(offsetof(BleedoutCameraState, stateNotActive) == 0xDD, "BleedoutCameraState layout");

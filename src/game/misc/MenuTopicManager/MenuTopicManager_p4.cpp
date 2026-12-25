@@ -161,7 +161,7 @@ void MenuTopicManager::ProcessCurrentTopic(char skipOwner /* src: GUESS (low) */
             if (dataPtr) {
                 if (*dataPtr && !forceFlag) {
                     g_MenuTopicManager_flag_3 = 1;
-                    self->unkB8 = forceFlag;
+                    self->topicListPending = forceFlag;
                     if (refObj) {
                         if (!Actor_IsTalking(refObj))
                             goto LABEL_33;
@@ -173,7 +173,7 @@ void MenuTopicManager::ProcessCurrentTopic(char skipOwner /* src: GUESS (low) */
                         if (!BSSoundHandle_IsValid(handleSlot) || !BSSoundHandle_IsPlaying(handleSlot))
                             goto LABEL_33;
                     }
-                    self->unkB9 = 0;
+                    self->skipNextVoiceAdvance = 0;
                     ((TESObjectREFR*)infoObj)->StopCurrentDialogue();  // class: GUESS (confidence: medium) (read, not recorded)
                     return;
                 }

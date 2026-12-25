@@ -119,7 +119,7 @@ extern "C" void sub_140a6a3a0(Struct_140a67f20* self /* src: GUESS (low) */, con
             *(uint32_t*)&path.len = 0;
 
             BSGameDataSystemUtility* tls = sub_1415999d0();
-            BSString_Format_c9390(path.buf, "%sdata/", (char*)(&tls->unk454));
+            BSString_Format_c9390(path.buf, "%sdata/", (char*)(&tls->gamePath));
 
             size_t offset = (size_t)idx * 8;
             const char* str = *(const char**)((char*)list->data + offset);  // src: GUESS (medium) (current entry name)

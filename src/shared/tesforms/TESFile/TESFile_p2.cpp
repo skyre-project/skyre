@@ -55,7 +55,7 @@ char TESFile::CloseTES(char force /* src: GUESS (medium) */) {
     SKD_FN(1401cac40);
     if (force == 0 && g_pTESDataHandler != 0 && TESDataHandler_GetClearingData(g_pTESDataHandler) == 0) return 1;
     TagScope tag(8);  // src: GUESS (low)
-    Struct_1401cac40* node = this->unk2D8;  // src: GUESS (medium)
+    Struct_1401cac40* node = this->currentGroup;  // src: GUESS (medium)
     while (node != 0) {
         if (bsa2_tlsFlag5d8 != 0) {
             if (node != 0) {
@@ -71,12 +71,12 @@ char TESFile::CloseTES(char force /* src: GUESS (medium) */) {
                     this->EasyWrite(node, 0x18);
                 }
             } else {
-                node = this->unk2D8;
+                node = this->currentGroup;
                 continue;
             }
         }
         TESFile_CloseGroup(this);
-        node = this->unk2D8;
+        node = this->currentGroup;
     }
     void** st = (void**)this->file;  // src: GUESS (medium)
     if (st != 0) {

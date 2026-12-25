@@ -37,15 +37,15 @@ void BSTempEffectSimpleDecal::ReallocPlaneBuffers() {
 
     // Per-entry sizes scale with the active plane count (0xC / 8 / 0x10 bytes per entry).
     unsigned entrySize = 0xC * this->planes.activePlanes;  // src: GUESS (low)
-    Rebuild((char*)heap, (char*)this, offsetof(BSTempEffectSimpleDecal, planes.unk68), offsetof(BSTempEffectSimpleDecal, unk108), entrySize);
-    Rebuild((char*)heap, (char*)this, offsetof(BSTempEffectSimpleDecal, unk110), offsetof(BSTempEffectSimpleDecal, unk118), entrySize);
+    Rebuild((char*)heap, (char*)this, offsetof(BSTempEffectSimpleDecal, planes.unk68), offsetof(BSTempEffectSimpleDecal, vertexPositions), entrySize);
+    Rebuild((char*)heap, (char*)this, offsetof(BSTempEffectSimpleDecal, buildNormals), offsetof(BSTempEffectSimpleDecal, vertexNormals), entrySize);
 
     unsigned dataSize = 8 * this->planes.activePlanes;  // src: GUESS (low)
-    Rebuild((char*)heap, (char*)this, offsetof(BSTempEffectSimpleDecal, unk120), offsetof(BSTempEffectSimpleDecal, unk128), dataSize);
+    Rebuild((char*)heap, (char*)this, offsetof(BSTempEffectSimpleDecal, buildUVs), offsetof(BSTempEffectSimpleDecal, vertexUVs), dataSize);
 
     unsigned indexSize = 0x10 * this->planes.activePlanes;  // src: GUESS (low)
-    Rebuild((char*)heap, (char*)this, offsetof(BSTempEffectSimpleDecal, unk130), offsetof(BSTempEffectSimpleDecal, unk138), indexSize);
+    Rebuild((char*)heap, (char*)this, offsetof(BSTempEffectSimpleDecal, buildColors), offsetof(BSTempEffectSimpleDecal, unk138), indexSize);
 
     unsigned auxSize = 6 * this->planes.basePlaneStates;  // src: GUESS (low)
-    Rebuild((char*)heap, (char*)this, offsetof(BSTempEffectSimpleDecal, unk140), offsetof(BSTempEffectSimpleDecal, unk148), auxSize);
+    Rebuild((char*)heap, (char*)this, offsetof(BSTempEffectSimpleDecal, buildTriangleIndices), offsetof(BSTempEffectSimpleDecal, triangleIndices), auxSize);
 }

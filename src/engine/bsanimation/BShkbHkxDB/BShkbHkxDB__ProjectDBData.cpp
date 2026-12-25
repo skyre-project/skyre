@@ -111,7 +111,7 @@ struct Obj : Base {
     char tail[0x38];
     __forceinline Obj() {
         BShkbHkxDB__ProjectDBData* d = (BShkbHkxDB__ProjectDBData*)this;
-        d->identifier = 0; d->animationBindingSet = nullptr; d->characterPropertyIdMap = nullptr; d->projectData = nullptr; d->loadedState = 0; d->unk170 = nullptr; d->unk178 = nullptr;
+        d->identifier = 0; d->animationBindingSet = nullptr; d->characterPropertyIdMap = nullptr; d->projectData = nullptr; d->loadedState = 0; d->unconstrainedCharacterSetup = nullptr; d->constrainedCharacterSetup = nullptr;
     }
     static void* operator new(size_t, void* p) { return p; }
 };
@@ -156,14 +156,14 @@ __int64 BShkbHkxDB__ProjectDBData::Destruct_140bc4b50() {
     hkbProjectData* refAt160 = self->projectData;  // src: GUESS (low)
     if (refAt160)
         hkReferencedObject_RemoveReference(refAt160);
-    Opaque_140bc4b50_refAt178* refAt178 = (Opaque_140bc4b50_refAt178*)self->unk178;  // src: GUESS (low)
+    Opaque_140bc4b50_refAt178* refAt178 = (Opaque_140bc4b50_refAt178*)self->constrainedCharacterSetup;  // src: GUESS (low)
     if (refAt178)
         hkReferencedObject_RemoveReference((hkReferencedObject*)refAt178);
-    self->unk178 = 0;
-    Opaque_140bc4b50_refAt170* refAt170 = (Opaque_140bc4b50_refAt170*)self->unk170;  // src: GUESS (low)
+    self->constrainedCharacterSetup = 0;
+    Opaque_140bc4b50_refAt170* refAt170 = (Opaque_140bc4b50_refAt170*)self->unconstrainedCharacterSetup;  // src: GUESS (low)
     if (refAt170)
         hkReferencedObject_RemoveReference((hkReferencedObject*)refAt170);
-    self->unk170 = 0;
+    self->unconstrainedCharacterSetup = 0;
     Opaque_140bc4b50_refAt158* refAt158 = (Opaque_140bc4b50_refAt158*)self->characterPropertyIdMap;  // src: GUESS (low)
     if (refAt158)
         hkReferencedObject_RemoveReference((hkReferencedObject*)refAt158);
@@ -173,20 +173,20 @@ __int64 BShkbHkxDB__ProjectDBData::Destruct_140bc4b50() {
         hkReferencedObject_RemoveReference(refAt150);
     self->animationBindingSet = 0;
     sub_140bc6300(&self->identifier);
-    if (self->unk130.data) {
-        BSTArrayHeapAllocator_Deallocate(&self->unk130);
-        self->unk130.size = 0;
+    if (self->animationUseCounts.data) {
+        BSTArrayHeapAllocator_Deallocate(&self->animationUseCounts);
+        self->animationUseCounts.size = 0;
     } else {
-        BSTArrayBase_dtor_e0ca0(&self->unk130.size);
+        BSTArrayBase_dtor_e0ca0(&self->animationUseCounts.size);
     }
-    BSTArrayHeapAllocator_dtor(&self->unk130);
+    BSTArrayHeapAllocator_dtor(&self->animationUseCounts);
     BShkbHkxDB_ProjectDBData_ReleaseEntryArray(&self->unk108);
-    BSTArray_BSFixedString_dtor(&self->unkE8);
-    BSTArray_Destroy_83810(&self->unkD0);
+    BSTArray_BSFixedString_dtor(&self->stateNames);
+    BSTArray_Destroy_83810(&self->eventNames);
     BShkbHkxDB_ProjectDBData_ClearEntryTable(&self->unkA8);
-    BShkbHkxDB_ProjectDBData_ClearEntryTable(&self->unk78);
-    ProjectDBData_FreeHeapBuffer(&self->unk58);
-    ReleaseRefCountedArray_c5e90(&self->unk40);
+    BShkbHkxDB_ProjectDBData_ClearEntryTable(&self->variableIndexMap);
+    ProjectDBData_FreeHeapBuffer(&self->annotatedSlotFlags);
+    ReleaseRefCountedArray_c5e90(&self->animationSlots);
     sub_14071bff0(&self->unk28);
     // Final vtable assignment: base class dtor tail-call follows.
     *(void**)self = BShkbHkxDB_DBData_vftable;

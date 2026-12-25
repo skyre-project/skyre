@@ -2060,7 +2060,7 @@ int ProcessLists::RequestHighestDetectionLevelAgainstActor(TESObjectREFR* target
                     DetectionState* detection = actor->RequestDetectionState((Actor*)target, 3);  // src: GUESS (medium)
                     if (detection) {
                         int level = detection->level;  // src: GUESS (medium)
-                        if (detection->unk15) ++*count;
+                        if (detection->has360LOS) ++*count;
                         if (level > best) best = level;
                     }
                 }

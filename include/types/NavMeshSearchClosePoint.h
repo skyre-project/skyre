@@ -61,20 +61,20 @@ struct NavMeshSearchClosePoint : public AStarSearch {
 
 static_assert(sizeof(NavMeshSearchClosePoint) == 0x1C0, "NavMeshSearchClosePoint layout");
 static_assert(offsetof(NavMeshSearchClosePoint, nodeHeap) == 0x08, "NavMeshSearchClosePoint layout");
-static_assert(offsetof(NavMeshSearchClosePoint, unk10) == 0x10, "NavMeshSearchClosePoint layout");
-static_assert(offsetof(NavMeshSearchClosePoint, unk18) == 0x18, "NavMeshSearchClosePoint layout");
-static_assert(offsetof(NavMeshSearchClosePoint, unk20) == 0x20, "NavMeshSearchClosePoint layout");
-static_assert(offsetof(NavMeshSearchClosePoint, unk28) == 0x28, "NavMeshSearchClosePoint layout");
-static_assert(offsetof(NavMeshSearchClosePoint, unk30) == 0x30, "NavMeshSearchClosePoint layout");
-static_assert(offsetof(NavMeshSearchClosePoint, unk38) == 0x38, "NavMeshSearchClosePoint layout");
+static_assert(offsetof(NavMeshSearchClosePoint, nodePageTailLink) == 0x10, "NavMeshSearchClosePoint layout");
+static_assert(offsetof(NavMeshSearchClosePoint, currentNodePage) == 0x18, "NavMeshSearchClosePoint layout");
+static_assert(offsetof(NavMeshSearchClosePoint, freeNodePages) == 0x20, "NavMeshSearchClosePoint layout");
+static_assert(offsetof(NavMeshSearchClosePoint, nextNodeSlot) == 0x28, "NavMeshSearchClosePoint layout");
+static_assert(offsetof(NavMeshSearchClosePoint, oldestNodeSlot) == 0x30, "NavMeshSearchClosePoint layout");
+static_assert(offsetof(NavMeshSearchClosePoint, allocatedNodeCount) == 0x38, "NavMeshSearchClosePoint layout");
 static_assert(offsetof(NavMeshSearchClosePoint, unk40) == 0x40, "NavMeshSearchClosePoint layout");
 static_assert(offsetof(NavMeshSearchClosePoint, nodeMapCapacity) == 0x4C, "NavMeshSearchClosePoint layout");
 static_assert(offsetof(NavMeshSearchClosePoint, nodeMapFree) == 0x50, "NavMeshSearchClosePoint layout");
-static_assert(offsetof(NavMeshSearchClosePoint, unk54) == 0x54, "NavMeshSearchClosePoint layout");
+static_assert(offsetof(NavMeshSearchClosePoint, nodeMapGood) == 0x54, "NavMeshSearchClosePoint layout");
 static_assert(offsetof(NavMeshSearchClosePoint, nodeMapSentinel) == 0x58, "NavMeshSearchClosePoint layout");
 static_assert(offsetof(NavMeshSearchClosePoint, nodeMapEntries) == 0x68, "NavMeshSearchClosePoint layout");
 static_assert(offsetof(NavMeshSearchClosePoint, searchQueueMaxFitness) == 0x70, "NavMeshSearchClosePoint layout");
-static_assert(offsetof(NavMeshSearchClosePoint, unk78) == 0x78, "NavMeshSearchClosePoint layout");
+static_assert(offsetof(NavMeshSearchClosePoint, openNodeBuckets) == 0x78, "NavMeshSearchClosePoint layout");
 static_assert(offsetof(NavMeshSearchClosePoint, unk110) == 0x110, "NavMeshSearchClosePoint layout");
 static_assert(offsetof(NavMeshSearchClosePoint, bestNodeSoFar) == 0x118, "NavMeshSearchClosePoint layout");
 static_assert(offsetof(NavMeshSearchClosePoint, lastSearchedNode) == 0x120, "NavMeshSearchClosePoint layout");
@@ -83,7 +83,7 @@ static_assert(offsetof(NavMeshSearchClosePoint, connectedNodesCapacity) == 0x130
 static_assert(offsetof(NavMeshSearchClosePoint, connectedNodesData) == 0x138, "NavMeshSearchClosePoint layout");
 static_assert(offsetof(NavMeshSearchClosePoint, connectedNodesSize) == 0x140, "NavMeshSearchClosePoint layout");
 static_assert(offsetof(NavMeshSearchClosePoint, isRunningInTasklet) == 0x148, "NavMeshSearchClosePoint layout");
-static_assert(offsetof(NavMeshSearchClosePoint, unk150) == 0x150, "NavMeshSearchClosePoint layout");
+static_assert(offsetof(NavMeshSearchClosePoint, connectedNodesCount) == 0x150, "NavMeshSearchClosePoint layout");
 static_assert(offsetof(NavMeshSearchClosePoint, unk158) == 0x158, "NavMeshSearchClosePoint layout");
 static_assert(offsetof(NavMeshSearchClosePoint, currentRequest) == 0x160, "NavMeshSearchClosePoint layout");
 static_assert(offsetof(NavMeshSearchClosePoint, unk178) == 0x178, "NavMeshSearchClosePoint layout");

@@ -28,19 +28,19 @@ void StatsNode::Destruct() {
     SKD_FN(140980610);
     (*(void**)this) = StatsNode_vftable;
     this->__vftable_BSTEventSink_ = StatsNode_vftable_BSTEventSink;
-    NiNode* ref = this->unk50;  // src: GUESS (medium) held +0x50 ref
+    NiNode* ref = this->node3D;  // src: GUESS (medium) held +0x50 ref
     if (ref)
         _InterlockedIncrement((volatile long*)&ref->_refCount);
-    BSIntrusiveRefCounted* held = (BSIntrusiveRefCounted*)this->unk50;  // src: GUESS (medium) +0x50 ref, cleared before release
+    BSIntrusiveRefCounted* held = (BSIntrusiveRefCounted*)this->node3D;  // src: GUESS (medium) +0x50 ref, cleared before release
     if (held) {
-        this->unk50 = nullptr;
+        this->node3D = nullptr;
         RelRef(held);
     }
     sub_140eec430(&ref);
     RelRef(ref);
-    RelRef(this->unk58);
-    RelRef(this->unk50);
-    sub_140981b10(&this->unk28);
+    RelRef(this->parentNode);
+    RelRef(this->node3D);
+    sub_140981b10(&this->linkLines);
     this->__vftable_BSTEventSink_ = BSTEventSink_BSAnimationGraphEvent_vftable;
     this->SimpleAnimationGraphManagerHolder::Destruct();
 }
@@ -51,9 +51,9 @@ bool StatsNode::IsValidated() {
     SKD_FN(140980760);
     // byte 0x60 is a cached "validated" flag; set once all children pass
     if (!((char*)this)[0x60] && SimpleAnimationGraphManagerHolder_IsAnimationLoadingComplete(this)) {
-        unsigned int i = 0;  // src: GUESS (high) loop index over unk28
-        for (; i < this->unk28.size; ++i) {
-            char* child = ((char**)this->unk28.data)[i];  // src: GUESS (medium) child entry of unk28
+        unsigned int i = 0;  // src: GUESS (high) loop index over linkLines
+        for (; i < this->linkLines.size; ++i) {
+            char* child = ((char**)this->linkLines.data)[i];  // src: GUESS (medium) child entry of linkLines
             if (child && !SimpleAnimationGraphManagerHolder_IsAnimationLoadingComplete((SimpleAnimationGraphManagerHolder*)child)) {
                 return ((char*)this)[0x60];
             }

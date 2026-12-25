@@ -66,20 +66,20 @@ struct CombatNavmeshSearch : public AStarSearch {
 
 static_assert(sizeof(CombatNavmeshSearch) == 0x1E8, "CombatNavmeshSearch layout");
 static_assert(offsetof(CombatNavmeshSearch, nodeHeap) == 0x08, "CombatNavmeshSearch layout");
-static_assert(offsetof(CombatNavmeshSearch, unk10) == 0x10, "CombatNavmeshSearch layout");
-static_assert(offsetof(CombatNavmeshSearch, unk18) == 0x18, "CombatNavmeshSearch layout");
-static_assert(offsetof(CombatNavmeshSearch, unk20) == 0x20, "CombatNavmeshSearch layout");
-static_assert(offsetof(CombatNavmeshSearch, unk28) == 0x28, "CombatNavmeshSearch layout");
-static_assert(offsetof(CombatNavmeshSearch, unk30) == 0x30, "CombatNavmeshSearch layout");
-static_assert(offsetof(CombatNavmeshSearch, unk38) == 0x38, "CombatNavmeshSearch layout");
+static_assert(offsetof(CombatNavmeshSearch, nodePageTailLink) == 0x10, "CombatNavmeshSearch layout");
+static_assert(offsetof(CombatNavmeshSearch, currentNodePage) == 0x18, "CombatNavmeshSearch layout");
+static_assert(offsetof(CombatNavmeshSearch, freeNodePages) == 0x20, "CombatNavmeshSearch layout");
+static_assert(offsetof(CombatNavmeshSearch, nextNodeSlot) == 0x28, "CombatNavmeshSearch layout");
+static_assert(offsetof(CombatNavmeshSearch, oldestNodeSlot) == 0x30, "CombatNavmeshSearch layout");
+static_assert(offsetof(CombatNavmeshSearch, allocatedNodeCount) == 0x38, "CombatNavmeshSearch layout");
 static_assert(offsetof(CombatNavmeshSearch, unk40) == 0x40, "CombatNavmeshSearch layout");
 static_assert(offsetof(CombatNavmeshSearch, nodeMapCapacity) == 0x4C, "CombatNavmeshSearch layout");
 static_assert(offsetof(CombatNavmeshSearch, nodeMapFree) == 0x50, "CombatNavmeshSearch layout");
-static_assert(offsetof(CombatNavmeshSearch, unk54) == 0x54, "CombatNavmeshSearch layout");
+static_assert(offsetof(CombatNavmeshSearch, nodeMapGood) == 0x54, "CombatNavmeshSearch layout");
 static_assert(offsetof(CombatNavmeshSearch, nodeMapSentinel) == 0x58, "CombatNavmeshSearch layout");
 static_assert(offsetof(CombatNavmeshSearch, nodeMapEntries) == 0x68, "CombatNavmeshSearch layout");
 static_assert(offsetof(CombatNavmeshSearch, searchQueueMaxFitness) == 0x70, "CombatNavmeshSearch layout");
-static_assert(offsetof(CombatNavmeshSearch, unk78) == 0x78, "CombatNavmeshSearch layout");
+static_assert(offsetof(CombatNavmeshSearch, openNodeBuckets) == 0x78, "CombatNavmeshSearch layout");
 static_assert(offsetof(CombatNavmeshSearch, unk110) == 0x110, "CombatNavmeshSearch layout");
 static_assert(offsetof(CombatNavmeshSearch, bestNodeSoFar) == 0x118, "CombatNavmeshSearch layout");
 static_assert(offsetof(CombatNavmeshSearch, lastSearchedNode) == 0x120, "CombatNavmeshSearch layout");
@@ -88,7 +88,7 @@ static_assert(offsetof(CombatNavmeshSearch, connectedNodesCapacity) == 0x130, "C
 static_assert(offsetof(CombatNavmeshSearch, connectedNodesData) == 0x138, "CombatNavmeshSearch layout");
 static_assert(offsetof(CombatNavmeshSearch, connectedNodesSize) == 0x140, "CombatNavmeshSearch layout");
 static_assert(offsetof(CombatNavmeshSearch, isRunningInTasklet) == 0x148, "CombatNavmeshSearch layout");
-static_assert(offsetof(CombatNavmeshSearch, unk150) == 0x150, "CombatNavmeshSearch layout");
+static_assert(offsetof(CombatNavmeshSearch, connectedNodesCount) == 0x150, "CombatNavmeshSearch layout");
 static_assert(offsetof(CombatNavmeshSearch, isRunningInTasklet_158) == 0x158, "CombatNavmeshSearch layout");
 static_assert(offsetof(CombatNavmeshSearch, builder) == 0x160, "CombatNavmeshSearch layout");
 static_assert(offsetof(CombatNavmeshSearch, request) == 0x168, "CombatNavmeshSearch layout");

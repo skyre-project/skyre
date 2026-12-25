@@ -170,7 +170,7 @@ static_assert(offsetof(BSFlattenedBoneTree, flags) == 0xF4, "BSFlattenedBoneTree
 static_assert(offsetof(BSFlattenedBoneTree, userData) == 0xF8, "BSFlattenedBoneTree layout");
 static_assert(offsetof(BSFlattenedBoneTree, fadeAmount) == 0x100, "BSFlattenedBoneTree layout");
 static_assert(offsetof(BSFlattenedBoneTree, lastUpdatedFrameCounter) == 0x104, "BSFlattenedBoneTree layout");
-static_assert(offsetof(BSFlattenedBoneTree, unk108) == 0x108, "BSFlattenedBoneTree layout");
+static_assert(offsetof(BSFlattenedBoneTree, lodMode) == 0x108, "BSFlattenedBoneTree layout");
 static_assert(offsetof(BSFlattenedBoneTree, flags02) == 0x109, "BSFlattenedBoneTree layout");
 static_assert(offsetof(BSFlattenedBoneTree, unk10A) == 0x10A, "BSFlattenedBoneTree layout");
 static_assert(offsetof(BSFlattenedBoneTree, pad10C) == 0x10C, "BSFlattenedBoneTree layout");

@@ -643,7 +643,7 @@ __forceinline void Inl_ISBasicCopy(char* pArg, Ctx& c) {
     Head((char*)p, str_ISBasicCopy, vtbl_141b38888, vtbl_141b38908, vtbl_141b38920, vtbl_141b38930, 2, str_BSImagespaceShaderISBasicCopy, str_ISBasicCopy);
     Reserve((char*)&p->psConstantNames, 0);
     PushName(c, (char*)&p->samplerNames, str_source);
-    *(unsigned short*)&p->unk1A0 = 1;
+    *(unsigned short*)&p->skipsGeometrySetup = 1;
     BSImagespaceShader_LoadShaders((char*)p);
 }
 
@@ -654,7 +654,7 @@ __forceinline void Inl_ISDebugSnow(char* pArg, Ctx& c) {
     Reserve((char*)&p->psConstantNames, 0);
     PushName(c, (char*)&p->samplerNames, str_snowAlphaSpec);
     PushName(c, (char*)&p->samplerNames, str_scene);
-    *(unsigned short*)&p->unk1A0 = 1;
+    *(unsigned short*)&p->skipsGeometrySetup = 1;
     BSImagespaceShader_LoadShaders((char*)p);
 }
 
@@ -665,7 +665,7 @@ __forceinline void Inl_ISExp(char* pArg, Ctx& c) {
     Reserve((char*)&p->psConstantNames, 1);
     PushNameOut(c, (char*)&p->psConstantNames, str_Params);
     PushNameOut(c, (char*)&p->samplerNames, str_Original);
-    *(unsigned short*)&p->unk1A0 = 1;
+    *(unsigned short*)&p->skipsGeometrySetup = 1;
     BSImagespaceShader_LoadShaders((char*)p);
 }
 
@@ -676,7 +676,7 @@ __forceinline void Inl_ISPerlinNoiseCS(char* pArg, Ctx& c) {
     Reserve((char*)&p->psConstantNames, 1);
     PushNameOut(c, (char*)&p->psConstantNames, str_GTex3DSize);
     PushNameOut(c, (char*)&p->uavNames, str_OutDensityTexture);
-    *(unsigned short*)&p->unk1A0 = 0x101;
+    *(unsigned short*)&p->skipsGeometrySetup = 0x101;
     BSImagespaceShader_LoadShaders((char*)p);
 }
 
@@ -687,7 +687,7 @@ __forceinline void Inl_ISPerlinNoise2DCS(char* pArg, Ctx& c) {
     Reserve((char*)&p->psConstantNames, 1);
     PushNameOut(c, (char*)&p->psConstantNames, str_GTex3DSize);
     PushNameOut(c, (char*)&p->uavNames, str_OutDensityTexture);
-    *(unsigned short*)&p->unk1A0 = 0x101;
+    *(unsigned short*)&p->skipsGeometrySetup = 0x101;
     BSImagespaceShader_LoadShaders((char*)p);
 }
 
@@ -698,7 +698,7 @@ __forceinline void Inl_ISSAOBlurH(char* pArg, Ctx& c) {
     Reserve((char*)&p->psConstantNames, 1);
     PushNameOut(c, (char*)&p->psConstantNames, str_GScreenInfos);
     PushNameOut(c, (char*)&p->samplerNames, str_source);
-    *(unsigned short*)&p->unk1A0 = 1;
+    *(unsigned short*)&p->skipsGeometrySetup = 1;
     BSImagespaceShader_LoadShaders((char*)p);
 }
 
@@ -709,7 +709,7 @@ __forceinline void Inl_ISSAOBlurV(char* pArg, Ctx& c) {
     Reserve((char*)&p->psConstantNames, 1);
     PushNameOut(c, (char*)&p->psConstantNames, str_GScreenInfos);
     PushNameOut(c, (char*)&p->samplerNames, str_source);
-    *(unsigned short*)&p->unk1A0 = 1;
+    *(unsigned short*)&p->skipsGeometrySetup = 1;
     BSImagespaceShader_LoadShaders((char*)p);
 }
 
@@ -720,7 +720,7 @@ __forceinline void Inl_ISSILComposite(char* pArg, Ctx& c) {
     Reserve((char*)&p->psConstantNames, 0);
     PushNameOut(c, (char*)&p->samplerNames, str_source);
     PushNameOut(c, (char*)&p->samplerNames, str_IndLighting);
-    *(unsigned short*)&p->unk1A0 = 1;
+    *(unsigned short*)&p->skipsGeometrySetup = 1;
     BSImagespaceShader_LoadShaders((char*)p);
 }
 
@@ -731,7 +731,7 @@ __forceinline void Inl_ISUpsampleDynamicResolution(char* pArg, Ctx& c) {
     Reserve((char*)&p->psConstantNames, 1);
     PushNameOut(c, (char*)&p->psConstantNames, str_GUpsampleParameters);
     PushNameOut(c, (char*)&p->samplerNames, str_source);
-    *(unsigned short*)&p->unk1A0 = 1;
+    *(unsigned short*)&p->skipsGeometrySetup = 1;
     BSImagespaceShader_LoadShaders((char*)p);
 }
 
@@ -740,7 +740,7 @@ __forceinline void Inl_ISUnderwaterMask(char* pArg, Ctx& c) {
     BSImagespaceShader* p = (BSImagespaceShader*)pArg;
     Head((char*)p, str_ISUnderwaterMask, vtbl_141b3d348, vtbl_141b3d3c8, vtbl_141b3d3e0, vtbl_141b3d3f0, 1, str_BSImagespaceShaderISUnderwaterMask, str_Water);
     Reserve((char*)&p->psConstantNames, 0);
-    *(unsigned short*)&p->unk1A0 = 1;
+    *(unsigned short*)&p->skipsGeometrySetup = 1;
     BSImagespaceShader_LoadShaders((char*)p);
 }
 
@@ -1447,11 +1447,11 @@ unsigned ImageSpaceManager::Initialize() {
             v12[1] = 2;
             v12[2] = 0x30002;
             BSTriShape* resource = BSTriShape_Create(2, v12, 4, (const NiPoint3*)v14, v13, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // src: GUESS (medium) (built resource)
-            volatile int* oldResource = (volatile int*)*(void**)&this->unk48;  // src: GUESS (medium) (previous refcounted value)
+            volatile int* oldResource = (volatile int*)*(void**)&this->fullScreenShape;  // src: GUESS (medium) (previous refcounted value)
             if (oldResource != (volatile int*)resource) {
                 if (resource)
                     _InterlockedIncrement((volatile long*)&resource->_refCount);
-                this->unk48 = resource;
+                this->fullScreenShape = resource;
                 if (oldResource && _InterlockedExchangeAdd((volatile long*)&((NiRefObject*)oldResource)->_refCount, -1) == 1)
                     ((NiRefObject*)oldResource)->DeleteThis();
             }
@@ -1491,8 +1491,8 @@ unsigned ImageSpaceManager::Initialize() {
         ((*(long long*)&this->rect)) = -1;
         (((Struct_1414ed620_self_2*)this)->unk18) = -1;
         this->unk5C = 1;
-        this->unk60 = 2;
-        *(int*)&this->unk64 = -1;
+        this->pingPongTarget = 2;
+        *(int*)&this->debugDisplayTarget = -1;
         this->unk68 = 0;
         *(long long*)&this->unk6C = 2;
         this->unk74 = 1.0f;
@@ -1561,7 +1561,7 @@ void ImageSpaceManager::RenderEffect(unsigned int index /* src: GUESS (medium) *
     EntryObj entry(arg);  // src: GUESS (medium) RAII wrapper around the bound entry
     if (resource) {
         resource->SetEffectTexture(0, (char*)&entry, 0);
-        u64 off = this->unk58 ? 0x50 : 0x48;  // src: GUESS (low) selects one of two this-relative slots
+        u64 off = this->useAlternateShape ? 0x50 : 0x48;  // src: GUESS (low) selects one of two this-relative slots
         BSTriShape* rdx_val = (BSTriShape*)*(void**)((char*)this + off);  // src: GUESS (low) value fetched from the selected slot
         resource->Render(rdx_val, arg2);
         resource->SetEffectTexture(0, nullptr, 0);

@@ -87,5 +87,5 @@ static_assert(offsetof(BSImagespaceShaderBrightPassBlur7, psConstantNames) == 0x
 static_assert(offsetof(BSImagespaceShaderBrightPassBlur7, samplerNames) == 0x168, "BSImagespaceShaderBrightPassBlur7 layout");
 static_assert(offsetof(BSImagespaceShaderBrightPassBlur7, uavNames) == 0x180, "BSImagespaceShaderBrightPassBlur7 layout");
 static_assert(offsetof(BSImagespaceShaderBrightPassBlur7, computeShader) == 0x198, "BSImagespaceShaderBrightPassBlur7 layout");
-static_assert(offsetof(BSImagespaceShaderBrightPassBlur7, unk1A0) == 0x1A0, "BSImagespaceShaderBrightPassBlur7 layout");
+static_assert(offsetof(BSImagespaceShaderBrightPassBlur7, skipsGeometrySetup) == 0x1A0, "BSImagespaceShaderBrightPassBlur7 layout");
 static_assert(offsetof(BSImagespaceShaderBrightPassBlur7, isComputeShader) == 0x1A1, "BSImagespaceShaderBrightPassBlur7 layout");

@@ -84,7 +84,7 @@ void SkyrimScript__AnimCallbackMgr::RemoveEvent(char* key /* src: GUESS (medium)
             unsigned savedTag = core1_tlsAllocTag;  // src: GUESS (medium) previous alloc tag
             core1_tlsAllocTag = 0x14;
             sub_1409b2430(subEntry, value);
-            if ((int)subEntry->unk28.size == 0 && (int)subEntry->unk40.capacity == (int)subEntry->unk40.free)
+            if ((int)subEntry->pendingLatentReturns.size == 0 && (int)subEntry->registeredHandles.capacity == (int)subEntry->registeredHandles.free)
                 BSTHashMap_erase(slot + 0x20, (BSAnimationGraphEvent*)(key + 8));
             core1_tlsAllocTag = savedTag;
         }

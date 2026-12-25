@@ -242,7 +242,7 @@ char TESWorldSpace::LoadLowResMaxHeightData() {
         IOManager* lockedObj = pIOManager;  // src: GUESS (low)
         bool didLock;  // src: GUESS (medium)
         // Lock only when called from a thread other than the owner thread.
-        if (GetCurrentThreadId() == lockedObj->unkD8) {
+        if (GetCurrentThreadId() == lockedObj->taskThreadID) {
             didLock = false;
         } else {
             IOManager_Pause(lockedObj);

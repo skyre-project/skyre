@@ -86,5 +86,5 @@ static_assert(offsetof(BSImagespaceShaderReflectionsRayTracing, psConstantNames)
 static_assert(offsetof(BSImagespaceShaderReflectionsRayTracing, samplerNames) == 0x168, "BSImagespaceShaderReflectionsRayTracing layout");
 static_assert(offsetof(BSImagespaceShaderReflectionsRayTracing, uavNames) == 0x180, "BSImagespaceShaderReflectionsRayTracing layout");
 static_assert(offsetof(BSImagespaceShaderReflectionsRayTracing, computeShader) == 0x198, "BSImagespaceShaderReflectionsRayTracing layout");
-static_assert(offsetof(BSImagespaceShaderReflectionsRayTracing, unk1A0) == 0x1A0, "BSImagespaceShaderReflectionsRayTracing layout");
+static_assert(offsetof(BSImagespaceShaderReflectionsRayTracing, skipsGeometrySetup) == 0x1A0, "BSImagespaceShaderReflectionsRayTracing layout");
 static_assert(offsetof(BSImagespaceShaderReflectionsRayTracing, isComputeShader) == 0x1A1, "BSImagespaceShaderReflectionsRayTracing layout");

@@ -64,7 +64,7 @@ void ImageSpaceManager::RenderEffectPasses(unsigned int rtA /* src: GUESS (low) 
         lastActive = (this->unk40);
     }
 
-    unsigned int pingPong = (this->unk60);
+    unsigned int pingPong = (this->pingPongTarget);
     unsigned int lastLateIdx = 0xFFFFFFFF;
     int idx = 0;
     if (lastActive >= 0) {
@@ -113,8 +113,8 @@ void ImageSpaceManager::RenderEffectPasses(unsigned int rtA /* src: GUESS (low) 
             }
         }
 
-        if (this->unk211) {
-            (this->unk211) = false;
+        if (this->isFrameCapturePending) {
+            (this->isFrameCapturePending) = false;
             unsigned int savedFlag = g_Main_Swap_int_2;
             g_Main_Swap_int_2 = 1;
             BSGraphics_RenderTargetManager_SetCurrentRenderTarget(BSGraphics_gRenderTargetManager, 0x4B, 0, 0);

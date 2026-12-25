@@ -57,9 +57,9 @@ extern "C" extern int DAT_143699bc8;  // thread-safe static guard
 long long BSGameDataSystemUtility::PreReleaseAndRelease() {
     SKD_FN(141599ab0);
     this->vf3();  // pre-release virtual hook
-    char* arr1 = (char*)this->unk698.data;  // src: GUESS (medium) first pointer array
+    char* arr1 = (char*)this->addedSearchPaths.data;  // src: GUESS (medium) first pointer array
     if (arr1) {
-        unsigned int count1 = this->unk698.size;  // src: GUESS (medium) element count
+        unsigned int count1 = this->addedSearchPaths.size;  // src: GUESS (medium) element count
         if (count1) {
             unsigned int remain1 = count1;  // src: GUESS (medium) loop counter
             do {
@@ -68,12 +68,12 @@ long long BSGameDataSystemUtility::PreReleaseAndRelease() {
                 --remain1;
             } while (remain1);
         }
-        BSTArrayHeapAllocator_Deallocate(&this->unk698);  // free the array buffer
-        this->unk698.size = 0;
+        BSTArrayHeapAllocator_Deallocate(&this->addedSearchPaths);  // free the array buffer
+        this->addedSearchPaths.size = 0;
     }
-    char* arr2 = (char*)this->unk6B8.data;  // src: GUESS (medium) second pointer array
+    char* arr2 = (char*)this->installedDlcIds.data;  // src: GUESS (medium) second pointer array
     if (arr2) {
-        unsigned int count2 = this->unk6B8.size;  // src: GUESS (medium) element count
+        unsigned int count2 = this->installedDlcIds.size;  // src: GUESS (medium) element count
         if (count2) {
             unsigned int remain2 = count2;  // src: GUESS (medium) loop counter
             do {
@@ -82,8 +82,8 @@ long long BSGameDataSystemUtility::PreReleaseAndRelease() {
                 --remain2;
             } while (remain2);
         }
-        BSTArrayHeapAllocator_Deallocate(&this->unk6B8);  // free the array buffer
-        this->unk6B8.size = 0;
+        BSTArrayHeapAllocator_Deallocate(&this->installedDlcIds);  // free the array buffer
+        this->installedDlcIds.size = 0;
     }
     this->vf2();  // post-release virtual hook
     return sub_14159a6c0();
@@ -107,8 +107,8 @@ void BSGameDataSystemUtility::ProcessGuarded() {
 void BSGameDataSystemUtility::AddUniqueFixedString(const char* name /* src: GUESS (medium) */) {
     SKD_FN(141599da0);
     FixedStrGuard str(name);  // src: GUESS (medium)
-    char*** strArray = (char***)&this->unk6B8;  // src: GUESS (medium)
-    unsigned int count = this->unk6B8.size;  // src: GUESS (medium)
+    char*** strArray = (char***)&this->installedDlcIds;  // src: GUESS (medium)
+    unsigned int count = this->installedDlcIds.size;  // src: GUESS (medium)
     char** iter = count ? *strArray : nullptr;  // src: GUESS (medium)
     for (;;) {
         char** iterEnd = count ? (*strArray + count) : nullptr;  // src: GUESS (medium)
@@ -122,12 +122,12 @@ void BSGameDataSystemUtility::AddUniqueFixedString(const char* name /* src: GUES
     unsigned int index;  // src: GUESS (medium)
     {
         IAllocatorFunctor allocator(vtbl_1417e16e8, strArray);  // src: GUESS (medium)
-        index = BSTArrayBase_AddUninitialized(&this->unk6B8.size, &allocator, this->unk6B8.capacity, 8u);
+        index = BSTArrayBase_AddUninitialized(&this->installedDlcIds.size, &allocator, this->installedDlcIds.capacity, 8u);
     }
     if (index != 0xFFFFFFFFu)
         BSFixedString_ctor_b1040(&(*strArray)[index], &str.data);
 
-    void (*callback)(const char*) = *(void (**)(const char*))(&this->unk6D0);  // src: GUESS (medium)
+    void (*callback)(const char*) = *(void (**)(const char*))(&this->dlcAddedCallback);  // src: GUESS (medium)
     if (callback)
         callback(name);
 }
@@ -164,9 +164,9 @@ void BSGameDataSystemUtility::ReleaseOwnedArrays() {
     SKD_FN(141599b80);
     this->vf3();
 
-    char* cursor = (char*)this->unk698.data;
+    char* cursor = (char*)this->addedSearchPaths.data;
     if (cursor) {
-        unsigned size = this->unk698.size;
+        unsigned size = this->addedSearchPaths.size;
         if (size) {
             u64 remaining = size;
             do {
@@ -175,13 +175,13 @@ void BSGameDataSystemUtility::ReleaseOwnedArrays() {
                 --remaining;
             } while (remaining);
         }
-        BSTArrayHeapAllocator_Deallocate(&this->unk698);
-        this->unk698.size = 0;
+        BSTArrayHeapAllocator_Deallocate(&this->addedSearchPaths);
+        this->addedSearchPaths.size = 0;
     }
 
-    char* srcCursor = (char*)this->unk6B8.data;
+    char* srcCursor = (char*)this->installedDlcIds.data;
     if (srcCursor) {
-        unsigned size = this->unk6B8.size;
+        unsigned size = this->installedDlcIds.size;
         if (size) {
             u64 remaining = size;
             do {
@@ -190,7 +190,7 @@ void BSGameDataSystemUtility::ReleaseOwnedArrays() {
                 --remaining;
             } while (remaining);
         }
-        BSTArrayHeapAllocator_Deallocate(&this->unk6B8);
-        this->unk6B8.size = 0;
+        BSTArrayHeapAllocator_Deallocate(&this->installedDlcIds);
+        this->installedDlcIds.size = 0;
     }
 }

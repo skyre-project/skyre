@@ -4,5 +4,5 @@
 #include <intrin.h>
 
 extern "C" void sub_140fc5440(IOManager* self) {
-    _InterlockedIncrement(reinterpret_cast<volatile long*>((char*)&self->unk30));
+    _InterlockedIncrement(reinterpret_cast<volatile long*>((char*)&self->mapEntryCount));
 }

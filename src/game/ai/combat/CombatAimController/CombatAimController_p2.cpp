@@ -346,9 +346,9 @@ bool CombatAimController::GetLastSeenTargetLocation(uint32_t* outPos /* src: GUE
         DetectionState* attackerRec = ((Actor*)targetRef.ptr)->RequestDetectionState((Actor*)aimRef.ptr, 3);  // src: GUESS (medium)
         if (attackerRec) {
             if ((AITimer_fTimer - attackerRec->last360LOSTimeStamp) < fCombatAimLastSeenLocationTimeLimit) {
-                outPos[0] = *(uint32_t*)&attackerRec->unk1C.x;
-                outPos[1] = *(uint32_t*)&attackerRec->unk1C.y;
-                outPos[2] = *(uint32_t*)&attackerRec->unk1C.z;
+                outPos[0] = *(uint32_t*)&attackerRec->lastSeenLocation.x;
+                outPos[1] = *(uint32_t*)&attackerRec->lastSeenLocation.y;
+                outPos[2] = *(uint32_t*)&attackerRec->lastSeenLocation.z;
                 found = true;
             }
         }

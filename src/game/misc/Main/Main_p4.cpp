@@ -863,9 +863,9 @@ bool Main::Init_140652ab0() {
     if (FileFinder_pFinder) FileFinder_AddPath(FileFinder_pFinder, "DATA");
     BSWin32SystemUtility_func();
     BSGameDataSystemUtility* ini = (BSGameDataSystemUtility*)sub_1415999d0();  // src: GUESS (medium) INI collection
-    unsigned na = ini->unk698.size;  // src: GUESS (medium) entry count
+    unsigned na = ini->addedSearchPaths.size;  // src: GUESS (medium) entry count
     if (na) {
-        const char** a = (const char**)ini->unk698.data;  // src: GUESS (low) entry array
+        const char** a = (const char**)ini->addedSearchPaths.data;  // src: GUESS (low) entry array
         for (const char** end = a + na; a != end; ++a)  // src: GUESS (low) end pointer
             if (FileFinder_pFinder) FileFinder_AddPath(FileFinder_pFinder, *a);
     }

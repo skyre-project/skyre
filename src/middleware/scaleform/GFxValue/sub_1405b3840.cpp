@@ -210,7 +210,7 @@ extern "C" unsigned char sub_1405b3840(void* a1) {
             if (!file) {
                 PathStr path;
                 BSWin32GameDataSystemUtility* root = (BSWin32GameDataSystemUtility*)sub_1415999d0();
-                BSString_Format_c9390(path.buf, "%sdata/", (char*)&root->unk454);
+                BSString_Format_c9390(path.buf, "%sdata/", (char*)&root->gamePath);
                 const char* dir = path.ptr ? path.ptr : &str_Empty_19;
                 file = (Struct_1405b3840_file*)new ArchiveStream(dir, *it);
                 if (file->unk38)

@@ -86,5 +86,5 @@ static_assert(offsetof(BSImagespaceShaderReflectionsDebugSpecMask, psConstantNam
 static_assert(offsetof(BSImagespaceShaderReflectionsDebugSpecMask, samplerNames) == 0x168, "BSImagespaceShaderReflectionsDebugSpecMask layout");
 static_assert(offsetof(BSImagespaceShaderReflectionsDebugSpecMask, uavNames) == 0x180, "BSImagespaceShaderReflectionsDebugSpecMask layout");
 static_assert(offsetof(BSImagespaceShaderReflectionsDebugSpecMask, computeShader) == 0x198, "BSImagespaceShaderReflectionsDebugSpecMask layout");
-static_assert(offsetof(BSImagespaceShaderReflectionsDebugSpecMask, unk1A0) == 0x1A0, "BSImagespaceShaderReflectionsDebugSpecMask layout");
+static_assert(offsetof(BSImagespaceShaderReflectionsDebugSpecMask, skipsGeometrySetup) == 0x1A0, "BSImagespaceShaderReflectionsDebugSpecMask layout");
 static_assert(offsetof(BSImagespaceShaderReflectionsDebugSpecMask, isComputeShader) == 0x1A1, "BSImagespaceShaderReflectionsDebugSpecMask layout");

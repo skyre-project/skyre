@@ -41,7 +41,7 @@ extern "C" char sub_14037fbf0(SCRIPT_PARAMETER* scriptparameter, SCRIPT_FUNCTION
         nameLength = 0;
         const char* folderName = g_pszMods;
         BSWin32GameDataSystemUtility* lazyStaticSingleton = (BSWin32GameDataSystemUtility*)sub_1415999d0();
-        BSString_Format_c9390(v13, "%s%s/%s.manifest", (const char*)&lazyStaticSingleton->unk454, folderName, buffer);
+        BSString_Format_c9390(v13, "%s%s/%s.manifest", (const char*)&lazyStaticSingleton->gamePath, folderName, buffer);
         const char* curNameChars = str_Empty_19;
         if (nameChars)
             curNameChars = nameChars;

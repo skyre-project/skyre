@@ -62,21 +62,21 @@ long long SynchronizedMap::Clear(char reallocate /* src: GUESS (low) */) {
     unsigned int* tagSlot = (unsigned int*)(((char**)tlsBase)[tlsIndex] + 0x768);  // src: GUESS (medium)
     TagScope tag(tagSlot);
     long long result = 0;
-    unsigned int* head = (unsigned int*)this->unk28;  // src: GUESS (medium)
+    unsigned int* head = (unsigned int*)this->threadSlots;  // src: GUESS (medium)
     if (head) {
         unsigned int headFlags = *head;  // src: GUESS (low)
         sub_140fc41e0(head);
         operator_delete_sized(head, 0x18);
-        this->unk28 = 0;
-        this->unk30 = 0;
+        this->threadSlots = 0;
+        this->entryCount = 0;
         unsigned int bucketIndex = 0;  // src: GUESS (medium)
         if (this->unk10) {
             Struct_140fc59f0_node* node = 0;  // src: GUESS (medium)
             unsigned long long nextNode = 0;  // src: GUESS (medium)
             do {
                 unsigned long long bucketOffset = 8ULL * bucketIndex;  // src: GUESS (low)
-                node = (Struct_140fc59f0_node*)(*(unsigned long long*)((char*)this->unk18 + bucketOffset) & ~1ULL);
-                *(unsigned long long*)((char*)this->unk18 + bucketOffset) = 0;
+                node = (Struct_140fc59f0_node*)(*(unsigned long long*)((char*)this->buckets + bucketOffset) & ~1ULL);
+                *(unsigned long long*)((char*)this->buckets + bucketOffset) = 0;
                 if (node) {
                     do {
                         nextNode = node->unk10 & ~1ULL;
@@ -106,7 +106,7 @@ long long SynchronizedMap::Clear(char reallocate /* src: GUESS (low) */) {
             if (mmAlloc) {
                 newHead = (Struct_140fc3e90*)SynchronizedMap_Initialize(mmAlloc, headFlags);
             }
-            *(void**)&this->unk28 = newHead;
+            *(void**)&this->threadSlots = newHead;
             result = (long long)newHead;
         }
     }

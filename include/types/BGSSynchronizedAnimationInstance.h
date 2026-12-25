@@ -46,16 +46,16 @@ struct BGSSynchronizedAnimationInstance {
     unsigned char _pad_C[0x4];
     clib::BSReadWriteLock characterALock;     // 10  BSReadWriteLock  // src: FO4_PDB (confidence: medium) BGSSynchronizedAnimationInstance::CharacterALock (old: lock)
     float sceneLocalTimeOffset;               // 18  // src: FO4_PDB (confidence: medium) BGSSynchronizedAnimationInstance::fSceneLocalTimeOffset (old: unk18)
-    uint32_t unk1C;                           // 1C  std::uint32_t
-    int32_t unk20;                            // 20  std::int32_t
+    uint32_t requiredCharacterCount;          // 1C  std::uint32_t  // src: GUESS (confidence: high) (debug text calls it "Needed to Update"; compared with the current actor count)
+    int32_t charactersCapacity;               // 20  std::int32_t  // src: GUESS (confidence: medium) (header of the small character array; sign bit means inline storage at 0x28)
     unsigned char _pad_24[0x4];
-    void* unk28;                              // 28
+    void* charactersData;                     // 28  // src: GUESS (confidence: medium) (heap pointer or inline storage of the character entries, picked by the flag)
     unsigned char _pad_30[0x30];
     clib::BSTArray<void> unk60;               // 60  BSTArray<void>
-    int32_t unk78;                            // 78  std::int32_t
+    int32_t characterHandlesCapacity;         // 78  std::int32_t  // src: GUESS (confidence: medium) (header of a small array of unique actor handles; AddCharacter appends to it)
     unsigned char _pad_7C[0x4];
-    void* unk80;                              // 80
-    uint32_t unk88;                           // 88  std::uint32_t
+    void* characterHandles;                   // 80  // src: GUESS (confidence: medium) (heap pointer or inline storage of handles, each resolved and released on destroy)
+    uint32_t characterHandleCount;            // 88  std::uint32_t  // src: GUESS (confidence: medium) (loop bound over the handle array; zeroed when the array is freed)
     unsigned char _pad_8C[0x4];
     uint32_t currentNumCharactersInScene;     // 90  std::uint32_t  // src: FO4_PDB (confidence: high) BGSSynchronizedAnimationInstance::uiCurrentNumCharactersInScene (old: unk90)
     uint32_t unk94;                           // 94  std::uint32_t  // src: SHAPE (gap member: 2 accesses in 1 functions, width from our code; no class evidence)
@@ -87,13 +87,13 @@ static_assert(sizeof(BGSSynchronizedAnimationInstance) == 0xA0, "BGSSynchronized
 static_assert(offsetof(BGSSynchronizedAnimationInstance, unk08) == 0x08, "BGSSynchronizedAnimationInstance layout");
 static_assert(offsetof(BGSSynchronizedAnimationInstance, characterALock) == 0x10, "BGSSynchronizedAnimationInstance layout");
 static_assert(offsetof(BGSSynchronizedAnimationInstance, sceneLocalTimeOffset) == 0x18, "BGSSynchronizedAnimationInstance layout");
-static_assert(offsetof(BGSSynchronizedAnimationInstance, unk1C) == 0x1C, "BGSSynchronizedAnimationInstance layout");
-static_assert(offsetof(BGSSynchronizedAnimationInstance, unk20) == 0x20, "BGSSynchronizedAnimationInstance layout");
-static_assert(offsetof(BGSSynchronizedAnimationInstance, unk28) == 0x28, "BGSSynchronizedAnimationInstance layout");
+static_assert(offsetof(BGSSynchronizedAnimationInstance, requiredCharacterCount) == 0x1C, "BGSSynchronizedAnimationInstance layout");
+static_assert(offsetof(BGSSynchronizedAnimationInstance, charactersCapacity) == 0x20, "BGSSynchronizedAnimationInstance layout");
+static_assert(offsetof(BGSSynchronizedAnimationInstance, charactersData) == 0x28, "BGSSynchronizedAnimationInstance layout");
 static_assert(offsetof(BGSSynchronizedAnimationInstance, unk60) == 0x60, "BGSSynchronizedAnimationInstance layout");
-static_assert(offsetof(BGSSynchronizedAnimationInstance, unk78) == 0x78, "BGSSynchronizedAnimationInstance layout");
-static_assert(offsetof(BGSSynchronizedAnimationInstance, unk80) == 0x80, "BGSSynchronizedAnimationInstance layout");
-static_assert(offsetof(BGSSynchronizedAnimationInstance, unk88) == 0x88, "BGSSynchronizedAnimationInstance layout");
+static_assert(offsetof(BGSSynchronizedAnimationInstance, characterHandlesCapacity) == 0x78, "BGSSynchronizedAnimationInstance layout");
+static_assert(offsetof(BGSSynchronizedAnimationInstance, characterHandles) == 0x80, "BGSSynchronizedAnimationInstance layout");
+static_assert(offsetof(BGSSynchronizedAnimationInstance, characterHandleCount) == 0x88, "BGSSynchronizedAnimationInstance layout");
 static_assert(offsetof(BGSSynchronizedAnimationInstance, currentNumCharactersInScene) == 0x90, "BGSSynchronizedAnimationInstance layout");
 static_assert(offsetof(BGSSynchronizedAnimationInstance, unk94) == 0x94, "BGSSynchronizedAnimationInstance layout");
 static_assert(offsetof(BGSSynchronizedAnimationInstance, unk98) == 0x98, "BGSSynchronizedAnimationInstance layout");

@@ -22,7 +22,7 @@ struct Struct_1404ea010_n {
 static_assert(sizeof(Struct_1404ea010_n) == 0x60, "Struct_1404ea010_n layout");
 }
 extern "C" void sub_1404ea010(CombatNavmeshSearchT* self) {
-    char** head = (char**)&self->unk78;  // src: GUESS (medium) 20 bucket heads
+    char** head = (char**)&self->searchQueueBuckets;  // src: GUESS (medium) 20 bucket heads
     for (unsigned i = 0; i < 0x14; ++i, ++head) {
         Struct_1404ea010_n* n = (Struct_1404ea010_n*)*head;
         if (!n)

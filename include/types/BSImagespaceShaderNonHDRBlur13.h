@@ -86,5 +86,5 @@ static_assert(offsetof(BSImagespaceShaderNonHDRBlur13, psConstantNames) == 0x150
 static_assert(offsetof(BSImagespaceShaderNonHDRBlur13, samplerNames) == 0x168, "BSImagespaceShaderNonHDRBlur13 layout");
 static_assert(offsetof(BSImagespaceShaderNonHDRBlur13, uavNames) == 0x180, "BSImagespaceShaderNonHDRBlur13 layout");
 static_assert(offsetof(BSImagespaceShaderNonHDRBlur13, computeShader) == 0x198, "BSImagespaceShaderNonHDRBlur13 layout");
-static_assert(offsetof(BSImagespaceShaderNonHDRBlur13, unk1A0) == 0x1A0, "BSImagespaceShaderNonHDRBlur13 layout");
+static_assert(offsetof(BSImagespaceShaderNonHDRBlur13, skipsGeometrySetup) == 0x1A0, "BSImagespaceShaderNonHDRBlur13 layout");
 static_assert(offsetof(BSImagespaceShaderNonHDRBlur13, isComputeShader) == 0x1A1, "BSImagespaceShaderNonHDRBlur13 layout");

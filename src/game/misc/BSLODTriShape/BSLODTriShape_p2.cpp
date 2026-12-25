@@ -34,8 +34,8 @@ __int64 BSLODTriShape::CopyMembers(BSLODTriShape* dest /* src: GUESS (medium) */
     dest->unk138 = this->unk138;
     dest->unk13C = this->unk13C;
     dest->unk140 = this->unk140;
-    unsigned char value = this->unk108;  // src: GUESS (medium)
-    dest->unk108 = value;
+    unsigned char value = this->lodMode;  // src: GUESS (medium)
+    dest->lodMode = value;
     return value;  // src: GUESS (low)
 }
 
@@ -43,7 +43,7 @@ __int64 BSLODTriShape::CopyMembers(BSLODTriShape* dest /* src: GUESS (medium) */
 // sub_140f1b570: if (byte[+0x108] & 0x80) sum dwords at +0x13c/+0x138 (count = byte&0x7F), return 3*sum; else 0.
 int BSLODTriShape::GetStartIndex() {
     SKD_FN(140f1b570);
-    unsigned flags = this->unk108;  // src: GUESS (medium)
+    unsigned flags = this->lodMode;  // src: GUESS (medium)
     int result = 0;  // src: GUESS (medium)
     if (flags & 0x80) {
         unsigned segmentCount = flags & 0x7F;  // src: GUESS (medium)
@@ -81,7 +81,7 @@ BSLODTriShape* BSLODTriShape::CreateObject() {
     if (p) {
         p->Construct_140f183f0();
         *(void**)p = BSLODTriShape_vftable;  // vtable pointer store
-        p->unk108 = 3;
+        p->lodMode = 3;
         return p;
     }
     return nullptr;

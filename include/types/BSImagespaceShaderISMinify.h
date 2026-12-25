@@ -86,5 +86,5 @@ static_assert(offsetof(BSImagespaceShaderISMinify, psConstantNames) == 0x150, "B
 static_assert(offsetof(BSImagespaceShaderISMinify, samplerNames) == 0x168, "BSImagespaceShaderISMinify layout");
 static_assert(offsetof(BSImagespaceShaderISMinify, uavNames) == 0x180, "BSImagespaceShaderISMinify layout");
 static_assert(offsetof(BSImagespaceShaderISMinify, computeShader) == 0x198, "BSImagespaceShaderISMinify layout");
-static_assert(offsetof(BSImagespaceShaderISMinify, unk1A0) == 0x1A0, "BSImagespaceShaderISMinify layout");
+static_assert(offsetof(BSImagespaceShaderISMinify, skipsGeometrySetup) == 0x1A0, "BSImagespaceShaderISMinify layout");
 static_assert(offsetof(BSImagespaceShaderISMinify, isComputeShader) == 0x1A1, "BSImagespaceShaderISMinify layout");

@@ -203,9 +203,9 @@ extern "C" void sub_141231980(MovementTweenerArbiter* self, Struct_141231980_in*
             Struct_141231980_ch* lis = (Struct_141231980_ch*)self->dataTracker;
             ((void (*)(char*, char*, float*))(*(const IMovementAgentDataTracker_vtbl**)lis)->TrackAgentData)((char*)lis, (char*)ch, f.X);
 
-            float R0 = *(float*)&self->unk5C[0], R1 = *(float*)&self->unk5C[4], R2 = *(float*)&self->unk5C[8];
-            float R3 = *(float*)&self->unk5C[12], R4 = *(float*)&self->unk5C[16], R5 = *(float*)&self->unk5C[20];
-            float R6 = *(float*)&self->unk5C[24], R7 = *(float*)&self->unk5C[28], R8 = *(float*)&self->unk5C[32];
+            float R0 = *(float*)&self->accumulatedInputTransform[0], R1 = *(float*)&self->accumulatedInputTransform[4], R2 = *(float*)&self->accumulatedInputTransform[8];
+            float R3 = *(float*)&self->accumulatedInputTransform[12], R4 = *(float*)&self->accumulatedInputTransform[16], R5 = *(float*)&self->accumulatedInputTransform[20];
+            float R6 = *(float*)&self->accumulatedInputTransform[24], R7 = *(float*)&self->accumulatedInputTransform[28], R8 = *(float*)&self->accumulatedInputTransform[32];
             float E0 = F((char*)e, 0), E1 = *(float*)&e->unk04, E2 = *(float*)&e->unk08, E3 = *(float*)&e->unk0C, E4 = *(float*)&e->unk10, E5 = *(float*)&e->unk14;
             float E6 = *(float*)&e->unk18, E7 = *(float*)&e->unk1C, E8 = *(float*)&e->unk20;
             float P0 = (R0 * E0 + R3 * E1) + R6 * E2;
@@ -280,10 +280,10 @@ extern "C" void sub_141231980(MovementTweenerArbiter* self, Struct_141231980_in*
         }
         float* Rm = f.Rm;
         float inv = 1.0f / *(float*)&in->unk1C;
-        self->unkCC = W2 * inv;
-        self->unkC8 = W1 * inv;
-        self->unkC4 = W0 * inv;
-        self->unkD0 = zA / *(float*)&in->unk1C;
+        self->tweenVelocityZ = W2 * inv;
+        self->tweenVelocityY = W1 * inv;
+        self->tweenVelocityX = W0 * inv;
+        self->tweenYawRate = zA / *(float*)&in->unk1C;
         float inv2 = 1.0f / *(float*)&in->unk1C;
         float N0 = ((W1 * Rm[3] + W0 * Rm[0]) + W2 * Rm[6]) * inv2;
         float N1 = ((W1 * Rm[4] + W0 * Rm[1]) + W2 * Rm[7]) * inv2;
@@ -309,9 +309,9 @@ extern "C" void sub_141231980(MovementTweenerArbiter* self, Struct_141231980_in*
         }
 
         {
-            float G0 = (Vy * *(float*)&self->unk28[12] + Vx * *(float*)&self->unk28[0]) + Vz * *(float*)&self->unk28[24];
-            float G1 = (Vy * *(float*)&self->unk28[16] + Vx * *(float*)&self->unk28[4]) + Vz * *(float*)&self->unk28[28];
-            float G2 = (Vy * *(float*)&self->unk28[20] + Vx * *(float*)&self->unk28[8]) + Vz * *(float*)&self->unk28[32];
+            float G0 = (Vy * *(float*)&self->accumulatedTweenTransform[12] + Vx * *(float*)&self->accumulatedTweenTransform[0]) + Vz * *(float*)&self->accumulatedTweenTransform[24];
+            float G1 = (Vy * *(float*)&self->accumulatedTweenTransform[16] + Vx * *(float*)&self->accumulatedTweenTransform[4]) + Vz * *(float*)&self->accumulatedTweenTransform[28];
+            float G2 = (Vy * *(float*)&self->accumulatedTweenTransform[20] + Vx * *(float*)&self->accumulatedTweenTransform[8]) + Vz * *(float*)&self->accumulatedTweenTransform[32];
             float H0 = N0 + G0;
             float H1 = N1 + G1;
             float H2 = G2 + N2;
@@ -365,7 +365,7 @@ extern "C" void sub_141231980(MovementTweenerArbiter* self, Struct_141231980_in*
             f.Z[10] = Vy * s;
             f.Z[11] = Vz * s;
             MovementUtils_ComputeRotationFromEulerAngles(rz, rx, ry, f.Z);
-            copyXf((char*)&self->unk5C[0], NiTransform_times((float*)&self->unk5C[0], f.tmp, f.Z));
+            copyXf((char*)&self->accumulatedInputTransform[0], NiTransform_times((float*)&self->accumulatedInputTransform[0], f.tmp, f.Z));
         }
         if (fabsm(W0 - gf(NiPoint3_ZERO)) >= tiny || fabsm(W1 - gf(g_HighProcessData_ctor_float)) >= tiny ||
             fabsm(W2 - gf(g_HighProcessData_ctor_float_2)) >= tiny || rotDiffers(f.Rm)) {
@@ -374,7 +374,7 @@ extern "C" void sub_141231980(MovementTweenerArbiter* self, Struct_141231980_in*
             f.Y[10] = W1;
             f.Y[11] = W2;
             f.Y[12] = 1.0f;
-            copyXf((char*)&self->unk28[0], NiTransform_times((float*)&self->unk28[0], f.tmp, f.Y));
+            copyXf((char*)&self->accumulatedTweenTransform[0], NiTransform_times((float*)&self->accumulatedTweenTransform[0], f.tmp, f.Y));
         }
     } else {
         *(unsigned int*)&out->unk0C = in->unk0C;

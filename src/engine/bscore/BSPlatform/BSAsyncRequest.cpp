@@ -296,7 +296,7 @@ extern "C" long long bnet_AsyncOperationProxy_Cancel(void* p);  // 1412ed610
 BSAsyncRequest* BSAsyncRequest::DeletingDtor_BNetResult_UInt64_ContentIdResolution(int flags /* src: GUESS (medium) */) {
     SKD_FN(141282840);
     Struct_141282840_subobj* subobj = (Struct_141282840_subobj*)((Struct_141282840_this*)this)->unk48;  // src: GUESS (medium) (base for the +0x80 slot's this-comparison)
-    char* held = (char*)this->unk80;  // src: GUESS (medium) (object released via vtable)
+    char* held = (char*)this->callbackImpl;  // src: GUESS (medium) (object released via vtable)
     if (held) {
         (*(void (**)(void*, bool))(*(char**)held + 0x20))(held, held != (char*)subobj);
         subobj->unk38 = 0;
@@ -312,7 +312,7 @@ BSAsyncRequest* BSAsyncRequest::DeletingDtor_BNetResult_UInt64_ContentIdResoluti
 BSAsyncRequest* BSAsyncRequest::DeletingDtor_BNetResult_UInt64_BSUserContent_BSTArrayHeapAllocator(char freeFlag /* src: GUESS (medium) */) {
     SKD_FN(1412828b0);
     Struct_1412828b0_embedded* embedded = (Struct_1412828b0_embedded*)((Struct_141282840_this*)this)->unk48;  // src: GUESS (low) embedded subobject at +0x48
-    void* held = this->unk80;  // src: GUESS (medium) object at +0x80
+    void* held = this->callbackImpl;  // src: GUESS (medium) object at +0x80
     if (held) {
         bool notEmbedded = held != (void*)embedded;  // src: GUESS (medium) true when not the inline member
         (*(void (**)(void*, bool))(*(char**)held + 0x20))(held, notEmbedded);
@@ -347,7 +347,7 @@ BSAsyncRequest* BSAsyncRequest::DeletingDtor_BNetResult_UInt64_BSContentId(char 
     SKD_FN(141282990);
     BSAsyncRequest* self = this;
     Struct_141282990_subobj* subobj = (Struct_141282990_subobj*)&(*(unsigned char(*)[56])(&self->unk48));  // src: GUESS (low) embedded subobject at +0x48
-    char* child = (char*)self->unk80;  // src: GUESS (medium) pointer at +0x80, called through vtable
+    char* child = (char*)self->callbackImpl;  // src: GUESS (medium) pointer at +0x80, called through vtable
     if (child) {
         ((void (*)(void*, bool))(*(StdFunctionImpl_vtbl**)child)->DeleteThis)(child, child != (char*)subobj);
         subobj->unk38 = 0;
@@ -361,7 +361,7 @@ BSAsyncRequest* BSAsyncRequest::DeletingDtor_BNetResult_UInt64_BSContentId(char 
 // sub_141283590  name: BSPlatform::~BSPlatform  // src: GUESS (confidence: medium) (tears down base at +8, then virtual-deletes the owned object at +0x48 block and nulls it)
 long long BSAsyncRequest::Destruct_141283590() {
     SKD_FN(141283590);
-    long long ret = bnet_AsyncOperationProxy_Cancel(&this->unk08[0]);  // src: GUESS (medium) (return of base teardown)
+    long long ret = bnet_AsyncOperationProxy_Cancel(&this->operationProxy[0]);  // src: GUESS (medium) (return of base teardown)
     Struct_141283590_slot* slot = (Struct_141283590_slot*)((Struct_141282840_this*)this)->unk48;  // src: GUESS (low) (embedded sub-block at +0x48)
     char* obj = slot->unk38;  // src: GUESS (low) (object stored at +0x38 of the block)
     if (obj) {
@@ -375,7 +375,7 @@ long long BSAsyncRequest::Destruct_141283590() {
 // sub_1412835d0: call sub_1412ed610 on a1+8, then release the object at a1+0x48+0x38 via vtable slot +0x20 and null the slot.
 long long BSAsyncRequest::sub_1412835d0() {
     SKD_FN(1412835d0);
-    long long ret = bnet_AsyncOperationProxy_Cancel(&this->unk08[0]);  // src: GUESS (medium)
+    long long ret = bnet_AsyncOperationProxy_Cancel(&this->operationProxy[0]);  // src: GUESS (medium)
     Struct_1412835d0_holder* holder = (Struct_1412835d0_holder*)((Struct_141282840_this*)this)->unk48;  // src: GUESS (low)
     void* obj = holder->unk38;  // src: GUESS (medium)
     if (obj) {
@@ -390,7 +390,7 @@ long long BSAsyncRequest::sub_1412835d0() {
 long long BSAsyncRequest::ReleaseOwnedHandler() {
     SKD_FN(141283610);
     Struct_141283610_fields* fields = (Struct_141283610_fields*)((Struct_141282840_this*)this)->unk48;  // src: GUESS (low)
-    long long status = bnet_AsyncOperationProxy_Cancel(&this->unk08[0]);  // src: GUESS (low)
+    long long status = bnet_AsyncOperationProxy_Cancel(&this->operationProxy[0]);  // src: GUESS (low)
     void* handler = fields->unk38;  // src: GUESS (medium)
     if (handler) {
         // virtual slot 0x20 of handler; the flag is whether handler is not the embedded field block
@@ -404,7 +404,7 @@ long long BSAsyncRequest::ReleaseOwnedHandler() {
 // sub_141283650: release helper at this+0x48 (drops the owned object at +0x38 via vcall +0x20, then clears it)
 void BSAsyncRequest::sub_141283650() {
     SKD_FN(141283650);
-    bnet_AsyncOperationProxy_Cancel(&this->unk08[0]);
+    bnet_AsyncOperationProxy_Cancel(&this->operationProxy[0]);
     Struct_141283650_holder* holder = (Struct_141283650_holder*)((Struct_141282840_this*)this)->unk48;  // src: GUESS (medium) (sub-object at +0x48, owns +0x38 slot)
     void* owned = holder->unk38;  // src: GUESS (medium) (object held in holder's +0x38 slot)
     if (owned) {
@@ -419,7 +419,7 @@ void BSAsyncRequest::sub_141283650() {
 BSAsyncRequest* BSAsyncRequest::DeletingDtor_BNetResult_UInt64_BNetStreamStatus(char flags /* src: GUESS (low) */) {
     SKD_FN(141294350);
     Struct_141294350_subobj* subobj = (Struct_141294350_subobj*)((Struct_141282840_this*)this)->unk48;  // src: GUESS (low)
-    void* member = this->unk80;  // src: GUESS (medium)
+    void* member = this->callbackImpl;  // src: GUESS (medium)
     if (member) {
         bool isNotSubobj = member != (void*)subobj;  // src: GUESS (medium)
         (*(void (**)(void*, bool))(*(char**)member + 0x20))(member, isNotSubobj);
@@ -435,7 +435,7 @@ BSAsyncRequest* BSAsyncRequest::DeletingDtor_BNetResult_UInt64_BNetStreamStatus(
 // sub_1412947c0: call sub_1412ed610(this+8); if this+0x48 has a non-null member at +0x38, virtual-call its slot 0x20 with (obj, obj!=this+0x48) and null the slot.
 long long BSAsyncRequest::sub_1412947c0() {
     SKD_FN(1412947c0);
-    long long result = bnet_AsyncOperationProxy_Cancel(&this->unk08[0]);  // src: GUESS (low)
+    long long result = bnet_AsyncOperationProxy_Cancel(&this->operationProxy[0]);  // src: GUESS (low)
     Struct_1412947c0_slot48* slot48 = (Struct_1412947c0_slot48*)((Struct_141282840_this*)this)->unk48;  // src: GUESS (medium)
     void* obj = slot48->unk38;  // src: GUESS (medium)
     if (obj) {
@@ -452,12 +452,12 @@ BSAsyncRequest* BSAsyncRequest::DeletingDtor_BNetResult_unsigned__int64(char fla
     SKD_FN(14129a140);
     // Address of the object's inline slot at +0x48; the owned pointer is compared against it.
     const char* inlineSlot = (char*)((Struct_141282840_this*)this)->unk48;  // src: GUESS (medium)
-    char* owned = (char*)this->unk80;  // src: GUESS (medium)
+    char* owned = (char*)this->callbackImpl;  // src: GUESS (medium)
     if (owned) {
         // Tells the owned object whether it lives in the inline slot (not heap-owned).
         bool isNotInline = owned != inlineSlot;  // src: GUESS (low)
         ((void (*)(void*, bool))(*(StdFunctionImpl_vtbl**)owned)->DeleteThis)(owned, isNotInline);
-        this->unk80 = 0;
+        this->callbackImpl = 0;
     }
     ((BSPlatform__BSAsyncRequestBase*)this)->Destruct_1412b2090();
     // Bit 0 requests a sized free of the object (size 0x88).
@@ -470,7 +470,7 @@ BSAsyncRequest* BSAsyncRequest::DeletingDtor_BNetResult_unsigned__int64(char fla
 // sub_14129a820: call sub_1412ed610(this+8); if this+0x80 holds an object, virtual-call its slot 0x20 with (obj, obj!=this+0x48) and null the slot.
 __int64 BSAsyncRequest::sub_14129a820() {
     SKD_FN(14129a820);
-    __int64 result = bnet_AsyncOperationProxy_Cancel(&this->unk08[0]);  // src: GUESS (medium)
+    __int64 result = bnet_AsyncOperationProxy_Cancel(&this->operationProxy[0]);  // src: GUESS (medium)
     Struct_14129a820_slot* slot = (Struct_14129a820_slot*)((Struct_141282840_this*)this)->unk48;  // src: GUESS (medium)
     char* obj = slot->unk38;  // src: GUESS (medium)
     if (obj) {
@@ -487,7 +487,7 @@ __int64 BSAsyncRequest::sub_14129a820() {
 BSAsyncRequest* BSAsyncRequest::DeletingDtor_BNetResult_UInt64_BSEntitlement(char flags /* src: GUESS (low) */) {
     SKD_FN(1412acea0);
     Struct_1412acea0_subObj* subObj = (Struct_1412acea0_subObj*)((Struct_141282840_this*)this)->unk48;  // src: GUESS (medium)
-    char* owned = (char*)this->unk80;  // src: GUESS (medium)
+    char* owned = (char*)this->callbackImpl;  // src: GUESS (medium)
     if (owned) {
         // Release the owned member; the flag tells it whether it is embedded at subObj.
         (*(void (**)(void*, char))(*(char**)owned + 0x20))(owned, owned != (char*)subObj);
@@ -504,7 +504,7 @@ BSAsyncRequest* BSAsyncRequest::DeletingDtor_BNetResult_UInt64_BSEntitlement(cha
 BSAsyncRequest* BSAsyncRequest::DeletingDtor_BNetResult_UInt64_BSLegalDocument(char flag /* src: GUESS (medium) (tested with &1 to decide the optional free) */) {
     SKD_FN(1412acf10);
     Struct_1412acf10_subobj* subobj = (Struct_1412acf10_subobj*)((Struct_141282840_this*)this)->unk48;  // src: GUESS (medium) (this+0x48 base used for comparison and store)
-    char* held = (char*)this->unk80;  // src: GUESS (medium) (object at +0x80 with vtable)
+    char* held = (char*)this->callbackImpl;  // src: GUESS (medium) (object at +0x80 with vtable)
     if (held) {
         char differs = (held != (char*)subobj);  // src: GUESS (low) (flag passed to release slot)
         (*(void (**)(void*, char))(*(char**)held + 0x20))(held, differs);
@@ -519,11 +519,11 @@ BSAsyncRequest* BSAsyncRequest::DeletingDtor_BNetResult_UInt64_BSLegalDocument(c
 // sub_1412acf80  name: BSPlatform::BSAsyncRequest<std::function<void __cdecl(BSPlatform::BNetResult,unsigned __int64,int)> >::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of BSPlatform::BSAsyncRequestBase; 2 of 2 other sourced functions in this slot have the name)
 BSAsyncRequest* BSAsyncRequest::DeletingDtor_BNetResult_UInt64_int(char flags /* src: GUESS (medium) */) {
     SKD_FN(1412acf80);
-    char* child = (char*)this->unk80;  // src: GUESS (medium) owned sub-object at +0x80
+    char* child = (char*)this->callbackImpl;  // src: GUESS (medium) owned sub-object at +0x80
     if (child) {
         bool isNotEmbedded = child != ((char*)((Struct_141282840_this*)this)->unk48);  // src: GUESS (low) compares against inline member at +0x48
         (*(void (**)(void*, bool))(*(char**)child + 0x20))(child, isNotEmbedded);
-        this->unk80 = 0;
+        this->callbackImpl = 0;
     }
     // Base-class destructor (BSPlatform::BSAsyncRequestBase) runs before the optional delete.
     ((BSPlatform__BSAsyncRequestBase*)this)->Destruct_1412b2090();
@@ -537,7 +537,7 @@ BSAsyncRequest* BSAsyncRequest::DeletingDtor_BNetResult_UInt64_int(char flags /*
 BSAsyncRequest* BSAsyncRequest::DeletingDtor_BNetResult_UInt64_Char(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1412acff0);
     Struct_1412acff0_embedded* embedded = (Struct_1412acff0_embedded*)(((char*)this) + 0x48);  // src: GUESS (medium) inline subobject at +0x48, compared against the +0x80 pointer
-    char* owned = (char*)this->unk80;  // src: GUESS (medium) pointer slot at +0x80
+    char* owned = (char*)this->callbackImpl;  // src: GUESS (medium) pointer slot at +0x80
     if (owned) {
         bool notEmbedded = owned != (char*)embedded;  // src: GUESS (medium) tells the release call whether ptr is the embedded object
         (*(void (**)(void*, bool))(*(char**)owned + 0x20))(owned, notEmbedded);
@@ -553,7 +553,7 @@ BSAsyncRequest* BSAsyncRequest::DeletingDtor_BNetResult_UInt64_Char(unsigned int
 // sub_1412ae420: calls sub_1412ed610(this+8); if this+0x80 non-null, vcall slot 4 with (obj, obj != this+0x48), then clears it.
 long long BSAsyncRequest::sub_1412ae420() {
     SKD_FN(1412ae420);
-    long long ret = bnet_AsyncOperationProxy_Cancel(&this->unk08[0]);  // src: GUESS (high) returned to caller
+    long long ret = bnet_AsyncOperationProxy_Cancel(&this->operationProxy[0]);  // src: GUESS (high) returned to caller
     Struct_1412ae420_sentinel* sentinel = (Struct_1412ae420_sentinel*)((Struct_141282840_this*)this)->unk48;  // src: GUESS (medium) list head that obj is compared against
     void* pending = sentinel->unk38;  // src: GUESS (low) object stored at +0x80 of this
     if (pending) {
@@ -568,7 +568,7 @@ long long BSAsyncRequest::sub_1412ae420() {
 // Calls sub_1412ed610(this+8), then if the object at this+0x48 has a pending pointer at +0x38, invokes its vtbl[+0x20] with (ptr, ptr!=this+0x48) and clears the slot.
 long long BSAsyncRequest::sub_1412ae460() {
     SKD_FN(1412ae460);
-    long long ret = bnet_AsyncOperationProxy_Cancel(&this->unk08[0]);  // src: GUESS (medium)
+    long long ret = bnet_AsyncOperationProxy_Cancel(&this->operationProxy[0]);  // src: GUESS (medium)
     Struct_1412ae460_sub48* sub48 = (Struct_1412ae460_sub48*)((Struct_141282840_this*)this)->unk48;  // src: GUESS (medium)
     void* pending = sub48->unk38;  // src: GUESS (medium)
     if (pending) {
@@ -583,7 +583,7 @@ long long BSAsyncRequest::sub_1412ae460() {
 // sub_1412ae4a0: calls sub_1412ed610(this+8), then if this+0x80 is non-null invokes its vfunc+0x20(obj, obj!=this+0x48) and clears the slot.
 long long BSAsyncRequest::sub_1412ae4a0() {
     SKD_FN(1412ae4a0);
-    long long ret = bnet_AsyncOperationProxy_Cancel(&this->unk08[0]);  // src: GUESS (medium)
+    long long ret = bnet_AsyncOperationProxy_Cancel(&this->operationProxy[0]);  // src: GUESS (medium)
     Struct_1412ae4a0_slot* slot = (Struct_1412ae4a0_slot*)((Struct_141282840_this*)this)->unk48;  // src: GUESS (low)
     void* obj = slot->unk38;  // src: GUESS (medium)
     if (obj) {
@@ -598,7 +598,7 @@ long long BSAsyncRequest::sub_1412ae4a0() {
 // sub_1412ae4e0: call sub_1412ed610 on this+8, then release the object at this+0x50 via vtable slot 4 and clear it.
 long long BSAsyncRequest::sub_1412ae4e0() {
     SKD_FN(1412ae4e0);
-    long long cleanupResult = bnet_AsyncOperationProxy_Cancel(&this->unk08[0]);  // src: GUESS (low)
+    long long cleanupResult = bnet_AsyncOperationProxy_Cancel(&this->operationProxy[0]);  // src: GUESS (low)
     Struct_1412ae4e0_embedded* embedded = (Struct_1412ae4e0_embedded*)((Struct_141282840_this*)this)->unk48;  // sub-object at this+0x48, its slot at +0x38 holds the object (src: GUESS (low))
     void* obj = embedded->unk38;  // src: GUESS (medium)
     if (obj) {
@@ -630,7 +630,7 @@ BSAsyncRequest* BSAsyncRequest::DeletingDtor_BNetResult_UInt64_BSUserContentColl
 // sub_1412c9ac0: calls sub_1412ed610(this+8), then if the slot at this+0x80 is non-null, invokes its vfunc+0x20 with (obj, obj != this+0x48) and clears the slot.
 long long BSAsyncRequest::Shutdown() {
     SKD_FN(1412c9ac0);
-    long long result /* src: GUESS (low) */ = bnet_AsyncOperationProxy_Cancel(&this->unk08[0]);
+    long long result /* src: GUESS (low) */ = bnet_AsyncOperationProxy_Cancel(&this->operationProxy[0]);
     Struct_1412c9ac0_holder* holder /* src: GUESS (low) */ = (Struct_1412c9ac0_holder*)((Struct_141282840_this*)this)->unk48;
     // slot at this+0x80 holds an object whose release/detach vfunc is called below
     void* slot /* src: GUESS (medium) */ = holder->unk38;
@@ -646,7 +646,7 @@ long long BSAsyncRequest::Shutdown() {
 BSAsyncRequest* BSAsyncRequest::DeletingDtor_BNetResult_UInt64_Void(int flags /* src: GUESS (low) */) {
     SKD_FN(1412ebd80);
     Struct_1412ebd80_subobj* subobj = (Struct_1412ebd80_subobj*)((Struct_141282840_this*)this)->unk48;  // src: GUESS (medium)
-    void* handler = this->unk80;  // src: GUESS (medium)
+    void* handler = this->callbackImpl;  // src: GUESS (medium)
     unsigned char flag = flags;  // src: GUESS (medium)
     if (handler) {
         // Virtual slot 0x20: the bool says whether handler is not the embedded subobject.
@@ -663,7 +663,7 @@ BSAsyncRequest* BSAsyncRequest::DeletingDtor_BNetResult_UInt64_Void(int flags /*
 // sub_1412ec050: forwards this+8 to sub_1412ed610, then releases the object held at this+0x48+0x38 via vfunc +0x20 and clears the slot.
 long long BSAsyncRequest::Shutdown_1412ec050() {
     SKD_FN(1412ec050);
-    long long forwardResult = bnet_AsyncOperationProxy_Cancel(&this->unk08[0]);  // src: GUESS (medium)
+    long long forwardResult = bnet_AsyncOperationProxy_Cancel(&this->operationProxy[0]);  // src: GUESS (medium)
     Struct_1412ec050_slot* slot = (Struct_1412ec050_slot*)((Struct_141282840_this*)this)->unk48;  // src: GUESS (medium)
     void* held = slot->unk38;  // src: GUESS (medium)
     if (held) {
@@ -696,7 +696,7 @@ BSAsyncRequest* BSAsyncRequest::DeletingDtor_BNetResult_UInt64_BSUserContentColl
 BSAsyncRequest* BSAsyncRequest::DeletingDtor_BNetResult_UInt64_UInt64(int flags /* src: GUESS (medium) */) {
     SKD_FN(141337c70);
     Struct_141337c70_subobj* subobj = (Struct_141337c70_subobj*)((Struct_141282840_this*)this)->unk48;  // src: GUESS (low) address of embedded member block
-    void* owned = this->unk80;  // src: GUESS (medium) member released below
+    void* owned = this->callbackImpl;  // src: GUESS (medium) member released below
     if (owned) {
         (*(void (**)(void*, bool))(*(char**)owned + 0x20))(owned, (char*)owned != (char*)subobj);
         subobj->unk38 = 0;  // clear slot after release
@@ -712,7 +712,7 @@ BSAsyncRequest* BSAsyncRequest::DeletingDtor_BNetResult_UInt64_UInt64(int flags 
 BSAsyncRequest* BSAsyncRequest::DeletingDtor_BNetResult_UInt64_BSUserContent(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(141337ce0);
     Struct_141337ce0_heldSlot* heldSlot = (Struct_141337ce0_heldSlot*)((Struct_141282840_this*)this)->unk48;  // src: GUESS (medium) address of the slot that owns the held object
-    char* held = (char*)this->unk80;  // src: GUESS (medium) object released via vtbl slot 0x20
+    char* held = (char*)this->callbackImpl;  // src: GUESS (medium) object released via vtbl slot 0x20
     char freeFlag = flags;  // src: GUESS (low) bit 0 requests freeing this
     if (held) {
         // Slot 0x20 releases the held object; the flag tells it whether it is the inline slot.
@@ -729,7 +729,7 @@ BSAsyncRequest* BSAsyncRequest::DeletingDtor_BNetResult_UInt64_BSUserContent(uns
 // sub_141338ea0: calls sub_1412ed610(this+8); if this+0x80 is set, calls its vfunc+0x20 with (obj, obj!=this+0x48) and clears the slot.
 void BSAsyncRequest::ReleaseOwnedHandler_141338ea0() {
     SKD_FN(141338ea0);
-    bnet_AsyncOperationProxy_Cancel(&this->unk08[0]);
+    bnet_AsyncOperationProxy_Cancel(&this->operationProxy[0]);
     Struct_141338ea0_inner* inner = (Struct_141338ea0_inner*)((Struct_141282840_this*)this)->unk48;  // src: GUESS (low)
     void* handler = inner->unk38;  // src: GUESS (low)
     if (handler) {
@@ -758,7 +758,7 @@ void BSAsyncRequest::Shutdown_141338ee0() {
 // sub_141338f20: calls sub_1412ed610(this+8), then if member at this+0x80 is non-null invokes its vfunc[+0x20](obj, obj!=this+0x48) and nulls the slot.
 void BSAsyncRequest::Destruct_141338f20() {
     SKD_FN(141338f20);
-    bnet_AsyncOperationProxy_Cancel(&this->unk08[0]);
+    bnet_AsyncOperationProxy_Cancel(&this->operationProxy[0]);
     Struct_141338f20_subBase* subBase = (Struct_141338f20_subBase*)((Struct_141282840_this*)this)->unk48;  // src: GUESS (low) base of an embedded sub-object at +0x48
     char* child = subBase->unk38;  // src: GUESS (medium) pointer stored at +0x80 of this
     if (child) {

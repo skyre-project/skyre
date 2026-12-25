@@ -1096,7 +1096,7 @@ void MenuTopicManager::UpdateDialogueQueue(bool skipSort /* src: GUESS (low) */,
                 ListNode* first = (ListNode*)this->dialogueList;  // src: GUESS (medium)
                 *(ListNode**)&this->selectedResponseNode = first;
                 node = first;
-                if (this->unkB7 && first) {
+                if (this->skipFirstDialogue && first) {
                     node = first->next;
                     *(ListNode**)&this->selectedResponseNode = node;
                 }
@@ -1250,7 +1250,7 @@ __forceinline void TakeSelectedLine(MenuTopicManager* self, TESObjectREFR* speak
 // Selects the first line the player can say himself.
 __forceinline void SelectFirstLine(MenuTopicManager* self) {
     Selected(self) = Lines(self);
-    if (self->unkB7 && Selected(self))
+    if (self->skipFirstDialogue && Selected(self))
         Selected(self) = Selected(self)->next;
     while (const DialogueLine* line = SelectedLine(self)) {
         if (!line->parentTopic || ((const TopicSubtype*)g_BGSTopicSubtypeUnion_GetTopicInfo_pTopicSubtype)[line->parentTopic->data.subtype].type != kCommandDialogue)
@@ -1289,11 +1289,11 @@ __forceinline void Advance(MenuTopicManager* self, TESObjectREFR* speaker) {
     if (g_MenuTopicManager_flag_3)
         TakeSelectedLine(self, speaker);
     const DialogueLine* line = LastSelected(self);
-    if (!line || self->unkB8) {
-        if (self->unkB8 && !g_MenuTopicManager_flag_2) {
+    if (!line || self->topicListPending) {
+        if (self->topicListPending && !g_MenuTopicManager_flag_2) {
             ShowTopics(self);
         } else {
-            self->unkB8 = true;
+            self->topicListPending = true;
             self->sub_1405f0820();
         }
         return;
@@ -1324,9 +1324,9 @@ void MenuTopicManager::AdvanceDialogue() {
     BSPointerHandleManagerInterface_GetSmartPointer(&this->speaker, (Struct_14017be10*)&speaker.p);
     if (speaker.p)
         Advance(this, (TESObjectREFR*)speaker.p);
-    this->unkB8 = false;
+    this->topicListPending = false;
     this->waitingToAdvance = false;
-    this->unkB6 = false;
+    this->advanceRequested = false;
     this->canSkip = true;
 }
 
@@ -1425,15 +1425,15 @@ void MenuTopicManager::sub_1405f0820() {
         if ((ownerBase && ((ownerBase->unk3C >> 6) & 1)) || (self->lastSelectedDialogue && self->lastSelectedDialogue->topicRecord && self->lastSelectedDialogue->topicRecord->unk08)) {
             if (refObj && ((refTarget && Actor_IsTalking((char*)refTarget)) || (ExtraDataList_GetExtraDataByType((char*)&refObj->extraList) && !((Struct_1402e6e50*)(ExtraDataList_GetExtraDataByType((char*)&refObj->extraList)))->unk18))) {
                 ((void (*)(char*))(*(const Actor_vtbl**)refObj)->StopCurrentDialogue)((char*)refObj);
-                *(short*)&self->unkB8 = 0;
+                *(short*)&self->topicListPending = 0;
             } else {
-                self->unkB6 = 1;
-                *(short*)&self->unkB8 = 0;
+                self->advanceRequested = 1;
+                *(short*)&self->topicListPending = 0;
             }
-        } else if (self->unkB8) {
-            if (!self->unkB9) {
+        } else if (self->topicListPending) {
+            if (!self->skipNextVoiceAdvance) {
                 if (refObj && (!refTarget || Actor_IsTalking((char*)refTarget)))
-                    self->unkB9 = 1;
+                    self->skipNextVoiceAdvance = 1;
                 MenuTopicManager_LoadNextTopicList(self);
                 sub_14098e4e0(self->rootTopicInfo != nullptr);
                 SendDialogueMenuUpdate();
@@ -1442,10 +1442,10 @@ void MenuTopicManager::sub_1405f0820() {
             self->shutMenu = 1;
             self->rootTopicInfo = 0;
         } else {
-            self->unkB8 = 1;
+            self->topicListPending = 1;
             self->waitingToAdvance = 1;
             ::sub_1405efdf0((char*)self, 0);
-            self->unkB9 = 1;
+            self->skipNextVoiceAdvance = 1;
         }
     }
 }
@@ -1493,7 +1493,7 @@ long long MenuTopicManager::SetTargetFromHandle(TESTopic* other /* src: GUESS (l
                 Struct_1405f1110* firstNode = (Struct_1405f1110*)this->dialogueList;  // src: GUESS (medium) (first node of the list)
                 *listHeadSlot = firstNode;
                 Struct_1405f1110* cursor = firstNode;  // src: GUESS (medium) (list iteration cursor)
-                if (*(unsigned char*)&this->unkB7 && firstNode) {
+                if (*(unsigned char*)&this->skipFirstDialogue && firstNode) {
                     cursor = firstNode->unk08;
                     *listHeadSlot = cursor;
                 }
@@ -1824,7 +1824,7 @@ bool MenuTopicManager::GoToTopic(int steps /* src: GUESS (medium) */) {
     SKD_FN(1405ee6d0);
     int i = 0;  // src: GUESS (medium)
     Struct_1405ee6d0* node = (Struct_1405ee6d0*)this->dialogueList;  // src: GUESS (medium)
-    if (this->unkB7)
+    if (this->skipFirstDialogue)
         node = node->unk08;
     if (!node)
         return false;
@@ -1864,7 +1864,7 @@ void MenuTopicManager::UpdateSpeaker() {
     Struct_1405f0730_runObj* runObj = (Struct_1405f0730_runObj*)resultObj;  // src: GUESS (low) same object, kept for release
     g.p = (char*)runObj;
     // Skip path advances speaker state; otherwise notify via the result object when not skipping.
-    if (this->unkB6 && this->canSkip) {
+    if (this->advanceRequested && this->canSkip) {
         MenuTopicManager_AdvanceDialogue(this);
     } else if (resultObj) {
         if (!this->canSkip) {
@@ -1955,7 +1955,7 @@ start:
     TESObjectREFR_Speak(s, topic);
     reset = true;
 lookat:
-    if ((*(char*)&this->unkB9)) {
+    if ((*(char*)&this->skipNextVoiceAdvance)) {
         TESObjectREFR_SetSayToTopic((char*)s, 0);
         TESObjectREFR_SetSayToTopicInfo((char*)s, 0);
     }
@@ -2018,7 +2018,7 @@ bool MenuTopicManager::ResetSelectedResponse(bool skip) {
     SKD_FN(1405ee620);
     Node_1405ee620* cur = (Node_1405ee620*)this->dialogueList;
     *(Node_1405ee620**)&this->selectedResponseNode = cur;
-    if (this->unkB7 != 0 && cur) {
+    if (this->skipFirstDialogue != 0 && cur) {
         cur = cur->next;
         *(Node_1405ee620**)&this->selectedResponseNode = cur;
     }

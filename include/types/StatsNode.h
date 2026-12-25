@@ -55,13 +55,13 @@ struct StatsNode : public SimpleAnimationGraphManagerHolder {
     void* __vftable_BSTEventSink_;            // 18
     uint32_t _refCount;                       // 20  mutable volatile std::uint32_t
     uint32_t unk24;                           // 24  std::uint32_t
-    clib::BSTArray<BSIntrusiveRefCounted*> unk28; // 28  BSTArray<BSTSmartPointer<BSIntrusiveRefCounted>>
-    uint32_t unk40;                           // 40  std::uint32_t
+    clib::BSTArray<BSIntrusiveRefCounted*> linkLines; // 28  BSTArray<BSTSmartPointer<BSIntrusiveRefCounted>>  // src: GUESS (confidence: medium) (perk link line objects appended when the star node is built)
+    uint32_t nodeType;                        // 40  std::uint32_t  // src: GUESS (confidence: medium) (constructor argument, 0 gets the star animation graph and is selectable)
     uint32_t actorValue;                      // 44  std::uint32_t  // src: GUESS (confidence: high) +0x44 (old: unk44)
-    int32_t unk48;                            // 48  std::int32_t
+    int32_t perkNodeIndex;                    // 48  std::int32_t  // src: GUESS (confidence: high) (looked up in the actor value's perk tree to find this node's perk)
     unsigned char _pad_4C[0x4];
-    NiNode* unk50;                            // 50  (retail code: NiNode)
-    void* unk58;                              // 58
+    NiNode* node3D;                           // 50  (retail code: NiNode)  // src: GUESS (confidence: high) (the 3D node of the star, positioned on build and used as animation target)
+    void* parentNode;                         // 58  // src: GUESS (confidence: medium) (Update attaches the 3D node to it through the attach child slot)
     int8_t unk60;                             // 60  std::int8_t
     unsigned char _pad_61[0x7];
 
@@ -84,10 +84,10 @@ static_assert(offsetof(StatsNode, loadingTask) == 0x10, "StatsNode layout");
 static_assert(offsetof(StatsNode, __vftable_BSTEventSink_) == 0x18, "StatsNode layout");
 static_assert(offsetof(StatsNode, _refCount) == 0x20, "StatsNode layout");
 static_assert(offsetof(StatsNode, unk24) == 0x24, "StatsNode layout");
-static_assert(offsetof(StatsNode, unk28) == 0x28, "StatsNode layout");
-static_assert(offsetof(StatsNode, unk40) == 0x40, "StatsNode layout");
+static_assert(offsetof(StatsNode, linkLines) == 0x28, "StatsNode layout");
+static_assert(offsetof(StatsNode, nodeType) == 0x40, "StatsNode layout");
 static_assert(offsetof(StatsNode, actorValue) == 0x44, "StatsNode layout");
-static_assert(offsetof(StatsNode, unk48) == 0x48, "StatsNode layout");
-static_assert(offsetof(StatsNode, unk50) == 0x50, "StatsNode layout");
-static_assert(offsetof(StatsNode, unk58) == 0x58, "StatsNode layout");
+static_assert(offsetof(StatsNode, perkNodeIndex) == 0x48, "StatsNode layout");
+static_assert(offsetof(StatsNode, node3D) == 0x50, "StatsNode layout");
+static_assert(offsetof(StatsNode, parentNode) == 0x58, "StatsNode layout");
 static_assert(offsetof(StatsNode, unk60) == 0x60, "StatsNode layout");

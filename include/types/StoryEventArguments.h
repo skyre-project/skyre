@@ -27,15 +27,15 @@ struct StoryEventArguments {
 
     // flat union member was: const StoryEventArguments_vtbl* vtbl;         // classhdr: vtable access
 
-    uint32_t unk08;                           // 08  std::uint32_t
-    uint32_t unk0C;                           // 0C  std::uint32_t
-    uint32_t unk10;                           // 10  std::uint32_t
-    uint32_t unk14;                           // 14  std::uint32_t
+    uint32_t firstArgMemberId;                // 08  std::uint32_t  // src: GUESS (confidence: medium) (constructor looks up key1; selects the event member for argument one)
+    uint32_t secondArgMemberId;               // 0C  std::uint32_t  // src: GUESS (confidence: medium) (constructor looks up key2; selects the event member for argument two)
+    uint32_t thirdArgMemberId;                // 10  std::uint32_t  // src: GUESS (confidence: medium) (constructor looks up key3; selects the event member for argument three)
+    uint32_t fourthArgMemberId;               // 14  std::uint32_t  // src: GUESS (confidence: medium) (constructor looks up key4; selects the event member for argument four)
     void* unk18;                              // 18
     void* unk20;                              // 20
     uint32_t unk28;                           // 28  std::uint32_t
     unsigned char _pad_2C[0x4];
-    uint32_t unk30;                           // 30  std::uint32_t
+    uint32_t argumentCount;                   // 30  std::uint32_t  // src: GUESS (confidence: medium) (constructor sets 4; sizes the script argument array and gates each slot)
     unsigned char _pad_34[0x4];
 
     // ---- class methods (classhdr.py) ----
@@ -85,11 +85,11 @@ struct StoryEventArguments {
 };
 
 static_assert(sizeof(StoryEventArguments) == 0x38, "StoryEventArguments layout");
-static_assert(offsetof(StoryEventArguments, unk08) == 0x08, "StoryEventArguments layout");
-static_assert(offsetof(StoryEventArguments, unk0C) == 0x0C, "StoryEventArguments layout");
-static_assert(offsetof(StoryEventArguments, unk10) == 0x10, "StoryEventArguments layout");
-static_assert(offsetof(StoryEventArguments, unk14) == 0x14, "StoryEventArguments layout");
+static_assert(offsetof(StoryEventArguments, firstArgMemberId) == 0x08, "StoryEventArguments layout");
+static_assert(offsetof(StoryEventArguments, secondArgMemberId) == 0x0C, "StoryEventArguments layout");
+static_assert(offsetof(StoryEventArguments, thirdArgMemberId) == 0x10, "StoryEventArguments layout");
+static_assert(offsetof(StoryEventArguments, fourthArgMemberId) == 0x14, "StoryEventArguments layout");
 static_assert(offsetof(StoryEventArguments, unk18) == 0x18, "StoryEventArguments layout");
 static_assert(offsetof(StoryEventArguments, unk20) == 0x20, "StoryEventArguments layout");
 static_assert(offsetof(StoryEventArguments, unk28) == 0x28, "StoryEventArguments layout");
-static_assert(offsetof(StoryEventArguments, unk30) == 0x30, "StoryEventArguments layout");
+static_assert(offsetof(StoryEventArguments, argumentCount) == 0x30, "StoryEventArguments layout");

@@ -577,10 +577,10 @@ void** BGSSynchronizedAnimationInstance::Destruct() {
     SKD_FN(14054cfb0);
     try {
         (*(void**)this) = BGSSynchronizedAnimationInstance_vftable;
-        for (unsigned i = 0; i < this->unk88; ++i) {
-            char* arr = (char*)&this->unk80;  // src: GUESS (low)
-            if (this->unk78 >= 0)
-                arr = (char*)this->unk80;
+        for (unsigned i = 0; i < this->characterHandleCount; ++i) {
+            char* arr = (char*)&this->characterHandles;  // src: GUESS (low)
+            if (this->characterHandlesCapacity >= 0)
+                arr = (char*)this->characterHandles;
             char* handle = 0;  // src: GUESS (low)
             BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)(arr + 4 * i), (Struct_14017be10*)&handle);
             Struct_14054cfb0_obj* obj = (Struct_14054cfb0_obj*)handle;  // src: GUESS (medium)
@@ -594,19 +594,19 @@ void** BGSSynchronizedAnimationInstance::Destruct() {
             if (obj && ((_InterlockedExchangeAdd((volatile long*)((Struct_14054cfb0_obj_2*)obj)->unk28, -1) - 1) & 0x3FF) == 0)
                 ((NiRefObject*)&obj->unk20)->DeleteThis();
         }
-        char* entries78 = (char*)&this->unk80;  // src: GUESS (low)
-        if (this->unk78 >= 0)
-            entries78 = (char*)this->unk80;
+        char* entries78 = (char*)&this->characterHandles;  // src: GUESS (low)
+        if (this->characterHandlesCapacity >= 0)
+            entries78 = (char*)this->characterHandles;
         if (entries78) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&this->unk78);
-            this->unk88 = 0;
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&this->characterHandlesCapacity);
+            this->characterHandleCount = 0;
         }
         BSTArrayBase_dtor_e0ca0();
-        char* entries20 = (char*)&this->unk28;  // src: GUESS (low)
-        if (this->unk20 >= 0)
-            entries20 = (char*)this->unk28;
+        char* entries20 = (char*)&this->charactersData;  // src: GUESS (low)
+        if (this->charactersCapacity >= 0)
+            entries20 = (char*)this->charactersData;
         if (entries20) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&this->unk20);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&this->charactersCapacity);
             this->unk60.size = 0;
         }
         BSTArrayBase_dtor_e0ca0();
@@ -657,8 +657,8 @@ char BGSSynchronizedAnimationInstance::AddCharacter(unsigned* a2, long long a3) 
             v9 = 1;
             LockGuard lg((char*)&this->characterALock);
             unsigned id = *a2;
-            sub_140550d40(&this->unk20, &id, *(long long*)sa.data, ((Struct_14054d0f0_data*)sa.data)->unk08);
-            Struct_14054d0f0_sm* sm = (Struct_14054d0f0_sm*)&this->unk78;
+            sub_140550d40(&this->charactersCapacity, &id, *(long long*)sa.data, ((Struct_14054d0f0_data*)sa.data)->unk08);
+            Struct_14054d0f0_sm* sm = (Struct_14054d0f0_sm*)&this->characterHandlesCapacity;
             unsigned n = ((unsigned*)sm)[4];
             unsigned found = 0xFFFFFFFFu;
             for (unsigned i = 0; i < n && found == 0xFFFFFFFFu; ++i) {
@@ -683,8 +683,8 @@ char BGSSynchronizedAnimationInstance::AddCharacter(unsigned* a2, long long a3) 
                     long long key = *(long long*)(sa.data + 0x10ull * k);
                     if (key) {
                         id = *a2;
-                        sub_140550d40(&this->unk20, &id, key, *(long long*)(sa.data + 0x10ull * k + 8));
-                        ++this->unk1C;
+                        sub_140550d40(&this->charactersCapacity, &id, key, *(long long*)(sa.data + 0x10ull * k + 8));
+                        ++this->requiredCharacterCount;
                         any = 1;
                         cnt = sa.size;
                     }
@@ -712,16 +712,16 @@ void BGSSynchronizedAnimationInstance::SetEntryOwners() {
     if ((int)(this->unk60.size) == 0) {
         entry = 0;
     } else {
-        entry = (Struct_14054d400_entry*)(&this->unk28);
-        if (this->unk20 >= 0) entry = (Struct_14054d400_entry*)*(long long*)&this->unk28;
+        entry = (Struct_14054d400_entry*)(&this->charactersData);
+        if (this->charactersCapacity >= 0) entry = (Struct_14054d400_entry*)*(long long*)&this->charactersData;
     }
     for (;;) {
         long long entryEnd;  // src: GUESS (medium) one past the last entry
         if (this->unk60.size == 0) {
             entryEnd = 0;
         } else {
-            entryEnd = (long long)(&this->unk28);
-            if (this->unk20 >= 0) entryEnd = (long long)this->unk28;
+            entryEnd = (long long)(&this->charactersData);
+            if (this->charactersCapacity >= 0) entryEnd = (long long)this->charactersData;
             entryEnd += (unsigned long long)(this->unk60.size) * 0x18;
         }
         if ((long long)entry == entryEnd) break;
@@ -746,22 +746,22 @@ void BGSSynchronizedAnimationInstance::LoadGame(BGSLoadGameBuffer* stream /* src
     int scratchId;  // src: GUESS (low)
     stream->LoadDataEndian(&this->sceneLocalTimeOffset, 4);
     stream->LoadDataEndian(&this->currentNumCharactersInScene, 4);
-    char* tableA = (char*)&this->unk28;  // src: GUESS (low)
-    if (anim->unk20 >= 0)
-        tableA = (char*)anim->unk28;
+    char* tableA = (char*)&this->charactersData;  // src: GUESS (low)
+    if (anim->charactersCapacity >= 0)
+        tableA = (char*)anim->charactersData;
     if (tableA) {
-        BSTSmallArrayHeapAllocatorCore_Deallocate(&this->unk20);
+        BSTSmallArrayHeapAllocatorCore_Deallocate(&this->charactersCapacity);
         anim->unk60.size = 0;
     }
-    char* tableB = (char*)&this->unk80;  // src: GUESS (low)
-    if (anim->unk78 >= 0)
-        tableB = (char*)anim->unk80;
+    char* tableB = (char*)&this->characterHandles;  // src: GUESS (low)
+    if (anim->characterHandlesCapacity >= 0)
+        tableB = (char*)anim->characterHandles;
     if (tableB) {
-        BSTSmallArrayHeapAllocatorCore_Deallocate(&this->unk78);
-        anim->unk88 = 0;
+        BSTSmallArrayHeapAllocatorCore_Deallocate(&this->characterHandlesCapacity);
+        anim->characterHandleCount = 0;
     }
     stream->LoadDataEndian(&recordCount, 4);
-    anim->unk1C = recordCount;
+    anim->requiredCharacterCount = recordCount;
     unsigned index = 0;  // src: GUESS (medium)
     if (recordCount) {
         do {
@@ -798,9 +798,9 @@ void BGSSynchronizedAnimationInstance::SaveGame(BGSSaveGameBuffer* stream /* src
 
     Entry* cur;
     if (this->unk60.size != 0) {
-        cur = (Entry*)&this->unk28;
-        if (this->unk20 >= 0)
-            cur = (Entry*)this->unk28;
+        cur = (Entry*)&this->charactersData;
+        if (this->charactersCapacity >= 0)
+            cur = (Entry*)this->charactersData;
     } else {
         cur = nullptr;
     }
@@ -809,9 +809,9 @@ void BGSSynchronizedAnimationInstance::SaveGame(BGSSaveGameBuffer* stream /* src
         unsigned cnt = this->unk60.size;
         Entry* end;
         if (cnt != 0) {
-            Entry* base = (Entry*)&this->unk28;
-            if (this->unk20 >= 0)
-                base = (Entry*)this->unk28;
+            Entry* base = (Entry*)&this->charactersData;
+            if (this->charactersCapacity >= 0)
+                base = (Entry*)this->charactersData;
             end = base + cnt;
         } else {
             end = nullptr;
@@ -886,13 +886,13 @@ void* BGSSynchronizedAnimationInstance::Reset() {
     unsigned i = 0;  // src: GUESS (medium) loop index over the count field
     for (i = 0; i < (unsigned)this->currentNumCharactersInScene; ++i)
         this->vf7();
-    void** slotPtr = &this->unk80;  // src: GUESS (medium) address of the 0x80 pointer field
-    if (this->unk78 >= 0)
+    void** slotPtr = &this->characterHandles;  // src: GUESS (medium) address of the 0x80 pointer field
+    if (this->characterHandlesCapacity >= 0)
         slotPtr = (void**)*slotPtr;
     if (slotPtr) {
         // Releases the owned buffer (sub_140ce2900 = ReleaseOwnedBuffer) and clears its size slot.
-        BSTSmallArrayHeapAllocatorCore_Deallocate(&this->unk78);
-        this->unk88 = 0;
+        BSTSmallArrayHeapAllocatorCore_Deallocate(&this->characterHandlesCapacity);
+        this->characterHandleCount = 0;
     }
     return slotPtr;  // src: GUESS (low)
 }
@@ -906,9 +906,9 @@ void BGSSynchronizedAnimationInstance::MarkAllTargetsDirty() {
     BSReadWriteLock_LockForRead((unsigned*)&this->characterALock);
     Struct_14054e0d0_entry* entry;  // src: GUESS (medium) iterator over 0x18-byte entries
     if (this->unk60.size) {
-        entry = (Struct_14054e0d0_entry*)&this->unk28;
-        if (this->unk20 >= 0)
-            entry = (Struct_14054e0d0_entry*)this->unk28;
+        entry = (Struct_14054e0d0_entry*)&this->charactersData;
+        if (this->charactersCapacity >= 0)
+            entry = (Struct_14054e0d0_entry*)this->charactersData;
     } else {
         entry = 0;
     }
@@ -916,9 +916,9 @@ void BGSSynchronizedAnimationInstance::MarkAllTargetsDirty() {
         unsigned count = this->unk60.size;  // src: GUESS (medium) entry count, re-read each pass
         char* entryEnd;  // src: GUESS (medium) one past the last entry
         if (count) {
-            char* entryBase = (char*)&this->unk28;  // src: GUESS (medium) inline or out-of-line array
-            if (this->unk20 >= 0)
-                entryBase = (char*)this->unk28;
+            char* entryBase = (char*)&this->charactersData;  // src: GUESS (medium) inline or out-of-line array
+            if (this->charactersCapacity >= 0)
+                entryBase = (char*)this->charactersData;
             entryEnd = entryBase + 0x18 * count;
         } else {
             entryEnd = 0;
@@ -937,9 +937,9 @@ void BGSSynchronizedAnimationInstance::MarkAllTargetsDirty() {
 // person), the second clip gets the marks of the first, and the player's view is turned to the mark.
 void BGSSynchronizedAnimationInstance::addCharacterToSceneImpl() {
     SKD_FN(14054e9c0);
-    if (++this->currentNumCharactersInScene != this->unk1C)
+    if (++this->currentNumCharactersInScene != this->requiredCharacterCount)
         return;
-    const ParticipantArray& participants = (const ParticipantArray&)this->unk20;
+    const ParticipantArray& participants = (const ParticipantArray&)this->charactersCapacity;
     if (BSSynchronizedClipGenerator* lead = FindLead(participants)) {
         lead->leadCharacter = true;
         PlaceOthers(participants, lead);
@@ -958,12 +958,12 @@ void BGSSynchronizedAnimationInstance::PrintDebugText(void* a2) {
     char buffer[0x104];
     char markBuf[0x104];
 
-    int cap = this->unk20;
-    SyncEntry* base = (SyncEntry*)&this->unk28;  // src: GUESS (confidence: low) (read off the code: member none)
+    int cap = this->charactersCapacity;
+    SyncEntry* base = (SyncEntry*)&this->charactersData;  // src: GUESS (confidence: low) (read off the code: member none)
     SyncEntry* first = (cap < 0) ? base : *(SyncEntry**)base;
     Struct_14054d7a0_clip* clip = nullptr;
     if (first->clipGen) {
-        SyncEntry* arr = (cap < 0) ? base : (SyncEntry*)this->unk28;
+        SyncEntry* arr = (cap < 0) ? base : (SyncEntry*)this->charactersData;
         clip = ((Struct_14054d7a0_clipGen*)arr->clipGen)->unk50;
         if (clip) {
             Struct_14054d7a0_inner* inner = clip->unk88;
@@ -990,7 +990,7 @@ print_header:
         0x104,
         "Current Number of Actors %i ( %i Needed to Update )",
         this->currentNumCharactersInScene,
-        this->unk1C);
+        this->requiredCharacterCount);
     (*(LogFn*)(*(uintptr_t*)a2 + 0x30))(a2, 0, 1, buffer);
     (*(LogFn*)(*(uintptr_t*)a2 + 0x30))(a2, 0, 1, "Sync Actor Info:");
     (*(LogFn*)(*(uintptr_t*)a2 + 0x30))(a2, 0, 1, "---------------------------------------");

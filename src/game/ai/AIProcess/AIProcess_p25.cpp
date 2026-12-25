@@ -132,12 +132,12 @@ bool AIProcess::LoadAnimationAndSetupCallbackOrPlayIdle(Actor* auxPtr /* src: GU
                 Opaque_1406f1190_pendingItem* job;  // src: GUESS (medium)
                 {
                     LockG lock((char*)&this->middleHigh->lock.owningThread);  // src: GUESS (medium)
-                    Work* item = new Work((char*)this, &mode, (char*)actionData, ((Struct_140703360_unk1B8_data*)this->middleHigh->unk1B8.data)->unk60, (char*)&this->high->pickNewIdle, keepAlive);  // src: GUESS (medium)
+                    Work* item = new Work((char*)this, &mode, (char*)actionData, ((Struct_140703360_unk1B8_data*)this->middleHigh->animationSets.data)->unk60, (char*)&this->high->pickNewIdle, keepAlive);  // src: GUESS (medium)
                     RefCountedPtr_Assign((char*)&this->high->animationSetCallbackFunctor, item);
                     MiddleHighProcessData* middleHighBase = this->middleHigh;  // src: GUESS (medium)
-                    Struct_140703360_slotBlock* slotBlock = (Struct_140703360_slotBlock*)middleHighBase->unk1B8.data;  // src: GUESS (medium)
+                    Struct_140703360_slotBlock* slotBlock = (Struct_140703360_slotBlock*)middleHighBase->animationSets.data;  // src: GUESS (medium)
                     slotBlock->unk60 = sub_1407da170(&actionData->animEvent, auxPtr, 3, (((void*)auxPtr) == TESObjectREFR_pPlayerRefr) + 1, this->high->animationSetCallbackFunctor, &middleHighBase->lock, true);
-                    job = (Opaque_1406f1190_pendingItem*)(((Struct_MiddleHighProcessData_unk1B8_data*)this->middleHigh->unk1B8.data)->unk60);
+                    job = (Opaque_1406f1190_pendingItem*)(((Struct_MiddleHighProcessData_unk1B8_data*)this->middleHigh->animationSets.data)->unk60);
                     accepted = job != 0;
                     if (!job) {
                         Struct_140703360_smartSlot* smartSlot = (Struct_140703360_smartSlot*)&this->high->animationSetCallbackFunctor;  // src: GUESS (medium)

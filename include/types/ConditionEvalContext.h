@@ -12,14 +12,14 @@
 struct Struct_14044bcd0;
 
 struct ConditionEvalContext {
-    void* unk00;                              // 00
+    void* subject;                            // 00  // src: GUESS (confidence: medium) (the reference conditions are evaluated on; swapped with the target by run-on kind)
     void* unk08;                              // 08
-    void* unk10;                              // 10
-    void* unk18;                              // 18
-    void* unk20;                              // 20
+    void* quest;                              // 10  // src: GUESS (confidence: medium) (set to the owning quest; used to resolve quest alias references)
+    void* startEventData;                     // 18  // src: GUESS (confidence: medium) (copied from the quest's start event data when a quest is set)
+    void* packageActor;                       // 20  // src: GUESS (confidence: medium) (if set, replaces the subject when resolving a package data target)
     char unk28;                               // 28
     unsigned char _pad_29[0x7];
-    Struct_14044bcd0* unk30;                  // 30
+    Struct_14044bcd0* packageData;            // 30  // src: GUESS (confidence: medium) (package data list searched by UID to resolve run-on package data)
     void* unk38;                              // 38
     void* unk40;                              // 40
     void* unk48;                              // 48
@@ -35,13 +35,13 @@ struct ConditionEvalContext {
 };
 
 static_assert(sizeof(ConditionEvalContext) == 0x68, "ConditionEvalContext layout");
-static_assert(offsetof(ConditionEvalContext, unk00) == 0x00, "ConditionEvalContext layout");
+static_assert(offsetof(ConditionEvalContext, subject) == 0x00, "ConditionEvalContext layout");
 static_assert(offsetof(ConditionEvalContext, unk08) == 0x08, "ConditionEvalContext layout");
-static_assert(offsetof(ConditionEvalContext, unk10) == 0x10, "ConditionEvalContext layout");
-static_assert(offsetof(ConditionEvalContext, unk18) == 0x18, "ConditionEvalContext layout");
-static_assert(offsetof(ConditionEvalContext, unk20) == 0x20, "ConditionEvalContext layout");
+static_assert(offsetof(ConditionEvalContext, quest) == 0x10, "ConditionEvalContext layout");
+static_assert(offsetof(ConditionEvalContext, startEventData) == 0x18, "ConditionEvalContext layout");
+static_assert(offsetof(ConditionEvalContext, packageActor) == 0x20, "ConditionEvalContext layout");
 static_assert(offsetof(ConditionEvalContext, unk28) == 0x28, "ConditionEvalContext layout");
-static_assert(offsetof(ConditionEvalContext, unk30) == 0x30, "ConditionEvalContext layout");
+static_assert(offsetof(ConditionEvalContext, packageData) == 0x30, "ConditionEvalContext layout");
 static_assert(offsetof(ConditionEvalContext, unk38) == 0x38, "ConditionEvalContext layout");
 static_assert(offsetof(ConditionEvalContext, unk40) == 0x40, "ConditionEvalContext layout");
 static_assert(offsetof(ConditionEvalContext, unk48) == 0x48, "ConditionEvalContext layout");

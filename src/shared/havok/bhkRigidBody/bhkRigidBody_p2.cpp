@@ -413,7 +413,7 @@ NiObject* bhkRigidBody::CreateClone(void* ctx__p /* src: GUESS (medium) (NiCloni
     if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
     bhkRigidBody* mem = (bhkRigidBody*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x40, 0, false);  // src: GUESS (medium) (0x40-byte allocation result)
-    unsigned childIdx = 0;  // src: GUESS (high) (loop index over this->unk28 children)
+    unsigned childIdx = 0;  // src: GUESS (high) (loop index over this->constraints children)
     Struct_141056e80_clone* clone;  // src: GUESS (high) (cloned node returned to caller)
     if (mem)
         clone = (Struct_141056e80_clone*)mem->Construct_14105c530();
@@ -450,13 +450,13 @@ NiObject* bhkRigidBody::CreateClone(void* ctx__p /* src: GUESS (medium) (NiCloni
             node->collisionFilterInfo = cloneFlags;
         sub_141047ba0(clone);
     }
-    if (this->unk28.size > 0) {
+    if (this->constraints.size > 0) {
         do {
-            NiObject* childObj = ((NiObject*)this->unk28.items[childIdx]);  // src: GUESS (medium) (child in unk28 array)
+            NiObject* childObj = ((NiObject*)this->constraints.items[childIdx]);  // src: GUESS (medium) (child in constraints array)
             bhkConstraint* childResult = (bhkConstraint*)childObj->CreateClone(ctx);  // src: GUESS (low) (result of child clone call)
             bhkRigidBody_AddLinkedObject((char*)clone, childResult);
             ++childIdx;
-        } while (childIdx < this->unk28.size);
+        } while (childIdx < this->constraints.size);
     }
     ((void (*)(char*, bool))(*(bhkRigidBody_vtbl**)(this))->SetHavokAssertState)((char*)this, true);
     SpinLock_Release();

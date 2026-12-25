@@ -28,7 +28,7 @@ struct BSNavmeshObstacleUndoData : public NiRefObject {
 
     // flat union member was: const BSNavmeshObstacleUndoData_vtbl* vtbl;   // classhdr: vtable access
 
-    uint32_t unk10;                           // 10  std::uint32_t  // src: SHAPE (gap member: 3 accesses in 2 functions, width from our code; no class evidence)
+    uint32_t applyState;                      // 10  std::uint32_t  // src: SHAPE (gap member: 3 accesses in 2 functions, width from our code; no class evidence)  // src: GUESS (confidence: medium) (0 when new, 1 once applied, checked before undoing, set to 3 after)
     unsigned char _pad_14[0x4];
     BSNavmeshObstacleData* navmeshObstacleData; // 18  (run time: BSNavmeshObstacleData)  // src: GUESS (confidence: medium) +0x18 (old: unk18)
     uint32_t unk20;                           // 20  std::uint32_t  // src: SHAPE (gap member: 1 accesses in 1 functions, width from our code; no class evidence)
@@ -36,12 +36,12 @@ struct BSNavmeshObstacleUndoData : public NiRefObject {
     uint16_t unk28;                           // 28  std::uint16_t
     unsigned char _pad_2A[0x2];
     uint32_t unk2C;                           // 2C  std::uint32_t
-    clib::BSTArray<void> unk30;               // 30  BSTArray<void>
-    clib::BSTArray<void> unk48;               // 48  BSTArray<void>
+    clib::BSTArray<void> touchedTriangles;    // 30  BSTArray<void>  // src: GUESS (confidence: high) (indices of the navmesh triangles the obstacle touches)
+    clib::BSTArray<void> savedTriangleLinks;  // 48  BSTArray<void>  // src: GUESS (confidence: high) (records used to restore triangle neighbours and link flags)
     unsigned char _pad_60[0x8];
-    uint8_t unk68[40];                        // 68  std::uint8_t [0x28]
-    clib::BSTArray<void> unk90;               // 90  BSTArray<void>
-    clib::BSTArray<void> unkA8;               // A8  BSTArray<void>
+    uint8_t savedObstacleMap[40];             // 68  std::uint8_t [0x28]  // src: GUESS (confidence: medium) (table copy of triangle to obstacle entries, put back on undo)
+    clib::BSTArray<void> replacedBorderEdges; // 90  BSTArray<void>  // src: GUESS (confidence: medium) (old and new edge pairs merged back into the border lists)
+    clib::BSTArray<void> addedDisabledLinks;  // A8  BSTArray<void>  // src: GUESS (confidence: high) (link ids added to the navmesh disabled list and removed again)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSNavmeshObstacleUndoData* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_141250330
@@ -50,13 +50,13 @@ struct BSNavmeshObstacleUndoData : public NiRefObject {
 static_assert(sizeof(BSNavmeshObstacleUndoData) == 0xC0, "BSNavmeshObstacleUndoData layout");
 static_assert(offsetof(BSNavmeshObstacleUndoData, _refCount) == 0x08, "BSNavmeshObstacleUndoData layout");
 static_assert(offsetof(BSNavmeshObstacleUndoData, unk0C) == 0x0C, "BSNavmeshObstacleUndoData layout");
-static_assert(offsetof(BSNavmeshObstacleUndoData, unk10) == 0x10, "BSNavmeshObstacleUndoData layout");
+static_assert(offsetof(BSNavmeshObstacleUndoData, applyState) == 0x10, "BSNavmeshObstacleUndoData layout");
 static_assert(offsetof(BSNavmeshObstacleUndoData, navmeshObstacleData) == 0x18, "BSNavmeshObstacleUndoData layout");
 static_assert(offsetof(BSNavmeshObstacleUndoData, unk20) == 0x20, "BSNavmeshObstacleUndoData layout");
 static_assert(offsetof(BSNavmeshObstacleUndoData, unk28) == 0x28, "BSNavmeshObstacleUndoData layout");
 static_assert(offsetof(BSNavmeshObstacleUndoData, unk2C) == 0x2C, "BSNavmeshObstacleUndoData layout");
-static_assert(offsetof(BSNavmeshObstacleUndoData, unk30) == 0x30, "BSNavmeshObstacleUndoData layout");
-static_assert(offsetof(BSNavmeshObstacleUndoData, unk48) == 0x48, "BSNavmeshObstacleUndoData layout");
-static_assert(offsetof(BSNavmeshObstacleUndoData, unk68) == 0x68, "BSNavmeshObstacleUndoData layout");
-static_assert(offsetof(BSNavmeshObstacleUndoData, unk90) == 0x90, "BSNavmeshObstacleUndoData layout");
-static_assert(offsetof(BSNavmeshObstacleUndoData, unkA8) == 0xA8, "BSNavmeshObstacleUndoData layout");
+static_assert(offsetof(BSNavmeshObstacleUndoData, touchedTriangles) == 0x30, "BSNavmeshObstacleUndoData layout");
+static_assert(offsetof(BSNavmeshObstacleUndoData, savedTriangleLinks) == 0x48, "BSNavmeshObstacleUndoData layout");
+static_assert(offsetof(BSNavmeshObstacleUndoData, savedObstacleMap) == 0x68, "BSNavmeshObstacleUndoData layout");
+static_assert(offsetof(BSNavmeshObstacleUndoData, replacedBorderEdges) == 0x90, "BSNavmeshObstacleUndoData layout");
+static_assert(offsetof(BSNavmeshObstacleUndoData, addedDisabledLinks) == 0xA8, "BSNavmeshObstacleUndoData layout");

@@ -56,7 +56,7 @@ BSImagespaceShaderApplyReflections* BSImagespaceShaderApplyReflections::Construc
     imagespace::ReserveMore(imagespace::PixelConstantNames(this), 1);
     imagespace::Add(imagespace::PixelConstantNames(this), "SSRParams");
     imagespace::Add(imagespace::SamplerNames(this), kSamplers);
-    this->unk1A0 = true;
+    this->skipsGeometrySetup = true;
     this->isComputeShader = false;
     this->BSImagespaceShader::LoadShaders();
     return this;

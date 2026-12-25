@@ -73,7 +73,7 @@ void** TESTrapListener::Destruct_140407920() {
     }
     this->unk30 = 0;
     this->__vftable_hkpPhantomListener_ = hkpPhantomListener_vftable;
-    sub_1403f67b0(&this->unk10);
+    sub_1403f67b0(&this->trackedObjects);
     (*(void**)((char*)(this) + 0x10)) = hkpEntityListener_vftable;
     return this->Destruct();
 }

@@ -86,5 +86,5 @@ static_assert(offsetof(BSImagespaceShaderRadialBlurMedium, psConstantNames) == 0
 static_assert(offsetof(BSImagespaceShaderRadialBlurMedium, samplerNames) == 0x168, "BSImagespaceShaderRadialBlurMedium layout");
 static_assert(offsetof(BSImagespaceShaderRadialBlurMedium, uavNames) == 0x180, "BSImagespaceShaderRadialBlurMedium layout");
 static_assert(offsetof(BSImagespaceShaderRadialBlurMedium, computeShader) == 0x198, "BSImagespaceShaderRadialBlurMedium layout");
-static_assert(offsetof(BSImagespaceShaderRadialBlurMedium, unk1A0) == 0x1A0, "BSImagespaceShaderRadialBlurMedium layout");
+static_assert(offsetof(BSImagespaceShaderRadialBlurMedium, skipsGeometrySetup) == 0x1A0, "BSImagespaceShaderRadialBlurMedium layout");
 static_assert(offsetof(BSImagespaceShaderRadialBlurMedium, isComputeShader) == 0x1A1, "BSImagespaceShaderRadialBlurMedium layout");

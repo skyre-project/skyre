@@ -73,9 +73,9 @@ struct StatsMenu : public IMenu {
     uint32_t selectedTree;                    // 1C0  std::uint32_t
     uint32_t unk1C4;                          // 1C4  std::uint32_t
     StatsNode* statsNode;                     // 1C8  // src: GUESS (confidence: medium) +0x1C8 (old: unk1C8)
-    uint32_t unk1D0;                          // 1D0  std::uint32_t
+    uint32_t constellationStage;              // 1D0  std::uint32_t  // src: GUESS (confidence: medium) (starts at 6, counts up in AddConstellationStage while below 0x18)
     clib::NiPoint3 unk1D4;                    // 1D4  NiPoint3
-    float unk1E0;                             // 1E0
+    float skyCameraPosition;                  // 1E0  // src: GUESS (confidence: medium) (first float of a point; GoBackToSky moves the camera back to it)
     float unk1E4;                             // 1E4  // src: SHAPE (gap member: 1 accesses in 1 functions, width from our code; no class evidence)
     uint32_t unk1E8;                          // 1E8  std::uint32_t
     clib::NiPoint3 skillsLookAt;              // 1EC  NiPoint3
@@ -87,22 +87,22 @@ struct StatsMenu : public IMenu {
     uint64_t unk228;                          // 228  std::uint64_t
     uint64_t unk230;                          // 230  std::uint64_t
     uint64_t unk238;                          // 238  std::uint64_t
-    float unk240;                             // 240
+    float cameraStartRotation;                // 240  // src: GUESS (confidence: high) (quaternion of the camera at the start of the move, slerp start)
     float unk244;                             // 244
     float unk248;                             // 248
     float unk24C;                             // 24C
-    float unk250;                             // 250
+    float cameraStartPosX;                    // 250  // src: GUESS (confidence: high) (camera world x saved in StartCameraAnimating, lerp start in InterpolateCamera)
     float unk254;                             // 254
-    float unk258;                             // 258
+    float cameraStartPosZ;                    // 258  // src: GUESS (confidence: high) (camera world z saved in StartCameraAnimating, lerp start in InterpolateCamera)
     float unk25C;                             // 25C
     float unk260;                             // 260
     float unk264;                             // 264
     float unk268;                             // 268
-    float unk26C;                             // 26C
-    float unk270;                             // 270
-    float unk274;                             // 274
+    float cameraEndPosX;                      // 26C  // src: GUESS (confidence: high) (x of the target position in StartCameraAnimating, lerp end for the camera x)
+    float cameraEndPosY;                      // 270  // src: GUESS (confidence: high) (y of the target position in StartCameraAnimating, lerp end for the camera y)
+    float cameraEndPosZ;                      // 274  // src: GUESS (confidence: high) (z of the target position in StartCameraAnimating, lerp end for the camera z)
     uint32_t unk278;                          // 278  std::uint32_t
-    float unk27C;                             // 27C
+    float cameraAnimDuration;                 // 27C  // src: GUESS (confidence: high) (duration argument of StartCameraAnimating, added to the start time)
     float horizontalAcceleration;             // 280
     uint32_t unk284;                          // 284  std::uint32_t
     NiNode* cameraPosition;                   // 288
@@ -110,8 +110,8 @@ struct StatsMenu : public IMenu {
     NiControllerSequence* cameraOutro;        // 298
     NiControllerSequence* idle;               // 2A0
     NiControllerManager* skydomeNodeController; // 2A8
-    ImageSpaceModifierInstanceForm* unk2B0;   // 2B0
-    ImageSpaceModifierInstanceForm* unk2B8;   // 2B8
+    ImageSpaceModifierInstanceForm* transitionImageSpaceMod; // 2B0  // src: GUESS (confidence: high) (holds the image space modifier instance made from the skill menu transition string)
+    ImageSpaceModifierInstanceForm* idleImageSpaceMod; // 2B8  // src: GUESS (confidence: high) (holds the image space modifier instance made from the skill menu idle string)
     clib::BSTArray<StatsNode*> statsNodes;    // 2C0  BSTArray<StatsNode*>  // src: GUESS (confidence: high) +0x2C0 (old: unk2C0)
     clib::BSTArray<clib::GFxValue> unk2D8;    // 2D8  BSTArray<GFxValue>
     BSScaleformMovieLoadTask* movieLoadTask;  // 2F0  // src: GUESS (confidence: medium) +0x2F0 (old: unk2F0)
@@ -120,11 +120,11 @@ struct StatsMenu : public IMenu {
     float screenHeight;                       // 314
     float screenWidth;                        // 318
     uint32_t flags;                           // 31C  std::uint32_t
-    uint8_t unk320;                           // 320  std::uint8_t
-    uint8_t unk321;                           // 321  std::uint8_t
+    uint8_t hasReachedTree;                   // 320  std::uint8_t  // src: GUESS (confidence: medium) (set when the camera move into a tree ends, cleared on leaving; gates perk text update)
+    uint8_t isMovieLoaded;                    // 321  std::uint8_t  // src: GUESS (confidence: high) (set in MovieLoaded, checked before reading movie variables)
     bool fadeInTriggered;                     // 322
     bool is3dInitialized;                     // 323
-    uint8_t unk324;                           // 324  std::uint8_t
+    uint8_t shouldCloseTweenMenu;             // 324  std::uint8_t  // src: GUESS (confidence: medium) (set by requestClose; on hide the menu then sends the tween menu a hide message)
     unsigned char _pad_325[0x3];
 
     // ---- class methods (classhdr.py) ----
@@ -195,9 +195,9 @@ static_assert(offsetof(StatsMenu, unk1BE) == 0x1BE, "StatsMenu layout");
 static_assert(offsetof(StatsMenu, selectedTree) == 0x1C0, "StatsMenu layout");
 static_assert(offsetof(StatsMenu, unk1C4) == 0x1C4, "StatsMenu layout");
 static_assert(offsetof(StatsMenu, statsNode) == 0x1C8, "StatsMenu layout");
-static_assert(offsetof(StatsMenu, unk1D0) == 0x1D0, "StatsMenu layout");
+static_assert(offsetof(StatsMenu, constellationStage) == 0x1D0, "StatsMenu layout");
 static_assert(offsetof(StatsMenu, unk1D4) == 0x1D4, "StatsMenu layout");
-static_assert(offsetof(StatsMenu, unk1E0) == 0x1E0, "StatsMenu layout");
+static_assert(offsetof(StatsMenu, skyCameraPosition) == 0x1E0, "StatsMenu layout");
 static_assert(offsetof(StatsMenu, unk1E4) == 0x1E4, "StatsMenu layout");
 static_assert(offsetof(StatsMenu, unk1E8) == 0x1E8, "StatsMenu layout");
 static_assert(offsetof(StatsMenu, skillsLookAt) == 0x1EC, "StatsMenu layout");
@@ -209,22 +209,22 @@ static_assert(offsetof(StatsMenu, unk220) == 0x220, "StatsMenu layout");
 static_assert(offsetof(StatsMenu, unk228) == 0x228, "StatsMenu layout");
 static_assert(offsetof(StatsMenu, unk230) == 0x230, "StatsMenu layout");
 static_assert(offsetof(StatsMenu, unk238) == 0x238, "StatsMenu layout");
-static_assert(offsetof(StatsMenu, unk240) == 0x240, "StatsMenu layout");
+static_assert(offsetof(StatsMenu, cameraStartRotation) == 0x240, "StatsMenu layout");
 static_assert(offsetof(StatsMenu, unk244) == 0x244, "StatsMenu layout");
 static_assert(offsetof(StatsMenu, unk248) == 0x248, "StatsMenu layout");
 static_assert(offsetof(StatsMenu, unk24C) == 0x24C, "StatsMenu layout");
-static_assert(offsetof(StatsMenu, unk250) == 0x250, "StatsMenu layout");
+static_assert(offsetof(StatsMenu, cameraStartPosX) == 0x250, "StatsMenu layout");
 static_assert(offsetof(StatsMenu, unk254) == 0x254, "StatsMenu layout");
-static_assert(offsetof(StatsMenu, unk258) == 0x258, "StatsMenu layout");
+static_assert(offsetof(StatsMenu, cameraStartPosZ) == 0x258, "StatsMenu layout");
 static_assert(offsetof(StatsMenu, unk25C) == 0x25C, "StatsMenu layout");
 static_assert(offsetof(StatsMenu, unk260) == 0x260, "StatsMenu layout");
 static_assert(offsetof(StatsMenu, unk264) == 0x264, "StatsMenu layout");
 static_assert(offsetof(StatsMenu, unk268) == 0x268, "StatsMenu layout");
-static_assert(offsetof(StatsMenu, unk26C) == 0x26C, "StatsMenu layout");
-static_assert(offsetof(StatsMenu, unk270) == 0x270, "StatsMenu layout");
-static_assert(offsetof(StatsMenu, unk274) == 0x274, "StatsMenu layout");
+static_assert(offsetof(StatsMenu, cameraEndPosX) == 0x26C, "StatsMenu layout");
+static_assert(offsetof(StatsMenu, cameraEndPosY) == 0x270, "StatsMenu layout");
+static_assert(offsetof(StatsMenu, cameraEndPosZ) == 0x274, "StatsMenu layout");
 static_assert(offsetof(StatsMenu, unk278) == 0x278, "StatsMenu layout");
-static_assert(offsetof(StatsMenu, unk27C) == 0x27C, "StatsMenu layout");
+static_assert(offsetof(StatsMenu, cameraAnimDuration) == 0x27C, "StatsMenu layout");
 static_assert(offsetof(StatsMenu, horizontalAcceleration) == 0x280, "StatsMenu layout");
 static_assert(offsetof(StatsMenu, unk284) == 0x284, "StatsMenu layout");
 static_assert(offsetof(StatsMenu, cameraPosition) == 0x288, "StatsMenu layout");
@@ -232,8 +232,8 @@ static_assert(offsetof(StatsMenu, cameraIntro) == 0x290, "StatsMenu layout");
 static_assert(offsetof(StatsMenu, cameraOutro) == 0x298, "StatsMenu layout");
 static_assert(offsetof(StatsMenu, idle) == 0x2A0, "StatsMenu layout");
 static_assert(offsetof(StatsMenu, skydomeNodeController) == 0x2A8, "StatsMenu layout");
-static_assert(offsetof(StatsMenu, unk2B0) == 0x2B0, "StatsMenu layout");
-static_assert(offsetof(StatsMenu, unk2B8) == 0x2B8, "StatsMenu layout");
+static_assert(offsetof(StatsMenu, transitionImageSpaceMod) == 0x2B0, "StatsMenu layout");
+static_assert(offsetof(StatsMenu, idleImageSpaceMod) == 0x2B8, "StatsMenu layout");
 static_assert(offsetof(StatsMenu, statsNodes) == 0x2C0, "StatsMenu layout");
 static_assert(offsetof(StatsMenu, unk2D8) == 0x2D8, "StatsMenu layout");
 static_assert(offsetof(StatsMenu, movieLoadTask) == 0x2F0, "StatsMenu layout");
@@ -242,8 +242,8 @@ static_assert(offsetof(StatsMenu, numSelectableTrees) == 0x310, "StatsMenu layou
 static_assert(offsetof(StatsMenu, screenHeight) == 0x314, "StatsMenu layout");
 static_assert(offsetof(StatsMenu, screenWidth) == 0x318, "StatsMenu layout");
 static_assert(offsetof(StatsMenu, flags) == 0x31C, "StatsMenu layout");
-static_assert(offsetof(StatsMenu, unk320) == 0x320, "StatsMenu layout");
-static_assert(offsetof(StatsMenu, unk321) == 0x321, "StatsMenu layout");
+static_assert(offsetof(StatsMenu, hasReachedTree) == 0x320, "StatsMenu layout");
+static_assert(offsetof(StatsMenu, isMovieLoaded) == 0x321, "StatsMenu layout");
 static_assert(offsetof(StatsMenu, fadeInTriggered) == 0x322, "StatsMenu layout");
 static_assert(offsetof(StatsMenu, is3dInitialized) == 0x323, "StatsMenu layout");
-static_assert(offsetof(StatsMenu, unk324) == 0x324, "StatsMenu layout");
+static_assert(offsetof(StatsMenu, shouldCloseTweenMenu) == 0x324, "StatsMenu layout");

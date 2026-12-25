@@ -842,12 +842,12 @@ void StatsMenu::InterpolateCamera(float factor /* src: GUESS (medium) */) {
     SKD_FN(1409781d0);
     float clamped = factor;  // src: GUESS (low)
     if (factor > kFloat_1_copy10 ||
-        (this->unk27C + (*(float*)&this->unk278)) < (float)appTimer)
+        (this->cameraAnimDuration + (*(float*)&this->unk278)) < (float)appTimer)
         clamped = kFloat_1_copy10;
     *(char*)&this->flags = !(clamped >= kFloat_1_copy10);
 
     char blendOut[16];  // src: GUESS (medium)
-    NiQuaternion_Slerp(blendOut, clamped, &this->unk240, &this->unk25C);  // src: GUESS (low)
+    NiQuaternion_Slerp(blendOut, clamped, &this->cameraStartRotation, &this->unk25C);  // src: GUESS (low)
     NiQuaternion_ToRotation((float*)blendOut, (float*)&this->camera->local);
 
     FloatInt s;  // src: GUESS (low)
@@ -855,11 +855,11 @@ void StatsMenu::InterpolateCamera(float factor /* src: GUESS (medium) */) {
     s.f = 0.0f;
     NiAVObject_Update(this->camera, &s);
 
-    float startZ = this->unk258;  // src: GUESS (low)
+    float startZ = this->cameraStartPosZ;  // src: GUESS (low)
     NiCamera* target = this->camera;  // src: GUESS (medium)
-    float endZ = this->unk274;  // src: GUESS (low)
-    float blendY = ((this->unk270 - this->unk254) * clamped) + this->unk254;  // src: GUESS (low)
-    target->local.translate.x = ((this->unk26C - this->unk250) * clamped) + this->unk250;
+    float endZ = this->cameraEndPosZ;  // src: GUESS (low)
+    float blendY = ((this->cameraEndPosY - this->unk254) * clamped) + this->unk254;  // src: GUESS (low)
+    target->local.translate.x = ((this->cameraEndPosX - this->cameraStartPosX) * clamped) + this->cameraStartPosX;
     target->local.translate.y = blendY;
     target->local.translate.z = ((endZ - startZ) * clamped) + startZ;
 
@@ -870,14 +870,14 @@ void StatsMenu::InterpolateCamera(float factor /* src: GUESS (medium) */) {
         if (treeState == 1) {
             UIUtils_PlayMenuSound_920a0(str_UISkillsStop);
             treeState = this->menuState;
-            this->unk320 = 1;
+            this->hasReachedTree = 1;
         }
         if (!treeState && !((Struct_1409781d0_this*)this)->unk31E) {
             long long treeOffset = 2LL * (int)this->selectedTree;  // src: GUESS (medium)
             ((Struct_1409781d0_this_a*)this)->unkA0[treeOffset].unk04 = appTimer;
             ((Struct_1409781d0_this_a*)this)->unkA0[treeOffset].unk00 = 1;
             UIUtils_PlayMenuSound_920a0(str_UISkillsGlow);
-            this->unk320 = 0;
+            this->hasReachedTree = 0;
         }
     }
 }
@@ -1087,7 +1087,7 @@ void StatsMenu::RotateSkills(float input) {
                 *(unsigned*)((char*)&this->unk098[0].unk0C + idx * 0x10) = appTimer;
                 *(unsigned*)((char*)&this->unk098[0].state + idx * 0x10) = 1;
                 UIUtils_PlayMenuSound_920a0("UISkillsGlow");
-                this->unk320 = 0;
+                this->hasReachedTree = 0;
                 this->scrolling = false;
             } else {
                 spinCamera((char*)this, vel * g_TweenMenuCameraState_Update_float);
@@ -1519,9 +1519,9 @@ long long StatsMenu::InitializeScene() {
     }
 
     ImageSpaceModifierInstanceForm* resource = ImageSpaceModifierInstanceForm_CreateInstance(g_strSkillMenuTransition);  // src: GUESS (low)
-    SetRef((RefObj**)&this->unk2B0, (RefObj*)resource);
+    SetRef((RefObj**)&this->transitionImageSpaceMod, (RefObj*)resource);
 
-    UI3DSceneManager_AddImageSpaceMod((char*)UI3DSceneManager_pInstance, &this->unk2B0);
+    UI3DSceneManager_AddImageSpaceMod((char*)UI3DSceneManager_pInstance, &this->transitionImageSpaceMod);
 
     uint32_t demandParams[3];  // src: GUESS (low)
     demandParams[0] = 0;
@@ -1602,7 +1602,7 @@ bool StatsMenu::HasUnmetPerkRequirements() {
     bool result = false;  // src: GUESS (high)
     if (this->menuState == 1) {
         StatsNode* node = this->statsNode;  // src: GUESS (low)
-        if (node && (int)node->unk40 == 0) {
+        if (node && (int)node->nodeType == 0) {
             unsigned int index = this->selectedTree;  // src: GUESS (low)
             unsigned int valueId = 0xb;  // src: GUESS (low)
             if (g_StatsMenu_flag) {
@@ -1615,7 +1615,7 @@ bool StatsMenu::HasUnmetPerkRequirements() {
                 valueId = *ARRAY_ELEMENT(unsigned int, this->skillTrees.data, index);
             }
             BGSSkillPerkTreeNode* perkTree = ActorValueList_GetActorValueInfo(valueId)->perkTree;
-            int rank = ((StatsNode*)this->statsNode)->unk48;  // src: GUESS (low)
+            int rank = ((StatsNode*)this->statsNode)->perkNodeIndex;  // src: GUESS (low)
             Blk blk;  // src: GUESS (medium)
             ((char* (*)(void* blk /* src: GUESS (low) */))sub_1404469c0)(&blk);
             long long lastNode = 0;  // src: GUESS (low)

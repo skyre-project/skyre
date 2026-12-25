@@ -22,7 +22,7 @@ void MovementControllerNPC::PlayIdleInternal() {
     SKD_FN(140798c30);
     if (this->idleMessage) {
         // Query only when the global gate is clear or the object's flags allow it
-        if (!g_pAnimationFileManagerSingleton || (this->unk1A8 && this->unk188.size)) {
+        if (!g_pAnimationFileManagerSingleton || (this->animationSet && this->unk188.size)) {
             void* query = ((void* (*)(void*, void*))(*(MovementControllerNPC_vtbl**)(this))->GetInterface_3)(this, IMovementMessageInterface_TypeString);  // src: GUESS (medium)
             int minusOne = -1;  // src: GUESS (medium)
             if (query) {

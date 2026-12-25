@@ -149,12 +149,12 @@ __int64 NiCollisionData::FindCollisionProcessing(NiCollisionContactRecord* kIntr
     float savedF4;  // src: GUESS (low)
     float savedF5;  // src: GUESS (low)
     if (this->auxCallbacks || (ePropagationMode1 > 1 && ePropagationMode2 > 1)) {
-        nodeA = (Struct_140f23b90_nodeA*)kIntr->unk10;
+        nodeA = (Struct_140f23b90_nodeA*)kIntr->objectA;
         if (nodeA) {
             nodeAData = (Struct_140f23b90_ctxObj0Data*)nodeA->unk40;
             if (nodeAData) {
                 probeA = (Fn140f23b90)nodeAData->unk50;
-                if (probeA || (kIntr->unk00 && (ctxObj0Data = (Struct_140f23b90_ctxObj0Data*)*(__int64*)((long long)kIntr->unk00 + 0x40)) != 0 &&
+                if (probeA || (kIntr->rootA && (ctxObj0Data = (Struct_140f23b90_ctxObj0Data*)*(__int64*)((long long)kIntr->rootA + 0x40)) != 0 &&
                                (probeA = (Fn140f23b90)ctxObj0Data->unk50) != 0)) {
                     probeResultA = probeA((__int64*)kIntr);
                 }
@@ -164,30 +164,30 @@ __int64 NiCollisionData::FindCollisionProcessing(NiCollisionContactRecord* kIntr
         runSecondProbe = 0;
     }
     // Snapshot the slots, then swap them so the second probe sees the reversed pair.
-    savedF0 = kIntr->unk30;
+    savedF0 = kIntr->normalA;
     savedF1 = kIntr->unk34;
     savedF2 = kIntr->unk38;
-    savedF3 = kIntr->unk3C;
+    savedF3 = kIntr->normalB;
     savedF4 = kIntr->unk40;
     savedF5 = kIntr->unk44;
-    savedQ9 = kIntr->unk48;
-    savedQ10 = kIntr->unk50;
-    savedQ0 = kIntr->unk00;
-    savedQ1 = (Struct_140f23b90_savedQ1*)kIntr->unk08;
-    savedQ2 = kIntr->unk10;
-    savedQ3 = (Struct_140f23b90_savedQ3*)kIntr->unk18;
-    kIntr->unk48 = savedQ10;
-    kIntr->unk50 = savedQ9;
-    kIntr->unk30 = savedF3;
+    savedQ9 = kIntr->triangleA;
+    savedQ10 = kIntr->triangleB;
+    savedQ0 = kIntr->rootA;
+    savedQ1 = (Struct_140f23b90_savedQ1*)kIntr->rootB;
+    savedQ2 = kIntr->objectA;
+    savedQ3 = (Struct_140f23b90_savedQ3*)kIntr->objectB;
+    kIntr->triangleA = savedQ10;
+    kIntr->triangleB = savedQ9;
+    kIntr->normalA = savedF3;
     kIntr->unk34 = savedF4;
     kIntr->unk38 = savedF5;
-    kIntr->unk3C = savedF0;
+    kIntr->normalB = savedF0;
     kIntr->unk40 = savedF1;
     kIntr->unk44 = savedF2;
-    kIntr->unk10 = (__int64)savedQ3;
-    kIntr->unk18 = savedQ2;
-    kIntr->unk00 = (__int64)savedQ1;
-    kIntr->unk08 = savedQ0;
+    kIntr->objectA = (__int64)savedQ3;
+    kIntr->objectB = savedQ2;
+    kIntr->rootA = (__int64)savedQ1;
+    kIntr->rootB = savedQ0;
     savedQ9Copy = savedQ9;
     savedQ10Copy = savedQ10;
     if (runSecondProbe) {
@@ -206,18 +206,18 @@ __int64 NiCollisionData::FindCollisionProcessing(NiCollisionContactRecord* kIntr
         }
     }
     // Restore the original slot layout.
-    kIntr->unk48 = savedQ9;
-    kIntr->unk50 = savedQ10;
-    kIntr->unk30 = savedF0;
+    kIntr->triangleA = savedQ9;
+    kIntr->triangleB = savedQ10;
+    kIntr->normalA = savedF0;
     kIntr->unk34 = savedF1;
     kIntr->unk38 = savedF2;
-    kIntr->unk3C = savedF3;
+    kIntr->normalB = savedF3;
     kIntr->unk40 = savedF4;
     kIntr->unk44 = savedF5;
-    kIntr->unk10 = savedQ2;
-    kIntr->unk18 = (__int64)savedQ3;
-    kIntr->unk00 = savedQ0;
-    kIntr->unk08 = (__int64)savedQ1;
+    kIntr->objectA = savedQ2;
+    kIntr->objectB = (__int64)savedQ3;
+    kIntr->rootA = savedQ0;
+    kIntr->rootB = (__int64)savedQ1;
     if (!probeResultA) {
         if (!probeResultB)
             return 0;

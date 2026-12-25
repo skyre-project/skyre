@@ -90,6 +90,6 @@ static_assert(offsetof(BSImagespaceShaderFXAA, psConstantNames) == 0x150, "BSIma
 static_assert(offsetof(BSImagespaceShaderFXAA, samplerNames) == 0x168, "BSImagespaceShaderFXAA layout");
 static_assert(offsetof(BSImagespaceShaderFXAA, uavNames) == 0x180, "BSImagespaceShaderFXAA layout");
 static_assert(offsetof(BSImagespaceShaderFXAA, computeShader) == 0x198, "BSImagespaceShaderFXAA layout");
-static_assert(offsetof(BSImagespaceShaderFXAA, unk1A0) == 0x1A0, "BSImagespaceShaderFXAA layout");
+static_assert(offsetof(BSImagespaceShaderFXAA, skipsGeometrySetup) == 0x1A0, "BSImagespaceShaderFXAA layout");
 static_assert(offsetof(BSImagespaceShaderFXAA, isComputeShader) == 0x1A1, "BSImagespaceShaderFXAA layout");
 static_assert(offsetof(BSImagespaceShaderFXAA, unk1A8) == 0x1A8, "BSImagespaceShaderFXAA layout");

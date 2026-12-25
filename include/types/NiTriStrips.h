@@ -160,7 +160,7 @@ static_assert(offsetof(NiTriStrips, flags) == 0xF4, "NiTriStrips layout");
 static_assert(offsetof(NiTriStrips, userData) == 0xF8, "NiTriStrips layout");
 static_assert(offsetof(NiTriStrips, fadeAmount) == 0x100, "NiTriStrips layout");
 static_assert(offsetof(NiTriStrips, lastUpdatedFrameCounter) == 0x104, "NiTriStrips layout");
-static_assert(offsetof(NiTriStrips, unk108) == 0x108, "NiTriStrips layout");
+static_assert(offsetof(NiTriStrips, lodMode) == 0x108, "NiTriStrips layout");
 static_assert(offsetof(NiTriStrips, flags02) == 0x109, "NiTriStrips layout");
 static_assert(offsetof(NiTriStrips, unk10A) == 0x10A, "NiTriStrips layout");
 static_assert(offsetof(NiTriStrips, pad10C) == 0x10C, "NiTriStrips layout");

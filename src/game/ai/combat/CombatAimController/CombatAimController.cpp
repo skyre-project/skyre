@@ -166,7 +166,7 @@ void* CombatAimController::Construct_140809f80(Opaque_140809f80_owner* owner /* 
         *(unsigned int*)&self->targetLocationX = initVec[0];
         *(unsigned int*)&self->targetLocationY = initVec[1];
         *(unsigned int*)&self->targetLocationZ = initVec[2];
-        self->unk40 = AITimer_fTimer;
+        self->lastUpdateTime = AITimer_fTimer;
         *(unsigned int*)&self->combatAimTrackTargetUpdateTime = 0;
         *(unsigned int*)&self->ownerID |= 1u;
         return thisObj;  // src: GUESS (low)
@@ -193,7 +193,7 @@ __int64 CombatAimController::Destruct() {
 // sub_14080a0b0: check if heading angle to target is within threshold
 unsigned int CombatAimController::CheckAim(float threshold /* src: GUESS (medium) */) {
     SKD_FN(14080a0b0);
-    if (this->unk40 < AITimer_fTimer) {
+    if (this->lastUpdateTime < AITimer_fTimer) {
         this->Update();
     }
 
@@ -280,7 +280,7 @@ void* CombatAimController::Copy() {
         alloc->priority = this->priority;
         alloc->currentPriority = this->currentPriority;
         alloc->ownerID = this->ownerID;
-        *(double*)&alloc->unk40 = *(double*)&this->unk40;
+        *(double*)&alloc->lastUpdateTime = *(double*)&this->lastUpdateTime;
     } else {
         result = 0;
     }
@@ -307,7 +307,7 @@ void CombatAimController::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium)
     buf->SaveDataEndian(&this->priority, 4u);
     buf->SaveDataEndian(&this->currentPriority, 4u);
     buf->SaveDataEndian(&this->ownerID, 4u);
-    return AITimer_SaveGame(&this->unk40, buf);
+    return AITimer_SaveGame(&this->lastUpdateTime, buf);
 }
 
 // sub_14080aa70  name: CombatAimController::LoadGame  // src: LE_MAP (?LoadGame@CombatAimController@@UAEXPAVBGSLoadGameBuffer@@@Z, matched by vtable slot 0x4 of CombatAimController +1 more)
@@ -334,7 +334,7 @@ void CombatAimController::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medi
     stream->LoadDataEndian(&this->priority, 4);
     stream->LoadDataEndian(&this->currentPriority, 4);
     stream->LoadDataEndian(&this->ownerID, 4);
-    AITimer_LoadGame(&this->unk40, stream);
+    AITimer_LoadGame(&this->lastUpdateTime, stream);
 }
 
 // sub_14080d490  name: CombatAimController::`scalar deleting destructor'  // src: LE_MAP (??_GCombatAimController@@UAEPAXI@Z, matched by vtable slot 0x0 of CombatAimController)
@@ -359,7 +359,7 @@ void CombatAimController::SetAim(void* pos__p) {
     SKD_FN(14080a250);
     const Vec3* pos = (const Vec3*)pos__p;
     *(Vec3*)&this->targetLocationX = *pos;  // src: GUESS (confidence: low) (read off the code: member CombatAimController)
-    this->unk40 = AITimer_fTimer;
+    this->lastUpdateTime = AITimer_fTimer;
     *(uint32_t*)&this->combatAimTrackTargetUpdateTime = 0;
     *(uint32_t*)&this->ownerID |= 1u;
 }

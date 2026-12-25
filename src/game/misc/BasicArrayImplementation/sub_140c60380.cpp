@@ -4,5 +4,5 @@
 #pragma optimize("t", on)
 
 extern "C" void sub_140c60380(BasicArrayImplementation* self) {
-    self->unk18 = 0;
+    self->elementCount = 0;
 }

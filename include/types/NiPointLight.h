@@ -149,7 +149,7 @@ static_assert(offsetof(NiPointLight, flags) == 0xF4, "NiPointLight layout");
 static_assert(offsetof(NiPointLight, userData) == 0xF8, "NiPointLight layout");
 static_assert(offsetof(NiPointLight, fadeAmount) == 0x100, "NiPointLight layout");
 static_assert(offsetof(NiPointLight, lastUpdatedFrameCounter) == 0x104, "NiPointLight layout");
-static_assert(offsetof(NiPointLight, unk108) == 0x108, "NiPointLight layout");
+static_assert(offsetof(NiPointLight, lodMode) == 0x108, "NiPointLight layout");
 static_assert(offsetof(NiPointLight, flags02) == 0x109, "NiPointLight layout");
 static_assert(offsetof(NiPointLight, unk10A) == 0x10A, "NiPointLight layout");
 static_assert(offsetof(NiPointLight, pad10C) == 0x10C, "NiPointLight layout");

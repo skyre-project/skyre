@@ -808,7 +808,7 @@ MagicProjectileSource* MagicCaster::FireProjectileFromSource() {
     TESObjectREFR* fallbackNode = (*(MagicCaster_vtbl**)(this))->GetCasterObjectReference(this, &caster);  // src: GUESS (medium)
     if (caster) {
         if ((char*)caster == ((char*)TESObjectREFR_pPlayerRefr) && this->desiredTarget != (BSUntypedPointerHandle_16_10_hNull)) {
-            this->desiredTarget = g_pPlayer->unk9CC;
+            this->desiredTarget = g_pPlayer->lockedTargetHandle;
         }
     } else if (!fallbackNode) {
         return projBase;
@@ -1083,7 +1083,7 @@ bool MagicCaster::FireProjectile(BGSProjectile* projectileBase /* src: GUESS (hi
     }
     const unsigned char kTargetLocked = 1 << 2;  // src: COMMONLIB (PlayerCharacter::PlayerFlags)
     if (byPlayer && *(const unsigned char*)&player->playerFlags.dragonRideTargetLocked & kTargetLocked) {
-        unsigned lockedTarget = player->unk9CC;
+        unsigned lockedTarget = player->lockedTargetHandle;
         refhandle::ReferencePointer target;
         BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&lockedTarget, (char**)&target.object);
         launch.desiredTarget = target.object;

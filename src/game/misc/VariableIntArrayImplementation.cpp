@@ -81,18 +81,18 @@ extern "C" unsigned long DAT_14325a844;
 // Resets a buffer record at a1: clears counters, frees/releases the owned block via vtable +0x20 when count >= 0, sets flags.
 void VariableIntArrayImplementation::clear_140c60440() {
     SKD_FN(140c60440);
-    this->unk20 = 0;
-    hkMemoryAllocator* /* src: FO4_PDB */ allocator = (hkMemoryAllocator*)this->unk38;  // src: GUESS (low)
-    int countFlags = this->unk34;  // src: GUESS (medium)
-    this->unk30 = 0;
+    this->intCount = 0;
+    hkMemoryAllocator* /* src: FO4_PDB */ allocator = (hkMemoryAllocator*)this->allocator;  // src: GUESS (low)
+    int countFlags = this->int64CapacityAndFlags;  // src: GUESS (medium)
+    this->int64Count = 0;
     if (countFlags >= 0) {
         // low 30 bits hold the count; each entry is 8 bytes
         unsigned byteCount = (unsigned)countFlags & 0x3fffffffu;  // src: GUESS (low)
         byteCount <<= 3;
-        allocator->bufFree(this->unk28, byteCount);
+        allocator->bufFree(this->int64Values, byteCount);
     }
-    this->unk28 = 0;
-    this->unk34 = 0x80000000u;
+    this->int64Values = 0;
+    this->int64CapacityAndFlags = 0x80000000u;
     this->arrayType = 0;
     this->assigned = 0;
 }
@@ -117,7 +117,7 @@ void* VariableIntArrayImplementation::setInt64(int index /* src: GUESS (medium) 
         VariableIntArrayImplementation_reallocateArray(this);
     // Mark the object dirty.
     this->assigned = 1;
-    void** slots = (void**)this->unk28;  // src: GUESS (medium)
+    void** slots = (void**)this->int64Values;  // src: GUESS (medium)
     slots[index] = value;
     return slots;  // src: GUESS (low)
 }
@@ -131,7 +131,7 @@ long long VariableIntArrayImplementation::setInt(ptrdiff_t index /* src: GUESS (
         result = ((long long (*)(void*, long long, long long))(*(const VariableIntArrayImplementation_vtbl**)this)->setInt64)(this, index, value);  // class: GUESS (confidence: medium) (read, not recorded)
         this->assigned = 1;
     } else {
-        result = this->unk18;
+        result = this->intValues;
         ((int*)result)[(long long)(int)index] = value;
         this->assigned = 1;
     }
@@ -146,32 +146,32 @@ void VariableIntArrayImplementation::setSize_140c63850(int newCount /* src: GUES
     int mode = this->arrayType;  // src: GUESS (medium)
     if (mode) {
         if (mode == 1) {
-            int capacity = this->unk34 & 0x3FFFFFFF;  // src: GUESS (medium)
+            int capacity = this->int64CapacityAndFlags & 0x3FFFFFFF;  // src: GUESS (medium)
             if (capacity < newCount) {
                 int doubled = 2 * capacity;  // src: GUESS (medium)
                 int newCap = newCount;  // src: GUESS (medium)
                 if (newCount < doubled) newCap = doubled;
-                hkArrayUtil_reserve(this->unk38, &this->unk28, newCap, 8);
+                hkArrayUtil_reserve(this->allocator, &this->int64Values, newCap, 8);
             }
-            int fillCount = newCount - (int)this->unk30;  // src: GUESS (medium)
-            unsigned long long* tail = (unsigned long long*)this->unk28 + (int)this->unk30;  // src: GUESS (medium)
+            int fillCount = newCount - (int)this->int64Count;  // src: GUESS (medium)
+            unsigned long long* tail = (unsigned long long*)this->int64Values + (int)this->int64Count;  // src: GUESS (medium)
             if (fillCount > 0)
                 __stosq(tail, 0, fillCount);
-            this->unk30 = newCount;
+            this->int64Count = newCount;
         }
     } else {
-        int capacity = this->unk24 & 0x3FFFFFFF;  // src: GUESS (medium)
+        int capacity = this->intCapacityAndFlags & 0x3FFFFFFF;  // src: GUESS (medium)
         if (capacity < newCount) {
             int doubled = 2 * capacity;  // src: GUESS (medium)
             int newCap = newCount;  // src: GUESS (medium)
             if (newCount < doubled) newCap = doubled;
-            hkArrayUtil_reserve(this->unk38, &this->unk18, newCap, 4);
+            hkArrayUtil_reserve(this->allocator, &this->intValues, newCap, 4);
         }
-        int fillCount = newCount - (int)this->unk20;  // src: GUESS (medium)
-        unsigned long* tail = (unsigned long*)this->unk18 + (int)this->unk20;  // src: GUESS (medium)
+        int fillCount = newCount - (int)this->intCount;  // src: GUESS (medium)
+        unsigned long* tail = (unsigned long*)this->intValues + (int)this->intCount;  // src: GUESS (medium)
         if (fillCount > 0)
             __stosd(tail, 0, fillCount);
-        this->unk20 = newCount;
+        this->intCount = newCount;
     }
     if (!newCount)
         this->assigned = 0;
@@ -182,22 +182,22 @@ void VariableIntArrayImplementation::setSize_140c63850(int newCount /* src: GUES
 void** VariableIntArrayImplementation::Destruct_140c5db10() {
     SKD_FN(140c5db10);
     *(void**)this = VariableIntArrayImplementation_vftable;
-    hkMemoryAllocator* alloc = (hkMemoryAllocator*)this->unk38;  // src: GUESS (medium) allocator held at +0x38
-    int capacityAndFlags = this->unk24;  // src: GUESS (medium) high bit = not owned, low 30 bits = capacity
-    this->unk20 = 0;
+    hkMemoryAllocator* alloc = (hkMemoryAllocator*)this->allocator;  // src: GUESS (medium) allocator held at +0x38
+    int capacityAndFlags = this->intCapacityAndFlags;  // src: GUESS (medium) high bit = not owned, low 30 bits = capacity
+    this->intCount = 0;
     if (capacityAndFlags >= 0) {
-        ((void (*)(void*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)alloc)->bufFree)(alloc, (void*)this->unk18, (capacityAndFlags & 0x3fffffff) * 4);
+        ((void (*)(void*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)alloc)->bufFree)(alloc, (void*)this->intValues, (capacityAndFlags & 0x3fffffff) * 4);
     }
-    *(void**)&this->unk18 = 0;
-    this->unk24 = 0x80000000;
-    alloc = (hkMemoryAllocator*)this->unk38;
-    int pairCapacityAndFlags = this->unk34;  // src: GUESS (medium) same flag layout for the second array
-    this->unk30 = 0;
+    *(void**)&this->intValues = 0;
+    this->intCapacityAndFlags = 0x80000000;
+    alloc = (hkMemoryAllocator*)this->allocator;
+    int pairCapacityAndFlags = this->int64CapacityAndFlags;  // src: GUESS (medium) same flag layout for the second array
+    this->int64Count = 0;
     if (pairCapacityAndFlags >= 0) {
-        ((void (*)(void*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)alloc)->bufFree)(alloc, this->unk28, (pairCapacityAndFlags & 0x3fffffff) * 8);
+        ((void (*)(void*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)alloc)->bufFree)(alloc, this->int64Values, (pairCapacityAndFlags & 0x3fffffff) * 8);
     }
-    this->unk28 = 0;
-    this->unk34 = 0x80000000;
+    this->int64Values = 0;
+    this->int64CapacityAndFlags = 0x80000000;
     *(void**)this = hkDataRefCounted_vftable;
     return (void**)hkDataRefCounted_vftable;
 }

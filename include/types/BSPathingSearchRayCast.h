@@ -26,7 +26,7 @@ struct BSPathingSearchRayCast {
     // flat union member was: const BSPathingSearchRayCast_vtbl* vtbl;      // classhdr: vtable access
 
     uint8_t startLocation[48];                // 08  std::uint8_t [0x30]  // src: FO4_PDB (confidence: high) BSPathingSearchRayCast::StartLocation (old: unk08)
-    float unk38;                              // 38
+    float endLocation;                        // 38  // src: GUESS (confidence: high) (second pathing location, BuildPath uses it as the end of the path)
     float unk3C;                              // 3C
     float unk40;                              // 40
     unsigned char _pad_44[0x24];
@@ -39,13 +39,13 @@ struct BSPathingSearchRayCast {
     float boundsMaxY;                         // 84  // src: FO4_PDB +0x84 (old: unk84)
     float boundsMaxZ;                         // 88  // src: FO4_PDB +0x88 (old: unk88)
     float actorRadius;                        // 8C  // src: FO4_PDB +0x8C (old: unk8C)
-    uint64_t unk90;                           // 90  std::uint64_t
-    uint32_t unk98;                           // 98  std::uint32_t
+    uint64_t aabbCacheBuffer;                 // 90  std::uint64_t  // src: GUESS (confidence: high) (temporary block sized by getAabbCacheSize, freed by ReleaseBuffers)
+    uint32_t aabbCacheSize;                   // 98  std::uint32_t  // src: GUESS (confidence: high) (set from getAabbCacheSize, sizes the block on free)
     unsigned char _pad_9C[0x4];
-    uint64_t unkA0;                           // A0  std::uint64_t
-    uint64_t unkA8;                           // A8  std::uint64_t
-    hkpClosestRayHitCollector* unkB0;         // B0  (retail code: hkpClosestRayHitCollector)
-    uint32_t unkB8;                           // B8  std::uint32_t
+    uint64_t physicsWorld;                    // A0  std::uint64_t  // src: GUESS (confidence: high) (set from the cell GetBhkWorld, rays are cast in it)
+    uint64_t pickData;                        // A8  std::uint64_t  // src: GUESS (confidence: medium) (holds ray origin and direction, passed to bhkWorld PickObject and the query)
+    hkpClosestRayHitCollector* hitCollector;  // B0  (retail code: hkpClosestRayHitCollector)  // src: GUESS (confidence: high) (typed hkpClosestRayHitCollector, linked into the pick data)
+    uint32_t rayCastCount;                    // B8  std::uint32_t  // src: GUESS (confidence: high) (zeroed by BuildPath and incremented for every ray set up)
     uint32_t maxStep;                         // BC  std::uint32_t  // src: FO4_PDB +0xBC (old: unkBC)
     uint32_t maxJump;                         // C0  std::uint32_t  // src: FO4_PDB +0xC0 (old: unkC0)
     unsigned char _pad_C4[0x4];
@@ -70,7 +70,7 @@ struct BSPathingSearchRayCast {
 
 static_assert(sizeof(BSPathingSearchRayCast) == 0xC8, "BSPathingSearchRayCast layout");
 static_assert(offsetof(BSPathingSearchRayCast, startLocation) == 0x08, "BSPathingSearchRayCast layout");
-static_assert(offsetof(BSPathingSearchRayCast, unk38) == 0x38, "BSPathingSearchRayCast layout");
+static_assert(offsetof(BSPathingSearchRayCast, endLocation) == 0x38, "BSPathingSearchRayCast layout");
 static_assert(offsetof(BSPathingSearchRayCast, unk3C) == 0x3C, "BSPathingSearchRayCast layout");
 static_assert(offsetof(BSPathingSearchRayCast, unk40) == 0x40, "BSPathingSearchRayCast layout");
 static_assert(offsetof(BSPathingSearchRayCast, request) == 0x68, "BSPathingSearchRayCast layout");
@@ -82,11 +82,11 @@ static_assert(offsetof(BSPathingSearchRayCast, boundsMaxX) == 0x80, "BSPathingSe
 static_assert(offsetof(BSPathingSearchRayCast, boundsMaxY) == 0x84, "BSPathingSearchRayCast layout");
 static_assert(offsetof(BSPathingSearchRayCast, boundsMaxZ) == 0x88, "BSPathingSearchRayCast layout");
 static_assert(offsetof(BSPathingSearchRayCast, actorRadius) == 0x8C, "BSPathingSearchRayCast layout");
-static_assert(offsetof(BSPathingSearchRayCast, unk90) == 0x90, "BSPathingSearchRayCast layout");
-static_assert(offsetof(BSPathingSearchRayCast, unk98) == 0x98, "BSPathingSearchRayCast layout");
-static_assert(offsetof(BSPathingSearchRayCast, unkA0) == 0xA0, "BSPathingSearchRayCast layout");
-static_assert(offsetof(BSPathingSearchRayCast, unkA8) == 0xA8, "BSPathingSearchRayCast layout");
-static_assert(offsetof(BSPathingSearchRayCast, unkB0) == 0xB0, "BSPathingSearchRayCast layout");
-static_assert(offsetof(BSPathingSearchRayCast, unkB8) == 0xB8, "BSPathingSearchRayCast layout");
+static_assert(offsetof(BSPathingSearchRayCast, aabbCacheBuffer) == 0x90, "BSPathingSearchRayCast layout");
+static_assert(offsetof(BSPathingSearchRayCast, aabbCacheSize) == 0x98, "BSPathingSearchRayCast layout");
+static_assert(offsetof(BSPathingSearchRayCast, physicsWorld) == 0xA0, "BSPathingSearchRayCast layout");
+static_assert(offsetof(BSPathingSearchRayCast, pickData) == 0xA8, "BSPathingSearchRayCast layout");
+static_assert(offsetof(BSPathingSearchRayCast, hitCollector) == 0xB0, "BSPathingSearchRayCast layout");
+static_assert(offsetof(BSPathingSearchRayCast, rayCastCount) == 0xB8, "BSPathingSearchRayCast layout");
 static_assert(offsetof(BSPathingSearchRayCast, maxStep) == 0xBC, "BSPathingSearchRayCast layout");
 static_assert(offsetof(BSPathingSearchRayCast, maxJump) == 0xC0, "BSPathingSearchRayCast layout");

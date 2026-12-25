@@ -165,7 +165,7 @@ static_assert(offsetof(BSRangeNode, flags) == 0xF4, "BSRangeNode layout");
 static_assert(offsetof(BSRangeNode, userData) == 0xF8, "BSRangeNode layout");
 static_assert(offsetof(BSRangeNode, fadeAmount) == 0x100, "BSRangeNode layout");
 static_assert(offsetof(BSRangeNode, lastUpdatedFrameCounter) == 0x104, "BSRangeNode layout");
-static_assert(offsetof(BSRangeNode, unk108) == 0x108, "BSRangeNode layout");
+static_assert(offsetof(BSRangeNode, lodMode) == 0x108, "BSRangeNode layout");
 static_assert(offsetof(BSRangeNode, flags02) == 0x109, "BSRangeNode layout");
 static_assert(offsetof(BSRangeNode, unk10A) == 0x10A, "BSRangeNode layout");
 static_assert(offsetof(BSRangeNode, pad10C) == 0x10C, "BSRangeNode layout");

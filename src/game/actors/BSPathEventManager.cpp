@@ -59,12 +59,12 @@ void BSPathEventManager::TriggerEvents(unsigned long long key /* src: GUESS (med
         return;
 
     BSCRC32_CRC_8Bytes(&hash, key);
-    ScatterEntry* table = (ScatterEntry*)this->unk90;  // src: GUESS (medium)
+    ScatterEntry* table = (ScatterEntry*)this->requestMapEntries;  // src: GUESS (medium)
     if (!table)
         return;
 
-    ScatterEntry* sentinel = (ScatterEntry*)this->unk80;  // src: GUESS (medium)
-    ScatterEntry* entry = &table[hash & (this->unk74 - 1)];  // src: GUESS (medium)
+    ScatterEntry* sentinel = (ScatterEntry*)this->requestMapSentinel;  // src: GUESS (medium)
+    ScatterEntry* entry = &table[hash & (this->requestMapCapacity - 1)];  // src: GUESS (medium)
     for (bool done = (entry->next == nullptr); !done; done = (entry == sentinel)) {
         if (entry->key == key) {
             IdArray* arr = entry->value;  // src: GUESS (medium)
@@ -72,25 +72,25 @@ void BSPathEventManager::TriggerEvents(unsigned long long key /* src: GUESS (med
                 param.flag = flag;
                 for (unsigned j = 0; j < arr->size; ++j) {  // src: GUESS (high)
                     param.id = arr->data[j];
-                    BSTEventSource_T_SendEvent_120f0((BSTEventSource*)&this->unk10, &param);
+                    BSTEventSource_T_SendEvent_120f0((BSTEventSource*)&this->eventSource, &param);
                 }
                 delete arr;
             }
 
             BSCRC32_CRC_8Bytes(&hash, key);
-            ScatterEntry* table2 = (ScatterEntry*)this->unk90;  // src: GUESS (medium)
+            ScatterEntry* table2 = (ScatterEntry*)this->requestMapEntries;  // src: GUESS (medium)
             if (table2) {
-                ScatterEntry* cur = &table2[hash & (this->unk74 - 1)];  // src: GUESS (medium)
+                ScatterEntry* cur = &table2[hash & (this->requestMapCapacity - 1)];  // src: GUESS (medium)
                 if (cur->next) {
                     ScatterEntry* prev = nullptr;  // src: GUESS (medium)
                     while (cur->key != key) {
                         prev = cur;
                         cur = cur->next;
-                        if (cur == (ScatterEntry*)this->unk80)
+                        if (cur == (ScatterEntry*)this->requestMapSentinel)
                             return;
                     }
                     ScatterEntry* nextNode = cur->next;  // src: GUESS (medium)
-                    ScatterEntry* endNode = (ScatterEntry*)this->unk80;  // src: GUESS (medium)
+                    ScatterEntry* endNode = (ScatterEntry*)this->requestMapSentinel;  // src: GUESS (medium)
                     if (nextNode == endNode) {
                         if (prev)
                             prev->next = endNode;
@@ -108,7 +108,7 @@ void BSPathEventManager::TriggerEvents(unsigned long long key /* src: GUESS (med
                         }
                         nextNode->next = nullptr;
                     }
-                    ++this->unk78;
+                    ++this->requestMapFreeCount;
                 }
             }
             return;

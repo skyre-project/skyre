@@ -36,27 +36,27 @@ struct CombatCoverLocation : public CombatObject {
 
     // flat union member was: const CombatCoverLocation_vtbl* vtbl;         // classhdr: vtable access
 
-    uint8_t unk10[1];                         // 10  std::uint8_t [0x1]
+    uint8_t coverHeightSteps[1];              // 10  std::uint8_t [0x1]  // src: GUESS (confidence: medium) (first edge byte; CheckCover takes times 16 as cover height, 15 is unlimited)
     uint8_t unk11[1];                         // 11  std::uint8_t [0x1]
     uint8_t unk12[1];                         // 12  std::uint8_t [0x1]
-    uint8_t unk13[5];                         // 13  std::uint8_t [0x5]
-    void* unk18;                              // 18
+    uint8_t isLedge[5];                       // 13  std::uint8_t [0x5]  // src: GUESS (confidence: medium) (edge byte 3: when set the positions are offset by the ledge distance)
+    void* navMeshInfo;                        // 18  // src: GUESS (confidence: high) (loaded through BSNavmeshInfoMap from a saved form id)
     uint16_t unk20;                           // 20  std::uint16_t
     unsigned char _pad_22[0x6];
     uint32_t unk28;                           // 28  std::uint32_t
     unsigned char _pad_2C[0x4];
-    uint8_t unk30[4];                         // 30  std::uint8_t [0x4]
-    uint8_t unk34[24];                        // 34  std::uint8_t [0x18]
-    uint8_t unk4C[12];                        // 4C  std::uint8_t [0xC]
-    uint8_t unk58[12];                        // 58  std::uint8_t [0xC]
-    uint8_t unk64[4];                         // 64  std::uint8_t [0x4]
-    int32_t unk68;                            // 68  std::int32_t
-    uint8_t unk6C[12];                        // 6C  std::uint8_t [0xC]
-    uint8_t unk78[12];                        // 78  std::uint8_t [0xC]
-    uint8_t unk84[12];                        // 84  std::uint8_t [0xC]
-    uint8_t unk90[4];                         // 90  std::uint8_t [0x4]
+    uint8_t edgeKey[4];                       // 30  std::uint8_t [0x4]  // src: GUESS (confidence: medium) (copied from the cover edge field that keys CombatCoverMap)
+    uint8_t edgeEndPoints[24];                // 34  std::uint8_t [0x18]  // src: GUESS (confidence: medium) (two points of the copied cover edge, used by CheckCover and position search)
+    uint8_t coverNormal[12];                  // 4C  std::uint8_t [0xC]  // src: GUESS (confidence: medium) (edge vector along which the position is offset from the edge)
+    uint8_t edgeDirection[12];                // 58  std::uint8_t [0xC]  // src: GUESS (confidence: medium) (edge vector scaled by the distance along the edge from its first point)
+    uint8_t edgeLength[4];                    // 64  std::uint8_t [0x4]  // src: GUESS (confidence: medium) (edge float; half of it splits which end the attack position steps past)
+    int32_t actorHandle;                      // 68  std::int32_t  // src: GUESS (confidence: medium) (actor handle from the search; saved as an actor and resolved for height)
+    uint8_t coverPosition[12];                // 6C  std::uint8_t [0xC]  // src: GUESS (confidence: high) (primary cover point; path destination and point tested for safety)
+    uint8_t attackPosition[12];               // 78  std::uint8_t [0xC]  // src: GUESS (confidence: medium) (second point past the edge or ledge; the actor looks toward it from cover)
+    uint8_t threatPosition[12];               // 84  std::uint8_t [0xC]  // src: GUESS (confidence: medium) (copied from the search point that cover is checked against)
+    uint8_t coverMapKey[4];                   // 90  std::uint8_t [0x4]  // src: GUESS (confidence: medium) (copy of the edge key, used to find the entry in CombatCoverMap UnreserveCover)
     uint8_t unk94[4];                         // 94  std::uint8_t [0x4]
-    uint8_t unk98[8];                         // 98  std::uint8_t [0x8]
+    uint8_t distanceAlongEdge[8];             // 98  std::uint8_t [0x8]  // src: GUESS (confidence: medium) (position on the edge; centre of the span reserved by this location)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void* Destruct();                        // sub_140814a90
@@ -70,22 +70,22 @@ struct CombatCoverLocation : public CombatObject {
 static_assert(sizeof(CombatCoverLocation) == 0xA0, "CombatCoverLocation layout");
 static_assert(offsetof(CombatCoverLocation, _refCount) == 0x08, "CombatCoverLocation layout");
 static_assert(offsetof(CombatCoverLocation, unk0C) == 0x0C, "CombatCoverLocation layout");
-static_assert(offsetof(CombatCoverLocation, unk10) == 0x10, "CombatCoverLocation layout");
+static_assert(offsetof(CombatCoverLocation, coverHeightSteps) == 0x10, "CombatCoverLocation layout");
 static_assert(offsetof(CombatCoverLocation, unk11) == 0x11, "CombatCoverLocation layout");
 static_assert(offsetof(CombatCoverLocation, unk12) == 0x12, "CombatCoverLocation layout");
-static_assert(offsetof(CombatCoverLocation, unk13) == 0x13, "CombatCoverLocation layout");
-static_assert(offsetof(CombatCoverLocation, unk18) == 0x18, "CombatCoverLocation layout");
+static_assert(offsetof(CombatCoverLocation, isLedge) == 0x13, "CombatCoverLocation layout");
+static_assert(offsetof(CombatCoverLocation, navMeshInfo) == 0x18, "CombatCoverLocation layout");
 static_assert(offsetof(CombatCoverLocation, unk20) == 0x20, "CombatCoverLocation layout");
 static_assert(offsetof(CombatCoverLocation, unk28) == 0x28, "CombatCoverLocation layout");
-static_assert(offsetof(CombatCoverLocation, unk30) == 0x30, "CombatCoverLocation layout");
-static_assert(offsetof(CombatCoverLocation, unk34) == 0x34, "CombatCoverLocation layout");
-static_assert(offsetof(CombatCoverLocation, unk4C) == 0x4C, "CombatCoverLocation layout");
-static_assert(offsetof(CombatCoverLocation, unk58) == 0x58, "CombatCoverLocation layout");
-static_assert(offsetof(CombatCoverLocation, unk64) == 0x64, "CombatCoverLocation layout");
-static_assert(offsetof(CombatCoverLocation, unk68) == 0x68, "CombatCoverLocation layout");
-static_assert(offsetof(CombatCoverLocation, unk6C) == 0x6C, "CombatCoverLocation layout");
-static_assert(offsetof(CombatCoverLocation, unk78) == 0x78, "CombatCoverLocation layout");
-static_assert(offsetof(CombatCoverLocation, unk84) == 0x84, "CombatCoverLocation layout");
-static_assert(offsetof(CombatCoverLocation, unk90) == 0x90, "CombatCoverLocation layout");
+static_assert(offsetof(CombatCoverLocation, edgeKey) == 0x30, "CombatCoverLocation layout");
+static_assert(offsetof(CombatCoverLocation, edgeEndPoints) == 0x34, "CombatCoverLocation layout");
+static_assert(offsetof(CombatCoverLocation, coverNormal) == 0x4C, "CombatCoverLocation layout");
+static_assert(offsetof(CombatCoverLocation, edgeDirection) == 0x58, "CombatCoverLocation layout");
+static_assert(offsetof(CombatCoverLocation, edgeLength) == 0x64, "CombatCoverLocation layout");
+static_assert(offsetof(CombatCoverLocation, actorHandle) == 0x68, "CombatCoverLocation layout");
+static_assert(offsetof(CombatCoverLocation, coverPosition) == 0x6C, "CombatCoverLocation layout");
+static_assert(offsetof(CombatCoverLocation, attackPosition) == 0x78, "CombatCoverLocation layout");
+static_assert(offsetof(CombatCoverLocation, threatPosition) == 0x84, "CombatCoverLocation layout");
+static_assert(offsetof(CombatCoverLocation, coverMapKey) == 0x90, "CombatCoverLocation layout");
 static_assert(offsetof(CombatCoverLocation, unk94) == 0x94, "CombatCoverLocation layout");
-static_assert(offsetof(CombatCoverLocation, unk98) == 0x98, "CombatCoverLocation layout");
+static_assert(offsetof(CombatCoverLocation, distanceAlongEdge) == 0x98, "CombatCoverLocation layout");

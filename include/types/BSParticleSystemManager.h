@@ -183,7 +183,7 @@ static_assert(offsetof(BSParticleSystemManager, flags) == 0xF4, "BSParticleSyste
 static_assert(offsetof(BSParticleSystemManager, userData) == 0xF8, "BSParticleSystemManager layout");
 static_assert(offsetof(BSParticleSystemManager, fadeAmount) == 0x100, "BSParticleSystemManager layout");
 static_assert(offsetof(BSParticleSystemManager, lastUpdatedFrameCounter) == 0x104, "BSParticleSystemManager layout");
-static_assert(offsetof(BSParticleSystemManager, unk108) == 0x108, "BSParticleSystemManager layout");
+static_assert(offsetof(BSParticleSystemManager, lodMode) == 0x108, "BSParticleSystemManager layout");
 static_assert(offsetof(BSParticleSystemManager, flags02) == 0x109, "BSParticleSystemManager layout");
 static_assert(offsetof(BSParticleSystemManager, unk10A) == 0x10A, "BSParticleSystemManager layout");
 static_assert(offsetof(BSParticleSystemManager, pad10C) == 0x10C, "BSParticleSystemManager layout");

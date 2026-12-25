@@ -2794,8 +2794,8 @@ bool TESObjectREFR::Disable_140a56710(bool fadeOut /* src: GUESS (medium) */, bo
             if (root3D) {
                 BSFadeNode* fadeNode = root3D->AsFadeNode();  // src: GUESS (medium)
                 if (fadeNode) {
-                    fadeNode->unk153 &= 0xF9u;
-                    fadeNode->unk153 |= 9u;
+                    fadeNode->fadeStateFlags &= 0xF9u;
+                    fadeNode->fadeStateFlags |= 9u;
                 }
             }
             sub_1402754c0(this);
@@ -2860,10 +2860,10 @@ char TESObjectREFR::Enable(char enable /* src: GUESS (medium) */, char notify /*
         if (owner) {
             BSFadeNode* data = owner->AsFadeNode();  // src: GUESS (low)
             if (data) {
-                if ((data->unk153 & 0xF) == 9) {
+                if ((data->fadeStateFlags & 0xF) == 9) {
                     unsigned char bits = TES_GetLODMult(origSelf->data.objectReference);  // src: GUESS (low)
-                    data->unk153 &= 0xF0;
-                    data->unk153 |= (unsigned char)(bits & 0xF);
+                    data->fadeStateFlags &= 0xF0;
+                    data->fadeStateFlags |= (unsigned char)(bits & 0xF);
                 }
             }
         }

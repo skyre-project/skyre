@@ -151,7 +151,7 @@ static_assert(offsetof(BSLines, flags) == 0xF4, "BSLines layout");
 static_assert(offsetof(BSLines, userData) == 0xF8, "BSLines layout");
 static_assert(offsetof(BSLines, fadeAmount) == 0x100, "BSLines layout");
 static_assert(offsetof(BSLines, lastUpdatedFrameCounter) == 0x104, "BSLines layout");
-static_assert(offsetof(BSLines, unk108) == 0x108, "BSLines layout");
+static_assert(offsetof(BSLines, lodMode) == 0x108, "BSLines layout");
 static_assert(offsetof(BSLines, flags02) == 0x109, "BSLines layout");
 static_assert(offsetof(BSLines, unk10A) == 0x10A, "BSLines layout");
 static_assert(offsetof(BSLines, pad10C) == 0x10C, "BSLines layout");

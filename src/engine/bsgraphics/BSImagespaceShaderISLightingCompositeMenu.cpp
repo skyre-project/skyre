@@ -136,7 +136,7 @@ BSImagespaceShaderISLightingCompositeMenu* BSImagespaceShaderISLightingComposite
         if (idx != 0xFFFFFFFFu)
             ((char**)arr->unk00)[idx] = str_ShadowMask;
     }
-    *(unsigned short*)&this->unk1A0 = 0x1;  // 1A0 is a bool in the header; the 16-bit store is kept as written; src: GUESS (confidence: medium) (read off the code: member BSImagespaceShaderISLightingCompositeMenu (member unk1A0))
+    *(unsigned short*)&this->skipsGeometrySetup = 0x1;  // 1A0 is a bool in the header; the 16-bit store is kept as written; src: GUESS (confidence: medium) (read off the code: member BSImagespaceShaderISLightingCompositeMenu (member skipsGeometrySetup))
     this->BSImagespaceShader::LoadShaders();
     return this;
 }

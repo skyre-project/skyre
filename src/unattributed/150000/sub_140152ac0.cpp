@@ -4,5 +4,5 @@
 extern "C" void sub_140152970(void* a1, char a2);
 
 extern "C" void sub_140152ac0(BSQueuedResourceCollection* self /* src: GUESS (low) */) {
-    sub_140152970(&self->unk58, 1);
+    sub_140152970(&self->entryCapacity, 1);
 }

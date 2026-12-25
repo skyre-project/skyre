@@ -381,18 +381,18 @@ TESWeather* TESWeather::Construct() {
     this->precipitationData = nullptr;
     this->referenceEffect = nullptr;
     this->cloudLayerDisabledBits = 0;
-    this->unk778 = 0xffffff;
-    this->unk77C = 0xffffff;
-    this->unk780 = 0xffffff;
-    this->unk784 = 0xffffff;
-    this->unk798 = 0xffffff;
-    this->unk79C = 0xffffff;
-    this->unk7A0 = 0xffffff;
-    this->unk7A4 = 0xffffff;
-    this->unk788 = 0xffffff;
-    this->unk78C = 0xffffff;
-    this->unk790 = 0xffffff;
-    this->unk794 = 0xffffff;
+    this->waterSunriseColor = 0xffffff;
+    this->waterDayColor = 0xffffff;
+    this->waterSunsetColor = 0xffffff;
+    this->waterNightColor = 0xffffff;
+    this->moonSunriseColor = 0xffffff;
+    this->moonDayColor = 0xffffff;
+    this->moonSunsetColor = 0xffffff;
+    this->moonNightColor = 0xffffff;
+    this->sunGlareSunriseColor = 0xffffff;
+    this->sunGlareDayColor = 0xffffff;
+    this->sunGlareSunsetColor = 0xffffff;
+    this->sunGlareNightColor = 0xffffff;
     this->sunGlareLensFlare = nullptr;
     return this;
 }
@@ -463,16 +463,16 @@ bool TESWeather::Load(TESFile* mod) {
                         unsigned nam0Size = mod->actualChunkSize;  // src: GUESS (medium) chunk size of NAM0
                         mod->ReadData(&this->unk698, nam0Size);
                         if (nam0Size <= 0xC0) {
-                            this->unk758 = this->unk6A8;
-                            this->unk75C = this->unk6AC;
-                            this->unk760 = this->unk6B0;
-                            this->unk764 = this->unk6B4;
+                            this->fogFarSunriseColor = this->unk6A8;
+                            this->fogFarDayColor = this->unk6AC;
+                            this->fogFarSunsetColor = this->unk6B0;
+                            this->fogFarNightColor = this->unk6B4;
                         }
                         if (mod->currentform.formVersion < 0x24) {
-                            this->unk778 = 0xFFFFFF;
-                            this->unk77C = 0xFFFFFF;
-                            this->unk780 = 0xFFFFFF;
-                            this->unk784 = 0xFFFFFF;
+                            this->waterSunriseColor = 0xFFFFFF;
+                            this->waterDayColor = 0xFFFFFF;
+                            this->waterSunsetColor = 0xFFFFFF;
+                            this->waterNightColor = 0xFFFFFF;
                         }
                         if (*(char*)&mod->isBigEndian)
                             SwapDwords((char*)&this->unk698, 0x44);
@@ -490,14 +490,14 @@ bool TESWeather::Load(TESFile* mod) {
                         TESFile_ReadUInt32_46260((char*)mod, &this->cloudLayerDisabledBits);
                         break;
                     case 0x324D414E:  // NAM2
-                        mod->ReadData(&this->unk798, 0x10);
+                        mod->ReadData(&this->moonSunriseColor, 0x10);
                         if (*(char*)&mod->isBigEndian)
-                            SwapDwords((char*)&this->unk798, 4);
+                            SwapDwords((char*)&this->moonSunriseColor, 4);
                         break;
                     case 0x334D414E:  // NAM3
-                        mod->ReadData(&this->unk788, 0x10);
+                        mod->ReadData(&this->sunGlareSunriseColor, 0x10);
                         if (*(char*)&mod->isBigEndian)
-                            SwapDwords((char*)&this->unk788, 4);
+                            SwapDwords((char*)&this->sunGlareSunriseColor, 4);
                         break;
                     case 0x41544144: {  // DATA
                         int sz = mod->actualChunkSize;
@@ -941,18 +941,18 @@ long long TESWeather::InitializeData_140309230() {
     this->precipitationData = nullptr;
     this->referenceEffect = nullptr;
     this->cloudLayerDisabledBits = 0;
-    this->unk778 = 0xFFFFFF;
-    this->unk77C = 0xFFFFFF;
-    this->unk780 = 0xFFFFFF;
-    this->unk784 = 0xFFFFFF;
-    this->unk798 = 0xFFFFFF;
-    this->unk79C = 0xFFFFFF;
-    this->unk7A0 = 0xFFFFFF;
-    this->unk7A4 = 0xFFFFFF;
-    this->unk788 = 0xFFFFFF;
-    this->unk78C = 0xFFFFFF;
-    this->unk790 = 0xFFFFFF;
-    this->unk794 = 0xFFFFFF;
+    this->waterSunriseColor = 0xFFFFFF;
+    this->waterDayColor = 0xFFFFFF;
+    this->waterSunsetColor = 0xFFFFFF;
+    this->waterNightColor = 0xFFFFFF;
+    this->moonSunriseColor = 0xFFFFFF;
+    this->moonDayColor = 0xFFFFFF;
+    this->moonSunsetColor = 0xFFFFFF;
+    this->moonNightColor = 0xFFFFFF;
+    this->sunGlareSunriseColor = 0xFFFFFF;
+    this->sunGlareDayColor = 0xFFFFFF;
+    this->sunGlareSunsetColor = 0xFFFFFF;
+    this->sunGlareNightColor = 0xFFFFFF;
     this->sunGlareLensFlare = nullptr;
     return 0;
 }

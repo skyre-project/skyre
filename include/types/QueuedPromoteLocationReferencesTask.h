@@ -46,7 +46,7 @@ struct QueuedPromoteLocationReferencesTask : public QueuedPromoteReferencesTask 
 
 static_assert(sizeof(QueuedPromoteLocationReferencesTask) == 0x58, "QueuedPromoteLocationReferencesTask layout");
 static_assert(offsetof(QueuedPromoteLocationReferencesTask, refCount) == 0x08, "QueuedPromoteLocationReferencesTask layout");
-static_assert(offsetof(QueuedPromoteLocationReferencesTask, unk0C) == 0x0C, "QueuedPromoteLocationReferencesTask layout");
+static_assert(offsetof(QueuedPromoteLocationReferencesTask, taskState) == 0x0C, "QueuedPromoteLocationReferencesTask layout");
 static_assert(offsetof(QueuedPromoteLocationReferencesTask, unk10) == 0x10, "QueuedPromoteLocationReferencesTask layout");
 static_assert(offsetof(QueuedPromoteLocationReferencesTask, refDataArray) == 0x18, "QueuedPromoteLocationReferencesTask layout");
 static_assert(offsetof(QueuedPromoteLocationReferencesTask, promotedRefsArray) == 0x30, "QueuedPromoteLocationReferencesTask layout");

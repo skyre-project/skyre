@@ -72,7 +72,7 @@ struct Node {
 bhkEntityListener* bhkEntityListener::DeletingDtor(char deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1403f69d0);
     // Base-class destructor runs on the subobject at +0x10.
-    sub_1403f67b0(&this->unk10);  // src: GUESS (low)
+    sub_1403f67b0(&this->trackedObjects);  // src: GUESS (low)
     (*(void**)this) = hkpEntityListener_vftable;
     // Bit 0 of the flags requests freeing the object itself (sized delete, 0x18 bytes).
     if ((deleteFlags & 1) != 0)
@@ -92,9 +92,9 @@ long long bhkEntityListener::entityRemovedCallback_141081a20(hkpEntity* a_entity
         // (straight to the tag restore) when the returned object's count at +8 is zero; we had no such check.
         if (match->unk08 == 0)
             return tagGuard.old;
-        HavokListenerListNode* listHead = this->unk10;  // src: GUESS (medium) (sentinel node of circular list at +0x10)
+        HavokListenerListNode* listHead = this->trackedObjects;  // src: GUESS (medium) (sentinel node of circular list at +0x10)
         HavokListenerListNode* node = listHead ? listHead->next : 0;  // src: GUESS (medium) (list iterator) [retyped node -> HavokListenerListNode: GUESS (confidence: medium), read off the code]
-        HavokListenerListNode* victim = this->unk10;  // src: GUESS (low) (node chosen for removal)
+        HavokListenerListNode* victim = this->trackedObjects;  // src: GUESS (low) (node chosen for removal)
         HavokListenerListNode* candidate = victim;  // src: GUESS (low) (last matching node seen during walk)
         if (node != listHead) {
             while ((char*)victim == (char*)listHead) {
@@ -136,7 +136,7 @@ void bhkEntityListener::entityAddedCallback(hkpEntity* entity /* src: GUESS (hig
         return;
 
     TagScope_141081b50 tag(0x38);
-    Node** headPtr = (Node**)(&this->unk10);  // src: GUESS (high) list head at +0x10
+    Node** headPtr = (Node**)(&this->trackedObjects);  // src: GUESS (high) list head at +0x10
     if (!*headPtr) {
         if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));

@@ -14,8 +14,8 @@ struct BSPlatform__BSBNETFile__download {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~BSPlatform__BSBNETFile__download(); // slot 000 (no vtable struct)
 
-    clib::BSString unk08;                     // 08  BSString
-    uint8_t unk18[24];                        // 18  std::uint8_t [0x18]
+    clib::BSString fileName;                  // 08  BSString  // src: GUESS (confidence: medium) (second part of the V2 text, appended to the base path as the download target)
+    uint8_t contentId[24];                    // 18  std::uint8_t [0x18]  // src: GUESS (confidence: high) (set from a path by ContentId calls and read back as the ContentId text)
     uint64_t unk30;                           // 30  std::uint64_t
     unsigned char _pad_38[0x8];
     uint8_t unk40[8];                         // 40  std::uint8_t [0x8]
@@ -32,8 +32,8 @@ struct BSPlatform__BSBNETFile__download {
 };
 
 static_assert(sizeof(BSPlatform__BSBNETFile__download) == 0x80, "BSPlatform__BSBNETFile__download layout");
-static_assert(offsetof(BSPlatform__BSBNETFile__download, unk08) == 0x08, "BSPlatform__BSBNETFile__download layout");
-static_assert(offsetof(BSPlatform__BSBNETFile__download, unk18) == 0x18, "BSPlatform__BSBNETFile__download layout");
+static_assert(offsetof(BSPlatform__BSBNETFile__download, fileName) == 0x08, "BSPlatform__BSBNETFile__download layout");
+static_assert(offsetof(BSPlatform__BSBNETFile__download, contentId) == 0x18, "BSPlatform__BSBNETFile__download layout");
 static_assert(offsetof(BSPlatform__BSBNETFile__download, unk30) == 0x30, "BSPlatform__BSBNETFile__download layout");
 static_assert(offsetof(BSPlatform__BSBNETFile__download, unk40) == 0x40, "BSPlatform__BSBNETFile__download layout");
 static_assert(offsetof(BSPlatform__BSBNETFile__download, unk48) == 0x48, "BSPlatform__BSBNETFile__download layout");

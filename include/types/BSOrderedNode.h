@@ -162,7 +162,7 @@ static_assert(offsetof(BSOrderedNode, flags) == 0xF4, "BSOrderedNode layout");
 static_assert(offsetof(BSOrderedNode, userData) == 0xF8, "BSOrderedNode layout");
 static_assert(offsetof(BSOrderedNode, fadeAmount) == 0x100, "BSOrderedNode layout");
 static_assert(offsetof(BSOrderedNode, lastUpdatedFrameCounter) == 0x104, "BSOrderedNode layout");
-static_assert(offsetof(BSOrderedNode, unk108) == 0x108, "BSOrderedNode layout");
+static_assert(offsetof(BSOrderedNode, lodMode) == 0x108, "BSOrderedNode layout");
 static_assert(offsetof(BSOrderedNode, flags02) == 0x109, "BSOrderedNode layout");
 static_assert(offsetof(BSOrderedNode, unk10A) == 0x10A, "BSOrderedNode layout");
 static_assert(offsetof(BSOrderedNode, pad10C) == 0x10C, "BSOrderedNode layout");

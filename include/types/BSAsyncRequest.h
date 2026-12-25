@@ -16,11 +16,11 @@ struct BSAsyncRequest {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~BSAsyncRequest();                   // slot 000 (no vtable struct)
 
-    uint8_t unk08[16];                        // 08  std::uint8_t [0x10]
+    uint8_t operationProxy[16];               // 08  std::uint8_t [0x10]  // src: GUESS (confidence: high) (cancelled with AsyncOperationProxy Cancel before destruction)
     unsigned char _pad_18[0x30];
     void* unk48;                              // 48  // src: SHAPE (gap member: 27 accesses in 1 functions, width from our code; no class evidence)
     unsigned char _pad_50[0x30];
-    void* unk80;                              // 80
+    void* callbackImpl;                       // 80  // src: GUESS (confidence: high) (std function implementation, deleted through its DeleteThis slot)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSAsyncRequest* DeletingDtor_BNetResult_UInt64_ContentIdResolution(int flags /* src: GUESS (medium) */); // sub_141282840
@@ -56,6 +56,6 @@ struct BSAsyncRequest {
 };
 
 static_assert(sizeof(BSAsyncRequest) == 0x88, "BSAsyncRequest layout");
-static_assert(offsetof(BSAsyncRequest, unk08) == 0x08, "BSAsyncRequest layout");
+static_assert(offsetof(BSAsyncRequest, operationProxy) == 0x08, "BSAsyncRequest layout");
 static_assert(offsetof(BSAsyncRequest, unk48) == 0x48, "BSAsyncRequest layout");
-static_assert(offsetof(BSAsyncRequest, unk80) == 0x80, "BSAsyncRequest layout");
+static_assert(offsetof(BSAsyncRequest, callbackImpl) == 0x80, "BSAsyncRequest layout");

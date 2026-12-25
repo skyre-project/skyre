@@ -23,8 +23,8 @@ unsigned int UIComponent::HitTest(const float* pt, void* out__p) {
     float x = pt[0];
     float y = pt[1];
     for (; p != nullptr; p = p->parent) {
-        x -= p->unk0C;
-        y -= p->unk10;
+        x -= p->offsetX;
+        y -= p->offsetY;
     }
     if (x <= self->right &&
         x >= self->left &&

@@ -867,7 +867,7 @@ void BGSDecalManager::UpdateSimpleDecals() {
                 // Dispatch on the task's state; each case either advances state or moves to the next slot.
                 int state = task->state;  // src: GUESS (medium) task state machine
                 if (state == 0) {
-                    if (task->unk30) {
+                    if (task->usesOcclusionQuery) {
                         task->state = 3;
                         BSTArray_InsertAddRef(&self->unk60[0], task);
                     } else {
@@ -879,7 +879,7 @@ void BGSDecalManager::UpdateSimpleDecals() {
                 int d = state - 4;
                 if (d == 0) {
                     if (sub_1404b3b70((void*)*cursor /* src: GUESS (low) */) != 2) {
-                        if (task->unk40) goto L35;
+                        if (task->occlusionQueryResult) goto L35;
                         task->state = 7;
                     }
                     ++cursor;

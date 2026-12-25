@@ -142,9 +142,9 @@ CombatAreaReference* CombatAreaReference::Construct_14080ed10(Opaque_14080ed10_o
     _InterlockedIncrement(&dword_14331c620);
     *(void**)&this->combatController = owner;
     this->owner = nullptr;
-    this->unk20 = 0;
-    this->unk28 = 1;
-    *(unsigned short*)&self->unk2C = 0x101;
+    this->updateTimer = 0;
+    this->priority = 1;
+    *(unsigned short*)&self->isEnabled = 0x101;
     *(void**)self = CombatAreaRadius_vftable;
     *(unsigned int*)&self->locationX = ((unsigned*)info)[0];
     *(unsigned int*)&self->locationY = ((unsigned*)info)[1];
@@ -156,7 +156,7 @@ CombatAreaReference* CombatAreaReference::Construct_14080ed10(Opaque_14080ed10_o
     *(uint32_t*)&this->unk58 = 0;
     // sub_1402f60c0 is TESObjectREFR::GetHandle; the handle is stored at +0x50.
     this->refHandle = *src->GetHandle(&outVal);
-    *(float*)&self->unk20 = AITimer_fTimer;
+    *(float*)&self->updateTimer = AITimer_fTimer;
     ((Struct_14080ed10_self*)self)->unk24 = 0x3E800000;
     return self;
 }
@@ -181,7 +181,7 @@ void CombatAreaReference::RefreshCachedReference() {
                         this->locationSpace = r->unk10;
                     }
                 } else {
-                    this->unk2C = 0;
+                    this->isEnabled = 0;
                 }
             }
         }
@@ -196,10 +196,10 @@ void CombatAreaReference::SaveGame(BGSSaveGameBuffer* stream /* src: GUESS (medi
     SKD_FN(14080ef80);
     CombatObject_SaveGame();
     stream->WriteTag3((unsigned long long)this->owner);
-    stream->SaveDataEndian(&this->unk28, 4u);
-    stream->SaveDataEndian(&this->unk2C, 1u);
-    stream->SaveDataEndian(&this->unk2D, 1u);
-    AITimer_SaveGame((float*)&this->unk20, stream);
+    stream->SaveDataEndian(&this->priority, 4u);
+    stream->SaveDataEndian(&this->isEnabled, 1u);
+    stream->SaveDataEndian(&this->isActive, 1u);
+    AITimer_SaveGame((float*)&this->updateTimer, stream);
     BGSWorldLocation_SaveGame(&this->locationX, stream);
     stream->SaveDataEndian(&this->combatAreaStandardRadius, 4u);
     unsigned handleId = this->refHandle;  // src: GUESS (low)
@@ -229,10 +229,10 @@ void CombatAreaReference::Load(BGSLoadGameBuffer* stream /* src: GUESS (medium) 
     formId = 0;
     stream->ReadTag3((int*)&formId);
     this->owner = TESForm_GetFormByNumericID(formId);
-    stream->LoadDataEndian(&this->unk28, 4);
-    stream->LoadDataEndian(&this->unk2C, 1);
-    stream->LoadDataEndian(&this->unk2D, 1);
-    AITimer_LoadGame((float*)&this->unk20, stream);
+    stream->LoadDataEndian(&this->priority, 4);
+    stream->LoadDataEndian(&this->isEnabled, 1);
+    stream->LoadDataEndian(&this->isActive, 1);
+    AITimer_LoadGame((float*)&this->updateTimer, stream);
     BGSWorldLocation_LoadGame(&this->locationX, stream);
     stream->LoadDataEndian(&this->combatAreaStandardRadius, 4);
     formId = 0;
@@ -276,9 +276,9 @@ CombatAreaHoldPosition* CombatAreaReference::Construct_14080f690(CombatControlle
     (*(void**)self) = vtbl_1419447f8;
     self->combatController = a2;
     self->owner = 0;
-    self->unk20 = 0;
-    self->unk28 = 1;
-    *(uint16_t*)&self->unk2C = 0x101;
+    self->updateTimer = 0;
+    self->priority = 1;
+    *(uint16_t*)&self->isEnabled = 0x101;
     *(uint32_t*)&self->locationX = a3->unk00;
     *(uint32_t*)&self->locationY = a3->unk04;
     *(uint32_t*)&self->locationZ = a3->unk08;
@@ -292,9 +292,9 @@ CombatAreaHoldPosition* CombatAreaReference::Construct_14080f690(CombatControlle
     _ReadWriteBarrier();
 
     (*(void**)self) = vtbl_141944930;
-    *(float*)&self->unk20 = AITimer_fTimer;
+    *(float*)&self->updateTimer = AITimer_fTimer;
     ((Struct_14080f690_self*)self)->unk24 = 0x3e800000;
-    self->unk28 = 3;
+    self->priority = 3;
     return self;
 }
 

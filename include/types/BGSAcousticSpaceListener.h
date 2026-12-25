@@ -63,7 +63,7 @@ struct BGSAcousticSpaceListener : public bhkEntityListener {
 
 static_assert(sizeof(BGSAcousticSpaceListener) == 0x50, "BGSAcousticSpaceListener layout");
 static_assert(offsetof(BGSAcousticSpaceListener, unk08) == 0x08, "BGSAcousticSpaceListener layout");
-static_assert(offsetof(BGSAcousticSpaceListener, unk0C) == 0x0C, "BGSAcousticSpaceListener layout");
-static_assert(offsetof(BGSAcousticSpaceListener, unk10) == 0x10, "BGSAcousticSpaceListener layout");
+static_assert(offsetof(BGSAcousticSpaceListener, isEnabled) == 0x0C, "BGSAcousticSpaceListener layout");
+static_assert(offsetof(BGSAcousticSpaceListener, trackedObjects) == 0x10, "BGSAcousticSpaceListener layout");
 static_assert(offsetof(BGSAcousticSpaceListener, unk18) == 0x18, "BGSAcousticSpaceListener layout");
 static_assert(offsetof(BGSAcousticSpaceListener, unk20) == 0x20, "BGSAcousticSpaceListener layout");

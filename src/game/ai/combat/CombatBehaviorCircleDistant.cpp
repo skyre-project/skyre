@@ -131,11 +131,11 @@ void CombatBehaviorCircleDistant::Enter() {
 
     Actor* actor;  // src: GUESS (medium)
     unsigned int handle1;  // src: GUESS (medium)
-    if (ctx->unkC8) {
-        actor = (Actor*)ctx->unkD0;
+    if (ctx->useActorPointers) {
+        actor = (Actor*)ctx->actor;
         handle1 = 0;
     } else {
-        handle1 = ctx->unk28;
+        handle1 = ctx->actorHandle;
         actor = 0;
     }
 
@@ -154,11 +154,11 @@ void CombatBehaviorCircleDistant::Enter() {
     CombatThreadContext* targetCtx = (CombatThreadContext*)((Struct_140885af0_unk158*)tlsBlock->unk158)->unk20;  // src: GUESS (medium)
     Struct_140885af0_targetRef* targetRef;  // src: GUESS (medium)
     unsigned int handle2;  // src: GUESS (medium)
-    if (targetCtx->unkC8) {
-        targetRef = (Struct_140885af0_targetRef*)targetCtx->unkD8;
+    if (targetCtx->useActorPointers) {
+        targetRef = (Struct_140885af0_targetRef*)targetCtx->target;
         handle2 = 0;
     } else {
-        handle2 = targetCtx->unk2C;
+        handle2 = targetCtx->targetHandle;
         targetRef = 0;
     }
 

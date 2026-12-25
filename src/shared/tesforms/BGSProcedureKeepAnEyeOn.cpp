@@ -143,7 +143,7 @@ bool BGSProcedureKeepAnEyeOn::ConsiderPursuingActor(Actor* apTarget /* name src:
                 if (!secondary || !secondary->IsRefAt(apTarget)) {
                     DetectionState* state = candidate->RequestDetectionState(apTarget, 3);  // src: GUESS (medium)
                     if (state) {
-                        if (state->lastDetectedTimeStamp > 0.0f && !state->unk15) {
+                        if (state->lastDetectedTimeStamp > 0.0f && !state->has360LOS) {
                             char* found1 = (char*)BGSProcedureBase_ParameterArray_GetParam(&this->parameters, 1u, (void*)cachedRef->unk10);  // src: GUESS (low)
                             BGSPackageDataLocation* entry1 = 0;  // src: GUESS (low)
                             BGSPackageDataLocation* entryBase1 = (BGSPackageDataLocation*)(found1 - 8);  // src: GUESS (low)

@@ -21,7 +21,7 @@ extern "C" char sub_14036e3c0(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCR
     if (castResult) {
         bhkCharacterController* actor = Actor_GetCharController((Actor*)castResult);  // src: GUESS (medium)
         if (actor) {
-            unsigned int state = actor->unk278;  // src: GUESS (medium)
+            unsigned int state = actor->currentShapeIndex;  // src: GUESS (medium)
             if (!state) {
                 bhkCharacterController_SetShapeType(actor, 1);
                 return 1;

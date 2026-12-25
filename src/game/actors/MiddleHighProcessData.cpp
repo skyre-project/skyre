@@ -358,8 +358,8 @@ void MiddleHighProcessData::Destruct() {
     Reset(this->lightingProperty);
     ClearList(this->refListChairBed, [](void* node) { BSSimpleList_Clear_7f6b0(node, nullptr, nullptr); });
     Reset(this->bodyPartPreload);
-    if (void* const buffer = this->unk278) {
-        this->unk278 = nullptr;
+    if (void* const buffer = this->projectileClones) {
+        this->projectileClones = nullptr;
         ReleaseRefCountedBuffer(buffer);
     }
     DeleteHiddenLimbs(this);
@@ -371,15 +371,15 @@ void MiddleHighProcessData::Destruct() {
     sub_1407338f0(this);
     MiddleHighUtil_ClearPerks(this);
 
-    if (this->unk278) ReleaseRefCountedBuffer(this->unk278);
+    if (this->projectileClones) ReleaseRefCountedBuffer(this->projectileClones);
     Release(this->bodyPartPreload);
     Release(this->penetrationDetectUtil);
     ReleaseNi(this->charController);
-    Release(this->unk230);
-    Release(this->unk1F0);
+    Release(this->instantInteractionCallback);
+    Release(this->weaponAnimationCallback);
     ReturnObjectArrayToPool((char*)&this->subGraphIdleManagerRootA, true);
     middle_high_end::Destruct(this->subGraphIdleManagerRootA);
-    BSTArray_Destroy_34e10((char*)&this->unk1B8);
+    BSTArray_Destroy_34e10((char*)&this->animationSets);
     Release(this->animationGraphManager);
     ReleaseNi(this->lightingProperty);
     FreeItems(this->commandedActors);
@@ -402,7 +402,7 @@ void MiddleHighProcessData::ResetEntryTable() {
     BSRecursiveLock_Lock(lock, 0);
 
     if (g_pAnimationFileManagerSingleton) {
-        unsigned cnt = this->unk1B8.size;  // src: GUESS (medium)
+        unsigned cnt = this->animationSets.size;  // src: GUESS (medium)
         Frame scrap;  // src: GUESS (medium)
         scrap.a0 = 0;
         scrap.data = 0;
@@ -412,22 +412,22 @@ void MiddleHighProcessData::ResetEntryTable() {
         Functor fn1 = { vtbl_1417efb40, &scrap };
         BSTArrayBase_InitialReserve(scrap.base, &fn1, cnt, 8);
         unsigned i = 0;  // src: GUESS (high)
-        if (this->unk1B8.size) {
+        if (this->animationSets.size) {
             do {
-                char* tab = (char*)this->unk1B8.data;  // src: GUESS (medium)
+                char* tab = (char*)this->animationSets.data;  // src: GUESS (medium)
                 unsigned long long off = (unsigned long long)i << 5;  // src: GUESS (medium)
                 if (*(long long*)(tab + off) && (!((Struct_1407338f0_tab*)((char*)tab + off))->unk18 || i == 3)) {
                     Functor fn2 = { vtbl_1417efb40, &scrap };
                     unsigned idx = BSTArrayBase_AddUninitialized(scrap.base, &fn2, scrap.size, 8);  // src: GUESS (medium)
                     if (idx != 0xFFFFFFFFu)
                         ((long long*)scrap.data)[idx] = *(long long*)(tab + off);
-                    *(long long*)(off + (char*)this->unk1B8.data) = 0;
+                    *(long long*)(off + (char*)this->animationSets.data) = 0;
                 }
                 ++i;
-            } while (i < this->unk1B8.size);
+            } while (i < this->animationSets.size);
         }
         sub_140be79c0(g_pAnimationFileManagerSingleton, (char*)&scrap);
-        *(unsigned int*)&this->unk1F8 = 0xFFFFFFFFu;
+        *(unsigned int*)&this->requestedLeftHandEquipType = 0xFFFFFFFFu;
         if (scrap.data) {
             BSScrapArrayAllocator_Deallocate(&scrap);
             scrap.base[0] = 0;
@@ -436,11 +436,11 @@ void MiddleHighProcessData::ResetEntryTable() {
     }
 
     unsigned idx = 0;  // src: GUESS (medium)
-    if (this->unk1B8.size) {
+    if (this->animationSets.size) {
         do {
             unsigned long long off = (unsigned long long)idx << 5;  // src: GUESS (medium)
-            *(long long*)(off + (char*)this->unk1B8.data) = 0;
-            Struct_1407338f0_ent* ent = (Struct_1407338f0_ent*)((char*)this->unk1B8.data + off);  // src: GUESS (medium)
+            *(long long*)(off + (char*)this->animationSets.data) = 0;
+            Struct_1407338f0_ent* ent = (Struct_1407338f0_ent*)((char*)this->animationSets.data + off);  // src: GUESS (medium)
             char** list = (char**)ent->unk08;  // src: GUESS (medium)
             if (list) {
                 unsigned n = ent->unk18;  // src: GUESS (medium)
@@ -484,25 +484,25 @@ void MiddleHighProcessData::ResetEntryTable() {
                 ent->unk18 = 0;
             }
             ++idx;
-        } while (idx < this->unk1B8.size);
+        } while (idx < this->animationSets.size);
     }
 
     ReturnObjectArrayToPool((char*)&this->subGraphIdleManagerRootA, 1);
     *(long long*)&this->weaponChangeClearTime = 0;
-    this->unk32F = 0;
-    Struct_1407338f0_o* o = (Struct_1407338f0_o*)this->unk230;  // src: GUESS (low)
+    this->isIdleClearTimerRunning = 0;
+    Struct_1407338f0_o* o = (Struct_1407338f0_o*)this->instantInteractionCallback;  // src: GUESS (low)
     if (o) {
-        this->unk230 = 0;
+        this->instantInteractionCallback = 0;
         if (_InterlockedExchangeAdd((volatile long*)&o->unk08, -1) == 1)
             ((PolymorphicObject*)o)->DeletingDtor(1);
     }
-    o = (Struct_1407338f0_o*)this->unk1F0;
+    o = (Struct_1407338f0_o*)this->weaponAnimationCallback;
     if (o) {
-        this->unk1F0 = 0;
+        this->weaponAnimationCallback = 0;
         if (_InterlockedExchangeAdd((volatile long*)&o->unk08, -1) == 1)
             ((PolymorphicObject*)o)->DeletingDtor(1);
     }
-    *(unsigned int*)&this->unk304 = 0xFFFFFFFFu;
+    *(unsigned int*)&this->loadedLeftHandEquipType = 0xFFFFFFFFu;
     if (lock) {
         _mm_lfence();
         if (lock[0] == GetCurrentThreadId()) {
@@ -588,22 +588,22 @@ MiddleHighProcessData* MiddleHighProcessData::Construct_140732de0() {
     this->wardState = 0;
     this->animResponse = nullptr;
     Construct(this->commandedActors);
-    Clear(this->unk148, this->headDeferredHideLimb);
+    Clear(this->weaponNode, this->headDeferredHideLimb);
     this->activeEffects = NewEffectList();
     this->animationGraphManager = nullptr;
     this->animationVariableCache = nullptr;
-    ConstructSubGraphs(this->unk1B8);
+    ConstructSubGraphs(this->animationSets);
     Construct(this->subGraphIdleManagerRootA);
 
-    Clear(this->lock, this->unk1F0);
-    this->unk1F8 = this->unk1FA = 0xFFFF;
+    Clear(this->lock, this->weaponAnimationCallback);
+    this->requestedLeftHandEquipType = this->requestedRightHandEquipType = 0xFFFF;
     Clear(this->weaponChangeClearTime, this->idleChangeClearTime);
     this->headHeightOffset = -FLT_MAX;
     this->occupiedFurniture = kNoHandle;
     this->currentIdle = nullptr;
     this->commandingActor = kNoHandle;
     Clear(this->leftHand, this->currentFurnitureSubgraphID);
-    this->unk298 = -1.0f;
+    this->sitWaitTimer = -1.0f;
     Clear(this->unk29C, this->bleedoutMaxHealth);
     this->maximumWardPower = -1.0f;
     Clear(this->animGraphEventTimeout, this->torchEvaluationTimer);
@@ -613,17 +613,17 @@ MiddleHighProcessData* MiddleHighProcessData::Construct_140732de0() {
     this->reservationSlot = 0xFFFFFFFF;
     this->currentFurnitureMarkerID = 0xFFFFFFFF;
     Clear(this->tickCount, this->useItem);
-    this->unk304 = this->unk306 = 0xFFFF;
+    this->loadedLeftHandEquipType = this->loadedRightHandEquipType = 0xFFFF;
     short* const unk308 = (short*)&this->animActionSuccess;
     unk308[0] = 2;
     this->unk310 = 1;
     Clear(this->update3DModel, this->inDeferredKill);
-    this->unk32E = true;
+    this->hasWaitedBeforeSitting = true;
 
     ((void (*)(ActorPackage* self))ActorPackage_NullOut)((ActorPackage*)&this->runOncePackage);
     Clear(this->damageRootNode[0], this->damageRootNode[5]);
     unk308[1] = unk308[2] = unk308[3] = -1;
-    for (unsigned int i = 0; i < this->unk1B8.size; ++i) ((SubGraphs*)this->unk1B8.data)[i].root = nullptr;
+    for (unsigned int i = 0; i < this->animationSets.size; ++i) ((SubGraphs*)this->animationSets.data)[i].root = nullptr;
     return this;
 }
 

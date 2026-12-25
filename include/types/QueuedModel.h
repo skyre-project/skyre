@@ -67,8 +67,8 @@ struct QueuedModel : public TESModelDB__TESQueuedHandles {
 
 static_assert(sizeof(QueuedModel) == 0x90, "QueuedModel layout");
 static_assert(offsetof(QueuedModel, refCount) == 0x08, "QueuedModel layout");
-static_assert(offsetof(QueuedModel, unk0C) == 0x0C, "QueuedModel layout");
-static_assert(offsetof(QueuedModel, unk10) == 0x10, "QueuedModel layout");
+static_assert(offsetof(QueuedModel, taskState) == 0x0C, "QueuedModel layout");
+static_assert(offsetof(QueuedModel, taskKey) == 0x10, "QueuedModel layout");
 static_assert(offsetof(QueuedModel, context) == 0x18, "QueuedModel layout");
 static_assert(offsetof(QueuedModel, parent) == 0x20, "QueuedModel layout");
 static_assert(offsetof(QueuedModel, children) == 0x28, "QueuedModel layout");
@@ -78,8 +78,8 @@ static_assert(offsetof(QueuedModel, state) == 0x40, "QueuedModel layout");
 static_assert(offsetof(QueuedModel, next) == 0x48, "QueuedModel layout");
 static_assert(offsetof(QueuedModel, busyCount) == 0x50, "QueuedModel layout");
 static_assert(offsetof(QueuedModel, unk54) == 0x54, "QueuedModel layout");
-static_assert(offsetof(QueuedModel, unk58) == 0x58, "QueuedModel layout");
-static_assert(offsetof(QueuedModel, unk60) == 0x60, "QueuedModel layout");
+static_assert(offsetof(QueuedModel, entryCapacity) == 0x58, "QueuedModel layout");
+static_assert(offsetof(QueuedModel, entryData) == 0x60, "QueuedModel layout");
 static_assert(offsetof(QueuedModel, unk70) == 0x70, "QueuedModel layout");
 static_assert(offsetof(QueuedModel, artObject) == 0x78, "QueuedModel layout");
 static_assert(offsetof(QueuedModel, unk80) == 0x80, "QueuedModel layout");

@@ -153,7 +153,7 @@ extern "C" float sub_14098a3c0() {
         {
             SpinLockGuard guard((BSSpinLock*)BSGraphics_GetThreadRenderContext());  // src: GUESS (medium)  // held for the submit block
 
-            BSTriShape* r8_val = (BSTriShape*)(*(void**)&ImageSpaceManager_pInstance->unk48);  // src: GUESS (low)  // value passed as third arg
+            BSTriShape* r8_val = (BSTriShape*)(*(void**)&ImageSpaceManager_pInstance->fullScreenShape);  // src: GUESS (low)  // value passed as third arg
             Struct_14098a3c0_ctx* ctx = (Struct_14098a3c0_ctx*)BSShader_MakeRenderPass((BSShader*)BSUtilityShader_pInstance, 0, r8_val, (flag | 0x2002) + 0x2B, 1, &item);  // src: GUESS (medium)  // render pass object
             *(uint16_t*)((Struct_14098a3c0_ctx_2*)ctx)->unk1D = 0xFF;
 

@@ -455,11 +455,11 @@ void CombatBehaviorChase::Enter() {
             _InterlockedIncrement(&NiRefObject_ms_uiObjects);
             *(void***)mem3 = vtbl_14195a878;
             mem3->refHandle = handleVal;
-            mem3->unk14 = speedOffset;
-            mem3->unk18 = extra + speedOffset;
-            *(uint32_t*)&mem3->unk1C = 0x7F7FFFFFu;
-            *(uint64_t*)&mem3->unk20 = 4;
-            *(uint64_t*)&mem3->unk28 = 0;
+            mem3->slowdownRange = speedOffset;
+            mem3->fullSpeedDistance = extra + speedOffset;
+            *(uint32_t*)&mem3->distanceToGoal = 0x7F7FFFFFu;
+            *(uint64_t*)&mem3->maxSpeedType = 4;
+            *(uint64_t*)&mem3->updateTimerDelay = 0;
         }
         NiPointerAssign_d9500((long long*)((RefObject**)this)[0], mem3);
         CombatPath_Start((long long*)((RefObject**)this)[0]);

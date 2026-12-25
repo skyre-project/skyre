@@ -532,7 +532,7 @@ extern "C" bool sub_14124b440(Struct_14124e3c0* a1, uint64_t a2, volatile long**
         *(void**)undoData = vtbl_141acbd08;
         undoData->navmeshObstacleData = 0;
 
-        Struct_14124b440_a30* a30 = (Struct_14124b440_a30*)&undoData->unk30;
+        Struct_14124b440_a30* a30 = (Struct_14124b440_a30*)&undoData->touchedTriangles;
         BSTArrayHeapAllocator_ctor((char*)a30);
         BSTArrayBase_ctor((char*)&a30->unk10);
         a30->unk10 = 0;
@@ -542,7 +542,7 @@ extern "C" bool sub_14124b440(Struct_14124e3c0* a1, uint64_t a2, volatile long**
             fn1.vtbl = vtbl_1417e1408;
         }
 
-        Struct_14124b440_a48* a48 = (Struct_14124b440_a48*)&undoData->unk48;
+        Struct_14124b440_a48* a48 = (Struct_14124b440_a48*)&undoData->savedTriangleLinks;
         BSTArrayHeapAllocator_ctor((char*)a48);
         BSTArrayBase_ctor((char*)&a48->unk10);
         a48->unk10 = 0;
@@ -552,20 +552,20 @@ extern "C" bool sub_14124b440(Struct_14124e3c0* a1, uint64_t a2, volatile long**
             fn2.vtbl = vtbl_1417e1408;
         }
 
-        *(uint64_t*)&undoData->unk68[4] = 0;
-        *(uint32_t*)&undoData->unk68[12] = 0;
-        *(void**)&undoData->unk68[16] = BSTScatterTableKernel_QTerminatorAddr_deadbeef_20;
-        *(uint64_t*)&undoData->unk68[32] = 0;
+        *(uint64_t*)&undoData->savedObstacleMap[4] = 0;
+        *(uint32_t*)&undoData->savedObstacleMap[12] = 0;
+        *(void**)&undoData->savedObstacleMap[16] = BSTScatterTableKernel_QTerminatorAddr_deadbeef_20;
+        *(uint64_t*)&undoData->savedObstacleMap[32] = 0;
 
-        Struct_14124b440_a90* a90 = (Struct_14124b440_a90*)&undoData->unk90;
+        Struct_14124b440_a90* a90 = (Struct_14124b440_a90*)&undoData->replacedBorderEdges;
         BSTArrayHeapAllocator_ctor((char*)a90);
         BSTArrayBase_ctor((char*)&a90->unk10);
 
-        Struct_14124b440_aa8* aa8 = (Struct_14124b440_aa8*)&undoData->unkA8;
+        Struct_14124b440_aa8* aa8 = (Struct_14124b440_aa8*)&undoData->addedDisabledLinks;
         BSTArrayHeapAllocator_ctor((char*)aa8);
         BSTArrayBase_ctor((char*)&aa8->unk10);
 
-        undoData->unk10 = 0;
+        undoData->applyState = 0;
     } else {
         undoData = nullptr;
     }
@@ -573,7 +573,7 @@ extern "C" bool sub_14124b440(Struct_14124e3c0* a1, uint64_t a2, volatile long**
 
     // Build the obstacle cut from the default bounds (3 x 5.0f)
     uint32_t bounds[3] = {0x40A00000, 0x40A00000, 0x40A00000};
-    sub_1411e6540((void*)a1->unk40, a3, bounds, &undoData->unk30);
+    sub_1411e6540((void*)a1->unk40, a3, bounds, &undoData->touchedTriangles);
 
     Struct_14124b440_u5* u = (Struct_14124b440_u5*)(*(uint64_t*)&a1->unk50);
     uint32_t count40 = u->unk40;
@@ -633,8 +633,8 @@ extern "C" bool sub_14124b440(Struct_14124e3c0* a1, uint64_t a2, volatile long**
     }
 
     // Mark every triangle in the cut list with flag 0x20
-    for (uint32_t i = 0; i < a1->unk50->unk30.size; ++i) {
-        uint16_t* pArr = *(uint16_t**)&a1->unk50->unk30.data;
+    for (uint32_t i = 0; i < a1->unk50->touchedTriangles.size; ++i) {
+        uint16_t* pArr = *(uint16_t**)&a1->unk50->touchedTriangles.data;
         uint64_t tris = ((Struct_14124b440_unk40*)a1->unk40)->unk28;
         Struct_14124b440_tri* tri = (Struct_14124b440_tri*)(tris + ((uint64_t)pArr[i] << 4));
         tri->unk0C |= 0x20u;
@@ -693,8 +693,8 @@ extern "C" bool sub_14124b440(Struct_14124e3c0* a1, uint64_t a2, volatile long**
             nav->unk38 = want;
         }
         // Clear the cut flag (0x20) on the triangles of the cut list
-        for (uint32_t i = 0; i < a1->unk50->unk30.size; ++i) {
-            uint16_t idx = ((uint16_t*)(*(uint64_t*)&a1->unk50->unk30.data))[i];
+        for (uint32_t i = 0; i < a1->unk50->touchedTriangles.size; ++i) {
+            uint16_t idx = ((uint16_t*)(*(uint64_t*)&a1->unk50->touchedTriangles.data))[i];
             *(uint32_t*)&((Struct_14124b440_unk28_el*)(((Struct_14124b440_unk40*)a1->unk40)->unk28))[idx].unk0C &= ~0x20u;
         }
     } else {
@@ -727,8 +727,8 @@ extern "C" bool sub_14124b440(Struct_14124e3c0* a1, uint64_t a2, volatile long**
 
         // Clear adjacency links to triangles that carry the cut flag
         BSNavmeshObstacleUndoData* u4 = a1->unk50;
-        for (uint32_t m = 0; m < u4->unk48.size; ++m, u4 = a1->unk50) {
-            uint64_t p48 = (uint64_t)u4->unk48.data;
+        for (uint32_t m = 0; m < u4->savedTriangleLinks.size; ++m, u4 = a1->unk50) {
+            uint64_t p48 = (uint64_t)u4->savedTriangleLinks.data;
             uint64_t tris = ((Struct_14124b440_unk40*)a1->unk40)->unk28;
             uint16_t idx = *(uint16_t*)&((Struct_14124b440_p48_el*)p48)[m].unk00;
             Struct_14124b440_tri* tri = (Struct_14124b440_tri*)&((Struct_14124b440_unk28_el*)tris)[idx];
@@ -807,7 +807,7 @@ extern "C" bool sub_14124b440(Struct_14124e3c0* a1, uint64_t a2, volatile long**
                                 heldRef = foundRef;
                             }
                             uint64_t dummyOut1 = 0;
-                            BSTScatterTable_Insert_bfd30((void*)&a1->unk50->unk68[0], &key, &heldRef, &dummyOut1);
+                            BSTScatterTable_Insert_bfd30((void*)&a1->unk50->savedObstacleMap[0], &key, &heldRef, &dummyOut1);
 
                             Struct_14124b440_map2* map2 = (Struct_14124b440_map2*)((Struct_14124b440_unk40*)a1->unk40)->unkE8;
                             unsigned hash2 = 0;
@@ -887,7 +887,7 @@ extern "C" bool sub_14124b440(Struct_14124e3c0* a1, uint64_t a2, volatile long**
                 }
 
                 uint16_t* item2 = ((uint16_t**)a1->unk10)[i];
-                Struct_14124b440_arrA8* arrA8 = (Struct_14124b440_arrA8*)&a1->unk50->unkA8.data;
+                Struct_14124b440_arrA8* arrA8 = (Struct_14124b440_arrA8*)&a1->unk50->addedDisabledLinks.data;
                 IAllocatorFunctor fn2 = {vtbl_1417e16e8, (void*)arrA8};
                 unsigned idx2 = BSTArrayBase_AddUninitialized((unsigned*)((uint64_t)arrA8 + 0x10), &fn2, arrA8->unk08, 2);
                 fn2.vtbl = vtbl_1417e1408;

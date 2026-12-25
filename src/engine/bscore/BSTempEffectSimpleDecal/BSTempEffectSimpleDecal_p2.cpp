@@ -347,7 +347,7 @@ bool BSTempEffectSimpleDecal::ProcessGeometry(NiAVObject* target /* src: GUESS (
             break;
         }
 
-        float* uvOut = (float*)&((Struct_1404b10e0_x120_el*)(*(char**)&this->unk120))[(size_t)i];
+        float* uvOut = (float*)&((Struct_1404b10e0_x120_el*)(*(char**)&this->buildUVs))[(size_t)i];
         if (*(uint8_t*)&this->permanent != 0) {
             uvOut[0] = 1.0f - u;
         } else {
@@ -367,22 +367,22 @@ bool BSTempEffectSimpleDecal::ProcessGeometry(NiAVObject* target /* src: GUESS (
 
     BSGraphics_GenerateTangentSpace(
         *(int*)&this->planes.basePlaneStates,
-        this->unk148,
+        this->triangleIndices,
         *(unsigned*)&this->planes.activePlanes,
-        *(long long*)&this->unk108,
-        *(long long*)&this->unk128,
-        *(long long*)&this->unk118,
+        *(long long*)&this->vertexPositions,
+        *(long long*)&this->vertexUVs,
+        *(long long*)&this->vertexNormals,
         buf1,
         buf2);
 
     BSTriShape* newShape = (BSTriShape*)BSTriShape_Create(
         *(int*)&this->planes.basePlaneStates,
-        this->unk148,
+        this->triangleIndices,
         *(unsigned*)&this->planes.activePlanes,
-        *(long long*)&this->unk108,
-        *(long long*)&this->unk128,
+        *(long long*)&this->vertexPositions,
+        *(long long*)&this->vertexUVs,
         0,
-        *(long long*)&this->unk118,
+        *(long long*)&this->vertexNormals,
         (long long)buf1,
         (long long)buf2,
         *(long long*)&this->unk138,
@@ -410,23 +410,23 @@ bool BSTempEffectSimpleDecal::ProcessGeometry(NiAVObject* target /* src: GUESS (
         heap->Deallocate((u64)buf2);
     }
 
-    u64 p108 = *(u64*)&this->unk108;
+    u64 p108 = *(u64*)&this->vertexPositions;
     if (p108) {
         heap->Deallocate(p108);
     }
-    *(u64*)&this->unk108 = 0;
+    *(u64*)&this->vertexPositions = 0;
 
-    u64 p118 = *(u64*)&this->unk118;
+    u64 p118 = *(u64*)&this->vertexNormals;
     if (p118) {
         heap->Deallocate(p118);
     }
-    *(u64*)&this->unk118 = 0;
+    *(u64*)&this->vertexNormals = 0;
 
-    u64 p128 = *(u64*)&this->unk128;
+    u64 p128 = *(u64*)&this->vertexUVs;
     if (p128) {
         heap->Deallocate(p128);
     }
-    *(u64*)&this->unk128 = 0;
+    *(u64*)&this->vertexUVs = 0;
 
     u64 p138 = *(u64*)&this->unk138;
     if (p138) {
@@ -434,11 +434,11 @@ bool BSTempEffectSimpleDecal::ProcessGeometry(NiAVObject* target /* src: GUESS (
     }
     *(u64*)&this->unk138 = 0;
 
-    u64 p148 = *(u64*)&this->unk148;
+    u64 p148 = *(u64*)&this->triangleIndices;
     if (p148) {
         heap->Deallocate(p148);
     }
-    *(u64*)&this->unk148 = 0;
+    *(u64*)&this->triangleIndices = 0;
 
     *(int*)&this->state = 6;
     return true;

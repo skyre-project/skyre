@@ -150,7 +150,7 @@ extern "C" char* sub_141539b10() {
         void** vtable = *(void***)pass;  // src: GUESS (high) vtable read from the object
         if (pass->GetIsDirectionalLight()) {
             SpinLockGuard guard((BSSpinLock*)BSGraphics_GetThreadRenderContext());
-            BSTriShape* cmdContext = (BSTriShape*)(*(void**)&ImageSpaceManager_pInstance->unk48);  // src: GUESS (low) third argument of the command builder
+            BSTriShape* cmdContext = (BSTriShape*)(*(void**)&ImageSpaceManager_pInstance->fullScreenShape);  // src: GUESS (low) third argument of the command builder
             unsigned char sceneIndex = sub_14153b0c0();  // src: GUESS (low) value folded into the flags
             int cmdFlags = ((((unsigned int)sceneIndex + 0x20u) << 8) | 0x200002u) + 0x2Bu;  // src: GUESS (medium) command flags
             Struct_141539b10_renderCmd* renderCmd = (Struct_141539b10_renderCmd*)BSShader_MakeRenderPass((BSShader*)BSUtilityShader_pInstance, nullptr, cmdContext, cmdFlags, 1, &renderItem);  // src: GUESS (medium) built render command
@@ -179,7 +179,7 @@ extern "C" char* sub_141539b10() {
             g_BSGraphics_RenderQueuedPasses_float = subObject->unk58;
 
             SpinLockGuard guard((BSSpinLock*)BSGraphics_GetThreadRenderContext());
-            BSTriShape* cmdContext = (BSTriShape*)(*(void**)&ImageSpaceManager_pInstance->unk48);  // src: GUESS (low) third argument of the command builder
+            BSTriShape* cmdContext = (BSTriShape*)(*(void**)&ImageSpaceManager_pInstance->fullScreenShape);  // src: GUESS (low) third argument of the command builder
             int cmdFlags = (baseFlags | 0x2002) + 0x2B;  // src: GUESS (medium) command flags
             Struct_141539b10_renderCmd* renderCmd = (Struct_141539b10_renderCmd*)BSShader_MakeRenderPass((BSShader*)BSUtilityShader_pInstance, nullptr, cmdContext, cmdFlags, 1, &renderItem);  // src: GUESS (medium) built render command
             *(uint16_t*)renderCmd->unk1D = 0xFF;

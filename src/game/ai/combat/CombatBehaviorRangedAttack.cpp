@@ -75,11 +75,11 @@ void CombatBehaviorRangedAttack::Exit() {
 
     CombatThreadContext* tlsObj = (CombatThreadContext*)((Struct_14055dc90_unk158*)(((Struct_14055dc90_ptr_tls6a0*)ptr_tls6a0)->unk158))->unk20;  // src: GUESS (medium)
     HandleEntry entry;  // src: GUESS (medium)
-    if (tlsObj->unkC8 != 0) {
-        entry.ptr = (char*)tlsObj->unkD0;
+    if (tlsObj->useActorPointers != 0) {
+        entry.ptr = (char*)tlsObj->actor;
         entry.handle = 0;
     } else {
-        entry.handle = tlsObj->unk28;
+        entry.handle = tlsObj->actorHandle;
         entry.ptr = nullptr;
     }
 

@@ -163,7 +163,7 @@ static_assert(offsetof(NiBillboardNode, flags) == 0xF4, "NiBillboardNode layout"
 static_assert(offsetof(NiBillboardNode, userData) == 0xF8, "NiBillboardNode layout");
 static_assert(offsetof(NiBillboardNode, fadeAmount) == 0x100, "NiBillboardNode layout");
 static_assert(offsetof(NiBillboardNode, lastUpdatedFrameCounter) == 0x104, "NiBillboardNode layout");
-static_assert(offsetof(NiBillboardNode, unk108) == 0x108, "NiBillboardNode layout");
+static_assert(offsetof(NiBillboardNode, lodMode) == 0x108, "NiBillboardNode layout");
 static_assert(offsetof(NiBillboardNode, flags02) == 0x109, "NiBillboardNode layout");
 static_assert(offsetof(NiBillboardNode, unk10A) == 0x10A, "NiBillboardNode layout");
 static_assert(offsetof(NiBillboardNode, pad10C) == 0x10C, "NiBillboardNode layout");

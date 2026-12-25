@@ -52,7 +52,7 @@ void bhkObstacleDeactivationListener::entityDeactivatedCallback(hkpWorldObject* 
         TagScope tag(slot);
         NavMeshObstacleManager* owner = (NavMeshObstacleManager*)NavMeshObstacleManager_pInstance;  // src: GUESS (medium) global object owning the array at +0xA0
         BSRecursiveLock_Lock(&g_TESForm_AppendToArray_lock, 0);
-        Struct_1404d11e0_arrayHdr* arrayHdr = (Struct_1404d11e0_arrayHdr*)&owner->unkA0;  // src: GUESS (high) BST array header
+        Struct_1404d11e0_arrayHdr* arrayHdr = (Struct_1404d11e0_arrayHdr*)&owner->deactivatedCollisionObjects;  // src: GUESS (high) BST array header
         BSTArrayFunctor allocFunctor;  // src: GUESS (medium) allocator passed to growth routine
         allocFunctor.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         allocFunctor.self = (char*)arrayHdr;

@@ -250,13 +250,13 @@ bhkCharacterControllerCinfo* bhkCharacterControllerCinfo::Construct(char createS
     this->unk10 = 0;
     this->unk18 = 0;
     this->unk20 = 0;
-    this->unk28 = 0;
-    *(long long*)&this->unk2C = 0x3f800000;
+    this->acrobatics = 0;
+    *(long long*)&this->gravity = 0x3f800000;
     this->unk38 = nullptr;
     this->niShape = nullptr;
     this->characterStateManager = nullptr;
     this->unk50 = 0x3ee2c56d;
-    this->unk54 = 0x3f800000;
+    this->scale = 0x3f800000;
     this->unk58 = 1;
     this->unk60 = 0;
     this->unk64 = 0x41200000;
@@ -264,7 +264,7 @@ bhkCharacterControllerCinfo* bhkCharacterControllerCinfo::Construct(char createS
     *(long long*)&this->unk6C = 0x40000000;
     this->unk74 = 0;
     _mm_storeu_ps((float*)&this->unk80, _mm_load_ps((const float*)kVec4_Zero_copy2));
-    EHVectorConstructorIterator(&this->unk90[0], 8, 2, (void (*)(void*))sub_141068be0, (void (*)(void*))SmartPointerRelease);  // src: GUESS (low)
+    EHVectorConstructorIterator(&this->collisionShapes[0], 8, 2, (void (*)(void*))sub_141068be0, (void (*)(void*))SmartPointerRelease);  // src: GUESS (low)
     this->unkA0 = 0;
     this->unkA4 = 0;
     this->unkA5 = flag;

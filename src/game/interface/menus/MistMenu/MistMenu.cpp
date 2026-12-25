@@ -438,7 +438,7 @@ MistMenu* MistMenu::Construct() {
     *(uint64_t*)&this->ambientColors[4].red = 0;
     *(uint64_t*)&this->ambientColors[4].blue = 0;
     *(uint64_t*)&this->ambientColors[5].green = 0;
-    *(uint64_t*)&this->unkA0 = 0x800000;
+    *(uint64_t*)&this->fadeOutTimer = 0x800000;
     this->mistModel = nullptr;
     this->mistModelHandle.entry = nullptr;
     this->loadScreenModelHandle.entry = nullptr;
@@ -450,14 +450,14 @@ MistMenu* MistMenu::Construct() {
     this->loadScreenModel = nullptr;
     this->originalImageSpace = nullptr;
     *(uint32_t*)&this->angleZ = 0;
-    this->unk108 = -180.0f;
-    this->unk10C = 180.0f;
+    this->minRotateAngle = -180.0f;
+    this->maxRotateAngle = 180.0f;
 
     _mm_storeu_ps((float*)&this->cameraRotate, _mm_loadu_ps((const float*)NiMatrix3_IDENTITY));
     _mm_storeu_ps(&this->cameraRotate.entry[1][1], _mm_loadu_ps((const float*)g_Sun_Update_float));
     *(uint32_t*)&this->cameraRotate.entry[2][2] = g_Sun_Update_float_2;
     *(uint32_t*)&this->showMist = 0x10000;
-    *(uint32_t*)&this->unk138 = 1;
+    *(uint32_t*)&this->useCameraPath = 1;
 
     Struct_1409644d0_defaultObjMgr* defaultObjMgr = (Struct_1409644d0_defaultObjMgr*)BGSDefaultObjectManager_func();  // src: GUESS (medium) (BGSDefaultObjectManager accessor result)
     if (defaultObjMgr->unkCCD != 0) {
@@ -585,13 +585,13 @@ const float kNotFading = FLT_MIN;  // in a timer
 
 // The thing in the foreground comes out of the dark.
 __forceinline void FadeInModel(MistMenu* self, float seconds) {
-    if ((!self->logoShaderProperty && !self->loadScreenModel) || self->unkA4 == kNotFading) return;
-    self->unkA4 += seconds;
-    const float end = self->unk136 ? 1.0f : 0.0f, begin = self->unk136 ? 0.0f : 1.0f;
-    float fade = self->unkA4 / fUILogoModel_FadeSecs_Interface * (end - begin) + begin;
+    if ((!self->logoShaderProperty && !self->loadScreenModel) || self->logoFadeTimer == kNotFading) return;
+    self->logoFadeTimer += seconds;
+    const float end = self->isLogoFadingIn ? 1.0f : 0.0f, begin = self->isLogoFadingIn ? 0.0f : 1.0f;
+    float fade = self->logoFadeTimer / fUILogoModel_FadeSecs_Interface * (end - begin) + begin;
     if (!(fade < 1.0f)) {
         fade = 1.0f;
-        self->unkA4 = kNotFading;
+        self->logoFadeTimer = kNotFading;
     }
     if (self->logoShaderProperty)
         self->logoShaderProperty->SetMaterialAlpha(fade);
@@ -614,16 +614,16 @@ __forceinline void ShowMist(MistMenu* self, unsigned time) {
     self->mistModel->AttachChild(model(), true);
     Update(self->mistModel, {0.0f, 0});
     UI3DSceneManager_AdvanceSlotMovie(UI3DSceneManager_pInstance, self->mistModel);
-    if (!self->unk138) self->InitCamera(str_Empty_19);
+    if (!self->useCameraPath) self->InitCamera(str_Empty_19);
     g_MistMenu_AdvanceMovie_int = time;
     self->showMist = true;
 }
 // The camera goes along a path from a file.
 __forceinline void MoveCamera(MistMenu* self, unsigned time) {
     if (!self->cameraPath || !self->cameraPathNode) return;
-    if (self->unk139) {  // from its beginning
+    if (self->isCameraPathRestartPending) {  // from its beginning
         g_MistMenu_AdvanceMovie_int = time;
-        self->unk139 = 0;
+        self->isCameraPathRestartPending = 0;
     }
     Update((NiAVObject*)self->cameraPath, {SecondsSince(time, g_MistMenu_AdvanceMovie_int), kUpdateControllers});
     const NiNode* const node = self->cameraPathNode;
@@ -661,15 +661,15 @@ void MistMenu::AdvanceMovie(float seconds /* src: GUESS (high) */, unsigned time
             IAnimationGraphManagerHolder_UpdateAnimationGraphManager_53f00(static_cast<SimpleAnimationGraphManagerHolder*>(this), seconds);
             SceneUpdate update = {SecondsSince(time, g_MistMenu_AdvanceMovie_int), kUpdateControllers};
             sub_14098ab90((char*)UI3DSceneManager_pInstance, &update);
-            if (this->unk138) MoveCamera(this, time);
+            if (this->useCameraPath) MoveCamera(this, time);
         }
     }
-    if (this->unkA0 == kNotFading) return;
-    this->unkA0 += seconds;
-    if (this->unkA0 > fUIMistModel_FadeOutTime_Interface) {
+    if (this->fadeOutTimer == kNotFading) return;
+    this->fadeOutTimer += seconds;
+    if (this->fadeOutTimer > fUIMistModel_FadeOutTime_Interface) {
         const int kHide = 3;  // src: COMMONLIB (UI_MESSAGE_TYPE)
         SendUIMessage_6eb60((char*)&g_pInterfaceStrings->mistMenu, kHide, 1);
-        this->unkA0 = kNotFading;
+        this->fadeOutTimer = kNotFading;
     }
 }
 
@@ -849,7 +849,7 @@ void MistMenu::InitCamera(char* a2) {
         a1->cameraRotate.entry[2][2] = rootNode->world.rotate.entry[2][2];
     }
 
-    self_->unk138 = 0;
+    self_->useCameraPath = 0;
     if (a2 && *a2) {
         NiNode* nodeRef = nullptr;  // src: GUESS (medium)
         int params[3];  // src: GUESS (medium)
@@ -929,7 +929,7 @@ void MistMenu::InitCamera(char* a2) {
                 }
             }
 
-            self_->unk138 = 1;
+            self_->useCameraPath = 1;
             if (self_->cameraPathNode) {
                 UpdateData updateData;  // src: GUESS (medium)
                 updateData.time = kFloat_0p001;
@@ -951,7 +951,7 @@ void MistMenu::InitCamera(char* a2) {
                 float mat3[9];  // src: GUESS (low)
                 float* mtx = NiMatrix3_times((const float*)&mat, mat3, (const float*)&a1->cameraRotate);  // src: GUESS (low)
                 UI3DSceneManager_pInstance->SetCameraRotate((Struct_14098b180*)mtx);
-                self_->unk139 = 1;
+                self_->isCameraPathRestartPending = 1;
             }
         }
     }
@@ -1023,12 +1023,12 @@ void* MistMenu::SetLogoNIF(TESModelTextureSwap* a1 /* src: GUESS (low) */, float
             fromPosCopy[2] = fromPos[2];
             fromPosCopy[1] = fromPos[1];
             MistMenu_InitLogo((*(char**)&MistMenu_pMenu), blend, fromPosCopy, toPosCopy, chosenTarget);
-            ((MistMenu*)(*(char**)&MistMenu_pMenu))->unk136 = 1;
-            *(uint32_t*)&((MistMenu*)(*(char**)&MistMenu_pMenu))->unkA4 = 0;
+            ((MistMenu*)(*(char**)&MistMenu_pMenu))->isLogoFadingIn = 1;
+            *(uint32_t*)&((MistMenu*)(*(char**)&MistMenu_pMenu))->logoFadeTimer = 0;
             ((MistMenu*)(*(char**)&MistMenu_pMenu))->showLoadScreen = 1;
-            ((MistMenu*)(*(char**)&MistMenu_pMenu))->unk108 = extraX;
+            ((MistMenu*)(*(char**)&MistMenu_pMenu))->minRotateAngle = extraX;
             result = (Struct_140965490_result*)(*(char**)&MistMenu_pMenu);
-            ((MistMenu*)result)->unk10C = extraY;
+            ((MistMenu*)result)->maxRotateAngle = extraY;
         }
     }
     return result;
@@ -1066,7 +1066,7 @@ long long MistMenu::InitMist() {
     Opaque_140965d00_updateArg* updateArg = 0;  // src: GUESS (low)
     ((void (*)(NiAVObject* self, NiUpdateData_140965d00* arg))NiAVObject_Update)(self_->mistModel, (NiUpdateData_140965d00*)&updateArg);
     long long result = ((long long (*)(void* a, NiNode* b))UI3DSceneManager_AdvanceSlotMovie)(UI3DSceneManager_pInstance, self_->mistModel);  // src: GUESS (low)
-    if (!self_->unk138)
+    if (!self_->useCameraPath)
         return ((long long (*)(MistMenu* self, void* def))MistMenu_InitCamera)(self_, str_Empty_19);
     return result;
 }
@@ -1110,9 +1110,9 @@ MistMenu* MistMenu::Open() {
     MistMenu* menu = (MistMenu*)(*(char**)&MistMenu_pMenu);  // src: GUESS (medium) MistMenu instance held in the global
     if (menu) {
         // Reload the global before the second store, as the original code does.
-        menu->unkA0 = 1.1754944e-38f;
+        menu->fadeOutTimer = 1.1754944e-38f;
         menu = (MistMenu*)(*(char**)&MistMenu_pMenu);
-        menu->unkA4 = 1.1754944e-38f;
+        menu->logoFadeTimer = 1.1754944e-38f;
     }
     return menu;  // src: GUESS (low)
 }

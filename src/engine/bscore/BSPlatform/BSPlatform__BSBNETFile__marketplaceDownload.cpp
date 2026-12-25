@@ -318,10 +318,10 @@ void BSPlatform__BSBNETFile__marketplaceDownload::sub_141295180(char* record /* 
     if (counts[0] > 9) {
         char* value8 = str_Empty_19;  // src: GUESS (low)
         if (((char**)fields[0])[2]) value8 = ((char**)fields[0])[2];
-        BSString_Set_0d710((BSStr*)&this->unk08, value8, 0);
+        BSString_Set_0d710((BSStr*)&this->fileName, value8, 0);
         char* value10 = str_Empty_19;  // src: GUESS (low)
         if (((char**)fields[0])[4]) value10 = ((char**)fields[0])[4];
-        BSPlatform_ContentId_SetFromPath(&this->unk18[0], value10);
+        BSPlatform_ContentId_SetFromPath(&this->contentId[0], value10);
         char* value12 = str_Empty_19;  // src: GUESS (low)
         if (((char**)fields[0])[6]) value12 = ((char**)fields[0])[6];
         ParseIntStringConfigValue((int*)&this->unk40[0], value12);
@@ -373,7 +373,7 @@ uint64_t BSPlatform__BSBNETFile__marketplaceDownload::DownloadFile(const char* b
     pathStr.len = 0;
 
     const char* emptyStr = str_Empty_19;
-    const char* subPath = this->unk08.data;
+    const char* subPath = this->fileName.data;
     if (!subPath)
         subPath = emptyStr;
 
@@ -546,7 +546,7 @@ uint64_t BSPlatform__BSBNETFile__marketplaceDownload::RequestMarketplaceModDownl
 // sub_141296500  name: BSPlatform::GetFolderPaths  // src: GUESS (confidence: low) (fills out[0..2] from three self fields with empty-string defaults, returns one field)
 __int64 BSPlatform__BSBNETFile__marketplaceDownload::GetFolderPaths(char** out /* src: GUESS (medium) */) {
     SKD_FN(141296500);
-    *out = BSPlatform_ContentId_GetText((char*)&this->unk18[0]);
+    *out = BSPlatform_ContentId_GetText((char*)&this->contentId[0]);
     char* secondStr = str_Empty_19;  // src: GUESS (low) default string when field is empty
     if (this->unk58.data)
         secondStr = this->unk58.data;
@@ -585,7 +585,7 @@ void* BSPlatform__BSBNETFile__marketplaceDownload::sub_141296550(void* sink /* s
     if (field48) pick48 = field48;
     if (this->unk30) optF30 = (char*)(*(void**)&this->unk30);
     char* name8 = str_Empty_19;  // src: GUESS (low)
-    if (this->unk08.data) name8 = this->unk08.data;
+    if (this->fileName.data) name8 = this->fileName.data;
     return ((Fmt11)FormatString_27190)(sink, str_V2SSSSDSSSS, name8, optF30, pick48, optE58,
                                        (void*)this->unk68, optD70, optA80, optB90, optC_A0);
 }

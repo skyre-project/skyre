@@ -74,8 +74,8 @@ struct QueuedTree : public QueuedReference {
 
 static_assert(sizeof(QueuedTree) == 0x2E0, "QueuedTree layout");
 static_assert(offsetof(QueuedTree, refCount) == 0x08, "QueuedTree layout");
-static_assert(offsetof(QueuedTree, unk0C) == 0x0C, "QueuedTree layout");
-static_assert(offsetof(QueuedTree, unk10) == 0x10, "QueuedTree layout");
+static_assert(offsetof(QueuedTree, taskState) == 0x0C, "QueuedTree layout");
+static_assert(offsetof(QueuedTree, taskKey) == 0x10, "QueuedTree layout");
 static_assert(offsetof(QueuedTree, context) == 0x18, "QueuedTree layout");
 static_assert(offsetof(QueuedTree, parent) == 0x20, "QueuedTree layout");
 static_assert(offsetof(QueuedTree, children) == 0x28, "QueuedTree layout");
@@ -85,8 +85,8 @@ static_assert(offsetof(QueuedTree, state) == 0x40, "QueuedTree layout");
 static_assert(offsetof(QueuedTree, next) == 0x48, "QueuedTree layout");
 static_assert(offsetof(QueuedTree, busyCount) == 0x50, "QueuedTree layout");
 static_assert(offsetof(QueuedTree, unk54) == 0x54, "QueuedTree layout");
-static_assert(offsetof(QueuedTree, unk58) == 0x58, "QueuedTree layout");
-static_assert(offsetof(QueuedTree, unk60) == 0x60, "QueuedTree layout");
+static_assert(offsetof(QueuedTree, entryCapacity) == 0x58, "QueuedTree layout");
+static_assert(offsetof(QueuedTree, entryData) == 0x60, "QueuedTree layout");
 static_assert(offsetof(QueuedTree, unk70) == 0x70, "QueuedTree layout");
 static_assert(offsetof(QueuedTree, artObject) == 0x78, "QueuedTree layout");
 static_assert(offsetof(QueuedTree, unk80) == 0x80, "QueuedTree layout");

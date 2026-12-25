@@ -164,7 +164,7 @@ extern "C" unsigned sub_14071ccf0(Struct_14071ccf0_actorRef* actorRef /* src: GU
     if (selfAIDataLock) {
         unsigned idx;
         {
-            LockGuard lg((volatile unsigned long*)&selfAIDataLock->unk048);
+            LockGuard lg((volatile unsigned long*)&selfAIDataLock->lastSpokenToLock);
             unsigned tmp47;
             unsigned* targetKey = target->GetHandle(&tmp47);  // src: GUESS (medium)
             Arr* selfAIArr = (Arr*)selfAI->high;  // src: GUESS (low)

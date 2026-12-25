@@ -277,7 +277,7 @@ void EnemyHealth::Update() {
     SKD_FN(140938b40);
     refhandle::ReferencePointer lastHit;
     BSPointerHandleManagerInterface_GetSmartPointer(&this->lastHit, (char**)&lastHit.object);
-    unsigned lockedHandle = g_pPlayer->unk9CC;  // src: GUESS (medium)
+    unsigned lockedHandle = g_pPlayer->lockedTargetHandle;  // src: GUESS (medium)
     refhandle::ReferencePointer locked;
     BSPointerHandleManagerInterface_GetSmartPointer_676c0(&lockedHandle, (char**)&locked.object);
     TESObjectREFR* enemy = locked.object;
@@ -322,7 +322,7 @@ char EnemyHealth::sub_1409390e0(char* source__p /* src: GUESS (medium) */) {
 
     // Resolve the source's handle to a record (recA).
     BSPointerHandleManagerInterface_GetSmartPointer(&source->crosshairRef, (char**)&recA);
-    handleVal = ((PlayerCharacter*)(*(void**)&g_pPlayer))->unk9CC;
+    handleVal = ((PlayerCharacter*)(*(void**)&g_pPlayer))->lockedTargetHandle;
     recB = 0;
     // Resolve the cached player handle to a second record (recB).
     BSPointerHandleManagerInterface_GetSmartPointer_676c0((unsigned*)&handleVal, (char**)&recB);
@@ -361,9 +361,9 @@ char EnemyHealth::sub_1409390e0(char* source__p /* src: GUESS (medium) */) {
 
 L15:
     if (rec1) {
-        this->isNewEnemy = (int)this->lastHit != ((PlayerCharacter*)(*(void**)&g_pPlayer))->unk9CC;
-        result = ((PlayerCharacter*)(*(void**)&g_pPlayer))->unk9CC;
-        this->lastHit = ((PlayerCharacter*)(*(void**)&g_pPlayer))->unk9CC;
+        this->isNewEnemy = (int)this->lastHit != ((PlayerCharacter*)(*(void**)&g_pPlayer))->lockedTargetHandle;
+        result = ((PlayerCharacter*)(*(void**)&g_pPlayer))->lockedTargetHandle;
+        this->lastHit = ((PlayerCharacter*)(*(void**)&g_pPlayer))->lockedTargetHandle;
     } else {
         this->lastHit = (int)source->crosshairRef;
         this->isNewEnemy = 1;

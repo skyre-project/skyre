@@ -262,11 +262,11 @@ struct BaseGuard {
         ((Struct_14021fd70*)inner)->unk28 = nullptr;
         ((Struct_14021fd70*)inner)->unk30 = 0;
         *(uint64_t*)&((AStarSearch*)p)->nodeMapCapacity = 0;
-        ((AStarSearch*)p)->unk54 = 0;
+        ((AStarSearch*)p)->nodeMapGood = 0;
         *(void**)&((AStarSearch*)p)->nodeMapSentinel = g_NavMeshSearchClosePoint_ctor_data;
         ((AStarSearch*)p)->nodeMapEntries = 0;
         ((AStarSearch*)p)->searchQueueMaxFitness = 0xBF800000u;
-        memset(((AStarSearch*)p)->unk78, 0, 0xA0);
+        memset(((AStarSearch*)p)->openNodeBuckets, 0, 0xA0);
         ((AStarSearch*)p)->bestNodeSoFar = 0;
         ((AStarSearch*)p)->lastSearchedNode = 0;
         ((AStarSearch*)p)->startAStarNode = 0;
@@ -725,7 +725,7 @@ char NavMeshSearchFlee::GetNodeConnections(char* cursor /* src: GUESS (low) */, 
                                             *prev = (char*)node->unk58;
                                         NavSearchNodePage* next = (NavSearchNodePage*)node->unk58;
                                         if (next)
-                                            *(char**)&next->unk50 = (char*)node->unk50;
+                                            *(char**)&next->prevLink = (char*)node->unk50;
                                         node->unk50 = 0;
                                         node->unk58 = 0;
                                         node->unk00 = cost;
@@ -964,15 +964,15 @@ allocate_node: {
     NavSearchNodePage* newNode = ((NavSearchNodePage * (*)(char* self)) PagePool_Allocate)((char*)&((Struct_1404ecf40_self*)self)->unk08[0]);  // src: GUESS (medium)
     NavSearchNodePage* newNodeVal = newNode;  // src: GUESS (medium)
     node = (Struct_1404ecf40_node*)newNode;
-    newNode->unk00 = 0;
+    newNode->costs = 0;
     newNode->unk08 = queryVal;
     newNode->unk10 = queryFlags;
     newNode->posX = qx;
     newNode->posY = qy;
     newNode->posZ = qz;
     newNode->unk48 = 0;
-    newNode->unk50 = 0;
-    newNode->unk58 = 0;
+    newNode->prevLink = 0;
+    newNode->nextNode = 0;
     newNode->unk40 = key;
     char insertedFlag;  // src: GUESS (low)
     ((bool (*)(long long param_1, long long* param_2, long long* param_3, char* param_4))BSTScatterTable_InsertOrAssign_e8cf0)((unsigned long long)&((Struct_1404ecf40_self*)self)->unk48[0], (long long*)&keyCopy, (long long*)&newNodeVal, &insertedFlag);

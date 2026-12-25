@@ -49,18 +49,18 @@ struct MovementPlannerAgentKeepOffset : public MovementPlannerAgent, public IMov
 
     // flat union member was: const MovementPlannerAgentKeepOffset_vtbl* vtbl; // classhdr: vtable access
 
-    void* unk28;                              // 28
-    uint32_t unk30;                           // 30  std::uint32_t  // src: SHAPE (gap member: 1 accesses in 1 functions, width from our code; no class evidence)
+    void* movementController;                 // 28  // src: GUESS (confidence: high) (set in RegisterWithController, used to unregister, cleared after)
+    uint32_t dataLock;                        // 30  std::uint32_t  // src: SHAPE (gap member: 1 accesses in 1 functions, width from our code; no class evidence)  // src: GUESS (confidence: high) (read write lock built in the constructor, held while the update reads)
     unsigned char _pad_34[0x4];
-    uint32_t unk38;                           // 38  std::uint32_t
-    float unk3C;                              // 3C
-    float unk40;                              // 40
-    float unk44;                              // 44
-    float unk48;                              // 48
-    float unk4C;                              // 4C
-    float unk50;                              // 50
-    float unk54;                              // 54
-    float unk58;                              // 58
+    uint32_t targetHandle;                    // 38  std::uint32_t  // src: GUESS (confidence: high) (actor handle saved and loaded; the update places the agent beside it)
+    float offsetX;                            // 3C  // src: GUESS (confidence: high) (first of the offset from the target, transformed by the target's transform)
+    float offsetY;                            // 40  // src: GUESS (confidence: high) (second of the offset from the target, saved and loaded in order)
+    float offsetZ;                            // 44  // src: GUESS (confidence: high) (third of the offset from the target, saved and loaded in order)
+    float offsetAngleX;                       // 48  // src: GUESS (confidence: high) (first of the angles added to the actor's angles for the rotation)
+    float offsetAngleY;                       // 4C  // src: GUESS (confidence: high) (second of the angles added to the actor's angles for the rotation)
+    float offsetAngleZ;                       // 50  // src: GUESS (confidence: high) (third of the angles added to the actor's angles for the rotation)
+    float catchUpRadius;                      // 54  // src: GUESS (confidence: high) (distance at which the update's movement reaches full strength)
+    float followRadius;                       // 58  // src: GUESS (confidence: high) (distance within which the update stops moving toward the place)
     unsigned char _pad_5C[0x4];
 
     // ---- class methods (classhdr.py) ----
@@ -79,14 +79,14 @@ static_assert(offsetof(MovementPlannerAgentKeepOffset, _refCount) == 0x08, "Move
 static_assert(offsetof(MovementPlannerAgentKeepOffset, movementState) == 0x10, "MovementPlannerAgentKeepOffset layout");
 static_assert(offsetof(MovementPlannerAgentKeepOffset, __vftable_IMovementPlannerAgent_) == 0x18, "MovementPlannerAgentKeepOffset layout");
 // inherit.py: base IMovementSetKeepOffsetFromActor at 0x20 (was offsetof(MovementPlannerAgentKeepOffset, __vftable_IMovementSetKeepOffsetFromActor_); `inherit.py verify` checks it)
-static_assert(offsetof(MovementPlannerAgentKeepOffset, unk28) == 0x28, "MovementPlannerAgentKeepOffset layout");
-static_assert(offsetof(MovementPlannerAgentKeepOffset, unk30) == 0x30, "MovementPlannerAgentKeepOffset layout");
-static_assert(offsetof(MovementPlannerAgentKeepOffset, unk38) == 0x38, "MovementPlannerAgentKeepOffset layout");
-static_assert(offsetof(MovementPlannerAgentKeepOffset, unk3C) == 0x3C, "MovementPlannerAgentKeepOffset layout");
-static_assert(offsetof(MovementPlannerAgentKeepOffset, unk40) == 0x40, "MovementPlannerAgentKeepOffset layout");
-static_assert(offsetof(MovementPlannerAgentKeepOffset, unk44) == 0x44, "MovementPlannerAgentKeepOffset layout");
-static_assert(offsetof(MovementPlannerAgentKeepOffset, unk48) == 0x48, "MovementPlannerAgentKeepOffset layout");
-static_assert(offsetof(MovementPlannerAgentKeepOffset, unk4C) == 0x4C, "MovementPlannerAgentKeepOffset layout");
-static_assert(offsetof(MovementPlannerAgentKeepOffset, unk50) == 0x50, "MovementPlannerAgentKeepOffset layout");
-static_assert(offsetof(MovementPlannerAgentKeepOffset, unk54) == 0x54, "MovementPlannerAgentKeepOffset layout");
-static_assert(offsetof(MovementPlannerAgentKeepOffset, unk58) == 0x58, "MovementPlannerAgentKeepOffset layout");
+static_assert(offsetof(MovementPlannerAgentKeepOffset, movementController) == 0x28, "MovementPlannerAgentKeepOffset layout");
+static_assert(offsetof(MovementPlannerAgentKeepOffset, dataLock) == 0x30, "MovementPlannerAgentKeepOffset layout");
+static_assert(offsetof(MovementPlannerAgentKeepOffset, targetHandle) == 0x38, "MovementPlannerAgentKeepOffset layout");
+static_assert(offsetof(MovementPlannerAgentKeepOffset, offsetX) == 0x3C, "MovementPlannerAgentKeepOffset layout");
+static_assert(offsetof(MovementPlannerAgentKeepOffset, offsetY) == 0x40, "MovementPlannerAgentKeepOffset layout");
+static_assert(offsetof(MovementPlannerAgentKeepOffset, offsetZ) == 0x44, "MovementPlannerAgentKeepOffset layout");
+static_assert(offsetof(MovementPlannerAgentKeepOffset, offsetAngleX) == 0x48, "MovementPlannerAgentKeepOffset layout");
+static_assert(offsetof(MovementPlannerAgentKeepOffset, offsetAngleY) == 0x4C, "MovementPlannerAgentKeepOffset layout");
+static_assert(offsetof(MovementPlannerAgentKeepOffset, offsetAngleZ) == 0x50, "MovementPlannerAgentKeepOffset layout");
+static_assert(offsetof(MovementPlannerAgentKeepOffset, catchUpRadius) == 0x54, "MovementPlannerAgentKeepOffset layout");
+static_assert(offsetof(MovementPlannerAgentKeepOffset, followRadius) == 0x58, "MovementPlannerAgentKeepOffset layout");

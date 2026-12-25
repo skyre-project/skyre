@@ -2354,7 +2354,7 @@ void AIProcess::Revert(Struct_1406fc830* loadData /* src: GUESS (medium) */) {
     this->middleHigh->reservationSlot = 0xffffffff;
     *(uint8_t*)&this->middleHigh->aimingTarget = 0;
     this->middleHigh->packageIdleNumber = 0xffffffff;
-    *(uint32_t*)&this->middleHigh->unk298 = 0xbf800000;
+    *(uint32_t*)&this->middleHigh->sitWaitTimer = 0xbf800000;
     *(uint8_t*)&this->middleHigh->unk31E = 0;
     *(uint8_t*)&this->middleHigh->playedBeginIdles = 0;
     *(uint8_t*)&this->middleHigh->unk314 = 0;
@@ -2397,7 +2397,7 @@ void AIProcess::Revert(Struct_1406fc830* loadData /* src: GUESS (medium) */) {
     *(uint8_t*)&this->middleHigh->eating = 0;
     *(uint8_t*)&this->middleHigh->isFleeing = 0;
     *(uint8_t*)&this->middleHigh->hostileGuard = 0;
-    *(uint8_t*)&this->middleHigh->unk32E = 1;
+    *(uint8_t*)&this->middleHigh->hasWaitedBeforeSitting = 1;
     *(uint8_t*)&this->middleHigh->killQueued = 0;
 
     MiddleHighUtil_ClearPerks(this->middleHigh);
@@ -2412,7 +2412,7 @@ void AIProcess::Revert(Struct_1406fc830* loadData /* src: GUESS (medium) */) {
         TagScope_1406fc830 tag70(0x70);
 
         *(uint8_t*)&this->high->talkingToPC = 0;
-        *(uint32_t*)&this->high->unk3C0 = 0;
+        *(uint32_t*)&this->high->lipAnimTime = 0;
         *(uint32_t*)&this->high->unk2C0 = 0;
         this->high->checkDeadTalk = 0;
         *(uint32_t*)&this->high->soundDelay = 0;
@@ -2424,8 +2424,8 @@ void AIProcess::Revert(Struct_1406fc830* loadData /* src: GUESS (medium) */) {
         *(uint32_t*)&this->high->awarePlayerTimer = 0;
         *(uint32_t*)&this->high->detectGreetTimer = 0;
         ((Struct_1406fc830_high*)this->high)->unk2CC = 0;
-        *(uint32_t*)&this->high->unk2A8 = 0;
-        *(uint16_t*)&this->high->unk448 = 0;
+        *(uint32_t*)&this->high->actionDelayTimer = 0;
+        *(uint16_t*)&this->high->procedureUseCount = 0;
         ((Struct_1406fc830_high*)this->high)->unk44A = 0xffff;
         ((Struct_1406fc830_high*)this->high)->unk44C = 0;
         *(uint32_t*)&this->high->breathTimer = 0x41a00000;
@@ -2434,7 +2434,7 @@ void AIProcess::Revert(Struct_1406fc830* loadData /* src: GUESS (medium) */) {
         *(uint32_t*)&this->high->voiceTimer = 0;
         ((Struct_1406fc830_high*)this->high)->unk44E = 0;
         this->high->stop = 0;
-        *(uint32_t*)&this->high->unk378 = 0;
+        *(uint32_t*)&this->high->packageTimeLimit = 0;
         ((Struct_1406fc830_high*)this->high)->unk37C = 0;
         *(uint32_t*)&this->high->actorHealthPercentage = 0x3f800000;
         this->high->healthBarEmittanceValue = 0;
@@ -2455,7 +2455,7 @@ void AIProcess::Revert(Struct_1406fc830* loadData /* src: GUESS (medium) */) {
         *(uint16_t*)&this->high->animAction = 0xffff;
         *(uint32_t*)&this->high->takeBackTimer = 0xbf800000;
         this->high->currentProcessIdle = nullptr;
-        this->high->unk350 = (*(unsigned int*)&BSUntypedPointerHandle_16_10_hNull);
+        this->high->currentIdleRefHandle = (*(unsigned int*)&BSUntypedPointerHandle_16_10_hNull);
         *(uint8_t*)&this->high->processGreetSayTo = 0;
         *(uint32_t*)&this->high->maxAlpha = 0x3f800000;
         *(uint32_t*)&this->high->checkToTalkTimer = 0;
@@ -2588,12 +2588,12 @@ void AIProcess::Revert(Struct_1406fc830* loadData /* src: GUESS (medium) */) {
             LockGuard lg((volatile unsigned long*)&highData->cachedPathingLocationLock);
             {
                 TempRec tmp;
-                BSPathingLocation_assign((Rec*)&this->high->unk1A0, &tmp.r);
+                BSPathingLocation_assign((Rec*)&this->high->cachedPathingLocation, &tmp.r);
             }
             this->high->unk1D0 = 0;
         }
 
-        *(uint64_t*)&this->high->unk028 = 0;
+        *(uint64_t*)&this->high->sandboxLocation = 0;
         *(uint8_t*)&this->middleHigh->stopIdleFailed = 0;
         this->high->dialogueTopic = 0;
         *(uint8_t*)&this->high->forceGreet = 0;
@@ -3112,30 +3112,30 @@ char AIProcess::GetCachedPathingLocation(TESObjectREFR* refr /* src: GUESS (high
     return 0;
   ((void* (*)(void* guard, void* lock))BSAutoLock_BSSpinLock_ctor)(&guardLock, &cache->cachedPathingLocationLock);
   cache = this->high;
-  if (refr->data.location.x != cache->unk1A0
+  if (refr->data.location.x != cache->cachedPathingLocation
     || refr->data.location.y != cache->unk1A4
     || fabsf(cache->unk1A8 - refr->data.location.z) > 8.0f
     || (char*)cache->unk1B0 == 0
     || ((Struct_140703070_unk1B0*)cache->unk1B0)->unk28 != (void*)cache->unk1D0) {
     Struct_1411b6ab0* src;  // src: GUESS (low) selected source Rec_140703070
-    if (BSPathingLocation_HasNavMeshData(&cache->unk1A0)) {
+    if (BSPathingLocation_HasNavMeshData(&cache->cachedPathingLocation)) {
       Rec_140703070* tmpRec = (Rec_140703070*)BSPathingLocation_ctor_b6950(recTmpA, &refr->data.location.x,  // src: GUESS (low)
-                                        &this->high->unk1A0, 0);  // src: GUESS (confidence: medium) (read off the code: member none)
-      ((void* (*)(void* self, const void* src))BSPathingLocation_assign)(&this->high->unk1A0, tmpRec);  // src: GUESS (low)
+                                        &this->high->cachedPathingLocation, 0);  // src: GUESS (confidence: medium) (read off the code: member none)
+      ((void* (*)(void* self, const void* src))BSPathingLocation_assign)(&this->high->cachedPathingLocation, tmpRec);  // src: GUESS (low)
       src = (Struct_1411b6ab0*)recTmpA;
     } else {
       void* fromForm = Pathing_MakePathingLocation(Pathing_pInstance, recTmpB, refr);  // src: GUESS (low) form-sourced Rec_140703070
-      ((void* (*)(void* self, const void* src))BSPathingLocation_assign)(&this->high->unk1A0, fromForm);
+      ((void* (*)(void* self, const void* src))BSPathingLocation_assign)(&this->high->cachedPathingLocation, fromForm);
       src = (Struct_1411b6ab0*)recTmpB;
     }
     BSPathingLocation_dtor_b6ab0(src);
     float height = refr->GetRelevantWaterHeight();  // src: GUESS (low) ground height at refr
     if (height <= refr->data.location.z) {
-      BSPathingLocation_ResolveNavMeshInfo_b70b0(&this->high->unk1A0);
+      BSPathingLocation_ResolveNavMeshInfo_b70b0(&this->high->cachedPathingLocation);
     } else {
       float height2 = refr->GetRelevantWaterHeight();  // src: GUESS (low) re-sampled height
       FindTriangleForLocationWaterFilter_ctor(scratchXform, height2);
-      BSPathingLocation_ResolveNavMeshInfo_b70d0(&this->high->unk1A0, scratchXform);
+      BSPathingLocation_ResolveNavMeshInfo_b70d0(&this->high->cachedPathingLocation, scratchXform);
     }
     HighProcessData* cacheAgain = this->high;  // src: GUESS (medium) cached Rec_140703070 holder, reloaded
     Struct_140703070_linked* linked = (Struct_140703070_linked*)cacheAgain->unk1B0;  // src: GUESS (low) linked object
@@ -3147,7 +3147,7 @@ char AIProcess::GetCachedPathingLocation(TESObjectREFR* refr /* src: GUESS (high
     *(void**)&cacheAgain->unk1D0 = cachedValue;
     cache = this->high;
   }
-  ((void* (*)(void* self, const void* src))BSPathingLocation_assign)(outRec, &cache->unk1A0);
+  ((void* (*)(void* self, const void* src))BSPathingLocation_assign)(outRec, &cache->cachedPathingLocation);
   Struct_140703070_guardRec* guardRec = guardLock;  // src: GUESS (medium) guard record: owner thread id + lock count
   if (!guardLock)
     return 1;
@@ -3176,7 +3176,7 @@ void AIProcess::ClearCachedPathingLocation() {
             Tmp scratch;  // src: GUESS (low)
             Opaque_140703260_srcData* srcData = (Opaque_140703260_srcData*)BSPathingLocation_ctor_b65c0(&scratch);  // src: GUESS (low)
             // Rec::operator= copies the scratch data into the owner's record at +0x1a0
-            ((void* (*)(void* self, const void* src))BSPathingLocation_assign)(&this->high->unk1A0, srcData);
+            ((void* (*)(void* self, const void* src))BSPathingLocation_assign)(&this->high->cachedPathingLocation, srcData);
         }
         this->high->unk1D0 = 0;
         Struct_140703260_lockRec* lockRec = recursiveLock;  // src: GUESS (low)

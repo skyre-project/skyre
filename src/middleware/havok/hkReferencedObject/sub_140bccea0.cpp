@@ -249,7 +249,7 @@ extern "C" void sub_140bccea0(Struct_140bccea0_a1* self /* src: GUESS (medium) *
             } else {
                 index = eventRecord.idx;
             }
-            if (index < self_->projectDBData->unkD0.size) {
+            if (index < self_->projectDBData->eventNames.size) {
                 const char* v13;
                 if (eventRecord.obj)
                     v13 = (const char*)(((Struct_140bccea0_obj*)eventRecord.obj)->unk10 & 0xfffffffffffffffeull);
@@ -258,7 +258,7 @@ extern "C" void sub_140bccea0(Struct_140bccea0_a1* self /* src: GUESS (medium) *
                 FStr s(v13);
                 if (!v13)
                     BSFixedString_assign_b11e0(&s.p, (char**)InputEvent_QUserEvent_7eed0());
-                char* data = (char*)self_->projectDBData->unkD0.data;
+                char* data = (char*)self_->projectDBData->eventNames.data;
                 void* fn[2];
                 fn[0] = vtbl_1417efb40;
                 fn[1] = eventQueue;

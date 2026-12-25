@@ -99,7 +99,7 @@ BShkbHkxDB__QueuedHandles* BShkbHkxDB__QueuedHandles::QueuedHandles(void* ctorAr
         BSQueuedResourceCollectionBase_ctor_c8380(self, (unsigned char)ctorArg2, ctorArg3);
         self->unk00 = BSQueuedResourceCollection_BSResource_EntryDB_BShkbHkxDB_DBTraits_2_vftable;
         self->unk38 = BSQueuedResourceCollection_BSResource_EntryDB_BShkbHkxDB_DBTraits_2_vftable_BSResource_IEntryDB_PostFlushNotif;
-        this->unk58 = 0x80000000u;
+        this->entryCapacity = 0x80000000u;
         BSTArrayBase_ctor(&self->unk80);
         self->unk00 = BShkbHkxDB_QueuedHandles_vftable;
         self->unk38 = BShkbHkxDB_QueuedHandles_vftable_BSResource_IEntryDB_PostFlushNotify;
@@ -200,7 +200,7 @@ long long BShkbHkxDB__QueuedHandles::Destruct_140bc6f40(char flags /* src: GUESS
     (*(void**)this) = BShkbHkxDB_QueuedHandles_vftable;
     this->BSQueuedResourceCollection::__vftable_BSResource__IEntryDB__PostFlushNotify_ = BShkbHkxDB_QueuedHandles_vftable_BSResource_IEntryDB_PostFlushNotify;
     // +0x58 is an embedded member subobject; Clear() runs on it before the rest of teardown
-    BShkbHkxDB_QueuedHandles_Clear(&this->unk58);
+    BShkbHkxDB_QueuedHandles_Clear(&this->entryCapacity);
     BSResource_IEntryDB_PostFlushNotify_dtor(&this->BSQueuedResourceCollection::__vftable_BSResource__IEntryDB__PostFlushNotify_);
     QueuedFile_dtor_c79a0((QueuedFile*)this);
     // bit0 set: scalar-deleting dtor frees the 0x98-byte object
@@ -217,10 +217,10 @@ void BShkbHkxDB__QueuedHandles::GenerateKey() {
     // low 16 bits of the first global counter
     uint64_t seqLo = (uint16_t)_InterlockedIncrement(&IOTask_iStaticCounter);  // src: GUESS (medium)
     // byte 2 of the dword at +0x10, kept from the existing value
-    uint64_t byte2 = (uint8_t)((int64_t)self->unk10 >> 16);  // src: GUESS (medium)
+    uint64_t byte2 = (uint8_t)((int64_t)self->taskKey >> 16);  // src: GUESS (medium)
     // low 32 bits of the second global counter
     uint64_t seqHi = (uint32_t)_InterlockedIncrement(&IOTask_iStaticOffset);  // src: GUESS (medium)
-    *(uint64_t*)&self->unk10 = ((((seqHi + 0x100000000ULL) << 8) + byte2) << 16) + seqLo;
+    *(uint64_t*)&self->taskKey = ((((seqHi + 0x100000000ULL) << 8) + byte2) << 16) + seqLo;
 }
 
 // sub_140bc6adc  name: BShkbHkxDB::QueuedHandles::~QueuedHandles`adjustor{56}'  // src: GUESS (confidence: medium) (slot 0 of BShkbHkxDB::QueuedHandles's vtable for its +0x38 subobject (RTTI); adjustor thunk: this-0x38 then jmp sub_140bc6f40 = BShkbHkxDB::QueuedHandles::~QueuedHandles)

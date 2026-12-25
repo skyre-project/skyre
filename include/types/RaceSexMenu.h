@@ -50,11 +50,11 @@ struct RaceSexMenu : public IMenu, public MenuEventHandler {
 
     using IMenu::_refCount;                  // inherit.py: the flat header's `_refCount` (other bases have the name too)
 
-    clib::BSTArray<void*> unk040[7];          // 40  BSTArray<void*> [7]
+    clib::BSTArray<void*> headPartsByType[7]; // 40  BSTArray<void*> [7]  // src: GUESS (confidence: high) (seven lists refilled from head part forms in SetUpOptionSliders)
     clib::RaceSexCamera camera;               // E8  RaceSexCamera
-    clib::BSTArray<void*> unk140[2];          // 140  BSTArray<void*> [2]
+    clib::BSTArray<void*> racesBySex[2];      // 140  BSTArray<void*> [2]  // src: GUESS (confidence: high) (indexed by sex; 0x28-byte race records, TESRace first, used by SwitchRace)
     clib::BSTArray<void*> unk170;             // 170  BSTArray<void*>
-    uint64_t unk188;                          // 188  std::uint64_t
+    uint64_t raceIndex;                       // 188  std::uint64_t  // src: GUESS (confidence: high) (set to the chosen race in ChangeRace; indexes the per-sex race list)
     float lookAtOnGain;                       // 190  // src: EXE +0x190 (old: unk190)
     uint32_t unk194;                          // 194  std::uint32_t
     uint32_t sex;                             // 198  REX::TEnumSet<SEX, std::uint32_t>
@@ -62,11 +62,11 @@ struct RaceSexMenu : public IMenu, public MenuEventHandler {
     uint8_t unk19D;                           // 19D  std::uint8_t
     uint8_t unk19E;                           // 19E  std::uint8_t
     uint8_t pad19F;                           // 19F  std::uint8_t
-    uint8_t unk1A0;                           // 1A0  std::uint8_t
-    uint8_t unk1A1;                           // 1A1  std::uint8_t
+    uint8_t isClosing;                        // 1A0  std::uint8_t  // src: GUESS (confidence: medium) (set in StartClose; ChangeRace does nothing once set)
+    uint8_t hasCustomName;                    // 1A1  std::uint8_t  // src: GUESS (confidence: high) (set by ChangeName; ctor sets it if the name differs from the default one)
     uint8_t unk1A2;                           // 1A2  std::uint8_t  // src: SHAPE (gap member: 2 accesses in 2 functions, width from our code; no class evidence)
     uint8_t unk1A3;                           // 1A3  std::uint8_t
-    uint8_t unk1A4;                           // 1A4  std::uint8_t
+    uint8_t sexChangePending;                 // 1A4  std::uint8_t  // src: GUESS (confidence: medium) (set by ChangeSex; AdvanceMovie then waits for preloads and rebuilds sliders)
     uint8_t unk1A5;                           // 1A5  std::uint8_t  // src: SHAPE (gap member: 1 accesses in 1 functions, width from our code; no class evidence)
     unsigned char _pad_1A6[0x2];
 
@@ -137,11 +137,11 @@ static_assert(offsetof(RaceSexMenu, BSIntrusiveRefCounted::_refCount) == 0x38, "
 static_assert(offsetof(RaceSexMenu, registered) == 0x3C, "RaceSexMenu layout");
 static_assert(offsetof(RaceSexMenu, unk0D) == 0x3D, "RaceSexMenu layout");
 static_assert(offsetof(RaceSexMenu, pad0E) == 0x3E, "RaceSexMenu layout");
-static_assert(offsetof(RaceSexMenu, unk040) == 0x40, "RaceSexMenu layout");
+static_assert(offsetof(RaceSexMenu, headPartsByType) == 0x40, "RaceSexMenu layout");
 static_assert(offsetof(RaceSexMenu, camera) == 0xE8, "RaceSexMenu layout");
-static_assert(offsetof(RaceSexMenu, unk140) == 0x140, "RaceSexMenu layout");
+static_assert(offsetof(RaceSexMenu, racesBySex) == 0x140, "RaceSexMenu layout");
 static_assert(offsetof(RaceSexMenu, unk170) == 0x170, "RaceSexMenu layout");
-static_assert(offsetof(RaceSexMenu, unk188) == 0x188, "RaceSexMenu layout");
+static_assert(offsetof(RaceSexMenu, raceIndex) == 0x188, "RaceSexMenu layout");
 static_assert(offsetof(RaceSexMenu, lookAtOnGain) == 0x190, "RaceSexMenu layout");
 static_assert(offsetof(RaceSexMenu, unk194) == 0x194, "RaceSexMenu layout");
 static_assert(offsetof(RaceSexMenu, sex) == 0x198, "RaceSexMenu layout");
@@ -149,9 +149,9 @@ static_assert(offsetof(RaceSexMenu, unk19C) == 0x19C, "RaceSexMenu layout");
 static_assert(offsetof(RaceSexMenu, unk19D) == 0x19D, "RaceSexMenu layout");
 static_assert(offsetof(RaceSexMenu, unk19E) == 0x19E, "RaceSexMenu layout");
 static_assert(offsetof(RaceSexMenu, pad19F) == 0x19F, "RaceSexMenu layout");
-static_assert(offsetof(RaceSexMenu, unk1A0) == 0x1A0, "RaceSexMenu layout");
-static_assert(offsetof(RaceSexMenu, unk1A1) == 0x1A1, "RaceSexMenu layout");
+static_assert(offsetof(RaceSexMenu, isClosing) == 0x1A0, "RaceSexMenu layout");
+static_assert(offsetof(RaceSexMenu, hasCustomName) == 0x1A1, "RaceSexMenu layout");
 static_assert(offsetof(RaceSexMenu, unk1A2) == 0x1A2, "RaceSexMenu layout");
 static_assert(offsetof(RaceSexMenu, unk1A3) == 0x1A3, "RaceSexMenu layout");
-static_assert(offsetof(RaceSexMenu, unk1A4) == 0x1A4, "RaceSexMenu layout");
+static_assert(offsetof(RaceSexMenu, sexChangePending) == 0x1A4, "RaceSexMenu layout");
 static_assert(offsetof(RaceSexMenu, unk1A5) == 0x1A5, "RaceSexMenu layout");

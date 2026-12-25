@@ -515,11 +515,11 @@ unsigned int CombatBehaviorContextFlee::CheckShouldFlee() {
     CombatThreadContext* controller = (CombatThreadContext*)*(char**)(((Struct_14089edc0_ptr_tls6a0*)ptr_tls6a0)->unk158 + 0x20);  // src: GUESS (medium)
     Actor* attacker;  // src: GUESS (medium)
     unsigned handle;  // src: GUESS (medium)
-    if (controller->unkC8) {
-        attacker = (Actor*)controller->unkD0;
+    if (controller->useActorPointers) {
+        attacker = (Actor*)controller->actor;
         handle = 0;
     } else {
-        handle = controller->unk28;
+        handle = controller->actorHandle;
         attacker = 0;
     }
     Actor* attackerRef = 0;  // src: GUESS (medium)
@@ -530,11 +530,11 @@ unsigned int CombatBehaviorContextFlee::CheckShouldFlee() {
     controller = (CombatThreadContext*)*(char**)(((Struct_14089edc0_ptr_tls6a0*)ptr_tls6a0)->unk158 + 0x20);
     TESObjectREFR* target;  // src: GUESS (medium)
     unsigned targetHandle;  // src: GUESS (medium)
-    if (controller->unkC8) {
-        target = (TESObjectREFR*)controller->unkD8;
+    if (controller->useActorPointers) {
+        target = (TESObjectREFR*)controller->target;
         targetHandle = 0;
     } else {
-        targetHandle = controller->unk2C;
+        targetHandle = controller->targetHandle;
         target = 0;
     }
     TESObjectREFR* targetRef = 0;  // src: GUESS (medium)

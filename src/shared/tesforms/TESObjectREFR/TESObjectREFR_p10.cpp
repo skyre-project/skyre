@@ -812,12 +812,12 @@ void TESObjectREFR::Set3DSimple(BSFadeNode* target /* src: GUESS (medium) */) {
     SKD_FN(1402eb8f0);
     unsigned threadId = GetCurrentThreadId();  // src: GUESS (high)
     _mm_lfence();
-    if (this->unk90.owningThread == threadId) {
-        _InterlockedIncrement((volatile long*)&this->unk90.lockCount);
+    if (this->referenceLock.owningThread == threadId) {
+        _InterlockedIncrement((volatile long*)&this->referenceLock.lockCount);
     } else {
-        bool acquired = (_InterlockedCompareExchange((volatile long*)&this->unk90.lockCount, 1, 0) == 0);  // src: GUESS (high)
+        bool acquired = (_InterlockedCompareExchange((volatile long*)&this->referenceLock.lockCount, 1, 0) == 0);  // src: GUESS (high)
         if (!acquired) return;
-        this->unk90.owningThread = threadId;
+        this->referenceLock.owningThread = threadId;
         _mm_sfence();
     }
     this->NotifyObstacleManagerOn3DChange(target);
@@ -860,13 +860,13 @@ skip:
         TaskQueueInterface_PostObjectMessage(TaskQueueInterface_pInstance, this);
     }
     _mm_lfence();
-    if (this->unk90.owningThread == GetCurrentThreadId()) {
-        if (this->unk90.lockCount == 1) {
-            this->unk90.owningThread = 0;
+    if (this->referenceLock.owningThread == GetCurrentThreadId()) {
+        if (this->referenceLock.lockCount == 1) {
+            this->referenceLock.owningThread = 0;
             _mm_mfence();
-            _InterlockedCompareExchange((volatile long*)&this->unk90.lockCount, 0, 1);
+            _InterlockedCompareExchange((volatile long*)&this->referenceLock.lockCount, 0, 1);
         } else {
-            _InterlockedDecrement((volatile long*)&this->unk90.lockCount);
+            _InterlockedDecrement((volatile long*)&this->referenceLock.lockCount);
         }
     }
 }
@@ -878,11 +878,11 @@ void TESObjectREFR::Set3DVerySimple(BSFadeNode* newData /* src: GUESS (low) */) 
     unsigned threadId = GetCurrentThreadId();  // src: GUESS (high) (GetCurrentThreadId call)
     _mm_lfence();
     // lock word at +0x94 is a recursion count; owner thread id at +0x90
-    if (this->unk90.owningThread == threadId) {
-        _InterlockedIncrement((volatile long*)&this->unk90.lockCount);
+    if (this->referenceLock.owningThread == threadId) {
+        _InterlockedIncrement((volatile long*)&this->referenceLock.lockCount);
     } else {
-        if (_InterlockedCompareExchange((volatile long*)&this->unk90.lockCount, 1, 0) != 0) return;
-        this->unk90.owningThread = threadId;
+        if (_InterlockedCompareExchange((volatile long*)&this->referenceLock.lockCount, 1, 0) != 0) return;
+        this->referenceLock.owningThread = threadId;
         _mm_sfence();
     }
     LOADED_REF_DATA* oldData = 0;  // src: GUESS (medium) (value taken from loaded data before clearing)
@@ -914,13 +914,13 @@ void TESObjectREFR::Set3DVerySimple(BSFadeNode* newData /* src: GUESS (low) */) 
         }
     }
     _mm_lfence();
-    if (this->unk90.owningThread == GetCurrentThreadId()) {
-        if ((int)(this->unk90.lockCount) == 1) {
-            this->unk90.owningThread = 0;
+    if (this->referenceLock.owningThread == GetCurrentThreadId()) {
+        if ((int)(this->referenceLock.lockCount) == 1) {
+            this->referenceLock.owningThread = 0;
             _mm_mfence();
-            _InterlockedCompareExchange((volatile long*)&this->unk90.lockCount, 0, 1);
+            _InterlockedCompareExchange((volatile long*)&this->referenceLock.lockCount, 0, 1);
         } else {
-            _InterlockedDecrement((volatile long*)&this->unk90.lockCount);
+            _InterlockedDecrement((volatile long*)&this->referenceLock.lockCount);
         }
     }
 }
@@ -992,7 +992,7 @@ void TESObjectREFR::InitHavokForPrimitiveTrigger() {
     int* ownerFilter = ExtraDataList_GetCollisionData(&this->extraList);  // src: GUESS (medium)
     int filterValue = ownerFilter ? *ownerFilter : 0x16;  // src: GUESS (medium)
     unsigned flagsWord = (unsigned)filterValue | 0x50000u;  // src: GUESS (low)
-    bool general = (filterValue == 0x17) || primBox->unk08 != 1;  // src: GUESS (medium)
+    bool general = (filterValue == 0x17) || primBox->primitiveType != 1;  // src: GUESS (medium)
     if (!general) {
         for (int i = 0; i < 9; ++i) {
             if (xf[i] != NiMatrix3_IDENTITY[i]) {
@@ -1003,11 +1003,11 @@ void TESObjectREFR::InitHavokForPrimitiveTrigger() {
     }
 
     if (!general) {
-        float halfX = primBox->unk0C;  // src: GUESS (medium)
+        float halfX = primBox->halfExtentX;  // src: GUESS (medium)
         if (fabsf(halfX) > kFloat_1p192093em7) {
-            float halfY = primBox->unk10;  // src: GUESS (medium)
+            float halfY = primBox->halfExtentY;  // src: GUESS (medium)
             if (fabsf(halfY) > kFloat_1p192093em7) {
-                float halfZ = primBox->unk14;  // src: GUESS (medium)
+                float halfZ = primBox->halfExtentZ;  // src: GUESS (medium)
                 if (fabsf(halfZ) > kFloat_1p192093em7) {
                     alignas(16) char aabbCinfo[0x60];  // src: GUESS (medium)
                     ((Struct_1402ec7b0_aabbCinfo*)aabbCinfo)->unk18 = 0;
@@ -1040,11 +1040,11 @@ void TESObjectREFR::InitHavokForPrimitiveTrigger() {
     } else {
         {
             TagScope_1402ec7b0 t35(0x35);
-            int shapeType = primBox->unk08;  // src: GUESS (medium)
+            int shapeType = primBox->primitiveType;  // src: GUESS (medium)
             if (shapeType == 1) {
-                float boxX = primBox->unk0C;  // src: GUESS (medium)
+                float boxX = primBox->halfExtentX;  // src: GUESS (medium)
                 float boxY, boxZ;  // src: GUESS (medium)
-                if (boxX > 0.0f && (boxY = primBox->unk10) > 0.0f && (boxZ = primBox->unk14) > 0.0f) {
+                if (boxX > 0.0f && (boxY = primBox->halfExtentY) > 0.0f && (boxZ = primBox->halfExtentZ) > 0.0f) {
                     float boxExt[4];  // src: GUESS (medium)
                     boxExt[0] = boxX * kFloat_0p0142875;
                     boxExt[1] = boxY * kFloat_0p0142875;
@@ -1053,10 +1053,10 @@ void TESObjectREFR::InitHavokForPrimitiveTrigger() {
                     bhkBoxShape* boxMem = (bhkBoxShape*)MemoryManager_Allocate_0b9f0(0x28);  // src: GUESS (medium)
                     shape = (Struct_1402ec7b0_shape*)(boxMem ? (char*)boxMem->Construct_1402f7b70(boxExt) : nullptr);
                 }
-            } else if (shapeType == 2 && 0.0f < primBox->unk0C) {
+            } else if (shapeType == 2 && 0.0f < primBox->halfExtentX) {
                 shape = (Struct_1402ec7b0_shape*)MemoryManager_Allocate_0b9f0(0x28);
                 if (shape) {
-                    float radius = primBox->unk0C;  // src: GUESS (medium)
+                    float radius = primBox->halfExtentX;  // src: GUESS (medium)
                     float sphereRad[2];  // src: GUESS (medium)
                     *(unsigned*)&sphereRad[0] = 0;
                     sphereRad[1] = radius * kFloat_0p0142875;
@@ -1204,10 +1204,10 @@ bhkShape* MakeShape(const BGSPrimitiveBox* primitive) {
            kPlane = 3 };  // src: FO4_PDB (BGSPrimitive::PRIMITIVE_TYPE)
     const float kPlaneThickness = 0.000142874997f;
     MemoryTag tag(0x35);
-    switch (primitive->unk08) {
-    case kBox: return MakeBoxShape(primitive->unk0C * kHavokScale, primitive->unk10 * kHavokScale, primitive->unk14 * kHavokScale);
-    case kSphere: return MakeSphereShape(primitive->unk0C);
-    case kPlane: return MakeBoxShape(OrOne(primitive->unk0C) * kHavokScale, kPlaneThickness, OrOne(primitive->unk14) * kHavokScale);
+    switch (primitive->primitiveType) {
+    case kBox: return MakeBoxShape(primitive->halfExtentX * kHavokScale, primitive->halfExtentY * kHavokScale, primitive->halfExtentZ * kHavokScale);
+    case kSphere: return MakeSphereShape(primitive->halfExtentX);
+    case kPlane: return MakeBoxShape(OrOne(primitive->halfExtentX) * kHavokScale, kPlaneThickness, OrOne(primitive->halfExtentZ) * kHavokScale);
     default: return nullptr;
     }
 }
@@ -1336,9 +1336,9 @@ void TESObjectREFR::BuildAcousticSpaceRigidBody() {
     NiAVObject_Update(this->Get3D2(), &zeroData);
 
     float halfExtents[4];  // src: GUESS (high)
-    halfExtents[0] = primitive->unk0C * kFloat_0p0142875;
-    halfExtents[1] = primitive->unk10 * kFloat_0p0142875;
-    halfExtents[2] = primitive->unk14 * kFloat_0p0142875;
+    halfExtents[0] = primitive->halfExtentX * kFloat_0p0142875;
+    halfExtents[1] = primitive->halfExtentY * kFloat_0p0142875;
+    halfExtents[2] = primitive->halfExtentZ * kFloat_0p0142875;
     *(unsigned*)&halfExtents[3] = 0;
 
     Opaque_1402ed6a0_boxShape* boxShape;  // src: GUESS (medium)

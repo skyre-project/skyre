@@ -24,7 +24,7 @@ extern "C" char DAT_1420bce08[];
 extern "C" void hkArrayUtil_reserve(void* alloc, void* d, int count, int elemSize);  // 140aa36f0
 
 extern "C" long long sub_14106df60(bhkRagdollController* self /* src: GUESS (high) */, ArrData* dst /* src: GUESS (medium) */) {
-    long long cur = (long long)self->unk50;  // src: GUESS (low) source object at +0x50
+    long long cur = (long long)self->ragdollInstance;  // src: GUESS (low) source object at +0x50
     if (cur) {
         int srcCount = ((Struct_14106df60_cur*)cur)->unk18;  // src: GUESS (medium) element count of source
         int dstCount = dst->cap & 0x3fffffff;  // src: GUESS (medium) masked dst count [retyped member ArrData: GUESS (confidence: medium), read off the code]
@@ -38,7 +38,7 @@ extern "C" long long sub_14106df60(bhkRagdollController* self /* src: GUESS (hig
         }
         cur = *(long long*)dst;
         dst->size = srcCount;
-        Struct_14106df60* srcObj = self->unk50;  // src: GUESS (medium) source object reloaded
+        Struct_14106df60* srcObj = self->ragdollInstance;  // src: GUESS (medium) source object reloaded
         long long remaining = srcObj->unk18;  // src: GUESS (medium) elements left to copy
         if (remaining > 0) {
             long long srcDelta = (long long)srcObj->unk10 - cur;  // src: GUESS (low) offset from dst to src buffer

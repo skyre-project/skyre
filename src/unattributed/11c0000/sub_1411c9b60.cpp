@@ -27,7 +27,7 @@ extern "C" bool sub_1411c9c90(BSNavmeshInfoSearch* self);
 extern "C" long long sub_1411c9b60(BSNavmeshInfoSearch* self /* src: GUESS (medium) */) {
     Struct_1411c9b60_entry* entry = 0;  // src: GUESS (medium) (entry removed from the slot array, or 0 if none)
     unsigned int slotIndex = 0;  // src: GUESS (medium) (index into the 20-entry slot array)
-    long long* slot = (long long*)&self->unk78;  // src: GUESS (medium) (pointer to the current slot)
+    long long* slot = (long long*)&self->openNodeBuckets;  // src: GUESS (medium) (pointer to the current slot)
     while (!*slot) {
         ++slotIndex;
         ++slot;

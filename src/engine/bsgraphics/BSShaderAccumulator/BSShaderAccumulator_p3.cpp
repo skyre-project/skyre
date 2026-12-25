@@ -542,7 +542,7 @@ void BSShaderAccumulator::RenderDecalGroups(unsigned int flags /* src: GUESS (lo
 void BSShaderAccumulator::RenderDecalPass(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14151ff00);
     unsigned int globalFlags;  // src: GUESS (medium)
-    if (!this->drawDecals && !this->unk12D)
+    if (!this->drawDecals && !this->drawBlendedDecals)
         return;
     if ((flags & 0x20) != 0) {
         if ((g_BSGraphics_RenderLocalMap_index) != 3) {

@@ -1365,7 +1365,7 @@ void TESObjectCELL::AddSkyActorRef(TESObjectREFR* key) {
     if (this->loadedData != nullptr && key != 0) {
         char keyOut[8];  // src: GUESS (medium) scratch buffer passed as out-param to sub_1402f60c0
         Opaque_1402d9a90_resolved* resolved = (Opaque_1402d9a90_resolved*)key->GetHandle((unsigned*)keyOut);  // src: GUESS (medium) result of key resolution
-        BSTArray_int_PushBackUnique((char*)&this->loadedData->unk148, resolved);
+        BSTArray_int_PushBackUnique((char*)&this->loadedData->skyCellActorRefs, resolved);
     }
 }
 
@@ -1695,7 +1695,7 @@ NavMeshArray* TESObjectCELL::GetNavMeshArray() {
 LOADED_CELL_DATA* TESObjectCELL::AcquireLightingTemplateRef() {
     SKD_FN(1402c97e0);
     LOADED_CELL_DATA* lightingTemplate = this->loadedData;
-    _InterlockedIncrement((volatile long*)&lightingTemplate->unk16C);
+    _InterlockedIncrement((volatile long*)&lightingTemplate->criticalQueuedRefCount);
     return lightingTemplate;
 }
 

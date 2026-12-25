@@ -106,8 +106,8 @@ struct CstringArrayImplementation : public BasicArrayImplementation {
 };
 
 static_assert(sizeof(CstringArrayImplementation) == 0x28, "CstringArrayImplementation layout");
-static_assert(offsetof(CstringArrayImplementation, unk08) == 0x08, "CstringArrayImplementation layout");
-static_assert(offsetof(CstringArrayImplementation, unk10) == 0x10, "CstringArrayImplementation layout");
-static_assert(offsetof(CstringArrayImplementation, unk18) == 0x18, "CstringArrayImplementation layout");
-static_assert(offsetof(CstringArrayImplementation, unk1C) == 0x1C, "CstringArrayImplementation layout");
-static_assert(offsetof(CstringArrayImplementation, unk20) == 0x20, "CstringArrayImplementation layout");
+static_assert(offsetof(CstringArrayImplementation, memSizeAndFlags) == 0x08, "CstringArrayImplementation layout");
+static_assert(offsetof(CstringArrayImplementation, elements) == 0x10, "CstringArrayImplementation layout");
+static_assert(offsetof(CstringArrayImplementation, elementCount) == 0x18, "CstringArrayImplementation layout");
+static_assert(offsetof(CstringArrayImplementation, capacityAndFlags) == 0x1C, "CstringArrayImplementation layout");
+static_assert(offsetof(CstringArrayImplementation, allocator) == 0x20, "CstringArrayImplementation layout");

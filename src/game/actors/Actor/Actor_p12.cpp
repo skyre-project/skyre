@@ -548,7 +548,7 @@ unsigned char Actor::RequestLOS(Actor* other /* src: GUESS (low) */, unsigned su
         ActorKnowledge* knowledge = (ActorKnowledge*)process->CreateActorKnowledge(this, other);  // src: GUESS (medium)
         if (knowledge != nullptr) {
             DetectionState* validTarget = knowledge->GetValidDetectionTarget(subKey);  // src: GUESS (medium)
-            if (validTarget != nullptr) return validTarget->unk14;
+            if (validTarget != nullptr) return validTarget->hasLOS;
         }
     }
     return 0;
@@ -563,7 +563,7 @@ unsigned char Actor::Request360LOS(Actor* target /* src: GUESS (low) (passed to 
         ActorKnowledge* resolved = (ActorKnowledge*)process->CreateActorKnowledge(this, target);  // src: GUESS (medium) (entry lookup result)
         if (resolved != 0) {
             DetectionState* resolvedEntry = resolved->GetValidDetectionTarget(index);  // src: GUESS (medium) (entry returned by second lookup)
-            if (resolvedEntry != 0) return resolvedEntry->unk15;
+            if (resolvedEntry != 0) return resolvedEntry->has360LOS;
         }
     }
     return 0;
@@ -607,7 +607,7 @@ void Actor::ForceDetectEvent(Actor* targetRef /* src: GUESS (low) */) {
             state = nullptr;
         }
     }
-    DetectionState_SetState(state, 100, state->unk14, state->unk15, 2, &targetRef->data.location, &targetRef->data.location);
+    DetectionState_SetState(state, 100, state->hasLOS, state->has360LOS, 2, &targetRef->data.location, &targetRef->data.location);
     knowledge->SetDetectionState((long long*)state);
 }
 

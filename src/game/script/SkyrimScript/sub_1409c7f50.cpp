@@ -137,7 +137,7 @@ extern "C" unsigned int sub_1409c7f50(SkyrimScript__QuestCallbackMgr* self /* sr
         tlsCounter = (unsigned int*)(((char**)tlsBase)[g_tls_index] + 0x768);
         savedTls = *tlsCounter;
         *tlsCounter = 0x14;
-        BSAutoLock_BSSpinLock_ctor(&scopeLock.a, (volatile unsigned long*)&self->unk1C);
+        BSAutoLock_BSSpinLock_ctor(&scopeLock.a, (volatile unsigned long*)&self->questStartCallbacksLock);
         lockState = -1;
         if (sub_1409cb5e0((char*)self->unk28, &key, (volatile long**)&slot) && slot)
             goto LABEL_20;
@@ -172,7 +172,7 @@ extern "C" unsigned int sub_1409c7f50(SkyrimScript__QuestCallbackMgr* self /* sr
             BSTArray_dtor_cac50((char*)&created->unk08);
             operator_delete_sized((void*)created, 0x20);
         }
-        BSTHashMap_SetAt_caa60((char*)self->unk30, &key, (volatile long**)&slot, &entry);
+        BSTHashMap_SetAt_caa60((char*)self->questStartCallbacks, &key, (volatile long**)&slot, &entry);
         if (slot) {
         LABEL_20:
             ent.b = value;

@@ -57,8 +57,8 @@ struct BSModelDB__QueuedHandles : public BSQueuedResourceCollection {
 
 static_assert(sizeof(BSModelDB__QueuedHandles) == 0x88, "BSModelDB__QueuedHandles layout");
 static_assert(offsetof(BSModelDB__QueuedHandles, refCount) == 0x08, "BSModelDB__QueuedHandles layout");
-static_assert(offsetof(BSModelDB__QueuedHandles, unk0C) == 0x0C, "BSModelDB__QueuedHandles layout");
-static_assert(offsetof(BSModelDB__QueuedHandles, unk10) == 0x10, "BSModelDB__QueuedHandles layout");
+static_assert(offsetof(BSModelDB__QueuedHandles, taskState) == 0x0C, "BSModelDB__QueuedHandles layout");
+static_assert(offsetof(BSModelDB__QueuedHandles, taskKey) == 0x10, "BSModelDB__QueuedHandles layout");
 static_assert(offsetof(BSModelDB__QueuedHandles, context) == 0x18, "BSModelDB__QueuedHandles layout");
 static_assert(offsetof(BSModelDB__QueuedHandles, parent) == 0x20, "BSModelDB__QueuedHandles layout");
 static_assert(offsetof(BSModelDB__QueuedHandles, children) == 0x28, "BSModelDB__QueuedHandles layout");
@@ -68,8 +68,8 @@ static_assert(offsetof(BSModelDB__QueuedHandles, state) == 0x40, "BSModelDB__Que
 static_assert(offsetof(BSModelDB__QueuedHandles, next) == 0x48, "BSModelDB__QueuedHandles layout");
 static_assert(offsetof(BSModelDB__QueuedHandles, busyCount) == 0x50, "BSModelDB__QueuedHandles layout");
 static_assert(offsetof(BSModelDB__QueuedHandles, unk54) == 0x54, "BSModelDB__QueuedHandles layout");
-static_assert(offsetof(BSModelDB__QueuedHandles, unk58) == 0x58, "BSModelDB__QueuedHandles layout");
-static_assert(offsetof(BSModelDB__QueuedHandles, unk60) == 0x60, "BSModelDB__QueuedHandles layout");
+static_assert(offsetof(BSModelDB__QueuedHandles, entryCapacity) == 0x58, "BSModelDB__QueuedHandles layout");
+static_assert(offsetof(BSModelDB__QueuedHandles, entryData) == 0x60, "BSModelDB__QueuedHandles layout");
 static_assert(offsetof(BSModelDB__QueuedHandles, unk70) == 0x70, "BSModelDB__QueuedHandles layout");
 static_assert(offsetof(BSModelDB__QueuedHandles, artObject) == 0x78, "BSModelDB__QueuedHandles layout");
 static_assert(offsetof(BSModelDB__QueuedHandles, unk80) == 0x80, "BSModelDB__QueuedHandles layout");

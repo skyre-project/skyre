@@ -176,14 +176,14 @@ extern "C" void sub_14124eef0(Struct_14124b080* self /* src: GUESS (medium) */, 
         o.a.id = e->unk38;
         o.a.val = e->unk40;
         o.flag = 1;
-        pushEntry((char*)&((BSNavmeshObstacleUndoData*)self->unk50)->unk90, o.a, o.b);
+        pushEntry((char*)&((BSNavmeshObstacleUndoData*)self->unk50)->replacedBorderEdges, o.a, o.b);
         AddUniqueEntryIndex(&o, outArrays, &sc);
     }
 
-    for (unsigned i = 0; i < ((BSNavmeshObstacleUndoData*)self->unk50)->unk30.size; ++i) {
+    for (unsigned i = 0; i < ((BSNavmeshObstacleUndoData*)self->unk50)->touchedTriangles.size; ++i) {
         for (int k = 0; k < 3; ++k) {
             BSNavmeshObstacleUndoData* L = (BSNavmeshObstacleUndoData*)*(char**)&self->unk50;
-            unsigned short triVert = (((unsigned short*)L->unk30.data))[i];  // src: GUESS (medium) vertex index of triangle i
+            unsigned short triVert = (((unsigned short*)L->touchedTriangles.data))[i];  // src: GUESS (medium) vertex index of triangle i
             unsigned mask = 1u << k;
             if (!(mask & *(unsigned*)&((Struct_BSNavmesh_triangles_data_el_2*)(((BSNavmesh*)self->navmesh)->triangles.data))[triVert].unk0C))
                 continue;
@@ -199,7 +199,7 @@ extern "C" void sub_14124eef0(Struct_14124b080* self /* src: GUESS (medium) */, 
             o.b.id = triVert;
             o.b.val = k;
             o.flag = 1;
-            pushEntry((char*)&L->unk90, o.a, o.b);
+            pushEntry((char*)&L->replacedBorderEdges, o.a, o.b);
             if (FindFirstMatchingEntryIndex(outArrays, &o.a) == 0xffffffffu && FindFirstMatchingEntryIndex((char*)((Struct_14124eef0_outArrays*)outArrays)->unk18, &o.a) == 0xffffffffu)
                 pushRec((char*)((clib::BSTArray<void>*)outArrays + 1), triVert, k);
             if (FindFirstMatchingEntryIndex(outArrays, &o.b) == 0xffffffffu)

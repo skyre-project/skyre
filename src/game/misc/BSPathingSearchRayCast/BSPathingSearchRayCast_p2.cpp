@@ -215,7 +215,7 @@ void BSPathingSearchRayCast::PerformRayCast() {
     hkpWorld* sceneInfo = nodeRef->GetWorld1();  // src: GUESS (low)
     hkpBroadPhase* body = sceneInfo->broadPhase;  // src: GUESS (low)
     int size = body->getAabbCacheSize();  // src: GUESS (medium)
-    this->unk98 = size;
+    this->aabbCacheSize = size;
 
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (medium)
     int alignedSize = (size + 0x7f) & ~0x7f;  // src: GUESS (medium)
@@ -225,11 +225,11 @@ void BSPathingSearchRayCast::PerformRayCast() {
         block = (char*)hkLifoAllocator_allocateFromNewSlab((Lifo*)tls, alignedSize);  // block did not fit: slow path
     else
         tls->stack.cur = blockEnd;
-    *(char**)&this->unk90 = block;
+    *(char**)&this->aabbCacheBuffer = block;
 
     hkpWorld* sceneInfo2 = nodeRef->GetWorld1();  // src: GUESS (low)
     hkpBroadPhase* body2 = sceneInfo2->broadPhase;  // src: GUESS (low)
-    body2->calcAabbCache_1C(transform, (char*)this->unk90);
+    body2->calcAabbCache_1C(transform, (char*)this->aabbCacheBuffer);
 }
 
 // sub_141240560  name: BSPathingSearchRayCast::InitRayCasts  // src: FO4_PDB (BSPathingSearchRayCast::InitRayCasts, confidence: medium; stands at the same place in 1 paired function; 6 neighbours of the same source file paired; size 2.49; callees same 1, other 0)
@@ -239,7 +239,7 @@ char BSPathingSearchRayCast::Init() {
     Struct_141240310_holder* managerSlot = (Struct_141240310_holder*)BSPathingLocation_GetCell((char*)((Struct_141240310_unk68*)this->request)->unk10);  // src: GUESS (medium)
     BSPathingCell* manager = (BSPathingCell*)managerSlot->unk00;  // src: GUESS (low)
     Struct_141240560_queryObj* queryObj = (Struct_141240560_queryObj*)manager->GetBhkWorld();  // src: GUESS (low)
-    *(char**)&this->unkA0 = (char*)queryObj;
+    *(char**)&this->physicsWorld = (char*)queryObj;
     if (!queryObj)
         return 0;
 
@@ -266,9 +266,9 @@ char BSPathingSearchRayCast::Init() {
     } else {
         hitResult = 0;
     }
-    *(char**)&this->unkA8 = (char*)hitResult;
+    *(char**)&this->pickData = (char*)hitResult;
     hitResult->unk24 = 0x3002a;
-    ((Struct_141240560_unkA8*)this->unkA8)->unkA0 = (void*)this->unk90;
+    ((Struct_141240560_unkA8*)this->pickData)->unkA0 = (void*)this->aabbCacheBuffer;
 
     // same once guard before the second allocation
     if (MemoryManager_Instance_uiinitFence != 2)
@@ -286,8 +286,8 @@ char BSPathingSearchRayCast::Init() {
     } else {
         collector = 0;
     }
-    queryObj = (Struct_141240560_queryObj*)*(char**)&this->unkA8;
-    this->unkB0 = collector;
+    queryObj = (Struct_141240560_queryObj*)*(char**)&this->pickData;
+    this->hitCollector = collector;
     queryObj->unkB0 = 0;
     queryObj->unkB8 = 0;
     queryObj->unkA8 = (char*)collector;
@@ -298,36 +298,36 @@ char BSPathingSearchRayCast::Init() {
 // sub_141240710: release/reset the per-object buffers at +0x90/+0xA8/+0xB0 (TLS-tracked block, vtable release, guarded frees).
 void BSPathingSearchRayCast::ReleaseBuffers() {
     SKD_FN(141240710);
-    char* bufA90 = (char*)this->unk90;  // src: GUESS (medium) buffer at +0x90
+    char* bufA90 = (char*)this->aabbCacheBuffer;  // src: GUESS (medium) buffer at +0x90
     if (bufA90) {
         // round the size up to a 128-byte multiple before handing it back to the TLS block
-        int allocSize = ((int)this->unk98 + 0x7f) & 0xffffff80;  // src: GUESS (medium)
+        int allocSize = ((int)this->aabbCacheSize + 0x7f) & 0xffffff80;  // src: GUESS (medium)
         hkMemoryRouter* tlsBlock = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (medium) per-thread allocator state
         if (allocSize > tlsBlock->stack.slabSize || bufA90 + allocSize != (char*)tlsBlock->stack.cur || (char*)tlsBlock->stack.firstNonLifoEnd == bufA90)
             hkLifoAllocator_slowBlockFree(tlsBlock, bufA90, allocSize);
         else
             tlsBlock->stack.cur = bufA90;
     }
-    hkpRayHitCollector* objB0 = this->unkB0;  // src: GUESS (medium) owned object at +0xB0
-    *(char**)&this->unk90 = 0;
-    this->unk98 = 0;
+    hkpRayHitCollector* objB0 = this->hitCollector;  // src: GUESS (medium) owned object at +0xB0
+    *(char**)&this->aabbCacheBuffer = 0;
+    this->aabbCacheSize = 0;
     if (objB0) {
         // virtual slot 1 releases the object before its memory is freed
         objB0->vecDelDtor_1(0);
-        char* objB0Mem = (char*)this->unkB0;  // src: GUESS (low) reloaded after the virtual call
+        char* objB0Mem = (char*)this->hitCollector;  // src: GUESS (low) reloaded after the virtual call
         if (objB0Mem) {
             if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
             MemoryManager_Instance_cbuffer.Deallocate(objB0Mem, true);
         }
-        this->unkB0 = nullptr;
+        this->hitCollector = nullptr;
     }
-    Struct_141240710* bufA8 = (Struct_141240710*)*(char**)&this->unkA8;  // src: GUESS (medium) buffer at +0xA8
+    Struct_141240710* bufA8 = (Struct_141240710*)*(char**)&this->pickData;  // src: GUESS (medium) buffer at +0xA8
     if (bufA8) {
         if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
         MemoryManager_Instance_cbuffer.Deallocate(bufA8, true);
-        *(char**)&this->unkA8 = 0;
+        *(char**)&this->pickData = 0;
     }
 }
 
@@ -335,7 +335,7 @@ void BSPathingSearchRayCast::ReleaseBuffers() {
 // Sets up transform blocks from two scaled vec3 inputs, then returns (vtbl[0x198](obj, xform) == 0).
 bool BSPathingSearchRayCast::SetupRay(float* origin /* src: GUESS (medium) */, float* dir /* src: GUESS (medium) */) {
     SKD_FN(141240df0);
-    Struct_141240a20* xformA = (Struct_141240a20*)*(char**)&this->unkA8;  // src: GUESS (medium)
+    Struct_141240a20* xformA = (Struct_141240a20*)*(char**)&this->pickData;  // src: GUESS (medium)
     __m128 zeroVec;  // src: GUESS (low)
     zeroVec.m128_i32[3] = 0;
     __m128 scaledOrigin = zeroVec;  // src: GUESS (low)
@@ -344,14 +344,14 @@ bool BSPathingSearchRayCast::SetupRay(float* origin /* src: GUESS (medium) */, f
     *(long long*)&xformA->unk44 = -1;
     xformA->unk70 = 0;
     xformA->unk50 = -1;
-    Struct_141240df0_xformB* xformB = (Struct_141240df0_xformB*)*(char**)&this->unkB0;  // src: GUESS (medium)
+    Struct_141240df0_xformB* xformB = (Struct_141240df0_xformB*)*(char**)&this->hitCollector;  // src: GUESS (medium)
     xformB->unk60 = 0;
     xformB->unk20 = 0x3F800000;
     *(long long*)((Struct_141240df0_xformB_2*)xformB)->unk24 = -1;
     xformB->unk50 = 0;
     xformB->unk30 = -1;
     xformB->unk08 = 0x3F800000;
-    ++*(int*)&this->unkB8;
+    ++*(int*)&this->rayCastCount;
     // 0.0142875 is a unit scale applied to the origin components
     scaledOrigin.m128_f32[0] = origin[0] * 0.0142875f;
     __m128 scaledOriginY = _mm_shuffle_ps(scaledOrigin, scaledOrigin, 0xE1);  // src: GUESS (low)
@@ -359,11 +359,11 @@ bool BSPathingSearchRayCast::SetupRay(float* origin /* src: GUESS (medium) */, f
     __m128 scaledOriginZ = _mm_shuffle_ps(scaledOriginY, scaledOriginY, 0xC6);  // src: GUESS (low)
     scaledOriginZ.m128_f32[0] = origin[2] * 0.0142875f;
     __m128 originVec = _mm_shuffle_ps(scaledOriginZ, scaledOriginZ, 0xC9);  // src: GUESS (medium)
-    _mm_storeu_ps((float*)*(char**)&this->unkA8, originVec);
+    _mm_storeu_ps((float*)*(char**)&this->pickData, originVec);
     float dirX = dir[0];  // src: GUESS (low)
     float dirY = dir[1];  // src: GUESS (low)
     float dirZ = dir[2];  // src: GUESS (low)
-    Struct_141240df0_xformA2* xformA2 = (Struct_141240df0_xformA2*)*(char**)&this->unkA8;  // src: GUESS (medium)
+    Struct_141240df0_xformA2* xformA2 = (Struct_141240df0_xformA2*)*(char**)&this->pickData;  // src: GUESS (medium)
     __m128 dirBase = originVec;  // src: GUESS (low)
     dirBase.m128_i32[3] = 0;
     __m128 dirVec = dirBase;  // src: GUESS (low)
@@ -374,6 +374,6 @@ bool BSPathingSearchRayCast::SetupRay(float* origin /* src: GUESS (medium) */, f
     __m128 dirVecZ = _mm_shuffle_ps(dirVecY, dirVecY, 0xC6);  // src: GUESS (low)
     dirVecZ.m128_f32[0] = dirZ * 0.0142875f;
     _mm_storeu_ps(&xformA2->unk10, _mm_shuffle_ps(dirVecZ, dirVecZ, 0xC9));
-    char* obj = (char*)this->unkA0;  // src: GUESS (medium)
-    return (*(unsigned char (**)(void*, void*))(*(char**)obj + 0x198))(obj, (char*)this->unkA8) == 0;
+    char* obj = (char*)this->physicsWorld;  // src: GUESS (medium)
+    return (*(unsigned char (**)(void*, void*))(*(char**)obj + 0x198))(obj, (char*)this->pickData) == 0;
 }

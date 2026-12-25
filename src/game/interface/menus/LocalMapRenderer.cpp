@@ -252,7 +252,7 @@ char* LocalMapRenderer::SetTextureDimensions() {
     LocalMapCamera_SetMinFrustum((char*)((Struct_140992f30_self_2*)self)->unk302A0, fMapLocalMinFrustumWidth_MapMenu, fMapLocalMinFrustumWidth_MapMenu * kFloat_0p5625);  // src: GUESS (low)
     TES* globals = g_tes;  // src: GUESS (low) - global menu data root
     LoadedAreaBound* mapData = globals->loadedAreaBound;  // src: GUESS (low)
-    LocalMapCamera_SetExtents((char*)((Struct_140992f30_self_2*)self)->unk302A0, (char*)&mapData->unk78, (char*)&mapData->unk84);  // src: GUESS (low)
+    LocalMapCamera_SetExtents((char*)((Struct_140992f30_self_2*)self)->unk302A0, (char*)&mapData->boundsMax, (char*)&mapData->boundsMin);  // src: GUESS (low)
     LocalMapRenderer_SetupFogOfWar((char*)((Struct_140992f30_self_2*)self)->unk40);  // src: GUESS (low)
     return (char*)self;  // src: GUESS (low)
 }

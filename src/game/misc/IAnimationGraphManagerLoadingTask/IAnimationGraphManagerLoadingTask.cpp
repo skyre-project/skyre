@@ -142,8 +142,8 @@ long long IAnimationGraphManagerLoadingTask::Construct_140554780() {
 // sub_1405547e0: one-shot guarded rebuild of two string-table entries (state 1 -> 2 -> 3) via scrap array
 char IAnimationGraphManagerLoadingTask::Execute() {
     SKD_FN(1405547e0);
-    if (*(volatile long*)&this->unk2C8 == 1 &&
-        _InterlockedCompareExchange((volatile long*)&this->unk2C8, 2, 1) == 1) {
+    if (*(volatile long*)&this->loadState == 1 &&
+        _InterlockedCompareExchange((volatile long*)&this->loadState, 2, 1) == 1) {
         Loader* loader = ((Loader * (*)(void*))(*(const IAnimationGraphManagerLoadingTask_vtbl**)this)->GetGraphManagerToLoad)(this);  // src: GUESS (medium)
         // ONE BSScrapArray (retail rsp+0x38): {+0 alloc, +8 entries, +0x10 capacity, +0x18 size}; retail's v12 is its
         // size field (v10 + 0x18). As two locals, sub_1405537e0 read its count (src+0x18) from unrelated stack.
@@ -169,7 +169,7 @@ char IAnimationGraphManagerLoadingTask::Execute() {
         BSTArrayBase_InitialReserve(&scrap, (void***)fobj, 2, 0x118);
         fobj[0] = BSTArrayBase_IAllocatorFunctor_vftable;
         unsigned int i = 0;  // src: GUESS (medium)
-        Struct_1405547e0_entry* entry = (Struct_1405547e0_entry*)this->unk1A0;  // src: GUESS (medium)
+        Struct_1405547e0_entry* entry = (Struct_1405547e0_entry*)this->projectNames;  // src: GUESS (medium)
         do {
             unsigned long long len;  // src: GUESS (medium)
             if (entry->unk08 == 0xFFFF) {
@@ -181,13 +181,13 @@ char IAnimationGraphManagerLoadingTask::Execute() {
                 len = entry->unk08;
             }
             if ((unsigned int)len != 0)
-                sub_140555e40((clib::BSScrapArray<void>*)&strArr, (char*)ARRAY_ELEMENT(Struct_1405547e0_unk98_el, (&this->unk98[0]), i));
+                sub_140555e40((clib::BSScrapArray<void>*)&strArr, (char*)ARRAY_ELEMENT(Struct_1405547e0_unk98_el, (&this->projectEntries[0]), i));
             ++i;
             ++entry;
         } while (i < 2);
         IAnimationGraphManagerHolder_CreateAnimationGraphManager_537e0(loader, (Source*)&strArr);
         this->ReportTaskFinished();
-        this->unk2C8 = 3;
+        this->loadState = 3;
         if (strArr.p1) {
             u64 cnt = scrap.n;  // src: GUESS (medium)
             if (cnt) {
@@ -211,8 +211,8 @@ char IAnimationGraphManagerLoadingTask::Execute() {
 char IAnimationGraphManagerLoadingTask::AttemptForceProcess() {
     SKD_FN(140554990);
     // try-lock: bail out if already busy or claimed
-    if (*(volatile long*)&this->unk2C8 ||
-        _InterlockedCompareExchange((volatile long*)&this->unk2C8, 2, 0))
+    if (*(volatile long*)&this->loadState ||
+        _InterlockedCompareExchange((volatile long*)&this->loadState, 2, 0))
         return 0;
 
     Opaque_140554990_loader* loader = (Opaque_140554990_loader*)((void* (*)(void*))(*(const IAnimationGraphManagerLoadingTask_vtbl**)this)->GetGraphManagerToLoad)(this);  // src: GUESS (medium); class: RECORDED (receiver seen in the original game)
@@ -237,7 +237,7 @@ char IAnimationGraphManagerLoadingTask::AttemptForceProcess() {
     args[0] = BSTArrayBase_IAllocatorFunctor_vftable;
 
     unsigned slot = 0;  // src: GUESS (medium)
-    Struct_1405547e0_entry* nameSlot = (Struct_1405547e0_entry*)this->unk1A0;  // src: GUESS (medium)
+    Struct_1405547e0_entry* nameSlot = (Struct_1405547e0_entry*)this->projectNames;  // src: GUESS (medium)
     do {
         unsigned short lenField = nameSlot->unk08;  // src: GUESS (medium)
         u64 nameLen;  // src: GUESS (medium)
@@ -250,14 +250,14 @@ char IAnimationGraphManagerLoadingTask::AttemptForceProcess() {
             nameLen = lenField;
         }
         if ((unsigned)nameLen)
-            sub_140555e40((clib::BSScrapArray<void>*)sa.tmp, (char*)&((Struct_140554990_unk98_el*)(&this->unk98[0]))[(unsigned long long)slot]);
+            sub_140555e40((clib::BSScrapArray<void>*)sa.tmp, (char*)&((Struct_140554990_unk98_el*)(&this->projectEntries[0]))[(unsigned long long)slot]);
         ++slot;
         ++nameSlot;
     } while (slot < 2);
 
     IAnimationGraphManagerHolder_CreateAnimationGraphManager_537e0((Loader*)loader, (Source*)&sa);
     this->ReportTaskFinished();
-    this->unk2C8 = 3;
+    this->loadState = 3;
 
     Opaque_140554990_entries* entries = (Opaque_140554990_entries*)*(void**)&((Struct_140554990_tmp*)tmp)->unk08;  // src: GUESS (low)
     if (entries) {
@@ -286,10 +286,10 @@ IAnimationGraphManagerLoadingTask* IAnimationGraphManagerLoadingTask::Construct_
     (*(void**)this) = IAnimationGraphManagerLoadingTask_vftable;
     this->__vftable_BSResource__IEntryDB__PostFlushNotify_ = IAnimationGraphManagerLoadingTask_vftable_BSResource_IEntryDB_PostFlushNotify;
     // element array lives at +0x98 (inside the padding); accessed as raw bytes
-    EHVectorConstructorIterator(&this->unk98[0], 0x118, 2, sub_14019a060, (void(__cdecl*)(void*))QueueData_dtor);
-    this->unk2C8 = 0;
+    EHVectorConstructorIterator(&this->projectEntries[0], 0x118, 2, sub_14019a060, (void(__cdecl*)(void*))QueueData_dtor);
+    this->loadState = 0;
     // BSString::Assign on the array-owned string at +0x98
-    BSString_Assign_9ebc0((char*)&this->unk98[0], src, 0);
+    BSString_Assign_9ebc0((char*)&this->projectEntries[0], src, 0);
     return this;
 }
 
@@ -305,12 +305,12 @@ IAnimationGraphManagerLoadingTask* IAnimationGraphManagerLoadingTask::Construct_
     BShkbHkxDB_QueuedHandles_ctor_c5560((char*)this, flags, 0);
     (*(void**)this) = IAnimationGraphManagerLoadingTask_vftable;
     this->__vftable_BSResource__IEntryDB__PostFlushNotify_ = IAnimationGraphManagerLoadingTask_vftable_BSResource_IEntryDB_PostFlushNotify;
-    item = (char*)&this->unk98[0];
+    item = (char*)&this->projectEntries[0];
     count = 2;
     // item array starts at +0x98: 2 slots of 0x118 bytes each
-    EHVectorConstructorIterator(&this->unk98[0], 0x118, 2, sub_14019a060, (void(__cdecl*)(void*))QueueData_dtor);
+    EHVectorConstructorIterator(&this->projectEntries[0], 0x118, 2, sub_14019a060, (void(__cdecl*)(void*))QueueData_dtor);
     offset = 0;
-    this->unk2C8 = 0;
+    this->loadState = 0;
     if (loadList->size < 2u)
         count = loadList->size;
     if (count) {
@@ -333,7 +333,7 @@ void IAnimationGraphManagerLoadingTask::DoRequestHandles(Opaque_140554f00_ctx* c
     SKD_FN(140554f00);
     bool done = false;  // src: GUESS (high) loop exit flag
     unsigned int i = 0;  // src: GUESS (high) entry counter, runs to 2
-    Struct_1405547e0_entry* entry = (Struct_1405547e0_entry*)this->unk1A0;  // src: GUESS (medium) current 0x118-byte name entry
+    Struct_1405547e0_entry* entry = (Struct_1405547e0_entry*)this->projectNames;  // src: GUESS (medium) current 0x118-byte name entry
     do {
         if (done)
             break;
@@ -365,7 +365,7 @@ void IAnimationGraphManagerLoadingTask::DoRequestHandles(Opaque_140554f00_ctx* c
 // Atomically marks object +0x2C8 as queued and dispatches it to sub_1401951d0.
 void IAnimationGraphManagerLoadingTask::TryQueue() {
     SKD_FN(140554fe0);
-    volatile long* flag = (volatile long*)&this->unk2C8;  // src: GUESS (medium)
+    volatile long* flag = (volatile long*)&this->loadState;  // src: GUESS (medium)
     // Cheap read first, then CAS so only one caller claims the queue slot.
     if (*flag == 0 && _InterlockedCompareExchange(flag, 1, 0) == 0) {
         // Dispatch to BackgroundProcessThread::QueueObjectToBucket.
@@ -380,7 +380,7 @@ IAnimationGraphManagerLoadingTask* IAnimationGraphManagerLoadingTask::DeletingDt
     (*(void**)this) = IAnimationGraphManagerLoadingTask_vftable;
     this->__vftable_BSResource__IEntryDB__PostFlushNotify_ = IAnimationGraphManagerLoadingTask_vftable_BSResource_IEntryDB_PostFlushNotify;
     // destroy the 2-element array embedded at +0x98 (0x118-byte elements)
-    CRT_EHVectorDestructorIterator(&this->unk98[0], 0x118, 2, (void (*)(void*))QueueData_dtor);
+    CRT_EHVectorDestructorIterator(&this->projectEntries[0], 0x118, 2, (void (*)(void*))QueueData_dtor);
     ((BShkbHkxDB__QueuedHandles*)this)->QueuedHandles_140bc55e0();
     // deleting-dtor variant: free the 0x2d0-byte object when bit 0 is set
     if ((freeMemory & 1) != 0)

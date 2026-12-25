@@ -302,7 +302,7 @@ static_assert(offsetof(FlameProjectile, data) == 0x40, "FlameProjectile layout")
 static_assert(offsetof(FlameProjectile, parentCell) == 0x60, "FlameProjectile layout");
 static_assert(offsetof(FlameProjectile, loadedData) == 0x68, "FlameProjectile layout");
 static_assert(offsetof(FlameProjectile, extraList) == 0x70, "FlameProjectile layout");
-static_assert(offsetof(FlameProjectile, unk90) == 0x90, "FlameProjectile layout");
+static_assert(offsetof(FlameProjectile, referenceLock) == 0x90, "FlameProjectile layout");
 static_assert(offsetof(FlameProjectile, refScale) == 0x98, "FlameProjectile layout");
 static_assert(offsetof(FlameProjectile, modelState) == 0x9A, "FlameProjectile layout");
 static_assert(offsetof(FlameProjectile, preDestroyed) == 0x9B, "FlameProjectile layout");
@@ -310,8 +310,8 @@ static_assert(offsetof(FlameProjectile, pad9C) == 0x9C, "FlameProjectile layout"
 static_assert(offsetof(FlameProjectile, impacts) == 0xA0, "FlameProjectile layout");
 static_assert(offsetof(FlameProjectile, followOffset) == 0xB0, "FlameProjectile layout");
 static_assert(offsetof(FlameProjectile, unk0E4) == 0xE4, "FlameProjectile layout");
-static_assert(offsetof(FlameProjectile, unk0E8) == 0xE8, "FlameProjectile layout");
-static_assert(offsetof(FlameProjectile, unk0F0) == 0xF0, "FlameProjectile layout");
+static_assert(offsetof(FlameProjectile, phantom) == 0xE8, "FlameProjectile layout");
+static_assert(offsetof(FlameProjectile, phantomLock) == 0xF0, "FlameProjectile layout");
 static_assert(offsetof(FlameProjectile, velocity) == 0xF8, "FlameProjectile layout");
 static_assert(offsetof(FlameProjectile, linearVelocity) == 0x104, "FlameProjectile layout");
 static_assert(offsetof(FlameProjectile, light) == 0x110, "FlameProjectile layout");
@@ -321,7 +321,7 @@ static_assert(offsetof(FlameProjectile, shooter) == 0x128, "FlameProjectile layo
 static_assert(offsetof(FlameProjectile, desiredTarget) == 0x12C, "FlameProjectile layout");
 static_assert(offsetof(FlameProjectile, sndHandle) == 0x130, "FlameProjectile layout");
 static_assert(offsetof(FlameProjectile, sndCountdown) == 0x13C, "FlameProjectile layout");
-static_assert(offsetof(FlameProjectile, unk148) == 0x148, "FlameProjectile layout");
+static_assert(offsetof(FlameProjectile, aimTargetHandle) == 0x148, "FlameProjectile layout");
 static_assert(offsetof(FlameProjectile, inventoryEntryData) == 0x150, "FlameProjectile layout");
 static_assert(offsetof(FlameProjectile, explosion) == 0x158, "FlameProjectile layout");
 static_assert(offsetof(FlameProjectile, spell) == 0x160, "FlameProjectile layout");
@@ -339,7 +339,7 @@ static_assert(offsetof(FlameProjectile, weaponDamage) == 0x1A0, "FlameProjectile
 static_assert(offsetof(FlameProjectile, alpha) == 0x1A4, "FlameProjectile layout");
 static_assert(offsetof(FlameProjectile, explosionTimer) == 0x1A8, "FlameProjectile layout");
 static_assert(offsetof(FlameProjectile, minesBlinkSlow) == 0x1AC, "FlameProjectile layout");
-static_assert(offsetof(FlameProjectile, unk1B0) == 0x1B0, "FlameProjectile layout");
+static_assert(offsetof(FlameProjectile, spreadAngles) == 0x1B0, "FlameProjectile layout");
 static_assert(offsetof(FlameProjectile, weaponSource) == 0x1B8, "FlameProjectile layout");
 static_assert(offsetof(FlameProjectile, ammoSource) == 0x1C0, "FlameProjectile layout");
 static_assert(offsetof(FlameProjectile, distanceMoved) == 0x1C8, "FlameProjectile layout");

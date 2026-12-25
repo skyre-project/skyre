@@ -87,8 +87,8 @@ unsigned int ArrowScroller::HitTest(float* pos /* src: GUESS (medium) */, Struct
     out[0] = x;
     out[1] = y;
     while (node) {
-        x = x - node->unk0C;
-        y = y - node->unk10;
+        x = x - node->offsetX;
+        y = y - node->offsetY;
         out[0] = x;
         out[1] = y;
         node = node->parent;

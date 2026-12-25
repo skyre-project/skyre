@@ -260,9 +260,9 @@ unsigned char BGSProcedureSandboxExecState::MoveToNextLocation() {
     if (this->mightHaveNextLocation) {
         Guard g;
         g.p = 0;
-        BSPointerHandleManagerInterface_GetSmartPointer(&this->unk6C, &g.p);
+        BSPointerHandleManagerInterface_GetSmartPointer(&this->centerRefHandle, &g.p);
         Struct_14047f670_refHolder* refHolder = (Struct_14047f670_refHolder*)g.p;  // src: GUESS (medium)
-        if (refHolder && !((this->unk74 - AITimer_fTimer) > 0.0f)) {
+        if (refHolder && !((this->locationWaitEndTime - AITimer_fTimer) > 0.0f)) {
             TESObjectREFR* target = ExtraDataList_GetLinkedRef((char*)&refHolder->unk70, 0);  // src: GUESS (medium)
             if (!target || ((char*)target) == (char*)refHolder) {
                 this->mightHaveNextLocation = 0;
@@ -270,9 +270,9 @@ unsigned char BGSProcedureSandboxExecState::MoveToNextLocation() {
                 if (target->_refCount & 0x3ff) {
                     unsigned handle;  // src: GUESS (medium)
                     CreateRefHandle(&handle, target);
-                    this->unk6C = handle;
+                    this->centerRefHandle = handle;
                 } else {
-                    this->unk6C = BSUntypedPointerHandle_16_10_hNull;
+                    this->centerRefHandle = BSUntypedPointerHandle_16_10_hNull;
                 }
                 success = 1;
             }
@@ -381,12 +381,12 @@ bool BGSProcedureSandboxExecState::IsExecutionAllowed(Actor* target /* src: GUES
 bool BGSProcedureSandboxExecState::ShouldPickNewProcedure(char* actor /* src: GUESS (high) */) {
     SKD_FN(140480dd0);
     bool dropped = false;  // src: GUESS (medium)
-    if (this->unkAE && (this->flags & 2) == 0) {
-        this->unkAE = 0;
+    if (this->hasBedTarget && (this->flags & 2) == 0) {
+        this->hasBedTarget = 0;
         dropped = true;
     }
-    if (this->unkAD && (this->flags & 0x11) == 0) {
-        this->unkAD = 0;
+    if (this->hasChairTarget && (this->flags & 0x11) == 0) {
+        this->hasChairTarget = 0;
         dropped = true;
     }
     if (!this->reservationWasStolen) {
@@ -421,10 +421,10 @@ bool BGSProcedureSandboxExecState::ShouldPickNewProcedure(char* actor /* src: GU
         }
     }
     if (dropped || this->reservationWasStolen) {
-        this->unk88 = BSUntypedPointerHandle_16_10_hNull;
+        this->previousTargetObjectHandle = BSUntypedPointerHandle_16_10_hNull;
         this->currentTargetObjectHandle = BSUntypedPointerHandle_16_10_hNull;
         this->currentTargetMarker = 0xFF;
-        *(unsigned int*)&this->unk78 = 0xFF7FFFFFu;
+        *(unsigned int*)&this->nextScanTime = 0xFF7FFFFFu;
         return true;
     }
     unsigned state = this->procedure;  // src: GUESS (medium)
@@ -441,9 +441,9 @@ bool BGSProcedureSandboxExecState::ShouldPickNewProcedure(char* actor /* src: GU
             if ((unsigned)(mode - 1) > 2)
                 ok = false;
             else
-                flag = this->unkAD;
+                flag = this->hasChairTarget;
         } else {
-            flag = this->unkAE;
+            flag = this->hasBedTarget;
         }
         if (ok && flag) {
             int modeFlagValue = BGSProcedureSandboxExecState_ProceduresForActivities[mode];  // src: GUESS (medium)

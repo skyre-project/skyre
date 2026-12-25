@@ -85,5 +85,5 @@ static_assert(offsetof(BSImagespaceShaderISDebugSnow, psConstantNames) == 0x150,
 static_assert(offsetof(BSImagespaceShaderISDebugSnow, samplerNames) == 0x168, "BSImagespaceShaderISDebugSnow layout");
 static_assert(offsetof(BSImagespaceShaderISDebugSnow, uavNames) == 0x180, "BSImagespaceShaderISDebugSnow layout");
 static_assert(offsetof(BSImagespaceShaderISDebugSnow, computeShader) == 0x198, "BSImagespaceShaderISDebugSnow layout");
-static_assert(offsetof(BSImagespaceShaderISDebugSnow, unk1A0) == 0x1A0, "BSImagespaceShaderISDebugSnow layout");
+static_assert(offsetof(BSImagespaceShaderISDebugSnow, skipsGeometrySetup) == 0x1A0, "BSImagespaceShaderISDebugSnow layout");
 static_assert(offsetof(BSImagespaceShaderISDebugSnow, isComputeShader) == 0x1A1, "BSImagespaceShaderISDebugSnow layout");

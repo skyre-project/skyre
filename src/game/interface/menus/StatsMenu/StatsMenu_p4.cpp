@@ -131,7 +131,7 @@ long long* StatsMenu::SelectNode(int64_t* outRef /* src: GUESS (medium) */, floa
     if (!useAltSource) {
         StatsNode* p1c8 = this->statsNode;
         if (p1c8) {
-            srcPos = (float*)p1c8->unk50;
+            srcPos = (float*)p1c8->node3D;
             goto have_src_pos;
         }
     }

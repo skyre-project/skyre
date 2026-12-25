@@ -149,13 +149,13 @@ extern "C" void* crt_memcpy(void*, const void*, unsigned long long);  // 1415a97
 // sub_14104e030: decrements lock/defer counter at +0xC6E4 and flushes via sub_14104e070 or sub_14104e210.
 void bhkWorld::EndDeferredOperation(bool full /* src: GUESS (medium) */) {
     SKD_FN(14104e030);
-    unsigned int counter = this->unkC6E4;  // src: GUESS (high) decremented counter at C6E4
+    unsigned int counter = this->removeBatchDepth;  // src: GUESS (high) decremented counter at C6E4
     if (counter) {
-        this->unkC6E4 = counter - 1;
+        this->removeBatchDepth = counter - 1;
         if (counter - 1 == 0) {
             this->ReleasePendingObjects(full);
         }
-    } else if (this->unkC6F0 > 0 && !full) {
+    } else if (this->pendingRemoveEntityCount > 0 && !full) {
         this->RemoveBatchedEntities();
     }
 }
@@ -172,22 +172,22 @@ void* bhkWorld::ReleasePendingObjects(bool full /* src: GUESS (high) */) {
     TaskSlots_Teardown(this);
     {
         TagScope tag(0x34);  // src: GUESS (medium) alloc tag scope for the teardown
-        if (this->unkC518.size > 0) {
+        if (this->pendingRemovePhantoms.size > 0) {
             // vtbl slot 0x138 = GetWorld1 (slot 027), slot 0x140 = GetWorld2 (slot 028)
             hkpWorld* world1 = this->GetWorld1();  // src: GUESS (medium)
             if (world1) {
                 ahkpWorld* o = this->GetWorld2();  // src: GUESS (medium)
                 Guard g((char*)o);
-                world1->sub_140b56780((long long*)this->unkC518.data, this->unkC518.size);
-                for (unsigned i = 0; i < this->unkC518.size; ++i) {
-                    Struct_14104e070_it* it = (Struct_14104e070_it*)((char**)this->unkC518.data)[i];
+                world1->sub_140b56780((long long*)this->pendingRemovePhantoms.data, this->pendingRemovePhantoms.size);
+                for (unsigned i = 0; i < this->pendingRemovePhantoms.size; ++i) {
+                    Struct_14104e070_it* it = (Struct_14104e070_it*)((char**)this->pendingRemovePhantoms.data)[i];
                     if (it) it = it->unk18;
                     if (it) {
                         it->unk28 &= 0xDF;
                     }
-                    hkReferencedObject_RemoveReference(((void**)this->unkC518.data)[i]);
+                    hkReferencedObject_RemoveReference(((void**)this->pendingRemovePhantoms.data)[i]);
                 }
-                if (this->unkC518.data) this->unkC518.size = 0;
+                if (this->pendingRemovePhantoms.data) this->pendingRemovePhantoms.size = 0;
             }
         }
     }
@@ -203,11 +203,11 @@ void* bhkWorld::ReleasePendingObjects(bool full /* src: GUESS (high) */) {
 void bhkWorld::RemoveBatchedEntitiesPartial() {
     SKD_FN(14104e3f0);
     TagScope_14104e3f0 tag(0x33);
-    int count = this->unkC6F0;  // src: GUESS (medium) pending object count
+    int count = this->pendingRemoveEntityCount;  // src: GUESS (medium) pending object count
     if (count) {
         // clamp the pending count to the 3000-entry cap
         if ((unsigned)count >= 0xbb8) {
-            this->unkC6F0 = 0xbb8;
+            this->pendingRemoveEntityCount = 0xbb8;
             count = 0xbb8;
         }
         unsigned clearCount = g_TES_ctor_int;  // src: GUESS (medium) per-pass release budget
@@ -240,7 +240,7 @@ void bhkWorld::RemoveBatchedEntitiesPartial() {
             }
             int releaseCount = count - keepCount;  // src: GUESS (medium) entries released this pass
             if (releaseCount > 0) hkpWorld_removeEntityBatch(world, &((unsigned long long*)this)[(unsigned)keepCount + 0x130], releaseCount);
-            for (unsigned i = keepCount; i < this->unkC6F0; ++i) {
+            for (unsigned i = keepCount; i < this->pendingRemoveEntityCount; ++i) {
                 Struct_14104e3f0_obj* obj = (Struct_14104e3f0_obj*)pendingArr[i];  // src: GUESS (medium)
                 Struct_14104e3f0_objBase* objBase = (Struct_14104e3f0_objBase*)&obj->unk20;  // src: GUESS (low)
                 if (objBase->unk28 == 1) {
@@ -256,7 +256,7 @@ void bhkWorld::RemoveBatchedEntitiesPartial() {
                 hkReferencedObject_RemoveReference(obj);
             }
             memset(&((unsigned long long*)this)[(unsigned)keepCount + 0x130], 0, 8ull * clearCount);
-            this->unkC6F0 = keepCount;
+            this->pendingRemoveEntityCount = keepCount;
         }
     }
 }
@@ -267,16 +267,16 @@ void bhkWorld::RemoveBatchedEntitiesPartial() {
 void bhkWorld::AddBatchedEntitiesPartial(int unused /* src: GUESS (low) */, char force /* src: GUESS (medium) */) {
     SKD_FN(14104eb80);
     OwnerLock g((void**)this);
-    unsigned n = this->unkC6F4;  // src: GUESS (medium) pending event count
+    unsigned n = this->pendingAddEntityCount;  // src: GUESS (medium) pending event count
     if (n != 0 && (g_Main_OnIdle_flag_3 == 0 || force != 0)) {
         if (n >= 3000) {
-            this->unkC6F4 = 3000;
+            this->pendingAddEntityCount = 3000;
             n = 3000;
         }
         unsigned m = g_bhkWorld_AddBatchedEntitiesPartial_int;  // src: GUESS (medium) batch size limit
         if (n < m) m = n;
         bhkWorld_RemoveEntities(this, ((char*)this) + (unsigned long long)(n - m + 0xce8) * 8, m);
-        this->unkC6F4 = n - m;
+        this->pendingAddEntityCount = n - m;
         g_Main_OnIdle_flag_3 = 1;
     }
 }

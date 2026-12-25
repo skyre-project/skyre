@@ -68,7 +68,7 @@ struct Impl : Base {
         PUSH_STR(((char*)&bytes->samplerNames), "DirDiffuse");
         PUSH_STR(((char*)&bytes->samplerNames), "DirSpecular");
         PUSH_STR(((char*)&bytes->samplerNames), "ShadowMask");
-        *(unsigned short*)&bytes->unk1A0 = 1;
+        *(unsigned short*)&bytes->skipsGeometrySetup = 1;
         BSImagespaceShader_LoadShaders(this);  // BSImagespaceShader::LoadShaders
     }
 };

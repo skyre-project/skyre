@@ -84,14 +84,14 @@ MovementPlannerAgentDirectControl* MovementPlannerAgentDirectControl::Construct_
     this->registerInterface = 0;
     // sub-object at +0x28 (_pad_28) is constructed in place
     BSReadWriteLock_ctor(&this->lock);
-    *(unsigned long long*)&this->unk30 = 0;
-    this->unk38 = 0;
-    this->unk30 = NiPoint3_ZERO;
-    this->unk34 = g_HighProcessData_ctor_float;
-    *(float*)&this->unk38 = g_HighProcessData_ctor_float_2;
-    this->unk40 = NiPoint3_ZERO;
-    this->unk44 = g_HighProcessData_ctor_float;
-    this->unk48 = g_HighProcessData_ctor_float_2;
+    *(unsigned long long*)&this->targetDirectionX = 0;
+    this->targetDirectionZ = 0;
+    this->targetDirectionX = NiPoint3_ZERO;
+    this->targetDirectionY = g_HighProcessData_ctor_float;
+    *(float*)&this->targetDirectionZ = g_HighProcessData_ctor_float_2;
+    this->targetAngleX = NiPoint3_ZERO;
+    this->targetAngleY = g_HighProcessData_ctor_float;
+    this->targetAngleZ = g_HighProcessData_ctor_float_2;
     return this;
 }
 
@@ -168,11 +168,11 @@ void MovementPlannerAgentDirectControl::SetTargetDirection(unsigned int* src /* 
         // +0x28 is padding in the header; it holds the lock object
         unsigned int* lock = (unsigned int*)this + 0xA;  // src: GUESS (medium)
         BSReadWriteLock_LockForWrite(lock);
-        // copies the three dwords into unk30, unk34, unk38
+        // copies the three dwords into targetDirectionX, targetDirectionY, targetDirectionZ
         MovementPlannerAgentDirectControl* fields = this;  // src: GUESS (medium)
-        *(unsigned int*)&fields->unk30 = src[0];
-        *(unsigned int*)&fields->unk34 = src[1];
-        *(unsigned int*)&fields->unk38 = src[2];
+        *(unsigned int*)&fields->targetDirectionX = src[0];
+        *(unsigned int*)&fields->targetDirectionY = src[1];
+        *(unsigned int*)&fields->targetDirectionZ = src[2];
         if (lock)
             BSReadWriteLock_UnlockForWrite(lock);
     } catch (...) {

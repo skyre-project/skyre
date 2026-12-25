@@ -31,7 +31,7 @@ struct LoadedAreaBound : public NiRefObject {
 
     // flat union member was: const LoadedAreaBound_vtbl* vtbl;             // classhdr: vtable access
 
-    void* unk10;                              // 10
+    void* boundaryPhantoms;                   // 10  // src: GUESS (confidence: high) (six ref counted AABB phantoms, one per face of the loaded area)
     uint64_t unk18;                           // 18  std::uint64_t
     uint64_t unk20;                           // 20  std::uint64_t
     uint64_t unk28;                           // 28  std::uint64_t
@@ -40,18 +40,18 @@ struct LoadedAreaBound : public NiRefObject {
     void* currentCell;                        // 40  TESObjectCell*
     uint64_t unk48;                           // 48  std::uint64_t
     uint8_t unk50[4];                         // 50  std::uint8_t [0x4]  // src: SHAPE (embedded object: its address taken at 2 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)
-    uint32_t unk54;                           // 54  std::uint32_t
+    uint32_t contactBodyCapacity;             // 54  std::uint32_t  // src: GUESS (confidence: medium) (capacity of the hash table of bodies found in the face phantoms)
     uint32_t unk58;                           // 58  std::uint32_t
-    uint32_t unk5C;                           // 5C  std::uint32_t
-    void* unk60;                              // 60
+    uint32_t contactBodyLastFreeIndex;        // 5C  std::uint32_t  // src: GUESS (confidence: medium) (hash table free search cursor, reset to the capacity on clear)
+    void* contactBodySentinel;                // 60  // src: GUESS (confidence: medium) (hash table terminator that ends a chain walk)
     uint64_t unk68;                           // 68  std::uint64_t
-    uint64_t unk70;                           // 70  std::uint64_t
-    clib::NiPoint3 unk78;                     // 78  NiPoint3
-    clib::NiPoint3 unk84;                     // 84  NiPoint3
-    float unk90;                              // 90
-    float unk94;                              // 94
-    float unk98;                              // 98
-    float unk9C;                              // 9C
+    uint64_t contactBodyEntries;              // 70  std::uint64_t  // src: GUESS (confidence: medium) (entry array of the hash table from rigid body to face mask)
+    clib::NiPoint3 boundsMax;                 // 78  NiPoint3  // src: GUESS (confidence: high) (upper corner of the computed world bounds, scaled from Havok units)
+    clib::NiPoint3 boundsMin;                 // 84  NiPoint3  // src: GUESS (confidence: high) (lower corner of the computed world bounds, scaled from Havok units)
+    float phantomInnerMargin;                 // 90  // src: GUESS (confidence: medium) (gap between the bounds and the near side of a face phantom)
+    float phantomOuterMargin;                 // 94  // src: GUESS (confidence: medium) (how far the face phantoms reach outward and past the edges)
+    float exteriorExtraHeight;                // 98  // src: GUESS (confidence: high) (added to the top of the bounds, zero when the cell is an interior)
+    float bounceVelocityScale;                // 9C  // src: GUESS (confidence: medium) (scales the velocity set on a body that enters a face phantom)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD LoadedAreaBound* Construct(float extra0 /* src: GUESS (low) */, float extra1 /* src: GUESS (low) */, float extra2 /* src: GUESS (low) */, float extra3 /* src: GUESS (low) */);           // sub_1403fff20
@@ -69,7 +69,7 @@ struct LoadedAreaBound : public NiRefObject {
 static_assert(sizeof(LoadedAreaBound) == 0xA0, "LoadedAreaBound layout");
 static_assert(offsetof(LoadedAreaBound, _refCount) == 0x08, "LoadedAreaBound layout");
 static_assert(offsetof(LoadedAreaBound, unk0C) == 0x0C, "LoadedAreaBound layout");
-static_assert(offsetof(LoadedAreaBound, unk10) == 0x10, "LoadedAreaBound layout");
+static_assert(offsetof(LoadedAreaBound, boundaryPhantoms) == 0x10, "LoadedAreaBound layout");
 static_assert(offsetof(LoadedAreaBound, unk18) == 0x18, "LoadedAreaBound layout");
 static_assert(offsetof(LoadedAreaBound, unk20) == 0x20, "LoadedAreaBound layout");
 static_assert(offsetof(LoadedAreaBound, unk28) == 0x28, "LoadedAreaBound layout");
@@ -78,15 +78,15 @@ static_assert(offsetof(LoadedAreaBound, unk38) == 0x38, "LoadedAreaBound layout"
 static_assert(offsetof(LoadedAreaBound, currentCell) == 0x40, "LoadedAreaBound layout");
 static_assert(offsetof(LoadedAreaBound, unk48) == 0x48, "LoadedAreaBound layout");
 static_assert(offsetof(LoadedAreaBound, unk50) == 0x50, "LoadedAreaBound layout");
-static_assert(offsetof(LoadedAreaBound, unk54) == 0x54, "LoadedAreaBound layout");
+static_assert(offsetof(LoadedAreaBound, contactBodyCapacity) == 0x54, "LoadedAreaBound layout");
 static_assert(offsetof(LoadedAreaBound, unk58) == 0x58, "LoadedAreaBound layout");
-static_assert(offsetof(LoadedAreaBound, unk5C) == 0x5C, "LoadedAreaBound layout");
-static_assert(offsetof(LoadedAreaBound, unk60) == 0x60, "LoadedAreaBound layout");
+static_assert(offsetof(LoadedAreaBound, contactBodyLastFreeIndex) == 0x5C, "LoadedAreaBound layout");
+static_assert(offsetof(LoadedAreaBound, contactBodySentinel) == 0x60, "LoadedAreaBound layout");
 static_assert(offsetof(LoadedAreaBound, unk68) == 0x68, "LoadedAreaBound layout");
-static_assert(offsetof(LoadedAreaBound, unk70) == 0x70, "LoadedAreaBound layout");
-static_assert(offsetof(LoadedAreaBound, unk78) == 0x78, "LoadedAreaBound layout");
-static_assert(offsetof(LoadedAreaBound, unk84) == 0x84, "LoadedAreaBound layout");
-static_assert(offsetof(LoadedAreaBound, unk90) == 0x90, "LoadedAreaBound layout");
-static_assert(offsetof(LoadedAreaBound, unk94) == 0x94, "LoadedAreaBound layout");
-static_assert(offsetof(LoadedAreaBound, unk98) == 0x98, "LoadedAreaBound layout");
-static_assert(offsetof(LoadedAreaBound, unk9C) == 0x9C, "LoadedAreaBound layout");
+static_assert(offsetof(LoadedAreaBound, contactBodyEntries) == 0x70, "LoadedAreaBound layout");
+static_assert(offsetof(LoadedAreaBound, boundsMax) == 0x78, "LoadedAreaBound layout");
+static_assert(offsetof(LoadedAreaBound, boundsMin) == 0x84, "LoadedAreaBound layout");
+static_assert(offsetof(LoadedAreaBound, phantomInnerMargin) == 0x90, "LoadedAreaBound layout");
+static_assert(offsetof(LoadedAreaBound, phantomOuterMargin) == 0x94, "LoadedAreaBound layout");
+static_assert(offsetof(LoadedAreaBound, exteriorExtraHeight) == 0x98, "LoadedAreaBound layout");
+static_assert(offsetof(LoadedAreaBound, bounceVelocityScale) == 0x9C, "LoadedAreaBound layout");

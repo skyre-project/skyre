@@ -69,10 +69,10 @@ unsigned long long UI_Text3::UpdateChildrenScale(float scale /* src: GUESS (low)
     float sumC = this->right;  // src: GUESS (low)
     float sumD = this->bottom;  // src: GUESS (low)
     while (parent) {
-        sumA = sumA + parent->unk0C;
-        sumC = sumC + parent->unk0C;
-        sumB = sumB + parent->unk10;
-        sumD = sumD + parent->unk10;
+        sumA = sumA + parent->offsetX;
+        sumC = sumC + parent->offsetX;
+        sumB = sumB + parent->offsetY;
+        sumD = sumD + parent->offsetY;
         parent = parent->parent;
     }
     // Cached totals at +0xE8..+0xF4 are stale; rebuild them below.
@@ -88,10 +88,10 @@ unsigned long long UI_Text3::UpdateChildrenScale(float scale /* src: GUESS (low)
         float newC = this->right;  // src: GUESS (low)
         float newD = this->bottom;  // src: GUESS (low)
         while (parent) {
-            newA = newA + parent->unk0C;
-            newC = newC + parent->unk0C;
-            newB = newB + parent->unk10;
-            newD = newD + parent->unk10;
+            newA = newA + parent->offsetX;
+            newC = newC + parent->offsetX;
+            newB = newB + parent->offsetY;
+            newD = newD + parent->offsetY;
             parent = parent->parent;
         }
         this->unkE8 = newA;
@@ -144,10 +144,10 @@ long long UI_Text3::sub_1415e8a00(float* src /* src: GUESS (low) */) {
     float accZ = src[2];  // src: GUESS (low)
     float accW = src[3];  // src: GUESS (low)
     for (; node; node = node->parent) {
-        accX = accX + node->unk0C;
-        accZ = accZ + node->unk0C;
-        accY = accY + node->unk10;
-        accW = accW + node->unk10;
+        accX = accX + node->offsetX;
+        accZ = accZ + node->offsetX;
+        accY = accY + node->offsetY;
+        accW = accW + node->offsetY;
     }
     if (accX != this->unkE8 || accZ != this->unkF0 ||
         accY != this->unkEC || accW != this->unkF4) {
@@ -169,10 +169,10 @@ long long UI_Text3::sub_1415e8a00(float* src /* src: GUESS (low) */) {
         float newZ = src[2];  // src: GUESS (low)
         float newW = src[3];  // src: GUESS (low)
         for (; node; node = node->parent) {
-            newX = newX + node->unk0C;
-            newZ = newZ + node->unk0C;
-            newY = newY + node->unk10;
-            newW = newW + node->unk10;
+            newX = newX + node->offsetX;
+            newZ = newZ + node->offsetX;
+            newY = newY + node->offsetY;
+            newW = newW + node->offsetY;
         }
         this->unkE8 = newX;
         this->unkEC = newY;
@@ -211,8 +211,8 @@ unsigned int UI_Text3::HitTest(const float* pt, void* out__p) {
     float x = pt[0];
     float y = pt[1];
     while (p) {
-        x -= p->unk0C;
-        y -= p->unk10;
+        x -= p->offsetX;
+        y -= p->offsetY;
         p = p->parent;
     }
     if (x <= this->right && x >= this->left &&

@@ -383,7 +383,7 @@ L25:
     unsigned id = rec->effectID;  // src: GUESS (medium)
     // high-count entries with a flag set get a marker byte copied from self
     if (((BSTriShape*)obj->unk28)->triangleCount > 0x3E8 && bDecalOcclusionQuery_Decals && obj->unkB6 && !TES_bLoadingMenuOpen) {
-        rec->unk30 = 1;
+        rec->usesOcclusionQuery = 1;
         rec->finalize = self->unk14;
         self->unk14 = 0;
     }

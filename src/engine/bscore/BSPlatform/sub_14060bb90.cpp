@@ -52,7 +52,7 @@ extern "C" void sub_14060bb90(Opaque_14060bb90_ctx* visitCtx /* src: GUESS (low)
     pb.len = 0;
 
     BSGameDataSystemUtility* base = sub_1415999d0();  // src: GUESS (low) game root object
-    BSString_Format_c9390(pb.buf, "%sdata", (char*)&base->unk454);
+    BSString_Format_c9390(pb.buf, "%sdata", (char*)&base->gamePath);
 
     Opaque_14060bb90_ctx* ctx = visitCtx;  // src: GUESS (low) forwarded to per-file callback
     const char* dirPath = &str_Empty_19;  // src: GUESS (medium) data directory path

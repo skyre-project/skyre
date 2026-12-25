@@ -254,16 +254,16 @@ void* ThirdPersonState::Begin_1408fd390() {
     *(unsigned short*)&this->stateNotActive = 0x100;
     *(int*)&this->collisionPosValid = 0x7F7FFFFF;
     *(int*)&this->unk8C = 0x7F7FFFFF;
-    if (this->unkA0 == nullptr) {
+    if (this->animatedBoneNode == nullptr) {
         if ((int)BSFixedString_length((char* const*)&this->animatedBoneName)) {
             NiAVObject* animGraph = g_pPlayer->Get3D1(0);  // src: GUESS (low)
             if (animGraph) {
                 NiAVObject* resolvedRef = animGraph->GetObjectByName(&this->animatedBoneName);  // src: GUESS (low)
-                NiRefObject* oldRef = (NiRefObject*)this->unkA0;  // src: GUESS (medium)
+                NiRefObject* oldRef = (NiRefObject*)this->animatedBoneNode;  // src: GUESS (medium)
                 if (oldRef != (void*)resolvedRef) {
                     if (resolvedRef)
                         _InterlockedIncrement((volatile long*)&resolvedRef->_refCount);
-                    this->unkA0 = resolvedRef;
+                    this->animatedBoneNode = resolvedRef;
                     if (oldRef && _InterlockedExchangeAdd((volatile long*)&oldRef->_refCount, -1) == 1)
                         oldRef->DeleteThis();
                 }
@@ -291,9 +291,9 @@ void ThirdPersonState::End() {
     }
     if (PlayerControls_pInstance && sub_1407af690(PlayerControls_pInstance, ((Struct_1408fd4e0_this*)this)->unk20))
         PlayerControls_pInstance->UpdateHandlerList((char*)((Struct_1408fd4e0_this*)this)->unk20);
-    NiRefObject* held = (NiRefObject*)this->unkA0;  // src: GUESS (medium) refcounted object released below
+    NiRefObject* held = (NiRefObject*)this->animatedBoneNode;  // src: GUESS (medium) refcounted object released below
     if (held) {
-        this->unkA0 = nullptr;
+        this->animatedBoneNode = nullptr;
         if (_InterlockedExchangeAdd((volatile long*)&held->_refCount, -1) == 1)
             held->DeleteThis();
     }
@@ -600,9 +600,9 @@ void ThirdPersonState::Revert(BGSLoadGameBuffer* buf) {
     *(int*)&this->savedZoomOffset = 0;
     this->toggleAnimCam = false;
 
-    NiRefObject* oldRef = (NiRefObject*)this->unkA0;  // src: GUESS (medium) (refcounted object released below)
+    NiRefObject* oldRef = (NiRefObject*)this->animatedBoneNode;  // src: GUESS (medium) (refcounted object released below)
     if (oldRef) {
-        this->unkA0 = nullptr;
+        this->animatedBoneNode = nullptr;
         if (_InterlockedExchangeAdd((volatile long*)&oldRef->_refCount, -1) == 1)
             oldRef->DeleteThis();
     }
@@ -613,9 +613,9 @@ void ThirdPersonState::Revert(BGSLoadGameBuffer* buf) {
     _mm_storeu_ps((float*)&this->animationRotation, _mm_loadu_ps((float*)NiQuaternion_IDENTITY));
     *(float*)&this->unkC0 = NiPoint3_ZERO;
     ((Struct_1408fe260_this*)this)->unkC4 = g_HighProcessData_ctor_float;
-    this->unkC8 = g_HighProcessData_ctor_float_2;
+    this->animationTranslationZ = g_HighProcessData_ctor_float_2;
     *(int*)&this->animationBlend = 0;
-    this->unkD0 = 0x3f800000;
+    this->animationBlendRate = 0x3f800000;
 }
 
 // sub_1408fe720  name: ThirdPersonState::UpdateRotation  // src: COMMONLIB (vtable slot 0xe: virtual void UpdateRotation())
@@ -661,7 +661,7 @@ void* ThirdPersonState::Destruct_14055d3d0() {
     *(void**)self = ThirdPersonState_vftable;
     self->__vftable_PlayerInputHandler_ = ThirdPersonState_vftable_PlayerInputHandler;
     BSFixedString_Release(&self->animatedBoneName);
-    NiRefObject* obj = (NiRefObject*)*(char**)&self->unkA0;  // src: GUESS (low) refcounted object released below
+    NiRefObject* obj = (NiRefObject*)*(char**)&self->animatedBoneNode;  // src: GUESS (low) refcounted object released below
     if (obj) {
         long r = _InterlockedExchangeAdd((volatile long*)&obj->_refCount, -1);  // src: GUESS (low) refcount value
         if (r == 1)

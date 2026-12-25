@@ -249,18 +249,18 @@ unsigned long NavMeshObstacleManager::ProcessActivatedObstacles() {
         do {
             Struct_1404cb130_ref* ref = 0;  // src: GUESS (medium)
             char* held = 0;  // src: GUESS (medium)
-            char* keys = (char*)this->unk88;  // src: GUESS (medium)
+            char* keys = (char*)this->activatedCollisionObjects;  // src: GUESS (medium)
             unsigned hash;  // src: GUESS (medium)
             BSCRC32_CRC_8Bytes(&hash, *(unsigned long long*)(keys + off));
-            char* table = (char*)this->unkB8.entries;  // src: GUESS (medium)
+            char* table = (char*)this->collisionObstacles.entries;  // src: GUESS (medium)
             if (table) {
-                Struct_1404cb130_node* node = &((Struct_1404cb130_node*)table)[((unsigned long long)(this->unkB8.capacity - 1) & hash)];  // src: GUESS (medium)
+                Struct_1404cb130_node* node = &((Struct_1404cb130_node*)table)[((unsigned long long)(this->collisionObstacles.capacity - 1) & hash)];  // src: GUESS (medium)
                 if (node->unk10) {
                     unsigned long long key = *(unsigned long long*)(keys + off);  // src: GUESS (medium)
                     bool found = true;  // src: GUESS (medium)
                     while (node->unk00 != key) {
                         node = (Struct_1404cb130_node*)node->unk10;
-                        if ((char*)node == (char*)this->unkB8.sentinel) {
+                        if ((char*)node == (char*)this->collisionObstacles.sentinel) {
                             found = false;
                             break;
                         }
@@ -272,10 +272,10 @@ unsigned long NavMeshObstacleManager::ProcessActivatedObstacles() {
                             _InterlockedIncrement((volatile long*)&val->unk08);
                             held = (char*)val;
                         }
-                        Struct_1404cb130_list* list = (Struct_1404cb130_list*)&this->unk70;  // src: GUESS (medium)
+                        Struct_1404cb130_list* list = (Struct_1404cb130_list*)&this->movingObstacles;  // src: GUESS (medium)
                         unsigned idx = 0xFFFFFFFFu;  // src: GUESS (medium)
                         unsigned cur = 0;  // src: GUESS (medium)
-                        unsigned count = (this->unk80);  // src: GUESS (medium)
+                        unsigned count = (this->movingObstacleCount);  // src: GUESS (medium)
                         bool doInsert = false;  // src: GUESS (medium)
                         if (count) {
                             while (idx == 0xFFFFFFFFu) {
@@ -316,7 +316,7 @@ unsigned long NavMeshObstacleManager::ProcessActivatedObstacles() {
             --rem;
         } while (rem);
     }
-    if (this->unk88)
+    if (this->activatedCollisionObjects)
         this->unk98 = 0;
     _mm_lfence();
     DWORD tid = GetCurrentThreadId();  // src: GUESS (high)

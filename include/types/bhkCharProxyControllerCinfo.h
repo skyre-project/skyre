@@ -71,13 +71,13 @@ static_assert(sizeof(bhkCharProxyControllerCinfo) == 0x138, "bhkCharProxyControl
 static_assert(offsetof(bhkCharProxyControllerCinfo, unk10) == 0x10, "bhkCharProxyControllerCinfo layout");
 static_assert(offsetof(bhkCharProxyControllerCinfo, unk18) == 0x18, "bhkCharProxyControllerCinfo layout");
 static_assert(offsetof(bhkCharProxyControllerCinfo, unk20) == 0x20, "bhkCharProxyControllerCinfo layout");
-static_assert(offsetof(bhkCharProxyControllerCinfo, unk28) == 0x28, "bhkCharProxyControllerCinfo layout");
-static_assert(offsetof(bhkCharProxyControllerCinfo, unk2C) == 0x2C, "bhkCharProxyControllerCinfo layout");
+static_assert(offsetof(bhkCharProxyControllerCinfo, acrobatics) == 0x28, "bhkCharProxyControllerCinfo layout");
+static_assert(offsetof(bhkCharProxyControllerCinfo, gravity) == 0x2C, "bhkCharProxyControllerCinfo layout");
 static_assert(offsetof(bhkCharProxyControllerCinfo, unk38) == 0x38, "bhkCharProxyControllerCinfo layout");
 static_assert(offsetof(bhkCharProxyControllerCinfo, niShape) == 0x40, "bhkCharProxyControllerCinfo layout");
 static_assert(offsetof(bhkCharProxyControllerCinfo, characterStateManager) == 0x48, "bhkCharProxyControllerCinfo layout");
 static_assert(offsetof(bhkCharProxyControllerCinfo, unk50) == 0x50, "bhkCharProxyControllerCinfo layout");
-static_assert(offsetof(bhkCharProxyControllerCinfo, unk54) == 0x54, "bhkCharProxyControllerCinfo layout");
+static_assert(offsetof(bhkCharProxyControllerCinfo, scale) == 0x54, "bhkCharProxyControllerCinfo layout");
 static_assert(offsetof(bhkCharProxyControllerCinfo, unk58) == 0x58, "bhkCharProxyControllerCinfo layout");
 static_assert(offsetof(bhkCharProxyControllerCinfo, unk60) == 0x60, "bhkCharProxyControllerCinfo layout");
 static_assert(offsetof(bhkCharProxyControllerCinfo, unk64) == 0x64, "bhkCharProxyControllerCinfo layout");
@@ -85,7 +85,7 @@ static_assert(offsetof(bhkCharProxyControllerCinfo, unk68) == 0x68, "bhkCharProx
 static_assert(offsetof(bhkCharProxyControllerCinfo, unk6C) == 0x6C, "bhkCharProxyControllerCinfo layout");
 static_assert(offsetof(bhkCharProxyControllerCinfo, unk74) == 0x74, "bhkCharProxyControllerCinfo layout");
 static_assert(offsetof(bhkCharProxyControllerCinfo, unk80) == 0x80, "bhkCharProxyControllerCinfo layout");
-static_assert(offsetof(bhkCharProxyControllerCinfo, unk90) == 0x90, "bhkCharProxyControllerCinfo layout");
+static_assert(offsetof(bhkCharProxyControllerCinfo, collisionShapes) == 0x90, "bhkCharProxyControllerCinfo layout");
 static_assert(offsetof(bhkCharProxyControllerCinfo, unkA0) == 0xA0, "bhkCharProxyControllerCinfo layout");
 static_assert(offsetof(bhkCharProxyControllerCinfo, unkA4) == 0xA4, "bhkCharProxyControllerCinfo layout");
 static_assert(offsetof(bhkCharProxyControllerCinfo, unkA5) == 0xA5, "bhkCharProxyControllerCinfo layout");

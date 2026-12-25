@@ -1749,8 +1749,8 @@ Projectile* Projectile::Construct_1407f8850() {
     this->impacts.next = nullptr;
     *(unsigned long long*)&this->followOffset.translate.x = 0;
     *(unsigned int*)&(this->followOffset.translate.z) = 0;
-    this->unk0E8 = nullptr;
-    *(unsigned long long*)&this->unk0F0.owningThread = 0;
+    this->phantom = nullptr;
+    *(unsigned long long*)&this->phantomLock.owningThread = 0;
     this->velocity.x = NiPoint3_ZERO;
     this->velocity.y = g_HighProcessData_ctor_float;
     this->velocity.z = g_HighProcessData_ctor_float_2;
@@ -1767,7 +1767,7 @@ Projectile* Projectile::Construct_1407f8850() {
     this->sndCountdown.soundID = 0xFFFFFFFFu;
     *(unsigned char*)&this->sndCountdown.assumeSuccess = 0;
     this->sndCountdown.state = 0;
-    *(unsigned long long*)&((InventoryEntryData*)this->unk148) = 0;
+    *(unsigned long long*)&((InventoryEntryData*)this->aimTargetHandle) = 0;
     *(unsigned long long*)&((BGSExplosion*)this->inventoryEntryData) = 0;
     *(unsigned long long*)&((MagicItem*)this->explosion) = 0;
     this->spell = nullptr;
@@ -1781,7 +1781,7 @@ Projectile* Projectile::Construct_1407f8850() {
     *(unsigned long long*)&this->livingTime = 0;
     (*(uint32_t*)&this->alpha) = 0x3F800000u;
     *(unsigned long long*)&this->explosionTimer = 0x7F7FFFFFull;
-    *(unsigned long long*)&((TESObjectWEAP*)this->unk1B0) = 0;
+    *(unsigned long long*)&((TESObjectWEAP*)this->spreadAngles) = 0;
     *(unsigned long long*)&((TESAmmo*)this->weaponSource) = 0;
     this->ammoSource = nullptr;
     *(unsigned long long*)&this->distanceMoved = 0;
@@ -1827,13 +1827,13 @@ void Projectile::Destruct_1407f8e30() {
         this->inventoryEntryData = nullptr;
         {
             TagScope inner(0x34);  // src: GUESS (low)
-            DetachRef((char*)&this->unk0E8);
+            DetachRef((char*)&this->phantom);
         }
         {
             unsigned tid = GetCurrentThreadId();  // src: GUESS (high)
             _mm_lfence();
-            volatile unsigned* owner = (volatile unsigned*)&this->unk90;  // src: GUESS (medium)
-            volatile long* count = (volatile long*)&this->unk90.lockCount;  // src: GUESS (medium)
+            volatile unsigned* owner = (volatile unsigned*)&this->referenceLock;  // src: GUESS (medium)
+            volatile long* count = (volatile long*)&this->referenceLock.lockCount;  // src: GUESS (medium)
             bool locked = false;  // src: GUESS (high)
             if (*owner == tid) {
                 _InterlockedIncrement(count);
@@ -1897,8 +1897,8 @@ void Projectile::Destruct_1407f8e30() {
         this->ClearImpacts();
         if (!TESDataHandler_GetClearingData(g_pTESDataHandler))
             CombatThreatMap_RemoveThreat(((Struct_1407f8e30_DAT_143254a78*)pCombatManager)->unk28, this);
-        operator_delete_sized(this->unk148, 4);
-        this->unk148 = 0;
+        operator_delete_sized(this->aimTargetHandle, 4);
+        this->aimTargetHandle = 0;
         if (this->unk118) {
             DetachRef((char*)&this->unk118);
             form = (Struct_1407f8e30_form*)found;
@@ -1921,7 +1921,7 @@ void Projectile::Destruct_1407f8e30() {
         this->actorCause->DecRefCount();
     ReleaseRef((char*)this->unk118);
     ReleaseRef((char*)this->light);
-    ReleaseRef((char*)this->unk0E8);
+    ReleaseRef((char*)this->phantom);
     sub_1406d0360(&this->impacts);
     this->Destruct();
 }
@@ -1939,7 +1939,7 @@ void* Projectile::InitHavok_1407f9fc0() {
             if (result) {
                 NiAVObject* node3D = this->Get3D2();  // src: GUESS (medium)
                 int collisionGroup = this->GetCollisionGroup();  // src: GUESS (medium)
-                bhkRefObject* phantom = this->unk0E8;  // src: GUESS (medium)
+                bhkRefObject* phantom = this->phantom;  // src: GUESS (medium)
                 if (!phantom) {
                     bhkShape* shape = this->GetCollisionShape();  // src: GUESS (medium)
                     unsigned int filterInfo = (unsigned int)(collisionGroup << 16) | (BGSProjectile_GetCollisionLayer(this->data.objectReference) & 0x7Fu);  // src: GUESS (medium)
@@ -1952,11 +1952,11 @@ void* Projectile::InitHavok_1407f9fc0() {
 
                     bhkSimpleShapePhantomObj* newPhantom = new bhkSimpleShapePhantomObj(&cinfo);  // src: GUESS (medium)
 
-                    bhkRefObject* oldPhantom = this->unk0E8;  // src: GUESS (medium)
+                    bhkRefObject* oldPhantom = this->phantom;  // src: GUESS (medium)
                     if ((bhkSimpleShapePhantomObj*)oldPhantom != newPhantom) {
                         if (newPhantom)
                             _InterlockedIncrement(&newPhantom->refCount);
-                        *(bhkSimpleShapePhantomObj**)&this->unk0E8 = newPhantom;
+                        *(bhkSimpleShapePhantomObj**)&this->phantom = newPhantom;
                         if (oldPhantom && _InterlockedExchangeAdd(&*(volatile long*)&oldPhantom->_refCount, -1) == 1) {
                             oldPhantom->DeleteThis();
                         }
@@ -1964,18 +1964,18 @@ void* Projectile::InitHavok_1407f9fc0() {
 
                     *tlsSlot = oldTag;
 
-                    bhkSerializable* phantomObj = (bhkSerializable*)this->unk0E8;  // src: GUESS (medium)
+                    bhkSerializable* phantomObj = (bhkSerializable*)this->phantom;  // src: GUESS (medium)
                     phantomObj->MoveToWorld(world);
-                    sub_141047f70(this->unk0E8, node3D, 0);
+                    sub_141047f70(this->phantom, node3D, 0);
                     bhkWorld_EnableCollision(node3D, 0, 1, 0);
                     bhkWorld::SetMotion(node3D, 4, 1, 0, 1);
 
-                    phantom = this->unk0E8;
+                    phantom = this->phantom;
                 }
 
                 // rebind the phantom to the node if it points elsewhere
                 if ((unsigned long long)node3D != sub_141048090((char*)phantom, 0)) {
-                    sub_141047f70(this->unk0E8, node3D, 0);
+                    sub_141047f70(this->phantom, node3D, 0);
                     bhkWorld_EnableCollision(node3D, 0, 1, 0);
                     bhkWorld::SetMotion(node3D, 4, 1, 0, 1);
                     world->AddObjects(node3D, true, 0, collisionGroup, false);
@@ -1987,7 +1987,7 @@ void* Projectile::InitHavok_1407f9fc0() {
                 pos[1] = this->data.location.y * scale;
                 pos[2] = this->data.location.z * scale;
                 pos[3] = 0.0f;
-                this->unk0E8->SetPosition(pos);
+                this->phantom->SetPosition(pos);
 
                 result = (Struct_1407f9fc0_result*)this->loadedData;
                 if (result)
@@ -2002,14 +2002,14 @@ void* Projectile::InitHavok_1407f9fc0() {
 // Releases the held object at +0xE8 and the lock record it guards, then tail-calls sub_1402e9340.
 unsigned int Projectile::DetachHavok() {
     SKD_FN(1407fa360);
-    if (this->unk0E8) {
+    if (this->phantom) {
         LockGuard lockGuard;  // src: GUESS (medium) scoped spin-lock release
-        BSAutoLock_BSSpinLock_ctor(&lockGuard.v, (volatile unsigned long*)&this->unk0F0);
-        sub_141047f70(this->unk0E8, 0, 0);
-        ((bhkSerializable*)this->unk0E8)->RemoveFromCurrentWorld();
-        bhkRefObject* heldObj = this->unk0E8;  // src: GUESS (medium) object at +0xE8
+        BSAutoLock_BSSpinLock_ctor(&lockGuard.v, (volatile unsigned long*)&this->phantomLock);
+        sub_141047f70(this->phantom, 0, 0);
+        ((bhkSerializable*)this->phantom)->RemoveFromCurrentWorld();
+        bhkRefObject* heldObj = this->phantom;  // src: GUESS (medium) object at +0xE8
         if (heldObj) {
-            this->unk0E8 = 0;
+            this->phantom = 0;
             if (_InterlockedExchangeAdd((volatile long*)&heldObj->_refCount, -1) == 1)
                 ((NiRefObject*)heldObj)->DeleteThis();
         }
@@ -2322,7 +2322,7 @@ void Projectile::SaveGame(BGSSaveFormBuffer* buf /* src: GUESS (medium) */) {
     BGSSaveGameBuffer_SaveData((char*)buf, &this->followOffset, 0x24, 0);
     W12((char*)&this->followOffset.translate);
     W4((char*)&this->followOffset.scale);
-    W4((char*)&this->unk1B0);
+    W4((char*)&this->spreadAngles);
     W4((char*)((Struct_1407fb000_this*)this)->unk1B4);
     ActorCause* actorCauseRef = this->actorCause;  // src: GUESS (medium)
     unsigned actorCauseRefId = actorCauseRef ? actorCauseRef->actorCauseID : 0xFFFFFFFFu;  // src: GUESS (medium)
@@ -2463,8 +2463,8 @@ unsigned Projectile::Revert(char* buf /* src: GUESS (medium) */) {
     (*(uint32_t*)&this->decidedDecalWidth) = 0;
     *(unsigned long long*)&this->explosionTimer = 0x7f7fffffull;
     ((float (*)(char* a /* src: GUESS (low) */))NiTransform_MakeIdentity)((char*)&this->followOffset);
-    *(unsigned long long*)&((InventoryEntryData*)this->unk148) = 0;
-    *(unsigned long long*)&((TESObjectWEAP*)this->unk1B0) = 0;
+    *(unsigned long long*)&((InventoryEntryData*)this->aimTargetHandle) = 0;
+    *(unsigned long long*)&((TESObjectWEAP*)this->spreadAngles) = 0;
     InventoryEntryData* explosion = this->inventoryEntryData;  // src: GUESS (medium)
     if (explosion) {
         InventoryEntryData_dtor(explosion);
@@ -2597,10 +2597,10 @@ void Projectile::CleanUpPointersOnDisable() {
         this->actorCause = nullptr;
         actorCauseRaw->DecRefCount();
     }
-    __int64 inv148 = *(__int64*)&((InventoryEntryData*)this->unk148);  // src: GUESS (low) pointer-sized value at +0x148
+    __int64 inv148 = *(__int64*)&((InventoryEntryData*)this->aimTargetHandle);  // src: GUESS (low) pointer-sized value at +0x148
     if (inv148) {
         ((void (*)(__int64 aw1))operator_delete_sized)(inv148);
-        *(__int64*)&((InventoryEntryData*)this->unk148) = 0;
+        *(__int64*)&((InventoryEntryData*)this->aimTargetHandle) = 0;
     }
 }
 
@@ -3276,8 +3276,8 @@ __forceinline bool IsKillcamShot(const Projectile* projectile) {
 
 // The shot was meant for the victim of the killcam and has hit something else: the show is over.
 __forceinline void EndKillcamIfMissed(Projectile* projectile, const TESObjectREFR* touched) {
-    if (!projectile->unk148 || !(bVATSProjectileDebug_Combat || IsKillcamShot(projectile))) return;
-    unsigned handle = *(const unsigned*)projectile->unk148;
+    if (!projectile->aimTargetHandle || !(bVATSProjectileDebug_Combat || IsKillcamShot(projectile))) return;
+    unsigned handle = *(const unsigned*)projectile->aimTargetHandle;
     refhandle::ReferencePointer meant;
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&handle, (char**)&meant.object);
     const Actor* const victim = ((VATS*)VATS_pInstance)->target;

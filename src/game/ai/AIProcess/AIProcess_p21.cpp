@@ -732,7 +732,7 @@ label216:
     if (arrived) {
         if (!v249 && !Actor_DidPathingFail((char*)a2))
             goto label422;
-        *(unsigned*)&this->middleHigh->unk298 = 0;
+        *(unsigned*)&this->middleHigh->sitWaitTimer = 0;
         if (pkg->packData.packType == 3 && v15 && TESObjectREFR_IsFurniture_ffa40((char*)v15) && !sub_14068be20(a2))
             goto label483;
         if (Actor_DoesFly((char*)a2) && (v15->formFlags & 0x2000) &&
@@ -740,8 +740,8 @@ label216:
             goto label51;
         {
             char* hp = (char*)this->high;
-            if (*(unsigned short*)&((HighProcessData*)hp)->unk448) {
-                *(unsigned short*)&((HighProcessData*)hp)->unk448 = 0;
+            if (*(unsigned short*)&((HighProcessData*)hp)->procedureUseCount) {
+                *(unsigned short*)&((HighProcessData*)hp)->procedureUseCount = 0;
                 ((Struct_AIProcess_high*)(*(char**)&this->high))->unk44A = 0xffff;
             }
         }

@@ -133,8 +133,8 @@ struct BSShaderAccumulator : public NiAlphaAccumulator {
     bool unk12A;                              // 12A
     bool unk12B;                              // 12B
     bool drawDecals;                          // 12C
-    bool unk12D;                              // 12D
-    bool unk12E;                              // 12E
+    bool drawBlendedDecals;                   // 12D  // src: GUESS (confidence: medium) (lets alpha-blended depth-writing decals through when drawDecals is off)
+    bool isDirectionalShadowMap;              // 12E  // src: GUESS (confidence: medium) (set by directional light Accumulate, enables volumetric shadow passes)
     unsigned char _pad_12F[0x1];
     BSBatchRenderer* batchRenderer;           // 130
     uint32_t currentPass;                     // 138  std::uint32_t
@@ -145,11 +145,11 @@ struct BSShaderAccumulator : public NiAlphaAccumulator {
     uint32_t renderMode;                      // 150  std::uint32_t
     uint8_t pad154[4];                        // 154  std::uint8_t [0x4]
     void* shadowLight;                        // 158  // src: FO4_PDB +0x158 (old: unk158)
-    uint32_t unk160;                          // 160  std::uint32_t
-    uint32_t unk164;                          // 164  std::uint32_t
+    uint32_t shadowLightNumber;               // 160  std::uint32_t  // src: GUESS (confidence: medium) (light count plus one; nonzero updates pass flags, 0xFFFF clears them)
+    uint32_t shadowLightMaskBit;              // 164  std::uint32_t  // src: GUESS (confidence: medium) (one bit per shadow light, ORed into the light data render pass flags)
     uint32_t unk168;                          // 168  std::uint32_t
     clib::NiPoint3 eyePosition;               // 16C  NiPoint3
-    uint8_t unk178[8];                        // 178  std::uint8_t [0x8]
+    uint8_t useShadowMask[8];                 // 178  std::uint8_t [0x8]  // src: GUESS (confidence: medium) (first byte feeds the shadow mask choice in lighting GetRenderPasses)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSShaderAccumulator* Construct(unsigned int maxPasses /* src: GUESS (low) */); // sub_14151dea0
@@ -226,8 +226,8 @@ static_assert(offsetof(BSShaderAccumulator, unk129) == 0x129, "BSShaderAccumulat
 static_assert(offsetof(BSShaderAccumulator, unk12A) == 0x12A, "BSShaderAccumulator layout");
 static_assert(offsetof(BSShaderAccumulator, unk12B) == 0x12B, "BSShaderAccumulator layout");
 static_assert(offsetof(BSShaderAccumulator, drawDecals) == 0x12C, "BSShaderAccumulator layout");
-static_assert(offsetof(BSShaderAccumulator, unk12D) == 0x12D, "BSShaderAccumulator layout");
-static_assert(offsetof(BSShaderAccumulator, unk12E) == 0x12E, "BSShaderAccumulator layout");
+static_assert(offsetof(BSShaderAccumulator, drawBlendedDecals) == 0x12D, "BSShaderAccumulator layout");
+static_assert(offsetof(BSShaderAccumulator, isDirectionalShadowMap) == 0x12E, "BSShaderAccumulator layout");
 static_assert(offsetof(BSShaderAccumulator, batchRenderer) == 0x130, "BSShaderAccumulator layout");
 static_assert(offsetof(BSShaderAccumulator, currentPass) == 0x138, "BSShaderAccumulator layout");
 static_assert(offsetof(BSShaderAccumulator, currentBucket) == 0x13C, "BSShaderAccumulator layout");
@@ -237,8 +237,8 @@ static_assert(offsetof(BSShaderAccumulator, activeShadowSceneNode) == 0x148, "BS
 static_assert(offsetof(BSShaderAccumulator, renderMode) == 0x150, "BSShaderAccumulator layout");
 static_assert(offsetof(BSShaderAccumulator, pad154) == 0x154, "BSShaderAccumulator layout");
 static_assert(offsetof(BSShaderAccumulator, shadowLight) == 0x158, "BSShaderAccumulator layout");
-static_assert(offsetof(BSShaderAccumulator, unk160) == 0x160, "BSShaderAccumulator layout");
-static_assert(offsetof(BSShaderAccumulator, unk164) == 0x164, "BSShaderAccumulator layout");
+static_assert(offsetof(BSShaderAccumulator, shadowLightNumber) == 0x160, "BSShaderAccumulator layout");
+static_assert(offsetof(BSShaderAccumulator, shadowLightMaskBit) == 0x164, "BSShaderAccumulator layout");
 static_assert(offsetof(BSShaderAccumulator, unk168) == 0x168, "BSShaderAccumulator layout");
 static_assert(offsetof(BSShaderAccumulator, eyePosition) == 0x16C, "BSShaderAccumulator layout");
-static_assert(offsetof(BSShaderAccumulator, unk178) == 0x178, "BSShaderAccumulator layout");
+static_assert(offsetof(BSShaderAccumulator, useShadowMask) == 0x178, "BSShaderAccumulator layout");

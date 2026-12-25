@@ -52,7 +52,7 @@ struct AudioLoadForPlaybackTask : public _A0x207ffa87__AudioLoadTask {
 
 static_assert(sizeof(AudioLoadForPlaybackTask) == 0x40, "AudioLoadForPlaybackTask layout");
 static_assert(offsetof(AudioLoadForPlaybackTask, refCount) == 0x08, "AudioLoadForPlaybackTask layout");
-static_assert(offsetof(AudioLoadForPlaybackTask, unk0C) == 0x0C, "AudioLoadForPlaybackTask layout");
+static_assert(offsetof(AudioLoadForPlaybackTask, taskState) == 0x0C, "AudioLoadForPlaybackTask layout");
 static_assert(offsetof(AudioLoadForPlaybackTask, unk10) == 0x10, "AudioLoadForPlaybackTask layout");
 static_assert(offsetof(AudioLoadForPlaybackTask, context) == 0x18, "AudioLoadForPlaybackTask layout");
 static_assert(offsetof(AudioLoadForPlaybackTask, parent) == 0x20, "AudioLoadForPlaybackTask layout");

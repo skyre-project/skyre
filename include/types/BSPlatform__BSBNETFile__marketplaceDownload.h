@@ -34,8 +34,8 @@ struct BSPlatform__BSBNETFile__marketplaceDownload : public BSPlatform__BSBNETFi
 };
 
 static_assert(sizeof(BSPlatform__BSBNETFile__marketplaceDownload) == 0xB0, "BSPlatform__BSBNETFile__marketplaceDownload layout");
-static_assert(offsetof(BSPlatform__BSBNETFile__marketplaceDownload, unk08) == 0x08, "BSPlatform__BSBNETFile__marketplaceDownload layout");
-static_assert(offsetof(BSPlatform__BSBNETFile__marketplaceDownload, unk18) == 0x18, "BSPlatform__BSBNETFile__marketplaceDownload layout");
+static_assert(offsetof(BSPlatform__BSBNETFile__marketplaceDownload, fileName) == 0x08, "BSPlatform__BSBNETFile__marketplaceDownload layout");
+static_assert(offsetof(BSPlatform__BSBNETFile__marketplaceDownload, contentId) == 0x18, "BSPlatform__BSBNETFile__marketplaceDownload layout");
 static_assert(offsetof(BSPlatform__BSBNETFile__marketplaceDownload, unk30) == 0x30, "BSPlatform__BSBNETFile__marketplaceDownload layout");
 static_assert(offsetof(BSPlatform__BSBNETFile__marketplaceDownload, unk40) == 0x40, "BSPlatform__BSBNETFile__marketplaceDownload layout");
 static_assert(offsetof(BSPlatform__BSBNETFile__marketplaceDownload, unk48) == 0x48, "BSPlatform__BSBNETFile__marketplaceDownload layout");

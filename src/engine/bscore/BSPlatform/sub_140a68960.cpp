@@ -68,7 +68,7 @@ extern "C" void sub_140a68960(Struct_140a68960_self* self /* src: GUESS (high) *
             path.str = nullptr;
             path.len = 0;
             BSGameDataSystemUtility* base = sub_1415999d0();  // src: GUESS (low)
-            BSString_Format_c9390(path.buf, "%sdata/", (char*)&base->unk454);
+            BSString_Format_c9390(path.buf, "%sdata/", (char*)&base->gamePath);
             ArchiveObj* obj = new ArchiveObj(path.str ? path.str : str_Empty_19, name);  // src: GUESS (medium)
             TESFile* archive = (TESFile*)obj;  // src: GUESS (medium)
             if (archive->file) {

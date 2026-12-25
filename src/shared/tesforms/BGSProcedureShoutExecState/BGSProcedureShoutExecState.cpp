@@ -140,15 +140,15 @@ BGSProcedureShoutExecState* BGSProcedureShoutExecState::Construct() {
     try {
         (*(void**)this) = BGSProcedureShoutExecState_vftable;
         (*(void**)&static_cast<BSTEventSinkT<TESSpellCastEvent>&>(*this)) = BGSProcedureShoutExecState_vftable_BSTEventSink;
-        this->unk10 = 3;
-        this->unk14 = 0;
-        this->unk18 = 0;
-        this->unk20 = 0;
+        this->shoutPosition = 3;
+        this->shoutState = 0;
+        this->shoutLocation = 0;
+        this->travelState = 0;
         this->unk28 = 0;
-        this->unk30 = 0;
-        this->unk34 = BSUntypedPointerHandle_16_10_hNull;
+        this->shoutObjectType = 0;
+        this->targetHandle = BSUntypedPointerHandle_16_10_hNull;
         this->unk38 = 0;
-        this->unk40 = BSUntypedPointerHandle_16_10_hNull;
+        this->shouterHandle = BSUntypedPointerHandle_16_10_hNull;
         ScriptEventSourceHolder* holder = (ScriptEventSourceHolder*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (medium) (ScriptEventSourceHolder singleton)
         // registers the event sink with the holder's event-source sub-object at +0xe18
         ::sub_140485650(&holder->__vftable_BSTEventSource__E18, &(*(void**)&static_cast<BSTEventSinkT<TESSpellCastEvent>&>(*this)));
@@ -204,7 +204,7 @@ long long BGSProcedureShoutExecState::CleanUp(unsigned long long* holder /* src:
 // sub_140484b80: clears a1+0x18 and a1+0x20 after dispatching each held object through the lookup helpers.
 void BGSProcedureShoutExecState::RecycleChildren() {
     SKD_FN(140484b80);
-    char* held18 = (char*)this->unk18;  // src: GUESS (medium)
+    char* held18 = (char*)this->shoutLocation;  // src: GUESS (medium)
     if (held18) {
         unsigned long long key18 = (*(unsigned long long (**)(void*))(*(char**)held18 + 0x98))(held18);  // src: GUESS (medium)
         Opaque_140484b80_lookup18* lookup18 = (Opaque_140484b80_lookup18*)sub_140449860();  // src: GUESS (low)
@@ -212,8 +212,8 @@ void BGSProcedureShoutExecState::RecycleChildren() {
         if (entry18)
             (*(void (**)(void*, void*))(*(char**)entry18 + 0x10))(entry18, held18);
     }
-    char* held20 = (char*)this->unk20;  // src: GUESS (medium)
-    this->unk18 = 0;
+    char* held20 = (char*)this->travelState;  // src: GUESS (medium)
+    this->shoutLocation = 0;
     if (held20) {
         unsigned long long key20 = (*(unsigned long long (**)(void*))(*(char**)held20 + 0x28))(held20);  // src: GUESS (medium)
         Opaque_140484b80_lookup20* lookup20 = (Opaque_140484b80_lookup20*)sub_14045adc0();  // src: GUESS (low)
@@ -221,7 +221,7 @@ void BGSProcedureShoutExecState::RecycleChildren() {
         if (entry20)
             (*(void (**)(void*, void*))(*(char**)entry20 + 0x10))(entry20, held20);
     }
-    this->unk20 = 0;
+    this->travelState = 0;
 }
 
 // sub_140484e30  name: BGSProcedureShoutExecState::LoadGame  // src: LE_MAP (?LoadGame@BGSProcedureShoutExecState@@UAEXPAVBGSLoadFormBuffer@@PAVCustomActorPackageData@@@Z, matched by vtable slot 0x7 of BGSProcedureShoutExecState)
@@ -253,7 +253,7 @@ void BGSProcedureShoutExecState::LoadGame(BGSLoadGameBuffer* stream /* src: GUES
         }
     found_done:
         (*(void (**)(void*, char*))(*(u64*)loadedObj + 0xa8))(loadedObj, (char*)stream);
-        this->unk18 = loadedObj;
+        this->shoutLocation = loadedObj;
     }
 
     char hasSub;  // src: GUESS (high) presence flag read from stream
@@ -264,7 +264,7 @@ void BGSProcedureShoutExecState::LoadGame(BGSLoadGameBuffer* stream /* src: GUES
         u64 subFactoryKey = BSTScatterTable_Lookup_5d070((char*)aiMgr, &BGSTypedItem_BGSProcedureTravelExecState_IProcedureTreeExecState_TypeName);  // src: GUESS (medium) factory lookup result
         if (subFactoryKey)
             subState = (*(void* (**)(u64))(*(u64*)subFactoryKey + 0x8))(subFactoryKey);
-        this->unk20 = subState;
+        this->travelState = subState;
         (*(void (**)(void*, char*, void*))(*(u64*)subState + 0x38))(subState, (char*)stream, ctx);
     }
 
@@ -273,7 +273,7 @@ void BGSProcedureShoutExecState::LoadGame(BGSLoadGameBuffer* stream /* src: GUES
     TESForm* form1 = TESForm_GetFormByNumericID(formId);  // src: GUESS (medium) resolved form
     *(void**)&this->unk28 = RTDynamicCast_a97da(form1, 0, desc_1420db9f8, desc_1420e0598, 0);
 
-    BGSLoadGameBuffer_LoadDataEndian(stream, &this->unk30, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(stream, &this->shoutObjectType, 4, 4);
 
     formId = 0;
     stream->ReadTag3(&formId);
@@ -287,11 +287,11 @@ void BGSProcedureShoutExecState::LoadGame(BGSLoadGameBuffer* stream /* src: GUES
         CreateRefHandle(&tmp, ref);
         refHandle1 = tmp;
     }
-    this->unk34 = refHandle1;
+    this->targetHandle = refHandle1;
 
     BGSLoadGameBuffer_LoadDataEndian(stream, ((Struct_140484e30_this*)this)->unk3C, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(stream, &this->unk10, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(stream, &this->unk14, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(stream, &this->shoutPosition, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(stream, &this->shoutState, 4, 4);
 
     unsigned char saveVersion = stream->GetVersion();  // src: GUESS (medium) stream version, gates trailing field [retyped vcall BGSLoadGameBuffer (slot 001, GetVersion): GUESS (confidence: low), read off the code]
     if (saveVersion >= 0x2f) {
@@ -307,7 +307,7 @@ void BGSProcedureShoutExecState::LoadGame(BGSLoadGameBuffer* stream /* src: GUES
             BSPointerHandleManager_GetHandle(&tmp, actorRef);
             refHandle2 = tmp;
         }
-        this->unk40 = refHandle2;
+        this->shouterHandle = refHandle2;
     }
 }
 
@@ -320,7 +320,7 @@ unsigned long long* BGSProcedureShoutExecState::DeletingDtor(char deleteFlags /*
     (*(void**)(self)) = BGSProcedureShoutExecState_vftable;
     (*(void**)((char*)(self) + 0x8)) = BGSProcedureShoutExecState_vftable_BSTEventSink;
     // held object at +0x18 is released through its vtable before being cleared
-    char* heldA = (char*)self->unk18;  // src: GUESS (medium)
+    char* heldA = (char*)self->shoutLocation;  // src: GUESS (medium)
     if (heldA) {
         Opaque_140485330_keyA* keyA = (Opaque_140485330_keyA*)(*(void* (**)(void*))(*(char**)heldA + 0x98))(heldA);  // src: GUESS (low)
         Opaque_140485330_ownerA* ownerA = (Opaque_140485330_ownerA*)sub_140449860();  // src: GUESS (low)
@@ -328,9 +328,9 @@ unsigned long long* BGSProcedureShoutExecState::DeletingDtor(char deleteFlags /*
         if (handlerA)
             (*(void (**)(void*, void*))(*(char**)handlerA + 0x10))((void*)handlerA, heldA);
     }
-    self->unk18 = 0;
+    self->shoutLocation = 0;
     // held object at +0x20 is released the same way
-    char* heldB = (char*)self->unk20;  // src: GUESS (medium)
+    char* heldB = (char*)self->travelState;  // src: GUESS (medium)
     if (heldB) {
         Opaque_140485330_keyB* keyB = (Opaque_140485330_keyB*)(*(void* (**)(void*))(*(char**)heldB + 0x28))(heldB);  // src: GUESS (low)
         Opaque_140485330_ownerB* ownerB = (Opaque_140485330_ownerB*)sub_14045adc0();  // src: GUESS (low)
@@ -338,7 +338,7 @@ unsigned long long* BGSProcedureShoutExecState::DeletingDtor(char deleteFlags /*
         if (handlerB)
             (*(void (**)(void*, void*))(*(char**)handlerB + 0x10))((void*)handlerB, heldB);
     }
-    self->unk20 = 0;
+    self->travelState = 0;
     // singleton sub-object at +0xE18 is re-registered against this object's event sink
     Struct_140485330_singleton* singleton = (Struct_140485330_singleton*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (medium)
     ::sub_140485830(&singleton->unkE18, &(*(void**)((char*)(self) + 0x8)));

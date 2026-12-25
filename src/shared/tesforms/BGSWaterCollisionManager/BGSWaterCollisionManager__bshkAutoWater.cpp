@@ -144,8 +144,8 @@ BGSWaterCollisionManager__bshkAutoWater* BGSWaterCollisionManager__bshkAutoWater
     updateI->unk08 = 0;
     InnerMember* member = (InnerMember*)&updateI->unk10;  // src: GUESS (medium)
     new (member) InnerMember();
-    updateI->unk28 = 0;
-    updateI->unk30 = 0;
+    updateI->next = 0;
+    updateI->waterType = 0;
     updateI->unk38 = 0;
     // Global intrusive list of update subobjects; check whether updateI is already linked.
     char* head = BGSWaterCollisionManager_BGSWaterUpdateI_pHead;  // src: GUESS (medium)
@@ -165,7 +165,7 @@ BGSWaterCollisionManager__bshkAutoWater* BGSWaterCollisionManager__bshkAutoWater
         }
     }
     // Not yet linked: push to the front of the global list.
-    *(char**)&updateI->unk28 = head;
+    *(char**)&updateI->next = head;
     BGSWaterCollisionManager_BGSWaterUpdateI_pHead = (char*)updateI;
 done:
     *(void**)this = vtbl_1418e4698;

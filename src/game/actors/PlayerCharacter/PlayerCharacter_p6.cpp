@@ -620,7 +620,7 @@ void PlayerCharacter::ResetMagicCastSound() {
         this->unusedSound.soundID = BSSoundHandle_NullHandle;
         (*(unsigned char*)&this->unusedSound.assumeSuccess) = g_PlayerCharacter_flag_3;
         this->unusedSound.state = g_PlayerCharacter_int;
-        this->unk9A0 = 0;
+        this->cachedSoundID = 0;
     }
 }
 

@@ -1091,8 +1091,8 @@ double Actor::ComputeTargetDesirability(Actor* ref /* src: GUESS (medium) */) {
         if (ref && ref->formType == 0x3E)
             extraTarget = ref;
         ref->GetDistance(this, 0, 0);
-        unsigned flagMask = this->unk1F0 & 0x3F00000;  // src: GUESS (low)
-        unsigned index = this->unk1F0 & 0xFFFFF;  // src: GUESS (low)
+        unsigned flagMask = this->cartHandle & 0x3F00000;  // src: GUESS (low)
+        unsigned index = this->cartHandle & 0xFFFFF;  // src: GUESS (low)
         Struct_1406b3d80_entry* entry = ARRAY_ELEMENT(Struct_1406b3d80_entry, BSPointerHandleManager_5_HandleEntries, index);  // src: GUESS (low)
         if ((((unsigned*)entry)[0] & 0x4000000) != 0 && (((unsigned*)entry)[0] & 0x3F00000) == flagMask && (((Struct_1406b3d80_unk08*)entry->unk08)->unk08 >> 0xB) == index) {
             TESObjectREFR_Get3D2(ref);

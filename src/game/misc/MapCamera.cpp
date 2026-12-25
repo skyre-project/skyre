@@ -472,17 +472,17 @@ MapCamera* MapCamera::Construct(IMapCameraCallbacks* callbacks /* src: GUESS (me
     // rotation/translation defaults are float pairs inside unsigned-char blobs
     this->unk38.unk00 = g_PlayerCamera_SetCameraRoot_float;
     this->unk38.unk04 = g_MapMenu_UpdateEdgePan_float;
-    *(float*)&this->unk40 = g_TESCamera_ctor_float;
+    *(float*)&this->mapPosition = g_TESCamera_ctor_float;
     ((Struct_1409962b0_this*)this)->unk44 = g_TESCamera_ctor_float_2;
     ((Struct_1409962b0_this*)this)->unk48 = g_TESCamera_ctor_float_3;
     this->unk4C = 0;
     this->worldSpace = 0;
     this->mapCameraCallbacks = callbacks;
-    this->unk60 = 0;
-    EHVectorConstructorIterator(this->unk68, 8, 2, (void(__cdecl*)(void*))sub_140997130, (void(__cdecl*)(void*))sub_1409971a0);
-    this->unk78 = 0;
-    this->unk80 = 0;
-    this->unk88 = 0;
+    this->activeWorldStateIndex = 0;
+    EHVectorConstructorIterator(this->worldStates, 8, 2, (void(__cdecl*)(void*))sub_140997130, (void(__cdecl*)(void*))sub_1409971a0);
+    this->exitState = 0;
+    this->transitionState = 0;
+    this->wasPlayerHidden = 0;
     this->Init();
     return this;
 }
@@ -491,10 +491,10 @@ MapCamera* MapCamera::Construct(IMapCameraCallbacks* callbacks /* src: GUESS (me
 // sub_140996390: allocates and assigns the four MapCamera states (+0x68, +0x70, +0x78, +0x80)
 void MapCamera::Init() {
     SKD_FN(140996390);
-    AssignSmartPtr((RefState**)&this->unk68[0], new WorldState((char*)this));
-    AssignSmartPtr((RefState**)&this->unk68[1], new WorldState((char*)this));
-    AssignSmartPtr((RefState**)&this->unk78, new ExitState((char*)this));
-    AssignSmartPtr((RefState**)&this->unk80, new MapTransitionState((char*)this, fMapWorldTransitionHeight_MapMenu));
+    AssignSmartPtr((RefState**)&this->worldStates[0], new WorldState((char*)this));
+    AssignSmartPtr((RefState**)&this->worldStates[1], new WorldState((char*)this));
+    AssignSmartPtr((RefState**)&this->exitState, new ExitState((char*)this));
+    AssignSmartPtr((RefState**)&this->transitionState, new MapTransitionState((char*)this, fMapWorldTransitionHeight_MapMenu));
 }
 
 // sub_1409966a0  name: MapCamera::~MapCamera  // src: LE_MAP (??1MapCamera@@UAE@XZ, matched within its source file (tools: small pool), confidence: medium: score 11.0, gap 9.1)
@@ -503,13 +503,13 @@ void MapCamera::Destruct_1409966a0() {
     try {
         (*(void**)this) = MapCamera_vftable;
         long neg = -1;  // src: GUESS (low)
-        MapCameraStates__Transition* transition = (MapCameraStates__Transition*)this->unk80;  // src: GUESS (medium) [retyped transition -> MapCameraStates__Transition: GUESS (confidence: medium), read off the code]
+        MapCameraStates__Transition* transition = (MapCameraStates__Transition*)this->transitionState;  // src: GUESS (medium) [retyped transition -> MapCameraStates__Transition: GUESS (confidence: medium), read off the code]
         if (transition && _InterlockedExchangeAdd((volatile long*)&transition->_refCount, neg) == 1)
             ((PolymorphicObject*)transition)->DeletingDtor(neg + 2);
-        MapCameraStates__Transition* exitState = (MapCameraStates__Transition*)this->unk78;  // src: GUESS (medium) [retyped exitState -> MapCameraStates__Transition: GUESS (confidence: medium), read off the code]
+        MapCameraStates__Transition* exitState = (MapCameraStates__Transition*)this->exitState;  // src: GUESS (medium) [retyped exitState -> MapCameraStates__Transition: GUESS (confidence: medium), read off the code]
         if (exitState && _InterlockedExchangeAdd((volatile long*)&exitState->_refCount, neg) == 1)
             ((PolymorphicObject*)exitState)->DeletingDtor(1);
-        CRT_EHVectorDestructorIterator(this->unk68, 8, 2, sub_1409971a0);
+        CRT_EHVectorDestructorIterator(this->worldStates, 8, 2, sub_1409971a0);
         this->Destruct();
     } catch (...) {
         throw;
@@ -538,7 +538,7 @@ void MapCamera::SetMapCameraRoot(void* newRoot__p, const float* mapPos /* src: G
         if (camera) {
             NiAVObject* cameraState = camera->Get3D1(true);  // src: GUESS (medium)
             if (cameraState) {
-                this->unk88 = *(unsigned char*)&cameraState->flags & 1;
+                this->wasPlayerHidden = *(unsigned char*)&cameraState->flags & 1;
                 cameraState->flags |= 1u;
             }
         }
@@ -572,7 +572,7 @@ void MapCamera::SetMapCameraRoot(void* newRoot__p, const float* mapPos /* src: G
         Opaque_140996740_arg* arg = nullptr;  // src: GUESS (low)
         NiAVObject_Update(this->cameraRoot, &arg);
 
-        float* dstPos = (float*)&this->unk40;  // src: GUESS (medium)
+        float* dstPos = (float*)&this->mapPosition;  // src: GUESS (medium)
         float posX = mapPos[0];  // src: GUESS (medium)
         dstPos[0] = posX;
         *(int*)&((clib::NiPoint3*)dstPos)->y = ((const int*)mapPos)[1];
@@ -583,20 +583,20 @@ void MapCamera::SetMapCameraRoot(void* newRoot__p, const float* mapPos /* src: G
         *(int*)&node2->world.translate.y = ((Struct_140996740_this*)this)->unk44;
         *(int*)&node2->world.translate.z = ((Struct_140996740_this*)this)->unk48;
 
-        unsigned slotIdx = this->unk60;  // src: GUESS (low)
-        MapCameraStates_World_Init(((void**)this->unk68)[slotIdx], dstPos);
+        unsigned slotIdx = this->activeWorldStateIndex;  // src: GUESS (low)
+        MapCameraStates_World_Init(((void**)this->worldStates)[slotIdx], dstPos);
 
-        unsigned slotIdx2 = this->unk60;  // src: GUESS (low)
-        SmartPtr sp1(*ARRAY_ELEMENT(RefObj*, this->unk68, slotIdx2));  // src: GUESS (low)
+        unsigned slotIdx2 = this->activeWorldStateIndex;  // src: GUESS (low)
+        SmartPtr sp1(*ARRAY_ELEMENT(RefObj*, this->worldStates, slotIdx2));  // src: GUESS (low)
 
-        ((Struct_140996740_unk80*)this->unk80)->unk80 = 1;
+        ((Struct_140996740_unk80*)this->transitionState)->unk80 = 1;
         if (!g_pPlayer->GetInterior()) {
             delay = fMapTransitionSpeed_MapMenu * kFloat_1000;
         }
-        sub_1405590f0((char*)this->unk80, (__int64*)&sp1.p, delay);
+        sub_1405590f0((char*)this->transitionState, (__int64*)&sp1.p, delay);
 
         {
-            RefObj* controller = (RefObj*)this->unk80;  // src: GUESS (medium)
+            RefObj* controller = (RefObj*)this->transitionState;  // src: GUESS (medium)
             SmartPtr sp2(controller);
             this->SetState((TESCameraState*)sp2.p);
         }
@@ -609,18 +609,18 @@ MapCamera* MapCamera::DeletingDtor(char flags /* src: GUESS (medium) */) {
     SKD_FN(140997240);
     (*(void**)this) = MapCamera_vftable;
 
-    // Release the transition state ref (unk80) if we hold the last reference.
-    Struct_140997240_transitionState* transitionState = (Struct_140997240_transitionState*)this->unk80;  // src: GUESS (medium)
+    // Release the transition state ref (transitionState) if we hold the last reference.
+    Struct_140997240_transitionState* transitionState = (Struct_140997240_transitionState*)this->transitionState;  // src: GUESS (medium)
     if (transitionState && _InterlockedExchangeAdd((volatile long*)&transitionState->unk08, -1) == 1)
         ((PolymorphicObject*)transitionState)->DeletingDtor(1);
 
-    // Release the exit state ref (unk78) if we hold the last reference.
-    Struct_140997240_exitState* exitState = (Struct_140997240_exitState*)this->unk78;  // src: GUESS (medium)
+    // Release the exit state ref (exitState) if we hold the last reference.
+    Struct_140997240_exitState* exitState = (Struct_140997240_exitState*)this->exitState;  // src: GUESS (medium)
     if (exitState && _InterlockedExchangeAdd((volatile long*)&exitState->unk08, -1) == 1)
         ((PolymorphicObject*)exitState)->DeletingDtor(1);
 
-    // CRT_EHVectorDestructorIterator: destroys the 2-element unk68 array.
-    CRT_EHVectorDestructorIterator(this->unk68, 8, 2, sub_1409971a0);
+    // CRT_EHVectorDestructorIterator: destroys the 2-element worldStates array.
+    CRT_EHVectorDestructorIterator(this->worldStates, 8, 2, sub_1409971a0);
     this->Destruct();
     if (flags & 1)
         operator_delete_sized(this, 0x90);
@@ -637,12 +637,12 @@ void MapCamera::SetPlayerVisible(bool flag /* src: GUESS (medium) */) {
         if (target) {
             bool setBit;  // src: GUESS (medium)
             if (flag) {
-                if (!this->unk88)
+                if (!this->wasPlayerHidden)
                     setBit = false;
                 else
                     setBit = true;  // src: GUESS (low)
             } else {
-                this->unk88 = (char)(*(char*)&target->flags & 1);
+                this->wasPlayerHidden = (char)(*(char*)&target->flags & 1);
                 setBit = true;
             }
             unsigned flagWord = target->flags;  // src: GUESS (medium)
@@ -779,7 +779,7 @@ bool MapCamera::GetPlayerMapPosition(float* outPos /* src: GUESS (high) */, NiNo
 __int64 MapCamera::TransitionToTarget(void* param2__p, float seconds /* src: GUESS (medium) */) {
     SKD_FN(140997010);
     Struct_140997010_param2* param2 /* src: GUESS (low) */ = (Struct_140997010_param2*)param2__p;
-    unsigned activeIdx = this->unk60;  // src: GUESS (medium)
+    unsigned activeIdx = this->activeWorldStateIndex;  // src: GUESS (medium)
     __int64 result = *(__int64*)((char*)this + 8 * (__int64)activeIdx + 0x68);  // src: GUESS (low)
     if ((long long)this->currentState == result) {
         // Retarget to the other slot; the currently active one is released below.
@@ -791,9 +791,9 @@ __int64 MapCamera::TransitionToTarget(void* param2__p, float seconds /* src: GUE
         Struct_140997010_held* held = (Struct_140997010_held*)*(char**)((char*)this + 8 * (__int64)otherIdx + 0x68);  // src: GUESS (medium)
         if (held)
             _InterlockedIncrement((volatile long*)&held->unk08);
-        ((Struct_140997010_unk80*)this->unk80)->unk80 = 0;
-        ((long long (*)(MapCameraState* self, void* pp, float t))sub_1405590f0)((MapCameraState*)this->unk80, &r.p, seconds * 1000.0f);
-        TESCameraState* slot = (TESCameraState*)this->unk80;  // src: GUESS (medium)
+        ((Struct_140997010_unk80*)this->transitionState)->unk80 = 0;
+        ((long long (*)(MapCameraState* self, void* pp, float t))sub_1405590f0)((MapCameraState*)this->transitionState, &r.p, seconds * 1000.0f);
+        TESCameraState* slot = (TESCameraState*)this->transitionState;  // src: GUESS (medium)
         volatile long* slotRefCount = (volatile long*)&slot->_refCount;  // src: GUESS (medium)
         if (slot)
             _InterlockedIncrement(slotRefCount);
@@ -803,7 +803,7 @@ __int64 MapCamera::TransitionToTarget(void* param2__p, float seconds /* src: GUE
             if ((int)result == 1)
                 ((void (*)(void*, int))(*(TESCameraState_vtbl**)slot)->__vecDelDtor)(slot, 1);
         }
-        this->unk60 = otherIdx;
+        this->activeWorldStateIndex = otherIdx;
     }
     return result;
 }
@@ -812,13 +812,13 @@ __int64 MapCamera::TransitionToTarget(void* param2__p, float seconds /* src: GUE
 // Invokes sub_1405590f0 and sub_140558f90 with smart-pointer temporaries for members +0x78 and +0x80
 void MapCamera::ResetCamera() {
     SKD_FN(140996a20);
-    SmartPtr_140996a20 ref78((RefObj_140996a20*)this->unk78);  // src: GUESS (low)
-    Struct_140996a20_target* target = (Struct_140996a20_target*)this->unk80;  // src: GUESS (medium)
+    SmartPtr_140996a20 ref78((RefObj_140996a20*)this->exitState);  // src: GUESS (low)
+    Struct_140996a20_target* target = (Struct_140996a20_target*)this->transitionState;  // src: GUESS (medium)
     target->unk80 = 2;
-    ((long long (*)(MapCameraState* state /* src: GUESS (medium) */, void* rootRef /* src: GUESS (low) */, float timeScale /* src: GUESS (low) */))sub_1405590f0)((MapCameraState*)this->unk80, &ref78.p, fMapTransitionSpeed_MapMenu * kFloat_1000);  // src: GUESS (low)
+    ((long long (*)(MapCameraState* state /* src: GUESS (medium) */, void* rootRef /* src: GUESS (low) */, float timeScale /* src: GUESS (low) */))sub_1405590f0)((MapCameraState*)this->transitionState, &ref78.p, fMapTransitionSpeed_MapMenu * kFloat_1000);  // src: GUESS (low)
     {
         // Second reference keeps the +0x80 object alive across the TESCamera call
-        SmartPtr_140996a20 ref80((RefObj_140996a20*)this->unk80);  // src: GUESS (low)
+        SmartPtr_140996a20 ref80((RefObj_140996a20*)this->transitionState);  // src: GUESS (low)
         this->SetState((TESCameraState*)ref80.p);  // src: GUESS (low)
     }
 }

@@ -91,12 +91,12 @@ long long GameScript__QuestCallbackMgr::WaitForQuestStage(int key /* src: GUESS 
 
     unsigned char result = 0;  // src: GUESS (medium) return value of sub_1409c88f0
     void* guardBuf[9];  // src: GUESS (medium) guard storage passed to sub_140199fa0
-    BSAutoLock_BSSpinLock_ctor(guardBuf, (volatile unsigned long*)&self->unk58);
+    BSAutoLock_BSSpinLock_ctor(guardBuf, (volatile unsigned long*)&self->questStageCallbacksLock);
 
     Struct_1409c6480_found* found = nullptr;  // src: GUESS (medium) refcounted entry lookup result
     int keyCopy = key;  // src: GUESS (medium) key copy passed by address
     unsigned int arg3Copy = arg3;  // src: GUESS (low) copy of arg3
-    char hit = sub_1409cb510((char*)&self->unk60, &keyCopy, (void**)&found);  // src: GUESS (low)
+    char hit = sub_1409cb510((char*)&self->questStageCallbacks, &keyCopy, (void**)&found);  // src: GUESS (low)
     long* entry = &found->unk00;  // src: GUESS (medium) current entry
     if (hit && found)
         goto LABEL_20;
@@ -139,7 +139,7 @@ long long GameScript__QuestCallbackMgr::WaitForQuestStage(int key /* src: GUESS 
         }
         entry = &found->unk00;
     }
-    BSTScatterTable_InsertOrAssign_ca870((char*)SCATTER_BODY(&self->unk60), &keyCopy, (void**)&found, (void**)&newNodeOut);
+    BSTScatterTable_InsertOrAssign_ca870((char*)SCATTER_BODY(&self->questStageCallbacks), &keyCopy, (void**)&found, (void**)&newNodeOut);
     if (entry) {
     LABEL_20:
         result = sub_1409c88f0(entry, arg3Copy, arg4, arg5);

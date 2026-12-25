@@ -37,7 +37,7 @@ char IOManager::IsBusy() {
     if (((int (*)(void*))(*(IOManager_vtbl**)(g))->vf10)(g))
         return 1;
     IOManager* mgr = pIOManager;  // src: GUESS (medium)
-    SynchronizedPriorityQueue* unkE0Obj = mgr->unkE0;  // src: GUESS (low)
+    SynchronizedPriorityQueue* unkE0Obj = mgr->postProcessQueue;  // src: GUESS (low)
     busyResult = ((int (*)(void*))(*(const SynchronizedPriorityQueue_vtbl**)unkE0Obj)->GetInterfaceCount)(unkE0Obj);  // class: GUESS (confidence: medium) (read, not recorded)
     if (busyResult)
         return 1;

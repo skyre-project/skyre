@@ -178,13 +178,13 @@ void bhkWorld::Add(hkpWorldObject* entity /* src: GUESS (medium) */) {
     hkpLinkedCollidable* collidable = &entity->collidable;  // src: GUESS (medium)
     unsigned char collType = collidable->broadPhaseHandle.type;  // src: GUESS (medium)
     if (collType == 1) {
-        if (self_->unkC6E0 > 0) {
+        if (self_->addBatchDepth > 0) {
             if (entity) {
                 Struct_141049c00_dataRef* dataRef = (Struct_141049c00_dataRef*)*(char**)&entity->userData;  // src: GUESS (medium)
                 if (dataRef) {
                     unsigned short flags = dataRef->unk20;
                     if ((flags & 0x30) == 0) {
-                        if (self_->unkC6F4 >= 0xbb8) {
+                        if (self_->pendingAddEntityCount >= 0xbb8) {
                             self_->AddBatchedEntitiesPartial(0, 1);
                             self_->FlushPendingRemovals();
                             self_->AddBatchedActions();
@@ -193,9 +193,9 @@ void bhkWorld::Add(hkpWorldObject* entity /* src: GUESS (medium) */) {
                         }
                         dataRef->unk20 = flags | 0x10;
                         entity->AddReference();
-                        unsigned int slot = self_->unkC6F4;  // src: GUESS (medium)
-                        *ARRAY_ELEMENT(char*, this->unk6740, slot) = (char*)entity;
-                        ++self_->unkC6F4;
+                        unsigned int slot = self_->pendingAddEntityCount;  // src: GUESS (medium)
+                        *ARRAY_ELEMENT(char*, this->pendingAddEntities, slot) = (char*)entity;
+                        ++self_->pendingAddEntityCount;
                     }
                 }
             }
@@ -239,10 +239,10 @@ void bhkWorld::Add(hkpWorldObject* entity /* src: GUESS (medium) */) {
             if (targetData) {
                 unsigned char targetFlags = targetData->unk28;  // src: GUESS (medium)
                 if ((targetFlags & 0x30) == 0) {
-                    if (self_->unkC6E0 > 0) {
+                    if (self_->addBatchDepth > 0) {
                         targetData->unk28 = targetFlags | 0x10;
                         entity->AddReference();
-                        Struct_141049c00_pending* pending = (Struct_141049c00_pending*)&this->unkC500;  // src: GUESS (medium)
+                        Struct_141049c00_pending* pending = (Struct_141049c00_pending*)&this->pendingAddPhantoms;  // src: GUESS (medium)
                         unsigned int slot;  // src: GUESS (medium)
                         {
                             FunctorScope func(((char*)pending));  // src: GUESS (medium)

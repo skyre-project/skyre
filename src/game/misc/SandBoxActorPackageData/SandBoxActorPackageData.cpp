@@ -148,17 +148,17 @@ SandBoxActorPackageData* SandBoxActorPackageData::Construct() {
         // embedded array members at +0x28 and +0x38 (each initialised by its own helper)
         BSTArrayHeapAllocator_ctor((void**)this + 5);
         BSTArrayBase_ctor((void**)this + 7);
-        this->unk4C = 0;
+        this->targetObjectHandle = 0;
         F_(unsigned, (void**)this, 0x54) = 0;
-        (*(unsigned*)&this->unk0C) = 0xffffffffu;
-        this->unk10 = 0;
+        (*(unsigned*)&this->currentActivity) = 0xffffffffu;
+        this->activityDuration = 0;
         *(void**)&this->unk18 = 0;
-        this->unk40 = 0;
-        this->unk20 = 0xffffffffu;
+        this->nextScanTime = 0;
+        this->nextLocationTime = 0xffffffffu;
         F_(unsigned, (void**)this, 0x44) = 1;
-        this->unk4C = BSUntypedPointerHandle_16_10_hNull;
+        this->targetObjectHandle = BSUntypedPointerHandle_16_10_hNull;
         F_(unsigned, (void**)this, 0x54) = BSUntypedPointerHandle_16_10_hNull;
-        this->unk50 = 0x7f;
+        this->targetMarkerIndex = 0x7f;
         F_(unsigned, (void**)this, 0x14) = BSUntypedPointerHandle_16_10_hNull;
         F_(unsigned, (void**)this, 8) = 0;
         F_(unsigned long long, (void**)this, 0x5c) = 0;
@@ -185,37 +185,37 @@ void SandBoxActorPackageData::Destruct() {
 // sub_1407bf6b0: deserialize record fields and its 16-byte entry array from a save stream
 void SandBoxActorPackageData::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (high) */) {
     SKD_FN(1407bf6b0);
-    Read((char*)stream, &this->unk08, 4, 4);
-    Read((char*)stream, &this->unk0C, 4, 4);
-    Read((char*)stream, &this->unk10, 4, 4);
+    Read((char*)stream, &this->procedureState, 4, 4);
+    Read((char*)stream, &this->currentActivity, 4, 4);
+    Read((char*)stream, &this->activityDuration, 4, 4);
     Read((char*)stream, &this->unk18, 4, 4);
     Read((char*)stream, ((Struct_1407bf6b0_this*)this)->unk1C, 4, 4);
-    Read((char*)stream, &this->unk20, 4, 4);
-    Read((char*)stream, &this->unk10, 4, 4);
-    Read((char*)stream, &this->unk40, 4, 4);
+    Read((char*)stream, &this->nextLocationTime, 4, 4);
+    Read((char*)stream, &this->activityDuration, 4, 4);
+    Read((char*)stream, &this->nextScanTime, 4, 4);
     Read((char*)stream, &this->unk44, 1, 1);
     Read((char*)stream, ((Struct_1407bf6b0_this*)this)->unk45, 1, 1);
     Read((char*)stream, ((Struct_1407bf6b0_this*)this)->unk46, 1, 1);
     Read((char*)stream, ((Struct_1407bf6b0_this*)this)->unk47, 1, 1);
     Read((char*)stream, &this->unk48[0], 4, 4);
-    Read((char*)stream, &this->unk50, 1, 1);
+    Read((char*)stream, &this->targetMarkerIndex, 1, 1);
 
     unsigned tmp = 0;  // src: GUESS (medium)
     Read((char*)stream, &tmp, 4, 4);
     this->unk58 = appTimer - tmp;
 
-    Read((char*)stream, &this->unk5C, 4, 4);
-    Read((char*)stream, &this->unk60[0], 4, 4);
-    Read((char*)stream, &this->unk64, 4, 4);
-    Read((char*)stream, &this->unk68, 4, 4);
-    Read((char*)stream, &this->unk6C, 7, 1);
+    Read((char*)stream, &this->scheduledActivityDay, 4, 4);
+    Read((char*)stream, &this->scheduledActivityStartHour[0], 4, 4);
+    Read((char*)stream, &this->scheduledActivityDuration, 4, 4);
+    Read((char*)stream, &this->scheduledActivity, 4, 4);
+    Read((char*)stream, &this->picksSinceActivity, 7, 1);
 
-    stream->LoadFormID_14017a940(&this->unk14);
-    stream->LoadFormID_14017a940(&this->unk4C);
-    stream->LoadFormID_14017a940(&this->unk54);
+    stream->LoadFormID_14017a940(&this->locationHandle);
+    stream->LoadFormID_14017a940(&this->targetObjectHandle);
+    stream->LoadFormID_14017a940(&this->previousObjectHandle);
 
     unsigned count = stream->ReadVarCount();  // src: GUESS (medium)
-    Array* arr = (Array*)&this->unk28;  // src: GUESS (medium)
+    Array* arr = (Array*)&this->foundPlaces;  // src: GUESS (medium)
 
     if (count != 0) {
         unsigned curSize = arr->size;  // src: GUESS (medium)

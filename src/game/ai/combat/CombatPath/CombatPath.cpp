@@ -695,7 +695,7 @@ struct ActorHandleRef {
     }
     __forceinline ~ActorHandleRef() {
         if (p) {
-            char* rc = (char*)&((MovementParameters*)p)->unk20;
+            char* rc = (char*)&((MovementParameters*)p)->angleAcceleration;
             if ((_InterlockedDecrement((volatile long*)&((NiRefObject*)rc)->_refCount) & 0x3FF) == 0) {
                 ((NiRefObject*)rc)->DeleteThis();
             }

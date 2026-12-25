@@ -44,12 +44,12 @@ struct MovementPlannerAgentDirectControl : public MovementPlannerAgent {
 
     uint64_t registerInterface;               // 20  std::uint64_t  // src: FO4_PDB (confidence: medium) MovementPlannerAgentDirectControl::pRegisterInterface (old: unk20)
     void* lock;                               // 28  // src: FO4_PDB (confidence: medium) MovementPlannerAgentDirectControl::Lock (old: unk28)
-    float unk30;                              // 30
-    float unk34;                              // 34
-    uint64_t unk38;                           // 38  std::uint64_t
-    float unk40;                              // 40
-    float unk44;                              // 44
-    float unk48;                              // 48
+    float targetDirectionX;                   // 30  // src: GUESS (confidence: high) (x of the vector stored by SetTargetDirection)
+    float targetDirectionY;                   // 34  // src: GUESS (confidence: high) (y of the vector stored by SetTargetDirection)
+    uint64_t targetDirectionZ;                // 38  std::uint64_t  // src: GUESS (confidence: high) (z of the vector stored by SetTargetDirection)
+    float targetAngleX;                       // 40  // src: GUESS (confidence: high) (x of the vector stored by SetTargetAngle)
+    float targetAngleY;                       // 44  // src: GUESS (confidence: high) (y of the vector stored by SetTargetAngle)
+    float targetAngleZ;                       // 48  // src: GUESS (confidence: high) (z of the vector stored by SetTargetAngle)
     unsigned char _pad_4C[0x4];
 
     // ---- class methods (classhdr.py) ----
@@ -71,9 +71,9 @@ static_assert(offsetof(MovementPlannerAgentDirectControl, movementState) == 0x10
 static_assert(offsetof(MovementPlannerAgentDirectControl, __vftable_IMovementPlannerAgent_) == 0x18, "MovementPlannerAgentDirectControl layout");
 static_assert(offsetof(MovementPlannerAgentDirectControl, registerInterface) == 0x20, "MovementPlannerAgentDirectControl layout");
 static_assert(offsetof(MovementPlannerAgentDirectControl, lock) == 0x28, "MovementPlannerAgentDirectControl layout");
-static_assert(offsetof(MovementPlannerAgentDirectControl, unk30) == 0x30, "MovementPlannerAgentDirectControl layout");
-static_assert(offsetof(MovementPlannerAgentDirectControl, unk34) == 0x34, "MovementPlannerAgentDirectControl layout");
-static_assert(offsetof(MovementPlannerAgentDirectControl, unk38) == 0x38, "MovementPlannerAgentDirectControl layout");
-static_assert(offsetof(MovementPlannerAgentDirectControl, unk40) == 0x40, "MovementPlannerAgentDirectControl layout");
-static_assert(offsetof(MovementPlannerAgentDirectControl, unk44) == 0x44, "MovementPlannerAgentDirectControl layout");
-static_assert(offsetof(MovementPlannerAgentDirectControl, unk48) == 0x48, "MovementPlannerAgentDirectControl layout");
+static_assert(offsetof(MovementPlannerAgentDirectControl, targetDirectionX) == 0x30, "MovementPlannerAgentDirectControl layout");
+static_assert(offsetof(MovementPlannerAgentDirectControl, targetDirectionY) == 0x34, "MovementPlannerAgentDirectControl layout");
+static_assert(offsetof(MovementPlannerAgentDirectControl, targetDirectionZ) == 0x38, "MovementPlannerAgentDirectControl layout");
+static_assert(offsetof(MovementPlannerAgentDirectControl, targetAngleX) == 0x40, "MovementPlannerAgentDirectControl layout");
+static_assert(offsetof(MovementPlannerAgentDirectControl, targetAngleY) == 0x44, "MovementPlannerAgentDirectControl layout");
+static_assert(offsetof(MovementPlannerAgentDirectControl, targetAngleZ) == 0x48, "MovementPlannerAgentDirectControl layout");

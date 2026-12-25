@@ -18,8 +18,8 @@ struct BSShaderProgramData {
     void* pixelShader;                        // 20  // src: GUESS (confidence: medium) +0x20 (old: unk20)
     void* unk28;                              // 28
     void* unk30;                              // 30
-    void* unk38;                              // 38
-    void* unk40;                              // 40
+    void* perGeometryBuffer;                  // 38  // src: GUESS (confidence: medium) (buffer the SetupGeometry functions map before writing constants)
+    void* perGeometryData;                    // 40  // src: GUESS (confidence: medium) (mapped data of that buffer, constants are written into it)
     unsigned char _pad_48[0x8];
     uint8_t unk50;                            // 50  std::uint8_t
     uint8_t unk51;                            // 51  std::uint8_t
@@ -45,8 +45,8 @@ static_assert(offsetof(BSShaderProgramData, vertexShader) == 0x18, "BSShaderProg
 static_assert(offsetof(BSShaderProgramData, pixelShader) == 0x20, "BSShaderProgramData layout");
 static_assert(offsetof(BSShaderProgramData, unk28) == 0x28, "BSShaderProgramData layout");
 static_assert(offsetof(BSShaderProgramData, unk30) == 0x30, "BSShaderProgramData layout");
-static_assert(offsetof(BSShaderProgramData, unk38) == 0x38, "BSShaderProgramData layout");
-static_assert(offsetof(BSShaderProgramData, unk40) == 0x40, "BSShaderProgramData layout");
+static_assert(offsetof(BSShaderProgramData, perGeometryBuffer) == 0x38, "BSShaderProgramData layout");
+static_assert(offsetof(BSShaderProgramData, perGeometryData) == 0x40, "BSShaderProgramData layout");
 static_assert(offsetof(BSShaderProgramData, unk50) == 0x50, "BSShaderProgramData layout");
 static_assert(offsetof(BSShaderProgramData, unk51) == 0x51, "BSShaderProgramData layout");
 static_assert(offsetof(BSShaderProgramData, unk52) == 0x52, "BSShaderProgramData layout");

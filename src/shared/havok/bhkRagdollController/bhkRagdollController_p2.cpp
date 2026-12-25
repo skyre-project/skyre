@@ -1173,7 +1173,7 @@ struct LockGuard_141075be0 {
 // sub_141072ae0  name: bhkRagdollController::ActivateBodies  // src: GUESS (confidence: medium) (loops over a body index table and calls hkpEntity::Activate on each)
 void bhkRagdollController::ActivateBodies() {
     SKD_FN(141072ae0);
-    Struct_14106df60* ragdoll = this->unk50;  // src: GUESS (low)
+    Struct_14106df60* ragdoll = this->ragdollInstance;  // src: GUESS (low)
     int boneCount;  // src: GUESS (medium)
     if (ragdoll)
         boneCount = ((Struct_141072ae0_unk40*)ragdoll->unk40)->unk30;
@@ -1184,7 +1184,7 @@ void bhkRagdollController::ActivateBodies() {
         s64 i = 0;  // src: GUESS (high)
         do {
             // activate each body listed in the ragdoll's index table
-            Struct_14106df60* data = this->unk50;  // src: GUESS (low)
+            Struct_14106df60* data = this->ragdollInstance;  // src: GUESS (low)
             long long boneIndex = ((int*)data->unk30)[i];  // src: GUESS (medium)
             Opaque_141072ae0_entity* entity;  // src: GUESS (medium)
             if ((int)boneIndex >= 0)
@@ -1228,14 +1228,14 @@ bhkRagdollController* bhkRagdollController::Construct_141073930(void* src /* src
 // sub_141074bc0: sets mode byte/flags on object, updates slot nodes via sub_140b4d3f0, tail-calls sub_141076180
 void bhkRagdollController::SetFullyDynamic(unsigned char mode /* src: GUESS (medium) */) {
     SKD_FN(141074bc0);
-    *(unsigned char*)&this->unk394 = mode;  // ragdoll mode flag
+    *(unsigned char*)&this->isFullyDynamic = mode;  // ragdoll mode flag
     this->unk10 = 2 * (mode ^ 1);
     int motionMode = 4;  // src: GUESS (medium) (1 when mode set, else 4)
-    NiAVObject* obj = (NiAVObject*)*(void**)&this->unk68;  // src: GUESS (medium) (passed to SetMotionType)
+    NiAVObject* obj = (NiAVObject*)*(void**)&this->rootNode;  // src: GUESS (medium) (passed to SetMotionType)
     if (mode)
         motionMode = 1;
     bhkWorld::SetMotion(obj, motionMode, 1, 1, 1);
-    Struct_14106df60* ragdollData = this->unk50;  // src: GUESS (medium) (node/slot table owner)
+    Struct_14106df60* ragdollData = this->ragdollInstance;  // src: GUESS (medium) (node/slot table owner)
     int i = 0;  // src: GUESS (high) (loop counter)
     if (((Struct_141072ae0_unk40*)ragdollData->unk40)->unk30 > 0) {
         s64 offset = 0;  // src: GUESS (high) (byte offset into index array)
@@ -1247,22 +1247,22 @@ void bhkRagdollController::SetFullyDynamic(unsigned char mode /* src: GUESS (med
                 if (node) {
                     hkpRigidBody_setMotionType((char*)node, motionMode, 1, 0);
                     unsigned char motionFlag = 1;  // src: GUESS (medium) (4 when ragdoll flag set)
-                    if (*(unsigned char*)&this->unk394)
+                    if (*(unsigned char*)&this->isFullyDynamic)
                         motionFlag = 4;
                     node->unk4A = motionFlag;
-                    ragdollData = this->unk50;
+                    ragdollData = this->ragdollInstance;
                 }
             }
             ++i;
             offset += 4;
         } while (i < ((Struct_141072ae0_unk40*)ragdollData->unk40)->unk30);
     }
-    if (*(unsigned char*)&this->unk394) {
-        Struct_141074bc0_src* src = (Struct_141074bc0_src*)*(char**)&this->unk68;  // src: GUESS (medium) (source transform for copied values)
-        *(int*)&this->unk320 = src->unkA0;
+    if (*(unsigned char*)&this->isFullyDynamic) {
+        Struct_141074bc0_src* src = (Struct_141074bc0_src*)*(char**)&this->rootNode;  // src: GUESS (medium) (source transform for copied values)
+        *(int*)&this->lastRootPositionX = src->unkA0;
         ((Struct_141074bc0_this*)this)->unk324 = src->unkA4;
-        this->unk328 = src->unkA8;
-        this->UpdateConstraintsWorld(*(unsigned char*)&this->unk394);
+        this->lastRootPositionZ = src->unkA8;
+        this->UpdateConstraintsWorld(*(unsigned char*)&this->isFullyDynamic);
         return;
     } else {
         ((Struct_141074bc0_this*)this)->unk375 = 1;
@@ -1275,7 +1275,7 @@ void bhkRagdollController::SetFullyDynamic(unsigned char mode /* src: GUESS (med
 // sub_141076180: walks the 0x50 sub-object's pointer array, dispatching to sub_141049ef0 / sub_14104aa10 by flag.
 void bhkRagdollController::UpdateConstraintsWorld(char enable /* src: GUESS (medium) */) {
     SKD_FN(141076180);
-  Struct_14106df60* subObj = this->unk50;  // src: GUESS (medium)
+  Struct_14106df60* subObj = this->ragdollInstance;  // src: GUESS (medium)
   if (!subObj)
     return;
   int count = subObj->unk28;  // src: GUESS (medium)
@@ -1330,15 +1330,15 @@ unsigned int bhkRagdollController::Init(NiNode* a2, const char* a3) {
 
     char* tmpStr = nullptr;
     char** resStr = BSFixedString_ctor_b0f90(&tmpStr, a3);
-    BSFixedString_MoveAssign((char*)&this->unk350, (char*)resStr);
+    BSFixedString_MoveAssign((char*)&this->shareDataName, (char*)resStr);
     BSFixedString_Release(&tmpStr);
 
     if (!a3) {
-        BSFixedString_assign_b11e0((char**)&this->unk350, (char**)&a2->name);
+        BSFixedString_assign_b11e0((char**)&this->shareDataName, (char**)&a2->name);
     }
 
-    const char* keyStr = (const char*)this->unk350;
-    volatile long** shareDataPtr = (volatile long**)&this->unk358;
+    const char* keyStr = (const char*)this->shareDataName;
+    volatile long** shareDataPtr = (volatile long**)&this->shareData;
     unsigned int hash = 0;
     BSCRC32_GenerateCRC_e2240(&hash, keyStr, 0);
 
@@ -1391,14 +1391,14 @@ not_found:
                 ((NiRefObject*)oldObj)->DeleteThis();
             }
         }
-        void* keyCopy = (void*)this->unk350;
+        void* keyCopy = (void*)this->shareDataName;
         Opaque_141076280_dummyOut* dummyOut;
         BSTStringHashMap_Insert(g_bhkRagdollController_data, &keyCopy, shareDataPtr, &dummyOut);
     }
 
     if (a2->FindCollisionObject()) {
         NiCollisionObject* obj = (NiCollisionObject*)a2->FindCollisionObject();
-        *(void**)&this->unk68 = *(void**)((char*)obj->sceneObject + 0x30);
+        *(void**)&this->rootNode = *(void**)((char*)obj->sceneObject + 0x30);
 
         hkInplaceArray64 arrB;
         arrB.data = nullptr;
@@ -1517,15 +1517,15 @@ rtti_done:
             hkaSkeleton* field10 = (hkaSkeleton*)sd->sceneObject;
             if (field10) {
                 Struct_14106df60* inst = hkaRagdollUtils_createRagdollInstanceFromSkeleton(field10, &arrB, &arrA);
-                this->unk50 = inst;
+                this->ragdollInstance = inst;
                 if (inst) {
                     void*** tls = (void***)TlsGetValue(hkMemoryRouter_s_memoryRouter);
                     void** heap = tls[0xB];
                     Struct_140bf0bb0* mem = (Struct_140bf0bb0*)(*(void* (**)(void*, int))((char*)*heap + 8))(heap, 0x70);
                     float**ragdollInst = nullptr;
                     if (mem)
-                        ragdollInst = (float**)hkaRagdollRigidBodyController_ctor(mem, this->unk50);
-                    *(float***)&this->unk58 = ragdollInst;
+                        ragdollInst = (float**)hkaRagdollRigidBodyController_ctor(mem, this->ragdollInstance);
+                    *(float***)&this->rigidBodyController = ragdollInst;
                     float* flts = *ragdollInst;
                     flts[0] = fHierarchyGain_RagdollAnim;
                     flts[1] = fVelocityDamping_RagdollAnim;
@@ -1544,20 +1544,20 @@ rtti_done:
                     uint8_t hasArms = 1;
                     Struct_140bf2450* skel = (Struct_140bf2450*)*(char**)((char*)*shareDataPtr + 0x18);
                     if (skel) {
-                        this->unk2C0 = hkaSkeletonUtils_findBoneWithName(skel, "Bip01 L UpperArm", nullptr);
-                        this->unk2C2 = hkaSkeletonUtils_findBoneWithName(skel, "Bip01 L ForeArm", nullptr);
-                        this->unk2C4 = hkaSkeletonUtils_findBoneWithName(skel, "Bip01 L Hand", nullptr);
-                        this->unk2C6 = hkaSkeletonUtils_findBoneWithName(skel, "Bip01 R UpperArm", nullptr);
-                        this->unk2C8 = hkaSkeletonUtils_findBoneWithName(skel, "Bip01 R ForeArm", nullptr);
+                        this->leftUpperArmBoneIndex = hkaSkeletonUtils_findBoneWithName(skel, "Bip01 L UpperArm", nullptr);
+                        this->leftForearmBoneIndex = hkaSkeletonUtils_findBoneWithName(skel, "Bip01 L ForeArm", nullptr);
+                        this->leftHandBoneIndex = hkaSkeletonUtils_findBoneWithName(skel, "Bip01 L Hand", nullptr);
+                        this->rightUpperArmBoneIndex = hkaSkeletonUtils_findBoneWithName(skel, "Bip01 R UpperArm", nullptr);
+                        this->rightForearmBoneIndex = hkaSkeletonUtils_findBoneWithName(skel, "Bip01 R ForeArm", nullptr);
                         uint16_t rHand = hkaSkeletonUtils_findBoneWithName(skel, "Bip01 R Hand", nullptr);
-                        this->unk2CA = rHand;
-                        if (this->unk2C0 == 0xFFFF ||
-                            this->unk2C2 == 0xFFFF ||
-                            this->unk2C4 == 0xFFFF) {
+                        this->rightHandBoneIndex = rHand;
+                        if (this->leftUpperArmBoneIndex == 0xFFFF ||
+                            this->leftForearmBoneIndex == 0xFFFF ||
+                            this->leftHandBoneIndex == 0xFFFF) {
                             hasArms = 0;
                         }
-                        if (this->unk2C6 == 0xFFFF ||
-                            this->unk2C8 == 0xFFFF ||
+                        if (this->rightUpperArmBoneIndex == 0xFFFF ||
+                            this->rightForearmBoneIndex == 0xFFFF ||
                             rHand == 0xFFFF) {
                             hasArms = 0;
                         }
@@ -1635,10 +1635,10 @@ rtti_done:
                 if (sd3) {
                     Opaque_141076280_m20* m20 = (Opaque_141076280_m20*)sd3->unk20;
                     if (m20 && sd3->unk28) {
-                        Struct_14106df60* p50 = this->unk50;
+                        Struct_14106df60* p50 = this->ragdollInstance;
                         if (p50) {
                             if (CheckMapperForWarnings(m20, p50)) {
-                                CheckMapperForWarnings(*(void**)((char*)*shareDataPtr + 0x28), this->unk50);
+                                CheckMapperForWarnings(*(void**)((char*)*shareDataPtr + 0x28), this->ragdollInstance);
                             }
                         }
                     }
@@ -1739,20 +1739,20 @@ unsigned char bhkRagdollController::InitGrabIK() {
     SKD_FN(1410792c0);
   unsigned char armBonesValid = ((Struct_141076280_this*)this)->unk371;  // src: GUESS (medium)
   if (armBonesValid) {
-    Struct_1410792c0* skeletonHolder = (Struct_1410792c0*)*(char**)&this->unk358;  // src: GUESS (low)
+    Struct_1410792c0* skeletonHolder = (Struct_1410792c0*)*(char**)&this->shareData;  // src: GUESS (low)
     Struct_140bf2450* skeletonRoot = (Struct_140bf2450*)skeletonHolder->unk18;  // src: GUESS (low)
     if (skeletonRoot) {
-      this->unk2C0 = hkaSkeletonUtils_findBoneWithName((Struct_140bf2450*)(skeletonHolder->unk18), "Bip01 L UpperArm", nullptr);
-      this->unk2C2 = hkaSkeletonUtils_findBoneWithName(skeletonRoot, "Bip01 L ForeArm", nullptr);
-      this->unk2C4 = hkaSkeletonUtils_findBoneWithName(skeletonRoot, "Bip01 L Hand", nullptr);
-      this->unk2C6 = hkaSkeletonUtils_findBoneWithName(skeletonRoot, "Bip01 R UpperArm", nullptr);
-      this->unk2C8 = hkaSkeletonUtils_findBoneWithName(skeletonRoot, "Bip01 R ForeArm", nullptr);
+      this->leftUpperArmBoneIndex = hkaSkeletonUtils_findBoneWithName((Struct_140bf2450*)(skeletonHolder->unk18), "Bip01 L UpperArm", nullptr);
+      this->leftForearmBoneIndex = hkaSkeletonUtils_findBoneWithName(skeletonRoot, "Bip01 L ForeArm", nullptr);
+      this->leftHandBoneIndex = hkaSkeletonUtils_findBoneWithName(skeletonRoot, "Bip01 L Hand", nullptr);
+      this->rightUpperArmBoneIndex = hkaSkeletonUtils_findBoneWithName(skeletonRoot, "Bip01 R UpperArm", nullptr);
+      this->rightForearmBoneIndex = hkaSkeletonUtils_findBoneWithName(skeletonRoot, "Bip01 R ForeArm", nullptr);
       unsigned short rightHandBone = hkaSkeletonUtils_findBoneWithName(skeletonRoot, "Bip01 R Hand", nullptr);  // src: GUESS (medium)
-      this->unk2CA = rightHandBone;
+      this->rightHandBoneIndex = rightHandBone;
       // Any missing arm bone (0xFFFF) clears the flag.
-      if (this->unk2C0 == 0xFFFF || this->unk2C2 == 0xFFFF || this->unk2C4 == 0xFFFF)
+      if (this->leftUpperArmBoneIndex == 0xFFFF || this->leftForearmBoneIndex == 0xFFFF || this->leftHandBoneIndex == 0xFFFF)
         armBonesValid = 0;
-      if (this->unk2C6 == 0xFFFF || this->unk2C8 == 0xFFFF || rightHandBone == 0xFFFF)
+      if (this->rightUpperArmBoneIndex == 0xFFFF || this->rightForearmBoneIndex == 0xFFFF || rightHandBone == 0xFFFF)
         armBonesValid = 0;
     }
   }
@@ -1769,8 +1769,8 @@ unsigned char bhkRagdollController::InitGrabIK() {
 // sub_14106ce30: if !(a1->+0x394) && DAT_1420d1c50 && a1->+0x378 { sub_141072d10(a1); tail sub_141075740(a1); }
 void bhkRagdollController::DoRagdollAnimPostPhysics() {
     SKD_FN(14106ce30);
-    if (!*((char*)&this->unk394) && bRagdollFeedback_RagdollAnim[0]) {
-        if (*((char*)&this->unk378)) {
+    if (!*((char*)&this->isFullyDynamic) && bRagdollFeedback_RagdollAnim[0]) {
+        if (*((char*)&this->isRagdollEnabled)) {
             ActorRagdoll_UpdateRagdollPoseBlend(this);
             bhkRagdollController_WritePoseToNodes(this);
             return;
@@ -1797,9 +1797,9 @@ long long bhkRagdollController::ApplyTetheredOffset(void* target__p) {
     SKD_FN(14106df00);
     Opaque_14106df00_target* target /* src: GUESS (medium) */ = (Opaque_14106df00_target*)target__p;
     if (!target)
-        target = (Opaque_14106df00_target*)(*(void**)&this->unk68);  // fallback context stored at +0x68
+        target = (Opaque_14106df00_target*)(*(void**)&this->rootNode);  // fallback context stored at +0x68
     Local args;  // src: GUESS (low)
-    args.v = (unsigned long long)this->unk50;
+    args.v = (unsigned long long)this->ragdollInstance;
     args.f = 1;
     sub_14107a150(target, &args);
     return args.f;
@@ -2136,7 +2136,7 @@ check_bones:
 bool bhkRagdollController::IsPoweredRagdoll() {
     SKD_FN(141072b50);
     bhkRagdollController* self /* src: GUESS (medium) */ = this;
-    Struct_141072b50_list* list = (Struct_141072b50_list*)self->unk50;  // src: GUESS (medium) (container at +0x50, count at +0x28)
+    Struct_141072b50_list* list = (Struct_141072b50_list*)self->ragdollInstance;  // src: GUESS (medium) (container at +0x50, count at +0x28)
     bool ok = true;  // src: GUESS (medium) (cleared when any entry fails)
     if (list) {
         int index = 0;  // src: GUESS (high) (counts entries up to +0x28)
@@ -2166,33 +2166,33 @@ LABEL_13:
                 if (++index >= list->unk28) {
                     if (!ok)
                         return false;
-                    return self->unk50 != nullptr;
+                    return self->ragdollInstance != nullptr;
                 }
             }
         }
     }
-    return self->unk50 != nullptr;
+    return self->ragdollInstance != nullptr;
 }
 
 // sub_1410747e0  name: bhkRagdollController::CheckMappersForWarnings  // src: LE_MAP (?CheckMappersForWarnings@bhkRagdollController@@QAE_NXZ, best candidate within its source file (tools: small pool), confidence: medium: score 10.8, 2.1 above the next one)
 // sub_1410747e0: returns true if any of a1->[0x358]/[0x20]/[0x28]/[0x50] is null, else tests sub_14107b650 on both pairs.
 bool bhkRagdollController::CheckMappersForWarnings() {
     SKD_FN(1410747e0);
-    Struct_1410792c0* link = (Struct_1410792c0*)*(void**)&this->unk358;  // src: GUESS (low)
+    Struct_1410792c0* link = (Struct_1410792c0*)*(void**)&this->shareData;  // src: GUESS (low)
     if (!link) return true;
     if (!link->unk20) return true;
     if (!link->unk28) return true;
-    if (!this->unk50) return true;
-    if (!((bool (*)(void* a, Struct_14106df60* b))CheckMapperForWarnings)(link->unk20, this->unk50))
+    if (!this->ragdollInstance) return true;
+    if (!((bool (*)(void* a, Struct_14106df60* b))CheckMapperForWarnings)(link->unk20, this->ragdollInstance))
         return false;
-    Struct_1410747e0_link2* link2 = (Struct_1410747e0_link2*)*(void**)&this->unk358;  // src: GUESS (low)
-    return ((bool (*)(void* a, Struct_14106df60* b))CheckMapperForWarnings)(link2->unk28, this->unk50);
+    Struct_1410747e0_link2* link2 = (Struct_1410747e0_link2*)*(void**)&this->shareData;  // src: GUESS (low)
+    return ((bool (*)(void* a, Struct_14106df60* b))CheckMapperForWarnings)(link2->unk28, this->ragdollInstance);
 }
 
 // sub_141074b40  name: bhkRagdollController::EnableRagdollConstraints  // src: LE_MAP (?EnableRagdollConstraints@bhkRagdollController@@QAEX_N@Z, matched within its source file (tools: small pool), confidence: medium: score 10.9, gap 6.7)
 void* bhkRagdollController::EnableRagdollConstraints(char flag /* src: GUESS (medium) */) {
     SKD_FN(141074b40);
-    Struct_14106df60* list = this->unk50;  // src: GUESS (medium) list at +0x50 per header comment
+    Struct_14106df60* list = this->ragdollInstance;  // src: GUESS (medium) list at +0x50 per header comment
     void* result;  // src: GUESS (low) last callee return value
     if (list) {
         int index = 0;  // src: GUESS (medium) loop counter

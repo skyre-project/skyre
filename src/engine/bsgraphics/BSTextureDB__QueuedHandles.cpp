@@ -161,7 +161,7 @@ BSTextureDB__QueuedHandles* BSTextureDB__QueuedHandles::QueuedHandles(void* arg2
     } catch (...) { throw; }
     ((void**)this)[0] = vtbl_141a6b088;
     this->__vftable_BSResource__IEntryDB__PostFlushNotify_ = vtbl_141a6b128;
-    Struct_140fd6790_memberArray* memberArray = (Struct_140fd6790_memberArray*)&this->unk58;  // src: GUESS (medium) member array base at +0x58
+    Struct_140fd6790_memberArray* memberArray = (Struct_140fd6790_memberArray*)&this->entryCapacity;  // src: GUESS (medium) member array base at +0x58
     try {
         memberArray->unk00 = 0x80000000;
         BSTArrayBase_ctor(&memberArray->unk28);
@@ -192,7 +192,7 @@ BSTextureDB__QueuedHandles* BSTextureDB__QueuedHandles::Destruct_140fd78e0(char 
     // vptr and the +0x38 slot are reset to the class's own tables before teardown
     (*(void**)this) = BSTextureDB_QueuedHandles_vftable;
     this->BSQueuedResourceCollection::__vftable_BSResource__IEntryDB__PostFlushNotify_ = BSTextureDB_QueuedHandles_vftable_BSResource_IEntryDB_PostFlushNotify;
-    sub_140fd6f30(&this->unk58);
+    sub_140fd6f30(&this->entryCapacity);
     BSResource_IEntryDB_PostFlushNotify_dtor(&this->BSQueuedResourceCollection::__vftable_BSResource__IEntryDB__PostFlushNotify_);
     QueuedFile_dtor_c79a0((QueuedFile*)this);
     // flags bit 0 means the object was heap-allocated and must be freed (0x88 bytes)
@@ -322,10 +322,10 @@ void BSTextureDB__QueuedHandles::GenerateKey() {
     SKD_FN(140fd6c30);
     BSTextureDB__QueuedHandles* self /* src: GUESS (low) */ = this;
     uint64_t lowCounter = (uint16_t)_InterlockedIncrement(&IOTask_iStaticCounter);  // src: GUESS (medium) (first atomic counter, truncated to 16 bits)
-    int64_t packed = self->unk10;  // src: GUESS (medium) (packed handle field read before update)
+    int64_t packed = self->taskKey;  // src: GUESS (medium) (packed handle field read before update)
     u64 midByte = (uint8_t)(packed >> 16);  // src: GUESS (medium) (byte 2 of the packed handle)
     uint64_t highCounter = (uint32_t)_InterlockedIncrement(&IOTask_iStaticOffset);  // src: GUESS (medium) (second atomic counter, truncated to 32 bits)
-    *(uint64_t*)&self->unk10 = (((highCounter << 8) + midByte) << 16) + lowCounter;
+    *(uint64_t*)&self->taskKey = (((highCounter << 8) + midByte) << 16) + lowCounter;
 }
 
 // sub_140fd75ec  name: BSTextureDB::QueuedHandles::`vector deleting destructor'  // src: LE_MAP (??_EQueuedHandles@BSTextureDB@@WCI@AEPAXI@Z, matched by vtable slot 0x0 of BSTextureDB::QueuedHandles (+0x38))
@@ -350,7 +350,7 @@ void BSTextureDB__QueuedHandles::MoveInsertEntry(u64* slot /* src: GUESS (medium
         {
             Functor allocator;  // src: GUESS (medium)
             Hd handle(handleSrc);  // src: GUESS (medium)
-            Struct_140fd7a40_smallArr* smallArr = (Struct_140fd7a40_smallArr*)&((BSQueuedResourceCollection*)self)->unk58;  // src: GUESS (high)
+            Struct_140fd7a40_smallArr* smallArr = (Struct_140fd7a40_smallArr*)&((BSQueuedResourceCollection*)self)->entryCapacity;  // src: GUESS (high)
             allocator.vtbl = vtbl_1417ff7a0;
             allocator.arr = smallArr;
             unsigned slotIdx;  // src: GUESS (medium)

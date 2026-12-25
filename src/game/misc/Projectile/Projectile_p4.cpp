@@ -215,8 +215,8 @@ void Projectile::UpdatePitchForGravity(float dt /* src: GUESS (medium) */) {
         this->SetAngleOnReferenceX(t);
     }
     if (noFlag) this->flags |= 0x80000000u;
-    SpinG lk((char*)&this->unk0F0);  // src: GUESS (medium)  -- object lock held while re-seating the node
-    bhkRefObject* n = this->unk0E8;  // src: GUESS (low)
+    SpinG lk((char*)&this->phantomLock);  // src: GUESS (medium)  -- object lock held while re-seating the node
+    bhkRefObject* n = this->phantom;  // src: GUESS (low)
     if (n) {
         char buf[0x30];  // src: GUESS (low)
         float pos[3];  // src: GUESS (medium)

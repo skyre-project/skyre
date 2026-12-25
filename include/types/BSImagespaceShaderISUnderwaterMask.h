@@ -85,5 +85,5 @@ static_assert(offsetof(BSImagespaceShaderISUnderwaterMask, psConstantNames) == 0
 static_assert(offsetof(BSImagespaceShaderISUnderwaterMask, samplerNames) == 0x168, "BSImagespaceShaderISUnderwaterMask layout");
 static_assert(offsetof(BSImagespaceShaderISUnderwaterMask, uavNames) == 0x180, "BSImagespaceShaderISUnderwaterMask layout");
 static_assert(offsetof(BSImagespaceShaderISUnderwaterMask, computeShader) == 0x198, "BSImagespaceShaderISUnderwaterMask layout");
-static_assert(offsetof(BSImagespaceShaderISUnderwaterMask, unk1A0) == 0x1A0, "BSImagespaceShaderISUnderwaterMask layout");
+static_assert(offsetof(BSImagespaceShaderISUnderwaterMask, skipsGeometrySetup) == 0x1A0, "BSImagespaceShaderISUnderwaterMask layout");
 static_assert(offsetof(BSImagespaceShaderISUnderwaterMask, isComputeShader) == 0x1A1, "BSImagespaceShaderISUnderwaterMask layout");

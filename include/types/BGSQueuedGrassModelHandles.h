@@ -53,8 +53,8 @@ struct BGSQueuedGrassModelHandles : public BSQueuedResourceCollection {
 
 static_assert(sizeof(BGSQueuedGrassModelHandles) == 0x88, "BGSQueuedGrassModelHandles layout");
 static_assert(offsetof(BGSQueuedGrassModelHandles, refCount) == 0x08, "BGSQueuedGrassModelHandles layout");
-static_assert(offsetof(BGSQueuedGrassModelHandles, unk0C) == 0x0C, "BGSQueuedGrassModelHandles layout");
-static_assert(offsetof(BGSQueuedGrassModelHandles, unk10) == 0x10, "BGSQueuedGrassModelHandles layout");
+static_assert(offsetof(BGSQueuedGrassModelHandles, taskState) == 0x0C, "BGSQueuedGrassModelHandles layout");
+static_assert(offsetof(BGSQueuedGrassModelHandles, taskKey) == 0x10, "BGSQueuedGrassModelHandles layout");
 static_assert(offsetof(BGSQueuedGrassModelHandles, context) == 0x18, "BGSQueuedGrassModelHandles layout");
 static_assert(offsetof(BGSQueuedGrassModelHandles, parent) == 0x20, "BGSQueuedGrassModelHandles layout");
 static_assert(offsetof(BGSQueuedGrassModelHandles, children) == 0x28, "BGSQueuedGrassModelHandles layout");
@@ -64,8 +64,8 @@ static_assert(offsetof(BGSQueuedGrassModelHandles, state) == 0x40, "BGSQueuedGra
 static_assert(offsetof(BGSQueuedGrassModelHandles, next) == 0x48, "BGSQueuedGrassModelHandles layout");
 static_assert(offsetof(BGSQueuedGrassModelHandles, busyCount) == 0x50, "BGSQueuedGrassModelHandles layout");
 static_assert(offsetof(BGSQueuedGrassModelHandles, unk54) == 0x54, "BGSQueuedGrassModelHandles layout");
-static_assert(offsetof(BGSQueuedGrassModelHandles, unk58) == 0x58, "BGSQueuedGrassModelHandles layout");
-static_assert(offsetof(BGSQueuedGrassModelHandles, unk60) == 0x60, "BGSQueuedGrassModelHandles layout");
+static_assert(offsetof(BGSQueuedGrassModelHandles, entryCapacity) == 0x58, "BGSQueuedGrassModelHandles layout");
+static_assert(offsetof(BGSQueuedGrassModelHandles, entryData) == 0x60, "BGSQueuedGrassModelHandles layout");
 static_assert(offsetof(BGSQueuedGrassModelHandles, unk70) == 0x70, "BGSQueuedGrassModelHandles layout");
 static_assert(offsetof(BGSQueuedGrassModelHandles, artObject) == 0x78, "BGSQueuedGrassModelHandles layout");
 static_assert(offsetof(BGSQueuedGrassModelHandles, unk80) == 0x80, "BGSQueuedGrassModelHandles layout");

@@ -181,7 +181,7 @@ static_assert(offsetof(BSMasterParticleSystem, flags) == 0xF4, "BSMasterParticle
 static_assert(offsetof(BSMasterParticleSystem, userData) == 0xF8, "BSMasterParticleSystem layout");
 static_assert(offsetof(BSMasterParticleSystem, fadeAmount) == 0x100, "BSMasterParticleSystem layout");
 static_assert(offsetof(BSMasterParticleSystem, lastUpdatedFrameCounter) == 0x104, "BSMasterParticleSystem layout");
-static_assert(offsetof(BSMasterParticleSystem, unk108) == 0x108, "BSMasterParticleSystem layout");
+static_assert(offsetof(BSMasterParticleSystem, lodMode) == 0x108, "BSMasterParticleSystem layout");
 static_assert(offsetof(BSMasterParticleSystem, flags02) == 0x109, "BSMasterParticleSystem layout");
 static_assert(offsetof(BSMasterParticleSystem, unk10A) == 0x10A, "BSMasterParticleSystem layout");
 static_assert(offsetof(BSMasterParticleSystem, pad10C) == 0x10C, "BSMasterParticleSystem layout");

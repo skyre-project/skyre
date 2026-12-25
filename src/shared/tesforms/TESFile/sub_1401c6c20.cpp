@@ -107,7 +107,7 @@ extern "C" unsigned int sub_1401c6c20(TESWorldSpace* ctx /* src: GUESS (low) */,
                                     xclc.y = vy;
                                 }
                                 *(unsigned int*)self_->threadSafeFileMap = xclc.x;
-                                *(unsigned int*)self_->unk018 = xclc.y;
+                                *(unsigned int*)self_->memoryBuffer = xclc.y;
                             }
                         }
                     FREE_BUF:

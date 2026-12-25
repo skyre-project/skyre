@@ -347,7 +347,7 @@ unsigned int BGSLocation::LoadLocation() {
         if (task) {
             *(void**)task = BSTask_vftable;
             task->refCount = 0;
-            task->unk0C = 0;
+            task->taskState = 0;
             *(unsigned long long*)&task->unk10 = 0;
             _InterlockedIncrement(&g_QueuedReference_AttachDistant3D_data);
             *(unsigned long long*)&task->unk10 = (*(unsigned long long*)&task->unk10 & 0xFFFFFFFFFF00FFFFULL) + 0x20000;

@@ -329,8 +329,8 @@ struct Projectile : public TESObjectREFR {
     clib::BSSimpleList<void*> impacts;        // A0  BSSimpleList<ImpactData*>
     clib::NiTransform followOffset;           // B0  NiTransform  // src: FO4_PDB (confidence: high) Projectile::kFollowOffset (old: unk0B0)
     float unk0E4;                             // E4
-    bhkRefObject* unk0E8;                     // E8  bhkSimpleShapePhantom*  (retail code: bhkRefObject)
-    clib::BSSpinLock unk0F0;                  // F0  mutable BSSpinLock
+    bhkRefObject* phantom;                    // E8  bhkSimpleShapePhantom*  (retail code: bhkRefObject)  // src: GUESS (confidence: high) (Havok object built in InitHavok from the collision shape and removed in DetachHavok)
+    clib::BSSpinLock phantomLock;             // F0  mutable BSSpinLock  // src: GUESS (confidence: high) (spin lock held while the object at E8 is moved or removed)
     clib::NiPoint3 velocity;                  // F8  NiPoint3
     clib::NiPoint3 linearVelocity;            // 104  NiPoint3
     BSLight* light;                           // 110  NiPointer<BSLight>
@@ -340,7 +340,7 @@ struct Projectile : public TESObjectREFR {
     uint32_t desiredTarget;                   // 12C  ObjectRefHandle
     clib::BSSoundHandle sndHandle;            // 130  BSSoundHandle
     clib::BSSoundHandle sndCountdown;         // 13C  BSSoundHandle
-    void* unk148;                             // 148  std::uint32_t*
+    void* aimTargetHandle;                    // 148  std::uint32_t*  // src: GUESS (confidence: medium) (pointer to a reference handle set by auto aim and read when aiming the projectile)
     InventoryEntryData* inventoryEntryData;   // 150  // src: GUESS (confidence: medium) +0x150 (old: unk150)
     BGSExplosion* explosion;                  // 158
     MagicItem* spell;                         // 160
@@ -358,7 +358,7 @@ struct Projectile : public TESObjectREFR {
     float alpha;                              // 1A4
     float explosionTimer;                     // 1A8
     float minesBlinkSlow;                     // 1AC  // src: EXE +0x1AC (old: unk1AC)
-    uint64_t unk1B0;                          // 1B0  std::uint64_t
+    uint64_t spreadAngles;                    // 1B0  std::uint64_t  // src: GUESS (confidence: medium) (two floats from launch data; auto aim adds the first to yaw, the next to pitch)
     TESObjectWEAP* weaponSource;              // 1B8
     TESAmmo* ammoSource;                      // 1C0
     float distanceMoved;                      // 1C8
@@ -458,7 +458,7 @@ static_assert(offsetof(Projectile, data) == 0x40, "Projectile layout");
 static_assert(offsetof(Projectile, parentCell) == 0x60, "Projectile layout");
 static_assert(offsetof(Projectile, loadedData) == 0x68, "Projectile layout");
 static_assert(offsetof(Projectile, extraList) == 0x70, "Projectile layout");
-static_assert(offsetof(Projectile, unk90) == 0x90, "Projectile layout");
+static_assert(offsetof(Projectile, referenceLock) == 0x90, "Projectile layout");
 static_assert(offsetof(Projectile, refScale) == 0x98, "Projectile layout");
 static_assert(offsetof(Projectile, modelState) == 0x9A, "Projectile layout");
 static_assert(offsetof(Projectile, preDestroyed) == 0x9B, "Projectile layout");
@@ -466,8 +466,8 @@ static_assert(offsetof(Projectile, pad9C) == 0x9C, "Projectile layout");
 static_assert(offsetof(Projectile, impacts) == 0xA0, "Projectile layout");
 static_assert(offsetof(Projectile, followOffset) == 0xB0, "Projectile layout");
 static_assert(offsetof(Projectile, unk0E4) == 0xE4, "Projectile layout");
-static_assert(offsetof(Projectile, unk0E8) == 0xE8, "Projectile layout");
-static_assert(offsetof(Projectile, unk0F0) == 0xF0, "Projectile layout");
+static_assert(offsetof(Projectile, phantom) == 0xE8, "Projectile layout");
+static_assert(offsetof(Projectile, phantomLock) == 0xF0, "Projectile layout");
 static_assert(offsetof(Projectile, velocity) == 0xF8, "Projectile layout");
 static_assert(offsetof(Projectile, linearVelocity) == 0x104, "Projectile layout");
 static_assert(offsetof(Projectile, light) == 0x110, "Projectile layout");
@@ -477,7 +477,7 @@ static_assert(offsetof(Projectile, shooter) == 0x128, "Projectile layout");
 static_assert(offsetof(Projectile, desiredTarget) == 0x12C, "Projectile layout");
 static_assert(offsetof(Projectile, sndHandle) == 0x130, "Projectile layout");
 static_assert(offsetof(Projectile, sndCountdown) == 0x13C, "Projectile layout");
-static_assert(offsetof(Projectile, unk148) == 0x148, "Projectile layout");
+static_assert(offsetof(Projectile, aimTargetHandle) == 0x148, "Projectile layout");
 static_assert(offsetof(Projectile, inventoryEntryData) == 0x150, "Projectile layout");
 static_assert(offsetof(Projectile, explosion) == 0x158, "Projectile layout");
 static_assert(offsetof(Projectile, spell) == 0x160, "Projectile layout");
@@ -495,7 +495,7 @@ static_assert(offsetof(Projectile, weaponDamage) == 0x1A0, "Projectile layout");
 static_assert(offsetof(Projectile, alpha) == 0x1A4, "Projectile layout");
 static_assert(offsetof(Projectile, explosionTimer) == 0x1A8, "Projectile layout");
 static_assert(offsetof(Projectile, minesBlinkSlow) == 0x1AC, "Projectile layout");
-static_assert(offsetof(Projectile, unk1B0) == 0x1B0, "Projectile layout");
+static_assert(offsetof(Projectile, spreadAngles) == 0x1B0, "Projectile layout");
 static_assert(offsetof(Projectile, weaponSource) == 0x1B8, "Projectile layout");
 static_assert(offsetof(Projectile, ammoSource) == 0x1C0, "Projectile layout");
 static_assert(offsetof(Projectile, distanceMoved) == 0x1C8, "Projectile layout");

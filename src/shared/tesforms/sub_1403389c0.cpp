@@ -35,7 +35,7 @@ extern "C" bool sub_1403389c0(TESObjectREFR* self /* src: GUESS (low) */, Opaque
         PlayerCamera* cameraState = PlayerCamera_pInstance;  // src: GUESS (medium)
         double value = 0.0;  // src: GUESS (medium)
         if (cameraState->currentState == cameraState->cameraStates[2]) {
-            uint32_t count = cameraState->unkB0;  // src: GUESS (medium)
+            uint32_t count = cameraState->tempReturnStateCount;  // src: GUESS (medium)
             uint32_t idx = 0xFFFFFFFF;  // src: GUESS (medium)
             TESCameraState* target = cameraState->cameraStates[0];  // src: GUESS (medium)
             uint32_t i = 0;  // src: GUESS (high)

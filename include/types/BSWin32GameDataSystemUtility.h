@@ -47,12 +47,12 @@ static_assert(offsetof(BSWin32GameDataSystemUtility, unk438) == 0x438, "BSWin32G
 static_assert(offsetof(BSWin32GameDataSystemUtility, unk440) == 0x440, "BSWin32GameDataSystemUtility layout");
 static_assert(offsetof(BSWin32GameDataSystemUtility, unk448) == 0x448, "BSWin32GameDataSystemUtility layout");
 static_assert(offsetof(BSWin32GameDataSystemUtility, unk450) == 0x450, "BSWin32GameDataSystemUtility layout");
-static_assert(offsetof(BSWin32GameDataSystemUtility, unk454) == 0x454, "BSWin32GameDataSystemUtility layout");
+static_assert(offsetof(BSWin32GameDataSystemUtility, gamePath) == 0x454, "BSWin32GameDataSystemUtility layout");
 static_assert(offsetof(BSWin32GameDataSystemUtility, unk558) == 0x558, "BSWin32GameDataSystemUtility layout");
 static_assert(offsetof(BSWin32GameDataSystemUtility, unk660) == 0x660, "BSWin32GameDataSystemUtility layout");
 static_assert(offsetof(BSWin32GameDataSystemUtility, unk678) == 0x678, "BSWin32GameDataSystemUtility layout");
 static_assert(offsetof(BSWin32GameDataSystemUtility, unk680) == 0x680, "BSWin32GameDataSystemUtility layout");
-static_assert(offsetof(BSWin32GameDataSystemUtility, unk698) == 0x698, "BSWin32GameDataSystemUtility layout");
-static_assert(offsetof(BSWin32GameDataSystemUtility, unk6B0) == 0x6B0, "BSWin32GameDataSystemUtility layout");
-static_assert(offsetof(BSWin32GameDataSystemUtility, unk6B8) == 0x6B8, "BSWin32GameDataSystemUtility layout");
-static_assert(offsetof(BSWin32GameDataSystemUtility, unk6D0) == 0x6D0, "BSWin32GameDataSystemUtility layout");
+static_assert(offsetof(BSWin32GameDataSystemUtility, addedSearchPaths) == 0x698, "BSWin32GameDataSystemUtility layout");
+static_assert(offsetof(BSWin32GameDataSystemUtility, searchPathAddedCallback) == 0x6B0, "BSWin32GameDataSystemUtility layout");
+static_assert(offsetof(BSWin32GameDataSystemUtility, installedDlcIds) == 0x6B8, "BSWin32GameDataSystemUtility layout");
+static_assert(offsetof(BSWin32GameDataSystemUtility, dlcAddedCallback) == 0x6D0, "BSWin32GameDataSystemUtility layout");

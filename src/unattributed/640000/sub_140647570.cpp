@@ -44,7 +44,7 @@ extern "C" void sub_140647570(Struct_140647570_owner* owner /* src: GUESS (low) 
     if (nameStr)
         name = nameStr;
     BSGameDataSystemUtility* root = (BSGameDataSystemUtility*)((void* (*)(char*))sub_1415999d0)((char*)owner);  // src: GUESS (medium) directory root object
-    BSString_Format_c9390(f.buf, "%s%s/%s-%d.%s.manifest", (char*)&root->unk454, subPath, name, index, ext);
+    BSString_Format_c9390(f.buf, "%s%s/%s-%d.%s.manifest", (char*)&root->gamePath, subPath, name, index, ext);
     if (f.sinkStr)
         manifestPath = f.sinkStr;
     BSFixedString_write(outStr, manifestPath);

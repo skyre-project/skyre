@@ -37,22 +37,22 @@ struct BSPathSmootherPOVSearch : public AStarSearch {
     // flat union member was: const BSPathSmootherPOVSearch_vtbl* vtbl;     // classhdr: vtable access
 
     unsigned char _pad_158[0x40];
-    uint32_t unk198;                          // 198  std::uint32_t
+    uint32_t connectedNodeCount;              // 198  std::uint32_t  // src: GUESS (confidence: medium) (cleared before GetNodeConnections, then loop bound over connected nodes)
     unsigned char _pad_19C[0x4];
-    uint8_t unk1A0;                           // 1A0  std::uint8_t
+    uint8_t isOnTaskletThread;                // 1A0  std::uint8_t  // src: GUESS (confidence: medium) (result of IsTaskletThread; the search then yields periodically)
     unsigned char _pad_1A1[0x7];
     PathingRequest* pathingRequest;           // 1A8  (run time: PathingRequest)  // src: GUESS (confidence: medium) +0x1A8 (old: unk1A8)
     void* unk1B0;                             // 1B0
     uint16_t unk1B8;                          // 1B8  std::uint16_t
     unsigned char _pad_1BA[0x6];
-    float unk1C0;                             // 1C0
+    float startPointX;                        // 1C0  // src: GUESS (confidence: high) (x of the point AddStartPOV uses for the start node)
     float unk1C4;                             // 1C4
     float unk1C8;                             // 1C8
     unsigned char _pad_1CC[0x4];
     uint64_t unk1D0;                          // 1D0  std::uint64_t
     uint16_t unk1D8;                          // 1D8  std::uint16_t
     unsigned char _pad_1DA[0x6];
-    float unk1E0;                             // 1E0
+    float goalPointX;                         // 1E0  // src: GUESS (confidence: high) (x of the point AddGoalPOV uses for the goal node)
     float unk1E4;                             // 1E4
     float unk1E8;                             // 1E8
     unsigned char _pad_1EC[0x4];
@@ -62,17 +62,17 @@ struct BSPathSmootherPOVSearch : public AStarSearch {
     void* triangles;                          // 208  // src: FO4_PDB +0x208 (old: unk208)
     Struct_141238fb0* edges;                  // 210  (retail code: Struct_141238fb0)  // src: FO4_PDB +0x210 (old: unk210)
     void* badNodes;                           // 218  // src: FO4_PDB +0x218 (old: unk218)
-    uint64_t unk220;                          // 220  std::uint64_t
-    clib::BSTArray<void> unk228;              // 228  BSTArray<void>
-    uint64_t unk240;                          // 240  std::uint64_t
-    clib::BSTArray<void> unk248;              // 248  BSTArray<void>
-    uint64_t unk260;                          // 260  std::uint64_t
-    clib::BSTArray<void> unk268;              // 268  BSTArray<void>
-    uint64_t unk280;                          // 280  std::uint64_t
+    uint64_t firstSidePovs;                   // 220  std::uint64_t  // src: GUESS (confidence: medium) (corner points of one side of the triangle path, chosen by a side flag)
+    clib::BSTArray<void> firstSidePovArray;   // 228  BSTArray<void>  // src: GUESS (confidence: medium) (array part of the first side list; its size numbers new corner points)
+    uint64_t secondSidePovs;                  // 240  std::uint64_t  // src: GUESS (confidence: medium) (corner points of the other side of the triangle path)
+    clib::BSTArray<void> secondSidePovArray;  // 248  BSTArray<void>  // src: GUESS (confidence: medium) (array part of the second side list; its size numbers new corner points)
+    uint64_t avoidNodePovs;                   // 260  std::uint64_t  // src: GUESS (confidence: medium) (scrap array that the avoid node functions push new points into)
+    clib::BSTArray<void> avoidNodePovArray;   // 268  BSTArray<void>  // src: GUESS (confidence: medium) (entries tested as avoid spheres by the segment and edge checks)
+    uint64_t startEdgePovs;                   // 280  std::uint64_t  // src: GUESS (confidence: medium) (list filled for the start side in AddGoalPOVsForGoalsOnNavMeshEdge)
     clib::BSTArray<void> unk288;              // 288  BSTArray<void>
-    uint64_t unk2A0;                          // 2A0  std::uint64_t
+    uint64_t goalEdgePovs;                    // 2A0  std::uint64_t  // src: GUESS (confidence: medium) (list filled for the goal side in AddGoalPOVsForGoalsOnNavMeshEdge)
     clib::BSTArray<void> unk2A8;              // 2A8  BSTArray<void>
-    uint64_t unk2C0;                          // 2C0  std::uint64_t
+    uint64_t avoidNodeExitPovs;               // 2C0  std::uint64_t  // src: GUESS (confidence: medium) (points pushed out to an avoid circle when start or goal lies inside it)
     uint64_t unk2C8;                          // 2C8  std::uint64_t
     uint32_t unk2D0;                          // 2D0  std::uint32_t
     unsigned char _pad_2D4[0x4];
@@ -80,7 +80,7 @@ struct BSPathSmootherPOVSearch : public AStarSearch {
     unsigned char _pad_2DC[0x4];
     void* startPov;                           // 2E0  // src: FO4_PDB (confidence: high) BSPathSmootherPOVSearch::pStartPov (old: unk2E0)
     void* goalPov;                            // 2E8  // src: FO4_PDB (confidence: high) BSPathSmootherPOVSearch::pGoalPov (old: unk2E8)
-    void* unk2F0;                             // 2F0
+    void* observer;                           // 2F0  // src: GUESS (confidence: high) (BSPathSmootherObserver told about visited nodes and arcs)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void* Construct(uint64_t callback /* src: GUESS (medium) */, uint64_t arg2 /* src: GUESS (medium) */, uint64_t arg3 /* src: GUESS (medium) */, uint64_t arg4 /* src: GUESS (medium) */, uint64_t arg5 /* src: GUESS (medium) */, uint64_t arg6 /* src: GUESS (medium) */, uint64_t arg7 /* src: GUESS (medium) */);           // sub_141237f50
@@ -107,20 +107,20 @@ struct BSPathSmootherPOVSearch : public AStarSearch {
 
 static_assert(sizeof(BSPathSmootherPOVSearch) == 0x2F8, "BSPathSmootherPOVSearch layout");
 static_assert(offsetof(BSPathSmootherPOVSearch, nodeHeap) == 0x08, "BSPathSmootherPOVSearch layout");
-static_assert(offsetof(BSPathSmootherPOVSearch, unk10) == 0x10, "BSPathSmootherPOVSearch layout");
-static_assert(offsetof(BSPathSmootherPOVSearch, unk18) == 0x18, "BSPathSmootherPOVSearch layout");
-static_assert(offsetof(BSPathSmootherPOVSearch, unk20) == 0x20, "BSPathSmootherPOVSearch layout");
-static_assert(offsetof(BSPathSmootherPOVSearch, unk28) == 0x28, "BSPathSmootherPOVSearch layout");
-static_assert(offsetof(BSPathSmootherPOVSearch, unk30) == 0x30, "BSPathSmootherPOVSearch layout");
-static_assert(offsetof(BSPathSmootherPOVSearch, unk38) == 0x38, "BSPathSmootherPOVSearch layout");
+static_assert(offsetof(BSPathSmootherPOVSearch, nodePageTailLink) == 0x10, "BSPathSmootherPOVSearch layout");
+static_assert(offsetof(BSPathSmootherPOVSearch, currentNodePage) == 0x18, "BSPathSmootherPOVSearch layout");
+static_assert(offsetof(BSPathSmootherPOVSearch, freeNodePages) == 0x20, "BSPathSmootherPOVSearch layout");
+static_assert(offsetof(BSPathSmootherPOVSearch, nextNodeSlot) == 0x28, "BSPathSmootherPOVSearch layout");
+static_assert(offsetof(BSPathSmootherPOVSearch, oldestNodeSlot) == 0x30, "BSPathSmootherPOVSearch layout");
+static_assert(offsetof(BSPathSmootherPOVSearch, allocatedNodeCount) == 0x38, "BSPathSmootherPOVSearch layout");
 static_assert(offsetof(BSPathSmootherPOVSearch, unk40) == 0x40, "BSPathSmootherPOVSearch layout");
 static_assert(offsetof(BSPathSmootherPOVSearch, nodeMapCapacity) == 0x4C, "BSPathSmootherPOVSearch layout");
 static_assert(offsetof(BSPathSmootherPOVSearch, nodeMapFree) == 0x50, "BSPathSmootherPOVSearch layout");
-static_assert(offsetof(BSPathSmootherPOVSearch, unk54) == 0x54, "BSPathSmootherPOVSearch layout");
+static_assert(offsetof(BSPathSmootherPOVSearch, nodeMapGood) == 0x54, "BSPathSmootherPOVSearch layout");
 static_assert(offsetof(BSPathSmootherPOVSearch, nodeMapSentinel) == 0x58, "BSPathSmootherPOVSearch layout");
 static_assert(offsetof(BSPathSmootherPOVSearch, nodeMapEntries) == 0x68, "BSPathSmootherPOVSearch layout");
 static_assert(offsetof(BSPathSmootherPOVSearch, searchQueueMaxFitness) == 0x70, "BSPathSmootherPOVSearch layout");
-static_assert(offsetof(BSPathSmootherPOVSearch, unk78) == 0x78, "BSPathSmootherPOVSearch layout");
+static_assert(offsetof(BSPathSmootherPOVSearch, openNodeBuckets) == 0x78, "BSPathSmootherPOVSearch layout");
 static_assert(offsetof(BSPathSmootherPOVSearch, unk110) == 0x110, "BSPathSmootherPOVSearch layout");
 static_assert(offsetof(BSPathSmootherPOVSearch, bestNodeSoFar) == 0x118, "BSPathSmootherPOVSearch layout");
 static_assert(offsetof(BSPathSmootherPOVSearch, lastSearchedNode) == 0x120, "BSPathSmootherPOVSearch layout");
@@ -129,18 +129,18 @@ static_assert(offsetof(BSPathSmootherPOVSearch, connectedNodesCapacity) == 0x130
 static_assert(offsetof(BSPathSmootherPOVSearch, connectedNodesData) == 0x138, "BSPathSmootherPOVSearch layout");
 static_assert(offsetof(BSPathSmootherPOVSearch, connectedNodesSize) == 0x140, "BSPathSmootherPOVSearch layout");
 static_assert(offsetof(BSPathSmootherPOVSearch, isRunningInTasklet) == 0x148, "BSPathSmootherPOVSearch layout");
-static_assert(offsetof(BSPathSmootherPOVSearch, unk150) == 0x150, "BSPathSmootherPOVSearch layout");
-static_assert(offsetof(BSPathSmootherPOVSearch, unk198) == 0x198, "BSPathSmootherPOVSearch layout");
-static_assert(offsetof(BSPathSmootherPOVSearch, unk1A0) == 0x1A0, "BSPathSmootherPOVSearch layout");
+static_assert(offsetof(BSPathSmootherPOVSearch, connectedNodesCount) == 0x150, "BSPathSmootherPOVSearch layout");
+static_assert(offsetof(BSPathSmootherPOVSearch, connectedNodeCount) == 0x198, "BSPathSmootherPOVSearch layout");
+static_assert(offsetof(BSPathSmootherPOVSearch, isOnTaskletThread) == 0x1A0, "BSPathSmootherPOVSearch layout");
 static_assert(offsetof(BSPathSmootherPOVSearch, pathingRequest) == 0x1A8, "BSPathSmootherPOVSearch layout");
 static_assert(offsetof(BSPathSmootherPOVSearch, unk1B0) == 0x1B0, "BSPathSmootherPOVSearch layout");
 static_assert(offsetof(BSPathSmootherPOVSearch, unk1B8) == 0x1B8, "BSPathSmootherPOVSearch layout");
-static_assert(offsetof(BSPathSmootherPOVSearch, unk1C0) == 0x1C0, "BSPathSmootherPOVSearch layout");
+static_assert(offsetof(BSPathSmootherPOVSearch, startPointX) == 0x1C0, "BSPathSmootherPOVSearch layout");
 static_assert(offsetof(BSPathSmootherPOVSearch, unk1C4) == 0x1C4, "BSPathSmootherPOVSearch layout");
 static_assert(offsetof(BSPathSmootherPOVSearch, unk1C8) == 0x1C8, "BSPathSmootherPOVSearch layout");
 static_assert(offsetof(BSPathSmootherPOVSearch, unk1D0) == 0x1D0, "BSPathSmootherPOVSearch layout");
 static_assert(offsetof(BSPathSmootherPOVSearch, unk1D8) == 0x1D8, "BSPathSmootherPOVSearch layout");
-static_assert(offsetof(BSPathSmootherPOVSearch, unk1E0) == 0x1E0, "BSPathSmootherPOVSearch layout");
+static_assert(offsetof(BSPathSmootherPOVSearch, goalPointX) == 0x1E0, "BSPathSmootherPOVSearch layout");
 static_assert(offsetof(BSPathSmootherPOVSearch, unk1E4) == 0x1E4, "BSPathSmootherPOVSearch layout");
 static_assert(offsetof(BSPathSmootherPOVSearch, unk1E8) == 0x1E8, "BSPathSmootherPOVSearch layout");
 static_assert(offsetof(BSPathSmootherPOVSearch, pathSmootherRayCast) == 0x1F0, "BSPathSmootherPOVSearch layout");
@@ -149,20 +149,20 @@ static_assert(offsetof(BSPathSmootherPOVSearch, groundPathPathingNodeGenerator) 
 static_assert(offsetof(BSPathSmootherPOVSearch, triangles) == 0x208, "BSPathSmootherPOVSearch layout");
 static_assert(offsetof(BSPathSmootherPOVSearch, edges) == 0x210, "BSPathSmootherPOVSearch layout");
 static_assert(offsetof(BSPathSmootherPOVSearch, badNodes) == 0x218, "BSPathSmootherPOVSearch layout");
-static_assert(offsetof(BSPathSmootherPOVSearch, unk220) == 0x220, "BSPathSmootherPOVSearch layout");
-static_assert(offsetof(BSPathSmootherPOVSearch, unk228) == 0x228, "BSPathSmootherPOVSearch layout");
-static_assert(offsetof(BSPathSmootherPOVSearch, unk240) == 0x240, "BSPathSmootherPOVSearch layout");
-static_assert(offsetof(BSPathSmootherPOVSearch, unk248) == 0x248, "BSPathSmootherPOVSearch layout");
-static_assert(offsetof(BSPathSmootherPOVSearch, unk260) == 0x260, "BSPathSmootherPOVSearch layout");
-static_assert(offsetof(BSPathSmootherPOVSearch, unk268) == 0x268, "BSPathSmootherPOVSearch layout");
-static_assert(offsetof(BSPathSmootherPOVSearch, unk280) == 0x280, "BSPathSmootherPOVSearch layout");
+static_assert(offsetof(BSPathSmootherPOVSearch, firstSidePovs) == 0x220, "BSPathSmootherPOVSearch layout");
+static_assert(offsetof(BSPathSmootherPOVSearch, firstSidePovArray) == 0x228, "BSPathSmootherPOVSearch layout");
+static_assert(offsetof(BSPathSmootherPOVSearch, secondSidePovs) == 0x240, "BSPathSmootherPOVSearch layout");
+static_assert(offsetof(BSPathSmootherPOVSearch, secondSidePovArray) == 0x248, "BSPathSmootherPOVSearch layout");
+static_assert(offsetof(BSPathSmootherPOVSearch, avoidNodePovs) == 0x260, "BSPathSmootherPOVSearch layout");
+static_assert(offsetof(BSPathSmootherPOVSearch, avoidNodePovArray) == 0x268, "BSPathSmootherPOVSearch layout");
+static_assert(offsetof(BSPathSmootherPOVSearch, startEdgePovs) == 0x280, "BSPathSmootherPOVSearch layout");
 static_assert(offsetof(BSPathSmootherPOVSearch, unk288) == 0x288, "BSPathSmootherPOVSearch layout");
-static_assert(offsetof(BSPathSmootherPOVSearch, unk2A0) == 0x2A0, "BSPathSmootherPOVSearch layout");
+static_assert(offsetof(BSPathSmootherPOVSearch, goalEdgePovs) == 0x2A0, "BSPathSmootherPOVSearch layout");
 static_assert(offsetof(BSPathSmootherPOVSearch, unk2A8) == 0x2A8, "BSPathSmootherPOVSearch layout");
-static_assert(offsetof(BSPathSmootherPOVSearch, unk2C0) == 0x2C0, "BSPathSmootherPOVSearch layout");
+static_assert(offsetof(BSPathSmootherPOVSearch, avoidNodeExitPovs) == 0x2C0, "BSPathSmootherPOVSearch layout");
 static_assert(offsetof(BSPathSmootherPOVSearch, unk2C8) == 0x2C8, "BSPathSmootherPOVSearch layout");
 static_assert(offsetof(BSPathSmootherPOVSearch, unk2D0) == 0x2D0, "BSPathSmootherPOVSearch layout");
 static_assert(offsetof(BSPathSmootherPOVSearch, unk2D8) == 0x2D8, "BSPathSmootherPOVSearch layout");
 static_assert(offsetof(BSPathSmootherPOVSearch, startPov) == 0x2E0, "BSPathSmootherPOVSearch layout");
 static_assert(offsetof(BSPathSmootherPOVSearch, goalPov) == 0x2E8, "BSPathSmootherPOVSearch layout");
-static_assert(offsetof(BSPathSmootherPOVSearch, unk2F0) == 0x2F0, "BSPathSmootherPOVSearch layout");
+static_assert(offsetof(BSPathSmootherPOVSearch, observer) == 0x2F0, "BSPathSmootherPOVSearch layout");

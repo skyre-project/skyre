@@ -83,7 +83,7 @@ extern "C" char* sub_14060ffb0(Struct_14060ffb0_singleton* singleton /* src: GUE
         sub_140ce8350(&singleton->unk78, 0);  // src: GUESS (low)
         BSWin32SystemUtility_func();
         BSGameDataSystemUtility* target = sub_1415999d0();  // src: GUESS (low) object whose +0x6D0 slot is patched
-        *(void**)&target->unk6D0 = (void*)sub_140610950;
+        *(void**)&target->dlcAddedCallback = (void*)sub_140610950;
         return (char*)singleton;  // src: GUESS (low)
     } catch (...) {
         throw;

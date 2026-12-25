@@ -86,5 +86,5 @@ static_assert(offsetof(BSImagespaceShaderApplyReflections, psConstantNames) == 0
 static_assert(offsetof(BSImagespaceShaderApplyReflections, samplerNames) == 0x168, "BSImagespaceShaderApplyReflections layout");
 static_assert(offsetof(BSImagespaceShaderApplyReflections, uavNames) == 0x180, "BSImagespaceShaderApplyReflections layout");
 static_assert(offsetof(BSImagespaceShaderApplyReflections, computeShader) == 0x198, "BSImagespaceShaderApplyReflections layout");
-static_assert(offsetof(BSImagespaceShaderApplyReflections, unk1A0) == 0x1A0, "BSImagespaceShaderApplyReflections layout");
+static_assert(offsetof(BSImagespaceShaderApplyReflections, skipsGeometrySetup) == 0x1A0, "BSImagespaceShaderApplyReflections layout");
 static_assert(offsetof(BSImagespaceShaderApplyReflections, isComputeShader) == 0x1A1, "BSImagespaceShaderApplyReflections layout");

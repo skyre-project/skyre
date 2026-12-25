@@ -177,7 +177,7 @@ static_assert(offsetof(LocalObj, f4) == 4 && offsetof(LocalObj, f10) == 0x10 && 
 extern "C" void sub_141073a30(bhkRagdollController* ragdollController) {
     TagScope tag(0x36);
 
-    NiNode* unk68 = (NiNode*)ragdollController->unk68;
+    NiNode* unk68 = (NiNode*)ragdollController->rootNode;
     if (!unk68)
         return;
 
@@ -216,7 +216,7 @@ extern "C" void sub_141073a30(bhkRagdollController* ragdollController) {
     dummyC8 = &loc;
     bhkRagdollController_CollectBoneNodes((char*)ragdollController, ragdollInstance, &q1, &dummyC8, &q2);
 
-    Struct_141073a30_v7* boneNodes = (Struct_141073a30_v7*)&ragdollController->unkA0[0];
+    Struct_141073a30_v7* boneNodes = (Struct_141073a30_v7*)&ragdollController->boneNodes[0];
     unsigned unk08 = boneNodes->unk08;
     unsigned v9 = boneNodes->unk10 + q2.count;
     if (v9 > unk08) {
@@ -263,7 +263,7 @@ extern "C" void sub_141073a30(bhkRagdollController* ragdollController) {
     }
 
     bhkRagdollController* curRagdollController = ragdollController;
-    if (!((Struct_141073a30_unk358*)ragdollController->unk358)->unk18) {
+    if (!((Struct_141073a30_unk358*)ragdollController->shareData)->unk18) {
         hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkMemoryAllocator* heap = tls->heap;
         hkaSkeleton* skel = (hkaSkeleton*)heap->blockAlloc(0x78);
@@ -288,10 +288,10 @@ extern "C" void sub_141073a30(bhkRagdollController* ragdollController) {
         skel->localFrames.data = nullptr;
         skel->localFrames.size = 0;
         skel->localFrames.capacityAndFlags = 0x80000000;
-        ((Struct_141073a30_unk358*)ragdollController->unk358)->unk18 = (char*)skel;
+        ((Struct_141073a30_unk358*)ragdollController->shareData)->unk18 = (char*)skel;
 
         int count = q1.count;
-        Struct_140aa0150* unk18 = (Struct_140aa0150*)((Struct_141073a30_unk358*)ragdollController->unk358)->unk18;
+        Struct_140aa0150* unk18 = (Struct_140aa0150*)((Struct_141073a30_unk358*)ragdollController->shareData)->unk18;
         int poseCapacity = unk18->unk34 & 0x3FFFFFFF;
         if (poseCapacity < count) {
             int v22 = 2 * poseCapacity;
@@ -326,7 +326,7 @@ extern "C" void sub_141073a30(bhkRagdollController* ragdollController) {
         unk18->unk30 = count;
 
         curRagdollController = ragdollController;
-        Struct_141073a30_v31* v31 = (Struct_141073a30_v31*)((Struct_141073a30_unk358*)ragdollController->unk358)->unk18;
+        Struct_141073a30_v31* v31 = (Struct_141073a30_v31*)((Struct_141073a30_unk358*)ragdollController->shareData)->unk18;
         int v32 = v31->unk24 & 0x3FFFFFFF;
         if (v32 < count) {
             int v33 = 2 * v32;
@@ -335,7 +335,7 @@ extern "C" void sub_141073a30(bhkRagdollController* ragdollController) {
         }
         v31->unk20 = count;
 
-        Struct_141073a30_v31* v35 = (Struct_141073a30_v31*)((Struct_141073a30_unk358*)ragdollController->unk358)->unk18;
+        Struct_141073a30_v31* v35 = (Struct_141073a30_v31*)((Struct_141073a30_unk358*)ragdollController->shareData)->unk18;
         int v36 = v35->unk44 & 0x3FFFFFFF;
         if (v36 < count) {
             int v37 = 2 * v36;
@@ -372,16 +372,16 @@ extern "C" void sub_141073a30(bhkRagdollController* ragdollController) {
             int innerIndex = 0;
             do {
                 long long v44 = 0x10LL * innerIndex;
-                u64* v45 = (u64*)(*(char**)(((Struct_141073a30_unk358*)curRagdollController->unk358)->unk18 + 0x28) + v44);
+                u64* v45 = (u64*)(*(char**)(((Struct_141073a30_unk358*)curRagdollController->shareData)->unk18 + 0x28) + v44);
                 Opaque_141073a30_v46* v46 = (Opaque_141073a30_v46*)hkString_strDup_a5e80(((Struct_141073a30_v41*)offset)->unk30);
                 hkStringPtr_ctor_a77f0(v45, (u64)v46, 0);
                 curRagdollController = ragdollController;
-                *(char*)(*(char**)(((Struct_141073a30_unk358*)ragdollController->unk358)->unk18 + 0x28) + v44 + 8) = 1;
-                __m128* v49 = (__m128*)(*(char**)(((Struct_141073a30_unk358*)ragdollController->unk358)->unk18 + 0x38) + 0x30LL * innerIndex);
+                *(char*)(*(char**)(((Struct_141073a30_unk358*)ragdollController->shareData)->unk18 + 0x28) + v44 + 8) = 1;
+                __m128* v49 = (__m128*)(*(char**)(((Struct_141073a30_unk358*)ragdollController->shareData)->unk18 + 0x38) + 0x30LL * innerIndex);
                 _mm_storeu_ps((float*)&v49[0], _mm_loadu_ps((const float*)(offset + 0x00)));
                 _mm_storeu_ps((float*)&v49[1], _mm_loadu_ps((const float*)(offset + 0x10)));
                 _mm_storeu_ps((float*)&v49[2], _mm_loadu_ps((const float*)(offset + 0x20)));
-                *(uint16_t*)(*(char**)(((Struct_141073a30_unk358*)ragdollController->unk358)->unk18 + 0x18) + 2LL * innerIndex) = ((Struct_141073a30_v41*)offset)->unk38;
+                *(uint16_t*)(*(char**)(((Struct_141073a30_unk358*)ragdollController->shareData)->unk18 + 0x18) + 2LL * innerIndex) = ((Struct_141073a30_v41*)offset)->unk38;
                 offset += 0x40;
                 u64* v50 = (u64*)(reloadedHead + 0x800);
                 if (offset >= (u64)v50) {
@@ -398,7 +398,7 @@ extern "C" void sub_141073a30(bhkRagdollController* ragdollController) {
     hkMemoryAllocator* heap2 = tls2->heap;
     Struct_14106fbe0* v52 = (Struct_14106fbe0*)heap2->blockAlloc(0x50);
     if (v52) {
-        v52->unk00 = ((Struct_141073a30_unk358*)curRagdollController->unk358)->unk18;
+        v52->unk00 = ((Struct_141073a30_unk358*)curRagdollController->shareData)->unk18;
         v52->unk08 = 0;
         v52->unk10 = 0;
         v52->unk14 = 0x80000000;
@@ -468,17 +468,17 @@ extern "C" void sub_141073a30(bhkRagdollController* ragdollController) {
         v52->unk48 = unk00;
     }
 
-    *(char**)&ragdollController->unk78 = (char*)v52;
+    *(char**)&ragdollController->animationPose = (char*)v52;
     hkaPose_setToReferencePose(v52);
 
-    int v73 = *(int*)(((Struct_141073a30_unk358*)ragdollController->unk358)->unk18 + 0x30);
-    int v74 = (int)ragdollController->unk94 & 0x3FFFFFFF;
+    int v73 = *(int*)(((Struct_141073a30_unk358*)ragdollController->shareData)->unk18 + 0x30);
+    int v74 = (int)ragdollController->boneTransformCapacity & 0x3FFFFFFF;
     if (v74 < v73) {
         int v75 = 2 * v74;
         int v76 = v73 < v75 ? v75 : v73;
-        hkArrayUtil_reserve(&hkContainerHeapAllocator_s_alloc, (ArrData*)&ragdollController->unk88, v76, 0x30);
+        hkArrayUtil_reserve(&hkContainerHeapAllocator_s_alloc, (ArrData*)&ragdollController->boneTransforms, v76, 0x30);
     }
-    ragdollController->unk90 = v73;
+    ragdollController->boneTransformCount = v73;
 
     bhkRagdollController_ClearAndFreeEntries((char*)&loc);
 

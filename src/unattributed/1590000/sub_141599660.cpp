@@ -15,7 +15,7 @@ extern "C" void sub_141599660(Struct_141599660_self* self) {
     if (self->unk108) {
         BSGameDataSystemUtility* mgr = sub_1415999d0();  // src: GUESS (low) (singleton-like object returned by sub_1415999d0)
         // Invoke the stored callback once with the subobject at +0x6b8, then clear it.
-        (((void (*)(void*))self->unk108))(&mgr->unk6B8);
+        (((void (*)(void*))self->unk108))(&mgr->installedDlcIds);
         self->unk108 = 0;
     }
 }

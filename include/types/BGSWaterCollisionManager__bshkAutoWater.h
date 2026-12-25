@@ -83,6 +83,6 @@ static_assert(offsetof(BGSWaterCollisionManager__bshkAutoWater, orderDirty) == 0
 // inherit.py: base BGSWaterCollisionManager__BGSWaterUpdateI at 0x130 (was offsetof(BGSWaterCollisionManager__bshkAutoWater, __vftable_BGSWaterCollisionManager__BGSWaterUpdateI_); `inherit.py verify` checks it)
 static_assert(offsetof(BGSWaterCollisionManager__bshkAutoWater, unk08) == 0x138, "BGSWaterCollisionManager__bshkAutoWater layout");
 static_assert(offsetof(BGSWaterCollisionManager__bshkAutoWater, unk10) == 0x140, "BGSWaterCollisionManager__bshkAutoWater layout");
-static_assert(offsetof(BGSWaterCollisionManager__bshkAutoWater, unk28) == 0x158, "BGSWaterCollisionManager__bshkAutoWater layout");
-static_assert(offsetof(BGSWaterCollisionManager__bshkAutoWater, unk30) == 0x160, "BGSWaterCollisionManager__bshkAutoWater layout");
+static_assert(offsetof(BGSWaterCollisionManager__bshkAutoWater, next) == 0x158, "BGSWaterCollisionManager__bshkAutoWater layout");
+static_assert(offsetof(BGSWaterCollisionManager__bshkAutoWater, waterType) == 0x160, "BGSWaterCollisionManager__bshkAutoWater layout");
 static_assert(offsetof(BGSWaterCollisionManager__bshkAutoWater, unk38) == 0x168, "BGSWaterCollisionManager__bshkAutoWater layout");

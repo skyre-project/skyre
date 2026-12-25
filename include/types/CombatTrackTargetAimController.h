@@ -70,7 +70,7 @@ static_assert(offsetof(CombatTrackTargetAimController, targetHandle) == 0x30, "C
 static_assert(offsetof(CombatTrackTargetAimController, priority) == 0x34, "CombatTrackTargetAimController layout");
 static_assert(offsetof(CombatTrackTargetAimController, currentPriority) == 0x38, "CombatTrackTargetAimController layout");
 static_assert(offsetof(CombatTrackTargetAimController, ownerID) == 0x3C, "CombatTrackTargetAimController layout");
-static_assert(offsetof(CombatTrackTargetAimController, unk40) == 0x40, "CombatTrackTargetAimController layout");
+static_assert(offsetof(CombatTrackTargetAimController, lastUpdateTime) == 0x40, "CombatTrackTargetAimController layout");
 static_assert(offsetof(CombatTrackTargetAimController, combatAimTrackTargetUpdateTime) == 0x44, "CombatTrackTargetAimController layout");
 static_assert(offsetof(CombatTrackTargetAimController, maxDistance) == 0x48, "CombatTrackTargetAimController layout");
 static_assert(offsetof(CombatTrackTargetAimController, trackLastSeen) == 0x4C, "CombatTrackTargetAimController layout");

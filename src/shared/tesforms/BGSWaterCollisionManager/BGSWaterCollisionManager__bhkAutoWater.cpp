@@ -180,8 +180,8 @@ BGSWaterCollisionManager__bhkAutoWater* BGSWaterCollisionManager__bhkAutoWater::
     waterUpdate->unk08 = 0;
     BSTArrayHeapAllocator_ctor(&waterUpdate->unk10);
     BSTArrayBase_ctor(&waterUpdate->unk10.size);
-    *(void**)&waterUpdate->unk28 = 0;
-    waterUpdate->unk30 = 0;
+    *(void**)&waterUpdate->next = 0;
+    waterUpdate->waterType = 0;
     waterUpdate->unk38 = 0;
 
     char* listHead = BGSWaterCollisionManager_BGSWaterUpdateI_pHead;  // src: GUESS (high)
@@ -198,7 +198,7 @@ BGSWaterCollisionManager__bhkAutoWater* BGSWaterCollisionManager__bhkAutoWater::
         }
     }
     if (!alreadyLinked) {
-        *(char**)&waterUpdate->unk28 = listHead;
+        *(char**)&waterUpdate->next = listHead;
         BGSWaterCollisionManager_BGSWaterUpdateI_pHead = (char*)waterUpdate;
     }
 

@@ -25,7 +25,7 @@ BSImagespaceShaderISSnowSSS* BSImagespaceShaderISSnowSSS::Construct() {
     imagespace::Add(imagespace::PixelConstantNames(this), "g_SSSDarkColor");
     imagespace::Add(imagespace::PixelConstantNames(this), "g_SSSParameters");
     imagespace::Add(imagespace::SamplerNames(this), kSamplers);
-    this->unk1A0 = true;
+    this->skipsGeometrySetup = true;
     this->isComputeShader = false;
     this->BSImagespaceShader::LoadShaders();
     return this;

@@ -61,9 +61,9 @@ extern "C" __int64 sub_1409aea20(Struct_1409aea20_self* self /* src: GUESS (low)
     if (found && target) {
         TagScope tagGuard(0x14);  // holds TLS tag 0x14 for the dispatch (src: GUESS (low))
         result = sub_1409b2430(target, ctx);
-        if (!target->unk28.size) {
-            result = target->unk40.capacity;
-            if ((unsigned int)result == target->unk40.free)
+        if (!target->pendingLatentReturns.size) {
+            result = target->registeredHandles.capacity;
+            if ((unsigned int)result == target->registeredHandles.free)
                 result = BSTHashMap_erase(&self->unk20, (BSAnimationGraphEvent*)key);
         }
     }

@@ -202,7 +202,7 @@ void BSDirectAtModifierInterface::GetTargetInfoImpl(void** actorRef /* src: GUES
             outPoint[3] = 0.0f;
             return;
         }
-        unsigned linkedHandle = g_pPlayer->unk9CC;  // src: GUESS (low) -- handle of linked ref
+        unsigned linkedHandle = g_pPlayer->lockedTargetHandle;  // src: GUESS (low) -- handle of linked ref
         TESObjectREFR* linkedRef = 0;  // src: GUESS (low)
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&linkedHandle, (char**)&linkedRef);
         TESObjectREFR* refNode = linkedRef;  // src: GUESS (medium)

@@ -185,10 +185,10 @@ BSBoneMap* BSBoneMap::Create(void* arg /* src: GUESS (low) */) {
     if (obj) {
         obj->Construct_140ef9aa0(BSBoneMap_TagS);  // this: GUESS (low)
         (*(const BSBoneMap_vtbl**)(obj)) = (const BSBoneMap_vtbl*)BSBoneMap_vftable;
-        *(unsigned long long*)&obj->unk24 = 0;
-        obj->unk2C = 0;
-        obj->unk30 = BSTScatterTableKernel_QTerminatorAddr_deadbeef_18;
-        obj->unk40 = 0;
+        *(unsigned long long*)&obj->capacity = 0;
+        obj->lastFreeIndex = 0;
+        obj->sentinel = BSTScatterTableKernel_QTerminatorAddr_deadbeef_18;
+        obj->entries = 0;
     } else {
         obj = 0;
     }
@@ -204,7 +204,7 @@ bool BSBoneMap::IsEqual(BSBoneMap* other /* src: GUESS (high) */) {
     SKD_FN(140ff37f0);
     if (!this->NiExtraData::IsEqual(other))
         return false;
-    Entry* entries = (Entry*)this->unk40;  // src: GUESS (medium) hash bucket array
+    Entry* entries = (Entry*)this->entries;  // src: GUESS (medium) hash bucket array
     bool match = false;  // src: GUESS (medium) result of the last key lookup
     Entry* end = 0;  // src: GUESS (medium) one past the last bucket
     Entry* it = 0;  // src: GUESS (medium) current bucket cursor
@@ -212,22 +212,22 @@ bool BSBoneMap::IsEqual(BSBoneMap* other /* src: GUESS (high) */) {
     unsigned go = 1;  // src: GUESS (low) loop continue flag
     if (entries) {
         it = entries;
-        limit = entries + this->unk24;
+        limit = entries + this->capacity;
         while (it < limit) {
             if (it->next)
                 break;
             ++it;
         }
-        end = entries + this->unk24;
+        end = entries + this->capacity;
     }
     while (it != end && go == 1) {
         u64 value = it->value;  // src: GUESS (medium) entry value
         unsigned hash;  // src: GUESS (medium) hash of the key
         BSCRC32_CRC_8Bytes(&hash, it->key);
         match = false;
-        Entry* oe = (Entry*)other->unk40;  // src: GUESS (medium) other map's bucket array
+        Entry* oe = (Entry*)other->entries;  // src: GUESS (medium) other map's bucket array
         if (oe) {
-            Entry* e = oe + ((unsigned long long)(other->unk24 - 1) & (unsigned long long)hash);  // src: GUESS (medium) probe position
+            Entry* e = oe + ((unsigned long long)(other->capacity - 1) & (unsigned long long)hash);  // src: GUESS (medium) probe position
             if (e->next) {
                 for (;;) {
                     if (e->key == it->key) {
@@ -236,7 +236,7 @@ bool BSBoneMap::IsEqual(BSBoneMap* other /* src: GUESS (high) */) {
                         break;
                     }
                     e = e->next;
-                    if (e == (Entry*)other->unk30)
+                    if (e == (Entry*)other->sentinel)
                         break;
                 }
             }
@@ -256,10 +256,10 @@ BSBoneMap* BSBoneMap::Construct_140ff39b0() {
     // base init first, then vptr, then zero the fields
     NiExtraData_ctor_f9aa0(reinterpret_cast<char*>(this), BSBoneMap_TagS);
     (*(void**)this) = BSBoneMap_vftable;
-    this->unk30 = BSTScatterTableKernel_QTerminatorAddr_deadbeef_18;  // inside _pad_30, not a named member
-    *(uint64_t*)&this->unk24 = 0;  // 8-byte store covers unk24 and unk28
-    this->unk2C = 0;
-    this->unk40 = nullptr;
+    this->sentinel = BSTScatterTableKernel_QTerminatorAddr_deadbeef_18;  // inside _pad_30, not a named member
+    *(uint64_t*)&this->capacity = 0;  // 8-byte store covers capacity and freeCount
+    this->lastFreeIndex = 0;
+    this->entries = nullptr;
     return this;
 }
 
@@ -289,10 +289,10 @@ BSBoneMap* BSBoneMap::Construct_140ff3a00(BSBoneMap* a2) {
 void** BSBoneMap::Destruct() {
     SKD_FN(140ff3a80);
     *(char**)this = BSBoneMap_vftable;
-    Struct_140ff3a80_entry* entry = (Struct_140ff3a80_entry*)this->unk40;  // src: GUESS (medium) entry table base
+    Struct_140ff3a80_entry* entry = (Struct_140ff3a80_entry*)this->entries;  // src: GUESS (medium) entry table base
     uint32_t remaining;  // src: GUESS (medium) entry count being walked
     if (entry) {
-        remaining = this->unk24;
+        remaining = this->capacity;
         if (remaining) {
             do {
                 --remaining;
@@ -305,14 +305,14 @@ void** BSBoneMap::Destruct() {
                 }
                 ++entry;
             } while (remaining);
-            remaining = this->unk24;
+            remaining = this->capacity;
         }
     } else {
-        this->unk24 = 0;
+        this->capacity = 0;
         remaining = 0;
     }
-    this->unk28 = remaining;
-    this->unk2C = remaining;
+    this->freeCount = remaining;
+    this->lastFreeIndex = remaining;
     // ReleaseSlotArray on the sub-object at +0x20
     sub_140f00830(((Struct_140ff3a80_this*)this)->unk20);
     // tail-call NiExtraData::~NiExtraData (base dtor)
@@ -325,10 +325,10 @@ BSBoneMap* BSBoneMap::DeletingDtor(char flags /* src: GUESS (high) */) {
     SKD_FN(140ff3f80);
     (*(void**)this) = BSBoneMap_vftable;
     // entry walks an array of 0x18-byte records; each holds a pointer at +0x10
-    Struct_140ff3a80_entry* entry = (Struct_140ff3a80_entry*)this->unk40;  // src: GUESS (medium)
+    Struct_140ff3a80_entry* entry = (Struct_140ff3a80_entry*)this->entries;  // src: GUESS (medium)
     uint32_t count;  // src: GUESS (medium)
     if (entry) {
-        count = this->unk24;
+        count = this->capacity;
         if (count) {
             do {
                 --count;
@@ -339,14 +339,14 @@ BSBoneMap* BSBoneMap::DeletingDtor(char flags /* src: GUESS (high) */) {
                 }
                 ++entry;
             } while (count);
-            count = this->unk24;
+            count = this->capacity;
         }
     } else {
-        this->unk24 = 0;
+        this->capacity = 0;
         count = 0;
     }
-    this->unk28 = count;
-    this->unk2C = count;
+    this->freeCount = count;
+    this->lastFreeIndex = count;
     sub_140f00830(((Struct_140ff3a80_this*)this)->unk20);
     this->Destruct_140ef9b00();
     // flag bit 0 set: this is the deleting variant, so free the object (size 0x48)
@@ -360,7 +360,7 @@ BSBoneMap* BSBoneMap::DeletingDtor(char flags /* src: GUESS (high) */) {
 long long BSBoneMap::RefreshMap(void* tree) {
     SKD_FN(140ff3c70);
     auto* bones = (clib::BSTScatterTable*)this->_pad_18;
-    static_assert(offsetof(BSBoneMap, unk24) == offsetof(BSBoneMap, _pad_18) + offsetof(clib::BSTScatterTable, capacity), "bone map layout");
+    static_assert(offsetof(BSBoneMap, capacity) == offsetof(BSBoneMap, _pad_18) + offsetof(clib::BSTScatterTable, capacity), "bone map layout");
     Clear(bones);
     AddBoneFunctor addBone = {bones};
     return ((long long (*)(void* tree, AddBoneFunctor* functor))BSVisit_TraverseScenegraphAVObjects_FillBoneMapFunctor)(tree, &addBone);
@@ -407,10 +407,10 @@ void BSBoneMap::Create_140ff3d10(BSFadeNode* self /* src: GUESS (medium) */) {
         if (created) {
             created->Construct_140ef9aa0(BSBoneMap_TagS);
             *(void**)created = BSBoneMap_vftable;
-            *(long long*)&created->unk24 = 0;  // src: GUESS (confidence: medium) (read off the code: member BSBoneMap)
-            created->unk2C = 0;
-            created->unk30 = BSTScatterTableKernel_QTerminatorAddr_deadbeef_18;
-            created->unk40 = 0;
+            *(long long*)&created->capacity = 0;  // src: GUESS (confidence: medium) (read off the code: member BSBoneMap)
+            created->lastFreeIndex = 0;
+            created->sentinel = BSTScatterTableKernel_QTerminatorAddr_deadbeef_18;
+            created->entries = 0;
             void* slotRef = ((Struct_140ff3d10_created*)created)->unk18;  // src: GUESS (low)
             ((int (*)(void* self, void* out))BSVisit_TraverseScenegraphAVObjects_FillBoneMapFunctor)(self, &slotRef);
         } else {

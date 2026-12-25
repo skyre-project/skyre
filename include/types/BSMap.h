@@ -44,6 +44,6 @@ struct BSMap : public BSMapBase {
 };
 
 static_assert(sizeof(BSMap) == 0x20, "BSMap layout");
-static_assert(offsetof(BSMap, unk08) == 0x08, "BSMap layout");
-static_assert(offsetof(BSMap, unk10) == 0x10, "BSMap layout");
+static_assert(offsetof(BSMap, bucketCount) == 0x08, "BSMap layout");
+static_assert(offsetof(BSMap, buckets) == 0x10, "BSMap layout");
 static_assert(offsetof(BSMap, unk18) == 0x18, "BSMap layout");

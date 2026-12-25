@@ -30,11 +30,11 @@ struct TESFile {
     uint32_t pad004;                          // 04  std::uint32_t
     TESFile* threadSafeParent;                // 08
     NiTMapBase* threadSafeFileMap;            // 10  (retail code: NiTMapBase)
-    uint64_t unk018;                          // 18  std::uint64_t
-    uint32_t unk20;                           // 20  std::uint32_t
-    uint32_t unk24;                           // 24  std::uint32_t
-    uint8_t unk028;                           // 28  std::uint8_t
-    bool unk029;                              // 29
+    uint64_t memoryBuffer;                    // 18  std::uint64_t  // src: GUESS (confidence: high) (whole file read into it when ESMs load in memory, readers copy from it)
+    uint32_t memoryBufferSize;                // 20  std::uint32_t  // src: GUESS (confidence: high) (byte size of the in-memory image, bounds every read from it)
+    uint32_t memoryReadOffset;                // 24  std::uint32_t  // src: GUESS (confidence: high) (read position in the in-memory image, checked against its size)
+    uint8_t ownsMemoryBuffer;                 // 28  std::uint8_t  // src: GUESS (confidence: high) (buffer freed on destruction only if set, cleared when a copy shares the source's buffer)
+    bool isInMemory;                          // 29  // src: GUESS (confidence: high) (set after the whole file is read into memory, then reads and seeks use the buffer)
     uint16_t pad02A;                          // 2A  std::uint16_t
     uint32_t pad02C;                          // 2C  std::uint32_t
     BSFile* lockedFile;                       // 30
@@ -61,9 +61,9 @@ struct TESFile {
     clib::FORM saveform;                      // 2B4  FORM
     uint32_t saveFormOffset;                  // 2CC  std::uint32_t
     uint64_t saveChunkOffset;                 // 2D0  std::uint64_t
-    Struct_1401cac40* unk2D8;                 // 2D8  (retail code: Struct_1401cac40)
-    uint64_t unk2E0;                          // 2E0  std::uint64_t
-    uint8_t unk2E8;                           // 2E8  std::uint8_t
+    Struct_1401cac40* currentGroup;           // 2D8  (retail code: Struct_1401cac40)  // src: GUESS (confidence: high) (header record of the innermost open group, pushed on start, popped by CloseGroup)
+    uint64_t parentGroups;                    // 2E0  std::uint64_t  // src: GUESS (confidence: high) (list of outer group records, the next one becomes current when a group closes)
+    uint8_t hasGroupedRecords;                // 2E8  std::uint8_t  // src: GUESS (confidence: medium) (set if a group or nothing follows the header record, then FindForm tries the fast search)
     bool isBigEndian;                         // 2E9
     uint8_t unk2EA;                           // 2EA  std::uint8_t
     uint8_t pad2EB;                           // 2EB  std::uint8_t
@@ -241,11 +241,11 @@ static_assert(offsetof(TESFile, lastError) == 0x00, "TESFile layout");
 static_assert(offsetof(TESFile, pad004) == 0x04, "TESFile layout");
 static_assert(offsetof(TESFile, threadSafeParent) == 0x08, "TESFile layout");
 static_assert(offsetof(TESFile, threadSafeFileMap) == 0x10, "TESFile layout");
-static_assert(offsetof(TESFile, unk018) == 0x18, "TESFile layout");
-static_assert(offsetof(TESFile, unk20) == 0x20, "TESFile layout");
-static_assert(offsetof(TESFile, unk24) == 0x24, "TESFile layout");
-static_assert(offsetof(TESFile, unk028) == 0x28, "TESFile layout");
-static_assert(offsetof(TESFile, unk029) == 0x29, "TESFile layout");
+static_assert(offsetof(TESFile, memoryBuffer) == 0x18, "TESFile layout");
+static_assert(offsetof(TESFile, memoryBufferSize) == 0x20, "TESFile layout");
+static_assert(offsetof(TESFile, memoryReadOffset) == 0x24, "TESFile layout");
+static_assert(offsetof(TESFile, ownsMemoryBuffer) == 0x28, "TESFile layout");
+static_assert(offsetof(TESFile, isInMemory) == 0x29, "TESFile layout");
 static_assert(offsetof(TESFile, pad02A) == 0x2A, "TESFile layout");
 static_assert(offsetof(TESFile, pad02C) == 0x2C, "TESFile layout");
 static_assert(offsetof(TESFile, lockedFile) == 0x30, "TESFile layout");
@@ -272,9 +272,9 @@ static_assert(offsetof(TESFile, chunkoffset) == 0x2B0, "TESFile layout");
 static_assert(offsetof(TESFile, saveform) == 0x2B4, "TESFile layout");
 static_assert(offsetof(TESFile, saveFormOffset) == 0x2CC, "TESFile layout");
 static_assert(offsetof(TESFile, saveChunkOffset) == 0x2D0, "TESFile layout");
-static_assert(offsetof(TESFile, unk2D8) == 0x2D8, "TESFile layout");
-static_assert(offsetof(TESFile, unk2E0) == 0x2E0, "TESFile layout");
-static_assert(offsetof(TESFile, unk2E8) == 0x2E8, "TESFile layout");
+static_assert(offsetof(TESFile, currentGroup) == 0x2D8, "TESFile layout");
+static_assert(offsetof(TESFile, parentGroups) == 0x2E0, "TESFile layout");
+static_assert(offsetof(TESFile, hasGroupedRecords) == 0x2E8, "TESFile layout");
 static_assert(offsetof(TESFile, isBigEndian) == 0x2E9, "TESFile layout");
 static_assert(offsetof(TESFile, unk2EA) == 0x2EA, "TESFile layout");
 static_assert(offsetof(TESFile, pad2EB) == 0x2EB, "TESFile layout");

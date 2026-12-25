@@ -58,23 +58,23 @@ struct basic_filebuf {
     void* unk18;                              // 18
     void* unk20;                              // 20
     unsigned char _pad_28[0x10];
-    void* unk38;                              // 38
+    void* getNextPointer;                     // 38  // src: GUESS (confidence: medium) (from CRT buffer pointer query; pbackfail decrements the pointer it points at)
     void* unk40;                              // 40
     unsigned char _pad_48[0x8];
-    void* unk50;                              // 50
+    void* getCountPointer;                    // 50  // src: GUESS (confidence: medium) (from CRT buffer pointer query; pbackfail increments the count it points at)
     void* unk58;                              // 58
     unsigned char _pad_60[0x8];
-    void* unk68;                              // 68
-    uint8_t unk70;                            // 70  std::uint8_t
-    uint8_t unk71;                            // 71  std::uint8_t
+    void* codecvtFacet;                       // 68  // src: GUESS (confidence: high) (set by imbue, cleared when no conversion; used to unshift and convert output)
+    uint8_t pushbackChar;                     // 70  std::uint8_t  // src: GUESS (confidence: high) (one-char slot pbackfail writes and makes the get area)
+    uint8_t needsUnshift;                     // 71  std::uint8_t  // src: GUESS (confidence: high) (set after converted output is written; _Endwrite unshifts only if set)
     unsigned char _pad_72[0x2];
-    uint32_t unk74;                           // 74  std::uint32_t
+    uint32_t conversionState;                 // 74  std::uint32_t  // src: GUESS (confidence: high) (passed to codecvt out and unshift; saved and restored by seek)
     unsigned char _pad_78[0x4];
     uint8_t unk7C;                            // 7C  std::uint8_t
     unsigned char _pad_7D[0x3];
     void* unk80;                              // 80
-    void* unk88;                              // 88
-    void* myfile;                             // 90  // src: FO4_PDB +0x90 (old: unk90)
+    void* savedGetBegin;                      // 88  // src: GUESS (confidence: high) (get area begin saved by pbackfail, restored by _Reset_back)
+    void* savedGetEnd;                        // 90  // src: GUESS (confidence: high) (get area end saved by pbackfail, restored by _Reset_back)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD basic_filebuf* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140a74970
@@ -90,15 +90,15 @@ struct basic_filebuf {
 static_assert(sizeof(basic_filebuf) == 0x98, "basic_filebuf layout");
 static_assert(offsetof(basic_filebuf, unk18) == 0x18, "basic_filebuf layout");
 static_assert(offsetof(basic_filebuf, unk20) == 0x20, "basic_filebuf layout");
-static_assert(offsetof(basic_filebuf, unk38) == 0x38, "basic_filebuf layout");
+static_assert(offsetof(basic_filebuf, getNextPointer) == 0x38, "basic_filebuf layout");
 static_assert(offsetof(basic_filebuf, unk40) == 0x40, "basic_filebuf layout");
-static_assert(offsetof(basic_filebuf, unk50) == 0x50, "basic_filebuf layout");
+static_assert(offsetof(basic_filebuf, getCountPointer) == 0x50, "basic_filebuf layout");
 static_assert(offsetof(basic_filebuf, unk58) == 0x58, "basic_filebuf layout");
-static_assert(offsetof(basic_filebuf, unk68) == 0x68, "basic_filebuf layout");
-static_assert(offsetof(basic_filebuf, unk70) == 0x70, "basic_filebuf layout");
-static_assert(offsetof(basic_filebuf, unk71) == 0x71, "basic_filebuf layout");
-static_assert(offsetof(basic_filebuf, unk74) == 0x74, "basic_filebuf layout");
+static_assert(offsetof(basic_filebuf, codecvtFacet) == 0x68, "basic_filebuf layout");
+static_assert(offsetof(basic_filebuf, pushbackChar) == 0x70, "basic_filebuf layout");
+static_assert(offsetof(basic_filebuf, needsUnshift) == 0x71, "basic_filebuf layout");
+static_assert(offsetof(basic_filebuf, conversionState) == 0x74, "basic_filebuf layout");
 static_assert(offsetof(basic_filebuf, unk7C) == 0x7C, "basic_filebuf layout");
 static_assert(offsetof(basic_filebuf, unk80) == 0x80, "basic_filebuf layout");
-static_assert(offsetof(basic_filebuf, unk88) == 0x88, "basic_filebuf layout");
-static_assert(offsetof(basic_filebuf, myfile) == 0x90, "basic_filebuf layout");
+static_assert(offsetof(basic_filebuf, savedGetBegin) == 0x88, "basic_filebuf layout");
+static_assert(offsetof(basic_filebuf, savedGetEnd) == 0x90, "basic_filebuf layout");

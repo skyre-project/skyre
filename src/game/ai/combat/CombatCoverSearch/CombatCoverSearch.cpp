@@ -45,17 +45,17 @@ void CombatCoverSearch::Save(BGSSaveGameBuffer* buf /* src: GUESS (medium) */) {
     buf->WriteObjectHandle(&value, 0);
     // Fixed-size fields written in declaration order.
     buf->SaveDataEndian(&this->unk14[0], 4u);
-    buf->SaveDataEndian(&this->unk18[0], 4u);
+    buf->SaveDataEndian(&this->agentRadius[0], 4u);
     buf->SaveDataEndian(&this->unk1C[0], 4u);
     buf->SaveDataEndian(&this->unk20[0], 1u);
     buf->SaveDataEndian(&this->unk21[0], 1u);
-    buf->SaveDataEndian(&this->unk24[0], 4u);
-    buf->SaveDataEndian(&this->unk28[0], 4u);
+    buf->SaveDataEndian(&this->minDistance[0], 4u);
+    buf->SaveDataEndian(&this->maxDistance[0], 4u);
     buf->SaveDataEndian(&this->unk2C[0], 0xCu);
     buf->SaveDataEndian(&this->unk38[0], 0xCu);
 
     char* arr = (char*)&this->unk48;  // src: GUESS (medium)
-    unsigned count = arr ? this->unk58 : 0;  // src: GUESS (medium)
+    unsigned count = arr ? this->secondaryThreatCount : 0;  // src: GUESS (medium)
     buf->SaveVariableSizedValue(count, 0, 0);
     if (count) {
         // Each array element is a 12-byte record, written one at a time.
@@ -68,9 +68,9 @@ void CombatCoverSearch::Save(BGSSaveGameBuffer* buf /* src: GUESS (medium) */) {
         } while (rem);
     }
     // Object references are saved through SaveObjectReference.
-    CombatObject_Save(buf, this->unk60);
+    CombatObject_Save(buf, this->coverValidator);
     CombatObject_Save(buf, this->coverSearchResult);
-    buf->SaveDataEndian(&this->unk70[0], 4u);
+    buf->SaveDataEndian(&this->checkStatus[0], 4u);
     buf->SaveDataEndian(&this->unk74[0], 0xCu);
     CombatObject_Save(buf, nullptr);
 }
@@ -84,7 +84,7 @@ __int64 CombatCoverSearch::LoadFromBuffer(BGSLoadGameBuffer* stream /* src: GUES
     CombatObject_LoadGame(this);
     CombatCoverSearchData_LoadGame(&this->unk10, stream);
     this->coverSearchResult = sub_140855090(stream);
-    stream->LoadDataEndian(&this->unk70[0], 4);
+    stream->LoadDataEndian(&this->checkStatus[0], 4);
     stream->LoadDataEndian(&this->unk74[0], 12);
     refToRelease = 0;
     refHeld = 0;

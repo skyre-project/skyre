@@ -59,20 +59,20 @@ struct NavMeshSearchFitSphere : public AStarSearch {
 
 static_assert(sizeof(NavMeshSearchFitSphere) == 0x1A0, "NavMeshSearchFitSphere layout");
 static_assert(offsetof(NavMeshSearchFitSphere, nodeHeap) == 0x08, "NavMeshSearchFitSphere layout");
-static_assert(offsetof(NavMeshSearchFitSphere, unk10) == 0x10, "NavMeshSearchFitSphere layout");
-static_assert(offsetof(NavMeshSearchFitSphere, unk18) == 0x18, "NavMeshSearchFitSphere layout");
-static_assert(offsetof(NavMeshSearchFitSphere, unk20) == 0x20, "NavMeshSearchFitSphere layout");
-static_assert(offsetof(NavMeshSearchFitSphere, unk28) == 0x28, "NavMeshSearchFitSphere layout");
-static_assert(offsetof(NavMeshSearchFitSphere, unk30) == 0x30, "NavMeshSearchFitSphere layout");
-static_assert(offsetof(NavMeshSearchFitSphere, unk38) == 0x38, "NavMeshSearchFitSphere layout");
+static_assert(offsetof(NavMeshSearchFitSphere, nodePageTailLink) == 0x10, "NavMeshSearchFitSphere layout");
+static_assert(offsetof(NavMeshSearchFitSphere, currentNodePage) == 0x18, "NavMeshSearchFitSphere layout");
+static_assert(offsetof(NavMeshSearchFitSphere, freeNodePages) == 0x20, "NavMeshSearchFitSphere layout");
+static_assert(offsetof(NavMeshSearchFitSphere, nextNodeSlot) == 0x28, "NavMeshSearchFitSphere layout");
+static_assert(offsetof(NavMeshSearchFitSphere, oldestNodeSlot) == 0x30, "NavMeshSearchFitSphere layout");
+static_assert(offsetof(NavMeshSearchFitSphere, allocatedNodeCount) == 0x38, "NavMeshSearchFitSphere layout");
 static_assert(offsetof(NavMeshSearchFitSphere, unk40) == 0x40, "NavMeshSearchFitSphere layout");
 static_assert(offsetof(NavMeshSearchFitSphere, nodeMapCapacity) == 0x4C, "NavMeshSearchFitSphere layout");
 static_assert(offsetof(NavMeshSearchFitSphere, nodeMapFree) == 0x50, "NavMeshSearchFitSphere layout");
-static_assert(offsetof(NavMeshSearchFitSphere, unk54) == 0x54, "NavMeshSearchFitSphere layout");
+static_assert(offsetof(NavMeshSearchFitSphere, nodeMapGood) == 0x54, "NavMeshSearchFitSphere layout");
 static_assert(offsetof(NavMeshSearchFitSphere, nodeMapSentinel) == 0x58, "NavMeshSearchFitSphere layout");
 static_assert(offsetof(NavMeshSearchFitSphere, nodeMapEntries) == 0x68, "NavMeshSearchFitSphere layout");
 static_assert(offsetof(NavMeshSearchFitSphere, searchQueueMaxFitness) == 0x70, "NavMeshSearchFitSphere layout");
-static_assert(offsetof(NavMeshSearchFitSphere, unk78) == 0x78, "NavMeshSearchFitSphere layout");
+static_assert(offsetof(NavMeshSearchFitSphere, openNodeBuckets) == 0x78, "NavMeshSearchFitSphere layout");
 static_assert(offsetof(NavMeshSearchFitSphere, unk110) == 0x110, "NavMeshSearchFitSphere layout");
 static_assert(offsetof(NavMeshSearchFitSphere, bestNodeSoFar) == 0x118, "NavMeshSearchFitSphere layout");
 static_assert(offsetof(NavMeshSearchFitSphere, lastSearchedNode) == 0x120, "NavMeshSearchFitSphere layout");
@@ -81,7 +81,7 @@ static_assert(offsetof(NavMeshSearchFitSphere, connectedNodesCapacity) == 0x130,
 static_assert(offsetof(NavMeshSearchFitSphere, connectedNodesData) == 0x138, "NavMeshSearchFitSphere layout");
 static_assert(offsetof(NavMeshSearchFitSphere, connectedNodesSize) == 0x140, "NavMeshSearchFitSphere layout");
 static_assert(offsetof(NavMeshSearchFitSphere, isRunningInTasklet) == 0x148, "NavMeshSearchFitSphere layout");
-static_assert(offsetof(NavMeshSearchFitSphere, unk150) == 0x150, "NavMeshSearchFitSphere layout");
+static_assert(offsetof(NavMeshSearchFitSphere, connectedNodesCount) == 0x150, "NavMeshSearchFitSphere layout");
 static_assert(offsetof(NavMeshSearchFitSphere, unk158) == 0x158, "NavMeshSearchFitSphere layout");
 static_assert(offsetof(NavMeshSearchFitSphere, unk160) == 0x160, "NavMeshSearchFitSphere layout");
 static_assert(offsetof(NavMeshSearchFitSphere, unk164) == 0x164, "NavMeshSearchFitSphere layout");

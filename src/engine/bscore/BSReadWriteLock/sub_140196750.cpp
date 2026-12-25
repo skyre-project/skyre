@@ -50,7 +50,7 @@ extern "C" char sub_140196750(Struct_140196750_self* self /* src: GUESS (medium)
     Opaque_140196750_guard_b* guard_b;  // src: GUESS (medium) guard taken on each reacquire
     try {
         SynchronizedQueue* owner = (SynchronizedQueue*)self->unkA8;  // src: GUESS (medium) object at self+0xa8
-        BSAutoLock_BSSpinLock_ctor(&guard_a, &owner->unk34);
+        BSAutoLock_BSSpinLock_ctor(&guard_a, &owner->queueLock);
         LFHandle* handle = (LFHandle*)(sub_14019cd20(owner));  // src: GUESS (low) handle from owner
         LockFreeQueue_Pop(handle, &held_ref);
         if (guard_a) {
@@ -60,7 +60,7 @@ extern "C" char sub_140196750(Struct_140196750_self* self /* src: GUESS (medium)
             // drop the previously held ref, then reacquire and fetch the next one
             (*(void (**)(volatile signed __int32*))(*(char**)held_ref + 0x30))(held_ref);
             SynchronizedQueue* owner2 = (SynchronizedQueue*)self->unkA8;  // src: GUESS (medium) same owner, reloaded
-            BSAutoLock_BSSpinLock_ctor(&guard_b, &owner2->unk34);
+            BSAutoLock_BSSpinLock_ctor(&guard_b, &owner2->queueLock);
             LFHandle* handle2 = (LFHandle*)sub_14019cd20(owner2);  // src: GUESS (low) handle from owner2 [retyped handle2 -> LFHandle: GUESS (confidence: medium), read off the code]
             LockFreeQueue_Pop(handle2, &held_ref);
             if (guard_b) {

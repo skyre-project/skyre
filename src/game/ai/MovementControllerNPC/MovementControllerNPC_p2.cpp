@@ -532,7 +532,7 @@ bool MovementControllerNPC::FindMatchingEntry(void* key /* src: GUESS (low) */, 
         while (matchIndex == 0xFFFFFFFF) {
             unsigned long long* entries = &this->unk018;  // src: GUESS (medium)
             // Flag at 0x10 selects an indirect (heap) array instead of inline storage.
-            if (this->unk10 >= 0)
+            if (this->arbiterCapacity >= 0)
                 entries = *(unsigned long long**)entries;
             if (sub_141216030((void*)(entries[scanIndex] & ~1ULL), key, resultRef))
                 matchIndex = scanIndex;
@@ -544,7 +544,7 @@ bool MovementControllerNPC::FindMatchingEntry(void* key /* src: GUESS (low) */, 
     bool found = matchIndex != 0xFFFFFFFF;  // src: GUESS (high)
     if (found) {
         unsigned long long* entries = &this->unk018;  // src: GUESS (medium)
-        if (this->unk10 >= 0)
+        if (this->arbiterCapacity >= 0)
             entries = *(unsigned long long**)entries;
         unsigned long long oldPtr = *resultRef;  // src: GUESS (medium)
         unsigned long long newPtr = entries[matchIndex] & ~1ULL;  // src: GUESS (medium)

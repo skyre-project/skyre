@@ -90,7 +90,7 @@ long long LockUtils__FindActorToWarn::sub_140477590(long long unusedArg /* src: 
                 if (!data) {
                     owner->needToRepeat = 1;
                     result = 0;
-                } else if (data->level > 0 || data->unk15 || ((char*)target == TESObjectREFR_pPlayerRefr && PlayerCharacter_IsSleepingorResting((PlayerCharacter*)g_pPlayer)) || (*(float*)&AITimer_fTimer - data->lastDetectedTimeStamp) < *(float*)&fAILockDoorsSeenRecentlySeconds) {
+                } else if (data->level > 0 || data->has360LOS || ((char*)target == TESObjectREFR_pPlayerRefr && PlayerCharacter_IsSleepingorResting((PlayerCharacter*)g_pPlayer)) || (*(float*)&AITimer_fTimer - data->lastDetectedTimeStamp) < *(float*)&fAILockDoorsSeenRecentlySeconds) {
                     typedef unsigned char (*Fn14068c110)(char*, void*, unsigned char);
                     // Actor::IsHostileToActorWithThreshold
                     if (((Fn14068c110)Actor_IsHostileToActorWithThreshold)((char*)owner->actor, target, 1)) {

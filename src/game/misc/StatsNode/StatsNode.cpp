@@ -134,15 +134,15 @@ StatsNode* StatsNode::Construct(int unk44 /* src: GUESS (low) */, int flags40 /*
     this->_refCount = 0;
     *(void**)this = StatsNode_vftable;
     this->__vftable_BSTEventSink_ = StatsNode_vftable_BSTEventSink;
-    BSTArrayHeapAllocator_ctor((char*)&this->unk28);
-    BSTArrayBase_ctor((char*)&this->unk28.size);
-    this->unk40 = flags40;
+    BSTArrayHeapAllocator_ctor((char*)&this->linkLines);
+    BSTArrayBase_ctor((char*)&this->linkLines.size);
+    this->nodeType = flags40;
     this->actorValue = unk44;
-    this->unk48 = unk48;
-    *(void**)&this->unk50 = ref50;
+    this->perkNodeIndex = unk48;
+    *(void**)&this->node3D = ref50;
     if (ref50)
         _InterlockedIncrement((volatile long*)(ref50 + 8));
-    this->unk58 = ref58;
+    this->parentNode = ref58;
     if (ref58)
         _InterlockedIncrement((volatile long*)(ref58 + 8));
     this->unk60 = 0;
@@ -153,17 +153,17 @@ StatsNode* StatsNode::Construct(int unk44 /* src: GUESS (low) */, int flags40 /*
         rawAlloc = (NiNode*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x128, 0, 0);
         if (rawAlloc)
             helper = (NiNode*)NiNode_Ctor((Node*)rawAlloc, 0);
-        newHelper = this->unk50;
+        newHelper = this->node3D;
         if (newHelper != helper) {
             if (helper)
                 _InterlockedIncrement((volatile long*)&helper->_refCount);
-            this->unk50 = helper;
+            this->node3D = helper;
             if (newHelper && _InterlockedExchangeAdd((volatile long*)&newHelper->_refCount, -1) == 1)
                 ((NiRefObject*)newHelper)->DeleteThis();
         }
     }
-    if ((this->unk40 & 0xFFFFFFFDu) == 0)
-        this->CreateBackgroundSimpleManager(g_pszInterfaceINTPerkStars01Nif, (BSFadeNode*)this->unk50, 3u);
+    if ((this->nodeType & 0xFFFFFFFDu) == 0)
+        this->CreateBackgroundSimpleManager(g_pszInterfaceINTPerkStars01Nif, (BSFadeNode*)this->node3D, 3u);
     return this;
 }
 
@@ -210,12 +210,12 @@ StatsNode* StatsNode::DeletingDtor(char freeFlags /* src: GUESS (low) */) {
     // reset vtables to this class's before releasing members
     (*(void**)this) = StatsNode_vftable;
     this->__vftable_BSTEventSink_ = StatsNode_vftable_BSTEventSink;
-    NiNode* unk50Ref = this->unk50;  // src: GUESS (medium)
+    NiNode* unk50Ref = this->node3D;  // src: GUESS (medium)
     if (unk50Ref)
         _InterlockedIncrement((volatile long*)&unk50Ref->_refCount);
-    NiNode* unk50Release = this->unk50;  // src: GUESS (medium)
+    NiNode* unk50Release = this->node3D;  // src: GUESS (medium)
     if (unk50Release) {
-        this->unk50 = nullptr;
+        this->node3D = nullptr;
         if (_InterlockedExchangeAdd((volatile long*)unk50Release + 2, -1) == 1)
             unk50Release->DeleteThis();
     }
@@ -224,14 +224,14 @@ StatsNode* StatsNode::DeletingDtor(char freeFlags /* src: GUESS (low) */) {
     NiNode* unk50After = unk50Ref;  // src: GUESS (medium)
     if (unk50After && _InterlockedExchangeAdd((volatile long*)&unk50After->_refCount, -1) == 1)
         ((void (*)(long long))(*(const NiNode_vtbl**)unk50After)->DeleteThis)((long long)unk50After);
-    NiRefObject* unk58Ref = (NiRefObject*)this->unk58;  // src: GUESS (medium)
+    NiRefObject* unk58Ref = (NiRefObject*)this->parentNode;  // src: GUESS (medium)
     if (unk58Ref && _InterlockedExchangeAdd((volatile long*)&unk58Ref->_refCount, -1) == 1)
         unk58Ref->DeleteThis();
-    NiNode* unk50Again = this->unk50;  // src: GUESS (medium)
+    NiNode* unk50Again = this->node3D;  // src: GUESS (medium)
     if (unk50Again && _InterlockedExchangeAdd((volatile long*)unk50Again + 2, -1) == 1)
         unk50Again->DeleteThis();
-    // array teardown of unk28 (BSTArrayBase::ReleaseElementsAndFree)
-    sub_140981b10(&this->unk28);  // src: GUESS (low)
+    // array teardown of linkLines (BSTArrayBase::ReleaseElementsAndFree)
+    sub_140981b10(&this->linkLines);  // src: GUESS (low)
     this->__vftable_BSTEventSink_ = BSTEventSink_BSAnimationGraphEvent_vftable;
     // base-class dtor (SimpleAnimationGraphManagerHolder)
     this->SimpleAnimationGraphManagerHolder::Destruct();  // src: GUESS (low)
@@ -249,7 +249,7 @@ unsigned int StatsNode::GetPerkNodeStatus(unsigned int childIndex /* src: GUESS 
     ActorValueInfo* actorValue = ActorValueList_GetActorValueInfo(this->actorValue);  // ActorValueList::GetActorValueInfo  // src: GUESS (low)
     BGSSkillPerkTreeNode* perkTree = actorValue ? actorValue->perkTree : nullptr;  // src: GUESS (medium)
     if (perkTree) {
-        int targetId = this->unk48;  // src: GUESS (medium)
+        int targetId = this->perkNodeIndex;  // src: GUESS (medium)
         LookupVisitor visitor;  // src: GUESS (medium)
         sub_1404469c0((char*)&visitor);  // BSTScatterTable::Init
         visitor.foundNode = nullptr;
@@ -289,8 +289,8 @@ void StatsNode::ClearLoadingTasks() {
     SKD_FN(1409807d0);
     this->ClearAnimationLoadingTask();
     unsigned int i = 0;  // src: GUESS (high)
-    for (; i < this->unk28.size; i++) {
-        BSIntrusiveRefCounted* p = ((BSIntrusiveRefCounted**)this->unk28.data)[(size_t)i];  // src: GUESS (medium)
+    for (; i < this->linkLines.size; i++) {
+        BSIntrusiveRefCounted* p = ((BSIntrusiveRefCounted**)this->linkLines.data)[(size_t)i];  // src: GUESS (medium)
         if (p)
             SimpleAnimationGraphManagerHolder_ClearAnimationLoadingTask(p);
     }
@@ -301,8 +301,8 @@ void StatsNode::ClearLoadingTasks() {
 __int64 StatsNode::ResetChildStats(float value /* src: GUESS (low) */) {
     SKD_FN(140980710);
     IAnimationGraphManagerHolder_UpdateAnimationGraphManager_53f00(this, value);  // retail 0x14098071d: xmm1 = value untouched
-    for (unsigned i = 0; i < this->unk28.size; ++i) {  // src: GUESS (high) loop index
-        BSIntrusiveRefCounted* elem = ((BSIntrusiveRefCounted**)this->unk28.data)[(size_t)i];  // src: GUESS (medium) array element
+    for (unsigned i = 0; i < this->linkLines.size; ++i) {  // src: GUESS (high) loop index
+        BSIntrusiveRefCounted* elem = ((BSIntrusiveRefCounted**)this->linkLines.data)[(size_t)i];  // src: GUESS (medium) array element
         IAnimationGraphManagerHolder_UpdateAnimationGraphManager_53f00(elem, *(float*)g_TweenMenuCameraState_Update_float);
     }
     return 0;
@@ -313,7 +313,7 @@ __int64 StatsNode::ResetChildStats(float value /* src: GUESS (low) */) {
 void StatsNode::Update() {
     SKD_FN(140980820);
     try {
-        BSIntrusiveRefCounted* ref = (BSIntrusiveRefCounted*)this->unk50;  // src: GUESS (low)
+        BSIntrusiveRefCounted* ref = (BSIntrusiveRefCounted*)this->node3D;  // src: GUESS (low)
         if (ref) {
             IAnimationGraphManagerHolder_SetAnimationGraphTargets_53cb0(this, (NiNode*)ref);
             IAnimationGraphManagerHolder_UpdateAnimationGraphManager_53f00(this, 0.0f);
@@ -329,12 +329,12 @@ void StatsNode::Update() {
             unsigned roll = BSRandom_UnsignedInt(g_MersenneTwister, 0xFFFFFFFFu);  // src: GUESS (medium)
             float scaled = (float)(long long)roll * kFloat_2p328306em10;  // src: GUESS (medium)
             IAnimationGraphManagerHolder_UpdateAnimationGraphManager_53f00(this, scaled);
-            BSIntrusiveRefCounted* obj = (BSIntrusiveRefCounted*)this->unk58;  // src: GUESS (low)
+            BSIntrusiveRefCounted* obj = (BSIntrusiveRefCounted*)this->parentNode;  // src: GUESS (low)
             if (obj) {
-                (*(void (**)(void*, void*, bool))(*(char**)obj + 0x1a8))(obj, this->unk50, true);
+                (*(void (**)(void*, void*, bool))(*(char**)obj + 0x1a8))(obj, this->node3D, true);
             }
-            for (unsigned i = 0; i < this->unk28.size; i++) {
-                Struct_140980820_entry* entry = ((Struct_140980820_entry*)this->unk28.items[i]);  // src: GUESS (medium)
+            for (unsigned i = 0; i < this->linkLines.size; i++) {
+                Struct_140980820_entry* entry = ((Struct_140980820_entry*)this->linkLines.items[i]);  // src: GUESS (medium)
                 if (entry) {
                     NiNode* owner = (NiNode*)entry->unk20;  // src: GUESS (low)
                     if (owner) IAnimationGraphManagerHolder_SetAnimationGraphTargets_53cb0((SimpleAnimationGraphManagerHolder*)entry, owner);

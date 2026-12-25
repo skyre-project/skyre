@@ -11,8 +11,8 @@ extern "C" void ScrapHeap_Deallocate(char* heap, u64 p);  // 140cdfc60
 extern "C" void** sub_140995a50(BSScrapMap* self) {
     *(void**)self = DAT_141985ca0;
     unsigned i = 0;
-    for (i = 0; i < self->unk08; ++i) {
-        u64* node = ((u64**)(self->unk10))[i];
+    for (i = 0; i < self->bucketCount; ++i) {
+        u64* node = ((u64**)(self->buckets))[i];
         while (node) {
             u64* freedNode = node;
             node = (u64*)*node;
@@ -21,10 +21,10 @@ extern "C" void** sub_140995a50(BSScrapMap* self) {
         }
     }
     self->unk18 = 0;
-    ScrapHeap_Deallocate((char*)self->unk20, (u64)self->unk10);
-    self->unk10 = 0;
+    ScrapHeap_Deallocate((char*)self->unk20, (u64)self->buckets);
+    self->buckets = 0;
     self->unk18 = 0;
-    self->unk08 = 0;
+    self->bucketCount = 0;
     *(void**)self = BSMapBase_int_int_vftable;
     return (void**)BSMapBase_int_int_vftable;
 }

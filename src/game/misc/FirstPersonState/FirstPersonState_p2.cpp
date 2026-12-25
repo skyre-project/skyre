@@ -78,7 +78,7 @@ void FirstPersonState::UpdatePitchOffset() {
     SKD_FN(1408f5b60);
     NiAVObject* node = this->firstPersonCameraObj;  // src: GUESS (low)
     if (node) {
-        unsigned playerFlags = g_pPlayer->unk1F0;  // src: GUESS (low)
+        unsigned playerFlags = g_pPlayer->cartHandle;  // src: GUESS (low)
         unsigned flagIndex = playerFlags & 0xfffff;  // src: GUESS (low)
         Struct_1408f5b60_entry* entry = (Struct_1408f5b60_entry*)(BSPointerHandleManager_5_HandleEntries + ((unsigned long long)flagIndex << 4));  // src: GUESS (low)
         bool skipUpdate = ((entry->unk00 & 0x4000000) != 0)  // src: GUESS (low)

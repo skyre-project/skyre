@@ -63,7 +63,7 @@ struct Impl : Base {
         PUSH_STR(((char*)&p->samplerNames), "Image");
         PUSH_STR(((char*)&p->samplerNames), "Depth");
         PUSH_STR(((char*)&p->uavNames), "g_OutputBuffer");
-        *(unsigned short*)&p->unk1A0 = 0x101;
+        *(unsigned short*)&p->skipsGeometrySetup = 0x101;
         BSImagespaceShader_LoadShaders(this);
     }
 };

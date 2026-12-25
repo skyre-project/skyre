@@ -35,14 +35,14 @@ extern "C" void sub_1405b1b20(Opaque_1405b1b20_a1* unusedArg /* src: GUESS (low)
         f.v13 = 0;
         Opaque_1405b1b20_v1* folderName = (Opaque_1405b1b20_v1*)(g_pszMods);
         BSGameDataSystemUtility* lazyStaticSingleton = (BSGameDataSystemUtility*)sub_1415999d0();
-        BSString_Format_c9390(f.v11, "%s%s", (char*)&lazyStaticSingleton->unk454, (char*)folderName);
+        BSString_Format_c9390(f.v11, "%s%s", (char*)&lazyStaticSingleton->gamePath, (char*)folderName);
         sub_140ec0d80(f.v12 ? (void*)f.v12 : (void*)str_Empty_19);
         BSGameDataSystemUtility* gameDataSystemUtility = (BSGameDataSystemUtility*)sub_1415999d0();
-        BSString_Format_c9390(f.v11, "%sdata", (char*)&gameDataSystemUtility->unk454);
+        BSString_Format_c9390(f.v11, "%sdata", (char*)&gameDataSystemUtility->gamePath);
         sub_140ec0d80(f.v12 ? (void*)f.v12 : (void*)str_Empty_19);
         Opaque_1405b1b20_v7* v7 = (Opaque_1405b1b20_v7*)(g_pszMods);
         BSGameDataSystemUtility* dataUtility = (BSGameDataSystemUtility*)sub_1415999d0();
-        FormatString_27190(DAT_143211208, "%s%s/", &dataUtility->unk454, v7);
+        FormatString_27190(DAT_143211208, "%s%s/", &dataUtility->gamePath, v7);
     } catch (...) {
         throw;
     }

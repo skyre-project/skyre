@@ -169,7 +169,7 @@ void* EntryDB::DeletingDtor_14050d9c0(char a2 /* src: GUESS (low) */) {
         unsigned slot, expected;  // src: GUESS (medium) current bucket index
         // advance the bucket index (mod 8) atomically
         do {
-            slot = this->unk1F0;
+            slot = this->loadQueueCursor;
             expected = slot;
         } while (expected != (unsigned)_InterlockedCompareExchange((long*)&base->unk1F0,
                                                                    ((unsigned char)slot + 1) & 7,
@@ -273,7 +273,7 @@ void* EntryDB::DeletingDtor_140bc6b40(char runPostCleanup /* src: GUESS (low) */
         unsigned bucketIdx;  // src: GUESS (medium) current bucket index from +0x1f0 counter
         unsigned expectedIdx;  // src: GUESS (medium) value read before the CAS
         do {
-            bucketIdx = this->unk1F0;
+            bucketIdx = this->loadQueueCursor;
             expectedIdx = bucketIdx;
         } while (expectedIdx != (unsigned)_InterlockedCompareExchange((long*)&base->unk1F0,
                                                                       ((unsigned char)bucketIdx + 1) & 7,
@@ -337,7 +337,7 @@ void* EntryDB::DeletingDtor_140fcaaf0(char flags /* src: GUESS (medium) */) {
     do {
         unsigned idx, expected;  // src: GUESS (medium) idx = current bucket index
         do {
-            idx = this->unk1F0;
+            idx = this->loadQueueCursor;
             expected = idx;
         } while (expected != (unsigned)_InterlockedCompareExchange((long*)&base->unk1F0,
                                                                    ((unsigned char)idx + 1) & 7,

@@ -148,16 +148,16 @@ bool TESCondition::EvaluateChain(ConditionEvalContext* record__p /* src: GUESS (
     // save the four TLS slots and install the record's fields for the duration
     u64* tls620 = &bsa37_tls620;  // src: GUESS (low)
     u64 saved620 = *tls620;  // src: GUESS (low)
-    *tls620 = (u64)record->unk10;
+    *tls620 = (u64)record->quest;
     u64* tls650 = &bsa37_tls650;  // src: GUESS (low)
     u64 saved650 = *tls650;  // src: GUESS (low)
-    *tls650 = (u64)record->unk18;
+    *tls650 = (u64)record->startEventData;
     u64* tls648 = &bsa37_tls648;  // src: GUESS (low)
     u64 saved648 = *tls648;  // src: GUESS (low)
-    *tls648 = (u64)record->unk20;
+    *tls648 = (u64)record->packageActor;
     u64* tls640 = &bsa37_tls640;  // src: GUESS (low)
     u64 saved640 = *tls640;  // src: GUESS (low)
-    *tls640 = (u64)record->unk30;
+    *tls640 = (u64)record->packageData;
     do {
         if (inOrGroup) {
             if (lastNodeResult == 0) {
@@ -337,13 +337,13 @@ bool TESCondition::EvaluateConditionList(char* ctx__p /* src: GUESS (medium) */)
     bool inFlagged = false;  // src: GUESS (low)
     // Swap in this evaluation's per-thread context; restored on exit.
     u64 savedTls620 = bsa38_tls620;
-    bsa38_tls620 = (unsigned long long)ctx->unk10;
+    bsa38_tls620 = (unsigned long long)ctx->quest;
     u64 savedTls650 = bsa38_tls650;
-    bsa38_tls650 = (unsigned long long)ctx->unk18;
+    bsa38_tls650 = (unsigned long long)ctx->startEventData;
     u64 savedTls648 = bsa38_tls648;
-    bsa38_tls648 = (unsigned long long)ctx->unk20;
+    bsa38_tls648 = (unsigned long long)ctx->packageActor;
     u64 savedTls640 = bsa38_tls640;
-    bsa38_tls640 = (unsigned long long)ctx->unk30;
+    bsa38_tls640 = (unsigned long long)ctx->packageData;
     do {
         if (inFlagged) {
             if (nodeResult == 0) {

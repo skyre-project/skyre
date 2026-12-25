@@ -1574,11 +1574,11 @@ void AIProcess::UpdateAnimationTimers(Actor* actor /* src: GUESS (medium) */, fl
       mh = this->middleHigh;
     }
   }
-  NiRefObject* sharedBlock = (NiRefObject*)mh->unk230;  // src: GUESS (medium) held ref-counted object (vtable at 0, refcount at +8, slot 0 deleting dtor)
+  NiRefObject* sharedBlock = (NiRefObject*)mh->instantInteractionCallback;  // src: GUESS (medium) held ref-counted object (vtable at 0, refcount at +8, slot 0 deleting dtor)
   if (sharedBlock) {
-    Struct_140725ef0_held* held = (Struct_140725ef0_held*)mh->unk1B8.data;  // src: GUESS (low) object behind the held ptr
+    Struct_140725ef0_held* held = (Struct_140725ef0_held*)mh->animationSets.data;  // src: GUESS (low) object behind the held ptr
     if (!held->unk80 && held->unk98) {
-      mh->unk230 = 0;
+      mh->instantInteractionCallback = 0;
       if (_InterlockedExchangeAdd((volatile long*)&sharedBlock->_refCount, -1) == 1) ((void (*)(void*, int))(*(const NiRefObject_vtbl**)sharedBlock)->__vecDelDtor)(sharedBlock, 1);
     }
   }
@@ -1587,8 +1587,8 @@ void AIProcess::UpdateAnimationTimers(Actor* actor /* src: GUESS (medium) */, fl
       bool inRange = Actor_GetCurrentMovementSpeed_Process(actor) >= kFloat_5_copy2;  // src: GUESS (low)
       float absValue = fabsf(static_cast<ActorState&>(*actor).DoGetRotationSpeed());  // src: GUESS (low)
       MiddleHighProcessData* gate = this->middleHigh;  // src: GUESS (medium) motion-gate owner
-      gate->unk32F = gate->unk32F || inRange || absValue >= kFloat_0p01745329;
-    } else if (!this->middleHigh->unk32F) {
+      gate->isIdleClearTimerRunning = gate->isIdleClearTimerRunning || inRange || absValue >= kFloat_0p01745329;
+    } else if (!this->middleHigh->isIdleClearTimerRunning) {
       if (AIProcess_UpdateAnimationTimers_guard > boot_tls2a08) {
         crt_Init_thread_header(&AIProcess_UpdateAnimationTimers_guard);
         if (AIProcess_UpdateAnimationTimers_guard == -1) {
@@ -1599,11 +1599,11 @@ void AIProcess::UpdateAnimationTimers(Actor* actor /* src: GUESS (medium) */, fl
       }
       bool notFound = ((bool (*)(void*, void*))(*(const IAnimationGraphManagerHolder_vtbl**)&static_cast<IAnimationGraphManagerHolder&>(*actor))->NotifyAnimationGraph)(&static_cast<IAnimationGraphManagerHolder&>(*actor), g_strStartIdleAnimationDriven) == 0;  // src: GUESS (low)
       MiddleHighProcessData* mhFlag = this->middleHigh;  // src: GUESS (medium)
-      if (notFound) mhFlag->unk32F = true;
+      if (notFound) mhFlag->isIdleClearTimerRunning = true;
       else mhFlag->idleChangeClearTime = 0;
     }
     MiddleHighProcessData* mhTimer = this->middleHigh;  // src: GUESS (medium)
-    if (mhTimer->unk32F) {
+    if (mhTimer->isIdleClearTimerRunning) {
       *(float*)&mhTimer->idleChangeClearTime = *(float*)&mhTimer->idleChangeClearTime - dt;
       if (*(float*)&this->middleHigh->idleChangeClearTime <= 0.0f) sub_140703bf0(this);
     }
@@ -2285,7 +2285,7 @@ void AIProcess::ProcessSandBox_MiddleHigh(Actor* actor) {
   TESPackage* pkg = this->currentPackage.package;
   float radius = (float)(unsigned long long)((unsigned (*)(TESPackage* pkg, Actor* actor))TESPackage_GetLocationRadius)(pkg, actor);
   bool withinRadius = data->UpdateIsActorAtLocation(actor, radius);  // src: GUESS (medium)
-  unsigned h = data->unk14;
+  unsigned h = data->locationHandle;
   TESObjectREFR* partner = nullptr;
   BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&h, &partner);
   unsigned long long tmp1;
@@ -2363,23 +2363,23 @@ void AIProcess::ProcessSandBox_MiddleHigh(Actor* actor) {
   } else {
     // LABEL_51: the procedure's state machine
     unsigned moveState = (actor->actorState1.lifeState >> 0xe) & 0xf;  // src: GUESS (low)
-    int state = data->unk08;
+    int state = data->procedureState;
     bool runTail = false;  // src: GUESS (low) (was label66)
     bool runHead = false;  // src: GUESS (low) (was label112)
     if (state == 0) {
-      data->unk08 = 1;
+      data->procedureState = 1;
       data->InitLocation(actor, (PackageLocation*)*(long long*)&pkg->packLoc);
       runHead = true;
     } else if (state == 1) {
       runHead = true;
     } else if (state == 2) {
-      int s = data->unk0C;
+      int s = data->currentActivity;
       if (s == 0 || s == 1 || s == 2) {
-        if (moveState - 1 <= 2) data->unk08 = 3;
+        if (moveState - 1 <= 2) data->procedureState = 3;
       } else if (s == 4) {
-        data->unk08 = 3;
+        data->procedureState = 3;
       } else if (s == 5) {
-        if (!actor->IsPathing() && this->middleHigh->currentIdle) data->unk08 = 3;
+        if (!actor->IsPathing() && this->middleHigh->currentIdle) data->procedureState = 3;
       }
       runTail = true;
     } else if (state == 3) {
@@ -2389,13 +2389,13 @@ void AIProcess::ProcessSandBox_MiddleHigh(Actor* actor) {
       if (moveState == 7 || moveState == 3) {
         actor->InitiateGetUpPackage();
       } else if (sub_1407be890(data, actor, true)) {
-        data->unk08 = 2;
+        data->procedureState = 2;
       }
     }
     if (runTail) {
       if (SandBoxActorPackageData_ShouldPickNewProcedure(data, actor)) {
         if (data->MoveToNextLocation()) {
-          unsigned hp = data->unk14;
+          unsigned hp = data->locationHandle;
           Opaque_1407300e0_p* p = nullptr;
           BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&hp, &p);
           if (p) {
@@ -2414,20 +2414,20 @@ void AIProcess::ProcessSandBox_MiddleHigh(Actor* actor) {
         AIProcess_SetupNewPackage(this);
         Actor_ClearLookAtTarget(actor);
         SandBoxActorPackageData_PickProcedure(data, actor, this->currentPackage.package);
-        data->unk08 = 1;
+        data->procedureState = 1;
       }
       unsigned long long tmp3;
       unsigned* ht = ((unsigned* (*)(char* data, void* out))sub_1407bf310)((char*)data, &tmp3);
       TESObjectREFR* t2 = nullptr;
       BSPointerHandleManagerInterface_GetSmartPointer_7ed00(ht, &t2);
       bool done;
-      int s = data->unk0C;
+      int s = data->currentActivity;
       if (!t2 && ((s - 2) & 0xfffffffd) != 0) {
         done = false;
       } else if (s == 0 || s == 1) {
         done = this->ProcessUseFurniture_MiddleHigh(actor, t2) != 0;
       } else if (s == 2) {
-        unsigned hq = data->unk14;
+        unsigned hq = data->locationHandle;
         Actor* q = nullptr;
         BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&hq, &q);
         ::sub_1407319d0(this, actor, q);
@@ -2440,7 +2440,7 @@ void AIProcess::ProcessSandBox_MiddleHigh(Actor* actor) {
       }
       if (!done) {
         data->ForgetTargetAndPickProcedure(actor, this->currentPackage.package);
-        data->unk08 = 1;
+        data->procedureState = 1;
       }
       if (actor->IsPathing()) this->SetActorsAnimation(actor, 0x41, 1);
       RefRelease((char*)t2);

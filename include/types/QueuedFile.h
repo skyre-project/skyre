@@ -69,7 +69,7 @@ struct QueuedFile : public IOTask {
 
 static_assert(sizeof(QueuedFile) == 0x38, "QueuedFile layout");
 static_assert(offsetof(QueuedFile, refCount) == 0x08, "QueuedFile layout");
-static_assert(offsetof(QueuedFile, unk0C) == 0x0C, "QueuedFile layout");
+static_assert(offsetof(QueuedFile, taskState) == 0x0C, "QueuedFile layout");
 static_assert(offsetof(QueuedFile, unk10) == 0x10, "QueuedFile layout");
 static_assert(offsetof(QueuedFile, context) == 0x18, "QueuedFile layout");
 static_assert(offsetof(QueuedFile, parent) == 0x20, "QueuedFile layout");

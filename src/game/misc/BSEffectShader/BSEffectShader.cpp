@@ -541,7 +541,7 @@ int64_t BSEffectShader::SetupGeometry(char* a2__p) {
     BSShaderPassData* v5 = (BSShaderPassData*)a2;
     BSGeometry* v137 = a2->geometry;
     BSShaderProgramData* v144 = (BSShaderProgramData*)BSGraphics_pDefaultContext;
-    BSEffectShaderConstantBuffer* vsCB = (BSEffectShaderConstantBuffer*)&v144->unk38;  // src: GUESS (medium) passed as vsCB to sub_141558160
+    BSEffectShaderConstantBuffer* vsCB = (BSEffectShaderConstantBuffer*)&v144->perGeometryBuffer;  // src: GUESS (medium) passed as vsCB to sub_141558160
     Vec3 mapped;
 
     if (vsCB->data) {
@@ -549,7 +549,7 @@ int64_t BSEffectShader::SetupGeometry(char* a2__p) {
         vsCB->buffer = *(void**)&mapped;
     }
 
-    Struct_141557090* psCB = (Struct_141557090*)&v4->unk30;  // src: GUESS (medium) passed as psCB to sub_141558160
+    Struct_141557090* psCB = (Struct_141557090*)&v4->perGeometryBuffer;  // src: GUESS (medium) passed as psCB to sub_141558160
     if (psCB->unk00) {
         ((void (*)(void*, void*, unsigned int, unsigned int, unsigned int, void*))(*(ID3D11DeviceContext_vtbl**)BSGraphics_pContext)->Map)(BSGraphics_pContext, psCB->unk00, 0, 4, 0, &mapped);  // class: GUESS (confidence: medium) (read, not recorded)
         psCB->unk08 = *(void**)&mapped;
@@ -729,7 +729,7 @@ int64_t BSEffectShader::SetupGeometry(char* a2__p) {
         uint32_t v116 = this->unk90;
         if ((v116 & 0x4000) != 0) {
             size_t v117 = v4->unk41;
-            float* v118 = (float*)v4->unk38;
+            float* v118 = (float*)v4->perGeometryData;
             NiAlphaProperty* prop = (NiAlphaProperty*)BSRenderPass_GetAlphaProperty((char*)v5);
             v118[v117 + 0] = (float)prop->alphaThreshold * (1.0f / 255.0f);
             v118[v117 + 1] = g_BSEffectShader_float;
@@ -738,7 +738,7 @@ int64_t BSEffectShader::SetupGeometry(char* a2__p) {
         }
 
         if ((v116 & 0x20000) != 0) {
-            D3DXMatrixTranspose_a9c78(&((unsigned int*)v144->unk40)[v144->unk5D], &(*(unsigned char(*)[1])((Struct_141557090_v137_2*)v137)->unk16C));
+            D3DXMatrixTranspose_a9c78(&((unsigned int*)v144->perGeometryData)[v144->unk5D], &(*(unsigned char(*)[1])((Struct_141557090_v137_2*)v137)->unk16C));
             Struct_141557090_tex* tex = (Struct_141557090_tex*)*(char**)&g_BSGraphics_ShadowSampleSet->rendererTexture;
             void* srv = tex ? tex->unk10 : nullptr;
             if (((void*)g_BSGraphics_Renderer_Init_07b70_ptr_3) != srv) {

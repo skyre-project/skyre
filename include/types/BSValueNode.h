@@ -165,7 +165,7 @@ static_assert(offsetof(BSValueNode, flags) == 0xF4, "BSValueNode layout");
 static_assert(offsetof(BSValueNode, userData) == 0xF8, "BSValueNode layout");
 static_assert(offsetof(BSValueNode, fadeAmount) == 0x100, "BSValueNode layout");
 static_assert(offsetof(BSValueNode, lastUpdatedFrameCounter) == 0x104, "BSValueNode layout");
-static_assert(offsetof(BSValueNode, unk108) == 0x108, "BSValueNode layout");
+static_assert(offsetof(BSValueNode, lodMode) == 0x108, "BSValueNode layout");
 static_assert(offsetof(BSValueNode, flags02) == 0x109, "BSValueNode layout");
 static_assert(offsetof(BSValueNode, unk10A) == 0x10A, "BSValueNode layout");
 static_assert(offsetof(BSValueNode, pad10C) == 0x10C, "BSValueNode layout");

@@ -578,9 +578,9 @@ void SandBoxActorPackageData::UpdateTimeSlot() {
     float h24 = kFloat_24;  // src: GUESS (medium)
     bool flag = false;  // src: GUESS (low)
 
-    if (this->unk68 != -1) {
-        float endHour = (*(float*)&this->unk64) + *(float*)&this->unk60;  // src: GUESS (medium)
-        unsigned int schedDay = this->unk5C;  // src: GUESS (medium)
+    if (this->scheduledActivity != -1) {
+        float endHour = (*(float*)&this->scheduledActivityDuration) + *(float*)&this->scheduledActivityStartHour;  // src: GUESS (medium)
+        unsigned int schedDay = this->scheduledActivityDay;  // src: GUESS (medium)
         if (endHour >= h24) {
             float neg24 = kFloat_Neg24;  // src: GUESS (low)
             do {
@@ -619,7 +619,7 @@ void SandBoxActorPackageData::UpdateTimeSlot() {
         float targetStart;  // src: GUESS (medium)
         if (sameDayPassed) {
             if (!isPast) {
-                if (j == this->unk68)
+                if (j == this->scheduledActivity)
                     continue;
                 targetStart = windowStart;
             } else {
@@ -649,10 +649,10 @@ void SandBoxActorPackageData::UpdateTimeSlot() {
     }
 
     if (found) {
-        *(float*)&this->unk60 = bestStart;
-        *(float*)&this->unk64 = bestDur;
-        this->unk68 = bestIdx;
-        this->unk5C = bestDay;
+        *(float*)&this->scheduledActivityStartHour = bestStart;
+        *(float*)&this->scheduledActivityDuration = bestDur;
+        this->scheduledActivity = bestIdx;
+        this->scheduledActivityDay = bestDay;
     }
 }
 
@@ -666,7 +666,7 @@ void SandBoxActorPackageData::InitLocation(Actor* a2, PackageLocation* a3) {
     unsigned resolvedFromTarget;  // src: GUESS (low)
     unsigned resolvedFromLoc;  // src: GUESS (low)
     char scratch[8];  // src: GUESS (low)
-    char* dst = (char*)&this->unk14;  // src: GUESS (medium)
+    char* dst = (char*)&this->locationHandle;  // src: GUESS (medium)
     int kind = PackageLocation_GetLocType(a3);  // src: GUESS (medium)
     if (kind) {
         if (kind <= 3) {
@@ -699,16 +699,16 @@ void SandBoxActorPackageData::InitLocation(Actor* a2, PackageLocation* a3) {
             formId = BSUntypedPointerHandle_16_10_hNull;
         }
     L16:
-        this->unk14 = formId;
+        this->locationHandle = formId;
     }
     {
         Ref obj(dst);  // src: GUESS (medium)
         Struct_1407bd8d0_ob* ob = (Struct_1407bd8d0_ob*)obj.p;  // src: GUESS (medium)
         if (ob) {
             if (((ExtraDataList*)((BaseExtraList*)&ob->unk70))->GetLinkedRef(0)) {
-                this->unk20 = 0;
+                this->nextLocationTime = 0;
                 float* f = (float*)ExtraDataList_GetPatrolRefData((BaseExtraList*)&ob->unk70);  // src: GUESS (medium)
-                if (f) this->unk20 = (unsigned)(*f * 1000.0f) + appTimer;
+                if (f) this->nextLocationTime = (unsigned)(*f * 1000.0f) + appTimer;
             }
         }
     }
@@ -719,7 +719,7 @@ void SandBoxActorPackageData::InitLocation(Actor* a2, PackageLocation* a3) {
 // locals: src: GUESS (confidence: medium) (named from their use)
 bool SandBoxActorPackageData::UpdateIsActorAtLocation(TESObjectREFR* reference, float value /* src: GUESS (low) */) {
     SKD_FN(1407bda30);
-    RefGuard_1407bda30 guard((unsigned*)&this->unk14);
+    RefGuard_1407bda30 guard((unsigned*)&this->locationHandle);
     TESObjectREFR* object = (TESObjectREFR*)(guard.p);
     if (!object) {
         if (reference) {
@@ -795,17 +795,17 @@ bool SandBoxActorPackageData::UpdateIsActorAtLocation(TESObjectREFR* reference, 
         return false;
     }
 
-    if ((int)this->unk20 == -1) {
+    if ((int)this->nextLocationTime == -1) {
         BaseExtraList* extraList = (BaseExtraList*)(&object->extraList);
         if (extraList && ((ExtraDataList*)extraList)->GetLinkedRef(0)) {
-            this->unk20 = 0;
+            this->nextLocationTime = 0;
             float* patrolRefData = (float*)ExtraDataList_GetPatrolRefData(extraList);
             if (patrolRefData) {
-                this->unk20 = (unsigned int)(__int64)(*patrolRefData * kFloat_1000) + (appTimer);
+                this->nextLocationTime = (unsigned int)(__int64)(*patrolRefData * kFloat_1000) + (appTimer);
             }
-            if ((unsigned int)this->unk0C <= 6u) {
+            if ((unsigned int)this->currentActivity <= 6u) {
                 unsigned int subobjectByteFlag = Actor_GetActorBaseEnergyLevel(reference);
-                *(float*)&this->unk10 = AiFormulas_ComputeRandomSandboxSubProcessDuration((float)(int)subobjectByteFlag, this->unk0C);
+                *(float*)&this->activityDuration = AiFormulas_ComputeRandomSandboxSubProcessDuration((float)(int)subobjectByteFlag, this->currentActivity);
             }
         }
     }
@@ -822,20 +822,20 @@ bool SandBoxActorPackageData::MoveToNextLocation() {
     SKD_FN(1407bdce0);
     RefG20 fetchedRef;  // src: GUESS (medium)
     fetchedRef.p = 0;
-    BSPointerHandleManagerInterface_GetSmartPointer(&this->unk14, (Struct_14017be10*)&fetchedRef.p);
+    BSPointerHandleManagerInterface_GetSmartPointer(&this->locationHandle, (Struct_14017be10*)&fetchedRef.p);
     Struct_1407bdce0_obj* obj = (Struct_1407bdce0_obj*)fetchedRef.p;  // src: GUESS (medium)
-    if (obj != 0 && this->unk20 != 0xffffffffu && this->unk20 < appTimer) {
+    if (obj != 0 && this->nextLocationTime != 0xffffffffu && this->nextLocationTime < appTimer) {
         TESObjectREFR* replacement = ((ExtraDataList*)((BaseExtraList*)&obj->unk70))->GetLinkedRef(0);  // src: GUESS (medium)
         if (replacement != 0 && ((char*)replacement) != (char*)obj) {
             if ((replacement->_refCount & 0x3ff) == 0) {
-                this->unk14 = BSUntypedPointerHandle_16_10_hNull;
-                this->unk20 = 0xffffffffu;
+                this->locationHandle = BSUntypedPointerHandle_16_10_hNull;
+                this->nextLocationTime = 0xffffffffu;
                 return true;
             } else {
                 unsigned newHandle;  // src: GUESS (medium)
                 CreateRefHandle(&newHandle, replacement);
-                this->unk14 = newHandle;
-                this->unk20 = 0xffffffffu;
+                this->locationHandle = newHandle;
+                this->nextLocationTime = 0xffffffffu;
                 return true;
             }
         }
@@ -849,13 +849,13 @@ bool SandBoxActorPackageData::MoveToNextLocation() {
 void SandBoxActorPackageData::ForgetTargetAndPickProcedure(Actor* ctxA /* src: GUESS (low) */, TESPackage* ctxB /* src: GUESS (low) */) {
     SKD_FN(1407bddd0);
     long long entryOffset = 0;  // src: GUESS (medium) byte offset into the 16-byte entry table
-    Look g((char*)&this->unk4C);  // src: GUESS (medium) resolved handle from +0x4c
-    if (g.p != 0 && 0 < (int)(unsigned)(*(int32_t*)&this->unk28.size)) {
-        unsigned long long remaining = (unsigned)(*(int32_t*)&this->unk28.size);  // src: GUESS (medium) entry count
+    Look g((char*)&this->targetObjectHandle);  // src: GUESS (medium) resolved handle from +0x4c
+    if (g.p != 0 && 0 < (int)(unsigned)(*(int32_t*)&this->foundPlaces.size)) {
+        unsigned long long remaining = (unsigned)(*(int32_t*)&this->foundPlaces.size);  // src: GUESS (medium) entry count
         do {
             // entries keyed by the resolved handle get their +8 field cleared
-            if (*(int*)(*(long long*)&this->unk28 + entryOffset) == (int)this->unk4C)
-                *(int*)(*(long long*)&this->unk28 + 8 + entryOffset) = 0;
+            if (*(int*)(*(long long*)&this->foundPlaces + entryOffset) == (int)this->targetObjectHandle)
+                *(int*)(*(long long*)&this->foundPlaces + 8 + entryOffset) = 0;
             entryOffset = entryOffset + 0x10;
             remaining = remaining - 1;
         } while (remaining != 0);
@@ -872,8 +872,8 @@ int SandBoxActorPackageData::IsActivityActive() {
     SKD_FN(1407bebc0);
     unsigned day = Calendar_GetMidnightsPassed(Calendar_pInstance);
     float hour = Calendar_GetHour((const Struct_140645ef0*)(*(void**)&Calendar_pInstance));
-    if ((this->unk68) != -1) {
-        unsigned d1 = this->unk5C;
+    if ((this->scheduledActivity) != -1) {
+        unsigned d1 = this->scheduledActivityDay;
         unsigned d2 = d1;
         float end;
         for (end = F_(float, this, 0x60) + F_(float, this, 0x64); 24.0f <= end; end = end - 24.0f)
@@ -890,11 +890,11 @@ void SandBoxActorPackageData::ReleaseTargetObject() {
     SKD_FN(1407bfc40);
     if (g_pTESDataHandler == 0 || TESDataHandler_GetClearingData(g_pTESDataHandler) == 0) {
         RefGuard g(0);
-        BSPointerHandleManagerInterface_GetSmartPointer(&this->unk4C, (Struct_14017be10*)&g.p);
-        if (g.p) TESObjectREFR_SetMarkerReserved(g.p, this->unk50, 0, 0, 0);
+        BSPointerHandleManagerInterface_GetSmartPointer(&this->targetObjectHandle, (Struct_14017be10*)&g.p);
+        if (g.p) TESObjectREFR_SetMarkerReserved(g.p, this->targetMarkerIndex, 0, 0, 0);
     }
-    this->unk4C = BSUntypedPointerHandle_16_10_hNull;
-    this->unk50 = 0x7f;
+    this->targetObjectHandle = BSUntypedPointerHandle_16_10_hNull;
+    this->targetMarkerIndex = 0x7f;
 }
 
 // sub_1407bd670  name: SandBoxActorPackageData::HandleSubprocessFinished  // src: LE_MAP (?HandleSubprocessFinished@SandBoxActorPackageData@@QAEXXZ, matched within its source file (tools: small pool), confidence: medium: score 10.2, gap 7.7)
@@ -903,7 +903,7 @@ void SandBoxActorPackageData::HandleSubprocessFinished() {
     SKD_FN(1407bd670);
     this->ReleaseTargetObject();
     *(uint8_t*)&this->unk44 = 1;
-    this->unk08 = 1;  // +0x08 is padding in the inferred layout
+    this->procedureState = 1;  // +0x08 is padding in the inferred layout
 }
 
 // sub_1407bdea0  name: SandBoxActorPackageData::PickProcedure  // src: LE_MAP (order: between 1407bd370 and 1407bf320, callees or strings agree)
@@ -1060,47 +1060,47 @@ bool SandBoxActorPackageData::ShouldPickNewProcedure(TESObjectREFR* ref /* src: 
         }
         if (((unsigned char*)&this->unk44)[2] != 0 && !bit_not_set(cell->unk2A, 4)) {
             ((unsigned char*)&this->unk44)[2] = 0;
-            this->unk40 = (*(unsigned int*)&appTimer);
+            this->nextScanTime = (*(unsigned int*)&appTimer);
             return true;
         }
         if (changed) {
-            this->unk40 = (*(unsigned int*)&appTimer);
+            this->nextScanTime = (*(unsigned int*)&appTimer);
             return true;
         }
     }
 
     RefGuard_1407be8d0 g1;  // src: GUESS (medium)
-    ((bool (*)(void* handle, void* out))BSPointerHandleManagerInterface_GetSmartPointer)(&this->unk14, &g1.p);
+    ((bool (*)(void* handle, void* out))BSPointerHandleManagerInterface_GetSmartPointer)(&this->locationHandle, &g1.p);
     Opaque_1407be8d0_activeRef* activeRef = (Opaque_1407be8d0_activeRef*)g1.p;  // src: GUESS (low)
-    if (activeRef && this->unk0C != 5) {
-        unsigned int stamp = this->unk20;  // src: GUESS (low)
+    if (activeRef && this->currentActivity != 5) {
+        unsigned int stamp = this->nextLocationTime;  // src: GUESS (low)
         if (stamp != 0xFFFFFFFF && (*(unsigned int*)&appTimer) > stamp) {
             return true;
         }
     }
 
-    int kind = this->unk0C;  // src: GUESS (medium)
+    int kind = this->currentActivity;  // src: GUESS (medium)
     if ((kind == 0 || kind == 5) && (Actor_GetAttackState(ref) - 12U) <= 1U) {
         return false;
     }
 
     if (*(uint8_t*)&this->unk44 != 0 ||
-        this->unk0C == -1 ||
-        (*(float*)&this->unk10) <= 0.0f ||
+        this->currentActivity == -1 ||
+        (*(float*)&this->activityDuration) <= 0.0f ||
         ((float*)&this->unk18)[1] == 0.0f) {
         return true;
     }
 
     RefGuard_1407be8d0 g2;  // src: GUESS (medium)
-    ((bool (*)(void* handle, void* out))BSPointerHandleManagerInterface_GetSmartPointer)(&this->unk4C, &g2.p);
+    ((bool (*)(void* handle, void* out))BSPointerHandleManagerInterface_GetSmartPointer)(&this->targetObjectHandle, &g2.p);
     TESObjectREFR* ref2 = (TESObjectREFR*)g2.p;  // src: GUESS (low)
-    if ((this->unk08 != 3 && ref2 && TESObjectREFR_GetMarkerUsed(ref2, this->unk50, 1)) ||
+    if ((this->procedureState != 3 && ref2 && TESObjectREFR_GetMarkerUsed(ref2, this->targetMarkerIndex, 1)) ||
         SandBoxActorPackageData_IsActivityFinished(this, nullptr)) {
         return true;
     }
 
     if ((unsigned char)this->IsActivityActive()) {
-        s64 idx = *(int*)&this->unk68;  // src: GUESS (medium)
+        s64 idx = *(int*)&this->scheduledActivity;  // src: GUESS (medium)
         if ((int)idx != -1) {
             unsigned char flag;  // src: GUESS (medium)
             if ((int)idx == 0) {
@@ -1108,10 +1108,10 @@ bool SandBoxActorPackageData::ShouldPickNewProcedure(TESObjectREFR* ref /* src: 
             } else if ((unsigned int)((int)idx - 1) <= 2U) {
                 flag = ((unsigned char*)&this->unk44)[1];
             } else {
-                return this->unk0C != ((int*)g_SandBoxActorPackageData_data)[idx];
+                return this->currentActivity != ((int*)g_SandBoxActorPackageData_data)[idx];
             }
             if (flag) {
-                return this->unk0C != ((int*)g_SandBoxActorPackageData_data)[idx];
+                return this->currentActivity != ((int*)g_SandBoxActorPackageData_data)[idx];
             }
         }
     }
@@ -1132,7 +1132,7 @@ bool SandBoxActorPackageData::ShouldPickNewProcedure(TESObjectREFR* ref /* src: 
     } else {
         adjusted = dist - (float)((int)(signed char)fracA - (int)(signed char)fracB);
     }
-    return adjusted > (*(float*)&this->unk10);
+    return adjusted > (*(float*)&this->activityDuration);
 }
 
 // sub_1407bec60  name: SandBoxActorPackageData::IsActivityFinished  // src: LE_MAP (?IsActivityFinished@SandBoxActorPackageData@@QAE_NPA_N@Z, best candidate within its source file (tools: small pool), confidence: medium: score 8.8, 3.0 above the next one)
@@ -1145,10 +1145,10 @@ bool SandBoxActorPackageData::IsActivityFinished(char* outFlag /* src: GUESS (me
     float now = ((float (*)(void*))Calendar_GetHour)((*(void**)&Calendar_pInstance));  // src: GUESS (high) (global clock hour)
     char sameDayFlag = 0;  // src: GUESS (medium) (written to *outFlag)
     // -1 at +0x68 marks an unset this
-    if (this->unk68 != -1) {
-        unsigned n = this->unk5C;  // src: GUESS (medium) (scheduled day)
+    if (this->scheduledActivity != -1) {
+        unsigned n = this->scheduledActivityDay;  // src: GUESS (medium) (scheduled day)
         float f;  // src: GUESS (medium) (scheduled time in hours)
-        for (f = (*(float*)&this->unk64) + *(float*)&this->unk60; 24.0f <= f; f = f + -24.0f) n = n + 1;  // src: GUESS (confidence: medium) (read off the code: member float*)
+        for (f = (*(float*)&this->scheduledActivityDuration) + *(float*)&this->scheduledActivityStartHour; 24.0f <= f; f = f + -24.0f) n = n + 1;  // src: GUESS (confidence: medium) (read off the code: member float*)
         if (day == n) {
             if (now < f) return false;
             sameDayFlag = 1;
@@ -1299,40 +1299,40 @@ char SandBoxActorPackageData::EvaluateReferenceforUse(TESObjectREFR* visitor /* 
 // sub_1407bf320: serializes actor crime/combat state and array entries to BGSSaveGameBuffer
 void SandBoxActorPackageData::SaveGame_1407bf320(BGSSaveGameBuffer* buf) {
     SKD_FN(1407bf320);
-    SaveData(buf, &this->unk08, 4, 4, 0);
-    SaveData(buf, &this->unk0C, 4, 4, 0);
-    SaveData(buf, &this->unk10, 4, 4, 0);
+    SaveData(buf, &this->procedureState, 4, 4, 0);
+    SaveData(buf, &this->currentActivity, 4, 4, 0);
+    SaveData(buf, &this->activityDuration, 4, 4, 0);
     SaveData(buf, &this->unk18, 4, 4, 0);
     SaveData(buf, ((Struct_1407bf320_self*)this)->unk1C, 4, 4, 0);
-    SaveData(buf, &this->unk20, 4, 4, 0);
-    SaveData(buf, &this->unk10, 4, 4, 0);
-    SaveData(buf, &this->unk40, 4, 4, 0);
+    SaveData(buf, &this->nextLocationTime, 4, 4, 0);
+    SaveData(buf, &this->activityDuration, 4, 4, 0);
+    SaveData(buf, &this->nextScanTime, 4, 4, 0);
     SaveData(buf, &this->unk44, 1, 1, 0);
     SaveData(buf, ((Struct_1407bf320_self*)this)->unk45, 1, 1, 0);
     SaveData(buf, ((Struct_1407bf320_self*)this)->unk46, 1, 1, 0);
     SaveData(buf, ((Struct_1407bf320_self*)this)->unk47, 1, 1, 0);
     SaveData(buf, &this->unk48[0], 4, 4, 0);
-    SaveData(buf, &this->unk50, 1, 1, 0);
+    SaveData(buf, &this->targetMarkerIndex, 1, 1, 0);
 
     unsigned int diff = (*(unsigned int*)&appTimer) - this->unk58;
     SaveData(buf, &diff, 4, 4, 0);
 
-    SaveData(buf, &this->unk5C, 4, 4, 0);
-    SaveData(buf, &this->unk60[0], 4, 4, 0);
-    SaveData(buf, &this->unk64, 4, 4, 0);
-    SaveData(buf, &this->unk68, 4, 4, 0);
-    SaveData(buf, &this->unk6C, 7, 1, 0);
+    SaveData(buf, &this->scheduledActivityDay, 4, 4, 0);
+    SaveData(buf, &this->scheduledActivityStartHour[0], 4, 4, 0);
+    SaveData(buf, &this->scheduledActivityDuration, 4, 4, 0);
+    SaveData(buf, &this->scheduledActivity, 4, 4, 0);
+    SaveData(buf, &this->picksSinceActivity, 7, 1, 0);
 
-    unsigned int h1 = this->unk14;
+    unsigned int h1 = this->locationHandle;
     BGSSaveGameBuffer_WriteRefHandle(buf, &h1, 0);
 
-    unsigned int h2 = this->unk4C;
+    unsigned int h2 = this->targetObjectHandle;
     BGSSaveGameBuffer_WriteRefHandle(buf, &h2, 0);
 
-    unsigned int h3 = this->unk54;
+    unsigned int h3 = this->previousObjectHandle;
     BGSSaveGameBuffer_WriteRefHandle(buf, &h3, 0);
 
-    ArrayHeader* arr = reinterpret_cast<ArrayHeader*>((char*)&this->unk28);
+    ArrayHeader* arr = reinterpret_cast<ArrayHeader*>((char*)&this->foundPlaces);
     unsigned int count = arr ? arr->size : 0;
     buf->SaveVariableSizedValue(count, nullptr, nullptr);
 
@@ -1355,35 +1355,35 @@ void SandBoxActorPackageData::SaveGame_1407bf320(BGSSaveGameBuffer* buf) {
 void SandBoxActorPackageData::InitLoadGame() {
     SKD_FN(1407bf9e0);
     RefGuard_1407bf9e0 ref1;
-    ((bool (*)(void* handle, void* out))BSPointerHandleManagerInterface_GetSmartPointer)(&this->unk4C, &ref1.p);
+    ((bool (*)(void* handle, void* out))BSPointerHandleManagerInterface_GetSmartPointer)(&this->targetObjectHandle, &ref1.p);
     TESObjectREFR* p1 = (TESObjectREFR*)(ref1.p);
     if (p1) {
         ((void (*)(TESForm* self, bool on))TESObjectREFR_SetTargeted)(p1, true);
     }
 
     RefGuard_1407bf9e0 ref2;
-    ((bool (*)(void* handle, void* out))BSPointerHandleManagerInterface_GetSmartPointer)(&this->unk54, &ref2.p);
+    ((bool (*)(void* handle, void* out))BSPointerHandleManagerInterface_GetSmartPointer)(&this->previousObjectHandle, &ref2.p);
     TESForm* p2 = (TESForm*)(ref2.p);
     if (p2) {
         ((void (*)(TESForm* self, bool on))TESObjectREFR_SetTargeted)(p2, true);
     }
 
-    int count = (this->unk28.size);
+    int count = (this->foundPlaces.size);
     bool removed = false;
     int i = 0;
     if (count > 0) {
         do {
-            char* base = (char*)(*(void**)&this->unk28);
+            char* base = (char*)(*(void**)&this->foundPlaces);
             int* elem = (int*)(base + (long long)i * 16);
             int state = elem[1];
             if (elem[0] != 0 || state == 2 || state == 4) {
                 ++i;
             } else {
-                int curCount = (this->unk28.size);
+                int curCount = (this->foundPlaces.size);
                 unsigned int rem = curCount - i - 1;
                 unsigned int moveCnt = rem < 1 ? rem : 1;
-                BSTArrayBase_MoveItems(&this->unk28.size, base, i, curCount - moveCnt, moveCnt, 0x10);
-                --(*(int32_t*)&this->unk28.size);
+                BSTArrayBase_MoveItems(&this->foundPlaces.size, base, i, curCount - moveCnt, moveCnt, 0x10);
+                --(*(int32_t*)&this->foundPlaces.size);
                 --count;
                 removed = true;
             }
@@ -1394,28 +1394,28 @@ void SandBoxActorPackageData::InitLoadGame() {
         if (!TESObjectREFR_HasFreeMarker(p1, false)) {
             goto reset_fields;
         }
-        ((bool (*)(TESObjectREFR* self, unsigned int p2, Actor* p3, char p4, char p5))TESObjectREFR_SetMarkerReserved)(p1, this->unk50, 0, 1, 0);
+        ((bool (*)(TESObjectREFR* self, unsigned int p2, Actor* p3, char p4, char p5))TESObjectREFR_SetMarkerReserved)(p1, this->targetMarkerIndex, 0, 1, 0);
     }
     if (removed || !p1) {
     reset_fields:
-        this->unk0C = -1;
-        this->unk10 = 0;
-        this->unk4C = (*(unsigned int*)&BSUntypedPointerHandle_16_10_hNull);
-        this->unk50 = 0x7F;
+        this->currentActivity = -1;
+        this->activityDuration = 0;
+        this->targetObjectHandle = (*(unsigned int*)&BSUntypedPointerHandle_16_10_hNull);
+        this->targetMarkerIndex = 0x7F;
         *(uint8_t*)&this->unk44 = 1;
-        this->unk40 = 0;
+        this->nextScanTime = 0;
     }
 
     RefGuard_1407bf9e0 ref3;
-    ((bool (*)(void* handle, void* out))BSPointerHandleManagerInterface_GetSmartPointer)(&this->unk14, &ref3.p);
+    ((bool (*)(void* handle, void* out))BSPointerHandleManagerInterface_GetSmartPointer)(&this->locationHandle, &ref3.p);
     TESObjectREFR* p3 = (TESObjectREFR*)ref3.p;
-    if (p3 && this->unk20 == 0) {
-        *(int*)&this->unk20 = -1;
+    if (p3 && this->nextLocationTime == 0) {
+        *(int*)&this->nextLocationTime = -1;
         if (((ExtraDataList*)((BaseExtraList*)&p3->extraList))->GetLinkedRef(0)) {
-            this->unk20 = 0;
+            this->nextLocationTime = 0;
             float* fptr = (float*)((void* (*)(void* p1))ExtraDataList_GetPatrolRefData)(&p3->extraList);
             if (fptr) {
-                this->unk20 = (unsigned int)(long long)(*fptr * kFloat_1000) + (*(unsigned int*)&appTimer);
+                this->nextLocationTime = (unsigned int)(long long)(*fptr * kFloat_1000) + (*(unsigned int*)&appTimer);
             }
         }
     }

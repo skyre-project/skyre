@@ -283,7 +283,7 @@ __forceinline void Make(LaunchData& data, ProjectilePointer& made, bool& isNew) 
 // How far the player has drawn the bow decides how strong the arrow is. Also shows how many arrows are left.
 __forceinline void SetBowPower(Projectile* arrow, TESObjectWEAP* bow) {
     const unsigned int kVATSPlayback = 4;  // src: COMMONLIB (VATS_MODE)
-    const float drawTime = sub_140761ec0(&g_pPlayer->unkBB0);
+    const float drawTime = sub_140761ec0(&g_pPlayer->bowDrawTimers);
     if (((const VATS*)VATS_pInstance)->mode == kVATSPlayback) {
         arrow->power = 1.0f;
     } else {
@@ -388,7 +388,7 @@ unsigned int* Projectile::Launch(char* data_) {
     Projectile* const projectile = made.p;
     if (projectile) {
         const bool isPlayers = data.shooter && data.shooter == (TESObjectREFR*)TESObjectREFR_pPlayerRefr;
-        projectile->unk1B0 = *(const uint64_t*)&data.unk60;  // two floats
+        projectile->spreadAngles = *(const uint64_t*)&data.unk60;  // two floats
         SetFlag(projectile, kNoDamageOutsideCombat, data.noDamageOutsideCombat);
         SetFlag(projectile, kAddedVisualEffectOnGround, false);
         if (isPlayers) SetFlag(projectile, kAutoAim, data.autoAim);

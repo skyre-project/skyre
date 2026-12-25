@@ -39,12 +39,12 @@ void* DetectionState::SaveGame(BGSSaveGameBuffer* stream /* src: GUESS (medium) 
     SKD_FN(1407c67d0);
     unsigned zero = 0;  // src: GUESS (high) zero-valued stack argument
     sub_140639f00_w5((char*)stream, &this->level, 4u, 4u, zero);
-    sub_140639f00_w5((char*)stream, &this->unk14, 1u, 1u, zero);
-    sub_140639f00_w5((char*)stream, &this->unk15, 1u, 1u, zero);
-    sub_140639f00_w5((char*)stream, &this->unk16, 1u, 1u, zero);
-    sub_140639f00_w5((char*)stream, &this->unk1C, 0xCu, zero + 4, zero);
-    sub_140639f00_w5((char*)stream, &this->unk2C, 0xCu, zero + 4, zero);
-    sub_140639f00_w5((char*)stream, &this->unk3C, 0xCu, zero + 4, zero);
+    sub_140639f00_w5((char*)stream, &this->hasLOS, 1u, 1u, zero);
+    sub_140639f00_w5((char*)stream, &this->has360LOS, 1u, 1u, zero);
+    sub_140639f00_w5((char*)stream, &this->losValue, 1u, 1u, zero);
+    sub_140639f00_w5((char*)stream, &this->lastSeenLocation, 0xCu, zero + 4, zero);
+    sub_140639f00_w5((char*)stream, &this->lastDetectedLocation, 0xCu, zero + 4, zero);
+    sub_140639f00_w5((char*)stream, &this->lastNoticedLocation, 0xCu, zero + 4, zero);
     // +0x18/+0x28/+0x38 are passed as sub-object addresses, not scalar reads
     AITimeStamp_SaveGame(&this->last360LOSTimeStamp, stream);
     AITimeStamp_SaveGame(&this->lastDetectedTimeStamp, stream);
@@ -58,12 +58,12 @@ void DetectionState::LoadGame(BGSLoadGameBuffer* buffer /* src: GUESS (medium) *
     SKD_FN(1407c68d0);
     // Fixed-size fields first, then the three embedded sub-objects.
     buffer->LoadDataEndian(&this->level, 4);
-    buffer->LoadDataEndian(&this->unk14, 1);
-    buffer->LoadDataEndian(&this->unk15, 1);
-    buffer->LoadDataEndian(&this->unk16, 1);
-    buffer->LoadDataEndian(&this->unk1C, 0xC);
-    buffer->LoadDataEndian(&this->unk2C, 0xC);
-    buffer->LoadDataEndian(&this->unk3C, 0xC);
+    buffer->LoadDataEndian(&this->hasLOS, 1);
+    buffer->LoadDataEndian(&this->has360LOS, 1);
+    buffer->LoadDataEndian(&this->losValue, 1);
+    buffer->LoadDataEndian(&this->lastSeenLocation, 0xC);
+    buffer->LoadDataEndian(&this->lastDetectedLocation, 0xC);
+    buffer->LoadDataEndian(&this->lastNoticedLocation, 0xC);
     AITimeStamp_LoadGame(&this->last360LOSTimeStamp, buffer);
     AITimeStamp_LoadGame(&this->lastDetectedTimeStamp, buffer);
     AITimeStamp_LoadGame(&this->detectionRunTimeStamp, buffer);
@@ -82,21 +82,21 @@ DetectionState* DetectionState::Construct_1407c6510() {
     // derived part
     this->level = 0xFFFFFC18u;  // detection value -1000
     *(void**)this = vtbl_141937990;
-    *(unsigned short*)&this->unk14 = 0;
-    this->unk16 = 0;
+    *(unsigned short*)&this->hasLOS = 0;
+    this->losValue = 0;
     // three {-FLT_MAX, default vec3} slots
     *(unsigned int*)&this->last360LOSTimeStamp = 0xFF7FFFFFu;
-    this->unk1C.x = NiPoint3_ZERO;
-    this->unk1C.y = g_HighProcessData_ctor_float;
-    this->unk1C.z = g_HighProcessData_ctor_float_2;
+    this->lastSeenLocation.x = NiPoint3_ZERO;
+    this->lastSeenLocation.y = g_HighProcessData_ctor_float;
+    this->lastSeenLocation.z = g_HighProcessData_ctor_float_2;
     *(unsigned int*)&this->lastDetectedTimeStamp = 0xFF7FFFFFu;
-    this->unk2C.x = NiPoint3_ZERO;
-    this->unk2C.y = g_HighProcessData_ctor_float;
-    this->unk2C.z = g_HighProcessData_ctor_float_2;
+    this->lastDetectedLocation.x = NiPoint3_ZERO;
+    this->lastDetectedLocation.y = g_HighProcessData_ctor_float;
+    this->lastDetectedLocation.z = g_HighProcessData_ctor_float_2;
     *(unsigned int*)&this->detectionRunTimeStamp = 0xFF7FFFFFu;
-    this->unk3C.x = NiPoint3_ZERO;
-    this->unk3C.y = g_HighProcessData_ctor_float;
-    this->unk3C.z = g_HighProcessData_ctor_float_2;
+    this->lastNoticedLocation.x = NiPoint3_ZERO;
+    this->lastNoticedLocation.y = g_HighProcessData_ctor_float;
+    this->lastNoticedLocation.z = g_HighProcessData_ctor_float_2;
     return this;  // src: GUESS (low)
 }
 
@@ -107,31 +107,31 @@ DetectionState* DetectionState::Construct_1407c6510() {
 unsigned long long DetectionState::SetState(int detection /* src: GUESS (medium) */, char flagA /* src: GUESS (low) */, char hasPos0 /* src: GUESS (medium) */, unsigned char flagB /* src: GUESS (low) */, unsigned* pos0 /* src: GUESS (medium) */, unsigned* pos1 /* src: GUESS (medium) */) {
     SKD_FN(1407c6600);
     u64 result = flagB;  // src: GUESS (low) return value holding the last written byte [retyped result -> u64: GUESS (confidence: low), read off the code]
-    this->unk16 = flagB;
+    this->losValue = flagB;
     this->level = detection;
-    this->unk14 = flagA;
-    this->unk15 = hasPos0;
+    this->hasLOS = flagA;
+    this->has360LOS = hasPos0;
     if (hasPos0) {
         this->last360LOSTimeStamp = AITimer_fTimer;
-        *(unsigned int*)&this->unk1C.x = pos0[0];
-        *(unsigned int*)&this->unk1C.y = pos0[1];
+        *(unsigned int*)&this->lastSeenLocation.x = pos0[0];
+        *(unsigned int*)&this->lastSeenLocation.y = pos0[1];
         result = pos0[2];
-        *(unsigned int*)&this->unk1C.z = result;
+        *(unsigned int*)&this->lastSeenLocation.z = result;
     }
     if (detection <= 0) {
         if (detection == 0) {
-            *(unsigned int*)&this->unk3C.x = pos1[0];
-            *(unsigned int*)&this->unk3C.y = pos1[1];
+            *(unsigned int*)&this->lastNoticedLocation.x = pos1[0];
+            *(unsigned int*)&this->lastNoticedLocation.y = pos1[1];
             result = pos1[2];
-            *(unsigned int*)&this->unk3C.z = result;
+            *(unsigned int*)&this->lastNoticedLocation.z = result;
         }
         this->detectionRunTimeStamp = AITimer_fTimer;
     } else {
         this->lastDetectedTimeStamp = AITimer_fTimer;
-        *(unsigned int*)&this->unk2C.x = pos1[0];
-        *(unsigned int*)&this->unk2C.y = pos1[1];
+        *(unsigned int*)&this->lastDetectedLocation.x = pos1[0];
+        *(unsigned int*)&this->lastDetectedLocation.y = pos1[1];
         result = pos1[2];
-        *(unsigned int*)&this->unk2C.z = result;
+        *(unsigned int*)&this->lastDetectedLocation.z = result;
         this->detectionRunTimeStamp = AITimer_fTimer;
     }
     return result;
@@ -149,17 +149,17 @@ void DetectionState::Reset() {
     this->detectionRunTimeStamp = ninf;
     // 0xFFFFFC18 is the 32-bit pattern for -1000 (detection value).
     this->level = 0xFFFFFC18u;
-    *(unsigned short*)&this->unk14 = 0;
-    this->unk16 = 0;
-    this->unk1C.x = NiPoint3_ZERO;
-    this->unk1C.y = g_HighProcessData_ctor_float;
-    this->unk1C.z = g_HighProcessData_ctor_float_2;
-    this->unk2C.x = NiPoint3_ZERO;
-    this->unk2C.y = g_HighProcessData_ctor_float;
-    this->unk2C.z = g_HighProcessData_ctor_float_2;
-    this->unk3C.x = NiPoint3_ZERO;
-    this->unk3C.y = g_HighProcessData_ctor_float;
-    this->unk3C.z = g_HighProcessData_ctor_float_2;
+    *(unsigned short*)&this->hasLOS = 0;
+    this->losValue = 0;
+    this->lastSeenLocation.x = NiPoint3_ZERO;
+    this->lastSeenLocation.y = g_HighProcessData_ctor_float;
+    this->lastSeenLocation.z = g_HighProcessData_ctor_float_2;
+    this->lastDetectedLocation.x = NiPoint3_ZERO;
+    this->lastDetectedLocation.y = g_HighProcessData_ctor_float;
+    this->lastDetectedLocation.z = g_HighProcessData_ctor_float_2;
+    this->lastNoticedLocation.x = NiPoint3_ZERO;
+    this->lastNoticedLocation.y = g_HighProcessData_ctor_float;
+    this->lastNoticedLocation.z = g_HighProcessData_ctor_float_2;
 }
 
 // sub_1407c6760  name: DetectionState::CopyFrom  // src: GUESS (confidence: low) (DetectionState type in source header; copies every field from a2 into self; no vtable or callers named)
@@ -169,18 +169,18 @@ unsigned DetectionState::CopyFrom(DetectionState* src /* src: GUESS (high) */) {
     unsigned slot34;  // src: GUESS (low) - temp for the +0x34 copy, also the return value
     if (src) {
         this->level = (unsigned int)src->level;
-        this->unk14 = src->unk14;
-        this->unk15 = src->unk15;
-        this->unk16 = src->unk16;
+        this->hasLOS = src->hasLOS;
+        this->has360LOS = src->has360LOS;
+        this->losValue = src->losValue;
         this->last360LOSTimeStamp = src->last360LOSTimeStamp;
-        this->unk1C.x = src->unk1C.x;
-        this->unk1C.y = src->unk1C.y;
-        this->unk1C.z = src->unk1C.z;
+        this->lastSeenLocation.x = src->lastSeenLocation.x;
+        this->lastSeenLocation.y = src->lastSeenLocation.y;
+        this->lastSeenLocation.z = src->lastSeenLocation.z;
         this->lastDetectedTimeStamp = src->lastDetectedTimeStamp;
-        this->unk2C.x = src->unk2C.x;
-        this->unk2C.y = src->unk2C.y;
-        slot34 = *(unsigned int*)&src->unk2C.z;
-        *(unsigned int*)&this->unk2C.z = slot34;
+        this->lastDetectedLocation.x = src->lastDetectedLocation.x;
+        this->lastDetectedLocation.y = src->lastDetectedLocation.y;
+        slot34 = *(unsigned int*)&src->lastDetectedLocation.z;
+        *(unsigned int*)&this->lastDetectedLocation.z = slot34;
         this->detectionRunTimeStamp = src->detectionRunTimeStamp;
     }
     return slot34;  // src: GUESS (low)

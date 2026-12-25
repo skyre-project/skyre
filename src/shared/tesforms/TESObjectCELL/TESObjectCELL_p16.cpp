@@ -372,7 +372,7 @@ unsigned long long TESObjectCELL::GetLightingTemplateFlags() {
     LOADED_CELL_DATA* lighting = this->loadedData;  // src: GUESS (medium) (BGSLightingTemplate pointer from +0x130)
     if (!lighting)
         return 0;
-    return (unsigned int)lighting->unk16C;
+    return (unsigned int)lighting->criticalQueuedRefCount;
 }
 
 // sub_1402cb250  name: TESObjectCELL::GetVisibilityData  // src: LE_MAP (matched by hand, confidence: medium: object order, body, callers; TESObjectCELL::GetVisibilityData: gives the terrain visibility data of an exterior cell's cellData, null for interiors; the search over neighbour cells reads it)

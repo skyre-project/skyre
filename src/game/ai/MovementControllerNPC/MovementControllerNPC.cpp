@@ -1159,8 +1159,8 @@ MovementControllerNPC* MovementControllerNPC::Construct(unsigned formId /* src: 
     new ((char*)&this->messagesA) Ent((char*)&this->messagesA);
     new ((char*)&this->unk170) Ent((char*)&this->unk170);
     new ((char*)&this->unk188) Ent((char*)&this->unk188);
-    this->unk1A0 = 0;
-    this->unk1A8 = 0;
+    this->animationSetLock = 0;
+    this->animationSet = 0;
     this->idleMessage = 0;
     this->actorPtr = 0;
     *(long long*)&this->movementType = 2;
@@ -1922,16 +1922,16 @@ void MovementControllerNPC::LoadGame(BGSLoadGameBuffer* buffer /* src: GUESS (lo
     char hasData = 1;  // src: GUESS (medium) (flag: lock-protected block follows)
     stream.ReadByte(&hasData);
     if (hasData) {
-        SpinLockGuard_1407972f0 lockGuard((volatile unsigned long*)&this->unk1A0);  // src: GUESS (medium) (guards 0x1A0 block)
+        SpinLockGuard_1407972f0 lockGuard((volatile unsigned long*)&this->animationSetLock);  // src: GUESS (medium) (guards 0x1A0 block)
         void** pOut;  // src: GUESS (low) (output slot at 0x1A8)
         if (this->unk188.size > 0) {
             ReturnObjectArrayToPool((char*)&this->unk188, 1);
-            pOut = &this->unk1A8;
+            pOut = &this->animationSet;
             *pOut = nullptr;
         } else {
-            pOut = &this->unk1A8;
+            pOut = &this->animationSet;
         }
-        BGSAnimationSystemUtils_LoadAnimationSet_dac80(buffer, 0, &this->__vftable_IAnimationSetCallbackFunctor_, &this->unk1A0, pOut, false);
+        BGSAnimationSystemUtils_LoadAnimationSet_dac80(buffer, 0, &this->__vftable_IAnimationSetCallbackFunctor_, &this->animationSetLock, pOut, false);
 
         MovementMessagePlayIdle* oldObj = this->idleMessage;  // src: GUESS (medium) (previously held object)
         if (oldObj) {
@@ -2294,9 +2294,9 @@ unsigned int MovementControllerNPC::MessageDelivered(MovementMessageMovementType
     unsigned int result = curId;  // src: GUESS (medium)
     if (ownerId == (int)curId) {
         Struct_140798d30_v9* guard;  // src: GUESS (medium)
-        BSAutoLock_BSSpinLock_ctor(&guard, &this->unk1A0);
-        if (this->unk1A8 != 0)
-            this->unk1A8 = 0;
+        BSAutoLock_BSSpinLock_ctor(&guard, &this->animationSetLock);
+        if (this->animationSet != 0)
+            this->animationSet = 0;
         // guard holds the spin lock record; offset 0 is the owner thread id, offset 4 the recursion count
         Struct_140798d30_v9* lock = guard;  // src: GUESS (medium)
         if (lock) {
@@ -2578,7 +2578,7 @@ void MovementControllerNPC::SaveGame(BGSSaveGameBuffer* saveBuf /* src: GUESS (m
         Opaque_140796be0_lockGuard* lockGuard = nullptr;
         ((void** (*)(void** guard, volatile unsigned long* lock))BSAutoLock_BSSpinLock_ctor)((void**)&lockGuard, (volatile unsigned long*)((char*)this + 0x1a0));
         WriteU8_50(s, 1);
-        BGSAnimationSystemUtils_SaveAnimationSet(saveBuf, this->unk1A8, (char*)this + 0x188, 1);
+        BGSAnimationSystemUtils_SaveAnimationSet(saveBuf, this->animationSet, (char*)this + 0x188, 1);
         if (this->idleMessage) {
             WriteU8_50(s, 1);
             MovementMessagePlayIdle* obj = this->idleMessage;

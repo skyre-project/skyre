@@ -31,7 +31,7 @@ struct BSTask {
     // flat union member was: const BSTask_vtbl* vtbl;                      // classhdr: vtable access
 
     int32_t refCount;                         // 08  volatile std::int32_t
-    uint32_t unk0C;                           // 0C  std::uint32_t
+    uint32_t taskState;                       // 0C  std::uint32_t  // src: GUESS (confidence: high) (task state 0..6, changed by compare-and-swap in the task managers)
     uint32_t unk10;                           // 10  std::uint32_t
     unsigned char _pad_14[0x4];
 
@@ -44,5 +44,5 @@ struct BSTask {
 
 static_assert(sizeof(BSTask) == 0x18, "BSTask layout");
 static_assert(offsetof(BSTask, refCount) == 0x08, "BSTask layout");
-static_assert(offsetof(BSTask, unk0C) == 0x0C, "BSTask layout");
+static_assert(offsetof(BSTask, taskState) == 0x0C, "BSTask layout");
 static_assert(offsetof(BSTask, unk10) == 0x10, "BSTask layout");

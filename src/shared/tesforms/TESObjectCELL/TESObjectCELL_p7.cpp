@@ -17,16 +17,16 @@ void TESObjectCELL::ClearPortalGraph() {
     TagScope g(0x1a);
     LOADED_CELL_DATA* lightingRef = this->loadedData;  // src: GUESS (medium) pointer slot holding the ref
     if (lightingRef) {
-        Struct_1402bd4b0* ref = lightingRef->unk00;  // src: GUESS (medium) ref held at slot [0]
+        Struct_1402bd4b0* ref = lightingRef->portalGraph;  // src: GUESS (medium) ref held at slot [0]
         if (ref) {
             // Clear the portal graph reference first if it points at this ref
             if ((*(unsigned char*)&this->cellFlags & 1) && ((void*)g_pMainShadowSceneNode->portalGraph) == ref) {
                 g_pMainShadowSceneNode->SetPortalGraph(0);
                 lightingRef = this->loadedData;
-                ref = lightingRef->unk00;
+                ref = lightingRef->portalGraph;
             }
             if (ref) {
-                lightingRef->unk00 = 0;
+                lightingRef->portalGraph = 0;
                 Rel8(ref);
             }
             // Free the loaded data only on the non-flagged path

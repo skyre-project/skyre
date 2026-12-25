@@ -246,17 +246,17 @@ extern "C" __int64 sub_140a68370(void* a1, void* a2);
 // sub_140607f40: updates entries in a list from lookup records
 void InstalledContent::UpdateItemEntries() {
     SKD_FN(140607f40);
-    BSPlatform_PopulateContentIDsAndResolve_Thunk((long long)this->unk20);
+    BSPlatform_PopulateContentIDsAndResolve_Thunk((long long)this->dataFolderContent);
     unsigned int i = 0;  // src: GUESS (medium) loop index over unk50 entries
-    if ((unsigned int)(*(int32_t*)&this->unk40.size) > 0) {
+    if ((unsigned int)(*(int32_t*)&this->registeredPluginEntries.size) > 0) {
         do {
             // each list entry is a pointer to a record whose key string is read below
-            Struct_140607f40_elem* elem = (Struct_140607f40_elem*)((char**)(*(void**)&this->unk40))[i];  // src: GUESS (medium) list entry record
+            Struct_140607f40_elem* elem = (Struct_140607f40_elem*)((char**)(*(void**)&this->registeredPluginEntries))[i];  // src: GUESS (medium) list entry record
             RawItemData rawKey((const char*)elem->unk00);  // src: GUESS (medium)
             ItemData item(*(const ItemData*)&rawKey);  // src: GUESS (medium)
             BSPlatform_ContentId_assign(&elem->unk10, &item.f0);
             ++i;
-        } while (i < (unsigned int)(*(int32_t*)&this->unk40.size));
+        } while (i < (unsigned int)(*(int32_t*)&this->registeredPluginEntries.size));
     }
 }
 
@@ -293,9 +293,9 @@ void* InstalledContent::sub_140608580(const char* name /* src: GUESS (low) */, c
         record = 0;
     }
     entryArgs[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-    entryArgs[1] = &this->unk28;
-    unsigned index = BSTArrayBase_AddUninitialized(&this->unk28.size, entryArgs, this->unk28.capacity, 8);  // src: GUESS (medium)
-    void** slots = (void**)this->unk28.data;  // src: GUESS (medium)
+    entryArgs[1] = &this->pluginEntries;
+    unsigned index = BSTArrayBase_AddUninitialized(&this->pluginEntries.size, entryArgs, this->pluginEntries.capacity, 8);  // src: GUESS (medium)
+    void** slots = (void**)this->pluginEntries.data;  // src: GUESS (medium)
     slots[index] = record;
     return slots;  // src: GUESS (low)
 }
@@ -387,36 +387,36 @@ unsigned int InstalledContent::AddEntry(void* inputs__p, void* srcRec__p, char* 
             status = 8;
 
         // drop existing entries with the same name from both lists
-        for (unsigned int j = 0; j < (unsigned int)(*(int32_t*)&this->unk28.size); ++j) {
-            Entry56** arr = (Entry56**)(*(void**)&this->unk28);
+        for (unsigned int j = 0; j < (unsigned int)(*(int32_t*)&this->pluginEntries.size); ++j) {
+            Entry56** arr = (Entry56**)(*(void**)&this->pluginEntries);
             if (!_stricmp(arr[j]->s0, entry->s0)) {
                 Entry56* old = arr[j];
                 if (old)
                     delete old;
-                unsigned int cnt = this->unk28.size;
+                unsigned int cnt = this->pluginEntries.size;
                 if (cnt == 1) {
-                    if (*(void**)&this->unk28)
-                        this->unk28.size = 0;
+                    if (*(void**)&this->pluginEntries)
+                        this->pluginEntries.size = 0;
                 } else {
-                    BSTArrayBase_MoveItems(&this->unk28.size, (char*)(*(void**)&this->unk28), j, j + 1, cnt - j - 1, 8);
-                    --this->unk28.size;
+                    BSTArrayBase_MoveItems(&this->pluginEntries.size, (char*)(*(void**)&this->pluginEntries), j, j + 1, cnt - j - 1, 8);
+                    --this->pluginEntries.size;
                 }
             }
         }
 
-        for (unsigned int k = 0; k < (unsigned int)(*(int32_t*)&this->unk40.size); ++k) {
-            Entry56** arr = (Entry56**)(*(void**)&this->unk40);
+        for (unsigned int k = 0; k < (unsigned int)(*(int32_t*)&this->registeredPluginEntries.size); ++k) {
+            Entry56** arr = (Entry56**)(*(void**)&this->registeredPluginEntries);
             if (!_stricmp(arr[k]->s0, entry->s0)) {
                 Entry56* old = arr[k];
                 if (old)
                     delete old;
-                unsigned int cnt = this->unk40.size;
+                unsigned int cnt = this->registeredPluginEntries.size;
                 if (cnt == 1) {
-                    if (*(void**)&this->unk40)
-                        this->unk40.size = 0;
+                    if (*(void**)&this->registeredPluginEntries)
+                        this->registeredPluginEntries.size = 0;
                 } else {
-                    BSTArrayBase_MoveItems(&this->unk40.size, (char*)(*(void**)&this->unk40), k, k + 1, cnt - k - 1, 8);
-                    --this->unk40.size;
+                    BSTArrayBase_MoveItems(&this->registeredPluginEntries.size, (char*)(*(void**)&this->registeredPluginEntries), k, k + 1, cnt - k - 1, 8);
+                    --this->registeredPluginEntries.size;
                 }
             }
         }
@@ -427,14 +427,14 @@ unsigned int InstalledContent::AddEntry(void* inputs__p, void* srcRec__p, char* 
         IAllocatorFunctor fn;
         fn.vftable = &vtbl_1417e16e8;
         if (isB) {
-            Struct_140608d30_target* target = (Struct_140608d30_target*)&this->unk40;
+            Struct_140608d30_target* target = (Struct_140608d30_target*)&this->registeredPluginEntries;
             fn.alloc = target;
             unsigned int pos = BSTArrayBase_AddUninitialized(&((Struct_140608d30_target_2*)target)->unk10, &fn, target->unk08, 8);
             if (pos != 0xFFFFFFFF)
                 (*(Entry56***)target)[pos] = entry;
             sub_140a683f0(g_Main_Init_ptr, entry, 1, status == 8);
         } else {
-            Struct_140608d30_target* target = (Struct_140608d30_target*)&this->unk28;
+            Struct_140608d30_target* target = (Struct_140608d30_target*)&this->pluginEntries;
             fn.alloc = target;
             unsigned int pos = BSTArrayBase_AddUninitialized(&((Struct_140608d30_target_2*)target)->unk10, &fn, target->unk08, 8);
             if (pos != 0xFFFFFFFF)
@@ -453,20 +453,20 @@ long long InstalledContent::Init() {
     s64 calleeResult;  // src: GUESS (low)
     InstalledContent_Reset(this);
     ((void (*)(void*))BSPlatform_InitContentCatalog_Thunk)((*(void**)&g_Main_Init_ptr));
-    InstalledContent_ScanDataFolder(this->unk20);
-    calleeResult = sub_140a68250((*(void**)&g_Main_Init_ptr), &this->unk28, &this->unk40);  // src: GUESS (low)
+    InstalledContent_ScanDataFolder(this->dataFolderContent);
+    calleeResult = sub_140a68250((*(void**)&g_Main_Init_ptr), &this->pluginEntries, &this->registeredPluginEntries);  // src: GUESS (low)
     // mark init complete; flag byte is read by later users
-    this->unk18 = 1;
+    this->isInitialized = 1;
     return calleeResult;  // src: GUESS (low)
 }
 
 // sub_140609580  name: InstalledContent::Reset  // src: GUESS (confidence: medium) (clears two entry arrays, frees each 0x38-byte entry, zeroes counts; likely called from destructor)
 void InstalledContent::Reset() {
     SKD_FN(140609580);
-    this->unk18 = 0;
+    this->isInitialized = 0;
     // release each entry in the first array, then reset its count
-    for (unsigned entryIndex = 0; entryIndex < (unsigned)(*(int32_t*)&this->unk28.size); entryIndex = entryIndex + 1) {  // src: GUESS (medium)
-        char** entries = (char**)(*(void**)&this->unk28);  // src: GUESS (medium)
+    for (unsigned entryIndex = 0; entryIndex < (unsigned)(*(int32_t*)&this->pluginEntries.size); entryIndex = entryIndex + 1) {  // src: GUESS (medium)
+        char** entries = (char**)(*(void**)&this->pluginEntries);  // src: GUESS (medium)
         Struct_140609580_entry* entry = (Struct_140609580_entry*)entries[entryIndex];  // src: GUESS (low)
         if (entry) {
             ((void (*)(void* self))BSPlatform_ContentId_dtor)(&entry->unk10);
@@ -475,13 +475,13 @@ void InstalledContent::Reset() {
             ((void (*)(void* block, unsigned long long size))operator_delete_sized)(entry, 0x38);
         }
     }
-    if (*(void**)&this->unk28) {
-        BSTArrayHeapAllocator_Deallocate(&this->unk28);
-        this->unk28.size = 0;
+    if (*(void**)&this->pluginEntries) {
+        BSTArrayHeapAllocator_Deallocate(&this->pluginEntries);
+        this->pluginEntries.size = 0;
     }
     // same release pass for the second array
-    for (unsigned entryIndex2 = 0; entryIndex2 < (unsigned)(*(int32_t*)&this->unk40.size); entryIndex2 = entryIndex2 + 1) {  // src: GUESS (medium)
-        char** entries2 = (char**)(*(void**)&this->unk40);  // src: GUESS (medium)
+    for (unsigned entryIndex2 = 0; entryIndex2 < (unsigned)(*(int32_t*)&this->registeredPluginEntries.size); entryIndex2 = entryIndex2 + 1) {  // src: GUESS (medium)
+        char** entries2 = (char**)(*(void**)&this->registeredPluginEntries);  // src: GUESS (medium)
         Struct_140609580_entry2* entry2 = (Struct_140609580_entry2*)entries2[entryIndex2];  // src: GUESS (low)
         if (entry2) {
             ((void (*)(void* self))BSPlatform_ContentId_dtor)(&entry2->unk10);
@@ -490,16 +490,16 @@ void InstalledContent::Reset() {
             ((void (*)(void* block, unsigned long long size))operator_delete_sized)(entry2, 0x38);
         }
     }
-    if (*(void**)&this->unk40) {
-        BSTArrayHeapAllocator_Deallocate(&this->unk40);
-        this->unk40.size = 0;
+    if (*(void**)&this->registeredPluginEntries) {
+        BSTArrayHeapAllocator_Deallocate(&this->registeredPluginEntries);
+        this->registeredPluginEntries.size = 0;
     }
 }
 
 // sub_140608090  name: InstalledContent::CallField20  // src: GUESS (confidence: low) (passes on the field at that offset; nothing else happens)
 bool InstalledContent::CallField20() {
     SKD_FN(140608090);
-    return sub_14060ba70(this->unk20);
+    return sub_14060ba70(this->dataFolderContent);
 }
 
 // sub_14060a120  name: InstalledContent::RemoveNamedEntry  // src: GUESS (confidence: medium) (removes entry pointer from one of two arrays by linear search, then frees the 0x38-byte entry; paire)
@@ -507,11 +507,11 @@ bool InstalledContent::CallField20() {
 void InstalledContent::RemoveNamedEntry(void* entry__p) {
     SKD_FN(14060a120);
     Struct_14060a120_entry* entry /* src: GUESS (high) */ = (Struct_14060a120_entry*)entry__p;
-    unsigned* firstCountPtr = &this->unk28.size;  // src: GUESS (medium)
+    unsigned* firstCountPtr = &this->pluginEntries.size;  // src: GUESS (medium)
     unsigned firstCount = *firstCountPtr;  // src: GUESS (medium)
     unsigned i = 0;  // src: GUESS (medium)
     if (firstCount) {
-        char** firstArray = (char**)this->unk28.data;  // src: GUESS (medium)
+        char** firstArray = (char**)this->pluginEntries.data;  // src: GUESS (medium)
         while (firstArray[i] != (char*)entry) {
             if (++i >= firstCount)
                 goto check_second;
@@ -527,13 +527,13 @@ void InstalledContent::RemoveNamedEntry(void* entry__p) {
     }
 
 check_second:
-    unsigned* secondCountPtr = &this->unk40.size;  // src: GUESS (medium)
+    unsigned* secondCountPtr = &this->registeredPluginEntries.size;  // src: GUESS (medium)
     i = 0;
     unsigned secondCount = *secondCountPtr;  // src: GUESS (medium)
     if (!secondCount)
         return;
     {
-        char** secondArray = (char**)this->unk40.data;  // src: GUESS (medium)
+        char** secondArray = (char**)this->registeredPluginEntries.data;  // src: GUESS (medium)
         while (secondArray[i] != (char*)entry) {
             if (++i >= secondCount)
                 return;
@@ -563,28 +563,28 @@ unsigned InstalledContent::InstalledContent_ActivateNamedEntry(char* name /* src
     unsigned i = 0;  // src: GUESS (medium)
     char*** arr;  // src: GUESS (medium)
     // First pass searches the list at +0x28 (count at +0x38), second pass the list at +0x40 (count at +0x50).
-    if (this->unk28.size) {
+    if (this->pluginEntries.size) {
         do {
-            char*** base = (char***)this->unk28.data;  // src: GUESS (medium)
+            char*** base = (char***)this->pluginEntries.data;  // src: GUESS (medium)
             if (_stricmp(*base[i], name) == 0) {
-                arr = (char***)this->unk28.data;
+                arr = (char***)this->pluginEntries.data;
                 goto found;
             }
             ++i;
-        } while (i < this->unk28.size);
+        } while (i < this->pluginEntries.size);
     }
 
     i = 0;
-    if (!this->unk40.size)
+    if (!this->registeredPluginEntries.size)
         return 7;
     do {
-        char*** base = (char***)this->unk28.data;  // src: GUESS (medium)
+        char*** base = (char***)this->pluginEntries.data;  // src: GUESS (medium)
         if (_stricmp(*base[i], name) == 0) {
-            arr = (char***)this->unk40.data;
+            arr = (char***)this->registeredPluginEntries.data;
             goto found;
         }
         ++i;
-    } while (i < this->unk40.size);
+    } while (i < this->registeredPluginEntries.size);
     return 7;
 
 found:

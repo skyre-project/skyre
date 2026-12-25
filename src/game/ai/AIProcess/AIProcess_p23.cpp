@@ -509,7 +509,7 @@ void AIProcess::LoadGame(Actor* a2, BGSLoadGameBuffer* a3) {
     a3->LoadDataEndian(&this->middleHigh->reservationSlot, 4u);
     a3->LoadDataEndian(&this->middleHigh->aimingTarget, 1u);
     a3->LoadDataEndian(&this->middleHigh->packageIdleNumber, 4u);
-    a3->LoadDataEndian(&this->middleHigh->unk298, 4u);
+    a3->LoadDataEndian(&this->middleHigh->sitWaitTimer, 4u);
     a3->LoadDataEndian(&this->middleHigh->unk31E, 1u);
     a3->LoadDataEndian(&this->middleHigh->playedBeginIdles, 1u);
     a3->LoadDataEndian(&this->middleHigh->unk314, 1u);
@@ -708,7 +708,7 @@ void AIProcess::LoadGame(Actor* a2, BGSLoadGameBuffer* a3) {
     if (GetBufVersion(a3) >= 8u)
         a3->LoadDataEndian(&this->middleHigh->hostileGuard, 1u);
     if (GetBufVersion(a3) >= 0xDu)
-        a3->LoadDataEndian(&this->middleHigh->unk32E, 1u);
+        a3->LoadDataEndian(&this->middleHigh->hasWaitedBeforeSitting, 1u);
 
     if (this->high) {
         unsigned oldTag2 = core1_tlsAllocTag;
@@ -727,20 +727,20 @@ void AIProcess::LoadGame(Actor* a2, BGSLoadGameBuffer* a3) {
         a3->LoadDataEndian(&this->high->detectGreetTimer, 4u);
         a3->LoadDataEndian(&this->high->awarePlayerTimer, 4u);
         a3->LoadDataEndian(&this->high->detectListTimer, 4u);
-        a3->LoadDataEndian(&this->high->unk2A8, 4u);
+        a3->LoadDataEndian(&this->high->actionDelayTimer, 4u);
         a3->LoadDataEndian(&this->high->idleChatterTimer, 4u);
-        a3->LoadDataEndian(&this->high->unk448, 2u);
+        a3->LoadDataEndian(&this->high->procedureUseCount, 2u);
         a3->LoadDataEndian(((Struct_1406f9370_high*)this->high)->unk44A, 2u);
         a3->LoadDataEndian(((Struct_1406f9370_high*)this->high)->unk44C, 2u);
         a3->LoadDataEndian(&this->high->detectAlert, 1u);
         a3->LoadDataEndian(&this->high->rightWeaponLastPos, 0xCu);
         a3->LoadDataEndian(&this->high->leftWeaponLastPos, 0xCu);
-        a3->LoadDataEndian(&this->high->unk368, 4u);
+        a3->LoadDataEndian(&this->high->expressionOverride, 4u);
         a3->LoadDataEndian(&this->high->fadeState, 4u);
         a3->LoadDataEndian(&this->high->fadeAlpha, 4u);
         a3->LoadDataEndian(&this->high->breathTimer, 4u);
         a3->LoadDataEndian(&this->high->aiTalkToNPCTimer, 4u);
-        a3->LoadDataEndian(&this->high->unk378, 4u);
+        a3->LoadDataEndian(&this->high->packageTimeLimit, 4u);
         a3->LoadDataEndian(&this->high->unequippedArmorToSwim, 1u);
         a3->LoadDataEndian(&this->high->numberGuardsPursuing, 4u);
         a3->LoadDataEndian(&this->high->allowForceReadyWeapon, 1u);
@@ -749,7 +749,7 @@ void AIProcess::LoadGame(Actor* a2, BGSLoadGameBuffer* a3) {
         a3->LoadDataEndian(&this->high->detectionModifier, 4u);
         a3->LoadDataEndian(&this->high->detectionModifierTimer, 4u);
         a3->LoadDataEndian(&this->high->checkDeadTalk, 1u);
-        a3->LoadDataEndian(&this->high->unk3C0, 4u);
+        a3->LoadDataEndian(&this->high->lipAnimTime, 4u);
         a3->LoadDataEndian(&this->high->unk2C0, 4u);
         a3->LoadDataEndian(((Struct_1406f9370_high*)this->high)->unk2C4, 4u);
         a3->LoadDataEndian(&this->high->unk2C8, 4u);
@@ -1187,18 +1187,18 @@ void AIProcess::LoadGame(Actor* a2, BGSLoadGameBuffer* a3) {
             }
             {
                 MiddleHighProcessData* p8 = this->middleHigh;
-                Struct_1406f9370_cb* cb = (Struct_1406f9370_cb*)(*(char**)&p8->unk1F0);
+                Struct_1406f9370_cb* cb = (Struct_1406f9370_cb*)(*(char**)&p8->weaponAnimationCallback);
                 if (cb) {
-                    p8->unk1F0 = nullptr;
+                    p8->weaponAnimationCallback = nullptr;
                     if (_InterlockedExchangeAdd((volatile long*)&cb->unk08, -1) == 1)
                         ((PolymorphicObject*)cb)->DeletingDtor(1);
                 }
             }
             {
                 MiddleHighProcessData* p8 = this->middleHigh;
-                Struct_1406f9370_cb* cb = (Struct_1406f9370_cb*)(*(char**)&p8->unk230);
+                Struct_1406f9370_cb* cb = (Struct_1406f9370_cb*)(*(char**)&p8->instantInteractionCallback);
                 if (cb) {
-                    p8->unk230 = nullptr;
+                    p8->instantInteractionCallback = nullptr;
                     if (_InterlockedExchangeAdd((volatile long*)&cb->unk08, -1) == 1)
                         ((PolymorphicObject*)cb)->DeletingDtor(1);
                 }
@@ -1210,15 +1210,15 @@ void AIProcess::LoadGame(Actor* a2, BGSLoadGameBuffer* a3) {
                 WeaponAnimationLoadedCallback* mem = (WeaponAnimationLoadedCallback*)MMAlloc(0x28);
                 Struct_1406f9370_cb* cb = nullptr;
                 if (mem) {
-                    char* b8 = ((char*)this->middleHigh->unk1B8.data);
+                    char* b8 = ((char*)this->middleHigh->animationSets.data);
                     cb = (Struct_1406f9370_cb*)WeaponAnimationLoadedCallback_ctor(mem, this, a2, b8 + 0x20);
                 }
                 MiddleHighProcessData* p8 = this->middleHigh;
-                char* oldCb = ((char*)p8->unk1F0);
+                char* oldCb = ((char*)p8->weaponAnimationCallback);
                 if ((char*)cb != oldCb) {
                     if (cb)
                         _InterlockedIncrement((volatile long*)&cb->unk08);
-                    p8->unk1F0 = cb;
+                    p8->weaponAnimationCallback = cb;
                     if (oldCb && _InterlockedExchangeAdd((volatile long*)(oldCb + 8), -1) == 1)
                         ((PolymorphicObject*)oldCb)->DeletingDtor(1);
                 }
@@ -1243,7 +1243,7 @@ void AIProcess::LoadGame(Actor* a2, BGSLoadGameBuffer* a3) {
 
                 Struct_1406f9370_cb* cb = (Struct_1406f9370_cb*)MMAlloc(0x58);
                 if (cb) {
-                    char* b8 = ((char*)this->middleHigh->unk1B8.data);
+                    char* b8 = ((char*)this->middleHigh->animationSets.data);
                     char* p455 = (char*)&this->high->pickNewIdle;
                     cb->unk08 = 0;
                     *(void**)cb = vtbl_141921640;
@@ -1302,11 +1302,11 @@ void AIProcess::LoadGame(Actor* a2, BGSLoadGameBuffer* a3) {
                         cb = nullptr;
                     }
                     MiddleHighProcessData* p8 = this->middleHigh;
-                    char* oldCb = ((char*)p8->unk230);
+                    char* oldCb = ((char*)p8->instantInteractionCallback);
                     if ((char*)cb != oldCb) {
                         if (cb)
                             _InterlockedIncrement((volatile long*)&cb->unk08);
-                        p8->unk230 = cb;
+                        p8->instantInteractionCallback = cb;
                         if (oldCb && _InterlockedExchangeAdd((volatile long*)(oldCb + 8), -1) == 1)
                             ((PolymorphicObject*)oldCb)->DeletingDtor(1);
                     }
@@ -1316,21 +1316,21 @@ void AIProcess::LoadGame(Actor* a2, BGSLoadGameBuffer* a3) {
 
             unsigned idxloop = 3;
             MiddleHighProcessData* p8_loop = this->middleHigh;
-            if (p8_loop->unk1B8.size > 3u) {
+            if (p8_loop->animationSets.size > 3u) {
                 do {
                     IAnimationSetCallbackFunctor* cbArg = nullptr;
                     bool hasCb = false;
                     if (idxloop == 2) {
-                        cbArg = (IAnimationSetCallbackFunctor*)p8_loop->unk1F0;
+                        cbArg = (IAnimationSetCallbackFunctor*)p8_loop->weaponAnimationCallback;
                         hasCb = (cbArg != nullptr);
                     } else if (idxloop == 3) {
                         cbArg = (IAnimationSetCallbackFunctor*)(*(void**)&this->high->animationSetCallbackFunctor);
                         hasCb = (cbArg != nullptr);
                     } else if (idxloop == 4) {
-                        cbArg = (IAnimationSetCallbackFunctor*)p8_loop->unk230;
+                        cbArg = (IAnimationSetCallbackFunctor*)p8_loop->instantInteractionCallback;
                         hasCb = (cbArg != nullptr);
                     }
-                    void** slotPtr = (void**)((Struct_1406f9370_data_el*)p8_loop->unk1B8.data)[(uint64_t)idxloop].unk00;
+                    void** slotPtr = (void**)((Struct_1406f9370_data_el*)p8_loop->animationSets.data)[(uint64_t)idxloop].unk00;
                     if (hasCb) {
                         BGSAnimationSystemUtils_LoadAnimationSet_dac80(a3, idxloop, cbArg, &p8_loop->lock, slotPtr, false);
                     } else {
@@ -1338,12 +1338,12 @@ void AIProcess::LoadGame(Actor* a2, BGSLoadGameBuffer* a3) {
                     }
                     ++idxloop;
                     p8_loop = this->middleHigh;
-                } while (idxloop < p8_loop->unk1B8.size);
+                } while (idxloop < p8_loop->animationSets.size);
             }
 
             HighProcessData* p10_idle = this->high;
             if (p10_idle->currentProcessIdle) {
-                unsigned* hndPtr = p10_idle ? (unsigned*)&p10_idle->unk350 : &BSUntypedPointerHandle_16_10_hNull;
+                unsigned* hndPtr = p10_idle ? (unsigned*)&p10_idle->currentIdleRefHandle : &BSUntypedPointerHandle_16_10_hNull;
                 unsigned hndVal = *hndPtr;
                 Struct_1406f9370_refOut* refOut = nullptr;
                 BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&hndVal, (char**)&refOut);
@@ -1357,15 +1357,15 @@ void AIProcess::LoadGame(Actor* a2, BGSLoadGameBuffer* a3) {
                 p10_idle = this->high;
             }
 
-            a3->LoadDataEndian(&p10_idle->unk3F8, 2u);
+            a3->LoadDataEndian(&p10_idle->replacedItemTypes, 2u);
             a3->LoadDataEndian(((Struct_1406f9370_high*)this->high)->unk3FA, 2u);
 
             if (GetBufVersion(a3) >= 0x32u) {
                 a3->LoadDataEndian(&this->middleHigh->idleChangeClearTime, 4u);
-                a3->LoadDataEndian(&this->middleHigh->unk32F, 1u);
+                a3->LoadDataEndian(&this->middleHigh->isIdleClearTimerRunning, 1u);
             } else {
                 this->middleHigh->idleChangeClearTime = 0;
-                *((char*)&this->middleHigh->unk32F) = 0;
+                *((char*)&this->middleHigh->isIdleClearTimerRunning) = 0;
             }
 
             if (lockGuard) {

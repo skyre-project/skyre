@@ -984,7 +984,7 @@ void BGSScene::InitItemImpl() {
 
         if (parentForm->eventID == BGSStoryEventManager_GetEventIndex(g_BGSStoryEventManager, 0x41494441)) {
             this->flags |= 0x10u;
-            this->unkB5 = 1;
+            this->isRandomScene = 1;
         }
 
         for (unsigned int i = 0; i < this->phases.size; ++i) {
@@ -1141,7 +1141,7 @@ void BGSScene::Update() {
     if (!*(uint8_t*)&this->isPlaying)
         return;
 
-    if (this->unkB4 && this->unkB3) {
+    if (this->isStopPending && this->isScriptCallbackReceived) {
         this->SetSceneActive(0, 0, 0);
         return;
     }
@@ -1179,7 +1179,7 @@ void BGSScene::Update() {
             }
         }
 
-        if (this->unkB5) {
+        if (this->isRandomScene) {
             if (g_BGSScene_flag || fAnotherRandomSceneTimer > 0.0f)
                 return;
             g_BGSScene_flag = 1;
@@ -1196,18 +1196,18 @@ void BGSScene::Update() {
             }
             this->startPhase = 0;
             this->ForEachAction(1);
-            this->unkB2 = 1;
+            this->isPaused = 1;
         }
-    } else if (this->unkB3) {
-        if (!this->unkB5 && !this->unkB6 && !this->unkB7 && !this->unkB8)
-            this->unkB2 = 0;
-        this->unkB3 = 0;
-    } else if (this->unkB2) {
-        if (this->unkB7) {
+    } else if (this->isScriptCallbackReceived) {
+        if (!this->isRandomScene && !this->isPausedForCombat && !this->isPausedForPlayerDialogue && !this->unkB8)
+            this->isPaused = 0;
+        this->isScriptCallbackReceived = 0;
+    } else if (this->isPaused) {
+        if (this->isPausedForPlayerDialogue) {
             if (!*(uint8_t*)&MenuTopicManager_pInstance->menuOpen) {
-                this->unkB7 = 0;
-                if (!this->unkB6 && !this->unkB8 && !this->unkB5) {
-                    this->unkB2 = 0;
+                this->isPausedForPlayerDialogue = 0;
+                if (!this->isPausedForCombat && !this->unkB8 && !this->isRandomScene) {
+                    this->isPaused = 0;
                     this->ProcessActions_1403a9420();
                 }
             }
@@ -1224,7 +1224,7 @@ void BGSScene::RunScene() {
     unsigned stepIdx = this->startPhase;  // src: GUESS (medium)
     if (stepIdx == 0xffffffffu) return;
     if (*(char*)&this->isPlaying == 0) return;
-    if ((char)this->unkB2 != 0) return;
+    if ((char)this->isPaused != 0) return;
     if (stepIdx >= this->phases.size) {
         // past the last step: count down the wait timer before wrapping or finishing
         float waitTimer = this->aiWalkAwayTimerForConversation;  // src: GUESS (medium)
@@ -1239,7 +1239,7 @@ void BGSScene::RunScene() {
             if (TESCondition_IsTrue_a6e70(&this->conditions, condBuf)) {
                 // wrap to the first step (ProcessActions)
                 this->startPhase = 0;
-                this->unkB1 = 0;
+                this->arePhaseActionsComplete = 0;
                 this->ProcessActions_1403a9330();
                 return;
             }
@@ -1276,13 +1276,13 @@ void BGSScene::RunScene() {
         }
         char flag;  // src: GUESS (medium)
         if (condsPassed) {
-            this->unkB1 = 1;
+            this->arePhaseActionsComplete = 1;
             flag = 1;
         } else {
-            flag = this->unkB1;
+            flag = this->arePhaseActionsComplete;
         }
         if (BGSScenePhase_EndPhase(step, this, this->startPhase, flag) == 0) return;
-        this->unkB1 = 0;
+        this->arePhaseActionsComplete = 0;
     }
     this->startPhase = (int)this->startPhase + 1;
 }
@@ -1317,7 +1317,7 @@ char BGSScene::CanActorsRunScene() {
             result = *(char*)&ctx.s;
         }
     }
-    if (!this->unkB5)
+    if (!this->isRandomScene)
         return result;
     // one-time global float init, guarded by a static flag
     // float init uses GetRandomFloatInRange
@@ -1346,8 +1346,8 @@ void BGSScene::SetSceneActive(char enable /* src: GUESS (high) */, BGSScene* arg
 
     bytes->startPhase = (int)*(long long*)&this->phases.size;
     unsigned int idx = 0;  // src: GUESS (medium) loop index over the child array
-    if (bytes->unkB4 == 0) {
-        bytes->unkB3 = 0;
+    if (bytes->isStopPending == 0) {
+        bytes->isScriptCallbackReceived = 0;
         if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         _A0x01a9fa1f__SceneResultsCallBack* obj = (_A0x01a9fa1f__SceneResultsCallBack*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium) callback object allocated from the memory pool [retyped obj -> _A0x01a9fa1f__SceneResultsCallBack: GUESS (confidence: medium), read off the code]
         if (obj != 0) {
@@ -1377,7 +1377,7 @@ void BGSScene::SetSceneActive(char enable /* src: GUESS (high) */, BGSScene* arg
             if (_InterlockedExchangeAdd((long*)&((Struct_1403a8060_callback*)evt.callback)->unk08, -1) == 1)
                 ((PolymorphicObject*)evt.callback)->DeletingDtor(1);
         }
-        bytes->unkB4 = 1;
+        bytes->isStopPending = 1;
 
         Struct_1403a8060_menu* menu = (Struct_1403a8060_menu*)(long long)this->parentQuest;  // src: GUESS (low) menu-owned data block at this+0x98
         if ((menu->unkDC & 1) != 0 && *(char*)&menu->unkDC >= 0 &&
@@ -1395,8 +1395,8 @@ void BGSScene::SetSceneActive(char enable /* src: GUESS (high) */, BGSScene* arg
 
     Struct_1403a8060_menu* menu = (Struct_1403a8060_menu*)(long long)this->parentQuest;  // src: GUESS (low) menu-owned data block at this+0x98
     if ((menu->unkDC & 1) == 0 || *(char*)&menu->unkDC < 0 ||
-        menu->unk248 != 0 || bytes->unkB3 != 0) {
-        if (g_BGSScene_flag != 0 && bytes->unkB5 != 0) g_BGSScene_flag = 0;
+        menu->unk248 != 0 || bytes->isScriptCallbackReceived != 0) {
+        if (g_BGSScene_flag != 0 && bytes->isRandomScene != 0) g_BGSScene_flag = 0;
         this->ForEachAction(0);
         this->ProcessActions_1403a9330();
         if ((int)*(long long*)&this->phases.size != 0) {
@@ -1406,13 +1406,13 @@ void BGSScene::SetSceneActive(char enable /* src: GUESS (high) */, BGSScene* arg
             } while (idx < bytes->phases.size);
         }
         *(int*)&bytes->startPhase = 0xffffffff;
-        bytes->unkB1 = 0;
+        bytes->arePhaseActionsComplete = 0;
         *(int*)&bytes->aiWalkAwayTimerForConversation = 0x7f7fffff;
         void** vt = *(void***)this;  // src: GUESS (low) object vtable pointer
         ((void (*)(void*, unsigned int))((const TESForm_vtbl*)vt)->RemoveChange)(this, 0x80000000u);  // class: RECORDED (receiver seen in the original game)
-        *(short*)&bytes->unkB3 = 0;
-        if (bytes->unkB5 != 0) (*(int*)&fAnotherRandomSceneTimer) = 0;
-        *(short*)&bytes->unkB6 = 0;
+        *(short*)&bytes->isScriptCallbackReceived = 0;
+        if (bytes->isRandomScene != 0) (*(int*)&fAnotherRandomSceneTimer) = 0;
+        *(short*)&bytes->isPausedForCombat = 0;
         bytes->unkB8 = 0;
         *(char*)&bytes->isPlaying = 0;
         if ((bytes->flags >> 1 & 1) != 0) TESQuest_SetEnabled_d0390((long long)this->parentQuest, 0);
@@ -1518,7 +1518,7 @@ long long BGSScene::ForceSceneStart() {
                 break;
         }
     }
-    self->unkB2 = 1;
+    self->isPaused = 1;
     if (callback) {
         if (_InterlockedExchangeAdd((volatile long*)&callback->_refCount, -1) == 1)
             return (long long)((PolymorphicObject*)callback)->DeletingDtor(1);
@@ -1530,7 +1530,7 @@ long long BGSScene::ForceSceneStart() {
 // sub_1403a8540: evaluates and starts a random scene between two actor references
 void BGSScene::UpdateRandomScene() {
     SKD_FN(1403a8540);
-    if (!this->unkB5)
+    if (!this->isRandomScene)
         return;
 
     Struct_1403a8540_actorA* actorA = nullptr;  // src: GUESS (medium)
@@ -1611,7 +1611,7 @@ void BGSScene::UpdateRandomScene() {
                     ((Actor*)actorB)->InitiateDialogue((Actor*)actorA, nullptr, nullptr);
                 }
                 this->aiWalkAwayTimerForConversation = fAIWalkAwayTimerForConversation;
-                this->unkB2 = 1;
+                this->isPaused = 1;
                 const char* name2 = ((Actor*)actorB)->GetFormEditorID();  // src: GUESS (medium)
                 const char* name1 = ((Actor*)actorA)->GetFormEditorID();  // src: GUESS (medium)
                 DebugLog_Printf(" %s is now starting a random scene %s", name1, name2);
@@ -1732,8 +1732,8 @@ void BGSScene::SaveGame(BGSSaveFormBuffer* buf /* src: GUESS (high) save stream/
     buf->SaveDataEndian(&this->isPlaying, 1);
     // Offsets 0xB4-0xB8 fall in padding in the header, so raw offsets are kept.
     buf->SaveDataEndian(&this->startPhase, 4);
-    buf->SaveDataEndian(&this->unkB1, 1);
-    buf->SaveDataEndian(&this->unkB2, 1);
+    buf->SaveDataEndian(&this->arePhaseActionsComplete, 1);
+    buf->SaveDataEndian(&this->isPaused, 1);
     count = this->actions.size;
     buf->SaveDataEndian(&count, 4);
     for (i = 0; i < count; ++i) {
@@ -1742,16 +1742,16 @@ void BGSScene::SaveGame(BGSSaveFormBuffer* buf /* src: GUESS (high) save stream/
         buf->SaveDataEndian(&actionType, 4);
         obj->SaveGame(buf);
     }
-    buf->SaveDataEndian(&this->unkB3, 1);
-    buf->SaveDataEndian(&this->unkB4, 1);
+    buf->SaveDataEndian(&this->isScriptCallbackReceived, 1);
+    buf->SaveDataEndian(&this->isStopPending, 1);
     buf->SaveDataEndian(dword_1431E0310, 4);
     count = this->phases.size;
     buf->SaveDataEndian(&count, 4);
     for (j = 0; j < count; ++j)
         sub_1403ae090(*(char**)((char*)this->phases.data + j * 8), buf);
-    buf->SaveDataEndian(&this->unkB5, 1);
-    buf->SaveDataEndian(&this->unkB6, 1);
-    buf->SaveDataEndian(&this->unkB7, 1);
+    buf->SaveDataEndian(&this->isRandomScene, 1);
+    buf->SaveDataEndian(&this->isPausedForCombat, 1);
+    buf->SaveDataEndian(&this->isPausedForPlayerDialogue, 1);
     buf->SaveDataEndian(&this->unkB8, 1);
 }
 
@@ -1762,8 +1762,8 @@ void BGSScene::LoadGame(BGSLoadFormBuffer* stream /* src: GUESS (medium) */) {
     ((TESForm*)this)->TESForm::LoadGame(stream);
     stream->LoadDataEndian(&this->isPlaying, 1);
     stream->LoadDataEndian(&this->startPhase, 4);
-    stream->LoadDataEndian(&this->unkB1, 1);
-    stream->LoadDataEndian(&this->unkB2, 1);
+    stream->LoadDataEndian(&this->arePhaseActionsComplete, 1);
+    stream->LoadDataEndian(&this->isPaused, 1);
 
     unsigned int count = 0;  // src: GUESS (medium) (action count read from stream)
     stream->LoadDataEndian(&count, 4);
@@ -1793,8 +1793,8 @@ void BGSScene::LoadGame(BGSLoadFormBuffer* stream /* src: GUESS (medium) */) {
         this->startPhase = 0xFFFFFFFF;
     }
 
-    stream->LoadDataEndian(&this->unkB3, 1);
-    stream->LoadDataEndian(&this->unkB4, 1);
+    stream->LoadDataEndian(&this->isScriptCallbackReceived, 1);
+    stream->LoadDataEndian(&this->isStopPending, 1);
     stream->LoadDataEndian(&(*(unsigned int*)&fAnotherRandomSceneTimer), 4);
     stream->LoadDataEndian(&count, 4);
 
@@ -1810,9 +1810,9 @@ void BGSScene::LoadGame(BGSLoadFormBuffer* stream /* src: GUESS (medium) */) {
         }
     }
 
-    stream->LoadDataEndian(&this->unkB5, 1);
-    stream->LoadDataEndian(&this->unkB6, 1);
-    stream->LoadDataEndian(&this->unkB7, 1);
+    stream->LoadDataEndian(&this->isRandomScene, 1);
+    stream->LoadDataEndian(&this->isPausedForCombat, 1);
+    stream->LoadDataEndian(&this->isPausedForPlayerDialogue, 1);
     stream->LoadDataEndian(&this->unkB8, 1);
 }
 
@@ -1823,9 +1823,9 @@ void BGSScene::Revert(BGSLoadFormBuffer* buf /* src: COMMONLIB (Revert arg a_buf
     uint32_t actionIdx;  // src: GUESS (medium) loop index over actions
     uint32_t phaseIdx;  // src: GUESS (medium) loop index over phases
     TESForm_Revert();
-    *(unsigned short*)&this->isPlaying = 0;  // spans isPlaying + unkB1, no single member
+    *(unsigned short*)&this->isPlaying = 0;  // spans isPlaying + arePhaseActionsComplete, no single member
     this->startPhase = 0xFFFFFFFFu;  // in _pad_BC, no member
-    this->unkB2 = 0;
+    this->isPaused = 0;
     for (actionIdx = 0; actionIdx < this->actions.size; ++actionIdx) {
         BGSSceneAction* action = *(BGSSceneAction**)((char*)this->actions.data + 8 * actionIdx);  // src: GUESS (medium) action object in array
         ((void (*)(void*, void*))(*(BGSSceneAction_vtbl**)(action))->Revert)(action, buf);
@@ -1837,10 +1837,10 @@ void BGSScene::Revert(BGSLoadFormBuffer* buf /* src: COMMONLIB (Revert arg a_buf
             ++phaseIdx;
         } while (phaseIdx < this->phases.size);
     }
-    if (this->unkB5 != 0)
+    if (this->isRandomScene != 0)
         fAnotherRandomSceneTimer = 0.0f;
-    *(unsigned short*)&this->unkB3 = 0;
-    *(unsigned short*)&this->unkB6 = 0;
+    *(unsigned short*)&this->isScriptCallbackReceived = 0;
+    *(unsigned short*)&this->isPausedForCombat = 0;
     this->unkB8 = 0;
 }
 
@@ -1923,7 +1923,7 @@ int BGSScene::RestartActiveActionForAlias(unsigned key) {
                 }
             }
         }
-        this->unkB1 = 0;
+        this->arePhaseActionsComplete = 0;
     }
     if (refObj) {
         volatile long* rc = (long*)&refObj->unk28;

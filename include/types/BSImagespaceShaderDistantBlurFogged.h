@@ -87,5 +87,5 @@ static_assert(offsetof(BSImagespaceShaderDistantBlurFogged, psConstantNames) == 
 static_assert(offsetof(BSImagespaceShaderDistantBlurFogged, samplerNames) == 0x168, "BSImagespaceShaderDistantBlurFogged layout");
 static_assert(offsetof(BSImagespaceShaderDistantBlurFogged, uavNames) == 0x180, "BSImagespaceShaderDistantBlurFogged layout");
 static_assert(offsetof(BSImagespaceShaderDistantBlurFogged, computeShader) == 0x198, "BSImagespaceShaderDistantBlurFogged layout");
-static_assert(offsetof(BSImagespaceShaderDistantBlurFogged, unk1A0) == 0x1A0, "BSImagespaceShaderDistantBlurFogged layout");
+static_assert(offsetof(BSImagespaceShaderDistantBlurFogged, skipsGeometrySetup) == 0x1A0, "BSImagespaceShaderDistantBlurFogged layout");
 static_assert(offsetof(BSImagespaceShaderDistantBlurFogged, isComputeShader) == 0x1A1, "BSImagespaceShaderDistantBlurFogged layout");

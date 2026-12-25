@@ -148,7 +148,7 @@ static_assert(offsetof(BSSubIndexLandTriShape, flags) == 0xF4, "BSSubIndexLandTr
 static_assert(offsetof(BSSubIndexLandTriShape, userData) == 0xF8, "BSSubIndexLandTriShape layout");
 static_assert(offsetof(BSSubIndexLandTriShape, fadeAmount) == 0x100, "BSSubIndexLandTriShape layout");
 static_assert(offsetof(BSSubIndexLandTriShape, lastUpdatedFrameCounter) == 0x104, "BSSubIndexLandTriShape layout");
-static_assert(offsetof(BSSubIndexLandTriShape, unk108) == 0x108, "BSSubIndexLandTriShape layout");
+static_assert(offsetof(BSSubIndexLandTriShape, lodMode) == 0x108, "BSSubIndexLandTriShape layout");
 static_assert(offsetof(BSSubIndexLandTriShape, flags02) == 0x109, "BSSubIndexLandTriShape layout");
 static_assert(offsetof(BSSubIndexLandTriShape, unk10A) == 0x10A, "BSSubIndexLandTriShape layout");
 static_assert(offsetof(BSSubIndexLandTriShape, pad10C) == 0x10C, "BSSubIndexLandTriShape layout");

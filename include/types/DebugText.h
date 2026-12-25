@@ -56,23 +56,23 @@ struct DebugText : public IDebugText {
 
     // flat union member was: const DebugText_vtbl* vtbl;                   // classhdr: vtable access
 
-    uint64_t unk08;                           // 08  std::uint64_t
-    uint64_t unk10;                           // 10  std::uint64_t
+    uint64_t nodeTextHead;                    // 08  std::uint64_t  // src: GUESS (confidence: medium) (head of the linked list of entries whose scene nodes the dtor detaches)
+    uint64_t nodeTextTail;                    // 10  std::uint64_t  // src: GUESS (confidence: medium) (tail of that linked list, updated on unlink in the dtor)
     uint32_t unk18;                           // 18  std::uint32_t
     unsigned char _pad_1C[0x4];
-    uint64_t unk20;                           // 20  std::uint64_t
+    uint64_t textEntries;                     // 20  std::uint64_t  // src: GUESS (confidence: high) (array of on-screen text entries walked by Print, Render and GetDebugText)
     uint16_t unk28;                           // 28  std::uint16_t
     unsigned char _pad_2A[0x6];
     uint32_t unk30;                           // 30  std::uint32_t
     unsigned char _pad_34[0x4];
-    uint64_t unk38;                           // 38  std::uint64_t
+    uint64_t textLock;                        // 38  std::uint64_t  // src: GUESS (confidence: high) (spin lock held by Print and Render while walking the entries)
     int32_t fontHeight;                       // 40  std::int32_t  // src: FO4_PDB +0x40 (old: unk40)
     int32_t unk44;                            // 44  std::int32_t
     int32_t unk48;                            // 48  std::int32_t
     int32_t unk4C;                            // 4C  std::int32_t
     int32_t debugTextLeftRightOffset;         // 50  std::int32_t  // src: EXE +0x50 (old: unk50)
-    int32_t unk54;                            // 54  std::int32_t
-    int32_t unk58;                            // 58  std::int32_t
+    int32_t textRightX;                       // 54  std::int32_t  // src: GUESS (confidence: medium) (screen size value minus the left and right offset setting)
+    int32_t textCenterX;                      // 58  std::int32_t  // src: GUESS (confidence: medium) (midpoint between the left offset and the right position, set in Reset)
     unsigned char _pad_5C[0x4];
 
     // ---- class methods (classhdr.py) ----
@@ -104,17 +104,17 @@ struct DebugText : public IDebugText {
 };
 
 static_assert(sizeof(DebugText) == 0x60, "DebugText layout");
-static_assert(offsetof(DebugText, unk08) == 0x08, "DebugText layout");
-static_assert(offsetof(DebugText, unk10) == 0x10, "DebugText layout");
+static_assert(offsetof(DebugText, nodeTextHead) == 0x08, "DebugText layout");
+static_assert(offsetof(DebugText, nodeTextTail) == 0x10, "DebugText layout");
 static_assert(offsetof(DebugText, unk18) == 0x18, "DebugText layout");
-static_assert(offsetof(DebugText, unk20) == 0x20, "DebugText layout");
+static_assert(offsetof(DebugText, textEntries) == 0x20, "DebugText layout");
 static_assert(offsetof(DebugText, unk28) == 0x28, "DebugText layout");
 static_assert(offsetof(DebugText, unk30) == 0x30, "DebugText layout");
-static_assert(offsetof(DebugText, unk38) == 0x38, "DebugText layout");
+static_assert(offsetof(DebugText, textLock) == 0x38, "DebugText layout");
 static_assert(offsetof(DebugText, fontHeight) == 0x40, "DebugText layout");
 static_assert(offsetof(DebugText, unk44) == 0x44, "DebugText layout");
 static_assert(offsetof(DebugText, unk48) == 0x48, "DebugText layout");
 static_assert(offsetof(DebugText, unk4C) == 0x4C, "DebugText layout");
 static_assert(offsetof(DebugText, debugTextLeftRightOffset) == 0x50, "DebugText layout");
-static_assert(offsetof(DebugText, unk54) == 0x54, "DebugText layout");
-static_assert(offsetof(DebugText, unk58) == 0x58, "DebugText layout");
+static_assert(offsetof(DebugText, textRightX) == 0x54, "DebugText layout");
+static_assert(offsetof(DebugText, textCenterX) == 0x58, "DebugText layout");

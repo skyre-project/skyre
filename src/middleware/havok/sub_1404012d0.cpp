@@ -38,7 +38,7 @@ static __forceinline Box BoxOfWall(Wall* wall) {
 }
 
 extern "C" void sub_1404012d0(LoadedAreaBound* self) {
-    Wall** walls = (Wall**)&self->unk10;
+    Wall** walls = (Wall**)&self->boundaryPhantoms;
     Box box = {kVec4_3p40282e38, kVec4_Neg3p40282e38};
     for (int i = 0; i < kNumWalls; ++i) {
         const Box part = BoxOfWall(walls[i]);

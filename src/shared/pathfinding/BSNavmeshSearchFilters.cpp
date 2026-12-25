@@ -251,21 +251,21 @@ extern "C" void INavmeshSearchFilterSet_dtor(void* a);
 BSNavmeshSearchFilters* BSNavmeshSearchFilters::Construct(BSPathingRequest* request /* src: GUESS (high) */, void* navmesh /* src: GUESS (medium) */, void* userData /* src: GUESS (low) */) {
     SKD_FN(1411fee00);
     *(void**)this = BSNavmeshSearchFilters_vftable;
-    this->unk08 = navmesh;
-    BSNavmeshArrayLock_ctor(&this->unk10[0], navmesh);  // src: GUESS (low)
+    this->allowedNavmeshInfos = navmesh;
+    BSNavmeshArrayLock_ctor(&this->navmeshArrayLock[0], navmesh);  // src: GUESS (low)
     unsigned fltMax = 0x7F7FFFFF;
     float radius = ((Struct_1411fee00_request*)request)->unkAC;
     if (radius == *(float*)&fltMax)
         radius = 0.0f;
-    this->unk128 = ((Struct_1411fee00_request*)request)->unkA0;
-    this->unk130 = radius * radius;
+    this->searchAreaCenter = ((Struct_1411fee00_request*)request)->unkA0;
+    this->searchAreaRadiusSquared = radius * radius;
     unsigned flags = request->actorAttributes.data;
-    this->unk138 = request->actorAttributes.lockData;
+    this->lockData = request->actorAttributes.lockData;
     BSPathingLockData* owner = request->actorAttributes.lockData;
     if (owner)
         _InterlockedIncrement((volatile long*)&owner->_refCount);
-    *(bool*)&this->unk140 = (flags & 0xC) != 8;
-    this->unk148 = userData;
+    *(bool*)&this->canOpenDoors = (flags & 0xC) != 8;
+    this->badTriangleEdges = userData;
     this->badTriangleMultiplier = fBadTriangleMultiplier_Pathfinding;
     float scale40;  // src: GUESS (low)
     float cost40;  // src: GUESS (low)
@@ -284,14 +284,14 @@ BSNavmeshSearchFilters* BSNavmeshSearchFilters::Construct(BSPathingRequest* requ
     bool hasFlag40 = ((attrFlags >> 6) & 1) != 0;  // src: GUESS (low)
     bool hasFlag20 = ((attrFlags >> 5) & 1) != 0;  // src: GUESS (low)
     bool hasFlag10 = ((attrFlags >> 4) & 1) != 0;  // src: GUESS (low)
-    char* arrayHeader = (char*)&this->unk158;  // src: GUESS (medium)
+    char* arrayHeader = (char*)&this->triangleCostCapacity;  // src: GUESS (medium)
     *(unsigned*)arrayHeader = 0x80000000u;
     BSTArrayBase_ctor(&this->unk190.size);  // src: GUESS (low)
-    *(unsigned long long*)&this->unk1A8 = 0;
+    *(unsigned long long*)&this->requiredTriangleFlags = 0;
     {
         AllocFunctor allocator(arrayHeader);  // src: GUESS (low)
         unsigned idx = BSTArrayBase_AddUninitialized(&this->unk190.size, &allocator, *(unsigned*)arrayHeader & 0x7FFFFFFFu, 0x10);  // src: GUESS (low)
-        char* data = (char*)&this->unk160;  // src: GUESS (low)
+        char* data = (char*)&this->triangleCostStorage;  // src: GUESS (low)
         if (*(int*)arrayHeader >= 0)
             data = *(char**)data;
         Struct_1411fee00_e* e = &((Struct_1411fee00_e*)data)[(unsigned long long)idx];
@@ -302,13 +302,13 @@ BSNavmeshSearchFilters* BSNavmeshSearchFilters::Construct(BSPathingRequest* requ
     }
     bool none = !hasFlag20 && !hasFlag40;
     if (!hasFlag10)
-        this->unk1A8 |= 0x200;
+        this->requiredTriangleFlags |= 0x200;
     if (none)
-        this->unk1AC |= 0x200;
+        this->excludedTriangleFlags |= 0x200;
     if (hasFlag10 && !none) {
         AllocFunctor allocator(arrayHeader);  // src: GUESS (low)
         unsigned idx = BSTArrayBase_AddUninitialized(&this->unk190.size, &allocator, *(unsigned*)arrayHeader & 0x7FFFFFFFu, 0x10);  // src: GUESS (low)
-        char* data = (char*)&this->unk160;  // src: GUESS (low)
+        char* data = (char*)&this->triangleCostStorage;  // src: GUESS (low)
         if (*(int*)arrayHeader >= 0)
             data = *(char**)data;
         Struct_1411fee00_e* e = &((Struct_1411fee00_e*)data)[(unsigned long long)idx];
@@ -318,12 +318,12 @@ BSNavmeshSearchFilters* BSNavmeshSearchFilters::Construct(BSPathingRequest* requ
         e->unk0C = scale200;
     }
     if (actorRadius > radiusLimit)
-        this->unk1AC |= 0x10;
-    *(unsigned long long*)&this->unk1B0 = (unsigned long long)(request->restrictions).avoidNodeArray;
+        this->excludedTriangleFlags |= 0x10;
+    *(unsigned long long*)&this->avoidNodeArray = (unsigned long long)(request->restrictions).avoidNodeArray;
     char* ref = (char*)(request->restrictions).avoidNodeArray;
     if (ref)
         _InterlockedIncrement((volatile long*)&((Struct_1411fee00_ref*)ref)->unk18[0]);
-    *(char**)&this->unk1B0 = ref;
+    *(char**)&this->avoidNodeArray = ref;
     this->maxEdgeLength = fMaxEdgeLength_Pathfinding;
     return this;  // src: GUESS (low)
 }
@@ -334,7 +334,7 @@ unsigned char BSNavmeshSearchFilters::CanCrossEdge(char* arTraversalData /* name
     unsigned long long owner = ((Struct_1411ff100_arTraversalData*)arTraversalData)->unk30;  // src: GUESS (medium)
     if ((unsigned long long)((Struct_1411ff100_arTraversalData*)arTraversalData)->unk18 != owner) {
         unsigned long long key = BSNavmesh_QNavmeshInfo((char*)owner);  // src: GUESS (medium)
-        Struct_1411ff100_list* list = (Struct_1411ff100_list*)this->unk08;  // src: GUESS (medium)
+        Struct_1411ff100_list* list = (Struct_1411ff100_list*)this->allowedNavmeshInfos;  // src: GUESS (medium)
         unsigned n = list->unk18;  // src: GUESS (medium)
         unsigned found = 0xFFFFFFFFu;  // src: GUESS (medium)
         unsigned i = 0;  // src: GUESS (low)
@@ -351,14 +351,14 @@ unsigned char BSNavmeshSearchFilters::CanCrossEdge(char* arTraversalData /* name
     }
     unsigned flagsA = ((Struct_1411ff100_unk48*)(((Struct_1411ff100_arTraversalData*)arTraversalData)->unk48))->unk0C;  // src: GUESS (medium)
     unsigned flagsB = ((Struct_1411ff100_unk40*)(((Struct_1411ff100_arTraversalData*)arTraversalData)->unk40))->unk0C;  // src: GUESS (medium)
-    if (this->unk1AC & flagsA)
+    if (this->excludedTriangleFlags & flagsA)
         return 0;
-    unsigned need = this->unk1A8;  // src: GUESS (low)
+    unsigned need = this->requiredTriangleFlags;  // src: GUESS (low)
     if ((need & flagsA) != need)
         return 0;
     unsigned diff = flagsB ^ flagsA;  // src: GUESS (low)
     for (unsigned k = 0; k < this->unk190.size; ++k) {  // src: GUESS (medium)
-        char* arr = (this->unk158 < 0) ? (char*)&this->unk160 : (char*)this->unk160;  // src: GUESS (low)
+        char* arr = (this->triangleCostCapacity < 0) ? (char*)&this->triangleCostStorage : (char*)this->triangleCostStorage;  // src: GUESS (low)
         float* rec = (float*)&((Struct_1411ff100_arr_el*)arr)[k];  // src: GUESS (medium)
         unsigned mask = *(unsigned*)rec;  // src: GUESS (medium)
         if (diff & mask)
@@ -366,9 +366,9 @@ unsigned char BSNavmeshSearchFilters::CanCrossEdge(char* arTraversalData /* name
         float m = (flagsA & mask) ? rec[1] : rec[2];  // src: GUESS (low)
         *arfInOutCost = m * *arfInOutCost;
     }
-    float radius2 = this->unk130;  // src: GUESS (medium)
+    float radius2 = this->searchAreaRadiusSquared;  // src: GUESS (medium)
     if (radius2 > 0.0f) {
-        float* c = (float*)this->unk128;  // src: GUESS (medium)
+        float* c = (float*)this->searchAreaCenter;  // src: GUESS (medium)
         float dy = ((Struct_1411ff100_arTraversalData*)arTraversalData)->unk10 - c[1];  // src: GUESS (low)
         float dx = ((Struct_1411ff100_arTraversalData*)arTraversalData)->unk0C - c[0];  // src: GUESS (low)
         float dz = ((Struct_1411ff100_arTraversalData*)arTraversalData)->unk14 - c[2];  // src: GUESS (low)
@@ -391,23 +391,23 @@ unsigned char BSNavmeshSearchFilters::CanCrossEdge(char* arTraversalData /* name
         }
     }
     if ((((Struct_1411ff100_unk48*)(((Struct_1411ff100_arTraversalData*)arTraversalData)->unk48))->unk0C >> 12) & 1) {
-        if (!this->unk140)
+        if (!this->canOpenDoors)
             return 0;
         if (!BSPathingLockDataUtils_CanActorOpenClosedDoorsOnNavmeshTriangle((char*)((Struct_1411ff100_arTraversalData*)arTraversalData)->unk30, ((Struct_1411ff100_arTraversalData*)arTraversalData)->unk38,
-                                                                             (unsigned long long*)&this->unk138, arfInOutCost))
+                                                                             (unsigned long long*)&this->lockData, arfInOutCost))
             return 0;
     }
     char* ents = 0;  // src: GUESS (low)
-    Struct_1411ff100_set* set = (Struct_1411ff100_set*)this->unk148;  // src: GUESS (medium)
+    Struct_1411ff100_set* set = (Struct_1411ff100_set*)this->badTriangleEdges;  // src: GUESS (medium)
     unsigned cnt = set->unk18;  // src: GUESS (medium)
     for (unsigned e = 0; e < cnt; ++e) {  // src: GUESS (low)
-        ents = ((Struct_1411ff100_unk148*)this->unk148)->unk08;
+        ents = ((Struct_1411ff100_unk148*)this->badTriangleEdges)->unk08;
         if (EntryMatches((char*)&((Struct_1411ff100_a0_el*)ents)[e], arTraversalData)) {
             *arfInOutCost = this->badTriangleMultiplier * *arfInOutCost;
             break;
         }
     }
-    Struct_1407a9f20* mod = this->unk1B0;  // src: GUESS (medium)
+    Struct_1407a9f20* mod = this->avoidNodeArray;  // src: GUESS (medium)
     if (mod) {
         float f = SumAvoidanceShapeWeights((char*)mod, (const float*)&((Struct_1411ff100_arTraversalData*)arTraversalData)->unk0C);  // src: GUESS (low)
         *arfInOutCost = (f + 1.0f) * *arfInOutCost;
@@ -434,19 +434,19 @@ unsigned char BSNavmeshSearchFilters::CanCrossEdge(char* arTraversalData /* name
 // Scalar deleting dtor for INavmeshSearchFilterSet-derived object (size 0x1c0); frees self when a2&1.
 long long BSNavmeshSearchFilters::DeletingDtor(char freeMemory /* src: GUESS (high) */) {
     SKD_FN(1411ff560);
-    sub_1404ee980(&this->unk1B0, (long long*)this->unk1B0);
-    char* ownerPtr = (char*)&this->unk160;  // src: GUESS (low) slot address, replaced by pointer value when unk158 >= 0
-    if (this->unk158 >= 0)
-        ownerPtr = (char*)this->unk160;
+    sub_1404ee980(&this->avoidNodeArray, (long long*)this->avoidNodeArray);
+    char* ownerPtr = (char*)&this->triangleCostStorage;  // src: GUESS (low) slot address, replaced by pointer value when triangleCostCapacity >= 0
+    if (this->triangleCostCapacity >= 0)
+        ownerPtr = (char*)this->triangleCostStorage;
     if (ownerPtr) {
-        BSTSmallArrayHeapAllocatorCore_Deallocate(&this->unk158);
+        BSTSmallArrayHeapAllocatorCore_Deallocate(&this->triangleCostCapacity);
         this->unk190.size = 0;
     }
     BSTArrayBase_dtor_e0ca0(&this->unk190.size);
-    long long refObj = (int64_t)this->unk138;  // src: GUESS (low) refcounted object pointer
+    long long refObj = (int64_t)this->lockData;  // src: GUESS (low) refcounted object pointer
     if (refObj && _InterlockedExchangeAdd((volatile long*)(refObj + 8), -1) == 1)
         ((PolymorphicObject*)refObj)->DeletingDtor(1);
-    BSTSmallArray_Clear_e94a0((int*)&this->unk10[0]);
+    BSTSmallArray_Clear_e94a0((int*)&this->navmeshArrayLock[0]);
     (*(void**)this) = INavmeshSearchFilterSet_vftable;
     if (freeMemory & 1)
         operator_delete_sized(this, 0x1c0);
@@ -458,19 +458,19 @@ long long BSNavmeshSearchFilters::DeletingDtor(char freeMemory /* src: GUESS (hi
 void BSNavmeshSearchFilters::Destruct_1404ee600() {
     SKD_FN(1404ee600);
     try {
-        ((void (*)(BSPathingRequest* unused, void* o))sub_1404ee980)((BSPathingRequest*)&this->unk1B0, this->unk1B0);
-        char* buf = (char*)&this->unk160;  // src: GUESS (medium) (inline or heap buffer selected by sign of 0x158)
-        if (this->unk158 >= 0)
-            buf = (char*)this->unk160;
+        ((void (*)(BSPathingRequest* unused, void* o))sub_1404ee980)((BSPathingRequest*)&this->avoidNodeArray, this->avoidNodeArray);
+        char* buf = (char*)&this->triangleCostStorage;  // src: GUESS (medium) (inline or heap buffer selected by sign of 0x158)
+        if (this->triangleCostCapacity >= 0)
+            buf = (char*)this->triangleCostStorage;
         if (buf) {
-            ((void (*)(void* rec))BSTSmallArrayHeapAllocatorCore_Deallocate)(&this->unk158);
+            ((void (*)(void* rec))BSTSmallArrayHeapAllocatorCore_Deallocate)(&this->triangleCostCapacity);
             this->unk190.size = 0;
         }
         BSTArrayBase_dtor_e0ca0(&this->unk190.size);
-        BSPathingLockData* refCounted = this->unk138;  // src: GUESS (medium) (ref-counted member released below)
+        BSPathingLockData* refCounted = this->lockData;  // src: GUESS (medium) (ref-counted member released below)
         if (refCounted && _InterlockedExchangeAdd((volatile long*)&refCounted->_refCount, 0xFFFFFFFF) == 1)
             ((PolymorphicObject*)refCounted)->DeletingDtor(1);
-        int capField = (*(int*)&this->unk10);  // src: GUESS (low) (signed; sign bit selects storage)
+        int capField = (*(int*)&this->navmeshArrayLock);  // src: GUESS (low) (signed; sign bit selects storage)
         char** arrData = &((Struct_1404ee600_self*)this)->unk18;  // src: GUESS (low) (pointer slot of array)
         char* arrBase = (char*)&((Struct_1404ee600_self*)this)->unk18;  // src: GUESS (low) (array base, inline or heap)
         if (capField >= 0)
@@ -490,7 +490,7 @@ void BSNavmeshSearchFilters::Destruct_1404ee600() {
                     remaining--;
                 } while (remaining);
             }
-            ((void (*)(void* rec))BSTSmallArrayHeapAllocatorCore_Deallocate)(&this->unk10[0]);
+            ((void (*)(void* rec))BSTSmallArrayHeapAllocatorCore_Deallocate)(&this->navmeshArrayLock[0]);
             *arrCount = 0;
         }
         BSTArrayBase_dtor_e0ca0(arrCount);

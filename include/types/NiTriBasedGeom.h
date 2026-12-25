@@ -151,7 +151,7 @@ static_assert(offsetof(NiTriBasedGeom, flags) == 0xF4, "NiTriBasedGeom layout");
 static_assert(offsetof(NiTriBasedGeom, userData) == 0xF8, "NiTriBasedGeom layout");
 static_assert(offsetof(NiTriBasedGeom, fadeAmount) == 0x100, "NiTriBasedGeom layout");
 static_assert(offsetof(NiTriBasedGeom, lastUpdatedFrameCounter) == 0x104, "NiTriBasedGeom layout");
-static_assert(offsetof(NiTriBasedGeom, unk108) == 0x108, "NiTriBasedGeom layout");
+static_assert(offsetof(NiTriBasedGeom, lodMode) == 0x108, "NiTriBasedGeom layout");
 static_assert(offsetof(NiTriBasedGeom, flags02) == 0x109, "NiTriBasedGeom layout");
 static_assert(offsetof(NiTriBasedGeom, unk10A) == 0x10A, "NiTriBasedGeom layout");
 static_assert(offsetof(NiTriBasedGeom, pad10C) == 0x10C, "NiTriBasedGeom layout");

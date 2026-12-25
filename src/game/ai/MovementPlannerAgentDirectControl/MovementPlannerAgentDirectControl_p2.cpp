@@ -33,12 +33,12 @@ void MovementPlannerAgentDirectControl::ClearTargetMovement() {
     SKD_FN(1407a7c50);
     LockGuard g = {(char*)((Struct_1407a7c50_this*)this)->unk28};
     BSReadWriteLock_LockForWrite(g.p);
-    this->unk40 = NiPoint3_ZERO;
-    this->unk44 = g_HighProcessData_ctor_float;
-    this->unk48 = g_HighProcessData_ctor_float_2;
-    this->unk30 = NiPoint3_ZERO;
-    this->unk34 = g_HighProcessData_ctor_float;
+    this->targetAngleX = NiPoint3_ZERO;
+    this->targetAngleY = g_HighProcessData_ctor_float;
+    this->targetAngleZ = g_HighProcessData_ctor_float_2;
+    this->targetDirectionX = NiPoint3_ZERO;
+    this->targetDirectionY = g_HighProcessData_ctor_float;
     // +0x38 is typed uint64 in the header but is written as a float here, so keep the cast
-    *(float*)&this->unk38 = g_HighProcessData_ctor_float_2;
+    *(float*)&this->targetDirectionZ = g_HighProcessData_ctor_float_2;
     ((Struct_1407a7c50_this*)this)->unk3C = 0;
 }

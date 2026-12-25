@@ -694,7 +694,7 @@ __forceinline bool Bind(
     const unsigned propertyCount = BSScript_MergedBoundScript_GetPropertyCount(script);
     if (!self->bindInterface->CreateObject((void*)&name.text, propertyCount, &object->object)) return false;
     self->bindInterface->BindObject(&object->object, handle, true);
-    if (self->unk58) {  // no waiting; src: GUESS (low)
+    if (self->initializesImmediately) {  // no waiting; src: GUESS (low)
         typedef void (*InitProperties)(void*, unsigned long long, Rec**, Script*);
         ((InitProperties)(*(const BSScript__ObjectBindPolicy_vtbl**)self)->Unk_09)(self, handle, &object->object, script);  // class: GUESS (confidence: medium) (read, not recorded)
         return false;
@@ -711,19 +711,19 @@ __forceinline void NoteThing(SkyrimScript__ObjectBindPolicy* self, BSScript__IOb
     };
     const unsigned kUnk22 = 1 << 22;  // of the form flags
     if (TESForm* const form = (TESForm*)things->GetObjectForHandle(kForm, *handle)) form->formFlags |= kUnk22;
-    if (self->unk5A) return;
+    if (self->boundHandleTrackingStopped) return;
     unsigned hash;
     BSCRC32_CRC_8Bytes(&hash, *handle);
-    const Entry* const entries = (const Entry*)self->unkA8.entries;
+    const Entry* const entries = (const Entry*)self->boundHandles.entries;
     if (entries) {
-        const Entry* entry = &entries[hash & (self->unkA8.capacity - 1)];
-        const void* const end = self->unkA8.sentinel;
+        const Entry* entry = &entries[hash & (self->boundHandles.capacity - 1)];
+        const void* const end = self->boundHandles.sentinel;
         if (entry->next)
             for (; entry != end; entry = entry->next)
                 if (entry->handle == *handle) return;
     }
     MemoryTag tag(0x18);
-    BSTScatterTable_Insert_4f8c0((long long)SCATTER_BODY(&self->unkA8), (long long*)handle);
+    BSTScatterTable_Insert_4f8c0((long long)SCATTER_BODY(&self->boundHandles), (long long*)handle);
 }
 
 }
@@ -786,13 +786,13 @@ int SkyrimScript__ObjectBindPolicy::RegisterBoundHandle(long long handleId /* sr
         {
             Guard g;
             BSAutoLock_BSSpinLock_ctor((void**)&g, (volatile unsigned long*)&this->lock);
-            if (!this->unk5A) {
+            if (!this->boundHandleTrackingStopped) {
                 unsigned key[2];
                 BSCRC32_CRC_8Bytes(key, handleId);
-                char* bucket = (char*)this->unkA8.entries;  // src: GUESS (low) hash bucket array
+                char* bucket = (char*)this->boundHandles.entries;  // src: GUESS (low) hash bucket array
                 bool found = false;
                 if (bucket) {
-                    Struct_1409bc830_node* node = ARRAY_ELEMENT(Struct_1409bc830_node, bucket, (key[0] & (this->unkA8.capacity - 1)));
+                    Struct_1409bc830_node* node = ARRAY_ELEMENT(Struct_1409bc830_node, bucket, (key[0] & (this->boundHandles.capacity - 1)));
                     if (node->unk08) {
                         do {
                             if (node->unk00 == handleId) {
@@ -800,13 +800,13 @@ int SkyrimScript__ObjectBindPolicy::RegisterBoundHandle(long long handleId /* sr
                                 break;
                             }
                             node = node->unk08;
-                        } while ((char*)node != (char*)this->unkA8.sentinel);
+                        } while ((char*)node != (char*)this->boundHandles.sentinel);
                     }
                 }
                 if (!found) {
                     unsigned savedTag = core1_tlsAllocTag;  // src: GUESS (medium) saved TLS tag
                     core1_tlsAllocTag = 0x18;
-                    BSTScatterTable_Insert_4f8c0((unsigned long long)&this->unkA8.pad08, &argId);
+                    BSTScatterTable_Insert_4f8c0((unsigned long long)&this->boundHandles.pad08, &argId);
                     core1_tlsAllocTag = savedTag;
                 }
             }
@@ -854,7 +854,7 @@ void SkyrimScript__ObjectBindPolicy::RemoveHandle(void* handle /* src: GUESS (me
         v12 = 0;
         BSCRC32_CRC_8Bytes(&crcKey, (unsigned long long)handle);
         slotRef = (Opaque_1409bc980_slotRef*)&v12;
-        if (BSScatterTable_Erase(&this->unk60.pad08, (char*)this->unk60.entries, crcKey, (void**)&keyVal, (void**)&slotRef))
+        if (BSScatterTable_Erase(&this->waitingScripts.pad08, (char*)this->waitingScripts.entries, crcKey, (void**)&keyVal, (void**)&slotRef))
             ClearRefCountedEntryArray((char*)&v12);
         if ((int)v12 == 1) {
             sub_140630200((int*)v13[2]);
@@ -865,11 +865,11 @@ void SkyrimScript__ObjectBindPolicy::RemoveHandle(void* handle /* src: GUESS (me
 
     // scan the attached-handle array for the key and remove it
     foundIdx = 0xFFFFFFFF;
-    count = this->unk90.size;
+    count = this->unfilledAliasHandles.size;
     idx = 0;
     if (count) {
         while (foundIdx == 0xFFFFFFFF) {
-            if (((void**)(*(char**)&this->unk90))[idx] == handle)
+            if (((void**)(*(char**)&this->unfilledAliasHandles))[idx] == handle)
                 foundIdx = idx;
             if (++idx >= count) {
                 if (foundIdx == 0xFFFFFFFF)
@@ -878,11 +878,11 @@ void SkyrimScript__ObjectBindPolicy::RemoveHandle(void* handle /* src: GUESS (me
             }
         }
         if (count == 1) {
-            if (*(void**)&this->unk90)
-                this->unk90.size = 0;
+            if (*(void**)&this->unfilledAliasHandles)
+                this->unfilledAliasHandles.size = 0;
         } else {
-            BSTArrayBase_MoveItems(&this->unk90.size, *(char**)&this->unk90, foundIdx, foundIdx + 1, count - foundIdx - 1, 8);
-            --*(int*)&this->unk90.size;
+            BSTArrayBase_MoveItems(&this->unfilledAliasHandles.size, *(char**)&this->unfilledAliasHandles, foundIdx, foundIdx + 1, count - foundIdx - 1, 8);
+            --*(int*)&this->unfilledAliasHandles.size;
         }
     }
 LABEL_17:
@@ -938,19 +938,19 @@ void SkyrimScript__ObjectBindPolicy::RemoveBinding(unsigned long long key /* src
         unsigned int hash;  // src: GUESS (medium)
         BSCRC32_CRC_8Bytes(&hash, key);
         OptionalEntry* optPtr = &opt;  // src: GUESS (medium)
-        if (BSScatterTable_Erase((char*)SCATTER_BODY(&this->unk60), (char*)this->unk60.entries, hash, (void**)&key, (void**)&optPtr)) {
+        if (BSScatterTable_Erase((char*)SCATTER_BODY(&this->waitingScripts), (char*)this->waitingScripts.entries, hash, (void**)&key, (void**)&optPtr)) {
             ClearRefCountedEntryArray((char*)&opt);
         }
     }
 
     unsigned int idx = 0xFFFFFFFF;  // src: GUESS (medium)
-    unsigned int size = this->unk90.size;  // src: GUESS (medium)
+    unsigned int size = this->unfilledAliasHandles.size;  // src: GUESS (medium)
     unsigned int i = 0;  // src: GUESS (medium)
     if (size) {
         do {
             if (idx != 0xFFFFFFFF)
                 break;
-            unsigned long long* data = *(unsigned long long**)&this->unk90;  // src: GUESS (medium)
+            unsigned long long* data = *(unsigned long long**)&this->unfilledAliasHandles;  // src: GUESS (medium)
             if (data[i] == key)
                 idx = i;
             ++i;
@@ -958,11 +958,11 @@ void SkyrimScript__ObjectBindPolicy::RemoveBinding(unsigned long long key /* src
 
         if (idx != 0xFFFFFFFF) {
             if (size == 1) {
-                if (*(void**)&this->unk90)
-                    this->unk90.size = 0;
+                if (*(void**)&this->unfilledAliasHandles)
+                    this->unfilledAliasHandles.size = 0;
             } else {
-                BSTArrayBase_MoveItems(&this->unk90.size, *(char**)&this->unk90, idx, idx + 1, size - idx - 1, 8);
-                --this->unk90.size;
+                BSTArrayBase_MoveItems(&this->unfilledAliasHandles.size, *(char**)&this->unfilledAliasHandles, idx, idx + 1, size - idx - 1, 8);
+                --this->unfilledAliasHandles.size;
             }
         }
     }
@@ -983,10 +983,10 @@ unsigned int SkyrimScript__ObjectBindPolicy::Reset() {
     unsigned int restoreTag = savedTag;  // src: GUESS (medium)
     *tlsTag = 0x18;
     BSAutoLock_BSSpinLock_ctor((void**)&guardHolder, (volatile unsigned long*)&this->lock);
-    BSTScatterTable_Clear_bf770((char*)SCATTER_BODY(&this->unk60), (void**)&unkHolder, true);
-    if (*(void**)&this->unk90) {
-        BSTArrayHeapAllocator_Deallocate((void**)&this->unk90);
-        this->unk90.size = 0;
+    BSTScatterTable_Clear_bf770((char*)SCATTER_BODY(&this->waitingScripts), (void**)&unkHolder, true);
+    if (*(void**)&this->unfilledAliasHandles) {
+        BSTArrayHeapAllocator_Deallocate((void**)&this->unfilledAliasHandles);
+        this->unfilledAliasHandles.size = 0;
     }
     // lock owner record: thread id at +0, recursion count at +4
     Struct_1409bce70_guardHolder* owner = guardHolder;  // src: GUESS (medium)
@@ -1085,7 +1085,7 @@ unsigned int SkyrimScript__ObjectBindPolicy::ReleaseLock() {
     SKD_FN(1409bd1a0);
     Opaque_1409bd1a0_guard* guard;  // src: GUESS (medium) guard object returned by the lock helper
     BSAutoLock_BSSpinLock_ctor((void**)&guard, (volatile unsigned long*)&this->lock);
-    unsigned char flag = this->unk59;  // src: GUESS (low) byte returned to the caller
+    unsigned char flag = this->isSaveLoading;  // src: GUESS (low) byte returned to the caller
     volatile long* ownerWords = (volatile long*)guard;  // src: GUESS (medium) [0]=owner thread id, [1]=recursion count
     if (ownerWords) {
         _mm_lfence();
@@ -1575,14 +1575,14 @@ void SkyrimScript__ObjectBindPolicy::sub_1409beea0(int registerArg /* src: GUESS
 void SkyrimScript__ObjectBindPolicy::ReleaseMembers() {
     SKD_FN(1409ed2c0);
     try {
-        BSTHashMap_Clear_4fa20((char*)SCATTER_BODY(&this->unkA8));
-        if (*(void**)&this->unk90) {
-            BSTArrayHeapAllocator_Deallocate((void**)&this->unk90);
-            this->unk90.size = 0;
+        BSTHashMap_Clear_4fa20((char*)SCATTER_BODY(&this->boundHandles));
+        if (*(void**)&this->unfilledAliasHandles) {
+            BSTArrayHeapAllocator_Deallocate((void**)&this->unfilledAliasHandles);
+            this->unfilledAliasHandles.size = 0;
         }
-        BSTArrayBase_dtor_e0ca0(&this->unk90.size);
-        BSTArrayHeapAllocator_dtor(&this->unk90);
-        sub_1409ecbc0((char*)SCATTER_BODY(&this->unk60));
+        BSTArrayBase_dtor_e0ca0(&this->unfilledAliasHandles.size);
+        BSTArrayHeapAllocator_dtor(&this->unfilledAliasHandles);
+        sub_1409ecbc0((char*)SCATTER_BODY(&this->waitingScripts));
         this->Teardown();  // ObjectBindPolicy::Teardown (tail call)
     } catch (...) {
         throw;
@@ -1611,7 +1611,7 @@ void SkyrimScript__ObjectBindPolicy::InitScriptsImpl(unsigned long long thing /*
     BSScript__IObjectHandlePolicy* const things = (BSScript__IObjectHandlePolicy*)this->vm->GetObjectHandlePolicy1();
     SpinLock lock(&this->lock);
     WaitingObjects waiting;
-    clib::BSTScatterTableBody* const allWaiting = SCATTER_BODY(&this->unk60);
+    clib::BSTScatterTableBody* const allWaiting = SCATTER_BODY(&this->waitingScripts);
     unsigned hash;
     BSCRC32_CRC_8Bytes(&hash, handle);
     sub_1409bf630(allWaiting, allWaiting->entries, hash, &handle, &waiting);
@@ -1629,8 +1629,8 @@ void SkyrimScript__ObjectBindPolicy::InitScriptsImpl(unsigned long long thing /*
         if (there.isFound) continue;
         if (this->bindInterface->TypeCanBeBound((void*)&name.text, handle))
             isNew |= Bind(this, handle, script, name, &object, &waiting);
-        else if (things->HandleIsType(kAlias, handle) && !this->unk58)
-            AddOnce((Handles*)&this->unk90, handle);  // an alias that nothing fills yet; src: GUESS (medium)
+        else if (things->HandleIsType(kAlias, handle) && !this->initializesImmediately)
+            AddOnce((Handles*)&this->unfilledAliasHandles, handle);  // an alias that nothing fills yet; src: GUESS (medium)
         else
             Complain(this, things, handle, name);
     }
@@ -1645,7 +1645,7 @@ unsigned long SkyrimScript__ObjectBindPolicy::StartSaveLoad() {
     DWORD status;  // src: GUESS (low)
     Struct_1409bc300_entry* owner;  // src: GUESS (medium) — lock-owner entry filled by sub_140199fa0
     status = (DWORD)(unsigned int)((void* (*)(void* guard, void* lock))BSAutoLock_BSSpinLock_ctor)(&owner, &this->lock);  // src: GUESS (low)
-    *(unsigned short*)&this->unk58 = 0x100;
+    *(unsigned short*)&this->initializesImmediately = 0x100;
     Struct_1409bc300_entry* entry = owner;  // src: GUESS (medium) — +0 owner thread id, +4 recursion count
     if (entry) {
         _mm_lfence();
@@ -1681,9 +1681,9 @@ unsigned int SkyrimScript__ObjectBindPolicy::ProcessAllBindings() {
         ret = (unsigned int)(unsigned long long)((void* (*)(void* guard, void* lock))BSAutoLock_BSSpinLock_ctor)(&guardLock, &this->lock);  // src: GUESS (low)
         entry = 0;
         entryEnd = 0;
-        entries = (long long)this->unkA8.entries;
+        entries = (long long)this->boundHandles.entries;
         if (entries) {
-            entryEnd = entries + 0x10LL * this->unkA8.capacity;
+            entryEnd = entries + 0x10LL * this->boundHandles.capacity;
             found = 0;
             entry = (long long*)entries;
             do {
@@ -1695,7 +1695,7 @@ unsigned int SkyrimScript__ObjectBindPolicy::ProcessAllBindings() {
                 if (!value)
                     entry += 2;
             } while (!found);
-            end = (long long*)(entries + 0x10LL * this->unkA8.capacity);
+            end = (long long*)(entries + 0x10LL * this->boundHandles.capacity);
         } else {
             end = 0;
         }

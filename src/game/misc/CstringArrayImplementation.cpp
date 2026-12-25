@@ -31,25 +31,25 @@ void** CstringArrayImplementation::Destruct() {
     SKD_FN(140c5d850);
     int elementIndex = 0;  // src: GUESS (high)
     *(void**)this = CstringArrayImplementation_vftable;
-    if (this->unk18 > 0) {
+    if (this->elementCount > 0) {
         long long offset = 0;  // src: GUESS (high)
         do {
             // free each element pointer in the array at self+0x10
-            hkString_strFree_a5e50(*(void**)((char*)this->unk10 + offset));
+            hkString_strFree_a5e50(*(void**)((char*)this->elements + offset));
             ++elementIndex;
             offset += 8;
-        } while (elementIndex < this->unk18);
+        } while (elementIndex < this->elementCount);
     }
-    char* allocator = (char*)this->unk20;  // src: GUESS (medium)
+    char* allocator = (char*)this->allocator;  // src: GUESS (medium)
     *(void**)this = BasicArrayImplementation_char_Ptr_10_vftable;
-    int capacityBits = this->unk1C;  // src: GUESS (medium)
-    this->unk18 = 0;
+    int capacityBits = this->capacityAndFlags;  // src: GUESS (medium)
+    this->elementCount = 0;
     if (capacityBits >= 0) {
         // free the element buffer only when the top flag bit is clear
-        ((void (*)(void*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)allocator)->bufFree)(allocator, this->unk10, (capacityBits & 0x3fffffff) * 8);
+        ((void (*)(void*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)allocator)->bufFree)(allocator, this->elements, (capacityBits & 0x3fffffff) * 8);
     }
-    this->unk10 = 0;
-    this->unk1C = 0x80000000u;
+    this->elements = 0;
+    this->capacityAndFlags = 0x80000000u;
     *(void**)this = hkDataRefCounted_vftable;
     return (void**)hkDataRefCounted_vftable;
 }
@@ -65,7 +65,7 @@ CstringArrayImplementation* CstringArrayImplementation::DeletingDtor(char flags 
         return this;
     }
     // 0xFFFF is a sentinel meaning "default capacity of 0x28"
-    unsigned short capacity = this->unk08;  // src: GUESS (medium)
+    unsigned short capacity = this->memSizeAndFlags;  // src: GUESS (medium)
     unsigned int count = (capacity == 0xFFFF) ? 0x28u : (unsigned int)capacity;  // src: GUESS (low)
     hkMemoryRouter* tlsData = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (medium)
     hkMemoryAllocator* heap = tlsData->heap;  // src: GUESS (low)
@@ -78,12 +78,12 @@ CstringArrayImplementation* CstringArrayImplementation::DeletingDtor(char flags 
 long long CstringArrayImplementation::setString(int slot /* src: GUESS (medium) */, Opaque_140c639c0_obj* obj /* src: GUESS (medium) */) {
     SKD_FN(140c639c0);
     long long offset = (long long)slot * 8;  // src: GUESS (medium) byte offset of table entry
-    long long result = (long long)((void* (*)(void* self))hkString_strFree_a5e50)(*(void**)((char*)this->unk10 + offset));  // src: GUESS (medium) old entry value
+    long long result = (long long)((void* (*)(void* self))hkString_strFree_a5e50)(*(void**)((char*)this->elements + offset));  // src: GUESS (medium) old entry value
     if (obj) {
         result = (long long)hkString_strDup_a5e80(obj);
-        *(long long*)((char*)this->unk10 + offset) = result;
+        *(long long*)((char*)this->elements + offset) = result;
     } else {
-        *(long long*)((char*)this->unk10 + offset) = 0;
+        *(long long*)((char*)this->elements + offset) = 0;
     }
     return result;
 }

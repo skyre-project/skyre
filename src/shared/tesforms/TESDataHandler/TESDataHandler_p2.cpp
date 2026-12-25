@@ -2836,7 +2836,7 @@ long long TESDataHandler::GetModFileSize(const char* path /* src: GUESS (high) *
     v18 = 0;
     v19 = 0;
     offset = 0;
-    const char* dataRoot = (char*)&((BSGameDataSystemUtility*)(sub_1415999d0()))->unk454;  // src: GUESS (medium)
+    const char* dataRoot = (char*)&((BSGameDataSystemUtility*)(sub_1415999d0()))->gamePath;  // src: GUESS (medium)
     const char* name1 = str_Empty_19;  // src: GUESS (low)
     if (v21)
         name1 = v21;

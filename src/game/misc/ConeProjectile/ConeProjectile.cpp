@@ -477,14 +477,14 @@ void ConeProjectile::UpdateImpl(float dt /* src: COMMONLIB (high) */) {
         if (ref && ref->formType == 0x3E)
             target = ref;
 
-        unsigned* entry = (unsigned*)this->unk148;  // src: GUESS (low)
+        unsigned* entry = (unsigned*)this->aimTargetHandle;  // src: GUESS (low)
         if (entry && target) {
             Actor_GetLOSPosition(entry, (char*)target, pos);
             ((Projectile*)this)->AimAtPoint(pos);
         }
 
         if (!livingTimeExpired) {
-            unsigned* lookupEntry = (unsigned*)this->unk148;  // src: GUESS (low)
+            unsigned* lookupEntry = (unsigned*)this->aimTargetHandle;  // src: GUESS (low)
             if (lookupEntry) {
                 Actor_GetLOSPosition(lookupEntry, (char*)target, pos);
                 float dx = pos[0] - this->data.location.x;  // src: GUESS (medium)
@@ -495,7 +495,7 @@ void ConeProjectile::UpdateImpl(float dt /* src: COMMONLIB (high) */) {
                     distanceExceeded = true;
             }
             this->UpdatePitchForGravity(dt);
-            if (this->unk0E8) {
+            if (this->phantom) {
                 float distance = this->distanceMoved;  // src: GUESS (medium)
                 if (distance > 0.0f) {
                     float coneRadius = distance * this->coneAngleTangent + this->initialCollisionSphereRadius;  // src: GUESS (medium)

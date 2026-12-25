@@ -29,7 +29,7 @@ BSImagespaceShaderISLightingCompositeNoDirectionalLight* BSImagespaceShaderISLig
     imagespace::Add(imagespace::PixelConstantNames(this), "FogParam");
     imagespace::Add(imagespace::PixelConstantNames(this), "FogNearColor");
     imagespace::Add(imagespace::SamplerNames(this), kSamplers);
-    this->unk1A0 = true;
+    this->skipsGeometrySetup = true;
     this->isComputeShader = false;
     this->BSImagespaceShader::LoadShaders();
     return this;

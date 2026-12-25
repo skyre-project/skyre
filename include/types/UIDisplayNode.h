@@ -12,8 +12,8 @@
 
 struct UIDisplayNode {
     unsigned char _pad_0[0xC];
-    float unk0C;                              // 0C
-    float unk10;                              // 10
+    float offsetX;                            // 0C  // src: GUESS (confidence: high) (summed up the parent chain to move left and right edges)
+    float offsetY;                            // 10  // src: GUESS (confidence: high) (summed up the parent chain to move top and bottom edges)
     unsigned char _pad_14[0xC];
     uint64_t unk20;                           // 20  std::uint64_t  // src: SHAPE (gap member: 2 accesses in 1 functions, width from our code; no class evidence)
     unsigned char _pad_28[0x8];
@@ -24,8 +24,8 @@ struct UIDisplayNode {
 };
 
 static_assert(sizeof(UIDisplayNode) == 0x50, "UIDisplayNode layout");
-static_assert(offsetof(UIDisplayNode, unk0C) == 0x0C, "UIDisplayNode layout");
-static_assert(offsetof(UIDisplayNode, unk10) == 0x10, "UIDisplayNode layout");
+static_assert(offsetof(UIDisplayNode, offsetX) == 0x0C, "UIDisplayNode layout");
+static_assert(offsetof(UIDisplayNode, offsetY) == 0x10, "UIDisplayNode layout");
 static_assert(offsetof(UIDisplayNode, unk20) == 0x20, "UIDisplayNode layout");
 static_assert(offsetof(UIDisplayNode, parent) == 0x30, "UIDisplayNode layout");
 static_assert(offsetof(UIDisplayNode, unk40) == 0x40, "UIDisplayNode layout");

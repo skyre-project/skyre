@@ -19,8 +19,8 @@ extern "C" unsigned int sub_1416005e0(LoadOrderEntry* loadOrderEntry, const floa
     float x = a2[0];
     float y = a2[1];
     while (parent) {
-        x -= parent->unk0C;
-        y -= parent->unk10;
+        x -= parent->offsetX;
+        y -= parent->offsetY;
         parent = parent->parent;
     }
     if (x <= loadOrderEntry->right && x >= loadOrderEntry->left &&

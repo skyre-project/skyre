@@ -49,10 +49,10 @@ struct CombatAreaRadius : public CombatArea {
 
     // flat union member was: const CombatAreaRadius_vtbl* vtbl;            // classhdr: vtable access
 
-    uint64_t unk20;                           // 20  std::uint64_t
-    uint32_t unk28;                           // 28  std::uint32_t
-    int8_t unk2C;                             // 2C  std::int8_t
-    uint8_t unk2D;                            // 2D  std::uint8_t
+    uint64_t updateTimer;                     // 20  std::uint64_t  // src: GUESS (confidence: medium) (AI timer saved with the area and reset to now in Update)
+    uint32_t priority;                        // 28  std::uint32_t  // src: GUESS (confidence: medium) (1 by default, 3 for hold position and reference; saved by CombatArea as priority)
+    int8_t isEnabled;                         // 2C  std::int8_t  // src: GUESS (confidence: medium) (starts at 1, cleared when the reference is lost or the combatant flees)
+    uint8_t isActive;                         // 2D  std::uint8_t  // src: GUESS (confidence: medium) (set from being at high process and not fleeing; saved as the active byte)
     unsigned char _pad_2E[0x2];
     float locationX;                          // 30  // src: GUESS (confidence: medium) +0x30 (old: unk30)
     float locationY;                          // 34  // src: GUESS (confidence: medium) +0x34 (old: unk34)
@@ -78,10 +78,10 @@ static_assert(offsetof(CombatAreaRadius, _refCount) == 0x08, "CombatAreaRadius l
 static_assert(offsetof(CombatAreaRadius, unk0C) == 0x0C, "CombatAreaRadius layout");
 static_assert(offsetof(CombatAreaRadius, combatController) == 0x10, "CombatAreaRadius layout");
 static_assert(offsetof(CombatAreaRadius, owner) == 0x18, "CombatAreaRadius layout");
-static_assert(offsetof(CombatAreaRadius, unk20) == 0x20, "CombatAreaRadius layout");
-static_assert(offsetof(CombatAreaRadius, unk28) == 0x28, "CombatAreaRadius layout");
-static_assert(offsetof(CombatAreaRadius, unk2C) == 0x2C, "CombatAreaRadius layout");
-static_assert(offsetof(CombatAreaRadius, unk2D) == 0x2D, "CombatAreaRadius layout");
+static_assert(offsetof(CombatAreaRadius, updateTimer) == 0x20, "CombatAreaRadius layout");
+static_assert(offsetof(CombatAreaRadius, priority) == 0x28, "CombatAreaRadius layout");
+static_assert(offsetof(CombatAreaRadius, isEnabled) == 0x2C, "CombatAreaRadius layout");
+static_assert(offsetof(CombatAreaRadius, isActive) == 0x2D, "CombatAreaRadius layout");
 static_assert(offsetof(CombatAreaRadius, locationX) == 0x30, "CombatAreaRadius layout");
 static_assert(offsetof(CombatAreaRadius, locationY) == 0x34, "CombatAreaRadius layout");
 static_assert(offsetof(CombatAreaRadius, locationZ) == 0x38, "CombatAreaRadius layout");

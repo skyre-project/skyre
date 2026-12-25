@@ -22,8 +22,8 @@ extern "C" int sub_140a75160(basic_filebuf* self /* src: GUESS (medium) */, unsi
         char* eback = import_eback_basic_streambuf_DU_char_traits_D_std_std_IEBAPEADXZ(self);  // src: GUESS (medium)
         if (eback < import_gptr_basic_streambuf_DU_char_traits_D_std_std_IEBAPEADXZ(self) &&
             (ch == 0xFFFFFFFFu || ((Struct_140a75160_self*)(import_gptr_basic_streambuf_DU_char_traits_D_std_std_IEBAPEADXZ(self)))[-1].unk07 == ch)) {
-            ++*(int*)self->unk50;
-            --*(long long*)self->unk38;
+            ++*(int*)self->getCountPointer;
+            --*(long long*)self->getNextPointer;
             if (ch == 0xFFFFFFFFu)
                 return 0;
             return ch;
@@ -32,17 +32,17 @@ extern "C" int sub_140a75160(basic_filebuf* self /* src: GUESS (medium) */, unsi
     void* file = self->unk80;  // src: GUESS (low)
     if (!file || ch == 0xFFFFFFFFu)
         return -1;
-    if (self->unk68 == nullptr && import_ungetc((unsigned char)ch, file) != -1)
+    if (self->codecvtFacet == nullptr && import_ungetc((unsigned char)ch, file) != -1)
         return ch;
     // Fallback: stash the char in the reserve slot and reset the get area around it.
-    char* slot = (char*)&self->unk70;  // src: GUESS (low)
+    char* slot = (char*)&self->pushbackChar;  // src: GUESS (low)
     if (import_gptr_basic_streambuf_DU_char_traits_D_std_std_IEBAPEADXZ(self) == slot)
         return -1;
     *slot = ch;
     if (import_eback_basic_streambuf_DU_char_traits_D_std_std_IEBAPEADXZ(self) != slot) {
-        self->unk88 = import_eback_basic_streambuf_DU_char_traits_D_std_std_IEBAPEADXZ(self);
-        self->myfile = import_egptr_basic_streambuf_DU_char_traits_D_std_std_IEBAPEADXZ(self);
+        self->savedGetBegin = import_eback_basic_streambuf_DU_char_traits_D_std_std_IEBAPEADXZ(self);
+        self->savedGetEnd = import_egptr_basic_streambuf_DU_char_traits_D_std_std_IEBAPEADXZ(self);
     }
-    import_setg_basic_streambuf_DU_char_traits_D_std_std_IEAAXPEAD00_Z(self, (char*)&self->unk70, (char*)&self->unk70, (char*)&self->unk71);
+    import_setg_basic_streambuf_DU_char_traits_D_std_std_IEAAXPEAD00_Z(self, (char*)&self->pushbackChar, (char*)&self->pushbackChar, (char*)&self->needsUnshift);
     return ch;
 }

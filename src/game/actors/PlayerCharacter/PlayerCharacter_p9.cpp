@@ -1991,7 +1991,7 @@ void PlayerCharacter::FastTravel(TESObjectREFR* apRef /* name src: FO4_PDB */, b
         this->unusedSound.soundID = BSSoundHandle_NullHandle;
         *(unsigned char*)&this->unusedSound.assumeSuccess = g_PlayerCharacter_flag_3;
         this->unusedSound.state = g_PlayerCharacter_int;
-        this->unk9A0 = 0;
+        this->cachedSoundID = 0;
     }
 
     PlayerCharacter_StopPlayerCombat(this);
@@ -2070,7 +2070,7 @@ void PlayerCharacter::UpdateCamera() {
     PlayerCamera* camera = PlayerCamera_pInstance;  // src: GUESS (medium)
     TESCameraState* curState = camera->cameraStates[2];  // src: GUESS (medium)
     if (camera->currentState != curState) {
-        unsigned int stateCount = camera->unkB0;  // src: GUESS (low)
+        unsigned int stateCount = camera->tempReturnStateCount;  // src: GUESS (low)
         unsigned int i = 0;  // src: GUESS (medium)
         unsigned int idx = 0xFFFFFFFF;  // src: GUESS (medium)
         if (stateCount == 0) {

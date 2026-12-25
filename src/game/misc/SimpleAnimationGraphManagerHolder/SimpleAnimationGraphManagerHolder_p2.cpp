@@ -98,7 +98,7 @@ bool SimpleAnimationGraphManagerHolder::CreateBackgroundSimpleManager(void* unus
         if (curTask) {
             QueuedFile_QueueMe((char*)curTask);
             // re-read after the call: the task slot may have changed
-            success = (int)this->loadingTask->unk0C != 0;
+            success = (int)this->loadingTask->taskState != 0;
         }
     }
     return success;  // src: GUESS (low)
@@ -129,11 +129,11 @@ void SimpleAnimationGraphManagerHolder::WaitForLoadingTask() {
     SimpleAnimationGraphManagerLoadingTask* loadingTask = this->loadingTask;
     if (loadingTask) {
         SimpleAnimationGraphManagerLoadingTask* task = loadingTask;  // src: GUESS (medium)
-        if (loadingTask->unk2C8 != 3) {
+        if (loadingTask->loadState != 3) {
             loadingTask->CancelLoadingTask();
             task = this->loadingTask;
         }
-        int state = task->unk2C8;  // src: GUESS (medium)
+        int state = task->loadState;  // src: GUESS (medium)
         SimpleAnimationGraphManagerLoadingTask* pending = task;  // src: GUESS (low)
         if (state != 4) {
             unsigned ticks = 0;  // src: GUESS (high)
@@ -148,7 +148,7 @@ void SimpleAnimationGraphManagerHolder::WaitForLoadingTask() {
                     }
                     Sleep(sleepMs);
                     pending = this->loadingTask;
-                } while ((int)pending->unk2C8 != 3);
+                } while ((int)pending->loadState != 3);
             }
         }
         if (pending) {

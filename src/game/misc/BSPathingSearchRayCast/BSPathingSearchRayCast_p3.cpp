@@ -71,21 +71,21 @@ __forceinline __m128 PackVec4(float x, float y, float z, __m128& slot) {
 // Clears a block pointer/size pair at +0x90/+0x98, returning the block via the TLS allocator record (or extending its tail).
 long long BSPathingSearchRayCast::ReleaseBuffer() {
     SKD_FN(1412404c0);
-    char* block = (char*)this->unk90;  // src: GUESS (medium) pointer stored at +0x90
+    char* block = (char*)this->aabbCacheBuffer;  // src: GUESS (medium) pointer stored at +0x90
     if (block) {
-        int alignedSize = ((int)this->unk98 + 0x7f) & 0xffffff80;  // src: GUESS (medium) size rounded up to 128-byte multiple
+        int alignedSize = ((int)this->aabbCacheSize + 0x7f) & 0xffffff80;  // src: GUESS (medium) size rounded up to 128-byte multiple
         hkMemoryRouter* allocRecord = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (medium) per-thread allocator record
         // Return the block to the allocator unless it can be merged into the record's tail.
         if (alignedSize > allocRecord->stack.slabSize || block + alignedSize != (char*)allocRecord->stack.cur || (char*)allocRecord->stack.firstNonLifoEnd == block)
             hkLifoAllocator_slowBlockFree(allocRecord, block, alignedSize);
         else
             allocRecord->stack.cur = block;
-        this->unk90 = 0;
-        this->unk98 = 0;
+        this->aabbCacheBuffer = 0;
+        this->aabbCacheSize = 0;
         return 0;
     } else {
-        this->unk90 = 0;
-        this->unk98 = 0;
+        this->aabbCacheBuffer = 0;
+        this->aabbCacheSize = 0;
         return 0;
     }
 }
@@ -109,14 +109,14 @@ bool BSPathingSearchRayCast::RayCast(const float* startPt /* src: GUESS (medium)
 
     float scale = kFloat_0p0142875;  // src: GUESS (low)
 
-    Struct_141240710* req = (Struct_141240710*)*(char**)&this->unkA8;  // src: GUESS (medium)
+    Struct_141240710* req = (Struct_141240710*)*(char**)&this->pickData;  // src: GUESS (medium)
     req->unk80 = 0;
     req->unk40 = 0x3F800000;
     *(uint64_t*)&req->unk44 = ~0ULL;
     req->unk70 = 0;
     req->unk50 = 0xFFFFFFFF;
 
-    Struct_141240a20_res* res = (Struct_141240a20_res*)*(char**)&this->unkB0;  // src: GUESS (medium)
+    Struct_141240a20_res* res = (Struct_141240a20_res*)*(char**)&this->hitCollector;  // src: GUESS (medium)
     res->unk60 = 0;
     res->unk20 = 0x3F800000;
     *(uint64_t*)((Struct_141240a20_res_2*)res)->unk24 = ~0ULL;
@@ -124,41 +124,41 @@ bool BSPathingSearchRayCast::RayCast(const float* startPt /* src: GUESS (medium)
     res->unk30 = 0xFFFFFFFF;
     res->unk08 = 0x3F800000;
 
-    ++this->unkB8;
+    ++this->rayCastCount;
 
     __m128 tmp;  // src: GUESS (low)
     __m128 vStart1 = PackVec4(p1x * scale, p1y * scale, p1z * scale, tmp);  // src: GUESS (low)
-    req = (Struct_141240710*)*(char**)&this->unkA8;
+    req = (Struct_141240710*)*(char**)&this->pickData;
     _mm_storeu_ps((float*)req, vStart1);
 
-    req = (Struct_141240710*)*(char**)&this->unkA8;
+    req = (Struct_141240710*)*(char**)&this->pickData;
     tmp = vStart1;
     _mm_storeu_ps(&((Struct_141240a20_req*)req)->unk90, kVec4_Zero_copy2);
     __m128 vEnd1 = PackVec4(p2x * scale, p2y * scale, p2z * scale, tmp);  // src: GUESS (low)
     _mm_storeu_ps((float*)&req->unk10, vEnd1);
     tmp = vEnd1;
 
-    void* world = (void*)this->unkA0;  // src: GUESS (medium)
+    void* world = (void*)this->physicsWorld;  // src: GUESS (medium)
     typedef bool (*RayCastFn)(void*, void*);
-    if (((bhkWorld*)world)->PickObject((void*)this->unkA8)) {  // class: RECORDED (receiver seen in the original game)
+    if (((bhkWorld*)world)->PickObject((void*)this->pickData)) {  // class: RECORDED (receiver seen in the original game)
         return false;
     }
 
-    ++this->unkB8;
+    ++this->rayCastCount;
     float dist = (*(float*)&this->maxStep) + (*(float*)&this->maxJump);  // src: GUESS (low)
 
     float p3x = p2x - dist * g_BSCubeMapCamera_SetFace_float_6;  // src: GUESS (low)
     float p3y = p2y - dist * g_BSCubeMapCamera_SetFace_float_7;  // src: GUESS (low)
     float p3z = p2z - dist * g_BSCubeMapCamera_SetFace_float_8;  // src: GUESS (low)
 
-    req = (Struct_141240710*)*(char**)&this->unkA8;
+    req = (Struct_141240710*)*(char**)&this->pickData;
     req->unk80 = 0;
     req->unk40 = 0x3F800000;
     *(uint64_t*)&req->unk44 = ~0ULL;
     req->unk70 = 0;
     req->unk50 = 0xFFFFFFFF;
 
-    res = (Struct_141240a20_res*)*(char**)&this->unkB0;
+    res = (Struct_141240a20_res*)*(char**)&this->hitCollector;
     res->unk60 = 0;
     res->unk20 = 0x3F800000;
     *(uint64_t*)((Struct_141240a20_res_2*)res)->unk24 = ~0ULL;
@@ -167,21 +167,21 @@ bool BSPathingSearchRayCast::RayCast(const float* startPt /* src: GUESS (medium)
     res->unk08 = 0x3F800000;
 
     __m128 vStart2 = PackVec4(p2x * scale, p2y * scale, p2z * scale, tmp);  // src: GUESS (low)
-    req = (Struct_141240710*)*(char**)&this->unkA8;
+    req = (Struct_141240710*)*(char**)&this->pickData;
     _mm_storeu_ps((float*)req, vStart2);
 
-    req = (Struct_141240710*)*(char**)&this->unkA8;
+    req = (Struct_141240710*)*(char**)&this->pickData;
     tmp = vStart2;
     _mm_storeu_ps(&((Struct_141240a20_req*)req)->unk90, kVec4_Zero_copy2);
     __m128 vEnd2 = PackVec4(p3x * scale, p3y * scale, p3z * scale, tmp);  // src: GUESS (low)
     _mm_storeu_ps((float*)&req->unk10, vEnd2);
 
-    world = (void*)this->unkA0;
-    if (!((bhkWorld*)world)->PickObject((void*)this->unkA8)) {  // class: RECORDED (receiver seen in the original game)
+    world = (void*)this->physicsWorld;
+    if (!((bhkWorld*)world)->PickObject((void*)this->pickData)) {  // class: RECORDED (receiver seen in the original game)
         return false;
     }
 
-    res = (Struct_141240a20_res*)*(char**)&this->unkB0;
+    res = (Struct_141240a20_res*)*(char**)&this->hitCollector;
     float frac = *(float*)&res->unk20;  // src: GUESS (low)
     hitPt[0] = (p3x - p2x) * frac + p2x;
     hitPt[1] = (p3y - p2y) * frac + p2y;

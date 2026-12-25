@@ -59,8 +59,8 @@ struct SimpleAnimationGraphManagerLoadingTask : public IAnimationGraphManagerLoa
 
 static_assert(sizeof(SimpleAnimationGraphManagerLoadingTask) == 0x2D8, "SimpleAnimationGraphManagerLoadingTask layout");
 static_assert(offsetof(SimpleAnimationGraphManagerLoadingTask, refCount) == 0x08, "SimpleAnimationGraphManagerLoadingTask layout");
-static_assert(offsetof(SimpleAnimationGraphManagerLoadingTask, unk0C) == 0x0C, "SimpleAnimationGraphManagerLoadingTask layout");
-static_assert(offsetof(SimpleAnimationGraphManagerLoadingTask, unk10) == 0x10, "SimpleAnimationGraphManagerLoadingTask layout");
+static_assert(offsetof(SimpleAnimationGraphManagerLoadingTask, taskState) == 0x0C, "SimpleAnimationGraphManagerLoadingTask layout");
+static_assert(offsetof(SimpleAnimationGraphManagerLoadingTask, taskKey) == 0x10, "SimpleAnimationGraphManagerLoadingTask layout");
 static_assert(offsetof(SimpleAnimationGraphManagerLoadingTask, context) == 0x18, "SimpleAnimationGraphManagerLoadingTask layout");
 static_assert(offsetof(SimpleAnimationGraphManagerLoadingTask, parent) == 0x20, "SimpleAnimationGraphManagerLoadingTask layout");
 static_assert(offsetof(SimpleAnimationGraphManagerLoadingTask, children) == 0x28, "SimpleAnimationGraphManagerLoadingTask layout");
@@ -70,12 +70,12 @@ static_assert(offsetof(SimpleAnimationGraphManagerLoadingTask, state) == 0x40, "
 static_assert(offsetof(SimpleAnimationGraphManagerLoadingTask, next) == 0x48, "SimpleAnimationGraphManagerLoadingTask layout");
 static_assert(offsetof(SimpleAnimationGraphManagerLoadingTask, busyCount) == 0x50, "SimpleAnimationGraphManagerLoadingTask layout");
 static_assert(offsetof(SimpleAnimationGraphManagerLoadingTask, unk54) == 0x54, "SimpleAnimationGraphManagerLoadingTask layout");
-static_assert(offsetof(SimpleAnimationGraphManagerLoadingTask, unk58) == 0x58, "SimpleAnimationGraphManagerLoadingTask layout");
-static_assert(offsetof(SimpleAnimationGraphManagerLoadingTask, unk60) == 0x60, "SimpleAnimationGraphManagerLoadingTask layout");
+static_assert(offsetof(SimpleAnimationGraphManagerLoadingTask, entryCapacity) == 0x58, "SimpleAnimationGraphManagerLoadingTask layout");
+static_assert(offsetof(SimpleAnimationGraphManagerLoadingTask, entryData) == 0x60, "SimpleAnimationGraphManagerLoadingTask layout");
 static_assert(offsetof(SimpleAnimationGraphManagerLoadingTask, unk70) == 0x70, "SimpleAnimationGraphManagerLoadingTask layout");
 static_assert(offsetof(SimpleAnimationGraphManagerLoadingTask, artObject) == 0x78, "SimpleAnimationGraphManagerLoadingTask layout");
 static_assert(offsetof(SimpleAnimationGraphManagerLoadingTask, unk80) == 0x80, "SimpleAnimationGraphManagerLoadingTask layout");
 static_assert(offsetof(SimpleAnimationGraphManagerLoadingTask, unk88) == 0x88, "SimpleAnimationGraphManagerLoadingTask layout");
 static_assert(offsetof(SimpleAnimationGraphManagerLoadingTask, unk90) == 0x90, "SimpleAnimationGraphManagerLoadingTask layout");
-static_assert(offsetof(SimpleAnimationGraphManagerLoadingTask, unk98) == 0x98, "SimpleAnimationGraphManagerLoadingTask layout");
-static_assert(offsetof(SimpleAnimationGraphManagerLoadingTask, unk2C8) == 0x2C8, "SimpleAnimationGraphManagerLoadingTask layout");
+static_assert(offsetof(SimpleAnimationGraphManagerLoadingTask, projectEntries) == 0x98, "SimpleAnimationGraphManagerLoadingTask layout");
+static_assert(offsetof(SimpleAnimationGraphManagerLoadingTask, loadState) == 0x2C8, "SimpleAnimationGraphManagerLoadingTask layout");

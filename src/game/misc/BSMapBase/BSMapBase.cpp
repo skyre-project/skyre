@@ -35,7 +35,7 @@ void BSMapBase::Destruct_1401edc50() {
     SKD_FN(1401edc50);
     try {
         *(char**)this = BSMapBase_int_TEX_SWAP_Ptr_vftable;
-        char* heapBuffer = (char*)this->unk10;  // src: GUESS (medium) (pointer at +0x10 freed by MM)
+        char* heapBuffer = (char*)this->buckets;  // src: GUESS (medium) (pointer at +0x10 freed by MM)
         if (heapBuffer) {
             // one-time init of the memory manager before the free
             if (MemoryManager_Instance_uiinitFence != 2)
@@ -52,7 +52,7 @@ void BSMapBase::Destruct_1401edc50() {
 BSMapBase* BSMapBase::DeletingDtor_Int(char flags /* src: GUESS (medium) */) {
     SKD_FN(1401ede20);
     *(char**)this = BSMapBase_int_TEX_SWAP_Ptr_vftable;
-    void* heldPtr = this->unk10;  // src: GUESS (medium) (pointer released below)
+    void* heldPtr = this->buckets;  // src: GUESS (medium) (pointer released below)
     if (heldPtr) {
         // one-time init guard for the allocator before first use
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -90,7 +90,7 @@ void** BSMapBase::Destruct_1402d0c00() {
 BSMapBase* BSMapBase::DeletingDtor_TESObjectREFR_Bool(char deleteFlags /* src: GUESS (low) */) {
     SKD_FN(1402d3420);
     *(char**)this = BSMapBase_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_20_6_bool_vftable;  // reset vtable before freeing storage
-    char* buffer = (char*)this->unk10;  // src: GUESS (medium)
+    char* buffer = (char*)this->buckets;  // src: GUESS (medium)
     if (buffer) {
         // one-time init guard for the memory manager
         if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
@@ -111,7 +111,7 @@ void** BSMapBase::Destruct_140303f90() {
     void** vtbl = (void**)BSMapBase_int_bool_vftable;  // src: GUESS (medium) vtable address written to +0x00
     try {
         (*(void**)self) = vtbl;
-        Opaque_140303f90_buffer* buffer = (Opaque_140303f90_buffer*)self->unk10;  // src: GUESS (medium) owned allocation at +0x10
+        Opaque_140303f90_buffer* buffer = (Opaque_140303f90_buffer*)self->buckets;  // src: GUESS (medium) owned allocation at +0x10
         if (buffer) {
             if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
@@ -150,7 +150,7 @@ BSMapBase* BSMapBase::DeletingDtor_UInt_Bool(char flags /* src: GUESS (medium) *
     SKD_FN(140304230);
     // reset vtable to BSMapBase<unsigned int,bool>
     (*(void**)this) = BSMapBase_int_bool_vftable;
-    void* buckets = this->unk10;  // src: GUESS (medium)
+    void* buckets = this->buckets;  // src: GUESS (medium)
     if (buckets) {
         // one-time init of the MM singleton guard before freeing
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -210,7 +210,7 @@ void BSMapBase::Destruct_14031f190() {
     try {
         // reset vtable pointer
         *(void**)this = BSMapBase_BGSTextureSet_Ptr_bool_vftable;
-        void* heapBlock = this->unk10;  // src: GUESS (medium) buffer pointer at +0x10, freed below
+        void* heapBlock = this->buckets;  // src: GUESS (medium) buffer pointer at +0x10, freed below
         if (heapBlock) {
             // one-time init of the memory manager before first use
             if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
@@ -229,7 +229,7 @@ BSMapBase* BSMapBase::DeletingDtor_BGSImpactData(char flag /* src: GUESS (medium
     SKD_FN(14031f480);
     try {
         (*(void**)this) = BSMapBase_BGSImpactData_Ptr_bool_vftable;
-        void* buffer = this->unk10;  // src: GUESS (medium) (heap buffer freed by the dtor)
+        void* buffer = this->buckets;  // src: GUESS (medium) (heap buffer freed by the dtor)
         if (buffer) {
             if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
@@ -248,7 +248,7 @@ BSMapBase* BSMapBase::DeletingDtor_BGSImpactData(char flag /* src: GUESS (medium
 BSMapBase* BSMapBase::DeletingDtor_BGSTextureSet(char shouldFree /* src: GUESS (medium) */) {
     SKD_FN(14031f510);
     (*(void**)this) = vtbl_141831be0;
-    void* buffer = this->unk10;  // src: GUESS (high)
+    void* buffer = this->buckets;  // src: GUESS (high)
     if (buffer) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
@@ -283,7 +283,7 @@ void** BSMapBase::Destruct_TESGlobal() {
 BSMapBase* BSMapBase::DeletingDtor_TESGlobal(char freeSelf /* src: GUESS (high) */) {
     SKD_FN(14061e890);
     *(void**)this = BSMapBase_TESGlobal_Ptr_bool_vftable;
-    void* buckets = this->unk10;  // src: GUESS (medium) (bucket storage handed to MemoryManager::Deallocate)
+    void* buckets = this->buckets;  // src: GUESS (medium) (bucket storage handed to MemoryManager::Deallocate)
     if (buckets) {
         if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
@@ -300,7 +300,7 @@ void BSMapBase::Destruct_14086f000() {
     SKD_FN(14086f000);
     try {
         *(void**)this = BSMapBase_int_CombatBehaviorThread_Ptr_vftable;
-        void* buffer = this->unk10;  // src: GUESS (low) (heap pointer at +0x10, released below)
+        void* buffer = this->buckets;  // src: GUESS (low) (heap pointer at +0x10, released below)
         if (buffer) {
             // one-time init of the memory manager singleton before release
             if (MemoryManager_Instance_uiinitFence != 2)
@@ -318,7 +318,7 @@ BSMapBase* BSMapBase::DeletingDtor_UInt_CombatBehaviorThread(char shouldFree /* 
     SKD_FN(14086f250);
     try {
         (*(void**)this) = BSMapBase_int_CombatBehaviorThread_Ptr_vftable;
-        void* buffer = this->unk10;  // src: GUESS (medium) bucket array at +0x10
+        void* buffer = this->buckets;  // src: GUESS (medium) bucket array at +0x10
         if (buffer) {
             // one-time init of the memory manager before freeing
             if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
@@ -379,7 +379,7 @@ void BSMapBase::Destruct_141521a70() {
     SKD_FN(141521a70);
     try {
         *(void**)this = BSMapBase_BSFadeNode_Ptr_int_vftable;
-        void* ownedPtr = this->unk10;  // src: GUESS (medium) (pointer at +0x10 that is freed in dtor)
+        void* ownedPtr = this->buckets;  // src: GUESS (medium) (pointer at +0x10 that is freed in dtor)
         if (ownedPtr) {
             // one-time init of the MM singleton before the free
             if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
@@ -398,7 +398,7 @@ BSMapBase* BSMapBase::DeletingDtor_BSFadeNode(char deleteFlags /* src: GUESS (hi
     try {
         // reset vtable to the base class before releasing the held buffer
         *(char**)this = BSMapBase_BSFadeNode_Ptr_int_vftable;
-        void* heldBuffer = this->unk10;  // src: GUESS (medium) (released via MemoryManager below)
+        void* heldBuffer = this->buckets;  // src: GUESS (medium) (released via MemoryManager below)
         if (heldBuffer) {
             // one-time init of the memory manager before first use
             if (MemoryManager_Instance_uiinitFence != 2)

@@ -38,15 +38,15 @@ extern "C" void hkString_memCpy(void* a, const char* b, void* c);  // 140aa5f70
 RealArrayImplementation* RealArrayImplementation::DeletingDtor(char flags /* src: GUESS (medium) */) {
     SKD_FN(140c5e1e0);
     (*(void**)(this)) = BasicArrayImplementation_float_3_vftable;
-    hkMemoryAllocator* buffer = (hkMemoryAllocator*)this->unk20;  // src: GUESS (medium) [retyped buffer -> hkMemoryAllocator: GUESS (confidence: low), read off the code]
-    int count = this->unk1C;  // src: GUESS (medium)
-    this->unk18 = 0;
+    hkMemoryAllocator* buffer = (hkMemoryAllocator*)this->allocator;  // src: GUESS (medium) [retyped buffer -> hkMemoryAllocator: GUESS (confidence: low), read off the code]
+    int count = this->capacityAndFlags;  // src: GUESS (medium)
+    this->elementCount = 0;
     if (count >= 0) {
         unsigned int cnt = count & 0x3fffffff;  // src: GUESS (medium)
-        buffer->bufFree(this->unk10, cnt << 2);
+        buffer->bufFree(this->elements, cnt << 2);
     }
-    this->unk10 = 0;
-    this->unk1C = 0x80000000u;
+    this->elements = 0;
+    this->capacityAndFlags = 0x80000000u;
     (*(void**)(this)) = hkDataRefCounted_vftable;
     if ((flags & 1) == 0)
         return this;
@@ -54,7 +54,7 @@ RealArrayImplementation* RealArrayImplementation::DeletingDtor(char flags /* src
         crt_global_delete(this, 0x28);
         return this;
     }
-    uint16_t allocSize = this->unk08;  // src: GUESS (low)
+    uint16_t allocSize = this->memSizeAndFlags;  // src: GUESS (low)
     unsigned int freeSize = (allocSize == 0xFFFF) ? 0x28u : (unsigned int)allocSize;  // src: GUESS (low)
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (medium)
     hkMemoryAllocator* inner = tls->heap;  // src: GUESS (medium)
@@ -66,11 +66,11 @@ RealArrayImplementation* RealArrayImplementation::DeletingDtor(char flags /* src
 // sub_140c62da0: ensure capacity for n elements (grow to max(n, 2*cap)), set count=n, tail-copy n*4 bytes from src.
 void RealArrayImplementation::setAll(char* src /* src: GUESS (high) */, int count /* src: GUESS (medium) */) {
     SKD_FN(140c62da0);
-    Struct_140c62da0_arr* arr = (Struct_140c62da0_arr*)&this->unk10;  // src: GUESS (medium)  // array header lives at unk10
-    int capacity = this->unk1C & 0x3fffffff;  // src: GUESS (medium)  // low 30 bits hold capacity
+    Struct_140c62da0_arr* arr = (Struct_140c62da0_arr*)&this->elements;  // src: GUESS (medium)  // array header lives at elements
+    int capacity = this->capacityAndFlags & 0x3fffffff;  // src: GUESS (medium)  // low 30 bits hold capacity
     int newCount = count;  // src: GUESS (medium)
     if (capacity < count) {
-        void*** heap = (void***)this->unk20;  // src: GUESS (medium)
+        void*** heap = (void***)this->allocator;  // src: GUESS (medium)
         int doubled = 2 * capacity;  // src: GUESS (medium)
         if (count < doubled)
             count = doubled;

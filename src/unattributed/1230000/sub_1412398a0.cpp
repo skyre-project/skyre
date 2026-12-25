@@ -128,7 +128,7 @@ extern "C" void sub_1412398a0(BSPathSmootherPOVSearch* self /* src: GUESS (mediu
 
     float radius = ((PathingRequest*)self->pathingRequest)->actorAttributes.radius + 5.0f;  // src: GUESS (medium)
 
-    float* startPt = &self->unk1C0;  // src: GUESS (medium)
+    float* startPt = &self->startPointX;  // src: GUESS (medium)
     float startX = startPt[0];  // src: GUESS (medium)
     float startY = startPt[1];  // src: GUESS (medium)
 
@@ -152,7 +152,7 @@ extern "C" void sub_1412398a0(BSPathSmootherPOVSearch* self /* src: GUESS (mediu
     float curY = curPt[1];
     float inY = startY - curY;  // src: GUESS (medium)
 
-    float* endPt = &self->unk1E0;  // src: GUESS (medium)
+    float* endPt = &self->goalPointX;  // src: GUESS (medium)
     float endX = endPt[0];  // src: GUESS (medium)
     float endY = endPt[1];  // src: GUESS (medium)
 
@@ -226,16 +226,16 @@ extern "C" void sub_1412398a0(BSPathSmootherPOVSearch* self /* src: GUESS (mediu
     node->y = curPt[1];
     node->z = curPt[2];
     node->radius = radius;
-    *(uint32_t*)&node->qword34 = useFirst ? self->unk228.size : self->unk248.size;
+    *(uint32_t*)&node->qword34 = useFirst ? self->firstSidePovArray.size : self->secondSidePovArray.size;
 
     Struct_1412398a0_arr* arr;  // src: GUESS (medium)
     unsigned idx;  // src: GUESS (medium)
     if (useFirst) {
-        arr = (Struct_1412398a0_arr*)&self->unk220;
+        arr = (Struct_1412398a0_arr*)&self->firstSidePovs;
         ScrapFunctor fn(((char*)arr));  // src: GUESS (low)
         idx = BSTArrayBase_AddUninitialized((unsigned*)&arr->unk18, (IAllocatorFunctor*)&fn, arr->unk10, 8);
     } else {
-        arr = (Struct_1412398a0_arr*)&self->unk240;
+        arr = (Struct_1412398a0_arr*)&self->secondSidePovs;
         ScrapFunctor fn(((char*)arr));  // src: GUESS (low)
         idx = BSTArrayBase_AddUninitialized((unsigned*)&arr->unk18, (IAllocatorFunctor*)&fn, arr->unk10, 8);
     }
@@ -246,7 +246,7 @@ extern "C" void sub_1412398a0(BSPathSmootherPOVSearch* self /* src: GUESS (mediu
 
     ((PathElem*)((char*)path->data + off))->dword30 = *(uint32_t*)&node->qword34;
 
-    void* cb = self->unk2F0;  // src: GUESS (medium)
+    void* cb = self->observer;  // src: GUESS (medium)
     if (cb) {
         ((void (*)(void*, float*))(*(const BSPathSmootherObserver_vtbl**)cb)->VisitNode)(cb, &node->x);  // class: GUESS (confidence: medium) (read, not recorded)
     }

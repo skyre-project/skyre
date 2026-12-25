@@ -152,7 +152,7 @@ static_assert(offsetof(BSClearZNode, flags) == 0xF4, "BSClearZNode layout");
 static_assert(offsetof(BSClearZNode, userData) == 0xF8, "BSClearZNode layout");
 static_assert(offsetof(BSClearZNode, fadeAmount) == 0x100, "BSClearZNode layout");
 static_assert(offsetof(BSClearZNode, lastUpdatedFrameCounter) == 0x104, "BSClearZNode layout");
-static_assert(offsetof(BSClearZNode, unk108) == 0x108, "BSClearZNode layout");
+static_assert(offsetof(BSClearZNode, lodMode) == 0x108, "BSClearZNode layout");
 static_assert(offsetof(BSClearZNode, flags02) == 0x109, "BSClearZNode layout");
 static_assert(offsetof(BSClearZNode, unk10A) == 0x10A, "BSClearZNode layout");
 static_assert(offsetof(BSClearZNode, pad10C) == 0x10C, "BSClearZNode layout");

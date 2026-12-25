@@ -29,7 +29,7 @@ BSImagespaceShaderISSAOCameraZAndMipsCS* BSImagespaceShaderISSAOCameraZAndMipsCS
     imagespace::Add(imagespace::PixelConstantNames(this), "g_ClipInfos");
     imagespace::Add(imagespace::SamplerNames(this), "Depth");
     imagespace::Add(imagespace::WritableTextureNames(this), kWritableTextures);
-    this->unk1A0 = true;
+    this->skipsGeometrySetup = true;
     this->isComputeShader = true;
     this->BSImagespaceShader::LoadShaders();
     return this;

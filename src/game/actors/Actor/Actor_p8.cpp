@@ -897,7 +897,7 @@ __forceinline bool SharesAct(Actor* actor, TESObjectREFR* target) {
     if (target->formType != FormType::kActorCharacter || target->formFlags & kDisabled || !target->Get3D2())
         return true;
     ReferenceHolder bound;
-    BSPointerHandleManagerInterface_GetSmartPointer(&actor->unk1F0, &bound.p);
+    BSPointerHandleManagerInterface_GetSmartPointer(&actor->cartHandle, &bound.p);
     return (char*)target == bound.p || (sub_1406bdf20(actor) && TESObjectREFR_GetInteraction(actor, &interaction.p) && RefrInteraction_IsInteractionTarget_8c670((char*)interaction.p, target));
 }
 
@@ -954,7 +954,7 @@ unsigned char Actor::CanHeadTrack(TESObjectREFR* target /* src: GUESS (high) */,
     using namespace head_track;
     bhkCharacterController* const controller = this->currentProcess ? AIProcess_GetCharController(this->currentProcess) : nullptr;
     Actor* const other = target->formType == FormType::kActorCharacter ? (Actor*)target : nullptr;
-    const bool isBound = other && (handleValid(other->unk1F0) || handleValid(this->unk1F0));
+    const bool isBound = other && (handleValid(other->cartHandle) || handleValid(this->cartHandle));
     ReferenceHolder rider;
     if (other && this->GetMountedBy(&rider.p) && rider.p == (char*)other) return false;
     if (!IsPlayer(this) && controller) {
@@ -1007,9 +1007,9 @@ long long Actor::ConstructorInitialize(bool registerActor /* src: GUESS (medium)
     this->actorState2.weaponState |= 0x1000;
     this->boolFlags = (this->boolFlags & ~7u) | 0x104;
     this->myKiller = kNoHandle;
-    this->unk124 = 0;
+    this->headTrackNewTargetTimer = 0;
     this->updateTargetTimer = RandomBetween(*(const float*)fUpdateDelaySecondsMin_HeadTracking, *(const float*)fUpdateDelaySecondsMax_HeadTracking);
-    this->unk27C &= ~0xFu;
+    this->visibilityFlags &= ~0xFu;
     this->editorLocation = nullptr;
     this->editorLocForm = nullptr;
     this->editorLocRot = 0.0f;
@@ -1044,11 +1044,11 @@ long long Actor::ConstructorInitialize(bool registerActor /* src: GUESS (medium)
     for (MagicItem*& spell : this->selectedSpells) spell = nullptr;
     this->selectedPower = nullptr;
     this->exclusiveBranch = nullptr;
-    this->unk1F0 = kNoHandle;
+    this->cartHandle = kNoHandle;
     this->vendorFaction = nullptr;
     this->calculateVendorFactionTimer.timeStamp = -FLT_MAX;
     this->intimidateBribeDayStamp = 0x7FFFFFFF;
-    this->unk17C = 50;
+    this->speakingEmotionValue = 50;
     this->underWaterTimer = 0.0f;
     this->unk27B &= ~5;
     this->boolFlags &= ~8u;
@@ -1436,7 +1436,7 @@ void Actor::HitMe(float* arData /* name src: FO4_PDB */) {
                 bhkCharacterController* ctrl = (bhkCharacterController*)Actor_GetCharController(this);  // src: GUESS (low) (character controller)
                 if (ctrl) bhkCharacterController_SetVelocityModifier(ctrl, vel, fKnockbackTime);
             }
-            if (((char*)this) != ((char*)TESObjectREFR_pPlayerRefr) && (this->unk27C & 7) == 7) {
+            if (((char*)this) != ((char*)TESObjectREFR_pPlayerRefr) && (this->visibilityFlags & 7) == 7) {
                 Struct_1407dbc80* det = (Struct_1407dbc80*)g_BGSAnimationSystemUtils_InitSDM_ptr;  // src: GUESS (low) (detection manager)
                 char t3[4];  // src: GUESS (low) (scratch buffer)
                 BSPhysicsHitHandler_Hit(det, ((Actor*)this)->GetActorHandle((unsigned*)t3), arData);

@@ -35,7 +35,7 @@ extern "C" volatile int DAT_14369ac98;
 extern "C" char DAT_141823fe8[];
 
 extern "C" void** sub_1402d1b00(bhkEntityListener* self) {
-    HavokListenerListNode* unk10 = self->unk10;
+    HavokListenerListNode* unk10 = self->trackedObjects;
     char* unk00;
     if (unk10) {
         Struct_1402d1b00_v3* next = (Struct_1402d1b00_v3*)unk10->next;
@@ -49,17 +49,17 @@ extern "C" void** sub_1402d1b00(bhkEntityListener* self) {
                     ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
                 ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(next, 0);
                 next = (Struct_1402d1b00_v3*)unk00;
-                unk10 = self->unk10;
+                unk10 = self->trackedObjects;
             } while (unk00 != (char*)unk10);
         }
         unk10->prev = unk10;
-        *(char**)*(char**)&self->unk10 = (char*)self->unk10;
-        char* v6 = (char*)self->unk10;
+        *(char**)*(char**)&self->trackedObjects = (char*)self->trackedObjects;
+        char* v6 = (char*)self->trackedObjects;
         if (v6) {
             if (MemoryManager_Instance_uiinitFence != 2)
                 ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
             ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(v6, 0);
-            self->unk10 = nullptr;
+            self->trackedObjects = nullptr;
         }
     }
     *(char**)self = hkpEntityListener_vftable;

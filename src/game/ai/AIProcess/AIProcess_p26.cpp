@@ -181,13 +181,13 @@ long long AIProcess::SwapMiddleHighEntry(unsigned int idx, Struct_14072a2c0* rec
         u64 entryIndex = idx;  // src: GUESS (medium)
         if (idx == 3) {
             // entry 3 has a live sub-object; refresh middleHigh after the call below
-            if (((void**)middleHigh->unk1B8.data)[12]) {
+            if (((void**)middleHigh->animationSets.data)[12]) {
                 sub_140703bf0(this);
                 tableBase = this->middleHigh;
             }
         }
         unsigned int savedRecordField = record->unk10;  // src: GUESS (low)
-        Struct_14072a2c0_entry* entry = (Struct_14072a2c0_entry*)tableBase->unk1B8.data + entryIndex;  // src: GUESS (medium) [retyped member Struct_14072a2c0_entry*: GUESS (confidence: low), read off the code]
+        Struct_14072a2c0_entry* entry = (Struct_14072a2c0_entry*)tableBase->animationSets.data + entryIndex;  // src: GUESS (medium) [retyped member Struct_14072a2c0_entry*: GUESS (confidence: low), read off the code]
         record->unk10 = entry->unk18;
         entry->unk18 = savedRecordField;
         unsigned int savedField8 = record->unk08;  // src: GUESS (low)

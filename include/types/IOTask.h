@@ -44,5 +44,5 @@ struct IOTask : public BSTask {
 
 static_assert(sizeof(IOTask) == 0x18, "IOTask layout");
 static_assert(offsetof(IOTask, refCount) == 0x08, "IOTask layout");
-static_assert(offsetof(IOTask, unk0C) == 0x0C, "IOTask layout");
+static_assert(offsetof(IOTask, taskState) == 0x0C, "IOTask layout");
 static_assert(offsetof(IOTask, unk10) == 0x10, "IOTask layout");

@@ -218,11 +218,11 @@ struct AStarBase {
         q->unk28 = nullptr;
         q->unk30 = 0;
         *(uint64_t*)&p->nodeMapCapacity = 0;
-        p->unk54 = 0;
+        p->nodeMapGood = 0;
         *(void**)&p->nodeMapSentinel = g_BSNavmeshInfoSearch_ctor_data;
         p->nodeMapEntries = 0;
         p->searchQueueMaxFitness = 0xbf800000u;
-        memset(p->unk78, 0, 0xa0);
+        memset(p->openNodeBuckets, 0, 0xa0);
         _ReadWriteBarrier();
         p->bestNodeSoFar = 0;
         p->lastSearchedNode = 0;
@@ -592,7 +592,7 @@ bool BSNavmeshInfoSearch::AdvanceToNextEvent() {
             ++cand_i;
         } while (cand_i < this->unk1E8);
     }
-    char** bucket = (char**)&this->unk78;  // src: GUESS (medium) 20-bucket array
+    char** bucket = (char**)&this->openNodeBuckets;  // src: GUESS (medium) 20-bucket array
     char* result = 0;  // src: GUESS (medium) popped node
     for (unsigned bi = 0; bi < 0x14; ++bi, ++bucket) {
         char* head = *bucket;  // src: GUESS (medium) head of this bucket

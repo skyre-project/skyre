@@ -344,7 +344,7 @@ void BSFaceGenAnimationData::UpdateBlinking(float deltaTime /* src: GUESS (mediu
     }
 
     case 4:
-        if ((char)this->unk21A != 0) {
+        if ((char)this->isDead != 0) {
             float val = 1.0f;  // src: GUESS (medium)
             if (timer > deltaTime) {
                 timer -= deltaTime;
@@ -397,7 +397,7 @@ back:
     (self->unk1A0) = NiPoint3_ZERO;
     (self->unk1A4) = g_HighProcessData_ctor_float;
     (self->unk1A8) = g_HighProcessData_ctor_float_2;
-    (*(unsigned short*)(*(unsigned char(*)[2])(&self->unk217))) = 0;
+    (*(unsigned short*)(*(unsigned char(*)[2])(&self->hasChanged))) = 0;
     (self->unk214) = 0x100;
     (*(unsigned short*)(*(unsigned char(*)[2])(&self->unk219))) = 0;
     (*(unsigned short*)(*(unsigned char(*)[3])(&self->unk21D))) = 0;
@@ -407,16 +407,16 @@ back:
     (self->unk1C8) = 0;
     (self->unk1D0) = 1;
     (*(unsigned long long*)(*(unsigned char(*)[8])(&self->nk1B4))) = 0;
-    (*(unsigned long long*)(*(unsigned char(*)[8])(&self->unk1AC))) = 0;
+    (*(unsigned long long*)(*(unsigned char(*)[8])(&self->headBaseHeading))) = 0;
     (*(unsigned long long*)(*(unsigned char(*)[8])(&self->eyesHeadingBase))) = 0;
-    (*(unsigned long long*)(*(unsigned char(*)[8])(&self->unk1DC))) = 0;
-    (*(unsigned long long*)(*(unsigned char(*)[8])(&self->unk1E4))) = 0;
-    (*(unsigned long long*)(*(unsigned char(*)[43])(&self->unk1EC))) = 0;
-    (self->unk1F4) = 0;
+    (*(unsigned long long*)(*(unsigned char(*)[8])(&self->headHeadingSpeed))) = 0;
+    (*(unsigned long long*)(*(unsigned char(*)[8])(&self->headBaseBlendSpeed))) = 0;
+    (*(unsigned long long*)(*(unsigned char(*)[43])(&self->headBasePitchTarget))) = 0;
+    (self->headPitchTarget) = 0;
     (self->unk1A0) = NiPoint3_ZERO;
     (self->unk1A4) = g_HighProcessData_ctor_float;
     (self->unk1A8) = g_HighProcessData_ctor_float_2;
-    (*(unsigned short*)(*(unsigned char(*)[2])(&self->unk21B))) = 0;
+    (*(unsigned short*)(*(unsigned char(*)[2])(&self->isExternalOverrideEnabled))) = 0;
 
     float hi = fBlinkDelayMax;  // src: GUESS (low) (upper bound of random range)
     float lo = fBlinkDelayMin;  // src: GUESS (low) (lower bound of random range)

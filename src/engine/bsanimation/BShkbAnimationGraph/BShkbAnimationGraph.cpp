@@ -2539,11 +2539,11 @@ void BShkbAnimationGraph::ToggleConstraints(bool disable /* src: COMMONLIB (vtab
         return;
     }
     BShkbHkxDB__ProjectDBData* projectDB = this->projectDBData;  // src: GUESS (medium)
-    Struct_140bd4cb0_constraintData* constraintData = (Struct_140bd4cb0_constraintData*)projectDB->unk170;  // src: GUESS (low)
+    Struct_140bd4cb0_constraintData* constraintData = (Struct_140bd4cb0_constraintData*)projectDB->unconstrainedCharacterSetup;  // src: GUESS (low)
     if (!constraintData) {
         return;
     }
-    char* constraintDataAlt = (char*)projectDB->unk178;  // src: GUESS (low)
+    char* constraintDataAlt = (char*)projectDB->constrainedCharacterSetup;  // src: GUESS (low)
     if (!constraintDataAlt) {
         return;
     }
@@ -2838,7 +2838,7 @@ char BShkbAnimationGraph::SaveImpl(AnimationStreamSaveGame* a2, uint8_t a3) {
         hkbBehaviorGraphData* p88 = p41->data;
         if (p88 && p88->variableInitialValues && p41->variableValueSet.unk00) {
             void* pair[2] = {(void*)p41, ((void*)a2)};
-            SaveGraphVariables((char*)&this->projectDBData->unk78[0], pair);
+            SaveGraphVariables((char*)&this->projectDBData->variableIndexMap[0], pair);
         }
     }
 
@@ -3062,8 +3062,8 @@ char BShkbAnimationGraph::SaveImpl(AnimationStreamSaveGame* a2, uint8_t a3) {
                     mappedId = item.id;
                 }
 
-                if (mappedId > 0 && (uint32_t)mappedId < p40->unkD0.size) {
-                    BSFixedString_assign_b11e0((char**)&s1, &((char**)p40->unkD0.data)[(uint32_t)mappedId]);
+                if (mappedId > 0 && (uint32_t)mappedId < p40->eventNames.size) {
+                    BSFixedString_assign_b11e0((char**)&s1, &((char**)p40->eventNames.data)[(uint32_t)mappedId]);
 
                     u64 handleTmp1;
                     unsigned long long* hPtr;

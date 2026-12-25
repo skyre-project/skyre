@@ -420,7 +420,7 @@ NavMeshSearchLOS* NavMeshSearchLOS::Construct() {
     list->unk28 = 0;
     list->unk30 = 0;
     *(void**)&self->nodeMapCapacity = 0;
-    this->unk54 = 0;
+    this->nodeMapGood = 0;
     *(void**)&this->nodeMapSentinel = g_NavMeshSearchClosePoint_ctor_data;
     *(void**)&this->nodeMapEntries = 0;
     this->searchQueueMaxFitness = 0xBF800000u;  // float -1.0f
@@ -429,7 +429,7 @@ NavMeshSearchLOS* NavMeshSearchLOS::Construct() {
     *(void**)&this->lastSearchedNode = 0;
     *(void**)&this->startAStarNode = 0;
     this->connectedNodesCapacity = 0x80000000u;
-    BSTArrayBase_ctor((char*)&self->unk150);  // src: GUESS (low)
+    BSTArrayBase_ctor((char*)&self->connectedNodesCount);  // src: GUESS (low)
     this->unk158 = 0;
     *(void**)self = NavMeshSearchLOS_vftable;  // final vptr for the derived type
     this->currentRequest = 0;
@@ -659,7 +659,7 @@ char NavMeshSearchLOS::BuildNodePath(void** requestPtr /* src: GUESS (medium) */
                             *unk50 = (uint64_t)memory->unk58;
                         NavSearchNodePage* unk58 = (NavSearchNodePage*)memory->unk58;
                         if (unk58)
-                            unk58->unk50 = (uint64_t)memory->unk50;
+                            unk58->prevLink = (uint64_t)memory->unk50;
                         memory->unk50 = 0;
                         memory->unk58 = 0;
                         *(uint32_t*)memory = 0;
@@ -753,15 +753,15 @@ LABEL_34:
     }
     unk120 = (NavSearchNodePage*)*unk78;
     {
-        NavSearchNodePage* unk58 = (NavSearchNodePage*)unk120->unk58;
+        NavSearchNodePage* unk58 = (NavSearchNodePage*)unk120->nextNode;
         if (unk58) {
-            *(char***)&unk58->unk50 = unk78;
+            *(char***)&unk58->prevLink = unk78;
             *unk78 = *(char**)(*unk78 + 0x58);
         } else {
             *unk78 = nullptr;
         }
-        *(void**)&unk120->unk50 = 0;
-        *(void**)&unk120->unk58 = 0;
+        *(void**)&unk120->prevLink = 0;
+        *(void**)&unk120->nextNode = 0;
     }
 
 LABEL_53:

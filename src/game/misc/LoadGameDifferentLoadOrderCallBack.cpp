@@ -105,7 +105,7 @@ void LoadGameDifferentLoadOrderCallBack::Run(uint8_t flag /* src: GUESS (low) */
     SKD_FN(14062c500);
     if (flag == 1) {
         BGSSaveLoadManager* mgr = (BGSSaveLoadManager*)pSaveLoadManager;
-        if (mgr->unk2F0 != 0) {
+        if (mgr->mustResetBeforeContentChange != 0) {
             g_LoadGameDifferentLoadOrderCallBack_Run_int = 4;
 
             char* pairsA = (char*)g_ProcessPendingStateTransition_BSTArrayHeapAllocator_2;  // src: GUESS (low)
@@ -159,7 +159,7 @@ void LoadGameDifferentLoadOrderCallBack::Run(uint8_t flag /* src: GUESS (low) */
             return;
         }
 
-        sub_140a69f30(g_Main_Init_ptr, (char*)&mgr->unk2C0);
+        sub_140a69f30(g_Main_Init_ptr, (char*)&mgr->contentNamesToApply);
         *(uint16_t*)((Struct_14062c500_DAT_143230530*)appMain)->unk11 = 0x101;
         ((Struct_14062c500_DAT_143223e60*)pSaveLoadManager)->unk2B0 = 1;
 

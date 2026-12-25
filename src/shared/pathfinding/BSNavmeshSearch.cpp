@@ -58,14 +58,14 @@ BSNavmeshSearch* BSNavmeshSearch::Construct() {
     try {
         *(void**)self = AStarSearch_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3_vftable;
         *(void**)&this->nodeHeap = 0;
-        *(void**)&this->unk10 = &self->nodeHeap;
-        *(void**)&this->unk18 = 0;
-        *(void**)&this->unk20 = 0;
-        *(void**)&this->unk28 = 0;
-        *(void**)&this->unk30 = 0;
-        this->unk38 = 0;
+        *(void**)&this->nodePageTailLink = &self->nodeHeap;
+        *(void**)&this->currentNodePage = 0;
+        *(void**)&this->freeNodePages = 0;
+        *(void**)&this->nextNodeSlot = 0;
+        *(void**)&this->oldestNodeSlot = 0;
+        this->allocatedNodeCount = 0;
         *(void**)&self->nodeMapCapacity = 0;
-        this->unk54 = 0;
+        this->nodeMapGood = 0;
         *(void**)&this->nodeMapSentinel = g_NavMeshSearchClosePoint_ctor_data;
         *(void**)&this->nodeMapEntries = 0;
         this->searchQueueMaxFitness = 0xBF800000u;
@@ -74,7 +74,7 @@ BSNavmeshSearch* BSNavmeshSearch::Construct() {
         *(void**)&this->lastSearchedNode = 0;
         *(void**)&this->startAStarNode = 0;
         this->connectedNodesCapacity = 0x80000000u;
-        BSTArrayBase_ctor((char*)&self->unk150);  // sub-object constructor
+        BSTArrayBase_ctor((char*)&self->connectedNodesCount);  // sub-object constructor
         this->unk158 = 0;
         *(void**)self = BSNavmeshSearch_vftable;
         *(void**)&self->unk170 = 0;

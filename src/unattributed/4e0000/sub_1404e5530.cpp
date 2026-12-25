@@ -41,7 +41,7 @@ extern "C" bool sub_1404e5530(AStarSearch* self /* src: GUESS (high) */, Opaque_
     self->isRunningInTasklet = threadFlag;
     Struct_1404e5530_unlinked* unlinked = 0;  // src: GUESS (medium)
     unsigned int idx = 0;  // src: GUESS (medium)
-    char** slot = (char**)&self->unk78;  // src: GUESS (medium)
+    char** slot = (char**)&self->openNodeBuckets;  // src: GUESS (medium)
     while (!*slot) {
         ++idx;
         ++slot;

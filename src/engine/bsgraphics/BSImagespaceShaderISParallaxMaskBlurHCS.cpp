@@ -99,7 +99,7 @@ BSImagespaceShaderISParallaxMaskBlurHCS* BSImagespaceShaderISParallaxMaskBlurHCS
         if (idx != 0xFFFFFFFFu)
             ((char**)arr->unk00)[idx] = str_GOutputBuffer;
     }
-    *(unsigned short*)&this->unk1A0 = 0x101;  // unk1A0 and isComputeShader set together
+    *(unsigned short*)&this->skipsGeometrySetup = 0x101;  // skipsGeometrySetup and isComputeShader set together
     this->BSImagespaceShader::LoadShaders();
     return this;
 }

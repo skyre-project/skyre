@@ -26,10 +26,10 @@ BSBoneMap* BSBoneMap::CreateObject() {
     if (boneMap) {
         boneMap->Construct_140ef9aa0(BSBoneMap_TagS);
         (*(void**)boneMap) = BSBoneMap_vftable;
-        *(unsigned long long*)&boneMap->unk24 = 0;  // 8-byte zero over unk24/unk28
-        boneMap->unk2C = 0;
-        boneMap->unk30 = BSTScatterTableKernel_QTerminatorAddr_deadbeef_18;
-        boneMap->unk40 = 0;
+        *(unsigned long long*)&boneMap->capacity = 0;  // 8-byte zero over capacity/unk28
+        boneMap->lastFreeIndex = 0;
+        boneMap->sentinel = BSTScatterTableKernel_QTerminatorAddr_deadbeef_18;
+        boneMap->entries = 0;
         return boneMap;
     }
     return boneMap;

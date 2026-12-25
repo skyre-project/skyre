@@ -96,7 +96,7 @@ struct BSDecalPlacementVectorExtraData : public NiIntegerExtraData {
 
     uint16_t groupCount;                      // 20  std::uint16_t  // src: FNV_XBOX_PDB +0x20 (old: unk20)
     unsigned char _pad_22[0x6];
-    void* unk28;                              // 28
+    void* groups;                             // 28  // src: GUESS (confidence: medium) (first of 8 record pointers indexed up to groupCount, freed on destroy)
     void* unk30;                              // 30
     void* unk38;                              // 38
     void* unk40;                              // 40
@@ -129,7 +129,7 @@ static_assert(offsetof(BSDecalPlacementVectorExtraData, name) == 0x10, "BSDecalP
 static_assert(offsetof(BSDecalPlacementVectorExtraData, value) == 0x18, "BSDecalPlacementVectorExtraData layout");
 static_assert(offsetof(BSDecalPlacementVectorExtraData, pad1C) == 0x1C, "BSDecalPlacementVectorExtraData layout");
 static_assert(offsetof(BSDecalPlacementVectorExtraData, groupCount) == 0x20, "BSDecalPlacementVectorExtraData layout");
-static_assert(offsetof(BSDecalPlacementVectorExtraData, unk28) == 0x28, "BSDecalPlacementVectorExtraData layout");
+static_assert(offsetof(BSDecalPlacementVectorExtraData, groups) == 0x28, "BSDecalPlacementVectorExtraData layout");
 static_assert(offsetof(BSDecalPlacementVectorExtraData, unk30) == 0x30, "BSDecalPlacementVectorExtraData layout");
 static_assert(offsetof(BSDecalPlacementVectorExtraData, unk38) == 0x38, "BSDecalPlacementVectorExtraData layout");
 static_assert(offsetof(BSDecalPlacementVectorExtraData, unk40) == 0x40, "BSDecalPlacementVectorExtraData layout");

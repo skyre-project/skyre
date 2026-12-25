@@ -20,7 +20,7 @@ struct VariableInts {
     const long long* ints64;            // 28  hkArray<hkInt64> data
 };
 static_assert(offsetof(VariableInts, ints64) == 0x28, "VariableInts layout");
-static_assert(offsetof(VariableIntArrayImplementation, unk28) == 0x28, "VariableInts layout");
+static_assert(offsetof(VariableIntArrayImplementation, int64Values) == 0x28, "VariableInts layout");
 }  // namespace
 
 extern "C" long long sub_140c5f770(const VariableInts* array, int index) {

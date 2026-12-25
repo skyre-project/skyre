@@ -210,11 +210,11 @@ unsigned int CombatBehaviorContextCloseMovement::CheckOutOfRange() {
     CombatThreadContext* ctx1 = (CombatThreadContext*)((Struct_140882580_unk158*)tlsObj->unk158)->unk20;  // src: GUESS (low)
 
     HandleEntry e1;
-    if (ctx1->unkC8) {
-        e1.ptr = (char*)ctx1->unkD0;
+    if (ctx1->useActorPointers) {
+        e1.ptr = (char*)ctx1->actor;
         e1.handle = 0;
     } else {
-        e1.handle = ctx1->unk28;
+        e1.handle = ctx1->actorHandle;
         e1.ptr = nullptr;
     }
 
@@ -232,11 +232,11 @@ unsigned int CombatBehaviorContextCloseMovement::CheckOutOfRange() {
     CombatThreadContext* ctx2 = (CombatThreadContext*)((Struct_140882580_unk158*)tlsObj->unk158)->unk20;  // src: GUESS (low)
 
     HandleEntry e2;
-    if (ctx2->unkC8) {
-        e2.ptr = (char*)ctx2->unkD8;
+    if (ctx2->useActorPointers) {
+        e2.ptr = (char*)ctx2->target;
         e2.handle = 0;
     } else {
-        e2.handle = ctx2->unk2C;
+        e2.handle = ctx2->targetHandle;
         e2.ptr = nullptr;
     }
 
@@ -266,11 +266,11 @@ bool CombatBehaviorContextCloseMovement::CheckShouldStop(float maxDist /* src: G
         CombatThreadContext* ctx1 = (CombatThreadContext*)((Struct_140882730_unk158*)tlsData->unk158)->unk20;  // src: GUESS (low) // context object from TLS chain
 
         HandlePair hp1;  // src: GUESS (medium) // first handle/pointer pair from ctx1
-        if (ctx1->unkC8) {
-            hp1.ptr = (char*)ctx1->unkD0;
+        if (ctx1->useActorPointers) {
+            hp1.ptr = (char*)ctx1->actor;
             hp1.handle = 0;
         } else {
-            hp1.handle = ctx1->unk28;
+            hp1.handle = ctx1->actorHandle;
             hp1.ptr = nullptr;
         }
 
@@ -281,11 +281,11 @@ bool CombatBehaviorContextCloseMovement::CheckShouldStop(float maxDist /* src: G
         CombatThreadContext* ctx2 = (CombatThreadContext*)((Struct_140882730_unk158*)tlsData->unk158)->unk20;  // src: GUESS (low) // context object from TLS chain
 
         HandlePair hp2;  // src: GUESS (medium) // second handle/pointer pair from ctx2
-        if (ctx2->unkC8) {
-            hp2.ptr = (char*)ctx2->unkD8;
+        if (ctx2->useActorPointers) {
+            hp2.ptr = (char*)ctx2->target;
             hp2.handle = 0;
         } else {
-            hp2.handle = ctx2->unk2C;
+            hp2.handle = ctx2->targetHandle;
             hp2.ptr = nullptr;
         }
 

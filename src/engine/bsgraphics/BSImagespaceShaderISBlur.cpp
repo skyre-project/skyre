@@ -43,7 +43,7 @@ BSImagespaceShaderISBlur* BSImagespaceShaderISBlur::Construct() {
     imagespace::Add(imagespace::PixelConstantNames(this), kPixelConstants);
     imagespace::Add(imagespace::SamplerNames(this), "Image");
     imagespace::Add(imagespace::SamplerNames(this), "AvgLum");
-    this->unk1A0 = true;
+    this->skipsGeometrySetup = true;
     this->isComputeShader = false;
     this->BSImagespaceShader::LoadShaders();
     return this;

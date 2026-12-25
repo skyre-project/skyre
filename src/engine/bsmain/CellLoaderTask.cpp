@@ -112,8 +112,8 @@ long long CellLoaderTask::Finish_1402a1460() {
         CellLoaderTask* selfRef = this;  // src: GUESS (medium)
         if (this)
             _InterlockedIncrement((volatile long*)&this->refCount);
-        SynchronizedPriorityQueue* table = ioManager->unkE0;  // src: GUESS (low)
-        sub_1402a2d70(((void**)table->unk08)[(unsigned char)(this->unk10 >> 16)], &selfRef);
+        SynchronizedPriorityQueue* table = ioManager->postProcessQueue;  // src: GUESS (low)
+        sub_1402a2d70(((void**)table->queues)[(unsigned char)(this->unk10 >> 16)], &selfRef);
         table->AllocateInterface();
         status = _InterlockedExchangeAdd((volatile long*)&this->refCount, -1);
         if (status == 1)

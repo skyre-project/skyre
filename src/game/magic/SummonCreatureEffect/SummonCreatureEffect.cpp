@@ -257,13 +257,13 @@ int SummonCreatureEffect::Finish_1405e3540() {
                 goto LABEL_23;
             }
             // spin lock: owner thread id at +0x90, recursion count at +0x94
-            lockState = (Struct_1405e3540_lockState*)&actor->unk90;
+            lockState = (Struct_1405e3540_lockState*)&actor->referenceLock;
             unsigned threadId = GetCurrentThreadId();  // src: GUESS (high)
             _mm_lfence();
             if (lockState->unk00 == threadId) {
-                _InterlockedIncrement((volatile long*)&actor->unk90.lockCount);
+                _InterlockedIncrement((volatile long*)&actor->referenceLock.lockCount);
             } else {
-                if (_InterlockedCompareExchange((volatile long*)&actor->unk90.lockCount, 1, 0))
+                if (_InterlockedCompareExchange((volatile long*)&actor->referenceLock.lockCount, 1, 0))
                     goto LABEL_21;
                 lockState->unk00 = threadId;
                 _mm_sfence();

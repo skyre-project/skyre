@@ -93,7 +93,7 @@ void MovementAgentPathFollowerFlight::NextCurve(const float* pos /* src: GUESS (
     }
     if (!this->curPathNodeIndex)
         this->curPathNodeIndex = 1;  // cursor 0 becomes 1 so the walk starts after the current position
-    float scale2 = ((Struct_141228b80_unk40*)this->unk40)->unkC0;  // src: GUESS (low)
+    float scale2 = ((Struct_141228b80_unk40*)this->pathingRequest)->unkC0;  // src: GUESS (low)
     scale2 = scale2 + scale2;
     float dirX = dir[0];  // src: GUESS (medium)
     float newZ = scale2 * dir[2] + pos[2];  // src: GUESS (medium)
@@ -126,7 +126,7 @@ void MovementAgentPathFollowerFlight::NextCurve(const float* pos /* src: GUESS (
                 dst[1] = *(unsigned int*)&pathPt->unk04;
                 dst[2] = *(unsigned int*)&pathPt->unk08;
             }
-            float* endPoint = (float*)this->unk40;  // src: GUESS (medium)
+            float* endPoint = (float*)this->pathingRequest;  // src: GUESS (medium)
             if (endPoint[0x16] == pathPt->unk00 && endPoint[0x17] == pathPt->unk04 && endPoint[0x18] == pathPt->unk08) {
                 ++this->curPathNodeIndex;  // the end point also advances the cursor once more
                 break;
@@ -138,13 +138,13 @@ void MovementAgentPathFollowerFlight::NextCurve(const float* pos /* src: GUESS (
         }
     }
     CurveSampler_ResampleWithArcLength(&this->curve, &scrapPoints, 0x100);
-    this->unk54 = this->unk54 + this->unk3C;
+    this->previousCurvesDistance = this->previousCurvesDistance + this->distanceAlongCurve;
     unsigned splineCount = this->curve.size;  // src: GUESS (medium)
     if (splineCount) {
-        float* endPoint = (float*)this->unk40;  // src: GUESS (low)
+        float* endPoint = (float*)this->pathingRequest;  // src: GUESS (low)
         float* splineLast = (float*)this->curve.data + 3ull * (splineCount - 1);  // src: GUESS (medium)
         if (endPoint[0x16] == splineLast[0] && endPoint[0x17] == splineLast[1] && endPoint[0x18] == splineLast[2])
-            this->unk50 = sub_141574900(&this->curve) + this->unk54;
+            this->totalPathDistance = sub_141574900(&this->curve) + this->previousCurvesDistance;
     }
-    *(unsigned int*)&this->unk3C = 0;
+    *(unsigned int*)&this->distanceAlongCurve = 0;
 }

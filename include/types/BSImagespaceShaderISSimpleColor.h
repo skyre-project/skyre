@@ -87,5 +87,5 @@ static_assert(offsetof(BSImagespaceShaderISSimpleColor, psConstantNames) == 0x15
 static_assert(offsetof(BSImagespaceShaderISSimpleColor, samplerNames) == 0x168, "BSImagespaceShaderISSimpleColor layout");
 static_assert(offsetof(BSImagespaceShaderISSimpleColor, uavNames) == 0x180, "BSImagespaceShaderISSimpleColor layout");
 static_assert(offsetof(BSImagespaceShaderISSimpleColor, computeShader) == 0x198, "BSImagespaceShaderISSimpleColor layout");
-static_assert(offsetof(BSImagespaceShaderISSimpleColor, unk1A0) == 0x1A0, "BSImagespaceShaderISSimpleColor layout");
+static_assert(offsetof(BSImagespaceShaderISSimpleColor, skipsGeometrySetup) == 0x1A0, "BSImagespaceShaderISSimpleColor layout");
 static_assert(offsetof(BSImagespaceShaderISSimpleColor, isComputeShader) == 0x1A1, "BSImagespaceShaderISSimpleColor layout");

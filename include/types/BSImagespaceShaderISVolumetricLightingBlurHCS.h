@@ -86,5 +86,5 @@ static_assert(offsetof(BSImagespaceShaderISVolumetricLightingBlurHCS, psConstant
 static_assert(offsetof(BSImagespaceShaderISVolumetricLightingBlurHCS, samplerNames) == 0x168, "BSImagespaceShaderISVolumetricLightingBlurHCS layout");
 static_assert(offsetof(BSImagespaceShaderISVolumetricLightingBlurHCS, uavNames) == 0x180, "BSImagespaceShaderISVolumetricLightingBlurHCS layout");
 static_assert(offsetof(BSImagespaceShaderISVolumetricLightingBlurHCS, computeShader) == 0x198, "BSImagespaceShaderISVolumetricLightingBlurHCS layout");
-static_assert(offsetof(BSImagespaceShaderISVolumetricLightingBlurHCS, unk1A0) == 0x1A0, "BSImagespaceShaderISVolumetricLightingBlurHCS layout");
+static_assert(offsetof(BSImagespaceShaderISVolumetricLightingBlurHCS, skipsGeometrySetup) == 0x1A0, "BSImagespaceShaderISVolumetricLightingBlurHCS layout");
 static_assert(offsetof(BSImagespaceShaderISVolumetricLightingBlurHCS, isComputeShader) == 0x1A1, "BSImagespaceShaderISVolumetricLightingBlurHCS layout");

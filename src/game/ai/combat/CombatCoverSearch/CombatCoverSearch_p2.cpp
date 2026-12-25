@@ -202,7 +202,7 @@ void CombatCoverSearch::Destruct_140813af0() {
 // sub_1408141b0: release refcounted object at this+0x60
 void CombatCoverSearch::StartedSearch() {
     SKD_FN(1408141b0);
-    RefObject** slot = (RefObject**)&this->unk60;
+    RefObject** slot = (RefObject**)&this->coverValidator;
     RefObject* obj = *slot;
     if (obj) {
         *slot = nullptr;

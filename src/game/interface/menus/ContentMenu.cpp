@@ -76,23 +76,23 @@ ContentMenu* ContentMenu::Construct() {
         *(void**)this = ContentMenu_vftable;
         // zero the plain value fields (offsets not yet named in the header)
         *(unsigned long long*)&this->unk40 = zero64;
-        *(unsigned long long*)&this->unk48 = zero64;
-        *(unsigned long long*)&this->unk50 = zero64;
-        this->unk58 = zero32;
-        *(unsigned long long*)&this->unk68 = zero64;
-        this->unk70 = zero32;
-        *(unsigned long long*)&this->unk80 = zero64;
-        this->unk88 = zero32;
-        *(unsigned long long*)&this->unk98 = zero64;
-        this->unkA0 = zero32;
+        *(unsigned long long*)&this->movieView = zero64;
+        *(unsigned long long*)&this->eventHandler = zero64;
+        this->eventHandlerType = zero32;
+        *(unsigned long long*)&this->loginScreen = zero64;
+        this->loginScreenType = zero32;
+        *(unsigned long long*)&this->libraryArray = zero64;
+        this->libraryArrayType = zero32;
+        *(unsigned long long*)&this->dataObject = zero64;
+        this->dataObjectType = zero32;
         // three embedded sub-objects, each 0x18 bytes, constructed in place
-        Struct_14056fac0_m0* m0 = (Struct_14056fac0_m0*)&this->unkB0[0];  // src: GUESS (low)
+        Struct_14056fac0_m0* m0 = (Struct_14056fac0_m0*)&this->eulaPages[0];  // src: GUESS (low)
         BSTArrayHeapAllocator_ctor((char*)m0);
         BSTArrayBase_ctor((char*)&m0->unk10);
-        Struct_14056fac0_m1* m1 = (Struct_14056fac0_m1*)&this->unkC8;  // src: GUESS (low)
+        Struct_14056fac0_m1* m1 = (Struct_14056fac0_m1*)&this->eulaPageReadFlags;  // src: GUESS (low)
         BSTArrayHeapAllocator_ctor((char*)m1);
         BSTArrayBase_ctor((char*)&m1->unk10);
-        Struct_14056fac0_m2* m2 = (Struct_14056fac0_m2*)&this->unkE0;  // src: GUESS (low)
+        Struct_14056fac0_m2* m2 = (Struct_14056fac0_m2*)&this->images;  // src: GUESS (low)
         BSTArrayHeapAllocator_ctor((char*)m2);
         BSTArrayBase_ctor((char*)&m2->unk10);
         this->unkF8 = zero64;
@@ -103,11 +103,11 @@ ContentMenu* ContentMenu::Construct() {
         this->unk110 = zero64;
         *(unsigned int*)&this->unk118 = zero32;
         this->unk120 = zero32;
-        this->unk128 = zero64;
+        this->userName = zero64;
         *(unsigned int*)&this->unk130 = zero32;
-        this->unk138 = zero64;
+        this->password = zero64;
         *(unsigned int*)&this->unk140 = zero32;
-        this->unk148 = zero64;
+        this->defaultEmail = zero64;
         *(unsigned int*)&this->unk150 = zero32;
         ImageLoader_Construct((char*)((Struct_14056fac0_this*)this)->unk160);  // src: GUESS (low)
         ContentMenu_ResetLogin((char*)this);  // src: GUESS (low)
@@ -124,42 +124,42 @@ long long ContentMenu::Destruct() {
     long long ret;  // src: GUESS (medium)
     *(void**)this = ContentMenu_vftable;
     ImageLoader_Destruct(((Struct_14056fac0_this*)this)->unk160);
-    FreeBlockAndNull((void**)&this->unk148);
-    FreeBlockAndNull((void**)&this->unk138);
-    FreeBlockAndNull((void**)&this->unk128);
+    FreeBlockAndNull((void**)&this->defaultEmail);
+    FreeBlockAndNull((void**)&this->password);
+    FreeBlockAndNull((void**)&this->userName);
     FreeBlockAndNull((void**)&this->unk110);
     FreeBlockAndNull((void**)&this->unk100);
-    BSTArray_ReleaseRefEntries(&this->unkE0, 1);
-    BSTArrayBase_dtor_e0ca0(&this->unkE0.size);
-    BSTArrayHeapAllocator_dtor(&this->unkE0);
-    if (this->unkC8.data != nullptr) {
-        BSTArrayHeapAllocator_Deallocate((void**)&this->unkC8);
-        this->unkC8.size = 0;
+    BSTArray_ReleaseRefEntries(&this->images, 1);
+    BSTArrayBase_dtor_e0ca0(&this->images.size);
+    BSTArrayHeapAllocator_dtor(&this->images);
+    if (this->eulaPageReadFlags.data != nullptr) {
+        BSTArrayHeapAllocator_Deallocate((void**)&this->eulaPageReadFlags);
+        this->eulaPageReadFlags.size = 0;
     }
-    BSTArrayBase_dtor_e0ca0(&this->unkC8.size);
-    BSTArrayHeapAllocator_dtor(&this->unkC8);
-    BSTArrayRecord0x40_Clear(&this->unkB0[0], 1);
+    BSTArrayBase_dtor_e0ca0(&this->eulaPageReadFlags.size);
+    BSTArrayHeapAllocator_dtor(&this->eulaPageReadFlags);
+    BSTArrayRecord0x40_Clear(&this->eulaPages[0], 1);
     BSTArrayBase_dtor_e0ca0(&this->unkC0[0]);
-    BSTArrayHeapAllocator_dtor(&this->unkB0[0]);
+    BSTArrayHeapAllocator_dtor(&this->eulaPages[0]);
     // Each refcounted slot is released only when its flag bit 6 is set.
-    if (((this->unkA0) >> 6) & 1) {
-        GFxValue_ObjectInterface_ObjectRelease(this->unk98, (char*)&this->unk98, (int*)*(long long*)&this->unkA8);
-        this->unk98 = nullptr;
+    if (((this->dataObjectType) >> 6) & 1) {
+        GFxValue_ObjectInterface_ObjectRelease(this->dataObject, (char*)&this->dataObject, (int*)*(long long*)&this->unkA8);
+        this->dataObject = nullptr;
     }
-    if (((this->unk88) >> 6) & 1) {
-        GFxValue_ObjectInterface_ObjectRelease(this->unk80, (char*)&this->unk80, (int*)*(long long*)&this->unk90);
-        this->unk80 = nullptr;
+    if (((this->libraryArrayType) >> 6) & 1) {
+        GFxValue_ObjectInterface_ObjectRelease(this->libraryArray, (char*)&this->libraryArray, (int*)*(long long*)&this->unk90);
+        this->libraryArray = nullptr;
     }
-    if (((this->unk70) >> 6) & 1) {
-        GFxValue_ObjectInterface_ObjectRelease(this->unk68, (char*)&this->unk68, (int*)*(long long*)&this->unk78);
-        this->unk68 = nullptr;
+    if (((this->loginScreenType) >> 6) & 1) {
+        GFxValue_ObjectInterface_ObjectRelease(this->loginScreen, (char*)&this->loginScreen, (int*)*(long long*)&this->unk78);
+        this->loginScreen = nullptr;
     }
-    ret = (this->unk58) >> 6;
-    if (((this->unk58) >> 6) & 1) {
-        GFxValue_ObjectInterface_ObjectRelease(this->unk50, (char*)&this->unk50, (int*)*(long long*)&this->unk60);
-        this->unk50 = nullptr;
+    ret = (this->eventHandlerType) >> 6;
+    if (((this->eventHandlerType) >> 6) & 1) {
+        GFxValue_ObjectInterface_ObjectRelease(this->eventHandler, (char*)&this->eventHandler, (int*)*(long long*)&this->unk60);
+        this->eventHandler = nullptr;
     }
-    GFxMovieView* subObj = (GFxMovieView*)this->unk48;  // src: GUESS (medium)
+    GFxMovieView* subObj = (GFxMovieView*)this->movieView;  // src: GUESS (medium)
     if (subObj)
         ret = ((long long (*)(void*))subObj->vtbl->Release)(subObj);
     Struct_14056fc10_base* base = (Struct_14056fc10_base*)&this->unk08;  // src: GUESS (medium)

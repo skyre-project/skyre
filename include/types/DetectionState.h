@@ -30,16 +30,16 @@ struct DetectionState : public NiRefObject {
     // flat union member was: const DetectionState_vtbl* vtbl;              // classhdr: vtable access
 
     int32_t level;                            // 10  std::int32_t
-    uint8_t unk14;                            // 14  std::uint8_t
-    uint8_t unk15;                            // 15  std::uint8_t
-    uint8_t unk16;                            // 16  std::uint8_t
+    uint8_t hasLOS;                           // 14  std::uint8_t  // src: GUESS (confidence: high) (returned by Actor::RequestLOS; line of sight inside the view cone)
+    uint8_t has360LOS;                        // 15  std::uint8_t  // src: GUESS (confidence: high) (returned by Actor::Request360LOS; set when line of sight exists in any direction)
+    uint8_t losValue;                         // 16  std::uint8_t  // src: GUESS (confidence: medium) (holds the CalculateLOS result from the detection formula)
     uint8_t pad17;                            // 17  std::uint8_t
     float last360LOSTimeStamp;                // 18  // src: FO4_PDB (confidence: high) DetectionState::fLast360LOSTimeStamp (old: unk18)
-    clib::NiPoint3 unk1C;                     // 1C  NiPoint3
+    clib::NiPoint3 lastSeenLocation;          // 1C  NiPoint3  // src: GUESS (confidence: high) (stored with last360LOSTimeStamp; aim code reads it as last seen target location)
     float lastDetectedTimeStamp;              // 28  // src: FO4_PDB (confidence: high) DetectionState::fLastDetectedTimeStamp (old: unk28)
-    clib::NiPoint3 unk2C;                     // 2C  NiPoint3
+    clib::NiPoint3 lastDetectedLocation;      // 2C  NiPoint3  // src: GUESS (confidence: high) (stored together with lastDetectedTimeStamp when the level is above zero)
     float detectionRunTimeStamp;              // 38  // src: FO4_PDB (confidence: high) DetectionState::fDetectionRunTimeStamp (old: unk38)
-    clib::NiPoint3 unk3C;                     // 3C  NiPoint3
+    clib::NiPoint3 lastNoticedLocation;       // 3C  NiPoint3  // src: GUESS (confidence: medium) (written only when the level is exactly zero, then recorded as a detection event)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD DetectionState* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1407c69b0
@@ -55,13 +55,13 @@ static_assert(sizeof(DetectionState) == 0x48, "DetectionState layout");
 static_assert(offsetof(DetectionState, _refCount) == 0x08, "DetectionState layout");
 static_assert(offsetof(DetectionState, unk0C) == 0x0C, "DetectionState layout");
 static_assert(offsetof(DetectionState, level) == 0x10, "DetectionState layout");
-static_assert(offsetof(DetectionState, unk14) == 0x14, "DetectionState layout");
-static_assert(offsetof(DetectionState, unk15) == 0x15, "DetectionState layout");
-static_assert(offsetof(DetectionState, unk16) == 0x16, "DetectionState layout");
+static_assert(offsetof(DetectionState, hasLOS) == 0x14, "DetectionState layout");
+static_assert(offsetof(DetectionState, has360LOS) == 0x15, "DetectionState layout");
+static_assert(offsetof(DetectionState, losValue) == 0x16, "DetectionState layout");
 static_assert(offsetof(DetectionState, pad17) == 0x17, "DetectionState layout");
 static_assert(offsetof(DetectionState, last360LOSTimeStamp) == 0x18, "DetectionState layout");
-static_assert(offsetof(DetectionState, unk1C) == 0x1C, "DetectionState layout");
+static_assert(offsetof(DetectionState, lastSeenLocation) == 0x1C, "DetectionState layout");
 static_assert(offsetof(DetectionState, lastDetectedTimeStamp) == 0x28, "DetectionState layout");
-static_assert(offsetof(DetectionState, unk2C) == 0x2C, "DetectionState layout");
+static_assert(offsetof(DetectionState, lastDetectedLocation) == 0x2C, "DetectionState layout");
 static_assert(offsetof(DetectionState, detectionRunTimeStamp) == 0x38, "DetectionState layout");
-static_assert(offsetof(DetectionState, unk3C) == 0x3C, "DetectionState layout");
+static_assert(offsetof(DetectionState, lastNoticedLocation) == 0x3C, "DetectionState layout");

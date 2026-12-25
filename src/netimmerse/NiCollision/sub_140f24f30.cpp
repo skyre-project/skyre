@@ -132,15 +132,15 @@ extern "C" __int64 sub_140f24f30(
                 (const NiPoint3*)elem[1],
                 (const NiPoint3*)elem[2],
                 (const NiPoint3*)((Struct_140f24f30_rootB*)owner)->unk24,
-                &contact->unk20,
-                (NiPoint3*)(&contact->unk24),
+                &contact->collisionTime,
+                (NiPoint3*)(&contact->contactPoint),
                 flags,
-                (NiPoint3*)&contact->unk30,
-                (NiPoint3*)&contact->unk3C)) {
+                (NiPoint3*)&contact->normalA,
+                (NiPoint3*)&contact->normalB)) {
             if (owner == rootA)
-                contact->unk48 = (__int64)&elem[0];
+                contact->triangleA = (__int64)&elem[0];
             else
-                contact->unk50 = (__int64)&elem[0];
+                contact->triangleB = (__int64)&elem[0];
             hitFlag->unk00 = 1;
             int result = NiCollisionData_FindCollisionProcessing(  // src: GUESS (medium)
                 (NiCollisionData*)owner, contact, owner->unk30, rootB->unk30);

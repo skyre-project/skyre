@@ -730,8 +730,8 @@ extern "C" void ByteSwapWordPair(void* p);
 TESFile* TESFile::Construct(const char* dir /* src: GUESS (medium) */, const char* name /* src: GUESS (medium) */, unsigned bufSize /* src: GUESS (medium) */, unsigned mode /* src: GUESS (medium) */, TESFile* parent /* src: GUESS (medium) */) {
     SKD_FN(1401c9b20);
     // Zero the reader state; volatile keeps the stores in place.
-    this->unk2D8 = nullptr;
-    this->unk2E0 = 0;
+    this->currentGroup = nullptr;
+    this->parentGroups = 0;
     this->masters.item = nullptr;
     this->masters.next = nullptr;
     this->mastersData.item = nullptr;
@@ -756,9 +756,9 @@ TESFile* TESFile::Construct(const char* dir /* src: GUESS (medium) */, const cha
     this->masterPtrs = nullptr;
     this->lockedFile = nullptr;
     this->file = nullptr;
-    *(volatile unsigned short*)&this->unk028 = 1;
-    this->unk018 = 0;
-    *(volatile unsigned long long*)&this->unk20 = 0;
+    *(volatile unsigned short*)&this->ownsMemoryBuffer = 1;
+    this->memoryBuffer = 0;
+    *(volatile unsigned long long*)&this->memoryBufferSize = 0;
     this->masterCount = 0;
     *(volatile unsigned char*)&this->compileIndex = 0xFF;
     this->currRefOffset = 0;
@@ -804,11 +804,11 @@ void TESFile::Destruct_1401c9d00() noexcept {
     unsigned* slot = &core1_tlsAllocTag;  // src: GUESS (medium)
     unsigned saved = *slot;  // src: GUESS (medium)
     *slot = 100;
-    if (void* b = ((void*)this->unk018)) {  // src: GUESS (medium)
-        if ((this->unk028)) Free(b);
+    if (void* b = ((void*)this->memoryBuffer)) {  // src: GUESS (medium)
+        if ((this->ownsMemoryBuffer)) Free(b);
     }
-    (*(void**)&this->unk20) = 0;
-    (*(void**)&this->unk018) = 0;
+    (*(void**)&this->memoryBufferSize) = 0;
+    (*(void**)&this->memoryBuffer) = 0;
     this->CloseTES(true);
     Node* l1 = (Node*)&this->masters;  // src: GUESS (medium)
     for (Node* n = l1; n; n = n->next)  // src: GUESS (medium)
@@ -890,7 +890,7 @@ void TESFile::Destruct_1401c9d00() noexcept {
     FreeBlockAndNull(&this->createdBy);
     sub_1401d0870(&this->mastersData);
     sub_1401d07f0(&this->masters);
-    sub_1401d08f0(&this->unk2D8);
+    sub_1401d08f0(&this->currentGroup);
 }
 
 // sub_1401caeb0  name: TESFile::Delete  // src: GUESS (confidence: medium) (closes the file via CloseTES, builds its full path from path and fileName, then returns whether a fi)
@@ -918,8 +918,8 @@ bool TESFile::Delete() {
 // sub_1401caf60: when bLoadEsmInMemory (DAT_142077fe8) and self[0x29]: [self+0x18] != 0, else [self+0x38] != 0.
 bool TESFile::IsOpen() {
     SKD_FN(1401caf60);
-    if (bLoadEsmInMemory_Archive && this->unk029)
-        return this->unk018 != 0;
+    if (bLoadEsmInMemory_Archive && this->isInMemory)
+        return this->memoryBuffer != 0;
     return this->file != nullptr;
 }
 
@@ -931,7 +931,7 @@ bool TESFile::IsOpen() {
 char TESFile::FindForm(TESForm* target /* src: GUESS (medium) */) {
     SKD_FN(1401ccd50);
     char found = 0;  // src: GUESS (medium)
-    if (target && this->unk2E8 && ((bLoadEsmInMemory_Archive && this->unk018 && this->unk029) || (this->file != nullptr && ((char*)this->file)[0x44]))) {
+    if (target && this->hasGroupedRecords && ((bLoadEsmInMemory_Archive && this->memoryBuffer && this->isInMemory) || (this->file != nullptr && ((char*)this->file)[0x44]))) {
         if (target->FindInFileFast(this))
             return 1;
         this->TESRewind(true);
@@ -984,7 +984,7 @@ void TESFile::StartAndEndGroupsForForm(TESForm* reader /* src: GUESS (low) */) {
     }
 
     ChunkRecord* lastPop = nullptr;  // src: GUESS (medium)
-    ListNode* head = (ListNode*)&this->unk2D8;  // src: GUESS (medium)
+    ListNode* head = (ListNode*)&this->currentGroup;  // src: GUESS (medium)
     ListNode* curr = head;  // src: GUESS (medium)
     if (head != nullptr) {
         do {
@@ -1342,11 +1342,11 @@ bool TESFile::ReadChunkHeader() {
     unsigned n;  // src: GUESS (medium)
 
     if (this->currentform.form == g_TESObjectCELL_CreateGroupData_int || (this->currentform.flags & 0x40000) == 0) {
-        if ((bLoadEsmInMemory_Archive) && this->unk029) {
-            char* image = (char*)this->unk018;  // src: GUESS (medium)
+        if ((bLoadEsmInMemory_Archive) && this->isInMemory) {
+            char* image = (char*)this->memoryBuffer;  // src: GUESS (medium)
             if (!image) goto fail;
-            unsigned pos = this->unk24;  // src: GUESS (medium)
-            unsigned size = this->unk20;  // src: GUESS (medium)
+            unsigned pos = this->memoryReadOffset;  // src: GUESS (medium)
+            unsigned size = this->memoryBufferSize;  // src: GUESS (medium)
             if (pos >= size) goto fail;
             n = 6;
             if (pos + 6 > size)
@@ -1355,15 +1355,15 @@ bool TESFile::ReadChunkHeader() {
             if (n) {
                 if (src) {
                     memcpy(&h, src, n);
-                    this->unk24 = pos + n;
+                    this->memoryReadOffset = pos + n;
                     goto have;
                 }
                 memset(&h, 0, n);
                 *_errno() = 0x16;
                 _invalid_parameter_noinfo();
-                pos = this->unk24;
+                pos = this->memoryReadOffset;
             }
-            this->unk24 = pos + n;
+            this->memoryReadOffset = pos + n;
         } else {
             BSFile* file = this->file;  // src: GUESS (medium)
             if (!file) goto fail;
@@ -1532,8 +1532,8 @@ char* TESFile::GetThreadSafeCopy(unsigned int key /* src: GUESS (medium) */, uns
 // sub_1401caf90 / sub_1401cac40. Returns `self`.
 TESFile* TESFile::Construct_1401cf970(TESFile* src /* src: GUESS (medium) */, int allocSize /* src: GUESS (medium) */) {
     SKD_FN(1401cf970);
-    this->unk2D8 = 0;
-    this->unk2E0 = 0;
+    this->currentGroup = 0;
+    this->parentGroups = 0;
     this->masters.item = 0;
     this->masters.next = 0;
     this->mastersData.item = 0;
@@ -1577,17 +1577,17 @@ TESFile* TESFile::Construct_1401cf970(TESFile* src /* src: GUESS (medium) */, in
     this->nextFormID = 0x800;
     this->version = 1.71f;
     if (bLoadEsmInMemory_Archive && IsPreloadedMaster(&src->fileName[0])) {
-        this->unk018 = src->unk018;
-        u32 loadOrderId = src->unk20;  // src: GUESS (low)
-        this->unk20 = loadOrderId;
-        *(u16*)&this->unk028 = 0x100;
+        this->memoryBuffer = src->memoryBuffer;
+        u32 loadOrderId = src->memoryBufferSize;  // src: GUESS (low)
+        this->memoryBufferSize = loadOrderId;
+        *(u16*)&this->ownsMemoryBuffer = 0x100;
         this->filesize = loadOrderId;
     } else {
-        this->unk018 = 0;
-        this->unk20 = 0;
-        *(u16*)&this->unk028 = 1;
+        this->memoryBuffer = 0;
+        this->memoryBufferSize = 0;
+        *(u16*)&this->ownsMemoryBuffer = 1;
     }
-    this->unk24 = 0;
+    this->memoryReadOffset = 0;
     // inlined memcpy_s(dst, 0x140, src + 0x2ec, 0x140)
     const char* hdr = (char*)&src->fileData;  // src: GUESS (medium) source header block
     if (!(&this->fileData)) {
@@ -1616,17 +1616,17 @@ TESFile* TESFile::Construct_1401cf970(TESFile* src /* src: GUESS (medium) */, in
 // file was preloaded, flag +0x29) or by delegating to the BSFile read (+0x38). Returns bytes read.
 unsigned TESFile::ReadRaw(void* dst /* src: GUESS (high) */, unsigned n /* src: GUESS (medium) */) {
     SKD_FN(1401cfc50);
-    if (!(bLoadEsmInMemory_Archive) || !this->unk029) {
+    if (!(bLoadEsmInMemory_Archive) || !this->isInMemory) {
         BSFile* file = this->file;
         if (file)
             return file->BSFile::ReadF(dst, n);
         return 0;
     }
-    char* image = (char*)this->unk018;  // src: GUESS (medium) (preloaded whole-file image)
+    char* image = (char*)this->memoryBuffer;  // src: GUESS (medium) (preloaded whole-file image)
     if (!image)
         return 0;
-    unsigned pos = this->unk24;  // src: GUESS (medium) (read cursor)
-    unsigned size = this->unk20;  // src: GUESS (medium) (preloaded image size)
+    unsigned pos = this->memoryReadOffset;  // src: GUESS (medium) (read cursor)
+    unsigned size = this->memoryBufferSize;  // src: GUESS (medium) (preloaded image size)
     if (pos >= size)
         return 0;
     unsigned end = pos + n;  // src: GUESS (low)
@@ -1634,7 +1634,7 @@ unsigned TESFile::ReadRaw(void* dst /* src: GUESS (high) */, unsigned n /* src: 
     if (end > size)
         n = room;  // clamp to remaining bytes
     crt_memcpy_s_0c240(dst, n, image + pos, n);
-    this->unk24 += n;
+    this->memoryReadOffset += n;
     return n;
 }
 
@@ -1695,20 +1695,20 @@ void TESFile::PushRecordAndNotify(void* record__p) {
                 MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
             Struct_1401cac40* node = (Struct_1401cac40*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x1c, 0, 0);  // src: GUESS (medium) new list node
             if (node) {
-                if (this->unk2D8) {
+                if (this->currentGroup) {
                     if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
                         MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
                     Struct_1401cc930* extra = (Struct_1401cc930*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium) secondary link node
                     if (extra) {
-                        extra->unk00 = this->unk2D8;
+                        extra->unk00 = this->currentGroup;
                         extra->unk08 = 0;
                     } else {
                         extra = nullptr;
                     }
-                    *(void**)&extra->unk08 = (void*)this->unk2E0;
-                    *(void**)&this->unk2E0 = extra;
+                    *(void**)&extra->unk08 = (void*)this->parentGroups;
+                    *(void**)&this->parentGroups = extra;
                 }
-                this->unk2D8 = node;
+                this->currentGroup = node;
             }
             _mm_storeu_si128((__m128i*)node, _mm_loadu_si128((const __m128i*)record));
             node->unk10 = record->unk10;
@@ -1716,7 +1716,7 @@ void TESFile::PushRecordAndNotify(void* record__p) {
         }
         BSFile* notifier = this->file;  // src: GUESS (medium) object notified after the push
         if (notifier) {
-            Struct_1401cac40* head = this->unk2D8;  // src: GUESS (medium) newly pushed record
+            Struct_1401cac40* head = this->currentGroup;  // src: GUESS (medium) newly pushed record
             notifier->seek_6(0, (kInt32_2));
             BSFile* owner = this->file;  // src: GUESS (medium) same object as notifier
             int value = owner->auxTrueFilePos;  // src: GUESS (low) priority or id value
@@ -1733,7 +1733,7 @@ void TESFile::PushRecordAndNotify(void* record__p) {
 // sub_1401ccab0: if this->+0x2d8 is set, sync its timing field via vfunc+0x30 on this->+0x38, call sub_1401cfe50, then sub_1401ccc80.
 void TESFile::EndGroup() {
     SKD_FN(1401ccab0);
-    Struct_1401cac40* syncBuf = this->unk2D8;  // src: GUESS (low) (pointer stored at +0x2D8, used as a sync record)
+    Struct_1401cac40* syncBuf = this->currentGroup;  // src: GUESS (low) (pointer stored at +0x2D8, used as a sync record)
     if (syncBuf) {
         BSFile* fileObj = this->file;  // src: GUESS (medium) (BSFile at +0x38 with vfunc +0x30)
         if (fileObj) {
@@ -1755,7 +1755,7 @@ void TESFile::EndGroup() {
 // sub_1401cd1c0: walks the 0x2d8 node list, flushing each node via vtable calls when the TLS flag at +0x5d8 is set.
 void TESFile::FlushPendingChunks() {
     SKD_FN(1401cd1c0);
-    Struct_1401cac40* node = this->unk2D8;  // src: GUESS (medium) (current node of the 0x2d8 list)
+    Struct_1401cac40* node = this->currentGroup;  // src: GUESS (medium) (current node of the 0x2d8 list)
     if (node) {
         char* tlsBase = ((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium) (per-thread data block)
         char* flag = tlsBase + 0x5d8;  // src: GUESS (medium) (TLS flush-enable byte)
@@ -1776,7 +1776,7 @@ void TESFile::FlushPendingChunks() {
                 }
             }
             TESFile_CloseGroup(this);
-            node = this->unk2D8;
+            node = this->currentGroup;
         } while (node);
     }
 }
@@ -1812,10 +1812,10 @@ char TESFile::SetOffsetChunk(unsigned int readPos /* src: GUESS (medium) */) {
         return 0;
     }
     TESFile_SeekRaw(this, readPos, kInt32_0);
-    if (bLoadEsmInMemory_Archive && *((char*)&this->unk029)) {
-        if (!this->unk018)
+    if (bLoadEsmInMemory_Archive && *((char*)&this->isInMemory)) {
+        if (!this->memoryBuffer)
             goto L15;
-        errorCode = this->unk24;
+        errorCode = this->memoryReadOffset;
     } else {
         fileRaw = this->file;
         if (!fileRaw)
@@ -1857,7 +1857,7 @@ int TESFile::AddTESForm(TESForm* ctx /* src: GUESS (low) */, void* param3__p, vo
 // Constructs a 0x20-byte handle at *this: clears fields, sets flag word, lazily inits MM, allocates a[0] block of size a2 (align 8), stores pointer at +0 and +8.
 TESFile* TESFile::ScrapBuffer(size_t size /* src: GUESS (medium) */) {
     SKD_FN(1401ceb90);
-    *(unsigned short*)&this->unk018 = 1;
+    *(unsigned short*)&this->memoryBuffer = 1;
     *(uint64_t*)this = 0;
     NiTMapBase* allocSize = (NiTMapBase*)size;  // src: GUESS (medium)
     this->threadSafeParent = nullptr;
@@ -1886,7 +1886,7 @@ unsigned long long TESFile::ReadFormHeader() {
     if (bLoadEsmInMemory_Archive == 0 || p->unk29 == 0) {
         recordSource = self->file;
     } else {
-        recordSource = (BSFile*)*(void**)&self->unk018;
+        recordSource = (BSFile*)*(void**)&self->memoryBuffer;
     }
     if (recordSource == 0) return 0;
     int bytesRead;  // src: GUESS (medium) (result of the 0x18-byte read)
@@ -1894,14 +1894,14 @@ unsigned long long TESFile::ReadFormHeader() {
         if (self->file == nullptr) goto fail;
         bytesRead = self->file->BSFile::ReadF(recordWords, 0x18);
     } else {
-        if ((void*)self->unk018 == 0) goto fail;
-        unsigned int readOffset = self->unk24;  // src: GUESS (medium) (current read position)
-        unsigned int bufferSize = self->unk20;  // src: GUESS (medium) (total buffer size)
+        if ((void*)self->memoryBuffer == 0) goto fail;
+        unsigned int readOffset = self->memoryReadOffset;  // src: GUESS (medium) (current read position)
+        unsigned int bufferSize = self->memoryBufferSize;  // src: GUESS (medium) (total buffer size)
         if (bufferSize <= readOffset) goto fail;
         bytesRead = 0x18;
         if (bufferSize < readOffset + 0x18) bytesRead = bufferSize - readOffset;
-        ((void (*)(void*, long long, void*, long long))crt_memcpy_s_0c240)(recordWords, bytesRead, (char*)(unsigned long long)readOffset + (unsigned long long)*(void**)&self->unk018, bytesRead);
-        self->unk24 = self->unk24 + bytesRead;
+        ((void (*)(void*, long long, void*, long long))crt_memcpy_s_0c240)(recordWords, bytesRead, (char*)(unsigned long long)readOffset + (unsigned long long)*(void**)&self->memoryBuffer, bytesRead);
+        self->memoryReadOffset = self->memoryReadOffset + bytesRead;
     }
     if (bytesRead != 0x18) {
     fail:
@@ -2500,9 +2500,9 @@ bool TESFile::TestRecordFlagsBit7() {
 // [0, size]; otherwise forwards to BSFile vtable slot +0x30 with the TESFile as 4th argument.
 void TESFile::SeekRaw(int offset /* src: GUESS (medium) */, unsigned whence /* src: GUESS (high) */) {
     SKD_FN(1401cfcf0);
-    if (bLoadEsmInMemory_Archive && this->unk029) {
-        if (this->unk018) {
-            unsigned imageSize = this->unk20;  // src: GUESS (medium)
+    if (bLoadEsmInMemory_Archive && this->isInMemory) {
+        if (this->memoryBuffer) {
+            unsigned imageSize = this->memoryBufferSize;  // src: GUESS (medium)
             if (imageSize) {
                 if (whence) {
                     unsigned whenceRel = whence - 1;  // src: GUESS (medium)
@@ -2513,18 +2513,18 @@ void TESFile::SeekRaw(int offset /* src: GUESS (medium) */, unsigned whence /* s
                             unsigned newPos = imageSize + (unsigned)offset;  // src: GUESS (low)
                             if (imageSize < newPos)
                                 newPos = imageSize;
-                            this->unk24 = newPos;
+                            this->memoryReadOffset = newPos;
                         }
                     } else {
                         if (offset < 0) {
-                            unsigned curPos = this->unk24;  // src: GUESS (low)
+                            unsigned curPos = this->memoryReadOffset;  // src: GUESS (low)
                             if ((unsigned)-offset > curPos)
                                 offset = -(int)curPos;
                         }
-                        unsigned newPos = (unsigned)offset + this->unk24;  // src: GUESS (low)
+                        unsigned newPos = (unsigned)offset + this->memoryReadOffset;  // src: GUESS (low)
                         if (imageSize < newPos)
                             newPos = imageSize;
-                        this->unk24 = newPos;
+                        this->memoryReadOffset = newPos;
                     }
                 } else {
                     unsigned newPos = 0;  // src: GUESS (low)
@@ -2532,7 +2532,7 @@ void TESFile::SeekRaw(int offset /* src: GUESS (medium) */, unsigned whence /* s
                         newPos = offset;
                     if (imageSize < newPos)
                         newPos = imageSize;
-                    this->unk24 = newPos;
+                    this->memoryReadOffset = newPos;
                 }
             }
         }

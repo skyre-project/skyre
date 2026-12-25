@@ -56,5 +56,5 @@ static_assert(offsetof(CombatDisableAimController, targetHandle) == 0x30, "Comba
 static_assert(offsetof(CombatDisableAimController, priority) == 0x34, "CombatDisableAimController layout");
 static_assert(offsetof(CombatDisableAimController, currentPriority) == 0x38, "CombatDisableAimController layout");
 static_assert(offsetof(CombatDisableAimController, ownerID) == 0x3C, "CombatDisableAimController layout");
-static_assert(offsetof(CombatDisableAimController, unk40) == 0x40, "CombatDisableAimController layout");
+static_assert(offsetof(CombatDisableAimController, lastUpdateTime) == 0x40, "CombatDisableAimController layout");
 static_assert(offsetof(CombatDisableAimController, combatAimTrackTargetUpdateTime) == 0x44, "CombatDisableAimController layout");

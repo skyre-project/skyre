@@ -345,8 +345,8 @@ MovementPathManagerAgentStaticAvoider* MovementPathManagerAgentStaticAvoider::Co
         this->myID = 0;
         this->registerInterface = nullptr;
         MovementSampleTrail_ctor(&this->unk40[0]);
-        this->unk70 = 0x80000000u;
-        BSTArrayBase_ctor((char*)&this->unkA0);
+        this->avoidNodeCapacity = 0x80000000u;
+        BSTArrayBase_ctor((char*)&this->avoidNodeCount);
         this->pathingRequest = nullptr;
         *(unsigned long long*)&this->errorDistanceThreshold = 0;  // zeroes unkB0 and unkB4 together
         this->state = 0;
@@ -714,14 +714,14 @@ char MovementPathManagerAgentStaticAvoider::SetTriggerPathFailure(unsigned char 
 long long MovementPathManagerAgentStaticAvoider::SaveGame(PathingStreamSaveGame* archive /* src: GUESS (medium) */) {
     SKD_FN(14121d140);
     MovementSampleTrail_Save(&this->unk40[0], archive);
-    unsigned long long count = this->unkA0;  // src: GUESS (high) element count, decremented in the loop
+    unsigned long long count = this->avoidNodeCount;  // src: GUESS (high) element count, decremented in the loop
     ((void (*)(void*, unsigned int))(*(PathingStreamSaveGame_vtbl**)(archive))->DoWrite_4)(archive, count);
     if (count) {
         u64 elemOffset = 0;  // src: GUESS (medium) byte offset into the element array, stride 0x24
         do {
-            char* elements = (char*)&this->unk78;  // src: GUESS (medium) inline array, or heap array when unk70 >= 0
-            if (this->unk70 >= 0)
-                elements = (char*)this->unk78;
+            char* elements = (char*)&this->avoidNodes;  // src: GUESS (medium) inline array, or heap array when avoidNodeCapacity >= 0
+            if (this->avoidNodeCapacity >= 0)
+                elements = (char*)this->avoidNodes;
             BSPathingAvoidNode_Write(elements + elemOffset, archive);
             elemOffset += 0x24;
             --count;
@@ -739,7 +739,7 @@ long long MovementPathManagerAgentStaticAvoider::SaveGame(PathingStreamSaveGame*
 long long MovementPathManagerAgentStaticAvoider::LoadGame(PathingStreamLoadGame* pathingStreamLoadGame) {
     SKD_FN(14121d210);
     MovementSampleTrail_LoadSettings(&this->unk40[0], pathingStreamLoadGame);
-    sub_14121d560(pathingStreamLoadGame, &this->unk70);
+    sub_14121d560(pathingStreamLoadGame, &this->avoidNodeCapacity);
     ((void (*)(void*, void*))(*(PathingStreamLoadGame_vtbl**)(pathingStreamLoadGame))->DoReadPathingRequest)(pathingStreamLoadGame, &this->pathingRequest);
     ((void (*)(void*, void*))(*(PathingStreamLoadGame_vtbl**)(pathingStreamLoadGame))->DoRead_1)(pathingStreamLoadGame, &this->errorDistanceThreshold);
     ((void (*)(void*, void*))(*(PathingStreamLoadGame_vtbl**)(pathingStreamLoadGame))->DoRead_1)(pathingStreamLoadGame, &this->errorTimeThreshold);
@@ -771,14 +771,14 @@ MovementPathManagerAgentStaticAvoider* MovementPathManagerAgentStaticAvoider::De
     PathingRequest* pathingReq = this->pathingRequest;  // src: GUESS (low)
     if (pathingReq && _InterlockedExchangeAdd((volatile long*)&pathingReq->_refCount, -1) == 1)
         ((void (*)(void*, int))(*(const PathingRequest_vtbl**)pathingReq)->__vecDelDtor)(pathingReq, 1);
-    char* slot = (char*)&this->unk78;  // src: GUESS (low)
-    if (this->unk70 >= 0)
-        slot = (char*)this->unk78;
+    char* slot = (char*)&this->avoidNodes;  // src: GUESS (low)
+    if (this->avoidNodeCapacity >= 0)
+        slot = (char*)this->avoidNodes;
     if (slot) {
-        BSTSmallArrayHeapAllocatorCore_Deallocate(&this->unk70);
-        this->unkA0 = 0;
+        BSTSmallArrayHeapAllocatorCore_Deallocate(&this->avoidNodeCapacity);
+        this->avoidNodeCount = 0;
     } else {
-        BSTArrayBase_dtor_e0ca0(&this->unkA0);
+        BSTArrayBase_dtor_e0ca0(&this->avoidNodeCount);
     }
     MovementSampleTrail_dtor(&this->unk40[0]);
     (*(void**)&static_cast<IMovementSetStaticAvoider&>(*this)) = IMovementSetStaticAvoider_vftable;
@@ -813,13 +813,13 @@ long long MovementPathManagerAgentStaticAvoider::Destruct_14121c510() {
     if (request && _InterlockedExchangeAdd((volatile long*)&request->_refCount, -1) == 1)
         ((void (*)(void*, int))(*(const PathingRequest_vtbl**)request)->__vecDelDtor)(request, 1);
 
-    void** slot = &this->unk78;  // src: GUESS (medium)
-    if (this->unk70 >= 0)
-        slot = (void**)this->unk78;
+    void** slot = &this->avoidNodes;  // src: GUESS (medium)
+    if (this->avoidNodeCapacity >= 0)
+        slot = (void**)this->avoidNodes;
     if (slot) {
         // ReleaseOwnedBuffer (sub_140ce2900) frees the owned buffer record.
-        ((void (*)(void* rec))BSTSmallArrayHeapAllocatorCore_Deallocate)(&this->unk70);
-        this->unkA0 = 0;
+        ((void (*)(void* rec))BSTSmallArrayHeapAllocatorCore_Deallocate)(&this->avoidNodeCapacity);
+        this->avoidNodeCount = 0;
     } else {
         ((void (*)())BSTArrayBase_dtor_e0ca0)();
     }

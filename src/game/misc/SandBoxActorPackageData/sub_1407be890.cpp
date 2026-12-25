@@ -8,7 +8,7 @@
 extern "C" unsigned int Actor_GetAttackState(void*);  // 14068cbc0
 
 extern "C" bool sub_1407be890(SandBoxActorPackageData* self, Actor* obj /* src: GUESS (medium) */) {
-    unsigned mode = self->unk0C;  // src: GUESS (low) -- field unk0C, read unsigned
+    unsigned mode = self->currentActivity;  // src: GUESS (low) -- field unk0C, read unsigned
     if (mode == 0 || mode == 5) {  // states that need the object class check
         int formType = Actor_GetAttackState(obj);  // src: GUESS (low)
         mode = formType - 0xc;  // src: GUESS (low)

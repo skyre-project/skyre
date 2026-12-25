@@ -59,14 +59,14 @@ struct SynchronizedMap {
 
     // flat union member was: const SynchronizedMap_vtbl* vtbl;             // classhdr: vtable access
 
-    void* unk08;                              // 08
+    void* hazardPointers;                     // 08  // src: GUESS (confidence: medium) (three pointers per thread slot, handed to the slot interface and cleared after lookups)
     uint32_t unk10;                           // 10  std::uint32_t
     unsigned char _pad_14[0x4];
-    void* unk18;                              // 18
+    void* buckets;                            // 18  // src: GUESS (confidence: high) (array of chain heads that Clear walks and frees up to the bucket count)
     void* unk20;                              // 20
-    uint64_t unk28;                           // 28  std::uint64_t
-    uint32_t unk30;                           // 30  std::uint32_t
-    uint32_t unk34;                           // 34  std::uint32_t
+    uint64_t threadSlots;                     // 28  std::uint64_t  // src: GUESS (confidence: medium) (per-thread slot table: capacity, TLS index, next slot; used to get this thread's slot)
+    uint32_t entryCount;                      // 30  std::uint32_t  // src: GUESS (confidence: medium) (atomically decremented by DecrementCount, zeroed by Clear)
+    uint32_t lock;                            // 34  std::uint32_t  // src: GUESS (confidence: high) (passed to the spin lock constructor by find, insert, remove and set)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD SynchronizedMap* Construct(unsigned int bucketCount /* src: GUESS (medium) */, unsigned int lockCount /* src: GUESS (low) */, int initValue /* src: GUESS (low) */);           // sub_140fc3ce0
@@ -83,10 +83,10 @@ struct SynchronizedMap {
 };
 
 static_assert(sizeof(SynchronizedMap) == 0x38, "SynchronizedMap layout");
-static_assert(offsetof(SynchronizedMap, unk08) == 0x08, "SynchronizedMap layout");
+static_assert(offsetof(SynchronizedMap, hazardPointers) == 0x08, "SynchronizedMap layout");
 static_assert(offsetof(SynchronizedMap, unk10) == 0x10, "SynchronizedMap layout");
-static_assert(offsetof(SynchronizedMap, unk18) == 0x18, "SynchronizedMap layout");
+static_assert(offsetof(SynchronizedMap, buckets) == 0x18, "SynchronizedMap layout");
 static_assert(offsetof(SynchronizedMap, unk20) == 0x20, "SynchronizedMap layout");
-static_assert(offsetof(SynchronizedMap, unk28) == 0x28, "SynchronizedMap layout");
-static_assert(offsetof(SynchronizedMap, unk30) == 0x30, "SynchronizedMap layout");
-static_assert(offsetof(SynchronizedMap, unk34) == 0x34, "SynchronizedMap layout");
+static_assert(offsetof(SynchronizedMap, threadSlots) == 0x28, "SynchronizedMap layout");
+static_assert(offsetof(SynchronizedMap, entryCount) == 0x30, "SynchronizedMap layout");
+static_assert(offsetof(SynchronizedMap, lock) == 0x34, "SynchronizedMap layout");

@@ -87,5 +87,5 @@ static_assert(offsetof(BSImagespaceShaderBrightPassBlur13, psConstantNames) == 0
 static_assert(offsetof(BSImagespaceShaderBrightPassBlur13, samplerNames) == 0x168, "BSImagespaceShaderBrightPassBlur13 layout");
 static_assert(offsetof(BSImagespaceShaderBrightPassBlur13, uavNames) == 0x180, "BSImagespaceShaderBrightPassBlur13 layout");
 static_assert(offsetof(BSImagespaceShaderBrightPassBlur13, computeShader) == 0x198, "BSImagespaceShaderBrightPassBlur13 layout");
-static_assert(offsetof(BSImagespaceShaderBrightPassBlur13, unk1A0) == 0x1A0, "BSImagespaceShaderBrightPassBlur13 layout");
+static_assert(offsetof(BSImagespaceShaderBrightPassBlur13, skipsGeometrySetup) == 0x1A0, "BSImagespaceShaderBrightPassBlur13 layout");
 static_assert(offsetof(BSImagespaceShaderBrightPassBlur13, isComputeShader) == 0x1A1, "BSImagespaceShaderBrightPassBlur13 layout");

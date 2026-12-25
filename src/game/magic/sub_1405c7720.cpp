@@ -24,7 +24,7 @@ extern "C" char sub_1405c7720(float* self /* src: GUESS (medium) */, Opaque_1405
         // virtual slot 0x60 / 8 = 12
         Opaque_1405c7720_queried* queried = (Opaque_1405c7720_queried*)(*(void* (**)(void*))(*(char**)self + 0x60))(self);  // src: GUESS (medium)
         if (queried) {
-            if (queried == TESObjectREFR_pPlayerRefr && !g_pPlayer->unk8D0)
+            if (queried == TESObjectREFR_pPlayerRefr && !g_pPlayer->grabSpringCount)
                 return 1;
             // lazily resolve and cache the id once
             int cachedId = g_ActiveEffect_IsTargetExemptAndCacheId_int;  // src: GUESS (medium)

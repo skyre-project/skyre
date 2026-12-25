@@ -30,8 +30,8 @@ struct SynchronizedPriorityQueue {
 
     // flat union member was: const SynchronizedPriorityQueue_vtbl* vtbl;   // classhdr: vtable access
 
-    void* unk08;                              // 08
-    uint32_t unk10;                           // 10  std::uint32_t
+    void* queues;                             // 08  // src: GUESS (confidence: high) (allocated array of sub queues, indexed by priority byte)
+    uint32_t queueCount;                      // 10  std::uint32_t  // src: GUESS (confidence: high) (set to the constructor count, bound of the loops over the sub queues)
     uint32_t unk14;                           // 14  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
@@ -43,6 +43,6 @@ struct SynchronizedPriorityQueue {
 };
 
 static_assert(sizeof(SynchronizedPriorityQueue) == 0x18, "SynchronizedPriorityQueue layout");
-static_assert(offsetof(SynchronizedPriorityQueue, unk08) == 0x08, "SynchronizedPriorityQueue layout");
-static_assert(offsetof(SynchronizedPriorityQueue, unk10) == 0x10, "SynchronizedPriorityQueue layout");
+static_assert(offsetof(SynchronizedPriorityQueue, queues) == 0x08, "SynchronizedPriorityQueue layout");
+static_assert(offsetof(SynchronizedPriorityQueue, queueCount) == 0x10, "SynchronizedPriorityQueue layout");
 static_assert(offsetof(SynchronizedPriorityQueue, unk14) == 0x14, "SynchronizedPriorityQueue layout");

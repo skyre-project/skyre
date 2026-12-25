@@ -108,7 +108,7 @@ unsigned MovementPathManagerAgentAvoidBox::Update() {
         void* held = v20;
         if (v20 && ((BSPathingCell*)v20)->QAttached()) {
             float v22 = ((IMovementState*)(*(void**)&this->movementState))->DoGetMovementSpeed();
-            float spd = sub_1411d6c80((void*)this->movementState, this->unk34);
+            float spd = sub_1411d6c80((void*)this->movementState, this->normalizedDeceleration);
             float v36 = 0.0f;
             float v58 = 0.0f;
             if (spd > 5.0f)
@@ -202,14 +202,14 @@ unsigned MovementPathManagerAgentAvoidBox::Update() {
 
     // state 1
     void* resultObj = 0;  // consumed path result object // src: GUESS (medium)
-    if (_InterlockedCompareExchange((volatile long*)&this->unk88, -1, 1) == 1) {
+    if (_InterlockedCompareExchange((volatile long*)&this->queryResultState, -1, 1) == 1) {
         int v32 = this->unk78;
-        void* src = this->unk80;
+        void* src = this->queryResultDoor;
         if (src != resultObj) {
             addref((MovementMessage*)src);
             resultObj = src;
         }
-        _InterlockedExchange((volatile long*)&this->unk88, 0);
+        _InterlockedExchange((volatile long*)&this->queryResultState, 0);
         if (v32 != 1) {
             result = 1;
             if (*bAvoidBoxTriggersFailure_Pathfinding)
@@ -218,7 +218,7 @@ unsigned MovementPathManagerAgentAvoidBox::Update() {
         this->state = 0;
         if (v32 != 1 && resultObj && !((BSPathingDoor*)resultObj)->IsClosing() &&
             !((BSPathingCell*)resultObj)->QAttached()) {
-            if (((BSPathingDoor*)resultObj)->IsClosed() && this->unkA8) {
+            if (((BSPathingDoor*)resultObj)->IsClosed() && this->canActivateDoors) {
                 PathingLockData* a0 = this->pathingLockData;
                 if (!a0 || a0->CanTraverse_3(&resultObj)) {
                     void* v37 = 0;

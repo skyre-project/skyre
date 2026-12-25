@@ -207,7 +207,7 @@ struct ImpactView {  // Projectile::ImpactData, the fields used here; src: SHAPE
 };
 static_assert(sizeof(ImpactView) == 0x1C, "ImpactView layout");
 
-struct TwoFloats {  // Projectile::unk1B0 as retail writes it; src: SHAPE
+struct TwoFloats {  // Projectile::spreadAngles as retail writes it; src: SHAPE
     float first;
     float second;
 };
@@ -431,7 +431,7 @@ __forceinline void InitPhantomInfo(PhantomInfo& info, unsigned int filterInfo, b
     info.shape = shape->referencedObject;
 }
 
-// The Havok phantom the test projectile moves with (NiPointer assignment to Projectile::unk0E8).
+// The Havok phantom the test projectile moves with (NiPointer assignment to Projectile::phantom).
 __forceinline void MakePhantom(Projectile* projectile, PhantomInfo& info) {
     TagScope_1406cf490 tag(kPhantomTag);
     void* phantom = MemoryManager_Allocate_0b9f0(0x30);  // src: GUESS (confidence: high)
@@ -448,12 +448,12 @@ __forceinline void MakePhantom(Projectile* projectile, PhantomInfo& info) {
         static_cast<unsigned char*>(phantom)[0x28] = 0;
     }
     bhkRefObject* const made = static_cast<bhkRefObject*>(phantom);  // src: GUESS (confidence: high)
-    bhkRefObject* const old = projectile->unk0E8;  // src: GUESS (confidence: high)
+    bhkRefObject* const old = projectile->phantom;  // src: GUESS (confidence: high)
     if (old == made)
         return;
     if (made)
         _InterlockedIncrement((volatile long*)&made->_refCount);
-    projectile->unk0E8 = made;
+    projectile->phantom = made;
     if (old)
         refs::Release(old);
 }
@@ -1208,10 +1208,10 @@ TESObjectREFR* Actor::PredictProjectileHit(TESObjectREFR* target /* src: GUESS (
             PhantomInfo info;  // src: GUESS (confidence: high)
             InitPhantomInfo(info, filterInfo, shape);
             MakePhantom(projectile, info);
-            static_cast<bhkWorldObject*>(projectile->unk0E8)->MoveToWorld(this->parentCell->GetbhkWorld());
+            static_cast<bhkWorldObject*>(projectile->phantom)->MoveToWorld(this->parentCell->GetbhkWorld());
             clib::NiPoint3* const position = &projectile->data.location;  // src: GUESS (confidence: high)
             projectile->SetHavokPosition((float*)position);
-            *reinterpret_cast<TwoFloats*>(&projectile->unk1B0) = TwoFloats{data.unk60, data.unk64};
+            *reinterpret_cast<TwoFloats*>(&projectile->spreadAngles) = TwoFloats{data.unk60, data.unk64};
             float range = base->data_80.range;  // src: GUESS (confidence: high)
             if (range < 0.0f)
                 range = 0.0f;
@@ -1233,7 +1233,7 @@ TESObjectREFR* Actor::PredictProjectileHit(TESObjectREFR* target /* src: GUESS (
             else
                 projectile->flags &= ~kAutoAim;
             if (data.shooter == ((Actor*)TESObjectREFR_pPlayerRefr) && (projectile->flags & kAutoAim)) {
-                projectile->unk148 = &targetHandle;
+                projectile->aimTargetHandle = &targetHandle;
                 Projectile_AimProjectile(projectile);
             }
             if (projectile->flags & kNoMovement)
@@ -1253,7 +1253,7 @@ TESObjectREFR* Actor::PredictProjectileHit(TESObjectREFR* target /* src: GUESS (
                             from.z = projectile->data.location.z;
                         projectile->Move((const float*)&from, (const float*)position);
                     } else {
-                        if (projectile->unk148) {
+                        if (projectile->aimTargetHandle) {
                             CombatUtilities::CalculateAnticipatedLocation(target, time, (float*)&predicted);
                             ((Projectile*)projectile)->AimAtPoint((float*)&predicted);
                         }
@@ -1280,8 +1280,8 @@ TESObjectREFR* Actor::PredictProjectileHit(TESObjectREFR* target /* src: GUESS (
                     break;
                 }
             }
-            if (projectile->unk148)
-                projectile->unk148 = nullptr;
+            if (projectile->aimTargetHandle)
+                projectile->aimTargetHandle = nullptr;
             g_pGarbageCollector->Add(projectile, true);
             info.size = 0;
             if (info.capacityAndFlags >= 0)

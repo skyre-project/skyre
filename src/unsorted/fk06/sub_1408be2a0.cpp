@@ -268,7 +268,7 @@ extern "C" char sub_1408be2a0(CombatNavmeshSearchT* a1, Struct_1408be2a0_a2_2* a
                 float dy0 = cy - params[5];
                 float dz0 = cz - params[6];
                 if (maxR >= fltMax || (dx0 * dx0 + dy0 * dy0 + dz0 * dz0) <= (maxR * maxR)) {
-                    CombatNavmeshSearchFilter* blockedList = (CombatNavmeshSearchFilter*)(*(char**)&a1->unk1D8);
+                    CombatNavmeshSearchFilter* blockedList = (CombatNavmeshSearchFilter*)(*(char**)&a1->blockedEdges);
                     bool isBlocked = false;
                     if (blockedList) {
                         uint32_t idx = 0xFFFFFFFF;
@@ -381,7 +381,7 @@ extern "C" char sub_1408be2a0(CombatNavmeshSearchT* a1, Struct_1408be2a0_a2_2* a
                                 *prevPtr = (uint64_t)node->unk58;
                             NavSearchNodePage* nextPtr = (NavSearchNodePage*)node->unk58;
                             if (nextPtr)
-                                nextPtr->unk50 = (uint64_t)node->unk50;
+                                nextPtr->prevLink = (uint64_t)node->unk50;
                             node->unk50 = 0;
                             node->unk58 = 0;
                             node->unk00 = totalCost;

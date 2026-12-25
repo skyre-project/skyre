@@ -107,13 +107,13 @@ DebugText* DebugText::Construct() {
     SKD_FN(1411780d0);
     *(void***)this = vtbl_141a9bdf8;
     this->unk18 = 0;
-    this->unk08 = 0;
-    this->unk10 = 0;
+    this->nodeTextHead = 0;
+    this->nodeTextTail = 0;
 
-    Struct_1411780d0_subObj* subObj = (Struct_1411780d0_subObj*)&this->unk20;  // src: GUESS (medium)
+    Struct_1411780d0_subObj* subObj = (Struct_1411780d0_subObj*)&this->textEntries;  // src: GUESS (medium)
     BSTArrayHeapAllocator_ctor((char*)subObj);
     BSTArrayBase_ctor((char*)&subObj->unk10);
-    this->unk38 = 0;
+    this->textLock = 0;
 
     // Walk the two parallel per-entry tables (0x48-byte stride, 200 entries).
     Struct_1411780d0_entry* entry = (Struct_1411780d0_entry*)g_DebugText_ctor_data;  // src: GUESS (medium)
@@ -140,7 +140,7 @@ DebugText* DebugText::Construct() {
     *(uint64_t*)&this->unk44 = 0;
     this->unk4C = 0;
     *(uint64_t*)&this->debugTextLeftRightOffset = 0;
-    this->unk58 = 0;
+    this->textCenterX = 0;
 
     // One-time lazy probe; caches a float in DAT_14333c57c.
     if (!g_DebugText_flag) {
@@ -162,9 +162,9 @@ DebugText* DebugText::Construct() {
     this->unk4C = iDebugTextTopBottomOffset_Display + this->fontHeight * scale3;
 
     int diff = g_BSGraphics_Renderer_Init_07b70_int_35 - iDebugTextLeftRightOffset_Display;  // src: GUESS (medium)
-    this->unk54 = diff;
+    this->textRightX = diff;
     this->debugTextLeftRightOffset = iDebugTextLeftRightOffset_Display;
-    this->unk58 = iDebugTextLeftRightOffset_Display + ((diff - iDebugTextLeftRightOffset_Display) >> 1);
+    this->textCenterX = iDebugTextLeftRightOffset_Display + ((diff - iDebugTextLeftRightOffset_Display) >> 1);
 
     return this;
 }
@@ -193,9 +193,9 @@ long long DebugText::UpdateLayout() {
     multiplier = (DebugText_bFullHelp) ? 4 : 1;
     this->unk4C = iDebugTextTopBottomOffset_Display + this->fontHeight * multiplier;
     int span = g_BSGraphics_Renderer_Init_07b70_int_35 - iDebugTextLeftRightOffset_Display;  // src: GUESS (low)
-    this->unk54 = span;
+    this->textRightX = span;
     this->debugTextLeftRightOffset = iDebugTextLeftRightOffset_Display;
-    this->unk58 = iDebugTextLeftRightOffset_Display + ((span - iDebugTextLeftRightOffset_Display) >> 1);
+    this->textCenterX = iDebugTextLeftRightOffset_Display + ((span - iDebugTextLeftRightOffset_Display) >> 1);
     return (unsigned int)iDebugTextLeftRightOffset_Display;
 }
 

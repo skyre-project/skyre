@@ -258,9 +258,9 @@ extern "C" intptr_t sub_14109e250(Struct_14109e250_a1* a1, Struct_14109e250_a2* 
 
     Struct_14109e250_shape* shape = nullptr;  // src: GUESS (medium) (shape being processed)
     unsigned i = 0;  // src: GUESS (medium) (loop index over children)
-    if (rigidBody->unk28.size > 0) {
+    if (rigidBody->constraints.size > 0) {
         do {
-            char* childArr = (char*)rigidBody->unk28.data;  // src: GUESS (low) (children array)
+            char* childArr = (char*)rigidBody->constraints.data;  // src: GUESS (low) (children array)
             char* child = *(char**)(childArr + 8ULL * i);  // src: GUESS (medium) (child at index)
             if (child) {
                 bool isKindOfShape = IsKindOf(child, g_strbhkConstraint);  // src: GUESS (medium) (RTTI check result)
@@ -298,7 +298,7 @@ extern "C" intptr_t sub_14109e250(Struct_14109e250_a1* a1, Struct_14109e250_a2* 
                 }
             }
             ++i;
-        } while (i < rigidBody->unk28.size);
+        } while (i < rigidBody->constraints.size);
     }
 
     Struct_14109e250_manager* manager = (Struct_14109e250_manager*)a1->unk00;  // src: GUESS (medium) (node manager from a1)

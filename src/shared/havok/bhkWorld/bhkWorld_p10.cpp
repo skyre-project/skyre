@@ -9,10 +9,10 @@ extern "C" void bhkWorld_AddBatchedConstraints(Owner* self);  // 14104f0a0
 // Refcount-style release: decrement [self+0xc6e0]; on reaching zero run teardown chain, else maybe tail-call ea60.
 void bhkWorld::DecRefCount(char releaseNow /* src: GUESS (low) */) {
     SKD_FN(14104df60);
-    uint32_t refCount = this->unkC6E0;  // src: GUESS (medium) (refcount at C6E0)
+    uint32_t refCount = this->addBatchDepth;  // src: GUESS (medium) (refcount at C6E0)
     if (refCount) {
         refCount = refCount - 1;
-        this->unkC6E0 = refCount;
+        this->addBatchDepth = refCount;
         if (!refCount) {
             if (releaseNow)
                 this->AddBatchedEntitiesPartial(0, 0);
@@ -22,7 +22,7 @@ void bhkWorld::DecRefCount(char releaseNow /* src: GUESS (low) */) {
             this->AddBatchedActions();
             bhkWorld_AddBatchedConstraints((Owner*)this);
         }
-    } else if (this->unkC6F4 && !releaseNow) {
+    } else if (this->pendingAddEntityCount && !releaseNow) {
         ((void (*)(char*))bhkWorld_ProcessDeferredQueue)((char*)this);
     }
 }

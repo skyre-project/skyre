@@ -526,11 +526,11 @@ BGSPackageDataObjectList* BGSPackageDataObjectList::DeletingDtor(char flags /* s
     (*(const BGSPackageDataObjectList_vtbl**)this) = (const BGSPackageDataObjectList_vtbl*)BGSPackageDataObjectList_vftable;
     this->unk08 = (int64_t)BGSPackageDataObjectList_vftable_IPackageData;
     sub_140453100(&this->objectListItem);  // src: GUESS (low)
-    // clear low tag bits of unk10
-    *(uintptr_t*)&this->unk10 &= ~(uintptr_t)3;
+    // clear low tag bits of dataName
+    *(uintptr_t*)&this->dataName &= ~(uintptr_t)3;
     (*(const BGSPackageDataObjectList_vtbl**)this) = (const BGSPackageDataObjectList_vtbl*)BGSNamedPackageData_IAITarget_vftable;
     this->unk08 = (int64_t)BGSNamedPackageData_IAITarget_vftable_IPackageData;
-    BSFixedString_Release(&this->unk10);
+    BSFixedString_Release(&this->dataName);
     this->unk08 = (int64_t)IPackageData_vftable;
     (*(const BGSPackageDataObjectList_vtbl**)this) = (const BGSPackageDataObjectList_vtbl*)IAIWorldLocationHandle_vftable;
     if ((flags & 1) != 0)
@@ -548,11 +548,11 @@ void** BGSPackageDataObjectList::Construct_1404531c0() {
     // Initialise the array-like member at +0x20 (BSTArray_DestroyElements per known names).
     sub_140453100(&this->objectListItem);
     // Clear the low two bits of the handle at +0x10.
-    *(unsigned long long*)&this->unk10 &= 0xFFFFFFFFFFFFFFFCull;
+    *(unsigned long long*)&this->dataName &= 0xFFFFFFFFFFFFFFFCull;
     *(void**)this = BGSNamedPackageData_IAITarget_vftable;
     *(void**)&this->unk08 = BGSNamedPackageData_IAITarget_vftable_IPackageData;
     // Release the BSFixedString-style member at +0x10.
-    BSFixedString_Release(&this->unk10);
+    BSFixedString_Release(&this->dataName);
     *(void**)&this->unk08 = IPackageData_vftable;
     *(void**)this = IAIWorldLocationHandle_vftable;
     return (void**)IAIWorldLocationHandle_vftable;

@@ -402,10 +402,10 @@ void SkyrimScript__Profiler::Clear() {
   Guard g;  // src: GUESS (low)
   BSAutoLock_BSSpinLock_ctor(&g.p, (volatile unsigned long*)&this->lock);
 
-  char* slots10 = (char*)this->unk10.entries;  // src: GUESS (medium)
+  char* slots10 = (char*)this->stackLogs.entries;  // src: GUESS (medium)
   int remaining10;  // src: GUESS (medium)
   if (slots10) {
-    remaining10 = this->unk10.capacity;
+    remaining10 = this->stackLogs.capacity;
     if (remaining10) {
       void** slot = (void**)(slots10 + 0x10);  // src: GUESS (medium)
       do {
@@ -420,18 +420,18 @@ void SkyrimScript__Profiler::Clear() {
         }
         slot += 3;
       } while (remaining10);
-      remaining10 = this->unk10.capacity;
+      remaining10 = this->stackLogs.capacity;
     }
   } else {
-    this->unk10.capacity = 0;
+    this->stackLogs.capacity = 0;
     remaining10 = 0;
   }
-  this->unk10.free = remaining10;
-  this->unk10.good = remaining10;
+  this->stackLogs.free = remaining10;
+  this->stackLogs.good = remaining10;
 
-  Struct_1409c3260_slots40* slots40 = (Struct_1409c3260_slots40*)this->unk40.entries;  // src: GUESS (medium)
+  Struct_1409c3260_slots40* slots40 = (Struct_1409c3260_slots40*)this->scriptLogs.entries;  // src: GUESS (medium)
   if (slots40) {
-    int remaining40 = this->unk40.capacity;  // src: GUESS (medium)
+    int remaining40 = this->scriptLogs.capacity;  // src: GUESS (medium)
     if (remaining40) {
       do {
         --remaining40;
@@ -446,19 +446,19 @@ void SkyrimScript__Profiler::Clear() {
         }
         ++slots40;
       } while (remaining40);
-      remaining40 = this->unk40.capacity;
+      remaining40 = this->scriptLogs.capacity;
     }
     remaining10 = remaining40;
   } else {
-    this->unk40.capacity = 0;
+    this->scriptLogs.capacity = 0;
     remaining10 = 0;
   }
-  this->unk40.free = remaining10;
-  this->unk40.good = remaining10;
+  this->scriptLogs.free = remaining10;
+  this->scriptLogs.good = remaining10;
 
-  Struct_1409c3260_slots70* slots70 = (Struct_1409c3260_slots70*)this->unk70.entries;  // src: GUESS (medium)
+  Struct_1409c3260_slots70* slots70 = (Struct_1409c3260_slots70*)this->objectLogs.entries;  // src: GUESS (medium)
   if (slots70) {
-    int remaining70 = this->unk70.capacity;  // src: GUESS (medium)
+    int remaining70 = this->objectLogs.capacity;  // src: GUESS (medium)
     if (remaining70) {
       void** slot70 = (void**)&slots70->unk10;  // src: GUESS (medium)
       do {
@@ -473,15 +473,15 @@ void SkyrimScript__Profiler::Clear() {
         }
         slot70 += 3;
       } while (remaining70);
-      remaining70 = this->unk70.capacity;
+      remaining70 = this->objectLogs.capacity;
     }
     remaining10 = remaining70;
   } else {
-    this->unk70.capacity = 0;
+    this->objectLogs.capacity = 0;
     remaining10 = 0;
   }
-  this->unk70.free = remaining10;
-  this->unk70.good = remaining10;
+  this->objectLogs.free = remaining10;
+  this->objectLogs.good = remaining10;
 }
 
 // sub_1409c4590  name: SkyrimScript::Profiler::EvaluateStackMessage  // src: FO4_PDB (order: GameScript::Profiler::EvaluateStackMessage; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 855, here 1113)
@@ -496,10 +496,10 @@ long long SkyrimScript__Profiler::DispatchEvent(long long a2, unsigned a3, int a
     unsigned h47;
     BSCRC32_CRC_4Bytes(&h47, a3);
     void** v11 = (void**)a5;
-    char* tbl = (char*)this->unk10.entries;
+    char* tbl = (char*)this->stackLogs.entries;
     if (tbl) {
-        Bucket* b = (Bucket*)(tbl + 0x18ull * (h47 & (unsigned)((int)this->unk10.capacity - 1)));
-        for (bool empty = (b->next == 0); !empty; empty = (b == (Bucket*)this->unk10.sentinel)) {
+        Bucket* b = (Bucket*)(tbl + 0x18ull * (h47 & (unsigned)((int)this->stackLogs.capacity - 1)));
+        for (bool empty = (b->next == 0); !empty; empty = (b == (Bucket*)this->stackLogs.sentinel)) {
             if (*(unsigned*)b == a3) {
                 long long handler = b->value;
                 if (handler) {
@@ -517,19 +517,19 @@ long long SkyrimScript__Profiler::DispatchEvent(long long a2, unsigned a3, int a
             b = b->next;
         }
     }
-    if ((int)this->unk40.capacity != (int)this->unk40.free) {
+    if ((int)this->scriptLogs.capacity != (int)this->scriptLogs.free) {
         long long v37;
         unsigned h38;
         void* nameSrc = ((void* (*)(void*))((*a5)[1]))(a5);
         BSFixedString_ctor_b1040((void**)&v37, (void* const*)nameSrc);
         BSCRC32_CRC_8Bytes(&h38, v37);
-        char* t2 = (char*)this->unk40.entries;
+        char* t2 = (char*)this->scriptLogs.entries;
         if (t2) {
-            Bucket* b = (Bucket*)(t2 + 0x18ull * (h38 & (unsigned)((int)this->unk40.capacity - 1)));
+            Bucket* b = (Bucket*)(t2 + 0x18ull * (h38 & (unsigned)((int)this->scriptLogs.capacity - 1)));
             if (b->next) {
                 while (b->key != v37) {
                     b = b->next;
-                    if (b == (Bucket*)this->unk40.sentinel)
+                    if (b == (Bucket*)this->scriptLogs.sentinel)
                         goto done2;
                 }
                 long long v21 = b->value;
@@ -549,8 +549,8 @@ long long SkyrimScript__Profiler::DispatchEvent(long long a2, unsigned a3, int a
     done2:
         BSFixedString_Release((clib::BSFixedString*)&v37);
     }
-    s64 result = this->unk70.capacity;
-    if ((int)result != (int)this->unk70.free) {
+    s64 result = this->objectLogs.capacity;
+    if ((int)result != (int)this->objectLogs.free) {
         ArgBlock args;
         (**(void (***)(void*, void*))a5)(a5, &args);
         long long** v41 = 0;
@@ -567,10 +567,10 @@ long long SkyrimScript__Profiler::DispatchEvent(long long a2, unsigned a3, int a
             long long v27 = (long long)v26->GetHandle();
             unsigned h39;
             BSCRC32_CRC_8Bytes(&h39, v27);
-            char* t3 = (char*)this->unk70.entries;
+            char* t3 = (char*)this->objectLogs.entries;
             if (t3) {
-                Bucket* b = (Bucket*)(t3 + 0x18ull * (h39 & (unsigned)((int)this->unk70.capacity - 1)));
-                for (bool empty = (b->next == 0); !empty; empty = (b == (Bucket*)this->unk70.sentinel)) {
+                Bucket* b = (Bucket*)(t3 + 0x18ull * (h39 & (unsigned)((int)this->objectLogs.capacity - 1)));
+                for (bool empty = (b->next == 0); !empty; empty = (b == (Bucket*)this->objectLogs.sentinel)) {
                     if (b->key == v27) {
                         long long v31 = b->value;
                         if (v31) {
@@ -638,10 +638,10 @@ void SkyrimScript__Profiler::FormatDiagnosticString(const char* sourceName /* sr
         ((void (*)(void *, void *, const char **))((const SkyrimScript__HandlePolicy_vtbl*)vtbl)->ConvertHandleToString)(mgr, handle, &strGuard.data);
     }
 
-    long long now = BSTimer_GetHighPrecisionTime(&this->unkA0, 0); // src: GUESS (medium)
+    long long now = BSTimer_GetHighPrecisionTime(&this->timer, 0); // src: GUESS (medium)
     long long diff = now - (long long)self_->unkA8; // src: GUESS (medium)
     int scaled = (int)(long long)((double)diff / (double)g_fTimerTicksPerMs); // src: GUESS (medium)
-    FrameTimer_Update((FrameTimer*)&this->unkA0, scaled);
+    FrameTimer_Update((FrameTimer*)&this->timer, scaled);
 
     size_t lenSource = strlen(sourceName); // src: GUESS (medium)
     size_t lenStr = strlen(strGuard.data); // src: GUESS (medium)
@@ -678,7 +678,7 @@ void SkyrimScript__Profiler::FormatDiagnosticString(const char* sourceName /* sr
 // it, then free the storage through the memory manager and zero the header.
 void SkyrimScript__Profiler::ClearEntries() noexcept {
     SKD_FN(1409c5280);
-    Struct_1409c5280_elements* elements = (Struct_1409c5280_elements*)*(long long*)&this->unk10.free;  // src: GUESS (medium)
+    Struct_1409c5280_elements* elements = (Struct_1409c5280_elements*)*(long long*)&this->stackLogs.free;  // src: GUESS (medium)
     long long zero = 0;  // src: GUESS (high)
     if (elements != 0) {
         int remaining = ((Struct_1409c5280_this*)this)->unk04;  // src: GUESS (medium)
@@ -691,12 +691,12 @@ void SkyrimScript__Profiler::ClearEntries() noexcept {
                 }
                 elements = (Struct_1409c5280_elements*)(&elements->unk18);
             } while (remaining != 0);
-            elements = (Struct_1409c5280_elements*)*(long long*)&this->unk10.free;
+            elements = (Struct_1409c5280_elements*)*(long long*)&this->stackLogs.free;
         }
         if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         MemoryManager_Instance_cbuffer.Deallocate(elements, 0);
         *(long long*)&((Struct_1409c5280_this*)this)->unk04 = zero;
-        *(long long*)&this->unk10.free = zero;
+        *(long long*)&this->stackLogs.free = zero;
         this->lock.lockCount = (int)zero;
         return;
     }
@@ -709,7 +709,7 @@ void SkyrimScript__Profiler::ClearEntries() noexcept {
 void SkyrimScript__Profiler::Clear_1409c5340() {
     SKD_FN(1409c5340);
   try {
-    Struct_1409c5340_entry* entry = (Struct_1409c5340_entry*)*(char**)&this->unk10.free;  // src: GUESS (medium) first entry of the 0x18-stride array
+    Struct_1409c5340_entry* entry = (Struct_1409c5340_entry*)*(char**)&this->stackLogs.free;  // src: GUESS (medium) first entry of the 0x18-stride array
     if (entry) {
       int remaining = ((Struct_1409c5280_this*)this)->unk04;  // src: GUESS (medium) entry count
       if (remaining) {
@@ -722,13 +722,13 @@ void SkyrimScript__Profiler::Clear_1409c5340() {
           }
           ++entry;
         } while (remaining);
-        entry = (Struct_1409c5340_entry*)*(char**)&this->unk10.free;
+        entry = (Struct_1409c5340_entry*)*(char**)&this->stackLogs.free;
       }
       if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
       MemoryManager_Instance_cbuffer.Deallocate(entry, false);
       *(long long*)&((Struct_1409c5280_this*)this)->unk04 = 0;
-      *(char**)&this->unk10.free = 0;
+      *(char**)&this->stackLogs.free = 0;
       this->lock.lockCount = 0;
     } else {
       *(long long*)&((Struct_1409c5280_this*)this)->unk04 = 0;
@@ -746,7 +746,7 @@ void SkyrimScript__Profiler::Clear_1409c5340() {
 // it, then free the storage through the memory manager and zero the header.
 void SkyrimScript__Profiler::ClearEntries_1409c5400() noexcept {
     SKD_FN(1409c5400);
-    Struct_1409c5400_arr* arr = (Struct_1409c5400_arr*)*(long long*)&this->unk10.free;  // src: GUESS (medium) element storage pointer
+    Struct_1409c5400_arr* arr = (Struct_1409c5400_arr*)*(long long*)&this->stackLogs.free;  // src: GUESS (medium) element storage pointer
     long long zero = 0;  // src: GUESS (medium) zero constant used to clear fields
     if (arr != 0) {
         int n = ((Struct_1409c5280_this*)this)->unk04;  // src: GUESS (medium) element count
@@ -759,12 +759,12 @@ void SkyrimScript__Profiler::ClearEntries_1409c5400() noexcept {
                 }
                 arr = (Struct_1409c5400_arr*)&arr->unk18;
             } while (n != 0);
-            arr = (Struct_1409c5400_arr*)*(long long*)&this->unk10.free;
+            arr = (Struct_1409c5400_arr*)*(long long*)&this->stackLogs.free;
         }
         if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         MemoryManager_Instance_cbuffer.Deallocate(arr, 0);
         *(long long*)&((Struct_1409c5280_this*)this)->unk04 = zero;
-        *(long long*)&this->unk10.free = zero;
+        *(long long*)&this->stackLogs.free = zero;
         this->lock.lockCount = (int)zero;
         return;
     }
@@ -1060,9 +1060,9 @@ unsigned long SkyrimScript__Profiler::UnregisterObjectForProfile(unsigned long l
   unsigned long returnValue = 0;  // src: GUESS (low)
   ((void* (*)(void* guard, void* lock))BSAutoLock_BSSpinLock_ctor)(&lockHandle, &this->lock);
   ((unsigned long long (*)(void* out, unsigned long long key))BSCRC32_CRC_8Bytes)(&hash, key);
-  Opaque_1409c3260_slots70* table = (Opaque_1409c3260_slots70*)(*(unsigned long long**)&this->unk70.entries);  // src: GUESS (medium) -- bucket array pointer
+  Opaque_1409c3260_slots70* table = (Opaque_1409c3260_slots70*)(*(unsigned long long**)&this->objectLogs.entries);  // src: GUESS (medium) -- bucket array pointer
   if (table) {
-    unsigned mask = this->unk70.capacity - 1;  // src: GUESS (medium) -- bucket count minus one
+    unsigned mask = this->objectLogs.capacity - 1;  // src: GUESS (medium) -- bucket count minus one
     Struct_1409c3e40_node* node = &((Struct_1409c3e40_node*)table)[(unsigned long long)(hash & mask)];  // src: GUESS (medium) -- bucket node
     if (node->unk10 != 0) {
       do {
@@ -1072,11 +1072,11 @@ unsigned long SkyrimScript__Profiler::UnregisterObjectForProfile(unsigned long l
             SkyrimScript_Log_Close(value);
             ((void (*)(void* block, unsigned long long size))operator_delete_sized)(value, 0x58);
           }
-          returnValue = BSTHashMap_Remove_c6150(&this->unk70, &keyCopy);  // src: GUESS (low)
+          returnValue = BSTHashMap_Remove_c6150(&this->objectLogs, &keyCopy);  // src: GUESS (low)
           break;
         }
         node = (Struct_1409c3e40_node*)node->unk10;
-      } while ((unsigned long long*)node != *(unsigned long long**)((char*)this + offsetof(SkyrimScript__Profiler, unk70.sentinel)));
+      } while ((unsigned long long*)node != *(unsigned long long**)((char*)this + offsetof(SkyrimScript__Profiler, objectLogs.sentinel)));
     }
   }
   void* guardObj = lockHandle;  // src: GUESS (medium) -- lock object returned by BSAutoLock

@@ -237,9 +237,9 @@ char BSXAudio2GameSound::InitialSubmit() {
         return BSGameSound_OpenResult(this, 0);
     WmaInfo wma;  // src: GUESS (medium)
     WmaInfo* pw = 0;  // src: GUESS (medium)
-    if (*(unsigned short*)dataSrc->unk58 == 0x161) {
+    if (*(unsigned short*)dataSrc->waveFormat == 0x161) {
         BSXAudio2DataSrc* wmaSrc = this->src;  // src: GUESS (medium)
-        if (wmaSrc->unk6C) {
+        if (wmaSrc->seekTableEntryCount) {
             unsigned short packetBytes = wmaSrc->format.unk0C;  // src: GUESS (low)
             if (packetBytes) {
                 pw = &wma;
@@ -267,7 +267,7 @@ void BSXAudio2GameSound::SubmitStreamPacket(char* packet /* src: GUESS (medium) 
         return;
     }
     BSXAudio2DataSrc* src = this->src;  // src: GUESS (medium) (data source of this sound)
-    if (*(unsigned short*)src->unk58 != 0x161) {
+    if (*(unsigned short*)src->waveFormat != 0x161) {
         return;
     }
     if (!((src->flags >> 25) & 1)) {

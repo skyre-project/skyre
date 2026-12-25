@@ -678,14 +678,14 @@ unsigned int EntryDB::DrainDeferredReleaseBuckets() {
     SKD_FN(140245b00);
     char drained = 0;  // src: GUESS (medium) (result flag: 1 if a node was popped)
     long long bucketsLeft = 8;  // src: GUESS (medium) (loop counter over 8 buckets)
-    _m_prefetchw(&this->unk1F0);
+    _m_prefetchw(&this->loadQueueCursor);
     do {
         unsigned long long bucketIndex;  // src: GUESS (medium) (rotating bucket index)
         long headSnapshot;  // src: GUESS (low) (value read from the rotating index field)
         do {
-            bucketIndex = this->unk1F0;
-            headSnapshot = this->unk1F0;
-        } while (headSnapshot != _InterlockedCompareExchange((volatile long*)&this->unk1F0, ((unsigned char)bucketIndex + 1) & 7, headSnapshot));
+            bucketIndex = this->loadQueueCursor;
+            headSnapshot = this->loadQueueCursor;
+        } while (headSnapshot != _InterlockedCompareExchange((volatile long*)&this->loadQueueCursor, ((unsigned char)bucketIndex + 1) & 7, headSnapshot));
         long long bucketSlot = 3 * (long long)bucketIndex;  // src: GUESS (medium) (index scaled for 0x18-byte buckets)
         Struct_140245b00_node* node = 0;  // src: GUESS (medium) (popped node)
         s64* bucketHead = (s64*)&((Struct_140245b00_unk18_el*)(((Struct_140245b00_this*)this)->unk138))[bucketIndex];  // src: GUESS (medium) (list head of this bucket)
@@ -754,7 +754,7 @@ void EntryDB::RebalanceFreeLists(unsigned int endIdx /* src: GUESS (low) */, uns
     SKD_FN(140246130);
     if (startIdx < endIdx) {
         char* slotBase = (char*)((Struct_140246130_this*)this)->unk130;  // src: GUESS (medium) free-list slot array
-        unsigned long long dstSlot = this->unk1F0;  // src: GUESS (low) destination slot index
+        unsigned long long dstSlot = this->loadQueueCursor;  // src: GUESS (low) destination slot index
         unsigned long long srcSlot = dstSlot;  // src: GUESS (low) rotating source slot index
         int remaining = endIdx - startIdx;  // src: GUESS (medium) iteration count
         while (remaining != 0) {
@@ -922,12 +922,12 @@ unsigned int EntryDB::ProcessPendingReleases() {
     SKD_FN(14042c220);
     char popped = 0;  // src: GUESS (medium) (set when a node was taken from a bucket)
     int bucketsLeft = 8;  // src: GUESS (medium) (loop counter over the 8 buckets)
-    _m_prefetchw(&this->unk1F0);
+    _m_prefetchw(&this->loadQueueCursor);
     do {
         unsigned bucketIdx;  // src: GUESS (medium) (current bucket index, advanced atomically at +0x1f0)
         do {
-            bucketIdx = this->unk1F0;
-        } while (bucketIdx != (unsigned)_InterlockedCompareExchange((volatile long*)&this->unk1F0, (bucketIdx + 1) & 7, bucketIdx));
+            bucketIdx = this->loadQueueCursor;
+        } while (bucketIdx != (unsigned)_InterlockedCompareExchange((volatile long*)&this->loadQueueCursor, (bucketIdx + 1) & 7, bucketIdx));
         size_t bucketScaled = 3 * (size_t)bucketIdx;  // src: GUESS (low) (bucket index times 3; used with an 8x scale = 24-byte stride)
         Struct_14042b4e0_node* node = 0;  // src: GUESS (medium) (node popped from the bucket)
         Struct_14042b4e0_head* head = (Struct_14042b4e0_head*)((char*)((Struct_140245b00_this*)this)->unk138 + 0x18 * (size_t)bucketIdx);  // src: GUESS (medium) (bucket list head)
@@ -971,14 +971,14 @@ unsigned int EntryDB::ProcessDeferredReleases() {
     SKD_FN(14042c360);
     s64 remaining = 8;  // src: GUESS (medium) bucket count loop
     char result;  // src: GUESS (medium) pop success flag
-    _m_prefetchw(&this->unk1F0);
+    _m_prefetchw(&this->loadQueueCursor);
     do {
         unsigned long long bucketIndex;  // src: GUESS (medium) cursor value stored at +0x1F0
         int expectedCursor;  // src: GUESS (medium) snapshot used for the CAS
         do {
-            bucketIndex = this->unk1F0;
-            expectedCursor = this->unk1F0;
-        } while (expectedCursor != _InterlockedCompareExchange((volatile long*)&this->unk1F0, ((unsigned char)bucketIndex + 1) & 7, expectedCursor));
+            bucketIndex = this->loadQueueCursor;
+            expectedCursor = this->loadQueueCursor;
+        } while (expectedCursor != _InterlockedCompareExchange((volatile long*)&this->loadQueueCursor, ((unsigned char)bucketIndex + 1) & 7, expectedCursor));
         unsigned long long bucketOffset = 3 * bucketIndex;  // src: GUESS (medium) 24-byte bucket stride
         Struct_140245b00_node* node = 0;  // src: GUESS (medium) popped list node
         s64* bucketHead = (s64*)((char*)((Struct_140245b00_this*)this)->unk138 + 0x18 * bucketIndex);  // src: GUESS (medium) list head slot
@@ -1087,13 +1087,13 @@ long long* EntryDB::DeletingDtor_140507350(char flags /* src: GUESS (medium) */)
 
     (*(char**)self) = BSResource_EntryDB_BGSBtoDB_DBTraits_vftable;
     bucketsLeft = 8;
-    _m_prefetchw(&self->unk1F0);
+    _m_prefetchw(&self->loadQueueCursor);
     do {
         // atomically claim the next bucket index
         do {
-            bucketIndex = self->unk1F0;
+            bucketIndex = self->loadQueueCursor;
             expectedIndex = bucketIndex;
-        } while (expectedIndex != (unsigned int)_InterlockedCompareExchange((volatile long*)&self->unk1F0, (bucketIndex + 1) & 7, expectedIndex));
+        } while (expectedIndex != (unsigned int)_InterlockedCompareExchange((volatile long*)&self->loadQueueCursor, (bucketIndex + 1) & 7, expectedIndex));
         bucketOffset = 3 * (long long)bucketIndex;
         node = 0;
         listHead = &((long long*)self)[bucketOffset + 0x27];
@@ -1166,15 +1166,15 @@ unsigned int EntryDB::CancelLoads_1405079f0() {
     SKD_FN(1405079f0);
     s64 pass_count = 8;  // src: GUESS (medium)
     char popped = 0;  // src: GUESS (medium)
-    _m_prefetchw(&this->unk1F0);
+    _m_prefetchw(&this->loadQueueCursor);
     do {
         // Advance the round-robin bucket index (low 3 bits) atomically.
         unsigned int bucket_index;  // src: GUESS (medium)
         long expected_index;  // src: GUESS (low)
         do {
-            bucket_index = this->unk1F0;
-            expected_index = this->unk1F0;
-        } while (expected_index != _InterlockedCompareExchange((volatile long*)&this->unk1F0, ((unsigned char)bucket_index + 1) & 7, expected_index));
+            bucket_index = this->loadQueueCursor;
+            expected_index = this->loadQueueCursor;
+        } while (expected_index != _InterlockedCompareExchange((volatile long*)&this->loadQueueCursor, ((unsigned char)bucket_index + 1) & 7, expected_index));
         // bucket_x3 is 3 * bucket_index; the lock/tail slots are 8 bytes apart, so the byte offset is 24 * bucket_index.
         long long bucket_x3 = 3 * (long long)bucket_index;  // src: GUESS (medium)
         Struct_1405079f0_node* node = 0;  // src: GUESS (medium)
@@ -1296,15 +1296,15 @@ unsigned int EntryDB::DrainBucketQueue() {
     SKD_FN(14050dfb0);
     char found = 0;  // src: GUESS (medium) (result flag set when a node was popped)
     long long remaining = 8;  // src: GUESS (medium) (outer loop count, 8 queue buckets)
-    _m_prefetchw(&this->unk1F0);
+    _m_prefetchw(&this->loadQueueCursor);
     do {
         unsigned long long slot;  // src: GUESS (low) (bucket index taken from the low bits of the counter)
         long expected;  // src: GUESS (low) (value seen before the compare-exchange)
         // advance the bucket counter (low 3 bits) with a lock-free CAS retry loop
         do {
-            slot = this->unk1F0;
-            expected = this->unk1F0;
-        } while (expected != _InterlockedCompareExchange((volatile long*)&this->unk1F0, ((unsigned char)slot + 1) & 7, expected));
+            slot = this->loadQueueCursor;
+            expected = this->loadQueueCursor;
+        } while (expected != _InterlockedCompareExchange((volatile long*)&this->loadQueueCursor, ((unsigned char)slot + 1) & 7, expected));
         long long slotOffset = 3 * (long long)slot;  // src: GUESS (low) (stride of 3 qwords per bucket)
         Struct_140245b00_node* node = 0;  // src: GUESS (medium) (node popped from the bucket list)
         s64* head = (s64*)&((Struct_140245b00_unk18_el*)(((Struct_140245b00_this*)this)->unk138))[slot];  // src: GUESS (medium) (bucket list head)
@@ -1414,13 +1414,13 @@ long long* EntryDB::DeletingDtor_140512df0(char flags /* src: GUESS (medium) */)
 
     (*(char**)self) = BSResource_EntryDB_BGSBtrDB_DBTraits_vftable;
     remaining = 8;
-    _m_prefetchw(&self->unk1F0);
+    _m_prefetchw(&self->loadQueueCursor);
     do {
         // Claim the next bucket index atomically.
         do {
-            bucketIndex = self->unk1F0;
+            bucketIndex = self->loadQueueCursor;
             observedIndex = bucketIndex;
-        } while (observedIndex != (unsigned int)_InterlockedCompareExchange((volatile long*)&self->unk1F0, (bucketIndex + 1) & 7, observedIndex));
+        } while (observedIndex != (unsigned int)_InterlockedCompareExchange((volatile long*)&self->loadQueueCursor, (bucketIndex + 1) & 7, observedIndex));
         bucketOff = 3 * (long long)bucketIndex;
         node = 0;
         listHead = &((long long*)self)[bucketOff + 0x27];
@@ -1491,16 +1491,16 @@ struct Struct_1405134d0_this_a {
 unsigned int EntryDB::PopBucketNode() {
     SKD_FN(1405134d0);
     int slotsLeft = 8;  // src: GUESS (medium) (loop runs once per table slot)
-    _m_prefetchw(&this->unk1F0);
+    _m_prefetchw(&this->loadQueueCursor);
     char popped;  // src: GUESS (medium) (1 when a node was taken, 0 when the bucket was empty)
     do {
         unsigned int head;  // src: GUESS (medium) (bucket index advanced by the CAS below)
         long oldHead;  // src: GUESS (medium) (snapshot used as CAS comparand)
         do {
             // advance the 8-slot index atomically
-            head = this->unk1F0;
-            oldHead = this->unk1F0;
-        } while (oldHead != _InterlockedCompareExchange((volatile long*)&this->unk1F0, ((unsigned char)head + 1) & 7, oldHead));
+            head = this->loadQueueCursor;
+            oldHead = this->loadQueueCursor;
+        } while (oldHead != _InterlockedCompareExchange((volatile long*)&this->loadQueueCursor, ((unsigned char)head + 1) & 7, oldHead));
         long long bucketStride = 3 * (long long)head;  // src: GUESS (medium) (3 qwords per bucket)
         Struct_140245b00_node* node = 0;  // src: GUESS (high) (popped node pointer, 0 when empty)
         s64* bucketHead = (s64*)&((Struct_140245b00_unk18_el*)(((Struct_140245b00_this*)this)->unk138))[(long long)head];  // src: GUESS (medium) (list head in bucket)
@@ -1567,14 +1567,14 @@ unsigned long long* EntryDB::DeletingDtor_14051e710(unsigned int flags /* src: G
     DrainGuard guard{(unsigned long long*)self};  // src: GUESS (low)
     *(unsigned long long*)self = (unsigned long long)BSResource_EntryDB_BGSTerrainVisibilityDataDB_DBTraits_vftable;
     s64 slotsLeft = 8;  // src: GUESS (medium)
-    _m_prefetchw(&*(int*)&self->unk1F0);
+    _m_prefetchw(&*(int*)&self->loadQueueCursor);
     do {
         long slot;  // src: GUESS (medium)
         long cur;  // src: GUESS (low)
         do {
-            slot = (long)(int)self->unk1F0;
-            cur = (long)(int)self->unk1F0;
-        } while (cur != _InterlockedCompareExchange((volatile long*)&*(int*)&self->unk1F0,
+            slot = (long)(int)self->loadQueueCursor;
+            cur = (long)(int)self->loadQueueCursor;
+        } while (cur != _InterlockedCompareExchange((volatile long*)&*(int*)&self->loadQueueCursor,
                                                     ((unsigned char)slot + 1) & 7, cur));
         s64 slotOff = 3 * (long long)slot;  // src: GUESS (medium)
         Struct_14042b680_task* node = 0;  // src: GUESS (medium)
@@ -1648,12 +1648,12 @@ unsigned int EntryDB::ProcessPendingNodes() {
     SKD_FN(14051ec40);
     s64 bucketsLeft = 8;  // src: GUESS (medium) loop counter over the 8 buckets
     char popped = 0;  // src: GUESS (medium) set when a node was popped
-    _m_prefetchw(&this->unk1F0);
+    _m_prefetchw(&this->loadQueueCursor);
     do {
         unsigned int bucket;  // src: GUESS (medium) ring index, wraps with & 7
         do {
-            bucket = *(volatile unsigned int*)&this->unk1F0;
-        } while (_InterlockedCompareExchange((volatile long*)&this->unk1F0, (bucket + 1) & 7, bucket) != (long)bucket);
+            bucket = *(volatile unsigned int*)&this->loadQueueCursor;
+        } while (_InterlockedCompareExchange((volatile long*)&this->loadQueueCursor, (bucket + 1) & 7, bucket) != (long)bucket);
         long long bucketSlot = 3 * (long long)bucket;  // src: GUESS (low) index scaled by 24-byte bucket records
         Struct_1405079f0_node* node = 0;  // src: GUESS (medium) node removed from the bucket
         s64* bucketHead = (s64*)&((Struct_140245b00_unk18_el*)(((Struct_14051ec40_this*)this)->unk138))[(long long)bucket];  // src: GUESS (medium) list head slot
@@ -1751,15 +1751,15 @@ unsigned int EntryDB::ProcessBucketedReleaseQueue() {
     SKD_FN(140bc7600);
     s64 rounds = 8;  // src: GUESS (medium) loop counter for the 8 buckets
     char popped = 0;  // src: GUESS (medium) whether a node was popped this pass
-    _m_prefetchw(&this->unk1F0);
+    _m_prefetchw(&this->loadQueueCursor);
     do {
         unsigned int bucket;  // src: GUESS (medium) bucket index taken from the cursor at +0x1f0
         int expected;  // src: GUESS (low) snapshot for the cursor compare-exchange
         // advance the bucket cursor (mod 8) atomically
         do {
-            bucket = this->unk1F0;
-            expected = this->unk1F0;
-        } while (expected != _InterlockedCompareExchange((volatile long*)&this->unk1F0, ((char)bucket + 1) & 7, expected));
+            bucket = this->loadQueueCursor;
+            expected = this->loadQueueCursor;
+        } while (expected != _InterlockedCompareExchange((volatile long*)&this->loadQueueCursor, ((char)bucket + 1) & 7, expected));
         unsigned long long lockOffset = 3 * (unsigned long long)bucket;  // src: GUESS (low) per-bucket lock index
         Struct_140245b00_node* node = 0;  // src: GUESS (medium) node taken off the bucket
         s64* head = (s64*)((char*)((Struct_140245b00_this*)this)->unk138 + 0x18 * (unsigned long long)bucket);  // src: GUESS (medium) bucket head slot
@@ -1824,8 +1824,8 @@ unsigned int EntryDB::DoFlushLoads_140bc7ca0(void* ctx /* src: GUESS (low) */) {
 void EntryDB::TransferSlotNodes(unsigned int endIndex /* src: GUESS (low) */, unsigned int startIndex /* src: GUESS (low) */) {
     SKD_FN(140bc7ce0);
     if (endIndex > startIndex) {
-        char* slots = (char*)&this->unk130;  // src: GUESS (medium)
-        unsigned __int64 slotIndex = this->unk1F0;  // src: GUESS (medium)
+        char* slots = (char*)&this->loadQueues;  // src: GUESS (medium)
+        unsigned __int64 slotIndex = this->loadQueueCursor;  // src: GUESS (medium)
         __int64 targetSlot3 = 3 * slotIndex;  // src: GUESS (low)
         s64 savedTargetSlot3 = 3 * slotIndex;  // src: GUESS (low)
         unsigned int remaining = endIndex - startIndex;  // src: GUESS (medium)
@@ -1877,12 +1877,12 @@ unsigned int EntryDB::DrainSlottedFreeLists() {
     SKD_FN(140fcac80);
     int remaining = 8;  // src: GUESS (high) loop counter over 8 slots
     char got = 0;  // src: GUESS (medium) result of the last pop attempt
-    _m_prefetchw(&this->unk1F0);
+    _m_prefetchw(&this->loadQueueCursor);
     do {
         unsigned int slotIndex;  // src: GUESS (medium) next slot, advanced atomically at 0x1F0
         do {
-            slotIndex = *(volatile unsigned int*)&this->unk1F0;
-        } while ((unsigned int)_InterlockedCompareExchange((volatile long*)&this->unk1F0,
+            slotIndex = *(volatile unsigned int*)&this->loadQueueCursor;
+        } while ((unsigned int)_InterlockedCompareExchange((volatile long*)&this->loadQueueCursor,
                                                            ((unsigned char)slotIndex + 1) & 7, slotIndex) != slotIndex);
         unsigned long long slotStride = (unsigned long long)slotIndex * 3;  // src: GUESS (medium) 24-byte stride per slot
         Struct_14042b4e0_head* freeListHead = (Struct_14042b4e0_head*)&((Struct_140245b00_unk18_el*)(((Struct_140245b00_this*)this)->unk138))[(unsigned long long)slotIndex];  // src: GUESS (medium) list head for this slot
@@ -1949,8 +1949,8 @@ unsigned int EntryDB::DoFlushLoads_140fcaf60(void* arg /* src: GUESS (low) */) {
 void EntryDB::DrainSlots(unsigned int first /* src: GUESS (low) */, unsigned int last /* src: GUESS (low) */) {
     SKD_FN(140fcafa0);
     if (first > last) {
-        char* slotArray = (char*)&this->unk130;  // src: GUESS (medium) slot array base
-        unsigned __int64 ringIndex = this->unk1F0;  // src: GUESS (medium) ring index at +0x1F0
+        char* slotArray = (char*)&this->loadQueues;  // src: GUESS (medium) slot array base
+        unsigned __int64 ringIndex = this->loadQueueCursor;  // src: GUESS (medium) ring index at +0x1F0
         __int64 targetSlot = 3 * ringIndex;  // src: GUESS (low) slot offset used for the second lock
         s64 initialSlot = 3 * ringIndex;  // src: GUESS (low) saved copy of the starting slot offset
         unsigned int remaining = first - last;  // src: GUESS (medium) iterations left
@@ -2013,13 +2013,13 @@ unsigned long long* EntryDB::DeletingDtor_140fd76f0(unsigned int flags /* src: G
 
     *(unsigned long long*)self = (unsigned long long)BSResource_EntryDB_BSTextureDB_DBTraits_vftable;
     slotsLeft = 8;
-    _m_prefetchw(&self->unk1F0);
+    _m_prefetchw(&self->loadQueueCursor);
     do {
         // Advance the slot cursor (wraps at 8) with a CAS loop.
         do {
-            slotIndex = *(unsigned int*)&self->unk1F0;
-            expectedIndex = *(int*)&self->unk1F0;
-        } while (expectedIndex != _InterlockedCompareExchange((volatile long*)&self->unk1F0,
+            slotIndex = *(unsigned int*)&self->loadQueueCursor;
+            expectedIndex = *(int*)&self->loadQueueCursor;
+        } while (expectedIndex != _InterlockedCompareExchange((volatile long*)&self->loadQueueCursor,
                                                               ((unsigned char)slotIndex + 1) & 7, expectedIndex));
         slotOffset = 3 * (unsigned long long)slotIndex;
         item = 0;
@@ -2094,15 +2094,15 @@ unsigned int EntryDB::PopAndRelease() {
     SKD_FN(140fd7b70);
     s64 remaining = 8;  // src: GUESS (medium) bucket count, mask is & 7
     char popped;  // src: GUESS (medium) whether a node was popped
-    _m_prefetchw(&this->unk1F0);
+    _m_prefetchw(&this->loadQueueCursor);
     do {
         unsigned int index;  // src: GUESS (medium) current round-robin bucket
         long expected;  // src: GUESS (low) value read before the CAS
         // advance the round-robin cursor (low 3 bits select the bucket)
         do {
-            index = this->unk1F0;
-            expected = this->unk1F0;
-        } while (expected != _InterlockedCompareExchange((volatile long*)&this->unk1F0, (((char)index) + 1) & 7, expected));
+            index = this->loadQueueCursor;
+            expected = this->loadQueueCursor;
+        } while (expected != _InterlockedCompareExchange((volatile long*)&this->loadQueueCursor, (((char)index) + 1) & 7, expected));
         long long indexX3 = 3 * (long long)index;  // src: GUESS (low) index * 3 for 0x18-byte bucket stride
         Struct_1405079f0_node* node = 0;  // src: GUESS (medium) popped node
         s64* head = (s64*)&((Struct_140245b00_unk18_el*)(((Struct_140fd7b70_this*)this)->unk138))[(long long)index];  // src: GUESS (medium) bucket list head
@@ -2168,8 +2168,8 @@ unsigned int EntryDB::DoFlushLoads_140fd7ea0(void* value /* src: GUESS (low) */)
 void EntryDB::DoMergeLoadsFromTo_140fd7f40(unsigned int endIndex /* src: GUESS (low) */, unsigned int startIndex /* src: GUESS (low) */) {
     SKD_FN(140fd7f40);
     if (endIndex > startIndex) {
-        char* slots = (char*)&this->unk130;  // src: GUESS (medium) slot array base
-        unsigned __int64 slotIndex = this->unk1F0;  // src: GUESS (medium) current ring index
+        char* slots = (char*)&this->loadQueues;  // src: GUESS (medium) slot array base
+        unsigned __int64 slotIndex = this->loadQueueCursor;  // src: GUESS (medium) current ring index
         __int64 ringIndex = 3 * slotIndex;  // src: GUESS (low) cached index used for the hand-off target
         s64 ringIndexSaved = 3 * slotIndex;  // src: GUESS (low) copy restored after contention
         unsigned int remaining = endIndex - startIndex;  // src: GUESS (medium) loop iteration count

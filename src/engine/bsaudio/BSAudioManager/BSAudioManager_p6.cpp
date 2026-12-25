@@ -790,7 +790,7 @@ unsigned BSAudioManager::ProcessMessage(Struct_140ccdc90* msg) {
             break;
         char* dup = 0;  // a sound already playing the same resource
         if ((signed char)*(unsigned*)&((BSGameSound*)snd)->soundType >= 0)
-            dup = this->GetFromCache(Key64(snd), *(unsigned*)&((BSGameSound*)snd)->unk54, *(unsigned*)&((BSGameSound*)snd)->unk58, *(unsigned*)&((BSGameSound*)snd)->soundType);
+            dup = this->GetFromCache(Key64(snd), *(unsigned*)&((BSGameSound*)snd)->sourceID, *(unsigned*)&((BSGameSound*)snd)->unk58, *(unsigned*)&((BSGameSound*)snd)->soundType);
         if (!dup) {
             Opaque_140ccdc90_found* found = 0;
             char* limit;
@@ -945,7 +945,7 @@ unsigned BSAudioManager::ProcessMessage(Struct_140ccdc90* msg) {
         if ((e = Find((char*)this, *(unsigned*)&msg->unk04))) {
             s = (BSXAudio2GameSound*)((Struct_140ccdc90_ents*)e)->unk08;
             long long arg = (int)*(unsigned*)&msg->tickCount;
-            *(char**)&s->unk88 = *(char**)&msg->unk10;
+            *(char**)&s->destroyCallback = *(char**)&msg->unk10;
             s->unk98 = arg;
         }
         break;
@@ -1008,7 +1008,7 @@ unsigned BSAudioManager::ProcessMessage(Struct_140ccdc90* msg) {
             if (it != end) {
                 do {
                     char* o = ((Struct_140ccdc90_ents*)it)->unk08;
-                    if (o && *(unsigned*)&((BSGameSound*)o)->unk54 == cat) {
+                    if (o && *(unsigned*)&((BSGameSound*)o)->sourceID == cat) {
                         if (reload) {
                             ApplyResolutionToGameSound(o, desc);
                             unsigned short lvl = *(unsigned short*)&((BSGameSound*)o)->systemAttenuation;

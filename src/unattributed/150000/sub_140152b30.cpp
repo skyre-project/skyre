@@ -18,7 +18,7 @@ extern "C" char* DAT_14219dee8;
 extern "C" void BSTaskPool_QueueDeferredJob(void* self, BSResource__IEntryDB__PostFlushNotify* node, int bias);  // 140ecd500
 
 extern "C" void sub_140152b30(BSQueuedResourceCollection* self) {
-    long long flags = self->unk10;  // src: GUESS (low) (dword at +0x10, only bits 16-23 used)
+    long long flags = self->taskKey;  // src: GUESS (low) (dword at +0x10, only bits 16-23 used)
     // sub_140ecd500 is BSTaskPool::QueueDeferredJob (known name, comment only)
     BSTaskPool_QueueDeferredJob(BSResource_EntryDB_BSModelDB_D_pInstance, (BSResource__IEntryDB__PostFlushNotify*)((Struct_140152b30_self*)self)->unk38, (unsigned char)(flags >> 16));
 }

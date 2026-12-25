@@ -290,7 +290,7 @@ static_assert(offsetof(Hazard, data) == 0x40, "Hazard layout");
 static_assert(offsetof(Hazard, parentCell) == 0x60, "Hazard layout");
 static_assert(offsetof(Hazard, loadedData) == 0x68, "Hazard layout");
 static_assert(offsetof(Hazard, extraList) == 0x70, "Hazard layout");
-static_assert(offsetof(Hazard, unk90) == 0x90, "Hazard layout");
+static_assert(offsetof(Hazard, referenceLock) == 0x90, "Hazard layout");
 static_assert(offsetof(Hazard, refScale) == 0x98, "Hazard layout");
 static_assert(offsetof(Hazard, modelState) == 0x9A, "Hazard layout");
 static_assert(offsetof(Hazard, preDestroyed) == 0x9B, "Hazard layout");

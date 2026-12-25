@@ -33,7 +33,7 @@ long long BSImagespaceShader::Render(BSTriShape* fallbackTarget /* src: GUESS (l
     BSSpinLockState* renderLock = BSGraphics_GetThreadRenderContext();  // src: GUESS (medium) (lock object passed to sub_140199fa0)
     BSAutoLock_BSSpinLock_ctor((void**)&lockGuard, (volatile unsigned long*)renderLock);
     if (!fallbackTarget)
-        fallbackTarget = ImageSpaceManager_pInstance->unk48;
+        fallbackTarget = ImageSpaceManager_pInstance->fullScreenShape;
     BSRenderPass* renderPass = (BSRenderPass*)this->MakeRenderPass(0, fallbackTarget, 0x5C006076, false, nullptr);  // src: GUESS (medium) (BSShader::MakeRenderPass)
     sub_141560340(renderPass, 0x5C006076u, 0u, 0u);  // BSRenderPass::Draw
     renderPass->ClearRenderPass();  // BSRenderPass::ClearRenderPass

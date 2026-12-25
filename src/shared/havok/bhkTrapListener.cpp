@@ -14,7 +14,7 @@ bhkTrapListener* bhkTrapListener::DeletingDtor(char deleteFlags /* src: GUESS (m
     SKD_FN(140408a80);
     // Restore the hkpPhantomListener vtable, run base cleanup, then re-set the outer vtable.
     this->__vftable_hkpPhantomListener_ = hkpPhantomListener_vftable;
-    sub_1403f67b0(&this->unk10);
+    sub_1403f67b0(&this->trackedObjects);
     (*(void**)this) = hkpEntityListener_vftable;
     // Bit 0 requests freeing the object (sizeof 0x20).
     if ((deleteFlags & 1) != 0)

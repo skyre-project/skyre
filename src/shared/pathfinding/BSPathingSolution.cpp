@@ -561,7 +561,7 @@ void BSPathingSolution::Destruct_1411d7300() {
   {
     TagScope_1411d7300 scope(0x4e);  // src: GUESS (medium) (RAII restore of the TLS alloc tag)
     int storageFlag = self->_refCount;  // src: GUESS (high) (sign of +8 selects inline vs heap storage)
-    Struct_1411b6ab0* elemCursor = (Struct_1411b6ab0*)&self->unk10;  // src: GUESS (medium) (element cursor for array A) [retyped elemCursor -> Struct_1411b6ab0: GUESS (confidence: low), read off the code]
+    Struct_1411b6ab0* elemCursor = (Struct_1411b6ab0*)&self->arbiterCapacity;  // src: GUESS (medium) (element cursor for array A) [retyped elemCursor -> Struct_1411b6ab0: GUESS (confidence: low), read off the code]
     long long* elemData = (long long*)elemCursor;  // src: GUESS (medium) (array A data pointer, null means empty)
     if (storageFlag >= 0) elemData = (long long*)*(long long*)elemCursor;
     if (elemData != 0) {

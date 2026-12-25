@@ -471,9 +471,9 @@ void BSTreeNode::OnVisible(BSCullingProcess* context /* src: GUESS (low) */, uns
         NiSwitchNode* switchNode = this->switchNode;  // src: GUESS (medium) child switch node
         if (switchNode) {
             if (switchNode->index > 0) {
-                *(char*)&this->unk153 &= (char)0xaf;
-                *(char*)&this->unk153 |= 0x20;
-                *(int*)&this->unk14C = 0;
+                *(char*)&this->fadeStateFlags &= (char)0xaf;
+                *(char*)&this->fadeStateFlags |= 0x20;
+                *(int*)&this->meshLODFadeAmount = 0;
             }
         }
     }

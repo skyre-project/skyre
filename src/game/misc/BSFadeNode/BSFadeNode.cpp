@@ -488,7 +488,7 @@ struct Node_1414e5990 {
 void BSFadeNode::UpdateFadeRange(float timeScale /* src: GUESS (low) */, bool clampToLimit /* src: GUESS (low) */) {
     SKD_FN(140224ae0);
     float offset;  // src: GUESS (medium)
-    if ((this->unk153 & 0xf) == 10) {
+    if ((this->fadeStateFlags & 0xf) == 10) {
         offset = fSkyCellRefFadeDistance;
     } else {
         float radius = this->worldBound.radius;  // src: GUESS (medium)
@@ -584,7 +584,7 @@ NiObject* BSFadeNode::CreateClone(void* cloning) {
     clone->fadeNodeMinNearDistance = this->fadeNodeMinNearDistance;
     clone->farDistSqr = this->farDistSqr;
     // merge only the low nibble of byte 0x153 from the source
-    clone->unk153 ^= (unsigned char)((clone->unk153 ^ this->unk153) & 0xF);
+    clone->fadeStateFlags ^= (unsigned char)((clone->fadeStateFlags ^ this->fadeStateFlags) & 0xF);
     BSShaderProperty_SetFadeNodeRecurse(clone, clone);  // src: GUESS (low)
     return clone;  // src: GUESS (low)
 }
@@ -635,7 +635,7 @@ void BSFadeNode::OnVisible(NiCullingProcess* process, int32_t alphaGroupIndex /*
     }
     float fadeAmount = this->fadeAmount;  // src: GUESS (medium) saved fade before blend
     if (*(char*)&process->cameraRelatedUpdates) {
-        if ((this->unk153 & 0xF) == 6 && BSFadeNode_fFadeDistanceOverride == kFloat_Neg1) {
+        if ((this->fadeStateFlags & 0xF) == 6 && BSFadeNode_fFadeDistanceOverride == kFloat_Neg1) {
             NiCamera* cam = process->camera;  // src: GUESS (medium) camera used for blend params
             camVec[0] = cam->world.translate.x;
             camVec[1] = cam->world.translate.y;
@@ -688,7 +688,7 @@ bool BSFadeNode::ShouldUpdate(NiCamera* other /* src: GUESS (medium) */, float s
     // Flag bit 15 forces the node to count as faded-in.
     if ((this->flags >> 15) & 1)
         return true;
-    unsigned char kind = this->unk153;  // src: GUESS (medium) (low nibble selects divisor)
+    unsigned char kind = this->fadeStateFlags;  // src: GUESS (medium) (low nibble selects divisor)
     float f = other->lodAdjust;  // src: GUESS (medium) (LOD scale factor)
     if ((kind & 0xf) == 3 || (kind & 0xf) == 9)
         f = f / g_BSFadeNode_float[kind & 0xf];
@@ -719,7 +719,7 @@ void BSFadeNode::SetRange(float fadeIn /* src: GUESS (low) */, float fadeOut /* 
 // sub_1414e7120: calculates 3D distance, travel time factor, and attenuation for a projectile/beam
 float BSFadeNode::ComputeFadeAmount(const float* target /* src: GUESS (low) */, float* outDist /* src: GUESS (medium) */) {
     SKD_FN(1414e7120);
-    uint8_t type = this->unk153;  // src: GUESS (medium)
+    uint8_t type = this->fadeStateFlags;  // src: GUESS (medium)
     float speed = g_BSFadeNode_float[type & 0xF];  // src: GUESS (medium)
     float factor;  // src: GUESS (medium)
 
@@ -779,8 +779,8 @@ char BSFadeNode::CopyMembers_1414e58d0(BSFadeNode* dst /* src: GUESS (medium) */
     dst->flags &= 0xfffd3fffu;  // clears flag bits 14, 15 and 17 on dst
     dst->fadeNodeMinNearDistance = this->fadeNodeMinNearDistance;
     dst->farDistSqr = this->farDistSqr;
-    char flagBits = (dst->unk153 ^ this->unk153) & 0xf;  // this: GUESS (low) (low nibble of unk153 xor-merged)
-    *((char*)&dst->unk153) ^= flagBits;
+    char flagBits = (dst->fadeStateFlags ^ this->fadeStateFlags) & 0xf;  // this: GUESS (low) (low nibble of fadeStateFlags xor-merged)
+    *((char*)&dst->fadeStateFlags) ^= flagBits;
     return flagBits;  // this: GUESS (low)
 }
 
@@ -789,7 +789,7 @@ char BSFadeNode::CopyMembers_1414e58d0(BSFadeNode* dst /* src: GUESS (medium) */
 unsigned char BSFadeNode::Init() {
     SKD_FN(1414e5eb0);
     // clear the low nibble-group of the flags byte at +0x153, then reset the float limits to FLT_MAX
-    this->unk153 &= 0xF0;
+    this->fadeStateFlags &= 0xF0;
     *(unsigned int*)&this->fadeNodeMinNearDistance = 0x7F7FFFFF;  // FLT_MAX
     *(unsigned int*)&this->farDistSqr = 0x7F7FFFFF;  // FLT_MAX
     float defaultVal;  // src: GUESS (medium) (chosen by global flag (*(unsigned char*)&DAT_1420d663c))
@@ -798,19 +798,19 @@ unsigned char BSFadeNode::Init() {
     else
         defaultVal = 1.0f;
     this->currentFade = defaultVal;
-    this->unk153 &= 0x0F;
+    this->fadeStateFlags &= 0x0F;
     this->flags &= 0xFFFD3FFF;
-    this->unk153 |= 0x20;
+    this->fadeStateFlags |= 0x20;
     *(unsigned long long*)&this->boundRadius = 0;
     *(unsigned long long*)&this->currentShaderLODLevel = 0;
     this->frameCounter = 0;
     unsigned char prevFlags = this->flags02;  // src: GUESS (low) (flags byte read before rewrite)
-    this->unk14C = 1.0f;
+    this->meshLODFadeAmount = 1.0f;
     unsigned char newFlags = (prevFlags & 0xE8) | 2;  // src: GUESS (low) (masked and re-tagged flags)
-    this->unk152 = 0xF3;
+    this->meshLODLevels = 0xF3;
     this->flags02 = newFlags;
-    this->unk140 = 1.0f;
-    this->unk154 = 1;
+    this->blendedTargetFade = 1.0f;
+    this->canStippleFade = 1;
     return newFlags;  // src: GUESS (low)
 }
 
@@ -826,8 +826,8 @@ float* BSFadeNode::GetMeshLODFadeDistances(float* outA /* src: GUESS (medium) */
     }
     float* baseWeight;  // src: GUESS (low)
     float* selectedTable;  // src: GUESS (medium)
-    // Table choice depends on the object's type and the low nibble of unk153
-    if (((this->unk153) & 0xF) == 4 &&
+    // Table choice depends on the object's type and the low nibble of fadeStateFlags
+    if (((this->fadeStateFlags) & 0xF) == 4 &&
         (char*)this->GetRTTI() == BSTreeNode_ms_RTTI) {
         baseWeight = &g_BSFadeNode_float_5;
         selectedTable = &g_BSFadeNode_float_6;
